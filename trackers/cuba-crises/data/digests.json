@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-11-28",
+    "title": "Cuba Crises Tracker Update — Nov 28, 2026",
+    "summary": "Two previously missing late-October events were added. On Oct 28 the UN General Assembly condemned the US embargo 130-17-25, with Germany and Italy abstaining. The same day the US announced the expulsion of Cuban UN diplomat Richard Tur de la Concepción after a scuffle with US officials at the Assembly. No verified November developments were found from Tier 1-2 sources.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-11-28T21:39:33.000Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-10-29",
     "title": "Cuba Crises Tracker Update — Oct 29, 2026",
     "summary": "New US sanctions revoked permission for Cuban private firms to hold US bank accounts (Oct 2), and Díaz-Canel rejected them as hypocrisy. On Oct 10 he told a Mexican left forum the energy blockade has kept fuel ships out for nine months. CiberCuba counts at least eight grid collapses in 2026. No other verified October developments were found.",
@@ -12,6 +27,20 @@
       "model": "claude",
       "generatedAt": "2026-10-29T19:30:05.000Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-10-28",
+    "title": "Cuba Crises Tracker Update — Wed Oct 28, 2026",
+    "summary": "The UN General Assembly again passed its annual non-binding resolution urging an end to the US embargo on Cuba, by 130 in favor, 17 against and 25 abstentions, after a US lobbying push. US Expels Cuban UN Diplomat After Shouting Match at General Assembly.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-11-28T21:57:08.210Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
