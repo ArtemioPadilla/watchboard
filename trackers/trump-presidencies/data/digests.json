@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-11-29",
+    "title": "Trump Presidencies Tracker Update — Nov 29, 2026",
+    "summary": "Nightly review found searches returned no verifiable new Tier 1-2 coverage for Nov 22 or Nov 29, so no events were added. A flagged Nov 28 Diversity Visa suspension item was annotated: major outlets reported that pause on Dec 19-20, 2025, so the 2026 date remains unverified. Other sections were left unchanged.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-11-29T21:42:21.000Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-11-28",
     "title": "Breaking: Trump suspends the Diversity Visa (green card lottery) program, which the Brown ",
     "summary": "Trump suspends the Diversity Visa (green card lottery) program, which the Brown University gunman used",
@@ -756,22 +771,6 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-10-09T22:08:11.160Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-08",
-    "title": "Breaking: US rule set to sharply raise the cost of Canadian drugs for millions of American",
-    "summary": "US rule set to sharply raise the cost of Canadian drugs for millions of Americans — policy reversal on pharmaceutical imports.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-08T12:36:07.140Z",
       "pipeline": "hourly-scan"
     }
   }

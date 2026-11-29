@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-11-29",
+    "title": "Ebola Outbreak Tracker Update — Nov 29, 2026",
+    "summary": "No new case or death figures were found beyond ECDC's 17 November update (11,504 confirmed cases, 5,630 deaths in the DRC). The 28 November aggregated headline about an mRNA vaccine trial in Uganda could not be corroborated; the verified Uganda trial is a Phase I ChAdOx1 BDBV study that began on 6 October. The event entry was annotated accordingly.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-11-29T21:39:21.000Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-11-28",
     "title": "Breaking: Uganda launches Africa's first mRNA vaccine trial against the Bundibugyo Ebola s",
     "summary": "Uganda launches Africa's first mRNA vaccine trial against the Bundibugyo Ebola strain",
@@ -740,20 +754,6 @@
       "model": "claude",
       "generatedAt": "2026-10-03T17:53:30.823Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-02",
-    "title": "Ebola Outbreak Tracker Update — Fri Oct 2, 2026",
-    "summary": "As of 2 October 2026 the Bundibugyo outbreak totals 8,397 confirmed cases (8,376 DRC, 20 Uganda, 1 France) and 4,044 deaths, a crude CFR of about 48%.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-10-04T18:31:57.207Z",
-      "pipeline": "ensure-digests"
     }
   }
 ]
