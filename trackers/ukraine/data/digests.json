@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-01",
+    "title": "Ukraine Update — Dec 01, 2026",
+    "summary": "Searches for Nov 26-Dec 1 returned no verified, dated reporting with specific article URLs, so no event files, map entries or KPI changes were made. The most recent confirmed developments remain the Nov 19 drone raid on Kyiv, the Nov 17 Kerch Bridge strike and Ukraine seeking €115 billion in aid for 2027. Only the update timestamp changed.",
+    "sectionsUpdated": [
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-01T04:39:10.340Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-11-28",
     "title": "Ukraine Update — Nov 28, 2026",
     "summary": "Searches for Nov 21-28 again returned no verified, dated reporting with specific article URLs, so no event files, map entries or KPI changes were made. The most recent confirmed developments remain the Nov 19 drone raid on Kyiv, the Nov 17 Kerch Bridge strike and Ukraine seeking €115 billion in aid for 2027. Only the update timestamp changed.",
@@ -730,22 +744,6 @@
       "method": "heuristic",
       "generatedAt": "2026-10-03T18:23:17.344Z",
       "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-10-01",
-    "title": "Breaking: Russia's Putin explicitly rules out any ceasefire with Ukraine in a speech in Mo",
-    "summary": "Russia's Putin explicitly rules out any ceasefire with Ukraine in a speech in Moscow, hardening Russia's war position.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-01T22:13:16.653Z",
-      "pipeline": "hourly-scan"
     }
   }
 ]

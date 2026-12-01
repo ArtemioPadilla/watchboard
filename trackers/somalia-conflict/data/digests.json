@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-01",
+    "title": "Somalia Conflict Tracker Update — Dec 01, 2026",
+    "summary": "Added one event: Somali Danab commandos reported destroying al-Shabaab defensive positions between Leego and Jameeco on Nov 24, with no casualty figures released. The report is single-source and relays a military statement. Other reported November operations (US strikes, a claimed 61 militants killed in Lower Shabelle) could not be verified from accessible sources and were not added.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-01T04:38:07.000Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-11-28",
     "title": "Somalia Conflict Tracker Update — Nov 28, 2026",
     "summary": "Added three events: the Nov 2 attack on Baidoa by South West opposition forces, the Nov 5 Supreme Court ruling that the president's term extension was unlawful (with a reported federal takeover of the court on Nov 7), and the army's claimed killing of an al-Shabaab financier in Bakool on Nov 16. Two map points were added. Several items rest on a single analytical source and are labelled as such.",
@@ -13,6 +27,20 @@
       "model": "claude",
       "generatedAt": "2026-11-28T21:39:18.000Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-11-24",
+    "title": "Somalia Conflict Tracker Update — Tue Nov 24, 2026",
+    "summary": "Danab commandos report destroying al-Shabaab positions between Leego and Jameeco.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-01T04:56:53.651Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -637,22 +665,6 @@
     "date": "2026-08-31",
     "title": "Somalia Conflict Tracker Update — Mon Aug 31, 2026",
     "summary": "Turkish F-16s Strike Al-Shabaab Riverbank Positions in Basra as Ground Fighting Continues. Puntland President Accuses Foreign Powers of Using Anti-Piracy Pretext to Exploit Marine Resources. Puntland President Said Abdullahi Deni met with AFRICOM officials led by Col. Somalia and AU Race to Secure AUSSOM Funding Ahead of UN Security Council Summit.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-08-30",
-    "title": "Somalia Conflict Tracker Update — Sun Aug 30, 2026",
-    "summary": "Heavy Fighting Enters Sixth Day in Basra, Middle Shabelle, ~35km Northwest of Mogadishu.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-08-29",
-    "title": "Somalia Conflict Tracker Update — Sat Aug 29, 2026",
-    "summary": "Federal Government Airlifts Additional Troops to Baidoa Amid Growing Threat from Laftagareen Loyalists. Turkish Cargo Ship MV Lutuf Freed After 12 Days — Somalia Claims Military Rescue, Puntland Alleges Ransom Was Paid.",
     "sectionsUpdated": [
       "events"
     ]

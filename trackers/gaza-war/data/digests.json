@@ -1,5 +1,34 @@
 [
   {
+    "date": "2026-12-01",
+    "title": "Gaza War Tracker Update — Dec 01, 2026",
+    "summary": "Board of Peace envoy Mladenov called on Israel to stop airstrikes and on Hamas to stop tunnel digging and hospital use, per the Nov 30 Times of Israel live blog; Netanyahu pushed back on halting targeted killings. A new anti-Hamas militia was reported in Deir al-Balah (unconfirmed). Israel's pilot approval of the International Stabilization Force from Nov 29 remains the main diplomatic thread; casualty figures were not updated.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-01T04:34:43.000Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-11-30",
+    "title": "Gaza War Tracker Update — Mon Nov 30, 2026",
+    "summary": "Per the Times of Israel live blog for Nov 30, Board of Peace envoy Nickolay Mladenov said Israel must stop airstrikes and Hamas must stop digging tunnels and using hospitals for cover.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-01T04:56:53.571Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-11-29",
     "title": "Breaking: Israel says it will allow an initial pilot deployment of the International Stabi",
     "summary": "Israel says it will allow an initial pilot deployment of the International Stabilization Force into Gaza, intended to disarm Hamas",
@@ -725,54 +754,6 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-10-10T21:00:45.462Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-09",
-    "title": "Breaking: Israeli forces kill eight Palestinians in Gaza, forcing families to flee their h",
-    "summary": "Israeli forces kill eight Palestinians in Gaza, forcing families to flee their homes in ongoing military operations.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-09T12:23:46.200Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-08",
-    "title": "Breaking: Global protests mark third anniversary of October 7 Hamas attack, with demonstra",
-    "summary": "Global protests mark third anniversary of October 7 Hamas attack, with demonstrators worldwide calling for a Gaza ceasefire.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-08T03:42:38.983Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-07",
-    "title": "Breaking: Anti-Israel protests erupt across New York City on the third anniversary of Octo",
-    "summary": "Anti-Israel protests erupt across New York City on the third anniversary of October 7; students at Columbia and NYU walk out.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-07T22:32:58.412Z",
       "pipeline": "hourly-scan"
     }
   }

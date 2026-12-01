@@ -1,5 +1,34 @@
 [
   {
+    "date": "2026-12-01",
+    "title": "Rubin LSST Update — Dec 01, 2026",
+    "summary": "Rubin returned to the sky on Nov 26 after eleven nights closed for a camera cooling chiller problem; replacement valve parts went in Nov 25 and passed pressure testing. The Nov 20-26 week logged 234 science visits at 0.78 arcsec median seeing. On Nov 30 the Rubin Science Platform opened the PPDB Preview, with catalogs updated daily from the previous night's observing.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-01T04:40:00.000Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-11-30",
+    "title": "Vera C. Rubin Observatory / LSST Tracker Update — Mon Nov 30, 2026",
+    "summary": "Rubin Science Platform opens Prompt Product Catalog (PPDB) Preview.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-01T04:56:53.688Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-11-27",
     "title": "Rubin LSST Update — Nov 27, 2026",
     "summary": "Rubin returned to early survey operations on Nov 9 after the storm and maintenance, interleaving engineering tests with LSST observing. On Nov 15 the pumped coolant system for the camera electronics lost cooling capacity and LSSTCam was shut down; the camera is reported safe, and troubleshooting continues with no return date given as of Nov 17.",
@@ -12,6 +41,20 @@
       "model": "claude",
       "generatedAt": "2026-11-27T14:30:00.000Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-11-26",
+    "title": "Vera C. Rubin Observatory / LSST Tracker Update — Thu Nov 26, 2026",
+    "summary": "Simonyi was off sky from Nov 15 to the night of Nov 26.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-01T04:56:53.688Z",
+      "pipeline": "ensure-digests"
     }
   },
   {

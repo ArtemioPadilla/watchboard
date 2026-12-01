@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-01",
+    "title": "Trump Presidencies Tracker Update — Dec 1, 2026",
+    "summary": "Nightly review searched the gap days Nov 29, Nov 30 and Dec 1 and found no verifiable Tier 1-2 coverage dated to those days, so no events were added. Existing data and the hero headline were left unchanged.",
+    "sectionsUpdated": [
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-01T04:38:39.340Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-11-29",
     "title": "Trump Presidencies Tracker Update — Nov 29, 2026",
     "summary": "Nightly review found searches returned no verifiable new Tier 1-2 coverage for Nov 22 or Nov 29, so no events were added. A flagged Nov 28 Diversity Visa suspension item was annotated: major outlets reported that pause on Dec 19-20, 2025, so the 2026 date remains unverified. Other sections were left unchanged.",
@@ -755,22 +769,6 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-10-10T16:41:46.913Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-09",
-    "title": "Breaking: A US federal judge ruled that the Trump administration's use of voter data was u",
-    "summary": "A US federal judge ruled that the Trump administration's use of voter data was unlawful, marking a significant legal setback for the administration's election-related data practices.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-09T22:08:11.160Z",
       "pipeline": "hourly-scan"
     }
   }

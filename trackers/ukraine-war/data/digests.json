@@ -1,5 +1,34 @@
 [
   {
+    "date": "2026-12-01",
+    "title": "Ukraine War Update — Dec 01, 2026",
+    "summary": "Zelensky offered to freeze the war along current front lines as a 'very big compromise'; no Russian response was found. He reported over 1,960 attack drones, 1,600 glide bombs and 8 missiles launched by Russia in a week, with at least 10 killed over the weekend. Russia claimed to have downed over 1,000 Ukrainian drones on each of two nights. Sourcing is limited to lower-tier outlets, so figures are unverified.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-01T04:39:14.000Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-11-30",
+    "title": "Ukraine War Tracker Update — Mon Nov 30, 2026",
+    "summary": "Zelensky said Ukraine would accept freezing the war along the current line of contact to open talks, describing it as a very big compromise. Zelensky reported that over the past week Russia launched more than 1,960 attack drones, over 1,600 guided aerial bombs and 8 missiles.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-01T04:56:53.684Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-11-29",
     "title": "Breaking: Zelensky says he is ready to freeze the war along current lines and could accept",
     "summary": "Zelensky says he is ready to freeze the war along current lines and could accept a ceasefire; Kyiv reportedly hits Putin's drone unit",
@@ -762,102 +791,6 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-10-13T22:11:42.021Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-12",
-    "title": "Breaking: Ukraine located and struck rare Russian S-400 air defense launchers that had bee",
-    "summary": "Ukraine located and struck rare Russian S-400 air defense launchers that had been covertly moved from the Kapustin Yar strategic test range, a significant intelligence and strike success.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-12T14:01:43.032Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-11",
-    "title": "Breaking: Trump announced a Russia-Ukraine energy ceasefire agreement, but Zelenskyy said ",
-    "summary": "Trump announced a Russia-Ukraine energy ceasefire agreement, but Zelenskyy said the deal was 'news to me', creating a public contradiction; Zelenskyy later signaled conditional openness to an energy t",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-11T17:10:16.782Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-10",
-    "title": "Breaking: Trump threatens to cut off US intelligence sharing with Kyiv in a dispute over U",
-    "summary": "Trump threatens to cut off US intelligence sharing with Kyiv in a dispute over Ukraine's oil strikes on Russia; Trump also openly demands Zelensky be replaced with a new president willing to end the w",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-10T21:00:54.646Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-09",
-    "title": "Breaking: Trump announced a deal with Putin for Russia to supply diesel to the US, with th",
-    "summary": "Trump announced a deal with Putin for Russia to supply diesel to the US, with the administration easing Russia sanctions to facilitate the arrangement. Ukrainian President Zelenskyy condemned the move",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-09T22:08:44.355Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-08",
-    "title": "Breaking: Zelenskyy makes direct accusation against the US in response to Senator Rubio, a",
-    "summary": "Zelenskyy makes direct accusation against the US in response to Senator Rubio, ahead of new Ukraine peace talks in Miami.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-08T22:45:27.293Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-07",
-    "title": "Breaking: Russia's daily frontline territorial gains in Ukraine have collapsed to their lo",
-    "summary": "Russia's daily frontline territorial gains in Ukraine have collapsed to their lowest rate since mid-2023, according to military analysts.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-07T22:32:31.297Z",
       "pipeline": "hourly-scan"
     }
   }
