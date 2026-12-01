@@ -245,7 +245,7 @@ Contested figures are explicitly flagged with `'yes'`, `'evolving'`, `'heavily'`
 
 | Layer | Technology | Purpose |
 |-------|-----------|---------|
-| Framework | [Astro 5](https://astro.build) | Static site generation + TypeScript |
+| Framework | [Astro 7](https://astro.build) | Static site generation + TypeScript |
 | UI | [React 19](https://react.dev) | Interactive islands (map, timeline, globe) |
 | 3D Globe | [CesiumJS](https://cesium.com) + [Resium](https://resium.reearth.io) | Missile animations, satellites, cinematic mode |
 | 2D Map | [Leaflet](https://leafletjs.com) | Strike arcs, overlays, live flights, AIS ships |
