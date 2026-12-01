@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-11-30T13:06:03.265Z",
+  "generated": "2026-12-01T03:48:52.981Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261201034852-news-google-com-rss-articles-CBMicEFVX3lxTE9VaVJwV3BpRHRGT2g",
+      "timestamp": "2026-12-01T03:48:52.831Z",
+      "tracker": "north-korea",
+      "title": "North Korea’s Kim Jong Un in China for talks with Xi Jinping - Financial Times",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9VaVJwV3BpRHRGT2gzS0hqX2Q5NHVvVVM0eFpVOWhlbkdTcEdLZVo5VlVEWlM5TXRRTXNQbWl4N21ZZlNmOWJoVk1KZlNYOXpDVXRMY25KU25iSVNxWXlFRFBpcG5rRFliRFNMZU5nVmM?oc=5",
+      "source": "google-news-en",
+      "sourceTier": 2,
+      "score": 0.95,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "light",
+      "geo": {
+        "lat": 40.3,
+        "lon": 127.5,
+        "place": "North Korea",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261130130603-bsky-app-profile-apnews-com-post-3n3jrzlpl6u2h",
       "timestamp": "2026-11-30T13:06:03.170Z",
@@ -346,26 +366,6 @@
       "decision": "update",
       "feedOrigin": "bluesky",
       "scanType": "light"
-    },
-    {
-      "id": "20261128021017-www-bbc-co-uk-news-articles-c6ly7jgv7jzdo-at-medium-RSS-at-c",
-      "timestamp": "2026-11-28T02:10:17.102Z",
-      "tracker": "saudi-arabia",
-      "title": "Inside Saudi Arabia, Houthi attacks test kingdom's image of security",
-      "url": "https://www.bbc.co.uk/news/articles/c6ly7jgv7jzdo?at_medium=RSS&at_campaign=rss",
-      "source": "bbc",
-      "sourceTier": 2,
-      "score": 0.95,
-      "severity": "critical",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "light",
-      "geo": {
-        "lat": 23.9,
-        "lon": 45.1,
-        "place": "Saudi Arabia",
-        "method": "gazetteer"
-      }
     }
   ]
 }
