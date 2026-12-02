@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-02",
+    "title": "BTS Tracker Update — Dec 2, 2026",
+    "summary": "No new verified events this run. Searches found only pre-show and cinema-listing coverage of the Kaohsiung dates (Nov 19, 21, 22) and no post-show reports from two independent sources, so no event was added. Bangkok at Rajamangala Stadium (Dec 3, 5, 6 per listings) remains the next stop. Only the meta timestamp was refreshed.",
+    "sectionsUpdated": [
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-02T12:21:47.840Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-01",
     "title": "BTS Tracker Update — Dec 1, 2026",
     "summary": "No new verified events this run. Searches again found only pre-show coverage of the Kaohsiung dates and no post-show reports for Nov 21 and Nov 22 from two independent sources, so no event was added. Bangkok at Rajamangala Stadium remains the next stop per listings. Only the meta timestamp was refreshed.",
@@ -699,20 +713,6 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-09-28T21:00:41.443Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-25",
-    "title": "BTS Tracker Update — Fri Sep 25, 2026",
-    "summary": "Jin Shares Chuseok Update, Teaches His Father to Play MapleStory.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-27T19:31:14.659Z",
       "pipeline": "ensure-digests"
     }
   }
