@@ -1,13 +1,13 @@
 [
   {
     "id": "days-since-founding",
-    "label": "Jours depuis la fondation (927 apr. J.-C.)",
+    "label": "Jours depuis la fondation (927)",
     "value": "401,630",
     "color": "blue",
     "source": "UK Parliament / The National Archives",
     "contested": false,
     "delta": "~1,099 years",
-    "deltaNote": "De l'unification de l'Angleterre par Athelstan en 927 apr. J.-C. au 18 août 2026",
+    "deltaNote": "De l'unification de l'Angleterre par Athelstan en 927 au 18 août 2026",
     "trend": "up",
     "lastUpdated": "2026-08-18"
   },
@@ -30,28 +30,28 @@
     "color": "amber",
     "source": "NHS England, May 2026",
     "contested": false,
-    "contestNote": "Objectif de 18 semaines atteint pour la première fois depuis 2020 ; plus forte réduction mensuelle en 17 ans ; 450 000 personnes de moins attendent plus de 18 semaines par rapport au mois précédent",
+    "contestNote": "Objectif de 18 semaines atteint pour la première fois depuis 2020 ; plus forte baisse mensuelle en 17 ans ; 450 000 personnes de moins en attente depuis plus de 18 semaines par rapport au mois précédent",
     "delta": "-510k",
-    "deltaNote": "En baisse par rapport au pic de 7,62 millions (juin 2024) ; la norme constitutionnelle de 18 semaines est atteinte pour la première fois depuis la pandémie de COVID-19",
+    "deltaNote": "En baisse par rapport au pic de 7,62 millions (juin 2024) ; norme constitutionnelle de 18 semaines atteinte pour la première fois depuis la pandémie de COVID-19",
     "trend": "down",
     "lastUpdated": "2026-05-19"
   },
   {
     "id": "uk-inflation-cpi",
     "label": "Inflation IPC du Royaume-Uni",
-    "value": "3.1%",
+    "value": "3.6%",
     "color": "amber",
-    "source": "Office for National Statistics (ONS), August 2026",
+    "source": "Office for National Statistics (ONS), October 2026",
     "contested": false,
-    "delta": "-8.0pp",
-    "deltaNote": "En baisse par rapport au pic de 11,1 % (oct. 2022), mais en hausse par rapport à 2,9 % en juillet 2026 sous l'effet de la hausse des prix des carburants routiers (essence +9,1 p/litre, diesel +14,2 p/litre) ; 23e mois consécutif au-dessus de la cible de 2 % de la Banque d'Angleterre",
+    "delta": "-7.5pp",
+    "deltaNote": "En baisse par rapport au pic de 11,1 % (oct. 2022) ; en hausse par rapport à 3,5 % en septembre 2026, un plus haut sur un an dû principalement aux prix des carburants",
     "deltaDetail": {
-      "value": 0.2,
+      "value": 0.1,
       "direction": "up",
       "period": "1mo"
     },
     "trend": "up",
-    "lastUpdated": "2026-09-16"
+    "lastUpdated": "2026-11-18"
   },
   {
     "id": "scotland-independence-polling",
@@ -60,7 +60,7 @@
     "color": "amber",
     "source": "What Scotland Thinks / YouGov / Savanta, 2025",
     "contested": true,
-    "contestNote": "Les sondages varient de 45 à 52 % selon la formulation de la question ; second référendum bloqué par le gouvernement britannique",
+    "contestNote": "Les sondages varient de 45 à 52 % selon la formulation de la question ; un second référendum est bloqué par le gouvernement britannique",
     "trend": "stable",
     "lastUpdated": "2026-04-25"
   },
@@ -78,7 +78,7 @@
   },
   {
     "id": "uk-unemployment-rate",
-    "label": "Taux de chômage au Royaume-Uni",
+    "label": "Taux de chômage du Royaume-Uni",
     "value": "4.9%",
     "color": "amber",
     "source": "Office for National Statistics (ONS), April 2026",
@@ -96,7 +96,7 @@
     "source": "Office for National Statistics (ONS) / HM Treasury, 2025",
     "contested": false,
     "delta": "+60pp",
-    "deltaNote": "Doublé par rapport à environ 40 % avant la crise financière de 2008 ; plus haut depuis les années 1960",
+    "deltaNote": "Doublée depuis environ 40 % avant la crise financière de 2008 ; plus haut niveau depuis les années 1960",
     "trend": "up",
     "lastUpdated": "2026-04-25"
   }
