@@ -1,0 +1,189 @@
+[
+  {
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "ukraine-war",
+    "lang": "en",
+    "text": "Russia's defence ministry claims it shot down 852 Ukrainian drones in a massive overnight attack, with deadly impact reported. The 852 figure is a Russian claim, not independently verified.",
+    "hashtags": [
+      "#Ukraine",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/ukraine-war/events/2026-12-02-russia-claims-852-drones-shot-down-20261202?utm_source=x&utm_medium=breaking&utm_campaign=2026-12-02",
+    "image": "https://watchboard.dev/og/ukraine-war/2026-12-02-russia-claims-852-drones-shot-down-20261202.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-02T13:00:00Z",
+    "estimatedCost": 0.02,
+    "threadTweets": null,
+    "judge": {
+      "score": 0.8,
+      "verdict": "REVIEW",
+      "comment": "Event is in tracker data dated 2 Dec and attributed as a Russian claim. The tracker digest does not name the issuing body, so a human should confirm the attribution wording.",
+      "factChecks": [
+        {
+          "claim": "Russia claims 852 Ukrainian drones shot down",
+          "status": "verified",
+          "source": "ukraine-war event russia-claims-852-drones-shot-down-20261202 (2026-12-02)"
+        },
+        {
+          "claim": "Overnight massive attack with deadly impact reported",
+          "status": "verified",
+          "source": "ukraine-war digest 2026-12-02"
+        },
+        {
+          "claim": "Russia's defence ministry as the source of the claim",
+          "status": "warning",
+          "source": "Digest says 'Russia claims'; the ministry is not named in the data provided"
+        }
+      ]
+    },
+    "id": "e670dd5a-db2b-4c72-a515-ac3b4d1df477",
+    "tweetId": null,
+    "postedAt": null,
+    "status": "pending_review"
+  },
+  {
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "israel-palestine",
+    "lang": "en",
+    "text": "Israeli forces dismantled six illegal settler outposts in the West Bank and arrested 13 people, following global outrage over attacks on churches. A day earlier, settlers set fire to a church in a Palestinian Christian village.",
+    "hashtags": [
+      "#WestBank",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/israel-palestine/events/2026-12-02-idf-dismantles-six-settler-outposts-arrests-13-dec-2?utm_source=x&utm_medium=breaking&utm_campaign=2026-12-02",
+    "image": "https://watchboard.dev/og/israel-palestine/2026-12-02-idf-dismantles-six-settler-outposts-arrests-13-dec-2.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-02T18:00:00Z",
+    "estimatedCost": 0.02,
+    "threadTweets": null,
+    "judge": {
+      "score": 0.85,
+      "verdict": "PUBLISH",
+      "comment": "Both events are in the tracker (1 Dec church arson, 2 Dec outposts and arrests). Figures match the event title and digest.",
+      "factChecks": [
+        {
+          "claim": "Six settler outposts dismantled",
+          "status": "verified",
+          "source": "israel-palestine event idf-dismantles-six-settler-outposts-arrests-13-dec-2 (2026-12-02)"
+        },
+        {
+          "claim": "13 arrests",
+          "status": "verified",
+          "source": "israel-palestine event 2026-12-02"
+        },
+        {
+          "claim": "Settlers set fire to a church in a Palestinian Christian village the day before",
+          "status": "verified",
+          "source": "israel-palestine event settlers-torch-church-palestinian-christian-village-dec-1 (2026-12-01)"
+        },
+        {
+          "claim": "Followed global outrage over attacks on churches",
+          "status": "verified",
+          "source": "israel-palestine digest 2026-12-02"
+        }
+      ]
+    },
+    "id": "6e9d7048-be16-4ade-88a5-e5819ee50063",
+    "tweetId": null,
+    "postedAt": null,
+    "status": "auto_approved"
+  },
+  {
+    "type": "contested",
+    "voice": "analyst",
+    "tracker": "russian-fuel-crisis",
+    "lang": "en",
+    "text": "How much Russian refining capacity is disabled? Ukraine's General Staff said 42.74% in July 2026. The IEA said losses were 'more than 20%' at peak. Reuters reported national oil processing fell only 3-6%, as undamaged refineries offset losses.",
+    "hashtags": [
+      "#Russia",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/russian-fuel-crisis/?utm_source=x&utm_medium=contested&utm_campaign=2026-12-02",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-02T22:00:00Z",
+    "estimatedCost": 0.01,
+    "threadTweets": null,
+    "judge": {
+      "score": 0.75,
+      "verdict": "REVIEW",
+      "comment": "Contested types never auto-approve. All three figures come from the tracker's disputes section; only the Ukrainian figure carries an explicit date, and the Reuters and IEA as-of dates are not given.",
+      "factChecks": [
+        {
+          "claim": "Ukraine General Staff: 42.74% disabled in July 2026",
+          "status": "verified",
+          "source": "russian-fuel-crisis unresolved disputes"
+        },
+        {
+          "claim": "IEA: losses 'more than 20%' at peak",
+          "status": "verified",
+          "source": "russian-fuel-crisis unresolved disputes"
+        },
+        {
+          "claim": "Reuters: national oil processing fell only 3-6%",
+          "status": "verified",
+          "source": "russian-fuel-crisis unresolved disputes"
+        },
+        {
+          "claim": "As-of dates for IEA and Reuters figures",
+          "status": "unverifiable",
+          "source": "Not stated in the data provided"
+        }
+      ]
+    },
+    "id": "80d8efa3-d4ef-4ce1-a32a-2bc8d5d7aaaf",
+    "tweetId": null,
+    "postedAt": null,
+    "status": "pending_review"
+  },
+  {
+    "type": "contested",
+    "voice": "analyst",
+    "tracker": "sudan-conflict",
+    "lang": "en",
+    "text": "How many have died in Sudan's war? The UN's direct count of violent deaths is 27,000+ (OCHA/WHO, Dec 2024), widely seen as a severe undercount. The US special envoy's high estimate is 400,000. Watchboard's working figure: 150,000+.",
+    "hashtags": [
+      "#Sudan",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/sudan-conflict/?utm_source=x&utm_medium=contested&utm_campaign=2026-12-02",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-02T22:00:00Z",
+    "estimatedCost": 0.01,
+    "threadTweets": null,
+    "judge": {
+      "score": 0.72,
+      "verdict": "REVIEW",
+      "comment": "Contested types never auto-approve. The range comes from the tracker's frozen/disputed figures, but the envoy estimate has no as-of date in the data, so a human should add one or confirm it before posting.",
+      "factChecks": [
+        {
+          "claim": "UN-documented violent deaths 27,000+ (UN OCHA / WHO Dec 2024)",
+          "status": "verified",
+          "source": "sudan-conflict disputed figures"
+        },
+        {
+          "claim": "US special envoy high estimate 400,000",
+          "status": "verified",
+          "source": "sudan-conflict disputed figures"
+        },
+        {
+          "claim": "Tracker estimate 150,000+",
+          "status": "verified",
+          "source": "sudan-conflict KPI Estimated Deaths"
+        },
+        {
+          "claim": "As-of date for the envoy estimate",
+          "status": "unverifiable",
+          "source": "Not stated in the data provided"
+        }
+      ]
+    },
+    "id": "09bc0f25-aa1c-41c9-8ac3-1db1567a8efa",
+    "tweetId": null,
+    "postedAt": null,
+    "status": "pending_review"
+  }
+]
