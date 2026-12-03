@@ -1,0 +1,227 @@
+[
+  {
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "ukraine-war",
+    "lang": "en",
+    "text": "Four people were killed in a Russian attack on a Kyiv shopping centre on 3 December. The day before, Russia's defence ministry claimed it shot down 852 Ukrainian drones overnight; that figure is Russia's claim and is not independently verified.",
+    "hashtags": [
+      "#Ukraine",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/ukraine-war/events/2026-12-03-kyiv-shopping-centre-strike-20261203?utm_source=x&utm_medium=breaking&utm_campaign=2026-12-03",
+    "image": "https://watchboard.dev/og/ukraine-war/2026-12-03-kyiv-shopping-centre-strike-20261203.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-03T16:53:00Z",
+    "estimatedCost": 0.02,
+    "threadTweets": null,
+    "judge": {
+      "score": 0.8,
+      "verdict": "PUBLISH",
+      "comment": "Event is in tracker data for Dec 3; the drone figure is explicitly attributed as a Russian claim. Attribution of the claim to the defence ministry is inferred, so a quick human check is reasonable.",
+      "factChecks": [
+        {
+          "claim": "Four killed in Russian attack on Kyiv shopping centre, 3 Dec",
+          "status": "verified",
+          "source": "ukraine-war event kyiv-shopping-centre-strike-20261203"
+        },
+        {
+          "claim": "Russia claims 852 Ukrainian drones shot down overnight (2 Dec)",
+          "status": "verified",
+          "source": "ukraine-war event russia-claims-852-drones-shot-down-20261202"
+        },
+        {
+          "claim": "Claim made by Russia's defence ministry",
+          "status": "warning",
+          "source": "event title says 'Russia claims'; specific ministry not stated in provided data"
+        }
+      ]
+    },
+    "id": "101a1f46-7ae6-4039-9c38-072e8d36b3a8",
+    "tweetId": null,
+    "postedAt": null,
+    "status": "pending_review"
+  },
+  {
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "ukraine-war",
+    "lang": "es",
+    "text": "Cuatro personas murieron en un ataque ruso contra un centro comercial de Kyiv el 3 de diciembre. Un día antes, Rusia afirmó haber derribado 852 drones ucranianos durante la noche; la cifra es una afirmación rusa, no verificada de forma independiente.",
+    "hashtags": [
+      "#Ucrania",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/ukraine-war/events/2026-12-03-kyiv-shopping-centre-strike-20261203?utm_source=x&utm_medium=breaking&utm_campaign=2026-12-03",
+    "image": "https://watchboard.dev/og/ukraine-war/2026-12-03-kyiv-shopping-centre-strike-20261203.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-03T19:53:00Z",
+    "estimatedCost": 0.02,
+    "threadTweets": null,
+    "judge": {
+      "score": 0.78,
+      "verdict": "REVIEW",
+      "comment": "Spanish version of the Kyiv breaking tweet; same facts and attribution.",
+      "factChecks": [
+        {
+          "claim": "Four killed in Russian attack on Kyiv shopping centre, 3 Dec",
+          "status": "verified",
+          "source": "ukraine-war event kyiv-shopping-centre-strike-20261203"
+        },
+        {
+          "claim": "Russia claims 852 Ukrainian drones shot down overnight (2 Dec)",
+          "status": "verified",
+          "source": "ukraine-war event russia-claims-852-drones-shot-down-20261202"
+        }
+      ]
+    },
+    "id": "e25c637c-bd43-4069-8774-8667829ccea4",
+    "tweetId": null,
+    "postedAt": null,
+    "status": "pending_review"
+  },
+  {
+    "type": "contested",
+    "voice": "analyst",
+    "tracker": "russian-fuel-crisis",
+    "lang": "en",
+    "text": "How much Russian refining capacity is disabled? Ukraine's General Staff said 42.74% in July 2026. The IEA said losses were \"more than 20%\" at peak. Reuters reported national oil processing fell only 3-6%, as undamaged refineries offset losses. Three sources, three answers.",
+    "hashtags": [
+      "#Russia",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/russian-fuel-crisis/?utm_source=x&utm_medium=contested&utm_campaign=2026-12-03",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-03T22:53:00Z",
+    "estimatedCost": 0.01,
+    "threadTweets": null,
+    "judge": {
+      "score": 0.84,
+      "verdict": "REVIEW",
+      "comment": "All three figures come straight from the tracker's unresolved dispute. Contested types never auto-approve, so human review is expected.",
+      "factChecks": [
+        {
+          "claim": "Ukraine General Staff: 42.74% disabled, July 2026",
+          "status": "verified",
+          "source": "russian-fuel-crisis unresolved dispute 'How much Russian refining capacity...'"
+        },
+        {
+          "claim": "IEA: losses 'more than 20%' at peak",
+          "status": "verified",
+          "source": "russian-fuel-crisis unresolved dispute"
+        },
+        {
+          "claim": "Reuters: national oil processing fell only 3-6%",
+          "status": "verified",
+          "source": "russian-fuel-crisis unresolved dispute"
+        }
+      ]
+    },
+    "id": "7eed7365-a487-4277-8988-a992f5bae588",
+    "tweetId": null,
+    "postedAt": null,
+    "status": "pending_review"
+  },
+  {
+    "type": "data_viz",
+    "voice": "analyst",
+    "tracker": "ebola-outbreak",
+    "lang": "en",
+    "text": "ECDC's 26 Nov update (data through 24 Nov) puts the DRC Ebola outbreak at 12,021 confirmed cases and 5,904 deaths. That is +517 cases and +274 deaths since the 19 Nov update. Ituri: 8,140 cases. Nord-Kivu: 3,181.",
+    "hashtags": [
+      "#Ebola",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/ebola-outbreak/?utm_source=x&utm_medium=data_viz&utm_campaign=2026-12-03",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-03T18:00:00Z",
+    "estimatedCost": 0.01,
+    "threadTweets": null,
+    "judge": {
+      "score": 0.78,
+      "verdict": "REVIEW",
+      "comment": "Figures match the digest and cite ECDC with as-of dates. The tracker also lists a lower lab-confirmed KPI (8,088) and a media report of 6,000+ deaths, so the counting basis should be checked by a human.",
+      "factChecks": [
+        {
+          "claim": "12,021 confirmed cases in DRC (ECDC, data through 24 Nov)",
+          "status": "verified",
+          "source": "ebola-outbreak digest and KPIs"
+        },
+        {
+          "claim": "5,904 deaths in DRC",
+          "status": "verified",
+          "source": "ebola-outbreak digest and KPIs"
+        },
+        {
+          "claim": "+517 cases, +274 deaths vs 19 Nov update",
+          "status": "verified",
+          "source": "ebola-outbreak digest"
+        },
+        {
+          "claim": "Ituri 8,140; Nord-Kivu 3,181",
+          "status": "verified",
+          "source": "ebola-outbreak digest"
+        },
+        {
+          "claim": "Consistency with lab-confirmed KPI of 8,088",
+          "status": "warning",
+          "source": "different counting basis in tracker KPIs"
+        }
+      ]
+    },
+    "id": "4b99b4cd-8408-4601-8dea-cc162c7019ab",
+    "tweetId": null,
+    "postedAt": null,
+    "status": "pending_review"
+  },
+  {
+    "type": "contested",
+    "voice": "analyst",
+    "tracker": "lebanon-war-2026",
+    "lang": "en",
+    "text": "Lebanon's Health Ministry counts 4,386 dead since 2 March, with no split between civilians and fighters. Israel puts Hezbollah's losses at roughly 1,700-2,500. Hezbollah publishes no totals. The combatant share of the toll is unresolved.",
+    "hashtags": [
+      "#Lebanon",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/lebanon-war-2026/?utm_source=x&utm_medium=contested&utm_campaign=2026-12-03",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-03T22:00:00Z",
+    "estimatedCost": 0.01,
+    "threadTweets": null,
+    "judge": {
+      "score": 0.8,
+      "verdict": "REVIEW",
+      "comment": "Figures and attributions come from the tracker's frozen-figures and dispute data. The Israeli estimate is attributed to Israel; the tracker's frozen-figures row also lists IDF/independent estimates, which is a minor attribution mismatch.",
+      "factChecks": [
+        {
+          "claim": "4,386 killed since 2 March (Lebanese Ministry of Public Health)",
+          "status": "verified",
+          "source": "lebanon-war-2026 disputed figures"
+        },
+        {
+          "claim": "No civilian/combatant split in ministry count",
+          "status": "verified",
+          "source": "lebanon-war-2026 disputed figures"
+        },
+        {
+          "claim": "Israel: ~1,700-2,500 Hezbollah killed",
+          "status": "verified",
+          "source": "lebanon-war-2026 unresolved dispute"
+        },
+        {
+          "claim": "Hezbollah publishes no totals",
+          "status": "verified",
+          "source": "lebanon-war-2026 disputed figures"
+        }
+      ]
+    },
+    "id": "16b76354-50ab-4c9e-a938-b7e15523aa0e",
+    "tweetId": null,
+    "postedAt": null,
+    "status": "pending_review"
+  }
+]
