@@ -102,14 +102,19 @@
   {
     "id": "petrol-station-availability",
     "label": "Nationwide petrol station availability",
-    "value": "28% of stations",
+    "value": "49% of stations",
     "color": "red",
-    "source": "Gdebenz monitoring app via Euronews, Aug 20 2026",
+    "source": "Driver reports via United24 Media / Moscow Times, Dec 1 2026",
     "contested": false,
-    "delta": "-13pp",
-    "deltaNote": "Down from 41% a week earlier; AI-92 available at just 1 in 10 Moscow stations per Yandex Fuel",
+    "delta": "-41pp",
+    "deltaNote": "Down from 90% on Nov 10 to 49% on Nov 29",
     "trend": "down",
-    "lastUpdated": "2026-08-21T00:00:00Z"
+    "lastUpdated": "2026-12-01T00:00:00Z",
+    "deltaDetail": {
+      "value": -41,
+      "direction": "down",
+      "period": "since Nov 10"
+    }
   },
   {
     "id": "regions-under-rationing",

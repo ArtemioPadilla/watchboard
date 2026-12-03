@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-03",
+    "title": "Russian Fuel Crisis Tracker Update — Dec 03, 2026",
+    "summary": "Gazprom Neft capped gasoline purchases network-wide on Dec 1, with driver-reported station availability down to 49% from 90% on Nov 10. Russia extended its jet fuel export ban through March 31, 2027. Both items rest on single secondary reports and are marked accordingly.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-03T16:27:57.649Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-02",
     "title": "Russian Fuel Crisis Tracker Update — Dec 02, 2026",
     "summary": "Review of Nov 25-Dec 2 found no new events meeting the two-source confirmation threshold. Searches returned only older coverage of the summer and November refinery strike waves and regional sales caps already recorded. No data sections were changed.",
@@ -684,20 +700,6 @@
       "model": "claude",
       "generatedAt": "2026-09-18T18:23:44Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-09-17",
-    "title": "Russian Fuel Crisis Tracker Update — Thu Sep 17, 2026",
-    "summary": "A Ukrainian drone attack overnight on Sept 16-17 hit the primary oil distillation unit at the Slavneft-YANOS refinery in Yaroslavl, sparking a large fire, regional governor Mikhail Yevraev confirmed.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-18T19:03:56.870Z",
-      "pipeline": "ensure-digests"
     }
   }
 ]

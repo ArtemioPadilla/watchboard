@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-03",
+    "title": "Ebola Outbreak Tracker Update — Dec 03, 2026",
+    "summary": "ECDC's 26 November update puts DRC at 12,021 confirmed cases and 5,904 deaths (data through 24 November), up 517 cases and 274 deaths from the 19 November update. Ituri has 8,140 cases and Nord-Kivu 3,181. Kenya reports nine confirmed cases with two deaths. A gap-day event for 26 November was added.",
+    "sectionsUpdated": [
+      "kpis",
+      "events",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-03T16:25:24.000Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-02",
     "title": "Breaking: MSF responds to introduction of ChAdOx1 BDBV vaccine into the Tumaini trial in D",
     "summary": "MSF responds to introduction of ChAdOx1 BDBV vaccine into the Tumaini trial in DR Congo",
@@ -87,6 +103,20 @@
       "model": "claude",
       "generatedAt": "2026-11-27T22:36:47.000Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-11-26",
+    "title": "Ebola Outbreak Tracker Update — Thu Nov 26, 2026",
+    "summary": "ECDC's 26 November update reports 12,021 confirmed cases and 5,904 deaths in the DRC (data through 24 November), 517 more cases and 274 more deaths than the 19 November update.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-03T16:46:30.389Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -726,34 +756,6 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-10-08T12:37:55.266Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-07",
-    "title": "Ebola Outbreak Tracker Update — Oct 7, 2026",
-    "summary": "No newer dated official figures than the 2 October totals (8,397 confirmed cases, 4,044 deaths) were found; the latest independent report located (UKHSA, 27 September) lists 8,116 confirmed DRC cases and 3,924 deaths. Searches could not independently corroborate the 6 October Kenya death reported by the hourly scan, so that event was left as-is and no further data was added. Uganda's outbreak was declared over on 27 August.",
-    "sectionsUpdated": [],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-07T19:52:18.096Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-06",
-    "title": "Breaking: Kenya confirms its first-ever Ebola death from a case imported from the Democrat",
-    "summary": "Kenya confirms its first-ever Ebola death from a case imported from the Democratic Republic of Congo, prompting regional health alerts; Reuters and local outlets both confirm the fatality and the DRC ",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-06T12:35:30.247Z",
       "pipeline": "hourly-scan"
     }
   }
