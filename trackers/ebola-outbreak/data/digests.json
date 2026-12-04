@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-04",
+    "title": "Ebola Outbreak Tracker Update — Dec 04, 2026",
+    "summary": "No newer official figures were found beyond ECDC's 26 November update (12,021 confirmed cases and 5,904 deaths in the DRC, data through 24 November). Existing KPIs and events were left unchanged. Gap days could not be filled because no corroborated events with 2+ sources were found.",
+    "sectionsUpdated": [
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-04T21:54:56.000Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-03",
     "title": "Ebola Outbreak Tracker Update — Dec 03, 2026",
     "summary": "ECDC's 26 November update puts DRC at 12,021 confirmed cases and 5,904 deaths (data through 24 November), up 517 cases and 274 deaths from the 19 November update. Ituri has 8,140 cases and Nord-Kivu 3,181. Kenya reports nine confirmed cases with two deaths. A gap-day event for 26 November was added.",
@@ -740,22 +754,6 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-10-09T12:24:10.128Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-08",
-    "title": "Breaking: Total Ebola deaths surpass 4,100 as Kenya confirms its first imported Bundibugyo",
-    "summary": "Total Ebola deaths surpass 4,100 as Kenya confirms its first imported Bundibugyo strain case — new variant spread to East Africa.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-08T12:37:55.266Z",
       "pipeline": "hourly-scan"
     }
   }

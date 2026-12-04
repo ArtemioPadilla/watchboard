@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-04",
+    "title": "Sudan Civil War Tracker Update — Dec 4, 2026",
+    "summary": "Backfilled Nov 24: suspected RSF drone strikes on Ed Damazin and Roseires in Blue Nile killed at least 19 civilians per Emergency Lawyers (14 per a local initiative), with Roseires dam and power facilities reportedly hit. Analysts cited by The National say the RSF is making modest gains near Blue Nile border towns while the army pushes the RSF out of western Kordofan. No ceasefire progress was reported.",
+    "sectionsUpdated": [
+      "timeline",
+      "mapPoints",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-04T21:58:39.000Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-03",
     "title": "Sudan Civil War Tracker Update — Dec 3, 2026",
     "summary": "Searches for Nov 26-Dec 3 found no new dated reporting on the SAF-RSF war from two independent sources; the latest coverage located remains Al Jazeera (Nov 14) on the army-led offensive that broke the RSF siege of El Obeid, and late-October Darfur and Blue Nile drone strikes. No events, map entries or figures were added.",
@@ -684,20 +700,6 @@
       "model": "claude",
       "generatedAt": "2026-10-03T19:00:00.000Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-02",
-    "title": "Sudan Civil War Tracker Update — Fri Oct 2, 2026",
-    "summary": "Army Says It Captured RSF Stronghold of al-Mazroub in North Kordofan.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-10-03T18:23:17.332Z",
-      "pipeline": "ensure-digests"
     }
   }
 ]

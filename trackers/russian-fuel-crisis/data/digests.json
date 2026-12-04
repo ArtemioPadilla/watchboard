@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-04",
+    "title": "Russian Fuel Crisis Tracker Update — Dec 04, 2026",
+    "summary": "Review of Nov 27-Dec 4 found no new events meeting the two-source confirmation threshold. Searches returned only coverage already recorded: the Gazprom Neft gasoline purchase caps and the 49% station availability figure from Dec 1. No data sections were changed.",
+    "sectionsUpdated": [],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-04T21:57:15.720Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-03",
     "title": "Russian Fuel Crisis Tracker Update — Dec 03, 2026",
     "summary": "Gazprom Neft capped gasoline purchases network-wide on Dec 1, with driver-reported station availability down to 49% from 90% on Nov 10. Russia extended its jet fuel export ban through March 31, 2027. Both items rest on single secondary reports and are marked accordingly.",
@@ -682,24 +694,6 @@
       "method": "heuristic",
       "generatedAt": "2026-09-20T18:36:57.941Z",
       "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-18",
-    "title": "Russian Fuel Crisis Tracker Update — Fri Sep 18, 2026",
-    "summary": "A drone strike overnight Sept 16-17 sparked a major fire at the Slavneft-YANOS refinery in Yaroslavl, one of Russia's five largest, closing a section of the M-8 highway to Moscow — its ninth strike of the year. The update also folds in the second Saratov strike (Sept 11), the Slavyansk-on-Kuban/Taneco strikes (Sept 13), and the Syzran refinery's total loss of distillation capacity plus Reuters' finding that three of Russia's six largest diesel refineries are now halted or curtailed (Sept 15). New KPIs track that half of the top-6 diesel refineries are down and that AI-92/AI-95 gasoline is now unavailable at 45%/53% of stations nationwide, up sharply from late August.",
-    "sectionsUpdated": [
-      "events",
-      "timeline",
-      "kpis",
-      "mapPoints"
-    ],
-    "source": "daily",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-09-18T18:23:44Z",
-      "pipeline": "update-data"
     }
   }
 ]
