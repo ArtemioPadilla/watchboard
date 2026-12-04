@@ -1,0 +1,141 @@
+[
+  {
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "hormuz-food-security-crisis",
+    "lang": "en",
+    "text": "Iran's IRGC claims an oil tanker exploded during a ship-to-ship transfer in the Strait of Hormuz. The claim was reported by Roya News and is unverified. Separately, oil is down about 20% from its Hormuz-war peak despite continued shipping attacks.",
+    "hashtags": [
+      "#Hormuz",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/hormuz-food-security-crisis/events/2026-12-04-irgc-claims-tanker-explosion-hormuz-ship-to-ship-dec-4-2026?utm_source=x&utm_medium=breaking&utm_campaign=2026-12-04",
+    "image": "https://watchboard.dev/og/hormuz-food-security-crisis/2026-12-04-irgc-claims-tanker-explosion-hormuz-ship-to-ship-dec-4-2026.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-05T01:19:00Z",
+    "estimatedCost": 0.02,
+    "threadTweets": null,
+    "judge": {
+      "score": 0.8,
+      "verdict": "REVIEW",
+      "comment": "Claim is clearly attributed and flagged unverified, but rests on a single outlet relaying an IRGC statement.",
+      "factChecks": [
+        {
+          "claim": "IRGC claims tanker exploded during ship-to-ship transfer",
+          "status": "verified",
+          "source": "hormuz tracker digest and event irgc-claims-tanker-explosion-hormuz-ship-to-ship-dec-4-2026"
+        },
+        {
+          "claim": "Reported by Roya News; unverified",
+          "status": "verified",
+          "source": "hormuz tracker digest"
+        },
+        {
+          "claim": "Oil down about 20% from Hormuz-war peak",
+          "status": "verified",
+          "source": "event oil-prices-fall-20pct-from-hormuz-war-peak-dec-4-2026"
+        }
+      ]
+    },
+    "id": "a25951a9-994a-4fa4-b845-eafcd66ac1d9",
+    "tweetId": null,
+    "postedAt": null,
+    "status": "pending_review"
+  },
+  {
+    "type": "contested",
+    "voice": "analyst",
+    "tracker": "russian-fuel-crisis",
+    "lang": "en",
+    "text": "How much Russian refining is disabled? Ukraine's General Staff said 42.74% (July 2026). The IEA said losses were 'more than 20%' at peak. Reuters reported national oil processing fell only 3-6%, as undamaged refineries offset losses. Different measures, different answers.",
+    "hashtags": [
+      "#Russia",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/russian-fuel-crisis/?utm_source=x&utm_medium=contested&utm_campaign=2026-12-04",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-05T04:19:00Z",
+    "estimatedCost": 0.01,
+    "threadTweets": null,
+    "judge": {
+      "score": 0.78,
+      "verdict": "REVIEW",
+      "comment": "Contested types never auto-approve. Both sides attributed; IEA and Reuters as-of dates are not given in the tracker data.",
+      "factChecks": [
+        {
+          "claim": "Ukraine's General Staff put disabled capacity at 42.74% in July 2026",
+          "status": "verified",
+          "source": "russian-fuel-crisis unresolved disputes"
+        },
+        {
+          "claim": "IEA said losses were 'more than 20%' at peak",
+          "status": "verified",
+          "source": "russian-fuel-crisis unresolved disputes"
+        },
+        {
+          "claim": "Reuters reported national oil processing fell only 3-6%",
+          "status": "verified",
+          "source": "russian-fuel-crisis unresolved disputes"
+        },
+        {
+          "claim": "IEA and Reuters as-of dates",
+          "status": "warning",
+          "source": "dates not stated in tracker data"
+        }
+      ]
+    },
+    "id": "c5fa8510-1858-4ecb-88e1-6a2c15994675",
+    "tweetId": null,
+    "postedAt": null,
+    "status": "pending_review"
+  },
+  {
+    "type": "digest",
+    "voice": "analyst",
+    "tracker": "gaza-war",
+    "lang": "en",
+    "text": "UNRWA's acting chief says the agency dismissed 70 Gaza staff over the risk of Israeli attacks, after Israel flagged 100 employees in 2024. 23 of the remaining 30 on the list have reportedly been killed. Dismissed workers staged a sit-in in Khan Younis.",
+    "hashtags": [
+      "#Gaza",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/gaza-war/?utm_source=x&utm_medium=digest&utm_campaign=2026-12-04",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-05T07:19:00Z",
+    "estimatedCost": 0.01,
+    "threadTweets": null,
+    "judge": {
+      "score": 0.82,
+      "verdict": "REVIEW",
+      "comment": "Attributed to UNRWA's acting chief; the 'reportedly killed' figure is secondhand and should be checked before posting.",
+      "factChecks": [
+        {
+          "claim": "UNRWA dismissed 70 Gaza staff over risk of Israeli attacks",
+          "status": "verified",
+          "source": "event unrwa-fires-70-gaza-workers-dec-3-2026"
+        },
+        {
+          "claim": "Israel flagged 100 employees in 2024",
+          "status": "verified",
+          "source": "gaza-war digest"
+        },
+        {
+          "claim": "23 of remaining 30 reportedly killed",
+          "status": "verified",
+          "source": "gaza-war digest (reported)"
+        },
+        {
+          "claim": "Sit-in in Khan Younis",
+          "status": "verified",
+          "source": "gaza-war digest"
+        }
+      ]
+    },
+    "id": "18103cac-d52e-466e-b675-8a39987c5c82",
+    "tweetId": null,
+    "postedAt": null,
+    "status": "pending_review"
+  }
+]
