@@ -14,15 +14,19 @@
   {
     "id": "kpi-confirmed-cases-national",
     "label": "Lab-Confirmed Cases (Season, Since May 1)",
-    "value": "19,883",
+    "value": "20,996",
     "color": "red",
     "source": "CDC",
     "contested": false,
-    "delta": "+288",
-    "deltaDetail": { "value": 288, "direction": "up", "period": "7d" },
-    "deltaNote": "since Sept 8 (19,595); CDC says this Sept 15 refresh is its last scheduled weekly update as new infections decline",
+    "delta": "+1,113",
+    "deltaDetail": {
+      "value": 1113,
+      "direction": "up",
+      "period": "since Sept 15"
+    },
+    "deltaNote": "CDC's Oct 23 refresh (season May 1–Aug 31): 20,996 lab-confirmed cases, up from 19,883 on Sept 15",
     "trend": "up",
-    "lastUpdated": "2026-09-15T00:00:00Z"
+    "lastUpdated": "2026-10-23T00:00:00Z"
   },
   {
     "id": "kpi-unattributed-cases",
@@ -32,7 +36,11 @@
     "source": "CDC / Marler Blog",
     "contested": false,
     "delta": "-1,137",
-    "deltaDetail": { "value": -1137, "direction": "down", "period": "7d" },
+    "deltaDetail": {
+      "value": -1137,
+      "direction": "down",
+      "period": "7d"
+    },
     "deltaNote": "down from 8,137 the prior week as 1,137 cases were reclassified through completed patient interviews; only 312 have an open FDA investigative file",
     "trend": "down",
     "lastUpdated": "2026-09-15T00:00:00Z"
@@ -71,7 +79,11 @@
     "contested": true,
     "contestNote": "Michigan's own state dashboard separately reported 14,277 cumulative cases as of Aug 20 using a broader counting methodology. CDC and FDA declared this specific multistate outbreak over Sept 11, 2026, though the season-wide surveillance total (separate KPI) continues.",
     "delta": "+1,425",
-    "deltaDetail": { "value": 1425, "direction": "up", "period": "since Aug 27" },
+    "deltaDetail": {
+      "value": 1425,
+      "direction": "up",
+      "period": "since Aug 27"
+    },
     "deltaNote": "since Aug 27 (11,458); outbreak declared over Sept 11 at 21 states, final count 12,883",
     "trend": "stable",
     "lastUpdated": "2026-09-11T00:00:00Z"
@@ -84,7 +96,11 @@
     "source": "CDC",
     "contested": false,
     "delta": "+75",
-    "deltaDetail": { "value": 75, "direction": "up", "period": "since Aug 27" },
+    "deltaDetail": {
+      "value": 75,
+      "direction": "up",
+      "period": "since Aug 27"
+    },
     "deltaNote": "since Aug 27 (495); final figure as outbreak declared over Sept 11",
     "trend": "stable",
     "lastUpdated": "2026-09-11T00:00:00Z"
@@ -109,7 +125,11 @@
     "source": "CDC",
     "contested": false,
     "delta": "+1",
-    "deltaDetail": { "value": 1, "direction": "up", "period": "since Aug 27" },
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Aug 27"
+    },
     "deltaNote": "up from 20 states since Aug 27; final count as outbreak declared over Sept 11",
     "trend": "stable",
     "lastUpdated": "2026-09-11T00:00:00Z"

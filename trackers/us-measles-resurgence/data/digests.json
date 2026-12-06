@@ -1,5 +1,49 @@
 [
   {
+    "date": "2026-12-06",
+    "title": "US Measles Resurgence Tracker Update — Dec 06, 2026",
+    "summary": "CDC's Dec 4 update counts 6,943 confirmed 2026 cases, up 904 from 6,039 over a nine-day span. CDC lists 12 measles-associated deaths, up from 9, with state tallies higher. 43 outbreaks and 47 jurisdictions are recorded; Minnesota has 245 cases.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-06T23:00:00.000Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-04",
+    "title": "US Measles Resurgence Tracker Update — Fri Dec 4, 2026",
+    "summary": "CDC's Dec 4 update (data through Dec 3) counts 6,943 confirmed US cases, +904 from 6,039; the span covers nine days because of the holiday-shortened prior report.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-06T22:11:32.953Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "title": "US Measles Resurgence Tracker Update — Tue Dec 1, 2026",
+    "summary": "CDC's count of 2026 measles-associated deaths rose to 12 (from 9) in its Dec 1 update; Wisconsin reported its fourth fatality.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-06T22:11:32.953Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-11-28",
     "title": "Breaking: Pennsylvania races to stem measles outbreak as Amish wedding season draws crowds",
     "summary": "Pennsylvania races to stem measles outbreak as Amish wedding season draws crowds",

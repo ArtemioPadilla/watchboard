@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-06",
+    "title": "Sudan Civil War Tracker Update — Dec 6, 2026",
+    "summary": "Searches surfaced Sudan Tribune reports of army claims of repelling an RSF/SPLM-N attack near Ed Damazin, an RSF drone strike on Wad al-Mahi in Blue Nile, an army strike on a cargo plane at Nyala airport, and army warnings of RSF buildups near Gedaref. Sudan Tribune returned HTTP 403 for direct fetch, so exact dates, a second independent source and verified thumbnails could not be confirmed; no events or map entries were added. No ceasefire progress was reported.",
+    "sectionsUpdated": [
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-06T21:48:30.635Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-04",
     "title": "Sudan Civil War Tracker Update — Dec 4, 2026",
     "summary": "Backfilled Nov 24: suspected RSF drone strikes on Ed Damazin and Roseires in Blue Nile killed at least 19 civilians per Emergency Lawyers (14 per a local initiative), with Roseires dam and power facilities reportedly hit. Analysts cited by The National say the RSF is making modest gains near Blue Nile border towns while the army pushes the RSF out of western Kordofan. No ceasefire progress was reported.",
@@ -684,22 +698,6 @@
       "model": "claude",
       "generatedAt": "2026-10-04T11:37:01.146Z",
       "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-03",
-    "title": "Sudan Civil War Tracker Update — Oct 3, 2026",
-    "summary": "The Sudanese army announced on October 2 that it captured al-Mazroub, which it called the RSF's largest stronghold in North Kordofan, reporting RSF casualties and heavy vehicle losses. The claim is army-sourced and not independently confirmed. Army officials say the advance aims to cut RSF supply lines between North and West Kordofan. No ceasefire is in place.",
-    "sectionsUpdated": [
-      "events",
-      "map-points",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-03T19:00:00.000Z",
-      "pipeline": "update-data"
     }
   }
 ]

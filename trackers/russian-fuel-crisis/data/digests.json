@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-06",
+    "title": "Russian Fuel Crisis Tracker Update — Dec 06, 2026",
+    "summary": "Added a Dec 2 Reuters report that Russian gasoline output fell 24% in November to about 2.5 million tonnes, roughly 20% below domestic demand, after drone strikes on 16 refineries between Oct 30 and Nov 25. Crude processing was cut an estimated 45% by mid-November and sea imports of motor fuel reached 370,000 tonnes. Figures are industry estimates.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-06T21:47:42.000Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-04",
     "title": "Russian Fuel Crisis Tracker Update — Dec 04, 2026",
     "summary": "Review of Nov 27-Dec 4 found no new events meeting the two-source confirmation threshold. Searches returned only coverage already recorded: the Gazprom Neft gasoline purchase caps and the 49% station availability figure from Dec 1. No data sections were changed.",
@@ -679,20 +694,6 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-09-23T19:42:58.073Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-20",
-    "title": "Russian Fuel Crisis Tracker Update — Sun Sep 20, 2026",
-    "summary": "Drones hit Moscow's own Kapotnya refinery — supplier of 40% of the capital's fuel — in year's largest overnight barrage.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-20T18:36:57.941Z",
       "pipeline": "ensure-digests"
     }
   }
