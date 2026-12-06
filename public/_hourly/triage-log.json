@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-06T00:23:16.950Z",
+  "lastPruned": "2026-12-06T07:56:57.261Z",
   "entries": [
     {
       "timestamp": "2026-11-23T06:01:55.111Z",
@@ -49913,6 +49913,246 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.66)",
       "confidence": 0.6570833333333332,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-06T07:56:56.814Z",
+      "candidate": {
+        "title": "Israel says it targeted Hamas military chief in overnight Gaza strike",
+        "url": "https://www.bbc.co.uk/news/articles/cmkgk17zkgqeo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-06T07:56:42.848Z",
+        "matchedTracker": "gaza-war",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.66)",
+      "confidence": 0.6570833333333332,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-06T07:56:56.815Z",
+      "candidate": {
+        "title": "Surfer dies in shark attack in eastern Australia",
+        "url": "https://www.bbc.co.uk/news/articles/cqg7le3xp31eo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-06T07:56:42.848Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched october-7-attack on a single token — no substance (score 0.32)",
+      "confidence": 0.31666666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-06T07:56:56.819Z",
+      "candidate": {
+        "title": "BBC speaks to journalist who witnessed Fort Hood firing squad execution",
+        "url": "https://www.bbc.co.uk/news/videos/cm93rw6rx0pqo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-06T07:56:42.848Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched covid-pandemic on a single token — no substance (score 0.32)",
+      "confidence": 0.31666666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-06T07:56:56.820Z",
+      "candidate": {
+        "title": "North Korea says China summit concludes most significant year in bilateral ties reut.rs/4tEd54F",
+        "url": "https://bsky.app/profile/reuters.com/post/3n3ycw5oanp2y",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-06T07:40:13Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.3,
+          "lon": 127.5,
+          "place": "North Korea",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched south-korea on a single token — no substance (score 0.34)",
+      "confidence": 0.34041666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-06T07:56:56.821Z",
+      "candidate": {
+        "title": "India's SpiceJet auditors flag concerns as airline posts $76 million loss reut.rs/4johaq9",
+        "url": "https://bsky.app/profile/reuters.com/post/3n3yap6z2f72k",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-06T07:00:32Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.32)",
+      "confidence": 0.31666666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-06T07:56:56.822Z",
+      "candidate": {
+        "title": "Search for missing MH370 plane resumes, families say reut.rs/4A1ZF3J",
+        "url": "https://bsky.app/profile/reuters.com/post/3n3y7ktbouu27",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-06T06:40:12Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-06T07:56:56.822Z",
+      "candidate": {
+        "title": "Benavidez stops Cieslak in third round to claim WBC cruiserweight title reut.rs/4jogd13",
+        "url": "https://bsky.app/profile/reuters.com/post/3n3y7bskted2t",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-06T06:35:09Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-06T07:56:56.823Z",
+      "candidate": {
+        "title": "A section of a two-story market building in Indonesia's East Java province collapsed before dawn Sunday, killing at least three people and injuring another, as rescuers searched for additional victims feared trapped under the rubble, officials said.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n3yaoowxaq2z",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-06T07:00:15Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": -2.5,
+          "lon": 118,
+          "place": "Indonesia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched indonesia-flores-earthquake on a single token — no substance (score 0.32)",
+      "confidence": 0.31666666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-06T07:56:56.824Z",
+      "candidate": {
+        "title": "Southern California soul food chain Roscoe’s House of Chicken and Waffles says it has suspended operations. Roscoe's announced the decision Saturday on social media and said it hopes to reopen soon. ",
+        "url": "https://bsky.app/profile/apnews.com/post/3n3y3noieve2r",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-06T05:30:12Z",
+        "matchedTracker": "hormuz-food-security-crisis",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.63)",
+      "confidence": 0.6333333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-06T07:56:56.826Z",
+      "candidate": {
+        "title": "Lee Beebe Jr. ran for 88 yards and a touchdown, Turbo Richard added 93 yards rushing and Josh Hoover threw two TD passes to help No. 10 Indiana beat No. 15 UCLA 31-21 in the Big Ten championship game.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n3xzogkrbp2k",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-06T04:54:50Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 39.79,
+          "lon": -86.13,
+          "place": "Indiana",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-06T07:56:57.248Z",
+      "candidate": {
+        "title": "Israel says it killed Hamas commander Nafez Sabih in Gaza attack https://aje.news/elnv9d",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n3y6yqjlgz2h",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-06T06:30:05.277Z",
+        "matchedTracker": "october-7-attack",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan posted directly + queued for heavy scan (score 0.95)",
+      "confidence": 0.95,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-06T07:56:57.249Z",
+      "candidate": {
+        "title": "At least one dead and three others missing, the national emergency services say.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n3y5d4ftgt2f",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-06T06:00:05.779Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched bolivia-crisis-2026 on a single token — no substance (score 0.32)",
+      "confidence": 0.31666666666666665,
       "model": null,
       "scanType": "light"
     }
