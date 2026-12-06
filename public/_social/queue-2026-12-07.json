@@ -1,0 +1,136 @@
+[
+  {
+    "type": "data_viz",
+    "voice": "analyst",
+    "tracker": "us-measles-resurgence",
+    "lang": "en",
+    "text": "CDC, Dec 4: 6,943 confirmed US measles cases in 2026, up 904 from 6,039 nine days earlier. CDC lists 12 measles-associated deaths (up from 9); state tallies are higher. 43 outbreaks, 47 jurisdictions.",
+    "hashtags": [
+      "#Measles",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/us-measles-resurgence/?utm_source=x&utm_medium=data_viz&utm_campaign=2026-12-06",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-07T01:17:00Z",
+    "estimatedCost": 0.01,
+    "threadTweets": null,
+    "judge": {
+      "score": 0.84,
+      "verdict": "PUBLISH",
+      "comment": "Data-first, sourced to CDC with as-of date; all figures match the tracker digest and KPIs.",
+      "factChecks": [
+        {
+          "claim": "6,943 confirmed 2026 cases as of CDC Dec 4 update",
+          "status": "verified",
+          "source": "us-measles-resurgence digest / KPIs"
+        },
+        {
+          "claim": "Up 904 from 6,039 over nine days",
+          "status": "verified",
+          "source": "us-measles-resurgence digest"
+        },
+        {
+          "claim": "CDC lists 12 deaths, up from 9; state tallies higher (15+)",
+          "status": "verified",
+          "source": "us-measles-resurgence KPIs"
+        },
+        {
+          "claim": "43 outbreaks, 47 jurisdictions",
+          "status": "verified",
+          "source": "us-measles-resurgence digest"
+        }
+      ]
+    },
+    "id": "354bae9e-4552-4352-b261-bed7fbb030f9",
+    "tweetId": null,
+    "postedAt": null,
+    "status": "pending_review"
+  },
+  {
+    "type": "data_viz",
+    "voice": "analyst",
+    "tracker": "russian-fuel-crisis",
+    "lang": "en",
+    "text": "Reuters, Dec 2: Russian gasoline output fell 24% in November to ~2.5M tonnes, ~20% below domestic demand, after drone strikes on 16 refineries (Oct 30–Nov 25). Industry estimates.",
+    "hashtags": [
+      "#Russia",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/russian-fuel-crisis/?utm_source=x&utm_medium=data_viz&utm_campaign=2026-12-06",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-07T04:17:00Z",
+    "estimatedCost": 0.01,
+    "threadTweets": null,
+    "judge": {
+      "score": 0.82,
+      "verdict": "PUBLISH",
+      "comment": "Sourced to Reuters with date and flagged as industry estimates; figures match the tracker digest.",
+      "factChecks": [
+        {
+          "claim": "Gasoline output fell 24% in November to about 2.5 million tonnes",
+          "status": "verified",
+          "source": "russian-fuel-crisis digest / event reuters-gasoline-output-down-24pct-nov-2026"
+        },
+        {
+          "claim": "About 20% below domestic demand",
+          "status": "verified",
+          "source": "russian-fuel-crisis digest"
+        },
+        {
+          "claim": "Drone strikes on 16 refineries between Oct 30 and Nov 25",
+          "status": "verified",
+          "source": "russian-fuel-crisis digest"
+        }
+      ]
+    },
+    "id": "5bce5dc5-efe9-4ba8-9a2b-f41434bfb283",
+    "tweetId": null,
+    "postedAt": null,
+    "status": "pending_review"
+  },
+  {
+    "type": "contested",
+    "voice": "analyst",
+    "tracker": "colombia-earthquake-2026",
+    "lang": "en",
+    "text": "Colombia quake cost, two estimates. UNDP–UNGRD joint assessment (Aug 30): COP 42.1 trillion in direct damage, 2.3% of GDP. Oxford Economics: $990M–$1.98B, 0.2–0.4% of GDP. Methods differ; we don't adjudicate.",
+    "hashtags": [
+      "#Colombia",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/colombia-earthquake-2026/?utm_source=x&utm_medium=contested&utm_campaign=2026-12-06",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-07T07:17:00Z",
+    "estimatedCost": 0.01,
+    "threadTweets": null,
+    "judge": {
+      "score": 0.78,
+      "verdict": "REVIEW",
+      "comment": "Genuine sourced disagreement presented without adjudication; contested type requires human review. Oxford Economics as-of date is not in the prompt data.",
+      "factChecks": [
+        {
+          "claim": "UNDP-UNGRD joint assessment published Aug 30 puts direct damage at COP 42.1 trillion (2.3% of GDP)",
+          "status": "verified",
+          "source": "colombia-earthquake-2026 disputes"
+        },
+        {
+          "claim": "Oxford Economics projects $990M-$1.98B (0.2-0.4% of GDP)",
+          "status": "verified",
+          "source": "colombia-earthquake-2026 disputes"
+        },
+        {
+          "claim": "Oxford Economics estimate date",
+          "status": "unverifiable",
+          "source": "not stated in tracker data provided"
+        }
+      ]
+    },
+    "id": "6fe14832-8c1b-4612-80de-606971a04c6b",
+    "tweetId": null,
+    "postedAt": null,
+    "status": "pending_review"
+  }
+]
