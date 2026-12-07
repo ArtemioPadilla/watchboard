@@ -16,7 +16,7 @@
 | [audits/subsistemas.md](audits/subsistemas.md) | **2ª ronda.** Video diario, Social Command Center, votación y servidor MCP |
 | [audits/accesibilidad-traducciones.md](audits/accesibilidad-traducciones.md) | **2ª ronda.** WCAG 2.2 AA con axe en producción y calidad de traducción es/fr/pt |
 | [audits/audiencia.md](audits/audiencia.md) | **2ª ronda.** Estimación de audiencia real con proxies públicos |
-| [audits/build-e2e-docker.md](audits/build-e2e-docker.md) | **2ª ronda.** Build completo local, suite e2e e imagen Docker |
+| [audits/build-e2e-docker.md](audits/build-e2e-docker.md) | **2ª ronda.** Build completo medido (3.1 GB, 59 560 archivos, 25 min), causa de los `exit 134`, e2e (70/71) y Docker (imagen de 8.9 GB, compose que no arranca) |
 | [plan-issues-prs.md](plan-issues-prs.md) · [issues.json](issues.json) | **Plan de issues y PRs**: milestones, labels, ~38 PRs en 4 oleadas y el catálogo de issues listo para crear |
 | [explicacion.html](explicacion.html) | Explicación didáctica en HTML (también publicada como artefacto) |
 | [reports/Watchboard crecimiento y competencia.md](reports/Watchboard%20crecimiento%20y%20competencia.md) | Investigación externa: competencia, primeros usuarios, alternativas al cron, latencia, confianza, SEO y EU AI Act |
@@ -166,11 +166,12 @@ Prioridades: **P0** = sin esto el producto no cumple su promesa; **P1** = confia
 
 - [ ] **B-01** Bajar el artefacto de Pages por debajo de 1 GB — S · Toca `src/pages/og/[tracker]/[eventSlug].png.ts` (y sus rutas)
   - **Contexto:** 1.34 GB contra un límite de 1 GB; ya causó 2 deploys con "Timeout reached". `dist/og` mide ≥ 668 MB por ~13k PNGs por evento.
+  - **Medido el 7 dic** ([build-e2e-docker.md](audits/build-e2e-docker.md)): `dist` = 3.1 GB y 59 560 archivos; `dist/og` 802 MB (16 525 PNG por evento, 1 013 s de build); las copias es/fr/pt suman 718 MB porque cada página localizada lleva los props en inglés **y** los traducidos (−0.5 GB si no se duplican).
   - **Hacer:** generar OG por evento solo para los últimos 30 días o los trackers live, y para el resto apuntar `og:image` a la tarjeta del tracker. Considerar JPEG o WebP.
   - **Hecho cuando:** el log del deploy no muestra "exceeds the allowed size" y el tamaño del artefacto es < 900 MB.
 
 - [ ] **B-02** Renderizar OG en un proceso hijo — S · Depende de B-01 (mismos archivos) · Toca `src/pages/og/[tracker].png.ts:12-70`, `src/lib/og-render-worker.mjs`
-  - **Contexto:** 4 de 131 builds murieron con exit 134 (`malloc(): unaligned tcache chunk`). Los worker threads comparten el heap y no aíslan la corrupción.
+  - **Contexto:** 4 de 131 builds murieron con exit 134 (`malloc(): unaligned tcache chunk`). Los worker threads comparten el heap y no aíslan la corrupción. Causa probable, ver **BX-01**: `og/[tracker].png.ts` descarga hasta 4 miniaturas remotas por tracker y las decodifica con sharp. Si BX-01 elimina los crashes, B-02 pasa a ser opcional.
   - **Hacer:** `child_process.fork` con un pool pequeño y PNG de fallback si el hijo muere.
   - **Hecho cuando:** un test con un SVG que hace crashear al renderizador produce el PNG de fallback y el build completa.
 
@@ -480,6 +481,32 @@ Vienen de las auditorías de la 2ª ronda. Cada item remite a la tabla de su aud
 - [ ] **VT-01** Decidir si se mantiene `/vote` (T-a) — **decisión**
   - **Contexto:** 0 votos en su historia. El voto externo probablemente no cuenta porque GitHub ignora el label que pone la URL, y nada enlaza a `/vote`.
   - **Si se mantiene:** T-b, T-d y T-e. **Si no:** borrar la página y el workflow.
+
+#### Épica BX — Build, e2e y Docker · fuente: [audits/build-e2e-docker.md](audits/build-e2e-docker.md)
+
+- [ ] **BX-01** Quitar la descarga remota de miniaturas del OG por tracker — **S** · Toca `src/pages/og/[tracker].png.ts`, `astro.config.mjs` (comentario)
+  - **Contexto:** los 3 `exit 134` de CI son abortos nativos de glibc (corrupción del heap) en la fase de OG por tracker, no un OOM de V8. Esa ruta descarga hasta 4 imágenes de terceros y las pasa a sharp: entrada no confiable, unos 3 min de build y builds no deterministas. El comentario de `astro.config.mjs` dice lo contrario.
+  - **Hacer:** usar solo assets locales (o un backfill que guarde los PNG en el repo) y corregir el comentario.
+  - **Hecho cuando:** el build no hace ninguna petición de red en la fase OG (comprobado con la red cortada) y 10 deploys seguidos terminan sin exit 134.
+- [ ] **BX-02** Fallar el build ante IDs de evento duplicados y deduplicar los 196 actuales — **S** · Toca `scripts/validate-data*`, `getStaticPaths` de las rutas de evento, datos
+  - **Contexto:** 196 eventos no tienen página ni OG y nadie se entera (392 avisos "Could not render" en el log).
+  - **Hecho cuando:** un ID duplicado hace fallar `validate-data` con el archivo y el ID, y el build no emite ningún "Could not render".
+- [ ] **BX-03** Imagen Docker usable: `COPY --chown`, tmpfs con `uid=101,gid=101` y smoke test en modo read-only — **XS** · Toca `Dockerfile`, `docker-compose.yml`, `tests/docker-smoke.sh`, `docker/nginx.conf` (quitar el `wasm` duplicado)
+  - **Contexto:** la imagen pesa 8.9 GB porque `RUN chown -R` copia `dist` otra vez; `docker compose up` entra en un bucle de reinicios porque nginx no puede escribir en la tmpfs (el arreglo está comprobado).
+  - **Hecho cuando:** la imagen pesa < 4 GB y `docker compose up` responde 200 en `/`; el smoke test corre también con `--read-only --tmpfs …`.
+- [ ] **BX-04** Volver a ejecutar los gates de CI — **XS** · Toca `.github/workflows/e2e.yml`, `build-check.yml`, `docker-publish.yml`
+  - **Contexto:** llevan 49 días sin correr porque los pushes de los bots no disparan workflows; la imagen `latest` de GHCR es del 19 de octubre.
+  - **Hacer:** añadir `schedule` o `workflow_run` desde `deploy.yml`; en `docker-publish`, reutilizar el `dist` del deploy en lugar de reconstruir el sitio.
+  - **Hecho cuando:** los tres workflows tienen un run de los últimos 7 días y la imagen de GHCR tiene datos de esta semana.
+- [ ] **BX-05** Estabilizar `dossier.spec.ts:50` — **S** · Toca `tests/e2e/dossier.spec.ts`
+  - **Contexto:** 70 de 71 pruebas pasan; esta falla 2 de cada 3 veces porque hace clic derecho en el centro del globo, donde puede haber pines en vivo.
+  - **Hecho cuando:** 10 ejecuciones seguidas pasan.
+- [ ] **BX-06** Tests live con `User-Agent` identificable y ejecución semanal no bloqueante — **XS** · Toca `tests/live/dossier.live.test.ts`, workflow nuevo
+  - **Contexto:** los dos tests live dan 403 porque Node envía `User-Agent: node`; con uno real pasan.
+  - **Hecho cuando:** `npm run test:live` pasa y existe un run semanal.
+- [ ] **BX-07** Playwright contra el `dist` construido, con su CSP de hashes — **S** · Toca un job nuevo en `e2e.yml`
+  - **Contexto:** hoy nada prueba el sitio tal como se publica; un script inline rechazado por la CSP pasaría desapercibido.
+  - **Hecho cuando:** un subconjunto de e2e corre contra `astro preview` o nginx y falla si aparece un `csp_violation`.
 
 #### Épica M — Servidor MCP · fuente: [audits/subsistemas.md](audits/subsistemas.md) §4
 

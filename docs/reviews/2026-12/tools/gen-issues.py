@@ -33,7 +33,7 @@ PRS=[
 ('PR-01',1,'fix(scan): conservar el state del light scan y ventana desde lastScan',['P-01','P-04'],None),
 ('PR-02',1,'fix(hourly-scan): renderizar prompts antes de Claude y validar suggestedSlug',['AI-01','S-01'],None),
 ('PR-03',1,'fix(light-scan): fecha real de publicación, sin ítems zombi, timeouts',['P-06','P-07'],None),
-('PR-04',1,'fix(build): artefacto de Pages < 1 GB y OG en proceso hijo',['B-01','B-02','B-04'],None),
+('PR-04',1,'fix(build): OG sin descargas remotas, artefacto < 1 GB, reintento ante exit 134',['BX-01','B-01','B-02','B-04'],None),
 ('PR-05',1,'fix(csp): permitir push.watchboard.dev + test',['C-01'],None),
 ('PR-06',1,'fix(home): error de hidratación #418 en móvil',['F-02'],None),
 ('PR-07',1,'fix(i18n): no servir traducciones más viejas que el inglés',['T-01'],None),
@@ -72,25 +72,29 @@ PRS=[
 ('PR-40',4,'chore: higiene, docs y conflictos de métricas',['H-01','H-03','H-05','H-04'],None),
 ('PR-41',2,'chore(trackers): archivar trackers terminados',['E7-01'],'D6'),
 ('PR-42',2,'fix(newsletter): proveedor real o retirar /newsletter',['C-02'],'D3'),
+('PR-43',1,'fix(data): IDs de evento duplicados hacen fallar el build',['BX-02'],None),
+('PR-44',2,'test(ci): gates que corren, e2e estable, tests live y e2e contra dist',['BX-04','BX-05','BX-06','BX-07'],None),
+('PR-45',2,'fix(docker): imagen ligera y compose que arranca',['BX-03'],None),
 ]
 HUMAN=['C-04','E7-03','VT-01','AUD-01','AUD-02','D-01','D-02','D-03','D-04','D-05']
 
 def prio(i):
     p0={'P','B'}; pre=i.split('-')[0]
-    if i in ('C-01','AI-01','T-01','T-02','E4-01','S-01') or pre in p0: return 'P0'
+    if i in ('C-01','AI-01','T-01','T-02','E4-01','S-01','BX-01','BX-02') or pre in p0: return 'P0'
     if pre in ('D','AUD','VT') or i in ('C-02','C-04','C-06'): return 'P2'
     if pre=='H' or i in ('S-03','S-04'): return 'P3'
+    if i in ('BX-05','BX-06','BX-07'): return 'P2'
     return 'P1'
 AREA={'P':'pipeline','B':'build-deploy','C':'canales','E4':'datos','F':'frontend','E6':'confianza-ia','E7':'cartera',
       'S':'seguridad','O':'observabilidad','D':'crecimiento','H':'higiene','AI':'prompts-ia','T':'i18n','A11Y':'a11y',
-      'V':'video','SC':'social','VT':'votacion','M':'mcp','AUD':'audiencia'}
+      'V':'video','SC':'social','VT':'votacion','M':'mcp','AUD':'audiencia','BX':'build-deploy'}
 MS={'P0':'M1 · Camino rápido y deploy','P1':'M2 · Confianza y calidad','P2':'M3 · Crecimiento','P3':'M4 · Higiene'}
 DEC={'P-02':'D1','P-08':'D1','C-02':'D3','C-04':'D2','E6-01':'D4','E6-02':'D4','E7-01':'D6','D-01':'D7','F-08':'D8','E7-03':'D9','E7-04':'D9','V-04':'D5','VT-01':'VT'}
 AUDIT={'P':'audits/latencia.md','B':'audits/codigo-ci.md','C':'audits/notificaciones.md','E4':'audits/datos.md','F':'audits/frontend.md',
        'E6':'reports/Watchboard crecimiento y competencia.md','E7':'audits/datos.md','S':'audits/codigo-ci.md','O':'audits/latencia.md',
        'D':'reports/Watchboard crecimiento y competencia.md','H':'audits/codigo-ci.md','AI':'audits/prompts-ia.md','T':'audits/accesibilidad-traducciones.md',
        'A11Y':'audits/accesibilidad-traducciones.md','V':'audits/subsistemas.md','SC':'audits/subsistemas.md','VT':'audits/subsistemas.md',
-       'M':'audits/subsistemas.md','AUD':'audits/audiencia.md'}
+       'M':'audits/subsistemas.md','AUD':'audits/audiencia.md','BX':'audits/build-e2e-docker.md'}
 pr_of={}
 for pr,w,t,ids,d in PRS:
     for i in ids: pr_of[i]=(pr,w)

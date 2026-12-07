@@ -42,13 +42,14 @@ Con las oleadas 1 y 2 terminadas, la latencia de alertas debería pasar de horas
 | **PR-01** | fix(scan): conservar el state del light scan y ventana desde lastScan | P-01, P-04 | P0 | XS + S | — | `claude/pr-01-fix-scan` |
 | **PR-02** | fix(hourly-scan): renderizar prompts antes de Claude y validar suggestedSlug | AI-01, S-01 | P0 | XS + XS | — | `claude/pr-02-fix-hourly-scan` |
 | **PR-03** | fix(light-scan): fecha real de publicación, sin ítems zombi, timeouts | P-06, P-07 | P0 | S + XS | — | `claude/pr-03-fix-light-scan` |
-| **PR-04** | fix(build): artefacto de Pages < 1 GB y OG en proceso hijo | B-01, B-02, B-04 | P0 | S + S + XS | — | `claude/pr-04-fix-build` |
+| **PR-04** | fix(build): OG sin descargas remotas, artefacto < 1 GB, reintento ante exit 134 | BX-01, B-01, B-02, B-04 | P0 | S + S + S + XS | — | `claude/pr-04-fix-build` |
 | **PR-05** | fix(csp): permitir push.watchboard.dev + test | C-01 | P0 | XS | — | `claude/pr-05-fix-csp` |
 | **PR-06** | fix(home): error de hidratación #418 en móvil | F-02 | P1 | XS | — | `claude/pr-06-fix-home` |
 | **PR-07** | fix(i18n): no servir traducciones más viejas que el inglés | T-01 | P0 | S | — | `claude/pr-07-fix-i18n` |
 | **PR-08** | fix(translate): validar y publicar por tracker, hashes por idioma | T-02 | P0 | S | — | `claude/pr-08-fix-translate` |
 | **PR-09** | feat(meta): dayCount/dateline deterministas; lastUpdated y digest solo con cambios reales | E4-01, AI-04 | P0 | S + S | — | `claude/pr-09-feat-meta` |
 | **PR-10** | fix(pages): /videos y /vote leen su JSON desde la ruta correcta | V-02 | P1 | XS | — | `claude/pr-10-fix-pages` |
+| **PR-43** | fix(data): IDs de evento duplicados hacen fallar el build | BX-02 | P0 | S | — | `claude/pr-43-fix-data` |
 
 ## Oleada 2 — desbloqueos (algunos esperan D1, D3, D5, D6)
 
@@ -66,6 +67,8 @@ Con las oleadas 1 y 2 terminadas, la latencia de alertas debería pasar de horas
 | **PR-20** | fix(video): sin titulares repetidos/viejos, volumen normalizado, pista es | V-01, V-03, V-04 | P1 | S + XS + S | — | `claude/pr-20-fix-video` |
 | **PR-41** | chore(trackers): archivar trackers terminados | E7-01 | P1 | S | D6 | `claude/pr-41-chore-trackers` |
 | **PR-42** | fix(newsletter): proveedor real o retirar /newsletter | C-02 | P2 | S | D3 | `claude/pr-42-fix-newsletter` |
+| **PR-44** | test(ci): gates que corren, e2e estable, tests live y e2e contra dist | BX-04, BX-05, BX-06, BX-07 | P1 | XS + S + XS + S | — | `claude/pr-44-test-ci` |
+| **PR-45** | fix(docker): imagen ligera y compose que arranca | BX-03 | P1 | XS | — | `claude/pr-45-fix-docker` |
 
 ## Oleada 3 — calidad visible
 
@@ -211,6 +214,13 @@ Además están las decisiones **D1–D9** del README §4. Las que desbloquean m�
 | SC-03 | Presupuesto por plataforma: Bluesky gasta hoy el presupuesto de X (S-c) | P1 | M2 | PR-31 | `area:social` `agent-ready` |
 | SC-04 | Juez independiente o quitar el score (S-d); weekly digest publicable (S-e) | P1 | M2 | PR-31 | `area:social` `agent-ready` |
 | VT-01 | Decidir si se mantiene `/vote` (T-a) | P2 | M3 | humano | `area:votacion` `needs-decision` `owner-task` |
+| BX-01 | Quitar la descarga remota de miniaturas del OG por tracker | P0 | M1 | PR-04 | `area:build-deploy` `agent-ready` |
+| BX-02 | Fallar el build ante IDs de evento duplicados y deduplicar los 196 actuales | P0 | M1 | PR-43 | `area:build-deploy` `agent-ready` |
+| BX-03 | Imagen Docker usable: `COPY --chown`, tmpfs con `uid=101,gid=101` y smoke test en modo read-only | P1 | M2 | PR-45 | `area:build-deploy` `agent-ready` |
+| BX-04 | Volver a ejecutar los gates de CI | P1 | M2 | PR-44 | `area:build-deploy` `agent-ready` |
+| BX-05 | Estabilizar `dossier.spec.ts:50` | P2 | M3 | PR-44 | `area:build-deploy` `agent-ready` |
+| BX-06 | Tests live con `User-Agent` identificable y ejecución semanal no bloqueante | P2 | M3 | PR-44 | `area:build-deploy` `agent-ready` |
+| BX-07 | Playwright contra el `dist` construido, con su CSP de hashes | P2 | M3 | PR-44 | `area:build-deploy` `agent-ready` |
 | M-01 | La ruta de producción (`npm run build && npm start`) devuelve vacío porque busca los datos en otro directorio; añadir un smoke test en CI (M-a + M-b) | P1 | M2 | PR-32 | `area:mcp` `agent-ready` |
 | M-02 | Respuestas acotadas (`get_breaking_news` devuelve 305k caracteres y `list_trackers` llega truncado a mitad del JSON), `search_events` ordenado por fecha y README correcto (M-c, M-d, M-e) | P1 | M2 | PR-32 | `area:mcp` `agent-ready` |
 | AUD-01 | Revisar PostHog y Cloudflare Web Analytics: visitantes únicos semanales sin bots, referrers del 19–26 de noviembre y retención a 7 y 30 días | P2 | M3 | humano | `area:audiencia` `needs-decision` `owner-task` |

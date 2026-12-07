@@ -247,7 +247,7 @@
    "decision": null,
    "owner_task": false,
    "absorbs": [],
-   "body": "**Esfuerzo / dependencias / archivos:** S · Toca `src/pages/og/[tracker]/[eventSlug].png.ts` (y sus rutas)\n\n- **Contexto:** 1.34 GB contra un límite de 1 GB; ya causó 2 deploys con \"Timeout reached\". `dist/og` mide ≥ 668 MB por ~13k PNGs por evento.\n- **Hacer:** generar OG por evento solo para los últimos 30 días o los trackers live, y para el resto apuntar `og:image` a la tarjeta del tracker. Considerar JPEG o WebP.\n- **Hecho cuando:** el log del deploy no muestra \"exceeds the allowed size\" y el tamaño del artefacto es < 900 MB.\n\n---\n- Backlog: `docs/reviews/2026-12/README.md` → **B-01** (Épica B — Build y deploy confiables)\n- Evidencia: `docs/reviews/2026-12/audits/codigo-ci.md`\n- PR planeado: **PR-04** (oleada 1) — ver `docs/reviews/2026-12/plan-issues-prs.md`\n- Regla: verificar el artefacto, no el exit code (`docs/silent-failure-patterns.md`)."
+   "body": "**Esfuerzo / dependencias / archivos:** S · Toca `src/pages/og/[tracker]/[eventSlug].png.ts` (y sus rutas)\n\n- **Contexto:** 1.34 GB contra un límite de 1 GB; ya causó 2 deploys con \"Timeout reached\". `dist/og` mide ≥ 668 MB por ~13k PNGs por evento.\n- **Medido el 7 dic** ([build-e2e-docker.md](audits/build-e2e-docker.md)): `dist` = 3.1 GB y 59 560 archivos; `dist/og` 802 MB (16 525 PNG por evento, 1 013 s de build); las copias es/fr/pt suman 718 MB porque cada página localizada lleva los props en inglés **y** los traducidos (−0.5 GB si no se duplican).\n- **Hacer:** generar OG por evento solo para los últimos 30 días o los trackers live, y para el resto apuntar `og:image` a la tarjeta del tracker. Considerar JPEG o WebP.\n- **Hecho cuando:** el log del deploy no muestra \"exceeds the allowed size\" y el tamaño del artefacto es < 900 MB.\n\n---\n- Backlog: `docs/reviews/2026-12/README.md` → **B-01** (Épica B — Build y deploy confiables)\n- Evidencia: `docs/reviews/2026-12/audits/codigo-ci.md`\n- PR planeado: **PR-04** (oleada 1) — ver `docs/reviews/2026-12/plan-issues-prs.md`\n- Regla: verificar el artefacto, no el exit code (`docs/silent-failure-patterns.md`)."
   },
   {
    "id": "B-02",
@@ -266,7 +266,7 @@
    "decision": null,
    "owner_task": false,
    "absorbs": [],
-   "body": "**Esfuerzo / dependencias / archivos:** S · Depende de B-01 (mismos archivos) · Toca `src/pages/og/[tracker].png.ts:12-70`, `src/lib/og-render-worker.mjs`\n\n- **Contexto:** 4 de 131 builds murieron con exit 134 (`malloc(): unaligned tcache chunk`). Los worker threads comparten el heap y no aíslan la corrupción.\n- **Hacer:** `child_process.fork` con un pool pequeño y PNG de fallback si el hijo muere.\n- **Hecho cuando:** un test con un SVG que hace crashear al renderizador produce el PNG de fallback y el build completa.\n\n---\n- Backlog: `docs/reviews/2026-12/README.md` → **B-02** (Épica B — Build y deploy confiables)\n- Evidencia: `docs/reviews/2026-12/audits/codigo-ci.md`\n- PR planeado: **PR-04** (oleada 1) — ver `docs/reviews/2026-12/plan-issues-prs.md`\n- Regla: verificar el artefacto, no el exit code (`docs/silent-failure-patterns.md`)."
+   "body": "**Esfuerzo / dependencias / archivos:** S · Depende de B-01 (mismos archivos) · Toca `src/pages/og/[tracker].png.ts:12-70`, `src/lib/og-render-worker.mjs`\n\n- **Contexto:** 4 de 131 builds murieron con exit 134 (`malloc(): unaligned tcache chunk`). Los worker threads comparten el heap y no aíslan la corrupción. Causa probable, ver **BX-01**: `og/[tracker].png.ts` descarga hasta 4 miniaturas remotas por tracker y las decodifica con sharp. Si BX-01 elimina los crashes, B-02 pasa a ser opcional.\n- **Hacer:** `child_process.fork` con un pool pequeño y PNG de fallback si el hijo muere.\n- **Hecho cuando:** un test con un SVG que hace crashear al renderizador produce el PNG de fallback y el build completa.\n\n---\n- Backlog: `docs/reviews/2026-12/README.md` → **B-02** (Épica B — Build y deploy confiables)\n- Evidencia: `docs/reviews/2026-12/audits/codigo-ci.md`\n- PR planeado: **PR-04** (oleada 1) — ver `docs/reviews/2026-12/plan-issues-prs.md`\n- Regla: verificar el artefacto, no el exit code (`docs/silent-failure-patterns.md`)."
   },
   {
    "id": "B-03",
@@ -1780,6 +1780,139 @@
    "body": "**Esfuerzo / dependencias / archivos:** **decisión**\n\n- **Contexto:** 0 votos en su historia. El voto externo probablemente no cuenta porque GitHub ignora el label que pone la URL, y nada enlaza a `/vote`.\n- **Si se mantiene:** T-b, T-d y T-e. **Si no:** borrar la página y el workflow.\n\n---\n- Backlog: `docs/reviews/2026-12/README.md` → **VT-01** (Épica VT — Votación)\n- Evidencia: `docs/reviews/2026-12/audits/subsistemas.md`\n- ⚠️ Requiere decisión del dueño: **VT** (README §4)\n- Regla: verificar el artefacto, no el exit code (`docs/silent-failure-patterns.md`)."
   },
   {
+   "id": "BX-01",
+   "title": "[BX-01] Quitar la descarga remota de miniaturas del OG por tracker",
+   "labels": [
+    "review-2026-12",
+    "prio:P0",
+    "area:build-deploy",
+    "effort:S",
+    "agent-ready"
+   ],
+   "milestone": "M1 · Camino rápido y deploy",
+   "priority": "P0",
+   "pr": "PR-04",
+   "wave": 1,
+   "decision": null,
+   "owner_task": false,
+   "absorbs": [],
+   "body": "**Esfuerzo / dependencias / archivos:** **S** · Toca `src/pages/og/[tracker].png.ts`, `astro.config.mjs` (comentario)\n\n- **Contexto:** los 3 `exit 134` de CI son abortos nativos de glibc (corrupción del heap) en la fase de OG por tracker, no un OOM de V8. Esa ruta descarga hasta 4 imágenes de terceros y las pasa a sharp: entrada no confiable, unos 3 min de build y builds no deterministas. El comentario de `astro.config.mjs` dice lo contrario.\n- **Hacer:** usar solo assets locales (o un backfill que guarde los PNG en el repo) y corregir el comentario.\n- **Hecho cuando:** el build no hace ninguna petición de red en la fase OG (comprobado con la red cortada) y 10 deploys seguidos terminan sin exit 134.\n\n---\n- Backlog: `docs/reviews/2026-12/README.md` → **BX-01** (Épica BX — Build, e2e y Docker)\n- Evidencia: `docs/reviews/2026-12/audits/build-e2e-docker.md`\n- PR planeado: **PR-04** (oleada 1) — ver `docs/reviews/2026-12/plan-issues-prs.md`\n- Regla: verificar el artefacto, no el exit code (`docs/silent-failure-patterns.md`)."
+  },
+  {
+   "id": "BX-02",
+   "title": "[BX-02] Fallar el build ante IDs de evento duplicados y deduplicar los 196 actuales",
+   "labels": [
+    "review-2026-12",
+    "prio:P0",
+    "area:build-deploy",
+    "effort:S",
+    "agent-ready"
+   ],
+   "milestone": "M1 · Camino rápido y deploy",
+   "priority": "P0",
+   "pr": "PR-43",
+   "wave": 1,
+   "decision": null,
+   "owner_task": false,
+   "absorbs": [],
+   "body": "**Esfuerzo / dependencias / archivos:** **S** · Toca `scripts/validate-data*`, `getStaticPaths` de las rutas de evento, datos\n\n- **Contexto:** 196 eventos no tienen página ni OG y nadie se entera (392 avisos \"Could not render\" en el log).\n- **Hecho cuando:** un ID duplicado hace fallar `validate-data` con el archivo y el ID, y el build no emite ningún \"Could not render\".\n\n---\n- Backlog: `docs/reviews/2026-12/README.md` → **BX-02** (Épica BX — Build, e2e y Docker)\n- Evidencia: `docs/reviews/2026-12/audits/build-e2e-docker.md`\n- PR planeado: **PR-43** (oleada 1) — ver `docs/reviews/2026-12/plan-issues-prs.md`\n- Regla: verificar el artefacto, no el exit code (`docs/silent-failure-patterns.md`)."
+  },
+  {
+   "id": "BX-03",
+   "title": "[BX-03] Imagen Docker usable: `COPY --chown`, tmpfs con `uid=101,gid=101` y smoke test en modo read-only",
+   "labels": [
+    "review-2026-12",
+    "prio:P1",
+    "area:build-deploy",
+    "effort:XS",
+    "agent-ready"
+   ],
+   "milestone": "M2 · Confianza y calidad",
+   "priority": "P1",
+   "pr": "PR-45",
+   "wave": 2,
+   "decision": null,
+   "owner_task": false,
+   "absorbs": [],
+   "body": "**Esfuerzo / dependencias / archivos:** **XS** · Toca `Dockerfile`, `docker-compose.yml`, `tests/docker-smoke.sh`, `docker/nginx.conf` (quitar el `wasm` duplicado)\n\n- **Contexto:** la imagen pesa 8.9 GB porque `RUN chown -R` copia `dist` otra vez; `docker compose up` entra en un bucle de reinicios porque nginx no puede escribir en la tmpfs (el arreglo está comprobado).\n- **Hecho cuando:** la imagen pesa < 4 GB y `docker compose up` responde 200 en `/`; el smoke test corre también con `--read-only --tmpfs …`.\n\n---\n- Backlog: `docs/reviews/2026-12/README.md` → **BX-03** (Épica BX — Build, e2e y Docker)\n- Evidencia: `docs/reviews/2026-12/audits/build-e2e-docker.md`\n- PR planeado: **PR-45** (oleada 2) — ver `docs/reviews/2026-12/plan-issues-prs.md`\n- Regla: verificar el artefacto, no el exit code (`docs/silent-failure-patterns.md`)."
+  },
+  {
+   "id": "BX-04",
+   "title": "[BX-04] Volver a ejecutar los gates de CI",
+   "labels": [
+    "review-2026-12",
+    "prio:P1",
+    "area:build-deploy",
+    "effort:XS",
+    "agent-ready"
+   ],
+   "milestone": "M2 · Confianza y calidad",
+   "priority": "P1",
+   "pr": "PR-44",
+   "wave": 2,
+   "decision": null,
+   "owner_task": false,
+   "absorbs": [],
+   "body": "**Esfuerzo / dependencias / archivos:** **XS** · Toca `.github/workflows/e2e.yml`, `build-check.yml`, `docker-publish.yml`\n\n- **Contexto:** llevan 49 días sin correr porque los pushes de los bots no disparan workflows; la imagen `latest` de GHCR es del 19 de octubre.\n- **Hacer:** añadir `schedule` o `workflow_run` desde `deploy.yml`; en `docker-publish`, reutilizar el `dist` del deploy en lugar de reconstruir el sitio.\n- **Hecho cuando:** los tres workflows tienen un run de los últimos 7 días y la imagen de GHCR tiene datos de esta semana.\n\n---\n- Backlog: `docs/reviews/2026-12/README.md` → **BX-04** (Épica BX — Build, e2e y Docker)\n- Evidencia: `docs/reviews/2026-12/audits/build-e2e-docker.md`\n- PR planeado: **PR-44** (oleada 2) — ver `docs/reviews/2026-12/plan-issues-prs.md`\n- Regla: verificar el artefacto, no el exit code (`docs/silent-failure-patterns.md`)."
+  },
+  {
+   "id": "BX-05",
+   "title": "[BX-05] Estabilizar `dossier.spec.ts:50`",
+   "labels": [
+    "review-2026-12",
+    "prio:P2",
+    "area:build-deploy",
+    "effort:S",
+    "agent-ready"
+   ],
+   "milestone": "M3 · Crecimiento",
+   "priority": "P2",
+   "pr": "PR-44",
+   "wave": 2,
+   "decision": null,
+   "owner_task": false,
+   "absorbs": [],
+   "body": "**Esfuerzo / dependencias / archivos:** **S** · Toca `tests/e2e/dossier.spec.ts`\n\n- **Contexto:** 70 de 71 pruebas pasan; esta falla 2 de cada 3 veces porque hace clic derecho en el centro del globo, donde puede haber pines en vivo.\n- **Hecho cuando:** 10 ejecuciones seguidas pasan.\n\n---\n- Backlog: `docs/reviews/2026-12/README.md` → **BX-05** (Épica BX — Build, e2e y Docker)\n- Evidencia: `docs/reviews/2026-12/audits/build-e2e-docker.md`\n- PR planeado: **PR-44** (oleada 2) — ver `docs/reviews/2026-12/plan-issues-prs.md`\n- Regla: verificar el artefacto, no el exit code (`docs/silent-failure-patterns.md`)."
+  },
+  {
+   "id": "BX-06",
+   "title": "[BX-06] Tests live con `User-Agent` identificable y ejecución semanal no bloqueante",
+   "labels": [
+    "review-2026-12",
+    "prio:P2",
+    "area:build-deploy",
+    "effort:XS",
+    "agent-ready"
+   ],
+   "milestone": "M3 · Crecimiento",
+   "priority": "P2",
+   "pr": "PR-44",
+   "wave": 2,
+   "decision": null,
+   "owner_task": false,
+   "absorbs": [],
+   "body": "**Esfuerzo / dependencias / archivos:** **XS** · Toca `tests/live/dossier.live.test.ts`, workflow nuevo\n\n- **Contexto:** los dos tests live dan 403 porque Node envía `User-Agent: node`; con uno real pasan.\n- **Hecho cuando:** `npm run test:live` pasa y existe un run semanal.\n\n---\n- Backlog: `docs/reviews/2026-12/README.md` → **BX-06** (Épica BX — Build, e2e y Docker)\n- Evidencia: `docs/reviews/2026-12/audits/build-e2e-docker.md`\n- PR planeado: **PR-44** (oleada 2) — ver `docs/reviews/2026-12/plan-issues-prs.md`\n- Regla: verificar el artefacto, no el exit code (`docs/silent-failure-patterns.md`)."
+  },
+  {
+   "id": "BX-07",
+   "title": "[BX-07] Playwright contra el `dist` construido, con su CSP de hashes",
+   "labels": [
+    "review-2026-12",
+    "prio:P2",
+    "area:build-deploy",
+    "effort:S",
+    "agent-ready"
+   ],
+   "milestone": "M3 · Crecimiento",
+   "priority": "P2",
+   "pr": "PR-44",
+   "wave": 2,
+   "decision": null,
+   "owner_task": false,
+   "absorbs": [],
+   "body": "**Esfuerzo / dependencias / archivos:** **S** · Toca un job nuevo en `e2e.yml`\n\n- **Contexto:** hoy nada prueba el sitio tal como se publica; un script inline rechazado por la CSP pasaría desapercibido.\n- **Hecho cuando:** un subconjunto de e2e corre contra `astro preview` o nginx y falla si aparece un `csp_violation`.\n\n---\n- Backlog: `docs/reviews/2026-12/README.md` → **BX-07** (Épica BX — Build, e2e y Docker)\n- Evidencia: `docs/reviews/2026-12/audits/build-e2e-docker.md`\n- PR planeado: **PR-44** (oleada 2) — ver `docs/reviews/2026-12/plan-issues-prs.md`\n- Regla: verificar el artefacto, no el exit code (`docs/silent-failure-patterns.md`)."
+  },
+  {
    "id": "M-01",
    "title": "[M-01] La ruta de producción (`npm run build && npm start`) devuelve vacío porque busca los datos en otro directorio; añadir un smoke test en CI (M-a + M-b)",
    "labels": [
@@ -1918,8 +2051,9 @@
   {
    "pr": "PR-04",
    "wave": 1,
-   "title": "fix(build): artefacto de Pages < 1 GB y OG en proceso hijo",
+   "title": "fix(build): OG sin descargas remotas, artefacto < 1 GB, reintento ante exit 134",
    "issues": [
+    "BX-01",
     "B-01",
     "B-02",
     "B-04"
@@ -2347,6 +2481,39 @@
    ],
    "decision": "D3",
    "branch": "claude/pr-42-fix-newsletter"
+  },
+  {
+   "pr": "PR-43",
+   "wave": 1,
+   "title": "fix(data): IDs de evento duplicados hacen fallar el build",
+   "issues": [
+    "BX-02"
+   ],
+   "decision": null,
+   "branch": "claude/pr-43-fix-data"
+  },
+  {
+   "pr": "PR-44",
+   "wave": 2,
+   "title": "test(ci): gates que corren, e2e estable, tests live y e2e contra dist",
+   "issues": [
+    "BX-04",
+    "BX-05",
+    "BX-06",
+    "BX-07"
+   ],
+   "decision": null,
+   "branch": "claude/pr-44-test-ci"
+  },
+  {
+   "pr": "PR-45",
+   "wave": 2,
+   "title": "fix(docker): imagen ligera y compose que arranca",
+   "issues": [
+    "BX-03"
+   ],
+   "decision": null,
+   "branch": "claude/pr-45-fix-docker"
   }
  ],
  "owner_tasks": [
