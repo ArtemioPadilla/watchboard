@@ -11,6 +11,14 @@
 | [audits/datos.md](audits/datos.md) | Frescura, volumen, calidad de fuentes, relevancia, traducciones y peso del repo |
 | [audits/frontend.md](audits/frontend.md) | Producción: peso, errores, LCP, SEO, i18n y analytics, más el estado de la auditoría de junio |
 | [audits/codigo-ci.md](audits/codigo-ci.md) | Build, tests, tipos, CI, concurrencia, seguridad, dependencias e higiene |
+| [audits/prompts-ia.md](audits/prompts-ia.md) | **2ª ronda.** Capa de IA: 1,066 invocaciones de Claude, prompt por prompt, cuota y prompts de reemplazo |
+| [audits/fact-check-conflicto.md](audits/fact-check-conflicto.md) · [audits/fact-check-general.md](audits/fact-check-general.md) | **2ª ronda.** Verificación de hechos de 100 eventos aleatorios, con intervalos de confianza |
+| [audits/subsistemas.md](audits/subsistemas.md) | **2ª ronda.** Video diario, Social Command Center, votación y servidor MCP |
+| [audits/accesibilidad-traducciones.md](audits/accesibilidad-traducciones.md) | **2ª ronda.** WCAG 2.2 AA con axe en producción y calidad de traducción es/fr/pt |
+| [audits/audiencia.md](audits/audiencia.md) | **2ª ronda.** Estimación de audiencia real con proxies públicos |
+| [audits/build-e2e-docker.md](audits/build-e2e-docker.md) | **2ª ronda.** Build completo local, suite e2e e imagen Docker |
+| [plan-issues-prs.md](plan-issues-prs.md) · [issues.json](issues.json) | **Plan de issues y PRs**: milestones, labels, ~38 PRs en 4 oleadas y el catálogo de issues listo para crear |
+| [explicacion.html](explicacion.html) | Explicación didáctica en HTML (también publicada como artefacto) |
 | [reports/Watchboard crecimiento y competencia.md](reports/Watchboard%20crecimiento%20y%20competencia.md) | Investigación externa: competencia, primeros usuarios, alternativas al cron, latencia, confianza, SEO y EU AI Act |
 | [research_notes/](research_notes/) | Notas de investigación con todas las citas |
 
@@ -23,12 +31,12 @@
 | ¿Funciona todo? | **Todo sale en verde, pero mucho no hace nada.** 604 de 616 runs fueron exitosos en 30 días, y aun así el light scan corre ~3% de lo programado, el traspaso light → IA nunca ocurre, `telegram-notify` no envía nada desde agosto y la CSP bloquea push y newsletter. Es el patrón de `docs/silent-failure-patterns.md` a gran escala. | 🔴 |
 | ¿Backend? | Los tests (1,075) y los tipos (0 errores) pasan. El pipeline tiene cuatro defectos estructurales: cron, traspaso, borrado de state y ventana de 2 h. Cada deploy excede el límite de 1 GB de Pages (1.34 GB), y 4 de 131 builds crashearon por corrupción de heap al generar OG images. | 🟠 |
 | ¿Frontend? | Carga y se ve profesional; la CSP con hashes, el JSON-LD y Pagefind funcionan. Pero cada tracker manda **5 MB de HTML** (12.8 MB en `/es/`), el home móvil tira React #418 en cada visita, las páginas es/fr/pt tienen el canonical apuntando al inglés (Google las descarta) y PostHog graba sesiones ignorando DNT y sin pedir consentimiento. | 🟠 |
-| ¿Las noticias? | Llegan unos 24 eventos al día, pero **el volumen cayó 72% en 8 semanas**. 23% de los eventos recientes solo tienen fuentes tier 4 ("Google News"), 1,067 fuentes de agregadores están etiquetadas tier 1–2 y el validador no lo ve porque no lee `data/events/`. En una verificación de 5 afirmaciones hubo 1 noticia vieja presentada como nueva y 1 no corroborada. | 🟠 |
+| ¿Las noticias? | Llegan unos 24 eventos al día, pero **el volumen cayó 72% en 8 semanas**. 23% de los eventos recientes solo tienen fuentes tier 4 ("Google News"), 1,067 fuentes de agregadores están etiquetadas tier 1–2 y el validador no lo ve porque no lee `data/events/`. **2ª ronda:** en 100 eventos verificados al azar, **ninguno es inventado**, pero el **14–22% tiene un error de hecho** (fecha, cifra, atribución, exageración) y el 30% algún defecto. Los eventos que solo citan Google News fallan el **22–44%**. | 🟠 |
 | ¿Las actualizaciones? | El nightly arranca **7.7 h tarde** (mediana) y se saltó 3 días en noviembre y diciembre. **73% de los KPIs tienen más de 90 días.** Los datelines ("Day 255 — Nov 9") están congelados. 38% de los digests no traen ningún cambio real. El badge "Updated 8h ago" es técnicamente cierto pero engaña. | 🔴 |
 | ¿Las notificaciones? | Solo llegan a **Bluesky (16 seguidores)** y **Telegram (7 miembros)**, con 6 interacciones en los últimos 50 posts. X lleva 0 posts desde el 7 de abril, con 78 propuestas sin aprobar. El push no puede suscribir a nadie (CSP) y el newsletter es un placeholder que guarda emails sin enviar nada. | 🔴 |
 | ¿Es relevante? | En parte. Los conflictos grandes están cubiertos, pero se escaparon historias mayores de noviembre y diciembre (shock de cifrado/IA y crash cripto, crisis política en España, Duterte en la CPI, Nvidia) y hay alertas mal asignadas (MH370 → `mh17-shootdown`). Nunca se ha archivado un tracker, ni siquiera historias terminadas como `russia-biolab-incident-2026`. Español y portugués van **234 días** atrás. | 🟠 |
 | ¿Cuánto tardamos en conocer, publicar y notificar breaking news? | **Telegram:** ~4 h (mediana modelada; 8.5 h p90), y solo para el 1.7% de los candidatos que puntúan ≥ 0.85. **Dato en el tracker:** ~2–3 h si el evento cae en la ventana de 2 h del scan con IA (~20% de probabilidad); si no, espera al nightly: **12–20 h, peor ~45 h**. **Tema nuevo → tracker:** el caso Paraguay tardó **35.5 h** y su contenido sembrado salió 8.5 h después. Los competidores relevantes publican en minutos. | 🔴 |
-| ¿Por qué 0 usuarios? | Hay cuatro causas acumuladas. (1) Nada mide la audiencia y casi nada llega a nadie. (2) Los canales de captación del sitio (push y newsletter) están rotos. (3) Desde el 19 de octubre nadie hace commits ni atiende los issues: todos los commits de los últimos 30 días son de bots. (4) El posicionamiento compite en velocidad, donde no se puede ganar. La investigación indica que el hueco está en el **contexto verificable multi-tema y en español**, y que los despegues llegan cuando un shock informativo encuentra la herramienta ya lista. | 🔴 |
+| ¿Por qué 0 usuarios? | **No son 0:** la estimación con proxies públicos es de **30–80 visitantes humanos por semana** (rango 15–150), con picos cuando una lista OSINT nos menciona (OSINTech, nov.), pero **nada indica que vuelvan**: Feedly 0 suscriptores, 22 visitantes únicos del repo en 14 días, Google solo indexa el home. Hay cuatro causas acumuladas. (1) Nada mide la audiencia y casi nada llega a nadie. (2) Los canales de captación del sitio (push y newsletter) están rotos. (3) Desde el 19 de octubre nadie hace commits ni atiende los issues: todos los commits de los últimos 30 días son de bots. (4) El posicionamiento compite en velocidad, donde no se puede ganar. La investigación indica que el hueco está en el **contexto verificable multi-tema y en español**, y que los despegues llegan cuando un shock informativo encuentra la herramienta ya lista. | 🔴 |
 
 ---
 
@@ -394,6 +402,95 @@ Basado en el [informe externo](reports/Watchboard%20crecimiento%20y%20competenci
 - [ ] **H-03** Actualizar la documentación. En CLAUDE.md: 125 → 134 trackers, "Astro 5" → 7, y las descripciones de `generate-stat-card`/`generate-hook`. En TECH_DEBT.md: TD-014.
 - [ ] **H-04** Escribir un ADR sobre la historia del repo: 556 MiB de los 775 MiB son `public/_hourly`, más 139 MiB de MP4. Decidir si mover los logs fuera de git (artefactos, R2 o una rama huérfana). **No reescribir historia sin una decisión explícita.**
 - [ ] **H-05** `public/_metrics/index.json` provoca el 70% de los conflictos de push en la matriz act. Hacer que cada job escriba su propio archivo y que el finalize los agregue.
+
+### Segunda ronda — items nuevos
+
+Vienen de las auditorías de la 2ª ronda. Cada item remite a la tabla de su auditoría, que trae los archivos exactos y el criterio de aceptación completo; aquí solo va lo necesario para priorizar.
+
+#### Épica AI — Capa de IA y prompts (P0/P1) · fuente: [audits/prompts-ia.md](audits/prompts-ia.md)
+
+- [ ] **AI-01** Los prompts reciben `$(…)` literal — **XS, P0** · Toca `hourly-scan.yml:502-549` (act) y los prompts de seed, init, batch-init y new_tracker
+  - **Contexto:** `prompt:` de claude-code-action no pasa por shell. Verificado en el log del job 145558049924: el modelo recibe el texto literal `$(cat /tmp/schemas-condensed.txt)`. Trabaja sin schema, sin config ni media, y siempre escribe en el archivo de *hoy*. Así se cuelan noticias viejas como nuevas.
+  - **Hacer:** generar el prompt en un paso previo (archivo renderizado con las variables) y pasarlo como output de ese paso (`${{ steps.render.outputs.prompt }}`, que GitHub sí expande) o como archivo que el prompt pida leer, más un test en `lint-workflows.yml` que falle si un prompt contiene `$(` (R7).
+  - **Hecho cuando:** el log de un run act muestra el schema expandido y `lint-workflows` falla ante un `$(` en un prompt.
+- [ ] **AI-02** Reescribir el prompt del nightly — **M, P1** · `update-data.yml:244-366` (§6.1 trae el reemplazo)
+  - **Contexto:** mediana de 2 búsquedas y 7 de 30 turnos; en 57% de los runs el agente no añade nada. Además ordena usar la URL del artículo como thumbnail (`:314`) y lo prohíbe tres líneas después (`:377`), el ejemplo de `year` es `"2026"` (`:369`) y no pide revisar KPIs.
+  - **Hecho cuando:** salida estructurada con búsquedas y eventos por tracker (R6), mediana ≥ 4 búsquedas, y < 30% de runs "quiet" en trackers live.
+- [ ] **AI-03** Reescribir los prompts del hourly act y del triage — **S** (§6.2, §6.3)
+  - **Contexto:** el ejemplo pone Al Jazeera en tier 1 (`hourly-scan.yml:537`) y no hay regla para agregadores.
+  - **Depende de:** AI-01.
+- [ ] **AI-04** Sacar del modelo lo determinista (R1 y R3) — **S**
+  - **Hacer:** estampar `lastUpdated` y escribir el digest solo si hubo cambios fuera de `meta`/`digests`/`update-log`.
+  - **Nota:** se fusiona con E4-06.
+- [ ] **AI-05** Linter de eventos nuevos (R4) — **M**: thumbnail == url; agregador con tier < 4; `year` sin día; duplicado ±7–14 días; URL ya citada antes (noticia vieja); cifras del título ausentes de la fuente; fecha de publicación a más de 2 días de la partición.
+  - **Nota:** fusiona E4-03, E4-07 y E4-08 con los patrones del fact-check.
+  - **Hecho cuando:** corre bloqueando en el finalize y en el act, y los 18 errores del fact-check que son detectables se rechazan en un test con fixtures.
+- [ ] **AI-06** Tabla fija medio → tier — **S**
+  - **Contexto:** el modelo no decide el tier: en el fact-check los 4 eventos "tier 1" eran medios y no fuentes oficiales.
+  - **Hacer:** tier 1 solo para una allowlist de dominios oficiales y agregadores fijos en tier 4.
+  - **Archivos:** nuevo `src/lib/source-tiers.ts` usado por el linter y por los prompts.
+- [ ] **AI-07** Guardia de cuota (R9) — **S**: alerta a ops con `utilization` ≥ 0.85; con ≥ 0.95 el nightly salta los trackers lentos.
+  - **Contexto:** la ventana semanal de Max llegó al 98% el 6 de diciembre sin aviso, y si se agota el nightly sale verde de todos modos.
+- [ ] **AI-08** Extender el normalizador de enums a `timeline.json` (R5) y prohibir agentes en background en todos los prompts (R10) — **XS**
+- [ ] **AI-09** Un solo `vars.CLAUDE_MODEL` en los 9 workflows (R8) — **XS**
+- [ ] **AI-10** Cola social: prompt de 90 KB con reglas muertas (memes, fr/pt), un juez que se califica a sí mismo y digests huecos (R11 + subsistemas S-d) — **S**
+
+#### Épica T — Traducciones (P0 para es) · fuente: [audits/accesibilidad-traducciones.md](audits/accesibilidad-traducciones.md) §Action items
+
+- [ ] **T-01** Dejar de servir traducciones viejas (T1) — **S, P0**
+  - **Contexto:** `src/lib/data.ts:53` prefiere `data-es/` aunque tenga 234 días. `/es/iran-conflict/` muestra el titular de abril y un navegador en español ve titulares de abril **en el home inglés** (`index.astro:120`).
+  - **Hecho cuando:** un test en el que la meta es es más vieja que en devuelve la inglesa, y `/` con `es-MX` muestra el titular de hoy.
+- [ ] **T-02** Desbloquear `translate-data.yml` (T2 + T3) — **S, P0**
+  - **Contexto:** la validación es de todo o nada, así que 80 archivos viejos bloquean el commit y el job sale verde sin publicar nada. Además `translation-hashes.json` es uno solo para los tres idiomas y hoy dice `"fr"` en los 134.
+  - **Hecho cuando:** la próxima corrida es actualiza ≥ 1 `meta.json`, y un fallo pone el job en rojo y alerta.
+- [ ] **T-03** Purgar las copias inglesas disfrazadas de traducción y añadir un check en CI (T4 + T5) — **S**
+- [ ] **T-04** Prompt de traducción con glosario, sentence case, datelines y formato numérico (T6) — **XS**
+- [ ] **T-05** Idioma de la UI desde la URL y literales a `t()` (T7 + T8; fusiona F-04) — **M**
+- [ ] **T-06** Español neutro/mexicano consistente en la UI (T9) — **XS**
+
+#### Épica A11Y — Accesibilidad WCAG 2.2 AA (P1) · fuente: la misma auditoría, A1–A9
+
+- [ ] **A11Y-01** Un solo diálogo en el tour con trampa de foco correcta y fondo `inert` (A1; fusiona F-05) — **S**
+- [ ] **A11Y-02** Foco en los paneles de alertas y dossier, y dossier abrible desde el teclado (A2) — **S**
+- [ ] **A11Y-03** Respetar `prefers-reduced-motion` y añadir un botón de pausa (A3) — **S**
+- [ ] **A11Y-04** Quitar el `nested-interactive` del feed: 134 casos (A4) — **XS**
+- [ ] **A11Y-05** Contraste (A5) — **XS**
+- [ ] **A11Y-06** Nombres accesibles, `<h1>` en el globo y objetivos táctiles (A6 + A8) — **S**
+- [ ] **A11Y-07** Skip link funcional (A7) y gate de axe en CI con baseline (A9) — **S**
+
+#### Épica V — Video diario · fuente: [audits/subsistemas.md](audits/subsistemas.md) §1
+
+- [ ] **V-01** Deduplicar titulares en una ventana ≥ 14 días y basar `noveltyBonus` en el titular (V-a); excluir titulares viejos o negativos del progress (V-b) — **S**
+  - **Contexto:** el 44% de los titulares del video breaking se repiten (cada 4 días exactos) y el 80% de los del progress.
+  - **Nota:** reemplaza C-07.
+- [ ] **V-02** `/videos/` y `/vote/` están vacíos en producción por la ruta del JSON (V-c + T-c) — **XS**
+- [ ] **V-03** Normalizar el volumen a −14 LUFS (hoy −25) (V-d) — **XS**
+- [ ] **V-04** Publicar la narración en español o dejar de generarla (V-e + T10) y decidir Meta/YouTube (V-f) — **S**, decisión
+
+#### Épica SC — Social Command Center · fuente: [audits/subsistemas.md](audits/subsistemas.md) §2
+
+- [ ] **SC-01** Que "Approve" deje de sobrescribir la cola (S-a) — **S, P1**
+  - **Riesgo:** el día que alguien apruebe algo se pueden perder registros de publicación y duplicar posts.
+- [ ] **SC-02** Pedir un PAT con scopes mínimos en la UI y `noindex` en `/social/` (S-b) — **XS**
+- [ ] **SC-03** Presupuesto por plataforma: Bluesky gasta hoy el presupuesto de X (S-c) — **XS**
+- [ ] **SC-04** Juez independiente o quitar el score (S-d); weekly digest publicable (S-e) — **S**
+
+#### Épica VT — Votación (decisión) · fuente: [audits/subsistemas.md](audits/subsistemas.md) §3
+
+- [ ] **VT-01** Decidir si se mantiene `/vote` (T-a) — **decisión**
+  - **Contexto:** 0 votos en su historia. El voto externo probablemente no cuenta porque GitHub ignora el label que pone la URL, y nada enlaza a `/vote`.
+  - **Si se mantiene:** T-b, T-d y T-e. **Si no:** borrar la página y el workflow.
+
+#### Épica M — Servidor MCP · fuente: [audits/subsistemas.md](audits/subsistemas.md) §4
+
+- [ ] **M-01** La ruta de producción (`npm run build && npm start`) devuelve vacío porque busca los datos en otro directorio; añadir un smoke test en CI (M-a + M-b) — **S**
+- [ ] **M-02** Respuestas acotadas (`get_breaking_news` devuelve 305k caracteres y `list_trackers` llega truncado a mitad del JSON), `search_events` ordenado por fecha y README correcto (M-c, M-d, M-e) — **S**
+
+#### Épica AUD — Medición de audiencia · fuente: [audits/audiencia.md](audits/audiencia.md)
+
+- [ ] **AUD-01** Revisar PostHog y Cloudflare Web Analytics: visitantes únicos semanales sin bots, referrers del 19–26 de noviembre y retención a 7 y 30 días — **humano, XS**
+- [ ] **AUD-02** Dar de alta Search Console y Bing Webmaster y enviar los sitemaps (fusiona D-06) — **humano, XS**
+- [ ] **AUD-03** Guardar a diario el tráfico de GitHub (se pierde a los 14 días) y publicar `audience.json` con totales (fusiona O-02); llenar `utmClicks` o eliminarlo — **S**
 
 ---
 
