@@ -60,6 +60,16 @@ const MAX_TRIAGE_TOKENS = 2048;
 const MAX_UPDATE_TOKENS = 4096;
 const CANDIDATES_PATH = '/tmp/hourly-candidates.json';
 const ACTION_PLAN_PATH = '/tmp/hourly-action-plan.json';
+/**
+ * The public/_hourly files the heavy scan owns (ADR-0004), the same two that
+ * hourly-scan.yml stages. Every other file there has another single writer:
+ * state.json, the pending queue, the triage log and alerts.json are the
+ * light scan's, telegram-sent.json is telegram-notify's.
+ */
+const HEAVY_SCAN_HOURLY_FILES = [
+  'public/_hourly/heavy-state.json',
+  'public/_hourly/heavy-triage.json',
+] as const;
 
 // --- Bedrock Client ---
 
@@ -596,7 +606,12 @@ function gitCommitAndPush(trackers: string[]): boolean {
     for (const tracker of trackers) {
       run(`git add trackers/${tracker}/`);
     }
-    run('git add public/_hourly/ public/_social/ public/_metrics/ || true');
+    // A directory-wide `git add public/_hourly/` made this script a second
+    // writer of every light-scan file there.
+    for (const f of HEAVY_SCAN_HOURLY_FILES) {
+      if (existsSync(join(ROOT, f))) run(`git add -- ${f}`);
+    }
+    run('git add public/_social/ || true');
 
     // Check if there are changes
     try {

@@ -4,16 +4,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-**Watchboard** — a multi-topic intelligence dashboard platform. Each "tracker" is a self-contained dashboard with its own data, sections, map region, 3D globe, and AI update prompts. Built with Astro 5, TypeScript, and React islands. Data stored as JSON files per tracker, auto-updated via Claude Code Action (Max subscription OAuth).
+**Watchboard** — a multi-topic intelligence dashboard platform. Each "tracker" is a self-contained dashboard with its own data, sections, map region, 3D globe, and AI update prompts. Built with Astro 7 (`output: 'static'`), TypeScript, and React 19 islands. Data stored as JSON files per tracker, auto-updated via Claude Code Action (Max subscription OAuth).
 
-**125 active trackers** spanning country histories (Mexico, India, China, Russia, Israel, Iran, Brazil, Egypt, Nigeria, etc.), modern conflicts (Iran, Gaza, Ukraine, Sudan, Myanmar, Sahel), Mexican presidencies, scientific breakthroughs (mRNA, CRISPR, fusion), capitals (CDMX), and cultural arcs (BTS, Bad Bunny). The full backlog with proposed Tier 2-5 trackers is in `docs/tracker-roadmap.md`; community votes on what's next at `/vote` (GitHub-issue-backed, 10-vote threshold). New trackers can be created in ~25 min via the `init-tracker.yml` GitHub Actions workflow.
+**135 trackers: 123 active, 11 archived, 1 draft** (`status` in `tracker.json`; archived pages still build, drafts do not), spanning country histories (Mexico, India, China, Russia, Israel, Iran, Brazil, Egypt, Nigeria, etc.), modern conflicts (Iran, Gaza, Ukraine, Sudan, Myanmar, Sahel), Mexican presidencies, scientific breakthroughs (mRNA, CRISPR, fusion), capitals (CDMX), and cultural arcs (BTS, Bad Bunny). The full backlog with proposed Tier 2-5 trackers is in `docs/tracker-roadmap.md`; community votes on what's next at `/vote` (GitHub-issue-backed, 10-vote threshold). New trackers can be created in ~25 min via the `init-tracker.yml` GitHub Actions workflow.
 
 ## Commands
 
 ```bash
 npm run dev          # Start dev server
-npm run build        # Build static site to dist/ — does NOT type-check (postbuild runs pagefind indexing)
+npm run build        # Build static site to dist/ — does NOT type-check (postbuild: strip-private-files, pagefind, csp-hashes)
 npm run check-types  # tsc --noEmit, failing only on errors absent from types-baseline.json
+npm test             # vitest (src/, tests/, scripts/), then the Astro container render tests (vitest.render.config.mts)
+npm run test:e2e     # Playwright (e2e/); npm run test:live runs the network tests in tests/live/
+npm run validate-data  # Zod + duplicate event/KPI ids across every tracker
+npm run lint-events  # lint the events added since HEAD (tier table, thumbnails, duplicates, figures)
 npm run preview      # Preview built site
 npm run update-data  # Run AI data update for all trackers (requires ANTHROPIC_API_KEY or OPENAI_API_KEY)
 TRACKER_SLUG=iran-conflict npm run update-data  # Update a single tracker
@@ -51,12 +55,15 @@ that moves from line 42 to 87 is the same error, and a baseline that churns on
 every edit is one nobody keeps current.
 
 It checks `tsconfig.check.json`, which is the root config minus `video/` and
-`mcp/` — separate packages whose deps the root `npm ci` does not install
-(Remotion via `make video-prep`, the MCP SDK by nobody). Neither is
-type-checked by anything in CI as a result, which is a real gap rather than a
-solved problem; it is tracked on the roadmap as `rm-subpackage-typecheck`.
+`mcp/` — separate packages with their own `package.json`, lockfile and
+tsconfig, whose deps the root `npm ci` does not install. Those two are
+type-checked by `.github/workflows/subpackage-types.yml` instead, which
+installs each package (`video` with `--legacy-peer-deps`, plus the root
+install its `src/lib` imports need), runs its own `tsc`, and runs video's own
+vitest suite, which the root `include` never reaches. `mcp-smoke.yml` also
+builds and starts the MCP server (below).
 
-They are excluded because including them made the same commit report 56 errors
+They are excluded from the root check because including them made the same commit report 56 errors
 locally and 64 in CI — every extra one an unresolvable import rather than a
 defect — and a baseline only ratchets if the answer is the same everywhere.
 For the same reason the script runs `astro sync` first: the ambient types behind
@@ -69,22 +76,25 @@ tells you how many entries no longer occur.
 
 ## Self-hosting
 
-`Dockerfile` (multi-stage: `node:22-alpine` build → `nginx:1.27-alpine` serving `dist/` on 8080 as the `nginx` user) and `docker-compose.yml` (with CasaOS metadata). `scripts/headers-to-nginx.ts` converts `public/_headers` into nginx `location` blocks at image build time so headers are declared once. `scripts/list-env-vars.ts` greps every `process.env.*` / `import.meta.env.*` and embeds the table in `docs/self-hosting.md` (`--check` in CI). `.github/workflows/docker-publish.yml` builds amd64+arm64, runs `tests/docker-smoke.sh` (verifies routes, CORS and CSP headers on the running container) and pushes to GHCR on `main` and `v*` tags.
+`Dockerfile` (multi-stage: `node:22-alpine` build → `nginx:1.27-alpine` serving `dist/` on 8080 as the `nginx` user) and `docker-compose.yml` (with CasaOS metadata). `scripts/headers-to-nginx.ts` converts `public/_headers` into nginx `location` blocks at image build time so headers are declared once. `scripts/list-env-vars.ts` greps every `process.env.*` / `import.meta.env.*` and embeds the table in `docs/self-hosting.md` (`--check` in CI). `dist/` is copied with `COPY --chown` (a later `chown -R` duplicated the 3.3 GB site into a second layer), and compose mounts `/var/cache/nginx` and `/run` as tmpfs owned by uid 101 so the read-only container starts (#414). `.github/workflows/docker-publish.yml` builds the multi-arch image once as a `sha-` candidate, runs `tests/docker-smoke.sh` on its amd64 half (routes, CORS, CSP; a second pass with `--read-only` and the compose tmpfs flags; fails if the image is more than 512 MB larger than the site) and only then promotes it to `latest`/`v*` on GHCR. It also runs daily, because bot pushes start no workflow and `latest` otherwise carried October data (#451).
 
 ## Deployment & Workflows
 
-- **Build + deploy**: `.github/workflows/deploy.yml` — triggers on push to `main`, builds Astro, deploys `dist/` to GitHub Pages
-- **Nightly data update**: `.github/workflows/update-data.yml` — runs at **14:00 UTC daily**, 3-phase pipeline:
-  1. **Resolve** — finds eligible trackers, generates sibling brief (cross-tracker context) + review manifests (event gap detection)
-  2. **Update** (matrix) — parallel jobs, 1 per tracker (max 5 concurrent), each with 50-turn budget via `claude-code-action`
-  3. **Finalize** — downloads artifacts, validates JSON + Zod, runs fix agent if validation fails (1 retry), build gate (`npm run build`), commits data, collects + commits ingestion metrics
-- **Init new tracker**: `.github/workflows/init-tracker.yml` — manual dispatch with slug, topic, start_date, region. Claude Code generates `tracker.json` + empty data files. Auto-chains into seed job.
-- **Seed tracker data**: `.github/workflows/seed-tracker.yml` — manual dispatch for comprehensive historical backfill. Claude Code does deep web research and populates all sections.
-- **Credential canary**: `.github/workflows/credential-canary.yml` — daily liveness check on Telegram, Bluesky, Claude OAuth and PostHog. Built after a revoked token took seven workflows down for two weeks unnoticed. Infra alerts go to `TELEGRAM_ALERT_CHAT_ID` (private ops chat), **never** `TELEGRAM_CHANNEL_ID` (public content channel with outside subscribers)
-- **Docker image**: `.github/workflows/docker-publish.yml` — build + smoke test on PRs touching the image, publish to GHCR on `main`/tags
-- **Tests**: `.github/workflows/test.yml` — runs the vitest suite on every PR. Added after finding 225 tests that no workflow had ever executed
+- **Build + deploy**: `.github/workflows/deploy.yml` — builds Astro and deploys `dist/` to GitHub Pages. A push to `main` triggers it only outside the bot paths (`trackers/**`, `public/_{metrics,hourly,social,tracker-votes}/**`, `video/state/**` are ignored); data reaches the site through the nightly's `workflow_run`, explicit `gh workflow run deploy.yml` dispatches (hourly scan's `trigger-deploy`, seed and init jobs since #491) and a daily 19:30 UTC safety net. Retries the build once, from a clean `dist/`, on exit 134 or 139 (native heap aborts in OG rendering).
+- **Nightly data update**: `.github/workflows/update-data.yml` — cron **14:00 UTC** (GitHub starts it hours late), 3-phase pipeline, detailed below. A quota probe runs first (`scripts/metrics/quota.ts`, #534).
+- **Breaking news**: `light-scan.yml` (keyword scan every 15 min, no AI) and `hourly-scan.yml` (the "heavy" scan: AI triage + act matrix, dispatched on demand by the light scan) — see "Breaking-news pipeline" below and ADR-0004.
+- **Init new tracker**: `.github/workflows/init-tracker.yml` — manual dispatch with slug, topic, start_date, region. Claude Code generates `tracker.json` + empty data files. Auto-chains into seed job. `batch-init-trackers.yml` does several, seeding through `seed-tracker.yml`.
+- **Seed tracker data**: `.github/workflows/seed-tracker.yml` — manual dispatch for comprehensive historical backfill, then dispatches `deploy.yml` (a `GITHUB_TOKEN` push starts no workflow).
+- **Tracker lifecycle**: `tracker-lifecycle.yml` (Sundays) — Prune (`scripts/lib/prune.ts`, `scripts/ci/prune-candidates.ts`): every active live tracker with no event in 45 days or 10 consecutive quiet runs gets an issue, deduped against open ones and ones closed in 90 days, ≤ 10 per run; `dry_run` input (#540).
+- **Translations**: `translate-data.yml` — weekly, one locale per day (es Sun, fr Tue, pt Thu). See "Translations" below.
+- **Credential canary**: `.github/workflows/credential-canary.yml` — daily liveness check on Telegram, Bluesky, Claude OAuth (plus a quota reading) and PostHog. Built after a revoked token took seven workflows down for two weeks unnoticed. A `delivery` job every 3 h (`scripts/metrics/delivery-canary.ts`) alerts when the last light scan is older than `LIGHT_SCAN_MAX_AGE_MIN` (60), the last Telegram send older than 24 h, the last deploy older than the last data commit, or the Pages artifact ≥ 1 GB; `break_check` dry-run input. Infra alerts go to `TELEGRAM_ALERT_CHAT_ID` (private ops chat), **never** `TELEGRAM_CHANNEL_ID` (public content channel with outside subscribers)
+- **Metrics**: `metrics-daily.yml` (05:41 UTC) — latency ledger, audience series and GitHub traffic archive (see "Ingestion Metrics").
+- **Worker**: `deploy-worker.yml` bundles `worker/` on PRs and deploys it with wrangler on `main` (no-op with a warning without `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID`), then checks the edge answers 401 on `/cron` and serves `/health`.
+- **Docker image**: `.github/workflows/docker-publish.yml` — build + smoke test on PRs touching the image, daily, publish to GHCR on `main`/tags
+- **CI gates**: `test.yml` (vitest + render tests, `list-env-vars --check`, `check-translations`, type gate) on every PR — added after finding 225 tests no workflow had ever executed; `e2e.yml` (Playwright on `ubuntu-24.04` — `ubuntu-latest` is 26.04, which Playwright does not support — plus a `playwright-dist` job that builds a sample, serves it with `astro preview` and fails on any CSP violation; also daily); `build-check.yml` (full build + `tests/seo-build.test.ts` against `dist/`, on PRs touching the site and weekly); `lint-workflows.yml` (actionlint/shellcheck, plus a non-blocking pinned `zizmor --offline` job that writes findings by audit and severity to the step summary, #541); `subpackage-types.yml` and `mcp-smoke.yml` (`video/`, `mcp/`); `validate-data.yml`; `live-tests.yml` (weekly, fails if the live tests were skipped). Scheduled gate failures alert the private ops chat.
+- **Self-review**: `self-review.yml` (Tuesdays) — one "dimension" per run, issues deduped by `dimension|file`, rotation state committed via `push-state.sh`, weekly summary to the ops chat (#413).
 - **X API check**: `.github/workflows/x-api-check.yml` — manual dispatch, `verify` (read-only) or `post-test`
-- All data workflows use `claude-code-action` with `CLAUDE_CODE_OAUTH_TOKEN` (Max subscription) — no per-token API costs
+- All AI workflows use `claude-code-action` with `CLAUDE_CODE_OAUTH_TOKEN` (Max subscription) — no per-token API costs — and `--model ${{ vars.CLAUDE_MODEL || '<default>' }}`, the default pinned to `scripts/lib/model.ts` by a test. Dynamic prompt content arrives as step outputs (`scripts/ci/set-output-file.sh`): `prompt:` never goes through a shell, so `$(...)` in a prompt reached the model literally until #402, and `tests/ci/workflow-prompts.test.ts` now fails on it. Dispatch inputs and step outputs reach `run:` scripts only through `env:` (#491, #541; `tests/ci/workflow-run-injection.test.ts`). Prompts forbid sub-agents; the hourly agents run with an explicit `--allowedTools` list instead of `--dangerously-skip-permissions` (#537, #540)
 - Each workflow produces a `$GITHUB_STEP_SUMMARY` with data inventory tables
 - Legacy: `scripts/update-data.ts` still works with direct API keys (`ANTHROPIC_API_KEY` / `OPENAI_API_KEY`)
 
@@ -94,8 +104,9 @@ tells you how many entries no longer occur.
 the workflows read, what breaks without each one, and which are configured.
 Read it before concluding a feature is broken: **a missing secret is an empty
 string, not an error**, so the step usually goes green having done nothing,
-and all eight repo variables are currently unset — which switches X posting,
-the Meta adapters and the freshness check off by default rather than failing.
+and of the repo variables only `X_POSTING_ENABLED` is set — the rest leave
+the Meta adapters, the freshness check and similar features off by default
+rather than failing.
 
 Infra alerts go to `TELEGRAM_ALERT_CHAT_ID` (private ops chat), **never**
 `TELEGRAM_CHANNEL_ID` (public channel with outside subscribers).
@@ -112,16 +123,17 @@ trackers/{slug}/
   data/*.json                (getStaticPaths + loadTrackerData)   (static .astro + React islands)
 src/lib/tracker-config.ts  →  src/lib/tracker-registry.ts
   (Zod config schema)         (discovers all trackers at build time)
-src/lib/schemas.ts         →  scripts/update-data.ts
-  (data Zod schemas)           (AI nightly updater — iterates trackers)
+src/lib/schemas.ts         →  update-data.yml / hourly-scan.yml finalize + act validation
+  (data Zod schemas)           (scripts/update-data.ts is the legacy direct-API updater)
 ```
 
 ### Tracker System
 
 Each tracker is a directory under `trackers/` containing:
-- `tracker.json` — config (slug, name, sections, map bounds/categories, globe presets, nav, AI prompts, political avatars, `updateIntervalDays`, `backfillTargets`, `ai.relatedTrackers`)
+- `tracker.json` — config (slug, name, `status` active|archived|draft, `temporal` live|historical, `startDate`/`endDate`, sections, map bounds/categories, globe presets, nav, AI prompts, political avatars, `updateIntervalDays`, `ai.updatePolicy`, `backfillTargets`, `ai.relatedTrackers`). Archived trackers keep their pages but leave every scan and the nightly; drafts are not built (`[tracker]` routes filter them) and only the heavy scan creates them (see "Breaking-news pipeline")
 - `data/` — JSON data files (kpis, timeline, map-points, map-lines, etc.)
 - `data/events/` — partitioned daily event files (`YYYY-MM-DD.json`)
+- `data-{es,fr,pt}/` — translated copies of the translatable files, plus `translation-hashes.json` (see "Translations")
 
 Key files:
 - `src/lib/tracker-config.ts` — `TrackerConfigSchema` (Zod) + types (`TrackerConfig`, `MapCategory`, `CameraPreset`, `NavSection`, `Tab`)
@@ -131,19 +143,20 @@ Key files:
 
 Each tracker has its own data files: `kpis.json`, `timeline.json`, `map-points.json`, `map-lines.json`, `strike-targets.json`, `retaliation.json`, `assets.json`, `casualties.json`, `econ.json`, `claims.json`, `political.json`, `meta.json`, `digests.json`. The nightly update script modifies these files directly.
 
-`update-log.json` tracks the last run time and per-section status.
+`update-log.json` tracks the last run time and per-section status; the nightly's `scripts/nightly-run-report.ts` writes the sections a run really changed.
 
-`digests.json` stores RSS digest entries (date, title, summary, sectionsUpdated). The nightly updater prepends a new entry after each data update. These feed the site's RSS endpoints.
+`digests.json` stores RSS digest entries (date, title, summary, sectionsUpdated, `provenance`). The nightly prepends one per run, and `scripts/settle-run-meta.ts` ("Stamp update-log") undoes it: when nothing outside meta/digests/update-log changed against HEAD, `meta.lastUpdated` goes back to its previous value and `digests.json` back to HEAD, so quiet or quota-killed runs neither look fresh nor emit hollow digests (#405). These feed the site's RSS endpoints.
 
-Data loader: `src/lib/data.ts` — `loadTrackerData(slug, eraLabel?)` uses `import.meta.glob` to load all tracker data at build time, validates via Zod, merges partitioned events. Cross-field validation: strike/retaliation map-lines must have `weaponType` + `time`.
+Data loader: `src/lib/data.ts` — `loadTrackerData(slug, eraLabel?, locale?)` uses `import.meta.glob` to load all tracker data at build time, validates via Zod, merges partitioned events, and derives `meta.dayCount`, `meta.dateline` and `dayCounter` KPIs from `startDate` (`src/lib/day-count.ts`: day 1 = start date, capped at `endDate`), so the dashboard, homepage cards, embed, RSS, OG and `generate-api` all show the same day number (#405, #530). Cross-field validation: strike/retaliation map-lines must have `weaponType` + `time`. `scripts/validate-tracker-data.ts` fails on duplicate event ids (two ids that kebab to the same slug share one permalink, so one event got no page) and duplicate KPI ids; `scripts/dedupe-event-ids.ts` merges them and runs before every nightly and hourly data commit (#406).
 
 ### Event Media
 
 Events can include a `media` array of `MediaItemSchema` objects: `{ type: "image"|"video"|"article", url, caption?, source?, thumbnail? }`. Media is displayed across multiple surfaces:
 
 **Data supply:**
-- Nightly pipeline (STEP 3.5 in `update-data.yml`) instructs Claude to populate `media` on significant events with article URLs and og:image thumbnails from Tier 1-2 sources
-- `scripts/backfill-media.ts` enriches existing events by fetching `og:image` meta tags from source URLs
+- The nightly and hourly act prompts allow `media` only with an `og:image` read from the page — never the article URL as thumbnail; the hourly prefetch returns null instead of falling back to the page (#417, #533, #537)
+- `scripts/backfill-media.ts` enriches existing events by fetching `og:image` meta tags from source URLs, and writes a thumbnail only after a GET of its first bytes shows an image of at least 200×100 (`scripts/lib/image-probe.ts`)
+- `media-utils.ts`: `thumbnailProblem()` flags a thumbnail that is the page URL, a document or a page-only host; `usableMedia()` drops such a thumbnail and keeps the link; `sizedThumbnail()` / `firstThumbnail({ width })` ask Photon/Jetpack and Times of India hosts for the drawn size. `scripts/check-thumbnails.ts` reports by problem and tracker; `validate-tracker-data` warns per tracker
 - `latestEventMedia` is extracted at build time in `index.astro` (Tier 1-2 sources only) and passed to homepage components via `TrackerCardData`
 
 **Display surfaces (with source attributions):**
@@ -164,7 +177,9 @@ Single source of truth for all data types. Zod schemas are used both by Astro co
 Important schema constraints:
 - `DateFieldSchema` rejects future dates via `.refine()`
 - `MapLineSchema.superRefine()` requires `weaponType` + `time` for `strike`/`retaliation` lines
-- `year` field on events is `z.string()` (NOT number) — common AI error
+- `year` field on events is `z.string()` (NOT number) — common AI error; the nightly prompt's example is `"Dec 5, 2026"`
+- KPI `value` is at most `KPI_VALUE_MAX_LENGTH` (80) characters — a figure or short status (#533); optional `deltaDetail` and `dayCounter: { from: 'startDate' | ISO date, mode?: 'dayOf' | 'daysSince' }`
+- events carry an optional `status: "unverified"` (#532): a breaking or deaths-reporting event needs one source of tier ≤ 2 or two independent sources of tier ≤ 3 (`src/lib/event-verification.ts`), else `scripts/mark-unverified-events.ts` (nightly finalize, before Zod) marks it and the timeline and event page show an "Unverified" badge
 - `direction` on econ is `"up" | "down"` only (NOT `"stable"`)
 - `pole` on sources is `"western" | "middle_eastern" | "eastern" | "international"` only
 
@@ -173,14 +188,19 @@ Metrics schemas: `MetricsRunSchema`, `MetricsIndexEntrySchema`, `MetricsInventor
 ### Pages & Routing
 
 - `src/pages/index.astro` — home page: tracker index with cards for each active/archived tracker
-- `src/pages/[tracker]/index.astro` — dynamic dashboard per tracker (uses `getStaticPaths()`)
+- `src/pages/[tracker]/index.astro` and `src/pages/{es,fr,pt}/[tracker]/index.astro` — thin wrappers (`getStaticPaths()` + `locale`) around `src/components/static/TrackerDashboard.astro`, the one dashboard component. Heavy data is not inlined: the map, mobile shell and timeline loaders share one fetch of `/api/data/{slug}.json` (or `/api/data/{locale}/{slug}.json` where a current translation exists), LatestEvents gets ≤ 20 events, and a render test keeps every variant of `/iran-conflict/` under 300 KB gzipped (#551)
 - `src/pages/[tracker]/globe.astro` — 3D globe (only for trackers with `globe.enabled`)
 - `src/pages/[tracker]/about.astro` — about page per tracker
 - `src/pages/search.astro` — full-text search page (Pagefind UI, dark themed)
 - `src/pages/metrics.astro` — ingestion metrics dashboard (Salesforce-style status page)
 - `src/pages/vote.astro` — community vote on Tier 2-4 backlog trackers
-- `src/pages/videos.astro` — daily brief video archive (reads `video/state/daily-log.json`)
-- `src/pages/breaking-news-audit.astro` — public audit page for the breaking-news pipeline (reads `public/_hourly/triage-log.json` at runtime)
+- `src/pages/videos.astro` — daily brief video archive (reads `video/state/daily-log.json` through `src/lib/static-page-data.ts`, resolved from `process.cwd()`: a path from `import.meta.url` points into `dist/` in the static build, #399)
+- `src/pages/breaking-news-audit.astro` — public audit page for the breaking-news pipeline (reads `public/_hourly/triage-log.json` at runtime; light- and heavy-scan decisions)
+- `src/pages/methodology.astro` / `corrections.astro` (+ `/es/` variants, #548) — how the pipeline works and what is AI, with thresholds and the tier table read from the code that enforces them (`src/lib/methodology.ts` over `source-tiers.ts`, `keyword-match.ts`, `alert-format.ts`, `nightly-run-report.ts`); the corrections log is `src/data/corrections.json`, validated by `src/lib/corrections.ts`. Linked from the footer
+- `src/pages/es/`, `fr/`, `pt/` — localized homepage and tracker dashboards (plus es methodology/corrections); see "Translations"
+- `src/pages/[tracker]/events/[...slug].astro` — event permalinks; `src/pages/og/` — OG cards (per-event PNGs only for events within 30 days of their tracker's newest, or its three newest dates; every other event page points at the tracker card — `src/lib/og-event-policy.ts`, #403; the tracker card is built from repo files only, never downloaded thumbnails)
+- `src/pages/404.astro` — `noindex`, no canonical
+- `/newsletter/` is retired (#409): there was never an email provider. The Worker answers `POST /newsletter/subscribe` and `/send` with 410 and reads no body; unsubscribe still works
 - `src/pages/rss.xml.ts` — global RSS feed (all tracker digests)
 - `src/pages/rss/breaking.xml.ts` — breaking news only (digests flagged `breaking` by the heavy scan)
 - `src/pages/rss/light-scan.xml.ts` — every triage decision from the 15-min light scan (firehose, LLM-friendly)
@@ -190,9 +210,23 @@ Metrics schemas: `MetricsRunSchema`, `MetricsIndexEntrySchema`, `MetricsInventor
 - `src/pages/feeds.opml.ts` — OPML 2.0 bundle (one-click import in any RSS reader)
 - `src/lib/feed-registry.ts` — shared `FeedMeta` type + `discoverStaticFeeds()` helper backing the three index endpoints. New RSS endpoint = create the file with a `feedMeta` export, all four indexes update on next build.
 
+### Translations (es, fr, pt)
+
+- **What gets served** (`src/lib/locale-data.ts`, #400): a `data-{locale}/` file is used only while its `meta.json` is a translation of the current English (locale `lastUpdated` ≥ English; the translator copies the stamp), its `digests.json` reaches the newest English digest date, and id-keyed arrays such as `kpis` carry the English ids. Anything else falls back to English; a real-data test fails if any tracker × locale serves a meta or digest older than the English.
+- **How it is produced** (`translate-data.yml` + `scripts/lib/translation-run.ts`, #404): pending files per locale by sha256 of the English source; per-tracker validation of the files a run changed (structure equal to the English except translatable strings, plus the Zod schema); rejected trackers and any edit outside `data-{locale}/` are undone; hashes recorded after validation in `translation-hashes.json` `{version: 2, locales: {<locale>: {lastTranslated, hashes}}}`. The job publishes the trackers that pass and fails (and alerts the ops chat) when any is rejected or pending work published nothing. The prompt sets the variant (es-MX/neutral, fr-FR typography, pt-BR), sentence case, whole datelines, per-locale number formats and a glossary; `lastUpdated` and every non-translatable field (KPI `value` included) stay byte-identical.
+- **What the UI speaks** (#542): `getPreferredLocale()` returns the locale of the page's URL; the browser's language only suggests one (`getSuggestedLocale`, `LocaleSuggestion`). The language switcher navigates to the same view in the next locale; tracker links keep the locale prefix. `BaseLayout`'s `data-i18n` swap follows `<html lang>`, and `Header` renders its labels server-side in the page locale. UI strings go through `t()` (`src/i18n/translations.ts`); Spanish uses a Mexican/neutral register and "tracker" as the one product term. `scripts/check-translations.ts` keeps English out of `data-{es,fr,pt}/`.
+
+### Worker (`push.watchboard.dev`, `worker/`)
+
+Cloudflare Worker, deployed from CI by `deploy-worker.yml`; KV namespace `PUSH_SUBSCRIPTIONS`; cron trigger `*/15 * * * *`. Routes: web push `/subscribe`, `/unsubscribe`, `/preferences`; `/cron` (manual RSS poll, `Authorization: Bearer CRON_SECRET`, 401 otherwise, including while unset); `/health` (read-only, last dispatch attempt per workflow); `/alerts` (GET serves the light scan's latest `alerts.json` from KV; POST stores a newer one behind `ALERTS_SECRET`, refusing older files with 409, #535); `/newsletter/*` (410, see Pages). The cron trigger also dispatches the allowlist in `worker/handlers/dispatch.ts` — `light-scan.yml` every slot, `post-social-queue.yml` at 08/13/18/22 UTC — with `GITHUB_DISPATCH_TOKEN` (a fine-grained PAT, Worker secret; not created yet, so the GitHub schedules still carry both). Shared bearer check in `worker/auth.ts`. The old `functions/api/push/` duplicate was deleted (#416).
+
+### MCP server (`mcp/`)
+
+Separate npm package (`npm ci && npm run build && npm start`). Tools: `list_trackers` (`domain`, `status`, `sort: name|lastUpdated|activity`), `get_tracker_summary`, `get_tracker_events`, `get_breaking_news` (`limit`, `digestsPerTracker`), `search_events` (partitions newest first across trackers), `get_tracker_kpis`, `get_tracker_claims`. Data access lives in `mcp/lib.ts`; the repo root is found by walking up to the first directory with `trackers/*/tracker.json` (or `WATCHBOARD_ROOT`), and the process exits 1 with the reason when there is none, instead of serving empty data (#420). Every response is compact JSON of at most 50,000 characters; lists come in an envelope `{total, returned, truncated, hint?}` cut between items; errors are JSON with `isError`. `mcp/smoke.ts` starts the real server over stdio (tsx and `dist`) and compares its answers with the files on disk; `mcp-smoke.yml` runs it with the `node:test` unit tests on `mcp/` changes and daily.
+
 ### Static Components (`src/components/static/`)
 
-Server-rendered Astro components — zero client-side JS: `Header`, `Hero`, `KpiStrip`, `CasualtyTable`, `EconGrid`, `ClaimsMatrix`, `PoliticalGrid`, `SourceLegend`, `Footer`.
+Server-rendered Astro components — zero client-side JS: `Header` (labels rendered in the page locale), `Hero`, `HeroKpiCombo` (live KPIs older than 14 days show "as of {date}", `src/lib/kpi-freshness.ts`), `KpiStrip`, `CasualtyTable`, `EconGrid`, `ClaimsMatrix`, `PoliticalGrid`, `SourceLegend`, `ProvenanceBadge`, `MethodologyContent`, `CorrectionsContent`, `Footer` (links methodology and corrections).
 
 Components accept tracker config as props (navSections, trackerSlug, categories, tabs, etc.) instead of importing hardcoded constants.
 
@@ -202,12 +236,14 @@ Client-hydrated interactive components:
 - **`TimelineSection.tsx`** — click-to-expand event detail panel
 - **`IntelMap.tsx`** — Leaflet map with filter toggles, accepts `categories` prop
 - **`MilitaryTabs.tsx`** — tabbed view, accepts `tabs` prop
-- **`MetricsDashboard.tsx`** — Salesforce-style ingestion status page with uptime calendar, KPI cards, per-tracker health table, expandable run log, error trend chart
+- **`MetricsDashboard.tsx`** — Salesforce-style ingestion status page with uptime calendar, KPI cards, per-tracker health table, expandable run log, error trend chart; `metrics/ObservabilityPanels.tsx` adds the latency table, audience tiles and the quota strip (#534)
 - **`CesiumGlobe/`** — 3D globe with missile animations, satellites, earthquakes, cinematic event mode (`useCinematicMode.ts`). Globe is fully parameterized — camera presets, categories, and initial view come from `tracker.json` props, not hardcoded.
 - **`BroadcastOverlay.tsx`** — TV news broadcast mode for homepage globe. Lower-third headlines, scrolling ticker, LIVE badge. Auto-cycles through trackers with smooth globe fly-tos. Uses `useBroadcastMode.ts` hook (state machine: idle → transitioning → dwelling). Toggle with `B` key.
 - **`MobileStoryCarousel.tsx`** — Instagram Stories-style carousel on mobile homepage. Circle avatar row, auto-advancing story cards (10s), 3-tier image fallback (verified event media → OSM map tile → domain gradient), swipe-up to open tracker. Always present in the SSR HTML (visibility via `.cc-mobile-live-slot` CSS @media); the `enabled` prop suppresses the rAF auto-advance and `localStorage` writes when hidden on desktop.
 - **`Onboarding/`** — first-visit guided tour. `OnboardingTour.tsx` (7-step desktop controller), `MobileOnboarding.tsx` (3-step bottom-sheet), `SpotlightStep.tsx` (SVG-mask spotlight + auto-positioned tooltip primitive), `HeroStep.tsx` (fullscreen hero / tier-explainer / closing variants). Triggers from `localStorage.watchboard-tour-{desktop,mobile}-v1` (versioned, with one-shot legacy migration). Replayable via the `?` shortcuts panel on desktop and the ↻ button on the mobile carousel.
 - **`FreshnessBadge.tsx`** — "Updated Xh ago" pill with tier-colored staleness states (green < `freshHours`, neutral, amber ≥ `staleHours` with explicit "— Data may be outdated" copy). SSR-safe: emits the static date string before hydration so server and first client render match (avoids React #418). Ticks every 60 s post-mount. Locale-aware "unknown" copy for en/es/fr/pt. Mounted from `Header.astro` (page-wide indicator using `meta.lastUpdated`) and `TriageLogBoard.tsx` (audit page, label "Last scan:" with tighter 1 h fresh / 6 h stale thresholds since the light scan runs every 15 min). Class hooks `.freshness-indicator`/`.fresh`/`.stale` are styled in `src/styles/global.css:220` — reuse those classes for any new mount of this component.
+- **Accessibility (#536)** — one motion preference (`src/lib/motion.ts`, `shared/useMotionPreference.ts`): `prefers-reduced-motion`, overridable by the visible `shared/MotionToggle.tsx` pause/play button (persisted in `localStorage`; `html[data-motion="still"]` stops CSS animations), stops globe auto-rotation, rings and arcs, the broadcast auto-cycle, the ticker scroll and story/image auto-advance, and turns fly-tos into jumps. Dialogs: the tour's first step is a non-modal invitation; the steps after it are one modal with a Tab trap (only the topmost modal handles Tab), the page behind `inert` (`src/lib/dialog-a11y.ts`, `Onboarding/useFocusTrap.ts`). The alerts and dossier panels move focus to their heading on open and back to the opener on close (`shared/usePanelFocus.ts`); the dossier opens from the keyboard (Enter on a GEO-view country or a focused tracker map). e2e: `a11y-tour`, `a11y-panels`, `reduced-motion`. **#550** fixed the feed's nested-interactive rows, contrast, accessible names and 24 px targets, and added an axe gate: `e2e/a11y-axe.spec.ts` (`@axe-core/playwright`, WCAG 2.2 AA, 12 page/viewport pairs) fails only on `rule|selector` signatures missing from `e2e/a11y-baseline.json` (regenerate with `AXE_UPDATE_BASELINE=1`); `tests/axe-baseline.test.ts` keeps the fixed rules out of the baseline. Keyboard checks axe cannot see live in `e2e/a11y-keyboard.spec.ts`.
+- **`shared/LocaleSuggestion.tsx`** — "Ver en español"-style link on unprefixed pages when the browser's language differs; the UI language itself comes from the URL (see "Translations").
 - **`TriageLogBoard.tsx`** — `/breaking-news-audit/` page. Fetches `public/_hourly/triage-log.json` at runtime; filter chips by decision (update / new_tracker / defer / discard), scan type (light / heavy), and minimum confidence score. Each entry expands to show full reason text + source. Displays a `FreshnessBadge` showing "Last scan: X ago" derived from the most recent entry timestamp (or `lastPruned` as fallback when the log is empty).
 
 ### Nightly Update Pipeline
@@ -215,63 +251,100 @@ Client-hydrated interactive components:
 Three-phase matrix pipeline in `.github/workflows/update-data.yml`:
 
 **Phase 1 — Resolve:**
-- Finds eligible trackers (`updateIntervalDays` vs `lastRun`)
+- Finds eligible trackers (`updateIntervalDays` / `ai.updatePolicy` vs `lastRun`; active only)
+- **Quota guard** (`scripts/metrics/quota.ts`, #534): a 3-turn probe reads `rate_limit_event` from claude-code-action's execution file; ≥ 0.85 of the Max window alerts the ops chat, ≥ 0.95 or a rejected session drops trackers whose cadence is ≥ 7 days
 - `scripts/generate-sibling-brief.ts` — auto-detects related trackers by keyword overlap in `searchContext`, with manual override via `ai.relatedTrackers`. Outputs `/tmp/sibling-brief.json`
 - `scripts/generate-review-manifest.ts` — per-tracker event gap detection. Window: `min(max(days_since_last_run, 7), 30)`. Outputs `trackers/{slug}/data/review-manifest.json` (gitignored)
 
 **Phase 2 — Update (matrix):**
-- 1 job per tracker, max 5 concurrent, each with 50-turn budget
-- AI reads sibling brief to avoid cross-tracker event duplication
-- AI reads review manifest (STEP 2.5) to verify event dates, deduplicate ±2 days, backfill gaps
+- 1 job per tracker, max 5 concurrent, 40 turns each
+- The prompt (rewritten in #533) works in steps: context (sibling brief, review manifest, the fixed tier table from `src/lib/source-tiers.ts` embedded via a step output), a **research minimum** of ≥ 6 dated WebSearch queries and ≥ 3 WebFetch reads before it may conclude nothing happened, events filed under the day they happened, a mandatory KPI pass on live trackers (value ≤ 80 chars, `lastUpdated` set on re-verification), then other sections. The high-impact sourcing bar is stated; `lastUpdated`, `dayCount` and `dateline` stay the workflow's
+- `--json-schema` makes the closing report structured (searches, fetches, eventIds, KPIs, sections, `quietReason`). `scripts/nightly-run-report.ts` checks it against git and the tool calls counted in the execution log, and writes the sections really changed to `update-log.json`
+- A matrix job whose own session was rejected for quota fails, so "Stamp update-log" (`settle-run-meta.ts`) does not fake freshness
 - Uploads changed `trackers/{slug}/data/` as artifact
 
 **Phase 3 — Finalize:**
 - Downloads all tracker artifacts, applies to working tree
-- Validates JSON syntax + Zod schemas (captures errors as structured JSON)
+- Validates JSON syntax, normalises event enums (`scripts/normalize-event-enums.ts`, events and timeline eras), marks unverified high-impact events (`scripts/mark-unverified-events.ts`), then Zod (captures errors as structured JSON)
+- Non-blocking checks: translation freshness, source tiers (`check-source-tiers.ts`), `lint-new-events.ts` on the events the run added, media fingerprints
+- Writes the per-tracker run reports and their medians to the step summary, warning below the research targets
 - **Fix agent** (1 retry): if Zod fails, dispatches lightweight Claude Code agent with 15 turns to fix schema errors using a pattern library (type coercions, invalid enums, missing fields)
 - Re-validates after fix
 - **Build gate**: runs `npm run build` before commit to catch runtime errors Zod misses
-- Commits data (if valid)
-- **Metrics collection** (runs always): writes per-run JSON to `public/_metrics/runs/`, updates `public/_metrics/index.json`, prunes entries >90 days
-- Commits metrics (separate commit, runs always)
+- Backfills missing digests, stamps provenance, dedupes event ids, commits data (if valid)
+- **Metrics collection** (runs always): writes this run's JSON to `public/_metrics/runs/` (with the research aggregate), then `scripts/metrics/metrics-index.ts` rebuilds `public/_metrics/index.json` and prunes > 90 days
+- Social queue (below), quota record (`public/_metrics/quota.json`), metrics commit (separate commit, runs always)
+
+### Breaking-news pipeline (ADR-0004)
+
+Two workflows, **one writer per file** in `public/_hourly/` (`tests/ci/scan-pipeline.test.ts` parses every workflow's `git add`/`git rm` and fails on a second writer):
+
+| file | writer |
+|---|---|
+| `state.json` (`seen`, `alerted`, `gdacsSeeded`, `telegramFailed`), `pending-candidates.json`, `triage-log.json` + weekly `triage-log-YYYY-Www.json`, `alerts.json`, `gdacs.json` | `light-scan.yml` |
+| `heavy-state.json` (`lastHeavyScan`, its own `seen`), `heavy-triage.json` | `hourly-scan.yml` (job `scan`) |
+| `telegram-sent.json` | `telegram-notify.yml` |
+
+**Light scan** (`light-scan.yml` → `scripts/hourly-light-scan.ts`, every 15 min, no LLM):
+- Triggered by the Worker scheduler (`worker/handlers/dispatch.ts`, #416: a 15-min cron trigger calls `workflow_dispatch` with `GITHUB_DISPATCH_TOKEN`; without it — the case today — it warns and does nothing). GitHub's `schedule:` at `7,22,37,52` is the fallback, behind a `guard` job that skips a schedule run when a dispatch run started in the last 15 min
+- Polls a curated RSS subset (`tracker-feeds.ts`), Bluesky and Telegram (`realtime-sources.ts`) and GDACS. Every candidate carries the item's own publication date; undated items and items older than `MAX_ITEM_AGE_HOURS` (24) are dropped, pinned and reposted Bluesky posts skipped, and every fetch runs under a 15 s `withTimeout` (#401)
+- Scores with `keyword-match.ts` (`scoreCandidate`, `routeCandidate`, #543): a tracker's own entity names (from its slug, demonyms, other-language names) are anchors; anchor plus an event word or another hit is substance; sibling codes veto (MH370 scores zero for mh17); explainers, videos, live blogs and questions are scaled under the alert threshold; diacritics fold. `tests/scan-scoring.test.ts` replays 262 hand-labelled candidates and fails below the measured precision/recall floors
+- ≥ `HIGH_THRESHOLD` (0.85) with substance → a **public alert**, but only from a tier 1-2 publisher or with two independent tier ≤ 3 publishers on the same story in this scan or the queue (`scripts/lib/alert-format.ts`, #538); otherwise queued without alerting. The alert text is a label line ("Unverified automated alert · publisher · tier N", Spanish for Spanish headlines), the headline, the source link and the tracker link. It goes to Telegram, then to Bluesky through `createPostOnce()` (`scripts/lib/bsky-retry.ts`: rkey chosen before the first attempt, so a lost response never double-posts). Cap (6/day) and 12 h topic cooldown read `state.alerted` and govern both channels
+- ≥ `MODERATE_THRESHOLD` (0.25) → queued in `pending-candidates.json`; below → discarded to the triage log. Entries expire after `PRUNE_HOURS` (48)
+- Writes `alerts.json` (`buildAlertsFile()`, last 72 h, ≤ 60 entries) and **POSTs it to the Worker** (`scripts/ci/publish-alerts.ts`, `Authorization: Bearer ALERTS_SECRET`; no secret = warning and no-op), which serves it live at `push.watchboard.dev/alerts` with ETag, a 60 s cache and 503 once 2 h stale (#535). `deploy.yml` ignores `public/_hourly/**`, so the committed copy reached the site a median 200 min late
+- Folds `heavy-triage.json` into the triage log (deduped, main window only), prunes weekly partitions to `ARCHIVE_RETENTION_WEEKS` (8) and stages the deletions (#411, #539)
+- After its state commit, `scripts/ci/heavy-dispatch.ts dispatch` starts the heavy scan when something waits in the queue, no heavy run is queued or running, fewer than `MAX_DISPATCHES_PER_24H` (6) were dispatched in 24 h, and 90 min (a candidate ≥ 0.85) or 300 min have passed since the last attempt (#547)
+
+**Heavy scan** (`hourly-scan.yml`):
+- `guard` job (`heavy-dispatch.ts guard`, reads `lastHeavyScan` from `main`): a manual dispatch always runs, a light-scan dispatch is skipped within 90 min of the last heavy poll, a schedule run within 300 min. The `schedule:` (`23 */6 * * *`) is only the fallback. Concurrency `hourly-scan`, never cancelled
+- `scan` job (checks out `main`): `scripts/hourly-scan.ts` polls its own sources plus the pending queue (pending first, window `max(lastHeavyScan − 30 min, now − 24 h)`, ≤ 80 candidates, #410) and reports every source attempted / ok / failed / skipped with a `::warning::` on failures (#539). The triage agent runs with `--allowedTools Read,Write` and a catalog from `scripts/ci/hourly-triage-context.ts`; `scripts/ci/parse-triage-plan.ts` drops any slug that is not kebab-case, any update to a non-active tracker and any `new_tracker` that would overwrite one. `scripts/record-heavy-triage.ts` writes one decision per candidate to `heavy-triage.json`; the job commits that and `heavy-state.json`, and fails if either was not staged
+- `act` matrix (one job per tracker, `Read,Write,Edit,Glob,Grep,WebFetch`, no shell): the prompt embeds the tier table, resolves aggregator links or rates them tier 4, verifies date (stops on items older than 72 h), source and duplicates in the last three day files, applies the high-impact bar, and may return `skipReason` (then no digest and no update-log stamp). Lints new events, writes the `source: 'breaking'` digest with `provenance.pipeline: 'hourly-scan'`, its own metrics run file, dedupes ids and pushes with `scripts/ci/hourly-push.sh` (rebase + `resolve-rebase-conflicts.sh` structural JSON unions, jittered retries). It never stages `public/_hourly/` or `public/_metrics/index.json`
+- **New trackers are drafts** (#540): a `new_tracker` is created with `status: "draft"` (`scripts/ci/draft-tracker.ts` forces it, adds the default `updatePolicy` and validates `tracker.json` against `TrackerConfigSchema`), and after the push an issue asks the owner to approve it (status → active, then dispatch `deploy.yml`). Seeding is dispatched after the tracker is on `main`
+- `trigger-deploy` dispatches `deploy.yml` when the last commits are hourly ones; `metrics-index` rebuilds the metrics index once; `notify-failure` alerts the ops chat
+
+**Telegram channel** (`telegram-notify.yml`, #415): runs after every heavy scan that ended success or failure and posts what the act jobs committed — `source: 'breaking'` digests with `provenance.pipeline` `hourly-scan` or `local-hourly` from the last 12 h not yet in `telegram-sent.json` (`scripts/lib/telegram-updates.ts`), ≤ 3 per run and 10 per day (the rest recorded as capped), with the tracker card as photo, a KPI line, a `utm_source=telegram` link and the AI label. Labelled a tracker update, not BREAKING (that is the light scan's unverified alert). Each send is classified sent / rejected / unknown and logged immediately; unknown is never retried; failures alert the ops chat and turn the job red.
+
+`scripts/local-hourly.ts` is the manual, Bedrock-backed equivalent of the heavy scan for a developer machine; it stages only the heavy scan's two files.
 
 ### Ingestion Metrics (`public/_metrics/`)
 
-Per-run JSON files with datetime filenames, served as static assets from GitHub Pages:
-- `public/_metrics/index.json` — array of `{file, timestamp, status, trackerCount, errorCount}`, 90-day retention
-- `public/_metrics/runs/YYYY-MM-DDTHH-MM-SSZ.json` — full run data including validation errors, fix agent result, per-tracker inventory
+Served as static assets from GitHub Pages:
+- `public/_metrics/runs/*.json` — one file per run: the nightly's `YYYY-MM-DDTHH-MM-SSZ.json` (validation errors, fix agent result, per-tracker inventory, research aggregate) and one per hourly act job, `YYYY-MM-DDTHH-MM-SSZ-<slug>.json`
+- `public/_metrics/index.json` — array of `{file, timestamp, status, trackerCount, errorCount, pipeline}`, 90-day retention. **One writer per workflow**: `scripts/metrics/metrics-index.ts` folds every run file not yet listed into it and deletes entries and run files past retention. The hourly act matrix writes only its own run files and a `metrics-index` job after the matrix runs the script once; the nightly finalize runs it after writing its run file. Each act job rewriting the index used to cause ~70% of the matrix's push conflicts (H-05; `tests/ci/metrics-index-writers.test.ts`)
+- `latency.json` (`src/lib/latency.ts` + `scripts/metrics/latency-ledger.ts`) — per item `publishedAt / firstSeenAt / alertedAt / committedAt / liveAt` from the triage log, alert state, tracker event commits and deploy runs; p50/p90 per stage over 7 days and the lead against the first tier 1-2 source
+- `audience.json` + `github-traffic.json` (`scripts/metrics/audience.ts`) — daily series of Telegram members, Bluesky followers, GitHub stars/views, `/vote`, PostHog visitors; archives GitHub's 14-day traffic (`TRAFFIC_TOKEN`) and fills `utmClicks` from PostHog. Missing credentials are warnings and nulls
+- `quota.json` — the night's worst Max-window reading
+- `metrics-daily.yml` writes `latency.json`, `audience.json` and `github-traffic.json`
 
 Metrics page at `/metrics/` (`src/components/islands/MetricsDashboard.tsx`) fetches these at runtime — no build dependency, so metrics from runs after the last deploy are still visible.
 
 ### Social Command Center (`/social/`)
 
-AI-curated social media posting system. Replaces the old `generate-social-drafts.ts` + `post-social.ts` pipeline.
+AI-drafted social posting with a deterministic judge and a human gate for X.
 
 **Architecture:**
 - `social-config.json` — all config (budget, scheduling, judge thresholds, hashtags, languages)
-- `scripts/generate-social-queue.ts` — reads tracker digests + budget + history, builds LLM prompt, produces curated tweet queue
-- `scripts/post-social-queue.ts` — reads queue, posts due tweets via X API, updates budget + history
-- `scripts/generate-stat-card.ts` — branded stat card PNGs for breaking/data-viz tweets (satori + resvg)
+- `scripts/generate-social-queue.ts` — reads tracker digests + budget + history, builds the LLM prompt (`--dry-run` → `public/_social/prompt-latest.txt`; hollow digests — no news section changed, or "no new events" with only KPIs — are left out), and `--postprocess` judges the model's `raw-queue.json` and merges it into the day's queue
+- `scripts/lib/social-judge.ts` — the judge is rules, not the model (#460): every figure in a post must appear in the tracker's data or the post goes to REVIEW; unknown tracker or off-site link is REVIEW; disallowed language or type, or over 280 characters, is KILL. The model's self-assessment can only make the outcome stricter; a status written by the model is ignored
+- `scripts/post-social-queue.ts` (X) and `scripts/bluesky-post.ts` — both read yesterday's and today's queues and post anything up to 26 h overdue, oldest first, saving each entry to its own file (missed slots are caught up, #460); `utm_source` per platform on the stored bare link; Bluesky posts carry `langs`
+- `scripts/lib/social-budget.ts` — `public/_social/budget.json` is X's ($1/month, $0.01 text / $0.02 with image); Bluesky keeps its own uncapped counter
+- `scripts/lib/social-disclosure.ts` — the AI label (`src/lib/ai-disclosure.ts`, #548): Bluesky posts reserve the short label, X posts and thread tails get it only when the post still fits 280
 - `scripts/social-types.ts` — shared types and utilities
-- `public/_social/queue-YYYY-MM-DD.json` — daily tweet queue with judge assessments
-- `public/_social/budget.json` — monthly spend tracking ($1/month target)
-- `public/_social/history.json` — posted tweet archive with IDs and UTM click data
-- `src/components/islands/SocialCommandCenter.tsx` — React island dashboard at `/social/` (queue viewer, X preview, judge panel, batch approve, GitHub PAT auth)
+- `public/_social/queue-YYYY-MM-DD.json` — daily queue with judge assessments; `history.json` — posted archive with IDs and UTM click data
+- `src/components/islands/SocialCommandCenter.tsx` — `/social/` (`noindex`): queue viewer, X preview, judge panel, batch approve. Each action reads `queue-<date on screen>.json` from the contents API, changes only the entries it names and PUTs with that sha, re-reading on 409 (`src/lib/social-queue-patch.ts`); only yesterday's and today's files are writable. Only a fine-grained token that can write the repo is accepted (classic `ghp_` tokens are refused)
 
 **Tweet types:** digest, breaking, thread, data_viz, contested, stale_data, escalation, cross_tracker (`hot_take` and `meme` were removed after the April 2026 X suspension for "inauthentic behavior"; the last four never auto-approve)
 **Voices:** analyst only (one register per account, same reason)
 **Languages:** en, es (`social-config.json`; fr/pt dropped for X — four translations per tweet is the volume anti-spam systems weigh)
-**Judge:** score (0-1) + verdict (PUBLISH/REVIEW/HOLD/KILL) + fact checks against tracker data
-**Budget:** $1/month target, $0.01/tweet (text), $0.02/tweet (with image). AI is budget-aware.
-**Hashtags:** 2 max per tweet (1 topic + #Watchboard), threads last tweet only, memes none
-**Scheduling:** 4 slots/day (08:00, 13:00, 18:00, 22:00 UTC) via `.github/workflows/post-social-queue.yml`. Bluesky always; X only while the repo variable `X_POSTING_ENABLED` is `true`, and then only entries a human approved in `/social/` until `X_ALLOW_AUTO_APPROVED` is also `true` (#235). Per-platform state (`postedTo`, `approval`) in `scripts/lib/social-due.ts` lets both posters share one queue without starving each other
-**Images:** stat cards via satori, memes via memegen.link (free API, no upload needed)
+**Hashtags:** 2 max per tweet (1 topic + #Watchboard), threads last tweet only
+**Scheduling:** 4 slots/day (08:00, 13:00, 18:00, 22:00 UTC) via `.github/workflows/post-social-queue.yml` (the Worker scheduler dispatches the same slots once `GITHUB_DISPATCH_TOKEN` exists, #416). Bluesky always; X only while the repo variable `X_POSTING_ENABLED` is `true`, and then only entries a human approved in `/social/` until `X_ALLOW_AUTO_APPROVED` is also `true` (#235). Per-platform state (`postedTo`, `approval`) in `scripts/lib/social-due.ts` lets both posters share one queue without starving each other; approving an entry one platform already posted records the approval without un-posting it
+**Images:** an entry's `image` URL if it has one. `scripts/generate-stat-card.ts` (satori + resvg stat card PNG) is a manual CLI: no workflow calls it and nothing writes `image` from it
 
 **Workflows:**
-- `update-data.yml` finalize phase: `generate-social-queue.ts --dry-run` writes `prompt-latest.txt`, a `claude-code-action` step (`--allowedTools "Read,Write,Edit"` — without it Write was denied and no daily queue existed from April to September) writes `raw-queue.json`, and the post-process step assigns statuses (the four data-derived types and judge-less entries never auto-approve) and **merges** into `queue-YYYY-MM-DD.json` by id. A missing or invalid raw file alerts the private ops chat. `scripts/reslot-social-queue.ts` then moves past-due `publishAt` values to the future, spaced 3 h from the moment the queue is written (the nightly starts hours after its cron), and hands entries landing after midnight to the next day's queue file — the posters read only today's
+- `update-data.yml` finalize phase: `generate-social-queue.ts --dry-run` writes `prompt-latest.txt`, a `claude-code-action` step (`--allowedTools "Read,Write,Edit"`) writes `raw-queue.json`, and `generate-social-queue.ts --postprocess` judges and **merges** into `queue-YYYY-MM-DD.json` by id. A missing or invalid raw file alerts the private ops chat. `scripts/reslot-social-queue.ts` then moves past-due `publishAt` values to the future, spaced 3 h from the moment the queue is written, and hands entries landing after midnight to the next day's queue file
 - `post-social-queue.yml` runs 4x/day: `bluesky-post.ts`, then `post-social-queue.ts` (X) behind the `X_POSTING_ENABLED` gate (set `true` on 18 Oct 2026)
-- `scripts/notify-social-proposals.ts` announces every entry waiting on a human (`pending_review`, `held`) in the **private ops chat** — type, tracker, judge score and verdict, judge comment, fact-check summary, slot, tracker link, `/social/` link. Runs after the nightly writes the queue and at each posting slot; `public/_social/notified-proposals.json` stops it repeating itself, and a failed send is not recorded so the next run retries. Without it `X_POSTING_ENABLED=true` publishes nothing, because the X poster only sends what a human approved and nothing said there was anything to approve
-- `weekly-digest.yml` appends a thread entry to the same day's queue file (merge, not overwrite — Sundays share the file with the nightly)
+- `scripts/notify-social-proposals.ts` announces every entry waiting on a human (`pending_review`, `held`) in the **private ops chat** — type, tracker, judge verdict and comment, fact-check summary, slot, tracker link, `/social/` link. Runs after the nightly writes the queue and at each posting slot; `public/_social/notified-proposals.json` stops it repeating itself, and a failed send is not recorded so the next run retries. Without it `X_POSTING_ENABLED=true` publishes nothing, because the X poster only sends what a human approved
+- `weekly-digest.yml` builds a thread from non-hollow digests (`scripts/generate-weekly-thread.ts`, `scripts/lib/social-weekly.ts`), auto-approved with a template judge, and appends it to the same day's queue file (merge, not overwrite — Sundays share the file with the nightly), so Bluesky posts it on the next slot
 
 ### Utilities (`src/lib/`)
 
@@ -283,14 +356,18 @@ AI-curated social media posting system. Replaces the old `generate-social-drafts
 - E5 layers — `deepstate.ts` (DeepStateMAP frontline parser, polygons only, Zod + 2 MB cap; layer gated by `PUBLIC_ENABLE_DEEPSTATE` until `docs/licenses/deepstate.md` records permission), `scripts/lib/gdacs.ts` (GDACS RSS → `public/_hourly/gdacs.json` written by the light scan, Orange/Red of the last 7 days; alerts also enter the pipeline as geo-tagged `feedOrigin: 'gdacs'` candidates, first run seeds `state.seen` without alerting), `geo-layer-schema.ts` + `scripts/geo/refresh-layers.ts` (provenance-stamped static GeoJSON under `public/geo/layers/`: nuclear plants from Wikidata, TeleGeography cables, curated chokepoints; `--check` validates). Trackers opt in with `map.liveLayers` / `map.staticLayers`; renderers in `CesiumGlobe/useGeoLayers.ts` and `GeoLayersLeaflet.tsx`; `/sources/` lists everything from the registries. License records: `docs/licenses/`.
 - `dossier.ts` + `rate-limiter.ts` — the click dossier (plan E4): right-click / long-press on the globe (`useConflictData` RIGHT_CLICK + touch long-press), the 2D map (Leaflet `contextmenu`) or the homepage globe (`onGlobeRightClick`; a country polygon click also opens it without geocoding). `buildDossier()` composes Nominatim reverse geocoding (1 req/s limiter, 0.1° cell cache 24 h in sessionStorage), Wikidata SPARQL country facts (7 d cache in localStorage), `trackersForCountry()` and `eventsNear()` over `src/pages/api/geo-index.json.ts` (every non-draft tracker + 20 map points each). Every provider failure is isolated and named in `degraded`; the panel (`islands/shared/DossierPanel.tsx`, hook `useDossier.ts`) never hides. Live tests: `tests/live/dossier.live.test.ts`.
   A country-polygon click passes `countryCode` and never spends a Nominatim request (the code the reader clicked is never overridden by a bbox centroid); free clicks geocode at zoom 10 (city level). Wikidata goes through its own 1 req/s limiter and rows are merged field-by-field (several OPTIONALs multiply rows). The English Wikipedia REST summary supplies `extract`; `degraded` names `geocode` | `facts` | `extract`. The dossier and the alerts panel are mutually exclusive sheets.
-- `alert-severity.ts` / `alerts-file.ts` — severity (`critical|high|elevated|low`) from the light-scan score plus source tier (no invented "assessment" text), and `buildAlertsFile()` which the light scan runs every 15 min to write `public/_hourly/alerts.json` (actionable decisions of the last 72 h, ≤ 60 entries, ≤ 60 KB). Read by `islands/shared/useAlerts.ts` → `CommandCenter/AlertsPanel.tsx` (homepage, `A` shortcut, click flies to the tracker, USGS M≥4.5 tab) and by the tracker page's mobile FEED tab. `light-scan.yml` fails if the file was not staged.
+- `alert-severity.ts` / `alerts-file.ts` — severity (`critical|high|elevated|low`) from the light-scan score plus source tier (no invented "assessment" text), and `buildAlertsFile()` which the light scan runs every 15 min to write `public/_hourly/alerts.json` (actionable decisions of the last 72 h, ≤ 60 entries, ≤ 60 KB). Read by `islands/shared/useAlerts.ts` — the Worker's live copy first on the production origin, the static file as fallback (`src/lib/alerts-source.ts`, #535) — → `CommandCenter/AlertsPanel.tsx` (homepage, `A` shortcut, click flies to the tracker, USGS M≥4.5 tab) and by the tracker page's mobile FEED tab. `light-scan.yml` fails if the file was not staged.
 - `islands/shared/SourceStatusChip.tsx` — per-layer status chip and the collapsible "degraded sources" summary mounted in `CesiumHud`, `CesiumControls` and `MapLayerToggles` (BL-020).
 - `live-source.ts` — shared stale-on-error cache behind every live layer (`fetchLiveSource`, `useLiveSource`). The TTL belongs to the cache entry, not to the caller: two surfaces sharing a key must pass the same `ttlMs` (dev warns otherwise), so hooks import the layer's constant (`FLIGHTS_TTL_MS` from `flights-source.ts`) instead of re-declaring it. Consecutive 429s back off 30/60/120 s on their own counter; the 200-entry cap is a hard invariant. An empty payload counts as a failed refresh by default; layers where "nothing here" is real data (flights over an empty bbox) pass `isEmpty: () => false`. Flights poll at `pollIntervalForBbox()` (30 s × OpenSky credit tier, so a theatre-wide view polls every 2 min and a day of viewing stays inside the 400-credit anonymous quota).
 - `live-layers.ts` — `LIVE_LAYERS` registry (Zod `LiveLayerSpecSchema`): every external globe/map layer with kind (`feed` | `snapshot`), URL, TTL, CORS mode, license and tracker `scope`. `live-layers.test.ts` fails CI if a feed host is missing from `connect-src` in `BaseLayout.astro` or `public/_headers` (parser in `scripts/lib/csp-hosts.ts`). Rationale: `docs/adr/0002-live-layer-registry.md`.
 - `csp-report.ts` — CSP violation reporting. `report-uri`/`report-to` are ignored in a `<meta>` element and Pages serves no CSP header, so violations are caught in-page and sent to PostHog as `csp_violation` (normalised, deduped, ≤ 10 per page load, query strings stripped, browser-extension noise dropped). The listener itself is a minimal inline buffer at the top of `BaseLayout.astro` — parse-time inline-script refusals happen before any module script runs, and PostHog initialises inside `requestIdleCallback`, so events are buffered until a sink exists. This is what makes a hash mismatch visible: once `csp-hashes.ts` pins each inline script, an inline script edited after the hashes are computed is silently refused by the browser and nothing in CI notices (#241).
 - `feed-buckets.ts` — the sidebar feed order, shared by `FeedList` (what renders) and `flatSlugs` (what arrow keys walk). OPS + Relevance: followed → the first `INTEREST_BAND_MAX` (6) declared-interest matches *in relevance order* under a "Your interests" label → recent (≤ 48 h, `OLDER_THRESHOLD_MS`) → older (dimmed, also inside the band). Relevance is not freshness (activity and breaking outweigh recency), so a stale active match can hold a band slot while a fresh quiet match stays in `recent`; that is by design and pinned by a unit test. No interests, or a non-empty search, = the pre-v2 layout exactly (tested against a literal copy). Activity is flat, DOMAIN groups by domain; neither has a band. The one-time sidebar nudge (mobile visitors, and desktop visitors who finished the tour, while no interests are set) is `shouldShowInterestsNudge` in `onboarding.ts` (feature key `'interests'`, never a `COACH_HINTS` entry); with the sidebar collapsed it shows as a dot on the rail's expand button, and its Pick button switches to OPS + Relevance.
 - `tracker-registry.ts` — discovers and loads tracker configs
-- `data.ts` — `loadTrackerData(slug)` parameterized data loader
+- `data.ts` — `loadTrackerData(slug, eraLabel?, locale?)` parameterized data loader
+- `source-tiers.ts` — the one fixed outlet-to-tier table (#419): tier 1 only for an allowlist of official domains; aggregators (Google News, Yahoo, MSN, AllAfrica…), social and wiki domains fixed at tier 4; listed outlets capped at 2, institutional at 3. `renderTierTableForPrompt()` gives every prompt the same text (`check-source-tiers.ts --print-table`), so prompts and linters cannot drift apart
+- `ai-disclosure.ts` — the one AI label line ("AI-generated summary from cited sources · Methodology" / Spanish) and its short form (#548), used by `ProvenanceBadge`, every RSS item and channel (`rss/light-scan.xml` says "automated, unverified" for keyword-scored items), the `disclaimer` object first in every `public/api/v1` file, video captions, the Telegram tracker update and the social queue
+- `seo.ts` / `seo-index.ts` — per-locale canonical (the page's own URL with its locale prefix) and the full hreflang set (en, es, fr, pt, x-default) on home and dashboards; English-only pages emit no hreflang pair (#531). A tracker is *thin* with fewer than 10 events, or if live, not archived and without an event in 90 days: its pages get `noindex, follow` and drop out of the sitemap. The sitemap's `lastmod` is the latest day-precise event a page shows, and `serialize` never throws (the integration answers a throw by writing no sitemap)
+- `locale-data.ts` — when a `data-{locale}/` file may be served (see "Translations")
 - `map-utils.ts` — `geoToSVG()`, `MAP_CATEGORIES`, `generateSparkline()`
 - `tier-utils.ts` — `tierClass()`, `tierLabel()`, `contestedBadge()`
 - `constants.ts` — `NAV_SECTIONS`, `MIL_TABS` (loaded from default tracker config)
@@ -300,9 +377,9 @@ AI-curated social media posting system. Replaces the old `generate-social-drafts
 - `onboarding-steps.ts` — pure step config: `DESKTOP_STEPS` (6) + `MOBILE_STEPS` (3) consumed by the Onboarding controllers.
 - `defer-load.ts` — `deferImport(factory)` wraps `React.lazy()` factories with `requestIdleCallback` (with `setTimeout(50)` fallback) so heavy chunks like Cesium are not parsed during the LCP/hydration window. Used at `CommandCenter.tsx` for `GlobePanel`.
 - `tracker-feeds.ts` — `REGION_FEEDS`/`DOMAIN_FEEDS` registry + `resolveFeedsForActiveTrackers()` so adding a tracker auto-extends the breaking-news source list.
-- `keyword-match.ts` — `buildKeywordIndex(tracker)` + `scoreCandidate(candidate, index)`. Pure deterministic scoring used by the light scan.
-- `triage-log.ts` — append + 14-day prune helpers backing the audit page.
-- `realtime-sources.ts` — `pollBluesky()` + `pollTelegram()` returning the same `Candidate` shape as RSS.
+- `keyword-match.ts` — `buildKeywordIndex(tracker)` + `scoreCandidate(candidate, index)` + `routeCandidate()`. Pure deterministic scoring used by the light scan (see "Breaking-news pipeline").
+- `triage-log.ts` — append helpers backing the audit page: the main file keeps about two weeks, older entries move to weekly partitions pruned at `ARCHIVE_RETENTION_WEEKS` (8); `appendTriageEntries` also folds in the heavy scan's `heavy-triage.json`.
+- `realtime-sources.ts` — `pollBluesky()` + `pollTelegram()` returning the same `Candidate` shape as RSS, each item with its own date.
 
 ### Activity index (E7)
 
@@ -319,7 +396,7 @@ AI-curated social media posting system. Replaces the old `generate-social-drafts
 
 ### Provenance and honesty surfaces (E9)
 
-- `ProvenanceSchema` (`src/lib/schemas.ts`) — `{ method: 'llm'|'heuristic'|'human', model?, generatedAt?, pipeline? }`, optional on `DigestEntrySchema` and `MetaSchema`. `src/components/static/ProvenanceBadge.astro` renders "AI · Claude · 6 Sep", "Editorial" or "No provenance recorded" (a missing value is shown, never hidden) in the hero (`Hero.astro`, `HeroKpiCombo.astro`) and next to each digest on `/briefing/[date]`. Pure helpers in `src/lib/provenance.ts`. The nightly prompt asks the model for the field and `scripts/stamp-provenance.ts` fills it in for the trackers a run touched; `ensure-digests.ts`, `local-hourly.ts` and the hourly-scan digest writer stamp their own.
+- `ProvenanceSchema` (`src/lib/schemas.ts`) — `{ method: 'llm'|'heuristic'|'human', model?, generatedAt?, pipeline? }`, optional on `DigestEntrySchema` and `MetaSchema`. `src/components/static/ProvenanceBadge.astro` renders "AI · Claude · 6 Sep", "Editorial" or "No provenance recorded" (a missing value is shown, never hidden), plus the AI label line with the methodology link (`src/lib/ai-disclosure.ts`; in the compact hero variant the label is in the tooltip), in the hero (`Hero.astro`, `HeroKpiCombo.astro`) and next to each digest on `/briefing/[date]`. Pure helpers in `src/lib/provenance.ts`. The nightly prompt asks the model for the field and `scripts/stamp-provenance.ts` fills it in for the trackers a run touched; `ensure-digests.ts`, `local-hourly.ts` and the hourly-scan digest writer stamp their own.
 - `src/components/islands/shared/DegradedSources.tsx` — collapsed block under the KPI strip listing live layers in `stale|error|rate-limited` (from `listLiveSources()`) and a digest gap ≥ 3 days from `_health/status.json`. Renders nothing when all is well. Pure collector in `src/lib/degraded-sources.ts`.
 - Media fingerprints — `scripts/backfill-media.ts` records `hash` (sha1 of the first 64 KB), `etag`, `contentLength`, `fetchedAt` on each thumbnail it writes; `scripts/check-media-fingerprints.ts` (nightly finalize, before the data commit, time-boxed, non-blocking) HEAD-probes items with a record and sets `suspect: true` when ETag/Content-Length disagree. Every surface reads media through `usableMedia()`/`firstThumbnail()` in `src/lib/media-utils.ts`, so a suspect thumbnail degrades to the next fallback tier instead of pairing a confident caption with a photo nobody has seen. Never hand-edit those fields.
 - `ClaimSchema.status` — `confirmed|contested|unverifiable|retracted`, optional; `src/lib/claim-status.ts` infers `contested` for legacy rows and `ClaimsMatrix.astro` shows the icon + label (`data-claim-status` on each card).
@@ -332,11 +409,14 @@ AI-curated social media posting system. Replaces the old `generate-social-drafts
 - `backfill-media.ts` — enriches existing events with `media` arrays by fetching `og:image` and `og:video` from source URLs. Walks both `data/events/*.json` partitions and `data/timeline.json` era-grouped events. Flags: `--dry-run`, `--tracker <slug>`.
 - `backfill-wikimedia.ts` — Wikipedia REST `page/summary` + full-text search fallback for events without source URLs (typical for pre-internet historical events). With `--videos`, switches to Wikimedia Commons `filetype:video` search and attaches `.webm/.ogv/.mp4` clips with still-frame thumbnails. Idempotent across re-runs.
 - `backfill-youtube.ts` — YouTube Data API v3 search scoped to a curated list of trustworthy news channels (Reuters, AP, BBC, AlJazeera, CNN, etc.). Only processes events dated 1990+. Requires `YOUTUBE_API_KEY` env var (free tier = 10k units/day = ~100 searches; budget per-tracker via `--max N`).
-- `hourly-light-scan.ts` — 15-min cron via `.github/workflows/light-scan.yml`. Polls a curated subset + realtime sources, scores via `keyword-match.ts`. ≥ 0.85 (with substance gate) → Telegram alert + queued to `pending-candidates.json` so the next heavy scan promotes it to AI triage and tracker data update. ≥ MODERATE_THRESHOLD → pending only. < MODERATE_THRESHOLD → discarded to audit log. Telegram is the alert channel; only the heavy scan writes tracker JSON, so queuing is what closes the data-update loop. No LLM call.
-
-- `check-source-tiers.ts` — flags data entries citing a non-primary source (Wikipedia, reddit, x.com, substack) at tier 1-2. Zod cannot catch this: `tier` is a valid number whatever the source says, but the tier scale is the product's core promise. Distinguishes compound citations (`"UNAMA Report / Pakistan ISPR / Wikipedia"`, defensible) from bare ones (`"Wikipedia"` alone, not). Runs non-blocking in the nightly finalize phase.
-- `csp-hashes.ts` — postbuild step replacing `'unsafe-inline'` with per-page SHA-256 script hashes. Astro's own CSP support is v6 and covers only on-demand pages; this site is 5.18 `output: 'static'`, and nonces are impossible on static output because a nonce must be unique per request. Hashes JSON-LD blocks too — CSP treats `application/ld+json` as a script element, and omitting them breaks structured data silently.
-- `generate-hook.ts` — hook headline candidates for the daily video, against the four patterns in #157. Validation rejects over-length, hashtags, emoji, unknown patterns, and empty strings (the model correctly *declining* a pattern the facts do not support). Every rejection falls back to a derived headline: worse copy, always true.
+- `hourly-light-scan.ts`, `hourly-scan.ts`, `record-heavy-triage.ts`, `ci/heavy-dispatch.ts`, `ci/publish-alerts.ts`, `ci/parse-triage-plan.ts`, `ci/draft-tracker.ts` — the breaking-news pipeline (section above). Only the heavy scan writes tracker JSON, so queuing is what closes the light scan's data-update loop.
+- `check-source-tiers.ts` / `lint-new-events.ts` (+ `lib/event-lint.ts`, `lib/new-events.ts`) — the tier table applied to the corpus, and a linter for the events a run added (working tree vs `--base`): tier, thumbnail equal to the article URL, `year` without a day, a source an earlier event already cites, near-duplicate titles within 14 days, sources dated 2+ days before the event, title figures absent from the source text, unmarked unverified high-impact events. Offline by default (`--fetch` opt-in). `fix-aggregator-sources.ts` brought the corpus into line with the table (#532); edits are spliced token by token (`lib/json-splice.ts`) so compact files keep their layout
+- `check-translations.ts` — flags translatable fields that read as English or equal the current English (≥ 3 words); `--purge` deletes the offending files so the site falls back to English and the next run redoes them (#542). Runs in `test.yml`
+- `check-thumbnails.ts`, `validate-tracker-data.ts`, `dedupe-event-ids.ts`, `settle-run-meta.ts`, `nightly-run-report.ts`, `normalize-event-enums.ts`, `mark-unverified-events.ts` — data gates described above
+- `metrics/` — `latency-ledger.ts`, `audience.ts`, `delivery-canary.ts`, `quota.ts`, `metrics-index.ts` (see "Ingestion Metrics")
+- `check-source-tiers.ts` walks partitions and timeline eras source by source against the table; Zod cannot catch a wrong tier (it is a valid number whatever the source says), and the tier scale is the product's core promise. `--strict` fails on certain findings only; non-blocking in the nightly finalize; the hourly act job lints its new events with `lint-new-events.ts`.
+- `csp-hashes.ts` — postbuild step replacing `'unsafe-inline'` with per-page SHA-256 script hashes. This site is `output: 'static'`, and nonces are impossible on static output because a nonce must be unique per request. Hashes JSON-LD blocks too — CSP treats `application/ld+json` as a script element, and omitting them breaks structured data silently.
+- `generate-hook.ts` — hook headline candidates for the daily video, against the four patterns in #157, written to `video/src/data/hook.json`. **Not wired**: no workflow runs it and nothing reads `hook.json` — `HookVideo.tsx` falls back to `deriveHookHeadline()` because `render.ts` never passes `hookHeadline`. Validation (tested in `tests/generate-hook.test.ts`) rejects over-length, hashtags, emoji, unknown patterns, and empty strings; every rejection falls back to the derived headline.
 - `x-check.ts` — X API check with two modes. `verify` is one read-only `GET /2/users/me`; `post-test` publishes one tweet, verifying auth first so a write is never spent discovering the account is suspended. Manual dispatch only, never scheduled.
 
 ### Tracker request voting (`/vote`)
@@ -351,8 +431,9 @@ Each day a 30s vertical 1080×1920 video summarises the top breaking trackers an
 - **Components** under `video/src/components/` — `Intro`, `TrackerSlide`, `Outro`, `CanvasGlobe`, `Background`. Each accepts a `style` prop with sane defaults.
 - **All tunable typography / position / animation values** are lifted into `video/src/data/slide-style.ts` as `SlideStyle`, `IntroStyle`, `OutroStyle` types with `DEFAULT_*_STYLE` constants and matching Zod schemas. Edit those constants → both Studio preview AND production renders pick up the new values.
 - **Renderer**: `video/render.ts` — fetches breaking news, downloads thumbnails as base64, loads GeoJSON + Earth texture, renders MP4 to `video/output/`. Run via `cd video && npx tsx render.ts` or `make video-render`.
-- **Workflow**: `.github/workflows/daily-video.yml` runs at 00:00 UTC, posts to Telegram with caption derived from `t.headline` (matches video on screen) and 5 hashtags max (4 topical + `#Watchboard`).
-- **Narration**: `scripts/narrate-elevenlabs.ts` (ElevenLabs, replaced AWS Polly — #244) composes the spoken script from `breaking.json` / `breaking-data-progress.json` (lead headline, other names, tracker count from the repo) and writes `video/output/narration-{en,es}.mp3` / `narration-progress-{en,es}.mp3`, which ffmpeg mixes under the music. Env: `ELEVENLABS_API_KEY` (secret; absent → video ships silent with a `::warning::`), `ELEVENLABS_VOICE_EN` / `ELEVENLABS_VOICE_ES` (repo variables, optional), `ELEVENLABS_MODEL_ID` (default `eleven_multilingual_v2`). Exit 3 = no key, 1 = failure. The workflow step alerts the private ops chat via `scripts/ci/ops-alert.sh` and the final gate turns the job red; the video still renders and posts. `--print` shows the text without calling the API. Text is plain with `<break time="0.7s" />` pauses — no SSML. The script is written to fit the picture: the workflow ffprobes the rendered MP4 and passes `--video-seconds`, and `budgetForSeconds()` allows `seconds × CHARS_PER_SECOND (14) × SPEECH_HEADROOM (0.9)` characters, dropping a trailing headline rather than truncating one. A fixed 420-char budget "because the brief is ~30s" against a 23.06 s render made the voice run ~6.5 s long every night: it lagged the slides it described and `amix duration=first` cut off the closing brand line. Measuring also covers `VIDEO_CUT=hook` (18.05 s) for free. The voice also starts where the picture does: `narrationDelaySeconds()` returns the lead-in (3 s, the `INTRO_FRAMES` the composition already wraps its own narration `<Sequence>` in; 2 s for the hook cut), the script is budgeted on the window *after* it, and the ms land in a `<out>.mp3.delay-ms` sidecar that the merge step feeds to `adelay` — the ffmpeg path used to start the voice at frame 0, ~3 s ahead of every slide it described. A script too long to afford the full lead-in gets as much of it as fits rather than being cut off at the end. Both jobs send the **narrated** cut to Telegram — the public channel used to get the silent one while Bluesky and Meta got the voice — and the merge step ffprobes its own output for an audio stream, because an `amix` that produced none still exits 0.
+- **Selection** (#418): a headline shown in either brief in the last 14 days is excluded (matched across trackers after normalising case and punctuation; history from both briefs' post records plus `daily-log.json`); `noveltyBonus` rewards a changed headline, not a moved `meta.lastUpdated`. The breaking brief skips trackers not updated in 72 h, the progress brief those older than 14 days and headlines reporting a setback; a headline carrying its own date is dropped once that date is 72 h old. Too few usable items (1 breaking, 2 progress) skips the day: `render.ts` exits 78 and every later step stands down instead of rendering a repeat or `SAMPLE_DATA`.
+- **Workflow**: `.github/workflows/daily-video.yml` cron 00:00 UTC (GitHub started it at a median 05:54 in Nov-Dec), posts to Telegram with caption derived from `t.headline` (matches video on screen), the AI label (#548), and 5 hashtags max (4 topical + `#Watchboard`, which give way first if the 1024-character limit would be passed).
+- **Narration**: `scripts/narrate-elevenlabs.ts` (ElevenLabs, replaced AWS Polly — #244) composes the spoken script from `breaking.json` / `breaking-data-progress.json` (lead headline, other names, tracker count from the repo) and writes `video/output/narration-{en,es}.mp3` / `narration-progress-{en,es}.mp3`, which `video/mix-narration.sh` mixes under the music in both jobs (`amix normalize=0`, two-pass `loudnorm` to -14 LUFS / -1.5 dBTP, then the artefact is measured: no audio stream or off-target loudness fails the step). The Spanish track speaks only trackers with a current Spanish headline and is not synthesised when there are none (exit 4, no API call); when it exists it is posted to Bluesky as its own post (`langs: ['es']`), and English posts carry `langs: ['en']`. Env: `ELEVENLABS_API_KEY` (secret; absent → video ships silent with a `::warning::`), `ELEVENLABS_VOICE_EN` / `ELEVENLABS_VOICE_ES` (repo variables, optional), `ELEVENLABS_MODEL_ID` (default `eleven_multilingual_v2`). Exit 3 = no key, 1 = failure. The workflow step alerts the private ops chat via `scripts/ci/ops-alert.sh` and the final gate turns the job red; the video still renders and posts. `--print` shows the text without calling the API. Text is plain with `<break time="0.7s" />` pauses — no SSML. The script is written to fit the picture: the workflow ffprobes the rendered MP4 and passes `--video-seconds`, and `budgetForSeconds()` allows `seconds × CHARS_PER_SECOND (14) × SPEECH_HEADROOM (0.9)` characters, dropping a trailing headline rather than truncating one. A fixed 420-char budget "because the brief is ~30s" against a 23.06 s render made the voice run ~6.5 s long every night: it lagged the slides it described and `amix duration=first` cut off the closing brand line. Measuring also covers `VIDEO_CUT=hook` (18.05 s) for free. The voice also starts where the picture does: `narrationDelaySeconds()` returns the lead-in (3 s, the `INTRO_FRAMES` the composition already wraps its own narration `<Sequence>` in; 2 s for the hook cut), the script is budgeted on the window *after* it, and the ms land in a `<out>.mp3.delay-ms` sidecar that the merge step feeds to `adelay` — the ffmpeg path used to start the voice at frame 0, ~3 s ahead of every slide it described. A script too long to afford the full lead-in gets as much of it as fits rather than being cut off at the end. Both jobs send the **narrated** cut to Telegram — the public channel used to get the silent one while Bluesky and Meta got the voice — and the merge step ffprobes its own output for an audio stream, because an `amix` that produced none still exits 0.
 - **Instagram Reels + Facebook Page** (#234): `scripts/lib/meta-publish.ts` (pure request builders, container poll, publish; fetch/sleep injectable, 17 tests) behind the `instagram` and `facebook` adapters in `post-video-social.ts`. Enabled only when `META_PAGE_ACCESS_TOKEN` (secret), `META_IG_USER_ID` / `META_FB_PAGE_ID` (repo variables) and `META_VIDEO_URL` are all set. Meta fetches the MP4 from a public URL, so `daily-video.yml` first uploads it as an asset on the rolling `daily-video` GitHub release (`scripts/ci/host-release-asset.ts`, keeps 14) and passes that URL; the whole path is a no-op until the secret exists. TikTok stays manual; YouTube Shorts is still a stub. `post-video-social.ts` exits 2 when an enabled platform did not get the video (the record is still saved, so a re-run retries only the missing ones); the workflow alerts the private ops chat and the final gate turns the job red. The Bluesky post call retries with a pre-chosen rkey (`scripts/lib/bsky-retry.ts`) so a lost response never double-posts.
 - **Progress job state**: `video-progress` checks out `ref: main` (not `github.sha`, which is two commits stale once the `video` job has pushed) and commits `tracker-history.json` together with its post record, because `render.ts --mode positive` also calls `saveUsedTrackers()`.
 - **Daily log**: `video/state/daily-log.json` — appended each run with full per-day metadata (items, KPIs, source tiers, file size, run ID). Powers `/videos` archive page.
@@ -378,7 +459,7 @@ Helper: `tools/video-editor.html` is a standalone vanilla-JS mockup of the Track
 
 ### Adding a new tracker
 
-**Automated (recommended):** Dispatch `init-tracker.yml` from GitHub Actions with slug, topic description, start date, and region. Claude Code generates the full config + empty data files, validates schema, builds, commits, then auto-seeds historical data via a second job. Total ~25 min.
+**Automated (recommended):** Dispatch `init-tracker.yml` from GitHub Actions with slug, topic description, start date, and region. Claude Code generates the full config + empty data files, validates schema, builds, commits, then auto-seeds historical data via a second job, which dispatches a deploy. Total ~25 min. (Trackers the heavy scan proposes arrive as `draft` with an approval issue instead.)
 
 **Manual:**
 1. Create `trackers/{slug}/tracker.json` (copy from an existing tracker as template)
@@ -392,7 +473,7 @@ Helper: `tools/video-editor.html` is a standalone vanilla-JS mockup of the Track
 1. Add Zod schema in `src/lib/schemas.ts`
 2. Create component in `src/components/static/` (or `islands/` if interactive)
 3. Add section ID to `SectionId` enum in `src/lib/tracker-config.ts`
-4. Add conditional render in `src/pages/[tracker]/index.astro`
+4. Add conditional render in `src/components/static/TrackerDashboard.astro`
 5. Add to tracker's `sections` array in `tracker.json`
 6. Add update function in `scripts/update-data.ts` if it should be auto-updated
 
@@ -403,6 +484,8 @@ Every data point carries a source tier classification:
 - **Tier 2**: Major outlet (Reuters, AP, BBC, CNN)
 - **Tier 3**: Institutional (CSIS, HRW, Oxford Economics)
 - **Tier 4**: Unverified (social media, unattributed)
+
+The model does not pick tiers freely any more: `src/lib/source-tiers.ts` is the fixed table every prompt embeds and every linter applies (tier 1 only for allowlisted official domains, outlets capped at 2, aggregators/wiki/social at 4).
 
 Casualty figures use a `contested` field (`'yes'`/`'no'`/`'evolving'`/`'heavily'`/`'partial'`).
 
@@ -416,7 +499,11 @@ Broadcast styles in `src/styles/broadcast.css`. Mobile story carousel in `src/st
 
 `docs/adr/` holds ADRs (template `0000-template.md`). ADR-0001 settles that
 shareable URL view state is island-local (no nanostores needed for BL-003);
-ADR-0002 defines the live-layer registry. Write one before changing shared
+ADR-0002 defines the live-layer registry; ADR-0003 (proposed) ships Android as
+a Trusted Web Activity, not a Tauri shell; ADR-0004 keeps two scan workflows
+with one writer per `public/_hourly/` file and has the light scan dispatch
+the heavy scan on demand; ADR-0005 (proposed) moves high-churn scan state out
+of `main`'s history without rewriting it. Write one before changing shared
 state, data contracts, or external sources.
 
 Tests that hit the network use `liveIt`/`liveDescribe` from
