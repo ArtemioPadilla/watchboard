@@ -4,7 +4,7 @@ Actualizado el 2026-12-08, al terminar la implementación. El backlog de [README
 
 ## Resumen
 
-- **Hecho en `main`:** 102 de 114 ítems del backlog, en 58 PRs del plan (#398–#555), más PRs de soporte: #408 (Playwright en ubuntu-24.04), #546 (hotfix de build), #549 (tres specs de e2e desactualizados), #556 (contraste del texto de carga del globo, que hacía intermitente el gate de axe) y #557 (tag de la imagen Docker en minúsculas).
+- **Hecho en `main`:** 102 de 114 ítems del backlog, en 47 PRs del plan (PR-01 a PR-47, entre #398 y #555), más PRs de soporte: #408 (Playwright en ubuntu-24.04), #546 (hotfix de build), #549 (tres specs de e2e desactualizados), #556 (contraste del texto de carga del globo, que hacía intermitente el gate de axe) y #557 (tag de la imagen Docker en minúsculas).
 - **Fuera del plan original, hecho:** PR-46 (#530, seguimientos de las oleadas 1 y 2) y PR-47 (#555, CSP en las 134 páginas `/embed/` y página de embeds para medios, la parte de código de D-05).
 - **Abierto a propósito:** B-02 (OG en un proceso hijo). Solo hace falta si aparece el aviso `Build retried after exit 134` en algún deploy; desde #403 el build no ha vuelto a caer.
 - **Quedan 11 ítems, todos del dueño** (decisiones, cuentas o trabajo editorial): ver abajo.
