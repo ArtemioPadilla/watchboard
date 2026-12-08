@@ -549,6 +549,11 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       }
 
       globeRef.current = globe;
+      // e2e hook, dev server only: `import.meta.env.DEV` is false in `astro
+      // build`, so this is compiled out of the published site. It lets
+      // e2e/dossier.spec.ts aim the camera at an empty spot before its
+      // right-click, instead of hitting whatever live pin sits at the centre.
+      if (import.meta.env.DEV) (window as unknown as { __watchboardGlobe?: unknown }).__watchboardGlobe = globe;
       setLoading(false);
 
       // Lazy-load event points from static endpoint

@@ -1,0 +1,137 @@
+import { describe, it, expect } from 'vitest';
+import {
+  AGGREGATOR_HOSTS,
+  checkSourceTier,
+  classifySource,
+  hostOf,
+  isOfficialHost,
+  majorOutletForName,
+  renderTierTableForPrompt,
+} from './source-tiers';
+
+/**
+ * The fixed outlet → tier table (review item AI-06). The cases are the ones
+ * the 2026-12 fact-check found mislabelled in production.
+ */
+describe('hostOf', () => {
+  it('normalises www., m. and case', () => {
+    expect(hostOf('https://WWW.Reuters.com/world/x')).toBe('reuters.com');
+    expect(hostOf('https://m.dawn.com/news/1')).toBe('dawn.com');
+  });
+  it('returns null for non-http or unparseable input', () => {
+    expect(hostOf('mailto:a@b.c')).toBeNull();
+    expect(hostOf('not a url')).toBeNull();
+    expect(hostOf(undefined)).toBeNull();
+  });
+});
+
+describe('classifySource — the URL decides', () => {
+  it('fixes every Google News link at tier 4, whatever its label says', () => {
+    const c = classifySource({ name: 'Reuters (via Google News)', url: 'https://news.google.com/rss/articles/CBMi123' });
+    expect(c.kind).toBe('aggregator');
+    expect(c.bestTier).toBe(4);
+  });
+
+  it('treats Yahoo, MSN and AllAfrica as aggregators', () => {
+    for (const url of [
+      'https://finance.yahoo.com/news/x.html',
+      'https://www.msn.com/en-us/news/world/x',
+      'https://allafrica.com/stories/202610120009.html',
+      'https://live.libnanews.com/event/ev-1',
+    ]) {
+      expect(classifySource({ name: 'x', url }).bestTier, url).toBe(4);
+    }
+  });
+
+  it('caps a news outlet at tier 2: Le Monde and Al Jazeera are not official sources', () => {
+    expect(classifySource({ name: 'Le Monde', url: 'https://www.lemonde.fr/politique/article/2026/10/13/x.html' })).toMatchObject({ kind: 'major-outlet', bestTier: 2 });
+    expect(classifySource({ name: 'Al Jazeera', url: 'https://www.aljazeera.com/video/newsfeed/2026/10/13/x' })).toMatchObject({ kind: 'major-outlet', bestTier: 2 });
+  });
+
+  it('allows tier 1 on official domains only', () => {
+    for (const url of [
+      'https://www.bankofengland.co.uk/monetary-policy-report/2026/november-2026',
+      'https://www.interieur.gouv.fr/actualites/x',
+      'https://www.state.gov/x',
+      'https://news.un.org/en/story/2026/10/1',
+      'https://www.who.int/news/item/x',
+      'https://paho.org/en/news/17-11-2026-x',
+      'https://www.gob.mx/presidencia/prensa/x',
+      'https://www.mod.gov.ua/en/news/x',
+      'https://www.idf.il/en/x',
+      'https://www.kremlin.ru/events/president/news/1',
+    ]) {
+      expect(classifySource({ name: 'x', url }), url).toMatchObject({ kind: 'official', bestTier: 1 });
+    }
+  });
+
+  it('does not mistake a .com that contains "gov" or "go" for a government domain', () => {
+    expect(isOfficialHost('abcnews.go.com')).toBe(false);
+    expect(isOfficialHost('govexec.com')).toBe(false);
+    expect(isOfficialHost('reliefweb.int')).toBe(false); // republishes others' reports
+  });
+
+  it('caps an unlisted domain at tier 2', () => {
+    expect(classifySource({ name: 'Premium Times', url: 'https://www.premiumtimesng.com/news/x.html' })).toMatchObject({ kind: 'unknown', bestTier: 2 });
+  });
+
+  it('puts wikis and social platforms at tier 4', () => {
+    expect(classifySource({ name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/X' }).bestTier).toBe(4);
+    expect(classifySource({ name: 'DG ISPR', url: 'https://x.com/OfficialDGISPR/status/1' }).bestTier).toBe(4);
+    expect(classifySource({ name: 'BNO', url: 'https://t.me/BNONews/4057' }).bestTier).toBe(4);
+  });
+});
+
+describe('classifySource — the name decides only without a URL', () => {
+  it('recognises aggregator names', () => {
+    expect(classifySource({ name: 'Google News (aggregated)' }).kind).toBe('aggregator');
+    expect(classifySource({ name: 'Yahoo News' }).kind).toBe('aggregator');
+  });
+  it('recognises major outlets by their leading name', () => {
+    expect(majorOutletForName('Reuters / AP')?.name).toBe('Reuters');
+    expect(classifySource({ name: 'Al Jazeera' })).toMatchObject({ kind: 'major-outlet', bestTier: 2 });
+  });
+  it('lets a Le Monde URL win over a "Google News" label', () => {
+    expect(classifySource({ name: 'Google News', url: 'https://www.lemonde.fr/x/article/2026/10/13/y.html' }).kind).toBe('major-outlet');
+  });
+  it('does not guess about an unrecognised name without a URL', () => {
+    expect(classifySource({ name: 'IDF statement' })).toMatchObject({ by: 'none', bestTier: 1 });
+  });
+});
+
+describe('checkSourceTier', () => {
+  it('rejects "Google News" at tier 2 (fact-check general #13, #28)', () => {
+    const v = checkSourceTier({ name: 'Google News', tier: 2, url: 'https://news.google.com/rss/articles/CBMiW0' });
+    expect(v?.severity).toBe('error');
+    expect(v?.message).toMatch(/tier 4/);
+  });
+  it('rejects an aggregator at tier 3 too: the table says 4', () => {
+    expect(checkSourceTier({ name: 'Google News', tier: 3, url: 'https://news.google.com/rss/articles/x' })?.severity).toBe('error');
+  });
+  it('accepts an aggregator honestly labelled tier 4', () => {
+    expect(checkSourceTier({ name: 'Google News (headline)', tier: 4, url: 'https://news.google.com/rss/articles/x' })).toBeNull();
+  });
+  it('rejects Le Monde at tier 1 (fact-check general #24, #37)', () => {
+    expect(checkSourceTier({ name: 'Le Monde', tier: 1, url: 'https://www.lemonde.fr/societe/live/2026/10/13/x' })?.severity).toBe('error');
+  });
+  it('only warns on tier 1 for an unlisted domain: it may be an official site the list lacks', () => {
+    expect(checkSourceTier({ name: 'Rubin forum', tier: 1, url: 'https://www.rubin.community/t/x/1' })?.severity).toBe('warning');
+  });
+  it('never complains about under-claiming', () => {
+    expect(checkSourceTier({ name: 'Bank of England', tier: 2, url: 'https://www.bankofengland.co.uk/x' })).toBeNull();
+    expect(checkSourceTier({ name: 'Reuters', tier: 3, url: 'https://www.reuters.com/x' })).toBeNull();
+  });
+  it('ignores entries without a valid tier', () => {
+    expect(checkSourceTier({ name: 'Google News', url: 'https://news.google.com/x' })).toBeNull();
+  });
+});
+
+describe('renderTierTableForPrompt', () => {
+  it('names the scale and the aggregator domains the checks enforce', () => {
+    const text = renderTierTableForPrompt();
+    expect(text).toMatch(/Tier 1/);
+    expect(text).toMatch(/Tier 4/);
+    expect(text).toContain('news.google.com');
+    for (const h of AGGREGATOR_HOSTS.filter((h) => h !== 'google.com')) expect(text).toContain(h);
+  });
+});

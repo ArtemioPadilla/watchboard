@@ -98,9 +98,9 @@ export const DOMAIN_FEEDS: Record<string, FeedSpec[]> = {
     { url: 'https://www.nature.com/nature.rss',                  tier: 1, lang: 'en' },
     { url: 'https://www.science.org/blogs/news-from-science/feed', tier: 1, lang: 'en' },
   ],
-  economy: [
-    { url: 'https://feeds.reuters.com/reuters/businessNews',     tier: 2, lang: 'en' },
-  ],
+  // No economy feed: feeds.reuters.com/reuters/businessNews was the only one
+  // and has served no RSS since 2020 (it failed every run in the 2026-12
+  // audit). Reuters still reaches the scans through its Bluesky account.
   disaster: [
     { url: 'https://reliefweb.int/updates/rss.xml',              tier: 1, lang: 'en' },
   ],

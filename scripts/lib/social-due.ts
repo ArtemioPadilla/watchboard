@@ -43,6 +43,38 @@ export interface DueOptions {
   allowAutoApproved: boolean;
   /** When set, only these `lang` codes are due (config.languages). */
   languages?: readonly string[];
+  /**
+   * Oldest a missed slot may be and still be posted. Unset = no limit (the
+   * pre-catch-up behaviour, kept for callers that read a single file).
+   */
+  maxLatenessMs?: number;
+}
+
+/**
+ * How late a missed entry may still go out: 26 h.
+ *
+ * GitHub ran 60 of the 120 posting slots in November and dropped the rest
+ * without a trace. The posters used to read only queue-<today>.json and only
+ * on the run that happened to fire, so an entry scheduled for 22:00 whose
+ * 22:00 run never started was gone at midnight — four auto-approved entries
+ * were lost that way (audit 2026-12, C-08). Every run now also reads
+ * yesterday's file and posts whatever is overdue, oldest first. 26 h covers
+ * every slot of yesterday until the same slot today plus a late runner; news
+ * older than that is not worth posting late.
+ */
+export const CATCH_UP_MS = 26 * 60 * 60 * 1000;
+
+/** UTC YYYY-MM-DD for `now` minus `days`. */
+export function utcDay(now: Date, days = 0): string {
+  return new Date(now.getTime() - days * 86_400_000).toISOString().slice(0, 10);
+}
+
+/**
+ * The queue files a poster run reads, oldest first: yesterday's and today's.
+ * Wider than CATCH_UP_MS would need, so nothing due is ever in an unread file.
+ */
+export function queueDatesToRead(now: Date): string[] {
+  return [utcDay(now, 1), utcDay(now, 0)];
 }
 
 /** How the entry was approved, whatever its current status. */
@@ -69,7 +101,20 @@ export function isDueOn(entry: TrackedEntry, platform: SocialPlatformId, now: Da
 
   const publishAt = new Date(entry.publishAt);
   if (Number.isNaN(publishAt.getTime())) return false;
-  return publishAt <= now;
+  if (publishAt > now) return false;
+  if (opts.maxLatenessMs !== undefined && now.getTime() - publishAt.getTime() > opts.maxLatenessMs) return false;
+  return true;
+}
+
+/**
+ * Approved for this platform and never posted there, but older than the
+ * catch-up window: it will not go out any more. Posters log these as warnings
+ * so a lost slot is visible instead of silent.
+ */
+export function isMissedOn(entry: TrackedEntry, platform: SocialPlatformId, now: Date, opts: DueOptions): boolean {
+  if (opts.maxLatenessMs === undefined) return false;
+  const wide = { ...opts, maxLatenessMs: undefined };
+  return isDueOn(entry, platform, now, wide) && !isDueOn(entry, platform, now, opts);
 }
 
 /**
@@ -89,4 +134,54 @@ export function markPostedOn(entry: TrackedEntry, platform: SocialPlatformId, po
 
 export function selectDue(queue: readonly TrackedEntry[], platform: SocialPlatformId, now: Date, opts: DueOptions): TrackedEntry[] {
   return queue.filter((e) => isDueOn(e, platform, now, opts));
+}
+
+/** One queue file as a poster run holds it. */
+export interface QueueFile<E extends TrackedEntry = TrackedEntry> {
+  date: string;
+  entries: E[];
+}
+
+/** A due entry and the file it lives in (so the poster saves the right one). */
+export interface DueItem<E extends TrackedEntry = TrackedEntry> {
+  file: QueueFile<E>;
+  entry: E;
+}
+
+/**
+ * Everything due on `platform` across the files a run read, oldest publishAt
+ * first, so a slot missed yesterday goes out before today's. An id that
+ * appears in two files (reslot moved it, an old copy stayed) is taken once,
+ * from the later file.
+ */
+export function selectDueAcross<E extends TrackedEntry>(
+  files: readonly QueueFile<E>[], platform: SocialPlatformId, now: Date, opts: DueOptions,
+): DueItem<E>[] {
+  const byId = new Map<string, DueItem<E>>();
+  const anon: DueItem<E>[] = [];
+  for (const file of files) {
+    for (const entry of file.entries) {
+      if (!isDueOn(entry, platform, now, opts)) continue;
+      if (entry.id) byId.set(entry.id, { file, entry });
+      else anon.push({ file, entry });
+    }
+  }
+  // An id posted in a later file must not be re-sent from an earlier copy.
+  for (const file of files) {
+    for (const entry of file.entries) {
+      if (entry.id && entry.postedTo?.[platform]) byId.delete(entry.id);
+    }
+  }
+  return [...byId.values(), ...anon].sort(
+    (a, b) => new Date(a.entry.publishAt).getTime() - new Date(b.entry.publishAt).getTime(),
+  );
+}
+
+/** Entries across `files` that aged out of the catch-up window un-posted. */
+export function selectMissedAcross<E extends TrackedEntry>(
+  files: readonly QueueFile<E>[], platform: SocialPlatformId, now: Date, opts: DueOptions,
+): DueItem<E>[] {
+  return files.flatMap((file) =>
+    file.entries.filter((e) => isMissedOn(e, platform, now, opts)).map((entry) => ({ file, entry })),
+  );
 }

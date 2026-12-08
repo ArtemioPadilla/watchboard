@@ -27,6 +27,7 @@ import { Worker } from 'node:worker_threads';
 import sharp from 'sharp';
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { loadTrackerData } from '../../lib/data';
+import { computeDayCount } from '../../lib/day-count';
 import type { TrackerConfig } from '../../lib/tracker-config';
 
 // ── Worker-based resvg renderer ──
@@ -117,14 +118,6 @@ function loadFont(): ArrayBuffer {
   const buf = readFileSync(fontPath);
   fontDataCache = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
   return fontDataCache;
-}
-
-// ── Date helpers ──
-function computeDayCount(startDate: string): number {
-  const start = new Date(startDate + 'T00:00:00Z');
-  const now = new Date();
-  const diffMs = now.getTime() - start.getTime();
-  return Math.max(1, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
 }
 
 // ── Satori element factory ──
@@ -343,7 +336,8 @@ function buildCardMarkup(
 
   // Day badge (live trackers only)
   if (isLive) {
-    const dayCount = computeDayCount(config.startDate);
+    // Same convention as every other surface (start date = day 1, day-count.ts).
+    const dayCount = computeDayCount(config.startDate, new Date(), config.endDate) ?? 1;
     leftContentChildren.push(
       el(
         {

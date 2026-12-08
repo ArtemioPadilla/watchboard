@@ -1,9 +1,23 @@
 name: Docker image
 
-# Builds the self-host image on every push to main and on version tags,
-# smoke-tests it (a container that starts but serves nothing is the silent
-# failure this repo keeps finding), then publishes to GHCR for amd64+arm64.
-# Pull requests build and smoke-test only.
+# Builds the self-host image, smoke-tests it (a container that starts but
+# serves nothing is the silent failure this repo keeps finding) and publishes
+# it to GHCR for amd64+arm64. Pull requests build and smoke-test only.
+#
+# The site is built once per run. It used to be built twice: once for an
+# amd64 image loaded for the smoke test, and again for the multi-arch push
+# whenever that second build missed the gha cache — which a multi-GB `dist`
+# layer under `mode=max` made likely. Runs took 19-50 min and five of a
+# hundred were killed at the 60-minute cap. Now one multi-arch build pushes a
+# `sha-` candidate, the amd64 half of that same image is pulled and
+# smoke-tested, and only then does it get `latest` (and any version tags).
+#
+# Why not reuse the `dist` the Pages deploy already built: that build embeds
+# the production PostHog key, so every self-hosted copy would report its
+# visitors into this project's analytics; the Pages artifact is a 1.3 GB tar
+# kept for one day; and it would need a second, nginx-only Dockerfile to drift
+# from this one. Building here costs one site build, which the timeout below
+# now covers with room to spare.
 
 on:
   push:
@@ -21,6 +35,11 @@ on:
       - package-lock.json
       - .github/workflows/docker-publish.yml
   workflow_dispatch:
+  # Bot pushes (all of main's commits since 2026-10-19) start no workflow, so
+  # `latest` sat on October data for 49 days. Daily, after the 19:30 deploy,
+  # keeps the image's data as fresh as the site's.
+  schedule:
+    - cron: '7 21 * * *'
 
 # Two quick pushes must not race to overwrite the `latest` tag.
 concurrency:
@@ -37,24 +56,41 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # One site build (~17-20 min in Docker) plus the arm64 nginx stage under
+    # QEMU, the push and the smoke test. 60 was hit five times when the site
+    # was built twice per run.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
 
-      - uses: docker/setup-qemu-action@v3
-      - uses: docker/setup-buildx-action@v3
+      # `dist` is ~3 GB, and the image holds it in BuildKit, in the registry
+      # push and again in the daemon for the smoke test.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
 
-      - name: Build amd64 image for the smoke test
+      - uses: docker/setup-qemu-action@v3
+        if: github.event_name != 'pull_request'
+      # BuildKit clips each step's log at 2 MiB, which cut the build off in the
+      # middle of the OG images: a crash at the end of `npm run build` showed
+      # only "did not complete successfully". 100 MiB keeps the whole log.
+      - uses: docker/setup-buildx-action@v3
+        with:
+          driver-opts: env.BUILDKIT_STEP_LOG_MAX_SIZE=104857600
+
+      # No gha cache: `COPY . .` changes with every data commit, so the only
+      # reusable layer is `npm ci` (~18 s), and caching the rest pushed
+      # multi-GB layers into the repo's 10 GB cache, evicting the npm caches
+      # every other workflow relies on.
+      - name: Build amd64 image (pull request, not pushed)
+        if: github.event_name == 'pull_request'
         uses: docker/build-push-action@v6
         with:
           context: .
           load: true
           tags: watchboard:smoke
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-
-      - name: Smoke test (verify the artefact, not the exit code)
-        run: bash tests/docker-smoke.sh watchboard:smoke
 
       - name: Log in to GHCR
         if: github.event_name != 'pull_request'
@@ -76,17 +112,74 @@ jobs:
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
 
-      - name: Build and push (amd64 + arm64)
+      # The candidate is the `sha-` tag the metadata step also lists, so a
+      # promoted image and its sha tag are always the same manifest. A
+      # candidate that fails the smoke test stays pushed under that tag only.
+      - name: Candidate reference
+        if: github.event_name != 'pull_request'
+        id: candidate
+        run: echo "ref=${IMAGE}:sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push the candidate (amd64 + arm64, site built once)
         if: github.event_name != 'pull_request'
         uses: docker/build-push-action@v6
         with:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ${{ steps.meta.outputs.tags }}
+          tags: ${{ steps.candidate.outputs.ref }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+
+      - name: Pull the amd64 candidate for the smoke test
+        if: github.event_name != 'pull_request'
+        env:
+          CANDIDATE: ${{ steps.candidate.outputs.ref }}
+        run: |
+          docker pull --platform linux/amd64 "$CANDIDATE"
+          docker tag "$CANDIDATE" watchboard:smoke
+
+      - name: Smoke test (verify the artefact, not the exit code)
+        run: bash tests/docker-smoke.sh watchboard:smoke
+
+      - name: Promote the candidate to its release tags
+        if: github.event_name != 'pull_request'
+        env:
+          CANDIDATE: ${{ steps.candidate.outputs.ref }}
+          TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          set -euo pipefail
+          args=()
+          promoted=()
+          while IFS= read -r tag; do
+            if [ -n "$tag" ] && [ "$tag" != "$CANDIDATE" ]; then
+              args+=(-t "$tag"); promoted+=("$tag")
+            fi
+          done <<< "$TAGS"
+          if [ ${#args[@]} -eq 0 ]; then
+            echo "No tag besides the candidate; nothing to promote."
+            exit 0
+          fi
+          docker buildx imagetools create "${args[@]}" "$CANDIDATE"
+          # Verify the artefact: each promoted tag must now resolve to the
+          # same per-platform images as the candidate that passed the smoke test.
+          digests() { docker buildx imagetools inspect --raw "$1" | jq -r '[.manifests[].digest] | sort | join(",")'; }
+          want=$(digests "$CANDIDATE")
+          for tag in "${promoted[@]}"; do
+            got=$(digests "$tag")
+            if [ "$got" != "$want" ]; then
+              echo "::error::$tag does not point at the smoke-tested candidate"
+              exit 1
+            fi
+            echo "$tag -> candidate ✓"
+          done
+
+      - name: Alert the private ops chat on a failed scheduled run
+        if: failure() && github.event_name == 'schedule'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: bash scripts/ci/ops-alert.sh "⚠️ Scheduled Docker image build failed; GHCR latest was not updated"
 
       - name: Summary
         if: always()

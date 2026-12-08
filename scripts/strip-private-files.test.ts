@@ -17,12 +17,19 @@ describe('strip-private-files', () => {
     expect(PRIVATE_DIST_FILES).toContain('_hourly/state.json');
   });
 
-  it('removes state.json and leaves the files the site fetches', () => {
-    for (const f of ['state.json', 'alerts.json', 'gdacs.json', 'triage-log.json', 'triage-log-2026-W48.json']) {
+  it('lists the heavy-scan state and the light → heavy queue (#376)', () => {
+    expect(PRIVATE_DIST_FILES).toContain('_hourly/heavy-state.json');
+    expect(PRIVATE_DIST_FILES).toContain('_hourly/pending-candidates.json');
+  });
+
+  it('removes the scan state files and leaves the files the site fetches', () => {
+    for (const f of ['state.json', 'heavy-state.json', 'pending-candidates.json', 'alerts.json', 'gdacs.json', 'triage-log.json', 'triage-log-2026-W48.json']) {
       writeFileSync(join(dist, '_hourly', f), '{}');
     }
-    expect(stripPrivateFiles(dist)).toEqual(['_hourly/state.json']);
-    expect(existsSync(join(dist, '_hourly', 'state.json'))).toBe(false);
+    expect(stripPrivateFiles(dist)).toEqual(['_hourly/state.json', '_hourly/heavy-state.json', '_hourly/pending-candidates.json']);
+    for (const f of ['state.json', 'heavy-state.json', 'pending-candidates.json']) {
+      expect(existsSync(join(dist, '_hourly', f))).toBe(false);
+    }
     for (const f of ['alerts.json', 'gdacs.json', 'triage-log.json', 'triage-log-2026-W48.json']) {
       expect(existsSync(join(dist, '_hourly', f))).toBe(true);
     }

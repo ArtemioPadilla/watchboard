@@ -1,0 +1,136 @@
+name: Deploy Worker
+
+# Deploys the push / scheduler Worker (worker/**, wrangler.toml) to
+# push.watchboard.dev. Until this existed the Worker was deployed by hand and
+# could drift from the repo without anyone knowing (review 2026-12, C-03).
+#
+# Needs two repo secrets:
+#   CLOUDFLARE_API_TOKEN   — "Edit Cloudflare Workers" template, scoped to the
+#                            account and the watchboard.dev zone
+#   CLOUDFLARE_ACCOUNT_ID  — the account id
+# Without both, the deploy job warns and deploys nothing (the step summary
+# says so); the bundle check on pull requests needs no credentials.
+#
+# Worker secrets (VAPID keys, GITHUB_DISPATCH_TOKEN, CRON_SECRET) are set with
+# `wrangler secret put` and are not touched by a deploy.
+# See docs/runbooks/secrets-and-variables.md.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'worker/**'
+      - 'wrangler.toml'
+      - '.github/workflows/deploy-worker.yml'
+  pull_request:
+    paths:
+      - 'worker/**'
+      - 'wrangler.toml'
+      - '.github/workflows/deploy-worker.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never two deploys at once, and never cancel one half-way.
+concurrency:
+  group: deploy-worker-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+env:
+  # Pinned: a wrangler major can change how the config is read.
+  WRANGLER_VERSION: '4.171.1'
+
+jobs:
+  # Bundles the Worker exactly as a deploy would, without credentials, so a
+  # change that does not build is caught on the PR rather than on main.
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Bundle (wrangler deploy --dry-run)
+        run: |
+          npx --yes "wrangler@${WRANGLER_VERSION}" deploy --dry-run --outdir "$RUNNER_TEMP/worker-out"
+          # Verify the artefact, not the exit code.
+          test -s "$RUNNER_TEMP/worker-out/index.js" \
+            || { echo '::error::wrangler produced no bundle'; exit 1; }
+          grep -q 'api.github.com' "$RUNNER_TEMP/worker-out/index.js" \
+            || { echo '::error::bundle is missing the workflow dispatcher'; exit 1; }
+
+  deploy:
+    needs: bundle
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check Cloudflare credentials
+        id: creds
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          missing=""
+          [ -z "$CLOUDFLARE_API_TOKEN" ] && missing="$missing CLOUDFLARE_API_TOKEN"
+          [ -z "$CLOUDFLARE_ACCOUNT_ID" ] && missing="$missing CLOUDFLARE_ACCOUNT_ID"
+          if [ -n "$missing" ]; then
+            echo "::warning::Worker NOT deployed: missing secret(s):$missing. push.watchboard.dev still runs whatever was last deployed by hand. See docs/runbooks/secrets-and-variables.md."
+            {
+              echo "### Worker deploy skipped"
+              echo ""
+              echo "Missing repo secret(s):\`$missing\`. Nothing was deployed."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v5
+        if: steps.creds.outputs.ready == 'true'
+
+      - uses: actions/setup-node@v5
+        if: steps.creds.outputs.ready == 'true'
+        with:
+          node-version: 22
+
+      - name: Deploy
+        if: steps.creds.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes "wrangler@${WRANGLER_VERSION}" deploy
+
+      # A green deploy step proves wrangler exited 0, not that the edge serves
+      # this code. Check two behaviours only the new code has.
+      - name: Smoke test push.watchboard.dev
+        if: steps.creds.outputs.ready == 'true'
+        run: |
+          base=https://push.watchboard.dev
+          for attempt in 1 2 3 4 5 6; do
+            cron=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 -X POST "$base/cron" || echo 000)
+            health=$(curl -s --max-time 15 "$base/health" || true)
+            if [ "$cron" = "401" ] && echo "$health" | jq -e '.dispatch | has("configured")' >/dev/null 2>&1; then
+              configured=$(echo "$health" | jq -r '.dispatch.configured')
+              {
+                echo "### Worker deployed"
+                echo ""
+                echo "- \`POST /cron\` without a secret: **401**"
+                echo "- scheduler token configured: **$configured**"
+                echo ""
+                echo '```json'
+                echo "$health" | jq '.dispatch.workflows'
+                echo '```'
+              } >> "$GITHUB_STEP_SUMMARY"
+              if [ "$configured" != "true" ]; then
+                echo "::warning::GITHUB_DISPATCH_TOKEN is not set on the Worker: workflows still depend on GitHub's schedule. wrangler secret put GITHUB_DISPATCH_TOKEN"
+              fi
+              exit 0
+            fi
+            echo "attempt $attempt: POST /cron=$cron, /health not ready yet"
+            sleep 10
+          done
+          echo "::error::Deployed, but push.watchboard.dev does not serve the new code (POST /cron=$cron)."
+          exit 1

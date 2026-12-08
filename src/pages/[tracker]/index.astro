@@ -25,7 +25,6 @@ import { flattenTimelineEvents } from '../../lib/timeline-utils';
 import { eventPermalink } from '../../lib/event-slug';
 import { countryName } from '../../lib/country-names';
 import { jsonLd } from '../../lib/json-ld';
-import { deriveKpis, deriveMeta } from '../../lib/day-count';
 
 export function getStaticPaths() {
   const trackers = loadAllTrackers();
@@ -43,11 +42,9 @@ interface Props {
 
 const { config } = Astro.props;
 const data = loadTrackerData(config.slug, config.eraLabel);
-// Day counts are calendar arithmetic: computed here from startDate, never
-// trusted from the data files (E4-01).
-const buildNow = new Date();
-const meta = deriveMeta(data.meta, config, buildNow);
-const kpis = deriveKpis(data.kpis, config, buildNow);
+// Day count, dateline and day-counter KPIs are already computed from
+// startDate by loadTrackerData (E4-01, day-count.ts).
+const { meta, kpis } = data;
 const flatEvents = flattenTimelineEvents(data.timeline);
 const categories = config.map?.categories ?? [];
 

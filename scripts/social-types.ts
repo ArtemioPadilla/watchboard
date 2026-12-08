@@ -3,6 +3,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { normalizeBudget } from './lib/social-budget.js';
 
 // ── Types ──
 
@@ -60,11 +61,26 @@ export interface FactCheck {
   source: string;
 }
 
+/**
+ * `method: 'rules'` — written by scripts/lib/social-judge.ts, which checks the
+ * post against the tracker data deterministically; `score` is then the share
+ * of figures in the post that appear in that data. The model's own opinion of
+ * its post is kept in `selfAssessment`, as a record, and can only make the
+ * outcome stricter. Entries without `method` predate this (2026-12) and hold
+ * the model's self-assessment as the judge.
+ */
 export interface JudgeAssessment {
   score: number;
   verdict: Verdict;
   comment: string;
   factChecks: FactCheck[];
+  method?: 'rules' | 'template';
+  selfAssessment?: {
+    score?: number;
+    verdict?: Verdict;
+    comment?: string;
+    factChecks?: FactCheck[];
+  };
 }
 
 export interface QueueEntry {
@@ -87,12 +103,19 @@ export interface QueueEntry {
   postedAt: string | null;
 }
 
+/**
+ * The X budget. `spent`, `remaining` and `tweetsPosted` count X only; Bluesky
+ * is free and has its own uncapped counter (scripts/lib/social-budget.ts).
+ */
 export interface BudgetData {
   monthlyTarget: number;
   currentMonth: string;
   spent: number;
   tweetsPosted: number;
   remaining: number;
+  /** BUDGET_LEDGER once the X/Bluesky split has been applied to this file. */
+  ledger?: number;
+  bluesky?: { posts: number };
 }
 
 export interface HistoryEntry {
@@ -107,6 +130,8 @@ export interface HistoryEntry {
   cost: number;
   utmClicks: number;
   publishedAt: string;
+  /** Absent on rows written before per-platform history; see social-budget.ts. */
+  platform?: 'bluesky' | 'x';
 }
 
 export interface SocialConfig {
@@ -115,8 +140,8 @@ export interface SocialConfig {
   budget: { monthlyTarget: number; currency: string };
   apiCosts: { contentCreate: number; mediaCreate: number };
   scheduling: { slots: string[]; timezone: string };
-  judge: { autoApproveThreshold: number; reviewThreshold: number; memesAlwaysReview: boolean };
-  hashtags: { brandTag: string; maxPerTweet: number; threadsLastOnly: boolean; memesNone: boolean };
+  judge: { autoApproveThreshold: number; reviewThreshold: number };
+  hashtags: { brandTag: string; maxPerTweet: number; threadsLastOnly: boolean };
   languages: string[];
   tweetTypes: TweetType[];
 }
@@ -167,6 +192,7 @@ export function loadBudget({ autoSave = true } = {}): BudgetData {
       budget.spent = 0;
       budget.tweetsPosted = 0;
       budget.remaining = budget.monthlyTarget;
+      budget.bluesky = { posts: 0 };
       if (autoSave) saveBudget(budget);
     } else {
       console.warn(
@@ -174,6 +200,12 @@ export function loadBudget({ autoSave = true } = {}): BudgetData {
         `is invalid (${JSON.stringify(budget.monthlyTarget)}) — SKIPPING budget reset. Fix public/_social/budget.json.`,
       );
     }
+  }
+  // One-time split of a budget file that still counts Bluesky as X spend.
+  if (typeof budget.monthlyTarget === 'number' && Number.isFinite(budget.monthlyTarget)
+    && normalizeBudget(budget, loadHistory(), budget.currentMonth)) {
+    console.log(`[social] budget.json migrated to the X-only ledger: spent $${budget.spent.toFixed(2)} on ${budget.tweetsPosted} X post(s), ${budget.bluesky?.posts ?? 0} Bluesky post(s) not charged`);
+    if (autoSave) saveBudget(budget);
   }
   return budget;
 }

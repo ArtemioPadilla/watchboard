@@ -120,13 +120,29 @@ function factCheckSummary(entry: QueueEntry): string | null {
   return [...counts.entries()].map(([status, n]) => `${n} ${status}`).join(', ');
 }
 
+/**
+ * The rules judge (scripts/lib/social-judge.ts) is reported by what it
+ * measured; an older entry's number was the model grading its own post and is
+ * labelled as such, not as a score.
+ */
+function judgeLabel(judge: QueueEntry['judge'] | undefined): string {
+  if (!judge) return 'no judge assessment';
+  if (judge.method === 'rules') {
+    const total = judge.factChecks?.length ?? 0;
+    const found = (judge.factChecks ?? []).filter((c) => c.status === 'verified').length;
+    return total > 0 ? `rules ${judge.verdict} (${found}/${total} figures in data)` : `rules ${judge.verdict}`;
+  }
+  if (judge.method === 'template') return `template ${judge.verdict}`;
+  return `judge ${judge.score.toFixed(2)} ${judge.verdict}`;
+}
+
 /** One proposal, as plain text. */
 export function describeProposal(entry: QueueEntry, index: number, opts: MessageOptions): string {
   const lines: string[] = [];
   const judge = entry.judge;
   const head = [
     `${index}. ${entry.type} · ${entry.tracker} · ${entry.lang}`,
-    judge ? `judge ${judge.score.toFixed(2)} ${judge.verdict}` : 'no judge assessment',
+    judgeLabel(judge),
     waitingLabel(entry.status),
   ].join(' · ');
   lines.push(head);
@@ -134,7 +150,7 @@ export function describeProposal(entry: QueueEntry, index: number, opts: Message
   if (entry.threadTweets && entry.threadTweets.length > 0) {
     lines.push(`   thread, ${entry.threadTweets.length + 1} parts`);
   }
-  if (judge?.comment) lines.push(`   judge: ${preview(judge.comment, 180)}`);
+  if (judge?.comment) lines.push(`   ${judge.method === 'rules' ? 'why' : 'judge'}: ${preview(judge.comment, 180)}`);
   const facts = factCheckSummary(entry);
   if (facts) lines.push(`   fact checks: ${facts}`);
   if (entry.image || entry.memegenUrl) lines.push('   has an image');

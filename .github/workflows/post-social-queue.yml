@@ -49,6 +49,9 @@ jobs:
       #   - Languages come from social-config.json (en, es).
       # Both posters share the queue; scripts/lib/social-due.ts keeps per-platform
       # state so Bluesky posting first does not starve X or vice versa.
+      # Both read yesterday's queue as well as today's and post anything up to
+      # 26 h overdue (CATCH_UP_MS): GitHub skips about half of these crons, and
+      # a slot it skipped used to be lost at midnight.
       - name: Post due items from queue to X
         if: vars.X_POSTING_ENABLED == 'true'
         env:
@@ -99,5 +102,5 @@ jobs:
           git commit -m "chore(social): post queue $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           # Rebase + retry + backoff; on final failure a PRIVATE ops alert
           # (TELEGRAM_ALERT_CHAT_ID only) so the record is landed by hand.
-          PUSH_STATE_DETAIL="social queue/history/budget $(date -u +%F): Bluesky entries are re-found by the own-feed dedupe (24 h); X entries are not, so check the X account before any re-run" \
+          PUSH_STATE_DETAIL="social queue/history/budget $(date -u +%F): Bluesky entries are re-found by the own-feed dedupe (48 h); X entries are not, so check the X account before any re-run" \
             bash scripts/ci/push-state.sh social-queue 5

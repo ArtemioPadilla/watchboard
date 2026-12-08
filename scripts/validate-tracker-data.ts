@@ -12,6 +12,14 @@
  *   1 — at least one file invalid, or two events of one tracker share an ID
  *       (full report on stderr)
  *
+ * Duplicate KPI IDs are errors too: the translation pipeline, the locale
+ * freshness gate and `dayCounter` inheritance all match KPIs by ID, and
+ * yemen-conflict carried the same "days since" KPI twice (39 and 75).
+ *
+ * Warnings (stdout, never change the exit code): media thumbnails that are not
+ * images (`thumbnailProblem` in src/lib/media-utils.ts) — surfaces already drop
+ * them, so they are reported once per tracker for whoever cleans the data.
+ *
  * Duplicate event IDs: an event's page and OG image live at
  * /{tracker}/events/{date}-{kebab(id)}, so two events whose IDs kebab to the
  * same string collide and Astro silently renders only one of them (196 events
@@ -23,14 +31,17 @@
  *   - .github/workflows/validate-data.yml                  (per-push check)
  *
  * Not called by update-data.yml or hourly-scan.yml: both validate with their
- * own inline Zod scripts, so a duplicate ID they write is only caught here,
- * by deploy.yml, after the data is already on main.
+ * own inline Zod scripts. They do run `dedupe-event-ids.ts` right before
+ * committing, so a duplicate event ID they write is fixed there; anything
+ * else this script checks is still only caught by deploy.yml, after the data
+ * is on main.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
 import * as S from '../src/lib/schemas.js';
 import { collectEvents, findDuplicateEventIds, lineOfEvent } from './lib/event-ids.js';
+import { thumbnailProblem, type ThumbnailProblem } from '../src/lib/media-utils.js';
 
 type Issue = {
   tracker: string;
@@ -38,6 +49,14 @@ type Issue = {
   kind: 'json' | 'schema' | 'duplicate';
   line?: number;
   field?: string;
+  message: string;
+};
+
+type Warning = {
+  tracker: string;
+  file: string;
+  kind: 'thumbnail';
+  count: number;
   message: string;
 };
 
@@ -105,12 +124,68 @@ function duplicateIdIssues(slug: string, dataDir: string): Issue[] {
   return out;
 }
 
+/** One issue per KPI whose ID an earlier KPI of the same file already uses. */
+function duplicateKpiIds(kpis: unknown): { id: string; index: number; firstIndex: number }[] {
+  if (!Array.isArray(kpis)) return [];
+  const seen = new Map<string, number>();
+  const out: { id: string; index: number; firstIndex: number }[] = [];
+  kpis.forEach((kpi, index) => {
+    const id = kpi && typeof kpi === 'object' ? (kpi as { id?: unknown }).id : undefined;
+    if (typeof id !== 'string') return;
+    const first = seen.get(id);
+    if (first === undefined) seen.set(id, index);
+    else out.push({ id, index, firstIndex: first });
+  });
+  return out;
+}
+
+type ThumbHit = { file: string; eventId: string; problem: ThumbnailProblem };
+
+/** Media thumbnails in a timeline.json (eras) or events/*.json (flat) that are not images. */
+function thumbnailHits(file: string, value: unknown, isTimeline: boolean): ThumbHit[] {
+  if (!Array.isArray(value)) return [];
+  const events: unknown[] = isTimeline
+    ? value.flatMap((era) => (era && Array.isArray((era as { events?: unknown }).events) ? (era as { events: unknown[] }).events : []))
+    : value;
+  const out: ThumbHit[] = [];
+  for (const ev of events) {
+    const media = ev && typeof ev === 'object' ? (ev as { media?: unknown }).media : undefined;
+    if (!Array.isArray(media)) continue;
+    for (const m of media) {
+      if (!m || typeof m !== 'object') continue;
+      const { thumbnail, url } = m as { thumbnail?: unknown; url?: unknown };
+      if (typeof thumbnail !== 'string' || !thumbnail) continue;
+      const problem = thumbnailProblem(thumbnail, [typeof url === 'string' ? url : undefined]);
+      if (problem) out.push({ file, eventId: String((ev as { id?: unknown }).id ?? '?'), problem });
+    }
+  }
+  return out;
+}
+
+function thumbnailWarning(slug: string, hits: ThumbHit[]): Warning | undefined {
+  if (hits.length === 0) return undefined;
+  const byProblem = new Map<string, number>();
+  for (const h of hits) byProblem.set(h.problem, (byProblem.get(h.problem) ?? 0) + 1);
+  const breakdown = [...byProblem].map(([p, n]) => `${p}: ${n}`).join(', ');
+  const first = hits[0];
+  return {
+    tracker: slug,
+    file: first.file,
+    kind: 'thumbnail',
+    count: hits.length,
+    message:
+      `${hits.length} media thumbnail(s) are not images (${breakdown}); first: event "${first.eventId}" in ${first.file}. ` +
+      'Surfaces drop them (usableMedia), so the event shows no picture.',
+  };
+}
+
 async function main() {
   const args = new Set(process.argv.slice(2));
   const syntaxOnly = args.has('--syntax') || args.has('--syntax-only');
   const jsonOutput = args.has('--json');
 
   const issues: Issue[] = [];
+  const warnings: Warning[] = [];
   const trackersDir = path.resolve('trackers');
 
   if (!fs.existsSync(trackersDir)) {
@@ -128,6 +203,7 @@ async function main() {
   for (const slug of slugs) {
     const dataDir = path.join(trackersDir, slug, 'data');
     if (!fs.existsSync(dataDir)) continue;
+    const thumbHits: ThumbHit[] = [];
 
     const visit = (filePath: string) => {
       const base = path.basename(filePath);
@@ -157,6 +233,24 @@ async function main() {
       }
       if (!schema) return; // no schema = ignore (e.g. tracker.json lives elsewhere)
 
+      const relFile = path.relative(process.cwd(), filePath);
+      if (base === 'kpis.json') {
+        for (const dup of duplicateKpiIds(parsed.value)) {
+          issues.push({
+            tracker: slug,
+            file: relFile,
+            kind: 'duplicate',
+            field: `${dup.index}.id`,
+            message:
+              `Duplicate KPI ID "${dup.id}" — KPI #${dup.index} repeats KPI #${dup.firstIndex}. ` +
+              'Keep one (the newer) and delete the other.',
+          });
+        }
+      }
+      if (base === 'timeline.json' || rel.startsWith('events' + path.sep)) {
+        thumbHits.push(...thumbnailHits(relFile, parsed.value, base === 'timeline.json'));
+      }
+
       const result = schema.safeParse(parsed.value);
       if (!result.success) {
         for (const err of result.error.errors.slice(0, 5)) {
@@ -183,11 +277,17 @@ async function main() {
     }
 
     if (!syntaxOnly) issues.push(...duplicateIdIssues(slug, dataDir));
+    const thumbWarning = thumbnailWarning(slug, thumbHits);
+    if (thumbWarning) warnings.push(thumbWarning);
   }
 
   if (jsonOutput) {
-    console.log(JSON.stringify({ ok: issues.length === 0, filesChecked, issues }, null, 2));
+    console.log(JSON.stringify({ ok: issues.length === 0, filesChecked, issues, warnings }, null, 2));
   } else {
+    // Warnings go to stdout and never change the exit code.
+    for (const w of warnings) {
+      console.log(`::warning file=${w.file}::THUMBNAIL: ${w.message}`);
+    }
     if (issues.length === 0) {
       console.log(`✓ ${filesChecked} tracker data file(s) valid${syntaxOnly ? ' (JSON syntax only)' : ''}`);
     } else {
