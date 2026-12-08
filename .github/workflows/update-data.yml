@@ -331,7 +331,9 @@ jobs:
             dramatic escalation, new front opening, or crisis-level event IS breaking.
 
             STEP 5 — GENERATE DIGEST (RSS feed):
-            Prepend a digest entry to trackers/${{ matrix.slug }}/data/digests.json.
+            ONLY if you changed at least one data file other than meta.json, prepend a digest
+            entry to trackers/${{ matrix.slug }}/data/digests.json. If you changed nothing else,
+            write no digest: the workflow discards digests from runs that changed no data.
             Only list sections in sectionsUpdated that you ACTUALLY modified.
             {
               "date": "YYYY-MM-DD",
@@ -363,7 +365,7 @@ jobs:
             - Sources without URLs are considered unverified and reduce tracker quality
             - OSINT confirmation: 1 Tier-1 or 2+ Tier-2 sources = confirmed
             - BACKFILL: Check for missing days between latest event file and today, create event files for each gap day
-            - Update meta.json lastUpdated with the EXACT current UTC time (use new Date().toISOString()), NOT a rounded or hardcoded time like "06:00:00Z"
+            - Do NOT edit meta.json lastUpdated, dayCount or dateline: the workflow sets lastUpdated when data changed, and the site computes dayCount and dateline from startDate
 
             SCHEMA ENFORCEMENT (validation failures block the commit — follow these EXACTLY):
             - Every event MUST have a `year` field as a STRING (e.g. "2026", NOT 2026). This is the #1 failure cause.
@@ -405,6 +407,17 @@ jobs:
         # reports a tracker as stale while fresh events sit right below it.
         # Same fix as lastRun: stop trusting the model to self-report a
         # timestamp, stamp it deterministically instead.
+        #
+        # But only when the run changed real data (AI-04 / E4-06 in
+        # docs/reviews/2026-12): this step used to stamp lastUpdated = now
+        # after every Claude step — including the 57% of runs that added
+        # nothing and any run that died on quota (the Claude step is
+        # continue-on-error, so success() is true either way) — and the
+        # badge and the freshness alarm then reported news that did not
+        # exist. settle-run-meta.ts compares the tracker against HEAD:
+        # changes to meta/digests/update-log alone leave lastUpdated at its
+        # previous value and drop the digest the run added. lastRun is still
+        # stamped: the run did happen, and the scheduler needs to know.
         if: success()
         run: |
           LOG="trackers/${{ matrix.slug }}/data/update-log.json"
@@ -422,17 +435,7 @@ jobs:
             fs.writeFileSync(p, JSON.stringify(log, null, 2));
             console.log('Stamped lastRun=' + log.lastRun);
           "
-          META="trackers/${{ matrix.slug }}/data/meta.json"
-          if [ -f "$META" ]; then
-            node -e "
-              const fs = require('fs');
-              const p = '$META';
-              const meta = JSON.parse(fs.readFileSync(p, 'utf8'));
-              meta.lastUpdated = '$NOW';
-              fs.writeFileSync(p, JSON.stringify(meta, null, 2) + '\n');
-              console.log('Stamped meta.lastUpdated=' + meta.lastUpdated);
-            "
-          fi
+          npx tsx scripts/settle-run-meta.ts --slug "${{ matrix.slug }}" --now "$NOW"
 
       - name: Upload tracker changes
         if: always()

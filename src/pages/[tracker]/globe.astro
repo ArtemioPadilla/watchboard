@@ -5,6 +5,7 @@ import { loadTrackerData } from '../../lib/data';
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import type { TrackerConfig } from '../../lib/tracker-config';
 import { flattenTimelineEvents } from '../../lib/timeline-utils';
+import { deriveKpis, deriveMeta } from '../../lib/day-count';
 import '../../styles/globe.css';
 
 export function getStaticPaths() {
@@ -23,6 +24,11 @@ interface Props {
 
 const { config } = Astro.props;
 const data = loadTrackerData(config.slug, config.eraLabel);
+// Day count and dateline from startDate at build time (E4-01): the stored
+// values were frozen for months on every live tracker.
+const buildNow = new Date();
+const meta = deriveMeta(data.meta, config, buildNow);
+const kpis = deriveKpis(data.kpis, config, buildNow);
 const events = flattenTimelineEvents(data.timeline);
 
 // Load mission trajectory if present — reuse data.ts loader
@@ -42,8 +48,8 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
       client:only="react"
       points={data.mapPoints}
       lines={data.mapLines}
-      kpis={data.kpis}
-      meta={data.meta}
+      kpis={kpis}
+      meta={meta}
       events={events}
       cameraPresets={config.globe?.cameraPresets ?? {}}
       categories={config.map?.categories ?? []}
@@ -78,7 +84,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     </div>
   </div>
 
-  <script define:vars={{ trackerSlug: config.slug, startDate: config.startDate ?? null, serverDayCount: data.meta.dayCount ?? null }}>
+  <script define:vars={{ trackerSlug: config.slug, startDate: config.startDate ?? null, serverDayCount: meta.dayCount ?? null }}>
     if (window.posthog) {
       window.posthog.register({ tracker_slug: trackerSlug });
       window.posthog.capture('globe_opened', { tracker_slug: trackerSlug });
