@@ -55,9 +55,11 @@ describe('BaseLayout SEO head', () => {
     expect(title(await layoutAt('/iran-conflict/'))).toBe('Iran — Intel Dashboard | Watchboard');
   });
 
-  it('thin trackers are noindex on every page and locale', async () => {
-    const thin = [...getSeoIndex().trackers.values()].find((t) => t.thin);
-    expect(thin, 'at least one thin tracker in trackers/').toBeTruthy();
+  // Needs a thin tracker in today's data (two as of Dec 2026); the rule itself
+  // is unit-tested in src/lib/seo.test.ts, this proves the layout applies it.
+  const thin = [...getSeoIndex().trackers.values()].find((t) => t.thin);
+  if (!thin) console.warn('[seo-head] no thin tracker in trackers/ — noindex wiring test skipped');
+  it.skipIf(!thin)('thin trackers are noindex on every page and locale', async () => {
     for (const path of [`/${thin!.slug}/`, `/es/${thin!.slug}/`, `/${thin!.slug}/about/`]) {
       expect(robots(await layoutAt(path, { trackerSlug: thin!.slug })), path).toBe('noindex, follow');
     }

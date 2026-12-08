@@ -35,7 +35,8 @@ function index(entries: TrackerSeoEntry[]): SeoIndex {
 const IDX = index([
   entry({ slug: 'iran-conflict', lastmod: '2026-12-07', latestEventDate: '2026-12-07' }),
   entry({ slug: 'thin-one', eventCount: 4 }),
-  entry({ slug: 'old-history', latestEventDate: '1853-12-30', lastmod: '1853-12-30' }),
+  entry({ slug: 'old-history', temporal: 'historical', latestEventDate: '1853-12-30', lastmod: '1853-12-30' }),
+  entry({ slug: 'quiet-live', temporal: 'live', latestEventDate: '2026-08-01', lastmod: '2026-08-01' }),
   entry({ slug: 'coarse', latestEventDate: '2026-12-08', lastmod: null }),
 ]);
 
@@ -145,7 +146,7 @@ describe('event dates', () => {
 });
 
 describe('thin trackers (E6-03)', () => {
-  const ok = { slug: 'x', status: 'active', eventCount: 10, latestEventDate: '2026-12-01' };
+  const ok = { slug: 'x', status: 'active', temporal: 'live', eventCount: 10, latestEventDate: '2026-12-01' };
 
   it('keeps a tracker with 10 events and a recent one', () => {
     expect(thinTrackerReason(ok, NOW)).toBeNull();
@@ -155,21 +156,36 @@ describe('thin trackers (E6-03)', () => {
     expect(thinTrackerReason({ ...ok, eventCount: 9 }, NOW)).toBe('few-events');
   });
 
-  it('flags no event in 90 days, with the edge inclusive', () => {
+  it('flags a live tracker with no event in 90 days, with the edge inclusive', () => {
     expect(thinTrackerReason({ ...ok, latestEventDate: '2026-09-09' }, NOW)).toBeNull(); // 90 days
     expect(thinTrackerReason({ ...ok, latestEventDate: '2026-09-08' }, NOW)).toBe('stale'); // 91 days
     expect(thinTrackerReason({ ...ok, latestEventDate: null }, NOW)).toBe('no-dated-events');
   });
 
-  it('archived trackers count as having no recent events', () => {
-    expect(thinTrackerReason({ ...ok, status: 'archived', eventCount: 500 }, NOW)).toBe('archived');
+  it('a missing temporal is live, as in the schema default', () => {
+    const { temporal: _omit, ...noTemporal } = ok;
+    expect(thinTrackerReason({ ...noTemporal, latestEventDate: '2026-01-01' }, NOW)).toBe('stale');
+  });
+
+  it('historical trackers are evergreen: silence does not make them thin', () => {
+    const hist = { ...ok, temporal: 'historical' };
+    expect(thinTrackerReason({ ...hist, latestEventDate: '1853-12-30' }, NOW)).toBeNull();
+    expect(thinTrackerReason({ ...hist, latestEventDate: null }, NOW)).toBeNull();
+    expect(thinTrackerReason({ ...hist, eventCount: 9 }, NOW)).toBe('few-events');
+  });
+
+  it('archived trackers are indexed unless they have fewer than 10 events', () => {
+    const archived = { ...ok, status: 'archived', latestEventDate: '2026-01-01' };
+    expect(thinTrackerReason(archived, NOW)).toBeNull();
+    expect(thinTrackerReason({ ...archived, latestEventDate: null }, NOW)).toBeNull();
+    expect(thinTrackerReason({ ...archived, eventCount: 5 }, NOW)).toBe('few-events');
   });
 
   it('noindex covers every page of a thin tracker, in every locale', () => {
-    for (const p of ['/thin-one/', '/es/thin-one/', '/thin-one/about/', '/thin-one/events/2026-01-01-a/', '/old-history/']) {
+    for (const p of ['/thin-one/', '/es/thin-one/', '/thin-one/about/', '/thin-one/events/2026-01-01-a/', '/quiet-live/']) {
       expect(isNoindexPath(p, '/', IDX)).toBe(true);
     }
-    for (const p of ['/', '/es/', '/iran-conflict/', '/pt/iran-conflict/', '/search/', '/briefing/']) {
+    for (const p of ['/', '/es/', '/iran-conflict/', '/pt/iran-conflict/', '/old-history/', '/search/', '/briefing/']) {
       expect(isNoindexPath(p, '/', IDX)).toBe(false);
     }
   });
@@ -179,7 +195,8 @@ describe('sitemap (F-09)', () => {
   it('drops thin trackers in every locale and keeps the rest', () => {
     expect(sitemapIncludes(`${SITE}/thin-one/`, '/', IDX)).toBe(false);
     expect(sitemapIncludes(`${SITE}/fr/thin-one/`, '/', IDX)).toBe(false);
-    expect(sitemapIncludes(`${SITE}/old-history/globe/`, '/', IDX)).toBe(false);
+    expect(sitemapIncludes(`${SITE}/quiet-live/globe/`, '/', IDX)).toBe(false);
+    expect(sitemapIncludes(`${SITE}/old-history/`, '/', IDX)).toBe(true);
     expect(sitemapIncludes(`${SITE}/iran-conflict/`, '/', IDX)).toBe(true);
     expect(sitemapIncludes(`${SITE}/about/`, '/', IDX)).toBe(true);
   });

@@ -31,7 +31,7 @@ beforeAll(() => {
   write('trackers/sparse/tracker.json', { slug: 'sparse', status: 'active' });
   write('trackers/sparse/data/events/2026-12-01.json', events(9, 'Dec 1'));
 
-  // many events, newest 1853: thin by age
+  // live, many events, newest 1853: thin by age
   write('trackers/history/tracker.json', { slug: 'history', status: 'active' });
   write('trackers/history/data/timeline.json', [{ era: 'B', events: events(20, 'Dec 30, 1853') }]);
 
@@ -39,8 +39,16 @@ beforeAll(() => {
   write('trackers/coarse/tracker.json', { slug: 'coarse', status: 'active' });
   write('trackers/coarse/data/timeline.json', [{ era: 'C', events: events(12, '2026') }]);
 
+  // historical, newest 1853: evergreen, indexed
+  write('trackers/evergreen/tracker.json', { slug: 'evergreen', status: 'active', temporal: 'historical' });
+  write('trackers/evergreen/data/timeline.json', [{ era: 'B', events: events(20, 'Dec 30, 1853') }]);
+
   // archived, otherwise healthy
   write('trackers/done/tracker.json', { slug: 'done', status: 'archived' });
+
+  // archived with five events: thin by count
+  write('trackers/tiny-done/tracker.json', { slug: 'tiny-done', status: 'archived' });
+  write('trackers/tiny-done/data/events/2026-06-01.json', events(5, 'Jun 1'));
   write('trackers/done/data/events/2026-12-07.json', events(40, 'Dec 7'));
 
   // draft: no pages, not in the index
@@ -59,7 +67,7 @@ describe('buildSeoIndex', () => {
   it('counts timeline and partition events and dates them', () => {
     const idx = buildSeoIndex(root, NOW);
     expect(idx.trackers.get('healthy')).toEqual({
-      slug: 'healthy', status: 'active', eventCount: 11,
+      slug: 'healthy', status: 'active', temporal: 'live', eventCount: 11,
       latestEventDate: '2026-12-07', lastmod: '2026-12-07', thin: null,
     });
   });
@@ -68,14 +76,16 @@ describe('buildSeoIndex', () => {
     const idx = buildSeoIndex(root, NOW);
     expect(idx.trackers.get('sparse')?.thin).toBe('few-events');
     expect(idx.trackers.get('history')?.thin).toBe('stale');
-    expect(idx.trackers.get('done')?.thin).toBe('archived');
+    expect(idx.trackers.get('evergreen')?.thin).toBeNull();
+    expect(idx.trackers.get('done')?.thin).toBeNull();
+    expect(idx.trackers.get('tiny-done')?.thin).toBe('few-events');
     expect(idx.trackers.get('coarse')).toMatchObject({ thin: null, latestEventDate: '2026-12-08', lastmod: null });
   });
 
   it('leaves drafts out of the index and of the localized routes', () => {
     const idx = buildSeoIndex(root, NOW);
     expect(idx.trackers.has('wip')).toBe(false);
-    expect([...idx.localizedSlugs].sort()).toEqual(['coarse', 'done', 'healthy', 'history', 'sparse']);
+    expect([...idx.localizedSlugs].sort()).toEqual(['coarse', 'done', 'evergreen', 'healthy', 'history', 'sparse', 'tiny-done']);
   });
 
   it('fails loudly rather than returning an empty index', () => {

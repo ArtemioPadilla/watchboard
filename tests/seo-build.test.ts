@@ -84,7 +84,7 @@ describe.skipIf(!hasDist)('built site SEO', () => {
   it('thin trackers are noindex in every locale; healthy ones are not', () => {
     expect(robots(page(`${healthy}/index.html`))).toBeUndefined();
     const thin = [...index!.trackers.values()].filter((t) => t.thin);
-    expect(thin.length).toBeGreaterThan(0);
+    // May be empty on a given day; the rule is unit-tested in src/lib/seo.test.ts.
     for (const t of thin) {
       for (const loc of ['', 'es/']) {
         const rel = `${loc}${t.slug}/index.html`;

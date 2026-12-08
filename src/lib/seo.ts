@@ -11,9 +11,10 @@
  *  - The sitemap had 19k URLs and no lastmod. lastmod now comes from the
  *    latest event a page shows (`sitemapLastmod`).
  *  - 134 automatically generated trackers are a "scaled content abuse" risk.
- *    A tracker with fewer than THIN_MIN_EVENTS events, no event in the last
- *    THIN_MAX_AGE_DAYS days, or an archived status gets `noindex` and leaves
- *    the sitemap (`thinTrackerReason`).
+ *    A tracker with fewer than THIN_MIN_EVENTS events, or a live one that is
+ *    not archived and has had no event in THIN_MAX_AGE_DAYS days, gets
+ *    `noindex` and leaves the sitemap (`thinTrackerReason`). Historical and
+ *    archived trackers are evergreen: silence is expected of them.
  *
  * Nothing here touches the file system; `seo-index.ts` collects the per-tracker
  * inputs from disk, and both BaseLayout.astro and the sitemap integration in
@@ -250,6 +251,11 @@ export function latestDay(dates: Iterable<string | null | undefined>, now: Date)
 export interface TrackerSeoInput {
   slug: string;
   status: string;
+  /**
+   * tracker.json `temporal`. Anything but 'historical' is live — the schema
+   * defaults to 'live', and activity-index.ts draws the same line.
+   */
+  temporal?: string;
   /** Events in timeline.json eras plus the daily partitions. */
   eventCount: number;
   /**
@@ -259,15 +265,25 @@ export interface TrackerSeoInput {
   latestEventDate: string | null;
 }
 
-export type ThinReason = 'archived' | 'few-events' | 'no-dated-events' | 'stale';
+export type ThinReason = 'few-events' | 'no-dated-events' | 'stale';
+
+/** Live (ongoing) tracker, by the same test activity-index.ts uses. */
+export function isLiveTracker(t: Pick<TrackerSeoInput, 'temporal'>): boolean {
+  return t.temporal !== 'historical';
+}
 
 /**
  * Why a tracker should be kept out of the index, or null if it should not.
- * Archived trackers count as having no recent events: nothing will be added.
+ *
+ *  - fewer than THIN_MIN_EVENTS events: thin, whatever else is true;
+ *  - otherwise only a live, non-archived tracker can be thin, by having no
+ *    event in THIN_MAX_AGE_DAYS days. Historical trackers (presidencies,
+ *    conquests, MH17) and archived ones are evergreen: a quiet quarter is
+ *    what they are expected to have, not a sign of an abandoned page.
  */
 export function thinTrackerReason(t: TrackerSeoInput, now: Date): ThinReason | null {
-  if (t.status === 'archived') return 'archived';
   if (t.eventCount < THIN_MIN_EVENTS) return 'few-events';
+  if (t.status === 'archived' || !isLiveTracker(t)) return null;
   if (!t.latestEventDate) return 'no-dated-events';
   const cutoff = isoDay(new Date(now.getTime() - THIN_MAX_AGE_DAYS * DAY_MS));
   if (t.latestEventDate < cutoff) return 'stale';

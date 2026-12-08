@@ -30,7 +30,7 @@ const seoIndex = getSeoIndex();
 const seo = pageSeoLinks({ siteUrl, basePath, pathname: Astro.url.pathname, localizedSlugs: seoIndex.localizedSlugs });
 const pageUrl = seo.canonical;
 const alternates = canonical ? seo.alternates : [];
-// Thin trackers (< 10 events, nothing in 90 days, archived) are noindex on
+// Thin trackers (< 10 events, or live and silent for 90 days) are noindex on
 // every page and in every locale, and astro.config.mjs drops the same pages
 // from the sitemap from the same index (E6-03).
 const robotsNoindex = noindex || isNoindexPath(Astro.url.pathname, basePath, seoIndex);

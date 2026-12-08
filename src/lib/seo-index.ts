@@ -1,6 +1,6 @@
 /**
  * Build-time index of what the SEO rules in seo.ts need to know per tracker:
- * status, event count, latest event day, and whether it is thin.
+ * status, temporal, event count, latest event day, and whether it is thin.
  *
  * Read straight from `trackers/` with node:fs rather than through
  * import.meta.glob, because astro.config.mjs (the sitemap `filter` and
@@ -32,7 +32,9 @@ function readJson(file: string): unknown {
 
 /** Collect one tracker's SEO inputs from its directory. */
 export function readTrackerSeoEntry(trackerDir: string, now: Date): TrackerSeoEntry | undefined {
-  const config = readJson(path.join(trackerDir, 'tracker.json')) as { slug?: string; status?: string } | undefined;
+  const config = readJson(path.join(trackerDir, 'tracker.json')) as
+    | { slug?: string; status?: string; temporal?: string }
+    | undefined;
   if (!config || typeof config !== 'object') return undefined;
   const slug = config.slug || path.basename(trackerDir);
   const status = config.status || 'active';
@@ -71,7 +73,7 @@ export function readTrackerSeoEntry(trackerDir: string, now: Date): TrackerSeoEn
     }
   }
 
-  const input = { slug, status, eventCount, latestEventDate: latestDay(days, now) };
+  const input = { slug, status, temporal: config.temporal || 'live', eventCount, latestEventDate: latestDay(days, now) };
   return { ...input, thin: thinTrackerReason(input, now), lastmod: latestDay(preciseDays, now) };
 }
 
