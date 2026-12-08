@@ -12,9 +12,10 @@
  * never beyond `horizonMs`, so the next poster runs pick them up one or two
  * at a time instead of in one burst.
  *
- * Both posters read only queue-<today>.json, so an entry whose new time falls
- * after midnight would never be seen. splitByDay() moves those entries into
- * the next day's file (scripts/reslot-social-queue.ts does the I/O).
+ * The posters read today's and yesterday's files (catch-up, social-due.ts),
+ * never tomorrow's, so an entry whose new time falls after midnight belongs in
+ * the next day's file. splitByDay() moves those entries there
+ * (scripts/reslot-social-queue.ts does the I/O).
  */
 
 export interface SchedulableEntry {

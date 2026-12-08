@@ -2,7 +2,7 @@
 /**
  * reslot-social-queue.ts — move past-due publish times in a queue file to
  * the future, and hand entries that now fall after midnight to the next
- * day's file, which is the only one its poster runs read (see
+ * day's file, where that day's poster runs look for them (see
  * scripts/lib/social-schedule.ts). Run by the nightly's "Post-process social
  * queue" step right after the queue is merged.
  *

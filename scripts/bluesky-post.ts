@@ -16,11 +16,16 @@
  *   BLUESKY_PASSWORD  — App password (not account password)
  */
 import {
-  loadConfig, loadBudget, saveBudget, loadHistory, saveHistory,
+  loadBudget, saveBudget, loadHistory, saveHistory,
   loadQueue, saveQueue, todayDateString,
-  type QueueEntry, type HistoryEntry,
+  type QueueEntry,
 } from './social-types.js';
-import { isDueOn, markPostedOn, type TrackedEntry } from './lib/social-due.js';
+import {
+  markPostedOn, queueDatesToRead, selectDueAcross, selectMissedAcross, CATCH_UP_MS,
+  type TrackedEntry, type QueueFile,
+} from './lib/social-due.js';
+import { recordBlueskyPost } from './lib/social-budget.js';
+import { platformLink } from './lib/social-links.js';
 import { BskyAgent, RichText } from '@atproto/api';
 import { readFileSync, existsSync, statSync } from 'fs';
 import { join, basename } from 'path';
@@ -217,6 +222,8 @@ async function postSkeet(
     root?: { uri: string; cid: string };
     parent?: { uri: string; cid: string };
     embed?: any;
+    /** BCP-47 language of the text; Bluesky uses it for feeds and translation. */
+    langs?: string[];
   },
 ): Promise<{ uri: string; cid: string } | null> {
   try {
@@ -234,6 +241,9 @@ async function postSkeet(
     }
     if (options?.embed) {
       record.embed = options.embed;
+    }
+    if (options?.langs && options.langs.length > 0) {
+      record.langs = options.langs;
     }
     const result = await agent.post(record);
     return { uri: result.uri, cid: result.cid };
@@ -396,29 +406,27 @@ function parseRSSItems(xmlText: string): RSSItem[] {
 export interface PostFromQueueDeps {
   getAgent?: () => Promise<BskyAgent | null>;
   sleep?: (ms: number) => Promise<void>;
+  now?: () => Date;
 }
 
 export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {}): Promise<void> {
   const wait = deps.sleep ?? sleep;
-  const today = todayDateString();
-  const now = new Date();
-  const config = loadConfig();
+  const now = (deps.now ?? (() => new Date()))();
   const budget = loadBudget();
   const history = loadHistory();
-  const queue = loadQueue(today);
+  // Yesterday's file too: a slot GitHub never ran (60 of 120 in November)
+  // is posted by the next run instead of being lost at midnight.
+  const files: QueueFile[] = queueDatesToRead(now).map(date => ({ date, entries: loadQueue(date) as TrackedEntry[] }));
 
-  if (queue.length === 0) {
-    console.log(`[bluesky] No queue for ${today}`);
+  if (files.every(f => f.entries.length === 0)) {
+    console.log(`[bluesky] No queue for ${files.map(f => f.date).join(' or ')}`);
     return;
   }
 
-  if (budget.remaining <= 0) {
-    console.log(`[bluesky] Monthly budget exhausted ($${budget.spent.toFixed(2)}/$${budget.monthlyTarget.toFixed(2)}) — skipping`);
-    return;
-  }
+  // No budget gate: Bluesky is free. budget.json is X's (scripts/lib/social-budget.ts).
 
   // Normalize legacy field names
-  for (const entry of queue) {
+  for (const entry of files.flatMap(f => f.entries)) {
     const raw = entry as unknown as Record<string, unknown>;
     if (!raw.tracker && raw.trackerSlug) {
       raw.tracker = raw.trackerSlug;
@@ -430,16 +438,18 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
 
   // Find due posts. Per-platform tracking (scripts/lib/social-due.ts): an
   // entry X already posted is still due here, and vice versa.
-  const due = (queue as TrackedEntry[]).filter(entry =>
-    isDueOn(entry, 'bluesky', now, { allowAutoApproved: true }),
-  );
+  const dueOpts = { allowAutoApproved: true, maxLatenessMs: CATCH_UP_MS };
+  const due = selectDueAcross(files, 'bluesky', now, dueOpts);
+  for (const { file, entry } of selectMissedAcross(files, 'bluesky', now, dueOpts)) {
+    console.log(`::warning::[bluesky] ${entry.tracker}/${entry.type}/${entry.lang} (${file.date}, slot ${entry.publishAt}) is past the ${CATCH_UP_MS / 3_600_000} h catch-up window — not posted`);
+  }
 
-  console.log(`[bluesky] ${due.length} posts due (${queue.length} total in queue)`);
+  console.log(`[bluesky] ${due.length} posts due (${files.map(f => `${f.entries.length} in ${f.date}`).join(', ')})`);
   if (due.length === 0) return;
 
   if (dryRun) {
     console.log('\n[DRY RUN] Would post:');
-    for (const entry of due) {
+    for (const { entry } of due) {
       const emoji = getTrackerEmoji(entry.tracker);
       const formatted = formatBlueskyPost(
         entry.text.split('\n')[0],
@@ -459,35 +469,58 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
 
   // Persist after every post: a crash or a cancelled job between two posts
   // must not lose the record of the first one (spec §6 F3c).
-  const persist = () => { saveQueue(today, queue); saveBudget(budget); saveHistory(history); };
+  const persist = (file: QueueFile) => { saveQueue(file.date, file.entries); saveBudget(budget); saveHistory(history); };
 
   // The account's own feed is the record of truth for "already posted": it
   // survives a failed push of queue-*.json, which the file state does not.
+  // 48 h, because the catch-up reads yesterday's file as well.
   const feedIndex = await recentOwnPostIndex(
-    agent as unknown as FeedAgentLike, agent.session?.did ?? '', Date.now(), 24 * 3600_000,
+    agent as unknown as FeedAgentLike, agent.session?.did ?? '', Date.now(), 48 * 3600_000,
   );
+  const linkFor = (entry: QueueEntry): string => platformLink(entry.link, 'bluesky', entry);
   const firstPostText = (entry: QueueEntry, emoji: string): string =>
     entry.threadTweets && entry.threadTweets.length > 0
       ? truncateToGraphemes(
-        entry.threadTweets.length === 1 ? `${entry.threadTweets[0]}\n\n🔗 ${entry.link}` : entry.threadTweets[0],
+        entry.threadTweets.length === 1 ? `${entry.threadTweets[0]}\n\n🔗 ${linkFor(entry)}` : entry.threadTweets[0],
         BLUESKY_MAX_GRAPHEMES,
       )
       : formatBlueskyPost(entry.text.split('\n')[0], entry.text, entry.link, emoji);
 
+  const record = (file: QueueFile, entry: TrackedEntry, uri: string) => {
+    markPostedOn(entry, 'bluesky', { id: uri, at: new Date().toISOString() });
+    recordBlueskyPost(budget);
+    history.push({
+      tweetId: uri,
+      date: file.date,
+      tracker: entry.tracker,
+      type: entry.type,
+      voice: entry.voice,
+      lang: entry.lang,
+      text: entry.text,
+      cost: 0,
+      utmClicks: 0,
+      publishedAt: entry.postedAt ?? new Date().toISOString(),
+      platform: 'bluesky',
+    });
+    persist(file);
+  };
+
   let posted = 0;
 
-  for (const entry of due) {
+  for (const { file, entry } of due) {
     try {
       const emoji = getTrackerEmoji(entry.tracker);
       const imageUrl = entry.image || entry.memegenUrl;
+      const link = linkFor(entry);
+      const langs = entry.lang ? [entry.lang] : undefined;
 
       const existing = feedIndex.get(postKey(firstPostText(entry, emoji)));
       if (existing) {
-        // Budget and history were counted (or not) by the run that published
-        // it; counting here would double-charge.
-        markPostedOn(entry as TrackedEntry, 'bluesky', { id: existing, at: new Date().toISOString() });
+        // History was written by the run that published it; counting here
+        // would double it.
+        markPostedOn(entry, 'bluesky', { id: existing, at: new Date().toISOString() });
         console.log(`::notice::[bluesky] ${entry.tracker}/${entry.type}/${entry.lang} already on the feed (${existing}) — marked posted, not re-posted`);
-        persist();
+        persist(file);
         continue;
       }
 
@@ -500,7 +533,7 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
         for (let i = 0; i < entry.threadTweets.length; i++) {
           const isLast = i === entry.threadTweets.length - 1;
           const tweetText = isLast
-            ? `${entry.threadTweets[i]}\n\n🔗 ${entry.link}`
+            ? `${entry.threadTweets[i]}\n\n🔗 ${link}`
             : entry.threadTweets[i];
 
           // Truncate each thread post to max length
@@ -510,7 +543,7 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
           let embed: any = undefined;
           if (i === 0 && imageUrl) {
             embed = await createExternalEmbed(
-              agent, entry.link, entry.text.split('\n')[0],
+              agent, link, entry.text.split('\n')[0],
               entry.text.slice(0, 200), imageUrl,
             );
           }
@@ -519,6 +552,7 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
             root: rootRef,
             parent: parentRef,
             embed,
+            langs,
           });
 
           if (result) {
@@ -542,27 +576,8 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
 
         // Only mark as posted if at least one thread post succeeded
         if (threadPosted > 0 && rootRef) {
-          markPostedOn(entry as TrackedEntry, 'bluesky', { id: rootRef.uri, at: new Date().toISOString() });
-
-          budget.spent = Math.round((budget.spent + entry.estimatedCost) * 100) / 100;
-          budget.remaining = Math.round((budget.monthlyTarget - budget.spent) * 100) / 100;
-          budget.tweetsPosted++;
-
-          history.push({
-            tweetId: entry.tweetId ?? '',
-            date: today,
-            tracker: entry.tracker,
-            type: entry.type,
-            voice: entry.voice,
-            lang: entry.lang,
-            text: entry.text,
-            cost: entry.estimatedCost,
-            utmClicks: 0,
-            publishedAt: entry.postedAt ?? new Date().toISOString(),
-          });
-
+          record(file, entry, rootRef.uri);
           posted++;
-          persist();
         }
       } else {
         // Single post
@@ -577,7 +592,7 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
         let embed: any = undefined;
         try {
           embed = await createExternalEmbed(
-            agent, entry.link,
+            agent, link,
             entry.text.split('\n')[0],
             entry.text.slice(0, 200),
             imageUrl,
@@ -586,32 +601,13 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
           console.warn(`[bluesky] Embed creation failed, posting without:`, err);
         }
 
-        const result = await postSkeet(agent, formatted, { embed });
+        const result = await postSkeet(agent, formatted, { embed, langs });
         console.log(`[bluesky] Posted: ${entry.tracker}/${entry.type}/${entry.lang} → ${result?.uri ?? 'FAILED'}${imageUrl ? ' (with image)' : ''}`);
 
         // Only mark as posted if the post succeeded
         if (result?.uri) {
-          markPostedOn(entry as TrackedEntry, 'bluesky', { id: result.uri, at: new Date().toISOString() });
-
-          budget.spent = Math.round((budget.spent + entry.estimatedCost) * 100) / 100;
-          budget.remaining = Math.round((budget.monthlyTarget - budget.spent) * 100) / 100;
-          budget.tweetsPosted++;
-
-          history.push({
-            tweetId: result.uri,
-            date: today,
-            tracker: entry.tracker,
-            type: entry.type,
-            voice: entry.voice,
-            lang: entry.lang,
-            text: entry.text,
-            cost: entry.estimatedCost,
-            utmClicks: 0,
-            publishedAt: entry.postedAt ?? new Date().toISOString(),
-          });
-
+          record(file, entry, result.uri);
           posted++;
-          persist();
         }
       }
       await wait(POST_DELAY_MS);
@@ -621,11 +617,11 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
   }
 
   // Save all state
-  saveQueue(today, queue);
+  for (const f of files) if (f.entries.length > 0) saveQueue(f.date, f.entries);
   saveBudget(budget);
   saveHistory(history);
 
-  console.log(`[bluesky] Done. ${posted}/${due.length} posted. Budget: $${budget.spent.toFixed(2)}/$${budget.monthlyTarget.toFixed(2)}`);
+  console.log(`[bluesky] Done. ${posted}/${due.length} posted (${budget.bluesky?.posts ?? 0} this month; Bluesky is not charged to the X budget).`);
 }
 
 // ── RSS mode ──────────────────────────────────────────────────────────────────
