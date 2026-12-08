@@ -480,6 +480,9 @@ jobs:
         # There is no notify-failure job in this workflow, so a red run here is
         # the only alert.
         if: always()
+        env:
+          # Step output via env, not `${{ }}` pasted into the script (S-03).
+          TELEGRAM_RC: ${{ steps.telegram.outputs.rc }}
         run: |
           # "A re-run is safe" is printed only when Telegram exited 1
           # (rejected: nothing public) AND every state commit reached main
@@ -504,12 +507,12 @@ jobs:
           fi
           if [ "${{ steps.telegram.outcome }}" = "failure" ]; then
             failed=1
-            if [ "${{ steps.telegram.outputs.rc }}" = "1" ] && [ "${{ steps.commit_social.outcome }}" = "success" ] && [ "${{ steps.commit_video_state.outcome }}" = "success" ]; then
+            if [ "$TELEGRAM_RC" = "1" ] && [ "${{ steps.commit_social.outcome }}" = "success" ] && [ "${{ steps.commit_video_state.outcome }}" = "success" ]; then
               echo "::error::Telegram rejected the daily video (4xx) — nothing was published there and the post record is on main; a re-run is safe"
-            elif [ "${{ steps.telegram.outputs.rc }}" = "1" ]; then
+            elif [ "$TELEGRAM_RC" = "1" ]; then
               dnr="${dnr} Telegram rejected the video (4xx, nothing published there), but the post record is not on main, so a re-run would post to Bluesky again."
             else
-              dnr="${dnr} The Telegram step failed (exit '${{ steps.telegram.outputs.rc }}', not a rejection) — the video may already be public on Telegram without a record."
+              dnr="${dnr} The Telegram step failed (exit '${TELEGRAM_RC}', not a rejection) — the video may already be public on Telegram without a record."
             fi
           fi
           if [ -n "$dnr" ]; then
@@ -865,6 +868,9 @@ jobs:
         # outcome was failure. No notify-failure job exists in this workflow,
         # so a red run here is the only alert.
         if: always()
+        env:
+          # Step output via env, not `${{ }}` pasted into the script (S-03).
+          TELEGRAM_RC: ${{ steps.telegram.outputs.rc }}
         run: |
           # "A re-run is safe" is printed only when Telegram exited 1
           # (rejected: nothing public) AND the post record reached main (so a
@@ -889,12 +895,12 @@ jobs:
           fi
           if [ "${{ steps.telegram.outcome }}" = "failure" ]; then
             failed=1
-            if [ "${{ steps.telegram.outputs.rc }}" = "1" ] && [ "${{ steps.commit_progress_social.outcome }}" = "success" ]; then
+            if [ "$TELEGRAM_RC" = "1" ] && [ "${{ steps.commit_progress_social.outcome }}" = "success" ]; then
               echo "::error::Telegram rejected the progress video (4xx) — nothing was published there and the post record is on main; a re-run is safe"
-            elif [ "${{ steps.telegram.outputs.rc }}" = "1" ]; then
+            elif [ "$TELEGRAM_RC" = "1" ]; then
               dnr="${dnr} Telegram rejected the video (4xx, nothing published there), but the post record is not on main, so a re-run would post to Bluesky again."
             else
-              dnr="${dnr} The Telegram step failed (exit '${{ steps.telegram.outputs.rc }}', not a rejection) — the video may already be public on Telegram without a record."
+              dnr="${dnr} The Telegram step failed (exit '${TELEGRAM_RC}', not a rejection) — the video may already be public on Telegram without a record."
             fi
           fi
           if [ -n "$dnr" ]; then

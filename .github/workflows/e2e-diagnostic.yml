@@ -48,9 +48,20 @@ jobs:
         run: npm run generate-api
 
       - name: Run one spec, no retries, full reporter
+        # The spec path arrives via env and is checked against e2e/*.spec.ts,
+        # never interpolated into the script: a `${{ }}` inside `run:` is
+        # pasted into the shell source before bash parses it (S-03).
         env:
           PUBLIC_ENABLE_DEEPSTATE: 'true'
-        run: npx playwright test "${{ inputs.spec }}" --retries=0 --reporter=list
+          SPEC: ${{ inputs.spec }}
+        run: |
+          if [[ ! "$SPEC" =~ ^e2e/[A-Za-z0-9._/-]+\.spec\.ts$ || "$SPEC" == *..* ]]; then
+            echo "::error::spec must be a path like e2e/name.spec.ts (got: $SPEC)"; exit 1
+          fi
+          if [ ! -f "$SPEC" ]; then
+            echo "::error::$SPEC does not exist on this ref"; exit 1
+          fi
+          npx playwright test "$SPEC" --retries=0 --reporter=list
 
       - name: Upload the trace
         if: always()

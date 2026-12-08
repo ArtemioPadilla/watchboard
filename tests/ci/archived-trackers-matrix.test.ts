@@ -47,14 +47,14 @@ afterEach(() => rmSync(root, { recursive: true, force: true }));
 
 describe('nightly resolve (update-data.yml)', () => {
   it('lists only active trackers as eligible', () => {
-    const script = stepRun('update-data.yml', 'Resolve eligible trackers')
-      .replace("${{ github.event.inputs.tracker_slug || 'all' }}", 'all');
+    // The dispatch input reaches the script as $MANUAL_SLUG (S-03).
+    const script = stepRun('update-data.yml', 'Resolve eligible trackers');
     expect(script).not.toContain('${{');
     const out = join(root, 'gh-output');
     writeFileSync(out, '');
     const r = spawnSync('bash', ['-e', '-c', script], {
       cwd: root,
-      env: { ...process.env, GITHUB_OUTPUT: out },
+      env: { ...process.env, GITHUB_OUTPUT: out, MANUAL_SLUG: 'all' },
       encoding: 'utf8',
     });
     expect(r.status, r.stderr).toBe(0);
