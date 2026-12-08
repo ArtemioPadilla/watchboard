@@ -1,0 +1,60 @@
+# The MCP server (mcp/) is a separate npm package. subpackage-types.yml
+# type-checks it, and that was all: nothing ever started it. So
+# `npm run build && npm start` answered every tool with `[]` — the compiled
+# server sat in mcp/dist/ and looked for mcp/trackers — while CI stayed green,
+# and get_breaking_news returned 305k characters that no client can use.
+#
+# This job builds the package and runs mcp/smoke.ts, which starts the real
+# server over stdio twice (tsx on the source, node on dist/) against the real
+# trackers/ data and fails if a tool returns invalid JSON, more than 50,000
+# characters, fewer trackers than are on disk, or if a bad WATCHBOARD_ROOT
+# does not stop the process.
+#
+# The schedule is there because the responses are bounded against data that
+# changes every night: a tracker can outgrow a limit without anyone touching
+# mcp/.
+name: MCP smoke test
+
+on:
+  pull_request:
+    paths:
+      - 'mcp/**'
+      - '.github/workflows/mcp-smoke.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'mcp/**'
+      - '.github/workflows/mcp-smoke.yml'
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Build and smoke-test the MCP server
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: mcp/package-lock.json
+      - name: Install mcp dependencies
+        run: npm ci
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        # `npm start` and the `bin` run dist/server.js, so that is what must work.
+        run: |
+          npm run build
+          test -f dist/server.js || { echo "::error::npm run build produced no dist/server.js"; exit 1; }
+      - name: Smoke test (tsx and dist, over stdio, real data)
+        run: npm run smoke
