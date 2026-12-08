@@ -233,6 +233,15 @@ const pushTrackers = loadAllTrackers()
         posthog.init(posthogKey, {
           api_host: posthogHost,
           person_profiles: 'identified_only',
+          // Decision D8 (review 2026-12, F-08): no session recording, no
+          // surveys, and Do Not Track honoured. respect_dnt makes
+          // has_opted_out_capturing() true when navigator.doNotTrack is "1",
+          // so nothing is captured for those visitors. The two disable_*
+          // flags also keep posthog-recorder.js and surveys.js (~130 KB)
+          // from being fetched at all — remote config cannot turn them on.
+          respect_dnt: true,
+          disable_session_recording: true,
+          disable_surveys: true,
           autocapture: true,
           capture_pageview: true,
           capture_pageleave: true,

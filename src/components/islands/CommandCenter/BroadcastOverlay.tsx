@@ -96,7 +96,10 @@ function BroadcastOverlayInner({
   // badge must not claim LIVE, and nothing here may move by itself.
   const { still } = useMotionPreference();
   const isPaused = phase === 'paused' || still;
-  const isVisible = phase === 'dwelling' || phase === 'transitioning';
+  // 'idle' with a featured tracker is the server-rendered first card: it is
+  // shown from the first paint instead of after hydration + the initial
+  // delay (F-07), and stays put when the first fly-to lands on it.
+  const isVisible = phase === 'dwelling' || phase === 'transitioning' || (phase === 'idle' && featuredTracker !== null);
   const graceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Keep isUserPaused readable from timers without stale closures, and drop
@@ -458,9 +461,10 @@ function BroadcastOverlayInner({
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
-          <div className="broadcast-ticker-label">
-            {breakingTrackers.length > 0 && breakingTrackers.some(bt => bt.isBreaking) ? t('cc.breaking', locale) : 'WATCHBOARD'}
-          </div>
+          {/* The label names the ticker; each breaking item carries its own
+              tag. A "BREAKING" label sat right next to the first item's
+              "BREAKING" tag and read as "BREAKING BREAKING" (F-10). */}
+          <div className="broadcast-ticker-label">WATCHBOARD</div>
           <div
             className="broadcast-ticker-track"
             ref={tickerTrackRef}
@@ -471,11 +475,13 @@ function BroadcastOverlayInner({
             {breakingTrackers.map((bt) => (
               <span
                 key={`breaking-${bt.slug}`}
-                className="broadcast-ticker-item breaking"
+                className={`broadcast-ticker-item${bt.isBreaking ? ' breaking' : ''}`}
                 onClick={(e) => { e.stopPropagation(); window.location.href = trackerHref(basePath, bt.slug, locale); }}
               >
-                <span className="broadcast-ticker-breaking-tag">{t('cc.breaking', locale)}</span>
-                {bt.icon} {bt.shortName} — {bt.headline || t('cc.breakingNews', locale)}
+                {/* Only trackers flagged breaking get the tag: the list also
+                    holds trending ones (recent events, not breaking). */}
+                {bt.isBreaking && <span className="broadcast-ticker-breaking-tag">{t('cc.breaking', locale)}</span>}
+                {bt.icon} {bt.shortName} — {bt.headline || t(bt.isBreaking ? 'cc.breakingNews' : 'broadcast.tracking', locale)}
                 <span className="broadcast-ticker-separator">|</span>
               </span>
             ))}

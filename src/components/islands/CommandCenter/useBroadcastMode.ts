@@ -1,5 +1,5 @@
 import { useRef, useState, useCallback, useEffect } from 'react';
-import { sortByRelevance } from '../../../lib/relevance';
+import { sortByRelevance, snapshotTime } from '../../../lib/relevance';
 import { EMPTY_INTERESTS, type Interests } from '../../../lib/interests';
 import { useMotionPreference } from '../shared/useMotionPreference';
 
@@ -66,6 +66,28 @@ function altitudeForDistance(dist: number): number {
 
 const USER_PAUSE_DURATION_S = 15;
 
+/**
+ * The broadcast queue as the server can compute it: eligible trackers in
+ * relevance order, with no follows or interests (the server cannot read
+ * localStorage) and the recency term pinned to the data's own newest
+ * timestamp rather than the wall clock — the build runs hours before the
+ * page is opened, so Date.now() would rank differently on each side and the
+ * first client render would not match the HTML (React #418).
+ *
+ * The hook starts from this so the first lower-third and the ticker are in
+ * the server-rendered HTML. They used to appear only after hydration plus
+ * INITIAL_DELAY_MS, which made `.broadcast-lt-kpi-value` the home page's
+ * LCP element at ~5 s (review 2026-12, F-07).
+ */
+export function initialBroadcastQueue<T extends TrackerForBroadcast>(
+  trackers: T[],
+  followedSlugs: string[] = [],
+  interests: Interests = EMPTY_INTERESTS,
+): T[] {
+  const eligible = trackers.filter(t => t.mapCenter && t.headline);
+  return sortByRelevance(eligible, followedSlugs, interests, snapshotTime(trackers));
+}
+
 export function useBroadcastMode<T extends TrackerForBroadcast>(
   trackers: T[],
   globeRef: React.RefObject<GlobeHandle | null>,
@@ -74,8 +96,11 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
   followedSlugs: string[] = [],
   interests: Interests = EMPTY_INTERESTS,
 ): BroadcastState<T> {
-  const queue = useRef<T[]>([]);
-  const [trackerQueueState, setTrackerQueueState] = useState<T[]>([]);
+  // Lazy initialiser: computed once, identically on the server and in the
+  // first client render (see initialBroadcastQueue).
+  const [initialQueue] = useState<T[]>(() => initialBroadcastQueue(trackers));
+  const queue = useRef<T[]>(initialQueue);
+  const [trackerQueueState, setTrackerQueueState] = useState<T[]>(initialQueue);
   const indexRef = useRef(0);
   const phaseRef = useRef<BroadcastPhase>('idle');
   const phaseStartRef = useRef(0);
@@ -89,7 +114,11 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
   // Next/previous and clicks still work — they are the visitor's own moves.
   const { still, stillRef } = useMotionPreference();
 
-  const [featuredTracker, setFeaturedTracker] = useState<T | null>(null);
+  // The first tracker is featured from the first render (phase 'idle'), so
+  // the lower-third is painted with the HTML. The first fly-to after
+  // INITIAL_DELAY_MS lands on the same tracker for a visitor with no follows
+  // or interests, and React leaves that DOM untouched.
+  const [featuredTracker, setFeaturedTracker] = useState<T | null>(() => (enabled ? initialQueue[0] ?? null : null));
   const [phase, setPhase] = useState<BroadcastPhase>('idle');
   const [progress, setProgress] = useState(0);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -98,8 +127,7 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
 
   // Build queue: active trackers with mapCenter, sorted by relevance
   useEffect(() => {
-    const eligible = trackers.filter(t => t.mapCenter && t.headline);
-    const sorted = sortByRelevance(eligible, followedSlugs, interests);
+    const sorted = initialBroadcastQueue(trackers, followedSlugs, interests);
     queue.current = sorted;
     setTrackerQueueState(sorted);
   }, [trackers, followedSlugs, interests]);

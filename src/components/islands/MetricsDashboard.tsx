@@ -711,7 +711,7 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
   }
 
   return (
-    <div style={{
+    <div data-run-entry={entry.timestamp} style={{
       borderBottom: '1px solid var(--border)',
     }}>
       {/* Summary row */}
@@ -1112,15 +1112,56 @@ function RunExpandedDetail({ run }: { run: MetricsRun }) {
   );
 }
 
-function RunLog({ entries, expandedTimestamp, loadedRuns, loadingTimestamp, onToggle }: {
+/**
+ * The run log is paginated: with 90 days of hourly + nightly runs it held
+ * ~1,400 rows and made /metrics/ ~79,000 px tall (review 2026-12, F-10).
+ * Newest first, RUN_LOG_PAGE_SIZE rows a page.
+ */
+export const RUN_LOG_PAGE_SIZE = 25;
+
+/** Clamp `page` into range and return the slice bounds for it. Pure. */
+export function runLogPage(total: number, page: number, size: number = RUN_LOG_PAGE_SIZE): {
+  page: number; pageCount: number; start: number; end: number;
+} {
+  const pageCount = Math.max(1, Math.ceil(Math.max(0, total) / size));
+  const p = Math.min(Math.max(0, Math.floor(page) || 0), pageCount - 1);
+  return { page: p, pageCount, start: p * size, end: Math.min(total, (p + 1) * size) };
+}
+
+const pagerButtonStyle = (disabled: boolean): React.CSSProperties => ({
+  fontFamily: FONT_MONO,
+  fontSize: '0.6rem',
+  fontWeight: 600,
+  letterSpacing: '0.08em',
+  padding: '6px 12px',
+  borderRadius: '6px',
+  border: '1px solid var(--border)',
+  background: 'transparent',
+  color: disabled ? 'var(--text-muted)' : 'var(--text-primary)',
+  opacity: disabled ? 0.4 : 1,
+  cursor: disabled ? 'default' : 'pointer',
+});
+
+export function RunLog({ entries, expandedTimestamp, loadedRuns, loadingTimestamp, onToggle, initialPage = 0 }: {
   entries: MetricsIndexEntry[];
   expandedTimestamp: string | null;
   loadedRuns: Map<string, MetricsRun>;
   loadingTimestamp: string | null;
   onToggle: (entry: MetricsIndexEntry) => void;
+  initialPage?: number;
 }) {
+  const [requestedPage, setRequestedPage] = useState(initialPage);
+  // A new filter (nightly / hourly / all) starts again from the newest runs.
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) { firstRender.current = false; return; }
+    setRequestedPage(0);
+  }, [entries]);
+  const { page, pageCount, start, end } = runLogPage(entries.length, requestedPage);
+  const visible = entries.slice(start, end);
+
   return (
-    <div style={{
+    <div data-testid="run-log" style={{
       background: 'var(--bg-card)',
       border: '1px solid var(--border)',
       borderRadius: '8px',
@@ -1136,9 +1177,9 @@ function RunLog({ entries, expandedTimestamp, loadedRuns, loadingTimestamp, onTo
         color: 'var(--text-muted)',
         marginBottom: '0.75rem',
       }}>
-        Run Log
+        Run Log{entries.length > 0 && ` · ${entries.length.toLocaleString('en-US')} runs`}
       </div>
-      {entries.map(entry => (
+      {visible.map(entry => (
         <RunLogEntry
           key={entry.timestamp}
           entry={entry}
@@ -1148,6 +1189,43 @@ function RunLog({ entries, expandedTimestamp, loadedRuns, loadingTimestamp, onTo
           loadingRun={loadingTimestamp === entry.timestamp}
         />
       ))}
+      {pageCount > 1 && (
+        <nav
+          aria-label="Run log pages"
+          data-testid="run-log-pager"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '0.75rem',
+            padding: '0.75rem 1.25rem',
+            borderTop: '1px solid var(--border)',
+            fontFamily: FONT_MONO,
+            fontSize: '0.6rem',
+            color: 'var(--text-muted)',
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => setRequestedPage(page - 1)}
+            disabled={page === 0}
+            style={pagerButtonStyle(page === 0)}
+          >
+            ‹ Newer
+          </button>
+          <span aria-live="polite">
+            {start + 1}–{end} of {entries.length.toLocaleString('en-US')} · page {page + 1} / {pageCount}
+          </span>
+          <button
+            type="button"
+            onClick={() => setRequestedPage(page + 1)}
+            disabled={page >= pageCount - 1}
+            style={pagerButtonStyle(page >= pageCount - 1)}
+          >
+            Older ›
+          </button>
+        </nav>
+      )}
     </div>
   );
 }
