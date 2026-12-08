@@ -102,14 +102,15 @@ function TriageLogBoardInner({ logUrl }: Props) {
         <FreshnessBadge lastUpdated={lastActivity} label="Last scan:" freshHours={1} staleHours={6} />
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
-        <select value={decisionFilter} onChange={(e) => setDecisionFilter(e.target.value as Decision | 'all')} style={selectStyle}>
+        {/* The page is English-only; the selects had no name at all (axe select-name, A11Y-06). */}
+        <select aria-label="Filter by decision" value={decisionFilter} onChange={(e) => setDecisionFilter(e.target.value as Decision | 'all')} style={selectStyle}>
           <option value="all">All decisions</option>
           <option value="update">Update</option>
           <option value="new_tracker">New tracker</option>
           <option value="defer">Defer</option>
           <option value="discard">Discard</option>
         </select>
-        <select value={scanFilter} onChange={(e) => setScanFilter(e.target.value as 'all' | 'light' | 'heavy')} style={selectStyle}>
+        <select aria-label="Filter by scan type" value={scanFilter} onChange={(e) => setScanFilter(e.target.value as 'all' | 'light' | 'heavy')} style={selectStyle}>
           <option value="all">Both scans</option>
           <option value="light">Light scan only</option>
           <option value="heavy">Heavy scan only</option>
@@ -118,6 +119,7 @@ function TriageLogBoardInner({ logUrl }: Props) {
           Min score:
           <input
             type="range" min={0} max={1} step={0.05}
+            style={{ minHeight: 24 }}
             value={minScore} onChange={(e) => setMinScore(parseFloat(e.target.value))}
           />
           <span style={{ fontFamily: 'JetBrains Mono, monospace', minWidth: 36 }}>{minScore.toFixed(2)}</span>

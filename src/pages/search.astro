@@ -240,10 +240,11 @@ const fallbackTrackers = loadAllTrackers()
     padding: 10px 14px;
   }
 
+  /* A visible ring (A11Y-07): the 15% glow it had was not one. */
   .search-fallback-input:focus {
     border-color: var(--accent-blue);
-    outline: none;
-    box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.15);
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
   }
 
   .search-fallback-list {
@@ -298,13 +299,20 @@ const fallbackTrackers = loadAllTrackers()
 
   .pagefind-ui .pagefind-ui__search-input:focus {
     border-color: var(--accent-blue) !important;
-    outline: none !important;
-    box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.15) !important;
+    outline: 2px solid var(--accent-blue) !important;
+    outline-offset: 2px !important;
   }
 
   .pagefind-ui .pagefind-ui__search-clear {
     color: var(--text-muted) !important;
     background: transparent !important;
+  }
+
+  /* Pagefind hides "Clear" on an empty query with opacity: 0 only, so it
+     stayed in the Tab order: the first Tab landed on an invisible button
+     (A11Y-07). visibility also takes it out of the order. */
+  .pagefind-ui .pagefind-ui__search-clear.pagefind-ui__suppressed {
+    visibility: hidden !important;
   }
 
   .pagefind-ui .pagefind-ui__result-link {

@@ -44,6 +44,16 @@ export default memo(function FeedRow({
 
   const headline = (locale === 'es' && tracker.headlineEs) ? tracker.headlineEs : tracker.headline;
 
+  // The row is not itself a button: it holds the follow/compare buttons, and
+  // a role="button" with buttons inside is a nested-interactive violation
+  // (134 on the homepage, audit A4) that screen readers flatten into one
+  // control. The open action is a real <button> beside them; mouse clicks
+  // anywhere else on the row still open it, as before.
+  const select = (shiftKey: boolean) => {
+    if (shiftKey) onToggleCompare(tracker.slug);
+    else onSelect(tracker.slug);
+  };
+
   return (
     <div
       ref={rowRef}
@@ -51,33 +61,26 @@ export default memo(function FeedRow({
       data-tracker-slug={tracker.slug}
       data-domain={tracker.domain ?? ''}
       data-region={tracker.region ?? ''}
-      onClick={(e) => {
-        if (e.shiftKey) {
-          onToggleCompare(tracker.slug);
-        } else {
-          onSelect(tracker.slug);
-        }
-      }}
+      onClick={(e) => select(e.shiftKey)}
       onMouseEnter={() => onHover(tracker.slug)}
       onMouseLeave={() => onHover(null)}
       title={tracker.shortName}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onSelect(tracker.slug);
-        }
-      }}
     >
-      <span className="cc-feed-icon">{tracker.icon ?? ''}</span>
-      <div className="cc-feed-body">
-        <div className="cc-feed-top">
-          <span className="cc-feed-name">{tracker.shortName}</span>
-          {isLive && <span className="cc-feed-live-dot" role="status" aria-label="Live" />}
-        </div>
-        {headline && <div className="cc-feed-headline">{headline}</div>}
-      </div>
+      <button
+        type="button"
+        className="cc-feed-open"
+        data-testid="feed-row-open"
+        onClick={(e) => { e.stopPropagation(); select(e.shiftKey); }}
+      >
+        <span className="cc-feed-icon" aria-hidden="true">{tracker.icon ?? ''}</span>
+        <span className="cc-feed-body">
+          <span className="cc-feed-top">
+            <span className="cc-feed-name">{tracker.shortName}</span>
+            {isLive && <span className="cc-feed-live-dot" role="img" aria-label="Live" />}
+          </span>
+          {headline && <span className="cc-feed-headline">{headline}</span>}
+        </span>
+      </button>
       <div className="cc-feed-right">
         <span className="cc-feed-time" suppressHydrationWarning>
           {relativeTime(tracker.lastUpdated)}

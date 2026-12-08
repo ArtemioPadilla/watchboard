@@ -73,8 +73,12 @@ export default function MapEventsPanel({ events, currentDate, isOpen, onToggle }
 
   if (!isOpen) {
     return (
-      <button className="map-events-toggle" onClick={onToggle} aria-label="Open events panel">
-        <span className="map-events-toggle-icon">&#9776;</span>
+      // Named by hidden text, not aria-label: an aria-label replaced the
+      // visible count, so the name did not contain what is on screen (axe
+      // label-content-name-mismatch, A11Y-06).
+      <button className="map-events-toggle" onClick={onToggle}>
+        <span className="map-events-toggle-icon" aria-hidden="true">&#9776;</span>
+        <span className="sr-only">Open events panel</span>
         {dateEvents.length > 0 && (
           <span className="map-events-toggle-badge">{dateEvents.length}</span>
         )}

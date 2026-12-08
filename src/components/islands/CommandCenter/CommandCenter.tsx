@@ -696,6 +696,7 @@ function CommandCenterInner({
               </span>
               <button
                 type="button"
+                className="cc-nav-target"
                 onClick={handleToggleLocale}
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: 3,
@@ -711,6 +712,7 @@ function CommandCenterInner({
               </button>
               <a
                 href={`${basePath}about/`}
+                className="cc-nav-target"
                 style={{
                   display: 'inline-flex', alignItems: 'center',
                   padding: '2px 6px', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 3,
@@ -723,13 +725,15 @@ function CommandCenterInner({
                 href="https://t.me/watchboard_dev"
                 target="_blank"
                 rel="noopener noreferrer"
+                className="cc-nav-target"
                 style={{
                   display: 'inline-flex', alignItems: 'center',
                   padding: '2px 6px', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 3,
                   background: 'transparent', color: 'rgba(255,255,255,0.7)',
                   textDecoration: 'none', fontSize: '0.5rem', fontFamily: "'JetBrains Mono', monospace",
                 }}
-                aria-label="Telegram Channel"
+                // Must contain the visible "TG" (axe label-content-name-mismatch)
+                aria-label="TG: Telegram Channel"
               >📢TG</a>
             </>
           ) : (

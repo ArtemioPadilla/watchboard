@@ -746,6 +746,13 @@ const en = {
   'globe.backToDashboard': '\u2190 Dashboard',
   'globe.gestureHint': 'Pinch to zoom \u00b7 Drag to rotate',
   'globe.gestureHintPull': 'Pull up for events',
+
+  // Accessible names with no visible text of their own (A11Y-06)
+  'a11y.timelineZoom': 'Timeline zoom',
+  'a11y.moreIndicators': 'more indicators',
+  'a11y.fewerIndicators': 'Show fewer indicators',
+  'a11y.globeCanvas': '3D globe. The events it shows are listed in the events panel.',
+  'a11y.homeGlobeCanvas': 'Globe of tracker locations. The same trackers are listed in the sidebar.',
 } as const;
 
 const es: TranslationKeys = {
@@ -1461,6 +1468,13 @@ const es: TranslationKeys = {
   'globe.backToDashboard': '\u2190 Panel',
   'globe.gestureHint': 'Pellizca para zoom \u00b7 Arrastra para rotar',
   'globe.gestureHintPull': 'Desliza hacia arriba para eventos',
+
+  // Accessible names with no visible text of their own (A11Y-06)
+  'a11y.timelineZoom': 'Zoom de la línea de tiempo',
+  'a11y.moreIndicators': 'indicadores más',
+  'a11y.fewerIndicators': 'Mostrar menos indicadores',
+  'a11y.globeCanvas': 'Globo 3D. Los eventos que muestra están listados en el panel de eventos.',
+  'a11y.homeGlobeCanvas': 'Globo con la ubicación de los trackers. Los mismos trackers están listados en la barra lateral.',
 };
 
 const fr: TranslationKeys = {
@@ -2176,6 +2190,13 @@ const fr: TranslationKeys = {
   'globe.backToDashboard': '\u2190 Tableau de bord',
   'globe.gestureHint': 'Pincez pour zoomer \u00b7 Glissez pour pivoter',
   'globe.gestureHintPull': 'Tirez vers le haut pour les \u00e9v\u00e9nements',
+
+  // Accessible names with no visible text of their own (A11Y-06)
+  'a11y.timelineZoom': 'Zoom de la chronologie',
+  'a11y.moreIndicators': 'indicateurs de plus',
+  'a11y.fewerIndicators': 'Afficher moins d’indicateurs',
+  'a11y.globeCanvas': 'Globe 3D. Les événements affichés sont listés dans le panneau des événements.',
+  'a11y.homeGlobeCanvas': 'Globe des trackers. Les mêmes trackers sont listés dans la barre latérale.',
 };
 
 const pt: TranslationKeys = {
@@ -2891,6 +2912,13 @@ const pt: TranslationKeys = {
   'globe.backToDashboard': '\u2190 Painel',
   'globe.gestureHint': 'Aperte para zoom \u00b7 Arraste para girar',
   'globe.gestureHintPull': 'Puxe para cima para eventos',
+
+  // Accessible names with no visible text of their own (A11Y-06)
+  'a11y.timelineZoom': 'Zoom da linha do tempo',
+  'a11y.moreIndicators': 'indicadores a mais',
+  'a11y.fewerIndicators': 'Mostrar menos indicadores',
+  'a11y.globeCanvas': 'Globo 3D. Os eventos exibidos estão listados no painel de eventos.',
+  'a11y.homeGlobeCanvas': 'Globo com a localização dos trackers. Os mesmos trackers estão listados na barra lateral.',
 };
 
 const translations: Record<Locale, TranslationKeys> = { en, es, fr, pt };

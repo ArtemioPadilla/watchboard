@@ -49,7 +49,10 @@ export default memo(function HeroCard({
       tabIndex={0}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
-      aria-label={`Open ${tracker.shortName} dashboard`}
+      // No aria-label: it replaced the card's visible text with "Open X
+      // dashboard", so a voice-control user saying the headline matched
+      // nothing (axe label-content-name-mismatch, A11Y-06). The name now
+      // comes from the content, as for any button.
     >
       <div
         className="cc-hero-thumb"
