@@ -2,6 +2,7 @@ import rss from '@astrojs/rss';
 import type { APIContext, GetStaticPaths } from 'astro';
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { loadTrackerData } from '../../lib/data';
+import { disclosureLine, withDisclosure } from '../../lib/ai-disclosure';
 
 export const getStaticPaths: GetStaticPaths = () => {
   const trackers = loadAllTrackers().filter(t => t.status !== 'draft');
@@ -27,7 +28,8 @@ export async function GET(context: APIContext) {
       return {
         title: digest.title,
         pubDate: new Date(digest.date),
-        description: digest.summary,
+        // E6-01: every AI-written item carries the label line.
+        description: withDisclosure(digest.summary),
         link: `${basePath}${config.slug}/#digest-${digest.date}${n > 1 ? `-${n}` : ''}`,
         customData: `<category>${digest.source || 'daily'}</category>`,
       };
@@ -37,7 +39,7 @@ export async function GET(context: APIContext) {
 
   return rss({
     title: `${config.name} — Watchboard Updates`,
-    description: `Latest data updates for ${config.name}.`,
+    description: `Latest data updates for ${config.name}. ${disclosureLine()}`,
     site: context.site!,
     items,
     customData: '<language>en-us</language>',

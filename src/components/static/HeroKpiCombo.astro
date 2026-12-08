@@ -33,7 +33,7 @@ const cleanText = (s: string) =>
 <div class="hero-kpi-combo hero-kpi-strip">
   <h1 class="hero-kpi-headline" title={cleanText(meta.heroHeadline)}>
     {cleanText(meta.heroHeadline)}
-    <ProvenanceBadge provenance={meta.provenance} locale={locale} class="hero-kpi-provenance" />
+    <ProvenanceBadge provenance={meta.provenance} locale={locale} class="hero-kpi-provenance" compact />
   </h1>
   <div class="hero-kpi-right">
     {kpis.slice(0, 7).map(k => (

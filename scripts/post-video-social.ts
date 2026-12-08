@@ -37,6 +37,7 @@ import { execSync } from 'child_process';
 import { todayDateString, PATHS } from './social-types.js';
 import { buildIgCaption, metaConfigFromEnv, publishFacebookVideo, publishInstagramReel } from './lib/meta-publish.js';
 import { createWithRetry, makeTid } from './lib/bsky-retry.js';
+import { disclosureLine, shortDisclosureLine } from '../src/lib/ai-disclosure.js';
 import {
   buildShortDescription,
   buildShortTitle,
@@ -159,12 +160,17 @@ export function spanishLines(meta: VideoMeta): Array<{ name: string; headline: s
     .map((t) => ({ name: t.name, headline: t.headlineEs!.trim() }));
 }
 
-function buildCaptionEn(meta: VideoMeta): string {
+/**
+ * The English caption (post record, Instagram, Facebook, YouTube). Ends with
+ * the AI label line (review item E6-01): the headlines are AI-written.
+ */
+export function buildCaptionEn(meta: VideoMeta, type: VideoType = VIDEO_TYPE): string {
   const headlines = meta.trackers.map(t => `${t.headline}`).join('\n');
-  if (VIDEO_TYPE === 'progress') {
-    return `\uD83C\uDF31 Watchboard Progress Brief \u2014 ${meta.date}\n\n${headlines}\n\nhttps://watchboard.dev`;
+  const label = disclosureLine({ locale: 'en' });
+  if (type === 'progress') {
+    return `\uD83C\uDF31 Watchboard Progress Brief \u2014 ${meta.date}\n\n${headlines}\n\nhttps://watchboard.dev\n\n${label}`;
   }
-  return `Watchboard Daily Brief \u2014 ${meta.date}\n\n${headlines}\n\nhttps://watchboard.dev`;
+  return `Watchboard Daily Brief \u2014 ${meta.date}\n\n${headlines}\n\nhttps://watchboard.dev\n\n${label}`;
 }
 
 /**
@@ -175,10 +181,11 @@ function buildCaptionEn(meta: VideoMeta): string {
 export function buildCaptionEs(meta: VideoMeta, type: VideoType = VIDEO_TYPE): string {
   const lines = spanishLines(meta).map((l) => l.headline);
   const body = lines.length > 0 ? `${lines.join('\n')}\n\n` : '';
+  const label = disclosureLine({ locale: 'es' });
   if (type === 'progress') {
-    return `\uD83C\uDF31 Resumen de Progreso Watchboard \u2014 ${meta.date}\n\n${body}https://watchboard.dev`;
+    return `\uD83C\uDF31 Resumen de Progreso Watchboard \u2014 ${meta.date}\n\n${body}https://watchboard.dev\n\n${label}`;
   }
-  return `Resumen Diario Watchboard \u2014 ${meta.date}\n\n${body}https://watchboard.dev`;
+  return `Resumen Diario Watchboard \u2014 ${meta.date}\n\n${body}https://watchboard.dev\n\n${label}`;
 }
 
 /** Hashtags for the post record and the Meta captions (same list, one place). */
@@ -298,11 +305,13 @@ function createBlueskyAdapter(lang: PostLang = 'en'): SocialPlatform {
 
 /**
  * The Bluesky post text. Spanish uses only the Spanish headlines
- * (`spanishLines`); English is unchanged.
+ * (`spanishLines`). The footer carries the short AI label line (E6-01); it is
+ * reserved before the headlines are fitted, so a long day drops headlines,
+ * never the label.
  */
 export function buildBlueskyPostText(meta: VideoMeta, lang: PostLang = 'en'): string {
   const header = lang === 'es' ? `\ud83d\udcca ${meta.date} \u00b7 en espa\u00f1ol` : `\ud83d\udcca ${meta.date}`;
-  const footer = `\ud83d\udd17 watchboard.dev`;
+  const footer = `\ud83d\udd17 watchboard.dev\n${shortDisclosureLine({ locale: lang })}`;
   const skeleton = `${header}\n\n\n\n${footer}`;
   const skeletonLen = graphemeLength(skeleton);
 
