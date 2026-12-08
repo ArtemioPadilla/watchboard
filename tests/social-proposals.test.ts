@@ -89,6 +89,17 @@ describe('describeProposal', () => {
     expect(d).toContain('slot 2026-10-17T22:00:00Z');
   });
 
+  it('reports the rules judge by what it measured, not as a score', () => {
+    const judge = {
+      method: 'rules', score: 0.5, verdict: 'REVIEW', comment: 'figure not in the tracker data: 13,000',
+      factChecks: [{ claim: '13,000', status: 'unverifiable', source: 'x' }, { claim: '6,162', status: 'verified', source: 'x' }],
+    } as unknown as QueueEntry['judge'];
+    const d = describeProposal(entry({ judge }), 1, OPTS);
+    expect(d).toContain('rules REVIEW (1/2 figures in data)');
+    expect(d).toContain('why: figure not in the tracker data: 13,000');
+    expect(d).not.toContain('judge 0.50');
+  });
+
   it('says so when there is no judge assessment, instead of pretending a score', () => {
     const d = describeProposal(entry({ judge: undefined as unknown as QueueEntry['judge'] }), 1, OPTS);
     expect(d).toContain('no judge assessment');

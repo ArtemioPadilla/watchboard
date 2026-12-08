@@ -1,0 +1,144 @@
+/**
+ * social-weekly.ts — the Sunday thread, built from the week's digests.
+ *
+ * weekly-digest.yml used to append this thread with a judge it made up
+ * (`score: 0.75, verdict: 'REVIEW'`), status `pending_review` and the retired
+ * `journalist` voice. Threads never auto-approve, nobody approved anything in
+ * /social/, and the posters read only the day's file, so all five threads of
+ * November expired unposted at midnight (audit 2026-12, SC-04 / S-e).
+ *
+ * The thread is now auto-approved, because nothing in it is written by a
+ * model: every part is a tracker's own digest text, hollow digests ("no new
+ * events") left out, cut at a sentence to fit. Its judge says exactly that
+ * (`method: 'template'`). Bluesky posts it on the next slot; X only if the
+ * owner lets auto-approved entries through (X_ALLOW_AUTO_APPROVED).
+ */
+import type { QueueEntry } from '../social-types.js';
+import { twitterWeightedLength } from '../social-types.js';
+import { isHollowDigest, type DigestLike } from './social-judge.js';
+
+export interface WeeklyTrackerInput {
+  slug: string;
+  name: string;
+  digests: Array<DigestLike & { date?: string }>;
+}
+
+export interface WeeklyOptions {
+  now: Date;
+  baseUrl: string;
+  newId: () => string;
+  maxTrackers?: number;
+  costPerPost?: number;
+}
+
+/** X counts a URL as 23; Bluesky counts graphemes up to 300. Fit both. */
+const X_MAX = 280;
+const BSKY_MAX = 300;
+
+function graphemes(s: string): number {
+  return [...new Intl.Segmenter().segment(s)].length;
+}
+
+export function fits(text: string): boolean {
+  return twitterWeightedLength(text) <= X_MAX && graphemes(text) <= BSKY_MAX;
+}
+
+/** Whole sentences of `summary` that fit in `make(summary)`, else a word cut. */
+export function fitSummary(summary: string, make: (s: string) => string): string {
+  const flat = summary.replace(/\s+/g, ' ').trim();
+  if (fits(make(flat))) return flat;
+  const sentences = flat.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [flat];
+  let acc = '';
+  for (const s of sentences) {
+    const next = `${acc}${s}`.trim();
+    if (!fits(make(next))) break;
+    acc = `${next} `;
+  }
+  if (acc.trim()) return acc.trim();
+  const words = flat.split(' ');
+  let cut = '';
+  for (const w of words) {
+    const next = cut ? `${cut} ${w}` : w;
+    if (!fits(make(`${next}…`))) break;
+    cut = next;
+  }
+  return `${cut}…`;
+}
+
+const NOTHING_SENTENCE = /^(no (new|other|further|verifi)|nightly review[^.]*\bno\b|searches?\b[^.]*\b(no|nothing)\b|only the meta)/i;
+
+/**
+ * A digest's summary without its "nothing found" sentences ("No other gap-day
+ * events with 2+ sources were found."), which say nothing to a reader.
+ */
+export function newsText(summary: string): string {
+  const flat = summary.replace(/\s+/g, ' ').trim();
+  const sentences = flat.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) ?? [flat];
+  return sentences.map((s) => s.trim()).filter((s) => s && !NOTHING_SENTENCE.test(s)).join(' ');
+}
+
+export function buildWeeklyThread(trackers: readonly WeeklyTrackerInput[], opts: WeeklyOptions): QueueEntry | null {
+  const to = opts.now.toISOString().slice(0, 10);
+  const from = new Date(opts.now.getTime() - 7 * 86_400_000).toISOString().slice(0, 10);
+  const base = opts.baseUrl.replace(/\/$/, '');
+  const maxTrackers = opts.maxTrackers ?? 10;
+
+  const rows = trackers
+    .map((t) => {
+      const week = t.digests
+        .filter((d) => d.date && d.date >= from && d.date <= to && !isHollowDigest(d))
+        .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+      return { ...t, week };
+    })
+    .filter((t) => t.week.length > 0)
+    .sort((a, b) => b.week.length - a.week.length || a.slug.localeCompare(b.slug));
+
+  if (rows.length === 0) return null;
+
+  const header = `Watchboard Weekly — ${from} to ${to}\n\n${rows.length} tracker${rows.length === 1 ? '' : 's'} recorded verified news this week. Thread:`;
+  const parts = [header];
+  for (const r of rows.slice(0, maxTrackers)) {
+    const head = `${r.name} (${r.week.length} update${r.week.length > 1 ? 's' : ''})`;
+    const url = `${base}/${r.slug}/`;
+    const make = (s: string) => `${head}\n${s}\n${url}`;
+    const text = r.week.map((d) => newsText(d.summary ?? '')).find((t) => t) ?? '';
+    parts.push(text ? make(fitSummary(text, make)) : `${head}\n${url}`);
+  }
+  // The poster appends "\n\n{link}" to the last part.
+  const more = rows.length > maxTrackers ? `…and ${rows.length - maxTrackers} more trackers.` : 'Every tracker:';
+  const closing = `${more} #Watchboard`;
+  parts.push(fits(`${closing}\n\n${base}`) ? closing : more);
+
+  const cost = opts.costPerPost ?? 0.01;
+  return {
+    id: opts.newId(),
+    type: 'thread',
+    voice: 'analyst',
+    tracker: 'watchboard',
+    lang: 'en',
+    text: header,
+    hashtags: ['#Watchboard'],
+    link: base,
+    image: null,
+    memegenUrl: null,
+    publishAt: new Date(Math.ceil(opts.now.getTime() / 60_000) * 60_000).toISOString().replace(/\.\d{3}Z$/, 'Z'),
+    status: 'auto_approved',
+    estimatedCost: Math.round(parts.length * cost * 100) / 100,
+    judge: {
+      method: 'template',
+      score: 1,
+      verdict: 'PUBLISH',
+      comment: 'Built verbatim from the week’s tracker digests (hollow ones left out); no model wrote it.',
+      factChecks: [],
+    },
+    threadTweets: parts,
+    tweetId: null,
+    postedAt: null,
+  };
+}
+
+/** Replace an earlier, unposted weekly thread in the day's queue; keep the rest. */
+export function mergeWeekly<T extends Partial<QueueEntry> & { postedTo?: unknown }>(existing: readonly T[], thread: T): T[] {
+  const isOldWeekly = (e: T) => e && e.type === 'thread' && e.tracker === 'watchboard' && e.status !== 'posted' && !e.postedTo;
+  return [...existing.filter((e) => e && !isOldWeekly(e)), thread];
+}

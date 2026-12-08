@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { isDueOn, markPostedOn, selectDue, approvalOf, type TrackedEntry } from './social-due';
+import {
+  isDueOn, markPostedOn, selectDue, approvalOf, selectDueAcross, selectMissedAcross, queueDatesToRead, CATCH_UP_MS,
+  type TrackedEntry,
+} from './social-due';
 
 const now = new Date('2026-09-28T13:05:00Z');
 
@@ -106,5 +109,40 @@ describe('markPostedOn + cross-platform flow', () => {
     markPostedOn(e, 'bluesky', { id: 'at://x', at: now.toISOString() });
     expect(approvalOf(e)).toBe('auto');
     expect(approvalOf(entry({ status: 'held' }))).toBeNull();
+  });
+});
+
+describe('catch-up of missed slots (C-08)', () => {
+  const opts = { allowAutoApproved: true, maxLatenessMs: CATCH_UP_MS };
+
+  it('reads yesterday\'s and today\'s files', () => {
+    expect(queueDatesToRead(new Date('2026-12-08T00:30:00Z'))).toEqual(['2026-12-07', '2026-12-08']);
+  });
+
+  it('an entry up to 26 h overdue is due; older is not, and is reported as missed', () => {
+    const late = entry({ publishAt: '2026-09-27T13:00:00Z' }); // 24h05m before `now`
+    const old = entry({ publishAt: '2026-09-27T08:00:00Z' }); // 29h05m
+    expect(isDueOn(late, 'bluesky', now, opts)).toBe(true);
+    expect(isDueOn(old, 'bluesky', now, opts)).toBe(false);
+    expect(isDueOn(old, 'bluesky', now, { allowAutoApproved: true })).toBe(true); // no limit without the option
+    const files = [{ date: '2026-09-27', entries: [late, old] }];
+    expect(selectMissedAcross(files, 'bluesky', now, opts).map((d) => d.entry)).toEqual([old]);
+  });
+
+  it('selectDueAcross orders by slot across files and keeps the file of each entry', () => {
+    const y = { date: '2026-09-27', entries: [entry({ id: 'y', publishAt: '2026-09-27T22:00:00Z' })] };
+    const t = { date: '2026-09-28', entries: [entry({ id: 't', publishAt: '2026-09-28T08:00:00Z' })] };
+    const due = selectDueAcross([t, y], 'x', now, opts);
+    expect(due.map((d) => [d.entry.id, d.file.date])).toEqual([['y', '2026-09-27'], ['t', '2026-09-28']]);
+  });
+
+  it('an id copied into two files is posted once, and never if either copy is already posted there', () => {
+    const a = entry({ id: 'dup', publishAt: '2026-09-28T08:00:00Z' });
+    const b = entry({ id: 'dup', publishAt: '2026-09-28T09:00:00Z' });
+    const y = { date: '2026-09-27', entries: [a] };
+    const t = { date: '2026-09-28', entries: [b] };
+    expect(selectDueAcross([y, t], 'x', now, opts)).toHaveLength(1);
+    markPostedOn(a, 'x', { id: '1', at: now.toISOString() });
+    expect(selectDueAcross([y, t], 'x', now, opts)).toHaveLength(0);
   });
 });

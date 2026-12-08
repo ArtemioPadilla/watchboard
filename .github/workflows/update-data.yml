@@ -1335,103 +1335,16 @@ jobs:
           git fetch -q origin main || true
           git show "origin/main:public/_social/queue-${TODAY}.json" > /tmp/queue-on-main.json 2>/dev/null || echo '[]' > /tmp/queue-on-main.json
 
-          # Post-process: filter, fix fields, assign statuses, write correct filename
-          node -e "
-            const fs = require('fs');
-            const crypto = require('crypto');
-            const today = '${TODAY}';
-            const slots = ['08:00','13:00','18:00','22:00'];
-            let queue = JSON.parse(fs.readFileSync('$RAW', 'utf8'));
-
-            // Filter out non-Twitter entries (LinkedIn, etc.)
-            const before = queue.length;
-            queue = queue.filter(e => !e.platform || e.platform === 'twitter' || e.platform === 'x');
-            if (queue.length < before) console.log('Filtered out ' + (before - queue.length) + ' non-Twitter entries');
-
-            let slotIdx = 0;
-            for (const entry of queue) {
-              // Normalize legacy field names
-              if (!entry.tracker && entry.trackerSlug) {
-                entry.tracker = entry.trackerSlug;
-              }
-              delete entry.trackerSlug;
-              delete entry.trackerName;
-              delete entry.platform;
-
-              // Required fields
-              if (!entry.id) entry.id = crypto.randomUUID();
-              if (entry.tweetId === undefined) entry.tweetId = null;
-              if (entry.postedAt === undefined) entry.postedAt = null;
-
-              // Fix missing publishAt — assign to next available slot
-              if (!entry.publishAt || isNaN(new Date(entry.publishAt).getTime())) {
-                entry.publishAt = today + 'T' + slots[slotIdx % slots.length] + ':00Z';
-                slotIdx++;
-              }
-
-              // Strip link and hashtags from text if agent included them (poster appends these)
-              if (entry.link && entry.text.includes(entry.link)) {
-                entry.text = entry.text.replace(entry.link, '').replace(/\n{2,}/g, '\n\n').trim();
-              }
-              if (entry.hashtags && Array.isArray(entry.hashtags)) {
-                // Normalize: ensure all hashtags have # prefix
-                entry.hashtags = entry.hashtags.map(tag => tag.startsWith('#') ? tag : '#' + tag);
-                // Strip hashtags from text if agent included them (poster appends these)
-                for (const hashTag of entry.hashtags) {
-                  entry.text = entry.text.replace(new RegExp('\\\\s*' + hashTag.replace(/[.*+?^\${}()|[\\]\\\\]/g, '\\\\\\$&') + '\\\\s*', 'g'), ' ').trim();
-                }
-              }
-
-              // Status from judge, or default
-              if (!entry.status) {
-                const j = entry.judge;
-                // Reject if any fact check failed
-                if (j && j.factChecks && j.factChecks.some(fc => fc.status === 'failed')) {
-                  entry.status = 'rejected';
-                } else if (j && j.verdict === 'KILL') {
-                  entry.status = 'rejected';
-                } else if (j && j.verdict === 'HOLD') {
-                  entry.status = 'held';
-                } else if (j && j.verdict === 'REVIEW') {
-                  entry.status = 'pending_review';
-                } else if (['meme', 'contested', 'stale_data', 'escalation', 'cross_tracker'].includes(entry.type)) {
-                  // Mirrors assignStatus() in scripts/generate-social-queue.ts:
-                  // the four data-derived types assert a disputed or frozen
-                  // figure and never auto-approve, whatever the judge scores.
-                  entry.status = 'pending_review';
-                } else if (!j) {
-                  // The prompt requires a judge; an entry without one gets a
-                  // human look instead of the auto-approval it used to get.
-                  entry.status = 'pending_review';
-                } else if (j.score >= 0.85 && j.verdict === 'PUBLISH') {
-                  entry.status = 'auto_approved';
-                } else if (j.score >= 0.5) {
-                  entry.status = 'pending_review';
-                } else {
-                  entry.status = 'rejected';
-                }
-              }
-
-              if (!entry.estimatedCost) {
-                entry.estimatedCost = entry.image || entry.memegenUrl ? 0.02 : 0.01;
-              }
-            }
-            const outPath = 'public/_social/queue-' + today + '.json';
-            // Merge by id with what main and the working tree already hold for
-            // today, so the weekly digest's thread (Sundays) survives whichever
-            // workflow writes second. Entries already present keep their state.
-            const readArr = (p) => { try { const a = JSON.parse(fs.readFileSync(p, 'utf8')); return Array.isArray(a) ? a : []; } catch { return []; } };
-            const existing = [...readArr('/tmp/queue-on-main.json'), ...readArr(outPath)];
-            const newIds = new Set(queue.map(e => e.id));
-            const seen = new Set();
-            const kept = existing.filter(e => e && e.id && !newIds.has(e.id) && !seen.has(e.id) && seen.add(e.id));
-            const merged = [...kept, ...queue];
-            fs.writeFileSync(outPath, JSON.stringify(merged, null, 2));
-            const approved = queue.filter(e => e.status === 'auto_approved').length;
-            const review = queue.filter(e => e.status === 'pending_review').length;
-            console.log('Wrote ' + queue.length + ' new entries (' + approved + ' auto_approved, ' + review + ' pending_review) + ' + kept.length + ' kept to ' + outPath);
-            fs.writeFileSync('/tmp/social-new-count', String(queue.length));
-          "
+          # Post-process: drop non-X/Bluesky entries, normalise fields, judge
+          # every entry with the deterministic rules in scripts/lib/social-judge.ts
+          # (every figure must be in the tracker's data, else human review; the
+          # model's own verdict is kept as selfAssessment and can only make it
+          # stricter), assign status, and merge by id with main's copy.
+          if ! npx tsx scripts/generate-social-queue.ts --postprocess "$RAW" \
+              --existing /tmp/queue-on-main.json --count-file /tmp/social-new-count; then
+            rm -f "$RAW"
+            no_queue "post-processing $RAW failed"
+          fi
 
           # The nightly starts hours after its 14:00 cron, so the model's 08:00/
           # 13:00/18:00 slots have often passed and everything posted at once.
