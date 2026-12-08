@@ -222,9 +222,12 @@ function CommandCenterInner({
     setRadioRetry(n => n + 1);
   }, []);
   const criticalCount = alertsFeed.entries.filter(e => e.severity === 'critical').length;
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== 'undefined' && window.innerWidth < 768,
-  );
+  // Always false on the first render: the server has no viewport and renders
+  // the desktop tree, so reading window.innerWidth here made the phone's first
+  // client render differ (overlay nav position, mobile tab bar) and React threw
+  // #418 and re-rendered the whole island. The resize effect below sets the
+  // real value right after mount.
+  const [isMobile, setIsMobile] = useState(false);
   const [mobileTab, setMobileTab] = useState<'live' | 'trackers'>('live');
   const [coachHint, setCoachHint] = useState<ReturnType<typeof getNextCoachHint>>(null);
   const [discoveredFeatures, setDiscoveredFeatures] = useState<Set<string>>(new Set());

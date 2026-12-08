@@ -28,6 +28,13 @@ export interface RelevanceInput {
   activityScore?: number;
   /** Tracker domain/region matches a declared interest. */
   matchesInterest?: boolean;
+  /**
+   * Reference time (ms) for the recency term. Defaults to the wall clock.
+   * Pass a fixed value when the result is rendered on the server and then
+   * hydrated: the static build runs hours before the page is viewed, so
+   * Date.now() on each side gives a different order (see snapshotTime).
+   */
+  now?: number;
 }
 
 export function computeRelevanceScore(input: RelevanceInput): number {
@@ -55,7 +62,7 @@ export function computeRelevanceScore(input: RelevanceInput): number {
   }
 
   // Recency: 0-15 (exponential decay over 7 days)
-  const ageMs = Date.now() - new Date(input.lastUpdated).getTime();
+  const ageMs = (input.now ?? Date.now()) - new Date(input.lastUpdated).getTime();
   const ageDays = ageMs / (24 * 3600_000);
   const recencyScore = Math.max(0, 15 * Math.exp(-ageDays / 3));
   score += recencyScore;
@@ -83,10 +90,26 @@ export function sortByActivity<T extends SortableTracker>(trackers: T[]): T[] {
   );
 }
 
+/**
+ * The newest `lastUpdated` among the trackers, in ms (0 if none parse): a
+ * reference time that depends only on the data, so the server render and the
+ * first client render of a static page rank identically however long after
+ * the build the page is opened.
+ */
+export function snapshotTime(trackers: ReadonlyArray<{ lastUpdated: string }>): number {
+  let latest = 0;
+  for (const t of trackers) {
+    const ms = new Date(t.lastUpdated).getTime();
+    if (Number.isFinite(ms) && ms > latest) latest = ms;
+  }
+  return latest;
+}
+
 export function sortByRelevance<T extends SortableTracker>(
   trackers: T[],
   followedSlugs: string[],
   interests: Interests = EMPTY_INTERESTS,
+  now?: number,
 ): T[] {
   const followedSet = new Set(followedSlugs);
   return [...trackers].sort((a, b) => {
@@ -99,6 +122,7 @@ export function sortByRelevance<T extends SortableTracker>(
       sectionsUpdatedCount: a.sectionsUpdatedCount,
       activityScore: a.activity?.score,
       matchesInterest: matchesInterests(a, interests),
+      now,
     });
     const scoreB = computeRelevanceScore({
       lastUpdated: b.lastUpdated,
@@ -109,6 +133,7 @@ export function sortByRelevance<T extends SortableTracker>(
       sectionsUpdatedCount: b.sectionsUpdatedCount,
       activityScore: b.activity?.score,
       matchesInterest: matchesInterests(b, interests),
+      now,
     });
     return scoreB - scoreA;
   });

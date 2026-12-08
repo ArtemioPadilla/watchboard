@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync, readdirSync } from 'fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync, readdirSync, unlinkSync } from 'fs';
 import { dirname, join, basename } from 'path';
 import type { TriageLog, TriageLogEntry } from '../../scripts/hourly-types';
 
@@ -11,7 +11,10 @@ import type { TriageLog, TriageLogEntry } from '../../scripts/hourly-types';
  *                                available archive files. Stays small.
  * - triage-log-YYYY-Www.json   — weekly archive files, written when entries
  *                                age out of the main window. Loaded on demand
- *                                by the audit page ("Load more").
+ *                                by the audit page ("Load more"). Deleted once
+ *                                their week falls outside
+ *                                ARCHIVE_RETENTION_WEEKS (see
+ *                                expiredArchiveWeeks).
  *
  * appendTriageEntries() is a single atomic read-modify-write that appends,
  * partitions aged-out entries into weekly files, prunes the main file, and
@@ -70,16 +73,46 @@ function listArchiveWeeks(mainPath: string): string[] {
     .sort();
 }
 
+/**
+ * Weeks of triage history kept on disk. Weekly archives were never pruned:
+ * by 2026-12 there were 15 of them (W34-W48, 28 MB), all committed and all
+ * served from GitHub Pages, growing about 2 MB a week (review item H-02).
+ * Eight weeks keeps two months of audit trail for the "Load more" button.
+ */
+export const ARCHIVE_RETENTION_WEEKS = 8;
+
+const WEEK_KEY_RE = /^\d{4}-W\d{2}$/;
+
+/**
+ * Pure: the archive weeks that fall outside the retention window and must be
+ * deleted. The oldest week kept is the ISO week containing
+ * `now - retentionWeeks * 7 days`, so every entry from the last
+ * `retentionWeeks * 7` days always survives (and at most one extra week).
+ * Week keys are zero-padded ("2026-W09"), so plain string comparison orders
+ * them correctly, across year boundaries too. Malformed keys are never
+ * returned: this function only ever names files it understands.
+ */
+export function expiredArchiveWeeks(
+  weeks: readonly string[],
+  now: number,
+  retentionWeeks: number = ARCHIVE_RETENTION_WEEKS,
+): string[] {
+  const oldestKept = isoWeekKey(now - retentionWeeks * 7 * 86_400_000);
+  return weeks.filter((w) => WEEK_KEY_RE.test(w) && w < oldestKept).sort();
+}
+
 function entryKey(e: TriageLogEntry): string {
   return `${e.timestamp}|${e.candidate?.url ?? ''}|${e.decision}`;
 }
 
 /**
  * Append entries to the audit log, partition aged-out entries into weekly
- * archive files, prune the main file to the current + previous ISO week, and
- * stamp `lastPruned` — all in one atomic read-modify-write.
+ * archive files, prune the main file to the current + previous ISO week,
+ * delete archive files older than ARCHIVE_RETENTION_WEEKS, and stamp
+ * `lastPruned` — all in one atomic read-modify-write.
  *
- * Returns the number of entries archived out of the main file.
+ * Returns the number of entries moved out of the main file (archived, or
+ * dropped because their week is already past retention).
  */
 export function appendTriageEntries(entries: TriageLogEntry[], path: string): number {
   const current = readTriageLog(path);
@@ -100,9 +133,15 @@ export function appendTriageEntries(entries: TriageLogEntry[], path: string): nu
     }
   }
 
+  // Weeks past retention are neither written nor kept. An aged-out entry
+  // whose week has already expired is dropped instead of recreating the file
+  // that the deletion below would remove anyway.
+  const expired = new Set(expiredArchiveWeeks([...listArchiveWeeks(path), ...toArchive.keys()], now));
+
   // Merge aged-out entries into their weekly archive files (idempotent —
   // deduped by timestamp+url+decision so re-runs can't duplicate).
   for (const [week, list] of toArchive) {
+    if (expired.has(week)) continue;
     const archivePath = weeklyLogPath(path, week);
     const archive = readTriageLog(archivePath);
     const seen = new Set(archive.entries.map(entryKey));
@@ -113,6 +152,11 @@ export function appendTriageEntries(entries: TriageLogEntry[], path: string): nu
       archive.entries.push(e);
     }
     writeTriageLog(archive, archivePath);
+  }
+
+  for (const week of expired) {
+    const archivePath = weeklyLogPath(path, week);
+    if (existsSync(archivePath)) unlinkSync(archivePath);
   }
 
   const archived = current.entries.length - keep.length;
@@ -127,7 +171,8 @@ export function appendTriageEntries(entries: TriageLogEntry[], path: string): nu
  * Back-compat wrapper. Appending already prunes atomically; this just runs the
  * same partition/prune pass with no new entries. The `keepDays` parameter is
  * retained for signature compatibility — retention is week-based (current +
- * previous ISO week ≈ 7–14 days) regardless of its value.
+ * previous ISO week ≈ 7–14 days in the main file, ARCHIVE_RETENTION_WEEKS in
+ * the weekly archives) regardless of its value.
  */
 export function pruneTriageLog(path: string, _keepDays?: number): number {
   return appendTriageEntries([], path);

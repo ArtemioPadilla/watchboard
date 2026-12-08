@@ -1,0 +1,146 @@
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { readFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+
+/**
+ * daily-video.yml and video/mix-narration.sh — review 2026-12, V-01/V-03/V-04.
+ * Structural checks on the workflow (what each step is wired to do), plus one
+ * real ffmpeg run of the mix when ffmpeg is installed.
+ */
+const wf = () => readFileSync('.github/workflows/daily-video.yml', 'utf8');
+const jobs = () => {
+  const src = wf();
+  const at = src.indexOf('\n  video-progress:\n');
+  expect(at).toBeGreaterThan(0);
+  return { video: src.slice(0, at), progress: src.slice(at) };
+};
+const steps = (job: string) => job.split(/\n\s+- (?=name: |uses: )/);
+const stepWith = (job: string, needle: string) => steps(job).find((s) => s.includes(needle))!;
+
+describe('a day with nothing new is skipped, not padded', () => {
+  for (const job of ['video', 'progress'] as const) {
+    it(`${job}: the render turns exit 78 into skip=true and succeeds`, () => {
+      const render = stepWith(jobs()[job], 'npx tsx render.ts');
+      expect(render).toMatch(/\n\s+id: render\n/);
+      expect(render).toMatch(/if \[ "\$rc" -eq 78 \]; then\s+echo "skip=true" >> "\$GITHUB_OUTPUT"/);
+      expect(render).toMatch(/exit "\$rc"/);
+    });
+
+    it(`${job}: every step after the render stands down on skip`, () => {
+      const all = steps(jobs()[job]);
+      const renderAt = all.findIndex((s) => /\n\s+id: render\n/.test(s));
+      expect(renderAt).toBeGreaterThan(0);
+      for (const s of all.slice(renderAt + 1)) {
+        const name = s.split('\n')[0];
+        const gated = s.includes("if: steps.render.outputs.skip != 'true'") || /\n\s+if: always\(\)/.test(s);
+        expect(gated, `${job}: "${name}" runs on a skipped day`).toBe(true);
+      }
+    });
+  }
+
+  it('render.ts exits 78 on a skipped selection instead of falling back to sample data', () => {
+    const src = readFileSync('video/render.ts', 'utf8');
+    expect(src).toMatch(/const SKIP_EXIT_CODE = 78;/);
+    const skipAt = src.indexOf('if (data.skipped)');
+    const sampleAt = src.indexOf("No trackers in data — using sample data");
+    expect(skipAt).toBeGreaterThan(0);
+    expect(skipAt).toBeLessThan(sampleAt);
+  });
+});
+
+describe('the Spanish track is made only to be published', () => {
+  for (const job of ['video', 'progress'] as const) {
+    it(`${job}: "no Spanish headline" (exit 4) is a notice, not a failure`, () => {
+      const narrate = stepWith(jobs()[job], 'narrate-elevenlabs.ts --mode');
+      expect(narrate).toMatch(/if \[ "\$rc_es" -eq 4 \]; then[\s\S]*?rc_es=0/);
+      // The no-key case no longer needs both tracks to say 3: es may say 4.
+      expect(narrate).not.toMatch(/"\$rc_en" -eq 3 \] && \[ "\$rc_es" -eq 3/);
+    });
+
+    it(`${job}: both languages are mixed, and a Spanish cut is posted as Spanish`, () => {
+      const merge = stepWith(jobs()[job], 'bash video/mix-narration.sh');
+      expect(merge).toMatch(/for lang in en es; do/);
+      const post = stepWith(jobs()[job], 'scripts/post-video-social.ts');
+      expect(post).toMatch(/ES_FILE="video\/output\/watchboard-\$\{DATE\}(-progress)?-narrated-es\.mp4"/);
+      expect(post).toMatch(/post-video-social\.ts "\$ES_FILE" --lang es/);
+      // A Spanish failure fails the step, unless English already did.
+      expect(post).toMatch(/\[ "\$rc" -ne 0 \] \|\| rc=\$rc_es/);
+    });
+  }
+
+  it('the cron comment no longer claims 6 PM CDMX', () => {
+    expect(wf()).not.toMatch(/6 PM CDMX/);
+  });
+});
+
+describe('video/mix-narration.sh', () => {
+  const script = () => readFileSync('video/mix-narration.sh', 'utf8');
+
+  it('keeps the balance, drops amix\'s halving, and normalises to -14 LUFS in two passes', () => {
+    const s = script();
+    expect(s).toContain('[0:a]volume=0.4[music]');
+    expect(s).toContain('volume=0.9[narr]');
+    expect(s).toContain('amix=inputs=2:duration=first:normalize=0');
+    expect(s).toMatch(/TARGET_I=\$\{TARGET_I:--14\}/);
+    expect(s).toMatch(/TARGET_TP=\$\{TARGET_TP:--1\.5\}/);
+    expect(s).toMatch(/print_format=json/);
+    expect(s).toMatch(/measured_I=\$\{m_i\}/);
+  });
+
+  it('checks the loudness it produced, not just the exit code', () => {
+    const s = script();
+    expect(s).toMatch(/out_i=\$\(lufs "\$OUT"\)/);
+    expect(s).toMatch(/outside \$\{TARGET_I\} ± 1/);
+  });
+
+  const hasFfmpeg = spawnSync('ffmpeg', ['-version']).status === 0;
+
+  describe.skipIf(!hasFfmpeg)('on real audio', () => {
+    let dir: string;
+    const ff = (args: string[]) => {
+      const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], { cwd: dir });
+      if (r.status !== 0) throw new Error(r.stderr.toString());
+    };
+    const lufs = (file: string): number => {
+      const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-map', '0:a', '-af', 'ebur128', '-f', 'null', '-'], { cwd: dir });
+      const summary = r.stderr.toString().split('Summary:')[1] ?? '';
+      return Number(summary.match(/I:\s+(-?[\d.]+) LUFS/)![1]);
+    };
+
+    beforeAll(() => {
+      dir = mkdtempSync(join(tmpdir(), 'wb-mix-'));
+      // A 23 s brief at the measured production level (-21.4 LUFS), music
+      // ducked under a 3 s intro, and a voice track at about -19 LUFS.
+      ff(['-f', 'lavfi', '-i', 'color=c=black:s=64x114:r=30:d=23',
+        '-f', 'lavfi', '-i', "anoisesrc=color=pink:amplitude=0.6:d=23,lowpass=f=4000,volume='if(lt(t,3),0.05,1)':eval=frame",
+        '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', 'base.mp4']);
+      ff(['-f', 'lavfi', '-i', 'sine=f=180:d=17', '-f', 'lavfi', '-i', 'anoisesrc=color=white:amplitude=0.05:d=17',
+        '-filter_complex', "[0:a][1:a]amix=inputs=2,volume='4*(0.5+0.5*sin(2*PI*3*t))':eval=frame,aformat=channel_layouts=mono",
+        '-c:a', 'libmp3lame', '-b:a', '128k', 'narr.mp3']);
+    }, 60_000);
+    afterAll(() => rmSync(dir, { recursive: true, force: true }));
+
+    it('the old inline mix lands far below the target, the script on it', () => {
+      ff(['-i', 'base.mp4', '-i', 'narr.mp3', '-filter_complex',
+        '[0:a]volume=0.4[music];[1:a]adelay=delays=3000ms:all=1,volume=0.9[narr];[music][narr]amix=inputs=2:duration=first[out]',
+        '-map', '0:v', '-map', '[out]', '-c:v', 'copy', 'old.mp4']);
+      expect(lufs('old.mp4')).toBeLessThan(-20);
+
+      const r = spawnSync('bash', [resolve('video/mix-narration.sh'), 'base.mp4', 'narr.mp3', '3000', 'new.mp4'], { cwd: dir });
+      expect(r.status, r.stdout.toString() + r.stderr.toString()).toBe(0);
+      const i = lufs('new.mp4');
+      expect(i).toBeGreaterThanOrEqual(-15);
+      expect(i).toBeLessThanOrEqual(-13);
+      expect(r.stdout.toString()).toMatch(/voice sits [\d.]+ dB over the music/);
+    }, 60_000);
+
+    it('fails, and leaves no file, when there is nothing to mix', () => {
+      const r = spawnSync('bash', [resolve('video/mix-narration.sh'), 'base.mp4', 'missing.mp3', '0', 'bad.mp4'], { cwd: dir });
+      expect(r.status).toBe(1);
+      expect(r.stdout.toString()).toMatch(/::error::/);
+      expect(existsSync(join(dir, 'bad.mp4'))).toBe(false);
+    }, 60_000);
+  });
+});

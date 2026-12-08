@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { computeRelevanceScore, sortByRelevance, sortByActivity, ACTIVITY_WEIGHT, INTEREST_BONUS } from './relevance';
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { computeRelevanceScore, sortByRelevance, sortByActivity, snapshotTime, ACTIVITY_WEIGHT, INTEREST_BONUS } from './relevance';
 
 const NOW = new Date().toISOString();
 
@@ -63,5 +63,40 @@ describe('interests', () => {
     const followed = { slug: 'f', lastUpdated: NOW, activity: { score: 50 }, domain: 'conflict' };
     const interesting = { slug: 'i', lastUpdated: NOW, activity: { score: 50 }, domain: 'science' };
     expect(sortByRelevance([interesting, followed], ['f'], { domains: ['science'], regions: [] })[0].slug).toBe('f');
+  });
+});
+
+// F-02: the homepage stories are ranked on the server at build time and again
+// in the browser at hydration. Recency decays with the wall clock, so the same
+// pair can swap places between the two renders (React #418).
+describe('reference time', () => {
+  afterEach(() => { vi.useRealTimers(); });
+  const BUILD = Date.parse('2026-12-07T12:00:00Z');
+  const DAY = 86_400_000;
+  // Fresh but quieter vs. three days old but busier: fresh wins at BUILD,
+  // the busier one wins a day later once both recency terms have decayed.
+  const pair = [
+    { slug: 'fresh', lastUpdated: new Date(BUILD).toISOString(), activity: { score: 50 } },
+    { slug: 'busy', lastUpdated: new Date(BUILD - 3 * DAY).toISOString(), activity: { score: 80 } },
+  ];
+  const orderAt = (wallClock: number, now?: number) => {
+    vi.useFakeTimers({ now: wallClock });
+    return sortByRelevance(pair, [], undefined, now).map(t => t.slug);
+  };
+
+  it('the wall-clock order really does change with time (the hazard)', () => {
+    expect(orderAt(BUILD)).toEqual(['fresh', 'busy']);
+    expect(orderAt(BUILD + DAY)).toEqual(['busy', 'fresh']);
+  });
+  it('an explicit now makes the order independent of the wall clock', () => {
+    expect(orderAt(BUILD, BUILD)).toEqual(['fresh', 'busy']);
+    expect(orderAt(BUILD + DAY, BUILD)).toEqual(['fresh', 'busy']);
+    expect(orderAt(BUILD + 30 * DAY, BUILD)).toEqual(['fresh', 'busy']);
+  });
+  it('snapshotTime is the newest parseable lastUpdated, 0 when none', () => {
+    expect(snapshotTime(pair)).toBe(BUILD);
+    expect(snapshotTime([{ lastUpdated: 'not a date' }, { lastUpdated: '2026-01-02T00:00:00Z' }])).toBe(Date.parse('2026-01-02T00:00:00Z'));
+    expect(snapshotTime([])).toBe(0);
+    expect(snapshotTime([{ lastUpdated: '' }])).toBe(0);
   });
 });

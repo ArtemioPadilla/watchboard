@@ -85,6 +85,14 @@ jobs:
                    public/_hourly/alerts.json public/_hourly/gdacs.json public/_hourly/triage-log-[0-9]*.json; do
             [ -f "$f" ] && git add "$f"
           done
+          # Archives past ARCHIVE_RETENTION_WEEKS are deleted by the scan
+          # (src/lib/triage-log.ts). The loop above only stages files that
+          # exist, so stage the deletions too -- otherwise the pruned weeks
+          # stay committed and served, and the next checkout restores them.
+          # ls-files (not `git add -A <glob>`): a glob matching nothing is not
+          # an error here.
+          git ls-files -z --deleted -- 'public/_hourly/triage-log-[0-9]*.json' \
+            | xargs -0 -r git rm -q --cached --
           if ! git diff --cached --quiet; then
             # Verify the artefact, not the exit code: the alerts feed must be
             # in this commit with a timestamp from this run. Only after a

@@ -37,6 +37,17 @@ export const KpiSchema = z.object({
   }).optional(),
   trend: z.enum(['up', 'down', 'stable']).optional(),
   lastUpdated: z.string().optional(),
+  /**
+   * Marks a KPI whose value is pure calendar arithmetic ("Days of Conflict").
+   * Pages compute the value at build time (`deriveKpis` in day-count.ts) and
+   * the stored `value` is only a fallback. `from` is the tracker's
+   * `startDate` or an ISO date; `mode` `dayOf` counts the start as day 1,
+   * `daysSince` counts elapsed days.
+   */
+  dayCounter: z.object({
+    from: z.union([z.literal('startDate'), z.string().regex(/^-?\d{4,7}-\d{2}-\d{2}$/)]),
+    mode: z.enum(['dayOf', 'daysSince']).optional(),
+  }).optional(),
 });
 
 // ── Provenance ──

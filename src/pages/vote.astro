@@ -1,8 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import path from 'node:path';
+import { loadVoteTally } from '../lib/static-page-data';
 
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : base + '/';
@@ -42,18 +40,8 @@ const candidates: Candidate[] = [
   { slug: 'press-freedom', name: 'Press Freedom', tier: 4, category: 'Thematic', description: 'Journalist killings, internet shutdowns, regulatory chill.' },
 ];
 
-let tally: { lastUpdated: string; totalVotes: number; candidates: Array<{slug: string; votes: number; voters: string[]}> } = {
-  lastUpdated: '',
-  totalVotes: 0,
-  candidates: [],
-};
-
-try {
-  const tallyPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public/_tracker-votes/tally.json');
-  tally = JSON.parse(readFileSync(tallyPath, 'utf8'));
-} catch {
-  // No tally yet
-}
+// Resolved from the project root, not import.meta.url: see static-page-data.ts.
+const tally = loadVoteTally();
 
 const tallyMap = new Map(tally.candidates.map(c => [c.slug, c.votes]));
 const REPO = 'ArtemioPadilla/watchboard';

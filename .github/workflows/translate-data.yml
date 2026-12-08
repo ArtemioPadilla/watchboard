@@ -114,12 +114,28 @@ jobs:
             echo "Trackers to translate: $SLUGS"
           fi
 
-      - name: Translate data with Claude Code
+      # What to translate is decided here, not by the model: one entry per file
+      # whose English changed since *this locale* last accepted it. The hash
+      # file used to hold a single "locale" that every run overwrote, so a fr
+      # run marked es and pt as done (all 134 files said "fr" in Dec 2026).
+      # Format and migration: scripts/lib/translation-run.ts.
+      - name: Plan pending translations
+        id: plan
         if: steps.resolve.outputs.slugs != ''
+        run: |
+          npx tsx scripts/translation-run.ts plan \
+            --locale "${{ steps.resolve.outputs.locale }}" \
+            --slugs "${{ steps.resolve.outputs.slugs }}" \
+            --out "$RUNNER_TEMP/translation-plan.json"
+          cp "$RUNNER_TEMP/translation-plan.json" "$GITHUB_WORKSPACE/.translation-plan.json"
+
+      - name: Translate data with Claude Code
+        id: translate
+        if: steps.plan.outputs.pending_files != '' && steps.plan.outputs.pending_files != '0'
         uses: anthropics/claude-code-action@v1
         env:
           TRANSLATOR_LOCALE: ${{ steps.resolve.outputs.locale }}
-          TRACKER_SLUG: ${{ steps.resolve.outputs.slugs }}
+          TRACKER_SLUG: ${{ steps.plan.outputs.slugs }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: true
@@ -128,193 +144,100 @@ jobs:
             Your task: translate tracker data files into ${{ steps.resolve.outputs.locale }}.
 
             Target locale: ${{ steps.resolve.outputs.locale }}
-            Trackers to process: ${{ steps.resolve.outputs.slugs }}
+            Work list: .translation-plan.json (in the repository root)
 
-            STEP 1 — UNDERSTAND TRANSLATABLE FIELDS:
-            Read src/lib/translation-fields.ts to understand which fields are translatable.
-            Translate ALL files listed in TRANSLATABLE_FIELDS, not just Phase 1.
-            This includes: meta.json, kpis.json, timeline.json, casualties.json, econ.json, claims.json, political.json, map-points.json, strike-targets.json, retaliation.json, assets.json.
-            Also translate partitioned event files in data/events/*.json.
+            STEP 1 — READ THE WORK LIST AND THE FIELD SPEC:
+            Read .translation-plan.json. For each tracker it lists `files`: the
+            files under trackers/{slug}/data/ whose English changed since the
+            last ${{ steps.resolve.outputs.locale }} translation (or that have no translation yet), and
+            `pendingEvents`: how many data/events/*.json partitions are pending.
+            Only these need work. Trackers are ordered most visible first.
+            Read src/lib/translation-fields.ts for which fields are translatable
+            in each file. digests.json is also translatable: `title` and
+            `summary` of each entry.
 
-            STEP 2 — FOR EACH TRACKER SLUG listed above, perform these steps:
+            STEP 2 — WORK ORDER (you may run out of turns; what you finish is kept):
+            1. meta.json and kpis.json for every tracker in the list, in list order.
+            2. digests.json for every tracker in the list.
+            3. The other listed files (timeline.json, claims.json, …).
+            4. Event partitions (data/events/*.json), only if turns remain.
 
-            a) Read all translatable source data files from trackers/{slug}/data/.
-               If a file does not exist, skip it.
+            For each file, read trackers/{slug}/data/{file} and write the
+            translation to trackers/{slug}/data-${{ steps.resolve.outputs.locale }}/{file}
+            (events: data-${{ steps.resolve.outputs.locale }}/events/{date}.json). Create the directory if needed.
+            Always start from the CURRENT English file, never from an existing
+            translation — an existing translation may be months old and have
+            a different shape.
 
-            b) Check if trackers/{slug}/translation-hashes.json exists.
-               If yes, read it. It has this shape:
-               {
-                 "locale": "es",
-                 "hashes": {
-                   "meta.json": "<sha256 hex of source file content>",
-                   "kpis.json": "<sha256 hex of source file content>"
-                 }
-               }
-               For each file, compute the SHA256 hash of the current English source file content.
-               If the hash matches the stored hash, skip that file (no changes since last translation).
-               If the hash differs, or translation-hashes.json does not exist, translate the file.
+            Translation rules for meta.json — translate these fields:
+            - heroHeadline
+            - heroSubtitle
+            - dateline
+            - footerNote
+            - operationName
+            Copy ALL other fields (lastUpdated, dayCount, breaking, provenance, etc.) exactly as-is.
+            `lastUpdated` in particular must be the English value byte for byte:
+            the site serves a translation only while its lastUpdated is not older
+            than the English one.
 
-            c) For each file that needs translation, create the translated version.
-               The output path is: trackers/{slug}/data-${{ steps.resolve.outputs.locale }}/{filename}
-               For example: trackers/{slug}/data-es/meta.json
+            Translation rules for kpis.json — for each item in the array, translate:
+            - label
+            - contestNote (if present)
+            - deltaNote (if present)
+            Copy ALL other fields (id, value, color, source, contested, delta, deltaDetail, trend, lastUpdated, tier) exactly as-is.
 
-               Translation rules for meta.json — translate these fields:
-               - heroHeadline
-               - heroSubtitle
-               - dateline
-               - footerNote
-               - operationName
-               Copy ALL other fields (lastUpdated, dayCount, etc.) exactly as-is.
+            Translation rules for digests.json — translate `title` and `summary`
+            of each entry, copy every other field. Keep the English order
+            (newest first). You may stop early and leave out the OLDEST entries
+            at the end, but never skip, reorder or add an entry.
 
-               Translation rules for kpis.json — for each item in the array, translate:
-               - label
-               - contestNote (if present)
-               - deltaNote (if present)
-               Copy ALL other fields (id, value, color, source, contested, delta, trend, lastUpdated, tier) exactly as-is.
+            Translation quality guidelines:
+            - Use professional Latin American Spanish (not Spain/Castilian)
+            - Keep proper nouns in original form (names of people, operations, places)
+            - Keep organization names and acronyms untranslated (Reuters, AP, BBC, IAEA, UN, NATO, HRANA, IDF, IRGC, etc.)
+            - Keep source names untranslated (they appear in 'source' field which you are NOT translating)
+            - Preserve HTML tags (like <br>) exactly as-is
+            - Maintain the exact same JSON structure and field order
+            - Output valid, pretty-printed JSON (2-space indent)
 
-               Translation quality guidelines:
-               - Use professional Latin American Spanish (not Spain/Castilian)
-               - Keep proper nouns in original form (names of people, operations, places)
-               - Keep organization names and acronyms untranslated (Reuters, AP, BBC, IAEA, UN, NATO, HRANA, IDF, IRGC, etc.)
-               - Keep source names untranslated (they appear in 'source' field which you are NOT translating)
-               - Preserve HTML tags (like <br>) exactly as-is
-               - Maintain the exact same JSON structure and field order
-               - Output valid, pretty-printed JSON (2-space indent)
-
-            d) After translating, update trackers/{slug}/translation-hashes.json with:
-               {
-                 "locale": "${{ steps.resolve.outputs.locale }}",
-                 "lastTranslated": "<current ISO timestamp>",
-                 "hashes": {
-                   "meta.json": "<sha256 of current English meta.json>",
-                   "kpis.json": "<sha256 of current English kpis.json>"
-                 }
-               }
-
-            STEP 3 — VERIFY:
-            After processing all trackers, read back each translated file to confirm valid JSON.
+            HOW YOUR OUTPUT IS CHECKED (per tracker, by the workflow):
+            A translated file must be the English file with only the translatable
+            strings changed: same keys, same array lengths, every other value
+            identical, and valid against the site's schema. If any file you
+            changed for a tracker fails, ALL of your changes to that tracker are
+            discarded; other trackers are unaffected. So a tracker you cannot
+            finish correctly is better left untouched.
 
             IMPORTANT RULES:
+            - Do NOT read or write translation-hashes.json — the workflow records
+              what was translated after validating it. Edits to it are discarded.
+            - Do NOT modify any English file under trackers/*/data/, or any other
+              locale's data-*/ directory. Such edits are discarded.
             - Do NOT translate source names, organization names, or acronyms
-            - Do NOT modify any source (English) data files
             - Do NOT commit or push — the workflow handles that
-            - If a tracker has no data files (meta.json/kpis.json), skip it silently
-            - Create the data-{locale}/ directory if it does not exist
           claude_args: "--max-turns 50 --dangerously-skip-permissions"
 
-      - name: Check for changes
-        id: changes
-        run: |
-          echo "=== Git status ==="
-          git status --short trackers/
-          git add trackers/
-          echo "=== Staged changes ==="
-          git diff --cached --name-only trackers/
-          if git diff --cached --quiet trackers/; then
-            echo "changed=false" >> $GITHUB_OUTPUT
-            echo "No translation changes detected"
-          else
-            echo "changed=true" >> $GITHUB_OUTPUT
-            echo "Translation changes detected, will commit"
-          fi
-
-      - name: Validate translated JSON syntax
-        id: json_check
-        if: steps.changes.outputs.changed == 'true'
-        run: |
-          echo "=== Validating translated JSON syntax ==="
-          LOCALE="${{ steps.resolve.outputs.locale }}"
-          invalid=0
-          while IFS= read -r f; do
-            if ! node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" 2>/dev/null; then
-              echo "INVALID JSON: $f"
-              invalid=$((invalid + 1))
-            fi
-          done < <(find trackers -path "*/data-${LOCALE}/*.json" -type f)
-          # Also validate translation-hashes.json files
-          while IFS= read -r f; do
-            if ! node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" 2>/dev/null; then
-              echo "INVALID JSON: $f"
-              invalid=$((invalid + 1))
-            fi
-          done < <(find trackers -name 'translation-hashes.json' -type f)
-          if [ "$invalid" -gt 0 ]; then
-            echo "valid=false" >> $GITHUB_OUTPUT
-            echo "$invalid JSON file(s) failed syntax validation — skipping commit"
-          else
-            echo "valid=true" >> $GITHUB_OUTPUT
-            echo "All translated JSON files have valid syntax"
-          fi
-
-      - name: Validate translated data structure
+      # Judged per tracker, on the files this run changed. This used to be two
+      # bash loops over every data-{locale}/ in the repo, all or nothing: April
+      # files missing `breaking` failed every time, `valid=false` skipped the
+      # commit, and the job went green having published nothing (the 4 and 7
+      # December 2026 runs translated 30+ files each and discarded them).
+      #
+      # Runs even when the translate step failed (turn limit, quota): what was
+      # finished is still published, and the failed step keeps the job red.
+      - name: Validate per tracker and record hashes
         id: validate
-        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        if: ${{ !cancelled() && steps.plan.outputs.pending_files != '' && steps.plan.outputs.pending_files != '0' }}
         run: |
-          echo "=== Validating translated data matches source structure ==="
-          LOCALE="${{ steps.resolve.outputs.locale }}"
-          failures=0
-          for dir in trackers/*/data-${LOCALE}; do
-            SLUG=$(basename "$(dirname "$dir")")
-            SRC_DIR="trackers/${SLUG}/data"
-            echo "--- Checking ${SLUG} (${LOCALE}) ---"
-
-            # Validate meta.json structure matches source
-            if [ -f "$dir/meta.json" ] && [ -f "$SRC_DIR/meta.json" ]; then
-              node -e "
-                const src = JSON.parse(require('fs').readFileSync('$SRC_DIR/meta.json','utf8'));
-                const tr = JSON.parse(require('fs').readFileSync('$dir/meta.json','utf8'));
-                const srcKeys = Object.keys(src).sort().join(',');
-                const trKeys = Object.keys(tr).sort().join(',');
-                if (srcKeys !== trKeys) {
-                  console.error('  MISMATCH meta.json keys: source=[' + srcKeys + '] translated=[' + trKeys + ']');
-                  process.exit(1);
-                }
-                // Non-translatable fields must be identical
-                const preserve = ['dayCount', 'lastUpdated'];
-                for (const k of preserve) {
-                  if (src[k] !== undefined && JSON.stringify(src[k]) !== JSON.stringify(tr[k])) {
-                    console.error('  MISMATCH meta.json preserved field: ' + k);
-                    process.exit(1);
-                  }
-                }
-                console.log('  OK meta.json');
-              " || failures=$((failures + 1))
-            fi
-
-            # Validate kpis.json structure matches source
-            if [ -f "$dir/kpis.json" ] && [ -f "$SRC_DIR/kpis.json" ]; then
-              node -e "
-                const src = JSON.parse(require('fs').readFileSync('$SRC_DIR/kpis.json','utf8'));
-                const tr = JSON.parse(require('fs').readFileSync('$dir/kpis.json','utf8'));
-                if (src.length !== tr.length) {
-                  console.error('  MISMATCH kpis.json array length: source=' + src.length + ' translated=' + tr.length);
-                  process.exit(1);
-                }
-                // Verify preserved fields for each KPI
-                const preserve = ['id', 'value', 'color', 'source', 'contested', 'delta', 'trend', 'lastUpdated', 'tier'];
-                for (let i = 0; i < src.length; i++) {
-                  for (const k of preserve) {
-                    if (src[i][k] !== undefined && JSON.stringify(src[i][k]) !== JSON.stringify(tr[i][k])) {
-                      console.error('  MISMATCH kpis.json[' + i + '].' + k + ': source=' + JSON.stringify(src[i][k]) + ' translated=' + JSON.stringify(tr[i][k]));
-                      process.exit(1);
-                    }
-                  }
-                }
-                console.log('  OK kpis.json (' + tr.length + ' items)');
-              " || failures=$((failures + 1))
-            fi
-          done
-
-          if [ "$failures" -gt 0 ]; then
-            echo "valid=false" >> $GITHUB_OUTPUT
-            echo "$failures file(s) failed structure validation — skipping commit"
-          else
-            echo "valid=true" >> $GITHUB_OUTPUT
-            echo "All translated files match source structure"
-          fi
+          rm -f .translation-plan.json
+          npx tsx scripts/translation-run.ts validate \
+            --locale "${{ steps.resolve.outputs.locale }}" \
+            --report "$RUNNER_TEMP/translation-report.json" \
+            --stage "$RUNNER_TEMP/translation-stage.txt"
 
       - name: Commit and push
-        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true' && steps.validate.outputs.valid == 'true'
+        id: push
+        if: ${{ !cancelled() && steps.validate.outputs.published != '' && steps.validate.outputs.published != '0' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -323,8 +246,21 @@ jobs:
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add trackers/
-          git commit -m "chore(i18n): translate tracker data to ${LOCALE} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          # Stage exactly what validation accepted. Everything else it found
+          # has already been put back, but staging by list means a stray file
+          # can never ride along.
+          git --literal-pathspecs add --pathspec-from-file="$RUNNER_TEMP/translation-stage.txt" --pathspec-file-nul
+          STAGED=$(git diff --cached --name-only | wc -l)
+          EXPECTED=$(tr -cd '\0' < "$RUNNER_TEMP/translation-stage.txt" | wc -c)
+          echo "Staged $STAGED file(s); validation accepted $EXPECTED path(s)"
+          if [ "$STAGED" -eq 0 ]; then
+            echo "::error::validation accepted ${{ steps.validate.outputs.published }} tracker(s) but nothing was staged"
+            exit 1
+          fi
+          TRACKERS=$(node -e "const r=require(process.argv[1]);console.log(r.published.map(t=>t.slug).join(' '))" "$RUNNER_TEMP/translation-report.json")
+          git commit -q -m "chore(i18n): translate tracker data to ${LOCALE} $(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            -m "Published (${{ steps.validate.outputs.published }}): ${TRACKERS}" \
+            -m "Rejected: ${{ steps.validate.outputs.rejected }} (see the run summary)"
           # Retry up to 3 times in case remote has new commits
           pushed=false
           for i in 1 2 3; do
@@ -339,40 +275,41 @@ jobs:
             echo "::error::Failed to push translated tracker data after 3 attempts"
             exit 1
           fi
+          # Verify the artefact, not the exit code: the commit is on the remote.
+          git fetch -q origin "$GITHUB_REF_NAME"
+          if ! git merge-base --is-ancestor HEAD FETCH_HEAD; then
+            echo "::error::push reported success but HEAD is not on origin/$GITHUB_REF_NAME"
+            exit 1
+          fi
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # The step that makes a bad run red. A rejected tracker fails the job even
+      # when others were published; so does a run with pending work that
+      # published nothing. The alert below fires on either.
+      - name: Gate
+        if: ${{ !cancelled() && steps.plan.outputs.pending_files != '' && steps.plan.outputs.pending_files != '0' }}
+        run: |
+          npx tsx scripts/translation-run.ts gate \
+            --report "$RUNNER_TEMP/translation-report.json" \
+            --pending "${{ steps.plan.outputs.pending_files }}" \
+            --pushed "${{ steps.push.outputs.pushed || 'false' }}"
 
       - name: Job summary
         if: always()
         run: |
           LOCALE="${{ steps.resolve.outputs.locale || 'es' }}"
-          echo "## Translation Report" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**Date**: $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> $GITHUB_STEP_SUMMARY
-          echo "**Locale**: ${LOCALE}" >> $GITHUB_STEP_SUMMARY
-          echo "**Trackers**: ${{ steps.resolve.outputs.slugs || 'none' }}" >> $GITHUB_STEP_SUMMARY
-          echo "**Changes detected**: ${{ steps.changes.outputs.changed || 'false' }}" >> $GITHUB_STEP_SUMMARY
-          echo "**JSON valid**: ${{ steps.json_check.outputs.valid || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
-          echo "**Structure valid**: ${{ steps.validate.outputs.valid || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-
-          # Translation inventory
-          echo "### Translation Inventory (${LOCALE})" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "| Tracker | meta.json | kpis.json | Hashes |" >> $GITHUB_STEP_SUMMARY
-          echo "|---------|-----------|-----------|--------|" >> $GITHUB_STEP_SUMMARY
-          for dir in trackers/*/; do
-            SLUG=$(basename "$dir")
-            [ ! -d "$dir/data" ] && continue
-            META="--"
-            KPIS="--"
-            HASH="--"
-            [ -f "$dir/data-${LOCALE}/meta.json" ] && META="Yes"
-            [ -f "$dir/data-${LOCALE}/kpis.json" ] && KPIS="Yes"
-            [ -f "$dir/translation-hashes.json" ] && HASH="Yes"
-            # Only show trackers that have translations
-            if [ "$META" = "Yes" ] || [ "$KPIS" = "Yes" ]; then
-              echo "| $SLUG | $META | $KPIS | $HASH |" >> $GITHUB_STEP_SUMMARY
-            fi
-          done
+          {
+            echo "## Translation Report"
+            echo ""
+            echo "**Date**: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "**Locale**: ${LOCALE}"
+            echo "**Pending before the run**: ${{ steps.plan.outputs.pending_files || '0' }} file(s) in ${{ steps.plan.outputs.pending_trackers || '0' }} tracker(s)"
+            echo "**Published**: ${{ steps.validate.outputs.published || '0' }} tracker(s) · **Rejected**: ${{ steps.validate.outputs.rejected || '0' }} · **Pushed**: ${{ steps.push.outputs.pushed || 'false' }}"
+            echo ""
+            echo "### Translation Inventory (${LOCALE})"
+            echo ""
+            npx tsx scripts/translation-run.ts inventory --locale "$LOCALE"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       # Nothing told anyone when this stopped. The 14 April 2026 run died with
       # `Claude Code returned an error result: You've hit your limit · resets
@@ -391,4 +328,4 @@ jobs:
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: |
           bash scripts/ci/ops-alert.sh \
-            "⚠️ Translation run failed (${{ github.event.inputs.locale || 'es' }}, ${{ github.event.inputs.tracker_slug || 'all' }}). The locale stops moving silently — every page still renders. Check the run, and scripts/check-translation-freshness.ts for how far behind it now is."
+            "⚠️ Translation run failed (${{ steps.resolve.outputs.locale || github.event.inputs.locale || '?' }}, ${{ github.event.inputs.tracker_slug || 'all' }}): ${{ steps.validate.outputs.published || '0' }} tracker(s) published, ${{ steps.validate.outputs.rejected || '0' }} rejected, ${{ steps.plan.outputs.pending_files || '?' }} file(s) were pending. The locale stops moving silently — every page still renders. Check the run summary, and scripts/check-translation-freshness.ts for how far behind it now is."

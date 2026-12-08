@@ -35,6 +35,12 @@ export interface BreakingData {
   date: string;
   trackers: BreakingTracker[];
   totalTrackers?: number;
+  /**
+   * Set when there was too little new to brief (see MIN_ITEMS in
+   * fetch-breaking.ts): `trackers` is empty and render.ts exits with
+   * SKIP_EXIT_CODE instead of rendering — never with sample data.
+   */
+  skipped?: string;
   title?: string;
   subtitle?: string;
 }

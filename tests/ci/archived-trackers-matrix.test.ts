@@ -1,9 +1,9 @@
 /**
  * Archived trackers (E7-01) must never reach the nightly or the hourly update
- * matrix. Both gates live as inline scripts in workflow YAML, so these tests
- * extract the real step script and run it against a fixture trackers/ tree:
- * a string match on the YAML would keep passing after the check stopped
- * working.
+ * matrix. The nightly gate is an inline script in workflow YAML and the hourly
+ * one is scripts/ci/parse-triage-plan.ts; both run here against a fixture
+ * trackers/ tree, because a string match would keep passing after the check
+ * stopped working.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
@@ -65,25 +65,24 @@ describe('nightly resolve (update-data.yml)', () => {
   });
 });
 
-describe('hourly triage parse (hourly-scan.yml)', () => {
+describe('hourly triage parse (scripts/ci/parse-triage-plan.ts)', () => {
   function runParse(plan: unknown) {
-    const step = stepRun('hourly-scan.yml', 'Parse triage results');
-    const m = step.match(/node -e "\n([\s\S]*?)\n\s*" >> "\$GITHUB_OUTPUT"/);
-    if (!m) throw new Error('node -e script not found in Parse triage results');
-    // bash passes a double-quoted string through unchanged only when it holds
-    // none of these; if one appears, this test must learn to expand it.
-    expect(m[1]).not.toMatch(/[$`\\"]/);
+    // The step must still call the CLI tested here.
+    expect(stepRun('hourly-scan.yml', 'Parse triage results')).toContain('scripts/ci/parse-triage-plan.ts');
     const planPath = join(root, 'plan.json');
     const triagePath = join(root, 'triage-plan.json');
-    expect(m[1]).toContain("'/tmp/hourly-action-plan.json'");
-    expect(m[1]).toContain("'/tmp/triage-plan.json'");
-    const js = m[1]
-      .replaceAll("'/tmp/hourly-action-plan.json'", JSON.stringify(planPath))
-      .replaceAll("'/tmp/triage-plan.json'", JSON.stringify(triagePath));
+    const out = join(root, 'gh-output');
     writeFileSync(planPath, JSON.stringify(plan));
-    const r = spawnSync(process.execPath, ['-e', js], { cwd: root, encoding: 'utf8' });
+    writeFileSync(out, '');
+    const tsx = join(process.cwd(), 'node_modules', '.bin', 'tsx');
+    const cli = join(process.cwd(), 'scripts', 'ci', 'parse-triage-plan.ts');
+    const r = spawnSync(tsx, [cli, planPath, triagePath], {
+      cwd: root,
+      env: { ...process.env, GITHUB_OUTPUT: out },
+      encoding: 'utf8',
+    });
     expect(r.status, r.stderr).toBe(0);
-    return { stdout: r.stdout, stderr: r.stderr, entries: JSON.parse(readFileSync(triagePath, 'utf8')) };
+    return { output: readFileSync(out, 'utf8'), stderr: r.stderr, entries: JSON.parse(readFileSync(triagePath, 'utf8')) };
   }
 
   const ev = { summary: 's', sources: ['https://example.org/a'], timestamp: '2026-12-08T00:00:00Z' };
@@ -104,15 +103,15 @@ describe('hourly triage parse (hourly-scan.yml)', () => {
     expect(stderr).toContain('no-such-tracker');
   });
 
-  it('writes only name=value lines to stdout (it is appended to GITHUB_OUTPUT)', () => {
-    const { stdout } = runParse({
+  it('writes only name=value lines to GITHUB_OUTPUT', () => {
+    const { output } = runParse({
       updates: [
         { tracker: 'done-one', events: [ev] },
         { tracker: 'no-such-tracker', events: [ev] },
       ],
       newTrackers: [],
     });
-    const lines = stdout.trim().split('\n');
+    const lines = output.trim().split('\n');
     for (const l of lines) expect(l).toMatch(/^[a-z_]+=/);
     expect(lines).toContain('has_actions=false');
   });

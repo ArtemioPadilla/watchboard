@@ -53,14 +53,26 @@ jobs:
 
       # ── Retire first, so a stale finding cannot be counted as "already
       # filed" and block a fresh report of the same area.
-      - name: Retire findings whose file is gone
+      # Also closes open findings that duplicate an older open one.
+      - name: Retire findings whose file is gone, and duplicates
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx tsx scripts/self-review-retire.ts
+        run: |
+          npx tsx scripts/self-review-retire.ts --result-file /tmp/self-review-retired.json \
+            ${{ github.event.inputs.dry_run == 'true' && '--dry-run' || '' }}
 
+      # The dispatch input goes through env, never into the script text: it is
+      # free text typed into a form.
       - name: Pick the dimension that is due
         id: pick
-        run: npx tsx scripts/self-review-pick.ts
+        env:
+          FORCE_DIMENSION: ${{ github.event.inputs.dimension }}
+        run: |
+          if [ -n "$FORCE_DIMENSION" ]; then
+            npx tsx scripts/self-review-pick.ts --force "$FORCE_DIMENSION"
+          else
+            npx tsx scripts/self-review-pick.ts
+          fi
 
       - name: Analyse
         if: steps.pick.outputs.due == 'true'
@@ -113,24 +125,50 @@ jobs:
             --max "${{ steps.pick.outputs.max_findings }}" \
             --agent-result "${{ steps.analyse.outcome }}" \
             --findings-file /tmp/self-review-findings.json \
+            --result-file /tmp/self-review-result.json \
             ${{ github.event.inputs.dry_run == 'true' && '--dry-run' || '' }}
 
+      # `git diff --quiet` was the guard here, and it ignores untracked files:
+      # state.json did not exist yet, so the guard always said "unchanged",
+      # nothing was ever committed, and every run picked silent-failure again
+      # (#374, #380, #394 — the self-review reporting its own bug three
+      # times). `git status --porcelain` sees an untracked file; the commit is
+      # then checked to contain state.json before anything is pushed.
       - name: Record the run
+        id: record
         if: steps.pick.outputs.due == 'true' && github.event.inputs.dry_run != 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # push-state.sh alerts the PRIVATE ops chat on a final push failure;
+          # TELEGRAM_CHANNEL_ID is passed only so it can refuse the public one.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PUSH_STATE_HINT: "self-review/state.json did not reach main — the next run repeats this dimension unless it is committed by hand."
         run: |
+          echo "committed=false" >> "$GITHUB_OUTPUT"
           npx tsx scripts/self-review-stamp.ts
-          if git diff --quiet -- self-review/state.json; then
-            echo "::warning::state.json unchanged — the next run would repeat this dimension"
-            exit 0
+          if [ -z "$(git status --porcelain -- self-review/state.json)" ]; then
+            echo "::error::self-review/state.json unchanged after stamping — the next run would repeat this dimension"
+            exit 1
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # reports/ too: self-review-file.ts writes one every run, and
           # committing only state.json would throw them away while the step
           # still went green.
-          git add self-review/state.json self-review/reports
+          git add self-review/state.json
+          if [ -d self-review/reports ]; then git add self-review/reports; fi
           git commit -m "chore(self-review): ran ${{ steps.pick.outputs.id }} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          git push
+          if ! git show --name-only --format= HEAD | grep -qx 'self-review/state.json'; then
+            echo "::error::the commit does not contain self-review/state.json"
+            exit 1
+          fi
+          # Rebase + retry + backoff: fourteen bots push to main, and a plain
+          # `git push` loses the race and drops the state.
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+          bash scripts/ci/push-state.sh self-review-state 5
+          echo "committed=true" >> "$GITHUB_OUTPUT"
 
       # ── The filing step treats an empty payload as "zero findings", which is
       # a legitimate result for a dimension — so a permanently broken agent
@@ -143,3 +181,24 @@ jobs:
           echo "::error::The analysis step failed, so this run filed nothing on its own merits."
           echo "Zero findings from a failed agent step is not evidence of a clean repo."
           exit 1
+
+      # ── Weekly, whatever happened above (including "nothing due"), so the
+      # backlog lands where alerts are already read. Private ops chat only.
+      # Missing Telegram secrets: ops-alert.sh warns and exits 0.
+      - name: Weekly summary to the ops chat
+        if: ${{ !cancelled() && github.event.inputs.dry_run != 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          DIMENSION: ${{ steps.pick.outputs.due == 'true' && steps.pick.outputs.id || '' }}
+          AGENT_RESULT: ${{ steps.analyse.outcome }}
+          STATE_COMMITTED: ${{ steps.record.outputs.committed }}
+        run: |
+          npx tsx scripts/self-review-notify.ts \
+            --dimension "$DIMENSION" \
+            --agent-result "$AGENT_RESULT" \
+            --state-committed "$STATE_COMMITTED" \
+            --file-result /tmp/self-review-result.json \
+            --retire-result /tmp/self-review-retired.json

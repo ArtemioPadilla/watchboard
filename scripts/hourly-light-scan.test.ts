@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { alertAndRecord, postTelegram, sendOpsAlert } from './hourly-light-scan';
 
 const empty = () => ({ seen: [], alerted: [], telegramFailed: [] }) as never;
@@ -116,5 +116,85 @@ describe('sendOpsAlert', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     expect(await sendOpsAlert('hi', { env, fetchImpl })).toBe(false);
     expect(fetchImpl).not.toHaveBeenCalled();
+  });
+});
+
+describe('light RSS feeds: real publication date (P-06)', () => {
+  const NOW = new Date('2026-12-08T12:00:00Z');
+  const feed = { url: 'https://example.test/rss', tier: 2 as const, source: 'bbc' };
+  const rss = (items: string) => `<?xml version="1.0"?><rss><channel><title>x</title>${items}</channel></rss>`;
+  const item = (title: string, pubDate?: string) =>
+    `<item><title>${title}</title><link>https://example.test/${encodeURIComponent(title)}</link>${pubDate ? `<pubDate>${pubDate}</pubDate>` : ''}</item>`;
+
+  it('stamps candidates with pubDate and drops stale and undated items', async () => {
+    const { parseLightFeedItems } = await import('./hourly-light-scan');
+    const skipped = {};
+    const out = parseLightFeedItems(rss([
+      item('Fresh', 'Tue, 08 Dec 2026 10:30:00 GMT'),
+      item('Last week', 'Tue, 01 Dec 2026 10:30:00 GMT'),
+      item('Undated'),
+    ].join('')), feed, NOW, skipped);
+    expect(out.map((c) => [c.title, c.timestamp])).toEqual([['Fresh', '2026-12-08T10:30:00.000Z']]);
+    expect(skipped).toEqual({ 'too-old': 1, undated: 1 });
+  });
+
+  it('reads Atom published dates and href links, and single-item feeds', async () => {
+    const { parseLightFeedItems } = await import('./hourly-light-scan');
+    const atom = `<feed><entry><title>Atom item</title><link href="https://example.test/a"/><published>2026-12-08T09:00:00Z</published></entry></feed>`;
+    expect(parseLightFeedItems(atom, feed, NOW).map((c) => [c.url, c.timestamp]))
+      .toEqual([['https://example.test/a', '2026-12-08T09:00:00.000Z']]);
+  });
+
+  it('no longer polls the dead Reuters RSS feed', async () => {
+    const { pollLightFeeds } = await import('./hourly-light-scan');
+    const urls: string[] = [];
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    await pollLightFeeds({ now: NOW, fetchImpl: async (u) => { urls.push(u); return new Response(rss('')); } });
+    expect(urls.length).toBeGreaterThan(0);
+    expect(urls.filter((u) => /reuters/i.test(u))).toEqual([]);
+  });
+});
+
+describe('light RSS feeds: timeouts (P-07)', () => {
+  const NOW = new Date('2026-12-08T12:00:00Z');
+  const feeds = [
+    { url: 'https://hangs.test/rss', tier: 2 as const, source: 'hangs' },
+    { url: 'https://ok.test/rss', tier: 2 as const, source: 'ok' },
+  ];
+  const okXml = `<rss><channel><item><title>Fresh item</title><link>https://ok.test/1</link><pubDate>Tue, 08 Dec 2026 11:00:00 GMT</pubDate></item></channel></rss>`;
+  afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
+
+  it('a feed that never answers ends within the 15 s budget (< 16 s) and the other feeds are processed', async () => {
+    const { pollLightFeeds } = await import('./hourly-light-scan');
+    const { SOURCE_FETCH_TIMEOUT_MS } = await import('./hourly-types');
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+    const start = Date.now();
+    let done = false;
+    // Never resolves and ignores the abort signal: the worst case.
+    const fetchImpl = async (u: string) => (u.startsWith('https://hangs') ? new Promise<Response>(() => {}) : new Response(okXml));
+    const p = pollLightFeeds({ feeds, fetchImpl, now: NOW }).then((r) => { done = true; return r; });
+    await vi.advanceTimersByTimeAsync(SOURCE_FETCH_TIMEOUT_MS - 1);
+    expect(done).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    const out = await p;
+    expect(Date.now() - start).toBeLessThan(16_000);
+    expect(out.map((c) => c.url)).toEqual(['https://ok.test/1']);
+    expect(warn.mock.calls.map((c) => c.join(' ')).join('\n')).toMatch(/hangs.test.*timed out after 15000 ms/);
+  });
+
+  it('a body that stalls after the headers is also cut off (real timers)', async () => {
+    const { pollLightFeeds } = await import('./hourly-light-scan');
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const stalled = new Response(new ReadableStream({ start() { /* never enqueues, never closes */ } }));
+    const start = Date.now();
+    const out = await pollLightFeeds({
+      feeds, now: NOW, timeoutMs: 100,
+      fetchImpl: async (u) => (u.startsWith('https://hangs') ? stalled : new Response(okXml)),
+    });
+    expect(Date.now() - start).toBeLessThan(2_000);
+    expect(out.map((c) => c.url)).toEqual(['https://ok.test/1']);
   });
 });

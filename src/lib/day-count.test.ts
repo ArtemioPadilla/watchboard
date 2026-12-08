@@ -1,0 +1,166 @@
+import { describe, it, expect } from 'vitest';
+import {
+  computeDayCount,
+  computeDaysSince,
+  deriveDateline,
+  deriveKpis,
+  deriveMeta,
+  utcDayIndexOfIsoDate,
+} from './day-count';
+import { KpiSchema, type KpiItem } from './schemas';
+
+// The day the 2026-12 review found iran-conflict on "Day 255" with a KPI of 210.
+const NOW = new Date('2026-12-08T14:00:00Z');
+
+describe('computeDayCount', () => {
+  it('counts the start date as day 1', () => {
+    expect(computeDayCount('2026-12-08', NOW)).toBe(1);
+    expect(computeDayCount('2026-12-07', NOW)).toBe(2);
+  });
+
+  it('gives iran-conflict its real day on 8 Dec 2026', () => {
+    // Feb 28 → Dec 8 is 283 days elapsed; Feb 28 itself was Day 1.
+    // Consistent with the corpus: "Jun 18 (Day 111)", "Nov 9" = Day 255.
+    expect(computeDayCount('2026-02-28', NOW)).toBe(284);
+    expect(computeDayCount('2026-02-28', new Date('2026-06-18T23:59:59Z'))).toBe(111);
+    expect(computeDayCount('2026-02-28', new Date('2026-11-09T00:00:00Z'))).toBe(255);
+  });
+
+  it('does not depend on the time of day', () => {
+    expect(computeDayCount('2026-02-28', new Date('2026-12-08T00:00:00Z'))).toBe(284);
+    expect(computeDayCount('2026-02-28', new Date('2026-12-08T23:59:59.999Z'))).toBe(284);
+  });
+
+  it('stops at an end date that has passed', () => {
+    expect(computeDayCount('1939-09-01', NOW, '1945-09-02')).toBe(2194);
+    expect(computeDayCount('2026-12-01', NOW, '2027-01-01')).toBe(8);
+  });
+
+  it('returns null for a future or unparseable start', () => {
+    expect(computeDayCount('2027-01-01', NOW)).toBeNull();
+    expect(computeDayCount('soon', NOW)).toBeNull();
+    expect(computeDayCount('-2500000-01-01', NOW)).toBeNull(); // outside Date range
+  });
+
+  it('handles negative and two-digit years without the Date.UTC 1900 shift', () => {
+    expect(utcDayIndexOfIsoDate('0009-01-01')).toBeLessThan(utcDayIndexOfIsoDate('0927-01-01')!);
+    expect(utcDayIndexOfIsoDate('-0550-01-01')).toBeLessThan(utcDayIndexOfIsoDate('0009-01-01')!);
+    expect(computeDayCount('0009-01-01', NOW)).toBeGreaterThan(700_000);
+  });
+});
+
+describe('computeDaysSince', () => {
+  it('counts elapsed days', () => {
+    expect(computeDaysSince('2026-12-08', NOW)).toBe(0);
+    expect(computeDaysSince('2021-02-01', new Date('2026-09-23T10:00:00Z'))).toBe(2060);
+    expect(computeDaysSince('2027-01-01', NOW)).toBeNull();
+  });
+});
+
+describe('deriveDateline', () => {
+  const iran = { startDate: '2026-02-28', lastUpdated: '2026-12-07T18:00:00Z' };
+
+  it('recomputes "Day N — date" for today, keeping its case', () => {
+    expect(deriveDateline({ ...iran, dateline: 'Day 255 — November 9, 2026' }, NOW))
+      .toBe('Day 284 — December 8, 2026');
+    expect(deriveDateline({ ...iran, dateline: 'DAY 255 — NOVEMBER 9, 2026' }, NOW))
+      .toBe('DAY 284 — DECEMBER 8, 2026');
+  });
+
+  it('keeps the legacy suffix but drops a headline pinned to the old date', () => {
+    expect(deriveDateline({ ...iran, dateline: 'DAY 12 — OCTOBER 1, 2026 — SITUATION REPORT' }, NOW))
+      .toBe('DAY 284 — DECEMBER 8, 2026 — SITUATION REPORT');
+    expect(deriveDateline({
+      startDate: '2014-09-26',
+      dateline: 'DAY 4382 — OCTOBER 2026 — GOVERNMENT REPORT PRESENTED WITHOUT PARENTS, FAMILIES MARCH ON 12TH ANNIVERSARY',
+    }, NOW)).toBe('DAY 4,457 — DECEMBER 8, 2026');
+  });
+
+  it('formats thousands like the rest of the site', () => {
+    expect(deriveDateline({ startDate: '2022-02-24', dateline: 'Day 1,675 — Sep 25', lastUpdated: '' }, NOW))
+      .toBe('Day 1,749 — December 8, 2026');
+  });
+
+  it('uses the end date for a finished period', () => {
+    expect(deriveDateline({ startDate: '2026-11-01', endDate: '2026-11-10', dateline: 'Day 3 — November 3, 2026' }, NOW))
+      .toBe('Day 10 — November 10, 2026');
+  });
+
+  it('moves a bare date to the day of lastUpdated', () => {
+    expect(deriveDateline({ ...iran, dateline: '17 SEP 2026' }, NOW)).toBe('07 DEC 2026');
+    expect(deriveDateline({ ...iran, dateline: '9 SEP 2026' }, NOW)).toBe('7 DEC 2026');
+    expect(deriveDateline({ ...iran, dateline: 'November 9, 2026' }, NOW)).toBe('December 7, 2026');
+  });
+
+  it('leaves editorial datelines alone', () => {
+    for (const dateline of [
+      'Kabul, Afghanistan — October 7, 2001–Present',
+      'Americas — October 1492–c.1900',
+      'Budapest / Brussels',
+      '',
+    ]) {
+      expect(deriveDateline({ ...iran, dateline }, NOW)).toBe(dateline);
+    }
+  });
+
+  it('keeps the stored dateline when it cannot compute one', () => {
+    expect(deriveDateline({ startDate: 'nope', dateline: 'Day 3 — May 1, 2026' }, NOW)).toBe('Day 3 — May 1, 2026');
+    expect(deriveDateline({ startDate: '2026-01-01', dateline: '17 SEP 2026' }, NOW)).toBe('17 SEP 2026');
+  });
+});
+
+describe('deriveMeta', () => {
+  it('replaces the stored dayCount and dateline', () => {
+    const meta = { dayCount: 255, dateline: 'Day 255 — November 9, 2026', lastUpdated: '2026-12-07T18:00:00Z', heroHeadline: 'x' };
+    expect(deriveMeta(meta, { startDate: '2026-02-28' }, NOW)).toEqual({
+      ...meta,
+      dayCount: 284,
+      dateline: 'Day 284 — December 8, 2026',
+    });
+  });
+
+  it('falls back to the stored dayCount', () => {
+    const meta = { dayCount: 7, dateline: 'x', lastUpdated: '' };
+    expect(deriveMeta(meta, { startDate: '2099-01-01' }, NOW).dayCount).toBe(7);
+  });
+});
+
+describe('deriveKpis', () => {
+  const kpi = (over: Partial<KpiItem>): KpiItem => ({
+    id: 'k', label: 'K', value: '1', color: 'red', source: 's', contested: false, ...over,
+  });
+
+  it('computes "Days of Conflict" from the tracker start and drops the stale delta', () => {
+    const stale = kpi({
+      id: 'days_of_conflict', label: 'Days of Conflict', value: '210', delta: '+4',
+      deltaDetail: { value: 4, direction: 'up', period: '5d' }, trend: 'up',
+      lastUpdated: '2026-09-25T00:00:00Z', dayCounter: { from: 'startDate' },
+    });
+    const [out] = deriveKpis([stale], { startDate: '2026-02-28' }, NOW);
+    expect(out.value).toBe('284');
+    expect(out.delta).toBeUndefined();
+    expect(out.deltaDetail).toBeUndefined();
+    expect(out.trend).toBe('up');
+    expect(out.lastUpdated).toBe(NOW.toISOString());
+  });
+
+  it('supports an explicit anchor and the elapsed-days mode', () => {
+    const [out] = deriveKpis(
+      [kpi({ value: '1,675', dayCounter: { from: '2022-02-24', mode: 'daysSince' } })],
+      { startDate: '0882-01-01' },
+      NOW,
+    );
+    expect(out.value).toBe('1,748');
+  });
+
+  it('leaves other KPIs untouched', () => {
+    const plain = kpi({ id: 'iran_killed', value: '~7,000+', delta: '+34' });
+    expect(deriveKpis([plain], { startDate: '2026-02-28' }, NOW)[0]).toBe(plain);
+  });
+
+  it('is accepted by KpiSchema and rejected when malformed', () => {
+    expect(KpiSchema.safeParse(kpi({ dayCounter: { from: 'startDate' } })).success).toBe(true);
+    expect(KpiSchema.safeParse(kpi({ dayCounter: { from: '2022-02-24', mode: 'daysSince' } })).success).toBe(true);
+    expect(KpiSchema.safeParse({ ...kpi({}), dayCounter: { from: 'yesterday' } }).success).toBe(false);
+  });
+});

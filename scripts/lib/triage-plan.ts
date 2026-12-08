@@ -1,0 +1,97 @@
+/**
+ * Turns the hourly triage agent's action plan into the act job's matrix.
+ *
+ * The plan is written by a model that reads untrusted feed content, so every
+ * tracker slug in it is untrusted too. A slug ends up in filesystem paths,
+ * in `git add`, and (before S-01) inside shell scripts via `${{ }}`
+ * interpolation — `a";id;"` would have run `id` on the runner. A slug that
+ * does not match TRACKER_SLUG_RE is dropped here, before it reaches the matrix.
+ */
+
+/** Lowercase kebab-case, 1-60 characters, starting with a letter or digit. */
+export const TRACKER_SLUG_RE = /^[a-z0-9][a-z0-9-]{0,59}$/;
+
+export function isValidTrackerSlug(slug: unknown): slug is string {
+  return typeof slug === 'string' && TRACKER_SLUG_RE.test(slug);
+}
+
+export interface MatrixEntry {
+  type: 'update' | 'new_tracker';
+  tracker: string;
+  data: string;
+}
+
+export interface DroppedEntry {
+  type: 'update' | 'new_tracker';
+  slug: string;
+  reason: 'invalid-slug' | 'unknown-tracker' | 'inactive-tracker' | 'tracker-exists' | 'duplicate';
+}
+
+export interface ParsedPlan {
+  entries: MatrixEntry[];
+  dropped: DroppedEntry[];
+}
+
+interface RawPlan {
+  updates?: unknown;
+  newTrackers?: unknown;
+}
+
+const asArray = (v: unknown): Record<string, unknown>[] =>
+  Array.isArray(v) ? v.filter((x): x is Record<string, unknown> => !!x && typeof x === 'object') : [];
+
+/** Printable form of an untrusted slug for logs: JSON-quoted and capped. */
+const show = (v: unknown): string => JSON.stringify(v ?? null).slice(0, 80);
+
+/**
+ * @param trackerExists whether `trackers/<slug>/tracker.json` exists. Only
+ *   called with slugs that already passed TRACKER_SLUG_RE, so it never sees
+ *   `..` or `/`.
+ * @param trackerStatus the `status` in that tracker.json (undefined when it
+ *   cannot be read). Updates go only to `active` trackers: the triage model
+ *   can name any slug it sees in hourly-context.json, and an archived or
+ *   draft tracker must take no further data updates (E7-01). Omitted, every
+ *   existing tracker counts as active.
+ */
+export function parseTriagePlan(
+  plan: RawPlan,
+  trackerExists: (slug: string) => boolean,
+  trackerStatus?: (slug: string) => string | undefined,
+): ParsedPlan {
+  const entries: MatrixEntry[] = [];
+  const dropped: DroppedEntry[] = [];
+
+  for (const u of asArray(plan.updates)) {
+    const slug = u.tracker;
+    if (!isValidTrackerSlug(slug)) {
+      dropped.push({ type: 'update', slug: show(slug), reason: 'invalid-slug' });
+    } else if (!trackerExists(slug)) {
+      // The triage agent can typo slugs ('sahel' for 'sahel-insurgency'),
+      // which used to break the act job at `cp tracker.json`.
+      dropped.push({ type: 'update', slug, reason: 'unknown-tracker' });
+    } else if (trackerStatus && trackerStatus(slug) !== 'active') {
+      dropped.push({ type: 'update', slug: `${slug} (${trackerStatus(slug) ?? 'unreadable'})`, reason: 'inactive-tracker' });
+    } else {
+      entries.push({ type: 'update', tracker: slug, data: JSON.stringify(u) });
+    }
+  }
+
+  const created = new Set<string>();
+  for (const nt of asArray(plan.newTrackers)) {
+    const slug = nt.suggestedSlug;
+    if (!isValidTrackerSlug(slug)) {
+      dropped.push({ type: 'new_tracker', slug: show(slug), reason: 'invalid-slug' });
+    } else if (trackerExists(slug)) {
+      // Creating it would overwrite a live tracker's config and data.
+      dropped.push({ type: 'new_tracker', slug, reason: 'tracker-exists' });
+    } else if (created.has(slug)) {
+      // Two matrix jobs writing the same new directory race each other.
+      dropped.push({ type: 'new_tracker', slug, reason: 'duplicate' });
+    } else {
+      created.add(slug);
+      entries.push({ type: 'new_tracker', tracker: slug, data: JSON.stringify(nt) });
+    }
+  }
+
+  return { entries, dropped };
+}
