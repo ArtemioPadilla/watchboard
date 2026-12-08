@@ -14,10 +14,22 @@ export const SourceSchema = z.object({
 });
 
 // ── KPI items ──
+/**
+ * Longest KPI `value` the schema accepts. A KPI is a figure or a short status
+ * ("12,484", "3.75–4.00%", "Signed Sep 21"); the strip renders it on one line.
+ * On 2026-12-07 the corpus held values of up to 1,380 characters — dated
+ * headline lists the nightly had written into `value` — so context belongs in
+ * `source`, `delta` or `contestNote`, never in the value (E4-02).
+ */
+export const KPI_VALUE_MAX_LENGTH = 80;
+
 export const KpiSchema = z.object({
   id: z.string(),
   label: z.string(),
-  value: z.string(),
+  value: z.string().max(
+    KPI_VALUE_MAX_LENGTH,
+    `KPI value must be at most ${KPI_VALUE_MAX_LENGTH} characters: a figure or short status, context goes in source/delta/contestNote`,
+  ),
   color: z.enum(['red', 'amber', 'blue', 'green']),
   source: z.string(),
   contested: z.boolean(),
@@ -348,6 +360,17 @@ export const MetricsRunSchema = z.object({
     errorsAfterFix: z.number().optional(),
   }),
   inventory: z.record(z.string(), MetricsInventorySchema),
+  /** What the nightly agents did, from scripts/nightly-run-report.ts (AI-02 / R6). */
+  research: z.object({
+    trackers: z.number(),
+    reportsMissing: z.number(),
+    medianSearches: z.number().nullable(),
+    medianFetches: z.number().nullable(),
+    eventsAdded: z.number(),
+    kpisUpdated: z.number(),
+    quietLive: z.number(),
+    liveTrackers: z.number(),
+  }).optional(),
 });
 
 export const MetricsIndexEntrySchema = z.object({

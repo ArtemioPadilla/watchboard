@@ -75,7 +75,7 @@ jobs:
           # of free-form prose. The schema root must be an object, so the list
           # is nested under `candidates`.
           claude_args: >-
-            --max-turns 25 --dangerously-skip-permissions
+            --max-turns 25 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
             --json-schema '{"type":"object","properties":{"candidates":{"type":"array","maxItems":5,"items":{"type":"object","properties":{"slug":{"type":"string","pattern":"^[a-z0-9]+(-[a-z0-9]+)*$"},"name":{"type":"string"},"topic":{"type":"string"},"domain":{"type":"string","enum":["conflict","security","governance","disaster","human-rights","science","space","economy","culture","history"]},"region":{"type":"string","enum":["north-america","central-america","south-america","europe","middle-east","africa","central-asia","south-asia","east-asia","southeast-asia","oceania","global"]},"country":{"type":"string"},"startDate":{"type":"string","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},"rationale":{"type":"string"},"confidence":{"type":"number","minimum":0,"maximum":1},"suggestedProfile":{"type":"string","enum":["crisis","steady","historical"]},"overlappingTrackers":{"type":"array","items":{"type":"string"}}},"required":["slug","name","topic","domain","startDate","confidence"]}}},"required":["candidates"]}'
           prompt: |
             You are a news intelligence analyst for Watchboard, a multi-topic intelligence dashboard.
@@ -129,6 +129,9 @@ jobs:
             ]
 
             Max 5 candidates. Only include candidates with confidence >= 0.6.
+
+            Do the research yourself in this turn: no sub-agents (Task/Agent) and
+            no background tasks. When you stop, the run ends and nothing resumes.
 
       - name: Create GitHub Issues for candidates
         env:
