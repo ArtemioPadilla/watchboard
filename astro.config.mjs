@@ -25,12 +25,18 @@ export default defineConfig({
   // nothing. Event media is rendered as plain <img> from the URLs in each
   // event's `media` array.
   //
-  // Correction to what #340 said when it removed the block: sharp is NOT
-  // uninvoked. src/pages/og/[tracker].png.ts imports it directly to compose
-  // the OG images. What it never receives is a fetched image — its only input
-  // is public/textures/earth-dark-blend-4k.webp, checked into this repo — so
-  // the libvips and libheif advisories, which are about decoding untrusted
-  // input, stay unreachable for that reason rather than for the one given.
+  // sharp IS invoked, though not through this config:
+  // src/pages/og/[tracker].png.ts imports it directly to compose the tracker
+  // OG cards. Its inputs are public/textures/earth-dark-blend-4k.webp (checked
+  // into this repo) and, for the fallback card, an SVG built from the
+  // tracker's own config. An earlier version of this comment said that was
+  // already all it received; it was wrong — the same file also downloaded up
+  // to four third-party thumbnails per tracker and decoded them with sharp
+  // during the build, which is the probable cause of the exit-134 heap
+  // corruption aborts in CI (docs/reviews/2026-12, BX-01). That download is
+  // gone, and tests/og-routes.test.ts fails if the tracker card regains
+  // a network call, so the libvips and libheif advisories about decoding
+  // untrusted input stay unreachable from the build.
   vite: {
     define: {
       CESIUM_BASE_URL: JSON.stringify('/cesium/'),

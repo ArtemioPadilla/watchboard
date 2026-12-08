@@ -1,8 +1,9 @@
 /**
  * Per-event OG card image generator.
  *
- * Produces a 1200x630 PNG per timeline event at build time using satori (SVG)
- * and @resvg/resvg-js (PNG). The card shows the event headline, tracker name +
+ * Produces a 1200x630 PNG per recent timeline event (see
+ * src/lib/og-event-policy.ts) at build time using satori (SVG) and
+ * @resvg/resvg-js (PNG). The card shows the event headline, tracker name +
  * initial circle, formatted date, source tier badges, and WATCHBOARD branding.
  *
  * IMPORTANT: satori requires every <div> to have explicit `display: 'flex'`.
@@ -17,6 +18,7 @@ import { loadAllTrackers } from '../../../lib/tracker-registry';
 import { loadTrackerData } from '../../../lib/data';
 import { flattenTimelineEvents } from '../../../lib/timeline-utils';
 import { eventToSlug } from '../../../lib/event-slug';
+import { eventsWithOgImage } from '../../../lib/og-event-policy';
 import type { TrackerConfig } from '../../../lib/tracker-config';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 
@@ -289,16 +291,17 @@ function buildCardMarkup(config: TrackerConfig, event: FlatEvent): SatoriNode {
 
 // ── Static paths ──
 /**
- * Per-event OG images are the build: 15,583 of them against 134 tracker cards
- * and 18,293 HTML pages, at roughly 95 ms each — about 25 of the ~31 minutes a
- * full build takes. That is why no pull request has ever built this site.
+ * Only events inside each tracker's recent window get a card — see
+ * `src/lib/og-event-policy.ts`. Every other event page points og:image at the
+ * tracker card instead. Rendering all of them made 16,525 PNGs (695 MB) and
+ * pushed the Pages artifact over its 1 GB limit (docs/reviews/2026-12, B-01).
  *
- * `OG_EVENT_LIMIT` caps how many each tracker contributes, so a build gate can
- * exercise this endpoint — its getStaticPaths, its render, its fonts, its
- * sharp calls — without paying for every event. Unset means every event, which
- * is what the deploy and the nightly use. A sampled build proves the code
- * compiles and renders; it does not prove that event number 9,000 has usable
- * data, and the nightly's full build still does.
+ * `OG_EVENT_LIMIT` additionally caps how many each tracker contributes, so a
+ * build gate can exercise this endpoint — its getStaticPaths, its render, its
+ * fonts — without paying for every card. Unset means every event the policy
+ * keeps, which is what the deploy and the nightly use. A sampled build proves
+ * the code compiles and renders; it does not prove that every kept event has
+ * usable data, and the nightly's full build still does.
  */
 const OG_EVENT_LIMIT = (() => {
   const raw = process.env.OG_EVENT_LIMIT;
@@ -318,7 +321,7 @@ export const getStaticPaths: GetStaticPaths = () => {
     } catch {
       continue;
     }
-    const flatEvents = flattenTimelineEvents(data.timeline);
+    const flatEvents = eventsWithOgImage(flattenTimelineEvents(data.timeline));
     for (const ev of flatEvents.slice(0, OG_EVENT_LIMIT)) {
       paths.push({
         params: { tracker: t.slug, eventSlug: eventToSlug(ev.resolvedDate, ev.id) },
