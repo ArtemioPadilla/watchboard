@@ -172,9 +172,11 @@ jobs:
             Translation rules for meta.json — translate these fields:
             - heroHeadline
             - heroSubtitle
-            - dateline
-            - footerNote
-            - operationName
+            - dateline — all of it: "DAY 4214 — APRIL 2026 — INVESTIGATION STATUS"
+              and "July 25, 2024–Present" are text, not names. Translate the
+              words and write dates the target-language way (see FORMAT below).
+            - footerNote — translate the sentence; outlet and agency names in it stay as written
+            - operationName — see NAMES below; usually copied unchanged
             Copy ALL other fields (lastUpdated, dayCount, breaking, provenance, etc.) exactly as-is.
             `lastUpdated` in particular must be the English value byte for byte:
             the site serves a translation only while its lastUpdated is not older
@@ -191,11 +193,70 @@ jobs:
             (newest first). You may stop early and leave out the OLDEST entries
             at the end, but never skip, reorder or add an entry.
 
-            Translation quality guidelines:
-            - Use professional Latin American Spanish (not Spain/Castilian)
-            - Keep proper nouns in original form (names of people, operations, places)
-            - Keep organization names and acronyms untranslated (Reuters, AP, BBC, IAEA, UN, NATO, HRANA, IDF, IRGC, etc.)
-            - Keep source names untranslated (they appear in 'source' field which you are NOT translating)
+            LANGUAGE VARIANT (target locale: ${{ steps.resolve.outputs.locale }}):
+            - es: Mexican / neutral Latin American Spanish, never Castilian
+              ("presiona", not "pulsa"; "computadora", not "ordenador";
+              "financiamiento", not "financiación").
+            - fr: French as written in France, with French typography: a
+              non-breaking space before « : ; ? ! », quotes as « … ».
+            - pt: Brazilian Portuguese.
+            Every translatable string must end up in the target language. An
+            English sentence left in a translated file is caught after the run
+            (scripts/check-translations.ts) and the file is deleted, so the
+            reader sees English anyway and the work is lost.
+
+            CAPITALISATION — sentence case in es, fr and pt. The English
+            headlines and KPI labels are in Title Case; the translations are not:
+            capital on the first word and on proper nouns only.
+              EN "Record Poverty Reduction Under AMLO's Social Programs"
+              es "Reducción récord de la pobreza con los programas sociales de AMLO"  (not "Reducción Récord de Pobreza…")
+              pt "Chernobyl: 40 anos após o desastre"  (not "40 Anos Após…")
+            Month and weekday names are lowercase in all three: "18 de maio",
+            "12 de abril de 2026", "le 7 décembre".
+
+            FORMAT — numbers and dates inside translated text:
+            - es (Mexico): 1,234.5 · "28 mil millones de dólares" (not "$28 mil
+              millones de USD") · "12 de abril de 2026"
+            - fr: 1 234,5 (non-breaking space) · "14 millions" (never the
+              English word "million" after a number) · "3 130 milliards de
+              dollars" · "12 avril 2026"
+            - pt (Brazil): 1.234,5 · "13,4 milhões" · "US$ 28 bi" · "12 de abril de 2026"
+            Change the format, never the figure: every number, date and
+            percentage must say exactly what the English says. The KPI `value`
+            field is NOT translatable and must stay byte-identical (the
+            workflow rejects the tracker otherwise) — format only numbers that
+            appear inside the translatable strings listed above.
+
+            NAMES:
+            - People, places, organisations, outlets and acronyms stay as
+              written (Reuters, AP, BBC, IAEA, UN, NATO, HRANA, IDF, IRGC, etc.).
+            - operationName: copy it unchanged unless the operation or case
+              has an established official name in the target language. Never
+              half-translate one ("Opération Epic Fury / Lion rugissant" is
+              wrong; "Operation Epic Fury" is right). A plain descriptive
+              label such as "Full-Scale Invasion" is not a name: translate it.
+            - Source names are in the `source` field, which you do not translate.
+
+            GLOSSARY — use these renderings consistently:
+            | English | es | fr | pt |
+            | forced disappearance / were forcibly disappeared | desaparición forzada / fueron víctimas de desaparición forzada | disparition forcée / ont été victimes de disparition forcée | desaparecimento forçado / foram vítimas de desaparecimento forçado |
+            | ceasefire | cese al fuego (one form per text; not "alto al fuego" next to it) | cessez-le-feu | cessar-fogo |
+            | police officers (killed, wounded) | policías, agentes | policiers | policiais, agentes (not "oficiais", a military rank) |
+            | Breaking: (title prefix) | Última hora: | Dernière minute : | Urgente: |
+            | Day 45 / DAY 45 | Día 45 / DÍA 45 | Jour 45 / JOUR 45 | Dia 45 / DIA 45 |
+            | Present (in "2016–Present") | presente | aujourd'hui | presente |
+            | casualties (military) | bajas | pertes | baixas |
+            | an estimated N | unos N, alrededor de N (not "un estimado de N") | environ N | cerca de N |
+            | curated | seleccionado (not "curado") | sélectionné | selecionado |
+            | tracker (the product) | tracker | tracker | rastreador |
+
+            ACCURACY — translate, do not edit: no sentence left out, nothing
+            added that the English does not say (an April 2026 pt digest
+            dropped "an estimated 1,000–1,200 people jailed" and invented "um
+            ponto de impasse nas negociações"). If a sentence is hard, render it
+            plainly rather than skip it.
+
+            OUTPUT:
             - Preserve HTML tags (like <br>) exactly as-is
             - Maintain the exact same JSON structure and field order
             - Output valid, pretty-printed JSON (2-space indent)
