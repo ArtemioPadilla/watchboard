@@ -1,8 +1,11 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, rmSync, readFileSync, existsSync, writeFileSync } from 'fs';
+import { mkdtempSync, rmSync, readFileSync, existsSync, writeFileSync, readdirSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { appendTriageEntries, pruneTriageLog, readTriageLog, isoWeekKey, weeklyLogPath } from './triage-log';
+import {
+  appendTriageEntries, pruneTriageLog, readTriageLog, isoWeekKey, weeklyLogPath,
+  expiredArchiveWeeks, ARCHIVE_RETENTION_WEEKS,
+} from './triage-log';
 import type { TriageLogEntry, Candidate } from '../../scripts/hourly-types';
 
 let entryId = 0;
@@ -93,5 +96,66 @@ describe('triage-log', () => {
     writeFileSync(path, 'not json');
     const log = readTriageLog(path);
     expect(log.entries).toEqual([]);
+  });
+});
+
+describe('weekly archive retention', () => {
+  const DAY = 86_400_000;
+  // Tuesday 2026-12-08 is in ISO week 2026-W50.
+  const NOW = Date.parse('2026-12-08T12:00:00Z');
+
+  it('keeps eight weeks by default', () => {
+    expect(ARCHIVE_RETENTION_WEEKS).toBe(8);
+  });
+
+  it('expiredArchiveWeeks names the weeks before the 8-week window (the repo as of 2026-12-08)', () => {
+    const weeks = Array.from({ length: 15 }, (_, i) => `2026-W${34 + i}`); // W34..W48
+    // now - 56 d = 2026-10-13, ISO week 2026-W42: W42 and later are kept.
+    expect(expiredArchiveWeeks(weeks, NOW)).toEqual(
+      ['2026-W34', '2026-W35', '2026-W36', '2026-W37', '2026-W38', '2026-W39', '2026-W40', '2026-W41'],
+    );
+  });
+
+  it('never expires a week holding an entry from the last retention window', () => {
+    for (let daysAgo = 0; daysAgo <= ARCHIVE_RETENTION_WEEKS * 7; daysAgo++) {
+      const wk = isoWeekKey(NOW - daysAgo * DAY);
+      expect(expiredArchiveWeeks([wk], NOW)).toEqual([]);
+    }
+  });
+
+  it('orders across a year boundary and ignores malformed keys', () => {
+    const jan = Date.parse('2027-01-20T00:00:00Z'); // 2027-W03; cutoff week 2026-W47
+    expect(expiredArchiveWeeks(['2026-W53', '2026-W46', '2027-W01', 'unknown', '2026-W4'], jan))
+      .toEqual(['2026-W46']);
+  });
+
+  it('appendTriageEntries deletes expired archive files, keeps recent ones, and drops them from the index', () => {
+    const path = join(tmp, 'triage-log.json');
+    const expiredWeek = isoWeekKey(Date.now() - 70 * DAY); // 10 weeks ago
+    const keptWeek = isoWeekKey(Date.now() - 30 * DAY);
+    const stale = { version: 1, lastPruned: '', entries: [mkEntry(70)] };
+    const recent = { version: 1, lastPruned: '', entries: [mkEntry(30)] };
+    writeFileSync(weeklyLogPath(path, expiredWeek), JSON.stringify(stale));
+    writeFileSync(weeklyLogPath(path, keptWeek), JSON.stringify(recent));
+    writeFileSync(join(tmp, 'unrelated.json'), '{}');
+
+    appendTriageEntries([mkEntry(0)], path);
+
+    expect(existsSync(weeklyLogPath(path, expiredWeek))).toBe(false);
+    expect(existsSync(weeklyLogPath(path, keptWeek))).toBe(true);
+    expect(existsSync(join(tmp, 'unrelated.json'))).toBe(true);
+    const log = readTriageLog(path);
+    expect(log.weeks).toEqual([keptWeek]);
+    expect(log.entries).toHaveLength(1);
+  });
+
+  it('an aged-out entry older than retention is dropped, not archived into a file that would be deleted', () => {
+    const path = join(tmp, 'triage-log.json');
+    const ancient = mkEntry(100);
+    const moved = appendTriageEntries([mkEntry(0), ancient], path);
+    expect(moved).toBe(1);
+    expect(existsSync(weeklyLogPath(path, isoWeekKey(ancient.timestamp)))).toBe(false);
+    expect(readdirSync(tmp).sort()).toEqual(['triage-log.json']);
+    expect(readTriageLog(path).weeks).toEqual([]);
   });
 });
