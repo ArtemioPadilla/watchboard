@@ -1,76 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import path from 'node:path';
+import { loadVideoArchive } from '../lib/static-page-data';
 
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : base + '/';
 
-type Item = {
-  slug: string;
-  name: string;
-  icon?: string;
-  headline?: string;
-  kpiLabel?: string;
-  kpiValue?: number | string;
-  kpiPrefix?: string;
-  kpiSuffix?: string;
-  sourceTier?: number;
-  sourceLabel?: string;
-  thumbnailUrl?: string | null;
-};
-
-type LogEntry = {
-  date: string;
-  renderedAt?: string;
-  mode?: string;
-  note?: string;
-  items: Item[];
-  file?: string | null;
-  fileSizeMb?: number | null;
-  narratedFile?: string | null;
-  narratedSizeMb?: number | null;
-  runId?: string;
-};
-
-let log: LogEntry[] = [];
-try {
-  const p = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../video/state/daily-log.json');
-  const raw = JSON.parse(readFileSync(p, 'utf8'));
-  if (Array.isArray(raw)) log = raw;
-} catch {
-  // No log yet — page will render empty state
-}
-
-// Also load tracker-history for the dates that predate the daily log
-type History = { version?: number; entries: Record<string, string[]> };
-let history: History = { entries: {} };
-try {
-  const p = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../video/state/tracker-history.json');
-  history = JSON.parse(readFileSync(p, 'utf8'));
-} catch {}
-
-// Build a per-date list of slugs from tracker-history for legacy backfill view
-const historyByDate = new Map<string, string[]>();
-for (const [slug, dates] of Object.entries(history.entries || {})) {
-  for (const d of dates) {
-    if (!historyByDate.has(d)) historyByDate.set(d, []);
-    historyByDate.get(d)!.push(slug);
-  }
-}
-
-// Combine: dates with full entries (from log) + dates only in history
-const loggedDates = new Set(log.map(e => e.date));
-const legacyEntries: LogEntry[] = Array.from(historyByDate.entries())
-  .filter(([d]) => !loggedDates.has(d))
-  .map(([d, slugs]) => ({
-    date: d,
-    items: slugs.map(s => ({ slug: s, name: s.replace(/-/g, ' ') })),
-    note: 'Slug-only legacy entry — predates daily-log.json',
-  }));
-
-const allEntries: LogEntry[] = [...log, ...legacyEntries].sort((a, b) => b.date.localeCompare(a.date));
+// Resolved from the project root, not import.meta.url: see static-page-data.ts.
+// Throws (failing the build) if daily-log.json exists but does not parse.
+const allEntries = loadVideoArchive();
 ---
 
 <BaseLayout
