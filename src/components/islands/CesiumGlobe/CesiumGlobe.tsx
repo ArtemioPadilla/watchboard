@@ -60,6 +60,8 @@ import { useFrontline, useGdacs, useStaticGeoLayer, DEEPSTATE_ENABLED } from './
 import { useCountryBorders } from './useCountryBorders';
 import { staticLayerMeta } from '../../../lib/geo-layer-schema';
 import { IslandErrorFallback } from '../shared/IslandErrorFallback';
+import { t } from '../../../i18n/translations';
+import { useLocale } from '../../../i18n/useLocale';
 
 interface Props {
   points: MapPoint[];
@@ -195,6 +197,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
 
   // ── KPI strip compact ──
   const [showAllKpis, setShowAllKpis] = useState(false);
+  const locale = useLocale();
 
   // ── Persist lines toggle (day-only by default) ──
   const [persistLines, setPersistLines] = useState(false);
@@ -488,6 +491,15 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
 
     setCesiumViewer(viewer);
   }, [cameraPresets, mapCenter]);
+
+  // The canvas is the whole picture and had no role and no name (A11Y-06).
+  // It points at the text alternative: the events panel lists what it shows.
+  useEffect(() => {
+    if (!cesiumViewer) return;
+    const canvas = cesiumViewer.scene.canvas;
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', t('a11y.globeCanvas', locale));
+  }, [cesiumViewer, locale]);
 
   /** Current camera as view-state fields; undefined before the viewer exists. */
   const readCamera = useCallback((): Pick<ViewState, 'lat' | 'lon' | 'alt' | 'heading' | 'pitch'> => {
@@ -947,7 +959,12 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
               </div>
             ))}
             {kpis.length > 4 && (
-              <button className="globe-kpi-more" onClick={() => setShowAllKpis(p => !p)}>
+              <button
+                className="globe-kpi-more"
+                onClick={() => setShowAllKpis(p => !p)}
+                aria-expanded={showAllKpis}
+                aria-label={showAllKpis ? t('a11y.fewerIndicators', locale) : `+${kpis.length - 4} ${t('a11y.moreIndicators', locale)}`}
+              >
                 {showAllKpis ? '\u2212' : `+${kpis.length - 4}`}
               </button>
             )}

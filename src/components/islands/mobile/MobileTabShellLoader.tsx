@@ -2,13 +2,19 @@
  * Thin loader that fetches tracker data on mount instead of receiving it as inline props.
  * Reduces HTML size by ~1.6MB per tracker page.
  */
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import type { MapCategory } from '../../../lib/map-utils';
+import { useTrackerData } from '../shared/useTrackerData';
+import { t, type Locale } from '../../../i18n/translations';
 
 const MobileTabShell = lazy(() => import('./MobileTabShell'));
 
 interface Props {
   trackerSlug: string;
+  /** Payload URL (trackerDataUrl()); defaults to the English /api/data/{slug}.json. */
+  dataUrl?: string;
+  /** Page locale, for the error text. */
+  locale?: Locale;
   operationName: string;
   globeEnabled?: boolean;
   isHistorical?: boolean;
@@ -26,19 +32,12 @@ interface Props {
 }
 
 export default function MobileTabShellLoader(props: Props) {
-  const [data, setData] = useState<any>(null);
-
-  useEffect(() => {
-    fetch(`/api/data/${props.trackerSlug}.json`)
-      .then(r => r.json())
-      .then(setData)
-      .catch(() => {});
-  }, [props.trackerSlug]);
+  const { data, error } = useTrackerData(props.dataUrl ?? `/api/data/${props.trackerSlug}.json`);
 
   if (!data) {
     return (
-      <div style={{ width: '100vw', height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-primary)', color: 'var(--text-muted)', fontFamily: "'JetBrains Mono', monospace", fontSize: '0.8rem' }}>
-        Loading…
+      <div role={error ? 'alert' : undefined} style={{ width: '100vw', height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', background: 'var(--bg-primary)', color: 'var(--text-muted)', fontFamily: "'JetBrains Mono', monospace", fontSize: '0.8rem' }}>
+        {error ? t('trackerData.loadError', props.locale ?? 'en') : 'Loading…'}
       </div>
     );
   }

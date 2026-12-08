@@ -1162,11 +1162,12 @@ jobs:
             STATUS="success"
           fi
 
-          # Count trackers: 1 for this matrix entry
-          TRACKER_COUNT=1
-
           mkdir -p public/_metrics/runs
 
+          # Only this job's own run file. public/_metrics/index.json is rebuilt
+          # once, by the metrics-index job after the matrix (H-05): ten act
+          # jobs rewriting it at once caused ~70% of their push conflicts. The
+          # slug in the name keeps two jobs finishing in the same second apart.
           node -e "
             const fs = require('fs');
             const run = {
@@ -1182,24 +1183,8 @@ jobs:
               },
               inventory: {},
             };
-            fs.writeFileSync('public/_metrics/runs/${FILENAME}.json', JSON.stringify(run, null, 2));
+            fs.writeFileSync('public/_metrics/runs/${FILENAME}-' + process.env.TRACKER + '.json', JSON.stringify(run, null, 2));
             console.log('Wrote hourly metrics run file');
-
-            const indexPath = 'public/_metrics/index.json';
-            let index = [];
-            try { index = JSON.parse(fs.readFileSync(indexPath, 'utf8')); } catch {}
-            index.push({
-              file: '${FILENAME}.json',
-              timestamp: '$TIMESTAMP',
-              status: '$STATUS',
-              trackerCount: ${TRACKER_COUNT},
-              errorCount: 0,
-              pipeline: 'hourly',
-            });
-            const cutoff = new Date(Date.now() - 90 * 86400000).toISOString();
-            const pruned = index.filter(e => e.timestamp >= cutoff);
-            fs.writeFileSync(indexPath, JSON.stringify(pruned, null, 2));
-            console.log('Index: ' + pruned.length + ' entries');
           "
 
       - name: Dedupe event IDs
@@ -1218,7 +1203,8 @@ jobs:
           # Not public/_hourly/: every file there has one writer (ADR-0004), and
           # none of them is this job. The agent above has Write and reads feed
           # content, so a directory-wide add would commit whatever it left there.
-          git add "trackers/$TRACKER/" public/_social/ public/_metrics/ || true
+          # Not public/_metrics/index.json either: the metrics-index job owns it.
+          git add "trackers/$TRACKER/" public/_social/ public/_metrics/runs/ || true
           if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0
@@ -1314,8 +1300,50 @@ jobs:
             echo "No hourly changes detected — skipping deploy trigger"
           fi
 
+  # The one writer of public/_metrics/index.json in this workflow (H-05).
+  # Each act job commits only its own public/_metrics/runs/ file; this folds
+  # them into the index once the matrix is done, so the matrix jobs no longer
+  # race each other on one file. After trigger-deploy, which reads the last
+  # five commits for chore(hourly) and must not see this one in their place.
+  metrics-index:
+    needs: [act, trigger-deploy]
+    if: always() && needs.act.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Rebuild the metrics index from the run files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PUSH_STATE_HINT: "The hourly metrics index is NOT updated; the next nightly or hourly run rebuilds it from public/_metrics/runs/."
+        run: |
+          npx tsx scripts/metrics/metrics-index.ts
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add public/_metrics/index.json
+          # Run files past retention that the script deleted.
+          git ls-files -z --deleted -- 'public/_metrics/runs/*.json' | xargs -0 -r git rm -q --cached --
+          if git diff --cached --quiet; then
+            echo "Metrics index already current"
+            exit 0
+          fi
+          git commit -m "chore(metrics): hourly index $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          bash scripts/ci/push-state.sh hourly-metrics-index 5 --resolve --all-trackers
+
   notify-failure:
-    needs: [guard, scan, act, trigger-deploy]
+    needs: [guard, scan, act, trigger-deploy, metrics-index]
     # This workflow had no failure alert at all, despite being the most
     # frequently failing one in the repo. `cancelled()` is included because a
     # job that exceeds timeout-minutes reports as cancelled, not failed — which
@@ -1336,14 +1364,15 @@ jobs:
           SCAN_RESULT: ${{ needs.scan.result }}
           ACT_RESULT: ${{ needs.act.result }}
           DEPLOY_RESULT: ${{ needs.trigger-deploy.result }}
+          METRICS_RESULT: ${{ needs.metrics-index.result }}
         run: |
           if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
             echo "Telegram secrets missing; skipping alert"
             exit 0
           fi
           RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          TEXT=$(printf '⚠️ Hourly Breaking News Scan failed\n\nguard: %s\nscan: %s\nact: %s\ntrigger-deploy: %s\n\n%s' \
-                  "$GUARD_RESULT" "$SCAN_RESULT" "$ACT_RESULT" "$DEPLOY_RESULT" "$RUN_URL")
+          TEXT=$(printf '⚠️ Hourly Breaking News Scan failed\n\nguard: %s\nscan: %s\nact: %s\ntrigger-deploy: %s\nmetrics-index: %s\n\n%s' \
+                  "$GUARD_RESULT" "$SCAN_RESULT" "$ACT_RESULT" "$DEPLOY_RESULT" "$METRICS_RESULT" "$RUN_URL")
           PAYLOAD=$(jq -n --arg c "$TELEGRAM_CHAT_ID" --arg t "$TEXT" \
                       '{chat_id:$c, text:$t}')
           curl -s --max-time 15 -X POST \

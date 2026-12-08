@@ -735,7 +735,7 @@ correlation.
 - `api/og-story.js` -- Server-side OG image generation
 
 **Watchboard current state:** Static social preview images
-(`scripts/generate-social-preview.ts`), OG images per tracker
+(`scripts/generate-social-preview.ts`, deleted unused in Dec 2026), OG images per tracker
 (`src/pages/og/[tracker].png.ts`).
 
 **Implementation path for Watchboard:**

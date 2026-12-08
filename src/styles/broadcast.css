@@ -99,7 +99,8 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   color: #fff;
-  background: var(--accent-red);
+  /* Darker than --accent-red: white on #e74c3c is 3.8:1, on #c0392b 5.4:1 */
+  background: #c0392b;
   border-radius: 2px;
   line-height: 1.4;
 }

@@ -1,6 +1,6 @@
 # Technical Debt Register
 
-Last updated: 2026-03-09 by Forja (Dev Agent) — resolved TD-006, TD-007, TD-008, TD-010, TD-023
+Last updated: 2026-12-08 — resolved TD-014 (review 2026-12, H-03)
 
 ## Format
 
@@ -26,7 +26,7 @@ Last updated: 2026-03-09 by Forja (Dev Agent) — resolved TD-006, TD-007, TD-00
 | TD-011 | P3 (Low) | `.env` not in `.gitignore` | `.gitignore` | Risk of accidental credential commit | Low | Resolved |
 | TD-012 | P3 (Low) | `EconItemSchema.sparkData` has no `min(2)` constraint | `src/lib/schemas.ts:144` | Invalid sparkline data passes Zod but breaks SVG rendering | Low | Resolved |
 | TD-013 | P3 (Low) | `writeFileSync` in update script is non-atomic | `scripts/update-data.ts:67` | Partial write on crash leaves corrupt JSON | Medium | Resolved |
-| TD-014 | P3 (Low) | No test framework or test coverage | Entire codebase | Regressions undetected; blocks release readiness | High | Open |
+| TD-014 | P3 (Low) | No test framework or test coverage | Entire codebase | Regressions undetected; blocks release readiness | High | Resolved |
 | TD-024 | P3 (Low) | Duplicate data in `src/data/` and `trackers/iran-conflict/data/` | `src/data/`, `trackers/iran-conflict/data/` | Two copies of same data; update script still writes to `src/data/`; delete `src/data/` after update script migration completes | Low | Open — the sibling duplication of overlay arrays (NFZ / GPS jamming / blackouts) between `CesiumGlobe/*.ts` and `MapOverlayData.ts` was resolved 2026-09-07 into `src/data/snapshots/` (plan E2.H5); the `src/data/` vs `trackers/iran-conflict/data/` copy remains |
 | TD-025 | P3 (Low) | GitHub Actions workflows still reference `src/data/` paths | `.github/workflows/update-data.yml`, `.github/workflows/backfill.yml` | Workflows will need path updates when `src/data/` is removed | Low | Open |
 | TD-015 | P3 (Low) | No CHANGELOG.md | Root | Release tracking impossible | Low | Resolved |
@@ -45,6 +45,7 @@ Last updated: 2026-03-09 by Forja (Dev Agent) — resolved TD-006, TD-007, TD-00
 
 | ID | Severity | Title | File(s) | Resolution | Date |
 |---|---|---|---|---|---|
+| TD-014 | P3 (Low) | No test framework or test coverage | Entire codebase | Vitest (`npm test`: 183 files, 2,228 tests on 2026-12-08, plus the Astro container render tests in `vitest.render.config.mts`), Playwright (20 specs in `e2e/`, including a run against the built `dist/`), `tests/live/` behind `npm run test:live`, and `video/`'s own suite. CI runs them: `test.yml` on every PR and push to `main`, `e2e.yml` on PRs, pushes to `main` and daily, `build-check.yml` on PRs touching the site and weekly, `live-tests.yml` weekly, `subpackage-types.yml` for `video/` | 2026-12-08 |
 | TD-016 | P1 (High) | Re-render storm at max playback speed (86400x) | `CesiumGlobe.tsx:113,148-154` | Throttled `setCurrentDate` to max 5Hz (200ms) via `lastDateUpdateRef` | 2026-03-07 |
 | TD-017 | P2 (Medium) | `dateToDay()` local TZ vs `dayToDate()` UTC | `CesiumTimelineBar.tsx` | Normalized `dateToDay` to use `'T00:00:00Z'` suffix; `formatDate` now uses UTC with `timeZone: 'UTC'` | 2026-03-09 |
 | TD-018 | P2 (Medium) | `activeCount` from `useMissiles` never consumed | `useMissiles.ts`, `CesiumGlobe.tsx` | Already resolved in prior session — hook returns `void`, no `activeCount` exists | 2026-03-09 |

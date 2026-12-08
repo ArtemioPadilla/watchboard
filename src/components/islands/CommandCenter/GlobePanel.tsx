@@ -640,6 +640,9 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
           el.className = d.pulse ? 'cc-radio-pin pulse' : 'cc-radio-pin';
           el.dataset.testid = 'radio-pin';
           el.title = d.title;
+          // aria-label on a <div> with no role is ignored by assistive tech
+          // and flagged by axe (aria-prohibited-attr); "img" makes it count.
+          el.setAttribute('role', 'img');
           el.setAttribute('aria-label', `${radioLabelRef.current}: ${d.title}`);
           el.style.cssText = 'width:20px;height:20px;pointer-events:auto;cursor:pointer;transform:translate(-50%,-50%);position:relative;';
           el.innerHTML = RADIO_STATION_SVG;
@@ -652,6 +655,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         el.dataset.testid = 'pending-pin';
         el.dataset.alertId = d.id;
         el.title = `${label} · ${d.source}${d.place ? ` · ${d.place}` : ''}\n${d.title}`;
+        el.setAttribute('role', 'img'); // see the radio pin above (A11Y-06)
         el.setAttribute('aria-label', `${label}: ${d.title}`);
         el.style.cssText = 'width:12px;height:12px;border-radius:50%;border:2px dotted var(--tier-4, #8b949e);background:rgba(139,148,158,0.15);box-shadow:0 0 6px rgba(139,148,158,0.5);pointer-events:auto;cursor:help;transform:translate(-50%,-50%);';
         el.addEventListener('click', (ev) => { ev.stopPropagation(); if (d.tracker) onSelectRef.current(d.tracker); });
@@ -660,6 +664,16 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
     }
     globe.htmlElementsData(htmlPins);
   }, [htmlPins, loading]);
+
+  // The WebGL canvas had no role and no name (A11Y-06); its text
+  // alternative is the sidebar, which lists the same trackers.
+  useEffect(() => {
+    if (loading) return;
+    const canvas = containerRef.current?.querySelector('canvas');
+    if (!canvas) return;
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', t('a11y.homeGlobeCanvas', locale));
+  }, [loading, locale]);
 
   // Update visuals when selection/hover/broadcast changes
   useEffect(() => {

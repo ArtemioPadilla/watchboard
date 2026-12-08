@@ -18,9 +18,9 @@
   // three "implicitly any" errors under them were only downstream of that —
   // artefacts of the missing types, not defects in the file.
   //
-  // Both are therefore checked by nothing in CI: no workflow runs their
-  // builds. That is a real gap, recorded as `rm-subpackage-typecheck` on the
-  // roadmap rather than hidden by this exclusion.
+  // Both are type-checked where their deps exist: .github/workflows/
+  // subpackage-types.yml installs each package and runs its own `tsc` (and
+  // video's tests); mcp-smoke.yml also builds and starts the MCP server.
   "extends": "./tsconfig.json",
   "exclude": ["functions", "video", "mcp", "dist", "node_modules"]
 }

@@ -315,8 +315,10 @@ export default function UnifiedTimelineBar(props: Props) {
             className="utl-btn utl-gear"
             onClick={() => setShowSpeeds(prev => !prev)}
             title={t('timeline.playbackSpeed', locale)}
+            aria-label={`${t('timeline.playbackSpeed', locale)}: ${currentSpeedLabel}`}
+            aria-expanded={showSpeeds}
           >
-            &#9881; <span className="utl-speed-badge">{currentSpeedLabel}</span>
+            <span aria-hidden="true">&#9881;</span> <span className="utl-speed-badge">{currentSpeedLabel}</span>
           </button>
           {showSpeeds && (
             <div className="utl-speed-popup">
@@ -324,6 +326,7 @@ export default function UnifiedTimelineBar(props: Props) {
                 <button
                   key={s.value}
                   className={`utl-speed-btn${playbackSpeed === s.value ? ' active' : ''}`}
+                  aria-pressed={playbackSpeed === s.value}
                   onClick={() => { onSpeedChange(s.value); setShowSpeeds(false); }}
                   title={`${s.label} ${t('timeline.perSecond', locale)}`}
                 >
@@ -340,6 +343,9 @@ export default function UnifiedTimelineBar(props: Props) {
             className={`utl-persist${persistLines ? ' active' : ''}`}
             onClick={onTogglePersist}
             title={persistLines ? t('timeline.showAllLines', locale) : t('timeline.showDayOnly', locale)}
+            // "ALL"/"DAY" alone said nothing; the name keeps the visible word first.
+            aria-label={`${persistLines ? t('timeline.all', locale) : t('timeline.dayLabel', locale)}: ${persistLines ? t('timeline.showAllLines', locale) : t('timeline.showDayOnly', locale)}`}
+            aria-pressed={persistLines}
           >
             {persistLines ? t('timeline.all', locale) : t('timeline.dayLabel', locale)}
           </button>
@@ -350,8 +356,9 @@ export default function UnifiedTimelineBar(props: Props) {
           <button
             className={`utl-live${isLive ? ' active' : ''}`}
             onClick={onGoLive}
+            aria-pressed={isLive}
           >
-            <span className="utl-live-dot" />
+            <span className="utl-live-dot" aria-hidden="true" />
             {t('timeline.live', locale)}
           </button>
         )}
@@ -388,6 +395,7 @@ export default function UnifiedTimelineBar(props: Props) {
             disabled={zoomLevel === 'all'}
             onClick={() => onDateChange(shiftPeriod(currentDate, minDate, maxDate, zoomLevel, -1))}
             title={t('timeline.prevPeriod', locale)}
+            aria-label={t('timeline.prevPeriod', locale)}
           >
             &laquo;
           </button>
@@ -396,6 +404,9 @@ export default function UnifiedTimelineBar(props: Props) {
               key={level}
               className={`utl-zoom-btn${zoomLevel === level ? ' active' : ''}`}
               onClick={() => onZoomChange(level)}
+              // The selected level was only a colour; "QTR" alone is no name.
+              aria-label={`${t('a11y.timelineZoom', locale)}: ${ZOOM_LABELS[level]}`}
+              aria-pressed={zoomLevel === level}
             >
               {ZOOM_LABELS[level]}
             </button>
@@ -405,6 +416,7 @@ export default function UnifiedTimelineBar(props: Props) {
             disabled={zoomLevel === 'all'}
             onClick={() => onDateChange(shiftPeriod(currentDate, minDate, maxDate, zoomLevel, 1))}
             title={t('timeline.nextPeriod', locale)}
+            aria-label={t('timeline.nextPeriod', locale)}
           >
             &raquo;
           </button>

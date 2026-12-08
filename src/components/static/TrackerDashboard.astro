@@ -1,0 +1,308 @@
+---
+/**
+ * The tracker dashboard, in every locale. `src/pages/[tracker]/index.astro`
+ * and `src/pages/{es,fr,pt}/[tracker]/index.astro` are one-line wrappers
+ * around it; the localized routes used to be an older fork that inlined the
+ * whole data set into the HTML (12.8 MB on /es/iran-conflict/, review
+ * 2026-12 F-01).
+ *
+ * Nothing big is serialized into island props: the map, the mobile shell and
+ * the timeline fetch the dashboard payload (`/api/data/{slug}.json`, or the
+ * localized sibling when the tracker has a current translation) once, on
+ * mount, and LatestEvents gets the newest 20 events only.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import HeroKpiCombo from './HeroKpiCombo.astro';
+import CasualtyTable from './CasualtyTable.astro';
+import EconGrid from './EconGrid.astro';
+import ClaimsMatrix from './ClaimsMatrix.astro';
+import PoliticalGrid from './PoliticalGrid.astro';
+import SourceLegend from './SourceLegend.astro';
+import EmbedModal from './EmbedModal.astro';
+import Footer from './Footer.astro';
+import GeoBreadcrumb from './GeoBreadcrumb.astro';
+
+import TimelineSectionLoader from '../islands/TimelineSectionLoader';
+import IntelMapLoader from '../islands/IntelMapLoader';
+import MilitaryTabs from '../islands/MilitaryTabs';
+import DegradedSources from '../islands/shared/DegradedSources';
+import LatestEvents from '../islands/LatestEvents';
+import MobileTabShellLoader from '../islands/mobile/MobileTabShellLoader';
+
+import { loadTrackerData, servesLocaleData } from '../../lib/data';
+import type { TrackerConfig } from '../../lib/tracker-config';
+import { flattenTimelineEvents } from '../../lib/timeline-utils';
+import { selectLatestEvents } from '../../lib/latest-events';
+import { trackerDataUrl } from '../../lib/tracker-data-payload';
+import { eventPermalink } from '../../lib/event-slug';
+import { countryName } from '../../lib/country-names';
+import { jsonLd } from '../../lib/json-ld';
+import { t, type Locale } from '../../i18n/translations';
+
+interface Props {
+  config: TrackerConfig;
+  locale?: Locale;
+}
+
+const { config, locale = 'en' } = Astro.props;
+const isEnglish = locale === 'en';
+const data = loadTrackerData(config.slug, config.eraLabel, isEnglish ? undefined : locale);
+// Day count, dateline and day-counter KPIs are already computed from
+// startDate by loadTrackerData (E4-01, day-count.ts).
+const { meta, kpis } = data;
+const flatEvents = flattenTimelineEvents(data.timeline);
+const latestEvents = selectLatestEvents(flatEvents);
+const categories = config.map?.categories ?? [];
+
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const dataUrl = trackerDataUrl(basePath, config.slug, locale, servesLocaleData(config.slug, locale));
+
+// Status label from temporal + domain, in the page's language.
+const STATUS_LABELS: Record<Locale, { live: string; historical: string; fallback: string; domains: Record<string, string> }> = {
+  en: {
+    live: 'ACTIVE', historical: 'HISTORICAL', fallback: 'TRACKER',
+    domains: {
+      conflict: 'CONFLICT', security: 'SECURITY', governance: 'GOVERNANCE',
+      disaster: 'DISASTER', 'human-rights': 'HUMAN RIGHTS', science: 'SCIENCE',
+      space: 'SPACE', economy: 'ECONOMY', culture: 'CULTURE', history: 'HISTORY',
+    },
+  },
+  es: {
+    live: 'ACTIVO', historical: 'HISTÓRICO', fallback: 'TRACKER',
+    domains: {
+      conflict: 'CONFLICTO', security: 'SEGURIDAD', governance: 'GOBIERNO',
+      disaster: 'DESASTRE', 'human-rights': 'DERECHOS HUMANOS', science: 'CIENCIA',
+      space: 'ESPACIO', economy: 'ECONOMÍA', culture: 'CULTURA', history: 'HISTORIA',
+    },
+  },
+  fr: {
+    live: 'ACTIF', historical: 'HISTORIQUE', fallback: 'DOSSIER',
+    domains: {
+      conflict: 'CONFLIT', security: 'SÉCURITÉ', governance: 'GOUVERNANCE',
+      disaster: 'CATASTROPHE', 'human-rights': 'DROITS HUMAINS', science: 'SCIENCE',
+      space: 'ESPACE', economy: 'ÉCONOMIE', culture: 'CULTURE', history: 'HISTOIRE',
+    },
+  },
+  pt: {
+    live: 'ATIVO', historical: 'HISTÓRICO', fallback: 'RASTREADOR',
+    domains: {
+      conflict: 'CONFLITO', security: 'SEGURANÇA', governance: 'GOVERNANÇA',
+      disaster: 'DESASTRE', 'human-rights': 'DIREITOS HUMANOS', science: 'CIÊNCIA',
+      space: 'ESPAÇO', economy: 'ECONOMIA', culture: 'CULTURA', history: 'HISTÓRIA',
+    },
+  },
+};
+const statusText = STATUS_LABELS[locale];
+const temporalLabel = config.temporal === 'historical' ? statusText.historical : statusText.live;
+const statusLabel = `${temporalLabel} ${statusText.domains[config.domain || ''] || statusText.fallback}`;
+
+const TITLE_SUFFIX: Record<Locale, string> = {
+  en: 'Intel Dashboard',
+  es: 'Panel de Inteligencia',
+  fr: 'Tableau de Renseignement',
+  pt: 'Painel de Inteligência',
+};
+
+// Screen-reader headings that also anchor the header's #section links.
+const heading = isEnglish
+  ? {
+      events: 'Latest Events', military: 'Military Operations', casualties: 'Casualties',
+      economic: 'Economic Impact', claims: 'Contested Claims', political: 'Political Landscape',
+      timeline: 'Timeline',
+    }
+  : {
+      events: t('section.latestEvents', locale), military: t('section.militaryOperations', locale),
+      casualties: t('section.casualties', locale), economic: t('section.economicImpact', locale),
+      claims: t('nav.contested-claims', locale), political: t('section.politicalDiplomatic', locale),
+      timeline: t('section.timeline', locale),
+    };
+
+// English-only blocks: the FAQ schema, the crawlable event list (event
+// permalinks exist in English only), the geo breadcrumb (links to the English
+// /geo/ pages) and the embed modal (English UI). The localized pages never had
+// them; adding them is a separate, translated change.
+const faqSchema = isEnglish ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": `What is the ${config.name}?`,
+      "acceptedAnswer": { "@type": "Answer", "text": config.description },
+    },
+    {
+      "@type": "Question",
+      "name": "How often is this tracker updated?",
+      "acceptedAnswer": { "@type": "Answer", "text": `This tracker is updated every ${config.updateIntervalDays || 1} day(s) via automated AI research across Tier 1-4 sources.` },
+    },
+    {
+      "@type": "Question",
+      "name": "How many events are tracked?",
+      "acceptedAnswer": { "@type": "Answer", "text": `${flatEvents.length} events have been tracked since ${config.startDate}, with daily updates adding new developments.` },
+    },
+  ],
+} : null;
+---
+<BaseLayout
+  title={`${config.shortName} — ${TITLE_SUFFIX[locale]}`}
+  description={config.description}
+  trackerSlug={config.slug}
+  githubRepo={config.githubRepo}
+  locale={locale}
+>
+  <Fragment slot="head">
+    {faqSchema && <script is:inline type="application/ld+json" set:html={jsonLd(faqSchema)} />}
+  </Fragment>
+
+  <!-- Desktop layout -->
+  <div class="desktop-layout">
+    <Header meta={meta} navSections={config.navSections} trackerSlug={config.slug} globeEnabled={config.globe?.enabled} statusLabel={statusLabel} locale={locale} />
+    <main id="main-content">
+      {isEnglish && (
+        <GeoBreadcrumb
+          geoPath={config.geoPath}
+          region={config.region}
+          country={config.country ? countryName(config.country) : undefined}
+          state={config.state}
+          city={config.city}
+          neighborhood={config.neighborhood}
+        />
+      )}
+
+      <HeroKpiCombo meta={meta} kpis={kpis} locale={locale} temporal={config.temporal} />
+
+      <DegradedSources client:idle trackerSlug={config.slug} />
+
+      {/* Server-rendered event previews for SEO crawlability */}
+      {isEnglish && (
+        <div class="seo-event-previews">
+          <p class="seo-events-heading" aria-hidden="true">Latest Events</p>
+          {flatEvents.slice(-5).reverse().map(ev => (
+            <a href={eventPermalink(config.slug, ev.resolvedDate, ev.id, basePath)} class="seo-event-link">
+              <time datetime={ev.resolvedDate}>
+                {new Date(ev.resolvedDate + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}
+              </time>
+              <span class="seo-event-title">{ev.title}</span>
+              <span class="seo-event-tier">
+                {ev.sources[0] && `Tier ${ev.sources[0].tier}`}
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
+
+      <div class="theater-layout">
+        {config.sections.includes('map') && (
+          <div class="theater-map">
+            <IntelMapLoader client:only="react" trackerSlug={config.slug} dataUrl={dataUrl} locale={locale} categories={categories} mapCenter={config.map?.center} mapBounds={config.map?.bounds} weatherPoints={config.globe?.weatherPoints} liveLayers={config.map?.liveLayers} staticLayers={config.map?.staticLayers} radioCountryCodes={config.map?.radioCountryCodes} />
+          </div>
+        )}
+        <div class={config.sections.includes('map') ? 'theater-scroll' : 'theater-scroll full-width'}>
+          <h2 class="sr-only" id="events">{heading.events}</h2>
+          <LatestEvents client:visible events={latestEvents} />
+          {config.sections.includes('military') && <><h2 class="sr-only" id="military">{heading.military}</h2><MilitaryTabs client:visible strikeTargets={data.strikeTargets} retaliationData={data.retaliationData} assetsData={data.assetsData} tabs={config.militaryTabs} /></>}
+          {config.sections.includes('casualties') && <><h2 class="sr-only" id="casualties">{heading.casualties}</h2><CasualtyTable casualties={data.casualties} locale={locale} /></>}
+          {config.sections.includes('economic') && <><h2 class="sr-only" id="economic">{heading.economic}</h2><EconGrid econ={data.econ} locale={locale} /></>}
+          {config.sections.includes('claims') && <><h2 class="sr-only" id="claims">{heading.claims}</h2><ClaimsMatrix claims={data.claims} locale={locale} /></>}
+          {config.sections.includes('political') && <><h2 class="sr-only" id="political">{heading.political}</h2><PoliticalGrid political={data.political} avatarLabels={config.politicalAvatars} locale={locale} /></>}
+          {config.sections.includes('timeline') && <><h2 class="sr-only" id="timeline">{heading.timeline}</h2><TimelineSectionLoader client:visible dataUrl={dataUrl} locale={locale} /></>}
+        </div>
+      </div>
+
+      {isEnglish && <EmbedModal trackerSlug={config.slug} trackerName={config.shortName} />}
+      <SourceLegend />
+    </main>
+    <Footer meta={meta} trackerSlug={config.slug} githubRepo={config.githubRepo} />
+  </div>
+
+  <!-- Mobile layout -->
+  <div class="mobile-layout">
+    <MobileTabShellLoader
+      client:only="react"
+      dataUrl={dataUrl}
+      locale={locale}
+      operationName={meta.operationName}
+      trackerSlug={config.slug}
+      globeEnabled={config.globe?.enabled ?? false}
+      isHistorical={config.temporal === 'historical'}
+      categories={categories}
+      mapCenter={config.map?.center}
+      mapBounds={config.map?.bounds}
+      liveLayers={config.map?.liveLayers}
+      staticLayers={config.map?.staticLayers}
+      radioCountryCodes={config.map?.radioCountryCodes}
+      cameraPresets={config.globe?.cameraPresets}
+      endDate={config.endDate}
+      clocks={config.globe?.clocks}
+      militaryTabs={config.militaryTabs}
+    />
+  </div>
+
+  <script define:vars={{ trackerSlug: config.slug }}>
+    if (window.posthog) {
+      window.posthog.register({ tracker_slug: trackerSlug });
+      window.posthog.capture('tracker_viewed', { tracker_slug: trackerSlug });
+    }
+  </script>
+</BaseLayout>
+
+<style>
+  .seo-event-previews {
+    max-width: 900px;
+    margin: 0 auto 1.5rem;
+    padding: 0 1rem;
+  }
+  .seo-events-heading {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+  .seo-event-link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    transition: background 0.15s;
+  }
+  .seo-event-link:hover { background: var(--bg-card); }
+  .seo-event-link time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    min-width: 50px;
+  }
+  .seo-event-title {
+    color: var(--text-secondary);
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .seo-event-tier {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  /* Mobile: hide section headers to get map visible faster */
+  @media (max-width: 767px) {
+    .section-header {
+      display: none !important;
+    }
+    .map-container {
+      height: 300px !important;
+    }
+  }
+</style>

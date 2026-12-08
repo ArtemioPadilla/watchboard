@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { relativeTime } from '../../../lib/event-utils';
-import { t, tf, domainLabel, type Locale } from '../../../i18n/translations';
+import { t, domainLabel, type Locale } from '../../../i18n/translations';
 
 const DOMAIN_GRADIENTS: Record<string, string> = {
   military: 'linear-gradient(135deg, #1a0a0a, #2c1010, #0d1117)',
@@ -49,7 +49,10 @@ export default memo(function HeroCard({
       tabIndex={0}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
-      aria-label={tf('cc.openTrackerDashboard', locale, { name: tracker.shortName })}
+      // No aria-label: it replaced the card's visible text with "Open X
+      // dashboard", so a voice-control user saying the headline matched
+      // nothing (axe label-content-name-mismatch, A11Y-06). The name now
+      // comes from the content, as for any button.
     >
       <div
         className="cc-hero-thumb"

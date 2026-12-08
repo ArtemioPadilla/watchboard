@@ -36,6 +36,9 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 ---
 <BaseLayout title={`3D Intelligence Globe — ${config.shortName}`} trackerSlug={config.slug}>
   <main id="main-content">
+  {/* The page had no <h1> at all (A11Y-06); the globe is the heading's
+      content, so it is visually hidden. Same words as the <title>. */}
+  <h1 class="sr-only" data-i18n data-es={`Globo de inteligencia 3D — ${config.shortName}`} data-fr={`Globe de renseignement 3D — ${config.shortName}`} data-pt={`Globo de inteligência 3D — ${config.shortName}`}>{`3D Intelligence Globe — ${config.shortName}`}</h1>
   <div class="globe-layout">
     <div class="globe-slot globe-slot--top-left">
       <a href={`${basePath}${config.slug}/`} class="globe-back-link" data-i18n data-es="&larr; Panel" data-fr="&larr; Tableau de bord" data-pt="&larr; Painel">&larr; Dashboard</a>
