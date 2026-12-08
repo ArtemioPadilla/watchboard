@@ -287,6 +287,10 @@ jobs:
                 * 1 Tier-2 source -> "official_claim" if it reports an official statement,
                   otherwise "unverified"; say why in confidenceReason
                 * Tier-3 or Tier-4 sources only -> do NOT add it; mention it in your report
+            - HIGH-IMPACT events (breaking, or the title reports deaths) need one source
+              of tier 1-2 or two independent sources of tier 1-3. Below that bar, still
+              record the event but set "status": "unverified" on it, so the site labels
+              it instead of presenting it as established.
             - `year` is ALWAYS "Mon D, YYYY" (e.g. "Dec 5, 2026"). Never a bare year.
             - Before adding, read the files for date-2 … date+2 and skip the event if the
               same incident (same actors + place + action) is already there, even worded
@@ -627,6 +631,21 @@ jobs:
         # `git add trackers/`.
         if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
         run: npx tsx scripts/normalize-event-enums.ts
+
+      - name: Mark unverified high-impact events
+        # Breaking or deaths-reporting events without one tier <= 2 source or
+        # two independent tier <= 3 sources get `status: "unverified"`, set
+        # deterministically rather than trusted to the prompt (E4-09). Before
+        # Zod so the field is validated with everything else. The script and
+        # the schema field arrive with E4-09's change; until that is on main
+        # this step is a visible no-op instead of a failure.
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        run: |
+          if [ ! -f scripts/mark-unverified-events.ts ]; then
+            echo "::notice::scripts/mark-unverified-events.ts is not on this commit yet; skipping"
+            exit 0
+          fi
+          npx tsx scripts/mark-unverified-events.ts --list
 
       - name: Validate Zod schemas
         id: validate

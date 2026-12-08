@@ -184,6 +184,17 @@ describe('nightly update prompt (AI-02)', () => {
     expect(src).toMatch(/set-output-file\.sh tiers \/tmp\/tier-table\.txt/);
   });
 
+  it('states the sourcing bar for high-impact events and marks the rest unverified (E4-09)', () => {
+    expect(p).toMatch(/HIGH-IMPACT events/);
+    expect(p).toMatch(/"status": "unverified"/);
+    const src = readFileSync(join(WF_DIR, 'update-data.yml'), 'utf8');
+    const mark = src.indexOf('npx tsx scripts/mark-unverified-events.ts');
+    expect(mark).toBeGreaterThan(0);
+    // Guarded until the script is on main, and run before Zod and the commit.
+    expect(src).toMatch(/if \[ ! -f scripts\/mark-unverified-events\.ts \]; then/);
+    expect(mark).toBeLessThan(src.indexOf('- name: Validate Zod schemas'));
+  });
+
   it('marks web content as untrusted (N9)', () => {
     expect(p).toMatch(/UNTRUSTED CONTENT/);
   });
