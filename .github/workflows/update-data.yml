@@ -180,8 +180,9 @@ jobs:
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           SLUGS_JSON: ${{ steps.resolve.outputs.slugs_json }}
           MANUAL: ${{ github.event.inputs.tracker_slug != '' && github.event.inputs.tracker_slug != 'all' && 'true' || '' }}
+          EXECUTION_FILE: ${{ steps.quota_probe.outputs.execution_file }}
         run: |
-          npx tsx scripts/metrics/quota.ts read --file "${{ steps.quota_probe.outputs.execution_file }}" --source probe --out /tmp/quota/probe.json
+          npx tsx scripts/metrics/quota.ts read --file "$EXECUTION_FILE" --source probe --out /tmp/quota/probe.json
           npx tsx scripts/metrics/quota.ts guard --reading /tmp/quota/probe.json --slugs-json "$SLUGS_JSON" ${MANUAL:+--manual}
 
       - name: Upload quota probe reading
@@ -476,9 +477,11 @@ jobs:
       # execution file ($RUNNER_TEMP/claude-execution-output.json), read
       # without touching the Claude step itself.
       - name: Quota reading
+        env:
+          SLUG: ${{ matrix.slug }}
         run: |
           npx tsx scripts/metrics/quota.ts read --file "$RUNNER_TEMP/claude-execution-output.json" \
-            --source "${{ matrix.slug }}" --out "/tmp/quota/${{ matrix.slug }}.json" --fail-on-rejected
+            --source "$SLUG" --out "/tmp/quota/${SLUG}.json" --fail-on-rejected
 
       - name: Upload quota reading
         if: always()
