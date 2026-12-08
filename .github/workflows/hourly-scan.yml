@@ -286,11 +286,27 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
-          git add public/_hourly/state.json || true
+          # The heavy scan writes only its own state file. It used to write the
+          # light scan's state.json, which erased its alert history (P-01) and
+          # shared one `seen` list, so URLs the light scan had merely looked at
+          # never reached triage (#376). The light → heavy queue
+          # (public/_hourly/pending-candidates.json) is committed by
+          # light-scan.yml only: this run consumes it by recording the triaged
+          # URLs here, and the next light run drops them from the queue. A
+          # second writer of the queue would conflict with every light-scan
+          # commit that lands while this job runs.
+          git add public/_hourly/heavy-state.json
+          # Verify the artefact: lastHeavyScan changes on every run, so a run
+          # that polled and staged nothing did not record what it triaged, and
+          # the next run would triage the same queue again.
+          if [ "${{ steps.poll.outcome }}" = "success" ]; then
+            git diff --cached --name-only | grep -q '^public/_hourly/heavy-state.json$' \
+              || { echo '::error::public/_hourly/heavy-state.json was not staged'; exit 1; }
+          fi
           if git diff --cached --quiet; then
             echo "No state changes"
           else
-            git commit -m "chore(hourly): update scan state $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git commit -m "chore(hourly): update heavy scan state $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             pushed=false
             for _ in 1 2 3; do
               if git pull --rebase origin main && git push; then

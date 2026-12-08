@@ -120,7 +120,7 @@ jobs:
           git config user.email "bot@watchboard.dev"
           # Add each file separately. `git add a b c` fails as a whole when any
           # path is missing, and the `|| true` hid it: pending-candidates.json
-          # is written to scripts/state/ (and gitignored), not public/_hourly/,
+          # was written to scripts/state/ (and gitignored), not public/_hourly/,
           # so the add aborted and state.json was never staged either. Nothing
           # from this workflow has been committed since 2026-05-21 as a result —
           # state.alerted never persisted, so the dedup added in #198 started
@@ -133,10 +133,22 @@ jobs:
           # checkout never sees. They are gone, and the `weeks` index in the
           # main log points at files that were never pushed -- which is why the
           # audit page's archive loader has always had nothing to load.
+          # pending-candidates.json is the queue the heavy scan (hourly-scan.yml)
+          # triages. It now lives in public/_hourly/ and must be committed: in
+          # scripts/state/ (gitignored) it never reached the heavy scan's
+          # checkout, and 0 of 649 queued URLs became an event source (#376).
           for f in public/_hourly/triage-log.json public/_hourly/state.json \
+                   public/_hourly/pending-candidates.json \
                    public/_hourly/alerts.json public/_hourly/gdacs.json public/_hourly/triage-log-[0-9]*.json; do
             [ -f "$f" ] && git add "$f"
           done
+          # The scan writes the queue on every successful run, even empty.
+          # Fail if it is neither committed nor staged: that is the #376
+          # failure (a queue the heavy scan never sees) happening again.
+          if [ "${{ steps.scan.outcome }}" = "success" ]; then
+            git ls-files --error-unmatch public/_hourly/pending-candidates.json >/dev/null 2>&1 \
+              || { echo '::error::public/_hourly/pending-candidates.json is not tracked — the heavy scan will never see the queue'; exit 1; }
+          fi
           # Archives past ARCHIVE_RETENTION_WEEKS are deleted by the scan
           # (src/lib/triage-log.ts). The loop above only stages files that
           # exist, so stage the deletions too -- otherwise the pruned weeks
