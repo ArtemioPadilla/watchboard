@@ -3,6 +3,11 @@ import { t, getPreferredLocale } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
 import IslandErrorBoundary from './shared/IslandErrorBoundary';
 import { IslandErrorFallback } from './shared/IslandErrorFallback';
+import {
+  LatencyPanel, AudiencePanel, QuotaStrip,
+  type AudienceFileLite, type QuotaFileLite,
+} from './metrics/ObservabilityPanels';
+import type { LatencyFile } from '../../lib/latency';
 
 /* ── Types ── */
 
@@ -1387,6 +1392,9 @@ function MetricsDashboardInner() {
   const [loadedRuns, setLoadedRuns] = useState<Map<string, MetricsRun>>(new Map());
   const [latestRun, setLatestRun] = useState<MetricsRun | null>(null);
   const [pipelineFilter, setPipelineFilter] = useState<'all' | 'nightly' | 'hourly'>('all');
+  const [latency, setLatency] = useState<LatencyFile | null>(null);
+  const [audience, setAudience] = useState<AudienceFileLite | null>(null);
+  const [quota, setQuota] = useState<QuotaFileLite | null>(null);
   const mountedRef = useRef(true);
 
   useEffect(() => {
@@ -1404,6 +1412,20 @@ function MetricsDashboardInner() {
         setHealth(h);
       })
       .catch(() => { /* strip stays hidden */ });
+  }, []);
+
+  // Daily observability files (O-01, AUD-03, AI-07). Each is optional: a
+  // missing file leaves its panel saying "not collected yet".
+  useEffect(() => {
+    const load = <T,>(file: string, ok: (v: unknown) => v is T, set: (v: T) => void) =>
+      fetch(`${BASE}/_metrics/${file}`)
+        .then(r => (r.ok ? r.json() : null))
+        .then((v: unknown) => { if (mountedRef.current && ok(v)) set(v); })
+        .catch(() => { /* panel shows "not collected yet" */ });
+    const isObj = (v: unknown): v is Record<string, unknown> => Boolean(v) && typeof v === 'object';
+    load<LatencyFile>('latency.json', (v): v is LatencyFile => isObj(v) && Array.isArray(v.stages), setLatency);
+    load<AudienceFileLite>('audience.json', (v): v is AudienceFileLite => isObj(v) && Array.isArray(v.series) && isObj(v.totals), setAudience);
+    load<QuotaFileLite>('quota.json', (v): v is QuotaFileLite => isObj(v) && 'latest' in v, setQuota);
   }, []);
 
   // Fetch index
@@ -1527,6 +1549,9 @@ function MetricsDashboardInner() {
       {/* Build health from _health/status.json (E2.H6): digest gaps + last build */}
       {health && <HealthStrip health={health} />}
 
+      {/* Claude Max quota from the nightly (AI-07) */}
+      <QuotaStrip data={quota} />
+
       {/* Pipeline filter pills */}
       <div style={{
         display: 'flex',
@@ -1570,6 +1595,10 @@ function MetricsDashboardInner() {
 
       {/* Section 2: KPI Summary Row */}
       <KpiSummaryRow summary={summary} />
+
+      {/* Latency SLO per stage (O-01) and audience series (AUD-03) */}
+      <LatencyPanel data={latency} />
+      <AudiencePanel data={audience} />
 
       {/* Section 3: Uptime Calendar */}
       <UptimeCalendar entries={filteredEntries} />

@@ -59,6 +59,8 @@ jobs:
           FRESHEST_DAYS: ${{ steps.check.outputs.freshest_days }}
           STALE_COUNT: ${{ steps.check.outputs.stale_count }}
           ACTIVE_COUNT: ${{ steps.check.outputs.active_count }}
+          KPI_STALE: ${{ steps.check.outputs.kpi_stale_count }}
+          KPI_LIVE: ${{ steps.check.outputs.kpi_live_count }}
         run: |
           RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
@@ -69,11 +71,12 @@ jobs:
             echo ""
             echo "- Freshest tracker: ${FRESHEST_DAYS}d ago"
             echo "- Stale: ${STALE_COUNT}/${ACTIVE_COUNT}"
+            echo "- Live KPIs older than 30d: ${KPI_STALE}/${KPI_LIVE} (listed in the check step's log)"
           } >> "$GITHUB_STEP_SUMMARY"
 
           if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
-            TEXT=$(printf '📉 Watchboard data is stale\n\n%s\n\nFreshest: %sd ago\nStale: %s/%s\n\n%s' \
-                    "$SUMMARY" "$FRESHEST_DAYS" "$STALE_COUNT" "$ACTIVE_COUNT" "$RUN_URL")
+            TEXT=$(printf '📉 Watchboard data is stale\n\n%s\n\nFreshest: %sd ago\nStale: %s/%s\nLive KPIs > 30d: %s/%s\n\n%s' \
+                    "$SUMMARY" "$FRESHEST_DAYS" "$STALE_COUNT" "$ACTIVE_COUNT" "$KPI_STALE" "$KPI_LIVE" "$RUN_URL")
             PAYLOAD=$(jq -n --arg c "$TELEGRAM_CHAT_ID" --arg t "$TEXT" '{chat_id:$c, text:$t}')
             curl -s --max-time 15 -X POST \
               "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
@@ -93,6 +96,7 @@ jobs:
               echo ""
               echo "- Freshest tracker: ${FRESHEST_DAYS}d ago"
               echo "- Stale: ${STALE_COUNT}/${ACTIVE_COUNT}"
+              echo "- Live KPIs older than 30d: ${KPI_STALE}/${KPI_LIVE}"
               echo ""
               echo "Run: ${RUN_URL}"
               echo ""

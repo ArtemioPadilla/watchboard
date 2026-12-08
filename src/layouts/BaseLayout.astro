@@ -4,6 +4,8 @@ import CriticalCSS from '../components/static/CriticalCSS.astro';
 import PushSubscriptionManager from '../components/islands/PushSubscriptionManager';
 import { loadAllTrackers } from '../lib/tracker-registry';
 import { jsonLd } from '../lib/json-ld';
+import { pageSeoLinks, brandTitle, isNoindexPath } from '../lib/seo';
+import { getSeoIndex } from '../lib/seo-index';
 
 interface Props {
   title: string;
@@ -11,16 +13,30 @@ interface Props {
   trackerSlug?: string;
   githubRepo?: string;
   locale?: string;
+  /** Force `noindex` (thin trackers get it automatically, see seo.ts). */
+  noindex?: boolean;
+  /** `false` omits canonical and hreflang — for pages with no URL of their own, like 404. */
+  canonical?: boolean;
 }
 
-const { title, description, trackerSlug, githubRepo, locale = 'en' } = Astro.props;
+const { title, description, trackerSlug, githubRepo, locale = 'en', noindex = false, canonical = true } = Astro.props;
 const siteUrl = import.meta.env.SITE || 'https://watchboard.dev';
 const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
-const pageUrl = trackerSlug ? `${siteUrl}${basePath}${trackerSlug}/` : `${siteUrl}${new URL(Astro.url.pathname, siteUrl).pathname}`;
+// The canonical is the page's own URL, locale prefix included. It used to be
+// built from trackerSlug alone, so /es/x/ (and /x/about/, /x/events/…) all
+// declared /x/ canonical and asked Google to drop themselves (F-03).
+const seoIndex = getSeoIndex();
+const seo = pageSeoLinks({ siteUrl, basePath, pathname: Astro.url.pathname, localizedSlugs: seoIndex.localizedSlugs });
+const pageUrl = seo.canonical;
+const alternates = canonical ? seo.alternates : [];
+// Thin trackers (< 10 events, or live and silent for 90 days) are noindex on
+// every page and in every locale, and astro.config.mjs drops the same pages
+// from the sitemap from the same index (E6-03).
+const robotsNoindex = noindex || isNoindexPath(Astro.url.pathname, basePath, seoIndex);
+const documentTitle = brandTitle(title);
 const desc = description || 'Multi-topic intelligence dashboard with sourced data, interactive maps, and contested claims tracking.';
 const githubUrl = githubRepo ? `https://github.com/${githubRepo}` : 'https://github.com/ArtemioPadilla/watchboard';
-const hasLocalizedVersions = !!trackerSlug; // Only tracker pages have localized versions for now
 const ogImageUrl = trackerSlug
   ? `${siteUrl}${basePath}og/${trackerSlug}.png`
   : `${siteUrl}${basePath}og-card.png`;
@@ -36,8 +52,10 @@ const pushTrackers = loadAllTrackers()
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <CriticalCSS />
-  <title>{title}</title>
+  <title>{documentTitle}</title>
   <meta name="description" content={desc}>
+  {robotsNoindex && <meta name="robots" content="noindex, follow">}
+  <meta property="og:site_name" content="Watchboard">
   <meta property="og:title" content={title}>
   <meta property="og:description" content={desc}>
   <meta property="og:type" content="website">
@@ -155,12 +173,8 @@ const pushTrackers = loadAllTrackers()
   <link rel="preload" href={`${basePath}fonts/jetbrains-mono-latin.woff2`} as="font" type="font/woff2" crossorigin>
   <link rel="preload" href={`${basePath}fonts/dm-sans-latin.woff2`} as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href={`${basePath}manifest.json`}>
-  <link rel="canonical" href={pageUrl}>
-  <link rel="alternate" hreflang="en" href={pageUrl} />
-  {hasLocalizedVersions && <link rel="alternate" hreflang="es" href={`${siteUrl}${basePath}es/${trackerSlug ? `${trackerSlug}/` : ''}`} />}
-  {hasLocalizedVersions && <link rel="alternate" hreflang="fr" href={`${siteUrl}${basePath}fr/${trackerSlug ? `${trackerSlug}/` : ''}`} />}
-  {hasLocalizedVersions && <link rel="alternate" hreflang="pt" href={`${siteUrl}${basePath}pt/${trackerSlug ? `${trackerSlug}/` : ''}`} />}
-  <link rel="alternate" hreflang="x-default" href={pageUrl} />
+  {canonical && <link rel="canonical" href={pageUrl}>}
+  {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔴</text></svg>">
   <script is:inline type="application/ld+json" set:html={jsonLd({
     "@context": "https://schema.org",

@@ -94,6 +94,13 @@ describe('classifySource — the name decides only without a URL', () => {
   it('lets a Le Monde URL win over a "Google News" label', () => {
     expect(classifySource({ name: 'Google News', url: 'https://www.lemonde.fr/x/article/2026/10/13/y.html' }).kind).toBe('major-outlet');
   });
+  it('tells the Telegram app from a historical telegram', () => {
+    expect(classifySource({ name: 'Prigozhin Telegram statements, June 2023' }).kind).toBe('social');
+    expect(classifySource({ name: 'Rybar (Telegram)' }).kind).toBe('social');
+    for (const name of ['Barbara Tuchman, The Zimmermann Telegram (1958)', 'Gary Bass, The Blood Telegram (Knopf, 2013)', 'German blank cheque telegram, July 5, 1914 (Bundesarchiv)']) {
+      expect(classifySource({ name }).kind, name).not.toBe('social');
+    }
+  });
   it('does not guess about an unrecognised name without a URL', () => {
     expect(classifySource({ name: 'IDF statement' })).toMatchObject({ by: 'none', bestTier: 1 });
   });

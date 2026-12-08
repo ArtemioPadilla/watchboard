@@ -186,3 +186,19 @@ export function deriveKpis(kpis: KpiItem[], config: PeriodConfig, now: Date): Kp
     return { ...rest, value: n.toLocaleString('en-US'), lastUpdated: now.toISOString() };
   });
 }
+
+/**
+ * Translated KPI files are written by the translation pipeline, which does not
+ * carry `dayCounter` over — so a Spanish "Días de invasión" would keep the
+ * value frozen on the day it was translated. A day counter is a property of
+ * the KPI, not of its language: copy it from the English KPI with the same id.
+ */
+export function inheritDayCounters(localeKpis: KpiItem[], enKpis: readonly KpiItem[]): KpiItem[] {
+  const counters = new Map<string, NonNullable<KpiItem['dayCounter']>>();
+  for (const kpi of enKpis) if (kpi.id && kpi.dayCounter) counters.set(kpi.id, kpi.dayCounter);
+  if (counters.size === 0) return localeKpis;
+  return localeKpis.map((kpi) => {
+    const counter = !kpi.dayCounter && kpi.id ? counters.get(kpi.id) : undefined;
+    return counter ? { ...kpi, dayCounter: counter } : kpi;
+  });
+}

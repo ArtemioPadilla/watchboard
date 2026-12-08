@@ -254,7 +254,7 @@ jobs:
 
             IMPORTANT: Do NOT commit or push. The workflow handles that.
             IMPORTANT: Do NOT seed/populate data. The seed-tracker workflow handles that separately.
-          claude_args: "--max-turns 40 --dangerously-skip-permissions"
+          claude_args: "--max-turns 40 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
 
       - name: Check for changes
         id: changes
@@ -546,7 +546,7 @@ jobs:
             reason, both stopping to "wait for the background research agents".
             They reported success after ~12 turns having written no files. Search
             and write the files yourself, in this turn.
-          claude_args: "--max-turns 80 --dangerously-skip-permissions"
+          claude_args: "--max-turns 80 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
 
       - name: Check for changes
         id: seed_changes

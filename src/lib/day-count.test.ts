@@ -5,6 +5,7 @@ import {
   deriveDateline,
   deriveKpis,
   deriveMeta,
+  inheritDayCounters,
   utcDayIndexOfIsoDate,
 } from './day-count';
 import { KpiSchema, type KpiItem } from './schemas';
@@ -162,5 +163,28 @@ describe('deriveKpis', () => {
     expect(KpiSchema.safeParse(kpi({ dayCounter: { from: 'startDate' } })).success).toBe(true);
     expect(KpiSchema.safeParse(kpi({ dayCounter: { from: '2022-02-24', mode: 'daysSince' } })).success).toBe(true);
     expect(KpiSchema.safeParse({ ...kpi({}), dayCounter: { from: 'yesterday' } }).success).toBe(false);
+  });
+});
+
+describe('inheritDayCounters', () => {
+  const kpi = (over: Partial<KpiItem>): KpiItem => ({
+    id: 'k', label: 'K', value: '1', color: 'red', source: 's', contested: false, ...over,
+  });
+
+  it('gives a translated KPI the English dayCounter with the same id', () => {
+    const en = [kpi({ id: 'war-day-count', dayCounter: { from: 'startDate' } }), kpi({ id: 'killed' })];
+    const es = [kpi({ id: 'war-day-count', label: 'Días de invasión', value: '1,486' }), kpi({ id: 'killed' })];
+    const out = inheritDayCounters(es, en);
+    expect(out[0].dayCounter).toEqual({ from: 'startDate' });
+    expect(out[0].label).toBe('Días de invasión');
+    expect(out[1]).toBe(es[1]);
+    // …so deriveKpis then recomputes it like the English one.
+    expect(deriveKpis(out, { startDate: '2022-02-24' }, NOW)[0].value).toBe('1,749');
+  });
+
+  it('keeps a counter the translation already has', () => {
+    const own = { from: '2022-02-24', mode: 'daysSince' as const };
+    const out = inheritDayCounters([kpi({ id: 'a', dayCounter: own })], [kpi({ id: 'a', dayCounter: { from: 'startDate' } })]);
+    expect(out[0].dayCounter).toBe(own);
   });
 });
