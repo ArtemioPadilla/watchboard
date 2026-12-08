@@ -45,13 +45,11 @@ const MODERATE_THRESHOLD = 0.25;
 
 describe('single-token matches do not route', () => {
   const misroutes: Array<[string, string]> = [
-    ['Israel confirms soldiers fired at car in which Hind Rajab was killed', 'car / CAR-T'],
     ['Florida surgeon who removed wrong organ says he is forever traumatized', 'who / WHO'],
     ['Who is Natalie Harp, Trump’s right-hand woman?', 'who / WHO'],
     ['Tesla Model Y is first vehicle to pass new US driver-assistance system tests', 'system'],
     ['Angélique Kidjo becomes first African musician with a Hollywood star', 'single token'],
     ['Watch: SpaceX rocket spotted off Christmas Island coast', 'single token'],
-    ['Head-on collision between bus and lorry in Brazil kills more than 20', 'single token'],
     ['81-year-old confesses to German cold case murder of US tourist', 'single token'],
   ];
 
@@ -64,9 +62,27 @@ describe('single-token matches do not route', () => {
 
   it('the score alone would have let them through', () => {
     // Documents why the threshold was not the right lever: these clear it.
-    const b = best('Israel confirms soldiers fired at car in which Hind Rajab was killed');
+    const b = best('Florida surgeon who removed wrong organ says he is forever traumatized');
     expect(b.score).toBeGreaterThan(MODERATE_THRESHOLD);
     expect(b.specificHits).toBe(1);
+  });
+
+  // The Hind Rajab headline from #149 now routes, and to the right place:
+  // "Israel" is the israel-palestine tracker's own name, said with an event
+  // (P-11 anchors), where before the one token was "car" for CAR-T.
+  it('a named tracker subject plus an event routes to that tracker, not on "car"', () => {
+    const b = best('Israel confirms soldiers fired at car in which Hind Rajab was killed');
+    expect(b.slug).toBe('israel-palestine');
+    expect(hasSubstance(b)).toBe(true);
+    expect(b.score).toBeLessThan(0.85);
+  });
+
+  // The cost of the same rule, kept visible: a road crash in Brazil now
+  // reaches the heavy scan's queue for the brazil tracker. It never alerts.
+  it('a road crash in a country with a tracker is queued, not alerted', () => {
+    const b = best('Head-on collision between bus and lorry in Brazil kills more than 20');
+    expect(b.slug).toBe('brazil');
+    expect(b.score).toBeLessThan(0.85);
   });
 });
 
