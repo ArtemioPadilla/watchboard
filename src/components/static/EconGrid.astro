@@ -1,17 +1,20 @@
 ---
 import type { EconItem } from '../../lib/schemas';
 import { generateSparkline } from '../../lib/map-utils';
+import { t, type Locale } from '../../i18n/translations';
 
 interface Props {
   econ: EconItem[];
+  /** Page locale for the section's own labels (data text is already localized). */
+  locale?: Locale;
 }
 
-const { econ } = Astro.props;
+const { econ, locale = 'en' } = Astro.props;
 ---
 <section class="section fade-in" id="sec-economic">
   <div class="section-header">
     <span class="section-num">05</span>
-    <h2 class="section-title">Economic & Market Impact</h2>
+    <h2 class="section-title">{t('section.economicImpact', locale)}</h2>
   </div>
   <div class="econ-grid">
     {econ.map(e => {

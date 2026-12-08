@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import type { FlatEvent } from '../../lib/timeline-utils';
 import { tierClass, tierLabelShort } from '../../lib/tier-utils';
-import { t, type Locale } from '../../i18n/translations';
+import { t, formatShortDate, type Locale } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
 import IslandErrorBoundary from './shared/IslandErrorBoundary';
 import { IslandErrorFallback } from './shared/IslandErrorFallback';
@@ -49,11 +49,7 @@ function eventTypeColor(type: string): string {
 }
 
 function formatDate(iso: string, locale: Locale = 'en'): string {
-  const [year, month, day] = iso.split('-');
-  const monthKeys = ['time.jan', 'time.feb', 'time.mar', 'time.apr', 'time.may', 'time.jun',
-                    'time.jul', 'time.aug', 'time.sep', 'time.oct', 'time.nov', 'time.dec'] as const;
-  const m = t(monthKeys[parseInt(month, 10) - 1] ?? 'time.jan', locale);
-  return `${m} ${parseInt(day, 10)}, ${year}`;
+  return formatShortDate(iso, locale);
 }
 
 export default function LatestEvents(props: Props) {

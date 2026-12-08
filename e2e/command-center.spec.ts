@@ -97,21 +97,25 @@ test.describe('Command Center', () => {
     await expect(helpTitle).not.toBeVisible();
   });
 
-  test('the language toggle cycles en → es → fr → pt → en', async ({ page }) => {
+  // The language is the URL's (review 2026-12, F-04/T-05): the toggle moves to
+  // the same view in the next locale instead of re-labelling this page, which
+  // left <html lang> and the server-rendered text in the old language.
+  test('the language toggle cycles / → /es/ → /fr/ → /pt/ → /', async ({ page }) => {
     const searchInput = page.locator('.cc-search-input');
     await expect(searchInput).toHaveAttribute('placeholder', /Search trackers/);
 
-    const langToggle = page.getByTestId('language-toggle');
-    await expect(langToggle).toBeVisible();
-
-    await langToggle.click();
-    await expect(searchInput).toHaveAttribute('placeholder', /Buscar rastreadores/);
-    await langToggle.click();
-    await expect(searchInput).toHaveAttribute('placeholder', /Rechercher/);
-    await langToggle.click();
-    await expect(searchInput).toHaveAttribute('placeholder', /Buscar trackers/);
-    await langToggle.click();
-    await expect(searchInput).toHaveAttribute('placeholder', /Search trackers/);
+    const steps: Array<[RegExp, string, RegExp]> = [
+      [/\/es\/$/, 'es', /Buscar trackers/],
+      [/\/fr\/$/, 'fr', /Rechercher/],
+      [/\/pt\/$/, 'pt', /Buscar trackers/],
+      [/:\d+\/$/, 'en', /Search trackers/],
+    ];
+    for (const [url, lang, placeholder] of steps) {
+      await page.getByTestId('language-toggle').click();
+      await page.waitForURL(url);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.locator('.cc-search-input')).toHaveAttribute('placeholder', placeholder);
+    }
   });
 
   test('follow button toggles star icon', async ({ page }) => {
@@ -128,5 +132,50 @@ test.describe('Command Center', () => {
     const followedBtn = expanded.getByText(/FOLLOWING/i).first();
     await expect(followedBtn).toBeVisible();
     await expect(followedBtn).toContainText('★'); // ★
+  });
+});
+
+
+/**
+ * F-04 / T-05: the islands speak the URL's language, not the browser's.
+ * With an English browser, /es/ used to render its islands in English under
+ * <html lang="es">; with a Spanish browser, / rendered Spanish under lang="en".
+ */
+test.describe('UI language follows the URL', () => {
+  async function skipTour(page: import('@playwright/test').Page) {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('watchboard-tour-desktop-v1', JSON.stringify({ completed: true }));
+        localStorage.setItem('watchboard-tour-mobile-v1', JSON.stringify({ completed: true }));
+      } catch { /* private mode */ }
+    });
+  }
+
+  test.describe('English browser on /es/', () => {
+    test.use({ locale: 'en-US' });
+
+    test('H1 and islands are Spanish', async ({ page }) => {
+      await skipTour(page);
+      await page.goto('./es/', { waitUntil: 'networkidle' });
+      await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+      await expect(page.locator('.command-center-root h1')).toHaveText(/Plataforma de paneles de inteligencia/);
+      await expect(page.locator('.cc-search-input')).toHaveAttribute('placeholder', /Buscar trackers/);
+      await expect(page.getByTestId('locale-suggestion')).toHaveCount(0);
+    });
+  });
+
+  test.describe('Spanish browser on /', () => {
+    test.use({ locale: 'es-MX' });
+
+    test('stays English and offers the Spanish page', async ({ page }) => {
+      await skipTour(page);
+      await page.goto('./', { waitUntil: 'networkidle' });
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+      await expect(page.locator('.cc-search-input')).toHaveAttribute('placeholder', /Search trackers/);
+      const offer = page.getByTestId('locale-suggestion');
+      await expect(offer).toHaveAttribute('lang', 'es');
+      await expect(offer.getByRole('link')).toHaveText('Ver en español');
+      await expect(offer.getByRole('link')).toHaveAttribute('href', /\/es\/$/);
+    });
   });
 });

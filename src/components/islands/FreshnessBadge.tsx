@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { type Locale } from '../../i18n/translations';
+import { type Locale, t, tf } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
 
 /**
@@ -30,21 +30,15 @@ interface Props {
   staleHours?: number;
   /** Optional label override. Defaults to nothing — the component renders only "Updated …". */
   label?: string;
-  /** Locale override; falls back to the SSR-safe `useLocale()` hook (only the
-   *  unknown state is translated, matching the prior Header implementation). */
+  /** Locale override; falls back to the SSR-safe `useLocale()` hook (the
+   *  page's URL locale). Pass it from server-rendered pages so the first
+   *  paint is already in the page's language. */
   locale?: Locale;
   /** Extra class names appended to the root `.freshness-indicator`. */
   className?: string;
 }
 
 type Tier = 'fresh' | 'neutral' | 'stale' | 'unknown';
-
-const UNKNOWN_LABEL: Record<Locale, string> = {
-  en: 'Last update time unknown',
-  es: 'Hora de actualización desconocida',
-  fr: 'Heure de mise à jour inconnue',
-  pt: 'Hora de atualização desconhecida',
-};
 
 export function classifyFreshness(diffMs: number, freshMs: number, staleMs: number): Tier {
   if (!Number.isFinite(diffMs) || diffMs < 0) return 'unknown';
@@ -54,21 +48,30 @@ export function classifyFreshness(diffMs: number, freshMs: number, staleMs: numb
   return 'neutral';
 }
 
-export function formatAgo(diffMs: number): string {
+export function formatAgo(diffMs: number, locale: Locale = 'en'): string {
   const min = Math.floor(diffMs / 60_000);
-  if (min < 60) return `Updated ${Math.max(1, min)} min ago`;
+  if (min < 60) return tf('freshness.minutes', locale, { n: Math.max(1, min) });
   const hr = Math.floor(diffMs / 3_600_000);
-  if (hr < 24) return `Updated ${hr}h ago`;
-  if (hr < 48) return 'Updated yesterday';
+  if (hr < 24) return tf('freshness.hours', locale, { n: hr });
+  if (hr < 48) return t('freshness.yesterday', locale);
   const days = Math.floor(diffMs / 86_400_000);
-  return `Updated ${days} days ago`;
+  return tf('freshness.days', locale, { n: days });
 }
 
+/** "Updated X ago", plus the outdated warning when the tier is stale. */
+export function freshnessText(diffMs: number, tier: Tier, locale: Locale = 'en'): string {
+  const base = formatAgo(diffMs, locale);
+  return tier === 'stale' ? `${base} — ${t('freshness.outdated', locale)}` : base;
+}
+
+const INTL_LOCALE: Record<Locale, string> = { en: 'en-US', es: 'es-MX', fr: 'fr-FR', pt: 'pt-BR' };
+
 /** Static SSR text — used until the first useEffect tick on the client. */
-function staticUpdatedText(lastUpdated: string): string {
+export function staticUpdatedText(lastUpdated: string, locale: Locale = 'en'): string {
   const parsed = new Date(lastUpdated);
   if (Number.isNaN(parsed.getTime())) return '';
-  return `Updated ${parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+  const date = parsed.toLocaleDateString(INTL_LOCALE[locale] ?? 'en-US', { month: 'short', day: 'numeric' });
+  return tf('freshness.date', locale, { date });
 }
 
 export default function FreshnessBadge({
@@ -89,7 +92,7 @@ export default function FreshnessBadge({
   }, []);
 
   const effectiveLocale = locale ?? detectedLocale;
-  const unknownText = UNKNOWN_LABEL[effectiveLocale] ?? UNKNOWN_LABEL.en;
+  const unknownText = t('freshness.unknown', effectiveLocale);
 
   const ts = lastUpdated ? Date.parse(lastUpdated) : NaN;
   const validTs = Number.isFinite(ts);
@@ -120,7 +123,7 @@ export default function FreshnessBadge({
       >
         {label && <span className="freshness-label">{label}{' '}</span>}
         <span className="freshness-text" suppressHydrationWarning>
-          {staticUpdatedText(lastUpdated)}
+          {staticUpdatedText(lastUpdated, effectiveLocale)}
         </span>
       </span>
     );
@@ -144,8 +147,7 @@ export default function FreshnessBadge({
   const freshMs = freshHours * 3_600_000;
   const staleMs = staleHours * 3_600_000;
   const tier = classifyFreshness(diffMs, freshMs, staleMs);
-  const baseText = formatAgo(diffMs);
-  const text = tier === 'stale' ? `${baseText} — Data may be outdated` : baseText;
+  const text = freshnessText(diffMs, tier, effectiveLocale);
 
   const tierClass =
     tier === 'fresh' ? 'fresh' :

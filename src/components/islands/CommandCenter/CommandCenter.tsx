@@ -3,7 +3,8 @@ import { trackEvent } from '../../../lib/analytics';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { computeFreshness } from '../../../lib/tracker-directory-utils';
 import { computeCountryDensity } from '../../../lib/geo-utils';
-import { type Locale, SUPPORTED_LOCALES, getPreferredLocale, setPreferredLocale, t } from '../../../i18n/translations';
+import { type Locale, SUPPORTED_LOCALES, getPreferredLocale, setPreferredLocale, t, tf, localizedPath, trackerHref } from '../../../i18n/translations';
+import LocaleSuggestion from '../shared/LocaleSuggestion';
 import { deferImport } from '../../../lib/defer-load';
 // Defer Cesium parse+execute (~5s of CPU on mid-tier mobile) past LCP so the
 // rest of the homepage can paint and hydrate first. Suspense fallback covers
@@ -375,14 +376,19 @@ function CommandCenterInner({
     return () => ro.disconnect();
   }, [isMobile]);
 
+  // The page's language is its URL (/, /es/, /fr/, /pt/), so switching
+  // language navigates to the same view in the next locale rather than
+  // re-labelling this page in place: re-labelling left `<html lang>`, the
+  // server-rendered text and every shared link in the old language
+  // (review 2026-12, F-04/T-05). The choice is remembered only to suggest it
+  // on unprefixed pages (LocaleSuggestion).
   const handleToggleLocale = useCallback(() => {
-    setLocale(prev => {
-      const idx = SUPPORTED_LOCALES.indexOf(prev);
-      const next = SUPPORTED_LOCALES[(idx + 1) % SUPPORTED_LOCALES.length];
-      setPreferredLocale(next);
-      return next;
-    });
-  }, []);
+    const idx = SUPPORTED_LOCALES.indexOf(locale);
+    const next = SUPPORTED_LOCALES[(idx + 1) % SUPPORTED_LOCALES.length];
+    setPreferredLocale(next);
+    const { pathname, search, hash } = window.location;
+    window.location.assign(`${localizedPath(pathname, next)}${search}${hash}`);
+  }, [locale]);
 
   const handleSelect = useCallback((slug: string | null) => {
     setActiveTracker(slug);
@@ -644,8 +650,7 @@ function CommandCenterInner({
         case 'O':
           if (activeTracker) {
             e.preventDefault();
-            const lp = locale === 'es' ? 'es/' : '';
-            window.location.href = `${basePath}${lp}${activeTracker}/`;
+            window.location.href = trackerHref(basePath, activeTracker, locale);
           }
           break;
       }
@@ -664,14 +669,15 @@ function CommandCenterInner({
 
   return (
     <div className={`command-center-root cc-mobile-tab-${mobileTab}`} role="application" aria-label="Watchboard Command Center" style={styles.container}>
-      <h1 className="sr-only">Watchboard — Intelligence Dashboard Platform</h1>
+      <h1 className="sr-only">{t('cc.h1', locale)}</h1>
       <NotificationManager trackers={trackers} followedSlugs={followedSlugs} />
+      <LocaleSuggestion />
 
       {/* Overlay Nav */}
       <div ref={navRef} style={{
         ...styles.overlayNav,
         ...(isMobile ? { position: 'absolute' as const } : {}),
-      }} role="banner" aria-label="Watchboard navigation">
+      }} role="banner" aria-label={t('cc.navLabel', locale)}>
         <div style={styles.overlayNavLogo}>WATCHBOARD</div>
         <div style={styles.overlayNavBadges}>
           <button
@@ -704,8 +710,8 @@ function CommandCenterInner({
                   fontFamily: "'JetBrains Mono', monospace", fontSize: '0.5rem',
                   fontWeight: 600, color: '#e6edf3', letterSpacing: '0.04em',
                 }}
-                title="Change language"
-                aria-label={`Language: ${locale.toUpperCase()}. Tap to change.`}
+                title={t('cc.changeLanguage', locale)}
+                aria-label={tf('cc.languageLabel', locale, { locale: locale.toUpperCase() })}
               >
                 🌐{locale.toUpperCase()}
               </button>
@@ -717,7 +723,7 @@ function CommandCenterInner({
                   background: 'transparent', color: 'rgba(255,255,255,0.7)',
                   textDecoration: 'none', fontSize: '0.5rem', fontFamily: "'JetBrains Mono', monospace",
                 }}
-                aria-label="About"
+                aria-label={t('cc.about', locale)}
               >ℹ️</a>
               <a
                 href="https://t.me/watchboard_dev"
@@ -729,18 +735,18 @@ function CommandCenterInner({
                   background: 'transparent', color: 'rgba(255,255,255,0.7)',
                   textDecoration: 'none', fontSize: '0.5rem', fontFamily: "'JetBrains Mono', monospace",
                 }}
-                aria-label="Telegram Channel"
+                aria-label={t('cc.telegramChannel', locale)}
               >📢TG</a>
             </>
           ) : (
             <>
               <span style={styles.overlayNavBadge}>
-                <span style={styles.badgeCount}>{trackerCount}</span> trackers
+                <span style={styles.badgeCount}>{trackerCount}</span> {t('cc.trackersBadge', locale)}
               </span>
               <span style={{ ...styles.overlayNavBadge, background: 'rgba(46,160,67,0.25)', borderColor: 'rgba(46,160,67,0.4)' }}>
-                <span style={{ ...styles.badgeCount, color: '#3fb950' }}>{updatedTodayCount}</span> updated today
+                <span style={{ ...styles.badgeCount, color: '#3fb950' }}>{updatedTodayCount}</span> {t('cc.updatedToday', locale)}
               </span>
-              <a href={`${basePath}about/`} style={{ ...styles.overlayNavBadge, textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}>About</a>
+              <a href={`${basePath}about/`} style={{ ...styles.overlayNavBadge, textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}>{t('cc.about', locale)}</a>
               <a href="https://t.me/watchboard_dev" target="_blank" rel="noopener noreferrer" style={{ ...styles.overlayNavBadge, textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}>📢 Telegram</a>
             </>
           )}
@@ -1044,23 +1050,23 @@ function CommandCenterInner({
         <div style={{
           ...styles.ticker,
           ...(isMobile ? { position: 'relative' as const, bottom: 'auto', flexShrink: 0 } : {})
-        }} role="marquee" aria-label="Breaking news ticker">
+        }} role="marquee" aria-label={t('cc.tickerLabel', locale)}>
           <div style={styles.tickerLabel}>
-            {breakingTrackers.some(t => t.isBreaking) ? 'BREAKING' : 'LATEST'}
+            {breakingTrackers.some(bt => bt.isBreaking) ? t('cc.breaking', locale) : t('cc.latest', locale)}
           </div>
           <div style={styles.tickerTrack}>
             <div style={styles.tickerContent}>
-              {[...breakingTrackers, ...breakingTrackers].map((t, i) => (
+              {[...breakingTrackers, ...breakingTrackers].map((bt, i) => (
                 <a
-                  key={`${t.slug}-${i}`}
-                  href={`${basePath}${t.slug}/`}
+                  key={`${bt.slug}-${i}`}
+                  href={trackerHref(basePath, bt.slug, locale)}
                   style={styles.tickerItem}
-                  title={`Go to ${t.shortName}`}
+                  title={tf('cc.goTo', locale, { name: bt.shortName })}
                 >
-                  <span style={{ marginRight: '0.35rem' }}>{t.icon}</span>
-                  <span style={{ color: t.color, fontWeight: 600, marginRight: '0.35rem' }}>{t.shortName}</span>
-                  {t.headline && (
-                    <span style={styles.tickerHeadline}>{t.headline}</span>
+                  <span style={{ marginRight: '0.35rem' }}>{bt.icon}</span>
+                  <span style={{ color: bt.color, fontWeight: 600, marginRight: '0.35rem' }}>{bt.shortName}</span>
+                  {bt.headline && (
+                    <span style={styles.tickerHeadline}>{bt.headline}</span>
                   )}
                   <span style={styles.tickerDivider}>|</span>
                 </a>

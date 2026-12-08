@@ -3,6 +3,8 @@ import { trackEvent } from '../../lib/analytics';
 import type { StrikeItem, Asset } from '../../lib/schemas';
 import { tierClass, tierLabelShort } from '../../lib/tier-utils';
 import { MIL_TABS } from '../../lib/constants';
+import { t as translate } from '../../i18n/translations';
+import { useLocale } from '../../i18n/useLocale';
 import IslandErrorBoundary from './shared/IslandErrorBoundary';
 import { IslandErrorFallback } from './shared/IslandErrorFallback';
 
@@ -81,6 +83,7 @@ export default function MilitaryTabs(props: Props) {
 
 function MilitaryTabsInner({ strikeTargets, retaliationData, assetsData, tabs }: Props) {
   const milTabs = tabs ?? MIL_TABS;
+  const locale = useLocale();
   const [activeTab, setActiveTab] = useState('strikes');
 
   const dateRange = useMemo(
@@ -112,10 +115,10 @@ function MilitaryTabsInner({ strikeTargets, retaliationData, assetsData, tabs }:
     <section className="section" id="sec-military">
       <div className="section-header">
         <span className="section-num">03</span>
-        <h2 className="section-title">Military Operations</h2>
+        <h2 className="section-title">{translate('section.militaryOperations', locale)}</h2>
         {dateRange && <span className="section-count">{dateRange}</span>}
       </div>
-      <div className="tab-row" role="tablist" aria-label="Military operations categories">
+      <div className="tab-row" role="tablist" aria-label={translate('section.militaryTabsLabel', locale)}>
         {milTabs.map(t => (
           <button
             key={t.id}

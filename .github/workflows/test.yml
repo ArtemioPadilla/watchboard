@@ -43,6 +43,16 @@ jobs:
       - name: Roadmap tables in docs/product-roadmap.md match the data
         run: npx tsx scripts/sync-roadmap-doc.ts --check docs/product-roadmap.md
 
+      # Translated tracker data that is English (review 2026-12, T-03): the
+      # 2026-12 audit found 17 es and 17 pt meta.json whose headline was the
+      # English word for word, served under lang="es"/"pt". translate-data.yml
+      # checks a translation's shape, not that it was translated. Fix a failure
+      # with `npx tsx scripts/check-translations.ts --purge` (the site falls back
+      # to English; the next translation run redoes the file). Lag behind the
+      # English is printed but does not fail: stale translations are not served.
+      - name: No English left in trackers/*/data-{es,fr,pt}/
+        run: npx tsx scripts/check-translations.ts
+
       # `npm run build` is generate-api + copy-cesium + astro build: it never
       # type-checked, and `npm run check` (astro check) dies with "JavaScript
       # heap out of memory" on 18k pages. So nothing in CI had ever looked at

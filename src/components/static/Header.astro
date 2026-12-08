@@ -2,6 +2,7 @@
 import type { Meta } from '../../lib/schemas';
 import type { NavSection } from '../../lib/tracker-config';
 import FreshnessBadge from '../islands/FreshnessBadge.tsx';
+import { t, navLabel, localePrefix, type Locale } from '../../i18n/translations';
 
 interface Props {
   meta: Meta;
@@ -9,9 +10,13 @@ interface Props {
   trackerSlug?: string;
   globeEnabled?: boolean;
   statusLabel?: string;
+  /** Page locale. Labels are rendered server-side in it (they used to be
+   *  swapped client-side from localStorage, so /es/ showed English to anyone
+   *  who had never touched the language switcher). */
+  locale?: Locale;
 }
 
-const { meta, navSections, trackerSlug, globeEnabled = true, statusLabel = 'ACTIVE TRACKER' } = Astro.props;
+const { meta, navSections, trackerSlug, globeEnabled = true, statusLabel = 'ACTIVE TRACKER', locale = 'en' } = Astro.props;
 
 // Fallback for backward compat
 const sections = navSections ?? (await import('../../lib/constants')).NAV_SECTIONS;
@@ -23,19 +28,19 @@ const aboutHref = trackerSlug ? `${basePath}${trackerSlug}/about/` : `${basePath
 <header class="site-header">
   <div class="header-inner">
     <div class="header-left">
-      <a class="home-link" href={basePath} title="Watchboard Home">WB</a>
+      <a class="home-link" href={`${basePath}${localePrefix(locale)}`} title={t('header.home', locale)}>WB</a>
       <span class="header-sep">&middot;</span>
       <span class="live-dot"></span>
       <span class="header-title"><strong>{statusLabel}</strong> &mdash; {meta.operationName}</span>
-      <FreshnessBadge lastUpdated={meta.lastUpdated} client:load />
+      <FreshnessBadge lastUpdated={meta.lastUpdated} locale={locale} client:load />
     </div>
-    <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+    <button class="mobile-menu-btn" aria-label={t('header.toggleMenu', locale)} aria-expanded="false">&#9776;</button>
     <nav class="header-nav">
       {sections.map(s => (
-        <a class="nav-btn" href={`#${s.id}`}>{s.label}</a>
+        <a class="nav-btn" href={`#${s.id}`}>{navLabel(s.label, locale)}</a>
       ))}
-      {globeEnabled && <a class="nav-btn globe-nav-btn" href={globeHref}><span data-i18n data-es="Globo 3D" data-fr="Globe 3D" data-pt="Globo 3D">3D Globe</span></a>}
-      <a class="nav-btn about-nav-btn" href={aboutHref}><span data-i18n data-es="Acerca de" data-fr="À propos" data-pt="Sobre">About</span></a>
+      {globeEnabled && <a class="nav-btn globe-nav-btn" href={globeHref}>{t('header.3dGlobe', locale)}</a>}
+      <a class="nav-btn about-nav-btn" href={aboutHref}>{t('header.about', locale)}</a>
     </nav>
   </div>
 </header>
