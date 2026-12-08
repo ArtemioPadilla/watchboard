@@ -1,5 +1,7 @@
 # Revisión profunda de Watchboard — diciembre 2026
 
+> **Estado de la implementación (2026-12-08):** ver [ESTADO.md](ESTADO.md). Los ítems hechos están marcados con ✅ y el PR que los cerró.
+
 **Fecha:** 2026-12-07 · **Alcance:** pipeline de noticias, latencia, notificaciones, datos, frontend en producción, código/CI, seguridad, competencia y crecimiento.
 **Método:** 5 auditorías internas en paralelo (lectura de código, API de runs de GitHub, logs de jobs, historial git completo, Playwright contra `watchboard.dev`, APIs públicas de Bluesky/Telegram) + investigación externa con 4 líneas en paralelo y un informe de síntesis. Los hallazgos principales se volvieron a comprobar directamente en el código. Cada afirmación de los informes de detalle va marcada como **[verified]** (con comando o archivo) o **[inferred]**.
 
@@ -102,69 +104,69 @@ Prioridades: **P0** = sin esto el producto no cumple su promesa; **P1** = confia
 
 ### Épica P — Camino rápido de breaking news (P0)
 
-- [ ] **P-01** Dejar de borrar el state del light scan — XS · Toca `scripts/hourly-scan.ts:623-626`, tests
+- [x] **P-01** ✅ #410 (PR-01) — Dejar de borrar el state del light scan — XS · Toca `scripts/hourly-scan.ts:623-626`, tests
   - **Contexto:** `updatedState = { lastScan, seen }` descarta `alerted`, `telegramFailed` y `gdacsSeeded`. Por eso GDACS nunca alerta (73 de 97 runs dicen "seeded … first run"), el tope diario de 6 alertas no actúa (hasta 11 el 11-30) y el cooldown de 12 h se reinicia.
   - **Hacer:** `{ ...state, lastScan, seen: [...] }` y un test de regresión que verifique que `alerted` y `gdacsSeeded` sobreviven a un heavy scan.
   - **Hecho cuando:** el test pasa, y tras el siguiente heavy run `public/_hourly/state.json` en `main` conserva `alerted` y `gdacsSeeded`.
 
-- [ ] **P-02** Scheduler externo: el Worker llama a `workflow_dispatch` — S · Depende de **D1** · Toca `worker/index.ts`, nuevo `worker/handlers/dispatch.ts`, `wrangler.toml`, `docs/runbooks/secrets-and-variables.md`
+- [x] **P-02** ✅ #416 (PR-11) — Scheduler externo: el Worker llama a `workflow_dispatch` — S · Depende de **D1** · Toca `worker/index.ts`, nuevo `worker/handlers/dispatch.ts`, `wrangler.toml`, `docs/runbooks/secrets-and-variables.md`
   - **Contexto:** GitHub entrega ~3% de los crons. Hay un reporte en la comunidad de GitHub de que `workflow_dispatch` llega en unos 35 s (testimonio único: hay que medirlo). El Worker ya tiene `crons = ["*/15 * * * *"]`. Free plan: 5 crons y 10 ms de CPU, sin contar el tiempo de espera de `fetch`.
   - **Hacer:** en `scheduled()`, elegir el workflow según `event.cron` (allowlist fija: `light-scan.yml` cada 15 min, `hourly-scan.yml` cada hora, `update-data.yml` diario, `post-social-queue.yml` en sus slots) y hacer `POST /repos/ArtemioPadilla/watchboard/actions/workflows/{file}/dispatches` con `ref: main`. Guardar el último dispatch en KV. **Ninguna ruta HTTP debe poder disparar un dispatch.** Mantener el `schedule:` de GitHub como respaldo, movido a minutos impares (por ejemplo `7,22,37,52`).
   - **Seguridad:** el token se guarda como secret, nunca en `[vars]`. Un token filtrado podría disparar workflows de Claude y gastar la cuota de Max, así que la allowlist va hardcodeada.
   - **Hecho cuando:** tras 48 h, la API de runs muestra ≥ 90% de los slots de light-scan con `event: workflow_dispatch` y la mediana entre runs es ≤ 20 min.
 
-- [ ] **P-03** Traspaso real light → heavy (#376) — S · Depende de P-01 (mismo archivo) · Toca `scripts/hourly-types.ts:163`, `.gitignore:68`, `.github/workflows/light-scan.yml:84`, `.github/workflows/hourly-scan.yml:317`, `scripts/hourly-scan.ts:687`
+- [x] **P-03** ✅ #511 (PR-12) — Traspaso real light → heavy (#376) — S · Depende de P-01 (mismo archivo) · Toca `scripts/hourly-types.ts:163`, `.gitignore:68`, `.github/workflows/light-scan.yml:84`, `.github/workflows/hourly-scan.yml:317`, `scripts/hourly-scan.ts:687`
   - **Contexto:** `pending-candidates.json` vive en `scripts/state/`, que está ignorado. Resultado: 0 de 649 URLs que el light scan marcó update/defer aparecen como fuente de eventos.
   - **Hacer:** moverlo a `public/_hourly/pending-candidates.json` (o commitearlo donde está), añadirlo a las listas de `git add` de ambos workflows, y que el heavy lo vacíe y commitee al consumirlo. Separar `seen` del light y del heavy para que el heavy no descarte URLs que el light solo vio.
   - **Hecho cuando:** tras un light scan con candidatos, el archivo está en `main`, el log del heavy siguiente dice "promoted N pending", y al menos un evento nuevo cita una URL que vino del light scan. Cerrar #376.
 
-- [ ] **P-04** Ventana del heavy scan: desde `lastScan`, no 2 h fijas — S · Depende de P-01 · Toca `scripts/hourly-scan.ts:439,451,616`, `.github/workflows/hourly-scan.yml:122`
+- [x] **P-04** ✅ #410 (PR-01) — Ventana del heavy scan: desde `lastScan`, no 2 h fijas — S · Depende de P-01 · Toca `scripts/hourly-scan.ts:439,451,616`, `.github/workflows/hourly-scan.yml:122`
   - **Contexto:** con runs cada ~9 h y una ventana de 2 h, solo el 20% del tiempo queda cubierto. Además, el tope de 30 candidatos corta 16,212 a 2,310, y los descartados se marcan como vistos y no se vuelven a revisar.
   - **Hacer:** ventana = `max(state.lastScan − 30 min, now − 24 h)`. Marcar como vistos solo los candidatos triados. Subir el tope a unos 80 o agruparlos por tracker antes de cortar.
   - **Hecho cuando:** hay un test unitario de la ventana, y el log de un run real muestra una ventana igual al tiempo transcurrido desde el run anterior.
 
-- [ ] **P-05** Unificar light y heavy en un solo workflow — M · Depende de P-02, P-03, P-04 · Toca `light-scan.yml`, `hourly-scan.yml` (uno nuevo `scan.yml`), `docs/adr/` (nuevo ADR)
+- [x] **P-05** ✅ #547 (PR-34) — Unificar light y heavy en un solo workflow — M · Depende de P-02, P-03, P-04 · Toca `light-scan.yml`, `hourly-scan.yml` (uno nuevo `scan.yml`), `docs/adr/` (nuevo ADR)
   - **Contexto:** dos workflows que comparten state compiten entre sí. Es la fuente de P-01 y P-03.
   - **Hacer:** escribir primero un ADR. Luego, cada 15 min: scan de keywords; solo si hay pending o algo ≥ 0.85, correr triage IA y la matriz act. Un solo dueño de `state.json`.
   - **Hecho cuando:** existe el ADR, durante 7 días no hay commits de state de dos workflows distintos, y el SLO de P-02 se cumple.
 
-- [ ] **P-06** Fecha real de publicación y fin de los ítems zombi — S · Toca `scripts/hourly-light-scan.ts:140,161`, `src/lib/realtime-sources.ts:33,38,81`, `scripts/hourly-types.ts:174`
+- [x] **P-06** ✅ #401 (PR-03) — Fecha real de publicación y fin de los ítems zombi — S · Toca `scripts/hourly-light-scan.ts:140,161`, `src/lib/realtime-sources.ts:33,38,81`, `scripts/hourly-types.ts:174`
   - **Contexto:** los ítems se estampan con la hora del scan. Los posts fijados de Bluesky y las previews de Telegram regresan cada 48 h: un clip de F-16 de febrero se alertó 4 veces y el post de "airstrikes on Venezuela" se recogió 32 veces. Además, Reuters no tiene RSS desde 2020 y falla en 97 de 97 runs.
   - **Hacer:** usar `pubDate`/`createdAt` reales, rechazar ítems de más de 24 h, saltar posts fijados y reposts, y quitar los feeds de Reuters (`hourly-light-scan.ts:140`, `hourly-scan.ts:49`, `tracker-feeds.ts:102`).
   - **Hecho cuando:** hay un test con un post fijado viejo (se descarta), y en 7 días ninguna URL aparece más de una vez en el triage log.
 
-- [ ] **P-07** Timeouts en todos los fetch del scan — XS · Toca `scripts/hourly-light-scan.ts:151`, `src/lib/realtime-sources.ts:28,61`
+- [x] **P-07** ✅ #401 (PR-03) — Timeouts en todos los fetch del scan — XS · Toca `scripts/hourly-light-scan.ts:151`, `src/lib/realtime-sources.ts:28,61`
   - **Contexto:** un feed colgado agotó el timeout de 4 min del job el 11-28.
   - **Hacer:** `AbortSignal.timeout(15000)` y que cada fuente falle de forma aislada.
   - **Hecho cuando:** un test con un fetch que nunca resuelve termina en menos de 16 s y el resto de las fuentes sí se procesan.
 
-- [ ] **P-08** `alerts.json` en vivo sin rebuild — S · Depende de P-02 · Toca `worker/` (ruta GET `/alerts`), el scan (escribe en KV vía la API de Cloudflare o un endpoint con auth), `src/components/islands/shared/useAlerts.ts:8`, `src/lib/live-layers.ts:193`, la CSP (`BaseLayout.astro`, `public/_headers`)
+- [x] **P-08** ✅ #535 (PR-21) — `alerts.json` en vivo sin rebuild — S · Depende de P-02 · Toca `worker/` (ruta GET `/alerts`), el scan (escribe en KV vía la API de Cloudflare o un endpoint con auth), `src/components/islands/shared/useAlerts.ts:8`, `src/lib/live-layers.ts:193`, la CSP (`BaseLayout.astro`, `public/_headers`)
   - **Contexto:** `deploy.yml` ignora `public/_hourly/**`, así que las alertas tardan 200 min de mediana en aparecer.
   - **Alternativa barata:** leer desde `raw.githubusercontent.com` con TTL (también requiere ajustar la CSP).
   - **Hecho cuando:** un alerta nueva es visible en el panel de alertas del home en ≤ 20 min sin que haya habido deploy, y `live-layers.test.ts` pasa con el host nuevo.
 
-- [ ] **P-09** Logging honesto en el scan — XS · Toca `scripts/hourly-light-scan.ts:549`, `.github/workflows/hourly-scan.yml:317`, `src/lib/triage-log.ts`
+- [x] **P-09** ✅ #539 (PR-22) — Logging honesto en el scan — XS · Toca `scripts/hourly-light-scan.ts:549`, `.github/workflows/hourly-scan.yml:317`, `src/lib/triage-log.ts`
   - **Contexto:** `posted` cuenta duplicados saltados, "queued for heavy scan" nunca llega al heavy, las decisiones del heavy (incluido `new_tracker`) no van al triage log, y `discarded/` se escribe pero nunca se commitea.
   - **Hacer:** contar solo envíos confirmados (`message_id`), registrar cada envío, escribir las decisiones del heavy con `scanType: heavy`, y commitear o eliminar `discarded/`.
   - **Hecho cuando:** `/breaking-news-audit/` muestra entradas `heavy` y el número de `posted` coincide con los `message_id` de Telegram.
 
-- [ ] **P-10** Alerta del light scan también a Bluesky — S · Depende de P-06, C-05 · Toca `scripts/hourly-light-scan.ts` (`alertAndRecord`), `scripts/lib/bsky-retry.ts`
+- [x] **P-10** ✅ #538 (PR-24) — Alerta del light scan también a Bluesky — S · Depende de P-06, C-05 · Toca `scripts/hourly-light-scan.ts` (`alertAndRecord`), `scripts/lib/bsky-retry.ts`
   - **Contexto:** hoy Bluesky no tiene camino de breaking; solo recibe la cola social nocturna.
   - **Hecho cuando:** una alerta aparece en Telegram y en Bluesky en el mismo run, con `langs` y sin duplicados (la rkey se elige antes de publicar).
 
-- [ ] **P-11** Revisar el scoring y el ruteo — S · Toca `src/lib/keyword-match.ts:41,48`, tests
+- [x] **P-11** ✅ #543 (PR-23) — Revisar el scoring y el ruteo — S · Toca `src/lib/keyword-match.ts:41,48`, tests
   - **Contexto:** de 20 alertas muestreadas, ~9 no eran breaking y 3 fueron a un tracker equivocado (MH370 → `mh17-shootdown`, un erizo → `europe-climate-crisis-2026`). Hubo fallos reales: "Iran attacks Oman navigation systems" sacó 0.32.
   - **Hacer:** que un boost por nombre de tracker requiera coincidencia exacta de entidad, penalizar explainers y features, y crear un set de 40 casos etiquetados como fixture.
   - **Hecho cuando:** existe el fixture con ≥ 40 casos y precision/recall reportados en el test; MH370 ya no rutea a mh17.
 
-- [ ] **P-12** Quitar o recablear `telegram-notify.yml` — S · Toca `.github/workflows/telegram-notify.yml`, `scripts/telegram-channel.ts`, `scripts/hourly-post.ts`, `.github/workflows/update-data.yml:143`
+- [x] **P-12** ✅ #415 (PR-16) — Quitar o recablear `telegram-notify.yml` — S · Toca `.github/workflows/telegram-notify.yml`, `scripts/telegram-channel.ts`, `scripts/hourly-post.ts`, `.github/workflows/update-data.yml:143`
   - **Contexto:** 74 runs verdes sin enviar nada desde el 9 de agosto. `today-updates.json` solo lo escriben pasos de X que están en `if: false` (`hourly-scan.yml:643,731`).
   - **Hacer:** o el job act escribe el manifiesto sin depender de X, o se borra el workflow junto con la lectura muerta del nightly.
   - **Hecho cuando:** o hay un post rico en Telegram tras un commit hourly, o el workflow ya no existe.
 
 ### Épica B — Build y deploy confiables (P0)
 
-- [ ] **B-01** Bajar el artefacto de Pages por debajo de 1 GB — S · Toca `src/pages/og/[tracker]/[eventSlug].png.ts` (y sus rutas)
+- [x] **B-01** ✅ #403 (PR-04) — Bajar el artefacto de Pages por debajo de 1 GB — S · Toca `src/pages/og/[tracker]/[eventSlug].png.ts` (y sus rutas)
   - **Contexto:** 1.34 GB contra un límite de 1 GB; ya causó 2 deploys con "Timeout reached". `dist/og` mide ≥ 668 MB por ~13k PNGs por evento.
   - **Medido el 7 dic** ([build-e2e-docker.md](audits/build-e2e-docker.md)): `dist` = 3.1 GB y 59 560 archivos; `dist/og` 802 MB (16 525 PNG por evento, 1 013 s de build); las copias es/fr/pt suman 718 MB porque cada página localizada lleva los props en inglés **y** los traducidos (−0.5 GB si no se duplican).
   - **Hacer:** generar OG por evento solo para los últimos 30 días o los trackers live, y para el resto apuntar `og:image` a la tarjeta del tracker. Considerar JPEG o WebP.
@@ -175,24 +177,24 @@ Prioridades: **P0** = sin esto el producto no cumple su promesa; **P1** = confia
   - **Hacer:** `child_process.fork` con un pool pequeño y PNG de fallback si el hijo muere.
   - **Hecho cuando:** un test con un SVG que hace crashear al renderizador produce el PNG de fallback y el build completa.
 
-- [ ] **B-03** Disparar el deploy desde `seed-tracker.yml` e `init-tracker.yml` — XS · Toca esos workflows
+- [x] **B-03** ✅ #491 (PR-17) — Disparar el deploy desde `seed-tracker.yml` e `init-tracker.yml` — XS · Toca esos workflows
   - **Contexto:** Paraguay quedó 8.5 h sin contenido porque el seed llegó después de que arrancó el deploy.
   - **Hecho cuando:** después de un seed hay un run de `deploy.yml` con `event: workflow_dispatch`.
 
-- [ ] **B-04** Reintentar el build una vez ante exit 134 — XS · Toca `.github/workflows/deploy.yml` (paso "Build Astro site")
+- [x] **B-04** ✅ #403 (PR-04) — Reintentar el build una vez ante exit 134 — XS · Toca `.github/workflows/deploy.yml` (paso "Build Astro site")
   - **Hecho cuando:** el workflow tiene el reintento y lo registra con un `::warning::`.
 
 ### Épica C — Canales y suscripciones (P0)
 
-- [ ] **C-01** Permitir `push.watchboard.dev` en la CSP — XS · Toca `src/layouts/BaseLayout.astro:125`, `public/_headers:16`, test nuevo junto a `live-layers.test.ts` (reusar `scripts/lib/csp-hosts.ts`)
+- [x] **C-01** ✅ #398 (PR-05) — Permitir `push.watchboard.dev` en la CSP — XS · Toca `src/layouts/BaseLayout.astro:125`, `public/_headers:16`, test nuevo junto a `live-layers.test.ts` (reusar `scripts/lib/csp-hosts.ts`)
   - **Contexto:** comprobado directamente: `connect-src` no incluye el host. Tanto `push-client.ts` como `newsletter.astro` lo llaman.
   - **Hacer:** añadir el host y un test que extraiga `API_BASE` de `src/lib/push-client.ts` y verifique que está en la CSP.
   - **Hecho cuando:** en producción, suscribirse a push desde Chromium crea la suscripción (el Worker responde 2xx) y PostHog no registra ningún `csp_violation` de ese host.
 
-- [ ] **C-02** Newsletter: integrar o retirar — S · Depende de **D3** · Toca `worker/handlers/newsletter.ts:166`, `src/pages/newsletter.astro`
+- [x] **C-02** ✅ #409 (PR-42) — Newsletter: integrar o retirar — S · Depende de **D3** · Toca `worker/handlers/newsletter.ts:166`, `src/pages/newsletter.astro`
   - **Hecho cuando:** o se envía un email de prueba real, o `/newsletter/` devuelve 404 y ya no se guarda ningún email.
 
-- [ ] **C-03** Autenticar `POST /cron` del Worker y desplegarlo desde CI — S · Toca `worker/index.ts:86-88`, nuevo workflow `deploy-worker.yml` (wrangler), borrar `functions/api/push/` (duplicado muerto)
+- [x] **C-03** ✅ #416 (PR-11) — Autenticar `POST /cron` del Worker y desplegarlo desde CI — S · Toca `worker/index.ts:86-88`, nuevo workflow `deploy-worker.yml` (wrangler), borrar `functions/api/push/` (duplicado muerto)
   - **Contexto:** hoy el Worker se despliega a mano y puede divergir del repo.
   - **Hecho cuando:** `POST /cron` sin secret responde 401 y un cambio en `worker/` se despliega solo.
 
@@ -200,87 +202,87 @@ Prioridades: **P0** = sin esto el producto no cumple su promesa; **P1** = confia
   - **Contexto:** 0 tweets desde el 7 de abril, 78 entradas en `pending_review` y 75 propuestas notificadas sin ninguna aprobación. El estado de las credenciales es contradictorio.
   - **Hecho cuando:** o hay tweets publicados, o `X_POSTING_ENABLED` está apagado y las propuestas para X dejan de generarse.
 
-- [ ] **C-05** Texto público de alertas — S · Toca `scripts/hourly-light-scan.ts:263`
+- [x] **C-05** ✅ #538 (PR-24) — Texto público de alertas — S · Toca `scripts/hourly-light-scan.ts:263`
   - **Contexto:** hoy el texto público expone slug y score ("⚡ Breaking (slug, score 0.95)"), y fuentes tier 4 salen como "Breaking".
   - **Hacer:** titular, fuente con nombre y tier, enlace al tracker y una línea de etiqueta de IA (E6). Para el público, exigir tier ≤ 2 o corroboración de 2 fuentes; lo de tier 3–4 va solo a la cola.
   - **Hecho cuando:** un snapshot test fija el formato y ninguna alerta tier 4 sale como "Breaking".
 
-- [ ] **C-06** Perfil y posts de Bluesky — XS · Toca el perfil (manual), `scripts/generate-social-queue.ts:333,335`, poster de Bluesky
+- [x] **C-06** ✅ #460 (PR-31) — Perfil y posts de Bluesky — XS · Toca el perfil (manual), `scripts/generate-social-queue.ts:333,335`, poster de Bluesky
   - **Contexto:** sin display name ni bio, `utm_source=x` en links de Bluesky, sin `langs`, y EN/ES mezclados.
   - **Hecho cuando:** el perfil tiene nombre, bio, avatar y link; los posts llevan `langs` y `utm_source=bluesky`.
 
-- [ ] **C-07** Video diario sin titulares repetidos ni viejos — S · Toca `video/render.ts` (selección), `video/state/tracker-history.json`
+- [x] **C-07** ✅ #418 (PR-20) — Video diario sin titulares repetidos ni viejos — S · Toca `video/render.ts` (selección), `video/state/tracker-history.json`
   - **Contexto:** el mismo bullet apareció hasta 5 veces, el progress del 7 de diciembre mostraba "Nov 14: Starship…", y el caption en español va sin titulares.
   - **Hacer:** descartar ítems de más de 72 h, deduplicar entre días y considerar un video al día en vez de dos.
   - **Hecho cuando:** un test de selección rechaza ítems > 72 h y titulares repetidos en 3 días.
 
-- [ ] **C-08** Posters que recuperen slots perdidos — S · Toca `scripts/bluesky-post.ts`, `scripts/post-social-queue.ts`
+- [x] **C-08** ✅ #460 (PR-31) — Posters que recuperen slots perdidos — S · Toca `scripts/bluesky-post.ts`, `scripts/post-social-queue.ts`
   - **Contexto:** solo corrieron 60 de 120 slots y 4 entradas `auto_approved` nunca salieron.
   - **Hecho cuando:** hay un test en el que una entrada vencida del slot anterior (o de ayer) se publica en el siguiente run.
 
 ### Épica E4 — Confianza de los datos (P1)
 
-- [ ] **E4-01** Calcular `dayCount`, `dateline` y "Days of Conflict" en build — S · Toca `src/pages/[tracker]/index.astro`, `globe.astro`, `Hero.astro`, `KpiStrip.astro`, nuevo helper en `src/lib/` desde `startDate`; dejar de escribirlos en `scripts/update-data.ts:832`
+- [x] **E4-01** ✅ #405 (PR-09) — Calcular `dayCount`, `dateline` y "Days of Conflict" en build — S · Toca `src/pages/[tracker]/index.astro`, `globe.astro`, `Hero.astro`, `KpiStrip.astro`, nuevo helper en `src/lib/` desde `startDate`; dejar de escribirlos en `scripts/update-data.ts:832`
   - **Contexto:** Iran muestra "DAY 255 — NOVEMBER 9" y un KPI de 210 cuando el día real es el 283; Ukraine muestra "Day 1,675 — Sep 25".
   - **Hecho cuando:** un test unitario del helper pasa y la página de Irán en producción muestra el día correcto.
 
-- [ ] **E4-02** Los KPIs se re-verifican o se marcan como viejos — M · Toca el prompt del nightly en `.github/workflows/update-data.yml` (~L279/293), `scripts/check-data-freshness.ts`, `KpiStrip.astro`
+- [x] **E4-02** ✅ #533 (PR-14) — Los KPIs se re-verifican o se marcan como viejos — M · Toca el prompt del nightly en `.github/workflows/update-data.yml` (~L279/293), `scripts/check-data-freshness.ts`, `KpiStrip.astro`
   - **Contexto:** 73% de los KPIs live tienen más de 90 días; hay KPIs con prosa ("23 (Pentagon tally, per Oct 30 reports)").
   - **Hacer:** el prompt exige revisar los KPIs de trackers live. El check de frescura alerta si un KPI live tiene más de 30 días. La UI muestra "as of {fecha}" en KPIs de más de 14 días. Limitar el largo del valor del KPI en el schema.
   - **Hecho cuando:** `check-data-freshness` lista los KPIs viejos, y tras 2 nightlies el porcentaje de KPIs live con más de 90 días baja del 50%.
 
-- [ ] **E4-03** Que `check-source-tiers.ts` revise de verdad — S · Toca `scripts/check-source-tiers.ts`
+- [x] **E4-03** ✅ #419 (PR-13) — Que `check-source-tiers.ts` revise de verdad — S · Toca `scripts/check-source-tiers.ts`
   - **Contexto:** reporta solo 8 hallazgos porque no lee `data/events/*.json` ni `events[].sources[]` dentro de las eras de `timeline.json`. Existen 1,067 fuentes de agregadores con tier 1–2 y 982 URLs de `news.google.com`.
   - **Hacer:** recorrer las particiones y las eras; marcar `news.google.com`, "Google News" y Yahoo con tier ≤ 2; añadir `--strict` para eventos nuevos en el finalize del nightly y en el act del hourly.
   - **Hecho cuando:** el script reporta ≥ 1,000 hallazgos sobre el corpus actual y `--strict` falla con un evento de prueba "Google News" tier 2.
 
-- [ ] **E4-04** Corregir los tiers y resolver los redirects de Google News — M · Depende de E4-03 · Nuevo script `scripts/fix-aggregator-sources.ts`
+- [x] **E4-04** ✅ #532 (PR-37) — Corregir los tiers y resolver los redirects de Google News — M · Depende de E4-03 · Nuevo script `scripts/fix-aggregator-sources.ts`
   - **Hacer:** resolver el redirect hacia la URL del medio, reasignar el tier según el dominio y degradar a tier 4 los que no se resuelvan. Correrlo primero con `--dry-run`.
   - **Hecho cuando:** `check-source-tiers` baja a < 50 hallazgos y un diff muestreado de 20 cambios se ve correcto.
 
-- [ ] **E4-05** Thumbnails que sean imágenes — S · Toca `scripts/backfill-media.ts`, el validador, `src/lib/media-utils.ts` (`usableMedia`)
+- [x] **E4-05** ✅ #417 (PR-15) — Thumbnails que sean imágenes — S · Toca `scripts/backfill-media.ts`, el validador, `src/lib/media-utils.ts` (`usableMedia`)
   - **Contexto:** 3,690 de 10,581 (35%) apuntan a la página del artículo. En móvil se cargan fotos de 1920 px en miniaturas de 60 px.
   - **Hacer:** rechazar un thumbnail igual a la URL fuente o que no sea `image/*`; reescribir los parámetros de resize de CDNs conocidos (Al Jazeera, TOI) a ~160 px.
   - **Hecho cuando:** un test del validador pasa y la página móvil de Irán pesa < 2 MB.
 
-- [ ] **E4-06** No más actualizaciones vacías — S · Toca el prompt del nightly y del hourly act, `scripts/ensure-digests.ts`
+- [x] **E4-06** ✅ #405 (PR-09) — No más actualizaciones vacías — S · Toca el prompt del nightly y del hourly act, `scripts/ensure-digests.ts`
   - **Contexto:** 38% de los digests solo cambian `meta`; `lastUpdated` sube sin noticias, lo que vuelve inútil el Data Freshness Alarm.
   - **Hacer:** no escribir digest ni subir `lastUpdated` si no cambió nada fuera de `meta`; añadir un `lastEventAt` separado.
   - **Hecho cuando:** un test de `ensure-digests` con un diff de solo `meta` no produce digest.
 
-- [ ] **E4-07** Dedupe por URL y por similitud antes de promover — S · Toca `scripts/hourly-scan.ts` (paso act), `scripts/lib/`
+- [x] **E4-07** ✅ #419 (PR-13) — Dedupe por URL y por similitud antes de promover — S · Toca `scripts/hourly-scan.ts` (paso act), `scripts/lib/`
   - **Contexto:** el plan de Araghchi del 30 de noviembre volvió el 6 de diciembre desde una fuente tier 4 y marcado breaking; el F-16 en Hormuz entró 3 veces en 2 días; hay 37 pares casi duplicados en 60 días.
   - **Hecho cuando:** hay un test con los casos Araghchi y F-16, y el script de near-dupes da < 10 pares por 60 días.
 
-- [ ] **E4-08** Fechas completas en eventos de timeline live — S · Toca `src/lib/schemas.ts` (refine solo para trackers live), un script de migración
+- [x] **E4-08** ✅ #419 (PR-13) — Fechas completas en eventos de timeline live — S · Toca `src/lib/schemas.ts` (refine solo para trackers live), un script de migración
   - **Contexto:** 1,377 eventos fechados solo "2026" no se pueden ordenar ni filtrar.
   - **Hecho cuando:** el schema rechaza `year: "2026"` en trackers live nuevos y la migración deja < 100 sin fecha completa.
 
-- [ ] **E4-09** Verificación de afirmaciones de alto impacto — M · Toca el prompt act y un nuevo paso de verificación
+- [x] **E4-09** ✅ #532 (PR-37) — Verificación de afirmaciones de alto impacto — M · Toca el prompt act y un nuevo paso de verificación
   - **Contexto:** en 5 verificaciones, "300% tariffs" estaba fechado un mes después de lo real y "Hamas military wing chief" no estaba corroborado.
   - **Hacer:** los eventos `breaking` o con muertes requieren ≥ 2 fuentes independientes o una tier ≤ 2; si no, se marcan `status: unverified`.
   - **Hecho cuando:** el schema y la UI soportan `unverified`, y un test con un evento de una sola fuente tier 4 lo marca así.
 
 ### Épica F — Frontend: rendimiento, SEO e i18n (P1)
 
-- [ ] **F-01** HTML del tracker < 300 KB gz — M · Toca `src/pages/[tracker]/index.astro:137,143`, `src/pages/{es,fr,pt}/[tracker]/index.astro`
+- [x] **F-01** ✅ #551 (PR-26) — HTML del tracker < 300 KB gz — M · Toca `src/pages/[tracker]/index.astro:137,143`, `src/pages/{es,fr,pt}/[tracker]/index.astro`
   - **Contexto:** `/iran-conflict/` pesa 5.0 MB raw (1.08 MB gz) y `/es/iran-conflict/` 12.8 MB raw (2.8 MB gz). `LatestEvents` recibe todos los eventos para mostrar 6, y las páginas de idioma son un fork viejo que inlinea `MobileTabShell` (5.1 MB) e `IntelMap` (2.6 MB).
   - **Hacer:** ≤ 20 eventos a `LatestEvents`, timeline lazy desde `/api/data/{slug}.json`, y portar es/fr/pt al patrón Loader. Idealmente las 4 rutas deberían compartir un solo componente de página.
   - **Hecho cuando:** `curl --compressed` muestra < 300 KB gz en las 4 variantes de `/iran-conflict/` y no hay regresión visual (screenshot).
 
-- [ ] **F-02** Arreglar React #418 en el home móvil — XS · Toca `src/components/islands/CommandCenter/CommandCenter.tsx:225`
+- [x] **F-02** ✅ #407 (PR-06) — Arreglar React #418 en el home móvil — XS · Toca `src/components/islands/CommandCenter/CommandCenter.tsx:225`
   - **Contexto:** `useState(() => window.innerWidth < 768)` hace que el render del servidor y el del cliente no coincidan, y React re-renderiza una isla con 647 KB de props.
   - **Hecho cuando:** un Playwright con iPhone 13 en `/` y `/es/` no muestra errores #418 en la consola.
 
-- [ ] **F-03** Canonical y hreflang con locale — S · Toca `src/layouts/BaseLayout.astro:20-23`, `astro.config.mjs` (sitemap con i18n)
+- [x] **F-03** ✅ #531 (PR-27) — Canonical y hreflang con locale — S · Toca `src/layouts/BaseLayout.astro:20-23`, `astro.config.mjs` (sitemap con i18n)
   - **Contexto:** `/es/iran-conflict/` tiene `canonical` apuntando a la URL en inglés, lo que le dice a Google que descarte 405 páginas. `/es/` no tiene alternos.
   - **Hecho cuando:** un test de build verifica que el canonical de `/es/x/` es `/es/x/`, que hay hreflang completo en home y trackers, y que el sitemap lleva `xhtml:link`.
 
-- [ ] **F-04** Las islas toman el locale de la ruta — S · Toca `getPreferredLocale` y las islas que lo usan
+- [x] **F-04** ✅ #542 (PR-28) — Las islas toman el locale de la ruta — S · Toca `getPreferredLocale` y las islas que lo usan
   - **Contexto:** con un navegador en inglés, `/es/` se ve en inglés.
   - **Hecho cuando:** un Playwright con `locale: 'en-US'` en `/es/` muestra el H1 y las islas en español.
 
-- [ ] **F-05** El onboarding no bloquea el contenido — S · Toca `MobileStoryCarousel.tsx` (respetar `enabled` en `<MobileOnboarding/>`), los estilos de los botones flotantes, el primer paso de `OnboardingTour.tsx`
+- [x] **F-05** ✅ #536 (PR-29) — El onboarding no bloquea el contenido — S · Toca `MobileStoryCarousel.tsx` (respetar `enabled` en `<MobileOnboarding/>`), los estilos de los botones flotantes, el primer paso de `OnboardingTour.tsx`
   - **Contexto:** en desktop hay dos tours montados y un modal a pantalla completa en la primera visita.
   - **Hacer:** un primer paso que no bloquee (tooltip o banner en vez de modal).
   - **Hecho cuando:** en la primera visita en desktop el hero es visible sin interactuar y no existe el sheet móvil en el DOM.
@@ -297,7 +299,7 @@ Prioridades: **P0** = sin esto el producto no cumple su promesa; **P1** = confia
   - **Contexto:** la grabación de sesiones arranca incluso con DNT=1; además se cargan 130 KB de recorder y surveys.
   - **Hecho cuando:** con `DNT: 1`, `has_opted_out_capturing()` devuelve true y la grabación no arranca.
 
-- [ ] **F-09** Sitemap y SEO técnico — S · Toca la config de sitemap, `src/pages/404.astro`, las OG PNG, los títulos
+- [x] **F-09** ✅ #531 (PR-27) — Sitemap y SEO técnico — S · Toca la config de sitemap, `src/pages/404.astro`, las OG PNG, los títulos
   - **Contexto:** 19,426 URLs sin `lastmod`; la 404 tiene canonical a `/404/` y no lleva noindex; la OG de Irán pesa 922 KB; los títulos de tracker no incluyen la marca.
   - **Hacer:** `lastmod` según el último evento; `noindex` para trackers con < N eventos (riesgo de "scaled content abuse").
   - **Hecho cuando:** el sitemap tiene `lastmod` y la 404 tiene `noindex`.
@@ -308,27 +310,27 @@ Prioridades: **P0** = sin esto el producto no cumple su promesa; **P1** = confia
 
 ### Épica E6 — Transparencia de IA y cumplimiento (P1)
 
-- [ ] **E6-01** Etiqueta de IA en cada superficie — S · Depende de **D4** · Toca `scripts/hourly-light-scan.ts` (texto de Telegram), el poster de Bluesky, `src/pages/rss*.ts` y `[tracker]/rss.xml.ts`, `scripts/generate-api.ts`, el caption del video y `ProvenanceBadge.astro`
+- [x] **E6-01** ✅ #548 (PR-35) — Etiqueta de IA en cada superficie — S · Depende de **D4** · Toca `scripts/hourly-light-scan.ts` (texto de Telegram), el poster de Bluesky, `src/pages/rss*.ts` y `[tracker]/rss.xml.ts`, `scripts/generate-api.ts`, el caption del video y `ProvenanceBadge.astro`
   - **Contexto:** el art. 50(4) del EU AI Act aplica desde el 2 de agosto de 2026 y exige la etiqueta en la primera exposición. Una etiqueta de una línea cuesta menos confianza que una detallada (Reuters Institute 2026; experimentos de Trusting News y FAccT 2026).
   - **Hacer:** una línea corta, "Resumen generado con IA a partir de fuentes citadas · Metodología", en todas las superficies.
   - **Hecho cuando:** un test de snapshot por superficie contiene la etiqueta.
 
-- [ ] **E6-02** Páginas de metodología y de correcciones — S · Toca nuevas `src/pages/methodology.astro` y `corrections.astro` (más sus variantes `/es/`), el footer
+- [x] **E6-02** ✅ #548 (PR-35) — Páginas de metodología y de correcciones — S · Toca nuevas `src/pages/methodology.astro` y `corrections.astro` (más sus variantes `/es/`), el footer
   - **Contexto:** los sitios que NewsGuard clasifica como granjas de contenido de IA no tienen supervisión humana ni divulgación. Una metodología pública, un registro de correcciones y la escala de tiers explicada separan a Watchboard de ese perfil.
   - **Hacer:** explicar el pipeline real, la escala de tiers, qué es IA y qué no, cómo reportar un error (issue de GitHub) y un log de correcciones alimentado por un JSON.
   - **Hecho cuando:** ambas páginas están enlazadas desde el footer y desde la etiqueta de E6-01.
 
-- [ ] **E6-03** `noindex` para trackers delgados — XS · Toca el layout de tracker
+- [x] **E6-03** ✅ #531 (PR-27) — `noindex` para trackers delgados — XS · Toca el layout de tracker
   - **Contexto:** es el riesgo de "scaled content abuse" de Google con 134 trackers generados automáticamente.
   - **Hecho cuando:** los trackers con < 10 eventos o sin evento en 90 días llevan `noindex` y salen del sitemap.
 
 ### Épica E7 — Cartera de trackers y relevancia (P1)
 
-- [ ] **E7-01** Archivar trackers muertos — S · Depende de **D6** · Toca el `status` en `trackers/{slug}/tracker.json`
+- [x] **E7-01** ✅ #412 (PR-41) — Archivar trackers muertos — S · Depende de **D6** · Toca el `status` en `trackers/{slug}/tracker.json`
   - **Candidatos:** russia-biolab-incident-2026, pakistan-kp-emergency-2026, venezuela-earthquake-2026, indonesia-flores-earthquake, nepal-china-flash-floods, canada-wildfires-2026, georgia-crisis, shield-of-the-americas, bolivia-crisis-2026, kenya-genz-protests, brics. Además, fusionar o ralentizar los 6 trackers de "progreso" científico (66–70 días sin eventos).
   - **Hecho cuando:** los trackers archivados ya no aparecen en las matrices del nightly ni del hourly (comprobado en el log del resolve).
 
-- [ ] **E7-02** Arreglar Prune — S · Toca `.github/workflows/tracker-lifecycle.yml:363-381`, el template de tracker de hourly-scan
+- [x] **E7-02** ✅ #540 (PR-33) — Arreglar Prune — S · Toca `.github/workflows/tracker-lifecycle.yml:363-381`, el template de tracker de hourly-scan
   - **Contexto:** Prune nunca ha abierto un issue: se salta los trackers sin `updatePolicy` y su umbral nunca se alcanza.
   - **Hacer:** incluir todos los trackers; umbral de "sin evento en 45 días" o ≥ 10 runs quietos; `updatePolicy` obligatorio en los trackers nuevos.
   - **Hecho cuando:** un dry-run lista los candidatos de E7-01.
@@ -337,50 +339,50 @@ Prioridades: **P0** = sin esto el producto no cumple su promesa; **P1** = confia
   - **Candidatos:** ai-crypto-encryption-shock, spain-political-crisis-2026, la CPI de Duterte y el impeachment de Sara Duterte (#396), nvidia/AI-chips (#397/#349). Triar los 20 issues abiertos de Scout (los más viejos son #317 y #318, del 11 de octubre).
   - **Hecho cuando:** los trackers están live con seed, y los issues de Scout están cerrados o etiquetados.
 
-- [ ] **E7-04** `new_tracker` como borrador con compuerta humana — S · Depende de **D9** · Toca `hourly-scan.yml` (rama new_tracker), `tracker-config.ts`
+- [x] **E7-04** ✅ #540 (PR-33) — `new_tracker` como borrador con compuerta humana — S · Depende de **D9** · Toca `hourly-scan.yml` (rama new_tracker), `tracker-config.ts`
   - **Hecho cuando:** una decisión `new_tracker` crea un tracker en `draft` más un issue, y nada se publica hasta aprobarlo.
 
-- [ ] **E7-05** Traducciones: español vivo — M · Depende de **D5** · Toca `.github/workflows/translate-data.yml`, `scripts/check-translation-freshness.ts`
+- [x] **E7-05** ✅ #404 (PR-08) — Traducciones: español vivo — M · Depende de **D5** · Toca `.github/workflows/translate-data.yml`, `scripts/check-translation-freshness.ts`
   - **Contexto:** es y pt tienen 57 trackers con 234 días de atraso; 77 trackers no tienen es; solo se traducen `meta`, `kpis` y `digests`.
   - **Hacer:** reactivar es diario para los trackers live y decidir sobre pt.
   - **Hecho cuando:** el lag mediano de es es < 3 días en los trackers live.
 
 ### Épica S — Seguridad (P1/P2)
 
-- [ ] **S-01** Validar `suggestedSlug` y no interpolarlo en el shell — XS · Toca `.github/workflows/hourly-scan.yml:201,768,773,969`
+- [x] **S-01** ✅ #402 (PR-02) — Validar `suggestedSlug` y no interpolarlo en el shell — XS · Toca `.github/workflows/hourly-scan.yml:201,768,773,969`
   - **Hacer:** regex `^[a-z0-9-]{3,60}$` y pasarlo vía `env:`.
   - **Hecho cuando:** un plan de prueba con slug `a";id;"` se descarta, y actionlint y zizmor salen limpios.
 
-- [ ] **S-02** Quitar `--dangerously-skip-permissions` del triage — S · Toca `hourly-scan.yml:139,500,683`
+- [x] **S-02** ✅ #541 (PR-38) — Quitar `--dangerously-skip-permissions` del triage — S · Toca `hourly-scan.yml:139,500,683`
   - **Contexto:** el agente lee contenido no confiable (RSS, Telegram) con `contents: write` y `actions: write`.
   - **Hacer:** usar `--allowedTools` mínimos por paso y `persist-credentials: false` donde no se haga push.
   - **Hecho cuando:** un run real completa con las herramientas restringidas.
 
-- [ ] **S-03** Inputs de `workflow_dispatch` vía `env` — XS · Toca `init-tracker.yml`, `seed-tracker.yml`, `translate-data.yml`, `e2e-diagnostic.yml:53`, `x-api-check.yml:59`
+- [x] **S-03** ✅ #541 (PR-38) — Inputs de `workflow_dispatch` vía `env` — XS · Toca `init-tracker.yml`, `seed-tracker.yml`, `translate-data.yml`, `e2e-diagnostic.yml:53`, `x-api-check.yml:59`
   - **Hecho cuando:** zizmor no reporta template injection.
 
-- [ ] **S-04** Dependencias — S · Toca `package.json`
+- [x] **S-04** ✅ #541 (PR-38) — Dependencias — S · Toca `package.json`
   - **Contexto:** `npm audit` reporta 7 high (zod, @atproto, dompurify, vite); @astrojs/react va 3 majors atrás (4.4 frente a 7.1).
   - **Hacer:** `npm audit fix` y subir @astrojs/react; zod 4 en un PR aparte, porque toca todos los schemas.
   - **Hecho cuando:** tests, check-types y el build de CI pasan, y `npm audit --audit-level=high` baja.
 
 ### Épica O — Observabilidad y métricas de verdad (P1)
 
-- [ ] **O-01** Medir la latencia y la ventaja de detección — S · Toca `src/lib/triage-log.ts`, `public/_metrics/`, `/metrics/`
+- [x] **O-01** ✅ #534 (PR-36) — Medir la latencia y la ventaja de detección — S · Toca `src/lib/triage-log.ts`, `public/_metrics/`, `/metrics/`
   - **Contexto:** ningún competidor publica su latencia. Medirla y publicarla es a la vez diferenciador y control de calidad.
   - **Hacer:** guardar `publishedAt`, `firstSeenAt`, `alertedAt`, `committedAt` y `liveAt` por ítem, y calcular la ventaja frente a la primera fuente tier 1–2.
   - **Hecho cuando:** `/metrics/` muestra p50 y p90 por etapa de los últimos 7 días.
 
-- [ ] **O-02** Medir la audiencia — XS · Toca `credential-canary.yml` o un nuevo script en `public/_metrics/audience.json`
+- [x] **O-02** ✅ #534 (PR-36) — Medir la audiencia — XS · Toca `credential-canary.yml` o un nuevo script en `public/_metrics/audience.json`
   - **Contexto:** hoy nadie sabe cuántos usuarios hay. PostHog no se revisó en esta auditoría por falta de acceso: revisarlo es lo primero que debes hacer tú.
   - **Hacer:** registrar a diario el `getChatMemberCount` de Telegram, el `followersCount` de Bluesky, las suscripciones push (KV) y las visitas de PostHog (si hay API key).
   - **Hecho cuando:** hay una serie diaria en `audience.json` y una gráfica en `/metrics/`.
 
-- [ ] **O-03** Canary de entrega real, no solo de credenciales — S · Toca `credential-canary.yml`
+- [x] **O-03** ✅ #534 (PR-36) — Canary de entrega real, no solo de credenciales — S · Toca `credential-canary.yml`
   - **Hacer:** verificar que el último light scan tiene menos de 30 min, que el último envío a Telegram tiene menos de 24 h, que el último deploy es posterior al último commit de datos y que el artefacto es < 1 GB; enviar alertas al chat privado de ops.
   - **Hecho cuando:** romper a propósito uno de esos puntos en un dry-run hace saltar la alerta.
 
-- [ ] **O-04** Self-review que avance y que alguien lea — XS · Toca `self-review.yml:120-123`, `scripts/lib/self-review.ts:86`
+- [x] **O-04** ✅ #413 (PR-18) — Self-review que avance y que alguien lea — XS · Toca `self-review.yml:120-123`, `scripts/lib/self-review.ts:86`
   - **Contexto:** la rotación está atascada en `silent-failure` y hay 6 issues sin atender.
   - **Hacer:** cerrar #374 y #380 como duplicados de #394; un resumen semanal al chat de ops.
   - **Hecho cuando:** el siguiente run commitea `state.json` y elige otra dimensión.
@@ -398,11 +400,11 @@ Basado en el [informe externo](reports/Watchboard%20crecimiento%20y%20competenci
 
 ### Épica H — Higiene (P3)
 
-- [ ] **H-01** Borrar los archivos sueltos de la raíz (`probe*.ts`, `repro*.mjs`, `test-{collision-scan,geoparse,uk}.ts`, `*-simulation-*.txt`) y los scripts sin uso: `post-social.ts`, `generate-social-drafts.ts`, `generate-social-preview.ts`, `generate-header-image.ts`, `generate-profile-image.ts`, `cleanup-trash-thumbnails.ts` y `generate-artemis-trajectory.ts`. `generate-hook.ts` y `generate-stat-card.ts` hay que cablearlos o dejar de describirlos como vivos. Hecho cuando el grep de referencias sale vacío y los tests pasan.
-- [ ] **H-02** Podar las particiones del triage-log a 8 semanas (`src/lib/triage-log.ts`) y no servir `state.json` (470 KB) públicamente. Hoy pesan 28 MB y crecen unos 2 MB por semana.
-- [ ] **H-03** Actualizar la documentación. En CLAUDE.md: 125 → 134 trackers, "Astro 5" → 7, y las descripciones de `generate-stat-card`/`generate-hook`. En TECH_DEBT.md: TD-014.
-- [ ] **H-04** Escribir un ADR sobre la historia del repo: 556 MiB de los 775 MiB son `public/_hourly`, más 139 MiB de MP4. Decidir si mover los logs fuera de git (artefactos, R2 o una rama huérfana). **No reescribir historia sin una decisión explícita.**
-- [ ] **H-05** `public/_metrics/index.json` provoca el 70% de los conflictos de push en la matriz act. Hacer que cada job escriba su propio archivo y que el finalize los agregue.
+- [x] **H-01** ✅ #553 (PR-40) — Borrar los archivos sueltos de la raíz (`probe*.ts`, `repro*.mjs`, `test-{collision-scan,geoparse,uk}.ts`, `*-simulation-*.txt`) y los scripts sin uso: `post-social.ts`, `generate-social-drafts.ts`, `generate-social-preview.ts`, `generate-header-image.ts`, `generate-profile-image.ts`, `cleanup-trash-thumbnails.ts` y `generate-artemis-trajectory.ts`. `generate-hook.ts` y `generate-stat-card.ts` hay que cablearlos o dejar de describirlos como vivos. Hecho cuando el grep de referencias sale vacío y los tests pasan.
+- [x] **H-02** ✅ #411 (PR-19) — Podar las particiones del triage-log a 8 semanas (`src/lib/triage-log.ts`) y no servir `state.json` (470 KB) públicamente. Hoy pesan 28 MB y crecen unos 2 MB por semana.
+- [x] **H-03** ✅ #553 (PR-40) — Actualizar la documentación. En CLAUDE.md: 125 → 134 trackers, "Astro 5" → 7, y las descripciones de `generate-stat-card`/`generate-hook`. En TECH_DEBT.md: TD-014.
+- [x] **H-04** ✅ #553 (PR-40) — Escribir un ADR sobre la historia del repo: 556 MiB de los 775 MiB son `public/_hourly`, más 139 MiB de MP4. Decidir si mover los logs fuera de git (artefactos, R2 o una rama huérfana). **No reescribir historia sin una decisión explícita.**
+- [x] **H-05** ✅ #553 (PR-40) — `public/_metrics/index.json` provoca el 70% de los conflictos de push en la matriz act. Hacer que cada job escriba su propio archivo y que el finalize los agregue.
 
 ### Segunda ronda — items nuevos
 
@@ -410,71 +412,71 @@ Vienen de las auditorías de la 2ª ronda. Cada item remite a la tabla de su aud
 
 #### Épica AI — Capa de IA y prompts (P0/P1) · fuente: [audits/prompts-ia.md](audits/prompts-ia.md)
 
-- [ ] **AI-01** Los prompts reciben `$(…)` literal — **XS, P0** · Toca `hourly-scan.yml:502-549` (act) y los prompts de seed, init, batch-init y new_tracker
+- [x] **AI-01** ✅ #402 (PR-02) — Los prompts reciben `$(…)` literal — **XS, P0** · Toca `hourly-scan.yml:502-549` (act) y los prompts de seed, init, batch-init y new_tracker
   - **Contexto:** `prompt:` de claude-code-action no pasa por shell. Verificado en el log del job 145558049924: el modelo recibe el texto literal `$(cat /tmp/schemas-condensed.txt)`. Trabaja sin schema, sin config ni media, y siempre escribe en el archivo de *hoy*. Así se cuelan noticias viejas como nuevas.
   - **Hacer:** generar el prompt en un paso previo (archivo renderizado con las variables) y pasarlo como output de ese paso (`${{ steps.render.outputs.prompt }}`, que GitHub sí expande) o como archivo que el prompt pida leer, más un test en `lint-workflows.yml` que falle si un prompt contiene `$(` (R7).
   - **Hecho cuando:** el log de un run act muestra el schema expandido y `lint-workflows` falla ante un `$(` en un prompt.
-- [ ] **AI-02** Reescribir el prompt del nightly — **M, P1** · `update-data.yml:244-366` (§6.1 trae el reemplazo)
+- [x] **AI-02** ✅ #533 (PR-14) — Reescribir el prompt del nightly — **M, P1** · `update-data.yml:244-366` (§6.1 trae el reemplazo)
   - **Contexto:** mediana de 2 búsquedas y 7 de 30 turnos; en 57% de los runs el agente no añade nada. Además ordena usar la URL del artículo como thumbnail (`:314`) y lo prohíbe tres líneas después (`:377`), el ejemplo de `year` es `"2026"` (`:369`) y no pide revisar KPIs.
   - **Hecho cuando:** salida estructurada con búsquedas y eventos por tracker (R6), mediana ≥ 4 búsquedas, y < 30% de runs "quiet" en trackers live.
-- [ ] **AI-03** Reescribir los prompts del hourly act y del triage — **S** (§6.2, §6.3)
+- [x] **AI-03** ✅ #537 (PR-25) — Reescribir los prompts del hourly act y del triage — **S** (§6.2, §6.3)
   - **Contexto:** el ejemplo pone Al Jazeera en tier 1 (`hourly-scan.yml:537`) y no hay regla para agregadores.
   - **Depende de:** AI-01.
-- [ ] **AI-04** Sacar del modelo lo determinista (R1 y R3) — **S**
+- [x] **AI-04** ✅ #405 (PR-09) — Sacar del modelo lo determinista (R1 y R3) — **S**
   - **Hacer:** estampar `lastUpdated` y escribir el digest solo si hubo cambios fuera de `meta`/`digests`/`update-log`.
   - **Nota:** se fusiona con E4-06.
-- [ ] **AI-05** Linter de eventos nuevos (R4) — **M**: thumbnail == url; agregador con tier < 4; `year` sin día; duplicado ±7–14 días; URL ya citada antes (noticia vieja); cifras del título ausentes de la fuente; fecha de publicación a más de 2 días de la partición.
+- [x] **AI-05** ✅ #419 (PR-13) — Linter de eventos nuevos (R4) — **M**: thumbnail == url; agregador con tier < 4; `year` sin día; duplicado ±7–14 días; URL ya citada antes (noticia vieja); cifras del título ausentes de la fuente; fecha de publicación a más de 2 días de la partición.
   - **Nota:** fusiona E4-03, E4-07 y E4-08 con los patrones del fact-check.
   - **Hecho cuando:** corre bloqueando en el finalize y en el act, y los 18 errores del fact-check que son detectables se rechazan en un test con fixtures.
-- [ ] **AI-06** Tabla fija medio → tier — **S**
+- [x] **AI-06** ✅ #419 (PR-13) — Tabla fija medio → tier — **S**
   - **Contexto:** el modelo no decide el tier: en el fact-check los 4 eventos "tier 1" eran medios y no fuentes oficiales.
   - **Hacer:** tier 1 solo para una allowlist de dominios oficiales y agregadores fijos en tier 4.
   - **Archivos:** nuevo `src/lib/source-tiers.ts` usado por el linter y por los prompts.
-- [ ] **AI-07** Guardia de cuota (R9) — **S**: alerta a ops con `utilization` ≥ 0.85; con ≥ 0.95 el nightly salta los trackers lentos.
+- [x] **AI-07** ✅ #534 (PR-36) — Guardia de cuota (R9) — **S**: alerta a ops con `utilization` ≥ 0.85; con ≥ 0.95 el nightly salta los trackers lentos.
   - **Contexto:** la ventana semanal de Max llegó al 98% el 6 de diciembre sin aviso, y si se agota el nightly sale verde de todos modos.
-- [ ] **AI-08** Extender el normalizador de enums a `timeline.json` (R5) y prohibir agentes en background en todos los prompts (R10) — **XS**
-- [ ] **AI-09** Un solo `vars.CLAUDE_MODEL` en los 9 workflows (R8) — **XS**
-- [ ] **AI-10** Cola social: prompt de 90 KB con reglas muertas (memes, fr/pt), un juez que se califica a sí mismo y digests huecos (R11 + subsistemas S-d) — **S**
+- [x] **AI-08** ✅ #533 (PR-14) — Extender el normalizador de enums a `timeline.json` (R5) y prohibir agentes en background en todos los prompts (R10) — **XS**
+- [x] **AI-09** ✅ #533 (PR-14) — Un solo `vars.CLAUDE_MODEL` en los 9 workflows (R8) — **XS**
+- [x] **AI-10** ✅ #460 (PR-31) — Cola social: prompt de 90 KB con reglas muertas (memes, fr/pt), un juez que se califica a sí mismo y digests huecos (R11 + subsistemas S-d) — **S**
 
 #### Épica T — Traducciones (P0 para es) · fuente: [audits/accesibilidad-traducciones.md](audits/accesibilidad-traducciones.md) §Action items
 
-- [ ] **T-01** Dejar de servir traducciones viejas (T1) — **S, P0**
+- [x] **T-01** ✅ #400 (PR-07) — Dejar de servir traducciones viejas (T1) — **S, P0**
   - **Contexto:** `src/lib/data.ts:53` prefiere `data-es/` aunque tenga 234 días. `/es/iran-conflict/` muestra el titular de abril y un navegador en español ve titulares de abril **en el home inglés** (`index.astro:120`).
   - **Hecho cuando:** un test en el que la meta es es más vieja que en devuelve la inglesa, y `/` con `es-MX` muestra el titular de hoy.
-- [ ] **T-02** Desbloquear `translate-data.yml` (T2 + T3) — **S, P0**
+- [x] **T-02** ✅ #404 (PR-08) — Desbloquear `translate-data.yml` (T2 + T3) — **S, P0**
   - **Contexto:** la validación es de todo o nada, así que 80 archivos viejos bloquean el commit y el job sale verde sin publicar nada. Además `translation-hashes.json` es uno solo para los tres idiomas y hoy dice `"fr"` en los 134.
   - **Hecho cuando:** la próxima corrida es actualiza ≥ 1 `meta.json`, y un fallo pone el job en rojo y alerta.
-- [ ] **T-03** Purgar las copias inglesas disfrazadas de traducción y añadir un check en CI (T4 + T5) — **S**
-- [ ] **T-04** Prompt de traducción con glosario, sentence case, datelines y formato numérico (T6) — **XS**
-- [ ] **T-05** Idioma de la UI desde la URL y literales a `t()` (T7 + T8; fusiona F-04) — **M**
-- [ ] **T-06** Español neutro/mexicano consistente en la UI (T9) — **XS**
+- [x] **T-03** ✅ #542 (PR-28) — Purgar las copias inglesas disfrazadas de traducción y añadir un check en CI (T4 + T5) — **S**
+- [x] **T-04** ✅ #542 (PR-28) — Prompt de traducción con glosario, sentence case, datelines y formato numérico (T6) — **XS**
+- [x] **T-05** ✅ #542 (PR-28) — Idioma de la UI desde la URL y literales a `t()` (T7 + T8; fusiona F-04) — **M**
+- [x] **T-06** ✅ #542 (PR-28) — Español neutro/mexicano consistente en la UI (T9) — **XS**
 
 #### Épica A11Y — Accesibilidad WCAG 2.2 AA (P1) · fuente: la misma auditoría, A1–A9
 
-- [ ] **A11Y-01** Un solo diálogo en el tour con trampa de foco correcta y fondo `inert` (A1; fusiona F-05) — **S**
-- [ ] **A11Y-02** Foco en los paneles de alertas y dossier, y dossier abrible desde el teclado (A2) — **S**
-- [ ] **A11Y-03** Respetar `prefers-reduced-motion` y añadir un botón de pausa (A3) — **S**
-- [ ] **A11Y-04** Quitar el `nested-interactive` del feed: 134 casos (A4) — **XS**
-- [ ] **A11Y-05** Contraste (A5) — **XS**
-- [ ] **A11Y-06** Nombres accesibles, `<h1>` en el globo y objetivos táctiles (A6 + A8) — **S**
-- [ ] **A11Y-07** Skip link funcional (A7) y gate de axe en CI con baseline (A9) — **S**
+- [x] **A11Y-01** ✅ #536 (PR-29) — Un solo diálogo en el tour con trampa de foco correcta y fondo `inert` (A1; fusiona F-05) — **S**
+- [x] **A11Y-02** ✅ #536 (PR-29) — Foco en los paneles de alertas y dossier, y dossier abrible desde el teclado (A2) — **S**
+- [x] **A11Y-03** ✅ #536 (PR-29) — Respetar `prefers-reduced-motion` y añadir un botón de pausa (A3) — **S**
+- [x] **A11Y-04** ✅ #550 (PR-30) — Quitar el `nested-interactive` del feed: 134 casos (A4) — **XS**
+- [x] **A11Y-05** ✅ #550 (PR-30) — Contraste (A5) — **XS**
+- [x] **A11Y-06** ✅ #550 (PR-30) — Nombres accesibles, `<h1>` en el globo y objetivos táctiles (A6 + A8) — **S**
+- [x] **A11Y-07** ✅ #550 (PR-30) — Skip link funcional (A7) y gate de axe en CI con baseline (A9) — **S**
 
 #### Épica V — Video diario · fuente: [audits/subsistemas.md](audits/subsistemas.md) §1
 
-- [ ] **V-01** Deduplicar titulares en una ventana ≥ 14 días y basar `noveltyBonus` en el titular (V-a); excluir titulares viejos o negativos del progress (V-b) — **S**
+- [x] **V-01** ✅ #418 (PR-20) — Deduplicar titulares en una ventana ≥ 14 días y basar `noveltyBonus` en el titular (V-a); excluir titulares viejos o negativos del progress (V-b) — **S**
   - **Contexto:** el 44% de los titulares del video breaking se repiten (cada 4 días exactos) y el 80% de los del progress.
   - **Nota:** reemplaza C-07.
-- [ ] **V-02** `/videos/` y `/vote/` están vacíos en producción por la ruta del JSON (V-c + T-c) — **XS**
-- [ ] **V-03** Normalizar el volumen a −14 LUFS (hoy −25) (V-d) — **XS**
-- [ ] **V-04** Publicar la narración en español o dejar de generarla (V-e + T10) y decidir Meta/YouTube (V-f) — **S**, decisión
+- [x] **V-02** ✅ #399 (PR-10) — `/videos/` y `/vote/` están vacíos en producción por la ruta del JSON (V-c + T-c) — **XS**
+- [x] **V-03** ✅ #418 (PR-20) — Normalizar el volumen a −14 LUFS (hoy −25) (V-d) — **XS**
+- [x] **V-04** ✅ #418 (PR-20) — Publicar la narración en español o dejar de generarla (V-e + T10) y decidir Meta/YouTube (V-f) — **S**, decisión
 
 #### Épica SC — Social Command Center · fuente: [audits/subsistemas.md](audits/subsistemas.md) §2
 
-- [ ] **SC-01** Que "Approve" deje de sobrescribir la cola (S-a) — **S, P1**
+- [x] **SC-01** ✅ #460 (PR-31) — Que "Approve" deje de sobrescribir la cola (S-a) — **S, P1**
   - **Riesgo:** el día que alguien apruebe algo se pueden perder registros de publicación y duplicar posts.
-- [ ] **SC-02** Pedir un PAT con scopes mínimos en la UI y `noindex` en `/social/` (S-b) — **XS**
-- [ ] **SC-03** Presupuesto por plataforma: Bluesky gasta hoy el presupuesto de X (S-c) — **XS**
-- [ ] **SC-04** Juez independiente o quitar el score (S-d); weekly digest publicable (S-e) — **S**
+- [x] **SC-02** ✅ #460 (PR-31) — Pedir un PAT con scopes mínimos en la UI y `noindex` en `/social/` (S-b) — **XS**
+- [x] **SC-03** ✅ #460 (PR-31) — Presupuesto por plataforma: Bluesky gasta hoy el presupuesto de X (S-c) — **XS**
+- [x] **SC-04** ✅ #460 (PR-31) — Juez independiente o quitar el score (S-d); weekly digest publicable (S-e) — **S**
 
 #### Épica VT — Votación (decisión) · fuente: [audits/subsistemas.md](audits/subsistemas.md) §3
 
@@ -484,40 +486,40 @@ Vienen de las auditorías de la 2ª ronda. Cada item remite a la tabla de su aud
 
 #### Épica BX — Build, e2e y Docker · fuente: [audits/build-e2e-docker.md](audits/build-e2e-docker.md)
 
-- [ ] **BX-01** Quitar la descarga remota de miniaturas del OG por tracker — **S** · Toca `src/pages/og/[tracker].png.ts`, `astro.config.mjs` (comentario)
+- [x] **BX-01** ✅ #403 (PR-04) — Quitar la descarga remota de miniaturas del OG por tracker — **S** · Toca `src/pages/og/[tracker].png.ts`, `astro.config.mjs` (comentario)
   - **Contexto:** los 3 `exit 134` de CI son abortos nativos de glibc (corrupción del heap) en la fase de OG por tracker, no un OOM de V8. Esa ruta descarga hasta 4 imágenes de terceros y las pasa a sharp: entrada no confiable, unos 3 min de build y builds no deterministas. El comentario de `astro.config.mjs` dice lo contrario.
   - **Hacer:** usar solo assets locales (o un backfill que guarde los PNG en el repo) y corregir el comentario.
   - **Hecho cuando:** el build no hace ninguna petición de red en la fase OG (comprobado con la red cortada) y 10 deploys seguidos terminan sin exit 134.
-- [ ] **BX-02** Fallar el build ante IDs de evento duplicados y deduplicar los 196 actuales — **S** · Toca `scripts/validate-data*`, `getStaticPaths` de las rutas de evento, datos
+- [x] **BX-02** ✅ #406 (PR-43) — Fallar el build ante IDs de evento duplicados y deduplicar los 196 actuales — **S** · Toca `scripts/validate-data*`, `getStaticPaths` de las rutas de evento, datos
   - **Contexto:** 196 eventos no tienen página ni OG y nadie se entera (392 avisos "Could not render" en el log).
   - **Hecho cuando:** un ID duplicado hace fallar `validate-data` con el archivo y el ID, y el build no emite ningún "Could not render".
-- [ ] **BX-03** Imagen Docker usable: `COPY --chown`, tmpfs con `uid=101,gid=101` y smoke test en modo read-only — **XS** · Toca `Dockerfile`, `docker-compose.yml`, `tests/docker-smoke.sh`, `docker/nginx.conf` (quitar el `wasm` duplicado)
+- [x] **BX-03** ✅ #414 (PR-45) — Imagen Docker usable: `COPY --chown`, tmpfs con `uid=101,gid=101` y smoke test en modo read-only — **XS** · Toca `Dockerfile`, `docker-compose.yml`, `tests/docker-smoke.sh`, `docker/nginx.conf` (quitar el `wasm` duplicado)
   - **Contexto:** la imagen pesa 8.9 GB porque `RUN chown -R` copia `dist` otra vez; `docker compose up` entra en un bucle de reinicios porque nginx no puede escribir en la tmpfs (el arreglo está comprobado).
   - **Hecho cuando:** la imagen pesa < 4 GB y `docker compose up` responde 200 en `/`; el smoke test corre también con `--read-only --tmpfs …`.
-- [ ] **BX-04** Volver a ejecutar los gates de CI — **XS** · Toca `.github/workflows/e2e.yml`, `build-check.yml`, `docker-publish.yml`
+- [x] **BX-04** ✅ #451 (PR-44) — Volver a ejecutar los gates de CI — **XS** · Toca `.github/workflows/e2e.yml`, `build-check.yml`, `docker-publish.yml`
   - **Contexto:** llevan 49 días sin correr porque los pushes de los bots no disparan workflows; la imagen `latest` de GHCR es del 19 de octubre.
   - **Hacer:** añadir `schedule` o `workflow_run` desde `deploy.yml`; en `docker-publish`, reutilizar el `dist` del deploy en lugar de reconstruir el sitio.
   - **Hecho cuando:** los tres workflows tienen un run de los últimos 7 días y la imagen de GHCR tiene datos de esta semana.
-- [ ] **BX-05** Estabilizar `dossier.spec.ts:50` — **S** · Toca `tests/e2e/dossier.spec.ts`
+- [x] **BX-05** ✅ #451 (PR-44) — Estabilizar `dossier.spec.ts:50` — **S** · Toca `tests/e2e/dossier.spec.ts`
   - **Contexto:** 70 de 71 pruebas pasan; esta falla 2 de cada 3 veces porque hace clic derecho en el centro del globo, donde puede haber pines en vivo.
   - **Hecho cuando:** 10 ejecuciones seguidas pasan.
-- [ ] **BX-06** Tests live con `User-Agent` identificable y ejecución semanal no bloqueante — **XS** · Toca `tests/live/dossier.live.test.ts`, workflow nuevo
+- [x] **BX-06** ✅ #451 (PR-44) — Tests live con `User-Agent` identificable y ejecución semanal no bloqueante — **XS** · Toca `tests/live/dossier.live.test.ts`, workflow nuevo
   - **Contexto:** los dos tests live dan 403 porque Node envía `User-Agent: node`; con uno real pasan.
   - **Hecho cuando:** `npm run test:live` pasa y existe un run semanal.
-- [ ] **BX-07** Playwright contra el `dist` construido, con su CSP de hashes — **S** · Toca un job nuevo en `e2e.yml`
+- [x] **BX-07** ✅ #451 (PR-44) — Playwright contra el `dist` construido, con su CSP de hashes — **S** · Toca un job nuevo en `e2e.yml`
   - **Contexto:** hoy nada prueba el sitio tal como se publica; un script inline rechazado por la CSP pasaría desapercibido.
   - **Hecho cuando:** un subconjunto de e2e corre contra `astro preview` o nginx y falla si aparece un `csp_violation`.
 
 #### Épica M — Servidor MCP · fuente: [audits/subsistemas.md](audits/subsistemas.md) §4
 
-- [ ] **M-01** La ruta de producción (`npm run build && npm start`) devuelve vacío porque busca los datos en otro directorio; añadir un smoke test en CI (M-a + M-b) — **S**
-- [ ] **M-02** Respuestas acotadas (`get_breaking_news` devuelve 305k caracteres y `list_trackers` llega truncado a mitad del JSON), `search_events` ordenado por fecha y README correcto (M-c, M-d, M-e) — **S**
+- [x] **M-01** ✅ #420 (PR-32) — La ruta de producción (`npm run build && npm start`) devuelve vacío porque busca los datos en otro directorio; añadir un smoke test en CI (M-a + M-b) — **S**
+- [x] **M-02** ✅ #420 (PR-32) — Respuestas acotadas (`get_breaking_news` devuelve 305k caracteres y `list_trackers` llega truncado a mitad del JSON), `search_events` ordenado por fecha y README correcto (M-c, M-d, M-e) — **S**
 
 #### Épica AUD — Medición de audiencia · fuente: [audits/audiencia.md](audits/audiencia.md)
 
 - [ ] **AUD-01** Revisar PostHog y Cloudflare Web Analytics: visitantes únicos semanales sin bots, referrers del 19–26 de noviembre y retención a 7 y 30 días — **humano, XS**
 - [ ] **AUD-02** Dar de alta Search Console y Bing Webmaster y enviar los sitemaps (fusiona D-06) — **humano, XS**
-- [ ] **AUD-03** Guardar a diario el tráfico de GitHub (se pierde a los 14 días) y publicar `audience.json` con totales (fusiona O-02); llenar `utmClicks` o eliminarlo — **S**
+- [x] **AUD-03** ✅ #534 (PR-36) — Guardar a diario el tráfico de GitHub (se pierde a los 14 días) y publicar `audience.json` con totales (fusiona O-02); llenar `utmClicks` o eliminarlo — **S**
 
 ---
 
