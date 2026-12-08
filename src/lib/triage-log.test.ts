@@ -5,6 +5,7 @@ import { join } from 'path';
 import {
   appendTriageEntries, pruneTriageLog, readTriageLog, isoWeekKey, weeklyLogPath,
   expiredArchiveWeeks, ARCHIVE_RETENTION_WEEKS,
+  recordHeavyDecisions, heavyTriagePath, HEAVY_TRIAGE_RETENTION_DAYS,
 } from './triage-log';
 import type { TriageLogEntry, Candidate } from '../../scripts/hourly-types';
 
@@ -157,5 +158,57 @@ describe('weekly archive retention', () => {
     expect(existsSync(weeklyLogPath(path, isoWeekKey(ancient.timestamp)))).toBe(false);
     expect(readdirSync(tmp).sort()).toEqual(['triage-log.json']);
     expect(readTriageLog(path).weeks).toEqual([]);
+  });
+});
+
+// P-09: the heavy scan's decisions reach the main log through
+// heavy-triage.json, so triage-log.json keeps one writer (the light scan).
+describe('heavy-scan decisions', () => {
+  const heavy = (daysAgo = 0): TriageLogEntry => ({ ...mkEntry(daysAgo), scanType: 'heavy', decision: 'update', model: 'm' });
+
+  it('recordHeavyDecisions dedups re-runs and prunes past HEAVY_TRIAGE_RETENTION_DAYS', () => {
+    const hp = join(tmp, 'heavy-triage.json');
+    const a = heavy(0);
+    const old = heavy(HEAVY_TRIAGE_RETENTION_DAYS + 1);
+    // Only what is actually written counts: the stale one is not.
+    expect(recordHeavyDecisions([a, old], hp)).toBe(1);
+    expect(recordHeavyDecisions([a], hp)).toBe(0);
+    expect(readTriageLog(hp).entries.map((e) => e.candidate.url)).toEqual([a.candidate.url]);
+  });
+
+  it('keeps two entries that differ only by title (plan events that cite no source)', () => {
+    const hp = join(tmp, 'heavy-triage.json');
+    const a = heavy(0);
+    const one = { ...a, candidate: { ...a.candidate, url: '', title: 'one' } };
+    const two = { ...a, candidate: { ...a.candidate, url: '', title: 'two' } };
+    expect(recordHeavyDecisions([one, two], hp)).toBe(2);
+  });
+
+  it('appendTriageEntries folds heavy-triage.json into the main log once, however often it runs', () => {
+    const path = join(tmp, 'triage-log.json');
+    const h = heavy(0);
+    recordHeavyDecisions([h], heavyTriagePath(path));
+    appendTriageEntries([mkEntry(0)], path);
+    appendTriageEntries([mkEntry(0)], path);
+    appendTriageEntries([], path);
+    const log = readTriageLog(path);
+    expect(log.entries.filter((e) => e.scanType === 'heavy')).toHaveLength(1);
+    expect(log.entries.filter((e) => e.scanType === 'light')).toHaveLength(2);
+    expect(log.entries.find((e) => e.scanType === 'heavy')).toEqual(h);
+  });
+
+  it('ignores entries outside the main window and non-heavy entries; heavyPath: null opts out', () => {
+    const path = join(tmp, 'triage-log.json');
+    const stale = heavy(20);
+    const light = mkEntry(0);
+    writeFileSync(heavyTriagePath(path), JSON.stringify({ version: 1, lastPruned: '', entries: [stale, light] }));
+    const moved = appendTriageEntries([], path);
+    expect(moved).toBe(0);
+    expect(readTriageLog(path).entries).toHaveLength(0);
+    expect(existsSync(weeklyLogPath(path, isoWeekKey(stale.timestamp)))).toBe(false);
+
+    recordHeavyDecisions([heavy(0)], heavyTriagePath(path));
+    appendTriageEntries([], path, { heavyPath: null });
+    expect(readTriageLog(path).entries).toHaveLength(0);
   });
 });
