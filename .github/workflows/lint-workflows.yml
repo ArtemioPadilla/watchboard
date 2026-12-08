@@ -64,3 +64,72 @@ jobs:
           # like `for f in $(find ...)`, which silently mishandles paths with
           # spaces.
           SHELLCHECK_OPTS="-S warning" ./actionlint -color
+
+  # Security lint for the workflows (review 2026-12, S-03). actionlint checks
+  # that a workflow parses and runs; zizmor checks what an attacker can make
+  # it do: `${{ }}` pasted into `run:` (template injection), excessive
+  # permissions, persisted checkout credentials, unpinned actions.
+  #
+  # Non-blocking at first: the repo starts with ~180 findings (117 of them
+  # `unpinned-uses`, actions referenced by tag rather than SHA), and a check
+  # that starts red is a check that gets switched off. The count by audit and
+  # severity goes to the step summary so it can be ratcheted down; template
+  # injection is also raised as a warning annotation on the run.
+  #
+  # `--offline` keeps it to the files in the checkout: no GitHub API token and
+  # no online audits (those check upstream action advisories). If zizmor does
+  # not run, or its output does not parse, the step fails — orange under
+  # continue-on-error, never a green "0 findings".
+  zizmor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Run zizmor (non-blocking)
+        continue-on-error: true
+        run: |
+          VERSION=1.33.1
+          python3 -m venv "$RUNNER_TEMP/zizmor"
+          "$RUNNER_TEMP/zizmor/bin/pip" install --quiet "zizmor==${VERSION}"
+          "$RUNNER_TEMP/zizmor/bin/zizmor" --version
+
+          # zizmor exits non-zero whenever it has findings; the JSON is what
+          # we judge, not the exit code.
+          set +e
+          "$RUNNER_TEMP/zizmor/bin/zizmor" --offline --format json .github/workflows > "$RUNNER_TEMP/zizmor.json"
+          RC=$?
+          set -e
+          echo "zizmor exit code: $RC"
+
+          python3 - "$RUNNER_TEMP/zizmor.json" <<'PY'
+          import collections, json, os, sys
+          try:
+              findings = json.load(open(sys.argv[1]))
+              assert isinstance(findings, list)
+          except Exception as e:
+              print(f"::error::zizmor produced no parseable JSON ({e}) — the audit did not run")
+              sys.exit(1)
+          by = collections.Counter((f["ident"], f["determinations"]["severity"]) for f in findings)
+          injections = []
+          for f in findings:
+              if f["ident"] != "template-injection":
+                  continue
+              for loc in f["locations"]:
+                  if loc["symbolic"].get("kind") == "Primary":
+                      path = loc["symbolic"]["key"]["Local"]["verbatim_path"]
+                      row = loc["concrete"]["location"]["start_point"]["row"] + 1
+                      injections.append(f"{path}:{row} ({f['determinations']['severity']})")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              out.write(f"## zizmor — {len(findings)} finding(s), non-blocking\n\n")
+              out.write("| Audit | Severity | Count |\n|---|---|---|\n")
+              for (ident, sev), n in sorted(by.items(), key=lambda kv: (-kv[1], kv[0])):
+                  out.write(f"| {ident} | {sev} | {n} |\n")
+              out.write("\n### Template injection\n\n")
+              out.write("\n".join(f"- `{i}`" for i in injections) + "\n" if injections else "None.\n")
+          for i in injections:
+              print(f"::warning::zizmor template-injection at {i}")
+          print(f"{len(findings)} finding(s); {len(injections)} template-injection location(s)")
+          PY

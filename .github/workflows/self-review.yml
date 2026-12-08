@@ -118,12 +118,15 @@ jobs:
           # can run to kilobytes, and env vars read by scripts end up in the
           # self-hosting env table where internal plumbing does not belong.
           STRUCTURED_OUTPUT: ${{ steps.analyse.outputs.structured_output }}
+          DIMENSION: ${{ steps.pick.outputs.id }}
+          MAX_FINDINGS: ${{ steps.pick.outputs.max_findings }}
+          AGENT_OUTCOME: ${{ steps.analyse.outcome }}
         run: |
           printf '%s' "$STRUCTURED_OUTPUT" > /tmp/self-review-findings.json
           npx tsx scripts/self-review-file.ts \
-            --dimension "${{ steps.pick.outputs.id }}" \
-            --max "${{ steps.pick.outputs.max_findings }}" \
-            --agent-result "${{ steps.analyse.outcome }}" \
+            --dimension "$DIMENSION" \
+            --max "$MAX_FINDINGS" \
+            --agent-result "$AGENT_OUTCOME" \
             --findings-file /tmp/self-review-findings.json \
             --result-file /tmp/self-review-result.json \
             ${{ github.event.inputs.dry_run == 'true' && '--dry-run' || '' }}
@@ -145,6 +148,7 @@ jobs:
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           PUSH_STATE_HINT: "self-review/state.json did not reach main — the next run repeats this dimension unless it is committed by hand."
+          DIMENSION: ${{ steps.pick.outputs.id }}
         run: |
           echo "committed=false" >> "$GITHUB_OUTPUT"
           npx tsx scripts/self-review-stamp.ts
@@ -159,7 +163,7 @@ jobs:
           # still went green.
           git add self-review/state.json
           if [ -d self-review/reports ]; then git add self-review/reports; fi
-          git commit -m "chore(self-review): ran ${{ steps.pick.outputs.id }} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git commit -m "chore(self-review): ran ${DIMENSION} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           if ! git show --name-only --format= HEAD | grep -qx 'self-review/state.json'; then
             echo "::error::the commit does not contain self-review/state.json"
             exit 1

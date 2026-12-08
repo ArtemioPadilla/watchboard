@@ -44,8 +44,12 @@ jobs:
 
       - name: Guard post-test input
         if: inputs.mode == 'post-test'
+        # Inputs reach the shell through env, never through `${{ }}` inside
+        # `run:` — that is pasted into the script before bash parses it (S-03).
+        env:
+          X_TEST_TEXT: ${{ inputs.text }}
         run: |
-          if [ -z "${{ inputs.text }}" ]; then
+          if [ -z "$X_TEST_TEXT" ]; then
             echo "::error::post-test requires text"; exit 1
           fi
 
@@ -56,4 +60,10 @@ jobs:
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
           X_TEST_TEXT: ${{ inputs.text }}
-        run: npx tsx scripts/x-check.ts "${{ inputs.mode }}"
+          X_MODE: ${{ inputs.mode }}
+        run: |
+          case "$X_MODE" in
+            verify|post-test) ;;
+            *) echo "::error::mode must be verify or post-test (got: $X_MODE)"; exit 1 ;;
+          esac
+          npx tsx scripts/x-check.ts "$X_MODE"

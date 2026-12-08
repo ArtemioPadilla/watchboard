@@ -25,7 +25,8 @@ on:
       - 'public/_tracker-votes/**'
       - 'video/state/**'
   workflow_dispatch:
-  workflow_run:
+  # zizmor: dangerous-triggers reviewed (S-03): the only upstream, "Nightly Data Update", runs on schedule and workflow_dispatch in this repo, never on fork pull requests, so the triggering run is not attacker-controlled.
+  workflow_run:  # zizmor: ignore[dangerous-triggers]
     workflows: ["Nightly Data Update"]
     types: [completed]
     branches: [main]
