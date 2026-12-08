@@ -28,19 +28,14 @@ READ_ONLY_FLAGS=(
 cleanup() { docker rm -f "$NAME" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
-fail=0
-: > smoke-summary.md
-BODY="$(mktemp)"
-
-# start_container MODE [docker run flags...] — no --rm, so a container that
-# dies on start can still be asked for its logs.
+# start_container [docker run flags...] — no --rm, so a container that dies
+# on start can still be asked for its logs.
 start_container() {
-  local mode="$1"; shift
   cleanup
   docker run -d --name "$NAME" -p "${PORT}:8080" "$@" "$IMAGE" >/dev/null
   for _ in $(seq 1 30); do
     if curl -fsS "http://127.0.0.1:${PORT}/healthz" >/dev/null 2>&1; then
-      echo "| [$mode] container starts | ✅ /healthz 200 |" >> smoke-summary.md
+      echo "| container starts | ✅ /healthz 200 |" >> smoke-summary.md
       return 0
     fi
     if [ "$(docker inspect -f '{{.State.Running}}' "$NAME" 2>/dev/null)" != "true" ]; then
@@ -48,61 +43,67 @@ start_container() {
     fi
     sleep 1
   done
-  echo "| [$mode] container starts | ❌ never answered /healthz |" >> smoke-summary.md
-  echo "[$mode] container never became healthy; logs:"
+  echo "| container starts | ❌ never answered /healthz |" >> smoke-summary.md
+  echo "container never became healthy; logs:"
   docker logs "$NAME" 2>&1 | tail -n 40 || true
   return 1
 }
 
-# check MODE PATH EXPECTED_STATUS EXPECTED_SUBSTRING LABEL — asserts the
-# status code AND a body substring; both must hold or the run fails.
+fail=0
+: > smoke-summary.md
+# check PATH EXPECTED_STATUS EXPECTED_SUBSTRING LABEL — asserts the status
+# code AND a body substring; both must hold or the run fails.
 check() {
-  local mode="$1" path="$2" want="$3" expect="$4" label="$5"
+  local path="$1" want="$2" expect="$3" label="$4"
   local code
-  code=$(curl -sS -o "$BODY" -w '%{http_code}' "http://127.0.0.1:${PORT}${path}") || code=000
-  if [ "$code" = "$want" ] && grep -q -- "$expect" "$BODY"; then
-    echo "| [$mode] $label ($path) | ✅ $code, contains \`$expect\` |" >> smoke-summary.md
+  code=$(curl -sS -o /tmp/smoke-body -w '%{http_code}' "http://127.0.0.1:${PORT}${path}") || code=000
+  if [ "$code" = "$want" ] && grep -q -- "$expect" /tmp/smoke-body; then
+    echo "| $label ($path) | ✅ $code, contains \`$expect\` |" >> smoke-summary.md
   else
-    echo "| [$mode] $label ($path) | ❌ HTTP $code (wanted $want), expected \`$expect\` |" >> smoke-summary.md
+    echo "| $label ($path) | ❌ HTTP $code (wanted $want), expected \`$expect\` |" >> smoke-summary.md
     fail=1
   fi
 }
-
+# The checks, run once per mode by run_mode below.
 suite() {
-  local mode="$1"
-  check "$mode" "/" 200 "<title" "homepage"
-  check "$mode" "/iran-conflict/" 200 "hero" "tracker page"
-  check "$mode" "/api/v1/trackers.json" 200 '"trackers"' "JSON API"
-  check "$mode" "/rss.xml" 200 "<rss" "RSS"
-  # The plan (E8.H1) names /_hourly/alerts.json; that file is produced by the
-  # E3 branch. Until it merges, the light-scan state file proves /_hourly/
-  # static passthrough works.
-  check "$mode" "/_hourly/state.json" 200 '"seen"' "_hourly passthrough"
-  # A missing path must be a real 404 that still renders the custom page.
-  check "$mode" "/404-does-not-exist" 404 "<title" "404 page"
+check "/" 200 "<title" "homepage"
+check "/iran-conflict/" 200 "hero" "tracker page"
+check "/api/v1/trackers.json" 200 '"trackers"' "JSON API"
+check "/rss.xml" 200 "<rss" "RSS"
+# The plan (E8.H1) names /_hourly/alerts.json; that file is produced by the
+# E3 branch. Until it merges, the light-scan state file proves /_hourly/
+# static passthrough works.
+check "/_hourly/state.json" 200 '"seen"' "_hourly passthrough"
+# A missing path must be a real 404 that still renders the custom page.
+check "/404-does-not-exist" 404 "<title" "404 page"
 
-  # Headers actually applied (the whole point of headers-to-nginx.ts).
-  local hdrs
-  hdrs=$(curl -sSI "http://127.0.0.1:${PORT}/api/v1/trackers.json" || true)
-  if echo "$hdrs" | grep -qi "access-control-allow-origin: \*"; then
-    echo "| [$mode] CORS on /api/v1 | ✅ |" >> smoke-summary.md
-  else
-    echo "| [$mode] CORS on /api/v1 | ❌ header missing |" >> smoke-summary.md; fail=1
-  fi
-  if curl -sSI "http://127.0.0.1:${PORT}/" | grep -qi "content-security-policy:"; then
-    echo "| [$mode] CSP header on / | ✅ |" >> smoke-summary.md
-  else
-    echo "| [$mode] CSP header on / | ❌ header missing |" >> smoke-summary.md; fail=1
-  fi
+# Headers actually applied (the whole point of headers-to-nginx.ts).
+hdrs=$(curl -sSI "http://127.0.0.1:${PORT}/api/v1/trackers.json")
+if echo "$hdrs" | grep -qi "access-control-allow-origin: \*"; then
+  echo "| CORS on /api/v1 | ✅ |" >> smoke-summary.md
+else
+  echo "| CORS on /api/v1 | ❌ header missing |" >> smoke-summary.md; fail=1
+fi
+if curl -sSI "http://127.0.0.1:${PORT}/" | grep -qi "content-security-policy:"; then
+  echo "| CSP header on / | ✅ |" >> smoke-summary.md
+else
+  echo "| CSP header on / | ❌ header missing |" >> smoke-summary.md; fail=1
+fi
 }
 
-if start_container "docker run"; then suite "docker run"; else fail=1; fi
-if start_container "read-only, as compose" "${READ_ONLY_FLAGS[@]}"; then
-  suite "read-only, as compose"
-else
-  fail=1
-fi
+# run_mode MODE [docker run flags...] — starts the container, runs the suite
+# and files its rows in the summary under "[MODE]".
+ALL_ROWS="$(mktemp)"
+run_mode() {
+  local mode="$1"; shift
+  : > smoke-summary.md
+  if start_container "$@"; then suite; else fail=1; fi
+  sed "s/^| /| [$mode] /" smoke-summary.md >> "$ALL_ROWS"
+}
+run_mode "docker run"
+run_mode "read-only, as compose" "${READ_ONLY_FLAGS[@]}"
 cleanup
+mv "$ALL_ROWS" smoke-summary.md
 
 # Sum of the layer sizes, unpacked. Not `image inspect .Size`: with the
 # containerd image store (Docker 29 default) that also counts the compressed
@@ -118,7 +119,6 @@ else
   echo "| image size | ❌ $size_mb MB for a $site_mb MB site (+$overhead_mb MB > $MAX_OVERHEAD_MB MB: is dist/ stored twice?) |" >> smoke-summary.md
   fail=1
 fi
-rm -f "$BODY"
 
 cat smoke-summary.md
 exit $fail

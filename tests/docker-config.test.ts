@@ -87,7 +87,7 @@ describe('tests/docker-smoke.sh', () => {
     const tmpfs = composeTmpfs(read('docker-compose.yml'));
     const expected = ['--read-only', ...tmpfs.map((e) => `--tmpfs ${e}`)];
     expect(smokeReadOnlyFlags(script)).toEqual(expected);
-    expect(script).toMatch(/start_container "[^"]*" "\$\{READ_ONLY_FLAGS\[@\]\}"/);
+    expect(script).toMatch(/^run_mode "[^"]*" "\$\{READ_ONLY_FLAGS\[@\]\}"$/m);
   });
 
   it('fails when the image is far bigger than the site it serves', () => {
