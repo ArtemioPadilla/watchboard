@@ -20,11 +20,21 @@ permissions:
   pull-requests: write
   issues: write
   id-token: write
+  # `gh workflow run deploy.yml` after the push (B-03).
+  actions: write
 
 jobs:
   seed:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # Free-text dispatch inputs reach `run:` blocks only through these env vars,
+    # never as an expression spliced into the script: an expression is substituted
+    # into the shell source before bash parses it, so a slug such as
+    # `x"; curl … #` would run as code (S-03). An env var is only ever data.
+    env:
+      TRACKER_SLUG: ${{ github.event.inputs.tracker_slug }}
+      SEED_SECTIONS: ${{ github.event.inputs.sections }}
+      SEED_FOCUS: ${{ github.event.inputs.focus }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -41,7 +51,15 @@ jobs:
       - name: Validate tracker exists
         id: validate
         run: |
-          SLUG="${{ github.event.inputs.tracker_slug }}"
+          SLUG="$TRACKER_SLUG"
+          # Same rule as TRACKER_SLUG_RE in scripts/lib/triage-plan.ts. `[[ =~ ]]`
+          # matches the whole string; `grep -E` would accept a multi-line value
+          # whose first line is valid.
+          SLUG_RE='^[a-z0-9][a-z0-9-]{0,59}$'
+          if ! [[ "$SLUG" =~ $SLUG_RE ]]; then
+            echo "::error::tracker_slug must be lowercase kebab-case, 1-60 characters"
+            exit 1
+          fi
           CONFIG="trackers/${SLUG}/tracker.json"
           if [ ! -f "$CONFIG" ]; then
             echo "ERROR: tracker config not found: $CONFIG"
@@ -227,7 +245,7 @@ jobs:
       - name: Check for changes
         id: changes
         run: |
-          SLUG="${{ steps.validate.outputs.slug }}"
+          SLUG="$TRACKER_SLUG"
           echo "=== Git status ==="
           git status --short "trackers/${SLUG}/"
           git add "trackers/${SLUG}/"
@@ -253,7 +271,7 @@ jobs:
         id: json_check
         if: steps.changes.outputs.changed == 'true'
         run: |
-          SLUG="${{ steps.validate.outputs.slug }}"
+          SLUG="$TRACKER_SLUG"
           echo "=== Validating JSON syntax ==="
           invalid=0
           while IFS= read -r f; do
@@ -360,12 +378,14 @@ jobs:
           fi
 
       - name: Commit and push
+        id: push
         if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true' && steps.validate_schemas.outputs.valid == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
         run: |
-          SLUG="${{ steps.validate.outputs.slug }}"
-          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+          SLUG="$TRACKER_SLUG"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPO}.git"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add "trackers/${SLUG}/"
@@ -385,25 +405,53 @@ jobs:
             echo "ERROR: failed to push seed data after 5 attempts"
             exit 1
           fi
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger deploy
+        # A push made with GITHUB_TOKEN never triggers a workflow, and
+        # deploy.yml's push trigger ignores trackers/** anyway, so without this
+        # the seeded data waits for whatever deploy happens to run next.
+        # paraguay-pena-impeachment sat live but empty for 8.5 h: the hourly
+        # scan's deploy started at 03:50, this seed landed at 03:52, and the
+        # site only showed it at 12:23 (B-03). A dispatch that arrives while a deploy
+        # is running queues behind it in the pages-deploy concurrency group
+        # and builds from the then-current main, seed included.
+        #
+        # A failed dispatch fails the job: the data is committed, but nobody
+        # should read a green run as "it is on the site".
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh workflow run deploy.yml --repo "$REPO" --ref main
+          echo "Dispatched deploy.yml on main for ${TRACKER_SLUG}"
 
       - name: Job summary
         if: always()
+        env:
+          # The validated slug, not TRACKER_SLUG: this step also runs when
+          # validation rejected the input, and SLUG ends up inside node -e
+          # sources below. Empty when validation failed.
+          SLUG: ${{ steps.validate.outputs.slug }}
+          CHANGED: ${{ steps.changes.outputs.changed || 'false' }}
+          JSON_VALID: ${{ steps.json_check.outputs.valid || 'skipped' }}
+          SCHEMA_VALID: ${{ steps.validate_schemas.outputs.valid || 'skipped' }}
         run: |
-          SLUG="${{ steps.validate.outputs.slug }}"
-          echo "## 🌱 Seed Tracker Report — ${SLUG}" >> $GITHUB_STEP_SUMMARY
+          echo "## 🌱 Seed Tracker Report — ${SLUG:-invalid slug}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "**Date**: $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> $GITHUB_STEP_SUMMARY
-          echo "**Sections requested**: ${{ github.event.inputs.sections }}" >> $GITHUB_STEP_SUMMARY
-          if [ -n "${{ github.event.inputs.focus }}" ]; then
+          echo "**Sections requested**: ${SEED_SECTIONS}" >> $GITHUB_STEP_SUMMARY
+          if [ -n "$SEED_FOCUS" ]; then
             echo "**Focused run** — targeted items only, timeline not re-seeded" >> $GITHUB_STEP_SUMMARY
           fi
-          echo "**Changes detected**: ${{ steps.changes.outputs.changed || 'false' }}" >> $GITHUB_STEP_SUMMARY
-          echo "**JSON valid**: ${{ steps.json_check.outputs.valid || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
-          echo "**Schema valid**: ${{ steps.validate_schemas.outputs.valid || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Changes detected**: ${CHANGED}" >> $GITHUB_STEP_SUMMARY
+          echo "**JSON valid**: ${JSON_VALID}" >> $GITHUB_STEP_SUMMARY
+          echo "**Schema valid**: ${SCHEMA_VALID}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
 
           DIR="trackers/${SLUG}/data"
-          if [ -d "$DIR" ]; then
+          if [ -n "$SLUG" ] && [ -d "$DIR" ]; then
             echo "### Data Inventory for ${SLUG}" >> $GITHUB_STEP_SUMMARY
             echo "" >> $GITHUB_STEP_SUMMARY
             echo "| Section | Items | Target | Status |" >> $GITHUB_STEP_SUMMARY

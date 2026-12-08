@@ -93,8 +93,9 @@ const MODEL_PENDING = new Set([
   'update-data.yml:Generate social queue via Claude',
 ]);
 const NO_BACKGROUND_EXEMPT = new Set([
-  // A one-word liveness probe: nothing to delegate.
+  // One-word probes: nothing to delegate.
   'credential-canary.yml',
+  'update-data.yml:Quota probe',
   // Runs with --allowedTools "Read,Write,Edit": no Task tool to call.
   'update-data.yml:Generate social queue via Claude',
 ]);

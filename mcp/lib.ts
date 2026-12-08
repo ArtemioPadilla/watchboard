@@ -1,0 +1,386 @@
+/**
+ * Data access and response shaping for the Watchboard MCP server.
+ *
+ * Kept free of side effects (no transport, no process.env, no exit) so the
+ * tests can point it at a fixture tree and the server can decide what to do
+ * when the repository root cannot be found.
+ */
+
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+
+// ── Limits ──
+
+/** Hard ceiling for the text of any tool response. */
+export const CHARACTER_LIMIT = 50_000;
+export const DEFAULT_EVENT_LIMIT = 20;
+export const MAX_EVENT_LIMIT = 100;
+export const DEFAULT_BREAKING_LIMIT = 10;
+export const MAX_BREAKING_LIMIT = 50;
+export const DEFAULT_DIGESTS_PER_TRACKER = 3;
+export const MAX_DIGESTS_PER_TRACKER = 20;
+
+// ── Types ──
+
+export interface TrackerConfig {
+  slug: string;
+  name: string;
+  shortName: string;
+  description: string;
+  domain: string;
+  status: "active" | "archived" | "draft";
+  startDate?: string;
+  region?: string;
+  country?: string;
+  tags?: string[];
+  series?: string;
+}
+
+export interface KpiItem {
+  id: string;
+  label: string;
+  value: string;
+  color: string;
+  source: string;
+  contested: boolean;
+  contestNote?: string;
+  delta?: string;
+  trend?: string;
+  lastUpdated?: string;
+}
+
+export interface ClaimItem {
+  id: string;
+  question: string;
+  sideA: { label: string; text: string };
+  sideB: { label: string; text: string };
+  resolution?: string;
+  lastUpdated?: string;
+}
+
+export interface DigestEntry {
+  date: string;
+  title: string;
+  summary: string;
+  sectionsUpdated?: string[];
+  source?: string;
+}
+
+export interface MetaData {
+  operationName?: string;
+  dayCount?: number;
+  dateline?: string;
+  heroHeadline?: string;
+  heroSubtitle?: string;
+  footerNote?: string;
+  lastUpdated?: string;
+  breaking?: boolean;
+}
+
+export interface TimelineEvent {
+  id: string;
+  date?: string;
+  year: string;
+  title: string;
+  type: string;
+  detail: string;
+  sources: Array<{ name: string; tier: number; url?: string; pole?: string }>;
+  media?: Array<{ type: string; url: string; caption?: string; source?: string }>;
+}
+
+// ── Repository root ──
+
+function isDirectory(path: string): boolean {
+  try {
+    return statSync(path).isDirectory();
+  } catch {
+    return false;
+  }
+}
+
+/** A Watchboard root has a trackers/ directory holding at least one tracker.json. */
+export function isWatchboardRoot(dir: string): boolean {
+  const trackersDir = join(dir, "trackers");
+  if (!isDirectory(trackersDir)) return false;
+  try {
+    return readdirSync(trackersDir, { withFileTypes: true }).some(
+      (d) => d.isDirectory() && existsSync(join(trackersDir, d.name, "tracker.json")),
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Find the repository root.
+ *
+ * The server used to assume `resolve(__dirname, "..")`, which is the repo root
+ * when tsx runs mcp/server.ts and mcp/ itself when node runs the compiled
+ * mcp/dist/server.js — so `npm run build && npm start` looked for
+ * mcp/trackers, found nothing and answered every tool with empty data.
+ *
+ * Order: an explicit override (WATCHBOARD_ROOT) must be a valid root or this
+ * throws — falling back to a guess would hide the misconfiguration. Otherwise
+ * walk up from each start directory (the module's own directory first, then
+ * the working directory) to the first ancestor that is a Watchboard root.
+ */
+export function resolveRepoRoot(opts: { override?: string; startDirs: string[] }): string {
+  const override = opts.override?.trim();
+  if (override) {
+    const root = resolve(override);
+    if (isWatchboardRoot(root)) return root;
+    throw new Error(
+      `WATCHBOARD_ROOT=${override} is not a Watchboard repository: ${join(root, "trackers")} has no tracker directories.`,
+    );
+  }
+
+  const searched: string[] = [];
+  for (const start of opts.startDirs) {
+    let dir = resolve(start);
+    for (;;) {
+      if (!searched.includes(dir)) {
+        searched.push(dir);
+        if (isWatchboardRoot(dir)) return dir;
+      }
+      const parent = dirname(dir);
+      if (parent === dir) break;
+      dir = parent;
+    }
+  }
+  throw new Error(
+    `Could not find the Watchboard repository (a directory with trackers/*/tracker.json) above ${opts.startDirs.join(
+      " or ",
+    )}. Run the server from inside a Watchboard clone or set WATCHBOARD_ROOT to its path.`,
+  );
+}
+
+// ── Data store ──
+
+export type ParseErrorReporter = (file: string, error: unknown) => void;
+
+export interface EventWithTracker extends TimelineEvent {
+  tracker: string;
+}
+
+/** Slugs are directory names; anything that could escape trackers/ is rejected. */
+export function isSafeSlug(slug: string): boolean {
+  return /^[a-z0-9][a-z0-9._-]*$/i.test(slug) && !slug.includes("..");
+}
+
+export function createStore(repoRoot: string, onParseError?: ParseErrorReporter) {
+  const trackersDir = join(repoRoot, "trackers");
+
+  function readJsonFile<T>(filePath: string): T | undefined {
+    if (!existsSync(filePath)) return undefined;
+    try {
+      return JSON.parse(readFileSync(filePath, "utf-8")) as T;
+    } catch (error) {
+      // A file that exists but does not parse is a data defect, not "no data":
+      // say so on stderr instead of answering as if the tracker were empty.
+      onParseError?.(filePath, error);
+      return undefined;
+    }
+  }
+
+  function trackerFile(slug: string, ...parts: string[]): string | undefined {
+    if (!isSafeSlug(slug)) return undefined;
+    return join(trackersDir, slug, ...parts);
+  }
+
+  function loadTrackerConfig(slug: string): TrackerConfig | undefined {
+    const file = trackerFile(slug, "tracker.json");
+    return file ? readJsonFile<TrackerConfig>(file) : undefined;
+  }
+
+  function loadAllTrackerConfigs(): TrackerConfig[] {
+    if (!existsSync(trackersDir)) return [];
+    const configs: TrackerConfig[] = [];
+    for (const d of readdirSync(trackersDir, { withFileTypes: true })) {
+      if (!d.isDirectory()) continue;
+      const cfg = loadTrackerConfig(d.name);
+      if (cfg) configs.push(cfg);
+    }
+    return configs;
+  }
+
+  function loadArray<T>(slug: string, name: string): T[] {
+    const file = trackerFile(slug, "data", name);
+    const value = file ? readJsonFile<unknown>(file) : undefined;
+    return Array.isArray(value) ? (value as T[]) : [];
+  }
+
+  const loadTrackerKpis = (slug: string) => loadArray<KpiItem>(slug, "kpis.json");
+  const loadTrackerClaims = (slug: string) => loadArray<ClaimItem>(slug, "claims.json");
+  const loadTrackerDigests = (slug: string) => loadArray<DigestEntry>(slug, "digests.json");
+
+  function loadTrackerMeta(slug: string): MetaData | undefined {
+    const file = trackerFile(slug, "data", "meta.json");
+    return file ? readJsonFile<MetaData>(file) : undefined;
+  }
+
+  /** Daily partition files (YYYY-MM-DD.json) of one tracker, newest first. */
+  function listEventPartitions(slug: string): Array<{ tracker: string; day: string; file: string }> {
+    const dir = trackerFile(slug, "data", "events");
+    if (!dir || !existsSync(dir)) return [];
+    return readdirSync(dir)
+      .filter((f) => f.endsWith(".json"))
+      .sort()
+      .reverse()
+      .map((f) => ({ tracker: slug, day: f.slice(0, -".json".length), file: join(dir, f) }));
+  }
+
+  function readPartition(p: { day: string; file: string }): TimelineEvent[] {
+    const value = readJsonFile<unknown>(p.file);
+    if (!Array.isArray(value)) return [];
+    return (value as TimelineEvent[]).map((evt) => (evt.date ? evt : { ...evt, date: p.day }));
+  }
+
+  function loadTrackerEvents(slug: string, limit: number = DEFAULT_EVENT_LIMIT): TimelineEvent[] {
+    const events: TimelineEvent[] = [];
+    for (const p of listEventPartitions(slug)) {
+      for (const evt of readPartition(p)) {
+        if (events.length >= limit) return events;
+        events.push(evt);
+      }
+    }
+    return events;
+  }
+
+  function countEventDays(slug: string): number {
+    return listEventPartitions(slug).length;
+  }
+
+  /**
+   * Keyword search, newest first across every tracker searched.
+   *
+   * This used to walk trackers alphabetically and stop at `limit`, so
+   * "ceasefire" returned months-old events of afghanistan-pakistan-war ahead
+   * of anything from this week. Partitions of all trackers are now merged and
+   * read in (day desc, tracker asc) order; the first `limit` matches are by
+   * construction the newest, and reading stops there.
+   *
+   * Ordering uses the partition day, not `evt.date`: that field is free text
+   * ("Oct 6, 2026" in some trackers) and does not sort.
+   */
+  function searchEvents(query: string, trackerSlug: string | undefined, limit: number): EventWithTracker[] {
+    const needle = query.toLowerCase();
+    const slugs = trackerSlug
+      ? [trackerSlug]
+      : loadAllTrackerConfigs()
+          .filter((t) => t.status !== "draft")
+          .map((t) => t.slug);
+
+    const partitions = slugs.flatMap(listEventPartitions);
+    partitions.sort((a, b) => (a.day === b.day ? a.tracker.localeCompare(b.tracker) : a.day < b.day ? 1 : -1));
+
+    const results: EventWithTracker[] = [];
+    for (const p of partitions) {
+      for (const evt of readPartition(p)) {
+        const haystack = [evt.title, evt.detail, evt.type].map((s) => (typeof s === "string" ? s.toLowerCase() : ""));
+        if (haystack.some((s) => s.includes(needle))) {
+          results.push({ ...evt, tracker: p.tracker });
+          if (results.length >= limit) return results;
+        }
+      }
+    }
+    return results;
+  }
+
+  /** Activity scores from the generated public API (scripts/generate-api.ts, plan E7). */
+  function loadActivityIndex(): Map<string, number> {
+    const out = new Map<string, number>();
+    const raw = readJsonFile<unknown>(join(repoRoot, "public", "api", "v1", "trackers.json"));
+    const r = raw as { trackers?: unknown } | unknown[] | undefined;
+    const list: unknown[] = Array.isArray(r) ? r : Array.isArray(r?.trackers) ? (r.trackers as unknown[]) : [];
+    for (const t of list as Array<{ slug?: unknown; activity?: { score?: unknown } }>) {
+      const score = t?.activity?.score;
+      if (typeof t?.slug === "string" && typeof score === "number") out.set(t.slug, score);
+    }
+    return out;
+  }
+
+  function getLastUpdated(slug: string): string | undefined {
+    const meta = loadTrackerMeta(slug);
+    if (meta?.lastUpdated) return meta.lastUpdated;
+    const digests = loadTrackerDigests(slug);
+    return digests.length > 0 ? digests[0].date : undefined;
+  }
+
+  return {
+    repoRoot,
+    trackersDir,
+    loadTrackerConfig,
+    loadAllTrackerConfigs,
+    loadTrackerKpis,
+    loadTrackerClaims,
+    loadTrackerDigests,
+    loadTrackerMeta,
+    loadTrackerEvents,
+    countEventDays,
+    searchEvents,
+    loadActivityIndex,
+    getLastUpdated,
+  };
+}
+
+export type Store = ReturnType<typeof createStore>;
+
+// ── Response shaping ──
+
+/**
+ * Serialise a list inside an envelope, dropping whole items from the end
+ * until the JSON fits in `limit` characters.
+ *
+ * The old truncateIfNeeded() cut the string at 50,000 characters, which left
+ * list_trackers as invalid JSON with a hint about filters the tool did not
+ * have, and get_breaking_news did not call it at all (305k characters).
+ * Here the result is always parseable and says how many items it carries:
+ * `{ ...envelope, total, returned, truncated, hint?, [key]: items }`.
+ *
+ * Compact JSON on purpose: indentation was a third of list_trackers' size,
+ * and the reader is a model, not a person.
+ */
+export function boundedList<T>(
+  key: string,
+  items: T[],
+  envelope: Record<string, unknown> = {},
+  opts: { limit?: number; hint?: string; total?: number } = {},
+): string {
+  const limit = opts.limit ?? CHARACTER_LIMIT;
+  // `total` may exceed items.length when the caller already applied a limit.
+  const total = Math.max(opts.total ?? items.length, items.length);
+  const render = (n: number): string => {
+    const truncated = n < total;
+    return JSON.stringify({
+      ...envelope,
+      total,
+      returned: n,
+      truncated,
+      ...(truncated && opts.hint ? { hint: opts.hint } : {}),
+      [key]: items.slice(0, n),
+    });
+  };
+
+  const full = render(items.length);
+  if (full.length <= limit) return full;
+
+  // Largest n whose rendering fits; render(n) grows with n.
+  let lo = 0;
+  let hi = items.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (render(mid).length <= limit) lo = mid;
+    else hi = mid - 1;
+  }
+  const text = render(lo);
+  if (text.length <= limit) return text;
+  // Only reachable when the envelope alone exceeds the limit.
+  return JSON.stringify({ error: "Response too large to return.", total, returned: 0, truncated: true });
+}
+
+/** Serialise a single object, refusing (as valid JSON) rather than cutting it mid-way. */
+export function boundedObject(value: unknown, limit: number = CHARACTER_LIMIT): string {
+  const text = JSON.stringify(value);
+  if (text.length <= limit) return text;
+  return JSON.stringify({ error: `Response exceeded ${limit} characters and was withheld.`, truncated: true });
+}

@@ -10,9 +10,12 @@ import { fileURLToPath } from 'url';
 import { XMLParser } from 'fast-xml-parser';
 import {
   type Candidate,
-  type HourlyState,
-  loadState,
-  saveState,
+  type HeavyState,
+  type PendingCandidate,
+  loadHeavyState,
+  saveHeavyState,
+  loadPending,
+  splitPending,
   normalizeCandidate,
   PATHS,
 } from './hourly-types.js';
@@ -264,13 +267,12 @@ export function dedup(candidates: Candidate[], seenUrls: Set<string>): Candidate
 }
 
 /**
- * The shared scan state as the heavy scan sees it. `state.json` is shared with
- * the light scan, which owns `alerted`, `telegramFailed` and `gdacsSeeded`
- * and rewrites `lastScan` every 15 minutes. `lastHeavyScan` is the heavy
- * scan's own clock, so its window measures the time since the previous heavy
- * run rather than since the latest light run.
+ * The heavy scan's state: its own clock (`lastHeavyScan`, so the window
+ * measures the time since the previous heavy run rather than since the latest
+ * light run) and its own `seen`. Kept in `public/_hourly/heavy-state.json`;
+ * the heavy scan never writes the light scan's `state.json` (see `HeavyState`).
  */
-export type HeavyScanState = HourlyState & { lastHeavyScan?: string };
+export type HeavyScanState = HeavyState;
 
 /**
  * Start of the publication window for this run:
@@ -335,12 +337,12 @@ export function selectForTriage(
 }
 
 /**
- * The state to save after a heavy run. Spreads the previous state so every
- * field the heavy scan does not own survives: rebuilding it as
- * `{ lastScan, seen }` erased the light scan's `alerted`, `telegramFailed`
- * and `gdacsSeeded` on every heavy run, so GDACS never alerted (73 of 97 runs
- * logged "first run"), the daily Telegram cap never held and the 12 h
- * cooldown restarted. Only `triaged` is added to `seen`.
+ * The state to save after a heavy run: the previous heavy state with
+ * `lastHeavyScan` moved to now and only `triaged` added to `seen`. Unknown
+ * fields are spread through. (When both scans shared state.json, rebuilding
+ * it as `{ lastScan, seen }` erased the light scan's `alerted` and
+ * `gdacsSeeded` on every heavy run, P-01; the heavy scan now has a file of
+ * its own and never writes state.json.)
  */
 export function markTriaged(
   state: HeavyScanState,
@@ -349,13 +351,13 @@ export function markTriaged(
 ): HeavyScanState {
   const ts = now.toISOString();
   const known = new Set(state.seen.map((s) => s.url));
-  const added: HourlyState['seen'] = [];
+  const added: HeavyState['seen'] = [];
   for (const c of triaged) {
     if (known.has(c.url)) continue;
     known.add(c.url);
     added.push({ url: c.url, tracker: c.matchedTracker ?? 'unknown', eventId: '', ts });
   }
-  return { ...state, lastScan: ts, lastHeavyScan: ts, seen: [...state.seen, ...added] };
+  return { ...state, lastHeavyScan: ts, seen: [...state.seen, ...added] };
 }
 
 // --- Internal helpers ---
@@ -613,7 +615,7 @@ async function fetchRssFeeds(
 export async function scan(
   opts: { state?: HeavyScanState; now?: Date } = {},
 ): Promise<{ candidates: Candidate[]; state: HeavyScanState; windowStart: Date }> {
-  const state: HeavyScanState = opts.state ?? loadState();
+  const state: HeavyScanState = opts.state ?? loadHeavyState();
   const now = opts.now ?? new Date();
   const windowStart = scanWindowStart(state.lastHeavyScan, now);
   const windowMinutes = (now.getTime() - windowStart.getTime()) / 60_000;
@@ -742,30 +744,28 @@ export async function scan(
 }
 
 /**
- * Promote pending candidates (queued by light scans) into the heavy-scan
- * triage batch. Pending entries are explicitly queued items that already
- * passed dedup once when the light scan recorded them; by the time this
- * runs, their URLs are typically already in `state.seen`. So we dedup only
- * against the in-flight batch, not against `state.seen` — otherwise every
- * pending entry would be silently dropped.
+ * The candidates the light scan queued that this heavy run should triage.
  *
- * Mutates `candidates` in place. Returns how many were promoted.
+ * Deduplicated against the heavy scan's own `seen` (what an earlier heavy run
+ * already triaged), never against the light scan's: the light scan marks
+ * every URL it looks at, so checking its `seen` would drop every entry. Also
+ * deduplicated within the queue, and entries older than
+ * PENDING_MAX_AGE_HOURS are left out.
  */
-export function promotePendingCandidates(
-  pending: { entries: Array<{ candidate?: Candidate }> },
-  candidates: Candidate[],
-): number {
-  const batchUrls = new Set(candidates.map((c) => c.url));
-  let promoted = 0;
-  for (const entry of pending.entries) {
-    const c: Candidate | undefined = entry?.candidate;
-    if (!c?.url) continue;
-    if (batchUrls.has(c.url)) continue;
-    batchUrls.add(c.url);
-    candidates.push(c);
-    promoted++;
+export function selectPending(
+  entries: PendingCandidate[],
+  triagedUrls: ReadonlySet<string>,
+  now: Date,
+): { candidates: Candidate[]; alreadyTriaged: number; expired: number } {
+  const { waiting, consumed, expired } = splitPending(entries, triagedUrls, now);
+  const urls = new Set<string>();
+  const candidates: Candidate[] = [];
+  for (const e of waiting) {
+    if (urls.has(e.candidate.url)) continue;
+    urls.add(e.candidate.url);
+    candidates.push(e.candidate);
   }
-  return promoted;
+  return { candidates, alreadyTriaged: consumed.length, expired: expired.length };
 }
 
 /**
@@ -774,65 +774,69 @@ export function promotePendingCandidates(
  */
 export async function runHeavyScan(
   opts: {
-    statePath?: string;
+    /** The heavy scan's own state file (read and written). */
+    heavyStatePath?: string;
+    /** The light scan's state.json: read only, once, to migrate `lastHeavyScan`. */
+    legacyStatePath?: string;
+    /** The light scan's queue: read only (see `splitPending`). */
     pendingPath?: string;
     candidatesPath?: string;
     now?: Date;
     pollRealtime?: () => Promise<Candidate[]>;
   } = {},
-): Promise<{ triage: Candidate[]; state: HeavyScanState; windowStart: Date }> {
-  const statePath = opts.statePath ?? PATHS.state;
+): Promise<{ triage: Candidate[]; state: HeavyScanState; windowStart: Date; promoted: number }> {
+  const heavyStatePath = opts.heavyStatePath ?? PATHS.heavyState;
+  const legacyStatePath = opts.legacyStatePath ?? PATHS.state;
   const pendingPath = opts.pendingPath ?? PATHS.pendingCandidates;
   const candidatesPath = opts.candidatesPath ?? '/tmp/hourly-candidates.json';
   const now = opts.now ?? new Date();
 
-  const loaded: HeavyScanState = loadState(statePath);
-  const { candidates, windowStart } = await scan({ state: loaded, now });
+  const loaded = loadHeavyState(heavyStatePath, legacyStatePath, now);
+  const triagedUrls = new Set(loaded.seen.map((s) => s.url));
 
-  // Realtime candidates are deduped against the same `seen` set scan() used
-  // plus the in-flight batch, so URLs from Bluesky/Telegram or earlier light
-  // scans are not re-triaged on every heavy run.
-  const seenUrls = new Set([...loaded.seen.map((s) => s.url), ...candidates.map((c) => c.url)]);
+  // What the light scans queued since the previous heavy run. Read first so a
+  // URL that is both queued and in this run's own poll counts as pending and
+  // goes to the front of the batch.
+  const queue = loadPending(pendingPath);
+  const pending = selectPending(queue.entries, triagedUrls, now);
+  console.log(
+    `[hourly-scan] pending queue (${pendingPath}): ${queue.entries.length} entries -> ` +
+      `${pending.candidates.length} waiting, ${pending.alreadyTriaged} already triaged, ` +
+      `${pending.expired} expired`,
+  );
+  const pendingUrls = new Set(pending.candidates.map((c) => c.url));
+
+  const { candidates: polled, windowStart } = await scan({ state: loaded, now });
+
+  // Realtime candidates are deduped against the same heavy `seen` that scan()
+  // used, plus the in-flight batch.
+  const inFlight = new Set([...triagedUrls, ...polled.map((c) => c.url)]);
   const realtime = await (opts.pollRealtime ?? pollRealtimeSources)();
   for (const c of realtime) {
-    if (seenUrls.has(c.url)) continue;
-    seenUrls.add(c.url);
-    candidates.push(c);
+    if (inFlight.has(c.url)) continue;
+    inFlight.add(c.url);
+    polled.push(c);
   }
+  const candidates = polled.filter((c) => !pendingUrls.has(c.url));
 
-  // Deferred candidates the light scans accumulated since the last heavy run.
-  // See `promotePendingCandidates` for why pending bypasses `state.seen`.
-  const pool = [...candidates];
-  try {
-    if (existsSync(pendingPath)) {
-      const pending = JSON.parse(readFileSync(pendingPath, 'utf8'));
-      if (pending?.entries?.length) {
-        const promoted = promotePendingCandidates(pending, pool);
-        if (promoted > 0) console.log(`[hourly-scan] promoted ${promoted} pending candidate(s) to triage`);
-        // Reset the pending file once consumed
-        writeFileSync(pendingPath, JSON.stringify({ version: 1, entries: [] }, null, 2));
-      }
-    }
-  } catch (err) {
-    console.warn('[hourly-scan] failed to read pending candidates:', (err as Error).message);
-  }
-  const pendingCandidates = pool.slice(candidates.length);
-
-  const triage = selectForTriage(pendingCandidates, candidates);
-  const left = candidates.length + pendingCandidates.length - triage.length;
+  const triage = selectForTriage(pending.candidates, candidates);
+  const promoted = Math.min(pending.candidates.length, MAX_TRIAGE_CANDIDATES);
+  const left = candidates.length + pending.candidates.length - triage.length;
+  // Searched for in run logs (review item P-03): keep the wording.
+  console.log(`[hourly-scan] promoted ${promoted} pending candidate(s) to triage`);
   console.log(
-    `[hourly-scan] ${candidates.length} new + ${pendingCandidates.length} pending -> ` +
+    `[hourly-scan] ${candidates.length} new + ${pending.candidates.length} pending -> ` +
       `${triage.length} for triage (cap ${MAX_TRIAGE_CANDIDATES}); ${left} left unseen for the next run`,
   );
-  if (pendingCandidates.length > MAX_TRIAGE_CANDIDATES) {
+  if (pending.candidates.length > MAX_TRIAGE_CANDIDATES) {
     console.warn(
-      `[hourly-scan] ${pendingCandidates.length - MAX_TRIAGE_CANDIDATES} pending candidate(s) ` +
-        `exceed the triage cap and are dropped (the pending file has been reset)`,
+      `[hourly-scan] ${pending.candidates.length - MAX_TRIAGE_CANDIDATES} pending candidate(s) ` +
+        `exceed the triage cap; they stay queued for the next run`,
     );
   }
 
   const state = markTriaged(loaded, triage, now);
-  saveState(state, statePath);
+  saveHeavyState(state, heavyStatePath);
 
   if (triage.length === 0) {
     console.log('[hourly-scan] No new candidates. Exiting.');
@@ -841,7 +845,7 @@ export async function runHeavyScan(
     console.log(`[hourly-scan] ${triage.length} candidate(s) written to ${candidatesPath}`);
   }
 
-  return { triage, state, windowStart };
+  return { triage, state, windowStart, promoted };
 }
 
 // --- CLI entry point ---

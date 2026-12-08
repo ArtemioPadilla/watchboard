@@ -1,6 +1,6 @@
 # Watchboard MCP Server
 
-An [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server that exposes **Watchboard intelligence data** to AI agents. Query 48+ trackers covering global conflicts, politics, culture, science, and more — directly from Claude Desktop, Cursor, or any MCP-compatible client.
+An [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server that exposes **Watchboard intelligence data** to AI agents. Query every tracker in your clone (well over a hundred) covering global conflicts, politics, culture, science, and more — directly from Claude Desktop, Cursor, or any MCP-compatible client.
 
 ## Quick Start
 
@@ -40,33 +40,53 @@ Add to `.cursor/mcp.json` in your project:
 }
 ```
 
-> **Note:** Replace `/path/to/watchboard` with the absolute path to your Watchboard repository clone.
+> **Note:** Replace `/path/to/watchboard` with the absolute path to your Watchboard repository clone. Install the dependencies first (below); the server reads the data from that clone.
 
 ## Installation
 
+From a clone of the repository:
+
 ```bash
 cd mcp/
-npm install
+npm ci
 ```
 
-For production use, build the TypeScript:
+That is enough for the `npx tsx .../mcp/server.ts` configurations above. To run the compiled server instead, build it first — there is no `dist/` in the repository:
 
 ```bash
 npm run build
-npm start
+npm start                      # = node dist/server.js
 ```
+
+and point your client at it with `"command": "node", "args": ["/path/to/watchboard/mcp/dist/server.js"]`.
+
+### Where the data comes from
+
+The server finds the repository by walking up from its own location (then from the working directory) to the first directory holding `trackers/*/tracker.json`, so both `mcp/server.ts` and `mcp/dist/server.js` find the clone they live in, whatever directory the client starts them from. To read another checkout, set `WATCHBOARD_ROOT=/path/to/watchboard`.
+
+If no repository is found — or `WATCHBOARD_ROOT` points somewhere without trackers — the server prints the reason on stderr and exits with status 1 instead of answering every tool with empty data.
 
 ## Available Tools
 
-| Tool | Description |
-|------|-------------|
-| `watchboard_list_trackers` | List all active trackers with slugs, domains, status, and last update dates |
-| `watchboard_get_tracker_summary` | Get a high-level summary: headline, day count, KPI highlights, latest digest |
-| `watchboard_get_tracker_events` | Get recent events with titles, dates, sources, and media links |
-| `watchboard_get_breaking_news` | Get current breaking news items from all active trackers |
-| `watchboard_search_events` | Keyword search across events (optionally filtered by tracker) |
-| `watchboard_get_tracker_kpis` | Get structured KPI data: casualty counts, economic indicators, metrics |
-| `watchboard_get_tracker_claims` | Get contested claims with opposing perspectives (sideA vs sideB) |
+| Tool | Arguments | Description |
+|------|-----------|-------------|
+| `list_trackers` | `domain?`, `status?` (`active`\|`archived`), `sort?` (`name`\|`lastUpdated`\|`activity`) | Trackers with slugs, domains, status, last update and activity index |
+| `get_tracker_summary` | `slug` | Headline, day count, KPI and claim counts, latest digest |
+| `get_tracker_events` | `slug`, `limit?` (1-100, default 20) | Recent events, newest first, with sources and media links |
+| `get_breaking_news` | `limit?` (1-50, default 10), `digestsPerTracker?` (0-20, default 3) | Active trackers flagged breaking, most recently updated first, with their latest breaking digests |
+| `search_events` | `query`, `tracker?`, `limit?` (1-100, default 20) | Keyword search over titles, details and types, newest first across all trackers |
+| `get_tracker_kpis` | `slug` | Structured KPI data: casualty counts, economic indicators, metrics |
+| `get_tracker_claims` | `slug` | Contested claims with opposing perspectives (sideA vs sideB) |
+
+### Response format
+
+Every tool answers with compact JSON of at most 50,000 characters. Lists come in an envelope that says whether anything was left out, and are cut between items, never in the middle of the JSON:
+
+```json
+{ "tracker": "gaza-war", "total": 20, "returned": 20, "truncated": false, "events": [ ... ] }
+```
+
+When `truncated` is `true`, a `hint` names the argument that narrows the request. For `get_breaking_news`, `total` is the number of breaking trackers, which can exceed `limit`. Errors are JSON as well — `{"error": "Tracker \"x\" not found. ..."}` — with the MCP `isError` flag set.
 
 ## Available Resources
 
@@ -101,7 +121,7 @@ Each tracker has:
 
 ## Data Update Frequency
 
-Watchboard data is updated nightly at **6:00 AM UTC**. The MCP server reads whatever data is on disk, so running `git pull` will get you the latest data.
+Watchboard data is updated nightly (the pipeline starts at **14:00 UTC**), and breaking news more often. The MCP server reads whatever data is on disk, so running `git pull` will get you the latest data.
 
 ## Development
 
@@ -109,8 +129,16 @@ Watchboard data is updated nightly at **6:00 AM UTC**. The MCP server reads what
 # Run in development mode with auto-reload
 npm run dev
 
+# Unit tests (root lookup, response bounds, search order)
+npm test
+
 # Build for production
 npm run build
+
+# Smoke test: starts the server over stdio — from source with tsx and from
+# dist/ with node — against the real trackers/ data and checks every tool.
+# Run `npm run build` first. CI runs the same thing (.github/workflows/mcp-smoke.yml).
+npm run smoke
 
 # Test with MCP Inspector
 npx @modelcontextprotocol/inspector node dist/server.js
@@ -118,7 +146,7 @@ npx @modelcontextprotocol/inspector node dist/server.js
 
 ## Requirements
 
-- Node.js 18+
+- Node.js 18+ (CI runs 22)
 - The Watchboard repository cloned locally (for tracker data)
 
 ## License

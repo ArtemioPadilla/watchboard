@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { mkdtempSync, writeFileSync, readFileSync, existsSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
@@ -74,60 +74,34 @@ describe('hourly-scan', () => {
     });
   });
 
-  describe('promotePendingCandidates', () => {
-    const mkCand = (url: string, title = 'T') => ({
-      title, url, source: 's', timestamp: '', matchedTracker: 'x', feedOrigin: 'rss' as const,
+  describe('selectPending (P-03)', () => {
+    const now = new Date('2026-12-08T12:00:00Z');
+    const entry = (url: string, recordedAt = '2026-12-08T11:00:00Z') => ({
+      candidate: mkCandidate(url, 't', recordedAt), score: 0.5, recordedAt,
     });
 
-    it('promotes pending entries into candidates even if they would be in state.seen', async () => {
-      const { promotePendingCandidates } = await import('../scripts/hourly-scan.js');
-      const candidates = [mkCand('https://a.com')];
-      const pending = { entries: [{ candidate: mkCand('https://b.com') }] };
-      // Note: the live code does NOT pass state.seen — that's the bug we fixed.
-      // The helper must promote 'b' even though in production it would be in state.seen.
-      const promoted = promotePendingCandidates(pending, candidates);
-      expect(promoted).toBe(1);
-      expect(candidates.map(c => c.url)).toEqual(['https://a.com', 'https://b.com']);
+    it('keeps entries the light scan saw: it ignores the light seen and checks only what the heavy scan triaged', async () => {
+      const { selectPending } = await import('../scripts/hourly-scan.js');
+      const out = selectPending([entry('https://a'), entry('https://b')], new Set(['https://b']), now);
+      expect(out.candidates.map((c) => c.url)).toEqual(['https://a']);
+      expect(out.alreadyTriaged).toBe(1);
     });
 
-    it('skips pending duplicates already in the in-flight batch', async () => {
-      const { promotePendingCandidates } = await import('../scripts/hourly-scan.js');
-      const candidates = [mkCand('https://a.com')];
-      const pending = { entries: [{ candidate: mkCand('https://a.com') }] };
-      const promoted = promotePendingCandidates(pending, candidates);
-      expect(promoted).toBe(0);
-      expect(candidates).toHaveLength(1);
-    });
-
-    it('dedups within the pending list itself', async () => {
-      const { promotePendingCandidates } = await import('../scripts/hourly-scan.js');
-      const candidates: Array<ReturnType<typeof mkCand>> = [];
-      const pending = {
-        entries: [
-          { candidate: mkCand('https://x.com') },
-          { candidate: mkCand('https://x.com', 'duplicate') },
-          { candidate: mkCand('https://y.com') },
+    it('dedups within the queue and drops malformed or expired entries', async () => {
+      const { selectPending } = await import('../scripts/hourly-scan.js');
+      const out = selectPending(
+        [
+          entry('https://x'),
+          entry('https://x'),
+          entry('https://old', '2026-12-06T11:00:00Z'), // 49 h
+          { candidate: undefined, score: 0, recordedAt: '2026-12-08T11:00:00Z' } as never,
+          entry('https://y'),
         ],
-      };
-      const promoted = promotePendingCandidates(pending, candidates);
-      expect(promoted).toBe(2);
-      expect(candidates.map(c => c.url)).toEqual(['https://x.com', 'https://y.com']);
-    });
-
-    it('ignores entries with missing url or candidate', async () => {
-      const { promotePendingCandidates } = await import('../scripts/hourly-scan.js');
-      const candidates: Array<ReturnType<typeof mkCand>> = [];
-      const pending = {
-        entries: [
-          { candidate: undefined },
-          {} as { candidate?: ReturnType<typeof mkCand> },
-          { candidate: { ...mkCand(''), url: '' } },
-          { candidate: mkCand('https://ok.com') },
-        ],
-      };
-      const promoted = promotePendingCandidates(pending, candidates);
-      expect(promoted).toBe(1);
-      expect(candidates.map(c => c.url)).toEqual(['https://ok.com']);
+        new Set(),
+        now,
+      );
+      expect(out.candidates.map((c) => c.url)).toEqual(['https://x', 'https://y']);
+      expect(out.expired).toBe(2);
     });
   });
 
@@ -263,22 +237,16 @@ describe('hourly-scan', () => {
     });
   });
 
-  describe('markTriaged (P-01)', () => {
-    it('keeps every field it does not own and adds only the triaged URLs to seen', async () => {
+  describe('markTriaged', () => {
+    it('keeps fields it does not know and adds only the triaged URLs to seen', async () => {
       const { markTriaged } = await import('../scripts/hourly-scan.js');
       const now = new Date('2026-12-08T12:00:00Z');
       const prev = {
-        lastScan: '2026-12-08T11:45:00Z',
+        lastHeavyScan: '2026-12-08T03:00:00Z',
         seen: [{ url: 'https://old', tracker: 't', eventId: '', ts: '2026-12-08T00:00:00Z' }],
-        alerted: [{ tracker: 't', topicKey: 'k', ts: '2026-12-08T09:00:00Z' }],
-        telegramFailed: [],
-        gdacsSeeded: true,
         someFutureField: 42,
       };
       const next = markTriaged(prev, [mkCandidate('https://new', 't', ''), mkCandidate('https://old', 't', '')], now);
-      expect(next.alerted).toEqual(prev.alerted);
-      expect(next.gdacsSeeded).toBe(true);
-      expect(next.telegramFailed).toEqual([]);
       expect((next as typeof prev).someFutureField).toBe(42);
       expect(next.lastHeavyScan).toBe(now.toISOString());
       expect(next.seen.map((s) => s.url)).toEqual(['https://old', 'https://new']);
@@ -286,38 +254,47 @@ describe('hourly-scan', () => {
   });
 
   describe('runHeavyScan', () => {
-    function setup(state: object) {
+    /** `heavy` is heavy-state.json (omitted = not written yet); `light` is the light scan's state.json. */
+    function setup(heavy: object | null, light: object = { lastScan: '', seen: [] }, pending?: object) {
       const dir = mkdtempSync(join(tmpdir(), 'hourly-scan-'));
-      const statePath = join(dir, 'state.json');
-      writeFileSync(statePath, JSON.stringify(state));
+      const heavyStatePath = join(dir, 'heavy-state.json');
+      const legacyStatePath = join(dir, 'state.json');
+      const pendingPath = join(dir, 'pending-candidates.json');
+      if (heavy) writeFileSync(heavyStatePath, JSON.stringify(heavy));
+      writeFileSync(legacyStatePath, JSON.stringify(light));
+      if (pending) writeFileSync(pendingPath, JSON.stringify(pending));
       return {
-        statePath,
-        pendingPath: join(dir, 'pending.json'),
+        heavyStatePath,
+        legacyStatePath,
+        pendingPath,
         candidatesPath: join(dir, 'candidates.json'),
         pollRealtime: async () => [] as Candidate[],
       };
     }
 
-    // Regression (P-01): the heavy scan rebuilt state as { lastScan, seen },
-    // so every heavy run erased the light scan's alert history and GDACS seed.
-    it('saves state.json with alerted, telegramFailed and gdacsSeeded intact', async () => {
+    // P-01 + P-03: the heavy scan rebuilt the shared state.json, erasing the
+    // light scan's alert history. It now never writes state.json at all.
+    it("never writes the light scan's state.json", async () => {
       const realFetch = globalThis.fetch;
       globalThis.fetch = stubFetch([]).fn;
       try {
         const now = new Date();
         const recent = new Date(now.getTime() - 3600_000).toISOString();
-        const alerted = [{ tracker: 'iran-conflict', topicKey: 'strike tehran', ts: recent }];
-        const telegramFailed = [{ text: 'x', ts: recent }];
-        const paths = setup({ lastScan: recent, seen: [], alerted, telegramFailed, gdacsSeeded: true });
+        const light = {
+          lastScan: recent, seen: [], gdacsSeeded: true,
+          alerted: [{ tracker: 'iran-conflict', topicKey: 'strike tehran', ts: recent }],
+          telegramFailed: [{ text: 'x', ts: recent }],
+        };
+        const paths = setup(null, light);
+        const before = readFileSync(paths.legacyStatePath, 'utf8');
 
         const { runHeavyScan } = await import('../scripts/hourly-scan.js');
         await runHeavyScan({ ...paths, now });
 
-        const saved = JSON.parse(readFileSync(paths.statePath, 'utf8'));
-        expect(saved.alerted).toEqual(alerted);
-        expect(saved.telegramFailed).toEqual(telegramFailed);
-        expect(saved.gdacsSeeded).toBe(true);
+        expect(readFileSync(paths.legacyStatePath, 'utf8')).toBe(before);
+        const saved = JSON.parse(readFileSync(paths.heavyStatePath, 'utf8'));
         expect(saved.lastHeavyScan).toBe(now.toISOString());
+        expect(Object.keys(saved).sort()).toEqual(['lastHeavyScan', 'seen']);
       } finally {
         globalThis.fetch = realFetch;
       }
@@ -338,7 +315,7 @@ describe('hourly-scan', () => {
       const stub = stubFetch(items);
       globalThis.fetch = stub.fn;
       try {
-        const paths = setup({ lastScan: hoursAgo(0.2).toISOString(), lastHeavyScan: hoursAgo(9).toISOString(), seen: [] });
+        const paths = setup({ lastHeavyScan: hoursAgo(9).toISOString(), seen: [] });
         const { runHeavyScan, MAX_TRIAGE_CANDIDATES } = await import('../scripts/hourly-scan.js');
         const { triage, windowStart } = await runHeavyScan({ ...paths, now });
 
@@ -349,7 +326,7 @@ describe('hourly-scan', () => {
         expect(urls.has('https://example.test/old')).toBe(false);
         expect(triage).toHaveLength(MAX_TRIAGE_CANDIDATES);
 
-        const saved = JSON.parse(readFileSync(paths.statePath, 'utf8'));
+        const saved = JSON.parse(readFileSync(paths.heavyStatePath, 'utf8'));
         expect(saved.seen).toHaveLength(MAX_TRIAGE_CANDIDATES);
         expect(saved.seen.every((s: { url: string }) => urls.has(s.url))).toBe(true);
         expect(JSON.parse(readFileSync(paths.candidatesPath, 'utf8'))).toHaveLength(MAX_TRIAGE_CANDIDATES);
@@ -362,5 +339,114 @@ describe('hourly-scan', () => {
         globalThis.fetch = realFetch;
       }
     }, 60_000);
+
+    // P-03 (#376): the light → heavy hand-off. The queue was gitignored and
+    // both scans shared one `seen`, so nothing the light scan flagged ever
+    // reached triage.
+    it('triages what the light scan queued and saw, first, and records it for the light scan to drop', async () => {
+      const realFetch = globalThis.fetch;
+      const now = new Date();
+      const hoursAgo = (h: number) => new Date(now.getTime() - h * 3600_000).toISOString();
+      // Both polled URLs are in the LIGHT scan's seen: it looked at them.
+      const polled = [
+        { title: 'Queued and polled', link: 'https://example.test/p03-queued', pubDate: new Date(hoursAgo(1)).toUTCString() },
+        { title: 'Seen by light only', link: 'https://example.test/p03-light-seen', pubDate: new Date(hoursAgo(1)).toUTCString() },
+      ];
+      globalThis.fetch = stubFetch(polled).fn;
+      const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+      try {
+        const lightSeen = polled.map((p) => ({ url: p.link, tracker: '', eventId: '', ts: hoursAgo(0.5) }));
+        const queue = {
+          version: 1,
+          entries: [
+            { candidate: mkCandidate('https://example.test/p03-queued', 'iran-conflict', hoursAgo(1)), score: 0.4, recordedAt: hoursAgo(0.5) },
+            { candidate: mkCandidate('https://example.test/p03-only-queued', 'gaza-war', hoursAgo(2)), score: 0.9, recordedAt: hoursAgo(1.5) },
+          ],
+        };
+        const paths = setup({ lastHeavyScan: hoursAgo(3), seen: [] }, { lastScan: hoursAgo(0.2), seen: lightSeen }, queue);
+        const queueBefore = readFileSync(paths.pendingPath, 'utf8');
+
+        const { runHeavyScan } = await import('../scripts/hourly-scan.js');
+        const { triage, promoted } = await runHeavyScan({ ...paths, now });
+
+        expect(promoted).toBe(2);
+        expect(triage.slice(0, 2).map((c) => c.url)).toEqual([
+          'https://example.test/p03-queued',
+          'https://example.test/p03-only-queued',
+        ]);
+        // The light scan's seen no longer hides anything from the heavy scan.
+        expect(triage.map((c) => c.url)).toContain('https://example.test/p03-light-seen');
+        expect(triage.filter((c) => c.url === 'https://example.test/p03-queued')).toHaveLength(1);
+        expect(log.mock.calls.map((c) => String(c[0]))).toContain('[hourly-scan] promoted 2 pending candidate(s) to triage');
+
+        // The queue file has one writer, the light scan; the heavy scan
+        // records consumption in its own state...
+        expect(readFileSync(paths.pendingPath, 'utf8')).toBe(queueBefore);
+        const heavy = JSON.parse(readFileSync(paths.heavyStatePath, 'utf8'));
+        const triagedUrls = new Set<string>(heavy.seen.map((e: { url: string }) => e.url));
+        // ...which is what the next light run uses to empty the queue.
+        const { splitPending } = await import('../scripts/hourly-types.js');
+        const next = splitPending(queue.entries, triagedUrls, now);
+        expect(next.waiting).toEqual([]);
+        expect(next.consumed).toHaveLength(2);
+
+        // A second heavy run does not triage the queue again.
+        const again = await runHeavyScan({ ...paths, now: new Date(now.getTime() + 60_000) });
+        expect(again.promoted).toBe(0);
+        expect(again.triage.map((c) => c.url)).not.toContain('https://example.test/p03-only-queued');
+      } finally {
+        log.mockRestore();
+        globalThis.fetch = realFetch;
+      }
+    }, 60_000);
+
+    it('keeps pending beyond the triage cap queued for the next run instead of dropping it', async () => {
+      const realFetch = globalThis.fetch;
+      globalThis.fetch = stubFetch([]).fn;
+      const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      try {
+        const now = new Date();
+        const recordedAt = new Date(now.getTime() - 600_000).toISOString();
+        const { runHeavyScan, MAX_TRIAGE_CANDIDATES } = await import('../scripts/hourly-scan.js');
+        const n = MAX_TRIAGE_CANDIDATES + 5;
+        const queue = {
+          version: 1,
+          entries: Array.from({ length: n }, (_, i) => ({
+            candidate: mkCandidate(`https://example.test/cap-${i}`, 't', recordedAt), score: 0.5, recordedAt,
+          })),
+        };
+        const paths = setup({ lastHeavyScan: recordedAt, seen: [] }, undefined, queue);
+
+        const first = await runHeavyScan({ ...paths, now });
+        expect(first.promoted).toBe(MAX_TRIAGE_CANDIDATES);
+        const second = await runHeavyScan({ ...paths, now: new Date(now.getTime() + 60_000) });
+        expect(second.promoted).toBe(5);
+        expect(new Set([...first.triage, ...second.triage].map((c) => c.url)).size).toBe(n);
+      } finally {
+        log.mockRestore();
+        warn.mockRestore();
+        globalThis.fetch = realFetch;
+      }
+    }, 60_000);
+
+    it('migrates lastHeavyScan and that run\'s URLs from state.json when heavy-state.json does not exist yet', async () => {
+      const { loadHeavyState } = await import('../scripts/hourly-types.js');
+      const now = new Date('2026-12-08T12:00:00Z');
+      const paths = setup(null, {
+        lastScan: '2026-12-08T11:45:00Z',
+        lastHeavyScan: '2026-12-08T06:00:00.000Z',
+        seen: [
+          { url: 'https://heavy', tracker: 't', eventId: '', ts: '2026-12-08T06:00:00.000Z' },
+          { url: 'https://light', tracker: 't', eventId: '', ts: '2026-12-08T06:00:01.000Z' },
+        ],
+      });
+      const h = loadHeavyState(paths.heavyStatePath, paths.legacyStatePath, now);
+      expect(h.lastHeavyScan).toBe('2026-12-08T06:00:00.000Z');
+      expect(h.seen.map((e) => e.url)).toEqual(['https://heavy']);
+      // Without a legacy clock it starts empty (24 h window).
+      writeFileSync(paths.legacyStatePath, JSON.stringify({ lastScan: '', seen: [] }));
+      expect(loadHeavyState(paths.heavyStatePath, paths.legacyStatePath, now)).toEqual({ seen: [] });
+    });
   });
 });

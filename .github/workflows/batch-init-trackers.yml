@@ -187,8 +187,9 @@ jobs:
         if: steps.changes.outputs.changed == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
         run: |
-          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPO}.git"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           pushed=false
@@ -219,8 +220,13 @@ jobs:
           trackers = json.load(sys.stdin)
           for t in trackers:
               print(t['slug'])
-          " | while read slug; do
-            if [ -d "trackers/${slug}/data" ]; then
+          " | while IFS= read -r slug; do
+            # Same rule as TRACKER_SLUG_RE in scripts/lib/triage-plan.ts;
+            # seed-tracker.yml rejects anything else anyway.
+            SLUG_RE='^[a-z0-9][a-z0-9-]{0,59}$'
+            if ! [[ "$slug" =~ $SLUG_RE ]]; then
+              echo "::warning::Skipping invalid slug: ${slug}"
+            elif [ -d "trackers/${slug}/data" ]; then
               echo "Dispatching seed for ${slug}..."
               gh workflow run seed-tracker.yml -f tracker_slug="${slug}" -f sections=all || echo "Failed to dispatch seed for ${slug}"
               sleep 2
@@ -233,12 +239,14 @@ jobs:
         if: always()
         env:
           TRACKERS_INPUT: ${{ github.event.inputs.trackers }}
+          INPUT_COUNT: ${{ steps.parse.outputs.count }}
+          AUTO_SEED: ${{ github.event.inputs.auto_seed }}
         run: |
           echo "## Batch Init Report" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "**Date**: $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> $GITHUB_STEP_SUMMARY
-          echo "**Input count**: ${{ steps.parse.outputs.count }} trackers" >> $GITHUB_STEP_SUMMARY
-          echo "**Auto-seed**: ${{ github.event.inputs.auto_seed }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Input count**: ${INPUT_COUNT} trackers" >> $GITHUB_STEP_SUMMARY
+          echo "**Auto-seed**: ${AUTO_SEED}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "| Tracker | Status |" >> $GITHUB_STEP_SUMMARY
           echo "|---------|--------|" >> $GITHUB_STEP_SUMMARY

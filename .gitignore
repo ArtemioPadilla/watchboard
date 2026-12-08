@@ -64,7 +64,10 @@ video/output/*.delay-ms
 # can read the right tracker set per mode without contention. Regenerable.
 video/src/data/breaking-data-*.json
 
-# Internal pipeline state — not for public deployment
-scripts/state/pending-candidates.json
+# Internal pipeline state — not for public deployment.
+# The light → heavy queue is NOT here any more: it has to be committed or the
+# heavy scan's fresh checkout never sees it (#376). It lives in
+# public/_hourly/pending-candidates.json and strip-private-files.ts keeps it
+# out of dist/.
 scripts/state/gazetteer.json
 scout-coverage.txt
