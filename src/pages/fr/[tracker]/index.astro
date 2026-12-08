@@ -61,7 +61,7 @@ const statusLabel = `${temporalLabel} ${domainLabel}`;
   <div class="desktop-layout">
     <Header meta={data.meta} navSections={config.navSections} trackerSlug={config.slug} globeEnabled={config.globe?.enabled} statusLabel={statusLabel} locale="fr" />
     <main id="main-content">
-      <HeroKpiCombo meta={data.meta} kpis={data.kpis} locale="fr" />
+      <HeroKpiCombo meta={data.meta} kpis={data.kpis} locale="fr" temporal={config.temporal} />
 
       <DegradedSources client:idle trackerSlug={config.slug} />
 

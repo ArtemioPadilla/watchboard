@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { t } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 import type { Dossier } from '../../../lib/dossier';
 import { eventPermalink } from '../../../lib/event-slug';
+import { usePanelFocus } from './usePanelFocus';
 
 interface Props {
   loading: boolean;
@@ -13,6 +14,8 @@ interface Props {
   onSelectTracker?: (slug: string) => void;
   basePath: string;
   className?: string;
+  /** Where focus goes on close when nothing focusable opened the panel (right-click, long-press). */
+  returnFocusSelector?: string;
 }
 
 function fmtPop(n: number | null, locale: string): string {
@@ -25,8 +28,12 @@ function fmtPop(n: number | null, locale: string): string {
  * covering the country, nearest events. Providers that failed are named
  * in grey rather than leaving a silent gap.
  */
-export default function DossierPanel({ loading, error, dossier, onClose, onSelectTracker, basePath, className = '' }: Props) {
+export default function DossierPanel({ loading, error, dossier, onClose, onSelectTracker, basePath, className = '', returnFocusSelector }: Props) {
   const locale = useLocale();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const headingId = useId();
+  // Mounted only while open: focus the heading now, hand focus back on unmount (A11Y-02).
+  usePanelFocus(true, headingRef, returnFocusSelector);
   // Escape closes on every surface (globe, 2D map, homepage) without each
   // host having to wire it; the homepage's own handler closing it too is harmless.
   useEffect(() => {
@@ -39,10 +46,13 @@ export default function DossierPanel({ loading, error, dossier, onClose, onSelec
   const title = place?.city && place.country ? `${place.country} · ${place.city}` : place?.country ?? (facts?.name ?? t('dossier.unknownPlace', locale));
 
   return (
-    <aside className={`dossier-panel ${className}`.trim()} role="dialog" aria-label={t('dossier.title', locale)} data-testid="dossier-panel">
+    <aside className={`dossier-panel ${className}`.trim()} role="dialog" aria-labelledby={headingId} data-testid="dossier-panel">
       <header className="dossier-header">
         {facts?.flagUrl && <img className="dossier-flag" src={facts.flagUrl} alt="" width={28} height={18} loading="lazy" referrerPolicy="no-referrer" />}
-        <span className="dossier-title" data-testid="dossier-title">{loading ? t('dossier.loading', locale) : title}</span>
+        <h2 id={headingId} className="dossier-title" data-testid="dossier-title" ref={headingRef} tabIndex={-1}>
+          <span className="sr-only">{t('dossier.title', locale)}: </span>
+          {loading ? t('dossier.loading', locale) : title}
+        </h2>
         <button type="button" className="dossier-close" onClick={onClose} aria-label={t('dossier.close', locale)}>×</button>
       </header>
 

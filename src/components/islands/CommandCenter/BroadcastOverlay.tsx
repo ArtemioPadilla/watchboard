@@ -7,6 +7,8 @@ import { useDragScrub } from './useDragScrub';
 import IslandErrorBoundary from '../shared/IslandErrorBoundary';
 import { IslandErrorFallback } from '../shared/IslandErrorFallback';
 import { useTrackerDetail, prefetchTrackerDetail } from './useTrackerDetail';
+import MotionToggle from '../shared/MotionToggle';
+import { useMotionPreference } from '../shared/useMotionPreference';
 
 interface TrackerForOverlay {
   slug: string;
@@ -90,7 +92,10 @@ function BroadcastOverlayInner({
   breakingTrackers = [],
 }: BroadcastOverlayProps) {
   const locale = useLocale();
-  const isPaused = phase === 'paused';
+  // Reduced motion / pause button: the broadcast holds one tracker, so the
+  // badge must not claim LIVE, and nothing here may move by itself.
+  const { still } = useMotionPreference();
+  const isPaused = phase === 'paused' || still;
   const isVisible = phase === 'dwelling' || phase === 'transitioning';
   const graceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -151,8 +156,10 @@ function BroadcastOverlayInner({
       const itemWidth = el.offsetWidth;
       const trackWidth = track.clientWidth;
       const targetScroll = itemLeft - (trackWidth / 2) + (itemWidth / 2);
-      track.scrollTo({ left: Math.max(0, targetScroll), behavior: 'smooth' });
+      track.scrollTo({ left: Math.max(0, targetScroll), behavior: still ? 'auto' : 'smooth' });
     }
+  // `still` is read, not a trigger: toggling it must not scroll the ticker.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex]);
 
   // Hover grace period for moving between card and ticker
@@ -316,12 +323,15 @@ function BroadcastOverlayInner({
         <div className="broadcast-dim-overlay" />
       )}
 
-      {/* LIVE / PAUSED Badge */}
-      <div className={`broadcast-live-badge ${isPaused ? 'paused' : ''}`}>
-        <div className="broadcast-live-dot" />
-        <span className="broadcast-live-text">
-          {isPaused ? t('broadcast.paused', locale) : t('broadcast.live', locale)}
-        </span>
+      {/* LIVE / PAUSED Badge + the visible pause control (WCAG 2.2.2) */}
+      <div className="broadcast-status-row">
+        <div className={`broadcast-live-badge ${isPaused ? 'paused' : ''}`}>
+          <div className="broadcast-live-dot" />
+          <span className="broadcast-live-text">
+            {isPaused ? t('broadcast.paused', locale) : t('broadcast.live', locale)}
+          </span>
+        </div>
+        <MotionToggle className="broadcast-motion-toggle" />
       </div>
 
       {/* Auto-resume countdown */}
@@ -427,7 +437,7 @@ function BroadcastOverlayInner({
                       <span className="broadcast-lt-kpi-label">{featuredTracker.topKpis[0].label}</span>
                     </div>
                   )}
-                  <div className="broadcast-lt-progress">
+                  <div className="broadcast-lt-progress" hidden={still}>
                     <div
                       className="broadcast-lt-progress-fill"
                       style={{ width: `${progress * 100}%` }}

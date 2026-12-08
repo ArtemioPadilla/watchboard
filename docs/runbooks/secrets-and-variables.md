@@ -44,6 +44,8 @@ switch or an id, never for a token.
 | `TELEGRAM_BOT_TOKEN` | **set** | no alerts and no channel posts | 10 workflows |
 | `TELEGRAM_ALERT_CHAT_ID` | **set** | infra alerts go nowhere — failures become silent | 9 workflows |
 | `TELEGRAM_CHANNEL_ID` | **set** | no public channel posts | 6 workflows |
+| `BLUESKY_HANDLE` / `BLUESKY_PASSWORD` | **set** | no Bluesky posts; the daily video loses its only always-on destination, and light-scan alerts go to Telegram only | credential-canary, daily-video, light-scan, post-social-queue |
+| `X_API_KEY` / `X_API_SECRET` / `X_ACCESS_TOKEN` / `X_ACCESS_TOKEN_SECRET` | **set** | no X posts | hourly-scan, post-social-queue, weekly-digest, x-api-check |
 | `BLUESKY_HANDLE` / `BLUESKY_PASSWORD` | **set** | no Bluesky posts; the daily video loses its only always-on destination | credential-canary, daily-video, post-social-queue |
 | `X_API_KEY` / `X_API_SECRET` / `X_ACCESS_TOKEN` / `X_ACCESS_TOKEN_SECRET` | **set** | no X posts | post-social-queue, weekly-digest, x-api-check |
 | `ELEVENLABS_API_KEY` | **set** | the daily video ships **silent** with a `::warning::`, and the job turns red at the end | daily-video |
@@ -52,6 +54,7 @@ switch or an id, never for a token.
 | `LINKEDIN_ACCESS_TOKEN` / `LINKEDIN_ORG_ID` | **MISSING** | the weekly digest skips LinkedIn | weekly-digest |
 | `NEWSLETTER_SECRET` | **MISSING**, and that is correct | nothing: the newsletter is retired and no workflow reads it any more (the Worker's unsubscribe link still accepts it as a fallback signing secret) | none |
 | `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `AI_PROVIDER` | **MISSING**, and that is correct | only the legacy `backfill` path uses direct API keys. The nightly pipeline runs on OAuth. Setting these would start billing per token for no benefit | backfill |
+| `ALERTS_SECRET` | **MISSING** until the owner creates it | the light scan does not publish `alerts.json` to `push.watchboard.dev/alerts`; its "Publish alerts.json" step warns and the site keeps the static copy, which only changes on a deploy (~200 min late). Must equal the Worker secret of the same name — see "`ALERTS_SECRET`" below | light-scan |
 | `TRAFFIC_TOKEN` | **MISSING** | GitHub's 14-day traffic (views, clones, referrers) is not archived and is lost after two weeks. The workflow `GITHUB_TOKEN` cannot read `/traffic`: it needs a fine-grained PAT on this repo only with **Administration: read** | metrics-daily |
 | `POSTHOG_PERSONAL_API_KEY` | **MISSING** | `audience.json` has no site visitors and `utmClicks` in `public/_social/history.json` stays a constant 0 that is not a measurement. A PostHog personal API key with `query:read`; needs the `POSTHOG_PROJECT_ID` variable too. Not the public `PUBLIC_POSTHOG_KEY` | metrics-daily |
 | `YOUTUBE_CLIENT_ID` / `YOUTUBE_CLIENT_SECRET` / `YOUTUBE_REFRESH_TOKEN` | **MISSING** | YouTube Shorts stays disabled; the adapter logs why and the video posts normally everywhere else | daily-video (after #325) |
@@ -109,6 +112,7 @@ with `npx wrangler secret put NAME` (prompts, nothing echoed), list names with
 | `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` | set (by hand, before this runbook) | no web push |
 | `GITHUB_DISPATCH_TOKEN` | **MISSING** until the owner creates it | the external scheduler logs a warning every 15 min and dispatches nothing: the light scan falls back to GitHub's own schedule, which ran 3–4 of 96 slots a day in December 2026 |
 | `CRON_SECRET` | **MISSING** (optional) | `POST /cron` answers 401 to everyone. The cron trigger still polls RSS every 15 min on its own; the route is only for a manual poll |
+| `ALERTS_SECRET` | **MISSING** until the owner creates it | `POST /alerts` answers 503, nothing new is stored, and `GET /alerts` answers 404 (or 503 once its last copy is 2 h old), so the site falls back to the static `alerts.json` |
 
 ### `GITHUB_DISPATCH_TOKEN` — the external scheduler (decision D1)
 
@@ -184,6 +188,41 @@ unless you want to trigger a poll by hand:
 ```bash
 npx wrangler secret put CRON_SECRET
 curl -X POST -H "Authorization: Bearer $CRON_SECRET" https://push.watchboard.dev/cron
+```
+
+### `ALERTS_SECRET` — live alerts without a redeploy (P-08)
+
+`deploy.yml` ignores `public/_hourly/**`, so the `alerts.json` the light scan
+commits every 15 min only reached the site with the next unrelated deploy:
+200 min late at the median. Now `light-scan.yml` POSTs the file to the Worker
+right after the commit (`scripts/ci/publish-alerts.ts`), the Worker stores it
+in KV (`PUSH_SUBSCRIPTIONS`, key `alerts:latest`, ~96 writes a day) and serves
+it at `GET https://push.watchboard.dev/alerts` (ETag, 60 s cache, CORS for
+`https://watchboard.dev` only). `useAlerts.ts` reads that first and falls back
+to the static `/_hourly/alerts.json`.
+
+It is a shared secret, not a Cloudflare API token, on purpose: the only
+Cloudflare token the repo has can deploy the Worker and edit every KV
+namespace, and the light scan runs `npm ci` and parses outside feeds 96 times
+a day. `ALERTS_SECRET` can replace that one document, after the Worker has
+checked its shape and size, and nothing else. Set the **same value** in both
+places:
+
+```bash
+openssl rand -hex 32                     # generate once, paste in both prompts
+npx wrangler secret put ALERTS_SECRET    # the Worker
+gh secret set ALERTS_SECRET              # the repo (read by light-scan.yml)
+```
+
+Order does not matter, but until both exist the step says which side is
+missing: no repo secret = `::warning::` and a no-op; repo secret but no Worker
+secret = the Worker answers 503 and the step fails; different values = 401 and
+the step fails. The Worker must also run the code with the `/alerts` route
+(deployed by `deploy-worker.yml`, which needs `CLOUDFLARE_ACCOUNT_ID`); before
+that the step fails with a 404 hint. Check it by hand:
+
+```bash
+curl -sI https://push.watchboard.dev/alerts   # 200 + ETag once the first scan has posted
 ```
 
 ---

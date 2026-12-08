@@ -144,7 +144,10 @@ jobs:
             - Print a final summary table of all trackers initialized
 
             IMPORTANT: Do NOT push. The workflow handles that.
-          claude_args: "--max-turns 200 --dangerously-skip-permissions"
+
+            Do the work yourself in this turn: no sub-agents (Task/Agent) and no
+            background tasks. When you stop, the run ends and nothing resumes.
+          claude_args: "--max-turns 200 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
 
       - name: Check for changes
         id: changes

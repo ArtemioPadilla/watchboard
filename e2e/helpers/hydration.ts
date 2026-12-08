@@ -26,8 +26,9 @@ export async function waitForRoadmapBoard(page: Page, timeout = 90_000): Promise
   await expect(page.locator('astro-island:not([ssr]) .rm-view-toggle').first()).toBeVisible({ timeout });
 }
 
-// The first-visit tour is a modal that intercepts every click; mark it done
-// before the page scripts run (same keys as src/lib/onboarding.ts).
+// Mark the first-visit tour done before the page scripts run (same keys as
+// src/lib/onboarding.ts). On desktop it opens as a corner invitation and on
+// mobile as a modal bottom sheet that makes the page behind inert.
 export const TOUR_DONE = () => {
   const done = JSON.stringify({ completed: true, completedAt: '2026-01-01T00:00:00.000Z', replayCount: 0 });
   localStorage.setItem('watchboard-tour-desktop-v1', done);

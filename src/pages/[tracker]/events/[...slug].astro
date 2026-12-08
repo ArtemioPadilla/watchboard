@@ -228,6 +228,16 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
                 {event.confidence} confidence
               </span>
             )}
+            {event.status === 'unverified' && (
+              <span
+                class="confidence-badge"
+                data-status="unverified"
+                style="--badge-color: var(--accent-amber)"
+                title="High-impact event without a tier 1-2 source or two independent sources"
+              >
+                Unverified
+              </span>
+            )}
           </div>
 
           <h1 class="event-title">{event.title}</h1>
