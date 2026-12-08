@@ -155,12 +155,20 @@ function BroadcastOverlayInner({
   // The scroll this effect starts must not be read as the visitor's: the
   // ticker's onScroll handler pauses the broadcast and jumps to whatever item
   // ends up centred. Since the ticker is server-rendered (F-07) it exists on
-  // mount, so this effect now scrolls at hydration — and without the guard
-  // every page load paused itself ("Resuming in 15s", dim overlay over the
-  // globe controls) and jumped to a ticker item.
+  // mount, and scrolling it at hydration paused every page load by itself
+  // ("Resuming in 15s", dim overlay over the globe controls). On CI's
+  // Chromium it also coincided with the first Tab landing on the first button
+  // after the ticker instead of the skip link (a11y-tour) — a scrolled
+  // ticker is the likely sequential-focus starting point. So the mount does not
+  // scroll at all — the HTML's own position stands, as it did before the
+  // ticker was server-rendered — and later scrolls are guarded.
   const programmaticScrollRef = useRef<{ target: number; until: number } | null>(null);
   const isFirstTickerScroll = useRef(true);
   useEffect(() => {
+    if (isFirstTickerScroll.current) {
+      isFirstTickerScroll.current = false;
+      return;
+    }
     const el = activeItemRefs.current.get(currentIndex);
     if (el && tickerTrackRef.current) {
       const track = tickerTrackRef.current;
@@ -169,9 +177,7 @@ function BroadcastOverlayInner({
       const trackWidth = track.clientWidth;
       const maxScroll = Math.max(0, track.scrollWidth - trackWidth);
       const target = Math.min(maxScroll, Math.max(0, itemLeft - (trackWidth / 2) + (itemWidth / 2)));
-      // The first positioning (hydration) is instant: nothing has moved yet.
-      const instant = still || isFirstTickerScroll.current;
-      isFirstTickerScroll.current = false;
+      const instant = still;
       if (Math.abs(track.scrollLeft - target) < 1) return;
       programmaticScrollRef.current = { target, until: performance.now() + 4000 };
       track.scrollTo({ left: target, behavior: instant ? 'auto' : 'smooth' });

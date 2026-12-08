@@ -28,13 +28,16 @@ test.describe('home: server-rendered lower-third and ticker (F-07, F-10)', () =>
     await page.addInitScript(TOUR_DONE);
     await page.goto('./', { waitUntil: 'load' });
     await waitForCommandCenter(page);
+    // Hydration moves neither focus nor the Tab starting point (a11y-tour
+    // asserts the same; checked here right where the ticker mounts).
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.activeElement?.className ?? '')).toContain('skip-link');
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     for (let i = 0; i < 5; i++) {
       await expect(page.locator('.broadcast-countdown-badge')).toHaveCount(0);
       await expect(page.locator('.broadcast-dim-overlay')).toHaveCount(0);
       await page.waitForTimeout(1_000);
     }
-    await page.keyboard.press('Tab');
-    expect(await page.evaluate(() => document.activeElement?.className ?? '')).toContain('skip-link');
   });
 
   test('the ticker never reads "BREAKING BREAKING"', async ({ page }) => {
