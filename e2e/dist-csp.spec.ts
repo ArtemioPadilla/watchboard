@@ -105,7 +105,7 @@ test.describe('built site: CSP', () => {
     await expect(frame.locator('.embed-card')).toBeVisible();
     await page.locator('[data-embed-field="theme"]').selectOption('light');
     await page.locator('[data-embed-field="lang"]').selectOption('es');
-    await expect(page.locator('[data-embed-snippet]')).toContainText('?theme=light&lang=es');
+    await expect(page.locator('[data-embed-snippet]')).toContainText('?theme=light&amp;lang=es'); // & escaped in the attribute, as pasted HTML must be
     await expect(frame.locator('html.theme-light')).toHaveCount(1);
     await expect(frame.locator('.embed-ai-label')).toHaveText('Resumen generado con IA');
   });
