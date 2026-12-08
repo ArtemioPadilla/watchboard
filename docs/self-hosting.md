@@ -111,7 +111,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `SITE` | site build | `src/layouts/BaseLayout.astro`, `src/pages/[tracker]/events/[...slug].astro`, `src/pages/[tracker]/index.astro`, `src/pages/briefing/[date].astro`, `src/pages/briefing/index.astro` |
 | `SKIP_FETCH` | video render | `video/render.ts` |
 | `STAMP_TODAY` | CI scripts | `scripts/stamp-provenance.ts` |
-| `TELEGRAM_ALERT_CHAT_ID` | CI scripts | `scripts/notify-social-proposals.ts` |
+| `TELEGRAM_ALERT_CHAT_ID` | CI scripts | `scripts/notify-social-proposals.ts`, `scripts/telegram-channel.ts` |
 | `TELEGRAM_BOT_TOKEN` | CI scripts | `scripts/notify-social-proposals.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts` |
 | `TELEGRAM_CHANNEL_ID` | CI scripts | `scripts/notify-social-proposals.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts` |
 | `TRACKER_SLUG` | CI scripts | `scripts/update-data.ts` |
@@ -120,11 +120,11 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `VIDEO_MODE` | video render | `video/render.ts`, `video/src/data/fetch-breaking.ts` |
 | `VIDEO_TYPE` | CI scripts | `scripts/post-video-social.ts` |
 | `WATCHBOARD_VIDEO_STATE_DIR` | video render | `video/src/data/fetch-breaking.ts` |
-| `X_ACCESS_TOKEN` | CI scripts | `scripts/hourly-post.ts`, `scripts/post-social-queue.ts`, `scripts/post-social.ts`, `scripts/x-check.ts` |
-| `X_ACCESS_TOKEN_SECRET` | CI scripts | `scripts/hourly-post.ts`, `scripts/post-social-queue.ts`, `scripts/post-social.ts`, `scripts/x-check.ts` |
+| `X_ACCESS_TOKEN` | CI scripts | `scripts/post-social-queue.ts`, `scripts/post-social.ts`, `scripts/x-check.ts` |
+| `X_ACCESS_TOKEN_SECRET` | CI scripts | `scripts/post-social-queue.ts`, `scripts/post-social.ts`, `scripts/x-check.ts` |
 | `X_ALLOW_AUTO_APPROVED` | CI scripts | `scripts/post-social-queue.ts` |
-| `X_API_KEY` | CI scripts | `scripts/hourly-post.ts`, `scripts/post-social-queue.ts`, `scripts/post-social.ts`, `scripts/x-check.ts` |
-| `X_API_SECRET` | CI scripts | `scripts/hourly-post.ts`, `scripts/post-social-queue.ts`, `scripts/post-social.ts`, `scripts/x-check.ts` |
+| `X_API_KEY` | CI scripts | `scripts/post-social-queue.ts`, `scripts/post-social.ts`, `scripts/x-check.ts` |
+| `X_API_SECRET` | CI scripts | `scripts/post-social-queue.ts`, `scripts/post-social.ts`, `scripts/x-check.ts` |
 | `X_TEST_TEXT` | CI scripts | `scripts/x-check.ts` |
 | `YOUTUBE_API_KEY` | CI scripts | `scripts/backfill-youtube.ts` |
 | `YOUTUBE_CLIENT_ID` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/youtube-publish.ts`, `scripts/youtube-oauth.ts` |
