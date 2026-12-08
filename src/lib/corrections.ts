@@ -1,0 +1,87 @@
+/**
+ * corrections.ts — the public corrections log (review item E6-02).
+ *
+ * `src/data/corrections.json` lists every correction to published data that
+ * a reader could have seen: what was wrong, what changed, and where the fix
+ * is recorded (a PR, an issue or a commit). `/corrections/` and
+ * `/es/corrections/` render it newest first. A correction is added by hand in
+ * the same PR that fixes the data, or by the maintainer when a reader's
+ * data-correction issue is resolved.
+ *
+ * Validated at build time: a malformed entry fails the page, it is never
+ * dropped silently.
+ */
+import { z } from 'zod';
+import raw from '../data/corrections.json';
+
+const Bilingual = z.object({
+  en: z.string().min(1),
+  es: z.string().min(1),
+});
+
+export const CORRECTION_SECTIONS = [
+  'hero',
+  'kpis',
+  'timeline',
+  'map',
+  'military',
+  'casualties',
+  'economic',
+  'claims',
+  'political',
+  'digests',
+  'other',
+] as const;
+
+export const CorrectionSchema = z.object({
+  /** Stable anchor: `YYYY-MM-DD-short-slug`. */
+  id: z.string().regex(/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/, 'id must be YYYY-MM-DD-slug'),
+  /** Day the correction was published. */
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be YYYY-MM-DD'),
+  /** Tracker slugs affected, or ["*"] for a correction across every tracker. */
+  trackers: z.array(z.string().regex(/^(\*|[a-z0-9-]+)$/)).min(1),
+  sections: z.array(z.enum(CORRECTION_SECTIONS)).min(1),
+  /** What readers saw that was wrong. */
+  wrong: Bilingual,
+  /** What was changed. */
+  fixed: Bilingual,
+  /** Where the fix is recorded: a GitHub PR, issue or commit URL. */
+  reference: z.string().url().regex(/^https:\/\/github\.com\//, 'reference must be a GitHub URL'),
+});
+
+export type Correction = z.infer<typeof CorrectionSchema>;
+
+export const CorrectionsFileSchema = z
+  .array(CorrectionSchema)
+  .superRefine((list, ctx) => {
+    const seen = new Set<string>();
+    list.forEach((c, i) => {
+      if (seen.has(c.id)) ctx.addIssue({ code: z.ZodIssueCode.custom, path: [i, 'id'], message: `duplicate id ${c.id}` });
+      seen.add(c.id);
+      if (!c.id.startsWith(c.date)) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: [i, 'id'], message: `id ${c.id} does not start with its date ${c.date}` });
+      }
+    });
+  });
+
+/** Newest first; same-day entries keep file order. */
+export function sortCorrections(list: readonly Correction[]): Correction[] {
+  return list
+    .map((c, i) => ({ c, i }))
+    .sort((a, b) => b.c.date.localeCompare(a.c.date) || a.i - b.i)
+    .map(({ c }) => c);
+}
+
+export function parseCorrections(input: unknown): Correction[] {
+  return sortCorrections(CorrectionsFileSchema.parse(input));
+}
+
+/** The validated log, newest first. Throws on a malformed file. */
+export function loadCorrections(): Correction[] {
+  return parseCorrections(raw);
+}
+
+/** "All trackers" or the slugs, for display. */
+export function correctionScope(c: Correction, allLabel: string): string {
+  return c.trackers.includes('*') ? allLabel : c.trackers.join(', ');
+}

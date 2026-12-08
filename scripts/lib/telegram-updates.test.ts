@@ -1,3 +1,4 @@
+import { disclosureLine } from '../../src/lib/ai-disclosure';
 import { describe, it, expect } from 'vitest';
 import {
   hourlyUpdatesFor, selectUpdates, visibleLength, formatUpdateMessage, sendUpdate, runChannelUpdates, updateKey,
@@ -82,6 +83,9 @@ describe('formatUpdateMessage', () => {
     expect(m).toContain('href="https://watchboard.dev/iran-conflict/?utm_source=telegram&utm_medium=channel&utm_campaign=tracker_update"');
     expect(m).toContain('AI-generated summary');
     expect(m).toContain('#Watchboard #conflict');
+    // E6-01: the one label line, with the methodology link.
+    expect(m).toContain(disclosureLine({ format: 'html' }));
+    expect(m).toContain('<a href="https://watchboard.dev/methodology/">Methodology</a>');
     // Not the light scan's unverified alert format, and no internals.
     expect(m).not.toMatch(/BREAKING|score/i);
   });

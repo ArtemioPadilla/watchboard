@@ -1,29 +1,80 @@
 ---
 /**
- * Discreet "who wrote this" badge for AI-generated copy (plan E9.H1).
+ * Discreet "who wrote this" badge for AI-generated copy (plan E9.H1), plus
+ * the one-line AI label of decision D4(a) (review item E6-01): "AI-generated
+ * summary from cited sources · Methodology", linking to /methodology/.
+ *
  * Renders "AI · Claude · 6 Sep", "Editorial", or "No provenance recorded";
- * a missing value is shown, never hidden.
+ * a missing value is shown, never hidden. Text without a provenance record
+ * still carries the AI label: everything on a tracker page is written by the
+ * pipelines unless it is marked Editorial (see /methodology/).
+ *
+ * `compact` (for tight spots like the hero headline) turns the badge itself
+ * into the methodology link and moves the label sentence to its tooltip.
  */
 import type { Provenance } from '../../lib/schemas';
 import { describeProvenance } from '../../lib/provenance';
 import { t, type Locale } from '../../i18n/translations';
+import { disclosureLabel, methodologyLabel, methodologyPath, shortDisclosureLabel } from '../../lib/ai-disclosure';
 
 interface Props {
   provenance?: Provenance | null;
   locale?: Locale;
   /** Optional extra class for placement. */
   class?: string;
+  /** Badge only, as a link; the label sentence goes to the tooltip. */
+  compact?: boolean;
 }
 
-const { provenance, locale = 'en', class: extra = '' } = Astro.props;
+const { provenance, locale = 'en', class: extra = '', compact = false } = Astro.props;
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
 const label = describeProvenance(provenance);
 const parts = [t(label.labelKey, locale)];
 if (label.model) parts.push(label.model);
 if (label.date) parts.push(label.date);
-const title = label.generatedAt
+const provenanceTitle = label.generatedAt
   ? `${t('provenance.title', locale)}: ${parts.join(' · ')} (${label.generatedAt})`
   : `${t('provenance.title', locale)}: ${parts.join(' · ')}`;
+
+// Editorial text was written by a person: no AI label. Rule-assembled text
+// ("Auto") is labelled automated; AI and unrecorded text get the AI label.
+const aiLabel = label.kind === 'editorial'
+  ? null
+  : label.kind === 'heuristic'
+    ? shortDisclosureLabel('automated', locale)
+    : disclosureLabel('ai', locale);
+const href = methodologyPath(locale, basePath);
+const linkText = methodologyLabel(locale);
+const badgeClass = `provenance-badge provenance-${label.kind} ${extra}`.trim();
 ---
-<span class={`provenance-badge provenance-${label.kind} ${extra}`.trim()} title={title} data-provenance={label.kind}>
-  {parts.join(' · ')}
-</span>
+{compact ? (
+  <a
+    class={badgeClass}
+    href={href}
+    title={aiLabel ? `${aiLabel} · ${linkText} — ${provenanceTitle}` : `${linkText} — ${provenanceTitle}`}
+    data-provenance={label.kind}
+    data-ai-label={aiLabel ?? undefined}
+  >{parts.join(' · ')}</a>
+) : (
+  <span class="provenance-wrap">
+    <span class={badgeClass} title={provenanceTitle} data-provenance={label.kind}>{parts.join(' · ')}</span>
+    {aiLabel ? (
+      <span class="ai-label" data-ai-label={aiLabel}>{aiLabel} · <a href={href}>{linkText}</a></span>
+    ) : (
+      <a class="ai-label" href={href}>{linkText}</a>
+    )}
+  </span>
+)}
+
+<style>
+  a.provenance-badge { text-decoration: none; cursor: pointer; }
+  a.provenance-badge:hover, a.provenance-badge:focus-visible { text-decoration: underline; }
+  .ai-label {
+    font-size: 0.72em;
+    color: var(--text-secondary);
+    margin-left: 0.4em;
+    white-space: normal;
+  }
+  .ai-label a, a.ai-label { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+</style>

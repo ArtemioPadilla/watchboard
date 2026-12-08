@@ -27,6 +27,7 @@ import {
 } from './lib/social-due.js';
 import { chargeX, xBudgetExhausted } from './lib/social-budget.js';
 import { platformLink } from './lib/social-links.js';
+import { composeXPost, withXLabel } from './lib/social-disclosure.js';
 
 function getTwitterClient(): TwitterApi | null {
   const appKey = process.env.X_API_KEY;
@@ -199,8 +200,9 @@ export async function postToX(dryRun: boolean, deps: PostToXDeps = {}): Promise<
         let threadPosted = 0;
         for (let i = 0; i < entry.threadTweets.length; i++) {
           const isLast = i === entry.threadTweets.length - 1;
+          // The AI label (E6-01) goes on the last post, when it fits.
           const tweetText = isLast
-            ? `${entry.threadTweets[i]}\n\n${link}`
+            ? withXLabel(`${entry.threadTweets[i]}\n\n${link}`, entry.lang)
             : entry.threadTweets[i];
           const id = await postTweet(api, tweetText, {
             replyToId: lastId,
@@ -220,7 +222,8 @@ export async function postToX(dryRun: boolean, deps: PostToXDeps = {}): Promise<
         }
       } else {
         // Post single tweet
-        const fullText = `${entry.text}\n\n${link}\n\n${tags}`;
+        // Body, AI label line when it fits (E6-01), link, hashtags.
+        const fullText = composeXPost({ text: entry.text, link, tags, lang: entry.lang });
         const id = await postTweet(api, fullText, { mediaId: mediaId ?? undefined });
         xId = id ?? undefined;
         console.log(`[poster] Posted: ${entry.tracker}/${entry.type}/${entry.lang} → ${id}${mediaId ? ' (with image)' : ''}`);

@@ -1,0 +1,71 @@
+/**
+ * methodology.ts — the numbers and lists `/methodology/` shows, read from the
+ * code that enforces them so the page cannot drift from the pipeline
+ * (review item E6-02).
+ *
+ *   - Tier table: `src/lib/source-tiers.ts` (TIER_SCALE and its domain lists).
+ *   - Light-scan thresholds: `src/lib/keyword-match.ts`.
+ *   - Public-alert bar: `scripts/lib/alert-format.ts`.
+ *   - Nightly research floor: `scripts/nightly-run-report.ts`.
+ *
+ * Pure apart from those imports.
+ */
+import {
+  AGGREGATOR_HOSTS,
+  INSTITUTIONAL_HOSTS,
+  MAJOR_OUTLETS,
+  OFFICIAL_HOSTS,
+  OFFICIAL_HOST_SUFFIXES,
+  REFERENCE_HOSTS,
+  SOCIAL_HOSTS,
+  TIER_SCALE,
+  type Tier,
+} from './source-tiers';
+import { HIGH_THRESHOLD, MODERATE_THRESHOLD } from './keyword-match';
+import { CORROBORATION_MAX_TIER, CORROBORATION_MIN_SOURCES, PUBLIC_MAX_TIER } from '../../scripts/lib/alert-format';
+import { MIN_FETCHES, MIN_SEARCHES } from '../../scripts/nightly-run-report';
+
+export interface TierRow {
+  tier: Tier;
+  /** The canonical rule, verbatim from TIER_SCALE (English). */
+  rule: string;
+  /** Domains or names the table lists for this tier. */
+  listed: string[];
+  /** How many entries the table has for this tier (the list above may be a sample). */
+  listedCount: number;
+}
+
+/** One row per tier, rule and lists taken from the table itself. */
+export function tierRows(sample = 12): TierRow[] {
+  const official = [...OFFICIAL_HOST_SUFFIXES.map((s) => `*${s.startsWith('.') ? s : `.${s}`}`), ...OFFICIAL_HOSTS];
+  const outlets = MAJOR_OUTLETS.map((o) => o.name);
+  const tier4 = [...AGGREGATOR_HOSTS.filter((h) => h !== 'google.com'), ...SOCIAL_HOSTS, ...REFERENCE_HOSTS];
+  const row = (tier: Tier, all: string[]): TierRow => ({
+    tier,
+    rule: TIER_SCALE[tier],
+    listed: all.slice(0, sample),
+    listedCount: all.length,
+  });
+  return [row(1, official), row(2, outlets), row(3, [...INSTITUTIONAL_HOSTS]), row(4, tier4)];
+}
+
+/** Thresholds and minimums quoted in the pipeline section. */
+export const PIPELINE_NUMBERS = {
+  lightScanHigh: HIGH_THRESHOLD,
+  lightScanModerate: MODERATE_THRESHOLD,
+  publicAlertMaxTier: PUBLIC_MAX_TIER,
+  corroborationMinSources: CORROBORATION_MIN_SOURCES,
+  corroborationMaxTier: CORROBORATION_MAX_TIER,
+  nightlyMinSearches: MIN_SEARCHES,
+  nightlyMinFetches: MIN_FETCHES,
+} as const;
+
+/** GitHub repository that hosts the code, the data and the issue tracker. */
+export const REPO_URL = 'https://github.com/ArtemioPadilla/watchboard';
+
+/** New issue from the existing data-correction template (.github/ISSUE_TEMPLATE/data-correction.yml). */
+export function correctionIssueUrl(tracker?: string): string {
+  const params = new URLSearchParams({ template: 'data-correction.yml' });
+  if (tracker) params.set('tracker', tracker);
+  return `${REPO_URL}/issues/new?${params.toString()}`;
+}

@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
+import { disclosureLine, shortDisclosureLine } from '../src/lib/ai-disclosure';
 import {
+  buildCaptionEn,
   narratedName,
   spanishLines,
   buildCaptionEs,
@@ -63,8 +65,8 @@ describe('the Spanish post', () => {
     const cap = buildCaptionEs(meta, 'conflict');
     expect(cap).toContain('Rusia castiga Kiev');
     expect(cap).not.toContain('Herzog');
-    expect(cap).toMatch(/^Resumen Diario Watchboard — 2026-12-07\n\nRusia castiga Kiev\n\nhttps:\/\/watchboard\.dev$/);
-    expect(buildCaptionEs({ ...meta, trackers: [] }, 'progress')).toBe('\uD83C\uDF31 Resumen de Progreso Watchboard — 2026-12-07\n\nhttps://watchboard.dev');
+    expect(cap).toBe(`Resumen Diario Watchboard — 2026-12-07\n\nRusia castiga Kiev\n\nhttps://watchboard.dev\n\n${disclosureLine({ locale: 'es' })}`);
+    expect(buildCaptionEs({ ...meta, trackers: [] }, 'progress')).toBe(`\uD83C\uDF31 Resumen de Progreso Watchboard — 2026-12-07\n\nhttps://watchboard.dev\n\n${disclosureLine({ locale: 'es' })}`);
   });
 
   it('the Bluesky text is Spanish in the Spanish post and unchanged in the English one', () => {
@@ -86,5 +88,35 @@ describe('the Spanish post', () => {
     expect(parseVideoArgs(['--lang', 'es', 'v.mp4'])).toEqual({ videoPath: 'v.mp4', dryRun: false, lang: 'es' });
     expect(parseVideoArgs(['v.mp4', '--dry-run'])).toEqual({ videoPath: 'v.mp4', dryRun: true, lang: 'en' });
     expect(() => parseVideoArgs(['v.mp4', '--lang', 'pt'])).toThrow(/en\|es/);
+  });
+});
+
+/** E6-01: every video caption and post says the headlines are AI-written. */
+describe('the AI label on the video posts', () => {
+  const meta: VideoMeta = {
+    date: '2026-12-08',
+    duration: 23,
+    videoPath: 'watchboard-2026-12-08-narrated-en.mp4',
+    trackers: Array.from({ length: 6 }, (_, i) => ({
+      slug: `t${i}`, name: `Tracker number ${i}`, headline: `A long headline about something that happened today, number ${i}`,
+      headlineEs: `Un titular largo sobre algo que pasó hoy, número ${i}`,
+    })),
+  };
+  const graphemes = (s: string) => [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(s)].length;
+
+  it('ends both captions (record, Instagram, Facebook, YouTube) with the label and methodology link', () => {
+    for (const type of ['conflict', 'progress'] as const) {
+      expect(buildCaptionEn(meta, type).endsWith(disclosureLine({ locale: 'en' }))).toBe(true);
+      expect(buildCaptionEs(meta, type).endsWith(disclosureLine({ locale: 'es' }))).toBe(true);
+    }
+    expect(buildCaptionEn(meta, 'conflict')).toContain('https://watchboard.dev/methodology/');
+  });
+
+  it('keeps the short label on Bluesky even when headlines fill the post', () => {
+    for (const lang of ['en', 'es'] as const) {
+      const text = buildBlueskyPostText(meta, lang);
+      expect(text.endsWith(shortDisclosureLine({ locale: lang }))).toBe(true);
+      expect(graphemes(text)).toBeLessThanOrEqual(300);
+    }
   });
 });

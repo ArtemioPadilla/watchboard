@@ -3,6 +3,7 @@ import type { APIContext } from 'astro';
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { loadTrackerData } from '../../lib/data';
 import type { FeedMeta } from '../../lib/feed-registry';
+import { disclosureLine, withDisclosure } from '../../lib/ai-disclosure';
 
 export const feedMeta: FeedMeta = {
   title: 'Breaking news',
@@ -28,7 +29,8 @@ export async function GET(context: APIContext) {
           items.push({
             title: digest.title,
             pubDate: new Date(digest.date),
-            description: digest.summary,
+            // E6-01: every AI-written item carries the label line.
+            description: withDisclosure(digest.summary),
             link: `${basePath}${tracker.slug}/#digest-${digest.date}`,
             customData: '<category>breaking</category>',
           });
@@ -44,7 +46,7 @@ export async function GET(context: APIContext) {
 
   return rss({
     title: 'Watchboard — Breaking News',
-    description: 'Breaking news updates across all Watchboard trackers.',
+    description: `Breaking news updates across all Watchboard trackers. ${disclosureLine()}`,
     site: context.site!,
     items: items.slice(0, 50),
     customData: '<language>en-us</language>',

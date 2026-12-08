@@ -1,0 +1,300 @@
+---
+/**
+ * Body of /methodology/ and /es/methodology/ (review item E6-02): how the
+ * pipeline that writes Watchboard works today, what is AI and what is not,
+ * the source tier table and the "unverified" bar, and how to report an error.
+ *
+ * Numbers and lists come from the code that enforces them (src/lib/methodology.ts,
+ * src/lib/source-tiers.ts); only the prose is written here. When the pipeline
+ * changes, change this page in the same PR.
+ */
+import { PIPELINE_NUMBERS, REPO_URL, correctionIssueUrl, tierRows } from '../../lib/methodology';
+import { correctionsPath, disclosureLabel, methodologyLabel } from '../../lib/ai-disclosure';
+
+interface Props {
+  locale?: 'en' | 'es';
+}
+
+const { locale = 'en' } = Astro.props;
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const n = PIPELINE_NUMBERS;
+const rows = tierRows();
+const issueUrl = correctionIssueUrl();
+const correctionsHref = correctionsPath(locale, basePath);
+
+const TIER_NAME = {
+  en: { 1: 'Official / primary', 2: 'Major outlet', 3: 'Institutional', 4: 'Unverified' },
+  es: { 1: 'Oficial / primaria', 2: 'Medio importante', 3: 'Institucional', 4: 'No verificada' },
+} as const;
+
+const es = locale === 'es';
+---
+<article class="method-page" lang={locale}>
+  <p class="method-label" data-ai-label>{disclosureLabel('ai', locale)} · {methodologyLabel(locale)}</p>
+  <h1>{es ? 'Metodología' : 'Methodology'}</h1>
+  {es ? (
+    <p class="method-lead">
+      Watchboard lo escribe un sistema automatizado. La mayor parte del texto que ves —eventos, resúmenes,
+      titulares, cifras de los KPI— lo redacta un modelo de lenguaje (Claude, de Anthropic) a partir de fuentes
+      que cita. Ninguna persona revisa cada texto antes de publicarlo. Esta página explica cómo funciona el
+      sistema hoy, qué parte es IA y qué parte no, cómo clasificamos las fuentes y cómo avisarnos de un error.
+    </p>
+  ) : (
+    <p class="method-lead">
+      Watchboard is written by an automated system. Most of the text you see — events, digests, headlines, KPI
+      figures — is drafted by a language model (Anthropic's Claude) from sources it cites. No person reviews each
+      piece before it is published. This page explains how the system works today, what is AI and what is not,
+      how sources are graded, and how to tell us about a mistake.
+    </p>
+  )}
+
+  <nav class="method-toc" aria-label={es ? 'En esta página' : 'On this page'}>
+    <a href="#pipeline">{es ? 'El pipeline' : 'The pipeline'}</a>
+    <a href="#ai">{es ? 'Qué es IA y qué no' : 'What is AI and what is not'}</a>
+    <a href="#tiers">{es ? 'Tiers de fuentes' : 'Source tiers'}</a>
+    <a href="#unverified">{es ? '"Sin verificar"' : '"Unverified"'}</a>
+    <a href="#limits">{es ? 'Límites conocidos' : 'Known limits'}</a>
+    <a href="#report">{es ? 'Reportar un error' : 'Report an error'}</a>
+  </nav>
+
+  <section id="pipeline">
+    <h2>{es ? 'El pipeline, paso a paso' : 'The pipeline, step by step'}</h2>
+
+    <h3>{es ? '1. Escaneo ligero — cada 15 minutos, sin IA' : '1. Light scan — every 15 minutes, no AI'}</h3>
+    {es ? (
+      <p>
+        Un script lee feeds RSS, Bluesky y canales de Telegram y puntúa cada titular comparando sus palabras con las
+        palabras clave de cada tracker, ponderadas por el tier de la fuente. No interviene ningún modelo de lenguaje
+        ni ninguna persona. Con puntuación ≥ {n.lightScanHigh} (y un mínimo de contenido) el titular puede salir como
+        <strong>alerta automática sin verificar</strong> en Telegram y Bluesky, pero solo si lo publica una fuente de
+        tier ≤ {n.publicAlertMaxTier} o al menos {n.corroborationMinSources} medios independientes de tier ≤ {n.corroborationMaxTier};
+        si no, queda en cola. Con puntuación ≥ {n.lightScanModerate} pasa a la cola del escaneo pesado; por debajo se
+        descarta. El escaneo ligero nunca escribe datos de un tracker. Cada decisión queda en la
+        <a href={`${basePath}breaking-news-audit/`}>auditoría pública</a> y en el
+        <a href={`${basePath}rss/light-scan.xml`}>feed RSS del escaneo ligero</a>.
+      </p>
+    ) : (
+      <p>
+        A script reads RSS feeds, Bluesky and Telegram channels and scores each headline by matching its words against
+        each tracker's keywords, weighted by the source's tier. No language model and no person is involved. At a
+        score ≥ {n.lightScanHigh} (and a minimum of substance) the headline may go out as an
+        <strong>unverified automated alert</strong> on Telegram and Bluesky, but only when a tier ≤ {n.publicAlertMaxTier}
+        source published it or at least {n.corroborationMinSources} independent outlets of tier ≤ {n.corroborationMaxTier} did;
+        otherwise it is queued. At ≥ {n.lightScanModerate} it is queued for the heavy scan; below that it is discarded.
+        The light scan never writes tracker data. Every decision is logged in the
+        <a href={`${basePath}breaking-news-audit/`}>public audit</a> and the
+        <a href={`${basePath}rss/light-scan.xml`}>light-scan RSS feed</a>.
+      </p>
+    )}
+
+    <h3>{es ? '2. Escaneo pesado — cada 6 horas, IA' : '2. Heavy scan — every 6 hours, AI'}</h3>
+    {es ? (
+      <p>
+        Un modelo de lenguaje lee los candidatos de la cola y de una nueva ronda de fuentes y decide para cada uno:
+        actualizar un tracker existente, proponer un tracker nuevo, aplazar o descartar. Luego un agente de IA por
+        tracker afectado escribe el evento, sus fuentes y, si corresponde, un resumen de última hora. Un tracker nuevo
+        se crea como borrador invisible y abre un issue: no se publica hasta que una persona lo aprueba.
+      </p>
+    ) : (
+      <p>
+        A language model reads the queued candidates plus a fresh poll of sources and decides, for each: update an
+        existing tracker, propose a new tracker, defer, or discard. An AI agent per affected tracker then writes the
+        event, its sources and, where warranted, a breaking digest. A new tracker is created as an invisible draft and
+        opens an issue: it is not published until a person approves it.
+      </p>
+    )}
+
+    <h3>{es ? '3. Actualización diaria — 14:00 UTC, IA' : '3. Daily update — 14:00 UTC, AI'}</h3>
+    {es ? (
+      <p>
+        Para cada tracker al que le toca actualizarse, un agente de IA investiga en la web (se le piden al menos
+        {' '}{n.nightlyMinSearches} búsquedas y {n.nightlyMinFetches} lecturas de páginas) y actualiza eventos, KPI y el
+        resumen del día. Un <strong>informe estructurado de cada ejecución</strong> registra lo que el agente dice que
+        hizo, las herramientas que de verdad usó y los archivos que cambiaron. Antes de publicar, el resultado pasa por
+        validación de esquema (con un agente de corrección si falla), la comprobación de tiers contra la tabla fija,
+        un linter de eventos nuevos, la marca de "sin verificar" y una compilación completa del sitio: si algo falla,
+        no se publica. Cada ejecución queda en la <a href={`${basePath}metrics/`}>página de estado</a>.
+      </p>
+    ) : (
+      <p>
+        For each tracker that is due, an AI agent researches the web (it is asked for at least {n.nightlyMinSearches}
+        {' '}searches and {n.nightlyMinFetches} page reads) and updates events, KPIs and the day's digest. A
+        <strong> structured run report</strong> records what the agent says it did, the tools it actually called and the
+        files that changed. Before anything is published the output goes through schema validation (with a fix agent
+        when it fails), a tier check against the fixed table, a lint of new events, the "unverified" marking and a full
+        build of the site: if any of it fails, nothing is published. Every run is on the
+        <a href={`${basePath}metrics/`}>status page</a>.
+      </p>
+    )}
+
+    <h3>{es ? '4. Lo que sale del sitio' : '4. What leaves the site'}</h3>
+    {es ? (
+      <p>
+        El video diario, sus subtítulos y su narración (voz sintética), los mensajes de Telegram con actualizaciones de
+        trackers y las publicaciones en redes se generan con IA a partir de los mismos datos. En X solo se publica lo
+        que una persona aprobó. Los feeds RSS y la API JSON pública llevan la misma etiqueta de IA que esta página.
+      </p>
+    ) : (
+      <p>
+        The daily video, its captions and its narration (a synthetic voice), the Telegram tracker updates and the social
+        posts are generated with AI from the same data. On X, only posts a person approved are published. The RSS feeds
+        and the public JSON API carry the same AI label as this page.
+      </p>
+    )}
+  </section>
+
+  <section id="ai">
+    <h2>{es ? 'Qué es IA y qué no' : 'What is AI and what is not'}</h2>
+    <div class="method-table-wrap">
+      <table class="method-table">
+        <thead>
+          <tr><th>{es ? 'Parte' : 'Part'}</th><th>{es ? 'Quién lo hace' : 'Who does it'}</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>{es ? 'Títulos y detalle de eventos, resúmenes, titulares, KPI, afirmaciones enfrentadas' : 'Event titles and details, digests, headlines, KPIs, contested claims'}</td><td data-who="ai">{es ? 'IA (modelo de lenguaje), sin revisión humana previa' : 'AI (language model), not reviewed by a person first'}</td></tr>
+          <tr><td>{es ? 'Traducciones al español, francés y portugués' : 'Spanish, French and Portuguese translations'}</td><td data-who="ai">{es ? 'IA' : 'AI'}</td></tr>
+          <tr><td>{es ? 'Video diario, narración, Telegram, redes sociales' : 'Daily video, narration, Telegram, social posts'}</td><td data-who="ai">{es ? 'IA; en X, aprobado por una persona' : 'AI; on X, approved by a person'}</td></tr>
+          <tr><td>{es ? 'Alertas del escaneo ligero' : 'Light-scan alerts'}</td><td data-who="automated">{es ? 'Automático por palabras clave, sin IA, sin verificar' : 'Automated keyword scoring, no AI, unverified'}</td></tr>
+          <tr><td>{es ? 'Tier de cada fuente' : 'Each source\'s tier'}</td><td data-who="rule">{es ? 'Tabla fija en el código (abajo)' : 'Fixed table in the code (below)'}</td></tr>
+          <tr><td>{es ? 'Marca "sin verificar"' : '"Unverified" mark'}</td><td data-who="rule">{es ? 'Regla fija en el código (abajo)' : 'Fixed rule in the code (below)'}</td></tr>
+          <tr><td>{es ? 'Contadores de días, índice de actividad, capas de mapa en vivo' : 'Day counters, activity index, live map layers'}</td><td data-who="rule">{es ? 'Cálculo determinista o datos de terceros' : 'Deterministic computation or third-party feeds'}</td></tr>
+          <tr><td>{es ? 'Código, configuración de trackers, aprobación de trackers nuevos, registro de correcciones' : 'Code, tracker configuration, approval of new trackers, corrections log'}</td><td data-who="human">{es ? 'Personas' : 'People'}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    {es ? (
+      <p>Un texto marcado "Editorial" lo escribió una persona; "Auto" es texto armado por reglas, sin modelo.</p>
+    ) : (
+      <p>Text marked "Editorial" was written by a person; "Auto" is text assembled by rules, without a model.</p>
+    )}
+  </section>
+
+  <section id="tiers">
+    <h2>{es ? 'Tiers de fuentes' : 'Source tiers'}</h2>
+    {es ? (
+      <p>
+        Cada fuente lleva un tier del 1 al 4. El tier no lo elige el modelo: lo fija una tabla en el código, por
+        dominio, y una fuente nunca puede declarar un tier mejor que el que la tabla le permite. La regla de cada tier
+        se cita tal como está en el código (en inglés).
+      </p>
+    ) : (
+      <p>
+        Every source carries a tier from 1 to 4. The model does not choose it: a table in the code fixes it by domain,
+        and a source can never claim a better tier than the table allows. Each rule below is quoted from the code.
+      </p>
+    )}
+    <div class="method-table-wrap">
+      <table class="method-table method-tiers">
+        <thead>
+          <tr><th>Tier</th><th>{es ? 'Regla' : 'Rule'}</th><th>{es ? 'Ejemplos de la tabla' : 'Examples from the table'}</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr data-tier={r.tier}>
+              <td><span class={`method-tier tier-${r.tier}`}>T{r.tier}</span> {TIER_NAME[locale][r.tier]}</td>
+              <td lang="en">{r.rule}</td>
+              <td class="method-listed">
+                {r.listed.join(', ')}
+                {r.listedCount > r.listed.length && (es ? ` … (${r.listedCount} en total)` : ` … (${r.listedCount} in all)`)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {es ? (
+      <p>
+        Los dominios que no están en la tabla son tier 2 como mucho. La tabla completa está en
+        {' '}<a href={`${REPO_URL}/blob/main/src/lib/source-tiers.ts`}>src/lib/source-tiers.ts</a>.
+      </p>
+    ) : (
+      <p>
+        Domains the table does not list are tier 2 at best. The full table is in
+        {' '}<a href={`${REPO_URL}/blob/main/src/lib/source-tiers.ts`}>src/lib/source-tiers.ts</a>.
+      </p>
+    )}
+  </section>
+
+  <section id="unverified">
+    <h2>{es ? 'Qué significa "sin verificar"' : 'What "unverified" means'}</h2>
+    {es ? (
+      <p>
+        Un evento de alto impacto —marcado como de última hora, o cuyo título informa de muertes— necesita una fuente
+        de tier 1 o 2, o dos medios independientes de tier 3 o mejor (con tiers de la tabla, no los declarados). Si no
+        los tiene, se publica igual pero con la marca <strong>Sin verificar</strong>. No quiere decir que sea falso:
+        quiere decir que, cuando se publicó, ninguna fuente sólida lo respaldaba. La marca se quita cuando el evento
+        alcanza el umbral. Las alertas del escaneo ligero son siempre sin verificar.
+      </p>
+    ) : (
+      <p>
+        A high-impact event — flagged as breaking, or whose title reports deaths — needs one tier 1 or 2 source, or two
+        independent outlets of tier 3 or better (using the table's tiers, not the declared ones). Without that it is still
+        published, but marked <strong>Unverified</strong>. That does not mean it is false: it means no strong source backed
+        it when it was published. The mark is removed once the event meets the bar. Light-scan alerts are always
+        unverified.
+      </p>
+    )}
+    <p class="method-code-ref"><a href={`${REPO_URL}/blob/main/src/lib/event-verification.ts`}>src/lib/event-verification.ts</a></p>
+  </section>
+
+  <section id="limits">
+    <h2>{es ? 'Límites conocidos' : 'Known limits'}</h2>
+    {es ? (
+      <p>
+        En una revisión manual de diciembre de 2026 sobre 100 eventos publicados entre octubre y diciembre no apareció
+        ningún hecho inventado, pero 16 tenían un error de contenido: una fecha, una cifra, un marco exagerado, una
+        atribución equivocada o un duplicado. Muchos más citaban una fuente con un tier mejor del que merecía, que es lo
+        que la tabla fija corrige ahora. Lee los datos como un punto de partida y comprueba las fuentes citadas antes de
+        apoyarte en una cifra.
+      </p>
+    ) : (
+      <p>
+        A manual review in December 2026 of 100 events published between October and December found no invented events,
+        but 16 had a content error: a date, a figure, an overstated framing, a wrong attribution or a duplicate. Many more
+        cited a source at a better tier than it deserved, which the fixed table now corrects. Read the data as a starting
+        point and check the cited sources before relying on a figure.
+      </p>
+    )}
+  </section>
+
+  <section id="report">
+    <h2>{es ? 'Cómo reportar un error' : 'How to report an error'}</h2>
+    {es ? (
+      <p>
+        Abre un issue en GitHub con la plantilla de corrección de datos: <a href={issueUrl}>reportar un error</a>. Indica
+        el tracker, la sección, qué está mal y un enlace a una fuente con el dato correcto. Las correcciones que afectan a
+        lo publicado quedan en el <a href={correctionsHref}>registro de correcciones</a>.
+      </p>
+    ) : (
+      <p>
+        Open a GitHub issue with the data-correction template: <a href={issueUrl}>report an error</a>. Give the tracker,
+        the section, what is wrong and a link to a source with the correct information. Corrections to published data are
+        listed in the <a href={correctionsHref}>corrections log</a>.
+      </p>
+    )}
+  </section>
+</article>
+
+<style>
+  .method-page { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--text-primary); line-height: 1.6; }
+  .method-page h1 { font-size: 1.8rem; margin: 0.25rem 0 0.75rem; }
+  .method-page h2 { font-size: 1.15rem; margin: 2.25rem 0 0.5rem; color: var(--accent-amber); }
+  .method-page h3 { font-size: 0.95rem; margin: 1.25rem 0 0.25rem; }
+  .method-page p { color: var(--text-secondary); font-size: 0.92rem; margin: 0.4rem 0; }
+  .method-page a { color: var(--accent-blue); }
+  .method-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem !important; color: var(--accent-purple) !important; letter-spacing: 0.04em; }
+  .method-lead { font-size: 1rem !important; color: var(--text-primary) !important; }
+  .method-toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.8rem; margin: 1rem 0; }
+  .method-table-wrap { overflow-x: auto; margin: 0.5rem 0 1rem; }
+  .method-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  .method-table th, .method-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .method-table th { color: var(--accent-amber); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.62rem; }
+  .method-listed { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-muted); }
+  .method-tier { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+  .method-tier.tier-1 { color: var(--tier-1); }
+  .method-tier.tier-2 { color: var(--tier-2); }
+  .method-tier.tier-3 { color: var(--tier-3); }
+  .method-tier.tier-4 { color: var(--tier-4); }
+  .method-code-ref { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem !important; }
+</style>

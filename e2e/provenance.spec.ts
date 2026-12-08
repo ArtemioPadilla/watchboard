@@ -16,6 +16,24 @@ test.describe('Provenance and honesty UI', () => {
     await expect(badge).toHaveAttribute('title', /Provenance/);
   });
 
+  // E6-01 / E6-02: the AI label links the methodology, and the footer links
+  // both trust pages, which exist in English and Spanish.
+  test('the hero badge and the footer lead to the methodology and corrections pages', async ({ page }) => {
+    await page.goto('./iran-conflict/');
+    const badge = page.locator('.hero-kpi-headline .provenance-badge');
+    await expect(badge).toHaveAttribute('href', /\/methodology\/$/);
+    await expect(page.locator('footer [data-footer-link="methodology"]')).toHaveAttribute('href', /\/methodology\/$/);
+    await expect(page.locator('footer [data-footer-link="corrections"]')).toHaveAttribute('href', /\/corrections\/$/);
+    for (const path of ['./methodology/', './es/methodology/', './corrections/', './es/corrections/']) {
+      const res = await page.goto(path);
+      expect(res?.status(), path).toBeLessThan(400);
+      // Scoped to the page: under `astro dev` the dev toolbar adds its own <h1>s.
+      await expect(page.locator('#main-content h1')).toBeVisible();
+    }
+    await page.goto('./methodology/');
+    await expect(page.locator('.method-tiers tbody tr')).toHaveCount(4);
+  });
+
   test('every claim shows a status, inferred as contested when the data has none', async ({ page }) => {
     await page.goto('./iran-conflict/');
     const claims = page.locator('#sec-contested .claim-card-collapsible');
