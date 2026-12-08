@@ -1020,6 +1020,16 @@ jobs:
           steps.build_check.outputs.build_ok == 'true'
         run: npx tsx scripts/stamp-provenance.ts --trackers "${{ needs.resolve.outputs.slugs }}" --pipeline update-data
 
+      - name: Dedupe event IDs
+        # Two events with one ID share a permalink, so only one gets a page.
+        # validate-tracker-data fails on them, but only in deploy.yml, after
+        # the data is on main: merge/rename them before committing. A no-op on
+        # clean data; a crash must not cost the night's data commit.
+        if: |
+          steps.build_check.outputs.build_ok == 'true'
+        continue-on-error: true
+        run: npx tsx scripts/dedupe-event-ids.ts || echo "::warning::dedupe-event-ids failed; any duplicate will fail deploy.yml's validate gate"
+
       - name: Commit and push data
         id: push_data
         if: |

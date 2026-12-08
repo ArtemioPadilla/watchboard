@@ -21,6 +21,8 @@ import {
   statSync,
 } from 'fs';
 import { computeActivity, countKpiDeltas, type ActivityIndex } from '../src/lib/activity-index.js';
+import { deriveKpis, deriveMeta } from '../src/lib/day-count.js';
+import type { KpiItem, Meta } from '../src/lib/schemas.js';
 import { join, basename, dirname } from 'path';
 
 const TRACKERS_DIR = join(process.cwd(), 'trackers');
@@ -268,13 +270,23 @@ function generate(): void {
     type: string;
   }> = [];
 
+  const buildNow = new Date();
   for (const slug of slugs) {
     const config = loadConfig(slug);
     if (config.status === 'draft') continue;
 
     const dataDir = join(TRACKERS_DIR, slug, 'data');
-    const meta: MetaData = safeReadJSON(join(dataDir, 'meta.json'), {});
-    const kpis = safeReadJSON(join(dataDir, 'kpis.json'));
+    // Day count, dateline and day-counter KPIs from startDate, as on the pages
+    // (day-count.ts): the stored values are only a fallback.
+    const meta: MetaData = deriveMeta(
+      safeReadJSON(join(dataDir, 'meta.json'), {}) as Meta,
+      config,
+      buildNow,
+    );
+    const storedKpis = safeReadJSON(join(dataDir, 'kpis.json'));
+    const kpis = Array.isArray(storedKpis)
+      ? deriveKpis(storedKpis as KpiItem[], config, buildNow)
+      : storedKpis;
     const digests: DigestEntry[] = safeReadJSON(join(dataDir, 'digests.json'));
     const timeline = loadTimeline(slug, config.eraLabel);
     const allEvents = flattenEvents(timeline);

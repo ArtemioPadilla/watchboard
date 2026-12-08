@@ -121,3 +121,11 @@ describe('site after newsletter retirement', () => {
     expect(offenders).toEqual([]);
   });
 });
+
+describe('bots after newsletter retirement', () => {
+  it('the weekly digest no longer builds or sends a newsletter', () => {
+    const wf = readFileSync(path.join(ROOT, '.github/workflows/weekly-digest.yml'), 'utf8');
+    expect(wf).not.toMatch(/newsletter/i);
+    expect(existsSync(path.join(ROOT, 'scripts/newsletter-generate.ts'))).toBe(false);
+  });
+});

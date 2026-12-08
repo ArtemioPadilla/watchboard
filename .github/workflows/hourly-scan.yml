@@ -655,39 +655,6 @@ jobs:
             console.log('Digest updated for ' + tracker);
           "
 
-      - name: Post breaking tweet — DISABLED (migrated to Bluesky)
-        # Social posting moved to Bluesky; the X credentials are stale and this
-        # step was failing every run with `ApiResponseError: 401`, which took
-        # the whole act job down with it. Everything else already posts via
-        # scripts/bluesky-post.ts (post-social-queue.yml), and weekly-digest.yml
-        # has its X block commented out — this was the last live X caller.
-        if: false && matrix.entry.type == 'update'
-        env:
-          X_API_KEY: ${{ secrets.X_API_KEY }}
-          X_API_SECRET: ${{ secrets.X_API_SECRET }}
-          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
-          TRACKER_SLUG: ${{ matrix.entry.tracker }}
-        run: |
-          if [ -f /tmp/tweet-text.txt ]; then
-            TWEET_TEXT=$(cat /tmp/tweet-text.txt)
-            export TWEET_TEXT
-            EVENT_IDS=$(cat /tmp/event-ids.txt 2>/dev/null | tr '\n' ',' | sed 's/,$//')
-            SECTIONS=$(cat /tmp/sections.txt 2>/dev/null | tr '\n' ',' | sed 's/,$//')
-            export EVENT_IDS SECTIONS
-
-            npx tsx -e "
-              import { postBreaking } from './scripts/hourly-post.js';
-              postBreaking(
-                process.env.TRACKER_SLUG!,
-                process.env.TWEET_TEXT!,
-                process.env.EVENT_IDS!.split(',').filter(Boolean),
-                process.env.SECTIONS!.split(',').filter(Boolean),
-              ).then(u => console.log('[act] Posted:', JSON.stringify(u)))
-               .catch(e => console.error('[act] Post failed:', e));
-            "
-          fi
-
       - name: Create new tracker
         if: matrix.entry.type == 'new_tracker'
         uses: anthropics/claude-code-action@v1
@@ -746,32 +713,6 @@ jobs:
             STEP 6: Decide if historical seeding is needed:
             - If this is a sudden event (earthquake, attack, etc.) write "false" to /tmp/should-seed.txt
             - If this is an ongoing situation with history write "true" to /tmp/should-seed.txt
-
-      - name: Post new tracker tweet — DISABLED (migrated to Bluesky)
-        # See "Post breaking tweet" above — X posting is retired.
-        if: false && matrix.entry.type == 'new_tracker'
-        env:
-          X_API_KEY: ${{ secrets.X_API_KEY }}
-          X_API_SECRET: ${{ secrets.X_API_SECRET }}
-          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
-          TRACKER_SLUG: ${{ matrix.entry.tracker }}
-          ENTRY_DATA: ${{ matrix.entry.data }}
-        run: |
-          SHOULD_SEED=$(cat /tmp/should-seed.txt 2>/dev/null || echo "false")
-          export SHOULD_SEED
-
-          npx tsx -e "
-            const data = JSON.parse(process.env.ENTRY_DATA!);
-            import { postNewTracker } from './scripts/hourly-post.js';
-            postNewTracker(
-              process.env.TRACKER_SLUG!,
-              data.suggestedName,
-              data.triggerEvent.summary,
-              process.env.SHOULD_SEED === 'true',
-            ).then(u => console.log('[act] Posted new tracker:', JSON.stringify(u)))
-             .catch(e => console.error('[act] Post failed:', e));
-          "
 
       - name: Repair known schema slips
         # The hourly hard-fails on a schema error and discards the whole run.
@@ -1079,6 +1020,12 @@ jobs:
             fs.writeFileSync(indexPath, JSON.stringify(pruned, null, 2));
             console.log('Index: ' + pruned.length + ' entries');
           "
+
+      - name: Dedupe event IDs
+        # Same-ID events share a permalink (only one gets a page); fix them here
+        # rather than leaving deploy.yml's validate gate to find them on main.
+        continue-on-error: true
+        run: npx tsx scripts/dedupe-event-ids.ts --tracker "$TRACKER" || echo "::warning::dedupe-event-ids failed for $TRACKER"
 
       - name: Commit and push
         env:

@@ -19,17 +19,22 @@ const mkTracker = (overrides: Partial<TrackerConfig>): TrackerConfig => ({
 
 describe('tracker-feeds', () => {
   it('returns country + region + domain feeds for a tracker', () => {
-    const tr = mkTracker({ country: 'MX', region: 'north-america', domain: 'economy' });
+    const tr = mkTracker({ country: 'MX', region: 'north-america', domain: 'science' });
     const feeds = resolveFeedsForTracker(tr);
     const urls = feeds.map((f) => f.url);
     // Country feeds present (the whole point of the registry — Mexico-specific outlets)
     expect(urls.some((u) => u.includes('animalpolitico'))).toBe(true);
-    // Domain feeds present (economy → reuters business)
-    expect(urls.some((u) => u.includes('businessNews'))).toBe(true);
+    // Domain feeds present (science → Nature)
+    expect(urls.some((u) => u.includes('nature.com'))).toBe(true);
     for (const f of feeds) {
       expect(f.url).toMatch(/^https?:\/\//);
       expect([1, 2, 3]).toContain(f.tier);
     }
+  });
+
+  it('lists no feeds.reuters.com URL (no RSS there since 2020)', () => {
+    const all = [...Object.values(COUNTRY_FEEDS), ...Object.values(REGION_FEEDS), ...Object.values(DOMAIN_FEEDS)].flat();
+    expect(all.filter((f) => f.url.includes('feeds.reuters.com'))).toEqual([]);
   });
 
   it('returns empty array when tracker has no country, region, or domain', () => {
