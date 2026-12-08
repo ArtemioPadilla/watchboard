@@ -45,13 +45,11 @@ switch or an id, never for a token.
 | `TELEGRAM_ALERT_CHAT_ID` | **set** | infra alerts go nowhere — failures become silent | 9 workflows |
 | `TELEGRAM_CHANNEL_ID` | **set** | no public channel posts | 6 workflows |
 | `BLUESKY_HANDLE` / `BLUESKY_PASSWORD` | **set** | no Bluesky posts; the daily video loses its only always-on destination, and light-scan alerts go to Telegram only | credential-canary, daily-video, light-scan, post-social-queue |
-| `X_API_KEY` / `X_API_SECRET` / `X_ACCESS_TOKEN` / `X_ACCESS_TOKEN_SECRET` | **set** | no X posts | hourly-scan, post-social-queue, weekly-digest, x-api-check |
-| `BLUESKY_HANDLE` / `BLUESKY_PASSWORD` | **set** | no Bluesky posts; the daily video loses its only always-on destination | credential-canary, daily-video, post-social-queue |
 | `X_API_KEY` / `X_API_SECRET` / `X_ACCESS_TOKEN` / `X_ACCESS_TOKEN_SECRET` | **set** | no X posts | post-social-queue, weekly-digest, x-api-check |
 | `ELEVENLABS_API_KEY` | **set** | the daily video ships **silent** with a `::warning::`, and the job turns red at the end | daily-video |
 | `PUBLIC_POSTHOG_KEY` | **set** | no analytics, and no CSP-violation reporting (it is the sink — see `src/lib/csp-report.ts`) | credential-canary, deploy |
 | `META_PAGE_ACCESS_TOKEN` | **MISSING** | Instagram Reels and Facebook stay no-op. Needs `META_IG_USER_ID` / `META_FB_PAGE_ID` as variables too | daily-video |
-| `LINKEDIN_ACCESS_TOKEN` / `LINKEDIN_ORG_ID` | **MISSING** | the weekly digest skips LinkedIn | weekly-digest |
+| `LINKEDIN_ACCESS_TOKEN` / `LINKEDIN_ORG_ID` | **MISSING**, and that is correct | nothing: no code reads them. Their only reader, `scripts/post-social.ts`, ran in no workflow and was deleted (review 2026-12, H-01); `weekly-digest.yml` mentions them only in a commented-out step | none |
 | `NEWSLETTER_SECRET` | **MISSING**, and that is correct | nothing: the newsletter is retired and no workflow reads it any more (the Worker's unsubscribe link still accepts it as a fallback signing secret) | none |
 | `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `AI_PROVIDER` | **MISSING**, and that is correct | only the legacy `backfill` path uses direct API keys. The nightly pipeline runs on OAuth. Setting these would start billing per token for no benefit | backfill |
 | `ALERTS_SECRET` | **MISSING** until the owner creates it | the light scan does not publish `alerts.json` to `push.watchboard.dev/alerts`; its "Publish alerts.json" step warns and the site keeps the static copy, which only changes on a deploy (~200 min late). Must equal the Worker secret of the same name — see "`ALERTS_SECRET`" below | light-scan |
@@ -332,7 +330,6 @@ the next slot (08:00 / 13:00 / 18:00 / 22:00 UTC) posts what you approved.
    (repo secret) so `deploy-worker.yml` can deploy the Worker that carries the
    scheduler; until then deploy it once by hand with `npx wrangler deploy`.
    `CLOUDFLARE_API_TOKEN` is now in use — do not revoke it.
-5. `LINKEDIN_*` only if you want that channel.
 
 ---
 
