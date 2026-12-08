@@ -1408,37 +1408,11 @@ jobs:
             };
             require('fs').writeFileSync('public/_metrics/runs/${FILENAME}.json', JSON.stringify(run, null, 2));
             console.log('Wrote metrics run file');
-
-            const indexPath = 'public/_metrics/index.json';
-            let index = [];
-            try { index = JSON.parse(require('fs').readFileSync(indexPath, 'utf8')); } catch {}
-            index.push({
-              file: '${FILENAME}.json',
-              timestamp: '$TIMESTAMP',
-              status: '$STATUS',
-              trackerCount: $SLUGS_JSON.length,
-              errorCount: $ERRORS.length,
-              pipeline: 'nightly',
-            });
-            const cutoff = new Date(Date.now() - 90 * 86400000).toISOString();
-            const pruned = index.filter(e => e.timestamp >= cutoff);
-            require('fs').writeFileSync(indexPath, JSON.stringify(pruned, null, 2));
-            console.log('Index: ' + pruned.length + ' entries');
-
-            // Delete orphaned run files not referenced by the pruned index
-            // (otherwise public/_metrics/runs/ grows forever).
-            const runsDir = 'public/_metrics/runs';
-            const keep = new Set(pruned.map(e => e.file));
-            let orphans = 0;
-            for (const f of require('fs').readdirSync(runsDir)) {
-              if (f.endsWith('.json') && !keep.has(f)) {
-                require('fs').unlinkSync(runsDir + '/' + f);
-                orphans++;
-                console.log('Deleted orphaned run file: ' + f);
-              }
-            }
-            console.log('Orphaned run files removed: ' + orphans);
           "
+          # Fold this run and every hourly run file not indexed yet into
+          # public/_metrics/index.json, and drop entries and run files past
+          # 90 days (H-05). The hourly act jobs write only their run files.
+          npx tsx scripts/metrics/metrics-index.ts
 
       - name: Build social queue prompt
         id: social_prompt

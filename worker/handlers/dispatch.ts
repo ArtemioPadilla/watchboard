@@ -53,12 +53,16 @@ export interface DispatchRule {
  *     `postedTo` state and serialises on the `main-commits` concurrency group,
  *     so a second run in the same slot finds nothing due and posts nothing.
  *
- * Deliberately NOT here yet, although P-02 lists them:
- *   - hourly-scan.yml and update-data.yml check out the event SHA, not main.
- *     A late GitHub schedule run that queues behind a dispatched one would
- *     triage / update from pre-run state and spend the Claude quota twice.
- *     Each needs the same early-exit guard light-scan.yml has before it can be
- *     added. (hourly-scan.yml also runs every 6 h today, not hourly.)
+ * Deliberately NOT here, although P-02 lists them:
+ *   - hourly-scan.yml needs no Worker slot: the light scan dispatches it on
+ *     demand (scripts/ci/heavy-dispatch.ts, ADR-0004), and its own `guard`
+ *     job, reading lastHeavyScan from main, skips a raced or late schedule
+ *     run. Its `schedule:` is only the fallback for when the light scan is
+ *     down.
+ *   - update-data.yml checks out the event SHA, not main. A late GitHub
+ *     schedule run that queues behind a dispatched one would update from
+ *     pre-run state and spend the Claude quota twice. It needs an early-exit
+ *     guard like light-scan.yml's before it can be added.
  */
 export const DISPATCH_RULES: readonly DispatchRule[] = [
   { workflow: 'light-scan.yml', hours: '*', minutes: [0, 15, 30, 45] },
