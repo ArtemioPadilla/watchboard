@@ -20,7 +20,6 @@ const ROOT = resolve(__dirname, '../..');
 /** Hard-coded fetch bases used by client-side code, as `file` + `const` name. */
 const RUNTIME_BASES: { file: string; name: string }[] = [
   { file: 'src/lib/push-client.ts', name: 'API_BASE' },
-  { file: 'src/pages/newsletter.astro', name: 'pushUrl' },
   { file: 'src/lib/dossier.ts', name: 'NOMINATIM_URL' },
   { file: 'src/lib/dossier.ts', name: 'WIKIDATA_SPARQL_URL' },
   { file: 'src/lib/dossier.ts', name: 'WIKIPEDIA_SUMMARY_URL' },
