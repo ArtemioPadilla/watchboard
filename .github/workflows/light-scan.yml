@@ -77,8 +77,9 @@ jobs:
     # commit step: push-state.sh's 5 attempts sleep 30-38 s in backoff alone,
     # before any pull/push time. With 5 min a slow scan left ~38 s, so the
     # push of state.alerted could be cancelled and the next run re-post
-    # alerts that already went public. Keep job >= scan + 3.
-    timeout-minutes: 8
+    # alerts that already went public. Keep job >= scan + 3, plus the 2 min
+    # of the alerts publish step that runs after the commit.
+    timeout-minutes: 10
     steps:
       # ref: main, not the run's SHA: a re-run reuses GITHUB_SHA and would not
       # see the state.alerted an earlier attempt pushed.
@@ -172,6 +173,22 @@ jobs:
             PUSH_STATE_DETAIL="light-scan state.alerted — $(git show --stat --format= HEAD | tail -1)" \
               bash scripts/ci/push-state.sh light-scan-state 5
           fi
+
+      # deploy.yml ignores public/_hourly/**, so the committed alerts.json only
+      # reached the site with the next unrelated deploy: 200 min late at the
+      # median (review 2026-12, P-08). Post it to the Worker, which serves it at
+      # push.watchboard.dev/alerts; useAlerts.ts reads that first and falls
+      # back to the static copy. After the commit, so a slow Worker can never
+      # eat the budget that lands state.alerted. Without ALERTS_SECRET this is a
+      # no-op with a ::warning::; a rejected or unverified publish turns red.
+      # The secret only lets this job replace that one document (see
+      # worker/handlers/alerts.ts for why it is not a Cloudflare API token).
+      - name: Publish alerts.json to push.watchboard.dev
+        if: always() && steps.scan.outcome == 'success'
+        timeout-minutes: 2
+        env:
+          ALERTS_SECRET: ${{ secrets.ALERTS_SECRET }}
+        run: npx tsx scripts/ci/publish-alerts.ts public/_hourly/alerts.json
 
   # ── Notify Telegram on failure (deduped: only first failure in a streak) ──
   # Light scan runs every 15 min, so naive alerting would spam. We check the
