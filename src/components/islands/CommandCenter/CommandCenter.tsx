@@ -1236,7 +1236,10 @@ const styles = {
     marginTop: 16,
     fontFamily: "'JetBrains Mono', monospace",
     fontSize: '0.5rem',
-    color: 'rgba(139,148,158,0.6)',
+    // Full-opacity muted grey (~6:1 on the dark background). At 60 % it failed
+    // WCAG AA contrast and made the axe gate flaky whenever it scanned before
+    // the globe finished loading.
+    color: '#8b949e',
     letterSpacing: '0.15em',
     textTransform: 'uppercase' as const,
   } as React.CSSProperties,

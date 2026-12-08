@@ -906,7 +906,6 @@ const styles = {
     fontSize: '0.6rem',
     color: 'var(--text-muted)',
     letterSpacing: '0.15em',
-    opacity: 0.6,
   },
   globeWrap: {
     width: '100%',
