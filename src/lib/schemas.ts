@@ -115,6 +115,14 @@ export const TimelineEventSchema = z.object({
   eventConfidence: EventConfidenceSchema.optional(),
   confidenceReason: z.string().optional(),
   lastUpdated: z.string().optional(),
+  /**
+   * Sourcing bar for high-impact events (E4-09): a breaking event or one that
+   * reports deaths without a tier ≤ 2 source or two independent sources is
+   * published as `unverified`. Computed by `src/lib/event-verification.ts`;
+   * written by `scripts/mark-unverified-events.ts`, enforced on new events by
+   * `scripts/lint-new-events.ts`. Absent = meets the bar or not high impact.
+   */
+  status: z.enum(['unverified']).optional(),
 });
 
 export const TimelineEraSchema = z.object({

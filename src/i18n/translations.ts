@@ -614,6 +614,8 @@ const en = {
   'timeline.economic': 'Economic',
   'timeline.title': 'Historical Timeline',
   'timeline.active': 'Active',
+  'timeline.unverified': 'Unverified',
+  'timeline.unverifiedHint': 'High-impact event without a tier 1-2 source or two independent sources',
 
   // Mobile feed
   'feed.refreshing': 'Refreshing...',
@@ -1328,6 +1330,8 @@ const es: TranslationKeys = {
   'timeline.economic': 'Económico',
   'timeline.title': 'Línea de Tiempo Histórica',
   'timeline.active': 'Activo',
+  'timeline.unverified': 'No verificado',
+  'timeline.unverifiedHint': 'Evento de alto impacto sin una fuente tier 1-2 ni dos fuentes independientes',
 
   'feed.refreshing': 'Actualizando...',
   'feed.releaseToRefresh': 'Suelta para actualizar',
@@ -2039,6 +2043,8 @@ const fr: TranslationKeys = {
   'timeline.economic': 'Économique',
   'timeline.title': 'Chronologie Historique',
   'timeline.active': 'Actif',
+  'timeline.unverified': 'Non vérifié',
+  'timeline.unverifiedHint': 'Événement à fort impact sans source de niveau 1-2 ni deux sources indépendantes',
 
   'feed.refreshing': 'Actualisation...',
   'feed.releaseToRefresh': 'Relâchez pour actualiser',
@@ -2750,6 +2756,8 @@ const pt: TranslationKeys = {
   'timeline.economic': 'Econômico',
   'timeline.title': 'Linha do Tempo Histórica',
   'timeline.active': 'Ativo',
+  'timeline.unverified': 'Não verificado',
+  'timeline.unverifiedHint': 'Evento de alto impacto sem fonte tier 1-2 nem duas fontes independentes',
 
   'feed.refreshing': 'Atualizando...',
   'feed.releaseToRefresh': 'Solte para atualizar',
