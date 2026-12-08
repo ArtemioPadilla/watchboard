@@ -33,6 +33,14 @@ const NARRATION_PATH = resolve(ROOT_DIR, 'src/assets/narration.mp3');
 
 type ThemeName = 'dark' | 'day';
 
+/**
+ * Exit status for "nothing new enough to brief today" (BreakingData.skipped).
+ * Not an error and not a success: daily-video.yml turns it into a `skip`
+ * output and every publishing step after the render stands down. 78 is
+ * the code GitHub's old neutral-exit convention used; far from tsx's 1.
+ */
+const SKIP_EXIT_CODE = 78;
+
 function parseCliFlags(): { mode: VideoMode; dryRun: boolean; theme: ThemeName } {
   const args = process.argv.slice(2);
   let mode: VideoMode = 'conflict';
@@ -176,6 +184,14 @@ async function main(): Promise<void> {
   } catch (err) {
     console.warn('  Failed to fetch breaking data — using sample data:', (err as Error).message);
     data = SAMPLE_DATA;
+  }
+
+  // Too little new to brief (fetch-breaking.ts MIN_ITEMS). Stop here rather
+  // than fall through to the sample-data fallback below, which would render
+  // and publish placeholder trackers as today's news.
+  if (data.skipped) {
+    console.log(`\n[skip] ${data.skipped} — no ${mode} video today.`);
+    process.exit(SKIP_EXIT_CODE);
   }
 
   // Validate data has usable trackers

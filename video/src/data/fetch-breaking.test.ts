@@ -141,34 +141,32 @@ describe('cooldownPenalty', () => {
 describe('noveltyBonus', () => {
   it('returns 10 for tracker never in history', () => {
     const history: TrackerHistory = { version: 1, entries: {} };
-    expect(noveltyBonus(todayStr(), 'new-tracker', history)).toBe(10);
+    expect(noveltyBonus('Any headline', 'new-tracker', history)).toBe(10);
   });
 
-  it('returns 20 when tracker updated after last appearance', () => {
+  it('returns 20 when the headline changed since the last appearance', () => {
     const history: TrackerHistory = {
       version: 1,
       entries: { 'test-tracker': [daysAgoStr(3)] },
     };
-    // lastUpdated is today, last appearance was 3 days ago
-    expect(noveltyBonus(todayStr(), 'test-tracker', history)).toBe(20);
+    expect(noveltyBonus('New headline', 'test-tracker', history, 'Old headline')).toBe(20);
   });
 
-  it('returns -20 when tracker NOT updated since last appearance', () => {
+  it('returns -20 when the headline is the one already shown, however fresh lastUpdated is', () => {
     const history: TrackerHistory = {
       version: 1,
-      entries: { 'test-tracker': [todayStr()] },
+      entries: { 'test-tracker': [daysAgoStr(2)] },
     };
-    // lastUpdated is 5 days ago, last appearance is today
-    expect(noveltyBonus(daysAgoStr(5), 'test-tracker', history)).toBe(-20);
+    expect(noveltyBonus('Same headline', 'test-tracker', history, 'Same headline')).toBe(-20);
   });
 
-  it('returns -20 when lastUpdated equals last appearance', () => {
-    const lastDate = daysAgoStr(2);
+  it('returns 0 when the tracker appeared but the record does not say what it said', () => {
     const history: TrackerHistory = {
       version: 1,
-      entries: { 'test-tracker': [lastDate] },
+      entries: { 'test-tracker': [daysAgoStr(2)] },
     };
-    expect(noveltyBonus(lastDate, 'test-tracker', history)).toBe(-20);
+    expect(noveltyBonus('Whatever', 'test-tracker', history)).toBe(0);
+    expect(noveltyBonus('Whatever', 'test-tracker', history, '')).toBe(0);
   });
 });
 
@@ -212,9 +210,13 @@ describe('scoreCandidate with diversity', () => {
       version: 1,
       entries: { 'test-tracker': [daysAgoStr(1)] },
     };
-    const scoreWithHistory = scoreCandidate(candidate, 'conflict', history);
+    const scoreWithHistory = scoreCandidate(
+      { ...candidate, lastShownHeadline: 'An older headline' },
+      'conflict',
+      history,
+    );
     const baseScore = scoreCandidate(candidate, 'conflict');
-    // penalty=60, novelty=20 (lastUpdated=today > yesterday), net = -40
+    // penalty=60, novelty=20 (headline changed since yesterday), net = -40
     expect(scoreWithHistory).toBe(baseScore! - 60 + 20);
   });
 
@@ -249,9 +251,13 @@ describe('scoreCandidate with diversity', () => {
       version: 1,
       entries: { 'test-tracker': [daysAgoStr(2)] },
     };
-    const scoreWithHistory = scoreCandidate(candidate, 'positive', history);
+    const scoreWithHistory = scoreCandidate(
+      { ...candidate, lastShownHeadline: 'An older headline' },
+      'positive',
+      history,
+    );
     const baseScore = scoreCandidate(candidate, 'positive');
-    // penalty=30, novelty=20 (lastUpdated=today > 2 days ago)
+    // penalty=30, novelty=20 (headline changed since 2 days ago)
     expect(scoreWithHistory).toBe(baseScore! - 30 + 20);
   });
 

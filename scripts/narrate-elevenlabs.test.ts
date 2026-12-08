@@ -25,6 +25,8 @@ import {
   leadInForCut,
   headlineFor,
   untranslatedCount,
+  trackersToSpeak,
+  NO_CONTENT_EXIT,
 } from './narrate-elevenlabs';
 
 const trackers = [
@@ -169,6 +171,21 @@ describe('speaking the language it is in', () => {
     expect(untranslatedCount(mixed, 'en')).toBe(0);
     // A tracker with no headline at all is not spoken, so it is not a fallback.
     expect(untranslatedCount([{ slug: 'e', name: 'E', headline: '' }], 'es')).toBe(0);
+  });
+
+  it('the Spanish track speaks only the trackers that have a Spanish headline', () => {
+    // Review 2026-12, V-04: every night for a month the Spanish track read
+    // three English headlines in a Spanish voice, and nobody published it.
+    expect(trackersToSpeak(mixed, 'es').map((t) => t.slug)).toEqual(['a']);
+    expect(trackersToSpeak(mixed, 'en')).toBe(mixed);
+    const t = composeNarration({ mode: 'breaking', lang: 'es', trackers: trackersToSpeak(mixed, 'es'), totalTrackers: 125, videoSeconds: 23.06 });
+    expect(t).toContain('Ataques golpean cuatro provincias');
+    expect(t).not.toContain('Drone crashes near the border');
+  });
+
+  it('with no Spanish headline at all there is no Spanish track to make', () => {
+    expect(trackersToSpeak(trackers, 'es')).toEqual([]);
+    expect(NO_CONTENT_EXIT).toBe(4);
   });
 
   it('composes the Spanish brief from the Spanish headlines', () => {

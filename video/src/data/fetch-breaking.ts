@@ -6,8 +6,18 @@
  *   - "conflict" (default): prioritizes breaking news, recent updates, conflict trackers
  *   - "positive": prioritizes trackers with tone="progress"
  *
+ * Freshness rules (both modes, see `exclusionReason`):
+ *   - A headline already shown in either brief in the last HEADLINE_DEDUP_DAYS
+ *     days is excluded (it was 3 days, so every headline returned on day 4)
+ *   - A tracker not updated within MAX_AGE_HOURS[mode] is excluded
+ *   - A headline that carries its own date ("Nov 14: …") is excluded once that
+ *     date is more than MAX_DATED_HEADLINE_HOURS old
+ *   - Progress brief only: a headline that reports a setback ("…Fails Phase 3")
+ *     is excluded — the filter used to be the tracker's tone, not the headline's
+ *   - Fewer than MIN_ITEMS[mode] usable items → the day is skipped, not padded
+ *
  * Diversity rules (conflict mode):
- *   - Trackers that appeared in the last 3 days receive a recency penalty (-40)
+ *   - Trackers that appeared recently receive a decaying cooldown penalty
  *   - Max 2 trackers from the same domain in the final top 3 (domain diversity pick)
  *
  * Usage: npx tsx video/src/data/fetch-breaking.ts
@@ -21,6 +31,7 @@ import { SAMPLE_DATA, type BreakingData, type BreakingTracker } from './types.js
 const TRACKERS_DIR = resolve(import.meta.dirname ?? '.', '../../../trackers');
 const OUTPUT_PATH = resolve(import.meta.dirname ?? '.', './breaking.json');
 const SOCIAL_DIR = resolve(import.meta.dirname ?? '.', '../../../public/_social');
+const DAILY_LOG_PATH = resolve(import.meta.dirname ?? '.', '../../state/daily-log.json');
 
 // ── Tracker diversity state ──────────────────────────────────────────
 /**
@@ -105,17 +116,229 @@ export function cooldownPenalty(slug: string, history: TrackerHistory): number {
   return 3; // 5+ days ago
 }
 
-export function noveltyBonus(lastUpdated: string, slug: string, history: TrackerHistory): number {
+/**
+ * Reward a tracker for having something new to say since it was last shown.
+ *
+ * "New" is the headline changing. It used to be `meta.lastUpdated` moving past
+ * the last appearance — but the nightly bumps `lastUpdated` whether or not the
+ * hero headline changed, so sudan-conflict won +20 "novelty" for the same
+ * headline it had carried for a month, and came back every fourth day.
+ *
+ *   never shown (no history, no record)      → +10
+ *   shown, and the headline is different     → +20
+ *   shown with the same headline             → −20
+ *   shown, but what it said is not recorded  →   0 (no reward for novelty nobody can see)
+ */
+export function noveltyBonus(
+  headline: string,
+  slug: string,
+  history: TrackerHistory,
+  lastShownHeadline?: string,
+): number {
   const dates = history.entries[slug];
-  if (!dates || dates.length === 0) return 10; // never appeared
+  const inHistory = Boolean(dates && dates.length > 0);
+  if (!inHistory && lastShownHeadline === undefined) return 10;
+  if (!lastShownHeadline) return 0;
+  return sameHeadline(headline, lastShownHeadline) ? -20 : 20;
+}
 
-  const sorted = [...dates].sort().reverse();
-  const lastAppearance = sorted[0];
+// ── Headline freshness (review 2026-12, V-01) ────────────────────────
+/**
+ * How long a headline counts as "already shown". 14 days, in either brief.
+ *
+ * It was 3. Over 2026-11-08 → 12-07, 41 of 93 breaking slots repeated a
+ * headline, on a period of exactly four days: the day after it fell out of the
+ * window. "Britain Sanctions Sudanese Commanders…" went out seven times.
+ */
+export const HEADLINE_DEDUP_DAYS = 14;
 
-  // Normalize to YYYY-MM-DD for safe string comparison (lastUpdated may be ISO datetime)
-  const lastUpdatedDay = lastUpdated.slice(0, 10);
-  if (lastUpdatedDay > lastAppearance) return 20; // updated since last video
-  return -20; // not updated since last appearance
+/**
+ * Oldest `meta.lastUpdated` a tracker may have and still be in the brief.
+ * The breaking brief is today's news: 72 h. The progress brief draws on 13
+ * trackers that update weekly at best, so 14 days — and it used to accept 90.
+ */
+export const MAX_AGE_HOURS: Record<VideoMode, number> = { conflict: 72, positive: 14 * 24 };
+
+/** A headline that names its own date ("Nov 14: Starship…") is stale once that date is this old. */
+export const MAX_DATED_HEADLINE_HOURS = 72;
+
+/**
+ * Fewer usable items than this and the brief is skipped rather than padded
+ * with a stale or repeated one. The progress brief publishes two or nothing.
+ */
+export const MIN_ITEMS: Record<VideoMode, number> = { conflict: 1, positive: 2 };
+
+/** Compare headlines as a reader would: case, quotes, punctuation and spacing do not make a headline new. */
+export function normalizeHeadline(headline: string): string {
+  return headline
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\u2018\u2019\u201B\u2032]/g, "'")
+    .replace(/[^\p{L}\p{N}' ]+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function sameHeadline(a: string, b: string): boolean {
+  return normalizeHeadline(a) === normalizeHeadline(b);
+}
+
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const DATED_PREFIX = /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?\s*[:\u2014\u2013]/i;
+
+/**
+ * Age in days of the date a headline carries in front ("Nov 14: …",
+ * "Oct 9, 2026 — …"), or null when it carries none. A prefix without a year
+ * is read as the most recent such date that is not in the future.
+ */
+export function datedHeadlineAgeDays(headline: string, now: Date = new Date()): number | null {
+  const m = headline.trim().match(DATED_PREFIX);
+  if (!m) return null;
+  const month = MONTHS.indexOf(m[1].slice(0, 3).toLowerCase());
+  const day = Number(m[2]);
+  if (month < 0 || day < 1 || day > 31) return null;
+  const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  let year = m[3] ? Number(m[3]) : now.getUTCFullYear();
+  let then = Date.UTC(year, month, day);
+  if (!m[3] && then > todayUtc) then = Date.UTC(--year, month, day);
+  return Math.floor((todayUtc - then) / 86_400_000);
+}
+
+/**
+ * A headline that reports a setback. The progress brief filtered on the
+ * tracker's tone, so "BioNTech mRNA Cancer Vaccine Fails Phase 3 Trial" went
+ * out seven times under "✅ … Science doesn't take days off".
+ *
+ * Verb forms only: a word right after "of" or "despite" is a noun phrase about
+ * the past ("Tesla Unveils New Roadster After Nine Years of Delays"), not news
+ * of a setback.
+ */
+const SETBACK = /(?<!\b(?:of|despite)\s)\b(fail(s|ed|ure|ures)?|halt(s|ed)?|delay(s|ed)?|postpone(s|d)?|cancel(s|led|ed)?|suspend(s|ed)?|scrap(s|ped)?|abandon(s|ed)?|setbacks?|collapse(s|d)?|crash(es|ed)?|explode(s|d)?|recall(s|ed)?|dies|died|killed|shut(s)? down)\b/i;
+
+export function isSetbackHeadline(headline: string): boolean {
+  return SETBACK.test(headline);
+}
+
+/** One earlier brief, reduced to what dedup needs: when, and which headline each tracker showed. */
+export interface ShownRecord {
+  date: string;
+  headlines: Record<string, string>;
+}
+
+export interface ShownHeadlines {
+  /** Every normalized headline shown inside the window, any tracker, either brief. */
+  all: Set<string>;
+  /** The most recent headline each tracker showed inside the window ('' when the record did not say). */
+  lastBySlug: Map<string, { daysAgo: number; headline: string }>;
+}
+
+function daysBetween(fromDay: string, toDay: string): number {
+  return Math.round((Date.parse(`${toDay}T00:00:00Z`) - Date.parse(`${fromDay}T00:00:00Z`)) / 86_400_000);
+}
+
+/**
+ * What the briefs said in the `windowDays` days before `today` (today itself
+ * excluded: a re-run of today's job must pick what it picked the first time).
+ */
+export function collectShownHeadlines(
+  records: ShownRecord[],
+  today: string,
+  windowDays: number = HEADLINE_DEDUP_DAYS,
+): ShownHeadlines {
+  const all = new Set<string>();
+  const lastBySlug = new Map<string, { daysAgo: number; headline: string }>();
+  for (const r of records) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date)) continue;
+    const daysAgo = daysBetween(r.date, today);
+    if (daysAgo < 1 || daysAgo > windowDays) continue;
+    for (const [slug, raw] of Object.entries(r.headlines)) {
+      const headline = typeof raw === 'string' ? raw.trim() : '';
+      if (headline) all.add(normalizeHeadline(headline));
+      const prev = lastBySlug.get(slug);
+      // The most recent appearance wins; on the same day, the one that says something.
+      if (!prev || daysAgo < prev.daysAgo || (daysAgo === prev.daysAgo && !prev.headline && headline)) {
+        lastBySlug.set(slug, { daysAgo, headline });
+      }
+    }
+  }
+  return { all, lastBySlug };
+}
+
+/**
+ * Every earlier brief this checkout knows about: the post records of both
+ * briefs (`video-post-<date>.json`, `video-post-progress-<date>.json`) and the
+ * breaking brief's `daily-log.json`, which survives a post that never wrote
+ * its record. Unreadable files are skipped; a missing directory is no history.
+ */
+export function loadShownRecords(
+  socialDir: string = SOCIAL_DIR,
+  dailyLogPath: string = DAILY_LOG_PATH,
+): ShownRecord[] {
+  const out: ShownRecord[] = [];
+  if (existsSync(socialDir)) {
+    for (const file of readdirSync(socialDir)) {
+      const m = file.match(/^video-post-(?:progress-)?(\d{4}-\d{2}-\d{2})\.json$/);
+      if (!m) continue;
+      try {
+        const post = JSON.parse(readFileSync(join(socialDir, file), 'utf-8'));
+        if (post?.trackerHeadlines && typeof post.trackerHeadlines === 'object') {
+          out.push({ date: m[1], headlines: post.trackerHeadlines as Record<string, string> });
+        } else if (Array.isArray(post?.trackerSlugs)) {
+          // Legacy record: who appeared, not what they said.
+          out.push({ date: m[1], headlines: Object.fromEntries(post.trackerSlugs.map((s: string) => [s, ''])) });
+        }
+      } catch {
+        // skip malformed files
+      }
+    }
+  }
+  if (existsSync(dailyLogPath)) {
+    try {
+      const log = JSON.parse(readFileSync(dailyLogPath, 'utf-8'));
+      if (Array.isArray(log)) {
+        for (const entry of log) {
+          if (typeof entry?.date !== 'string' || !Array.isArray(entry.items)) continue;
+          const headlines: Record<string, string> = {};
+          for (const item of entry.items) {
+            if (typeof item?.slug === 'string') headlines[item.slug] = typeof item.headline === 'string' ? item.headline : '';
+          }
+          out.push({ date: entry.date, headlines });
+        }
+      }
+    } catch {
+      // an unreadable log is no history, not a failed render
+    }
+  }
+  return out;
+}
+
+/**
+ * Why a tracker may not appear in today's brief, or null when it may.
+ * Pure: the clock and the history are arguments.
+ */
+export function exclusionReason(
+  c: { headline: string; lastUpdated: string },
+  mode: VideoMode,
+  shown: ShownHeadlines,
+  now: Date = new Date(),
+): string | null {
+  const headline = c.headline.trim();
+  if (headline && shown.all.has(normalizeHeadline(headline))) {
+    return `headline already shown in the last ${HEADLINE_DEDUP_DAYS} days`;
+  }
+  const updated = Date.parse(c.lastUpdated);
+  const ageHours = Number.isNaN(updated) ? Infinity : (now.getTime() - updated) / 3_600_000;
+  if (ageHours > MAX_AGE_HOURS[mode]) {
+    return `not updated in the last ${MAX_AGE_HOURS[mode]} h (lastUpdated ${c.lastUpdated})`;
+  }
+  const datedAge = datedHeadlineAgeDays(headline, now);
+  if (datedAge !== null && datedAge * 24 > MAX_DATED_HEADLINE_HOURS) {
+    return `headline is dated ${datedAge} days ago`;
+  }
+  if (mode === 'positive' && isSetbackHeadline(headline)) {
+    return 'headline reports a setback, not progress';
+  }
+  return null;
 }
 
 export type VideoMode = 'conflict' | 'positive';
@@ -162,6 +385,8 @@ export interface ScoredCandidate {
   temporal?: string;
   tags?: string[];
   dayCount: number;
+  /** What this tracker's headline said the last time a brief showed it, if a record says. */
+  lastShownHeadline?: string;
 }
 
 function parseKpiNumericValue(raw: string): number {
@@ -238,8 +463,8 @@ function looksLikeImageUrl(url: string): boolean {
   return false;
 }
 
-function findThumbnailUrls(slug: string): string[] {
-  const eventsDir = join(TRACKERS_DIR, slug, 'data', 'events');
+function findThumbnailUrls(slug: string, trackersDir: string = TRACKERS_DIR): string[] {
+  const eventsDir = join(trackersDir, slug, 'data', 'events');
   if (!existsSync(eventsDir)) return [];
 
   const eventFiles = readdirSync(eventsDir)
@@ -286,62 +511,6 @@ function daysSince(dateStr: string): number {
   const then = new Date(dateStr).getTime();
   const now = Date.now();
   return Math.max(0, Math.floor((now - then) / 86_400_000));
-}
-
-/**
- * Reads recent video post records and returns a map of
- * slug → { daysAgo, headline } for the most recent appearance of each tracker.
- *
- * Used to penalize trackers whose headline hasn't changed since last appearance
- * (i.e., no new content), while allowing a tracker to appear again if its
- * heroHeadline is different (new update).
- */
-function loadRecentVideoHistory(
-  lookbackDays: number = 3,
-): Map<string, { daysAgo: number; headline: string }> {
-  const result = new Map<string, { daysAgo: number; headline: string }>();
-
-  if (!existsSync(SOCIAL_DIR)) return result;
-
-  const today = new Date();
-
-  for (let i = 1; i <= lookbackDays; i++) {
-    const d = new Date(today);
-    d.setUTCDate(d.getUTCDate() - i);
-    const dateStr = d.toISOString().split('T')[0];
-
-    for (const prefix of ['video-post', 'video-post-progress']) {
-      const filePath = join(SOCIAL_DIR, `${prefix}-${dateStr}.json`);
-      if (!existsSync(filePath)) continue;
-
-      try {
-        const post = JSON.parse(readFileSync(filePath, 'utf-8'));
-
-        // Prefer explicit trackerHeadlines map: { slug: headline }
-        if (post.trackerHeadlines && typeof post.trackerHeadlines === 'object') {
-          for (const [slug, headline] of Object.entries(post.trackerHeadlines)) {
-            if (!result.has(slug)) {
-              result.set(slug, { daysAgo: i, headline: headline as string });
-            }
-          }
-          continue;
-        }
-
-        // Legacy fallback: trackerSlugs without headlines — record slug only
-        if (Array.isArray(post.trackerSlugs)) {
-          for (const slug of post.trackerSlugs) {
-            if (!result.has(slug)) {
-              result.set(slug, { daysAgo: i, headline: '' });
-            }
-          }
-        }
-      } catch {
-        // skip malformed files
-      }
-    }
-  }
-
-  return result;
 }
 
 /**
@@ -454,15 +623,16 @@ export function scoreCandidate(
     }
 
     let score = 50; // tone match bonus (always awarded since we passed the check)
+    // Anything older than MAX_AGE_HOURS.positive (14 days) never gets here:
+    // exclusionReason drops it. This used to score up to 90 days.
     if (age <= 7) score += 30;
-    else if (age <= 30) score += 15;
-    else if (age <= 90) score += 5;
+    else if (age <= 14) score += 15;
     if (candidate.temporal === 'live') score += 20;
     if (candidate.breaking) score += 15;
     if (candidate.dayCount > 1000) score += 5;
     if (history) {
       const penalty = cooldownPenalty(candidate.tracker.slug, history);
-      const novelty = noveltyBonus(candidate.lastUpdated, candidate.tracker.slug, history);
+      const novelty = noveltyBonus(candidate.tracker.headline, candidate.tracker.slug, history, candidate.lastShownHeadline);
       score = Math.max(0, score - penalty + novelty);
     }
     return score;
@@ -485,7 +655,7 @@ export function scoreCandidate(
   if (today) score += escalationScore(candidate.tracker.slug, today).bonus;
   if (history) {
     const penalty = cooldownPenalty(candidate.tracker.slug, history);
-    const novelty = noveltyBonus(candidate.lastUpdated, candidate.tracker.slug, history);
+    const novelty = noveltyBonus(candidate.tracker.headline, candidate.tracker.slug, history, candidate.lastShownHeadline);
     score = Math.max(0, score - penalty + novelty);
   }
 
@@ -493,9 +663,9 @@ export function scoreCandidate(
 }
 
 /** Newest digest date and its sections, so the video's activity matches the homepage's. */
-function loadDigestInputs(slug: string): { latestDigestDate: string | null; sectionsUpdatedCount: number } {
+function loadDigestInputs(slug: string, trackersDir: string = TRACKERS_DIR): { latestDigestDate: string | null; sectionsUpdatedCount: number } {
   try {
-    const digests = JSON.parse(readFileSync(join(TRACKERS_DIR, slug, 'data', 'digests.json'), 'utf-8'));
+    const digests = JSON.parse(readFileSync(join(trackersDir, slug, 'data', 'digests.json'), 'utf-8'));
     const d = Array.isArray(digests) ? digests[0] : null;
     return { latestDigestDate: typeof d?.date === 'string' ? d.date : null, sectionsUpdatedCount: Array.isArray(d?.sectionsUpdated) ? d.sectionsUpdated.length : 0 };
   } catch {
@@ -504,8 +674,8 @@ function loadDigestInputs(slug: string): { latestDigestDate: string | null; sect
 }
 
 /** Events of the last 60 daily files, enough for any activity window. */
-function loadRecentEventsForActivity(slug: string): { date: string; sources?: { tier: number }[] }[] {
-  const eventsDir = join(TRACKERS_DIR, slug, 'data', 'events');
+function loadRecentEventsForActivity(slug: string, trackersDir: string = TRACKERS_DIR): { date: string; sources?: { tier: number }[] }[] {
+  const eventsDir = join(trackersDir, slug, 'data', 'events');
   if (!existsSync(eventsDir)) return [];
   const out: { date: string; sources?: { tier: number }[] }[] = [];
   for (const file of readdirSync(eventsDir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse().slice(0, 60)) {
@@ -551,8 +721,8 @@ export function isTranslationCurrent(
   return es >= en - toleranceMs;
 }
 
-function loadTrackerBreaking(slug: string): LoadedTrackerData | null {
-  const trackerDir = join(TRACKERS_DIR, slug);
+function loadTrackerBreaking(slug: string, trackersDir: string = TRACKERS_DIR): LoadedTrackerData | null {
+  const trackerDir = join(trackersDir, slug);
   const configPath = join(trackerDir, 'tracker.json');
   const metaPath = join(trackerDir, 'data', 'meta.json');
   const kpisPath = join(trackerDir, 'data', 'kpis.json');
@@ -619,7 +789,7 @@ function loadTrackerBreaking(slug: string): LoadedTrackerData | null {
     const lat = config.map?.center?.lat ?? 0;
     const lng = config.map?.center?.lon ?? 0;
 
-    const thumbnailUrls = findThumbnailUrls(slug);
+    const thumbnailUrls = findThumbnailUrls(slug, trackersDir);
 
     const tracker: BreakingTracker = {
       slug: config.slug,
@@ -649,11 +819,11 @@ function loadTrackerBreaking(slug: string): LoadedTrackerData | null {
       tags: config.tags,
       dayCount: meta.dayCount ?? 0,
       activity: computeActivity({
-        events: loadRecentEventsForActivity(slug),
+        events: loadRecentEventsForActivity(slug, trackersDir),
         breaking: meta.breaking === true,
         lastUpdated: meta.lastUpdated ?? null,
         kpiDeltaCount: countKpiDeltas(kpisForActivity),
-        ...loadDigestInputs(slug),
+        ...loadDigestInputs(slug, trackersDir),
         temporal: config.temporal,
         updateIntervalDays: config.updateIntervalDays,
       }).score,
@@ -707,13 +877,21 @@ function pickWithDiversity(scored: ScoredCandidate[], mode: VideoMode): ScoredCa
 export interface FetchBreakingOptions {
   mode?: VideoMode;
   dryRun?: boolean;
+  /** Overrides for tests: where trackers and earlier briefs live, and the clock. */
+  trackersDir?: string;
+  socialDir?: string;
+  dailyLogPath?: string;
+  now?: Date;
 }
 
 export function fetchBreakingData(options: FetchBreakingOptions = {}): BreakingData {
   const mode = options.mode ?? 'conflict';
   const dryRun = options.dryRun ?? false;
+  const now = options.now ?? new Date();
+  const today = now.toISOString().split('T')[0];
+  const trackersDir = options.trackersDir ?? TRACKERS_DIR;
 
-  if (!existsSync(TRACKERS_DIR)) {
+  if (!existsSync(trackersDir)) {
     console.warn('Trackers directory not found, using sample data.');
     return SAMPLE_DATA;
   }
@@ -721,31 +899,23 @@ export function fetchBreakingData(options: FetchBreakingOptions = {}): BreakingD
   // Load tracker diversity history (cooldown decay + novelty bonus)
   const trackerHistory = loadHistory();
 
-  // Load recent video history for headline-based deduplication
-  const recentHistory = loadRecentVideoHistory(3);
-  if (recentHistory.size > 0) {
-    const histList = [...recentHistory.entries()]
-      .map(([s, v]) => `${s}(${v.daysAgo}d ago)`)
-      .join(', ');
-    console.log(`[diversity] Recent tracker history (last 3 days): ${histList}`);
-  }
+  // What both briefs said in the last HEADLINE_DEDUP_DAYS days
+  const shown = collectShownHeadlines(loadShownRecords(options.socialDir, options.dailyLogPath), today);
+  console.log(
+    `[dedup] ${shown.all.size} headlines shown in the last ${HEADLINE_DEDUP_DAYS} days ` +
+      `across ${shown.lastBySlug.size} trackers`,
+  );
 
-  const slugs = readdirSync(TRACKERS_DIR, { withFileTypes: true })
+  const slugs = readdirSync(trackersDir, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .map((d) => d.name);
 
   const scored: ScoredCandidate[] = [];
+  const excluded: string[] = [];
 
   for (const slug of slugs) {
-    const loaded = loadTrackerBreaking(slug);
+    const loaded = loadTrackerBreaking(slug, trackersDir);
     if (!loaded) continue;
-
-    // Headline deduplication: exclude trackers whose headline hasn't changed since last video
-    const priorVideo = recentHistory.get(slug);
-    const currentHeadline = loaded.tracker.headline ?? '';
-    if (priorVideo !== undefined && priorVideo.headline !== '' && priorVideo.headline === currentHeadline) {
-      continue; // same headline as a previous video — nothing new to show
-    }
 
     const candidate: ScoredCandidate = {
       tracker: loaded.tracker,
@@ -758,10 +928,25 @@ export function fetchBreakingData(options: FetchBreakingOptions = {}): BreakingD
       tags: loaded.tags,
       dayCount: loaded.dayCount,
       activity: loaded.activity,
+      lastShownHeadline: shown.lastBySlug.get(slug)?.headline,
     };
 
     const calculatedScore = scoreCandidate(candidate, mode, trackerHistory);
-    if (calculatedScore === null) continue; // excluded by mode filter
+    if (calculatedScore === null) continue; // excluded by mode filter (tone)
+
+    // Repeated, stale, self-dated or (progress) setback headlines never reach
+    // the ranking — a penalty only works while something better exists, and
+    // on a thin day the repeat used to win anyway.
+    const reason = exclusionReason(
+      { headline: loaded.tracker.headline ?? '', lastUpdated: loaded.lastUpdated },
+      mode,
+      shown,
+      now,
+    );
+    if (reason) {
+      excluded.push(`${slug}: ${reason}`);
+      continue;
+    }
 
     candidate.score = calculatedScore;
     scored.push(candidate);
@@ -774,15 +959,12 @@ export function fetchBreakingData(options: FetchBreakingOptions = {}): BreakingD
   });
 
   if (dryRun) {
-    const today = new Date().toISOString().split('T')[0];
     const modeLabel = mode.toUpperCase();
     console.log(`\n=== ${modeLabel} mode (${today}) — top 10 before diversity pick ===`);
     for (let i = 0; i < Math.min(scored.length, 10); i++) {
       const c = scored[i];
-      const prior = recentHistory.get(c.tracker.slug);
-      const recentFlag = prior
-        ? ` ✅ updated since last appearance (${prior.daysAgo}d ago)`
-        : '';
+      const prior = shown.lastBySlug.get(c.tracker.slug);
+      const recentFlag = prior ? ` (last shown ${prior.daysAgo}d ago, new headline)` : '';
       console.log(`${i + 1}. ${c.tracker.icon} ${c.tracker.name} — score: ${c.score}${recentFlag}`);
       console.log(`   Domain: ${c.domain ?? 'n/a'} | Updated: ${c.lastUpdated} | Breaking: ${c.breaking}`);
       console.log(`   Headline: ${c.tracker.headline}`);
@@ -791,6 +973,14 @@ export function fetchBreakingData(options: FetchBreakingOptions = {}): BreakingD
     if (scored.length === 0) {
       console.log('  No trackers matched this mode.\n');
     }
+    if (excluded.length > 0) {
+      console.log(`=== EXCLUDED (${excluded.length}) ===`);
+      for (const line of excluded) console.log(`  ${line}`);
+      console.log('');
+    }
+  } else if (excluded.length > 0) {
+    console.log(`[dedup] excluded ${excluded.length} candidates:`);
+    for (const line of excluded) console.log(`  ${line}`);
   }
 
   const top3candidates = pickWithDiversity(scored, mode);
@@ -804,9 +994,15 @@ export function fetchBreakingData(options: FetchBreakingOptions = {}): BreakingD
     console.log('');
   }
 
-  if (top3.length === 0) {
-    console.warn('No active trackers found, using sample data.');
-    return SAMPLE_DATA;
+  // Too little that is new: skip the day rather than pad the brief with a
+  // repeat — or, as this used to do with zero trackers, with SAMPLE_DATA,
+  // which would have gone out to the public channels as if it were news.
+  if (top3.length < MIN_ITEMS[mode]) {
+    const skipped =
+      `${top3.length} usable ${mode === 'positive' ? 'progress' : 'breaking'} item(s), ` +
+      `fewer than the ${MIN_ITEMS[mode]} this brief needs`;
+    console.warn(`[skip] ${skipped} — no video today`);
+    return { date: today, trackers: [], totalTrackers: scored.length, skipped };
   }
 
   // Persist tracker history so cooldown/novelty state survives across runs
@@ -814,7 +1010,6 @@ export function fetchBreakingData(options: FetchBreakingOptions = {}): BreakingD
     saveUsedTrackers(top3candidates.map((c) => c.tracker.slug));
   }
 
-  const today = new Date().toISOString().split('T')[0];
   return { date: today, trackers: top3, totalTrackers: scored.length };
 }
 
