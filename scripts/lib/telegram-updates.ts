@@ -18,6 +18,7 @@
  * ops chat by the caller-supplied `alert` (scripts/ci/ops-alert.sh).
  */
 import { classifyTelegramResponse, type TelegramOutcome } from './telegram-video.js';
+import { disclosureLine } from '../../src/lib/ai-disclosure.js';
 
 export const BASE_URL = 'https://watchboard.dev';
 /** Pipelines whose breaking digests are hourly tracker updates. */
@@ -160,7 +161,8 @@ export function formatUpdateMessage(update: HourlyUpdate, tracker: Pick<TrackerL
     '',
     ...(kpis.length ? [escapeHtml(`📊 ${kpis.join(' · ')}`), ''] : []),
     `🔗 <a href="${trackerUrl(tracker.slug)}">Timeline, sources and context on Watchboard</a>`,
-    '<i>AI-generated summary. Check the sources on the tracker page.</i>',
+    // E6-01: the one AI label line, linking to the methodology page.
+    disclosureLine({ format: 'html' }),
     '',
     `#Watchboard${domainTag ? ` #${domainTag}` : ''}`,
   ];
