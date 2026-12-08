@@ -3,8 +3,9 @@
  *
  * Produces a 1200x630 PNG per non-draft tracker at build time using satori (SVG)
  * and @resvg/resvg-js (PNG). The card features an earth-texture background cropped
- * to the tracker's geographic region, news photo polaroids, KPI panels, and
- * WATCHBOARD branding on a dark cinematic overlay.
+ * to the tracker's geographic region, KPI panels, and WATCHBOARD branding on a
+ * dark cinematic overlay. Every input is a file in this repository: the build
+ * makes no network request here (see "No remote images" below).
  *
  * IMPORTANT: satori requires every <div> to have explicit `display: 'flex'`.
  * The `el()` helper below enforces this constraint automatically.
@@ -27,7 +28,6 @@ import sharp from 'sharp';
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { loadTrackerData } from '../../lib/data';
 import type { TrackerConfig } from '../../lib/tracker-config';
-import type { TrackerData } from '../../lib/data';
 
 // ── Worker-based resvg renderer ──
 // Runs @resvg/resvg-js in an isolated Worker thread so a native segfault
@@ -199,79 +199,17 @@ async function processEarthBackground(
   return dataUri;
 }
 
-// ── Thumbnail fetching ──
-// Fetches remote image, converts to PNG via sharp for satori compatibility.
-async function fetchThumbnailBase64(url: string): Promise<string | null> {
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 5000);
-    const res = await fetch(url, { signal: controller.signal });
-    clearTimeout(timeout);
-    if (!res.ok) return null;
-    const rawBuf = Buffer.from(await res.arrayBuffer());
-    // Convert to PNG — satori does not reliably handle webp/avif data URIs
-    const pngBuf = await sharp(rawBuf).resize(220, 160, { fit: 'cover' }).png().toBuffer();
-    return `data:image/png;base64,${pngBuf.toString('base64')}`;
-  } catch {
-    return null;
-  }
-}
-
-// ── Extract thumbnail URLs from timeline data ──
-function extractThumbnails(data: TrackerData, max: number): string[] {
-  const urls: string[] = [];
-  const seen = new Set<string>();
-  for (let i = data.timeline.length - 1; i >= 0 && urls.length < max; i--) {
-    const era = data.timeline[i];
-    for (let j = era.events.length - 1; j >= 0 && urls.length < max; j--) {
-      const evt = era.events[j];
-      for (const m of evt.media ?? []) {
-        if (m.thumbnail && !seen.has(m.thumbnail)) {
-          seen.add(m.thumbnail);
-          urls.push(m.thumbnail);
-          if (urls.length >= max) break;
-        }
-      }
-    }
-  }
-  return urls;
-}
-
-// ── Photo layout positions based on count ──
-interface PhotoLayout {
-  x: number;
-  y: number;
-  rotation: number;
-}
-
-function getPhotoLayouts(count: number): PhotoLayout[] {
-  const rotations = [-4, 3, -2, 5];
-  if (count === 4) {
-    return [
-      { x: 540, y: 80, rotation: rotations[0] },
-      { x: 780, y: 100, rotation: rotations[1] },
-      { x: 580, y: 300, rotation: rotations[2] },
-      { x: 820, y: 320, rotation: rotations[3] },
-    ];
-  }
-  if (count === 3) {
-    return [
-      { x: 560, y: 90, rotation: rotations[0] },
-      { x: 800, y: 120, rotation: rotations[1] },
-      { x: 660, y: 310, rotation: rotations[2] },
-    ];
-  }
-  if (count === 2) {
-    return [
-      { x: 600, y: 100, rotation: rotations[0] },
-      { x: 780, y: 280, rotation: rotations[1] },
-    ];
-  }
-  if (count === 1) {
-    return [{ x: 700, y: 160, rotation: rotations[0] }];
-  }
-  return [];
-}
+// ── No remote images ──
+// This card used to download up to four event thumbnails per tracker from
+// third-party hosts and decode them with sharp inside the build process:
+// untrusted bytes into libvips/libheif in the main process, 5 s timeouts on
+// slow hosts, and a card that depended on who answered. Three of the four CI
+// builds that died with exit 134 (glibc heap corruption: "unaligned tcache
+// chunk", "double free or corruption") died in this phase, two of them right
+// after a thumbnail timed out — the probable cause (docs/reviews/2026-12,
+// BX-01). The card is now built only from files in this repository: the earth
+// texture below and the bundled font. Do not add a fetch here; if photos come
+// back, they must come from a backfill that stores them in the repo.
 
 // ── KPI data shape ──
 interface KpiData {
@@ -285,7 +223,6 @@ function buildCardMarkup(
   config: TrackerConfig,
   kpis: KpiData[],
   bgDataUri: string | null,
-  photoDataUris: string[],
 ): SatoriNode {
   const accentColor = config.color || '#58a6ff';
   const isLive = config.temporal === 'live';
@@ -386,41 +323,6 @@ function buildCardMarkup(
       [],
     ),
   );
-
-  // ── Photo polaroids (right side) ──
-  const layouts = getPhotoLayouts(photoDataUris.length);
-  for (let i = 0; i < photoDataUris.length; i++) {
-    const layout = layouts[i];
-    const photoUri = photoDataUris[i];
-    // Outer div = white border polaroid effect
-    children.push(
-      el(
-        {
-          position: 'absolute',
-          left: `${layout.x}px`,
-          top: `${layout.y}px`,
-          width: '226px',
-          height: '166px',
-          backgroundColor: '#ffffff',
-          padding: '3px',
-          transform: `rotate(${layout.rotation}deg)`,
-          border: '2px solid rgba(0,0,0,0.3)',
-        },
-        [
-          el(
-            {
-              width: '220px',
-              height: '160px',
-              backgroundImage: `url(${photoUri})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-            },
-            [],
-          ),
-        ],
-      ),
-    );
-  }
 
   // ── Left content panel ──
   const leftContentChildren: SatoriNode[] = [];
@@ -681,7 +583,6 @@ export const GET: APIRoute = async ({ props }) => {
   const config = props.config as TrackerConfig;
 
   let kpis: KpiData[] = [];
-  let photoDataUris: string[] = [];
   let bgDataUri: string | null = null;
 
   try {
@@ -691,13 +592,8 @@ export const GET: APIRoute = async ({ props }) => {
       value: k.value,
       color: k.color,
     }));
-
-    // Extract and fetch thumbnails
-    const thumbnailUrls = extractThumbnails(data, 4);
-    const fetched = await Promise.all(thumbnailUrls.map(fetchThumbnailBase64));
-    photoDataUris = fetched.filter((uri): uri is string => uri !== null);
   } catch {
-    // Data loading failure is non-fatal; card renders without KPIs or photos
+    // Data loading failure is non-fatal; card renders without KPIs
   }
 
   // Process earth texture background if tracker has map bounds
@@ -725,7 +621,7 @@ export const GET: APIRoute = async ({ props }) => {
     },
   ];
 
-  let markup = buildCardMarkup(config, kpis, bgDataUri, photoDataUris);
+  let markup = buildCardMarkup(config, kpis, bgDataUri);
 
   let svg: string;
   try {
@@ -735,9 +631,9 @@ export const GET: APIRoute = async ({ props }) => {
       fonts,
     });
   } catch (err) {
-    // Fallback: render a minimal card without photos or background
+    // Fallback: render a minimal card without the background
     console.error(`[og] satori failed for ${config.slug}, retrying minimal:`, err);
-    markup = buildCardMarkup(config, kpis, null, []);
+    markup = buildCardMarkup(config, kpis, null);
     svg = await satori(markup as unknown as React.ReactNode, {
       width: WIDTH,
       height: HEIGHT,
