@@ -290,6 +290,8 @@ jobs:
         # reaches the model verbatim (AI-01, tests/ci/workflow-prompts.test.ts).
         # The tier table is the one the linters enforce (src/lib/source-tiers.ts),
         # so the prompt and the checks cannot drift apart.
+        env:
+          SLUG: ${{ matrix.slug }}
         run: |
           {
             echo "today=$(date -u +%Y-%m-%d)"
@@ -297,7 +299,7 @@ jobs:
             echo "temporal=$(node -e "
               try { const c = JSON.parse(require('fs').readFileSync('trackers/' + process.argv[1] + '/tracker.json', 'utf8'));
                     console.log(c.temporal === 'historical' ? 'historical' : 'live'); } catch { console.log('live'); }
-            " "${{ matrix.slug }}")"
+            " "$SLUG")"
           } >> "$GITHUB_OUTPUT"
           npx tsx scripts/check-source-tiers.ts --print-table > /tmp/tier-table.txt
           # Random delimiter, and fails on an empty table rather than sending
