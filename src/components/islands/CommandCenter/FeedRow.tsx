@@ -76,14 +76,14 @@ export default memo(function FeedRow({
         <span className="cc-feed-body">
           <span className="cc-feed-top">
             <span className="cc-feed-name">{tracker.shortName}</span>
-            {isLive && <span className="cc-feed-live-dot" role="img" aria-label="Live" />}
+            {isLive && <span className="cc-feed-live-dot" role="img" aria-label={t('cc.live', locale)} />}
           </span>
           {headline && <span className="cc-feed-headline">{headline}</span>}
         </span>
       </button>
       <div className="cc-feed-right">
         <span className="cc-feed-time" suppressHydrationWarning>
-          {relativeTime(tracker.lastUpdated)}
+          {relativeTime(tracker.lastUpdated, locale)}
         </span>
         {tracker.activity && (
           <span

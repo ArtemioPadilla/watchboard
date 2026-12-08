@@ -10,6 +10,10 @@
  *   public/api/v1/kpis/{slug}.json        — KPIs for a tracker
  *   public/api/v1/events/{slug}.json      — last 30 events for a tracker
  *   public/api/v1/search-index.json       — flattened event titles for search
+ *
+ * Every file starts with a `disclaimer` object (review item E6-01): the text
+ * in this API is written by AI from cited sources, and an agent that quotes
+ * it should be able to carry that label and the methodology link with it.
  */
 import {
   readFileSync,
@@ -23,6 +27,7 @@ import {
 import { computeActivity, countKpiDeltas, type ActivityIndex } from '../src/lib/activity-index.js';
 import { deriveKpis, deriveMeta } from '../src/lib/day-count.js';
 import type { KpiItem, Meta } from '../src/lib/schemas.js';
+import { apiDisclaimer } from '../src/lib/ai-disclosure.js';
 import { join, basename, dirname } from 'path';
 
 const TRACKERS_DIR = join(process.cwd(), 'trackers');
@@ -34,11 +39,14 @@ function readJSON(path: string): any {
   return JSON.parse(readFileSync(path, 'utf8'));
 }
 
-function writeOut(relPath: string, data: unknown): void {
+const DISCLAIMER = apiDisclaimer();
+
+/** Writes one API file, with the AI disclaimer as its first key. */
+function writeOut(relPath: string, data: Record<string, unknown>): void {
   const full = join(OUTPUT_DIR, relPath);
   const dir = dirname(full);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(full, JSON.stringify(data, null, 2) + '\n');
+  writeFileSync(full, JSON.stringify({ disclaimer: DISCLAIMER, ...data }, null, 2) + '\n');
 }
 
 interface TrackerConfig {

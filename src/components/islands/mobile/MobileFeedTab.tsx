@@ -4,7 +4,7 @@ import type { FlatEvent } from '../../../lib/timeline-utils';
 import { tierClass, tierLabelShort } from '../../../lib/tier-utils';
 import { haptic } from '../../../lib/haptic';
 import { eventTypeColor, relativeTime } from '../../../lib/event-utils';
-import { t, type Locale } from '../../../i18n/translations';
+import { t, formatShortDate, type Locale } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 import AlertsList from '../shared/AlertsList';
 import { useAlerts } from '../shared/useAlerts';
@@ -20,11 +20,7 @@ interface Props {
 const PULL_TRIGGER = 80;
 
 function formatDate(iso: string, locale: Locale = 'en'): string {
-  const [year, month, day] = iso.split('-');
-  const monthKeys = ['time.jan', 'time.feb', 'time.mar', 'time.apr', 'time.may', 'time.jun',
-                    'time.jul', 'time.aug', 'time.sep', 'time.oct', 'time.nov', 'time.dec'] as const;
-  const m = t(monthKeys[parseInt(month, 10) - 1] ?? 'time.jan', locale);
-  return `${m} ${parseInt(day, 10)}, ${year}`;
+  return formatShortDate(iso, locale);
 }
 
 export default function MobileFeedTab({ heroSubtitle, events, trackerSlug }: Props) {
@@ -164,7 +160,7 @@ export default function MobileFeedTab({ heroSubtitle, events, trackerSlug }: Pro
               </span>
             </div>
             {dayEvents.map(ev => (
-              <FeedEventCard key={ev.id} event={ev} onTap={handleEventTap} />
+              <FeedEventCard locale={locale} key={ev.id} event={ev} onTap={handleEventTap} />
             ))}
           </div>
         );
@@ -206,7 +202,7 @@ export default function MobileFeedTab({ heroSubtitle, events, trackerSlug }: Pro
             </div>
             <h3 id="mtab-sheet-title" className="mtab-sheet-title">{selectedEvent.title}</h3>
             <div className="mtab-sheet-date" suppressHydrationWarning>
-              {formatDate(selectedEvent.resolvedDate, locale)} · {relativeTime(selectedEvent.resolvedDate)}
+              {formatDate(selectedEvent.resolvedDate, locale)} · {relativeTime(selectedEvent.resolvedDate, locale)}
             </div>
             {selectedEvent.detail && (
               <p className="mtab-sheet-body">{selectedEvent.detail}</p>
@@ -245,7 +241,7 @@ export default function MobileFeedTab({ heroSubtitle, events, trackerSlug }: Pro
   );
 }
 
-function FeedEventCard({ event: ev, onTap }: { event: FlatEvent; onTap: (ev: FlatEvent) => void }) {
+function FeedEventCard({ event: ev, onTap, locale }: { event: FlatEvent; onTap: (ev: FlatEvent) => void; locale: Locale }) {
   const thumb = firstThumbnail(ev.media, { width: SMALL_THUMB_WIDTH })?.thumbnail;
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -281,7 +277,7 @@ function FeedEventCard({ event: ev, onTap }: { event: FlatEvent; onTap: (ev: Fla
           <div className="mtab-event-header">
             <span className="mtab-event-type">{ev.type}</span>
             <span className="mtab-event-time" suppressHydrationWarning>
-              {relativeTime(ev.resolvedDate)}
+              {relativeTime(ev.resolvedDate, locale)}
             </span>
           </div>
           <div className="mtab-event-title">{ev.title}</div>

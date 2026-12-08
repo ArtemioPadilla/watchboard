@@ -72,7 +72,8 @@ describe('daily-video Telegram post', () => {
             if (commitIds.includes(id)) return o.commit;
             return 'success';
           });
-        const r = spawnSync('bash', ['-c', script], { encoding: 'utf8' });
+        // The exit code reaches the script as $TELEGRAM_RC (S-03).
+        const r = spawnSync('bash', ['-c', script], { encoding: 'utf8', env: { ...process.env, TELEGRAM_RC: o.rc } });
         return { code: r.status, out: r.stdout };
       };
       const count = (s: string, re: RegExp) => (s.match(re) ?? []).length;

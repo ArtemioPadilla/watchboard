@@ -259,15 +259,15 @@ const pushTrackers = loadAllTrackers()
   <slot name="head" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">{locale === 'es' ? 'Ir al contenido principal' : locale === 'fr' ? 'Aller au contenu principal' : locale === 'pt' ? 'Ir para o conteudo principal' : 'Skip to main content'}</a>
+  <a class="skip-link" href="#main-content">{locale === 'es' ? 'Ir al contenido principal' : locale === 'fr' ? 'Aller au contenu principal' : locale === 'pt' ? 'Ir para o conteúdo principal' : 'Skip to main content'}</a>
   <div class="tooltip" id="tooltip"></div>
   <a
     class="feedback-fab"
     href={`${githubUrl}/issues/new/choose`}
     target="_blank"
     rel="noopener noreferrer"
-    title={locale === 'es' ? 'Reportar problema o sugerir mejora' : locale === 'fr' ? 'Signaler un probleme ou suggerer une amelioration' : locale === 'pt' ? 'Reportar problema ou sugerir melhoria' : 'Report issue or suggest a feature'}
-    aria-label={locale === 'es' ? 'Reportar problema o sugerir mejora' : locale === 'fr' ? 'Signaler un probleme ou suggerer une amelioration' : locale === 'pt' ? 'Reportar problema ou sugerir melhoria' : 'Report issue or suggest a feature'}
+    title={locale === 'es' ? 'Reportar problema o sugerir mejora' : locale === 'fr' ? 'Signaler un problème ou suggérer une amélioration' : locale === 'pt' ? 'Reportar problema ou sugerir melhoria' : 'Report issue or suggest a feature'}
+    aria-label={locale === 'es' ? 'Reportar problema o sugerir mejora' : locale === 'fr' ? 'Signaler un problème ou suggérer une amélioration' : locale === 'pt' ? 'Reportar problema ou sugerir melhoria' : 'Report issue or suggest a feature'}
   >
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
@@ -283,8 +283,14 @@ const pushTrackers = loadAllTrackers()
 
   <script>
     // ── i18n: swap content for locale-specific data attributes ──
+    // The page's language is `<html lang>`, which the server set from the URL
+    // (/es/, /fr/, /pt/). This used to read the saved switcher choice instead,
+    // so /es/ stayed English for anyone who had never used the switcher and
+    // English-only pages turned Spanish under lang="en" for anyone who had
+    // (review 2026-12, F-04/T-05).
     (function() {
-      const locale = localStorage.getItem('watchboard-locale') || 'en';
+      const lang = document.documentElement.lang;
+      const locale = ['es', 'fr', 'pt'].includes(lang) ? lang : 'en';
       if (locale !== 'en') {
         document.querySelectorAll('[data-i18n][data-' + locale + ']').forEach(el => {
           const translated = el.getAttribute('data-' + locale);

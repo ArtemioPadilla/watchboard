@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { postVideoOnce, classifyTelegramResponse, runTelegramVideoPost, type VideoRecordLike } from './telegram-video';
+import { postVideoOnce, classifyTelegramResponse, runTelegramVideoPost, labelVideoCaption, VIDEO_CAPTION_LIMIT, type VideoRecordLike } from './telegram-video';
+import { disclosureLine } from '../../src/lib/ai-disclosure';
 
 function harness(initial: VideoRecordLike | null, response: { status: number; body: unknown } | Error) {
   let record = initial;
@@ -92,5 +93,36 @@ describe('runTelegramVideoPost exit codes', () => {
     for (const [r, code] of [['rejected', 1], ['sent', 0], ['skipped', 0], ['unknown', 0]] as const) {
       expect(await runTelegramVideoPost(args, env, { ...base, post: async () => r })).toBe(code);
     }
+  });
+});
+
+// E6-01: the daily video caption carries the AI label line.
+describe('labelVideoCaption', () => {
+  const workflowCaption = '🔴 <b>Watchboard Daily Brief</b> — 2026-12-08\n\n• <b>Iran</b>: Strikes resume\n\n🔗 watchboard.dev\n\n#IranConflict #Watchboard';
+
+  it('puts the label with its methodology link before the hashtags', () => {
+    const out = labelVideoCaption(workflowCaption);
+    const paragraphs = out.split('\n\n');
+    expect(paragraphs.at(-2)).toBe(disclosureLine({ format: 'html' }));
+    expect(paragraphs.at(-1)).toBe('#IranConflict #Watchboard');
+    expect(labelVideoCaption(out)).toBe(out);
+  });
+
+  it('drops the hashtags, never the label, when the caption would pass the limit', () => {
+    const long = `Brief\n\n${'x'.repeat(VIDEO_CAPTION_LIMIT - 40)}\n\n#A #Watchboard`;
+    const out = labelVideoCaption(long);
+    expect(out).toContain('AI-generated summary from cited sources');
+    expect(out).not.toContain('#Watchboard');
+  });
+
+  it('is what runTelegramVideoPost sends, for the caption file and for the fallback', async () => {
+    const env = { TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_CHANNEL_ID: '-100public' };
+    const sent: string[] = [];
+    const post: typeof postVideoOnce = async (d) => { sent.push(d.caption); return 'sent'; };
+    const deps = { log: () => {}, today: () => '2026-12-08', post };
+    await runTelegramVideoPost(['v.mp4', '--record', 'r.json', '--caption-file', 'c.txt'], env, { ...deps, fileExists: () => true, readText: () => workflowCaption });
+    await runTelegramVideoPost(['v.mp4', '--record', 'r.json'], env, { ...deps, fileExists: (p) => p === 'v.mp4' });
+    expect(sent).toHaveLength(2);
+    for (const c of sent) expect(c).toContain(disclosureLine({ format: 'html' }));
   });
 });

@@ -3,6 +3,7 @@ import type { TriageLog, TriageLogEntry } from '../../../scripts/hourly-types';
 import FreshnessBadge from './FreshnessBadge';
 import { severityFromScore, SEVERITY_COLORS } from '../../lib/alert-severity';
 import { safeHref } from '../../lib/alerts-file';
+import { t } from '../../i18n/translations';
 import IslandErrorBoundary from './shared/IslandErrorBoundary';
 import { IslandErrorFallback } from './shared/IslandErrorFallback';
 
@@ -102,15 +103,15 @@ function TriageLogBoardInner({ logUrl }: Props) {
         <FreshnessBadge lastUpdated={lastActivity} label="Last scan:" freshHours={1} staleHours={6} />
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
-        {/* The page is English-only; the selects had no name at all (axe select-name, A11Y-06). */}
-        <select aria-label="Filter by decision" value={decisionFilter} onChange={(e) => setDecisionFilter(e.target.value as Decision | 'all')} style={selectStyle}>
+        {/* The page is English-only (default locale); the selects had no name at all (axe select-name, A11Y-06). */}
+        <select aria-label={t('a11y.filterDecision')} value={decisionFilter} onChange={(e) => setDecisionFilter(e.target.value as Decision | 'all')} style={selectStyle}>
           <option value="all">All decisions</option>
           <option value="update">Update</option>
           <option value="new_tracker">New tracker</option>
           <option value="defer">Defer</option>
           <option value="discard">Discard</option>
         </select>
-        <select aria-label="Filter by scan type" value={scanFilter} onChange={(e) => setScanFilter(e.target.value as 'all' | 'light' | 'heavy')} style={selectStyle}>
+        <select aria-label={t('a11y.filterScanType')} value={scanFilter} onChange={(e) => setScanFilter(e.target.value as 'all' | 'light' | 'heavy')} style={selectStyle}>
           <option value="all">Both scans</option>
           <option value="light">Light scan only</option>
           <option value="heavy">Heavy scan only</option>

@@ -1,0 +1,13 @@
+---
+/** /corrections/ — public log of corrections to published data (E6-02). */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CorrectionsContent from '../components/static/CorrectionsContent.astro';
+---
+<BaseLayout
+  title="Corrections"
+  description="Every correction to data Watchboard had already published: what was wrong, what changed and where the fix is recorded."
+>
+  <main id="main-content">
+    <CorrectionsContent locale="en" />
+  </main>
+</BaseLayout>

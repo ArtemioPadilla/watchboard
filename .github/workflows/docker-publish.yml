@@ -183,6 +183,8 @@ jobs:
 
       - name: Summary
         if: always()
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
         run: |
           {
             echo "## Docker image"
@@ -191,7 +193,7 @@ jobs:
             echo "|---|---|"
             if [ -f smoke-summary.md ]; then cat smoke-summary.md; else echo "| smoke test | not run |"; fi
             echo
-            if [ "${{ github.event_name }}" != "pull_request" ]; then
-              echo "Pushed tags:"; echo '```'; echo "${{ steps.meta.outputs.tags }}"; echo '```'
+            if [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
+              echo "Pushed tags:"; echo '```'; echo "$IMAGE_TAGS"; echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"

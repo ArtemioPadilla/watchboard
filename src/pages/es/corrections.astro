@@ -1,0 +1,14 @@
+---
+/** /es/corrections/ — registro público de correcciones (E6-02). */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CorrectionsContent from '../../components/static/CorrectionsContent.astro';
+---
+<BaseLayout
+  title="Correcciones"
+  description="Cada corrección a datos que Watchboard ya había publicado: qué estaba mal, qué cambió y dónde quedó registrado el arreglo."
+  locale="es"
+>
+  <main id="main-content">
+    <CorrectionsContent locale="es" />
+  </main>
+</BaseLayout>

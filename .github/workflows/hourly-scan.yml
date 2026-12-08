@@ -1,13 +1,29 @@
 name: Hourly Breaking News Scan
 
+# Triggers (docs/adr/0004-scan-pipeline.md). The light scan (light-scan.yml,
+# every 15 min) dispatches this workflow with reason=high|pending when its
+# queue needs AI triage: scripts/ci/heavy-dispatch.ts owns that rule. The
+# schedule is the fallback for when the light scan or its scheduler is down,
+# off the top of the hour, GitHub's busiest minute. A manual dispatch
+# (reason=manual, the default) always runs; every other run goes through the
+# guard job, so a schedule run right after a dispatched one costs no quota.
 on:
   schedule:
-    - cron: '0 */6 * * *'
-  workflow_dispatch: {}  # Keep manual trigger as fallback
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: 'manual runs unconditionally; high/pending are what the light scan sends, and skip inside the minimum interval'
+        type: choice
+        options: [manual, high, pending]
+        default: manual
 
+# One heavy run at a time, never cancelled: a cancelled run may have triaged
+# (quota spent) without landing heavy-state.json. GitHub keeps one pending run
+# per group; the light scan does not dispatch while one is queued or running.
 concurrency:
   group: hourly-scan
-  cancel-in-progress: false  # Don't cancel — runs can take 10+ min with update jobs
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -16,14 +32,49 @@ permissions:
   issues: write  # new_tracker approval issue (E7-04)
 
 jobs:
+  # Minimum interval between heavy scans, whoever triggers them. Reads
+  # lastHeavyScan from main (not the event SHA: a run that queued behind
+  # another one must see that run's state) and skips a light-scan dispatch
+  # that raced a heavy commit when a heavy scan polled less than 60 min ago,
+  # and a schedule run when one polled less than 240 min ago: the schedule
+  # only works when the on-demand path did not (heavy-dispatch.ts).
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Skip a run inside the minimum interval
+        id: check
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DISPATCH_REASON: ${{ inputs.reason }}
+        run: npx tsx scripts/ci/heavy-dispatch.ts guard
+
   scan:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20  # Increased: RSS poll (~10m) + triage (~5m) need more room
     outputs:
       has_actions: ${{ steps.freshness.outputs.has_actions || steps.triage.outputs.has_actions || steps.triage-defaults.outputs.has_actions || 'false' }}
       plan_json: ${{ steps.freshness.outputs.plan_json || steps.triage.outputs.plan_json || steps.triage-defaults.outputs.plan_json || '[]' }}
     steps:
+      # ref: main, not the event SHA: a dispatched run that waited in the
+      # concurrency queue would otherwise read the queue and heavy-state.json
+      # from before the previous run and triage the same candidates twice.
       - uses: actions/checkout@v5
+        with:
+          ref: main
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -1164,7 +1215,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
-          git add "trackers/$TRACKER/" public/_hourly/ public/_social/ public/_metrics/ || true
+          # Not public/_hourly/: every file there has one writer (ADR-0004), and
+          # none of them is this job. The agent above has Write and reads feed
+          # content, so a directory-wide add would commit whatever it left there.
+          git add "trackers/$TRACKER/" public/_social/ public/_metrics/ || true
           if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0
@@ -1261,7 +1315,7 @@ jobs:
           fi
 
   notify-failure:
-    needs: [scan, act, trigger-deploy]
+    needs: [guard, scan, act, trigger-deploy]
     # This workflow had no failure alert at all, despite being the most
     # frequently failing one in the repo. `cancelled()` is included because a
     # job that exceeds timeout-minutes reports as cancelled, not failed — which
@@ -1278,6 +1332,7 @@ jobs:
           # outside subscribers. If the alert secret is unset the guard below
           # exits quietly rather than falling back to the public channel.
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          GUARD_RESULT: ${{ needs.guard.result }}
           SCAN_RESULT: ${{ needs.scan.result }}
           ACT_RESULT: ${{ needs.act.result }}
           DEPLOY_RESULT: ${{ needs.trigger-deploy.result }}
@@ -1287,8 +1342,8 @@ jobs:
             exit 0
           fi
           RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          TEXT=$(printf '⚠️ Hourly Breaking News Scan failed\n\nscan: %s\nact: %s\ntrigger-deploy: %s\n\n%s' \
-                  "$SCAN_RESULT" "$ACT_RESULT" "$DEPLOY_RESULT" "$RUN_URL")
+          TEXT=$(printf '⚠️ Hourly Breaking News Scan failed\n\nguard: %s\nscan: %s\nact: %s\ntrigger-deploy: %s\n\n%s' \
+                  "$GUARD_RESULT" "$SCAN_RESULT" "$ACT_RESULT" "$DEPLOY_RESULT" "$RUN_URL")
           PAYLOAD=$(jq -n --arg c "$TELEGRAM_CHAT_ID" --arg t "$TEXT" \
                       '{chat_id:$c, text:$t}')
           curl -s --max-time 15 -X POST \

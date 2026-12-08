@@ -21,7 +21,9 @@ describe('update-data.yml "Stamp update-log"', () => {
   };
 
   it('settles meta and digests through settle-run-meta.ts', () => {
-    expect(step()).toContain('npx tsx scripts/settle-run-meta.ts --slug "${{ matrix.slug }}" --now "$NOW"');
+    // The slug arrives through env (S-03), never pasted into the script.
+    expect(step()).toContain('SLUG: ${{ matrix.slug }}');
+    expect(step()).toContain('npx tsx scripts/settle-run-meta.ts --slug "$SLUG" --now "$NOW"');
   });
 
   it('no longer stamps meta.lastUpdated unconditionally', () => {

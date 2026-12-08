@@ -26,6 +26,8 @@ import {
 } from './lib/social-due.js';
 import { recordBlueskyPost } from './lib/social-budget.js';
 import { platformLink } from './lib/social-links.js';
+import { labelLine, withBlueskyLabel } from './lib/social-disclosure.js';
+import { stripDisclosure } from '../src/lib/ai-disclosure.js';
 import { BskyAgent, RichText } from '@atproto/api';
 import { readFileSync, existsSync, statSync } from 'fs';
 import { join, basename } from 'path';
@@ -109,16 +111,22 @@ function getTrackerEmoji(slug: string): string {
 
 /**
  * Format a post for Bluesky from queue entry data.
- * Format: "{emoji} {title}\n\n{description truncated}\n\n🔗 watchboard.dev/{slug}/"
+ * Format: "{emoji} {title}\n\n{description truncated}\n\n🔗 watchboard.dev/{slug}/\n{AI label}"
+ *
+ * The AI label line (E6-01) is part of the skeleton, so it is reserved before
+ * the description is fitted: a long post loses description, never the label.
  */
-function formatBlueskyPost(
+export function formatBlueskyPost(
   title: string,
   description: string,
   link: string,
   emoji: string,
+  lang?: string,
 ): string {
   const slug = extractSlug(link);
-  const linkText = `🔗 watchboard.dev/${slug}/`;
+  const linkText = `🔗 watchboard.dev/${slug}/\n${labelLine(lang)}`;
+  // RSS descriptions already end with the long label; the short one replaces it.
+  description = stripDisclosure(description);
 
   // Calculate available space for description
   // Structure: "{emoji} {title}\n\n{description}\n\n{link}"
@@ -141,6 +149,11 @@ function formatBlueskyPost(
 
   const truncatedDesc = truncateToGraphemes(description, descBudget);
   return `${emoji} ${title}\n\n${truncatedDesc}\n\n${linkText}`;
+}
+
+/** Last post of a thread: the text, the link, and the AI label when it fits (E6-01). */
+export function threadLastPost(text: string, link: string, lang?: string): string {
+  return withBlueskyLabel(`${text}\n\n🔗 ${link}`, lang, BLUESKY_MAX_GRAPHEMES);
 }
 
 // ── Bluesky posting ───────────────────────────────────────────────────────────
@@ -456,6 +469,7 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
         entry.text,
         entry.link,
         emoji,
+        entry.lang,
       );
       console.log(`\n  [${entry.type}/${entry.lang}] ${entry.tracker}:`);
       console.log(`  ${formatted.replace(/\n/g, '\n  ')}`);
@@ -481,10 +495,10 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
   const firstPostText = (entry: QueueEntry, emoji: string): string =>
     entry.threadTweets && entry.threadTweets.length > 0
       ? truncateToGraphemes(
-        entry.threadTweets.length === 1 ? `${entry.threadTweets[0]}\n\n🔗 ${linkFor(entry)}` : entry.threadTweets[0],
+        entry.threadTweets.length === 1 ? threadLastPost(entry.threadTweets[0], linkFor(entry), entry.lang) : entry.threadTweets[0],
         BLUESKY_MAX_GRAPHEMES,
       )
-      : formatBlueskyPost(entry.text.split('\n')[0], entry.text, entry.link, emoji);
+      : formatBlueskyPost(entry.text.split('\n')[0], entry.text, entry.link, emoji, entry.lang);
 
   const record = (file: QueueFile, entry: TrackedEntry, uri: string) => {
     markPostedOn(entry, 'bluesky', { id: uri, at: new Date().toISOString() });
@@ -533,7 +547,7 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
         for (let i = 0; i < entry.threadTweets.length; i++) {
           const isLast = i === entry.threadTweets.length - 1;
           const tweetText = isLast
-            ? `${entry.threadTweets[i]}\n\n🔗 ${link}`
+            ? threadLastPost(entry.threadTweets[i], link, entry.lang)
             : entry.threadTweets[i];
 
           // Truncate each thread post to max length
@@ -586,6 +600,7 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
           entry.text,
           entry.link,
           emoji,
+          entry.lang,
         );
 
         // Create embed card with link preview

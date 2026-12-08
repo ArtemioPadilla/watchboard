@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { relativeTime } from '../../../lib/event-utils';
-import { t, type Locale } from '../../../i18n/translations';
+import { t, domainLabel, type Locale } from '../../../i18n/translations';
 
 const DOMAIN_GRADIENTS: Record<string, string> = {
   military: 'linear-gradient(135deg, #1a0a0a, #2c1010, #0d1117)',
@@ -73,13 +73,13 @@ export default memo(function HeroCard({
       <div className="cc-hero-body">
         <div className="cc-hero-context">
           {tracker.dayCount > 0 && `${t('hero.day', locale)} ${tracker.dayCount} · `}
-          {(tracker.domain ?? '').toUpperCase()}
+          {domainLabel(tracker.domain, locale)}
         </div>
         <div className="cc-hero-name-row">
           <span className="cc-hero-name">{tracker.shortName}</span>
           {isBroadcastFeatured && (
-            <span className="cc-hero-live" role="status" aria-label="Currently featured by broadcast">
-              <span className="cc-hero-live-dot" />LIVE
+            <span className="cc-hero-live" role="status" aria-label={t('cc.featuredByBroadcast', locale)}>
+              <span className="cc-hero-live-dot" />{t('cc.live', locale)}
             </span>
           )}
         </div>
@@ -89,7 +89,7 @@ export default memo(function HeroCard({
             <span className="cc-hero-source">T{tier} · {source}</span>
           )}
           <span className="cc-hero-time" suppressHydrationWarning>
-            {relativeTime(tracker.lastUpdated).toUpperCase()}
+            {relativeTime(tracker.lastUpdated, locale).toUpperCase()}
           </span>
         </div>
       </div>

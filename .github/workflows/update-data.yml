@@ -55,14 +55,25 @@ jobs:
 
       - name: Resolve eligible trackers
         id: resolve
+        # The dispatch input reaches the shell through env, never as `${{ }}`
+        # inside `run:` (pasted into the script before bash parses it), and
+        # each slug must name an existing tracker: these slugs become
+        # matrix.slug, which every later job uses in paths and prompts (S-03).
+        env:
+          MANUAL_SLUG: ${{ github.event.inputs.tracker_slug || 'all' }}
         run: |
-          MANUAL_SLUG="${{ github.event.inputs.tracker_slug || 'all' }}"
-
           if [ "$MANUAL_SLUG" != "all" ]; then
             # Accepts one slug or a comma-separated list, so a catch-up run can
             # target the specific trackers that fell behind without processing
             # all 96.
-            SLUGS=$(echo "$MANUAL_SLUG" | tr ',' ' ' | xargs)
+            set -f  # a `*` in the input must not glob-expand below
+            SLUGS=$(printf '%s' "$MANUAL_SLUG" | tr ',\n' '  ' | xargs)
+            for S in $SLUGS; do
+              if [[ ! "$S" =~ ^[a-z0-9][a-z0-9-]{0,79}$ ]] || [ ! -f "trackers/$S/tracker.json" ]; then
+                echo "::error::tracker_slug entries must be existing tracker slugs [a-z0-9-] (rejected one)"
+                exit 1
+              fi
+            done
             SLUGS_JSON=$(echo "$SLUGS" | node -e "
               const s = require('fs').readFileSync(0,'utf8').trim();
               console.log(JSON.stringify(s.split(/\s+/).filter(Boolean)));
@@ -169,8 +180,9 @@ jobs:
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           SLUGS_JSON: ${{ steps.resolve.outputs.slugs_json }}
           MANUAL: ${{ github.event.inputs.tracker_slug != '' && github.event.inputs.tracker_slug != 'all' && 'true' || '' }}
+          EXECUTION_FILE: ${{ steps.quota_probe.outputs.execution_file }}
         run: |
-          npx tsx scripts/metrics/quota.ts read --file "${{ steps.quota_probe.outputs.execution_file }}" --source probe --out /tmp/quota/probe.json
+          npx tsx scripts/metrics/quota.ts read --file "$EXECUTION_FILE" --source probe --out /tmp/quota/probe.json
           npx tsx scripts/metrics/quota.ts guard --reading /tmp/quota/probe.json --slugs-json "$SLUGS_JSON" ${MANUAL:+--manual}
 
       - name: Upload quota probe reading
@@ -248,14 +260,17 @@ jobs:
         env:
           # Empty on scheduled runs, so the script keeps its 30-day default.
           REVIEW_WINDOW_MAX_DAYS: ${{ github.event.inputs.review_window_days }}
-        run: ELIGIBLE_SLUGS="${{ matrix.slug }}" npx tsx scripts/generate-review-manifest.ts
+          ELIGIBLE_SLUGS: ${{ matrix.slug }}
+        run: npx tsx scripts/generate-review-manifest.ts
 
       - name: Build sibling context for prompt
         id: siblings
+        env:
+          SLUG: ${{ matrix.slug }}
         run: |
           CONTEXT=$(node -e "
             const brief = JSON.parse(require('fs').readFileSync('/tmp/sibling-brief.json','utf8'));
-            const slug = '${{ matrix.slug }}';
+            const slug = process.env.SLUG;
             const me = brief[slug];
             if (!me || !me.relatedSlugs.length) { console.log('No related trackers.'); process.exit(0); }
             const lines = me.relatedSlugs.map(s => {
@@ -275,6 +290,8 @@ jobs:
         # reaches the model verbatim (AI-01, tests/ci/workflow-prompts.test.ts).
         # The tier table is the one the linters enforce (src/lib/source-tiers.ts),
         # so the prompt and the checks cannot drift apart.
+        env:
+          SLUG: ${{ matrix.slug }}
         run: |
           {
             echo "today=$(date -u +%Y-%m-%d)"
@@ -282,7 +299,7 @@ jobs:
             echo "temporal=$(node -e "
               try { const c = JSON.parse(require('fs').readFileSync('trackers/' + process.argv[1] + '/tracker.json', 'utf8'));
                     console.log(c.temporal === 'historical' ? 'historical' : 'live'); } catch { console.log('live'); }
-            " "${{ matrix.slug }}")"
+            " "$SLUG")"
           } >> "$GITHUB_OUTPUT"
           npx tsx scripts/check-source-tiers.ts --print-table > /tmp/tier-table.txt
           # Random delimiter, and fails on an empty table rather than sending
@@ -473,9 +490,11 @@ jobs:
       # execution file ($RUNNER_TEMP/claude-execution-output.json), read
       # without touching the Claude step itself.
       - name: Quota reading
+        env:
+          SLUG: ${{ matrix.slug }}
         run: |
           npx tsx scripts/metrics/quota.ts read --file "$RUNNER_TEMP/claude-execution-output.json" \
-            --source "${{ matrix.slug }}" --out "/tmp/quota/${{ matrix.slug }}.json" --fail-on-rejected
+            --source "$SLUG" --out "/tmp/quota/${SLUG}.json" --fail-on-rejected
 
       - name: Upload quota reading
         if: always()
@@ -520,8 +539,10 @@ jobs:
         # previous value and drop the digest the run added. lastRun is still
         # stamped: the run did happen, and the scheduler needs to know.
         if: success()
+        env:
+          SLUG: ${{ matrix.slug }}
         run: |
-          LOG="trackers/${{ matrix.slug }}/data/update-log.json"
+          LOG="trackers/${SLUG}/data/update-log.json"
           [ -d "$(dirname "$LOG")" ] || exit 0
           NOW=$(node -e "console.log(new Date().toISOString())")
           node -e "
@@ -531,12 +552,12 @@ jobs:
             try { log = JSON.parse(fs.readFileSync(p, 'utf8')); } catch {}
             if (!log || typeof log !== 'object') log = {};
             log.lastRun = '$NOW';
-            log.tracker = '${{ matrix.slug }}';
+            log.tracker = process.env.SLUG;
             if (!log.sections || typeof log.sections !== 'object') log.sections = {};
             fs.writeFileSync(p, JSON.stringify(log, null, 2));
             console.log('Stamped lastRun=' + log.lastRun);
           "
-          npx tsx scripts/settle-run-meta.ts --slug "${{ matrix.slug }}" --now "$NOW"
+          npx tsx scripts/settle-run-meta.ts --slug "$SLUG" --now "$NOW"
 
       - name: Record run report
         # What this agent did (AI-02 / R6): its structured report, the WebSearch
@@ -1086,7 +1107,9 @@ jobs:
         # is missing for the trackers this run touched (plan E9.H1).
         if: |
           steps.build_check.outputs.build_ok == 'true'
-        run: npx tsx scripts/stamp-provenance.ts --trackers "${{ needs.resolve.outputs.slugs }}" --pipeline update-data
+        env:
+          RESOLVED_SLUGS: ${{ needs.resolve.outputs.slugs }}
+        run: npx tsx scripts/stamp-provenance.ts --trackers "$RESOLVED_SLUGS" --pipeline update-data
 
       - name: Dedupe event IDs
         # Two events with one ID share a permalink, so only one gets a page.
@@ -1301,11 +1324,19 @@ jobs:
       - name: Collect metrics
         id: metrics
         if: always()
+        # Step outputs and the resolved slug list reach the shell through env,
+        # not as `${{ }}` pasted into the script (S-03).
+        env:
+          VALIDATE_VALID: ${{ steps.validate.outputs.valid }}
+          REVALIDATE_VALID: ${{ steps.revalidate.outputs.valid }}
+          VALIDATE_ERRORS: ${{ steps.validate.outputs.error_count || 0 }}
+          REVALIDATE_ERRORS: ${{ steps.revalidate.outputs.error_count || 0 }}
+          RESOLVED_SLUGS: ${{ needs.resolve.outputs.slugs || '' }}
         run: |
           TIMESTAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           FILENAME=$(echo "$TIMESTAMP" | sed 's/:/-/g')
 
-          if [ "${{ steps.validate.outputs.valid }}" = "true" ] || [ "${{ steps.revalidate.outputs.valid }}" = "true" ]; then
+          if [ "$VALIDATE_VALID" = "true" ] || [ "$REVALIDATE_VALID" = "true" ]; then
             STATUS="success"
           else
             STATUS="failure"
@@ -1322,9 +1353,9 @@ jobs:
           ERRORS_AFTER="null"
           if [ "${{ steps.fix_agent.outcome }}" = "success" ] || [ "${{ steps.fix_agent.outcome }}" = "failure" ]; then
             FIX_INVOKED="true"
-            [ "${{ steps.revalidate.outputs.valid }}" = "true" ] && FIX_RESULT='"success"' || FIX_RESULT='"failure"'
-            ERRORS_BEFORE="${{ steps.validate.outputs.error_count || 0 }}"
-            ERRORS_AFTER="${{ steps.revalidate.outputs.error_count || 0 }}"
+            [ "$REVALIDATE_VALID" = "true" ] && FIX_RESULT='"success"' || FIX_RESULT='"failure"'
+            ERRORS_BEFORE="$VALIDATE_ERRORS"
+            ERRORS_AFTER="$REVALIDATE_ERRORS"
           fi
 
           INVENTORY="{"
@@ -1346,7 +1377,7 @@ jobs:
           done
           INVENTORY="$INVENTORY}"
 
-          SLUGS_JSON=$(echo '${{ needs.resolve.outputs.slugs || '' }}' | node -e "
+          SLUGS_JSON=$(printf '%s' "$RESOLVED_SLUGS" | node -e "
             const s = require('fs').readFileSync(0,'utf8').trim();
             console.log(JSON.stringify(s ? s.split(/\s+/) : []));
           ")
@@ -1642,16 +1673,23 @@ jobs:
 
       - name: Job summary
         if: always()
+        env:
+          RESOLVED_SLUGS: ${{ needs.resolve.outputs.slugs || 'none' }}
+          CHANGED: ${{ steps.changes.outputs.changed || 'false' }}
+          JSON_VALID: ${{ steps.json_check.outputs.valid || 'skipped' }}
+          SCHEMA_VALID: ${{ steps.validate.outputs.valid || 'skipped' }}
+          FIX_OUTCOME: ${{ steps.fix_agent.outcome || 'skipped' }}
+          REVALIDATE_VALID: ${{ steps.revalidate.outputs.valid || 'skipped' }}
         run: |
           echo "## Nightly Data Update Report" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "**Date**: $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> $GITHUB_STEP_SUMMARY
-          echo "**Trackers resolved**: ${{ needs.resolve.outputs.slugs || 'none' }}" >> $GITHUB_STEP_SUMMARY
-          echo "**Changes detected**: ${{ steps.changes.outputs.changed || 'false' }}" >> $GITHUB_STEP_SUMMARY
-          echo "**JSON valid**: ${{ steps.json_check.outputs.valid || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
-          echo "**Schema valid**: ${{ steps.validate.outputs.valid || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
-          echo "**Fix agent**: ${{ steps.fix_agent.outcome || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
-          echo "**Valid after fix**: ${{ steps.revalidate.outputs.valid || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Trackers resolved**: ${RESOLVED_SLUGS}" >> $GITHUB_STEP_SUMMARY
+          echo "**Changes detected**: ${CHANGED}" >> $GITHUB_STEP_SUMMARY
+          echo "**JSON valid**: ${JSON_VALID}" >> $GITHUB_STEP_SUMMARY
+          echo "**Schema valid**: ${SCHEMA_VALID}" >> $GITHUB_STEP_SUMMARY
+          echo "**Fix agent**: ${FIX_OUTCOME}" >> $GITHUB_STEP_SUMMARY
+          echo "**Valid after fix**: ${REVALIDATE_VALID}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Data Inventory" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
