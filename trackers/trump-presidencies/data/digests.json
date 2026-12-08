@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-08",
+    "title": "Trump Presidencies Tracker Update — Dec 8, 2026",
+    "summary": "Nightly review searched gap days Dec 1-3 and Dec 6-8 and found no verifiable Tier 1-2 coverage dated to those days. A reported Billie Holiday posthumous pardon could not be dated to a specific signing day, so it was not added. No data sections changed besides the timestamp.",
+    "sectionsUpdated": [
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-08T03:30:04.000Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-06",
     "title": "Trump Presidencies Tracker Update — Dec 6, 2026",
     "summary": "Nightly review searched gap days Nov 29 through Dec 6 and found no verifiable Tier 1-2 coverage dated to those days beyond the existing Dec 4-5 entries, so no events were added. The low-confidence Dec 4 and Dec 5 items from the hourly scan remain unconfirmed and were left as is. Other sections were left unchanged.",
@@ -758,22 +772,6 @@
       "model": "claude",
       "generatedAt": "2026-10-16T17:58:37.000Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-15",
-    "title": "Breaking: Trump suggests those who leak government information should 'be shot'",
-    "summary": "Trump suggests those who leak government information should 'be shot'",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-15T02:26:28.561Z",
-      "pipeline": "hourly-scan"
     }
   }
 ]
