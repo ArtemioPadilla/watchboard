@@ -2,7 +2,14 @@
 /**
  * EmbedModal — surfaces the embed iframe snippet for a tracker.
  * Uses native <dialog> element. Zero-dependency, inline script. No React island needed.
+ *
+ * The snippet and the size come from src/lib/embed.ts, the same module the
+ * widget and the /embeds/ documentation use, and the dialog links to that page
+ * (options, sizes, attribution, licence).
  */
+import { EMBED_SIZE, embedDocsPath, embedUrl, iframeSnippet } from '../../lib/embed';
+import { getLocaleFromUrl } from '../../i18n/translations';
+
 interface Props {
   trackerSlug: string;
   trackerName: string;
@@ -11,13 +18,14 @@ interface Props {
 
 const { trackerSlug, trackerName, siteUrl = 'https://watchboard.dev' } = Astro.props;
 
-// HTML-escape values interpolated into the snippet string — the snippet is
-// rendered as code, but users paste it verbatim into their own pages.
-const escapeHtml = (s: string) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const iframeSnippetText = iframeSnippet(trackerSlug, trackerName, {}, siteUrl);
 
-const embedUrl = `${siteUrl}/embed/${trackerSlug}/`;
-const iframeSnippet = `<iframe src="${embedUrl}" width="360" height="220" style="border:none;border-radius:8px;" title="${escapeHtml(trackerName)} — Watchboard"></iframe>`;
+// The preview is same-origin (frame-src 'self' in BaseLayout): an absolute
+// watchboard.dev URL was cross-origin on a self-hosted copy and in dev.
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const previewSrc = embedUrl(trackerSlug, {}, basePath);
+const docsHref = embedDocsPath(getLocaleFromUrl(Astro.url), basePath);
 
 const dialogId = `embed-dialog-${trackerSlug}`;
 ---
@@ -46,15 +54,16 @@ const dialogId = `embed-dialog-${trackerSlug}`;
     <!-- Description -->
     <p class="embed-dialog-desc">
       Copy this code to embed a live-updating widget on your site.
-      ~4 KB, self-contained, auto-updates.
+      ~5 KB, self-contained, no third-party scripts.
+      <a class="embed-docs-link" href={docsHref} data-embed-docs-link>Sizes, options, attribution and terms &#8594;</a>
     </p>
 
     <!-- Code block + copy button -->
     <div class="embed-code-wrapper">
-      <pre class="embed-code-block"><code>{iframeSnippet}</code></pre>
+      <pre class="embed-code-block"><code>{iframeSnippetText}</code></pre>
       <button
         class="embed-copy-btn"
-        data-copy-text={iframeSnippet}
+        data-copy-text={iframeSnippetText}
         type="button"
         aria-label="Copy embed code"
       >
@@ -74,9 +83,9 @@ const dialogId = `embed-dialog-${trackerSlug}`;
       <span class="embed-preview-label">Preview</span>
       <div class="embed-preview-frame">
         <iframe
-          src={embedUrl}
-          width="360"
-          height="220"
+          src={previewSrc}
+          width={EMBED_SIZE.width}
+          height={EMBED_SIZE.height}
           style="border:none;border-radius:8px;display:block;max-width:100%;"
           title={`${trackerName} — Watchboard`}
           loading="lazy"
@@ -230,6 +239,11 @@ const dialogId = `embed-dialog-${trackerSlug}`;
     color: var(--text-secondary);
     line-height: 1.5;
     margin: 0;
+  }
+  .embed-docs-link {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--accent-blue);
   }
 
   /* ── Code block ── */

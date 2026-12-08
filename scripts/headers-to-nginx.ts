@@ -23,6 +23,13 @@ export interface HeaderRule {
   /** Netlify-style path pattern, e.g. `/*`, `/_astro/*`, `/api/v1/*`. */
   path: string;
   headers: Record<string, string>;
+  /**
+   * Header names this rule removes from what broader rules set (`! Name`,
+   * Cloudflare Pages' "detach" syntax). Without it a more specific rule can
+   * only add to `/*`, never take a header away — which is how /embed/* kept
+   * `frame-ancestors 'none'` on a page that exists to be framed.
+   */
+  detach?: string[];
 }
 
 /** Parses the Netlify/Cloudflare `_headers` format. Comments and blanks ignored. */
@@ -38,6 +45,11 @@ export function parseHeadersFile(body: string): HeaderRule[] {
       continue;
     }
     if (!current) continue;
+    const detached = line.trim().match(/^!\s*([A-Za-z0-9-]+)\s*$/);
+    if (detached) {
+      (current.detach ??= []).push(detached[1]);
+      continue;
+    }
     const idx = line.indexOf(':');
     if (idx === -1) continue;
     const name = line.slice(0, idx).trim();
@@ -72,6 +84,13 @@ export function mergeHeaders(base: Record<string, string>, override: Record<stri
     out[k] = v;
   }
   return out;
+}
+
+/** Drops every header named in `names`, case-insensitively. */
+export function detachHeaders(headers: Record<string, string>, names: string[] = []): Record<string, string> {
+  if (names.length === 0) return headers;
+  const drop = new Set(names.map(n => n.toLowerCase()));
+  return Object.fromEntries(Object.entries(headers).filter(([k]) => !drop.has(k.toLowerCase())));
 }
 
 /**
@@ -118,7 +137,7 @@ export function renderNginxLocations(rules: HeaderRule[]): string {
   for (const rule of rules) {
     if (rule.path === '/*') continue;
     const loc = patternToLocation(rule.path);
-    const merged = reconcileFraming(mergeHeaders(root, rule.headers));
+    const merged = reconcileFraming(mergeHeaders(detachHeaders(root, rule.detach), rule.headers));
     const selector = loc.kind === 'prefix' ? `location ^~ ${loc.path}` : `location = ${loc.path}`;
     const tryFiles = loc.kind === 'prefix' ? `\n    try_files $uri $uri/ $uri.html =404;` : '';
     blocks.push(`${selector} {\n${emit(merged, '    ')}${tryFiles}\n}`);

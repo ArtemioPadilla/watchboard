@@ -2,6 +2,7 @@
 import type { Meta } from '../../lib/schemas';
 import { getLocaleFromUrl } from '../../i18n/translations';
 import { correctionsPath, methodologyPath } from '../../lib/ai-disclosure';
+import { embedDocsPath } from '../../lib/embed';
 
 interface Props {
   meta: Meta;
@@ -19,6 +20,7 @@ const rssHref = trackerSlug ? `${basePath}${trackerSlug}/rss.xml` : `${basePath}
 const pageLocale = getLocaleFromUrl(Astro.url);
 const methodologyHref = methodologyPath(pageLocale, basePath);
 const correctionsHref = correctionsPath(pageLocale, basePath);
+const embedDocsHref = embedDocsPath(pageLocale, basePath);
 const githubUrl = githubRepo ? `https://github.com/${githubRepo}` : 'https://github.com/ArtemioPadilla/watchboard';
 ---
 <footer class="site-footer">
@@ -35,6 +37,8 @@ const githubUrl = githubRepo ? `https://github.com/${githubRepo}` : 'https://git
       <a href={methodologyHref} data-footer-link="methodology"><span data-i18n data-es="Metodología" data-fr="Méthodologie" data-pt="Metodologia">Methodology</span></a>
       <span class="footer-sep">&middot;</span>
       <a href={correctionsHref} data-footer-link="corrections"><span data-i18n data-es="Correcciones" data-fr="Corrections" data-pt="Correções">Corrections</span></a>
+      <span class="footer-sep">&middot;</span>
+      <a href={embedDocsHref} data-footer-link="embeds"><span data-i18n data-es="Insertar en tu sitio" data-fr="Intégrer sur votre site" data-pt="Incorporar no seu site">Embed on your site</span></a>
       <span class="footer-sep">&middot;</span>
       <a href={`${basePath}metrics/`}><span data-i18n data-es="Estado" data-fr="Statut" data-pt="Status">Status</span></a>
       <span class="footer-sep">&middot;</span>

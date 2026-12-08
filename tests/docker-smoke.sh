@@ -90,6 +90,16 @@ if curl -sSI "http://127.0.0.1:${PORT}/" | grep -qi "content-security-policy:"; 
 else
   echo "| CSP header on / | ❌ header missing |" >> smoke-summary.md; fail=1
 fi
+# The embed widget must be frameable by other sites (public/_headers detaches
+# X-Frame-Options and the frame-ancestors CSP for /embed/*), and still carry
+# its own CSP as a <meta>.
+check "/embed/iran-conflict/" 200 'http-equiv="Content-Security-Policy"' "embed widget"
+embed_hdrs=$(curl -sSI "http://127.0.0.1:${PORT}/embed/iran-conflict/")
+if echo "$embed_hdrs" | grep -qiE "x-frame-options|frame-ancestors"; then
+  echo "| /embed/ frameable | ❌ sends X-Frame-Options or frame-ancestors |" >> smoke-summary.md; fail=1
+else
+  echo "| /embed/ frameable | ✅ |" >> smoke-summary.md
+fi
 }
 
 # run_mode MODE [docker run flags...] — starts the container, runs the suite

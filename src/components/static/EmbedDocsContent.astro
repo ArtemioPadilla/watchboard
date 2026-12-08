@@ -1,0 +1,363 @@
+---
+/**
+ * Body of /embeds/ and /es/embeds/ (review item D-05): how journalists and
+ * bloggers embed a tracker card, what it shows, the options the widget
+ * actually reads, attribution and the AI label, and what the repository does
+ * and does not say about licensing.
+ *
+ * Sizes, options and the snippet come from src/lib/embed.ts, the same module
+ * the widget (src/pages/embed/[tracker].astro) and the dashboard's Embed
+ * dialog use; only the prose is written here. When the widget changes, change
+ * this page in the same PR.
+ */
+import { loadAllTrackers } from '../../lib/tracker-registry';
+import {
+  EMBED_FRESH_HOURS,
+  EMBED_MIN_SIZE,
+  EMBED_RECENT_HOURS,
+  EMBED_SITE_URL,
+  EMBED_SIZE,
+  embedUrl,
+  iframeSnippet,
+} from '../../lib/embed';
+import { correctionsPath, disclosureLabel, methodologyLabel, methodologyPath, shortDisclosureLabel } from '../../lib/ai-disclosure';
+import { REPO_URL, correctionIssueUrl } from '../../lib/methodology';
+
+interface Props {
+  locale?: 'en' | 'es';
+}
+
+const { locale = 'en' } = Astro.props;
+const es = locale === 'es';
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const site = (Astro.site?.origin ?? EMBED_SITE_URL).replace(/\/$/, '');
+const methodologyHref = methodologyPath(locale, basePath);
+const correctionsHref = correctionsPath(locale, basePath);
+const issueUrl = correctionIssueUrl();
+const newIssueUrl = `${REPO_URL}/issues/new/choose`;
+const licenseUrl = `${REPO_URL}/blob/main/LICENSE`;
+
+const trackers = loadAllTrackers()
+  .filter((t) => t.status !== 'draft')
+  .map((t) => ({ slug: t.slug, name: t.shortName || t.name }))
+  .sort((a, b) => a.name.localeCompare(b.name, locale));
+const first = trackers.find((t) => t.slug === 'iran-conflict') ?? trackers[0];
+const slug = first?.slug ?? 'iran-conflict';
+const name = first?.name ?? 'Watchboard';
+const defaultLang = es ? 'es' : undefined;
+
+const snippet = iframeSnippet(slug, name, { lang: defaultLang }, site);
+// The preview is same-origin (frame-src 'self' in BaseLayout), so it works on
+// a self-hosted copy and in `astro dev` too.
+const previewSrc = embedUrl(slug, { lang: defaultLang }, basePath);
+const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'responsive');
+---
+<article class="embed-docs" lang={locale}>
+  <p class="embed-docs-label" data-ai-label>{disclosureLabel('ai', locale)} · <a href={methodologyHref}>{methodologyLabel(locale)}</a></p>
+  <h1>{es ? 'Inserta Watchboard en tu sitio' : 'Embed Watchboard on your site'}</h1>
+  {es ? (
+    <p class="embed-docs-lead">
+      Para periodistas, blogs y medios: cada tracker de Watchboard tiene una tarjeta pequeña que puedes insertar en un
+      artículo con un <code>&lt;iframe&gt;</code>. Es gratis, no necesita registro y se actualiza sola: el código que
+      pegas no cambia, la tarjeta sí.
+    </p>
+  ) : (
+    <p class="embed-docs-lead">
+      For journalists, bloggers and newsrooms: every Watchboard tracker has a small card you can put in an article with
+      an <code>&lt;iframe&gt;</code>. It is free, needs no sign-up and keeps itself current: the code you paste never
+      changes, the card does.
+    </p>
+  )}
+
+  <nav class="embed-docs-toc" aria-label={es ? 'En esta página' : 'On this page'}>
+    <a href="#what">{es ? 'Qué muestra' : 'What it shows'}</a>
+    <a href="#code">{es ? 'Código y vista previa' : 'Code and live preview'}</a>
+    <a href="#sizes">{es ? 'Tamaños' : 'Sizes'}</a>
+    <a href="#options">{es ? 'Opciones' : 'Options'}</a>
+    <a href="#attribution">{es ? 'Atribución y etiqueta de IA' : 'Attribution and the AI label'}</a>
+    <a href="#license">{es ? 'Licencia y condiciones' : 'Licence and terms'}</a>
+    <a href="#privacy">{es ? 'Privacidad y seguridad' : 'Privacy and security'}</a>
+  </nav>
+
+  <section id="what">
+    <h2>{es ? 'Qué muestra la tarjeta' : 'What the card shows'}</h2>
+    <ul>
+      {es ? (
+        <>
+          <li>El nombre y el icono del tracker, y el número de día (días desde la fecha de inicio del tracker).</li>
+          <li>
+            Una marca de frescura calculada en el navegador del lector: <strong>FRESCO</strong> si los datos se
+            actualizaron en las últimas {EMBED_FRESH_HOURS} horas, <strong>RECIENTE</strong> hasta {EMBED_RECENT_HOURS / 24} días,
+            <strong>DESACTUALIZADO</strong> después.
+          </li>
+          <li>Las tres primeras cifras clave (KPI) del tracker, las mismas que encabezan su panel.</li>
+          <li>Un enlace «Abrir en Watchboard» al panel completo, con fuentes, mapa y cronología.</li>
+          <li>La etiqueta «{shortDisclosureLabel('ai', 'es')}», que enlaza a la metodología.</li>
+        </>
+      ) : (
+        <>
+          <li>The tracker's name and icon, and its day count (days since the tracker's start date).</li>
+          <li>
+            A freshness badge computed in the reader's browser: <strong>FRESH</strong> if the data was updated in the
+            last {EMBED_FRESH_HOURS} hours, <strong>RECENT</strong> up to {EMBED_RECENT_HOURS / 24} days, <strong>STALE</strong> after that.
+          </li>
+          <li>The tracker's first three key figures (KPIs), the same ones that head its dashboard.</li>
+          <li>An "Open on Watchboard" link to the full dashboard, with sources, map and timeline.</li>
+          <li>The label "{shortDisclosureLabel('ai', 'en')}", linking to the methodology.</li>
+        </>
+      )}
+    </ul>
+    {es ? (
+      <p>
+        La tarjeta es una página estática que se regenera con el resto del sitio cada vez que Watchboard publica datos
+        nuevos, y al menos una vez al día. No muestra el mapa, la cronología ni las fuentes: para eso está el enlace al
+        panel. No hay API de JavaScript ni ajuste automático de altura.
+      </p>
+    ) : (
+      <p>
+        The card is a static page, rebuilt with the rest of the site every time Watchboard publishes new data and at least
+        once a day. It does not show the map, the timeline or the sources: the link to the dashboard is for that. There is
+        no JavaScript API and no automatic height adjustment.
+      </p>
+    )}
+  </section>
+
+  <section id="code">
+    <h2>{es ? 'Código y vista previa' : 'Code and live preview'}</h2>
+    <p>{es ? 'Elige el tracker y las opciones, copia el código y pégalo en el modo HTML de tu editor.' : 'Pick a tracker and the options, copy the code and paste it into your editor\'s HTML mode.'}</p>
+
+    <div class="embed-gen" data-embed-generator data-site={site} data-base={basePath}>
+      <div class="embed-gen-controls">
+        <label>
+          <span>Tracker</span>
+          <select data-embed-field="slug">
+            {trackers.map((t) => <option value={t.slug} selected={t.slug === slug}>{t.name}</option>)}
+          </select>
+        </label>
+        <label>
+          <span>{es ? 'Tema' : 'Theme'}</span>
+          <select data-embed-field="theme">
+            <option value="dark" selected>{es ? 'Oscuro (predeterminado)' : 'Dark (default)'}</option>
+            <option value="light">{es ? 'Claro' : 'Light'}</option>
+          </select>
+        </label>
+        <label>
+          <span>{es ? 'Idioma' : 'Language'}</span>
+          <select data-embed-field="lang">
+            <option value="" selected={!defaultLang}>{es ? 'El del navegador del lector' : 'Reader\'s browser language'}</option>
+            <option value="en">English</option>
+            <option value="es" selected={defaultLang === 'es'}>Español</option>
+            <option value="fr">Français</option>
+            <option value="pt">Português</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="embed-gen-code">
+        <pre><code data-embed-snippet>{snippet}</code></pre>
+        <button type="button" class="embed-gen-copy" data-embed-copy data-copied={es ? 'Copiado' : 'Copied'}>{es ? 'Copiar' : 'Copy'}</button>
+      </div>
+
+      <p class="embed-gen-preview-label">{es ? 'Vista previa en vivo' : 'Live preview'}</p>
+      <div class="embed-gen-preview">
+        <iframe
+          data-embed-preview
+          src={previewSrc}
+          width={EMBED_SIZE.width}
+          height={EMBED_SIZE.height}
+          title={`${name} — Watchboard`}
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="sizes">
+    <h2>{es ? 'Tamaños recomendados' : 'Recommended sizes'}</h2>
+    {es ? (
+      <ul>
+        <li><strong>{EMBED_SIZE.width} × {EMBED_SIZE.height} px</strong>: el tamaño del código de arriba; sirve en columnas laterales y en el cuerpo del artículo.</li>
+        <li><strong>{EMBED_MIN_SIZE.width} × {EMBED_MIN_SIZE.height} px</strong> como mínimo. Con menos, la tarjeta corta su pie y la etiqueta de IA.</li>
+        <li>La tarjeta mide como máximo 350 px de ancho y se centra; un marco más ancho solo añade margen.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li><strong>{EMBED_SIZE.width} × {EMBED_SIZE.height} px</strong>: the size in the code above; fits sidebars and article bodies.</li>
+        <li><strong>{EMBED_MIN_SIZE.width} × {EMBED_MIN_SIZE.height} px</strong> at the least. Smaller, and the card clips its footer and the AI label.</li>
+        <li>The card is at most 350 px wide and centres itself; a wider frame only adds margin.</li>
+      </ul>
+    )}
+    <p>{es ? 'Versión adaptable para móviles:' : 'Responsive version for mobile layouts:'}</p>
+    <pre><code>{responsive}</code></pre>
+  </section>
+
+  <section id="options">
+    <h2>{es ? 'Opciones' : 'Options'}</h2>
+    <p>{es ? 'La tarjeta lee dos parámetros de la URL del iframe; ninguno es obligatorio.' : 'The card reads two parameters from the iframe URL; neither is required.'}</p>
+    <div class="embed-docs-table-wrap">
+      <table class="embed-docs-table">
+        <thead>
+          <tr><th>{es ? 'Parámetro' : 'Parameter'}</th><th>{es ? 'Valores' : 'Values'}</th><th>{es ? 'Efecto' : 'Effect'}</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>theme</code></td>
+            <td><code>light</code></td>
+            <td>{es ? 'Fondo claro. Sin el parámetro, la tarjeta es oscura.' : 'Light background. Without it, the card is dark.'}</td>
+          </tr>
+          <tr>
+            <td><code>lang</code></td>
+            <td><code>en</code>, <code>es</code>, <code>fr</code>, <code>pt</code></td>
+            <td>
+              {es
+                ? 'Idioma de los textos de la tarjeta (día, frescura, enlace, etiqueta de IA) y del panel al que enlaza. Sin el parámetro se usa el idioma del navegador del lector. El nombre del tracker y las etiquetas de los KPI siguen en inglés.'
+                : 'Language of the card\'s own text (day, freshness, link, AI label) and of the dashboard it links to. Without it, the reader\'s browser language is used. The tracker name and the KPI labels stay in English.'}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>{es ? 'Ejemplo:' : 'Example:'} <code>{embedUrl(slug, { theme: 'light', lang: 'es' }, site)}</code></p>
+  </section>
+
+  <section id="attribution">
+    <h2>{es ? 'Atribución y etiqueta de IA' : 'Attribution and the AI label'}</h2>
+    {es ? (
+      <>
+        <p>
+          Las cifras de la tarjeta las redacta un modelo de lenguaje a partir de fuentes que cita; ninguna persona revisa
+          cada una antes de publicarla. Por eso la tarjeta lleva la etiqueta «{shortDisclosureLabel('ai', 'es')}» con un
+          enlace a la <a href={methodologyHref}>metodología</a>. Te pedimos que:
+        </p>
+        <ul>
+          <li>no recortes ni tapes el marco de forma que se oculten el enlace a Watchboard o la etiqueta de IA;</li>
+          <li>si citas una cifra en tu texto, la atribuyas a «Watchboard (watchboard.dev), resumen generado con IA» y compruebes antes la fuente que el panel cita para ella;</li>
+          <li>si ves un error, lo reportes con la <a href={issueUrl}>plantilla de corrección de datos</a>; las correcciones quedan en el <a href={correctionsHref}>registro de correcciones</a>.</li>
+        </ul>
+      </>
+    ) : (
+      <>
+        <p>
+          The figures on the card are drafted by a language model from sources it cites; no person reviews each one before
+          it is published. That is why the card carries the label "{shortDisclosureLabel('ai', 'en')}" linking to the
+          <a href={methodologyHref}>methodology</a>. Please:
+        </p>
+        <ul>
+          <li>do not crop or cover the frame so that the Watchboard link or the AI label is hidden;</li>
+          <li>if you quote a figure in your text, attribute it to "Watchboard (watchboard.dev), AI-generated summary" and check the source the dashboard cites for it first;</li>
+          <li>if you spot a mistake, report it with the <a href={issueUrl}>data-correction template</a>; corrections are listed in the <a href={correctionsHref}>corrections log</a>.</li>
+        </ul>
+      </>
+    )}
+  </section>
+
+  <section id="license">
+    <h2>{es ? 'Licencia y condiciones' : 'Licence and terms'}</h2>
+    {es ? (
+      <p>
+        El código fuente de Watchboard se publica con la <a href={licenseUrl}>licencia MIT</a>. Esa licencia cubre el
+        código; el repositorio no declara una licencia ni condiciones de uso para los datos y textos que muestran los
+        paneles y las tarjetas. Insertar la tarjeta tal como se ofrece en esta página es bienvenido. Para cualquier otra cosa
+        (republicar los datos, uso comercial o masivo), pregunta antes <a href={newIssueUrl}>abriendo un issue en GitHub</a>.
+      </p>
+    ) : (
+      <p>
+        Watchboard's source code is published under the <a href={licenseUrl}>MIT licence</a>. That licence covers the code;
+        the repository does not state a licence or terms of use for the data and text the dashboards and cards show.
+        Embedding the card as offered on this page is welcome. For anything else (republishing the data, commercial or bulk use),
+        ask first by <a href={newIssueUrl}>opening an issue on GitHub</a>.
+      </p>
+    )}
+  </section>
+
+  <section id="privacy">
+    <h2>{es ? 'Privacidad y seguridad' : 'Privacy and security'}</h2>
+    {es ? (
+      <p>
+        La tarjeta no carga analítica ni scripts de terceros y no crea cookies. Solo ejecuta dos scripts propios muy
+        pequeños (tema e idioma) y lleva su propia política de seguridad de contenido, que bloquea cualquier otro script y
+        cualquier conexión a otros sitios. Los buscadores no la indexan (<code>noindex</code>).
+      </p>
+    ) : (
+      <p>
+        The card loads no analytics and no third-party scripts, and sets no cookies. It runs two tiny scripts of its own
+        (theme and language) and carries its own Content Security Policy, which blocks any other script and any connection
+        to other sites. Search engines do not index it (<code>noindex</code>).
+      </p>
+    )}
+  </section>
+</article>
+
+<script>
+  import { embedUrl, iframeSnippet, type EmbedLang, type EmbedTheme } from '../../lib/embed';
+
+  document.querySelectorAll<HTMLElement>('[data-embed-generator]').forEach((root) => {
+    const site = root.dataset.site ?? '';
+    const base = root.dataset.base ?? '/';
+    const field = (name: string) => root.querySelector<HTMLSelectElement>(`[data-embed-field="${name}"]`)!;
+    const code = root.querySelector<HTMLElement>('[data-embed-snippet]')!;
+    const preview = root.querySelector<HTMLIFrameElement>('[data-embed-preview]')!;
+    const copy = root.querySelector<HTMLButtonElement>('[data-embed-copy]')!;
+    const copyLabel = copy.textContent ?? 'Copy';
+
+    const update = () => {
+      const select = field('slug');
+      const slug = select.value;
+      const name = select.selectedOptions[0]?.textContent?.trim() ?? slug;
+      const opts = {
+        theme: (field('theme').value || undefined) as EmbedTheme | undefined,
+        lang: (field('lang').value || undefined) as EmbedLang | undefined,
+      };
+      code.textContent = iframeSnippet(slug, name, opts, site);
+      preview.src = embedUrl(slug, opts, base);
+      preview.title = `${name} — Watchboard`;
+    };
+    root.querySelectorAll('select').forEach((s) => s.addEventListener('change', update));
+
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        copy.textContent = copy.dataset.copied ?? 'Copied';
+        setTimeout(() => { copy.textContent = copyLabel; }, 2000);
+      } catch {
+        // No clipboard access: select the code so Ctrl/Cmd+C works.
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+    });
+  });
+</script>
+
+<style>
+  .embed-docs { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--text-primary); line-height: 1.6; }
+  .embed-docs h1 { font-size: 1.8rem; margin: 0.25rem 0 0.75rem; }
+  .embed-docs h2 { font-size: 1.15rem; margin: 2.25rem 0 0.5rem; color: var(--accent-amber); }
+  .embed-docs p, .embed-docs li { color: var(--text-secondary); font-size: 0.92rem; }
+  .embed-docs p { margin: 0.4rem 0; }
+  .embed-docs ul { margin: 0.4rem 0 0.4rem 1.2rem; }
+  .embed-docs a { color: var(--accent-blue); }
+  .embed-docs code { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }
+  .embed-docs pre { background: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 1rem; white-space: pre-wrap; word-break: break-all; margin: 0.5rem 0; }
+  .embed-docs pre code { color: var(--accent-blue); }
+  .embed-docs-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem !important; color: var(--accent-purple) !important; letter-spacing: 0.04em; }
+  .embed-docs-lead { font-size: 1rem !important; color: var(--text-primary) !important; }
+  .embed-docs-toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.8rem; margin: 1rem 0; }
+  .embed-gen { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; margin-top: 0.75rem; }
+  .embed-gen-controls { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .embed-gen-controls label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .embed-gen-controls select { background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border); border-radius: 5px; padding: 0.35rem 0.5rem; font-size: 0.85rem; max-width: 260px; text-transform: none; letter-spacing: normal; }
+  .embed-gen-code { position: relative; margin-top: 0.75rem; }
+  .embed-gen-code pre { padding-right: 5.5rem; }
+  .embed-gen-copy { position: absolute; top: 0.5rem; right: 0.5rem; background: var(--bg-card); color: var(--text-secondary); border: 1px solid var(--border); border-radius: 4px; padding: 0.3rem 0.6rem; font-size: 0.75rem; cursor: pointer; }
+  .embed-gen-copy:hover { border-color: var(--border-light); }
+  .embed-gen-preview-label { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem !important; color: var(--text-muted) !important; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 1rem !important; }
+  .embed-gen-preview { display: flex; justify-content: center; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; overflow: hidden; }
+  .embed-gen-preview iframe { border: none; border-radius: 8px; max-width: 100%; display: block; }
+  .embed-docs-table-wrap { overflow-x: auto; margin: 0.5rem 0 1rem; }
+  .embed-docs-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .embed-docs-table th, .embed-docs-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-secondary); }
+  .embed-docs-table th { color: var(--accent-amber); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.62rem; }
+</style>
