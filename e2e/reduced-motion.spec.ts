@@ -91,12 +91,17 @@ test.describe('Reduced motion (desktop homepage)', () => {
   });
 
   test('without the preference the broadcast cycles, and the pause button stops it', async ({ page }) => {
+    // Two 14 s observation windows plus a full broadcast cycle on CI's software WebGL.
+    test.setTimeout(180_000);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await openHome(page);
 
-    // Control: motion allowed, the lower-third moves on within the window.
+    // Control: motion allowed, the lower-third moves on. Keep the pointer off
+    // the overlay (hovering it pauses the cycle) and allow a full dwell plus
+    // fly-to on a slow CI runner: 20 s was enough locally but not in CI.
+    await page.mouse.move(700, 450);
     const first = (await sample(page)).lowerThird;
-    await expect.poll(async () => (await sample(page)).lowerThird, { timeout: WINDOW_MS + 6_000, intervals: [1_000] }).not.toBe(first);
+    await expect.poll(async () => (await sample(page)).lowerThird, { timeout: 45_000, intervals: [1_000] }).not.toBe(first);
 
     const toggle = page.locator('.broadcast-status-row').getByTestId('motion-toggle');
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
