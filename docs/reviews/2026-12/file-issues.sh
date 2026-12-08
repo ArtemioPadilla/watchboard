@@ -26,7 +26,10 @@ jq -r '[.issues[].labels[]] | unique[]' "$JSON" | while read -r lb; do
 done
 
 # Issues existentes (por prefijo [ID])
-existing="$(gh api "repos/$REPO/issues?state=all&labels=review-2026-12&per_page=100" --jq '.[].title' 2>/dev/null || true)"
+existing=""
+for pg in 1 2 3 4; do
+  existing+="$(gh api "repos/$REPO/issues?state=all&labels=review-2026-12&per_page=100&page=$pg" --jq '.[].title' 2>/dev/null || true)"$'\n'
+done
 
 jq -c '.issues[]' "$JSON" | while read -r it; do
   title="$(jq -r .title <<<"$it")"; id="$(jq -r .id <<<"$it")"
@@ -37,5 +40,5 @@ jq -c '.issues[]' "$JSON" | while read -r it; do
   while read -r lb; do args+=(-f "labels[]=$lb"); done < <(jq -r '.labels[]' <<<"$it")
   [ -n "$msnum" ] && args+=(-F milestone="$msnum")
   run "${args[@]}"
-  [ "$APPLY" = 1 ] && sleep 1   # respeta el rate limit de creación
+  if [ "$APPLY" = 1 ]; then sleep 3; fi   # respeta el rate limit secundario de creación
 done
