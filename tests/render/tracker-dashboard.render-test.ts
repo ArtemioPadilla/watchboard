@@ -88,6 +88,13 @@ describe(`/${SLUG}/ in every locale`, () => {
     expect(html.get('es')).toContain('Panel de Inteligencia');
     expect(html.get('fr')).toMatch(/<html lang="fr"/);
     expect(html.get('pt')).toMatch(/<html lang="pt"/);
+    // #548's trust links survive the move into TrackerDashboard.astro.
+    for (const { locale } of ROUTES) {
+      const page = html.get(locale)!;
+      expect(page, `${locale} badge`).toMatch(/class="provenance-badge[^"]*"[^>]*href="[^"]*\/methodology\/"|href="[^"]*\/methodology\/"[^>]*class="provenance-badge/);
+      expect(page, `${locale} footer`).toContain('data-footer-link="methodology"');
+      expect(page, `${locale} footer`).toContain('data-footer-link="corrections"');
+    }
     // Section anchors the header links to exist in every locale.
     for (const { locale } of ROUTES) {
       for (const id of ['events', 'timeline']) {
