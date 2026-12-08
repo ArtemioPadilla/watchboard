@@ -750,6 +750,36 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Lint new events
+        id: lint_events
+        # Zod checks shape; this checks the defects the 2026-12 fact-check
+        # found in schema-valid events (review items AI-05/AI-06): aggregator
+        # or outlet sources above the fixed tier table (src/lib/source-tiers.ts),
+        # the article URL as thumbnail, `year: "2026"`, a source already cited
+        # by an earlier event (duplicate / old news), a source dated days
+        # before the event. Only events this run added (working tree vs HEAD,
+        # after the artifacts were applied and staged); deterministic, no
+        # network. Each issue is annotated with its file and event id.
+        #
+        # Non-blocking for now: --strict turns the step red when it finds an
+        # error so the run shows it, and continue-on-error keeps the data
+        # commit going. Exit 2 means the linter could not run at all.
+        continue-on-error: true
+        run: |
+          set +e
+          npx tsx scripts/lint-new-events.ts --strict --github --max-print 100 > /tmp/lint-events.txt 2>&1
+          STATUS=$?
+          set -e
+          cat /tmp/lint-events.txt
+          {
+            echo "### New-event lint"
+            echo ""
+            echo '```'
+            grep -v '^::' /tmp/lint-events.txt || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $STATUS
+
       - name: Fix validation errors
         id: fix_agent
         if: steps.validate.outputs.valid == 'false' && steps.changes.outputs.changed == 'true'
