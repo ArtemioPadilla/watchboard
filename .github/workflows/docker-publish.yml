@@ -118,7 +118,9 @@ jobs:
       - name: Candidate reference
         if: github.event_name != 'pull_request'
         id: candidate
-        run: echo "ref=${IMAGE}:sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+        # OCI repository names must be lowercase; the owner is "ArtemioPadilla".
+        # docker/metadata-action lowercases its own tags, a hand-built ref does not.
+        run: echo "ref=${IMAGE,,}:sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 
       - name: Build and push the candidate (amd64 + arm64, site built once)
         if: github.event_name != 'pull_request'
