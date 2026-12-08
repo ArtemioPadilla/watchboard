@@ -6,11 +6,22 @@
  *   npx tsx scripts/backfill-media.ts
  *   npx tsx scripts/backfill-media.ts --tracker iran-conflict
  *   npx tsx scripts/backfill-media.ts --tracker iran-conflict --dry-run
+ *
+ * A thumbnail is only written after it has been fetched and seen to be an
+ * image of at least MIN_WIDTH×MIN_HEIGHT (scripts/lib/image-probe.ts), and
+ * never when it is the article URL itself (review item E4-05). Existing
+ * thumbnails that are not images (the article page, an .html document) are
+ * treated as missing, so re-running the script replaces them when the
+ * article has a real og:image; otherwise they are left for the surfaces to
+ * ignore (src/lib/media-utils.ts) and for scripts/check-thumbnails.ts to report.
  */
 import fs from 'fs';
 import path from 'path';
+import { pathToFileURL } from 'url';
 import { validateThumbnail, resolveSourceUrl } from './thumbnail-utils.js';
 import { fingerprintUrl } from './lib/media-fingerprint.js';
+import { probeImage, type ImageVerdict } from './lib/image-probe.js';
+import { thumbnailProblem, hasUsableThumbnail } from '../src/lib/media-utils.js';
 
 // ── CLI Flags ──
 
@@ -18,11 +29,6 @@ const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
 const trackerFlagIdx = args.indexOf('--tracker');
 const trackerFilter = trackerFlagIdx !== -1 ? args[trackerFlagIdx + 1] : null;
-
-if (trackerFlagIdx !== -1 && !trackerFilter) {
-  console.error('Error: --tracker flag requires a slug argument');
-  process.exit(1);
-}
 
 const trackersDir = 'trackers';
 
@@ -46,7 +52,7 @@ interface OgMedia {
  * Fetches a URL and extracts the og:image / og:video meta tag contents.
  * Returns { image: null, video: null } on any failure (timeout, non-200, missing tag).
  */
-async function fetchOgMedia(url: string): Promise<OgMedia> {
+export async function fetchOgMedia(url: string): Promise<OgMedia> {
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
@@ -116,7 +122,7 @@ async function fetchOgMedia(url: string): Promise<OgMedia> {
 // ── Image Quality Filtering ──
 
 /** Reject brand logos, generic social cards, and non-news images. */
-function isNewsImage(imageUrl: string): boolean {
+export function isNewsImage(imageUrl: string): boolean {
   const lower = imageUrl.toLowerCase();
 
   // Reject generic brand/logo patterns
@@ -150,7 +156,7 @@ function isNewsImage(imageUrl: string): boolean {
 // ── Source URL Filtering ──
 
 /** Skip non-article URLs (APIs, data feeds, PDFs, images). */
-function isArticleUrl(url: string): boolean {
+export function isArticleUrl(url: string): boolean {
   const lower = url.toLowerCase();
   // Skip direct media/data URLs
   if (/\.(pdf|jpg|jpeg|png|gif|svg|mp4|mp3|json|xml|csv)(\?|$)/i.test(lower)) return false;
@@ -159,6 +165,66 @@ function isArticleUrl(url: string): boolean {
   // Must be http(s)
   if (!lower.startsWith('http://') && !lower.startsWith('https://')) return false;
   return true;
+}
+
+// ── Thumbnail acceptance ──
+
+export interface ThumbnailDecision {
+  url: string | null;
+  reason?: string;
+  verdict?: ImageVerdict;
+}
+
+export interface PickThumbnailDeps {
+  validate?: typeof validateThumbnail;
+  probe?: (url: string) => Promise<ImageVerdict>;
+}
+
+/**
+ * Every check a candidate og:image must pass before it is written as a
+ * `thumbnail`, cheapest first: brand/logo patterns, the shared URL blocklist,
+ * "is this the article page itself", and finally a GET of the first bytes
+ * that must come back as an image of at least MIN_WIDTH×MIN_HEIGHT.
+ * `pageUrls` are the article URLs it was extracted from (original and
+ * resolved). An unreachable image is rejected: we only write what we saw.
+ */
+export async function pickThumbnail(
+  candidate: string | null,
+  pageUrls: readonly (string | undefined)[],
+  deps: PickThumbnailDeps = {},
+): Promise<ThumbnailDecision> {
+  if (!candidate) return { url: null, reason: 'no_og_image' };
+  if (!isNewsImage(candidate)) return { url: null, reason: 'brand_or_tiny_url' };
+  const validation = await (deps.validate ?? validateThumbnail)(candidate);
+  if (!validation.url) return { url: null, reason: validation.rejectedReason ?? 'blocked' };
+  const problem = thumbnailProblem(validation.url, pageUrls);
+  if (problem) return { url: null, reason: problem };
+  const verdict = await (deps.probe ?? probeImage)(validation.url);
+  if (!verdict.ok) return { url: null, reason: verdict.reason, verdict };
+  return { url: validation.url, verdict };
+}
+
+/**
+ * New entries first, then the existing items they do not duplicate, with any
+ * thumbnail that is not an image removed. Keeps article links and videos an
+ * event already had instead of discarding them when its thumbnail is fixed.
+ */
+export function mergeMedia<M extends { url: string; thumbnail?: string }>(fresh: M[], existing: M[] | undefined): M[] {
+  const seen = new Set(fresh.map((m) => m.url));
+  const kept = (existing ?? [])
+    .filter((m) => !seen.has(m.url))
+    .map((m) => {
+      if (!m.thumbnail || thumbnailProblem(m.thumbnail, [m.url]) === undefined) return m;
+      const { thumbnail: _bad, ...rest } = m;
+      return rest as M;
+    });
+  return [...fresh, ...kept];
+}
+
+/** True when a media item needs a (new) thumbnail: none yet, or one that is not an image. */
+export function needsThumbnail(m: { url?: string; thumbnail?: string }): boolean {
+  if (!m.url || !isArticleUrl(m.url)) return false;
+  return !m.thumbnail || thumbnailProblem(m.thumbnail, [m.url]) !== undefined;
 }
 
 // ── Types ──
@@ -187,6 +253,11 @@ interface MediaItem {
 
 /** Record what the thumbnail looked like so the nightly check can spot a recycled URL. */
 async function stampFingerprint(items: MediaItem[], thumbnailUrl: string): Promise<void> {
+  for (const m of items) {
+    if (m.thumbnail !== thumbnailUrl) continue;
+    // A record of a previous (replaced) thumbnail must not survive.
+    delete m.hash; delete m.etag; delete m.contentLength; delete m.fetchedAt;
+  }
   const fp = await fingerprintUrl(thumbnailUrl);
   if (!fp) return;
   for (const m of items) {
@@ -214,6 +285,10 @@ interface TimelineEvent {
 // ── Main ──
 
 async function main() {
+  if (trackerFlagIdx !== -1 && !trackerFilter) {
+    console.error('Error: --tracker flag requires a slug argument');
+    process.exit(1);
+  }
   console.log(`Backfill media script started${dryRun ? ' (DRY RUN)' : ''}`);
   if (trackerFilter) {
     console.log(`Filtering to tracker: ${trackerFilter}`);
@@ -281,31 +356,29 @@ async function main() {
       for (const event of events) {
         // Try to fill missing thumbnails on existing media entries
         if (event.media && Array.isArray(event.media) && event.media.length > 0) {
-          const needsThumb = event.media.filter((m: MediaItem) => m.url && !m.thumbnail && isArticleUrl(m.url));
+          const needsThumb = event.media.filter((m: MediaItem) => needsThumbnail(m));
           if (needsThumb.length > 0) {
             for (const m of needsThumb) {
               await sleep(RATE_LIMIT_MS);
               // Resolve opaque URLs (Google News blobs) before fetching
               const resolvedUrl = await resolveSourceUrl(m.url);
               const { image: ogImage } = await fetchOgMedia(resolvedUrl);
-              if (ogImage && isNewsImage(ogImage)) {
-                // Run shared validation (blocklist, hotlink, etc.)
-                const validation = await validateThumbnail(ogImage);
-                if (!validation.url) {
-                  console.log(`  [${slug}/${file}] Rejected thumbnail for "${event.id}": ${validation.rejectedReason}`);
-                  continue;
-                }
-                if (dryRun) {
-                  console.log(`  [${slug}/${file}] Would add thumbnail for "${event.id}" from ${m.url.substring(0, 60)}`);
-                  console.log(`    og:image: ${ogImage}`);
-                  totalWouldEnrich++;
-                } else {
-                  m.thumbnail = ogImage;
-                  await stampFingerprint([m], ogImage);
-                  console.log(`  [${slug}/${file}] Filled thumbnail for "${event.id}"`);
-                  fileModified = true;
-                  totalEnriched++;
-                }
+              const picked = await pickThumbnail(ogImage, [m.url, resolvedUrl]);
+              if (!picked.url) {
+                if (ogImage) console.log(`  [${slug}/${file}] Rejected thumbnail for "${event.id}": ${picked.reason}`);
+                continue;
+              }
+              if (dryRun) {
+                console.log(`  [${slug}/${file}] Would ${m.thumbnail ? 'replace' : 'add'} thumbnail for "${event.id}" from ${m.url.substring(0, 60)}`);
+                console.log(`    og:image: ${picked.url} (${picked.verdict?.width ?? '?'}x${picked.verdict?.height ?? '?'})`);
+                totalWouldEnrich++;
+              } else {
+                const replaced = !!m.thumbnail;
+                m.thumbnail = picked.url;
+                await stampFingerprint([m], picked.url);
+                console.log(`  [${slug}/${file}] ${replaced ? 'Replaced' : 'Filled'} thumbnail for "${event.id}"`);
+                fileModified = true;
+                totalEnriched++;
               }
             }
           }
@@ -332,46 +405,43 @@ async function main() {
           const resolvedUrl = await resolveSourceUrl(source.url!);
           const { image: ogImage, video: ogVideo } = await fetchOgMedia(resolvedUrl);
 
-          if (ogImage && isNewsImage(ogImage)) {
-            // Run shared validation
-            const validation = await validateThumbnail(ogImage);
-            if (!validation.url) {
-              console.log(`  [${slug}/${file}] Rejected thumbnail for "${event.id}": ${validation.rejectedReason}`);
-              continue;
-            }
-
-            const entries: MediaItem[] = [{
-              type: 'image',
-              url: source.url!,
+          const picked = await pickThumbnail(ogImage, [source.url, resolvedUrl]);
+          if (!picked.url) {
+            if (ogImage) console.log(`  [${slug}/${file}] Rejected thumbnail for "${event.id}": ${picked.reason}`);
+            continue;
+          }
+          const thumb = picked.url;
+          const entries: MediaItem[] = [{
+            type: 'image',
+            url: source.url!,
+            caption: event.title,
+            source: source.name,
+            thumbnail: thumb,
+          }];
+          if (ogVideo) {
+            entries.push({
+              type: 'video',
+              url: ogVideo,
               caption: event.title,
               source: source.name,
-              thumbnail: ogImage,
-            }];
-            if (ogVideo) {
-              entries.push({
-                type: 'video',
-                url: ogVideo,
-                caption: event.title,
-                source: source.name,
-                thumbnail: ogImage,
-              });
-            }
-
-            if (dryRun) {
-              console.log(`  [${slug}/${file}] Would add media${ogVideo ? '+video' : ''} for "${event.id}" from ${source.name}`);
-              console.log(`    og:image: ${ogImage}${ogVideo ? `\n    og:video: ${ogVideo}` : ''}`);
-              totalWouldEnrich++;
-            } else {
-              await stampFingerprint(entries, ogImage);
-              event.media = entries;
-              console.log(`  [${slug}/${file}] Fetched og:image${ogVideo ? '+og:video' : ''} from ${source.url} for event "${event.id}"`);
-              fileModified = true;
-              totalEnriched++;
-            }
-
-            foundMedia = true;
-            break; // Use the first successful source
+              thumbnail: thumb,
+            });
           }
+
+          if (dryRun) {
+            console.log(`  [${slug}/${file}] Would add media${ogVideo ? '+video' : ''} for "${event.id}" from ${source.name}`);
+            console.log(`    og:image: ${thumb}${ogVideo ? `\n    og:video: ${ogVideo}` : ''}`);
+            totalWouldEnrich++;
+          } else {
+            await stampFingerprint(entries, thumb);
+            event.media = entries;
+            console.log(`  [${slug}/${file}] Fetched og:image${ogVideo ? '+og:video' : ''} from ${source.url} for event "${event.id}"`);
+            fileModified = true;
+            totalEnriched++;
+          }
+
+          foundMedia = true;
+          break; // Use the first successful source
         }
 
         if (!foundMedia) {
@@ -402,7 +472,7 @@ async function main() {
         for (const event of era.events) {
           // Skip events that already have media with thumbnails
           if (event.media && Array.isArray(event.media) && event.media.length > 0) {
-            const hasUsefulThumb = event.media.some((m: MediaItem) => m.thumbnail);
+            const hasUsefulThumb = event.media.some((m: MediaItem) => hasUsableThumbnail(m));
             if (hasUsefulThumb) continue;
           }
 
@@ -419,39 +489,37 @@ async function main() {
             await sleep(RATE_LIMIT_MS);
             const resolvedUrl = await resolveSourceUrl(source.url!);
             const { image: ogImage, video: ogVideo } = await fetchOgMedia(resolvedUrl);
-            if (ogImage && isNewsImage(ogImage)) {
-              const validation = await validateThumbnail(ogImage);
-              if (!validation.url) {
-                console.log(`  [${slug}/timeline.json] Rejected thumbnail for "${event.id}": ${validation.rejectedReason}`);
-                continue;
-              }
-              const entries: MediaItem[] = [{
-                type: 'article',
-                url: source.url!,
+            const validation = await pickThumbnail(ogImage, [source.url, resolvedUrl]);
+            if (!validation.url) {
+              if (ogImage) console.log(`  [${slug}/timeline.json] Rejected thumbnail for "${event.id}": ${validation.reason}`);
+              continue;
+            }
+            const entries: MediaItem[] = [{
+              type: 'article',
+              url: source.url!,
+              source: source.name,
+              thumbnail: validation.url,
+            }];
+            if (ogVideo) {
+              entries.push({
+                type: 'video',
+                url: ogVideo,
                 source: source.name,
                 thumbnail: validation.url,
-              }];
-              if (ogVideo) {
-                entries.push({
-                  type: 'video',
-                  url: ogVideo,
-                  source: source.name,
-                  thumbnail: validation.url,
-                });
-              }
-              if (dryRun) {
-                console.log(`  [${slug}/timeline.json] Would add media${ogVideo ? '+video' : ''} for "${event.id}" from ${source.name}`);
-                totalWouldEnrich++;
-              } else {
-                await stampFingerprint(entries, validation.url);
-                event.media = entries;
-                timelineModified = true;
-                console.log(`  [${slug}/timeline.json] Added media${ogVideo ? '+video' : ''} for "${event.id}" from ${source.name}`);
-                totalEnriched++;
-              }
-              foundMedia = true;
-              break;
+              });
             }
+            if (dryRun) {
+              console.log(`  [${slug}/timeline.json] Would add media${ogVideo ? '+video' : ''} for "${event.id}" from ${source.name}`);
+              totalWouldEnrich++;
+            } else {
+              await stampFingerprint(entries, validation.url);
+              event.media = mergeMedia(entries, event.media);
+              timelineModified = true;
+              console.log(`  [${slug}/timeline.json] Added media${ogVideo ? '+video' : ''} for "${event.id}" from ${source.name}`);
+              totalEnriched++;
+            }
+            foundMedia = true;
+            break;
           }
           if (!foundMedia) totalFailed++;
         }
@@ -474,7 +542,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error('Fatal error:', err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error('Fatal error:', err);
+    process.exit(1);
+  });
+}

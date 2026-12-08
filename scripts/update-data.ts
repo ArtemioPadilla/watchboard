@@ -232,7 +232,6 @@ async function callAIWithRetry(
 let ACTIVE_SYSTEM_PROMPT = '';
 let SEARCH_CONTEXT = 'events of interest';
 let COORD_BOUNDS = { lonMin: 20, lonMax: 75, latMin: 5, latMax: 50 };
-let TRACKER_START_DATE = '2026-01-01';
 
 const DEFAULT_SYSTEM_PROMPT = `You are an intelligence analyst updating a conflict tracking dashboard.
 Today's date is ${today}. You have access to web search to find the latest information.
@@ -827,13 +826,16 @@ Update with the latest information. Return the complete object with all three ar
   }
 }
 
-async function updateMeta(): Promise<SectionResult> {
+/**
+ * Stamp meta.lastUpdated — only when another section actually updated data
+ * (AI-04): a run that found nothing must not make the tracker look fresh.
+ * dayCount and dateline are no longer written: the site computes them from
+ * startDate at build time (src/lib/day-count.ts, E4-01).
+ */
+async function updateMeta(dataChanged: boolean): Promise<SectionResult> {
+  if (!dataChanged) return { status: 'skipped', reason: 'no section updated data' };
   try {
-    const current = readJSON<{ dayCount: number; lastUpdated: string; [key: string]: unknown }>('meta.json');
-    const start = new Date(`${TRACKER_START_DATE}T00:00:00Z`);
-    const days = Math.ceil((Date.now() - start.getTime()) / (1000 * 60 * 60 * 24));
-    current.dayCount = days;
-    current.dateline = `DAY ${days} \u2014 ${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase()} \u2014 SITUATION REPORT`;
+    const current = readJSON<{ lastUpdated: string; [key: string]: unknown }>('meta.json');
     current.lastUpdated = now;
     writeJSON('meta.json', current);
     return { status: 'updated' };
@@ -907,7 +909,6 @@ async function main() {
     // Set per-tracker globals
     DATA_DIR = join(TRACKERS_DIR, dir, 'data');
     EVENTS_DIR = join(DATA_DIR, 'events');
-    TRACKER_START_DATE = config.startDate || '2026-01-01';
     ACTIVE_SYSTEM_PROMPT = config.ai.systemPrompt
       ? config.ai.systemPrompt.replace(/\{\{today\}\}/g, today)
       : DEFAULT_SYSTEM_PROMPT;
@@ -926,9 +927,6 @@ async function main() {
     const results: Record<string, SectionResult> = {};
     const alreadyRan = new Set<string>();
 
-    // Always update meta (no API call needed)
-    results.meta = await updateMeta();
-
     // Run enabled sections sequentially to avoid rate limits
     for (const sectionName of enabledSections) {
       if (!runAllSections && !sectionFilter.includes(sectionName)) continue;
@@ -946,6 +944,9 @@ async function main() {
 
       results[sectionName] = await updater();
     }
+
+    // Meta last, so it knows whether any section changed data.
+    results.meta = await updateMeta(Object.values(results).some(r => r.status === 'updated'));
 
     // Write update log
     const log = {

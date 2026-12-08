@@ -74,4 +74,50 @@ describe('hourly-types', () => {
       expect(c.title).toBe('Breaking: Test Event');
     });
   });
+
+  describe('freshness (P-06)', () => {
+    const NOW = new Date('2026-12-08T12:00:00Z');
+
+    it('parses RFC 822, ISO and parser text nodes, and rejects junk', async () => {
+      const { parsePublishedAt } = await import('../scripts/hourly-types.js');
+      expect(parsePublishedAt('Tue, 08 Dec 2026 10:30:00 GMT')).toBe('2026-12-08T10:30:00.000Z');
+      expect(parsePublishedAt('2026-12-08T10:30:00+02:00')).toBe('2026-12-08T08:30:00.000Z');
+      expect(parsePublishedAt({ '#text': '2026-12-08T10:30:00Z' })).toBe('2026-12-08T10:30:00.000Z');
+      expect(parsePublishedAt('not a date')).toBeNull();
+      expect(parsePublishedAt(undefined)).toBeNull();
+    });
+
+    it('keeps items up to 24 h old and rejects older, undated and future ones', async () => {
+      const { checkFreshness } = await import('../scripts/hourly-types.js');
+      expect(checkFreshness('2026-12-07T12:00:01Z', NOW)).toBeNull();
+      expect(checkFreshness('2026-12-07T11:59:59Z', NOW)).toBe('too-old');
+      expect(checkFreshness(null, NOW)).toBe('undated');
+      expect(checkFreshness('2026-12-08T12:30:00Z', NOW)).toBeNull(); // small clock skew
+      expect(checkFreshness('2026-12-09T12:00:00Z', NOW)).toBe('future');
+    });
+
+    it('`seen` outlives the freshness window, so a forgotten URL can never be fresh again', async () => {
+      const { PRUNE_HOURS, MAX_ITEM_AGE_HOURS } = await import('../scripts/hourly-types.js');
+      expect(PRUNE_HOURS).toBeGreaterThanOrEqual(MAX_ITEM_AGE_HOURS);
+    });
+  });
+
+  describe('withTimeout (P-07)', () => {
+    it('rejects at the deadline even when the work ignores the abort signal', async () => {
+      const { withTimeout } = await import('../scripts/hourly-types.js');
+      let aborted = false;
+      const start = Date.now();
+      await expect(withTimeout('probe', 50, (signal) => {
+        signal.addEventListener('abort', () => { aborted = true; });
+        return new Promise(() => {});
+      })).rejects.toThrow('probe timed out after 50 ms');
+      expect(aborted).toBe(true);
+      expect(Date.now() - start).toBeLessThan(1_000);
+    });
+
+    it('returns the value when the work finishes in time', async () => {
+      const { withTimeout } = await import('../scripts/hourly-types.js');
+      expect(await withTimeout('ok', 1_000, async () => 42)).toBe(42);
+    });
+  });
 });

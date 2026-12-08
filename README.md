@@ -160,8 +160,8 @@ Automated breaking news channel with real-time updates from the hourly pipeline.
 ### Bluesky
 Automated social posting — breaking news, daily digests, and analysis threads. Follow [@watchboard.bsky.social](https://bsky.app/profile/watchboard.bsky.social).
 
-### Newsletter
-Weekly digest summarizing the most significant events across all active trackers. Subscribe at [watchboard.dev/newsletter](https://watchboard.dev/newsletter/).
+### RSS
+Global, breaking-news and per-tracker feeds, indexed at [watchboard.dev/feeds](https://watchboard.dev/feeds/) (HTML, JSON and an OPML bundle). There is no email newsletter: the sign-up form collected addresses that were never written to, so it was retired until a real email provider is in place.
 
 ---
 

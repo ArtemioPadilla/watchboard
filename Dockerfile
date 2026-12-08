@@ -37,11 +37,16 @@ LABEL org.opencontainers.image.title="Watchboard" \
       org.opencontainers.image.licenses="MIT"
 COPY docker/nginx.conf /etc/nginx/nginx.conf
 COPY --from=build /app/docker/headers.conf /etc/nginx/conf.d/headers.conf
-COPY --from=build /app/dist /usr/share/nginx/html
-# nginx:alpine already ships the unprivileged `nginx` user; listen on 8080 so
-# the process never needs root and the image runs on Kubernetes/Podman with
-# restricted security contexts.
-RUN chown -R nginx:nginx /usr/share/nginx/html /var/cache/nginx /var/log/nginx /etc/nginx/conf.d \
+# nginx:alpine already ships the unprivileged `nginx` user (uid/gid 101);
+# listen on 8080 so the process never needs root and the image runs on
+# Kubernetes/Podman with restricted security contexts.
+#
+# Ownership is set by COPY --chown, never by a later `RUN chown -R` over
+# dist/: a chown in its own layer rewrites every file it touches, so the
+# ~3.3 GB site was stored twice (an 8.9 GB image, 2.5 GB compressed on GHCR).
+# The RUN below only touches the small directories nginx writes to.
+COPY --chown=nginx:nginx --from=build /app/dist /usr/share/nginx/html
+RUN chown -R nginx:nginx /var/cache/nginx /var/log/nginx /etc/nginx/conf.d \
  && touch /run/nginx.pid && chown nginx:nginx /run/nginx.pid
 USER nginx
 EXPOSE 8080

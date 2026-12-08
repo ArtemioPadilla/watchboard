@@ -13,10 +13,17 @@ services:
     restart: unless-stopped
     ports:
       - "${WATCHBOARD_PORT:-8080}:8080"
+    # Read-only root filesystem: nginx only writes its temp dirs and pid file,
+    # and those live on tmpfs. The tmpfs mounts must belong to the `nginx`
+    # user (uid/gid 101 in nginx:alpine) because the image runs as that user;
+    # a root-owned tmpfs makes nginx fail with `mkdir() "/var/cache/nginx/
+    # client_temp" failed (13: Permission denied)` and `restart:` turns that
+    # into a crash loop. tests/docker-smoke.sh runs the image with these same
+    # flags, so keep the two in step.
     read_only: true
     tmpfs:
-      - /var/cache/nginx
-      - /run
+      - /var/cache/nginx:uid=101,gid=101
+      - /run:uid=101,gid=101
       - /tmp
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]

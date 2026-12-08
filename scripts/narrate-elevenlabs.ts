@@ -13,6 +13,12 @@
  *   exit 0  — the MP3 exists at --out, is ≥ MIN_BYTES and starts like MPEG audio
  *   exit 3  — ELEVENLABS_API_KEY is not set: nothing was attempted (the
  *             workflow treats this as "ship without narration" with a warning)
+ *   exit 4  — `--lang es` and no tracker in the brief has a current Spanish
+ *             headline: nothing to say in Spanish, so no API call and no file.
+ *             The Spanish cut is published (Bluesky, `langs: ['es']`) only
+ *             when it exists, so this is how the step stops paying for a track
+ *             nobody hears (review 2026-12, V-04: every night for a month it
+ *             spoke three English headlines in a Spanish voice, to no one).
  *   exit 1  — the API refused, the network failed or the file is not usable.
  *             Nothing is written on failure, so the merge step cannot pick up
  *             a half-downloaded file.
@@ -137,6 +143,21 @@ export function leadInForCut(mode: NarrationMode, videoCut?: string): number {
 export function headlineFor(t: BreakingTracker, lang: NarrationLang): string {
   const raw = lang === 'es' ? (t.headlineEs?.trim() || t.headline) : t.headline;
   return (raw || '').split(';')[0].trim();
+}
+
+/** Exit status for "nothing to say in this language" — see the contract above. */
+export const NO_CONTENT_EXIT = 4;
+
+/**
+ * The trackers the Spanish track speaks: those with their own current Spanish
+ * headline. The others are left out rather than read in English with a Spanish
+ * voice — the register `headlineFor`'s fallback produced every night, since on
+ * 2026-12-07 not one of the 57 Spanish metas was within a day of its English.
+ * English speaks every tracker, as before.
+ */
+export function trackersToSpeak(trackers: BreakingTracker[], lang: NarrationLang): BreakingTracker[] {
+  if (lang !== 'es') return trackers;
+  return trackers.filter((t) => (t.headlineEs || '').trim());
 }
 
 /** Trackers whose line will be spoken in English although the track is Spanish. */
@@ -433,12 +454,20 @@ export function parseArgs(argv: string[]): Args {
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   const data = loadBreakingData(dataPathForMode(args.mode));
+  const trackers = trackersToSpeak(data.trackers, args.lang);
+  if (trackers.length === 0 && data.trackers.length > 0) {
+    console.log(
+      `[narrate] ${args.mode}/${args.lang}: none of the ${data.trackers.length} trackers has a current ` +
+        `Spanish headline (data-es/meta.json) — no Spanish track today, nothing attempted`,
+    );
+    process.exit(NO_CONTENT_EXIT);
+  }
   // An explicit --lead-in wins; otherwise the cut decides.
   const leadIn = args.leadIn ?? leadInForCut(args.mode, process.env.VIDEO_CUT);
   const text = composeNarration({
     mode: args.mode,
     lang: args.lang,
-    trackers: data.trackers,
+    trackers,
     totalTrackers: countActiveTrackers(),
     videoSeconds: args.videoSeconds,
     leadIn,
@@ -447,8 +476,8 @@ async function main(): Promise<void> {
   const untranslated = untranslatedCount(data.trackers, args.lang);
   if (untranslated > 0) {
     console.warn(
-      `[narrate] ${untranslated} of ${data.trackers.length} trackers have no Spanish headline ` +
-        `(data-es/meta.json) — those lines are spoken in English`,
+      `[narrate] ${untranslated} of ${data.trackers.length} trackers have no current Spanish headline ` +
+        `(data-es/meta.json) — left out of the Spanish track`,
     );
   }
   console.log(
