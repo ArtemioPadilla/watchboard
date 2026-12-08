@@ -3402,6 +3402,18 @@ body::before {
   }
 }
 
+/* The visible pause button (src/lib/motion.ts) sets html[data-motion="still"]
+   — also set when the OS asks for reduced motion — so pressing it stops the
+   CSS animations too, not only the JS-driven ones. */
+:root[data-motion='still'] *,
+:root[data-motion='still'] *::before,
+:root[data-motion='still'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
 /* ── CommandCenter: broadcast-featured row LIVE pulse ── */
 @keyframes ccLivePulse {
   0%, 100% {
@@ -3898,7 +3910,10 @@ body::before {
   font-family: 'JetBrains Mono', monospace;
 }
 .alerts-header { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--border); }
-.alerts-heading { font-size: 0.6rem; letter-spacing: 0.12em; font-weight: 700; color: var(--accent-amber); text-transform: uppercase; }
+.alerts-heading { margin: 0; font-family: inherit; line-height: inherit; font-size: 0.6rem; letter-spacing: 0.12em; font-weight: 700; color: var(--accent-amber); text-transform: uppercase; }
+/* Focused programmatically on open (A11Y-02); visible ring only for keyboard users. */
+.alerts-heading:focus, .dossier-title:focus { outline: none; }
+.alerts-heading:focus-visible, .dossier-title:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
 .alerts-header .freshness-indicator { display: inline-flex; margin-left: auto; }
 .alerts-close { background: none; border: none; color: var(--text-muted); font-size: 1rem; cursor: pointer; padding: 0 4px; }
 .alerts-close:hover { color: var(--text-primary); }
@@ -3947,7 +3962,7 @@ body::before {
 .globe-dossier { margin-bottom: 8px; }
 .dossier-header { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--border); }
 .dossier-flag { border-radius: 2px; object-fit: cover; }
-.dossier-title { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.85rem; flex: 1; }
+.dossier-title { margin: 0; line-height: inherit; color: inherit; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.85rem; flex: 1; }
 .dossier-close { background: none; border: none; color: var(--text-muted); font-size: 1rem; cursor: pointer; padding: 0 4px; }
 .dossier-close:hover { color: var(--text-primary); }
 .dossier-body { padding: 8px 10px; display: grid; gap: 8px; }

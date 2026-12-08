@@ -222,6 +222,8 @@ const en = {
   'broadcast.openDashboard': 'Open Dashboard →',
   'broadcast.tracking': 'Tracking...',
   'broadcast.day': 'DAY',
+  'motion.pause': 'Pause motion',
+  'motion.play': 'Play motion',
   'shortcuts.broadcast': 'Toggle broadcast mode',
 
   // Stories (MobileStoryCarousel)
@@ -951,6 +953,8 @@ const es: TranslationKeys = {
   'broadcast.openDashboard': 'Abrir Panel →',
   'broadcast.tracking': 'Rastreando...',
   'broadcast.day': 'DÍA',
+  'motion.pause': 'Pausar movimiento',
+  'motion.play': 'Reanudar movimiento',
   'shortcuts.broadcast': 'Alternar modo transmisión',
 
   'story.briefing': 'RESUMEN',
@@ -1664,6 +1668,8 @@ const fr: TranslationKeys = {
   'broadcast.openDashboard': 'Ouvrir le Tableau →',
   'broadcast.tracking': 'Suivi en cours...',
   'broadcast.day': 'JOUR',
+  'motion.pause': 'Mettre le mouvement en pause',
+  'motion.play': 'Reprendre le mouvement',
   'shortcuts.broadcast': 'Alterner le mode diffusion',
 
   'story.briefing': 'BRIEFING',
@@ -2377,6 +2383,8 @@ const pt: TranslationKeys = {
   'broadcast.openDashboard': 'Abrir Painel →',
   'broadcast.tracking': 'Rastreando...',
   'broadcast.day': 'DIA',
+  'motion.pause': 'Pausar movimento',
+  'motion.play': 'Retomar movimento',
   'shortcuts.broadcast': 'Alternar modo transmissão',
 
   'story.briefing': 'RESUMO',
