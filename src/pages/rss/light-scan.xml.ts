@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { TriageLog, TriageLogEntry } from '../../../scripts/hourly-types';
 import type { FeedMeta } from '../../lib/feed-registry';
+import { disclosureLine, withDisclosure } from '../../lib/ai-disclosure';
 
 export const feedMeta: FeedMeta = {
   title: 'Light-scan triage firehose',
@@ -38,16 +39,21 @@ function readLog(): TriageLog | null {
 
 // Plain text — @astrojs/rss entity-escapes descriptions, so any HTML here
 // would render literally in readers.
+//
+// E6-01: the light scan is keyword scoring with no model, so its items are
+// labelled "automated, unverified", not AI; entries the heavy scan's model
+// triaged carry the AI label.
 function describe(e: TriageLogEntry): string {
   const c = e.candidate;
   const tracker = c.matchedTracker ?? 'unmatched';
   const tier = c.sourceTier ?? '?';
   const score = e.confidence.toFixed(2);
-  return [
+  const body = [
     `${e.decision.toUpperCase()} · score ${score} · tracker ${tracker} · ${c.source} (T${tier})`,
     e.reason,
     e.scanType === 'heavy' && e.model ? `model: ${e.model}` : '',
   ].filter(Boolean).join('\n');
+  return withDisclosure(body, { kind: e.scanType === 'heavy' ? 'ai' : 'automated' });
 }
 
 export async function GET(context: APIContext) {
@@ -73,7 +79,8 @@ export async function GET(context: APIContext) {
     title: 'Watchboard — Light Scan Triage',
     description:
       'Every candidate the 15-minute light scan considers, with score and decision (post/defer). ' +
-      'Discards omitted. LLM-friendly: each item links to the original article and tags the matched tracker.',
+      'Discards omitted. LLM-friendly: each item links to the original article and tags the matched tracker. ' +
+      disclosureLine({ kind: 'automated' }),
     site: context.site!,
     items,
     customData: '<language>en-us</language>',

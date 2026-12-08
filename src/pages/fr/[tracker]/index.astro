@@ -59,7 +59,7 @@ const statusLabel = `${temporalLabel} ${domainLabel}`;
 >
   <!-- Desktop layout -->
   <div class="desktop-layout">
-    <Header meta={data.meta} navSections={config.navSections} trackerSlug={config.slug} globeEnabled={config.globe?.enabled} statusLabel={statusLabel} />
+    <Header meta={data.meta} navSections={config.navSections} trackerSlug={config.slug} globeEnabled={config.globe?.enabled} statusLabel={statusLabel} locale="fr" />
     <main id="main-content">
       <HeroKpiCombo meta={data.meta} kpis={data.kpis} locale="fr" temporal={config.temporal} />
 
@@ -74,10 +74,10 @@ const statusLabel = `${temporalLabel} ${domainLabel}`;
         <div class={config.sections.includes('map') ? 'theater-scroll' : 'theater-scroll full-width'}>
           <LatestEvents client:visible events={flatEvents} />
           {config.sections.includes('military') && <MilitaryTabs client:visible strikeTargets={data.strikeTargets} retaliationData={data.retaliationData} assetsData={data.assetsData} tabs={config.militaryTabs} />}
-          {config.sections.includes('casualties') && <CasualtyTable casualties={data.casualties} />}
-          {config.sections.includes('economic') && <EconGrid econ={data.econ} />}
-          {config.sections.includes('claims') && <ClaimsMatrix claims={data.claims} />}
-          {config.sections.includes('political') && <PoliticalGrid political={data.political} avatarLabels={config.politicalAvatars} />}
+          {config.sections.includes('casualties') && <CasualtyTable casualties={data.casualties} locale="fr" />}
+          {config.sections.includes('economic') && <EconGrid econ={data.econ} locale="fr" />}
+          {config.sections.includes('claims') && <ClaimsMatrix claims={data.claims} locale="fr" />}
+          {config.sections.includes('political') && <PoliticalGrid political={data.political} avatarLabels={config.politicalAvatars} locale="fr" />}
           {config.sections.includes('timeline') && <TimelineSection client:visible timeline={data.timeline} />}
         </div>
       </div>

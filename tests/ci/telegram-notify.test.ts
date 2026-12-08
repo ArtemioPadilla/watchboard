@@ -26,7 +26,7 @@ describe('telegram-notify.yml reads what the hourly pipeline actually commits', 
   });
 
   it('runs after every hourly scan that may have committed, including a failed one', () => {
-    expect(wf()).toMatch(/workflow_run:\n\s+workflows: \["Hourly Breaking News Scan"\]/);
+    expect(wf()).toMatch(/workflow_run:(?: +#[^\n]*)?\n\s+workflows: \["Hourly Breaking News Scan"\]/);
     // The scan's name must still be what this listens for.
     expect(readFileSync('.github/workflows/hourly-scan.yml', 'utf8')).toMatch(/^name: Hourly Breaking News Scan$/m);
     expect(wf()).toContain("github.event.workflow_run.conclusion == 'failure'");

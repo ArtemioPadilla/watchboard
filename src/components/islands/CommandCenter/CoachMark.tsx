@@ -1,5 +1,5 @@
 import type { CoachHint } from '../../../lib/onboarding';
-import { t } from '../../../i18n/translations';
+import { t, type Locale, type TranslationKey } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 
 interface CoachMarkProps {
@@ -16,11 +16,23 @@ export default function CoachMark({ hint, onDismiss }: CoachMarkProps) {
     <div style={{ ...styles.container, ...positionStyle }}>
       <div style={styles.content}>
         <span style={styles.icon}>💡</span>
-        <span style={styles.text}>{hint.text}</span>
+        <span style={styles.text}>{coachText(hint, locale)}</span>
         <button style={styles.close} onClick={onDismiss} aria-label={t('globe.dismissHint', locale)}>×</button>
       </div>
     </div>
   );
+}
+
+/**
+ * The hint's text in the page's language. Hints are declared in
+ * `src/lib/onboarding.ts` with English text; each has a `coach.<featureKey>`
+ * dictionary entry, and an unknown key keeps the English rather than showing
+ * the raw key.
+ */
+export function coachText(hint: Pick<CoachHint, 'featureKey' | 'text'>, locale: Locale): string {
+  const key = `coach.${hint.featureKey}` as TranslationKey;
+  const translated = t(key, locale);
+  return translated === key ? hint.text : translated;
 }
 
 function getPositionStyle(anchor: CoachHint['anchor']): React.CSSProperties {

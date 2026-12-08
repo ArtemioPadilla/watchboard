@@ -1,5 +1,20 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { t, getPreferredLocale, getLocaleFromUrl, DEFAULT_LOCALE } from './translations';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import {
+  t, tf, format, getPreferredLocale, getSuggestedLocale, getLocaleFromUrl, DEFAULT_LOCALE,
+  localeFromPathname, localizedPath, localePrefix, trackerHref, navLabel, domainLabel, formatShortDate,
+  TRANSLATION_KEYS, type Locale, type TranslationKey,
+} from './translations';
+
+const ROOT = resolve(import.meta.dirname, '../..');
+
+/** Every key of one locale's dictionary, via t() so the test needs no private export. */
+function dict(locale: Locale): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const key of TRANSLATION_KEYS) out[key] = t(key, locale);
+  return out;
+}
 
 // ── t() ──
 
@@ -163,9 +178,152 @@ describe('getLocaleFromUrl', () => {
   });
 });
 
-// ── getPreferredLocale ──
+// ── getPreferredLocale: the page's URL decides (review 2026-12, F-04/T-05) ──
 
 describe('getPreferredLocale', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  function stubPage(pathname: string, browser: string, saved: string | null = null) {
+    vi.stubGlobal('window', { location: { pathname } });
+    vi.stubGlobal('localStorage', { getItem: () => saved, setItem: () => {} });
+    vi.stubGlobal('navigator', { language: browser });
+  }
+
+  it('is Spanish on /es/ in an English browser', () => {
+    stubPage('/es/', 'en-US');
+    expect(getPreferredLocale()).toBe('es');
+    stubPage('/es/iran-conflict/', 'en-US');
+    expect(getPreferredLocale()).toBe('es');
+  });
+
+  it('is English on / in a Spanish browser, even with a saved Spanish choice', () => {
+    stubPage('/', 'es-MX', 'es');
+    expect(getPreferredLocale()).toBe('en');
+    stubPage('/iran-conflict/globe/', 'es-MX');
+    expect(getPreferredLocale()).toBe('en');
+  });
+
+  it('follows fr and pt prefixes whatever the browser says', () => {
+    stubPage('/fr/gaza-war/', 'pt-BR');
+    expect(getPreferredLocale()).toBe('fr');
+    stubPage('/pt/', 'fr-FR');
+    expect(getPreferredLocale()).toBe('pt');
+  });
+
+  it('returns default locale in SSR (no window)', () => {
+    vi.stubGlobal('window', undefined);
+    expect(getPreferredLocale()).toBe(DEFAULT_LOCALE);
+  });
+});
+
+describe('localeFromPathname / localizedPath / trackerHref', () => {
+  it('reads the first segment after the base path', () => {
+    expect(localeFromPathname('/es/', '/')).toBe('es');
+    expect(localeFromPathname('/pt/iran-conflict/', '/')).toBe('pt');
+    expect(localeFromPathname('/', '/')).toBe('en');
+    expect(localeFromPathname('/espana-tracker/', '/')).toBe('en');
+    expect(localeFromPathname('/watchboard/fr/x/', '/watchboard/')).toBe('fr');
+    expect(localeFromPathname('/de/', '/')).toBe('en');
+  });
+
+  it('swaps, adds and removes the locale segment', () => {
+    expect(localizedPath('/', 'es', '/')).toBe('/es/');
+    expect(localizedPath('/es/', 'en', '/')).toBe('/');
+    expect(localizedPath('/es/', 'fr', '/')).toBe('/fr/');
+    expect(localizedPath('/iran-conflict/', 'pt', '/')).toBe('/pt/iran-conflict/');
+    expect(localizedPath('/fr/iran-conflict/', 'en', '/')).toBe('/iran-conflict/');
+    expect(localizedPath('/watchboard/es/', 'pt', '/watchboard/')).toBe('/watchboard/pt/');
+  });
+
+  it('builds tracker links in the page locale', () => {
+    expect(trackerHref('/', 'gaza-war', 'en')).toBe('/gaza-war/');
+    expect(trackerHref('/', 'gaza-war', 'es')).toBe('/es/gaza-war/');
+    expect(localePrefix('fr')).toBe('fr/');
+  });
+});
+
+describe('format / tf', () => {
+  it('fills placeholders and leaves unknown ones visible', () => {
+    expect(format('hace {n} h', { n: 4 })).toBe('hace 4 h');
+    expect(format('{a} {b}', { a: 'x' })).toBe('x {b}');
+    expect(tf('time.agoHours', 'es', { n: 4 })).toBe('hace 4 h');
+    expect(tf('time.agoHours', 'en', { n: 4 })).toBe('4h ago');
+  });
+
+  it('every locale keeps the placeholders of the English string', () => {
+    const placeholders = (v: string) => [...v.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort().join(',');
+    for (const key of TRANSLATION_KEYS) {
+      const en = placeholders(t(key, 'en'));
+      for (const locale of ['es', 'fr', 'pt'] as const) {
+        expect(placeholders(t(key, locale)), `${locale} ${key}`).toBe(en);
+      }
+    }
+  });
+});
+
+describe('navLabel / domainLabel / formatShortDate', () => {
+  it('translates the common tracker.json nav labels and keeps unknown ones', () => {
+    expect(navLabel('Timeline', 'es')).toBe('Cronología');
+    expect(navLabel('Key Figures', 'es')).toBe('Figuras clave');
+    expect(navLabel('Contested Claims', 'fr')).toBe('Affirmations contestées');
+    expect(navLabel('Human Rights', 'pt')).toBe('Direitos humanos');
+    expect(navLabel('Timeline', 'en')).toBe('Timeline');
+    expect(navLabel('Discography', 'es')).toBe('Discography');
+  });
+
+  it('covers every nav label used by at least two trackers', () => {
+    const counts = new Map<string, number>();
+    for (const file of readdirSync(join(ROOT, 'trackers'))) {
+      const path = join(ROOT, 'trackers', file, 'tracker.json');
+      if (!existsSync(path)) continue;
+      const cfg = JSON.parse(readFileSync(path, 'utf8')) as { navSections?: { label: string }[] };
+      for (const s of cfg.navSections ?? []) counts.set(s.label, (counts.get(s.label) ?? 0) + 1);
+    }
+    const missing = [...counts].filter(([label, n]) => n >= 2 && navLabel(label, 'es') === label && label !== 'Debates');
+    expect(missing).toEqual([]);
+  });
+
+  it('translates domains', () => {
+    expect(domainLabel('conflict', 'es')).toBe('CONFLICTO');
+    expect(domainLabel('conflict', 'en')).toBe('CONFLICT');
+    expect(domainLabel('unknown-domain', 'es')).toBe('UNKNOWN-DOMAIN');
+    expect(domainLabel(undefined, 'es')).toBe('');
+  });
+
+  it('puts the day first outside English', () => {
+    expect(formatShortDate('2026-12-07', 'en')).toBe('Dec 7, 2026');
+    expect(formatShortDate('2026-12-07', 'es')).toBe('7 dic 2026');
+    expect(formatShortDate('2026-09-03', 'es')).toBe('3 sept 2026');
+    expect(formatShortDate('2026-12-07', 'pt')).toBe('7 dez 2026');
+  });
+});
+
+// ── Spanish UI register (review 2026-12, T-06) ──
+
+describe('Spanish UI strings', () => {
+  const values = () => Object.values(dict('es'));
+
+  it('uses Mexican/neutral imperatives, not peninsular ones', () => {
+    const bad = values().filter(v => /\b(Pulsa|pulsa|ratón|Pincha|pincha|ordenador|vosotros)\b/.test(v));
+    expect(bad).toEqual([]);
+  });
+
+  it('calls the product "tracker", never "rastreador"', () => {
+    const bad = values().filter(v => /rastreador/i.test(v));
+    expect(bad).toEqual([]);
+  });
+
+  it('has none of the calques the audit flagged', () => {
+    const bad = values().filter(v => /Scroll para zoom|eventos curados|construir el dossier|^Cicla /.test(v));
+    expect(bad).toEqual([]);
+  });
+});
+
+// ── getSuggestedLocale (the old getPreferredLocale behaviour) ──
+
+describe('getSuggestedLocale', () => {
   // Save original globals
   const originalWindow = globalThis.window;
   const originalNavigator = globalThis.navigator;
@@ -188,7 +346,7 @@ describe('getPreferredLocale', () => {
     // In vitest node environment, window is undefined by default
     // @ts-expect-error -- simulating SSR
     delete globalThis.window;
-    expect(getPreferredLocale()).toBe(DEFAULT_LOCALE);
+    expect(getSuggestedLocale()).toBe(DEFAULT_LOCALE);
   });
 
   it('returns saved locale from localStorage', () => {
@@ -201,7 +359,7 @@ describe('getPreferredLocale', () => {
     });
     vi.stubGlobal('navigator', { language: 'en-US' });
 
-    expect(getPreferredLocale()).toBe('es');
+    expect(getSuggestedLocale()).toBe('es');
   });
 
   it('falls back to browser language when localStorage is empty', () => {
@@ -210,7 +368,7 @@ describe('getPreferredLocale', () => {
     vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => {} });
     vi.stubGlobal('navigator', { language: 'es-MX' });
 
-    expect(getPreferredLocale()).toBe('es');
+    expect(getSuggestedLocale()).toBe('es');
   });
 
   it('returns French when browser language is fr-FR', () => {
@@ -219,7 +377,7 @@ describe('getPreferredLocale', () => {
     vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => {} });
     vi.stubGlobal('navigator', { language: 'fr-FR' });
 
-    expect(getPreferredLocale()).toBe('fr');
+    expect(getSuggestedLocale()).toBe('fr');
   });
 
   it('returns Portuguese when browser language is pt-BR', () => {
@@ -228,7 +386,7 @@ describe('getPreferredLocale', () => {
     vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => {} });
     vi.stubGlobal('navigator', { language: 'pt-BR' });
 
-    expect(getPreferredLocale()).toBe('pt');
+    expect(getSuggestedLocale()).toBe('pt');
   });
 
   it('returns default locale when browser language is unsupported', () => {
@@ -237,7 +395,7 @@ describe('getPreferredLocale', () => {
     vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => {} });
     vi.stubGlobal('navigator', { language: 'de-DE' });
 
-    expect(getPreferredLocale()).toBe(DEFAULT_LOCALE);
+    expect(getSuggestedLocale()).toBe(DEFAULT_LOCALE);
   });
 
   it('returns default locale when localStorage throws', () => {
@@ -246,6 +404,6 @@ describe('getPreferredLocale', () => {
     vi.stubGlobal('localStorage', { getItem: () => { throw new Error('SecurityError'); }, setItem: () => {} });
     vi.stubGlobal('navigator', { language: 'en-US' });
 
-    expect(getPreferredLocale()).toBe('en');
+    expect(getSuggestedLocale()).toBe('en');
   });
 });

@@ -1,12 +1,15 @@
 ---
 import type { PolItem } from '../../lib/schemas';
+import { t, type Locale } from '../../i18n/translations';
 
 interface Props {
   political: PolItem[];
   avatarLabels?: string[];
+  /** Page locale for the section's own labels (data text is already localized). */
+  locale?: Locale;
 }
 
-const { political, avatarLabels } = Astro.props;
+const { political, avatarLabels, locale = 'en' } = Astro.props;
 
 // Build affiliation label map from config or use defaults
 const defaultLabels: Record<string, string> = {
@@ -21,7 +24,7 @@ const affiliationLabel = defaultLabels;
 <section class="section fade-in" id="sec-political">
   <div class="section-header">
     <span class="section-num">07</span>
-    <h2 class="section-title">Political & Diplomatic</h2>
+    <h2 class="section-title">{t('section.politicalDiplomatic', locale)}</h2>
   </div>
   <div class="pol-grid">
     {political.map(p => (

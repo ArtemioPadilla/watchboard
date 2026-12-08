@@ -16,6 +16,7 @@ vi.mock('./social-types.js', () => ({
   saveHistory: () => {},
 }));
 import { postToX } from './post-social-queue';
+import { shortDisclosureLine } from '../src/lib/ai-disclosure';
 
 const NOW = new Date('2026-12-08T08:04:00Z');
 
@@ -75,6 +76,14 @@ describe('postToX', () => {
     expect(store.history[0]).toMatchObject({ platform: 'x', tweetId: '1001' });
     const link = c.tweets[0].text.split('\n\n')[1];
     expect(new URL(link).searchParams.get('utm_source')).toBe('x');
+  });
+
+  // E6-01: the AI label goes on the post when it fits.
+  it('adds the short AI label line under the body when the post has room', async () => {
+    store.queues['2026-12-08'] = [entry('a', { lang: 'es' })];
+    const c = client();
+    await run(c);
+    expect(c.tweets[0].text.split('\n\n')[0]).toBe(`Text a\n${shortDisclosureLine({ locale: 'es' })}`);
   });
 
   it('posts nothing when the X budget is exhausted', async () => {

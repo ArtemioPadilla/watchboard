@@ -12,7 +12,8 @@ name: Telegram Channel Notifications
 # hourly-scan.yml wrote, so this ran green 74 times from 9 Aug without
 # sending anything (review 2026-12, P-12).
 on:
-  workflow_run:
+  # zizmor: dangerous-triggers reviewed (S-03): the only upstream, "Hourly Breaking News Scan", runs on schedule and workflow_dispatch in this repo, never on fork pull requests, so the triggering run is not attacker-controlled.
+  workflow_run:  # zizmor: ignore[dangerous-triggers]
     workflows: ["Hourly Breaking News Scan"]
     types:
       - completed

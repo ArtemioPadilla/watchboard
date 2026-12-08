@@ -1,5 +1,14 @@
 import { describe, it, expect } from 'vitest';
-import { buildKeywordIndex, buildKeywordIndices, scoreCandidate, scoreCandidateDetailed } from './keyword-match';
+import {
+  buildKeywordIndex,
+  buildKeywordIndices,
+  hasSubstance,
+  HIGH_THRESHOLD,
+  MODERATE_THRESHOLD,
+  routeCandidate,
+  scoreCandidate,
+  scoreCandidateDetailed,
+} from './keyword-match';
 import type { TrackerConfig } from './tracker-config';
 import type { Candidate } from '../../scripts/hourly-types';
 
@@ -48,11 +57,13 @@ describe('keyword-match', () => {
   it('case insensitive and tolerant to punctuation', () => {
     const tr = mkTracker({});
     const idx = buildKeywordIndex(tr);
-    // 2 specific hits = high-moderate score; the post gate further requires substance
     const c = mkCandidate('TEHRAN: Khamenei addresses Iranian parliament about IRGC.');
     const detail = scoreCandidateDetailed(c, idx);
     expect(detail.specificHits).toBeGreaterThanOrEqual(3);
-    expect(detail.score).toBeGreaterThanOrEqual(0.85);
+    // On topic, but an address to parliament is not an event: no alert.
+    expect(detail.score).toBeLessThan(HIGH_THRESHOLD);
+    const struck = scoreCandidateDetailed(mkCandidate('TEHRAN: Khamenei says IRGC struck targets.'), idx);
+    expect(struck.score).toBeGreaterThanOrEqual(HIGH_THRESHOLD);
   });
 
   it('boosts higher source tiers', () => {
@@ -114,3 +125,98 @@ describe('keyword-match', () => {
     expect(detail.phraseHits).toBeGreaterThanOrEqual(1);
   });
 });
+
+describe('entity anchors, events and features (P-11)', () => {
+  // A small corpus, big enough for document frequency to apply.
+  const corpus = buildKeywordIndices([
+    { slug: 'mh17-shootdown', keywords: ['mh17', 'donbas', 'buk', 'malaysia-airlines', 'MH17 Shootdown Tracker'],
+      searchContext: 'MH17 Malaysia Airlines Flight 17 shootdown investigation' },
+    { slug: 'venezuela', keywords: ['oil', 'sanctions', 'bolivarian', 'Venezuela Intelligence Dashboard'] },
+    { slug: 'pena-nieto-presidency', keywords: ['Peña Nieto', 'PRI', 'Ayotzinapa', 'Enrique Peña Nieto Presidency'] },
+    { slug: 'paraguay-pena-impeachment', keywords: ['paraguay', 'santiago-pena', 'ueno-bank', 'Paraguay: Peña Impeachment'] },
+    { slug: 'europe-climate-crisis-2026', keywords: ['wildfires', 'drought', 'Spain', 'France', 'Portugal', 'Italy'] },
+    { slug: 'gaza-war', keywords: ['Gaza', 'Hamas', 'IDF', 'Gaza War Tracker'] },
+    { slug: 'pope-leo-health-crisis', keywords: ['pope', 'vatican', 'lung-cancer', 'pope-leo', 'Pope Leo Health Crisis'] },
+    { slug: 'ice-history', keywords: ['ICE', 'DHS', 'deportation', 'ICE History Tracker'] },
+  ]);
+  const at = (title: string, slug: string, sourceTier: 1 | 2 | 3 = 2) =>
+    scoreCandidateDetailed({ ...mkCandidate(title), sourceTier }, corpus.get(slug)!, corpus);
+  const routeOf = (title: string) => routeCandidate(mkCandidate(title), corpus);
+
+  it('a sibling code is a different entity: MH370 is not MH17', () => {
+    const t = 'Search for Malaysia Airlines flight MH370 resumes';
+    expect(at(t, 'mh17-shootdown').score).toBe(0);
+    expect(routeOf(t).tracker).not.toBe('mh17-shootdown');
+    // The tracker's own code still counts.
+    expect(at('Dutch court rules on MH17 Malaysia Airlines flight', 'mh17-shootdown').score).toBeGreaterThan(0.5);
+  });
+
+  it('a slug word named as a proper noun is an anchor, demonyms included', () => {
+    expect(at('Trump has ordered airstrikes on sites in Venezuela', 'venezuela').anchorHits).toBe(1);
+    expect(at('US says it captured Venezuelan president', 'venezuela').anchorHits).toBe(1);
+    // Generic slug words are never anchors, and lowercase words are not proper nouns.
+    expect(corpus.get('pope-leo-health-crisis')!.anchors.has('health')).toBe(false);
+    expect(at('three-letter ice is not ICE', 'ice-history').anchorHits).toBe(1);
+    expect(at('thin ice on the lake', 'ice-history').anchorHits).toBe(0);
+  });
+
+  it('an anchor plus an event reaches the queue, not an alert', () => {
+    const r = routeOf('Trump has ordered airstrikes on sites in Venezuela');
+    expect(r).toMatchObject({ decision: 'queue', tracker: 'venezuela' });
+    // A single anchor with nothing else is not evidence.
+    expect(routeOf('Venezuela on my mind').decision).toBe('discard');
+  });
+
+  it('diacritics fold and the tracker named twice wins a saturated tie', () => {
+    const t = "Paraguay's Senate impeaches President Santiago Peña after Ueno bank collapse";
+    const r = routeOf(t);
+    expect(r).toMatchObject({ decision: 'alert', tracker: 'paraguay-pena-impeachment' });
+    expect(at(t, 'paraguay-pena-impeachment').score).toBeGreaterThan(at(t, 'pena-nieto-presidency').score);
+  });
+
+  it('country names alone are geography, not subject', () => {
+    const d = at('Portugal draw Netherlands in Nations League, Spain meet France', 'europe-climate-crisis-2026');
+    expect(d.specificHits).toBe(0);
+    expect(hasSubstance(d)).toBe(false);
+    // With a topical word they still count.
+    expect(at('Drought and wildfires spread across Spain and Portugal', 'europe-climate-crisis-2026').specificHits).toBe(4);
+  });
+
+  it('no event word, no alert — however many names match', () => {
+    const quiet = at('Pope Leo XIV thanks the faithful at the Vatican', 'pope-leo-health-crisis', 1);
+    expect(quiet.event).toBe(false);
+    expect(quiet.score).toBeLessThan(HIGH_THRESHOLD);
+    expect(quiet.score).toBeGreaterThanOrEqual(MODERATE_THRESHOLD);
+    const news = at('Pope Leo diagnosed with lung cancer, Vatican says', 'pope-leo-health-crisis');
+    expect(news.score).toBeGreaterThanOrEqual(HIGH_THRESHOLD);
+  });
+
+  it('explainers, video and question headlines never alert', () => {
+    for (const title of [
+      'What we know about the Israeli strike that killed Hamas commanders in Gaza',
+      'Watch: Israeli strike kills Hamas commander in Gaza',
+      'Analysis: Israel kills Hamas commander in Gaza',
+      'Did Israel kill the Hamas commander in Gaza?',
+      'Live updates: Israel strikes Hamas in Gaza',
+    ]) {
+      const d = at(title, 'gaza-war', 1);
+      expect(d.feature, title).toBe(true);
+      expect(d.score, title).toBeLessThan(HIGH_THRESHOLD);
+    }
+    expect(at('Israel kills Hamas commander in strike on Gaza camp', 'gaza-war').score).toBeGreaterThanOrEqual(HIGH_THRESHOLD);
+  });
+
+  it('a tier-3 source at full match still reaches the alert threshold', () => {
+    expect(at('Israel kills Hamas commander in strike on Gaza camp, IDF says', 'gaza-war', 3).score).toBeGreaterThanOrEqual(0.85);
+  });
+});
+
+describe('hasSubstance with anchors', () => {
+  it('counts an anchor only with corroboration', () => {
+    expect(hasSubstance({ specificHits: 0, phraseHits: 0, anchorHits: 1 })).toBe(false);
+    expect(hasSubstance({ specificHits: 0, phraseHits: 0, anchorHits: 1, event: true })).toBe(true);
+    expect(hasSubstance({ specificHits: 1, phraseHits: 0, anchorHits: 1 })).toBe(true);
+    expect(hasSubstance({ specificHits: 0, phraseHits: 0, anchorHits: 2 })).toBe(true);
+  });
+});
+

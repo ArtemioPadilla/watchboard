@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { basename, dirname } from 'node:path';
+import { addLabelParagraph, disclosureLine } from '../../src/lib/ai-disclosure.js';
 
 export interface PostedEntry { url: string; postedAt: string; uncertain?: true }
 export interface VideoRecordLike { date: string; posted: Record<string, PostedEntry>; [k: string]: unknown }
@@ -79,6 +80,27 @@ export async function postVideoOnce(deps: {
   return outcome.status;
 }
 
+/** Telegram's limit for a media caption, in visible characters (after HTML parsing). */
+export const VIDEO_CAPTION_LIMIT = 1024;
+
+const visible = (html: string) =>
+  [...html.replace(/<[^>]+>/g, '').replace(/&(amp|lt|gt|quot);/g, '_')].length;
+
+/**
+ * The caption with the AI label line (review item E6-01) before the hashtags:
+ * the headlines in the caption and on screen are AI-written. If the label
+ * pushes the caption past Telegram's limit, the hashtags go, never the label.
+ */
+export function labelVideoCaption(caption: string): string {
+  const labelled = addLabelParagraph(caption, disclosureLine({ format: 'html' }));
+  if (visible(labelled) <= VIDEO_CAPTION_LIMIT) return labelled;
+  const paragraphs = labelled.split(/\n{2,}/);
+  if (paragraphs.length > 1 && /^(?:#\S+\s*)+$/.test(paragraphs[paragraphs.length - 1].trim())) {
+    return paragraphs.slice(0, -1).join('\n\n');
+  }
+  return labelled;
+}
+
 /**
  * Exit codes of scripts/telegram-video-post.ts. The daily-video gate reads
  * them to decide what to tell the operator, so they must stay distinct:
@@ -123,9 +145,9 @@ export async function runTelegramVideoPost(
 
   try {
     const date = today();
-    const caption = captionFile && fileExists(captionFile)
+    const caption = labelVideoCaption(captionFile && fileExists(captionFile)
       ? readText(captionFile)
-      : `Watchboard Daily Brief — ${date}\n\nwatchboard.dev\n\n#Watchboard`;
+      : `Watchboard Daily Brief — ${date}\n\nwatchboard.dev\n\n#Watchboard`);
     const r = await post({ recordPath, date, videoPath: video, caption, chatId, token });
     if (r === 'skipped') log(`Telegram: already posted per ${recordPath} — skipping`);
     if (r === 'sent') log('✅ Video posted to Telegram');

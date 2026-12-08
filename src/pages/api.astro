@@ -31,6 +31,12 @@ const apiBase = 'https://watchboard.dev/api/v1';
             (<code>Access-Control-Allow-Origin: *</code>). Responses are cached for 1 hour with
             stale-while-revalidate for 24 hours.
           </p>
+          <p data-ai-label>
+            Every file starts with a <code>disclaimer</code> object: the text is an AI-generated summary from
+            cited sources (<code>generatedBy: "ai"</code>), with links to the
+            <a href={`${basePath}methodology/`}>methodology</a> and the <a href={`${basePath}corrections/`}>corrections log</a>.
+            Please carry the label when you republish the text.
+          </p>
         </section>
 
         <section class="api-section">

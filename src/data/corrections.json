@@ -1,0 +1,47 @@
+[
+  {
+    "id": "2026-12-07-source-tiers-unverified",
+    "date": "2026-12-07",
+    "trackers": ["*"],
+    "sections": ["timeline"],
+    "wrong": {
+      "en": "Source tiers were chosen by the AI model. 2,090 event sources overstated their tier: Google News and other aggregator links labelled tier 1-3, wikis and social posts above tier 4, news outlets labelled tier 1 (official).",
+      "es": "El tier de las fuentes lo elegía el modelo de IA. 2.090 fuentes de eventos declaraban un tier mejor del que les corresponde: enlaces de Google News y otros agregadores con tier 1-3, wikis y redes sociales por encima de tier 4 y medios de comunicación con tier 1 (oficial)."
+    },
+    "fixed": {
+      "en": "Every source now carries the tier of the fixed outlet table: unresolved aggregator links are tier 4 and outlets are tier 2 at best. 207 breaking or deadly events below the sourcing bar are marked \"Unverified\".",
+      "es": "Cada fuente lleva ahora el tier de la tabla fija de medios: los enlaces de agregador sin resolver son tier 4 y un medio es tier 2 como mucho. 207 eventos de última hora o con muertos que no alcanzan el umbral de fuentes llevan la marca \"Sin verificar\"."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/532"
+  },
+  {
+    "id": "2026-12-07-day-counts",
+    "date": "2026-12-07",
+    "trackers": ["iran-conflict", "ukraine-war"],
+    "sections": ["hero", "kpis"],
+    "wrong": {
+      "en": "Day counters and datelines were stored values the update wrote by hand and had drifted: iran-conflict read \"Day 255 — November 9\" and a \"Days of Conflict\" KPI of 210 on 8 December.",
+      "es": "Los contadores de días y los encabezados de fecha eran valores guardados que escribía la actualización y se habían desfasado: iran-conflict decía \"Day 255 — November 9\" y un KPI \"Days of Conflict\" de 210 el 8 de diciembre."
+    },
+    "fixed": {
+      "en": "Day counts, datelines and day-counter KPIs are computed from each tracker's start date when the site is built (day 284 for iran-conflict on 8 December).",
+      "es": "Los contadores, los encabezados de fecha y los KPI de días se calculan a partir de la fecha de inicio del tracker al construir el sitio (día 284 para iran-conflict el 8 de diciembre)."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/405"
+  },
+  {
+    "id": "2026-12-07-duplicate-events",
+    "date": "2026-12-07",
+    "trackers": ["*"],
+    "sections": ["timeline"],
+    "wrong": {
+      "en": "454 events in 58 trackers had been written twice (mostly once in the timeline and once in a daily file), so they showed up twice and 196 of them had no page of their own.",
+      "es": "454 eventos de 58 trackers estaban escritos dos veces (casi siempre una en la línea de tiempo y otra en un archivo diario): aparecían duplicados y 196 no tenían página propia."
+    },
+    "fixed": {
+      "en": "Each duplicate was merged into one event, keeping the richer text and the union of sources and media. Validation now fails on a repeated event ID.",
+      "es": "Cada duplicado se fusionó en un solo evento, con el texto más completo y la unión de fuentes y medios. La validación ahora falla ante un ID de evento repetido."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/406"
+  }
+]

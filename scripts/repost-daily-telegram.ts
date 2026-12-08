@@ -14,6 +14,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { labelVideoCaption } from './lib/telegram-video.js';
 
 const ROOT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -137,7 +138,9 @@ async function postOne(mode: 'breaking' | 'progress'): Promise<boolean> {
     console.error(`[${mode}] Video not found in video/output/ for ${date}. Run 'make video-render${mode === 'progress' ? '-progress' : ''}' first.`);
     return false;
   }
-  const caption = buildCaption(mode);
+  const built = buildCaption(mode);
+  // Same AI label line as the daily post (E6-01).
+  const caption = built ? labelVideoCaption(built) : built;
   if (!caption) {
     console.error(`[${mode}] No data available — render a video first so the snapshot exists.`);
     return false;

@@ -59,27 +59,44 @@ jobs:
 
       - name: Resolve target trackers
         id: resolve
+        # Dispatch inputs and event fields reach the shell through env and are
+        # validated before use. A `${{ }}` inside `run:` is pasted into the
+        # script before bash parses it, so a slug like `a";id;"` would have
+        # run as code (S-03).
+        env:
+          REQ_SLUG: ${{ github.event.inputs.tracker_slug || 'all' }}
+          REQ_LOCALE: ${{ github.event.inputs.locale || '' }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
-          SLUG="${{ github.event.inputs.tracker_slug || 'all' }}"
-          LOCALE="${{ github.event.inputs.locale || '' }}"
+          SLUG="$REQ_SLUG"
+          LOCALE="$REQ_LOCALE"
+          if [ "$SLUG" != "all" ] && [[ ! "$SLUG" =~ ^[a-z0-9][a-z0-9-]{0,79}$ ]]; then
+            echo "::error::tracker_slug must be 'all' or a lowercase slug [a-z0-9-]"
+            exit 1
+          fi
+          if [ -n "$LOCALE" ] && [[ ! "$LOCALE" =~ ^[a-z]{2}$ ]]; then
+            echo "::error::locale must be a two-letter code such as es, fr or pt"
+            exit 1
+          fi
 
           # On a schedule there are no inputs, so the cron that fired decides
           # the locale. Defaulting to `es` here instead would have translated
           # Spanish three times a week and left fr and pt frozen — silently,
           # because every page still renders.
           if [ -z "$LOCALE" ]; then
-            case "${{ github.event.schedule }}" in
+            case "$EVENT_SCHEDULE" in
               '0 22 * * 0') LOCALE=es ;;
               '0 22 * * 2') LOCALE=fr ;;
               '0 22 * * 4') LOCALE=pt ;;
               '') LOCALE=es ;;  # dispatch with the input left blank
               *)
-                echo "::error::cron '${{ github.event.schedule }}' has no locale mapping — add it beside the schedule block"
+                echo "::error::cron '$EVENT_SCHEDULE' has no locale mapping — add it beside the schedule block"
                 exit 1
                 ;;
             esac
           fi
-          echo "Locale for this run: $LOCALE (event: ${{ github.event_name }})"
+          echo "Locale for this run: $LOCALE (event: $EVENT_NAME)"
 
           if [ "$SLUG" != "all" ]; then
             # Manual trigger for a specific tracker
@@ -122,10 +139,13 @@ jobs:
       - name: Plan pending translations
         id: plan
         if: steps.resolve.outputs.slugs != ''
+        env:
+          LOCALE: ${{ steps.resolve.outputs.locale }}
+          SLUGS: ${{ steps.resolve.outputs.slugs }}
         run: |
           npx tsx scripts/translation-run.ts plan \
-            --locale "${{ steps.resolve.outputs.locale }}" \
-            --slugs "${{ steps.resolve.outputs.slugs }}" \
+            --locale "$LOCALE" \
+            --slugs "$SLUGS" \
             --out "$RUNNER_TEMP/translation-plan.json"
           cp "$RUNNER_TEMP/translation-plan.json" "$GITHUB_WORKSPACE/.translation-plan.json"
 
@@ -172,9 +192,11 @@ jobs:
             Translation rules for meta.json — translate these fields:
             - heroHeadline
             - heroSubtitle
-            - dateline
-            - footerNote
-            - operationName
+            - dateline — all of it: "DAY 4214 — APRIL 2026 — INVESTIGATION STATUS"
+              and "July 25, 2024–Present" are text, not names. Translate the
+              words and write dates the target-language way (see FORMAT below).
+            - footerNote — translate the sentence; outlet and agency names in it stay as written
+            - operationName — see NAMES below; usually copied unchanged
             Copy ALL other fields (lastUpdated, dayCount, breaking, provenance, etc.) exactly as-is.
             `lastUpdated` in particular must be the English value byte for byte:
             the site serves a translation only while its lastUpdated is not older
@@ -191,11 +213,70 @@ jobs:
             (newest first). You may stop early and leave out the OLDEST entries
             at the end, but never skip, reorder or add an entry.
 
-            Translation quality guidelines:
-            - Use professional Latin American Spanish (not Spain/Castilian)
-            - Keep proper nouns in original form (names of people, operations, places)
-            - Keep organization names and acronyms untranslated (Reuters, AP, BBC, IAEA, UN, NATO, HRANA, IDF, IRGC, etc.)
-            - Keep source names untranslated (they appear in 'source' field which you are NOT translating)
+            LANGUAGE VARIANT (target locale: ${{ steps.resolve.outputs.locale }}):
+            - es: Mexican / neutral Latin American Spanish, never Castilian
+              ("presiona", not "pulsa"; "computadora", not "ordenador";
+              "financiamiento", not "financiación").
+            - fr: French as written in France, with French typography: a
+              non-breaking space before « : ; ? ! », quotes as « … ».
+            - pt: Brazilian Portuguese.
+            Every translatable string must end up in the target language. An
+            English sentence left in a translated file is caught after the run
+            (scripts/check-translations.ts) and the file is deleted, so the
+            reader sees English anyway and the work is lost.
+
+            CAPITALISATION — sentence case in es, fr and pt. The English
+            headlines and KPI labels are in Title Case; the translations are not:
+            capital on the first word and on proper nouns only.
+              EN "Record Poverty Reduction Under AMLO's Social Programs"
+              es "Reducción récord de la pobreza con los programas sociales de AMLO"  (not "Reducción Récord de Pobreza…")
+              pt "Chernobyl: 40 anos após o desastre"  (not "40 Anos Após…")
+            Month and weekday names are lowercase in all three: "18 de maio",
+            "12 de abril de 2026", "le 7 décembre".
+
+            FORMAT — numbers and dates inside translated text:
+            - es (Mexico): 1,234.5 · "28 mil millones de dólares" (not "$28 mil
+              millones de USD") · "12 de abril de 2026"
+            - fr: 1 234,5 (non-breaking space) · "14 millions" (never the
+              English word "million" after a number) · "3 130 milliards de
+              dollars" · "12 avril 2026"
+            - pt (Brazil): 1.234,5 · "13,4 milhões" · "US$ 28 bi" · "12 de abril de 2026"
+            Change the format, never the figure: every number, date and
+            percentage must say exactly what the English says. The KPI `value`
+            field is NOT translatable and must stay byte-identical (the
+            workflow rejects the tracker otherwise) — format only numbers that
+            appear inside the translatable strings listed above.
+
+            NAMES:
+            - People, places, organisations, outlets and acronyms stay as
+              written (Reuters, AP, BBC, IAEA, UN, NATO, HRANA, IDF, IRGC, etc.).
+            - operationName: copy it unchanged unless the operation or case
+              has an established official name in the target language. Never
+              half-translate one ("Opération Epic Fury / Lion rugissant" is
+              wrong; "Operation Epic Fury" is right). A plain descriptive
+              label such as "Full-Scale Invasion" is not a name: translate it.
+            - Source names are in the `source` field, which you do not translate.
+
+            GLOSSARY — use these renderings consistently:
+            | English | es | fr | pt |
+            | forced disappearance / were forcibly disappeared | desaparición forzada / fueron víctimas de desaparición forzada | disparition forcée / ont été victimes de disparition forcée | desaparecimento forçado / foram vítimas de desaparecimento forçado |
+            | ceasefire | cese al fuego (one form per text; not "alto al fuego" next to it) | cessez-le-feu | cessar-fogo |
+            | police officers (killed, wounded) | policías, agentes | policiers | policiais, agentes (not "oficiais", a military rank) |
+            | Breaking: (title prefix) | Última hora: | Dernière minute : | Urgente: |
+            | Day 45 / DAY 45 | Día 45 / DÍA 45 | Jour 45 / JOUR 45 | Dia 45 / DIA 45 |
+            | Present (in "2016–Present") | presente | aujourd'hui | presente |
+            | casualties (military) | bajas | pertes | baixas |
+            | an estimated N | unos N, alrededor de N (not "un estimado de N") | environ N | cerca de N |
+            | curated | seleccionado (not "curado") | sélectionné | selecionado |
+            | tracker (the product) | tracker | tracker | rastreador |
+
+            ACCURACY — translate, do not edit: no sentence left out, nothing
+            added that the English does not say (an April 2026 pt digest
+            dropped "an estimated 1,000–1,200 people jailed" and invented "um
+            ponto de impasse nas negociações"). If a sentence is hard, render it
+            plainly rather than skip it.
+
+            OUTPUT:
             - Preserve HTML tags (like <br>) exactly as-is
             - Maintain the exact same JSON structure and field order
             - Output valid, pretty-printed JSON (2-space indent)
@@ -232,10 +313,12 @@ jobs:
       - name: Validate per tracker and record hashes
         id: validate
         if: ${{ !cancelled() && steps.plan.outputs.pending_files != '' && steps.plan.outputs.pending_files != '0' }}
+        env:
+          LOCALE: ${{ steps.resolve.outputs.locale }}
         run: |
           rm -f .translation-plan.json
           npx tsx scripts/translation-run.ts validate \
-            --locale "${{ steps.resolve.outputs.locale }}" \
+            --locale "$LOCALE" \
             --report "$RUNNER_TEMP/translation-report.json" \
             --stage "$RUNNER_TEMP/translation-stage.txt"
 
@@ -244,10 +327,12 @@ jobs:
         if: ${{ !cancelled() && steps.validate.outputs.published != '' && steps.validate.outputs.published != '0' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LOCALE: ${{ steps.resolve.outputs.locale }}
+          PUBLISHED: ${{ steps.validate.outputs.published }}
+          REJECTED: ${{ steps.validate.outputs.rejected }}
         run: |
-          LOCALE="${{ steps.resolve.outputs.locale }}"
           # Restore remote URL with GITHUB_TOKEN (claude-code-action may have changed it)
-          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           # Stage exactly what validation accepted. Everything else it found
@@ -258,13 +343,13 @@ jobs:
           EXPECTED=$(tr -cd '\0' < "$RUNNER_TEMP/translation-stage.txt" | wc -c)
           echo "Staged $STAGED file(s); validation accepted $EXPECTED path(s)"
           if [ "$STAGED" -eq 0 ]; then
-            echo "::error::validation accepted ${{ steps.validate.outputs.published }} tracker(s) but nothing was staged"
+            echo "::error::validation accepted ${PUBLISHED} tracker(s) but nothing was staged"
             exit 1
           fi
           TRACKERS=$(node -e "const r=require(process.argv[1]);console.log(r.published.map(t=>t.slug).join(' '))" "$RUNNER_TEMP/translation-report.json")
           git commit -q -m "chore(i18n): translate tracker data to ${LOCALE} $(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-            -m "Published (${{ steps.validate.outputs.published }}): ${TRACKERS}" \
-            -m "Rejected: ${{ steps.validate.outputs.rejected }} (see the run summary)"
+            -m "Published (${PUBLISHED}): ${TRACKERS}" \
+            -m "Rejected: ${REJECTED} (see the run summary)"
           # Retry up to 3 times in case remote has new commits
           pushed=false
           for i in 1 2 3; do
@@ -292,23 +377,32 @@ jobs:
       # published nothing. The alert below fires on either.
       - name: Gate
         if: ${{ !cancelled() && steps.plan.outputs.pending_files != '' && steps.plan.outputs.pending_files != '0' }}
+        env:
+          PENDING_FILES: ${{ steps.plan.outputs.pending_files }}
+          PUSHED: ${{ steps.push.outputs.pushed || 'false' }}
         run: |
           npx tsx scripts/translation-run.ts gate \
             --report "$RUNNER_TEMP/translation-report.json" \
-            --pending "${{ steps.plan.outputs.pending_files }}" \
-            --pushed "${{ steps.push.outputs.pushed || 'false' }}"
+            --pending "$PENDING_FILES" \
+            --pushed "$PUSHED"
 
       - name: Job summary
         if: always()
+        env:
+          LOCALE: ${{ steps.resolve.outputs.locale || 'es' }}
+          PENDING_FILES: ${{ steps.plan.outputs.pending_files || '0' }}
+          PENDING_TRACKERS: ${{ steps.plan.outputs.pending_trackers || '0' }}
+          PUBLISHED: ${{ steps.validate.outputs.published || '0' }}
+          REJECTED: ${{ steps.validate.outputs.rejected || '0' }}
+          PUSHED: ${{ steps.push.outputs.pushed || 'false' }}
         run: |
-          LOCALE="${{ steps.resolve.outputs.locale || 'es' }}"
           {
             echo "## Translation Report"
             echo ""
             echo "**Date**: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             echo "**Locale**: ${LOCALE}"
-            echo "**Pending before the run**: ${{ steps.plan.outputs.pending_files || '0' }} file(s) in ${{ steps.plan.outputs.pending_trackers || '0' }} tracker(s)"
-            echo "**Published**: ${{ steps.validate.outputs.published || '0' }} tracker(s) · **Rejected**: ${{ steps.validate.outputs.rejected || '0' }} · **Pushed**: ${{ steps.push.outputs.pushed || 'false' }}"
+            echo "**Pending before the run**: ${PENDING_FILES} file(s) in ${PENDING_TRACKERS} tracker(s)"
+            echo "**Published**: ${PUBLISHED} tracker(s) · **Rejected**: ${REJECTED} · **Pushed**: ${PUSHED}"
             echo ""
             echo "### Translation Inventory (${LOCALE})"
             echo ""
@@ -330,6 +424,11 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          LOCALE: ${{ steps.resolve.outputs.locale || github.event.inputs.locale || '?' }}
+          REQ_SLUG: ${{ github.event.inputs.tracker_slug || 'all' }}
+          PUBLISHED: ${{ steps.validate.outputs.published || '0' }}
+          REJECTED: ${{ steps.validate.outputs.rejected || '0' }}
+          PENDING_FILES: ${{ steps.plan.outputs.pending_files || '?' }}
         run: |
           bash scripts/ci/ops-alert.sh \
-            "⚠️ Translation run failed (${{ steps.resolve.outputs.locale || github.event.inputs.locale || '?' }}, ${{ github.event.inputs.tracker_slug || 'all' }}): ${{ steps.validate.outputs.published || '0' }} tracker(s) published, ${{ steps.validate.outputs.rejected || '0' }} rejected, ${{ steps.plan.outputs.pending_files || '?' }} file(s) were pending. The locale stops moving silently — every page still renders. Check the run summary, and scripts/check-translation-freshness.ts for how far behind it now is."
+            "⚠️ Translation run failed (${LOCALE}, ${REQ_SLUG}): ${PUBLISHED} tracker(s) published, ${REJECTED} rejected, ${PENDING_FILES} file(s) were pending. The locale stops moving silently — every page still renders. Check the run summary, and scripts/check-translation-freshness.ts for how far behind it now is."

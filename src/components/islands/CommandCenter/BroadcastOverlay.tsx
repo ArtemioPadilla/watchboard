@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { t } from '../../../i18n/translations';
+import { t, domainLabel, trackerHref } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 import type { BroadcastPhase } from './useBroadcastMode';
 import ImageCarousel from './ImageCarousel';
@@ -302,9 +302,9 @@ function BroadcastOverlayInner({
   // Double-click card → navigate
   const handleCardDoubleClick = useCallback(() => {
     if (featuredTracker) {
-      window.location.href = `${basePath}${featuredTracker.slug}/`;
+      window.location.href = trackerHref(basePath, featuredTracker.slug, locale);
     }
-  }, [featuredTracker, basePath]);
+  }, [featuredTracker, basePath, locale]);
 
   // Click ticker item → jump + pause
   const handleTickerItemClick = useCallback((slug: string) => {
@@ -361,7 +361,7 @@ function BroadcastOverlayInner({
               <div className="broadcast-lt-expanded">
                 <div className="broadcast-lt-expanded-text">
                   <div className="broadcast-lt-category">
-                    {featuredTracker.domain?.toUpperCase()}
+                    {domainLabel(featuredTracker.domain, locale)}
                     {featuredTracker.dayCount != null && ` · ${t('broadcast.day', locale)} ${featuredTracker.dayCount}`}
                   </div>
                   <div className="broadcast-lt-name">
@@ -392,7 +392,7 @@ function BroadcastOverlayInner({
                   )}
                   <a
                     className="broadcast-lt-open-link"
-                    href={`${basePath}${featuredTracker.slug}/`}
+                    href={trackerHref(basePath, featuredTracker.slug, locale)}
                     onClick={(e) => e.stopPropagation()}
                   >
                     {t('broadcast.openDashboard', locale)}
@@ -423,7 +423,7 @@ function BroadcastOverlayInner({
                 )}
                 <div className="broadcast-lt-compact-text">
                   {featuredTracker.domain && (
-                    <div className="broadcast-lt-category">{featuredTracker.domain.toUpperCase()}</div>
+                    <div className="broadcast-lt-category">{domainLabel(featuredTracker.domain, locale)}</div>
                   )}
                   <div className="broadcast-lt-name">
                     {featuredTracker.icon} {featuredTracker.shortName}
@@ -459,7 +459,7 @@ function BroadcastOverlayInner({
           onMouseLeave={handleMouseLeave}
         >
           <div className="broadcast-ticker-label">
-            {breakingTrackers.length > 0 && breakingTrackers.some(t => t.isBreaking) ? 'BREAKING' : 'WATCHBOARD'}
+            {breakingTrackers.length > 0 && breakingTrackers.some(bt => bt.isBreaking) ? t('cc.breaking', locale) : 'WATCHBOARD'}
           </div>
           <div
             className="broadcast-ticker-track"
@@ -472,10 +472,10 @@ function BroadcastOverlayInner({
               <span
                 key={`breaking-${bt.slug}`}
                 className="broadcast-ticker-item breaking"
-                onClick={(e) => { e.stopPropagation(); window.location.href = `${basePath}${bt.slug}/`; }}
+                onClick={(e) => { e.stopPropagation(); window.location.href = trackerHref(basePath, bt.slug, locale); }}
               >
-                <span className="broadcast-ticker-breaking-tag">BREAKING</span>
-                {bt.icon} {bt.shortName} — {bt.headline || 'Breaking news'}
+                <span className="broadcast-ticker-breaking-tag">{t('cc.breaking', locale)}</span>
+                {bt.icon} {bt.shortName} — {bt.headline || t('cc.breakingNews', locale)}
                 <span className="broadcast-ticker-separator">|</span>
               </span>
             ))}

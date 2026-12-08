@@ -17,7 +17,8 @@ vi.mock('./social-types.js', () => ({
   saveBudget: (b: any) => { store.budgetSaves.push(JSON.parse(JSON.stringify(b))); },
   saveHistory: () => {},
 }));
-import { postFromQueue } from './bluesky-post';
+import { postFromQueue, formatBlueskyPost, threadLastPost } from './bluesky-post';
+import { shortDisclosureLine, withDisclosure } from '../src/lib/ai-disclosure';
 
 const TODAY = '2026-09-24';
 const YESTERDAY = '2026-09-23';
@@ -147,5 +148,46 @@ describe('postFromQueue', () => {
     expect(uri.searchParams.get('utm_source')).toBe('bluesky');
     expect(uri.searchParams.get('utm_medium')).toBe('digest');
     expect(uri.searchParams.get('utm_campaign')).toBe('2026-09-24');
+  });
+});
+
+// E6-01: queue posts are model-written, so they carry the short AI label.
+describe('the AI label on Bluesky posts', () => {
+  const graphemes = (t: string) => [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(t)].length;
+
+  it('reserves the label before fitting the description, in the post language', () => {
+    const long = 'word '.repeat(200);
+    for (const lang of ['en', 'es']) {
+      const post = formatBlueskyPost('Headline', long, 'https://watchboard.dev/gaza-war/', '🕊', lang);
+      expect(post.endsWith(shortDisclosureLine({ locale: lang }))).toBe(true);
+      expect(graphemes(post)).toBeLessThanOrEqual(300);
+    }
+    const hugeTitle = formatBlueskyPost('T'.repeat(400), 'd', 'https://watchboard.dev/gaza-war/', '🕊');
+    expect(hugeTitle.endsWith(shortDisclosureLine())).toBe(true);
+    expect(graphemes(hugeTitle)).toBeLessThanOrEqual(300);
+  });
+
+  it('replaces the long RSS label with the short one instead of carrying both', () => {
+    const post = formatBlueskyPost('Headline', withDisclosure('Body.'), 'https://watchboard.dev/gaza-war/', '🕊');
+    expect(post).not.toContain('cited sources');
+    expect(post.match(/watchboard\.dev\/methodology/g)).toHaveLength(1);
+  });
+
+  it('labels the last post of a thread when it fits', () => {
+    expect(threadLastPost('Wrap-up.', 'https://watchboard.dev/x/', 'es')).toBe(`Wrap-up.\n\n🔗 https://watchboard.dev/x/\n${shortDisclosureLine({ locale: 'es' })}`);
+  });
+
+  it('is what goes out', async () => {
+    store.saves = []; store.budgetSaves = []; store.history = [];
+    store.budget = { monthlyTarget: 1, currentMonth: '2026-09', spent: 0, tweetsPosted: 0, remaining: 1, ledger: 2, bluesky: { posts: 0 } };
+    store.queues = { [TODAY]: [entry('a', 'Headline\nBody')] };
+    const { agent, posted } = makeAgent();
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+    try {
+      await run(agent);
+    } finally {
+      fetchSpy.mockRestore();
+    }
+    expect(posted[0].text).toContain(shortDisclosureLine());
   });
 });
