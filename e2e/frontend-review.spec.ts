@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { TOUR_DONE, waitForCommandCenter } from './helpers/hydration';
 
 /**
  * Review 2026-12, frontend items F-06, F-07 and F-10, checked in a browser.
@@ -18,6 +19,22 @@ test.describe('home: server-rendered lower-third and ticker (F-07, F-10)', () =>
     await expect(card.locator('.broadcast-lt-name')).not.toBeEmpty();
     await expect(page.locator('.broadcast-ticker-track')).toHaveCount(1);
     await ctx.close();
+  });
+
+  test('hydrating the server-rendered ticker does not pause the broadcast by itself', async ({ page }) => {
+    // The ticker centres its active item when it mounts. Its scroll handler
+    // treats a scroll as the visitor's and pauses + dims the page, so before
+    // the guard every load showed "Resuming in 15s" over the globe controls.
+    await page.addInitScript(TOUR_DONE);
+    await page.goto('./', { waitUntil: 'load' });
+    await waitForCommandCenter(page);
+    for (let i = 0; i < 5; i++) {
+      await expect(page.locator('.broadcast-countdown-badge')).toHaveCount(0);
+      await expect(page.locator('.broadcast-dim-overlay')).toHaveCount(0);
+      await page.waitForTimeout(1_000);
+    }
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.activeElement?.className ?? '')).toContain('skip-link');
   });
 
   test('the ticker never reads "BREAKING BREAKING"', async ({ page }) => {

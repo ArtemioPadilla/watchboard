@@ -273,6 +273,13 @@ function CommandCenterInner({
     interests,
   );
 
+  // The broadcast starts with its first tracker featured so the lower-third
+  // is in the server HTML (F-07). Everything else (globe highlight, sidebar
+  // auto-scroll, story strip) keeps following the broadcast only once it has
+  // actually moved there, as before: a sidebar scrollIntoView at hydration
+  // is not something the page should do on its own.
+  const featuredOnStage = broadcast.phase === 'idle' ? null : broadcast.featuredTracker;
+
   const broadcastRef = useRef(broadcast);
   broadcastRef.current = broadcast;
 
@@ -821,7 +828,7 @@ function CommandCenterInner({
             hoveredTracker={hoveredTracker}
             followedSlugs={followedSlugs}
             broadcastMode={broadcastEnabled}
-            featuredSlug={broadcast.featuredTracker?.slug || null}
+            featuredSlug={featuredOnStage?.slug || null}
             onSelectTracker={handleSelect}
             onHoverTracker={handleHover}
             viewMode={viewMode}
@@ -935,7 +942,7 @@ function CommandCenterInner({
             {broadcastEnabled ? (
               <DesktopStoryStrip
                 trackerQueue={broadcast.trackerQueue}
-                featuredTracker={broadcast.featuredTracker ?? null}
+                featuredTracker={featuredOnStage ?? null}
                 currentIndex={broadcast.currentIndex}
                 onCircleClick={(slug) => {
                   broadcastRef.current.jumpTo(slug);
@@ -1039,7 +1046,7 @@ function CommandCenterInner({
               onLeaveGeoNode={handleLeaveGeoNode}
               onClickGeoNode={handleClickGeoNode}
               activeGeoPath={activeGeoPath}
-              featuredSlug={broadcastEnabled ? (broadcast.featuredTracker?.slug ?? null) : null}
+              featuredSlug={broadcastEnabled ? (featuredOnStage?.slug ?? null) : null}
             />
           </>
         )}
