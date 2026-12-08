@@ -65,6 +65,49 @@
       "status": "sent",
       "telegramMessageId": 1454,
       "sentAt": "2026-12-08T06:02:21.554Z"
+    },
+    {
+      "key": "hourly::yemen-conflict::2026-12-08T23:44:10.451Z",
+      "status": "capped",
+      "sentAt": "2026-12-08T23:45:30.327Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::iran-conflict::2026-12-08T23:44:06.823Z",
+      "status": "capped",
+      "sentAt": "2026-12-08T23:45:30.328Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::germany::2026-12-08T23:44:05.035Z",
+      "status": "capped",
+      "sentAt": "2026-12-08T23:45:30.360Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::nato-us-tensions::2026-12-08T23:43:57.759Z",
+      "status": "capped",
+      "sentAt": "2026-12-08T23:45:30.388Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::afghanistan-pakistan-war::2026-12-08T23:44:16.847Z",
+      "status": "unknown",
+      "telegramMessageId": null,
+      "sentAt": "2026-12-08T23:45:30.714Z",
+      "reason": "TypeError: fetch failed"
+    },
+    {
+      "key": "hourly::ebola-outbreak::2026-12-08T23:44:10.939Z",
+      "status": "sent",
+      "telegramMessageId": 1457,
+      "sentAt": "2026-12-08T23:45:33.315Z"
+    },
+    {
+      "key": "hourly::lebanon-war-2026::2026-12-08T23:44:10.465Z",
+      "status": "sent",
+      "telegramMessageId": 1458,
+      "sentAt": "2026-12-08T23:45:35.703Z"
     }
   ]
 }
