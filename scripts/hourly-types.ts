@@ -138,6 +138,13 @@ export interface TriageLogEntry {
   confidence: number;
   model: string | null;       // null for keyword-only decisions
   scanType: 'light' | 'heavy';
+  /**
+   * When the light scan sent the public alert (Telegram outcome `sent` or
+   * `unknown`), on `update` entries only. Absent when nothing went out:
+   * withheld, duplicate, over the daily cap, or rejected. The latency ledger
+   * reads it as the moment of public alerting.
+   */
+  alertedAt?: string;
 }
 
 export interface TriageLog {
