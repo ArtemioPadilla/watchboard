@@ -4,29 +4,36 @@
  * Fast 15-min scan: polls a curated subset of high-signal feeds + Bluesky +
  * Telegram, scores each candidate against active trackers via deterministic
  * keyword matching. HIGH-score (>= 0.85, with substance gate) → posts to
- * Telegram for instant alerting AND queues to pending-candidates.json so the
- * next heavy scan promotes it to AI triage + tracker data update. MODERATE
+ * Telegram for instant alerting AND queues to public/_hourly/pending-candidates.json
+ * so the next heavy scan promotes it to AI triage + tracker data update. MODERATE
  * (>= MODERATE_THRESHOLD) → pending only. LOW → discarded to audit log.
  *
  * Telegram is an alert channel; only the heavy scan writes tracker data. Both
  * paths queue to pending so high-confidence breaking news actually reaches
  * the tracker's events file.
  *
+ * This scan is the only writer of the queue. The heavy scan records the URLs
+ * it triaged in public/_hourly/heavy-state.json, and the next light run drops
+ * those entries from the queue (`splitPending`).
+ *
  * No LLM call — by design, this path is keyword-only.
  */
 import { pathToFileURL } from 'node:url';
-import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'fs';
-import { dirname } from 'path';
+import { writeFileSync } from 'fs';
 import { XMLParser } from 'fast-xml-parser';
 import {
   type Candidate,
-  type PendingCandidates,
   type TriageLogEntry,
   type HourlyState,
   type SkipCounts,
   PATHS,
   loadState,
   saveState,
+  loadHeavyState,
+  loadPending,
+  savePending,
+  splitPending,
+  PENDING_MAX_AGE_HOURS,
   normalizeCandidate,
   parsePublishedAt,
   checkFreshness,
@@ -234,20 +241,6 @@ function dedup(cands: Candidate[], seenUrls: Set<string>): Candidate[] {
     fresh.push(c);
   }
   return fresh;
-}
-
-function loadPending(path: string): PendingCandidates {
-  if (!existsSync(path)) return { version: 1, entries: [] };
-  try {
-    const raw = JSON.parse(readFileSync(path, 'utf8')) as PendingCandidates;
-    if (raw.version !== 1 || !Array.isArray(raw.entries)) return { version: 1, entries: [] };
-    return raw;
-  } catch { return { version: 1, entries: [] }; }
-}
-
-function savePending(p: PendingCandidates, path: string): void {
-  mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, JSON.stringify(p, null, 2), 'utf8');
 }
 
 /** Outcome of one public Telegram send.
@@ -492,12 +485,15 @@ async function main() {
 
   const pending = loadPending(PATHS.pendingCandidates);
 
-  // Prune stale pending entries (older than 7 days) to keep queue bounded.
-  const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-  const beforePrune = pending.entries.length;
-  pending.entries = pending.entries.filter((e) => e.recordedAt >= sevenDaysAgo);
-  if (pending.entries.length < beforePrune)
-    console.log(`[light-scan] pruned ${beforePrune - pending.entries.length} stale pending entries (>7 days)`);
+  // Drop what the heavy scan has consumed (its URL is in the heavy scan's own
+  // `seen`) and what waited too long for a heavy run.
+  const heavy = loadHeavyState(PATHS.heavyState, PATHS.state);
+  const split = splitPending(pending.entries, new Set(heavy.seen.map((s) => s.url)));
+  pending.entries = split.waiting;
+  console.log(
+    `[light-scan] pending queue: ${split.waiting.length} waiting, removed ${split.consumed.length} ` +
+      `triaged by the heavy scan and ${split.expired.length} older than ${PENDING_MAX_AGE_HOURS} h`,
+  );
 
   // Build a Set of URLs already in the queue to prevent duplicate entries.
   const pendingUrls = new Set(pending.entries.map((e) => e.candidate.url));

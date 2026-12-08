@@ -24,6 +24,10 @@ import { pathToFileURL } from 'url';
 /** Paths relative to dist/ that must never be published. */
 export const PRIVATE_DIST_FILES: readonly string[] = [
   '_hourly/state.json',
+  // The heavy scan's own state and the light → heavy queue (#376): committed
+  // so the next run's checkout has them, read by the scan scripts only.
+  '_hourly/heavy-state.json',
+  '_hourly/pending-candidates.json',
 ];
 
 /** Remove each listed file under `distDir`; returns the ones that existed. */
