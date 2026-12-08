@@ -118,8 +118,9 @@ jobs:
               return (b.timestamp || '').localeCompare(a.timestamp || '');
             });
 
-            // Cap at 30 to keep triage manageable
-            const capped = filtered.slice(0, 30);
+            // Backstop only: hourly-scan.ts already picks at most
+            // MAX_TRIAGE_CANDIDATES (80) and marks only those as seen.
+            const capped = filtered.slice(0, 80);
             fs.writeFileSync('/tmp/hourly-candidates.json', JSON.stringify(capped, null, 2));
             console.log('Pre-filter: ' + candidates.length + ' -> ' + capped.length + ' candidates (removed ' + (candidates.length - capped.length) + ')');
           "
