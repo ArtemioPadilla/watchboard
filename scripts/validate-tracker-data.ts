@@ -9,23 +9,33 @@
  *
  * Exit code:
  *   0 — all data files valid
- *   1 — at least one file invalid (full report on stderr)
+ *   1 — at least one file invalid, or two events of one tracker share an ID
+ *       (full report on stderr)
+ *
+ * Duplicate event IDs: an event's page and OG image live at
+ * /{tracker}/events/{date}-{kebab(id)}, so two events whose IDs kebab to the
+ * same string collide and Astro silently renders only one of them (196 events
+ * had no page in December 2026). `scripts/dedupe-event-ids.ts` fixes them.
  *
  * Called by:
  *   - `npm run validate-data`                              (local dev)
  *   - .github/workflows/deploy.yml                         (pre-build gate)
  *   - .github/workflows/validate-data.yml                  (per-push check)
- *   - .github/workflows/update-data.yml fix-agent loop     (re-check after fix)
+ *
+ * Not called by update-data.yml or hourly-scan.yml: both validate with their
+ * own inline Zod scripts, so a duplicate ID they write is only caught here,
+ * by deploy.yml, after the data is already on main.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
 import * as S from '../src/lib/schemas.js';
+import { collectEvents, findDuplicateEventIds, lineOfEvent } from './lib/event-ids.js';
 
 type Issue = {
   tracker: string;
   file: string;
-  kind: 'json' | 'schema';
+  kind: 'json' | 'schema' | 'duplicate';
   line?: number;
   field?: string;
   message: string;
@@ -63,6 +73,36 @@ function parseJsonWithLine(file: string, raw: string): { ok: true; value: unknow
     const line = match ? approxLineFromPosition(raw, Number(match[1])) : 1;
     return { ok: false, line, message };
   }
+}
+
+/** One issue per event whose ID (as it appears in the permalink) another event of the tracker already uses. */
+function duplicateIdIssues(slug: string, dataDir: string): Issue[] {
+  const out: Issue[] = [];
+  const texts = new Map<string, string>();
+  const where = (file: string, index: number[]) => {
+    let text = texts.get(file);
+    if (text === undefined) texts.set(file, (text = fs.readFileSync(path.join(dataDir, file), 'utf8')));
+    return { file: path.relative(process.cwd(), path.join(dataDir, file)), line: lineOfEvent(text, file, index) };
+  };
+  for (const group of findDuplicateEventIds(collectEvents(dataDir))) {
+    const [first, ...rest] = group.occurrences;
+    const firstLoc = where(first.file, first.index);
+    for (const occ of rest) {
+      const loc = where(occ.file, occ.index);
+      const same = occ.event.id === first.event.id ? '' : ` ("${first.event.id}" and "${occ.event.id}" make the same URL)`;
+      out.push({
+        tracker: slug,
+        file: loc.file,
+        kind: 'duplicate',
+        line: loc.line,
+        field: 'id',
+        message:
+          `Duplicate event ID "${occ.event.id}" — already used at ${firstLoc.file}:${firstLoc.line}${same}. ` +
+          `Only one of them gets a page and an OG image. Fix: npx tsx scripts/dedupe-event-ids.ts --tracker ${slug}`,
+      });
+    }
+  }
+  return out;
 }
 
 async function main() {
@@ -141,6 +181,8 @@ async function main() {
         if (f.endsWith('.json')) visit(path.join(eventsDir, f));
       }
     }
+
+    if (!syntaxOnly) issues.push(...duplicateIdIssues(slug, dataDir));
   }
 
   if (jsonOutput) {
@@ -161,10 +203,13 @@ async function main() {
     }
   }
 
-  process.exit(issues.length === 0 ? 0 : 1);
+  // exitCode, not exit(): process.exit() drops whatever is still buffered for
+  // a pipe, which cut `--json` (and the error list piped through npm) off at
+  // 64 KB once a run had a few hundred issues.
+  process.exitCode = issues.length === 0 ? 0 : 1;
 }
 
 main().catch((err) => {
   console.error('Validator crashed:', err);
-  process.exit(2);
+  process.exitCode = 2;
 });

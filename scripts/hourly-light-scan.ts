@@ -23,10 +23,17 @@ import {
   type PendingCandidates,
   type TriageLogEntry,
   type HourlyState,
+  type SkipCounts,
   PATHS,
   loadState,
   saveState,
   normalizeCandidate,
+  parsePublishedAt,
+  checkFreshness,
+  withTimeout,
+  bump,
+  formatSkips,
+  SOURCE_FETCH_TIMEOUT_MS,
 } from './hourly-types.js';
 import { buildKeywordIndices, scoreCandidateDetailed, hasSubstance as hasSubstanceFor, HIGH_THRESHOLD, MODERATE_THRESHOLD } from '../src/lib/keyword-match.js';
 import { pollRealtimeSources } from '../src/lib/realtime-sources.js';
@@ -134,41 +141,89 @@ export function sameTopic(a: string, b: string): boolean {
   return shared / Math.min(A.size, B.size) >= TOPIC_MATCH_RATIO;
 }
 
+export interface LightFeed { url: string; tier: 1 | 2 | 3; source: string }
+
 /** Curated high-signal RSS feeds for the light scan only. The heavy scan
- *  uses the wider list. */
-const LIGHT_RSS_FEEDS = [
-  { url: 'https://feeds.reuters.com/reuters/worldNews',                tier: 2 as const, source: 'reuters' },
-  { url: 'https://feeds.bbci.co.uk/news/world/rss.xml',                tier: 2 as const, source: 'bbc' },
-  { url: 'https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en',      tier: 2 as const, source: 'google-news-en' },
-  { url: 'https://news.google.com/rss?hl=es-419&gl=MX&ceid=MX:es-419', tier: 2 as const, source: 'google-news-mx' },
+ *  uses the wider list.
+ *
+ *  Reuters is not here: feeds.reuters.com has served no RSS since 2020 and
+ *  failed 97 of 97 runs in the 2026-12 audit. Reuters still reaches the scan
+ *  through its Bluesky account (realtime-sources.ts). */
+const LIGHT_RSS_FEEDS: LightFeed[] = [
+  { url: 'https://feeds.bbci.co.uk/news/world/rss.xml',                tier: 2, source: 'bbc' },
+  { url: 'https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en',      tier: 2, source: 'google-news-en' },
+  { url: 'https://news.google.com/rss?hl=es-419&gl=MX&ceid=MX:es-419', tier: 2, source: 'google-news-mx' },
 ];
 
-async function pollLightFeeds(): Promise<Candidate[]> {
-  const out: Candidate[] = [];
+const ITEMS_PER_FEED = 25;
+
+/**
+ * Parse one RSS 2.0 / Atom document into candidates dated by the item's own
+ * publication date (`pubDate`, Atom `published`/`updated`, or `dc:date`).
+ *
+ * Items used to be stamped with the scan time, so nothing downstream could
+ * tell a story from this morning from one that had sat on the feed for a week,
+ * and once `seen` forgot the URL it came back as new. Undated items and items
+ * older than MAX_ITEM_AGE_HOURS are now dropped and counted in `skipped`.
+ */
+export function parseLightFeedItems(
+  xml: string,
+  feed: LightFeed,
+  now: Date = new Date(),
+  skipped: SkipCounts = {},
+): Candidate[] {
   const parser = new XMLParser({ ignoreAttributes: false });
-  for (const f of LIGHT_RSS_FEEDS) {
-    try {
-      const res = await fetch(f.url, { headers: { 'User-Agent': 'WatchboardLightScan/1.0' } });
-      if (!res.ok) continue;
-      const xml = await res.text();
-      const doc = parser.parse(xml);
-      const items: any[] = doc?.rss?.channel?.item ?? doc?.feed?.entry ?? [];
-      for (const item of items.slice(0, 25)) {
-        const title = item.title?.['#text'] ?? item.title ?? '';
-        const link  = item.link?.['#text'] ?? item.link ?? item.guid ?? '';
-        if (!title || !link || typeof link !== 'string') continue;
-        out.push(normalizeCandidate(
-          { title: String(title), url: link, source: f.source, timestamp: new Date().toISOString() },
-          null,
-          'rss',
-          { sourceTier: f.tier },
-        ));
-      }
-    } catch (err) {
-      console.warn(`[light-scan] rss fetch failed for ${f.url}:`, (err as Error).message);
-    }
+  const doc = parser.parse(xml);
+  const rawItems: unknown = doc?.rss?.channel?.item ?? doc?.feed?.entry ?? [];
+  // A feed with a single item parses to an object, not an array.
+  const items: any[] = Array.isArray(rawItems) ? rawItems : rawItems ? [rawItems] : [];
+  const out: Candidate[] = [];
+  for (const item of items.slice(0, ITEMS_PER_FEED)) {
+    const title = item.title?.['#text'] ?? item.title ?? '';
+    const link = item.link?.['#text'] ?? item.link?.['@_href'] ?? item.link ?? item.guid?.['#text'] ?? item.guid ?? '';
+    if (!title || !link || typeof link !== 'string') continue;
+    const ts = parsePublishedAt(item.pubDate ?? item.published ?? item.updated ?? item['dc:date']);
+    const stale = checkFreshness(ts, now);
+    if (stale || !ts) { bump(skipped, stale ?? 'undated'); continue; }
+    out.push(normalizeCandidate(
+      { title: String(title), url: link, source: feed.source, timestamp: ts },
+      null,
+      'rss',
+      { sourceTier: feed.tier },
+    ));
   }
   return out;
+}
+
+/** Poll the light RSS feeds concurrently, each under its own deadline (request
+ *  and body). A failing or hung feed costs at most `timeoutMs` and never
+ *  affects the others. */
+export async function pollLightFeeds(opts: {
+  feeds?: LightFeed[];
+  fetchImpl?: FetchLike;
+  timeoutMs?: number;
+  now?: Date;
+} = {}): Promise<Candidate[]> {
+  const doFetch = opts.fetchImpl ?? ((url: string, init: RequestInit) => fetch(url, init));
+  const ms = opts.timeoutMs ?? SOURCE_FETCH_TIMEOUT_MS;
+  const now = opts.now ?? new Date();
+  const results = await Promise.all((opts.feeds ?? LIGHT_RSS_FEEDS).map(async (f) => {
+    try {
+      const xml = await withTimeout(`rss ${f.source}`, ms, async (signal) => {
+        const res = await doFetch(f.url, { headers: { 'User-Agent': 'WatchboardLightScan/1.0' }, signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.text();
+      });
+      const skipped: SkipCounts = {};
+      const cands = parseLightFeedItems(xml, f, now, skipped);
+      console.log(`[light-scan] rss ${f.source}: ${cands.length} fresh, skipped ${formatSkips(skipped)}`);
+      return cands;
+    } catch (err) {
+      console.warn(`[light-scan] rss fetch failed for ${f.url}:`, (err as Error).message);
+      return [];
+    }
+  }));
+  return results.flat();
 }
 
 function dedup(cands: Candidate[], seenUrls: Set<string>): Candidate[] {

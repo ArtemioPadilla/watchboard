@@ -285,6 +285,7 @@ describe('daily-video narration reaches every destination, and fits the picture'
   };
   const stepWith = (job: string, needle: string) =>
     job.split(/\n\s+- name: /).find((s) => s.includes(needle))!;
+  const mixScript = () => readFileSync('video/mix-narration.sh', 'utf8');
 
   for (const job of ['video', 'progress'] as const) {
     it(`${job} job sends Telegram the narrated cut when there is one`, () => {
@@ -310,9 +311,10 @@ describe('daily-video narration reaches every destination, and fits the picture'
       // `[ "$VIDEO_CUT" = hook ]` line copied into both jobs got that wrong.
       expect(narrate).toContain('VIDEO_CUT:');
       expect(narrate).not.toMatch(/LEAD=\d/);
-      const merge = stepWith(jobsOf()[job], 'amix=inputs=2');
+      const merge = stepWith(jobsOf()[job], 'bash video/mix-narration.sh');
       expect(merge).toMatch(/\.delay-ms/);
-      expect(merge).toMatch(/adelay=delays=\$\{DELAY\}ms:all=1/);
+      expect(merge).toMatch(/mix-narration\.sh "\$VIDEO" "\$NARR" "\$DELAY" "\$OUT"/);
+      expect(mixScript()).toMatch(/adelay=delays=\$\{DELAY\}ms:all=1/);
       // A missing or junk sidecar must mean "no delay", never an ffmpeg error.
       expect(merge).toMatch(/\|\|\s*echo 0/);
       expect(merge).toMatch(/\*\[!0-9\]\*\) DELAY=0/);
@@ -320,9 +322,12 @@ describe('daily-video narration reaches every destination, and fits the picture'
 
     it(`${job} job verifies the mix produced audio, and the gate reads its outcome`, () => {
       const j = jobsOf()[job];
-      const merge = stepWith(j, 'amix=inputs=2');
-      expect(merge).toMatch(/ffprobe .*select_streams a:0/s);
-      expect(merge).toMatch(/::error::/);
+      const merge = stepWith(j, 'bash video/mix-narration.sh');
+      // The script's failure must reach the step's exit status.
+      expect(merge).toMatch(/mix-narration\.sh [^\n]*\|\| rc=1/);
+      expect(merge).toMatch(/exit \$rc/);
+      expect(mixScript()).toMatch(/ffprobe .*select_streams a:0/s);
+      expect(mixScript()).toMatch(/::error::/);
       const id = job === 'video' ? 'merge' : 'merge_progress';
       expect(merge).toContain(`id: ${id}`);
       expect(j).toContain(`steps.${id}.outcome`);

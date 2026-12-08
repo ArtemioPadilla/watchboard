@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
-import { sortByRelevance } from '../../../lib/relevance';
+import { sortByRelevance, snapshotTime } from '../../../lib/relevance';
 import { EMPTY_INTERESTS, type Interests } from '../../../lib/interests';
 
 // ── Constants ──
@@ -49,14 +49,19 @@ export interface StoryState {
 
 // ── Helpers ──
 
-function filterAndSort(
+export function filterAndSort(
   trackers: TrackerCardData[],
   followedSlugs: string[] = [],
   seenSlugs: Set<string> = new Set(),
   interests: Interests = EMPTY_INTERESTS,
 ): TrackerCardData[] {
   const eligible = trackers.filter((t) => t.status === 'active' && t.headline);
-  const sorted = sortByRelevance(eligible, followedSlugs, interests);
+  // Rank against the data's own timestamp, never the wall clock. The carousel
+  // is server-rendered at build time and hydrated whenever someone opens the
+  // page; with Date.now() the recency term had decayed by then, two stories
+  // swapped places, and React threw #418 and re-rendered the whole island
+  // (reproduced with the client clock 2 h ahead of the server).
+  const sorted = sortByRelevance(eligible, followedSlugs, interests, snapshotTime(trackers));
   // Move already-seen stories to the end (like Instagram)
   const unseen = sorted.filter((t) => !seenSlugs.has(t.slug));
   const seen = sorted.filter((t) => seenSlugs.has(t.slug));

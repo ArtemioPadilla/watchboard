@@ -169,9 +169,103 @@ export const PATHS = {
   realtimeState:     join(ROOT, 'public', '_hourly', 'realtime-state.json'),
 };
 
+// --- Freshness and timeouts for the scans' sources ---
+
+/**
+ * Items published longer ago than this are not breaking news and are dropped
+ * before deduplication.
+ *
+ * Until 2026-12 the light scan stamped every RSS and Telegram item with the
+ * time of the scan, and `seen` forgets a URL after PRUNE_HOURS. Anything that
+ * stayed on a feed longer than that came back as new: pinned Bluesky posts and
+ * the Telegram preview page re-alerted the same February F-16 clip four times,
+ * and one old "airstrikes on Venezuela" post was picked up 32 times. With the
+ * real publication date and this cut-off an item can only be fresh while it is
+ * still inside the `seen` window, so it cannot come back (see the invariant
+ * test: PRUNE_HOURS must stay >= MAX_ITEM_AGE_HOURS).
+ */
+export const MAX_ITEM_AGE_HOURS = 24;
+
+/** Publication dates further than this in the future are bad data, not news. */
+const MAX_FUTURE_SKEW_MS = 60 * 60 * 1000;
+
+/** Budget for one source fetch (request and body). A hung feed used up the
+ *  job's whole 4-minute timeout on 2026-11-28. */
+export const SOURCE_FETCH_TIMEOUT_MS = 15_000;
+
+/** Normalise a feed's publication date to ISO 8601, or null when it is absent
+ *  or unparseable. Accepts fast-xml-parser's `{ '#text': ... }` nodes. */
+export function parsePublishedAt(raw: unknown): string | null {
+  const v = raw && typeof raw === 'object' && '#text' in raw ? (raw as { '#text': unknown })['#text'] : raw;
+  if (typeof v !== 'string' && typeof v !== 'number') return null;
+  const ms = Date.parse(String(v).trim());
+  return Number.isNaN(ms) ? null : new Date(ms).toISOString();
+}
+
+/** Why an item was dropped by `checkFreshness`, or null when it is fresh. */
+export type StaleReason = 'undated' | 'too-old' | 'future';
+
+/** An item is fresh when it has a publication date no older than
+ *  `maxAgeHours` and not implausibly far in the future. An undated item is not
+ *  fresh: stamping it with the scan time is exactly what made old items
+ *  resurface as new. */
+export function checkFreshness(
+  publishedAt: string | null | undefined,
+  now: Date = new Date(),
+  maxAgeHours: number = MAX_ITEM_AGE_HOURS,
+): StaleReason | null {
+  if (!publishedAt) return 'undated';
+  const t = Date.parse(publishedAt);
+  if (Number.isNaN(t)) return 'undated';
+  if (t > now.getTime() + MAX_FUTURE_SKEW_MS) return 'future';
+  if (now.getTime() - t > maxAgeHours * 3600_000) return 'too-old';
+  return null;
+}
+
+/** Tally of items a source returned but the scan did not keep. */
+export type SkipCounts = Partial<Record<StaleReason | 'pinned' | 'repost', number>>;
+
+export function bump(counts: SkipCounts, key: keyof SkipCounts): void {
+  counts[key] = (counts[key] ?? 0) + 1;
+}
+
+export function formatSkips(counts: SkipCounts): string {
+  const parts = Object.entries(counts).filter(([, n]) => n).map(([k, n]) => `${k}=${n}`);
+  return parts.length ? parts.join(' ') : 'none';
+}
+
+/**
+ * Run `fn` with a hard deadline. The signal is aborted when the deadline
+ * passes, and the returned promise rejects then even if `fn` ignores the
+ * signal, so one hung source can never hold the scan. Covers the body read as
+ * well as the request when `fn` does both.
+ */
+export async function withTimeout<T>(
+  label: string,
+  ms: number,
+  fn: (signal: AbortSignal) => Promise<T>,
+): Promise<T> {
+  const ac = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      const err = new Error(`${label} timed out after ${ms} ms`);
+      ac.abort(err);
+      reject(err);
+    }, ms);
+  });
+  try {
+    return await Promise.race([fn(ac.signal), deadline]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 // --- State I/O ---
 
-const PRUNE_HOURS = 48;
+/** How long a URL stays in `seen`. Must stay >= MAX_ITEM_AGE_HOURS, or an
+ *  item could be forgotten while it is still fresh and be picked up again. */
+export const PRUNE_HOURS = 48;
 
 export function loadState(path: string = PATHS.state): HourlyState {
   if (!existsSync(path)) {

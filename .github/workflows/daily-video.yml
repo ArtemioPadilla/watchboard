@@ -2,7 +2,9 @@ name: Daily Intelligence Brief Video
 
 on:
   schedule:
-    - cron: '0 0 * * *'  # Midnight UTC = 6 PM CDMX
+    # 00:00 UTC is 18:00 in CDMX on paper; GitHub queues scheduled runs, and
+    # in Nov-Dec 2026 they started at a median 05:54 UTC (04:30-23:47).
+    - cron: '0 0 * * *'
   workflow_dispatch:
   push:
     paths:
@@ -47,18 +49,34 @@ jobs:
         run: cd video && npx remotion browser ensure
 
       - name: Render video
+        id: render
         # VIDEO_CUT selects which composition publishes (#243). Unset keeps the
         # daily brief, which is what has gone out every night; `hook` switches
         # to the hook-first cut. A repository variable rather than a code
         # change, so the decision is one flip and is reversible in one more.
+        #
+        # Exit 78 = nothing new enough to brief (every candidate was shown in
+        # the last 14 days or is stale — fetch-breaking.ts). That is a skipped
+        # day, not a failure: `skip=true`, and every step below stands down
+        # instead of publishing a repeat or the sample data render.ts used to
+        # fall back to.
         env:
           VIDEO_CUT: ${{ vars.VIDEO_CUT }}
-        run: cd video && npx tsx render.ts
+        run: |
+          rc=0
+          (cd video && npx tsx render.ts) || rc=$?
+          if [ "$rc" -eq 78 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::No breaking brief today — nothing new enough to publish (see the [skip] line above)"
+            exit 0
+          fi
+          exit "$rc"
 
       # Snapshot the caption RIGHT after the render — before any git pull/rebase
       # can clobber breaking.json. Fix for: caption was reading a stale
       # breaking.json that the rebase reverted to main's older version.
       - name: Snapshot Telegram caption from breaking.json
+        if: steps.render.outputs.skip != 'true'
         run: |
           DATE=$(date -u +%Y-%m-%d)
           DATE="$DATE" node -e "
@@ -109,6 +127,7 @@ jobs:
       # below for the social post; installing once, before both, changes nothing
       # else in the order.
       - name: Install root dependencies
+        if: steps.render.outputs.skip != 'true'
         run: npm ci
 
       # Narration moved from AWS Polly to ElevenLabs (#244). Polly had failed
@@ -119,10 +138,13 @@ jobs:
       # unit-tested and shell quoting cannot mangle a headline.
       #
       # Exit codes: 0 audio written · 3 no API key (ship without voice, warn) ·
+      # 4 (Spanish only) no tracker has a current Spanish headline, so there
+      # is no Spanish track to make or publish — no API call either ·
       # anything else is a real failure: private ops alert, and the final
       # gate turns the job red. The video still renders and posts.
       - name: Generate narration with ElevenLabs
         id: narrate
+        if: steps.render.outputs.skip != 'true'
         continue-on-error: true
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -155,9 +177,15 @@ jobs:
           npx tsx scripts/narrate-elevenlabs.ts --mode breaking --lang es $FIT --out video/output/narration-es.mp3
           rc_es=$?
           set -e
-          if [ "$rc_en" -eq 3 ] && [ "$rc_es" -eq 3 ]; then
+          if [ "$rc_en" -eq 3 ]; then
             echo "::warning::ELEVENLABS_API_KEY is not set — the daily brief ships without narration"
             exit 0
+          fi
+          # The Spanish cut is published (Bluesky, in Spanish) whenever it
+          # exists; with no current Spanish headline there is nothing to say.
+          if [ "$rc_es" -eq 4 ]; then
+            echo "::notice::No tracker in today's breaking brief has a current Spanish headline — no Spanish track today"
+            rc_es=0
           fi
           if [ "$rc_en" -ne 0 ] || [ "$rc_es" -ne 0 ]; then
             bash scripts/ci/ops-alert.sh "⚠️ Daily video narration failed (breaking: en=${rc_en} es=${rc_es}). The video was still rendered and posted, without voice."
@@ -165,8 +193,14 @@ jobs:
           fi
           ls -la video/output/narration-*.mp3
 
+      # video/mix-narration.sh mixes at the same music/voice balance as
+      # before, then loudness-normalises (two-pass loudnorm) to -14 LUFS and
+      # checks the result: an audio stream, and a measured loudness within
+      # 1 LU of target. The old inline `amix` (default normalize, /2) left the
+      # narrated brief at -25.2 LUFS, quieter than the silent cut.
       - name: Merge narration into video
         id: merge
+        if: steps.render.outputs.skip != 'true'
         continue-on-error: true
         run: |
           DATE=$(date -u +%Y-%m-%d)
@@ -184,20 +218,7 @@ jobs:
             DELAY=$(cat "${NARR}.delay-ms" 2>/dev/null || echo 0)
             case "$DELAY" in ''|*[!0-9]*) DELAY=0 ;; esac
             echo "[merge] ${lang}: voice starts at ${DELAY}ms"
-            if ffmpeg -i "$VIDEO" -i "$NARR" \
-              -filter_complex "[0:a]volume=0.4[music];[1:a]adelay=delays=${DELAY}ms:all=1,volume=0.9[narr];[music][narr]amix=inputs=2:duration=first[out]" \
-              -map 0:v -map '[out]' -c:v copy \
-              "$OUT" -y; then
-              # Verify the artefact, not the exit code: a mix that produced no
-              # audio stream would still have exited 0.
-              if ! ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$OUT" | grep -q .; then
-                echo "::error::${OUT} has no audio stream after the mix"
-                rc=1
-              fi
-            else
-              echo "::error::ffmpeg failed merging ${lang} narration — the brief would ship silent"
-              rc=1
-            fi
+            bash video/mix-narration.sh "$VIDEO" "$NARR" "$DELAY" "$OUT" || rc=1
           done
           exit $rc
 
@@ -208,6 +229,7 @@ jobs:
       # Runs only once the Meta secret exists — nothing changes before that.
       - name: Host video for Meta (release asset)
         id: host_video
+        if: steps.render.outputs.skip != 'true'
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -232,6 +254,7 @@ jobs:
       # post after the upload and this step stayed green with 0/1 posted.
       - name: Post to social media
         id: social_post
+        if: steps.render.outputs.skip != 'true'
         continue-on-error: true
         env:
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
@@ -259,6 +282,14 @@ jobs:
           fi
           rc=0
           npx tsx scripts/post-video-social.ts "$FILE" || rc=$?
+          # The Spanish cut, when today has one: its own Bluesky post, tagged
+          # Spanish, recorded as posted.bluesky-es in the same record.
+          ES_FILE="video/output/watchboard-${DATE}-narrated-es.mp4"
+          if [ -f "$ES_FILE" ]; then
+            rc_es=0
+            npx tsx scripts/post-video-social.ts "$ES_FILE" --lang es || rc_es=$?
+            [ "$rc" -ne 0 ] || rc=$rc_es
+          fi
           if [ "$rc" -ne 0 ]; then
             bash scripts/ci/ops-alert.sh "⚠️ Daily video was not posted to every social platform (exit ${rc}) — see 'Post to social media'."
             exit "$rc"
@@ -272,6 +303,7 @@ jobs:
       # (timeout/5xx) is recorded, NOT retried, and alerted privately.
       - name: Post video to Telegram
         id: telegram
+        if: steps.render.outputs.skip != 'true'
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -307,6 +339,7 @@ jobs:
 
       - name: Commit social post record
         id: commit_social
+        if: steps.render.outputs.skip != 'true'
         continue-on-error: true
         env:
           # push-state.sh alerts the PRIVATE ops chat on final failure;
@@ -328,6 +361,7 @@ jobs:
           fi
 
       - name: Append to daily-log.json
+        if: steps.render.outputs.skip != 'true'
         continue-on-error: true
         run: |
           DATE=$(date -u +%Y-%m-%d)
@@ -381,6 +415,7 @@ jobs:
 
       - name: Commit tracker history + daily log
         id: commit_video_state
+        if: steps.render.outputs.skip != 'true'
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -409,6 +444,7 @@ jobs:
           fi
 
       - name: Upload video artifacts
+        if: steps.render.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: daily-video-${{ github.run_id }}
@@ -418,6 +454,7 @@ jobs:
           retention-days: 30
 
       - name: Summary
+        if: steps.render.outputs.skip != 'true'
         run: |
           DATE=$(date -u +%Y-%m-%d)
           echo "## 🎬 Daily Video Generated" >> $GITHUB_STEP_SUMMARY
@@ -514,13 +551,26 @@ jobs:
         run: cd video && npx remotion browser ensure
 
       - name: Render progress video
-        run: cd video && npx tsx render.ts --mode positive
+        id: render
+        # Exit 78 = fewer than two progress headlines that are new, recent and
+        # actually progress (fetch-breaking.ts MIN_ITEMS). The brief is skipped
+        # rather than padded; see the "Render video" step of the breaking job.
+        run: |
+          rc=0
+          (cd video && npx tsx render.ts --mode positive) || rc=$?
+          if [ "$rc" -eq 78 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::No progress brief today — fewer than two new progress headlines (see the [skip] line above)"
+            exit 0
+          fi
+          exit "$rc"
 
       # Snapshot the progress caption immediately after the progress render.
       # Must read breaking-data-progress.json (written by render.ts --mode positive),
       # NOT breaking.json which belongs to the conflict job and may carry stale
       # or conflict-mode trackers. See: https://github.com/ArtemioPadilla/watchboard/issues/141
       - name: Snapshot Telegram caption (progress) from breaking-data-progress.json
+        if: steps.render.outputs.skip != 'true'
         run: |
           DATE=$(date -u +%Y-%m-%d)
           DATE="$DATE" node -e "
@@ -572,11 +622,13 @@ jobs:
           "
 
       - name: Install root dependencies
+        if: steps.render.outputs.skip != 'true'
         run: npm ci
 
       # Same contract as the "video" job's narration step (see the comment there).
       - name: Generate narration with ElevenLabs (progress tone)
         id: narrate_progress
+        if: steps.render.outputs.skip != 'true'
         continue-on-error: true
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -604,9 +656,15 @@ jobs:
           npx tsx scripts/narrate-elevenlabs.ts --mode progress --lang es $FIT --out video/output/narration-progress-es.mp3
           rc_es=$?
           set -e
-          if [ "$rc_en" -eq 3 ] && [ "$rc_es" -eq 3 ]; then
+          if [ "$rc_en" -eq 3 ]; then
             echo "::warning::ELEVENLABS_API_KEY is not set — the progress brief ships without narration"
             exit 0
+          fi
+          # The Spanish cut is published (Bluesky, in Spanish) whenever it
+          # exists; with no current Spanish headline there is nothing to say.
+          if [ "$rc_es" -eq 4 ]; then
+            echo "::notice::No tracker in today's progress brief has a current Spanish headline — no Spanish track today"
+            rc_es=0
           fi
           if [ "$rc_en" -ne 0 ] || [ "$rc_es" -ne 0 ]; then
             bash scripts/ci/ops-alert.sh "⚠️ Daily video narration failed (progress: en=${rc_en} es=${rc_es}). The video was still rendered and posted, without voice."
@@ -614,33 +672,30 @@ jobs:
           fi
           ls -la video/output/narration-progress-*.mp3
 
+      # Same mix and checks as the breaking job (video/mix-narration.sh),
+      # for both languages: the Spanish cut exists only when narration wrote
+      # a Spanish track.
       - name: Merge narration into progress video
         id: merge_progress
+        if: steps.render.outputs.skip != 'true'
         continue-on-error: true
         run: |
           DATE=$(date -u +%Y-%m-%d)
           VIDEO="video/output/watchboard-${DATE}-progress.mp4"
-          NARR="video/output/narration-progress-en.mp3"
-          OUT="video/output/watchboard-${DATE}-progress-narrated-en.mp4"
-          [ -f "$NARR" ] && [ -f "$VIDEO" ] || exit 0
+          rc=0
 
-          # Start the voice on the first slide, not over the intro. Computed
-          # where the script is written and left beside the mp3.
-          DELAY=$(cat "${NARR}.delay-ms" 2>/dev/null || echo 0)
-          case "$DELAY" in ''|*[!0-9]*) DELAY=0 ;; esac
-          echo "[merge] voice starts at ${DELAY}ms"
-          if ffmpeg -i "$VIDEO" -i "$NARR" \
-            -filter_complex "[0:a]volume=0.4[music];[1:a]adelay=delays=${DELAY}ms:all=1,volume=0.9[narr];[music][narr]amix=inputs=2:duration=first[out]" \
-            -map 0:v -map '[out]' -c:v copy \
-            "$OUT" -y; then
-            if ! ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$OUT" | grep -q .; then
-              echo "::error::${OUT} has no audio stream after the mix"
-              exit 1
-            fi
-          else
-            echo "::error::ffmpeg failed merging the progress narration — the brief would ship silent"
-            exit 1
-          fi
+          for lang in en es; do
+            NARR="video/output/narration-progress-${lang}.mp3"
+            [ -f "$NARR" ] && [ -f "$VIDEO" ] || continue
+            OUT="video/output/watchboard-${DATE}-progress-narrated-${lang}.mp4"
+            # Start the voice on the first slide, not over the intro. Computed
+            # where the script is written and left beside the mp3.
+            DELAY=$(cat "${NARR}.delay-ms" 2>/dev/null || echo 0)
+            case "$DELAY" in ''|*[!0-9]*) DELAY=0 ;; esac
+            echo "[merge] ${lang}: voice starts at ${DELAY}ms"
+            bash video/mix-narration.sh "$VIDEO" "$NARR" "$DELAY" "$OUT" || rc=1
+          done
+          exit $rc
 
       # Meta (Instagram Reels / Facebook Page) cannot take a file upload: it
       # fetches the MP4 from a public URL. Workflow artifacts are not public, so
@@ -649,6 +704,7 @@ jobs:
       # Runs only once the Meta secret exists — nothing changes before that.
       - name: Host video for Meta (release asset)
         id: host_video_progress
+        if: steps.render.outputs.skip != 'true'
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -671,6 +727,7 @@ jobs:
       # an enabled platform did not get the video; the final gate goes red.
       - name: Post to social media (progress)
         id: social_post_progress
+        if: steps.render.outputs.skip != 'true'
         continue-on-error: true
         env:
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
@@ -698,6 +755,13 @@ jobs:
           fi
           rc=0
           VIDEO_TYPE=progress npx tsx scripts/post-video-social.ts "$FILE" || rc=$?
+          # The Spanish cut, when today has one (see the breaking job).
+          ES_FILE="video/output/watchboard-${DATE}-progress-narrated-es.mp4"
+          if [ -f "$ES_FILE" ]; then
+            rc_es=0
+            VIDEO_TYPE=progress npx tsx scripts/post-video-social.ts "$ES_FILE" --lang es || rc_es=$?
+            [ "$rc" -ne 0 ] || rc=$rc_es
+          fi
           if [ "$rc" -ne 0 ]; then
             bash scripts/ci/ops-alert.sh "⚠️ Progress video was not posted to every social platform (exit ${rc}) — see 'Post to social media (progress)'."
             exit "$rc"
@@ -711,6 +775,7 @@ jobs:
       # (timeout/5xx) is recorded, NOT retried, and alerted privately.
       - name: Post progress video to Telegram
         id: telegram
+        if: steps.render.outputs.skip != 'true'
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -743,6 +808,7 @@ jobs:
 
       - name: Commit social post record
         id: commit_progress_social
+        if: steps.render.outputs.skip != 'true'
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -769,6 +835,7 @@ jobs:
           fi
 
       - name: Upload progress video artifacts
+        if: steps.render.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: daily-video-progress-${{ github.run_id }}
@@ -778,6 +845,7 @@ jobs:
           retention-days: 30
 
       - name: Summary
+        if: steps.render.outputs.skip != 'true'
         run: |
           DATE=$(date -u +%Y-%m-%d)
           echo "## 🌱 Progress Video Generated" >> $GITHUB_STEP_SUMMARY

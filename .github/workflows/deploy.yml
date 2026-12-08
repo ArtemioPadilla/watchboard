@@ -118,7 +118,33 @@ jobs:
           # empty.
           PUBLIC_POSTHOG_KEY: ${{ secrets.PUBLIC_POSTHOG_KEY }}
           PUBLIC_POSTHOG_HOST: https://us.i.posthog.com
-        run: npm run build
+        # One retry, only on exit 134 (SIGABRT). Four builds in 131 died that
+        # way with glibc heap corruption ("malloc(): unaligned tcache chunk",
+        # "double free or corruption") — a native abort, not a code or data
+        # error. Any other failure (a type, Zod or render error in our code)
+        # fails at once: retrying it would only double the wait for the same
+        # red. The retry is logged as a ::warning:: and in the step summary, so
+        # a run that needed it is visible instead of a quiet green
+        # (docs/reviews/2026-12, B-04). tests/ci/deploy-build-retry.test.ts
+        # runs this block.
+        run: |
+          set +e
+          npm run build
+          status=$?
+          if [ "$status" -eq 134 ]; then
+            echo "::warning title=Build retried after exit 134::npm run build aborted with exit 134 (SIGABRT, native heap corruption). Retrying once from a clean dist/."
+            echo "- ⚠️ Build aborted with exit 134 and was retried once." >> "$GITHUB_STEP_SUMMARY"
+            rm -rf dist
+            npm run build
+            status=$?
+            if [ "$status" -eq 0 ]; then
+              echo "::warning title=Build retry succeeded::The retry after exit 134 built successfully; this deploy is from the second attempt."
+              echo "- Retry succeeded." >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "- Retry failed with exit $status." >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+          exit "$status"
 
       - name: Generate health status
         run: npx tsx scripts/generate-health.ts

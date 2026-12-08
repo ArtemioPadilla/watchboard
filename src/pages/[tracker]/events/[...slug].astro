@@ -16,6 +16,7 @@ import { tierLabel, tierClass } from '../../../lib/tier-utils';
 import type { TrackerConfig } from '../../../lib/tracker-config';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import { jsonLd } from '../../../lib/json-ld';
+import { ogEventCutoff, eventOgImageUrl } from '../../../lib/og-event-policy';
 
 export function getStaticPaths() {
   const trackers = loadAllTrackers().filter(t => t.status !== 'draft');
@@ -26,6 +27,7 @@ export function getStaticPaths() {
       event: FlatEvent;
       adjacentEvents: { prev: FlatEvent[]; next: FlatEvent[] };
       allEvents: FlatEvent[];
+      ogCutoff: string | null;
     };
   }[] = [];
 
@@ -40,6 +42,9 @@ export function getStaticPaths() {
 
     const allEvents = flattenTimelineEvents(data.timeline)
       .sort((a, b) => a.resolvedDate.localeCompare(b.resolvedDate));
+    // Same input as the OG route's getStaticPaths, so both agree on which
+    // events have their own card (src/lib/og-event-policy.ts).
+    const ogCutoff = ogEventCutoff(allEvents);
 
     for (let i = 0; i < allEvents.length; i++) {
       const ev = allEvents[i];
@@ -54,6 +59,7 @@ export function getStaticPaths() {
           event: ev,
           adjacentEvents: { prev, next },
           allEvents,
+          ogCutoff,
         },
       });
     }
@@ -67,15 +73,17 @@ interface Props {
   event: FlatEvent;
   adjacentEvents: { prev: FlatEvent[]; next: FlatEvent[] };
   allEvents: FlatEvent[];
+  ogCutoff: string | null;
 }
 
-const { config, event, adjacentEvents } = Astro.props;
+const { config, event, adjacentEvents, ogCutoff } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : `${base}/`;
 const siteUrl = import.meta.env.SITE || 'https://watchboard.dev';
 const slug = eventToSlug(event.resolvedDate, event.id);
 const pageUrl = `${siteUrl}${basePath}${config.slug}/events/${slug}`;
-const ogImageUrl = `${siteUrl}${basePath}og/${config.slug}/${slug}.png`;
+// Older events have no card of their own; they share the tracker card.
+const ogImageUrl = eventOgImageUrl({ siteUrl, basePath, trackerSlug: config.slug, event, cutoff: ogCutoff });
 const dashboardUrl = `${basePath}${config.slug}/`;
 
 // Format display date from resolvedDate (YYYY-MM-DD -> readable)

@@ -1,16 +1,45 @@
 /**
- * Newsletter subscription handlers for the Watchboard Push Worker.
+ * Newsletter handlers for the Watchboard Push Worker — RETIRED.
+ *
+ * The newsletter never had an email provider: `/newsletter/subscribe` stored
+ * addresses in KV and `/newsletter/send` answered "queued" without sending
+ * anything. Collecting emails nobody writes to is a trust and privacy problem,
+ * so the sign-up is closed until a real provider exists (review 2026-12, C-02).
  *
  * Endpoints:
- *   POST /newsletter/subscribe   — add email to newsletter list
- *   POST /newsletter/unsubscribe — remove email from newsletter list
- *   GET  /newsletter/unsubscribe — remove email (from email link with ?token=HMAC)
- *   POST /newsletter/send        — trigger newsletter send (authenticated via NEWSLETTER_SECRET)
+ *   POST /newsletter/subscribe   — 410 Gone; never writes to KV
+ *   POST /newsletter/send        — 410 Gone; never reads the subscriber list
+ *   POST /newsletter/unsubscribe — still removes an address, so anyone who
+ *                                  signed up before the retirement can delete it
+ *   GET  /newsletter/unsubscribe — same, from an HMAC link (?token=…)
+ *
+ * Addresses stored before the retirement stay under the `newsletter:` prefix of
+ * the PUSH_SUBSCRIPTIONS namespace until the owner purges them; this Worker
+ * does not delete them on its own.
  */
 
 import type { Env } from '../index';
 
 const KV_PREFIX = 'newsletter:';
+
+/** Where former newsletter readers can follow Watchboard instead. */
+export const NEWSLETTER_ALTERNATIVES = {
+  rss: 'https://watchboard.dev/feeds/',
+  telegram: 'https://t.me/watchboard_dev',
+  bluesky: 'https://bsky.app/profile/watchboard.bsky.social',
+  push: 'https://watchboard.dev/',
+} as const;
+
+export const NEWSLETTER_RETIRED_MESSAGE =
+  'The Watchboard newsletter has been retired and no longer accepts sign-ups. ' +
+  'Follow updates via RSS, Telegram, Bluesky or browser push notifications instead.';
+
+function newsletterGone(): Response {
+  return Response.json(
+    { error: 'gone', message: NEWSLETTER_RETIRED_MESSAGE, alternatives: NEWSLETTER_ALTERNATIVES },
+    { status: 410 },
+  );
+}
 
 // Simple email validation
 function isValidEmail(email: string): boolean {
@@ -34,31 +63,6 @@ async function hmacToken(email: string, secret: string): Promise<string> {
   );
   const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(email.toLowerCase().trim()));
   return [...new Uint8Array(sig)].map(b => b.toString(16).padStart(2, '0')).join('');
-}
-
-/** Subscribe an email to the newsletter. */
-async function subscribe(email: string, env: Env): Promise<Response> {
-  const normalized = email.toLowerCase().trim();
-  if (!isValidEmail(normalized)) {
-    return Response.json({ error: 'Invalid email address' }, { status: 400 });
-  }
-
-  const hash = await sha256(normalized);
-  const key = `${KV_PREFIX}${hash}`;
-
-  // Check if already subscribed
-  const existing = await env.PUSH_SUBSCRIPTIONS.get(key);
-  if (existing) {
-    return Response.json({ ok: true, message: 'Already subscribed' });
-  }
-
-  // Store subscriber
-  await env.PUSH_SUBSCRIPTIONS.put(key, JSON.stringify({
-    email: normalized,
-    subscribedAt: new Date().toISOString(),
-  }));
-
-  return Response.json({ ok: true, message: 'Subscribed successfully' });
 }
 
 /** Unsubscribe an email from the newsletter. */
@@ -101,12 +105,6 @@ function getUnsubscribeSecret(env: Env): string | undefined {
   return e.UNSUBSCRIBE_SECRET || e.NEWSLETTER_SECRET;
 }
 
-/** Get all subscriber emails for sending. Uses KV list with prefix iteration. */
-async function getAllSubscribers(env: Env): Promise<string[]> {
-  const records = await getAllSubscriberRecords(env);
-  return records.map(r => r.email);
-}
-
 /** Get all subscriber records (key + email) via KV prefix listing. */
 async function getAllSubscriberRecords(env: Env): Promise<Array<{ key: string; email: string }>> {
   const results: Array<{ key: string; email: string }> = [];
@@ -124,55 +122,6 @@ async function getAllSubscriberRecords(env: Env): Promise<Array<{ key: string; e
   } while (cursor);
 
   return results;
-}
-
-/** Trigger newsletter send. Requires NEWSLETTER_SECRET header for authentication. */
-async function triggerSend(request: Request, env: Env): Promise<Response> {
-  // Authenticate
-  const secret = (env as unknown as Record<string, string>).NEWSLETTER_SECRET;
-  if (!secret) {
-    return Response.json({ error: 'Newsletter sending not configured' }, { status: 501 });
-  }
-
-  const authHeader = request.headers.get('Authorization');
-  if (authHeader !== `Bearer ${secret}`) {
-    return Response.json({ error: 'Unauthorized' }, { status: 401 });
-  }
-
-  // Get newsletter HTML from request body
-  const body = await request.json().catch(() => null) as { html?: string; subject?: string } | null;
-  if (!body?.html) {
-    return Response.json({ error: 'Missing html in request body' }, { status: 400 });
-  }
-
-  const subscribers = await getAllSubscribers(env);
-  if (subscribers.length === 0) {
-    return Response.json({ ok: true, sent: 0, message: 'No subscribers' });
-  }
-
-  // Generate per-subscriber HTML with unsubscribe tokens
-  const unsubSecret = getUnsubscribeSecret(env);
-  const personalizedHtmls: Array<{ email: string; html: string }> = [];
-  for (const email of subscribers) {
-    let html = body.html;
-    if (unsubSecret) {
-      const token = await hmacToken(email, unsubSecret);
-      html = html.replace(/\{\{UNSUBSCRIBE_TOKEN\}\}/g, token);
-    }
-    html = html.replace(/\{\{EMAIL\}\}/g, email);
-    personalizedHtmls.push({ email, html });
-  }
-
-  // Placeholder: log the intent (actual sending to be wired to email provider)
-  const subject = body.subject || 'Watchboard Weekly Digest';
-  console.log(`Newsletter send triggered: "${subject}" → ${subscribers.length} subscribers`);
-
-  return Response.json({
-    ok: true,
-    subject,
-    subscriberCount: subscribers.length,
-    message: `Newsletter queued for ${subscribers.length} subscribers`,
-  });
 }
 
 // --- HTML templates ---
@@ -202,13 +151,10 @@ a{color:#e74c3c;text-decoration:underline}</style></head>
 
 /** Main handler for /newsletter/* routes */
 export async function handleNewsletter(request: Request, env: Env, path: string): Promise<Response> {
-  // POST /newsletter/subscribe
+  // POST /newsletter/subscribe — retired: answer 410 before reading the body,
+  // so no address is parsed, logged or stored.
   if (path === '/newsletter/subscribe' && request.method === 'POST') {
-    const body = await request.json().catch(() => null) as { email?: string } | null;
-    if (!body?.email) {
-      return Response.json({ error: 'Email required' }, { status: 400 });
-    }
-    return subscribe(body.email, env);
+    return newsletterGone();
   }
 
   // POST /newsletter/unsubscribe
@@ -230,9 +176,10 @@ export async function handleNewsletter(request: Request, env: Env, path: string)
     return unsubscribeByToken(token, env);
   }
 
-  // POST /newsletter/send — trigger send (authenticated)
+  // POST /newsletter/send — retired: there is no provider, and the old handler
+  // answered "queued" for a send that never happened.
   if (path === '/newsletter/send' && request.method === 'POST') {
-    return triggerSend(request, env);
+    return newsletterGone();
   }
 
   return Response.json({ error: 'Not found' }, { status: 404 });

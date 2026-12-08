@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest';
 import {
   dueDimensions, fingerprint, fingerprintMarker, extractFingerprint,
   filterFindings, retirableIssues, nextState, resolved, DAY_MS,
+  sameFinding, titleOverlap, openFindingRef, duplicateIssues, nextDue, opsSummary,
+  SUMMARY_MAX_CHARS,
   type Registry, type Finding, type OpenIssue,
 } from '../scripts/lib/self-review';
 import { readFileSync } from 'fs';
@@ -50,6 +52,13 @@ describe('dueDimensions', () => {
     expect(dueDimensions(reg, {}, NOW, 99).map((d) => d.id)).not.toContain('c');
   });
 
+  it('tolerates cron jitter: a 7-day dimension is due a few minutes early', () => {
+    // Stamped 09:05 one Tuesday, the next cron starts 09:02: without slack a
+    // weekly dimension would skip a whole week on runner jitter.
+    const almost = new Date(NOW.getTime() - 7 * DAY_MS + 3 * 60_000).toISOString();
+    expect(dueDimensions(reg, { a: almost, b: ago(0) }, NOW, 5).map((d) => d.id)).toEqual(['a']);
+  });
+
   it('honours the per-dimension interval', () => {
     // a is 7 days, b is the 14-day default; at 10 days only a is due.
     expect(dueDimensions(reg, { a: ago(10), b: ago(10) }, NOW, 5).map((d) => d.id)).toEqual(['a']);
@@ -57,20 +66,92 @@ describe('dueDimensions', () => {
 });
 
 describe('fingerprint', () => {
-  it('ignores line-number drift so a moved finding is not refiled', () => {
-    expect(fingerprint({ dimension: 'd', file: 'a.ts', title: 'Step at line 42 is wrong' }))
-      .toBe(fingerprint({ dimension: 'd', file: 'a.ts', title: 'Step at line 87 is wrong' }));
+  it('does not depend on the wording, which the agent changes every week', () => {
+    expect(fingerprint({ dimension: 'd', file: 'a.ts' })).toBe('d|a.ts');
+    expect(fingerprint({ dimension: 'd', file: './a.ts ' })).toBe('d|a.ts');
   });
   it('separates the same claim in different files', () => {
-    expect(fingerprint({ dimension: 'd', file: 'a.ts', title: 'x' }))
-      .not.toBe(fingerprint({ dimension: 'd', file: 'b.ts', title: 'x' }));
+    expect(fingerprint({ dimension: 'd', file: 'a.ts' }))
+      .not.toBe(fingerprint({ dimension: 'd', file: 'b.ts' }));
   });
   it('round-trips through the issue-body marker', () => {
-    const fp = fingerprint({ dimension: 'd', file: 'a.ts', title: 'x' });
+    const fp = fingerprint({ dimension: 'd', file: 'a.ts' });
     expect(extractFingerprint(`body\n${fingerprintMarker(fp)}\nmore`)).toBe(fp);
   });
   it('returns null when there is no marker', () => {
     expect(extractFingerprint('an ordinary human issue')).toBeNull();
+  });
+});
+
+// The three issues the self-review filed about its own rotation bug, exactly
+// as they sit on GitHub: one defect, three titles, three weeks.
+const REAL_DUPES: OpenIssue[] = [
+  {
+    number: 374,
+    title: "[silent-failure] self-review 'Record the run' never commits state.json on first run (untracked file passes `git diff --quiet`)",
+    body: "...\n**Location:** `.github/workflows/self-review.yml:122`\n\n<!-- self-review-fp: silent-failure|.github/workflows/self-review.yml|self-review record the run never commits state.json on first run (untracked file passes git diff --quiet) -->",
+  },
+  {
+    number: 380,
+    title: '[silent-failure] self-review state.json never committed: `git diff --quiet` ignores untracked files',
+    body: '...\n**Location:** `.github/workflows/self-review.yml:122`\n\n<!-- self-review-fp: silent-failure|.github/workflows/self-review.yml|self-review state.json never committed: git diff --quiet ignores untracked files -->',
+  },
+  {
+    number: 394,
+    title: "[silent-failure] self-review 'Record the run' guard is always true while state.json is untracked, so nothing is ever committed",
+    body: "...\n**Location:** `.github/workflows/self-review.yml:120`\n\n<!-- self-review-fp: silent-failure|.github/workflows/self-review.yml|self-review record the run guard is always true while state.json is untracked, so nothing is ever committed -->",
+  },
+  {
+    number: 384,
+    title: '[silent-failure] Post-fix Zod revalidation treats a crashed validator as zero errors',
+    body: '...\n**Location:** `.github/workflows/update-data.yml:856`\n\n<!-- self-review-fp: silent-failure|.github/workflows/update-data.yml|post-fix zod revalidation treats a crashed validator as zero errors -->',
+  },
+];
+
+describe('sameFinding', () => {
+  const ref = (title: string, line?: number, file = 'a.ts') => ({ fingerprint: `d|${file}`, title, line });
+
+  it('matches nearby lines in the same file whatever the wording', () => {
+    expect(sameFinding(ref('guard is always true', 120), ref('state never committed', 122))).toBe(true);
+  });
+  it('matches the same claim after its line moved', () => {
+    expect(sameFinding(ref('state.json never committed: git diff ignores untracked files', 40),
+      ref('state.json is never committed because git diff ignores untracked file', 140))).toBe(true);
+  });
+  it('keeps distinct defects far apart in one file apart', () => {
+    expect(sameFinding(ref('commit with nothing staged', 40), ref('swallowed fetch error', 400))).toBe(false);
+  });
+  it('never matches across files', () => {
+    expect(sameFinding(ref('same words', 1, 'a.ts'), ref('same words', 1, 'b.ts'))).toBe(false);
+  });
+  it('scores word overlap on stems, ignoring digits and stopwords', () => {
+    expect(titleOverlap('commits the files', 'committed file')).toBe(1);
+    expect(titleOverlap('step 3 runs too early', 'step 11 runs too early')).toBe(1);
+    expect(titleOverlap('', 'x')).toBe(0);
+  });
+});
+
+describe('openFindingRef', () => {
+  it('reads old title-bearing markers as the new identity, plus the line', () => {
+    expect(openFindingRef(REAL_DUPES[0])).toEqual({
+      number: 374,
+      fingerprint: 'silent-failure|.github/workflows/self-review.yml',
+      line: 122,
+      title: "self-review 'Record the run' never commits state.json on first run (untracked file passes `git diff --quiet`)",
+    });
+  });
+  it('ignores issues a human filed', () => {
+    expect(openFindingRef({ number: 1, title: 'x', body: 'no marker' })).toBeNull();
+  });
+});
+
+describe('duplicateIssues', () => {
+  it('collapses #380 and #394 onto #374 and leaves the unrelated finding alone', () => {
+    expect(duplicateIssues(REAL_DUPES).map((d) => [d.issue.number, d.of])).toEqual([[380, 374], [394, 374]]);
+  });
+  it('never touches human issues', () => {
+    const human: OpenIssue = { number: 1, title: REAL_DUPES[0].title, body: 'same title, no marker' };
+    expect(duplicateIssues([human, REAL_DUPES[0]])).toEqual([]);
   });
 });
 
@@ -95,6 +176,28 @@ describe('filterFindings', () => {
     const fp = fingerprint(f());
     const open: OpenIssue[] = [{ number: 1, title: 't', body: fingerprintMarker(fp) }];
     expect(filterFindings([f()], open, exists, 5).keep).toHaveLength(0);
+  });
+
+  it('does not refile the rotation bug under a fourth title (#374/#380/#394)', () => {
+    const fourth = f({
+      dimension: 'silent-failure',
+      file: '.github/workflows/self-review.yml',
+      line: 121,
+      title: 'Rotation never advances because Record the run skips an untracked state.json',
+    });
+    const r = filterFindings([fourth], REAL_DUPES, () => true, 5);
+    expect(r.keep).toEqual([]);
+    expect(r.dropped[0].reason).toBe('already filed as #374 and still open');
+  });
+
+  it('still files a different defect in a file that already has one open', () => {
+    const other = f({
+      dimension: 'silent-failure',
+      file: '.github/workflows/self-review.yml',
+      line: 180,
+      title: 'Gate step is skipped when the filing step throws',
+    });
+    expect(filterFindings([other], REAL_DUPES, () => true, 5).keep).toHaveLength(1);
   });
 
   it('collapses duplicates inside one run', () => {
@@ -124,7 +227,12 @@ describe('filterFindings', () => {
 
 describe('retirableIssues', () => {
   const mk = (n: number, file: string): OpenIssue =>
-    ({ number: n, title: 't', body: fingerprintMarker(`dim|${file}|t`) });
+    ({ number: n, title: 't', body: fingerprintMarker(`dim|${file}`) });
+
+  it('reads the file out of an old title-bearing marker too', () => {
+    const old: OpenIssue = { number: 2, title: 't', body: fingerprintMarker('dim|gone.ts|some title') };
+    expect(retirableIssues([old], () => false).map((i) => i.number)).toEqual([2]);
+  });
 
   it('retires a finding whose file is gone', () => {
     expect(retirableIssues([mk(1, 'gone.ts')], (p) => p === 'here.ts').map((i) => i.number))
@@ -148,6 +256,46 @@ describe('nextState', () => {
     const s = nextState({ a: ago(30), b: ago(30) }, [reg.dimensions[0]], NOW);
     expect(s.a).toBe(NOW.toISOString());
     expect(s.b).toBe(ago(30));
+  });
+});
+
+describe('opsSummary', () => {
+  const base = { filed: [], dropped: 0, closed: [], open: [], now: NOW };
+
+  it('lists the open backlog oldest first, with ages', () => {
+    const text = opsSummary({
+      ...base,
+      dimension: 'doc-drift',
+      agentOutcome: 'success',
+      open: [
+        { number: 394, title: '[silent-failure] c', body: '', createdAt: ago(2) },
+        { number: 374, title: '[silent-failure] a', body: '', createdAt: ago(21) },
+      ],
+      next: 'dead-config',
+    });
+    expect(text).toContain('Self-review weekly: doc-drift');
+    expect(text).toContain('Open self-review issues: 2 (oldest #374, 21 d)');
+    expect(text.indexOf('#374 (21 d)')).toBeLessThan(text.indexOf('#394 (2 d)'));
+    expect(text).toContain('Next run: dead-config');
+  });
+
+  it('says loudly when the rotation did not advance', () => {
+    expect(opsSummary({ ...base, dimension: 'x', stateCommitted: false })).toMatch(/did not reach main/);
+    expect(opsSummary({ ...base, dimension: 'x', stateCommitted: true })).not.toMatch(/did not reach main/);
+  });
+
+  it('never shows an unreadable backlog as zero', () => {
+    expect(opsSummary({ ...base, open: null })).toContain('Open self-review issues: unknown');
+  });
+
+  it('still reports a week where nothing was due', () => {
+    expect(opsSummary(base)).toContain('no dimension due this week');
+  });
+
+  it('stays under the Telegram limit with a huge backlog', () => {
+    const open = Array.from({ length: 200 }, (_, i) => ({ number: i, title: 'x'.repeat(300), body: '', createdAt: ago(1) }));
+    const filed = Array.from({ length: 50 }, () => ({ title: 'y'.repeat(300) }));
+    expect(opsSummary({ ...base, dimension: 'x', open, filed }).length).toBeLessThanOrEqual(SUMMARY_MAX_CHARS);
   });
 });
 
@@ -177,5 +325,54 @@ describe('the shipped registry', () => {
   it('rotates rather than firing everything at once', () => {
     // With empty state everything is due; the runner must still take one.
     expect(dueDimensions(real, {}, NOW)).toHaveLength(1);
+  });
+
+  it('advances: once a run is stamped, the next weekly run picks another dimension', () => {
+    // The acceptance test for O-04. Before the fix state.json never reached
+    // main, so every Tuesday started from {} and picked the same dimension.
+    const first = dueDimensions(real, {}, NOW)[0];
+    const state = nextState({}, [first], NOW);
+    const second = nextDue(real, state, NOW);
+    expect(second).not.toBeNull();
+    expect(second!.id).not.toBe(first.id);
+  });
+
+  it('visits every enabled dimension within a few months of weekly runs', () => {
+    let state = {};
+    const seen = new Set<string>();
+    for (let week = 0; week < 16; week++) {
+      const now = new Date(NOW.getTime() + week * 7 * DAY_MS);
+      const d = dueDimensions(real, state, now)[0];
+      if (!d) continue;
+      seen.add(d.id);
+      state = nextState(state, [d], now);
+    }
+    const enabled = real.dimensions.filter((d) => d.enabled !== false).map((d) => d.id);
+    expect([...seen].sort()).toEqual([...enabled].sort());
+  });
+});
+
+describe('self-review.yml', () => {
+  const wf = readFileSync('.github/workflows/self-review.yml', 'utf8');
+  const record = wf.slice(wf.indexOf('- name: Record the run'), wf.indexOf('- name: Gate on the analysis outcome'));
+
+  it('guards the state commit with a check that sees an untracked file', () => {
+    // `git diff --quiet` ignores untracked files: with no state.json on main
+    // it always said "unchanged", so the rotation never advanced.
+    expect(record).not.toMatch(/git diff --quiet/);
+    expect(record).toMatch(/git status --porcelain -- self-review\/state\.json/);
+  });
+
+  it('pushes the state with the retrying helper, not a bare push', () => {
+    expect(record).toMatch(/push-state\.sh/);
+    expect(record).not.toMatch(/^\s*git push\s*$/m);
+  });
+
+  it('sends a weekly summary to the private ops chat, whatever happened', () => {
+    const notify = wf.slice(wf.indexOf('- name: Weekly summary to the ops chat'));
+    expect(notify).toMatch(/!cancelled\(\)/);
+    expect(notify).toMatch(/scripts\/self-review-notify\.ts/);
+    expect(notify).toMatch(/TELEGRAM_ALERT_CHAT_ID/);
+    expect(readFileSync('scripts/self-review-notify.ts', 'utf8')).toMatch(/scripts\/ci\/ops-alert\.sh/);
   });
 });
