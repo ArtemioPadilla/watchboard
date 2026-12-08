@@ -747,6 +747,16 @@ const en = {
   'globe.gestureHint': 'Pinch to zoom \u00b7 Drag to rotate',
   'globe.gestureHintPull': 'Pull up for events',
 
+  // Accessible names with no visible text of their own (A11Y-06)
+  'a11y.timelineZoom': 'Timeline zoom',
+  'a11y.moreIndicators': 'more indicators',
+  'a11y.fewerIndicators': 'Show fewer indicators',
+  'a11y.globeCanvas': '3D globe. The events it shows are listed in the events panel.',
+  'a11y.homeGlobeCanvas': 'Globe of tracker locations. The same trackers are listed in the sidebar.',
+  'a11y.openEventsPanel': 'Open events panel',
+  'a11y.filterDecision': 'Filter by decision',
+  'a11y.filterScanType': 'Filter by scan type',
+
   // Locale plumbing and literals moved to t() (review 2026-12, T-05).
   'cc.h1': 'Watchboard — Intelligence Dashboard Platform',
   'cc.trackersBadge': 'trackers',
@@ -1532,6 +1542,16 @@ const es: TranslationKeys = {
   'globe.backToDashboard': '\u2190 Panel',
   'globe.gestureHint': 'Pellizca para acercar \u00b7 Arrastra para rotar',
   'globe.gestureHintPull': 'Desliza hacia arriba para eventos',
+
+  // Accessible names with no visible text of their own (A11Y-06)
+  'a11y.timelineZoom': 'Zoom de la línea de tiempo',
+  'a11y.moreIndicators': 'indicadores más',
+  'a11y.fewerIndicators': 'Mostrar menos indicadores',
+  'a11y.globeCanvas': 'Globo 3D. Los eventos que muestra están listados en el panel de eventos.',
+  'a11y.homeGlobeCanvas': 'Globo con la ubicación de los trackers. Los mismos trackers están listados en la barra lateral.',
+  'a11y.openEventsPanel': 'Abrir el panel de eventos',
+  'a11y.filterDecision': 'Filtrar por decisión',
+  'a11y.filterScanType': 'Filtrar por tipo de escaneo',
 
   // Locale plumbing and literals moved to t() (review 2026-12, T-05).
   'cc.h1': 'Watchboard — Plataforma de paneles de inteligencia',
@@ -2319,6 +2339,16 @@ const fr: TranslationKeys = {
   'globe.gestureHint': 'Pincez pour zoomer \u00b7 Glissez pour pivoter',
   'globe.gestureHintPull': 'Tirez vers le haut pour les \u00e9v\u00e9nements',
 
+  // Accessible names with no visible text of their own (A11Y-06)
+  'a11y.timelineZoom': 'Zoom de la chronologie',
+  'a11y.moreIndicators': 'indicateurs de plus',
+  'a11y.fewerIndicators': 'Afficher moins d’indicateurs',
+  'a11y.globeCanvas': 'Globe 3D. Les événements affichés sont listés dans le panneau des événements.',
+  'a11y.homeGlobeCanvas': 'Globe des trackers. Les mêmes trackers sont listés dans la barre latérale.',
+  'a11y.openEventsPanel': 'Ouvrir le panneau des événements',
+  'a11y.filterDecision': 'Filtrer par décision',
+  'a11y.filterScanType': 'Filtrer par type d’analyse',
+
   // Locale plumbing and literals moved to t() (review 2026-12, T-05).
   'cc.h1': 'Watchboard — Plateforme de tableaux de renseignement',
   'cc.trackersBadge': 'trackers',
@@ -3104,6 +3134,16 @@ const pt: TranslationKeys = {
   'globe.backToDashboard': '\u2190 Painel',
   'globe.gestureHint': 'Aperte para zoom \u00b7 Arraste para girar',
   'globe.gestureHintPull': 'Puxe para cima para eventos',
+
+  // Accessible names with no visible text of their own (A11Y-06)
+  'a11y.timelineZoom': 'Zoom da linha do tempo',
+  'a11y.moreIndicators': 'indicadores a mais',
+  'a11y.fewerIndicators': 'Mostrar menos indicadores',
+  'a11y.globeCanvas': 'Globo 3D. Os eventos exibidos estão listados no painel de eventos.',
+  'a11y.homeGlobeCanvas': 'Globo com a localização dos trackers. Os mesmos trackers estão listados na barra lateral.',
+  'a11y.openEventsPanel': 'Abrir o painel de eventos',
+  'a11y.filterDecision': 'Filtrar por decisão',
+  'a11y.filterScanType': 'Filtrar por tipo de varredura',
 
   // Locale plumbing and literals moved to t() (review 2026-12, T-05).
   'cc.h1': 'Watchboard — Plataforma de painéis de inteligência',

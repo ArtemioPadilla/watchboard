@@ -116,7 +116,7 @@
 
 .utl-speed-btn.active {
   background: rgba(231, 76, 60, 0.2);
-  color: #e74c3c;
+  color: #ff7b6b; /* #e74c3c on its own tint is ~4:1 (A11Y-05) */
   border-color: rgba(231, 76, 60, 0.3);
 }
 
@@ -133,7 +133,7 @@
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
-  color: rgba(232, 233, 237, 0.4);
+  color: rgba(232, 233, 237, 0.7); /* 0.4 failed contrast (A11Y-05) */
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.55rem;
   font-weight: 700;
@@ -145,7 +145,7 @@
 
 .utl-live.active {
   background: rgba(231, 76, 60, 0.15);
-  color: #e74c3c;
+  color: #ff7b6b; /* #e74c3c on its own tint is ~4:1 (A11Y-05) */
   border-color: rgba(231, 76, 60, 0.3);
 }
 
@@ -179,7 +179,7 @@
 
 .utl-event-badge {
   background: rgba(231, 76, 60, 0.3);
-  color: #e74c3c;
+  color: #ff7b6b; /* #e74c3c on its own tint is 3.5:1 (A11Y-05) */
   border-radius: 8px;
   padding: 1px 5px;
   font-size: 0.5rem;
@@ -203,12 +203,12 @@
 .utl-track {
   flex: 1;
   position: relative;
-  height: 20px;
+  height: 24px; /* holds the 24px slider target without overlapping the next row */
 }
 
 .utl-tick {
   position: absolute;
-  top: 2px;
+  top: 4px;
   width: 4px;
   height: 4px;
   border-radius: 50%;
@@ -228,18 +228,40 @@
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
+  /* The input is the touch target: 24px tall (WCAG 2.5.8, A11Y-06/A8); the
+     4px line is drawn by the track pseudo-elements below. */
+  height: 24px;
+  margin: 0;
+  background: transparent;
+  outline: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.utl-slider::-webkit-slider-runnable-track {
   height: 4px;
   background: rgba(255, 255, 255, 0.08);
   border-radius: 2px;
-  outline: none;
-  position: absolute;
-  top: 8px;
-  left: 0;
+}
+
+.utl-slider::-moz-range-track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+}
+
+/* It had outline: none and nothing in its place (A11Y-07). */
+.utl-slider:focus-visible {
+  outline: 2px solid var(--accent-blue, #3498db);
+  outline-offset: 1px;
+  border-radius: 4px;
 }
 
 .utl-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
+  margin-top: -5px; /* centres the 14px thumb on the 4px track */
   width: 14px;
   height: 14px;
   border-radius: 50%;
@@ -295,7 +317,7 @@
 
 .utl-clock-label {
   font-size: 0.45rem;
-  color: rgba(232, 233, 237, 0.35);
+  color: rgba(232, 233, 237, 0.7); /* 0.35 measured 3.5:1 (A11Y-05) */
   margin-right: 2px;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -393,7 +415,7 @@
 .utl-intraday-track {
   flex: 1;
   position: relative;
-  height: 18px;
+  height: 24px;
 }
 
 .utl-intraday-hour {
@@ -408,7 +430,7 @@
 
 .utl-intraday-tick {
   position: absolute;
-  top: 1px;
+  top: 7px;
   width: 3px;
   height: 10px;
   border-radius: 1px;
@@ -425,11 +447,19 @@
 }
 
 .utl-intraday-slider {
-  top: 6px !important;
-  height: 3px !important;
+  top: 0 !important; /* full 24px target inside its 24px track */
+}
+
+.utl-intraday-slider::-webkit-slider-runnable-track {
+  height: 3px;
+}
+
+.utl-intraday-slider::-moz-range-track {
+  height: 3px;
 }
 
 .utl-intraday-slider::-webkit-slider-thumb {
+  margin-top: -3.5px; /* centres the 10px thumb on the 3px track */
   width: 10px !important;
   height: 10px !important;
   background: #f39c12 !important;
@@ -509,6 +539,21 @@
   /* Zoom controls — wrap on mobile */
   .utl-zoom-controls {
     flex-wrap: wrap;
+  }
+
+  /* Touch targets of at least 24×24 (WCAG 2.5.8; the audit measured 14
+     controls under that on the iPhone 13 globe, A8). Desktop keeps its
+     compact bar: there the spacing exception holds. */
+  .utl-btn,
+  .utl-zoom-btn,
+  .utl-live,
+  .utl-persist,
+  .utl-speed-btn {
+    min-height: 24px;
+    min-width: 24px;
+    /* An explicit min-width replaces flex's min-width: auto, which is what
+       kept these from shrinking under their label in a crowded row. */
+    flex-shrink: 0;
   }
 
   .utl-minimap {

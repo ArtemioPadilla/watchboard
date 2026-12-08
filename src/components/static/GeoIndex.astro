@@ -37,7 +37,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 const totalTrackers = trackers.length + childNodes.reduce((sum, c) => sum + c.trackerCount, 0);
 ---
 
-<div class="geo-index">
+<main id="main-content" class="geo-index">
   {/* Breadcrumb */}
   <nav class="geo-breadcrumb-nav" aria-label="Geographic breadcrumb">
     <a href={`${basePath}geo/`} class="geo-crumb-link" data-i18n data-es="Mundo" data-fr="Monde" data-pt="Mundo">World</a>
@@ -94,7 +94,7 @@ const totalTrackers = trackers.length + childNodes.reduce((sum, c) => sum + c.tr
   {childNodes.length === 0 && trackers.length === 0 && (
     <p class="geo-empty">No trackers found at this location.</p>
   )}
-</div>
+</main>
 
 <style>
   .geo-index {

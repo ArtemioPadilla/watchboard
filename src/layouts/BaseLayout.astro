@@ -250,6 +250,12 @@ const pushTrackers = loadAllTrackers()
     import { installCspReporter } from '../lib/csp-report';
     installCspReporter();
   </script>
+  {/* Makes the skip link's target focusable (A11Y-07); src/lib/skip-link.ts.
+      Module scripts run once the document is parsed, so <main> exists. */}
+  <script>
+    import { prepareSkipTarget } from '../lib/skip-link';
+    prepareSkipTarget(document);
+  </script>
   <slot name="head" />
 </head>
 <body>

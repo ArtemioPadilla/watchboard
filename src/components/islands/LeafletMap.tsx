@@ -136,7 +136,9 @@ function buildLineTooltip(line: MapLine, locale: Locale = 'en'): string {
 function baseIcon(): L.DivIcon {
   return L.divIcon({
     className: 'base-marker',
-    html: '<span class="base-marker-inner">\u2B1F</span>',
+    // The glyph is decoration: with it in the name, ten bases read as
+    // "⬟ ⬟ ⬟ …" to a screen reader (A11Y-06). The marker's `title` names it.
+    html: '<span class="base-marker-inner" aria-hidden="true">\u2B1F</span>',
     iconSize: [24, 24],
     iconAnchor: [12, 12],
   });
@@ -468,6 +470,7 @@ export default function LeafletMap({
           key={pt.id}
           position={[pt.lat, pt.lon]}
           icon={baseIcon()}
+          title={pt.label}
           eventHandlers={{ click: () => onSelectPoint(pt) }}
         >
           <Tooltip

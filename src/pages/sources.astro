@@ -22,7 +22,7 @@ const staticRows = STATIC_LAYERS.map((l) => {
 const fmtTtl = (ms: number) => ms >= 3_600_000 ? `${Math.round(ms / 3_600_000)} h` : `${Math.round(ms / 60_000)} min`;
 ---
 <BaseLayout title="Data sources — Watchboard" description="Every live feed and static layer Watchboard draws, with cadence, license and attribution.">
-  <main class="sources-page">
+  <main id="main-content" class="sources-page">
     <h1>Data sources</h1>
     <p class="sources-intro">Every external layer the globe and the maps can draw. Feeds are fetched in the browser through a shared cache (stale data is kept and labelled when a source fails); snapshots and static layers ship with the site and show their capture date.</p>
 

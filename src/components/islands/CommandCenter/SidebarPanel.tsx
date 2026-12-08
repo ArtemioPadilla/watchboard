@@ -658,7 +658,8 @@ export default function SidebarPanel({
                 {SUPPORTED_LOCALES.map((loc, i) => (
                   <span key={loc}>
                     {i > 0 && <span style={{ opacity: 0.3 }}>/</span>}
-                    <span style={{ opacity: locale === loc ? 1 : 0.4 }}>{loc.toUpperCase()}</span>
+                    {/* 0.6, not 0.4: the inactive codes were 3.4:1 (A11Y-05) */}
+                    <span style={{ opacity: locale === loc ? 1 : 0.6 }}>{loc.toUpperCase()}</span>
                   </span>
                 ))}
               </button>
@@ -898,7 +899,8 @@ const S = {
     borderRadius: 3,
     border: '1px solid rgba(219,39,119,0.25)',
     background: 'rgba(219,39,119,0.06)',
-    color: '#db2777',
+    // pink-400, not #db2777: 6.8:1 on this background instead of 3.9:1 (A11Y-05)
+    color: '#f472b6',
     fontFamily: "'JetBrains Mono', monospace",
     fontSize: '0.46rem',
     fontWeight: 600,
@@ -1289,8 +1291,9 @@ const S = {
     borderTop: '1px solid var(--border)',
     fontFamily: "'JetBrains Mono', monospace",
     fontSize: '0.52rem',
+    // No opacity: at 0.5 the text and the links measured 2.3:1 (A11Y-05);
+    // --text-muted alone is 6.1:1 and still reads as secondary.
     color: 'var(--text-muted)',
-    opacity: 0.5,
     flexShrink: 0,
   } as CSSProperties,
 
@@ -1307,6 +1310,5 @@ const S = {
 
   footerSep: {
     color: 'var(--text-muted)',
-    opacity: 0.4,
   } as CSSProperties,
 };

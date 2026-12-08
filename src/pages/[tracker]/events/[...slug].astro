@@ -564,8 +564,7 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
   }
   .media-item figcaption cite {
     font-style: normal;
-    color: var(--text-muted);
-    opacity: 0.7;
+    color: var(--text-muted); /* no opacity: at 0.7 it was 3.3:1 (A11Y-05) */
   }
   .video-link,
   .article-link {
@@ -687,9 +686,8 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
   .pole-label {
     font-size: 0.65rem;
     font-family: 'JetBrains Mono', monospace;
-    color: var(--text-muted);
+    color: var(--text-muted); /* no opacity: at 0.7 it was 3.6:1 (A11Y-05) */
     text-transform: capitalize;
-    opacity: 0.7;
   }
 
   /* ── CTA ── */
@@ -751,9 +749,8 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
     font-size: 0.6rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--text-muted);
+    color: var(--text-muted); /* no opacity: at 0.7 it was 3.3:1 (A11Y-05) */
     margin-bottom: 0.4rem;
-    opacity: 0.7;
   }
 
   .adjacent-event {

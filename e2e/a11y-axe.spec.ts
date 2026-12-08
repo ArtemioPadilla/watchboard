@@ -1,0 +1,135 @@
+import { test, expect, devices, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { TOUR_DONE } from './helpers/hydration';
+import { diffAgainstBaseline, normalizeSelector, serializeBaseline, signaturesOf, type AxeBaseline } from './helpers/axe-baseline';
+
+/**
+ * Accessibility gate (A11Y-07 / audit A9, docs/reviews/2026-12/audits/
+ * accesibilidad-traducciones.md). axe-core runs on the pages the audit
+ * measured and the run fails on any violation `e2e/a11y-baseline.json` does
+ * not already list — a ratchet, like `npm run check-types`: existing debt is
+ * recorded, new debt is refused.
+ *
+ * Fixed something? Rewrite the baseline and commit it:
+ *
+ *   AXE_UPDATE_BASELINE=1 npx playwright test e2e/a11y-axe.spec.ts
+ *
+ * The run also logs the entries that no longer occur, so a stale baseline
+ * is visible without failing anyone's PR. Signatures are `rule|selector`
+ * with positions and attribute values stripped (e2e/helpers/axe-baseline.ts).
+ */
+
+const BASELINE_PATH = fileURLToPath(new URL('./a11y-baseline.json', import.meta.url));
+const UPDATE = process.env.AXE_UPDATE_BASELINE === '1';
+// WCAG 2.2 AA, the level the audit used (target-size is wcag22aa).
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+
+const { defaultBrowserType: _browser, ...IPHONE_13 } = devices['iPhone 13'];
+
+interface PageSpec {
+  id: string;
+  /** Relative to baseURL, or resolved from another page (the event permalink). */
+  path: string | ((page: Page) => Promise<string>);
+  mobile?: boolean;
+  /** Content fetched at runtime: audit only once it is on the page. */
+  ready?: string;
+}
+
+/** Any event permalink: their markup is one template, the data under it changes daily. */
+async function firstEventPath(page: Page): Promise<string> {
+  await page.goto('./iran-conflict/', { waitUntil: 'domcontentloaded' });
+  const href = await page.locator('a[href*="/iran-conflict/events/"]').first().getAttribute('href');
+  expect(href, 'the tracker page links no event permalink').toBeTruthy();
+  return `.${new URL(href!, 'http://x').pathname}`;
+}
+
+// The pages of the audit's table (§A.1). /metrics/ and the audit page read
+// committed JSON at runtime, so `ready` waits for it.
+const PAGES: PageSpec[] = [
+  { id: 'home', path: './' },
+  { id: 'home-mobile', path: './', mobile: true },
+  { id: 'es-home', path: './es/' },
+  { id: 'tracker', path: './iran-conflict/' },
+  { id: 'tracker-mobile', path: './iran-conflict/', mobile: true },
+  { id: 'globe', path: './iran-conflict/globe/' },
+  { id: 'globe-mobile', path: './iran-conflict/globe/', mobile: true },
+  { id: 'event', path: firstEventPath },
+  { id: 'vote', path: './vote/' },
+  { id: 'metrics', path: './metrics/', ready: 'main button' },
+  { id: 'breaking-news-audit', path: './breaking-news-audit/', ready: 'main select' },
+  { id: 'search', path: './search/' },
+];
+
+function readBaseline(): AxeBaseline {
+  if (!existsSync(BASELINE_PATH)) {
+    if (UPDATE) return {};
+    throw new Error(`${BASELINE_PATH} is missing — run with AXE_UPDATE_BASELINE=1 to create it`);
+  }
+  return JSON.parse(readFileSync(BASELINE_PATH, 'utf8')) as AxeBaseline;
+}
+
+/**
+ * Every client:load / client:idle island hydrated (Astro drops `ssr` from
+ * <astro-island> once it has), then a beat for first effects. Auditing the
+ * server HTML alone would miss everything the islands render.
+ */
+async function settle(page: Page): Promise<void> {
+  await expect
+    .poll(() => page.locator('astro-island[ssr][client="load"], astro-island[ssr][client="idle"]').count(), {
+      timeout: 120_000,
+      message: 'islands never hydrated',
+    })
+    .toBe(0);
+  await page.waitForTimeout(2_000);
+}
+
+for (const spec of PAGES) {
+  test.describe(`axe: ${spec.id}`, () => {
+    if (spec.mobile) test.use(IPHONE_13);
+    else test.use({ viewport: { width: 1440, height: 900 } });
+
+    test(`${spec.id} has no accessibility violation outside the baseline`, async ({ page }) => {
+      await page.addInitScript(TOUR_DONE);
+      // Like the tour, the globe's first-visit gesture hint is on screen for
+      // 3 s and fading: whether axe catches it mid-fade is a coin toss.
+      await page.addInitScript(() => localStorage.setItem('globe-hint-iran-conflict', '1'));
+      const path = typeof spec.path === 'string' ? spec.path : await spec.path(page);
+      await page.goto(path, { waitUntil: 'load' });
+      await settle(page);
+      if (spec.ready) await expect(page.locator(spec.ready).first()).toBeVisible({ timeout: 60_000 });
+
+      const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+      // A run that checked nothing would pass any baseline.
+      expect(results.passes.length, 'axe evaluated no rule on the page').toBeGreaterThan(0);
+
+      const current = signaturesOf(results.violations);
+      const baseline = readBaseline();
+
+      if (UPDATE) {
+        // Serial within this file (one worker), so read-modify-write is safe.
+        baseline[spec.id] = current;
+        writeFileSync(BASELINE_PATH, serializeBaseline(baseline));
+        console.log(`[axe] ${spec.id}: wrote ${current.length} signature(s)`);
+        return;
+      }
+
+      const { added, fixed } = diffAgainstBaseline(current, baseline[spec.id]);
+      if (fixed.length) {
+        console.log(
+          `[axe] ${spec.id}: ${fixed.length} baseline entr${fixed.length === 1 ? 'y' : 'ies'} no longer occur — ` +
+            `run AXE_UPDATE_BASELINE=1 npx playwright test e2e/a11y-axe.spec.ts and commit the result:\n  ` +
+            fixed.join('\n  '),
+        );
+      }
+      const detail = added.map((sig) => {
+        const rule = sig.split('|')[0];
+        const v = results.violations.find((x) => x.id === rule);
+        const node = v?.nodes.find((n) => sig.endsWith(`|${normalizeSelector(n.target.join(' >>> '))}`));
+        return `${sig}\n    ${v?.help ?? ''} (${v?.impact ?? '?'}) ${v?.helpUrl ?? ''}\n    ${node?.html.slice(0, 200) ?? ''}`;
+      });
+      expect(detail, `new accessibility violations on ${spec.id} (${page.url()})`).toEqual([]);
+    });
+  });
+}
