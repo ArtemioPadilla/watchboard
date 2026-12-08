@@ -27,7 +27,8 @@ test.describe('Provenance and honesty UI', () => {
     for (const path of ['./methodology/', './es/methodology/', './corrections/', './es/corrections/']) {
       const res = await page.goto(path);
       expect(res?.status(), path).toBeLessThan(400);
-      await expect(page.locator('h1')).toBeVisible();
+      // Scoped to the page: under `astro dev` the dev toolbar adds its own <h1>s.
+      await expect(page.locator('#main-content h1')).toBeVisible();
     }
     await page.goto('./methodology/');
     await expect(page.locator('.method-tiers tbody tr')).toHaveCount(4);
