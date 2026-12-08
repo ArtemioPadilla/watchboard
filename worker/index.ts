@@ -15,6 +15,12 @@
  *                                  same poll on its own every 15 minutes.
  *   GET  /health                 → read-only status of the external scheduler
  *                                  (last workflow_dispatch per workflow)
+ *   GET  /alerts                 → the light scan's latest alerts.json from KV
+ *                                  (ETag, 60 s cache; 404 before the first
+ *                                  write, 503 once it is 2 h old)
+ *   POST /alerts                 → store a new alerts.json; requires
+ *                                  `Authorization: Bearer <ALERTS_SECRET>`
+ *                                  (sent by light-scan.yml, handlers/alerts.ts)
  *   POST /newsletter/unsubscribe → remove an address stored before the
  *   GET  /newsletter/unsubscribe   newsletter was retired (HMAC link)
  *   /newsletter/subscribe, /newsletter/send → 410 Gone (newsletter retired)
@@ -50,6 +56,12 @@ export interface Env {
   GITHUB_DISPATCH_TOKEN?: string;
   /** Worker secret guarding POST /cron. Unset = POST /cron always answers 401. */
   CRON_SECRET?: string;
+  /**
+   * Worker secret shared with light-scan.yml (repo secret of the same name),
+   * guarding POST /alerts. Unset = POST /alerts answers 503; GET keeps
+   * serving whatever was stored last until it is ALERTS_MAX_AGE_MS old.
+   */
+  ALERTS_SECRET?: string;
 }
 
 // Import handler modules
@@ -59,26 +71,12 @@ import { handlePreferences } from './handlers/preferences';
 import { handleCron } from './handlers/cron';
 import { handleNewsletter } from './handlers/newsletter';
 import { dispatchStatus, runScheduledDispatch } from './handlers/dispatch';
-
-/** Constant-time comparison, so the response time does not leak the secret. */
-function timingSafeEqual(a: string, b: string): boolean {
-  const enc = new TextEncoder();
-  const x = enc.encode(a);
-  const y = enc.encode(b);
-  // Compare against a buffer of the expected length either way, so a length
-  // mismatch costs the same as a content mismatch.
-  let diff = x.length ^ y.length;
-  for (let i = 0; i < y.length; i++) diff |= (x[i] ?? 0) ^ y[i];
-  return diff === 0;
-}
+import { handleAlerts, type AlertsCache } from './handlers/alerts';
+import { isBearerAuthorized } from './auth';
 
 /** True only when CRON_SECRET is set and the request carries it as a bearer token. */
 export function isCronAuthorized(request: Request, env: Pick<Env, 'CRON_SECRET'>): boolean {
-  const secret = env.CRON_SECRET?.trim();
-  if (!secret) return false;
-  const header = request.headers.get('Authorization') ?? '';
-  const match = /^Bearer\s+(.+)$/i.exec(header.trim());
-  return !!match && timingSafeEqual(match[1], secret);
+  return isBearerAuthorized(request, env.CRON_SECRET);
 }
 
 const CORS_HEADERS = {
@@ -107,8 +105,13 @@ function jsonResponse(data: unknown, status = 200): Response {
   }));
 }
 
+/** caches.default on the edge; absent under Node (tests), where nothing is cached. */
+function edgeCache(): AlertsCache | undefined {
+  return (globalThis as { caches?: { default?: AlertsCache } }).caches?.default;
+}
+
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     // Handle CORS preflight
     if (request.method === 'OPTIONS') {
       return corsResponse(new Response(null, { status: 204 }));
@@ -140,10 +143,16 @@ export default {
           }
           // Read-only: reports the scheduler, never triggers it.
           return jsonResponse({ ok: true, dispatch: await dispatchStatus(env) });
+        case '/alerts':
+          return corsResponse(await handleAlerts(request, env, {
+            now: Date.now,
+            cache: edgeCache(),
+            waitUntil: ctx ? (p) => ctx.waitUntil(p) : undefined,
+          }));
         case '/':
           return jsonResponse({
             service: 'Watchboard Push Notifications',
-            endpoints: ['/subscribe', '/unsubscribe', '/preferences', '/cron', '/health', '/newsletter/unsubscribe'],
+            endpoints: ['/subscribe', '/unsubscribe', '/preferences', '/cron', '/health', '/alerts', '/newsletter/unsubscribe'],
             retired: ['/newsletter/subscribe', '/newsletter/send'],
           });
         default:

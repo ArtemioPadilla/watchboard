@@ -63,6 +63,26 @@ describe('LIVE_LAYERS registry', () => {
     ).toBe(false);
   });
 
+  it('alerts are read live from the Worker, with the static file as same-origin fallback (P-08)', () => {
+    const alerts = getLiveLayer('pending-candidates');
+    expect(alerts?.kind).toBe('feed');
+    if (alerts?.kind !== 'feed') return;
+    expect(alerts.url).toBe('https://push.watchboard.dev/alerts');
+    expect(alerts.cors).toBe(true);
+    expect(alerts.fallbackUrl).toBe('/_hourly/alerts.json');
+    // Included in the CSP check below: only non-same-origin feeds are.
+    expect(feedUrls().map((f) => f.id)).toContain('pending-candidates');
+  });
+
+  it('a fallbackUrl must be a same-origin path', () => {
+    const base = {
+      id: 'x', label: 'x', kind: 'feed', renderer: 'both', url: 'https://a.b', ttlMs: 1000, cors: true,
+      attribution: { source: 's', license: 'l' },
+    };
+    expect(LiveLayerSpecSchema.safeParse({ ...base, fallbackUrl: '/_hourly/x.json' }).success).toBe(true);
+    expect(LiveLayerSpecSchema.safeParse({ ...base, fallbackUrl: 'https://elsewhere.example/x.json' }).success).toBe(false);
+  });
+
   it('scopes snapshot layers to their trackers', () => {
     const iran = layersForTracker('iran-conflict').map((l) => l.id);
     const mexico = layersForTracker('mexico-history').map((l) => l.id);
