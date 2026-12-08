@@ -88,6 +88,27 @@ test.describe('sidebar feed (A11Y-04)', () => {
   });
 });
 
+test.describe('tracker map (A11Y-06)', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test('base markers are named by their label, not by the ⬟ glyph', async ({ page }) => {
+    await page.addInitScript(TOUR_DONE);
+    await page.goto('./iran-conflict/', { waitUntil: 'load' });
+    const markers = page.locator('.map-container .leaflet-marker-icon.base-marker');
+    await expect(markers.first()).toBeAttached({ timeout: 60_000 });
+    const names = await markers.evaluateAll((els) =>
+      els.map((el) => ({
+        title: el.getAttribute('title') ?? '',
+        glyphHidden: el.querySelector('.base-marker-inner')?.getAttribute('aria-hidden') === 'true',
+      })),
+    );
+    for (const n of names) {
+      expect(n.title.trim().length).toBeGreaterThan(3);
+      expect(n.glyphHidden).toBe(true);
+    }
+  });
+});
+
 test.describe('globe page (A11Y-06)', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
