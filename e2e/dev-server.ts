@@ -18,7 +18,13 @@
  */
 import { spawn, spawnSync } from 'node:child_process';
 
-export const PORT = 4321;
+/**
+ * E2E_PORT exists for machines where 4321 is someone else's: globalSetup
+ * reuses whatever already answers on the port, so a second checkout's dev
+ * server — or the built site served by `astro preview` in the dist job of
+ * e2e.yml — is what the suite runs against.
+ */
+export const PORT = Number(process.env.E2E_PORT ?? 4321);
 export const BASE_URL = `http://localhost:${PORT}/`;
 /** Served straight from public/ — no page compile, so it is a true liveness probe. */
 export const LIVENESS_URL = `http://localhost:${PORT}/_headers`;
@@ -72,7 +78,7 @@ export async function warmUp(timeoutMs = 180_000): Promise<void> {
  * and readiness decided by polling the port. Correct under both behaviours.
  */
 export function startDaemon(): number | undefined {
-  const child = spawn('npm', ['run', 'dev'], {
+  const child = spawn('npm', ['run', 'dev', '--', '--port', String(PORT)], {
     detached: true,
     stdio: ['ignore', 'pipe', 'pipe'],
     env: { ...process.env, PUBLIC_ENABLE_DEEPSTATE: 'true' },

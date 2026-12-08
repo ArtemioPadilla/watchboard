@@ -8,6 +8,13 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Every commit to main since 2026-10-19 came from a bot pushing with
+  # GITHUB_TOKEN, and GitHub starts no workflow for those pushes — so this
+  # suite went 49 days without a run while the data under it changed daily.
+  # The schedule is what keeps it running when nobody opens a PR.
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
 
 concurrency:
   group: e2e-${{ github.ref }}
@@ -51,3 +58,84 @@ jobs:
           name: playwright-report
           path: test-results/
           retention-days: 7
+
+  # The built site, as published: `npm run build` (with OG images sampled as in
+  # build-check.yml), served by `astro preview`, so the pages carry the
+  # per-page script hashes scripts/csp-hashes.ts writes. Every other spec runs
+  # on the dev server, whose CSP still has 'unsafe-inline', so an inline script
+  # the hashes do not cover was refused in production and seen by nothing.
+  # e2e/dist-csp.spec.ts fails on any `securitypolicyviolation`; the other
+  # specs listed are the ones that need nothing from the dev server.
+  playwright-dist:
+    runs-on: ubuntu-24.04  # same reason as above
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      - name: Build with a sampled OG endpoint
+        env:
+          OG_EVENT_LIMIT: '2'
+          PUBLIC_ENABLE_DEEPSTATE: 'true'
+        run: npm run build
+
+      # GlobePanel exposes the globe to e2e/dossier.spec.ts behind
+      # import.meta.env.DEV; check it really was compiled out of the build.
+      - name: The dev-only globe hook is not in the build
+        run: |
+          if grep -rl '__watchboardGlobe' dist/_astro; then
+            echo "::error::window.__watchboardGlobe reached the production bundle"
+            exit 1
+          fi
+
+      - name: Serve dist with astro preview
+        run: |
+          nohup npx astro preview --port 4321 > preview.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf -o /dev/null http://localhost:4321/; then echo "preview up after ${i}s"; exit 0; fi
+            sleep 1
+          done
+          cat preview.log
+          echo "::error::astro preview never answered on 4321"
+          exit 1
+
+      # globalSetup reuses the server already listening on 4321 and leaves it
+      # alone, so no dev server is started.
+      - name: Run specs against the built site
+        env:
+          E2E_TARGET: dist
+        run: npx playwright test e2e/dist-csp.spec.ts e2e/tracker-page.spec.ts e2e/provenance.spec.ts --reporter=list
+
+      - name: Upload traces on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-dist-report
+          path: |
+            test-results/
+            preview.log
+          retention-days: 7
+
+  # A scheduled run has no PR page and no pusher to notify; without this a red
+  # night is seen by whoever happens to open the Actions tab.
+  notify-scheduled-failure:
+    needs: [playwright, playwright-dist]
+    if: github.event_name == 'schedule' && (failure() || cancelled())
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Alert the private ops chat
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          DEV_RESULT: ${{ needs.playwright.result }}
+          DIST_RESULT: ${{ needs.playwright-dist.result }}
+        run: |
+          bash scripts/ci/ops-alert.sh "⚠️ Scheduled E2E failed (dev server: ${DEV_RESULT}, built site: ${DIST_RESULT})"
