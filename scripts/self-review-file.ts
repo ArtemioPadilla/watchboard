@@ -35,6 +35,20 @@ const DRY = process.argv.includes('--dry-run');
 const MAX = Number(arg('max', '3'));
 const AGENT_RESULT = arg('agent-result');
 const FINDINGS_FILE = arg('findings-file');
+/** Where the run's outcome is written for self-review-notify.ts. */
+const RESULT_FILE = arg('result-file');
+
+interface FileResult {
+  returned: number;
+  filed: Array<{ title: string; url?: string }>;
+  dropped: number;
+  notes: string[];
+}
+const result: FileResult = { returned: 0, filed: [], dropped: 0, notes: [] };
+
+function writeResult(): void {
+  if (RESULT_FILE) writeFileSync(RESULT_FILE, JSON.stringify(result, null, 2) + '\n');
+}
 
 function parseFindings(): Finding[] {
   // A file, not an argv value: the agent's structured output is JSON that can
@@ -64,14 +78,27 @@ function parseFindings(): Finding[] {
     .filter((f) => f.title && f.detail);
 }
 
-function listOpen(): OpenIssue[] {
+/**
+ * null when the list could not be read. This used to return [] on failure,
+ * which made dedupe compare against nothing and refile every open finding —
+ * so a failed lookup now files nothing and says so.
+ */
+function listOpen(): OpenIssue[] | null {
   try {
     return JSON.parse(execFileSync('gh',
       ['issue', 'list', '--label', 'self-review', '--state', 'open', '--limit', '200',
        '--json', 'number,title,body'], { encoding: 'utf8' }));
-  } catch {
-    return [];
+  } catch (err) {
+    console.log(`::warning::could not list open self-review issues: ${String(err).slice(0, 160)}`);
+    return null;
   }
+}
+
+/** gh prints the new issue's URL on stdout; keep it for the ops summary. */
+function createIssue(args: string[]): string | undefined {
+  const out = execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+  process.stdout.write(out);
+  return out.match(/https:\/\/\S+\/issues\/\d+/)?.[0];
 }
 
 function ensureLabels(names: string[]): void {
@@ -91,9 +118,18 @@ function main(): void {
     console.log(`::warning::analysis step reported ${AGENT_RESULT} — filing only what it returned`);
   }
   const findings = parseFindings();
+  result.returned = findings.length;
   console.log(`[file] dimension=${DIM} findings returned=${findings.length}`);
 
-  const { keep, dropped } = filterFindings(findings, listOpen(), (p) => existsSync(p), MAX);
+  const open = findings.length ? listOpen() : [];
+  if (open === null) {
+    result.dropped = findings.length;
+    result.notes.push(`open-issue list failed: filed none of ${findings.length} findings rather than risk duplicates`);
+    writeSummary(findings.length, [], findings.length);
+    return;
+  }
+  const { keep, dropped } = filterFindings(findings, open, (p) => existsSync(p), MAX);
+  result.dropped = dropped.length;
   for (const d of dropped) console.log(`  dropped "${d.finding.title.slice(0, 60)}" — ${d.reason}`);
 
   if (!keep.length) {
@@ -123,15 +159,16 @@ function main(): void {
       console.log(`\n[dry-run] would file: ${f.title}\n  ${loc}\n  ${f.detail.slice(0, 160)}`);
       continue;
     }
+    let url: string | undefined;
     try {
-      execFileSync('gh', ['issue', 'create', '--title', `[${DIM}] ${f.title}`,
-        '--body', body, '--label', labels.join(',')], { stdio: 'inherit' });
+      url = createIssue(['issue', 'create', '--title', `[${DIM}] ${f.title}`,
+        '--body', body, '--label', labels.join(',')]);
     } catch {
       // Last resort: losing a verified finding over a label is worse than an
       // unlabelled issue.
-      execFileSync('gh', ['issue', 'create', '--title', `[${DIM}] ${f.title}`,
-        '--body', body], { stdio: 'inherit' });
+      url = createIssue(['issue', 'create', '--title', `[${DIM}] ${f.title}`, '--body', body]);
     }
+    result.filed.push({ title: f.title, url });
   }
   writeSummary(findings.length, keep, dropped.length);
 }
@@ -156,6 +193,7 @@ function writeSummary(returned: number, filed: Finding[], droppedCount: number):
   const stamp = new Date().toISOString().slice(0, 10);
   writeFileSync(`self-review/reports/${stamp}-${DIM}.md`, out);
   console.log(out);
+  writeResult();
 }
 
 main();

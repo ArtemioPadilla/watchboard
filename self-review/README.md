@@ -43,8 +43,25 @@ trusted. A finding with no checkable location is discarded — hallucinated or
 already fixed, and either way it costs a human the time to find out.
 
 **Findings are fingerprinted and deduped** against what is already open, so
-the same claim is not refiled weekly. The fingerprint ignores digits, so a
-finding that moves from line 42 to line 87 is recognised as the same thing.
+the same claim is not refiled weekly. The fingerprint is `dimension|file` and
+nothing worded: it used to include the title, and the agent rewords the same
+defect every week — #374, #380 and #394 are one bug filed three times. Within
+a file, two findings are the same when their lines are within 10 of each
+other or their titles share most of their significant words (digits and
+stopwords ignored, so a finding that moves from line 42 to line 87 with the
+same claim is still recognised). Open duplicates that predate this rule are
+closed onto the oldest one by the retire step.
+
+**The rotation is committed.** `state.json` is stamped and pushed every run
+that analysed something; the guard is `git status --porcelain`, because the
+old `git diff --quiet` ignored the untracked file and the rotation sat on
+`silent-failure` forever. A state that cannot be committed turns the run red.
+
+**A weekly summary goes to the private ops chat** (`TELEGRAM_ALERT_CHAT_ID`
+via `scripts/ci/ops-alert.sh`, never the public channel): what ran, what was
+filed or closed, whether the rotation advanced, what runs next, and the open
+backlog with ages. It is sent on weeks where nothing was due too — issues in
+a label nobody watches are not output anyone reads.
 
 **Findings are retired automatically** when the file they cite disappears.
 This runs *first*, before the analysis, so a stale finding cannot block a
@@ -73,4 +90,5 @@ cadence. That is the failure this design is built against.
 npx tsx scripts/self-review-pick.ts --dry-run                 # what is due
 npx tsx scripts/self-review-pick.ts --force doc-drift --dry-run
 gh workflow run self-review.yml -f dimension=doc-drift -f dry_run=true
+npx tsx scripts/self-review-notify.ts --dry-run                # the ops summary, unsent
 ```

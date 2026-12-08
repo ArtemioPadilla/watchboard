@@ -29,6 +29,11 @@ function main(): void {
     ? reg.dimensions.filter((d) => d.id === forced)
     : dueDimensions(reg, state, new Date(), 1);
 
+  if (args.includes('--force') && !picked.length) {
+    // A typo in the dispatch input used to read as "nothing due" and go green.
+    console.log(`::error::unknown dimension "${forced ?? ''}" — ids: ${reg.dimensions.map((d) => d.id).join(', ')}`);
+    process.exit(1);
+  }
   if (!picked.length) {
     console.log('[self-review] nothing due');
     if (!dryRun && process.env.GITHUB_OUTPUT) {
