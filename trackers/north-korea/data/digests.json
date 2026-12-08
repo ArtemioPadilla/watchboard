@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-08",
+    "title": "North Korea Update — Dec 08, 2026",
+    "summary": "Kim Jong Un and Xi Jinping concluded talks in Beijing on Dec 2, agreeing to jointly defend each other's sovereignty and security and to expand economic cooperation and cross-border infrastructure. State media on both sides did not mention the nuclear programme or US dialogue. No other new developments were confirmed this cycle.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-08T14:10:00.000Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-04",
     "title": "Breaking: South Korean court reduces Yoon Suk Yeol's jail sentence in the North Korea dron",
     "summary": "South Korean court reduces Yoon Suk Yeol's jail sentence in the North Korea drone case to 23 years",
@@ -13,6 +28,20 @@
       "model": "claude",
       "generatedAt": "2026-12-04T09:25:42.093Z",
       "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "title": "North Korea / DPRK Tracker Update — Wed Dec 2, 2026",
+    "summary": "Kim and Xi agree in Beijing to defend each other's sovereignty and deepen economic ties.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-08T03:45:55.528Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -738,68 +767,5 @@
       "generatedAt": "2026-09-14T20:33:45.394Z",
       "pipeline": "ensure-digests"
     }
-  },
-  {
-    "date": "2026-09-06",
-    "title": "North Korea / DPRK Tracker Update — Sun Sep 6, 2026",
-    "summary": "North Korean leader Kim Jong-un, accompanied by his daughter Kim Ju-ae, attended the commissioning of the destroyer Kang Kon at Wonsan Port in Kangwon Province on September 6, 2026.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-14T20:33:45.394Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-08-27",
-    "title": "North Korea / DPRK Tracker Update — Thu Aug 27, 2026",
-    "summary": "South Korea, Japan, US Announce Trilateral 'Freedom Edge' Drills for Sept 9–11 Targeting DPRK Threats.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-08-26",
-    "title": "North Korea / DPRK Tracker Update — Wed Aug 26, 2026",
-    "summary": "First-Ever North Korea–Russia Road Bridge Nears Completion Across Tumen River.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-08-25",
-    "title": "North Korea / DPRK Tracker Update — Tue Aug 25, 2026",
-    "summary": "Kim Jong-un Presides Over Politburo Meeting on Economy, Makes No Mention of Trump Overtures.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-08-24",
-    "title": "North Korea / DPRK Tracker Update — Mon Aug 24, 2026",
-    "summary": "Seoul: North Korea Preparing Further Russia Troop Deployment, Not Yet Imminent; 15M+ Shells Supplied.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-08-21",
-    "title": "North Korea / DPRK Tracker Update — Fri Aug 21, 2026",
-    "summary": "US and South Korean militaries formally wrapped up the Ulchi Freedom Shield exercise six days early, having skipped its counteroffensive-focused second phase and cancelled roughly half of the planned joint field exercises, a day after North Korea's 10-missile barrage. No verifiable new DPRK developments were found for Aug 22–24 after multi-angle searches; those remain quiet days. Hero headline and subtitle refreshed to reflect the current drill/missile-test cycle, and a stray duplicate heroHeadline key in meta.json was cleaned up.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ]
-  },
-  {
-    "date": "2026-08-20",
-    "title": "North Korea / DPRK Tracker Update — Thu Aug 20, 2026",
-    "summary": "South Korea's Joint Chiefs of Staff detected roughly a dozen short-range ballistic missiles launched from the greater Pyongyang capital region around 5:00 p.m.",
-    "sectionsUpdated": [
-      "events"
-    ]
   }
 ]

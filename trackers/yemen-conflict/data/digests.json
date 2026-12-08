@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-08",
+    "title": "Yemen Conflict Tracker Update — Dec 08, 2026",
+    "summary": "Corrected the Farasan Island power-plant incident: the coalition says it foiled a Houthi attack on the plant on Dec 5 (not Dec 6), while a Houthi ballistic missile hit the Farasan port pier with limited damage and no casualties. The entry was moved to the Dec 5 file with Saudi Gazette sourcing. The Dec 6 Riyadh office-tower report remains single-source and unverified. No newer verifiable developments were found for Dec 7.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-08T03:30:44.000Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-06",
     "title": "Breaking: Houthi drone strike targets office tower in Riyadh, Saudi Civil Defense says",
     "summary": "Houthi drone strike targets office tower in Riyadh, Saudi Civil Defense says",
@@ -771,38 +786,6 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-10-16T15:50:00.938Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-15",
-    "title": "Breaking: Saudi Arabia accuses Iran of encouraging the Houthis in the latest escalation",
-    "summary": "Saudi Arabia accuses Iran of encouraging the Houthis in the latest escalation",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-15T16:02:10.987Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-14",
-    "title": "Breaking: Yemen's Houthis publicly vow to continue targeting Saudi Aramco facilities, sign",
-    "summary": "Yemen's Houthis publicly vow to continue targeting Saudi Aramco facilities, signaling intent to sustain pressure on Saudi energy infrastructure",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-14T10:57:17.444Z",
       "pipeline": "hourly-scan"
     }
   }
