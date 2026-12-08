@@ -50,6 +50,19 @@ jobs:
   init:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # Free-text dispatch inputs reach `run:` blocks only through env vars,
+    # never as an expression spliced into the script: an expression is
+    # substituted into the shell source before bash parses it, so a slug or
+    # region such as `x"; curl … #` would run as code (S-03). An env var is
+    # only ever data.
+    env:
+      TRACKER_SLUG: ${{ github.event.inputs.slug }}
+      INIT_TOPIC: ${{ github.event.inputs.topic }}
+      INIT_START_DATE: ${{ github.event.inputs.start_date }}
+      INIT_REGION: ${{ github.event.inputs.region }}
+      INIT_AUTO_SEED: ${{ github.event.inputs.auto_seed }}
+      INIT_DOMAIN: ${{ github.event.inputs.domain }}
+      INIT_SERIES_ID: ${{ github.event.inputs.series_id }}
     outputs:
       created: ${{ steps.changes.outputs.changed }}
       built: ${{ steps.build_test.outputs.build }}
@@ -67,17 +80,23 @@ jobs:
         run: npm ci
 
       - name: Verify tracker does not already exist
+        id: verify
         run: |
-          SLUG="${{ github.event.inputs.slug }}"
+          SLUG="$TRACKER_SLUG"
+          # Validate the format first, before the value is used in a path.
+          # Same rule as TRACKER_SLUG_RE in scripts/lib/triage-plan.ts. `[[ =~ ]]`
+          # matches the whole string; the `grep -qE` this replaces accepted a
+          # multi-line value whose first line was valid.
+          SLUG_RE='^[a-z0-9][a-z0-9-]{0,59}$'
+          if ! [[ "$SLUG" =~ $SLUG_RE ]]; then
+            echo "ERROR: slug must be kebab-case (lowercase letters, numbers, hyphens only), 1-60 characters"
+            exit 1
+          fi
           if [ -d "trackers/${SLUG}" ]; then
             echo "ERROR: trackers/${SLUG}/ already exists. Use seed-tracker.yml to populate existing trackers."
             exit 1
           fi
-          # Validate slug format
-          if ! echo "$SLUG" | grep -qE '^[a-z0-9-]+$'; then
-            echo "ERROR: slug must be kebab-case (lowercase letters, numbers, hyphens only)"
-            exit 1
-          fi
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
           echo "Tracker slug '${SLUG}' is available"
 
       - name: Initialize tracker with Claude Code
@@ -240,7 +259,7 @@ jobs:
       - name: Check for changes
         id: changes
         run: |
-          SLUG="${{ github.event.inputs.slug }}"
+          SLUG="$TRACKER_SLUG"
           if [ ! -d "trackers/${SLUG}" ]; then
             echo "changed=false" >> $GITHUB_OUTPUT
             echo "ERROR: tracker directory was not created"
@@ -259,7 +278,7 @@ jobs:
         id: json_check
         if: steps.changes.outputs.changed == 'true'
         run: |
-          SLUG="${{ github.event.inputs.slug }}"
+          SLUG="$TRACKER_SLUG"
           invalid=0
           while IFS= read -r f; do
             if ! node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" 2>/dev/null; then
@@ -279,7 +298,7 @@ jobs:
         id: config_check
         if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
         run: |
-          SLUG="${{ github.event.inputs.slug }}"
+          SLUG="$TRACKER_SLUG"
           npx tsx -e "
           import { TrackerConfigSchema } from './src/lib/tracker-config.js';
           import fs from 'fs';
@@ -307,18 +326,20 @@ jobs:
       - name: Update README tracker index
         if: steps.changes.outputs.changed == 'true' && steps.build_test.outputs.build == 'true'
         run: |
-          SLUG="${{ github.event.inputs.slug }}"
-          REGION="${{ github.event.inputs.region }}"
+          # Slug and region are read from the environment inside node, not
+          # spliced into its source: the region is free text.
           node -e "
           const fs = require('fs');
-          const config = JSON.parse(fs.readFileSync('trackers/${SLUG}/tracker.json', 'utf8'));
+          const slug = process.env.TRACKER_SLUG;
+          const region = (process.env.INIT_REGION || '').replace(/[|\r\n]+/g, ' ');
+          const config = JSON.parse(fs.readFileSync('trackers/' + slug + '/tracker.json', 'utf8'));
           const name = config.name;
           let desc = config.description;
           if (desc.length > 80) desc = desc.slice(0, 80) + '...';
           const sections = config.sections.length;
           const globe = config.globe?.enabled ? '3D' : '—';
           const base = 'https://artemiopadilla.github.io/watchboard';
-          const row = '| **[' + name + '](' + base + '/${SLUG}/)** | ' + desc + ' | ' + sections + ' | ' + '${REGION}' + ' | ' + globe + ' |';
+          const row = '| **[' + name + '](' + base + '/' + slug + '/)** | ' + desc + ' | ' + sections + ' | ' + region + ' | ' + globe + ' |';
           const readme = fs.readFileSync('README.md', 'utf8');
           const lines = readme.split('\n');
           let lastRowIdx = -1;
@@ -338,9 +359,10 @@ jobs:
         if: steps.changes.outputs.changed == 'true' && steps.build_test.outputs.build == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
         run: |
-          SLUG="${{ github.event.inputs.slug }}"
-          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+          SLUG="$TRACKER_SLUG"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPO}.git"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add "trackers/${SLUG}/" README.md
@@ -363,21 +385,27 @@ jobs:
 
       - name: Job summary
         if: always()
+        env:
+          # The validated slug, not TRACKER_SLUG: this step also runs when
+          # validation rejected the input, and CONFIG ends up inside node -e
+          # sources below. Empty when validation failed.
+          SLUG: ${{ steps.verify.outputs.slug }}
+          BUILD_LINE: ${{ steps.build_test.outputs.build == 'true' && '✅ Passed' || '❌ Failed' }}
+          SEED_LINE: ${{ github.event.inputs.auto_seed == 'true' && '⏳ Will run next' || 'Skipped' }}
         run: |
-          SLUG="${{ github.event.inputs.slug }}"
-          echo "## 🚀 Init Tracker Report — ${SLUG}" >> $GITHUB_STEP_SUMMARY
+          echo "## 🚀 Init Tracker Report — ${SLUG:-invalid slug}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "**Date**: $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> $GITHUB_STEP_SUMMARY
-          echo "**Topic**: ${{ github.event.inputs.topic }}" >> $GITHUB_STEP_SUMMARY
-          echo "**Start date**: ${{ github.event.inputs.start_date }}" >> $GITHUB_STEP_SUMMARY
-          echo "**Region**: ${{ github.event.inputs.region }}" >> $GITHUB_STEP_SUMMARY
-          echo "**Auto-seed**: ${{ github.event.inputs.auto_seed }}" >> $GITHUB_STEP_SUMMARY
-          echo "**Domain**: ${{ github.event.inputs.domain || 'auto-detected' }}" >> $GITHUB_STEP_SUMMARY
-          echo "**Series**: ${{ github.event.inputs.series_id || 'none' }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Topic**: ${INIT_TOPIC}" >> $GITHUB_STEP_SUMMARY
+          echo "**Start date**: ${INIT_START_DATE}" >> $GITHUB_STEP_SUMMARY
+          echo "**Region**: ${INIT_REGION}" >> $GITHUB_STEP_SUMMARY
+          echo "**Auto-seed**: ${INIT_AUTO_SEED}" >> $GITHUB_STEP_SUMMARY
+          echo "**Domain**: ${INIT_DOMAIN:-auto-detected}" >> $GITHUB_STEP_SUMMARY
+          echo "**Series**: ${INIT_SERIES_ID:-none}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
 
           CONFIG="trackers/${SLUG}/tracker.json"
-          if [ -f "$CONFIG" ]; then
+          if [ -n "$SLUG" ] && [ -f "$CONFIG" ]; then
             echo "### Generated Config" >> $GITHUB_STEP_SUMMARY
             echo "" >> $GITHUB_STEP_SUMMARY
             SECTIONS=$(node -e "try{console.log(JSON.parse(require('fs').readFileSync('$CONFIG','utf8')).sections.join(', '))}catch{console.log('error')}")
@@ -393,8 +421,8 @@ jobs:
             echo "| Update interval | ${INTERVAL} days |" >> $GITHUB_STEP_SUMMARY
             echo "| Map categories | ${CATS} |" >> $GITHUB_STEP_SUMMARY
             echo "" >> $GITHUB_STEP_SUMMARY
-            echo "**Build**: ${{ steps.build_test.outputs.build == 'true' && '✅ Passed' || '❌ Failed' }}" >> $GITHUB_STEP_SUMMARY
-            echo "**Auto-seed job**: ${{ github.event.inputs.auto_seed == 'true' && '⏳ Will run next' || 'Skipped' }}" >> $GITHUB_STEP_SUMMARY
+            echo "**Build**: ${BUILD_LINE}" >> $GITHUB_STEP_SUMMARY
+            echo "**Auto-seed job**: ${SEED_LINE}" >> $GITHUB_STEP_SUMMARY
           else
             echo "❌ **tracker.json was not created**" >> $GITHUB_STEP_SUMMARY
           fi
@@ -404,6 +432,10 @@ jobs:
     if: github.event.inputs.auto_seed == 'true' && needs.init.outputs.created == 'true' && needs.init.outputs.built == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # See the init job: inputs reach run: blocks only through env (S-03).
+    # The slug was validated there; this job only runs if init succeeded.
+    env:
+      TRACKER_SLUG: ${{ github.event.inputs.slug }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -414,7 +446,7 @@ jobs:
       # eventual consistency). Poll up to 6 × 10s before the verify step fails.
       - name: Wait for init commit to land on origin/main
         run: |
-          SLUG="${{ github.event.inputs.slug }}"
+          SLUG="$TRACKER_SLUG"
           for i in $(seq 1 6); do
             if [ -f "trackers/${SLUG}/tracker.json" ]; then
               echo "trackers/${SLUG}/tracker.json found (attempt $i)"
@@ -428,7 +460,7 @@ jobs:
 
       - name: Verify tracker exists after init
         run: |
-          SLUG="${{ github.event.inputs.slug }}"
+          SLUG="$TRACKER_SLUG"
           if [ ! -f "trackers/${SLUG}/tracker.json" ]; then
             echo "ERROR: trackers/${SLUG}/tracker.json not found after init job"
             exit 1
@@ -519,7 +551,7 @@ jobs:
       - name: Check for changes
         id: seed_changes
         run: |
-          SLUG="${{ github.event.inputs.slug }}"
+          SLUG="$TRACKER_SLUG"
           git add "trackers/${SLUG}/"
           if git diff --cached --quiet "trackers/${SLUG}/"; then
             # Fail rather than skip — see seed-tracker.yml for the same guard.
@@ -541,7 +573,7 @@ jobs:
         id: seed_json
         if: steps.seed_changes.outputs.changed == 'true'
         run: |
-          SLUG="${{ github.event.inputs.slug }}"
+          SLUG="$TRACKER_SLUG"
           invalid=0
           while IFS= read -r f; do
             if ! node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" 2>/dev/null; then
@@ -556,12 +588,14 @@ jobs:
           fi
 
       - name: Commit and push
+        id: seed_push
         if: steps.seed_changes.outputs.changed == 'true' && steps.seed_json.outputs.valid == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
         run: |
-          SLUG="${{ github.event.inputs.slug }}"
-          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+          SLUG="$TRACKER_SLUG"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPO}.git"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add "trackers/${SLUG}/"
@@ -581,11 +615,26 @@ jobs:
             echo "::error::Failed to push seed data for ${SLUG} after 10 attempts"
             exit 1
           fi
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger deploy
+        # Same reason as in seed-tracker.yml (B-03): a GITHUB_TOKEN push never
+        # starts a workflow and deploy.yml ignores trackers/** on push, so the
+        # seeded tracker would wait for the next unrelated deploy, live but
+        # empty. Only after the seed: the init commit alone is an empty
+        # tracker, not worth publishing. A failed dispatch fails the job.
+        if: steps.seed_push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh workflow run deploy.yml --repo "$REPO" --ref main
+          echo "Dispatched deploy.yml on main for ${TRACKER_SLUG}"
 
       - name: Seed summary
         if: always()
         run: |
-          SLUG="${{ github.event.inputs.slug }}"
+          SLUG="$TRACKER_SLUG"
           echo "## 🌱 Auto-Seed Report — ${SLUG}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           DIR="trackers/${SLUG}/data"

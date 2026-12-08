@@ -160,7 +160,15 @@ export const PATHS = {
   trackersDir: join(ROOT, 'trackers'),
   socialBudget: join(ROOT, 'public', '_social', 'budget.json'),
   socialHistory: join(ROOT, 'public', '_social', 'history.json'),
-  pendingCandidates: join(ROOT, 'scripts', 'state', 'pending-candidates.json'),
+  /**
+   * Light → heavy hand-off queue. Written only by the light scan, read by the
+   * heavy scan. It lived in scripts/state/, which is gitignored, so every
+   * heavy run started from a clean checkout without it: 0 of 649 URLs the
+   * light scan queued in Nov/Dec 2026 ever reached triage (#376, P-03).
+   */
+  pendingCandidates: join(ROOT, 'public', '_hourly', 'pending-candidates.json'),
+  /** The heavy scan's own state (`lastHeavyScan` + its `seen`). Written only by the heavy scan. */
+  heavyState:        join(ROOT, 'public', '_hourly', 'heavy-state.json'),
   triageLog:         join(ROOT, 'public', '_hourly', 'triage-log.json'),
   /** Homepage alert feed: actionable light-scan decisions, last 72 h, capped (src/lib/alerts-file.ts). */
   alerts:            join(ROOT, 'public', '_hourly', 'alerts.json'),
@@ -286,6 +294,127 @@ export function loadState(path: string = PATHS.state): HourlyState {
 export function saveState(state: HourlyState, path: string = PATHS.state): void {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, JSON.stringify(state, null, 2), 'utf8');
+}
+
+// --- Heavy scan state ---
+
+/**
+ * The heavy scan's own state, in its own file (`PATHS.heavyState`).
+ *
+ * Both scans used to share `state.json` and its `seen` list. The light scan
+ * adds every URL it looks at to `seen`, including the ~90% it discards on a
+ * keyword score, so the heavy scan treated everything the light scan had
+ * merely looked at as already handled and never sent it to AI triage
+ * (#376). Separate files give each scan its own `seen` and mean each file has
+ * exactly one writer: the heavy scan can no longer erase the light scan's
+ * `alerted` / `gdacsSeeded` (P-01), and the two workflows' state commits can
+ * no longer conflict on a rebase.
+ */
+export interface HeavyState {
+  /** When the previous heavy run polled; the next window starts from it. */
+  lastHeavyScan?: string;
+  /** URLs the heavy scan has handed to AI triage (pruned at PRUNE_HOURS). */
+  seen: SeenEntry[];
+}
+
+/**
+ * Load the heavy scan's state. When the file does not exist yet (the first
+ * run after it was split from state.json) the previous run's clock is taken
+ * from the shared state.json, where #410 kept it as `lastHeavyScan`, along
+ * with the URLs that run marked (they carry its exact timestamp).
+ */
+export function loadHeavyState(
+  path: string = PATHS.heavyState,
+  legacyStatePath: string = PATHS.state,
+  now: Date = new Date(),
+): HeavyState {
+  const cutoff = new Date(now.getTime() - PRUNE_HOURS * 3600_000).toISOString();
+  const prune = (seen: unknown): SeenEntry[] =>
+    Array.isArray(seen)
+      ? seen.filter((e): e is SeenEntry => !!e?.url && typeof e.ts === 'string' && e.ts > cutoff)
+      : [];
+  if (existsSync(path)) {
+    try {
+      const raw = JSON.parse(readFileSync(path, 'utf8')) as Partial<HeavyState>;
+      return { ...raw, seen: prune(raw.seen) };
+    } catch {
+      return { seen: [] };
+    }
+  }
+  if (existsSync(legacyStatePath)) {
+    try {
+      const legacy = JSON.parse(readFileSync(legacyStatePath, 'utf8')) as { lastHeavyScan?: unknown; seen?: unknown };
+      if (typeof legacy.lastHeavyScan === 'string' && legacy.lastHeavyScan) {
+        const last = legacy.lastHeavyScan;
+        return { lastHeavyScan: last, seen: prune(legacy.seen).filter((e) => e.ts === last) };
+      }
+    } catch {
+      /* no usable legacy state: start fresh */
+    }
+  }
+  return { seen: [] };
+}
+
+export function saveHeavyState(state: HeavyState, path: string = PATHS.heavyState): void {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, JSON.stringify(state, null, 2) + '\n', 'utf8');
+}
+
+// --- Pending candidates (light → heavy hand-off) ---
+
+/**
+ * How long a queued candidate waits for a heavy run before it is dropped.
+ * Must stay <= PRUNE_HOURS: a candidate the heavy scan has triaged is skipped
+ * because its URL is in the heavy `seen`, and that entry (stamped at triage
+ * time, after the candidate was queued) has to outlive the queue entry, or
+ * the candidate would be triaged twice.
+ */
+export const PENDING_MAX_AGE_HOURS = PRUNE_HOURS;
+
+export function loadPending(path: string = PATHS.pendingCandidates): PendingCandidates {
+  if (!existsSync(path)) return { version: 1, entries: [] };
+  try {
+    const raw = JSON.parse(readFileSync(path, 'utf8')) as PendingCandidates;
+    if (raw.version !== 1 || !Array.isArray(raw.entries)) return { version: 1, entries: [] };
+    return raw;
+  } catch {
+    return { version: 1, entries: [] };
+  }
+}
+
+export function savePending(p: PendingCandidates, path: string = PATHS.pendingCandidates): void {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, JSON.stringify(p, null, 2) + '\n', 'utf8');
+}
+
+/**
+ * Split the queue into what still waits for triage, what the heavy scan has
+ * already triaged (URL in `triagedUrls`, the heavy `seen`), and what waited
+ * longer than PENDING_MAX_AGE_HOURS. Malformed entries count as expired.
+ *
+ * Only the light scan rewrites the queue file. The heavy scan consumes it by
+ * recording the URLs it triaged in its own state, and the next light run
+ * removes those entries through this function. A heavy run that emptied the
+ * file itself would race the light scan's commits of the same file: every
+ * light run that landed during the heavy run (~10 min) would turn the heavy
+ * scan's push into a rebase conflict.
+ */
+export function splitPending(
+  entries: PendingCandidate[],
+  triagedUrls: ReadonlySet<string>,
+  now: Date = new Date(),
+): { waiting: PendingCandidate[]; consumed: PendingCandidate[]; expired: PendingCandidate[] } {
+  const cutoff = new Date(now.getTime() - PENDING_MAX_AGE_HOURS * 3600_000).toISOString();
+  const waiting: PendingCandidate[] = [];
+  const consumed: PendingCandidate[] = [];
+  const expired: PendingCandidate[] = [];
+  for (const e of entries) {
+    if (!e?.candidate?.url || typeof e.recordedAt !== 'string') expired.push(e);
+    else if (triagedUrls.has(e.candidate.url)) consumed.push(e);
+    else if (e.recordedAt < cutoff) expired.push(e);
+    else waiting.push(e);
+  }
+  return { waiting, consumed, expired };
 }
 
 // --- Manifest I/O ---

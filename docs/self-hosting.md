@@ -88,10 +88,10 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `FRESHNESS_CADENCE_FACTOR` | CI scripts | `scripts/check-data-freshness.ts` |
 | `FRESHNESS_GLOBAL_STALE_DAYS` | CI scripts | `scripts/check-data-freshness.ts` |
 | `FRESHNESS_STALE_RATIO` | CI scripts | `scripts/check-data-freshness.ts` |
-| `GITHUB_OUTPUT` | CI scripts | `scripts/check-data-freshness.ts`, `scripts/ci/parse-triage-plan.ts`, `scripts/self-review-pick.ts`, `scripts/translation-run.ts` |
-| `GITHUB_REPOSITORY` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/notify-social-proposals.ts` |
-| `GITHUB_STEP_SUMMARY` | CI scripts | `scripts/check-media-fingerprints.ts`, `scripts/check-video-destinations.ts`, `scripts/self-review-file.ts`, `scripts/self-review-notify.ts`, `scripts/translation-run.ts` |
-| `GITHUB_TOKEN` | CI scripts | `scripts/ci/host-release-asset.ts` |
+| `GITHUB_OUTPUT` | CI scripts | `scripts/check-data-freshness.ts`, `scripts/ci/parse-triage-plan.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/self-review-pick.ts`, `scripts/translation-run.ts` |
+| `GITHUB_REPOSITORY` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts`, `scripts/notify-social-proposals.ts` |
+| `GITHUB_STEP_SUMMARY` | CI scripts | `scripts/check-media-fingerprints.ts`, `scripts/check-video-destinations.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/self-review-file.ts`, `scripts/self-review-notify.ts`, `scripts/translation-run.ts` |
+| `GITHUB_TOKEN` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts` |
 | `LINKEDIN_ACCESS_TOKEN` | CI scripts | `scripts/post-social.ts` |
 | `LINKEDIN_ORG_ID` | CI scripts | `scripts/post-social.ts` |
 | `MAX_BACKFILL_GAPS` | CI scripts | `scripts/backfill-gaps.ts` |
@@ -104,6 +104,9 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `OG_EVENT_LIMIT` | site build | `src/pages/og/[tracker]/[eventSlug].png.ts` |
 | `OPENAI_API_KEY` | CI scripts | `scripts/backfill.ts`, `scripts/update-data.ts` |
 | `OPENAI_MODEL` | CI scripts | `scripts/backfill-osint.ts`, `scripts/backfill.ts`, `scripts/update-data.ts` |
+| `POSTHOG_API_HOST` | CI scripts | `scripts/metrics/audience.ts` |
+| `POSTHOG_PERSONAL_API_KEY` | CI scripts | `scripts/metrics/audience.ts` |
+| `POSTHOG_PROJECT_ID` | CI scripts | `scripts/metrics/audience.ts` |
 | `PUBLIC_POSTHOG_HOST` | site build | `src/layouts/BaseLayout.astro` |
 | `PUBLIC_POSTHOG_KEY` | site build | `src/layouts/BaseLayout.astro` |
 | `RADIO_TOWERS_ACCEPT_DROP` | CI scripts | `scripts/geo/refresh-layers.ts` |
@@ -112,13 +115,15 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `SKIP_FETCH` | video render | `video/render.ts` |
 | `STAMP_TODAY` | CI scripts | `scripts/stamp-provenance.ts` |
 | `TELEGRAM_ALERT_CHAT_ID` | CI scripts | `scripts/notify-social-proposals.ts`, `scripts/telegram-channel.ts` |
-| `TELEGRAM_BOT_TOKEN` | CI scripts | `scripts/notify-social-proposals.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts` |
-| `TELEGRAM_CHANNEL_ID` | CI scripts | `scripts/notify-social-proposals.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts` |
+| `TELEGRAM_BOT_TOKEN` | CI scripts | `scripts/metrics/audience.ts`, `scripts/notify-social-proposals.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts` |
+| `TELEGRAM_CHANNEL_ID` | CI scripts | `scripts/metrics/audience.ts`, `scripts/notify-social-proposals.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts` |
 | `TRACKER_SLUG` | CI scripts | `scripts/update-data.ts` |
+| `TRAFFIC_TOKEN` | CI scripts | `scripts/metrics/audience.ts` |
 | `UPDATE_SECTIONS` | CI scripts | `scripts/update-data.ts` |
 | `VIDEO_CUT` | CI scripts, video render | `scripts/narrate-elevenlabs.ts`, `video/render.ts` |
 | `VIDEO_MODE` | video render | `video/render.ts`, `video/src/data/fetch-breaking.ts` |
 | `VIDEO_TYPE` | CI scripts | `scripts/post-video-social.ts` |
+| `WATCHBOARD_ROOT` | MCP server | `mcp/server.ts` |
 | `WATCHBOARD_VIDEO_STATE_DIR` | video render | `video/src/data/fetch-breaking.ts` |
 | `X_ACCESS_TOKEN` | CI scripts | `scripts/post-social-queue.ts`, `scripts/post-social.ts`, `scripts/x-check.ts` |
 | `X_ACCESS_TOKEN_SECRET` | CI scripts | `scripts/post-social-queue.ts`, `scripts/post-social.ts`, `scripts/x-check.ts` |

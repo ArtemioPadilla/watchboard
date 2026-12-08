@@ -8,6 +8,9 @@ import type { Locale, TranslationKey } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
 import IslandErrorBoundary from './shared/IslandErrorBoundary';
 import { IslandErrorFallback } from './shared/IslandErrorFallback';
+import {
+  patchQueueFile, validateGithubToken, isEditableQueueDate, type QueueAction,
+} from '../../lib/social-queue-patch';
 
 /* ── Types (mirror scripts/social-types.ts for client) ── */
 
@@ -15,7 +18,7 @@ type TweetType = 'digest' | 'breaking' | 'thread' | 'data_viz' | 'contested' | '
 type Voice = 'analyst';
 type Verdict = 'PUBLISH' | 'REVIEW' | 'HOLD' | 'KILL';
 type FactCheckStatus = 'verified' | 'warning' | 'unverifiable' | 'failed';
-type QueueStatus = 'auto_approved' | 'pending_review' | 'held' | 'approved' | 'rejected' | 'posted';
+type QueueStatus = 'auto_approved' | 'pending_review' | 'held' | 'approved' | 'rejected' | 'posted' | 'expired';
 
 interface FactCheck {
   claim: string;
@@ -23,11 +26,14 @@ interface FactCheck {
   source: string;
 }
 
+/** See scripts/social-types.ts: `method` absent = the model judged itself. */
 interface JudgeAssessment {
   score: number;
   verdict: Verdict;
   comment: string;
   factChecks: FactCheck[];
+  method?: 'rules' | 'template';
+  selfAssessment?: { score?: number; verdict?: Verdict; comment?: string; factChecks?: FactCheck[] };
 }
 
 interface QueueEntry {
@@ -59,6 +65,8 @@ interface BudgetData {
   spent: number;
   tweetsPosted: number;
   remaining: number;
+  /** Bluesky is free and not charged to the X budget (scripts/lib/social-budget.ts). */
+  bluesky?: { posts: number };
 }
 
 interface HistoryEntry {
@@ -233,14 +241,6 @@ function highlightTweetText(text: string): JSX.Element[] {
   return parts;
 }
 
-function scoreColor(score: number): string {
-  // Normalize: scores from the pipeline are 0.0–1.0, legacy entries may be 0–100
-  const s = score <= 1 ? score * 100 : score;
-  if (s >= 80) return '#3fb950';
-  if (s >= 60) return '#d29922';
-  return '#f85149';
-}
-
 /* ── SVGs ── */
 
 function XLogoSvg({ size = 18 }: { size?: number }) {
@@ -344,15 +344,28 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
   const [tokenDraft, setTokenDraft] = useState('');
   const [savingIds, setSavingIds] = useState<Set<string>>(new Set());
   const [batchSaving, setBatchSaving] = useState(false);
+  const [tokenChecking, setTokenChecking] = useState(false);
+  const [tokenError, setTokenError] = useState<string | null>(null);
 
+  // A token is only "AUTHENTICATED" once GitHub confirms it is fine-grained
+  // and can write this repository (SC-02); a stored one is re-checked.
   useEffect(() => {
+    let stored: string | null = null;
     try {
-      const stored = sessionStorage.getItem('wb_gh_token');
-      if (stored) setGhToken(stored);
+      stored = sessionStorage.getItem('wb_gh_token');
       // Purge any token left behind by the old localStorage flow.
       localStorage.removeItem('wb_gh_token');
     } catch { /* storage unavailable */ }
-  }, []);
+    if (!stored) return;
+    const token = stored;
+    validateGithubToken(token, githubRepo).then((check) => {
+      if (check.ok) setGhToken(token);
+      else {
+        try { sessionStorage.removeItem('wb_gh_token'); } catch { /* ignore */ }
+        setTokenError(check.reason);
+      }
+    });
+  }, [githubRepo]);
 
   /* ── Data fetching ── */
 
@@ -505,14 +518,25 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
 
   /* ── Auth handlers ── */
 
-  const handleTokenSubmit = useCallback(() => {
+  const handleTokenSubmit = useCallback(async () => {
     const token = tokenDraft.trim();
     if (!token) return;
-    setGhToken(token);
-    try { sessionStorage.setItem('wb_gh_token', token); } catch { /* ignore */ }
-    setTokenDraft('');
-    setShowTokenInput(false);
-  }, [tokenDraft]);
+    setTokenChecking(true);
+    setTokenError(null);
+    try {
+      const check = await validateGithubToken(token, githubRepo);
+      if (!check.ok) {
+        setTokenError(check.reason);
+        return;
+      }
+      setGhToken(token);
+      try { sessionStorage.setItem('wb_gh_token', token); } catch { /* ignore */ }
+      setTokenDraft('');
+      setShowTokenInput(false);
+    } finally {
+      setTokenChecking(false);
+    }
+  }, [tokenDraft, githubRepo]);
 
   const handleLogout = useCallback(() => {
     setGhToken('');
@@ -521,157 +545,89 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
     try { localStorage.removeItem('wb_gh_token'); } catch { /* ignore */ }
   }, []);
 
-  /* ── GitHub API helper ── */
+  /* ── Writes: one entry at a time, on the file for the date on screen ── */
 
-  const updateQueueViaGitHub = useCallback(
-    async (updatedQueue: QueueEntry[]): Promise<boolean> => {
-      const repo = githubRepo;
-      const date = todayStr();
-      const filePath = `public/_social/queue-${date}.json`;
+  // Read-only unless the posters still read this file (yesterday or today).
+  const canWrite = ghToken !== '' && isEditableQueueDate(queueDate, new Date());
 
-      const getRes = await fetch(
-        `https://api.github.com/repos/${repo}/contents/${filePath}`,
-        {
-          headers: {
-            Authorization: `Bearer ${ghToken}`,
-            Accept: 'application/vnd.github.v3+json',
-          },
-        },
-      );
-
-      if (!getRes.ok) {
-        const errData = await getRes.json().catch(() => ({}));
-        throw new Error(
-          `GitHub API error (${getRes.status}): ${(errData as Record<string, string>).message ?? 'Failed to fetch file'}`,
-        );
+  /**
+   * Apply `actions` to queue-<queueDate>.json as it is on main right now
+   * (src/lib/social-queue-patch.ts) and show the file as written. Never sends
+   * the queue on screen, which comes from the last Pages deploy.
+   */
+  const runActions = useCallback(
+    async (actions: Record<string, QueueAction>, failKey: TranslationKey): Promise<boolean> => {
+      try {
+        const result = await patchQueueFile<QueueEntry & { [k: string]: unknown }>({
+          repo: githubRepo, token: ghToken, date: queueDate, actions,
+        });
+        setQueue(normalizeQueue(result.entries));
+        if (result.skipped.length > 0) {
+          alert(`${t('social.skippedEntries', locale)}\n${result.skipped.map((s) => `${s.id}: ${s.reason}`).join('\n')}`);
+        }
+        return result.applied.length > 0;
+      } catch (err) {
+        alert(err instanceof Error ? err.message : t(failKey, locale));
+        return false;
       }
-
-      const { sha } = (await getRes.json()) as { sha: string };
-
-      const content = btoa(
-        unescape(encodeURIComponent(JSON.stringify(updatedQueue, null, 2))),
-      );
-      const putRes = await fetch(
-        `https://api.github.com/repos/${repo}/contents/${filePath}`,
-        {
-          method: 'PUT',
-          headers: {
-            Authorization: `Bearer ${ghToken}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            message: `chore(social): update queue ${date} via dashboard`,
-            content,
-            sha,
-          }),
-        },
-      );
-
-      if (!putRes.ok) {
-        const errData = await putRes.json().catch(() => ({}));
-        throw new Error(
-          `GitHub API error (${putRes.status}): ${(errData as Record<string, string>).message ?? 'Failed to update file'}`,
-        );
-      }
-
-      return true;
     },
-    [ghToken, githubRepo],
+    [ghToken, githubRepo, queueDate, locale],
   );
+
+  const withSaving = useCallback(async (id: string, fn: () => Promise<unknown>) => {
+    setSavingIds((prev) => new Set(prev).add(id));
+    try {
+      await fn();
+    } finally {
+      setSavingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+    }
+  }, []);
 
   /* ── Action handlers ── */
 
   const handleApprove = useCallback(
-    async (id: string) => {
-      if (!ghToken) return;
-      setSavingIds((prev) => new Set(prev).add(id));
-      try {
-        const updatedQueue = queue.map((e) =>
-          e.id === id ? { ...e, status: 'approved' as QueueStatus } : e,
-        );
-        await updateQueueViaGitHub(updatedQueue);
-        setQueue(updatedQueue);
-      } catch (err) {
-        alert(err instanceof Error ? err.message : t('social.failedToApprove', locale));
-      } finally {
-        setSavingIds((prev) => {
-          const next = new Set(prev);
-          next.delete(id);
-          return next;
-        });
-      }
+    (id: string) => {
+      if (!canWrite) return;
+      return withSaving(id, () => runActions({ [id]: { kind: 'approve' } }, 'social.failedToApprove'));
     },
-    [ghToken, queue, updateQueueViaGitHub],
+    [canWrite, withSaving, runActions],
   );
 
   const handleReject = useCallback(
-    async (id: string) => {
-      if (!ghToken) return;
-      setSavingIds((prev) => new Set(prev).add(id));
-      try {
-        const updatedQueue = queue.map((e) =>
-          e.id === id ? { ...e, status: 'rejected' as QueueStatus } : e,
-        );
-        await updateQueueViaGitHub(updatedQueue);
-        setQueue(updatedQueue);
-      } catch (err) {
-        alert(err instanceof Error ? err.message : t('social.failedToReject', locale));
-      } finally {
-        setSavingIds((prev) => {
-          const next = new Set(prev);
-          next.delete(id);
-          return next;
-        });
-      }
+    (id: string) => {
+      if (!canWrite) return;
+      return withSaving(id, () => runActions({ [id]: { kind: 'reject' } }, 'social.failedToReject'));
     },
-    [ghToken, queue, updateQueueViaGitHub],
+    [canWrite, withSaving, runActions],
   );
 
   const handleEdit = useCallback(
-    async (id: string) => {
-      if (!ghToken) return;
+    (id: string) => {
+      if (!canWrite) return;
       const entry = queue.find((e) => e.id === id);
       if (!entry) return;
-
       const newText = prompt(t('social.editTweetText', locale), entry.text);
       if (newText === null || newText === entry.text) return;
-
-      setSavingIds((prev) => new Set(prev).add(id));
-      try {
-        const updatedQueue = queue.map((e) =>
-          e.id === id ? { ...e, text: newText } : e,
-        );
-        await updateQueueViaGitHub(updatedQueue);
-        setQueue(updatedQueue);
-      } catch (err) {
-        alert(err instanceof Error ? err.message : t('social.failedToEdit', locale));
-      } finally {
-        setSavingIds((prev) => {
-          const next = new Set(prev);
-          next.delete(id);
-          return next;
-        });
-      }
+      return withSaving(id, () => runActions({ [id]: { kind: 'edit', text: newText } }, 'social.failedToEdit'));
     },
-    [ghToken, queue, updateQueueViaGitHub],
+    [canWrite, queue, locale, withSaving, runActions],
   );
 
   const handleBatchApprove = useCallback(async () => {
-    if (!ghToken || selected.size === 0) return;
+    if (!canWrite || selected.size === 0) return;
     setBatchSaving(true);
     try {
-      const updatedQueue = queue.map((e) =>
-        selected.has(e.id) ? { ...e, status: 'approved' as QueueStatus } : e,
-      );
-      await updateQueueViaGitHub(updatedQueue);
-      setQueue(updatedQueue);
-      setSelected(new Set());
-    } catch (err) {
-      alert(err instanceof Error ? err.message : t('social.failedToBatchApprove', locale));
+      const actions: Record<string, QueueAction> = {};
+      for (const id of selected) actions[id] = { kind: 'approve' };
+      if (await runActions(actions, 'social.failedToBatchApprove')) setSelected(new Set());
     } finally {
       setBatchSaving(false);
     }
-  }, [ghToken, selected, queue, updateQueueViaGitHub]);
+  }, [canWrite, selected, runActions]);
 
   /* ── Publish Now: trigger GitHub Actions workflow ── */
 
@@ -747,6 +703,7 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
         </div>
         <span>{t('social.remaining', locale)} <b>${budget?.remaining.toFixed(2) ?? '—'}</b></span>
         <span>{t('social.tweets', locale)} <b>{budget?.tweetsPosted ?? 0}</b></span>
+        {budget?.bluesky && <span title={t('social.blueskyFree', locale)}>Bluesky <b>{budget.bluesky.posts}</b></span>}
         <div className="scc-auth-area">
           {ghToken ? (
             <>
@@ -776,8 +733,8 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
                   width: 220,
                 }}
               />
-              <button type="submit" className="scc-auth-btn login" disabled={!tokenDraft.trim()}>
-                OK
+              <button type="submit" className="scc-auth-btn login" disabled={!tokenDraft.trim() || tokenChecking}>
+                {tokenChecking ? t('social.checkingToken', locale) : 'OK'}
               </button>
               <button
                 type="button"
@@ -792,6 +749,12 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
           )}
         </div>
       </div>
+      {(showTokenInput || tokenError) && !ghToken && (
+        <div className="scc-token-help" role={tokenError ? 'alert' : undefined} style={{ fontSize: '0.7rem', color: 'var(--text-secondary, #8b949e)', margin: '4px 0 8px' }}>
+          {tokenError && <div style={{ color: '#f85149' }}>{t('social.patInvalid', locale)} {tokenError}</div>}
+          <div>{t('social.patHelp', locale)}</div>
+        </div>
+      )}
 
       {/* Tabs */}
       <div className="scc-tabs">
@@ -934,6 +897,12 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
             )}
           </div>
 
+          {ghToken && !isEditableQueueDate(queueDate, new Date()) && (
+            <div className="scc-readonly-note" style={{ fontSize: '0.75rem', color: 'var(--text-secondary, #8b949e)', margin: '4px 0' }}>
+              {t('social.pastQueueReadOnly', locale)}
+            </div>
+          )}
+
           {/* Card list */}
           <div className="scc-list">
             {filteredQueue.length === 0 ? (
@@ -951,7 +920,7 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
                   isSelected={selected.has(entry.id)}
                   isThreadExpanded={expandedThreads.has(entry.id)}
                   isSaving={savingIds.has(entry.id)}
-                  isAuthenticated={ghToken !== ''}
+                  isAuthenticated={canWrite}
                   onToggleSelect={() => toggleSelect(entry.id)}
                   onToggleThread={() => toggleThread(entry.id)}
                   onApprove={() => handleApprove(entry.id)}
@@ -973,7 +942,7 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
               {budget && <span>{t('social.after', locale)} <b>${Math.max(0, budget.remaining - selectedCost).toFixed(3)}</b> {t('social.remainingSub', locale)}</span>}
             </div>
             <div className="scc-bottom-right">
-              <button className="scc-batch-btn" disabled={selected.size === 0 || !ghToken || batchSaving} title={!ghToken ? t('social.authToEnable', locale) : undefined} onClick={handleBatchApprove}>
+              <button className="scc-batch-btn" disabled={selected.size === 0 || !canWrite || batchSaving} title={!ghToken ? t('social.authToEnable', locale) : !canWrite ? t('social.pastQueueReadOnly', locale) : undefined} onClick={handleBatchApprove}>
                 {batchSaving ? t('social.saving', locale) : `${t('social.batchApprove', locale)} (${selected.size})`}
               </button>
               <button className="scc-batch-btn scc-publish-btn" disabled={!ghToken || publishing || queue.filter(e => e.status === 'approved' || e.status === 'auto_approved').length === 0} title={!ghToken ? t('social.authToEnable', locale) : undefined} onClick={handlePublishNow}>
@@ -989,11 +958,20 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
 
 /* ── Activity Row ── */
 
+/** History ids are X tweet ids or Bluesky AT URIs (at://did/app.bsky.feed.post/rkey). */
+function postUrl(id: string | null | undefined): string | null {
+  if (!id) return null;
+  const m = /^at:\/\/([^/]+)\/app\.bsky\.feed\.post\/([^/]+)$/.exec(id);
+  if (m) return `https://bsky.app/profile/${m[1]}/post/${m[2]}`;
+  if (id.startsWith('at://')) return null;
+  return `https://x.com/watchboard_dev/status/${id}`;
+}
+
 function ActivityRow({ entry, expanded, onToggle }: { entry: HistoryEntry; expanded: boolean; onToggle: () => void }) {
   const typeColor = TYPE_COLORS[entry.type] ?? '#8b949e';
   const tColor = trackerColor(entry.tracker);
   const time = entry.publishedAt ? new Date(entry.publishedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : entry.date;
-  const tweetUrl = entry.tweetId ? `https://x.com/watchboard_dev/status/${entry.tweetId}` : null;
+  const tweetUrl = postUrl(entry.tweetId);
 
   return (
     <div className="scc-activity-row" onClick={onToggle}>
@@ -1040,6 +1018,12 @@ function QueueCard({
 }: QueueCardProps) {
   const locale = useLocale();
   const verdict = entry.judge.verdict;
+  const judgeMethod = entry.judge.method ?? 'self';
+  const judgeLabelKey: TranslationKey = judgeMethod === 'rules'
+    ? 'social.rulesJudge'
+    : judgeMethod === 'template' ? 'social.templateJudge' : 'social.selfAssessment';
+  const figureTotal = entry.judge.factChecks.length;
+  const figuresFound = entry.judge.factChecks.filter((fc) => fc.status === 'verified').length;
   const typeColor = TYPE_COLORS[entry.type] ?? '#8b949e';
   const verdictColor = VERDICT_COLORS[verdict] ?? '#8b949e';
   const trackerDisplay = entry.tracker.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
@@ -1072,17 +1056,14 @@ function QueueCard({
           <span className="scc-lang-tag">{entry.lang.toUpperCase()}</span>
         </div>
 
-        {/* Score bar + verdict */}
+        {/* Verdict, and what it rests on. Only the rules judge's figure count
+            is shown as a measure; a model grading its own post is not one. */}
         <div className="scc-score-row">
-          <div className="scc-score-bar">
-            <div
-              className="scc-score-fill"
-              style={{
-                width: `${entry.judge.score <= 1 ? entry.judge.score * 100 : entry.judge.score}%`,
-                background: scoreColor(entry.judge.score),
-              }}
-            />
-          </div>
+          {judgeMethod === 'rules' && figureTotal > 0 ? (
+            <span className="scc-figures" style={{ fontSize: '0.7rem' }}>
+              {figuresFound}/{figureTotal} {t('social.figuresFound', locale)}
+            </span>
+          ) : <span />}
           <span
             className="scc-verdict-badge"
             style={{ background: `${verdictColor}22`, color: verdictColor }}
@@ -1092,8 +1073,8 @@ function QueueCard({
         </div>
 
         {/* Judge box */}
-        <div className="scc-judge">
-          <div className="scc-judge-label">{t('social.llmJudge', locale)}</div>
+        <div className="scc-judge" data-judge-method={judgeMethod}>
+          <div className="scc-judge-label">{t(judgeLabelKey, locale)}</div>
           <div className="scc-judge-comment">{entry.judge.comment}</div>
           {entry.judge.factChecks.length > 0 && (
             <div>
@@ -1107,6 +1088,14 @@ function QueueCard({
                   </span>
                 </div>
               ))}
+            </div>
+          )}
+          {entry.judge.selfAssessment && (
+            <div className="scc-self-assessment" style={{ opacity: 0.7, marginTop: 4 }}>
+              <div className="scc-judge-label">{t('social.selfAssessment', locale)}</div>
+              <div className="scc-judge-comment">
+                {entry.judge.selfAssessment.verdict ?? '—'}{entry.judge.selfAssessment.comment ? ` · ${entry.judge.selfAssessment.comment}` : ''}
+              </div>
             </div>
           )}
         </div>

@@ -30,11 +30,16 @@ jobs:
   # ── Phase 1: Resolve eligible trackers + generate shared context ──
   resolve:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # 8, not 5: the quota probe below installs Claude Code and runs one turn.
+    timeout-minutes: 8
     outputs:
-      slugs: ${{ steps.resolve.outputs.slugs }}
-      slugs_json: ${{ steps.resolve.outputs.slugs_json }}
-      has_trackers: ${{ steps.resolve.outputs.has_trackers }}
+      # The quota guard (AI-07) may drop slow trackers. "Final tracker list"
+      # takes its list when it succeeded and the unguarded one otherwise (fail
+      # open), in shell, because an expression `a || b` cannot tell "the guard
+      # kept nothing" (empty) from "the guard did not run" (also empty).
+      slugs: ${{ steps.final.outputs.slugs }}
+      slugs_json: ${{ steps.final.outputs.slugs_json }}
+      has_trackers: ${{ steps.final.outputs.has_trackers }}
       hourly_updates: ${{ steps.hourly.outputs.hourly_updates }}
     steps:
       - name: Checkout
@@ -131,6 +136,70 @@ jobs:
             ")
             echo "slugs_json=$SLUGS_JSON" >> $GITHUB_OUTPUT
             echo "Trackers to update: $SLUGS"
+          fi
+
+      # ── Quota guard (review item AI-07, R9) ──
+      # The Max weekly window hit 98% on 2026-12-06 with no warning; at 100%
+      # the CLI is cut off and this pipeline still goes green. One tiny
+      # session reads the account's rate_limit_event before the matrix
+      # starts: ≥ 0.85 alerts the private ops chat, ≥ 0.95 (or a rejection)
+      # drops trackers with a cadence of 7 days or more so what is left goes
+      # to live trackers. See scripts/metrics/quota.ts for the signal and its
+      # gap (no figure below the warning band; no event = nothing skipped).
+      - name: Quota probe
+        id: quota_probe
+        if: steps.resolve.outputs.has_trackers == 'true'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Same model as the matrix (no --model): plans can carry per-model
+          # weekly windows (seven_day_opus / seven_day_sonnet), and a cheaper
+          # model's session would not report the window the nightly spends.
+          claude_args: "--max-turns 3 --dangerously-skip-permissions"
+          prompt: 'Reply with exactly: ok'
+
+      - name: Quota guard
+        id: quota_guard
+        if: steps.resolve.outputs.has_trackers == 'true'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          SLUGS_JSON: ${{ steps.resolve.outputs.slugs_json }}
+          MANUAL: ${{ github.event.inputs.tracker_slug != '' && github.event.inputs.tracker_slug != 'all' && 'true' || '' }}
+        run: |
+          npx tsx scripts/metrics/quota.ts read --file "${{ steps.quota_probe.outputs.execution_file }}" --source probe --out /tmp/quota/probe.json
+          npx tsx scripts/metrics/quota.ts guard --reading /tmp/quota/probe.json --slugs-json "$SLUGS_JSON" ${MANUAL:+--manual}
+
+      - name: Upload quota probe reading
+        if: steps.resolve.outputs.has_trackers == 'true' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quota-probe
+          path: /tmp/quota/probe.json
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Final tracker list
+        id: final
+        if: always() && steps.resolve.outcome == 'success'
+        env:
+          GUARD_OUTCOME: ${{ steps.quota_guard.outcome }}
+          G_SLUGS: ${{ steps.quota_guard.outputs.slugs }}
+          G_SLUGS_JSON: ${{ steps.quota_guard.outputs.slugs_json }}
+          G_HAS: ${{ steps.quota_guard.outputs.has_trackers }}
+          R_SLUGS: ${{ steps.resolve.outputs.slugs }}
+          R_SLUGS_JSON: ${{ steps.resolve.outputs.slugs_json }}
+          R_HAS: ${{ steps.resolve.outputs.has_trackers }}
+        run: |
+          if [ "$GUARD_OUTCOME" = "success" ] && [ -n "$G_SLUGS_JSON" ]; then
+            { echo "slugs=$G_SLUGS"; echo "slugs_json=$G_SLUGS_JSON"; echo "has_trackers=$G_HAS"; } >> "$GITHUB_OUTPUT"
+            echo "Quota guard list: ${G_SLUGS:-none}"
+          else
+            [ "$GUARD_OUTCOME" = "failure" ] && echo "::warning::Quota guard failed — running the unguarded tracker list"
+            { echo "slugs=$R_SLUGS"; echo "slugs_json=$R_SLUGS_JSON"; echo "has_trackers=$R_HAS"; } >> "$GITHUB_OUTPUT"
           fi
 
       - name: Generate sibling brief
@@ -385,6 +454,26 @@ jobs:
 
             IMPORTANT: Do NOT commit or push. The workflow handles that.
           claude_args: "--max-turns 30 --dangerously-skip-permissions"  # Reduced from 50 to save Claude Code budget
+
+      # AI-07: this session's own rate_limit_event. A session cut off by the
+      # plan limit (status rejected) fails here, so "Stamp update-log"
+      # (if: success()) does not record a run that never happened and the
+      # tracker is picked again next night. The path is the action's fixed
+      # execution file ($RUNNER_TEMP/claude-execution-output.json), read
+      # without touching the Claude step itself.
+      - name: Quota reading
+        run: |
+          npx tsx scripts/metrics/quota.ts read --file "$RUNNER_TEMP/claude-execution-output.json" \
+            --source "${{ matrix.slug }}" --out "/tmp/quota/${{ matrix.slug }}.json" --fail-on-rejected
+
+      - name: Upload quota reading
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quota-${{ matrix.slug }}
+          path: /tmp/quota/${{ matrix.slug }}.json
+          retention-days: 1
+          if-no-files-found: ignore
 
       - name: Stamp update-log
         # STEP 4 of the prompt asks the agent to write update-log.json, and it
@@ -749,6 +838,36 @@ jobs:
             cat /tmp/tiers.txt
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Lint new events
+        id: lint_events
+        # Zod checks shape; this checks the defects the 2026-12 fact-check
+        # found in schema-valid events (review items AI-05/AI-06): aggregator
+        # or outlet sources above the fixed tier table (src/lib/source-tiers.ts),
+        # the article URL as thumbnail, `year: "2026"`, a source already cited
+        # by an earlier event (duplicate / old news), a source dated days
+        # before the event. Only events this run added (working tree vs HEAD,
+        # after the artifacts were applied and staged); deterministic, no
+        # network. Each issue is annotated with its file and event id.
+        #
+        # Non-blocking for now: --strict turns the step red when it finds an
+        # error so the run shows it, and continue-on-error keeps the data
+        # commit going. Exit 2 means the linter could not run at all.
+        continue-on-error: true
+        run: |
+          set +e
+          npx tsx scripts/lint-new-events.ts --strict --github --max-print 100 > /tmp/lint-events.txt 2>&1
+          STATUS=$?
+          set -e
+          cat /tmp/lint-events.txt
+          {
+            echo "### New-event lint"
+            echo ""
+            echo '```'
+            grep -v '^::' /tmp/lint-events.txt || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $STATUS
 
       - name: Fix validation errors
         id: fix_agent
@@ -1315,103 +1434,16 @@ jobs:
           git fetch -q origin main || true
           git show "origin/main:public/_social/queue-${TODAY}.json" > /tmp/queue-on-main.json 2>/dev/null || echo '[]' > /tmp/queue-on-main.json
 
-          # Post-process: filter, fix fields, assign statuses, write correct filename
-          node -e "
-            const fs = require('fs');
-            const crypto = require('crypto');
-            const today = '${TODAY}';
-            const slots = ['08:00','13:00','18:00','22:00'];
-            let queue = JSON.parse(fs.readFileSync('$RAW', 'utf8'));
-
-            // Filter out non-Twitter entries (LinkedIn, etc.)
-            const before = queue.length;
-            queue = queue.filter(e => !e.platform || e.platform === 'twitter' || e.platform === 'x');
-            if (queue.length < before) console.log('Filtered out ' + (before - queue.length) + ' non-Twitter entries');
-
-            let slotIdx = 0;
-            for (const entry of queue) {
-              // Normalize legacy field names
-              if (!entry.tracker && entry.trackerSlug) {
-                entry.tracker = entry.trackerSlug;
-              }
-              delete entry.trackerSlug;
-              delete entry.trackerName;
-              delete entry.platform;
-
-              // Required fields
-              if (!entry.id) entry.id = crypto.randomUUID();
-              if (entry.tweetId === undefined) entry.tweetId = null;
-              if (entry.postedAt === undefined) entry.postedAt = null;
-
-              // Fix missing publishAt — assign to next available slot
-              if (!entry.publishAt || isNaN(new Date(entry.publishAt).getTime())) {
-                entry.publishAt = today + 'T' + slots[slotIdx % slots.length] + ':00Z';
-                slotIdx++;
-              }
-
-              // Strip link and hashtags from text if agent included them (poster appends these)
-              if (entry.link && entry.text.includes(entry.link)) {
-                entry.text = entry.text.replace(entry.link, '').replace(/\n{2,}/g, '\n\n').trim();
-              }
-              if (entry.hashtags && Array.isArray(entry.hashtags)) {
-                // Normalize: ensure all hashtags have # prefix
-                entry.hashtags = entry.hashtags.map(tag => tag.startsWith('#') ? tag : '#' + tag);
-                // Strip hashtags from text if agent included them (poster appends these)
-                for (const hashTag of entry.hashtags) {
-                  entry.text = entry.text.replace(new RegExp('\\\\s*' + hashTag.replace(/[.*+?^\${}()|[\\]\\\\]/g, '\\\\\\$&') + '\\\\s*', 'g'), ' ').trim();
-                }
-              }
-
-              // Status from judge, or default
-              if (!entry.status) {
-                const j = entry.judge;
-                // Reject if any fact check failed
-                if (j && j.factChecks && j.factChecks.some(fc => fc.status === 'failed')) {
-                  entry.status = 'rejected';
-                } else if (j && j.verdict === 'KILL') {
-                  entry.status = 'rejected';
-                } else if (j && j.verdict === 'HOLD') {
-                  entry.status = 'held';
-                } else if (j && j.verdict === 'REVIEW') {
-                  entry.status = 'pending_review';
-                } else if (['meme', 'contested', 'stale_data', 'escalation', 'cross_tracker'].includes(entry.type)) {
-                  // Mirrors assignStatus() in scripts/generate-social-queue.ts:
-                  // the four data-derived types assert a disputed or frozen
-                  // figure and never auto-approve, whatever the judge scores.
-                  entry.status = 'pending_review';
-                } else if (!j) {
-                  // The prompt requires a judge; an entry without one gets a
-                  // human look instead of the auto-approval it used to get.
-                  entry.status = 'pending_review';
-                } else if (j.score >= 0.85 && j.verdict === 'PUBLISH') {
-                  entry.status = 'auto_approved';
-                } else if (j.score >= 0.5) {
-                  entry.status = 'pending_review';
-                } else {
-                  entry.status = 'rejected';
-                }
-              }
-
-              if (!entry.estimatedCost) {
-                entry.estimatedCost = entry.image || entry.memegenUrl ? 0.02 : 0.01;
-              }
-            }
-            const outPath = 'public/_social/queue-' + today + '.json';
-            // Merge by id with what main and the working tree already hold for
-            // today, so the weekly digest's thread (Sundays) survives whichever
-            // workflow writes second. Entries already present keep their state.
-            const readArr = (p) => { try { const a = JSON.parse(fs.readFileSync(p, 'utf8')); return Array.isArray(a) ? a : []; } catch { return []; } };
-            const existing = [...readArr('/tmp/queue-on-main.json'), ...readArr(outPath)];
-            const newIds = new Set(queue.map(e => e.id));
-            const seen = new Set();
-            const kept = existing.filter(e => e && e.id && !newIds.has(e.id) && !seen.has(e.id) && seen.add(e.id));
-            const merged = [...kept, ...queue];
-            fs.writeFileSync(outPath, JSON.stringify(merged, null, 2));
-            const approved = queue.filter(e => e.status === 'auto_approved').length;
-            const review = queue.filter(e => e.status === 'pending_review').length;
-            console.log('Wrote ' + queue.length + ' new entries (' + approved + ' auto_approved, ' + review + ' pending_review) + ' + kept.length + ' kept to ' + outPath);
-            fs.writeFileSync('/tmp/social-new-count', String(queue.length));
-          "
+          # Post-process: drop non-X/Bluesky entries, normalise fields, judge
+          # every entry with the deterministic rules in scripts/lib/social-judge.ts
+          # (every figure must be in the tracker's data, else human review; the
+          # model's own verdict is kept as selfAssessment and can only make it
+          # stricter), assign status, and merge by id with main's copy.
+          if ! npx tsx scripts/generate-social-queue.ts --postprocess "$RAW" \
+              --existing /tmp/queue-on-main.json --count-file /tmp/social-new-count; then
+            rm -f "$RAW"
+            no_queue "post-processing $RAW failed"
+          fi
 
           # The nightly starts hours after its 14:00 cron, so the model's 08:00/
           # 13:00/18:00 slots have often passed and everything posted at once.
@@ -1451,6 +1483,29 @@ jobs:
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: npx tsx scripts/notify-social-proposals.ts
+
+      # AI-07: the night's worst quota reading → public/_metrics/quota.json
+      # (committed with the metrics below, shown on /metrics/). Alerts the ops
+      # chat only if the night got worse than what the resolve probe saw.
+      - name: Download quota readings
+        if: always() && needs.resolve.outputs.has_trackers == 'true'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: quota-*
+          path: /tmp/quota-readings/
+
+      - name: Record quota readings
+        if: always() && needs.resolve.outputs.has_trackers == 'true'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          BASELINE=""
+          [ -f /tmp/quota-readings/quota-probe/probe.json ] && BASELINE="--baseline /tmp/quota-readings/quota-probe/probe.json"
+          npx tsx scripts/metrics/quota.ts record --dir /tmp/quota-readings --state public/_metrics/quota.json $BASELINE
 
       - name: Commit and push metrics
         if: always() && steps.metrics.outcome == 'success'

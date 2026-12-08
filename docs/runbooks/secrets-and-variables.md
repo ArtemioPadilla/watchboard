@@ -52,19 +52,37 @@ switch or an id, never for a token.
 | `LINKEDIN_ACCESS_TOKEN` / `LINKEDIN_ORG_ID` | **MISSING** | the weekly digest skips LinkedIn | weekly-digest |
 | `NEWSLETTER_SECRET` | **MISSING**, and that is correct | nothing: the newsletter is retired and no workflow reads it any more (the Worker's unsubscribe link still accepts it as a fallback signing secret) | none |
 | `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `AI_PROVIDER` | **MISSING**, and that is correct | only the legacy `backfill` path uses direct API keys. The nightly pipeline runs on OAuth. Setting these would start billing per token for no benefit | backfill |
+| `TRAFFIC_TOKEN` | **MISSING** | GitHub's 14-day traffic (views, clones, referrers) is not archived and is lost after two weeks. The workflow `GITHUB_TOKEN` cannot read `/traffic`: it needs a fine-grained PAT on this repo only with **Administration: read** | metrics-daily |
+| `POSTHOG_PERSONAL_API_KEY` | **MISSING** | `audience.json` has no site visitors and `utmClicks` in `public/_social/history.json` stays a constant 0 that is not a measurement. A PostHog personal API key with `query:read`; needs the `POSTHOG_PROJECT_ID` variable too. Not the public `PUBLIC_POSTHOG_KEY` | metrics-daily |
 | `YOUTUBE_CLIENT_ID` / `YOUTUBE_CLIENT_SECRET` / `YOUTUBE_REFRESH_TOKEN` | **MISSING** | YouTube Shorts stays disabled; the adapter logs why and the video posts normally everywhere else | daily-video (after #325) |
 
-### Dormant credential — worth acting on
+### Cloudflare — the Worker deploy (no longer dormant)
 
-`CLOUDFLARE_API_TOKEN` is **set but read by zero workflows**. Its only
-mention in the repo is a plan document
-(`docs/superpowers/plans/2026-09-26-live-chat.md`), and the worker-deploy
-workflow it was created for does not exist. `CLOUDFLARE_ACCOUNT_ID` was never
-set, so the pair is incomplete and could not work as-is.
+`CLOUDFLARE_API_TOKEN` sat **set but read by zero workflows** from April to
+December 2026. Since review 2026-12 (C-03) it is read by
+`.github/workflows/deploy-worker.yml`, which deploys `worker/**` +
+`wrangler.toml` to `push.watchboard.dev` on every push to `main` that touches
+them. It needs a partner that was never set:
 
-A token nothing uses is attack surface with no upside. Either wire up the
-worker deploy or revoke it in the Cloudflare dashboard and
-`gh secret delete CLOUDFLARE_API_TOKEN`.
+| secret | status | without it | workflows |
+| --- | --- | --- | --- |
+| `CLOUDFLARE_API_TOKEN` | **set** (verify it still has the permissions below) | the Worker is not deployed; the job warns and the step summary says "Worker deploy skipped" | deploy-worker |
+| `CLOUDFLARE_ACCOUNT_ID` | **MISSING** | same — both are required, a partial pair deploys nothing | deploy-worker |
+
+The token needs the **"Edit Cloudflare Workers"** template permissions
+(Workers Scripts: Edit, Workers KV Storage: Edit, Workers Routes: Edit on the
+`watchboard.dev` zone, Account Settings: Read). The account id is on the
+Workers overview page in the Cloudflare dashboard.
+
+**The first CI deploy replaces whatever was deployed by hand.** Nothing in the
+repo records what is live today, so before setting `CLOUDFLARE_ACCOUNT_ID`,
+compare the dashboard's current script with `worker/` if that matters to you.
+Secrets set with `wrangler secret put` survive a deploy; `[vars]` in
+`wrangler.toml` overwrite dashboard vars of the same name.
+
+After a deploy the workflow checks the edge, not the exit code: `POST /cron`
+without a secret must answer **401** and `GET /health` must return the
+scheduler status, or the job turns red.
 
 ### The one rule that is not a preference
 
@@ -76,6 +94,97 @@ Infra alerts — failures, stale data, credential problems — go to
 stack trace to the public channel is not a cosmetic mistake; it tells
 subscribers, and anyone they forward it to, exactly which part of the
 pipeline is broken.
+
+---
+
+## Worker secrets (`push.watchboard.dev`)
+
+These live on the Cloudflare Worker, not in GitHub. Set them from a checkout
+with `npx wrangler secret put NAME` (prompts, nothing echoed), list names with
+`npx wrangler secret list`. **Never** put them under `[vars]` in
+`wrangler.toml` — that file is public and `[vars]` are plain text.
+
+| secret | status | without it |
+| --- | --- | --- |
+| `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` | set (by hand, before this runbook) | no web push |
+| `GITHUB_DISPATCH_TOKEN` | **MISSING** until the owner creates it | the external scheduler logs a warning every 15 min and dispatches nothing: the light scan falls back to GitHub's own schedule, which ran 3–4 of 96 slots a day in December 2026 |
+| `CRON_SECRET` | **MISSING** (optional) | `POST /cron` answers 401 to everyone. The cron trigger still polls RSS every 15 min on its own; the route is only for a manual poll |
+
+### `GITHUB_DISPATCH_TOKEN` — the external scheduler (decision D1)
+
+GitHub drops most `schedule:` runs for this repo, so the Worker's 15-minute
+cron trigger calls `workflow_dispatch` instead (`worker/handlers/dispatch.ts`):
+
+| workflow | Worker slot (UTC) | GitHub `schedule:` kept as fallback |
+| --- | --- | --- |
+| `light-scan.yml` | :00 :15 :30 :45 | `7,22,37,52 * * * *`; its `guard` job skips a schedule run when a dispatched run was created in the last 15 min |
+| `post-social-queue.yml` | 08:00 13:00 18:00 22:00 | unchanged; a second run in the slot finds nothing due (per-platform `postedTo`, `ref: main`, `main-commits` concurrency) |
+
+`hourly-scan.yml` and `update-data.yml` are **not** dispatched yet: they check
+out the event SHA, so a late GitHub schedule run queued behind a dispatched one
+would redo the work from stale state and spend the Claude quota twice. Each
+needs the same guard as `light-scan.yml` first. The list is hard-coded in the
+Worker; no HTTP route can trigger a dispatch.
+
+**What the token may do.** A fine-grained PAT, **only this repository**, with
+**only `Actions: Read and write`** (Metadata: read is added automatically).
+That permission can dispatch, cancel and re-run *any* workflow here, including
+the Claude Code Action ones that draw on the Max quota — so a leaked token
+means quota burn and spam runs, not code changes. Never a classic PAT (it
+needs the whole `repo` scope). If a third-party cron is ever added as a second
+trigger, give it its own token so either can be revoked alone.
+
+**Create or rotate it — every 90 days.**
+
+1. GitHub → *Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens → Generate new token*.
+   Resource owner `ArtemioPadilla`; *Repository access → Only select
+   repositories → watchboard*; *Repository permissions → Actions → Read and
+   write*; nothing else. **Expiration: 90 days.**
+2. From a checkout: `npx wrangler secret put GITHUB_DISPATCH_TOKEN` and paste
+   it. Takes effect on the next tick, no deploy needed.
+3. Verify the artefact, not the command: after the next quarter hour,
+
+   ```bash
+   curl -s https://push.watchboard.dev/health | jq .dispatch
+   # configured: true, and light-scan.yml with ok: true, status 200 or 204,
+   # and an `at` later than the rotation
+   gh run list --workflow=light-scan.yml --event=workflow_dispatch --limit 3
+   ```
+
+4. Delete the old token on GitHub.
+5. Write the new expiry date here and set a reminder two weeks before it.
+
+| token | created | expires |
+| --- | --- | --- |
+| `GITHUB_DISPATCH_TOKEN` | — (not created yet) | — |
+
+**How you find out it stopped working.** An expired or revoked token makes
+GitHub answer 401; the Worker logs `[dispatch] light-scan.yml failed: HTTP 401`
+and records `ok: false` in KV, which `GET /health` shows. Every light-scan run
+that then has to run from the GitHub schedule prints a
+`::warning::No workflow_dispatch run …` annotation. The credential canary does
+**not** check this yet — `credential-canary.yml` is outside the PR that added
+the scheduler. The check to add there:
+
+```bash
+last=$(curl -s --max-time 15 https://push.watchboard.dev/health \
+  | jq -r '.dispatch.workflows["light-scan.yml"] | select(.ok) | .at // empty')
+# alert TELEGRAM_ALERT_CHAT_ID (never the public channel) when $last is empty
+# or older than 30 minutes
+```
+
+### `CRON_SECRET`
+
+`POST /cron` runs a full RSS poll and push fan-out. It used to be open to
+anyone; it now requires `Authorization: Bearer <CRON_SECRET>` and answers 401
+otherwise — including while the secret is unset, which is the intended state
+unless you want to trigger a poll by hand:
+
+```bash
+npx wrangler secret put CRON_SECRET
+curl -X POST -H "Authorization: Bearer $CRON_SECRET" https://push.watchboard.dev/cron
+```
 
 ---
 
@@ -95,6 +204,9 @@ they are simply switched off.
 | `ELEVENLABS_VOICE_EN` / `ELEVENLABS_VOICE_ES` | ElevenLabs default voices | a voice id, only if you dislike the defaults | daily-video |
 | `ENABLE_FRESHNESS_CHECK` | freshness check off | `true` to turn it on | hourly-scan |
 | `YOUTUBE_PRIVACY_STATUS` | `private` | `public`, once you have watched a few land as private | daily-video (after #325) |
+| `POSTHOG_PROJECT_ID` | no PostHog numbers in `audience.json` | the numeric project id from PostHog's project settings | metrics-daily |
+| `POSTHOG_API_HOST` | `https://us.posthog.com` | `https://eu.posthog.com` only if the project lives in the EU cloud | metrics-daily |
+| `LIGHT_SCAN_MAX_AGE_MIN` | `60` — the delivery canary alerts when the last light scan is older | `30` once the Worker scheduler (#416) dispatches the light scan; GitHub's own `*/15` cron runs too late and too rarely for 30 | credential-canary (delivery job) |
 | `VIDEO_CUT` | the daily brief — 23s, logo intro, three trackers, outro | `hook` to publish the hook-first cut instead: 18s, opens on a real headline at ~1s, on-screen CTA. Both carry 15.0s of news; the difference is 8.0s of bookend against 3.0s (#243). Breaking brief only — the progress brief has no hook variant | daily-video |
 
 ---
@@ -176,10 +288,11 @@ the next slot (08:00 / 13:00 / 18:00 / 22:00 UTC) posts what you approved.
 
    Optional: the `YOUTUBE_PRIVACY_STATUS` variable defaults to `private`.
    Leave it there until you have watched a few land, then set `public`.
-4. **Decide on `CLOUDFLARE_API_TOKEN`** — wire it or revoke it. Set since
-   April, read by no workflow. See the first open decision below: the migration
-   it was obtained for no longer has the payoff it was filed for, so revoking
-   is now the likelier answer.
+4. **`GITHUB_DISPATCH_TOKEN`** (Worker secret, see "Worker secrets" above) —
+   the external scheduler is a no-op without it. Then **`CLOUDFLARE_ACCOUNT_ID`**
+   (repo secret) so `deploy-worker.yml` can deploy the Worker that carries the
+   scheduler; until then deploy it once by hand with `npx wrangler deploy`.
+   `CLOUDFLARE_API_TOKEN` is now in use — do not revoke it.
 5. `LINKEDIN_*` only if you want that channel.
 
 ---
@@ -206,8 +319,8 @@ already gzips — 739 KB of homepage HTML goes out as 168 KB. Brotli over gzip i
 worth perhaps another fifteen per cent of bytes, not seconds.
 
 One location, one moment, warm edge. **Decide:** re-measure from Europe and a
-cold POP if the doubt matters, or close the item and revoke
-`CLOUDFLARE_API_TOKEN`. The roadmap entry (`rm-cloudflare-pages`) carries the
+cold POP if the doubt matters, or close the item. (`CLOUDFLARE_API_TOKEN` is no
+longer a reason to decide: the Worker deploy uses it now.) The roadmap entry (`rm-cloudflare-pages`) carries the
 same numbers.
 
 ### 2. The translation quota: three locales have been frozen since 14 April
@@ -278,7 +391,9 @@ Bluesky, Claude OAuth and PostHog are alive, alerting the private ops chat.
 It exists because a revoked token took seven workflows down for two weeks
 without anyone noticing.
 
-It does **not** cover X, Meta, YouTube, LinkedIn or the newsletter. For X:
+It does **not** cover X, Meta, YouTube, LinkedIn, the newsletter, or the
+Worker's `GITHUB_DISPATCH_TOKEN` (see "How you find out it stopped working"
+above for the check to add). For X:
 
 ```bash
 gh workflow run x-api-check.yml -f mode=verify     # read-only, one GET /2/users/me

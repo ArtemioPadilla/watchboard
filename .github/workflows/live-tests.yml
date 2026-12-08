@@ -1,0 +1,61 @@
+name: Live tests (weekly)
+
+# `npm run test:live` runs the tests written with liveIt/liveDescribe
+# (tests/helpers/live.ts): the ones that call Nominatim, Wikidata and the other
+# upstreams for real. No workflow ran them, so nobody noticed that both dossier
+# tests had never passed anywhere — Node's fetch sends `User-Agent: node`, which
+# both providers answer with 403 (fixed in tests/live/live-fetch.ts).
+#
+# Non-blocking by design: weekly and on demand only, never on a pull request,
+# because the upstreams are not ours and an outage there must not stop a merge.
+# It is not `continue-on-error` either: a red run is the signal that a provider
+# changed under us, and it goes to the private ops chat.
+
+on:
+  schedule:
+    - cron: '23 5 * * 3'
+  workflow_dispatch:
+
+concurrency:
+  group: live-tests
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # The whole suite, live tests included. Counting them guards the silent
+      # case: if RUN_LIVE_TESTS stopped reaching vitest, every live test would
+      # be skipped and the run would still be green.
+      - name: npm run test:live
+        run: |
+          set -o pipefail
+          npm run test:live -- --reporter=default --reporter=json --outputFile=live-results.json | tee live.log
+          node -e '
+            const r = require("./live-results.json");
+            const live = r.testResults.flatMap(f => f.assertionResults.map(a => ({ file: f.name, ...a })))
+              .filter(a => a.file.endsWith(".live.test.ts"));
+            const passed = live.filter(a => a.status === "passed").length;
+            console.log(`live tests: ${passed}/${live.length} passed`);
+            require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, `- Live tests: ${passed}/${live.length} passed\n`);
+            if (live.length === 0 || passed < live.length) { console.log("::error::not every live test ran and passed — was RUN_LIVE_TESTS dropped?"); process.exit(1); }
+          '
+
+      - name: Alert the private ops chat
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: bash scripts/ci/ops-alert.sh "⚠️ Weekly live tests failed — an upstream (Nominatim, Wikidata, …) may have changed"

@@ -8,8 +8,10 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 
 <BaseLayout
   title="Social Command Center — Watchboard"
-  description="AI-curated social media queue with LLM judge, budget tracking, and batch approval"
+  description="AI-drafted social media queue with a rules-based fact check, X budget tracking, and approval"
 >
+  <!-- An internal tool that takes a GitHub token: keep it out of search results (SC-02). -->
+  <meta slot="head" name="robots" content="noindex, nofollow" />
   <main id="main-content" class="social-page">
     <header class="social-header">
       <a class="social-home-link" href={basePath} title="Back to Watchboard">
@@ -22,7 +24,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
         <span class="section-num">S</span>
         <h1 class="social-title" data-i18n data-es="Centro de mando social" data-fr="Centre de commande social" data-pt="Central de comando social">Social Command Center</h1>
       </div>
-      <p class="social-subtitle" data-i18n data-es="Cola de redes sociales curada por IA con juez LLM, seguimiento de presupuesto y aprobación por lotes." data-fr="File d'attente de médias sociaux gérée par IA avec juge LLM, suivi du budget et approbation par lots." data-pt="Fila de mídia social curada por IA com juiz LLM, rastreamento de orçamento e aprovação em lote.">AI-curated social media queue with LLM judge, budget tracking, and batch approval.</p>
+      <p class="social-subtitle" data-i18n data-es="Cola de redes sociales redactada por IA, con verificación de cifras por reglas, presupuesto de X y aprobación por lotes." data-fr="File de publications rédigée par IA, avec vérification des chiffres par règles, budget X et approbation par lots." data-pt="Fila de posts redigida por IA, com verificação de números por regras, orçamento do X e aprovação em lote.">AI-drafted social media queue with a rules-based figure check, X budget tracking, and batch approval.</p>
     </header>
     <SocialCommandCenter client:load basePath={basePath} githubRepo="ArtemioPadilla/watchboard" />
     <footer class="platform-footer">

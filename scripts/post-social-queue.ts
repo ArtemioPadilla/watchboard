@@ -2,7 +2,9 @@
 /**
  * post-social-queue.ts
  *
- * Reads today's queue, posts due tweets to X, updates budget and history.
+ * Reads yesterday's and today's queues, posts due tweets to X (oldest first,
+ * up to CATCH_UP_MS late, so a slot GitHub never ran is recovered on the next
+ * run), updates budget and history.
  *
  * Staged restart after the April 2026 suspension (#235): by default only
  * entries a human approved in /social/ are posted. Auto-approved entries are
@@ -15,11 +17,16 @@
  */
 import {
   loadConfig, loadBudget, saveBudget, loadHistory, saveHistory,
-  loadQueue, saveQueue, todayDateString,
-  type QueueEntry, type HistoryEntry,
+  loadQueue, saveQueue,
 } from './social-types.js';
 import { TwitterApi } from 'twitter-api-v2';
-import { isDueOn, markPostedOn, type TrackedEntry } from './lib/social-due.js';
+import { pathToFileURL } from 'url';
+import {
+  markPostedOn, queueDatesToRead, selectDueAcross, selectMissedAcross, CATCH_UP_MS,
+  type TrackedEntry, type QueueFile,
+} from './lib/social-due.js';
+import { chargeX, xBudgetExhausted } from './lib/social-budget.js';
+import { platformLink } from './lib/social-links.js';
 
 function getTwitterClient(): TwitterApi | null {
   const appKey = process.env.X_API_KEY;
@@ -97,28 +104,40 @@ function isPermanentXError(err: unknown): boolean {
   return false;
 }
 
-async function main(): Promise<void> {
-  const dryRun = process.argv.includes('--dry-run');
-  const today = todayDateString();
-  const now = new Date();
+/** The slice of TwitterApi this poster uses (injectable for tests). */
+export interface XClientLike {
+  v1: { uploadMedia: (buf: Buffer, opts: { mimeType: string }) => Promise<string> };
+  v2: { tweet: (payload: Record<string, unknown>) => Promise<{ data: { id: string } }> };
+}
+
+export interface PostToXDeps {
+  getClient?: () => XClientLike | null;
+  sleep?: (ms: number) => Promise<void>;
+  now?: () => Date;
+  allowAutoApproved?: boolean;
+}
+
+export async function postToX(dryRun: boolean, deps: PostToXDeps = {}): Promise<void> {
+  const wait = deps.sleep ?? sleep;
+  const now = (deps.now ?? (() => new Date()))();
   const config = loadConfig();
   const budget = loadBudget();
   const history = loadHistory();
-  const queue = loadQueue(today);
+  const files: QueueFile[] = queueDatesToRead(now).map(date => ({ date, entries: loadQueue(date) as TrackedEntry[] }));
 
-  if (queue.length === 0) {
-    console.log(`[poster] No queue for ${today}`);
+  if (files.every(f => f.entries.length === 0)) {
+    console.log(`[poster] No queue for ${files.map(f => f.date).join(' or ')}`);
     return;
   }
 
-  // Budget gate — stop posting if monthly budget is exhausted
-  if (budget.remaining <= 0) {
-    console.log(`[poster] Monthly budget exhausted ($${budget.spent.toFixed(2)}/$${budget.monthlyTarget.toFixed(2)}) — skipping all posts`);
+  // Budget gate — X only; Bluesky has its own uncapped counter.
+  if (xBudgetExhausted(budget)) {
+    console.log(`[poster] Monthly X budget exhausted ($${budget.spent.toFixed(2)}/$${budget.monthlyTarget.toFixed(2)}) — skipping all posts`);
     return;
   }
 
   // Normalize legacy field names (trackerSlug → tracker)
-  for (const entry of queue) {
+  for (const entry of files.flatMap(f => f.entries)) {
     const raw = entry as unknown as Record<string, unknown>;
     if (!raw.tracker && raw.trackerSlug) {
       raw.tracker = raw.trackerSlug;
@@ -133,40 +152,45 @@ async function main(): Promise<void> {
   }
 
   // Find due tweets. Manual approval only unless X_ALLOW_AUTO_APPROVED=true.
-  const allowAutoApproved = process.env.X_ALLOW_AUTO_APPROVED === 'true';
-  const due = (queue as TrackedEntry[]).filter(entry =>
-    isDueOn(entry, 'x', now, { allowAutoApproved, languages: config.languages }),
-  );
+  const allowAutoApproved = deps.allowAutoApproved ?? process.env.X_ALLOW_AUTO_APPROVED === 'true';
+  const dueOpts = { allowAutoApproved, languages: config.languages, maxLatenessMs: CATCH_UP_MS };
+  const due = selectDueAcross(files, 'x', now, dueOpts);
+  for (const { file, entry } of selectMissedAcross(files, 'x', now, dueOpts)) {
+    console.log(`::warning::[poster] ${entry.tracker}/${entry.type}/${entry.lang} (${file.date}, slot ${entry.publishAt}) was approved for X but is past the ${CATCH_UP_MS / 3_600_000} h catch-up window — not posted`);
+  }
 
   console.log(`[poster] gate: ${allowAutoApproved ? 'approved + auto_approved' : 'manually approved only'}; languages: ${config.languages.join(', ')}`);
-  console.log(`[poster] ${due.length} tweets due for posting (${queue.length} total in queue)`);
+  console.log(`[poster] ${due.length} tweets due for posting (${files.map(f => `${f.entries.length} in ${f.date}`).join(', ')})`);
 
   if (due.length === 0) return;
 
   if (dryRun) {
     console.log('\n[DRY RUN] Would post:');
-    for (const entry of due) {
+    for (const { entry } of due) {
       console.log(`  [${entry.type}/${entry.lang}] ${entry.tracker}: ${entry.text.slice(0, 80)}...`);
     }
     return;
   }
 
-  const client = getTwitterClient();
+  const client = (deps.getClient ?? (getTwitterClient as () => XClientLike | null))();
   if (!client) return;
+  const api = client as unknown as TwitterApi;
 
+  const saveFile = (f: QueueFile) => saveQueue(f.date, f.entries);
   let posted = 0;
 
-  for (const entry of due) {
+  for (const { file, entry } of due) {
     try {
       let xId: string | undefined;
+      const link = platformLink(entry.link, 'x', entry);
       // Normalize hashtags — ensure # prefix
       const tags = entry.hashtags.map(t => t.startsWith('#') ? t : `#${t}`).join(' ');
 
-      // Upload image if present (image URL or memegen URL)
+      // Upload image if present
       const imageUrl = entry.image || entry.memegenUrl;
       let mediaId: string | null = null;
       if (imageUrl) {
-        mediaId = await uploadImageFromUrl(client, imageUrl);
+        mediaId = await uploadImageFromUrl(api, imageUrl);
       }
 
       if (entry.threadTweets && entry.threadTweets.length > 0) {
@@ -176,9 +200,9 @@ async function main(): Promise<void> {
         for (let i = 0; i < entry.threadTweets.length; i++) {
           const isLast = i === entry.threadTweets.length - 1;
           const tweetText = isLast
-            ? `${entry.threadTweets[i]}\n\n${entry.link}`
+            ? `${entry.threadTweets[i]}\n\n${link}`
             : entry.threadTweets[i];
-          const id = await postTweet(client, tweetText, {
+          const id = await postTweet(api, tweetText, {
             replyToId: lastId,
             mediaId: i === 0 ? (mediaId ?? undefined) : undefined,
           });
@@ -187,7 +211,7 @@ async function main(): Promise<void> {
             lastId = id;
             threadPosted++;
           }
-          await sleep(2000);
+          await wait(2000);
         }
         if (threadPosted < entry.threadTweets.length) {
           console.warn(`[poster] Thread partial: ${entry.tracker}/${entry.type} (${threadPosted}/${entry.threadTweets.length} tweets)`);
@@ -196,28 +220,24 @@ async function main(): Promise<void> {
         }
       } else {
         // Post single tweet
-        const fullText = `${entry.text}\n\n${entry.link}\n\n${tags}`;
-        const id = await postTweet(client, fullText, { mediaId: mediaId ?? undefined });
+        const fullText = `${entry.text}\n\n${link}\n\n${tags}`;
+        const id = await postTweet(api, fullText, { mediaId: mediaId ?? undefined });
         xId = id ?? undefined;
         console.log(`[poster] Posted: ${entry.tracker}/${entry.type}/${entry.lang} → ${id}${mediaId ? ' (with image)' : ''}`);
       }
 
       if (!xId) throw new Error('X returned no tweet id');
-      markPostedOn(entry as TrackedEntry, 'x', {
+      markPostedOn(entry, 'x', {
         id: xId,
         url: `https://x.com/${config.handle.replace(/^@/, '')}/status/${xId}`,
         at: new Date().toISOString(),
       });
 
-      // Update budget (round to avoid IEEE 754 float drift)
-      budget.spent = Math.round((budget.spent + entry.estimatedCost) * 100) / 100;
-      budget.remaining = Math.round((budget.monthlyTarget - budget.spent) * 100) / 100;
-      budget.tweetsPosted++;
+      chargeX(budget, entry.estimatedCost);
 
-      // Add to history
       history.push({
         tweetId: xId,
-        date: today,
+        date: file.date,
         tracker: entry.tracker,
         type: entry.type,
         voice: entry.voice,
@@ -226,17 +246,18 @@ async function main(): Promise<void> {
         cost: entry.estimatedCost,
         utmClicks: 0,
         publishedAt: entry.postedAt ?? new Date().toISOString(),
+        platform: 'x',
       });
 
       posted++;
 
       // Persist after EVERY successful post — a crash mid-loop must not
       // re-post tweets that already went out (queue carries tweetId/status).
-      saveQueue(today, queue);
+      saveFile(file);
       saveBudget(budget);
       saveHistory(history);
 
-      await sleep(2000);
+      await wait(2000);
     } catch (err) {
       console.error(`[poster] Failed: ${entry.tracker}/${entry.type}:`, err);
       if (isPermanentXError(err)) {
@@ -247,21 +268,23 @@ async function main(): Promise<void> {
           entry.judge.comment += ' [AUTO-REJECTED: permanent X API error (duplicate/suspended)]';
         }
         console.warn(`[poster] Permanent X API error — marking ${entry.tracker}/${entry.type} as rejected`);
-        saveQueue(today, queue);
+        saveFile(file);
       }
       // Transient errors (rate limits, network) keep status approved → retried next run.
     }
   }
 
   // Final save (covers entries normalized at load time even if nothing posted)
-  saveQueue(today, queue);
+  for (const f of files) if (f.entries.length > 0) saveFile(f);
   saveBudget(budget);
   saveHistory(history);
 
-  console.log(`[poster] Done. ${posted}/${due.length} posted. Budget: $${budget.spent.toFixed(2)}/$${budget.monthlyTarget.toFixed(2)}`);
+  console.log(`[poster] Done. ${posted}/${due.length} posted. X budget: $${budget.spent.toFixed(2)}/$${budget.monthlyTarget.toFixed(2)}`);
 }
 
-main().catch(err => {
-  console.error('[poster] Fatal error:', err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  postToX(process.argv.includes('--dry-run')).catch(err => {
+    console.error('[poster] Fatal error:', err);
+    process.exit(1);
+  });
+}

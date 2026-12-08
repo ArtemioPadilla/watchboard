@@ -30,6 +30,11 @@ on:
       - 'scripts/csp-hashes.ts'
       - 'scripts/generate-api.ts'
   workflow_dispatch:
+  # PRs are rare here and bot pushes start no workflow, so this went from
+  # 2026-10-19 to December without a run. Weekly is enough to keep the sampled
+  # build honest between PRs: the daily deploy already builds everything.
+  schedule:
+    - cron: '17 3 * * 1'
 
 concurrency:
   group: build-check-${{ github.ref }}
@@ -88,3 +93,12 @@ jobs:
             echo "::error::no script hashes on the homepage"
             exit 1
           fi
+
+      # A scheduled run has no PR to turn red in front of anyone.
+      - name: Alert the private ops chat on a failed scheduled run
+        if: failure() && github.event_name == 'schedule'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: bash scripts/ci/ops-alert.sh "⚠️ Scheduled build check failed"
