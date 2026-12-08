@@ -193,7 +193,9 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <link rel="canonical" href={pageUrl} />
+    {/* No canonical here: BaseLayout emits the page's own URL. This one
+        lacked the trailing slash, so the page carried two different
+        canonicals (the layout's then pointed at the dashboard). */}
 
     {/* NewsArticle JSON-LD */}
     <script is:inline type="application/ld+json" set:html={jsonLd(newsArticleLD)} />
