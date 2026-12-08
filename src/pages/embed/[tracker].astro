@@ -3,13 +3,24 @@
  * Embeddable tracker widget — compact card for iframes.
  *
  * URL: /embed/{slug}/
- * Query params: ?theme=light (dark by default)
- * Target viewport: ~350x200px
- * Budget: ~5KB, zero JS required (theme detection uses ~60 bytes inline)
+ * Query params: ?theme=light (dark by default), ?lang=en|es|fr|pt (widget
+ * labels; default: the reader's browser language). Documented for
+ * journalists at /embeds/ and /es/embeds/ — change both when this changes.
+ * Target viewport: EMBED_SIZE in src/lib/embed.ts (360x240)
+ * Budget: ~5KB, no external JS. Two small inline scripts: theme (in <head>,
+ * before first paint) and labels + freshness (end of <body>, once the
+ * elements exist — in <head> querySelectorAll found nothing, so the
+ * translations never applied).
+ *
+ * This page does not use the site layout, so it carries its own CSP <meta>
+ * (EMBED_CSP): GitHub Pages sends no headers, and without it the page ran
+ * with no policy at all. scripts/csp-hashes.ts rewrites it like every other.
  */
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { loadTrackerData } from '../../lib/data';
 import type { TrackerConfig } from '../../lib/tracker-config';
+import { EMBED_CSP, EMBED_FRESHNESS_LABELS, EMBED_FRESH_HOURS, EMBED_RECENT_HOURS, embedFreshness } from '../../lib/embed';
+import { methodologyPath, shortDisclosureLabel } from '../../lib/ai-disclosure';
 
 export function getStaticPaths() {
   const trackers = loadAllTrackers();
@@ -45,27 +56,20 @@ try {
   // Tracker may not have data yet — use config defaults
 }
 
-// Compute data freshness status
-function computeFreshness(updatedAt: string): { label: string; cssClass: string } {
-  const now = new Date();
-  const updated = new Date(updatedAt);
-  const hoursAgo = (now.getTime() - updated.getTime()) / (1000 * 60 * 60);
-
-  if (hoursAgo <= 24) return { label: 'FRESH', cssClass: 'badge-fresh' };
-  if (hoursAgo <= 168) return { label: 'RECENT', cssClass: 'badge-recent' };
-  return { label: 'STALE', cssClass: 'badge-stale' };
-}
-
-const freshness = computeFreshness(lastUpdated);
+// Build-time freshness: what a reader without JS sees. The end-of-body script
+// recomputes it against the reader's clock from data-updated.
+const freshness = embedFreshness(lastUpdated);
+const L = EMBED_FRESHNESS_LABELS;
 
 // Resolve accent color — validate as a hex color before interpolating into
 // the inline <style> below (CSS injection guard); fallback to neutral blue.
 const accentColor = /^#[0-9a-fA-F]{3,8}$/.test(config.color || '') ? config.color! : '#3498db';
 
-// Build the full dashboard URL
+// Build the full dashboard URL (and its localized twins, for ?lang=)
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : `${base}/`;
 const dashboardUrl = `${basePath}${config.slug}/`;
+const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
 
 // KPI color map (matches Watchboard theme)
 const kpiColors: Record<string, string> = {
@@ -81,6 +85,7 @@ const kpiColors: Record<string, string> = {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
+  <meta http-equiv="Content-Security-Policy" content={EMBED_CSP} />
   <title>{config.shortName} — Watchboard Embed</title>
   <style set:html={`:root{--accent:${accentColor}}`}></style>
   <style is:inline>
@@ -262,6 +267,18 @@ const kpiColors: Record<string, string> = {
       opacity: 0.8;
     }
 
+    .embed-ai-label {
+      font-size: 8px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      margin-top: -6px;
+    }
+
+    .embed-ai-label:hover {
+      text-decoration: underline;
+    }
+
     .embed-wb-mark {
       font-size: 8px;
       color: var(--text-muted);
@@ -270,8 +287,7 @@ const kpiColors: Record<string, string> = {
     }
   </style>
   <script is:inline>
-    if(/[?&]theme=light/.test(location.search))document.documentElement.classList.add('theme-light');
-    (function(){try{var l=localStorage.getItem('watchboard-locale')||navigator.language.slice(0,2);if(['es','fr','pt'].indexOf(l)<0)return;document.documentElement.lang=l;document.querySelectorAll('[data-i18n]').forEach(function(el){var v=el.getAttribute('data-'+l);if(v)el.textContent=v})}catch(e){}})();
+    if(/[?&]theme=light(&|$)/.test(location.search))document.documentElement.classList.add('theme-light');
   </script>
 </head>
 <body>
@@ -280,13 +296,9 @@ const kpiColors: Record<string, string> = {
       {config.icon && <span class="embed-icon">{config.icon}</span>}
       <div class="embed-title-group">
         <div class="embed-name">{config.shortName}</div>
-        <div class="embed-day-count"><span data-i18n data-es="D\u00eda" data-fr="Jour" data-pt="Dia">Day</span> {dayCount}</div>
+        <div class="embed-day-count"><span data-i18n data-es="Día" data-fr="Jour" data-pt="Dia">Day</span> {dayCount}</div>
       </div>
-      <span class={`embed-badge ${freshness.cssClass}`} data-i18n
-        data-es={freshness.label === 'FRESH' ? 'FRESCO' : freshness.label === 'RECENT' ? 'RECIENTE' : 'DESACTUALIZADO'}
-        data-fr={freshness.label === 'FRESH' ? 'FRAIS' : freshness.label === 'RECENT' ? 'R\u00c9CENT' : 'OBSOL\u00c8TE'}
-        data-pt={freshness.label === 'FRESH' ? 'FRESCO' : freshness.label === 'RECENT' ? 'RECENTE' : 'DESATUALIZADO'}
-      >{freshness.label}</span>
+      <span class={`embed-badge badge-${freshness}`} data-updated={lastUpdated}>{L.en[freshness]}</span>
     </div>
 
     {topKpis.length > 0 && (
@@ -303,11 +315,40 @@ const kpiColors: Record<string, string> = {
     )}
 
     <div class="embed-footer">
-      <a class="embed-link" href={dashboardUrl} target="_blank" rel="noopener" data-i18n data-es="Abrir en Watchboard &#8594;" data-fr="Ouvrir sur Watchboard &#8594;" data-pt="Abrir no Watchboard &#8594;">
+      <a class="embed-link" href={dashboardUrl} target="_blank" rel="noopener" data-i18n
+        data-es="Abrir en Watchboard &#8594;" data-fr="Ouvrir sur Watchboard &#8594;" data-pt="Abrir no Watchboard &#8594;"
+        data-href-es={localizedDashboard('es')} data-href-fr={localizedDashboard('fr')} data-href-pt={localizedDashboard('pt')}>
         Open on Watchboard &#8594;
       </a>
       <span class="embed-wb-mark">WB</span>
     </div>
+
+    <a class="embed-ai-label" data-ai-label href={methodologyPath('en', basePath)} target="_blank" rel="noopener" data-i18n
+      data-es={shortDisclosureLabel('ai', 'es')} data-fr={shortDisclosureLabel('ai', 'fr')} data-pt={shortDisclosureLabel('ai', 'pt')}
+      data-href-es={methodologyPath('es', basePath)}>{shortDisclosureLabel('ai', 'en')}</a>
   </div>
+  <script is:inline define:vars={{ labels: L, freshHours: EMBED_FRESH_HOURS, recentHours: EMBED_RECENT_HOURS }}>
+    (function(){
+      var m=/[?&]lang=(en|es|fr|pt)(?:&|$)/.exec(location.search),l=m?m[1]:'';
+      if(!l){try{l=localStorage.getItem('watchboard-locale')||''}catch(e){}}
+      if(!l)l=(navigator.language||'').slice(0,2);
+      if(!labels[l])l='en';
+      if(l!=='en'){
+        document.documentElement.lang=l;
+        document.querySelectorAll('[data-i18n]').forEach(function(el){
+          var v=el.getAttribute('data-'+l);if(v)el.textContent=v;
+          var h=el.getAttribute('data-href-'+l);if(h)el.setAttribute('href',h);
+        });
+      }
+      var b=document.querySelector('[data-updated]');
+      if(b){
+        var t=Date.parse(b.getAttribute('data-updated'));
+        var h=(Date.now()-t)/36e5;
+        var k=isNaN(t)?'stale':h<=freshHours?'fresh':h<=recentHours?'recent':'stale';
+        b.className='embed-badge badge-'+k;
+        b.textContent=labels[l][k];
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -36,9 +36,13 @@ const PAGES = [
   './iran-conflict/globe/',
   './iran-conflict/about/',
   './es/iran-conflict/',
-  // Not /embed/: that page does not use BaseLayout and ships no CSP meta at
-  // all, so on GitHub Pages (which sends no headers) it runs with no policy.
-  // It belongs here once it has one.
+  // The embed widget does not use BaseLayout; it carries its own, stricter
+  // CSP meta (EMBED_CSP in src/lib/embed.ts) that csp-hashes.ts rewrites too.
+  './embed/iran-conflict/',
+  // The embed docs: its live preview is a same-origin iframe, which needs
+  // frame-src 'self' — without it the parent page logs a frame-src violation.
+  './embeds/',
+  './es/embeds/',
   './search/',
   './metrics/',
   './breaking-news-audit/',
@@ -91,6 +95,19 @@ test.describe('built site: CSP', () => {
     });
     await expect.poll(async () => (await violations(page)).length).toBeGreaterThan(0);
     expect(await page.evaluate(() => (window as unknown as { __cspControlRan?: boolean }).__cspControlRan)).toBeUndefined();
+  });
+
+  // frame-src without 'self' blocked this same-origin iframe silently: the
+  // preview (here and in the dashboard's Embed dialog) was just blank.
+  test('the /embeds/ live preview renders the widget and follows the options', async ({ page }) => {
+    await page.goto('./embeds/', { waitUntil: 'load' });
+    const frame = page.frameLocator('[data-embed-preview]');
+    await expect(frame.locator('.embed-card')).toBeVisible();
+    await page.locator('[data-embed-field="theme"]').selectOption('light');
+    await page.locator('[data-embed-field="lang"]').selectOption('es');
+    await expect(page.locator('[data-embed-snippet]')).toContainText('?theme=light&amp;lang=es'); // & escaped in the attribute, as pasted HTML must be
+    await expect(frame.locator('html.theme-light')).toHaveCount(1);
+    await expect(frame.locator('.embed-ai-label')).toHaveText('Resumen generado con IA');
   });
 
   for (const path of PAGES) {
