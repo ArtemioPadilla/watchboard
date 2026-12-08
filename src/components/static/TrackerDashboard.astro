@@ -178,7 +178,7 @@ const faqSchema = isEnglish ? {
       {/* Server-rendered event previews for SEO crawlability */}
       {isEnglish && (
         <div class="seo-event-previews">
-          <h2 class="seo-events-heading" aria-hidden="true">Latest Events</h2>
+          <p class="seo-events-heading" aria-hidden="true">Latest Events</p>
           {flatEvents.slice(-5).reverse().map(ev => (
             <a href={eventPermalink(config.slug, ev.resolvedDate, ev.id, basePath)} class="seo-event-link">
               <time datetime={ev.resolvedDate}>

@@ -15,6 +15,7 @@ import {
 } from 'cesium';
 import { getIconDataUri } from './cesium-icons';
 import * as satellite from 'satellite.js';
+import { TLE_GROUPS, tleSnapshotPath, type SatGroup } from '../../../lib/tle-groups';
 
 interface SatRecord {
   name: string;
@@ -22,54 +23,34 @@ interface SatRecord {
   group: SatGroup;
 }
 
-export type SatGroup = 'gps' | 'military' | 'recon' | 'starlink' | 'geo' | 'gnss';
+export type { SatGroup } from '../../../lib/tle-groups';
 
 export interface SatGroupInfo {
   group: SatGroup;
+  /** Same-origin snapshot path (see src/lib/tle-groups.ts), relative to the site base. */
   url: string;
   color: string;
   label: string;
 }
 
-export const SAT_GROUPS: SatGroupInfo[] = [
-  {
-    group: 'gps',
-    url: 'https://celestrak.org/NORAD/elements/gp.php?GROUP=gps-ops&FORMAT=tle',
-    color: '#00ffcc',
-    label: 'GPS/NAVSTAR',
-  },
-  {
-    group: 'military',
-    url: 'https://celestrak.org/NORAD/elements/gp.php?GROUP=military&FORMAT=tle',
-    color: '#ffcc00',
-    label: 'Military',
-  },
-  {
-    group: 'recon',
-    url: 'https://celestrak.org/NORAD/elements/gp.php?GROUP=resource&FORMAT=tle',
-    color: '#ff8844',
-    label: 'Recon/EO',
-  },
-  {
-    group: 'starlink',
-    // Supplemental endpoint — gp.php now requires auth for large groups like Starlink
-    url: 'https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink&FORMAT=tle',
-    color: '#ffffff',
-    label: 'Starlink',
-  },
-  {
-    group: 'geo',
-    url: 'https://celestrak.org/NORAD/elements/gp.php?GROUP=geo&FORMAT=tle',
-    color: '#ff44ff',
-    label: 'GEO/Defense',
-  },
-  {
-    group: 'gnss',
-    url: 'https://celestrak.org/NORAD/elements/gp.php?GROUP=gnss&FORMAT=tle',
-    color: '#44ff44',
-    label: 'GNSS',
-  },
-];
+function basePath(): string {
+  const raw = (import.meta as any).env?.BASE_URL ?? '/';
+  return raw.endsWith('/') ? raw : `${raw}/`;
+}
+
+/**
+ * Read from the copy scripts/snapshot-tle.ts writes at deploy time, never
+ * from CelesTrak directly: those requests hit CelesTrak's per-IP rate limit
+ * and failed as CORS errors on every globe view (F-06). A group missing from
+ * the snapshot is a 404 here and is named in the layer's status like any
+ * other failed group.
+ */
+export const SAT_GROUPS: SatGroupInfo[] = TLE_GROUPS.map(g => ({
+  group: g.group,
+  url: `${basePath()}${tleSnapshotPath(g.group)}`,
+  color: g.color,
+  label: g.label,
+}));
 
 export const GROUP_COLORS: Record<SatGroup, Color> = {
   gps: Color.fromCssColorString('#00ffcc').withAlpha(0.9),

@@ -104,6 +104,19 @@ jobs:
       - name: Backfill missing digests
         run: npx tsx scripts/ensure-digests.ts
 
+      # The globe's satellites layer reads public/_tle/ from our own origin
+      # instead of calling celestrak.org from every browser, which hit
+      # CelesTrak's per-IP rate limit and logged CORS errors (review 2026-12,
+      # F-06). The script never fails the deploy: a group it cannot fetch is
+      # a ::warning:: here and "unavailable" in the globe's layer status.
+      - name: Snapshot satellite TLEs
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          npx tsx scripts/snapshot-tle.ts
+          echo "### Satellite TLE snapshot" >> "$GITHUB_STEP_SUMMARY"
+          node -e 'const m=require("./public/_tle/manifest.json");for(const g of m.groups)console.log(`- ${g.group}: ${g.ok?g.records+" records":"not fetched — "+g.error}`)' >> "$GITHUB_STEP_SUMMARY" || true
+
       - name: Build Astro site
         env:
           # A PUBLIC_POSTHOG_KEY secret has existed since April but nothing read

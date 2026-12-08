@@ -125,13 +125,17 @@ export const LIVE_LAYERS: LiveLayerSpec[] = [
     label: 'layers.satellites',
     kind: 'feed',
     renderer: 'cesium',
-    url: 'https://celestrak.org/NORAD/elements/gp.php?GROUP={group}&FORMAT=tle',
+    // Same-origin snapshot written at deploy time by scripts/snapshot-tle.ts;
+    // the browser never calls celestrak.org (its per-IP rate limit turned
+    // every globe view into CORS errors — review 2026-12, F-06).
+    url: '/_tle/{group}.tle',
     ttlMs: 6 * HOUR,
-    cors: true,
+    cors: 'same-origin',
     attribution: {
       source: 'CelesTrak',
       license: 'Free for non-commercial use with attribution',
       url: 'https://celestrak.org/',
+      notice: 'Orbital elements downloaded from CelesTrak once per site deploy and served from this site.',
     },
     scope: [],
     requiresKey: false,

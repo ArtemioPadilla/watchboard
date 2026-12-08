@@ -23,6 +23,9 @@ public/cesium/
 # Generated API files (built by scripts/generate-api.ts)
 public/api/v1/
 
+# Satellite TLE snapshot (written at deploy time by scripts/snapshot-tle.ts)
+public/_tle/
+
 # Firebase (leftover)
 firebase-debug.log
 

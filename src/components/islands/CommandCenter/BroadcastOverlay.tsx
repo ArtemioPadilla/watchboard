@@ -96,7 +96,10 @@ function BroadcastOverlayInner({
   // badge must not claim LIVE, and nothing here may move by itself.
   const { still } = useMotionPreference();
   const isPaused = phase === 'paused' || still;
-  const isVisible = phase === 'dwelling' || phase === 'transitioning';
+  // 'idle' with a featured tracker is the server-rendered first card: it is
+  // shown from the first paint instead of after hydration + the initial
+  // delay (F-07), and stays put when the first fly-to lands on it.
+  const isVisible = phase === 'dwelling' || phase === 'transitioning' || (phase === 'idle' && featuredTracker !== null);
   const graceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Keep isUserPaused readable from timers without stale closures, and drop
@@ -147,16 +150,33 @@ function BroadcastOverlayInner({
         : undefined;
 
   // Ticker: scroll to center the active item whenever currentIndex changes
-  // The broadcast cycle drives the ticker position, keeping card + ticker in sync
+  // The broadcast cycle drives the ticker position, keeping card + ticker in sync.
+  //
+  // The scroll this effect starts must not be read as the visitor's: the
+  // ticker's onScroll handler pauses the broadcast and jumps to whatever item
+  // ends up centred, so every auto-advance used to pause the broadcast by
+  // itself ("Resuming in 15s", dim overlay over the globe controls). The
+  // effect records its target and the handler ignores scrolls until it is
+  // reached. The mount never scrolls: nothing has advanced yet.
+  const programmaticScrollRef = useRef<{ target: number; until: number } | null>(null);
+  const isFirstTickerScroll = useRef(true);
   useEffect(() => {
+    if (isFirstTickerScroll.current) {
+      isFirstTickerScroll.current = false;
+      return;
+    }
     const el = activeItemRefs.current.get(currentIndex);
     if (el && tickerTrackRef.current) {
       const track = tickerTrackRef.current;
       const itemLeft = el.offsetLeft;
       const itemWidth = el.offsetWidth;
       const trackWidth = track.clientWidth;
-      const targetScroll = itemLeft - (trackWidth / 2) + (itemWidth / 2);
-      track.scrollTo({ left: Math.max(0, targetScroll), behavior: still ? 'auto' : 'smooth' });
+      const maxScroll = Math.max(0, track.scrollWidth - trackWidth);
+      const target = Math.min(maxScroll, Math.max(0, itemLeft - (trackWidth / 2) + (itemWidth / 2)));
+      const instant = still;
+      if (Math.abs(track.scrollLeft - target) < 1) return;
+      programmaticScrollRef.current = { target, until: performance.now() + 4000 };
+      track.scrollTo({ left: target, behavior: instant ? 'auto' : 'smooth' });
     }
   // `still` is read, not a trigger: toggling it must not scroll the ticker.
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -194,6 +214,15 @@ function BroadcastOverlayInner({
   const userScrollingRef = useRef(false);
 
   const handleTickerScroll = useCallback(() => {
+    // Our own centring scroll (see above): ignore it until it lands, or
+    // until a generous deadline in case the browser stops short of it.
+    const own = programmaticScrollRef.current;
+    if (own) {
+      const track = tickerTrackRef.current;
+      if (performance.now() < own.until && track && Math.abs(track.scrollLeft - own.target) >= 2) return;
+      programmaticScrollRef.current = null;
+      return;
+    }
     // Mark as user-initiated scroll
     if (!userScrollingRef.current) {
       userScrollingRef.current = true;
@@ -458,9 +487,10 @@ function BroadcastOverlayInner({
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
-          <div className="broadcast-ticker-label">
-            {breakingTrackers.length > 0 && breakingTrackers.some(bt => bt.isBreaking) ? t('cc.breaking', locale) : 'WATCHBOARD'}
-          </div>
+          {/* The label names the ticker; each breaking item carries its own
+              tag. A "BREAKING" label sat right next to the first item's
+              "BREAKING" tag and read as "BREAKING BREAKING" (F-10). */}
+          <div className="broadcast-ticker-label">WATCHBOARD</div>
           <div
             className="broadcast-ticker-track"
             ref={tickerTrackRef}
@@ -471,11 +501,13 @@ function BroadcastOverlayInner({
             {breakingTrackers.map((bt) => (
               <span
                 key={`breaking-${bt.slug}`}
-                className="broadcast-ticker-item breaking"
+                className={`broadcast-ticker-item${bt.isBreaking ? ' breaking' : ''}`}
                 onClick={(e) => { e.stopPropagation(); window.location.href = trackerHref(basePath, bt.slug, locale); }}
               >
-                <span className="broadcast-ticker-breaking-tag">{t('cc.breaking', locale)}</span>
-                {bt.icon} {bt.shortName} — {bt.headline || t('cc.breakingNews', locale)}
+                {/* Only trackers flagged breaking get the tag: the list also
+                    holds trending ones (recent events, not breaking). */}
+                {bt.isBreaking && <span className="broadcast-ticker-breaking-tag">{t('cc.breaking', locale)}</span>}
+                {bt.icon} {bt.shortName} — {bt.headline || t(bt.isBreaking ? 'cc.breakingNews' : 'broadcast.tracking', locale)}
                 <span className="broadcast-ticker-separator">|</span>
               </span>
             ))}

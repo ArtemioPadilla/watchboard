@@ -57,6 +57,7 @@ import type { SourceStatusItem } from '../shared/SourceStatusChip';
 import DossierPanel from '../shared/DossierPanel';
 import { useDossier } from '../shared/useDossier';
 import { useFrontline, useGdacs, useStaticGeoLayer, DEEPSTATE_ENABLED } from './useGeoLayers';
+import { useCountryBorders } from './useCountryBorders';
 import { staticLayerMeta } from '../../../lib/geo-layer-schema';
 import { IslandErrorFallback } from '../shared/IslandErrorFallback';
 import { t } from '../../../i18n/translations';
@@ -639,6 +640,9 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   );
 
   // ── External data layers (synced to timeline) ──
+  // Coastlines and borders: the globe has no imagery layer, so without these
+  // the markers sat on a featureless black sphere (F-06).
+  const borders = useCountryBorders(cesiumViewer);
   const { count: satCount, groupCounts: satGroupCounts, fovCount: satFovCount, status: satStatus, updatedAt: satUpdatedAt, error: satError } = useSatellites(cesiumViewer, layers.satellites, simTimeRef, showFov, satTargets);
   const { count: flightCount, status: flightStatus, updatedAt: flightUpdatedAt, error: flightError } = useFlights(cesiumViewer, layers.flights && mode === 'live' && playbackSpeed <= 1, flightFallback);
   const { count: quakeCount, status: quakeStatus, updatedAt: quakeUpdatedAt, error: quakeError } = useEarthquakes(cesiumViewer, layers.quakes, currentDate, trackerBboxMemo);
@@ -765,6 +769,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
       if (!on) return;
       items.push({ id, label, status: st.status as SourceStatusItem['status'], updatedAt: st.updatedAt, error: st.error });
     };
+    if (borders.status === 'error') items.push({ id: 'borders', label: 'Coastlines & borders', status: 'error', updatedAt: null, error: borders.error });
     push('satellites', 'Satellites', layers.satellites, { status: satStatus, updatedAt: satUpdatedAt, error: satError });
     push('flights', 'Flights', layers.flights && mode === 'live', { status: flightStatus, updatedAt: flightUpdatedAt, error: flightError });
     push('earthquakes', 'Earthquakes', layers.quakes, { status: quakeStatus, updatedAt: quakeUpdatedAt, error: quakeError });
@@ -780,7 +785,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
       if (on) items.push({ id: spec.id, label: spec.attribution.source, status: 'ok', snapshotDate: spec.snapshotDate });
     }
     return items;
-  }, [scopedLayers, layers, extraLayers, extraLayerDefs, mode, satStatus, satUpdatedAt, satError, flightStatus, flightUpdatedAt, flightError, quakeStatus, quakeUpdatedAt, quakeError, weatherStatus, weatherUpdatedAt, weatherError]);
+  }, [borders.status, borders.error, scopedLayers, layers, extraLayers, extraLayerDefs, mode, satStatus, satUpdatedAt, satError, flightStatus, flightUpdatedAt, flightError, quakeStatus, quakeUpdatedAt, quakeError, weatherStatus, weatherUpdatedAt, weatherError]);
 
   return (
     <div className="globe-wrapper">
@@ -801,8 +806,9 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
           }}
           full
           // No base imagery layer. Cesium would otherwise request its default
-          // Ion asset, which 401s and never renders; the globe is meant to show
-          // scene.globe.baseColor with the GeoJSON overlays on top.
+          // Ion asset, which 401s and never renders; the globe shows
+          // scene.globe.baseColor with coastlines and borders drawn by
+          // useCountryBorders (Natural Earth 1:110m) and the overlays on top.
           baseLayer={false}
           sceneMode={SceneMode.SCENE3D}
           animation={false}
