@@ -80,7 +80,7 @@ export default memo(function FeedRow({
       </div>
       <div className="cc-feed-right">
         <span className="cc-feed-time" suppressHydrationWarning>
-          {relativeTime(tracker.lastUpdated)}
+          {relativeTime(tracker.lastUpdated, locale)}
         </span>
         {tracker.activity && (
           <span

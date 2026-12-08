@@ -1,12 +1,15 @@
 ---
 import type { CasualtyRow } from '../../lib/schemas';
 import { tierClass, tierLabel, contestedBadge } from '../../lib/tier-utils';
+import { t, type Locale } from '../../i18n/translations';
 
 interface Props {
   casualties: CasualtyRow[];
+  /** Page locale for the section's own labels (data text is already localized). */
+  locale?: Locale;
 }
 
-const { casualties } = Astro.props;
+const { casualties, locale = 'en' } = Astro.props;
 
 function isHighKilled(killed: string): boolean {
   return parseInt(killed) > 50 || killed.includes('–');
@@ -15,14 +18,14 @@ function isHighKilled(killed: string): boolean {
 <section class="section fade-in" id="sec-humanitarian">
   <div class="section-header">
     <span class="section-num">04</span>
-    <h2 class="section-title">Humanitarian Impact</h2>
+    <h2 class="section-title">{t('section.humanitarianImpact', locale)}</h2>
   </div>
   <div class="cas-table-wrap">
     <table class="cas-table">
-      <caption class="sr-only">Casualty figures by category with source tiers and contested status</caption>
+      <caption class="sr-only">{t('casualties.caption', locale)}</caption>
       <thead>
         <tr>
-          <th>Category</th><th>Killed</th><th>Injured</th><th>Source</th><th>Tier</th><th>Status</th><th>Note</th>
+          <th>{t('casualties.category', locale)}</th><th>{t('casualties.killed', locale)}</th><th>{t('casualties.injured', locale)}</th><th>{t('casualties.source', locale)}</th><th>{t('casualties.tier', locale)}</th><th>{t('casualties.status', locale)}</th><th>{t('casualties.note', locale)}</th>
         </tr>
       </thead>
       <tbody>

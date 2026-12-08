@@ -2,7 +2,7 @@ import { useRef, useCallback, useEffect, useMemo, useState } from 'react';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { haptic } from '../../../lib/haptic';
 import { relativeTime } from '../../../lib/event-utils';
-import { t } from '../../../i18n/translations';
+import { t, trackerHref } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 import ImageCarousel from './ImageCarousel';
 import { useStoryState } from './useStoryState';
@@ -250,13 +250,13 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
           <div className="story-meta">
             <div className="story-name">{tracker.shortName}</div>
             <div className="story-date" suppressHydrationWarning>
-              {t('story.day', locale)} {tracker.dayCount} &middot; {relativeTime(tracker.lastUpdated)}
+              {t('story.day', locale)} {tracker.dayCount} &middot; {relativeTime(tracker.lastUpdated, locale)}
             </div>
           </div>
           {isLive(tracker.lastUpdated) ? (
             <span className="story-live-badge" suppressHydrationWarning>{story.paused ? t('story.paused', locale) : t('story.live', locale)}</span>
           ) : (
-            <span className="story-date" suppressHydrationWarning>{relativeTime(tracker.lastUpdated)}</span>
+            <span className="story-date" suppressHydrationWarning>{relativeTime(tracker.lastUpdated, locale)}</span>
           )}
         </div>
 
@@ -326,7 +326,7 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
         {/* Read more link (always visible) */}
         <a
           className="story-open-link"
-          href={`${basePath}${tracker.slug}/`}
+          href={trackerHref(basePath, tracker.slug, locale)}
           onClick={(e) => e.stopPropagation()}
         >
           {t('story.readMore', locale)}

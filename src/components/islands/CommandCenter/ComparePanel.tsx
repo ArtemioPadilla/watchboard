@@ -2,7 +2,7 @@ import { memo } from 'react';
 import type { CSSProperties } from 'react';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { buildDateline } from '../../../lib/tracker-directory-utils';
-import { t, type Locale } from '../../../i18n/translations';
+import { t, trackerHref, type Locale } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 
 interface Props {
@@ -107,7 +107,7 @@ const ComparePanel = memo(function ComparePanel({
                       </button>
                     </div>
                     <a
-                      href={`${basePath}${tr.slug}/`}
+                      href={trackerHref(basePath, tr.slug, locale)}
                       style={S.dashLink}
                     >
                       {t('compare.open', locale)}

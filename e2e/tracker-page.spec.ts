@@ -66,5 +66,13 @@ test.describe('Tracker Page', () => {
     // The header should still be present
     const header = page.locator('.site-header');
     await expect(header).toBeVisible();
+
+    // ...and speak Spanish whatever the browser does (review 2026-12, T-05):
+    // the nav came from tracker.json in English and About was swapped in only
+    // for readers who had used the language switcher.
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page.locator('.about-nav-btn')).toHaveText('Acerca de');
+    await expect(page.locator('.header-nav')).toContainText('Cronología');
+    await expect(page.locator('.header-nav')).not.toContainText('Timeline');
   });
 });

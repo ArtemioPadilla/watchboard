@@ -742,6 +742,77 @@ const en = {
   'globe.backToDashboard': '\u2190 Dashboard',
   'globe.gestureHint': 'Pinch to zoom \u00b7 Drag to rotate',
   'globe.gestureHintPull': 'Pull up for events',
+
+  // Locale plumbing and literals moved to t() (review 2026-12, T-05).
+  'cc.h1': 'Watchboard — Intelligence Dashboard Platform',
+  'cc.trackersBadge': 'trackers',
+  'cc.updatedToday': 'updated today',
+  'cc.about': 'About',
+  'cc.telegramChannel': 'Telegram channel',
+  'cc.changeLanguage': 'Change language',
+  'cc.languageLabel': 'Language: {locale}. Tap to change.',
+  'cc.breaking': 'BREAKING',
+  'cc.latest': 'LATEST',
+  'cc.breakingNews': 'Breaking news',
+  'cc.goTo': 'Go to {name}',
+  'cc.tickerLabel': 'Breaking news ticker',
+  'cc.navLabel': 'Watchboard navigation',
+  'locale.suggest': 'View in English',
+  'locale.dismiss': 'Dismiss',
+  'time.agoJustNow': 'just now',
+  'time.agoHours': '{n}h ago',
+  'time.agoDays': '{n}d ago',
+  'freshness.minutes': 'Updated {n} min ago',
+  'freshness.hours': 'Updated {n}h ago',
+  'freshness.yesterday': 'Updated yesterday',
+  'freshness.days': 'Updated {n} days ago',
+  'freshness.date': 'Updated {date}',
+  'freshness.outdated': 'Data may be outdated',
+  'freshness.unknown': 'Last update time unknown',
+  'coach.broadcast-pause': 'Hover the ticker or card to pause and explore',
+  'coach.ticker-click': 'Click any headline in the ticker to jump there',
+  'coach.search': 'Press / to search across all trackers',
+  'coach.follow': 'Select a tracker in the sidebar, then press F or tap ☆ to follow it',
+  'coach.drag-scrub': 'Drag the ticker left/right to scrub through stories',
+  'nav.timeline': 'Timeline',
+  'nav.map': 'Map',
+  'nav.global-map': 'Global Map',
+  'nav.contested': 'Contested',
+  'nav.claims': 'Claims',
+  'nav.contested-claims': 'Contested Claims',
+  'nav.debates': 'Debates',
+  'nav.political': 'Political',
+  'nav.politics': 'Politics',
+  'nav.key-figures': 'Key Figures',
+  'nav.actors': 'Actors',
+  'nav.economic': 'Economic',
+  'nav.economy': 'Economy',
+  'nav.market': 'Market',
+  'nav.investment': 'Investment',
+  'nav.funding': 'Funding',
+  'nav.military': 'Military',
+  'nav.operations': 'Operations',
+  'nav.humanitarian': 'Humanitarian',
+  'nav.casualties': 'Casualties',
+  'nav.human-rights': 'Human Rights',
+  'nav.overview': 'Overview',
+  'header.toggleMenu': 'Toggle navigation menu',
+  'cc.openTrackerDashboard': 'Open {name} dashboard',
+  'cc.featuredByBroadcast': 'Currently featured by broadcast',
+  'section.humanitarianImpact': 'Humanitarian Impact',
+  'section.claimsMatrix': 'Contested Claims Matrix',
+  'section.economicImpact': 'Economic & Market Impact',
+  'section.politicalDiplomatic': 'Political & Diplomatic',
+  'section.militaryOperations': 'Military Operations',
+  'section.militaryTabsLabel': 'Military operations categories',
+  'casualties.caption': 'Casualty figures by category with source tiers and contested status',
+  'casualties.category': 'Category',
+  'casualties.killed': 'Killed',
+  'casualties.injured': 'Injured',
+  'casualties.source': 'Source',
+  'casualties.tier': 'Tier',
+  'casualties.status': 'Status',
+  'casualties.note': 'Note',
 } as const;
 
 const es: TranslationKeys = {
@@ -769,7 +840,7 @@ const es: TranslationKeys = {
   'domain.economy': 'ECONOMÍA',
   'domain.culture': 'CULTURA',
   'domain.history': 'HISTORIA',
-  'domain.tracker': 'RASTREADOR',
+  'domain.tracker': 'TRACKER',
 
   // Declared interests
   'interests.title': 'Tus intereses',
@@ -798,7 +869,7 @@ const es: TranslationKeys = {
   'tour.interests.title': '¿Qué sigues?',
   'tour.interests.body': 'Elige temas o regiones y las historias más relevantes subirán al principio. Es opcional — cámbialo cuando quieras desde la barra lateral o el panel ?.',
 
-  'cc.search': 'Buscar rastreadores... (presiona /)',
+  'cc.search': 'Buscar trackers... (presiona /)',
   'cc.liveOps': 'OPERACIONES EN VIVO',
   'cc.historical': 'ANÁLISIS HISTÓRICO',
   'cc.latestIntel': 'ÚLTIMA INTELIGENCIA',
@@ -806,12 +877,12 @@ const es: TranslationKeys = {
   'cc.deselect': 'DESELECCIONAR',
   'cc.compare': 'COMPARAR',
   'cc.initGlobe': 'INICIALIZANDO GLOBO',
-  'cc.globeHint': 'Arrastra para rotar · Scroll para zoom · Clic en marcador para seleccionar',
-  'cc.noResults': 'Ningún rastreador coincide con tu búsqueda.',
+  'cc.globeHint': 'Arrastra para rotar · Desplázate para acercar · Haz clic en un marcador para seleccionarlo',
+  'cc.noResults': 'Ningún tracker coincide con tu búsqueda.',
   'cc.live': 'EN VIVO',
   'cc.hist': 'HIST',
   'cc.tabLive': 'EN VIVO',
-  'cc.tabTrackers': 'RASTREADORES',
+  'cc.tabTrackers': 'TRACKERS',
 
   'hero.day': 'DÍA',
 
@@ -828,14 +899,14 @@ const es: TranslationKeys = {
 
   'shortcuts.title': 'ATAJOS DE TECLADO',
   'shortcuts.search': 'Enfocar búsqueda',
-  'shortcuts.navigate': 'Navegar rastreadores',
+  'shortcuts.navigate': 'Navegar entre trackers',
   'shortcuts.open': 'Abrir panel',
   'shortcuts.follow': 'Seguir / dejar de seguir',
   'shortcuts.compare': 'Comparar',
   'shortcuts.rotate': 'Alternar rotación del globo',
   'shortcuts.cityLights': 'Alternar luces urbanas',
   'shortcuts.radio': 'Mostrar/ocultar emisoras de radio',
-  'shortcuts.openSelected': 'Abrir rastreador seleccionado',
+  'shortcuts.openSelected': 'Abrir el tracker seleccionado',
   'shortcuts.deselect': 'Deseleccionar / cerrar',
   'shortcuts.help': 'Mostrar esta ayuda',
   'shortcuts.share': 'Copiar enlace a esta vista',
@@ -892,7 +963,7 @@ const es: TranslationKeys = {
   'dossier.title': 'Dossier del lugar',
   'dossier.loading': 'Consultando…',
   'dossier.close': 'Cerrar dossier',
-  'dossier.error': 'No se pudo construir el dossier',
+  'dossier.error': 'No se pudo generar la ficha',
   'dossier.unknownPlace': 'Lugar desconocido',
   'dossier.capital': 'Capital',
   'dossier.population': 'Población',
@@ -904,7 +975,7 @@ const es: TranslationKeys = {
   'dossier.trackers': 'Trackers aquí',
   'dossier.noTrackers': 'Ningún tracker cubre este país todavía',
   'dossier.nearby': 'Eventos cercanos (300 km)',
-  'dossier.noNearby': 'Sin eventos curados a menos de 300 km',
+  'dossier.noNearby': 'Sin eventos seleccionados a menos de 300 km',
   'layers.flights': 'Vuelos',
   'layers.earthquakes': 'Sismos',
   'layers.satellites': 'Satélites',
@@ -947,7 +1018,7 @@ const es: TranslationKeys = {
   'broadcast.paused': 'PAUSADO',
   'broadcast.resumingIn': 'Reanudando en',
   'broadcast.openDashboard': 'Abrir Panel →',
-  'broadcast.tracking': 'Rastreando...',
+  'broadcast.tracking': 'Siguiendo...',
   'broadcast.day': 'DÍA',
   'shortcuts.broadcast': 'Alternar modo transmisión',
 
@@ -963,7 +1034,7 @@ const es: TranslationKeys = {
   'story.day': 'DÍA',
 
   'welcome.title': 'Bienvenido a Watchboard',
-  'welcome.description': 'Paneles de inteligencia en tiempo real que rastrean eventos mundiales. El globo rota entre historias activas — haz clic en cualquier rastreador en la barra lateral para explorar.',
+  'welcome.description': 'Paneles de inteligencia en tiempo real que siguen eventos mundiales. El globo rota entre historias activas: haz clic en cualquier tracker de la barra lateral para explorar.',
   'welcome.pauseBroadcast': 'Pausar transmisión',
   'welcome.search': 'Buscar',
   'welcome.allShortcuts': 'Todos los atajos',
@@ -988,13 +1059,13 @@ const es: TranslationKeys = {
   'tour.sidebar.body': 'Todos los trackers activos, agrupados por vista (Operaciones / Geográfica / Dominio). Marca con estrella para seguir.',
 
   'tour.ticker.title': 'Modo transmisión',
-  'tour.ticker.body': 'Cicla automáticamente entre trackers. Pulsa B para pausar. Pasa el ratón para explorar.',
+  'tour.ticker.body': 'Rota automáticamente entre trackers. Presiona B para pausar. Pasa el cursor para explorar.',
 
   'tour.tiers.title': 'Cómo clasificamos las fuentes',
   'tour.tiers.body': 'T1 Oficiales · T2 Grandes medios · T3 Institucionales · T4 No verificadas. Mostramos las cuatro para que tú juzgues.',
 
   'tour.closing.title': 'Listo.',
-  'tour.closing.body': 'Pulsa / para buscar · B para pausar la transmisión · ? para atajos y para repetir este tour.',
+  'tour.closing.body': 'Presiona / para buscar · B para pausar la transmisión · ? para ver los atajos y repetir este tour.',
   'tour.closing.toast': 'Tour completado. Repítelo desde el menú ?.',
 
   'tour.replay': 'Repetir tour',
@@ -1008,7 +1079,7 @@ const es: TranslationKeys = {
   'tour.mobile.dive.title': 'Sumérgete',
   'tour.mobile.dive.body': 'Toca cualquier historia para abrir el tracker completo.',
 
-  'header.activeTracker': 'RASTREADOR ACTIVO',
+  'header.activeTracker': 'TRACKER ACTIVO',
   'header.updated': 'Actualizado',
   'header.updateUnknown': 'Hora de actualización desconocida',
   'header.3dGlobe': 'Globo 3D',
@@ -1031,7 +1102,7 @@ const es: TranslationKeys = {
   'globe.cameraPresets': 'Preajustes de Cámara',
   'globe.orbitMode': 'Modo Órbita',
   'globe.hudLabel': 'HUD',
-  'globe.hudVisible': 'HUD Visible',
+  'globe.hudVisible': 'HUD visible',
   'globe.hudHidden': 'HUD Oculto',
   'globe.visualMode': 'Modo Visual',
   'globe.standard': 'Estándar',
@@ -1138,7 +1209,7 @@ const es: TranslationKeys = {
   'social.daysLeft': 'DÍAS RESTANTES',
   'social.remainingSub': 'restante',
   'social.last7Days': 'ÚLTIMOS 7 DÍAS',
-  'social.byTracker': 'POR RASTREADOR',
+  'social.byTracker': 'POR TRACKER',
   'social.byType': 'POR TIPO',
   'social.recentPosts': 'PUBLICACIONES RECIENTES',
   'social.viewAll': 'Ver todo →',
@@ -1212,8 +1283,8 @@ const es: TranslationKeys = {
   'metrics.noRuns': 'Sin ejecuciones',
   'metrics.failure': 'fallo',
   'metrics.allPassed': 'todo correcto',
-  'metrics.perTrackerHealth': 'Salud de Datos por Rastreador',
-  'metrics.tracker': 'Rastreador',
+  'metrics.perTrackerHealth': 'Salud de datos por tracker',
+  'metrics.tracker': 'Tracker',
   'metrics.items': 'Elementos',
   'metrics.distribution': 'Distribución',
   'metrics.health': 'Salud',
@@ -1225,7 +1296,7 @@ const es: TranslationKeys = {
   'metrics.statusFailure': 'FALLO',
   'metrics.fixed': 'CORREGIDO',
   'metrics.cron': 'CRON',
-  'metrics.trackers': 'rastreadores',
+  'metrics.trackers': 'trackers',
   'metrics.loadingRunDetails': 'Cargando detalles de ejecución...',
   'metrics.failedToLoadRun': 'Error al cargar datos de ejecución',
   'metrics.resolved': 'Resueltos:',
@@ -1263,11 +1334,11 @@ const es: TranslationKeys = {
   'sidebar.support': 'Apoyar',
   'sidebar.cmp': 'CMP',
   'sidebar.changeLanguage': 'Cambiar idioma',
-  'sidebar.searchTrackers': 'Buscar rastreadores',
-  'sidebar.sortTrackersBy': 'Ordenar rastreadores por',
+  'sidebar.searchTrackers': 'Buscar trackers',
+  'sidebar.sortTrackersBy': 'Ordenar trackers por',
   'sidebar.all': 'TODOS',
   'sidebar.showAll': 'Mostrar todos',
-  'sidebar.trackers': 'rastreadores',
+  'sidebar.trackers': 'trackers',
   'sidebar.version': 'Watchboard v1.0 · MIT',
   'sidebar.hub': 'HUB',
   'sidebar.sectionEvents': 'EVENTOS',
@@ -1284,7 +1355,7 @@ const es: TranslationKeys = {
   'sidebar.sectionMilitary': 'MILITAR',
 
   'compare.comparing': 'COMPARANDO',
-  'compare.trackers': 'RASTREADORES',
+  'compare.trackers': 'TRACKERS',
   'compare.closePanel': 'Cerrar panel de comparación',
   'compare.close': 'CERRAR',
   'compare.removeFrom': 'Quitar de comparación',
@@ -1317,7 +1388,7 @@ const es: TranslationKeys = {
   'time.jun': 'Jun',
   'time.jul': 'Jul',
   'time.aug': 'Ago',
-  'time.sep': 'Sep',
+  'time.sep': 'Sept',
   'time.oct': 'Oct',
   'time.nov': 'Nov',
   'time.dec': 'Dic',
@@ -1345,7 +1416,7 @@ const es: TranslationKeys = {
   'mobile.intel': 'Intel',
   'mobile.dashboardSections': 'Secciones del panel',
   'mobile.coachExplore': 'Explora el',
-  'mobile.coachTracker': 'rastreador.',
+  'mobile.coachTracker': 'tracker.',
   'mobile.coachInstructions': 'Toca puntos del mapa para eventos. Desliza las pestañas.',
 
   'map.platform': 'Plataforma',
@@ -1451,8 +1522,79 @@ const es: TranslationKeys = {
 
   // Globe page
   'globe.backToDashboard': '\u2190 Panel',
-  'globe.gestureHint': 'Pellizca para zoom \u00b7 Arrastra para rotar',
+  'globe.gestureHint': 'Pellizca para acercar \u00b7 Arrastra para rotar',
   'globe.gestureHintPull': 'Desliza hacia arriba para eventos',
+
+  // Locale plumbing and literals moved to t() (review 2026-12, T-05).
+  'cc.h1': 'Watchboard — Plataforma de paneles de inteligencia',
+  'cc.trackersBadge': 'trackers',
+  'cc.updatedToday': 'actualizados hoy',
+  'cc.about': 'Acerca de',
+  'cc.telegramChannel': 'Canal de Telegram',
+  'cc.changeLanguage': 'Cambiar idioma',
+  'cc.languageLabel': 'Idioma: {locale}. Toca para cambiar.',
+  'cc.breaking': 'ÚLTIMA HORA',
+  'cc.latest': 'LO ÚLTIMO',
+  'cc.breakingNews': 'Noticia de última hora',
+  'cc.goTo': 'Ir a {name}',
+  'cc.tickerLabel': 'Barra de noticias de última hora',
+  'cc.navLabel': 'Navegación de Watchboard',
+  'locale.suggest': 'Ver en español',
+  'locale.dismiss': 'Descartar',
+  'time.agoJustNow': 'justo ahora',
+  'time.agoHours': 'hace {n} h',
+  'time.agoDays': 'hace {n} d',
+  'freshness.minutes': 'Actualizado hace {n} min',
+  'freshness.hours': 'Actualizado hace {n} h',
+  'freshness.yesterday': 'Actualizado ayer',
+  'freshness.days': 'Actualizado hace {n} días',
+  'freshness.date': 'Actualizado el {date}',
+  'freshness.outdated': 'Los datos pueden estar desactualizados',
+  'freshness.unknown': 'Hora de actualización desconocida',
+  'coach.broadcast-pause': 'Pasa el cursor sobre la barra o la tarjeta para pausar y explorar',
+  'coach.ticker-click': 'Haz clic en cualquier titular de la barra para ir ahí',
+  'coach.search': 'Presiona / para buscar en todos los trackers',
+  'coach.follow': 'Selecciona un tracker en la barra lateral y presiona F o toca ☆ para seguirlo',
+  'coach.drag-scrub': 'Arrastra la barra a la izquierda o a la derecha para recorrer las historias',
+  'nav.timeline': 'Cronología',
+  'nav.map': 'Mapa',
+  'nav.global-map': 'Mapa global',
+  'nav.contested': 'En disputa',
+  'nav.claims': 'Afirmaciones',
+  'nav.contested-claims': 'Afirmaciones en disputa',
+  'nav.debates': 'Debates',
+  'nav.political': 'Política',
+  'nav.politics': 'Política',
+  'nav.key-figures': 'Figuras clave',
+  'nav.actors': 'Actores',
+  'nav.economic': 'Economía',
+  'nav.economy': 'Economía',
+  'nav.market': 'Mercado',
+  'nav.investment': 'Inversión',
+  'nav.funding': 'Financiamiento',
+  'nav.military': 'Militar',
+  'nav.operations': 'Operaciones',
+  'nav.humanitarian': 'Humanitario',
+  'nav.casualties': 'Víctimas',
+  'nav.human-rights': 'Derechos humanos',
+  'nav.overview': 'Resumen',
+  'header.toggleMenu': 'Abrir o cerrar el menú de navegación',
+  'cc.openTrackerDashboard': 'Abrir el panel de {name}',
+  'cc.featuredByBroadcast': 'Destacado ahora en la transmisión',
+  'section.humanitarianImpact': 'Impacto humanitario',
+  'section.claimsMatrix': 'Matriz de afirmaciones en disputa',
+  'section.economicImpact': 'Impacto económico y en los mercados',
+  'section.politicalDiplomatic': 'Política y diplomacia',
+  'section.militaryOperations': 'Operaciones militares',
+  'section.militaryTabsLabel': 'Categorías de operaciones militares',
+  'casualties.caption': 'Cifras de víctimas por categoría, con nivel de fuente y estado de disputa',
+  'casualties.category': 'Categoría',
+  'casualties.killed': 'Muertos',
+  'casualties.injured': 'Heridos',
+  'casualties.source': 'Fuente',
+  'casualties.tier': 'Nivel',
+  'casualties.status': 'Estado',
+  'casualties.note': 'Nota',
 };
 
 const fr: TranslationKeys = {
@@ -2164,6 +2306,77 @@ const fr: TranslationKeys = {
   'globe.backToDashboard': '\u2190 Tableau de bord',
   'globe.gestureHint': 'Pincez pour zoomer \u00b7 Glissez pour pivoter',
   'globe.gestureHintPull': 'Tirez vers le haut pour les \u00e9v\u00e9nements',
+
+  // Locale plumbing and literals moved to t() (review 2026-12, T-05).
+  'cc.h1': 'Watchboard — Plateforme de tableaux de renseignement',
+  'cc.trackersBadge': 'trackers',
+  'cc.updatedToday': 'mis à jour aujourd\'hui',
+  'cc.about': 'À propos',
+  'cc.telegramChannel': 'Chaîne Telegram',
+  'cc.changeLanguage': 'Changer de langue',
+  'cc.languageLabel': 'Langue : {locale}. Touchez pour changer.',
+  'cc.breaking': 'DERNIÈRE MINUTE',
+  'cc.latest': 'DERNIÈRES INFOS',
+  'cc.breakingNews': 'Dernière minute',
+  'cc.goTo': 'Aller à {name}',
+  'cc.tickerLabel': 'Bandeau d\'actualités',
+  'cc.navLabel': 'Navigation Watchboard',
+  'locale.suggest': 'Voir en français',
+  'locale.dismiss': 'Ignorer',
+  'time.agoJustNow': 'à l\'instant',
+  'time.agoHours': 'il y a {n} h',
+  'time.agoDays': 'il y a {n} j',
+  'freshness.minutes': 'Mis à jour il y a {n} min',
+  'freshness.hours': 'Mis à jour il y a {n} h',
+  'freshness.yesterday': 'Mis à jour hier',
+  'freshness.days': 'Mis à jour il y a {n} jours',
+  'freshness.date': 'Mis à jour le {date}',
+  'freshness.outdated': 'Les données peuvent être obsolètes',
+  'freshness.unknown': 'Heure de mise à jour inconnue',
+  'coach.broadcast-pause': 'Survolez le bandeau ou la carte pour mettre en pause et explorer',
+  'coach.ticker-click': 'Cliquez sur un titre du bandeau pour y accéder',
+  'coach.search': 'Appuyez sur / pour rechercher dans tous les trackers',
+  'coach.follow': 'Sélectionnez un tracker dans la barre latérale, puis appuyez sur F ou touchez ☆ pour le suivre',
+  'coach.drag-scrub': 'Faites glisser le bandeau à gauche ou à droite pour parcourir les histoires',
+  'nav.timeline': 'Chronologie',
+  'nav.map': 'Carte',
+  'nav.global-map': 'Carte mondiale',
+  'nav.contested': 'Contesté',
+  'nav.claims': 'Affirmations',
+  'nav.contested-claims': 'Affirmations contestées',
+  'nav.debates': 'Débats',
+  'nav.political': 'Politique',
+  'nav.politics': 'Politique',
+  'nav.key-figures': 'Figures clés',
+  'nav.actors': 'Acteurs',
+  'nav.economic': 'Économie',
+  'nav.economy': 'Économie',
+  'nav.market': 'Marché',
+  'nav.investment': 'Investissement',
+  'nav.funding': 'Financement',
+  'nav.military': 'Militaire',
+  'nav.operations': 'Opérations',
+  'nav.humanitarian': 'Humanitaire',
+  'nav.casualties': 'Victimes',
+  'nav.human-rights': 'Droits humains',
+  'nav.overview': 'Vue d’ensemble',
+  'header.toggleMenu': 'Afficher ou masquer le menu de navigation',
+  'cc.openTrackerDashboard': 'Ouvrir le tableau de bord {name}',
+  'cc.featuredByBroadcast': 'Actuellement à la une de la diffusion',
+  'section.humanitarianImpact': 'Impact humanitaire',
+  'section.claimsMatrix': 'Matrice des affirmations contestées',
+  'section.economicImpact': 'Impact économique et sur les marchés',
+  'section.politicalDiplomatic': 'Politique et diplomatie',
+  'section.militaryOperations': 'Opérations militaires',
+  'section.militaryTabsLabel': 'Catégories d’opérations militaires',
+  'casualties.caption': 'Bilan des victimes par catégorie, avec niveau de source et statut de contestation',
+  'casualties.category': 'Catégorie',
+  'casualties.killed': 'Tués',
+  'casualties.injured': 'Blessés',
+  'casualties.source': 'Source',
+  'casualties.tier': 'Niveau',
+  'casualties.status': 'Statut',
+  'casualties.note': 'Note',
 };
 
 const pt: TranslationKeys = {
@@ -2875,9 +3088,83 @@ const pt: TranslationKeys = {
   'globe.backToDashboard': '\u2190 Painel',
   'globe.gestureHint': 'Aperte para zoom \u00b7 Arraste para girar',
   'globe.gestureHintPull': 'Puxe para cima para eventos',
+
+  // Locale plumbing and literals moved to t() (review 2026-12, T-05).
+  'cc.h1': 'Watchboard — Plataforma de painéis de inteligência',
+  'cc.trackersBadge': 'rastreadores',
+  'cc.updatedToday': 'atualizados hoje',
+  'cc.about': 'Sobre',
+  'cc.telegramChannel': 'Canal do Telegram',
+  'cc.changeLanguage': 'Mudar idioma',
+  'cc.languageLabel': 'Idioma: {locale}. Toque para mudar.',
+  'cc.breaking': 'URGENTE',
+  'cc.latest': 'ÚLTIMAS',
+  'cc.breakingNews': 'Notícia urgente',
+  'cc.goTo': 'Ir para {name}',
+  'cc.tickerLabel': 'Faixa de notícias urgentes',
+  'cc.navLabel': 'Navegação do Watchboard',
+  'locale.suggest': 'Ver em português',
+  'locale.dismiss': 'Dispensar',
+  'time.agoJustNow': 'agora mesmo',
+  'time.agoHours': 'há {n} h',
+  'time.agoDays': 'há {n} d',
+  'freshness.minutes': 'Atualizado há {n} min',
+  'freshness.hours': 'Atualizado há {n} h',
+  'freshness.yesterday': 'Atualizado ontem',
+  'freshness.days': 'Atualizado há {n} dias',
+  'freshness.date': 'Atualizado em {date}',
+  'freshness.outdated': 'Os dados podem estar desatualizados',
+  'freshness.unknown': 'Hora de atualização desconhecida',
+  'coach.broadcast-pause': 'Passe o cursor sobre a faixa ou o cartão para pausar e explorar',
+  'coach.ticker-click': 'Clique em qualquer manchete da faixa para ir até ela',
+  'coach.search': 'Pressione / para pesquisar em todos os rastreadores',
+  'coach.follow': 'Selecione um rastreador na barra lateral e pressione F ou toque em ☆ para segui-lo',
+  'coach.drag-scrub': 'Arraste a faixa para a esquerda ou a direita para percorrer as histórias',
+  'nav.timeline': 'Linha do tempo',
+  'nav.map': 'Mapa',
+  'nav.global-map': 'Mapa global',
+  'nav.contested': 'Contestado',
+  'nav.claims': 'Alegações',
+  'nav.contested-claims': 'Alegações contestadas',
+  'nav.debates': 'Debates',
+  'nav.political': 'Política',
+  'nav.politics': 'Política',
+  'nav.key-figures': 'Figuras-chave',
+  'nav.actors': 'Atores',
+  'nav.economic': 'Economia',
+  'nav.economy': 'Economia',
+  'nav.market': 'Mercado',
+  'nav.investment': 'Investimento',
+  'nav.funding': 'Financiamento',
+  'nav.military': 'Militar',
+  'nav.operations': 'Operações',
+  'nav.humanitarian': 'Humanitário',
+  'nav.casualties': 'Vítimas',
+  'nav.human-rights': 'Direitos humanos',
+  'nav.overview': 'Visão geral',
+  'header.toggleMenu': 'Abrir ou fechar o menu de navegação',
+  'cc.openTrackerDashboard': 'Abrir o painel de {name}',
+  'cc.featuredByBroadcast': 'Em destaque na transmissão agora',
+  'section.humanitarianImpact': 'Impacto humanitário',
+  'section.claimsMatrix': 'Matriz de alegações contestadas',
+  'section.economicImpact': 'Impacto econômico e nos mercados',
+  'section.politicalDiplomatic': 'Política e diplomacia',
+  'section.militaryOperations': 'Operações militares',
+  'section.militaryTabsLabel': 'Categorias de operações militares',
+  'casualties.caption': 'Números de vítimas por categoria, com nível de fonte e status de contestação',
+  'casualties.category': 'Categoria',
+  'casualties.killed': 'Mortos',
+  'casualties.injured': 'Feridos',
+  'casualties.source': 'Fonte',
+  'casualties.tier': 'Nível',
+  'casualties.status': 'Status',
+  'casualties.note': 'Nota',
 };
 
 const translations: Record<Locale, TranslationKeys> = { en, es, fr, pt };
+
+/** Every dictionary key, for tests and tooling. */
+export const TRANSLATION_KEYS = Object.keys(en) as TranslationKey[];
 
 export function t(key: keyof TranslationKeys, locale: Locale = DEFAULT_LOCALE): string {
   return translations[locale]?.[key] || translations.en[key] || key;
@@ -2893,15 +3180,128 @@ export function getLocaleFromUrl(url: URL): Locale {
   return DEFAULT_LOCALE;
 }
 
+/**
+ * Fill `{name}` placeholders in a translated string. Unknown placeholders are
+ * left as-is so a missing variable is visible instead of silently blank.
+ */
+export function format(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+}
+
+/** `t()` plus placeholder substitution. */
+export function tf(key: keyof TranslationKeys, locale: Locale, vars: Record<string, string | number>): string {
+  return format(t(key, locale), vars);
+}
+
+/** The site's base path with a trailing slash ('/' unless astro.config sets `base`). */
+function siteBase(): string {
+  const base = (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL || '/';
+  return base.endsWith('/') ? base : `${base}/`;
+}
+
+/**
+ * The locale a pathname is served in: its first segment after the base path
+ * when that is `es`, `fr` or `pt`; English otherwise.
+ * `/es/iran-conflict/` → 'es', `/iran-conflict/` → 'en', `/` → 'en'.
+ */
+export function localeFromPathname(pathname: string, base: string = siteBase()): Locale {
+  const rest = pathname.startsWith(base) ? pathname.slice(base.length) : pathname.replace(/^\/+/, '');
+  const first = rest.split('/')[0];
+  return SUPPORTED_LOCALES.includes(first as Locale) ? (first as Locale) : DEFAULT_LOCALE;
+}
+
+/** Path prefix (relative to the base path) for a locale: '' for English, 'es/' for Spanish. */
+export function localePrefix(locale: Locale): string {
+  return locale === DEFAULT_LOCALE ? '' : `${locale}/`;
+}
+
+/** Link to a tracker dashboard in the given locale. */
+export function trackerHref(basePath: string, slug: string, locale: Locale): string {
+  return `${basePath}${localePrefix(locale)}${slug}/`;
+}
+
+/**
+ * The same page in another locale: swaps (or adds, or removes) the locale
+ * segment after the base path. Only meaningful for pages that exist in every
+ * locale (the homepage and tracker dashboards).
+ */
+export function localizedPath(pathname: string, target: Locale, base: string = siteBase()): string {
+  const rest = pathname.startsWith(base) ? pathname.slice(base.length) : pathname.replace(/^\/+/, '');
+  const segments = rest.split('/');
+  if (SUPPORTED_LOCALES.includes(segments[0] as Locale)) segments.shift();
+  return `${base}${localePrefix(target)}${segments.join('/')}`;
+}
+
+/**
+ * The UI language of the page being viewed: the one in its URL.
+ *
+ * This used to be the reader's saved choice or `navigator.language`, so the
+ * islands spoke the browser's language whatever page they were on: `/es/` in
+ * an English browser rendered its islands in English under `<html lang="es">`,
+ * and `/` in a Spanish browser rendered Spanish under `lang="en"` (review
+ * 2026-12, F-04/T-05; WCAG 3.1.1 and 3.1.2). The URL is what the server
+ * rendered, what `<html lang>` says and what a shared link promises, so it
+ * decides. The browser's language only *suggests* a locale (see
+ * `getSuggestedLocale`) and never switches one.
+ *
+ * SSR has no URL here and returns English; islands call this after mount
+ * (`useLocale`) or receive the locale as a prop.
+ */
 export function getPreferredLocale(): Locale {
+  if (typeof window === 'undefined') return DEFAULT_LOCALE;
+  return localeFromPathname(window.location.pathname);
+}
+
+/**
+ * The locale worth offering a reader on a page in another language: the one
+ * they picked with the language switcher, else their browser's. Used only to
+ * show a "Ver en español" link; it never changes the page's language.
+ */
+export function getSuggestedLocale(): Locale {
   if (typeof window === 'undefined') return DEFAULT_LOCALE;
   try {
     const saved = localStorage.getItem('watchboard-locale');
     if (saved && SUPPORTED_LOCALES.includes(saved as Locale)) return saved as Locale;
   } catch {}
-  const browserLang = navigator.language.slice(0, 2);
+  const browserLang = (navigator.language || '').slice(0, 2);
   if (SUPPORTED_LOCALES.includes(browserLang as Locale)) return browserLang as Locale;
   return DEFAULT_LOCALE;
+}
+
+/**
+ * Translate a tracker's nav-section label (`navSections[].label` in
+ * tracker.json, written in English). Labels with a `nav.*` entry are
+ * translated; a tracker-specific label without one ("Discography") stays as
+ * written rather than becoming a wrong guess.
+ */
+export function navLabel(label: string, locale: Locale): string {
+  const key = `nav.${label.trim().toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '')}`;
+  if (!(key in en)) return label;
+  return t(key as keyof TranslationKeys, locale);
+}
+
+/** Domain badge text ("CONFLICT" → "CONFLICTO"), falling back to the raw domain. */
+export function domainLabel(domain: string | undefined, locale: Locale): string {
+  if (!domain) return '';
+  const key = `domain.${domain}`;
+  if (!(key in en)) return domain.toUpperCase();
+  return t(key as keyof TranslationKeys, locale);
+}
+
+const MONTH_KEYS = ['time.jan', 'time.feb', 'time.mar', 'time.apr', 'time.may', 'time.jun',
+  'time.jul', 'time.aug', 'time.sep', 'time.oct', 'time.nov', 'time.dec'] as const;
+
+/**
+ * `YYYY-MM-DD` as a short date in the locale's word order: "Dec 7, 2026" in
+ * English, "7 dic 2026" in Spanish ("Dic 7, 2026" was English order with
+ * Spanish month names), "7 déc 2026", "7 dez 2026".
+ */
+export function formatShortDate(iso: string, locale: Locale): string {
+  const [year, month, day] = iso.split('-');
+  const m = t(MONTH_KEYS[parseInt(month, 10) - 1] ?? 'time.jan', locale);
+  const d = parseInt(day, 10);
+  if (locale === 'en') return `${m} ${d}, ${year}`;
+  return `${d} ${m.toLowerCase()} ${year}`;
 }
 
 export function setPreferredLocale(locale: Locale): void {
