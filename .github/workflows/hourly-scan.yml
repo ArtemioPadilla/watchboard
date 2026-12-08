@@ -272,6 +272,8 @@ jobs:
       - name: Commit state
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          POLL_OUTCOME: ${{ steps.poll.outcome }}
+          TRIAGE_RECORDED: ${{ steps.triage-log.outputs.recorded || 0 }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -291,14 +293,14 @@ jobs:
           # Verify the artefact: lastHeavyScan changes on every run, so a run
           # that polled and staged nothing did not record what it triaged, and
           # the next run would triage the same queue again.
-          if [ "${{ steps.poll.outcome }}" = "success" ]; then
+          if [ "$POLL_OUTCOME" = "success" ]; then
             git diff --cached --name-only | grep -q '^public/_hourly/heavy-state.json$' \
               || { echo '::error::public/_hourly/heavy-state.json was not staged'; exit 1; }
           fi
           # Same check for the decisions, but heavy-state.json still lands
           # first: the job fails after the push, not instead of it.
           log_missing=false
-          if [ "${{ steps.triage-log.outputs.recorded || 0 }}" -gt 0 ]; then
+          if [ "${TRIAGE_RECORDED:-0}" -gt 0 ]; then
             git diff --cached --name-only | grep -q '^public/_hourly/heavy-triage.json$' || log_missing=true
           fi
           if git diff --cached --quiet; then
