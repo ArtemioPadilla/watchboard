@@ -17,7 +17,6 @@ test.describe('home: server-rendered lower-third and ticker (F-07, F-10)', () =>
     const card = page.locator('.broadcast-lower-third.visible');
     await expect(card).toHaveCount(1);
     await expect(card.locator('.broadcast-lt-name')).not.toBeEmpty();
-    await expect(page.locator('.broadcast-ticker-track')).toHaveCount(1);
     await ctx.close();
   });
 
@@ -41,7 +40,9 @@ test.describe('home: server-rendered lower-third and ticker (F-07, F-10)', () =>
   });
 
   test('the ticker never reads "BREAKING BREAKING"', async ({ page }) => {
-    await page.goto('./', { waitUntil: 'domcontentloaded' });
+    await page.goto('./', { waitUntil: 'load' });
+    // The ticker is filled after hydration.
+    await waitForCommandCenter(page);
     const label = page.locator('.broadcast-ticker-label');
     await expect(label).toHaveText('WATCHBOARD');
     // Each breaking item carries the tag once; trending items carry none.

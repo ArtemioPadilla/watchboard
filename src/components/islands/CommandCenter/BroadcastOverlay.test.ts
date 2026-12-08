@@ -39,6 +39,14 @@ const overlayProps = {
   basePath: '/',
 };
 
+/** The overlay with an explicit ticker queue (the hook fills it after mount). */
+function Ticker({ breaking }: { breaking: any[] }) {
+  const queue = initialBroadcastQueue(TRACKERS);
+  return createElement(BroadcastOverlay, {
+    ...overlayProps, featuredTracker: queue[0], phase: 'dwelling', trackerQueue: queue, breakingTrackers: breaking,
+  });
+}
+
 /** The CommandCenter wiring, reduced to the hook and the overlay. */
 function Harness({ trackers, breaking = [] as any[] }: { trackers: any[]; breaking?: any[] }) {
   const b = useBroadcastMode(trackers, createRef(), true);
@@ -81,10 +89,11 @@ describe('server-rendered lower-third (F-07: home LCP)', () => {
     expect(html).toContain('HOT');
   });
 
-  it('the ticker is in the server HTML too', () => {
+  it('the ticker is not: it is filled after hydration, as before F-07', () => {
+    // A hydrated ticker moved Chrome 145's sequential-focus starting point
+    // past the skip link (a11y-tour). Only the lower-third is the LCP.
     const html = renderToStaticMarkup(createElement(Harness, { trackers: TRACKERS }));
-    expect(html).toContain('broadcast-ticker-track');
-    expect(html).toContain('quiet headline');
+    expect(html).not.toContain('broadcast-ticker-track');
   });
 
   it('a paused broadcast does not show the card', () => {
@@ -102,7 +111,7 @@ describe('ticker (F-10: no double BREAKING)', () => {
   ];
 
   it('says BREAKING once per breaking tracker, never as the label next to it', () => {
-    const html = renderToStaticMarkup(createElement(Harness, { trackers: TRACKERS, breaking }));
+    const html = renderToStaticMarkup(createElement(Ticker, { breaking }));
     const label = /<div class="broadcast-ticker-label">([^<]*)<\/div>/.exec(html)?.[1];
     expect(label).toBe('WATCHBOARD');
     expect(html.match(/BREAKING/g)).toHaveLength(1);
@@ -110,7 +119,7 @@ describe('ticker (F-10: no double BREAKING)', () => {
   });
 
   it('a trending tracker is not dressed up as breaking', () => {
-    const html = renderToStaticMarkup(createElement(Harness, { trackers: TRACKERS, breaking }));
+    const html = renderToStaticMarkup(createElement(Ticker, { breaking }));
     expect(html).toContain('<span class="broadcast-ticker-item">* TREND — trend headline');
     expect(html).toContain('<span class="broadcast-ticker-item breaking">');
   });

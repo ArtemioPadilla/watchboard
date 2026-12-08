@@ -154,14 +154,10 @@ function BroadcastOverlayInner({
   //
   // The scroll this effect starts must not be read as the visitor's: the
   // ticker's onScroll handler pauses the broadcast and jumps to whatever item
-  // ends up centred. Since the ticker is server-rendered (F-07) it exists on
-  // mount, and scrolling it at hydration paused every page load by itself
-  // ("Resuming in 15s", dim overlay over the globe controls). On CI's
-  // Chromium it also coincided with the first Tab landing on the first button
-  // after the ticker instead of the skip link (a11y-tour) — a scrolled
-  // ticker is the likely sequential-focus starting point. So the mount does not
-  // scroll at all — the HTML's own position stands, as it did before the
-  // ticker was server-rendered — and later scrolls are guarded.
+  // ends up centred, so every auto-advance used to pause the broadcast by
+  // itself ("Resuming in 15s", dim overlay over the globe controls). The
+  // effect records its target and the handler ignores scrolls until it is
+  // reached. The mount never scrolls: nothing has advanced yet.
   const programmaticScrollRef = useRef<{ target: number; until: number } | null>(null);
   const isFirstTickerScroll = useRef(true);
   useEffect(() => {

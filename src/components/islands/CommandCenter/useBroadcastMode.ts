@@ -100,7 +100,13 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
   // first client render (see initialBroadcastQueue).
   const [initialQueue] = useState<T[]>(() => initialBroadcastQueue(trackers));
   const queue = useRef<T[]>(initialQueue);
-  const [trackerQueueState, setTrackerQueueState] = useState<T[]>(initialQueue);
+  // The ticker list starts empty on purpose and is filled by the effect
+  // below, as before F-07: only the lower-third needs to be in the server
+  // HTML for the LCP. A server-rendered, hydrated ticker put Chrome 145's
+  // sequential-focus starting point after the ticker, so the first Tab on
+  // the home page skipped the skip link and every control above it
+  // (a11y-tour in CI; reproduced with that Chromium build, not with newer).
+  const [trackerQueueState, setTrackerQueueState] = useState<T[]>([]);
   const indexRef = useRef(0);
   const phaseRef = useRef<BroadcastPhase>('idle');
   const phaseStartRef = useRef(0);
