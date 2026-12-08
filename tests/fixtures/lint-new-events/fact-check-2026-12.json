@@ -1,0 +1,765 @@
+{
+  "about": "Events from the 2026-12 fact-check samples (docs/reviews/2026-12/audits/fact-check-general.md and fact-check-conflicto.md) whose verdict was not \"Correcto\", copied from trackers/*/data/events at commit 8e0b4d07e (detail trimmed). expectRule is the rule that rejects the event offline, null when no offline rule can.",
+  "cases": [
+    {
+      "tag": "G1",
+      "audit": "fact-check-general.md #1",
+      "verdict": "Exagerado",
+      "tracker": "global-recession-risk",
+      "partition": "2026-10-09",
+      "expectRule": null,
+      "event": {
+        "id": "china-yuan-yield-gap-global-role-2026-10-09",
+        "year": "Oct 9, 2026",
+        "title": "China Explores Using Widening US-Yuan Yield Gap to Boost Yuan's Global Role",
+        "type": "econ",
+        "detail": "Analysis published Oct 9 examines how China is exploring the widening yield differential between US dollar and yuan-denominated assets as leverage to expand the renminbi's international footprint. With US Treasury yields elevated and Chines",
+        "sources": [
+          {
+            "name": "South China Morning Post",
+            "tier": 2,
+            "url": "https://www.scmp.com/business/banking-finance/article/3370252/can-china-use-widening-yield-gap-between-us-dollar-and-yuan-boost-global-role",
+            "pole": "eastern"
+          }
+        ],
+        "media": [
+          {
+            "type": "article",
+            "url": "https://www.scmp.com/business/banking-finance/article/3370252/can-china-use-widening-yield-gap-between-us-dollar-and-yuan-boost-global-role",
+            "source": "South China Morning Post"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "G12",
+      "audit": "fact-check-general.md #12",
+      "verdict": "Cifra errónea",
+      "tracker": "ukraine",
+      "partition": "2026-11-07",
+      "expectRule": "year-imprecise",
+      "event": {
+        "id": "ukraine-kyiv-missile-drone-attack-nov7-2026",
+        "year": "2026",
+        "title": "Russian Missiles and 149 Drones Hit Ukraine; Kyiv's Northern Bridge Damaged",
+        "type": "strike",
+        "detail": "Overnight Nov 6-7 air defence downed or suppressed four missiles and 149 drones; the Kyiv region was the main target. Ukrinform reports missiles struck the Northern Bridge in Kyiv, damaging the roadway, trolleybus line and a power line. Sin",
+        "sources": [
+          {
+            "name": "Ukrinform",
+            "tier": 2,
+            "url": "https://www.ukrinform.net/rubric-ato/4182349-air-defense-downs-four-missiles-149-drones-used-by-russia-to-attack-ukraine-overnight.html",
+            "pole": "western"
+          }
+        ],
+        "media": [
+          {
+            "type": "article",
+            "url": "https://www.ukrinform.net/rubric-ato/4182349-air-defense-downs-four-missiles-149-drones-used-by-russia-to-attack-ukraine-overnight.html",
+            "thumbnail": "https://www.ukrinform.net/rubric-ato/4182349-air-defense-downs-four-missiles-149-drones-used-by-russia-to-attack-ukraine-overnight.html",
+            "source": "Ukrinform"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "G13",
+      "audit": "fact-check-general.md #13",
+      "verdict": "Fuente mal etiquetada",
+      "tracker": "ukraine",
+      "partition": "2026-10-14",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "ukraine-zelensky-uk-intel-sharing-oct14-2026",
+        "year": "Oct 14, 2026",
+        "title": "Zelensky Visits UK to Press Allies on Intelligence Sharing After Russian Strikes",
+        "type": "diplomatic",
+        "detail": "Ukrainian President Zelensky visited the UK to press allies on improving intelligence sharing after recent Russian strikes caught Ukraine off-guard. The visit follows Zelensky's public criticism of Western partners for failing to provide ad",
+        "sources": [
+          {
+            "name": "Google News",
+            "tier": 2,
+            "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNSzNJNGQtTzhxM3Z2VklpUF9wakxhUnlRY3RmZ3BldzlBVm1Ob3phWFRnVnZOekVlTGcyZFU5ODMxOE1yOG1WZmU4U3JHdEpKZ0FvZ1J0ODJFVURMUmZSNC1UcTJBV29TVE80cGN1YkdmN0FmNlM1dlMtT1M3ZGFsM2FjVmNhNkdsamRzbzdBcFpyMjJPWVJCaA",
+            "pole": "western"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "G16",
+      "audit": "fact-check-general.md #16",
+      "verdict": "Fecha errónea",
+      "tracker": "france",
+      "partition": "2026-11-04",
+      "expectRule": null,
+      "event": {
+        "id": "nov4-efs-refrigerators-cyberattack-2026-11-04",
+        "year": "Nov 4, 2026",
+        "title": "Etablissement français du sang Refrigerators Hit by Cyberattack",
+        "type": "security",
+        "detail": "Refrigerators operated by the Etablissement français du sang (French blood service) have been hit by a cyberattack, Le Monde reports.",
+        "sources": [
+          {
+            "name": "Le Monde",
+            "tier": 2,
+            "url": "https://www.lemonde.fr/pixels/article/2026/11/04/des-frigos-de-l-etablissement-francais-du-sang-a-leur-tour-victimes-d-une-cyberattaque_6806228_4408996.html",
+            "pole": "western"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "G20",
+      "audit": "fact-check-general.md #20",
+      "verdict": "Fecha errónea",
+      "tracker": "artemis-2",
+      "partition": "2026-10-08",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "artemis-2-splashdown-footage-inside-orion-oct2026",
+        "year": "Oct 8, 2026",
+        "title": "Artemis II Re-entry, Parachute Deployment, and Splashdown Captured from Inside Orion Capsule",
+        "type": "milestone",
+        "detail": "NASA released milestone footage recorded from inside the Orion capsule capturing the Artemis II crew's re-entry, parachute deployment sequence, and splashdown — providing an unprecedented first-person perspective of the mission's final desc",
+        "sources": [
+          {
+            "name": "Google News",
+            "tier": 3,
+            "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE0yaGZSLTBLMG1GNW5fREZQUU9rVHZ2aTIycDg0bk1oMk94UHhRSGhjdGNCS0R2RVJ4Q3huYWhTb1lGRDQxeDJKZ3k2SnlyOWVkNHl3?oc=5&hl=en-US&gl=US&ceid=US:en",
+            "pole": "western"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "G22",
+      "audit": "fact-check-general.md #22",
+      "verdict": "Exagerado",
+      "tracker": "russia",
+      "partition": "2026-10-10",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "putin-trump-ukraine-de-escalation-oct-2026",
+        "year": "Oct 10, 2026",
+        "title": "Putin Expresses Understanding of Trump's Ukraine De-escalation Proposals",
+        "type": "diplomacy",
+        "detail": "The Kremlin said Putin expressed understanding of Trump's proposals to de-escalate the Ukraine war during their latest contact, marking a shift from prior messaging that peace talks were unlikely. The statement signals a potential opening i",
+        "sources": [
+          {
+            "name": "Google News",
+            "tier": 3,
+            "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxORUJYWC00NHlyWmNmMUZQMDd3ZEE4OTFmZW5Nb0p6Qkh5eHd4cmk2OFowNFdDYkgzcjVJZUNfb25zbjh2cHlqYzJLOXBJNjBHbndRVGUwRnJaallHdXFqMWNYUEV5UnNlOXRNMWV0cUdsZWFJQUN6RGc3ckl0cjE4eFN1NHZtYzdYV3RqWkR0cnJjcjR1cm51X3BtV3UwaERIbWltYnpVZTV2WjVWT2VuZ045X05qbHJuUndpa0FIVk5GOTYxREtn",
+            "pole": "western"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "G24",
+      "audit": "fact-check-general.md #24",
+      "verdict": "Exagerado + Le Monde tier 1",
+      "tracker": "france",
+      "partition": "2026-10-13",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "france-student-movement-act-v-2026-10-13",
+        "year": "Oct 13, 2026",
+        "title": "'Act V' of Student Movement: Education Strikes, Blocked High Schools, Nationwide Demonstrations",
+        "type": "politics",
+        "detail": "France's student mobilization enters its fifth major episode with a strike in the education sector, high schools blocked by protesters, and nationwide demonstrations. The movement marks a significant escalation of youth-led activism in the ",
+        "sources": [
+          {
+            "name": "Le Monde",
+            "tier": 1,
+            "url": "https://www.lemonde.fr/societe/live/2026/10/13/en-direct-mouvement-lyceen-greve-dans-l-education-et-l-enseignement-superieur-lycees-bloques-manifestations-suivez-l-acte-v-de-la-mobilisation_6793059_3224.html",
+            "pole": "western"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "G25",
+      "audit": "fact-check-general.md #25",
+      "verdict": "Cifra errónea",
+      "tracker": "hormuz-food-security-crisis",
+      "partition": "2026-11-06",
+      "expectRule": "thumbnail-is-page",
+      "event": {
+        "id": "brent-back-above-100-tanker-incidents-2026-11-06",
+        "year": "2026",
+        "title": "Brent Back Above $100 After New Tanker Incidents in Hormuz Despite Steep Weekly Slump",
+        "type": "economic",
+        "detail": "Brent crossed $100 a barrel on Nov 6 after a run of tanker incidents in the Strait of Hormuz. Iran's IRGC said two tankers and a tugboat were set ablaze after using 'unauthorized routes' and Iran's Navy said another tanker struck a mine; no",
+        "sources": [
+          {
+            "name": "Invezz",
+            "tier": 3,
+            "url": "https://invezz.com/news/2026/11/06/oil-prices-today-brent-weekly-slump/",
+            "pole": "western"
+          },
+          {
+            "name": "House of Saud",
+            "tier": 3,
+            "url": "https://houseofsaud.com/irgc-tankers-hormuz-nov6/",
+            "pole": "middle_eastern"
+          }
+        ],
+        "media": [
+          {
+            "type": "article",
+            "url": "https://invezz.com/news/2026/11/06/oil-prices-today-brent-weekly-slump/",
+            "thumbnail": "https://invezz.com/news/2026/11/06/oil-prices-today-brent-weekly-slump/",
+            "source": "Invezz"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "G28",
+      "audit": "fact-check-general.md #28",
+      "verdict": "Falso (atribución)",
+      "tracker": "pope-leo-health-crisis",
+      "partition": "2026-10-14",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "pope-leo-stable-recovery-2026-10-14",
+        "year": "Oct 14, 2026",
+        "title": "Pope Leo Spends Peaceful Night in Hospital; Vatican Confirms Stable Recovery After Lung Surgery",
+        "type": "medical",
+        "detail": "Pope Leo spent a peaceful night in hospital following lung cancer surgery, with the Vatican confirming his recovery is progressing stably after the removal of a malignant nodule from his lung. The Holy See's press office issued an update de",
+        "sources": [
+          {
+            "name": "Google News / Reuters",
+            "tier": 2,
+            "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPM0g1UjJZMW9oRFJPRVdOVndabUNvS09sUG9fcTNKUGU0UEc0T1JneUE0SHpnQ1JxRTdxSURwQzJpckVCMTVLUU9JS0IwLVlvRUhZZm9iS2w0Y1FVeUtxeEFBVHNoUzBYYVZOaHBweWNTUlBxQWVFUmMzU244M3JZZWpZRkdsak55YWY0YUcyai1nZ2Nva0pjYTVSQkV2QTR5UjVVYzVlbDVLeUhSemZYSk9kNlFzM3R5bDM0a05jY2k1UGkxRlFHN1BNcC0tbldSN1Vodzh4RWFJZGxqS0dId050dkRXZUc1Z0xTOWpwMGIyakdpRUtJUDZKNWVvbngweUFydEVNRWZOZURNaUxrRVU2MFc?oc=5&hl=en-US&gl=US&ceid=US:en",
+            "pole": "western"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "G29",
+      "audit": "fact-check-general.md #29",
+      "verdict": "Fecha errónea + Duplicado",
+      "tracker": "ukraine",
+      "partition": "2026-10-16",
+      "expectRule": null,
+      "event": {
+        "id": "ukraine-russia-claims-kyiv-bridge-black-sea-vessels-oct16-2026",
+        "year": "Oct 16, 2026",
+        "title": "Russia Says It Hit Kyiv Bridge and Two Vessels in Black Sea",
+        "type": "strike",
+        "detail": "Russia's Defence Ministry claimed strikes on a bridge in Kyiv and on two vessels in the Black Sea. The claims come from Russian officials as reported by The Hindu and have not been independently confirmed; damage and casualties are not yet ",
+        "sources": [
+          {
+            "name": "The Hindu",
+            "tier": 2,
+            "url": "https://www.thehindu.com/news/international/russia-says-it-hit-kyiv-bridge-two-vessels-in-black-sea/article71544840.ece",
+            "pole": "international"
+          }
+        ],
+        "media": [
+          {
+            "type": "image",
+            "url": "https://www.thehindu.com/news/international/russia-says-it-hit-kyiv-bridge-two-vessels-in-black-sea/article71544840.ece",
+            "thumbnail": "https://th-i.thgim.com/public/incoming/1iiv4n/article71544854.ece/alternates/LANDSCAPE_1200/2026-10-04T171549Z_2100460197_RC2HWNABLSHE_RTRMADP_3_UKRAINE-CRISIS-ATTACK-KYIV-BRIDGE.JPG",
+            "source": "The Hindu"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "G37",
+      "audit": "fact-check-general.md #37",
+      "verdict": "Fuente mal etiquetada",
+      "tracker": "france",
+      "partition": "2026-10-13",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "oxfam-france-tax-equality-lawsuit-2026-10-13",
+        "year": "Oct 13, 2026",
+        "title": "Oxfam France Sues State Over 'Rupture of Equality Before Taxation'",
+        "type": "politics",
+        "detail": "Oxfam France files a lawsuit against the French state alleging a 'rupture of equality before taxation' that allows the wealthiest citizens to escape standard tax obligations. The case represents a domestic political and legal challenge to M",
+        "sources": [
+          {
+            "name": "Le Monde",
+            "tier": 1,
+            "url": "https://www.lemonde.fr/politique/article/2026/10/13/les-plus-riches-s-achetent-le-privilege-de-ne-pas-etre-soumis-aux-memes-regles-oxfam-attaque-l-etat-en-justice-pour-rupture-d-egalite-face-a-l-impot_6792809_823448.html",
+            "pole": "western"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "C4",
+      "audit": "fact-check-conflicto.md #4",
+      "verdict": "No corroborado",
+      "tracker": "iran-conflict",
+      "partition": "2026-10-24",
+      "expectRule": "year-imprecise",
+      "event": {
+        "id": "iran-warns-us-warships-gulf-trump-weighs-strikes-2026-10-24",
+        "year": "2026",
+        "title": "Iran Says It Will Not Let US Warships Near the Gulf as Trump Weighs New Attacks",
+        "type": "military",
+        "detail": "Iran said US warships would not be allowed to approach the Gulf under any circumstances, warning it could hit US bases and ships and Gulf economic infrastructure. Trump said there would be no strike on the day, while reports (WSJ, FT) descr",
+        "sources": [
+          {
+            "name": "Al Jazeera",
+            "tier": 2,
+            "url": "https://www.aljazeera.com/news/2026/10/24/iran-says-wont-allow-us-warships-to-get-close-as-trump-ponders-new-attacks",
+            "pole": "middle_eastern"
+          }
+        ],
+        "media": [
+          {
+            "type": "article",
+            "url": "https://www.aljazeera.com/news/2026/10/24/iran-says-wont-allow-us-warships-to-get-close-as-trump-ponders-new-attacks",
+            "thumbnail": "https://www.aljazeera.com/news/2026/10/24/iran-says-wont-allow-us-warships-to-get-close-as-trump-ponders-new-attacks",
+            "source": "Al Jazeera"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "C5",
+      "audit": "fact-check-conflicto.md #5",
+      "verdict": "Fuente mal etiquetada",
+      "tracker": "iran-conflict",
+      "partition": "2026-10-23",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "trump-may-carry-out-another-military-operation-iran-2026-10-23",
+        "year": "Oct 23, 2026",
+        "title": "Trump Says US May Carry Out Another Military Operation Against Iran",
+        "type": "diplomatic",
+        "detail": "President Trump said the US may carry out another military operation against Iran, per Reuters via Google News, adding to reports of US-Israeli planning for renewed strikes.",
+        "sources": [
+          {
+            "name": "Reuters (via Google News)",
+            "tier": 2,
+            "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZjhrQTB6UmEzUzQ0N1RPV1BiZXhoaGdyWmhCTVpTTWgydnE3aEd0WHJHXzlpR09JXzh0SVpGSHkzc0JJR2g4M21MbVM1dUljQzd4UWNrSnlDWkw2SlgzOHlITmpJNHpuTTAtMmdPMXdXR0JGQlF4LUtHMTUxSWdWeVRoZVhMRlJtY0NmNHp4enJ2NzVwdE5xUm1zdVRfZ0pYdE0wRGFpU0k0eGpMZTlpNEl2bmQ?oc=5&hl=en-US&gl=US&ceid=US:en",
+            "pole": "western"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "C7",
+      "audit": "fact-check-conflicto.md #7",
+      "verdict": "Fuente mal etiquetada (AJ tier 1)",
+      "tracker": "mecca-defense-pact",
+      "partition": "2026-10-13",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "egypt-attendant-funeral-houthi-riyadh-oct13",
+        "year": "Oct 13, 2026",
+        "title": "Egypt Holds Funeral for Flight Attendant Killed in Houthi Missile Strike on Riyadh",
+        "type": "casualty",
+        "detail": "A funeral was held in Egypt for an Egyptian flight attendant killed in the Houthi missile strike on Riyadh, highlighting the civilian toll from the escalating Houthi-Saudi Arabia conflict. The death of an Egyptian national adds pressure on ",
+        "sources": [
+          {
+            "name": "Al Jazeera",
+            "tier": 1,
+            "url": "https://www.aljazeera.com/video/newsfeed/2026/10/13/funeral-for-egyptian-flight-attendant-killed-in-houthi-attack-on-riyadh?traffic_source=rss",
+            "pole": "middle_eastern"
+          }
+        ],
+        "media": [
+          {
+            "type": "image",
+            "url": "https://www.aljazeera.com/video/newsfeed/2026/10/13/funeral-for-egyptian-flight-attendant-killed-in-houthi-attack-on-riyadh?traffic_source=rss",
+            "thumbnail": "https://www.aljazeera.com/wp-content/uploads/2026/10/image-1791923604.jpg?resize=1920%2C1080&quality=80",
+            "source": "Al Jazeera"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "C14",
+      "audit": "fact-check-conflicto.md #14",
+      "verdict": "Fecha errónea",
+      "tracker": "ukraine-war",
+      "partition": "2026-11-19",
+      "expectRule": null,
+      "event": {
+        "id": "colby-criticizes-ukraine-strikes-germany-rebuke-20261119",
+        "year": "Nov 19, 2026",
+        "title": "Pentagon's Colby Chides Ukraine's Strikes Inside Russia; Germany Rebukes Him",
+        "type": "diplomatic",
+        "detail": "Pentagon policy chief Elbridge Colby criticized Ukraine's strikes inside Russia, drawing a rebuke from Germany. Only the headline was available; the specifics of the remarks are not verified.",
+        "sources": [
+          {
+            "name": "Google News (headline)",
+            "tier": 4,
+            "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNdEoyb1NuRTZNcnZfQXdFcjhMUmFaRkNPWmtueGZfY0FiVEY0eHNTbWppVlMxTlRBUTBUSkdsYTV5VWtXOG9tdGVfS1pQSnY4MHJrS0N0WXNNR2ZUYlE0eVlacThieVhqajBNbmpTaVlmSVlsTDg3WE9neGk2X2ZJMEdPOEdwSjZQT1NWcnJfdjc5TUpSakRidw?oc=5&hl=en-US&gl=US&ceid=US:en",
+            "pole": "international"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "C18",
+      "audit": "fact-check-conflicto.md #18",
+      "verdict": "Cifra errónea",
+      "tracker": "ukraine-war",
+      "partition": "2026-11-01",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "russia-record-monthly-losses-october-20261101",
+        "year": "Nov 1, 2026",
+        "title": "Ukraine Says Russia Suffered Record Monthly Combat Losses in October",
+        "type": "military",
+        "detail": "Ukrainian figures cited in aggregated reports say Russia lost 54,400 personnel in October, a record monthly total, bringing cumulative Russian casualties to about 2.1 million since the full-scale invasion began. These are Ukrainian claims a",
+        "sources": [
+          {
+            "name": "Google News (aggregated report)",
+            "tier": 2,
+            "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNeXlsUnNEbjVDNExHdUNqZ3ZfaTFBOWdwekkyaTNxV2dMOG9VU2hPa0tQMzJ4MWotdVdQSzJjekt0THFXdk92aHh5WUdIMXlCa0V6b21SSEt6QTNFbGhLcFVUbWFDUlRZSE1JdmE2YzNsQWFfZ1k4VmdaRjlrTk1jVjJJOVgwVnRjRFlVd3VGZy02UnJ0VjlvdlVxU0otQkVEVTNPOElGUQ?oc=5&hl=en-US&gl=US&ceid=US:en",
+            "pole": "international"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "C21",
+      "audit": "fact-check-conflicto.md #21",
+      "verdict": "Duplicado",
+      "tracker": "ebola-outbreak",
+      "partition": "2026-10-12",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "kenya-first-ebola-death-oct-12-2026",
+        "year": "Oct 12, 2026",
+        "title": "Kenya Records First Ebola Death, Triggering Urgent Containment Response",
+        "type": "development",
+        "detail": "Kenya has recorded its first Ebola fatality, with authorities confirming a death linked to the ongoing DRC Bundibugyo outbreak. Health officials launched an urgent containment response to trace contacts and prevent further spread beyond the",
+        "sources": [
+          {
+            "name": "AllAfrica",
+            "tier": 2,
+            "url": "https://allafrica.com/stories/202610120009.html",
+            "pole": "international"
+          }
+        ],
+        "media": [
+          {
+            "type": "image",
+            "url": "https://allafrica.com/stories/202610120009.html",
+            "thumbnail": "https://cdn.allafrica.com/static/images/structure/aa-logo-rgba-no-text-square.png",
+            "source": "AllAfrica"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "C22",
+      "audit": "fact-check-conflicto.md #22",
+      "verdict": "Fuente mal etiquetada (tier 1 vía GN)",
+      "tracker": "yemen-conflict",
+      "partition": "2026-10-12",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "saudi-air-defence-probe-riyadh-13-killed-oct12-2026",
+        "year": "Oct 12, 2026",
+        "title": "Saudi Arabia Investigates Air Defence Failure After Riyadh Airport Strike Kills 13",
+        "type": "investigation",
+        "detail": "Saudi Arabia has opened an investigation into how its air defence systems failed to intercept the Houthi missile strike on King Khalid International Airport in Riyadh that killed at least 13 people. The inquiry comes under mounting pressure",
+        "sources": [
+          {
+            "name": "Reuters",
+            "tier": 1,
+            "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNdTJDTTZkUEJRZFk3N0FaYUh4aEdBMWM5SDVxYjI1ODNfWElZNk9Wbmphekl5Y25vZTVaVzRMT01SclVXRkRZQU0wS2QxMF8xelB3UGFLWlJfeFBfcHdtdWp2M04zWTVSWGpNbzF5aXlvMVBtWFBqbWhBamoxbnhMVktBV1VwVl9WbVFjcnFsUEF6N1djQzNEUmFkaEI5U2JLNWc0ckJsaWNsWEVXS3pSUHFOUVFWUnB1cFhFUHJvYV94WFUtQjI0RmVWdDZUZ3hSYlg00gHgAUFVX3lxTE5VeDBrYnYySDNZNjVSOEZvME9qc1RJNXk3RGtqNFBPZHZaeEFVOGxUX0YxeFYzeGx2dThzNGZ6bTJDY3VGVVljSGxYVmZfOW5rVVYwVXFJaV9kTzRDd0txV253MHVBR2tYdWxmNTlDRXgzMlU2aC11NUVfZ3JfRUg0anJOTzRsOTliTWoyWklJUHhCMU42VjZCdkJVVFJjTTRUMUhoOGJzYlBnSElhZV95bUI3ekh4TXViUURkcVpIaXBFSElKbzg5bU9hYlExWGdhMDFMb0ZlNWt1RFQtNHdC?oc=5&hl=en-US&gl=US&ceid=US:en",
+            "pole": "western"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "C27",
+      "audit": "fact-check-conflicto.md #27",
+      "verdict": "Fuente mal etiquetada (AJ tier 1)",
+      "tracker": "israel-palestine",
+      "partition": "2026-10-11",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "syrian-families-demand-release-detainees-israel-oct11-2026",
+        "year": "Oct 11, 2026",
+        "title": "Syrian Families Publicly Demand Release of Relatives Detained by Israel",
+        "type": "human-rights",
+        "detail": "Syrian families held a public demonstration demanding the release of their relatives who have been detained by Israel, highlighting cross-border detention dynamics in the aftermath of the October 7 conflict and Israel's expanded military op",
+        "sources": [
+          {
+            "name": "Al Jazeera",
+            "tier": 1,
+            "url": "https://www.aljazeera.com/video/newsfeed/2026/10/11/syrian-families-demand-release-of-detainees-held-by-israel",
+            "pole": "middle_eastern"
+          }
+        ],
+        "media": [
+          {
+            "type": "image",
+            "url": "https://www.aljazeera.com/video/newsfeed/2026/10/11/syrian-families-demand-release-of-detainees-held-by-israel",
+            "thumbnail": "https://www.aljazeera.com/wp-content/uploads/2026/10/image-1791750252.jpg?resize=1920%2C1080&quality=80",
+            "source": "Al Jazeera"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "C30",
+      "audit": "fact-check-conflicto.md #30",
+      "verdict": "Agregador tier 1",
+      "tracker": "october-7-attack",
+      "partition": "2026-10-11",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "oct7-idf-kills-abu-qala-kisufim-oct-2026",
+        "year": "2026",
+        "title": "IDF Kills Nukhba Platoon Commander Tied to Oct. 7 Kisufim Outpost Attack",
+        "type": "military",
+        "detail": "The IDF says an airstrike in Khan Younis killed Hisham Jamal Abu Qala, a Hamas Nukhba platoon commander who it says helped organize the October 7, 2023 attack on the Kisufim outpost and recently planned attacks on Israeli troops and civilia",
+        "sources": [
+          {
+            "name": "IDF statement via LibNanews",
+            "tier": 1,
+            "url": "https://live.libnanews.com/event/ev-1787156619701-283c",
+            "pole": "middle_eastern"
+          }
+        ],
+        "media": [
+          {
+            "type": "article",
+            "url": "https://live.libnanews.com/event/ev-1787156619701-283c",
+            "thumbnail": "https://live.libnanews.com/event/ev-1787156619701-283c",
+            "source": "LibNanews"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "C34",
+      "audit": "fact-check-conflicto.md #34",
+      "verdict": "Fuente mal etiquetada",
+      "tracker": "ukraine-war",
+      "partition": "2026-10-11",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "ukraine-kyiv-rejects-trump-zelensky-replacement-oct-11",
+        "year": "Oct 11, 2026",
+        "title": "Kyiv Formally Rejects Trump's Call to Replace Zelensky; Drones Hit Russian Data Hub",
+        "type": "political",
+        "detail": "Ukraine formally rejected Trump's demand for a new Ukrainian president, declaring Zelensky's replacement non-negotiable. In a separate development, Ukrainian drones struck a Russian data hub — marking a new category of infrastructure target",
+        "sources": [
+          {
+            "name": "Google News",
+            "tier": 2,
+            "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNUTZRT0ZmMlNPd21VeXR3bnZsY1kxZ1dSWWlfbWhLU3N0ZmtmWDFhN3VJTzI4NXM5NFpaejlEMkhQTldwaVJyb1JtUWJZcUxGRXhmd2NuQ3RackFvN2pldXhjcVNSeUVnY3NJSDdXZnktR0gzVG1mOXhFaC1FWllWUlduQ0dmcDAxY185dmtyWlh6djJRQmtSOVJVRXJRWXfSAaQBQVVfeXFMTnpqYjJaZldEamhZcUxqb0llRkVUQzl0THREZlR1TE1YcTRXakxTU2xLTWJMVU91MXVxQUVyNjR4ODJVc1NQRXVqMS1xME5rZGF6dkFmTEE0WGZRTEtMbF83cUpuaktFT1B6b2diLVZxRWxWQ25uM01vZnJkckpvbnBwTWF6NE1XbUN3SHNXWGxodWs4T25xcjZBak9tOUZmVFdpazY",
+            "pole": "western"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "C35",
+      "audit": "fact-check-conflicto.md #35",
+      "verdict": "Fuente mal etiquetada",
+      "tracker": "yemen-conflict",
+      "partition": "2026-10-09",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "coalition-wide-scale-operations-houthi-targets-oct9-2026",
+        "year": "Oct 9, 2026",
+        "title": "Saudi-Led Coalition Launches Wide-Scale Military Operations Against Houthi Targets Across Yemen",
+        "type": "airstrike",
+        "detail": "The Saudi-led coalition conducted wide-scale military operations against Houthi targets across Yemen in direct response to the Houthi missile strikes on Riyadh's King Khalid International Airport. The operations marked a significant escalat",
+        "sources": [
+          {
+            "name": "Reuters",
+            "tier": 2,
+            "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOQU5SSVNPNXJGRXp5ZnFHYlNkT0tPcHR6bmgwVldkTzZEdFFPdC12dWJrQnozN1M1aVBnTjFjYXJ0ODc4UFppUURXZDNFWmVUaTNVZHVuOTF2bXcxSVY5N2FaQk5OWjJTSXdrcGxrdGJvQW53ek9qUEpQQkF0azFZS3BrdTdHM1dST1p2ZmxMRHF2UEJ4UE1VUXctYVYtaHZBd0lNV2QtSWEwRkFpMkVjVWtWQVAzamlTbW42a2RkSzVTbVJ5MlhJcktwTzRLZ9IB0wFBVV95cUxQXzZzQnFFbUtHVTI0cGdiaXg5cnRodkl2Qm5ZdDFScEhOMVEtekJSR1ZmZF9Ha2NrUWJ3SUp5OWluYWNBdWxsV3VzNGppNjA3b0hIM0EyelJxS2d4LXEwVl9CS2JyeXA5a05ySnJoaWxUbm1ocTd5bElPeEF1ekRDUGdUSG44c1hvTl9fS05GRVE0TmFEUGZvdlRDZ0pIdzY2THN2d2g0Vm9nQVRPbmE1ZTlrVmFOUVhpQXhjM0lvMDhaX3pSdTliWVUtLWJKYTAzV2xZ",
+            "pole": "western"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "C36",
+      "audit": "fact-check-conflicto.md #36",
+      "verdict": "Fuente mal etiquetada",
+      "tracker": "ukraine-war",
+      "partition": "2026-10-14",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "zelensky-condemns-ally-warning-failure-power-plant-20261014",
+        "year": "Oct 14, 2026",
+        "title": "Zelensky Condemns 'Absolutely Unjust' Ally Failure to Warn Ukraine Before Russian Power Plant Strike",
+        "type": "diplomacy",
+        "detail": "Ukrainian President Zelensky publicly criticized allies for what he called an 'absolutely unjust' failure to provide advance warning to Ukraine before a Russian strike on a power plant. The statement underscores ongoing tensions between Kyi",
+        "sources": [
+          {
+            "name": "Google News",
+            "tier": 2,
+            "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxONi1HcG5uR0JIY1ZCTnhPb0M0VTZTcWxCOWJzUDBObDJCYlgzU2d1ZkVtZDMwaF82LVNFTlR2Nk1UWktwcFVILWktREozQVNnU2lKcXVxSU1sWTJCVVZDOFhUQVpsQ0RTVTZrd0xVZUM3VGFQT1ZkN1hnUjJ2UjVaZXFfTlp0dVJBMG1xNXNUalE5bVJCbUNlWmsyekFzX1BXWHBXQ0xIZm9jRDIzUTBkX1ZuR3o3Ul9qbHQ0Qkktc195RUUyMWt3Q0x6dTRzLTVWYXZ3Rk1ySjl1YmpXM0NHMmQtRVNKdGY2LWc?oc=5&hl=en-US&gl=US&ceid=US:en",
+            "pole": "western"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "C39",
+      "audit": "fact-check-conflicto.md #39",
+      "verdict": "Exagerado",
+      "tracker": "iran-conflict",
+      "partition": "2026-10-10",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "us-aircraft-losses-81-cost-44b-iran-war-2026-10-10",
+        "year": "Oct 10, 2026",
+        "title": "US Military Has Lost 81 Aircraft in Iran War; Total Cost Reaches $44 Billion",
+        "type": "military",
+        "detail": "The US military has lost 81 aircraft over the course of the Iran war as the total financial cost of the conflict has ballooned to $44 billion. The aircraft losses include combat losses and operational accidents, representing one of the larg",
+        "sources": [
+          {
+            "name": "Reuters",
+            "tier": 2,
+            "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5GcURnTFU1UkUxeWZ4bkoxQjFrMWlKbVpndE03OFZuY2tiUlllOThpZ0lPVUtTY0pBalZkRnBBVEZhUXVsU0hhRGxYNTYyRWF6WXpFUVUwbFpadXUyNmM4?oc=5&hl=en-US&gl=US&ceid=US:en",
+            "pole": "western"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "C45",
+      "audit": "fact-check-conflicto.md #45",
+      "verdict": "Duplicado",
+      "tracker": "yemen-conflict",
+      "partition": "2026-10-09",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "houthi-missile-riyadh-airport-airlines-oct9-2026",
+        "year": "Oct 9, 2026",
+        "title": "Houthis Claim Missile Strike on Riyadh Airport; Airlines Suspend Flights",
+        "type": "strike",
+        "detail": "Houthi forces claimed a missile strike on King Khalid International Airport in Riyadh, with explosions reported across the Saudi capital. Multiple airlines suspended flights to Riyadh in response, marking a significant escalation of Houthi ",
+        "sources": [
+          {
+            "name": "Al Jazeera",
+            "tier": 2,
+            "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNOE5hMVMtZW5rMU9xblVNLUNVRkhITXNRSzYyUzJnOEZ6M2k5WGlURjdNUzVoSFdyX0VsT0lvSGZhWWFmdGRuZjI3UHNiN0hYeXJ2NzB1TzZVUXpwM2FZanZQem5WSkNQSkNZOWV2c2puU1l0SUJQc3lRTFRTd25VVVdkaE04Q01BQ19KR2ZMR0FiLTROT1ROaWdaRjBOQmM5?oc=5&hl=en-US&gl=US&ceid=US:en",
+            "pole": "middle_eastern"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "C48",
+      "audit": "fact-check-conflicto.md #48",
+      "verdict": "Exagerado",
+      "tracker": "gaza-war",
+      "partition": "2026-10-10",
+      "expectRule": "source-tier",
+      "event": {
+        "id": "biden-official-netanyahu-ceasefire-delay-accusation-2026-10-10",
+        "year": "Oct 10, 2026",
+        "title": "Former Biden Official Accuses Netanyahu of Deliberately Delaying Gaza Ceasefire by Six Months for Political Reasons",
+        "type": "diplomacy",
+        "detail": "A former Biden administration official has accused Israeli Prime Minister Benjamin Netanyahu of deliberately delaying a Gaza ceasefire deal by approximately six months for domestic political reasons. The accusation suggests Netanyahu's poli",
+        "sources": [
+          {
+            "name": "News Report",
+            "tier": 2,
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9GTWtOdDh6b3o0YkhUcFFpZEtfOGZqZndTVEgyenpOZTZ2QlBOdmUwRDVqVHhwemFyWmsyZGZ5d1lCMS1QUUJObnM1WlJTYk1VNW10Sk9mbG5XWlhn?oc=5&hl=en-US&gl=US&ceid=US:en",
+            "pole": "western"
+          }
+        ]
+      }
+    }
+  ],
+  "context": [
+    {
+      "tracker": "ebola-outbreak",
+      "partition": "2026-10-06",
+      "event": {
+        "id": "kenya-first-ebola-death-drc-import-oct2026",
+        "year": "Oct 6, 2026",
+        "title": "Kenya Confirms First-Ever Ebola Death — Case Imported from DRC",
+        "type": "outbreak-spread",
+        "detail": "Kenya confirmed its first-ever Ebola fatality on 6 October 2026: a case imported from the Democratic Republic of Congo, according to Reuters and local Kenyan outlets. The death marks the first Ebola-related mortality recorded on Kenyan soil",
+        "sources": [
+          {
+            "name": "Reuters",
+            "tier": 2,
+            "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBzWGxkWVVULVh3MHlWclZVVXJENTFyamw0YWljX3BDbV9CdHFGcElyMGJSbl9PR2JnWG1ZcXFSSUNKMzQzQ00zSllUMUJJOHhjeURZcTFIVkV4a3R2ektGM1g2VzNnOFQ3QXQ0eVVTbERra0tEaldxQQ?oc=5&hl=en-US&gl=US&ceid=US:en",
+            "pole": "western"
+          },
+          {
+            "name": "Kenyan local outlets",
+            "tier": 2,
+            "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOWlJLbDdiRHg1YS1UZEJ1anM1UjA0S25hS0hNSnRWNHNvb2xnaGVxYkpBVWhSVC1Pdm9vZ3ltbzJsY2RwV0xYSjQ3TGRhT3hOSkxLTElLSUxqV3QxOHpzOVJPNlhyWFIwYzI4RnlkODBWU0hZR3BWMmhNdkpfZGxYVzN0Z05RcUhnYTFQdldFTFV4SzhYaTk3UDBYY1hkdHJLRHIta1JYc2g1NVhzbkxENU9SZ3RJaDVLWFh4cklWYXhLa1l1SmdtdUxCc2pKQlhz?oc=5&hl=en-US&gl=US&ceid=US:en",
+            "pole": "western"
+          }
+        ]
+      }
+    },
+    {
+      "tracker": "yemen-conflict",
+      "partition": "2026-10-08",
+      "event": {
+        "id": "houthi-missile-strike-riyadh-oct8-2026",
+        "year": "Oct 8, 2026",
+        "title": "Houthis Claim Missile Strike on Riyadh, Explosions Heard in Saudi Capital",
+        "type": "attack",
+        "detail": "Houthi forces claimed a direct missile strike on Riyadh, with explosions reportedly heard across the Saudi capital — described as the most significant Houthi strike on Riyadh in months. The attack marks a major escalation in the conflict an",
+        "sources": [
+          {
+            "name": "Google News",
+            "tier": 3,
+            "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSGloUDMyUGkxaElFaDFGV3FMMkdKNWUzclF0OG5EQzZaOXBFSnJ3ZW12UHlaN2ZPcFFSZGpRQkt2X0FXTkIzQXJPQnV3U0RJdi16M3ZfWWZRV0xDQ1NCUEZYY0NVYWpyX25oWEcwcXJ3RkpsS3B2cnFKc1EwcDRGQ0dzX0dIbWxYeWN4QWlBeGQxM3o1cHhvTE1LZTZKcjF4cExNXy1tQjVVRUZoeHBBV0luMDNHVlRfWlI0?oc=5&hl=en-US&gl=US&ceid=US:en",
+            "pole": "western"
+          }
+        ]
+      }
+    },
+    {
+      "tracker": "ukraine",
+      "partition": "2026-10-03",
+      "event": {
+        "id": "kyiv-northern-bridge-strike-oct-3-2026",
+        "year": "Oct 3, 2026",
+        "title": "Russia Strikes Kyiv's Northern Bridge for Third Straight Day of Infrastructure Attacks",
+        "type": "military",
+        "detail": "A Russian strike hit Kyiv's Northern Bridge over the Dnipro on October 3, 2026, damaging the road surface and trolleybus power lines and halting traffic; two people were injured. It followed strikes on the Southern Bridge the previous day, ",
+        "sources": [
+          {
+            "name": "Kyiv Independent",
+            "tier": 2,
+            "url": "https://kyivindependent.com/russia-strikes-key-kyiv-bridge-for-3rd-straight-day-as-attacks-intensify/",
+            "pole": "western"
+          },
+          {
+            "name": "CNN",
+            "tier": 2,
+            "url": "https://www.cnn.com/2026/10/03/europe/russia-strikes-northern-southern-bridges-kyiv-attacks-intl",
+            "pole": "western"
+          },
+          {
+            "name": "Bloomberg",
+            "tier": 2,
+            "url": "https://www.bloomberg.com/news/articles/2026-10-03/russia-strikes-major-kyiv-bridge-logistics-hub-with-drones",
+            "pole": "western"
+          }
+        ],
+        "media": [
+          {
+            "type": "image",
+            "url": "https://kyivindependent.com/russia-strikes-key-kyiv-bridge-for-3rd-straight-day-as-attacks-intensify/",
+            "thumbnail": "https://assets.kyivindependent.com/content/images/2026/10/gettyimages-1146677746-612x612_20261003-045140_20261003-045144.jpg",
+            "source": "Kyiv Independent"
+          }
+        ]
+      }
+    }
+  ]
+}
