@@ -917,6 +917,21 @@ body::before {
   margin-bottom: 0.75rem;
 }
 
+/* status: "unverified" (E4-09) — high-impact event below the sourcing bar */
+.tl-unverified {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-amber);
+  border: 1px solid var(--accent-amber);
+  border-radius: 3px;
+  padding: 0 0.3rem;
+  margin-top: 0.2rem;
+  vertical-align: middle;
+}
+
 .tl-detail-body {
   font-size: 0.88rem;
   color: var(--text-secondary);
