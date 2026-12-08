@@ -20,11 +20,16 @@
  *                      2+ days: the date is the feed's, not the event's
  *   figure-not-in-source a number in the title that no available source text
  *                      contains (only where a source text is available)
+ *   unverified-high-impact a breaking or deadly event without a tier ≤ 2
+ *                      source or two independent ones, not marked
+ *                      `status: "unverified"` (E4-09; the "300% tariffs" and
+ *                      "Hamas military wing chief" single-source claims)
  *
  * Severity: `error` where the rule is certain, `warning` where it is a
  * heuristic. Thresholds are constants below, each with its reason.
  */
 import { checkSourceTier, hostMatches, hostOf, isAggregatorHost, isOfficialHost, REFERENCE_HOSTS } from '../../src/lib/source-tiers';
+import { assessEvent } from '../../src/lib/event-verification';
 
 export type RuleId =
   | 'source-tier'
@@ -34,6 +39,7 @@ export type RuleId =
   | 'possible-duplicate'
   | 'stale-source'
   | 'figure-not-in-source'
+  | 'unverified-high-impact'
   | 'duplicate-id'
   | 'invalid-file';
 
@@ -87,6 +93,8 @@ export interface LintContext {
   now: Date;
   /** Keyed by `normalizeUrl()`. */
   sourceTexts?: Map<string, SourceText>;
+  /** The run that added the event was a breaking-news run (every new event is high impact). */
+  breaking?: boolean;
 }
 
 // ── Thresholds ──
@@ -449,6 +457,16 @@ function ruleFigures(ev: Record<string, unknown>, ctx: LintContext): { issues: L
   };
 }
 
+/**
+ * A high-impact event below the sourcing bar must say so. Certain once the
+ * tiers are the table's, so an error: the fix is one field, or a better source.
+ */
+function ruleVerification(ev: Record<string, unknown>, ctx: LintContext): LintIssue[] {
+  const r = assessEvent(ev, { breaking: ctx.breaking });
+  if (r.verified || ev.status === 'unverified') return [];
+  return [issue(ctx, 'unverified-high-impact', 'error', `${r.reason}; cite a tier ≤ 2 source or a second independent one, or set "status": "unverified"`)];
+}
+
 export interface EventLintResult {
   issues: LintIssue[];
   /** False when the title has figures but no source text was available to check them. */
@@ -465,6 +483,7 @@ export function lintEvent(ev: Record<string, unknown>, ctx: LintContext): EventL
     ...ruleUrlAlreadyCited(ctx, prior),
     ...ruleDuplicateTitle(ctx, prior),
     ...ruleStaleSource(ev, ctx),
+    ...ruleVerification(ev, ctx),
     ...figures.issues,
   ];
   const dupId = prior.find((r) => r.id === ctx.self.id && r.file !== ctx.self.file);

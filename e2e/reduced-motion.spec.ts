@@ -1,0 +1,147 @@
+import { test, expect, type Page } from '@playwright/test';
+import { createHash } from 'node:crypto';
+import { TOUR_DONE, waitForCommandCenter } from './helpers/hydration';
+
+/**
+ * A11Y-03: `prefers-reduced-motion` and the visible pause button.
+ *
+ * Before: with `reducedMotion: 'reduce'` the homepage globe kept rotating,
+ * the broadcast still cycled trackers (Ukraine → Hormuz in ~12 s), the
+ * ticker was still scrolled by JS and the mobile stories still advanced —
+ * only CSS animations were neutralised. There was no visible control to
+ * pause any of it (WCAG 2.2.2).
+ *
+ * The broadcast dwells 8 s per tracker after a 2–2.5 s fly-to, and stories
+ * advance every 10 s, so a 14 s window always contains a change when motion
+ * is allowed (the control test below proves the measurement can see one).
+ */
+const WINDOW_MS = 14_000;
+
+async function mockFeeds(page: Page) {
+  await page.route('**/_hourly/alerts.json', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ version: 1, generated: new Date().toISOString(), windowHours: 72, entries: [] }) }));
+}
+
+interface Frame {
+  lowerThird: string;
+  tickerScroll: number;
+  globeHash: string;
+}
+
+async function sample(page: Page): Promise<Frame> {
+  const lowerThird = (await page.locator('.broadcast-lower-third .broadcast-lt-name').first().textContent())?.trim() ?? '';
+  const tickerScroll = await page.locator('.broadcast-ticker-track').first().evaluate(el => Math.round(el.scrollLeft));
+  return { lowerThird, tickerScroll, globeHash: await globeHash(page) };
+}
+
+async function globeHash(page: Page): Promise<string> {
+  const shot = await page.getByTestId('globe-canvas-wrap').screenshot({ animations: 'disabled' });
+  return createHash('sha1').update(shot).digest('hex');
+}
+
+/**
+ * Wait until two globe frames a second apart are identical. Stopping is not
+ * instant: OrbitControls damps the last rotation out, and a fly-to already
+ * under way lands — fractions of a second in a browser, several seconds at
+ * the few frames per second software GL gives headless Chromium.
+ */
+async function waitForStillGlobe(page: Page): Promise<void> {
+  let previous = await globeHash(page);
+  await expect.poll(async () => {
+    const current = await globeHash(page);
+    const same = current === previous;
+    previous = current;
+    return same;
+  }, { timeout: 20_000, intervals: [1_000] }).toBe(true);
+}
+
+async function openHome(page: Page) {
+  await page.goto('./', { waitUntil: 'load' });
+  await waitForCommandCenter(page);
+  await expect(page.getByTestId('globe-canvas-wrap').locator('canvas').first()).toBeVisible({ timeout: 120_000 });
+  // First tracker appears after the broadcast's initial delay.
+  await expect(page.locator('.broadcast-lower-third .broadcast-lt-name').first()).toBeVisible({ timeout: 30_000 });
+  // Let the jump/fly-to and the texture load settle before the first sample.
+  await page.waitForTimeout(4_000);
+}
+
+test.describe('Reduced motion (desktop homepage)', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(TOUR_DONE);
+    await mockFeeds(page);
+  });
+
+  test('with prefers-reduced-motion nothing moves by itself and the pause button shows it', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openHome(page);
+
+    const toggle = page.locator('.broadcast-status-row').getByTestId('motion-toggle');
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.broadcast-live-badge')).toHaveClass(/paused/);
+    await waitForStillGlobe(page);
+
+    const before = await sample(page);
+    await page.waitForTimeout(WINDOW_MS);
+    const after = await sample(page);
+    expect(after.lowerThird).toBe(before.lowerThird);
+    expect(after.tickerScroll).toBe(before.tickerScroll);
+    expect(after.globeHash, 'the globe rendered different pixels: it rotated or animated').toBe(before.globeHash);
+  });
+
+  test('without the preference the broadcast cycles, and the pause button stops it', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await openHome(page);
+
+    // Control: motion allowed, the lower-third moves on within the window.
+    const first = (await sample(page)).lowerThird;
+    await expect.poll(async () => (await sample(page)).lowerThird, { timeout: WINDOW_MS + 6_000, intervals: [1_000] }).not.toBe(first);
+
+    const toggle = page.locator('.broadcast-status-row').getByTestId('motion-toggle');
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('html')).toHaveAttribute('data-motion', 'still');
+    // Move the mouse off the overlay: hovering it is a separate (15 s) pause.
+    await page.mouse.move(700, 450);
+    await waitForStillGlobe(page);
+
+    const before = await sample(page);
+    await page.waitForTimeout(WINDOW_MS);
+    const after = await sample(page);
+    expect(after.lowerThird).toBe(before.lowerThird);
+    expect(after.globeHash).toBe(before.globeHash);
+
+    // The choice survives a reload.
+    await page.reload({ waitUntil: 'load' });
+    await waitForCommandCenter(page);
+    await expect(page.locator('.broadcast-status-row').getByTestId('motion-toggle')).toHaveAttribute('aria-pressed', 'true');
+  });
+});
+
+test.describe('Reduced motion (mobile stories)', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test('stories do not auto-advance with prefers-reduced-motion', async ({ page }) => {
+    await page.addInitScript(TOUR_DONE);
+    await mockFeeds(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./', { waitUntil: 'load' });
+
+    const name = page.locator('.story-carousel .story-name').first();
+    await expect(name).toBeVisible({ timeout: 90_000 });
+    await expect(page.locator('astro-island:not([ssr]) .story-carousel')).toBeVisible({ timeout: 90_000 });
+    await expect(page.locator('.story-carousel').getByTestId('motion-toggle')).toHaveAttribute('aria-pressed', 'true', { timeout: 30_000 });
+    // Hydration re-sorts the stories once (client-side relevance); that is
+    // not auto-advance, so sample after it.
+    await page.waitForTimeout(2_000);
+
+    const before = await name.textContent();
+    const fill = page.locator('.story-progress-fill').first();
+    await page.waitForTimeout(WINDOW_MS);
+    expect(await name.textContent()).toBe(before);
+    // The segment timer never started.
+    expect(await fill.evaluate(el => (el as HTMLElement).style.width)).toBe('0%');
+  });
+});

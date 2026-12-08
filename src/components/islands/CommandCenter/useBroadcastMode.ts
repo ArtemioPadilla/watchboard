@@ -1,6 +1,7 @@
 import { useRef, useState, useCallback, useEffect } from 'react';
 import { sortByRelevance } from '../../../lib/relevance';
 import { EMPTY_INTERESTS, type Interests } from '../../../lib/interests';
+import { useMotionPreference } from '../shared/useMotionPreference';
 
 interface TrackerForBroadcast {
   slug: string;
@@ -83,6 +84,10 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
   const mountedRef = useRef(true);
   const userPausedRef = useRef(false);
   const pauseTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  // Reduced motion or the pause button: the broadcast shows one tracker and
+  // holds it (no auto-cycle, no rotation, camera jumps instead of flying).
+  // Next/previous and clicks still work — they are the visitor's own moves.
+  const { still, stillRef } = useMotionPreference();
 
   const [featuredTracker, setFeaturedTracker] = useState<T | null>(null);
   const [phase, setPhase] = useState<BroadcastPhase>('idle');
@@ -113,7 +118,8 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
       : 30;
 
     const alt = altitudeForDistance(dist);
-    const duration = dist > 40 ? TRANSITION_BASE_MS + 500 : TRANSITION_BASE_MS;
+    // Held (reduced motion / pause button): jump, don't fly.
+    const duration = stillRef.current ? 0 : dist > 40 ? TRANSITION_BASE_MS + 500 : TRANSITION_BASE_MS;
     transitionDurationRef.current = duration;
 
     globeRef.current.setAutoRotate?.(false);
@@ -125,7 +131,7 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
     }
     onFeatureTracker?.(tracker.slug);
     setPhaseState('transitioning');
-  }, [globeRef, onFeatureTracker, setPhaseState]);
+  }, [globeRef, onFeatureTracker, setPhaseState, stillRef]);
 
   const advanceToNext = useCallback(() => {
     const q = queue.current;
@@ -189,8 +195,8 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
     // Resume dwelling on the current tracker (restart dwell timer)
     // instead of advancing to the next one
     setPhaseState('dwelling');
-    globeRef.current?.setAutoRotate?.(true, 0.08);
-  }, [clearPauseTimer, setPhaseState, globeRef]);
+    if (!stillRef.current) globeRef.current?.setAutoRotate?.(true, 0.08);
+  }, [clearPauseTimer, setPhaseState, globeRef, stillRef]);
 
   const userPause = useCallback(() => {
     setPhaseState('paused');
@@ -250,11 +256,13 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
           if (elapsed >= transitionDurationRef.current + 200) {
             // Transition complete, start dwelling
             setPhaseState('dwelling');
-            globeRef.current?.setAutoRotate?.(true, 0.08);
+            if (!stillRef.current) globeRef.current?.setAutoRotate?.(true, 0.08);
           }
           break;
 
         case 'dwelling':
+          // Held: stay on this tracker until the visitor moves on.
+          if (stillRef.current) break;
           if (mountedRef.current) {
             setProgress(Math.min(elapsed / DWELL_MS, 1));
           }
@@ -281,7 +289,21 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
     return () => {
       cancelAnimationFrame(rafRef.current);
     };
-  }, [enabled, flyToTracker, advanceToNext, setPhaseState, globeRef]);
+  }, [enabled, flyToTracker, advanceToNext, setPhaseState, globeRef, stillRef]);
+
+  // Pause button / OS setting flipped mid-broadcast. Holding stops the
+  // rotation and clears the progress bar; releasing restarts the dwell timer
+  // from zero so the cycle does not jump straight to the next tracker.
+  useEffect(() => {
+    if (!enabled) return;
+    if (still) {
+      globeRef.current?.setAutoRotate?.(false);
+      setProgress(0);
+    } else if (phaseRef.current === 'dwelling') {
+      phaseStartRef.current = performance.now();
+      if (!userPausedRef.current) globeRef.current?.setAutoRotate?.(true, 0.08);
+    }
+  }, [still, enabled, globeRef]);
 
   // Cleanup
   useEffect(() => {

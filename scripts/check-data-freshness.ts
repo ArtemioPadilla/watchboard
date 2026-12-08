@@ -22,6 +22,7 @@
 import { readFileSync, readdirSync, existsSync, appendFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isStaleKpi, kpiAgeDays, KPI_STALE_DAYS } from '../src/lib/kpi-freshness';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -53,6 +54,33 @@ const STALE_CADENCE_FACTOR = Number(process.env.FRESHNESS_CADENCE_FACTOR ?? 2);
  */
 const STALE_TRACKER_RATIO = Number(process.env.FRESHNESS_STALE_RATIO ?? 0.35);
 
+/**
+ * Share of live-tracker KPIs allowed to be older than KPI_STALE_DAYS (30)
+ * before we report (E4-02). A KPI is the figure in the hero strip; on
+ * 2026-12-07, 73% of live KPIs were more than 90 days old while the strip
+ * showed them as current, and nothing here looked at KPIs at all — a tracker
+ * whose events moved counted as fresh. Every stale KPI is listed regardless;
+ * this threshold only decides whether the run alerts. A ratio, not "any KPI",
+ * because a single slow-moving figure (an annual GDP, a census) is normal and
+ * an alarm that is always red stops being read. Set it to 0 to alert on any.
+ */
+const KPI_STALE_RATIO = Number(process.env.FRESHNESS_KPI_STALE_RATIO ?? 0.5);
+
+export interface StaleKpi {
+  slug: string;
+  id: string;
+  label: string;
+  lastUpdated: string | null;
+  /** Days since lastUpdated; null when the KPI carries no usable date. */
+  ageDays: number | null;
+}
+
+export interface KpiFreshness {
+  /** KPIs on active live trackers, day counters excluded. */
+  liveCount: number;
+  stale: StaleKpi[];
+}
+
 export interface TrackerFreshness {
   slug: string;
   lastRun: string | null;
@@ -71,6 +99,54 @@ export interface FreshnessReport {
   freshest: TrackerFreshness | null;
   stalest: TrackerFreshness | null;
   trackers: TrackerFreshness[];
+  kpis?: KpiFreshness;
+}
+
+/**
+ * Every KPI on an active live tracker that is older than KPI_STALE_DAYS or
+ * undated, oldest first. Historical trackers and day counters are exempt
+ * (see src/lib/kpi-freshness.ts).
+ */
+export function collectStaleKpis(now: Date, root: string = ROOT): KpiFreshness {
+  const trackersDir = join(root, 'trackers');
+  const stale: StaleKpi[] = [];
+  let liveCount = 0;
+
+  for (const slug of readdirSync(trackersDir)) {
+    let config: { status?: string; temporal?: string };
+    try {
+      config = JSON.parse(readFileSync(join(trackersDir, slug, 'tracker.json'), 'utf8'));
+    } catch {
+      continue;
+    }
+    if (config.status !== 'active' || (config.temporal ?? 'live') !== 'live') continue;
+
+    let kpis: unknown;
+    try {
+      kpis = JSON.parse(readFileSync(join(trackersDir, slug, 'data', 'kpis.json'), 'utf8'));
+    } catch {
+      continue;
+    }
+    if (!Array.isArray(kpis)) continue;
+
+    for (const k of kpis as Array<{ id?: string; label?: string; lastUpdated?: string; dayCounter?: unknown }>) {
+      if (!k || typeof k !== 'object' || k.dayCounter) continue;
+      liveCount++;
+      const dates = { lastUpdated: typeof k.lastUpdated === 'string' ? k.lastUpdated : undefined };
+      if (!isStaleKpi(dates, now)) continue;
+      stale.push({
+        slug,
+        id: String(k.id ?? '?'),
+        label: String(k.label ?? ''),
+        lastUpdated: dates.lastUpdated ?? null,
+        ageDays: kpiAgeDays(dates, now),
+      });
+    }
+  }
+
+  // Undated first (they are the least trustworthy), then oldest first.
+  stale.sort((a, b) => (b.ageDays ?? Infinity) - (a.ageDays ?? Infinity) || a.slug.localeCompare(b.slug));
+  return { liveCount, stale };
 }
 
 export function collectFreshness(now: Date, root: string = ROOT): TrackerFreshness[] {
@@ -130,7 +206,7 @@ export function collectFreshness(now: Date, root: string = ROOT): TrackerFreshne
   return out;
 }
 
-export function evaluate(trackers: TrackerFreshness[]): FreshnessReport {
+export function evaluate(trackers: TrackerFreshness[], kpis?: KpiFreshness): FreshnessReport {
   const reasons: string[] = [];
 
   // Unknown lastRun counts as stale — a tracker we cannot date is not evidence
@@ -175,7 +251,21 @@ export function evaluate(trackers: TrackerFreshness[]): FreshnessReport {
     }
   }
 
+  // Tertiary signal: the figures in the hero strip. A tracker whose events
+  // move while its KPIs sit unchanged for months looks fresh to the checks
+  // above and is not.
+  if (kpis && kpis.liveCount > 0) {
+    const ratio = kpis.stale.length / kpis.liveCount;
+    if (kpis.stale.length > 0 && ratio >= KPI_STALE_RATIO) {
+      reasons.push(
+        `${kpis.stale.length}/${kpis.liveCount} KPIs on live trackers (${Math.round(ratio * 100)}%) ` +
+          `were last verified more than ${KPI_STALE_DAYS}d ago or carry no date.`,
+      );
+    }
+  }
+
   return {
+    kpis,
     healthy: reasons.length === 0,
     reasons,
     activeCount: trackers.length,
@@ -195,7 +285,15 @@ function main(): void {
     process.exit(2);
   }
 
-  const report = evaluate(trackers);
+  let kpis: KpiFreshness | undefined;
+  try {
+    kpis = collectStaleKpis(new Date());
+  } catch (err) {
+    console.error('[freshness] Could not read KPIs:', (err as Error).message);
+    process.exit(2);
+  }
+
+  const report = evaluate(trackers, kpis);
 
   console.log(`[freshness] Active trackers: ${report.activeCount}`);
   if (report.freshest) {
@@ -212,6 +310,18 @@ function main(): void {
     `[freshness] Past ${STALE_CADENCE_FACTOR}x own cadence: ${report.staleCount}/${report.activeCount}`,
   );
 
+  console.log(
+    `[freshness] Live KPIs older than ${KPI_STALE_DAYS}d or undated: ${kpis.stale.length}/${kpis.liveCount}`,
+  );
+  for (const k of kpis.stale) {
+    console.log(
+      `[freshness]   stale KPI ${k.slug}/${k.id} — ${k.ageDays === null ? 'undated' : `${k.ageDays}d`} — ${k.label}`,
+    );
+  }
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, renderKpiSummary(kpis));
+  }
+
   if (process.env.GITHUB_OUTPUT) {
     appendFileSync(
       process.env.GITHUB_OUTPUT,
@@ -219,17 +329,43 @@ function main(): void {
         `summary=${report.reasons.join(' | ') || 'All good'}\n` +
         `freshest_days=${report.freshest?.daysSince ?? -1}\n` +
         `stale_count=${report.staleCount}\n` +
-        `active_count=${report.activeCount}\n`,
+        `active_count=${report.activeCount}\n` +
+        `kpi_stale_count=${kpis.stale.length}\n` +
+        `kpi_live_count=${kpis.liveCount}\n`,
     );
   }
 
+  // exitCode, not process.exit(): the stale-KPI list runs to a thousand
+  // lines, and exiting with a piped stdout still buffered cut it in half.
   if (report.healthy) {
     console.log('[freshness] OK — data is moving');
-    process.exit(0);
+    process.exitCode = 0;
+    return;
   }
 
   for (const r of report.reasons) console.error(`[freshness] STALE: ${r}`);
-  process.exit(1);
+  process.exitCode = 1;
+}
+
+/** Per-tracker table of stale live KPIs for the step summary, worst first. */
+export function renderKpiSummary(kpis: KpiFreshness): string {
+  const lines = [
+    `### Live KPIs older than ${KPI_STALE_DAYS} days`,
+    '',
+    `${kpis.stale.length} of ${kpis.liveCount} KPIs on live trackers. Every one is listed in the step log.`,
+    '',
+  ];
+  if (kpis.stale.length === 0) return lines.join('\n') + '\n';
+  const byTracker = new Map<string, StaleKpi[]>();
+  for (const k of kpis.stale) byTracker.set(k.slug, [...(byTracker.get(k.slug) ?? []), k]);
+  lines.push('| Tracker | Stale KPIs | Oldest |', '|---|---|---|');
+  const rows = [...byTracker.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+  for (const [slug, list] of rows) {
+    const oldest = list[0];
+    const age = oldest.ageDays === null ? 'undated' : `${oldest.ageDays}d`;
+    lines.push(`| ${slug} | ${list.length} | ${oldest.id} (${age}) |`);
+  }
+  return lines.join('\n') + '\n\n';
 }
 
 // Only run when executed directly, so the exported helpers stay importable.
