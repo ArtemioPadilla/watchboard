@@ -1,4 +1,5 @@
 import { defineConfig } from '@playwright/test';
+import { BASE_URL } from './e2e/dev-server';
 
 // The site is served at base '/' (astro.config.mjs). Specs use relative
 // paths ('./iran-conflict/') so they follow baseURL.
@@ -12,7 +13,7 @@ export default defineConfig({
     timeout: 10_000,
   },
   use: {
-    baseURL: 'http://localhost:4321/',
+    baseURL: BASE_URL,
     navigationTimeout: 150_000,
     actionTimeout: 30_000,
     // BaseLayout registers a service worker; once it controls the page (any
