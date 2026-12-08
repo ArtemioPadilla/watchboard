@@ -46,9 +46,9 @@ import { HIGH_THRESHOLD } from '../../src/lib/keyword-match.js';
 /** The workflow this module dispatches. Nothing else, whatever the input. */
 export const HEAVY_WORKFLOW = 'hourly-scan.yml';
 /** A waiting candidate scored >= HIGH_THRESHOLD: triage after this long since the last heavy scan. */
-export const HIGH_MIN_INTERVAL_MIN = 60;
+export const HIGH_MIN_INTERVAL_MIN = 90;
 /** Only moderate candidates waiting: triage after this long. */
-export const PENDING_MIN_INTERVAL_MIN = 240;
+export const PENDING_MIN_INTERVAL_MIN = 300;
 /** hourly-scan.yml skips a light-scan dispatch when a heavy scan polled less than this ago. */
 export const GUARD_MIN_INTERVAL_MIN = HIGH_MIN_INTERVAL_MIN;
 /**
@@ -60,7 +60,7 @@ export const GUARD_MIN_INTERVAL_MIN = HIGH_MIN_INTERVAL_MIN;
  */
 export const FALLBACK_MIN_INTERVAL_MIN = PENDING_MIN_INTERVAL_MIN;
 /** workflow_dispatch runs of hourly-scan.yml in the last 24 h above which nothing is dispatched. */
-export const MAX_DISPATCHES_PER_24H = 10;
+export const MAX_DISPATCHES_PER_24H = 6;
 /** Inputs the light scan passes as `reason`; hourly-scan.yml's guard treats anything else as manual. */
 export const DISPATCH_REASONS = ['high', 'pending'] as const;
 export type DispatchReason = (typeof DISPATCH_REASONS)[number];

@@ -75,8 +75,8 @@ Contrato (`scripts/ci/heavy-dispatch.ts`, la única fuente de estas reglas):
    - ≥ `MAX_DISPATCHES_PER_24H` (**10**) runs `workflow_dispatch` en las últimas
      24 h → no;
    - si espera un candidato con score ≥ `HIGH_THRESHOLD` (0.85): sí, cuando
-     pasaron **60 min** desde el último intento; si solo hay moderados: sí,
-     a los **240 min**. "Último intento" = `lastHeavyScan` o el último run
+     pasaron **90 min** desde el último intento; si solo hay moderados: sí,
+     a los **300 min**. "Último intento" = `lastHeavyScan` o el último run
      fallido, para que un heavy roto no se redispare cada 15 min. Un run que el
      guard saltó (verde, sin trabajo) no cuenta.
    - si no se puede leer la lista de runs → no se dispara a ciegas (`::warning::`);
@@ -84,9 +84,9 @@ Contrato (`scripts/ci/heavy-dispatch.ts`, la única fuente de estas reglas):
 3. **Guard en el heavy** (`guardHeavyRun`, primer job de `hourly-scan.yml`, lee
    `heavy-state.json` de `main`):
    - `workflow_dispatch` con `reason = manual` (el default) → corre siempre;
-   - `reason = high | pending` → se salta si un heavy sondeó hace < 60 min
+   - `reason = high | pending` → se salta si un heavy sondeó hace < 90 min
      (cubre dos light runs que compitieron con el commit de un heavy);
-   - `schedule` → se salta si un heavy sondeó hace < 240 min. Con el light
+   - `schedule` → se salta si un heavy sondeó hace < 300 min. Con el light
      arriba y algo en cola (98% del tiempo), el light dispara al menos así de
      seguido, así que el respaldo solo trabaja cuando ese camino está caído o
      la cola vacía.

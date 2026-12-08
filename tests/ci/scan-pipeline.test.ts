@@ -8,7 +8,7 @@
  *     `git rm` pathspecs, not by a hand-kept list);
  *   - the scripts that write those files run in that workflow only;
  *   - the dispatch rule (something waiting, nothing in flight, 24 h cap,
- *     60/240 min interval) and the heavy scan's guard;
+ *     90/300 min interval) and the heavy scan's guard;
  *   - the fallback schedules and the concurrency groups still exist.
  */
 import { describe, it, expect } from 'vitest';
@@ -242,11 +242,11 @@ describe('decideDispatch', () => {
   });
 
   it('stops at MAX_DISPATCHES_PER_24H dispatched runs in a rolling day', () => {
-    const runs = Array.from({ length: MAX_DISPATCHES_PER_24H }, (_, i) => run({ event: 'workflow_dispatch', created_at: ago(70 + i * 100) }));
-    expect(decideDispatch({ waiting: [HIGH], lastHeavyScan: ago(70), runs, now: NOW })).toMatchObject({ dispatch: false, reason: 'daily-cap' });
+    const runs = Array.from({ length: MAX_DISPATCHES_PER_24H }, (_, i) => run({ event: 'workflow_dispatch', created_at: ago(HIGH_MIN_INTERVAL_MIN + 10 + i * 100) }));
+    expect(decideDispatch({ waiting: [HIGH], lastHeavyScan: ago(HIGH_MIN_INTERVAL_MIN + 10), runs, now: NOW })).toMatchObject({ dispatch: false, reason: 'daily-cap' });
     // One of them a day old: back under the cap.
     runs[runs.length - 1] = run({ event: 'workflow_dispatch', created_at: ago(24 * 60 + 1) });
-    expect(decideDispatch({ waiting: [HIGH], lastHeavyScan: ago(70), runs, now: NOW })).toMatchObject({ dispatch: true });
+    expect(decideDispatch({ waiting: [HIGH], lastHeavyScan: ago(HIGH_MIN_INTERVAL_MIN + 10), runs, now: NOW })).toMatchObject({ dispatch: true });
   });
 
   it('treats a lastHeavyScan in the future as unknown instead of blocking forever', () => {
