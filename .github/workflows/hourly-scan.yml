@@ -176,18 +176,34 @@ jobs:
               // The AI triage step can hallucinate/typo slugs (e.g. 'sahel' instead of
               // 'sahel-insurgency'), which breaks the downstream act job at the
               // 'cp tracker.json' step. Drop those here instead of failing the run.
+              // Archived and draft trackers are dropped too: the candidate
+              // matchers only index active trackers, but the triage model can
+              // still name any slug it sees in hourly-context.json, and an
+              // archived tracker must take no further data updates.
+              // Diagnostics go to stderr: stdout is appended to GITHUB_OUTPUT,
+              // where a line that is not name=value fails the step.
               const validUpdates = [];
               const invalidUpdates = [];
+              const inactiveUpdates = [];
               for (const u of plan.updates) {
                 const configPath = 'trackers/' + u.tracker + '/tracker.json';
-                if (fs.existsSync(configPath)) {
+                if (!fs.existsSync(configPath)) {
+                  invalidUpdates.push(u.tracker);
+                  continue;
+                }
+                let status = '';
+                try { status = JSON.parse(fs.readFileSync(configPath, 'utf8')).status; } catch {}
+                if (status === 'active') {
                   validUpdates.push(u);
                 } else {
-                  invalidUpdates.push(u.tracker);
+                  inactiveUpdates.push(u.tracker + ' (' + (status || 'unreadable') + ')');
                 }
               }
               if (invalidUpdates.length > 0) {
-                console.log('Dropping updates for unknown tracker slug(s): ' + invalidUpdates.join(', '));
+                console.error('Dropping updates for unknown tracker slug(s): ' + invalidUpdates.join(', '));
+              }
+              if (inactiveUpdates.length > 0) {
+                console.error('Dropping updates for non-active tracker(s): ' + inactiveUpdates.join(', '));
               }
 
               const hasActions = validUpdates.length > 0 || plan.newTrackers.length > 0;
