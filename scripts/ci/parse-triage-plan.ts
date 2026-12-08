@@ -19,8 +19,18 @@ if (!planPath || !outPath) {
 }
 
 const plan = JSON.parse(readFileSync(planPath, 'utf8'));
-const { entries, dropped } = parseTriagePlan(plan, slug =>
-  existsSync(join('trackers', slug, 'tracker.json')),
+const configPath = (slug: string) => join('trackers', slug, 'tracker.json');
+const { entries, dropped } = parseTriagePlan(
+  plan,
+  slug => existsSync(configPath(slug)),
+  slug => {
+    try {
+      const status = JSON.parse(readFileSync(configPath(slug), 'utf8')).status;
+      return typeof status === 'string' ? status : undefined;
+    } catch {
+      return undefined;
+    }
+  },
 );
 
 for (const d of dropped) {
