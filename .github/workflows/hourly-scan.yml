@@ -219,30 +219,20 @@ jobs:
             echo "[]" > /tmp/triage-plan.json
           fi
 
-      - name: Log discarded candidates (feedback loop)
+      - name: Record triage decisions
+        id: triage-log
         if: steps.poll.outputs.has_candidates == 'true'
-        run: |
-          node -e "
-            const fs = require('fs');
-            const candidates = JSON.parse(fs.readFileSync('/tmp/hourly-candidates.json', 'utf8'));
-            let plan = { updates: [], newTrackers: [], discardedCount: 0 };
-            try { plan = JSON.parse(fs.readFileSync('/tmp/hourly-action-plan.json', 'utf8')); } catch {}
-            const actedTrackers = new Set([
-              ...plan.updates.map(u => u.tracker),
-              ...plan.newTrackers.map(n => n.suggestedSlug)
-            ]);
-            const discarded = candidates.filter(c => !actedTrackers.has(c.matchedTracker));
-            const logDir = 'public/_hourly/discarded';
-            fs.mkdirSync(logDir, { recursive: true });
-            const today = new Date().toISOString().split('T')[0];
-            const logFile = logDir + '/' + today + '.json';
-            let existing = [];
-            try { existing = JSON.parse(fs.readFileSync(logFile, 'utf8')); } catch {}
-            existing.push(...discarded.map(c => ({ title: c.title, url: c.url, tracker: c.matchedTracker, ts: new Date().toISOString() })));
-            // Keep last 200 entries per day
-            fs.writeFileSync(logFile, JSON.stringify(existing.slice(-200), null, 2));
-            console.log('Logged ' + discarded.length + ' discarded candidates to ' + logFile);
-          " || true
+        # One audit entry per candidate (update / new_tracker / discard, with
+        # scanType 'heavy') in public/_hourly/heavy-triage.json; the light scan
+        # folds it into triage-log.json (src/lib/triage-log.ts explains why
+        # this job must not write triage-log.json itself). Replaces the old
+        # public/_hourly/discarded/ log, which was never committed (P-09).
+        # continue-on-error: a logging failure must not stop heavy-state.json
+        # landing, or the next run triages the same queue again.
+        continue-on-error: true
+        env:
+          TRIAGE_MODEL: ${{ vars.CLAUDE_MODEL }}
+        run: npx tsx scripts/record-heavy-triage.ts /tmp/hourly-candidates.json /tmp/hourly-action-plan.json
 
       - name: Freshness check — DISABLED (RSS feeds now cover all trackers)
         id: freshness
@@ -320,6 +310,8 @@ jobs:
       - name: Commit state
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          POLL_OUTCOME: ${{ steps.poll.outcome }}
+          TRIAGE_RECORDED: ${{ steps.triage-log.outputs.recorded || 0 }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -334,12 +326,20 @@ jobs:
           # second writer of the queue would conflict with every light-scan
           # commit that lands while this job runs.
           git add public/_hourly/heavy-state.json
+          # This run's triage decisions (P-09); heavy-triage.json has no other writer.
+          [ -f public/_hourly/heavy-triage.json ] && git add public/_hourly/heavy-triage.json
           # Verify the artefact: lastHeavyScan changes on every run, so a run
           # that polled and staged nothing did not record what it triaged, and
           # the next run would triage the same queue again.
-          if [ "${{ steps.poll.outcome }}" = "success" ]; then
+          if [ "$POLL_OUTCOME" = "success" ]; then
             git diff --cached --name-only | grep -q '^public/_hourly/heavy-state.json$' \
               || { echo '::error::public/_hourly/heavy-state.json was not staged'; exit 1; }
+          fi
+          # Same check for the decisions, but heavy-state.json still lands
+          # first: the job fails after the push, not instead of it.
+          log_missing=false
+          if [ "${TRIAGE_RECORDED:-0}" -gt 0 ]; then
+            git diff --cached --name-only | grep -q '^public/_hourly/heavy-triage.json$' || log_missing=true
           fi
           if git diff --cached --quiet; then
             echo "No state changes"
@@ -357,6 +357,10 @@ jobs:
               echo "::error::Failed to push hourly scan state after 3 attempts"
               exit 1
             fi
+          fi
+          if [ "$log_missing" = true ]; then
+            echo '::error::triage decisions were recorded but public/_hourly/heavy-triage.json was not staged'
+            exit 1
           fi
 
       - name: Ensure action plan artifact exists
