@@ -287,15 +287,15 @@ Prioridades: **P0** = sin esto el producto no cumple su promesa; **P1** = confia
   - **Hacer:** un primer paso que no bloquee (tooltip o banner en vez de modal).
   - **Hecho cuando:** en la primera visita en desktop el hero es visible sin interactuar y no existe el sheet móvil en el DOM.
 
-- [ ] **F-06** El globo del tracker con geografía — S · Toca `src/components/islands/CesiumGlobe/CesiumGlobe.tsx:794`, TLEs (snapshot en el light scan o quitar los grupos que fallan)
+- [x] **F-06** ✅ #552 (PR-39) — El globo del tracker con geografía — S · Toca `src/components/islands/CesiumGlobe/CesiumGlobe.tsx:794`, TLEs (snapshot en el light scan o quitar los grupos que fallan)
   - **Contexto:** se ven marcadores sobre una esfera negra, y hay 5 errores CORS de Celestrak por página.
   - **Hecho cuando:** un screenshot muestra costas y fronteras, y la consola no tiene errores CORS.
 
-- [ ] **F-07** LCP del home < 2.5 s en desktop — S · Toca el broadcast lower-third y el hero SSR
+- [x] **F-07** ✅ #552 (PR-39) — LCP del home < 2.5 s en desktop — S · Toca el broadcast lower-third y el hero SSR
   - **Contexto:** el elemento LCP es `.broadcast-lt-kpi-value`, que aparece a los ~5 s.
   - **Hecho cuando:** PerformanceObserver mide LCP < 2.5 s en 3 corridas.
 
-- [ ] **F-08** Analytics con respeto al usuario — XS · Depende de **D8** · Toca `src/layouts/BaseLayout.astro:219`
+- [x] **F-08** ✅ #552 (PR-39) — Analytics con respeto al usuario — XS · Depende de **D8** · Toca `src/layouts/BaseLayout.astro:219`
   - **Contexto:** la grabación de sesiones arranca incluso con DNT=1; además se cargan 130 KB de recorder y surveys.
   - **Hecho cuando:** con `DNT: 1`, `has_opted_out_capturing()` devuelve true y la grabación no arranca.
 
@@ -304,7 +304,7 @@ Prioridades: **P0** = sin esto el producto no cumple su promesa; **P1** = confia
   - **Hacer:** `lastmod` según el último evento; `noindex` para trackers con < N eventos (riesgo de "scaled content abuse").
   - **Hecho cuando:** el sitemap tiene `lastmod` y la 404 tiene `noindex`.
 
-- [ ] **F-10** Detalles de UI pendientes de junio — XS · Toca el ticker y `LatestEvents`
+- [x] **F-10** ✅ #552 (PR-39) — Detalles de UI pendientes de junio — XS · Toca el ticker y `LatestEvents`
   - **Contexto:** doble "BREAKING" en el ticker, dos `<h2>` "Latest Events" y `/metrics/` de 79,400 px sin paginar.
   - **Hecho cuando:** cada uno se verifica en un screenshot.
 
