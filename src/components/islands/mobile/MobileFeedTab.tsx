@@ -250,14 +250,17 @@ function FeedEventCard({ event: ev, onTap, locale }: { event: FlatEvent; onTap: 
       className="mtab-event-card"
       style={{ borderLeftColor: eventTypeColor(ev.type) }}
       onClick={() => onTap(ev)}
-      aria-label={ev.title}
+      // No aria-label: it hid the type and time the card shows, which made
+      // every card a label-content-name-mismatch (1,108 on the mobile
+      // tracker page, A11Y-06). The name comes from the content.
     >
       <div className="mtab-event-card-row">
         {thumb && !imgFailed ? (
           <img
             className="mtab-event-thumb"
             src={thumb}
-            alt={`Event image for ${ev.title}`}
+            // Decorative here: the title is the next thing in the card.
+            alt=""
             loading="lazy"
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}

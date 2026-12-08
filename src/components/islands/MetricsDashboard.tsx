@@ -65,6 +65,14 @@ interface DayBucket {
 
 const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 const FONT_MONO = "'JetBrains Mono', monospace";
+/**
+ * Red text that is legible on --accent-red-dim: --accent-red itself is 3.9:1
+ * there, under the 4.5:1 AA minimum (A11Y-05). Same value as the mobile
+ * story LIVE badge.
+ */
+const RED_ON_DIM = '#ff7b6b';
+/** White on --accent-blue is 3.2:1; this blue gives 5.3:1 (A11Y-05). */
+const ACTIVE_BG = '#2471a3';
 const FONT_SERIF = "'Cormorant Garamond', serif";
 const FONT_SANS = "'DM Sans', sans-serif";
 const INVENTORY_KEYS: (keyof InventoryRow)[] = [
@@ -641,7 +649,7 @@ function TrackerHealthTable({ latestRun }: { latestRun: MetricsRun | null }) {
                         : healthColor === 'var(--accent-amber)'
                           ? 'var(--accent-amber-dim)'
                           : 'var(--accent-red-dim)',
-                      color: healthColor,
+                      color: healthColor === 'var(--accent-red)' ? RED_ON_DIM : healthColor,
                     }}>
                       {healthLabel}
                     </span>
@@ -701,7 +709,7 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
   // Determine badge style: SUCCESS, FAILURE, or FIXED (if fix agent was invoked and succeeded)
   let badgeLabel = isSuccess ? 'SUCCESS' : 'FAILURE';
   let badgeBg = isSuccess ? 'var(--accent-green-dim)' : 'var(--accent-red-dim)';
-  let badgeColor = isSuccess ? 'var(--accent-green)' : 'var(--accent-red)';
+  let badgeColor = isSuccess ? 'var(--accent-green)' : RED_ON_DIM;
 
   // We can only know about fix-agent from the expanded run data
   if (run?.validation.fixAgentInvoked && run.validation.fixAgentResult === 'success') {
@@ -849,7 +857,7 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
             fontFamily: FONT_MONO,
             fontSize: '0.65rem',
             fontWeight: 600,
-            color: 'var(--accent-red)',
+            color: RED_ON_DIM,
             padding: '2px 8px',
             background: 'var(--accent-red-dim)',
             borderRadius: '4px',
@@ -998,7 +1006,7 @@ function RunExpandedDetail({ run }: { run: MetricsRun }) {
               padding: '1px 6px',
               borderRadius: '3px',
               background: 'var(--accent-red-dim)',
-              color: 'var(--accent-red)',
+              color: RED_ON_DIM,
             }}>
               {run.validation.errors.length}
             </span>
@@ -1583,7 +1591,7 @@ function MetricsDashboardInner() {
                 border: 'none',
                 cursor: 'pointer',
                 transition: 'all 0.15s',
-                background: isActive ? 'var(--accent-blue)' : 'transparent',
+                background: isActive ? ACTIVE_BG : 'transparent',
                 color: isActive ? '#fff' : 'var(--text-muted)',
               }}
             >

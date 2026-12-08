@@ -945,6 +945,13 @@ body:has(.globe-wrapper) .tooltip {
     width: auto;
   }
 
+  /* The feedback button floats over the bottom sheet here and covered the
+     About link (axe target-size: "partially obscured", A8). The full-screen
+     globe has no free corner for it; every other page keeps it. */
+  .feedback-fab {
+    display: none !important;
+  }
+
   /* Back + About links visible on mobile */
   .globe-back-link,
   .globe-about-link {

@@ -180,7 +180,8 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 8px;
     font-weight: 500;
-    color: var(--accent-red);
+    /* Lighter than --accent-red, which is 3.9:1 on its own dim background */
+    color: #ff7b6b;
     background: var(--accent-red-dim);
     padding: 2px 6px;
     border-radius: 3px;

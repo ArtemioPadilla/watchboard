@@ -1,0 +1,36 @@
+/**
+ * Static JSON endpoint — /api/data/{locale}/{slug}.json, the translated
+ * dashboard payload. Generated only for tracker × locale pairs where
+ * `loadTrackerData` would serve translated files (`servesLocaleData`); every
+ * other localized dashboard fetches the English /api/data/{slug}.json, which
+ * is what it would have shown anyway. The tracker page picks the URL with
+ * `trackerDataUrl()`, from the same predicate, so the two cannot disagree.
+ */
+import type { APIRoute, GetStaticPaths } from 'astro';
+import { loadAllTrackers } from '../../../../lib/tracker-registry';
+import { loadTrackerData, servesLocaleData } from '../../../../lib/data';
+import { buildTrackerDataPayload } from '../../../../lib/tracker-data-payload';
+import type { Locale } from '../../../../i18n/translations';
+
+const LOCALES: Locale[] = ['es', 'fr', 'pt'];
+
+export const getStaticPaths: GetStaticPaths = () => {
+  const trackers = loadAllTrackers().filter(t => t.status !== 'draft');
+  return LOCALES.flatMap(locale =>
+    trackers
+      .filter(t => servesLocaleData(t.slug, locale))
+      .map(t => ({
+        params: { locale, tracker: t.slug },
+        props: { config: t, locale },
+      })),
+  );
+};
+
+export const GET: APIRoute = ({ props }) => {
+  const { config, locale } = props as { config: { slug: string; eraLabel?: string }; locale: Locale };
+  const payload = buildTrackerDataPayload(loadTrackerData(config.slug, config.eraLabel, locale));
+
+  return new Response(JSON.stringify(payload), {
+    headers: { 'Content-Type': 'application/json' },
+  });
+};
