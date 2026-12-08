@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-07T15:26:24.975Z",
+  "generated": "2026-12-08T04:31:43.032Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261208043142-bsky-app-profile-aljazeera-com-post-3n44qts7tam2k",
+      "timestamp": "2026-12-08T04:31:42.934Z",
+      "tracker": "lebanon-war-2026",
+      "title": "A political and legal battle is playing out on the streets of Beirut as Lebanon seeks to end Hezbollah's influence.",
+      "url": "https://bsky.app/profile/aljazeera.com/post/3n44qts7tam2k",
+      "source": "bsky:aljazeera.com",
+      "sourceTier": 2,
+      "score": 0.95,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "light",
+      "geo": {
+        "lat": 33.9,
+        "lon": 35.9,
+        "place": "Lebanon",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261207152624-bsky-app-profile-apnews-com-post-3n43imzbflh26",
       "timestamp": "2026-12-07T15:26:24.850Z",
@@ -162,40 +182,6 @@
         "lat": 31,
         "lon": 34.9,
         "place": "Israel",
-        "method": "gazetteer"
-      }
-    },
-    {
-      "id": "20261205012249-bsky-app-profile-apnews-com-post-3n3v4chdnpj2p",
-      "timestamp": "2026-12-05T01:22:49.792Z",
-      "tracker": "pope-leo-health-crisis",
-      "title": "Jennifer Hudson broke into song at the Vatican press office. She’s headlining Saturday’s Concert with the Poor, with Pope Leo XIV in attendance.\n\n#JenniferHudson",
-      "url": "https://bsky.app/profile/apnews.com/post/3n3v4chdnpj2p",
-      "source": "bsky:apnews.com",
-      "sourceTier": 2,
-      "score": 0.95,
-      "severity": "critical",
-      "decision": "update",
-      "feedOrigin": "bluesky",
-      "scanType": "light"
-    },
-    {
-      "id": "20261204183702-news-google-com-rss-articles-CBMi0wFBVV95cUxPcXQ5aEtLdzU3dXp",
-      "timestamp": "2026-12-04T18:37:02.848Z",
-      "tracker": "nato-airspace-incursions",
-      "title": "Shooting down Russian drones and missiles: Poland threatens intervention in Ukrainian airspace - France 24",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPcXQ5aEtLdzU3dXpTNFJQMXBNTHZUQUtheDFMM2I2VENneDJsU2J4V01KeWotRUxmeDBHSlZpYVEwcTFQWndLZ1ZjbVZjTzVKSVZrZTJTZFR4NGdwaEJrZHpOMUhCbElnZXJzbTkwZzhtZHNmcThnUFBybjZrVXRnMzcycWVCSF9xUFpBNVNrT0UxWVBCYkY5TkRuOThQS3NqamRUX2VMbEFzNFY1dWY2aWl4RjdiNmJiTnphRUM0RDhUYUlrRGtPOGFBRXl0bUR2ZDhJ?oc=5",
-      "source": "google-news-en",
-      "sourceTier": 2,
-      "score": 0.95,
-      "severity": "critical",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "light",
-      "geo": {
-        "lat": 46.2,
-        "lon": 2.2,
-        "place": "France",
         "method": "gazetteer"
       }
     }
