@@ -817,6 +817,9 @@ const en = {
   'casualties.tier': 'Tier',
   'casualties.status': 'Status',
   'casualties.note': 'Note',
+  'section.latestEvents': 'Latest Events',
+  'timeline.loading': 'Loading timeline…',
+  'trackerData.loadError': 'Could not load this section\'s data. Reload the page to try again.',
 } as const;
 
 const es: TranslationKeys = {
@@ -1603,6 +1606,9 @@ const es: TranslationKeys = {
   'casualties.tier': 'Nivel',
   'casualties.status': 'Estado',
   'casualties.note': 'Nota',
+  'section.latestEvents': 'Últimos eventos',
+  'timeline.loading': 'Cargando cronología…',
+  'trackerData.loadError': 'No se pudieron cargar los datos de esta sección. Recarga la página para intentarlo de nuevo.',
 };
 
 const fr: TranslationKeys = {
@@ -2389,6 +2395,9 @@ const fr: TranslationKeys = {
   'casualties.tier': 'Niveau',
   'casualties.status': 'Statut',
   'casualties.note': 'Note',
+  'section.latestEvents': 'Derniers événements',
+  'timeline.loading': 'Chargement de la chronologie…',
+  'trackerData.loadError': 'Impossible de charger les données de cette section. Rechargez la page pour réessayer.',
 };
 
 const pt: TranslationKeys = {
@@ -3175,6 +3184,9 @@ const pt: TranslationKeys = {
   'casualties.tier': 'Nível',
   'casualties.status': 'Status',
   'casualties.note': 'Nota',
+  'section.latestEvents': 'Últimos eventos',
+  'timeline.loading': 'Carregando linha do tempo…',
+  'trackerData.loadError': 'Não foi possível carregar os dados desta seção. Recarregue a página para tentar novamente.',
 };
 
 const translations: Record<Locale, TranslationKeys> = { en, es, fr, pt };

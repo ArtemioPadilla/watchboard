@@ -1,0 +1,98 @@
+/**
+ * Renders the tracker dashboard routes (English and /es/, /fr/, /pt/) with
+ * Astro's container API and checks the page weight that review 2026-12 F-01
+ * measured in production: /iran-conflict/ was 1.08 MB gzipped and the
+ * localized routes 2.7 MB, because the islands received the whole data set
+ * as inline props. The full build is 25 minutes; this is the same page HTML
+ * (BaseLayout included), minus the postbuild CSP/pagefind passes.
+ */
+import { describe, it, expect, beforeAll } from 'vitest';
+import { gzipSync } from 'node:zlib';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { loadRenderers } from 'astro:container';
+import { getContainerRenderer } from '@astrojs/react';
+import EnPage from '../../src/pages/[tracker]/index.astro';
+import EsPage from '../../src/pages/es/[tracker]/index.astro';
+import FrPage from '../../src/pages/fr/[tracker]/index.astro';
+import PtPage from '../../src/pages/pt/[tracker]/index.astro';
+import { loadTrackerConfig } from '../../src/lib/tracker-registry';
+import { LATEST_EVENTS_LIMIT } from '../../src/lib/latest-events';
+
+const SITE = 'https://watchboard.dev';
+const SLUG = 'iran-conflict';
+const BUDGET_GZ = 300 * 1024;
+
+const ROUTES = [
+  { locale: 'en', prefix: '', Page: EnPage },
+  { locale: 'es', prefix: 'es/', Page: EsPage },
+  { locale: 'fr', prefix: 'fr/', Page: FrPage },
+  { locale: 'pt', prefix: 'pt/', Page: PtPage },
+] as const;
+
+let container: AstroContainer;
+const html = new Map<string, string>();
+
+/** `component-url` file stem → decoded `props` attribute of each island. */
+function islands(page: string): { name: string; props: string }[] {
+  const out: { name: string; props: string }[] = [];
+  for (const m of page.matchAll(/<astro-island\b[^>]*>/g)) {
+    const tag = m[0];
+    const url = /component-url="([^"]*)"/.exec(tag)?.[1] ?? '';
+    const props = /\bprops="([^"]*)"/.exec(tag)?.[1] ?? '';
+    const name = url.split('/').pop()!.replace(/\.(tsx|jsx|js)$/, '').split('.')[0];
+    out.push({ name, props: props.replace(/&quot;/g, '"').replace(/&amp;/g, '&') });
+  }
+  return out;
+}
+
+beforeAll(async () => {
+  container = await AstroContainer.create({ renderers: await loadRenderers([getContainerRenderer()]) });
+  const config = loadTrackerConfig(SLUG);
+  for (const { locale, prefix, Page } of ROUTES) {
+    html.set(locale, await container.renderToString(Page, {
+      props: { config },
+      params: { tracker: SLUG },
+      request: new Request(`${SITE}/${prefix}${SLUG}/`),
+    }));
+  }
+}, 120_000);
+
+describe(`/${SLUG}/ in every locale`, () => {
+  for (const { locale } of ROUTES) {
+    it(`${locale}: HTML is under 300 KB gzipped`, () => {
+      const page = html.get(locale)!;
+      const gz = gzipSync(page).length;
+      console.log(`${locale}: ${page.length} B raw, ${gz} B gz`);
+      expect(gz).toBeLessThan(BUDGET_GZ);
+    });
+
+    it(`${locale}: islands get loaders and a data URL, not the data set`, () => {
+      const page = html.get(locale)!;
+      const byName = new Map(islands(page).map(i => [i.name, i.props]));
+      // The pre-F-01 localized fork inlined these two (5.1 MB and 2.6 MB).
+      expect(byName.has('MobileTabShell')).toBe(false);
+      expect(byName.has('IntelMap')).toBe(false);
+      expect(byName.has('TimelineSection')).toBe(false);
+      for (const loader of ['MobileTabShellLoader', 'IntelMapLoader', 'TimelineSectionLoader']) {
+        expect(byName.get(loader), loader).toMatch(/"dataUrl":\[0,"\/api\/data\/[^"]*iran-conflict\.json"\]/);
+      }
+      const latest = byName.get('LatestEvents')!;
+      const ids = latest.match(/"resolvedDate":/g) ?? [];
+      expect(ids.length).toBeGreaterThan(0);
+      expect(ids.length).toBeLessThanOrEqual(LATEST_EVENTS_LIMIT);
+    });
+  }
+
+  it('localized routes render in their language', () => {
+    expect(html.get('es')).toMatch(/<html lang="es"/);
+    expect(html.get('es')).toContain('Panel de Inteligencia');
+    expect(html.get('fr')).toMatch(/<html lang="fr"/);
+    expect(html.get('pt')).toMatch(/<html lang="pt"/);
+    // Section anchors the header links to exist in every locale.
+    for (const { locale } of ROUTES) {
+      for (const id of ['events', 'timeline']) {
+        expect(html.get(locale), `${locale} #${id}`).toContain(`id="${id}"`);
+      }
+    }
+  });
+});

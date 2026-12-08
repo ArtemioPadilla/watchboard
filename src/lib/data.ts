@@ -88,6 +88,36 @@ function getTrackerData(slug: string, filename: string, locale?: Locale): unknow
   return enData;
 }
 
+/** Data files that `/api/data/{slug}.json` serves (see tracker-data-payload.ts). */
+const PAYLOAD_FILES = [
+  'timeline.json', 'kpis.json', 'meta.json', 'map-points.json', 'map-lines.json',
+  'strike-targets.json', 'retaliation.json', 'assets.json', 'casualties.json',
+  'econ.json', 'claims.json', 'political.json',
+] as const;
+
+/**
+ * Would `loadTrackerData(slug, era, locale)` serve any translated file that
+ * the dashboard payload carries? When it would not, the localized payload is
+ * the English one, and the localized dashboard fetches `/api/data/{slug}.json`
+ * instead of a byte-identical copy. Aggregate trackers merge their children's
+ * data in the same locale, so they always get their own localized payload.
+ */
+export function servesLocaleData(slug: string, locale: Locale): boolean {
+  if (locale === 'en') return false;
+  if (loadAllTrackers().find(t => t.slug === slug)?.aggregate) return true;
+  if (!isLocaleCurrent(slug, locale)) return false;
+  for (const filename of PAYLOAD_FILES) {
+    const localeMod = localeDataModules[`../../trackers/${slug}/data-${locale}/${filename}`];
+    if (!localeMod) continue;
+    const enMod = dataModules[`../../trackers/${slug}/data/${filename}`];
+    if (isLocaleFileUsable(filename, enMod ? unwrapModule(enMod) : undefined, unwrapModule(localeMod))) {
+      return true;
+    }
+  }
+  const eventPrefix = `../../trackers/${slug}/data-${locale}/events/`;
+  return Object.keys(localeEventModules).some(p => p.startsWith(eventPrefix));
+}
+
 // ── Timeline assembly ──
 const MONTH_NAMES: Record<string, string> = {
   '01': 'Jan', '02': 'Feb', '03': 'Mar', '04': 'Apr', '05': 'May', '06': 'Jun',

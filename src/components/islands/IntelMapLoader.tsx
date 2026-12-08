@@ -2,8 +2,9 @@
  * Thin loader that fetches map data on mount instead of receiving it as inline props.
  * Reduces HTML size by ~850KB per tracker page.
  */
-import { useState, useEffect } from 'react';
 import type { MapCategory } from '../../lib/map-utils';
+import { useTrackerData } from './shared/useTrackerData';
+import { t, type Locale } from '../../i18n/translations';
 
 // Lazy-load the actual IntelMap to keep the loader chunk small
 import { lazy, Suspense } from 'react';
@@ -11,6 +12,10 @@ const IntelMap = lazy(() => import('./IntelMap'));
 
 interface Props {
   trackerSlug: string;
+  /** Payload URL (trackerDataUrl()); defaults to the English /api/data/{slug}.json. */
+  dataUrl?: string;
+  /** Page locale, for the error text. */
+  locale?: Locale;
   weatherPoints?: { lat: number; lon: number; label: string }[];
   liveLayers?: string[];
   staticLayers?: string[];
@@ -20,25 +25,22 @@ interface Props {
   radioCountryCodes?: string[];
 }
 
-export default function IntelMapLoader({ trackerSlug, categories, mapCenter, mapBounds, weatherPoints, liveLayers, staticLayers, radioCountryCodes }: Props) {
-  const [data, setData] = useState<{ points: any[]; lines: any[]; events: any[] } | null>(null);
-
-  useEffect(() => {
-    fetch(`/api/data/${trackerSlug}.json`)
-      .then(r => r.json())
-      .then(d => setData({ points: d.mapPoints, lines: d.mapLines, events: d.events }))
-      .catch(() => {});
-  }, [trackerSlug]);
+export default function IntelMapLoader({ trackerSlug, dataUrl, locale = 'en', categories, mapCenter, mapBounds, weatherPoints, liveLayers, staticLayers, radioCountryCodes }: Props) {
+  const { data, error } = useTrackerData(dataUrl ?? `/api/data/${trackerSlug}.json`);
 
   if (!data) {
-    return <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)', fontFamily: "'JetBrains Mono', monospace", fontSize: '0.7rem' }}>Loading map data…</div>;
+    return (
+      <div role={error ? 'alert' : undefined} style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)', fontFamily: "'JetBrains Mono', monospace", fontSize: '0.7rem' }}>
+        {error ? t('trackerData.loadError', locale) : 'Loading map data…'}
+      </div>
+    );
   }
 
   return (
     <Suspense fallback={<div style={{ width: '100%', height: '100%' }} />}>
       <IntelMap
-        points={data.points}
-        lines={data.lines}
+        points={data.mapPoints}
+        lines={data.mapLines}
         events={data.events}
         categories={categories}
         mapCenter={mapCenter}

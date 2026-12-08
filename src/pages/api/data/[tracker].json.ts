@@ -1,7 +1,9 @@
 /**
  * Static JSON endpoint — generates /api/data/{slug}.json at build time. Used
- * by the per-tracker dashboard islands (timeline, map, KPIs, claims) which
- * fetch this on mount instead of receiving multi-MB inline props.
+ * by the per-tracker dashboard islands (timeline, map, mobile shell) which
+ * fetch this on mount instead of receiving multi-MB inline props. Localized
+ * dashboards of trackers with a current translation read the sibling
+ * /api/data/{locale}/{slug}.json instead (./[locale]/[tracker].json.ts).
  *
  * NOT to be confused with /api/cards/{slug}.json (sibling endpoint at
  * src/pages/api/cards/[tracker].json.ts). That one is a much smaller
@@ -11,7 +13,7 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { loadAllTrackers } from '../../../lib/tracker-registry';
 import { loadTrackerData } from '../../../lib/data';
-import { flattenTimelineEvents } from '../../../lib/timeline-utils';
+import { buildTrackerDataPayload } from '../../../lib/tracker-data-payload';
 
 export const getStaticPaths: GetStaticPaths = () => {
   const trackers = loadAllTrackers();
@@ -25,24 +27,7 @@ export const getStaticPaths: GetStaticPaths = () => {
 
 export const GET: APIRoute = ({ props }) => {
   const config = props.config;
-  const data = loadTrackerData(config.slug, config.eraLabel);
-  const flatEvents = flattenTimelineEvents(data.timeline);
-
-  const payload = {
-    mapPoints: data.mapPoints,
-    mapLines: data.mapLines,
-    events: flatEvents,
-    timeline: data.timeline,
-    kpis: data.kpis,
-    meta: data.meta,
-    strikeTargets: data.strikeTargets,
-    retaliationData: data.retaliationData,
-    assetsData: data.assetsData,
-    casualties: data.casualties,
-    econ: data.econ,
-    claims: data.claims,
-    political: data.political,
-  };
+  const payload = buildTrackerDataPayload(loadTrackerData(config.slug, config.eraLabel));
 
   return new Response(JSON.stringify(payload), {
     headers: { 'Content-Type': 'application/json' },
