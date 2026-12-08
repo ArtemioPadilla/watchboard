@@ -25,6 +25,7 @@ import { flattenTimelineEvents } from '../../lib/timeline-utils';
 import { eventPermalink } from '../../lib/event-slug';
 import { countryName } from '../../lib/country-names';
 import { jsonLd } from '../../lib/json-ld';
+import { deriveKpis, deriveMeta } from '../../lib/day-count';
 
 export function getStaticPaths() {
   const trackers = loadAllTrackers();
@@ -42,6 +43,11 @@ interface Props {
 
 const { config } = Astro.props;
 const data = loadTrackerData(config.slug, config.eraLabel);
+// Day counts are calendar arithmetic: computed here from startDate, never
+// trusted from the data files (E4-01).
+const buildNow = new Date();
+const meta = deriveMeta(data.meta, config, buildNow);
+const kpis = deriveKpis(data.kpis, config, buildNow);
 const flatEvents = flattenTimelineEvents(data.timeline);
 const categories = config.map?.categories ?? [];
 
@@ -95,7 +101,7 @@ const faqSchema = {
 
   <!-- Desktop layout -->
   <div class="desktop-layout">
-    <Header meta={data.meta} navSections={config.navSections} trackerSlug={config.slug} globeEnabled={config.globe?.enabled} statusLabel={statusLabel}  />
+    <Header meta={meta} navSections={config.navSections} trackerSlug={config.slug} globeEnabled={config.globe?.enabled} statusLabel={statusLabel}  />
     <main id="main-content">
       <GeoBreadcrumb
         geoPath={config.geoPath}
@@ -106,7 +112,7 @@ const faqSchema = {
         neighborhood={config.neighborhood}
       />
 
-      <HeroKpiCombo meta={data.meta} kpis={data.kpis} />
+      <HeroKpiCombo meta={meta} kpis={kpis} />
 
       <DegradedSources client:idle trackerSlug={config.slug} />
 
@@ -147,7 +153,7 @@ const faqSchema = {
       <EmbedModal trackerSlug={config.slug} trackerName={config.shortName} />
       <SourceLegend />
     </main>
-    <Footer meta={data.meta} trackerSlug={config.slug} githubRepo={config.githubRepo} />
+    <Footer meta={meta} trackerSlug={config.slug} githubRepo={config.githubRepo} />
   </div>
 
   <!-- Mobile layout -->
