@@ -30,11 +30,16 @@ jobs:
   # ── Phase 1: Resolve eligible trackers + generate shared context ──
   resolve:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # 8, not 5: the quota probe below installs Claude Code and runs one turn.
+    timeout-minutes: 8
     outputs:
-      slugs: ${{ steps.resolve.outputs.slugs }}
-      slugs_json: ${{ steps.resolve.outputs.slugs_json }}
-      has_trackers: ${{ steps.resolve.outputs.has_trackers }}
+      # The quota guard (AI-07) may drop slow trackers. "Final tracker list"
+      # takes its list when it succeeded and the unguarded one otherwise (fail
+      # open), in shell, because an expression `a || b` cannot tell "the guard
+      # kept nothing" (empty) from "the guard did not run" (also empty).
+      slugs: ${{ steps.final.outputs.slugs }}
+      slugs_json: ${{ steps.final.outputs.slugs_json }}
+      has_trackers: ${{ steps.final.outputs.has_trackers }}
       hourly_updates: ${{ steps.hourly.outputs.hourly_updates }}
     steps:
       - name: Checkout
@@ -131,6 +136,70 @@ jobs:
             ")
             echo "slugs_json=$SLUGS_JSON" >> $GITHUB_OUTPUT
             echo "Trackers to update: $SLUGS"
+          fi
+
+      # ── Quota guard (review item AI-07, R9) ──
+      # The Max weekly window hit 98% on 2026-12-06 with no warning; at 100%
+      # the CLI is cut off and this pipeline still goes green. One tiny
+      # session reads the account's rate_limit_event before the matrix
+      # starts: ≥ 0.85 alerts the private ops chat, ≥ 0.95 (or a rejection)
+      # drops trackers with a cadence of 7 days or more so what is left goes
+      # to live trackers. See scripts/metrics/quota.ts for the signal and its
+      # gap (no figure below the warning band; no event = nothing skipped).
+      - name: Quota probe
+        id: quota_probe
+        if: steps.resolve.outputs.has_trackers == 'true'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Same model as the matrix (no --model): plans can carry per-model
+          # weekly windows (seven_day_opus / seven_day_sonnet), and a cheaper
+          # model's session would not report the window the nightly spends.
+          claude_args: "--max-turns 3 --dangerously-skip-permissions"
+          prompt: 'Reply with exactly: ok'
+
+      - name: Quota guard
+        id: quota_guard
+        if: steps.resolve.outputs.has_trackers == 'true'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          SLUGS_JSON: ${{ steps.resolve.outputs.slugs_json }}
+          MANUAL: ${{ github.event.inputs.tracker_slug != '' && github.event.inputs.tracker_slug != 'all' && 'true' || '' }}
+        run: |
+          npx tsx scripts/metrics/quota.ts read --file "${{ steps.quota_probe.outputs.execution_file }}" --source probe --out /tmp/quota/probe.json
+          npx tsx scripts/metrics/quota.ts guard --reading /tmp/quota/probe.json --slugs-json "$SLUGS_JSON" ${MANUAL:+--manual}
+
+      - name: Upload quota probe reading
+        if: steps.resolve.outputs.has_trackers == 'true' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quota-probe
+          path: /tmp/quota/probe.json
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Final tracker list
+        id: final
+        if: always() && steps.resolve.outcome == 'success'
+        env:
+          GUARD_OUTCOME: ${{ steps.quota_guard.outcome }}
+          G_SLUGS: ${{ steps.quota_guard.outputs.slugs }}
+          G_SLUGS_JSON: ${{ steps.quota_guard.outputs.slugs_json }}
+          G_HAS: ${{ steps.quota_guard.outputs.has_trackers }}
+          R_SLUGS: ${{ steps.resolve.outputs.slugs }}
+          R_SLUGS_JSON: ${{ steps.resolve.outputs.slugs_json }}
+          R_HAS: ${{ steps.resolve.outputs.has_trackers }}
+        run: |
+          if [ "$GUARD_OUTCOME" = "success" ] && [ -n "$G_SLUGS_JSON" ]; then
+            { echo "slugs=$G_SLUGS"; echo "slugs_json=$G_SLUGS_JSON"; echo "has_trackers=$G_HAS"; } >> "$GITHUB_OUTPUT"
+            echo "Quota guard list: ${G_SLUGS:-none}"
+          else
+            [ "$GUARD_OUTCOME" = "failure" ] && echo "::warning::Quota guard failed — running the unguarded tracker list"
+            { echo "slugs=$R_SLUGS"; echo "slugs_json=$R_SLUGS_JSON"; echo "has_trackers=$R_HAS"; } >> "$GITHUB_OUTPUT"
           fi
 
       - name: Generate sibling brief
@@ -385,6 +454,26 @@ jobs:
 
             IMPORTANT: Do NOT commit or push. The workflow handles that.
           claude_args: "--max-turns 30 --dangerously-skip-permissions"  # Reduced from 50 to save Claude Code budget
+
+      # AI-07: this session's own rate_limit_event. A session cut off by the
+      # plan limit (status rejected) fails here, so "Stamp update-log"
+      # (if: success()) does not record a run that never happened and the
+      # tracker is picked again next night. The path is the action's fixed
+      # execution file ($RUNNER_TEMP/claude-execution-output.json), read
+      # without touching the Claude step itself.
+      - name: Quota reading
+        run: |
+          npx tsx scripts/metrics/quota.ts read --file "$RUNNER_TEMP/claude-execution-output.json" \
+            --source "${{ matrix.slug }}" --out "/tmp/quota/${{ matrix.slug }}.json" --fail-on-rejected
+
+      - name: Upload quota reading
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quota-${{ matrix.slug }}
+          path: /tmp/quota/${{ matrix.slug }}.json
+          retention-days: 1
+          if-no-files-found: ignore
 
       - name: Stamp update-log
         # STEP 4 of the prompt asks the agent to write update-log.json, and it
@@ -1384,6 +1473,29 @@ jobs:
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: npx tsx scripts/notify-social-proposals.ts
+
+      # AI-07: the night's worst quota reading → public/_metrics/quota.json
+      # (committed with the metrics below, shown on /metrics/). Alerts the ops
+      # chat only if the night got worse than what the resolve probe saw.
+      - name: Download quota readings
+        if: always() && needs.resolve.outputs.has_trackers == 'true'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: quota-*
+          path: /tmp/quota-readings/
+
+      - name: Record quota readings
+        if: always() && needs.resolve.outputs.has_trackers == 'true'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          BASELINE=""
+          [ -f /tmp/quota-readings/quota-probe/probe.json ] && BASELINE="--baseline /tmp/quota-readings/quota-probe/probe.json"
+          npx tsx scripts/metrics/quota.ts record --dir /tmp/quota-readings --state public/_metrics/quota.json $BASELINE
 
       - name: Commit and push metrics
         if: always() && steps.metrics.outcome == 'success'
