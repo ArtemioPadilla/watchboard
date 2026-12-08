@@ -26,6 +26,7 @@ import type { Locale } from '../i18n/translations';
 import { aggregateTrackerData } from './geo-utils';
 import { loadAllTrackers } from './tracker-registry';
 import { isLocaleFileUsable, isTranslationCurrent, unwrapModule } from './locale-data';
+import { deriveKpis, deriveMeta, inheritDayCounters } from './day-count';
 
 // ── Eagerly load all tracker data at build time ──
 const dataModules = import.meta.glob<{ default: unknown }>(
@@ -183,7 +184,20 @@ export function loadTrackerData(
   visited: Set<string> = new Set(),
 ): TrackerData {
   visited.add(slug);
-  const kpis = z.array(KpiSchema).parse(getTrackerData(slug, 'kpis.json', locale) ?? []);
+  // Calendar arithmetic is computed here, once, for every surface that reads
+  // tracker data (dashboards in every locale, homepage cards, embed, the
+  // mobile shell's /api/data, OG images, RSS): the stored dayCount, dateline
+  // and day-counter KPIs are only a fallback (day-count.ts). Children of an
+  // aggregate are derived in their own call, with their own startDate.
+  const allTrackers = loadAllTrackers();
+  const ownConfig = allTrackers.find(t => t.slug === slug);
+  const buildNow = new Date();
+  let storedKpis = z.array(KpiSchema).parse(getTrackerData(slug, 'kpis.json', locale) ?? []);
+  if (locale && locale !== 'en') {
+    const enKpis = z.array(KpiSchema).safeParse(getTrackerData(slug, 'kpis.json') ?? []);
+    if (enKpis.success) storedKpis = inheritDayCounters(storedKpis, enKpis.data);
+  }
+  const kpis = ownConfig ? deriveKpis(storedKpis, ownConfig, buildNow) : storedKpis;
   const timeline = loadTimeline(slug, eraLabel, locale);
   const mapPoints = z.array(MapPointSchema).parse(getTrackerData(slug, 'map-points.json', locale) ?? []);
   const mapLines = z.array(MapLineSchema).parse(getTrackerData(slug, 'map-lines.json', locale) ?? []);
@@ -217,7 +231,8 @@ export function loadTrackerData(
   const econ = z.array(EconItemSchema).parse(getTrackerData(slug, 'econ.json', locale) ?? []);
   const claims = z.array(ClaimSchema).parse(getTrackerData(slug, 'claims.json', locale) ?? []);
   const political = z.array(PolItemSchema).parse(getTrackerData(slug, 'political.json', locale) ?? []);
-  const meta = MetaSchema.parse(getTrackerData(slug, 'meta.json', locale));
+  const storedMeta = MetaSchema.parse(getTrackerData(slug, 'meta.json', locale));
+  const meta = ownConfig ? deriveMeta(storedMeta, ownConfig, buildNow) : storedMeta;
 
   const digests = z.array(DigestEntrySchema).parse(getTrackerData(slug, 'digests.json', locale) ?? []);
 
@@ -237,7 +252,7 @@ export function loadTrackerData(
   const baseData: TrackerData = { kpis, timeline, mapPoints, mapLines, strikeTargets, retaliationData, assetsData, casualties, econ, claims, political, meta, digests, missionTrajectory };
 
   // Check if this is an aggregate tracker — if so, merge child data
-  const allConfigs = loadAllTrackers().filter(t => t.status !== 'draft');
+  const allConfigs = allTrackers.filter(t => t.status !== 'draft');
   const thisConfig = allConfigs.find(t => t.slug === slug);
   if (thisConfig?.aggregate && thisConfig.geoPath) {
     const childConfigs = allConfigs.filter(t => {

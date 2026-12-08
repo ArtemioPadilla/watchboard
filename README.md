@@ -148,8 +148,7 @@ Model Context Protocol server for AI agents (Claude, ChatGPT, Cursor, etc.). Pro
 ```bash
 git clone https://github.com/ArtemioPadilla/watchboard.git
 cd watchboard/mcp
-npm install
-npm start
+npm ci && npm run build && npm start
 ```
 
 📖 **[MCP Documentation](https://github.com/ArtemioPadilla/watchboard/tree/main/mcp)**
@@ -377,8 +376,7 @@ watchboard/
 ├── scripts/
 │   ├── update-data.ts                 # AI nightly updater (multi-tracker)
 │   ├── hourly-scan.ts                 # RSS polling + candidate extraction
-│   ├── hourly-triage.ts               # AI classification of news candidates
-│   └── hourly-post.ts                 # Breaking news social posting
+│   └── hourly-triage.ts               # AI classification of news candidates
 ├── .github/workflows/
 │   ├── deploy.yml                     # Build + deploy to GitHub Pages
 │   ├── update-data.yml                # Nightly AI data refresh
