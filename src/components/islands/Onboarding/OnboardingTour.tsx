@@ -19,7 +19,7 @@ interface OnboardingTourProps {
 export default function OnboardingTour({ interestOptions: options }: OnboardingTourProps = {}) {
   const locale = useLocale();
   const { interests, toggle } = useInterests();
-  const { active, stepIdx, showCompletionToast, finish, goNext, goBack } =
+  const { active, stepIdx, showCompletionToast, launchedBy, finish, goNext, goBack } =
     useOnboardingController(DESKTOP_STEPS.length, 'desktop', TOUR_REPLAY_EVENT);
 
   // Reaching the interests step is discovery: no sidebar nudge on the next visit.
@@ -103,6 +103,9 @@ export default function OnboardingTour({ interestOptions: options }: OnboardingT
     ? t('tour.startExploring', locale)
     : t('tour.next', locale);
 
+  // The first step is an invitation, not a modal: on a first visit the page
+  // (hero, globe, skip link) stays usable until the visitor opts in (F-05).
+  // Every step after "Take the tour" is a modal dialog (A11Y-01).
   return (
     <HeroStep
       variant={variant}
@@ -117,6 +120,8 @@ export default function OnboardingTour({ interestOptions: options }: OnboardingT
       onPrimary={goNext}
       onBack={goBack}
       onSkip={finish}
+      modal={!isFirst}
+      focusOnMount={!isFirst || launchedBy === 'replay'}
     />
   );
 }

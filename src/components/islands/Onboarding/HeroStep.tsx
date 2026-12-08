@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useFocusTrap } from './useFocusTrap';
 
@@ -16,6 +16,14 @@ interface HeroStepProps {
   onBack: () => void;
   onSkip: () => void;
   children?: React.ReactNode;
+  /**
+   * false = the first-visit invitation: a card in the corner that leaves the
+   * page usable (no backdrop, no focus trap, nothing inert, focus not
+   * stolen). The steps after "Take the tour" are modal (F-05 / A11Y-01).
+   */
+  modal?: boolean;
+  /** Move focus to the primary button on mount. Defaults to `modal`. */
+  focusOnMount?: boolean;
 }
 
 export default function HeroStep({
@@ -32,33 +40,74 @@ export default function HeroStep({
   onBack,
   onSkip,
   children,
+  modal = true,
+  focusOnMount = modal,
 }: HeroStepProps) {
   const primaryRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  // Unique per mount: two tours on one page used to share one id.
+  const titleId = useId();
+  const bodyId = useId();
 
-  // Keep Tab cycling inside the dialog.
-  useFocusTrap(panelRef);
+  // Modal steps: page behind inert, Tab cycles inside, focus restored after.
+  useFocusTrap(rootRef, modal);
 
   useEffect(() => {
-    primaryRef.current?.focus();
-  }, []);
+    if (focusOnMount) primaryRef.current?.focus();
+  }, [focusOnMount]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        onSkip();
-      }
+      if (e.key !== 'Escape') return;
+      // The invitation is not modal: Escape elsewhere on the page belongs to
+      // whatever has focus there (alerts, dossier, search), not to the tour.
+      if (!modal && !rootRef.current?.contains(document.activeElement)) return;
+      e.preventDefault();
+      onSkip();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onSkip]);
+  }, [onSkip, modal]);
 
   const isMobileSheet = variant === 'mobile';
 
+  if (!modal) {
+    return createPortal(
+      <div
+        ref={rootRef}
+        role="dialog"
+        aria-labelledby={titleId}
+        aria-describedby={bodyId}
+        data-testid="tour-invite"
+        style={styles.invite}
+      >
+        {stepLabel && <div style={styles.stepLabel}>{stepLabel}</div>}
+        <h2 id={titleId} style={styles.inviteTitle}>{title}</h2>
+        <p id={bodyId} style={styles.inviteBody}>{body}</p>
+        <div style={styles.inviteFooter}>
+          <button type="button" onClick={onSkip} style={styles.secondary}>
+            {skipLabel}
+          </button>
+          <button ref={primaryRef} type="button" onClick={onPrimary} style={styles.primary}>
+            {primaryLabel}
+          </button>
+        </div>
+      </div>,
+      document.body,
+    );
+  }
+
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-labelledby="watchboard-tour-hero-title" style={styles.backdrop}>
-      <div ref={panelRef} style={isMobileSheet ? styles.mobileSheet : styles.panel}>
+    <div
+      ref={rootRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      aria-describedby={bodyId}
+      data-testid="tour-dialog"
+      style={styles.backdrop}
+    >
+      <div style={isMobileSheet ? styles.mobileSheet : styles.panel}>
         {stepLabel && <div style={styles.stepLabel}>{stepLabel}</div>}
         {variant === 'intro' && <div style={styles.iconRow}>🌐 📺 🔍</div>}
         {variant === 'tiers' && (
@@ -69,8 +118,8 @@ export default function HeroStep({
             <TierBadge color="var(--tier-4, #e74c3c)" label="T4" />
           </div>
         )}
-        <h2 id="watchboard-tour-hero-title" style={styles.title}>{title}</h2>
-        <p style={styles.body}>{body}</p>
+        <h2 id={titleId} style={styles.title}>{title}</h2>
+        <p id={bodyId} style={styles.body}>{body}</p>
         {children}
         <div style={styles.footer}>
           {!isFirst && !isMobileSheet && (
@@ -125,7 +174,41 @@ const styles: Record<string, React.CSSProperties> = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    zIndex: 300,
+    // Above the feedback FAB (1000), which used to sit on top of the sheet.
+    zIndex: 2000,
+  },
+  invite: {
+    position: 'fixed',
+    right: 24,
+    // Clear of the feedback FAB in the same corner (bottom 1.5rem, 44 px).
+    bottom: 84,
+    zIndex: 2000,
+    width: 360,
+    maxWidth: 'calc(100vw - 48px)',
+    background: 'var(--bg-card, #161b22)',
+    border: '1px solid var(--border, #30363d)',
+    borderRadius: 10,
+    padding: '16px 18px 14px',
+    boxShadow: '0 8px 32px rgba(0,0,0,0.45)',
+    fontFamily: "'DM Sans', sans-serif",
+  },
+  inviteTitle: {
+    fontFamily: "'DM Sans', sans-serif",
+    fontSize: '0.95rem',
+    fontWeight: 700,
+    color: 'var(--text-primary, #e6edf3)',
+    margin: '0 0 6px',
+  },
+  inviteBody: {
+    fontSize: '0.78rem',
+    color: 'var(--text-secondary, #8b949e)',
+    lineHeight: 1.45,
+    margin: '0 0 12px',
+  },
+  inviteFooter: {
+    display: 'flex',
+    gap: 8,
+    justifyContent: 'flex-end',
   },
   panel: {
     background: 'var(--bg-card, #161b22)',

@@ -240,7 +240,7 @@ jobs:
             Both reported success after ~12 turns having written nothing, and
             the commit step was skipped because there were no changes. Search
             and write the files yourself, in this turn.
-          claude_args: "--max-turns 80 --dangerously-skip-permissions"
+          claude_args: "--max-turns 80 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
 
       - name: Check for changes
         id: changes

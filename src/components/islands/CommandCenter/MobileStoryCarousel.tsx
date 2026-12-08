@@ -10,6 +10,8 @@ import { resetTour } from '../../../lib/onboarding';
 import MobileOnboarding, { MOBILE_TOUR_REPLAY_EVENT } from '../Onboarding/MobileOnboarding';
 import { useTrackerDetail, prefetchTrackerDetail, getCachedDetail } from './useTrackerDetail';
 import type { Interests } from '../../../lib/interests';
+import MotionToggle from '../shared/MotionToggle';
+import { useMotionPreference } from '../shared/useMotionPreference';
 
 // ── Types ──
 
@@ -70,6 +72,10 @@ function domainGradient(domain?: string): string {
 
 export default function MobileStoryCarousel({ trackers, basePath, followedSlugs = [], interests, onTrackerChange, enabled = true }: Props) {
   const locale = useLocale();
+  // Reduced motion / pause button: stories wait for the reader. An infinite
+  // interval keeps the timer at 0 % without touching useStoryState; taps and
+  // swipes still move between stories.
+  const { still } = useMotionPreference();
 
   // Slide count source for the active story — useStoryState reads this in
   // goNext/goPrev so multi-image stories cycle through all frames once
@@ -80,6 +86,7 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
     interests,
     onTrackerChange,
     enabled,
+    autoAdvanceMs: still ? Number.POSITIVE_INFINITY : undefined,
     getSlideCount: (slug) => getCachedDetail(slug)?.eventImages?.length,
   });
 
@@ -94,8 +101,9 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
     if (!container) return;
     const activeCircle = container.children[story.currentIndex] as HTMLElement | undefined;
     if (activeCircle) {
-      activeCircle.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      activeCircle.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [story.currentIndex]);
 
   const handleCardTap = useCallback(() => {
@@ -175,7 +183,30 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
 
   return (
     <div className="story-carousel">
-      <MobileOnboarding />
+      {/* Hidden on desktop (CSS), where `enabled` is false: mounting the
+          mobile tour there put a second aria-modal dialog behind the desktop
+          one and stole the first Tab (A11Y-01 / F-05). */}
+      {enabled && <MobileOnboarding />}
+      <MotionToggle
+        className="story-motion-toggle"
+        style={{
+          position: 'absolute',
+          top: 6,
+          right: 42,
+          zIndex: 10,
+          background: 'rgba(0,0,0,0.4)',
+          border: '1px solid rgba(255,255,255,0.15)',
+          borderRadius: '50%',
+          width: 28,
+          height: 28,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: 'rgba(255,255,255,0.7)',
+          cursor: 'pointer',
+          fontSize: '0.6rem',
+        }}
+      />
       <button
         type="button"
         aria-label={t('tour.replay', locale)}

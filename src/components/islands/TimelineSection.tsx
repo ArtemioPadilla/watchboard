@@ -23,6 +23,15 @@ interface Props {
   timeline: TimelineEra[];
 }
 
+/** `status: "unverified"` (E4-09): a breaking or deadly event below the sourcing bar. */
+export function UnverifiedBadge({ locale }: { locale: Parameters<typeof t>[1] }) {
+  return (
+    <span className="tl-unverified" title={t('timeline.unverifiedHint', locale)} data-status="unverified">
+      {t('timeline.unverified', locale)}
+    </span>
+  );
+}
+
 /**
  * Derive the displayed year range from the timeline data itself.
  * Ends in "Present" when the latest event reaches the current year or the
@@ -112,6 +121,9 @@ function TimelineSectionInner({ timeline }: Props) {
                     <div className="tl-year">{ev.year}</div>
                     <div className={`tl-dot ${ev.type}${ev.active ? ' active' : ''}`} />
                     <div className="tl-title">{ev.title}</div>
+                    {ev.status === 'unverified' && (
+                      <UnverifiedBadge locale={locale} />
+                    )}
                   </div>
                 ))}
               </div>
@@ -121,7 +133,10 @@ function TimelineSectionInner({ timeline }: Props) {
       </div>
       {selected && (
         <div className="tl-detail visible">
-          <div className="tl-detail-date">{selected.year}</div>
+          <div className="tl-detail-date">
+            {selected.year}
+            {selected.status === 'unverified' && <> <UnverifiedBadge locale={locale} /></>}
+          </div>
           <div className="tl-detail-title">{selected.title}</div>
           <div className="tl-detail-body">{selected.detail}</div>
           {usableMedia(selected.media).length > 0 && (

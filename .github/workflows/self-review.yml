@@ -107,6 +107,8 @@ jobs:
               concretely. Not "this could be improved".
             - Do not propose stylistic rewrites, renames for taste, or new
               features. This is about defects and drift.
+            - Do the review yourself in this turn: no sub-agents (Task/Agent) and
+              no background tasks. When you stop, the run ends and nothing resumes.
 
             Return the findings as structured output.
 

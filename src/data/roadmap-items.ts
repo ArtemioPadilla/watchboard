@@ -419,7 +419,7 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
     title: 'Per-tracker email / Telegram subscriptions',
     description:
       'Subscribe to a specific tracker and hear about it when it moves. Checked on 2026-10-19 and the entry was describing work that had already happened: the web-push half is live. `PushSubscriptionManager` is mounted in BaseLayout, so it is on every page, and it groups the trackers by domain for picking; `worker/handlers/preferences.ts` stores the per-user routing; and the worker is not unwired from a schedule as this entry claimed — `wrangler.toml` carries `crons = ["*/15 * * * *"]` and `worker/index.ts` exports a `scheduled()` handler that calls `handleCron`. It answers at push.watchboard.dev today. ' +
-      'What is genuinely missing is the other two channels: the newsletter sends one Sunday digest of every active tracker rather than the ones a reader picked, and Telegram is a single public channel with no per-user routing at all.',
+      'What is genuinely missing is the other two channels: there is no email at all since the newsletter was retired in December 2026 (it collected addresses it never wrote to), and Telegram is a single public channel with no per-user routing at all.',
     status: 'planned', area: 'growth', priority: 'P3', effort: 'S', milestone: 'later',
     date: '2026-10-19',
     outcome:

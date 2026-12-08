@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { useMotionPreference } from '../shared/useMotionPreference';
 
 interface ImageData {
   url: string;
@@ -23,7 +24,10 @@ const DOMAIN_GRADIENTS: Record<string, string> = {
 
 const AUTO_ADVANCE_MS = 4000;
 
-export default function ImageCarousel({ images, autoAdvance = false, fallbackIcon, fallbackDomain }: ImageCarouselProps) {
+export default function ImageCarousel({ images, autoAdvance: autoAdvanceProp = false, fallbackIcon, fallbackDomain }: ImageCarouselProps) {
+  // Reduced motion / pause button: never flip images on a timer.
+  const { still } = useMotionPreference();
+  const autoAdvance = autoAdvanceProp && !still;
   const [currentIdx, setCurrentIdx] = useState(0);
   const [progress, setProgress] = useState(0);
   const [failedUrls, setFailedUrls] = useState<Set<string>>(new Set());
