@@ -1,8 +1,15 @@
 name: Hourly Light Scan
 
 on:
+  # The primary trigger is the Cloudflare Worker (worker/handlers/dispatch.ts),
+  # which calls workflow_dispatch at :00/:15/:30/:45. GitHub ran 3-4 of the 96
+  # daily schedule slots on 2026-12-06 (review 2026-12, P-02), so this
+  # schedule is only the fallback for when the Worker or its token is down.
+  # Off the quarter-hours: the top of the hour is GitHub's busiest minute, and
+  # the guard job below turns a fallback run into a no-op whenever the Worker
+  # already covered the slot.
   schedule:
-    - cron: '0,15,30,45 * * * *'   # every 15 minutes
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch: {}
 
 # Never cancel: a cancelled run may already have alerted the public channel
@@ -14,9 +21,54 @@ concurrency:
 
 permissions:
   contents: write
+  actions: read   # guard: list this workflow's recent runs
 
 jobs:
+  # Two triggers, one scan per slot. A schedule run exits here when a
+  # workflow_dispatch run (the Worker's, or a human's) was created in the last
+  # 15 minutes and has not failed. Concurrency already serialises the two, so
+  # by the time a queued schedule run reaches this job the dispatched run is
+  # done or running. If the lookup itself fails the scan runs: a duplicate
+  # scan is cheap (state.seen / state.alerted dedupe it), a skipped one is not.
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - name: Skip a schedule run the external scheduler already covered
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" != "schedule" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          SINCE=$(date -u -d '15 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
+          RECENT=$(gh api \
+            "repos/${GITHUB_REPOSITORY}/actions/workflows/light-scan.yml/runs?event=workflow_dispatch&per_page=10" \
+            --jq "[.workflow_runs[]
+                   | select(.created_at >= \"$SINCE\")
+                   | select(.conclusion != \"failure\" and .conclusion != \"cancelled\" and .conclusion != \"timed_out\")
+                  ] | length" 2>/dev/null) || RECENT=""
+          if ! [[ "$RECENT" =~ ^[0-9]+$ ]]; then
+            echo "::warning::Could not list recent dispatched runs; scanning anyway."
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          elif [ "$RECENT" -gt 0 ]; then
+            echo "A workflow_dispatch run since $SINCE already covers this slot; skipping the fallback scan."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            # The Worker should have dispatched within the last 15 min. Saying
+            # so here is what makes an expired GITHUB_DISPATCH_TOKEN visible.
+            echo "::warning::No workflow_dispatch run since $SINCE: the external scheduler (push.watchboard.dev, GITHUB_DISPATCH_TOKEN) did not cover this slot. Running as fallback. Check https://push.watchboard.dev/health"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
   scan:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     # The job timeout cancels the whole job, and always() steps then share the
     # cancelled job's short grace period. The scan step carries its own,

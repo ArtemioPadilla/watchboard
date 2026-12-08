@@ -1,18 +1,31 @@
 /**
  * Watchboard Push Notifications Worker
  * Standalone Cloudflare Worker at push.watchboard.dev
- * 
+ *
  * Routes:
  *   GET  /subscribe              → returns VAPID public key
  *   POST /subscribe              → register push subscription
  *   POST /unsubscribe            → remove push subscription
  *   GET  /preferences            → get subscription preferences
  *   PUT  /preferences            → update subscription preferences
- *   POST /cron                   → manual trigger for RSS poll (also runs on cron)
- *   POST /newsletter/subscribe   → add email to newsletter list
- *   POST /newsletter/unsubscribe → remove email from newsletter list
- *   GET  /newsletter/unsubscribe → unsubscribe via email link
- *   POST /newsletter/send        → trigger newsletter send (authenticated)
+ *   POST /cron                   → manual RSS poll; requires
+ *                                  `Authorization: Bearer <CRON_SECRET>`
+ *                                  (401 otherwise, and always 401 while the
+ *                                  secret is unset). The cron trigger runs the
+ *                                  same poll on its own every 15 minutes.
+ *   GET  /health                 → read-only status of the external scheduler
+ *                                  (last workflow_dispatch per workflow)
+ *   POST /newsletter/unsubscribe → remove an address stored before the
+ *   GET  /newsletter/unsubscribe   newsletter was retired (HMAC link)
+ *   /newsletter/subscribe, /newsletter/send → 410 Gone (newsletter retired)
+ *
+ * Scheduled (cron trigger, see wrangler.toml):
+ *   - RSS poll → web push (handlers/cron.ts)
+ *   - workflow_dispatch of the hard-coded workflow allowlist
+ *     (handlers/dispatch.ts). No HTTP route can trigger a dispatch.
+ *
+ * Deployed by .github/workflows/deploy-worker.yml on every push to main that
+ * touches worker/** or wrangler.toml.
  */
 
 // Type-only imports, not a `/// <reference types="@cloudflare/workers-types" />`.
@@ -23,13 +36,20 @@
 // immediately produced three new errors in pwa-refresh.ts and radio-station.ts
 // where Workers' Response and HTMLAudioElement shapes disagree with lib.dom.
 // Importing the types keeps them scoped to this file.
-import type { KVNamespace, ScheduledEvent } from '@cloudflare/workers-types';
+import type { ExecutionContext, KVNamespace, ScheduledEvent } from '@cloudflare/workers-types';
 
 export interface Env {
   PUSH_SUBSCRIPTIONS: KVNamespace;
   VAPID_PUBLIC_KEY: string;
   VAPID_PRIVATE_KEY: string;
   VAPID_SUBJECT: string;
+  /**
+   * Fine-grained PAT, only `Actions: write` on this repo (decision D1).
+   * Worker secret; unset = the scheduler logs a warning and dispatches nothing.
+   */
+  GITHUB_DISPATCH_TOKEN?: string;
+  /** Worker secret guarding POST /cron. Unset = POST /cron always answers 401. */
+  CRON_SECRET?: string;
 }
 
 // Import handler modules
@@ -38,6 +58,28 @@ import { handleUnsubscribe } from './handlers/unsubscribe';
 import { handlePreferences } from './handlers/preferences';
 import { handleCron } from './handlers/cron';
 import { handleNewsletter } from './handlers/newsletter';
+import { dispatchStatus, runScheduledDispatch } from './handlers/dispatch';
+
+/** Constant-time comparison, so the response time does not leak the secret. */
+function timingSafeEqual(a: string, b: string): boolean {
+  const enc = new TextEncoder();
+  const x = enc.encode(a);
+  const y = enc.encode(b);
+  // Compare against a buffer of the expected length either way, so a length
+  // mismatch costs the same as a content mismatch.
+  let diff = x.length ^ y.length;
+  for (let i = 0; i < y.length; i++) diff |= (x[i] ?? 0) ^ y[i];
+  return diff === 0;
+}
+
+/** True only when CRON_SECRET is set and the request carries it as a bearer token. */
+export function isCronAuthorized(request: Request, env: Pick<Env, 'CRON_SECRET'>): boolean {
+  const secret = env.CRON_SECRET?.trim();
+  if (!secret) return false;
+  const header = request.headers.get('Authorization') ?? '';
+  const match = /^Bearer\s+(.+)$/i.exec(header.trim());
+  return !!match && timingSafeEqual(match[1], secret);
+}
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': 'https://watchboard.dev',
@@ -84,14 +126,25 @@ export default {
         case '/preferences':
           return corsResponse(await handlePreferences(request, env));
         case '/cron':
-          if (request.method === 'POST') {
-            return corsResponse(await handleCron(env));
+          if (request.method !== 'POST') {
+            return jsonResponse({ error: 'Method not allowed' }, 405);
           }
-          return jsonResponse({ error: 'Method not allowed' }, 405);
+          // Anyone could trigger a full RSS poll + push fan-out before (C-03).
+          if (!isCronAuthorized(request, env)) {
+            return jsonResponse({ error: 'Unauthorized' }, 401);
+          }
+          return corsResponse(await handleCron(env));
+        case '/health':
+          if (request.method !== 'GET') {
+            return jsonResponse({ error: 'Method not allowed' }, 405);
+          }
+          // Read-only: reports the scheduler, never triggers it.
+          return jsonResponse({ ok: true, dispatch: await dispatchStatus(env) });
         case '/':
           return jsonResponse({
             service: 'Watchboard Push Notifications',
-            endpoints: ['/subscribe', '/unsubscribe', '/preferences', '/cron', '/newsletter/subscribe', '/newsletter/unsubscribe', '/newsletter/send'],
+            endpoints: ['/subscribe', '/unsubscribe', '/preferences', '/cron', '/health', '/newsletter/unsubscribe'],
+            retired: ['/newsletter/subscribe', '/newsletter/send'],
           });
         default:
           // Newsletter routes (all under /newsletter/*)
@@ -106,8 +159,14 @@ export default {
     }
   },
 
-  // Cron handler — runs every 15 minutes
-  async scheduled(_event: ScheduledEvent, env: Env): Promise<void> {
+  // Cron handler — runs every 15 minutes. The two jobs are independent: a
+  // failing RSS poll must not stop the workflow dispatch, nor the reverse.
+  async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(
+      runScheduledDispatch(event, env).catch((err) => {
+        console.error('[dispatch] unexpected error:', err);
+      }),
+    );
     await handleCron(env);
   },
 };

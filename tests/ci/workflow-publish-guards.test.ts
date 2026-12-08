@@ -145,7 +145,8 @@ describe('workflows that publish to public channels', () => {
     expect(scan).toMatch(/\n\s+timeout-minutes: 4\n/);
     // The commit step needs room after a slow scan: push-state.sh's backoff
     // alone is 30-38 s over 5 attempts, plus setup, pull and push.
-    const job = wf('light-scan.yml').split('\n  notify-failure:\n')[0];
+    // The scan job only: the guard job before it has its own, shorter timeout.
+    const job = wf('light-scan.yml').split('\n  scan:\n')[1].split('\n  notify-failure:\n')[0];
     const jobTimeout = Number(job.match(/\n    timeout-minutes: (\d+)\n/)?.[1]);
     const scanTimeout = Number(scan!.match(/\n\s+timeout-minutes: (\d+)\n/)?.[1]);
     expect(jobTimeout).toBeGreaterThanOrEqual(scanTimeout + 3);
