@@ -1,0 +1,128 @@
+name: Daily Metrics (latency, audience, GitHub traffic)
+
+# Review items O-01, AUD-03 (absorbs O-02). Writes, once a day:
+#   public/_metrics/latency.json         per-stage p50/p90 of the last 7 days
+#   public/_metrics/github-traffic.json  GitHub's 14-day traffic, archived for good
+#   public/_metrics/audience.json        daily audience series + totals
+#   public/_social/history.json          utmClicks, only when PostHog is configured
+# /metrics/ fetches the first three at runtime, so no deploy is needed.
+#
+# Every source that needs a credential the repo does not have yet is a warning
+# and a null, never a 0 (docs/runbooks/secrets-and-variables.md lists them).
+# A source that has its credential and fails turns the job red at the end,
+# after whatever did work has been committed.
+
+on:
+  schedule:
+    - cron: '41 5 * * *'   # 05:41 UTC: off the minute-0 rush, before the 06:00 canary
+  workflow_dispatch: {}
+
+concurrency:
+  group: metrics-daily
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # commit public/_metrics/
+  actions: read     # deploy.yml run history for the liveAt stamp
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      # The latency ledger dates tracker commits with `git log -S`, so it needs
+      # the last ~10 days of history, not the whole 775 MiB repo.
+      - name: Fetch recent history
+        run: git fetch -q --shallow-since="11 days ago" origin main || echo "::warning::could not deepen history; committedAt stamps may be missing"
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Archive GitHub traffic
+        id: traffic
+        continue-on-error: true
+        env:
+          # The traffic API needs push access; GITHUB_TOKEN cannot read it.
+          # Fine-grained PAT, this repo only, "Administration: read".
+          TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: npx tsx scripts/metrics/audience.ts traffic
+
+      - name: Audience series
+        id: audience
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          # Read-only: getChatMemberCount posts nothing to the public channel.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}
+          POSTHOG_PROJECT_ID: ${{ vars.POSTHOG_PROJECT_ID }}
+          POSTHOG_API_HOST: ${{ vars.POSTHOG_API_HOST }}
+        run: npx tsx scripts/metrics/audience.ts audience
+
+      - name: Fill utmClicks from PostHog
+        id: utm
+        continue-on-error: true
+        env:
+          POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}
+          POSTHOG_PROJECT_ID: ${{ vars.POSTHOG_PROJECT_ID }}
+          POSTHOG_API_HOST: ${{ vars.POSTHOG_API_HOST }}
+        run: npx tsx scripts/metrics/audience.ts utm
+
+      - name: Latency ledger
+        id: latency
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: npx tsx scripts/metrics/latency-ledger.ts
+
+      - name: Commit metrics
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PUSH_STATE_HINT: "Daily metrics are not on main; the next run rebuilds them, nothing is lost but today's GitHub traffic snapshot."
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          # One path at a time: a single missing pathspec makes `git add a b c`
+          # stage nothing at all (silent-failure-patterns.md), and
+          # github-traffic.json does not exist until TRAFFIC_TOKEN does.
+          for f in public/_metrics/latency.json public/_metrics/audience.json public/_metrics/github-traffic.json public/_social/history.json; do
+            [ -f "$f" ] && git add -- "$f"
+          done
+          # Verify the artefact, not the exit code: say what is actually staged.
+          git diff --cached --stat
+          if git diff --cached --quiet; then
+            echo "::warning::No metrics changed — every collector failed or had nothing new"
+            exit 0
+          fi
+          git commit -q -m "chore(metrics): daily latency + audience $(date -u +%Y-%m-%d)"
+          # --resolve with no tracker owned: public/_metrics/* takes this job's
+          # copy, history.json keeps main's (the posters' record wins; utmClicks
+          # is refilled tomorrow), any other conflict fails loudly.
+          bash scripts/ci/push-state.sh metrics-daily 5 --resolve no-tracker-owned
+
+      - name: Fail if a configured collector failed
+        if: always()
+        run: |
+          failed=""
+          for s in "traffic:${{ steps.traffic.outcome }}" "audience:${{ steps.audience.outcome }}" "utm:${{ steps.utm.outcome }}" "latency:${{ steps.latency.outcome }}"; do
+            [ "${s#*:}" = "failure" ] && failed="$failed ${s%%:*}"
+          done
+          if [ -n "$failed" ]; then
+            echo "::error::Collector(s) failed:$failed — see their step logs"
+            exit 1
+          fi

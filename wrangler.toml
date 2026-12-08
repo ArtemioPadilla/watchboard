@@ -13,6 +13,9 @@
 #                          in the Worker log. Rotation:
 #                          docs/runbooks/secrets-and-variables.md
 #   CRON_SECRET            bearer token for POST /cron. Unset = 401 always.
+#   ALERTS_SECRET          bearer token for POST /alerts, same value as the repo
+#                          secret light-scan.yml sends. Unset = 503, GET keeps
+#                          the last stored copy until it is 2 h old.
 
 name = "watchboard-push"
 main = "worker/index.ts"
@@ -23,7 +26,8 @@ routes = [
   { pattern = "push.watchboard.dev", custom_domain = true }
 ]
 
-# KV namespace binding for push subscriptions
+# KV namespace binding for push subscriptions (also holds the scheduler
+# state under dispatch:last:* and the live alerts.json under alerts:latest)
 [[kv_namespaces]]
 binding = "PUSH_SUBSCRIPTIONS"
 id = "b734903ac07143a5a8d59b7b0021a5e2"

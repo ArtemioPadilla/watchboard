@@ -449,4 +449,86 @@ describe('hourly-scan', () => {
       expect(loadHeavyState(paths.heavyStatePath, paths.legacyStatePath, now)).toEqual({ seen: [] });
     });
   });
+  // P-09: a failed source used to be swallowed (`if (!resp.ok) return`,
+  // `catch {}`), so a run where feeds died printed the same "No new
+  // candidates" as a quiet hour, and a dead feed read as a silent one.
+  describe('honest source logging (P-09)', () => {
+    it('describeSources and unhealthySources count failures and skips per family', async () => {
+      const { describeSources, unhealthySources, emptyTally } = await import('../scripts/hourly-scan.js');
+      const report = {
+        rssTracker: { ...emptyTally(), attempted: 3, ok: 2, items: 5, failed: [{ url: 'u', reason: 'HTTP 404' }] },
+        rssGeneral: { ...emptyTally(), attempted: 2, ok: 2, items: 0 },
+        gdeltTracker: { ...emptyTally(), attempted: 8, ok: 0, skipped: 88, failed: Array.from({ length: 8 }, () => ({ url: 'g', reason: 'timeout' })) },
+        gdeltGlobal: { ...emptyTally(), skipped: 1 },
+      };
+      expect(describeSources(report)).toEqual([
+        'RSS (tracker feeds): 2/3 ok, 1 failed; 5 item(s) in window',
+        'RSS (general feeds): 2/2 ok; 0 item(s) in window',
+        'GDELT (per tracker): 0/8 ok, 8 failed, 88 skipped; 0 item(s) in window',
+        'GDELT (global sweep): 0/0 ok, 1 skipped; 0 item(s) in window',
+      ]);
+      expect(unhealthySources(report)).toEqual({ failed: 9, skipped: 89, total: 102 });
+    });
+
+    it('counts and names failed feeds, and never says a plain "No new candidates" when sources failed', async () => {
+      const realFetch = globalThis.fetch;
+      const calls: string[] = [];
+      let n = 0;
+      globalThis.fetch = (async (input: RequestInfo | URL) => {
+        const url = String(input);
+        calls.push(url);
+        if (url.includes('gdeltproject.org')) throw Object.assign(new Error('The operation was aborted due to timeout'), { name: 'TimeoutError' });
+        // Rotate failure modes over the feeds: 404, network error, HTML page, empty RSS.
+        switch (n++ % 4) {
+          case 0: return { ok: false, status: 404, url, text: async () => 'nope' } as unknown as Response;
+          case 1: throw new TypeError('fetch failed', { cause: { code: 'ENOTFOUND' } });
+          case 2: return { ok: true, status: 200, url, text: async () => '<!doctype html><html></html>' } as unknown as Response;
+          default: return { ok: true, status: 200, url, text: async () => '<?xml version="1.0"?><rss><channel></channel></rss>' } as unknown as Response;
+        }
+      }) as typeof fetch;
+      const lines: string[] = [];
+      const log = vi.spyOn(console, 'log').mockImplementation((...a) => { lines.push(a.join(' ')); });
+      const warn = vi.spyOn(console, 'warn').mockImplementation((...a) => { lines.push(a.join(' ')); });
+      try {
+        const dir = mkdtempSync(join(tmpdir(), 'hourly-scan-'));
+        const { runHeavyScan } = await import('../scripts/hourly-scan.js');
+        const { triage, sources } = await runHeavyScan({
+          heavyStatePath: join(dir, 'heavy-state.json'),
+          legacyStatePath: join(dir, 'state.json'),
+          pendingPath: join(dir, 'pending.json'),
+          candidatesPath: join(dir, 'candidates.json'),
+          pollRealtime: async () => [],
+          now: new Date(),
+        });
+        expect(triage).toHaveLength(0);
+
+        const rss = [sources.rssTracker, sources.rssGeneral];
+        const attempted = rss.reduce((a, t) => a + t.attempted, 0);
+        const ok = rss.reduce((a, t) => a + t.ok, 0);
+        const failed = rss.flatMap((t) => t.failed);
+        expect(attempted).toBeGreaterThan(8);
+        expect(ok + failed.length).toBe(attempted);
+        // Only the empty-RSS quarter is ok; 404, ENOTFOUND and HTML all fail.
+        expect(ok).toBeLessThanOrEqual(Math.ceil(attempted / 4));
+        const reasons = new Set(failed.map((f) => f.reason));
+        expect(reasons).toEqual(new Set(['HTTP 404', 'ENOTFOUND', 'not an RSS or Atom document']));
+        expect(sources.gdeltTracker.ok).toBe(0);
+        expect(sources.gdeltTracker.failed.every((f) => f.reason === 'timeout')).toBe(true);
+
+        const out = lines.join('\n');
+        expect(out).toMatch(/RSS failed: \S+ — HTTP 404/);
+        expect(out).toMatch(/GDELT failures by reason: timeout ×\d+/);
+        expect(out).toMatch(/::warning::hourly-scan: \d+ source\(s\) failed/);
+        expect(out).toMatch(/No new candidates from the sources that answered \(\d+ failed, \d+ skipped\)/);
+        expect(lines).not.toContain('[hourly-scan] No new candidates. Exiting.');
+
+        // The dead Reuters world feed is no longer polled.
+        expect(calls).not.toContain('https://feeds.reuters.com/reuters/worldNews');
+      } finally {
+        log.mockRestore();
+        warn.mockRestore();
+        globalThis.fetch = realFetch;
+      }
+    }, 60_000);
+  });
 });

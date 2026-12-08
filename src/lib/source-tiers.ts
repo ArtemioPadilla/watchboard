@@ -112,7 +112,10 @@ export const SOCIAL_HOSTS: readonly string[] = [
 ];
 
 export const SOCIAL_NAME_PATTERNS: readonly RegExp[] = [
-  /\btwitter\b/i, /\bx\.com\b/i, /\breddit\b/i, /\btelegram\b/i, /\bfacebook\b/i,
+  // A telegram can also be a historical cable cited as a document or a book
+  // title ("The Zimmermann Telegram", "The Blood Telegram", "blank cheque
+  // telegram"); those are not the messaging app.
+  /\btwitter\b/i, /\bx\.com\b/i, /\breddit\b/i, /(?<!\b(?:zimmermann|blood|cheque|check|ems|kruger|long)\s)\btelegram\b/i, /\bfacebook\b/i,
   /\binstagram\b/i, /\btiktok\b/i, /\byoutube\b/i, /\bsubstack\b/i, /\bblogspot\b/i,
   /\bmedium\.com\b/i, /\btruth social\b/i, /\bbluesky\b/i,
 ];

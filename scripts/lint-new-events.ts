@@ -21,7 +21,8 @@
  *   npx tsx scripts/lint-new-events.ts --all [--tracker <slug>]   # whole corpus, report
  *   npx tsx scripts/lint-new-events.ts --strict        # exit 1 on any error-severity issue
  *   options: --json, --github (workflow annotations per issue),
- *            --fetch, --no-triage, --max-print <n>
+ *            --fetch, --no-triage, --max-print <n>,
+ *            --breaking (a breaking-news run: every new event is high impact, E4-09)
  *
  * Exit codes: 0 clean or report-only, 1 errors under --strict, 2 the linter
  * could not run (bad ref, not a git checkout). A broken invocation never
@@ -58,6 +59,8 @@ export interface LintOptions {
   /** Use the hourly triage log headlines as offline source text (default true). */
   triage?: boolean;
   fetchImpl?: FetchLike;
+  /** The run was a breaking-news run: every new event must meet the high-impact sourcing bar. */
+  breaking?: boolean;
 }
 
 export interface LintReport {
@@ -156,6 +159,7 @@ export async function lintRepo(opts: LintOptions): Promise<LintReport> {
         corpus: w.refs,
         now,
         sourceTexts: texts,
+        breaking: opts.breaking,
       });
       issues.push(...result.issues);
       if (!result.figuresChecked) figuresUnchecked++;
@@ -224,6 +228,7 @@ export async function main(argv: string[], log: (s: string) => void = console.lo
     tracker: argValue(argv, '--tracker'),
     triage: !argv.includes('--no-triage'),
     fetchImpl: argv.includes('--fetch') ? (globalThis.fetch as unknown as FetchLike) : undefined,
+    breaking: argv.includes('--breaking'),
   };
   let report: LintReport;
   try {

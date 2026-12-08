@@ -55,6 +55,10 @@ const FeedSpec = BaseSpec.extend({
   cors: z.union([z.literal(true), z.literal('proxy'), z.literal('same-origin')]),
   /** WebSocket feeds are push, not polled. */
   transport: z.enum(['http', 'websocket']).default('http'),
+  /** Same-origin copy under `public/` read when `url` fails or cannot be
+   *  read from the page's origin (e.g. the Worker's CORS allows only
+   *  production). Lets a layer go live without losing the static file. */
+  fallbackUrl: z.string().regex(/^\//).optional(),
 }).strict();
 
 const SnapshotSpec = BaseSpec.extend({
@@ -190,9 +194,13 @@ export const LIVE_LAYERS: LiveLayerSpec[] = [
     label: 'layers.pendingCandidates',
     kind: 'feed',
     renderer: 'globe-home',
-    url: '/_hourly/alerts.json',
+    // Served live by the Worker (worker/handlers/alerts.ts), which the light
+    // scan POSTs to every 15 min; the static copy only changes on a deploy
+    // (review 2026-12, P-08). Resolved by src/lib/alerts-source.ts.
+    url: 'https://push.watchboard.dev/alerts',
+    fallbackUrl: '/_hourly/alerts.json',
     ttlMs: 5 * MINUTE,
-    cors: 'same-origin',
+    cors: true,
     attribution: {
       source: 'Watchboard light scan',
       license: 'CC BY 4.0',

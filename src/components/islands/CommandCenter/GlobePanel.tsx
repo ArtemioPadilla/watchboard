@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useMemo, forwardRef, useImperativeHandle } from 'react';
+import { useMotionPreference } from '../shared/useMotionPreference';
 import { t } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
@@ -253,6 +254,11 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   onRetryRadioLayer,
 }, ref) {
   const locale = useLocale();
+  // Reduced motion / pause button: no auto-rotation, no pulsing rings or
+  // animated arcs, and every camera move is a jump instead of a fly-to.
+  // Enforced here, at the one place that drives the camera, so callers
+  // (broadcast hook, CommandCenter clicks) need not each remember it.
+  const { still, stillRef } = useMotionPreference();
   const [loading, setLoading] = useState(true);
   const [cityLights, setCityLights] = useState(cityLightsProp);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -371,14 +377,14 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
     },
     flyTo: (lat: number, lng: number, altitude: number, durationMs: number) => {
       if (globeRef.current) {
-        globeRef.current.pointOfView({ lat, lng, altitude }, durationMs);
+        globeRef.current.pointOfView({ lat, lng, altitude }, stillRef.current ? 0 : durationMs);
       }
     },
     setAutoRotate: (enabled: boolean, speed = 0.3) => {
       if (globeRef.current) {
         const controls = globeRef.current.controls();
         if (controls) {
-          controls.autoRotate = enabled;
+          controls.autoRotate = enabled && !stillRef.current;
           controls.autoRotateSpeed = speed;
         }
       }
@@ -510,8 +516,8 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         .onPolygonRightClick((_poly: any, _ev: MouseEvent, coords: { lat: number; lng: number }) => {
           if (coords) onGlobeRightClickRef.current?.(coords.lat, coords.lng);
         })
-        // Animated rings on fresh/recent tracker hubs
-        .ringsData(ringsRef.current)
+        // Animated rings on fresh/recent tracker hubs (none while still)
+        .ringsData(stillRef.current ? [] : ringsRef.current)
         .ringLat('lat')
         .ringLng('lng')
         .ringColor((d: any) => {
@@ -531,7 +537,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         .arcColor((d: any) => `${d.color}30`)
         .arcDashLength(0.4)
         .arcDashGap(0.2)
-        .arcDashAnimateTime(2000)
+        .arcDashAnimateTime(stillRef.current ? 0 : 2000)
         .arcStroke(0.3);
 
       // Initial camera position
@@ -540,7 +546,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       // Auto-rotate
       const controls = globe.controls();
       if (controls) {
-        controls.autoRotate = true;
+        controls.autoRotate = !stillRef.current;
         controls.autoRotateSpeed = 0.3;
         controls.enableDamping = true;
         controls.dampingFactor = 0.1;
@@ -691,7 +697,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
 
     const hub = hubPoints.find(p => p.slug === activeTracker);
     if (hub) {
-      globe.pointOfView({ lat: hub.lat, lng: hub.lng, altitude: 1.8 }, 1000);
+      globe.pointOfView({ lat: hub.lat, lng: hub.lng, altitude: 1.8 }, stillRef.current ? 0 : 1000);
       const controls = globe.controls();
       if (controls) controls.autoRotate = false;
     }
@@ -702,9 +708,25 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   useEffect(() => {
     if (!activeTracker && globeRef.current && !broadcastMode) {
       const controls = globeRef.current.controls();
-      if (controls) controls.autoRotate = true;
+      if (controls) controls.autoRotate = !stillRef.current;
     }
   }, [activeTracker, broadcastMode]);
+
+  // Pause button / OS setting flipped after the globe exists. Pausing stops
+  // everything at once; playing restores rings and arcs, and the rotation
+  // only where the globe would rotate anyway (nothing selected, broadcast
+  // off — in broadcast the hook turns it back on at its next dwell).
+  useEffect(() => {
+    const globe = globeRef.current;
+    if (!globe) return;
+    globe.ringsData(still ? [] : ringsRef.current).arcDashAnimateTime(still ? 0 : 2000);
+    const controls = globe.controls();
+    if (!controls) return;
+    if (still) controls.autoRotate = false;
+    else if (!activeRef.current && !broadcastMode) controls.autoRotate = true;
+    // Only a change of `still` acts; the globe's own init reads stillRef.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [still]);
 
   // Toggle city lights texture
   useEffect(() => {
