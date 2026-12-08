@@ -73,6 +73,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | Variable | Used by | Files |
 |---|---|---|
 | `AI_PROVIDER` | CI scripts | `scripts/backfill-osint.ts`, `scripts/backfill.ts`, `scripts/update-data.ts` |
+| `ALERTS_SECRET` | CI scripts | `scripts/ci/publish-alerts.ts` |
 | `ANTHROPIC_API_KEY` | CI scripts | `scripts/backfill.ts`, `scripts/generate-hook.ts`, `scripts/generate-social-queue.ts`, `scripts/hourly-triage.ts`, `scripts/update-data.ts` |
 | `ANTHROPIC_MODEL` | CI scripts | `scripts/lib/model.ts` |
 | `AWS_REGION` | CI scripts | `scripts/local-hourly.ts` |
@@ -87,10 +88,11 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `ELIGIBLE_SLUGS` | CI scripts | `scripts/generate-review-manifest.ts` |
 | `FRESHNESS_CADENCE_FACTOR` | CI scripts | `scripts/check-data-freshness.ts` |
 | `FRESHNESS_GLOBAL_STALE_DAYS` | CI scripts | `scripts/check-data-freshness.ts` |
+| `FRESHNESS_KPI_STALE_RATIO` | CI scripts | `scripts/check-data-freshness.ts` |
 | `FRESHNESS_STALE_RATIO` | CI scripts | `scripts/check-data-freshness.ts` |
-| `GITHUB_OUTPUT` | CI scripts | `scripts/check-data-freshness.ts`, `scripts/ci/parse-triage-plan.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/self-review-pick.ts`, `scripts/translation-run.ts` |
+| `GITHUB_OUTPUT` | CI scripts | `scripts/check-data-freshness.ts`, `scripts/ci/parse-triage-plan.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/record-heavy-triage.ts`, `scripts/self-review-pick.ts`, `scripts/translation-run.ts` |
 | `GITHUB_REPOSITORY` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts`, `scripts/notify-social-proposals.ts` |
-| `GITHUB_STEP_SUMMARY` | CI scripts | `scripts/check-media-fingerprints.ts`, `scripts/check-video-destinations.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/self-review-file.ts`, `scripts/self-review-notify.ts`, `scripts/translation-run.ts` |
+| `GITHUB_STEP_SUMMARY` | CI scripts | `scripts/check-data-freshness.ts`, `scripts/check-media-fingerprints.ts`, `scripts/check-video-destinations.ts`, `scripts/ci/prune-candidates.ts`, `scripts/ci/publish-alerts.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/self-review-file.ts`, `scripts/self-review-notify.ts`, `scripts/translation-run.ts` |
 | `GITHUB_TOKEN` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts` |
 | `LINKEDIN_ACCESS_TOKEN` | CI scripts | `scripts/post-social.ts` |
 | `LINKEDIN_ORG_ID` | CI scripts | `scripts/post-social.ts` |
@@ -101,6 +103,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `META_PAGE_ACCESS_TOKEN` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/meta-publish.ts` |
 | `META_VIDEO_URL` | CI scripts | `scripts/lib/meta-publish.ts` |
 | `NAME` | video render | `video/render.ts` |
+| `NIGHTLY_STRUCTURED_OUTPUT` | CI scripts | `scripts/nightly-run-report.ts` |
 | `OG_EVENT_LIMIT` | site build | `src/pages/og/[tracker]/[eventSlug].png.ts` |
 | `OPENAI_API_KEY` | CI scripts | `scripts/backfill.ts`, `scripts/update-data.ts` |
 | `OPENAI_MODEL` | CI scripts | `scripts/backfill-osint.ts`, `scripts/backfill.ts`, `scripts/update-data.ts` |
@@ -119,6 +122,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `TELEGRAM_CHANNEL_ID` | CI scripts | `scripts/metrics/audience.ts`, `scripts/notify-social-proposals.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts` |
 | `TRACKER_SLUG` | CI scripts | `scripts/update-data.ts` |
 | `TRAFFIC_TOKEN` | CI scripts | `scripts/metrics/audience.ts` |
+| `TRIAGE_MODEL` | CI scripts | `scripts/record-heavy-triage.ts` |
 | `UPDATE_SECTIONS` | CI scripts | `scripts/update-data.ts` |
 | `VIDEO_CUT` | CI scripts, video render | `scripts/narrate-elevenlabs.ts`, `video/render.ts` |
 | `VIDEO_MODE` | video render | `video/render.ts`, `video/src/data/fetch-breaking.ts` |

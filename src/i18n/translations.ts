@@ -222,6 +222,8 @@ const en = {
   'broadcast.openDashboard': 'Open Dashboard →',
   'broadcast.tracking': 'Tracking...',
   'broadcast.day': 'DAY',
+  'motion.pause': 'Pause motion',
+  'motion.play': 'Play motion',
   'shortcuts.broadcast': 'Toggle broadcast mode',
 
   // Stories (MobileStoryCarousel)
@@ -614,6 +616,8 @@ const en = {
   'timeline.economic': 'Economic',
   'timeline.title': 'Historical Timeline',
   'timeline.active': 'Active',
+  'timeline.unverified': 'Unverified',
+  'timeline.unverifiedHint': 'High-impact event without a tier 1-2 source or two independent sources',
 
   // Mobile feed
   'feed.refreshing': 'Refreshing...',
@@ -949,6 +953,8 @@ const es: TranslationKeys = {
   'broadcast.openDashboard': 'Abrir Panel →',
   'broadcast.tracking': 'Rastreando...',
   'broadcast.day': 'DÍA',
+  'motion.pause': 'Pausar movimiento',
+  'motion.play': 'Reanudar movimiento',
   'shortcuts.broadcast': 'Alternar modo transmisión',
 
   'story.briefing': 'RESUMEN',
@@ -1328,6 +1334,8 @@ const es: TranslationKeys = {
   'timeline.economic': 'Económico',
   'timeline.title': 'Línea de Tiempo Histórica',
   'timeline.active': 'Activo',
+  'timeline.unverified': 'No verificado',
+  'timeline.unverifiedHint': 'Evento de alto impacto sin una fuente tier 1-2 ni dos fuentes independientes',
 
   'feed.refreshing': 'Actualizando...',
   'feed.releaseToRefresh': 'Suelta para actualizar',
@@ -1660,6 +1668,8 @@ const fr: TranslationKeys = {
   'broadcast.openDashboard': 'Ouvrir le Tableau →',
   'broadcast.tracking': 'Suivi en cours...',
   'broadcast.day': 'JOUR',
+  'motion.pause': 'Mettre le mouvement en pause',
+  'motion.play': 'Reprendre le mouvement',
   'shortcuts.broadcast': 'Alterner le mode diffusion',
 
   'story.briefing': 'BRIEFING',
@@ -2039,6 +2049,8 @@ const fr: TranslationKeys = {
   'timeline.economic': 'Économique',
   'timeline.title': 'Chronologie Historique',
   'timeline.active': 'Actif',
+  'timeline.unverified': 'Non vérifié',
+  'timeline.unverifiedHint': 'Événement à fort impact sans source de niveau 1-2 ni deux sources indépendantes',
 
   'feed.refreshing': 'Actualisation...',
   'feed.releaseToRefresh': 'Relâchez pour actualiser',
@@ -2371,6 +2383,8 @@ const pt: TranslationKeys = {
   'broadcast.openDashboard': 'Abrir Painel →',
   'broadcast.tracking': 'Rastreando...',
   'broadcast.day': 'DIA',
+  'motion.pause': 'Pausar movimento',
+  'motion.play': 'Retomar movimento',
   'shortcuts.broadcast': 'Alternar modo transmissão',
 
   'story.briefing': 'RESUMO',
@@ -2750,6 +2764,8 @@ const pt: TranslationKeys = {
   'timeline.economic': 'Econômico',
   'timeline.title': 'Linha do Tempo Histórica',
   'timeline.active': 'Ativo',
+  'timeline.unverified': 'Não verificado',
+  'timeline.unverifiedHint': 'Evento de alto impacto sem fonte tier 1-2 nem duas fontes independentes',
 
   'feed.refreshing': 'Atualizando...',
   'feed.releaseToRefresh': 'Solte para atualizar',

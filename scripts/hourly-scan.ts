@@ -68,7 +68,9 @@ export const MAX_TRIAGE_CANDIDATES = 80;
 /** High-quality general RSS feeds for broad coverage */
 const GENERAL_RSS_FEEDS = [
   // ── Tier 1: Major international wire services & broadsheets ──
-  'https://feeds.reuters.com/reuters/worldNews',
+  // No Reuters: feeds.reuters.com has served no RSS since 2020 (the light
+  // scan's copy failed 97 of 97 runs, audits/latencia.md) and the failure was
+  // swallowed, so it read as a quiet feed rather than a dead one.
   'https://rss.nytimes.com/services/xml/rss/nyt/World.xml',
   'https://www.theguardian.com/world/rss',
   'https://www.latimes.com/world-nation/rss2.0.xml',
@@ -118,6 +120,59 @@ interface RssItem {
   url: string;
   source: string;
   timestamp: string;
+}
+
+/** What one source family did in a run: attempted, worked, failed and why. */
+export interface SourceTally {
+  attempted: number;
+  ok: number;
+  failed: { url: string; reason: string }[];
+  /** Attempts never made (GDELT budget or circuit breaker). */
+  skipped: number;
+  /** Items returned in the window by the sources that worked. */
+  items: number;
+}
+
+export interface SourceReport {
+  rssTracker: SourceTally;
+  rssGeneral: SourceTally;
+  gdeltTracker: SourceTally;
+  gdeltGlobal: SourceTally;
+}
+
+export const emptyTally = (): SourceTally => ({ attempted: 0, ok: 0, failed: [], skipped: 0, items: 0 });
+
+const SOURCE_LABELS: Record<keyof SourceReport, string> = {
+  rssTracker: 'RSS (tracker feeds)',
+  rssGeneral: 'RSS (general feeds)',
+  gdeltTracker: 'GDELT (per tracker)',
+  gdeltGlobal: 'GDELT (global sweep)',
+};
+
+/**
+ * Pure: one line per source family, saying how many sources failed. A run
+ * where every feed timed out used to print the same "No new candidates" as a
+ * quiet hour; these lines are what tells them apart.
+ */
+export function describeSources(report: SourceReport): string[] {
+  return (Object.keys(SOURCE_LABELS) as (keyof SourceReport)[]).map((k) => {
+    const t = report[k];
+    const parts = [`${t.ok}/${t.attempted} ok`];
+    if (t.failed.length) parts.push(`${t.failed.length} failed`);
+    if (t.skipped) parts.push(`${t.skipped} skipped`);
+    return `${SOURCE_LABELS[k]}: ${parts.join(', ')}; ${t.items} item(s) in window`;
+  });
+}
+
+/** Pure: failed and skipped sources across the report, and all sources (attempted + skipped). */
+export function unhealthySources(report: SourceReport): { failed: number; skipped: number; total: number } {
+  let failed = 0, skipped = 0, total = 0;
+  for (const t of Object.values(report)) {
+    failed += t.failed.length;
+    skipped += t.skipped;
+    total += t.attempted + t.skipped;
+  }
+  return { failed, skipped, total };
 }
 
 interface TrackerInfo {
@@ -450,16 +505,17 @@ function collectEventUrls(slug: string, daysBack: number): Set<string> {
 /**
  * Fetches a GDELT query and returns raw article data.
  *
- * Returns `null` when the request itself failed (network error, timeout,
- * non-OK status) as opposed to succeeding with no articles. Callers use that
- * distinction to trip a circuit breaker when the endpoint is unreachable —
- * see the GDELT phase in `scan()`.
+ * `items` is `null` when the request itself failed (network error, timeout,
+ * non-OK status) as opposed to succeeding with no articles, and `error` says
+ * why. Callers use that distinction to trip a circuit breaker when the
+ * endpoint is unreachable — see the GDELT phase in `scan()` — and to log a
+ * failure as a failure rather than as "0 articles".
  */
 async function queryGdelt(
   query: string,
   maxRecords: number = 25,
   timespanMinutes: number = 120,
-): Promise<RssItem[] | null> {
+): Promise<{ items: RssItem[] | null; error?: string }> {
   const params = new URLSearchParams({
     query,
     mode: 'ArtList',
@@ -476,10 +532,10 @@ async function queryGdelt(
       signal: AbortSignal.timeout(15_000),
       headers: { 'User-Agent': 'Watchboard/1.0 hourly-scan' },
     });
-    if (!resp.ok) return null;
+    if (!resp.ok) return { items: null, error: `HTTP ${resp.status}` };
     const data = await resp.json();
     const articles = data?.articles ?? [];
-    return articles.map(
+    const items: RssItem[] = articles.map(
       (a: { title?: string; url?: string; domain?: string; seendate?: string }) => ({
         title: a.title ?? '',
         url: a.url ?? '',
@@ -494,9 +550,17 @@ async function queryGdelt(
           : new Date().toISOString(),
       }),
     );
-  } catch {
-    return null;
+    return { items };
+  } catch (err) {
+    return { items: null, error: errorReason(err) };
   }
+}
+
+/** Short reason for a failed fetch: "timeout", or the error's own message. */
+function errorReason(err: unknown): string {
+  const e = err as { name?: string; message?: string; cause?: { code?: string } };
+  if (e?.name === 'TimeoutError' || e?.name === 'AbortError') return 'timeout';
+  return e?.cause?.code ?? e?.message ?? String(err);
 }
 
 /**
@@ -552,18 +616,30 @@ async function processBatched<T, R>(
 async function fetchRssFeeds(
   feeds: { slug: string; url: string }[],
   since: Date,
+  tally: SourceTally = emptyTally(),
 ): Promise<{ item: RssItem; slug: string }[]> {
   const results: { item: RssItem; slug: string }[] = [];
 
   await processBatched(feeds, 10, 'Fetching RSS', async ({ slug, url }) => {
+    // Failures are non-fatal but never silent: each one is counted and named,
+    // so a dead feed does not read as a quiet one.
+    tally.attempted++;
     try {
       const resp = await fetch(url, {
         signal: AbortSignal.timeout(10_000),
         headers: { 'User-Agent': 'Watchboard/1.0 hourly-scan' },
       });
-      if (!resp.ok) return;
+      if (!resp.ok) {
+        tally.failed.push({ url, reason: `HTTP ${resp.status}` });
+        return;
+      }
       const xml = await resp.text();
       const items = parseRssFeed(xml);
+      if (items.length === 0 && !/<(rss|feed)[\s>]/i.test(xml)) {
+        tally.failed.push({ url, reason: 'not an RSS or Atom document' });
+        return;
+      }
+      tally.ok++;
       for (const item of items) {
         // Drop items published before this run's window (scanWindowStart)
         if (item.timestamp) {
@@ -571,9 +647,10 @@ async function fetchRssFeeds(
           if (!isNaN(itemDate.getTime()) && itemDate < since) continue;
         }
         results.push({ item, slug });
+        tally.items++;
       }
-    } catch {
-      // network errors are non-fatal
+    } catch (err) {
+      tally.failed.push({ url, reason: errorReason(err) });
     }
   });
 
@@ -596,9 +673,15 @@ async function fetchRssFeeds(
         return { idx, resolvedUrl };
       },
     );
+    let changed = 0;
     for (const { idx, resolvedUrl } of resolved) {
+      if (resolvedUrl !== results[idx].item.url) changed++;
       results[idx].item.url = resolvedUrl;
     }
+    console.log(
+      `[hourly-scan] Google News: ${changed} of ${googleNewsIndices.length} URL(s) resolved; ` +
+        `the rest keep the news.google.com URL`,
+    );
   }
 
   return results;
@@ -614,7 +697,7 @@ async function fetchRssFeeds(
  */
 export async function scan(
   opts: { state?: HeavyScanState; now?: Date } = {},
-): Promise<{ candidates: Candidate[]; state: HeavyScanState; windowStart: Date }> {
+): Promise<{ candidates: Candidate[]; state: HeavyScanState; windowStart: Date; sources: SourceReport }> {
   const state: HeavyScanState = opts.state ?? loadHeavyState();
   const now = opts.now ?? new Date();
   const windowStart = scanWindowStart(state.lastHeavyScan, now);
@@ -635,6 +718,12 @@ export async function scan(
   }
 
   const candidates: Candidate[] = [];
+  const sources: SourceReport = {
+    rssTracker: emptyTally(),
+    rssGeneral: emptyTally(),
+    gdeltTracker: emptyTally(),
+    gdeltGlobal: emptyTally(),
+  };
 
   // 1. RSS feeds (per-tracker rssFeeds arrays)
   const rssFeedList: { slug: string; url: string }[] = [];
@@ -645,7 +734,7 @@ export async function scan(
   }
 
   if (rssFeedList.length > 0) {
-    const rssResults = await fetchRssFeeds(rssFeedList, windowStart);
+    const rssResults = await fetchRssFeeds(rssFeedList, windowStart, sources.rssTracker);
     for (const { item, slug } of rssResults) {
       if (!item.title || !item.url) continue;
       const c = normalizeCandidate(item, slug, 'rss');
@@ -656,7 +745,7 @@ export async function scan(
   // 1b. General RSS feeds (broad coverage — matched by keywords)
   const generalFeedList = buildFeedList().map((url) => ({ slug: '__general__', url }));
   if (generalFeedList.length > 0) {
-    const generalResults = await fetchRssFeeds(generalFeedList, windowStart);
+    const generalResults = await fetchRssFeeds(generalFeedList, windowStart, sources.rssGeneral);
     for (const { item } of generalResults) {
       if (!item.title || !item.url) continue;
       const matched = matchTrackerByKeywords(item.title, trackerKeywordMap);
@@ -679,6 +768,7 @@ export async function scan(
 
   for (let i = 0; i < gdeltTrackers.length; i += GDELT_BATCH_SIZE) {
     if (Date.now() - gdeltStart > GDELT_PHASE_BUDGET_MS) {
+      sources.gdeltTracker.skipped = gdeltTrackers.length - gdeltDone;
       console.warn(
         `[hourly-scan] GDELT phase budget (${GDELT_PHASE_BUDGET_MS / 1000}s) exhausted — ` +
           `skipping ${gdeltTrackers.length - gdeltDone} of ${gdeltTrackers.length} tracker queries`,
@@ -686,6 +776,7 @@ export async function scan(
       break;
     }
     if (failStreak >= GDELT_FAILURE_STREAK_LIMIT) {
+      sources.gdeltTracker.skipped = gdeltTrackers.length - gdeltDone;
       console.warn(
         `[hourly-scan] GDELT endpoint unreachable (${failStreak} consecutive failures) — ` +
           `skipping ${gdeltTrackers.length - gdeltDone} of ${gdeltTrackers.length} tracker queries`,
@@ -700,19 +791,23 @@ export async function scan(
     );
 
     const settled = await Promise.all(
-      batch.map(async (t) => ({ slug: t.slug, items: await queryGdelt(t.searchContext!, 10, windowMinutes) })),
+      batch.map(async (t) => ({ slug: t.slug, ...(await queryGdelt(t.searchContext!, 10, windowMinutes)) })),
     );
 
-    for (const { slug, items } of settled) {
+    for (const { slug, items, error } of settled) {
       gdeltDone++;
+      sources.gdeltTracker.attempted++;
       if (items === null) {
+        sources.gdeltTracker.failed.push({ url: `gdelt:${slug}`, reason: error ?? 'failed' });
         failStreak++;
         continue;
       }
+      sources.gdeltTracker.ok++;
       failStreak = 0;
       for (const item of items) {
         if (!item.title || !item.url) continue;
         candidates.push(normalizeCandidate(item, slug, 'gdelt'));
+        sources.gdeltTracker.items++;
       }
     }
   }
@@ -720,14 +815,37 @@ export async function scan(
   // 3. GDELT global sweep (catches out-of-scope events).
   // Skipped when the per-tracker phase already proved the endpoint is down.
   if (failStreak < GDELT_FAILURE_STREAK_LIMIT) {
-    const gdeltItems = await queryGdelt(GDELT_THEMES, 50, windowMinutes);
+    const { items: gdeltItems, error } = await queryGdelt(GDELT_THEMES, 50, windowMinutes);
+    sources.gdeltGlobal.attempted++;
+    if (gdeltItems === null) {
+      sources.gdeltGlobal.failed.push({ url: 'gdelt:global', reason: error ?? 'failed' });
+    } else {
+      sources.gdeltGlobal.ok++;
+    }
     for (const item of gdeltItems ?? []) {
       if (!item.title || !item.url) continue;
       const matched = matchTrackerByKeywords(item.title, trackerKeywordMap);
       candidates.push(normalizeCandidate(item, matched, 'gdelt'));
+      sources.gdeltGlobal.items++;
     }
   } else {
+    sources.gdeltGlobal.skipped = 1;
     console.warn('[hourly-scan] Skipping GDELT global sweep — endpoint unreachable');
+  }
+
+  for (const line of describeSources(sources)) console.log(`[hourly-scan] ${line}`);
+  for (const t of [sources.rssTracker, sources.rssGeneral]) {
+    for (const f of t.failed) console.warn(`[hourly-scan] RSS failed: ${f.url} — ${f.reason}`);
+  }
+  const gdeltReasons = new Map<string, number>();
+  for (const f of [...sources.gdeltTracker.failed, ...sources.gdeltGlobal.failed]) {
+    gdeltReasons.set(f.reason, (gdeltReasons.get(f.reason) ?? 0) + 1);
+  }
+  if (gdeltReasons.size) {
+    console.warn(
+      `[hourly-scan] GDELT failures by reason: ` +
+        [...gdeltReasons].map(([r, n]) => `${r} ×${n}`).join(', '),
+    );
   }
 
   // 4. Dedup against seen URLs
@@ -739,8 +857,12 @@ export async function scan(
     if (!uniqueByUrl.has(c.url)) uniqueByUrl.set(c.url, c);
   }
   const dedupedFresh = [...uniqueByUrl.values()];
+  console.log(
+    `[hourly-scan] ${candidates.length} item(s) polled -> ${fresh.length} not seen before -> ` +
+      `${dedupedFresh.length} unique URL(s)`,
+  );
 
-  return { candidates: dedupedFresh, state, windowStart };
+  return { candidates: dedupedFresh, state, windowStart, sources };
 }
 
 /**
@@ -784,7 +906,13 @@ export async function runHeavyScan(
     now?: Date;
     pollRealtime?: () => Promise<Candidate[]>;
   } = {},
-): Promise<{ triage: Candidate[]; state: HeavyScanState; windowStart: Date; promoted: number }> {
+): Promise<{
+  triage: Candidate[];
+  state: HeavyScanState;
+  windowStart: Date;
+  promoted: number;
+  sources: SourceReport;
+}> {
   const heavyStatePath = opts.heavyStatePath ?? PATHS.heavyState;
   const legacyStatePath = opts.legacyStatePath ?? PATHS.state;
   const pendingPath = opts.pendingPath ?? PATHS.pendingCandidates;
@@ -806,7 +934,7 @@ export async function runHeavyScan(
   );
   const pendingUrls = new Set(pending.candidates.map((c) => c.url));
 
-  const { candidates: polled, windowStart } = await scan({ state: loaded, now });
+  const { candidates: polled, windowStart, sources } = await scan({ state: loaded, now });
 
   // Realtime candidates are deduped against the same heavy `seen` that scan()
   // used, plus the in-flight batch.
@@ -838,14 +966,27 @@ export async function runHeavyScan(
   const state = markTriaged(loaded, triage, now);
   saveHeavyState(state, heavyStatePath);
 
+  // "0 candidates" only means a quiet window when every source answered.
+  const health = unhealthySources(sources);
+  if (health.failed > 0 || health.skipped > 0) {
+    console.log(
+      `::warning::hourly-scan: ${health.failed} source(s) failed and ${health.skipped} were skipped ` +
+        `of ${health.total}; this run saw less than the full window (details above)`,
+    );
+  }
   if (triage.length === 0) {
-    console.log('[hourly-scan] No new candidates. Exiting.');
+    console.log(
+      health.failed > 0 || health.skipped > 0
+        ? `[hourly-scan] No new candidates from the sources that answered ` +
+            `(${health.failed} failed, ${health.skipped} skipped). Exiting.`
+        : '[hourly-scan] No new candidates. Exiting.',
+    );
   } else {
     writeFileSync(candidatesPath, JSON.stringify(triage, null, 2), 'utf8');
     console.log(`[hourly-scan] ${triage.length} candidate(s) written to ${candidatesPath}`);
   }
 
-  return { triage, state, windowStart, promoted };
+  return { triage, state, windowStart, promoted, sources };
 }
 
 // --- CLI entry point ---

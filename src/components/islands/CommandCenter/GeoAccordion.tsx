@@ -161,6 +161,11 @@ const RegionNode = memo(function RegionNode({
     node.aggregateTracker !== undefined ||
     node.secondaryTrackers.length > 0;
 
+  const activate = () => {
+    if (hasChildren) onToggle(nodeKey);
+    onClickGeoNode?.(node.id, node.level);
+  };
+
   // Auto-scroll when this node is the scroll target
   useEffect(() => {
     if (scrollTargetKey === nodeKey && headerRef.current) {
@@ -179,10 +184,21 @@ const RegionNode = memo(function RegionNode({
           borderLeft: isActiveNode ? '2px solid var(--accent-blue)' : '2px solid transparent',
           cursor: hasChildren ? 'pointer' : 'default',
         }}
-        onClick={() => {
-          if (hasChildren) onToggle(nodeKey);
-          onClickGeoNode?.(node.id, node.level);
+        // Keyboard-operable (A11Y-02): Enter on a country flies the globe
+        // and opens its dossier, the same as a click — previously the only
+        // ways in were a right-click or a long-press on the globe.
+        role="button"
+        tabIndex={0}
+        aria-expanded={hasChildren ? isExpanded : undefined}
+        onClick={activate}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate();
+          }
         }}
+        onFocus={() => onHoverGeoNode?.(node.id, node.level)}
+        onBlur={() => onLeaveGeoNode?.()}
         onMouseEnter={() => onHoverGeoNode?.(node.id, node.level)}
         onMouseLeave={() => onLeaveGeoNode?.()}
       >

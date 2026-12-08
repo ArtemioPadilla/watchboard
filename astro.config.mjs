@@ -1,12 +1,33 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import { fileURLToPath } from 'node:url';
+import { sitemapIncludes, serializeSitemapItem } from './src/lib/seo';
+import { getSeoIndex } from './src/lib/seo-index';
+
+const SITE = 'https://watchboard.dev';
+const BASE = '/';
+const ROOT = fileURLToPath(new URL('.', import.meta.url));
+
+// Sitemap (F-03, F-09, E6-03). Every page of a thin tracker is left out — the
+// same index makes BaseLayout.astro mark those pages noindex — and each URL
+// gets lastmod from the latest event it shows plus xhtml:link alternates for
+// the routes that exist in every locale. The index is built lazily, on the
+// first URL, so loading this config (dev server, astro sync) reads no data.
+// serializeSitemapItem never throws: the integration answers a throwing
+// serialize by writing no sitemap at all while the build stays green.
+const buildNow = new Date();
+const seoIndex = () => getSeoIndex(ROOT, buildNow);
+const sitemapOptions = {
+  filter: (url) => sitemapIncludes(url, BASE, seoIndex()),
+  serialize: (item) => serializeSitemapItem(item, { siteUrl: SITE, basePath: BASE, index: seoIndex(), now: buildNow }),
+};
 
 export default defineConfig({
-  integrations: [react(), sitemap()],
+  integrations: [react(), sitemap(sitemapOptions)],
   output: 'static',
-  site: 'https://watchboard.dev',
-  base: '/',
+  site: SITE,
+  base: BASE,
   // Note: /rss is a real page (src/pages/rss/index.astro), not a redirect.
   // Astro's generated redirect stub is bare HTML with no <head> from
   // BaseLayout, so an RSS reader pointed at /rss would get a page containing

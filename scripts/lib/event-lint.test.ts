@@ -23,7 +23,7 @@ function lint(
   ev: Ev,
   date: string | null,
   existing: Array<{ ev: Ev; date: string | null; isNew?: boolean }> = [],
-  opts: { temporal?: 'live' | 'historical'; texts?: Map<string, SourceText> } = {},
+  opts: { temporal?: 'live' | 'historical'; texts?: Map<string, SourceText>; breaking?: boolean } = {},
 ) {
   const refs: EventRef[] = existing.map((e, i) => ({
     ...toEventRef(e.ev, 'demo', e.date ? `trackers/demo/data/events/${e.date}.json` : 'trackers/demo/data/timeline.json', e.date, e.isNew ?? false),
@@ -40,6 +40,7 @@ function lint(
     corpus: [...refs, self],
     now: NOW,
     sourceTexts: opts.texts,
+    breaking: opts.breaking,
   };
   return lintEvent(ev, ctx).issues;
 }
@@ -67,6 +68,23 @@ describe('source-tier', () => {
   it('rejects a Google News link labelled tier 2', () => {
     const ev = base({ sources: [{ name: 'Reuters (via Google News)', tier: 2, url: 'https://news.google.com/rss/articles/CBMi1' }] });
     expect(rules(lint(ev, '2026-12-05'), 'error')).toEqual(['source-tier']);
+  });
+});
+
+describe('unverified-high-impact', () => {
+  const lone = [{ name: 'Vanguard', tier: 4, url: 'https://news.google.com/rss/articles/CBMi1' }];
+  it('rejects a deadly event backed by one tier 4 source unless it is marked unverified', () => {
+    const ev = base({ title: 'Gunmen kill 20 in Plateau State', sources: lone });
+    expect(rules(lint(ev, '2026-12-05'), 'error')).toEqual(['unverified-high-impact']);
+    expect(rules(lint({ ...ev, status: 'unverified' }, '2026-12-05'))).toEqual([]);
+  });
+  it('treats every event of a breaking run as high impact', () => {
+    const ev = base({ sources: [{ name: 'Blog', tier: 3, url: 'https://blog.example/a' }] });
+    expect(rules(lint(ev, '2026-12-05'))).toEqual([]);
+    expect(rules(lint(ev, '2026-12-05', [], { breaking: true }), 'error')).toEqual(['unverified-high-impact']);
+  });
+  it('accepts a deadly event with a tier 2 source', () => {
+    expect(lint(base({ title: 'Strike kills 4 in Gaza' }), '2026-12-05')).toEqual([]);
   });
 });
 

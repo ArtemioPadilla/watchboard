@@ -88,3 +88,57 @@ describe('validate-tracker-data: duplicate event IDs', () => {
     expect(report.issues.filter((i: { kind: string }) => i.kind === 'duplicate')).toHaveLength(300);
   }, 30_000);
 });
+
+const kpi = (id: string, value: string) => ({
+  id, label: `KPI ${id}`, value, color: 'red', source: 'Watchboard calculation', contested: false,
+});
+
+describe('validate-tracker-data: duplicate KPI IDs', () => {
+  it('fails when two KPIs share an ID (yemen-conflict carried one twice, 39 and 75)', async () => {
+    write('kpis.json', [kpi('a', '1'), kpi('days-since-truce-broken', '39'), kpi('days-since-truce-broken', '75')]);
+    const r = await run(cwd);
+    expect(r.code).toBe(1);
+    expect(r.stderr).toContain('::error file=trackers/demo/data/kpis.json,line=1::DUPLICATE [2.id]');
+    expect(r.stderr).toContain('Duplicate KPI ID "days-since-truce-broken" — KPI #2 repeats KPI #1');
+  }, 30_000);
+
+  it('passes unique KPI IDs', async () => {
+    write('kpis.json', [kpi('a', '1'), kpi('b', '2')]);
+    const r = await run(cwd);
+    expect(r.code).toBe(0);
+  }, 30_000);
+});
+
+describe('validate-tracker-data: thumbnails that are not images', () => {
+  const withMedia = (id: string, thumbnail: string, url = `https://example.com/story/${id}`) => ({
+    ...event(id),
+    media: [{ type: 'article', url, thumbnail, source: 'Example' }],
+  });
+
+  it('warns once per tracker on stdout and still exits 0', async () => {
+    write('events/2026-05-01.json', [
+      withMedia('page', 'https://example.com/story/page'), // same as the article URL
+      withMedia('wiki', 'https://en.wikipedia.org/wiki/Example'),
+      withMedia('ok', 'https://cdn.example.com/photo.jpg'),
+    ]);
+    const r = await run(cwd);
+    expect(r.code).toBe(0);
+    expect(r.stderr).toBe('');
+    const warnings = r.stdout.split('\n').filter((l) => l.startsWith('::warning'));
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toContain('file=trackers/demo/data/events/2026-05-01.json');
+    expect(warnings[0]).toContain('2 media thumbnail(s) are not images (same-as-page: 1, page-host: 1)');
+    expect(warnings[0]).toContain('first: event "page"');
+  }, 30_000);
+
+  it('reports them under "warnings" in --json without failing', async () => {
+    write('timeline.json', [{ era: 'E', events: [{ ...withMedia('x', 'https://news.google.com/rss/articles/abc'), year: 'Apr 1, 2026' }] }]);
+    const r = await run(cwd, ['--json']);
+    expect(r.code).toBe(0);
+    const report = JSON.parse(r.stdout);
+    expect(report.ok).toBe(true);
+    expect(report.warnings).toEqual([
+      expect.objectContaining({ tracker: 'demo', kind: 'thumbnail', count: 1, file: 'trackers/demo/data/timeline.json' }),
+    ]);
+  }, 30_000);
+});

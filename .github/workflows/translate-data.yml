@@ -235,7 +235,11 @@ jobs:
               locale's data-*/ directory. Such edits are discarded.
             - Do NOT translate source names, organization names, or acronyms
             - Do NOT commit or push — the workflow handles that
-          claude_args: "--max-turns 50 --dangerously-skip-permissions"
+            - Do the work yourself in this turn: no sub-agents (Task/Agent) and no
+              background tasks. When you stop, the run ends and nothing resumes —
+              5 of 13 translation runs ended "waiting for background agents" with
+              nothing written.
+          claude_args: "--max-turns 50 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
 
       # Judged per tracker, on the files this run changed. This used to be two
       # bash loops over every data-{locale}/ in the repo, all or nothing: April

@@ -1,0 +1,76 @@
+/**
+ * Renders BaseLayout and the 404 page with Astro's container API and checks
+ * the SEO head they emit (F-03, F-09, E6-03) — the layout's real output, at
+ * the URLs that were wrong, without a 25-minute build. The thin-tracker case
+ * reads the real trackers/ index, the same one the sitemap filter uses.
+ */
+import { describe, it, expect, beforeAll } from 'vitest';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { loadRenderers } from 'astro:container';
+import { getContainerRenderer } from '@astrojs/react';
+import BaseLayout from '../../src/layouts/BaseLayout.astro';
+import NotFound from '../../src/pages/404.astro';
+import { getSeoIndex } from '../../src/lib/seo-index';
+import { canonicals, fullHreflangSet, hreflangs, robots, title } from '../helpers/html-head';
+
+const SITE = 'https://watchboard.dev';
+let container: AstroContainer;
+
+async function layoutAt(path: string, props: Record<string, unknown> = {}): Promise<string> {
+  return container.renderToString(BaseLayout, {
+    props: { title: 'Iran — Intel Dashboard', ...props },
+    request: new Request(`${SITE}${path}`),
+  });
+}
+
+beforeAll(async () => {
+  container = await AstroContainer.create({ renderers: await loadRenderers([getContainerRenderer()]) });
+});
+
+describe('BaseLayout SEO head', () => {
+  it('the canonical of /es/x/ is /es/x/, with the full hreflang set', async () => {
+    for (const loc of ['', 'es/', 'fr/', 'pt/']) {
+      const html = await layoutAt(`/${loc}iran-conflict/`, { trackerSlug: 'iran-conflict', locale: loc.slice(0, 2) || 'en' });
+      expect(canonicals(html)).toEqual([`${SITE}/${loc}iran-conflict/`]);
+      expect(hreflangs(html)).toEqual(fullHreflangSet(SITE, '/iran-conflict/'));
+      expect(robots(html)).toBeUndefined();
+    }
+  });
+
+  it('home pages in every locale carry the full hreflang set', async () => {
+    for (const loc of ['', 'es/', 'fr/', 'pt/']) {
+      const html = await layoutAt(`/${loc}`, { title: 'Watchboard — Home' });
+      expect(canonicals(html)).toEqual([`${SITE}/${loc}`]);
+      expect(hreflangs(html)).toEqual(fullHreflangSet(SITE, '/'));
+    }
+  });
+
+  it('English-only pages point the canonical at themselves, not at the dashboard', async () => {
+    const html = await layoutAt('/iran-conflict/events/2026-03-01-some-event/', { trackerSlug: 'iran-conflict' });
+    expect(canonicals(html)).toEqual([`${SITE}/iran-conflict/events/2026-03-01-some-event/`]);
+    expect(hreflangs(html)).toEqual({});
+  });
+
+  it('puts the brand in the document title', async () => {
+    expect(title(await layoutAt('/iran-conflict/'))).toBe('Iran — Intel Dashboard | Watchboard');
+  });
+
+  // Needs a thin tracker in today's data (two as of Dec 2026); the rule itself
+  // is unit-tested in src/lib/seo.test.ts, this proves the layout applies it.
+  const thin = [...getSeoIndex().trackers.values()].find((t) => t.thin);
+  if (!thin) console.warn('[seo-head] no thin tracker in trackers/ — noindex wiring test skipped');
+  it.skipIf(!thin)('thin trackers are noindex on every page and locale', async () => {
+    for (const path of [`/${thin!.slug}/`, `/es/${thin!.slug}/`, `/${thin!.slug}/about/`]) {
+      expect(robots(await layoutAt(path, { trackerSlug: thin!.slug })), path).toBe('noindex, follow');
+    }
+  });
+});
+
+describe('404 page', () => {
+  it('is noindex and has no canonical or hreflang', async () => {
+    const html = await container.renderToString(NotFound, { request: new Request(`${SITE}/404/`) });
+    expect(robots(html)).toMatch(/noindex/);
+    expect(canonicals(html)).toEqual([]);
+    expect(hreflangs(html)).toEqual({});
+  });
+});

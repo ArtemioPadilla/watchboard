@@ -119,9 +119,10 @@ jobs:
           # empty.
           PUBLIC_POSTHOG_KEY: ${{ secrets.PUBLIC_POSTHOG_KEY }}
           PUBLIC_POSTHOG_HOST: https://us.i.posthog.com
-        # One retry, only on exit 134 (SIGABRT). Four builds in 131 died that
-        # way with glibc heap corruption ("malloc(): unaligned tcache chunk",
-        # "double free or corruption") — a native abort, not a code or data
+        # One retry, only on exit 134 (SIGABRT) or 139 (SIGSEGV). Four builds in
+        # 131 died with 134 from glibc heap corruption ("malloc(): unaligned
+        # tcache chunk", "double free or corruption"), and CI has since seen the
+        # same native crash surface as a segfault — neither is a code or data
         # error. Any other failure (a type, Zod or render error in our code)
         # fails at once: retrying it would only double the wait for the same
         # red. The retry is logged as a ::warning:: and in the step summary, so
@@ -132,14 +133,16 @@ jobs:
           set +e
           npm run build
           status=$?
-          if [ "$status" -eq 134 ]; then
-            echo "::warning title=Build retried after exit 134::npm run build aborted with exit 134 (SIGABRT, native heap corruption). Retrying once from a clean dist/."
-            echo "- ⚠️ Build aborted with exit 134 and was retried once." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" -eq 134 ] || [ "$status" -eq 139 ]; then
+            if [ "$status" -eq 134 ]; then signal="SIGABRT, native heap corruption"; else signal="SIGSEGV, native crash"; fi
+            echo "::warning title=Build retried after exit $status::npm run build aborted with exit $status ($signal). Retrying once from a clean dist/."
+            echo "- ⚠️ Build aborted with exit $status and was retried once." >> "$GITHUB_STEP_SUMMARY"
+            first="$status"
             rm -rf dist
             npm run build
             status=$?
             if [ "$status" -eq 0 ]; then
-              echo "::warning title=Build retry succeeded::The retry after exit 134 built successfully; this deploy is from the second attempt."
+              echo "::warning title=Build retry succeeded::The retry after exit $first built successfully; this deploy is from the second attempt."
               echo "- Retry succeeded." >> "$GITHUB_STEP_SUMMARY"
             else
               echo "- Retry failed with exit $status." >> "$GITHUB_STEP_SUMMARY"

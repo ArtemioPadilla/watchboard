@@ -1,6 +1,7 @@
 /**
  * deploy.yml's "Build Astro site" step retries `npm run build` once when it
- * aborts with exit 134 (glibc heap corruption, B-04) and only then.
+ * aborts with exit 134 (glibc heap corruption, B-04) or crashes with 139
+ * (SIGSEGV), and only then.
  *
  * The step's own `run:` block is extracted from the workflow and executed with
  * a fake `npm` on PATH that replays a scripted sequence of exit codes, so this
@@ -65,7 +66,7 @@ exit "\${codes[$((n-1))]}"
   };
 }
 
-describe('deploy.yml build retry on exit 134', () => {
+describe('deploy.yml build retry on exit 134 / 139', () => {
   it('builds once and succeeds without any warning', () => {
     const r = run([0]);
     expect(r.status).toBe(0);
@@ -83,6 +84,22 @@ describe('deploy.yml build retry on exit 134', () => {
     // The first attempt's partial output was removed before the retry.
     expect(r.distHas('from-call-1')).toBe(false);
     expect(r.distHas('from-call-2')).toBe(true);
+  });
+
+  it('retries once after exit 139 (SIGSEGV) too, and names the code', () => {
+    const r = run([139, 0]);
+    expect(r.status).toBe(0);
+    expect(r.calls).toBe(2);
+    expect(r.stdout).toMatch(/::warning title=Build retried after exit 139::.*SIGSEGV/);
+    expect(r.stdout).toMatch(/::warning title=Build retry succeeded::The retry after exit 139/);
+    expect(r.summary).toContain('exit 139 and was retried once');
+    expect(r.distHas('from-call-1')).toBe(false);
+  });
+
+  it('does not retry a second time after 139 then 134', () => {
+    const r = run([139, 134, 0]);
+    expect(r.status).toBe(134);
+    expect(r.calls).toBe(2);
   });
 
   it('fails with the retry\'s exit code when the retry fails too, and does not retry again', () => {

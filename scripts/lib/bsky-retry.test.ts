@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { makeTid, createWithRetry } from './bsky-retry';
+import { makeTid, createWithRetry, createPostOnce } from './bsky-retry';
 
 const noSleep = async () => {};
 
@@ -76,5 +76,66 @@ describe('createWithRetry', () => {
     ).rejects.toThrow('boom 3');
     expect(calls).toBe(3);
     expect(logs.filter((l) => l.includes('failed'))).toHaveLength(3);
+  });
+});
+
+describe('createPostOnce', () => {
+  const noSleep = async () => {};
+  const client = (opts: { failCreates: number; landed?: boolean }) => {
+    const rkeys: string[] = [];
+    let creates = 0;
+    const store = new Map<string, { uri: string; cid: string }>();
+    return {
+      rkeys,
+      get creates() { return creates; },
+      c: {
+        did: 'did:plc:me',
+        async createRecord(i: { rkey: string; record: Record<string, unknown> }) {
+          rkeys.push(i.rkey);
+          creates++;
+          const rec = { uri: `at://did:plc:me/app.bsky.feed.post/${i.rkey}`, cid: 'c' };
+          if (creates <= opts.failCreates) {
+            // The request reached the PDS, only the response was lost.
+            if (opts.landed) store.set(i.rkey, rec);
+            throw new Error('fetch failed');
+          }
+          store.set(i.rkey, rec);
+          return rec;
+        },
+        async getRecord(i: { rkey: string }) {
+          const r = store.get(i.rkey);
+          if (!r) throw new Error('RecordNotFound');
+          return r;
+        },
+      },
+    };
+  };
+
+  it('uses one rkey for every attempt', async () => {
+    const k = client({ failCreates: 2 });
+    const r = await createPostOnce(k.c, { text: 'hi' }, { sleep: noSleep });
+    expect(new Set(k.rkeys).size).toBe(1);
+    expect(r.rkey).toBe(k.rkeys[0]);
+    expect(k.creates).toBe(3);
+  });
+
+  it('a lost response is found, not posted again', async () => {
+    const k = client({ failCreates: 1, landed: true });
+    const r = await createPostOnce(k.c, { text: 'hi' }, { sleep: noSleep, rkey: '3kabc' });
+    expect(k.creates).toBe(1);
+    expect(r.uri).toBe('at://did:plc:me/app.bsky.feed.post/3kabc');
+  });
+
+  it('checks once more after the last attempt fails', async () => {
+    const k = client({ failCreates: 99, landed: true });
+    const r = await createPostOnce(k.c, { text: 'hi' }, { sleep: noSleep, delaysMs: [] });
+    expect(k.creates).toBe(1);
+    expect(r.uri).toContain(k.rkeys[0]);
+  });
+
+  it('throws when the post is not there', async () => {
+    const k = client({ failCreates: 99 });
+    await expect(createPostOnce(k.c, { text: 'hi' }, { sleep: noSleep, delaysMs: [0] })).rejects.toThrow('fetch failed');
+    expect(k.creates).toBe(2);
   });
 });
