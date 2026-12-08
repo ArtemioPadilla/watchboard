@@ -76,12 +76,35 @@ describe('workflow commit steps', () => {
     expect(commit).not.toContain('scripts/state/pending-candidates.json');
   });
 
-  it('hourly-scan.yml commits only its own state file, never the light scan\'s state.json or queue', () => {
+  it('hourly-scan.yml commits only its own files, never the light scan\'s state.json, queue or triage-log.json', () => {
     const commit = step(wf('hourly-scan.yml'), 'Commit state');
     expect(commit, 'hourly-scan "Commit state" step').toBeDefined();
-    const adds = commit!.split('\n').filter((l) => /^\s*git add /.test(l));
-    expect(adds).toEqual(['          git add public/_hourly/heavy-state.json']);
+    const adds = commit!.split('\n').filter((l) => /git add /.test(l)).map((l) => l.trim());
+    expect(adds).toEqual([
+      'git add public/_hourly/heavy-state.json',
+      '[ -f public/_hourly/heavy-triage.json ] && git add public/_hourly/heavy-triage.json',
+    ]);
     expect(commit).toMatch(/heavy-state\.json was not staged/);
+    // P-09: decisions recorded but not staged fails the job, after the state lands.
+    expect(commit).toMatch(/steps\.triage-log\.outputs\.recorded/);
+    expect(commit).toMatch(/heavy-triage\.json was not staged/);
+    expect(commit).not.toMatch(/triage-log\.json/);
+  });
+
+  // P-09: the heavy scan's decisions go to the audit trail; the old
+  // public/_hourly/discarded/ log was never committed and judged a candidate
+  // by whether its tracker got any update.
+  it('hourly-scan.yml records triage decisions with record-heavy-triage.ts and no longer writes discarded/', () => {
+    const src = wf('hourly-scan.yml');
+    const rec = step(src, 'Record triage decisions');
+    expect(rec, '"Record triage decisions" step').toBeDefined();
+    expect(rec).toContain('id: triage-log');
+    expect(rec).toContain('npx tsx scripts/record-heavy-triage.ts /tmp/hourly-candidates.json /tmp/hourly-action-plan.json');
+    expect(rec).toContain('continue-on-error: true');
+    expect(src).not.toMatch(/['"]public\/_hourly\/discarded['"]/);
+    // It runs after the plan is parsed and before the commit.
+    expect(src.indexOf('- name: Parse triage results')).toBeLessThan(src.indexOf('- name: Record triage decisions'));
+    expect(src.indexOf('- name: Record triage decisions')).toBeLessThan(src.indexOf('- name: Commit state'));
   });
 
   it('the heavy scan script writes neither state.json nor the queue', () => {

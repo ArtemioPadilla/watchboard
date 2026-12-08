@@ -1,5 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { evaluate, type TrackerFreshness } from '../scripts/check-data-freshness.js';
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import {
+  evaluate,
+  collectStaleKpis,
+  renderKpiSummary,
+  type TrackerFreshness,
+} from '../scripts/check-data-freshness.js';
 
 const t = (slug: string, daysSince: number | null, cadenceDays = 1): TrackerFreshness => ({
   slug,
@@ -67,5 +75,71 @@ describe('check-data-freshness', () => {
     const r = evaluate([]);
     expect(r.healthy).toBe(false);
     expect(r.reasons.join(' ')).toMatch(/No active trackers/);
+  });
+});
+
+describe('check-data-freshness: live KPIs (E4-02)', () => {
+  const NOW = new Date('2026-12-08T12:00:00Z');
+
+  function fixture(trackers: Record<string, { status?: string; temporal?: string; kpis: object[] }>): string {
+    const root = mkdtempSync(join(tmpdir(), 'freshness-kpis-'));
+    for (const [slug, t] of Object.entries(trackers)) {
+      mkdirSync(join(root, 'trackers', slug, 'data'), { recursive: true });
+      writeFileSync(
+        join(root, 'trackers', slug, 'tracker.json'),
+        JSON.stringify({ status: t.status ?? 'active', ...(t.temporal ? { temporal: t.temporal } : {}) }),
+      );
+      writeFileSync(join(root, 'trackers', slug, 'data', 'kpis.json'), JSON.stringify(t.kpis));
+    }
+    return root;
+  }
+
+  const kpi = (id: string, lastUpdated?: string, extra: object = {}) => ({ id, label: id.toUpperCase(), lastUpdated, ...extra });
+
+  it('lists every live KPI older than 30 days or undated, oldest first', () => {
+    const root = fixture({
+      'ukraine-war': { kpis: [kpi('fresh', '2026-12-01'), kpi('old', '2026-09-25'), kpi('undated')] },
+      'gaza-war': { temporal: 'live', kpis: [kpi('older', '2026-06-01')] },
+    });
+    const r = collectStaleKpis(NOW, root);
+    expect(r.liveCount).toBe(4);
+    expect(r.stale.map(k => `${k.slug}/${k.id}`)).toEqual(['ukraine-war/undated', 'gaza-war/older', 'ukraine-war/old']);
+    expect(r.stale[1].ageDays).toBe(190);
+  });
+
+  it('ignores historical and inactive trackers and day counters', () => {
+    const root = fixture({
+      'tlatelolco-1968': { temporal: 'historical', kpis: [kpi('deaths', '2025-01-01')] },
+      'old-war': { status: 'archived', kpis: [kpi('x', '2025-01-01')] },
+      'iran-conflict': { kpis: [kpi('days', '2026-01-01', { dayCounter: { from: 'startDate' } })] },
+    });
+    expect(collectStaleKpis(NOW, root)).toEqual({ liveCount: 0, stale: [] });
+  });
+
+  const healthyFleet = [t('a', 0), t('b', 1)];
+
+  it('alerts when most live KPIs are stale, even while events move', () => {
+    // The 2026-12-07 state: trackers updated daily, 73% of their KPIs > 90 days.
+    const stale = Array.from({ length: 8 }, (_, i) => ({ slug: 's', id: `k${i}`, label: '', lastUpdated: '2026-09-01', ageDays: 98 }));
+    const r = evaluate(healthyFleet, { liveCount: 10, stale });
+    expect(r.healthy).toBe(false);
+    expect(r.reasons.join(' ')).toMatch(/8\/10 KPIs on live trackers \(80%\)/);
+  });
+
+  it('stays quiet for a few slow figures', () => {
+    const stale = [{ slug: 's', id: 'gdp', label: '', lastUpdated: '2026-06-30', ageDays: 161 }];
+    expect(evaluate(healthyFleet, { liveCount: 10, stale }).healthy).toBe(true);
+  });
+
+  it('renders a per-tracker summary table', () => {
+    const out = renderKpiSummary({
+      liveCount: 3,
+      stale: [
+        { slug: 'gaza-war', id: 'older', label: '', lastUpdated: '2026-06-01', ageDays: 190 },
+        { slug: 'gaza-war', id: 'old', label: '', lastUpdated: '2026-09-01', ageDays: 98 },
+      ],
+    });
+    expect(out).toContain('2 of 3 KPIs on live trackers');
+    expect(out).toContain('| gaza-war | 2 | older (190d) |');
   });
 });

@@ -20,11 +20,15 @@ export function useOnboardingController(
   const [active, setActive] = useState(false);
   const [stepIdx, setStepIdx] = useState(0);
   const [showCompletionToast, setShowCompletionToast] = useState(false);
+  // 'replay' = the visitor asked for the tour (? panel, ↻ button), so its
+  // first step may take focus; an automatic first-visit launch must not.
+  const [launchedBy, setLaunchedBy] = useState<'auto' | 'replay'>('auto');
 
   // Auto-launch on first visit
   useEffect(() => {
     if (!isTourCompleted(surface)) {
       setStepIdx(0);
+      setLaunchedBy('auto');
       setActive(true);
     }
   }, [surface]);
@@ -33,6 +37,7 @@ export function useOnboardingController(
   useEffect(() => {
     const handler = () => {
       setStepIdx(0);
+      setLaunchedBy('replay');
       setActive(true);
     };
     window.addEventListener(replayEvent, handler);
@@ -65,5 +70,5 @@ export function useOnboardingController(
     setStepIdx((i) => Math.max(0, i - 1));
   }, []);
 
-  return { active, stepIdx, showCompletionToast, finish, goNext, goBack };
+  return { active, stepIdx, showCompletionToast, launchedBy, finish, goNext, goBack };
 }

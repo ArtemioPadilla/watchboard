@@ -70,3 +70,52 @@ export async function createWithRetry<T>(
   }
   throw lastError;
 }
+
+/** The two repo calls a post needs; BskyAgent's `com.atproto.repo` fits. */
+export interface BskyRecordClient {
+  did: string;
+  createRecord(input: { repo: string; collection: string; rkey: string; record: Record<string, unknown> }): Promise<{ uri: string; cid: string }>;
+  /** Resolves to the record, or rejects when it does not exist. */
+  getRecord(input: { repo: string; collection: string; rkey: string }): Promise<{ uri: string; cid?: string }>;
+}
+
+export interface CreatedPost { uri: string; cid: string; rkey: string }
+
+/**
+ * Create one `app.bsky.feed.post` under an rkey chosen before the first
+ * attempt, so no retry can publish it twice. After the last failed attempt
+ * the PDS is asked once more: a final "fetch failed" may still have landed,
+ * and reporting it as failed would invite someone to post it again by hand.
+ * Throws when the post is not there.
+ */
+export async function createPostOnce(
+  client: BskyRecordClient,
+  record: Record<string, unknown>,
+  deps: RetryDeps & { rkey?: string },
+): Promise<CreatedPost> {
+  const collection = 'app.bsky.feed.post';
+  const rkey = deps.rkey ?? makeTid();
+  const ref = { repo: client.did, collection, rkey };
+  const find = async (): Promise<CreatedPost | null> => {
+    try {
+      const r = await client.getRecord(ref);
+      return { uri: r.uri, cid: r.cid ?? '', rkey };
+    } catch {
+      return null;
+    }
+  };
+  try {
+    return await createWithRetry(
+      async () => ({ ...(await client.createRecord({ ...ref, record: { $type: collection, ...record } })), rkey }),
+      find,
+      deps,
+    );
+  } catch (err) {
+    const landed = await find();
+    if (landed) {
+      deps.log?.('record exists after the last failed attempt — it went through');
+      return landed;
+    }
+    throw err;
+  }
+}

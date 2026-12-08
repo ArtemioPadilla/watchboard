@@ -22,6 +22,17 @@ import type { TriageLog, TriageLogEntry } from '../../scripts/hourly-types';
  * cannot recur. The first run against a legacy monolithic triage-log.json
  * performs the one-time migration automatically (all old entries are split
  * into weekly files and the main file is rewritten pruned).
+ *
+ * Heavy-scan decisions (scanType 'heavy') reach the main log through a second
+ * file, heavy-triage.json next to it, because triage-log.json must keep a
+ * single writer. The light scan commits it every 15 minutes; if the heavy scan
+ * (hourly-scan.yml) committed it too, both append to the end of the same
+ * array and rewrite `lastPruned`, so whichever job rebased second would hit a
+ * content conflict on every overlap -- and the light scan's push fails on a
+ * conflict, losing its alert state (the next run re-posts). Instead the heavy
+ * scan writes only heavy-triage.json (recordHeavyDecisions) and every
+ * appendTriageEntries call folds its entries into the main log, deduplicated,
+ * so they appear within one light-scan cycle.
  */
 
 export function readTriageLog(path: string): TriageLog {
@@ -101,8 +112,69 @@ export function expiredArchiveWeeks(
   return weeks.filter((w) => WEEK_KEY_RE.test(w) && w < oldestKept).sort();
 }
 
+/**
+ * Identity of an entry for dedup. The title is part of it because a heavy-scan
+ * entry built from a plan event that cites no source has an empty URL, and
+ * two of those from one run would otherwise collapse into one.
+ */
 function entryKey(e: TriageLogEntry): string {
-  return `${e.timestamp}|${e.candidate?.url ?? ''}|${e.decision}`;
+  return `${e.timestamp}|${e.candidate?.url ?? ''}|${e.decision}|${e.candidate?.title ?? ''}`;
+}
+
+/** File name of the heavy scan's decisions, next to the main log. */
+export const HEAVY_TRIAGE_FILE = 'heavy-triage.json';
+
+/**
+ * Days of decisions heavy-triage.json keeps. It is only a hand-off: the light
+ * scan folds it into the main log within 15 minutes. Three days covers a light
+ * scan outage, and stays well inside the main file's window (current +
+ * previous ISO week, never less than the last 7 days), so an entry that is
+ * still here is still in the main file and the dedup below sees it.
+ */
+export const HEAVY_TRIAGE_RETENTION_DAYS = 3;
+
+/** Path of heavy-triage.json for a given main log path. */
+export function heavyTriagePath(mainPath: string): string {
+  return join(dirname(mainPath), HEAVY_TRIAGE_FILE);
+}
+
+/**
+ * Record heavy-scan decisions in heavy-triage.json (the heavy scan is its only
+ * writer). Deduplicated by entryKey, pruned to
+ * HEAVY_TRIAGE_RETENTION_DAYS. Re-reads the file after writing and throws if
+ * an entry is missing: a step that says it logged N decisions must have.
+ * Returns the number of new entries written.
+ */
+export function recordHeavyDecisions(
+  entries: TriageLogEntry[],
+  path: string,
+  now: number = Date.now(),
+): number {
+  const cutoff = now - HEAVY_TRIAGE_RETENTION_DAYS * 86_400_000;
+  const fresh = (e: TriageLogEntry) => {
+    const t = Date.parse(e.timestamp);
+    return Number.isFinite(t) && t >= cutoff;
+  };
+  const log = readTriageLog(path);
+  log.entries = log.entries.filter(fresh);
+  const seen = new Set(log.entries.map(entryKey));
+  let added = 0;
+  for (const e of entries.filter(fresh)) {
+    const key = entryKey(e);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    log.entries.push(e);
+    added++;
+  }
+  log.lastPruned = new Date(now).toISOString();
+  writeTriageLog(log, path);
+
+  const written = new Set(readTriageLog(path).entries.map(entryKey));
+  const missing = entries.filter((e) => fresh(e) && !written.has(entryKey(e)));
+  if (missing.length > 0) {
+    throw new Error(`recordHeavyDecisions: ${missing.length} entr(y/ies) not found in ${path} after writing`);
+  }
+  return added;
 }
 
 /**
@@ -111,15 +183,37 @@ function entryKey(e: TriageLogEntry): string {
  * delete archive files older than ARCHIVE_RETENTION_WEEKS, and stamp
  * `lastPruned` — all in one atomic read-modify-write.
  *
+ * Also folds in the heavy scan's decisions from heavy-triage.json next to
+ * `path` (see the file header): entries not already in the main log are
+ * appended. Pass `heavyPath: null` to skip that.
+ *
  * Returns the number of entries moved out of the main file (archived, or
  * dropped because their week is already past retention).
  */
-export function appendTriageEntries(entries: TriageLogEntry[], path: string): number {
+export function appendTriageEntries(
+  entries: TriageLogEntry[],
+  path: string,
+  opts: { heavyPath?: string | null } = {},
+): number {
   const current = readTriageLog(path);
   current.entries.push(...entries);
 
   const now = Date.now();
   const keepWeeks = new Set([isoWeekKey(now), isoWeekKey(now - 7 * 86_400_000)]);
+
+  // Only entries inside the main window: one that has aged out was merged
+  // while it was in the window, and re-merging it would only re-archive it.
+  const heavyPath = opts.heavyPath === undefined ? heavyTriagePath(path) : opts.heavyPath;
+  if (heavyPath && heavyPath !== path) {
+    const inMain = new Set(current.entries.map(entryKey));
+    for (const e of readTriageLog(heavyPath).entries) {
+      if (e?.scanType !== 'heavy' || !keepWeeks.has(isoWeekKey(e.timestamp))) continue;
+      const key = entryKey(e);
+      if (inMain.has(key)) continue;
+      inMain.add(key);
+      current.entries.push(e);
+    }
+  }
 
   const keep: TriageLogEntry[] = [];
   const toArchive = new Map<string, TriageLogEntry[]>();
@@ -139,7 +233,7 @@ export function appendTriageEntries(entries: TriageLogEntry[], path: string): nu
   const expired = new Set(expiredArchiveWeeks([...listArchiveWeeks(path), ...toArchive.keys()], now));
 
   // Merge aged-out entries into their weekly archive files (idempotent —
-  // deduped by timestamp+url+decision so re-runs can't duplicate).
+  // deduped by entryKey so re-runs can't duplicate).
   for (const [week, list] of toArchive) {
     if (expired.has(week)) continue;
     const archivePath = weeklyLogPath(path, week);

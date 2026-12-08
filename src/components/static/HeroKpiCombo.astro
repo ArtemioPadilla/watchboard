@@ -2,6 +2,7 @@
 import type { KpiItem, Provenance } from '../../lib/schemas';
 import ProvenanceBadge from './ProvenanceBadge.astro';
 import type { Locale } from '../../i18n/translations';
+import { kpiAsOfLabel, type Temporal } from '../../lib/kpi-freshness';
 
 interface Props {
   meta: {
@@ -15,9 +16,13 @@ interface Props {
   };
   kpis: KpiItem[];
   locale?: Locale;
+  /** Historical trackers never show "as of": their figures do not age. */
+  temporal?: Temporal;
+  /** Build clock; defaults to now. */
+  now?: Date;
 }
 
-const { meta, kpis, locale = 'en' } = Astro.props;
+const { meta, kpis, locale = 'en', temporal = 'live', now = new Date() } = Astro.props;
 
 const cleanText = (s: string) =>
   s.replace(/<[^>]+>/g, ' ')
@@ -42,6 +47,12 @@ const cleanText = (s: string) =>
             </span>
           )}
         </span>
+        {(() => {
+          // A KPI older than two weeks says so (E4-02): a bare figure reads
+          // as current, and most of these were months old.
+          const asOf = kpiAsOfLabel(k, now, temporal, locale);
+          return asOf && <span class="hero-kpi-asof" data-kpi-as-of={k.lastUpdated}>{asOf}</span>;
+        })()}
       </div>
     ))}
   </div>
@@ -80,6 +91,14 @@ const cleanText = (s: string) =>
   .hero-kpi-strip .hero-kpi-item {
     flex-shrink: 0;
     min-width: max-content;
+  }
+  .hero-kpi-strip .hero-kpi-asof {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.42rem;
+    color: var(--accent-amber);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    margin-top: 2px;
   }
   @media (max-width: 768px) {
     .hero-kpi-strip { padding: 0.3rem 0.5rem !important; }

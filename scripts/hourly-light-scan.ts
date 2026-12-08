@@ -12,6 +12,12 @@
  * paths queue to pending so high-confidence breaking news actually reaches
  * the tracker's events file.
  *
+ * The public alert (scripts/lib/alert-format.ts, C-05) is labelled as an
+ * unverified automated alert with the publisher's name and tier, and goes out
+ * only from a tier 1–2 publisher or with two independent publishers on the
+ * story; the rest is queued without alerting. Each recorded alert is copied
+ * to Bluesky after Telegram (P-10), under a pre-chosen rkey.
+ *
  * This scan is the only writer of the queue. The heavy scan records the URLs
  * it triaged in public/_hourly/heavy-state.json, and the next light run drops
  * those entries from the queue (`splitPending`).
@@ -51,6 +57,17 @@ import { loadAllTrackers } from './lib/load-trackers-node.js';
 import { refreshGazetteerFile } from './lib/gazetteer-node.js';
 import { collectRecentEventUrls } from './lib/event-urls-node.js';
 import { geoparse } from '../src/lib/gazetteer.js';
+import {
+  formatTelegramAlert,
+  formatBlueskyAlert,
+  publisherOf,
+  guessAlertLang,
+  isPublicAlert,
+  countIndependentSources,
+  type AlertInput,
+  type BlueskyAlertRecord,
+} from './lib/alert-format.js';
+import { createPostOnce, type BskyRecordClient } from './lib/bsky-retry.js';
 
 // HIGH_THRESHOLD / MODERATE_THRESHOLD live in src/lib/keyword-match.ts (shared with alert-severity).
 
@@ -258,39 +275,84 @@ const TELEGRAM_TIMEOUT_MS = 15_000;
 type FetchLike = (url: string, init: RequestInit) => Promise<Response>;
 type Env = Record<string, string | undefined>;
 
+/** Outcome of the Bluesky copy of an alert.
+ *  - `sent`: the post exists (possibly found after a lost response).
+ *  - `failed`: it does not; ops are told privately. Never retried by a later
+ *    scan, so a Bluesky outage can cost the Bluesky copy but never doubles it.
+ *  - `skipped`: no BLUESKY_HANDLE / BLUESKY_PASSWORD, nothing attempted. */
+export interface BlueskyResult { outcome: 'sent' | 'failed' | 'skipped'; uri?: string; error?: string }
+
+/** One public alert, its texts already formatted (see scripts/lib/alert-format.ts). */
+export interface PublicAlert {
+  title: string;
+  url: string;
+  score: number;
+  tracker: string;
+  topicKey: string;
+  telegramText: string;
+  bluesky: BlueskyAlertRecord;
+}
+
+export interface AlertResult {
+  /** The Telegram outcome; it alone decides whether the alert is recorded. */
+  outcome: SendOutcome;
+  /** When the alert was recorded as sent (outcome `sent` or `unknown`). */
+  alertedAt?: string;
+  bluesky?: BlueskyResult;
+}
+
 /** Post one public alert and record it in `state.alerted`, writing state.json
  *  at once. A `sent` post is recorded so a crash later in the scan (or a
  *  re-run) never re-sends it. An `unknown` post is recorded too, flagged
  *  `uncertain`, so it counts toward the cooldown and daily cap and is never
  *  re-sent; `onUncertain` raises the private ops notice. Only `rejected`
- *  leaves state untouched for the caller to queue a retry. */
+ *  leaves state untouched for the caller to queue a retry.
+ *
+ *  Bluesky (P-10) gets the same alert only once it is recorded, after the
+ *  state is on disk: Telegram is never delayed or blocked by it, and the
+ *  daily cap and topic cooldown — both read from `state.alerted` — govern
+ *  both channels. A Telegram `rejected` alert reaches Bluesky when the next
+ *  scan's retry succeeds, so each recorded alert is posted there at most once.
+ *  A Bluesky failure is reported through `onBlueskyFailed`, never thrown. */
 export async function alertAndRecord(
   state: HourlyState,
-  cand: { title: string; url: string; score: number; tracker: string; topicKey: string },
+  alert: PublicAlert,
   deps: {
-    post: (title: string, url: string, score: number, tracker: string) => Promise<SendOutcome>;
+    post: (text: string) => Promise<SendOutcome>;
     save: (s: HourlyState) => void;
     onUncertain?: (cand: { title: string; url: string; tracker: string }) => unknown;
+    postBluesky?: (record: BlueskyAlertRecord) => Promise<BlueskyResult>;
+    onBlueskyFailed?: (cand: { title: string; url: string; tracker: string }, error: string) => unknown;
     now?: () => Date;
   },
-): Promise<SendOutcome> {
-  const outcome = await deps.post(cand.title, cand.url, cand.score, cand.tracker);
-  if (outcome === 'rejected') return outcome;
+): Promise<AlertResult> {
+  const outcome = await deps.post(alert.telegramText);
+  if (outcome === 'rejected') return { outcome };
+  const alertedAt = (deps.now ?? (() => new Date()))().toISOString();
   (state.alerted ??= []).push({
-    tracker: cand.tracker,
-    topicKey: cand.topicKey,
-    ts: (deps.now ?? (() => new Date()))().toISOString(),
+    tracker: alert.tracker,
+    topicKey: alert.topicKey,
+    ts: alertedAt,
     ...(outcome === 'unknown' ? { uncertain: true } : {}),
   });
   deps.save(state);
-  if (outcome === 'unknown') await deps.onUncertain?.(cand);
-  return outcome;
+  if (outcome === 'unknown') await deps.onUncertain?.(alert);
+  let bluesky: BlueskyResult | undefined;
+  if (deps.postBluesky) {
+    try {
+      bluesky = await deps.postBluesky(alert.bluesky);
+    } catch (err) {
+      bluesky = { outcome: 'failed', error: err instanceof Error ? err.message : String(err) };
+    }
+    if (bluesky.outcome === 'failed') await deps.onBlueskyFailed?.(alert, bluesky.error ?? 'unknown error');
+  }
+  return { outcome, alertedAt, ...(bluesky ? { bluesky } : {}) };
 }
 
-/** Post a breaking alert to the public Telegram channel and classify the
+/** Post a formatted alert to the public Telegram channel and classify the
  *  outcome (see SendOutcome). Only `rejected` may be retried by a later scan. */
 export async function postTelegram(
-  title: string, url: string, score: number, trackerSlug: string,
+  text: string,
   opts: { fetchImpl?: FetchLike; env?: Env; timeoutMs?: number } = {},
 ): Promise<SendOutcome> {
   const env = opts.env ?? process.env;
@@ -301,11 +363,9 @@ export async function postTelegram(
     console.warn('[light-scan] TELEGRAM_BOT_TOKEN/CHAT_ID missing; skipping post');
     return 'rejected';
   }
-  // Use plain text instead of Markdown to avoid escaping headache — headlines
-  // routinely contain `_`, `*`, `[`, `]`, `(`, `)` which Telegram's Markdown
-  // parser treats as formatting. Plain text + URL preview gives the same UX
-  // without the breakage risk.
-  const text = `⚡ Breaking (${trackerSlug}, score ${score.toFixed(2)})\n${title}\n${url}`;
+  // Plain text, not Markdown: headlines routinely contain `_`, `*`, `[`, `]`,
+  // `(`, `)` which Telegram's Markdown parser treats as formatting. The text
+  // comes from formatTelegramAlert (label · source · tier, headline, links).
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), opts.timeoutMs ?? TELEGRAM_TIMEOUT_MS);
   try {
@@ -340,6 +400,71 @@ export async function postTelegram(
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** Log in with BLUESKY_HANDLE / BLUESKY_PASSWORD (the secrets the video and
+ *  social posters already use). Null when either is missing. */
+async function loginBluesky(env: Env): Promise<BskyRecordClient | null> {
+  const handle = env.BLUESKY_HANDLE;
+  const password = env.BLUESKY_PASSWORD;
+  if (!handle || !password) return null;
+  const { BskyAgent } = await import('@atproto/api');
+  const agent = new BskyAgent({ service: 'https://bsky.social' });
+  await agent.login({ identifier: handle, password });
+  const did = agent.session?.did;
+  if (!did) throw new Error('Bluesky login returned no session');
+  return {
+    did,
+    createRecord: async (input) => (await agent.com.atproto.repo.createRecord(input)).data,
+    getRecord: async (input) => (await agent.com.atproto.repo.getRecord(input)).data,
+  };
+}
+
+/**
+ * Post the Bluesky copy of an alert. The rkey is chosen before the first
+ * attempt (createPostOnce), so a lost response is looked up instead of being
+ * posted again. One login per scan, shared by every alert of the run.
+ */
+export function makeBlueskyPoster(opts: {
+  env?: Env;
+  login?: (env: Env) => Promise<BskyRecordClient | null>;
+  sleep?: (ms: number) => Promise<void>;
+  delaysMs?: readonly number[];
+  now?: () => Date;
+} = {}): (record: BlueskyAlertRecord) => Promise<BlueskyResult> {
+  const env = opts.env ?? process.env;
+  const login = opts.login ?? loginBluesky;
+  let client: Promise<BskyRecordClient | null> | null = null;
+  let warned = false;
+  return async (record) => {
+    if (!env.BLUESKY_HANDLE || !env.BLUESKY_PASSWORD) {
+      if (!warned) console.warn('[light-scan] ::warning::BLUESKY_HANDLE/BLUESKY_PASSWORD missing — alerts go to Telegram only');
+      warned = true;
+      return { outcome: 'skipped' };
+    }
+    try {
+      client ??= login(env);
+      const c = await client;
+      if (!c) return { outcome: 'skipped' };
+      const post = await createPostOnce(
+        c,
+        { ...record, createdAt: (opts.now ?? (() => new Date()))().toISOString() },
+        {
+          sleep: opts.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms))),
+          delaysMs: opts.delaysMs,
+          log: (line) => console.warn(`[light-scan] bluesky: ${line}`),
+        },
+      );
+      console.log(`[light-scan] bluesky alert posted: ${post.uri}`);
+      return { outcome: 'sent', uri: post.uri };
+    } catch (err) {
+      // A failed login is not cached: the next alert of this scan tries again.
+      client = null;
+      const error = err instanceof Error ? err.message : String(err);
+      console.warn('[light-scan] bluesky alert failed:', error);
+      return { outcome: 'failed', error };
+    }
+  };
 }
 
 /** One line to the PRIVATE ops chat (TELEGRAM_ALERT_CHAT_ID). Refuses when
@@ -390,6 +515,58 @@ function notifyUncertain(c: { title: string; url: string; tracker: string }): Pr
   );
 }
 
+function notifyBlueskyFailed(c: { title: string; url: string; tracker: string }, error: string): Promise<boolean> {
+  return sendOpsAlert(
+    `light-scan: Bluesky copy of a public alert FAILED (${error}). Telegram was sent; Bluesky is not retried.\n${c.tracker}: ${c.title}\n${c.url}`,
+  );
+}
+
+/** Formatted texts for one alert. `sources` is the corroboration count. */
+export function buildPublicAlert(
+  cand: { title: string; url: string; source?: string; sourceTier?: 1 | 2 | 3; language?: string },
+  meta: { score: number; tracker: string; trackerName?: string; topicKey: string; sources?: number },
+): PublicAlert {
+  const input: AlertInput = {
+    title: cand.title,
+    url: cand.url,
+    tracker: meta.tracker,
+    trackerName: meta.trackerName,
+    publisher: publisherOf(cand),
+    sources: meta.sources,
+    lang: guessAlertLang(cand),
+  };
+  return {
+    title: cand.title, url: cand.url, score: meta.score, tracker: meta.tracker, topicKey: meta.topicKey,
+    telegramText: formatTelegramAlert(input),
+    bluesky: formatBlueskyAlert(input),
+  };
+}
+
+/** Max age of a queued candidate that may still corroborate a new one. */
+const CORROBORATION_WINDOW_HOURS = 24;
+
+type StoryItem = { title: string; url: string; timestamp?: string; source?: string; sourceTier?: 1 | 2 | 3 };
+
+/**
+ * Same-story items from this scan and the pending queue, for the
+ * corroboration count. Dates are publication dates (P-06), so an old queued
+ * item cannot vouch for a fresh claim.
+ */
+export function sameStoryPool(cand: StoryItem, pool: StoryItem[], now: Date = new Date()): StoryItem[] {
+  const key = topicKeyOf(cand.title);
+  const from = new Date(now.getTime() - CORROBORATION_WINDOW_HOURS * 3600_000).toISOString();
+  const urls = new Set<string>([cand.url]);
+  const out: StoryItem[] = [cand];
+  for (const c of pool) {
+    if (urls.has(c.url)) continue;
+    if (c.timestamp && c.timestamp < from) continue;
+    if (!sameTopic(key, topicKeyOf(c.title))) continue;
+    urls.add(c.url);
+    out.push(c);
+  }
+  return out;
+}
+
 /**
  * GDACS phase (plan E5.H2): one fetch, 10 s budget, writes the layer file
  * for the globe/map and returns Orange/Red alerts as geo-tagged
@@ -418,6 +595,10 @@ async function pollGdacs(): Promise<Candidate[]> {
 async function main() {
   const state = loadState();
   const seenUrls = new Set(state.seen.map((s) => s.url));
+  // One Bluesky session per scan, opened on the first alert that needs it.
+  const postBluesky = makeBlueskyPoster();
+  const allTrackers = loadAllTrackers();
+  const trackerNames = new Map(allTrackers.map((t) => [t.slug, t.name as string | undefined]));
 
   // Retry Telegram alerts that Telegram rejected on a previous scan (the
   // candidate was already queued to pending — only the alert was lost). Only
@@ -428,15 +609,21 @@ async function main() {
     const stillFailed: typeof state.telegramFailed = [];
     for (let i = 0; i < pending.length; i++) {
       const f = pending[i];
-      const outcome = await alertAndRecord(
+      // The retry entry kept only URL and title; publisherOf() works from the
+      // URL, so the label still names the source and its tier.
+      const { outcome } = await alertAndRecord(
         state,
-        { title: f.title, url: f.url, score: f.score, tracker: f.tracker, topicKey: topicKeyOf(f.title) },
+        buildPublicAlert(f, {
+          score: f.score, tracker: f.tracker, trackerName: trackerNames.get(f.tracker), topicKey: topicKeyOf(f.title),
+        }),
         {
-          post: postTelegram,
+          post: (text) => postTelegram(text),
           // Drop the entry before saving, so a crash later in this scan never
           // re-sends a retried alert that went (or may have gone) public.
           save: (s) => { s.telegramFailed = [...stillFailed, ...pending.slice(i + 1)]; saveState(s); },
           onUncertain: notifyUncertain,
+          postBluesky,
+          onBlueskyFailed: notifyBlueskyFailed,
         },
       );
       if (outcome === 'sent') console.log(`[light-scan] retried telegram alert OK: ${f.url}`);
@@ -445,7 +632,7 @@ async function main() {
     state.telegramFailed = stillFailed;
   }
 
-  const trackers = loadAllTrackers().filter((t) => t.status === 'active');
+  const trackers = allTrackers.filter((t) => t.status === 'active');
   if (trackers.length === 0) { console.log('[light-scan] no active trackers'); return; }
 
   // Build keyword indices corpus-aware so common tokens (e.g. "history",
@@ -499,7 +686,10 @@ async function main() {
   const pendingUrls = new Set(pending.entries.map((e) => e.candidate.url));
 
   const logEntries: TriageLogEntry[] = [];
-  let posted = 0, deferred = 0, discarded = 0, queued = 0;
+  let posted = 0, deferred = 0, discarded = 0, queued = 0, withheld = 0;
+  // What may corroborate a story: every fresh headline of this scan plus the
+  // queue (C-05: tier 3–4 alerts need a second independent publisher).
+  const corroborationPool = [...fresh, ...pending.entries.map((e) => e.candidate)];
 
   for (const cand of fresh) {
     let bestScore = 0;
@@ -558,24 +748,52 @@ async function main() {
       const today = new Date().toISOString().slice(0, 10);
       const sentToday = state.alerted.filter((a) => a.ts.slice(0, 10) === today).length;
 
+      // Public only from a tier 1–2 publisher, or with a second independent
+      // publisher on the same story (C-05). Tier 3–4 goes to the queue only.
+      const publisher = publisherOf(cand);
+      const sources = countIndependentSources(sameStoryPool(cand, corroborationPool));
+      const isPublic = isPublicAlert(publisher, sources);
+
       let outcome: SendOutcome | null = null;
-      if (dupe) {
+      let alertedAt: string | undefined;
+      // What happened to the public alert, for the audit log's reason.
+      let note: string;
+      if (!isPublic) {
+        withheld++;
+        note = `alert withheld: ${publisher.name} is tier ${publisher.tier} with ${sources} independent source(s)`;
+        console.log(
+          `[light-scan] alert withheld (${publisher.name}, tier ${publisher.tier}, ${sources} independent source(s)) — queued only: ${cand.title.slice(0, 70)}`,
+        );
+      } else if (dupe) {
+        note = 'alert skipped (same story already alerted)';
         console.log(`[light-scan] skip alert (same story as earlier post): ${cand.title.slice(0, 70)}`);
       } else if (sentToday >= ALERT_DAILY_CAP) {
+        note = `alert skipped (daily cap ${ALERT_DAILY_CAP})`;
         console.log(`[light-scan] daily alert cap reached (${ALERT_DAILY_CAP}) — queued only`);
       } else {
-        outcome = await alertAndRecord(
+        const result = await alertAndRecord(
           state,
-          { title: cand.title, url: cand.url, score: bestScore, tracker: bestSlug, topicKey: key },
+          buildPublicAlert(cand, {
+            score: bestScore, tracker: bestSlug, trackerName: trackerNames.get(bestSlug), topicKey: key,
+            sources,
+          }),
           {
-            post: postTelegram,
+            post: (text) => postTelegram(text),
             // state.seen already holds this scan's earlier candidates; write
             // the queue with it so a later crash cannot leave them "seen"
             // on disk but missing from pending-candidates.json.
             save: (s) => { saveState(s); savePending(pending, PATHS.pendingCandidates); },
             onUncertain: notifyUncertain,
+            postBluesky,
+            onBlueskyFailed: notifyBlueskyFailed,
           },
         );
+        outcome = result.outcome;
+        alertedAt = result.alertedAt;
+        note = outcome === 'sent' ? 'posted directly'
+          : outcome === 'unknown' ? 'alert outcome unknown (recorded, not retried)'
+          : 'Telegram rejected the alert (retry queued)';
+        if (result.bluesky) note += `; bluesky ${result.bluesky.outcome}`;
       }
 
       if (outcome === 'rejected') {
@@ -601,8 +819,12 @@ async function main() {
       posted++;
       logEntries.push({
         timestamp: new Date().toISOString(), candidate: cand,
-        decision: 'update', reason: `light-scan posted directly + queued for heavy scan (score ${bestScore.toFixed(2)})`,
+        decision: 'update',
+        reason: `light-scan ${note} + queued for heavy scan (score ${bestScore.toFixed(2)})`,
         confidence: bestScore, model: null, scanType: 'light',
+        // The public send time, for the latency ledger. Absent when nothing
+        // was sent (withheld, duplicate, capped, or rejected by Telegram).
+        ...(alertedAt ? { alertedAt } : {}),
       });
     } else if (bestScore >= MODERATE_THRESHOLD && hasSubstance) {
       cand.matchedTracker = bestSlug;
@@ -654,7 +876,7 @@ async function main() {
   state.lastScan = new Date().toISOString();
   saveState(state);
 
-  console.log(`[light-scan] done: posted=${posted} deferred=${deferred} discarded=${discarded} queued=${queued}`);
+  console.log(`[light-scan] done: high=${posted} withheld=${withheld} deferred=${deferred} discarded=${discarded} queued=${queued}`);
 }
 
 // Only run when invoked directly (`npx tsx scripts/hourly-light-scan.ts`).

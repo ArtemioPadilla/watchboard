@@ -1,8 +1,11 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { alertAndRecord, postTelegram, sendOpsAlert } from './hourly-light-scan';
+import { alertAndRecord, postTelegram, sendOpsAlert, makeBlueskyPoster, buildPublicAlert, sameStoryPool } from './hourly-light-scan';
 
 const empty = () => ({ seen: [], alerted: [], telegramFailed: [] }) as never;
-const cand = { title: 't', url: 'u', score: 0.9, tracker: 'gaza-war', topicKey: 'k' };
+const cand = {
+  title: 't', url: 'u', score: 0.9, tracker: 'gaza-war', topicKey: 'k',
+  telegramText: 'text', bluesky: { text: 'text', facets: [], langs: ['en'] },
+};
 const env = { TELEGRAM_BOT_TOKEN: 'tok', TELEGRAM_CHAT_ID: '@public' };
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -14,7 +17,7 @@ describe('alertAndRecord', () => {
     const saved: number[] = [];
     const out = await alertAndRecord(state as never, cand,
       { post: async () => 'sent', save: s => saved.push((s as { alerted: unknown[] }).alerted.length), now: () => new Date('2026-09-24T00:00:00Z') });
-    expect(out).toBe('sent');
+    expect(out).toEqual({ outcome: 'sent', alertedAt: '2026-09-24T00:00:00.000Z' });
     expect(saved).toEqual([1]);
     expect(state.alerted).toEqual([{ tracker: 'gaza-war', topicKey: 'k', ts: '2026-09-24T00:00:00.000Z' }]);
   });
@@ -22,7 +25,7 @@ describe('alertAndRecord', () => {
     const state = empty() as { alerted: unknown[] };
     const save = vi.fn();
     const onUncertain = vi.fn();
-    expect(await alertAndRecord(state as never, cand, { post: async () => 'rejected', save, onUncertain })).toBe('rejected');
+    expect(await alertAndRecord(state as never, cand, { post: async () => 'rejected', save, onUncertain })).toEqual({ outcome: 'rejected' });
     expect(save).not.toHaveBeenCalled();
     expect(onUncertain).not.toHaveBeenCalled();
     expect(state.alerted).toEqual([]);
@@ -36,7 +39,7 @@ describe('alertAndRecord', () => {
       onUncertain: () => { order.push('ops'); },
       now: () => new Date('2026-09-24T00:00:00Z'),
     });
-    expect(out).toBe('unknown');
+    expect(out).toEqual({ outcome: 'unknown', alertedAt: '2026-09-24T00:00:00.000Z' });
     expect(order).toEqual(['save', 'ops']);
     expect(state.alerted).toEqual([{ tracker: 'gaza-war', topicKey: 'k', ts: '2026-09-24T00:00:00.000Z', uncertain: true }]);
     expect(state.telegramFailed).toEqual([]);
@@ -45,7 +48,7 @@ describe('alertAndRecord', () => {
 
 describe('postTelegram outcome', () => {
   const post = (fetchImpl: () => Promise<Response>) =>
-    postTelegram('t', 'u', 0.9, 'gaza-war', { env, fetchImpl: fetchImpl as never, timeoutMs: 1000 });
+    postTelegram('text', { env, fetchImpl: fetchImpl as never, timeoutMs: 1000 });
 
   it('sent on 2xx with a numeric message_id', async () => {
     expect(await post(async () => json(200, { ok: true, result: { message_id: 42 } }))).toBe('sent');
@@ -70,7 +73,7 @@ describe('postTelegram outcome', () => {
   });
   it('rejected without credentials, and no request is made', async () => {
     const fetchImpl = vi.fn();
-    expect(await postTelegram('t', 'u', 0.9, 'x', { env: {}, fetchImpl })).toBe('rejected');
+    expect(await postTelegram('text', { env: {}, fetchImpl })).toBe('rejected');
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 });
@@ -82,8 +85,8 @@ describe('uncertain sends are never queued for a public retry', () => {
   ] as const) {
     it(`a ${name} lands in alerted (uncertain), not telegramFailed`, async () => {
       const state = empty() as { alerted: Array<{ uncertain?: boolean }>; telegramFailed: unknown[] };
-      const out = await alertAndRecord(state as never, cand, {
-        post: (t, u, s, tr) => postTelegram(t, u, s, tr, { env, fetchImpl: impl as never }),
+      const { outcome: out } = await alertAndRecord(state as never, cand, {
+        post: (text) => postTelegram(text, { env, fetchImpl: impl as never }),
         save: () => {},
         onUncertain: () => {},
       });
@@ -196,5 +199,137 @@ describe('light RSS feeds: timeouts (P-07)', () => {
     });
     expect(Date.now() - start).toBeLessThan(2_000);
     expect(out.map((c) => c.url)).toEqual(['https://ok.test/1']);
+  });
+});
+
+describe('Bluesky copy of the alert (P-10)', () => {
+  it('posts to Bluesky after Telegram is sent and the state is saved', async () => {
+    const order: string[] = [];
+    const state = empty() as { alerted: unknown[] };
+    const r = await alertAndRecord(state as never, cand, {
+      post: async () => { order.push('telegram'); return 'sent'; },
+      save: () => order.push('save'),
+      postBluesky: async (rec) => { order.push(`bluesky:${rec.langs[0]}`); return { outcome: 'sent', uri: 'at://x' }; },
+    });
+    expect(order).toEqual(['telegram', 'save', 'bluesky:en']);
+    expect(r.bluesky).toEqual({ outcome: 'sent', uri: 'at://x' });
+    // One alert, one record: the cap and cooldown see it once for both channels.
+    expect(state.alerted).toHaveLength(1);
+  });
+
+  it('a Bluesky failure alerts ops privately and leaves the Telegram outcome alone', async () => {
+    const onBlueskyFailed = vi.fn();
+    const r = await alertAndRecord(empty(), cand, {
+      post: async () => 'sent',
+      save: () => {},
+      postBluesky: async () => { throw new Error('XRPC down'); },
+      onBlueskyFailed,
+    });
+    expect(r.outcome).toBe('sent');
+    expect(r.bluesky).toEqual({ outcome: 'failed', error: 'XRPC down' });
+    expect(onBlueskyFailed).toHaveBeenCalledWith(cand, 'XRPC down');
+  });
+
+  it('a Telegram rejection posts nothing to Bluesky (the retry will, once)', async () => {
+    const postBluesky = vi.fn();
+    const r = await alertAndRecord(empty(), cand, { post: async () => 'rejected', save: () => {}, postBluesky });
+    expect(r).toEqual({ outcome: 'rejected' });
+    expect(postBluesky).not.toHaveBeenCalled();
+  });
+
+  it('postTelegram sends exactly the formatted text', async () => {
+    const fetchImpl = vi.fn(async () => json(200, { ok: true, result: { message_id: 7 } }));
+    await postTelegram('⚠️ label\nheadline', { env, fetchImpl: fetchImpl as never });
+    const body = JSON.parse((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    expect(body).toMatchObject({ chat_id: '@public', text: '⚠️ label\nheadline' });
+  });
+});
+
+describe('makeBlueskyPoster', () => {
+  const creds = { BLUESKY_HANDLE: 'watchboard.bsky.social', BLUESKY_PASSWORD: 'app-pw' };
+  const rec = { text: 'hello', facets: [], langs: ['en'] };
+  const fakeClient = (failCreates = 0, landed = false) => {
+    const calls = { creates: [] as string[], logins: 0 };
+    const store = new Map<string, { uri: string; cid: string }>();
+    const c = {
+      did: 'did:plc:me',
+      async createRecord(i: { rkey: string; record: Record<string, unknown> }) {
+        calls.creates.push(i.rkey);
+        const out = { uri: `at://did:plc:me/app.bsky.feed.post/${i.rkey}`, cid: 'c' };
+        if (calls.creates.length <= failCreates) { if (landed) store.set(i.rkey, out); throw new Error('fetch failed'); }
+        store.set(i.rkey, out);
+        return out;
+      },
+      async getRecord(i: { rkey: string }) { const r = store.get(i.rkey); if (!r) throw new Error('nf'); return r; },
+    };
+    return { calls, login: async () => { calls.logins++; return c; } };
+  };
+
+  it('is a clean skip with a warning when the secrets are missing', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const login = vi.fn();
+    const post = makeBlueskyPoster({ env: {}, login });
+    expect(await post(rec)).toEqual({ outcome: 'skipped' });
+    expect(await post(rec)).toEqual({ outcome: 'skipped' });
+    expect(login).not.toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+
+  it('logs in once per scan and sends langs and createdAt', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    const k = fakeClient();
+    const post = makeBlueskyPoster({ env: creds, login: k.login, now: () => new Date('2026-12-08T10:00:00Z') });
+    expect((await post(rec)).outcome).toBe('sent');
+    expect((await post(rec)).outcome).toBe('sent');
+    expect(k.calls.logins).toBe(1);
+    expect(k.calls.creates).toHaveLength(2);
+  });
+
+  it('a lost response is not posted twice', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const k = fakeClient(1, true);
+    const post = makeBlueskyPoster({ env: creds, login: k.login, sleep: async () => {} });
+    const r = await post(rec);
+    expect(r.outcome).toBe('sent');
+    expect(k.calls.creates).toHaveLength(1);
+  });
+
+  it('reports failed when every attempt fails and nothing landed', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const k = fakeClient(99);
+    const post = makeBlueskyPoster({ env: creds, login: k.login, sleep: async () => {}, delaysMs: [0, 0] });
+    expect(await post(rec)).toEqual({ outcome: 'failed', error: 'fetch failed' });
+    expect(new Set(k.calls.creates).size).toBe(1);
+  });
+
+  it('a failed login is reported as failed, not thrown', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const post = makeBlueskyPoster({ env: creds, login: async () => { throw new Error('AuthenticationRequired'); } });
+    expect(await post(rec)).toEqual({ outcome: 'failed', error: 'AuthenticationRequired' });
+  });
+});
+
+describe('buildPublicAlert + sameStoryPool (C-05)', () => {
+  it('formats both channels from one candidate, without slug label or score', () => {
+    const a = buildPublicAlert(
+      { title: 'Israel strikes Beirut suburb - Reuters', url: 'https://news.google.com/rss/articles/abc', source: 'google-news-en', sourceTier: 2 },
+      { score: 0.95, tracker: 'israel-lebanon', trackerName: 'Israel–Lebanon', topicKey: 'k', sources: 2 },
+    );
+    expect(a.telegramText.split('\n')[0]).toBe('⚠️ Unverified automated alert · Reuters via Google News · tier 4 (low confidence) · 2 sources');
+    expect(a.telegramText).not.toContain('0.95');
+    expect(a.bluesky.langs).toEqual(['en']);
+  });
+
+  it('collects same-story items published in the last 24 h, the candidate first', () => {
+    const now = new Date('2026-12-08T12:00:00Z');
+    const cand = { title: 'Israel strikes Beirut suburb Dahiyeh', url: 'a' };
+    const pool = [
+      { title: 'Israeli jets strike Beirut suburb of Dahiyeh', url: 'b', timestamp: '2026-12-08T11:00:00.000Z' },
+      { title: 'Israel strikes Beirut suburb Dahiyeh', url: 'c', timestamp: '2026-12-06T11:00:00.000Z' },
+      { title: 'Football results from Madrid', url: 'd', timestamp: '2026-12-08T11:00:00.000Z' },
+      cand,
+    ];
+    expect(sameStoryPool(cand, pool, now).map((c) => c.url)).toEqual(['a', 'b']);
   });
 });
