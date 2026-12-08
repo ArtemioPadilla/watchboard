@@ -44,7 +44,7 @@ switch or an id, never for a token.
 | `TELEGRAM_BOT_TOKEN` | **set** | no alerts and no channel posts | 10 workflows |
 | `TELEGRAM_ALERT_CHAT_ID` | **set** | infra alerts go nowhere — failures become silent | 9 workflows |
 | `TELEGRAM_CHANNEL_ID` | **set** | no public channel posts | 6 workflows |
-| `BLUESKY_HANDLE` / `BLUESKY_PASSWORD` | **set** | no Bluesky posts; the daily video loses its only always-on destination | credential-canary, daily-video, post-social-queue |
+| `BLUESKY_HANDLE` / `BLUESKY_PASSWORD` | **set** | no Bluesky posts; the daily video loses its only always-on destination, and light-scan alerts go to Telegram only | credential-canary, daily-video, light-scan, post-social-queue |
 | `X_API_KEY` / `X_API_SECRET` / `X_ACCESS_TOKEN` / `X_ACCESS_TOKEN_SECRET` | **set** | no X posts | hourly-scan, post-social-queue, weekly-digest, x-api-check |
 | `ELEVENLABS_API_KEY` | **set** | the daily video ships **silent** with a `::warning::`, and the job turns red at the end | daily-video |
 | `PUBLIC_POSTHOG_KEY` | **set** | no analytics, and no CSP-violation reporting (it is the sink — see `src/lib/csp-report.ts`) | credential-canary, deploy |
