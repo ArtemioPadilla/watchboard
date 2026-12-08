@@ -70,6 +70,11 @@ jobs:
     needs: guard
     if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
+    # actions: write only here, for the heavy-scan dispatch (ADR-0004). The
+    # guard and notify-failure jobs keep the workflow-level actions: read.
+    permissions:
+      contents: write
+      actions: write
     # The job timeout cancels the whole job, and always() steps then share the
     # cancelled job's short grace period. The scan step carries its own,
     # shorter timeout so a slow scan fails its step and the commit still runs.
@@ -78,8 +83,9 @@ jobs:
     # before any pull/push time. With 5 min a slow scan left ~38 s, so the
     # push of state.alerted could be cancelled and the next run re-post
     # alerts that already went public. Keep job >= scan + 3, plus the 2 min
-    # of the alerts publish step that runs after the commit.
-    timeout-minutes: 10
+    # of the alerts publish step that runs after the commit, plus the 1 min
+    # of the heavy-scan dispatch after that.
+    timeout-minutes: 11
     steps:
       # ref: main, not the run's SHA: a re-run reuses GITHUB_SHA and would not
       # see the state.alerted an earlier attempt pushed.
@@ -110,6 +116,7 @@ jobs:
         run: npx tsx scripts/hourly-light-scan.ts
 
       - name: Commit pending-candidates + triage-log + state
+        id: commit
         # always(): a scan that alerted the public channel and then failed must
         # still push whatever state it saved, or the next run re-posts.
         if: always()
@@ -193,6 +200,24 @@ jobs:
         env:
           ALERTS_SECRET: ${{ secrets.ALERTS_SECRET }}
         run: npx tsx scripts/ci/publish-alerts.ts public/_hourly/alerts.json
+
+      # The light scan is what starts the heavy scan (docs/adr/0004). The queue
+      # it just pushed reaches AI triage within minutes instead of waiting for
+      # the 6 h schedule of hourly-scan.yml, which stays as the fallback. Only
+      # after the commit landed: a dispatched run checks out main and must find
+      # the queue there. heavy-dispatch.ts decides (something waiting, no
+      # heavy run in flight, 60 min since the last one with a candidate >=
+      # 0.85 or 240 min without, at most 10 dispatches a day) and is the only
+      # place that calls workflow_dispatch; hourly-scan.yml's guard job
+      # re-checks the interval in case two light runs raced a heavy commit.
+      # A refused dispatch turns the step red; an unreadable run list does not
+      # dispatch blind and only warns.
+      - name: Dispatch the heavy scan when the queue needs it
+        if: always() && steps.scan.outcome == 'success' && steps.commit.outcome == 'success'
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/heavy-dispatch.ts dispatch
 
   # ── Notify Telegram on failure (deduped: only first failure in a streak) ──
   # Light scan runs every 15 min, so naive alerting would spam. We check the

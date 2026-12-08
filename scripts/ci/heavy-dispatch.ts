@@ -1,0 +1,299 @@
+#!/usr/bin/env tsx
+/**
+ * heavy-dispatch.ts — the light scan starts the heavy scan on demand
+ * (ADR-0004, review 2026-12 P-05).
+ *
+ * The heavy scan (hourly-scan.yml: AI triage + the act matrix) ran on a 6 h
+ * GitHub schedule that fired ~60% of the time, so what the 15-minute light
+ * scan queued in public/_hourly/pending-candidates.json waited hours for
+ * triage. Two modes, one rule set:
+ *
+ *   dispatch  Run by light-scan.yml after its state commit. Reads the queue it
+ *             just wrote and the heavy scan's own state, lists recent
+ *             hourly-scan.yml runs, and calls workflow_dispatch when the queue
+ *             needs triage and the minimum interval has passed.
+ *   guard     Run by hourly-scan.yml's first job. Turns a dispatched run
+ *             that lost a race into a no-op when a heavy scan polled less
+ *             than GUARD_MIN_INTERVAL_MIN ago, and a schedule run when one
+ *             polled less than FALLBACK_MIN_INTERVAL_MIN ago. A manual
+ *             dispatch always runs.
+ *
+ * Every heavy run spends the shared Claude Max quota (the weekly window hit
+ * 98% on 2026-12-06), so the limits below are the budget, not tuning knobs:
+ * at most one run per HIGH_MIN_INTERVAL_MIN, and MAX_DISPATCHES_PER_24H.
+ *
+ * Exit codes (dispatch): 0 dispatched or not needed, also 0 with a ::warning::
+ * when the run list cannot be read (no blind dispatch: the 6 h schedule is the
+ * fallback); 1 when the dispatch call itself is refused — the step turns red,
+ * because a queue that never reaches triage is the failure this replaces.
+ * guard never fails on data: unreadable state means "run".
+ *
+ * Usage: npx tsx scripts/ci/heavy-dispatch.ts dispatch|guard
+ * Env:   GH_TOKEN or GITHUB_TOKEN, GITHUB_REPOSITORY (dispatch);
+ *        EVENT_NAME, DISPATCH_REASON, GITHUB_OUTPUT (guard);
+ *        GITHUB_STEP_SUMMARY (optional, both)
+ */
+import { appendFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import {
+  PATHS,
+  loadHeavyState,
+  loadPending,
+  splitPending,
+} from '../hourly-types.js';
+import { HIGH_THRESHOLD } from '../../src/lib/keyword-match.js';
+
+/** The workflow this module dispatches. Nothing else, whatever the input. */
+export const HEAVY_WORKFLOW = 'hourly-scan.yml';
+/** A waiting candidate scored >= HIGH_THRESHOLD: triage after this long since the last heavy scan. */
+export const HIGH_MIN_INTERVAL_MIN = 60;
+/** Only moderate candidates waiting: triage after this long. */
+export const PENDING_MIN_INTERVAL_MIN = 240;
+/** hourly-scan.yml skips a light-scan dispatch when a heavy scan polled less than this ago. */
+export const GUARD_MIN_INTERVAL_MIN = HIGH_MIN_INTERVAL_MIN;
+/**
+ * hourly-scan.yml skips a schedule run when a heavy scan polled less than
+ * this ago. Equal to the pending interval: while the light scan is up and
+ * anything is queued (98% of light runs, Oct–Dec 2026) it dispatches at least
+ * this often, so a schedule run only does work when that path is down or the
+ * queue was empty.
+ */
+export const FALLBACK_MIN_INTERVAL_MIN = PENDING_MIN_INTERVAL_MIN;
+/** workflow_dispatch runs of hourly-scan.yml in the last 24 h above which nothing is dispatched. */
+export const MAX_DISPATCHES_PER_24H = 10;
+/** Inputs the light scan passes as `reason`; hourly-scan.yml's guard treats anything else as manual. */
+export const DISPATCH_REASONS = ['high', 'pending'] as const;
+export type DispatchReason = (typeof DISPATCH_REASONS)[number];
+
+/** Conclusions that count as an attempt for the interval (a run that keeps failing is not retried every 15 min). */
+const FAILED = new Set(['failure', 'timed_out', 'startup_failure']);
+const REQUEST_TIMEOUT_MS = 15_000;
+const API = 'https://api.github.com';
+
+/** The fields of a workflow run this module reads. */
+export interface RunSummary {
+  status: string | null;
+  conclusion: string | null;
+  created_at: string;
+  event: string;
+}
+
+export interface DispatchInput {
+  /** Queue entries the heavy scan has not triaged yet. */
+  waiting: ReadonlyArray<{ score: number }>;
+  /** heavy-state.json `lastHeavyScan`: when the previous heavy run polled. */
+  lastHeavyScan?: string;
+  /** Recent runs of hourly-scan.yml, any event, newest first. */
+  runs: readonly RunSummary[];
+  now: Date;
+}
+
+export type DispatchDecision =
+  | { dispatch: true; reason: DispatchReason; detail: string }
+  | { dispatch: false; reason: 'empty' | 'in-flight' | 'daily-cap' | 'min-interval'; detail: string };
+
+const minutes = (ms: number) => Math.floor(ms / 60_000);
+
+/** Parses an ISO time; NaN, or a time more than 5 min in the future, counts as unknown. */
+function pastTime(iso: string | undefined, now: Date): number | undefined {
+  const t = iso ? Date.parse(iso) : NaN;
+  if (Number.isNaN(t) || t > now.getTime() + 5 * 60_000) return undefined;
+  return t;
+}
+
+/**
+ * Whether the light scan should dispatch the heavy scan now. Pure.
+ *
+ * Order matters: nothing waiting → nothing to do; a run queued or running
+ * will triage the queue (or the next light run asks again); the 24 h cap
+ * bounds the quota whatever the clock says; then the interval since the last
+ * attempt, 60 min when a high-scoring candidate waits, 240 min otherwise.
+ */
+export function decideDispatch(input: DispatchInput): DispatchDecision {
+  const { waiting, runs, now } = input;
+  if (waiting.length === 0) return { dispatch: false, reason: 'empty', detail: 'the pending queue has nothing waiting for triage' };
+
+  const inFlight = runs.filter((r) => r.status !== 'completed');
+  if (inFlight.length > 0) {
+    return { dispatch: false, reason: 'in-flight', detail: `${inFlight.length} ${HEAVY_WORKFLOW} run(s) queued or in progress` };
+  }
+
+  const dayAgo = now.getTime() - 24 * 3600_000;
+  const dispatched = runs.filter((r) => r.event === 'workflow_dispatch' && (pastTime(r.created_at, now) ?? -Infinity) >= dayAgo).length;
+  if (dispatched >= MAX_DISPATCHES_PER_24H) {
+    return { dispatch: false, reason: 'daily-cap', detail: `${dispatched} dispatched runs in the last 24 h (cap ${MAX_DISPATCHES_PER_24H})` };
+  }
+
+  const attempts = [
+    pastTime(input.lastHeavyScan, now),
+    ...runs.filter((r) => r.conclusion && FAILED.has(r.conclusion)).map((r) => pastTime(r.created_at, now)),
+  ].filter((t): t is number => t !== undefined);
+  const last = attempts.length ? Math.max(...attempts) : undefined;
+  const since = last === undefined ? Infinity : minutes(now.getTime() - last);
+
+  const high = waiting.filter((e) => typeof e.score === 'number' && e.score >= HIGH_THRESHOLD).length;
+  const reason: DispatchReason = high > 0 ? 'high' : 'pending';
+  const need = high > 0 ? HIGH_MIN_INTERVAL_MIN : PENDING_MIN_INTERVAL_MIN;
+  const what = `${waiting.length} waiting (${high} >= ${HIGH_THRESHOLD})`;
+  const ago = since === Infinity ? 'no previous heavy scan recorded' : `last heavy attempt ${since} min ago`;
+  if (since < need) {
+    return { dispatch: false, reason: 'min-interval', detail: `${what}; ${ago}, ${reason} needs ${need} min` };
+  }
+  return { dispatch: true, reason, detail: `${what}; ${ago}` };
+}
+
+export interface GuardInput {
+  /** github.event_name of the hourly-scan.yml run. */
+  event: string;
+  /** inputs.reason; empty on a schedule run. */
+  reason?: string;
+  lastHeavyScan?: string;
+  now: Date;
+}
+
+/**
+ * Whether hourly-scan.yml should skip this run. Pure.
+ *
+ * A manual dispatch (reason empty or anything but high/pending) always runs:
+ * a human asked. A dispatch from the light scan that raced a heavy run
+ * committing its state is skipped inside GUARD_MIN_INTERVAL_MIN; the fallback
+ * schedule inside FALLBACK_MIN_INTERVAL_MIN. Unknown or future
+ * `lastHeavyScan` means run.
+ */
+export function guardHeavyRun(input: GuardInput): { skip: boolean; detail: string } {
+  const dispatched = input.event === 'workflow_dispatch' && (DISPATCH_REASONS as readonly string[]).includes(input.reason ?? '');
+  const need = input.event === 'schedule' ? FALLBACK_MIN_INTERVAL_MIN : dispatched ? GUARD_MIN_INTERVAL_MIN : 0;
+  if (need === 0) return { skip: false, detail: `${input.event} (${input.reason || 'manual'}): runs unconditionally` };
+  const last = pastTime(input.lastHeavyScan, input.now);
+  if (last === undefined) return { skip: false, detail: 'no usable lastHeavyScan: running' };
+  const since = minutes(input.now.getTime() - last);
+  if (since < need) {
+    return { skip: true, detail: `a heavy scan polled ${since} min ago (< ${need}); skipping this ${input.event} run` };
+  }
+  return { skip: false, detail: `last heavy scan ${since} min ago: running` };
+}
+
+// ── I/O ──────────────────────────────────────────────────────────────────
+
+export interface CliDeps {
+  fetch: typeof fetch;
+  env: Record<string, string | undefined>;
+  now: () => Date;
+  log: (line: string) => void;
+  /** Appends to a file named by env (GITHUB_OUTPUT / GITHUB_STEP_SUMMARY). */
+  append: (file: string, text: string) => void;
+  pendingPath?: string;
+  heavyStatePath?: string;
+  legacyStatePath?: string;
+}
+
+const readState = (deps: CliDeps, now: Date) =>
+  loadHeavyState(deps.heavyStatePath ?? PATHS.heavyState, deps.legacyStatePath ?? PATHS.state, now);
+
+async function gh(deps: CliDeps, method: 'GET' | 'POST', path: string, body?: unknown): Promise<Response> {
+  const token = deps.env.GH_TOKEN || deps.env.GITHUB_TOKEN;
+  return deps.fetch(`${API}${path}`, {
+    method,
+    headers: {
+      Accept: 'application/vnd.github+json',
+      Authorization: `Bearer ${token}`,
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'watchboard-heavy-dispatch',
+      ...(body ? { 'Content-Type': 'application/json' } : {}),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  });
+}
+
+/** `dispatch` mode. Returns the exit code; never throws. */
+export async function runDispatch(deps: CliDeps): Promise<number> {
+  const now = deps.now();
+  const repo = deps.env.GITHUB_REPOSITORY;
+  const token = deps.env.GH_TOKEN || deps.env.GITHUB_TOKEN;
+  const summary = (md: string) => deps.env.GITHUB_STEP_SUMMARY && deps.append(deps.env.GITHUB_STEP_SUMMARY, md);
+
+  const heavy = readState(deps, now);
+  const queue = loadPending(deps.pendingPath ?? PATHS.pendingCandidates);
+  const { waiting } = splitPending(queue.entries, new Set(heavy.seen.map((s) => s.url)), now);
+  if (waiting.length === 0) {
+    deps.log('[heavy-dispatch] nothing waiting for triage; no dispatch');
+    return 0;
+  }
+  if (!repo || !token) {
+    deps.log('::warning::GITHUB_REPOSITORY or GH_TOKEN is not set: the heavy scan was NOT dispatched. The 6 h schedule of hourly-scan.yml is the only trigger left.');
+    return 0;
+  }
+
+  let runs: RunSummary[];
+  try {
+    const res = await gh(deps, 'GET', `/repos/${repo}/actions/workflows/${HEAVY_WORKFLOW}/runs?per_page=50`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const body = (await res.json()) as { workflow_runs?: RunSummary[] };
+    if (!Array.isArray(body.workflow_runs)) throw new Error('no workflow_runs in the response');
+    runs = body.workflow_runs;
+  } catch (err) {
+    deps.log(`::warning::Could not list ${HEAVY_WORKFLOW} runs (${(err as Error).message}); not dispatching blind. ${waiting.length} candidate(s) wait for the next light run or the 6 h schedule.`);
+    return 0;
+  }
+
+  const decision = decideDispatch({ waiting, lastHeavyScan: heavy.lastHeavyScan, runs, now });
+  if (!decision.dispatch) {
+    deps.log(`[heavy-dispatch] no dispatch (${decision.reason}): ${decision.detail}`);
+    summary(`### Heavy scan not dispatched\n\n\`${decision.reason}\`: ${decision.detail}\n`);
+    return 0;
+  }
+
+  try {
+    const res = await gh(deps, 'POST', `/repos/${repo}/actions/workflows/${HEAVY_WORKFLOW}/dispatches`, {
+      ref: 'main',
+      inputs: { reason: decision.reason },
+    });
+    // GitHub answers 204 No Content; newer API versions may answer 200 with the run id.
+    if (res.status !== 204 && res.status !== 200) throw new Error(`HTTP ${res.status} ${(await res.text().catch(() => '')).slice(0, 200)}`);
+  } catch (err) {
+    deps.log(`::error::workflow_dispatch of ${HEAVY_WORKFLOW} failed (${(err as Error).message}). ${decision.detail}. Check that the scan job has \`actions: write\`.`);
+    summary(`### Heavy scan dispatch FAILED\n\n${(err as Error).message}\n`);
+    return 1;
+  }
+  deps.log(`[heavy-dispatch] dispatched ${HEAVY_WORKFLOW} (reason=${decision.reason}): ${decision.detail}`);
+  summary(`### Heavy scan dispatched\n\nreason \`${decision.reason}\`: ${decision.detail}\n`);
+  return 0;
+}
+
+/** `guard` mode. Writes `skip=true|false` to GITHUB_OUTPUT. Returns the exit code. */
+export function runGuard(deps: CliDeps): number {
+  const now = deps.now();
+  const heavy = readState(deps, now);
+  const verdict = guardHeavyRun({
+    event: deps.env.EVENT_NAME ?? '',
+    reason: deps.env.DISPATCH_REASON,
+    lastHeavyScan: heavy.lastHeavyScan,
+    now,
+  });
+  deps.log(`[heavy-guard] ${verdict.detail}`);
+  if (deps.env.GITHUB_OUTPUT) deps.append(deps.env.GITHUB_OUTPUT, `skip=${verdict.skip}\n`);
+  if (verdict.skip && deps.env.GITHUB_STEP_SUMMARY) {
+    deps.append(deps.env.GITHUB_STEP_SUMMARY, `### Heavy scan skipped\n\n${verdict.detail}\n`);
+  }
+  return 0;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const deps: CliDeps = {
+    fetch,
+    env: process.env,
+    now: () => new Date(),
+    log: (line) => console.log(line),
+    append: (file, text) => appendFileSync(file, text),
+  };
+  const mode = process.argv[2];
+  if (mode === 'dispatch') {
+    runDispatch(deps).then((code) => process.exit(code));
+  } else if (mode === 'guard') {
+    process.exit(runGuard(deps));
+  } else {
+    console.error('usage: heavy-dispatch.ts dispatch|guard');
+    process.exit(2);
+  }
+}
