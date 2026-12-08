@@ -2,20 +2,52 @@
 # Smoke test for the self-host image: starts the container and asserts the
 # routes that matter return 200 with a body of the right shape. Writes a
 # markdown table to smoke-summary.md for the workflow step summary.
+#
+# The suite runs twice:
+#   1. plain `docker run`, the way most people try an image;
+#   2. with the read-only root filesystem and tmpfs mounts docker-compose.yml
+#      uses. The first run alone passed for weeks while `docker compose up`
+#      crash-looped: nginx (uid 101) could not create its temp dirs on a
+#      root-owned tmpfs. READ_ONLY_FLAGS must mirror the `read_only` and
+#      `tmpfs` keys in docker-compose.yml (tests/docker-config.test.ts checks).
 set -euo pipefail
 IMAGE="${1:-watchboard:smoke}"
 PORT="${SMOKE_PORT:-18080}"
 NAME="watchboard-smoke-$$"
+# An image far bigger than the site it serves holds the site twice (a
+# `RUN chown -R` over dist/ did exactly that: 8.9 GB for a 3.3 GB site).
+MAX_OVERHEAD_MB="${SMOKE_MAX_OVERHEAD_MB:-512}"
+
+READ_ONLY_FLAGS=(
+  --read-only
+  --tmpfs /var/cache/nginx:uid=101,gid=101
+  --tmpfs /run:uid=101,gid=101
+  --tmpfs /tmp
+)
 
 cleanup() { docker rm -f "$NAME" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
-docker run -d --rm --name "$NAME" -p "${PORT}:8080" "$IMAGE" >/dev/null
-for i in $(seq 1 30); do
-  if curl -fsS "http://127.0.0.1:${PORT}/healthz" >/dev/null 2>&1; then break; fi
-  sleep 1
-  if [ "$i" = 30 ]; then echo "container never became healthy"; docker logs "$NAME"; exit 1; fi
-done
+# start_container [docker run flags...] — no --rm, so a container that dies
+# on start can still be asked for its logs.
+start_container() {
+  cleanup
+  docker run -d --name "$NAME" -p "${PORT}:8080" "$@" "$IMAGE" >/dev/null
+  for _ in $(seq 1 30); do
+    if curl -fsS "http://127.0.0.1:${PORT}/healthz" >/dev/null 2>&1; then
+      echo "| container starts | ✅ /healthz 200 |" >> smoke-summary.md
+      return 0
+    fi
+    if [ "$(docker inspect -f '{{.State.Running}}' "$NAME" 2>/dev/null)" != "true" ]; then
+      break
+    fi
+    sleep 1
+  done
+  echo "| container starts | ❌ never answered /healthz |" >> smoke-summary.md
+  echo "container never became healthy; logs:"
+  docker logs "$NAME" 2>&1 | tail -n 40 || true
+  return 1
+}
 
 fail=0
 : > smoke-summary.md
@@ -32,6 +64,8 @@ check() {
     fail=1
   fi
 }
+# The checks, run once per mode by run_mode below.
+suite() {
 check "/" 200 "<title" "homepage"
 check "/iran-conflict/" 200 "hero" "tracker page"
 check "/api/v1/trackers.json" 200 '"trackers"' "JSON API"
@@ -56,8 +90,36 @@ if curl -sSI "http://127.0.0.1:${PORT}/" | grep -qi "content-security-policy:"; 
 else
   echo "| CSP header on / | ❌ header missing |" >> smoke-summary.md; fail=1
 fi
-size=$(docker image inspect "$IMAGE" --format '{{.Size}}')
-echo "| image size | $((size / 1024 / 1024)) MB |" >> smoke-summary.md
+}
+
+# run_mode MODE [docker run flags...] — starts the container, runs the suite
+# and files its rows in the summary under "[MODE]".
+ALL_ROWS="$(mktemp)"
+run_mode() {
+  local mode="$1"; shift
+  : > smoke-summary.md
+  if start_container "$@"; then suite; else fail=1; fi
+  sed "s/^| /| [$mode] /" smoke-summary.md >> "$ALL_ROWS"
+}
+run_mode "docker run"
+run_mode "read-only, as compose" "${READ_ONLY_FLAGS[@]}"
+cleanup
+mv "$ALL_ROWS" smoke-summary.md
+
+# Sum of the layer sizes, unpacked. Not `image inspect .Size`: with the
+# containerd image store (Docker 29 default) that also counts the compressed
+# blobs, so the same image reports about twice its size.
+size_mb=$(docker history --human=false --format '{{.Size}}' "$IMAGE" \
+  | awk '{ s += $1 } END { printf "%d", s / 1024 / 1024 }')
+site_kb=$(docker run --rm --entrypoint du "$IMAGE" -sk /usr/share/nginx/html | cut -f1)
+site_mb=$((site_kb / 1024))
+overhead_mb=$((size_mb - site_mb))
+if [ "$overhead_mb" -le "$MAX_OVERHEAD_MB" ]; then
+  echo "| image size | ✅ $size_mb MB for a $site_mb MB site (+$overhead_mb MB) |" >> smoke-summary.md
+else
+  echo "| image size | ❌ $size_mb MB for a $site_mb MB site (+$overhead_mb MB > $MAX_OVERHEAD_MB MB: is dist/ stored twice?) |" >> smoke-summary.md
+  fail=1
+fi
 
 cat smoke-summary.md
 exit $fail
