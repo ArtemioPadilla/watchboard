@@ -1,5 +1,5 @@
 // e2e/home-mobile.spec.ts
-import { test, expect, type Page, type Locator } from '@playwright/test';
+import { test, expect, devices, type Page, type Locator } from '@playwright/test';
 import { TOUR_DONE } from './helpers/hydration';
 import { RADIO_GLOBAL_PATH, RADIO_LAYER_PREF_KEY } from '../src/lib/radio-global';
 
@@ -64,6 +64,36 @@ async function assertRetryReachable(page: Page, vpWidth: number, shot: string) {
   expect(await isTopmost(retry), 'Retry is covered').toBe(true);
   expect(await isClipped(pill), 'error pill text is clipped').toBe(false);
 }
+
+// React #418 on the phone homepage (review item F-02). Two causes, both pinned:
+// isMobile was read from window on the first client render while the server,
+// which has no viewport, rendered the desktop tree; and the story carousel was
+// ranked against Date.now(), which differs between the static build and the
+// visit. The client clock runs two hours ahead here to stand in for that gap —
+// on a dev server both renders happen within the same second, so without it
+// only the first cause would show. Dev React reports "Hydration failed…",
+// production "Minified React error #418"; both are matched.
+const HYDRATION_ERROR = /#418|Hydration failed|didn't match the client|hydration-mismatch/i;
+// defaultBrowserType cannot be set inside a describe (it forces a new worker).
+const { defaultBrowserType: _browser, ...IPHONE_13 } = devices['iPhone 13'];
+
+test.describe('home mobile hydration (iPhone 13)', () => {
+  test.use(IPHONE_13);
+  for (const path of ['./', './es/']) {
+    test(`${path} hydrates without a mismatch, two hours after the build`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on('console', m => { if (m.type() === 'error' && HYDRATION_ERROR.test(m.text())) errors.push(m.text().slice(0, 400)); });
+      page.on('pageerror', e => { if (HYDRATION_ERROR.test(e.message)) errors.push(e.message.slice(0, 400)); });
+      await page.clock.setSystemTime(Date.now() + 2 * 3600_000);
+      await page.goto(path, { waitUntil: 'load' });
+      await hydrated(page);
+      // The tab bar only exists once the post-mount viewport check ran, so the
+      // island is past hydration and its first effects when this resolves.
+      await expect(page.getByTestId('mobile-tab-live')).toBeVisible();
+      expect(errors).toEqual([]);
+    });
+  }
+});
 
 for (const vp of VIEWPORTS) {
   for (const loc of LOCALES) {

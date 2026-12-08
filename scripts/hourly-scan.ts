@@ -43,6 +43,25 @@ const GDELT_PHASE_BUDGET_MS = 90_000;
 /** Consecutive failed queries after which the endpoint is treated as down. */
 const GDELT_FAILURE_STREAK_LIMIT = 8;
 
+/**
+ * How far before the previous heavy run the window starts. Covers items that
+ * were published while that run was polling, and feeds that publish late.
+ */
+export const WINDOW_OVERLAP_MS = 30 * 60 * 1000;
+/**
+ * The furthest back a heavy run looks: the first run, or the first after an
+ * outage. Must stay below PRUNE_HOURS (48 h, hourly-types.ts) so every URL in
+ * the window is still in `seen` once triaged.
+ */
+export const MAX_WINDOW_MS = 24 * 60 * 60 * 1000;
+/**
+ * Candidates handed to AI triage per run. Only these are marked seen; the rest
+ * stay eligible for the next run. Was 30, applied in hourly-scan.yml after
+ * every candidate had already been marked seen: 77 of 77 runs exceeded it and
+ * 13,902 of 16,212 candidates were dropped unread and never looked at again.
+ */
+export const MAX_TRIAGE_CANDIDATES = 80;
+
 /** High-quality general RSS feeds for broad coverage */
 const GENERAL_RSS_FEEDS = [
   // ── Tier 1: Major international wire services & broadsheets ──
@@ -244,6 +263,101 @@ export function dedup(candidates: Candidate[], seenUrls: Set<string>): Candidate
   return candidates.filter((c) => !seenUrls.has(c.url));
 }
 
+/**
+ * The shared scan state as the heavy scan sees it. `state.json` is shared with
+ * the light scan, which owns `alerted`, `telegramFailed` and `gdacsSeeded`
+ * and rewrites `lastScan` every 15 minutes. `lastHeavyScan` is the heavy
+ * scan's own clock, so its window measures the time since the previous heavy
+ * run rather than since the latest light run.
+ */
+export type HeavyScanState = HourlyState & { lastHeavyScan?: string };
+
+/**
+ * Start of the publication window for this run:
+ * `max(lastHeavyScan − 30 min, now − 24 h)`.
+ *
+ * Replaces a fixed two-hour window: with heavy runs ~9 h apart (GitHub drops
+ * most scheduled runs) it covered about 20% of the time. A missing or
+ * unparseable `lastHeavyScan` counts as no previous run; one in the future
+ * counts as now.
+ */
+export function scanWindowStart(lastHeavyScan: string | undefined, now: Date): Date {
+  const floor = now.getTime() - MAX_WINDOW_MS;
+  const last = lastHeavyScan ? Date.parse(lastHeavyScan) : NaN;
+  if (Number.isNaN(last)) return new Date(floor);
+  return new Date(Math.max(Math.min(last, now.getTime()) - WINDOW_OVERLAP_MS, floor));
+}
+
+/**
+ * Picks the candidates for AI triage. `priority` (pending entries the light
+ * scan queued) goes first. The rest is taken round-robin across trackers,
+ * newest first within each, so one busy tracker cannot fill the batch; items
+ * no tracker matched come last.
+ */
+export function selectForTriage(
+  priority: Candidate[],
+  rest: Candidate[],
+  cap: number = MAX_TRIAGE_CANDIDATES,
+): Candidate[] {
+  const newestFirst = (a: Candidate, b: Candidate) =>
+    (b.timestamp || '').localeCompare(a.timestamp || '');
+  const out = priority.slice(0, cap);
+
+  const groups = new Map<string, Candidate[]>();
+  const unmatched: Candidate[] = [];
+  for (const c of rest) {
+    if (!c.matchedTracker) {
+      unmatched.push(c);
+      continue;
+    }
+    const g = groups.get(c.matchedTracker);
+    if (g) g.push(c);
+    else groups.set(c.matchedTracker, [c]);
+  }
+  const queues = [...groups.values()].map((g) => g.sort(newestFirst));
+  queues.sort((a, b) => newestFirst(a[0], b[0]));
+
+  for (let round = 0; out.length < cap; round++) {
+    let took = false;
+    for (const q of queues) {
+      if (round < q.length && out.length < cap) {
+        out.push(q[round]);
+        took = true;
+      }
+    }
+    if (!took) break;
+  }
+  for (const c of unmatched.sort(newestFirst)) {
+    if (out.length >= cap) break;
+    out.push(c);
+  }
+  return out;
+}
+
+/**
+ * The state to save after a heavy run. Spreads the previous state so every
+ * field the heavy scan does not own survives: rebuilding it as
+ * `{ lastScan, seen }` erased the light scan's `alerted`, `telegramFailed`
+ * and `gdacsSeeded` on every heavy run, so GDACS never alerted (73 of 97 runs
+ * logged "first run"), the daily Telegram cap never held and the 12 h
+ * cooldown restarted. Only `triaged` is added to `seen`.
+ */
+export function markTriaged(
+  state: HeavyScanState,
+  triaged: Candidate[],
+  now: Date,
+): HeavyScanState {
+  const ts = now.toISOString();
+  const known = new Set(state.seen.map((s) => s.url));
+  const added: HourlyState['seen'] = [];
+  for (const c of triaged) {
+    if (known.has(c.url)) continue;
+    known.add(c.url);
+    added.push({ url: c.url, tracker: c.matchedTracker ?? 'unknown', eventId: '', ts });
+  }
+  return { ...state, lastScan: ts, lastHeavyScan: ts, seen: [...state.seen, ...added] };
+}
+
 // --- Internal helpers ---
 
 /**
@@ -342,12 +456,13 @@ function collectEventUrls(slug: string, daysBack: number): Set<string> {
 async function queryGdelt(
   query: string,
   maxRecords: number = 25,
+  timespanMinutes: number = 120,
 ): Promise<RssItem[] | null> {
   const params = new URLSearchParams({
     query,
     mode: 'ArtList',
     maxrecords: String(maxRecords),
-    timespan: '120',
+    timespan: `${Math.max(15, Math.ceil(timespanMinutes))}min`,
     sort: 'DateDesc',
     format: 'json',
   });
@@ -434,9 +549,9 @@ async function processBatched<T, R>(
  */
 async function fetchRssFeeds(
   feeds: { slug: string; url: string }[],
+  since: Date,
 ): Promise<{ item: RssItem; slug: string }[]> {
   const results: { item: RssItem; slug: string }[] = [];
-  const twoHoursAgo = new Date(Date.now() - 2 * 60 * 60 * 1000);
 
   await processBatched(feeds, 10, 'Fetching RSS', async ({ slug, url }) => {
     try {
@@ -448,10 +563,10 @@ async function fetchRssFeeds(
       const xml = await resp.text();
       const items = parseRssFeed(xml);
       for (const item of items) {
-        // Filter out items older than 2 hours
+        // Drop items published before this run's window (scanWindowStart)
         if (item.timestamp) {
           const itemDate = new Date(item.timestamp);
-          if (!isNaN(itemDate.getTime()) && itemDate < twoHoursAgo) continue;
+          if (!isNaN(itemDate.getTime()) && itemDate < since) continue;
         }
         results.push({ item, slug });
       }
@@ -490,11 +605,22 @@ async function fetchRssFeeds(
 // --- Main orchestrator ---
 
 /**
- * Main scan function: polls RSS feeds and GDELT, deduplicates, and returns
- * candidates with updated state.
+ * Main scan function: polls RSS feeds and GDELT for items published since
+ * `scanWindowStart`, and returns the ones not already seen. It does not mark
+ * anything seen; `runHeavyScan` does that for the candidates it hands to
+ * triage.
  */
-export async function scan(): Promise<{ candidates: Candidate[]; state: HourlyState }> {
-  const state = loadState();
+export async function scan(
+  opts: { state?: HeavyScanState; now?: Date } = {},
+): Promise<{ candidates: Candidate[]; state: HeavyScanState; windowStart: Date }> {
+  const state: HeavyScanState = opts.state ?? loadState();
+  const now = opts.now ?? new Date();
+  const windowStart = scanWindowStart(state.lastHeavyScan, now);
+  const windowMinutes = (now.getTime() - windowStart.getTime()) / 60_000;
+  console.log(
+    `[hourly-scan] window: items published since ${windowStart.toISOString()} ` +
+      `(${(windowMinutes / 60).toFixed(1)} h; previous heavy run ${state.lastHeavyScan || 'none recorded'})`,
+  );
   const seenUrls = new Set(state.seen.map((e) => e.url));
 
   const trackers = loadActiveTrackers();
@@ -517,7 +643,7 @@ export async function scan(): Promise<{ candidates: Candidate[]; state: HourlySt
   }
 
   if (rssFeedList.length > 0) {
-    const rssResults = await fetchRssFeeds(rssFeedList);
+    const rssResults = await fetchRssFeeds(rssFeedList, windowStart);
     for (const { item, slug } of rssResults) {
       if (!item.title || !item.url) continue;
       const c = normalizeCandidate(item, slug, 'rss');
@@ -528,7 +654,7 @@ export async function scan(): Promise<{ candidates: Candidate[]; state: HourlySt
   // 1b. General RSS feeds (broad coverage — matched by keywords)
   const generalFeedList = buildFeedList().map((url) => ({ slug: '__general__', url }));
   if (generalFeedList.length > 0) {
-    const generalResults = await fetchRssFeeds(generalFeedList);
+    const generalResults = await fetchRssFeeds(generalFeedList, windowStart);
     for (const { item } of generalResults) {
       if (!item.title || !item.url) continue;
       const matched = matchTrackerByKeywords(item.title, trackerKeywordMap);
@@ -572,7 +698,7 @@ export async function scan(): Promise<{ candidates: Candidate[]; state: HourlySt
     );
 
     const settled = await Promise.all(
-      batch.map(async (t) => ({ slug: t.slug, items: await queryGdelt(t.searchContext!, 10) })),
+      batch.map(async (t) => ({ slug: t.slug, items: await queryGdelt(t.searchContext!, 10, windowMinutes) })),
     );
 
     for (const { slug, items } of settled) {
@@ -592,7 +718,7 @@ export async function scan(): Promise<{ candidates: Candidate[]; state: HourlySt
   // 3. GDELT global sweep (catches out-of-scope events).
   // Skipped when the per-tracker phase already proved the endpoint is down.
   if (failStreak < GDELT_FAILURE_STREAK_LIMIT) {
-    const gdeltItems = await queryGdelt(GDELT_THEMES, 50);
+    const gdeltItems = await queryGdelt(GDELT_THEMES, 50, windowMinutes);
     for (const item of gdeltItems ?? []) {
       if (!item.title || !item.url) continue;
       const matched = matchTrackerByKeywords(item.title, trackerKeywordMap);
@@ -612,20 +738,7 @@ export async function scan(): Promise<{ candidates: Candidate[]; state: HourlySt
   }
   const dedupedFresh = [...uniqueByUrl.values()];
 
-  // 6. Update state with new URLs
-  const newSeen = dedupedFresh.map((c) => ({
-    url: c.url,
-    tracker: c.matchedTracker ?? 'unknown',
-    eventId: '',
-    ts: new Date().toISOString(),
-  }));
-
-  const updatedState: HourlyState = {
-    lastScan: new Date().toISOString(),
-    seen: [...state.seen, ...newSeen],
-  };
-
-  return { candidates: dedupedFresh, state: updatedState };
+  return { candidates: dedupedFresh, state, windowStart };
 }
 
 /**
@@ -655,40 +768,46 @@ export function promotePendingCandidates(
   return promoted;
 }
 
-// --- CLI entry point ---
+/**
+ * One heavy-scan run: poll, fold in realtime and pending candidates, pick the
+ * batch for triage, and save state with only that batch marked seen.
+ */
+export async function runHeavyScan(
+  opts: {
+    statePath?: string;
+    pendingPath?: string;
+    candidatesPath?: string;
+    now?: Date;
+    pollRealtime?: () => Promise<Candidate[]>;
+  } = {},
+): Promise<{ triage: Candidate[]; state: HeavyScanState; windowStart: Date }> {
+  const statePath = opts.statePath ?? PATHS.state;
+  const pendingPath = opts.pendingPath ?? PATHS.pendingCandidates;
+  const candidatesPath = opts.candidatesPath ?? '/tmp/hourly-candidates.json';
+  const now = opts.now ?? new Date();
 
-if (
-  process.argv[1] &&
-  fileURLToPath(import.meta.url) === process.argv[1]
-) {
-  const { candidates, state } = await scan();
+  const loaded: HeavyScanState = loadState(statePath);
+  const { candidates, windowStart } = await scan({ state: loaded, now });
 
-  // Add realtime + pending candidates BEFORE saving state, and dedup them
-  // against the same `seen` set scan() used + intra-batch URLs. Without
-  // this, URLs that landed via Bluesky/Telegram or earlier light scans
-  // would be re-triaged on every heavy run.
-  const seenUrls = new Set([
-    ...state.seen.map((s) => s.url),
-    ...candidates.map((c) => c.url),
-  ]);
-
-  // Realtime: Bluesky + Telegram public channels.
-  const realtime = await pollRealtimeSources();
+  // Realtime candidates are deduped against the same `seen` set scan() used
+  // plus the in-flight batch, so URLs from Bluesky/Telegram or earlier light
+  // scans are not re-triaged on every heavy run.
+  const seenUrls = new Set([...loaded.seen.map((s) => s.url), ...candidates.map((c) => c.url)]);
+  const realtime = await (opts.pollRealtime ?? pollRealtimeSources)();
   for (const c of realtime) {
     if (seenUrls.has(c.url)) continue;
     seenUrls.add(c.url);
     candidates.push(c);
-    state.seen.push({ url: c.url, tracker: c.matchedTracker ?? 'unknown', eventId: '', ts: new Date().toISOString() });
   }
 
-  // Read deferred candidates the light scans accumulated since the last heavy run.
-  // See `promotePendingCandidates` above for why pending bypasses `state.seen`.
+  // Deferred candidates the light scans accumulated since the last heavy run.
+  // See `promotePendingCandidates` for why pending bypasses `state.seen`.
+  const pool = [...candidates];
   try {
-    const pendingPath = PATHS.pendingCandidates;
     if (existsSync(pendingPath)) {
       const pending = JSON.parse(readFileSync(pendingPath, 'utf8'));
       if (pending?.entries?.length) {
-        const promoted = promotePendingCandidates(pending, candidates);
+        const promoted = promotePendingCandidates(pending, pool);
         if (promoted > 0) console.log(`[hourly-scan] promoted ${promoted} pending candidate(s) to triage`);
         // Reset the pending file once consumed
         writeFileSync(pendingPath, JSON.stringify({ version: 1, entries: [] }, null, 2));
@@ -697,15 +816,39 @@ if (
   } catch (err) {
     console.warn('[hourly-scan] failed to read pending candidates:', (err as Error).message);
   }
+  const pendingCandidates = pool.slice(candidates.length);
 
-  // Persist state AFTER realtime + pending have been folded in so subsequent
-  // scans treat their URLs as already seen.
-  saveState(state);
+  const triage = selectForTriage(pendingCandidates, candidates);
+  const left = candidates.length + pendingCandidates.length - triage.length;
+  console.log(
+    `[hourly-scan] ${candidates.length} new + ${pendingCandidates.length} pending -> ` +
+      `${triage.length} for triage (cap ${MAX_TRIAGE_CANDIDATES}); ${left} left unseen for the next run`,
+  );
+  if (pendingCandidates.length > MAX_TRIAGE_CANDIDATES) {
+    console.warn(
+      `[hourly-scan] ${pendingCandidates.length - MAX_TRIAGE_CANDIDATES} pending candidate(s) ` +
+        `exceed the triage cap and are dropped (the pending file has been reset)`,
+    );
+  }
 
-  if (candidates.length === 0) {
+  const state = markTriaged(loaded, triage, now);
+  saveState(state, statePath);
+
+  if (triage.length === 0) {
     console.log('[hourly-scan] No new candidates. Exiting.');
   } else {
-    writeFileSync('/tmp/hourly-candidates.json', JSON.stringify(candidates, null, 2), 'utf8');
-    console.log(`[hourly-scan] ${candidates.length} candidate(s) written to /tmp/hourly-candidates.json`);
+    writeFileSync(candidatesPath, JSON.stringify(triage, null, 2), 'utf8');
+    console.log(`[hourly-scan] ${triage.length} candidate(s) written to ${candidatesPath}`);
   }
+
+  return { triage, state, windowStart };
+}
+
+// --- CLI entry point ---
+
+if (
+  process.argv[1] &&
+  fileURLToPath(import.meta.url) === process.argv[1]
+) {
+  await runHeavyScan();
 }

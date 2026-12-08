@@ -36,10 +36,11 @@ check "/" 200 "<title" "homepage"
 check "/iran-conflict/" 200 "hero" "tracker page"
 check "/api/v1/trackers.json" 200 '"trackers"' "JSON API"
 check "/rss.xml" 200 "<rss" "RSS"
-# The plan (E8.H1) names /_hourly/alerts.json; that file is produced by the
-# E3 branch. Until it merges, the light-scan state file proves /_hourly/
-# static passthrough works.
-check "/_hourly/state.json" 200 '"seen"' "_hourly passthrough"
+# /_hourly/ static passthrough: the alerts feed the homepage fetches.
+check "/_hourly/alerts.json" 200 '"entries"' "_hourly passthrough"
+# The light scan's own state stays committed but is stripped from dist/ by
+# scripts/strip-private-files.ts (postbuild), so it must not be served.
+check "/_hourly/state.json" 404 "<title" "_hourly state not served"
 # A missing path must be a real 404 that still renders the custom page.
 check "/404-does-not-exist" 404 "<title" "404 page"
 
