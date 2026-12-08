@@ -1,7 +1,8 @@
 /**
  * Centralized data loader — reads tracker data files, merges partitioned events,
  * validates everything through Zod schemas, and returns typed data object.
- * Supports locale parameter for i18n (tries data-{locale}/ first, falls back to data/).
+ * Supports locale parameter for i18n: data-{locale}/ is used only while it is a
+ * translation of the current English data (see locale-data.ts); otherwise data/.
  */
 import { z } from 'zod';
 import {
@@ -24,6 +25,7 @@ import {
 import type { Locale } from '../i18n/translations';
 import { aggregateTrackerData } from './geo-utils';
 import { loadAllTrackers } from './tracker-registry';
+import { isLocaleFileUsable, isTranslationCurrent, unwrapModule } from './locale-data';
 
 // ── Eagerly load all tracker data at build time ──
 const dataModules = import.meta.glob<{ default: unknown }>(
@@ -49,21 +51,40 @@ const localeEventModules = import.meta.glob<{ default: unknown }>(
   { eager: true },
 );
 
+// ── Locale freshness gate ──
+// A stale translation used to replace fresh English data unconditionally, so
+// es/pt pages (and the homepage's Spanish headline) froze in April 2026 while
+// the English moved on. Translations are now served only while they translate
+// the English that is live; the rule lives in locale-data.ts.
+const localeCurrentCache = new Map<string, boolean>();
+
+function isLocaleCurrent(slug: string, locale: Locale): boolean {
+  const cacheKey = `${slug}:${locale}`;
+  const cached = localeCurrentCache.get(cacheKey);
+  if (cached !== undefined) return cached;
+  const enMeta = unwrapModule(dataModules[`../../trackers/${slug}/data/meta.json`]);
+  const localeMeta = unwrapModule(localeDataModules[`../../trackers/${slug}/data-${locale}/meta.json`]);
+  const current = isTranslationCurrent(enMeta, localeMeta);
+  localeCurrentCache.set(cacheKey, current);
+  return current;
+}
+
 // ── Helper: get a data file for a specific tracker, with locale fallback ──
 function getTrackerData(slug: string, filename: string, locale?: Locale): unknown {
-  // Try locale-specific file first
-  if (locale && locale !== 'en') {
-    const localeKey = `../../trackers/${slug}/data-${locale}/${filename}`;
-    const localeMod = localeDataModules[localeKey];
+  const key = `../../trackers/${slug}/data/${filename}`;
+  const mod = dataModules[key];
+  const enData = mod ? unwrapModule(mod) : undefined;
+
+  // Locale-specific file only while it translates the current English
+  if (locale && locale !== 'en' && isLocaleCurrent(slug, locale)) {
+    const localeMod = localeDataModules[`../../trackers/${slug}/data-${locale}/${filename}`];
     if (localeMod) {
-      return 'default' in localeMod ? localeMod.default : localeMod;
+      const localeData = unwrapModule(localeMod);
+      if (isLocaleFileUsable(filename, enData, localeData)) return localeData;
     }
   }
   // Fall back to English
-  const key = `../../trackers/${slug}/data/${filename}`;
-  const mod = dataModules[key];
-  if (!mod) return undefined;
-  return 'default' in mod ? mod.default : mod;
+  return enData;
 }
 
 // ── Timeline assembly ──
@@ -77,8 +98,8 @@ function loadTimeline(slug: string, eraLabel?: string, locale?: Locale) {
   const eras = z.array(TimelineEraSchema).parse(timelineRaw ?? []);
 
   // Collect partitioned daily events for this tracker
-  // Use locale-specific events if available, otherwise English
-  const useLocaleEvents = locale && locale !== 'en';
+  // Use locale-specific events if available and current, otherwise English
+  const useLocaleEvents = !!locale && locale !== 'en' && isLocaleCurrent(slug, locale);
   const prefix = `../../trackers/${slug}/data-${locale}/events/`;
 
   // Also check English events as fallback
