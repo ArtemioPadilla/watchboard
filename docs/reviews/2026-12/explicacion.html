@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Watchboard por dentro</title>
+<meta name="claude:search" content="Explicación didáctica de la revisión técnica de Watchboard, un dashboard de noticias e inteligencia. Muestra el pipeline de noticias como una línea de metro con servicio interrumpido, con un interruptor entre el estado actual y el objetivo, gráficas de latencia, verificación de hechos, audiencia y el plan de 42 pull requests filtrable por oleada. Parecido a un informe de incidentes o un tablero de estado de servicio.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an incident review explained to its owner, plain and exact
+   IDEA a transit network status board: the news pipeline is a line, and service is cut at named stations
+   PICTURE the pipeline drawn as a metro line with a today/target switch; numbered disruptions explained beside it
+   COLOUR white ground, ink, vermilion for breaks, signal green for the target; night is the same on warm black
+   TYPE Sofia Sans Condensed 800 for signage + Instrument Sans for reading
+   LAYOUT finding across the top, the line full width under it with the status list beside; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#0b0b10,#f3efe9);--mute:light-dark(#55565e,#b3aca4);--rule:light-dark(#e2e2e6,#33292436);--soft:light-dark(#f4f4f6,#1d1613);--red:light-dark(#d6360f,#ff6b47);--green:light-dark(#00804c,#31d08b);--amber:light-dark(#a86400,#f0b347)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.4vw,58px);text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(28px,3.4vw,40px);text-wrap:balance;max-width:26ch}
+h3{font-size:22px}
+p{margin:.6em 0;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:19px;color:var(--mute);max-width:62ch}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:8px 10px;border-radius:6px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{background:var(--soft)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:0;border-top:2px solid var(--ink);margin-top:28px}
+.figs div{padding:14px 16px 6px 0;border-bottom:1px solid var(--rule)}
+.figs b{display:block;font:800 clamp(30px,3.6vw,42px)/1 "Sofia Sans Condensed",sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.red{color:var(--red)}.green{color:var(--green)}
+.line{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px;margin-top:26px;align-items:start}
+.toggle{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:3px;gap:3px;margin-top:22px}
+.toggle button{font:600 15px "Instrument Sans",sans-serif;border:0;border-radius:999px;padding:10px 18px;min-height:44px;background:none;color:var(--ink);cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:"Instrument Sans",sans-serif}
+.status{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.status li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.status i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.status b{display:block}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:22px}
+.day{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;margin:16px 0 8px}
+.day span{aspect-ratio:1;border-radius:2px;background:var(--soft);border:1px solid var(--rule)}
+.day span.on{background:var(--red);border-color:var(--red)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.bars{margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)}
+.row .lab{font-size:15px}
+.track{display:grid;gap:4px}
+.bar{height:14px;border-radius:2px;position:relative}
+.bar em{position:absolute;left:calc(100% + 8px);top:-3px;font-style:normal;font-size:13px;white-space:nowrap;color:var(--ink)}
+.bar.now{background:var(--red)}.bar.goal{background:var(--green)}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;margin-top:16px;max-width:520px}
+.dots span{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.dots span.err{background:var(--red)}.dots span.tier{background:var(--amber)}
+pre{background:var(--soft);border-radius:8px;padding:14px 16px;overflow-x:auto;font:13.5px/1.5 ui-monospace,Menlo,monospace;margin:10px 0}
+.lit{color:var(--red);font-weight:700}
+.funnel .row{grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em}
+.funnel .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card{border:1px solid var(--rule);border-radius:10px;padding:16px;background:var(--bg)}
+.quote{font:800 24px/1.15 "Sofia Sans Condensed",sans-serif;margin:8px 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);margin:2px 4px 2px 0;white-space:nowrap}
+.tag.dec{background:color-mix(in srgb,var(--amber) 22%,transparent)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.filters button{font:600 15px "Instrument Sans",sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.prs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.prs .card h3{font-size:19px;margin-bottom:6px}
+.prs .ids{font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+dl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:0 20px;margin:16px 0 0}
+dt{font-weight:600;padding:9px 0;border-bottom:1px solid var(--rule)}
+dd{margin:0;padding:9px 0;border-bottom:1px solid var(--rule)}
+.foot{font-size:14px;color:var(--mute);border-top:2px solid var(--ink)}
+@media(max-width:900px){.line{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
+@media(max-width:600px){.row{grid-template-columns:1fr}.funnel .row{grid-template-columns:minmax(0,1fr) 5em}.funnel .row .track{grid-column:1/-1;grid-row:2}dl{grid-template-columns:1fr}dt{border:0;padding-bottom:0}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0;display:flex;gap:12px}.stack td::before{content:attr(data-l);font-weight:600;min-width:7em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Secciones"><div class="wrap">
+<a href="#linea">La línea</a><a href="#reloj">El reloj</a><a href="#tiempos">Tiempos</a><a href="#ia">La IA</a><a href="#hechos">Los hechos</a><a href="#audiencia">Audiencia</a><a href="#sitio">El sitio</a><a href="#plan">El plan</a><a href="#decisiones">Decisiones</a><a href="#glosario">Glosario</a>
+</div></nav>
+
+<header class="band" id="linea"><div class="wrap">
+<h1>Todo sale en verde, pero la noticia no llega a tiempo</h1>
+<p class="lede">Revisión profunda de Watchboard, 7 de diciembre de 2026. Los 604 runs exitosos del último mes ocultan cuatro cortes en la línea por la que viaja una noticia, desde que se publica hasta que llega a tu sitio y a tus canales. Este documento los explica uno por uno y termina con el plan para repararlos.</p>
+<div class="figs">
+<div><b class="red">~4 h</b><span>de la publicación a la alerta en Telegram</span></div>
+<div><b class="red">12–20 h</b><span>hasta que el dato aparece en el tracker</span></div>
+<div><b>4 de 96</b><span>escaneos de 15 min que GitHub ejecutó el 6 dic</span></div>
+<div><b>18%</b><span>de 100 eventos verificados con un error de hecho</span></div>
+<div><b>23</b><span>personas suscritas (Telegram + Bluesky)</span></div>
+</div>
+<div class="toggle" role="group" aria-label="Estado de la línea">
+<button type="button" id="mNow" aria-pressed="true">Hoy</button>
+<button type="button" id="mGoal" aria-pressed="false">Objetivo</button>
+</div>
+<div class="line">
+<div class="fig" id="lineFig"><svg id="lineSvg" role="img" aria-label="Pipeline de noticias dibujado como línea de metro: fuentes, escaneo rápido, escaneo con IA, commit, deploy y sitio, con ramales a Telegram y al nightly. Los números marcan los cortes."></svg></div>
+<div><h3 id="statusTitle">Estado del servicio hoy</h3><ol class="status" id="status"></ol></div>
+</div>
+</div></header>
+
+<section class="band" id="reloj" style="background:var(--soft)"><div class="wrap">
+<h2>El reloj de GitHub dejó de dar la hora</h2>
+<div class="cols">
+<div>
+<p>El escaneo rápido (<em>light scan</em>) está programado cada 15 minutos: 96 veces al día. GitHub no garantiza los horarios programados y, cuando está saturado, los descarta. Para este repo los descarta casi todos.</p>
+<p>Cada cuadro es una ventana de 15 minutos del 6 de diciembre. Solo las rojas se ejecutaron: a las 00:22, 07:56, 16:47 y 23:01.</p>
+<div class="day" id="day" aria-label="96 ventanas de 15 minutos, 4 ejecutadas"></div>
+<div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+</div>
+<div>
+<p><b>Empeora mes a mes.</b> Ejecuciones por semana de las 672 programadas:</p>
+<div class="bars" id="weekly"></div>
+<p>El nightly de las 14:00 UTC arranca en promedio 7.7 h tarde. Mover el cron a otro minuto no ayudó en los casos documentados.</p>
+<p><b>La cura</b> ya está a medias en el repo: el Worker de Cloudflare <code>watchboard-push</code> tiene un cron propio cada 15 min. Si llama a la API <code>workflow_dispatch</code> de GitHub con un token que solo pueda disparar workflows (decisión D1), el escaneo vuelve a correr a tiempo.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="tiempos"><div class="wrap">
+<h2>De horas a minutos: lo que cambia al reparar la línea</h2>
+<p>Medianas medidas en 30 días de runs y commits, frente a las metas propuestas. La escala es logarítmica: cada marca multiplica por 10.</p>
+<div class="bars" id="lat"></div>
+<div class="key"><span><i style="background:var(--red)"></i>Hoy (medido)</span><span><i style="background:var(--green)"></i>Meta tras las oleadas 1 y 2</span></div>
+</div></section>
+
+<section class="band" id="ia" style="background:var(--soft)"><div class="wrap">
+<h2>La IA trabaja a ciegas y casi no investiga</h2>
+<div class="cols">
+<div>
+<h3>El prompt que nunca llegó completo</h3>
+<p>El escaneo con IA arma su instrucción con comandos de shell como <code>$(cat …)</code>, pero esa parte del workflow <b>no pasa por un shell</b>. El modelo recibe el comando escrito, no su resultado. Así se ve en el log real del job 145558049924:</p>
+<pre>SCHEMAS (do NOT read schemas.ts — use these directly):
+<span class="lit">$(cat /tmp/schemas-condensed.txt)</span>
+MEDIA (do NOT search the web for images):
+<span class="lit">$(cat /tmp/media-prefetch.json)</span>
+- NO future dates (today is <span class="lit">$(date -u +%Y-%m-%d)</span>)</pre>
+<p>Sin schema, sin configuración y sin fecha, el modelo escribe siempre en el archivo de hoy. Por eso "Trump amenaza con aranceles de 300%", del 5 de noviembre, entró fechado el 5 de diciembre.</p>
+</div>
+<div>
+<h3>El nightly busca poco y escribe "sin novedades"</h3>
+<div class="figs" style="margin-top:12px">
+<div><b>2</b><span>búsquedas web por tracker (mediana)</span></div>
+<div><b class="red">57%</b><span>de los runs no añaden nada</span></div>
+<div><b class="red">73%</b><span>de los KPIs live con más de 90 días</span></div>
+<div><b>98%</b><span>de la cuota semanal de Max usada el 6 dic</span></div>
+</div>
+<p>El prompt exige dos fuentes y una imagen verificada por evento, pero no pide un mínimo de búsqueda ni revisar los KPIs. Además se contradice: ordena usar la URL del artículo como miniatura y tres líneas después lo prohíbe. Así, 35% de las miniaturas son páginas web, no imágenes. Los contadores de días ("Day 255 — Nov 9") los escribía el modelo y nadie los actualiza: deben calcularse en código.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="hechos"><div class="wrap">
+<h2>Nada es inventado, pero uno de cada cinco eventos tiene un error</h2>
+<div class="cols">
+<div>
+<p>Se verificaron contra la web 100 eventos elegidos al azar de los últimos 60 días: 50 de conflictos y seguridad, y 50 de política, economía y ciencia. Ningún hecho de fondo es falso. Los errores son de detalle: fechas corridas, cifras infladas, una cita atribuida a otra persona.</p>
+<div class="dots" id="dots" role="img" aria-label="100 eventos: 74 correctos, 16 con error de hecho, 10 correctos pero con la fuente mal etiquetada"></div>
+<div class="key"><span><i style="background:color-mix(in srgb,var(--ink) 18%,transparent)"></i>74 correctos</span><span><i style="background:var(--red)"></i>16 con error de hecho</span><span><i style="background:var(--amber)"></i>10 con la fuente mal etiquetada</span></div>
+</div>
+<div>
+<h3>De dónde vienen los errores</h3>
+<table class="stack"><thead><tr><th>Patrón</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td data-l="Patrón">Google News como fuente única</td><td data-l="Ejemplo">Falla el 22–44% de las veces. Además, 263 fuentes literalmente llamadas "Google News" figuran como tier 1–2.</td></tr>
+<tr><td data-l="Patrón">Fecha de publicación en vez de fecha del hecho</td><td data-l="Ejemplo">Hasta 12 días de diferencia.</td></tr>
+<tr><td data-l="Patrón">Medios marcados como tier 1</td><td data-l="Ejemplo">Le Monde y Al Jazeera en tier 1, que es solo para fuentes oficiales.</td></tr>
+<tr><td data-l="Patrón">Duplicados</td><td data-l="Ejemplo">El ataque a Riad entró 3 veces y el F-16 en Ormuz 3 veces en dos días.</td></tr>
+<tr><td data-l="Patrón">Matices perdidos</td><td data-l="Ejemplo">"Cerca de 100 dólares" pasó a "superó 100 dólares".</td></tr>
+</tbody></table>
+<p>El validador actual no ve nada de esto porque <b>no lee la carpeta donde viven los eventos</b>. La solución es un linter que bloquee esas clases de error en cada evento nuevo, más una tabla fija de medios a tiers, para que el modelo deje de decidirlos.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="audiencia" style="background:var(--soft)"><div class="wrap">
+<h2>Unos 30 a 80 visitantes por semana, y casi nadie vuelve</h2>
+<div class="cols">
+<div class="funnel bars" id="aud"></div>
+<div>
+<p>No son cero, pero no hay una audiencia que regrese. La mayoría llega cuando una lista de herramientas OSINT nos menciona: un hilo en X en mayo y el boletín OSINTech en noviembre. Google solo indexa la portada.</p>
+<p><b>Dos de las tres vías de suscripción del sitio están rotas por el propio sitio.</b> La política de seguridad (CSP) no permite hablar con <code>push.watchboard.dev</code>, y el newsletter es un placeholder que guarda correos y nunca envía nada.</p>
+<p>La investigación de mercado coincide: los líderes (Liveuamap, DeepState) ganan por hábito, por su canal propio y por la verificación humana, no por el globo 3D. El hueco libre es el <b>contexto verificable después de la alerta, en varios temas y en español</b>. Y los despegues de este tipo de herramienta han llegado con una noticia enorme que las encontró ya listas.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="sitio"><div class="wrap">
+<h2>El sitio pesa demasiado y en español muestra datos de abril</h2>
+<div class="cols">
+<div>
+<h3>HTML de la página de Irán, comprimido</h3>
+<div class="bars" id="weight"></div>
+<p>La página de un tracker envía todos sus eventos dentro del HTML aunque muestre seis. Las versiones en otros idiomas usan una copia antigua de la página que inlinea además el mapa completo. El artefacto de deploy pesa 1.34 GB contra un límite de 1 GB, por ~13,000 imágenes OG generadas por evento.</p>
+</div>
+<div>
+<h3>Lo que ve un lector en español</h3>
+<div class="card">
+<span class="tag dec">Actualizado hace 238 días</span>
+<p class="quote">El titular de abril, como H1 de la página de Irán</p>
+<p>El cargador de datos prefiere el archivo traducido aunque tenga 8 meses. Los 57 trackers en español y los 57 en portugués van ~234 días atrás. Un navegador configurado en español ve titulares de abril <b>incluso en la portada inglesa</b>. La traducción semanal sale en verde sin publicar nada: valida todo o nada, y los archivos viejos siempre fallan.</p>
+</div>
+<p>Además: React tira un error de hidratación en cada visita móvil a la portada; el <em>canonical</em> de las páginas en otros idiomas apunta al inglés, así que Google las descarta; y la animación ignora <em>prefers-reduced-motion</em>.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="plan" style="background:var(--soft)"><div class="wrap">
+<h2>42 pull requests en cuatro oleadas que no se pisan</h2>
+<p>Cada PR agrupa issues que tocan los mismos archivos, y en una misma oleada ningún archivo tiene dos dueños: los PRs de una oleada pueden ir en paralelo con subagentes. Los marcados con D esperan una decisión tuya.</p>
+<div class="filters" role="group" aria-label="Filtrar por oleada" id="filters"></div>
+<div class="prs" id="prs"></div>
+<p style="margin-top:18px">El detalle completo de cada issue (contexto, archivos y "Hecho cuando") está en <code>docs/reviews/2026-12/issues.json</code>, y <code>file-issues.sh</code> los crea en GitHub. Por defecto solo muestra lo que haría.</p>
+</div></section>
+
+<section class="band" id="decisiones"><div class="wrap">
+<h2>Nueve decisiones que solo tú puedes tomar</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Decisión</th><th>Recomendación</th></tr></thead><tbody id="dec"></tbody></table></div>
+</div></section>
+
+<section class="band" id="glosario" style="background:var(--soft)"><div class="wrap">
+<h2>Glosario para leer el resto de la revisión</h2>
+<dl id="glo"></dl>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+<p>Fuentes: <code>docs/reviews/2026-12/</code> en la rama <code>ccr-c7738bd1-w0mscc</code>: README (resumen y backlog), <code>audits/*.md</code> (latencia, notificaciones, datos, frontend, código y CI, prompts, fact-check, subsistemas, accesibilidad y traducciones, audiencia) y <code>reports/</code> (investigación externa). Todas las cifras salen de esas auditorías; las estimaciones están marcadas como tales allí.</p>
+</div></footer>
+
+<script>
+{
+const PLAN = {"prs": [{"pr": "PR-01", "wave": 1, "title": "fix(scan): conservar el state del light scan y ventana desde lastScan", "issues": ["P-01", "P-04"], "decision": null}, {"pr": "PR-02", "wave": 1, "title": "fix(hourly-scan): renderizar prompts antes de Claude y validar suggestedSlug", "issues": ["AI-01", "S-01"], "decision": null}, {"pr": "PR-03", "wave": 1, "title": "fix(light-scan): fecha real de publicación, sin ítems zombi, timeouts", "issues": ["P-06", "P-07"], "decision": null}, {"pr": "PR-04", "wave": 1, "title": "fix(build): OG sin descargas remotas, artefacto < 1 GB, reintento ante exit 134", "issues": ["BX-01", "B-01", "B-02", "B-04"], "decision": null}, {"pr": "PR-05", "wave": 1, "title": "fix(csp): permitir push.watchboard.dev + test", "issues": ["C-01"], "decision": null}, {"pr": "PR-06", "wave": 1, "title": "fix(home): error de hidratación #418 en móvil", "issues": ["F-02"], "decision": null}, {"pr": "PR-07", "wave": 1, "title": "fix(i18n): no servir traducciones más viejas que el inglés", "issues": ["T-01"], "decision": null}, {"pr": "PR-08", "wave": 1, "title": "fix(translate): validar y publicar por tracker, hashes por idioma", "issues": ["T-02"], "decision": null}, {"pr": "PR-09", "wave": 1, "title": "feat(meta): dayCount/dateline deterministas; lastUpdated y digest solo con cambios reales", "issues": ["E4-01", "AI-04"], "decision": null}, {"pr": "PR-10", "wave": 1, "title": "fix(pages): /videos y /vote leen su JSON desde la ruta correcta", "issues": ["V-02"], "decision": null}, {"pr": "PR-11", "wave": 2, "title": "feat(worker): scheduler externo vía workflow_dispatch, /cron autenticado, deploy desde CI", "issues": ["P-02", "C-03"], "decision": "D1"}, {"pr": "PR-12", "wave": 2, "title": "fix(scan): traspaso real light → heavy (#376)", "issues": ["P-03"], "decision": null}, {"pr": "PR-13", "wave": 2, "title": "feat(lint): linter de eventos nuevos y tabla fija de tiers", "issues": ["AI-05", "AI-06", "E4-03"], "decision": null}, {"pr": "PR-14", "wave": 2, "title": "fix(prompts): nightly reescrito (búsqueda mínima, KPIs, salida estructurada)", "issues": ["AI-02", "E4-02", "AI-08", "AI-09"], "decision": null}, {"pr": "PR-15", "wave": 2, "title": "fix(media): thumbnails que sean imágenes y del tamaño correcto", "issues": ["E4-05"], "decision": null}, {"pr": "PR-16", "wave": 2, "title": "chore(telegram): recablear o retirar telegram-notify", "issues": ["P-12"], "decision": null}, {"pr": "PR-17", "wave": 2, "title": "fix(deploy): seed e init disparan deploy", "issues": ["B-03"], "decision": null}, {"pr": "PR-18", "wave": 2, "title": "chore(self-review): rotación que avanza y dedupe por fingerprint", "issues": ["O-04"], "decision": null}, {"pr": "PR-19", "wave": 2, "title": "chore(triage): podar particiones semanales", "issues": ["H-02"], "decision": null}, {"pr": "PR-20", "wave": 2, "title": "fix(video): sin titulares repetidos/viejos, volumen normalizado, pista es", "issues": ["V-01", "V-03", "V-04"], "decision": null}, {"pr": "PR-21", "wave": 3, "title": "feat(alerts): alerts.json en vivo desde el Worker", "issues": ["P-08"], "decision": "D1"}, {"pr": "PR-22", "wave": 3, "title": "fix(scan): logging honesto y decisiones del heavy en el triage log", "issues": ["P-09"], "decision": null}, {"pr": "PR-23", "wave": 3, "title": "feat(scan): fixture etiquetado para scoring y ruteo", "issues": ["P-11"], "decision": null}, {"pr": "PR-24", "wave": 3, "title": "feat(alerts): texto público con fuente y tier, también a Bluesky", "issues": ["C-05", "P-10"], "decision": null}, {"pr": "PR-25", "wave": 3, "title": "fix(prompts): hourly act y triage reescritos", "issues": ["AI-03"], "decision": null}, {"pr": "PR-26", "wave": 3, "title": "perf(tracker): HTML < 300 KB gz y páginas de idioma con Loader", "issues": ["F-01"], "decision": null}, {"pr": "PR-27", "wave": 3, "title": "fix(seo): canonical/hreflang por idioma, sitemap con lastmod, 404, noindex de delgados", "issues": ["F-03", "F-09", "E6-03"], "decision": null}, {"pr": "PR-28", "wave": 3, "title": "fix(i18n): idioma desde la URL, literales a t(), español consistente, purga", "issues": ["T-03", "T-04", "T-05", "T-06"], "decision": null}, {"pr": "PR-29", "wave": 3, "title": "fix(a11y): tour, paneles y reduced-motion", "issues": ["A11Y-01", "A11Y-02", "A11Y-03"], "decision": null}, {"pr": "PR-30", "wave": 3, "title": "fix(a11y): feed, contraste, nombres accesibles, skip link y gate de axe", "issues": ["A11Y-04", "A11Y-05", "A11Y-06", "A11Y-07"], "decision": null}, {"pr": "PR-31", "wave": 3, "title": "fix(social): aprobación segura, presupuesto por plataforma, juez, recuperar slots", "issues": ["SC-01", "SC-02", "SC-03", "SC-04", "C-08", "C-06", "AI-10"], "decision": null}, {"pr": "PR-32", "wave": 3, "title": "fix(mcp): ruta de datos en producción, smoke test, respuestas acotadas", "issues": ["M-01", "M-02"], "decision": null}, {"pr": "PR-33", "wave": 3, "title": "feat(lifecycle): Prune que funciona y new_tracker como borrador", "issues": ["E7-02", "E7-04"], "decision": "D9"}, {"pr": "PR-34", "wave": 4, "title": "refactor(scan): un solo workflow de scan (ADR)", "issues": ["P-05"], "decision": null}, {"pr": "PR-35", "wave": 4, "title": "feat(trust): metodología, correcciones y etiqueta de IA en todas las superficies", "issues": ["E6-01", "E6-02"], "decision": "D4"}, {"pr": "PR-36", "wave": 4, "title": "feat(metrics): SLO de latencia, audiencia, canary de entrega y guardia de cuota", "issues": ["O-01", "AUD-03", "O-03", "AI-07"], "decision": null}, {"pr": "PR-37", "wave": 4, "title": "fix(data): corregir tiers históricos y verificar afirmaciones de alto impacto", "issues": ["E4-04", "E4-09"], "decision": null}, {"pr": "PR-38", "wave": 4, "title": "security: sin skip-permissions, inputs vía env, dependencias", "issues": ["S-02", "S-03", "S-04"], "decision": null}, {"pr": "PR-39", "wave": 4, "title": "fix(frontend): globo con geografía, LCP, analytics respetuoso, detalles de UI", "issues": ["F-06", "F-07", "F-08", "F-10"], "decision": "D8"}, {"pr": "PR-40", "wave": 4, "title": "chore: higiene, docs y conflictos de métricas", "issues": ["H-01", "H-03", "H-05", "H-04"], "decision": null}, {"pr": "PR-41", "wave": 2, "title": "chore(trackers): archivar trackers terminados", "issues": ["E7-01"], "decision": "D6"}, {"pr": "PR-42", "wave": 2, "title": "fix(newsletter): proveedor real o retirar /newsletter", "issues": ["C-02"], "decision": "D3"}, {"pr": "PR-43", "wave": 1, "title": "fix(data): IDs de evento duplicados hacen fallar el build", "issues": ["BX-02"], "decision": null}, {"pr": "PR-44", "wave": 2, "title": "test(ci): gates que corren, e2e estable, tests live y e2e contra dist", "issues": ["BX-04", "BX-05", "BX-06", "BX-07"], "decision": null}, {"pr": "PR-45", "wave": 2, "title": "fix(docker): imagen ligera y compose que arranca", "issues": ["BX-03"], "decision": null}], "titles": {"P-01": "Dejar de borrar el state del light scan", "P-02": "Scheduler externo: el Worker llama a workflow_dispatch", "P-03": "Traspaso real light → heavy (#376)", "P-04": "Ventana del heavy scan: desde lastScan, no 2 h fijas", "P-05": "Unificar light y heavy en un solo workflow", "P-06": "Fecha real de publicación y fin de los ítems zombi", "P-07": "Timeouts en todos los fetch del scan", "P-08": "alerts.json en vivo sin rebuild", "P-09": "Logging honesto en el scan", "P-10": "Alerta del light scan también a Bluesky", "P-11": "Revisar el scoring y el ruteo", "P-12": "Quitar o recablear telegram-notify.yml", "B-01": "Bajar el artefacto de Pages por debajo de 1 GB", "B-02": "Renderizar OG en un proceso hijo", "B-03": "Disparar el deploy desde seed-tracker.yml e init-tracker.yml", "B-04": "Reintentar el build una vez ante exit 134", "C-01": "Permitir push.watchboard.dev en la CSP", "C-02": "Newsletter: integrar o retirar", "C-03": "Autenticar POST /cron del Worker y desplegarlo desde CI", "C-04": "Decidir X", "C-05": "Texto público de alertas", "C-06": "Perfil y posts de Bluesky", "C-08": "Posters que recuperen slots perdidos", "E4-01": "Calcular dayCount, dateline y \"Days of Conflict\" en build", "E4-02": "Los KPIs se re-verifican o se marcan como viejos", "E4-03": "Que check-source-tiers.ts revise de verdad", "E4-04": "Corregir los tiers y resolver los redirects de Google News", "E4-05": "Thumbnails que sean imágenes", "E4-09": "Verificación de afirmaciones de alto impacto", "F-01": "HTML del tracker < 300 KB gz", "F-02": "Arreglar React #418 en el home móvil", "F-03": "Canonical y hreflang con locale", "F-06": "El globo del tracker con geografía", "F-07": "LCP del home < 2.5 s en desktop", "F-08": "Analytics con respeto al usuario", "F-09": "Sitemap y SEO técnico", "F-10": "Detalles de UI pendientes de junio", "E6-01": "Etiqueta de IA en cada superficie", "E6-02": "Páginas de metodología y de correcciones", "E6-03": "noindex para trackers delgados", "E7-01": "Archivar trackers muertos", "E7-02": "Arreglar Prune", "E7-03": "Crear trackers para historias grandes ausentes", "E7-04": "new_tracker como borrador con compuerta humana", "S-01": "Validar suggestedSlug y no interpolarlo en el shell", "S-02": "Quitar --dangerously-skip-permissions del triage", "S-03": "Inputs de workflow_dispatch vía env", "S-04": "Dependencias", "O-01": "Medir la latencia y la ventaja de detección", "O-03": "Canary de entrega real, no solo de credenciales", "O-04": "Self-review que avance y que alguien lea", "D-01": "Posicionamiento", "D-02": "Apostar por el español y LatAm: trackers de México (seguridad, Sheinbaum, cárteles) y LatAm al día, en español real. Canales de la región: **WhatsApp Channels, YouTube Shorts y TikTok** (Telegram, Bluesky y X apenas pesan ahí). Los posts de video ya se generan; falta publicarlos en esos canales (los adaptadores de Meta e Instagram ya existen como stub).", "D-03": "Preparar el \"momento shock\": tener plantillas listas para abrir un tracker en menos de 6 h cuando estalle algo grande, porque así despegaron Flightradar24, Liveuamap, OWID y World Monitor. Requiere E7-04 y P-05.", "D-04": "Lanzamiento en comunidades con texto **escrito a mano**: r/OSINT exige código público y prohíbe textos de IA y marketing, y los borradores de docs/launch-posts.md (emoji, \"AI-powered\") son justo lo que esas reglas eliminan. Show HN con una demo concreta (por ejemplo, la página de latencia de O-01) y no un listado de features.", "D-05": "Embeds para periodistas y bloggers (ya existe embed/[tracker]): documentarlos y ofrecerlos a medios en español.", "H-01": "Borrar los archivos sueltos de la raíz (probe*.ts, repro*.mjs, test-{collision-scan,geoparse,uk}.ts, *-simulation-*.txt) y los scripts sin uso: post-social.ts, generate-social-drafts.ts, generate-social-preview.ts, generate-header-image.ts, generate-profile-image.ts, cleanup-trash-thumbnails.ts y generate-artemis-trajectory.ts. generate-hook.ts y generate-stat-card.ts hay que cablearlos o dejar de describirlos como vivos. Hecho cuando el grep de referencias sale vacío y los tests pasan.", "H-02": "Podar las particiones del triage-log a 8 semanas (src/lib/triage-log.ts) y no servir state.json (470 KB) públicamente. Hoy pesan 28 MB y crecen unos 2 MB por semana.", "H-03": "Actualizar la documentación. En CLAUDE.md: 125 → 134 trackers, \"Astro 5\" → 7, y las descripciones de generate-stat-card/generate-hook. En TECH_DEBT.md: TD-014.", "H-04": "Escribir un ADR sobre la historia del repo: 556 MiB de los 775 MiB son public/_hourly, más 139 MiB de MP4. Decidir si mover los logs fuera de git (artefactos, R2 o una rama huérfana). **No reescribir historia sin una decisión explícita.**", "H-05": "public/_metrics/index.json provoca el 70% de los conflictos de push en la matriz act. Hacer que cada job escriba su propio archivo y que el finalize los agregue.", "AI-01": "Los prompts reciben $(…) literal", "AI-02": "Reescribir el prompt del nightly", "AI-03": "Reescribir los prompts del hourly act y del triage", "AI-04": "Sacar del modelo lo determinista (R1 y R3)", "AI-05": "Linter de eventos nuevos (R4)", "AI-06": "Tabla fija medio → tier", "AI-07": "Guardia de cuota (R9)", "AI-08": "Extender el normalizador de enums a timeline.json (R5) y prohibir agentes en background en todos los prompts (R10)", "AI-09": "Un solo vars.CLAUDE_MODEL en los 9 workflows (R8)", "AI-10": "Cola social: prompt de 90 KB con reglas muertas (memes, fr/pt), un juez que se califica a sí mismo y digests huecos (R11 + subsistemas S-d)", "T-01": "Dejar de servir traducciones viejas (T1)", "T-02": "Desbloquear translate-data.yml (T2 + T3)", "T-03": "Purgar las copias inglesas disfrazadas de traducción y añadir un check en CI (T4 + T5)", "T-04": "Prompt de traducción con glosario, sentence case, datelines y formato numérico (T6)", "T-05": "Idioma de la UI desde la URL y literales a t() (T7 + T8; fusiona F-04)", "T-06": "Español neutro/mexicano consistente en la UI (T9)", "A11Y-01": "Un solo diálogo en el tour con trampa de foco correcta y fondo inert (A1; fusiona F-05)", "A11Y-02": "Foco en los paneles de alertas y dossier, y dossier abrible desde el teclado (A2)", "A11Y-03": "Respetar prefers-reduced-motion y añadir un botón de pausa (A3)", "A11Y-04": "Quitar el nested-interactive del feed: 134 casos (A4)", "A11Y-05": "Contraste (A5)", "A11Y-06": "Nombres accesibles, <h1> en el globo y objetivos táctiles (A6 + A8)", "A11Y-07": "Skip link funcional (A7) y gate de axe en CI con baseline (A9)", "V-01": "Deduplicar titulares en una ventana ≥ 14 días y basar noveltyBonus en el titular (V-a); excluir titulares viejos o negativos del progress (V-b)", "V-02": "/videos/ y /vote/ están vacíos en producción por la ruta del JSON (V-c + T-c)", "V-03": "Normalizar el volumen a −14 LUFS (hoy −25) (V-d)", "V-04": "Publicar la narración en español o dejar de generarla (V-e + T10) y decidir Meta/YouTube (V-f)", "SC-01": "Que \"Approve\" deje de sobrescribir la cola (S-a)", "SC-02": "Pedir un PAT con scopes mínimos en la UI y noindex en /social/ (S-b)", "SC-03": "Presupuesto por plataforma: Bluesky gasta hoy el presupuesto de X (S-c)", "SC-04": "Juez independiente o quitar el score (S-d); weekly digest publicable (S-e)", "VT-01": "Decidir si se mantiene /vote (T-a)", "BX-01": "Quitar la descarga remota de miniaturas del OG por tracker", "BX-02": "Fallar el build ante IDs de evento duplicados y deduplicar los 196 actuales", "BX-03": "Imagen Docker usable: COPY --chown, tmpfs con uid=101,gid=101 y smoke test en modo read-only", "BX-04": "Volver a ejecutar los gates de CI", "BX-05": "Estabilizar dossier.spec.ts:50", "BX-06": "Tests live con User-Agent identificable y ejecución semanal no bloqueante", "BX-07": "Playwright contra el dist construido, con su CSP de hashes", "M-01": "La ruta de producción (npm run build && npm start) devuelve vacío porque busca los datos en otro directorio; añadir un smoke test en CI (M-a + M-b)", "M-02": "Respuestas acotadas (get_breaking_news devuelve 305k caracteres y list_trackers llega truncado a mitad del JSON), search_events ordenado por fecha y README correcto (M-c, M-d, M-e)", "AUD-01": "Revisar PostHog y Cloudflare Web Analytics: visitantes únicos semanales sin bots, referrers del 19–26 de noviembre y retención a 7 y 30 días", "AUD-02": "Dar de alta Search Console y Bing Webmaster y enviar los sitemaps (fusiona D-06)", "AUD-03": "Guardar a diario el tráfico de GitHub (se pierde a los 14 días) y publicar audience.json con totales (fusiona O-02); llenar utmClicks o eliminarlo"}};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- the line ---------- */
+const ST = [
+ {id:'src', name:'Fuentes', sub:'RSS y redes', c:0, r:0},
+ {id:'light', name:'Light scan', sub:'palabras clave', c:1, r:0},
+ {id:'ia', name:'Scan con IA', sub:'triage + act', c:2, r:0},
+ {id:'commit', name:'Commit', sub:'datos en main', c:3, r:0},
+ {id:'deploy', name:'Deploy', sub:'GitHub Pages', c:4, r:0},
+ {id:'site', name:'Sitio', sub:'watchboard.dev', c:5, r:0},
+ {id:'tg', name:'Telegram', sub:'alertas', c:1, r:-1},
+ {id:'night', name:'Nightly', sub:'14:00 UTC', c:2.5, r:1}
+];
+const SEG = [
+ {n:1, a:'src', b:'light'},
+ {n:2, a:'light', b:'tg'},
+ {n:3, a:'light', b:'ia'},
+ {n:4, a:'ia', b:'commit'},
+ {n:5, a:'night', b:'commit'},
+ {n:6, a:'commit', b:'deploy'},
+ {n:7, a:'deploy', b:'site'},
+ {n:8, a:'tg', b:'site', via:'top'}
+];
+const TXT = {
+ now: {
+  1:['bad','Corre ~3 veces al día, no 96','GitHub descarta casi todos los horarios programados. Hueco típico entre runs: 7 h.'],
+  2:['bad','Alerta en ~4 h, y solo para el 1.7% de los candidatos','Texto público con el slug y el score internos; fuentes tier 4 salen como "Breaking".'],
+  3:['bad','Corte total: lo detectado no llega a la IA','El archivo de traspaso está en .gitignore. 0 de 649 URLs llegaron a un evento.'],
+  4:['bad','Ventana de 2 h, tope de 30 y prompt roto','Con runs cada ~9 h solo cubre el 20% del tiempo, y el modelo recibe $(cat …) literal.'],
+  5:['bad','Arranca 7.7 h tarde y busca poco','Mediana de 2 búsquedas por tracker; el 57% de los runs no añade nada.'],
+  6:['ok','17 minutos','Este tramo funciona bien.'],
+  7:['bad','1.34 GB contra un límite de 1 GB','Funciona porque GitHub lo tolera; ya causó timeouts. 4 builds crashearon generando imágenes.'],
+  8:['bad','Las alertas esperan otro deploy: 200 min','deploy.yml ignora public/_hourly, así que alerts.json espera a que algo más se despliegue.']
+ },
+ goal: {
+  1:['good','Cada 15 min, a tiempo','El Worker de Cloudflare dispara workflow_dispatch (decisión D1).'],
+  2:['good','≤ 20 min, también a Bluesky','Texto con fuente y tier; tier 4 va a la cola, no al público.'],
+  3:['good','Traspaso real por main','pending-candidates.json se commitea y se consume.'],
+  4:['good','Desde el último scan, con el prompt renderizado','Sin tope ciego; el linter rechaza fechas viejas, duplicados y tiers falsos.'],
+  5:['good','KPIs y fuentes revisados','Salida estructurada; alerta si busca poco.'],
+  6:['good','17 minutos','Sin cambios.'],
+  7:['good','Menos de 900 MB','Imágenes OG solo para eventos recientes; render en un proceso aislado.'],
+  8:['good','≤ 20 min sin rebuild','alerts.json servido desde el KV del Worker.']
+ }
+};
+let mode = 'now';
+const svg = document.getElementById('lineSvg');
+const fig = document.getElementById('lineFig');
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function drawLine(){
+  const W = fig.clientWidth, vertical = W < 560;
+  const cols = 5.6, H = vertical ? 620 : 360;
+  fig.style.minHeight = H + 'px';
+  const P = {};
+  for (const s of ST){
+    if (!vertical){ P[s.id] = {x: 50 + (W - 110) * s.c / cols, y: H/2 + s.r * 120}; }
+    else { P[s.id] = {x: W*0.28 + s.r * W*0.28 + (s.id==='night'?0:0), y: 40 + (H - 80) * s.c / cols}; }
+  }
+  if (vertical){ P.tg.x = W*0.72; P.night.x = W*0.72; }
+  const col = {bad:'var(--red)', ok:'var(--ink)', good:'var(--green)'};
+  let g = '';
+  for (const s of SEG){
+    const t = TXT[mode][s.n], A = P[s.a], B = P[s.b];
+    let d;
+    if (s.via === 'top'){
+      d = vertical ? `M${A.x},${A.y} L${A.x},${B.y} L${B.x},${B.y}` : `M${A.x},${A.y} L${B.x},${A.y} L${B.x},${B.y}`;
+    } else if (vertical){ d = `M${A.x},${A.y} L${A.x},${B.y} L${B.x},${B.y}`; if (A.x===B.x) d=`M${A.x},${A.y} L${B.x},${B.y}`; }
+    else { d = `M${A.x},${A.y} L${A.x},${B.y} L${B.x},${B.y}`; if (A.y===B.y) d=`M${A.x},${A.y} L${B.x},${B.y}`; }
+    const dash = t[0]==='bad' ? 'stroke-dasharray="2 9"' : '';
+    g += `<path d="${d}" fill="none" stroke="${col[t[0]]}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" ${dash} id="seg${s.n}"/>`;
+  }
+  for (const s of SEG){
+    const t = TXT[mode][s.n], A = P[s.a], B = P[s.b];
+    let mx, my;
+    if (s.via==='top'){ if(vertical){mx=A.x+ (B.x-A.x)/2; my=B.y;} else {mx=(A.x+B.x)/2; my=A.y;} }
+    else if (A.y===B.y){ mx=(A.x+B.x)/2; my=A.y; } else if (A.x===B.x){ mx=A.x; my=(A.y+B.y)/2; } else { mx = vertical? (A.x+B.x)/2 : A.x; my = vertical? B.y : (A.y+B.y)/2; }
+    g += `<circle cx="${mx}" cy="${my}" r="13" fill="${col[t[0]]}"/><text x="${mx}" y="${my+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" style="stroke:none">${s.n}</text>`;
+  }
+  for (const s of ST){
+    const p = P[s.id];
+    g += `<circle cx="${p.x}" cy="${p.y}" r="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>`;
+    const below = !vertical && s.r >= 0 && s.id!=='night' ? 1 : 0;
+    let tx = p.x, ty = below ? p.y + 34 : p.y - 26, anchor = 'middle';
+    if (vertical){ tx = p.x + (s.r ? -18 : 18); ty = p.y + 5; anchor = s.r ? 'end' : 'start'; if (s.id==='tg'||s.id==='night'){tx=p.x+18;anchor='start';ty=p.y-16;} }
+    if (!vertical && s.id==='night'){ ty = p.y + 34; }
+    if (!vertical && s.id==='tg'){ ty = p.y - 22; }
+    g += `<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="15" font-weight="700" fill="var(--ink)">${esc(s.name)}</text>`;
+    g += `<text x="${tx}" y="${ty+17}" text-anchor="${anchor}" font-size="13" fill="var(--mute)">${esc(s.sub)}</text>`;
+  }
+  if (!reduce){
+    const A = P.src, L = P.light, I = P.ia, S = P.site;
+    const path = mode==='now'
+      ? (vertical ? `M${A.x},${A.y} L${L.x},${L.y} L${L.x},${(L.y+I.y)/2}` : `M${A.x},${A.y} L${L.x},${L.y} L${(L.x+I.x)/2},${L.y}`)
+      : `M${A.x},${A.y} L${S.x},${S.y}`;
+    g += `<circle r="8" fill="var(--amber)"><animateMotion dur="${mode==='now'?4:6}s" repeatCount="indefinite" path="${path}"/></circle>`;
+  }
+  svg.innerHTML = g;
+}
+function renderStatus(){
+  document.getElementById('statusTitle').textContent = mode==='now' ? 'Estado del servicio hoy' : 'Estado tras las oleadas 1 y 2';
+  const col = {bad:'var(--red)', ok:'var(--ink)', good:'var(--green)'};
+  document.getElementById('status').innerHTML = SEG.map(s => { const t = TXT[mode][s.n];
+    return `<li><i style="background:${col[t[0]]}">${s.n}</i><div><b>${esc(t[1])}</b>${esc(t[2])}</div></li>`; }).join('');
+}
+function setMode(m){ mode = m; document.getElementById('mNow').setAttribute('aria-pressed', m==='now'); document.getElementById('mGoal').setAttribute('aria-pressed', m==='goal'); drawLine(); renderStatus(); }
+document.getElementById('mNow').addEventListener('click', () => setMode('now'));
+document.getElementById('mGoal').addEventListener('click', () => setMode('goal'));
+const roLine = new ResizeObserver(drawLine); roLine.observe(fig);
+renderStatus();
+
+/* ---------- the clock ---------- */
+const on = new Set([1, 31, 67, 92]);
+document.getElementById('day').innerHTML = Array.from({length:96}, (_, i) => `<span class="${on.has(i)?'on':''}" title="${String(Math.floor(i/4)).padStart(2,'0')}:${String(i%4*15).padStart(2,'0')}"></span>`).join('');
+const WK = [['Julio', 99], ['Septiembre', 51], ['Noviembre', 28]];
+document.getElementById('weekly').innerHTML = WK.map(([l, v]) => `<div class="row"><span class="lab">${l}</span><div class="track"><div class="bar now" style="width:${v/672*100}%"><em>${v} de 672</em></div></div></div>`).join('');
+
+/* ---------- latency (log scale, minutes) ---------- */
+const LAT = [
+ ['Publicación → detección', 228, '3.8 h', 15, '15 min'],
+ ['Publicación → alerta', 240, '~4 h', 20, '20 min'],
+ ['Alerta visible en el sitio', 200, '200 min', 20, '20 min'],
+ ['Publicación → dato en tracker', 960, '12–20 h', 90, '90 min'],
+ ['Tema nuevo → tracker', 2130, '35.5 h', 360, '6 h']
+];
+const lw = m => Math.log10(m) / Math.log10(3000) * 82;
+document.getElementById('lat').innerHTML = LAT.map(([l, a, at, b, bt]) =>
+  `<div class="row"><span class="lab">${l}</span><div class="track"><div class="bar now" style="width:${lw(a)}%"><em>${at}</em></div><div class="bar goal" style="width:${lw(b)}%"><em>${bt}</em></div></div></div>`).join('');
+
+/* ---------- dots ---------- */
+document.getElementById('dots').innerHTML = Array.from({length:100}, (_, i) => `<span class="${i<16?'err':i<26?'tier':''}"></span>`).join('');
+
+/* ---------- audience ---------- */
+const AUD = [
+ ['Visitantes web por semana', 80, '30–80', 'estimado'],
+ ['Visitantes del repo (14 días)', 22, '22', ''],
+ ['Seguidores en Bluesky', 16, '16', ''],
+ ['Miembros en Telegram', 7, '7', ''],
+ ['Suscriptores RSS (Feedly)', 0, '0', ''],
+ ['Suscriptores push', 0, '0', 'bloqueado por CSP'],
+ ['Correos enviados (newsletter)', 0, '0', 'placeholder'],
+ ['Posts en X desde abril', 0, '0', '']
+];
+document.getElementById('aud').innerHTML = AUD.map(([l, v, t, note]) =>
+  `<div class="row"><span class="lab">${l}${note?` <span class="tag">${note}</span>`:''}</span><div class="track"><div class="bar ${v?'now':''}" style="width:${Math.max(v/80*100, v?2:0)}%;background:${v?'var(--ink)':'transparent'}"></div></div><span class="n">${t}</span></div>`).join('');
+
+/* ---------- weight ---------- */
+const WT = [['Inglés', 1.08], ['Español', 2.8], ['Meta', 0.3]];
+document.getElementById('weight').innerHTML = WT.map(([l, v]) =>
+  `<div class="row"><span class="lab">${l}</span><div class="track"><div class="bar ${l==='Meta'?'goal':'now'}" style="width:${v/2.8*80}%"><em>${v} MB</em></div></div></div>`).join('');
+
+/* ---------- plan ---------- */
+const prsEl = document.getElementById('prs'), filEl = document.getElementById('filters');
+const WN = {1:'Oleada 1 · P0', 2:'Oleada 2', 3:'Oleada 3', 4:'Oleada 4'};
+let wave = 1;
+function renderPRs(){
+  filEl.innerHTML = [0,1,2,3,4].map(w => `<button type="button" data-w="${w}" aria-pressed="${w===wave}">${w? WN[w] : 'Todas'} (${PLAN.prs.filter(p => !w || p.wave===w).length})</button>`).join('');
+  prsEl.innerHTML = PLAN.prs.filter(p => !wave || p.wave===wave).map(p =>
+    `<article class="card"><h3>${esc(p.pr)} · ${esc(p.title.replace(/^[a-z]+(\([^)]*\))?: /,''))}</h3>
+     <div class="ids">${p.issues.map(i => `<span class="tag" title="${esc(PLAN.titles[i]||'')}">${esc(i)}</span>`).join('')}${p.decision?`<span class="tag dec">espera ${esc(p.decision)}</span>`:''}</div>
+     <p style="margin:.5em 0 0;font-size:14px;color:var(--mute)">${p.issues.map(i => esc(PLAN.titles[i]||i)).join(' · ')}</p></article>`).join('');
+}
+filEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; wave = +b.dataset.w; renderPRs(); });
+renderPRs();
+
+/* ---------- decisions ---------- */
+const DEC = [
+ ['D1','Token para que el Worker dispare los escaneos','PAT con solo "Actions: write", 90 días de expiración, guardado como secret del Worker'],
+ ['D2','¿Qué hacer con X?','Verificar credenciales; si no vas a aprobar posts cada semana, apagarlo'],
+ ['D3','Newsletter','Retirarlo hasta tener audiencia: hoy guarda correos que nunca usa'],
+ ['D4','Etiquetado de IA y responsable editorial','Etiquetar todo ya; nombrar editor solo si revisarás de verdad, nunca inventar un autor'],
+ ['D5','Locales es y pt','Español sí, es tu ventaja; evaluar retirar portugués'],
+ ['D6','Archivar trackers terminados','Aprobar la lista de 11 (biolab, Pakistán KP, sismo Venezuela…)'],
+ ['D7','Posicionamiento','Contexto verificable después de la alerta, multi-tema y en español'],
+ ['D8','Analytics y consentimiento','Sin grabación de sesiones por defecto y respetar Do Not Track'],
+ ['D9','Creación automática de trackers','Que la IA cree borradores y tú los apruebes en un issue']
+];
+document.getElementById('dec').innerHTML = DEC.map(([i, d, r]) => `<tr><td data-l="ID"><b>${i}</b></td><td data-l="Decisión">${d}</td><td data-l="Recomendación">${r}</td></tr>`).join('');
+
+/* ---------- glossary ---------- */
+const GLO = [
+ ['Light scan','Escaneo rápido sin IA: lee RSS, Bluesky y Telegram, puntúa por palabras clave y manda alertas. Debería correr cada 15 min.'],
+ ['Scan con IA (heavy / hourly)','Claude decide qué candidatos actualizan qué tracker y escribe los eventos. Programado cada 6 h.'],
+ ['Nightly','Actualización diaria de todos los trackers con investigación web de Claude.'],
+ ['Cron vs workflow_dispatch','El cron es el horario que GitHub "intenta" cumplir; workflow_dispatch es una orden directa por API que se ejecuta de inmediato.'],
+ ['Worker de Cloudflare','Programa pequeño en la red de Cloudflare. El tuyo ya maneja las notificaciones push y tiene su propio reloj.'],
+ ['CSP','Lista de dominios con los que el navegador permite hablar a la página. Si falta uno, la petición se bloquea en silencio.'],
+ ['Hidratación','Cuando React toma el HTML ya renderizado y lo vuelve interactivo. Si el HTML no coincide, lo tira y lo rehace (error #418).'],
+ ['Canonical','Etiqueta que le dice a Google cuál es la versión "oficial" de una página. Apuntar al inglés esconde las demás.'],
+ ['Tier de fuente','La escala del producto: 1 oficial, 2 medio grande, 3 institucional, 4 no verificado. Un agregador como Google News nunca debería pasar de 4.'],
+ ['Artefacto de Pages','El paquete con todo el sitio que se sube a GitHub Pages en cada deploy; el límite es 1 GB.'],
+ ['Prompt','La instrucción que recibe Claude. Si llega con texto sin expandir, el modelo trabaja sin la información que se le quiso dar.'],
+ ['Oleada','Grupo de PRs que no comparten archivos y pueden hacerse en paralelo con subagentes.']
+];
+document.getElementById('glo').innerHTML = GLO.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('');
+}
+</script>
+</body>
+</html>
