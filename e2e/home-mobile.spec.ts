@@ -174,16 +174,14 @@ test.describe('home mobile 360x740 pt error pill', () => {
   });
 });
 
-// Spec open question 2, pinned so fr-FR above cannot hide it: /fr/ with an
-// English browser and no saved preference hydrates to English today
-// (CommandCenter.tsx:301 ignores initialLocale). If the owner decides to fix
-// it, this test fails; invert it (expect /DIRECT/) in the same PR.
-test.describe('home mobile /fr/ with an en-US browser (current behaviour)', () => {
+// Spec open question 2, settled by #542 (T-05): the UI language comes from the
+// URL, so /fr/ stays French even for an English browser with no saved choice.
+test.describe('home mobile /fr/ with an en-US browser', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'en-US' });
-  test('hydrates to English', async ({ page }) => {
+  test('stays French after hydration', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
     await page.goto('./fr/', { waitUntil: 'load' });
     await hydrated(page);
-    await expect(page.getByTestId('mobile-tab-live')).toHaveText(/LIVE/);
+    await expect(page.getByTestId('mobile-tab-live')).toHaveText(/DIRECT/);
   });
 });
