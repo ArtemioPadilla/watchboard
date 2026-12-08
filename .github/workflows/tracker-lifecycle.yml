@@ -13,6 +13,10 @@ on:
           - scout
           - prune
         default: both
+      dry_run:
+        description: 'Prune: list archive candidates without filing issues'
+        type: boolean
+        default: false
 
 permissions:
   id-token: write
@@ -342,84 +346,35 @@ jobs:
           fi
 
   # ── Prune: detect dormant trackers ──
+  #
+  # Rules and rationale: scripts/lib/prune.ts (E7-02). The inline version that
+  # lived here never opened an issue: it skipped every tracker without
+  # ai.updatePolicy — the quietest ones — and required escalation length + 4
+  # quiet runs, which a tracker on that ladder is run too rarely to reach.
+  # Every active live tracker is now a candidate after 45 days without an
+  # event or 10 consecutive quiet runs. Issues propose; a human archives.
   prune:
     if: inputs.mode != 'scout'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
       - name: Detect archive candidates
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
         run: |
-          CANDIDATES=0
-          for config in trackers/*/tracker.json; do
-            DIR=$(dirname "$config")
-            SLUG=$(basename "$DIR")
-            LOG="$DIR/data/update-log.json"
-
-            # Only check active trackers with updatePolicy
-            STATUS=$(node -e "console.log(JSON.parse(require('fs').readFileSync('$config','utf8')).status)")
-            [ "$STATUS" != "active" ] && continue
-
-            ESC_LENGTH=$(node -e "
-              const c = JSON.parse(require('fs').readFileSync('$config','utf8'));
-              const esc = c.ai?.updatePolicy?.escalation;
-              console.log(esc ? esc.length : 0);
-            ")
-            [ "$ESC_LENGTH" -eq 0 ] && continue
-
-            QUIET_RUNS=$(node -e "
-              try {
-                const log = JSON.parse(require('fs').readFileSync('$LOG','utf8'));
-                console.log(log.consecutiveQuietRuns || 0);
-              } catch { console.log(0); }
-            ")
-
-            THRESHOLD=$((ESC_LENGTH + 4))
-            if [ "$QUIET_RUNS" -ge "$THRESHOLD" ]; then
-              # Check for existing open issue
-              EXISTING=$(gh issue list --search "[Prune] Archive candidate: $SLUG" --state open --json number --jq 'length' 2>/dev/null || echo 0)
-              [ "$EXISTING" -gt 0 ] && { echo "Skipping $SLUG: open issue exists"; continue; }
-
-              LAST_RUN=$(node -e "try{console.log(JSON.parse(require('fs').readFileSync('$LOG','utf8')).lastRun||'unknown')}catch{console.log('unknown')}")
-              NAME=$(node -e "console.log(JSON.parse(require('fs').readFileSync('$config','utf8')).name)")
-
-              PRUNE_NAME="$NAME" PRUNE_SLUG="$SLUG" PRUNE_QUIET="$QUIET_RUNS" \
-              PRUNE_ESC="$ESC_LENGTH" PRUNE_THRESH="$THRESHOLD" PRUNE_LAST="$LAST_RUN" \
-              node -e "
-                const fs = require('fs');
-                const {PRUNE_NAME,PRUNE_SLUG,PRUNE_QUIET,PRUNE_ESC,PRUNE_THRESH,PRUNE_LAST} = process.env;
-                const body = [
-                  '## Archive Candidate: ' + PRUNE_NAME,
-                  '',
-                  '| Field | Value |',
-                  '|-------|-------|',
-                  '| Slug | \`' + PRUNE_SLUG + '\` |',
-                  '| Consecutive quiet runs | ' + PRUNE_QUIET + ' |',
-                  '| Escalation length | ' + PRUNE_ESC + ' |',
-                  '| Threshold | ' + PRUNE_THRESH + ' |',
-                  '| Last run | ' + PRUNE_LAST + ' |',
-                  '',
-                  '**Recommendation:** Set \`\"status\": \"archived\"\` in \`tracker.json\`. Dashboard remains accessible (read-only). No further data updates.',
-                  '',
-                  'To archive, update \`trackers/' + PRUNE_SLUG + '/tracker.json\` and set \`\"status\": \"archived\"\`.',
-                ].join('\n');
-                fs.writeFileSync('/tmp/prune-body.md', body);
-              "
-
-              gh issue create \
-                --title "[Prune] Archive candidate: $SLUG" \
-                --label "prune,auto-triage" \
-                --body-file /tmp/prune-body.md
-
-              echo "Created archive issue for: $SLUG"
-              CANDIDATES=$((CANDIDATES + 1))
-            else
-              echo "OK $SLUG: quietRuns=$QUIET_RUNS, threshold=$THRESHOLD"
-            fi
-          done
-
-          echo "Prune complete: $CANDIDATES archive candidates found"
+          if [ "$DRY_RUN" = "true" ]; then
+            npx tsx scripts/ci/prune-candidates.ts --dry-run
+          else
+            npx tsx scripts/ci/prune-candidates.ts
+          fi
