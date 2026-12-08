@@ -44,14 +44,14 @@ async function globeHash(page: Page): Promise<string> {
  * under way lands — fractions of a second in a browser, several seconds at
  * the few frames per second software GL gives headless Chromium.
  */
-async function waitForStillGlobe(page: Page): Promise<void> {
+async function waitForStillGlobe(page: Page, timeout = 20_000): Promise<void> {
   let previous = await globeHash(page);
   await expect.poll(async () => {
     const current = await globeHash(page);
     const same = current === previous;
     previous = current;
     return same;
-  }, { timeout: 20_000, intervals: [1_000] }).toBe(true);
+  }, { timeout, intervals: [1_000] }).toBe(true);
 }
 
 async function openHome(page: Page) {
@@ -110,7 +110,9 @@ test.describe('Reduced motion (desktop homepage)', () => {
     await expect(page.locator('html')).toHaveAttribute('data-motion', 'still');
     // Move the mouse off the overlay: hovering it is a separate (15 s) pause.
     await page.mouse.move(700, 450);
-    await waitForStillGlobe(page);
+    // A fly-to that was under way when we paused still lands; at CI's software-GL
+    // frame rate that takes longer than the reduced-motion case above.
+    await waitForStillGlobe(page, 60_000);
 
     const before = await sample(page);
     await page.waitForTimeout(WINDOW_MS);
