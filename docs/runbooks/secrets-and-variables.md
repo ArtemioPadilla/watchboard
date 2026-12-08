@@ -52,6 +52,8 @@ switch or an id, never for a token.
 | `LINKEDIN_ACCESS_TOKEN` / `LINKEDIN_ORG_ID` | **MISSING** | the weekly digest skips LinkedIn | weekly-digest |
 | `NEWSLETTER_SECRET` | **MISSING** | the weekly digest skips the newsletter send | weekly-digest |
 | `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `AI_PROVIDER` | **MISSING**, and that is correct | only the legacy `backfill` path uses direct API keys. The nightly pipeline runs on OAuth. Setting these would start billing per token for no benefit | backfill |
+| `TRAFFIC_TOKEN` | **MISSING** | GitHub's 14-day traffic (views, clones, referrers) is not archived and is lost after two weeks. The workflow `GITHUB_TOKEN` cannot read `/traffic`: it needs a fine-grained PAT on this repo only with **Administration: read** | metrics-daily |
+| `POSTHOG_PERSONAL_API_KEY` | **MISSING** | `audience.json` has no site visitors and `utmClicks` in `public/_social/history.json` stays a constant 0 that is not a measurement. A PostHog personal API key with `query:read`; needs the `POSTHOG_PROJECT_ID` variable too. Not the public `PUBLIC_POSTHOG_KEY` | metrics-daily |
 | `YOUTUBE_CLIENT_ID` / `YOUTUBE_CLIENT_SECRET` / `YOUTUBE_REFRESH_TOKEN` | **MISSING** | YouTube Shorts stays disabled; the adapter logs why and the video posts normally everywhere else | daily-video (after #325) |
 
 ### Dormant credential — worth acting on
@@ -95,6 +97,9 @@ they are simply switched off.
 | `ELEVENLABS_VOICE_EN` / `ELEVENLABS_VOICE_ES` | ElevenLabs default voices | a voice id, only if you dislike the defaults | daily-video |
 | `ENABLE_FRESHNESS_CHECK` | freshness check off | `true` to turn it on | hourly-scan |
 | `YOUTUBE_PRIVACY_STATUS` | `private` | `public`, once you have watched a few land as private | daily-video (after #325) |
+| `POSTHOG_PROJECT_ID` | no PostHog numbers in `audience.json` | the numeric project id from PostHog's project settings | metrics-daily |
+| `POSTHOG_API_HOST` | `https://us.posthog.com` | `https://eu.posthog.com` only if the project lives in the EU cloud | metrics-daily |
+| `LIGHT_SCAN_MAX_AGE_MIN` | `60` — the delivery canary alerts when the last light scan is older | `30` once the Worker scheduler (#416) dispatches the light scan; GitHub's own `*/15` cron runs too late and too rarely for 30 | credential-canary (delivery job) |
 | `VIDEO_CUT` | the daily brief — 23s, logo intro, three trackers, outro | `hook` to publish the hook-first cut instead: 18s, opens on a real headline at ~1s, on-screen CTA. Both carry 15.0s of news; the difference is 8.0s of bookend against 3.0s (#243). Breaking brief only — the progress brief has no hook variant | daily-video |
 
 ---
