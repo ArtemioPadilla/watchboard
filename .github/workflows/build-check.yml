@@ -25,6 +25,7 @@ on:
     paths:
       - 'src/**'
       - 'astro.config.mjs'
+      - 'tests/seo-build.test.ts'
       - 'package.json'
       - 'package-lock.json'
       - 'scripts/csp-hashes.ts'
@@ -88,3 +89,11 @@ jobs:
             echo "::error::no script hashes on the homepage"
             exit 1
           fi
+
+      # SEO on the built output (F-03, F-09, E6-03): each locale's canonical is
+      # itself, home and dashboards carry the full hreflang set, 404 is noindex
+      # without a canonical, the sitemap has lastmod and xhtml:link, and thin
+      # trackers are noindex and out of the sitemap. Under `npm test` this file
+      # skips for want of a dist/; here the step above guarantees one.
+      - name: Check the SEO head and sitemap
+        run: npx vitest run tests/seo-build.test.ts

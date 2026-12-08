@@ -1,0 +1,383 @@
+/**
+ * SEO head and sitemap rules, as pure functions.
+ *
+ * Three problems from the December 2026 review live here (F-03, F-09, E6-03):
+ *
+ *  - Every localized page declared the English URL as its canonical. `/es/x/`
+ *    said "the real page is /x/", which tells Google to drop the 405 es/fr/pt
+ *    pages while hreflang pointed at them. The canonical is now the page's own
+ *    URL, locale prefix included, and hreflang lists every locale on the
+ *    routes that have them (home and tracker dashboards), on every locale.
+ *  - The sitemap had 19k URLs and no lastmod. lastmod now comes from the
+ *    latest event a page shows (`sitemapLastmod`).
+ *  - 134 automatically generated trackers are a "scaled content abuse" risk.
+ *    A tracker with fewer than THIN_MIN_EVENTS events, no event in the last
+ *    THIN_MAX_AGE_DAYS days, or an archived status gets `noindex` and leaves
+ *    the sitemap (`thinTrackerReason`).
+ *
+ * Nothing here touches the file system; `seo-index.ts` collects the per-tracker
+ * inputs from disk, and both BaseLayout.astro and the sitemap integration in
+ * astro.config.mjs read that one index, so a page's robots tag and its
+ * presence in the sitemap cannot disagree.
+ */
+
+export const SEO_LOCALES = ['en', 'es', 'fr', 'pt'] as const;
+export type SeoLocale = (typeof SEO_LOCALES)[number];
+/** The locale served without a prefix (`prefixDefaultLocale: false`). */
+export const DEFAULT_SEO_LOCALE: SeoLocale = 'en';
+
+export const THIN_MIN_EVENTS = 10;
+export const THIN_MAX_AGE_DAYS = 90;
+export const BRAND = 'Watchboard';
+
+const DAY_MS = 86_400_000;
+
+function isSeoLocale(value: string): value is SeoLocale {
+  return (SEO_LOCALES as readonly string[]).includes(value);
+}
+
+/** `'/'` style base path with leading and trailing slash. */
+function normalizeBase(basePath: string): string {
+  let b = basePath || '/';
+  if (!b.startsWith('/')) b = `/${b}`;
+  if (!b.endsWith('/')) b = `${b}/`;
+  return b;
+}
+
+/**
+ * A page path with a leading slash and, unless it names a file (`/rss.xml`),
+ * a trailing one — the `build.format: 'directory'` URL every page is served at.
+ */
+export function normalizePagePath(pathname: string): string {
+  let p = pathname || '/';
+  if (!p.startsWith('/')) p = `/${p}`;
+  p = p.replace(/\/{2,}/g, '/');
+  const last = p.split('/').pop() ?? '';
+  if (!p.endsWith('/') && !last.includes('.')) p = `${p}/`;
+  return p;
+}
+
+/**
+ * Split `/es/iran-conflict/` into `{ locale: 'es', path: '/iran-conflict/' }`.
+ * Paths without a locale prefix are the default locale. `basePath` is removed
+ * first when the site is served under a sub-path.
+ */
+export function splitLocale(pathname: string, basePath = '/'): { locale: SeoLocale; path: string } {
+  let p = normalizePagePath(pathname);
+  const base = normalizeBase(basePath);
+  if (base !== '/' && p.startsWith(base)) p = `/${p.slice(base.length)}`;
+  const first = p.split('/')[1] ?? '';
+  if (first && first !== DEFAULT_SEO_LOCALE && isSeoLocale(first)) {
+    const rest = p.slice(first.length + 1);
+    return { locale: first, path: rest || '/' };
+  }
+  return { locale: DEFAULT_SEO_LOCALE, path: p };
+}
+
+/** `('/x/', 'es')` → `'/es/x/'`; the default locale has no prefix. */
+export function localizedPath(path: string, locale: SeoLocale): string {
+  const p = normalizePagePath(path);
+  return locale === DEFAULT_SEO_LOCALE ? p : `/${locale}${p}`;
+}
+
+/** Absolute URL for a locale-less site path. */
+export function absoluteUrl(siteUrl: string, basePath: string, path: string): string {
+  const site = siteUrl.replace(/\/+$/, '');
+  const base = normalizeBase(basePath);
+  return `${site}${base}${normalizePagePath(path).slice(1)}`;
+}
+
+/** First path segment of a locale-less path, e.g. the tracker slug of `/x/about/`. */
+export function firstSegment(path: string): string | undefined {
+  return normalizePagePath(path).split('/')[1] || undefined;
+}
+
+/**
+ * Routes that exist in every locale: the home page and the tracker dashboards
+ * (`src/pages/{,es/,fr/,pt/}[tracker]/index.astro`). Tracker about, globe and
+ * event pages, briefings and the rest are English-only.
+ */
+export function isLocalizedRoute(path: string, localizedSlugs: ReadonlySet<string>): boolean {
+  const p = normalizePagePath(path);
+  if (p === '/') return true;
+  const m = p.match(/^\/([^/]+)\/$/);
+  return !!m && localizedSlugs.has(m[1]);
+}
+
+export interface Alternate {
+  hreflang: string;
+  href: string;
+}
+
+/**
+ * hreflang alternates for a locale-less path: one per locale plus
+ * `x-default` (the English page). Empty for routes with a single language —
+ * a page that only points at itself says nothing.
+ */
+export function hreflangAlternates(opts: {
+  siteUrl: string;
+  basePath: string;
+  path: string;
+  localizedSlugs: ReadonlySet<string>;
+}): Alternate[] {
+  const { siteUrl, basePath, path, localizedSlugs } = opts;
+  if (!isLocalizedRoute(path, localizedSlugs)) return [];
+  const alts: Alternate[] = SEO_LOCALES.map((l) => ({
+    hreflang: l,
+    href: absoluteUrl(siteUrl, basePath, localizedPath(path, l)),
+  }));
+  alts.push({ hreflang: 'x-default', href: absoluteUrl(siteUrl, basePath, localizedPath(path, DEFAULT_SEO_LOCALE)) });
+  return alts;
+}
+
+/**
+ * Canonical URL and alternates for the page at `pathname` (Astro.url.pathname,
+ * locale prefix included). The canonical is always the page itself.
+ */
+export function pageSeoLinks(opts: {
+  siteUrl: string;
+  basePath: string;
+  pathname: string;
+  localizedSlugs: ReadonlySet<string>;
+}): { canonical: string; locale: SeoLocale; path: string; alternates: Alternate[] } {
+  const { siteUrl, basePath, pathname, localizedSlugs } = opts;
+  const { locale, path } = splitLocale(pathname, basePath);
+  const canonical = absoluteUrl(siteUrl, basePath, localizedPath(path, locale));
+  return { canonical, locale, path, alternates: hreflangAlternates({ siteUrl, basePath, path, localizedSlugs }) };
+}
+
+/** `<title>` with the brand: "Iran — Intel Dashboard | Watchboard". */
+export function brandTitle(title: string): string {
+  const t = title.trim();
+  if (!t) return BRAND;
+  return t.toLowerCase().includes(BRAND.toLowerCase()) ? t : `${t} | ${BRAND}`;
+}
+
+// ── Event dates ──────────────────────────────────────────────────────────────
+
+const MONTHS: Record<string, number> = {
+  jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
+  jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12,
+};
+
+function pad(n: number): string {
+  return String(n).padStart(2, '0');
+}
+
+function lastDayOfMonth(year: number, month: number): number {
+  return new Date(Date.UTC(year, month, 0)).getUTCDate();
+}
+
+function validDay(y: number, m: number, d: number): boolean {
+  return m >= 1 && m <= 12 && d >= 1 && d <= lastDayOfMonth(y, m);
+}
+
+export interface EventDay {
+  /** The latest day the date can refer to, `YYYY-MM-DD`. */
+  day: string;
+  /** True for day-level dates; false for "Oct 2026" or "2026". */
+  precise: boolean;
+}
+
+/**
+ * Parse an event's `year` field.
+ *
+ * Events carry dates at several precisions: "Dec 7, 2026", "2026-12-07",
+ * "Oct 2026", "2026". A coarse date resolves to the end of its period, so a
+ * tracker whose events are dated "2026" is not called stale on the strength
+ * of a precision it never claimed — but it is marked imprecise, and only
+ * precise days are ever published as a sitemap lastmod. "Mar 1" with no year
+ * is ambiguous and returns null, as does anything unparseable.
+ */
+export function parseEventDay(yearField: string | undefined | null): EventDay | null {
+  if (!yearField) return null;
+  const s = String(yearField).trim();
+
+  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) {
+    const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+    return validDay(y, mo, d) ? { day: `${m[1]}-${m[2]}-${m[3]}`, precise: true } : null;
+  }
+
+  m = s.match(/^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})\b/);
+  if (m) {
+    const mo = MONTHS[m[1].toLowerCase()];
+    const y = Number(m[3]);
+    const d = Number(m[2]);
+    return mo && validDay(y, mo, d) ? { day: `${y}-${pad(mo)}-${pad(d)}`, precise: true } : null;
+  }
+
+  m = s.match(/^([A-Za-z]{3})[a-z]*\.?\s+(\d{4})$/);
+  if (m) {
+    const mo = MONTHS[m[1].toLowerCase()];
+    const y = Number(m[2]);
+    return mo ? { day: `${y}-${pad(mo)}-${pad(lastDayOfMonth(y, mo))}`, precise: false } : null;
+  }
+
+  m = s.match(/^(\d{4})$/);
+  if (m) return { day: `${m[1]}-12-31`, precise: false };
+
+  return null;
+}
+
+/** The latest day an event's `year` field can refer to, any precision. */
+export function eventDateUpperBound(yearField: string | undefined | null): string | null {
+  return parseEventDay(yearField)?.day ?? null;
+}
+
+/** `YYYY-MM-DD` of a Date, in UTC. */
+export function isoDay(d: Date): string {
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * The latest of `dates`, never later than `now` (a date in the future is
+ * clamped to today: no page was modified tomorrow). Null when none parse.
+ */
+export function latestDay(dates: Iterable<string | null | undefined>, now: Date): string | null {
+  const today = isoDay(now);
+  let latest: string | null = null;
+  for (const d of dates) {
+    if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
+    const day = d > today ? today : d;
+    if (!latest || day > latest) latest = day;
+  }
+  return latest;
+}
+
+// ── Thin trackers (E6-03) ────────────────────────────────────────────────────
+
+export interface TrackerSeoInput {
+  slug: string;
+  status: string;
+  /** Events in timeline.json eras plus the daily partitions. */
+  eventCount: number;
+  /**
+   * Latest day any event can refer to (coarse dates count as the end of their
+   * period), clamped to the build date. Drives the 90-day rule.
+   */
+  latestEventDate: string | null;
+}
+
+export type ThinReason = 'archived' | 'few-events' | 'no-dated-events' | 'stale';
+
+/**
+ * Why a tracker should be kept out of the index, or null if it should not.
+ * Archived trackers count as having no recent events: nothing will be added.
+ */
+export function thinTrackerReason(t: TrackerSeoInput, now: Date): ThinReason | null {
+  if (t.status === 'archived') return 'archived';
+  if (t.eventCount < THIN_MIN_EVENTS) return 'few-events';
+  if (!t.latestEventDate) return 'no-dated-events';
+  const cutoff = isoDay(new Date(now.getTime() - THIN_MAX_AGE_DAYS * DAY_MS));
+  if (t.latestEventDate < cutoff) return 'stale';
+  return null;
+}
+
+// ── Sitemap ──────────────────────────────────────────────────────────────────
+
+export interface TrackerSeoEntry extends TrackerSeoInput {
+  thin: ThinReason | null;
+  /** Latest day-precise event day, clamped to the build date: the lastmod. */
+  lastmod: string | null;
+}
+
+export interface SeoIndex {
+  trackers: ReadonlyMap<string, TrackerSeoEntry>;
+  /** Non-draft slugs: the ones with /es/, /fr/ and /pt/ dashboards. */
+  localizedSlugs: ReadonlySet<string>;
+}
+
+function pathOfUrl(url: string): string {
+  try {
+    return new URL(url).pathname;
+  } catch {
+    return url;
+  }
+}
+
+/** The tracker a page belongs to, if any (`/es/x/events/…` → entry for x). */
+export function trackerForPath(path: string, index: SeoIndex): TrackerSeoEntry | undefined {
+  const seg = firstSegment(path);
+  return seg ? index.trackers.get(seg) : undefined;
+}
+
+/** Whether a page belongs to a thin tracker and so carries `noindex`. */
+export function isNoindexPath(pathname: string, basePath: string, index: SeoIndex): boolean {
+  const { path } = splitLocale(pathname, basePath);
+  return !!trackerForPath(path, index)?.thin;
+}
+
+/** Sitemap filter: drop every page of a thin tracker, in every locale. */
+export function sitemapIncludes(url: string, basePath: string, index: SeoIndex): boolean {
+  return !isNoindexPath(pathOfUrl(url), basePath, index);
+}
+
+/**
+ * lastmod for a sitemap URL, `YYYY-MM-DD`, or undefined when nothing on the
+ * page has a date worth claiming.
+ *
+ *  - event permalink `/x/events/2026-03-01-…/` → that event's day
+ *  - any other tracker page, any locale → the tracker's latest event
+ *  - `/briefing/2026-03-01/` → that day
+ *  - home pages and `/briefing/` → the latest event across indexed trackers
+ */
+export function sitemapLastmod(url: string, basePath: string, index: SeoIndex, now: Date): string | undefined {
+  const { path } = splitLocale(pathOfUrl(url), basePath);
+  const segs = normalizePagePath(path).split('/').filter(Boolean);
+
+  const tracker = trackerForPath(path, index);
+  if (tracker) {
+    if (segs[1] === 'events' && segs[2]) {
+      const m = segs[2].match(/^(\d{4}-\d{2}-\d{2})/);
+      const day = m ? latestDay([eventDateUpperBound(m[1])], now) : null;
+      if (day) return day;
+    }
+    return tracker.lastmod ?? undefined;
+  }
+
+  if (segs[0] === 'briefing' && segs[1]) {
+    const day = latestDay([eventDateUpperBound(segs[1])], now);
+    return day ?? undefined;
+  }
+
+  if (segs.length === 0 || (segs[0] === 'briefing' && segs.length === 1)) {
+    const live = [...index.trackers.values()].filter((t) => !t.thin).map((t) => t.lastmod);
+    return latestDay(live, now) ?? undefined;
+  }
+
+  return undefined;
+}
+
+export interface SitemapLink {
+  lang: string;
+  url: string;
+}
+
+/** The xhtml:link alternates for a sitemap URL — same rule as the HTML head. */
+export function sitemapLinks(url: string, siteUrl: string, basePath: string, index: SeoIndex): SitemapLink[] | undefined {
+  const { path } = splitLocale(pathOfUrl(url), basePath);
+  const alts = hreflangAlternates({ siteUrl, basePath, path, localizedSlugs: index.localizedSlugs });
+  return alts.length ? alts.map((a) => ({ lang: a.hreflang, url: a.href })) : undefined;
+}
+
+/**
+ * The `serialize` hook for @astrojs/sitemap: adds lastmod and hreflang links.
+ * It must never throw — the integration answers a throwing serialize by
+ * logging an error and writing no sitemap at all, with the build still green.
+ */
+export function serializeSitemapItem<T extends { url: string; lastmod?: string; links?: unknown }>(
+  item: T,
+  opts: { siteUrl: string; basePath: string; index: SeoIndex; now: Date },
+): T {
+  try {
+    const lastmod = sitemapLastmod(item.url, opts.basePath, opts.index, opts.now);
+    const links = sitemapLinks(item.url, opts.siteUrl, opts.basePath, opts.index);
+    const out: T = { ...item };
+    if (lastmod) out.lastmod = lastmod;
+    if (links) (out as { links?: unknown }).links = links;
+    return out;
+  } catch {
+    return item;
+  }
+}

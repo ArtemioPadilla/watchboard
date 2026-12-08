@@ -1,0 +1,224 @@
+import { describe, it, expect } from 'vitest';
+import {
+  brandTitle,
+  eventDateUpperBound,
+  hreflangAlternates,
+  isNoindexPath,
+  latestDay,
+  localizedPath,
+  normalizePagePath,
+  pageSeoLinks,
+  parseEventDay,
+  serializeSitemapItem,
+  sitemapIncludes,
+  sitemapLastmod,
+  sitemapLinks,
+  splitLocale,
+  thinTrackerReason,
+  type SeoIndex,
+  type TrackerSeoEntry,
+} from './seo';
+
+const SITE = 'https://watchboard.dev';
+const NOW = new Date('2026-12-08T12:00:00Z');
+
+function entry(partial: Partial<TrackerSeoEntry> & { slug: string }): TrackerSeoEntry {
+  const base = { status: 'active', eventCount: 50, latestEventDate: '2026-12-01', lastmod: '2026-12-01', ...partial };
+  return { ...base, thin: partial.thin ?? thinTrackerReason(base, NOW) };
+}
+
+function index(entries: TrackerSeoEntry[]): SeoIndex {
+  const trackers = new Map(entries.map((e) => [e.slug, e]));
+  return { trackers, localizedSlugs: new Set(trackers.keys()) };
+}
+
+const IDX = index([
+  entry({ slug: 'iran-conflict', lastmod: '2026-12-07', latestEventDate: '2026-12-07' }),
+  entry({ slug: 'thin-one', eventCount: 4 }),
+  entry({ slug: 'old-history', latestEventDate: '1853-12-30', lastmod: '1853-12-30' }),
+  entry({ slug: 'coarse', latestEventDate: '2026-12-08', lastmod: null }),
+]);
+
+describe('paths and locales', () => {
+  it('normalizes to directory URLs but leaves files alone', () => {
+    expect(normalizePagePath('/es/iran-conflict')).toBe('/es/iran-conflict/');
+    expect(normalizePagePath('')).toBe('/');
+    expect(normalizePagePath('/rss.xml')).toBe('/rss.xml');
+  });
+
+  it('splits the locale prefix off, default locale unprefixed', () => {
+    expect(splitLocale('/es/iran-conflict/')).toEqual({ locale: 'es', path: '/iran-conflict/' });
+    expect(splitLocale('/es/')).toEqual({ locale: 'es', path: '/' });
+    expect(splitLocale('/es')).toEqual({ locale: 'es', path: '/' });
+    expect(splitLocale('/iran-conflict/about/')).toEqual({ locale: 'en', path: '/iran-conflict/about/' });
+    // `/en/` is not a route here; it is not mistaken for a prefix
+    expect(splitLocale('/en/x/')).toEqual({ locale: 'en', path: '/en/x/' });
+    expect(splitLocale('/sub/pt/x/', '/sub/')).toEqual({ locale: 'pt', path: '/x/' });
+  });
+
+  it('builds localized paths', () => {
+    expect(localizedPath('/iran-conflict/', 'es')).toBe('/es/iran-conflict/');
+    expect(localizedPath('/', 'fr')).toBe('/fr/');
+    expect(localizedPath('/', 'en')).toBe('/');
+  });
+});
+
+describe('canonical and hreflang (F-03)', () => {
+  it('the canonical of /es/x/ is /es/x/, not the English page', () => {
+    const seo = pageSeoLinks({ siteUrl: SITE, basePath: '/', pathname: '/es/iran-conflict/', localizedSlugs: IDX.localizedSlugs });
+    expect(seo.canonical).toBe('https://watchboard.dev/es/iran-conflict/');
+    expect(seo.locale).toBe('es');
+  });
+
+  it('tracker dashboards carry the full hreflang set plus x-default, in every locale', () => {
+    const expected = [
+      { hreflang: 'en', href: 'https://watchboard.dev/iran-conflict/' },
+      { hreflang: 'es', href: 'https://watchboard.dev/es/iran-conflict/' },
+      { hreflang: 'fr', href: 'https://watchboard.dev/fr/iran-conflict/' },
+      { hreflang: 'pt', href: 'https://watchboard.dev/pt/iran-conflict/' },
+      { hreflang: 'x-default', href: 'https://watchboard.dev/iran-conflict/' },
+    ];
+    for (const p of ['/iran-conflict/', '/es/iran-conflict/', '/fr/iran-conflict/', '/pt/iran-conflict/']) {
+      expect(pageSeoLinks({ siteUrl: SITE, basePath: '/', pathname: p, localizedSlugs: IDX.localizedSlugs }).alternates).toEqual(expected);
+    }
+  });
+
+  it('home pages carry the full set; /es/ no longer points hreflang=en at itself', () => {
+    const alts = pageSeoLinks({ siteUrl: SITE, basePath: '/', pathname: '/es/', localizedSlugs: IDX.localizedSlugs }).alternates;
+    expect(alts).toEqual([
+      { hreflang: 'en', href: 'https://watchboard.dev/' },
+      { hreflang: 'es', href: 'https://watchboard.dev/es/' },
+      { hreflang: 'fr', href: 'https://watchboard.dev/fr/' },
+      { hreflang: 'pt', href: 'https://watchboard.dev/pt/' },
+      { hreflang: 'x-default', href: 'https://watchboard.dev/' },
+    ]);
+  });
+
+  it('English-only pages get a self canonical and no alternates', () => {
+    const about = pageSeoLinks({ siteUrl: SITE, basePath: '/', pathname: '/iran-conflict/about/', localizedSlugs: IDX.localizedSlugs });
+    expect(about.canonical).toBe('https://watchboard.dev/iran-conflict/about/');
+    expect(about.alternates).toEqual([]);
+    const event = pageSeoLinks({ siteUrl: SITE, basePath: '/', pathname: '/iran-conflict/events/2026-03-01-x/', localizedSlugs: IDX.localizedSlugs });
+    expect(event.canonical).toBe('https://watchboard.dev/iran-conflict/events/2026-03-01-x/');
+    // An unknown first segment is not a tracker dashboard
+    expect(hreflangAlternates({ siteUrl: SITE, basePath: '/', path: '/search/', localizedSlugs: IDX.localizedSlugs })).toEqual([]);
+  });
+
+  it('honours a non-root base path', () => {
+    const seo = pageSeoLinks({ siteUrl: SITE, basePath: '/wb/', pathname: '/wb/pt/iran-conflict/', localizedSlugs: IDX.localizedSlugs });
+    expect(seo.canonical).toBe('https://watchboard.dev/wb/pt/iran-conflict/');
+    expect(seo.alternates[0]).toEqual({ hreflang: 'en', href: 'https://watchboard.dev/wb/iran-conflict/' });
+  });
+});
+
+describe('brandTitle (F-09)', () => {
+  it('appends the brand once', () => {
+    expect(brandTitle('Iran — Intel Dashboard')).toBe('Iran — Intel Dashboard | Watchboard');
+    expect(brandTitle('Page Not Found — Watchboard')).toBe('Page Not Found — Watchboard');
+    expect(brandTitle('watchboard sources')).toBe('watchboard sources');
+  });
+});
+
+describe('event dates', () => {
+  it('parses every precision the data uses', () => {
+    expect(parseEventDay('Dec 7, 2026')).toEqual({ day: '2026-12-07', precise: true });
+    expect(parseEventDay('September 3 2025')).toEqual({ day: '2025-09-03', precise: true });
+    expect(parseEventDay('2026-03-01')).toEqual({ day: '2026-03-01', precise: true });
+    expect(parseEventDay('Oct 2026')).toEqual({ day: '2026-10-31', precise: false });
+    expect(parseEventDay('Feb 2024')).toEqual({ day: '2024-02-29', precise: false });
+    expect(parseEventDay('2026')).toEqual({ day: '2026-12-31', precise: false });
+  });
+
+  it('rejects ambiguous and invalid dates', () => {
+    expect(parseEventDay('Mar 1')).toBeNull();
+    expect(parseEventDay('Feb 30, 2026')).toBeNull();
+    expect(parseEventDay('2026-13-01')).toBeNull();
+    expect(parseEventDay('c. 1500 BC')).toBeNull();
+    expect(eventDateUpperBound(undefined)).toBeNull();
+  });
+
+  it('latestDay clamps the future to today', () => {
+    expect(latestDay(['2026-01-01', '2027-01-01', null], NOW)).toBe('2026-12-08');
+    expect(latestDay(['1853-12-30', 'junk'], NOW)).toBe('1853-12-30');
+    expect(latestDay([], NOW)).toBeNull();
+  });
+});
+
+describe('thin trackers (E6-03)', () => {
+  const ok = { slug: 'x', status: 'active', eventCount: 10, latestEventDate: '2026-12-01' };
+
+  it('keeps a tracker with 10 events and a recent one', () => {
+    expect(thinTrackerReason(ok, NOW)).toBeNull();
+  });
+
+  it('flags fewer than 10 events', () => {
+    expect(thinTrackerReason({ ...ok, eventCount: 9 }, NOW)).toBe('few-events');
+  });
+
+  it('flags no event in 90 days, with the edge inclusive', () => {
+    expect(thinTrackerReason({ ...ok, latestEventDate: '2026-09-09' }, NOW)).toBeNull(); // 90 days
+    expect(thinTrackerReason({ ...ok, latestEventDate: '2026-09-08' }, NOW)).toBe('stale'); // 91 days
+    expect(thinTrackerReason({ ...ok, latestEventDate: null }, NOW)).toBe('no-dated-events');
+  });
+
+  it('archived trackers count as having no recent events', () => {
+    expect(thinTrackerReason({ ...ok, status: 'archived', eventCount: 500 }, NOW)).toBe('archived');
+  });
+
+  it('noindex covers every page of a thin tracker, in every locale', () => {
+    for (const p of ['/thin-one/', '/es/thin-one/', '/thin-one/about/', '/thin-one/events/2026-01-01-a/', '/old-history/']) {
+      expect(isNoindexPath(p, '/', IDX)).toBe(true);
+    }
+    for (const p of ['/', '/es/', '/iran-conflict/', '/pt/iran-conflict/', '/search/', '/briefing/']) {
+      expect(isNoindexPath(p, '/', IDX)).toBe(false);
+    }
+  });
+});
+
+describe('sitemap (F-09)', () => {
+  it('drops thin trackers in every locale and keeps the rest', () => {
+    expect(sitemapIncludes(`${SITE}/thin-one/`, '/', IDX)).toBe(false);
+    expect(sitemapIncludes(`${SITE}/fr/thin-one/`, '/', IDX)).toBe(false);
+    expect(sitemapIncludes(`${SITE}/old-history/globe/`, '/', IDX)).toBe(false);
+    expect(sitemapIncludes(`${SITE}/iran-conflict/`, '/', IDX)).toBe(true);
+    expect(sitemapIncludes(`${SITE}/about/`, '/', IDX)).toBe(true);
+  });
+
+  it('lastmod follows the latest event the page shows', () => {
+    expect(sitemapLastmod(`${SITE}/iran-conflict/`, '/', IDX, NOW)).toBe('2026-12-07');
+    expect(sitemapLastmod(`${SITE}/es/iran-conflict/`, '/', IDX, NOW)).toBe('2026-12-07');
+    expect(sitemapLastmod(`${SITE}/iran-conflict/about/`, '/', IDX, NOW)).toBe('2026-12-07');
+    expect(sitemapLastmod(`${SITE}/iran-conflict/events/2026-03-01-strike-on-x/`, '/', IDX, NOW)).toBe('2026-03-01');
+    expect(sitemapLastmod(`${SITE}/briefing/2026-11-30/`, '/', IDX, NOW)).toBe('2026-11-30');
+    // home and the briefing index: latest event of any indexed tracker
+    expect(sitemapLastmod(`${SITE}/`, '/', IDX, NOW)).toBe('2026-12-07');
+    expect(sitemapLastmod(`${SITE}/es/`, '/', IDX, NOW)).toBe('2026-12-07');
+    expect(sitemapLastmod(`${SITE}/briefing/`, '/', IDX, NOW)).toBe('2026-12-07');
+  });
+
+  it('claims no lastmod it cannot back', () => {
+    // only coarse ("2026") event dates: no day to publish
+    expect(sitemapLastmod(`${SITE}/coarse/`, '/', IDX, NOW)).toBeUndefined();
+    expect(sitemapLastmod(`${SITE}/about/`, '/', IDX, NOW)).toBeUndefined();
+  });
+
+  it('adds xhtml:link alternates only to localized routes', () => {
+    expect(sitemapLinks(`${SITE}/es/iran-conflict/`, SITE, '/', IDX)).toEqual([
+      { lang: 'en', url: 'https://watchboard.dev/iran-conflict/' },
+      { lang: 'es', url: 'https://watchboard.dev/es/iran-conflict/' },
+      { lang: 'fr', url: 'https://watchboard.dev/fr/iran-conflict/' },
+      { lang: 'pt', url: 'https://watchboard.dev/pt/iran-conflict/' },
+      { lang: 'x-default', url: 'https://watchboard.dev/iran-conflict/' },
+    ]);
+    expect(sitemapLinks(`${SITE}/iran-conflict/about/`, SITE, '/', IDX)).toBeUndefined();
+  });
+
+  it('serialize adds both and never throws', () => {
+    const out = serializeSitemapItem({ url: `${SITE}/fr/` } as { url: string; lastmod?: string }, { siteUrl: SITE, basePath: '/', index: IDX, now: NOW });
+    expect(out.lastmod).toBe('2026-12-07');
+    expect((out as { links?: unknown[] }).links).toHaveLength(5);
+    const broken = { trackers: null, localizedSlugs: null } as unknown as SeoIndex;
+    const item = { url: `${SITE}/iran-conflict/` };
+    expect(serializeSitemapItem(item, { siteUrl: SITE, basePath: '/', index: broken, now: NOW })).toEqual(item);
+  });
+});
