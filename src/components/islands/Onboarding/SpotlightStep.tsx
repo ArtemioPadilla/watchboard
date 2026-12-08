@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback, useLayoutEffect } from 'react';
+import { useEffect, useId, useRef, useState, useCallback, useLayoutEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useFocusTrap } from './useFocusTrap';
 
@@ -43,11 +43,13 @@ export default function SpotlightStep({
   const [rect, setRect] = useState<Rect | null>(null);
   const [missing, setMissing] = useState(false);
   const tooltipRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const loggedMissing = useRef(false);
+  const titleId = useId();
+  const bodyId = useId();
 
-  // Keep Tab cycling inside the dialog — the page behind is inert visually
-  // but otherwise still focusable.
-  useFocusTrap(tooltipRef);
+  // Modal: the page behind is inert (not just dimmed), Tab cycles inside.
+  useFocusTrap(rootRef);
 
   const measure = useCallback(() => {
     const el = document.querySelector(anchor) as HTMLElement | null;
@@ -110,7 +112,15 @@ export default function SpotlightStep({
   const tooltipPos = computeTooltipPosition(rect);
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-labelledby="watchboard-tour-title" style={styles.root}>
+    <div
+      ref={rootRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      aria-describedby={bodyId}
+      data-testid="tour-dialog"
+      style={styles.root}
+    >
       <svg style={styles.svg} aria-hidden="true">
         <defs>
           <mask id="watchboard-tour-spotlight">
@@ -132,8 +142,8 @@ export default function SpotlightStep({
 
       <div ref={tooltipRef} style={{ ...styles.tooltip, ...tooltipPos }}>
         <div style={styles.stepLabel}>{stepLabel}</div>
-        <div id="watchboard-tour-title" style={styles.title}>{title}</div>
-        <div style={styles.body}>{body}</div>
+        <h2 id={titleId} style={styles.title}>{title}</h2>
+        <p id={bodyId} style={styles.body}>{body}</p>
         <div style={styles.footer}>
           <button type="button" onClick={onSkip} style={styles.skip}>
             {skipLabel}
@@ -179,7 +189,7 @@ const styles: Record<string, React.CSSProperties> = {
   root: {
     position: 'fixed',
     inset: 0,
-    zIndex: 300,
+    zIndex: 2000,
     pointerEvents: 'none',
   },
   svg: {
@@ -210,13 +220,13 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: '0.95rem',
     fontWeight: 700,
     color: 'var(--text-primary, #e6edf3)',
-    marginBottom: 6,
+    margin: '0 0 6px',
   },
   body: {
     fontSize: '0.78rem',
     color: 'var(--text-secondary, #8b949e)',
     lineHeight: 1.45,
-    marginBottom: 12,
+    margin: '0 0 12px',
   },
   footer: {
     display: 'flex',

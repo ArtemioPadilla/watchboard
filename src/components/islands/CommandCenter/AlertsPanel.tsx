@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import AlertsList, { type AlertFilter, type QuakeAlert } from '../shared/AlertsList';
 import { useAlerts } from '../shared/useAlerts';
 import { useLiveSource } from '../../../lib/use-live-source';
@@ -7,6 +7,7 @@ import FreshnessBadge from '../FreshnessBadge';
 import { t } from '../../../i18n/translations';
 import type { Locale } from '../../../i18n/translations';
 import type { AlertEntry } from '../../../lib/alerts-file';
+import { usePanelFocus } from '../shared/usePanelFocus';
 
 interface Props {
   open: boolean;
@@ -26,6 +27,10 @@ interface Props {
 export default function AlertsPanel({ open, onClose, onSelectTracker, onLocate, locale, knownSlugs, auditHref }: Props) {
   const [filter, setFilter] = useState<AlertFilter>('all');
   const { entries, generated, status, error } = useAlerts(open);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  // Focus the heading on open; give it back to the ⚠ toggle (or whatever
+  // opened the panel) on close — A11Y-02.
+  usePanelFocus(open, headingRef, '[data-testid="alerts-toggle"]');
 
   const today = new Date().toISOString().slice(0, 10);
   const quakeSpec = useMemo(() => ({
@@ -46,9 +51,9 @@ export default function AlertsPanel({ open, onClose, onSelectTracker, onLocate, 
   };
 
   return (
-    <aside className="alerts-panel" role="dialog" aria-label={t('alerts.title', locale)} data-testid="alerts-panel">
+    <aside className="alerts-panel" role="dialog" aria-labelledby="alerts-panel-heading" data-testid="alerts-panel">
       <header className="alerts-header">
-        <span className="alerts-heading">{t('alerts.title', locale)}</span>
+        <h2 id="alerts-panel-heading" className="alerts-heading" ref={headingRef} tabIndex={-1}>{t('alerts.title', locale)}</h2>
         <FreshnessBadge
           lastUpdated={generated ?? undefined}
           label={t('alerts.lastScan', locale)}

@@ -207,7 +207,25 @@ function GroundClickReporter({ onGroundClick }: { onGroundClick?: (lat: number, 
       onGroundClick(e.latlng.lat, e.latlng.lng);
     };
     map.on('contextmenu', handler);
-    return () => { map.off('contextmenu', handler); };
+    // Keyboard path (A11Y-02): right-click and long-press have no keyboard
+    // equivalent, so Enter on the focused map (Leaflet makes the container
+    // focusable; arrows pan, +/- zoom) opens the dossier for the map centre.
+    // Only when the container itself has focus — Enter on a marker or a
+    // popup button keeps its own meaning.
+    const container = map.getContainer();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || e.target !== container) return;
+      e.preventDefault();
+      const c = map.getCenter();
+      onGroundClick(c.lat, c.lng);
+    };
+    container.addEventListener('keydown', onKey);
+    container.setAttribute('aria-keyshortcuts', 'Enter');
+    return () => {
+      map.off('contextmenu', handler);
+      container.removeEventListener('keydown', onKey);
+      container.removeAttribute('aria-keyshortcuts');
+    };
   }, [map, onGroundClick]);
   return null;
 }
