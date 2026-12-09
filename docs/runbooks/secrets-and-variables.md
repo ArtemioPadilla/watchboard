@@ -190,10 +190,10 @@ curl -X POST -H "Authorization: Bearer $CRON_SECRET" https://push.watchboard.dev
 
 ### `ALERTS_SECRET` — live alerts without a redeploy (P-08)
 
-`deploy.yml` ignores `public/_hourly/**`, so the `alerts.json` the light scan
-commits every 15 min only reached the site with the next unrelated deploy:
-200 min late at the median. Now `light-scan.yml` POSTs the file to the Worker
-right after the commit (`scripts/ci/publish-alerts.ts`), the Worker stores it
+The `alerts.json` the light scan writes every 15 min (to `state/light-scan`
+since ADR-0005, not `main`) only reaches the static site with the next
+deploy: 200 min late at the median. Now `light-scan.yml` POSTs the file to
+the Worker right after the state push (`scripts/ci/publish-alerts.ts`), the Worker stores it
 in KV (`PUSH_SUBSCRIPTIONS`, key `alerts:latest`, ~96 writes a day) and serves
 it at `GET https://push.watchboard.dev/alerts` (ETag, 60 s cache, CORS for
 `https://watchboard.dev` only). `useAlerts.ts` reads that first and falls back

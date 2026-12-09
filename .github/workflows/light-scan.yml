@@ -79,16 +79,18 @@ jobs:
     # cancelled job's short grace period. The scan step carries its own,
     # shorter timeout so a slow scan fails its step and the commit still runs.
     # The job budget must cover setup (~25 s) + the scan's 4 min + the whole
-    # commit step: push-state.sh's 5 attempts sleep 30-38 s in backoff alone,
+    # commit step: state-branch.ts push's 5 attempts sleep 30-38 s in backoff alone,
     # before any pull/push time. With 5 min a slow scan left ~38 s, so the
     # push of state.alerted could be cancelled and the next run re-post
     # alerts that already went public. Keep job >= scan + 3, plus the 2 min
     # of the alerts publish step that runs after the commit, plus the 1 min
-    # of the heavy-scan dispatch after that.
-    timeout-minutes: 11
+    # of the heavy-scan dispatch after that, plus the 2 min of the state pull
+    # before the scan (ADR-0005).
+    timeout-minutes: 12
     steps:
-      # ref: main, not the run's SHA: a re-run reuses GITHUB_SHA and would not
-      # see the state.alerted an earlier attempt pushed.
+      # ref: main, not the run's SHA, for the code. The state itself is not on
+      # main any more: "Pull scan state" reads state/light-scan (ADR-0005), so
+      # a re-run sees the state.alerted an earlier attempt pushed.
       - uses: actions/checkout@v5
         with:
           ref: main
@@ -96,6 +98,20 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+
+      # ADR-0005: the scan state lives on the orphan branch state/light-scan,
+      # not on main; the heavy scan's (heavy-state.json, heavy-triage.json) on
+      # state/hourly-scan. Both are read before the scan: heavy-state.json says
+      # what the heavy scan already triaged, heavy-triage.json is folded into
+      # the audit log. A failed pull stops the job here: a scan without
+      # state.alerted re-posts what it already published (#198), and the
+      # commit step below cannot push without the lease this pull records.
+      - name: Pull scan state
+        id: state
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull light-scan hourly-scan
 
       - name: Run light scan
         id: scan
@@ -118,76 +134,53 @@ jobs:
       - name: Commit pending-candidates + triage-log + state
         id: commit
         # always(): a scan that alerted the public channel and then failed must
-        # still push whatever state it saved, or the next run re-posts.
-        if: always()
+        # still push whatever state it saved, or the next run re-posts. Not
+        # after a failed pull: there is no lease, and nothing was scanned.
+        if: always() && steps.state.outcome == 'success'
         env:
-          # push-state.sh alerts the PRIVATE ops chat on a final push failure.
+          SCAN_OUTCOME: ${{ steps.scan.outcome }}
+          # state-branch.ts alerts the PRIVATE ops chat on a final push failure.
           # TELEGRAM_CHANNEL_ID is passed only so it can refuse to alert when
           # the two secrets are ever the same chat.
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          STATE_SNAPSHOT_DIR: ${{ runner.temp }}/state-snapshot
+        # ADR-0005: one parentless commit force-pushed to state/light-scan
+        # (--force-with-lease on the SHA the pull read), never a commit on
+        # main. The branch holds exactly the files the scan left in
+        # public/_hourly/: state.json, pending-candidates.json (the queue the
+        # heavy scan triages, #376), triage-log.json and its weekly partitions
+        # (a partition the scan pruned is simply absent, #411), alerts.json and
+        # gdacs.json. History of these files is the run artifact below.
+        # Verify the artefact after a successful scan: the queue must be on the
+        # branch and alerts.json rewritten by this run (its `generated` stamp
+        # changes every run). A crashed scan never reaches those writes, and
+        # the check must not stop its saved state landing, so it only runs
+        # after a success and after the push.
         run: |
-          git config user.name  "watchboard-bot"
-          git config user.email "bot@watchboard.dev"
-          # Add each file separately. `git add a b c` fails as a whole when any
-          # path is missing, and the `|| true` hid it: pending-candidates.json
-          # was written to scripts/state/ (and gitignored), not public/_hourly/,
-          # so the add aborted and state.json was never staged either. Nothing
-          # from this workflow has been committed since 2026-05-21 as a result —
-          # state.alerted never persisted, so the dedup added in #198 started
-          # every run with no memory and re-posted the same stories every
-          # 15 minutes.
-          # The weekly archives (triage-log-YYYY-Www.json) must be committed too.
-          # The log partitions aged-out entries into them and prunes the main
-          # file; committing only the main file means those entries are pruned
-          # from a tracked file into an untracked one that the next run's fresh
-          # checkout never sees. They are gone, and the `weeks` index in the
-          # main log points at files that were never pushed -- which is why the
-          # audit page's archive loader has always had nothing to load.
-          # pending-candidates.json is the queue the heavy scan (hourly-scan.yml)
-          # triages. It now lives in public/_hourly/ and must be committed: in
-          # scripts/state/ (gitignored) it never reached the heavy scan's
-          # checkout, and 0 of 649 queued URLs became an event source (#376).
-          for f in public/_hourly/triage-log.json public/_hourly/state.json \
-                   public/_hourly/pending-candidates.json \
-                   public/_hourly/alerts.json public/_hourly/gdacs.json public/_hourly/triage-log-[0-9]*.json; do
-            [ -f "$f" ] && git add "$f"
-          done
-          # The scan writes the queue on every successful run, even empty.
-          # Fail if it is neither committed nor staged: that is the #376
-          # failure (a queue the heavy scan never sees) happening again.
-          if [ "${{ steps.scan.outcome }}" = "success" ]; then
-            git ls-files --error-unmatch public/_hourly/pending-candidates.json >/dev/null 2>&1 \
-              || { echo '::error::public/_hourly/pending-candidates.json is not tracked — the heavy scan will never see the queue'; exit 1; }
+          checks=()
+          if [ "$SCAN_OUTCOME" = "success" ]; then
+            checks=(--require pending-candidates.json --changed alerts.json)
           fi
-          # Archives past ARCHIVE_RETENTION_WEEKS are deleted by the scan
-          # (src/lib/triage-log.ts). The loop above only stages files that
-          # exist, so stage the deletions too -- otherwise the pruned weeks
-          # stay committed and served, and the next checkout restores them.
-          # ls-files (not `git add -A <glob>`): a glob matching nothing is not
-          # an error here.
-          git ls-files -z --deleted -- 'public/_hourly/triage-log-[0-9]*.json' \
-            | xargs -0 -r git rm -q --cached --
-          if ! git diff --cached --quiet; then
-            # Verify the artefact, not the exit code: the alerts feed must be
-            # in this commit with a timestamp from this run. Only after a
-            # successful scan: a crashed scan never reaches the alerts.json
-            # write, and this guard must not stop its saved state landing.
-            if [ "${{ steps.scan.outcome }}" = "success" ]; then
-              git diff --cached --name-only | grep -q '^public/_hourly/alerts.json$' \
-                || { echo '::error::public/_hourly/alerts.json was not staged'; exit 1; }
-            fi
-            git commit -m "chore(light-scan): update pending + audit + state $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            # Rebase + retry + backoff; on final failure a PRIVATE ops alert
-            # (TELEGRAM_ALERT_CHAT_ID only) so the state is landed by hand.
-            PUSH_STATE_DETAIL="light-scan state.alerted — $(git show --stat --format= HEAD | tail -1)" \
-              bash scripts/ci/push-state.sh light-scan-state 5
-          fi
+          PUSH_STATE_DETAIL="light-scan state.alerted" \
+            npx tsx scripts/ci/state-branch.ts push light-scan "${checks[@]}"
 
-      # deploy.yml ignores public/_hourly/**, so the committed alerts.json only
-      # reached the site with the next unrelated deploy: 200 min late at the
-      # median (review 2026-12, P-08). Post it to the Worker, which serves it at
+      # 14 days of every pushed state, where a re-post is debugged now that
+      # the branch keeps no history (ADR-0005, "Se pierde").
+      - name: Keep this run's state as an artifact
+        if: always() && steps.state.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: light-scan-state
+          path: ${{ runner.temp }}/state-snapshot/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      # The static alerts.json only reaches the site with the next deploy
+      # (which pulls state/light-scan, ADR-0005): 200 min late at the median
+      # (review 2026-12, P-08). Post it to the Worker, which serves it at
       # push.watchboard.dev/alerts; useAlerts.ts reads that first and falls
       # back to the static copy. After the commit, so a slow Worker can never
       # eat the budget that lands state.alerted. Without ALERTS_SECRET this is a
@@ -204,8 +197,8 @@ jobs:
       # The light scan is what starts the heavy scan (docs/adr/0004). The queue
       # it just pushed reaches AI triage within minutes instead of waiting for
       # the 6 h schedule of hourly-scan.yml, which stays as the fallback. Only
-      # after the commit landed: a dispatched run checks out main and must find
-      # the queue there. heavy-dispatch.ts decides (something waiting, no
+      # after the push landed: a dispatched run pulls state/light-scan and must
+      # find the queue there. heavy-dispatch.ts decides (something waiting, no
       # heavy run in flight, 60 min since the last one with a candidate >=
       # 0.85 or 240 min without, at most 10 dispatches a day) and is the only
       # place that calls workflow_dispatch; hourly-scan.yml's guard job

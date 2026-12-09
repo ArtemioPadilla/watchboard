@@ -75,3 +75,18 @@ video/src/data/breaking-data-*.json
 scripts/state/gazetteer.json
 scripts/state/aggregator-resolutions.json
 scout-coverage.txt
+
+# Scan state (ADR-0005). Each writer keeps its files on its own orphan branch
+# (state/light-scan, state/hourly-scan, state/telegram), pushed by
+# scripts/ci/state-branch.ts; readers pull them into public/_hourly/ at run
+# time. Committing them to main again would bring back the history growth
+# the ADR removed. public/_hourly/archive/ and today-updates.json stay on main.
+public/_hourly/state.json
+public/_hourly/pending-candidates.json
+public/_hourly/triage-log.json
+public/_hourly/triage-log-[0-9]*.json
+public/_hourly/alerts.json
+public/_hourly/gdacs.json
+public/_hourly/heavy-state.json
+public/_hourly/heavy-triage.json
+public/_hourly/telegram-sent.json

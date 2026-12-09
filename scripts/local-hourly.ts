@@ -5,14 +5,15 @@
  * Replaces the GitHub Actions workflow with a local cron job using Bedrock.
  *
  * Pipeline:
- * 1. git pull --rebase
+ * 1. git pull --rebase, then the scan state from state/light-scan and
+ *    state/hourly-scan (ADR-0005: it is not on main)
  * 2. RSS poll (hourly-scan.ts)
  * 3. Pre-filter + dedup (inline)
  * 4. AI triage via Bedrock Sonnet
  * 5. For each tracker update: AI data update via Bedrock
  * 6. Validate JSON (Zod)
  * 7. Write digests + tweet text
- * 8. git commit + push
+ * 8. git commit + push (trackers), then the heavy scan's state to state/hourly-scan
  * 9. Trigger deploy workflow
  *
  * Usage: npx tsx scripts/local-hourly.ts
@@ -45,6 +46,7 @@ import {
   safeFetchText,
   ThumbnailDeduplicator,
 } from './thumbnail-utils.js';
+import { defaultDeps, pull as pullState, push as pushState, type StateName } from './ci/state-branch.js';
 
 // --- Constants ---
 
@@ -61,15 +63,16 @@ const MAX_UPDATE_TOKENS = 4096;
 const CANDIDATES_PATH = '/tmp/hourly-candidates.json';
 const ACTION_PLAN_PATH = '/tmp/hourly-action-plan.json';
 /**
- * The public/_hourly files the heavy scan owns (ADR-0004), the same two that
- * hourly-scan.yml stages. Every other file there has another single writer:
- * state.json, the pending queue, the triage log and alerts.json are the
- * light scan's, telegram-sent.json is telegram-notify's.
+ * The scan state this script reads, and the one it writes (ADR-0004 /
+ * ADR-0005). It does the heavy scan's job, so it pushes the heavy scan's
+ * branch (heavy-state.json, heavy-triage.json) and only that one: state.json,
+ * the pending queue, the triage log and alerts.json are the light scan's
+ * (state/light-scan), telegram-sent.json is telegram-notify's
+ * (state/telegram). The push is lease-guarded, so a CI heavy run that
+ * pushed in between is never overwritten; this run's state is then refused.
  */
-const HEAVY_SCAN_HOURLY_FILES = [
-  'public/_hourly/heavy-state.json',
-  'public/_hourly/heavy-triage.json',
-] as const;
+const STATE_READ: StateName[] = ['light-scan', 'hourly-scan'];
+const STATE_WRITTEN: StateName = 'hourly-scan';
 
 // --- Bedrock Client ---
 
@@ -606,11 +609,9 @@ function gitCommitAndPush(trackers: string[]): boolean {
     for (const tracker of trackers) {
       run(`git add trackers/${tracker}/`);
     }
-    // A directory-wide `git add public/_hourly/` made this script a second
-    // writer of every light-scan file there.
-    for (const f of HEAVY_SCAN_HOURLY_FILES) {
-      if (existsSync(join(ROOT, f))) run(`git add -- ${f}`);
-    }
+    // Never public/_hourly/: a directory-wide add made this script a second
+    // writer of every light-scan file there, and since ADR-0005 the scan
+    // state is not on main at all (it is gitignored; pushHeavyState sends it).
     run('git add public/_social/ || true');
 
     // Check if there are changes
@@ -648,6 +649,13 @@ function gitCommitAndPush(trackers: string[]): boolean {
   }
 }
 
+/** The heavy scan's state to its own branch (ADR-0005), lease-guarded. */
+async function pushHeavyState(): Promise<boolean> {
+  const code = await pushState(defaultDeps(ROOT), STATE_WRITTEN);
+  if (code !== 0) log(`State push to ${STATE_WRITTEN} failed (exit ${code}) — see the ::error:: above`);
+  return code === 0;
+}
+
 // --- Step 9: Trigger deploy ---
 
 function triggerDeploy(): void {
@@ -668,6 +676,14 @@ async function main() {
   // Step 1: Git pull
   if (!gitPull()) {
     log('ABORT: Git pull failed');
+    process.exit(1);
+  }
+  // The scan state is on state/* branches, not main (ADR-0005). Without it
+  // the poll would triage the whole queue again.
+  try {
+    for (const name of STATE_READ) await pullState(defaultDeps(ROOT), name);
+  } catch (err: any) {
+    log(`ABORT: could not pull the scan state: ${err.message}`);
     process.exit(1);
   }
 
@@ -745,6 +761,7 @@ async function main() {
   // Step 8: Commit and push
   if (updatedTrackers.length > 0) {
     if (gitCommitAndPush(updatedTrackers)) {
+      await pushHeavyState();
       // Step 9: Trigger deploy
       triggerDeploy();
     }

@@ -78,6 +78,15 @@ jobs:
           POSTHOG_API_HOST: ${{ vars.POSTHOG_API_HOST }}
         run: npx tsx scripts/metrics/audience.ts utm
 
+      # triage-log.json and state.json (alerted) are on state/light-scan, not
+      # main (ADR-0005). Gitignored, so the metrics commit never picks them up.
+      - name: Pull light-scan state
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull light-scan --optional
+
       - name: Latency ledger
         id: latency
         continue-on-error: true
