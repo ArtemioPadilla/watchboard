@@ -383,6 +383,40 @@ describe('translate-data.yml schedule', () => {
     expect(resolve).toMatch(/::error::cron .* has no locale mapping/);
   });
 
+  // Owner decision TR (2026-12-09): one extra Spanish run a week, only when a
+  // quota probe shows headroom. Without the gate it would be a second weekly
+  // Spanish run spending quota whatever the Max window says.
+  it('runs an extra Spanish translation on Wednesday, gated on quota headroom', () => {
+    const y = src();
+    expect(y).toContain("- cron: '0 22 * * 3'");
+    const resolve = y.split(/\n\s+- name: /).find((s) => s.startsWith('Resolve target trackers'))!;
+    expect(resolve).toContain("'0 22 * * 3') LOCALE=es; OPTIONAL=true ;;");
+    // The weekly runs are not optional.
+    for (const c of ['0 22 * * 0', '0 22 * * 2', '0 22 * * 4']) {
+      expect(resolve).toMatch(new RegExp(`'${c.replace(/\*/g, '\\*')}'\\) LOCALE=[a-z]{2} ;;`));
+    }
+    expect(resolve).toMatch(/echo "optional=\$OPTIONAL" >> "\$GITHUB_OUTPUT"/);
+
+    const steps = y.split(/\n\s+- name: /);
+    const idx = (name: string) => steps.findIndex((s) => s.startsWith(name));
+    const probe = steps[idx('Quota probe')];
+    const gate = steps[idx('Quota headroom')];
+    expect(probe, 'no quota probe step').toBeTruthy();
+    expect(gate, 'no quota headroom step').toBeTruthy();
+    expect(probe).toMatch(/if: steps\.resolve\.outputs\.optional == 'true'/);
+    expect(probe).toContain('continue-on-error: true');
+    expect(gate).toMatch(/if: steps\.resolve\.outputs\.optional == 'true'/);
+    expect(gate).toContain('scripts/metrics/quota.ts headroom');
+    expect(gate).toContain('--max 0.70');
+    expect(gate).not.toContain('continue-on-error');
+    // The gate runs before the plan, and the plan (hence the translation)
+    // stops when the gate says no.
+    expect(idx('Quota headroom')).toBeLessThan(idx('Plan pending translations'));
+    expect(steps[idx('Plan pending translations')]).toContain("steps.quota_gate.outputs.proceed != 'false'");
+    // Validation is untouched: same plan → validate → gate chain.
+    expect(steps[idx('Validate per tracker and record hashes')]).toContain('translation-run.ts validate');
+  });
+
   it('covers every locale that has translated data in the repo', () => {
     const { readdirSync, existsSync } = require('node:fs') as typeof import('node:fs');
     const locales = new Set<string>();
