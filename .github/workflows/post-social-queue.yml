@@ -75,6 +75,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          # Off (anything but 'true') = announce nothing; the queue stays as the
+          # X proposal history (decision D2, 2026-12-09).
+          X_POSTING_ENABLED: ${{ vars.X_POSTING_ENABLED }}
         run: npx tsx scripts/notify-social-proposals.ts
 
       - name: Commit and push

@@ -227,13 +227,14 @@ curl -sI https://push.watchboard.dev/alerts   # 200 + ETag once the first scan h
 
 ## Variables
 
-**One of the eight is set** (`X_POSTING_ENABLED=true`, 18 Oct 2026). The other
+**One of the eight is set**: `X_POSTING_ENABLED`, `true` from 18 Oct 2026 and
+`false` from 9 Dec 2026 (owner decision D2, see "X is off" below). The other
 seven fall back to their defaults, which is why some features look broken when
 they are simply switched off.
 
 | variable | default when unset | set it to | workflow |
 | --- | --- | --- | --- |
-| `X_POSTING_ENABLED` | X posting off | **set to `true`.** On its own it publishes nothing: the poster still sends only entries a human approved in `/social/`. See "Approving what X posts" below | post-social-queue |
+| `X_POSTING_ENABLED` | X posting off, and nothing announced in the ops chat | **`false`** since 9 Dec 2026 (decision D2). `true` turns the X poster back on — it still sends only entries a human approved in `/social/` — and turns the approval announcements back on. See "X is off" below | post-social-queue, update-data (notifier) |
 | `X_ALLOW_AUTO_APPROVED` | **only human-approved entries post** | **leave unset.** Setting `true` lets the AI publish without you approving in `/social/`. The account was suspended once for "inauthentic behavior" | post-social-queue |
 | `CLAUDE_MODEL` | `claude-sonnet-5-5` | nothing, normally. Set it to roll the hourly scan back to an older model without a commit | hourly-scan |
 | `META_IG_USER_ID` | Instagram adapter disabled | your Instagram professional account id | daily-video |
@@ -248,7 +249,53 @@ they are simply switched off.
 
 ---
 
-## Approving what X posts
+## X is off (decision D2, 9 Dec 2026)
+
+Seventy-five proposals were announced in the ops chat between October and
+December and none was approved, so X is off again: `X_POSTING_ENABLED=false`.
+What that changes, and what it deliberately does not:
+
+- **The X poster does not run** (`post-social-queue.yml` gates the step on
+  `vars.X_POSTING_ENABLED == 'true'`).
+- **The ops chat hears nothing about proposals.**
+  `scripts/notify-social-proposals.ts` reads the same variable (passed by
+  both workflows that run it) and, unless it is exactly `true`, writes a
+  `::notice::` and a step-summary line with how many entries are waiting,
+  sends nothing and records nothing.
+- **The nightly still writes and judges the queue.** Every entry in
+  `public/_social/queue-YYYY-MM-DD.json` keeps its type, tracker, language,
+  text, the rules judge's verdict, comment and fact checks, and its status.
+  Nothing deletes queue files (there are files back to March 2026), so they
+  are the record of what would have gone to X.
+- **Bluesky is unchanged**: it posts what the judge auto-approved, as before.
+  Approving an entry by hand in `/social/` still works and sends it to
+  Bluesky.
+
+### Reviewing the X proposal history
+
+```bash
+npx tsx scripts/social-proposal-history.ts                    # all queue files, one row per month + total
+npx tsx scripts/social-proposal-history.ts --from 2026-12-09  # only since X was turned off
+npx tsx scripts/social-proposal-history.ts --json             # the same numbers as JSON
+```
+
+Per month it counts entries by status, judge verdict (PUBLISH / REVIEW /
+KILL), type and language, plus three columns that answer the question
+before turning X back on:
+
+- **human-approved** — entries someone approved in `/social/`;
+- **X-eligible if auto** — judged PUBLISH and approved (auto or by hand):
+  what X would have posted with `X_ALLOW_AUTO_APPROVED=true`;
+- **posted to X / posted to Bluesky** — what actually went out (old entries
+  kept Bluesky's post URI in `tweetId`; the script tells the two apart).
+
+To read individual proposals, open a queue file (or `/social/`, which shows
+the judge panel per entry). The REVIEW entries' `judge.comment` says which
+figure was not found in the tracker data, which is where the prompt or the
+judge can improve. To turn X back on: set `X_POSTING_ENABLED=true`; the
+announcements and the approval loop below resume with it.
+
+## Approving what X posts (while `X_POSTING_ENABLED=true`)
 
 `X_POSTING_ENABLED=true` opens the path; it does not publish anything.
 `post-social-queue.ts` sends only entries whose status is `approved` — what a
@@ -274,8 +321,9 @@ the next slot (08:00 / 13:00 / 18:00 / 22:00 UTC) posts what you approved.
 
 ## What to configure, in priority order
 
-1. ~~**`X_POSTING_ENABLED=true`**~~ — done, 18 Oct 2026. Keep
-   `X_ALLOW_AUTO_APPROVED` unset so nothing publishes without your approval.
+1. ~~**`X_POSTING_ENABLED=true`**~~ — done 18 Oct 2026, set back to `false`
+   on 9 Dec 2026 (decision D2; see "X is off"). Keep `X_ALLOW_AUTO_APPROVED`
+   unset so nothing publishes without your approval if it is turned back on.
 2. **`META_PAGE_ACCESS_TOKEN`** (secret) + **`META_IG_USER_ID`**,
    **`META_FB_PAGE_ID`** (variables) — all three or Instagram and Facebook
    stay off. Partial configuration is detected and reported, not guessed at.

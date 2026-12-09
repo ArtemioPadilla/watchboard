@@ -92,7 +92,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `FRESHNESS_STALE_RATIO` | CI scripts | `scripts/check-data-freshness.ts` |
 | `GITHUB_OUTPUT` | CI scripts | `scripts/check-data-freshness.ts`, `scripts/ci/parse-triage-plan.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/record-heavy-triage.ts`, `scripts/self-review-pick.ts`, `scripts/translation-run.ts` |
 | `GITHUB_REPOSITORY` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts`, `scripts/notify-social-proposals.ts` |
-| `GITHUB_STEP_SUMMARY` | CI scripts | `scripts/check-data-freshness.ts`, `scripts/check-media-fingerprints.ts`, `scripts/check-video-destinations.ts`, `scripts/ci/prune-candidates.ts`, `scripts/ci/publish-alerts.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/self-review-file.ts`, `scripts/self-review-notify.ts`, `scripts/translation-run.ts` |
+| `GITHUB_STEP_SUMMARY` | CI scripts | `scripts/check-data-freshness.ts`, `scripts/check-media-fingerprints.ts`, `scripts/check-video-destinations.ts`, `scripts/ci/prune-candidates.ts`, `scripts/ci/publish-alerts.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/notify-social-proposals.ts`, `scripts/self-review-file.ts`, `scripts/self-review-notify.ts`, `scripts/translation-run.ts` |
 | `GITHUB_TOKEN` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts` |
 | `MAX_BACKFILL_GAPS` | CI scripts | `scripts/backfill-gaps.ts` |
 | `META_FB_PAGE_ID` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/meta-publish.ts` |
@@ -132,6 +132,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `X_ALLOW_AUTO_APPROVED` | CI scripts | `scripts/post-social-queue.ts` |
 | `X_API_KEY` | CI scripts | `scripts/post-social-queue.ts`, `scripts/x-check.ts` |
 | `X_API_SECRET` | CI scripts | `scripts/post-social-queue.ts`, `scripts/x-check.ts` |
+| `X_POSTING_ENABLED` | CI scripts | `scripts/notify-social-proposals.ts` |
 | `X_TEST_TEXT` | CI scripts | `scripts/x-check.ts` |
 | `YOUTUBE_API_KEY` | CI scripts | `scripts/backfill-youtube.ts` |
 | `YOUTUBE_CLIENT_ID` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/youtube-publish.ts`, `scripts/youtube-oauth.ts` |
