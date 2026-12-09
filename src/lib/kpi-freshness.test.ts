@@ -80,6 +80,6 @@ describe('KpiSchema value length (E4-02)', () => {
     const prose = 'SEP 26: Hudson Institute Analysis Urges Allies to Watch Europe Force Review Closely; SEP 24: Rutte Says…';
     const r = KpiSchema.safeParse({ ...base, value: prose });
     expect(r.success).toBe(false);
-    expect(r.success ? '' : r.error.errors[0].message).toMatch(/at most 80 characters/);
+    expect(r.success ? '' : r.error.issues[0].message).toMatch(/at most 80 characters/);
   });
 });

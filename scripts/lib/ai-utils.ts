@@ -243,18 +243,17 @@ export function describeType(type: z.ZodType): string {
   if (type instanceof z.ZodString) return 'string';
   if (type instanceof z.ZodNumber) return 'number';
   if (type instanceof z.ZodBoolean) return 'boolean';
-  if (type instanceof z.ZodEnum) return (type as z.ZodEnum<[string, ...string[]]>).options.map((o: string) => `"${o}"`).join(' | ');
-  if (type instanceof z.ZodOptional) return describeType((type as z.ZodOptional<z.ZodType>).unwrap()) + ' (optional)';
-  if (type instanceof z.ZodArray) return describeType((type as z.ZodArray<z.ZodType>).element) + '[]';
-  if (type instanceof z.ZodUnion) return (type as z.ZodUnion<[z.ZodType, ...z.ZodType[]]>).options.map((o: z.ZodType) => describeType(o)).join(' | ');
-  if (type instanceof z.ZodLiteral) return JSON.stringify((type as z.ZodLiteral<unknown>).value);
+  if (type instanceof z.ZodEnum) return type.options.map((o) => `"${String(o)}"`).join(' | ');
+  if (type instanceof z.ZodOptional) return describeType(type.unwrap() as z.ZodType) + ' (optional)';
+  if (type instanceof z.ZodArray) return describeType(type.element as z.ZodType) + '[]';
+  if (type instanceof z.ZodUnion) return type.options.map((o) => describeType(o as z.ZodType)).join(' | ');
+  if (type instanceof z.ZodLiteral) return [...type.values].map((v) => JSON.stringify(v)).join(' | ');
   if (type instanceof z.ZodTuple) {
-    const items = (type as z.ZodTuple<[z.ZodType, ...z.ZodType[]]>).items.map((i: z.ZodType) => describeType(i));
+    const items = type.def.items.map((i) => describeType(i as z.ZodType));
     return `[${items.join(', ')}]`;
   }
   if (type instanceof z.ZodObject) {
-    const shape = (type as z.ZodObject<z.ZodRawShape>).shape;
-    const fields = Object.entries(shape).map(([k, v]) => `"${k}": ${describeType(v as z.ZodType)}`);
+    const fields = Object.entries(type.shape).map(([k, v]) => `"${k}": ${describeType(v as z.ZodType)}`);
     return `{ ${fields.join(', ')} }`;
   }
   return 'any';

@@ -332,7 +332,7 @@ jobs:
                 console.log('  ✓', file);
               } else {
                 console.error('  ✗', file);
-                for (const err of result.error.errors.slice(0, 3)) {
+                for (const err of result.error.issues.slice(0, 3)) {
                   console.error('    ', err.path.join('.'), ':', err.message);
                 }
                 failures++;
@@ -350,7 +350,7 @@ jobs:
                   console.log('  ✓ events/' + ef);
                 } else {
                   console.error('  ✗ events/' + ef);
-                  for (const err of result.error.errors.slice(0, 3)) {
+                  for (const err of result.error.issues.slice(0, 3)) {
                     console.error('    ', err.path.join('.'), ':', err.message);
                   }
                   failures++;

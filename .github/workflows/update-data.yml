@@ -802,7 +802,7 @@ jobs:
                 console.log('  ✓', file);
               } else {
                 console.error('  ✗', file);
-                for (const err of result.error.errors.slice(0, 5)) {
+                for (const err of result.error.issues.slice(0, 5)) {
                   const field = err.path.join('.');
                   console.error('    ', field, ':', err.message);
                   errors.push({ tracker: slug, file, field, message: err.message });
@@ -824,7 +824,7 @@ jobs:
                   console.log('  ✓ events/' + ef);
                 } else {
                   console.error('  ✗ events/' + ef);
-                  for (const err of result.error.errors.slice(0, 5)) {
+                  for (const err of result.error.issues.slice(0, 5)) {
                     const field = err.path.join('.');
                     // Printed as well as collected: the non-events branch above
                     // logs the reason, this one only recorded it, so a failing
@@ -1049,13 +1049,13 @@ jobs:
               const fp = path.join(dataDir, file);
               if (!fs.existsSync(fp)) continue;
               const result = schema.safeParse(JSON.parse(fs.readFileSync(fp, 'utf8')));
-              if (!result.success) { result.error.errors.slice(0,5).forEach(e => errors.push({tracker:slug,file,field:e.path.join('.'),message:e.message})); failures++; }
+              if (!result.success) { result.error.issues.slice(0,5).forEach(e => errors.push({tracker:slug,file,field:e.path.join('.'),message:e.message})); failures++; }
             }
             const eventsDir = path.join(dataDir, 'events');
             if (fs.existsSync(eventsDir)) {
               for (const ef of fs.readdirSync(eventsDir).filter(f => f.endsWith('.json'))) {
                 const result = eventSchema.safeParse(JSON.parse(fs.readFileSync(path.join(eventsDir,ef),'utf8')));
-                if (!result.success) { result.error.errors.slice(0,5).forEach(e => errors.push({tracker:slug,file:'events/'+ef,field:e.path.join('.'),message:e.message})); failures++; }
+                if (!result.success) { result.error.issues.slice(0,5).forEach(e => errors.push({tracker:slug,file:'events/'+ef,field:e.path.join('.'),message:e.message})); failures++; }
               }
             }
           }

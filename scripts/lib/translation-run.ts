@@ -328,7 +328,7 @@ export function validateTranslatedFile(trackerDir: string, locale: string, rel: 
   if (schema) {
     const parsed = schema.safeParse(translated);
     if (!parsed.success) {
-      for (const e of parsed.error.errors.slice(0, 3)) problems.push(`${rel} schema [${e.path.join('.')}]: ${e.message}`);
+      for (const e of parsed.error.issues.slice(0, 3)) problems.push(`${rel} schema [${e.path.join('.')}]: ${e.message}`);
     }
   }
   return problems;

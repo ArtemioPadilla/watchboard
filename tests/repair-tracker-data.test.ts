@@ -88,6 +88,6 @@ describe('repairMapLines', () => {
     }];
     repairMapLines(rows, '2026-10-11');
     const r = MapLineSchema.safeParse(rows[0]);
-    expect(r.success, JSON.stringify((r as any).error?.errors ?? [])).toBe(true);
+    expect(r.success, JSON.stringify((r as any).error?.issues ?? [])).toBe(true);
   });
 });

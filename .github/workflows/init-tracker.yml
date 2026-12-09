@@ -308,7 +308,7 @@ jobs:
             console.log('✓ tracker.json passes TrackerConfigSchema');
           } else {
             console.error('✗ tracker.json failed validation:');
-            for (const err of result.error.errors) {
+            for (const err of result.error.issues) {
               console.error('  ', err.path.join('.'), ':', err.message);
             }
             process.exit(1);
