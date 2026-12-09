@@ -67,8 +67,8 @@ them. It needs a partner that was never set:
 
 | secret | status | without it | workflows |
 | --- | --- | --- | --- |
-| `CLOUDFLARE_API_TOKEN` | **set** (verify it still has the permissions below) | the Worker is not deployed; the job warns and the step summary says "Worker deploy skipped" | deploy-worker |
-| `CLOUDFLARE_ACCOUNT_ID` | **MISSING** | same — both are required, a partial pair deploys nothing | deploy-worker |
+| `CLOUDFLARE_API_TOKEN` | **set** (verify it still has the permissions below) | the Worker is not deployed; the job warns and the step summary says "Worker deploy skipped". `kv-newsletter-audit` (manual) warns and reads nothing | deploy-worker, kv-newsletter-audit |
+| `CLOUDFLARE_ACCOUNT_ID` | **MISSING** | same — both are required, a partial pair deploys nothing | deploy-worker, kv-newsletter-audit |
 
 The token needs the **"Edit Cloudflare Workers"** template permissions
 (Workers Scripts: Edit, Workers KV Storage: Edit, Workers Routes: Edit on the

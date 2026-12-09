@@ -38,6 +38,17 @@ on:
         description: 'Is this the hub/overview tracker for its series? (true/false)'
         required: false
         default: 'false'
+      template:
+        description: 'Shock template that pre-fills tracker.json (docs/runbooks/shock-tracker.md); none = design it from scratch'
+        type: choice
+        required: false
+        default: 'none'
+        options:
+          - none
+          - war
+          - disaster
+          - election
+          - political-crisis
 
 permissions:
   contents: write
@@ -63,6 +74,7 @@ jobs:
       INIT_AUTO_SEED: ${{ github.event.inputs.auto_seed }}
       INIT_DOMAIN: ${{ github.event.inputs.domain }}
       INIT_SERIES_ID: ${{ github.event.inputs.series_id }}
+      INIT_TEMPLATE: ${{ github.event.inputs.template || 'none' }}
     outputs:
       created: ${{ steps.changes.outputs.changed }}
       built: ${{ steps.build_test.outputs.build }}
@@ -99,6 +111,22 @@ jobs:
           echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
           echo "Tracker slug '${SLUG}' is available"
 
+      # D-03: a shock template writes tracker.json (sections, nav, map
+      # categories, globe layout, breaking-story update policy, backfill
+      # targets) and the empty data files, so the agent below only fills the
+      # topic-specific fields. The brief it gets lists exactly those fields
+      # and the KPI skeleton; "Validate tracker config schema" refuses the
+      # tracker while any placeholder is left.
+      - name: Scaffold from shock template
+        id: template
+        if: github.event.inputs.template != '' && github.event.inputs.template != 'none'
+        env:
+          START_DATE: ${{ github.event.inputs.start_date }}
+          BRIEF_FILE: /tmp/tracker-template-brief.md
+        run: |
+          npx tsx scripts/ci/tracker-template.ts scaffold "$TRACKER_SLUG" "$INIT_TEMPLATE"
+          bash scripts/ci/set-output-file.sh brief "$BRIEF_FILE"
+
       - name: Initialize tracker with Claude Code
         uses: anthropics/claude-code-action@v1
         continue-on-error: true
@@ -119,6 +147,15 @@ jobs:
             - Series Name: ${{ github.event.inputs.series_name || 'none' }}
             - Series Order: ${{ github.event.inputs.series_order || 'none' }}
             - Is Hub: ${{ github.event.inputs.is_hub || 'false' }}
+
+            ${{ steps.template.outputs.brief || 'TEMPLATE: none — design tracker.json from scratch: follow STEP 1 to STEP 4 in full.' }}
+
+            WITH A TEMPLATE (a "TEMPLATE: <kind>" block above, not "TEMPLATE: none"): tracker.json and the empty data
+            files already exist. In STEP 1 read only src/lib/tracker-config.ts and src/lib/schemas.ts (MetaSchema, KpiSchema).
+            In STEP 2 edit tracker.json in place: fill the listed fields for this topic and region, add the series and
+            taxonomy fields below where given, and change nothing the block says to keep. In STEP 3 write only meta.json
+            and the KPIs of the skeleton you can source; leave update-log.json and the other data files as they are.
+            Then STEP 4.
 
             ══════════════════════════════════════════════
             STEP 1 — STUDY EXISTING TRACKERS AS EXAMPLES
@@ -297,23 +334,11 @@ jobs:
       - name: Validate tracker config schema
         id: config_check
         if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        # TrackerConfigSchema, plus (for a scaffolded tracker) no template
+        # placeholder left: whole-world bounds or a "FILL:" name would
+        # otherwise ship as a live dashboard.
         run: |
-          SLUG="$TRACKER_SLUG"
-          npx tsx -e "
-          import { TrackerConfigSchema } from './src/lib/tracker-config.js';
-          import fs from 'fs';
-          const raw = JSON.parse(fs.readFileSync('trackers/${SLUG}/tracker.json', 'utf8'));
-          const result = TrackerConfigSchema.safeParse(raw);
-          if (result.success) {
-            console.log('✓ tracker.json passes TrackerConfigSchema');
-          } else {
-            console.error('✗ tracker.json failed validation:');
-            for (const err of result.error.errors) {
-              console.error('  ', err.path.join('.'), ':', err.message);
-            }
-            process.exit(1);
-          }
-          "
+          npx tsx scripts/ci/tracker-template.ts check "$TRACKER_SLUG"
           echo "valid=true" >> $GITHUB_OUTPUT
 
       - name: Build test
@@ -402,6 +427,7 @@ jobs:
           echo "**Auto-seed**: ${INIT_AUTO_SEED}" >> $GITHUB_STEP_SUMMARY
           echo "**Domain**: ${INIT_DOMAIN:-auto-detected}" >> $GITHUB_STEP_SUMMARY
           echo "**Series**: ${INIT_SERIES_ID:-none}" >> $GITHUB_STEP_SUMMARY
+          echo "**Template**: ${INIT_TEMPLATE:-none}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
 
           CONFIG="trackers/${SLUG}/tracker.json"

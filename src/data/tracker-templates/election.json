@@ -1,0 +1,85 @@
+{
+  "kind": "election",
+  "version": 1,
+  "label": "Election",
+  "summary": "A national election, runoff or referendum: campaign, polling day, count, disputes and transfer of power.",
+  "fill": [
+    { "path": "name", "hint": "Full tracker name, e.g. \"Brazil General Election 2026\"" },
+    { "path": "shortName", "hint": "Two or three words, e.g. \"Brazil Election\"" },
+    { "path": "description", "hint": "1-2 sentences: which office or question, the country, the voting date(s)" },
+    { "path": "region", "hint": "One RegionSchema value (src/lib/tracker-config.ts)" },
+    { "path": "country", "hint": "ISO 3166-1 alpha-2 code" },
+    { "path": "map.bounds", "hint": "Real bounds of the country" },
+    { "path": "map.center", "hint": "Centre of the country (lon, lat)" },
+    { "path": "globe.cameraPresets", "hint": "4-6 presets at real coordinates: a national overview, the capital and the decisive regions" },
+    { "path": "politicalAvatars", "hint": "4-6 short ids for the main candidates or parties, the electoral authority and observers" },
+    { "path": "ai.systemPrompt", "hint": "Replace the FILL line with the country, office and voting dates; name the electoral authority and the topic's tier 1 and tier 2 sources" },
+    { "path": "ai.searchContext", "hint": "A concise search query naming the country, office and year" },
+    { "path": "ai.coordValidation", "hint": "map.bounds widened by about one degree on each side" }
+  ],
+  "kpis": [
+    { "id": "campaign-day", "label": "Day of Tracking", "color": "blue", "hint": "Calendar arithmetic from startDate; written by the scaffold", "dayCounter": { "from": "startDate" } },
+    { "id": "votes-counted", "label": "Votes Counted", "color": "blue", "hint": "Share of ballots or polling stations counted, from the electoral authority" },
+    { "id": "leading-result", "label": "Leading Result", "color": "amber", "hint": "Short: \"Silva 48.2%\" — official count only, never an exit poll or a party's claim" },
+    { "id": "turnout", "label": "Turnout", "color": "green", "hint": "Official turnout percentage" },
+    { "id": "result-status", "label": "Result Status", "color": "amber", "hint": "\"Polls open\", \"Preliminary\", \"Contested\", \"Certified\"" },
+    { "id": "irregularities", "label": "Reported Irregularities", "color": "red", "hint": "Complaints or incidents reported by the authority or observer missions; contested when parties dispute them" }
+  ],
+  "searchContextHints": [
+    "<country> election results electoral authority",
+    "<country> <office> vote count",
+    "<country> election observers OAS EU",
+    "<candidate> <candidate> runoff"
+  ],
+  "tracker": {
+    "slug": "template-election",
+    "name": "FILL: tracker name",
+    "shortName": "FILL: short name",
+    "description": "FILL: which office or question, the country and the voting date(s).",
+    "icon": "🗳️",
+    "color": "#2980b9",
+    "status": "draft",
+    "temporal": "live",
+    "trackerType": "factual",
+    "tone": "neutral",
+    "domain": "governance",
+    "startDate": "2026-01-01",
+    "eraLabel": "Election",
+    "sections": ["hero", "kpis", "timeline", "map", "claims", "political"],
+    "map": {
+      "enabled": true,
+      "bounds": { "lonMin": -180, "lonMax": 180, "latMin": -90, "latMax": 90 },
+      "center": { "lon": 0, "lat": 0 },
+      "categories": [
+        { "id": "results", "label": "Results by Region", "color": "#3498db" },
+        { "id": "campaign", "label": "Campaign Events", "color": "#2ecc71" },
+        { "id": "incident", "label": "Irregularities & Violence", "color": "#e74c3c" },
+        { "id": "institution", "label": "Electoral Bodies & Courts", "color": "#9b59b6" }
+      ]
+    },
+    "globe": {
+      "enabled": true,
+      "layout": "default",
+      "cameraPresets": {
+        "overview": { "lon": 0, "lat": 0, "alt": 2500000, "pitch": -90, "heading": 0, "label": "FILL: national overview" }
+      }
+    },
+    "navSections": [
+      { "id": "sec-timeline", "label": "Timeline" },
+      { "id": "sec-map", "label": "Map" },
+      { "id": "sec-contested", "label": "Contested" },
+      { "id": "sec-political", "label": "Political" }
+    ],
+    "politicalAvatars": ["candidate-a", "candidate-b", "electoral-authority", "observers", "intl", "other"],
+    "eventTypes": ["campaign", "voting", "count", "legal", "protest"],
+    "ai": {
+      "systemPrompt": "You are an elections analyst updating a live election tracker.\nFILL: name the country, the office or question on the ballot and the voting date(s).\nToday's date is {{today}}. You have access to web search to find the latest information.\nCRITICAL: Your entire response must be ONLY a raw JSON array or object — no markdown, no code fences, no prose, no explanation before or after.\nEvery item must have an \"id\" field (lowercase_snake_case).\n\nSource tiers follow the fixed table in src/lib/source-tiers.ts: tier 1 only for official/primary sources (the electoral authority, courts, government), tier 2 for major outlets, tier 3 for institutions and observer missions, tier 4 for social media and aggregators.\n\nKey topics to monitor: official counts and turnout, the result's legal status (preliminary, contested, certified), complaints and court challenges, observer mission statements, violence or irregularities, protests, and the transfer of power.\n\nOnly include information you can verify through search results. Do not fabricate data.\nResults come from the electoral authority only: exit polls, party tallies and victory claims are claims, attributed as such.",
+      "searchContext": "FILL: country, office and year",
+      "enabledSections": ["kpis", "timeline", "mapPoints", "claims", "political"],
+      "coordValidation": { "lonMin": -180, "lonMax": 180, "latMin": -90, "latMax": 90 },
+      "updateIntervalDays": 1,
+      "updatePolicy": { "escalation": [1, 1, 1, 1, 1, 1, 1, 3, 7, 30], "quietThreshold": 0 },
+      "backfillTargets": { "timeline": 15, "mapPoints": 10, "claims": 8, "political": 10, "kpis": 6 }
+    }
+  }
+}
