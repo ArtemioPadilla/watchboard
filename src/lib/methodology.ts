@@ -69,3 +69,20 @@ export function correctionIssueUrl(tracker?: string): string {
   if (tracker) params.set('tracker', tracker);
   return `${REPO_URL}/issues/new?${params.toString()}`;
 }
+
+/**
+ * Licence notice for Watchboard's data and text (LICENSE-DATA.md): the MIT
+ * licence covers the code only; data and text are all rights reserved, and
+ * embedding a card needs permission (owner decision, review item D-05).
+ */
+export { CODE_LICENSE_URL, DATA_LICENSE_URL } from './licence';
+
+/** Label the embed-permission template applies (it must exist in the repo's labels). */
+export const EMBED_REQUEST_LABEL = 'embed-request';
+
+/** New issue from the embed-permission template (.github/ISSUE_TEMPLATE/embed-permission.yml). */
+export function embedPermissionIssueUrl(tracker?: string): string {
+  const params = new URLSearchParams({ template: 'embed-permission.yml' });
+  if (tracker) params.set('tracker', tracker);
+  return `${REPO_URL}/issues/new?${params.toString()}`;
+}

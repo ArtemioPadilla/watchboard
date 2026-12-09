@@ -2,36 +2,48 @@
 
 # Watchboard
 
-**Multi-Topic Intelligence Dashboard Platform**
+**Verifiable context after the alert**
 
-Track conflicts, science breakthroughs, political histories, and more — with AI-powered hourly updates, interactive maps, and 3D globes.
+When a story breaks, Watchboard shows what led there, who claims what and how reliable each source is. It keeps 130+ trackers on conflicts, politics, science and culture, each with a timeline, a map, key figures and contested claims. The interface is in English, Spanish, French and Portuguese, and the summaries are written by AI from cited sources, with a label that says so.
 
 [![GitHub Stars](https://img.shields.io/github/stars/ArtemioPadilla/watchboard?style=flat-square&logo=github&color=yellow)](https://github.com/ArtemioPadilla/watchboard/stargazers)
 [![Last Commit](https://img.shields.io/github/last-commit/ArtemioPadilla/watchboard?style=flat-square&logo=github)](https://github.com/ArtemioPadilla/watchboard/commits/main)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Data and text: all rights reserved](https://img.shields.io/badge/Data%20%26%20text-all%20rights%20reserved-lightgrey.svg?style=flat-square)](LICENSE-DATA.md)
 [![Build Status](https://img.shields.io/github/actions/workflow/status/ArtemioPadilla/watchboard/deploy.yml?style=flat-square&logo=githubactions&label=build)](https://github.com/ArtemioPadilla/watchboard/actions/workflows/deploy.yml)
-[![JSON API](https://img.shields.io/badge/JSON%20API-free%20%C2%B7%20no%20auth-10b981?style=flat-square&logo=json)](https://watchboard.dev/api/)
+[![JSON API](https://img.shields.io/badge/JSON%20API-no%20key-10b981?style=flat-square&logo=json)](https://watchboard.dev/api/)
 [![Powered by Claude Code](https://img.shields.io/badge/Powered%20by-Claude%20Code-7C3AED?style=flat-square&logo=anthropic)](https://claude.ai/code)
 
-**[Live Dashboard](https://watchboard.dev/)** — **[How to Add a Tracker](#adding-a-new-tracker)** — **[Request a Topic](https://github.com/ArtemioPadilla/watchboard/issues/new?template=tracker-request.md)**
+**[Live Dashboard](https://watchboard.dev/)** — **[Methodology](https://watchboard.dev/methodology/)** — **[Corrections](https://watchboard.dev/corrections/)** — **[Request a Topic](https://github.com/ArtemioPadilla/watchboard/issues/new?template=tracker-request.yml)**
 
 </div>
 
 ---
 
+## What sets it apart
+
+Watchboard does not try to be the fastest alert map. It is where you check the context once an alert is out:
+
+- **A tier on every source.** Each source is rated from tier 1 (official) to tier 4 (unverified) by one fixed table, [`src/lib/source-tiers.ts`](src/lib/source-tiers.ts): tier 1 only for allowlisted official domains, named outlets at most tier 2, aggregators, wikis and social media fixed at tier 4. Every AI prompt and every linter applies the same table.
+- **Unverified events are marked.** A high-impact event needs one tier 1–2 source or two independent sources of tier 3 or better; otherwise the timeline and its event page show an "Unverified" badge. The 15-minute keyword scan's public alerts say "Unverified automated alert" in their first line.
+- **Contested figures stay visible.** Casualty figures carry a `contested` field, and claims a status (confirmed, contested, unverifiable, retracted).
+- **A public methodology and corrections log.** [/methodology/](https://watchboard.dev/methodology/) quotes its thresholds and the tier table from the code that enforces them; [/corrections/](https://watchboard.dev/corrections/) is the public corrections log. Both also exist in Spanish.
+- **Provenance and an AI label.** Digests carry a provenance record (method, model, pipeline, date), and the label "AI-generated summary from cited sources" with a link to the methodology appears on tracker pages, RSS items, API files, video captions and social posts.
+- **130+ trackers in one format.** 123 active and 11 archived as of December 2026: current conflicts, country histories, Mexican presidencies, science and culture.
+- **Four languages.** The interface is in English, Spanish, French and Portuguese. Tracker data is translated weekly, and a tracker falls back to English wherever its translation is behind.
+- **Open to read and query.** A static JSON API, global, breaking and per-tracker RSS feeds, an MCP server for AI agents, and embeddable cards. The code is MIT; the data and text are not openly licensed (see [Licence](#licence)).
+
 ## Features
 
-- **60+ active trackers** across conflicts, disasters, political histories, science, and culture
 - **Config-driven architecture** — each tracker is a `tracker.json` + data directory; no code changes needed
-- **AI nightly updates** — Claude Code with web search refreshes eligible trackers automatically at 6 AM UTC
-- **Hourly breaking news scan** — 24+ RSS feeds from Reuters, Al Jazeera, France24, SCMP, and more; AI triage classifies events and updates trackers in real time
+- **Nightly AI updates** — Claude Code with web search refreshes eligible trackers from 14:00 UTC, with a minimum of searches and page reads per tracker before it may report a quiet day
+- **Breaking-news pipeline** — a keyword scan every 15 minutes over RSS, Bluesky, Telegram and GDACS (no AI), and an AI triage it dispatches on demand to update trackers
 - **Interactive 2D maps** — Leaflet with strike arcs, overlay layers (no-fly zones, GPS jamming, earthquakes), live flights, and day/night terminator
 - **3D globe visualization** — CesiumJS with missile animations, satellite tracking, cinematic event mode, and live ship AIS data
 - **Full-text search** — Pagefind indexes all 190+ pages at build time; zero runtime overhead
-- **Source tier system** — every data point classified Tier 1–4 (official → unverified); contested claims explicitly flagged
 - **One-command tracker creation** — GitHub Actions `init-tracker.yml` generates a fully populated tracker in ~25 minutes via Claude Code
-- **Embeddable widgets** — each tracker has a `/embed/{slug}/` page (~4 KB, theme-aware) for third-party embedding
-- **Public JSON API** — static REST API with CORS, no auth required; powers third-party integrations
+- **Embeddable cards** — each tracker has a `/embed/{slug}/` card (theme- and language-aware); embedding it on another site requires permission, see [watchboard.dev/embeds](https://watchboard.dev/embeds/)
+- **Public JSON API** — static JSON with CORS, no key required
 - **MCP server** — Model Context Protocol integration for AI agents
 - **Push notifications** — subscribe to specific trackers for breaking news and daily digest browser notifications
 
@@ -128,7 +140,7 @@ Watchboard data is available through multiple channels beyond the web dashboard:
 
 ### Public JSON API
 
-Free, no authentication required. Static JSON files served from CDN with full CORS support.
+No key required. Static JSON files served from CDN with full CORS support. Every file starts with a `disclaimer` object carrying the AI label and the data licence; the data is © Watchboard, all rights reserved (see [Licence](#licence)).
 
 | Endpoint | Description |
 |----------|-------------|
@@ -154,7 +166,7 @@ npm ci && npm run build && npm start
 📖 **[MCP Documentation](https://github.com/ArtemioPadilla/watchboard/tree/main/mcp)**
 
 ### Telegram
-Automated breaking news channel with real-time updates from the hourly pipeline. Join [@watchboard_dev](https://t.me/watchboard_dev).
+Automated tracker updates from the breaking-news pipeline, labelled as AI-generated. Join [@watchboard_dev](https://t.me/watchboard_dev).
 
 ### Bluesky
 Automated social posting — breaking news, daily digests, and analysis threads. Follow [@watchboard.bsky.social](https://bsky.app/profile/watchboard.bsky.social).
@@ -171,7 +183,9 @@ docker run -d -p 8080:8080 ghcr.io/artemiopadilla/watchboard:latest
 ```
 
 A static nginx image (amd64 + arm64) with the full site inside; no
-accounts, no database, no required environment variables. Compose file
+accounts, no database, no required environment variables. The image
+bundles the data: run it for your own use, and ask before serving a
+public copy ([LICENSE-DATA.md](LICENSE-DATA.md)). Compose file
 with CasaOS metadata at `docker-compose.yml`; details, data-freshness
 caveats and the generated list of environment variables in
 [docs/self-hosting.md](docs/self-hosting.md).
@@ -282,11 +296,11 @@ For static layout iteration without the Studio, open `tools/video-editor.html` �
 
 ## Nightly AI Updates
 
-Data is automatically refreshed at 6 AM UTC via GitHub Actions. Each tracker has a configurable `updateIntervalDays` — active conflicts update daily; historical cases update every 30–180 days. The workflow resolves which trackers are due, then uses Claude Code with web search to update each one.
+Data is automatically refreshed from 14:00 UTC via GitHub Actions (GitHub often starts scheduled runs late). Each tracker has a configurable `updateIntervalDays` — active conflicts update daily; historical cases update every 30–180 days. The workflow resolves which trackers are due, then uses Claude Code with web search to update each one.
 
 | Workflow | Trigger | Purpose |
 |----------|---------|---------|
-| **Nightly Data Update** | Daily 6 AM UTC + manual | Updates eligible trackers (interval-gated) via Claude Code web search |
+| **Nightly Data Update** | Daily 14:00 UTC + manual | Updates eligible trackers (interval-gated) via Claude Code web search |
 | **Initialize New Tracker** | Manual dispatch | Generates `tracker.json` + empty data files from a topic description |
 | **Seed Tracker Data** | Manual (or chained from init) | Deep historical backfill — populates all sections with research data |
 | **Deploy** | Push to `main` | Builds Astro site and deploys to GitHub Pages |
@@ -391,9 +405,9 @@ watchboard/
 
 Contributions are welcome. The most impactful ways to contribute:
 
-- **[Request a new tracker topic](https://github.com/ArtemioPadilla/watchboard/issues/new?template=tracker-request.md)** — open an issue with the topic, region, and start date
-- **[Report a data error](https://github.com/ArtemioPadilla/watchboard/issues/new?template=data-correction.md)** — incorrect facts, wrong source tier, missing events
-- **[Suggest a feature](https://github.com/ArtemioPadilla/watchboard/issues/new?template=feature-request.md)** — new section types, map layers, visualization ideas
+- **[Request a new tracker topic](https://github.com/ArtemioPadilla/watchboard/issues/new?template=tracker-request.yml)** — open an issue with the topic, region, and start date
+- **[Report a data error](https://github.com/ArtemioPadilla/watchboard/issues/new?template=data-correction.yml)** — incorrect facts, wrong source tier, missing events
+- **[Suggest a feature](https://github.com/ArtemioPadilla/watchboard/issues/new/choose)** — new section types, map layers, visualization ideas
 - **Submit a PR** — fix a bug, improve documentation, or add a missing data point
 
 For code contributions, run `npm run build` to verify the TypeScript compiles and all tracker schemas validate before opening a PR.
@@ -406,6 +420,8 @@ This platform aggregates publicly available information from multiple sources an
 
 ---
 
-## License
+## Licence
 
-MIT — use freely, attribute if you'd like.
+- **Code:** [MIT](LICENSE). The MIT licence covers the code only.
+- **Data and text:** © Watchboard, all rights reserved. That is everything under `trackers/` and what the site publishes from it: the JSON API, the feeds, the embeddable cards, OG images, videos, posts and the AI-written summaries. Quoting short excerpts with attribution ("Watchboard (watchboard.dev), AI-generated summary") and a link is fine; anything else, including embedding a card on another site, needs permission. Terms and how to ask: [LICENSE-DATA.md](LICENSE-DATA.md); embed requests use the [embed permission template](https://github.com/ArtemioPadilla/watchboard/issues/new?template=embed-permission.yml).
+- Sources, images and videos from third parties belong to their owners.

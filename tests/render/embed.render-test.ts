@@ -173,9 +173,15 @@ describe('/embeds/ documentation', () => {
     expect(html).toContain('href="/methodology/"');
     expect(html).toContain('href="/corrections/"');
     expect(html).toContain('template=data-correction.yml');
+    // Owner decision (D-05): data and text all rights reserved, embeds by permission.
+    expect(t).toContain('Embedding it on another site requires permission.');
     expect(t).toContain('MIT licence');
-    expect(t).toContain('does not state a licence or terms of use for the data');
-    expect(html).toContain('/issues/new/choose');
+    expect(t).toContain('all rights reserved');
+    expect(t).not.toContain('free, needs no sign-up');
+    expect(t).not.toContain('does not state a licence');
+    expect(html).toMatch(/href="https:\/\/github\.com\/[^"]+\/issues\/new\?template=embed-permission\.yml"[^>]*data-embed-permission-link/);
+    expect(html).toContain('/blob/main/LICENSE-DATA.md');
+    expect(html).toMatch(/<code[^>]*>embed-request<\/code>/);
     expect(html).toMatch(new RegExp(`<iframe data-embed-preview src="/embed/${SLUG}/"`));
     // Every non-draft tracker is offered in the generator.
     expect((html.match(/<option value="[a-z0-9-]+"/g) ?? []).length).toBeGreaterThan(100);
@@ -192,6 +198,9 @@ describe('/embeds/ documentation', () => {
     expect(t).toContain('Resumen generado con IA');
     expect(html).toContain('href="/es/methodology/"');
     expect(t).toContain('licencia MIT');
+    expect(t).toContain('Insertarla en otro sitio requiere permiso.');
+    expect(t).toContain('todos los derechos reservados');
+    expect(html).toMatch(/template=embed-permission\.yml"[^>]*data-embed-permission-link/);
   });
 });
 
@@ -208,6 +217,7 @@ describe('links to the documentation', () => {
   it('the Embed dialog links the docs, previews same-origin and uses the shared snippet', async () => {
     const html = await render(EmbedModal, `/${SLUG}/`, { trackerSlug: SLUG, trackerName: 'Iran' });
     expect(html).toMatch(/href="\/embeds\/"[^>]*data-embed-docs-link/);
+    expect(decode(html)).toContain('Embedding it on another site requires permission.');
     expect(html).toMatch(new RegExp(`<iframe src="/embed/${SLUG}/" width="${EMBED_SIZE.width}" height="${EMBED_SIZE.height}"`));
     expect(decode(html)).toContain(`<iframe src="${SITE}/embed/${SLUG}/" width="${EMBED_SIZE.width}" height="${EMBED_SIZE.height}"`);
   });

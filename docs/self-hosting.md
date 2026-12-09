@@ -4,6 +4,10 @@ Watchboard is a static site: HTML, JSON and assets, no accounts, no
 database, no server-side secrets. Self-hosting it is serving a folder.
 The official image does exactly that with nginx.
 
+The image contains the site's data and text, which are not covered by the
+code's MIT licence ([LICENSE-DATA.md](../LICENSE-DATA.md)): run it for your
+own use, and ask before serving a public copy.
+
 ## One command
 
 ```bash

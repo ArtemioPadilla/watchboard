@@ -1,0 +1,58 @@
+name: Embed permission
+description: Ask for permission to embed a Watchboard tracker card on your site
+title: "[Embed] "
+labels: ["embed-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Watchboard's data and text are not openly licensed (see [LICENSE-DATA.md](https://github.com/ArtemioPadilla/watchboard/blob/main/LICENSE-DATA.md)), so embedding a card on another site needs permission. Tell us where it will appear. The [embed guide](https://watchboard.dev/embeds/) shows the card, the code and the options.
+
+        *¿Prefieres español? Puedes llenar este formulario en español.*
+  - type: input
+    id: tracker
+    attributes:
+      label: Tracker(s)
+      description: Slug or name of the tracker card(s) you want to embed
+      placeholder: e.g., "iran-conflict"
+    validations:
+      required: true
+  - type: input
+    id: site
+    attributes:
+      label: Site or publication
+      description: Name and URL of the site where the card will appear
+      placeholder: e.g., "Example News — https://example.com"
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: Where and how
+      description: The page or kind of article the card goes in, and for how long (one article, a running live page, a sidebar on every page...)
+    validations:
+      required: true
+  - type: dropdown
+    id: commercial
+    attributes:
+      label: Does the page carry ads, a paywall or sponsorship?
+      options:
+        - "No"
+        - "Yes"
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Contact (optional)
+      description: Organisation and a way to reach you if we need to follow up outside this issue. This issue is public; do not post anything you want to keep private.
+  - type: checkboxes
+    id: conditions
+    attributes:
+      label: Conditions
+      options:
+        - label: I will keep the card's "Open on Watchboard" link, the attribution and the AI label visible and intact (no cropping, covering or restyling).
+          required: true
+        - label: If I quote a figure from the card in my text, I will attribute it to "Watchboard (watchboard.dev), AI-generated summary" and check the source the dashboard cites for it.
+          required: true
