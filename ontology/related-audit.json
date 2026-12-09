@@ -1,0 +1,1768 @@
+{
+  "version": 1,
+  "generatedBy": "scripts/ontology/suggest-related.ts",
+  "method": "Distinct article URLs cited by both trackers (event partitions and timeline eras; scheme, www/m., tracking parameters and trailing slash dropped; Google News ids, wikis, live blogs, home pages and section fronts excluded). Relation by fixed rules: series hub -> component/context; series with adjacent order and dated succession -> predecessor/successor; same domain, overlapping dates and starts within 365 days -> parallel; otherwise context.",
+  "threshold": {
+    "minSharedArticles": 5,
+    "nearMissMin": 3
+  },
+  "pairs": [
+    {
+      "a": "ukraine",
+      "b": "ukraine-war",
+      "shared": 128,
+      "coverage": 0.228,
+      "examples": [
+        "abcnews.com/International/wireStory/russia-launched-massive-overnight-strike-9-ukrainian-cities-135997859",
+        "aljazeera.com/amp/news/2026/5/31/ukrainian-drone-attacks-hit-multiple-russian-targets-including-refinery",
+        "aljazeera.com/economy/2026/8/26/ukrainian-drone-attacks-kill-3-as-fire-destroys-wildberries-warehouse"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (governance / conflict)",
+      "writes": [
+        {
+          "tracker": "ukraine",
+          "slug": "ukraine-war",
+          "relation": "context"
+        },
+        {
+          "tracker": "ukraine-war",
+          "slug": "ukraine",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "gaza-war",
+      "b": "israel-palestine",
+      "shared": 72,
+      "coverage": 0.166,
+      "examples": [
+        "al-monitor.com/originals/2026/08/israeli-fire-kills-five-people-gaza-medics-say",
+        "aljazeera.com/features/2026/8/18/palestine-weekly-global-outcry-fails-break-west-bank-siege",
+        "aljazeera.com/news/2026/4/24/israel-kills-at-least-12-palestinians-in-gaza-amid-ceasefire"
+      ],
+      "decision": "applied",
+      "reason": "series israel-palestine: israel-palestine is the hub",
+      "writes": [
+        {
+          "tracker": "gaza-war",
+          "slug": "israel-palestine",
+          "relation": "context"
+        },
+        {
+          "tracker": "israel-palestine",
+          "slug": "gaza-war",
+          "relation": "component"
+        }
+      ]
+    },
+    {
+      "a": "iran-conflict",
+      "b": "peace-processes",
+      "shared": 37,
+      "coverage": 0.067,
+      "examples": [
+        "aljazeera.com/news/2026/4/21/us-and-iran-exchange-threats-as-fragile-ceasefire-set-to-expire",
+        "aljazeera.com/news/2026/4/22/iran-war-whats-happening-on-day-54-as-trump-extends-ceasefire",
+        "aljazeera.com/news/2026/5/15/araghchi_iran_doubts_us_seriousness_about_talks_amid_nuclear_deadlock"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (conflict / governance)",
+      "writes": [
+        {
+          "tracker": "iran-conflict",
+          "slug": "peace-processes",
+          "relation": "context"
+        },
+        {
+          "tracker": "peace-processes",
+          "slug": "iran-conflict",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "israel-palestine",
+      "b": "october-7-attack",
+      "shared": 35,
+      "coverage": 0.091,
+      "examples": [
+        "aljazeera.com/news/2026/4/10/neither-war-nor-peace-what-gaza-looks-like-six-months-into-ceasefire",
+        "aljazeera.com/news/2026/4/17/israeli-attacks-kill-several-over-two-days-in-gaza-despite-ceasefire",
+        "aljazeera.com/news/2026/4/26/israeli-attacks-kill-at-least-four-palestinians-in-gaza"
+      ],
+      "decision": "applied",
+      "reason": "series israel-palestine: israel-palestine is the hub",
+      "writes": [
+        {
+          "tracker": "israel-palestine",
+          "slug": "october-7-attack",
+          "relation": "component"
+        },
+        {
+          "tracker": "october-7-attack",
+          "slug": "israel-palestine",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "gaza-war",
+      "b": "october-7-attack",
+      "shared": 30,
+      "coverage": 0.078,
+      "examples": [
+        "aljazeera.com/news/2026/4/26/what-lies-ahead-for-gaza-after-ceasefires-in-iran-and-lebanon",
+        "aljazeera.com/news/2026/5/27/israel-claims-head-of-hamas-military-wing-killed-in-gaza-strike",
+        "aljazeera.com/news/2026/5/3/israel-threatens-gaza-war-resumption-to-force-disarmament-as-truce-frays"
+      ],
+      "decision": "applied",
+      "reason": "series israel-palestine: same series, no hub and no dated succession",
+      "writes": [
+        {
+          "tracker": "gaza-war",
+          "slug": "october-7-attack",
+          "relation": "context"
+        },
+        {
+          "tracker": "october-7-attack",
+          "slug": "gaza-war",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "iran-conflict",
+      "b": "trump-presidencies",
+      "shared": 30,
+      "coverage": 0.04,
+      "examples": [
+        "abcnews.go.com/US/wireStory/details-potential-us-iran-deal-begin-emerge-after-133264607",
+        "aljazeera.com/news/2026/4/20/us-captures-iranian-ship-touska-amid-mediation-efforts-all-we-know",
+        "aljazeera.com/news/2026/4/22/iran-war-whats-happening-on-day-54-as-trump-extends-ceasefire"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (conflict / governance)",
+      "writes": [
+        {
+          "tracker": "iran-conflict",
+          "slug": "trump-presidencies",
+          "relation": "context"
+        },
+        {
+          "tracker": "trump-presidencies",
+          "slug": "iran-conflict",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "peace-processes",
+      "b": "trump-presidencies",
+      "shared": 24,
+      "coverage": 0.043,
+      "examples": [
+        "abcnews.com/International/wireStory/russia-ukraine-trade-blame-continued-fighting-us-brokered-132839834",
+        "aljazeera.com/news/2026/4/20/pakistan-ready-for-multi-day-us-iran-talks-but-tehran-unsure-about-joining",
+        "aljazeera.com/news/2026/4/22/iran-war-whats-happening-on-day-54-as-trump-extends-ceasefire"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; same domain (governance) but starts 8530 days apart",
+      "writes": [
+        {
+          "tracker": "peace-processes",
+          "slug": "trump-presidencies",
+          "relation": "context"
+        },
+        {
+          "tracker": "trump-presidencies",
+          "slug": "peace-processes",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "global-recession-risk",
+      "b": "trump-presidencies",
+      "shared": 21,
+      "coverage": 0.038,
+      "examples": [
+        "axios.com/2026/05/24/iran-deal-strait-hormuz-sanctions-nuclear",
+        "bloomberg.com/news/articles/2026-05-11/warsh-s-fed-nomination-clears-first-in-series-of-senate-votes",
+        "cbsnews.com/news/trump-xi-jinping-meeting-china-beijing-trade-tariffs-taiwan-iran"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (economy / governance)",
+      "writes": [
+        {
+          "tracker": "global-recession-risk",
+          "slug": "trump-presidencies",
+          "relation": "context"
+        },
+        {
+          "tracker": "trump-presidencies",
+          "slug": "global-recession-risk",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "mexico",
+      "b": "sheinbaum-presidency",
+      "shared": 21,
+      "coverage": 0.135,
+      "examples": [
+        "aljazeera.com/news/2026/4/21/two-cia-agents-reportedly-killed-in-car-crash-in-mexican-state-of-chihuahua",
+        "aljazeera.com/news/2026/5/2/mexicos-sinaloa-state-governor-resigns-amid-us-drug-trafficking-charges",
+        "aljazeera.com/news/2026/7/14/mexicos-sheinbaum-announces-criminal-charges-request-in-us-over-ice-deaths"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; same domain (governance) but starts 255507 days apart",
+      "writes": [
+        {
+          "tracker": "mexico",
+          "slug": "sheinbaum-presidency",
+          "relation": "context"
+        },
+        {
+          "tracker": "sheinbaum-presidency",
+          "slug": "mexico",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "global-recession-risk",
+      "b": "iran-conflict",
+      "shared": 19,
+      "coverage": 0.034,
+      "examples": [
+        "aljazeera.com/economy/2026/5/5/oil-prices-surge-as-violence-flares-in-strait-of-hormuz",
+        "aljazeera.com/news-analysis/2026/9/14/temporary-hormuz-solution-deferred-as-iran-arab-summit-falls-through",
+        "aljazeera.com/news/2026/5/29/us-iran-60-day-proposal-what-we-know"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (economy / conflict)",
+      "writes": [
+        {
+          "tracker": "global-recession-risk",
+          "slug": "iran-conflict",
+          "relation": "context"
+        },
+        {
+          "tracker": "iran-conflict",
+          "slug": "global-recession-risk",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "ice-history",
+      "b": "trump-presidencies",
+      "shared": 19,
+      "coverage": 0.036,
+      "examples": [
+        "aclu.org/press-releases/federal-appeals-court-rules-against-trump-administrations-new-mandatory-detention-policy",
+        "axios.com/2026/04/15/ice-deportations-us-immigration-trump-biden-2025",
+        "cbsnews.com/news/appeals-court-rejects-trump-immigration-detention-policy"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (security / governance)",
+      "writes": [
+        {
+          "tracker": "ice-history",
+          "slug": "trump-presidencies",
+          "relation": "context"
+        },
+        {
+          "tracker": "trump-presidencies",
+          "slug": "ice-history",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "hormuz-food-security-crisis",
+      "b": "iran-conflict",
+      "shared": 18,
+      "coverage": 0.107,
+      "examples": [
+        "aljazeera.com/economy/2026/8/12/oil-prices-rise-as-attacks-dent-hopes-for-strait-of-hormuz-reopening",
+        "aljazeera.com/news/2026/8/24/trump-administration-announces-global-economic-war-on-iran",
+        "aljazeera.com/news/2026/8/26/iran-oman-agree-on-temporary-hormuz-route-what-we-know"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (economy / conflict)",
+      "writes": [
+        {
+          "tracker": "hormuz-food-security-crisis",
+          "slug": "iran-conflict",
+          "relation": "context"
+        },
+        {
+          "tracker": "iran-conflict",
+          "slug": "hormuz-food-security-crisis",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "trump-presidencies",
+      "b": "united-states",
+      "shared": 18,
+      "coverage": 0.067,
+      "examples": [
+        "aljazeera.com/news/2026/4/22/iran-war-whats-happening-on-day-54-as-trump-extends-ceasefire",
+        "axios.com/2026/04/15/ice-deportations-us-immigration-trump-biden-2025",
+        "bloomberg.com/news/articles/2026-04-12/trump-says-us-will-begin-blockade-of-ships-to-and-from-hormuz"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; same domain (governance) but starts Infinity days apart",
+      "writes": [
+        {
+          "tracker": "trump-presidencies",
+          "slug": "united-states",
+          "relation": "context"
+        },
+        {
+          "tracker": "united-states",
+          "slug": "trump-presidencies",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "saudi-arabia",
+      "b": "yemen-conflict",
+      "shared": 17,
+      "coverage": 0.119,
+      "examples": [
+        "aljazeera.com/news/2026/7/14/leading-houthi-threatens-siege-on-saudi-arabia-after-yemen-airport-attack",
+        "aljazeera.com/news/2026/7/24/saudis-strike-yemens-houthi-held-hodeida-rebel-media",
+        "aljazeera.com/news/2026/7/30/saudi-arabia-announces-maritime-defence-alliance-to-secure-vital-waterways"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (governance / conflict)",
+      "writes": [
+        {
+          "tracker": "saudi-arabia",
+          "slug": "yemen-conflict",
+          "relation": "context"
+        },
+        {
+          "tracker": "yemen-conflict",
+          "slug": "saudi-arabia",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "peace-processes",
+      "b": "sudan-conflict",
+      "shared": 16,
+      "coverage": 0.033,
+      "examples": [
+        "aljazeera.com/news/2026/8/15/sudans-al-burhan-pledges-immunity-for-dialogue-rules-out-hemedti-return",
+        "aljazeera.com/video/newsfeed/2026/7/30/sudans-rsf-vows-to-return-to-khartoum",
+        "allafrica.com/stories/202608170084.html"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (governance / conflict)",
+      "writes": [
+        {
+          "tracker": "peace-processes",
+          "slug": "sudan-conflict",
+          "relation": "context"
+        },
+        {
+          "tracker": "sudan-conflict",
+          "slug": "peace-processes",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "peace-processes",
+      "b": "ukraine-war",
+      "shared": 16,
+      "coverage": 0.029,
+      "examples": [
+        "aljazeera.com/news/2026/10/10/putin-tells-trump-peace-talks-are-unlikely-cites-ukraine-drone-attacks",
+        "aljazeera.com/news/2026/5/10/putin-suggests-russias-war-on-ukraine-coming-to-an-end",
+        "aljazeera.com/news/2026/8/21/russia-ready-for-new-ideas-on-ukraine-war-that-match-putins-goals"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (governance / conflict)",
+      "writes": [
+        {
+          "tracker": "peace-processes",
+          "slug": "ukraine-war",
+          "relation": "context"
+        },
+        {
+          "tracker": "ukraine-war",
+          "slug": "peace-processes",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "iran",
+      "b": "iran-conflict",
+      "shared": 14,
+      "coverage": 0.08,
+      "examples": [
+        "aljazeera.com/news/2026/5/3/whats-irans-14-point-proposal-to-end-the-war-and-will-trump-accept-it",
+        "aljazeera.com/news/2026/5/7/what-are-us-proposals-to-end-war-and-will-iran-agree-to-them",
+        "aljazeera.com/news/2026/8/24/trump-administration-announces-global-economic-war-on-iran"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (governance / conflict)",
+      "writes": [
+        {
+          "tracker": "iran",
+          "slug": "iran-conflict",
+          "relation": "context"
+        },
+        {
+          "tracker": "iran-conflict",
+          "slug": "iran",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "peace-processes",
+      "b": "ukraine",
+      "shared": 14,
+      "coverage": 0.025,
+      "examples": [
+        "aljazeera.com/news/2026/5/10/putin-suggests-russias-war-on-ukraine-coming-to-an-end",
+        "aljazeera.com/news/2026/5/11/who-is-gerhard-schroeder-putins-pick-for-ukraine-peace-talks-mediation",
+        "aljazeera.com/news/2026/5/12/zelenskyy-says-russia-fired-over-200-drones-at-ukraine-as-truce-expires"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; same domain (governance) but starts 406039 days apart",
+      "writes": [
+        {
+          "tracker": "peace-processes",
+          "slug": "ukraine",
+          "relation": "context"
+        },
+        {
+          "tracker": "ukraine",
+          "slug": "peace-processes",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "mencho-cjng",
+      "b": "sheinbaum-presidency",
+      "shared": 13,
+      "coverage": 0.041,
+      "examples": [
+        "aljazeera.com/news/2026/4/20/gunman-kills-canadian-woman-injures-more-at-mexicos-teotihuacan-pyramids",
+        "aljazeera.com/news/2026/4/21/two-cia-agents-reportedly-killed-in-car-crash-in-mexican-state-of-chihuahua",
+        "aljazeera.com/news/2026/5/2/mexicos-sinaloa-state-governor-resigns-amid-us-drug-trafficking-charges"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (security / governance)",
+      "writes": [
+        {
+          "tracker": "mencho-cjng",
+          "slug": "sheinbaum-presidency",
+          "relation": "context"
+        },
+        {
+          "tracker": "sheinbaum-presidency",
+          "slug": "mencho-cjng",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "mencho-cjng",
+      "b": "sinaloa-fragmentation",
+      "shared": 13,
+      "coverage": 0.041,
+      "examples": [
+        "aljazeera.com/news/2026/4/30/us-charges-sinaloa-state-governor-9-others-over-mexican-drug-cartel-links",
+        "aljazeera.com/news/2026/5/2/mexicos-sinaloa-state-governor-resigns-amid-us-drug-trafficking-charges",
+        "cbsnews.com/news/jalisco-cartel-leader-el-jardinero-captured-mexico-us-reward"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; same domain (security) but starts 556 days apart",
+      "writes": [
+        {
+          "tracker": "mencho-cjng",
+          "slug": "sinaloa-fragmentation",
+          "relation": "context"
+        },
+        {
+          "tracker": "sinaloa-fragmentation",
+          "slug": "mencho-cjng",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "russia",
+      "b": "ukraine-war",
+      "shared": 13,
+      "coverage": 0.14,
+      "examples": [
+        "aljazeera.com/news/2026/5/4/russia-and-ukraine-declare-competing-ceasefires",
+        "aljazeera.com/news/2026/5/5/russian-attack-kills-five-at-ukraines-naftogaz-gas-facility",
+        "aljazeera.com/news/2026/5/8/russia-ukraine-trade-fire-despite-victory-day-ceasefire"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (governance / conflict)",
+      "writes": [
+        {
+          "tracker": "russia",
+          "slug": "ukraine-war",
+          "relation": "context"
+        },
+        {
+          "tracker": "ukraine-war",
+          "slug": "russia",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "gaza-war",
+      "b": "peace-processes",
+      "shared": 11,
+      "coverage": 0.025,
+      "examples": [
+        "aljazeera.com/news/2026/7/30/trump-says-board-of-peace-reaches-agreement-on-disarmament-of-hamas-in-gaza",
+        "aljazeera.com/news/2026/8/18/israeli-strike-reported-to-kill-at-least-six-in-gaza-city",
+        "aljazeera.com/news/2026/8/26/israel-hamas-truce-failure-point-of-no-return-envoy-warns"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (conflict / governance)",
+      "writes": [
+        {
+          "tracker": "gaza-war",
+          "slug": "peace-processes",
+          "relation": "context"
+        },
+        {
+          "tracker": "peace-processes",
+          "slug": "gaza-war",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "mencho-cjng",
+      "b": "mexico",
+      "shared": 11,
+      "coverage": 0.071,
+      "examples": [
+        "aljazeera.com/news/2026/2/24/with-el-mencho-killed-whats-next-for-mexico-and-the-jalisco-cartel",
+        "aljazeera.com/news/2026/4/21/two-cia-agents-reportedly-killed-in-car-crash-in-mexican-state-of-chihuahua",
+        "aljazeera.com/news/2026/4/30/us-charges-sinaloa-state-governor-9-others-over-mexican-drug-cartel-links"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (security / governance)",
+      "writes": [
+        {
+          "tracker": "mencho-cjng",
+          "slug": "mexico",
+          "relation": "context"
+        },
+        {
+          "tracker": "mexico",
+          "slug": "mencho-cjng",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "russia",
+      "b": "ukraine",
+      "shared": 11,
+      "coverage": 0.118,
+      "examples": [
+        "aljazeera.com/news/2026/4/25/overnight-russian-attacks-on-ukraine-kill-five-wound-over-30",
+        "aljazeera.com/news/2026/5/5/russian-attack-kills-five-at-ukraines-naftogaz-gas-facility",
+        "aljazeera.com/news/2026/5/8/russia-ukraine-trade-fire-despite-victory-day-ceasefire"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; same domain (governance) but starts 7305 days apart",
+      "writes": [
+        {
+          "tracker": "russia",
+          "slug": "ukraine",
+          "relation": "context"
+        },
+        {
+          "tracker": "ukraine",
+          "slug": "russia",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "culiacanazo",
+      "b": "sinaloa-fragmentation",
+      "shared": 10,
+      "coverage": 0.141,
+      "examples": [
+        "acleddata.com/report/how-sinaloa-cartel-rift-redrawing-mexicos-criminal-map",
+        "aljazeera.com/news/2026/7/20/mexican-drug-lord-ismael-el-mayo-zambada-sentenced-to-life-in-us-prison",
+        "aljazeera.com/video/newsfeed/2026/5/5/strong-security-presence-in-mexicos-sinaloa-state-amid-cartel-violence"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; same domain (security) but starts 1743 days apart",
+      "writes": [
+        {
+          "tracker": "culiacanazo",
+          "slug": "sinaloa-fragmentation",
+          "relation": "context"
+        },
+        {
+          "tracker": "sinaloa-fragmentation",
+          "slug": "culiacanazo",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "iran-conflict",
+      "b": "united-states",
+      "shared": 10,
+      "coverage": 0.037,
+      "examples": [
+        "aljazeera.com/news/2026/4/18/iran-closes-strait-of-hormuz-again-over-us-blockade-of-its-ports",
+        "aljazeera.com/news/2026/4/21/us-and-iran-exchange-threats-as-fragile-ceasefire-set-to-expire",
+        "aljazeera.com/news/2026/4/22/iran-war-whats-happening-on-day-54-as-trump-extends-ceasefire"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (conflict / governance)",
+      "writes": [
+        {
+          "tracker": "iran-conflict",
+          "slug": "united-states",
+          "relation": "context"
+        },
+        {
+          "tracker": "united-states",
+          "slug": "iran-conflict",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "israel-palestine",
+      "b": "peace-processes",
+      "shared": 10,
+      "coverage": 0.018,
+      "examples": [
+        "aljazeera.com/news/2026/7/30/trump-says-board-of-peace-reaches-agreement-on-disarmament-of-hamas-in-gaza",
+        "aljazeera.com/news/2026/8/18/israeli-strike-reported-to-kill-at-least-six-in-gaza-city",
+        "aljazeera.com/news/2026/8/23/israeli-air-strike-near-gaza-refugee-camp-kills-one-person-and-injures-two"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (conflict / governance)",
+      "writes": [
+        {
+          "tracker": "israel-palestine",
+          "slug": "peace-processes",
+          "relation": "context"
+        },
+        {
+          "tracker": "peace-processes",
+          "slug": "israel-palestine",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "sheinbaum-presidency",
+      "b": "sinaloa-fragmentation",
+      "shared": 10,
+      "coverage": 0.019,
+      "examples": [
+        "aljazeera.com/news/2026/5/2/mexicos-sinaloa-state-governor-resigns-amid-us-drug-trafficking-charges",
+        "cnn.com/2026/05/02/americas/mexico-sinaloa-governor-step-down-latam-intl",
+        "infobae.com/mexico/2026/08/21/rocha-moya-retoma-gobierno-de-sinaloa-tras-ser-acusado-por-eeuu-de-presuntos-vinculos-con-el-narco-y-los-chapitos"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (governance / security)",
+      "writes": [
+        {
+          "tracker": "sheinbaum-presidency",
+          "slug": "sinaloa-fragmentation",
+          "relation": "context"
+        },
+        {
+          "tracker": "sinaloa-fragmentation",
+          "slug": "sheinbaum-presidency",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "digital-inclusion",
+      "b": "spacex-history",
+      "shared": 9,
+      "coverage": 0.056,
+      "examples": [
+        "cnbc.com/2026/06/03/spacex-ipo-stock-price-roadshow-musk.html",
+        "spaceflightnow.com/2026/04/14/live-coverage-spacex-to-launch-1000th-starlink-satellite-of-2026-on-falcon-9-rocket-from-cape-canaveral",
+        "spaceflightnow.com/2026/04/15/west-coast-spacex-falcon-9-mission-to-launch-25-starlink-satellites"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (science / space)",
+      "writes": [
+        {
+          "tracker": "digital-inclusion",
+          "slug": "spacex-history",
+          "relation": "context"
+        },
+        {
+          "tracker": "spacex-history",
+          "slug": "digital-inclusion",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "afghanistan-pakistan-war",
+      "b": "pakistan",
+      "shared": 8,
+      "coverage": 0.082,
+      "examples": [
+        "aljazeera.com/news/2026/4/28/war-crime-afghan-pakistan-truce-under-strain-after-university-strike",
+        "aljazeera.com/news/2026/5/5/afghanistan-accuses-pakistan-of-killing-three-civilians-in-war-crime",
+        "aljazeera.com/news/2026/6/29/pakistan-says-its-security-forces-killed-29-fighters-along-afghan-border"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (conflict / governance)",
+      "writes": [
+        {
+          "tracker": "afghanistan-pakistan-war",
+          "slug": "pakistan",
+          "relation": "context"
+        },
+        {
+          "tracker": "pakistan",
+          "slug": "afghanistan-pakistan-war",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "colombia",
+      "b": "peace-processes",
+      "shared": 8,
+      "coverage": 0.055,
+      "examples": [
+        "aljazeera.com/news/2026/8/8/car-bomb-attack-rattles-colombia-after-inauguration-of-hardline-president",
+        "aljazeera.com/news/2026/8/8/de-la-espriella-sworn-in-as-colombia-leader-vows-crackdown-on-armed-groups",
+        "bloomberg.com/news/articles/2026-08-27/colombia-bombs-rebels-orders-drug-suspect-extraditions-to-us"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; same domain (governance) but starts 180436 days apart",
+      "writes": [
+        {
+          "tracker": "colombia",
+          "slug": "peace-processes",
+          "relation": "context"
+        },
+        {
+          "tracker": "peace-processes",
+          "slug": "colombia",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "global-recession-risk",
+      "b": "united-states",
+      "shared": 8,
+      "coverage": 0.03,
+      "examples": [
+        "bls.gov/news.release/cpi.nr0.htm",
+        "cnbc.com/2026/04/16/stocks-record-highs-iran-war.html",
+        "cnbc.com/2026/04/17/iran-war-hormuz-strait-israel-lebanon-ceasefire.html"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (economy / governance)",
+      "writes": [
+        {
+          "tracker": "global-recession-risk",
+          "slug": "united-states",
+          "relation": "context"
+        },
+        {
+          "tracker": "united-states",
+          "slug": "global-recession-risk",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "iran",
+      "b": "peace-processes",
+      "shared": 8,
+      "coverage": 0.046,
+      "examples": [
+        "aljazeera.com/news/2026/5/3/whats-irans-14-point-proposal-to-end-the-war-and-will-trump-accept-it",
+        "axios.com/2026/05/06/iran-us-deal-one-page-memo",
+        "axios.com/2026/05/28/iran-peace-deal-trump-approval"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; same domain (governance) but starts Infinity days apart",
+      "writes": [
+        {
+          "tracker": "iran",
+          "slug": "peace-processes",
+          "relation": "context"
+        },
+        {
+          "tracker": "peace-processes",
+          "slug": "iran",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "iran-conflict",
+      "b": "yemen-conflict",
+      "shared": 8,
+      "coverage": 0.056,
+      "examples": [
+        "aljazeera.com/news/2026/8/12/six-killed-in-houthi-attack-on-bab-al-mandeb-ship-yemens-government-says",
+        "aljazeera.com/news/2026/8/9/saudi-arabia-says-fire-extinguished-at-aramco-facility-in-jizan",
+        "aljazeera.com/news/2026/9/19/saudi-led-coalition-says-defences-intercept-houthi-missile-fired-at-riyadh"
+      ],
+      "decision": "applied",
+      "reason": "same domain (conflict), overlapping dates, starts 159 days apart",
+      "writes": [
+        {
+          "tracker": "iran-conflict",
+          "slug": "yemen-conflict",
+          "relation": "parallel"
+        },
+        {
+          "tracker": "yemen-conflict",
+          "slug": "iran-conflict",
+          "relation": "parallel"
+        }
+      ]
+    },
+    {
+      "a": "russian-fuel-crisis",
+      "b": "ukraine",
+      "shared": 8,
+      "coverage": 0.06,
+      "examples": [
+        "kyivindependent.com/ukrainian-drones-reportedly-strike-saratov-oil-refinery-ozon-warehouse",
+        "kyivindependent.com/ukrainian-drones-target-moscow-one-of-russias-largest-oil-refineries-in-yaroslavl-sparking-fire-media-reports",
+        "kyivindependent.com/ukrainian-forces-strike-russian-oil-refinery-in-samara-oblast-in-overnight-drone-attack"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (economy / governance)",
+      "writes": [
+        {
+          "tracker": "russian-fuel-crisis",
+          "slug": "ukraine",
+          "relation": "context"
+        },
+        {
+          "tracker": "ukraine",
+          "slug": "russian-fuel-crisis",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "trump-presidencies",
+      "b": "ukraine",
+      "shared": 8,
+      "coverage": 0.014,
+      "examples": [
+        "aljazeera.com/news/2026/5/10/putin-suggests-russias-war-on-ukraine-coming-to-an-end",
+        "aljazeera.com/video/newsfeed/2026/5/11/russia-and-ukraine-accuse-the-other-of-ceasefire-violations",
+        "cbc.ca/news/world/russia-ukraine-ceasefire-9.7193061"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; same domain (governance) but starts 414569 days apart",
+      "writes": [
+        {
+          "tracker": "trump-presidencies",
+          "slug": "ukraine",
+          "relation": "context"
+        },
+        {
+          "tracker": "ukraine",
+          "slug": "trump-presidencies",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "lebanon",
+      "b": "peace-processes",
+      "shared": 7,
+      "coverage": 0.045,
+      "examples": [
+        "aljazeera.com/news/2026/5/8/more-than-a-dozen-reported-killed-in-israeli-attacks-on-south-lebanon",
+        "aljazeera.com/news/2026/6/4/israel-and-lebanon-agree-to-conditional-ceasefire",
+        "arabnews.com/node/2645262/amp"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; same domain (governance) but starts Infinity days apart",
+      "writes": [
+        {
+          "tracker": "lebanon",
+          "slug": "peace-processes",
+          "relation": "context"
+        },
+        {
+          "tracker": "peace-processes",
+          "slug": "lebanon",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "mexico",
+      "b": "sinaloa-fragmentation",
+      "shared": 7,
+      "coverage": 0.045,
+      "examples": [
+        "aljazeera.com/news/2026/4/30/us-charges-sinaloa-state-governor-9-others-over-mexican-drug-cartel-links",
+        "aljazeera.com/news/2026/5/2/mexicos-sinaloa-state-governor-resigns-amid-us-drug-trafficking-charges",
+        "csmonitor.com/World/Americas/2026/0501/Claudia-Sheinbaum-Trump-Sinaloa-Cartel"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (governance / security)",
+      "writes": [
+        {
+          "tracker": "mexico",
+          "slug": "sinaloa-fragmentation",
+          "relation": "context"
+        },
+        {
+          "tracker": "sinaloa-fragmentation",
+          "slug": "mexico",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "nato-airspace-incursions",
+      "b": "nato-us-tensions",
+      "shared": 7,
+      "coverage": 0.05,
+      "examples": [
+        "balkaninsight.com/2026/08/20/romania-destroys-drone-near-major-gas-project-in-the-black-sea/bi",
+        "euronews.com/my-europe/2026/05/29/nato-ready-to-defend-romania-and-every-inch-of-allied-territory-rutte-says",
+        "euronews.com/my-europe/2026/08/12/nato-stands-with-poland-and-romania-amid-russian-airspace-violations"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; same domain (conflict) but starts 3349 days apart",
+      "writes": [
+        {
+          "tracker": "nato-airspace-incursions",
+          "slug": "nato-us-tensions",
+          "relation": "context"
+        },
+        {
+          "tracker": "nato-us-tensions",
+          "slug": "nato-airspace-incursions",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "peace-processes",
+      "b": "united-states",
+      "shared": 7,
+      "coverage": 0.026,
+      "examples": [
+        "aljazeera.com/news/2026/4/21/us-and-iran-exchange-threats-as-fragile-ceasefire-set-to-expire",
+        "aljazeera.com/news/2026/4/22/iran-war-whats-happening-on-day-54-as-trump-extends-ceasefire",
+        "npr.org/2026/04/11/nx-s1-5781760/pakistan-peace-talks-us-iran"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; same domain (governance) but starts Infinity days apart",
+      "writes": [
+        {
+          "tracker": "peace-processes",
+          "slug": "united-states",
+          "relation": "context"
+        },
+        {
+          "tracker": "united-states",
+          "slug": "peace-processes",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "afghanistan-pakistan-war",
+      "b": "peace-processes",
+      "shared": 6,
+      "coverage": 0.015,
+      "examples": [
+        "aljazeera.com/news/2026/4/20/pakistan-ready-for-multi-day-us-iran-talks-but-tehran-unsure-about-joining",
+        "aljazeera.com/news/2026/4/21/us-and-iran-exchange-threats-as-fragile-ceasefire-set-to-expire",
+        "cnbc.com/2026/04/21/new-cards-on-the-battlefield-us-iran-ratchet-up-rhetoric-with-peace-talks-in-limbo.html"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (conflict / governance)",
+      "writes": [
+        {
+          "tracker": "afghanistan-pakistan-war",
+          "slug": "peace-processes",
+          "relation": "context"
+        },
+        {
+          "tracker": "peace-processes",
+          "slug": "afghanistan-pakistan-war",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "amlo-presidency",
+      "b": "sinaloa-fragmentation",
+      "shared": 6,
+      "coverage": 0.109,
+      "examples": [
+        "cnn.com/2026/05/02/americas/mexico-sinaloa-governor-step-down-latam-intl",
+        "elfinanciero.com.mx/estados/2026/08/25/graciela-dominguez-exsecretaria-de-educacion-de-rocha-moya-es-electa-gobernadora-interina-de-sinaloa",
+        "jornada.com.mx/noticia/2026/08/25/politica/graciela-dominguez-navase-convierte-en-la-gobernadora-interina-de-sinaloa"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (governance / security)",
+      "writes": [
+        {
+          "tracker": "amlo-presidency",
+          "slug": "sinaloa-fragmentation",
+          "relation": "context"
+        },
+        {
+          "tracker": "sinaloa-fragmentation",
+          "slug": "amlo-presidency",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "artemis-2",
+      "b": "spacex-history",
+      "shared": 6,
+      "coverage": 0.021,
+      "examples": [
+        "nasaspaceflight.com/2026/05/spacex-mid-may-starship-flight-12-revised-trajectory",
+        "space.com/space-exploration/launches-spacecraft/spacex-fires-up-next-gen-version-3-starship-ahead-of-landmark-may-test-flight-photos",
+        "spaceflightnow.com/2026/05/12/spacex-targets-may-19-for-debut-of-starship-super-heavy-version-3-launch-pad-2"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; same domain (space) but starts 5698 days apart",
+      "writes": [
+        {
+          "tracker": "artemis-2",
+          "slug": "spacex-history",
+          "relation": "context"
+        },
+        {
+          "tracker": "spacex-history",
+          "slug": "artemis-2",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "colombia",
+      "b": "colombia-earthquake-2026",
+      "shared": 6,
+      "coverage": 0.046,
+      "examples": [
+        "cnn.com/2026/08/12/americas/colombia-earthquake-aid-delay-intl-latam",
+        "elfinanciero.com.mx/mundo/2026/08/24/de-la-espriella-inicia-reconstruccion-tras-terremoto-en-colombia-daran-hasta-800-mil-pesos-a-familias",
+        "eltiempo.com/colombia/otras-ciudades/terremoto-en-colombia-ultimas-noticias-de-hoy-24-de-agosto-balance-y-seguimiento-tras-el-fuerte-movimiento-3580500"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (governance / disaster)",
+      "writes": [
+        {
+          "tracker": "colombia",
+          "slug": "colombia-earthquake-2026",
+          "relation": "context"
+        },
+        {
+          "tracker": "colombia-earthquake-2026",
+          "slug": "colombia",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "global-recession-risk",
+      "b": "peace-processes",
+      "shared": 6,
+      "coverage": 0.011,
+      "examples": [
+        "aljazeera.com/news/2026/8/17/us-iran-memorandum-of-understanding-expires-how-and-why-it-fell-apart",
+        "axios.com/2026/05/24/iran-deal-strait-hormuz-sanctions-nuclear",
+        "axios.com/2026/05/28/iran-peace-deal-trump-approval"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (economy / governance)",
+      "writes": [
+        {
+          "tracker": "global-recession-risk",
+          "slug": "peace-processes",
+          "relation": "context"
+        },
+        {
+          "tracker": "peace-processes",
+          "slug": "global-recession-risk",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "mecca-defense-pact",
+      "b": "saudi-arabia",
+      "shared": 6,
+      "coverage": 0.05,
+      "examples": [
+        "aljazeera.com/news/2026/8/7/turkiye-saudi-arabi-pakistan-sign-joint-defence-agreement-whats-in-it",
+        "aljazeera.com/news/2026/9/16/saudi-led-coalition-intercepts-drone-headed-for-mecca",
+        "aljazeera.com/news/2026/9/19/saudi-led-coalition-says-defences-intercept-houthi-missile-fired-at-riyadh"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (security / governance)",
+      "writes": [
+        {
+          "tracker": "mecca-defense-pact",
+          "slug": "saudi-arabia",
+          "relation": "context"
+        },
+        {
+          "tracker": "saudi-arabia",
+          "slug": "mecca-defense-pact",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "mx-political-history",
+      "b": "sinaloa-fragmentation",
+      "shared": 6,
+      "coverage": 0.085,
+      "examples": [
+        "aljazeera.com/economy/2026/5/13/mexico-cia-reject-report-of-us-assassination-campaign-against-cartels",
+        "aljazeera.com/news/2026/4/30/mexico-sheinbaum",
+        "cnn.com/2026/05/12/politics/cia-drug-cartels-deadly-operations-mexico"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (governance / security)",
+      "writes": [
+        {
+          "tracker": "mx-political-history",
+          "slug": "sinaloa-fragmentation",
+          "relation": "context"
+        },
+        {
+          "tracker": "sinaloa-fragmentation",
+          "slug": "mx-political-history",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "october-7-attack",
+      "b": "peace-processes",
+      "shared": 6,
+      "coverage": 0.016,
+      "examples": [
+        "cnn.com/2026/05/14/middleeast/gaza-israel-ceasefire-permanent-division-intl",
+        "dppa.un.org/en/msg-sc-10146-asg-khiari-28-apr-2026",
+        "middleeasteye.net/news/seven-months-gaza-ceasefire-israeli-violations-ongoing"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (conflict / governance)",
+      "writes": [
+        {
+          "tracker": "october-7-attack",
+          "slug": "peace-processes",
+          "relation": "context"
+        },
+        {
+          "tracker": "peace-processes",
+          "slug": "october-7-attack",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "russian-fuel-crisis",
+      "b": "ukraine-war",
+      "shared": 6,
+      "coverage": 0.045,
+      "examples": [
+        "euromaidanpress.com/2026/08/30/ukraine-strikes-russias-second-largest-oil-refinery-again",
+        "kyivindependent.com/ukrainian-drones-reportedly-strike-oil-terminal-in-russias-novorossiysk",
+        "kyivindependent.com/ukrainian-forces-strike-russian-oil-refinery-in-samara-oblast-in-overnight-drone-attack"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (economy / conflict)",
+      "writes": [
+        {
+          "tracker": "russian-fuel-crisis",
+          "slug": "ukraine-war",
+          "relation": "context"
+        },
+        {
+          "tracker": "ukraine-war",
+          "slug": "russian-fuel-crisis",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "trump-presidencies",
+      "b": "ukraine-war",
+      "shared": 6,
+      "coverage": 0.009,
+      "examples": [
+        "aljazeera.com/news/2026/5/10/putin-suggests-russias-war-on-ukraine-coming-to-an-end",
+        "cbc.ca/news/world/russia-ukraine-ceasefire-9.7193061",
+        "japantimes.co.jp/news/2026/05/10/world/ukraine-reports-battlefield-clashes"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (governance / conflict)",
+      "writes": [
+        {
+          "tracker": "trump-presidencies",
+          "slug": "ukraine-war",
+          "relation": "context"
+        },
+        {
+          "tracker": "ukraine-war",
+          "slug": "trump-presidencies",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "afghanistan-pakistan-war",
+      "b": "iran-conflict",
+      "shared": 5,
+      "coverage": 0.013,
+      "examples": [
+        "aljazeera.com/news/2026/4/21/pakistan-races-against-time-to-get-iran-back-to-us-talks-as-truce-end-nears",
+        "aljazeera.com/news/2026/4/21/us-and-iran-exchange-threats-as-fragile-ceasefire-set-to-expire",
+        "euronews.com/2026/04/22/trump-extends-ceasefire-with-iran-indefinitely-at-pakistans-request-to-allow-for-diplomati"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; same domain (conflict) but starts 8910 days apart",
+      "writes": [
+        {
+          "tracker": "afghanistan-pakistan-war",
+          "slug": "iran-conflict",
+          "relation": "context"
+        },
+        {
+          "tracker": "iran-conflict",
+          "slug": "afghanistan-pakistan-war",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "afghanistan-pakistan-war",
+      "b": "trump-presidencies",
+      "shared": 5,
+      "coverage": 0.013,
+      "examples": [
+        "aljazeera.com/features/2026/4/8/how-pakistan-managed-to-get-the-us-and-iran-to-a-ceasefire",
+        "aljazeera.com/news/2026/4/10/pakistan-sets-modest-goal-for-us-iran-summit-a-deal-to-keep-talks-going",
+        "aljazeera.com/news/2026/4/20/pakistan-ready-for-multi-day-us-iran-talks-but-tehran-unsure-about-joining"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (conflict / governance)",
+      "writes": [
+        {
+          "tracker": "afghanistan-pakistan-war",
+          "slug": "trump-presidencies",
+          "relation": "context"
+        },
+        {
+          "tracker": "trump-presidencies",
+          "slug": "afghanistan-pakistan-war",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "afghanistan-pakistan-war",
+      "b": "united-states",
+      "shared": 5,
+      "coverage": 0.019,
+      "examples": [
+        "aljazeera.com/news/2026/4/21/us-and-iran-exchange-threats-as-fragile-ceasefire-set-to-expire",
+        "cnbc.com/2026/04/11/us-iran-talks-set-to-begin-in-islamabad-after-delegations-arrive.html",
+        "euronews.com/2026/04/22/trump-extends-ceasefire-with-iran-indefinitely-at-pakistans-request-to-allow-for-diplomati"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (conflict / governance)",
+      "writes": [
+        {
+          "tracker": "afghanistan-pakistan-war",
+          "slug": "united-states",
+          "relation": "context"
+        },
+        {
+          "tracker": "united-states",
+          "slug": "afghanistan-pakistan-war",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "amlo-presidency",
+      "b": "sheinbaum-presidency",
+      "shared": 5,
+      "coverage": 0.091,
+      "examples": [
+        "cbsnews.com/news/mexican-governor-accused-of-drug-trafficking-steps-down",
+        "cnn.com/2025/06/03/americas/mexico-morena-supreme-court-judicial-elections-intl-latam",
+        "cnn.com/2026/05/02/americas/mexico-sinaloa-governor-step-down-latam-intl"
+      ],
+      "decision": "applied",
+      "reason": "series mx-presidencies: order 4 ends 2024-09-30, order 5 starts 2024-10-01",
+      "writes": [
+        {
+          "tracker": "amlo-presidency",
+          "slug": "sheinbaum-presidency",
+          "relation": "successor"
+        },
+        {
+          "tracker": "sheinbaum-presidency",
+          "slug": "amlo-presidency",
+          "relation": "predecessor"
+        }
+      ]
+    },
+    {
+      "a": "cuba-crises",
+      "b": "usa-latam-interventions",
+      "shared": 5,
+      "coverage": 0.077,
+      "examples": [
+        "aljazeera.com/news/2026/7/10/cuba-suffers-second-island-wide-blackout-in-a-week-amid-trump-fuel-blockade",
+        "aljazeera.com/news/2026/7/14/cubas-power-grid-collapses-again-triggering-third-blackout-in-10-days",
+        "aljazeera.com/news/2026/8/3/grid-failure-plunges-cuba-into-nationwide-blackout"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (history / human-rights)",
+      "writes": [
+        {
+          "tracker": "cuba-crises",
+          "slug": "usa-latam-interventions",
+          "relation": "context"
+        },
+        {
+          "tracker": "usa-latam-interventions",
+          "slug": "cuba-crises",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "global-recession-risk",
+      "b": "iran",
+      "shared": 5,
+      "coverage": 0.029,
+      "examples": [
+        "axios.com/2026/05/28/iran-peace-deal-trump-approval",
+        "imf.org/en/Publications/WEO",
+        "npr.org/2026/05/02/nx-s1-5808924/iran-response-trump-proposal"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (economy / governance)",
+      "writes": [
+        {
+          "tracker": "global-recession-risk",
+          "slug": "iran",
+          "relation": "context"
+        },
+        {
+          "tracker": "iran",
+          "slug": "global-recession-risk",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "global-recession-risk",
+      "b": "japan",
+      "shared": 5,
+      "coverage": 0.064,
+      "examples": [
+        "boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616a.pdf",
+        "cnbc.com/2026/04/28/bank-of-japan-keeps-policy-rate-steady-cpi-iran-war-gdp.html",
+        "cnbc.com/2026/06/16/boj-rate-hike-historic-inflation.html"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (economy / governance)",
+      "writes": [
+        {
+          "tracker": "global-recession-risk",
+          "slug": "japan",
+          "relation": "context"
+        },
+        {
+          "tracker": "japan",
+          "slug": "global-recession-risk",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "india-pakistan-conflict",
+      "b": "pakistan",
+      "shared": 5,
+      "coverage": 0.052,
+      "examples": [
+        "dawn.com/news/2005670",
+        "pakistantoday.com.pk/2026/04/24/pakistan-asks-unsc-to-address-indias-suspension-of-indus-waters-treaty",
+        "radio.gov.pk/08-05-2026/special-documentary-released-on-one-year-anniversary-of-marka-e-haq"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (conflict / governance)",
+      "writes": [
+        {
+          "tracker": "india-pakistan-conflict",
+          "slug": "pakistan",
+          "relation": "context"
+        },
+        {
+          "tracker": "pakistan",
+          "slug": "india-pakistan-conflict",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "india-pakistan-conflict",
+      "b": "peace-processes",
+      "shared": 5,
+      "coverage": 0.011,
+      "examples": [
+        "aljazeera.com/news/2026/5/10/two-wins-two-losses-what-india-pakistan-have-learned-a-year-after-war",
+        "thediplomat.com/2026/05/a-year-after-operation-sindoor-rising-risks-and-deepening-instability",
+        "thefridaytimes.com/13-May-2026/forced-diplomatic-geopolitical-reset-pakistan"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (conflict / governance)",
+      "writes": [
+        {
+          "tracker": "india-pakistan-conflict",
+          "slug": "peace-processes",
+          "relation": "context"
+        },
+        {
+          "tracker": "peace-processes",
+          "slug": "india-pakistan-conflict",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "iran",
+      "b": "trump-presidencies",
+      "shared": 5,
+      "coverage": 0.029,
+      "examples": [
+        "aljazeera.com/news/2026/5/3/whats-irans-14-point-proposal-to-end-the-war-and-will-trump-accept-it",
+        "aljazeera.com/news/2026/5/31/trump-tightens-terms-on-iran-war-deal-us-media-say",
+        "aljazeera.com/news/2026/9/25/whats-in-irans-seven-day-plan-to-reopen-the-strait-of-hormuz"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; same domain (governance) but starts Infinity days apart",
+      "writes": [
+        {
+          "tracker": "iran",
+          "slug": "trump-presidencies",
+          "relation": "context"
+        },
+        {
+          "tracker": "trump-presidencies",
+          "slug": "iran",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "iran-conflict",
+      "b": "lebanon",
+      "shared": 5,
+      "coverage": 0.032,
+      "examples": [
+        "aljazeera.com/news/2026/5/28/israel-intensifies-attacks-on-southern-lebanon-killing-at-least-16-people",
+        "bloomberg.com/news/articles/2026-05-15/israel-lebanon-extend-ceasefire-45-days-after-washington-talks",
+        "cnn.com/2026/05/31/middleeast/israel-captures-beaufort-castle-lebanon-intl-hnk"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (conflict / governance)",
+      "writes": [
+        {
+          "tracker": "iran-conflict",
+          "slug": "lebanon",
+          "relation": "context"
+        },
+        {
+          "tracker": "lebanon",
+          "slug": "iran-conflict",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "mecca-defense-pact",
+      "b": "yemen-conflict",
+      "shared": 5,
+      "coverage": 0.041,
+      "examples": [
+        "aljazeera.com/news/2026/9/12/iran-backed-houthis-seize-strategic-mayun-island-can-they-hold-it",
+        "aljazeera.com/news/2026/9/14/yemen-govt-forces-advance-in-taiz-as-houthis-claim-attack-on-saudi-arabia",
+        "aljazeera.com/news/2026/9/19/saudi-led-coalition-says-defences-intercept-houthi-missile-fired-at-riyadh"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (security / conflict)",
+      "writes": [
+        {
+          "tracker": "mecca-defense-pact",
+          "slug": "yemen-conflict",
+          "relation": "context"
+        },
+        {
+          "tracker": "yemen-conflict",
+          "slug": "mecca-defense-pact",
+          "relation": "context"
+        }
+      ]
+    },
+    {
+      "a": "moldova-transnistria",
+      "b": "nato-airspace-incursions",
+      "shared": 5,
+      "coverage": 0.043,
+      "examples": [
+        "euronews.com/my-europe/2026/08/16/nato-fighter-jets-shoot-down-drone-over-romania-near-moldova-border",
+        "euronews.com/my-europe/2026/09/10/timeline-how-a-russian-drone-nearly-hit-zelenskyys-plane-in-moldova",
+        "kyivindependent.com/russian-drone-violates-moldovan-and-romanian-airspace-crashes-in-moldova"
+      ],
+      "decision": "applied",
+      "reason": "same domain (conflict), overlapping dates, starts 9 days apart",
+      "writes": [
+        {
+          "tracker": "moldova-transnistria",
+          "slug": "nato-airspace-incursions",
+          "relation": "parallel"
+        },
+        {
+          "tracker": "nato-airspace-incursions",
+          "slug": "moldova-transnistria",
+          "relation": "parallel"
+        }
+      ]
+    }
+  ],
+  "nearMisses": [
+    {
+      "a": "china-tech-revolution",
+      "b": "global-recession-risk",
+      "shared": 4
+    },
+    {
+      "a": "colombia",
+      "b": "shield-of-the-americas",
+      "shared": 4
+    },
+    {
+      "a": "european-union",
+      "b": "hungary-transition",
+      "shared": 4
+    },
+    {
+      "a": "global-recession-risk",
+      "b": "hormuz-food-security-crisis",
+      "shared": 4
+    },
+    {
+      "a": "hormuz-food-security-crisis",
+      "b": "peace-processes",
+      "shared": 4
+    },
+    {
+      "a": "hormuz-food-security-crisis",
+      "b": "trump-presidencies",
+      "shared": 4
+    },
+    {
+      "a": "ice-history",
+      "b": "united-states",
+      "shared": 4
+    },
+    {
+      "a": "iran-conflict",
+      "b": "mecca-defense-pact",
+      "shared": 4
+    },
+    {
+      "a": "mencho-cjng",
+      "b": "mx-political-history",
+      "shared": 4
+    },
+    {
+      "a": "peace-processes",
+      "b": "russia",
+      "shared": 4
+    },
+    {
+      "a": "russia",
+      "b": "world-war-2",
+      "shared": 4
+    },
+    {
+      "a": "taiwan-conflict",
+      "b": "trump-presidencies",
+      "shared": 4
+    },
+    {
+      "a": "trump-presidencies",
+      "b": "usmca-trade-rupture",
+      "shared": 4
+    },
+    {
+      "a": "artemis-2",
+      "b": "united-states",
+      "shared": 3
+    },
+    {
+      "a": "china",
+      "b": "china-tech-revolution",
+      "shared": 3
+    },
+    {
+      "a": "china",
+      "b": "global-recession-risk",
+      "shared": 3
+    },
+    {
+      "a": "china",
+      "b": "trump-presidencies",
+      "shared": 3
+    },
+    {
+      "a": "climate-solutions",
+      "b": "reforestation",
+      "shared": 3
+    },
+    {
+      "a": "drc-conflict",
+      "b": "peace-processes",
+      "shared": 3
+    },
+    {
+      "a": "ecuador-narco-conflict",
+      "b": "shield-of-the-americas",
+      "shared": 3
+    },
+    {
+      "a": "european-union",
+      "b": "global-recession-risk",
+      "shared": 3
+    },
+    {
+      "a": "germany",
+      "b": "nato-us-tensions",
+      "shared": 3
+    },
+    {
+      "a": "global-recession-risk",
+      "b": "mexico",
+      "shared": 3
+    },
+    {
+      "a": "global-recession-risk",
+      "b": "usmca-trade-rupture",
+      "shared": 3
+    },
+    {
+      "a": "hormuz-food-security-crisis",
+      "b": "saudi-arabia",
+      "shared": 3
+    },
+    {
+      "a": "iran-conflict",
+      "b": "saudi-arabia",
+      "shared": 3
+    },
+    {
+      "a": "mexico",
+      "b": "usmca-trade-rupture",
+      "shared": 3
+    },
+    {
+      "a": "mx-political-history",
+      "b": "sheinbaum-presidency",
+      "shared": 3
+    },
+    {
+      "a": "nato-us-tensions",
+      "b": "trump-presidencies",
+      "shared": 3
+    },
+    {
+      "a": "north-korea",
+      "b": "russia",
+      "shared": 3
+    },
+    {
+      "a": "north-korea",
+      "b": "south-korea",
+      "shared": 3
+    },
+    {
+      "a": "peace-processes",
+      "b": "syria",
+      "shared": 3
+    },
+    {
+      "a": "peace-processes",
+      "b": "venezuela",
+      "shared": 3
+    },
+    {
+      "a": "russia",
+      "b": "trump-presidencies",
+      "shared": 3
+    },
+    {
+      "a": "southeast-asia-escalation",
+      "b": "taiwan-conflict",
+      "shared": 3
+    },
+    {
+      "a": "venezuela",
+      "b": "venezuela-earthquake-2026",
+      "shared": 3
+    }
+  ]
+}
