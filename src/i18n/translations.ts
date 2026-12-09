@@ -830,6 +830,13 @@ const en = {
   'section.latestEvents': 'Latest Events',
   'timeline.loading': 'Loading timeline…',
   'trackerData.loadError': 'Could not load this section\'s data. Reload the page to try again.',
+  'related.heading': 'Related trackers',
+  'related.predecessor': 'Predecessor',
+  'related.successor': 'Successor',
+  'related.continuation': 'Continuation',
+  'related.component': 'Part of this story',
+  'related.parallel': 'Parallel',
+  'related.context': 'Context',
 } as const;
 
 const es: TranslationKeys = {
@@ -1629,6 +1636,13 @@ const es: TranslationKeys = {
   'section.latestEvents': 'Últimos eventos',
   'timeline.loading': 'Cargando cronología…',
   'trackerData.loadError': 'No se pudieron cargar los datos de esta sección. Recarga la página para intentarlo de nuevo.',
+  'related.heading': 'Trackers relacionados',
+  'related.predecessor': 'Antecesor',
+  'related.successor': 'Sucesor',
+  'related.continuation': 'Continuación',
+  'related.component': 'Parte de esta historia',
+  'related.parallel': 'En paralelo',
+  'related.context': 'Contexto',
 };
 
 const fr: TranslationKeys = {
@@ -2428,6 +2442,13 @@ const fr: TranslationKeys = {
   'section.latestEvents': 'Derniers événements',
   'timeline.loading': 'Chargement de la chronologie…',
   'trackerData.loadError': 'Impossible de charger les données de cette section. Rechargez la page pour réessayer.',
+  'related.heading': 'Dossiers liés',
+  'related.predecessor': 'Prédécesseur',
+  'related.successor': 'Successeur',
+  'related.continuation': 'Suite',
+  'related.component': 'Volet de ce dossier',
+  'related.parallel': 'En parallèle',
+  'related.context': 'Contexte',
 };
 
 const pt: TranslationKeys = {
@@ -3227,6 +3248,13 @@ const pt: TranslationKeys = {
   'section.latestEvents': 'Últimos eventos',
   'timeline.loading': 'Carregando linha do tempo…',
   'trackerData.loadError': 'Não foi possível carregar os dados desta seção. Recarregue a página para tentar novamente.',
+  'related.heading': 'Rastreadores relacionados',
+  'related.predecessor': 'Antecessor',
+  'related.successor': 'Sucessor',
+  'related.continuation': 'Continuação',
+  'related.component': 'Parte desta história',
+  'related.parallel': 'Em paralelo',
+  'related.context': 'Contexto',
 };
 
 const translations: Record<Locale, TranslationKeys> = { en, es, fr, pt };

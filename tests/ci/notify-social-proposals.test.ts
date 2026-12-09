@@ -70,6 +70,8 @@ function run(dir: string, queuePath: string, env: Record<string, string> = {}): 
         TELEGRAM_BOT_TOKEN: 'test-token',
         TELEGRAM_ALERT_CHAT_ID: '-100ops',
         TELEGRAM_CHANNEL_ID: '-100public',
+        // The announcing path; the X-off case below overrides it (decision D2).
+        X_POSTING_ENABLED: 'true',
         ...env,
       },
     },
@@ -154,6 +156,24 @@ describe('notify-social-proposals end to end', () => {
       expect((await run(dir, queuePath)).status).toBe(0);
       expect(received).toHaveLength(0);
     } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  // Owner decision D2 (2026-12-09): X off → the proposals stay in the queue as
+  // history, and the ops chat hears nothing about them.
+  it('with X off, sends nothing, records nothing and leaves the queue as it was', async () => {
+    for (const off of ['false', '']) {
+      received = []; status = 200;
+      const { dir, queuePath, statePath } = sandbox([PROPOSAL, { ...PROPOSAL, id: 'p2', status: 'held' }]);
+      const before = readFileSync(queuePath, 'utf8');
+      try {
+        const r = await run(dir, queuePath, { X_POSTING_ENABLED: off });
+        expect(r.status, r.output).toBe(0);
+        expect(received, `X_POSTING_ENABLED=${off}`).toHaveLength(0);
+        expect(existsSync(statePath)).toBe(false);
+        expect(readFileSync(queuePath, 'utf8')).toBe(before);
+        expect(r.output).toMatch(/::notice::notify-social-proposals: X posting is off .*2 waiting/);
+      } finally { rmSync(dir, { recursive: true, force: true }); }
+    }
   });
 
   it('warns and exits 0 without credentials, recording nothing', async () => {
