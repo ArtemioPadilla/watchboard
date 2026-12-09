@@ -3,9 +3,11 @@
  * light scan dispatching the heavy scan on demand.
  *
  * Pins:
- *   - every public/_hourly/*.json that a workflow commits is committed by
- *     exactly one workflow (found by parsing every workflow's `git add` /
- *     `git rm` pathspecs, not by a hand-kept list);
+ *   - every scan state file has exactly one writing workflow: since ADR-0005
+ *     the one that pushes its state/* branch with state-branch.ts (found by
+ *     parsing every workflow's run steps, not by a hand-kept list), and no
+ *     workflow commits those files to main (`git add` / `git rm` pathspecs);
+ *   - every reader pulls the branches it reads before it reads them;
  *   - the scripts that write those files run in that workflow only;
  *   - the dispatch rule (something waiting, nothing in flight, 24 h cap,
  *     90/300 min interval) and the heavy scan's guard;
@@ -15,7 +17,7 @@ import { describe, it, expect } from 'vitest';
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { parse } from 'yaml';
 import {
   decideDispatch,
@@ -32,6 +34,7 @@ import {
   type RunSummary,
 } from '../../scripts/ci/heavy-dispatch.js';
 import { HIGH_THRESHOLD } from '../../src/lib/keyword-match.js';
+import { STATE_BRANCHES, ownerOf, type StateName } from '../../scripts/ci/state-branch.js';
 import { DISPATCH_RULES } from '../../worker/handlers/dispatch.js';
 
 const ROOT = join(__dirname, '..', '..');
@@ -50,6 +53,11 @@ const HIGH = { score: HIGH_THRESHOLD };
 const MODERATE = { score: 0.4 };
 
 // ── The one-writer property ─────────────────────────────────────────────
+//
+// ADR-0005 moved the scan state off main: each writer force-pushes its files
+// to its own state/* branch with scripts/ci/state-branch.ts. One writer per
+// file (ADR-0004) is now one writer per branch, plus: no workflow commits any
+// of those files to main, and no workflow pushes a state/* ref by other means.
 
 /** Every `public/_hourly/...` pathspec a run script stages (git add / git rm), comments excluded. */
 function stagedHourlySpecs(script: string): string[] {
@@ -77,39 +85,42 @@ function specMatches(spec: string, file: string): boolean {
   return re.test(file);
 }
 
-/** The state files a workflow could commit: what is on main plus what the scans write. */
-function hourlyFiles(): string[] {
-  const tracked = execFileSync('git', ['ls-files', 'public/_hourly'], { cwd: ROOT, encoding: 'utf8' })
+/** Every `state-branch.ts <mode> <name>...` call in a run script, comments excluded. */
+function stateBranchCalls(script: string): Array<{ mode: string; names: string[] }> {
+  return script
+    .replace(/\\\n\s*/g, ' ')
     .split('\n')
-    .filter((f) => /^public\/_hourly\/[^/]+\.json$/.test(f));
-  const written = [
-    'state.json', 'pending-candidates.json', 'heavy-state.json', 'heavy-triage.json', 'triage-log.json',
-    'triage-log-2026-W50.json', 'alerts.json', 'gdacs.json', 'realtime-state.json', 'telegram-sent.json',
-  ].map((f) => `public/_hourly/${f}`);
-  return [...new Set([...tracked, ...written])].sort();
+    .filter((l) => !/^\s*#/.test(l))
+    .flatMap((l) => [...l.matchAll(/scripts\/ci\/state-branch\.ts\s+(\w+)((?:\s+[\w-]+)*)/g)])
+    .map((m) => ({ mode: m[1], names: m[2].trim().split(/\s+/).filter((n) => n && !n.startsWith('--')) }));
 }
 
-function writersByFile(): Map<string, Set<string>> {
-  const files = hourlyFiles();
+const SCAN_STATE_FILES = [
+  'state.json', 'pending-candidates.json', 'heavy-state.json', 'heavy-triage.json', 'triage-log.json',
+  'triage-log-2026-W50.json', 'alerts.json', 'gdacs.json', 'telegram-sent.json',
+].map((f) => `public/_hourly/${f}`);
+
+const allSteps = () =>
+  readdirSync(WF_DIR)
+    .filter((f) => /\.ya?ml$/.test(f))
+    .flatMap((wf) => Object.values(wfYaml(wf).jobs ?? {}).flatMap((job) => (job.steps ?? []).map((step) => ({ wf, step }))));
+
+/** Branch name → workflows that push it. */
+function branchWriters(): Map<string, Set<string>> {
   const out = new Map<string, Set<string>>();
-  for (const wf of readdirSync(WF_DIR).filter((f) => /\.ya?ml$/.test(f))) {
-    const doc = wfYaml(wf);
-    for (const job of Object.values(doc.jobs ?? {})) {
-      for (const step of job.steps ?? []) {
-        if (!step.run) continue;
-        for (const spec of stagedHourlySpecs(step.run)) {
-          for (const f of files.filter((file) => specMatches(spec, file))) {
-            if (!out.has(f)) out.set(f, new Set());
-            out.get(f)!.add(wf);
-          }
-        }
+  for (const { wf, step } of allSteps()) {
+    for (const call of stateBranchCalls(step.run ?? '')) {
+      if (call.mode !== 'push') continue;
+      for (const n of call.names) {
+        if (!out.has(n)) out.set(n, new Set());
+        out.get(n)!.add(wf);
       }
     }
   }
   return out;
 }
 
-describe('stagedHourlySpecs (the extractor the one-writer test relies on)', () => {
+describe('stagedHourlySpecs / stateBranchCalls (the extractors the one-writer test relies on)', () => {
   it('finds plain adds, guarded adds, for-loop lists, directory adds and ls-files | git rm, and skips comments', () => {
     const script = [
       '# git add public/_hourly/state.json  (a comment, not a writer)',
@@ -136,18 +147,33 @@ describe('stagedHourlySpecs (the extractor the one-writer test relies on)', () =
     expect(specMatches('public/_hourly/triage-log-[0-9]*.json', 'public/_hourly/triage-log-2026-W50.json')).toBe(true);
     expect(specMatches('public/_hourly/triage-log-[0-9]*.json', 'public/_hourly/triage-log.json')).toBe(false);
   });
+
+  it('reads state-branch.ts calls with their names, flags dropped, comments skipped', () => {
+    const script = [
+      '# npx tsx scripts/ci/state-branch.ts push telegram  (a comment)',
+      'npx tsx scripts/ci/state-branch.ts pull light-scan hourly-scan --optional',
+      'PUSH_STATE_DETAIL=x \\',
+      '  npx tsx scripts/ci/state-branch.ts push light-scan "${checks[@]}"',
+    ].join('\n');
+    expect(stateBranchCalls(script)).toEqual([
+      { mode: 'pull', names: ['light-scan', 'hourly-scan'] },
+      { mode: 'push', names: ['light-scan'] },
+    ]);
+  });
 });
 
-describe('one workflow writes each public/_hourly state file (ADR-0004)', () => {
-  const writers = writersByFile();
-
-  it('every committed state file has exactly one writing workflow', () => {
-    const shared = [...writers].filter(([, wfs]) => wfs.size > 1).map(([f, wfs]) => `${f}: ${[...wfs].join(', ')}`);
-    expect(shared).toEqual([]);
+describe('one workflow writes each scan state file (ADR-0004), on its own state branch (ADR-0005)', () => {
+  it('every state branch has exactly one pushing workflow: the one STATE_BRANCHES names', () => {
+    const writers = branchWriters();
+    expect([...writers.keys()].sort()).toEqual(Object.keys(STATE_BRANCHES).sort());
+    for (const [name, wfs] of writers) {
+      expect([...wfs], name).toEqual([STATE_BRANCHES[name as StateName].workflow]);
+    }
   });
 
   it('each file belongs to the workflow ADR-0004 assigns it to', () => {
-    const owner = (f: string) => [...(writers.get(`public/_hourly/${f}`) ?? [])];
+    const writers = branchWriters();
+    const owner = (f: string) => [...(writers.get(ownerOf(f) ?? '') ?? [])];
     for (const f of ['state.json', 'pending-candidates.json', 'triage-log.json', 'triage-log-2026-W50.json', 'alerts.json', 'gdacs.json']) {
       expect(owner(f), f).toEqual(['light-scan.yml']);
     }
@@ -155,16 +181,44 @@ describe('one workflow writes each public/_hourly state file (ADR-0004)', () => 
     expect(owner('telegram-sent.json')).toEqual(['telegram-notify.yml']);
   });
 
-  it('no workflow stages the whole public/_hourly/ directory', () => {
-    const broad: string[] = [];
-    for (const wf of readdirSync(WF_DIR).filter((f) => /\.ya?ml$/.test(f))) {
-      for (const job of Object.values(wfYaml(wf).jobs ?? {})) {
-        for (const step of job.steps ?? []) {
-          if (step.run && stagedHourlySpecs(step.run).some((s) => /^public\/_hourly\/?$/.test(s))) broad.push(`${wf}: ${step.name}`);
-        }
+  it('no workflow commits a scan state file to main (git add / git rm), nor the whole public/_hourly/ directory', () => {
+    const onMain: string[] = [];
+    for (const { wf, step } of allSteps()) {
+      for (const spec of stagedHourlySpecs(step.run ?? '')) {
+        if (/^public\/_hourly\/?$/.test(spec) || SCAN_STATE_FILES.some((f) => specMatches(spec, f))) onMain.push(`${wf}: ${step.name} (${spec})`);
       }
     }
-    expect(broad).toEqual([]);
+    expect(onMain).toEqual([]);
+  });
+
+  it('the scan state files are gitignored and none is tracked on main', () => {
+    const tracked = execFileSync('git', ['ls-files', 'public/_hourly'], { cwd: ROOT, encoding: 'utf8' })
+      .split('\n')
+      .filter((f) => /^public\/_hourly\/[^/]+$/.test(f));
+    expect(tracked.filter((f) => ownerOf(f.split('/').pop()!))).toEqual([]);
+    for (const f of SCAN_STATE_FILES) {
+      const r = spawnSync('git', ['check-ignore', '-q', '--no-index', f], { cwd: ROOT });
+      expect(r.status, `${f} must be gitignored`).toBe(0);
+    }
+  });
+
+  it('no workflow pushes a state/* branch except through state-branch.ts', () => {
+    const raw = readdirSync(WF_DIR).filter((wf) => /refs\/heads\/state\/|origin\s+[^\s]*:?state\/|git push[^\n]*state\//.test(wfText(wf)));
+    expect(raw).toEqual([]);
+  });
+
+  it('every writer pulls its branch earlier in the same job, so the push has a lease', () => {
+    for (const wfName of readdirSync(WF_DIR).filter((f) => /\.ya?ml$/.test(f))) {
+      for (const [jobName, job] of Object.entries(wfYaml(wfName).jobs ?? {})) {
+        const steps = job.steps ?? [];
+        steps.forEach((step, i) => {
+          for (const call of stateBranchCalls(step.run ?? '').filter((c) => c.mode === 'push')) {
+            const pulled = steps.slice(0, i).flatMap((s) => stateBranchCalls(s.run ?? '').filter((c) => c.mode === 'pull' && !/--optional/.test(s.run ?? '')).flatMap((c) => c.names));
+            for (const n of call.names) expect(pulled, `${wfName} ${jobName}: push ${n}`).toContain(n);
+          }
+        });
+      }
+    }
   });
 
   it('the scripts that write the scan state run only in the owning workflow', () => {
@@ -187,6 +241,40 @@ describe('one workflow writes each public/_hourly state file (ADR-0004)', () => 
     expect(runners('scripts/record-heavy-triage.ts')).toEqual(['hourly-scan.yml']);
     // hourly-triage.ts writes triage-log.json directly; no workflow may run it.
     expect(runners('scripts/hourly-triage.ts')).toEqual([]);
+  });
+});
+
+describe('every reader pulls the state it reads (ADR-0005)', () => {
+  /** Names pulled by the steps of `job` before the step whose name starts with `before`. */
+  const pulledBefore = (wfName: string, jobName: string, before: string) => {
+    const steps = wfYaml(wfName).jobs[jobName].steps ?? [];
+    const i = steps.findIndex((s) => s.name?.startsWith(before));
+    expect(i, `${wfName} ${jobName}: step "${before}"`).toBeGreaterThan(0);
+    return steps.slice(0, i).flatMap((s) => stateBranchCalls(s.run ?? '').filter((c) => c.mode === 'pull').flatMap((c) => c.names));
+  };
+
+  it.each([
+    ['light-scan.yml', 'scan', 'Run light scan', ['light-scan', 'hourly-scan']],
+    ['hourly-scan.yml', 'guard', 'Skip a run inside the minimum interval', ['hourly-scan']],
+    ['hourly-scan.yml', 'scan', 'Poll news sources', ['light-scan', 'hourly-scan']],
+    ['hourly-scan.yml', 'act', 'Lint new events', ['light-scan']],
+    ['telegram-notify.yml', 'notify', 'Post hourly tracker updates', ['telegram']],
+    ['deploy.yml', 'build', 'Build Astro site', ['light-scan', 'hourly-scan', 'telegram']],
+    ['docker-publish.yml', 'build', 'Build amd64 image', ['light-scan', 'hourly-scan', 'telegram']],
+    ['metrics-daily.yml', 'collect', 'Latency ledger', ['light-scan']],
+    ['credential-canary.yml', 'delivery', 'Check delivery', ['light-scan', 'telegram']],
+    ['update-data.yml', 'finalize', 'Lint new events', ['light-scan']],
+  ] as const)('%s %s pulls before "%s"', (wfName, jobName, before, names) => {
+    expect(pulledBefore(wfName, jobName, before)).toEqual(expect.arrayContaining([...names]));
+  });
+
+  it('the scans themselves fail on a pull they cannot make (no --optional): a scan without its memory re-posts', () => {
+    for (const [wfName, jobName] of [['light-scan.yml', 'scan'], ['hourly-scan.yml', 'scan'], ['telegram-notify.yml', 'notify']] as const) {
+      const pulls = (wfYaml(wfName).jobs[jobName].steps ?? []).filter((s) => stateBranchCalls(s.run ?? '').some((c) => c.mode === 'pull'));
+      expect(pulls, `${wfName} ${jobName}`).toHaveLength(1);
+      expect(pulls[0].run, `${wfName} ${jobName}`).not.toMatch(/--optional/);
+      expect(pulls[0].if, `${wfName} ${jobName}`).toBeUndefined();
+    }
   });
 });
 

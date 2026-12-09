@@ -47,8 +47,9 @@ jobs:
           || github.event.workflow_run.conclusion == 'success'
           || github.event.workflow_run.conclusion == 'failure' }}
     steps:
-      # ref: main, not the run's SHA: the hourly scan pushed after this
-      # workflow's trigger, and a re-run must see the sent log it pushed.
+      # ref: main, not the run's SHA: the hourly scan pushed digests after
+      # this workflow's trigger. The sent log is read from state/telegram at
+      # run time (ADR-0005), so a re-run sees what an earlier attempt pushed.
       - uses: actions/checkout@v5
         with:
           ref: main
@@ -58,6 +59,16 @@ jobs:
           node-version: 22
 
       - run: npm ci
+
+      # telegram-sent.json lives on state/telegram, not on main (ADR-0005).
+      # A failed pull stops the job before anything is posted: without the
+      # sent log every digest of the last 12 h would go out again.
+      - name: Pull sent log
+        id: state
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull telegram
 
       - name: Post hourly tracker updates
         id: send
@@ -73,31 +84,37 @@ jobs:
 
       - name: Commit sent log
         id: commit
-        if: always()
+        if: always() && steps.state.outcome == 'success'
         env:
-          # push-state.sh alerts the PRIVATE ops chat on a final push failure.
+          # state-branch.ts alerts the PRIVATE ops chat on a final push failure.
           # TELEGRAM_CHANNEL_ID is passed only so it can refuse to alert when
           # the two secrets are ever the same chat.
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
-          PUSH_STATE_HINT: "These updates are public but telegram-sent.json is not on main — do NOT re-run; commit the sent log by hand."
+          PUSH_STATE_HINT: "These updates are public but telegram-sent.json is not on state/telegram — do NOT re-run; push the sent log by hand."
+          STATE_SNAPSHOT_DIR: ${{ runner.temp }}/state-snapshot
+        # ADR-0005: one force-pushed commit on state/telegram (lease = the SHA
+        # "Pull sent log" read), never a commit on main. Unchanged log = no push.
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
           if [ ! -f public/_hourly/telegram-sent.json ]; then
             echo "No sent log written"
             exit 0
           fi
-          git add public/_hourly/telegram-sent.json
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-            exit 0
-          fi
-          git commit -m "chore(telegram): update sent log $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          PUSH_STATE_DETAIL="$(git show -p --format= HEAD -- public/_hourly/telegram-sent.json | grep '^+.*"key"' | head -20)"
+          PUSH_STATE_DETAIL="$(grep -o '"key": *"[^"]*"' public/_hourly/telegram-sent.json | tail -20)"
           export PUSH_STATE_DETAIL
-          bash scripts/ci/push-state.sh telegram-sent 5
+          npx tsx scripts/ci/state-branch.ts push telegram
+
+      # 14 days of every pushed sent log (ADR-0005, "Se pierde").
+      - name: Keep this run's state as an artifact
+        if: always() && steps.state.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: telegram-state
+          path: ${{ runner.temp }}/state-snapshot/
+          retention-days: 14
+          if-no-files-found: ignore
 
       - name: Fail job if a post failed
         if: always() && steps.send.outcome == 'failure'

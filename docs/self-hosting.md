@@ -53,6 +53,9 @@ the workflows under `.github/workflows/` are the pipeline.
 ## Building locally
 
 ```bash
+# The breaking-news scan state (/_hourly/alerts.json, the audit log) is not
+# on main (ADR-0005); copy it from its state/* branches first, as CI does.
+npx tsx scripts/ci/state-branch.ts pull light-scan hourly-scan telegram --optional
 docker build -t watchboard .
 bash tests/docker-smoke.sh watchboard   # same checks CI runs
 ```

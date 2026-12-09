@@ -129,8 +129,8 @@ describe('workflows that publish to public channels', () => {
     it(`${name} never cancels a run in progress (it may already have published)`, () => {
       expect(wf(name)).toMatch(/concurrency:\s*\n\s*group: [^\n]+\n\s*cancel-in-progress: false/);
     });
-    it(`${name} pushes its state through scripts/ci/push-state.sh`, () => {
-      expect(wf(name)).toContain('bash scripts/ci/push-state.sh');
+    it(`${name} pushes its state through scripts/ci/push-state.sh (state-branch.ts for the scan state, ADR-0005)`, () => {
+      expect(wf(name)).toContain(name === 'light-scan.yml' ? 'npx tsx scripts/ci/state-branch.ts push light-scan' : 'bash scripts/ci/push-state.sh');
       expect(wf(name)).toContain('TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}');
       expect(wf(name)).not.toMatch(/git pull --rebase origin main && git push/);
     });
@@ -144,15 +144,17 @@ describe('workflows that publish to public channels', () => {
     expect(commit, 'commit step').toBeDefined();
     expect(scan).toMatch(/\n\s+id: scan\n/);
     expect(scan).toMatch(/\n\s+timeout-minutes: 4\n/);
-    // The commit step needs room after a slow scan: push-state.sh's backoff
+    // The commit step needs room after a slow scan: state-branch.ts's backoff
     // alone is 30-38 s over 5 attempts, plus setup, pull and push.
     // The scan job only: the guard job before it has its own, shorter timeout.
     const job = wf('light-scan.yml').split('\n  scan:\n')[1].split('\n  notify-failure:\n')[0];
     const jobTimeout = Number(job.match(/\n    timeout-minutes: (\d+)\n/)?.[1]);
     const scanTimeout = Number(scan!.match(/\n\s+timeout-minutes: (\d+)\n/)?.[1]);
     expect(jobTimeout).toBeGreaterThanOrEqual(scanTimeout + 3);
-    expect(commit).toMatch(/\n\s+if: always\(\)\n/);
-    expect(commit).toMatch(/if \[ "\$\{\{ steps\.scan\.outcome \}\}" = "success" \]; then[^]*alerts\.json was not staged[^]*\n\s+fi\n/);
+    // always(), except after a failed state pull (no lease, nothing scanned).
+    expect(commit).toMatch(/\n\s+if: always\(\) && steps\.state\.outcome == 'success'\n/);
+    // alerts.json is checked only after a successful scan, and only after the push.
+    expect(commit).toMatch(/if \[ "\$SCAN_OUTCOME" = "success" \]; then\n\s+checks=\([^)]*--changed alerts\.json\)\n\s+fi\n/);
   });
 
   it('post-social-queue.yml commits its queue/history even when a poster step fails', () => {

@@ -33,10 +33,11 @@ permissions:
 
 jobs:
   # Minimum interval between heavy scans, whoever triggers them. Reads
-  # lastHeavyScan from main (not the event SHA: a run that queued behind
-  # another one must see that run's state) and skips a light-scan dispatch
-  # that raced a heavy commit when a heavy scan polled less than 60 min ago,
-  # and a schedule run when one polled less than 240 min ago: the schedule
+  # lastHeavyScan from state/hourly-scan at run time (ADR-0005; not the
+  # event SHA: a run that queued behind another one must see that run's
+  # state) and skips a light-scan dispatch that raced a heavy push when a
+  # heavy scan polled less than 60 min ago, and a schedule run when one
+  # polled less than 240 min ago: the schedule
   # only works when the on-demand path did not (heavy-dispatch.ts).
   guard:
     runs-on: ubuntu-latest
@@ -53,6 +54,12 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+      # lastHeavyScan is on state/hourly-scan, not main (ADR-0005). Optional:
+      # unreadable state means "run", as the guard itself decides.
+      - name: Pull heavy scan state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull hourly-scan --optional
       - name: Skip a run inside the minimum interval
         id: check
         env:
@@ -79,6 +86,19 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+
+      # ADR-0005: the light scan's queue (pending-candidates.json, plus the
+      # state.json the legacy lastHeavyScan fallback reads) is on
+      # state/light-scan, this job's own heavy-state.json and
+      # heavy-triage.json on state/hourly-scan. Read at run time, not from the
+      # checkout, so a run that queued behind another sees what it pushed. A
+      # failed pull stops the job: without heavy-state.json it would triage the
+      # same queue again, and "Commit state" has no lease to push with.
+      - name: Pull scan state
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull light-scan hourly-scan
 
       - name: Poll news sources
         id: poll
@@ -365,59 +385,47 @@ jobs:
 
       - name: Commit state
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           POLL_OUTCOME: ${{ steps.poll.outcome }}
           TRIAGE_RECORDED: ${{ steps.triage-log.outputs.recorded || 0 }}
+          # state-branch.ts alerts the PRIVATE ops chat on a final push failure.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PUSH_STATE_HINT: "heavy-state.json is not on state/hourly-scan: the next heavy run triages the same queue again."
+          STATE_SNAPSHOT_DIR: ${{ runner.temp }}/state-snapshot
+        # ADR-0005: the heavy scan's two files go to state/hourly-scan as one
+        # force-pushed commit (lease = the SHA "Pull scan state" read), never
+        # to main. It writes only its own files. It used to write the light
+        # scan's state.json, which erased its alert history (P-01) and shared
+        # one `seen` list, so URLs the light scan had merely looked at never
+        # reached triage (#376). The light -> heavy queue is the light scan's
+        # alone (state/light-scan): this run consumes it by recording the
+        # triaged URLs in heavy-state.json, and the next light run drops them
+        # from the queue.
+        # Verify the artefact, after the push so the state still lands:
+        # lastHeavyScan changes on every run, so a run that polled and did not
+        # rewrite heavy-state.json did not record what it triaged; and
+        # recorded decisions (P-09) must be in heavy-triage.json.
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
-          # The heavy scan writes only its own state file. It used to write the
-          # light scan's state.json, which erased its alert history (P-01) and
-          # shared one `seen` list, so URLs the light scan had merely looked at
-          # never reached triage (#376). The light → heavy queue
-          # (public/_hourly/pending-candidates.json) is committed by
-          # light-scan.yml only: this run consumes it by recording the triaged
-          # URLs here, and the next light run drops them from the queue. A
-          # second writer of the queue would conflict with every light-scan
-          # commit that lands while this job runs.
-          git add public/_hourly/heavy-state.json
-          # This run's triage decisions (P-09); heavy-triage.json has no other writer.
-          [ -f public/_hourly/heavy-triage.json ] && git add public/_hourly/heavy-triage.json
-          # Verify the artefact: lastHeavyScan changes on every run, so a run
-          # that polled and staged nothing did not record what it triaged, and
-          # the next run would triage the same queue again.
+          checks=()
           if [ "$POLL_OUTCOME" = "success" ]; then
-            git diff --cached --name-only | grep -q '^public/_hourly/heavy-state.json$' \
-              || { echo '::error::public/_hourly/heavy-state.json was not staged'; exit 1; }
+            checks+=(--changed heavy-state.json)
           fi
-          # Same check for the decisions, but heavy-state.json still lands
-          # first: the job fails after the push, not instead of it.
-          log_missing=false
           if [ "${TRIAGE_RECORDED:-0}" -gt 0 ]; then
-            git diff --cached --name-only | grep -q '^public/_hourly/heavy-triage.json$' || log_missing=true
+            checks+=(--changed heavy-triage.json)
           fi
-          if git diff --cached --quiet; then
-            echo "No state changes"
-          else
-            git commit -m "chore(hourly): update heavy scan state $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            pushed=false
-            for _ in 1 2 3; do
-              if git pull --rebase origin main && git push; then
-                pushed=true
-                break
-              fi
-              sleep $((RANDOM % 5 + 2))
-            done
-            if [ "$pushed" != "true" ]; then
-              echo "::error::Failed to push hourly scan state after 3 attempts"
-              exit 1
-            fi
-          fi
-          if [ "$log_missing" = true ]; then
-            echo '::error::triage decisions were recorded but public/_hourly/heavy-triage.json was not staged'
-            exit 1
-          fi
+          npx tsx scripts/ci/state-branch.ts push hourly-scan "${checks[@]}"
+
+      # 14 days of every pushed state (ADR-0005, "Se pierde").
+      - name: Keep this run's state as an artifact
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: hourly-scan-state
+          path: ${{ runner.temp }}/state-snapshot/
+          retention-days: 14
+          if-no-files-found: ignore
 
       - name: Ensure action plan artifact exists
         if: steps.freshness.outputs.has_actions == 'true' || steps.triage.outputs.has_actions == 'true'
@@ -728,6 +736,17 @@ jobs:
           fi
           echo "::error::Agent step $UPDATE_RESULT and wrote nothing in $DATA_DIR — nothing to salvage"
           exit 1
+
+      # The linter checks title figures against the feed headlines in the
+      # triage log, which is on state/light-scan, not in this checkout
+      # (ADR-0005). Read-only here: this job never pushes scan state.
+      - name: Pull triage log for the linter
+        if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull light-scan --optional
 
       - name: Lint new events
         # The checks Zod cannot make (AI-03 / AI-05, scripts/lint-new-events.ts):
@@ -1206,7 +1225,8 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           # Not public/_hourly/: every file there has one writer (ADR-0004), and
-          # none of them is this job. The agent above has Write and reads feed
+          # none of them is this job; the scan state is not on main at all
+          # (ADR-0005, gitignored here). The agent above has Write and reads feed
           # content, so a directory-wide add would commit whatever it left there.
           # Not public/_metrics/index.json either: the metrics-index job owns it.
           git add "trackers/$TRACKER/" public/_social/ public/_metrics/runs/ || true

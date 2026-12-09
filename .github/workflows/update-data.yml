@@ -906,6 +906,17 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # lint-new-events checks title figures against the feed headlines in
+      # the light scan's triage log, which is on state/light-scan and not in
+      # this checkout (ADR-0005). Read-only: the nightly never pushes it, and
+      # public/_hourly/ is gitignored, so nothing pulled here is committed.
+      - name: Pull triage log for the linter
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull light-scan --optional
+
       - name: Lint new events
         id: lint_events
         # Zod checks shape; this checks the defects the 2026-12 fact-check

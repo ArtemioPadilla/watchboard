@@ -1,7 +1,7 @@
 # ADR-0005: El state de alta rotación sale de la historia de `main`; la historia existente no se reescribe
 
-**Estado:** Propuesto
-**Fecha:** 2026-12-08
+**Estado:** Aceptado (2026-12-09; propuesto el 2026-12-08)
+**Fecha:** 2026-12-09
 **Autores:** Watchboard
 
 ## Contexto
@@ -87,6 +87,50 @@ Lo que **no** se puede perder:
    139 MiB de MP4 se quedan. `git filter-repo` solo se reconsidera con una
    decisión explícita del dueño y si el repo se acerca a 1 GB después de
    aplicar la parte 1 (ver Alternativas).
+
+## Implementación (2026-12-09)
+
+El dueño aprobó la parte 1 para después de S1 (el `GITHUB_DISPATCH_TOKEN`
+que hace que el light scan corra los 96 slots del día). Cómo quedó, y dónde
+se aparta del texto de arriba:
+
+- **Un solo script, `scripts/ci/state-branch.ts`**, con dos modos. `pull
+  <nombre>...` hace `git fetch --depth 1` de la rama, borra de
+  `public/_hourly/` los archivos que esa rama posee (una partición podada no
+  sobrevive desde una copia vieja), copia los de la rama y guarda el SHA leído
+  en `.git/watchboard-state/<nombre>`. `push <nombre>` arma un commit sin
+  padre con un índice temporal (el índice y el árbol del job no se tocan) y
+  hace `git push --force-with-lease=refs/heads/state/<x>:<SHA leído>`. Si la
+  rama se movió desde el pull, no reintenta ni pisa: `::error::` y alerta al
+  chat privado de ops. Un fallo de red se reintenta con backoff y se alerta en
+  el último intento. `push-state.sh` sigue para lo que va a `main`; no se usa
+  para las ramas de state (rebase no tiene sentido en un commit huérfano).
+- **La tabla de ramas vive en el código** (`STATE_BRANCHES`), y
+  `tests/ci/scan-pipeline.test.ts` la cruza con los workflows: un solo
+  workflow hace `push` de cada rama, ninguno hace `git add`/`git rm` de esos
+  archivos en `main`, nadie empuja `state/*` por otro camino, todo `push` va
+  precedido de su `pull` en el mismo job, y cada lector hace `pull` antes de
+  leer.
+- **Lectores.** Además de los de la tabla: el guard del heavy scan
+  (`lastHeavyScan`), `deploy.yml` y `docker-publish.yml` antes de construir el
+  sitio (las rutas `/_hourly/*` y `rss/light-scan.xml` no cambian),
+  `metrics-daily.yml` (latency ledger), el job `delivery` de
+  `credential-canary.yml`, y el linter de eventos nuevos del nightly y de los
+  jobs *act* (lee los titulares del triage log). Los escaneos fallan si no
+  pueden leer su state; los demás usan `--optional` y siguen con un
+  `::warning::`.
+- **Migración: los archivos salen de `main` en el mismo PR** (y `.gitignore`
+  los excluye), no en un commit posterior. La siembra la hace la primera
+  corrida de cada escritor: si su rama no existe, `pull` busca con la API de
+  commits el último commit de `main` que tocó el archivo marcador
+  (`state.json`, `heavy-state.json`, `telegram-sent.json`), que es el que lo
+  borró, y copia los archivos de su padre. El lease vacío hace que solo un
+  push pueda crear la rama. Sembrar en el PR con un push a las tres ramas
+  habría dejado el state congelado en el momento del PR, no en el del merge.
+- **Respaldo.** Cada escritor sube lo que empujó como artefacto
+  (`light-scan-state`, `hourly-scan-state`, `telegram-state`, 14 días).
+- `public/_hourly/archive/` y `today-updates.json` no son state de alta
+  rotación y siguen en `main`.
 
 ## Consecuencias
 
