@@ -1,5 +1,48 @@
 [
   {
+    "date": "2026-12-09",
+    "title": "Ukraine Update — Dec 9, 2026",
+    "summary": "Two Russian strike waves were added: Dec 2 (at least 24 killed across Ukraine, Kyiv opera and German embassy damaged) and Dec 4-5 (at least 12 killed, Kaniv dam road damaged). The Ukrainian General Staff's Russian casualty total was updated to about 1,670,117 as of Dec 6.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-09T00:37:09Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-05",
+    "title": "Ukraine History Tracker Update — Sat Dec 5, 2026",
+    "summary": "An overnight Dec 4-5 combined attack killed at least 12: 4 in Kyiv and Kaniv from ballistic missiles, 4 in Zaporizhzhia, 2 in Balabyne from a glide bomb, 1 in Rivne and 1 in Izium.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-09T00:45:33.146Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Ukraine History Tracker Update — Wed Dec 2, 2026",
+    "summary": "Russian drone and missile attacks on Dec 2 killed at least 24 people: 10 in Kyiv (59+ wounded per Mayor Klitschko), 6 at a Kharkiv bus station, 4 in Zaporizhzhia, 3 in Odesa and 1 in Poltava.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-09T00:45:33.146Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-01",
     "title": "Ukraine Update — Dec 01, 2026",
     "summary": "Searches for Nov 26-Dec 1 returned no verified, dated reporting with specific article URLs, so no event files, map entries or KPI changes were made. The most recent confirmed developments remain the Nov 19 drone raid on Kyiv, the Nov 17 Kerch Bridge strike and Ukraine seeking €115 billion in aid for 2027. Only the update timestamp changed.",
@@ -699,51 +742,6 @@
       "model": "claude",
       "generatedAt": "2026-10-05T13:08:51.602Z",
       "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-04",
-    "title": "Breaking: German Chancellor Friedrich Merz makes unannounced visit to Kyiv amid ongoing Ru",
-    "summary": "German Chancellor Friedrich Merz makes unannounced visit to Kyiv amid ongoing Russian strikes on Ukraine's capital",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-04T11:37:20.073Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-03",
-    "title": "Ukraine Update — Oct 03, 2026",
-    "summary": "Backfilled gap days. Russian drones hit Kyiv's National Academy of Sciences and a Dnipro office centre on Sep 28, killing at least 7. Russia continued its energy-grid campaign into Oct 2, with Kyiv's Dnipro bridges targeted and Kharkiv struck. Ukrainian intelligence warns of further mass strikes on Oct 2-3. Map, KPI and casualty sections were not changed.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-03T18:01:37.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-02",
-    "title": "Ukraine History Tracker Update — Fri Oct 2, 2026",
-    "summary": "Russia Presses Energy-Grid Campaign; Kyiv Bridges Targeted, Kharkiv Hit.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-10-03T18:23:17.344Z",
-      "pipeline": "ensure-digests"
     }
   }
 ]
