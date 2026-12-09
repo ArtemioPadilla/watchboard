@@ -63,15 +63,17 @@ export const InternetBlackoutSchema = z.object({
 });
 export type InternetBlackout = z.infer<typeof InternetBlackoutSchema>;
 
-function snapshotFile<T extends z.ZodTypeAny>(item: T) {
+type DatedItem = { id: string; startDate: string; endDate?: string };
+
+function snapshotFile<T extends z.ZodType<DatedItem>>(item: T) {
   return z.object({ _provenance: SnapshotProvenanceSchema, items: z.array(item) })
     .superRefine((file, ctx) => {
       const ids = new Set<string>();
-      file.items.forEach((it: { id: string; startDate: string; endDate?: string }, i: number) => {
-        if (ids.has(it.id)) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['items', i, 'id'], message: `duplicate id ${it.id}` });
+      file.items.forEach((it: DatedItem, i: number) => {
+        if (ids.has(it.id)) ctx.addIssue({ code: 'custom', path: ['items', i, 'id'], message: `duplicate id ${it.id}` });
         ids.add(it.id);
-        if (it.endDate && it.endDate < it.startDate) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['items', i, 'endDate'], message: 'endDate before startDate' });
-        if (it.startDate > file._provenance.snapshotDate) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['items', i, 'startDate'], message: 'startDate after snapshotDate' });
+        if (it.endDate && it.endDate < it.startDate) ctx.addIssue({ code: 'custom', path: ['items', i, 'endDate'], message: 'endDate before startDate' });
+        if (it.startDate > file._provenance.snapshotDate) ctx.addIssue({ code: 'custom', path: ['items', i, 'startDate'], message: 'startDate after snapshotDate' });
       });
     });
 }

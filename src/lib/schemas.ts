@@ -189,12 +189,13 @@ export const MapPointSchema = z.object({
 /**
  * The line's fields, before the cross-field rule below.
  *
- * `.superRefine()` returns a ZodEffects, which has no `.omit()`, `.extend()`
- * or `.shape` — so anything that needs to introspect or relax the fields has
- * to start from here. `scripts/backfill.ts` did not: it called
- * `MapLineSchema.omit({ lastUpdated: true })`, which is not a function at
- * runtime, so the line-backfill path threw as soon as a payload contained
- * lines. The type checker had been saying so all along; nothing was running it.
+ * Anything that needs to relax the fields has to start from here. Under zod 3
+ * `.superRefine()` returned a ZodEffects with no `.omit()`, `.extend()` or
+ * `.shape`; under zod 4 it keeps the object type, but `.omit()`, `.pick()` and
+ * `.partial()` throw "cannot be used on object schemas containing
+ * refinements". `scripts/backfill.ts` once called
+ * `MapLineSchema.omit({ lastUpdated: true })`, so the line-backfill path threw
+ * as soon as a payload contained lines.
  */
 export const MapLineFieldsSchema = z.object({
   id: z.string(),
@@ -220,10 +221,10 @@ export const MapLineSchema = MapLineFieldsSchema.superRefine((line, ctx) => {
   // strike/retaliation lines require weaponType + time for build compatibility
   if (line.cat === 'strike' || line.cat === 'retaliation') {
     if (!line.weaponType) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['weaponType'], message: 'weaponType is required for strike/retaliation lines' });
+      ctx.addIssue({ code: 'custom', path: ['weaponType'], message: 'weaponType is required for strike/retaliation lines' });
     }
     if (!line.time) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['time'], message: 'time is required for strike/retaliation lines' });
+      ctx.addIssue({ code: 'custom', path: ['time'], message: 'time is required for strike/retaliation lines' });
     }
   }
 });

@@ -1115,7 +1115,7 @@ jobs:
               if (!result.success) {
                 failed = true;
                 console.error('  ✗', file);
-                for (const err of result.error.errors.slice(0, 5)) {
+                for (const err of result.error.issues.slice(0, 5)) {
                   console.error('    ', err.path.join('.'), ':', err.message);
                 }
               } else {

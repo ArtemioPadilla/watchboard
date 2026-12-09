@@ -175,7 +175,7 @@ jobs:
               const raw = JSON.parse(fs.readFileSync('${config}', 'utf8'));
               const result = TrackerConfigSchema.safeParse(raw);
               if (!result.success) {
-                console.error('✗ ${slug}:', result.error.errors.map(e => e.path.join('.') + ': ' + e.message).join(', '));
+                console.error('✗ ${slug}:', result.error.issues.map(e => e.path.join('.') + ': ' + e.message).join(', '));
                 process.exit(1);
               }
               console.log('✓ ${slug}');

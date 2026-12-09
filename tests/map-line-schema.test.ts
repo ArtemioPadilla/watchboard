@@ -1,9 +1,11 @@
 /**
- * `MapLineSchema` is `z.object({...}).superRefine(...)`, so it is a ZodEffects:
- * no `.omit()`, no `.extend()`, no `.shape`. Two scripts were written from each
- * other and both called `MapLineSchema.omit({ lastUpdated: true })`, which is
- * not a function — so the map-lines path of `npm run backfill` and of the
- * legacy `npm run update-data` threw the moment a payload carried lines.
+ * `MapLineSchema` is `z.object({...}).superRefine(...)`. Under zod 3 that was a
+ * ZodEffects with no `.omit()`, `.extend()` or `.shape`; under zod 4 it stays
+ * an object, but `.omit()`, `.pick()` and `.partial()` throw "cannot be used
+ * on object schemas containing refinements". Two scripts were written from
+ * each other and both called `MapLineSchema.omit({ lastUpdated: true })` — so
+ * the map-lines path of `npm run backfill` and of the legacy
+ * `npm run update-data` threw the moment a payload carried lines.
  * Fourteen of the type baseline's errors were a single instance of it.
  *
  * `MapLineFieldsSchema` exists for the object operations. These tests pin both
@@ -15,11 +17,13 @@ import { join } from 'node:path';
 import { MapLineSchema, MapLineFieldsSchema } from '../src/lib/schemas.js';
 
 describe('MapLineSchema and its field schema', () => {
-  it('the refined schema has no object operations — this is the trap', () => {
-    const refined = MapLineSchema as unknown as Record<string, unknown>;
-    expect(typeof refined.omit).toBe('undefined');
-    expect(typeof refined.extend).toBe('undefined');
-    expect(refined.shape).toBeUndefined();
+  it('the refined schema refuses the object operations — this is the trap', () => {
+    const refined = MapLineSchema as unknown as {
+      omit: (m: object) => unknown; pick: (m: object) => unknown; partial: () => unknown;
+    };
+    expect(() => refined.omit({ lastUpdated: true })).toThrow(/refinements/);
+    expect(() => refined.pick({ id: true })).toThrow(/refinements/);
+    expect(() => refined.partial()).toThrow(/refinements/);
   });
 
   it('the field schema has them', () => {

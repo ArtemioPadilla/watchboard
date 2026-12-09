@@ -56,10 +56,10 @@ export const CorrectionsFileSchema = z
   .superRefine((list, ctx) => {
     const seen = new Set<string>();
     list.forEach((c, i) => {
-      if (seen.has(c.id)) ctx.addIssue({ code: z.ZodIssueCode.custom, path: [i, 'id'], message: `duplicate id ${c.id}` });
+      if (seen.has(c.id)) ctx.addIssue({ code: 'custom', path: [i, 'id'], message: `duplicate id ${c.id}` });
       seen.add(c.id);
       if (!c.id.startsWith(c.date)) {
-        ctx.addIssue({ code: z.ZodIssueCode.custom, path: [i, 'id'], message: `id ${c.id} does not start with its date ${c.date}` });
+        ctx.addIssue({ code: 'custom', path: [i, 'id'], message: `id ${c.id} does not start with its date ${c.date}` });
       }
     });
   });

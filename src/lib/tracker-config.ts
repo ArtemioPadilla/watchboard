@@ -220,7 +220,7 @@ export const TrackerConfigSchema = z.object({
 .superRefine((data, ctx) => {
   if (data.geoPath && data.country && data.geoPath[0] !== data.country) {
     ctx.addIssue({
-      code: z.ZodIssueCode.custom,
+      code: 'custom',
       message: `geoPath[0] "${data.geoPath[0]}" must match country "${data.country}"`,
       path: ['geoPath'],
     });
