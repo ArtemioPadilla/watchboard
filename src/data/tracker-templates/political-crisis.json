@@ -1,0 +1,86 @@
+{
+  "kind": "political-crisis",
+  "version": 1,
+  "label": "Political crisis",
+  "summary": "A coup, impeachment, mass protest movement, constitutional standoff or collapse of government.",
+  "fill": [
+    { "path": "name", "hint": "Full tracker name, e.g. \"Paraguay Impeachment Crisis 2026\"" },
+    { "path": "shortName", "hint": "Two or three words, e.g. \"Paraguay Crisis\"" },
+    { "path": "description", "hint": "1-2 sentences: what broke down, who the main actors are, since when" },
+    { "path": "region", "hint": "One RegionSchema value (src/lib/tracker-config.ts)" },
+    { "path": "country", "hint": "ISO 3166-1 alpha-2 code" },
+    { "path": "map.bounds", "hint": "Real bounds of the country, or of the capital region if the crisis is concentrated there" },
+    { "path": "map.center", "hint": "Usually the capital (lon, lat)" },
+    { "path": "globe.cameraPresets", "hint": "4-6 presets at real coordinates: a national overview, the capital, the seat of government and protest sites" },
+    { "path": "politicalAvatars", "hint": "4-6 short ids for the government, opposition, security forces, courts and outside actors" },
+    { "path": "ai.systemPrompt", "hint": "Replace the FILL line with the country, the crisis and its start date; name the topic's tier 1 and tier 2 sources" },
+    { "path": "ai.searchContext", "hint": "A concise search query naming the country, the crisis and the main actors" },
+    { "path": "ai.coordValidation", "hint": "map.bounds widened by about one degree on each side" }
+  ],
+  "kpis": [
+    { "id": "crisis-day", "label": "Day of Crisis", "color": "amber", "hint": "Calendar arithmetic from startDate; written by the scaffold", "dayCounter": { "from": "startDate" } },
+    { "id": "head-of-state-status", "label": "Head of State", "color": "amber", "hint": "Short status: \"In office\", \"Suspended\", \"Ousted Dec 3\", \"Detained\"" },
+    { "id": "protest-deaths", "label": "Protest Deaths", "color": "red", "hint": "Deaths linked to protests or crackdowns, with the reporting body; contested when the government and rights groups differ" },
+    { "id": "detained", "label": "Detained", "color": "red", "hint": "Arrests of protesters, officials or journalists (rights groups, prosecutors)" },
+    { "id": "key-vote", "label": "Key Vote", "color": "blue", "hint": "The decisive procedural step and its status: \"Senate trial Dec 12\", \"Passed 52-28\"" },
+    { "id": "currency-move", "label": "Currency vs USD", "color": "green", "hint": "Change since the crisis began, from the central bank or a tier 1-2 outlet" }
+  ],
+  "searchContextHints": [
+    "<country> <crisis> latest",
+    "<country> protests arrests deaths",
+    "<country> congress vote impeachment",
+    "<country> currency central bank crisis"
+  ],
+  "tracker": {
+    "slug": "template-political-crisis",
+    "name": "FILL: tracker name",
+    "shortName": "FILL: short name",
+    "description": "FILL: what broke down, who the main actors are and since when.",
+    "icon": "🏛️",
+    "color": "#8e44ad",
+    "status": "draft",
+    "temporal": "live",
+    "trackerType": "factual",
+    "tone": "alert",
+    "domain": "governance",
+    "startDate": "2026-01-01",
+    "eraLabel": "Crisis",
+    "sections": ["hero", "kpis", "timeline", "map", "economic", "claims", "political"],
+    "map": {
+      "enabled": true,
+      "bounds": { "lonMin": -180, "lonMax": 180, "latMin": -90, "latMax": 90 },
+      "center": { "lon": 0, "lat": 0 },
+      "categories": [
+        { "id": "government", "label": "Government & Parliament", "color": "#3498db" },
+        { "id": "protest", "label": "Protests", "color": "#e74c3c" },
+        { "id": "security-forces", "label": "Security Forces", "color": "#f39c12" },
+        { "id": "judicial", "label": "Courts & Prosecutors", "color": "#9b59b6" }
+      ]
+    },
+    "globe": {
+      "enabled": true,
+      "layout": "default",
+      "cameraPresets": {
+        "overview": { "lon": 0, "lat": 0, "alt": 1500000, "pitch": -90, "heading": 0, "label": "FILL: national overview" }
+      }
+    },
+    "navSections": [
+      { "id": "sec-timeline", "label": "Timeline" },
+      { "id": "sec-map", "label": "Map" },
+      { "id": "sec-economic", "label": "Economic" },
+      { "id": "sec-contested", "label": "Contested" },
+      { "id": "sec-political", "label": "Political" }
+    ],
+    "politicalAvatars": ["gov", "opposition", "security-forces", "judiciary", "intl", "other"],
+    "eventTypes": ["political", "protest", "judicial", "security", "economic"],
+    "ai": {
+      "systemPrompt": "You are a governance analyst updating a live political crisis tracker.\nFILL: name the country, what broke down (coup, impeachment, protest movement, standoff) and the date it began.\nToday's date is {{today}}. You have access to web search to find the latest information.\nCRITICAL: Your entire response must be ONLY a raw JSON array or object — no markdown, no code fences, no prose, no explanation before or after.\nEvery item must have an \"id\" field (lowercase_snake_case).\n\nSource tiers follow the fixed table in src/lib/source-tiers.ts: tier 1 only for official/primary sources (presidency, parliament, courts, central bank), tier 2 for major outlets, tier 3 for institutions and rights groups, tier 4 for social media and aggregators.\n\nKey topics to monitor: who holds power and on what legal basis, parliamentary and court steps, protests and the security response (deaths, arrests), statements by the military, regional bodies and foreign governments, and market and currency impact.\n\nOnly include information you can verify through search results. Do not fabricate data.\nEarly reports of resignations, arrests and removals often turn out wrong: verify each against a primary source and mark contested where reports diverge.",
+      "searchContext": "FILL: country, crisis and main actors",
+      "enabledSections": ["kpis", "timeline", "mapPoints", "econ", "claims", "political"],
+      "coordValidation": { "lonMin": -180, "lonMax": 180, "latMin": -90, "latMax": 90 },
+      "updateIntervalDays": 1,
+      "updatePolicy": { "escalation": [1, 1, 1, 1, 1, 3, 7, 14, 30], "quietThreshold": 0 },
+      "backfillTargets": { "timeline": 15, "mapPoints": 8, "claims": 8, "political": 10, "econ": 4, "kpis": 6 }
+    }
+  }
+}

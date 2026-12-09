@@ -17,7 +17,7 @@ import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { loadRenderers } from 'astro:container';
-import { getContainerRenderer } from '@astrojs/react';
+import { getContainerRenderer } from '@astrojs/react/container-renderer';
 import EmbedPage from '../../src/pages/embed/[tracker].astro';
 import EmbedDocs from '../../src/pages/embeds.astro';
 import EmbedDocsEs from '../../src/pages/es/embeds.astro';

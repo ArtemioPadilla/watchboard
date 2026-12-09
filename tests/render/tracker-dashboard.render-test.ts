@@ -10,7 +10,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { gzipSync } from 'node:zlib';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { loadRenderers } from 'astro:container';
-import { getContainerRenderer } from '@astrojs/react';
+import { getContainerRenderer } from '@astrojs/react/container-renderer';
 import EnPage from '../../src/pages/[tracker]/index.astro';
 import EsPage from '../../src/pages/es/[tracker]/index.astro';
 import FrPage from '../../src/pages/fr/[tracker]/index.astro';

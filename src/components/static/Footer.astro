@@ -1,6 +1,6 @@
 ---
 import type { Meta } from '../../lib/schemas';
-import { getLocaleFromUrl } from '../../i18n/translations';
+import { getLocaleFromUrl, t } from '../../i18n/translations';
 import { correctionsPath, methodologyPath } from '../../lib/ai-disclosure';
 import { embedDocsPath } from '../../lib/embed';
 
@@ -44,7 +44,7 @@ const githubUrl = githubRepo ? `https://github.com/${githubRepo}` : 'https://git
       <span class="footer-sep">&middot;</span>
       <a href={`${basePath}videos/`}><span data-i18n data-es="Videos" data-fr="Vidéos" data-pt="Vídeos">Videos</span></a>
       <span class="footer-sep">&middot;</span>
-      <a href={`${basePath}vote/`}><span data-i18n data-es="Votar" data-fr="Voter" data-pt="Votar">Vote</span></a>
+      <a href={`${basePath}vote/`} data-footer-link="vote" title={t('footer.voteTitle', pageLocale)}>{t('footer.vote', pageLocale)}</a>
       <span class="footer-sep">&middot;</span>
       <a href={`${basePath}social/`}>Social</a>
       <span class="footer-sep">&middot;</span>
