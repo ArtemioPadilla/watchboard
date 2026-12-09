@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-09T19:28:50.541Z",
+  "totals": {
+    "telegramMembers": 7,
+    "blueskyFollowers": 16,
+    "githubStars": 23,
+    "githubViews": null,
+    "githubViewsDays": 0,
+    "visitors7d": null,
+    "pageviews7d": null,
+    "trackerVotes": 0
+  },
+  "sources": {
+    "telegram": "ok",
+    "bluesky": "ok",
+    "github": "ok",
+    "votes": "ok",
+    "githubTraffic": "no github-traffic.json yet (TRAFFIC_TOKEN secret missing?)",
+    "posthog": "missing secret POSTHOG_PERSONAL_API_KEY / variable POSTHOG_PROJECT_ID"
+  },
+  "notMeasured": [
+    "web-push subscriptions (Cloudflare KV — needs a Cloudflare API token in CI)",
+    "Cloudflare Web Analytics (needs a Cloudflare API token in CI)",
+    "RSS subscribers (no reader exposes counts; Feedly showed 0 in the 2026-12 audit)"
+  ],
+  "series": [
+    {
+      "date": "2026-12-09",
+      "telegramMembers": 7,
+      "blueskyFollowers": 16,
+      "githubStars": 23,
+      "githubForks": 6,
+      "githubWatchers": 1,
+      "githubViews": null,
+      "githubViewUniques": null,
+      "visitors": null,
+      "pageviews": null,
+      "trackerVotes": 0
+    }
+  ]
+}
