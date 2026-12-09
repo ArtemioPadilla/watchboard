@@ -29,6 +29,7 @@ import { loadAllTrackers } from '../../lib/tracker-registry';
 import { loadTrackerData } from '../../lib/data';
 import { computeDayCount } from '../../lib/day-count';
 import type { TrackerConfig } from '../../lib/tracker-config';
+import { SATORI_LEGACY_DEFAULTS } from '../../lib/satori-defaults';
 import { renderOgPng } from '../../lib/og-render-pool';
 import { fallbackOgPng } from '../../lib/og-fallback-png';
 
@@ -66,7 +67,7 @@ function el(
   return {
     type: 'div',
     props: {
-      style: { display: 'flex', ...style },
+      style: { ...SATORI_LEGACY_DEFAULTS, ...style },
       children,
     },
   };
@@ -326,6 +327,10 @@ function buildCardMarkup(
               color: KPI_COLORS[kpi.color] || '#e6edf3',
               lineHeight: 1.1,
               flexShrink: 0,
+              // Satori 0.26 (Yoga) wrapped a value wider than the box at the
+              // box's width; since 0.37 (Taffy) a `flexShrink: 0` item keeps
+              // its one-line width and runs off the card unless capped.
+              maxWidth: '100%',
             },
             kpi.value,
           ),

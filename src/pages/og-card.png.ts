@@ -14,6 +14,7 @@ import { Resvg } from '@resvg/resvg-js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadAllTrackers } from '../lib/tracker-registry';
+import { SATORI_LEGACY_DEFAULTS } from '../lib/satori-defaults';
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -28,7 +29,7 @@ function loadFont(file: string): ArrayBuffer {
 
 type SatoriNode = Record<string, unknown>;
 function el(style: Record<string, unknown>, children: SatoriNode[] | SatoriNode | string): SatoriNode {
-  return { type: 'div', props: { style: { display: 'flex', ...style }, children } };
+  return { type: 'div', props: { style: { ...SATORI_LEGACY_DEFAULTS, ...style }, children } };
 }
 
 export const GET: APIRoute = async () => {

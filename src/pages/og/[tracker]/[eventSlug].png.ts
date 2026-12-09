@@ -28,6 +28,7 @@ import type { TrackerConfig } from '../../../lib/tracker-config';
 import { renderOgPng } from '../../../lib/og-render-pool';
 import { fallbackOgPng } from '../../../lib/og-fallback-png';
 import type { FlatEvent } from '../../../lib/timeline-utils';
+import { SATORI_LEGACY_DEFAULTS } from '../../../lib/satori-defaults';
 
 // ── Dimensions ──
 const WIDTH = 1200;
@@ -86,7 +87,7 @@ function el(
   return {
     type: 'div',
     props: {
-      style: { display: 'flex', ...style },
+      style: { ...SATORI_LEGACY_DEFAULTS, ...style },
       children,
     },
   };

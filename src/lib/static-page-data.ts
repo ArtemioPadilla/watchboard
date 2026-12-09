@@ -108,7 +108,8 @@ export function loadVideoArchive(root: string = process.cwd()): VideoLogEntry[] 
 export type VoteTally = {
   lastUpdated: string;
   totalVotes: number;
-  candidates: Array<{ slug: string; votes: number; voters: string[] }>;
+  /** `issues`: the candidate's vote issues, oldest first (absent in tallies before VT-01). */
+  candidates: Array<{ slug: string; votes: number; voters: string[]; issues?: number[] }>;
 };
 
 export function loadVoteTally(root: string = process.cwd()): VoteTally {
