@@ -8,7 +8,7 @@
  *     `git rm` pathspecs, not by a hand-kept list);
  *   - the scripts that write those files run in that workflow only;
  *   - the dispatch rule (something waiting, nothing in flight, 24 h cap,
- *     90/300 min interval) and the heavy scan's guard;
+ *     60/180 min interval, 10 a day) and the heavy scan's guard;
  *   - the fallback schedules and the concurrency groups still exist.
  */
 import { describe, it, expect } from 'vitest';
@@ -259,6 +259,17 @@ describe('decideDispatch', () => {
     expect(GUARD_MIN_INTERVAL_MIN).toBe(HIGH_MIN_INTERVAL_MIN);
     expect(HIGH_MIN_INTERVAL_MIN).toBeGreaterThanOrEqual(60);
     expect(MAX_DISPATCHES_PER_24H).toBeLessThanOrEqual(24);
+  });
+
+  it('uses the limits the owner chose (decision HD, 2026-12-09): 60 / 180 min and 10 a day', () => {
+    expect(HIGH_MIN_INTERVAL_MIN).toBe(60);
+    expect(PENDING_MIN_INTERVAL_MIN).toBe(180);
+    expect(MAX_DISPATCHES_PER_24H).toBe(10);
+    // A moderate-only queue is triaged at 3 h, no longer held for 5.
+    expect(decideDispatch({ waiting: [MODERATE], lastHeavyScan: ago(180), runs: [], now: NOW })).toMatchObject({ dispatch: true, reason: 'pending' });
+    // Nine dispatches in a day leave room for a tenth.
+    const nine = Array.from({ length: 9 }, (_, i) => run({ event: 'workflow_dispatch', created_at: ago(70 + i * 120) }));
+    expect(decideDispatch({ waiting: [HIGH], lastHeavyScan: ago(70), runs: nine, now: NOW })).toMatchObject({ dispatch: true, reason: 'high' });
   });
 });
 
