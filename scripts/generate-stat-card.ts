@@ -58,6 +58,9 @@ async function main(): Promise<void> {
           background: 'linear-gradient(160deg, #0d1117, #161b22)',
           fontFamily: 'JetBrains Mono', color: '#e6edf3',
           position: 'relative', gap: 8,
+          // Only the regular face exists; satori >= 0.49 would fake-bold the
+          // weight 600/700 text, which 0.26 drew regular (src/lib/satori-defaults.ts).
+          fontSynthesis: 'none',
         },
         children: [
           { type: 'div', props: { style: { position: 'absolute', top: 16, left: 20, fontSize: 14, fontWeight: 600, color: 'rgba(88,166,255,0.5)', letterSpacing: '0.1em' }, children: 'WATCHBOARD' } },
