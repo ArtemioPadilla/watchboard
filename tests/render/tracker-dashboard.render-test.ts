@@ -83,6 +83,20 @@ describe(`/${SLUG}/ in every locale`, () => {
     });
   }
 
+  it('lists the typed related trackers with their relation, in the page locale (ON-02)', () => {
+    const heading = { en: 'Related trackers', es: 'Trackers relacionados', fr: 'Dossiers liés', pt: 'Rastreadores relacionados' };
+    const context = { en: 'Context', es: 'Contexto', fr: 'Contexte', pt: 'Contexto' };
+    const related = loadTrackerConfig(SLUG)!.related ?? [];
+    expect(related.length).toBeGreaterThan(0);
+    for (const { locale, prefix } of ROUTES) {
+      const page = html.get(locale)!;
+      const block = /<section class="related-trackers[^>]*>[\s\S]*?<\/section>/.exec(page)?.[0] ?? '';
+      expect(block, locale).toContain(heading[locale]);
+      expect(block, locale).toContain(`href="/${prefix}peace-processes/"`);
+      expect(block, locale).toMatch(new RegExp(`data-relation="context"[^>]*>[\\s\\S]*?${context[locale]}`));
+    }
+  });
+
   it('localized routes render in their language', () => {
     expect(html.get('es')).toMatch(/<html lang="es"/);
     expect(html.get('es')).toContain('Panel de Inteligencia');
