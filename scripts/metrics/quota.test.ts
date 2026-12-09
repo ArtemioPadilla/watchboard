@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import {
   readingFromMessages, levelOf, normalizeUtilization, effectiveIntervalDays, applyGuard, parseExecutionFile,
-  recordReading, SLOW_INTERVAL_DAYS,
+  recordReading, SLOW_INTERVAL_DAYS, optionalRunVerdict, OPTIONAL_RUN_MAX_UTILIZATION,
 } from './quota';
 
 // Shape of the SDK message as written to claude-code-action's execution file
@@ -87,6 +87,37 @@ describe('recordReading', () => {
   });
 });
 
+// Owner decision TR (2026-12-09): an extra Spanish translation run "when the
+// quota allows". It must fail closed — an optional run never spends quota blind.
+describe('optionalRunVerdict', () => {
+  const at = (info: Record<string, unknown>) => readingFromMessages([event(info)], 'probe', NOW);
+
+  it('defaults to a 70% ceiling', () => {
+    expect(OPTIONAL_RUN_MAX_UTILIZATION).toBe(0.7);
+  });
+
+  it('runs under the ceiling and below the warning band', () => {
+    expect(optionalRunVerdict(at({ status: 'allowed_warning', utilization: 0.69 })).proceed).toBe(true);
+    expect(optionalRunVerdict(at({ status: 'allowed' })).proceed).toBe(true);
+  });
+
+  it('skips at or above the ceiling, in the warning band without a figure, and when cut off', () => {
+    expect(optionalRunVerdict(at({ status: 'allowed_warning', utilization: 0.7 }))).toMatchObject({ proceed: false, detail: expect.stringContaining('70%') });
+    expect(optionalRunVerdict(at({ status: 'allowed_warning', utilization: 0.82 })).proceed).toBe(false);
+    expect(optionalRunVerdict(at({ status: 'allowed_warning' })).proceed).toBe(false);
+    expect(optionalRunVerdict(at({ status: 'rejected' })).proceed).toBe(false);
+  });
+
+  it('skips when nothing was read (the nightly guard fails open; an optional run does not)', () => {
+    const v = optionalRunVerdict(readingFromMessages([], 'probe', NOW));
+    expect(v).toMatchObject({ proceed: false, detail: expect.stringContaining('unknown') });
+  });
+
+  it('takes another ceiling when asked', () => {
+    expect(optionalRunVerdict(at({ status: 'allowed_warning', utilization: 0.8 }), 0.9).proceed).toBe(true);
+  });
+});
+
 describe('CLI', () => {
   const run = (args: string[], env: Record<string, string> = {}) => {
     const dir = mkdtempSync(join(tmpdir(), 'quota-'));
@@ -127,5 +158,24 @@ describe('CLI', () => {
     expect(r.stdout).toContain('alert not sent');
     // A hand-picked run is left alone.
     expect(run(['guard', '--reading', reading, '--slugs-json', '["live","slow"]', '--trackers-dir', dir, '--manual']).outputs).toContain('slugs_json=["live","slow"]');
+  }, 30_000);
+
+  it('headroom writes proceed=false with a visible notice at ≥ 70%, and never fails the step', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'quota-headroom-'));
+    const high = join(dir, 'high.json');
+    writeFileSync(high, JSON.stringify(readingFromMessages([event({ status: 'allowed_warning', utilization: 0.76 })], 'probe', NOW)));
+    const low = join(dir, 'low.json');
+    writeFileSync(low, JSON.stringify(readingFromMessages([event({ status: 'allowed' })], 'probe', NOW)));
+    const skip = run(['headroom', '--reading', high, '--max', '0.70', '--what', 'extra es translation run']);
+    expect(skip.status).toBe(0);
+    expect(skip.outputs).toContain('proceed=false');
+    expect(skip.stdout).toMatch(/::notice::Skipping the extra es translation run: Max window at 76%/);
+    const go = run(['headroom', '--reading', low, '--max', '0.70']);
+    expect(go.status).toBe(0);
+    expect(go.outputs).toContain('proceed=true');
+    // No reading at all: skipped, and louder.
+    const none = run(['headroom', '--reading', join(dir, 'missing.json')]);
+    expect(none.outputs).toContain('proceed=false');
+    expect(none.stdout).toContain('::warning::Skipping');
   }, 30_000);
 });

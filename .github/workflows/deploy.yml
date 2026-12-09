@@ -142,6 +142,11 @@ jobs:
         # a run that needed it is visible instead of a quiet green
         # (docs/reviews/2026-12, B-04). tests/ci/deploy-build-retry.test.ts
         # runs this block.
+        # Since B-02 the OG PNGs are rasterised in child processes
+        # (src/lib/og-render-pool.ts), so a resvg crash costs one image, not
+        # the build. This retry stays as the second line of defence: satori,
+        # sharp (earth texture) and every other native module still run in the
+        # build process.
         run: |
           set +e
           npm run build

@@ -832,6 +832,13 @@ const en = {
   'trackerData.loadError': 'Could not load this section\'s data. Reload the page to try again.',
   'footer.vote': 'Vote',
   'footer.voteTitle': 'Vote on the next trackers to build',
+  'related.heading': 'Related trackers',
+  'related.predecessor': 'Predecessor',
+  'related.successor': 'Successor',
+  'related.continuation': 'Continuation',
+  'related.component': 'Part of this story',
+  'related.parallel': 'Parallel',
+  'related.context': 'Context',
 } as const;
 
 const es: TranslationKeys = {
@@ -1633,6 +1640,13 @@ const es: TranslationKeys = {
   'trackerData.loadError': 'No se pudieron cargar los datos de esta sección. Recarga la página para intentarlo de nuevo.',
   'footer.vote': 'Votar',
   'footer.voteTitle': 'Vota por los próximos trackers',
+  'related.heading': 'Trackers relacionados',
+  'related.predecessor': 'Antecesor',
+  'related.successor': 'Sucesor',
+  'related.continuation': 'Continuación',
+  'related.component': 'Parte de esta historia',
+  'related.parallel': 'En paralelo',
+  'related.context': 'Contexto',
 };
 
 const fr: TranslationKeys = {
@@ -2434,6 +2448,13 @@ const fr: TranslationKeys = {
   'trackerData.loadError': 'Impossible de charger les données de cette section. Rechargez la page pour réessayer.',
   'footer.vote': 'Voter',
   'footer.voteTitle': 'Votez pour les prochains trackers',
+  'related.heading': 'Dossiers liés',
+  'related.predecessor': 'Prédécesseur',
+  'related.successor': 'Successeur',
+  'related.continuation': 'Suite',
+  'related.component': 'Volet de ce dossier',
+  'related.parallel': 'En parallèle',
+  'related.context': 'Contexte',
 };
 
 const pt: TranslationKeys = {
@@ -3235,6 +3256,13 @@ const pt: TranslationKeys = {
   'trackerData.loadError': 'Não foi possível carregar os dados desta seção. Recarregue a página para tentar novamente.',
   'footer.vote': 'Votar',
   'footer.voteTitle': 'Vote nos próximos trackers',
+  'related.heading': 'Rastreadores relacionados',
+  'related.predecessor': 'Antecessor',
+  'related.successor': 'Sucessor',
+  'related.continuation': 'Continuação',
+  'related.component': 'Parte desta história',
+  'related.parallel': 'Em paralelo',
+  'related.context': 'Contexto',
 };
 
 const translations: Record<Locale, TranslationKeys> = { en, es, fr, pt };

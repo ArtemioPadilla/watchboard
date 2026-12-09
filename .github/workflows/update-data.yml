@@ -1545,10 +1545,11 @@ jobs:
       # notifier records what it announced in notified-proposals.json, and that
       # record has to land or tomorrow's run says it all again.
       #
-      # X posting is on, but the poster sends only entries a human approved in
-      # /social/ — and across 49 queue files there had never been one, because
-      # nothing ever said there was something to approve. Measured: 0 posts a
-      # day to X while 1-5 proposals a day sat in the queue.
+      # The poster sends to X only entries a human approved in /social/ — and
+      # across 49 queue files there had never been one, because nothing ever
+      # said there was something to approve. Measured: 0 posts a day to X
+      # while 1-5 proposals a day sat in the queue. With X off again (D2) the
+      # step announces nothing and the queue is kept as history.
       - name: Tell the private ops chat what is waiting for approval
         if: always()
         continue-on-error: true
@@ -1559,6 +1560,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          # Off (anything but 'true') = announce nothing; the queue stays as the
+          # X proposal history (decision D2, 2026-12-09).
+          X_POSTING_ENABLED: ${{ vars.X_POSTING_ENABLED }}
         run: npx tsx scripts/notify-social-proposals.ts
 
       # AI-07: the night's worst quota reading → public/_metrics/quota.json
