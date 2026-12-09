@@ -91,15 +91,23 @@ These amplify existing tracker value rather than adding new ones.
 
 A candidate **graduates** (becomes eligible to ship) when it crosses **10 votes**.
 
-- 1 vote = 1 unique GitHub account interacting with the candidate's `tracker-vote` issue:
+- 1 vote = 1 unique GitHub account interacting with one of the candidate's vote issues:
   the issue author, anyone who reacts with 👍 on the issue, or anyone who comments with `+1` / 👍.
-- The tally workflow runs nightly and on every issue event, then writes `public/_tracker-votes/tally.json`.
+  A vote issue is any issue whose body has a `vote-slug: <candidate>` line, **with or without the
+  `tracker-vote` label**: GitHub drops `labels=` from the new-issue URL for anyone without triage
+  rights, so visitors' issues arrive unlabelled. The workflow adds the label afterwards; counting
+  never depends on it. Once a candidate has an issue, its Vote button links there for a 👍
+  instead of opening a duplicate.
+- The tally workflow (`scripts/tally-tracker-votes.ts`, logic in `scripts/lib/vote-tally.ts`) runs
+  daily and on issue/comment events of vote issues only. It rewrites `public/_tracker-votes/tally.json`
+  only when a count changes, so a day without votes commits nothing; `lastUpdated` is when the
+  counts last changed.
 - When a candidate crosses 10 votes for the first time, the workflow opens a `[Graduate] tracker: <slug>`
   issue with the `graduation` label, listing voters and what to dispatch next.
 - Multiple candidates can graduate in the same window — the maintainer ships them in vote-rank order
   (highest count first), capped at 1–2 per Tier 1-style batch to keep deploys reviewable.
-- Threshold is a constant in `src/pages/vote.astro` (`VOTE_THRESHOLD = 10`) and
-  `.github/workflows/tally-tracker-votes.yml` (env `VOTE_THRESHOLD`). Adjust both together.
+- Threshold and candidate list are `VOTE_THRESHOLD` and `VOTE_CANDIDATES` in `src/lib/vote.ts`,
+  read by both the page and the tally.
 
 ## Process for graduating a backlog item
 
@@ -111,4 +119,11 @@ A candidate **graduates** (becomes eligible to ship) when it crosses **10 votes*
 
 ## Voting integration
 
-The `/vote` page is fed by the `📋` rows in this file. To add a new candidate, append a row with `📋` status and a one-line "why". The vote tally is a JSON file at `public/_tracker-votes/votes.json`, updated via a small API endpoint (see implementation in `src/pages/api/vote.ts`).
+**Decision (2026-12-09, issue #517, review item VT-01): `/vote` stays.** It had 0 votes in its
+history because nothing linked to it and an outside vote could not count (see above). It is now
+linked from the site footer, the homepage sidebar footer and the last post of the weekly Bluesky
+thread.
+
+To add a candidate, add a `📋` row here with a one-line "why" and add it to `VOTE_CANDIDATES` in
+`src/lib/vote.ts` (the page and the tally read that list, not this file). The tally is
+`public/_tracker-votes/tally.json`, written by `.github/workflows/tally-tracker-votes.yml`.
