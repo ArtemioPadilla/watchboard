@@ -355,6 +355,39 @@ describe('workflows that can stop without anyone noticing', () => {
   });
 });
 
+// Owner decision V1 (2026-12-09, #243): the breaking brief alternates
+// WatchboardDaily and WatchboardDaily-Hook a week each. The cut is resolved
+// once and handed, concrete, to the render, the narration (whose lead-in
+// depends on it) and the daily log; reading vars.VIDEO_CUT in any of those
+// would let them disagree on a hook week.
+describe('daily-video.yml cut alternation', () => {
+  const video = () => {
+    const src = wf('daily-video.yml');
+    return src.slice(0, src.indexOf('\n  video-progress:\n'));
+  };
+  const steps = () => video().split(/\n\s+- name: /);
+  const step = (name: string) => steps().find((s) => s.startsWith(name))!;
+
+  it('resolves the cut before the render, from the variable', () => {
+    const names = steps().map((s) => s.split('\n')[0]);
+    expect(names.indexOf('Choose the cut')).toBeGreaterThan(0);
+    expect(names.indexOf('Choose the cut')).toBeLessThan(names.indexOf('Render video'));
+    expect(step('Choose the cut')).toMatch(/\n\s+id: cut\n/);
+    expect(step('Choose the cut')).toContain('VIDEO_CUT: ${{ vars.VIDEO_CUT }}');
+    expect(step('Choose the cut')).toContain('npx tsx src/resolve-cut.ts');
+  });
+
+  it('renders, narrates and logs the resolved cut, never the raw variable', () => {
+    expect(step('Render video')).toContain('VIDEO_CUT: ${{ steps.cut.outputs.cut }}');
+    expect(step('Generate narration with ElevenLabs')).toContain('VIDEO_CUT: ${{ steps.cut.outputs.cut }}');
+    const log = step('Append to daily-log.json');
+    expect(log).toContain('CUT: ${{ steps.cut.outputs.cut }}');
+    expect(log).toContain('video/src/daily-log.ts');
+    expect(log).toMatch(/--cut "\$CUT"/);
+    expect(video().match(/vars\.VIDEO_CUT/g)).toHaveLength(1);
+  });
+});
+
 // Every scheduled cron must name a locale. The failure this guards against is
 // not a crash: an unmapped cron that defaulted to `es` would translate Spanish
 // again and leave fr or pt frozen, with every page still rendering.
@@ -381,6 +414,40 @@ describe('translate-data.yml schedule', () => {
     }
     // And an unmapped one is an error, not a silent Spanish run.
     expect(resolve).toMatch(/::error::cron .* has no locale mapping/);
+  });
+
+  // Owner decision TR (2026-12-09): one extra Spanish run a week, only when a
+  // quota probe shows headroom. Without the gate it would be a second weekly
+  // Spanish run spending quota whatever the Max window says.
+  it('runs an extra Spanish translation on Wednesday, gated on quota headroom', () => {
+    const y = src();
+    expect(y).toContain("- cron: '0 22 * * 3'");
+    const resolve = y.split(/\n\s+- name: /).find((s) => s.startsWith('Resolve target trackers'))!;
+    expect(resolve).toContain("'0 22 * * 3') LOCALE=es; OPTIONAL=true ;;");
+    // The weekly runs are not optional.
+    for (const c of ['0 22 * * 0', '0 22 * * 2', '0 22 * * 4']) {
+      expect(resolve).toMatch(new RegExp(`'${c.replace(/\*/g, '\\*')}'\\) LOCALE=[a-z]{2} ;;`));
+    }
+    expect(resolve).toMatch(/echo "optional=\$OPTIONAL" >> "\$GITHUB_OUTPUT"/);
+
+    const steps = y.split(/\n\s+- name: /);
+    const idx = (name: string) => steps.findIndex((s) => s.startsWith(name));
+    const probe = steps[idx('Quota probe')];
+    const gate = steps[idx('Quota headroom')];
+    expect(probe, 'no quota probe step').toBeTruthy();
+    expect(gate, 'no quota headroom step').toBeTruthy();
+    expect(probe).toMatch(/if: steps\.resolve\.outputs\.optional == 'true'/);
+    expect(probe).toContain('continue-on-error: true');
+    expect(gate).toMatch(/if: steps\.resolve\.outputs\.optional == 'true'/);
+    expect(gate).toContain('scripts/metrics/quota.ts headroom');
+    expect(gate).toContain('--max 0.70');
+    expect(gate).not.toContain('continue-on-error');
+    // The gate runs before the plan, and the plan (hence the translation)
+    // stops when the gate says no.
+    expect(idx('Quota headroom')).toBeLessThan(idx('Plan pending translations'));
+    expect(steps[idx('Plan pending translations')]).toContain("steps.quota_gate.outputs.proceed != 'false'");
+    // Validation is untouched: same plan → validate → gate chain.
+    expect(steps[idx('Validate per tracker and record hashes')]).toContain('translation-run.ts validate');
   });
 
   it('covers every locale that has translated data in the repo', () => {

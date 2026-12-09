@@ -1,38 +1,44 @@
 /**
- * og-render-worker.mjs — Isolated worker thread for @resvg/resvg-js rendering.
+ * og-render-worker.mjs — child process that renders OG card SVGs with
+ * @resvg/resvg-js. Started by src/lib/og-render-pool.ts with
+ * child_process.fork; one process serves many images.
  *
- * Executed by Node.js Worker threads. Receives an SVG string via workerData,
- * renders it to PNG using @resvg/resvg-js (a native addon), and posts the
- * result back to the parent thread.
+ * Isolation rationale (docs/reviews/2026-12, B-02): resvg is a native addon.
+ * This used to be a Worker thread, but a Worker shares the build process's
+ * native heap, so a glibc abort ("malloc(): unaligned tcache chunk", exit 134)
+ * or a segfault (exit 139) still killed the whole Astro build. A child process
+ * has its own heap: if it dies, the pool retries that image once on a fresh
+ * child and then emits a fallback PNG, and the build goes on.
  *
- * Isolation rationale: @resvg/resvg-js can segfault (SIGSEGV / exit 139) on
- * certain SVG inputs (complex paths, corrupt data URIs, resource exhaustion).
- * Running in a Worker means the crash is scoped to this thread only; the main
- * build process survives and can emit a fallback PNG instead.
+ * The render call is exactly the one the OG pages used to make in-process, so
+ * a successful render is byte-identical.
  *
- * Protocol:
- *   workerData  → { svg: string; width: number }
- *   postMessage ← { ok: true;  png: Uint8Array }   — success
- *              ← { ok: false; error: string }       — handled error
+ * Protocol (IPC, serialization: 'advanced'):
+ *   ← { id: number; svg: string; width: number }
+ *   → { id; ok: true;  png: Uint8Array }   — success
+ *   → { id; ok: false; error: string }     — handled error (invalid SVG)
  */
-import { workerData, parentPort } from 'node:worker_threads';
 import { Resvg } from '@resvg/resvg-js';
 
-const { svg, width } = workerData;
-
-try {
-  const resvg = new Resvg(svg, { fitTo: { mode: 'width', value: width } });
-  const pngData = resvg.render();
-  const pngBuffer = pngData.asPng();
-  const uint8 = new Uint8Array(pngBuffer.buffer, pngBuffer.byteOffset, pngBuffer.byteLength);
-  // No transfer list: resvg-js's returned buffer is backed by a native (N-API)
-  // ArrayBuffer that V8 cannot detach for a zero-copy transfer — attempting
-  // one throws "DataCloneError: Cannot transfer object of unsupported type",
-  // which this try/catch swallowed, silently sending {ok:false} and making
-  // every OG card fall back to a plain solid-color card with no map. A plain
-  // structured-clone copy works regardless of the buffer's origin; the copy
-  // cost is negligible since this runs at build time, not per-request.
-  parentPort.postMessage({ ok: true, png: uint8 });
-} catch (err) {
-  parentPort.postMessage({ ok: false, error: String(err) });
+if (typeof process.send !== 'function') {
+  console.error('og-render-worker.mjs must be started with child_process.fork (it needs an IPC channel)');
+  process.exit(2);
 }
+
+process.on('message', (msg) => {
+  const { id, svg, width } = msg;
+  let reply;
+  try {
+    const resvg = new Resvg(svg, { fitTo: { mode: 'width', value: width } });
+    const pngBuffer = resvg.render().asPng();
+    // A plain copy: resvg's buffer is backed by native memory; copying keeps
+    // the reply an ordinary Uint8Array whatever the buffer's origin.
+    reply = { id, ok: true, png: new Uint8Array(pngBuffer) };
+  } catch (err) {
+    reply = { id, ok: false, error: String(err) };
+  }
+  process.send(reply);
+});
+
+// The parent went away (build finished or was killed): do not linger.
+process.on('disconnect', () => process.exit(0));
