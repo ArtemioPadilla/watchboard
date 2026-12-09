@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { CODE_LICENSE_URL, DATA_LICENSE_URL, LICENCE_REPO_URL } from '../lib/licence';
 
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : `${base}/`;
@@ -7,7 +8,7 @@ const apiBase = 'https://watchboard.dev/api/v1';
 ---
 <BaseLayout
   title="Public API — Watchboard"
-  description="Free, public JSON API for Watchboard intelligence data. Access trackers, events, KPIs, and breaking news. No API key required."
+  description="Public JSON API for Watchboard trackers, events, KPIs and breaking news. No API key required. AI-written summaries from cited sources; data and text all rights reserved."
 >
   <main id="main-content" data-pagefind-ignore>
     <div class="api-page">
@@ -18,7 +19,7 @@ const apiBase = 'https://watchboard.dev/api/v1';
           <div class="api-badge">PUBLIC API</div>
           <h1>Watchboard JSON API</h1>
           <p class="api-subtitle">
-            Free, static JSON API served from GitHub Pages. No API key required.
+            Static JSON API served from GitHub Pages, free to query. No API key required.
             Data updates with every site build (typically within hours of new events).
           </p>
         </div>
@@ -176,9 +177,17 @@ cd watchboard/mcp && npm install && npm start`}</code></pre>
         <section class="api-section">
           <h2>Terms</h2>
           <p>
-            This API is free for any use — commercial, academic, personal, or AI training.
-            Attribution appreciated but not required. Data is sourced from public reporting
-            and may contain errors or contested claims — verify independently for critical applications.
+            Querying the API is free and needs no key, but the data is not openly licensed. The
+            <a href={CODE_LICENSE_URL}>MIT licence</a> covers Watchboard's code only; the data and text
+            the API serves are © Watchboard, all rights reserved (<a href={DATA_LICENSE_URL}>data and text licence</a>,
+            repeated in the <code>license</code> field of every file's <code>disclaimer</code>).
+          </p>
+          <p data-api-terms>
+            You may read and query it for your own use and research, and quote short excerpts with attribution
+            ("Watchboard (watchboard.dev), AI-generated summary") and a link. Republishing or redistributing the data,
+            building a dataset, product or model from it, commercial use or embedding it elsewhere needs permission:
+            ask by <a href={`${LICENCE_REPO_URL}/issues/new/choose`}>opening an issue on GitHub</a>. Data is sourced from public reporting and may contain errors or
+            contested claims — verify independently for critical applications.
           </p>
         </section>
       </article>

@@ -2,8 +2,9 @@
 /**
  * Body of /embeds/ and /es/embeds/ (review item D-05): how journalists and
  * bloggers embed a tracker card, what it shows, the options the widget
- * actually reads, attribution and the AI label, and what the repository does
- * and does not say about licensing.
+ * actually reads, attribution and the AI label, and the terms: embedding
+ * needs permission, asked for with the embed-permission issue template
+ * (owner decision: data and text all rights reserved, LICENSE-DATA.md).
  *
  * Sizes, options and the snippet come from src/lib/embed.ts, the same module
  * the widget (src/pages/embed/[tracker].astro) and the dashboard's Embed
@@ -21,7 +22,7 @@ import {
   iframeSnippet,
 } from '../../lib/embed';
 import { correctionsPath, disclosureLabel, methodologyLabel, methodologyPath, shortDisclosureLabel } from '../../lib/ai-disclosure';
-import { REPO_URL, correctionIssueUrl } from '../../lib/methodology';
+import { CODE_LICENSE_URL, DATA_LICENSE_URL, correctionIssueUrl, embedPermissionIssueUrl } from '../../lib/methodology';
 
 interface Props {
   locale?: 'en' | 'es';
@@ -35,8 +36,7 @@ const site = (Astro.site?.origin ?? EMBED_SITE_URL).replace(/\/$/, '');
 const methodologyHref = methodologyPath(locale, basePath);
 const correctionsHref = correctionsPath(locale, basePath);
 const issueUrl = correctionIssueUrl();
-const newIssueUrl = `${REPO_URL}/issues/new/choose`;
-const licenseUrl = `${REPO_URL}/blob/main/LICENSE`;
+const permissionUrl = embedPermissionIssueUrl();
 
 const trackers = loadAllTrackers()
   .filter((t) => t.status !== 'draft')
@@ -58,15 +58,17 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
   <h1>{es ? 'Inserta Watchboard en tu sitio' : 'Embed Watchboard on your site'}</h1>
   {es ? (
     <p class="embed-docs-lead">
-      Para periodistas, blogs y medios: cada tracker de Watchboard tiene una tarjeta pequeña que puedes insertar en un
-      artículo con un <code>&lt;iframe&gt;</code>. Es gratis, no necesita registro y se actualiza sola: el código que
-      pegas no cambia, la tarjeta sí.
+      Para periodistas, blogs y medios: cada tracker de Watchboard tiene una tarjeta pequeña que se inserta en un
+      artículo con un <code>&lt;iframe&gt;</code> y se actualiza sola: el código que pegas no cambia, la tarjeta sí.
+      <strong>Insertarla en otro sitio requiere permiso.</strong> Pídelo con un issue breve en GitHub
+      (<a href="#license">cómo pedirlo</a>).
     </p>
   ) : (
     <p class="embed-docs-lead">
-      For journalists, bloggers and newsrooms: every Watchboard tracker has a small card you can put in an article with
-      an <code>&lt;iframe&gt;</code>. It is free, needs no sign-up and keeps itself current: the code you paste never
-      changes, the card does.
+      For journalists, bloggers and newsrooms: every Watchboard tracker has a small card that goes in an article with an
+      <code>&lt;iframe&gt;</code> and keeps itself current: the code you paste never changes, the card does.
+      <strong>Embedding it on another site requires permission.</strong> Ask with a short GitHub issue
+      (<a href="#license">how to ask</a>).
     </p>
   )}
 
@@ -76,7 +78,7 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
     <a href="#sizes">{es ? 'Tamaños' : 'Sizes'}</a>
     <a href="#options">{es ? 'Opciones' : 'Options'}</a>
     <a href="#attribution">{es ? 'Atribución y etiqueta de IA' : 'Attribution and the AI label'}</a>
-    <a href="#license">{es ? 'Licencia y condiciones' : 'Licence and terms'}</a>
+    <a href="#license">{es ? 'Permiso y licencia' : 'Permission and licence'}</a>
     <a href="#privacy">{es ? 'Privacidad y seguridad' : 'Privacy and security'}</a>
   </nav>
 
@@ -252,21 +254,61 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
   </section>
 
   <section id="license">
-    <h2>{es ? 'Licencia y condiciones' : 'Licence and terms'}</h2>
+    <h2>{es ? 'Permiso y licencia' : 'Permission and licence'}</h2>
     {es ? (
-      <p>
-        El código fuente de Watchboard se publica con la <a href={licenseUrl}>licencia MIT</a>. Esa licencia cubre el
-        código; el repositorio no declara una licencia ni condiciones de uso para los datos y textos que muestran los
-        paneles y las tarjetas. Insertar la tarjeta tal como se ofrece en esta página es bienvenido. Para cualquier otra cosa
-        (republicar los datos, uso comercial o masivo), pregunta antes <a href={newIssueUrl}>abriendo un issue en GitHub</a>.
-      </p>
+      <>
+        <p>
+          Los datos y textos de Watchboard (cifras, resúmenes, titulares y las tarjetas que los muestran) son © Watchboard,
+          todos los derechos reservados; la <a href={CODE_LICENSE_URL}>licencia MIT</a> cubre solo el código. Por eso
+          <strong>insertar la tarjeta en otro sitio requiere permiso</strong>. Las condiciones están en el
+          <a href={DATA_LICENSE_URL}>aviso de licencia de datos y textos</a>.
+        </p>
+        <p>Para pedirlo:</p>
+        <ol>
+          <li>
+            Abre un issue con la <a href={permissionUrl} data-embed-permission-link>plantilla de permiso de inserción</a>
+            (etiqueta <code>embed-request</code>): qué tracker, en qué sitio y página, y si lleva anuncios o muro de pago.
+            El issue es público; no pongas datos que quieras mantener privados.
+          </li>
+          <li>Espera la respuesta en el mismo issue antes de publicar la tarjeta.</li>
+          <li>
+            Con el permiso, la atribución, el enlace «Abrir en Watchboard» y la etiqueta de IA deben quedar visibles e
+            intactos: no los recortes, tapes ni cambies de estilo.
+          </li>
+        </ol>
+        <p>
+          Sin pedir permiso puedes enlazar cualquier panel y citar una cifra o una frase con atribución y enlace
+          («Watchboard (watchboard.dev), resumen generado con IA» más la URL). Republicar los datos, usarlos con fines
+          comerciales o cualquier otro uso requiere permiso; pídelo también con un issue.
+        </p>
+      </>
     ) : (
-      <p>
-        Watchboard's source code is published under the <a href={licenseUrl}>MIT licence</a>. That licence covers the code;
-        the repository does not state a licence or terms of use for the data and text the dashboards and cards show.
-        Embedding the card as offered on this page is welcome. For anything else (republishing the data, commercial or bulk use),
-        ask first by <a href={newIssueUrl}>opening an issue on GitHub</a>.
-      </p>
+      <>
+        <p>
+          Watchboard's data and text (figures, summaries, headlines and the cards that show them) are © Watchboard, all
+          rights reserved; the <a href={CODE_LICENSE_URL}>MIT licence</a> covers the code only. So
+          <strong>embedding the card on another site requires permission</strong>. The terms are in the
+          <a href={DATA_LICENSE_URL}>data and text licence notice</a>.
+        </p>
+        <p>To ask:</p>
+        <ol>
+          <li>
+            Open an issue with the <a href={permissionUrl} data-embed-permission-link>embed permission template</a>
+            (label <code>embed-request</code>): which tracker, on which site and page, and whether it carries ads or a
+            paywall. The issue is public; do not post anything you want to keep private.
+          </li>
+          <li>Wait for the answer in the same issue before you publish the card.</li>
+          <li>
+            Once permitted, the attribution, the "Open on Watchboard" link and the AI label must stay visible and intact:
+            do not crop, cover or restyle them.
+          </li>
+        </ol>
+        <p>
+          Without asking, you may link to any dashboard and quote a figure or a sentence with attribution and a link
+          ("Watchboard (watchboard.dev), AI-generated summary" plus the URL). Republishing the data, commercial use or any
+          other use needs permission; ask with an issue too.
+        </p>
+      </>
     )}
   </section>
 
@@ -337,7 +379,7 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
   .embed-docs h2 { font-size: 1.15rem; margin: 2.25rem 0 0.5rem; color: var(--accent-amber); }
   .embed-docs p, .embed-docs li { color: var(--text-secondary); font-size: 0.92rem; }
   .embed-docs p { margin: 0.4rem 0; }
-  .embed-docs ul { margin: 0.4rem 0 0.4rem 1.2rem; }
+  .embed-docs ul, .embed-docs ol { margin: 0.4rem 0 0.4rem 1.2rem; }
   .embed-docs a { color: var(--accent-blue); }
   .embed-docs code { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }
   .embed-docs pre { background: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 1rem; white-space: pre-wrap; word-break: break-all; margin: 0.5rem 0; }

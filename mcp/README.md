@@ -151,4 +151,4 @@ npx @modelcontextprotocol/inspector node dist/server.js
 
 ## License
 
-Same as the Watchboard project.
+The server's code is MIT, like the rest of Watchboard's code ([LICENSE](../LICENSE)). The data it serves is not: tracker data and text are © Watchboard, all rights reserved. Querying it for your own use and research is fine, and so is quoting short excerpts with attribution ("Watchboard (watchboard.dev), AI-generated summary") and a link; republishing the data or building a dataset, product or model from it needs permission. See [LICENSE-DATA.md](../LICENSE-DATA.md).

@@ -5,7 +5,7 @@
  *
  * The snippet and the size come from src/lib/embed.ts, the same module the
  * widget and the /embeds/ documentation use, and the dialog links to that page
- * (options, sizes, attribution, licence).
+ * (options, sizes, attribution, and how to ask for permission to embed).
  */
 import { EMBED_SIZE, embedDocsPath, embedUrl, iframeSnippet } from '../../lib/embed';
 import { getLocaleFromUrl } from '../../i18n/translations';
@@ -53,9 +53,9 @@ const dialogId = `embed-dialog-${trackerSlug}`;
 
     <!-- Description -->
     <p class="embed-dialog-desc">
-      Copy this code to embed a live-updating widget on your site.
-      ~5 KB, self-contained, no third-party scripts.
-      <a class="embed-docs-link" href={docsHref} data-embed-docs-link>Sizes, options, attribution and terms &#8594;</a>
+      A live-updating widget, ~5 KB, self-contained, no third-party scripts.
+      Embedding it on another site requires permission.
+      <a class="embed-docs-link" href={docsHref} data-embed-docs-link>How to ask, sizes, options and attribution &#8594;</a>
     </p>
 
     <!-- Code block + copy button -->
