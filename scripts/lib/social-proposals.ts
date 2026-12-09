@@ -10,6 +10,13 @@
  * `pending_review` with nothing telling anyone they were there. A queue nobody
  * is told about is the same as no queue.
  *
+ * Owner decision D2 (2026-12-09): X is off again (`X_POSTING_ENABLED=false`)
+ * after 75 announced proposals drew no approval. The nightly keeps writing
+ * and judging entries — the queue files are the record of what would have
+ * gone to X, for later analysis — but nothing is announced while X is off:
+ * the human gate exists for X (#235); Bluesky posts what the judge
+ * auto-approves without anyone (see `proposalAnnouncement`).
+ *
  * Pure: the message is composed from data, the sending and the state live in
  * scripts/notify-social-proposals.ts.
  */
@@ -20,6 +27,24 @@ const WAITING: Partial<Record<QueueStatus, string>> = {
   pending_review: 'needs review',
   held: 'held by the judge',
 };
+
+/**
+ * Whether waiting entries are announced at all, from the X_POSTING_ENABLED
+ * repo variable as the workflow passes it. Same test as the X poster's gate in
+ * post-social-queue.yml (`vars.X_POSTING_ENABLED == 'true'`), so an unset or
+ * mistyped variable means "X off" in both places.
+ *
+ * Off means: keep the proposals in the queue (they are the history), send
+ * nothing, record nothing. Bluesky is unaffected either way — it posts
+ * auto-approved entries, and a human can still approve one in /social/.
+ */
+export function proposalAnnouncement(xPostingEnabled: string | undefined): { announce: boolean; reason: string } {
+  if (xPostingEnabled === 'true') return { announce: true, reason: 'X posting is on and posts only what a human approves' };
+  return {
+    announce: false,
+    reason: `X posting is off (X_POSTING_ENABLED=${xPostingEnabled === undefined || xPostingEnabled === '' ? 'unset' : xPostingEnabled}): proposals stay in the queue as history and are not announced`,
+  };
+}
 
 export interface NotifiedState {
   /** Entry id → ISO timestamp it was announced. */

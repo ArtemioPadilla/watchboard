@@ -135,6 +135,10 @@ const SeriesSchema = z.object({
 });
 
 // ── Cross-tracker relationship ──
+// An entry `{ slug: X, relation: R }` in tracker T reads "X is T's R": in
+// sheinbaum-presidency, amlo-presidency is the `predecessor`; in the hub
+// israel-palestine, gaza-war is a `component`. Kept in step with the articles
+// trackers share by scripts/ontology/suggest-related.ts (ontology ON-02).
 const RelatedTrackerSchema = z.object({
   slug: z.string(),
   relation: z.enum([
@@ -198,6 +202,17 @@ export const TrackerConfigSchema = z.object({
 
   ogImage: z.string().optional(),
   githubRepo: z.string().optional(),
+
+  /**
+   * The shock template (src/data/tracker-templates/<kind>.json) this tracker
+   * was scaffolded from, if any (D-03). Provenance only: nothing renders it,
+   * but scripts/ci/draft-tracker.ts uses it to refuse a config that still
+   * carries the template's placeholder values.
+   */
+  template: z.object({
+    kind: z.string().regex(/^[a-z0-9-]+$/),
+    version: z.number().int().positive(),
+  }).optional(),
 })
 // Validate: geoPath[0] must be the ISO country code matching `country`.
 // This ensures geographic tree construction is consistent.

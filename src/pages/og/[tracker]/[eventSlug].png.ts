@@ -8,10 +8,15 @@
  *
  * IMPORTANT: satori requires every <div> to have explicit `display: 'flex'`.
  * The `el()` helper below enforces this constraint automatically.
+ *
+ * The PNG is rendered in a child process (src/lib/og-render-pool.ts), not in
+ * the build process: a native crash in resvg retries the image once on a
+ * fresh process and then emits `fallbackOgPng()` with a warning naming the
+ * route, instead of aborting the build with exit 134/139 (docs/reviews/2026-12,
+ * B-02).
  */
 import type { APIRoute, GetStaticPaths } from 'astro';
 import satori from 'satori';
-import { Resvg } from '@resvg/resvg-js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadAllTrackers } from '../../../lib/tracker-registry';
@@ -20,6 +25,8 @@ import { flattenTimelineEvents } from '../../../lib/timeline-utils';
 import { eventToSlug } from '../../../lib/event-slug';
 import { eventsWithOgImage } from '../../../lib/og-event-policy';
 import type { TrackerConfig } from '../../../lib/tracker-config';
+import { renderOgPng } from '../../../lib/og-render-pool';
+import { fallbackOgPng } from '../../../lib/og-fallback-png';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import { SATORI_LEGACY_DEFAULTS } from '../../../lib/satori-defaults';
 
@@ -335,7 +342,7 @@ export const getStaticPaths: GetStaticPaths = () => {
 };
 
 // ── GET handler ──
-export const GET: APIRoute = async ({ props }) => {
+export const GET: APIRoute = async ({ props, params }) => {
   const config = props.config as TrackerConfig;
   const event = props.event as FlatEvent;
 
@@ -355,13 +362,10 @@ export const GET: APIRoute = async ({ props }) => {
     ],
   });
 
-  const resvg = new Resvg(svg, {
-    fitTo: { mode: 'width', value: WIDTH },
-  });
-  const pngData = resvg.render();
-  const pngBuffer = pngData.asPng();
+  const route = `/og/${config.slug}/${params.eventSlug ?? eventToSlug(event.resolvedDate, event.id)}.png`;
+  const pngBuffer = (await renderOgPng(svg, WIDTH, route)) ?? fallbackOgPng(config.color);
 
-  return new Response(Buffer.from(pngBuffer), {
+  return new Response(new Uint8Array(pngBuffer), {
     headers: {
       'Content-Type': 'image/png',
       'Cache-Control': 'public, max-age=86400',

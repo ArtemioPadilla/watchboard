@@ -187,13 +187,23 @@ describe('translate-data.yml resolve step', () => {
   it('translates one existing tracker', () => {
     const r = runStep(s.script, { REQ_SLUG: 'iran-conflict', REQ_LOCALE: 'fr', EVENT_NAME: 'workflow_dispatch' });
     expect(r.status, r.stderr).toBe(0);
-    expect(r.output).toBe('slugs=iran-conflict\nlocale=fr\n');
+    expect(r.output).toBe('optional=false\nslugs=iran-conflict\nlocale=fr\n');
   });
 
   it('maps the cron to its locale when no input is given', () => {
     const r = runStep(s.script, { REQ_SLUG: 'iran-conflict', REQ_LOCALE: '', EVENT_SCHEDULE: '0 22 * * 4' });
     expect(r.status, r.stderr).toBe(0);
     expect(r.output).toContain('locale=pt\n');
+    expect(r.output).toContain('optional=false\n');
+  });
+
+  // Decision TR: the Wednesday cron is an extra Spanish run that must pass the quota gate.
+  it('marks the Wednesday cron as an optional Spanish run', () => {
+    const r = runStep(s.script, { REQ_SLUG: 'iran-conflict', REQ_LOCALE: '', EVENT_SCHEDULE: '0 22 * * 3' });
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.output).toBe('optional=true\nslugs=iran-conflict\nlocale=es\n');
+    const sunday = runStep(s.script, { REQ_SLUG: 'iran-conflict', REQ_LOCALE: '', EVENT_SCHEDULE: '0 22 * * 0' });
+    expect(sunday.output).toBe('optional=false\nslugs=iran-conflict\nlocale=es\n');
   });
 
   it.each(HOSTILE)('rejects tracker_slug %j', slug => {

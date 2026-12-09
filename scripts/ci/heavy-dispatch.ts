@@ -21,6 +21,9 @@
  * Every heavy run spends the shared Claude Max quota (the weekly window hit
  * 98% on 2026-12-06), so the limits below are the budget, not tuning knobs:
  * at most one run per HIGH_MIN_INTERVAL_MIN, and MAX_DISPATCHES_PER_24H.
+ * Owner decision HD (2026-12-09): 60 / 180 min and 10 a day, up from
+ * 90 / 300 min and 6 — faster triage, paid for with up to ~4 more heavy runs
+ * a day against the same Max window.
  *
  * Exit codes (dispatch): 0 dispatched or not needed, also 0 with a ::warning::
  * when the run list cannot be read (no blind dispatch: the 6 h schedule is the
@@ -46,9 +49,9 @@ import { HIGH_THRESHOLD } from '../../src/lib/keyword-match.js';
 /** The workflow this module dispatches. Nothing else, whatever the input. */
 export const HEAVY_WORKFLOW = 'hourly-scan.yml';
 /** A waiting candidate scored >= HIGH_THRESHOLD: triage after this long since the last heavy scan. */
-export const HIGH_MIN_INTERVAL_MIN = 90;
+export const HIGH_MIN_INTERVAL_MIN = 60;
 /** Only moderate candidates waiting: triage after this long. */
-export const PENDING_MIN_INTERVAL_MIN = 300;
+export const PENDING_MIN_INTERVAL_MIN = 180;
 /** hourly-scan.yml skips a light-scan dispatch when a heavy scan polled less than this ago. */
 export const GUARD_MIN_INTERVAL_MIN = HIGH_MIN_INTERVAL_MIN;
 /**
@@ -60,7 +63,7 @@ export const GUARD_MIN_INTERVAL_MIN = HIGH_MIN_INTERVAL_MIN;
  */
 export const FALLBACK_MIN_INTERVAL_MIN = PENDING_MIN_INTERVAL_MIN;
 /** workflow_dispatch runs of hourly-scan.yml in the last 24 h above which nothing is dispatched. */
-export const MAX_DISPATCHES_PER_24H = 6;
+export const MAX_DISPATCHES_PER_24H = 10;
 /** Inputs the light scan passes as `reason`; hourly-scan.yml's guard treats anything else as manual. */
 export const DISPATCH_REASONS = ['high', 'pending'] as const;
 export type DispatchReason = (typeof DISPATCH_REASONS)[number];
@@ -107,7 +110,8 @@ function pastTime(iso: string | undefined, now: Date): number | undefined {
  * Order matters: nothing waiting → nothing to do; a run queued or running
  * will triage the queue (or the next light run asks again); the 24 h cap
  * bounds the quota whatever the clock says; then the interval since the last
- * attempt, 60 min when a high-scoring candidate waits, 240 min otherwise.
+ * attempt, HIGH_MIN_INTERVAL_MIN when a high-scoring candidate waits,
+ * PENDING_MIN_INTERVAL_MIN otherwise.
  */
 export function decideDispatch(input: DispatchInput): DispatchDecision {
   const { waiting, runs, now } = input;

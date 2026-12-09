@@ -1,0 +1,144 @@
+name: Approve draft tracker
+
+# One-line approval for a draft tracker (E7-04 / D-03):
+#
+#   gh workflow run approve-tracker.yml -f slug=<slug>
+#
+# Flips trackers/<slug>/tracker.json from "draft" to "active" (validated, and
+# refused while a shock template placeholder is left), resets the update-log
+# so the nightly takes the tracker on its next run, pushes, publishes it with
+# deploy.yml, dispatches its first full update (update-data.yml for this slug
+# alone) and closes the approval issue. docs/runbooks/shock-tracker.md has the
+# whole timeline.
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Slug of the draft tracker to approve (trackers/<slug>/tracker.json)'
+        required: true
+      first_update:
+        description: 'Dispatch the nightly update for this tracker right away (true/false)'
+        required: false
+        default: 'true'
+
+permissions:
+  contents: write
+  actions: write   # gh workflow run deploy.yml / update-data.yml
+  issues: write    # close the approval issue
+
+concurrency:
+  group: approve-tracker
+  cancel-in-progress: false
+
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Dispatch inputs reach run: blocks only through env (S-03).
+    env:
+      TRACKER_SLUG: ${{ github.event.inputs.slug }}
+      FIRST_UPDATE: ${{ github.event.inputs.first_update }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Approve
+        id: approve
+        run: |
+          SLUG_RE='^[a-z0-9][a-z0-9-]{0,59}$'
+          if ! [[ "$TRACKER_SLUG" =~ $SLUG_RE ]]; then
+            echo "::error::slug must be kebab-case, 1-60 characters"
+            exit 1
+          fi
+          npx tsx scripts/ci/draft-tracker.ts approve "$TRACKER_SLUG"
+          if git diff --quiet -- "trackers/$TRACKER_SLUG/"; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push
+        id: push
+        if: steps.approve.outputs.changed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPO}.git"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add "trackers/$TRACKER_SLUG/tracker.json" "trackers/$TRACKER_SLUG/data/update-log.json"
+          git commit -m "feat(tracker): approve draft $TRACKER_SLUG"
+          pushed=false
+          for i in $(seq 1 10); do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "Push succeeded on attempt $i"
+              pushed=true
+              break
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $(( (RANDOM % 8) + 3 ))
+          done
+          if [ "$pushed" != "true" ]; then
+            echo "::error::could not push the approval of $TRACKER_SLUG after 10 attempts"
+            exit 1
+          fi
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Publish and start the first update
+        # A GITHUB_TOKEN push starts no workflow, and deploy.yml ignores
+        # trackers/** anyway: without the dispatch the tracker stays off the
+        # site until the 19:30 UTC safety-net deploy. The update run commits
+        # its own data and deploys again through its workflow_run.
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run deploy.yml --ref main
+          echo "Dispatched deploy.yml"
+          if [ "$FIRST_UPDATE" != "false" ]; then
+            gh workflow run update-data.yml --ref main -f tracker_slug="$TRACKER_SLUG"
+            echo "Dispatched update-data.yml for $TRACKER_SLUG"
+          fi
+
+      - name: Close the approval issue
+        if: steps.push.outputs.pushed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="[Draft] New tracker awaiting approval: $TRACKER_SLUG"
+          gh issue list --state open --search "\"$TITLE\" in:title" --json number,title \
+            --jq ".[] | select(.title == \"$TITLE\") | .number" |
+          while read -r n; do
+            gh issue close "$n" --reason completed --comment "Approved by $RUN_URL: status active, deploy and first update dispatched."
+          done
+
+      - name: Job summary
+        if: always()
+        env:
+          CHANGED: ${{ steps.approve.outputs.changed || 'n/a' }}
+          PUSHED: ${{ steps.push.outputs.pushed || 'false' }}
+        run: |
+          {
+            echo "## Approve draft tracker"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Slug | \`${TRACKER_SLUG}\` |"
+            echo "| Changed | ${CHANGED} |"
+            echo "| Pushed | ${PUSHED} |"
+            echo "| First update dispatched | ${FIRST_UPDATE} |"
+          } >> "$GITHUB_STEP_SUMMARY"
