@@ -35,6 +35,18 @@ export interface WeeklyOptions {
 const X_MAX = 280;
 const BSKY_MAX = 300;
 
+/**
+ * What bluesky-post.ts adds to a thread's last post: "\n\n🔗 " + the link with
+ * its utm_* parameters (~90) and, when it fits, "\n" + the short AI label
+ * (~55). Kept free so the vote line never costs the post its label.
+ */
+const POSTER_RESERVE = 160;
+
+/** The weekly thread's invitation to /vote. */
+export function voteLine(baseUrl: string): string {
+  return `Which tracker should we build next? Vote: ${baseUrl.replace(/\/$/, '')}/vote/`;
+}
+
 function graphemes(s: string): number {
   return [...new Intl.Segmenter().segment(s)].length;
 }
@@ -104,10 +116,15 @@ export function buildWeeklyThread(trackers: readonly WeeklyTrackerInput[], opts:
     const text = r.week.map((d) => newsText(d.summary ?? '')).find((t) => t) ?? '';
     parts.push(text ? make(fitSummary(text, make)) : `${head}\n${url}`);
   }
-  // The poster appends "\n\n{link}" to the last part.
+  // The poster appends "\n\n{link}" to the last part (Bluesky also the AI
+  // label, bluesky-post.ts threadLastPost), so the closing line stays last.
   const more = rows.length > maxTrackers ? `…and ${rows.length - maxTrackers} more trackers.` : 'Every tracker:';
   const closing = `${more} #Watchboard`;
-  parts.push(fits(`${closing}\n\n${base}`) ? closing : more);
+  const tail = fits(`${closing}\n\n${base}`) ? closing : more;
+  // The /vote invitation (owner decision VT-01): weekly thread only, and only
+  // when the last post still fits with the poster's link and label.
+  const withVote = `${voteLine(base)}\n\n${tail}`;
+  parts.push(fits(`${withVote}\n\n${base}`) && graphemes(withVote) <= BSKY_MAX - POSTER_RESERVE ? withVote : tail);
 
   const cost = opts.costPerPost ?? 0.01;
   return {
