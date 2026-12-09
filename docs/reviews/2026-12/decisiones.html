@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Decisiones de Watchboard</title>
+<meta name="claude:search" content="Formulario de decisiones pendientes de un proyecto: cada tarjeta explica el contexto con datos medidos, propone opciones con una recomendada y deja anotar. Un tablero de casillas arriba se rellena al decidir y un botón copia todas las respuestas como texto. Incluye un diagrama del modelo de ontología entre trackers, eventos, sucesos y entidades. Parecido a una boleta o a un acta de decisiones.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE work: una boleta de decisiones para el dueño, densa y ordenada, cada hecho con su fuente
+   IDEA el acta de una junta editorial: asuntos numerados, contexto, opciones, la recomendación marcada
+   PICTURE el tablero de casillas, una por decisión, agrupado por urgencia, que se rellena al decidir
+   COLOUR blanco, tinta #121212, rojo #e3120b para lo que bloquea, pizarra #2e6f8e, paneles #e3ecf0; noche #10191e
+   TYPE Source Serif 4 600 para títulos + Inter para texto
+   LAYOUT laptop: título y conclusión arriba, tablero ancho debajo, tarjetas en columna; teléfono: lo mismo apilado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e8eef1);--mute:light-dark(#4b5459,#a7b4bb);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7db5d0);--panel:light-dark(#e3ecf0,#18262e);--rule:light-dark(#c8d3d8,#2b3b44);--grey:light-dark(#8a9499,#5d6b72);--ok:light-dark(#121212,#e8eef1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,48px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+h3{font-size:20px}
+p{margin:8px 0}
+a{color:var(--slate)}
+code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:4px 10px;margin-bottom:16px}
+.lede{font-size:18px;max-width:70ch;margin-top:12px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px;border-top:2px solid var(--ink);padding-top:14px}
+.col h3{font-family:Inter,sans-serif;font-size:15px;letter-spacing:0;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:10px}
+.col h3 span{font-weight:400;color:var(--mute);white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.tile{min-height:52px;border:2px solid var(--c);color:var(--ink);background:transparent;font:600 13px/1.15 Inter,sans-serif;padding:5px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
+.tile small{font-weight:400;font-size:13px;color:var(--mute);overflow-wrap:anywhere;hyphens:auto}
+.tile.on{background:var(--c);color:#fff}
+.tile.on small{color:#fff}
+.tile:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.c-ya{--c:var(--red)}.c-mes{--c:var(--slate)}.c-luego{--c:var(--grey)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.bar strong{font-variant-numeric:tabular-nums}
+.meter{flex:1 1 140px;height:8px;background:var(--panel);position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--ink);transition:width .3s}
+.btn{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px Inter,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.nav{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:15px}
+.nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--rule)}
+.sec{border-top:1px solid var(--rule)}
+.sec>.wrap>p{max-width:72ch;color:var(--mute)}
+.card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.card:last-child{border-bottom:0}
+.id{font:600 13px Inter,sans-serif;color:var(--c);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.id span{color:var(--mute);font-weight:400}
+.ctx{font-size:16px;max-width:66ch}
+.steps{margin:8px 0 0;padding-left:22px;font-size:15px}
+.steps li{margin:3px 0}
+.opts{display:grid;gap:8px;align-content:start}
+.opt{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--rule);background:var(--bg);cursor:pointer;font-size:15px;line-height:1.4}
+.opt input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink)}
+.opt:has(input:checked){border:2px solid var(--ink);padding:9px 11px;background:var(--panel)}
+.rec{display:inline-block;font-size:13px;font-weight:600;color:var(--c);margin-left:4px;white-space:nowrap}
+.why{font-size:14px;color:var(--mute);margin:2px 0 0}
+.note{width:100%;min-height:44px;font:16px Inter,sans-serif;padding:8px 10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.quote{background:var(--panel);padding:12px 14px;margin-top:10px;font-size:15px}
+.quote b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.quote .btn{min-height:36px;font-size:14px;margin-top:8px}
+.fig{position:relative;min-height:380px;margin:18px 0 8px;background:var(--panel)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;font-family:Inter,sans-serif}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.track{height:14px;position:relative}
+.track i{position:absolute;top:0;bottom:0;left:0}
+.track .now{background:var(--red)}
+.track .goal{background:var(--ink);height:4px;top:5px}
+.row b{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
+pre{overflow-x:auto;background:var(--panel);padding:14px;font-size:14px;white-space:pre-wrap;min-height:120px}
+.toast{min-height:22px;font-size:14px;color:var(--mute)}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}.cols2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto}.row .track{grid-column:1/-1;order:3}.bar{position:static}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="tab">Watchboard · revisión de diciembre 2026</div>
+  <h1>Lo que falta decidir: 33 decisiones, 5 bloquean piezas que ya están instaladas</h1>
+  <p class="lede">Empieza por el token del scheduler. Sin él, el light scan corre 3 o 4 de sus 96 turnos al día y el canary de entrega ya falló el 8 de diciembre (último scan de hace 102 min; el límite es 60). Cada tarjeta trae el contexto medido, las opciones y la que recomiendo. Al final, <b>Copiar mis decisiones</b> te da un texto para pegarme en el chat.</p>
+  <div class="board" id="board"></div>
+</div></header>
+
+<div class="bar">
+  <span><strong id="count">0</strong> de <strong id="total">33</strong> decididas</span>
+  <div class="meter" aria-hidden="true"><i id="meterFill" style="width:0"></i></div>
+  <button class="btn" id="copyTop" type="button">Copiar mis decisiones</button>
+  <button class="btn ghost" id="recAll" type="button">Marcar las recomendadas que falten</button>
+  <span class="toast" id="toastTop" role="status"></span>
+</div>
+
+<nav class="band" style="padding-block:14px" aria-label="Secciones"><div class="wrap nav" id="nav"></div></nav>
+
+<main id="sections"></main>
+
+<section class="band sec" id="onto"><div class="wrap">
+  <h2>La ontología: un suceso, varios trackers, entidades con identidad</h2>
+  <p style="max-width:72ch">Hoy cada tracker guarda sus eventos por separado. Cuando la misma noticia toca cinco trackers, hay cinco eventos sin relación entre sí, y el tipo de evento es texto libre. El plan añade una capa: el <b>suceso</b> (<code>hp_YYYYMMDD_hash6</code>) que agrupa los eventos locales iguales, <b>entidades</b> con QID de Wikidata, un vocabulario de unos 20 <b>tipos</b> alineado con PLOVER y el campo <code>related</code> tipado que ya existe en el esquema y nadie usa. Todo en JSON dentro del repo; los índices se generan en el build.</p>
+  <div class="fig" id="ontoFig" role="img" aria-label="Diagrama: dos trackers contienen eventos locales; ambos eventos apuntan con sameAs al mismo suceso; el suceso tiene un tipo, un lugar y entidades con rol; los trackers se relacionan entre sí con related tipado."><svg id="ontoSvg"></svg></div>
+  <div class="cols2">
+    <div>
+      <h3>Medido en el corpus (134 trackers, 20,925 eventos)</h3>
+      <div class="row"><span>Eventos que comparten artículo con otro tracker</span><div class="track"><i class="now" style="width:8.4%"></i></div><b>1,760 · 8.4 %</b></div>
+      <div class="row"><span>Pares de trackers con ≥ 5 artículos en común</span><div class="track"><i class="now" style="width:100%"></i></div><b>68</b></div>
+      <div class="row"><span>… de esos, sin declararse relacionados</span><div class="track"><i class="now" style="width:57%"></i></div><b>39</b></div>
+      <div class="row"><span>Tipos de evento distintos</span><div class="track"><i class="now" style="width:100%"></i></div><b>302</b></div>
+      <div class="row"><span>Tags usados una sola vez</span><div class="track"><i class="now" style="width:86%"></i></div><b>626 de 729</b></div>
+      <div class="row"><span>Trackers que usan <code>related</code> tipado</span><div class="track"></div><b>0</b></div>
+      <p class="why">El caso extremo: la nota de NPR del 2 de mayo sobre la propuesta iraní de 14 puntos aparece en 5 trackers. El par con más artículos en común es ukraine / ukraine-war, con 106.</p>
+    </div>
+    <div>
+      <h3>Hoy → meta tras ON-12</h3>
+      <div class="row"><span>Eventos duplicados entre trackers</span><div class="track"><i class="now" style="width:84%"></i><i class="goal" style="width:20%"></i></div><b>8.4 % → &lt; 2 %</b></div>
+      <div class="row"><span>Tipos de evento</span><div class="track"><i class="now" style="width:100%"></i><i class="goal" style="width:7%"></i></div><b>302 → ~20</b></div>
+      <div class="row"><span>Pares sin declarar</span><div class="track"><i class="now" style="width:100%"></i><i class="goal" style="width:0"></i></div><b>39 → 0</b></div>
+      <div class="row"><span>Sucesos con al menos una entidad</span><div class="track"><i class="goal" style="width:70%"></i></div><b>0 → ≥ 70 %</b></div>
+      <p class="why">Barra roja: hoy. Línea negra: meta. Doce PRs (ON-01 a ON-12) en el plan; el detalle, con criterios de aceptación y riesgos, está en <code>docs/specs/2026-12-ontologia-trackers-eventos.md</code>. Sustituye a la propuesta de abril, que dependía de D1 y nunca se implementó.</p>
+    </div>
+  </div>
+  <div id="ontoCards"></div>
+</div></section>
+
+<section class="band sec" id="salida"><div class="wrap">
+  <h2>Tus respuestas, listas para pegar</h2>
+  <p style="color:var(--mute)">Se guardan en este navegador mientras decides. Copia el texto y pégamelo en el chat: con eso aplico lo que dependa de mí y te dejo los pasos de lo que solo puedes hacer tú.</p>
+  <button class="btn" id="copyBottom" type="button">Copiar mis decisiones</button>
+  <button class="btn ghost" id="reset" type="button">Borrar respuestas</button>
+  <span class="toast" id="toastBottom" role="status"></span>
+  <pre id="out"></pre>
+  <footer>Datos medidos el 8 y 9 de diciembre de 2026 en el repo, los runs de Actions y el perfil público de Bluesky. Números de issue de github.com/ArtemioPadilla/watchboard.</footer>
+</div></section>
+
+<script>
+{
+const SECS=[
+ {id:'urgente',name:'Bloquea algo instalado',intro:'Código ya mergeado que no hace nada hasta que exista una credencial o una decisión tuya. Pasos completos en docs/runbooks/secrets-and-variables.md.'},
+ {id:'canales',name:'Canales',intro:'Dónde publica Watchboard y con qué cara. Bluesky y Telegram ya publican solos; X espera aprobaciones que nunca llegan.'},
+ {id:'producto',name:'Producto y audiencia',intro:'Lo que define a quién le habla el sitio. Con 0 usuarios medidos, estas pesan más que cualquier mejora técnica.'},
+ {id:'datos',name:'Datos y cuota',intro:'Cada run de Claude gasta la ventana del plan Max, que llegó al 98 % el 6 de diciembre. Aquí se reparte.'},
+ {id:'tecnico',name:'Técnico',intro:'Mantenimiento con impacto a meses. Nada de esto se rompe esta semana.'}
+];
+const URG={ya:'Bloquea algo instalado',mes:'Este mes',luego:'Cuando puedas'};
+const D=[
+ {id:'S1',sec:'urgente',u:'ya',t:'Crear GITHUB_DISPATCH_TOKEN para el scheduler del Worker',ref:'#416',
+  ctx:'El Worker ya dispara el light scan cada 15 min, pero sin este token solo deja un aviso. Mientras tanto depende del cron de GitHub, que el 8 de diciembre corrió a las 04:31 y luego nada en 4 h. Es la causa de fondo de la latencia que midió la revisión.',
+  steps:['GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.','Solo el repo watchboard; permiso <code>Actions: Read and write</code>; caducidad 90 días.','En <code>worker/</code>: <code>npx wrangler secret put GITHUB_DISPATCH_TOKEN</code> y pega el token.','Comprueba en Actions que <code>light-scan.yml</code> muestra runs <code>workflow_dispatch</code> cada 15 min.'],
+  o:['Lo creo hoy','Lo creo esta semana','Prefiero quitar el scheduler y quedarme con el cron de GitHub'],r:0,
+  why:'Todo el pipeline de alertas ya está listo detrás de este token. Recuerda renovarlo a los 90 días: el canary avisará si caduca.'},
+ {id:'S2',sec:'urgente',u:'ya',t:'Crear CLOUDFLARE_ACCOUNT_ID para desplegar el Worker desde CI',ref:'#416',
+  ctx:'<code>deploy-worker.yml</code> despliega el Worker en cada push a main, pero necesita el par completo: <code>CLOUDFLARE_API_TOKEN</code> ya existe, falta el ID de cuenta. El primer deploy de CI reemplaza lo que esté desplegado a mano.',
+  steps:['Cloudflare → Workers: el Account ID está en la columna derecha.','<code>gh secret set CLOUDFLARE_ACCOUNT_ID</code>','Si te importa, compara antes el script del dashboard con <code>worker/</code>.'],
+  o:['Lo creo ahora y dejo que CI despliegue','Sigo desplegando a mano con wrangler deploy'],r:0,
+  why:'Sin él, cada cambio al Worker depende de que alguien recuerde desplegarlo.'},
+ {id:'S3',sec:'urgente',u:'ya',t:'Crear ALERTS_SECRET para el panel de alertas en vivo',ref:'#535',
+  ctx:'El light scan ya intenta publicar <code>alerts.json</code> en <code>push.watchboard.dev/alerts</code>. Sin el secreto se salta el paso y el sitio usa la copia estática, que llega con una mediana de 200 min de retraso.',
+  steps:['Primero despliega el Worker (S2).','Genera un valor: <code>openssl rand -hex 32</code>.','Mismo valor en los dos sitios: <code>npx wrangler secret put ALERTS_SECRET</code> y <code>gh secret set ALERTS_SECRET</code>.'],
+  o:['Lo creo después de S2','No lo necesito; la copia estática basta'],r:0,why:'Son dos comandos y quitan tres horas de retraso al panel.'},
+ {id:'K1',sec:'urgente',u:'ya',t:'Borrar los correos de la newsletter retirada',ref:'#409',
+  ctx:'La newsletter nunca tuvo proveedor y el Worker ya responde 410, pero el KV <code>PUSH_SUBSCRIPTIONS</code> conserva las claves <code>newsletter:</code> que se guardaron antes. Son datos personales sin uso.',
+  steps:['Contar: <code>npx wrangler kv key list --binding PUSH_SUBSCRIPTIONS --prefix newsletter:</code>','Borrar con <code>wrangler kv bulk delete</code> sobre esa lista.'],
+  o:['Borrarlas','Exportarlas a un archivo privado y borrarlas','Dejarlas'],r:0,why:'Guardar correos que no vas a usar es riesgo sin beneficio.'},
+ {id:'P1',sec:'urgente',u:'ya',t:'Aprobar o descartar el borrador papua-riots-2026',ref:'#545',
+  ctx:'El heavy scan lo creó como borrador el 8 de diciembre: disturbios en Papúa con más de 60 muertos y 3,600 evacuados de Wamena (Straits Times). Un borrador no tiene páginas y el nightly lo salta. Es la primera prueba real del flujo de borradores.',
+  steps:['Aprobar: <code>status</code> → <code>active</code> en <code>trackers/papua-riots-2026/tracker.json</code>, luego despachar <code>deploy.yml</code>.'],
+  o:['Aprobarlo','Descartarlo y borrar el directorio','Esperar una semana a ver si la historia sigue'],r:0,
+  why:'La historia es real y grave, y aprobarlo prueba el flujo de punta a punta. Si dices que sí, hago el cambio yo.'},
+
+ {id:'D2',sec:'canales',u:'mes',t:'Qué hacer con X',ref:'#440 · #235',
+  ctx:'0 tweets desde el 7 de abril. 78 entradas esperan revisión y 75 propuestas se notificaron en el chat de ops sin una sola aprobación. <code>X_POSTING_ENABLED</code> está en true, pero el poster solo publica lo que apruebas en <code>/social/</code>.',
+  o:['Apagar X: X_POSTING_ENABLED=false y dejar de generar propuestas para X','Correr x-api-check en modo verify y aprobar a mano cada semana','Autoaprobar solo digest y breaking (X_ALLOW_AUTO_APPROVED=true)'],r:0,
+  why:'Una cola que nadie aprueba solo hace ruido. La cuenta ya fue suspendida una vez; si vuelves, que sea con alguien revisando.'},
+ {id:'C6',sec:'canales',u:'mes',t:'Completar el perfil de Bluesky',ref:'C-06',
+  ctx:'La cuenta funciona: 449 posts y 16 seguidores. Lo que falta es el perfil: no tiene nombre visible, bio ni banner, solo el avatar y la etiqueta bot. Quien llega desde un post ve un handle y nada que explique qué es ni que es automático.',
+  quote:[['Nombre','Watchboard'],['Bio (inglés, 206 caracteres)','Verifiable context after the alert: live trackers on conflicts, politics, disasters and science. AI-written from cited sources, each rated by tier. Automated account. Methodology: watchboard.dev/methodology'],['Bio (español, 214 caracteres)','Contexto verificable después de la alerta: trackers en vivo de conflictos, política, desastres y ciencia. Redactado con IA a partir de fuentes citadas y clasificadas. Cuenta automatizada. watchboard.dev/methodology']],
+  o:['Aplicar el texto en inglés con un workflow de una sola vez (usa BLUESKY_HANDLE y BLUESKY_PASSWORD)','Aplicar el texto en español con ese workflow','Lo edito yo en la app','Quiero otro texto (escríbelo en la nota)'],r:0,
+  why:'Los posts salen sobre todo en inglés, así que el perfil también. Declarar la automatización en la bio es lo que pide la política de etiquetado.'},
+ {id:'V1',sec:'canales',u:'mes',t:'Corte del video diario: brief de 23 s o hook de 18 s',ref:'#243',
+  ctx:'Las dos composiciones existen en Remotion. El brief abre con logo y fecha; el hook abre con el titular del tracker principal y pone el llamado a la acción en pantalla, sin narrarlo.',
+  o:['Cambiar al hook de 18 s','Mantener el brief de 23 s','Alternar una semana cada uno'],r:0,
+  why:'Sin audiencia, una prueba A/B no mide nada; el argumento de retención del hook es razonable y el cambio es una línea en daily-video.yml.'},
+ {id:'V2',sec:'canales',u:'mes',t:'Publicar el video en Instagram, Facebook, TikTok o YouTube',ref:'#234',
+  ctx:'Los adaptadores de Meta están escritos y probados, pero necesitan <code>META_PAGE_ACCESS_TOKEN</code>, <code>META_IG_USER_ID</code> y <code>META_FB_PAGE_ID</code>. TikTok sigue siendo manual y YouTube Shorts es un stub.',
+  o:['Solo Telegram y Bluesky hasta decidir D-02','Activar Instagram y Facebook (crear la app de Meta)','Además, implementar YouTube Shorts'],r:0,
+  why:'Cada canal nuevo es una cuenta que mantener. Si apuestas por LatAm (D-02), Shorts y WhatsApp pesan más que Instagram.'},
+
+ {id:'D7',sec:'producto',u:'mes',t:'Posicionamiento',ref:'#474',
+  ctx:'Define el hero, la meta description, el README y el texto de lanzamiento. Liveuamap y DeepState ganan en velocidad con equipos humanos. Lo que nadie más tiene es un corpus de 20,925 eventos con fuente y tier en 134 temas.',
+  o:['El contexto verificable después de la alerta, multi-tema y en español','El más rápido','Otro (escríbelo en la nota)'],r:0,
+  why:'Es la recomendación del informe de competencia, y la ontología refuerza justo este ángulo.'},
+ {id:'L1',sec:'producto',u:'mes',t:'Apostar por el español y LatAm',ref:'#475',
+  ctx:'México y LatAm al día en español, con canales de la región (WhatsApp Channels, YouTube Shorts, TikTok). Ojo: hoy 22 trackers en español van con una mediana de 234 días de atraso frente al inglés.',
+  o:['Sí, primero en el sitio: trackers de México al día y traducciones a tiempo; canales después','Sí, con WhatsApp Channel y Shorts desde ya','No por ahora'],r:0,
+  why:'Abrir canales en español con traducciones de hace ocho meses quema la primera impresión.'},
+ {id:'LI',sec:'producto',u:'mes',t:'Licencia de datos y textos (para /embeds/)',ref:'#478',
+  ctx:'<code>/embeds/</code> y <code>/es/embeds/</code> ya existen. El repo declara MIT para el código y nada para datos y textos, así que un medio no sabe si puede usar un embed.',
+  o:['CC BY 4.0 para datos y textos','CC BY-NC 4.0','Todos los derechos reservados; embeds solo con permiso'],r:0,
+  why:'La atribución obligatoria es lo que trae enlaces de vuelta; NC asusta a los medios comerciales, que son los que embeben.'},
+ {id:'A1',sec:'producto',u:'mes',t:'Search Console, Bing y revisar analítica',ref:'#527 · #528',
+  ctx:'Nadie sabe hoy cuántos visitantes reales hay ni qué busca la gente que llega. Search Console exige verificar el dominio con un registro DNS, que solo tú puedes crear.',
+  steps:['Search Console → propiedad de dominio watchboard.dev → registro TXT → enviar <code>sitemap-index.xml</code>.','Bing Webmaster → importar desde Search Console.','PostHog y Cloudflare Web Analytics: visitantes únicos semanales sin bots y referrers del 19 al 26 de noviembre.'],
+  o:['Lo hago esta semana','Más adelante'],r:0,why:'Sin esto, ninguna decisión de producto se puede medir.'},
+ {id:'M1',sec:'producto',u:'mes',t:'Secretos de métricas: TRAFFIC_TOKEN y PostHog',ref:'#534',
+  ctx:'<code>/metrics/</code> ya tiene los paneles de audiencia, pero salen vacíos: GitHub solo guarda 14 días de tráfico y sin el token se pierden.',
+  steps:['<code>TRAFFIC_TOKEN</code>: PAT fine-grained con <code>Administration: read</code> → <code>gh secret set TRAFFIC_TOKEN</code>.','<code>POSTHOG_PERSONAL_API_KEY</code> (secreto) y <code>POSTHOG_PROJECT_ID</code> (variable).'],
+  o:['Crear los tres','Solo TRAFFIC_TOKEN','Más adelante'],r:0,why:'Cada día sin TRAFFIC_TOKEN es un día de tráfico que GitHub borra.'},
+ {id:'VT',sec:'producto',u:'mes',t:'Mantener o retirar /vote',ref:'#517',
+  ctx:'0 votos en su historia. Nada enlaza a la página y el voto externo probablemente no cuenta, porque GitHub ignora el label que pone la URL.',
+  o:['Retirar la página y el workflow de conteo','Mantenerla: arreglar el label y enlazarla desde el home y los posts'],r:0,
+  why:'Una página de votación vacía comunica que no hay nadie. Se puede volver a poner cuando haya audiencia.'},
+ {id:'D4',sec:'producto',u:'mes',t:'Lanzamiento en comunidades',ref:'#477',
+  ctx:'r/OSINT exige código público y prohíbe textos de IA y de marketing. Los borradores de <code>docs/launch-posts.md</code> (emoji, "AI-powered") son lo que esas reglas eliminan. Show HN funciona con una demo concreta.',
+  o:['Cuando estén D7 y el perfil de Bluesky; texto escrito por ti','Ya, con lo que hay','No lanzar todavía'],r:0,
+  why:'Solo hay un primer lanzamiento. Que llegue con el posicionamiento decidido y una página que lo demuestre.'},
+ {id:'D3',sec:'producto',u:'luego',t:'Plantillas para el "momento shock"',ref:'#476',
+  ctx:'Abrir un tracker en menos de 6 h cuando estalle algo grande: así despegaron Flightradar24, Liveuamap y OWID. El heavy scan ya crea borradores; falta una plantilla por tipo de crisis.',
+  o:['Sí, preparar plantillas (guerra, desastre, elección, crisis política)','No por ahora'],r:0,why:'Es lo que convierte un pico de tráfico ajeno en usuarios propios.'},
+
+ {id:'E7',sec:'datos',u:'luego',t:'Trackers nuevos y los 20 issues de Scout',ref:'#465',
+  ctx:'Candidatos: ai-crypto-encryption-shock, spain-political-crisis-2026, Duterte en la CPI y el impeachment de Sara Duterte, Nvidia y los chips de IA. Los issues de Scout más viejos son del 11 de octubre. Cada tracker nuevo gasta cuota en el seed.',
+  o:['Crear los cuatro, uno por semana, cuando la cuota esté bajo 70 %','Solo triar los issues de Scout','Ninguno por ahora'],r:0,why:'Uno por semana no compite con el nightly por la ventana.'},
+ {id:'TR',sec:'datos',u:'luego',t:'Atraso de las traducciones',ref:'translate-data.yml',
+  ctx:'Francés está al día en los 134 trackers. Español va atrasado en 22 (mediana 234 días) y portugués en 10 (mediana 236 días). El sitio cae al inglés cuando una traducción está vieja, así que no se ve texto viejo, pero tampoco español.',
+  o:['Priorizar español: un run extra de es cuando la cuota lo permita','Dejar el ritmo semanal actual','Dejar de traducir al portugués'],r:0,why:'Coherente con D5 (mantener español) y con L1.'},
+ {id:'KP',sec:'datos',u:'luego',t:'KPIs viejos',ref:'#544',
+  ctx:'El 99 % de los KPIs de trackers en vivo tienen más de 30 días. Desde #533 el nightly hace un pase obligatorio de KPIs, y desde #530 los KPIs de más de 14 días muestran "al {fecha}".',
+  o:['Esperar dos semanas y medir el efecto del prompt nuevo','Un barrido único de KPIs (gasta cuota)','Ocultar los KPIs de más de 30 días'],r:0,why:'El arreglo de fondo ya está en el prompt; hay que ver si funciona antes de gastar más.'},
+ {id:'HD',sec:'datos',u:'luego',t:'Límites del heavy scan',ref:'#547',
+  ctx:'El light scan dispara el heavy scan como máximo 6 veces en 24 h, con al menos 90 min entre runs si hay un candidato ≥ 0.85 y 300 min si no.',
+  o:['Mantener 90/300 min y 6 al día','Más rápido: 60/180 min y 10 al día','Más lento: 120/360 min y 4 al día'],r:0,why:'Mide primero con el scheduler funcionando (S1); hoy no hay datos para moverlo.'},
+ {id:'PR',sec:'datos',u:'luego',t:'Primer run de Prune',ref:'#540',
+  ctx:'Cada domingo, <code>tracker-lifecycle.yml</code> abre un issue por tracker en vivo sin eventos en 45 días o con 10 runs quietos seguidos, hasta 10 por run y sin repetir.',
+  o:['Dejarlo abrir los issues y decidir desde ahí','Primero un dry_run manual'],r:0,why:'Los issues no cambian nada por sí solos; son la lista para archivar.'},
+
+ {id:'A5',sec:'tecnico',u:'luego',t:'ADR-0005: sacar el state de alta rotación de main',ref:'ADR-0005',
+  ctx:'El repo pesa 777 MiB; el 72 % es historia de <code>public/_hourly/</code>. Crece 15 a 20 MiB al mes, y con S1 el light scan pasará de 3 o 4 commits al día a 96. No reescribe la historia existente.',
+  o:['Aprobarlo e implementarlo justo después de S1','Aprobarlo más adelante','Rechazarlo'],r:0,why:'S1 acelera el crecimiento; conviene que lleguen juntos.'},
+ {id:'DP',sec:'tecnico',u:'luego',t:'Dependencias con versión mayor pendiente',ref:'#300',
+  ctx:'#300 pedía astro 7 y sharp 0.35, y ya están (astro 7.4, sharp 0.35.5), así que se puede cerrar. Quedan majors sin abrir: zod 3 → 4, satori 0.26 → 0.64 y @astrojs/react 4 → 7.',
+  o:['Cerrar #300 y abrir un PR por major, cada uno con build completo','Esperar'],r:0,why:'zod 4 toca todos los esquemas: mejor solo y con calma.'},
+ {id:'B2',sec:'tecnico',u:'luego',t:'B-02: OG en un proceso hijo',ref:'B-02',
+  ctx:'Solo hace falta si un deploy muestra <code>Build retried after exit 134</code>. Desde #403 el build no ha vuelto a caer.',
+  o:['Dejarlo diferido','Hacerlo ya'],r:0,why:'Sin el síntoma, es trabajo sin beneficio medible.'},
+ {id:'CA',sec:'tecnico',u:'luego',t:'Cerrar el issue viejo del canary',ref:'#387',
+  ctx:'El canary de Telegram pasa desde el 5 de diciembre, pero #387 sigue abierto. Intenté cerrarlo y el modo automático lo bloqueó.',
+  o:['Autorízame a cerrarlo','Lo cierro yo'],r:0,why:'Un canary rojo que ya está verde enseña a ignorar los canaries.'},
+
+ {id:'ON',sec:'onto',u:'luego',t:'Arrancar el plan de ontología',ref:'ON-01 … ON-12',
+  ctx:'Doce PRs. Los dos primeros no dependen de nada más: vocabulario de tipos de evento (302 → ~20) y <code>related</code> tipado para los 39 pares que comparten noticias sin declararlo.',
+  o:['Sí, empezando por ON-01 y ON-02','Después de los canales (D2, C6, D7)','No'],r:0},
+ {id:'O1',sec:'onto',u:'luego',t:'Dónde vive el vínculo evento → suceso',ref:'O1',
+  ctx:'El evento local conserva su id y su permalink; el suceso los agrupa.',
+  o:['Un campo happening en cada evento local','Un archivo aparte de vínculos','Una tabla en D1'],r:0,why:'Viaja con el evento, lo valida Zod y no rompe ningún permalink.'},
+ {id:'O2',sec:'onto',u:'luego',t:'Identificadores de entidades',ref:'O2',
+  ctx:'Personas, países, organizaciones y grupos armados.',
+  o:['QIDs de Wikidata','Slugs propios'],r:0,why:'El dossier ya consulta Wikidata y los QIDs dan nombres en los cuatro idiomas.'},
+ {id:'O3',sec:'onto',u:'luego',t:'Vocabulario de tipos de evento',ref:'O3',
+  ctx:'Los nueve tipos más usados (military, political, diplomatic…) ya cubren casi la mitad del corpus.',
+  o:['Propio, unos 20 tipos alineados con PLOVER','Adoptar CAMEO completo','Dejarlo libre'],r:0,why:'CAMEO tiene cientos de códigos pensados para máquinas; PLOVER es su sucesor simplificado.'},
+ {id:'O4',sec:'onto',u:'luego',t:'Páginas por entidad (/entity/{qid}/)',ref:'O4',
+  ctx:'Una página por actor con sus sucesos en todos los trackers.',
+  o:['Sí, solo con ≥ 10 sucesos en ≥ 2 trackers; el resto noindex','No, solo en la API'],r:0,why:'Son páginas que nadie más puede hacer, y el umbral evita miles de páginas delgadas.'},
+ {id:'O5',sec:'onto',u:'luego',t:'Quién cura las entidades y los sucesos',ref:'O5',
+  ctx:'Lo determinista (artículo compartido ±2 días, gazetteer) se aplica solo. Lo dudoso va a una cola.',
+  o:['El modelo propone en _pending.json y tú revisas una vez por semana','Todo automático','Todo manual'],r:0,why:'Un vínculo falso entre trackers es peor que uno que falta.'},
+ {id:'O6',sec:'onto',u:'luego',t:'Almacenamiento',ref:'O6',
+  ctx:'La propuesta de abril dependía de D1; esta guarda todo como JSON en <code>ontology/</code> y genera índices en <code>/api/v1/graph/</code>.',
+  o:['JSON en el repo','D1 de Cloudflare'],r:0,why:'Mismo flujo que los datos actuales: revisable en PRs y sin servicio nuevo.'}
+];
+const KEY='watchboard-decisiones-v1';
+let st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const card=d=>`<article class="card c-${d.u}" id="d-${d.id}">
+ <div><div class="id">${d.id}<span>${d.ref} · ${URG[d.u]}</span></div><h3>${d.t}</h3>
+ <p class="ctx">${d.ctx}</p>
+ ${d.steps?`<ol class="steps">${d.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`:''}
+ ${d.quote?d.quote.map((q,i)=>`<div class="quote"><b>${q[0]}</b><span id="${d.id}-q${i}">${q[1]}</span><br><button class="btn ghost" type="button" data-copy="${d.id}-q${i}">Copiar</button></div>`).join(''):''}
+ </div>
+ <div class="opts" role="radiogroup" aria-label="${d.t}">
+ ${d.o.map((o,i)=>`<label class="opt"><input type="radio" name="${d.id}" id="${d.id}-${i}" value="${i}"><span>${o}${i===d.r?'<span class="rec">· recomendada</span>':''}</span></label>`).join('')}
+ ${d.why?`<p class="why">${d.why}</p>`:''}
+ <input class="note" id="${d.id}-n" placeholder="Nota opcional" aria-label="Nota para ${d.id}">
+ </div></article>`;
+const allSecs=SECS.concat([{id:'onto',name:'Ontología'}]);
+document.getElementById('nav').innerHTML=allSecs.map(s=>`<a href="#${s.id}">${s.name}</a>`).join('')+'<a href="#salida">Tus respuestas</a>';
+document.getElementById('sections').innerHTML=SECS.map(s=>`<section class="band sec" id="${s.id}"><div class="wrap"><h2>${s.name}</h2><p>${s.intro}</p>${D.filter(d=>d.sec===s.id).map(card).join('')}</div></section>`).join('');
+document.getElementById('ontoCards').innerHTML='<h3 style="margin-top:28px">Las seis decisiones del modelo</h3>'+D.filter(d=>d.sec==='onto').map(card).join('');
+document.getElementById('total').textContent=D.length;
+const board=document.getElementById('board');
+const SH={S1:'Token scheduler',S2:'ID de Cloudflare',S3:'Alertas en vivo',K1:'Correos en KV',P1:'Borrador Papúa',D2:'X',C6:'Perfil Bluesky',V1:'Corte de video',V2:'Redes de video',D7:'Posición',L1:'Español y LatAm',LI:'Licencia',A1:'Search Console',M1:'Métricas',VT:'/vote',D4:'Lanzamiento',D3:'Plantillas',E7:'Trackers nuevos',TR:'Traducciones',KP:'KPIs viejos',HD:'Heavy scan',PR:'Prune',A5:'ADR-0005',DP:'Dependencias',B2:'OG hijo',CA:'Issue #387',ON:'Ontología',O1:'Vínculo',O2:'IDs',O3:'Tipos',O4:'Páginas',O5:'Curaduría',O6:'Almacén'};
+const short=d=>SH[d.id]||d.id;
+const drawBoard=()=>{board.innerHTML=Object.keys(URG).map(u=>{const ds=D.filter(d=>d.u===u);const n=ds.filter(d=>st[d.id]&&st[d.id].c!=null).length;return `<div class="col c-${u}"><h3>${URG[u]}<span>${n} de ${ds.length}</span></h3><div class="tiles">${ds.map(d=>`<button type="button" class="tile${st[d.id]&&st[d.id].c!=null?' on':''}" data-go="${d.id}" title="${d.t}">${d.id}<small>${short(d)}</small></button>`).join('')}</div></div>`}).join('');
+ const n=D.filter(d=>st[d.id]&&st[d.id].c!=null).length;document.getElementById('count').textContent=n;document.getElementById('meterFill').style.width=(100*n/D.length)+'%';document.getElementById('out').textContent=text()};
+const text=()=>{const lines=['Mis decisiones (Watchboard, revisión 2026-12):',''];for(const d of D){const s=st[d.id]||{};const ch=s.c!=null?d.o[s.c]+(s.c===d.r?' (recomendada)':''):'sin decidir';lines.push(`${d.id} · ${d.t} [${d.ref}]: ${ch}${s.n?' — nota: '+s.n:''}`)}return lines.join('\n')};
+for(const d of D){const s=st[d.id]||{};if(s.c!=null){const el=document.getElementById(`${d.id}-${s.c}`);if(el)el.checked=true}if(s.n)document.getElementById(`${d.id}-n`).value=s.n}
+document.addEventListener('change',e=>{const t=e.target;if(t.type==='radio'){st[t.name]=Object.assign(st[t.name]||{},{c:+t.value});save();drawBoard()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.classList.contains('note')){const id=t.id.slice(0,-2);st[id]=Object.assign(st[id]||{},{n:t.value.trim()});save();document.getElementById('out').textContent=text()}});
+const copy=async(txt,toast)=>{const el=document.getElementById(toast);try{await navigator.clipboard.writeText(txt);el.textContent='Copiado.'}catch(e){el.textContent='No se pudo copiar: selecciona el texto de abajo.'}setTimeout(()=>{el.textContent=''},4000)};
+document.getElementById('copyTop').addEventListener('click',()=>copy(text(),'toastTop'));
+document.getElementById('copyBottom').addEventListener('click',()=>copy(text(),'toastBottom'));
+document.getElementById('recAll').addEventListener('click',()=>{for(const d of D){if(!st[d.id]||st[d.id].c==null){st[d.id]=Object.assign(st[d.id]||{},{c:d.r});document.getElementById(`${d.id}-${d.r}`).checked=true}}save();drawBoard();document.getElementById('toastTop').textContent='Recomendadas marcadas donde faltaba respuesta.'});
+document.getElementById('reset').addEventListener('click',()=>{st={};save();document.querySelectorAll('input[type=radio]').forEach(i=>{i.checked=false});document.querySelectorAll('.note').forEach(i=>{i.value=''});drawBoard()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const t=document.getElementById(b.dataset.copy).textContent;navigator.clipboard.writeText(t).then(()=>{b.textContent='Copiado'},()=>{b.textContent='Selecciona el texto'})}const g=e.target.closest('[data-go]');if(g){const c=document.getElementById('d-'+g.dataset.go);c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const f=c.querySelector('input');if(f)f.focus({preventScroll:true})}});
+drawBoard();
+
+const svg=document.getElementById('ontoSvg');
+const N=[
+ {k:'ta',l:'Tracker iran-conflict',ln:'iran-conflict',c:'--slate'},{k:'tb',l:'Tracker peace-processes',ln:'peace-processes',c:'--slate'},
+ {k:'ea',l:'Evento local',c:'--ink'},{k:'eb',l:'Evento local',c:'--ink'},
+ {k:'hp',l:'Suceso hp_20260502_…',c:'--red'},
+ {k:'en',l:'Entidad (QID)',c:'--ink'},{k:'ty',l:'Tipo: diplomatic',c:'--ink'},{k:'pl',l:'Lugar (gazetteer)',c:'--ink'}];
+const E=[['ta','ea','contiene'],['tb','eb','contiene'],['ea','hp','sameAs'],['eb','hp','sameAs'],['hp','en','actor · rol'],['hp','ty','tipo'],['hp','pl','lugar'],['ta','tb','related: context']];
+const drawOnto=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const wide=W>=620;
+ const P=wide?{ta:[.13,.2],tb:[.13,.8],ea:[.37,.2],eb:[.37,.8],hp:[.6,.5],en:[.87,.18],ty:[.87,.5],pl:[.87,.82]}:{ta:[.27,.14],tb:[.73,.14],ea:[.27,.35],eb:[.73,.35],hp:[.5,.56],en:[.25,.79],pl:[.75,.79],ty:[.5,.94]};
+ const fs=W<520?13:14,pos={};const lab=n=>(!wide&&n.ln)||n.l;for(const n of N){pos[n.k]=[P[n.k][0]*W,P[n.k][1]*H]}
+ const bw=n=>Math.min(lab(n).length*fs*.58+22,wide?W*.22:W*.46),bh=fs*2.4;
+ const ed=E.map(([a,b,l])=>{const[x1,y1]=pos[a],[x2,y2]=pos[b];const curve=(a==='ta'&&b==='tb');const mx=(x1+x2)/2,my=(y1+y2)/2;
+  const d=curve?(wide?`M${x1-bw(N[0])/2+6},${y1+bh/2}C${x1-W*.11},${my} ${x2-W*.11},${my} ${x2-bw(N[1])/2+6},${y2-bh/2}`:`M${x1},${y1-bh/2}C${x1},${y1-bh*1.7} ${x2},${y2-bh*1.7} ${x2},${y2-bh/2}`):`M${x1},${y1}L${x2},${y2}`;
+  const lx=curve?(wide?x1-W*.07:mx):mx,ly=curve?(wide?my:y1-bh*1.45):my-6;
+  const col=l==='sameAs'?'var(--red)':(curve?'var(--slate)':'var(--mute)');
+  return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${l==='sameAs'||curve?2.5:1.5}"${curve?' stroke-dasharray="6 4"':''}/><text x="${lx}" y="${ly}" text-anchor="middle" font-size="${fs-1}" fill="${col}" font-weight="600">${l}</text>`}).join('');
+ const nd=N.map(n=>{const[x,y]=pos[n.k],w=bw(n);const hp=n.k==='hp';
+  return `<g><rect x="${x-w/2}" y="${y-bh/2}" width="${w}" height="${bh}" rx="3" fill="${hp?'var(--red)':'var(--bg)'}" stroke="var(${n.c})" stroke-width="${hp?0:2}"/><text x="${x}" y="${y+fs*.35}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="${hp?'#fff':'var(--ink)'}" style="stroke:${hp?'var(--red)':'var(--bg)'}">${lab(n)}</text></g>`}).join('');
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=ed+nd};
+const fig=document.getElementById('ontoFig');
+const setH=()=>{fig.style.minHeight=(fig.clientWidth<620?'460px':'380px')};
+const ro=new ResizeObserver(()=>{setH();drawOnto()});ro.observe(fig);
+}
+</script>
+</body>
+</html>

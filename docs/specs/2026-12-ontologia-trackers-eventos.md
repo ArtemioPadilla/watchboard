@@ -1,0 +1,211 @@
+# Ontología de trackers y eventos — plan detallado
+
+**Fecha:** 2026-12-09 · **Estado:** propuesta, pendiente de las decisiones O1–O6 del dueño (§11) · **Actualiza:** [2026-04-22-knowledge-graph-design.md](2026-04-22-knowledge-graph-design.md), aprobada en abril y nunca implementada.
+
+## 1. Resumen
+
+Hoy cada tracker es una isla: un mismo hecho se escribe varias veces en trackers distintos, con títulos e IDs diferentes, y nada sabe que son el mismo. Este plan añade cinco cosas, en este orden: un **vocabulario de tipos de evento** (302 → ~20), **relaciones tipadas entre trackers** (ya existe el campo; nadie lo usa), **entidades con ID de Wikidata** (personas, organizaciones, estados, lugares), **identidad canónica de eventos** (un "suceso" agrupa sus apariciones en varios trackers) y las **superficies** que lo aprovechan ("también en", páginas de entidad, alertas por entidad, API). Todo vive en JSON dentro del repo y se indexa en el build: no necesita D1 ni ningún servicio nuevo. Son 12 PRs en 4 fases; las dos primeras no cambian nada visible y se pueden hacer ya.
+
+## 2. Por qué ahora: lo que se midió (main, 2026-12-08)
+
+Script: recorrer `trackers/*/data/events/*.json` y las eras de `timeline.json` de los 134 trackers no draft. URLs normalizadas (sin esquema, `www` ni barra final); se excluye `news.google.com` porque sus ids no identifican el artículo.
+
+| Medida | Valor | Qué significa |
+|---|---|---|
+| Eventos | 20 925 en 134 trackers | — |
+| Artículos citados por más de un tracker | 857 (de 22 884) | la misma fuente respalda eventos en trackers distintos |
+| Eventos que comparten artículo con otro tracker | **1 760 (8.4 %)** | el mismo hecho escrito varias veces; máximo, 5 trackers por artículo |
+| Pares de trackers que comparten ≥ 5 artículos | 68, de los que **39 no están declarados como relacionados** | `ai.relatedTrackers` no refleja la realidad |
+| Pares con más artículos compartidos | ukraine ↔ ukraine-war (106), gaza-war ↔ israel-palestine (72), iran-conflict ↔ trump-presidencies (60), iran-conflict ↔ peace-processes (52) | — |
+| Tipos de evento distintos | **302**; los 20 más usados cubren el 72 %; 113 tipos se usan < 5 veces | `diplomatic` y `diplomacy` conviven; no hay vocabulario |
+| Tags de tracker | 729, de los que 626 se usan una sola vez | los tags no funcionan como vocabulario |
+| Eventos con al menos una URL de fuente | 16 171 (77 %) | la URL es la mejor señal para agrupar |
+| Relaciones tipadas (`related`) | definidas en `tracker-config.ts`, **usadas por 0 trackers** | — |
+| `ai.relatedTrackers` (sin tipo) | 129 trackers; 97 tienen exactamente 5; 4 referencias a slugs inexistentes | relleno mecánico del init |
+| `series` / `aggregate` | 11 / 0 trackers | — |
+
+Ejemplo: el artículo de NPR del 2 de mayo sobre la contrapropuesta iraní de 14 puntos respalda eventos en `iran-conflict`, `iran`, `peace-processes`, `trump-presidencies` y `global-recession-risk`, con títulos como "Iran Submits 14-Point Peace Proposal to US via Pakistan" y "Iran Submits 14-Point Counter-Proposal; Trump Calls Himself Dissatisfied". Son cinco escrituras, cinco gastos de cuota del modelo y cinco versiones que pueden contradecirse.
+
+## 3. Qué existe hoy y se reutiliza
+
+| Pieza | Dónde | Papel en la ontología |
+|---|---|---|
+| Relaciones tipadas `related: [{slug, relation}]` con `predecessor, successor, context, parallel, component, continuation` | `src/lib/tracker-config.ts` (`RelatedTrackerSchema`) | se adopta tal cual para Tracker ↔ Tracker |
+| `series` (`mx-presidencies`, `israel-palestine`…) | `tracker-config.ts` | se mantiene; equivale a "parte de una serie ordenada" |
+| `aggregate` + `geoPath` / `geoSecondary` / `country` | `tracker-config.ts`, `src/lib/data.ts`, `geo-utils.ts` | jerarquía geográfica; `country` pasa a enlazar una entidad Estado |
+| Gazetteer (puntos, centros, países, alias multilingües) | `src/lib/gazetteer.ts`, `country-names.ts` | semilla de las entidades Lugar y del extractor determinista |
+| Dossier (Wikidata SPARQL, Nominatim, `trackersForCountry`) | `src/lib/dossier.ts` | ya habla con Wikidata; la página de entidad lo reutiliza |
+| Tabla fija de tiers | `src/lib/source-tiers.ts` (#419) | dominio → medio; ayuda a decidir qué copia de un evento es la canónica |
+| Linter de eventos nuevos | `scripts/lib/event-lint.ts` (#419) | se añaden reglas de tipo y de duplicado entre trackers |
+| Dedupe de IDs dentro de un tracker | `scripts/dedupe-event-ids.ts` (#406) | el agrupamiento entre trackers es el paso siguiente |
+| Brief de hermanos por solapamiento de palabras | `scripts/generate-sibling-brief.ts` | se sustituye por vecinos del grafo |
+| Verificación de alto impacto | `src/lib/event-verification.ts` (#532) | un suceso con 2 fuentes independientes en trackers distintos se verifica entre ellos |
+
+## 4. Modelo
+
+```
+                    related{parallel|component|context|predecessor|successor|continuation}
+        Tracker ───────────────────────────────────────────────────────────── Tracker
+          │  focus (entidades centrales del tracker)                               │
+          │                                                                         │
+          │ contiene                                                                │ contiene
+          ▼                                                                         ▼
+     Evento local  ── sameAs ──►  Suceso (canónico, hp_…)  ◄── sameAs ──  Evento local
+          │                          │       │
+          │ type ─► TipoDeEvento      │       ├── actor{agente|objetivo|mediador} ─► Entidad (Q…)
+          │                          │       ├── lugar ─────────────────────────────► Entidad Lugar (Q…)
+          │                          │       └── fuentes (unión, con tier de la tabla)
+          │                          │
+          │                          └── causa / responde_a / parte_de / sigue_a ─► Suceso
+          ▼
+     fuentes, media, status (como hoy)
+
+     Entidad ── miembro_de / dirige / ubicado_en ──► Entidad      (de Wikidata, no se edita a mano)
+```
+
+### Clases
+
+| Clase | Qué es | ID | Dónde vive |
+|---|---|---|---|
+| **Tracker** | una historia o tema que se sigue | `slug` (como hoy) | `trackers/{slug}/tracker.json` |
+| **Evento local** | cómo cuenta un tracker un hecho: su título, su detalle, su era | `{slug}/{id}` (como hoy) | `trackers/{slug}/data/events/*.json`, `timeline.json` |
+| **Suceso** | el hecho del mundo, independiente de quién lo cuente | `hp_{YYYYMMDD}_{hash6}` | `ontology/happenings/{YYYY-MM}.json` |
+| **Entidad** | persona, organización, Estado, grupo armado, lugar o concepto | QID de Wikidata (`Q794` = Irán); `x_{slug}` solo si no existe en Wikidata | `ontology/entities/{tipo}.json` |
+| **Tipo de evento** | vocabulario controlado de ~20 tipos en 2 niveles | `conflict.attack`, `diplomacy.agreement`… | `ontology/vocab/event-types.json` |
+| **Tema** | vocabulario controlado que reemplaza a los 729 tags | `topic:nuclear`, `topic:migration`… | `ontology/vocab/topics.json` |
+
+El Evento local **no se mueve ni se reescribe**: gana campos opcionales (`happening`, `typeId`, `actors`, `place`). Así la migración es aditiva, el sitio sigue funcionando en cada paso y la traducción (#404) no se toca.
+
+### Relaciones
+
+| Relación | Entre | Tipo | Quién la crea |
+|---|---|---|---|
+| `related` | Tracker → Tracker | `parallel`, `component`, `context`, `predecessor`, `successor`, `continuation` | humano (PR), con sugerencias calculadas de artículos compartidos |
+| `sameAs` | Evento local → Suceso | — | agrupador determinista (§6.3); el modelo solo propone |
+| `actor` | Suceso → Entidad | `agent` (quien actúa), `target` (sobre quien), `mediator`, `mentioned` | extractor (§6.2) |
+| `place` | Suceso → Entidad Lugar | — | gazetteer y coordenadas de `map-points` |
+| `causes`, `respondsTo`, `partOf`, `follows` | Suceso → Suceso | — | modelo con revisión; opcional en v1 |
+| `focus` | Tracker → Entidad | `primary`, `secondary` | derivado: entidades con más sucesos en el tracker; editable |
+| `memberOf`, `leaderOf`, `locatedIn` | Entidad → Entidad | — | Wikidata (P463, P35/P6, P131/P17), cacheado |
+
+### Vocabulario de tipos (propuesta)
+
+Dos niveles. El primero sale del `domain` de los trackers; el segundo se alinea con PLOVER (el sucesor de CAMEO que usan los datasets de eventos políticos) donde aplica, para poder comparar con GDELT/ACLED más adelante.
+
+| Nivel 1 | Nivel 2 (ejemplos) | Tipos actuales que absorbe |
+|---|---|---|
+| `conflict` | `attack`, `strike`, `ceasefire`, `mobilization`, `casualties` | `military`, `security`, `attack`, `strike`… |
+| `diplomacy` | `agreement`, `talks`, `statement`, `sanction`, `recognition` | `diplomatic`, `diplomacy`, `sanctions`… |
+| `politics` | `election`, `appointment`, `protest`, `legislation`, `scandal` | `political`, `policy`, `protest`… |
+| `legal` | `ruling`, `charge`, `arrest`, `investigation` | `legal`, `judicial`… |
+| `economy` | `market`, `trade`, `policy-rate`, `aid` | `economic`, `trade`… |
+| `humanitarian` | `displacement`, `famine`, `aid-access` | `humanitarian`, `refugees`… |
+| `disaster` | `earthquake`, `storm`, `fire`, `outbreak` | `disaster`, `natural`… |
+| `science` | `breakthrough`, `trial`, `launch`, `milestone` | `breakthrough`, `milestone`, `launch`… |
+| `culture` | `release`, `award`, `tour`, `record` | `cultural`, `music`… |
+
+La tabla completa (302 → ~20) se genera con un script que propone el mapeo por frecuencia y similitud, y un humano lo revisa una vez en el PR ON-01.
+
+## 5. Formatos
+
+- **Esquemas Zod** en `src/lib/ontology/` (`EntitySchema`, `HappeningSchema`, `EventTypeSchema`, `TopicSchema`), con tests, igual que `schemas.ts`.
+- **Archivos** en `ontology/`, fragmentados para que los diffs y los conflictos de los bots sean pequeños: entidades por tipo, sucesos por mes, vocabularios en un archivo cada uno.
+- **Índices de build** (no se commitean): `public/api/v1/graph/` con `entities.json`, `happenings/{YYYY-MM}.json`, `trackers/{slug}.json` (vecinos, entidades foco, sucesos compartidos). Mismo patrón que `generate-api.ts`.
+- **JSON-LD** en las páginas de evento y de entidad con `schema.org/Event` y `sameAs` a Wikidata (SEO).
+- **D1 opcional, no en v1**: la spec de abril lo ponía en el centro, pero el sitio es estático, la cuenta de Cloudflare ni siquiera tiene `CLOUDFLARE_ACCOUNT_ID` configurado y los índices caben en JSON (estimado < 5 MB para 21 k eventos). Si más adelante hace falta consultar en vivo, el Worker puede cargar esos JSON.
+
+## 6. Cómo se puebla
+
+### 6.1 Vocabularios y relaciones de tracker (sin modelo)
+
+1. `scripts/ontology/propose-event-types.ts`: cuenta los 302 tipos, propone el mapeo a ~20 y escribe `event-types.json` con `aliases`. Un humano corrige el archivo en el PR.
+2. `scripts/ontology/suggest-related.ts`: por cada par de trackers, artículos compartidos, entidades compartidas (fase 2) y solapamiento geográfico. Imprime una tabla de sugerencias con la relación probable (`parallel` si comparten mucho y fechas solapadas, `component` si uno es subconjunto geográfico o temático del otro, `context` si comparten poco). El dueño acepta o rechaza en el PR; lo aceptado va a `related` en `tracker.json`.
+3. `ai.relatedTrackers` pasa a calcularse a partir de `related` y del grafo; deja de escribirse a mano. Se arreglan las 4 referencias colgantes.
+
+### 6.2 Entidades (determinista primero, modelo después)
+
+1. **Semilla**: los países (`country-names.ts` cubre hoy 54; se completa a los ~195 Estados con su QID de Wikidata por código ISO), los lugares del gazetteer con QID cuando Wikidata lo tenga, y una lista curada de ~150 actores frecuentes (jefes de Estado, gobiernos, ejércitos, grupos armados, organismos) con alias en en/es/fr/pt traídos de Wikidata.
+2. **Extractor determinista** (`scripts/ontology/extract-entities.ts`): coincidencia de alias con límites de palabra sobre título y detalle, igual que `geoparse()` de `gazetteer.ts`, más reglas de rol simples (sujeto del título → `agent`). Sin red y reproducible.
+3. **Propuestas del modelo**: en el nightly y en el act del hourly, el prompt recibe las entidades foco del tracker con sus alias, escribe `actors` con IDs del catálogo y puede proponer entidades nuevas. Las propuestas van a `ontology/entities/_pending.json`. Nada entra al catálogo sin revisión: un PR semanal agrupa las pendientes con su enlace a Wikidata (las que no lo tienen quedan como `x_…`).
+4. **Backfill** de los 20 925 eventos con el extractor determinista: cero cuota. El modelo solo trata lo que queda sin entidades y es reciente.
+
+### 6.3 Sucesos (agrupar los duplicados entre trackers)
+
+1. **Candidatos**: eventos de trackers distintos que comparten al menos un artículo normalizado y caen a ±2 días (la misma ventana que usa el dedupe del nightly).
+2. **Confirmación**: similitud de títulos (palabras significativas compartidas, la misma medida que `sameFinding` de #413) y entidades compartidas. Si las dos señales coinciden, se agrupan; si solo una, el par va a una lista de revisión.
+3. **Canónico**: el suceso toma la fecha más temprana bien soportada, la unión de fuentes (con tier de la tabla fija) y el título de la copia con mejor fuente. Cada evento local guarda `happening: "hp_…"` y conserva su propio título y detalle.
+4. **En la ingesta**: antes de escribir un evento, el agente recibe los sucesos de las últimas 72 h de los trackers vecinos. Si el hecho ya existe, enlaza (`happening`) y solo escribe lo específico de su tracker. Es el cambio que más cuota ahorra.
+5. **Lint**: regla nueva `duplicate-happening` en `event-lint.ts`: un evento nuevo que comparte artículo con otro tracker y no enlaza el suceso es un aviso; tras dos semanas, error.
+
+## 7. Cómo se usa
+
+| Superficie | Qué cambia | Fase |
+|---|---|---|
+| Página de evento | "También seguido en: …" con enlaces a las otras apariciones; JSON-LD `Event` | 3 |
+| Página de tracker | "Actores clave" (entidades foco) y "Trackers relacionados" con el tipo de relación | 3 |
+| Página de entidad `/entity/{qid}/` (en/es) | línea de tiempo cruzada de todos los sucesos donde aparece, trackers que la siguen, datos de Wikidata (reutiliza el dossier) | 3 |
+| Timeline del tracker | filtro por actor y por tipo de evento normalizado | 3 |
+| Alertas | una alerta sobre una entidad avisa a todos los trackers que la tienen como foco (hoy solo al tracker que ganó el scoring) | 4 |
+| Light scan | el scoring usa los alias de entidades en vez de tags sueltos (complementa a #543) | 4 |
+| Brief de hermanos del nightly | vecinos del grafo en vez de solapamiento de palabras | 4 |
+| Video y social | bonus por trackers del mismo arco el mismo día (la idea de la spec de abril) | 4 |
+| API y MCP | `/api/v1/graph/…`; tools `get_entity`, `get_happening`, `related_trackers` | 3 |
+| Búsqueda (Pagefind) | facetas por entidad y tipo | 4 |
+| `/metrics/` | tasa de duplicados entre trackers y cobertura de entidades | 2 |
+
+**Guarda de SEO**: una página de entidad solo se indexa si tiene ≥ 10 sucesos en ≥ 2 trackers; las demás llevan `noindex` y salen del sitemap, con la misma lógica que los trackers delgados de #531. Sin esto, miles de páginas casi vacías reactivan el riesgo de "scaled content abuse".
+
+## 8. Fases y PRs
+
+| PR | Fase | Qué | Esfuerzo | Depende | Hecho cuando |
+|---|---|---|---|---|---|
+| **ON-01** | 1 | Vocabulario de tipos (302 → ~20) con `aliases`; campo opcional `typeId` en eventos; backfill por script; regla de lint para eventos nuevos | M | O3 | 100 % de los eventos con `typeId`; 0 eventos nuevos con tipo fuera del vocabulario en una semana |
+| **ON-02** | 1 | `suggest-related.ts` + adopción de `related` tipado en los trackers; `ai.relatedTrackers` derivado; 4 referencias colgantes corregidas | S | — | los 68 pares con ≥ 5 artículos compartidos tienen relación declarada o rechazada a propósito |
+| **ON-03** | 1 | Vocabulario de temas que reemplaza tags; mapeo de los 729 | S | — | ≤ 80 temas; cada tracker con 2–6 |
+| **ON-04** | 2 | Esquemas Zod de `ontology/`, catálogo semilla (países + gazetteer + ~150 actores) con QIDs y alias en 4 idiomas desde Wikidata | M | O2 | catálogo valida; ≥ 300 entidades con QID |
+| **ON-05** | 2 | Extractor determinista + backfill de `actors`/`place` en los 20 925 eventos | M | ON-04 | ≥ 70 % de los eventos con al menos una entidad; precisión ≥ 90 % sobre una muestra etiquetada de 200 |
+| **ON-06** | 2 | Agrupador de sucesos + `ontology/happenings/`; `happening` en eventos locales; métrica en `/metrics/` | M | ON-05 | ≥ 90 % de los 1 760 eventos duplicados agrupados; 0 agrupaciones falsas en una muestra de 100 |
+| **ON-07** | 2 | Ingesta: prompts del nightly y del act reciben entidades foco y sucesos vecinos; propuestas a `_pending`; regla `duplicate-happening` | M | ON-06 | en 2 semanas, < 2 % de eventos nuevos duplican un suceso existente (hoy 8.4 %) |
+| **ON-08** | 3 | Índices de build `/api/v1/graph/…` + tools MCP | S | ON-06 | la API devuelve vecinos y sucesos; smoke de MCP verde |
+| **ON-09** | 3 | Páginas de evento y tracker: "también en", actores clave, relacionados con tipo; JSON-LD | M | ON-08 | render tests; peso de la página de tracker sigue < 300 KB gz (#551) |
+| **ON-10** | 3 | Páginas de entidad en/es con guarda de SEO | M | ON-08, O4 | solo las entidades sobre el umbral entran al sitemap; test de build |
+| **ON-11** | 4 | Alertas por entidad, scoring del light scan con alias, brief de hermanos desde el grafo | M | ON-07 | fixture de #543 no empeora; una alerta sobre una entidad llega a todos sus trackers foco |
+| **ON-12** | 4 | Video/social por arcos, facetas de búsqueda, relaciones entre sucesos (`causes`, `respondsTo`) | M | ON-09 | — |
+
+Las fases 1 y 2 no cambian nada visible del sitio; la 3 es la primera que se ve. Orden posible: ON-01, ON-02 y ON-03 en paralelo (archivos distintos); ON-04 → ON-05 → ON-06 en serie; ON-07 después de ver una semana de ON-06.
+
+## 9. Métricas de éxito
+
+| Métrica | Hoy | Meta |
+|---|---|---|
+| Eventos que duplican un hecho ya escrito en otro tracker | 8.4 % (1 760) | < 2 % en eventos nuevos |
+| Tipos de evento | 302 | ~20 (+ aliases) |
+| Pares con ≥ 5 artículos compartidos sin relación declarada | 39 de 68 | 0 sin decisión |
+| Eventos con al menos una entidad | 0 | ≥ 70 % |
+| Cuota del modelo por hecho cubierto en N trackers | N escrituras | 1 escritura + N enlaces |
+
+## 10. Riesgos
+
+- **Agrupaciones falsas**: dos hechos distintos que citan un mismo artículo de resumen. Mitigación: exigir dos señales (artículo + título o entidades) y revisar los casos de una sola.
+- **Extracción ruidosa**: alias ambiguos ("Georgia", "Jordan", "Chad"). Mitigación: mismas reglas que el gazetteer (prioridad al país del tracker, lista de palabras comunes), muestra etiquetada como en #543.
+- **Diffs grandes en datos**: el backfill toca miles de archivos de eventos. Mitigación: scripts idempotentes con edición puntual (`json-splice` de #532), un PR por campo, regenerar en vez de resolver conflictos.
+- **Cuota**: el modelo solo propone y solo sobre eventos nuevos; el backfill es determinista.
+- **SEO**: páginas de entidad delgadas; guarda del §7.
+- **Traducciones**: el título del suceso canónico es inglés; las páginas en/es usan el nombre de la entidad que trae Wikidata en cada idioma, sin pasar por el traductor.
+
+## 11. Decisiones del dueño
+
+| # | Decisión | Opciones | Recomendación |
+|---|---|---|---|
+| **O1** | ¿Identidad canónica de eventos? | (a) campo `happening` en los eventos locales, que no se mueven; (b) mover todos los eventos a un almacén global con "apariciones" por tracker | **(a)**: aditivo, no rompe páginas, traducciones ni bots; (b) solo si las superficies de la fase 3 lo piden |
+| **O2** | ¿IDs de entidades? | QID de Wikidata; slugs propios | **Wikidata**: nombres en 4 idiomas, relaciones y datos gratis; `x_…` para lo que no esté |
+| **O3** | ¿Vocabulario de tipos? | propio de ~20 alineado con PLOVER; CAMEO completo (~300 códigos); dejarlo libre | **propio alineado con PLOVER**: cubre ciencia y cultura, que CAMEO no |
+| **O4** | ¿Páginas públicas de entidad? | sí con guarda de SEO; solo internas (API/MCP); no | **sí con guarda**: las entidades con ≥ 10 sucesos en ≥ 2 trackers son contenido útil y enlazable |
+| **O5** | ¿Quién crea entidades nuevas? | modelo directo; modelo propone + revisión semanal; solo humano | **propone + revisión**: igual que los trackers draft de #540 |
+| **O6** | ¿Almacén? | JSON en el repo + índices de build; D1 (spec de abril) | **JSON en el repo**: auditable, sin dependencia de Cloudflare; D1 solo si hace falta consulta en vivo |
+
+## 12. Qué cambia respecto a la spec de abril
+
+- **Se mantiene**: entidades con alias y QID, revisión de pendientes, "también en", página de entidad, bonus de arcos en video, integración con el prompt.
+- **Cambia**: D1 deja de ser el centro (JSON + índices de build); las "relationships" entre trackers usan el campo `related` que ya existe en `tracker.json`; los "event-links" escritos a mano se sustituyen por sucesos agrupados automáticamente a partir de artículos compartidos, que es donde está el 8.4 % medido.
+- **Se añade**: vocabulario de tipos y de temas, métrica de duplicados, guarda de SEO, regla de lint, cifras de partida.

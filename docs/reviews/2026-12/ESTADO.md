@@ -26,7 +26,7 @@ Sin esto, varias piezas ya mergeadas están instaladas pero inactivas.
 | Borrar las claves `newsletter:` del KV `PUSH_SUBSCRIPTIONS` | Cloudflare | Emails guardados antes de retirar la newsletter (#409) |
 | Perfil de Bluesky (nombre, bio, avatar, link) | App de Bluesky | C-06 |
 
-Comandos y pasos detallados: [docs/runbooks/secrets-and-variables.md](../../runbooks/secrets-and-variables.md).
+Comandos y pasos detallados: [docs/runbooks/secrets-and-variables.md](../../runbooks/secrets-and-variables.md). Todas las decisiones pendientes (33, con contexto medido, opciones y recomendación) están en [decisiones.html](decisiones.html); el plan de ontología entre trackers y eventos, en [docs/specs/2026-12-ontologia-trackers-eventos.md](../../specs/2026-12-ontologia-trackers-eventos.md).
 
 ## Issues que quedan para el dueño
 
