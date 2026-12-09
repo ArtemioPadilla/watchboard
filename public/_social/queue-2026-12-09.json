@@ -1,0 +1,142 @@
+[
+  {
+    "id": "3e4dfa72-556c-497d-b8e3-7d1937121385",
+    "type": "digest",
+    "voice": "analyst",
+    "tracker": "quantum-theory",
+    "lang": "en",
+    "text": "IBM unveiled Nighthawk r3 on Nov 11: 520 programmable qubits, designed for 10,000 operations. Two chips linked into a 1,040-qubit system are planned for 2027. IBM also reported 99.3% chip-to-chip state-transfer fidelity.",
+    "hashtags": [
+      "#Quantum",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/quantum-theory/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-09T13:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 6 figures found in the quantum-theory data.",
+      "factChecks": [
+        {
+          "claim": "11",
+          "status": "verified",
+          "source": "quantum-theory data"
+        },
+        {
+          "claim": "520",
+          "status": "verified",
+          "source": "quantum-theory data"
+        },
+        {
+          "claim": "10,000",
+          "status": "verified",
+          "source": "quantum-theory data"
+        },
+        {
+          "claim": "1,040",
+          "status": "verified",
+          "source": "quantum-theory data"
+        },
+        {
+          "claim": "2027",
+          "status": "verified",
+          "source": "quantum-theory data"
+        },
+        {
+          "claim": "99.3",
+          "status": "verified",
+          "source": "quantum-theory data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Figures taken verbatim from the tracker digest and the Nov 11 event.",
+        "factChecks": [
+          {
+            "claim": "520 programmable qubits, designed for 10,000 operations",
+            "status": "verified",
+            "source": "quantum-theory digest and event ibm-nighthawk-r3-announced-2026-11-11"
+          },
+          {
+            "claim": "99.3% chip-to-chip state-transfer fidelity",
+            "status": "verified",
+            "source": "quantum-theory digest"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "900954d4-9f53-4cec-9b6f-afbffb9ce569",
+    "type": "digest",
+    "voice": "analyst",
+    "tracker": "ukraine",
+    "lang": "en",
+    "text": "Russian strikes on Dec 2 killed at least 24 across Ukraine, damaging the German embassy and Kyiv opera. Dec 4-5 strikes killed at least 12. Ukraine's General Staff puts Russian casualties at about 1,670,117 as of Dec 6.",
+    "hashtags": [
+      "#Ukraine",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/ukraine/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-09T08:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 3 figures found in the ukraine data.",
+      "factChecks": [
+        {
+          "claim": "24",
+          "status": "verified",
+          "source": "ukraine data"
+        },
+        {
+          "claim": "12",
+          "status": "verified",
+          "source": "ukraine data"
+        },
+        {
+          "claim": "1,670,117",
+          "status": "verified",
+          "source": "ukraine data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Figures match the tracker digest and events; the casualty total is attributed to the Ukrainian General Staff.",
+        "factChecks": [
+          {
+            "claim": "At least 24 killed on Dec 2",
+            "status": "verified",
+            "source": "ukraine event ukraine-russian-strikes-kyiv-kharkiv-dec2-2026"
+          },
+          {
+            "claim": "At least 12 killed Dec 4-5",
+            "status": "verified",
+            "source": "ukraine event ukraine-russian-missile-strike-kyiv-kaniv-dec5-2026"
+          },
+          {
+            "claim": "About 1,670,117 Russian casualties as of Dec 6",
+            "status": "warning",
+            "source": "Ukrainian General Staff figure; Russia does not publish its own"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  }
+]
