@@ -10,7 +10,10 @@ import { join, resolve } from 'node:path';
 // "desaparecidos forzosamente" / "oficiais" for police.
 const ROOT = resolve(import.meta.dirname, '../..');
 const yml = readFileSync(join(ROOT, '.github/workflows/translate-data.yml'), 'utf8');
-const prompt = yml.slice(yml.indexOf('You are the data translator'), yml.indexOf('claude_args:'));
+// The translator's own claude_args, not the first in the file (the quota
+// probe of the extra Spanish run comes earlier).
+const start = yml.indexOf('You are the data translator');
+const prompt = yml.slice(start, yml.indexOf('claude_args:', start));
 
 describe('translate-data.yml prompt', () => {
   it('sets the variant per locale instead of Spanish rules for everyone', () => {

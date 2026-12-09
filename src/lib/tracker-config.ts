@@ -135,6 +135,10 @@ const SeriesSchema = z.object({
 });
 
 // ── Cross-tracker relationship ──
+// An entry `{ slug: X, relation: R }` in tracker T reads "X is T's R": in
+// sheinbaum-presidency, amlo-presidency is the `predecessor`; in the hub
+// israel-palestine, gaza-war is a `component`. Kept in step with the articles
+// trackers share by scripts/ontology/suggest-related.ts (ontology ON-02).
 const RelatedTrackerSchema = z.object({
   slug: z.string(),
   relation: z.enum([
