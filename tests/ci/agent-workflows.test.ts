@@ -27,6 +27,7 @@ interface AgentStep {
   name: string;
   claudeArgs: string;
   prompt: string;
+  allowedBots: string;
 }
 
 /** Lines of the block-or-inline value of `key:` inside a step's text. */
@@ -74,6 +75,7 @@ export function agentSteps(file: string, src: string): AgentStep[] {
       name: (block[0].match(/name:\s*(.*)$/)?.[1] ?? valueOf(block, 'name')).trim(),
       claudeArgs: valueOf(block, 'claude_args'),
       prompt: valueOf(block, 'prompt'),
+      allowedBots: valueOf(block, 'allowed_bots'),
     });
   }
   return steps;
@@ -123,6 +125,23 @@ describe('claude-code-action steps', () => {
       .filter((s) => !inSet(MODEL_PENDING, s))
       .filter((s) => !s.claudeArgs.includes(want))
       .map((s) => `${s.file}:${s.line} ${s.name}: ${s.claudeArgs.slice(0, 80)}`);
+    expect(offenders).toEqual([]);
+  });
+
+  // A workflow that another workflow dispatches with GITHUB_TOKEN runs as
+  // github-actions[bot], and claude-code-action refuses non-human actors
+  // unless allowed_bots names them. The heavy scan's triage step lacked it,
+  // so every light-scan dispatch (#547) failed at "AI triage" (runs
+  // 48114871537 and 48216053348, 2026-12-08/09).
+  it('allow github-actions[bot] in every workflow a bot dispatches', () => {
+    const BOT_DISPATCHED = ['hourly-scan.yml', 'seed-tracker.yml'];
+    const allows = (v: string) =>
+      v.replace(/^["']|["']$/g, '').split(',').map((b) => b.trim().toLowerCase().replace(/\[bot\]$/, '')).some((b) => b === 'github-actions' || b === '*');
+    const offenders = steps
+      .filter((s) => BOT_DISPATCHED.includes(s.file))
+      .filter((s) => !allows(s.allowedBots))
+      .map((s) => `${s.file}:${s.line} ${s.name}`);
+    expect(steps.filter((s) => BOT_DISPATCHED.includes(s.file)).length).toBeGreaterThanOrEqual(4);
     expect(offenders).toEqual([]);
   });
 
