@@ -158,7 +158,7 @@ test.describe('UI language follows the URL', () => {
       await skipTour(page);
       await page.goto('./es/', { waitUntil: 'networkidle' });
       await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-      await expect(page.locator('.command-center-root h1')).toHaveText(/Plataforma de paneles de inteligencia/);
+      await expect(page.locator('.command-center-root h1')).toHaveText(/Contexto verificable después de la alerta/);
       await expect(page.locator('.cc-search-input')).toHaveAttribute('placeholder', /Buscar trackers/);
       await expect(page.getByTestId('locale-suggestion')).toHaveCount(0);
     });
