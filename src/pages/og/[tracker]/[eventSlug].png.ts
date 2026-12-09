@@ -21,6 +21,7 @@ import { eventToSlug } from '../../../lib/event-slug';
 import { eventsWithOgImage } from '../../../lib/og-event-policy';
 import type { TrackerConfig } from '../../../lib/tracker-config';
 import type { FlatEvent } from '../../../lib/timeline-utils';
+import { SATORI_LEGACY_DEFAULTS } from '../../../lib/satori-defaults';
 
 // ── Dimensions ──
 const WIDTH = 1200;
@@ -79,7 +80,7 @@ function el(
   return {
     type: 'div',
     props: {
-      style: { display: 'flex', ...style },
+      style: { ...SATORI_LEGACY_DEFAULTS, ...style },
       children,
     },
   };
