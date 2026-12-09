@@ -48,20 +48,29 @@ jobs:
       - name: Ensure browser for Remotion
         run: cd video && npx remotion browser ensure
 
+      # Which composition publishes (#243). Owner decision V1 (2026-12-09):
+      # a week each — odd ISO weeks the daily brief (WatchboardDaily, 23 s),
+      # even ISO weeks the hook cut (WatchboardDaily-Hook, 18 s), by the
+      # run's UTC date (video/src/select-cut.ts `resolveCut`). The repo
+      # variable VIDEO_CUT still pins one (`hook`, or `daily`/`brief`); unset
+      # alternates. Resolved once here and passed as a concrete VIDEO_CUT to
+      # the render and to the narration, so the voice's lead-in matches the
+      # picture, and recorded in daily-log.json so the cuts can be compared.
+      - name: Choose the cut
+        id: cut
+        env:
+          VIDEO_CUT: ${{ vars.VIDEO_CUT }}
+        run: cd video && npx tsx src/resolve-cut.ts --date "$(date -u +%Y-%m-%d)"
+
       - name: Render video
         id: render
-        # VIDEO_CUT selects which composition publishes (#243). Unset keeps the
-        # daily brief, which is what has gone out every night; `hook` switches
-        # to the hook-first cut. A repository variable rather than a code
-        # change, so the decision is one flip and is reversible in one more.
-        #
         # Exit 78 = nothing new enough to brief (every candidate was shown in
         # the last 14 days or is stale — fetch-breaking.ts). That is a skipped
         # day, not a failure: `skip=true`, and every step below stands down
         # instead of publishing a repeat or the sample data render.ts used to
         # fall back to.
         env:
-          VIDEO_CUT: ${{ vars.VIDEO_CUT }}
+          VIDEO_CUT: ${{ steps.cut.outputs.cut }}
         run: |
           rc=0
           (cd video && npx tsx render.ts) || rc=$?
@@ -150,7 +159,7 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_EN: ${{ vars.ELEVENLABS_VOICE_EN }}
           ELEVENLABS_VOICE_ES: ${{ vars.ELEVENLABS_VOICE_ES }}
-          VIDEO_CUT: ${{ vars.VIDEO_CUT }}
+          VIDEO_CUT: ${{ steps.cut.outputs.cut }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
@@ -168,7 +177,8 @@ jobs:
           [ -n "$SECS" ] && FIT="--video-seconds $SECS"
           # The voice starts on the first slide rather than over the intro;
           # how much intro there is depends on the cut, which the script works
-          # out from VIDEO_CUT above (leadInForCut, mirroring selectCut).
+          # out from VIDEO_CUT above (leadInForCut, mirroring selectCut) — the
+          # cut "Choose the cut" resolved, the same one the render used.
           echo "[narrate] video is ${SECS:-unknown} s, cut ${VIDEO_CUT:-daily}"
           # shellcheck disable=SC2086 # FIT is flag pairs, deliberately split
           npx tsx scripts/narrate-elevenlabs.ts --mode breaking --lang en $FIT --out video/output/narration-en.mp3
@@ -363,55 +373,16 @@ jobs:
       - name: Append to daily-log.json
         if: steps.render.outputs.skip != 'true'
         continue-on-error: true
+        # `cut` and `compositionId` say which cut went out (decision V1), so
+        # the two can be compared later. video/src/daily-log.ts, unit-tested.
+        env:
+          CUT: ${{ steps.cut.outputs.cut }}
+          RUN_ID: ${{ github.run_id }}
         run: |
           DATE=$(date -u +%Y-%m-%d)
-          VIDEO="video/output/watchboard-${DATE}.mp4"
-          NARRATED="video/output/watchboard-${DATE}-narrated-en.mp4"
-          mkdir -p video/state
-          DATE="$DATE" VIDEO="$VIDEO" NARRATED="$NARRATED" RUN_ID="${{ github.run_id }}" node -e "
-            const fs = require('fs');
-            const path = 'video/state/daily-log.json';
-            const date = process.env.DATE;
-            let log = [];
-            try { log = JSON.parse(fs.readFileSync(path, 'utf8')); } catch {}
-            if (!Array.isArray(log)) log = [];
-            if (log.some(e => e.date === date)) {
-              console.log('Daily log already has entry for ' + date + ' — skipping append');
-              process.exit(0);
-            }
-            const breaking = JSON.parse(fs.readFileSync('video/src/data/breaking.json', 'utf8'));
-            const file = process.env.VIDEO;
-            const narrated = process.env.NARRATED;
-            const fileSize = fs.existsSync(file) ? fs.statSync(file).size : null;
-            const narratedSize = fs.existsSync(narrated) ? fs.statSync(narrated).size : null;
-            const items = (breaking.trackers || []).map(t => ({
-              slug: t.slug,
-              name: t.name,
-              icon: t.icon,
-              headline: t.headline,
-              kpiLabel: t.kpiLabel,
-              kpiValue: t.kpiValue,
-              kpiPrefix: t.kpiPrefix,
-              kpiSuffix: t.kpiSuffix,
-              sourceTier: t.sourceTier,
-              sourceLabel: t.sourceLabel,
-              thumbnailUrl: Array.isArray(t.thumbnailUrls) ? t.thumbnailUrls[0] : null,
-            }));
-            log.push({
-              date,
-              renderedAt: new Date().toISOString(),
-              mode: 'breaking',
-              items,
-              file: fileSize ? file : null,
-              fileSizeMb: fileSize ? +(fileSize / 1024 / 1024).toFixed(2) : null,
-              narratedFile: narratedSize ? narrated : null,
-              narratedSizeMb: narratedSize ? +(narratedSize / 1024 / 1024).toFixed(2) : null,
-              runId: process.env.RUN_ID,
-            });
-            log.sort((a, b) => b.date.localeCompare(a.date));
-            fs.writeFileSync(path, JSON.stringify(log, null, 2) + '\n');
-            console.log('Appended ' + date + ' (' + items.length + ' items) to daily-log.json');
-          "
+          npx tsx video/src/daily-log.ts --date "$DATE" --cut "$CUT" --run-id "$RUN_ID" \
+            --video "video/output/watchboard-${DATE}.mp4" \
+            --narrated "video/output/watchboard-${DATE}-narrated-en.mp4"
 
       - name: Commit tracker history + daily log
         id: commit_video_state

@@ -355,6 +355,39 @@ describe('workflows that can stop without anyone noticing', () => {
   });
 });
 
+// Owner decision V1 (2026-12-09, #243): the breaking brief alternates
+// WatchboardDaily and WatchboardDaily-Hook a week each. The cut is resolved
+// once and handed, concrete, to the render, the narration (whose lead-in
+// depends on it) and the daily log; reading vars.VIDEO_CUT in any of those
+// would let them disagree on a hook week.
+describe('daily-video.yml cut alternation', () => {
+  const video = () => {
+    const src = wf('daily-video.yml');
+    return src.slice(0, src.indexOf('\n  video-progress:\n'));
+  };
+  const steps = () => video().split(/\n\s+- name: /);
+  const step = (name: string) => steps().find((s) => s.startsWith(name))!;
+
+  it('resolves the cut before the render, from the variable', () => {
+    const names = steps().map((s) => s.split('\n')[0]);
+    expect(names.indexOf('Choose the cut')).toBeGreaterThan(0);
+    expect(names.indexOf('Choose the cut')).toBeLessThan(names.indexOf('Render video'));
+    expect(step('Choose the cut')).toMatch(/\n\s+id: cut\n/);
+    expect(step('Choose the cut')).toContain('VIDEO_CUT: ${{ vars.VIDEO_CUT }}');
+    expect(step('Choose the cut')).toContain('npx tsx src/resolve-cut.ts');
+  });
+
+  it('renders, narrates and logs the resolved cut, never the raw variable', () => {
+    expect(step('Render video')).toContain('VIDEO_CUT: ${{ steps.cut.outputs.cut }}');
+    expect(step('Generate narration with ElevenLabs')).toContain('VIDEO_CUT: ${{ steps.cut.outputs.cut }}');
+    const log = step('Append to daily-log.json');
+    expect(log).toContain('CUT: ${{ steps.cut.outputs.cut }}');
+    expect(log).toContain('video/src/daily-log.ts');
+    expect(log).toMatch(/--cut "\$CUT"/);
+    expect(video().match(/vars\.VIDEO_CUT/g)).toHaveLength(1);
+  });
+});
+
 // Every scheduled cron must name a locale. The failure this guards against is
 // not a crash: an unmapped cron that defaulted to `es` would translate Spanish
 // again and leave fr or pt frozen, with every page still rendering.

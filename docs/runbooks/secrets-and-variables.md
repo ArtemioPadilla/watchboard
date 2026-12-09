@@ -245,7 +245,7 @@ they are simply switched off.
 | `POSTHOG_PROJECT_ID` | no PostHog numbers in `audience.json` | the numeric project id from PostHog's project settings | metrics-daily |
 | `POSTHOG_API_HOST` | `https://us.posthog.com` | `https://eu.posthog.com` only if the project lives in the EU cloud | metrics-daily |
 | `LIGHT_SCAN_MAX_AGE_MIN` | `60` — the delivery canary alerts when the last light scan is older | `30` once the Worker scheduler (#416) dispatches the light scan; GitHub's own `*/15` cron runs too late and too rarely for 30 | credential-canary (delivery job) |
-| `VIDEO_CUT` | the daily brief — 23s, logo intro, three trackers, outro | `hook` to publish the hook-first cut instead: 18s, opens on a real headline at ~1s, on-screen CTA. Both carry 15.0s of news; the difference is 8.0s of bookend against 3.0s (#243). Breaking brief only — the progress brief has no hook variant | daily-video |
+| `VIDEO_CUT` | **alternates a week each** (decision V1, 9 Dec 2026): odd ISO weeks the daily brief — 23s, logo intro, three trackers, outro; even ISO weeks the hook-first cut — 18s, opens on a real headline at ~1s, on-screen CTA. Both carry 15.0s of news; the difference is 8.0s of bookend against 3.0s (#243). Each day's cut is recorded as `cut` in `video/state/daily-log.json` | nothing while comparing. `hook` or `daily` pins one cut and stops the alternation. Breaking brief only — the progress brief has no hook variant | daily-video |
 
 ---
 
