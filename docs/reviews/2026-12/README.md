@@ -172,7 +172,7 @@ Prioridades: **P0** = sin esto el producto no cumple su promesa; **P1** = confia
   - **Hacer:** generar OG por evento solo para los últimos 30 días o los trackers live, y para el resto apuntar `og:image` a la tarjeta del tracker. Considerar JPEG o WebP.
   - **Hecho cuando:** el log del deploy no muestra "exceeds the allowed size" y el tamaño del artefacto es < 900 MB.
 
-- [ ] **B-02** Renderizar OG en un proceso hijo — S · Depende de B-01 (mismos archivos) · Toca `src/pages/og/[tracker].png.ts:12-70`, `src/lib/og-render-worker.mjs`
+- [x] **B-02** ✅ #562 — Renderizar OG en un proceso hijo — S · Depende de B-01 (mismos archivos) · Toca `src/pages/og/[tracker].png.ts:12-70`, `src/lib/og-render-worker.mjs`
   - **Contexto:** 4 de 131 builds murieron con exit 134 (`malloc(): unaligned tcache chunk`). Los worker threads comparten el heap y no aíslan la corrupción. Causa probable, ver **BX-01**: `og/[tracker].png.ts` descarga hasta 4 miniaturas remotas por tracker y las decodifica con sharp. Si BX-01 elimina los crashes, B-02 pasa a ser opcional.
   - **Hacer:** `child_process.fork` con un pool pequeño y PNG de fallback si el hijo muere.
   - **Hecho cuando:** un test con un SVG que hace crashear al renderizador produce el PNG de fallback y el build completa.
@@ -198,7 +198,7 @@ Prioridades: **P0** = sin esto el producto no cumple su promesa; **P1** = confia
   - **Contexto:** hoy el Worker se despliega a mano y puede divergir del repo.
   - **Hecho cuando:** `POST /cron` sin secret responde 401 y un cambio en `worker/` se despliega solo.
 
-- [ ] **C-04** Decidir X — XS · Depende de **D2** · Toca repo vars, `scripts/notify-social-proposals.ts`
+- [x] **C-04** ✅ #566 (X apagado con historial; falta que el dueño ponga `X_POSTING_ENABLED=false`) — Decidir X — XS · Depende de **D2** · Toca repo vars, `scripts/notify-social-proposals.ts`
   - **Contexto:** 0 tweets desde el 7 de abril, 78 entradas en `pending_review` y 75 propuestas notificadas sin ninguna aprobación. El estado de las credenciales es contradictorio.
   - **Hecho cuando:** o hay tweets publicados, o `X_POSTING_ENABLED` está apagado y las propuestas para X dejan de generarse.
 
@@ -335,7 +335,7 @@ Prioridades: **P0** = sin esto el producto no cumple su promesa; **P1** = confia
   - **Hacer:** incluir todos los trackers; umbral de "sin evento en 45 días" o ≥ 10 runs quietos; `updatePolicy` obligatorio en los trackers nuevos.
   - **Hecho cuando:** un dry-run lista los candidatos de E7-01.
 
-- [ ] **E7-03** Crear trackers para historias grandes ausentes — M · Depende de **D9** · Usar `init-tracker.yml`
+- [x] **E7-03** ✅ decidido "ninguno por ahora"; propuesta de raíz en #565 (`docs/proposals/trackers-scout-raiz.md`) — Crear trackers para historias grandes ausentes — M · Depende de **D9** · Usar `init-tracker.yml`
   - **Candidatos:** ai-crypto-encryption-shock, spain-political-crisis-2026, la CPI de Duterte y el impeachment de Sara Duterte (#396), nvidia/AI-chips (#397/#349). Triar los 20 issues abiertos de Scout (los más viejos son #317 y #318, del 11 de octubre).
   - **Hecho cuando:** los trackers están live con seed, y los issues de Scout están cerrados o etiquetados.
 
@@ -391,11 +391,11 @@ Prioridades: **P0** = sin esto el producto no cumple su promesa; **P1** = confia
 
 Basado en el [informe externo](reports/Watchboard%20crecimiento%20y%20competencia.md). Primero hay que arreglar P, B y C: no tiene sentido traer gente a un producto cuyas alertas llegan 4 h tarde y cuyos KPIs llevan 3 meses viejos.
 
-- [ ] **D-01** Posicionamiento — Depende de **D7**: "el contexto verificable después de la alerta". Reescribir el hero, la meta description y el README. No competir con Liveuamap o DeepState en velocidad.
+- [x] **D-01** ✅ #567 — Posicionamiento — Depende de **D7**: "el contexto verificable después de la alerta". Reescribir el hero, la meta description y el README. No competir con Liveuamap o DeepState en velocidad.
 - [ ] **D-02** Apostar por el español y LatAm: trackers de México (seguridad, Sheinbaum, cárteles) y LatAm al día, en español real. Canales de la región: **WhatsApp Channels, YouTube Shorts y TikTok** (Telegram, Bluesky y X apenas pesan ahí). Los posts de video ya se generan; falta publicarlos en esos canales (los adaptadores de Meta e Instagram ya existen como stub).
-- [ ] **D-03** Preparar el "momento shock": tener plantillas listas para abrir un tracker en menos de 6 h cuando estalle algo grande, porque así despegaron Flightradar24, Liveuamap, OWID y World Monitor. Requiere E7-04 y P-05.
+- [x] **D-03** ✅ #568 — Preparar el "momento shock": tener plantillas listas para abrir un tracker en menos de 6 h cuando estalle algo grande, porque así despegaron Flightradar24, Liveuamap, OWID y World Monitor. Requiere E7-04 y P-05.
 - [ ] **D-04** Lanzamiento en comunidades con texto **escrito a mano**: r/OSINT exige código público y prohíbe textos de IA y marketing, y los borradores de `docs/launch-posts.md` (emoji, "AI-powered") son justo lo que esas reglas eliminan. Show HN con una demo concreta (por ejemplo, la página de latencia de O-01) y no un listado de features.
-- [ ] **D-05** Embeds para periodistas y bloggers (ya existe `embed/[tracker]`): documentarlos y ofrecerlos a medios en español.
+- [ ] **D-05** (licencia: todos los derechos reservados y embeds con permiso, #567; falta ofrecerlos a medios) Embeds para periodistas y bloggers (ya existe `embed/[tracker]`): documentarlos y ofrecerlos a medios en español.
 - [ ] **D-06** Search Console: verificar indexación, enviar los sitemaps y revisar la cobertura de `/es/` después de F-03.
 
 ### Épica H — Higiene (P3)
@@ -480,7 +480,7 @@ Vienen de las auditorías de la 2ª ronda. Cada item remite a la tabla de su aud
 
 #### Épica VT — Votación (decisión) · fuente: [audits/subsistemas.md](audits/subsistemas.md) §3
 
-- [ ] **VT-01** Decidir si se mantiene `/vote` (T-a) — **decisión**
+- [x] **VT-01** ✅ #563 (se mantiene) — Decidir si se mantiene `/vote` (T-a) — **decisión**
   - **Contexto:** 0 votos en su historia. El voto externo probablemente no cuenta porque GitHub ignora el label que pone la URL, y nada enlaza a `/vote`.
   - **Si se mantiene:** T-b, T-d y T-e. **Si no:** borrar la página y el workflow.
 

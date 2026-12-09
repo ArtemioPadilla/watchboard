@@ -283,7 +283,8 @@ jobs:
             if (!me || !me.relatedSlugs.length) { console.log('No related trackers.'); process.exit(0); }
             const lines = me.relatedSlugs.map(s => {
               const r = brief[s];
-              return r ? '- ' + s + ': ' + r.topic : null;
+              const rel = me.relations && me.relations[s] ? ' (' + me.relations[s] + ')' : '';
+              return r ? '- ' + s + rel + ': ' + r.topic : null;
             }).filter(Boolean);
             console.log('SIBLING TRACKERS (do NOT duplicate their events):\n' + lines.join('\n'));
           ")
