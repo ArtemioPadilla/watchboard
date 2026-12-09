@@ -19,7 +19,7 @@
     "source": "iCasualties.org / DoD",
     "contested": false,
     "delta": "20+ years",
-    "deltaNote": "Comprend les États-Unis, le Royaume-Uni, le Canada et les partenaires de l'OTAN",
+    "deltaNote": "Inclut les États-Unis, le Royaume-Uni, le Canada et les partenaires de l'OTAN",
     "trend": "stable",
     "lastUpdated": "2026-03-20T00:00:00Z"
   },
@@ -30,7 +30,7 @@
     "color": "red",
     "source": "UNAMA",
     "contested": true,
-    "contestNote": "Les chiffres antérieurs à 2009 ne sont pas suivis de manière systématique ; le total depuis 2001 pourrait dépasser 70 000",
+    "contestNote": "Les chiffres antérieurs à 2009 n'ont pas été suivis de façon systématique ; le total depuis 2001 pourrait dépasser 70 000",
     "trend": "stable",
     "lastUpdated": "2026-03-20T00:00:00Z"
   },
@@ -41,7 +41,7 @@
     "color": "red",
     "source": "Brown Univ. Costs of War Project",
     "contested": true,
-    "contestNote": "Le gouvernement afghan n'a jamais publié de bilans officiels ; le chiffre inclut l'ANDSF et la police",
+    "contestNote": "Le gouvernement afghan n'a jamais publié de totaux officiels ; le chiffre inclut l'ANDSF et la police",
     "trend": "stable",
     "lastUpdated": "2026-03-20T00:00:00Z"
   },
@@ -52,7 +52,7 @@
     "color": "amber",
     "source": "Brown University Costs of War Project",
     "contested": true,
-    "contestNote": "Comprend les coûts directs de la guerre, la reconstruction et les soins à long terme aux vétérans ; les estimations varient de 1 000 milliards à plus de 2 300 milliards de dollars",
+    "contestNote": "Inclut les coûts directs de la guerre, la reconstruction et les soins de longue durée aux vétérans ; les estimations varient de 1 000 milliards à plus de 2 300 milliards de dollars",
     "trend": "up",
     "lastUpdated": "2026-03-20T00:00:00Z"
   },
@@ -113,7 +113,7 @@
   },
   {
     "id": "afghan-girls-out-of-school",
-    "label": "Afghanes interdites de scolarisation (à partir de la 7e année)",
+    "label": "Filles afghanes privées d'école (7e année et au-delà)",
     "value": "~1.1 million",
     "color": "red",
     "source": "UNESCO 2024",
@@ -136,11 +136,15 @@
       "period": "3d"
     },
     "trend": "up",
-    "lastUpdated": "2026-09-23T18:00:00.000Z"
+    "lastUpdated": "2026-09-23T18:00:00.000Z",
+    "dayCounter": {
+      "from": "startDate",
+      "mode": "daysSince"
+    }
   },
   {
     "id": "ttp-drone-attacks-kp-2026",
-    "label": "Attaques de drones du TTP déjouées dans le Khyber Pakhtunkhwa (2026)",
+    "label": "Attaques de drones du TTP déjouées au Khyber Pakhtunkhwa (2026)",
     "value": "246",
     "color": "red",
     "source": "KP Police / Pakistan Today / Dawn May 4, 2026",
@@ -162,19 +166,19 @@
   },
   {
     "id": "omid-airstrike-killed",
-    "label": "Tués dans la frappe aérienne contre le centre Omid (16 mars 2026)",
+    "label": "Tués dans la frappe aérienne du centre Omid (16 mars 2026)",
     "value": "411",
     "color": "red",
     "source": "Afghan IEA / Al Jazeera",
     "contested": true,
-    "contestNote": "Le Pakistan affirme que le site abritait des militants du TTP ; l'ONU a confirmé plus de 143 morts, le gouvernement afghan a révisé le bilan à 411",
+    "contestNote": "Le Pakistan affirme que le site abritait des militants du TTP ; l'ONU a confirmé plus de 143 morts, le gouvernement afghan a revu le bilan à 411",
     "delta": "Mostly drug rehab patients",
     "trend": "up",
     "lastUpdated": "2026-03-29T00:00:00Z"
   },
   {
     "id": "urumqi-next-round",
-    "label": "Op Ghazab, jour 211 — jour 9 117 ; le Pakistan reprend ses frappes aériennes transfrontalières, les IBO au Baloutchistan font 19 morts",
+    "label": "Opération Ghazab, jour 211 — jour 9 117 ; le Pakistan reprend les frappes aériennes transfrontalières, des opérations au Baloutchistan font 19 morts",
     "value": "Active Escalation — No Ceasefire",
     "color": "red",
     "source": "ISPR / Dawn / Geo News / Daily Pakistan / US News / Amu TV / IANS — September 23, 2026",
@@ -185,7 +189,7 @@
   },
   {
     "id": "pak-op-ghazab-kills",
-    "label": "Talibans tués (selon le Pakistan, op. Ghazab)",
+    "label": "Talibans tués (affirmation du Pakistan, opération Ghazab)",
     "value": "796+",
     "color": "red",
     "source": "Pakistan Information Minister Tarar, Apr 5 2026",
@@ -197,7 +201,7 @@
   },
   {
     "id": "unama-q1-2026-civilian-casualties",
-    "label": "Civils afghans tués — 1er trimestre 2026, conflit Af-Pak (UNAMA)",
+    "label": "Civils afghans tués — conflit Af-Pak, 1er trimestre 2026 (MANUA)",
     "value": "372",
     "color": "red",
     "source": "UNAMA Quarterly Report, published May 12, 2026",
