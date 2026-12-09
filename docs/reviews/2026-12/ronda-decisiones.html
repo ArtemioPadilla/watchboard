@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ronda de decisiones</title>
+<meta name="claude:search" content="Explicación didáctica de lo que se aplicó tras una ronda de decisiones de un proyecto: un mapa del sistema con cada cambio en su etapa, tres fallos silenciosos explicados con antes y después, una lista de tareas pendientes con comandos para copiar, un ejemplo interactivo de normalización de tipos de evento y preguntas abiertas con un botón para copiar las respuestas. Parecido a un informe de cambios o a un acta de seguimiento.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE work: el acta de seguimiento de una ronda de decisiones, para leer de arriba abajo y actuar
+   IDEA el plano de una línea de producción: cada etapa del sistema con los cambios pegados donde ocurren
+   PICTURE la línea del sistema (fuentes → escaneos → nightly → build → sitio → canales) con fichas por cambio
+   COLOUR blanco, tinta #121212, rojo #e3120b para fallos que nadie veía, pizarra #2e6f8e para lo pendiente; noche #10191e
+   TYPE Source Serif 4 600 para títulos + Inter para texto
+   LAYOUT laptop: título y cifras arriba, la línea ancha debajo, secciones en columnas; teléfono: la línea se vuelve vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e8eef1);--mute:light-dark(#4b5459,#a7b4bb);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7db5d0);--panel:light-dark(#e3ecf0,#18262e);--rule:light-dark(#c8d3d8,#2b3b44)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,48px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+h3{font-size:19px;margin-bottom:4px}
+p{margin:8px 0}
+a{color:var(--slate)}
+code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.sec{border-top:1px solid var(--rule)}
+.lede{font-size:18px;max-width:70ch}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:4px 10px;margin-bottom:16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;margin-top:20px;border-top:2px solid var(--ink)}
+.figs div{padding:12px 16px 4px 0;border-right:1px solid var(--rule);margin-right:16px}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font:600 clamp(30px,4vw,42px)/1 "Source Serif 4",Georgia,serif}
+.figs span{font-size:14px;color:var(--mute)}
+.line{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:26px;position:relative}
+.line::before{content:"";position:absolute;left:0;right:0;top:19px;height:3px;background:var(--ink)}
+.st{position:relative}
+.st h3{font-family:Inter,sans-serif;font-size:15px;letter-spacing:0;background:var(--bg);display:inline-block;padding-right:8px;position:relative;line-height:1.2}
+.st h3::before{content:"";display:inline-block;width:14px;height:14px;border:3px solid var(--ink);background:var(--bg);border-radius:50%;margin-right:6px;vertical-align:-2px}
+.st small{display:block;color:var(--mute);font-size:13px;margin:6px 0 8px;min-height:2.6em}
+.chip{display:block;width:100%;text-align:left;font:600 13px/1.25 Inter,sans-serif;padding:7px 8px;margin-bottom:6px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.chip em{display:block;font-style:normal;font-weight:400;opacity:.85}
+.chip.fix{background:var(--red);border-color:var(--red);color:#fff}
+.chip.you{background:transparent;color:var(--ink);border:2px dashed var(--slate)}
+.chip.draft{background:transparent;color:var(--ink);border-color:var(--slate)}
+.chip:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:14px}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border:2px solid var(--ink);background:var(--ink)}
+.legend .l2{background:var(--red);border-color:var(--red)}.legend .l3{background:transparent;border:2px dashed var(--slate)}.legend .l4{background:transparent;border-color:var(--slate)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:12px}
+.fail{border-top:4px solid var(--red);padding-top:12px}
+.fail .big{font:600 40px/1 "Source Serif 4",Georgia,serif;color:var(--red);margin:6px 0}
+.ba{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:4px 10px;font-size:15px;margin-top:8px}
+.ba b{font-size:13px;color:var(--mute);padding-top:2px}
+.grp{margin-top:22px}
+.grp h3{border-bottom:1px solid var(--rule);padding-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-bottom:1px solid var(--rule)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td:first-child{white-space:nowrap;font-weight:600}
+.scroll{overflow-x:auto}
+.todo{display:grid;gap:0}
+.task{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 14px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.task input{width:22px;height:22px;margin-top:3px;accent-color:var(--ink)}
+.task.done h3{text-decoration:line-through;color:var(--mute)}
+.task ol{margin:6px 0 0;padding-left:20px;font-size:15px}
+.cmd{display:flex;gap:8px;align-items:stretch;margin:6px 0}
+.cmd code{flex:1;display:block;padding:8px 10px;font-size:14px}
+.btn{min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px Inter,sans-serif;cursor:pointer}
+.btn.sm{min-height:36px;font-size:13px;padding:0 10px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.toggle{display:inline-flex;border:2px solid var(--ink);margin:10px 0}
+.toggle button{min-height:40px;padding:0 14px;border:0;background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bars{display:grid;gap:4px;margin-top:6px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:14px;background:var(--panel);position:relative}
+.bar .tr i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar.v .tr i{background:var(--red)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar span{overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px}
+.q{margin-top:18px;background:var(--panel);padding:16px}
+.opt{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:10px 12px;border:1px solid var(--rule);background:var(--bg);margin-top:8px;cursor:pointer;font-size:15px}
+.opt input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink)}
+.opt:has(input:checked){border:2px solid var(--ink);padding:9px 11px}
+.rec{font-size:13px;font-weight:600;color:var(--slate);white-space:nowrap}
+pre{background:var(--panel);padding:14px;font-size:14px;white-space:pre-wrap;overflow-x:auto;min-height:100px}
+.toast{font-size:14px;color:var(--mute);min-height:20px;display:inline-block;margin-left:8px}
+.mute{color:var(--mute);font-size:14px}
+@media(max-width:900px){.line{grid-template-columns:repeat(3,minmax(0,1fr))}.line::before{display:none}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.line{grid-template-columns:minmax(0,1fr);border-left:3px solid var(--ink);padding-left:14px}.st small{min-height:0}.cols{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.8em}td:first-child{white-space:normal}.ba{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="tab">Watchboard · 9 de diciembre de 2026</div>
+  <h1>Tus 33 respuestas ya están en el sistema; faltan tus credenciales para encenderlo todo</h1>
+  <p class="lede">Doce PRs mergeados y desplegados, uno en borrador que espera tu token, y tres fallos que nadie veía corregidos por el camino. Abajo está cada cambio en la etapa del sistema donde vive; toca una ficha para leer el detalle.</p>
+  <div class="figs">
+    <div><b>12</b><span>PRs mergeados y en producción</span></div>
+    <div><b>3</b><span>fallos silenciosos corregidos</span></div>
+    <div><b>8</b><span>tareas que solo puedes hacer tú</span></div>
+    <div><b>3</b><span>preguntas abiertas (O3, licencia, propuestas)</span></div>
+  </div>
+  <div class="line" id="line"></div>
+  <div class="legend"><span><i></i>Hecho</span><span><i class="l2"></i>Fallo silencioso corregido</span><span><i class="l4"></i>Borrador, espera algo</span><span><i class="l3"></i>Te toca a ti</span></div>
+</div></header>
+
+<section class="band sec" id="fallos"><div class="wrap">
+  <h2>Tres fallos que reportaban éxito</h2>
+  <p class="mute" style="max-width:72ch">El patrón de siempre en este repo: el paso sale en verde y el trabajo no ocurre. Ninguno estaba en el plan; aparecieron al aplicar tus decisiones.</p>
+  <div class="three">
+    <div class="fail" id="d-f1"><h3>El heavy scan bajo demanda nunca arrancó</h3><div class="big">0 de cada run</div>
+      <div class="ba"><b>Antes</b><span>Desde #547 el light scan dispara el heavy scan, pero el paso de triage rechazaba al bot de GitHub como actor ("non-human actor"). Solo pasaban los runs programados cada 6 h.</span><b>Ahora</b><span>El triage acepta <code>github-actions[bot]</code> (#560) y un test falla si vuelve a faltar.</span></div></div>
+    <div class="fail" id="d-f2"><h3>El nightly se saltó todos los trackers diarios</h3><div class="big">17 saltados</div>
+      <div class="ba"><b>Antes</b><span>Contaba días enteros desde el último run. GitHub arranca el cron de las 14:00 con horas de retraso: el 9 de diciembre corrió 21 h después del anterior y "0 días" no alcanzaba. Saltó gaza-war y ukraine-war.</span><b>Ahora</b><span>Basta con intervalo × 24 − 12 horas (#568).</span></div></div>
+    <div class="fail" id="d-f3"><h3>Zod 4 habría aceptado datos rotos</h3><div class="big">valid=true</div>
+      <div class="ba"><b>Antes</b><span>Con zod 4 sin adaptar, el validador del nightly reventaba antes de escribir el conteo de errores; el paso leía "0 errores" y commiteaba datos inválidos.</span><b>Ahora</b><span>Lee <code>.issues</code> en cinco workflows y un test vigila que nadie vuelva a usar <code>.errors</code> (#571).</span></div></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="cambios"><div class="wrap">
+  <h2>Qué cambió, por qué y dónde verlo</h2>
+  <div id="groups"></div>
+</div></section>
+
+<section class="band sec" id="tuyo"><div class="wrap">
+  <h2>Tu lista: ocho cosas que solo tú puedes hacer</h2>
+  <p class="mute">Marca cada una al terminarla; se guarda en este navegador. Los comandos tienen botón de copiar.</p>
+  <div class="todo" id="todo"></div>
+</div></section>
+
+<section class="band sec" id="o3"><div class="wrap">
+  <h2>O3, con tus propios datos: 302 tipos de evento que deberían ser unos 20</h2>
+  <div class="cols">
+    <div>
+      <p>Cada evento lleva un <b>tipo</b> que el modelo escribe libremente. Hoy hay <b>302 distintos</b> en 20,939 eventos y <b>112</b> aparecen menos de 5 veces. "diplomatic" y "diplomacy" son dos tipos aunque digan lo mismo; "economic", "econ", "economy" y "economics" son cuatro.</p>
+      <p>Consecuencia: no se puede pedir "todos los eventos militares de todos los trackers", los conteos por tipo mienten y cada tracker pinta sus categorías a su manera.</p>
+      <p><b>Normalizar</b> no borra nada: el texto original se queda y se añade un campo con el tipo de una lista fija. <b>Dejarlo libre</b> es seguir como hoy.</p>
+    </div>
+    <div>
+      <div class="toggle" role="group" aria-label="Vista de tipos"><button type="button" id="vRaw" aria-pressed="true">Libre (hoy)</button><button type="button" id="vNorm" aria-pressed="false">Normalizado</button></div>
+      <div class="bars" id="bars"></div>
+      <p class="mute" id="barsNote"></p>
+    </div>
+  </div>
+  <div class="q">
+    <h3>¿Normalizamos los tipos de evento conservando el texto original (ON-01)?</h3>
+    <label class="opt"><input type="radio" name="o3" value="0"><span>Sí, normalizar y conservar el original <span class="rec">· recomendada</span></span></label>
+    <label class="opt"><input type="radio" name="o3" value="1"><span>No, dejarlo libre</span></label>
+    <label class="opt"><input type="radio" name="o3" value="2"><span>Primero muéstrame la lista de unos 20 tipos propuesta</span></label>
+  </div>
+</div></section>
+
+<section class="band sec" id="licencia"><div class="wrap">
+  <div class="cols">
+    <div>
+      <h2>Una tensión en la licencia</h2>
+      <p>Elegiste datos y textos con todos los derechos reservados y embeds solo con permiso. Ya está así en <code>LICENSE-DATA.md</code>, en <code>/embeds/</code> y en la API.</p>
+      <p>El choque: D-05 quería ofrecer los embeds a medios en español. Si cada medio tiene que abrir un issue y esperar, casi ninguno lo hará. Un embed es una tarjeta con tu marca y un enlace de vuelta: es tráfico, no copia de datos.</p>
+    </div>
+    <div class="q" style="margin-top:0">
+      <h3>¿Cómo quedan los embeds?</h3>
+      <label class="opt"><input type="radio" name="li" value="0"><span>Embeds libres con atribución y enlace intactos; datos y textos siguen reservados <span class="rec">· recomendada</span></span></label>
+      <label class="opt"><input type="radio" name="li" value="1"><span>Mantener el permiso para cada embed</span></label>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec" id="propuestas"><div class="wrap">
+  <h2>Tres propuestas esperan tu lectura</h2>
+  <p class="mute">Están en <code>docs/proposals/</code> (#565). Cada una empieza por la recomendación.</p>
+  <div class="three" id="props"></div>
+</div></section>
+
+<section class="band sec" id="salida"><div class="wrap">
+  <h2>Tus respuestas, listas para pegar</h2>
+  <button class="btn" id="copyAll" type="button">Copiar mis respuestas</button><span class="toast" id="toast" role="status"></span>
+  <pre id="out"></pre>
+  <p class="mute">Datos del repo y de los runs de Actions del 9 de diciembre de 2026. Cuando crees el token S1, dímelo y mergeo #569 siguiendo su rollout.</p>
+</div></section>
+
+<script>
+{
+const ST=[
+ {t:'Fuentes',s:'RSS, Bluesky, Telegram, GDACS',c:[]},
+ {t:'Light scan',s:'cada 15 min, sin IA',c:[['you','S1 token del scheduler','hoy corre 3–4 de 96 turnos','t-s1'],['draft','#569 state fuera de main','espera S1','g-adr5']]},
+ {t:'Heavy scan',s:'triage y actualización con IA',c:[['fix','#560 triage aceptaba solo humanos','fallo 1','d-f1'],['done','#566 60/180 min, 10 al día','HD','g-hd'],['done','#568 plantillas shock','D3','g-shock']]},
+ {t:'Nightly',s:'investigación diaria con IA',c:[['fix','#568 elegibilidad por horas','fallo 2','d-f2'],['fix','#571 zod 4 sin falsos verdes','fallo 3','d-f3'],['done','#566 run extra de español','TR','g-tr'],['done','#564 relación en el prompt','ON-02','g-onto']]},
+ {t:'Build y deploy',s:'sitio estático en Pages',c:[['done','#562 OG en proceso hijo','B-02','g-og'],['done','#570 #572 React 7, satori 0.64','DP','g-deps']]},
+ {t:'Sitio y canales',s:'web, API, Telegram, Bluesky, video',c:[['done','#567 posicionamiento y licencia','D7, LI','g-pos'],['done','#563 /vote se mantiene','VT','g-vote'],['done','#561 papua activo','P1','g-papua'],['done','#566 X apagado, video alterno','D2, V1','g-x'],['you','Perfil de Bluesky','C6','t-c6']]}
+];
+document.getElementById('line').innerHTML=ST.map(s=>`<div class="st"><h3>${s.t}</h3><small>${s.s}</small>${s.c.map(c=>`<button type="button" class="chip ${c[0]}" data-go="${c[3]}">${c[1]}<em>${c[2]}</em></button>`).join('')}</div>`).join('');
+const G=[
+ {h:'Sitio y producto',r:[
+  ['#567','Posicionamiento: "Verifiable context after the alert" / "Contexto verificable después de la alerta" en las 4 home, el tour, la tarjeta OG y el README.','D7','<a href="https://watchboard.dev/es/">watchboard.dev/es/</a>','g-pos'],
+  ['#567','LICENSE-DATA.md: código MIT; datos y textos con todos los derechos reservados; embeds con permiso (plantilla de issue y etiqueta embed-request); campo license en la API.','LI','<a href="https://watchboard.dev/embeds/">/embeds/</a>',''],
+  ['#563','/vote cuenta votos de cualquiera, sin depender del label; no hace commits vacíos; enlazada en footer, home e hilo semanal.','VT','<a href="https://watchboard.dev/vote/">/vote/</a>','g-vote'],
+  ['#561','papua-riots-2026 pasa de borrador a activo y se publicó.','P1','<a href="https://watchboard.dev/papua-riots-2026/">/papua-riots-2026/</a>','g-papua']]},
+ {h:'Escaneos y nightly',r:[
+  ['#566','Heavy scan cada 60 min si hay algo fuerte, 180 min si no, hasta 10 al día (antes 90/300/6).','HD','Actions → hourly-scan','g-hd'],
+  ['#566','Run extra de español los miércoles, solo si la cuota está por debajo de 70 %.','TR','Actions → translate-data','g-tr'],
+  ['#568','Plantillas de guerra, desastre, elección y crisis política; aprobar un borrador es un comando; el nightly elige por horas.','D3','docs/runbooks/shock-tracker.md','g-shock']]},
+ {h:'Canales',r:[
+  ['#566','X apagado: el nightly sigue generando propuestas como historial y ya no se anuncian en el chat. Resumen con scripts/social-proposal-history.ts.','D2','Falta tu variable','g-x'],
+  ['#566','Video alterno: brief de 23 s en semanas ISO impares, hook de 18 s en pares; el corte queda en daily-log.json.','V1','/videos/','']]},
+ {h:'Ontología',r:[
+  ['#564','63 pares de trackers enlazados con relaciones tipadas (component, parallel, predecessor, context) en 41 trackers, de forma automática, con auditoría y --revert. Lista "Trackers relacionados" en el dashboard.','ON-02, O5','<a href="https://watchboard.dev/gaza-war/">/gaza-war/</a>','g-onto'],
+  ['#573','El prompt del nightly ve la relación, por ejemplo "gaza-war (component)".','ON-02','update-data.yml','']]},
+ {h:'Mantenimiento',r:[
+  ['#562','Las imágenes OG se generan en procesos hijo: un crash nativo ya no tumba el build. Primer deploy: 0 fallbacks.','B-02','log del deploy','g-og'],
+  ['#570 #571 #572','@astrojs/react 7, zod 4 y satori 0.64, cada uno con build completo. #300 cerrado.','DP','package.json','g-deps'],
+  ['#569','Borrador: el state del light scan sale de la historia de main a tres ramas state/*. Con S1 serían ~100 commits más al día.','A5','Espera S1','g-adr5']]}
+];
+document.getElementById('groups').innerHTML=G.map(g=>`<div class="grp"><h3>${g.h}</h3><div class="scroll"><table><thead><tr><th>PR</th><th>Qué cambió</th><th>Tu decisión</th><th>Dónde verlo</th></tr></thead><tbody>${g.r.map(r=>`<tr${r[4]?` id="${r[4]}"`:''}><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div></div>`).join('');
+const T=[
+ {id:'t-s1',h:'S1 · Token del scheduler (lo más urgente)',p:'Sin él, el light scan corre 3 o 4 veces al día en lugar de 96.',s:['GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.','Solo el repo watchboard, permiso Actions: Read and write, 90 días.','En la carpeta worker/ del repo:'],c:'npx wrangler secret put GITHUB_DISPATCH_TOKEN',after:'Después avísame y mergeo #569.'},
+ {id:'t-s2',h:'S2 · ID de cuenta de Cloudflare',p:'Para que CI despliegue el Worker solo.',s:['Cloudflare → Workers: copia el Account ID de la columna derecha.'],c:'gh secret set CLOUDFLARE_ACCOUNT_ID'},
+ {id:'t-s3',h:'S3 · Secreto de alertas en vivo (después de S2)',p:'Quita unas 3 h de retraso al panel de alertas.',s:['Genera un valor y ponlo igual en los dos sitios:'],c:'openssl rand -hex 32',c2:'npx wrangler secret put ALERTS_SECRET && gh secret set ALERTS_SECRET'},
+ {id:'t-m1',h:'M1 · Secretos de métricas',p:'GitHub borra el tráfico después de 14 días; cada día sin token se pierde.',s:['TRAFFIC_TOKEN: PAT fine-grained con Administration: read.','POSTHOG_PERSONAL_API_KEY como secreto y POSTHOG_PROJECT_ID como variable.'],c:'gh secret set TRAFFIC_TOKEN'},
+ {id:'t-x',h:'Apagar X: una variable',p:'El código ya está; el proxy de mi sesión no puede cambiar variables.',s:['Settings → Secrets and variables → Actions → Variables → X_POSTING_ENABLED = false.','Luego cierra #440.'],c:'gh variable set X_POSTING_ENABLED --body false'},
+ {id:'t-c6',h:'C6 · Perfil de Bluesky',p:'Nombre visible, bio que diga que es automatizada y banner.',s:['En la app: Editar perfil. La propuesta de bio está en el artefacto anterior "Decisiones de Watchboard".']},
+ {id:'t-a1',h:'A1 · Search Console y Bing',p:'Sin esto no sabemos qué busca la gente que llega.',s:['Search Console → propiedad de dominio watchboard.dev → registro TXT en el DNS.','Enviar sitemap-index.xml. Bing Webmaster → importar desde Search Console.']},
+ {id:'t-k1',h:'K1 · Auditar el KV de la newsletter (después de S2)',p:'Cuenta las claves sin imprimir ningún correo.',s:['Actions → kv-newsletter-audit → Run workflow.'],c:'gh workflow run kv-newsletter-audit.yml'}
+];
+const KEY='watchboard-ronda-v1';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const cmd=(c,k)=>c?`<div class="cmd"><code id="${k}">${c}</code><button class="btn sm ghost" type="button" data-copy="${k}">Copiar</button></div>`:'';
+document.getElementById('todo').innerHTML=T.map(t=>`<div class="task" id="${t.id}"><input type="checkbox" id="${t.id}-cb" aria-label="${t.h}"><div><h3>${t.h}</h3><p class="mute" style="margin:2px 0">${t.p}</p><ol>${t.s.map(x=>`<li>${x}</li>`).join('')}</ol>${cmd(t.c,t.id+'-c')}${cmd(t.c2,t.id+'-c2')}${t.after?`<p class="mute">${t.after}</p>`:''}</div></div>`).join('');
+const RAW=[['military',3460],['political',3239],['diplomatic',2906],['economic',981],['humanitarian',889],['legal',446],['diplomacy',237],['military-op',63],['humanitarian-response',31],['legal-political',25],['econ',17],['economy',9],['economic-impact',6],['economics',1],['kinetic',1],['raid',1],['clashes',1],['civilian_casualties',1]];
+const NORM=[['military',3529,'military + military-op + kinetic + raid + clashes + 3 más'],['political',3239,'political'],['diplomatic',3143,'diplomatic + diplomacy'],['economic',1014,'economic + econ + economy + economic-impact + economics'],['humanitarian',922,'humanitarian + humanitarian-response + 2 más'],['legal',471,'legal + legal-political']];
+let view='raw';
+const drawBars=()=>{const rows=view==='raw'?RAW:NORM;const max=3529;
+ document.getElementById('bars').innerHTML=rows.map(r=>`<div class="bar${view==='raw'&&['diplomacy','military-op','humanitarian-response','legal-political','econ','economy','economic-impact','economics','kinetic','raid','clashes','civilian_casualties'].includes(r[0])?' v':''}"><span title="${r[2]||''}">${r[0]}</span><div class="tr"><i style="width:${Math.max(.4,100*r[1]/max)}%"></i></div><b>${r[1].toLocaleString('es-MX')}</b></div>`).join('');
+ document.getElementById('barsNote').textContent=view==='raw'?'18 de los 302 tipos reales. En rojo, variantes que significan lo mismo que otro tipo.':'Los mismos 18 tipos quedan en 6. Ejemplo con seis familias; el vocabulario completo tendría unos 20.';
+ document.getElementById('vRaw').setAttribute('aria-pressed',view==='raw');document.getElementById('vNorm').setAttribute('aria-pressed',view!=='raw')};
+document.getElementById('vRaw').addEventListener('click',()=>{view='raw';drawBars()});
+document.getElementById('vNorm').addEventListener('click',()=>{view='norm';drawBars()});
+drawBars();
+const P=[
+ {k:'nl',h:'Newsletter',r:'Las claves guardadas nunca dieron doble opt-in ni vieron un aviso de privacidad. No escribirles: relanzar con doble opt-in, anunciarlo en el sitio, Telegram y Bluesky, y borrar las claves 30 días después.',f:'newsletter.md',o:['Relanzar con doble opt-in (recomendada)','Escribirles una vez pidiendo confirmación','Aún no']},
+ {k:'vid',h:'Herramientas de video',r:'Seguir con Remotion. Primero subtítulos quemados con los tiempos que ya da ElevenLabs (la mayoría ve sin sonido), luego medir la alternancia brief/hook y un corte en español.',f:'video-tools.md',o:['Empezar por subtítulos quemados (recomendada)','Primero el corte en español','Aún no']},
+ {k:'sc',h:'Scout: solución de raíz',r:'Ninguna de 26 propuestas desde octubre llegó a tracker. Una sola cola: integrar en un tracker existente, borrador dentro de un presupuesto semanal ligado a la cuota, o expirar. De los 20 issues: 13 se integran, 4 a la cola, 2 se cierran, 1 duplicado.',f:'trackers-scout-raiz.md',o:['Implementar la cola y migrar los 20 issues (recomendada)','Solo migrar los 20 issues','Aún no']}
+];
+document.getElementById('props').innerHTML=P.map(p=>`<div class="fail" style="border-color:var(--slate)"><h3>${p.h}</h3><p style="font-size:15px">${p.r}</p><p class="mute"><code>docs/proposals/${p.f}</code></p>${p.o.map((o,i)=>`<label class="opt"><input type="radio" name="${p.k}" value="${i}"><span>${o}</span></label>`).join('')}</div>`).join('');
+const RAD={o3:['Normalizar conservando el original','Dejarlo libre','Mostrarme primero la lista de tipos'],li:['Embeds libres con atribución; datos y textos reservados','Mantener el permiso por embed'],nl:P[0].o,vid:P[1].o,sc:P[2].o};
+const LBL={o3:'O3 tipos de evento',li:'Licencia de embeds',nl:'Propuesta newsletter',vid:'Propuesta video',sc:'Propuesta Scout'};
+const text=()=>{const L=['Mis respuestas (ronda del 9 de diciembre):',''];for(const k in RAD){L.push(`${LBL[k]}: ${st[k]!=null?RAD[k][st[k]].replace(' (recomendada)',''):'sin decidir'}`)}L.push('');L.push('Hecho de mi lista: '+(T.filter(t=>st[t.id]).map(t=>t.h.split(' · ')[0].split(':')[0]).join(', ')||'nada todavía'));const p=T.filter(t=>!st[t.id]).map(t=>t.h.split(' · ')[0].split(':')[0]);if(p.length)L.push('Pendiente: '+p.join(', '));return L.join('\n')};
+const render=()=>{document.getElementById('out').textContent=text();for(const t of T){const cb=document.getElementById(t.id+'-cb');cb.checked=!!st[t.id];document.getElementById(t.id).classList.toggle('done',!!st[t.id])}for(const k in RAD){if(st[k]!=null){const el=document.querySelector(`input[name="${k}"][value="${st[k]}"]`);if(el)el.checked=true}}};
+document.addEventListener('change',e=>{const t=e.target;if(t.type==='checkbox'&&t.id.endsWith('-cb')){st[t.id.slice(0,-3)]=t.checked}else if(t.type==='radio'){st[t.name]=+t.value}save();render()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const v=document.getElementById(b.dataset.copy).textContent;navigator.clipboard.writeText(v).then(()=>{b.textContent='Copiado'},()=>{b.textContent='Selecciónalo'})}
+ const g=e.target.closest('[data-go]');if(g){const el=document.getElementById(g.dataset.go);if(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});el.style.outline='3px solid var(--slate)';setTimeout(()=>{el.style.outline=''},1600)}}});
+document.getElementById('copyAll').addEventListener('click',()=>{const el=document.getElementById('toast');navigator.clipboard.writeText(text()).then(()=>{el.textContent='Copiado.'},()=>{el.textContent='No se pudo copiar: selecciona el texto de abajo.'})});
+render();
+}
+</script>
+</body>
+</html>
