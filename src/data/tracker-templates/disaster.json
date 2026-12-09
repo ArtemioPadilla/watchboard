@@ -1,0 +1,88 @@
+{
+  "kind": "disaster",
+  "version": 1,
+  "label": "Natural disaster",
+  "summary": "A sudden natural hazard (earthquake, cyclone, flood, wildfire, eruption, tsunami): impact, casualties, response, aid and reconstruction.",
+  "fill": [
+    { "path": "name", "hint": "Full tracker name, e.g. \"Colombia Earthquake 2026 Tracker\"" },
+    { "path": "shortName", "hint": "Two or three words, e.g. \"Colombia Earthquake\"" },
+    { "path": "description", "hint": "1-2 sentences: the hazard, its magnitude or category, where and when it struck" },
+    { "path": "region", "hint": "One RegionSchema value (src/lib/tracker-config.ts)" },
+    { "path": "country", "hint": "ISO 3166-1 alpha-2 code of the most affected country" },
+    { "path": "map.bounds", "hint": "Real bounds of the affected area" },
+    { "path": "map.center", "hint": "Epicentre, landfall point or centre of the affected area (lon, lat)" },
+    { "path": "globe.cameraPresets", "hint": "4-6 presets at real coordinates: an overview, the epicentre or landfall, and the worst-hit towns" },
+    { "path": "ai.systemPrompt", "hint": "Replace the FILL line with the hazard, place and date; name the national disaster agency and the topic's tier 1 and tier 2 sources" },
+    { "path": "ai.searchContext", "hint": "A concise search query naming the hazard, place and month" },
+    { "path": "ai.coordValidation", "hint": "map.bounds widened by about one degree on each side" }
+  ],
+  "kpis": [
+    { "id": "days-since-impact", "label": "Day of Response", "color": "amber", "hint": "Calendar arithmetic from startDate; written by the scaffold", "dayCounter": { "from": "startDate" } },
+    { "id": "deaths", "label": "Deaths", "color": "red", "hint": "Confirmed deaths from the national disaster agency or a tier 1-2 outlet; contested while counts diverge" },
+    { "id": "injured", "label": "Injured", "color": "red", "hint": "Injured, same sourcing as deaths" },
+    { "id": "missing", "label": "Missing", "color": "amber", "hint": "Missing persons, official count" },
+    { "id": "displaced", "label": "Displaced / In Shelters", "color": "amber", "hint": "People in shelters or displaced (disaster agency, IOM, OCHA)" },
+    { "id": "affected", "label": "People Affected", "color": "blue", "hint": "Total affected population (OCHA, IFRC)" },
+    { "id": "aid-pledged", "label": "Aid Pledged", "color": "green", "hint": "International aid pledged, with currency (OCHA FTS, donor governments)" }
+  ],
+  "searchContextHints": [
+    "<hazard> <place> death toll",
+    "<place> <hazard> rescue shelters",
+    "<place> <hazard> OCHA situation report",
+    "<hazard> <place> aid reconstruction"
+  ],
+  "tracker": {
+    "slug": "template-disaster",
+    "name": "FILL: tracker name",
+    "shortName": "FILL: short name",
+    "description": "FILL: the hazard, its magnitude or category, where and when it struck.",
+    "icon": "🌋",
+    "color": "#d35400",
+    "status": "draft",
+    "temporal": "live",
+    "trackerType": "factual",
+    "tone": "alert",
+    "domain": "disaster",
+    "startDate": "2026-01-01",
+    "eraLabel": "Response & Reconstruction",
+    "sections": ["hero", "kpis", "timeline", "map", "casualties", "economic", "claims", "political"],
+    "map": {
+      "enabled": true,
+      "bounds": { "lonMin": -180, "lonMax": 180, "latMin": -90, "latMax": 90 },
+      "center": { "lon": 0, "lat": 0 },
+      "categories": [
+        { "id": "impact-zone", "label": "Impact / Damage Zones", "color": "#e74c3c" },
+        { "id": "shelter", "label": "Emergency Shelters", "color": "#3498db" },
+        { "id": "aid-distribution", "label": "Aid Distribution", "color": "#27ae60" },
+        { "id": "infrastructure", "label": "Damaged Infrastructure", "color": "#9b59b6" },
+        { "id": "hazard", "label": "Aftershocks / Hazard Extent", "color": "#f39c12" }
+      ]
+    },
+    "globe": {
+      "enabled": true,
+      "layout": "disaster",
+      "cameraPresets": {
+        "overview": { "lon": 0, "lat": 0, "alt": 700000, "pitch": -90, "heading": 0, "label": "FILL: affected area overview" }
+      }
+    },
+    "navSections": [
+      { "id": "sec-timeline", "label": "Timeline" },
+      { "id": "sec-map", "label": "Map" },
+      { "id": "sec-humanitarian", "label": "Humanitarian" },
+      { "id": "sec-economic", "label": "Economic" },
+      { "id": "sec-contested", "label": "Contested" },
+      { "id": "sec-political", "label": "Political" }
+    ],
+    "politicalAvatars": ["gov", "disaster-agency", "military", "ngo", "intl", "other"],
+    "eventTypes": ["hazard", "humanitarian", "infrastructure", "political", "economic"],
+    "ai": {
+      "systemPrompt": "You are a disaster response analyst updating a live disaster tracker.\nFILL: name the hazard, its magnitude or category, the place and the date it struck.\nToday's date is {{today}}. You have access to web search to find the latest information.\nCRITICAL: Your entire response must be ONLY a raw JSON array or object — no markdown, no code fences, no prose, no explanation before or after.\nEvery item must have an \"id\" field (lowercase_snake_case).\n\nSource tiers follow the fixed table in src/lib/source-tiers.ts: tier 1 only for official/primary sources (national disaster agency, government, USGS, GDACS), tier 2 for major outlets, tier 3 for institutions (OCHA, IFRC, WHO, World Bank), tier 4 for social media and aggregators.\n\nKey topics to monitor: deaths, injured and missing counts by area, search and rescue, secondary hazards (aftershocks, flooding, landslides), shelters and displacement, damage to homes, hospitals, roads and power, aid pledges and delivery, and the political response.\n\nOnly include information you can verify through search results. Do not fabricate data.\nEarly casualty counts move fast and disagree: name the reporting body and mark figures contested when sources diverge.",
+      "searchContext": "FILL: hazard, place and month",
+      "enabledSections": ["kpis", "timeline", "mapPoints", "casualties", "econ", "claims", "political"],
+      "coordValidation": { "lonMin": -180, "lonMax": 180, "latMin": -90, "latMax": 90 },
+      "updateIntervalDays": 1,
+      "updatePolicy": { "escalation": [1, 1, 1, 1, 1, 3, 7, 14, 30], "quietThreshold": 0 },
+      "backfillTargets": { "timeline": 15, "mapPoints": 15, "claims": 6, "political": 6, "casualties": 6, "econ": 4, "kpis": 6 }
+    }
+  }
+}
