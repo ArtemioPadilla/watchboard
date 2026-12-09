@@ -22,6 +22,7 @@ import SourceLegend from './SourceLegend.astro';
 import EmbedModal from './EmbedModal.astro';
 import Footer from './Footer.astro';
 import GeoBreadcrumb from './GeoBreadcrumb.astro';
+import RelatedTrackers from './RelatedTrackers.astro';
 
 import TimelineSectionLoader from '../islands/TimelineSectionLoader';
 import IntelMapLoader from '../islands/IntelMapLoader';
@@ -211,6 +212,7 @@ const faqSchema = isEnglish ? {
         </div>
       </div>
 
+      <RelatedTrackers config={config} locale={locale} basePath={basePath} />
       {isEnglish && <EmbedModal trackerSlug={config.slug} trackerName={config.shortName} />}
       <SourceLegend />
     </main>

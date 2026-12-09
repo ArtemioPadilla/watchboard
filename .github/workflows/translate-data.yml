@@ -14,10 +14,18 @@ on:
   # near it. Splitting the three locales across three days means one run is one
   # locale's worth of quota rather than three, and a day that fails loses that
   # locale for a week instead of taking the other two down with it.
+  #
+  # Wednesday is an EXTRA Spanish run (owner decision TR, 2026-12-09: Spanish
+  # is the locale that matters and the one furthest behind — 22 trackers, a
+  # median 234 days). It only exists to use spare quota, so it runs only when
+  # a one-turn probe shows the Max window under 70% (scripts/metrics/quota.ts
+  # `headroom`); otherwise it stops with a notice and Sunday's run is the one
+  # that counts. Same plan, same validation, same commit path as every run.
   schedule:
-    - cron: '0 22 * * 0'  # Sunday   — es
-    - cron: '0 22 * * 2'  # Tuesday  — fr
-    - cron: '0 22 * * 4'  # Thursday — pt
+    - cron: '0 22 * * 0'  # Sunday    — es
+    - cron: '0 22 * * 2'  # Tuesday   — fr
+    - cron: '0 22 * * 3'  # Wednesday — es, extra, only with quota headroom
+    - cron: '0 22 * * 4'  # Thursday  — pt
   workflow_dispatch:
     inputs:
       tracker_slug:
@@ -84,10 +92,13 @@ jobs:
           # the locale. Defaulting to `es` here instead would have translated
           # Spanish three times a week and left fr and pt frozen — silently,
           # because every page still renders.
+          # `optional=true` marks the run that must find quota headroom first.
+          OPTIONAL=false
           if [ -z "$LOCALE" ]; then
             case "$EVENT_SCHEDULE" in
               '0 22 * * 0') LOCALE=es ;;
               '0 22 * * 2') LOCALE=fr ;;
+              '0 22 * * 3') LOCALE=es; OPTIONAL=true ;;
               '0 22 * * 4') LOCALE=pt ;;
               '') LOCALE=es ;;  # dispatch with the input left blank
               *)
@@ -96,7 +107,8 @@ jobs:
                 ;;
             esac
           fi
-          echo "Locale for this run: $LOCALE (event: $EVENT_NAME)"
+          echo "Locale for this run: $LOCALE (event: $EVENT_NAME, optional: $OPTIONAL)"
+          echo "optional=$OPTIONAL" >> "$GITHUB_OUTPUT"
 
           if [ "$SLUG" != "all" ]; then
             # Manual trigger for a specific tracker
@@ -131,6 +143,34 @@ jobs:
             echo "Trackers to translate: $SLUGS"
           fi
 
+      # ── Quota headroom for the optional run (decision TR) ──
+      # The same one-turn probe as the nightly's quota guard, same model
+      # expression (plans can carry per-model weekly windows). Only the
+      # Wednesday run asks; the weekly runs keep their slot whatever the quota.
+      - name: Quota probe
+        id: quota_probe
+        if: steps.resolve.outputs.optional == 'true' && steps.resolve.outputs.slugs != ''
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: "--max-turns 3 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
+          prompt: 'Reply with exactly: ok'
+
+      # Fails closed: ≥ 70% of the Max window, the warning band without a
+      # figure, a rejected session or no reading at all mean `proceed=false`,
+      # a ::notice:: (a ::warning:: when nothing could be read) and a line in
+      # the summary. The job stays green: skipping is the intended outcome.
+      - name: Quota headroom
+        id: quota_gate
+        if: steps.resolve.outputs.optional == 'true' && steps.resolve.outputs.slugs != ''
+        env:
+          EXECUTION_FILE: ${{ steps.quota_probe.outputs.execution_file }}
+          LOCALE: ${{ steps.resolve.outputs.locale }}
+        run: |
+          npx tsx scripts/metrics/quota.ts read --file "$EXECUTION_FILE" --source translate-extra --out "$RUNNER_TEMP/quota/probe.json"
+          npx tsx scripts/metrics/quota.ts headroom --reading "$RUNNER_TEMP/quota/probe.json" --max 0.70 --what "extra ${LOCALE} translation run"
+
       # What to translate is decided here, not by the model: one entry per file
       # whose English changed since *this locale* last accepted it. The hash
       # file used to hold a single "locale" that every run overwrote, so a fr
@@ -138,7 +178,9 @@ jobs:
       # Format and migration: scripts/lib/translation-run.ts.
       - name: Plan pending translations
         id: plan
-        if: steps.resolve.outputs.slugs != ''
+        # quota_gate only runs on the optional Wednesday run; elsewhere its
+        # output is empty and the plan goes ahead.
+        if: steps.resolve.outputs.slugs != '' && steps.quota_gate.outputs.proceed != 'false'
         env:
           LOCALE: ${{ steps.resolve.outputs.locale }}
           SLUGS: ${{ steps.resolve.outputs.slugs }}
@@ -395,12 +437,22 @@ jobs:
           PUBLISHED: ${{ steps.validate.outputs.published || '0' }}
           REJECTED: ${{ steps.validate.outputs.rejected || '0' }}
           PUSHED: ${{ steps.push.outputs.pushed || 'false' }}
+          OPTIONAL: ${{ steps.resolve.outputs.optional || 'false' }}
+          QUOTA_PROCEED: ${{ steps.quota_gate.outputs.proceed || '' }}
+          QUOTA_DETAIL: ${{ steps.quota_gate.outputs.detail || '' }}
         run: |
           {
             echo "## Translation Report"
             echo ""
             echo "**Date**: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             echo "**Locale**: ${LOCALE}"
+            if [ "$OPTIONAL" = "true" ]; then
+              if [ "$QUOTA_PROCEED" = "false" ]; then
+                echo "**Extra run skipped for quota**: ${QUOTA_DETAIL}"
+              else
+                echo "**Extra run**: quota headroom ${QUOTA_DETAIL:-not read}"
+              fi
+            fi
             echo "**Pending before the run**: ${PENDING_FILES} file(s) in ${PENDING_TRACKERS} tracker(s)"
             echo "**Published**: ${PUBLISHED} tracker(s) · **Rejected**: ${REJECTED} · **Pushed**: ${PUSHED}"
             echo ""

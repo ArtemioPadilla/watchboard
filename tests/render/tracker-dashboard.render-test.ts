@@ -10,7 +10,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { gzipSync } from 'node:zlib';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { loadRenderers } from 'astro:container';
-import { getContainerRenderer } from '@astrojs/react';
+import { getContainerRenderer } from '@astrojs/react/container-renderer';
 import EnPage from '../../src/pages/[tracker]/index.astro';
 import EsPage from '../../src/pages/es/[tracker]/index.astro';
 import FrPage from '../../src/pages/fr/[tracker]/index.astro';
@@ -82,6 +82,20 @@ describe(`/${SLUG}/ in every locale`, () => {
       expect(ids.length).toBeLessThanOrEqual(LATEST_EVENTS_LIMIT);
     });
   }
+
+  it('lists the typed related trackers with their relation, in the page locale (ON-02)', () => {
+    const heading = { en: 'Related trackers', es: 'Trackers relacionados', fr: 'Dossiers liés', pt: 'Rastreadores relacionados' };
+    const context = { en: 'Context', es: 'Contexto', fr: 'Contexte', pt: 'Contexto' };
+    const related = loadTrackerConfig(SLUG)!.related ?? [];
+    expect(related.length).toBeGreaterThan(0);
+    for (const { locale, prefix } of ROUTES) {
+      const page = html.get(locale)!;
+      const block = /<section class="related-trackers[^>]*>[\s\S]*?<\/section>/.exec(page)?.[0] ?? '';
+      expect(block, locale).toContain(heading[locale]);
+      expect(block, locale).toContain(`href="/${prefix}peace-processes/"`);
+      expect(block, locale).toMatch(new RegExp(`data-relation="context"[^>]*>[\\s\\S]*?${context[locale]}`));
+    }
+  });
 
   it('localized routes render in their language', () => {
     expect(html.get('es')).toMatch(/<html lang="es"/);

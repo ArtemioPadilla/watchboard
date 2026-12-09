@@ -1,0 +1,93 @@
+{
+  "kind": "war",
+  "version": 1,
+  "label": "War / armed conflict",
+  "summary": "An armed conflict between states or organised armed groups: strikes, front lines, casualties, displacement, diplomacy.",
+  "fill": [
+    { "path": "name", "hint": "Full tracker name, e.g. \"Israel–Hezbollah War 2026\"" },
+    { "path": "shortName", "hint": "Two or three words for page titles, e.g. \"Lebanon War\"" },
+    { "path": "description", "hint": "1-2 sentences: who is fighting whom, where, since when" },
+    { "path": "region", "hint": "One RegionSchema value (src/lib/tracker-config.ts)" },
+    { "path": "country", "hint": "ISO 3166-1 alpha-2 code of the main theatre" },
+    { "path": "map.bounds", "hint": "Real bounds of the theatre (lonMin, lonMax, latMin, latMax)" },
+    { "path": "map.center", "hint": "Centre of the theatre (lon, lat)" },
+    { "path": "globe.cameraPresets", "hint": "4-6 presets at real coordinates: a theatre overview plus the main front, capital and contested sites" },
+    { "path": "politicalAvatars", "hint": "4-6 short ids for the belligerents and outside actors, e.g. [\"il\", \"hz\", \"lb\", \"us\", \"un\", \"other\"]" },
+    { "path": "ai.systemPrompt", "hint": "Replace the FILL line with the parties, theatre and start date; name the topic's tier 1 and tier 2 sources" },
+    { "path": "ai.searchContext", "hint": "A concise search query naming the parties and the theatre" },
+    { "path": "ai.coordValidation", "hint": "map.bounds widened by about one degree on each side" }
+  ],
+  "kpis": [
+    { "id": "war-day-count", "label": "Day of War", "color": "amber", "hint": "Calendar arithmetic from startDate; written by the scaffold", "dayCounter": { "from": "startDate" } },
+    { "id": "killed", "label": "Killed", "color": "red", "hint": "Deaths reported by a health ministry, the UN or a tier 1-2 outlet; contested when the sides disagree" },
+    { "id": "wounded", "label": "Wounded", "color": "red", "hint": "Injured, same sourcing as killed" },
+    { "id": "displaced", "label": "Displaced", "color": "amber", "hint": "Internally displaced people (IOM DTM, UNHCR, OCHA)" },
+    { "id": "refugees", "label": "Refugees Abroad", "color": "amber", "hint": "People who crossed a border (UNHCR)" },
+    { "id": "ceasefire-status", "label": "Ceasefire", "color": "blue", "hint": "Short status: \"None\", \"Talks in Doha\", \"Signed Sep 21\"" }
+  ],
+  "searchContextHints": [
+    "<party A> <party B> strikes <theatre>",
+    "<theatre> death toll health ministry",
+    "<theatre> displaced OCHA UNHCR",
+    "<party A> <party B> ceasefire talks"
+  ],
+  "tracker": {
+    "slug": "template-war",
+    "name": "FILL: tracker name",
+    "shortName": "FILL: short name",
+    "description": "FILL: who is fighting whom, where and since when.",
+    "icon": "⚔️",
+    "color": "#c0392b",
+    "status": "draft",
+    "temporal": "live",
+    "trackerType": "factual",
+    "tone": "alert",
+    "domain": "conflict",
+    "startDate": "2026-01-01",
+    "sections": ["hero", "kpis", "timeline", "map", "military", "casualties", "economic", "claims", "political"],
+    "map": {
+      "enabled": true,
+      "bounds": { "lonMin": -180, "lonMax": 180, "latMin": -90, "latMax": 90 },
+      "center": { "lon": 0, "lat": 0 },
+      "categories": [
+        { "id": "strike", "label": "Strikes & Shelling", "color": "#e74c3c" },
+        { "id": "ground-operation", "label": "Ground Operations", "color": "#9b59b6" },
+        { "id": "humanitarian", "label": "Displacement & Humanitarian", "color": "#3498db" },
+        { "id": "infrastructure", "label": "Infrastructure Hit", "color": "#f39c12" },
+        { "id": "diplomatic", "label": "Diplomatic / State Sites", "color": "#2ecc71" }
+      ]
+    },
+    "globe": {
+      "enabled": true,
+      "layout": "default",
+      "cameraPresets": {
+        "overview": { "lon": 0, "lat": 0, "alt": 1500000, "pitch": -90, "heading": 0, "label": "FILL: theatre overview" }
+      }
+    },
+    "navSections": [
+      { "id": "sec-timeline", "label": "Timeline" },
+      { "id": "sec-map", "label": "Map" },
+      { "id": "sec-military", "label": "Military" },
+      { "id": "sec-humanitarian", "label": "Humanitarian" },
+      { "id": "sec-economic", "label": "Economic" },
+      { "id": "sec-contested", "label": "Contested" },
+      { "id": "sec-political", "label": "Political" }
+    ],
+    "militaryTabs": [
+      { "id": "strikes", "label": "Strikes" },
+      { "id": "retaliation", "label": "Counter-strikes" },
+      { "id": "assets", "label": "Forces & Assets" }
+    ],
+    "politicalAvatars": ["side-a", "side-b", "intl", "un", "other"],
+    "eventTypes": ["military", "diplomatic", "humanitarian", "economic", "political"],
+    "ai": {
+      "systemPrompt": "You are a conflict analyst updating a live war tracker.\nFILL: name the parties, the theatre and the date the fighting began.\nToday's date is {{today}}. You have access to web search to find the latest information.\nCRITICAL: Your entire response must be ONLY a raw JSON array or object — no markdown, no code fences, no prose, no explanation before or after.\nEvery item must have an \"id\" field (lowercase_snake_case).\n\nSource tiers follow the fixed table in src/lib/source-tiers.ts: tier 1 only for official/primary sources, tier 2 for major outlets, tier 3 for institutions, tier 4 for social media and aggregators.\n\nKey topics to monitor: strikes and front-line changes, casualties and displacement (with the reporting body named), attacks on civilian infrastructure, ceasefire and negotiation tracks, outside military and diplomatic involvement, and economic impact.\n\nOnly include information you can verify through search results. Do not fabricate data.\nEach side's casualty and battlefield claims are claims: attribute them, and mark figures contested when sources diverge.",
+      "searchContext": "FILL: parties and theatre",
+      "enabledSections": ["kpis", "timeline", "mapPoints", "mapLines", "casualties", "econ", "claims", "political", "assets"],
+      "coordValidation": { "lonMin": -180, "lonMax": 180, "latMin": -90, "latMax": 90 },
+      "updateIntervalDays": 1,
+      "updatePolicy": { "escalation": [1, 1, 1, 1, 1, 1, 1, 3, 7, 14, 30], "quietThreshold": 0 },
+      "backfillTargets": { "timeline": 20, "mapPoints": 15, "mapLines": 8, "claims": 8, "political": 8, "casualties": 6, "econ": 4, "kpis": 6, "assets": 4 }
+    }
+  }
+}

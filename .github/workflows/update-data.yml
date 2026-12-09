@@ -87,6 +87,7 @@ jobs:
 
           SLUGS=""
           NOW_EPOCH=$(date +%s)
+          NIGHTLY_SLACK_HOURS=12
           for config in trackers/*/tracker.json; do
             DIR=$(dirname "$config")
             SLUG=$(basename "$DIR")
@@ -118,10 +119,17 @@ jobs:
                 console.log(log.lastRun || '');
               ")
               if [ -n "$LAST_RUN" ]; then
+                # Due once the interval less NIGHTLY_SLACK_HOURS has passed.
+                # GitHub starts this cron anywhere between 12:00 and 04:00 UTC
+                # the next day, so two nightlies can be 21 h apart: counting
+                # whole elapsed days skipped every daily tracker on such a
+                # night (all 17 on 2026-12-09, gaza-war and ukraine-war
+                # included), and an approved shock tracker waited two nights.
                 LAST_EPOCH=$(date -d "$LAST_RUN" +%s 2>/dev/null || echo 0)
-                ELAPSED_DAYS=$(( (NOW_EPOCH - LAST_EPOCH) / 86400 ))
-                if [ "$ELAPSED_DAYS" -lt "$INTERVAL" ]; then
-                  echo "Skipping $SLUG: updated ${ELAPSED_DAYS}d ago, interval is ${INTERVAL}d (escalation policy, last run: $LAST_RUN)"
+                ELAPSED_HOURS=$(( (NOW_EPOCH - LAST_EPOCH) / 3600 ))
+                DUE_HOURS=$(( INTERVAL * 24 - NIGHTLY_SLACK_HOURS ))
+                if [ "$ELAPSED_HOURS" -lt "$DUE_HOURS" ]; then
+                  echo "Skipping $SLUG: updated ${ELAPSED_HOURS}h ago, due after ${DUE_HOURS}h (interval ${INTERVAL}d, last run: $LAST_RUN)"
                   continue
                 fi
               fi
@@ -1545,10 +1553,11 @@ jobs:
       # notifier records what it announced in notified-proposals.json, and that
       # record has to land or tomorrow's run says it all again.
       #
-      # X posting is on, but the poster sends only entries a human approved in
-      # /social/ — and across 49 queue files there had never been one, because
-      # nothing ever said there was something to approve. Measured: 0 posts a
-      # day to X while 1-5 proposals a day sat in the queue.
+      # The poster sends to X only entries a human approved in /social/ — and
+      # across 49 queue files there had never been one, because nothing ever
+      # said there was something to approve. Measured: 0 posts a day to X
+      # while 1-5 proposals a day sat in the queue. With X off again (D2) the
+      # step announces nothing and the queue is kept as history.
       - name: Tell the private ops chat what is waiting for approval
         if: always()
         continue-on-error: true
@@ -1559,6 +1568,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          # Off (anything but 'true') = announce nothing; the queue stays as the
+          # X proposal history (decision D2, 2026-12-09).
+          X_POSTING_ENABLED: ${{ vars.X_POSTING_ENABLED }}
         run: npx tsx scripts/notify-social-proposals.ts
 
       # AI-07: the night's worst quota reading → public/_metrics/quota.json
