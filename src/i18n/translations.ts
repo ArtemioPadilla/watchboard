@@ -255,8 +255,8 @@ const en = {
   'tour.takeTheTour': 'Take the 30-second tour →',
   'tour.startExploring': 'Start exploring →',
 
-  'tour.intro.title': 'Watchboard — live intelligence on the world\'s biggest stories.',
-  'tour.intro.body': 'Track 50+ unfolding events · Watch the broadcast · Search every claim & source.',
+  'tour.intro.title': 'Watchboard — the verifiable context after the alert.',
+  'tour.intro.body': 'When a story breaks, each tracker shows what led there, who claims what and how reliable each source is. Summaries are AI-written from cited sources.',
 
   'tour.globe.title': 'The globe',
   'tour.globe.body': 'Each pin is a real event. Click to dive into a tracker.',
@@ -279,7 +279,7 @@ const en = {
   'tour.lastCompleted': 'Last completed:',
 
   'tour.mobile.welcome.title': 'Watchboard',
-  'tour.mobile.welcome.body': 'Live intelligence on the world\'s biggest stories. Source badges (T1–T4) range from official to unverified.',
+  'tour.mobile.welcome.body': 'Verifiable context after the alert. Summaries are AI-written from cited sources; badges T1–T4 run from official to unverified.',
   'tour.mobile.stories.title': 'Stories',
   'tour.mobile.stories.body': 'Tap or swipe through stories above. Each circle is a tracker.',
   'tour.mobile.dive.title': 'Dive in',
@@ -758,7 +758,7 @@ const en = {
   'a11y.filterScanType': 'Filter by scan type',
 
   // Locale plumbing and literals moved to t() (review 2026-12, T-05).
-  'cc.h1': 'Watchboard — Intelligence Dashboard Platform',
+  'cc.h1': 'Watchboard — Verifiable context after the alert',
   'cc.trackersBadge': 'trackers',
   'cc.updatedToday': 'updated today',
   'cc.about': 'About',
@@ -830,6 +830,10 @@ const en = {
   'section.latestEvents': 'Latest Events',
   'timeline.loading': 'Loading timeline…',
   'trackerData.loadError': 'Could not load this section\'s data. Reload the page to try again.',
+  // Homepage positioning (review 2026-12, D-01 / decision D7).
+  'home.title': 'Watchboard — Verifiable context after the alert',
+  'home.description': 'Verifiable context after the alert: {count} trackers on conflicts, politics, science and culture. AI-written summaries from cited sources, a tier from 1 to 4 on every source, a public methodology.',
+  'home.jsonLdDescription': 'Watchboard puts verifiable context behind breaking news: {count} trackers with timelines, maps and contested claims; summaries written by AI from cited sources; a reliability tier on every source; unverified events marked; a public methodology and corrections log. Interface in English, Spanish, French and Portuguese.',
 } as const;
 
 const es: TranslationKeys = {
@@ -1068,8 +1072,8 @@ const es: TranslationKeys = {
   'tour.takeTheTour': 'Hacer el tour de 30 segundos →',
   'tour.startExploring': 'Empezar a explorar →',
 
-  'tour.intro.title': 'Watchboard — inteligencia en vivo sobre las historias más importantes del mundo.',
-  'tour.intro.body': 'Sigue más de 50 eventos en desarrollo · Mira la transmisión · Busca cualquier afirmación y fuente.',
+  'tour.intro.title': 'Watchboard — el contexto verificable después de la alerta.',
+  'tour.intro.body': 'Cuando estalla una noticia, cada tracker muestra qué llevó hasta ahí, quién afirma qué y qué tan confiable es cada fuente. Los resúmenes los escribe una IA a partir de fuentes citadas.',
 
   'tour.globe.title': 'El globo',
   'tour.globe.body': 'Cada punto es un evento real. Haz clic para entrar en un tracker.',
@@ -1092,7 +1096,7 @@ const es: TranslationKeys = {
   'tour.lastCompleted': 'Última vez:',
 
   'tour.mobile.welcome.title': 'Watchboard',
-  'tour.mobile.welcome.body': 'Inteligencia en vivo sobre las historias más importantes. Las insignias (T1–T4) van de oficial a no verificado.',
+  'tour.mobile.welcome.body': 'Contexto verificable después de la alerta. Resúmenes escritos con IA a partir de fuentes citadas; las insignias T1–T4 van de oficial a no verificado.',
   'tour.mobile.stories.title': 'Historias',
   'tour.mobile.stories.body': 'Toca o desliza entre las historias de arriba. Cada círculo es un tracker.',
   'tour.mobile.dive.title': 'Sumérgete',
@@ -1557,7 +1561,7 @@ const es: TranslationKeys = {
   'a11y.filterScanType': 'Filtrar por tipo de escaneo',
 
   // Locale plumbing and literals moved to t() (review 2026-12, T-05).
-  'cc.h1': 'Watchboard — Plataforma de paneles de inteligencia',
+  'cc.h1': 'Watchboard — Contexto verificable después de la alerta',
   'cc.trackersBadge': 'trackers',
   'cc.updatedToday': 'actualizados hoy',
   'cc.about': 'Acerca de',
@@ -1629,6 +1633,10 @@ const es: TranslationKeys = {
   'section.latestEvents': 'Últimos eventos',
   'timeline.loading': 'Cargando cronología…',
   'trackerData.loadError': 'No se pudieron cargar los datos de esta sección. Recarga la página para intentarlo de nuevo.',
+  // Homepage positioning (review 2026-12, D-01 / decision D7).
+  'home.title': 'Watchboard — Contexto verificable después de la alerta',
+  'home.description': 'Contexto verificable después de la alerta: {count} trackers sobre conflictos, política, ciencia y cultura. Resúmenes escritos con IA a partir de fuentes citadas, cada fuente con nivel de 1 a 4 y metodología pública.',
+  'home.jsonLdDescription': 'Watchboard da contexto verificable a las noticias de última hora: {count} trackers con cronología, mapas y afirmaciones en disputa; resúmenes escritos con IA a partir de fuentes citadas; un nivel de confiabilidad en cada fuente; eventos sin verificar marcados; metodología y registro de correcciones públicos. Interfaz en español, inglés, francés y portugués.',
 };
 
 const fr: TranslationKeys = {
@@ -1867,8 +1875,8 @@ const fr: TranslationKeys = {
   'tour.takeTheTour': 'Faire le tour de 30 secondes →',
   'tour.startExploring': 'Commencer à explorer →',
 
-  'tour.intro.title': 'Watchboard — renseignement en direct sur les plus grandes histoires du monde.',
-  'tour.intro.body': 'Suivez 50+ événements en cours · Regardez la diffusion · Recherchez chaque affirmation et source.',
+  'tour.intro.title': 'Watchboard — le contexte vérifiable après l’alerte.',
+  'tour.intro.body': 'Quand une nouvelle tombe, chaque tracker montre ce qui y a mené, qui affirme quoi et quelle est la fiabilité de chaque source. Les résumés sont rédigés par IA à partir de sources citées.',
 
   'tour.globe.title': 'Le globe',
   'tour.globe.body': 'Chaque point est un événement réel. Cliquez pour ouvrir un tracker.',
@@ -1891,7 +1899,7 @@ const fr: TranslationKeys = {
   'tour.lastCompleted': 'Dernière fois :',
 
   'tour.mobile.welcome.title': 'Watchboard',
-  'tour.mobile.welcome.body': 'Renseignement en direct. Les badges (T1–T4) vont d\'officiel à non vérifié.',
+  'tour.mobile.welcome.body': 'Le contexte vérifiable après l’alerte. Résumés rédigés par IA à partir de sources citées ; les badges T1–T4 vont d’officiel à non vérifié.',
   'tour.mobile.stories.title': 'Stories',
   'tour.mobile.stories.body': 'Touchez ou glissez parmi les stories ci-dessus. Chaque cercle est un tracker.',
   'tour.mobile.dive.title': 'Plongez',
@@ -2356,7 +2364,7 @@ const fr: TranslationKeys = {
   'a11y.filterScanType': 'Filtrer par type d’analyse',
 
   // Locale plumbing and literals moved to t() (review 2026-12, T-05).
-  'cc.h1': 'Watchboard — Plateforme de tableaux de renseignement',
+  'cc.h1': 'Watchboard — Le contexte vérifiable après l’alerte',
   'cc.trackersBadge': 'trackers',
   'cc.updatedToday': 'mis à jour aujourd\'hui',
   'cc.about': 'À propos',
@@ -2428,6 +2436,10 @@ const fr: TranslationKeys = {
   'section.latestEvents': 'Derniers événements',
   'timeline.loading': 'Chargement de la chronologie…',
   'trackerData.loadError': 'Impossible de charger les données de cette section. Rechargez la page pour réessayer.',
+  // Homepage positioning (review 2026-12, D-01 / decision D7).
+  'home.title': 'Watchboard — Le contexte vérifiable après l’alerte',
+  'home.description': 'Le contexte vérifiable après l’alerte : {count} trackers sur les conflits, la politique, la science et la culture. Résumés rédigés par IA à partir de sources citées, chaque source notée de 1 à 4, méthodologie publique.',
+  'home.jsonLdDescription': 'Watchboard donne un contexte vérifiable à l’actualité : {count} trackers avec chronologie, cartes et affirmations contestées ; des résumés rédigés par IA à partir de sources citées ; un niveau de fiabilité pour chaque source ; les événements non vérifiés signalés ; une méthodologie et un registre des corrections publics. Interface en français, anglais, espagnol et portugais.',
 };
 
 const pt: TranslationKeys = {
@@ -2666,8 +2678,8 @@ const pt: TranslationKeys = {
   'tour.takeTheTour': 'Fazer o tour de 30 segundos →',
   'tour.startExploring': 'Começar a explorar →',
 
-  'tour.intro.title': 'Watchboard — inteligência ao vivo sobre as maiores histórias do mundo.',
-  'tour.intro.body': 'Acompanhe 50+ eventos em andamento · Assista à transmissão · Pesquise cada afirmação e fonte.',
+  'tour.intro.title': 'Watchboard — o contexto verificável depois do alerta.',
+  'tour.intro.body': 'Quando uma notícia estoura, cada tracker mostra o que levou até ali, quem afirma o quê e quão confiável é cada fonte. Os resumos são escritos por IA a partir de fontes citadas.',
 
   'tour.globe.title': 'O globo',
   'tour.globe.body': 'Cada ponto é um evento real. Clique para abrir um tracker.',
@@ -2690,7 +2702,7 @@ const pt: TranslationKeys = {
   'tour.lastCompleted': 'Última vez:',
 
   'tour.mobile.welcome.title': 'Watchboard',
-  'tour.mobile.welcome.body': 'Inteligência ao vivo. Os selos (T1–T4) vão de oficial a não verificado.',
+  'tour.mobile.welcome.body': 'Contexto verificável depois do alerta. Resumos escritos por IA a partir de fontes citadas; os selos T1–T4 vão de oficial a não verificado.',
   'tour.mobile.stories.title': 'Histórias',
   'tour.mobile.stories.body': 'Toque ou deslize entre as histórias acima. Cada círculo é um tracker.',
   'tour.mobile.dive.title': 'Mergulhe',
@@ -3155,7 +3167,7 @@ const pt: TranslationKeys = {
   'a11y.filterScanType': 'Filtrar por tipo de varredura',
 
   // Locale plumbing and literals moved to t() (review 2026-12, T-05).
-  'cc.h1': 'Watchboard — Plataforma de painéis de inteligência',
+  'cc.h1': 'Watchboard — Contexto verificável depois do alerta',
   'cc.trackersBadge': 'rastreadores',
   'cc.updatedToday': 'atualizados hoje',
   'cc.about': 'Sobre',
@@ -3227,6 +3239,10 @@ const pt: TranslationKeys = {
   'section.latestEvents': 'Últimos eventos',
   'timeline.loading': 'Carregando linha do tempo…',
   'trackerData.loadError': 'Não foi possível carregar os dados desta seção. Recarregue a página para tentar novamente.',
+  // Homepage positioning (review 2026-12, D-01 / decision D7).
+  'home.title': 'Watchboard — Contexto verificável depois do alerta',
+  'home.description': 'Contexto verificável depois do alerta: {count} trackers sobre conflitos, política, ciência e cultura. Resumos escritos por IA a partir de fontes citadas, cada fonte com nível de 1 a 4 e metodologia pública.',
+  'home.jsonLdDescription': 'O Watchboard dá contexto verificável às notícias de última hora: {count} trackers com linha do tempo, mapas e alegações contestadas; resumos escritos por IA a partir de fontes citadas; um nível de confiabilidade em cada fonte; eventos não verificados sinalizados; metodologia e registro de correções públicos. Interface em português, inglês, espanhol e francês.',
 };
 
 const translations: Record<Locale, TranslationKeys> = { en, es, fr, pt };
