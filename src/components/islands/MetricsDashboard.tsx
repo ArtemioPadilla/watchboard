@@ -1297,8 +1297,10 @@ function ErrorTrendChart({ entries }: { entries: MetricsIndexEntry[] }) {
         <span style={{
           fontFamily: FONT_MONO,
           fontSize: '0.55rem',
+          // No extra opacity: --text-muted is already the lightest colour that
+          // passes WCAG AA contrast, and axe failed /metrics/ on this label once
+          // the error-trend panel had runs to show.
           color: 'var(--text-muted)',
-          opacity: 0.6,
         }}>
           last {recent.length} runs
         </span>
