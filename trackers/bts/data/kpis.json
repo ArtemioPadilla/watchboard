@@ -87,7 +87,10 @@
     },
     "trend": "up",
     "lastUpdated": "2026-10-07T00:00:00.000Z",
-    "dayCounter": { "from": "startDate", "mode": "daysSince" }
+    "dayCounter": {
+      "from": "startDate",
+      "mode": "daysSince"
+    }
   },
   {
     "id": "ama-wins-total",
@@ -166,13 +169,18 @@
   {
     "id": "arirang-tour-revenue-record",
     "label": "ARIRANG World Tour Gross Revenue",
-    "value": "$433.2M+",
+    "value": "$755.8M+",
     "color": "green",
-    "source": "Billboard Boxscore",
+    "source": "Billboard Boxscore via Korea Times (Dec 4, 2026)",
     "contested": false,
-    "delta": "2.3M tickets across 38 shows (through Aug 11) — highest-grossing tour ever by a vocal group, surpassing BTS's own 'Love Yourself' tour and BLACKPINK's 'Born Pink' ($331.8M) as the top Asian-artist tour.",
+    "delta": "3.8M tickets through October — now among the 10 highest-grossing tours ever; Oct South America leg added $169.5M.",
     "trend": "up",
-    "lastUpdated": "2026-09-05T14:00:00.000Z"
+    "lastUpdated": "2026-12-10",
+    "deltaDetail": {
+      "value": 322.6,
+      "direction": "up",
+      "period": "since Aug 11 (USD millions)"
+    }
   },
   {
     "id": "arirang-tour-north-america-attendance",

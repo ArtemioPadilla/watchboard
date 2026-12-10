@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-10",
+    "title": "Ukraine Update — Dec 10, 2026",
+    "summary": "Added the Dec 1 daytime Russian missile attack on Kyiv (at least 5 killed, 63 injured, British ambassador's residence damaged). Updated the Russian casualty estimate to ~1,672,784 per the Ukrainian General Staff as of Dec 7.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-10T05:04:41Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-09",
     "title": "Ukraine Update — Dec 9, 2026",
     "summary": "Two Russian strike waves were added: Dec 2 (at least 24 killed across Ukraine, Kyiv opera and German embassy damaged) and Dec 4-5 (at least 12 killed, Kaniv dam road damaged). The Ukrainian General Staff's Russian casualty total was updated to about 1,670,117 as of Dec 6.",
@@ -726,22 +741,6 @@
       "model": "claude",
       "generatedAt": "2026-10-06T19:24:26.000Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-05",
-    "title": "Breaking: NATO assessed to be at risk of direct conflict with Russia as Ukraine war enters",
-    "summary": "NATO assessed to be at risk of direct conflict with Russia as Ukraine war enters 'new phase', according to reporting from The Independent.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-05T13:08:51.602Z",
-      "pipeline": "hourly-scan"
     }
   }
 ]

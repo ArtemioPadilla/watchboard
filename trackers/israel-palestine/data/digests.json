@@ -16,6 +16,20 @@
     }
   },
   {
+    "date": "2026-12-09",
+    "title": "Israel-Palestine Conflict Tracker Update — Wed Dec 9, 2026",
+    "summary": "Middle East Eye reported on the evening of Dec 9, 2026 that Israeli settlers killed a Palestinian near Bethlehem in the occupied West Bank.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-10T05:19:45.917Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-08",
     "title": "Israel-Palestine Conflict Update — Dec 08, 2026",
     "summary": "No verifiable new events for Dec 7 were found. The Dec 6 Gaza City strike entry was enriched with AP/PBS reporting that three other senior Hamas commanders were killed alongside military chief Nafez Sabih, and that Palestinian authorities count at least 1,744 killed since the October 2025 ceasefire.",
@@ -743,37 +757,6 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-10-16T15:50:07.516Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-15",
-    "title": "Israel-Palestine Conflict Tracker Update — Oct 15, 2026",
-    "summary": "Added an Oct 14 Israeli air strike in Gaza City that killed a woman, as the Gaza ceasefire marks its first anniversary. Gaza's Health Ministry counts at least 1,481 killed since the truce, and second-phase talks remain stalled. No verified two-source events were found for Oct 15 yet.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-15T18:10:48.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-14",
-    "title": "Breaking: Israeli settlers set fire to a mosque in the occupied West Bank, escalating sett",
-    "summary": "Israeli settlers set fire to a mosque in the occupied West Bank, escalating settler violence.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-14T16:16:16.455Z",
       "pipeline": "hourly-scan"
     }
   }

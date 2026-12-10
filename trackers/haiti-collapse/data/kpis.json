@@ -9,7 +9,7 @@
     "contestNote": "PM Fils-Aimé claimed 75% on May 1, 2026 (CNN/Amanpour) — the first government claim of territorial rollback since 2021. UN BINUH independent estimate remains ~90% as of March 2026. Discrepancy may reflect different methodologies or political framing of early GSF joint-operation gains.",
     "trend": "up",
     "deltaNote": "Up from ~60% in 2021; 26 gangs active in capital area. PM claims early GSF joint operations have pushed gangs back to ~75% as of May 2026 — UN verification pending.",
-    "lastUpdated": "2026-05-04T14:35:00Z"
+    "lastUpdated": "2026-12-10"
   },
   {
     "id": "idp-count",
@@ -21,7 +21,7 @@
     "trend": "up",
     "delta": "+40%+",
     "deltaNote": "IOM confirmed record 1.5 million displaced as of June 5–6, 2026 — over half women and girls (UN News / IOM Chief of Mission Gregoire Goodstein). Port-au-Prince metro area crossed 300,000 IDPs for first time. 18,000+ newly displaced in May from Cité Soleil gang violence alone; 5,000+ displaced in Sud-Est (previously a refuge), demonstrating geographic spread. Since Jan 2026, 110,000+ Haitians forcibly returned from abroad. Hurricane season onset (June 2026) poses additional catastrophic risk to temporary shelters. IOM ETT-95 (May 29 – Jun 1) confirmed 1,100+ displaced from Petite Rivière de Bayonnais (Artibonite). GSF advance force (~800) has zero coverage outside Port-au-Prince city center, meaning virtually all displacement sites have no international security presence.",
-    "lastUpdated": "2026-06-06T14:00:00.000Z"
+    "lastUpdated": "2026-12-10"
   },
   {
     "id": "food-insecurity",
@@ -36,16 +36,21 @@
   },
   {
     "id": "killed-2025",
-    "label": "Killed (Jan–Jun 4, 2026, OHCHR)",
-    "value": "2,310+",
+    "label": "Killed (Jan–Oct 2026, OHCHR)",
+    "value": "4,595",
     "color": "red",
-    "source": "OHCHR / HaitiLibre, June 4, 2026",
+    "source": "UN Human Rights Office via Jamaica Gleaner, Nov 17, 2026 (Jan 1–Oct 31)",
     "contested": true,
-    "contestNote": "OHCHR June 4 cumulative: 2,310+ killed, 1,100+ injured, 699 women/girls subjected to sexual violence. Security forces responsible for ~69% of Q1 casualties (69 civilians + 5 children from drone strikes); gangs directly responsible for ~27%. Annualized pace: ~5,500–6,000 for full-year 2026.",
+    "contestNote": "Counts differ by cutoff date and body (OHCHR 4,595 to Oct 31; earlier BINUH quarterly figures).",
     "trend": "up",
-    "delta": "+668 since Q1",
-    "deltaNote": "Q1 BINUH figure was 1,642 (Jan–Mar); OHCHR adds ~668 more deaths April 1–June 4. Full-year 2026 pace approaching record 5,600+ of 2024. 699 women/girls sexually assaulted in 5 months.",
-    "lastUpdated": "2026-06-04T12:00:00.000Z"
+    "delta": "+2,285 since Jun 4",
+    "deltaNote": "OHCHR counts 4,595 killed Jan 1–Oct 31, 2026, up from 2,310+ at Jun 4; BINUH counted 1,167 killed in Q3 (Jul–Sep).",
+    "lastUpdated": "2026-12-10",
+    "deltaDetail": {
+      "value": 2285,
+      "direction": "up",
+      "period": "since Jun 4"
+    }
   },
   {
     "id": "gsf-personnel-deployed",

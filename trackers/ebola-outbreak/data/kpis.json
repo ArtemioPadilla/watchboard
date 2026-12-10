@@ -15,7 +15,7 @@
       "period": "since 24 Nov"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-08"
+    "lastUpdated": "2026-12-10"
   },
   {
     "id": "kpi-confirmed-cases-2026",
@@ -50,7 +50,7 @@
       "period": "since 24 Nov"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-08"
+    "lastUpdated": "2026-12-10"
   },
   {
     "id": "kpi-cfr-2026",
@@ -79,14 +79,19 @@
   {
     "id": "kpi-health-zones-affected",
     "label": "DRC Provinces + Countries Affected",
-    "value": "63 of 167 health zones, 7 DRC provinces + Uganda, France, Germany",
+    "value": "69 of 178 health zones, 8 DRC provinces + Kenya, Nigeria (imported)",
     "color": "red",
-    "source": "WHO Disease Outbreak News (DON618) / ECDC Ebola Outbreak Tracker — data as of 23 September, published 25 September 2026",
+    "source": "ECDC epidemic update, 3 December 2026 (data through 1 Dec)",
     "contested": false,
-    "delta": "Health-zone count held at 63 of 167 across all seven provinces (Ituri 6,032 cases/2,764 deaths across 28/36 zones, North Kivu 1,480/884 across 16/34, Haut-Uélé 322/130 across 7/13, Tshopo 43/15 across 7/23, Bas-Uélé 8/4 across 3/11, South Kivu 3/1 across 1/34, Sud-Ubangi 2/1 across 1/16); Africa CDC's Emergency Consultative Group said 17 September the data 'do not yet confirm that the outbreak has reached its peak,' disputing DRC Health Minister Roger Samuel Kamba's claim that growth had already peaked in mid-August",
+    "delta": "Health zones affected rose from 63 of 167 (Sept) to 69 of 178; Nord-Ubangi added as eighth province",
     "deltaNote": "Ituri Province remains the epicenter with the large majority of cases and deaths across 28 of 36 health zones. North Kivu (16 of 34 zones, including Katwa, Biena and Manguredjipa) has the highest fatality rate of any affected province and continues to see rising transmission — cases there surged 73% over the three weeks to 20 September; officials link the acceleration to M23/government force fighting around Goma. Haut-Uélé, Tshopo, South Kivu and Bas-Uélé round out the six eastern provinces; Sud-Ubangi (first case 9 September, first in western DRC, bordering the Central African Republic and Republic of Congo) is now folded into the 167-zone denominator. WHO's DON618 update (25 September) named the two most recently added zones since 11 September: Bulu in Sud-Ubangi (bordering the Central African Republic) and Dungu in Haut-Uélé (bordering South Sudan) — WHO said the expansion 'increases the risk of cross-border transmission' and rated risk to bordering countries as high. Sud-Ubangi's acting governor Jean-René Galekwa Vundawe said 38 contacts of the index patient have been quarantined. Ebola cases were also detected among schoolchildren in Bunia, Ituri, as the 2026-27 school year opened in early September; a separate lab-confirmed mpox case in Bunia (25 September) raised concern about a second disease circulating in the same city. Uganda's outbreak (Kampala + Wakiso) was declared over by its own Ministry of Health on 28 July and confirmed over by WHO on 25 August after the 42-day monitoring period. Mambasa Territory (IS-controlled) remains largely inaccessible to response teams. WHO's second IHR Emergency Committee meeting (24 August) maintained PHEIC status and expanded 'high risk' guidance to nine bordering states including Burundi and the Central African Republic. A US-convened G20+ Foreign Ministers' Meeting in New York on 23 September mobilized roughly $2.9 billion in cumulative international commitments toward the response.",
     "trend": "up",
-    "lastUpdated": "2026-09-27"
+    "lastUpdated": "2026-12-10",
+    "deltaDetail": {
+      "value": 6,
+      "direction": "up",
+      "period": "since 25 Sep"
+    }
   },
   {
     "id": "kpi-contact-tracing",

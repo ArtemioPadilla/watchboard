@@ -30,7 +30,11 @@
     "color": "amber",
     "source": "World Vision International Situation Report #25",
     "contested": false,
-    "deltaDetail": { "value": -388077, "direction": "down", "period": "since Jan 1, 2026" },
+    "deltaDetail": {
+      "value": -388077,
+      "direction": "down",
+      "period": "since Jan 1, 2026"
+    },
     "trend": "down",
     "lastUpdated": "2026-09-19T00:00:00.000Z"
   },
@@ -41,7 +45,11 @@
     "color": "blue",
     "source": "Watchboard calculation",
     "contested": false,
-    "deltaDetail": { "value": 2, "direction": "up", "period": "2d" },
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "2d"
+    },
     "trend": "stable",
     "lastUpdated": "2026-09-21T00:00:00.000Z"
   },
@@ -59,12 +67,17 @@
   {
     "id": "kpi-fence-length-planned",
     "label": "Planned/Built Fence Length",
-    "value": "1.3km built / 17km+ planned",
+    "value": "8.38km planned (2 of 3 phases built)",
     "color": "blue",
-    "source": "Bangkok Post / Bloomberg",
+    "source": "Khaosod English, Dec 2, 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-08-20T12:00:00.000Z"
+    "lastUpdated": "2026-12-10",
+    "deltaDetail": {
+      "value": 0,
+      "direction": "flat",
+      "period": "since Sep 2026"
+    }
   },
   {
     "id": "kpi-bilateral-trade",
@@ -97,9 +110,16 @@
     "color": "red",
     "source": "Watchboard calculation",
     "contested": false,
-    "deltaDetail": { "value": 2, "direction": "up", "period": "2d" },
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "2d"
+    },
     "trend": "stable",
     "lastUpdated": "2026-09-21T00:00:00.000Z",
-    "dayCounter": { "from": "startDate", "mode": "daysSince" }
+    "dayCounter": {
+      "from": "startDate",
+      "mode": "daysSince"
+    }
   }
 ]
