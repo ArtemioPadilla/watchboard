@@ -2,17 +2,17 @@
   "version": 1,
   "model": "StrandsAgents/strands-decider-E2B-gemma4-v2-2611",
   "revision": "eca68159a790d1e7ff93559d166dc3fbe24d5975",
-  "lastWindowEnd": "2026-12-10T22:25:55.960Z",
+  "lastWindowEnd": "2026-12-11T01:52:19.338Z",
   "days": {
     "2026-12-11": {
-      "runs": 1,
-      "candidates": 109,
-      "asked": 91,
+      "runs": 2,
+      "candidates": 225,
+      "asked": 188,
       "transitions": {
-        "queue→queue": 10,
-        "discard→queue": 22,
-        "discard→discard": 73,
-        "queue→discard": 3,
+        "queue→queue": 23,
+        "discard→queue": 46,
+        "discard→discard": 148,
+        "queue→discard": 7,
         "alert→alert": 1
       },
       "vsHeavy": {
@@ -113,7 +113,104 @@
         7450,
         7874,
         7483,
-        9962
+        9962,
+        2296,
+        2609,
+        1292,
+        2411,
+        1313,
+        2592,
+        2277,
+        2369,
+        1289,
+        1271,
+        1252,
+        1859,
+        1756,
+        2294,
+        2525,
+        2393,
+        1422,
+        2380,
+        1976,
+        1892,
+        2091,
+        2791,
+        1458,
+        1327,
+        2023,
+        2226,
+        1755,
+        2204,
+        2249,
+        2136,
+        1534,
+        1307,
+        1741,
+        2124,
+        1370,
+        2306,
+        1492,
+        1325,
+        1303,
+        1287,
+        1375,
+        1800,
+        1557,
+        1412,
+        1445,
+        1306,
+        1433,
+        1324,
+        1452,
+        2466,
+        1994,
+        1353,
+        1869,
+        2440,
+        1779,
+        1333,
+        1284,
+        1550,
+        1436,
+        2232,
+        2533,
+        1555,
+        2901,
+        2274,
+        1295,
+        2243,
+        2635,
+        2555,
+        1341,
+        1992,
+        1377,
+        2513,
+        1266,
+        1518,
+        1800,
+        1226,
+        1259,
+        2581,
+        1313,
+        1285,
+        2454,
+        1733,
+        1483,
+        1829,
+        1798,
+        2807,
+        1714,
+        2554,
+        1508,
+        2416,
+        1827,
+        1630,
+        1709,
+        1668,
+        2720,
+        2687,
+        2604
       ],
       "rescued": [
         {
@@ -165,9 +262,59 @@
           "title": "Japan's military buildup reaches an island paradise where war ghosts linger reut.rs/4lGGMji",
           "url": "https://bsky.app/profile/reuters.com/post/3n4c5jmua4r2y",
           "tracker": "japan"
+        },
+        {
+          "title": "Kenya's capital risks running out of water by April 2027 if rains fail",
+          "url": "https://www.bbc.co.uk/news/articles/cvn0d7yn1n02o?at_medium=RSS&at_campaign=rss",
+          "tracker": "horn-of-africa-drought"
+        },
+        {
+          "title": "Israel’s Parliament to Vote on New Government That Would Oust Netanyahu: Live Updates - The New York Times",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE96dTN2NFhTN1dIV1NPazlrdW50YjE5NDJCdmROOE0yaFlhYjA3VlVvclkyY0hNa0xpRy1ubkNWNUk5YlQ3b1M5X2JFb3dtTkF2Qld1Y2dyMVpnclQ5dUltbDhxbnpDUEZHR3oyQzhoVi1rQXZCNUNNRm0xMFo?oc=5",
+          "tracker": "israel-palestine"
+        },
+        {
+          "title": "Trump administration strips ABA's authority to accredit law schools - NPR",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOcFpjSjlzaWVQQmRueEpXSlhfZUV2MlRGNWJuaktiN0RvemlSVEFUbThlNnJ6Qm1TVkxGbFBlZkVIZTRicS0xU29WR0Y5YVVYLVdRU25HQWtQMThNMkZPUnhhYmV5cktSOVN1SlRZNWZYSmtVWHZlUXJ3Q1hMa3lVZFpUTGVBNldlT1Q4dTJJR20xU2xIRHZvWUpOa05RenRYazhTYkVvekRyaWk0ZjBkZA?oc=5",
+          "tracker": "trump-presidencies"
+        },
+        {
+          "title": "“I give her a lot of credit,” President Donald Trump said. - Politico",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNdVllWHE4OGRVMVNEZENqUUJ0TXZiNmI5eDRHN18yMGVjMXZWUlhlbXdabHhxeDZPTi1wa0ttLWViNk0tOG1Sd0ZKSThocElEVUl2LUZyemxNQ2dZcmJBQjJmV3JsOHRkTGR3WDZJZHZXSmJ2cC1fX085NndiTk82UTh2a01NWGZwWGRQag?oc=5",
+          "tracker": "trump-presidencies"
+        },
+        {
+          "title": "FBI names Trump an ‘honorary special agent’ despite his 34 felony convictions - The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQNnFSV1BGNnU0NVh1UTJXd1pycTZualZ5WXo5SGY1YzctM29nNXNTZXhnSDZ2WTN6eTZ6UGhEQmxhTU1GRmtIMXZCc04yb05xbS1PV3ZES0JVNUtnOUZXQklVa0VhQ1hRUjRLS053U21UZzgwTmh3SS16MUp2c2tqQXJvTnpNMFU?oc=5",
+          "tracker": "trump-presidencies"
+        },
+        {
+          "title": "Alito warns deportation battles ‘could go on forever’ if challengers prevail - Fox News",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPNmcwd1I2cVJBZ1R2ZGxSY243bmlISEliaFNxQUhheG9Pell4a3ZxVFlyVGlITV9mdHVBSnJuamFqQ2VfWVYyZFVNTU5aalpTSHVxUmpiUmJSZWFrejI4S2NmTXNwYUZ4SDF0OWh1UVhDbUpJNzYyMDhJV1dNb1B0djFlVElnOHdDYzQyRTNnYVpwR0VST1NqSjF5TndiWjBfM25wdGc4UdIBrAFBVV95cUxOeVFhMmVIOGQ0ZzFBUG5kXy1uLWRXS2ZGMW44SFRUR1BURmY5UXZKb0NTbUdNMTZDMXNITDJFUjUxOTQtSlQ2UHc0THh4S3lOTHRrXzNsUVNOOVRFMlF4cUpQU3hvOWQySUR6eXdsNFphN0VWQ3J5d2xzREJRV1E4bTFfekpqOGZUWjZ4czFaZWk2NnlCSGxtSG5DdF9lZFNQRWNKSXpwS3hIUXB2?oc=5",
+          "tracker": "ice-history"
+        },
+        {
+          "title": "Putin boasts of nuclear might and Ukraine advances at annual news conference - NBC News",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPN1N3NXRvSnd2WTFZMlR2VUlCTWtwMGFoYnNxbTdCNEZWZndjQkJSTUttNXI4bXluR2VRN09iX1JSYXhMU3lnSXFmSnFXeG4ySF9YYnVFallRS3JOZVhBdUh4OTZRODV1YzdlcmxNTk1EZVJZQTJpMVpKS3pJOHAzYy03bTc0SkZSQVdpeUZnSUoybVEteEVGd3FJVEhaWnVFYklKbEV6TU4xVWY0VWc?oc=5",
+          "tracker": "ukraine-war"
+        },
+        {
+          "title": "“Así es la democracia”: Sheinbaum destaca la seguridad como objetivo común pese a diferencias con gobernadores - La Jornada",
+          "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNcEw1SWI2LXBmUWRQcnJ5dTNzYkx5S0o2LTUxUEp6akpVRTRabDFMWEdnSHJwZEtkaUtUSHhFZTZCWFhqUXh4b2JJZTJfeEVvWXFSeU0zRFFEZ25kVUxRcWdPRndCbjJDQld0Y3M3UjFsMzBKX1d0YnVXY01ZX2hPMDZKZkNaaDlDUjV0ZkhGTENmeXQ5dWdXb0Zya2huUmxNZFZjYVBmdmZlNmxGY2t5NGdHUWJ2NXh5Z0NPSnkxZjVfamcyWWc3bDhxb0dqVlA3cjdpZmttSDZIZmxDNmQzQXhIMHMtZXpjRklycTJGVWVfOUEwQ0lYakYwS29CRnNFR1hj?oc=5",
+          "tracker": "sheinbaum-presidency"
+        },
+        {
+          "title": "Putin asegura que la conquista del este de Ucrania es \"inevitable\" pese al lento avance de la guerra - BBC",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9TcWNyS0lMeEFGRmQwNmJxX0lCbXBSTDE5SG54UU9HNkVxNEdBc2RZa2cyaGwtWXFkc3p4Y1daV005cXVLR0lGcDhXa0xYbEFxbVhYX0U2bFp3TWly0gFiQVVfeXFMTTF6VlIybU14bm4wa0lHeW5FdV9haWg4UDJSQXVqWFZGZDFoZTZhUU5DbTdZS1dGeGRZTnV4c2U2YWJ2cVFWaEhpdUcwZUg4ZWE3QUt5SzdvUkdoSDU3bHBxNXc?oc=5",
+          "tracker": "ukraine-war"
+        },
+        {
+          "title": "Nvidia’s CEO Jensen Huang apologized for “poor judgment about security” and promised new security protocols as lawmakers investigate how his company’s AI chips made their way to China.",
+          "url": "https://bsky.app/profile/apnews.com/post/3n4driyujyz2d",
+          "tracker": "china-tech-revolution"
         }
       ],
-      "latencyP50": 5150
+      "latencyP50": 2791
     }
   }
 }
