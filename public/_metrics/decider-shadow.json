@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "model": "StrandsAgents/strands-decider-E2B-gemma4-v2-2611",
+  "revision": "eca68159a790d1e7ff93559d166dc3fbe24d5975",
+  "lastWindowEnd": "2026-12-10T22:25:55.960Z",
+  "days": {
+    "2026-12-11": {
+      "runs": 1,
+      "candidates": 109,
+      "asked": 91,
+      "transitions": {
+        "queue→queue": 10,
+        "discard→queue": 22,
+        "discard→discard": 73,
+        "queue→discard": 3,
+        "alert→alert": 1
+      },
+      "vsHeavy": {
+        "n": 15,
+        "kwRight": 2,
+        "bRight": 6,
+        "droppedHeavyAgreed": 3,
+        "droppedHeavyDisagreed": 0
+      },
+      "latencyMs": [
+        8618,
+        5940,
+        5918,
+        9988,
+        3814,
+        3838,
+        3813,
+        5102,
+        3860,
+        7716,
+        8590,
+        4010,
+        4059,
+        7778,
+        9373,
+        4129,
+        4096,
+        5945,
+        4043,
+        8429,
+        3842,
+        10198,
+        7447,
+        7795,
+        4073,
+        4979,
+        3805,
+        3901,
+        3952,
+        3866,
+        3855,
+        4250,
+        7579,
+        3893,
+        3880,
+        3901,
+        3832,
+        3919,
+        3920,
+        3922,
+        5150,
+        4048,
+        3831,
+        3928,
+        3870,
+        4255,
+        9349,
+        7506,
+        10091,
+        8715,
+        3852,
+        10082,
+        8542,
+        4312,
+        4519,
+        8371,
+        3865,
+        10334,
+        6550,
+        7415,
+        4973,
+        6088,
+        8286,
+        7861,
+        4136,
+        10656,
+        5056,
+        7446,
+        11117,
+        4216,
+        10326,
+        6571,
+        10341,
+        7174,
+        6103,
+        5929,
+        3837,
+        4094,
+        4850,
+        4412,
+        11226,
+        7246,
+        4399,
+        9050,
+        6805,
+        4087,
+        5289,
+        7450,
+        7874,
+        7483,
+        9962
+      ],
+      "rescued": [
+        {
+          "title": "Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal",
+          "url": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss",
+          "tracker": "china-tech-revolution"
+        },
+        {
+          "title": "Trump Administration Strips American Bar Association’s Ability to Accredit Law Schools - The New York Times",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPVkx0WUljMnk2TTNFdHNQWFl5cGNtNl9FV1BTMndxdmhzb2FuTlNHRG5DNW1ydklDTXRpUEhZWEVuTWNBMldILTlGV1o0OGVCejBraklNbVVZUU1WTnBCTXB2dGZrcnkxUXh6Z3RhM1psOTM5dWlGZklBLXdhell6NlRYOHNpdnNo?oc=5",
+          "tracker": "trump-presidencies"
+        },
+        {
+          "title": "Israel's Eisenkot set to oust Netanyahu after sealing deal with religious party - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOU29ReEU0Mk1mV0NnQ0N6bFF0MHVXOG53N0lEYk5sUG5rN0pHV0JTaW5rNWVKNFJSUDUyeVlhQmdsRUFDT1FHdVBGLUtKRTFaUk10dlZjZHljdkpTU29nQ09sbjNlV1NnRzJVMHVwWEJLMnB4di0yMnNqVmhrTUkzWTNrd2NvaFFPNHkzRTlxUFZ3b3NpbWVzeXFkdVR4UnJkRllfUEdibm0xczhIZGNpcm4xbnZqQQ?oc=5",
+          "tracker": "israel-palestine"
+        },
+        {
+          "title": "Humanoid robot soldier wows China air show, but combat use may be years away - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRnNleXp6SnNDUXhqQmVMaHVkMG00TjJwb2JtXzJ6YzRNTDJoakFNMlFnVDVCNmg2TElrU2doSDdEYjE3LTNXdW0tdU1CWUxvUWxGcGR3X19tcjRfN3B1RVQxX3FaNURPaXpxZHRMMEs5S3VZY1RKRzBYMWhzVzNpWGczenNYYTZEbHg2WDFLWHB6bmZvZ2VyeGYwQkRpWUVLZExtUGgzeHh4c0lxZ2x2amVpRnQ2SW5hLWdJ?oc=5",
+          "tracker": "china-tech-revolution"
+        },
+        {
+          "title": "Washington sanciona a expolíticos y expolicías de una red de 24 personas que colaboraban con el Cartel Jalisco - EL PAÍS",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNSk1IWGpkZndGM2lSVlIzTGdacEtfbURsSVNxX2lQNzNwT1ctc0tUaEtEaWVyYi1aaGptS1k2RTUwOFFxYnM2UGxfWDNDcnBQWmN4ZEZWSkxybXU1dzZKczJIMjdyNnpUbENLV1g3TEEzUGtyQTVrZ0J0RHNfYmxJaVZJSWxZYXhhS2hKUU5FT3E5V0l6bkNyTl9PV0dJSHJDVkdEaHFtSXRFNlhjcVpEd2o1cnA2eW53Qkw5YndnVG9UZHZiMWwxVFcwVVVkYkVpdkNPR0pFOTlBN0VSSlNKa3JLNFhGQ3M?oc=5",
+          "tracker": "mencho-cjng"
+        },
+        {
+          "title": "Hoy No Circula, jueves 10 de diciembre: estos autos descansan en CDMX y Edomex - UnoTV",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNMG02WHU0VTJrNTcyVW5PZmdkNTFnNEJhRFZySUhrd1dFUDluQlVpWEY5QkQ2MUo0c3FCdDJ6eDE1ODB0VHM0R2l1UWdMd1lyVDI0S19qTUE2R3RLbzRZcUtaZ3NRT2xSX2tlRWR0QlVrSGNIQ0paU2RTVmZ4RndEN0FiR19xNUMtWGRtZnlHQk1RVWVlZHBLZ1FaVDQzUXM5X3NzY081bGtnVVdMVUIzajlaVzVDd0lnMTZhTzBpNUh6Zw?oc=5",
+          "tracker": "cdmx"
+        },
+        {
+          "title": "Es realidad que cárteles controlan zonas en México.- Rubio - Reforma",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQOGpCRU91c2diZWREdnA2TVdSWHdiY1htZUx1UFFacFkzT1kwV1VtbTBXeVBKYUlSQVpZeFZaYkh3c1lyYXV6ZTdkSnVTWHhDc0JSYVlJMjBRbzR2dVM2TndhWk8yVEIzaEw2M0lhOFRyc0tjWTQwZ2t0VjlEWUduUzFGT2pkWHlCQi1yLVVYeVFmbm04?oc=5",
+          "tracker": "mexico"
+        },
+        {
+          "title": "Irán entra en confinamiento con cierre de escuelas y oficinas por un brote de gripe y escasez de combustible - BBC",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9mRVp0Z0JRMjBTTTZ4a0I2cm1obHVBUXM0MmpReXpVUXY4dTFBRXBpX21tWWM4SzRZNEFDaXpNcnZLUGZkWUx5OUZXMDJnYWkxeGdGQUQwZkJpX0Z20gFiQVVfeXFMTkNfVTZNSkFyd1VIVVN5TF9zLWNoRTI2YmFwekstNmtOLS0zaFN0YXdyekZDUGZYdEk5VmlMZHpSRENBRXBQblktdlozYTBRNFBMaHdlWHBGUGY2ZS03bExRT1E?oc=5",
+          "tracker": "iran-conflict"
+        },
+        {
+          "title": "Sube Fed tasa de interés; prevé dos alzas más en 2027 - Reforma",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZ05BYVFUSEI0NzBhS2xFZktkSDZ4NE1MQjZlMUkwdk01N2F1RXBQRzA4eW1iMzRaLVdaWnhtM0ttT09TQ1VSVmZOaTloVC1IN0ZidWZZdTlKZmMwUUFEVHZORHpkbnA3UERhMTdCdzJORl84VFhSV0k3b3FMWWtqQ2RFYzVmX0hyVWVuTzlMNA?oc=5",
+          "tracker": "global-recession-risk"
+        },
+        {
+          "title": "Japan's military buildup reaches an island paradise where war ghosts linger reut.rs/4lGGMji",
+          "url": "https://bsky.app/profile/reuters.com/post/3n4c5jmua4r2y",
+          "tracker": "japan"
+        }
+      ],
+      "latencyP50": 5150
+    }
+  }
+}
