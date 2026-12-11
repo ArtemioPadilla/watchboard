@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-11T14:57:45.002Z",
+  "generated": "2026-12-11T15:19:31.110Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261211151930-bsky-app-profile-reuters-com-post-3n4foblneuc2a",
+      "timestamp": "2026-12-11T15:19:30.924Z",
+      "tracker": "ukraine",
+      "title": "A car bomb in central Kyiv killed Brigadier General Serhii Sirchenko and two other senior officers in an attack that Ukrainian officials have classified as a terrorist act and part of Russia's broader policy ‌to destabilize reut.rs/4AJlVAO",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4foblneuc2a",
+      "source": "bsky:reuters.com",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "light",
+      "geo": {
+        "lat": 50.45,
+        "lon": 30.52,
+        "place": "Kyiv",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261211143440-bsky-app-profile-aljazeera-com-post-3n4fm5o7ac22h",
       "timestamp": "2026-12-11T14:34:40.262Z",
@@ -960,21 +980,6 @@
       "decision": "update",
       "feedOrigin": "rss",
       "scanType": "heavy"
-    },
-    {
-      "id": "20261210032718-news-google-com-rss-articles-CBMiUkFVX3lxTE9ITmpTTWlQdVBMNkU",
-      "timestamp": "2026-12-10T03:27:18.109Z",
-      "tracker": "hormuz-food-security-crisis",
-      "title": "US urges shipowners to increase oil shipments through Strait of Hormuz - FT - Iran International",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9ITmpTTWlQdVBMNkU4RmMxUW42YTUyUDlxWUhTVGx0WVBHNUFKMkoxb3VXV1RzVktOX3pqX1NwVUJkNVV5SVItZWJHUnVUaW4zN3c?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "source": "",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "resolved": true
     }
   ]
 }
