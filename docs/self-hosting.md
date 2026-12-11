@@ -88,6 +88,10 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `CLAUDE_MODEL` | CI scripts | `scripts/lib/model.ts` |
 | `CLOUDFLARE_ACCOUNT_ID` | CI scripts | `scripts/ci/kv-newsletter-audit.ts` |
 | `CLOUDFLARE_API_TOKEN` | CI scripts | `scripts/ci/kv-newsletter-audit.ts` |
+| `DECIDER_MAX_CANDIDATES` | CI scripts | `scripts/decider-shadow.ts` |
+| `DECIDER_MODEL` | CI scripts | `scripts/decider-shadow.ts` |
+| `DECIDER_REVISION` | CI scripts | `scripts/decider-shadow.ts` |
+| `DECIDER_URL` | CI scripts | `scripts/decider-shadow.ts` |
 | `ELEVENLABS_API_KEY` | CI scripts | `scripts/narrate-elevenlabs.ts` |
 | `ELEVENLABS_MODEL_ID` | CI scripts | `scripts/narrate-elevenlabs.ts` |
 | `ELEVENLABS_VOICE_EN` | CI scripts | `scripts/narrate-elevenlabs.ts` |
@@ -100,7 +104,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `GH_TOKEN` | CI scripts | `scripts/tally-tracker-votes.ts` |
 | `GITHUB_OUTPUT` | CI scripts, video render | `scripts/check-data-freshness.ts`, `scripts/ci/parse-triage-plan.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/record-heavy-triage.ts`, `scripts/self-review-pick.ts`, `scripts/translation-run.ts`, `video/src/resolve-cut.ts` |
 | `GITHUB_REPOSITORY` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts`, `scripts/notify-social-proposals.ts`, `scripts/tally-tracker-votes.ts` |
-| `GITHUB_STEP_SUMMARY` | CI scripts, video render | `scripts/check-data-freshness.ts`, `scripts/check-media-fingerprints.ts`, `scripts/check-video-destinations.ts`, `scripts/ci/kv-newsletter-audit.ts`, `scripts/ci/prune-candidates.ts`, `scripts/ci/publish-alerts.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/notify-social-proposals.ts`, `scripts/self-review-file.ts`, `scripts/self-review-notify.ts`, `scripts/translation-run.ts`, `video/src/resolve-cut.ts` |
+| `GITHUB_STEP_SUMMARY` | CI scripts, video render | `scripts/check-data-freshness.ts`, `scripts/check-media-fingerprints.ts`, `scripts/check-video-destinations.ts`, `scripts/ci/kv-newsletter-audit.ts`, `scripts/ci/prune-candidates.ts`, `scripts/ci/publish-alerts.ts`, `scripts/decider-shadow.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/notify-social-proposals.ts`, `scripts/self-review-file.ts`, `scripts/self-review-notify.ts`, `scripts/translation-run.ts`, `video/src/resolve-cut.ts` |
 | `GITHUB_TOKEN` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts`, `scripts/tally-tracker-votes.ts` |
 | `GRADUATES_OUT` | CI scripts | `scripts/tally-tracker-votes.ts` |
 | `MAX_BACKFILL_GAPS` | CI scripts | `scripts/backfill-gaps.ts` |

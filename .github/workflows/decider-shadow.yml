@@ -1,0 +1,115 @@
+name: Decider shadow (decision model vs keyword routing)
+
+# Shadow mode for a local decision model next to the light scan's keyword
+# routing (docs/proposals/decision-models.md). It changes nothing the light
+# scan does. Each run:
+#   1. installs strands-decider with CPU-only torch and serves Strands Decider
+#      v2 E2B (Apache-2.0, pinned revision) on the runner — no API key, no quota;
+#   2. re-routes the light-scan candidates logged since the previous run's window
+#      (lagged 8 h so the heavy scan has triaged what the keywords queued) with
+#      policy B: the model decides queue vs discard and the tracker, a keyword
+#      alert is never touched and the model never creates one;
+#   3. writes per-day counts to public/_metrics/decider-shadow.json (the only
+#      writer of that file) and the run's rows as an artifact.
+# After one or two weeks the file says whether policy B agrees with the heavy
+# scan more often than the keywords do, and which discards it would rescue.
+
+on:
+  schedule:
+    - cron: '43 1,5,9,13,17,21 * * *'   # 6 runs a day, off the minute-0 rush
+  workflow_dispatch:
+    inputs:
+      max_candidates:
+        description: 'Candidates to re-route in this run (about 4 s each on CPU)'
+        required: false
+        default: '150'
+
+concurrency:
+  group: decider-shadow
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # commit public/_metrics/decider-shadow.json
+
+jobs:
+  shadow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DECIDER_MODEL: StrandsAgents/strands-decider-E2B-gemma4-v2-2611
+      DECIDER_REVISION: eca68159a790d1e7ff93559d166dc3fbe24d5975
+      STRANDS_DECIDER_VERSION: '0.4.0'
+      DECIDER_URL: http://127.0.0.1:8011
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # The model is 9.6 GB of bf16 weights; the runner starts with ~14 GB free.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup || true
+          df -h / | tail -1
+
+      # CPU-only torch: the default wheel pulls ~5 GB of CUDA libraries the
+      # runner cannot use. Measured: 1.1 GB, ~25 s.
+      - name: Install strands-decider (CPU)
+        run: |
+          python3 -m venv "$HOME/.decider"
+          "$HOME/.decider/bin/pip" install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision
+          "$HOME/.decider/bin/pip" install -q "strands-decider==${STRANDS_DECIDER_VERSION}"
+
+      # bf16 on CPU: in fp32 the E2B model does not fit in the runner's 16 GB.
+      # Measured on 4 vCPU / 15 GB: peak 6.0 GB, 13 s to load from disk.
+      - name: Start the model server
+        run: |
+          nohup "$HOME/.decider/bin/strands-decider" serve "$DECIDER_MODEL" \
+            --revision "$DECIDER_REVISION" --port 8011 --device cpu --dtype bfloat16 \
+            > "$RUNNER_TEMP/decider-serve.log" 2>&1 &
+          for _ in $(seq 1 120); do
+            if curl -sf -m 10 "$DECIDER_URL/v1/systemone" -H 'content-type: application/json' \
+                 -d '{"state":"ready?","questions":{"q":{"type":"noul","instructions":"Is this a test?"}}}' > /dev/null; then
+              echo "model server ready"; exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::the decision model server did not start within 20 minutes"
+          tail -50 "$RUNNER_TEMP/decider-serve.log"
+          exit 1
+
+      - name: Shadow run
+        env:
+          DECIDER_MAX_CANDIDATES: ${{ inputs.max_candidates }}
+        run: npx tsx scripts/decider-shadow.ts --out "$RUNNER_TEMP/decider-shadow-rows.jsonl"
+
+      - name: Upload the run's rows
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: decider-shadow-${{ github.run_id }}
+          path: ${{ runner.temp }}/decider-shadow-rows.jsonl
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Commit the summary
+        env:
+          # push-state.sh alerts the PRIVATE ops chat on final failure;
+          # TELEGRAM_CHANNEL_ID is passed only so it can refuse if the two are equal.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PUSH_STATE_HINT: 'Shadow-mode counts only; nothing was published. The next run re-routes the same window if this one is lost.'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/_metrics/decider-shadow.json
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "chore(metrics): decider shadow run $(date -u +%Y-%m-%dT%H:%MZ)"
+          bash scripts/ci/push-state.sh decider-shadow 5

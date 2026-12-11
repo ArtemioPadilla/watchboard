@@ -103,9 +103,33 @@ Lo que se ve en los ejemplos:
 - **Manipulación.** Los titulares de los feeds son contenido no confiable. Un titular redactado para empujar la decisión podría mover al modelo ("Same Facts, Different Decision", arXiv 2611.27016). La política B limita el daño: el modelo no puede crear alertas ni subir algo a alerta.
 - **Versión fija.** El modelo se carga por nombre con revisión fija (`--revision`). Una actualización en Hugging Face no cambia las decisiones sin aviso.
 
+## Modo sombra (implementado)
+
+`.github/workflows/decider-shadow.yml` corre 6 veces al día. Sus límites:
+- no toca el light scan;
+- no usa secretos ni cuota de Claude;
+- corre E2B con revisión fija, torch solo CPU (1.1 GB) y bf16.
+
+En cada corrida:
+- toma los candidatos del light scan que todavía no ha visto, con 8 h de retraso para que el heavy scan ya los haya triado, hasta 150 por corrida (~4 s cada uno con títulos reales);
+- los rutea con la política B;
+- escribe en `public/_metrics/decider-shadow.json` los conteos por día:
+  - las transiciones palabras clave → B;
+  - cuántas veces cada uno coincidió con el heavy scan;
+  - cuántos descartes de B confirmó o contradijo el heavy scan;
+  - los rescates (descartes de las palabras clave que B mandaría a la cola), para revisarlos a mano.
+- sube las filas de la corrida como artefacto por 30 días.
+
+Prueba local con 40 candidatos reales del 10 de diciembre:
+- 36 consultas, 0 fallos;
+- 7 rescates, entre ellos "Israel's Eisenkot set to oust Netanyahu…" (Reuters), que las palabras clave habían descartado;
+- B coincidió con el heavy scan en 2 de 7 URLs triadas; las palabras clave, en 0.
+
+**Con ADR-0005 (#569):** cuando el state de `public/_hourly/` salga de `main`, este workflow tiene que hacer `pull` de `state/light-scan` y `state/hourly-scan` antes de leer `triage-log.json`.
+
 ## Siguiente paso propuesto
 
-1. **`decider-shadow.yml`**, 4–6 veces al día:
+1. ~~**`decider-shadow.yml`**~~ (hecho, ver arriba), 6 veces al día:
    - descarga E2B y rutea con la política B los candidatos del light scan desde la última corrida;
    - escribe las dos decisiones en un artefacto y en `public/_metrics/decider-shadow.json`;
    - cuando el heavy scan haya triado esos candidatos, compara las dos rutas con su decisión.
