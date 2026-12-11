@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-11T20:19:29.862Z",
+  "lastPruned": "2026-12-11T20:31:55.239Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -63557,6 +63557,52 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.53)",
       "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T20:31:55.202Z",
+      "candidate": {
+        "title": "Medtronic may exit lower-growth China segments amid pricing pressure reut.rs/4CVAxON",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4g7yilwxd27",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T20:25:07.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T20:31:55.204Z",
+      "candidate": {
+        "title": "Democrats decry 'corrupt scheme' as White House maintains use of settlement funds 'vetted' and legal.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4gabezi6u2v",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-11T20:30:05.219Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 38.897,
+          "lon": -77.037,
+          "place": "White House",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
       "model": null,
       "scanType": "light"
     }
