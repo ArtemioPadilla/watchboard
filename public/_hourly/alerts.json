@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-11T21:17:35.403Z",
+  "generated": "2026-12-11T21:28:58.984Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261211212858-news-google-com-rss-articles-CBMipAFBVV95cUxQTlhTQXZtbFdmcWV",
+      "timestamp": "2026-12-11T21:28:58.849Z",
+      "tracker": "russia",
+      "title": "Trump says Russia's Putin has agreed to a holiday ceasefire - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQTlhTQXZtbFdmcWV3R3EzbzV6ZjBxWFNxbVpzd29aUTRBSU9wcGJ5ZmFjSzkwSEgxOGR0QWFlX2xXR01sektvVjEtVmJaVWl4SWtYcEpPXzNtdTRURS16Nng4akNHWEM1UXJ5YjV3bWJtRkZzRXR0dmhhRjZKcDNMdWdDMWotVGlkN2ZWQ25ES3lrWnNGemhqZVM0UURDOVNTQjZtSw?oc=5",
+      "source": "google-news-en",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "light",
+      "geo": {
+        "lat": 61.5,
+        "lon": 105.3,
+        "place": "Russia",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261211184848-timesofindia-indiatimes-com-world-us-trump-putin-speak-russi",
       "timestamp": "2026-12-11T18:48:48.950Z",
@@ -971,21 +991,6 @@
         "place": "Israel",
         "method": "gazetteer"
       }
-    },
-    {
-      "id": "20261210223515-g1-globo-com-mundo-noticia-2026-12-10-novo-premie-de-israel-",
-      "timestamp": "2026-12-10T22:35:15.980Z",
-      "tracker": "october-7-attack",
-      "title": "Novo premiê de Israel promete criar comissão para investigar ataque terrorista do Hamas",
-      "url": "https://g1.globo.com/mundo/noticia/2026/12/10/novo-premie-de-israel-promete-criar-comissao-para-investigar-ataque-terrorista-do-hamas.ghtml",
-      "source": "",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "resolved": true
     }
   ]
 }

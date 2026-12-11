@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-11T21:17:35.342Z",
+  "lastPruned": "2026-12-11T21:28:58.890Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -64218,6 +64218,138 @@
       "decision": "discard",
       "reason": "matched iran-conflict on a single token — no substance (score 0.26)",
       "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T21:28:58.849Z",
+      "candidate": {
+        "title": "Trump says Russia's Putin has agreed to a holiday ceasefire - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQTlhTQXZtbFdmcWV3R3EzbzV6ZjBxWFNxbVpzd29aUTRBSU9wcGJ5ZmFjSzkwSEgxOGR0QWFlX2xXR01sektvVjEtVmJaVWl4SWtYcEpPXzNtdTRURS16Nng4akNHWEM1UXJ5YjV3bWJtRkZzRXR0dmhhRjZKcDNMdWdDMWotVGlkN2ZWQ25ES3lrWnNGemhqZVM0UURDOVNTQjZtSw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T17:23:20.000Z",
+        "matchedTracker": "russia",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan posted directly; bluesky sent + queued for heavy scan (score 0.95)",
+      "confidence": 0.953,
+      "model": null,
+      "scanType": "light",
+      "alertedAt": "2026-12-11T21:28:58.537Z"
+    },
+    {
+      "timestamp": "2026-12-11T21:28:58.850Z",
+      "candidate": {
+        "title": "Maryland becomes first state to declare emergency over cyberattacks targeting government agencies - AP News",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOeW9rS3ljc3hfdUIxRlF0X2lVLWo3WXByLVlmNXhkU1JIZUZ2VkE2NzBUSFdPaFVHa2IyajdXMlRwZ245enJyUXFjN0l2TDN0a3ZRSnFVNF9KM1U0ZmFncE1kcklwSjJZMXgzdGlzZl84MDkyNzlrUG1kZU1IeV9TZzNlbW5fbzNpVDZ6cDJIbjNlR2p5dFBQcjB6clduRXp6enR0UHYxMk1XNl83UndSMg?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T21:06:00.000Z",
+        "matchedTracker": "ecuador-narco-conflict",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T21:28:58.852Z",
+      "candidate": {
+        "title": "Justin Timberlake still isn’t sorry about what happened with Britney Spears - CNN",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOM3o1azA2R1FmeU9zeHhmWEFPM0EwYy1MaUxuRjV6cUtsWERTOE5sSXUzRWtPLTBVcHBtRG1MWU9za1ROMFdIR1hxYndRZWxxMmFpSTd0T1plZTdiYWhNSEtIbjZUXzlnTUJqS1pfRTNRX2NCeEN3SGtaYzBXaFVHS2JPdTRhTnQ2MkY0NTlFdG1YUQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T17:01:41.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T21:28:58.854Z",
+      "candidate": {
+        "title": "EU propone a dirigentes de Cuba exiliarse en Turquía: ‘NYT’; ellos son los que deberían mudarse, responde La Habana - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQSmdaMFhXQzI4N2RHV05VUUFnamV4NjAtb0NBWURsWFRlTmVzOU5KNDd3MkJYMU5ZLVFtNnluTXdyLWd0a2VYbHB3dUs1LTdlbUdhRVRRMlZpMWczYnNLY1ZkMmxNenFPOEh0d0pTUHp3cEFfV2UtbVNGOXBpb0kteXR2WGpvbmVWcWZtYzh3Y3RhNksyejZfdGZpRXFDc0RJT0RsX2JsYklhMDYtSElpM21xdzZrdERhRkxKWFVGZmFkdC1fMkpkSlYzdVBob1RYaXVET09zN250VmYzTnQwRzhOT0pvbjdNa29ta3JXeTNINzJZTmtsVHBEOWQ3YW9qcEZnNzB4U3M1NG1zNEhBdFhCTmdValIy?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T16:41:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 21.5,
+          "lon": -77.8,
+          "place": "Cuba",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched cuba-crises on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T21:28:58.856Z",
+      "candidate": {
+        "title": "British royals gather for Princess Kate's annual carol service reut.rs/4Aq0bc9",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4gddq4izg2k",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T21:25:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched bts on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T21:28:58.858Z",
+      "candidate": {
+        "title": "The Supreme Court will weigh whether President Trump can keep his chosen federal prosecutors in office without Senate approval.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4gdkkf6vp2f",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-11T21:28:54.000Z",
+        "matchedTracker": "united-states",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.55)",
+      "confidence": 0.5473791666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T21:28:58.859Z",
+      "candidate": {
+        "title": "With all the momentum at their backs, House Democrats chose seven members over 70 to lead the country into its next era.",
+        "url": "https://bsky.app/profile/theintercept.com/post/3n4gdbvnjs42z",
+        "source": "bsky:theintercept.com",
+        "timestamp": "2026-12-11T21:24:03.634Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched papua-riots-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
       "model": null,
       "scanType": "light"
     }
