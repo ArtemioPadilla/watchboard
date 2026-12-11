@@ -1,0 +1,132 @@
+[
+  {
+    "id": "3a0e9936-4d70-4ea7-904b-f8b4ba0da5a9",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "ebola-outbreak",
+    "lang": "en",
+    "text": "DR Congo's Ebola outbreak has passed 13,000 confirmed cases, health authorities told AP on 11 December 2026.",
+    "hashtags": [
+      "#Ebola",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/ebola-outbreak/events/2026-12-11-drc-ebola-passes-13000-confirmed-cases-dec-2026",
+    "image": "https://watchboard.dev/og/ebola-outbreak/2026-12-11-drc-ebola-passes-13000-confirmed-cases-dec-2026.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-12T02:37:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.02,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 3 figures found in the ebola-outbreak data.",
+      "factChecks": [
+        {
+          "claim": "13,000",
+          "status": "verified",
+          "source": "ebola-outbreak data"
+        },
+        {
+          "claim": "11",
+          "status": "verified",
+          "source": "ebola-outbreak data"
+        },
+        {
+          "claim": "2026",
+          "status": "verified",
+          "source": "ebola-outbreak data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Figure and attribution come straight from the digest and event title.",
+        "factChecks": [
+          {
+            "claim": "passed 13,000 confirmed cases",
+            "status": "verified",
+            "source": "AP via ebola-outbreak event, 2026-12-11"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "caa1f000-3777-4714-939e-03224c34b865",
+    "type": "digest",
+    "voice": "analyst",
+    "tracker": "cdmx",
+    "lang": "en",
+    "text": "CDMX's Dec 8 security report put November 2026 homicides at 1.93 per day, the lowest November in 14 years. High-impact crime is down 20% since 2024. The Cutzamala system stood at 97.45% on Dec 1, its best level in 8 years.",
+    "hashtags": [
+      "#CDMX",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/cdmx/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-12T05:37:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 6 figures found in the cdmx data.",
+      "factChecks": [
+        {
+          "claim": "2026",
+          "status": "verified",
+          "source": "cdmx data"
+        },
+        {
+          "claim": "1.93",
+          "status": "verified",
+          "source": "cdmx data"
+        },
+        {
+          "claim": "14",
+          "status": "verified",
+          "source": "cdmx data"
+        },
+        {
+          "claim": "20",
+          "status": "verified",
+          "source": "cdmx data"
+        },
+        {
+          "claim": "2024",
+          "status": "verified",
+          "source": "cdmx data"
+        },
+        {
+          "claim": "97.45",
+          "status": "verified",
+          "source": "cdmx data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "All figures are from the tracker digest, attributed to the city's own report; critics dispute the security model's effectiveness.",
+        "factChecks": [
+          {
+            "claim": "1.93 homicides per day in November 2026",
+            "status": "verified",
+            "source": "cdmx digest and event"
+          },
+          {
+            "claim": "Cutzamala 97.45%, best in 8 years",
+            "status": "verified",
+            "source": "cdmx KPIs"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  }
+]

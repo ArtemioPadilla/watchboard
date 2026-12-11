@@ -13,7 +13,7 @@
     "link": "https://watchboard.dev/ebola-outbreak/events/2026-12-10-who-six-month-truce-call-drc-ebola-dec-2026",
     "image": "https://watchboard.dev/og/ebola-outbreak/2026-12-10-who-six-month-truce-call-drc-ebola-dec-2026.png",
     "memegenUrl": null,
-    "publishAt": "2026-12-11T08:00:00Z",
+    "publishAt": "2026-12-11T14:37:00Z",
     "status": "auto_approved",
     "estimatedCost": 0.02,
     "judge": {
@@ -68,7 +68,7 @@
     "link": "https://watchboard.dev/ebola-outbreak/events/2026-12-10-who-six-month-truce-call-drc-ebola-dec-2026",
     "image": "https://watchboard.dev/og/ebola-outbreak/2026-12-10-who-six-month-truce-call-drc-ebola-dec-2026.png",
     "memegenUrl": null,
-    "publishAt": "2026-12-11T13:00:00Z",
+    "publishAt": "2026-12-11T17:37:00Z",
     "status": "auto_approved",
     "estimatedCost": 0.02,
     "judge": {
@@ -183,7 +183,7 @@
     "link": "https://watchboard.dev/yemen-conflict/",
     "image": null,
     "memegenUrl": null,
-    "publishAt": "2026-12-11T13:00:00Z",
+    "publishAt": "2026-12-11T20:37:00Z",
     "status": "auto_approved",
     "estimatedCost": 0.01,
     "judge": {
@@ -381,6 +381,321 @@
             "claim": "Inflation 12.0% in October, urban 12.7%",
             "status": "verified",
             "source": "Egypt tracker digest"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "a2e01c31-622d-410f-ac7b-87c6b9c8b767",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "ukraine-war",
+    "lang": "en",
+    "text": "A car bomb in central Kyiv killed four people, including a senior Ukrainian military commander, a security official told AP on 11 December 2026.",
+    "hashtags": [
+      "#Ukraine",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/ukraine-war/events/2026-12-11-kyiv-car-bomb-kills-four-senior-commander-20261211",
+    "image": "https://watchboard.dev/og/ukraine-war/2026-12-11-kyiv-car-bomb-kills-four-senior-commander-20261211.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-11T23:37:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.02,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 2 figures found in the ukraine-war data.",
+      "factChecks": [
+        {
+          "claim": "11",
+          "status": "verified",
+          "source": "ukraine-war data"
+        },
+        {
+          "claim": "2026",
+          "status": "verified",
+          "source": "ukraine-war data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Single-source AP report attributed to a security official; figure matches the digest.",
+        "factChecks": [
+          {
+            "claim": "four people killed including a senior commander",
+            "status": "verified",
+            "source": "AP via ukraine-war digest, 2026-12-11"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "6f0e81c1-52a3-4b54-b295-4eaa8ca37224",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "hormuz-food-security-crisis",
+    "lang": "en",
+    "text": "Iran announced a 24-month ban on the Strait of Hormuz for ships that visit Israeli ports, Al Jazeera reported on 11 December 2026.",
+    "hashtags": [
+      "#Hormuz",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/hormuz-food-security-crisis/events/2026-12-11-iran-24-month-hormuz-ban-ships-israeli-ports-dec-11",
+    "image": "https://watchboard.dev/og/hormuz-food-security-crisis/2026-12-11-iran-24-month-hormuz-ban-ships-israeli-ports-dec-11.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-11T18:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.02,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 3 figures found in the hormuz-food-security-crisis data.",
+      "factChecks": [
+        {
+          "claim": "24",
+          "status": "verified",
+          "source": "hormuz-food-security-crisis data"
+        },
+        {
+          "claim": "11",
+          "status": "verified",
+          "source": "hormuz-food-security-crisis data"
+        },
+        {
+          "claim": "2026",
+          "status": "verified",
+          "source": "hormuz-food-security-crisis data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Announcement attributed to Al Jazeera, not independently confirmed.",
+        "factChecks": [
+          {
+            "claim": "24-month ban on ships that visit Israeli ports",
+            "status": "verified",
+            "source": "Al Jazeera via hormuz-food-security-crisis digest"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "470f5dd2-a66c-40c3-a874-09bd8010abe3",
+    "type": "digest",
+    "voice": "analyst",
+    "tracker": "gaza-war",
+    "lang": "en",
+    "text": "Gaza Health Ministry: cumulative toll 74,820 killed, 176,457 wounded. 13 weather-related deaths in a month and 120,000 tents flooded as winter hits displaced families. OCHA: November aid trucks fell 35% from October; winter-shelter funding covers 10% of need.",
+    "hashtags": [
+      "#Gaza",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/gaza-war/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-11T08:00:00Z",
+    "status": "rejected",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "KILL",
+      "comment": "post is 303/280 characters; the model asked for review",
+      "factChecks": [
+        {
+          "claim": "74,820",
+          "status": "verified",
+          "source": "gaza-war data"
+        },
+        {
+          "claim": "176,457",
+          "status": "verified",
+          "source": "gaza-war data"
+        },
+        {
+          "claim": "13",
+          "status": "verified",
+          "source": "gaza-war data"
+        },
+        {
+          "claim": "120,000",
+          "status": "verified",
+          "source": "gaza-war data"
+        },
+        {
+          "claim": "35",
+          "status": "verified",
+          "source": "gaza-war data"
+        },
+        {
+          "claim": "10",
+          "status": "verified",
+          "source": "gaza-war data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "REVIEW",
+        "comment": "Health Ministry figures are contested by Israel; attributed in text.",
+        "factChecks": [
+          {
+            "claim": "74,820 killed and 176,457 wounded",
+            "status": "verified",
+            "source": "gaza-war KPIs, Gaza Health Ministry"
+          },
+          {
+            "claim": "aid trucks fell 35%, shelter funding 10% of need",
+            "status": "verified",
+            "source": "OCHA via gaza-war digest"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "bc461921-f6b7-4882-8c6e-454f6addb49c",
+    "type": "contested",
+    "voice": "analyst",
+    "tracker": "russian-fuel-crisis",
+    "lang": "en",
+    "text": "How much Russian refining capacity is disabled? Ukraine's General Staff put it at 42.74% in July 2026. The IEA said losses were \"more than 20%\" at peak. Reuters reported national oil processing fell only 3–6%.",
+    "hashtags": [
+      "#Russia",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/russian-fuel-crisis/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-11T22:00:00Z",
+    "status": "pending_review",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "REVIEW",
+      "comment": "the model asked for review",
+      "factChecks": [
+        {
+          "claim": "42.74",
+          "status": "verified",
+          "source": "russian-fuel-crisis data"
+        },
+        {
+          "claim": "2026",
+          "status": "verified",
+          "source": "russian-fuel-crisis data"
+        },
+        {
+          "claim": "20",
+          "status": "verified",
+          "source": "russian-fuel-crisis data"
+        },
+        {
+          "claim": "6",
+          "status": "verified",
+          "source": "russian-fuel-crisis data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "REVIEW",
+        "comment": "Both sides attributed without adjudication; figures taken verbatim from the tracker's disputes.",
+        "factChecks": [
+          {
+            "claim": "42.74% disabled per Ukraine's General Staff, July 2026",
+            "status": "verified",
+            "source": "russian-fuel-crisis disputes"
+          },
+          {
+            "claim": "IEA 'more than 20%' at peak; Reuters 3–6%",
+            "status": "verified",
+            "source": "russian-fuel-crisis disputes"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "5a905c2b-b7a6-4a15-bffc-a373a6cc98cd",
+    "type": "digest",
+    "voice": "analyst",
+    "tracker": "cdmx",
+    "lang": "es",
+    "text": "El informe de seguridad de CDMX del 8 de dic. ubicó los homicidios de noviembre de 2026 en 1.93 por día, el noviembre más bajo en 14 años. Los delitos de alto impacto bajan 20% desde 2024. El Cutzamala: 97.45% al 1 de dic., su mejor nivel en 8 años.",
+    "hashtags": [
+      "#CDMX",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/cdmx/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-11T18:00:00Z",
+    "status": "rejected",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "KILL",
+      "comment": "post is 293/280 characters",
+      "factChecks": [
+        {
+          "claim": "2026",
+          "status": "verified",
+          "source": "cdmx data"
+        },
+        {
+          "claim": "1.93",
+          "status": "verified",
+          "source": "cdmx data"
+        },
+        {
+          "claim": "14",
+          "status": "verified",
+          "source": "cdmx data"
+        },
+        {
+          "claim": "20",
+          "status": "verified",
+          "source": "cdmx data"
+        },
+        {
+          "claim": "2024",
+          "status": "verified",
+          "source": "cdmx data"
+        },
+        {
+          "claim": "97.45",
+          "status": "verified",
+          "source": "cdmx data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Spanish version of the CDMX digest with identical figures.",
+        "factChecks": [
+          {
+            "claim": "1.93 homicides per day; 20% drop; 97.45%",
+            "status": "verified",
+            "source": "cdmx digest and KPIs"
           }
         ]
       }
