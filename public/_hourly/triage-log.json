@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-11T22:43:05.661Z",
+  "lastPruned": "2026-12-11T22:57:58.747Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -67796,6 +67796,228 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:57:58.700Z",
+      "candidate": {
+        "title": "Supreme Court to hear cases on Trump’s power to install US attorneys - Politico",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPa01pakxaTnlqYTlfTnZyRS1xVy1RTnlCRko5Z18zOEJ0YTdrejlYblc5alBQN2lBLTM3VG5LWkJkTFg2VFNRSUlpOEY3WncyV1lIME5WeGpkWlFRYThsalhBVWtadXg3Yjk2ajM1R1Y4OVRrSnlWTGliQ3BsRUdVM0lIei10ajVWUUNQeFVBbw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T21:21:00.000Z",
+        "matchedTracker": "united-states",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.55)",
+      "confidence": 0.5473791666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:57:58.702Z",
+      "candidate": {
+        "title": "Trump says Putin agreed to 2 holiday ceasefires with Ukraine and finalized a prisoner exchange - AP News",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNZXhRZjd3U29KTHlxVnpLVXpTXzFwT1JhN1pDQlJjTmdLRWlKd1JKQnREaDZVWTNBN21mcHZBYUpreDdsYlVjeXp3RTNzeWZnMTZJVWtsZnBtS0haMWFrNE1paGNDTUsyc0lKVmRtVEU5TWE0bHM1a3JscHBlcUhKRk5HNHdqNHFtdXFZU3ZoLTdZUQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T19:31:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 48.4,
+          "lon": 31.2,
+          "place": "Ukraine",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched russia on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:57:58.703Z",
+      "candidate": {
+        "title": "GOP senator blocks Democratic move to restrict funds for Iran war - The Hill",
+        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQQzdzcEJGeWpCdGc5Y0Fabk1DMWJOWDF0cUl5UjlfSVpacVgwbWpPQ0V1T2ZaaDVMWDhDU0FGaWFUb3E3STJuNVlQNVRtNzlTSERXeFpFQ1NuTGMxaHVEXzdlSGc3RERLdFhfY0VOUVlVdmxKNTZ2NnBaQzQ5Wm9KcVNCTnjSAYoBQVVfeXFMUFlaTVNweXJod3dYNFRGSGE1M1owMkRmZUE2U0prM05rNDJpSUhYTS1Na3p6aHFvZE9NbFR3TGY2ekJMOURIa0NiUUNhNnQ5ZUtILWVVX1VicFFFU3cwT2ZiYmRnMjI0VGo5QUk0U1Z3d2dWaGR4X2htWFdRTzJtV1RPX2MwR2xnYjJn?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T16:39:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.32,
+          "lon": 48.67,
+          "place": "Iran",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched iran-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:57:58.705Z",
+      "candidate": {
+        "title": "Pentagon sounds alarm after China flaunts humanoid robot soldiers and AI-powered weapons - The Independent",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNWGhoeU9KN1lxTlliWVdHSlpWOFN1Slk5d0dNbWhwWnRkLTBqcWh0TWFxVmRYN0V3VUROWmNkOWU5MkVMQWhwR2UyX3F5clpzV1lsWU91NmZzZXVPaDh5QkVTZHNldVg5dU1sbFdHLXJqRTBHeUVGTUJIbmM4VVhVU2x5YlZNWm01cWlodGNncUVYUjRzcDMyZDdZWVhIUjRNSW5rWGtRVEN4Wl9U?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T09:07:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:57:58.706Z",
+      "candidate": {
+        "title": "Hemp gummies are now banned, as Congress ignores Trump - Politico",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSm9DTS16cFR0M2diZjc4UjR2OHdMV0NRcWdhbEZaVWNES3NPb0VQRkVkeDVqZU5MVi13TWJTUE9Da0o3ekRxbERjOGJleGpuYV9PVmNVNnNZSXpOMWRiTWREbzhPYXBJenRfT1R6U3BOVmg1blNncVBfTzlvUlAwbzhaS1pTMUo5a3BxdnNfUjJXQnRVcGxr?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T21:53:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched united-states on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:57:58.708Z",
+      "candidate": {
+        "title": "Aprueban diputados la reforma rasurada de seguros médicos - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5KQXV5RV9hWW9pN3Q5aHhlTlViNFNMN190a1U4azl1amV2bHZDeTVOUVRRM0FJNlNYbmptWFdwU3ZJUHVwNkdxbWV2dmxZSnkxOGtWX19FX0NBX0sxcHNBV2wzLVBMZw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T10:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:57:58.709Z",
+      "candidate": {
+        "title": "Hay acciones contra La Familia Michoacana en Valle de Bravo tras detención de alcaldesa: Sheinbaum - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPNVNDN2E2ZUZtSTQ0dl96ZzZyb3FJTHNzU0F0WDNNUWtGX3BFWWhITlBVX0xkaDUtTm5GSlNGVkRmLWUtM2UwbjlBUGpJOHZGMDRhX3pLRUFMUms2NXVEMkpzLWRKT2ZBd1VTTUVzYnRvX0pLY0NYZ1VjbFo4UGdnbXRLcHlNWV90ZTN6a2JGZ19vTnVtNW9meGVGV3lfTW1pbE9JN1BDZS1kZTl1dFUwX3l5WkMwZkhTSnpsTWdodVkyLXFNbmM3SXpFWi16UkNfT293TDA5d3QyUzhKLXlleF9rdnV0WDg?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T15:04:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:57:58.710Z",
+      "candidate": {
+        "title": "Muere Punch, el mono solitario que conquistó corazones en todo el mundo - CNN en Español",
+        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPUUtudGdjXzdLdk1LSTdGNjYwUndGSDd6NTRneTUtNjR6c08zTVJ5N0VSR2xPOHpvMUpqLUNxalA5bVdhcEkydmJTYkdGVF9VWW1TT2FHWFhiRTJNYTJqaE5GTDRFcC11czRSZWdqd3VpSHk5YzNRemU4QU9GeE9lc1dUM2Q?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T10:22:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:57:58.710Z",
+      "candidate": {
+        "title": "Deloitte says US employee payroll data affected by cybersecurity incident reut.rs/4AJpbw7",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4gi3v2ouy2d",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T22:50:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched southeast-asia-escalation on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:57:58.711Z",
+      "candidate": {
+        "title": "Fed's Cook says central bank has more rate hikes ahead of it reut.rs/4Bzw6rH",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ghsvydzg2k",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T22:45:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched global-recession-risk on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:57:58.713Z",
+      "candidate": {
+        "title": "BREAKING: The shooting that killed one person at a Milwaukee mosque on Friday was a “targeted attack” carried out by a 19-year-old man, police said. The shooter succumbed to his injuries after being taken to the hospital, Milwaukee Police Chief Jeffrey Norman said.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4gi24fmih2f",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-11T22:49:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched iran on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:57:58.714Z",
+      "candidate": {
+        "title": "NEW - American political scientist Bruce Gilley has accused German public service broadcaster Deutsche Welle of censorship.  Read here:  https://www.disclose.tv/id/5yku49gj1n/    @disclosetv",
+        "url": "https://t.me/disclosetv/22398",
+        "source": "tg:disclosetv",
+        "timestamp": "2026-12-11T22:45:49.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "telegram",
+        "sourceTier": 3
+      },
+      "decision": "discard",
+      "reason": "low score (0.24)",
+      "confidence": 0.23616666666666666,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
