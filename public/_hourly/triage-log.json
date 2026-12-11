@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-11T22:18:46.339Z",
+  "lastPruned": "2026-12-11T22:30:55.029Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -66189,6 +66189,234 @@
       "decision": "update",
       "reason": "light-scan alert skipped (same story already alerted) + queued for heavy scan (score 0.95)",
       "confidence": 0.953,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:30:54.906Z",
+      "candidate": {
+        "title": "Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires",
+        "url": "https://www.bbc.co.uk/news/articles/c6y80m73jd1go?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-11T22:08:16.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched russia on a single token — no substance (score 0.28)",
+      "confidence": 0.28454583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:30:54.908Z",
+      "candidate": {
+        "title": "Harry, Meghan and ex-PMs' passports appear to have been exposed in breach",
+        "url": "https://www.bbc.co.uk/news/articles/c3n0lvylpgevo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-11T20:56:01.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:30:54.909Z",
+      "candidate": {
+        "title": "Democrats Eye Ways to Repeal Trump’s Tariffs and Restrict Trade War - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5Qc0RqWEhwUTJ5Q2xlYXlRQTR2ZE5IREZQZ0tVcXJibm5zRGhFa3ROeGE4SDkybDNYN0dpdWR0YjM4WkItOUVweE9IUmF6TGJ1RlRWTC1SeC1SUFhXSFQ3MXFvbS1rSmpwMVl4M3AtZHhjQ2o5OXY2azNsLVc?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T16:05:51.000Z",
+        "matchedTracker": "trump-presidencies",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.55)",
+      "confidence": 0.5473791666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:30:54.910Z",
+      "candidate": {
+        "title": "Appeals court rules Pentagon can’t punish Mark Kelly for urging troops to refuse illegal orders - AP News",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOdy1PeVdPQXlxVHhDVWZNSlFEekdrTEFFSERhWmtEM0M5VFUtN1pwd3NUSU9NaFBoSVZmZVkwbGxrTDljWm1pdkJjMk96YWg4YlVsSVlIMWlxdlRIeURPZ1B6U0lhRzNoZ0RHNWlTM3FLa2sydEt3VTZlZ2ZYUjA4U2VCdW5xODNldXBmeQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T21:07:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 38.8719,
+          "lon": -77.0562,
+          "place": "Pentagon",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched september-11 on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:30:54.911Z",
+      "candidate": {
+        "title": "Nationwide rallies planned for Liang Jie Cai, chef who died after Brooklyn subway beating - NBC News",
+        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPb1RFdzdvWW4xUVZSeGZ4aFE4TUNrdjRqU1cxamxfTEMxQUgyS1h2cWZ2S05CMW04Z1pUVWd3T1RlbllkTjFBdHpNVXlGVVoxQXc4TXJmRm5YaG81SVY2SEQ2TkV4Vk5ycFVuaXV3bUc1YkpmZEJIOXE5Wkt5U1hMV1c3c3N4V1V4ZWxhVmZrbDVyeFcxZ2c?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T19:17:52.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched covid-pandemic on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:30:54.912Z",
+      "candidate": {
+        "title": "Ganaron las aseguradoras// Legisladores doblegados // Sheinbaum remarca: no al nepotismo // De regreso, el 4 de enero - Astillero - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNU3ZyOWhLbUtaQk9SejY1ZlNpa0w2aXBxNTJSZE9YVXpqTWt0YzhnR0FLQjZ5MW1VY0lQMVVsdFh2eTBiZFNEQVNRbTVQelBVWUJaamNRWDc4R09qcnQwZ0o2UVRQR08zMVFEMmJ6TTEtZUUyY1oyNlRXM0tWbElPNGg5Zi1LNjRfWHV5aWczZjJzaDJmREppWFM0dGtMWF9hS3NzVU56VjhvZGpWS3FmZmhkM1dnTTRhZncyUUdKNGlqc05kUEV6Y2doYktjdnRaM1hiSldfRXF3dzZNdzAtOG4yaGl6aUhkZl9Qc3BiaG42UWN5cVNESXRTdHNYWUZ1MXc?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T13:28:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:30:54.913Z",
+      "candidate": {
+        "title": "Rusia y Ucrania colaborarán para ubicar a mexicanos reclutados para guerra; se deslindan y señalan a empresas privadas - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOVERqWTVraFprdUc0dmJTSFc2M3YweG1rQW9FR29qQ1pRVGp4dHNBT0U2YUhnNG5yN1FkV1JJVU5fQk1OSmUxdXBnWnF1NW0xcG1XZndqN0ZtcE5tQ29xMFNGX3B6QnNQenhzUS14dFZTc1p6Z3Q2Y0dMMHpSUmpOOHAxQkxXUlJEeG91MnhOTGprVnc0NlRwTm5vaV9UQV9PMzNDQWc1YnpyMUZSRlVvMlQwdFQ2WHJnX1hrRnBlbGthdmc5Q2o5RXJVY3pTX1dZbXpLalRFZjdvSDVaVUlIV25iTE41ZDB4UWc?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T15:12:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched russia on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:30:54.913Z",
+      "candidate": {
+        "title": "ÚLTIMA HORA: Kenny Avilés es HOSPITALIZADA, su estado de salud es grave; esto se sabe - TV Azteca",
+        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQZXNfNWlTajM1dkxtMDNCX3VNWHRFSlNuMVc4bnJQbVFrN1JaZFVZNDJxWXNBQW9pendVMWZTTEYyLUNWalFVZGFnaXhUYnNFYjZ3SHRYa3RvdmtzcWNHSENLc1c5UFNqdGcwb1R0bjktWGROc05zX0M0QzRqVXlpdDJGYW1FUXlGRmQ3ZmJoTGxKaE9wRE9xRFNPdTVSZTQyaFg3UE9ySEtPa2RIdnJaYWljdk9ocFRxRV9INXMzMEhWS2sx?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T21:06:14.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:30:54.914Z",
+      "candidate": {
+        "title": "US to require export licenses for quantum-related tech amid encryption fears reut.rs/4l8Qk6I",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ggoz62i526",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T22:25:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:30:54.914Z",
+      "candidate": {
+        "title": "The assailant's bodycam video, verified by Reuters, shows the attacker parking his car and coming out firing with a military-style rifle, shooting at multiple victims while advancing toward the entrance. He then appears to fall to the ground reut.rs/4guITDs",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ggmsmnu22x",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T22:23:51.305Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched cancer-breakthroughs on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:30:54.915Z",
+      "candidate": {
+        "title": "BREAKING: The suspect in a shooting at a Milwaukee mosque was critically injured but not dead, law enforcement officials tell AP. ",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4ggqkdavj25",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-11T22:25:56.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched hungary-transition on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T22:30:54.915Z",
+      "candidate": {
+        "title": "The Associated Press reports two dead in attack at Islamic Dawah Center in Wisconsin. ",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4ggxw4rpo2h",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-11T22:30:03.820Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched iran on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
       "model": null,
       "scanType": "light"
     }
