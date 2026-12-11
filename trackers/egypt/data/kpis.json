@@ -35,15 +35,19 @@
   },
   {
     "id": "suez-canal-revenue",
-    "label": "Suez Canal Revenue (Recovering)",
-    "value": "$4.67B (FY2025/26)",
+    "label": "Suez Canal Revenue (Nov 2026, Recovering)",
+    "value": "$780M (Nov 2026)",
     "color": "amber",
-    "source": "Planning Ministry / Amwal Al Ghad / Enterprise AM, September 2026; Suez Canal Authority, September 22 2026",
+    "source": "Suez Canal Authority chairman Osama Rabie via Zawya, Dec 2026",
     "contested": false,
-    "delta": "Full-year FY2025/26 revenue rose 23.3% YoY (Q4 alone up 33.8%) as Red Sea shipping traffic recovered. FM Abdelatty said Aug 25, 2026 that combined Gaza war/Hormuz blockade/Houthi Red Sea disruption has cost Egypt ~$11B in Canal revenue to date. Monthly data confirms the trend: August 2026 revenue hit $567.1M (+56.7% YoY from $326M), on 1,358 vessel transits (+27% YoY) and 68.3M tonnes net tonnage (+51.1% YoY) — though daily transits (~40.8/day) remain well below the 73.7/day seen in 2023 before the disruption.",
-    "deltaDetail": { "value": 0.67, "direction": "up", "period": "FY2025/26 vs FY2024/25" },
+    "delta": "November 2026 revenue rose 105% YoY from $380M, on 1,550 transits (+33.6%) and 94.4M net tons (+95%). Evergreen resumed transits Nov 8 and ONE on Nov 15. October revenue was $724M. Full-year FY2025/26 revenue was $4.67B (+23.3%).",
+    "deltaDetail": {
+      "value": 105,
+      "direction": "up",
+      "period": "Nov 2026 vs Nov 2025 (%)"
+    },
     "trend": "up",
-    "lastUpdated": "2026-09-22T00:00:00Z"
+    "lastUpdated": "2026-12-11"
   },
   {
     "id": "suez-canal-economic-zone",
@@ -64,20 +68,29 @@
     "source": "Egypt Planning Ministry (Ahmed Rostom) / Amwal Al Ghad, September 3 2026",
     "contested": false,
     "delta": "Up from 4.4% in FY2024/25, beating the IMF's 4.6% forecast (though below the EBRD's 5.3% projection). Non-oil manufacturing (+9%) and the Suez Canal (+23.3%) were the biggest drivers. FY2026–27 target: 5.4%; Vision 2030 target: 6.8%",
-    "deltaDetail": { "value": 0.7, "direction": "up", "period": "FY2025/26 vs FY2024/25" },
+    "deltaDetail": {
+      "value": 0.7,
+      "direction": "up",
+      "period": "FY2025/26 vs FY2024/25"
+    },
     "trend": "up",
     "lastUpdated": "2026-09-03T00:00:00Z"
   },
   {
     "id": "inflation-rate",
-    "label": "Annual Inflation Rate (July 2026)",
-    "value": "14.9%",
+    "label": "Annual Inflation Rate (October 2026)",
+    "value": "12.0%",
     "color": "amber",
-    "source": "CAPMAS / Central Bank of Egypt, August 10 2026",
+    "source": "CAPMAS via Rio Times, Nov 6 2026; Enterprise AM, Oct 30 2026",
     "contested": false,
-    "delta": "Up from 14.3% in June 2026; CBE held its policy rate at 19.00% (lending 20.00%) on August 20 for a fourth straight meeting, citing persistent inflation risk and the unresolved Iran war, still projecting a gradual return toward single digits. Down from 40% peak (2023).",
-    "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "delta": "Nationwide inflation eased to 12.0% in October from 12.8% in September (urban 12.7%, from 13.9%). CBE surprised markets on Oct 29 with a 100 bp hike to 20.00% deposit / 21.00% lending, its first hike since March 2024. Down from 40% peak (2023).",
+    "trend": "down",
+    "lastUpdated": "2026-12-11",
+    "deltaDetail": {
+      "value": -0.8,
+      "direction": "down",
+      "period": "since September 2026"
+    }
   },
   {
     "id": "imf-loan-2024",

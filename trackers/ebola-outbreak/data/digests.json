@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-11",
+    "title": "Ebola Outbreak Update — Dec 11, 2026",
+    "summary": "WHO's Tedros said conflict makes containment nearly impossible in eastern DRC, with WHO counting 12,550 cases and 6,209 deaths as of 2 December. Two workers for a WHO contractor were reported killed in an attack on 6 December. The Tumaini trial now tests three Bundibugyo vaccine candidates after Moderna's mRNA-1469 dosed its first participants on 7 December.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-11T07:02:35Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-10",
     "title": "Breaking: The WHO called for a six-month truce to contain the Ebola outbreak in the Democr",
     "summary": "The WHO called for a six-month truce to contain the Ebola outbreak in the Democratic Republic of Congo, Al Jazeera reported.",
@@ -59,6 +74,20 @@
       "model": "claude",
       "generatedAt": "2026-12-08T03:26:48.000Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-06",
+    "title": "Ebola Outbreak Tracker Update — Sun Dec 6, 2026",
+    "summary": "Two workers for WHO contractor killed in attack while transporting Ebola supplies.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-11T07:18:10.348Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -724,52 +753,6 @@
       "model": "claude",
       "generatedAt": "2026-10-15T18:10:26.000Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-13",
-    "title": "Breaking: Uganda tightens border screening with the DRC after Kenya records an imported Eb",
-    "summary": "Uganda tightens border screening with the DRC after Kenya records an imported Ebola death, raising cross-border transmission concerns across East Africa.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-13T22:11:54.941Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-13",
-    "title": "Ebola Outbreak Tracker Update — Oct 13, 2026",
-    "summary": "Reports this week put the DRC Bundibugyo outbreak above 8,600 confirmed cases and 4,100 deaths, with a WHO-based count of 8,728 cases and 4,205 deaths as of 6 October across 64 health zones in seven provinces. Kenya's first imported case and death (confirmed 6 October) remains the main regional-spread development, with contact tracing of 28 direct contacts and flight passengers under way. A gap-day event was added; no newer figures than 11 October were found.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-13T20:09:59.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-12",
-    "title": "Breaking: Kenya records its first Ebola death, triggering an urgent containment response a",
-    "summary": "Kenya records its first Ebola death, triggering an urgent containment response as authorities race to prevent the outbreak spreading beyond DRC.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-12T03:25:08.437Z",
-      "pipeline": "hourly-scan"
     }
   }
 ]

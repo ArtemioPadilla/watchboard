@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-11",
+    "title": "Sahel Insurgency Update — Dec 11, 2026",
+    "summary": "Added an attack in Niger's Diffa region on Nov 24, 2026, in which the defence ministry reported 11 soldiers killed and five wounded near Baroua, attributed to Boko Haram. No December events were found in searches. Existing KPI figures could not be re-verified against newer sources.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-11T07:05:16Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-10",
     "title": "Sahel Insurgency Update — Dec 10, 2026",
     "summary": "Two Niger attacks in Tillabéri region were added. On Nov 26, at least 13 National Guard members were killed and 20 wounded at Sanam, per the Defence Ministry. On Nov 12, an ambush near Téra killed at least 37 people, according to AFP, with no group identified. Late-November JNIM claims in Mali were not filed because no Tier-1/2 source was read.",
@@ -24,6 +38,20 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-12-10T05:19:45.949Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-11-24",
+    "title": "Sahel Insurgency Tracker Update — Tue Nov 24, 2026",
+    "summary": "On Tuesday, November 24, 2026, jihadists attributed to Boko Haram attacked a patrol near the village of Baroua in the Diffa region of southeast Niger.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-11T07:18:10.394Z",
       "pipeline": "ensure-digests"
     }
   },
@@ -516,22 +544,6 @@
     "date": "2026-07-09",
     "title": "Sahel Insurgency Tracker Update — Thu Jul 9, 2026",
     "summary": "Russian FM Lavrov Meets AES Foreign Ministers in Niamey — Pledges Continued Africa Corps Support.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-07-05",
-    "title": "Sahel Insurgency Tracker Update — Sun Jul 5, 2026",
-    "summary": "JNIM/FLA Stage Second Assault on Kénieroba High-Security Prison, South of Bamako (Jul 4–5, 2026).",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-07-04",
-    "title": "Sahel Insurgency Tracker Update — Sat Jul 4, 2026",
-    "summary": "The Azawad Liberation Front (FLA) and JNIM, operating in tactical coalition since their joint seizure of Kidal in late April, launched a new offensive across northern Mali beginning around 5:30 a.m.",
     "sectionsUpdated": [
       "events"
     ]

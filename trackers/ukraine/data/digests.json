@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-11",
+    "title": "Ukraine Update — Dec 11, 2026",
+    "summary": "Added the Dec 3 Ukrainian long-range drone raid on Russia (918 drones claimed downed by Moscow). Updated the Russian casualty estimate to ~1,676,365 per the Ukrainian General Staff as of Dec 9 (+1,728 in 24h).",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-11T07:05:35Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-10",
     "title": "Ukraine Update — Dec 10, 2026",
     "summary": "Added the Dec 1 daytime Russian missile attack on Kyiv (at least 5 killed, 63 injured, British ambassador's residence damaged). Updated the Russian casualty estimate to ~1,672,784 per the Ukrainian General Staff as of Dec 7.",
@@ -40,6 +55,20 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-12-09T00:45:33.146Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Ukraine History Tracker Update — Thu Dec 3, 2026",
+    "summary": "Russia Says It Downed 918 Ukrainian Drones in Overnight Raid Across 20+ Regions.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-11T07:18:10.417Z",
       "pipeline": "ensure-digests"
     }
   },
@@ -710,37 +739,6 @@
       "model": "claude",
       "generatedAt": "2026-10-09T12:24:01.634Z",
       "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-07",
-    "title": "Ukraine Update — Oct 07, 2026",
-    "summary": "No new events for Oct 6–7 could be confirmed by two independent sources at the time of this run, so no event, map or KPI data was added. The latest verified coverage remains the Oct 1–3 strikes on Kyiv's Dnipro bridges and Russian attacks across Ukraine that killed at least 26 civilians since Oct 1.",
-    "sectionsUpdated": [
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-07T19:58:50.251Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-06",
-    "title": "Ukraine Update — Oct 06, 2026",
-    "summary": "Backfilled Oct 3: a Russian drone strike hit Kyiv's Northern Bridge, the third straight day of attacks on the capital's Dnipro crossings, leaving three of six road bridges fully or partly closed. Russian attacks have killed at least 26 civilians since Oct 1, concentrated in Kharkiv and Sumy, where glide bombs struck residential areas. Russia also claimed strikes on fuel storage at Chornomorsk port.",
-    "sectionsUpdated": [
-      "events",
-      "mapLines",
-      "mapPoints",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-06T19:24:26.000Z",
-      "pipeline": "update-data"
     }
   }
 ]
