@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-11T16:58:13.458Z",
+  "generated": "2026-12-11T17:18:05.846Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261211171805-news-google-com-rss-articles-CBMiuAFBVV95cUxPSUE2QzZ3dUpmeFp",
+      "timestamp": "2026-12-11T17:18:05.705Z",
+      "tracker": "ukraine",
+      "title": "Brigadier general, two other Ukrainian officers killed in Kyiv car blast - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSUE2QzZ3dUpmeFpla19nUDhHTHlYaVhndS1vSi1PeXFubUxJT1hMeWVtUWRFMnl4aVNTYmtFTFZXSlpRSVAtcWVFQ216WHNpVHdzcl9WTk1YMmtreXoza2p2Y3BUV3pyalFYcmIxdHhUN202Y08xUmh1NXRIZVZFbzZlN1dTVnFxQ1Bvc3dUTUtyaGdqXzJOSVd2WWtWNUoxaWFNTnAxaTdwdmJqZVJ0UU5jUWc5T3NW?oc=5",
+      "source": "google-news-en",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "light",
+      "geo": {
+        "lat": 50.45,
+        "lon": 30.52,
+        "place": "Kyiv",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261211165813-news-google-com-rss-articles-CBMingFBVV95cUxOMU1KYk95V0tLdEV",
       "timestamp": "2026-12-11T16:58:13.217Z",
@@ -974,20 +994,6 @@
         "method": "gazetteer"
       },
       "resolved": true
-    },
-    {
-      "id": "20261210223515-www-nytimes-com-live-2026-12-10-world-israel-eisenkot-govern",
-      "timestamp": "2026-12-10T22:35:15.980Z",
-      "tracker": "israel-palestine",
-      "title": "Eisenkot compromises on ultra-Orthodox military service in a coalition deal.",
-      "url": "https://www.nytimes.com/live/2026/12/10/world/israel-eisenkot-government/eisenkot-compromises-on-ultra-orthodox-military-service-in-coalition-deal",
-      "source": "Adam Rasgon",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy"
     }
   ]
 }
