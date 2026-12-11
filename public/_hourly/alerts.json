@@ -1,8 +1,42 @@
 {
   "version": 1,
-  "generated": "2026-12-11T12:49:13.584Z",
+  "generated": "2026-12-11T12:58:56.740Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261211125856-bsky-app-profile-reuters-com-post-3n4fgkxnllf2b",
+      "timestamp": "2026-12-11T12:58:56.637Z",
+      "tracker": "ethiopia-conflict",
+      "title": "Ethiopian army shelling of Tigray towns should be investigated as a war crime, HRW says reut.rs/4jHZtR3",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4fgkxnllf2b",
+      "source": "bsky:reuters.com",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "light"
+    },
+    {
+      "id": "20261211125855-news-google-com-rss-articles-CBMihAFBVV95cUxOdkk4aUo3UEtTbEx",
+      "timestamp": "2026-12-11T12:58:55.018Z",
+      "tracker": "ukraine",
+      "title": "Car Bomb Explodes in Kyiv, a New Type of Attack in Ukraine’s Capital - The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOdkk4aUo3UEtTbExMN2lxNHd0U1czeHAzcFQwZ2wzR0hkV0RZX1ZFRmQyQ3g4WW0zcGVUUmVQQjVoTnlJUmUwYmVpaXB6VFRkdVlSSEJhaDhQNkstUXZ1RVdOdGE4NnhDQ3ZKYU1KZF9mS0xRRHhETVNOa3NwMlJHcjMwUmQ?oc=5",
+      "source": "google-news-en",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "light",
+      "geo": {
+        "lat": 50.45,
+        "lon": 30.52,
+        "place": "Kyiv",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261211124913-bsky-app-profile-reuters-com-post-3n4ffz5jnw52b",
       "timestamp": "2026-12-11T12:49:13.507Z",
@@ -924,35 +958,6 @@
       "feedOrigin": "rss",
       "scanType": "heavy",
       "resolved": true
-    },
-    {
-      "id": "20261210032718-www-thehindu-com-news-international-indonesia-orders-forces-",
-      "timestamp": "2026-12-10T03:27:18.109Z",
-      "tracker": "papua-riots-2026",
-      "title": "Indonesia orders forces to prevent wider violence in Papua",
-      "url": "https://www.thehindu.com/news/international/indonesia-orders-forces-to-prevent-wider-violence-in-papua/article71796973.ece",
-      "source": "",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "resolved": true
-    },
-    {
-      "id": "20261210032718-news-google-com-rss-articles-CBMi5wFBVV95cUxNSk1IWGpkZndGM2l",
-      "timestamp": "2026-12-10T03:27:18.109Z",
-      "tracker": "mencho-cjng",
-      "title": "Washington sanciona a expolíticos y expolicías de una red de 24 personas que colaboraban con el Cartel Jalisco - EL PAÍS",
-      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNSk1IWGpkZndGM2lSVlIzTGdacEtfbURsSVNxX2lQNzNwT1ctc0tUaEtEaWVyYi1aaGptS1k2RTUwOFFxYnM2UGxfWDNDcnBQWmN4ZEZWSkxybXU1dzZKczJIMjdyNnpUbENLV1g3TEEzUGtyQTVrZ0J0RHNfYmxJaVZJSWxZYXhhS2hKUU5FT3E5V0l6bkNyTl9PV0dJSHJDVkdEaHFtSXRFNlhjcVpEd2o1cnA2eW53Qkw5YndnVG9UZHZiMWwxVFcwVVVkYkVpdkNPR0pFOTlBN0VSSlNKa3JLNFhGQ3M?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "source": "",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy"
     }
   ]
 }
