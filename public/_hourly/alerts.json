@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-11T16:47:50.192Z",
+  "generated": "2026-12-11T16:58:13.458Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261211165813-news-google-com-rss-articles-CBMingFBVV95cUxOMU1KYk95V0tLdEV",
+      "timestamp": "2026-12-11T16:58:13.217Z",
+      "tracker": "ukraine",
+      "title": "Kyiv car bomb kills general in attack Ukraine calls terrorism - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOMU1KYk95V0tLdEVTTDZkd0wxNVJ5TUh1X2xfTnkzd21BRFNUTjZVQWt3dDZ1Smt5Vk9NMmpCZzVncndlUl9qemEtSGZmUzRIRjMwWkVFczA2cDRNaWtuaTdWVy1TMURMaXdoazBjLXRINHZIbG1RLUtYN3Bnb2MyRXJFMTFIdjJTOE54THE2NkxjUUpXSVIwazlJUnJnQQ?oc=5",
+      "source": "google-news-en",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "light",
+      "geo": {
+        "lat": 50.45,
+        "lon": 30.52,
+        "place": "Kyiv",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261211162554-www-lemonde-fr-politique-live-2026-12-11-en-direct-budget-20",
       "timestamp": "2026-12-11T16:25:54.374Z",
@@ -968,26 +988,6 @@
       "decision": "update",
       "feedOrigin": "rss",
       "scanType": "heavy"
-    },
-    {
-      "id": "20261210223515-www-bbc-co-uk-news-articles-c60evy415n7eo-at-medium-RSS-at-c",
-      "timestamp": "2026-12-10T22:35:15.980Z",
-      "tracker": "nigeria",
-      "title": "Nigeria demands justice after citizen is shot dead by South African police",
-      "url": "https://www.bbc.co.uk/news/articles/c60evy415n7eo?at_medium=RSS&at_campaign=rss",
-      "source": "bbc",
-      "sourceTier": 2,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "geo": {
-        "lat": 9.1,
-        "lon": 8.7,
-        "place": "Nigeria",
-        "method": "gazetteer"
-      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-11T16:47:50.127Z",
+  "lastPruned": "2026-12-11T16:58:13.260Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -58628,6 +58628,172 @@
       "decision": "discard",
       "reason": "matched cdmx on a single token — no substance (score 0.26)",
       "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T16:58:13.213Z",
+      "candidate": {
+        "title": "Punch the monkey, who won hearts for bonding with cuddly toy, dies in Japan - The Guardian",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5ac1Zzbnh4QlVUdjVXQ19LR2t6NHB3aDRqMnk2T01DRW1jbEI0ellaQlNDRjBHTy1RMUlHalNNblFNM2pVUnBOUkhrMVVIaWJ1amlMUnBDQm5kMFcyZVNxQjZvb1ctSmtOQjV4UGUyZzBUTG9DbUVfaTlvbHhiUQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T13:38:00.000Z",
+        "matchedTracker": "japan",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 36.2,
+          "lon": 138.3,
+          "place": "Japan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T16:58:13.217Z",
+      "candidate": {
+        "title": "Kyiv car bomb kills general in attack Ukraine calls terrorism - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOMU1KYk95V0tLdEVTTDZkd0wxNVJ5TUh1X2xfTnkzd21BRFNUTjZVQWt3dDZ1Smt5Vk9NMmpCZzVncndlUl9qemEtSGZmUzRIRjMwWkVFczA2cDRNaWtuaTdWVy1TMURMaXdoazBjLXRINHZIbG1RLUtYN3Bnb2MyRXJFMTFIdjJTOE54THE2NkxjUUpXSVIwazlJUnJnQQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T15:00:29.000Z",
+        "matchedTracker": "ukraine",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 50.45,
+          "lon": 30.52,
+          "place": "Kyiv",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan alert withheld: Reuters is tier 4 with 1 independent source(s) + queued for heavy scan (score 0.95)",
+      "confidence": 0.953,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T16:58:13.220Z",
+      "candidate": {
+        "title": "Guía Nacional de Turismo, Valle de Bravo y mexicanos en Rusia, los temas de La Mañanera de Sheinbaum HOY 11 de - MILENIO",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdVlkSXMtbnhOcEJwdDdtV1AySl82M1FNUnhIQVhqTE1OeDlwMW9RZ1pxYnJLOTlucFhlMnJzeFJSYTVEa2dhNy05WkxIQzZMb1hoMnYyZXlFb01LNWNDVnBTRm9hSjVvYWtweFNqZE5zWWJsLVl3eHRKanFObG9qekNrUFBuXzFZM1Y4SUY1NGllS0ltcWhRTGtTZ0p3d2lP0gGgAUFVX3lxTE1MV0d4cDZtTnpVMDkxOEpwX3V6bGYzN2RNbW05LVVZUGNGeE1EQkVCYTlSLTIxSmZXZkE5cURoQTBQeWpyUTZ6aHhFSHRBektURTNjRXJwU0x1MDFNdFd1NS1mQVUxY0NPS2M4emhpeWpHZl9TMGpmOWtoQjhReldkaEVVYXhlVzdYNEtoWmxhQTkzVkRQcVlYNmt1UkFrZ28?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T16:23:56.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T16:58:13.221Z",
+      "candidate": {
+        "title": "Dicen mentiras - Reforma",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5yRjEzMHhhVnoyRVluOVdENmJGUm9qTXRrNmg2eHhURlNEcU5UaC1RWEtsbHNIQUhnZWJCYmxsa2JqUkIyLW8wYzBGUGUzUjRVSXhkVTMtZ2UxdEZJX3JGZWQ1RzdWNWUyYnc?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T11:09:44.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T16:58:13.222Z",
+      "candidate": {
+        "title": "CJNG le cuesta a México 19 mil millones de dólares al año - El Universal",
+        "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxObTNlWjE0RmNYNklaZ2FySENqM2ZTLW1Hd2hlTG5PUTluMHdqTEVnZ1o0ZFA0ZEwySG01Umh6bS1QNmk0dWxpQjkwbDNQdDE3U0VTRFpfZ2trUEJwNjEwaThUMzhHLXBkRElFbzJlY3dsZ1daMFR3QU9id1U4WU8xcl9oOXNWX25GTTI5d2FKRDhRbVBZOUpKSmJrVkxNX1E4aW1GQjhxRFo2dXFTeE5HNjJwbU5jMlB4RURQakF6dVp3MUJScEozMW5MeWZjS2J4OXVLT3JEMWQxUVJlLS130gHzAUFVX3lxTFBrMjR1QjJMWEoyR25rLVJBeXBtOFgxZ2xxNTVZVHBsd05ZbF85a25OUUp6RG9ER2RqeGlKaFVfUXBpc0s2a2V4UnViMXJZUGp1Uk1ibHV2Nmo0djhFcjhrRnBsMWtkTXRYS1V3QklONXk2YTJPRmhUUFNnSjdINUhGSmZMTThzQ2dxYm5XdGdoQTRsN1hlYngzRWFKUmdBQURnUGdBVkV5N29YVElLcmwxRjRaa1c5TnNyamJCeW5iTTc3NFNkUHJHV014NnR0QlZFNndxOXFicndteUxOazlZSklpWDBNSkEyWFUxeVFsMUVaZw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T10:01:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 23.6,
+          "lon": -102.6,
+          "place": "Mexico",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mencho-cjng on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T16:58:13.223Z",
+      "candidate": {
+        "title": "US housing market to stay depressed as mortgage rates stick above 7% reut.rs/4juo2SQ",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4fty6xdxe22",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T16:50:12.000Z",
+        "matchedTracker": "global-recession-risk",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T16:58:13.226Z",
+      "candidate": {
+        "title": "Yesterday, @jonahmv.bsky.social spoke to Palestinians who were skeptical that Eisenkot's government would shift Israel’s policy toward Gaza and the West Bank. Looks like they were, unfortunately, correct.",
+        "url": "https://bsky.app/profile/theintercept.com/post/3n4fub6oikc2r",
+        "source": "bsky:theintercept.com",
+        "timestamp": "2026-12-11T16:55:13.941Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.80)",
+      "confidence": 0.7955,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T16:58:13.227Z",
+      "candidate": {
+        "title": "@zeteo.com's @premthakker.bsky.social was told to \"drop dead\" by a member of Congress for doing journalism. \n\nThe Intercept stands with @premthakker.bsky.social against Rep. Dan Meuser's racist behavior.",
+        "url": "https://bsky.app/profile/theintercept.com/post/3n4ftvdbbyk2r",
+        "source": "bsky:theintercept.com",
+        "timestamp": "2026-12-11T16:48:36.098Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched uap-disclosure on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
       "model": null,
       "scanType": "light"
     }
