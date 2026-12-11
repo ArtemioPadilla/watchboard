@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-11T21:43:13.840Z",
+  "lastPruned": "2026-12-11T21:57:25.741Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -65763,6 +65763,171 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T21:57:25.703Z",
+      "candidate": {
+        "title": "Supreme Court to hear Trump appeal over U.S. attorney appointments - NBC News",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVHgzQ1JGSEFCdU9DNUpXclpueGxKN1IxU29sa3E0ZWlaLW85Z1V4b1BpanRwQ1kzVnQ0M0hvUmNDS3BRb2Z2SmZaTTNHOWhMakVvQTJDamJ1MHF4aUVsNWNLaFlNb3ZhMkVhRTdsLV9qQlZ1dHdsdjA2UmxDYVdpNF9iNV9WOWkxRktBQ05WODBRS1NCd3RaeDR1cVVVWDhMbWV2QW5YN0FnNmdaY195RXlqRGc?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T20:59:43.000Z",
+        "matchedTracker": "united-states",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.55)",
+      "confidence": 0.5473791666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T21:57:25.705Z",
+      "candidate": {
+        "title": "Harry and Meghan among millions whose passport data apparently hacked - CBS News",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5fMks0aXhKbWM0N0dpNG91X19sZ2ZoVkNDOWlYaXFfTHBFVzh0elAzSzQ0Rm94am5NQUZjYTV4dFctdjZBX2RVd1B4bXNYazloRXJpWXJ2bFVqNHRuT2hfMkJ4dTBzaHlpZFZqbXN2Y3kwQlFPTWttN24tVQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T12:42:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched vera-rubin-lsst on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T21:57:25.707Z",
+      "candidate": {
+        "title": "Gotye Sues Doechii in Bombshell Lawsuit Over ‘Somebody That I Used to Know’ Sample in ‘Anxiety’ - Billboard",
+        "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZThYcU44cUxlby15Q0FmbEkzN1FUZ2xvT1BRdm5QM1NMZnFOSVVucEJuQ3VrbzA3cy1yT3FaemlLV0JZa2FyR1RLc3BvOWxmQWJDVkxEVnNWWndQZG1qTzVBMGQ3Vk9ObTZhdWpxV3lxeEVoaFRaYkZFOHMwRzRMcURFVnhYcllvR1Rr?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T19:13:02.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched bts on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T21:57:25.708Z",
+      "candidate": {
+        "title": "Hallan sin vida a las hermanas Alexa y Karla Hernández Talavera en Ciudad Juárez - Excélsior",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaGhibWlqVC1PdE5lVWJ6LW53bWJzZ1p5YWhlbjZaR1hqRkZhQXdnSmFvQmhmb2RoeVViOVh1TFBvWWx2d2hlX0dyLTJsNUJqa2VEeEVLVDlpUF9KQVlnWVlCWk10ZGg3TDM1UUFYN2ZYdjNRcTdyaEUtc3VZbWVXbVp5TWViMjB0ZWJmRGhTaG02ZUFsNWJZUE5SUkIzbUFWblRxVzRMZFh3MlHSAbABQVVfeXFMTTRQdjd0azNQUGJYSHlRc2ZaVkZ1bGJHcEdXZldaLWV2TDVHVGNPZEE3VlFVZEFzZDFJeWtMV2xxRmZlMi00aVV0dGEyYXQ1MzJiMUxZaFRLZWF3YXYzNjdSZzg0dXVmcGNlWmJMMjB2Q2h1ZjVJRVlYQWVreHdKNzZxQVlpbXVHVmtLb3VMQTVpb0hPUnBMY1dGdGR6Z295amV2WWdYX0IwWVhacXE1eWg?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T18:58:49.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.6904,
+          "lon": -106.4245,
+          "place": "Ciudad Juárez",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched cdmx on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T21:57:25.709Z",
+      "candidate": {
+        "title": "Sheinbaum: “esperemos que pronto se concrete la extradición” de Inés Gómez Mont - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQM05KOFBqT0xMXzRQZDNYVWthN3MxZndrenNmd1RUMXE0QkxxTnNCYVBOMzZlczJkVlA3QnhHTzNZTUlhbHFyQU1RZmoxT1JEcmhqUVlyelJpcVZuOHBuNERfcG1odnl2QVVUeUdqbmRhcF9GRlNLS3BucVlBb3RuQ1ROSWk5ZWZQLW05VWlDelJWSjVIV3RYZGxXWUQ1anhoTjB3V1FMMS1mWDdDQndqRFliX2hqbmIzRnFQbkd4OG5PSFpwb3hvT0I0TjNsb241Q1ZpV294ZDhXRjA?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T15:57:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T21:57:25.709Z",
+      "candidate": {
+        "title": "Al menos 25 civiles mueren en bombardeos en ciudad ucraniana de Zaporiyia - DW.com",
+        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPOVBhb0ZuTHU0RmoxMGRsR0JQa2RpWWxIaTBIaWwyM0RwQ0drRWJLWUVmakU1V25mV1kzV2JaZThUTUJPc3N2TWZjdFBxQlhBQnRuNFhXNEwzT3BXM29SRGdMTnVFNElEWmU2QlVpU2dwWm4zSkgxUWpfdFptc3BmbWNxRmZyZE8zcks5d185RTM5T0RLck53ZTlR0gGaAUFVX3lxTFBGWXl2NmZtQkdFR1RMTU9UWmZaQ0ZVRy1XdG5yVUFqdkROZjFDSFQyZ24yMmFJVmpkVmRyTTFtV2Yyalp2b1U2S2ZLSndmc3plVnh1M0FSME45Rkx5NVJiWkpkUmhtQWlUa1RlNnRpcU1aWk0yR19WYVJONjVvQ2FFV3k0Y0FSemFmQ29Ma1hKbnhRMWoxTFk2aWc?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T17:52:25.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched cdmx on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T21:57:25.710Z",
+      "candidate": {
+        "title": "CDC updates measles death count to 17 to match state reports reut.rs/3VHJCKx",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4geqnzcat27",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T21:50:13.000Z",
+        "matchedTracker": "us-cyclosporiasis-outbreak",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T21:57:25.711Z",
+      "candidate": {
+        "title": "White House to proceed with hearing for Fed's Cook despite lawyer's objections reut.rs/4kbxIBW",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4gehoj3zd2y",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T21:45:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 38.897,
+          "lon": -77.037,
+          "place": "White House",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched global-recession-risk on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T21:57:25.713Z",
+      "candidate": {
+        "title": "As a child, Sarah Pidgeon wanted to be several things, but acting was “most consistent.” She is one of AP’s 2026 Breakthrough Entertainers.\n\n#SarahPidgeon #LoveStory #APEntertainment",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4gehj43gm25",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-11T21:45:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
