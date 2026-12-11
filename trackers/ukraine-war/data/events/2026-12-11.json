@@ -51,31 +51,50 @@
         "tier": 4,
         "url": "https://bsky.app/profile/apnews.com/post/3n4fjh6ttxx2v",
         "pole": "western"
+      },
+      {
+        "name": "The Guardian",
+        "tier": 2,
+        "url": "https://www.theguardian.com/world/live/2026/dec/11/france-lecornu-national-rally-ukraine-zelenskyy-latest-news-updates",
+        "pole": "western"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only a social media post (tier 4) was available and the page could not be fetched; the AP article itself is not confirmed, so no tier 1-2 source or independent second source yet.",
-    "confidence": "low",
+    "eventConfidence": "verified",
+    "confidenceReason": "The Guardian live blog (tier 2) reports a Ukrainian general was killed in a Kyiv car bombing, consistent with the AP report; the pages could not be fetched, so the general's identity and responsibility are unconfirmed.",
+    "confidence": "medium",
     "media": []
   },
   {
     "id": "russian-strike-bus-zaporizhzhia-kills-20-20261211",
     "year": "Dec 11, 2026",
-    "title": "Russian strike on a bus in Zaporizhzhia kills 20, Le Monde reports",
+    "title": "Russian strikes on buses in Zaporizhzhia kill at least 25, Guardian reports; Le Monde earlier reported 20",
     "type": "humanitarian",
-    "detail": "A Russian strike on a bus in Zaporizhzhia killed 20 people, Le Monde's live coverage of the war reported on 11 December 2026. The Le Monde page could not be opened from this pipeline, so the exact location, weapon used, time of the strike, the number of injured and official confirmation of the toll are unconfirmed.",
+    "detail": "Russian strikes on buses in Zaporizhzhia killed 25 people, the Guardian's live blog reported on 11 December 2026; Le Monde's live coverage earlier put the toll at 20 for a strike on a bus. The toll appears to have risen as reports updated. Neither page could be opened from this pipeline, so the exact location, weapon used, time of the strike, the number of injured and official confirmation of the toll are unconfirmed.",
     "sources": [
       {
         "name": "Le Monde",
         "tier": 2,
         "url": "https://www.lemonde.fr/international/live/2026/12/11/en-direct-guerre-en-ukraine-a-zaporijia-une-frappe-russe-contre-un-autobus-fait-vingt-morts_6818765_3210.html",
         "pole": "western"
+      },
+      {
+        "name": "The Guardian",
+        "tier": 2,
+        "url": "https://www.theguardian.com/world/live/2026/dec/11/france-lecornu-national-rally-ukraine-zelenskyy-latest-news-updates",
+        "pole": "western"
       }
     ],
     "eventConfidence": "verified",
-    "confidenceReason": "One tier 2 source (Le Monde live coverage); the page could not be fetched to confirm details, and no second source yet.",
+    "confidenceReason": "Two independent tier 2 sources (Le Monde, Guardian) agree on a deadly Russian strike on bus(es) in Zaporizhzhia but differ on the toll (20 vs 25); pages could not be fetched.",
     "confidence": "medium",
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.theguardian.com/world/live/2026/dec/11/france-lecornu-national-rally-ukraine-zelenskyy-latest-news-updates",
+        "thumbnail": "https://i.guim.co.uk/img/media/afbd84e469074f6e1cd23d4e9569a509d433fef4/347_70_910_728/master/910.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctbGl2ZS5wbmc&enable=upscale&s=181122823809194fd77c180de21f877f",
+        "caption": "Guardian live blog on the Zaporizhzhia bus strikes",
+        "source": "The Guardian"
+      }
+    ]
   }
 ]
