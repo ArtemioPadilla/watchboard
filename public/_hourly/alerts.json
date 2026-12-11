@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-11T21:57:25.860Z",
+  "generated": "2026-12-11T22:18:46.434Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261211221846-bsky-app-profile-aljazeera-com-post-3n4gfcf2tmd2v",
+      "timestamp": "2026-12-11T22:18:46.307Z",
+      "tracker": "russia",
+      "title": "Putin and Zelenskyy support proposal for Russia-Ukraine holiday ceasefire https://aje.news/16ogeu",
+      "url": "https://bsky.app/profile/aljazeera.com/post/3n4gfcf2tmd2v",
+      "source": "bsky:aljazeera.com",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "light",
+      "geo": {
+        "lat": 61.5,
+        "lon": 105.3,
+        "place": "Russia",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261211213336-bsky-app-profile-apnews-com-post-3n4gdkkf6vp2f",
       "timestamp": "2026-12-11T21:33:36.549Z",
@@ -962,27 +982,6 @@
       "decision": "update",
       "feedOrigin": "rss",
       "scanType": "heavy",
-      "resolved": true
-    },
-    {
-      "id": "20261211115256-news-google-com-rss-articles-CBMisgFBVV95cUxQN2Rvb2czTWQxa05",
-      "timestamp": "2026-12-11T11:52:56.696Z",
-      "tracker": "trump-presidencies",
-      "title": "Trump Calls China’s Xi Jinping as Friction Emerges Ahead of Meeting Next Week - WSJ",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQN2Rvb2czTWQxa056b3NMVHV3bkRQVmlUYURCWk1ITk54RUJWSlpkQVlLNGo4TzZRVDNDelNNTG5EbWw2Ui1ENW52Qk1vZS1ZZFVBUktSOG84SGwwQnlLb0I4b3dDZGdSZVVDYzljVzd0cy1HUUFfblh1T0Jid1NjY08yRlg1UWtBRDVsVEZFY3BtNWVhVk9GREVudnEtZWRKbmpDUkJBYWd1dllidnhMeUx3?oc=5",
-      "source": "google-news-en",
-      "sourceTier": 2,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "geo": {
-        "lat": 35.9,
-        "lon": 104.2,
-        "place": "China",
-        "method": "gazetteer"
-      },
       "resolved": true
     }
   ]
