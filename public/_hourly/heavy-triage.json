@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-11T21:33:36.552Z",
+  "lastPruned": "2026-12-11T22:34:49.084Z",
   "entries": [
     {
       "timestamp": "2026-12-08T23:42:59.568Z",
@@ -17093,6 +17093,1240 @@
           "place": "Russia",
           "method": "gazetteer"
         }
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "East Africa: Ethiopia's Coffee Production Set to Fall As Dry Weather Hits",
+        "url": "https://allafrica.com/stories/202612110744.html",
+        "source": "",
+        "timestamp": "2026-12-11T22:28:38.000Z",
+        "matchedTracker": "horn-of-africa-drought",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Zelenskyy says Ukraine backs Christmas, New Year truces proposed by Trump - Anadolu Ajansı",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOaWJPWGNqNUFxYk5Ndkc4QXlKUm0xMk1MakptbEFkX0hvTW9sdmZiUC1nTDFjTENNNjZqNGpMbzdxUEg1Q2JpRWRmX3RJRGpmVld1MkduTlVvQ3ZUMGtoV0VZcEl6TUJXbkowUUJ3VjlCWXhkR2l3bHdFOFJtUEdRQ1FobmFRUmR6U0s2SnNfZExnbzZ4c1k3dkRIQkRWYzlDVXRzaC1qYkowbW1xWFZuSnVQVW55bktBTmpPSE5pT2pWdw?oc=5",
+        "source": "",
+        "timestamp": "2026-12-11T22:23:59.000Z",
+        "matchedTracker": "ukraine-war",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires",
+        "url": "https://www.bbc.co.uk/news/articles/c6y80m73jd1go?at_medium=RSS&at_campaign=rss",
+        "source": "",
+        "timestamp": "2026-12-11T22:08:16.000Z",
+        "matchedTracker": "ukraine-war",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for ukraine-war — Ukraine and Russia signalled support for Trump-backed Christmas and New Year ceasefires, BBC reported on 11 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Putin and Zelenskyy support proposal for Russia-Ukraine holiday ceasefire https://aje.news/16ogeu",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4gfcf2tmd2v",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-11T22:00:07.507Z",
+        "matchedTracker": "russia",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "NORTHCOM nominee faces questions on Iran war, deadly Port Shuaiba attack - Military Times",
+        "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPRkxfYmEtR3QzMzJsTThXWEFvM2JEUEZRRTRZam1EaWFCMEVBVm11ZFY0YkQ0S0FpMGNsY0hOWFd2aFNCczZBQVdPTlEzY2oyTDhIX1I0bThSc1NhZzZIMlUxMFdmZG1ZTXRfOEZWTkstem1TMnVUUG8xODlhelN1NGlwMGZTVmRCZVdnUFRmMS1ySDJ2ZUEyMU1sd1R4NkRSX3VqU1pGQjZMb2wxaGloT1R6ZE1FWkFhY2FhbEtKUVVqOU1yWGRER25maUdESGd3UVE?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-11T21:58:14.000Z",
+        "matchedTracker": "iran-conflict",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Outside Modi rally in Canada, Sikh protesters demand accountability",
+        "url": "https://www.aljazeera.com/news/2026/12/11/outside-modi-rally-in-canada-sikh-protesters-demand-accountability?traffic_source=rss",
+        "source": "",
+        "timestamp": "2026-12-11T21:57:05.000Z",
+        "matchedTracker": "gaza-war",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Congressional Democrats are preparing proposals to revoke some Trump tariffs - qz.com",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFB3OVNhUm11d0VYLUs5YnZ5S01EVThYMTlLbkxFaEswdnJIbENVQzJtSHU1OGdIX0g4Q05hTm5NWTR2cE1SdHlfZGt5akhSaXMxbTZTZDJsMkdrbHk4VjliVURBaEdMRHpTT0E1MExUdlhySmtMeVdpMUlFWlQ?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-11T21:56:35.000Z",
+        "matchedTracker": "trump-presidencies",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Trump orders federal cybersecurity review as AI-fueled attacks hit states - AP News",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxORXdhaGVFUW0zQmpGSGNqTTFIRUt5ajFyRTY0bWdzd3huTHQ3THQxcXRUVW5OeWF3c3NzRVp1MW41bTdrWTg5TlM2aEc4RkVrOUlnUWFpYUtRNzJwcHV5MnlQdVVCQWNkRVVhR01jWVE2cU1ELVYwMU1sdDlJclFBYTJ0LVVsU2lmMGpRZTF4TXVRelF3WGVYRW4yYm1nOHpEeVE3NWtDNU1ldw?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-11T21:56:00.000Z",
+        "matchedTracker": "trump-presidencies",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Toyota&#8217;s bigger electric SUV gets up to $6,500 off in some places",
+        "url": "https://electrek.co/2026/12/11/toyotas-bigger-electric-suv-up-to-6500-off/",
+        "source": "Peter Johnson",
+        "timestamp": "2026-12-11T21:55:49.000Z",
+        "matchedTracker": "battery-revolution",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Homem ameaça manifestantes contrários a Milei com motosserra em Mar del Plata, na Argentina",
+        "url": "https://g1.globo.com/mundo/noticia/2026/12/11/homem-e-detido-apos-ameacar-manifestantes-contrarios-a-milei-com-motosserra.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T21:52:30.000Z",
+        "matchedTracker": "argentina",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "In home ransacked by Israeli settlers, a Palestinian hopes Eisenkot will be as good as his word - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOY3RvNTdjQm9iM3BHOFEyTGZ4bDFqVW1Gam1PQlQzYW5GQ2d4cV93enBNS1VUUEkxVXhaNjVWLWNsdkdJVzFGNUhxNlFSVndxTENpQmotQk0wMVRiQTNZMmJhRlFuQnlUdDhxZTZQZDFwMVJzX2pBdHB5ekFSSUtyT2Q4SDFWQmdndUJjR3BBT1ZrbDliVllpQzVha1ZlS1M4LTlBX1pDc2d1U2VuLUZlZXYzc1Uxemlua1BpbQ?oc=5",
+        "source": "",
+        "timestamp": "2026-12-11T21:51:19.000Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "CDC updates measles death count to 17 to match state reports reut.rs/3VHJCKx",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4geqnzcat27",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T21:50:13.000Z",
+        "matchedTracker": "us-cyclosporiasis-outbreak",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Idaho turns to solar + storage to ease a looming power shortfall",
+        "url": "https://electrek.co/2026/12/11/idaho-turns-to-solar-storage-to-ease-a-looming-power-shortfall/",
+        "source": "Michelle Lewis",
+        "timestamp": "2026-12-11T21:48:01.000Z",
+        "matchedTracker": "battery-revolution",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Supreme Court temporarily halts order that could reinstate deportation protections for Venezuelans",
+        "url": "https://www.borderreport.com/border-report-tour/immigration/supreme-court-temporarily-halts-order-that-could-reinstate-deportation-protections-for-venezuelans/",
+        "source": "LINDSAY WHITEHURST, Associated Press",
+        "timestamp": "2026-12-11T21:46:21.000Z",
+        "matchedTracker": "united-states",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for united-states — The US Supreme Court temporarily halted an order that could have reinstated deportation protections for Venezuelans, AP reported on 11 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "NASA's Artemis II Moon Mascot Rise Takes Flight - Mirage News",
+        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPSHhKMDRoQ2xhY283dDlFdDl1cHZzT2R0RkFhRVFqNHBOQ0FOSlMySEZwZ3BFMDg1MVdqV3RsNVZoYm8yTGhuRDlndkR6NWFWT2FyX2d3NFpJcVB4bGVqa0RmZVduMmRGcHlMQUFuWUNaSFlBd212b1psd0lKVERGY29sV0pJeEYyUlE?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-11T21:44:00.000Z",
+        "matchedTracker": "artemis-2",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Equities fall again on inflation, interest rate fears - Courthouse News Service",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOWnlXaTV1N3dLSFNtaTA2NmYtYnNhaVpUUnRLTjlldUNXSVJQZ3NDQVY0M0ZVRW1LUmN2VUpONGZuLXhWV09tM0JHTENUTzlaLXRtU1I4ZUU5RWJ6eDJQaWp3elI5VTdqMEw1RFBQaHlfUjBLX2VqSERmVmM1dmlEWVBydHZ3emRNRXZvaA?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-11T21:41:08.000Z",
+        "matchedTracker": "global-recession-risk",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeVlSc1VxNUZod1FSNVZtY2F0SkhSbU1yRWpfLTRTSjBaWS1Sd0R5VHN6ZjFaaEx0SEJZako2ODdVeU1UaWF4OHNmT2h1MEJsV2FHcTZyTE1oYXUyUUNseEVFZV9QbW5odU56LXI2eF9naEg3WUxmcHYzUExLaTlxTEljNkl6YXNMT2dGOG80V2xxMlYzQmRvd1V0UHVzUjNYUTFQTmFPOERVcFpjdFRIeg?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-11T21:35:59.000Z",
+        "matchedTracker": "yemen-conflict",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Europe’s leaders cautiously hail ‘new chapter’ of Israel relations under Eisenkot - Jewish Telegraphic Agency",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNcUJJQVZWVzNudjV4RmxPMm5ocnhxRERxRE9RT1VGczNYMEd6dGF1N0NGb0ZodEF1V1k3ZGJtaFNCZlZOMHhGTlNBVmRqQTczSHozQ2NvR0g4YUpHckZJTWNPMzVERHBNMEpPcHRDNTZZR2xERkphakVuYmY3TllUbzRGX3U1d29YcGtoSFZwNC04QWxmcnc3UkpHVFh5MjhTMmtpVzg5WWF1VldNZGw2RmFRUEdYUG8?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-11T21:34:09.000Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Palestinian Haytham Radwan's house, targeted by militant Israeli settlers, in Wadi Al-Zarqa - The Lufkin Daily News",
+        "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPUm9Zb3BvREhRVUNoeUhpTHpYTktTajZlekVTcldhdUdidnU4QUZDYjhuLTNZdkU1NGpfRGZLNlVvN0YtMjRLLTQ2YkJ3dGw3aFVTb3pqZUE3Vl9Id2U2QU9udlhJUDduc3hXR3A5UnJxb203UVFmTm5LaThGTWtqYTFBdDNndWdMUzRFelI2OWVCWVJMc3I5SDdQeFJZUjROa0xvV2hvVTNNRDJHbGdZeEUzSC0wOURZLVdxUUM2TjZ6bE05ci0wWWVEcDBqdy1WWmJkLUJGNFNRelpXb3ZUdHhTRkNHTTAwUHFCeGN1TDFrbGlQS0FpYlBiYzZfeGFENUw2eU9FZGtFcGhMbV9FWXUwWFI?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-11T21:32:17.000Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Fed policymakers express concerns about inflation path reut.rs/4CXlqEz",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4gdnigwd727",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T21:30:32.000Z",
+        "matchedTracker": "global-recession-risk",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "How Congress is overplaying Washington’s hand in US-China tech war",
+        "url": "https://www.scmp.com/opinion/world-opinion/article/3377621/how-congress-overplaying-washingtons-hand-us-china-tech-war",
+        "source": "Winston Mok",
+        "timestamp": "2026-12-11T21:30:06.000Z",
+        "matchedTracker": "china-tech-revolution",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Russia's Putin agrees to a holiday ceasefire in Ukraine - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQTlhTQXZtbFdmcWV3R3EzbzV6ZjBxWFNxbVpzd29aUTRBSU9wcGJ5ZmFjSzkwSEgxOGR0QWFlX2xXR01sektvVjEtVmJaVWl4SWtYcEpPXzNtdTRURS16Nng4akNHWEM1UXJ5YjV3bWJtRkZzRXR0dmhhRjZKcDNMdWdDMWotVGlkN2ZWQ25ES3lrWnNGemhqZVM0UURDOVNTQjZtSw?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-11T21:29:48.000Z",
+        "matchedTracker": "ukraine-war",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Why Lebanon's government and Hezbollah are in an intensifying power struggle - PBS",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPUnU1dEMzQmk1X2ZwMmpDMDU3eVJ2TDdORmlMdVA0cHNFXzBVbnl5Q0puTU1xRU5EWkRGdXpjblhlMGZLM051UEhNcWdOX0U5N1VWRFBDYl9RcDhkNGpsVTBlOWRqekdLTTJyNnl5UEpQMW53OUU0RExjanVKN18xRGtWZ2dDWTNyR1FHM292RDlvaW5XWVphV1NsNGJZSHFZT0N1N21lSzZDTlJ6eWZV?oc=5",
+        "source": "",
+        "timestamp": "2026-12-11T21:21:23.000Z",
+        "matchedTracker": "lebanon-war-2026",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "The 2027 Women's World Cup in Brazil is the first in South America - qz.com",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNLWd4cTNZbWNRWXRNZUhhTzJobHVhV0dzQl9mWGhTTG1NSTBJOVZDaGhfTVQ5ZEg1YkowbE9HRGc2WVVPdzM1dGZDZGtwUHVjN3dWRThiZUlwMWg3TGktamh1a1J6NXdIclFZdGwtUFduOXhkQWdYZk9ISlZNQ09vdk41ejlMMnpoNjlPMQ?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-11T21:20:38.000Z",
+        "matchedTracker": "world-cup-2026",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Maryland declares state of emergency as cyber-attacks affect government websites across US",
+        "url": "https://www.theguardian.com/us-news/2026/dec/11/maryland-ai-emergency-wes-moore",
+        "source": "Marina Dunbar and agencies",
+        "timestamp": "2026-12-11T21:17:05.000Z",
+        "matchedTracker": "ecuador-narco-conflict",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Supreme Court to decide if Trump’s top prosecutors can serve without Senate confirmation - CNN",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTjloU2EwU2l2OGkyamRvQ3ZkTUUtQjJlMmkxQUJWQTFUVk5hNFkwOWtPYnhvWGdtREhBamYyd3JLUHZhSXJVaEZlMHQzTDRzMnVTd1BKd0swLVNKd3k1VDBRVm9kR3lSMlo3UkZtOXVNamdvVVgtall6Q0tHN2FIUVMycTZjM1l5cXNkbXQyYlg5VklXUFAtMWtqSXhmQXhkMlQxdl9Idw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T21:06:49.000Z",
+        "matchedTracker": "united-states",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Tech Attempted a Recover After Thursday’s Brutal Selloff. Stocks Mostly Climbed. - International Business Times",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNUDlzU05pWjZPOUd4MGdZOUpKTDFWa3BLOFhFN1pxcFc5MFp3cjl5Y2hZdElyUnNRNW5Zc1pxa3pqZ0ZCdkJkaXhESE1aRGcwZGd5aXNyZkQ5Vm81YzVTZWNra0VXQms2MXFyUzBCQlVwTktWQ0lFU3c1Nk9VMmRuR25NWV8xYjl4aUtRdTl5TTR3Zw?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-11T21:02:26.000Z",
+        "matchedTracker": "global-recession-risk",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Supreme Court to hear Trump appeal over U.S. attorney appointments - NBC News",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVHgzQ1JGSEFCdU9DNUpXclpueGxKN1IxU29sa3E0ZWlaLW85Z1V4b1BpanRwQ1kzVnQ0M0hvUmNDS3BRb2Z2SmZaTTNHOWhMakVvQTJDamJ1MHF4aUVsNWNLaFlNb3ZhMkVhRTdsLV9qQlZ1dHdsdjA2UmxDYVdpNF9iNV9WOWkxRktBQ05WODBRS1NCd3RaeDR1cVVVWDhMbWV2QW5YN0FnNmdaY195RXlqRGc?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T20:59:43.000Z",
+        "matchedTracker": "united-states",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Democrats Eye Ways to Repeal Trump’s Tariffs and Restrict Trade War - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5Qc0RqWEhwUTJ5Q2xlYXlRQTR2ZE5IREZQZ0tVcXJibm5zRGhFa3ROeGE4SDkybDNYN0dpdWR0YjM4WkItOUVweE9IUmF6TGJ1RlRWTC1SeC1SUFhXSFQ3MXFvbS1rSmpwMVl4M3AtZHhjQ2o5OXY2azNsLVc?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T16:05:51.000Z",
+        "matchedTracker": "trump-presidencies",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "De Calderón a Sheinbaum: la cronología de 20 años de \"guerra\" contra el narcotráfico en México - DW.com",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNRHlweTNza3EtUElJQ1ZXMVpqTFlUY3FxOWJoejdnWHdsU2RIT3RtdHJLSHh2cXpMckx5WE45cDVhQ2NpOU9pMkY2VXdWSG1CUDF2MVUtSjhWcDFmWEFJaTdSaDVwTloxaFpSVGJKd3REX3hNSjRxY0pfWEhqSm1vSllpNmppbjBOdEVxSWpid0tFcnNhdmI3U1Bjc0tFd0Q5YkRlUzV0Z21HSFV5XzBOMU5INlFBZ9IBtgFBVV95cUxOUzBieHdlSGVfanNPM2pRUDVDdnVpMXI5VWYySnNQdmxtRFkweGdqeTU0VGZpaEM1eV9XODZLVGlzYnMzVU5xRTJnc1hLRF9IYjFkOFBqWTBJTk9oN0xuUkZnUHJaNm9oZWNRNXp4QWgyMVV3NlNHMTBuc1ljS1NmUTlyTDNVZUFQa3I2NVZrU0EtSGNDM3lmTDZrVUY5aXpfQk15NTdveUdGYkpPSWczYzZrVWwtZw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T11:49:04.000Z",
+        "matchedTracker": "mexico",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 23.6,
+          "lon": -102.6,
+          "place": "Mexico",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "The Associated Press reports two dead in attack at Islamic Dawah Center in Wisconsin. ",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4ggxw4rpo2h",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-11T22:30:03.820Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Iran’s Araghchi says Bessent committed to ‘causing human suffering'",
+        "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irans-araghchi-says-bessent-committed-causing-human-suffering",
+        "source": "Bilge Kotan",
+        "timestamp": "2026-12-11T22:29:28.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Empresa realiza mutirão com 50 vagas de empregos na Grande Fortaleza; veja cargos",
+        "url": "https://g1.globo.com/ce/ceara/suachance/noticia/2026/12/11/empresa-realiza-mutirao-com-50-vagas-de-empregos-na-grande-fortaleza-veja-cargos.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:29:01.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Africa: Gold Heads for Worst Year Since 2013 After 16 Percent Drop",
+        "url": "https://allafrica.com/stories/202612110743.html",
+        "source": "",
+        "timestamp": "2026-12-11T22:28:37.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Sob críticas da oposição, Câmara de Sorocaba vota nova Mesa Diretora em sessão extraordinária",
+        "url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2026/12/11/mesa-diretora-sorocaba.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:28:30.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Água com sapos mortos e alojamento precário de trabalhadores levam à condenação por trabalho escravo no TO",
+        "url": "https://g1.globo.com/to/tocantins/noticia/2026/12/11/agua-com-sapos-mortos-e-alojamento-precario-de-trabalhadores-levam-a-condenacao-por-trabalho-escravo-no-to.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:26:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "BREAKING: The suspect in a shooting at a Milwaukee mosque was critically injured but not dead, law enforcement officials tell AP. ",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4ggqkdavj25",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-11T22:25:56.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Preso por matar enfermeira, homem diz que foi expulso de casa pela esposa após contar sobre crime no interior de SP",
+        "url": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2026/12/11/preso-por-matar-enfermeira-homem-diz-que-foi-expulso-de-casa-pela-esposa-apos-contar-sobre-crime-no-interior-de-sp.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:25:35.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "US to require export licenses for quantum-related tech amid encryption fears reut.rs/4l8Qk6I",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ggoz62i526",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T22:25:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "How the U.S. Economic War Broke Iran’s Once-Praised Health System",
+        "url": "https://www.nytimes.com/2026/12/10/world/middleeast/iran-war-health-care-outbreak.html",
+        "source": "Farnaz Fassihi",
+        "timestamp": "2026-12-11T22:25:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "The assailant's bodycam video, verified by Reuters, shows the attacker parking his car and coming out firing with a military-style rifle, shooting at multiple victims while advancing toward the entrance. He then appears to fall to the ground reut.rs/4guITDs",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ggmsmnu22x",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T22:23:51.305Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Secretaria de Saúde municipal emite alerta após surto de Covid-19 em Cerqueira César",
+        "url": "https://g1.globo.com/sp/itapetininga-regiao/noticia/2026/12/11/secretaria-de-saude-municipal-emite-alerta-apos-surto-de-covid-19-em-cerqueira-cesar.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:22:51.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Homem armado rouba moto em avenida, foge e é atropelado por micro-ônibus ao tentar 2º crime",
+        "url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2026/12/11/homem-armado-rouba-moto-em-avenida-foge-e-e-atropelado-por-micro-onibus-ao-tentar-2o-crime.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:19:42.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Greve dos rodoviários é encerrada no ES; Justiça aprovou reajuste salarial de 5,49% e jornada diária de 8h",
+        "url": "https://g1.globo.com/es/espirito-santo/noticia/2026/12/11/greve-dos-rodoviarios-e-encerrada-no-es-justica-aprovou-reajuste-salarial-de-549percent-e-jornada-diaria-de-8h.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:19:18.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Israeli spyware executive says his software was sold to Greek intelligence service",
+        "url": "https://www.middleeasteye.net/news/israeli-spyware-executive-says-his-software-was-sold-greek-intelligence-service",
+        "source": "MEE staff",
+        "timestamp": "2026-12-11T22:18:42.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Vítimas querem R$ 1 milhão por danos morais de padre investigado por abusos no interior de SP",
+        "url": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2026/12/11/vitimas-querem-r-1-milhao-por-danos-morais-de-padre-investigado-por-abusos-no-interior-de-sp.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:18:26.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "VÍDEO mostra momento após o resgate de tripulantes que ficaram 36 horas à deriva no mar do RS",
+        "url": "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/11/video-resgate-tripulantes-deriva-mar-rs.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:17:18.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "IRGC says it downed US drones in southern Iran",
+        "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-it-downed-us-drones-southern-iran",
+        "source": "Bilge Kotan",
+        "timestamp": "2026-12-11T22:15:36.000Z",
+        "matchedTracker": "iran-conflict",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for iran-conflict — Iran's IRGC said it downed US drones in southern Iran, Middle East Eye reported on 11 December 2026; the claim is not independently confirmed.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "US Democrats seek KPMG records on Trump administration and Venezuela oil funds reut.rs/3XB0V0o",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4gg5b5car2m",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T22:15:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Homem come 1,37 kg de carne de sol em 10 minutos durante concurso na Paraíba; VÍDEO",
+        "url": "https://g1.globo.com/pb/paraiba/noticia/2026/12/11/homem-come-137-kg-de-carne-de-sol-em-10-minutos-durante-concurso-na-paraiba-video.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:14:33.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Servidores em greve ocupam Secretaria de Saúde de Parauapebas contra terceirização",
+        "url": "https://g1.globo.com/pa/para/noticia/2026/12/11/servidores-em-greve-ocupam-secretaria-de-saude-de-parauapebas-contra-terceirizacao.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:14:23.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Ação social de igreja oferece atendimentos médicos, vacinação e distribuição de sacolões no AC",
+        "url": "https://g1.globo.com/ac/acre/noticia/2026/12/11/acao-social-de-igreja-oferece-atendimentos-medicos-vacinacao-e-distribuicao-de-sacoloes-no-ac.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:13:23.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Milwaukee Islamic center shooting latest updates: reports say one person killed and suspect also shot",
+        "url": "https://www.theguardian.com/us-news/live/2026/dec/11/milwaukee-shooting-islamic-center-updates",
+        "source": "Marina Dunbar (now) and Fran Lawther (earlier)",
+        "timestamp": "2026-12-11T22:13:13.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Escala 5x2: PGR defende mais tempo para a implementação da redução da jornada de trabalho",
+        "url": "https://g1.globo.com/politica/noticia/2026/12/11/escala-5x2-pgr-defende-mais-tempo-para-a-implementacao-da-reducao-da-jornada-de-trabalho.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:12:43.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Motorista é condenado a mais de três anos de prisão por atropelar e matar mulher grávida em Paraguaçu Paulista",
+        "url": "https://g1.globo.com/sp/bauru-marilia/noticia/2026/12/11/motorista-e-condenado-por-atropelar-e-matar-mulher-gravida-em-paraguacu-paulista.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:11:50.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic reut.rs/4CWSmNE",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4gfue57gl2k",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T22:10:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "DPU pede anulação de licença ambiental para pavimentação da BR-319 e argumenta risco a indígenas isolados",
+        "url": "https://g1.globo.com/am/amazonas/noticia/2026/12/11/dpu-pede-anulacao-de-licenca-ambiental-para-pavimentacao-da-br-319-e-argumenta-risco-a-indigenas-isolados.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:09:51.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Assista aos telejornais da TV Liberal",
+        "url": "https://g1.globo.com/pa/para/ao-vivo/assista-aos-telejornais-da-tv-liberal.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:08:02.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Homem é preso por furto e polícia descobre que ele era foragido por esfaquear ex-mulher; vídeo",
+        "url": "https://g1.globo.com/sp/sao-jose-do-rio-preto-aracatuba/noticia/2026/12/11/video-homem-e-preso-por-furto-e-policia-descobre-que-ele-havia-esfaqueado-a-ex-mulher-no-interior-de-sp.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:07:15.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "TCE dá prazo de 5 dias para Prefeitura de Macapá explicar falhas na coleta de lixo",
+        "url": "https://g1.globo.com/ap/amapa/noticia/2026/12/11/tce-da-prazo-de-5-dias-para-prefeitura-de-macapa-explicar-falhas-na-coleta-de-lixo.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:07:14.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "'This is for Europa': Shooter at Milwaukee mosque kills imam's son, leaves white supremacy manifesto",
+        "url": "https://www.middleeasteye.net/news/europa-shooter-milwaukee-mosque-left-white-supremacy-manifesto",
+        "source": "MEE staff",
+        "timestamp": "2026-12-11T22:07:12.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Triple talaq forwarded on video message to wife prompts police case in Kashmir’s Bandipora",
+        "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/triple-talaq-forwarded-on-video-message-to-wife-prompts-police-case-in-kashmirs-bandipora/article71804875.ece",
+        "source": "",
+        "timestamp": "2026-12-11T22:07:01.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Nove pessoas são indiciadas por desvio de recursos destinados a aulas de kart para crianças em Palmas",
+        "url": "https://g1.globo.com/to/tocantins/noticia/2026/12/11/nove-pessoas-sao-indiciadas-por-desvio-de-recursos-destinados-a-aulas-de-kart-para-criancas-em-palmas.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:06:56.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Former New York Public Radio head sues over alleged discrimination reut.rs/4fujPfv",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4gflcnrze2b",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T22:05:07.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Archaeologists Uncover Rare Details Inside Ancient Nubian Church",
+        "url": "https://www.nytimes.com/2026/12/11/world/africa/ancient-church-sudan.html",
+        "source": "Matthew Mpoke Bigg",
+        "timestamp": "2026-12-11T22:04:53.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "AO VIVO: Assista ao JAC2 com Melícia Moura",
+        "url": "https://g1.globo.com/ac/acre/ao-vivo/ao-vivo-assista-ao-jac2-com-melicia-moura.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:04:37.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Assista ao JRO2 desta sexta-feira, 11",
+        "url": "https://g1.globo.com/ro/rondonia/ao-vivo/assista-ao-jro2-desta-sexta-feira-11.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:04:24.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Assista ao JAP2 desta sexta (11)",
+        "url": "https://g1.globo.com/ap/ao-vivo/assista-ao-bom-dia-amapa-desta-quinta-10.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:03:45.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Assista ao Boa Noite Espírito Santo",
+        "url": "https://g1.globo.com/es/espirito-santo/ao-vivo/ao-vivo-assista-ao-boa-noite-espirito-santo.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T22:03:17.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "One person dead and another injured after shooting at Milwaukee Islamic Da’wa Center",
+        "url": "https://www.theguardian.com/us-news/2026/dec/11/milwaukee-shooting-islamic-center",
+        "source": "Maya Yang and agencies",
+        "timestamp": "2026-12-11T22:01:02.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Puma warns of bigger operating loss on US licensing partner impairment reut.rs/4jFgsDG",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4gfdssife26",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T22:00:55.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "From Golden Globe nominations to a new White House press secretary, it was a busy week in the news cycle. Test your knowledge of the biggest stories with AP’s weekly news quiz.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4gfcu22xx2g",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-11T22:00:23.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Why a US-led push against China’s trade machine is unlikely at the G20",
+        "url": "https://www.scmp.com/economy/global-economy/article/3377753/why-us-led-push-against-chinas-trade-machine-unlikely-g20",
+        "source": "Ji Siqi",
+        "timestamp": "2026-12-11T22:00:15.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "Siga o EPTV 2 Ribeirão e Franca",
+        "url": "https://g1.globo.com/sp/ribeirao-preto-franca/ao-vivo/eptv-2-ribeirao-e-franca-ao-vivo.ghtml",
+        "source": "",
+        "timestamp": "2026-12-11T21:59:36.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:49.082Z",
+      "candidate": {
+        "title": "A-level and GCSE exams could feature more multiple-choice questions",
+        "url": "https://www.theguardian.com/education/2026/dec/11/a-level-gcse-exams-multiple-choice-questions",
+        "source": "Richard Adams Education editor",
+        "timestamp": "2026-12-11T21:57:41.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
       },
       "decision": "discard",
       "reason": "heavy triage: not cited by any update or new tracker in the plan",
