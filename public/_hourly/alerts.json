@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-11T17:18:05.846Z",
+  "generated": "2026-12-11T17:30:55.324Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261211173055-news-google-com-rss-articles-CBMimwFBVV95cUxOTzhQckE4V0lnOWY",
+      "timestamp": "2026-12-11T17:30:55.205Z",
+      "tracker": "ukraine",
+      "title": "Russian strike on Ukraine bus kills 20 as senior general dies in Kyiv car bombing - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTzhQckE4V0lnOWY3UjhNS1dfRzE5U1pObTFyQUpWdEw3UXRYcFU1c1VpTTZOYWJrWkZpLUJNMlY0Y3M5MFhHeEljeHVHVmM4T0Z0bmp0Uy1rQnBOdm5wajc0S2t0ajJsbEkwTmNMRVAzWnR4cERKdFFJUnVveVFCbXBxeVVPalMxanhPNEhnS0kzZ3pPUER4LXZFUQ?oc=5",
+      "source": "google-news-en",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "light",
+      "geo": {
+        "lat": 50.45,
+        "lon": 30.52,
+        "place": "Kyiv",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261211171805-news-google-com-rss-articles-CBMiuAFBVV95cUxPSUE2QzZ3dUpmeFp",
       "timestamp": "2026-12-11T17:18:05.705Z",
@@ -973,27 +993,6 @@
       "decision": "update",
       "feedOrigin": "rss",
       "scanType": "heavy"
-    },
-    {
-      "id": "20261210223515-news-google-com-rss-articles-CBMinAFBVV95cUxNczFEd1NJWG9QbXV",
-      "timestamp": "2026-12-10T22:35:15.980Z",
-      "tracker": "sheinbaum-presidency",
-      "title": "Sheinbaum responde a Rubio: \"No es cierto que la delincuencia controle territorios\" en México - DW.com",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNczFEd1NJWG9QbXV5UnctRGVOWHFFMlptZUJERy16UzdkUE5LNnZSRXpSQ3FJY1lsenU2TWI0SXhwRmh3Q1g2ZjZIYzdkUDZLYnB4MWQ0VXJqV1FhcmdKVDVkOHNNOUk1TVNWNjhMeDhZbGRLNGk4SDU5R0VvV0lVZlo1ZlZrYmYzcDY5ZkdmcWNvdnNmb2FZcDdZak3SAZwBQVVfeXFMTXdZdWVudUc2RmtiZGVHaE8wR19oR19INGJFV01yeTFqX1F2WnZwQnpEWkhSVXdjLXFBWTJCTVV2c2tDZkVRbnNOelpjZGkteHlxXzdYVmFpcWVwZms3dWpmUHpJQmtyeS1fZnljX0s5WG5xUFcyUm9zRHYzT1pHVDY1V09hdUx1bmQyZzdPYU5IeUdOSzRUQ0Y0eGJS?oc=5",
-      "source": "google-news-mx",
-      "sourceTier": 2,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "geo": {
-        "lat": 23.6,
-        "lon": -102.6,
-        "place": "Mexico",
-        "method": "gazetteer"
-      },
-      "resolved": true
     }
   ]
 }
