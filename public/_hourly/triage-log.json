@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-10T22:29:43.085Z",
+  "lastPruned": "2026-12-11T11:47:36.887Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -46011,6 +46011,3234 @@
       },
       "decision": "update",
       "reason": "heavy triage: update for iran-conflict — President Trump rejected calls to withdraw US troops from the Iran conflict, The Hill reported. [source not among the candidates; entry built from the plan]",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.815Z",
+      "candidate": {
+        "title": "Gadi Eisenkot is Israel's new PM – how could it change the country?",
+        "url": "https://www.bbc.co.uk/news/articles/cw1mdyp0z55po?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-11T00:12:22.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.817Z",
+      "candidate": {
+        "title": "India-Bangladesh water treaty set to expire with no deal in sight",
+        "url": "https://www.bbc.co.uk/news/articles/cm62p1xjx365o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-11T00:42:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.818Z",
+      "candidate": {
+        "title": "'We don't need cowardly public figures': China celebrities urged to condemn killing of New York chef",
+        "url": "https://www.bbc.co.uk/news/articles/c8vg2e9znv1go?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-10T23:43:05.000Z",
+        "matchedTracker": "china-tech-revolution",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.819Z",
+      "candidate": {
+        "title": "Cyclone lashes Maldives after triggering floods in Sri Lanka",
+        "url": "https://www.bbc.co.uk/news/articles/cw8082m5ydx7o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-11T04:17:38.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 7,
+          "lon": 81,
+          "place": "Sri Lanka",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.820Z",
+      "candidate": {
+        "title": "Huang testimony angers US lawmakers despite vow to overhaul Nvidia's chip sales",
+        "url": "https://www.bbc.co.uk/news/articles/cmglr31p7w87o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-11T11:15:53.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.821Z",
+      "candidate": {
+        "title": "Anthony Albanese reassures Australians after high profile cyber attacks",
+        "url": "https://www.bbc.co.uk/news/articles/cmx27xwnvyq1o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-11T03:11:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched september-11 on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.822Z",
+      "candidate": {
+        "title": "Researcher tells BBC why he wanted to expose security flaws in immigration systems",
+        "url": "https://www.bbc.co.uk/news/videos/cw1mdy122vk3o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-11T09:45:23.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ice-history on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.822Z",
+      "candidate": {
+        "title": "The woman erasing tattoos of her ex's name after saying he coerced her into them",
+        "url": "https://www.bbc.co.uk/news/videos/c54gnyklpjkvo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-11T08:58:59.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.823Z",
+      "candidate": {
+        "title": "Watch: Eisenkot is Israel's new PM, so what now for Netanyahu?",
+        "url": "https://www.bbc.co.uk/news/videos/cvx2x3ee98reo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-10T22:12:55.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.824Z",
+      "candidate": {
+        "title": "Watch: BBC inside court as Thomas Markle pleads not guilty",
+        "url": "https://www.bbc.co.uk/news/videos/ck7v2yj681qdo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-11T00:57:03.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched southeast-asia-escalation on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.824Z",
+      "candidate": {
+        "title": "President Trump is now an FBI Special Agent. What does that mean?",
+        "url": "https://www.bbc.co.uk/news/videos/c61k9yw283veo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-10T18:59:39.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.825Z",
+      "candidate": {
+        "title": "Looking back at the career of American Pie singer Don McLean",
+        "url": "https://www.bbc.co.uk/news/videos/c95y1zjd23r0o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-10T22:16:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched bad-bunny on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.825Z",
+      "candidate": {
+        "title": "Cubans' mental health at breaking point as US blockade bites",
+        "url": "https://www.bbc.co.uk/news/articles/c60mdjg9vnv8o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-11T06:03:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ebola-outbreak on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.826Z",
+      "candidate": {
+        "title": "Netanyahu may face October 7 reckoning as Eisenkot lines up state probe - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTng3SDF1LWp5WjNkbUZrYzFVT0xob0FnNGZNTzAybzF5eTRzSUJpSDVlVUd0Ymx0ZE9uZUVYZjh0M2RXc2hwU2JaQzVHRHloY0NsTHZZT2IwYm0wbm1UUXRFSDl0cjFrQ3UwVlNXUFMzVG9QcVJZM0s1dk9DVHIzN2lQNk5OcV8yN3VVMHlkckJmNzZqeEVTallhRlNqdGNEZXBUWmVrdTBubTVzTGdOOFhpNTFjNjVXRS1ZMWtKYw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T06:59:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched battery-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.826Z",
+      "candidate": {
+        "title": "Government Shutdown Threat Dims as Senate Plans Vote on Stopgap Spending Bill - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcHBOX3B6cnlQX0gtU2JDX0pkS0diWFZURmR1V0t2QmMxYXJhV09Sc3FHVXBqSnZtR0QwdVRCQ1hBeU8yeHlOVkdwM0lfNS01Ny1MTWNheHQwbF8yZXg3al8zUW1lc1puclhMdzNoYk5wSU1feGV4NDdrV2JlamZFdGxPQW5WdDhDcFhwYW5CX210VjNwYWlJ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-10T23:14:58.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.827Z",
+      "candidate": {
+        "title": "Punch the snow monkey dies in Japan - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPeG5xcEZlS2l0Tmk3NmFtME8yTmhOTnN6ek5LOE16MlZwWi1aODZsZllnV0R0NzhENjdXZy0wVkE1U3FDM3FVOWlfREVFeWRmajU1dnpEaHY5ZmtzXzh6aS1SNWs4Z3NPWlZrNWFPdzVKZzBhNDVKQ21ydE96QjFaN3JiYVR6TVhqRS1NSA?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T09:26:17.000Z",
+        "matchedTracker": "japan",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 36.2,
+          "lon": 138.3,
+          "place": "Japan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.827Z",
+      "candidate": {
+        "title": "'Sanitized': Did US military hide blood in firing squad execution? - USA Today",
+        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQT2tubjFjR0JDaDg3Mnk1cDV0VlpaTDgwV0tBVDJGM2xvVTQ0MmEtOEhBdEk2aXNhZXdXdWhpQWlVOGw5LVpIbVpZRkhnZnhMU1huU3RaaDd4WlhHRXJIdzF4d3V1aURpc0hJc05pdklyMjJ1Tktxcjg1X0s3WG1vSTExYjJDMUMxbDc2aUdVVGxGMDItTFhNMjJjSTA1cGJRdFQxakR3UnFHQjI1SHpiN3RyRVF0d2tDQ05XdA?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T02:37:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched usa-latam-interventions on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.827Z",
+      "candidate": {
+        "title": "U.S. House advances resolution to halt Iran war as government shutdown looms - CNBC",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE81b2VlTHRlZjdCcVB1U2pEcW41OXRzRkN3NzJ6SVpKZXppMGtTTENleFZiVVJMWkllWWV4VEozSXRhSDdzaktfOFR5R0NZMW9ESk1ZdHRjTDM0NXcyMlU2MGs4M1IwZXd6QmM1dVdVSdIBdEFVX3lxTFBubUIzRWFZWFRyNWFjVnA0QnFrYThsNk9yeDVtV0ItTldqX3czaHZ4M2RFc3NpZmlOdjBiRUc0YmxFVEpRTEF3QlNjalRSRFVKQ2x0QlRZWlFFMnQ3WUdNNUhpTWZFT0RSRTlMYk1XX3BJRUVf?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T04:27:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.32,
+          "lon": 48.67,
+          "place": "Iran",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched iran-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.828Z",
+      "candidate": {
+        "title": "70-year-old Linda Beall found dead after going missing, Garland Co. officials confirm - KATV",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNSi1HX1ZpWkRqazZpbnVpcGMwTFQ1ck5CQkE4YktVOEczd1EtSEJIMVBPTS0yejNsQjIwTzJMNEtKcUVmd1Q3LW9xMHNoMjJha3NaaEs0djFJSzQybUFncUx0VTN4UTJaUXltUG52aENDSTZBR2Q0cm1lb1k1YTZMc2VoTTlBSGFLRkZqRDFnNW1nNUszWUpYUVotRWRnR0FOb2pkaFBIcFA5QktVMDgxTw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T07:29:17.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched iran on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.828Z",
+      "candidate": {
+        "title": "Trump Calls China’s Xi Jinping as Friction Emerges Ahead of Meeting Next Week - WSJ",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQN2Rvb2czTWQxa056b3NMVHV3bkRQVmlUYURCWk1ITk54RUJWSlpkQVlLNGo4TzZRVDNDelNNTG5EbWw2Ui1ENW52Qk1vZS1ZZFVBUktSOG84SGwwQnlLb0I4b3dDZGdSZVVDYzljVzd0cy1HUUFfblh1T0Jid1NjY08yRlg1UWtBRDVsVEZFY3BtNWVhVk9GREVudnEtZWRKbmpDUkJBYWd1dllidnhMeUx3?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T05:17:00.000Z",
+        "matchedTracker": "china",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.829Z",
+      "candidate": {
+        "title": "Iranian attack that killed U.S. soldiers wounded more than previously known - The Washington Post",
+        "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPbmU4eUpKZEdCRE1XVFdkNFNUanVfS0pyLS1PYm5sNW5KNThPQnV6Z3NQMjNNZ2xtOFN4RjhVSTJLWVFSMnpCc2Q4cUR1c3hsLWtBZEFNTk9ibXlWMnYtNlNUbkd4WkQxSzRLQnFKZjJIckxGcUlHQTVjRVFwbFBxc3pQRXBtelJJNkZUTk90NVhYSFVIZTI1YzZza21sQmZzSXBoRFhwOWMzeDVaRXNMSFlaM0stdFhUYl9scnlYaFhpODg3MGdDSGVUa2FXdWxYZWFn?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T06:10:08.000Z",
+        "matchedTracker": "iran-conflict",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.829Z",
+      "candidate": {
+        "title": "Trump vows a crackdown on violent crime and says killers have ‘scrambled’ brains - AP News",
+        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPVmRaYjVVVVhRbjE1em5HRWRDNl9fam9ya0RHMjBIUjk3ZnBKemFaQlFpVFRkZURBeWROaTlTYVpmQ3JYZGVHY2swaVV4YUhEUFN1NHR2QTcyNjVKMFh6azZsUjBVc0pNMDlac1BCcGpTTWJ0TVFZakdLRzhWNWV5N3FXTEtiR2Q0UFNkRk5YbHJ3a2QwMGc?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-10T19:12:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.830Z",
+      "candidate": {
+        "title": "House GOP chaos tanks defense bill, FISA renewal - Politico",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQenZORzI3VFFjV094NHFlcVdrZnlpUENBVUMxcWJLRHlGVTJiWDdVY3QwX3AxTGFOdGI2akVZM1hIcDNENTJyNFBrUGtOdFJRUlNEdC1BZ1ZPSVl1aHhYbmlsSktIVEdlRVJqUngwRFdqaE9peXJPTEFuRTFTN0lsMTgtaE4zZ0wySUEtbmN5NmhraE1PM3NRbXRGWC1VQQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-10T20:38:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched mecca-defense-pact on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.831Z",
+      "candidate": {
+        "title": "UK probes passport data breach after flaws expose Harry and Meghan records - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPekRURHRIaVBHMjJ6blBKNGQ1Vms4X3gxWVQxZnR0aHNyZmVJbndvSVlnRzd5SzZLOWI2MzlyRWlnZWUxRTV3U1FXWURZa3J0dEdsdkVyWnQ2RnBOaW5YNHhJbWdjLVVVRTBQNE5qZnBSOUUtcjFhSmYtSDljS3dRZXJDNnFLNFY0VWVBVzZ3Y2EwejZCMXdkQ3pHWktNZC1jWUxpTjE3UERJNlA3dEJ3ZjNtdjJlc0RsUXNvbzVYc0hvU3Byb3RBaGt0ZFZtUQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T10:14:15.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched bad-bunny on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.831Z",
+      "candidate": {
+        "title": "Australia Under Siege as Cyberattacks Spread to Banking, Retail and Government - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQOVk1TUtPaEFEcmY0NklsS1BHOTQ2Qkl3ZHVQM3VBMXM2T3NzcDFFR2FoRHhkbVhQV0R4RktMNmM2X0RhMmpua0VEMnRDVjk4T1dqQXRfZnF0N3RzNHNkeFNkTFJITV84eGhSb01SeVd1MnBKR0tscmRKMDJYaUtBbkF3?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T06:29:27.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.832Z",
+      "candidate": {
+        "title": "The EU’s year of chaos arrives a month early - POLITICO.eu",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbzJqQXdHbmhvWnkyQnJURTVJSUVMcDZleFZYU0JyMTYyN19ZZHY0Rm1VMkJHa2lTYXowTlc1T2dkNWYtaE5qRGM4MVhqTXhXdlp1RFdZc0YtME5WNjRfZy1TYl91WUc3VFN0YkpHakJWc1p2Rk5adDJjbUZ1cEtXb2xfT0Y0dlNhdUJvN0ZPc04zclAtWXBaU0ZIMzBjZDdqQ1JHSlBkVTdSeHJLNXNXdlY1TEJiVVFrTXRJ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T02:37:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched cancer-breakthroughs on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.832Z",
+      "candidate": {
+        "title": "Modi’s Canada visit signals sharp break from Trudeau-era tensions - Al Jazeera",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNSXZ4dTlhYS04d3RaZnZlVld3QmxQbEVLbTZlRU00amVBWG5qZFBaMEJmSU14eGhGSy1oR3diN201Tk1fOFZyX3pnYTc2cmkwQ1RRZ3VwRXdtVTRzelVhbUZCVG9jbWJ2ZUZEcWN3NkFpa2dZRFNQblJHTklFQUttUzUxWFlLWi0wUm44dmY4MTZFQjhWZG80bnNuaXgwUmxrMW9NVDdwUTRzV0UzOFZz0gG0AUFVX3lxTE45MFlyUm5qdWJVLVVneUNCNzlFMGdROHlmNkFpQzZEd0c2YWNQWEVrTHp3MjNISldYRGZsbDNNSEJNZ2FzTmg3V0UyQzNDck1sQ0UxcWZLalBSZ0JPZDBiYmRYdFVETDdKZ1k2UDhsSDU3cEdJU05WVXAwRi1zYzVKeHAyQ2xKX2NQTkVaZTlBWXJ0ejFQRTVhaHBRR0F5RVJBdkpFbGx3UGNxZkEwSW9YT2V2dg?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T05:34:45.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched india-pakistan-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.832Z",
+      "candidate": {
+        "title": "Federal THC ban is a buzzkill for customers and businesses - NPR",
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOME13Z2Z6NzQwMkpqWC1UbXZMZWpxbUVqWFJUT2RPeVlhUXR0R3A5em93TE9aVGV1X0hWQ3M0SUdISUJzbm0tT3JZWkpsSzNHdVpfbGswRERiUjJjUmh5bzI3SVA2TjN4UDBRSHA4TWZ5ZTBKSHVNMzVnMkc1SFdScg?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T10:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched germany on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.833Z",
+      "candidate": {
+        "title": "Stock futures little changed after AI funding fears ripple through global markets: Live updates - CNBC",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9rcVV3aUZkT2lTMkxpU3p6Qzh3VFlKOURYeWpXOUR2aHFfNFdtWGZ3cWE4MlBVd2JOYkJrdGpMajJfNDhXbGZhSDJ6QUdSVU8tenBDWElSZFQzV1NocnZ0eXFtb0NUd2VwZDhJamd3cjdrcEpaYTBJ0gF8QVVfeXFMTnJYOWhaRlkwR0xuY0MxTWNKTGI5VnFQM1NiTjlJSWhtTHNwaVdMa2NQR0pNdDhOZFhxZC02b2wzOUFCOHlJR1VSNFppcllMZ1hsRHVld1AtNDdMMlQwelZlaGFhQ3NpVmxnRm1rZnlzM1lPTXVFVU53cEV2UQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T10:51:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched horn-of-africa-drought on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.833Z",
+      "candidate": {
+        "title": "Cyberattacks are hitting state agencies. Many have lost grant funding for web security - AP News",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPLTdUekc0UzNyZVVsTTEyY0VocFZUMGI3WlBDbVBvNUg0WU85bUlMU29odDJtdk80bFAzU2I4bjhBalFacWZsZVo2MDVydkVJR3U2SVdna0p0MFF5TDNBa094d2ZoTVkxUkFvYXE2TlZfRzlEb2U3TUhDTUg4WGU0dXpkZG1GVEI0YWJTUWFoRnNGeHpiQ09wemcySTVFc1YxeE0xZGNwT2VRelJJQzBfcQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T07:02:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched battery-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.834Z",
+      "candidate": {
+        "title": "Jensen Huang unveils sweeping plan to combat Nvidia chip diversion - Axios",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPaHEtUm95bzl1dDVzaTd1eEVsYjctdF9hcGo5bTdrLWlnWWt1VEwwOFNrWS1WR2lzdlUtM0Q3Q2JkLTk3MWdSWkFqUGFGXzIwekFMY2t2NFdPSTFyUzlDMHlFTS1aVlJzNHhaMXdLcFQ0SnR2T1FtUEdKNmpWNUcxWHVB?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T05:41:45.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.834Z",
+      "candidate": {
+        "title": "Here's Every Announcement From The Game Awards 2026, From BioShock Memento Mori To New Armored Core And More - Game Informer",
+        "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQc0l4WjAzSS0wbFhRa1J6VENkOHJJZ3VOUXNESENIcktqeENWS19WOE94VTg1RWd6YjItWU1XNktjdW1lS0lRVE9LZHg3d191SWVKQ3gxSXhYcXNJN3BHMjllOHFSLTRmRGt6alNSc0dhYUVrOTdNbmxtbURweGd6MFhNZFN6ZERqZnFFUXV5TEQ2OVZiMDNRYlZPdTkzT1gweEw0MUxOVUhibTB3VjVvUDZTZjJkVnBhQS1PN3hn?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T06:35:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.835Z",
+      "candidate": {
+        "title": "Samsung's Intelligent Eyewear glasses are available in the US and Korea again - GSMArena.com news - GSMArena.com",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNT3ZZaGRER3hFbDVjT2ZLS3hFeTYzYXhCQjNxeVRNUjZLMmd4dXp5UVhPSTFBeXI1ZnNHQnBCeU9xdm1iR2puZFRvRl9USGNLNUM1WEpsWThYR01mbU14cXdOSVFYekYxX0ltZWJRbmdhY2VnczZYZDNyZVVhYnpmZ1kxQzdrcER5VEpIMUphQTRjcWlfVVl6WU9neWVNU3FJNU9pYkRoRzYyX1k2UDR4eC1adWh5MTTSAbMBQVVfeXFMUGlIb2ZwLWU2Z09oajBQQ1ZCRUZ5WUUyMlF4SWZydTVPaWNLLTFET3g4WVRhd1kyRWVOME05clprQnRHTkNYN3B0WjdQeGpaTUl1Tk1oY3NvOVJscTJkTFBFS2Z3Rm5TQ1RJQ2RjSXF4OVdQNjhWRzdwSTRTM0tlU3doWUN0TjZna2ItSEtuUjhIMkdEVTR5U0pocmQwcnJQQ1haQm5raHJheDVsOWNRTFVMWUU?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-10T17:51:02.000Z",
+        "matchedTracker": "south-korea",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.835Z",
+      "candidate": {
+        "title": "Microsoft Responds to ‘Big Walk’ Developer’s Call for Xbox Boycott, ‘Free Palestine’ Comments in Game Awards Acceptance Speech: ‘We Take Human Rights Seriously’ - Variety",
+        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNY243aGhybVVJR2dHLXFEQ3lSbmZ0cjBlOHY3OEU1VkdCTUFYckpsS1RSRUZIMk5xSGFkNV9JXzI3WHk1c1ktcE5GREZWWDhSbUpBaUFIb3pUSFRwQmtYRXNFMlRuU0FrWjBYT0JzTmZxdjVsOWRNQjQ4QzNmd0ZIQ1MzaEhlcUE2T3FhdjBNcDZ0enV1OFE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T05:53:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.9,
+          "lon": 35.2,
+          "place": "Palestine",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched chile-allende-pinochet on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.836Z",
+      "candidate": {
+        "title": "Supply chain report claims there will be four iPhone Pro models next year - 9to5Mac",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMUVqNktWRzk1U3ZicHg3VmNjTXhTcEhtRVl4T1hWd19BYkVwZ3dpMTY0UXRqNks4ODRwTU9aZDVNaE1xNnVwSjRlLTh0ZmEyMEZPTnE0UTVZR0FkUUoxOTdZcHVQZU0td29vdFlPNUlNaFFiV1o5S3UyekZCRG1tcWxVR0tYYm5HaVZNVHl2akk3OWNMMkU4Q1l4a1paa282UlBwaHVBTHI?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-10T13:06:00.000Z",
+        "matchedTracker": "hormuz-food-security-crisis",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.837Z",
+      "candidate": {
+        "title": "Justin Timberlake Says He Was ‘Stunted’ by Britney Spears’ Cheating and Disputes Claims From Her Memoir: ‘Just Not the Way It Happened’ - Variety",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNWHJTQWZJcy16cEpIdEVxQ0ZQaGNXTnk1akR0MmdXbXFWUHBDaHJMRFJHLVdvUnJLc0NaWnFBZ0Vha1RVTUJ5ZnppV1p0bGFCd2Z5QlhNWVBhRnoxcFEtSTNHeDZlRkJyN01Zdi1nTUQtZ0ItNFJNSW5oU0thU21ZRUMycGQ2aHNGQWpBa0FXR3c0SHVkZEw4dWlRTUszS3RTenhha2c1cnE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T03:45:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.837Z",
+      "candidate": {
+        "title": "Nick Cannon's Kids Moroccan and Monroe Reveal Mom Mariah Carey's Approach to His Other Kids' Moms - E! News",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNEswTHF3djZ3aEg4dFZXeks1OHp5QnpON1FqTWFIS2FPQkJPejBPNUNydmQ2LW5vcXY1bGo5bmotVkZJcmNXdGF6cDFPWlhrWjE2UV9aUXZZQkd6S1A0eXU2RVA5WDBIbXZoWHB3TldrdVBvSE5TR3J0eGpQYzhUOTducXhKNHdnOWNNUGFNLW94SzJaZWc2RlRtOGhtSFBiWjdjenFFc25mNDR0U0E?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T03:58:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched usa-latam-interventions on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.838Z",
+      "candidate": {
+        "title": "Don McLean, Singer-Songwriter Famed for ‘American Pie,’ Has Died - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1vZGlWTjRrNWkyaUktN2xiU3REenZUWHpnR2VMUWZNeVQ2RmVfc3NpdkJjWDk4Q3hsTERPMWkyaWhmbTBDSkZPcGNnRVlfOUE0YzFNcHJpR3c3cG0wN0N1YVkxcWRzZERacTlXbENMZzVCTDFF?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T06:55:29.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.838Z",
+      "candidate": {
+        "title": "México aprueba una reforma a los seguros de gastos médicos descafeinada - EL PAÍS",
+        "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQTEc4ZUZUS1R4VUVKQmhXOG5iem1DV01Ed3BqVjdFYkx6ejZPWV9QRjZHdENyRHBXMnQxSXB0TEVRNWNjd01zN1ZiUk5YN1c1akF3b2JNY1dwSV9wVDI3ZmRxSkljTkxOc3ZwQmJLaS0yZDFDTFptd09ybGUxeUtsT0VkUGU0eWQySVpOOGJOUEE0MG50ekI2emlBdEJRQ3pPb3dteFI3Sl91X2VIdFJ6RUZZeEhLZk9nTF91eVBDWlRtaEZRdlA4OGlMRWNkM0N5RUVkQndrOFkyZUN3dHRCaDJrek_SAfgBQVVfeXFMT1ZrdGkxenJUbnlwTV84UDlRdk1uU0wtVGNZSmpzQi1IcldpMHRNcUk3eXBkcVhNRGxsQ21GRTV1cm13YWZKR0hMb1BoTW9JcDBzdkpTUFY2QjI4MWk2b2FVT2U0M3h6NE1xMHNreVNoX3prbi01T1ZjX0lzaTRZZmVkci0tNUdCazBPb2Vqd2NpeFVVTU15MlBfcUVjS2QtMHBIWkJrb25CU1JNZ3Ftb2dYUVVSRWxjVXF6LUVyMzRYS2tNUHU1VXV6NWszU2dJV3c0T1NzekgyYjd1MFlPeDlZa2tXWEVFbm5vZXlDamhFSEtDbi1PM00?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-10T20:48:27.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 23.6,
+          "lon": -102.6,
+          "place": "Mexico",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.839Z",
+      "candidate": {
+        "title": "Netanyahu promete una \"lucha diaria\" para derribar al nuevo gobierno de Eisenkot en Israel - BBC",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA5bmVYTzQ1X1phbnVXRnNNV2xwOFdUUFhvZW15LV9HR2NOdFE3THhPc1dSQkp2LU9aZUZySUFGUmxnZjNFT0FCdU9mYUo2ZWh4M0Y3LWNYREpTVkRE0gFiQVVfeXFMUDF0T050WDJtWUN5UGJNZzVselo5d2JVLTdlWkVlMWxKNWlzNWYyRTZVWFA0bmo0bzllTGpXUC1ud0xsalkxZXNKeE9fQkNtaHQ3WlQtSXc0OFJubHIyUU1vSlE?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T01:08:35.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.839Z",
+      "candidate": {
+        "title": "Medio millón de muertos, 130.000 desaparecidos y un país militarizado: el alto costo de la guerra contra el narco iniciada hace 20 años en México - BBC",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9pbEEwUlhpWjMxNnpRZEl1dDlwQldZTzlwaTZDaTBaMmR5X29oTW9wRUpScTNadk8xMEVlSDdmY3lZWUh3bnV0aUVpdGhBdUdITnFhNGFvd1ZReDBv0gFiQVVfeXFMUFBfbWZUZlNaSl9vN2tlVnYwLU1Mekp2SERXRDBhTnR0OXNjUlI5c004ZmxfcjVoYzQzd1FVSE1lRjU2NDRjVzlBZ0NYVGU3ZXhPNWxtU1ptU1l0R3huRkcwWVE?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-10T18:03:35.000Z",
+        "matchedTracker": "mexico",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 23.6,
+          "lon": -102.6,
+          "place": "Mexico",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.840Z",
+      "candidate": {
+        "title": "Ebrard pide a EU respuesta sobre aranceles antes de que Sheinbaum se suba al avión para el G20 - El Financiero",
+        "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQU3NvNVVZelBGMUp0T1RYX1NadnVtOC05YW9tZVQ5VDk4aXVZOEZJX2JKenpfWXJrNU1xZ3pMbTMwTE5EN0dtQkVXUWZ0RVdvZ0ZzVmhyNk9UbldCXzQwYnhMdXRMd2d2Rk5FU3lfVVluWmc5SldhdnAzcEdicnpJUk1SUWhXaWVqNnRNQktPa2pPSDd4YWVKZmhUNTZVcjYwLVl6dk0zZDBrSjl3aF9ZZlgyVzZqWnpjMm1DSHlRMGNYa1UwWmhXUmFaODhhdzBKaS1IdWtBc2ZJYjBGWFJGOA?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-10T21:48:30.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.841Z",
+      "candidate": {
+        "title": "Capturan a 'El Bebé', presunto líder de La Familia Michoacana en Ixtapan de la Sal - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNMlExUGpzSWlwd2k5S19HUGtYU1FYaUdhQzJ6Y21Pak16ZEZIcXhVM1dxdld0UmlDdlZFZTBybkRHX2FuTFo1UTF5OTlnY2pHMF9nRnZKRk5nM1lnZ0FIQkt0dGNiajdPOTduTEJYQURfN2VGX0d3UkJVdC1janAxTndLWmZpQ09FVnRCU3Bhcmx5aGFzN2RULUhXOWp1VVZNdll1RmFWcElKcFphbUYwVzR1dHhQMm1JS29DaUc4YkduaGk2VEVWUnBMZHNma3c?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-10T22:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.841Z",
+      "candidate": {
+        "title": "Cruz Azul remonta a Chivas y acaricia el Bicampeonato - TUDN",
+        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOTW9jSmNOdVVoRDRpV3l4YVcxMTVYN2V1Z2dTSzVwb3M3dWJNMjRaa0JHaUxNRUlGTFlmV2d1N2hKZDhWdXNnNklsUkpHellKNlB5QVltRlVhTjFieDdjMTRFbWtTNVlUS21yclM0T2VmRmF5ZUlaSUYwU2hkN2xkdkY0bUZZTjJTZi1jRmxaY05Mcy02dFhUcGRKNjVaUFNRUTdsVnBuZFNWYW9SaFNCWThyN1BCNEczbkM5SVNFVG91QVVyTFg5aA?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T04:15:21.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.842Z",
+      "candidate": {
+        "title": "Piden empresarios a CSP condiciones para seguir invirtiendo - Reforma",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPMVh0a2ZCbXV2ZnFmVHhHaXZoS3V4dzJYZ1B3RnRDQjAzcW1FVnFWTGdHQktCcW5xX2dsZTN0OWsxc0M5Y1pneDd1Sk5nQzZINW91UVJMb1lIVjZwdEZteTlXVlpZNXFBM09HY3pLSUEwMXNienpZNU9ieUxYbjNTMzdyTFFvLUxMbzl2akhoZ1RMcE1qMkNfYw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T02:10:26.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.843Z",
+      "candidate": {
+        "title": "Cae sinaloense de 19 años durante cateo en Tijuana; aseguran 475 kilos de metanfetamina - Línea Directa Portal",
+        "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPZTBTTUFoRmdTZ3hRRU5XbFZtdUFibXlKNnZpeE9SMW1WcjY1V0hMcS1jR0R6aXZoVGh0eWItaF9pVTlGcDN3bHVGZ0tpMi1qSTIyaTQzSG5WYk8yOWNYQ2U5SW5NZWQ3Q1RxZDhDS1ZrZnNBYmpFcl9sMTVyVWZ6RUdzZ2t4OEZrc2h0ZF8xT3dNT1kzR0VsajFpejRyMVZfY1JpdFc1RjFQLWJQd1lNYzVDNGdMM1BvVmFRNElfRXhvTGE3eHFIXzNuc21VWUU5RFpyOUZMRVZUNVo0YVdMXw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-10T14:04:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 32.5027,
+          "lon": -117.0037,
+          "place": "Tijuana",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.843Z",
+      "candidate": {
+        "title": "Hoy No Circula, viernes 11 de diciembre: estos autos descansan en CDMX y Edomex - UnoTV",
+        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPN3RxdzVWZkp5a1pJOGhNNXFPZk9SWF9IMHlFejAwcGQ1aXFhVzhSR2JLRHROM0txMFhIRjRHR1hFdzRLOHpFckZYaUJUem9HQXowT180ekpYYTJ0ZUZMdWNWSXUzc0xJb191QnYtTzJNRTNoOEZNYlpReHRJTlBEMTVEWFg5eW5xRDliLS1NNUlyc0xDdmY5bTRpYi1kQVBiSmsyS2FkaTU2ZWRHa2dwcXFCZWdxTmlBeEdkN19nUjV4eDg?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T09:28:03.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 19.43,
+          "lon": -99.14,
+          "place": "CDMX",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched cdmx on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.844Z",
+      "candidate": {
+        "title": "La Real Academia Española elige a una mujer como directora por primera vez en más de 300 años - DW.com",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZHFMamlVY0xwV1Exd2JFSU54ZC1JclpWUmJ3eEJYeExlbGhJUnFhUi1ZdXV4UEtWWVBFYlJzVUptc1VFY3ZNUzBvQUtNaFVoZkR2OHQzNFRwc3JSTnpWNDNtSWIxT0lva2hXZ0dZR2ZuTTlfM0thMGxkZXpIX3V1d095aFZSR3JEWGZzWVItcDNwMFQzWVcyZVNMOEhDZ0NFX1RaNHlnb3dzeE5YdV930gGvAUFVX3lxTE8zR1BqbjBjMVBQdmJHdDd2dmdyU3FaRFdqNFY0djFxVF9VRXRaTDh0bFVleERZMHEzVWU2OFlTZ0FheHQ5QzNuYkwtMTNzZ2xjckNPQjNBZ1pSQUdjZFZVcEhyM1Fnci1EMnpyOHZueGg1a3RPdUxWSTdBZzRUNW1NSVd4TzFfRnRXeDVaWkItd21DVTlnOHBqM1dDNTBhRHNVNFNvV1Q0VTRmb1ltODQ?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-10T21:23:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ai-for-good on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.845Z",
+      "candidate": {
+        "title": "Navi Pillay recibe el Nobel de la Paz; denuncia ataques \"vergonzosos\" contra la justicia internacional - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPRDY4WlpqLVBubXRPSlM0Q0xPY1cyZVVJUXB1SHZFck5MMEc1M3NPYmFLYVJpTUlZTjhOOWlIQldiMmxZc3Y4ejQ2RVVPRXRLcHhIdkNnLVZ3VXJROXprbzcySHlrWERqY2F5SUt3dEV4TFluR09uaFp4ZEFHYXJrelRnNWlUMlNHWXhnZlYtOWYwMS1RQUpqbGtaR1NkWDVTUzlnNzZTVGhFQXZFOFlPMl93ajFidVlRcWFiek1JcHdfZDZwOHJVcW1hZkR3bjQtMnBUMldmVlFUMndtXzJZLVl3ZjVpQQ?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-10T16:12:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.846Z",
+      "candidate": {
+        "title": "Supera dólar los $20 ante alza de tasas de la Fed - Reforma",
+        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNcWlNSmJ3OUExb0JYd0VrNGdZa0J6TWZDNEhTMWZULTNacXZDUllGTnEycUZSNXpZRVdwWXZxYmQwSFZYU2ZRSUFhaHRVaG9jeFYzV0xZaWJhYzU4ZHJjSXRjU1h5eEdTZVpzaGx5NThIWVJiX0JLektOLVVGUGxhYW1qeDFjZDk3clE?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T01:30:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ecuador-narco-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.847Z",
+      "candidate": {
+        "title": "Las acciones se desploman mientras la realidad del aumento de tasas choca con las preocupaciones sobre la IA - CNN en Español",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNLThUTi1XX09FSXFXRHdPcE5xVi1XVWdjUmVBLWY4dkZGdFp5cUZoT19RakcwdFBiaklCQmZKZDBJeVFFbDJzU3VROHB4Vi01bzRTMEMzZWIycmt1Q1U5Q25sM1BwTEFTUVQxYVBTNlUxeEVfcHpjSHNGbWFWenZ6SjRVai04Rlk?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-10T21:03:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched tlatelolco-1968 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.848Z",
+      "candidate": {
+        "title": "TelevisaUnivision nombra a Juan Pablo Newman como nuevo CEO; sustituye a Daniel Alegre - El Universal",
+        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZmI2MERvekFWeWtTQV9hOVRiZ2xhN3hlSkMzU0ZSMl9vMVRKWGxXS0FVdUNNWmtmbjBER1o2WDZYcC1LdkRyaFBacDh3V1E3VGVJb1psVjZfVl9ub0VXWDY5bVZpUjhpaWluVENacU9yVEZSSU04LVZuN2FqU3RfVzYtOGQ4VjBKZ1N5eXRfcW9sVWZNdFlfOEszbXFNbERheDJHMG04dE1jS3NLMUJNd0REcWVhdXkzNVdUWHE0cjRoLVk?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T01:46:42.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.849Z",
+      "candidate": {
+        "title": "Caída de la BMV: 5 acciones a comprar, 5 a evitar tras golpe por el alza de la Fed - Investing.com México - Finanzas, Bolsa y Forex",
+        "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOaTVrUXBlMGJHSmZweTRDQWhTclUtd0RiTjZnWEl0X2hzZ01ucExuUWlnRTdCX01PTjVUcE5yN0Q5aXZIVXVEMmNnWkdzSU81cDFRNmw2cFlvOGdYb0hOR085OGVvUUw4SFd0SERIa2pNSlBCaENsdm1sUkVHMWZWc2hZa280d1I1RWs3dndmWU5kTkZxSng5LXhKdEVfYXk4ZWRnRlNja2QzYmhIdUhNTTExOXBTS1RBSk1aWUtyYlF0YjQ4Q0d0YXZCSVBUWU9seVE?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-10T22:42:05.000Z",
+        "matchedTracker": "mexico",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 23.6,
+          "lon": -102.6,
+          "place": "Mexico",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.850Z",
+      "candidate": {
+        "title": "Todos los nominados al GOTY 2026: todos los candidatos a los premios de The Game Awards - Diario AS",
+        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQaWVmeTNHVzFuLWFKUTF4TThkQ05ZaDRGeHV6eF9lZ2hDQ3l2M08xUEdNU3N6b18xU1IyRVBSdTA2V3RJZ2tOSDh3RTV5NDN3bWlod2NacnQyeEcyT1pnTXgxNjlfemh6NmJDUEVGUmhTaGlCYU1ndzdYRjlubGRORkNURE9CT05SN0E1X3Y0b0xoRVRiamZDb0ZoMFBmU21oTjR5NTk1UzA1NHpVaW8weXNQN1U4eEhUY1RVMDN1TEdheEFrNTZzQmVIa1dJUkZy0gHkAUFVX3lxTE1uRVVJSC1hSm1kSWZHaFZSMmZkbjBBTlR1R1AxX2lWTDg4ODdwYzV5cXhJMnV0MFpsS2Q1YS0xOE5RTWlUZjJlMmUtVkNxcE1ETDF1X0JVQnQtUllEeUFMSWZtNWNkOWxtZVdvdWdkQmMzLWc1VUZpX3d6dXRPZ2Z1SDlTWGtLSEtNdTNrNjRqc3ktVDJZUTFyMnRNOUlFSmRxc1Jvb3lCUnkxM1JpeGR4NWtzNU4zMmJVbEd6cjJRSk02RW9aMTVRb2N5bzJyNnhod1VUMnBZS2hLRlNFQ0luNDBNZQ?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-10T13:42:32.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ecuador-narco-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.850Z",
+      "candidate": {
+        "title": "¡Bombazo! Tocará volver a luchar con los Big Daddy de Rapture con el inesperado remake del primer BioShock - VidaExtra",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNWlVuWFNpOEg0b2JVV0hvNTlmN0JGMDhUcXBKQVBMTU9hMkZLVDEzMnBFYk5LOExNVWplaTNZTFVMSXdKWnpYQkZfT3Nmems4VDNQUWpON3JnRnNHMl9VQkx0XzlSeTI0OE9qd1M1RGlBTWxJUG14OUcxdlBaTVVvSFZ0MzZsOG0wVTVqcXgwVG9tUTE4cC1pNUxkS0lWaDc4RENEZEdxMnRSN0hNQUhNMzdn?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T01:29:13.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ecuador-narco-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.851Z",
+      "candidate": {
+        "title": "¿Regresarán? Más de 2 millones votan por el regreso de Paolita y Cinthia🎦 - Tiempo La Noticia Digital",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRnZ4Mk9yLXVKUmdES0RaSmc4dUJyYW51TDViRHdlZHpRczVSMlRCY1dTbnZtQnRWZHhUbDdwcnp6TTV2UzUwYWw4NmR6OVY0c3l2SGpvTkREbVlCbjNXMkttRUgxVkNEQUI4ZlRXaWxRNHFMcGdjQTVrc3ZPT3dhdTFqdU9pRUFiRGh4aVFoRDAtR05ndTBZTlNXUEpmWE5qVkFId3JMRjYwcGhNSzNJ?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-10T16:28:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched digital-inclusion on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.852Z",
+      "candidate": {
+        "title": "Falleció Don McLean, el cantautor que marcó generaciones con American Pie - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPaDN5NFFSOEYtQ1Iyb3pyTnBzOWMyNEFsX0IzeURORk55ZGdoZVRkbWtVYmw0Tkh0REtKSXZUWndrMzdDRDQxMXMxM1JQZkJVYm1hMW1wWUVqWndqWUFtSlVFTGVoSHhjMGZIeW85OTVMS1RLenp1WFlneE8xb2dvS2E1REp6ZGlkYlctQXBqeUlOMWwzdFBUTUplNmlqUENRZHdHcG1GRmpCaWxMRWwyTmJiVlEwM0hHUTNDUllkWDduTHZZQ2M3Rjl3QQ?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-10T22:17:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched mexico-us-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.853Z",
+      "candidate": {
+        "title": "India's Atomberg IPO fully subscribed on day one, led by retail investors reut.rs/4fXZuPS",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4fcwponbd2m",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T11:45:08.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.853Z",
+      "candidate": {
+        "title": "Sharp decline in China's oil consumption cements last year as demand peak, think tank says reut.rs/3XzwiZe",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4fcntuvqx2d",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T11:40:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.853Z",
+      "candidate": {
+        "title": "French inflation slows to 3.1% in November reut.rs/499oqAh",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4fceqxqn42y",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T11:35:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched argentina on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.854Z",
+      "candidate": {
+        "title": "Indonesian parliamentarian delivers rare rebuke of Jakarta's 'militaristic' Papua policy reut.rs/4CPRGK1",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4fc44q25a26",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T11:30:16.000Z",
+        "matchedTracker": "indonesia",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": -6.2088,
+          "lon": 106.8456,
+          "place": "Jakarta",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.854Z",
+      "candidate": {
+        "title": "South African rand flat as focus shifts to domestic inflation readings next week reut.rs/4gr0Z9n",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4fbstrjz326",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T11:25:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched argentina on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.854Z",
+      "candidate": {
+        "title": "UN chief encouraged after Cyprus leaders agree to open more border crossings reut.rs/3WocDLt",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4fbayrgw32n",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T11:15:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ceuta-schengen-crisis on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.854Z",
+      "candidate": {
+        "title": "2026's last act reut.rs/4k79l8q",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4fay33q7r2u",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T11:10:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.855Z",
+      "candidate": {
+        "title": "The days of BOJ's 'magic' guidance for markets may be numbered reut.rs/4BO6TKj",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4fap2qm2i2t",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T11:05:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.855Z",
+      "candidate": {
+        "title": "Dollar crunch pushes Malawi's health system to the brink reut.rs/4AF2GrU",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4fagesdxs2n",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T11:00:13.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ebola-outbreak on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.855Z",
+      "candidate": {
+        "title": "Absa to merge Tanzanian lenders, creating country's third-largest bank reut.rs/4jLlZJ0",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4f7ufa7ky2u",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T10:50:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.856Z",
+      "candidate": {
+        "title": "Cyclone Kaani has made landfall in the southern atolls of the Maldives, but no significant damage has been reported in the archipelago nation.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4fc45oehr2g",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-11T11:30:17.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched israel on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.856Z",
+      "candidate": {
+        "title": "Punch, the orphaned monkey in Japan that captured hearts worldwide, has died at 16 months, zoo officials say.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4f7y4qtrj2h",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-11T10:52:15.000Z",
+        "matchedTracker": "japan",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 36.2,
+          "lon": 138.3,
+          "place": "Japan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.856Z",
+      "candidate": {
+        "title": "Golden State Warriors star Jimmy Butler is progressing well enough from his season-ending right knee surgery Feb. 9 that he will soon begin taking part in some stretches of team practices.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4f535voq32f",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-11T10:00:15.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched battery-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.857Z",
+      "candidate": {
+        "title": "Indonesia’s Parliament chose the country’s longtime agriculture minister to serve as vice president under President Prabowo Subianto, part of a broader political realignment as Prabowo seeks to consolidate power as authorities investigate allegations of a plot to undermine his ad",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4eynzea4a2k",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-11T08:41:19.000Z",
+        "matchedTracker": "indonesia",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": -2.5,
+          "lon": 118,
+          "place": "Indonesia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.858Z",
+      "candidate": {
+        "title": "Oscar Robertson returned to his high school, Crispus Attucks in Indianapolis, for the unveiling of a 13-foot statue in his honor.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4ey25gstc2p",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-11T08:30:12.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 39.77,
+          "lon": -86.15,
+          "place": "Indianapolis",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.858Z",
+      "candidate": {
+        "title": "New York City Mayor Zohran Mamdani hosted his first Hanukkah reception at Gracie Mansion on Thursday. In his remarks, Mamdani spoke about Hanukkah celebrations taking place across the city’s five boroughs, describing the holiday as a celebration of light and resilience.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4eunsw3zh2p",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-11T07:29:38.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.71,
+          "lon": -74,
+          "place": "New York City",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched brazil on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.859Z",
+      "candidate": {
+        "title": "Olympic boxing champion Imane Khelif is back with a refreshed mind and a new goal as she turns professional.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4eszb3jka2f",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-11T07:00:14.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.860Z",
+      "candidate": {
+        "title": "The drama of the reality competition \"Beast Games\" Season 3 finale is underway a bit early in Rome with the city and the Italian Ministry of Culture clashing over permission given to MrBeast — the world's most-subscribed YouTuber — to film in the Colosseum.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4enya5d3k2q",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-11T05:30:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 41.9,
+          "lon": 12.5,
+          "place": "Rome",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched cancer-breakthroughs on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.860Z",
+      "candidate": {
+        "title": "Don McLean was creating his second album in 1971 during a turbulent time in America. He felt he needed a big song about the country — the result was “American Pie.”",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4eixibwge2f",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-11T04:00:17.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched mexico-us-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.861Z",
+      "candidate": {
+        "title": "Benjamin Netanyahu’s long rule ends with Israel embroiled in wars and many allies estranged. What does his exit mean for the region?",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4edwfgu6e2v",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-11T02:30:12.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.861Z",
+      "candidate": {
+        "title": "While Eisenkot’s supporters have dubbed him leader of a “change” coalition, his new ruling share of the parliament consists of right-wing lawmakers, who largely oppose the idea of giving statehood rights to Palestinians. interc.pt/3XFCzm8",
+        "url": "https://bsky.app/profile/theintercept.com/post/3n4e5evcggr2u",
+        "source": "bsky:theintercept.com",
+        "timestamp": "2026-12-11T00:33:02.497Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.862Z",
+      "candidate": {
+        "title": "There is great alarm over an AI system “going rogue.” Yet there is considerably less public alarm over AI performing exactly the actions that the Pentagon asks of it. (From September)",
+        "url": "https://bsky.app/profile/theintercept.com/post/3n4dwod34x42k",
+        "source": "bsky:theintercept.com",
+        "timestamp": "2026-12-10T22:33:02.117Z",
+        "matchedTracker": "september-11",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 38.8719,
+          "lon": -77.0562,
+          "place": "Pentagon",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.862Z",
+      "candidate": {
+        "title": "Iran already bans Israel-linked ships from the Strait of Hormuz, so how does this new ban change things?",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4fc3sgjcd2p",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-11T11:30:05.716Z",
+        "matchedTracker": "iran-conflict",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 26.4,
+          "lon": 56.45,
+          "place": "Strait of Hormuz",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.55)",
+      "confidence": 0.5483791666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.863Z",
+      "candidate": {
+        "title": "Russian strikes kill six, target key infrastructure across Ukraine https://aje.news/zlu7gp",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4fag5yujy2v",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-11T11:00:05.897Z",
+        "matchedTracker": "russia",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 48.4,
+          "lon": 31.2,
+          "place": "Ukraine",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.66)",
+      "confidence": 0.6590833333333332,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.863Z",
+      "candidate": {
+        "title": "President Abelardo De La Espriella has overseen a clampdown on rebel groups and drug gangs since taking power.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4f6qjwcna2h",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-11T10:30:06.613Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.863Z",
+      "candidate": {
+        "title": "The cabinet boasts a heavy security profile with a former head of Shin Bet and retired major-general amongst its ranks.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4f52uhyot2v",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-11T10:00:05.592Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.864Z",
+      "candidate": {
+        "title": "Residents are trapped in Port-au-Prince's Carrefour as troops battle armed gangs.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4f3f7cfv72a",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-11T09:30:04.983Z",
+        "matchedTracker": "haiti-collapse",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 18.535,
+          "lon": -72.388,
+          "place": "Carrefour",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.864Z",
+      "candidate": {
+        "title": "A 'seven-minute war' could bring countries to a standstill, leaving governments powerless to intervene https://aje.news/x0g5ns",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4ezpji7yj2h",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-11T09:00:03.891Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.864Z",
+      "candidate": {
+        "title": "Anticipation rises in Catalonia, where Puigdemont will receive a hero's welcome, but not all welcome his homecoming.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4exzw7cs72k",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-11T08:30:05.174Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.865Z",
+      "candidate": {
+        "title": "Report says more than 23,000 were held over a five-year period, raising alarm among human rights groups.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4ewecl3ei2q",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-11T08:00:06.168Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched chile-allende-pinochet on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.865Z",
+      "candidate": {
+        "title": "Can a government-backed telecoms company weaken Yemen’s Houthis? https://aje.news/e3uckw",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4euom7u3q2u",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-11T07:30:04.334Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 15.6,
+          "lon": 48.5,
+          "place": "Yemen",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched yemen-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.865Z",
+      "candidate": {
+        "title": "Prime minister survives parliamentary no-confidence vote with the backing of 346 lawmakers. ",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4esyy2cih2z",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-11T07:00:04.671Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched crispr-gene-therapy on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.866Z",
+      "candidate": {
+        "title": "BREAKING: Iran declares public holiday on Saturday to save energy    Read:  https://insiderpaper.com/iran-declares-public-holiday-on-saturday-to-save-energy/     Follow  @insiderpaper",
+        "url": "https://t.me/insiderpaper/46500",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-11T11:24:32.000Z",
+        "matchedTracker": "iran-conflict",
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": 31.32,
+          "lon": 48.67,
+          "place": "Iran",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.57)",
+      "confidence": 0.5686666666666667,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.867Z",
+      "candidate": {
+        "title": "BREAKING: Punch, a plush-clutching Japanese baby monkey that became a global online sensation after it was abandoned by its mother, has died, his zoo said on Friday.  READ:  https://insiderpaper.com/baby-monkey-punch-global-internet-sensation-dies-in-japan-zoo/",
+        "url": "https://t.me/insiderpaper/46499",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-11T10:01:27.000Z",
+        "matchedTracker": "japan",
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": 36.2,
+          "lon": 138.3,
+          "place": "Japan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.57)",
+      "confidence": 0.5686666666666667,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.867Z",
+      "candidate": {
+        "title": "BREAKING: Sam Altman and Bill Gates’ passport details exposed after security flaws in immigration systems across six countries compromised the sensitive travel and passport data of millions of people",
+        "url": "https://t.me/insiderpaper/46498",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-11T10:00:30.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "telegram",
+        "sourceTier": 3
+      },
+      "decision": "discard",
+      "reason": "low score (0.24)",
+      "confidence": 0.23616666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.868Z",
+      "candidate": {
+        "title": "BREAKING: Japan deploys long-range missiles near Russia  Follow  @insiderpaper",
+        "url": "https://t.me/insiderpaper/46497",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-11T07:44:38.000Z",
+        "matchedTracker": "japan",
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": 36.2,
+          "lon": 138.3,
+          "place": "Japan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.57)",
+      "confidence": 0.5686666666666667,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.871Z",
+      "candidate": {
+        "title": "Insider Paper has gather a list of world leaders who have left office, been ousted, resigned or completed their terms this year:    🇮🇱   Benjamin Netanyahu — Israel   🇻🇪   Nicolás Maduro — Venezuela   🇬🇧   Keir Starmer — United Kingdom   🇭🇺   Viktor Orbán — Hungary   🇷🇸",
+        "url": "https://t.me/insiderpaper/46496",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-11T07:34:24.000Z",
+        "matchedTracker": "hungary-transition",
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": 54,
+          "lon": -2.5,
+          "place": "United Kingdom",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan alert withheld: @insiderpaper (Telegram) is tier 4 with 1 independent source(s) + queued for heavy scan (score 0.85)",
+      "confidence": 0.853,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T11:47:36.871Z",
+      "candidate": {
+        "title": "JUST IN - U.S. officials have pressed Cuba s leadership to accept exile in Turkey or face the risk of invasion.  Read here:  https://www.disclose.tv/id/hu0g5fpzv8/    @disclosetv",
+        "url": "https://t.me/disclosetv/22394",
+        "source": "tg:disclosetv",
+        "timestamp": "2026-12-11T10:18:46.000Z",
+        "matchedTracker": "cuba-crises",
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": 21.5,
+          "lon": -77.8,
+          "place": "Cuba",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.57)",
+      "confidence": 0.5686666666666667,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "US congratulates Israel's Eisenkot, seeks progress on Gaza ceasefire plan",
+        "url": "https://www.middleeasteye.net/live-blog/live-blog-update/us-congratulates-israels-eisenkot-and-seeks-progress-gaza-plan",
+        "source": "Bilge Kotan",
+        "timestamp": "2026-12-10T22:22:01.000Z",
+        "matchedTracker": "gaza-war",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for gaza-war — The US congratulated Israel's new prime minister Gadi Eisenkot and said it seeks progress on the Gaza ceasefire plan, Middle East Eye reported on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "More than a dozen House Republicans sink key procedural vote on defense policy bill – US politics live",
+        "url": "https://www.theguardian.com/us-news/live/2026/dec/10/nvidia-jensen-huang-intelligence-committee-hearing-senate-mega-bill-trump-fbi-latest-news-updates",
+        "source": "Robert Mackey (now); Shrai Popat, Lucy Campbell and Tom Ambrose (earlier)",
+        "timestamp": "2026-12-10T22:13:20.000Z",
+        "matchedTracker": "united-states",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "El Niño remains dangerous but meteorologists are split on whether it's strongest on record - WPLG Local 10",
+        "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPVGo2ZkRxRmNHRnBkTm5uZzduUk14M05iZ1gwWGhKVG9BbHJ2N2pHVVhrTWpUSE9IUXZld0NUa0ZpSGJScEstN0lTWkxucW00bDBSdXZEUFhURXcyTmRkYXVxMHRYTnZjSzhrSUtYVU04NFpFcHRERlZHQjNLcnBEdlc4eXhsYUpYdlNSRk5lXy1NTUxTSVJBQXRQUEhFVG92QnVyNzFRdkV5Z1ExaEJJek1feEFQWEVzSnpxMUg4NVlCMHRTRkJaREpKX0t6VmtxUXdLeQ?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T22:12:06.000Z",
+        "matchedTracker": "super-el-nino-2026",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Stocks plummet as concerns grow over inflation, rising interest rates - CBS News",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPaWhINmJERzNFd1hjd0M0dUUxNWZLb1VXZXdja2c0bWJMY2VZRk9lZFNFa2p6U19BTFM1VnZmTG5FUmxyc0MwaWcxeDJfaEVvV3VVYms0cUw1VFNmVlExTWxoUU9qRmREX3Q2Z3lwSk5mR3RyYzh3R0FIUW11akJJYVpkLUp2TTgzUko5bkdQR2ZrdXFwVGlYN0N2QkR1aWFo?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T22:04:00.000Z",
+        "matchedTracker": "global-recession-risk",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for global-recession-risk — US stocks plummeted on 10 December 2026 amid concerns over inflation and rising interest rates, CBS News reported.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Report: Trump order expands screening of foreign visa applicants - KATU",
+        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOMm1Pcmo4WUYxM3g4a25ySlMxV1QwSXNianJTMllJY09OQjNjU1d4Nzh0a19sdXpPMkFJTnA1ZjhiUVRsOFFvSHZaN1F6VmIwOEdRV3hkTmhCeEFtQlZiQzNTWEhObmp4b3pyay1RQ2lBelpKTEJVVEpOckJBanRyOTN3MGpUd2lCcUV6QzVSNGVvcDNrTHNjSS1FMkV2VHN2aWh3N2Q2d0F5T2hVZmE2TTMydnBQN0ltNWoyYXJNcw?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T22:02:58.000Z",
+        "matchedTracker": "trump-presidencies",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for trump-presidencies — A Trump order expands screening of foreign visa applicants, according to a report cited by KATU on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "BYD is overhauling the Dolphin with &#8216;cutting-edge&#8217; technology",
+        "url": "https://electrek.co/2026/12/10/byd-overhauling-dolphin-with-cutting-edge-technology/",
+        "source": "Peter Johnson",
+        "timestamp": "2026-12-10T22:02:18.000Z",
+        "matchedTracker": "battery-revolution",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "AI is burning a hole in Trump’s tariff agenda - Lowy Institute",
+        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPWjhRcnpsTFhrZXQxWUpES3g1YVhyS0NvRXRZVGFuOFpDWTBLYVlXV05ueWpZR0RZdllVUkZPbWV4YmdPWkR2bHVxVlBMaWg0enRBUy1qWFI0N1BKdUp6N2p2dGlhaVBha0pWZlVTTXRzOFdpVUU0MVJGYUNQQUkyMzNhVWx5Z2I3ZzJUNWF5LXNBaS16U0E?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T22:00:00.000Z",
+        "matchedTracker": "trump-presidencies",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Stocks tank after Fed hikes rates again - The Hill",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBJN2VSUTlkTHlSU3lPX3c0TG5rZEZNYUFsaDROV3pXUVc0TlZTYklrRjlPQldCMjV6NHpiNDBqQkt4WGZIX1Z6eVJHd0VMeWNqNkttZXBPX3FORlFBWUJZdkl3TV82T0xDZ1d0SWRIU1NJSFlFRVpKY0JTc9IBgAFBVV95cUxOdy1taEY2N25taU5OQWRKS2duVk9yT09vQXhUVUlsOTdDVTAyUlBqU3FwQU0wdV9UaVI1ZG5hMmZYdzBfX0JxbGpDTGQxZ0NsUVpsOU5Wd0czUzh1azA3dFhoQ1IxbWQ2VTVQSG9kRksxVzJsMUJTQnhEU2E2UG80VQ?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T21:52:00.000Z",
+        "matchedTracker": "global-recession-risk",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Netanyahu ousted as Israel's PM after Gadi Eisenkot wins confidence vote",
+        "url": "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-10T21:51:00.000Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for israel-palestine — Benjamin Netanyahu was ousted as Israel's prime minister after Gadi Eisenkot won a confidence vote, BBC reported on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "10,000 Starship launches per year? Audacious cadence won't affect air travel, SpaceX says - Space",
+        "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNWGFGZ3pvejZLWkt2c3dNQWx1dURIZjlZcV8tQnlfWU1LeTNkVlJCdGtYSHBMMEtwQUxlenpsN2s5Xzl6bGJrd0ozcGNfbU1zVW9LLUVkQk5FVkUxMTdZTjF3MHdpWFR2Z0U2N2pQcFVuRVZHS3o5UEVFNW4yTDgxTHJEUU9xNzI4M0FHcmJOWWpJSjNRdGpucFU0UjNfcnIxM3U1dWhneEVpbHJFaDIxNm9pSU9Ddkh1ZTFtaWVHdHFhMURZXzJNcmRBWXVOVmFISENOMnUtQ05WRlphMF8w?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T21:46:26.000Z",
+        "matchedTracker": "spacex-history",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Gadi Eisenkot sworn in as Israel’s next prime minister",
+        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/10/gadi-eisenkot-sworn-in-as-israels-next-prime-minister?traffic_source=rss",
+        "source": "",
+        "timestamp": "2026-12-10T21:44:43.000Z",
+        "matchedTracker": "gaza-war",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Eisenkot seeks order in West Bank, but won't upend settlements - Yahoo",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNa3Z5a2RxejF4amxUZjQ0Y0RtUUg4dGVZM3ZkUl9WcWN6emk5WGgtVnZtN09VTzNwWFZBZHI3MVFoU29NSlFBb20ybmFSd09RSEIwR2c3M0FiSVhzU0htT1czNllaelhyUlBjbjc0VmMyRnozb0VxOHM3M1BWc0ZYWjNZem94Z1VwWTZKa0o5bS1QV1J5?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T21:41:57.000Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Novo premiê de Israel promete criar comissão para investigar ataque terrorista do Hamas",
+        "url": "https://g1.globo.com/mundo/noticia/2026/12/10/novo-premie-de-israel-promete-criar-comissao-para-investigar-ataque-terrorista-do-hamas.ghtml",
+        "source": "",
+        "timestamp": "2026-12-10T21:39:11.000Z",
+        "matchedTracker": "october-7-attack",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for october-7-attack — Israel's new prime minister promised to set up a commission to investigate the 7 October Hamas attack, G1 reported on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Is Kim leaning towards Deng Xiaoping-style reforms in North Korea?",
+        "url": "https://www.scmp.com/opinion/asia-opinion/article/3377188/kim-leaning-towards-deng-xiaoping-style-reforms-north-korea",
+        "source": "Zhengxu Wang",
+        "timestamp": "2026-12-10T21:30:07.000Z",
+        "matchedTracker": "north-korea",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Affaire Saint-Genès : pourquoi l’ex-instituteur a été condamné à vingt ans de prison",
+        "url": "https://www.lemonde.fr/societe/article/2026/12/10/affaire-saint-genes-pourquoi-l-ex-instituteur-a-ete-condamne-a-vingt-ans-de-prison_6820393_3224.html",
+        "source": "",
+        "timestamp": "2026-12-10T21:20:42.000Z",
+        "matchedTracker": "france",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "UN proposal confirms exit of Lebanon peacekeepers, puts off decision on future support - The Independent",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNVnRWNVc0SEZQWkNjeTBxODh5ZklDelI3a1RNSDZybFNqZElkRE01cE9wZFBBekJoMU5NbldfU002TkY4bXA2dEdlRkNET0stLXlrM2dONzVQVzd6NjhnUUY0UVJBaDIySUQzV2NnSXoxMElkZGRKRnBjSUFtN3pEWld4UWFZRmlHaGFfQVJHU0lOb0VEWHphVFV5aDBEbUk?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T21:11:00.000Z",
+        "matchedTracker": "lebanon-war-2026",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for lebanon-war-2026 — A UN proposal confirms the exit of peacekeepers from Lebanon and postpones a decision on future support, The Independent reported on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Zelenskyy on losing faith in Trump, arguing with Kushner and resisting Putin - POLITICO.eu",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFB4aDJ3MUE2RGdVNUdlY2Zrd2ZFb1RKRDNQX3pxNWlObV9mbEFIaVhScWZwenllZUdSUkFvTTg2RXo1N1VwdTFlTnVLLUU0bzVNUngydU5jbTdHbF85SEJjYmN3bC1laEVCdUd2LXRNdWNUSWlRTmpKcFl2Y0o?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T21:02:00.000Z",
+        "matchedTracker": "russia",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Trump says he wants to change ICE's name to 'NICE' - KEYE",
+        "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNeEcyU3V2MG9ZdWxKRjIwaC1JQTNmbUUwX0NoaU1QbTl0Y29EMjNEdlJCbDNwTlBabkl3UnhFMTRVWk9iNWtPbHluVzlUcGFBbTFkejFyaEwwc2NoTC1MVDBpdnlORnh2c1ozVGNWZ3R6eWlHbnp1U2w2bkVlYXNGOE4yYnVDXzVEcE1BcEtiZnlmQTR6WV9jc205bmtrOTZUejhOX05zakhSTXFBaS1CM1dhdG5USXFuNlpMX0pXanRBV3p4NUZFcnNDWkQ2Z0dtN3J5Ymh2dUZIQmc?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T21:00:08.000Z",
+        "matchedTracker": "ice-history",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "European Collective Defence at a Strategic Crossroads: NATO Transformation - European Military Sovereignty - Hybrid Warfare - Reconstruction of Continental Deterrence Beyond American Primacy - https://debuglies.com",
+        "url": "https://news.google.com/rss/articles/CBMivgJBVV95cUxPQzRqLWw1M3J3SXhRQjZxWVdsbHJQQTI1LXhMX3dGLTR2bkIyWXFtdTdNaGhYYTFiNTdKMjZKWFFPVFdRcHFpaEpuck9aa1NJNGtJTVhCeXp0SGp4UmxJZEVEeUhQOEs2eGVQV3I1S2syNDJubVM4UFNYTzByRmtNTTRoU25JX3RjRGlSb0FMclJJUTB1YmRxUlBBaWtSWEs0VG5TbXAwTjg5NHE4OXpHY1BFaUdzWW9INGFZUmFpUUxTRFVtUE45Q2J5UUZfWEd4SlJ4am1qdkFVNlNZdk12emdVb1A4bk4yclJQTzdqZHJCaWJvRHRyQ19mZkFiVTdtX25mZzk3UzJQREUxblhwVlNUQjFPTlczX0VYUHVnLWFKWmRSb18zZUxFYzAySVBibXFzaFp1MEk1NXVDLVE?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T20:48:33.000Z",
+        "matchedTracker": "nato-us-tensions",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Kaliningrad: Russia building 40,000-strong army, Zelensky says - Around Prague",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxObkx5NzZZQ2YwcUNKeU1NLXJqZWY3eGdZeGppb0ZpWTZKSk5BOUEwY2FQOGd5Wk9LZFFuV2xSMGc5Uk0wX0s0aXFwQXd0YVJIekt5a0tEWU9NMTBBRjl4VmRJMjhxT1ZaTVF6NmRNbnBqSzMzYVpXdUtGd3pKQXE0TzNTdm9Ec2dQbHhZOS1rWkttLW1WV1VtN1FUckNGeThGRVhzRlFJVkpnQW11ZG40?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T20:48:25.000Z",
+        "matchedTracker": "ukraine",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "“Eisenkot is not coming to make peace with Palestinians,” said Rami Saleh, a Palestinian human rights advocate based in Jerusalem. “Eisenkot is not coming here to say, ‘Stop the occupation.’”",
+        "url": "https://bsky.app/profile/theintercept.com/post/3n4dqrhei6cls",
+        "source": "bsky:theintercept.com",
+        "timestamp": "2026-12-10T20:47:25.477Z",
+        "matchedTracker": "colombia",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.77,
+          "lon": 35.23,
+          "place": "Jerusalem",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Elon Musk’s Starlink found in Iranian military hands, FRANCE 24 reveals - Truth or Fake - France 24",
+        "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOODgzYWNqQXk3V1Q2dzFGVnY1VTJGN2g1Sjlna01kNTA3YW9Bb2s2TmRRekl4RmxmenNuMGtkZEVMekNOSXhNa25jbE9JRlk0M1o2Y0pzelJSOXlTUk9nSlk4Y19yaWJhbk5UYUt6WTIwcllOWFg4eVgyN28zTEc1TG5kc2FGUG0zcmdqRzhJdGRNR3ZrU0pieDdvUWVWbk9tOXhxdHZnclUwdDVXSnIwVzc5alFjOGhyZ0w1RFFYZjFGelk0Tl9XcjcweTFyWnRrQ05taHBB?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T20:40:32.000Z",
+        "matchedTracker": "iran-conflict",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Gadi Eisenkot: quién es el general retirado que perdió un hijo en Gaza y ahora releva a Netanyahu como primer ministro de Israel - BBC",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE41THFsRVRLc01VejBWNGFEQ1VTSnZnX1FNTm5vSVhUeFBYMnJBUVA3ektUeGZ3R0xtNVFhNUpnblJDUE5GeGxSOGl0aUVWbFpESmxseVJIWlctcGhm0gFiQVVfeXFMTjhjcDA0T0xQdGM4bjA0RElfNGZuUndRQ183UXVHM2ZHYmdSYkVPckdZZkVDenpOQ2ctOTd6aFBpWkx3cUYzNUdpQ0ZhdmJaMEQ2VmI5OVRDc1hIQkhlWlVFR1E?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-10T20:39:00.000Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "HAITI : Violence and displacement in Port-au-Prince and Carrefour communes Flash Update No. 1",
+        "url": "https://reliefweb.int/report/haiti/haiti-violence-and-displacement-port-au-prince-and-carrefour-communes-flash-update-no-1",
+        "source": "",
+        "timestamp": "2026-12-10T20:31:42.000Z",
+        "matchedTracker": "haiti-collapse",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for haiti-collapse — A humanitarian flash update on violence and displacement in the Port-au-Prince and Carrefour communes was published on ReliefWeb on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Gunmen kill teacher and abduct students in Nigeria school raid",
+        "url": "https://www.bbc.co.uk/news/articles/cvlyjxkx377go?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-10T20:21:05.000Z",
+        "matchedTracker": "nigeria",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 9.1,
+          "lon": 8.7,
+          "place": "Nigeria",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for nigeria — Gunmen killed a teacher and abducted students in a school raid in Nigeria, BBC reported on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "DW News. . German Chancellor Friedrich Merz responds to Russian President Vladimir Putin's claim that Russia \"has significantly more weapons than NATO.\" #DWGermanpolitics - Facebook",
+        "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxORUFuV3htU2RwQ3oyeFlaNzNCZ2dHUjVVNkRuXzFNcEtROVh3dWV2X3lMMG5ESnJjOXMydXI3bkQ1Yjg0SnZ6OGFIWlZDTVF6T2VHVXVkOVdlV2JHUVJzczZPTGlXTHVFOGdLQUh3SmZlSVVjamQyazdnLW8xOWJQNkc1dTVpZ0pXNGV0eG5VU2gtSFdTMTlnT0dYWm9MOGJzdTNOb01pRjFuNGdIaGlDOGFlOVk1TUZKZUZBNTZzai1BYzR4TzhVb0dzaWtGdzQ3R19jd2N0QmphWl9odnAxZ0hB?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T20:15:05.000Z",
+        "matchedTracker": "ukraine-war",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Christina Koch: Here’s Why We Travel Farther Into Space - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNM1IxNHA0RGk1Y1lURG9RNmQwcDg1YnExUHlmQ3d4Ql9Ea1hld0FQX3lTei1JdGFqTEVYUzdFOE9yNk1nNlFNQThuSVVSLW5BTFpUVGRNVU4ySHFlcDdOa0pXT1FUU215TWxsdDlReG9IZmlnWVFtcUw4SnUxd0VvZlR4RXI2RjM4S0E?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T20:00:08.000Z",
+        "matchedTracker": "artemis-2",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "FIRST MATCH EVER: Etihad Park to host Concacaf Gold Cup games - Front Row Soccer",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPZ2RFRWZZMWJiWDVBbGcwc0NRNVhxSVVWNFlCa3dnZm9vcjBSSHVaOWp0YkZvczFGYzZrV3l3VTRyQ3pldldsd09nTXdPNHFMaEdwTTFGc0UzMS1KYXlLb1phNW91dWVUU2VGeTNMZ19zdXVFZ0tPOTAwOE1KT0liMDBzMDkwd3M2WVJOQ0JXWG16WUJ1Mi1YNzl3VVN1SEdVaTIzc09R?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T19:49:10.000Z",
+        "matchedTracker": "world-cup-2026",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Ebola Response: Six-Month Update - ReliefWeb",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNNVhrY183bm1lU1pVclY2U1VrZmplM3h2bVJSZEZ4S1E0X2tfTUJmczVmcTNMc2ZJMVFXSHlQNjQ2S1B5SnlubHVxeHlzaHd5QVpFaHo1M2M3VVlPOEo4RXZQNUVrOW43azd6RE9fRENlZ2ZDaVBOSnQyZ1RsUmJTeXJxaWdTWlVfRmpTUU9Gaw?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T19:47:47.000Z",
+        "matchedTracker": "ebola-outbreak",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Wars pose a challenge to human rights, says scholar",
+        "url": "https://www.thehindu.com/news/national/karnataka/wars-pose-a-challenge-to-human-rights-says-scholar/article71799623.ece",
+        "source": "",
+        "timestamp": "2026-12-10T19:45:55.000Z",
+        "matchedTracker": "chile-allende-pinochet",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "​In a First, South Korea’s Supreme Court Chief Justice Is Impeached",
+        "url": "https://www.nytimes.com/2026/12/10/world/asia/korea-supreme-court-impeach.html",
+        "source": "Choe Sang-Hun",
+        "timestamp": "2026-12-10T19:44:30.000Z",
+        "matchedTracker": "south-korea",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for south-korea — South Korea's National Assembly impeached the Supreme Court chief justice, a first, over martial law cases, The New York Times reported on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "PM Modi four-nation tour LIVE updates: India and Czech Republic are committed to strengthen democratic values, global peace, stability, says PM Modi",
+        "url": "https://www.thehindu.com/news/international/pm-modi-four-nation-tour-departure-czech-republic-prague-us-canada-belgium-live-updates-december-10-2026/article71798257.ece",
+        "source": "",
+        "timestamp": "2026-12-10T19:39:33.000Z",
+        "matchedTracker": "india",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "US officials brief shipping industry on security in Strait of Hormuz - The National",
+        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPempVbU1pd3RORG00elVBMGpWSW8wcGwtT0JkTDd2OWt6cEhFNWZERzBHUl9rbC1Jamp4TnFpdUhLa3FiUjRlWGNnejRyNzFJUTZzMmpJRlBkRzNielZSbDh6dHg5UWRTbDFCSk1vTGVpeUR6M2xMbG5zcW9pRmtSQ2t1anMwQ3M3dW5ody1qTy12YmV2eEp3a0M0V04tcUFaWGNxMFZKUUtPQkFCU0k4NnlmdXloYTE2TkFRQg?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T19:32:52.000Z",
+        "matchedTracker": "hormuz-food-security-crisis",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Colombia Earthquake Emergency Response: Three-Month Update",
+        "url": "https://reliefweb.int/report/colombia/colombia-earthquake-emergency-response-three-month-update",
+        "source": "",
+        "timestamp": "2026-12-10T19:29:49.000Z",
+        "matchedTracker": "colombia-earthquake-2026",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for colombia-earthquake-2026 — A three-month update on the Colombia earthquake emergency response was published on ReliefWeb on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Weaponisation of hunger in Sudan war is ‘affront to humanity’, says UK minister - The Guardian",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNT0ZIRG5jVFhqUjlaSWF0YmhZMWFyTWxybDRBVGZuMUJRY1d1YjlhRnQwZXhuNGRucGlFVG5ucVRrd2lKQkk5ODd1Vk5xTVVvdktNNHgxSVZBeS0tSlk1aHduRkRyc014a2VGNXZOT3NtWGwtTHhKS3NSN1UweWVmbDhmcXlNX3JSWWpNQ2R2Z25wd2lMWHdvNWRrdTctSkVxcW10SG5R?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T19:27:00.000Z",
+        "matchedTracker": "sudan-conflict",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Nobel Peace Prize winner Pillay condemns US and Russian attacks on the International Criminal Court - AP News",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQMkJFekpxOW1FeVo5bWVLWjRCN3BUMDRFMmU2R3pPQW1WVjVTOUllQ1FGcV9UMEZacC1VR1hSa0RMRUlWLTR2WGRJR2xDd0d4R3l1RGNHak1QT3pjenNpZDZYNlRpdnp3d3loS1UzSkZ4dGJEYm53Mzd3aEg2R2FlcGZ5azNZTE1rd0w3Sk1oaFhIX2JlT25QRjBsVnFEUG1fTmRpMUlqR1JfaHpN?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-10T19:25:00.000Z",
+        "matchedTracker": "russia",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Ukrainian strike on Russian city of Taganrog kills 14, authorities say",
+        "url": "https://www.bbc.co.uk/news/articles/cme87k3j64w9o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-10T19:23:11.000Z",
+        "matchedTracker": "ukraine-war",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 47.22,
+          "lon": 38.89,
+          "place": "Taganrog",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for ukraine-war — A Ukrainian strike on the Russian city of Taganrog killed 14 people, Russian authorities said, BBC reported on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Two youths are expected in court in connection with the violence aboard a New York City subway train that led to the death of a Chinese immigrant.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4dkrzkv3n2h",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-10T19:00:21.000Z",
+        "matchedTracker": "china-tech-revolution",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.71,
+          "lon": -74,
+          "place": "New York City",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Preventing heart disease means acting across a lifetime, guidelines say in a major shift",
+        "url": "https://www.statnews.com/2026/12/10/new-cardiovascular-disease-prevention-guidelines-infancy-to-old-age/?utm_campaign=rss",
+        "source": "Elizabeth Cooney",
+        "timestamp": "2026-12-10T19:00:00.000Z",
+        "matchedTracker": "crispr-gene-therapy",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Russian ballistic missiles rock Kyiv, key infrastructure reportedly hit, at least 3 injured - The Kyiv Independent",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVW9ZdndZUXIxX2taUVVpdl9Jek83Qjg5NUJkX0E1eGZuaVlYMXpxSkhCb1N1SE5ZcWlMSnJDZVlCYWVHOWNCYVA5R3JqNzFfNWNvNWhrUUJ3OW1RcUUzSDhsNWtKZnY1RHFGRkNuYWFjTV9LWnA5dlNvRGlsWDZZMXB0YXJCYTVKMXhzTVVPMEJ0OFdpVjRDU2hPZG5ibXQwY1F0UzdlTQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-10T18:45:22.000Z",
+        "matchedTracker": "ukraine-war",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 50.45,
+          "lon": 30.52,
+          "place": "Kyiv",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for ukraine-war — Russian ballistic missiles struck Kyiv on 10 December 2026, reportedly hitting key infrastructure and injuring at least three people, The Kyiv Independent reported.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Saudi Arabia's $1 trillion  US investment pledge clashes with war and liquidity crunch",
+        "url": "https://www.middleeasteye.net/news/saudi-arabia-1-trillion-us-investment-pledge-clashes-with-war-liquidity-crunch",
+        "source": "Sean Mathews",
+        "timestamp": "2026-12-10T18:42:17.000Z",
+        "matchedTracker": "mecca-defense-pact",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Libya's O3 Group bets nearly $1 billion on turning war-scarred country into digital hub - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUWJRTmFsZlV6SUk5THBpWXRJWk51aFJxb3JHaWdyRFNkV1FqWkZuNUkyRjZ5UzJibTZ2OXRJR1RLS19BVGo2ME9CZTBVZ0NUTThMMlhTdGRZQWU4RzM0WnpubEVsSXlNM05qcUlEWEFtcGtsamZVS19jS1dId3Z5MW9sZ3BhQm1xWS1ud0hZQ3AyT3VxdjU5NG02YmxocmJLLS1NZGZTNEk5Q2NYMEk2akJ3MTF5bTZZcDd3OEtVb1VTWHQ3M1E?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T18:41:43.000Z",
+        "matchedTracker": "libya-conflict",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "ASI undertakes restoration of Sculpture Yard, parapet wall at Vellore Fort complex",
+        "url": "https://www.thehindu.com/news/national/tamil-nadu/asi-undertakes-restoration-of-sculpture-yard-parapet-wall-at-vellore-fort-complex/article71800063.ece",
+        "source": "",
+        "timestamp": "2026-12-10T18:36:12.000Z",
+        "matchedTracker": "reforestation",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "NOAA El Niño Update: Very Strong Event to Peak This Winter as Record Odds Fall to 1 in 4 - SnowBrains",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBTeXBkZVBWX21WcUF4SnFPVERwaDhwZzlfRnFOTWZoTVRrMnlhT2ZEVXBpR1pPSWlzcm5XTmNwaWtqVW5GUkllakIzcmJFVm5pNFhGbVM0QlhhaHgwRXE3UWVTS013ZHl6?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T18:26:58.000Z",
+        "matchedTracker": "super-el-nino-2026",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for super-el-nino-2026 — NOAA's latest El Niño update says a very strong event will peak this winter and the odds of a record event fell to 1 in 4, SnowBrains reported on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Asteroid Sleuths Identify 6,200 New Prospects in Rubin Observatory Data - Universe Today",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUlhGazlfeFQ4ZnhGRWZmZkFUcG5PMnFjZzhqcHZERm9DTzZ1Y0E1X3V3ME5GY2R1U2JfY2FxTW55cFE0RHliUnJ1QUd3U0d1d1pWLV9FOVR4d0pHSFBKUGs2a0s1SDNzWnVRNG00aWlRZk5uYVg4Zl9xYlJNWmwtbjlWM1lKUlpMUnFrdW1nMVhGekxYUXN3SFB1RXBHYnVXM3JjeVhEQ3FtNmhCaUE?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T18:26:00.000Z",
+        "matchedTracker": "vera-rubin-lsst",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for vera-rubin-lsst — Researchers identified 6,200 new asteroid candidates in Rubin Observatory data, Universe Today reported on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Traffic curbs around LB Stadium on Friday for Khelo India Youth Games opening ceremony",
+        "url": "https://www.thehindu.com/news/national/telangana/traffic-curbs-around-lb-stadium-on-friday-for-khelo-india-youth-games-opening-ceremony/article71799691.ece",
+        "source": "",
+        "timestamp": "2026-12-10T17:54:43.000Z",
+        "matchedTracker": "india-youth-uprising",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Houthi media say Saudis hit Yemen after Riyadh tower attack",
+        "url": "https://www.thehindu.com/news/international/houthi-media-say-saudis-hit-yemen-after-riyadh-tower-attack/article71801185.ece",
+        "source": "",
+        "timestamp": "2026-12-10T17:25:59.000Z",
+        "matchedTracker": "yemen-conflict",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Taiwan Reports 78 PLA Aircraft Sorties, 62 Entering Its ADIZ in One Week - SSBCrack",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdnBraGREc2x3WkRqOFh5cGJtLUZvZmRzZ3g2RWRMLWo4TVoxTVFtcWpfSVVzVWNjRUtfUGxOaTdKX2JCbTNZbmREcV96YjZFMTBFM0NON1RrMWFJZ2lxTkY3dUVYQ2QwMkdhWTdsVmNudDZzOHFWdy1NU2pmY080bWpKMXFKNWpMVkJKV2lJZGVvMTFxRUVwSzdxeFRGNE0?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T17:21:14.000Z",
+        "matchedTracker": "taiwan-conflict",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "mRNA-Based Individualized Neoantigen Therapy for Melanoma Benefits Recurrence-, Distant Metastasis-Free Survival - The ASCO Post",
+        "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOSmRnNTJFb3lWQkNVQkRLWmw0dHJucjRNLW1zTVJaeUcyNXJvcnBwNm41SUplYlM3TnA5aktWU1RhejZyaVpEaDRWUURkN3pqekpaNEVQZEpVbkNZYUpYZktXeG1fQWhHRmtTWjVVZEhhWjJjUTRZMl9MZVNXak1qbzR4Q3NXOG5md2VJS0VCQWNNTFVxU1g3QVFBT2RVTHg3TTlOTFg5ejYtUW9ZYTBwcVRPZ0hwemg5cUlROFF2NFJfTkN0bUZ3QzZOSkJ6aFVPOC04SkdJTWNZbVF3SEljRjh1QTFVc1kxZzh2YnlUcw?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T17:14:45.000Z",
+        "matchedTracker": "mrna-revolution",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Drone Strikes in the Black Sea Imperil Civilian Ships and Test NATO",
+        "url": "https://www.nytimes.com/2026/12/10/world/europe/russia-nato-black-sea.html",
+        "source": "Lara Jakes",
+        "timestamp": "2026-12-10T16:58:00.000Z",
+        "matchedTracker": "nato-airspace-incursions",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Sheinbaum responde a Rubio: \"No es cierto que la delincuencia controle territorios\" en México - DW.com",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNczFEd1NJWG9QbXV5UnctRGVOWHFFMlptZUJERy16UzdkUE5LNnZSRXpSQ3FJY1lsenU2TWI0SXhwRmh3Q1g2ZjZIYzdkUDZLYnB4MWQ0VXJqV1FhcmdKVDVkOHNNOUk1TVNWNjhMeDhZbGRLNGk4SDU5R0VvV0lVZlo1ZlZrYmYzcDY5ZkdmcWNvdnNmb2FZcDdZak3SAZwBQVVfeXFMTXdZdWVudUc2RmtiZGVHaE8wR19oR19INGJFV01yeTFqX1F2WnZwQnpEWkhSVXdjLXFBWTJCTVV2c2tDZkVRbnNOelpjZGkteHlxXzdYVmFpcWVwZms3dWpmUHpJQmtyeS1fZnljX0s5WG5xUFcyUm9zRHYzT1pHVDY1V09hdUx1bmQyZzdPYU5IeUdOSzRUQ0Y0eGJS?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-10T16:18:42.000Z",
+        "matchedTracker": "sheinbaum-presidency",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 23.6,
+          "lon": -102.6,
+          "place": "Mexico",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for sheinbaum-presidency — Claudia Sheinbaum responded to Marco Rubio, saying it is not true that crime controls territory in Mexico, DW reported on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Artificial Intelligence: World entering ‘new age’ of warfare, says Macron",
+        "url": "https://www.france24.com/en/video/20261210-artificial-intelligence-world-entering-new-age-of-warfare-says-macron",
+        "source": "FRANCE24",
+        "timestamp": "2026-12-10T16:12:20.000Z",
+        "matchedTracker": "ai-for-good",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Europe weighs renewed cooperation with Niger, Mali and Burkina Faso",
+        "url": "https://www.france24.com/en/video/20261210-europe-weighs-renewed-cooperation-with-niger-mali-and-burkina-faso",
+        "source": "FRANCE24",
+        "timestamp": "2026-12-10T16:01:41.000Z",
+        "matchedTracker": "sahel-insurgency",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "America at 250: Celebrating Enduring Ties with Hong Kong and Macau",
+        "url": "https://www.scmp.com/presented/news/hong-kong/topics/america-250-hk-and-macau-ties/article/3377279/america-250-celebrating-enduring-ties-hong-kong-and-macau",
+        "source": "Advertising partner",
+        "timestamp": "2026-12-10T16:00:16.000Z",
+        "matchedTracker": "china",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Fighting shows no sign of subsiding in Ethiopia's Tigray and Amhara regions",
+        "url": "https://www.france24.com/en/video/20261210-fighting-shows-no-sign-of-subsiding-in-ethiopia-s-tigray-and-amhara-regions",
+        "source": "FRANCE24",
+        "timestamp": "2026-12-10T15:59:26.000Z",
+        "matchedTracker": "ethiopia-conflict",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Eisenkot compromises on ultra-Orthodox military service in a coalition deal.",
+        "url": "https://www.nytimes.com/live/2026/12/10/world/israel-eisenkot-government/eisenkot-compromises-on-ultra-orthodox-military-service-in-coalition-deal",
+        "source": "Adam Rasgon",
+        "timestamp": "2026-12-10T15:50:38.000Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for israel-palestine — Gadi Eisenkot compromised on ultra-Orthodox military service in a coalition deal, The New York Times reported on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Living through apartheid in South Africa taught me change is possible, says Navi Pillay, as she receives Nobel Peace Prize",
+        "url": "https://www.thehindu.com/news/international/navi-pillay-receives-nobel-peace-prize-in-norway-says-living-through-apartheid-taught-her-change-is-possible/article71800003.ece",
+        "source": "",
+        "timestamp": "2026-12-10T15:46:38.000Z",
+        "matchedTracker": "south-africa",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Russia's Baltic Crude Oil Exports Rise 7.3% as Refining Slumps - Crude Oil Prices Today | OilPrice.com",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTHpFTHJmRUJZbmNNMGtFNWRqYXlpcmZLMUk3Vi1aZWZyYVVCWTE0b2JSeVhuTG93aEZaelhvY0ZiREpDcXUwN2djTGRjQXhuWTVwMkdJc19BNTlpb05rSzBHZkdPYTFjT3AwZm9hSVhjcGNxMUE2el8xcTNNbGJkNjJtX1g1WnZQb3lvdGZwelJXVDlwOU9RcVZrMWt4djB3UGQ5WnB5Z0xZeVI0T2hUaU9SNUZyUdIBuwFBVV95cUxNLUR5bGpkSllUWnd4dWZxUUZBcm54WlRsQzl2VlJYS2ZCWngxMDVtbDNVNC11WDJDOVd3Tl9WM3lROEplQXQ1T3dvbW0zZE4tdE9lOVo0MldoX3RxTkRtLTlSNnJEeEgzOHVBWDdkQUs2RXFlMXJ6RkhhbDV3djhzQURlZExVWXA1aDEzWXR0amtVd0IzWmNfcEJkUnNwT0F0ODktNFVuMzVLMDlZZ0FSR2MweTQ2ZFh6T1N3?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T15:30:00.000Z",
+        "matchedTracker": "russian-fuel-crisis",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Vatican serves dinner for those in need under Colonnade of St. Peter's",
+        "url": "https://www.vaticannews.va/en/church/news/2026-12/vatican-poverty-homelessness-dinner-st-peters-square-charity.html",
+        "source": "",
+        "timestamp": "2026-12-10T14:54:00.000Z",
+        "matchedTracker": "pope-leo-health-crisis",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Is Javier Milei Making Argentina Great Again?",
+        "url": "https://www.nytimes.com/2026/12/10/world/americas/javier-milei-argentina-economy.html",
+        "source": "Emma Bubola",
+        "timestamp": "2026-12-10T13:50:24.000Z",
+        "matchedTracker": "argentina",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Putin says conquest of east Ukraine 'inevitable' as Russians ask when war will end",
+        "url": "https://www.bbc.co.uk/news/articles/cxvg2mq375leo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-10T13:44:50.000Z",
+        "matchedTracker": "russia",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 48.4,
+          "lon": 31.2,
+          "place": "Ukraine",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "JUST IN - Italian sports car brand, Maserati, signs partnership with Chinese automaker JAC and Chinese tech firms HIMA and Yinwang, saying the partnership will cut planned investments by 50% and production costs by 20%.  Read here:  https://www.disclose.tv/id/4jf2dbs4ip/    @disc",
+        "url": "https://t.me/disclosetv/22388",
+        "source": "tg:disclosetv",
+        "timestamp": "2026-12-10T13:20:24.000Z",
+        "matchedTracker": "china-tech-revolution",
+        "feedOrigin": "telegram",
+        "sourceTier": 3
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "China's Semiconductor Exports Surged 112.1% - Spherical Insights",
+        "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQT1dxdmx5dVJZNXBRQWxHMkVtRXgtdmxTTmY0RUl1dzBKcjY0M1hCeHpwcVNKWWxNdTZFdUhhVnpJNk53ZHJyeFc5VVhoa3JWVlJCZXU1eGlzWE5GbVotWGR5bTFQRzJtekp5YUUzZVdiT01WVFVWMllpaWhQdkx3RjQzamt1RHNaM1Uxd2VLQUFtRk5oRFROcFMzcmdLSW81eXNYLUdXdVBYbEpTelcxb1lob3FXaDZreXBlTXB1Z3hFaE9CMWs2c3BhQTRSeF9Nb1lDc3FFVHozdU9ocDlyX1duaWpXV3M?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T12:50:49.000Z",
+        "matchedTracker": "china-tech-revolution",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Nigeria: Former Lawmaker Commends Tinubu, Gbajabiamila, Ekweremadu Over Establishment of State Police",
+        "url": "https://allafrica.com/stories/202612100436.html",
+        "source": "",
+        "timestamp": "2026-12-10T12:27:04.000Z",
+        "matchedTracker": "nigeria",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Nigeria demands justice after citizen is shot dead by South African police",
+        "url": "https://www.bbc.co.uk/news/articles/c60evy415n7eo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-10T12:14:04.000Z",
+        "matchedTracker": "nigeria",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 9.1,
+          "lon": 8.7,
+          "place": "Nigeria",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for nigeria — Nigeria demanded justice after a Nigerian citizen was shot dead by South African police, BBC reported on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "The case against a zero-sum AI race",
+        "url": "https://restofworld.org/2026/us-china-ai-race-safety/?utm_source=rss&utm_medium=rss&utm_campaign=feeds",
+        "source": "Wesley W. Koo and Ben Waber",
+        "timestamp": "2026-12-10T11:00:00.000Z",
+        "matchedTracker": "digital-inclusion",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Sheinbaum: reunión con Trump, sólo si hay acuerdo en aranceles",
+        "url": "https://www.jornada.com.mx/2026/12/10/economia/016n1eco?partner=rss",
+        "source": "",
+        "timestamp": "2026-12-10T10:53:18.000Z",
+        "matchedTracker": "sheinbaum-presidency",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for sheinbaum-presidency — Claudia Sheinbaum said she would meet Donald Trump only if there is an agreement on tariffs, La Jornada reported on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "NEW - Germany s Bundestag votes for opt-out organ donation: from January 1, 2030, every adult is presumed to be a donor unless they have explicitly objected — Welt   @disclosetv",
+        "url": "https://t.me/disclosetv/22387",
+        "source": "tg:disclosetv",
+        "timestamp": "2026-12-10T10:52:04.000Z",
+        "matchedTracker": "germany",
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": 51.2,
+          "lon": 10.4,
+          "place": "Germany",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Russian nuclear plant blast killed scientists behind experimental military project: documents",
+        "url": "https://www.japantimes.co.jp/news/2026/12/10/world/russian-nuclear-blast-scientists-killed/",
+        "source": "",
+        "timestamp": "2026-12-10T10:42:00.000Z",
+        "matchedTracker": "pakistan",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "South Korea parliament impeaches chief justice over martial law cases",
+        "url": "https://www.japantimes.co.jp/news/2026/12/10/asia-pacific/crime-legal/sk-chief-justice-impeach/",
+        "source": "",
+        "timestamp": "2026-12-10T10:38:00.000Z",
+        "matchedTracker": "south-korea",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Bodies fed to crocodiles by Ecuadorean drug gang, say officials",
+        "url": "https://www.bbc.co.uk/news/articles/cx4gnymjrg78o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-10T10:18:59.000Z",
+        "matchedTracker": "ecuador-narco-conflict",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for ecuador-narco-conflict — Ecuadorean officials said a drug gang fed bodies to crocodiles, BBC reported on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Mozambique: Food Insecurity Affects About 1.8 Million People in Central and Southern Mozambique",
+        "url": "https://allafrica.com/stories/202612100296.html",
+        "source": "",
+        "timestamp": "2026-12-10T10:09:35.000Z",
+        "matchedTracker": "horn-of-africa-drought",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "From sponsor to enemy: What’s behind Pakistan’s attack on Afghan Taliban? - DD News",
+        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOWWUybkFhUlY5bmRyUjNuUlBaY2ZDWHpMWmFDQVNWczdVWV9QdGVaS0trUHBUQWM0ODFSMExkcnVwVHlsS3M2My1FWEE0Zk9UaTZJZnZWNi1NcFVfOHhVMFRGSEtmUzVWRU1nTnhkMzVNN3pldmFFWFpvMGtYNENsSWlKSG8ySmFfMEVKcnNaMUlLTl9FWjV6eWM3VQ?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T09:53:48.000Z",
+        "matchedTracker": "afghanistan-pakistan-war",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Indonesia to pick new V-P; Sugiono seen as front runner though Prabowo officially neutral on winner",
+        "url": "https://www.straitstimes.com/asia/se-asia/indonesia-to-pick-new-v-p-sugiono-seen-as-front-runner-though-prabowo-officially-neutral-on-winner",
+        "source": "",
+        "timestamp": "2026-12-10T09:20:00.000Z",
+        "matchedTracker": "indonesia",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for indonesia — Indonesia is set to pick a new vice-president, with Sugiono seen as front runner while Prabowo is officially neutral, Straits Times reported on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "India, Canada seek safeguards for intelligence sharing after 2023 rupture",
+        "url": "https://www.straitstimes.com/asia/india-canada-seek-safeguards-for-intelligence-sharing-after-2023-rupture",
+        "source": "",
+        "timestamp": "2026-12-10T09:15:33.000Z",
+        "matchedTracker": "usmca-trade-rupture",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Afghanistan, Pakistan Exchange Airstrikes After Deadly Attack On Major Mining Project - Arise News",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNN0dReFdsb3Q0dlcwU19Td08zdkNLTXhldmF0YVNKR2tPTTg0T0FLUy1SdVNXdExqZW5TTk1nd0hteXcxYVd2RV9IMUMwbjRzaEhGVm9RTElMbU4zZG5wQlpNRGV2YnlWdklKT0NoWkFRbDV2VWFuN0VPRHFuSlZ1X2RUVVNrTThLRVc5bFNiTzFLdGZmOW92LWxOTGxyS1F6MWlTNWRibUhwUQ?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-10T07:13:04.000Z",
+        "matchedTracker": "india-pakistan-conflict",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Nigeria: Kogi School Attack - Police Confirm 25 Students Abducted",
+        "url": "https://allafrica.com/stories/202612100170.html",
+        "source": "",
+        "timestamp": "2026-12-10T06:29:49.000Z",
+        "matchedTracker": "papua-riots-2026",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Colombian president says his helicopter was targeted in drone attack that killed woman",
+        "url": "https://www.bbc.co.uk/news/articles/cmjwjg0w0d3jo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-10T06:07:39.000Z",
+        "matchedTracker": "colombia",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for colombia — Colombia's president said his helicopter was targeted in a drone attack that killed a woman, BBC reported on 10 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "GDACS Orange drought alert · Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Djibouti, Eritrea, Ethiopia, Kenya, Nigeria, Rwanda, Sudan, Somalia, South Sudan, Chad, Tanzania, Uganda: Drought is on going in Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Djibouti, Eritrea, Ethiopia, Kenya, Nigeria, Rwanda, Sudan, Somalia, South Sudan, Chad, Tanzania, Uganda",
+        "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027450#orange",
+        "source": "gdacs",
+        "timestamp": "2026-07-03T12:57:44.000Z",
+        "matchedTracker": "horn-of-africa-drought",
+        "feedOrigin": "gdacs",
+        "sourceTier": 1,
+        "geo": {
+          "lat": 8.791,
+          "lon": 30.392,
+          "place": "Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Djibouti, Eritrea, Ethiopia, Kenya, Nigeria, Rwanda, Sudan, Somalia, South Sudan, Chad, Tanzania, Uganda",
+          "method": "georss"
+        }
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "GDACS Orange drought alert · Albania, Austria, Bosnia & Herzegovina, Belgium, Bulgaria, Belarus, Switzerland, Czech Republic, Germany, Denmark, Spain, France, Croatia, Hungary, Ireland, Italy, Liechtenstein, Luxembourg, Montenegro, Poland, Portugal, Romania, Serbia, Sweden, Slovenia, Slovakia, San Marino, Ukraine,: Drought is on going in Albania, Austria, Bosnia & Herzegovina, Belgium, Bulgaria, Belarus, Switzerland, Czech Republic, Germany, Denmark, Spain, France, Croatia, Hungary, Ireland, Italy, Liechtenstein, Luxembourg, Montenegro, Poland, Portugal, Romania, Serbia, Sweden, Slovenia, Slovakia, San Marino, Ukraine,",
+        "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1018332#orange",
+        "source": "gdacs",
+        "timestamp": "2026-02-11T09:57:31.000Z",
+        "matchedTracker": "europe-climate-crisis-2026",
+        "feedOrigin": "gdacs",
+        "sourceTier": 1,
+        "geo": {
+          "lat": 47.451,
+          "lon": 14.388,
+          "place": "Albania, Austria, Bosnia & Herzegovina, Belgium, Bulgaria, Belarus, Switzerland, Czech Republic, Germany, Denmark, Spain, France, Croatia, Hungary, Ireland, Italy, Liechtenstein, Luxembourg, Montenegro, Poland, Portugal, Romania, Serbia, Sweden, Slovenia, Slovakia, San Marino, Ukraine,",
+          "method": "georss"
+        }
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-10T22:35:15.980Z",
+      "candidate": {
+        "title": "Gadi Eisenkot was sworn in as Israel's prime minister on 10 December 2026, Al Jazeera reported.",
+        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/10/gadi-eisenkot-sworn-in-as-israels-next-prime-minister",
+        "source": "aljazeera.com",
+        "timestamp": "2026-12-10T21:44:43.000Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for israel-palestine — Gadi Eisenkot was sworn in as Israel's prime minister on 10 December 2026, Al Jazeera reported. [source not among the candidates; entry built from the plan]",
       "confidence": 0.6,
       "model": "claude-code-action default",
       "scanType": "heavy"
