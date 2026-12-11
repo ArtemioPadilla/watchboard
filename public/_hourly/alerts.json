@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-11T12:25:51.539Z",
+  "generated": "2026-12-11T12:49:13.584Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261211124913-bsky-app-profile-reuters-com-post-3n4ffz5jnw52b",
+      "timestamp": "2026-12-11T12:49:13.507Z",
+      "tracker": "russia",
+      "title": "Russia oil output plunges as refinery production hits post-Soviet lows on Ukraine strikes reut.rs/4AsWQcw",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4ffz5jnw52b",
+      "source": "bsky:reuters.com",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "light",
+      "geo": {
+        "lat": 61.5,
+        "lon": 105.3,
+        "place": "Russia",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261211115256-www-middleeasteye-net-news-french-court-grants-refugee-statu",
       "timestamp": "2026-12-11T11:52:56.696Z",
@@ -933,21 +953,6 @@
       "decision": "update",
       "feedOrigin": "rss",
       "scanType": "heavy"
-    },
-    {
-      "id": "20261209154619-electrek-co-2026-12-09-tesla-megapack-netherlands-mufasa-1-4",
-      "timestamp": "2026-12-09T15:46:19.576Z",
-      "tracker": "battery-revolution",
-      "title": "Tesla is installing 372 Megapacks in a 1.4 GWh Dutch grid battery",
-      "url": "https://electrek.co/2026/12/09/tesla-megapack-netherlands-mufasa-1-4-gwh-battery/",
-      "source": "Fred Lambert",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "resolved": true
     }
   ]
 }
