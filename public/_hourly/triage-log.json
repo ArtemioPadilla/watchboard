@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-11T16:35:46.754Z",
+  "lastPruned": "2026-12-11T16:47:50.127Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -58464,6 +58464,172 @@
       "confidence": 0.6,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-11T16:47:50.097Z",
+      "candidate": {
+        "title": "Arkansas man charged with murder hours after missing wife found dead - CBS News",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5KUU1NTWdjYWJzbVVTTll4a3hxd3I1R2d6U0FJMzdnbFgtX1BYMkZKUVFxMkZDZExXaEtfT3gybHpoS0pWZDFxdndJYnpjOUFEbnVkV1NiaFQtRXlkRndLRGY0Q1JSaVNXdEVGLWl1Yk9KV1pZZkxwcXlCb1VkYkE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T14:59:19.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T16:47:50.099Z",
+      "candidate": {
+        "title": "How Eisenkot could repair Israel’s ties with the U.S. and New Jersey faces gambling addiction crisis: Morning Rundown - NBC News",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOcG5FaDdMYmVvMDVCTGVTRmlZd0taWXdVNnNsUGRjMG9GQkRFdnJYeXlxb1V0dDdfcjYxbmNkOWlSWUNKNXktdV9IRzM3ZG9WcktLbkg4VGhhVEotcU9vd1JZUFBIYVF5QndjU1pDT0trdnV3NXpTdkwyQzlpUE9UWWI3YTkzYmd5Um93QnNQTU9KOVdTQm1WZldYRWlvX0xESWs2X1BPUVJTUHZGMU5TZGd4b3Q?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T12:04:17.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T16:47:50.101Z",
+      "candidate": {
+        "title": "Car bomb kills three senior military officers in Kyiv - Financial Times",
+        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOSmp0TGdBWTdOUzNXTGZoOTRxWlMyV2NMRWk4c3JLVUlVRk13d1M3UXVVUjZEUTlmY2hqYXFiMEpNVzhBNlhXTmtIRUxNZFJHUGdhdDdFWVU2S1ptOTVydEozNG04ay0yOWxYb2tTdl9RQzJ4REl2UnlpRU84Q3AtZWljRkE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T14:05:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 50.4501,
+          "lon": 30.5234,
+          "place": "Kyiv",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched cancer-breakthroughs on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T16:47:50.102Z",
+      "candidate": {
+        "title": "Nvidia stock tests a 13-year floor at a valuation not seen since 2008 - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPdWltTW9fV201REpzYzB0SmQwSDFtVmNoQTZjZjF3MFB4emdZSTV4dFVlVmhoLXlydl9ucExTLTZjRnFSRmQwQkE4cXpNZThfS24zNEUtSmtfRmI3aWxZaDVLblhZR1pVUXU3Zm93WE1MbVg5bjhlVDAxdXg2VHhUc21wVkIxbDFiV1FldjBReHZ6S0QxQW9hWVNnR1FERjlWNEtzejRwSGxydnJReUhqcFVQdUR6Q2xKbVNWNDhfdzBkZU04?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T16:19:50.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched iran on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T16:47:50.103Z",
+      "candidate": {
+        "title": "Lukoil sells West Qurna 2 stake in Iraq to Chevron, co-founder says reut.rs/3Wo4HtG",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ftp6e2nr27",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T16:45:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 33.2,
+          "lon": 43.7,
+          "place": "Iraq",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched iraq on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T16:47:50.104Z",
+      "candidate": {
+        "title": "Japan sets $410 billion defence plan as US presses allies for more reut.rs/4kaIAA0",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ftgcdej42m",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T16:40:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 36.2,
+          "lon": 138.3,
+          "place": "Japan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched japan on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T16:47:50.105Z",
+      "candidate": {
+        "title": "Volvo Cars shares plunge amid fresh concerns over group's finances reut.rs/49lZTrJ",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ft6xayoh27",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-11T16:36:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched papua-riots-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-11T16:47:50.108Z",
+      "candidate": {
+        "title": "The brutal subway attack that killed New York City chef Liang “Jacky” Jie Cai has reignited an ugly debate about how the left responds to crime. \n\nSo how do you address violence without creating more harm?\n\n🔊🔗 interc.pt/4tO979q",
+        "url": "https://bsky.app/profile/theintercept.com/post/3n4fttj7qlk2o",
+        "source": "bsky:theintercept.com",
+        "timestamp": "2026-12-11T16:47:35.230Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.71,
+          "lon": -74,
+          "place": "New York City",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched cdmx on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
