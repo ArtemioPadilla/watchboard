@@ -115,11 +115,25 @@
         "tier": 2,
         "url": "https://timesofindia.indiatimes.com/world/us/trump-putin-speak-russia-agrees-to-ukraine-holiday-truce-3404-prisoners-to-be-exchanged/articleshow/136664168.cms",
         "pole": "international"
+      },
+      {
+        "name": "BBC News",
+        "tier": 2,
+        "url": "https://www.bbc.co.uk/news/articles/c6y80m73jd1go?at_medium=RSS&at_campaign=rss",
+        "pole": "western"
       }
     ],
     "eventConfidence": "official_claim",
-    "confidenceReason": "Two tier 2 outlets (g1, Times of India) relay the agreement, but neither article could be fetched and neither the Kremlin nor Kyiv has confirmed it.",
+    "confidenceReason": "Three tier 2 outlets (g1, Times of India, BBC) report the agreement; BBC says Ukraine and Russia both signalled support for Trump-backed Christmas and New Year ceasefires. The articles could not be fetched, so dates, terms and any formal Kremlin or Kyiv confirmation are unconfirmed.",
     "confidence": "medium",
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.bbc.co.uk/news/articles/c6y80m73jd1go?at_medium=RSS&at_campaign=rss",
+        "thumbnail": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/1695/live/1d56ed30-f59e-11f1-9963-4b3a7197140e.jpg",
+        "caption": "BBC report on Christmas and New Year ceasefire support",
+        "source": "BBC News"
+      }
+    ]
   }
 ]
