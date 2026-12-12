@@ -37,5 +37,38 @@
     "confidenceReason": "Only a Google News aggregator link (tier 4) was available; the original Independent article could not be resolved, so no tier 1-2 source is confirmed.",
     "confidence": "low",
     "media": []
+  },
+  {
+    "id": "trump-urges-zelensky-moscow-talks-tense-call-20261212",
+    "year": "Dec 12, 2026",
+    "title": "Trump says Putin will stop escalating and urges Zelensky to go to Moscow; FT calls their call tense",
+    "type": "diplomatic",
+    "detail": "President Trump said on 12 December 2026 that Putin \"is going to stop\" escalating the war, after Russian strikes on two buses in Zaporizhzhia killed at least 25 civilians, and urged Zelensky to travel to Moscow for talks, France 24 reported. Trump called his phone call with Zelensky positive (\"a very good tone\"). The Financial Times, as relayed by France 24, described the roughly 50-minute call as tense and contentious, saying Trump pressed Zelensky to reach a deal quickly and questioned Kyiv's commitment to peace. The Guardian's headline-level report cites the FT saying Trump raised his voice at Zelensky; France 24 does not mention this, and the Guardian page could not be opened by this pipeline. No Kyiv or Kremlin response was verified.",
+    "sources": [
+      {
+        "name": "France 24",
+        "tier": 2,
+        "url": "https://www.france24.com/en/europe/20261212-trump-urges-zelensky-to-go-to-moscow-for-talks-claims-putin-will-stop-escalating-ukraine-war",
+        "pole": "western"
+      },
+      {
+        "name": "The Guardian",
+        "tier": 2,
+        "url": "https://www.theguardian.com/us-news/2026/dec/12/trump-zelenskyy-phone-call-ukraine-russia",
+        "pole": "western"
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Two tier 2 outlets report it; only France 24 was read. The raised-voice detail rests on the FT via the Guardian and is unconfirmed.",
+    "confidence": "medium",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.theguardian.com/us-news/2026/dec/12/trump-zelenskyy-phone-call-ukraine-russia",
+        "thumbnail": "https://i.guim.co.uk/img/media/9af550fc5cb01bb1d5d3def43295e1ff45902af1/213_0_2563_2051/master/2563.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=99ffe2f563301b623283acbeb23dca71",
+        "caption": "Guardian report on the Trump–Zelensky phone call",
+        "source": "The Guardian"
+      }
+    ]
   }
 ]
