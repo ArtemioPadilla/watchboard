@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T18:35:44.072Z",
+  "lastPruned": "2026-12-12T18:47:32.375Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -83908,6 +83908,80 @@
       "decision": "discard",
       "reason": "matched iran on a single token — no substance (score 0.32)",
       "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T18:47:32.326Z",
+      "candidate": {
+        "title": "What Justin Timberlake says about Britney Spears, Janet Jackson and 'Nipplegate' in new doc - Los Angeles Times",
+        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQjlVZ2luSDlTU1k2ZEY1SWZPVEVjNVZHUHNvMXlFSHdNbS15bXBDZUxrcXV2b0o3bFpHb29fU3ZOcmIzMng1aW53OXJRTmRyUllJXzk3dW1FaGVCY2pSeVhzaGFYV3I2ZHMtMXdUdklzRXhqZUROS0c5TElnc2wzdkU1TExyZWExVzI0T3F2akZpYjZnWFU0ZC04anU3UkVrbmxfeXF0ZWhYclM1ekxsSmh1OVRqYVRiZmtLbHN6SHZvUXRn?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T02:27:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 34.05,
+          "lon": -118.24,
+          "place": "Angeles",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched ecuador-narco-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T18:47:32.329Z",
+      "candidate": {
+        "title": "Volodimir Zelensky respaldó la tregua navideña propuesta por Donald Trump y dijo que busca sumar más pausas de combate - Infobae",
+        "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOSXlwTkdkRVVWSGxKYUF1SlhtM00wTjZrV05uX183cTAxc3lpRG1rblBqRTVOVlpHeW5IZlhhZ1NZME93alFrVW9KZUhKalN4dGN6NzdQWF96Y2hZSzBaR0Y4THJtMnpIc1hZLVJlbENVTTU2THpGa0VqZ04tTzVpTjBuOWhCeVZHNVliaDJGa1dwbmJRZFNJT1J3a3lXZEllSjR4SW9UUFNUbXIyRFRpcWM4MWw4Z0tuSWpSb0dzc3pzbml5cjBiRTVVTjFlRVItTXZOSVU5MWRBV0dzcG5zbWJwUnpiN2hxTnA3T3Z1RnR0bkZkY1h3OHVMX3TSAZcCQVVfeXFMTkpvaFMzcVh2WEQ5cWkxY013WlpIWjh1a1paeW90bjVGeTJoVngtMGtLNnJwcGVoaTZwN0FGSmFaWENZRGplc3lyeFlWLTlnT21JMWdaSjBGcWtJV0lid19PRmpESlVJY2N4ZkFQdFNXMHNQRGZUWV85cjdkVGVRWF91cDRrQ0ViMW5vNGdGOGJ6NzVGWEQwUjZpRHVKS25Zd2wtbk4zM1VCdExnOGZ4MTNlcjRYdVIxTzh5ZjRVNFFrX0xXOHBEc1ctZ3BDaE00aHVicmRLOEhoamQwUUZMSmFiUjVMeWc5bzlDRmRfak1kblN0bDc3UjBJaUlBRVVLcHlwWUxWODFJN09Gb0dHc1FoT2gwU0FB?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T00:17:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched poland-political-crisis on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T18:47:32.331Z",
+      "candidate": {
+        "title": "Reportan grave al presidente de Nicaragua, Daniel Ortega - Aristegui Noticias",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOQS05eHZxYU93T1hSMWNGelh0YVBIWlpHc3BFcWpCR29RLUJmNTdfMDE1enp1cF8zazU4ZGZJaGdXVVpoTmxNLTE0RkFSNUxtUXF6ME9RMkd0eVBDeTZuMFZOd2xMREp0cHhyaGFxQlhWWVdoWXFDOFMwbm8ydGZGbE1mT3VrOVBqOTZ0Nkg0VUxOVmN3eFpJR0pRTTdyZw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T02:29:00.000Z",
+        "matchedTracker": "nicaragua-ortega-crisis",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5296666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T18:47:32.332Z",
+      "candidate": {
+        "title": "Jaguars coach: RB J.K. Dobbins to play vs. Steelers reut.rs/3Wk173M",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4iklrfrpw2b",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T18:40:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
       "model": null,
       "scanType": "light"
     }
