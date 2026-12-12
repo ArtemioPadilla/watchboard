@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T16:32:42.447Z",
+  "lastPruned": "2026-12-12T16:42:49.652Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -81550,6 +81550,91 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-12T16:42:49.614Z",
+      "candidate": {
+        "title": "Trump invited world leaders to his Doral resort. Many said no. - Politico",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPMUMycm9SX1I1b3FNckp2alpHSjRUSjEzN0tWRWh4R0JZTHgtM2llbzVWbFE3eVZxWWNOcE1xaHZ3STNSQk0tZGNPX2pjQ0FRSDNWNmV0eHZwWk9hZnNLSmxkRENOQVp5a1dDN1Vma2FuVGo1QllSYkFrOUR5RG4xdnVqS1lkc2VkM0xzZU5aWQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T15:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched paraguay-pena-impeachment on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T16:42:49.615Z",
+      "candidate": {
+        "title": "Time to get back into Fortnite - The Verge",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNVkkxMzdVM18xOHJZR2lZbU5UX1ltMlB3SmloOFJXWVhXbGpDLW94cEdtTVFVSkd6bldxM2p3aUFmMzRFRi1JVDZrRnpiaE9OalA2NS14dzhUaGFIdHkxU0ttWWQ2LXB4RFBDWWlPN2RHenlQUHFsbFRsX0luS1lnZU1xdmNDb3M?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T13:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched vera-rubin-lsst on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T16:42:49.616Z",
+      "candidate": {
+        "title": "ASF pide a UIF congelar cuentas de dos gobernadores, uno en funciones y otro con licencia - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQVXYxUlU1ODFWUnJHVjZyT05SX21EZjNnT1JVOUVtZkhzQ3BMU3ZlSk1lelU1a1M4dzNuY3Vrc3dSVFM3VE1hODhXOGdrbFhLY2dlaGFnX08wcW4xdlJnTHo1SmhHVWVBbXBqQnliSTFUSjVfZzVCa2FiajVKT2pValVMNVZMTkRUdUU3SUlLV2o1ejlKRXZ4NWlSaHF1Vm1ObFR5RXU0RnVFVG9HTUFSNFZySU5jVnFIemNFcFpYSjM1OS1SZXY3UGo0Q29kZ3RiM0pvX1hLWDVEODA?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T15:43:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T16:42:49.617Z",
+      "candidate": {
+        "title": "Bruins D Nikita Zadorov (broken arm) out at least 2 months reut.rs/3VMrlMa",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4idv4lpeg2k",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T16:40:08.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T16:42:49.618Z",
+      "candidate": {
+        "title": "NBA executive Mark Tatum to serve as WNBA's interim commissioner reut.rs/3WsN0cq",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4idm4iqta2b",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T16:35:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched trump-presidencies on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
