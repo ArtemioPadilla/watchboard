@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T05:45:01.073Z",
+  "lastPruned": "2026-12-12T05:57:30.798Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -72459,6 +72459,80 @@
         "matchedTracker": null,
         "feedOrigin": "bluesky",
         "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T05:57:30.758Z",
+      "candidate": {
+        "title": "2 dead, 1 injured in shooting at Milwaukee Islamic Dawah Center - WISN",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBmend5a01DZ3BhdEhRWkF0NWwxemFneGQ5MW9yc1lmUXBRUzRDYlBTR0ZySDNCOWpIUkt3OTN6dERKNlpzOTF2ejdlRmNhTmRMQXFGSW5qS3FJT3E4TjFmNElDWVYwV1doVDRucXFn?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T01:30:32.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched iran on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T05:57:30.761Z",
+      "candidate": {
+        "title": "GOP senators don’t expect WH to assert executive privilege over Lutnick’s testimony - Politico",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNcUVBSTA4NXVndmE2STFTS21xUS11UFQwOHBHZGdoSjFCeDNXNENjeS1iemFUaFRLMVZMTEs1Ym5BNzhnZTBJSk1JNURERTVGai1YTXJKZWItd2Z5VTFDX0E0UGRZdWw0cUFucHE0Z3VuY3ZTRnRoY2pmeWpIOUFMTzM4ankyZl9fa05NM2M1VWNCbjdvVW12X1lZTVZuYnJ5M2k2RmFDOA?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T23:29:52.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched papua-riots-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T05:57:30.763Z",
+      "candidate": {
+        "title": "Elon Musk Issues Serious ‘Debt Crisis’ Warning That Could Trigger A Bitcoin Price Boom - Forbes",
+        "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOelM1Ujlna2k1c3VYTmZtdGVVUWQya2dsMG9mOE9aSWwxbklzd3hVMGhzNmdKdDFBTkh3Zk1vYjJZT0NVcVg5cU9UaVpza0tabUdZX3FMem90NjV4em9iX0ZJWDhMVFBGVF8yaUhOa2lVTm1WRW82U29JWHpyUkVPRGFfQWhrWnJod01qUmd2QU50SVhiQnFwaEM4WmcwV3QyRTBrM3N0Nm4tTlRPSjQxT1dIcUliQ24wZWNwcUY5OTcySlZiVlNSbk5wQVpseEtMMFIyTVdCTlRnTTk2Si1XdjBfRVc5b0ZpbVdaMTFTQWNMRWF4UjVfclJYM3VpOVFoWFE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T21:38:00.000Z",
+        "matchedTracker": "spacex-history",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T05:57:30.766Z",
+      "candidate": {
+        "title": "Miami losing former No. 1 overall recruit Jackson Cantwell to transfer portal reut.rs/4tS7pE9",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4h7kv5jcl26",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T05:50:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 25.73,
+          "lon": -80.29,
+          "place": "Miami",
+          "method": "gazetteer"
+        }
       },
       "decision": "discard",
       "reason": "low score (0.00)",
