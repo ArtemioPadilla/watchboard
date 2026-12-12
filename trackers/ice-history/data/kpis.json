@@ -84,7 +84,11 @@
     "contested": true,
     "contestNote": "ACLU's 'Deputized for Disaster' analysis found 77.2M people (32% of the country) now live in a county with a 287(g) agreement, with DHS training 10,000+ officers under the model and expansion reaching university police, state fire marshals, and wildlife agencies in some states. Virginia's HB1441/SB783 (effective July 1, 2026) restricts state 287(g) participation, while local sheriffs continue independently. New Mexico, Maine, and Maryland enacted bans. As of Sep 26, 2026, ICE reports 2,589 total MOAs across 39 states and 2 territories — 184 JEM agreements (30 states + 1 territory), 564 WSO agreements (34 states), and 1,841 TFM agreements (33 states + 2 territories) — up from 2,510 on Sep 15 and 688 when Trump's second term began in January 2025.",
     "delta": "+79 since Sep 15",
-    "deltaDetail": { "value": 79, "direction": "up", "period": "11d" },
+    "deltaDetail": {
+      "value": 79,
+      "direction": "up",
+      "period": "11d"
+    },
     "trend": "up",
     "lastUpdated": "2026-09-26T00:00:00.000Z"
   },
@@ -97,21 +101,30 @@
     "contested": true,
     "contestNote": "DHS reports zero Border Patrol releases along the southwest border in August 2026, down from 10,186 in August 2024 under the Biden administration, with apprehensions 94% below the Biden-era monthly average. The 'zero releases' framing counts only Border Patrol parole releases and does not capture ICE interior detention or removal outcomes; advocates note the figure reflects historically low border crossings overall rather than a change in release policy alone.",
     "delta": "+1 month vs. Aug (15 months)",
-    "deltaDetail": { "value": 1, "direction": "up", "period": "1mo" },
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "1mo"
+    },
     "trend": "up",
     "lastUpdated": "2026-09-16T00:00:00.000Z"
   },
   {
     "id": "fy2026-removals-partial",
-    "label": "FY2026 Removals (Partial, Through ~Jul 2026)",
-    "value": "356,389",
+    "label": "FY2026 Removals (Final, FY ended Sep 30)",
+    "value": "483,200",
     "color": "red",
-    "source": "George W. Bush Presidential Center — Monthly Immigration Update (Aug 2026)",
-    "contested": false,
-    "delta": "On pace for new annual record",
-    "deltaNote": "With roughly two months remaining in FY2026 (ends Sep 30), ICE has carried out 356,389 removals — putting the agency on pace to exceed both FY2025's 442,637 (Trump's first year back in office) and the FY2013 all-time record of 432,201.",
+    "source": "DHS announcement via Al Jazeera (Nov 13, 2026) / AP via KJZZ (Nov 15, 2026)",
+    "contested": true,
+    "delta": "+9% vs. FY2025",
+    "deltaNote": "DHS reports 483,200 removals in FY2026 — the agency's highest ever, up 9% from 442,640 in FY2025 and 78% from 271,480 in FY2024 — and 491,000+ arrests. Well short of the 1 million/year goal. DHS gave no breakdown by criminal history; the Deportation Data Project found only about a quarter of July deportees had convictions.",
     "trend": "up",
-    "lastUpdated": "2026-08-31T00:00:00Z"
+    "lastUpdated": "2026-12-12",
+    "deltaDetail": {
+      "value": 40563,
+      "direction": "up",
+      "period": "since FY2025"
+    }
   },
   {
     "id": "private-prison-share",
@@ -142,7 +155,11 @@
     "contested": true,
     "contestNote": "At least 27 people have died in ICE custody in calendar year 2026 through Sep 18, per the National Immigration Project of the National Lawyers Guild's running tally — surpassing the pace of every prior year on record except FY2025. The latest named death is Carlos Josué Marchena Marchena (36, Costa Rica), found unresponsive Sep 18, 2026 at Winn Correctional Center in Winnfield, Louisiana — the third detainee death at that facility in under six months — after his family said insulin doses, meals, and blood-sugar monitoring were missed during transfers between facilities; ICE said he 'received proper medical care.' Earlier additions since the June 25 HRW/PHR report include Jesús Manuel Arenas-Silva (45, Venezuela, died July 13), Priciliano Trejo (29, Mexico, died July 24), and Lianyong Wei (51, China), who died Aug 23, 2026 hours after intake at the Saipan facility, prompting a formal Chinese government protest. Acting Director Venturella's June 4 memo ending post-release death reporting remains in effect, and DHS has not restored the OIDO oversight office shuttered May 5.",
     "delta": "27+ deaths through Sep 18, 2026 (calendar year)",
-    "deltaDetail": { "value": 3, "direction": "up", "period": "since Aug 4" },
+    "deltaDetail": {
+      "value": 3,
+      "direction": "up",
+      "period": "since Aug 4"
+    },
     "deltaNote": "Up from 24+ reported through Aug 4, 2026; Marchena's Sep 18 death is the latest named addition to the tally.",
     "trend": "up",
     "lastUpdated": "2026-09-27T00:00:00.000Z"
@@ -250,7 +267,11 @@
     "source": "Construction Review Online / Project Salt Box (Sep 21, 2026)",
     "contested": false,
     "delta": "New — 5 states, part of ~$10B construction program",
-    "deltaDetail": { "value": 7300000000, "direction": "up", "period": "since last KPI snapshot" },
+    "deltaDetail": {
+      "value": 7300000000,
+      "direction": "up",
+      "period": "since last KPI snapshot"
+    },
     "deltaNote": "Five IDIQ construction contracts (New York, Texas, Arizona, Florida, California) funded by the $75B immigration-enforcement supplement in the 'One Big Beautiful Bill Act.' GEO Group CEO George Zoley says the company already manages 68,000 ICE beds and the agency is targeting roughly 100,000 total. No construction has begun; DHS has not disclosed bed counts or schedules.",
     "trend": "up",
     "lastUpdated": "2026-09-21T00:00:00.000Z"

@@ -2,31 +2,30 @@
   {
     "id": "nk-unidentified-projectile-launch-2026-12-09",
     "year": "Dec 9, 2026",
-    "title": "South Korea says North Korea launched an unidentified projectile toward the sea",
+    "title": "North Korea fires multiple short-range ballistic missiles toward East Sea, first launch in about 40 days",
     "type": "military",
-    "detail": "South Korea said North Korea launched an unidentified projectile toward the sea on 9 December 2026. Only the initial report is available: the projectile type, range, launch site and flight details have not been confirmed, and the article page could not be opened to verify them.",
+    "detail": "South Korea's Joint Chiefs of Staff said North Korea fired multiple short-range ballistic missiles from the Pyongyang area toward the East Sea on Dec 9, 2026, flying more than 800 km (reports vary up to ~870 km) — the first public ballistic launch in about 40 days and days after Kim Jong Un's Beijing state visit. Japan also reported a suspected launch. South Korea's national security council urged Pyongyang to halt launches violating UN Security Council resolutions.",
     "sources": [
+      {
+        "name": "AP via CP24",
+        "tier": 2,
+        "url": "https://www.cp24.com/news/world/2026/12/09/north-korea-resumes-missile-tests-days-after-leader-kims-visit-to-china/",
+        "pole": "western"
+      },
       {
         "name": "The Hindu",
         "tier": 2,
         "url": "https://www.thehindu.com/news/international/south-korea-says-north-korea-launched-unidentified-projectile-toward-sea/article71794791.ece",
         "pole": "international"
-      },
-      {
-        "name": "Google News (Japan Times report)",
-        "tier": 4,
-        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPcjV3SENKMlpsUl9mRF9HbjFmZ0FUdTZxN2ZMeEMwTFJrUU4waUJpRXVpRG95VDJaRWtzMUlZcDBSRGNhdmc3eU1uQkhBb1lVX3hyZ1pNNlZTM0VqMEQ0bFowSW5CXzh1SnZvT2hzR2d1RkJWdmtMZlJCcVJrUWVGNzNGS1I0TGtEcW9nem10WUQ3TXo2UG15bQ?oc=5&hl=en-US&gl=US&ceid=US:en",
-        "pole": "western"
       }
     ],
     "weaponTypes": [
-      "unknown"
+      "ballistic"
     ],
-    "confidence": "low",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Single tier-2 source whose page could not be fetched to verify date and details; no corroboration from the South Korean Joint Chiefs of Staff or a second outlet yet. A Google News aggregator item (tier 4) summarising a Japan Times report describes multiple short-range ballistic missiles, but the original article could not be opened.",
-    "status": "unverified",
-    "lastUpdated": "2026-12-09T15:46:52Z",
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "confidenceReason": "Two independent tier-2 outlets (AP via CP24; The Hindu) report the launch, citing South Korea's JCS.",
+    "lastUpdated": "2026-12-12T14:30:00Z",
     "media": []
   }
 ]

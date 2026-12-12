@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-12",
+    "title": "Ukraine Update — Dec 12, 2026",
+    "summary": "Added the Dec 9-10 Russian attacks that killed five and injured 60 across Ukraine, including a Chernihiv drone raid and strikes reaching Chernivtsi and Ternopil. Updated the Russian casualty estimate to ~1,678,639 per the Ukrainian General Staff as of Dec 10 (+2,274 in 24h).",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-12T14:16:00Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-11",
     "title": "Ukraine Update — Dec 11, 2026",
     "summary": "Added the Dec 3 Ukrainian long-range drone raid on Russia (918 drones claimed downed by Moscow). Updated the Russian casualty estimate to ~1,676,365 per the Ukrainian General Staff as of Dec 9 (+1,728 in 24h).",
@@ -722,22 +737,6 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-10-10T21:00:42.845Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-09",
-    "title": "Breaking: Analysis: Russia-Ukraine geopolitical competition finds new battleground in West",
-    "summary": "Analysis: Russia-Ukraine geopolitical competition finds new battleground in West Africa's Sahel, as Russian military influence and Wagner-successor forces expand while Ukraine courts regional governme",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-09T12:24:01.634Z",
       "pipeline": "hourly-scan"
     }
   }
