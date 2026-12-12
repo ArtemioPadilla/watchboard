@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T19:57:42.872Z",
+  "lastPruned": "2026-12-12T20:18:09.519Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -84392,6 +84392,263 @@
       "decision": "discard",
       "reason": "low score (0.02)",
       "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T20:18:09.442Z",
+      "candidate": {
+        "title": "Nationwide rallies to honor Jacky Liang, Chinese chef killed in the New York subway - NPR",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1ZRmdCLU1ZQm83WW02UGN5Y0JDT09QNjR5UDk2ZVBUaU91Rk9tZ1JYLV8zNFUzVVVwNkFuVC1pLS03cFFZWDBoaHhVQ0stQ2VlNk5oWmVuUDV6Ty1GdDVYSmRTRWlTLTd2S1lsOWRvZTJlN1dzejFB?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T18:21:24.000Z",
+        "matchedTracker": "china-tech-revolution",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T20:18:09.446Z",
+      "candidate": {
+        "title": "Pregnant woman and husband among six killed in Israeli attacks on Gaza - Al Jazeera",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZm1SVUZvSk1mc2pEeEl6enhXOGMweUhReXhzU3QzZWFFdGJUNTNTb0k5VW55OElpYmZ5RHB0Z2ZpLWtJbi1WbVVFUnlENnVXMExTYkZDQkVEZkpmX3BNajlldnl6Ym1uandFb3RoVjdpZmZEeWh6TzhZYVpjR0pHcGRWb24xRnhMYUlWUXlTR3dWR1NwZVpkOEdLX1lGeG9hU0FEYjV4OVhucTA3eXFPVlk3NNIBuAFBVV95cUxQblJ0VEozc0hQRS10NGtoMjRvem5ieU8xSHhPMWl5YmgyN3JWX2wxQ1lWcEN3SmFNaUN3MGZ0RGM2ZHdDUlBZcXliYWNJalVJRGhlSThrWnhqaWk1UlJzaE1od2lPZ0VYZDNyZUU5ZkhTQU5YbU42SFZ5RTAtMzdNbFNOa1VfQmZXNEdwaFF1OUFUaDFVdm5qN2FOa2JHOUw0VFdwQnB6UnpXT3JKOVI2SWcyVkN3REph?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T19:33:18.000Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.51,
+          "lon": 34.47,
+          "place": "Gaza",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan alert withheld: Al Jazeera is tier 4 with 1 independent source(s) + queued for heavy scan (score 0.95)",
+      "confidence": 0.953,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T20:18:09.448Z",
+      "candidate": {
+        "title": "¿Nuevos aranceles para México? Gobierno de Trump considera medidas por exceso de producción - El Financiero",
+        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQRDRnOWFLMGQ2alYyV1Vnam9FRklCYk5ySmJaQUtSWDYwU3JsbGtqeEpDNHRTZ0diajJGd3NWZUdXX0dib2E2eUxGVUszcXNERVFIamFiLTFqVktqTHdFNEg4M2JZTU9vX0tlLVZ5M24zV0E4SXBUZUdadkZ0ZjJCRkZ6MmEycF9rYlFDTEFNLXBQZkItaVotWUZKb2VaeFhrVllUQzJmWV9SRXJCMXV0cWlmR1lwdjhGT2JPS015cFhjT1g4U2JZQ3VYVjFnT2l0OHNVVmhmRGlRdw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T17:48:20.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 23.6,
+          "lon": -102.6,
+          "place": "Mexico",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T20:18:09.449Z",
+      "candidate": {
+        "title": "Qué se sabe sobre la causa de muerte de Punch, el pequeño mono que conmovió al mundo - Infobae",
+        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNVXVrSlhienhUSkdlRzJhUFR6cTBpcHJNTTVMeWllRExnZ1hwY25DNlRHSm5TRGVJbzk4WC1UYW1sd1FsUVRXZm9GSmc0N0hPYURIVGxwRVJVem9GcGpGcm1EMHk5akkwd09BR2hCNS1QNkhGeXZ3akZNSXZqU3Z0SVVyN2tGZ0ZPM29ra1lCUXpkWjdOTmc4c0JMWGlFN0djdUdjTzFsMjJPajFTVUw4TXZKX3hDSnJOWGtqYVBzQmc5dG9oWXctdkZDODFOMlBy?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T15:42:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T20:18:09.450Z",
+      "candidate": {
+        "title": "Congreso de EEUU evita el \"shutdown\" y extiende los fondos hasta marzo a pocas horas del límite - Univision",
+        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNQUEwb1lYT3k0eXVKVGNYVkxELVlrb2dKY2FKUDJNTElBcF9xOW1idk11QXJuSUY4VGFTMGtaSEZnTkRsLTlrT19oa01aM3NBaUt4Q3VKaFVnSEFreFVOTUFXN1c5c2o4REtIbEZnbWNrRXEzVXVkSnVQbDU2Wi1qQl9wcmhnbFV2cWwzS0M4VVhoekZxUS1JZGdJX01nMG5LZHNlQV95LXRvcm9EeWxxVmhuQ1VrZ3NIdXhjWldGM2JRQ1QxNVBVT3g1dGVsTEot?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T00:41:28.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 39.8,
+          "lon": -98.6,
+          "place": "United States",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched ecuador-narco-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T20:18:09.451Z",
+      "candidate": {
+        "title": "Precio del dólar HOY sábado 12 de diciembre de 2026 en México: ¿Cómo está el peso mexicano en el tipo de cambi - MILENIO",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQQnNUMzRuaTF0NDNrU2pkMVFDSW1xRHpIaGJvOTBMSndYS1JzN3JVTVV6YlpxVDBTQUFCak9SSG1MeDVldFRpUmNBTjdNN25jd3pmcU5IaUM5dmZheTJkM3RZSHpCMy1jWThXYUx2NVpVeGZqTlpJRTZmdmxNMzFta055Nkx5Z1NqME9CbF9TOUZBZTdWemxLTVhGa3lWbGZo0gGgAUFVX3lxTE5oQVR4VlYteVdUaDRlSDN1bTZhQ1NORTFMdDB5V0lLOUhHNEN0MUxvTlhKQ0hYdlQtRHdvVm1ZeFJtelFaaHpBUngyU25UWGs5NmtoZnlIVUJTMTZ1OTR5WWUzY2p3bzJEX3hUdG15UmJZZ20xU3FpbDM2blQ2Qll0OV9CU3hLdlRiMG5OZDR6eF9PMUxjVDF4a2ZxOFNYa1I?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T13:27:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 23.6,
+          "lon": -102.6,
+          "place": "Mexico",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T20:18:09.452Z",
+      "candidate": {
+        "title": "Lotería Nacional: números ganadores del viernes 11 de diciembre en Melate y Tris - Sin Embargo",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSGRvTXZ0OEhYVGFtMkUyVjBjUk9qZUxEekNNcncwT3NEVm5SSDVuRUlfMjVwOS11VnJfMnNiSmlwQXFkY0k4OFktZnlhcklQVWN4RWk4NGdqLThIOXlUeUxYcVctNW15VFpOY3JxcVdXdzVvcHhGWWkwNHNYcnFoaHo4YVd6Sk1pU0RpQ3FDRWI1bHZwNlhkVW80S2RIbTdvWkJYTks3d3Z2SjY1b1VoM3Vqam4?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T13:30:47.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched cuba-crises on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T20:18:09.453Z",
+      "candidate": {
+        "title": "Barca put six goals past winless Malaga to extend lead atop LaLiga reut.rs/4ByjPDS",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ipmnmqer27",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T20:10:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T20:18:09.453Z",
+      "candidate": {
+        "title": "No result in rain-affected second T20 between South Africa and Bangladesh reut.rs/4lMLUm5",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ipdluxdo2u",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T20:05:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": -30.6,
+          "lon": 22.9,
+          "place": "South Africa",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched southeast-asia-escalation on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T20:18:09.454Z",
+      "candidate": {
+        "title": "Wasteful Liverpool need final-third solution after Leeds stalemate reut.rs/49hp6ng",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ip3w6ijd2t",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T20:00:47.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T20:18:09.455Z",
+      "candidate": {
+        "title": "Vice President JD Vance is expected to tell Fortune 100 CEOs that President Donald Trump “won the argument” on immigration, in a gathering ahead of the G20 summit.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4ip2zwsnf2u",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-12T20:00:18.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T20:18:09.456Z",
+      "candidate": {
+        "title": "The stopgap measure will only extend government funding for three months.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4ip2ni5zu24",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-12T20:00:04.912Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched horn-of-africa-drought on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T20:18:09.458Z",
+      "candidate": {
+        "title": "NOW - WMCA Executive Director calls for  every council and board with an official who has spread anti-Muslim hate,  to be censored and for an anti-Muslim hate resolution to be passed with a statewide system to  track and respond to bias incidents.    @disclosetv",
+        "url": "https://t.me/disclosetv/22407",
+        "source": "tg:disclosetv",
+        "timestamp": "2026-12-12T20:07:53.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "telegram",
+        "sourceTier": 3
+      },
+      "decision": "discard",
+      "reason": "low score (0.24)",
+      "confidence": 0.23616666666666666,
       "model": null,
       "scanType": "light"
     }
