@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T10:42:50.712Z",
+  "lastPruned": "2026-12-12T10:57:20.800Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -75398,6 +75398,80 @@
       "model": null,
       "scanType": "light",
       "alertedAt": "2026-12-12T10:42:49.949Z"
+    },
+    {
+      "timestamp": "2026-12-12T10:57:20.766Z",
+      "candidate": {
+        "title": "Live Results: Louisiana runoff election for U.S. House seats - PBS",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNSG1ZR1MyaEg1Sm01cUpiZnRMVzZCMlJRZHBlNEtfYTdwZktNNVVRaXlNN2U0MjBHOFhYUHRIQ0VWRnIwVWVfMU93ZGZSNXRoVk1xY3h2eU5USi1pbkZycXdQb1ZTTFZLVFNyZVpuNTgyUWxIMktCc19xMEFib1lHaGFnWUFsbmRCTjN5Uk02NTZUTEZvbWVDSjhLT1I?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T20:12:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ethiopia-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T10:57:20.767Z",
+      "candidate": {
+        "title": "A pro-business mayor is shaking up France’s presidential race - CNBC",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPN1NhTmlUcHd3ZFBSeTdyR3JWTmJmTVktTUJpcnhlRDFmUTRBT1BleFFUcHhkZGt5ZEJaV05Tby1sVGduSzhRUWtOeVdwNEFqVk1TWnFnTEY4RnRHOS1jelZ0Nm1JMS1kT1VwQXVYRlZrazI0T1VYNEhGaDc0TmwtQ3VoVVRkTmc4SUV4bFowVdIBlAFBVV95cUxNdWY0UGxiN1hCenZEd3J6M1ktMzU1ajlsSzR2TFc1eWJFMVBvSTJPX2xiNUljSXYtV05OamQ5TmZaSTVBeWNPLVRGaWx1cDl1ZWhzTm1WYThScUdjNC1CRTJPeW5pNTZNY2p0bFJPNXE1Rk1tTUhWcnlXMl9MMXAwTkxsUDhheXpsQWRCMWFYdzM1WHNq?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T06:00:01.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 46.2,
+          "lon": 2.2,
+          "place": "France",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched france on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T10:57:20.769Z",
+      "candidate": {
+        "title": "Elon Musk Broke His Silence on the Failed Tesla-SpaceX Merger With a 9-Word Joke. Shareholders of Both Stocks Shouldn't Laugh It Off. - The Motley Fool",
+        "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNUFBnRVB6QU9UWUhoeXRxdjVjc2JIMTJlTVNQbEFFZkdkSnk1OFBKNDRUWkJYYXViMGhvakp6aV9vTTdEN2tXNUQ0dmZWOXppX3dudzJ3S3R0d2F3cDZ6Q1AzalIwTkdZWkwtX1RFeS1ZN2hDY0FaNEdGZGVqdFpia1Z1azA5d3o0RkgzTVZwNVk4RXAyQmV3THEyNlQ4QmVvME9zMGM5RTJmZkYtSVAteEljZjJXaU9OUVhjaUw4bjFjOWJuOVh3Tk41VndkQVd5TzdSUkdmdDFGblMtQlN2U0t4alVTZmRxM1liUFplWXVVSXBPdW5iMFU4VjFOUHhUeFIxVA?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T03:15:00.000Z",
+        "matchedTracker": "spacex-history",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.79)",
+      "confidence": 0.7925,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T10:57:20.770Z",
+      "candidate": {
+        "title": "ALERT: Samsung Electronics has reportedly suffered a major data breach, with thousands of internal documents totaling tens of gigabytes leaked after hackers compromised a third-party contractor - IT Chosun",
+        "url": "https://t.me/insiderpaper/46505",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-12T10:54:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "telegram",
+        "sourceTier": 3
+      },
+      "decision": "discard",
+      "reason": "low score (0.24)",
+      "confidence": 0.23616666666666666,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
