@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T07:42:47.490Z",
+  "lastPruned": "2026-12-12T07:57:16.654Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -74460,6 +74460,86 @@
       "decision": "discard",
       "reason": "matched papua-riots-2026 on a single token — no substance (score 0.32)",
       "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T07:57:16.624Z",
+      "candidate": {
+        "title": "We feel really old after nine years in K-pop, say Stray Kids who are all under 30",
+        "url": "https://www.bbc.co.uk/news/videos/cw772y50ngkpo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-11T23:09:01.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched argentina on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T07:57:16.625Z",
+      "candidate": {
+        "title": "This killer psychiatrist escaped prison by impersonating her daughter. Then she vanished",
+        "url": "https://www.bbc.co.uk/news/articles/cwz0kj5xe02ro?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-12T00:32:35.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T07:57:16.626Z",
+      "candidate": {
+        "title": "How Canada's Carney and India's Modi are mending ruptured ties ",
+        "url": "https://www.bbc.co.uk/news/articles/cxq6e15l223vo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-11T23:37:14.000Z",
+        "matchedTracker": "india",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T07:57:16.627Z",
+      "candidate": {
+        "title": "Can Nigeria's 'Obidient' movement turn their online energy into political power again?",
+        "url": "https://www.bbc.co.uk/news/articles/ck3wg3yd3yp4o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-12T03:26:49.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 9.1,
+          "lon": 8.7,
+          "place": "Nigeria",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched nigeria on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
       "model": null,
       "scanType": "light"
     }
