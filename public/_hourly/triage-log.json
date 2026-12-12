@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T13:17:31.115Z",
+  "lastPruned": "2026-12-12T13:29:56.630Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -77486,6 +77486,23 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.57)",
       "confidence": 0.5686666666666667,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T13:29:56.602Z",
+      "candidate": {
+        "title": "Key facts about Serbia's Baric explosives complex reut.rs/4Bv9h8q",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4hyydzzgp27",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T13:25:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
       "model": null,
       "scanType": "light"
     }
