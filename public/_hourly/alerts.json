@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-12T23:28:21.711Z",
+  "generated": "2026-12-12T23:42:57.540Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261212234257-bsky-app-profile-reuters-com-post-3n4j36n2fez2m",
+      "timestamp": "2026-12-12T23:42:57.388Z",
+      "tracker": "iran",
+      "title": "From court testimony in Tehran to corporate filings in London and Dubai, Reuters traced the path of an Iranian sanctions-evasion network. Read the investigation into the former death row inmate who helped build the trustee system reut.rs/3Xz45lq ",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4j36n2fez2m",
+      "source": "bsky:reuters.com",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "light",
+      "geo": {
+        "lat": 35.69,
+        "lon": 51.39,
+        "place": "Tehran",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261212224603-bsky-app-profile-reuters-com-post-3n4iwmca5w42u",
       "timestamp": "2026-12-12T22:46:03.738Z",
@@ -951,21 +971,6 @@
       "severity": "elevated",
       "decision": "update",
       "feedOrigin": "rss",
-      "scanType": "heavy",
-      "resolved": true
-    },
-    {
-      "id": "20261212000204-bsky-app-profile-reuters-com-post-3n4giozwpo627",
-      "timestamp": "2026-12-12T00:02:04.419Z",
-      "tracker": "trump-presidencies",
-      "title": "Fed's Waller says he read email on rate demands from Trump, and \"deleted it\" reut.rs/4tPt5Rg",
-      "url": "https://bsky.app/profile/reuters.com/post/3n4giozwpo627",
-      "source": "bsky:reuters.com",
-      "sourceTier": 2,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "bluesky",
       "scanType": "heavy",
       "resolved": true
     }
