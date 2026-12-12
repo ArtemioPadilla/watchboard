@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T15:57:55.952Z",
+  "lastPruned": "2026-12-12T16:19:20.518Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -79983,6 +79983,160 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.64)",
       "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T16:19:20.463Z",
+      "candidate": {
+        "title": "Belgium's prime minister resigns after failed budget negotiations",
+        "url": "https://www.bbc.co.uk/news/articles/c9772g3v4ng6o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-12T15:57:25.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched crispr-gene-therapy on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T16:19:20.467Z",
+      "candidate": {
+        "title": "Baby delivered alive but in critical condition after Israeli strike kills his parents in Gaza - AP News",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxObktnRkZ1RllheTVUdE1hVl9Ec0xDb2VzVkNESm1wQkhZYnFPX1J6d01SZEV1RFd6dmd3S0dIOTBxeDBwa3BHVjhPRnpFM0RxVlZwZWhzVmVMZ0x5bkFtRDlGaFI3RHFHd3UzVjNjR3I4SHNlWnliMC1tOS1MY20wakZwX1RKd2V5RHpXSVRRczZFSXUwc0lqMFBsTXI5bzlGNkgzdzNlTWJlWnFMUkV6dE1PYw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T14:37:00.000Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.51,
+          "lon": 34.47,
+          "place": "Gaza",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan alert skipped (same story already alerted) + queued for heavy scan (score 0.95)",
+      "confidence": 0.953,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T16:19:20.468Z",
+      "candidate": {
+        "title": "Data centers are eyesores. Better design could help more than just their looks - NPR",
+        "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNVTU3aC12Ri1YN2tsQWpkcXVVTXAxYmtCT3NiLVBtam1DM0xPZXVwNXN3bEhvbEF1bjV3LXNEV21IUDBIQS16UEEzM3podloxS0hNUkxMUmphQy1RdExUWG5PYzZFTXZRSFc1eGFWS3I0Rk1ITXJYb3lEc1JscE5iQUJuSTZDZw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T12:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched vera-rubin-lsst on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T16:19:20.469Z",
+      "candidate": {
+        "title": "Wordle Review No. 2,003 - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAtT3NySHFneHFHeHpsRDNYMmVpY3FhME1McGQ4Qzd4MV8tQWJtUFhPOHA5ajY2azI3VFdmbF9KcXZkWmg4TkUwMnFUSkM2NVZEd0xXaTBCZEpLdHBtRGt4UlJqeFhmakh5czRhMkpfNlNvaUhkY3VCbw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T11:00:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T16:19:20.472Z",
+      "candidate": {
+        "title": "Joven asistió a función de lucha libre y resultó lesionada 🎦 - Tiempo La Noticia Digital",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQY09ieGV6eDJoWmladUYxV2ZuUE4zaE1OQmpOSW96UXNhcVlRcGRKNnF2SXlvTnh2ZnoyT2liSmFGUFBvRGZWT1BtSGx2Z09yWlRYV09OWUVuckZJeG11MHNjMzNYdHdRcUk5Y1NySXl4VjItcXVCQlVvM0JRUVN1ZkVGMWF3NGNPZGxicg?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T14:52:28.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched digital-inclusion on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T16:19:20.474Z",
+      "candidate": {
+        "title": "EN VIVO WWE Wrestlepalooza 2026: resultados y análisis - ESPN Deportes",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNaDZ5aWJvcTR4SUxQdU52WnNNRnc0WWFiSjEyenhrVVp1ZEJDb2prcGNjcWdabExnUmxiTUpYQ1dKTG11SFlMV1Z0dnpSMHQ1NVZGWE5naC1ZaXh3bU9DbVZzSDA2Yk5maUFKUGtsT29rWUg3ZlV3a2cxWWtxUzRYaU13cEUxZk80RWdJbHh5b3UzWTM2djlsLUd4YTRUMW9PNnBmR2I0Q1BMUnpFcVlCSmN3?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T12:45:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T16:19:20.475Z",
+      "candidate": {
+        "title": "In a rare interview, Sudan’s paramilitary chief denies personal responsibility for one of the deadliest episodes of the country’s war.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4ibo2kqps2d",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-12T16:00:23.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 12.9,
+          "lon": 30.2,
+          "place": "Sudan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched sudan-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T16:19:20.476Z",
+      "candidate": {
+        "title": "Tunisians rally in four regions for jobs, freedom and dialogue https://aje.news/vo4ddy",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4ibnkmcly2q",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-12T16:00:06.716Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
       "model": null,
       "scanType": "light"
     }
