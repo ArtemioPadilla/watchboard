@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T19:28:21.743Z",
+  "lastPruned": "2026-12-12T19:42:53.336Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -84261,6 +84261,120 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.66)",
       "confidence": 0.6590833333333332,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T19:42:53.295Z",
+      "candidate": {
+        "title": "Blast at Serbia explosives factory kills 11 and injures more than 1,700",
+        "url": "https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-12T18:15:40.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T19:42:53.296Z",
+      "candidate": {
+        "title": "Suspected Gunman Kills One Person and Wounds Another in Milwaukee Mosque Shooting - WSJ",
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOb1hsWlZpdXR2Z1dFVkxLMEpGZm5wUUNIWEtyYll2SElDb2RKUXNGdk9sdGZfZnptR1NweFk1Y052WXRVeVA2TXV2alZmaVkta0JwYmppdTFMRG1iNXV0LWJBTzloWFpfSWI5YS1uNzBRa0pPR0tsX0EwMnJYWGRJOXZBMVJCWkFrOUU4Si1B?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T16:13:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T19:42:53.298Z",
+      "candidate": {
+        "title": "Indiana ATC says it will not enforce federal hemp ban - WTHR",
+        "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxNYmI2VzlDWDNsem1fczE2cEFLUUh1SzkteXptWHBxNEI2T1dvUmFhRlBXdGxLUlJKSnF2TzRYRWcxNkdDRDhQUDJRSkhXZmFhajc4SW5yRmFTU0VlVFBTdjdrOXRzbndxS1I2TGtNdGo1RUZXN1ctQWtWSzlQcDBpb1FNdzlzN1NfaV9EbFQ0VGh1N0hNWWZQSTl5SXhfVFcxTjFUQXJ5TFNfOU12WmE0WEpHT1kwdEM5R1hBQllYdXJrMkZCMFUtNDBZNURyYzk3ZVlZR0lJWXpUdHZoVTRPeWlCQ1JOb1pRdFNMaGJWSW5FdlZUenc4V29IOUtodEg5NGZMOXhfYzl1NlozOUkxUEZoX0Zmc1VWT2s4Rw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T17:38:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 39.79,
+          "lon": -86.13,
+          "place": "Indiana",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched germany on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T19:42:53.300Z",
+      "candidate": {
+        "title": "EU considera que hay sobreproducción manufacturera en México y evalúa sanciones; \"prácticas de fabricación son irrazonables y punibles\" - El Universal",
+        "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPOUxDMzVhMFhMZjNIRUxHMW12TGJqR2lPTGJrS2YzWjRqNnJJVlVJckFtNmtBeDY1bkRteDRLY3pHekJTTWxyT1gzM1JBcXNNa0xtRGNOV19fNl9QUFprblVfamQ0aUdIbzdSVXFvR050dzFjVm1jaDBCR0M4Y1pyU25JV21zZ1hjQWd3d2RZWTBSN3l4WE5UNEhrSzQyck5zRERqbXFYMkxKV1ZOMnVoVW5yVkhTUkg4aGVFd0ZNUnFkTWFsb01YOWtVbV9ZXzlRZFB3ZmtISTVFTVV3NkdyeHBpaEpsbk1qazJTZ3dYU3FtLVFEb08ydnVhZUloazDSAZMCQVVfeXFMT0s5LTdrcnBrVXNqeUl0MnQ2VllnQzFVTEt5aVJ3ZEpEYnQ2N1FYN3VnMUFWdnVsWHZURDF5dlN2M1oxN0x6M0tXX2x3U3ZwazJSQVdKOW43RWhmMWNJb0JWNE1nY3lsV2dfdVpPRW9FRVFsZ0VYZTEwVER1eHQ5QkNldTlxdTloQ1hpUmQwd0otZTBnNmRhbFlJdVFqWTQ3V2xsd1hiRDJsTWpFSmNGMGcyTVJqZk5JbVA4NE5JalhZSS0zMVpkOVBPVWFZaWVFU0Y1UzJwQUFyeEtzRHlwZ1VZWm80eS02UFdMcWNEMWZHU0xOM0lqQ2lQMjZRU1FxTGVBaUJsMU9jQzdKVWd3RHJZUG8?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T14:08:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 23.6,
+          "lon": -102.6,
+          "place": "Mexico",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T19:42:53.301Z",
+      "candidate": {
+        "title": "Engie fails to clinch deal with Belgium over nuclear assets, talks to continue reut.rs/4jD9wXy",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4infirwi22d",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T19:30:21.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched papua-riots-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T19:42:53.301Z",
+      "candidate": {
+        "title": "UK's cybersecurity agency working to assist the nuclear fusion research agency, which says its facilities remain secure.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4ineyzdmc2h",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-12T19:30:05.105Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched fusion-energy on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
       "model": null,
       "scanType": "light"
     }
