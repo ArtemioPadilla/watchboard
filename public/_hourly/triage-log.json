@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T10:29:42.360Z",
+  "lastPruned": "2026-12-12T10:42:50.712Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -75340,6 +75340,64 @@
       "confidence": 0,
       "model": null,
       "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T10:42:49.504Z",
+      "candidate": {
+        "title": "Breaking news. - Major explosion in Serbia: Hundreds injured, village evacuated - Euronews.com",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOSnBiRWNMV2ZzcU1GZmJGeXBKZF8tVk5UMkpEQkpEOWVNQnVWc1dOcGtCWnNPZERpRF9LcjlnVExvQWc0YmhUZ211Vy1tWGEwOHV3bzYtMTM1UEU1Z2RnSnlnMDYyUTdlSl9nWHZ1cEIxS09nZXA3LTBMV2l4V1ZVYndpbVNBY0hKRmZBeG5xTkk3Y3ZDV3BOV1lMZU8?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T08:11:27.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T10:42:49.506Z",
+      "candidate": {
+        "title": "Stewards reject McLaren F1 appeal bid, Red Bull stay third in 2026 championship reut.rs/4AfMah1",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4hpidsryf2y",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T10:35:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched yemen-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T10:42:50.679Z",
+      "candidate": {
+        "title": "Pregnant woman and husband among five killed in Israeli attacks on Gaza https://aje.news/csc3om",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4hp7gbjzk2a",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-12T10:30:04.922Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.51,
+          "lon": 34.47,
+          "place": "Gaza",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan posted directly; bluesky sent + queued for heavy scan (score 0.95)",
+      "confidence": 0.953,
+      "model": null,
+      "scanType": "light",
+      "alertedAt": "2026-12-12T10:42:49.949Z"
     }
   ],
   "weeks": [

@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-12T10:29:42.459Z",
+  "generated": "2026-12-12T10:42:50.812Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261212104250-bsky-app-profile-aljazeera-com-post-3n4hp7gbjzk2a",
+      "timestamp": "2026-12-12T10:42:50.679Z",
+      "tracker": "israel-palestine",
+      "title": "Pregnant woman and husband among five killed in Israeli attacks on Gaza https://aje.news/csc3om",
+      "url": "https://bsky.app/profile/aljazeera.com/post/3n4hp7gbjzk2a",
+      "source": "bsky:aljazeera.com",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "light",
+      "geo": {
+        "lat": 31.51,
+        "lon": 34.47,
+        "place": "Gaza",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261212064453-bsky-app-profile-apnews-com-post-3n4gzgerjj22h",
       "timestamp": "2026-12-12T06:44:53.354Z",
@@ -971,20 +991,6 @@
         "method": "gazetteer"
       },
       "resolved": true
-    },
-    {
-      "id": "20261211140321-www-aljazeera-com-news-2026-12-11-israel-launches-deadly-att",
-      "timestamp": "2026-12-11T14:03:21.649Z",
-      "tracker": "israel-palestine",
-      "title": "Israel launches deadly attacks in Gaza, West Bank, as Eisenkot takes power",
-      "url": "https://www.aljazeera.com/news/2026/12/11/israel-launches-deadly-attacks-in-gaza-west-bank-as-eisenkot-takes-power?traffic_source=rss",
-      "source": "",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy"
     }
   ]
 }
