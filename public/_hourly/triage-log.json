@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T19:16:14.947Z",
+  "lastPruned": "2026-12-12T19:28:21.743Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -84187,6 +84187,80 @@
       "decision": "discard",
       "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
       "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T19:28:21.712Z",
+      "candidate": {
+        "title": "The quantum threat to the internet is also a gold rush for the companies building it - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNSHJnV1lvZFBocXVWeUJQLTdIeE9Kd3gtcU5IZE1JVFc1ZDhCQkluYnBqckhQcUxOZklUbTNONUIwX1U0Slo0R0JJTEZpNnBHY3F1cjQ3U3U0azRGWjB5djdJSVNnR09RZjlCSHZkSE9OZU1YMzRPS05oWVFVT1FPcEpVc2JqR0JpUXhhQVZfNUhGdUZlYVVnMm93T1JVNnVKazY4Uk5NaGpmLVJ6XzRwbUVNa25PQVFfZjNCakhTV3VzREFwbkVvWnVpU2Q5X0p4VjZHMGpoNlpjUlls?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T11:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched digital-inclusion on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T19:28:21.714Z",
+      "candidate": {
+        "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout - BleepingComputer",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUUN4V1lkLXFWQXhFRldoUUJ3QUxDc0JKZHNzMzNuVEF5QTRuQXNHSWRicFBrQ2JSUEstNHhpYXJiUFBPbWpEbUZFMFlUdDRsN2hvbV9sZHE1TVNBODRVT0dXS1VnTEZ1U3ZDWG03V182ZEJGZ29kVVN0ZGtyMFhXNjEtdVJIVGYtS0RfVGRmZ1N2RzhNZDZVTTJuc2F0Wm5MY1RHTDkzcTlGRm8?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T15:16:54.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T19:28:21.715Z",
+      "candidate": {
+        "title": "Rosie O’Donnell Is Back in the U.S.: ‘It Feels Very Different Than It Did Before I Left’ - Rolling Stone",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOR2ktMVhPZVpiS2FBbkJ2aUhoYnZFRV9lbFE0UWdROVg0QjAxR2FNblI3N0tFY1FGcml0dkVrcU9WZUVxNzk0TTFQODdxcWhKX3hOYWJ1U18xX01jS3pqclhJYk5qWERJdlRNbExuTHJSZFlBOGVUanFaREhpMEx4Z3puSDlwQkI3aHM0Mlpack45dWRpNWZBeWVmbFFWaXlmWVpEXzVxNA?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T06:16:32.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T19:28:21.716Z",
+      "candidate": {
+        "title": "Ukrainian drone kills man in Russia's Belgorod region reut.rs/4CZxrJN",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4in43co2t2y",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T19:25:05.000Z",
+        "matchedTracker": "ukraine",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.66)",
+      "confidence": 0.6590833333333332,
       "model": null,
       "scanType": "light"
     }
