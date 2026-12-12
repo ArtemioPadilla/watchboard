@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T12:46:10.613Z",
+  "lastPruned": "2026-12-12T12:57:07.321Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -77218,6 +77218,80 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.53)",
       "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T12:57:07.276Z",
+      "candidate": {
+        "title": "Ex-Catalan separatist leader returns to Spain from self-imposed exile",
+        "url": "https://www.bbc.co.uk/news/articles/cjr4g9q5k1eko?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-12T12:33:50.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.5,
+          "lon": -3.7,
+          "place": "Spain",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T12:57:07.277Z",
+      "candidate": {
+        "title": "Man killed in Islamic center shooting was a volunteer at the mosque - NBC News",
+        "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOX2Z0R0tQeEY5TTNfZW1SU0J0SGd3VkpqWUJmbjNIdlJRYjkyaVhOU29ROEFaSjJJLVM5S2w5dmE0Q1BtRFgxeVVIUzg0M1c0N1gzWmV5TFdsMThMVjBmU2ZWeFNhY3o2SFRFTVlBem9waU1PZ0ZManNSUzZQWGdLa29acm5TdEdYTzduQlU1QjFoNmd4ZExfQWt6N1BwLWVwdkx0dGxUaUstbFMycGtHdkhPWFltQ1JPZlE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T05:53:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched iran on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T12:57:07.279Z",
+      "candidate": {
+        "title": "“We Really Fought And Fought”: How the Creators of Paramount+’s ‘Garfield’ Kept It 2D - Cartoon Brew",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZ3lIemFEeC1IUU5yV0t3NV9OQm4xSzVxSG5mcWJIY3JlOEpRblI2Z3BMYzBIM0NQVDRIZzV2YlJ2NlE1Z3RQeG5qWFVFTGRYZ29MaDlFUGhJTHBFT1VBZUx5Rl9UemYtdmc1YVV0SEFQVFQ2OWVqWmpEM3lSVU9BbTVhVmR2bXBvMVVGYW5fb00?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T15:31:35.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T12:57:07.281Z",
+      "candidate": {
+        "title": "¿Cambiarán las transferencias por celular? Ordenan a apps homologarlas🎦 - Tiempo La Noticia Digital",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOVWJ3TnNyOHVLbkR1RDI0MENLYkJGNkduRVdzaV9NX2RlYjZBWXpua01RYVplLThhSm01V3laeG5FdXMwRWhhd0RISUduakZWVkJMNEFndEoxTUV3Q0poM0o5YVAzQXdVWkxBYl80V0hmQzZubzItQTVpcmxPMW1HX1pla1VHY0pKelJtcXF5ZVZ1MHZvME5QNTdldXd6cGs5U25ISTFhOFI2VU1DYk1jaw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-11T14:18:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched digital-inclusion on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
       "model": null,
       "scanType": "light"
     }
