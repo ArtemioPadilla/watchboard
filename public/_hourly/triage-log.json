@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T14:57:02.282Z",
+  "lastPruned": "2026-12-12T15:17:06.758Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -79415,6 +79415,108 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-12T15:17:06.710Z",
+      "candidate": {
+        "title": "'Like a horror film': Ukrainian teacher recounts Russian strike on bus, as toll hits 27 reut.rs/3Ypyv9P",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4i755yvtl2u",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T15:15:09.000Z",
+        "matchedTracker": "russia",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T15:17:06.711Z",
+      "candidate": {
+        "title": "Trump to host Xi for dinner at end of G20 summit reut.rs/4CU7M5j",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4i6u6zu5b22",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T15:10:08.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T15:17:06.713Z",
+      "candidate": {
+        "title": "Shimada leads Japanese podium sweep at Grand Prix Final reut.rs/4uden73",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4i6l6hev42m",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T15:05:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched japan on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T15:17:06.714Z",
+      "candidate": {
+        "title": "Gazan infant delivered by C-section after Israeli strike kills mother, medics say reut.rs/49R9EOL",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4i6dfle522y",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T15:00:45.000Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T15:17:06.714Z",
+      "candidate": {
+        "title": "Doctors often hear patients ask, \"Is this normal?\"",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4i6cyrwo32z",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-12T15:00:31.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T15:17:06.715Z",
+      "candidate": {
+        "title": "Belgian prime minister to resubmit resignation to king https://aje.news/kxp9uh",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4i6caehol2h",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-12T15:00:05.646Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched crispr-gene-therapy on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
