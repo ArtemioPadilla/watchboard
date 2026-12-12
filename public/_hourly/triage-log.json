@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T14:30:11.807Z",
+  "lastPruned": "2026-12-12T14:42:32.668Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -77889,6 +77889,126 @@
       },
       "decision": "discard",
       "reason": "matched crispr-gene-therapy on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T14:42:32.625Z",
+      "candidate": {
+        "title": "At least 7 killed, more than 1,300 injured after huge blast at explosives factory in Serbia, officials say - CBS News",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBDNWpPU1pFOTJhZ3JRZk1uQ29fNGxMaWZkZFd6dHViZUJPQXk3cTBDbXd3ejhrd3JNSEtjYmphbVUtTUZhMUp0NFUwb2tzZGRnNHB4anp1eUNNQ2JXZnBDWGRiYldiX0xJOVpmSEtqd2U4UVE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T12:59:19.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T14:42:32.627Z",
+      "candidate": {
+        "title": "Arkansas man accused of murdering missing wife - NBC News",
+        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQYmhSQnpSeXc2dTFUNWZYd3FORlVRWnE0blFLc05GR1k3dDczUFRwNThXbE92OVdYRVdTaS1SY1VjMF9IV2MyV0RnMVRUYzhCNTdrY1ZLZDZNY3RzSmJNMGFhVVpOVENZajA0MkxRNHhNSm1RZUxFcmlZMGJ1WGNOcUZfTUZZdWtnYVVhbkhLMXZ2UGVEZGc?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T14:10:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T14:42:32.628Z",
+      "candidate": {
+        "title": "Zelenskyy renews invitation for Trump to visit Ukraine as holiday ceasefires are set - AP News",
+        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPN0wxY1BnN093ZURtSGhqY2RKZEFMRVlyWFhmS3JOa3VJcXZLU3hTRE0tOXpPbnZERWNONnk0d01CLVVzaFpZYW5pN29PRE9Zczc1NTQ0a3VqOElpeWp4NGlDZi1VVDBHSkVKdFhiODBWcGN4TG1YTGFnRXItNklwbzV5MUt3RVduYlIxNkxnZnAyNlYxVi1zME4zZ3IzZ2RUUHc?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T08:26:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 48.4,
+          "lon": 31.2,
+          "place": "Ukraine",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched ukraine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T14:42:32.631Z",
+      "candidate": {
+        "title": "Pregnant woman and husband among five killed in Israeli attacks on Gaza - Al Jazeera",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZm1SVUZvSk1mc2pEeEl6enhXOGMweUhReXhzU3QzZWFFdGJUNTNTb0k5VW55OElpYmZ5RHB0Z2ZpLWtJbi1WbVVFUnlENnVXMExTYkZDQkVEZkpmX3BNajlldnl6Ym1uandFb3RoVjdpZmZEeWh6TzhZYVpjR0pHcGRWb24xRnhMYUlWUXlTR3dWR1NwZVpkOEdLX1lGeG9hU0FEYjV4OVhucTA3eXFPVlk3NA?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T13:28:20.000Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.51,
+          "lon": 34.47,
+          "place": "Gaza",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan alert withheld: Al Jazeera is tier 4 with 1 independent source(s) + queued for heavy scan (score 0.95)",
+      "confidence": 0.953,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T14:42:32.632Z",
+      "candidate": {
+        "title": "India tightens SIM-binding rules for messaging apps like WhatsApp days after dropping earlier proposal reut.rs/4tQFIvm",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4i56jootx2n",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T14:40:07.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T14:42:32.633Z",
+      "candidate": {
+        "title": "Virgin Atlantic says around 100 customers affected by payment data breach, FT reports reut.rs/4CYf7k7",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4i4vhzr6p22",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T14:35:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched vera-rubin-lsst on a single token — no substance (score 0.26)",
       "confidence": 0.2638333333333333,
       "model": null,
       "scanType": "light"
