@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T03:21:55.699Z",
+  "lastPruned": "2026-12-12T03:37:15.957Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -71613,6 +71613,69 @@
       "decision": "discard",
       "reason": "matched south-korea on a single token — no substance (score 0.26)",
       "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T03:37:15.928Z",
+      "candidate": {
+        "title": "Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeVlSc1VxNUZod1FSNVZtY2F0SkhSbU1yRWpfLTRTSjBaWS1Sd0R5VHN6ZjFaaEx0SEJZako2ODdVeU1UaWF4OHNmT2h1MEJsV2FHcTZyTE1oYXUyUUNseEVFZV9QbW5odU56LXI2eF9naEg3WUxmcHYzUExLaTlxTEljNkl6YXNMT2dGOG80V2xxMlYzQmRvd1V0UHVzUjNYUTFQTmFPOERVcFpjdFRIeg?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T21:35:59.000Z",
+        "matchedTracker": "yemen-conflict",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 24.7136,
+          "lon": 46.6753,
+          "place": "Riyadh",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T03:37:15.930Z",
+      "candidate": {
+        "title": "Gold Reserve alleges US pressure in $1.2 billion suit over Venezuela mining deal reut.rs/4BthKJa",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4gxr4k26h22",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T03:30:29.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 6.4,
+          "lon": -66.6,
+          "place": "Venezuela",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched venezuela on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T03:37:15.931Z",
+      "candidate": {
+        "title": "The bill has to be passed in the Senate for it to become law and the Senate adjourns end of next week.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4gxqfqkn32z",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-12T03:30:05.374Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched hungary-transition on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
       "model": null,
       "scanType": "light"
     }
