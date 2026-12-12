@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "generated": "2026-12-12T21:29:28.075Z",
+  "generated": "2026-12-12T21:42:54.738Z",
   "windowHours": 72,
   "entries": [
     {
-      "id": "20261212211710-bsky-app-profile-reuters-com-post-3n4isgzizlp27",
-      "timestamp": "2026-12-12T21:17:10.081Z",
-      "tracker": "saudi-arabia",
-      "title": "Yemen's Houthis claim attacks on Jeddah port, Saudi oil pipeline reut.rs/3Y6WuKR",
-      "url": "https://bsky.app/profile/reuters.com/post/3n4isgzizlp27",
+      "id": "20261212214254-bsky-app-profile-reuters-com-post-3n4iunk7uc72k",
+      "timestamp": "2026-12-12T21:42:54.567Z",
+      "tracker": "north-korea",
+      "title": "North Korea warns Japan's missile deployments will become targets for its strategic weapons reut.rs/4ATMLpG",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4iunk7uc72k",
       "source": "bsky:reuters.com",
       "sourceTier": 2,
       "score": 0.953,
@@ -17,11 +17,91 @@
       "feedOrigin": "bluesky",
       "scanType": "light",
       "geo": {
+        "lat": 40.3,
+        "lon": 127.5,
+        "place": "North Korea",
+        "method": "gazetteer"
+      }
+    },
+    {
+      "id": "20261212213300-www-middleeasteye-net-live-blog-live-blog-update-yemens-hout",
+      "timestamp": "2026-12-12T21:33:00.061Z",
+      "tracker": "yemen-conflict",
+      "title": "Yemen's Houthis claim attacks on Jeddah port and Saudi oil pipeline",
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemens-houthis-claim-attacks-jeddah-port-and-saudi-oil-pipeline",
+      "source": "Ayse Betul Aytekin",
+      "sourceTier": null,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "heavy",
+      "resolved": true
+    },
+    {
+      "id": "20261212213300-bsky-app-profile-reuters-com-post-3n4isgzizlp27",
+      "timestamp": "2026-12-12T21:33:00.061Z",
+      "tracker": "yemen-conflict",
+      "title": "Yemen's Houthis claim attacks on Jeddah port, Saudi oil pipeline reut.rs/3Y6WuKR",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4isgzizlp27",
+      "source": "bsky:reuters.com",
+      "sourceTier": 2,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "heavy",
+      "geo": {
         "lat": 21.49,
         "lon": 39.19,
         "place": "Jeddah",
         "method": "gazetteer"
       }
+    },
+    {
+      "id": "20261212213300-www-france24-com-en-europe-20261212-trump-urges-zelensky-to-",
+      "timestamp": "2026-12-12T21:33:00.061Z",
+      "tracker": "ukraine-war",
+      "title": "Trump claims Putin 'will stop' escalating Ukraine war, urges Zelensky to go to Moscow for talks",
+      "url": "https://www.france24.com/en/europe/20261212-trump-urges-zelensky-to-go-to-moscow-for-talks-claims-putin-will-stop-escalating-ukraine-war",
+      "source": "FRANCE 24",
+      "sourceTier": null,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "heavy",
+      "resolved": true
+    },
+    {
+      "id": "20261212213300-www-france24-com-en-middle-east-20261212-iran-s-mojtaba-kham",
+      "timestamp": "2026-12-12T21:33:00.061Z",
+      "tracker": "iran-conflict",
+      "title": "Iran's Mojtaba Khamenei declines title of top religious authority",
+      "url": "https://www.france24.com/en/middle-east/20261212-iran-s-mojtaba-khamenei-declines-title-of-top-religious-authority",
+      "source": "FRANCE 24",
+      "sourceTier": null,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "heavy",
+      "resolved": true
+    },
+    {
+      "id": "20261212213300-www-theguardian-com-us-news-2026-dec-12-trump-zelenskyy-phon",
+      "timestamp": "2026-12-12T21:33:00.061Z",
+      "tracker": "ukraine-war",
+      "title": "Trump raises voice at Zelenskyy and urges trip to Moscow in tense phone call, FT reports",
+      "url": "https://www.theguardian.com/us-news/2026/dec/12/trump-zelenskyy-phone-call-ukraine-russia",
+      "source": "Oliver Milman",
+      "sourceTier": null,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "heavy",
+      "resolved": true
     },
     {
       "id": "20261212204241-bsky-app-profile-theintercept-com-post-3n4iqvlxguc2c",
@@ -882,90 +962,6 @@
       "feedOrigin": "rss",
       "scanType": "heavy",
       "resolved": true
-    },
-    {
-      "id": "20261211221846-bsky-app-profile-aljazeera-com-post-3n4gfcf2tmd2v",
-      "timestamp": "2026-12-11T22:18:46.307Z",
-      "tracker": "russia",
-      "title": "Putin and Zelenskyy support proposal for Russia-Ukraine holiday ceasefire https://aje.news/16ogeu",
-      "url": "https://bsky.app/profile/aljazeera.com/post/3n4gfcf2tmd2v",
-      "source": "bsky:aljazeera.com",
-      "sourceTier": 2,
-      "score": 0.953,
-      "severity": "critical",
-      "decision": "update",
-      "feedOrigin": "bluesky",
-      "scanType": "light",
-      "geo": {
-        "lat": 61.5,
-        "lon": 105.3,
-        "place": "Russia",
-        "method": "gazetteer"
-      }
-    },
-    {
-      "id": "20261211213336-bsky-app-profile-apnews-com-post-3n4gdkkf6vp2f",
-      "timestamp": "2026-12-11T21:33:36.549Z",
-      "tracker": "trump-presidencies",
-      "title": "The Supreme Court will weigh whether President Trump can keep his chosen federal prosecutors in office without Senate approval.",
-      "url": "https://bsky.app/profile/apnews.com/post/3n4gdkkf6vp2f",
-      "source": "bsky:apnews.com",
-      "sourceTier": 2,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "bluesky",
-      "scanType": "heavy",
-      "resolved": true
-    },
-    {
-      "id": "20261211213336-www-aljazeera-com-sports-2026-12-11-netflix-wins-us-broadcas",
-      "timestamp": "2026-12-11T21:33:36.549Z",
-      "tracker": "world-cup-2026",
-      "title": "Netflix wins US broadcasting rights for men’s World Cup as Fox loses deal",
-      "url": "https://www.aljazeera.com/sports/2026/12/11/netflix-wins-us-broadcasting-rights-for-world-cup-as-fox-loses-deal?traffic_source=rss",
-      "source": "",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy"
-    },
-    {
-      "id": "20261211213336-bsky-app-profile-reuters-com-post-3n4g75qauhr2m",
-      "timestamp": "2026-12-11T21:33:36.549Z",
-      "tracker": "somalia-conflict",
-      "title": "Thirteen people die in Somalia after helicopter crash, defence ministry says reut.rs/3Y0MKll",
-      "url": "https://bsky.app/profile/reuters.com/post/3n4g75qauhr2m",
-      "source": "bsky:reuters.com",
-      "sourceTier": 2,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "bluesky",
-      "scanType": "heavy",
-      "geo": {
-        "lat": 5.2,
-        "lon": 46.2,
-        "place": "Somalia",
-        "method": "gazetteer"
-      },
-      "resolved": true
-    },
-    {
-      "id": "20261211213336-www-aljazeera-com-news-2026-12-11-us-dems-make-last-minute-p",
-      "timestamp": "2026-12-11T21:33:36.549Z",
-      "tracker": "iran-conflict",
-      "title": "US Dems make last-minute push to stop Iran war funding in shutdown standoff",
-      "url": "https://www.aljazeera.com/news/2026/12/11/us-dems-make-last-minute-push-to-stop-iran-war-funding-in-shutdown-standoff?traffic_source=rss",
-      "source": "",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy"
     }
   ]
 }
