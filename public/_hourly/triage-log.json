@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T23:42:57.430Z",
+  "lastPruned": "2026-12-12T23:56:51.075Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -89975,6 +89975,86 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.53)",
       "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T23:56:51.035Z",
+      "candidate": {
+        "title": "Trump Signs Temporary Spending Bill to Avert Government Shutdown - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQTXpLWUI3UENqV21waUNpN1hTVng0YTdkTXByYVZlOUtDY1F0NzJWYkszWDg4cnNpdXBYVXZHZnpxWHczekhWeEd3TGNYQlMwYjAtdVNnVEJobUoyX2RzRTcwbjNTQ0pPaGhydFU1aTczSmNkNVpSQ3YySGg4MkNhS18zcUNJc2VZWHJySGtKWGxxUmVRWmV0eG5rRXNua3BDZVE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T18:03:49.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T23:56:51.036Z",
+      "candidate": {
+        "title": "13-year-old accused of stomping man to death sparks calls for harsher penalties for children - The Washington Post",
+        "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOekhsMkY1RGNxd0dWcWhxVHVFeG1leWFZM0M0MGNlX08xRGVCclNFcllxRnVnRGtCVUg4NUQ0Y1M5Skl5SkROOHh5Qm14RnpDQWFydzdlMkZEY2phXzVZNUdUM04xWkVDZnF2T3pjdHFzZGJYdlVPamJaUFJoZWJkQkoxR183aU02eTRBOGlBcktMVGE0b21uUGZOSzI2SFkwSE5CNGFyS2MtdzhySVExeG5EUVIzUDRXdi1GNERoTEF3SnpJelRJ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T18:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched iran on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T23:56:51.037Z",
+      "candidate": {
+        "title": "Belgium government collapses, PM resigns after budget talks fail - France 24",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOaDhRM1N4OTFzTFN5Z1E5eWJmeVpMeUw4ZURlbVk1eUtsTURocnVJQ21reHVCTkUtNnRLVHM2U0pHMmd6Z3hRTmxLYkNib1FDV2RfV1J3NW96bjJtS2dDbE5nb0w5aWVMUUo5QjlyeEhTdEY0QVdSRVRtYUh0Y095aGZRM3VySkNBSFRNaUgyTV8tbWU1LU9rSTQ2UWMyNGI4RkJ3cWRlOWR2YlE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T15:04:37.000Z",
+        "matchedTracker": "france",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 46.2,
+          "lon": 2.2,
+          "place": "France",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T23:56:51.039Z",
+      "candidate": {
+        "title": "Morena presenta a coordinadores locales de la CdMx rumbo a las Elecciones 2027 | EN VIVO hoy 12 de diciembre - MILENIO",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNX25uTG9EaEJBaGl4Y1hEaFJKU21pVmU2WkZZb0N6OXpqdzY0VjlYTktmcVdLYXJ6a0VtNXFYMUE2R1ctZ1cxODhVeTlKbzRJdjdvWHRDaWJ6UVhfc0s4Ym5xWkY0V0dTNk5rUzRuSWxpV2hid0I2cnc0ZTRtZDIzc2d0T0xWUmV2eTQwWXFnMlBCbHQtLXZoUEpWekRPaUhpX2hZ0gGjAUFVX3lxTFBrOEVxaXY4ZXVVTnRSV2c1aXdjMllxR0xyN1V4VEZqMG9hUlJDQ1NxcUs3ZVFQODQ1VU5CTjJHUHA4M2htYS1icWowMXJrT2pnSkNudW5DNUxSWlRnNnZoUk9Ldk9YdERxa0ZVSFlEdDAxalhhd0tCLXdxLU82Nkg2QWZEX1dQRGpaSjU3bFF6cmFHTW05S19JYzdEVXA3ZHJvVlE?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T22:57:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 19.43,
+          "lon": -99.14,
+          "place": "CDMX",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched cdmx on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
       "model": null,
       "scanType": "light"
     }
