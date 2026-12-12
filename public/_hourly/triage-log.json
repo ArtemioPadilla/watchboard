@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T06:52:26.520Z",
+  "lastPruned": "2026-12-12T07:03:15.240Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -74142,6 +74142,109 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-12T07:03:15.214Z",
+      "candidate": {
+        "title": "India’s Modi arrives in Canada with a trade deal in sight 2 years after diplomatic expulsions - AP News",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNRHJNS0VWQ3NSY1BBYS10NHp2NER2UjVueEVUWTU3dDlZdkNIV0o4T3BKT2hBY0I5UGFYdTBoN1F5cDdCd1VUOXVlTEFqQXVVY3pfLWFXUjdJRkJoTGhCREFocEZjYV9ZdEZabUZPeHpvVHo5dm1QZjdnVWFROWNXQUNLMVlYVmpWWEg1a2VTdXM5a1BY?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T03:08:00.000Z",
+        "matchedTracker": "india",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.79)",
+      "confidence": 0.7925,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T07:03:15.216Z",
+      "candidate": {
+        "title": "Ron Howard testifies in Congress why 'Andy Griffith Show' wouldn’t film in America today - KOMO",
+        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQandWTU1KZTd4c2pIaWFqX0N1Snkzc2dyUFdFcGtXOWtZS2JyeHkxaThHWUdfNXVfSkhIaG9hSG1iSlBJQi1odUVTMVNUR0dXNjhqWmkxanVDaDlrQ2lOLUZSMS01emdvTV9CT1AtMWJMVnZjT0w5SEhqMUZBWWNvdUc0bGdFNEJHZ2tyUUkxR3RKWEt2eVZtQ2FfaWhReU5GcURBN19IeU4yWEM0YkFjN2lPRmYzLTU5TE14UEdKcmg4WHc?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T00:39:46.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched uap-disclosure on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T07:03:15.217Z",
+      "candidate": {
+        "title": "Insight: Security fears, then hostage-taking: Barrick’s dashed dream of mining riches in Pakistan reut.rs/49fypUM",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4hdiywif32y",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T07:00:42.000Z",
+        "matchedTracker": "afghanistan-pakistan-war",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 30.4,
+          "lon": 69.3,
+          "place": "Pakistan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T07:03:15.218Z",
+      "candidate": {
+        "title": "Yo-Yo Ma played a surprise concert on the University of Michigan campus.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4hdidnzof25",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-12T07:00:19.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 42.75,
+          "lon": -84.55,
+          "place": "Michigan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T07:03:15.218Z",
+      "candidate": {
+        "title": "Puigdemont returns to Catalonia. Can he revive its independence push? https://aje.news/9350n4",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4hdhwppkh2v",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-12T07:00:06.048Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
