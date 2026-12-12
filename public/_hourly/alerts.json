@@ -1,8 +1,48 @@
 {
   "version": 1,
-  "generated": "2026-12-12T16:42:49.750Z",
+  "generated": "2026-12-12T16:57:40.279Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261212165740-bsky-app-profile-reuters-com-post-3n4iegxz2qv2n",
+      "timestamp": "2026-12-12T16:57:40.180Z",
+      "tracker": "yemen-conflict",
+      "title": "Houthi-run media says 55 killed in Saudi strikes on Yemen's Saada reut.rs/3VmYBcM",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4iegxz2qv2n",
+      "source": "bsky:reuters.com",
+      "sourceTier": 2,
+      "score": 0.954,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "light",
+      "geo": {
+        "lat": 16.9402,
+        "lon": 43.7729,
+        "place": "Saada",
+        "method": "gazetteer"
+      }
+    },
+    {
+      "id": "20261212165738-news-google-com-rss-articles-CBMivAFBVV95cUxPejM5ZXEweEVCZTQ",
+      "timestamp": "2026-12-12T16:57:38.665Z",
+      "tracker": "israel-palestine",
+      "title": "Palestinian basketball player among 10 killed in Israeli strikes in Gaza - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPejM5ZXEweEVCZTQtQXhlZ2o0ZmpjeUhSUlZWeGh6aGtjLVJKTldZeWdWZE9yTGE3T0lVOE54UC00WlkwbThzRFhyNENnb29kODFuT1NraXJUZzkyRGtxZGNTbHZlWmdhZ3djN1dmWkxKQ2pod0M0d0tuWUZoYVB1NndPck1nNlctQWpPcGtNU2hMLUZSNDE1NTE1Rmdnb0Mwb29lb0cxU1hwb2xjZWRwTXF0RkY0Y0J3LTVORw?oc=5",
+      "source": "google-news-en",
+      "sourceTier": 2,
+      "score": 0.955,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "light",
+      "geo": {
+        "lat": 31.51,
+        "lon": 34.47,
+        "place": "Gaza",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261212162326-www-middleeasteye-net-live-blog-live-blog-update-yemens-coas",
       "timestamp": "2026-12-12T16:23:26.907Z",
@@ -925,46 +965,6 @@
       "feedOrigin": "rss",
       "scanType": "heavy",
       "resolved": true
-    },
-    {
-      "id": "20261211173055-news-google-com-rss-articles-CBMimwFBVV95cUxOTzhQckE4V0lnOWY",
-      "timestamp": "2026-12-11T17:30:55.205Z",
-      "tracker": "ukraine",
-      "title": "Russian strike on Ukraine bus kills 20 as senior general dies in Kyiv car bombing - The Guardian",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTzhQckE4V0lnOWY3UjhNS1dfRzE5U1pObTFyQUpWdEw3UXRYcFU1c1VpTTZOYWJrWkZpLUJNMlY0Y3M5MFhHeEljeHVHVmM4T0Z0bmp0Uy1rQnBOdm5wajc0S2t0ajJsbEkwTmNMRVAzWnR4cERKdFFJUnVveVFCbXBxeVVPalMxanhPNEhnS0kzZ3pPUER4LXZFUQ?oc=5",
-      "source": "google-news-en",
-      "sourceTier": 2,
-      "score": 0.953,
-      "severity": "critical",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "light",
-      "geo": {
-        "lat": 50.45,
-        "lon": 30.52,
-        "place": "Kyiv",
-        "method": "gazetteer"
-      }
-    },
-    {
-      "id": "20261211171805-news-google-com-rss-articles-CBMiuAFBVV95cUxPSUE2QzZ3dUpmeFp",
-      "timestamp": "2026-12-11T17:18:05.705Z",
-      "tracker": "ukraine",
-      "title": "Brigadier general, two other Ukrainian officers killed in Kyiv car blast - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSUE2QzZ3dUpmeFpla19nUDhHTHlYaVhndS1vSi1PeXFubUxJT1hMeWVtUWRFMnl4aVNTYmtFTFZXSlpRSVAtcWVFQ216WHNpVHdzcl9WTk1YMmtreXoza2p2Y3BUV3pyalFYcmIxdHhUN202Y08xUmh1NXRIZVZFbzZlN1dTVnFxQ1Bvc3dUTUtyaGdqXzJOSVd2WWtWNUoxaWFNTnAxaTdwdmJqZVJ0UU5jUWc5T3NW?oc=5",
-      "source": "google-news-en",
-      "sourceTier": 2,
-      "score": 0.953,
-      "severity": "critical",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "light",
-      "geo": {
-        "lat": 50.45,
-        "lon": 30.52,
-        "place": "Kyiv",
-        "method": "gazetteer"
-      }
     }
   ]
 }
