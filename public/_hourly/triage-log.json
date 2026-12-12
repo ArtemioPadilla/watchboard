@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T03:37:15.957Z",
+  "lastPruned": "2026-12-12T03:49:34.547Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -71676,6 +71676,46 @@
       "decision": "discard",
       "reason": "matched hungary-transition on a single token — no substance (score 0.26)",
       "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T03:49:34.474Z",
+      "candidate": {
+        "title": "Britney Spears cheekily shades Justin Timberlake doc with pointed memoir excerpt - Yahoo",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTmZKempzWm5MMExHRkl2OVh2ZkFtcm5pb1JyWUhGVDBFcjd3ek5VbHB0TENRY1BWWFlvWjctai1uc2xSN0pYQ2FYUG5BcmRLb2JoMTB3QkZ5cnVoRkpCdlRTTnlHd205T0h3VmREa2M1NEFKb3Zkd0lCenZ5bXhWX1dVNzZIS1BuUjRobHgtNnZMeXk1dFpQTi1uWlFvMVN0eVdPTFR2NFdfMFE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T23:34:39.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T03:49:34.476Z",
+      "candidate": {
+        "title": "Egypt gains access to $2.3 billion after IMF completes final reviews reut.rs/4AGeB8O",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4gychfu7r27",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T03:40:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 26.8,
+          "lon": 30.8,
+          "place": "Egypt",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched egypt on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
       "model": null,
       "scanType": "light"
     }
