@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T04:35:52.783Z",
+  "lastPruned": "2026-12-12T04:48:27.649Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -72098,6 +72098,69 @@
       "decision": "discard",
       "reason": "matched mexico on a single token — no substance (score 0.26)",
       "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T04:48:27.610Z",
+      "candidate": {
+        "title": "New SoHo mural by André Trenier honors Jacky Liang, chef killed in subway attack - ABC7 New York",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9KdHZwbXRpLWNPb3Z2MV9TeXk3M1ZWWnRJdklVSjRkbnNHWW5tcFRWckF6ZmtzazdTeGx1SFpYamV6dVczRnllTEI4d1JOMEhBT2FEYnU4dm12cVZxcENtLVJLV0c5Rk9RRHNnZWVfX2lfZEs5a253N1dPT0h1c0U?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T00:27:39.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T04:48:27.612Z",
+      "candidate": {
+        "title": "Daniel Ortega, presidente de Nicaragua, está grave de salud y hospitalizado - El Financiero",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPajBPbUwySllldzdZdldkNVZXX0NROTNkekRpa24wTTZoS19kd3hUMXlBVWhBNU1FZHctRkdkbDc3bWhMZU50dUZROWk5VDFJZTlxNHZjTGZKLUpyRmItcXVDdFQwd2Y2Y0ZHeFBEckswZXJvMkV5UTJheFdOdUNfN2VacGgzZ2Rwanpka1h5RHFLcDlnWndla292N25KTjNBNndQY1RCYlBvZXhwZEkzQnYyNlFfZGRqYV9nMUJjcHE?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T02:19:00.000Z",
+        "matchedTracker": "nicaragua-ortega-crisis",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5296666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T04:48:27.615Z",
+      "candidate": {
+        "title": "IMF clears $1.2 billion for Pakistan reut.rs/4l9DK7g",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4h3no376o27",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T04:40:08.000Z",
+        "matchedTracker": "pakistan",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 30.4,
+          "lon": 69.3,
+          "place": "Pakistan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
       "model": null,
       "scanType": "light"
     }
