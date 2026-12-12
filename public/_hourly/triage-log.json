@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T13:29:56.630Z",
+  "lastPruned": "2026-12-12T13:43:06.690Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -77503,6 +77503,74 @@
       "decision": "discard",
       "reason": "low score (0.00)",
       "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T13:43:06.651Z",
+      "candidate": {
+        "title": "Por qué el kilo de jitomate llegó a los 100 pesos y cuándo se espera que baje de precio - Infobae",
+        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNcVRERXQteW1ONmkxNjYycmk0RHc5NW5PMGhpMkt1NFZLemtkU0lONEVDbl90c1JhU1hhcS1OdTl6TndObWE2ci16bHNhT1Qya2hrVUczVjVKc2taMUgwZ21nS0tWMjJuVmExcDgtbVRwbm54NUY1SXhnNC13YW1TYU5yUnJvVEtiTUs5MlF2OFBpakFKVXo1WkRrSzhVUnB4Qm1yN2RYS0JKUGRFWG4yX255c1BWTElaOGdCQVJKakdvTUNjUkU5bEZR0gHkAUFVX3lxTE56QzhSR1hZNmdvekkxdkR0dWlKTDFTS25VVE5UblN2YzVOQ1FrcWRfc2pBVGgtQ2V6a1E0WE1feXctNEI1cUFEY2U5M3VMeV9ObjFYb1B0ZUVodzB6RE1XNzhwc2gyaUhjQUJUNEphVDlWQlFXTVFqaUd4UVJnLXNHUTdOR2ZTTUVEZmxlT0poTHk3ZW5LdEptYmxRd3VtWVZwYllJWG8tOTFIeGRUbjhIZ0xGbjlRTEtDejBNYWNZenBrV2p5eEdCeEg3cG9EbzAyUmlUSWRtTjJ1RWw2YS1wd2NnOA?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T01:32:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ecuador-narco-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T13:43:06.653Z",
+      "candidate": {
+        "title": "J&J blood cancer drug combo shrank cancer in all patients in small study reut.rs/49U12XC",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4hztc4ju32y",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T13:40:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched cancer-breakthroughs on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T13:43:06.655Z",
+      "candidate": {
+        "title": "‘Why have they cut aid?’ Hungry Yemenis struggle to feed families amid war https://aje.news/zfo371",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4hzbbs7ai2c",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-12T13:30:04.946Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched yemen-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T13:43:06.656Z",
+      "candidate": {
+        "title": "JUST IN - Serbia blasts toll rises to 11 dead, more than 1,600 injured: govt",
+        "url": "https://t.me/insiderpaper/46507",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-12T13:39:09.000Z",
+        "matchedTracker": "papua-riots-2026",
+        "feedOrigin": "telegram",
+        "sourceTier": 3
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.57)",
+      "confidence": 0.5686666666666667,
       "model": null,
       "scanType": "light"
     }
