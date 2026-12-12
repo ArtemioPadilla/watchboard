@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T09:43:04.968Z",
+  "lastPruned": "2026-12-12T09:57:16.902Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -75126,6 +75126,46 @@
       },
       "decision": "discard",
       "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T09:57:16.861Z",
+      "candidate": {
+        "title": "Galp warns Portugal's windfall tax gives Spanish refiners an edge reut.rs/4BzLhRL",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4hmxwa3nm27",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T09:50:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T09:57:16.863Z",
+      "candidate": {
+        "title": "Carles Puigdemont, who led Catalonia’s failed bid for independence from Spain nearly a decade ago, returned home.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4hmm7xsha2r",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-12T09:43:33.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.5,
+          "lon": -3.7,
+          "place": "Spain",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched covid-pandemic on a single token — no substance (score 0.26)",
       "confidence": 0.2638333333333333,
       "model": null,
       "scanType": "light"
