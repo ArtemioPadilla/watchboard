@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T15:42:51.449Z",
+  "lastPruned": "2026-12-12T15:57:55.952Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -79909,6 +79909,80 @@
       "decision": "discard",
       "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.28)",
       "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T15:57:55.907Z",
+      "candidate": {
+        "title": "Serbia explosion survivor describes waking to screams as blasts rocked homes",
+        "url": "https://www.bbc.co.uk/news/articles/crjeqjz25z27o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-12T15:35:50.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T15:57:55.910Z",
+      "candidate": {
+        "title": "Nicky Hilton's $54 lobster salad gripe backfired. Now nannies are showing off private chefs and chauffeurs - Fortune",
+        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPb1VHT0F2MEpyb3E4N1JEb1psUG8zX3A2V19uejZPQlIxM1doeFZacWtkWWJ2bmI0SnJBYzFERVhnUWdMUW9aNzg4Mm1ZU3NHcFBSNnF3Q3pmckttTHJEVWlIbTJtT293a3hObTNhaUZPYVFza0dyazdnVjdUZFlVU0RMcE8?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T11:28:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T15:57:55.911Z",
+      "candidate": {
+        "title": "Don McLean and Bob Dylan Ended Alleged 'Feud' Years Before 'American Pie' Singer's Death at 81, Source Says - Yahoo Lifestyle Canada",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1YTENsMF9nX3hfU3A3Ujl4dGhjMTNHaWEyUV9MbWxzd0tWemtGMzREa3MtZWE1WU55Vnlybl9CN0JzV2FZQkZZVnBHaHlLYjlNV1d2Ym5vWWN3RWhTNUI4OGw4RmhNakZPdkpQT3Rlal9aZ1ltbmM4?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T19:47:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched argentina on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T15:57:55.912Z",
+      "candidate": {
+        "title": "Se estrena gobierno de Eisenkot con ataques a Gaza; dejan 10 muertos - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5NNnJJTHRCUzV6X0c5RlZDeUZicVFvZGNCeTVSVjdUSk1HeHB3dVRRbmNNdjdmVXlKbEh4enktNTZXSzlWbTREbC1UcVg2aHBCaWdya3Z0UHIxdjc4bkl0QThB?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T10:00:00.000Z",
+        "matchedTracker": "gaza-war",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.51,
+          "lon": 34.47,
+          "place": "Gaza",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
       "model": null,
       "scanType": "light"
     }
