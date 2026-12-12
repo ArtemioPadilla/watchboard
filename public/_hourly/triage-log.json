@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T22:57:19.345Z",
+  "lastPruned": "2026-12-12T23:16:17.313Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -89715,6 +89715,40 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-12T23:16:17.282Z",
+      "candidate": {
+        "title": "In the wake of Friday's “targeted attack” by a gunman, leaders of a Milwaukee mosque opened their food bank and moved forward with daily prayers in a push to maintain some normalcy.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4iz4w4cj32d",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-12T23:00:18.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched hormuz-food-security-crisis on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T23:16:17.283Z",
+      "candidate": {
+        "title": "Indo-Canadians in Surrey renew debate over the security and the safety of people who criticise the Indian government.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4iz4jkbxb2k",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-12T23:00:05.360Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
