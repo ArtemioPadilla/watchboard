@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T17:16:15.993Z",
+  "lastPruned": "2026-12-12T17:28:22.609Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -82022,6 +82022,63 @@
           "lat": 31,
           "lon": 34.9,
           "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.24)",
+      "confidence": 0.23716666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T17:28:22.566Z",
+      "candidate": {
+        "title": "Desbordan la Basílica de Guadalupe 8.5 millones de peregrinos; prevén 13 millones para el domingo - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQNW8zMm1sS0s2M3VhQVMzU2E5bmlpQkxYdFFWSHdfOWJ6MWlGbUk1cTltUmJsSnVfMVRoSjU0eEE0RTRqazVUa21ieEdaMEJXNWY1OTlrYmlndVdjQVJfeGdUNF9QbnU5Z1hqX1Vta3QtMExVeGxfakZOOEVsRDRPa19WOGRUV0kySFI2dTlFRVM5WFRWSjluLVFQVXdLQW95X0tuUHZWOEd6SDc1bDFmWlJzSEVHTENxVV82Wml3cU43REQybDRiSkxlOHYyQUN2YzFIeUNsR2Q2YUVnTTBvbkZIUVY3OTlycUE4?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T06:30:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched mexico-us-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T17:28:22.568Z",
+      "candidate": {
+        "title": "ASF denuncia ante FGR a ex funcionarios del INE y empresas proveedoras de ese organismo - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNeEdFRERkNXYxTmstSEw3c3ZIY0l6QjVTb2JJOGUwTGtxU1kxaTI1R0lta1FxMDZQYmwxNk5LNWY2LWFhMjdMTFhWeU1ISEdGaVkydVRMOW5vTHRjTEV2VmE0OGRkX1hIQ2JWMWNqU25NRVY2U1VKb1FmR0FkQzJFZUwzOVVZdER1blB0VHhTVWJZMWVhV1h4NDR3UVU4UkFKbjFoQkpOeUdBbjBiM0s2VW9hUzhnTEtzTHdHZzNlRDVoWVprZFQxZGVVMWJGcE9vbmN3U2pobG4wUQ?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T15:01:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T17:28:22.570Z",
+      "candidate": {
+        "title": "JUST IN - Trump accused Ukraine s Zelenskyy of  obstructing peace efforts  during a tense phone call — FT   @disclosetv",
+        "url": "https://t.me/disclosetv/22404",
+        "source": "tg:disclosetv",
+        "timestamp": "2026-12-12T17:24:01.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": 48.4,
+          "lon": 31.2,
+          "place": "Ukraine",
           "method": "gazetteer"
         }
       },
