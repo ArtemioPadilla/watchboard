@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T10:57:20.800Z",
+  "lastPruned": "2026-12-12T11:16:59.392Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -75470,6 +75470,63 @@
       "decision": "discard",
       "reason": "low score (0.24)",
       "confidence": 0.23616666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T11:16:59.352Z",
+      "candidate": {
+        "title": "\"Él piensa que su misión en la vida es ser primer ministro de Israel\": derrocado y en la oposición, Netanyahu ya trama su regreso - BBC",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5KcnhDTjhVeGxraFctbU9Mb0EzZzFqVnpxd01vZjhBdjdMVEdxTktTVzQ5akZiU2FqdTdqYnZRRFRJQ183VFI2b05oQ19rNVhjWXdvY1ByVHZsenp5?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T04:59:48.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T11:16:59.355Z",
+      "candidate": {
+        "title": "AI upends mathematics as machines tackle problems once reserved for humans reut.rs/4fz8Gdr",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4hrh2tu5y2y",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T11:10:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T11:16:59.356Z",
+      "candidate": {
+        "title": "Milwaukee mosque shooting: Did right-wing rhetoric drive hate? https://aje.news/1r7o17",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4hqv3brrh2u",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-12T11:00:05.581Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
       "model": null,
       "scanType": "light"
     }
