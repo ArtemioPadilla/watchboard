@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-12T16:57:40.279Z",
+  "generated": "2026-12-12T17:16:16.097Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261212171615-bsky-app-profile-apnews-com-post-3n4iezim63h2v",
+      "timestamp": "2026-12-12T17:16:15.953Z",
+      "tracker": "israel-palestine",
+      "title": "A Palestinian baby was delivered alive in an emergency operation after his mother and her husband were killed in an Israeli strike in Gaza, health officials say.",
+      "url": "https://bsky.app/profile/apnews.com/post/3n4iezim63h2v",
+      "source": "bsky:apnews.com",
+      "sourceTier": 2,
+      "score": 0.955,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "light",
+      "geo": {
+        "lat": 31.51,
+        "lon": 34.47,
+        "place": "Gaza",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261212165740-bsky-app-profile-reuters-com-post-3n4iegxz2qv2n",
       "timestamp": "2026-12-12T16:57:40.180Z",
@@ -950,21 +970,6 @@
         "place": "Mexico",
         "method": "gazetteer"
       }
-    },
-    {
-      "id": "20261211173444-g1-globo-com-mundo-noticia-2026-12-11-trump-diz-que-putin-co",
-      "timestamp": "2026-12-11T17:34:44.393Z",
-      "tracker": "ukraine-war",
-      "title": "Trump diz que Putin concordou com dois cessar-fogo de 3 dias nas festas de fim de ano",
-      "url": "https://g1.globo.com/mundo/noticia/2026/12/11/trump-diz-que-putin-concordou-com-dois-cessar-fogo-de-3-dias-nas-festas-de-fim-de-ano.ghtml",
-      "source": "",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "resolved": true
     }
   ]
 }
