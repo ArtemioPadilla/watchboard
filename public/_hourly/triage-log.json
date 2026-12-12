@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T17:42:52.764Z",
+  "lastPruned": "2026-12-12T17:57:42.344Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -83477,6 +83477,103 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-12T17:57:42.299Z",
+      "candidate": {
+        "title": "Trump accuses Zelenskyy of obstructing peace efforts in tense call - Financial Times",
+        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNYms4bFhRMFRrd2Z0Ujcyd2JleVRqOVl0Y1pldUYxcHBvMkVwVTNpLTZuVUZPbml1d0lNUEZWYVliNHBvSFFQWFBrX0lFMGRYUV9FbzVILXJXX0s5azlWSm5GU2pnTHJrWGROdVBZN1F2N0hkUUh3STZGa3dMemlkMTlNa1U?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T17:11:14.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched colombia on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T17:57:42.302Z",
+      "candidate": {
+        "title": "Inés Gómez Mont acumuló millas y millones: Viajó casi 200 veces al extranjero, según la FGR - El Financiero",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPcjRfUDJ1d1NPSVQtcXRzRGV4dHJRY0RaSjQtVEF2T3ZlMUw0Z2RtWlJUOWZHXzlQWmkycF83QXZzZmxBV2hZWUZZMEl6N2dxd1JEOW5lSlF2UmcwVlRxWFoyMDYxNmtxbFdHNUxOMzZ3ZU05cGIyN1lMNVBybW05N0xpSjFlUUZqOXlfbm4tU1VqOEh6Rk1vNm90Sy1TMzZRZ1dYTk5UMTZGczBwa2s3UURDTkticDUzRUZtaUQ1Uno?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T13:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T17:57:42.303Z",
+      "candidate": {
+        "title": "Suspenden a marinos por presunta extorsión a turistas en Cozumel - El Universal",
+        "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNYXdyVnNUcnU0d2tKWFVkc0J6U2Fub1IxMjIxVF8xc0dMa3dGY1hsS0VHcWR0MEk3bHpfY1h0QWRPSW5OMGkyZ1AtSG5fVlZ3THFUa3BubGMtZEZ1eXY4cTFobkpGOEgyNGRfZDY2VWxZdjdlVVFFRURPWmt5N2MxaG1Ub0tFSnNLRjhBNlI4RDRfcjY2Z0YyOEI5aHd3V0x3WlM4SUxDbGV5RHI1NnlSdjhpd3Bsdlk4bTdZaHl1RURqNEFzWlpRTXhmNzctZXgwbTM0b0xZMFhGZ1BsQnJGUlBSWGNjal9JNVHSAf4BQVVfeXFMUHJFcHIxelViSHB6ZjBTUGlOQVFqa004ZHhwZVd5ZkpNeXg0ZGY5LV9xaVI4cXpuSGdmUEFwRzdtbUVrSWpMWUs3ZFE5VlhNZ3JFMmRkVzlueW1vMFVCNUdiTXJSWUFITFlpNldNd2tObW1vaFRiZ2VERllseTgzc2otNy1mdmFwYTdQMDM1QlJpVlV3d3lKOE5fUFM5QTdTZlJPTmtLeHRjWHcyWTUtU2VCUlBkQ3g5YjdaMXZjMFEtNFNXbFdnTnNRY01raVpFdXR1MjJLaDY4Sy0waklWYXR5X0ZXb2c0Vm5GaHZHc0JPMFQxM1lqMG00NkdyS0E?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T17:19:47.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T17:57:42.304Z",
+      "candidate": {
+        "title": "Mexico moves to freeze accounts of governors in corruption probe reut.rs/4gpccXZ",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ihse4ptp2y",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T17:50:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 23.6,
+          "lon": -102.6,
+          "place": "Mexico",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T17:57:42.306Z",
+      "candidate": {
+        "title": "Malaysia's former doubles world champion Soh calls time on career at 28 reut.rs/4la1eZS",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ihjgku7z2m",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T17:45:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 4.83,
+          "lon": 100.62,
+          "place": "Malaysia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched bad-bunny on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
