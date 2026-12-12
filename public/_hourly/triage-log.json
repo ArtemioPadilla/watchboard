@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T04:48:27.649Z",
+  "lastPruned": "2026-12-12T04:58:05.753Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -72161,6 +72161,86 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.53)",
       "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T04:58:05.721Z",
+      "candidate": {
+        "title": "Most data centers planned in Texas ‘have no end-use customer under contract’ - Utility Dive",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOa1VHREpadEF1U1B2Rnlwby1OMjJmVFRjV3d0UTJ0ZTlyaVJNbXAxS2d1SUI0SmNjRlpuNzQ5SkZGSkViOHBxN1c2RGtjUURpaFhEa0R4ZWhRdlA4bk9BTE9OX0oyTk4wVkVqM0NMQUlGV25mS3pDZ2tmSHZWS3dCOUd4Q3hrRUVsLXNIdV9tOFU5Wmk3XzRITzFhQ2hPTFhPZ3JTdUdjTTdFUVIzajZoak1XUQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T18:19:55.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.4,
+          "lon": -99.9,
+          "place": "Texas",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico-us-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T04:58:05.723Z",
+      "candidate": {
+        "title": "Gotye Sues Doechii in $10 Million Lawsuit Over Alleged Unauthorized ‘Anxiety’ Sample - Rolling Stone",
+        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNQlNydlU2aUNKZ0p3bTV0a0hnelVHNEJPeWQtcjBsaGhGYzVSNE5sRE4wY09fVnZtZG4zdUJham02Si14OVlERS1OZUp2el9aSS03WERRX1JsNGdrY05hNDB1YW9iSnY1YzNiRkF3a2tRV1JEZHpVeExlc2JIUGpYYzJ3dzRRZ1pCUUhjQ3ZaV1h1NDdCWWZqT3Vn?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-11T20:57:26.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched papua-riots-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T04:58:05.725Z",
+      "candidate": {
+        "title": "Max Holloway wants title shot, not waiting for Conor McGregor trilogy fight reut.rs/3VLONsW",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4h47n6t7f2n",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T04:50:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T04:58:05.726Z",
+      "candidate": {
+        "title": "BREAKING: Massive explosion rocks explosives factory in Belgrade, Serbia — multiple structures damaged and destroyed  Follow  @insiderpaper",
+        "url": "https://t.me/insiderpaper/46504",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-12T04:51:31.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": 44.81,
+          "lon": 20.46,
+          "place": "Belgrade",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
       "model": null,
       "scanType": "light"
     }
