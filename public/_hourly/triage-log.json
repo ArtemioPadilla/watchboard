@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T05:33:20.225Z",
+  "lastPruned": "2026-12-12T05:45:01.073Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -72423,6 +72423,46 @@
       "decision": "discard",
       "reason": "low score (0.02)",
       "confidence": 0.02375,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T05:45:01.003Z",
+      "candidate": {
+        "title": "Modi kicks off trip to repair Canada ties, boost trade with Toronto mega rally - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNa1o0ZVRCUTF2eEZHZ0VwRzJnWmpEbWFOWExDZUVzbVNOdzNFbWd2ZU9rUjY3NzYwSkFQSWl0Nk9NcjV6amlnYUdwLWhtWXlKQ2dmT3dwZ0U3N1BzcWJ0T3dBNU5feGU4azk2RkhKNFNIVkFaTENxb1hpMnN1aE1kTnM4M3l2SnNCbHBTb0w2RFppN0VDaG84TGRkWlpVS0w3cXZDRVg2cmN4V09QU0txUWdKdjFJN3JJ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T02:12:07.000Z",
+        "matchedTracker": "usmca-trade-rupture",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 43.6532,
+          "lon": -79.3832,
+          "place": "Toronto",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T05:45:01.006Z",
+      "candidate": {
+        "title": "Report: Seattle’s NBA expansion bid unlikely to be finalized until 2027 reut.rs/4CVHwY7",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4h6yxgacw2n",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T05:40:08.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
       "model": null,
       "scanType": "light"
     }
