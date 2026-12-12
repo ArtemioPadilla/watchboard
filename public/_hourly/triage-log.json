@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-12T11:28:43.085Z",
+  "lastPruned": "2026-12-12T11:43:01.006Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -75544,6 +75544,149 @@
       "decision": "discard",
       "reason": "low score (0.02)",
       "confidence": 0.02375,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T11:43:00.957Z",
+      "candidate": {
+        "title": "'It's a catastrophe': Moment blast rips through Serbia explosives factory",
+        "url": "https://www.bbc.co.uk/news/videos/c9772gv4elk3o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-12T11:33:13.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T11:43:00.959Z",
+      "candidate": {
+        "title": "Gaza doctors save baby delivered from mother killed in Israeli air strike",
+        "url": "https://www.bbc.co.uk/news/articles/c6y4jkvm2lkvo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-12T11:25:39.000Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.51,
+          "lon": 34.47,
+          "place": "Gaza",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan alert skipped (same story already alerted) + queued for heavy scan (score 0.95)",
+      "confidence": 0.953,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T11:43:00.961Z",
+      "candidate": {
+        "title": "China summons GM, other US automakers over connected-vehicle security bill reut.rs/49gByDG",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ht4nqxpf26",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T11:40:07.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T11:43:00.963Z",
+      "candidate": {
+        "title": "How does Iran move money when sanctions block access to global banking? Reuters examines the 'trustee' networks operating across borders — and the former death row inmate experts say helped design the system reut.rs/4l9w0C8 ",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4hsvf47f227",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T11:36:03.000Z",
+        "matchedTracker": "iran-conflict",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.32,
+          "lon": 48.67,
+          "place": "Iran",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T11:43:00.964Z",
+      "candidate": {
+        "title": "Naomi Klein and Astra Taylor on the politics of the apocalypse reut.rs/4BwapIZ",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4hsl4lafl2n",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-12T11:30:19.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T11:43:00.965Z",
+      "candidate": {
+        "title": "Ohio State wide receiver Jeremiah Smith has won the Maxwell Award and the Biletnikoff Award.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4hskuo4na2d",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-12T11:30:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 39.96,
+          "lon": -82.99,
+          "place": "Ohio",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched battery-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-12T11:43:00.967Z",
+      "candidate": {
+        "title": "Police officials have called the shooting a 'targeted attack' on the Muslim community in the US state of Wisconsin https://aje.news/0px6bl",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4hskpo5u32u",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-12T11:30:05.434Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched battery-revolution on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
       "model": null,
       "scanType": "light"
     }

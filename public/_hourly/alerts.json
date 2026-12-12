@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-12T11:28:43.181Z",
+  "generated": "2026-12-12T11:43:01.108Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261212114300-www-bbc-co-uk-news-articles-c6y4jkvm2lkvo-at-medium-RSS-at-c",
+      "timestamp": "2026-12-12T11:43:00.959Z",
+      "tracker": "israel-palestine",
+      "title": "Gaza doctors save baby delivered from mother killed in Israeli air strike",
+      "url": "https://www.bbc.co.uk/news/articles/c6y4jkvm2lkvo?at_medium=RSS&at_campaign=rss",
+      "source": "bbc",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "light",
+      "geo": {
+        "lat": 31.51,
+        "lon": 34.47,
+        "place": "Gaza",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261212104250-bsky-app-profile-aljazeera-com-post-3n4hp7gbjzk2a",
       "timestamp": "2026-12-12T10:42:50.679Z",
@@ -969,27 +989,6 @@
       "decision": "update",
       "feedOrigin": "rss",
       "scanType": "heavy",
-      "resolved": true
-    },
-    {
-      "id": "20261211140321-bsky-app-profile-apnews-com-post-3n4fjh6ttxx2v",
-      "timestamp": "2026-12-11T14:03:21.649Z",
-      "tracker": "ukraine-war",
-      "title": "A car bomb in central Kyiv kills four people, including a senior Ukrainian military commander, a security official says.",
-      "url": "https://bsky.app/profile/apnews.com/post/3n4fjh6ttxx2v",
-      "source": "bsky:apnews.com",
-      "sourceTier": 2,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "bluesky",
-      "scanType": "heavy",
-      "geo": {
-        "lat": 50.45,
-        "lon": 30.52,
-        "place": "Kyiv",
-        "method": "gazetteer"
-      },
       "resolved": true
     }
   ]
