@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-13",
+    "title": "Poland Political Crisis Update — Dec 13, 2026",
+    "summary": "Added the 1 December presidential veto of the government's bill on the status of KRS-appointed judges, a further blow to efforts to resolve the judicial dispute. No new court, indictment or foreign-link news was found on the October plot against the prime minister.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-13T14:16:42Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-12",
     "title": "Poland Political Crisis Update — Dec 12, 2026",
     "summary": "Polish police detained a 17-year-old Ukrainian near Warsaw on 8 December as part of the 'Proxy Break' operation against a Russian-run sabotage network, after a 19-year-old was arrested in Kalisz. The SSU attributes the network to the FSB and GRU. No link to the October plot against Tusk has been reported, and no new court or indictment news on that case was found.",
@@ -66,6 +81,20 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-12-11T07:18:10.391Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "title": "Poland Political Crisis Tracker Update — Tue Dec 1, 2026",
+    "summary": "Nawrocki vetoes government bill on the status of judges appointed through the KRS.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-13T14:29:11.231Z",
       "pipeline": "ensure-digests"
     }
   },

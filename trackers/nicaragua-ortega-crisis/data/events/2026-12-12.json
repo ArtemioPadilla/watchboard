@@ -5,8 +5,14 @@
     "title": "El Financiero reports Daniel Ortega hospitalized in grave condition",
     "type": "constitutional",
     "active": true,
-    "detail": "El Financiero reported that Nicaraguan President Daniel Ortega is in grave health and hospitalized. The report was seen via a Google News link that could not be resolved to the original article, and no official Nicaraguan government confirmation or second outlet was found. Treat as an unconfirmed report.",
+    "detail": "Nicaraguan outlets (Divergentes, Nicaragua Investiga, CR Hoy), relayed by El Comercio on Dec 11-12, report that Daniel Ortega suffered a relapse in early December and is under medical care, reportedly at the Hospital Militar in Managua. His last public appearance was Nov 9; he was absent from the Dec 7 La Purísima celebration. Rosario Murillo reportedly handles day-to-day government. There is no official statement or medical bulletin; treat as unconfirmed.",
     "sources": [
+      {
+        "name": "El Comercio (citing Divergentes, Nicaragua Investiga, CR Hoy)",
+        "tier": 2,
+        "url": "https://www.elcomercio.com/actualidad/mundo/daniel-ortega-esta-grave-salud-segun-reportes-medios-nicaraguenses/",
+        "pole": "western"
+      },
       {
         "name": "El Financiero (via Google News)",
         "tier": 4,
@@ -14,11 +20,19 @@
         "pole": "western"
       }
     ],
-    "confidence": "low",
+    "confidence": "medium",
     "eventConfidence": "unverified",
-    "confidenceReason": "Only an aggregator link (tier 4) could be opened; the original El Financiero article could not be resolved and no tier 1-2 source or second independent source confirms it.",
+    "confidenceReason": "One tier-2 outlet relays reports from Nicaraguan outlets citing anonymous sources; no official confirmation or independent second tier-2 source.",
     "status": "unverified",
     "lastUpdated": "2026-12-12",
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.elcomercio.com/actualidad/mundo/daniel-ortega-esta-grave-salud-segun-reportes-medios-nicaraguenses/",
+        "thumbnail": "https://media.elcomercio.com/wp-content/uploads/2026/12/Daniel-Ortega-efe-oki.jpg",
+        "caption": "Daniel Ortega",
+        "source": "El Comercio"
+      }
+    ]
   }
 ]

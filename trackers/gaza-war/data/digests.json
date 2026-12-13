@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-13",
+    "title": "Gaza War Update — Dec 13, 2026",
+    "summary": "Added two previously unfiled strike events: the Dec 7 Sheikh Radwan air strike in Gaza City and the Dec 9 Halawa camp drone strike in Jabalia that killed a six-year-old girl. The Health Ministry now counts 1,749 killed since the October 2025 ceasefire. OCHA's Dec 10 report puts offloaded aid trucks at 394 for Dec 1-7, up 36%.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-13T14:13:54Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-12",
     "title": "Breaking: A Palestinian baby was delivered alive in an emergency operation after his mothe",
     "summary": "A Palestinian baby was delivered alive in an emergency operation after his mother and her husband were killed in an Israeli strike in Gaza, health officials told AP on 12 December 2026.",
@@ -61,6 +76,20 @@
     }
   },
   {
+    "date": "2026-12-09",
+    "title": "Gaza War Tracker Update — Wed Dec 9, 2026",
+    "summary": "An Israeli drone struck a tent camp in Jabalia, northern Gaza, killing Sanaa al-Najjar, 6, and Mohammed Nabhan, 35, as a week-long storm flooded displacement shelters.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-13T14:29:11.189Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-08",
     "title": "Gaza War Tracker Update — Dec 08, 2026",
     "summary": "Searches for Dec 2, 4, 5, 7 and 8 found no reporting that could be confirmed by two independent sources, so no new events were added and the gap days stay empty. The latest confirmed items remain the Dec 3 UNRWA dismissals and the Dec 6 IDF/Shin Bet claim of a strike on a senior Hamas member. Coverage found for late November showed Hamas calling for a genuine ceasefire and restating its commitment to disarm while Israel continues near-daily strikes.",
@@ -70,6 +99,20 @@
       "model": "claude",
       "generatedAt": "2026-12-08T03:26:25.425Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "title": "Gaza War Tracker Update — Mon Dec 7, 2026",
+    "summary": "Israeli air strike in Gaza City's Sheikh Radwan kills at least two Palestinians.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-13T14:29:11.189Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -708,49 +751,6 @@
       "model": "claude",
       "generatedAt": "2026-10-22T16:20:37.657Z",
       "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-21",
-    "title": "Gaza War Update — Oct 21, 2026",
-    "summary": "Gaza's Health Ministry reported 1,534 killed and 5,486 injured since the Oct 2025 ceasefire, up from 1,511 killed on Oct 18, with 7 deaths and 24 injuries in the latest 24 hours and 841 bodies recovered. No other verifiable new incidents were found for Oct 19-21; the figure rests on a single report.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-21T18:31:52.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-20",
-    "title": "Gaza War Tracker Update — Tue Oct 20, 2026",
-    "summary": "Israeli Strikes Kill Seven Across Gaza; IDF Says It Killed Senior Hamas Security Official.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-10-23T18:41:19.560Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-10-19",
-    "title": "Gaza War Update — Oct 19, 2026",
-    "summary": "No new verifiable incidents were found for Oct 17-19 beyond the Health Ministry figures already recorded (74,469 killed cumulatively; 1,511 killed and 5,375 injured since the Oct 2025 ceasefire). The most recent corroborated strike report remains the Oct 15 Gaza City strike that killed a woman and wounded two. No event files, map entries or other sections were changed.",
-    "sectionsUpdated": [
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-19T19:46:35.000Z",
-      "pipeline": "update-data"
     }
   }
 ]

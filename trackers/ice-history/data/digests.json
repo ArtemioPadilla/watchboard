@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-13",
+    "title": "ICE History Tracker Update — Dec 13, 2026",
+    "summary": "Added the Dec 4 shooting of a Honduran man by an ICE officer in San Antonio, per NBC News. ICE says he fled and fought an officer; witnesses dispute that. The event is marked unverified because it rests on one Tier-2 source.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-13T14:14:33Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-12",
     "title": "ICE History Tracker Update — Dec 12, 2026",
     "summary": "The FY2026 removals KPI moved from a partial July count to the final figure: DHS reports 483,200 removals, the highest on record, up 9% from FY2025. DHS also reported 491,000+ arrests for the year. Experts note the release lacked criminal-history breakdowns and fell short of the 1 million/year goal.",
@@ -11,6 +25,20 @@
       "model": "claude",
       "generatedAt": "2026-12-12T14:12:25Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-04",
+    "title": "ICE History Tracker Update — Fri Dec 4, 2026",
+    "summary": "An ICE officer shot Jose Marcos Izaguirre, 48, at the Redondo Place shopping center in San Antonio, Texas, after a vehicle stop.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-13T14:29:11.199Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -667,25 +695,6 @@
     "summary": "DHS Announces 'Operation Rotten Apple' Netted 2,197 Arrests Across New York State Over 30 Days.",
     "sectionsUpdated": [
       "events"
-    ]
-  },
-  {
-    "date": "2026-08-31",
-    "title": "ICE History Tracker Update — Mon Aug 31, 2026",
-    "summary": "DHS Calls New York Times Report of ICE Abuse Against Africa-Bound Deportees a 'Hoax'.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-08-30",
-    "title": "ICE History Tracker Update — Sun Aug 30, 2026",
-    "summary": "Corrected the timeline of the Milo Yiannopoulos case: he was arrested by ICE on Aug 27 at Louis Armstrong New Orleans Airport and deported to the UK on Aug 28 (previously misdated as a single Aug 29 event); the two dates now have separate, properly-sourced entries. Added a new KPI for the July 2026 ICE arrest total of 49,571 — the highest single-month total of Trump's second term — and two new map points covering the arrest/deportation locations in Louisiana. No new events found for the Aug 23 and Aug 30 gap days after multi-source searches.",
-    "sectionsUpdated": [
-      "events",
-      "kpis",
-      "mapPoints",
-      "meta"
     ]
   }
 ]

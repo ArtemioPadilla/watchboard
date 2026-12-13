@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-13",
+    "title": "Ebola Outbreak Update — Dec 13, 2026",
+    "summary": "ECDC's 10 December update puts the DRC at 12,956 confirmed cases and 6,445 deaths as of 9 December, with 472 cases and 283 deaths added since 3 December. Ituri holds 8,491 cases and 4,032 deaths. Contact follow-up stood at 81.6% and 69 of 178 health zones across eight provinces are affected. Nigeria was declared Ebola-free on 7 December; Kenya's countdown ends 23 December.",
+    "sectionsUpdated": [
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-13T14:13:45Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-12",
     "title": "Ebola Outbreak Update — Dec 12, 2026",
     "summary": "CDC data through 4 December, reported 8 December, put DRC confirmed cases at 12,668 and deaths at 6,289, above ECDC's 1 December figures. Eight DRC provinces have confirmed cases. WHO said fighting in Ituri and North Kivu continues to hamper the response. No new events were filed; this week's incidents were already recorded.",
@@ -736,22 +750,6 @@
       "model": "claude",
       "generatedAt": "2026-10-18T17:13:53.000Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-17",
-    "title": "Breaking: DRC Ebola outbreak tops 9,235 confirmed cases, CDC reports",
-    "summary": "DRC Ebola outbreak tops 9,235 confirmed cases, CDC reports",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-17T14:42:30.089Z",
-      "pipeline": "hourly-scan"
     }
   }
 ]

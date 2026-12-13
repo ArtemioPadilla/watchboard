@@ -1,5 +1,33 @@
 [
   {
+    "date": "2026-12-13",
+    "title": "Cancer Breakthroughs Tracker Update — Dec 13, 2026",
+    "summary": "Added six FDA oncology approvals missing from the tracker: giredestrant with everolimus (Nov 16), neladalkib (Nov 17), adjuvant giredestrant (Nov 23), bezuclastinib plus sunitinib for GIST (Nov 24), tirabrutinib for primary CNS lymphoma (Dec 3) and teclistamab and talquetamab myeloma approvals (Dec 10). No final FDA decision on Galleri was found.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-13T14:12:40Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Cancer Breakthroughs Tracker Update — Thu Dec 10, 2026",
+    "summary": "FDA Approves Teclistamab Monotherapy and Talquetamab Combinations in Relapsed Myeloma.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-13T14:29:11.173Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-06",
     "title": "Cancer Breakthroughs Tracker Update — Dec 06, 2026",
     "summary": "No new verified developments were added. Searches surfaced possible late-November FDA oncology approvals (e.g. giredestrant, bezuclastinib, neladalkib) but dates and primary article URLs could not be confirmed with two sources, so no events were written.",
@@ -9,6 +37,20 @@
       "model": "claude",
       "generatedAt": "2026-12-06T21:43:29.000Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Cancer Breakthroughs Tracker Update — Thu Dec 3, 2026",
+    "summary": "The FDA listed an accelerated approval dated December 3, 2026 for tirabrutinib (Velexbru) in primary central nervous system lymphoma.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-13T14:29:11.173Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -23,6 +65,62 @@
       "model": "claude",
       "generatedAt": "2026-11-27T22:35:57.000Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-11-24",
+    "title": "Cancer Breakthroughs Tracker Update — Tue Nov 24, 2026",
+    "summary": "Bezuclastinib with sunitinib was approved for advanced GIST previously treated with imatinib.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-13T14:29:11.173Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-11-23",
+    "title": "Cancer Breakthroughs Tracker Update — Mon Nov 23, 2026",
+    "summary": "Giredestrant was approved as adjuvant treatment for ER-positive, HER2-negative stage I-III breast cancer at intermediate to high recurrence risk.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-13T14:29:11.173Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-11-17",
+    "title": "Cancer Breakthroughs Tracker Update — Tue Nov 17, 2026",
+    "summary": "Neladalkib received accelerated approval for previously treated ALK-positive NSCLC.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-13T14:29:11.173Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-11-16",
+    "title": "Cancer Breakthroughs Tracker Update — Mon Nov 16, 2026",
+    "summary": "Giredestrant (Wilserdly) with everolimus was approved for ESR1-mutated, ER-positive, HER2-negative locally advanced or metastatic breast cancer.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-13T14:29:11.173Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -494,72 +592,5 @@
       "meta"
     ],
     "source": "daily"
-  },
-  {
-    "date": "2026-05-28",
-    "title": "Cancer Breakthroughs Tracker Update — Thu May 28, 2026",
-    "summary": "AACR Editors' Picks: CAR-T Therapy Advances and Neuron-Tumor Crosstalk in Pancreatic Cancer Highlighted. NEJM Publishes ASCENT-03: Sacituzumab Govitecan Improves PFS in PD-1-Ineligible Advanced TNBC.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-05-27",
-    "title": "Cancer Breakthroughs Tracker Update — Wed May 27, 2026",
-    "summary": "FDA Approves Decnupaz (Pivekimab Sunirine) for Rare Blood Cancer BPDCN — 15th Oncology Approval of 2026.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-05-22",
-    "title": "Cancer Breakthroughs Update — May 22, 2026",
-    "summary": "Two landmark FDA approvals on May 15 reshaped the cancer treatment landscape: Enhertu (T-DXd) became the first antibody-drug conjugate approved for early-stage curative-intent HER2+ breast cancer in both neoadjuvant and adjuvant settings, while atezolizumab (Tecentriq) became the first immunotherapy selected by liquid biopsy, approved for ctDNA-positive muscle-invasive bladder cancer after cystectomy. ASCO 2026 released its full embargo of 7,000+ abstracts on May 21 — the largest in the meeting's history — unveiling Phase 3 data from BREAKWATER (BRAF V600E colorectal), VIKTORIA-1 (PIK3CA breast), and EV-302 (bladder perioperative). Olverembatinib + blinatumomab data from Ascentage Pharma showed 91.3% complete cytogenetic response in relapsed CML at ASCO. The plenary daraxonrasib Phase 3 pancreatic cancer readout is scheduled for May 31.",
-    "sectionsUpdated": [
-      "events",
-      "kpis",
-      "mapPoints",
-      "econ",
-      "meta"
-    ],
-    "source": "daily"
-  },
-  {
-    "date": "2026-05-21",
-    "title": "Cancer Breakthroughs Tracker Update — Thu May 21, 2026",
-    "summary": "ASCO 2026 Lifts Embargo on 7,000+ Abstracts — BREAKWATER, VIKTORIA-1, EV-302 Phase 3 Data Unlocked.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-05-15",
-    "title": "Cancer Breakthroughs Update — May 15, 2026",
-    "summary": "The FDA approved sonrotoclax (Beqalzi) on May 13 as the first BCL-2 inhibitor specifically targeting relapsed/refractory mantle cell lymphoma after BTK inhibitor failure, with 52% overall response rate and 15.8-month median duration of response in 103 patients — addressing a critical unmet need in BTK-resistant MCL. On May 8, Bizengri (zenocutuzumab) received accelerated approval for NRG1 fusion-positive bile duct cancer, extending the bispecific HER2/HER3 antibody's pan-tumor reach to three NRG1+ cancer types. The FDA also granted Breakthrough Therapy Designation to emiltatug ledadotin (ADC) for adenoid cystic carcinoma on May 12 — one of the most promising early targeted therapy candidates for this rare, incurable salivary gland malignancy. Additionally, the liquid biopsy field's resolution section has been updated to reflect the February 2026 NHS-Galleri trial miss (primary endpoint not met), adding context for the ongoing debate over MCED screening readiness. ASCO 2026 full abstracts release on May 21, with daraxonrasib's Phase 3 plenary on May 31.",
-    "sectionsUpdated": [
-      "events",
-      "kpis",
-      "mapPoints",
-      "claims",
-      "timeline",
-      "meta"
-    ],
-    "source": "daily"
-  },
-  {
-    "date": "2026-05-13",
-    "title": "Cancer Breakthroughs Tracker Update — Wed May 13, 2026",
-    "summary": "FDA Approves Sonrotoclax (Beqalzi) for Relapsed/Refractory Mantle Cell Lymphoma — First BCL-2 Inhibitor Approved Specifically for MCL.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-05-12",
-    "title": "Cancer Breakthroughs Tracker Update — Tue May 12, 2026",
-    "summary": "FDA Grants Breakthrough Therapy Designation to Emiltatug Ledadotin for Adenoid Cystic Carcinoma — Rare Salivary Gland Cancer With No Approved Targeted Therapies.",
-    "sectionsUpdated": [
-      "events"
-    ]
   }
 ]

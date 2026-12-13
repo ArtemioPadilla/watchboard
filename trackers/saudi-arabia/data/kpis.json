@@ -2,13 +2,18 @@
   {
     "id": "oil-production",
     "label": "Daily Oil Production (actual)",
-    "value": "6.77M bbl/day",
+    "value": "~9.22M bbl/day (Nov avg)",
     "color": "amber",
-    "source": "OPEC monthly report, Bloomberg, May 13 2026; Hormuz still effectively closed as of Aug 22, 2026",
+    "source": "Bloomberg survey via Energy Connects, Dec 2026",
     "contested": false,
-    "delta": "A Sept 10 drone attack launched from Iraq's Maysan province forced a precautionary shutdown of the East-West pipeline, the kingdom's main Hormuz-bypass route, sending Brent above $108/barrel; Aramco restored the line to full 7M bpd capacity by Sept 15. A renewed Houthi offensive — a Sept 8 multi-province barrage (73 wounded) and a Sept 14 strike on King Khalid Air Base — triggered a 54-strike Saudi-led retaliation on Sept 15, underscoring how fragile export routes remain even as the pipeline itself recovered.",
-    "trend": "up",
-    "lastUpdated": "2026-09-15T18:09:37.000Z"
+    "delta": "Bloomberg survey: Saudi output fell 650,000 bbl/day in November; OPEC's own Oct figure was 10.56M. Houthi attacks continue to target the East-West pipeline route.",
+    "trend": "down",
+    "lastUpdated": "2026-12-13",
+    "deltaDetail": {
+      "value": -650,
+      "direction": "down",
+      "period": "since Oct (thousand bbl/day)"
+    }
   },
   {
     "id": "gdp-2025",
