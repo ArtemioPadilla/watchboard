@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T08:23:15.938Z",
+  "lastPruned": "2026-12-13T08:44:50.939Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -96646,6 +96646,69 @@
       "decision": "discard",
       "reason": "matched papua-riots-2026 on a single token — no substance (score 0.26)",
       "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T08:44:50.891Z",
+      "candidate": {
+        "title": "Carey, Cummins shut out New Zealand as first test ends in draw reut.rs/3VxqtuN",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4jzaokz2n2y",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T08:35:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T08:44:50.893Z",
+      "candidate": {
+        "title": "As Kenya grapples with youth unemployment and rising living costs, some young people are turning to religion for hope and a sense of belonging. The street party has become one of the outlets for a generation seeking connection and encouragement in difficult times.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4jyxvyevn2f",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-13T08:30:10.000Z",
+        "matchedTracker": "india-youth-uprising",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": -2.3,
+          "lon": 40.9,
+          "place": "Kenya",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T08:44:50.894Z",
+      "candidate": {
+        "title": "Trump says Putin to join G20 via video; Zelenskyy slams Ukraine’s exclusion https://aje.news/175fap",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4jyxrklno2f",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-13T08:30:05.536Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 48.4,
+          "lon": 31.2,
+          "place": "Ukraine",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched chernobyl-disaster on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
       "model": null,
       "scanType": "light"
     }
