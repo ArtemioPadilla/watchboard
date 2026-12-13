@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T20:32:12.184Z",
+  "lastPruned": "2026-12-13T20:42:35.266Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -106914,6 +106914,114 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.57)",
       "confidence": 0.5686666666666667,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T20:42:35.220Z",
+      "candidate": {
+        "title": "Judge blocks Trump’s DC golf course redo in latest setback for the president’s Washington revamp - WTOP News",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQRjh3ejN6OFlTTm9mRFR5d0x2N3BZWUhranhuaU9xN0YzQk1NWUI5aHMzdzlNTTBKclppNE1SNlBMeFp2amZGZ2xQZkxvTV9aVk1DYWU4LThRQ29CTVE1OXVjVGxDSkZXWDI3cUNLNmhULXZLSE5kVE1XVlpnYVc2Mk9kSXR2MzRoYVpNS3lKLXNaMWRzbENLdGl3b1RTYk84RWp5SG1pOUtyV2JEUnNuWS11OGlzVTJqRTNtZzF6dEQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T12:43:15.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T20:42:35.222Z",
+      "candidate": {
+        "title": "Sen. Duckworth says \"a deal can be made\" to bar Pentagon funding for offensive operations in Iran - CBS News",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1rUUNSVzNSX3JYUTlBZEdwQ2pNTWtTNTRPWmV6SUdhY0VsdHJwdXlqV0ZVdkJYcUxpelptYk1IM2tBOXVqVXlnRjhrSGkzWFNidmkyUC1QaUF1ZzFhbE45bGREWjU5WHZDRWlQQlMxakxOd2ZnNEJoOVdCQkU?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T19:02:34.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.32,
+          "lon": 48.67,
+          "place": "Iran",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched iran-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T20:42:35.223Z",
+      "candidate": {
+        "title": "Holiday delivery costs rise due to fuel surcharges and steeper free shipping thresholds - AP News",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPYWxmc3hMWkN1OWNHTWt6M25sNmZ4NUJMeHFGNzZRaFlQTWpyVkZFQ1BDTlBUSGFlRks3alZ6ZDZfZnh6Rm9pSEdGVnlYR0ZqclpjanEzX3lsaWVObzRwS0lHN2tlVmpGX2kySDlfVmdRWE9idUxyS3ktSjl0WDF5dS01T3NuRk1FMDVkMzdaekRyWDZ2?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T14:48:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched hormuz-food-security-crisis on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T20:42:35.224Z",
+      "candidate": {
+        "title": "Video Killers guitarist home burglarized with family inside - ABC News - Breaking News, Latest News and Videos",
+        "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFAtRnl6Y0huT2VZWjZZVi1sTFFGdnptYWJ1S2tOdnNsRDVnVHpJSmlJeElEUDlZQTZicl9fbnpOazQ4R3FLOGtuY1dQN3Q?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T14:06:52.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T20:42:35.225Z",
+      "candidate": {
+        "title": "Vonn undergoes surgery to remove cancer cells from eyelid reut.rs/4AiGt25",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4lbr6pyaw2n",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T20:40:08.000Z",
+        "matchedTracker": "pope-leo-health-crisis",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T20:42:35.226Z",
+      "candidate": {
+        "title": "Untold numbers of court records are kept from public view, taking with them the public’s ability to hold our judicial system accountable.",
+        "url": "https://bsky.app/profile/theintercept.com/post/3n4lbeisavj2q",
+        "source": "bsky:theintercept.com",
+        "timestamp": "2026-12-13T20:33:02.080Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched bad-bunny on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
       "model": null,
       "scanType": "light"
     }
