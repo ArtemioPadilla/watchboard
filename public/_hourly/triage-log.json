@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T15:42:48.309Z",
+  "lastPruned": "2026-12-13T15:57:24.513Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -101982,6 +101982,70 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T15:57:24.481Z",
+      "candidate": {
+        "title": "Iran claims three oil tankers hit mines and caught fire in the Strait of Hormuz - CNBC",
+        "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPNTZzeWwzMVZYZk1YUFVrOHFnek02Vnh4cFc5SkxBaWVNZGJKMFhIRndlUDlXSkJQZ1pPSl9FV2hCb3c5OUkxOVh2SlBMcVZLUlBiSDdGOUwyRW9VLVhQRG1CUjhESkgtYTlodEZtN2c3Q1RYeThsWDZZal9yV3h0QjUwUkdXUdIBiwFBVV95cUxPbElqR2hzMlpKMTFtekNPb3FvMmN1NkJyQ1dES1BfclRub0pOZjMtUjhGUnUxWXU3YnVub2ppcmotOG9rUFRfcVB0RUpsSHpWLVB4UE52bm1xSXJaeXZfV1gzVTljVGc0QUJXRlVVRk9Db24wcENpMnh6MnhYdy1xVTZZOWhXNjRQNTN3?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T13:40:33.000Z",
+        "matchedTracker": "hormuz-food-security-crisis",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 26.35,
+          "lon": 56.4,
+          "place": "Strait of Hormuz",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan posted directly; bluesky sent + queued for heavy scan (score 0.95)",
+      "confidence": 0.953,
+      "model": null,
+      "scanType": "light",
+      "alertedAt": "2026-12-13T15:57:24.073Z"
+    },
+    {
+      "timestamp": "2026-12-13T15:57:24.482Z",
+      "candidate": {
+        "title": "El Profesor Layton y el Nuevo Mundo a Vapor destrona a Zelda: Ocarina of Time y se convierte en lo más descargado en las eShop de Nintendo Switch 2 y Nintendo Switch (12/12/26) - Nintenderos",
+        "url": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxOZEptekpEWHpGVGJyNElKYzFGUS03d0tIaFpaYjFvQ1RSQ1ZTeDdHSlBvR1VqOFVMNFhLNzJ3aTI3OFR6cmw0MGdaWWxhb2xkUmZPUzJGVUdmb0pEZEJTOVdsTUZjc1FWbVJxc2wyeUpGWmZ6Vm9XUGtVMmNOUmxyQ21hRkJ5YTdaUVk0UEUwbFdRYzZ2MHlOZG1RbHhwNjFuMXFnTmVQVTFyM2ZHeks2SkJhTmxiZ0pkUzUwYmtIZk83SVhHR2o3bkdMekYzcloyaDUwdjR3ZFZnbEZYcWkwaThzZWtrdU5OUmhzN3dxQ2RNbE53YWtael9US19oZUFqejg5NUEwbWxJLURYRzh2alZXc3hHeVhDYzdwQjhwWS1jRXI2a0xmUnVyeTYzeS1yQmIzOGpRR3d1cUd6MUFteTJR?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T19:55:38.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched tlatelolco-1968 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T15:57:24.484Z",
+      "candidate": {
+        "title": "Iran says five tankers hit naval mines in Strait of Hormuz reut.rs/4BqYSKP",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4krboipih22",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T15:45:07.000Z",
+        "matchedTracker": "hormuz-food-security-crisis",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 26.35,
+          "lon": 56.4,
+          "place": "Strait of Hormuz",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [

@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-13T15:42:48.425Z",
+  "generated": "2026-12-13T15:57:24.584Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261213155724-news-google-com-rss-articles-CBMihgFBVV95cUxPNTZzeWwzMVZYZk1",
+      "timestamp": "2026-12-13T15:57:24.481Z",
+      "tracker": "hormuz-food-security-crisis",
+      "title": "Iran claims three oil tankers hit mines and caught fire in the Strait of Hormuz - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPNTZzeWwzMVZYZk1YUFVrOHFnek02Vnh4cFc5SkxBaWVNZGJKMFhIRndlUDlXSkJQZ1pPSl9FV2hCb3c5OUkxOVh2SlBMcVZLUlBiSDdGOUwyRW9VLVhQRG1CUjhESkgtYTlodEZtN2c3Q1RYeThsWDZZal9yV3h0QjUwUkdXUdIBiwFBVV95cUxPbElqR2hzMlpKMTFtekNPb3FvMmN1NkJyQ1dES1BfclRub0pOZjMtUjhGUnUxWXU3YnVub2ppcmotOG9rUFRfcVB0RUpsSHpWLVB4UE52bm1xSXJaeXZfV1gzVTljVGc0QUJXRlVVRk9Db24wcENpMnh6MnhYdy1xVTZZOWhXNjRQNTN3?oc=5",
+      "source": "google-news-en",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "light",
+      "geo": {
+        "lat": 26.35,
+        "lon": 56.4,
+        "place": "Strait of Hormuz",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261213154248-bsky-app-profile-aljazeera-com-post-3n4kqgrwhfs2h",
       "timestamp": "2026-12-13T15:42:48.253Z",
@@ -966,20 +986,6 @@
       "feedOrigin": "rss",
       "scanType": "heavy",
       "resolved": true
-    },
-    {
-      "id": "20261212162326-www-statnews-com-2026-12-12-beam-therapeutics-crispr-therapy",
-      "timestamp": "2026-12-12T16:23:26.907Z",
-      "tracker": "crispr-gene-therapy",
-      "title": "STAT+: Beam Therapeutics’ CRISPR therapy for sickle cell disease post strong results",
-      "url": "https://www.statnews.com/2026/12/12/beam-therapeutics-crispr-therapy-sickle-cell-disease/?utm_campaign=rss",
-      "source": "Adam Feuerstein",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy"
     }
   ]
 }
