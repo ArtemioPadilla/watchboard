@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T05:44:08.619Z",
+  "lastPruned": "2026-12-13T05:57:50.539Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -95978,6 +95978,52 @@
       "decision": "discard",
       "reason": "matched calderon-presidency on a single token — no substance (score 0.26)",
       "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T05:57:50.491Z",
+      "candidate": {
+        "title": "Midterms End With Republican Victories in Louisiana House Runoffs - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPOWl4bm9CWnFSZGpxbHJfMnN3UnpRLUhnRExLV2tUc0dWaC1La2FFbjNka3hEVi1mVGRNVUFJWTFoc0pMVUxRVFQyc1Q1LWhRV2tkSHRNOFl2d3dNUV84SmhSd2lBNEJYVVc1RkdlbEhLN2hFSzhucGZtbFl1WllMcDMwMlZNN3R4Xy1FcVpCUmc?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T04:07:31.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T05:57:50.493Z",
+      "candidate": {
+        "title": "CFE suspenderá el servicio de luz en comunidades de Chihuahua y Sinaloa este 13 y 19 de diciembre - El Sol de México",
+        "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNZm1zRE9HaUZfMHROUHlJRkJyeU5yRUkteVkya1RnZUpZUkhqaXRvTWZPTVNhSnR3TS05WkF2eHFNQk4yUkZKMWlCRng4ZXV1eEpNWXVJZXozTzZnR0sxOXN3Wnc0clBfZVhPWkJnZnVhOUVzMXJoa1U0MEJfVEhPdUk2akVVTUs0QVBxMEpUNW1pUlZHaTY0VHg1TnFrTXYzaXZzOXpiQzd4S3JGS18taTlpS2pLaFRoQ1JQdlhSS3JtY3NjVXNGdUliWFVsQjFVd1ZPU3kxaFExaXRUbWdHU01pN1A?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T03:41:57.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 28.633,
+          "lon": -106.0691,
+          "place": "Chihuahua",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
       "model": null,
       "scanType": "light"
     }
