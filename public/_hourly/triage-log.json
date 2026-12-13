@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T14:57:05.382Z",
+  "lastPruned": "2026-12-13T15:17:26.257Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -100250,6 +100250,160 @@
         "matchedTracker": null,
         "feedOrigin": "bluesky",
         "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T15:17:26.204Z",
+      "candidate": {
+        "title": "This Paralympian fled Afghanistan in 2021. Now he welcomes refugees to the U.S. - NPR",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE53UG5IZDRua2NRRTgzWUZYSzFpQ25ONTlBaGJaT0JxUnF4ZUsxWnpOZDIwOXlkNURubTU1ZUJOeFdDak5Wem9EMTVpc19mSnZNenVVRnB5WEg3enkzTWpkRHM0OHExa1hKWHJVTlVxZUhrdw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T10:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 33.9,
+          "lon": 67.7,
+          "place": "Afghanistan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched afghanistan-pakistan-war on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T15:17:26.205Z",
+      "candidate": {
+        "title": "Milwaukee mosque leaders praise sacrifice of man killed by gunman, saying he saved lives - Politico",
+        "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOSkZUQmdvTm8xeXhkMmRVQkpmSzVhcU5FQTVCV2dLa3M2a19tYkVhT0FXRFh3WEtRcUY3eGhwa2lFQndZQ0NHanZyTXpmaXFqZ2R6RGdpMnhpR2tEU09KT2xmM01pczZ2TTktTFVVN19iYWJpX2czdnRFZGhnZFd4WFFUZUN3MjRpRDJ6cVJaRmlIeUZfeWVldnJlT1RoWUlzTldEVS1zWm5wR3d3WnY1QjZRb3F0V0ZEZHU1OV9KWmgxZHA5d3l0LUctU3VaanhLN3RN?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T12:33:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched paraguay-pena-impeachment on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T15:17:26.207Z",
+      "candidate": {
+        "title": "Escaped tiger in India captured after 8-day search that utilized drones and elephants - NBC News",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdkRUSFBacXprRnBsNjBsRm80TkdXUmFRWUxMbzlpQldjTThsZ2Nfc2t3TGdMTEM1aFJ0SzRMYlpBV1BXSWtyRmdEZFNVa0lscHY2Ymt2RkRUMXEwVXBFc2RITnhiN0hDSlJOZUh4NW1SYUpFTHBkZU85VnMtTU9BRGR1ZElaNWUyWDlxSUdZbUFoeFZPTkNCT2IwbmcyeDgtcE0zYjhUcndVNGxFenk1VUt4bw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T05:19:00.000Z",
+        "matchedTracker": "india-youth-uprising",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T15:17:26.208Z",
+      "candidate": {
+        "title": "Inauguran con misa Puente La Virgen - El Norte",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9tZER5WlZyOFNLR1ROR1RwZlNaNkY5b0lWY0dIdlhtY1o2N0QyeUNvbzg5SWRVbjRmeFBvS1J6NTJZcU1UMVhmTzJYSnZtcDFCeVhOZUVpZ3NDTFl1MFQ5dlJ0N3lwX0k2SWNaU0g2RldtMW91TzNodg?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T11:05:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T15:17:26.209Z",
+      "candidate": {
+        "title": "PODCAST: Serbia blasts, Louisiana Republicans and AI mathematics reut.rs/4jD1108",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4kpd3d4uo2r",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T15:10:07.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T15:17:26.210Z",
+      "candidate": {
+        "title": "BREAKING: Lee Majors, star of “The Six Million Dollar Man” and “The Fall Guy,” has died at 87.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4kpcfd5w225",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-13T15:09:44.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T15:17:26.211Z",
+      "candidate": {
+        "title": "Farm animal veterinarians play a crucial role in the nation's food system by keeping animals healthy and wholesome.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4kors6qve2v",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-13T15:00:27.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched hormuz-food-security-crisis on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T15:17:26.211Z",
+      "candidate": {
+        "title": "Three days of mourning begin after blasts near Belgrade also injure more than 1,700 people.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4kor5g3ov2z",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-13T15:00:05.434Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 44.81,
+          "lon": 20.46,
+          "place": "Belgrade",
+          "method": "gazetteer"
+        }
       },
       "decision": "discard",
       "reason": "low score (0.00)",
