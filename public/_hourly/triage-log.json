@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T18:35:51.883Z",
+  "lastPruned": "2026-12-13T18:47:10.257Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -105872,6 +105872,86 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T18:47:10.195Z",
+      "candidate": {
+        "title": "Israel FM Lapid says violent West Bank settlers are ‘terrorists’ - Al Jazeera",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOYTExdmZINlNXcE5QUmpfUUFxVU03d1lwamc5ZmFpc1VfNW1VZ1pmNndpOFd3WHhrcU9qampleTBtTWZGN1poX250UkJUZWVXRUEtX3B4SzEtdWJjdzhGVlEyTXMwVEx0YXRZdDJjR1B3Q0cwSUZSMnpNMTJoeEJQUmFuM2poa3hLTkFsT094M0VCcTViMTNhX9IBngFBVV95cUxOTDQ1TkhMc0FJcDJEMTZFRnJfZGlhM2FiYnNKWl8tZVdSdVQ5aGdLRFZuTy1QOFVZRTBpVllraGdHcksta0dwLWYzc1VHeVZ0T2pDbnVQaEh6MTdMZ3JMbTQ3bi1oYnEwcGowLTZORGtQYmp2UzFZRDJXRXVaQ3dnaGtwUTF4UlJ2UktFSllaOGNpWEczaEF2U05uXzFCZw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T16:44:18.000Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.79)",
+      "confidence": 0.7925,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T18:47:10.197Z",
+      "candidate": {
+        "title": "iOS 28 Rumored to Revamp iPhone's Multitasking System - MacRumors",
+        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5yWUxHeVdCdFhRNVpIOUZGWC13V2t1SGE3ekcwZzM0ODlFSFV0THNhR0JuaURGN2g5SUp1em1iTi1qRmlLcGtMVWwtSlNvaEJOempBU1Z1ZzQ3MFVhcU1PaXBhWmJXSUp1b1hGeXl6cGx1YWpOUEM4cWxR?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T15:26:17.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T18:47:10.198Z",
+      "candidate": {
+        "title": "Israel's Eisenkot expected to meet Trump in Florida this month, official says reut.rs/3YqQhJS",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4l3dki7c42u",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T18:45:08.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T18:47:10.199Z",
+      "candidate": {
+        "title": "Liang killing spurs talk on anti-Asian violence, NYC mayor tells NBC reut.rs/4AlzSDM",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4l32nypl427",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T18:40:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.02375,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
