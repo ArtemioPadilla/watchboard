@@ -1,8 +1,78 @@
 {
   "version": 1,
-  "generated": "2026-12-13T15:29:55.287Z",
+  "generated": "2026-12-13T15:42:48.425Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261213154248-bsky-app-profile-aljazeera-com-post-3n4kqgrwhfs2h",
+      "timestamp": "2026-12-13T15:42:48.253Z",
+      "tracker": "yemen-conflict",
+      "title": "Houthi drone downed near Riyadh as fighting in Yemen’s Taiz intensifies https://aje.news/15f7df",
+      "url": "https://bsky.app/profile/aljazeera.com/post/3n4kqgrwhfs2h",
+      "source": "bsky:aljazeera.com",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "light",
+      "geo": {
+        "lat": 24.7136,
+        "lon": 46.6753,
+        "place": "Riyadh",
+        "method": "gazetteer"
+      }
+    },
+    {
+      "id": "20261213153506-bsky-app-profile-reuters-com-post-3n4knnhds6q2n",
+      "timestamp": "2026-12-13T15:35:06.461Z",
+      "tracker": "syria",
+      "title": "Syrian security force member killed in operation against Islamic State in Aleppo reut.rs/3WkvBTj",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4knnhds6q2n",
+      "source": "bsky:reuters.com",
+      "sourceTier": 2,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "heavy",
+      "geo": {
+        "lat": 36.2,
+        "lon": 37.16,
+        "place": "Aleppo",
+        "method": "gazetteer"
+      },
+      "resolved": true
+    },
+    {
+      "id": "20261213153506-www-aljazeera-com-news-2026-12-13-houthi-drone-downed-near-r",
+      "timestamp": "2026-12-13T15:35:06.461Z",
+      "tracker": "yemen-conflict",
+      "title": "Houthi drone downed near Riyadh as fighting in Yemen’s Taiz intensifies",
+      "url": "https://www.aljazeera.com/news/2026/12/13/houthi-drone-downed-near-riyadh-as-fighting-in-yemens-taiz-intensifies?traffic_source=rss",
+      "source": "",
+      "sourceTier": null,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "heavy"
+    },
+    {
+      "id": "20261213153506-www-france24-com-en-israel-to-probe-october-7-failures",
+      "timestamp": "2026-12-13T15:35:06.461Z",
+      "tracker": "october-7-attack",
+      "title": "Israel to probe October 7 failures",
+      "url": "https://www.france24.com/en/israel-to-probe-october-7-failures",
+      "source": "FRANCE24",
+      "sourceTier": null,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "heavy",
+      "resolved": true
+    },
     {
       "id": "20261213122935-www-aljazeera-com-news-2026-12-13-nigerian-presidential-cand",
       "timestamp": "2026-12-13T12:29:35.248Z",
@@ -910,66 +980,6 @@
       "decision": "update",
       "feedOrigin": "rss",
       "scanType": "heavy"
-    },
-    {
-      "id": "20261212162326-www-straitstimes-com-asia-east-asia-north-korea-to-designate",
-      "timestamp": "2026-12-12T16:23:26.907Z",
-      "tracker": "north-korea",
-      "title": "North Korea to designate Japan’s long-range weapons sites as ‘major targets’",
-      "url": "https://www.straitstimes.com/asia/east-asia/north-korea-to-designate-japans-long-range-weapons-sites-as-major-targets",
-      "source": "",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "resolved": true
-    },
-    {
-      "id": "20261212162326-news-google-com-rss-articles-CBMingFBVV95cUxOT3l0LTV1UTlfdE5",
-      "timestamp": "2026-12-12T16:23:26.907Z",
-      "tracker": "ukraine-war",
-      "title": "Zelensky invites Trump to Ukraine after Christmas ceasefire announcement - The Independent",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOT3l0LTV1UTlfdE5IMUk3UG1uZ2hic0gzMC1WeXBBX09NQnRlaURsWFZrdURPYjI1d1pkUnRsZlJOVF9EdTItMGtaSXRZSDlGZFR2T0hUb0Y3SEhsRFdGOGJvLWh0OHlwNWlBZGdudU9JcW5UdTQ2YnNkTENUT2VoNHJ4N0JVNlZDaWk2S1o5ZTlpeEtTWWlzWm15Q3NpQQ?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "source": "",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "resolved": true
-    },
-    {
-      "id": "20261212162326-timesofindia-indiatimes-com-world-us-fair-and-reciprocal-tru",
-      "timestamp": "2026-12-12T16:23:26.907Z",
-      "tracker": "trump-presidencies",
-      "title": "'Fair and reciprocal': Trump to host Xi for dinner after G20 summit in Miami",
-      "url": "https://timesofindia.indiatimes.com/world/us/fair-and-reciprocal-trump-to-host-xi-for-dinner-after-g20-summit-in-miami/articleshow/136684528.cms",
-      "source": "PRANJAL PANDEY",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "resolved": true
-    },
-    {
-      "id": "20261212162326-bsky-app-profile-apnews-com-post-3n4ibo2kqps2d",
-      "timestamp": "2026-12-12T16:23:26.907Z",
-      "tracker": "sudan-conflict",
-      "title": "In a rare interview, Sudan’s paramilitary chief denies personal responsibility for one of the deadliest episodes of the country’s war.",
-      "url": "https://bsky.app/profile/apnews.com/post/3n4ibo2kqps2d",
-      "source": "bsky:apnews.com",
-      "sourceTier": 2,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "bluesky",
-      "scanType": "heavy",
-      "resolved": true
     }
   ]
 }
