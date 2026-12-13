@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T19:15:59.102Z",
+  "lastPruned": "2026-12-13T19:28:19.898Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -106321,6 +106321,109 @@
       "decision": "discard",
       "reason": "matched france on a single token — no substance (score 0.26)",
       "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T19:28:19.837Z",
+      "candidate": {
+        "title": "READ THE DOCS: FBI’s failed hunt for Trump-Russia collusion included alleged ‘honey pot’ operation - Fox News",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNc0Jibmo1VkF3MGExenJRMUcyR1cyU1l4MFpSdjdoLTZ1OERuclprOVlMT1Bqb19Xb2FSSDZ4cXR5ZFA4STVlNm5FcXkyWHR4YWU1ckNOdHlHRFduUXl5cThxZEg3RUJMUDBHc1poRU90V1hSVlJTTXdBWVo5bGtrM2xGbzdSWm1XLThsa0dtcFFxU2R4b09DN1ZEZGZsS3ZrRzNUaDdKd2ZMblVSX2NyQkhsSjA2aWd3NDE40gHAAUFVX3lxTE1sU1ZIbWpNNm40WU1SUVE5dURMeVdKdEJJS2JDNnpybmxKNU5XSElrcjdTbk91bE91enkyTlh2b0hCa3RoZHB1bkZfU3ZaYktNd3Fmb2RJN210THM2UEI1dExJWHFBRTdoRW9xdFRGZkxXT0VzbUw3M0pieFhsdTE4QXk5YXk2bmpWZjIxVHVqY1BDVXNrOVNQLUtUcVljSzVfY3BqcHA4VW1vaHBVRFdKYmpWTnBnMGhja3pHWjVHRw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T14:00:01.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched russia on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T19:28:19.839Z",
+      "candidate": {
+        "title": "Kaine says it would be ‘hard for me’ to push back on defense bill without Iran assurances - The Hill",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1QNEdoSHdheExqMTN1OHVKX0NYWnZvZnBFODRyMzVxMXFZeWx2OFJ2STBLaV9MZmp1SjdYWjdZSGRRblZNZVpFYlNHRTBBR3lzNGxJd2JGc2p1M01WdzE1dkozaEM0dzRtN2dMMzRhbV8tM0JEZDVj0gF8QVVfeXFMTmVWZ1Z2YTVMTzFlXzZ5QTRqZFZzajVFZkswWUpGOF9kU0dOdVVJUU9BU3RhTDd0YXY2REh6T21nQ1h3a250NVhNTS1GM20tWTFiLVdyUFFQQXhqUGF2ZW8wNFRaeFhLRXdRZUxrZ1kwYzRwWjFQSmlDUnJMUQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T15:36:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.32,
+          "lon": 48.67,
+          "place": "Iran",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched iran-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T19:28:19.841Z",
+      "candidate": {
+        "title": "Pope Leo XIV makes New York’s archbishop a cardinal in first major appointments - NBC News",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQWktUVGw5NURNTlN6ZF94VkMwWHR2VmJQc3daWnlsQ0traDdld2ZmRERXY0RzVlpfcFIyQ1RsSmFTOHF0YkFEQ1AzSGxmc0NDYkZvVFQydGJlRE85ZUg5bF9tWktadUVlSHJZZnV0bmhWdGx0ejRQM1ZUaURBMzFpRE12b2wtX0pCZzVhcDB6Nm0ycmlwVmd3RldWT3M1dkoxQndYQm5ETWI3RGNaV0M1SUcxVzh1dw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T13:18:18.000Z",
+        "matchedTracker": "pope-leo-health-crisis",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T19:28:19.843Z",
+      "candidate": {
+        "title": "¿Buscas calendario del 2027? Descarga gratis el de la NASA - Tiempo La Noticia Digital",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPOEtXYXJOLXVlaklpNHNPaDJtOGpYT2tGQ05aSVRsTkFFOTZjZjh0WGRTdEFlMTFzbDNUcFAzRDNUYU4zNElTdk5sQm5sOUhfMWh5QXo3OC1tcHRISzBJOVI4R01XY2hEYm11d2dvc0xwOFpyTm1vQ1Jacmx6U091UlZjNUdoU3NuZGNPVkFHaTB0QkFoZ1NkU1kyb3dtWkcxNEpCVQ?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T20:52:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched artemis-2 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T19:28:19.844Z",
+      "candidate": {
+        "title": "BP nearing deal to sell its North Sea operations to Serica Energy, Sky News reports reut.rs/4D13fOs",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4l5kztk5w2b",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T19:25:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched southeast-asia-escalation on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
       "model": null,
       "scanType": "light"
     }
