@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T11:43:00.199Z",
+  "lastPruned": "2026-12-13T11:57:46.268Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -97650,6 +97650,63 @@
       "decision": "discard",
       "reason": "matched iraq on a single token — no substance (score 0.28)",
       "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:57:46.220Z",
+      "candidate": {
+        "title": "Republicans win last two House seats of midterms following Louisiana runoffs",
+        "url": "https://www.bbc.co.uk/news/articles/cky86e85y1p2o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-13T11:33:40.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:57:46.222Z",
+      "candidate": {
+        "title": "Así vivimos el triunfo de Rayadas vs Chivas en la Semifinal de la Liga Femenil - ESPN México",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMVhpM1A3Zm9yZTVmQzlFLVMzU1NMT1EyLW1OcWVCWU9VVFBXVXh4ZEdxeXc1T3VVU0ZrbEtreDdJbkRJNFdabFl4SmZqM0dlc0dsMDN2TWpMTFpIRXVuQW9MR1dOdVdoWjdyOXU4UlNqT245YnFQb05WZDJwdDZJWGNDQktQa0ZsTzVwZXpkMVpWdVVRelp1RzV4dUVrQjNQMGNWa0RYX3NTSHo1b1dYbWVn?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T03:20:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 23.6,
+          "lon": -102.6,
+          "place": "Mexico",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:57:46.223Z",
+      "candidate": {
+        "title": "Cómo realizar los mejores stickers con sonido de Saja Boys de Las Guerreras K-Pop en WhatsApp - TyC Sports",
+        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPWkRqU1FxWURHb3QzRnZSYU1WQkg0LTNoMGRBbjhtamtJZWhtT0NyM1d6OFZ1ZmZxNDRNanUySjBXLVczX3otcWxhMk5id0QwMUhmRDhPbmxiZm9HblIxalp4SzFad21sNm5oQlEyZU9OMFpEWmlBYWxsMk5XQktPVEZCbENJVXhrci1hbmtMX0Rzd0hZbGhQRDJZM1FZb3REYVpZOV9KRnQ4cDEtVXBBTUdNWGlncFEyNWs5RVlLUU5aTG1JYjd5ekVnUl9SaUN5cEp3Yk9jWQ?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T10:31:27.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched bts on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
       "model": null,
       "scanType": "light"
     }
