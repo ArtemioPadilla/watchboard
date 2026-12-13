@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T07:43:42.118Z",
+  "lastPruned": "2026-12-13T07:57:10.069Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -96520,6 +96520,69 @@
       "decision": "discard",
       "reason": "low score (0.00)",
       "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T07:57:10.014Z",
+      "candidate": {
+        "title": "Rescuers capture an elusive tiger after a frustrating 8-day search in southern India - AP News",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOM1VLNmpQcEZCU1hqSllSaElXSVQ2eGx4dl91TDdyT1RxZm91aFJNcFV6N1VxQ3RON0cwZloxQkEwOGtHWl9MVUtKcTFFYTdIdUt6Z1EyV0lLVm1sdUV2MEllYnZkRTdmT0wxbUxjV3hzN18yOUJTRGZZeXZXR2VZYl9hakhsNXh1Q1VfWGxJemk5aFdwcXFLajAxYzZiclRUamFMTWdMRy1ka1JoOUE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T04:49:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T07:57:10.016Z",
+      "candidate": {
+        "title": "The Killers Guitarist Dave Keuning’s Home Burglarized, Wife and Child Flee - Consequence of Sound",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1jd2lRSEFjblFZVlRlUEcwWUlUWDV1RVNSbkl3Yl9iLTNMeDJLTWpCMmtBOGJRcGxqNl9Na2ZOVWdsWlZwdHBHR2dQdHlPOG8zYWVSY09kVGhoZDNkTHFJYS1xeDc5MnVGdGt0b2stSQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T21:03:21.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T07:57:10.019Z",
+      "candidate": {
+        "title": "Russia says it struck three cargo ships near Ukraine's Odesa reut.rs/4AwtKZO",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4jwhdbvmu2r",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T07:45:06.000Z",
+        "matchedTracker": "russia",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.66)",
+      "confidence": 0.6590833333333332,
       "model": null,
       "scanType": "light"
     }
