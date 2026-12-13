@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-13T03:57:19.262Z",
+  "generated": "2026-12-13T04:21:37.014Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261213042136-bsky-app-profile-apnews-com-post-3n4jjvcoa452r",
+      "timestamp": "2026-12-13T04:21:36.860Z",
+      "tracker": "haiti-collapse",
+      "title": "Haiti evacuated thousands of people from Carrefour, a city where international security forces are battling local gangs just next to the country’s capital, Port-au-Prince.",
+      "url": "https://bsky.app/profile/apnews.com/post/3n4jjvcoa452r",
+      "source": "bsky:apnews.com",
+      "sourceTier": 2,
+      "score": 0.954,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "light",
+      "geo": {
+        "lat": 18.535,
+        "lon": -72.388,
+        "place": "Carrefour",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261213032736-www-middleeasteye-net-live-blog-live-blog-update-iran-slams-",
       "timestamp": "2026-12-13T03:27:36.951Z",
@@ -941,21 +961,6 @@
       "title": "US Senate passes bill to avert government shutdown, sending it to Trump",
       "url": "https://www.aljazeera.com/news/2026/12/12/us-senate-passes-bill-to-avert-government-shutdown-sending-it-to-trump?traffic_source=rss",
       "source": "",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "resolved": true
-    },
-    {
-      "id": "20261212120238-www-middleeasteye-net-live-blog-live-blog-update-death-toll-",
-      "timestamp": "2026-12-12T12:02:38.872Z",
-      "tracker": "gaza-war",
-      "title": "Death toll from Gaza strikes rises to five as West Bank raids continue",
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/death-toll-gaza-strikes-rises-five-west-bank-raids-continue",
-      "source": "Hilal Saki",
       "sourceTier": null,
       "score": 0.6,
       "severity": "elevated",
