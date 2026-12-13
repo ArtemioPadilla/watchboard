@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-13T20:57:17.663Z",
+  "generated": "2026-12-13T21:17:02.740Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261213211702-news-google-com-rss-articles-CBMitAFBVV95cUxQaDhXWnh2X2YxR0Z",
+      "timestamp": "2026-12-13T21:17:02.615Z",
+      "tracker": "israel-palestine",
+      "title": "Israel seeks diplomatic reset with the West under Eisenkot, but continues Gaza strikes - NBC News",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaDhXWnh2X2YxR0ZvMUUxb1ZMd1JCd0psUDdCLTdFamVDay1RRW1jUHk2WnBuVlphaGplRXl6YWViTUJWWHFnZFAwelMzSDM4Zy1HZnRkRFlvYjZLMTZSN25lakRTLVdhWkNKTmVMbHpwZ2l2YkxnUDgwZmxEUUN3VnlMRTItUVh0Umt6dzlmZTZIb2w4dWVrNEg5U292TmtNZFRONlgxMXFhREVmenpBa09vTUs?oc=5",
+      "source": "google-news-en",
+      "sourceTier": 2,
+      "score": 0.954,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "light",
+      "geo": {
+        "lat": 31,
+        "lon": 34.9,
+        "place": "Israel",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261213182523-www-aljazeera-com-news-2026-12-13-frances-greens-vote-to-bac",
       "timestamp": "2026-12-13T18:25:23.368Z",
@@ -961,21 +981,6 @@
       "decision": "update",
       "feedOrigin": "rss",
       "scanType": "heavy"
-    },
-    {
-      "id": "20261212202242-www-middleeasteye-net-live-blog-live-blog-update-saudi-strik",
-      "timestamp": "2026-12-12T20:22:42.162Z",
-      "tracker": "yemen-conflict",
-      "title": "Saudi strikes kill 55 in Yemen, Houthi media says",
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-strikes-kill-55-yemen-houthi-media-says",
-      "source": "Ayse Betul Aytekin",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "resolved": true
     }
   ]
 }

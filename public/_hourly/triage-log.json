@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T20:57:17.544Z",
+  "lastPruned": "2026-12-13T21:17:02.657Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -107159,6 +107159,86 @@
       "decision": "discard",
       "reason": "matched ecuador-narco-conflict on a single token — no substance (score 0.26)",
       "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T21:17:02.612Z",
+      "candidate": {
+        "title": "Benjamin Netanyahu says bid to return to power has ‘only just begun’ - Financial Times",
+        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOc25vY3otaEcxS0JYZFhUQWlydDBYN3NSd3ctSXJfcFZPb0FwaTY0SlRXQUs1UWNWRnhiemNXN1Zpdk5uYi1PVmtPWklkMG12WmpTdnF3Q0l5dGdlZHp5c1ZQdldxYnNiZldBeWdBTTNBam1YeFEyWjNIMTE0LVc0R2p2R3g?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T14:59:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched europe-climate-crisis-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T21:17:02.615Z",
+      "candidate": {
+        "title": "Israel seeks diplomatic reset with the West under Eisenkot, but continues Gaza strikes - NBC News",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaDhXWnh2X2YxR0ZvMUUxb1ZMd1JCd0psUDdCLTdFamVDay1RRW1jUHk2WnBuVlphaGplRXl6YWViTUJWWHFnZFAwelMzSDM4Zy1HZnRkRFlvYjZLMTZSN25lakRTLVdhWkNKTmVMbHpwZ2l2YkxnUDgwZmxEUUN3VnlMRTItUVh0Umt6dzlmZTZIb2w4dWVrNEg5U292TmtNZFRONlgxMXFhREVmenpBa09vTUs?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T16:00:51.000Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan alert withheld: NBC News is tier 4 with 1 independent source(s) + queued for heavy scan (score 0.95)",
+      "confidence": 0.954,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T21:17:02.616Z",
+      "candidate": {
+        "title": "Colombia's army says two separate attacks involving drones carrying explosives have killed six soldiers and wounded another nine.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4lcv6lfyv25",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-13T21:00:15.000Z",
+        "matchedTracker": "colombia-earthquake-2026",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 4.6,
+          "lon": -74.3,
+          "place": "Colombia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T21:17:02.617Z",
+      "candidate": {
+        "title": "US judge blocks Trump’s plans to redevelop East Potomac golf course https://aje.news/mgvioc",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4lcygomlt2f",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-13T21:02:04.884Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
       "model": null,
       "scanType": "light"
     }
