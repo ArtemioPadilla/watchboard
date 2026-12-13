@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T04:36:43.159Z",
+  "lastPruned": "2026-12-13T04:48:28.840Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -94091,6 +94091,1342 @@
       "confidence": 0.31766666666666665,
       "model": null,
       "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T04:48:28.806Z",
+      "candidate": {
+        "title": "Republicans win the last elections of the 2026 midterms - Politico",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBDdXhyTi1CSkF6RGZCZUZ5d3hCY2ZEZUY3cFkzQ2VlZmE4dzZzUV90MnNDSHR0ekttN3JTSjV2YTViSGUzcjM1cXl6ZHBiRGVGQV9Fb2U3LUdhbmYwZVpTYWJUVkF2RWxSNHZ5MmMzTXl4ZjMzUlNlOVBWOTZzUQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T03:44:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched cdmx on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T04:48:28.807Z",
+      "candidate": {
+        "title": "Tiger that escaped Indian zoo safely recaptured, forest minister says reut.rs/4l5z6ah",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4jm4jcozs27",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T04:40:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Officials safely captured an escaped tiger in the capital of India’s southern Tamil Nadu state on Sunday after an eight-day search that prompted heightened security measures in nearby residential areas.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4jkzwcgc22g",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-13T04:20:45.000Z",
+        "matchedTracker": "india-youth-uprising",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Haiti evacuates thousands from city near capital as forces battle gangs",
+        "url": "https://www.aljazeera.com/news/2026/12/13/haiti-evacuates-thousands-from-city-near-capital-as-forces-battle-gangs?traffic_source=rss",
+        "source": "",
+        "timestamp": "2026-12-13T04:18:59.000Z",
+        "matchedTracker": "haiti-collapse",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for haiti-collapse — Haiti evacuated thousands of people from Carrefour, a city next to Port-au-Prince where international security forces are battling gangs, Al Jazeera reported on 13 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Israeli forces arrest at least 47 Palestinians in occupied West Bank raids - SunOnline International",
+        "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9RU2oxYnVZbWJqSUJacGdQYUJuNHJsZnQ2cUFGMmJlS1JkSEVDaXFHd1ZHUXhMSWZjZERmcjU2OUp5M3c?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-13T04:15:46.000Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "‘Finally, a real parmi’: 12-year adventure that took Australian around the world without flying",
+        "url": "https://www.theguardian.com/australia-news/2026/dec/13/finally-a-real-parmi-12-year-adventure-that-took-australian-around-the-world-without-flying",
+        "source": "Australian Associated Press",
+        "timestamp": "2026-12-13T04:11:27.000Z",
+        "matchedTracker": "ai-for-good",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "El Niño impact: Drought-hit Telangana sees 44% fall in tractor sales",
+        "url": "https://www.thehindu.com/news/national/telangana/el-nino-impact-drought-hit-telangana-sees-44-fall-in-tractor-sales/article71808903.ece",
+        "source": "",
+        "timestamp": "2026-12-13T04:08:50.000Z",
+        "matchedTracker": "super-el-nino-2026",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "EN DIRECT, guerre en Ukraine : Vladimir Poutine participera au sommet du G20 par visioconférence, selon Donald Trump",
+        "url": "https://www.lemonde.fr/international/live/2026/12/13/en-direct-guerre-en-ukraine-vladimir-poutine-participera-au-sommet-du-g20-par-visioconference-selon-donald-trump_6821338_3210.html",
+        "source": "",
+        "timestamp": "2026-12-13T04:00:31.000Z",
+        "matchedTracker": "ukraine-war",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for ukraine-war — Donald Trump said Russian President Vladimir Putin will take part in the G20 summit by video link, Le Monde reported on 13 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Présidentielle 2027 : David Lisnard, le candidat, est-il plus libéral que David Lisnard, le maire de Cannes ?",
+        "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/13/presidentielle-2027-david-lisnard-le-candidat-est-il-plus-liberal-que-david-lisnard-le-maire-de-cannes_6821337_4355770.html",
+        "source": "",
+        "timestamp": "2026-12-13T04:00:21.000Z",
+        "matchedTracker": "france",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Haiti evacuated thousands of people from Carrefour, a city where international security forces are battling local gangs just next to the country’s capital, Port-au-Prince.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4jjvcoa452r",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-13T04:00:16.000Z",
+        "matchedTracker": "haiti-collapse",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 18.535,
+          "lon": -72.388,
+          "place": "Carrefour",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "How many victims? Most Hong Kong firms that report data breaches won’t tell",
+        "url": "https://www.scmp.com/news/hong-kong/society/article/3377851/how-many-victims-most-hong-kong-firms-report-data-breaches-wont-tell",
+        "source": "Suki Su,Zettie Wang,Natalie Wong",
+        "timestamp": "2026-12-13T04:00:15.000Z",
+        "matchedTracker": "china",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Guns over Gaza? Why India’s political elite need Israel",
+        "url": "https://www.scmp.com/week-asia/politics/article/3377781/guns-over-gaza-why-indias-political-elite-need-israel",
+        "source": "Biman Mukherji",
+        "timestamp": "2026-12-13T04:00:12.000Z",
+        "matchedTracker": "gaza-war",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Miss France 2027 : Shana Mendes, Miss Nord-Pas-de-Calais, est couronnée à 19 ans",
+        "url": "https://www.lemonde.fr/culture/article/2026/12/13/miss-france-2027-shana-mendes-miss-nord-pas-de-calais-est-couronnee-a-19-ans_6821335_3246.html",
+        "source": "",
+        "timestamp": "2026-12-13T03:42:44.000Z",
+        "matchedTracker": "france",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "\"You Gotta Get Deal Done\": Trump Urges Zelensky To Visit Moscow For Talks - NDTV",
+        "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxON0NxdFZCRnJDeHJkWTJQQWdmM1FNTmpLMGVtSW90NjNreDNKak1nbGdyWGJub0pBZkdnYVpRQUhYMjQyc3p6UkdNN3FoZzZwTUVVNjJfTjM1ZFpkMlB5dWtCSTQ0dy1kWjlJZTNteVpCYzRkM2ktOXExUjFxazZfNlZrYXBMZ0ZfY05YQ1VHeW1wVFlYRFpPVTJVeWFrYm4wQS1MbmtGUHNsWUI3eV84UDRPOWtkU0NGX3FTTFZORUNmWllOR3Z5d3RHWGdkQkF0V3EyYVlJU3hZaWhlVnI1YTA3bWNIRExLcm1UYWhLcnR0ZjcwN2w2TnFtemZuY0kwbWV30gGLAkFVX3lxTE9nSUhSY1JfTklHb1VDZ2VvcDcxcVptME44T1hzczJUYnhPSFpqcnhMTnFReWEwWUktei1ua3FkWUJLZV80V3NWLU9vTWNscm1GQWE2LXVfRDJINGxmV0ZTMnR4QlpzUFNnU1VVWUY0Tl9lRXBkMGlYOTN2RU4wZkhRN19HcUVpX1RjaTlQWGI3T2lyTUQzVm1BdjJVQVlLNjNHS2t6a1dNWXA4TjhhR2s5dlRGSGl3eUNyNkZnaXJTMFJueWJ4MHM3RjhmOVpDaG12bnJjZWNFd3NNdlZCSzZDNlliLVIxNC1KZl9feElVWHhlMTBmUnFJdkMzSS1uWHNiNWt2UUpUOXdXdw?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-13T03:42:05.000Z",
+        "matchedTracker": "ukraine",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "RSF leader Dagalo denies role in El-Fasher atrocities in AP interview - The Jerusalem Post",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5sQzJZc3lWZEUtN0dUTXEzMXcwTUJ0b2NSRmtKSTYxM2VpMlg5WFNMM1pRVTNxa2ZYYXhVS2pVM0hjdlV6Z2lkYXpCU3oyRzI4dG91LXZiOFdlTUpjT0Nz?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-13T03:36:49.000Z",
+        "matchedTracker": "sudan-conflict",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Ukraine war briefing: Putin to join G20 via video call, Trump says, as Zelenskyy slams Kyiv’s absence - The Guardian",
+        "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNTGxwZTJSbTRkLV8tVHFfdXBYZ2xuRDlfdl9EWm5XbjZQV2VObnJKay1GaThvcWh5T3dsUUd5WU5rVmtueU9yVjBwWGJMVlZyLXlySnBEeWNjeHY0Si1sSVZ4YklBQUVzTFRMQnR3eFRRbzdlQUdRRjl6QVczbHM4VUU5cDVGaFF1Q0tKc3hZTkhBTGxub21hREppMDB1dXpnTHRwX1NaN3hQMW5lMU00N1l5NV91RWYyRWVPNVNCQXc1ZVVpSlMtajJQYVRYUnRXLXJqNmFORjZOQXM?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-13T03:30:00.000Z",
+        "matchedTracker": "ukraine-war",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Trump says Milwaukee mosque shooting ‘terrible thing’",
+        "url": "https://www.aljazeera.com/news/2026/12/13/trump-says-milwaukee-mosque-shooting-terrible-thing?traffic_source=rss",
+        "source": "",
+        "timestamp": "2026-12-13T03:25:20.000Z",
+        "matchedTracker": "gaza-war",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Vance warns against the rise of socialism in US",
+        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/13/aje-onl-nf_vance-warns-against-the-rise-of-socialism-in-us-121226?traffic_source=rss",
+        "source": "",
+        "timestamp": "2026-12-13T03:25:13.000Z",
+        "matchedTracker": "gaza-war",
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Canada, India announce trade deal to reduce or eliminate nearly all tariffs - CBS News",
+        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5fQ3A4OVllVkc2c2pwQ3JTaEc4NmtWc1ZZVUQxdG9YRGlPdGY0S3F5Q2xEQkxlUzhLc3NFenNDVmRmUTc1RlVXWWZkakxfX0RnZzZpZmE5MHRWMlhuYmJuSlZtU3l5RExOZS1PS2pKdHF3R0pI?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T22:53:00.000Z",
+        "matchedTracker": "usmca-trade-rupture",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Dave Keuning’s wife jumps from window with baby to escape armed robbers at US home",
+        "url": "https://www.scmp.com/news/world/united-states-canada/article/3377866/dave-keunings-wife-jumps-window-baby-escape-armed-robbers-us-home",
+        "source": "Tribune News Service",
+        "timestamp": "2026-12-13T04:31:49.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "The mass exodus begins days after troops from El Salvador landed in Carrefour to oust gangs controlling the city.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4jlkm6ah32k",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-13T04:30:05.167Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Thousands Heed Netanyahu’s Call to Protest Israel’s New Government",
+        "url": "https://www.nytimes.com/2026/12/12/world/middleeast/tel-aviv-israel-protest-netanyahu.html",
+        "source": "Lars Dolder",
+        "timestamp": "2026-12-13T04:28:18.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Ohio State’s Jeremiah Smith wins 2026 Heisman Trophy - The Athletic - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNNmpQX2duLVp4SERSYWlRVGUtaHRXdTlmVUsxT1lsUmswZFRFbzFXTTZ6QV9tVF9IZTl3blYtUGRIZnFYblBocU9HdTM5TXBqV2ZvdnRndXlRcTVJR0h1SEF4WDA1MzlmQngtOTBzN1VyTjROMDVDeVFuRHRxUXEzNHcwN0Z2UERqMkowY1dfLTBEbEE0b3dYWVJvc2lZYVRTQXN2eVczTUo?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "source": "",
+        "timestamp": "2026-12-13T04:25:53.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Five killed as car on wrong side of highway collides with RTC bus near Anakapalli in A.P.",
+        "url": "https://www.thehindu.com/news/national/andhra-pradesh/five-killed-as-car-on-wrong-side-of-highway-collides-with-rtc-bus-near-anakapalli-in-ap/article71809954.ece",
+        "source": "",
+        "timestamp": "2026-12-13T04:25:46.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Musthafa Mundupara, Sunni Yuvajana Sangham State secretary, passes away",
+        "url": "https://www.thehindu.com/news/national/kerala/musthafa-mundupara-sunni-yuvajana-sangham-state-secretary-passes-away/article71806962.ece",
+        "source": "",
+        "timestamp": "2026-12-13T04:25:03.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Escaped Vandalur tiger recaptured after eight-day search",
+        "url": "https://www.thehindu.com/news/cities/chennai/escaped-vandalur-tiger-safely-recaptured-alive-tamil-nadu-minister-chennai-updates/article71809871.ece",
+        "source": "",
+        "timestamp": "2026-12-13T04:23:31.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Republicans stave off Democratic challenges in two Louisiana congressional runoffs",
+        "url": "https://www.theguardian.com/us-news/2026/dec/13/louisiana-house-midterm-runoff-elections",
+        "source": "Robert Tait",
+        "timestamp": "2026-12-13T04:22:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Escaped tiger captured in India after frantic search",
+        "url": "https://www.straitstimes.com/asia/south-asia/escaped-tiger-captured-in-india-after-frantic-search",
+        "source": "",
+        "timestamp": "2026-12-13T04:20:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "News in Frames: A trail of faith across borders",
+        "url": "https://www.thehindu.com/news/national/uttar-pradesh/news-in-frames-a-trail-of-faith-across-borders/article71809973.ece",
+        "source": "",
+        "timestamp": "2026-12-13T04:18:33.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Brasília (DF): sol e aumento de nuvens de manhã; pancadas de chuva à tarde e à noite",
+        "url": "https://g1.globo.com/df/distrito-federal/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-brasilia-df-sol-e-aumento-de-nuvens-de-manha-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:18:28.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Goiânia (GO): sol com muitas nuvens; pancadas de chuva à tarde e à noite",
+        "url": "https://g1.globo.com/go/goias/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-goiania-go-sol-com-muitas-nuvens-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:18:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Aparecida de Goiânia (GO): sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
+        "url": "https://g1.globo.com/go/goias/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-aparecida-de-goiania-go-sol-com-muitas-nuvens-e-periodos-de-ceu-nublado-noite-com-pancadas-de-chuva.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:17:45.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Cuiabá (MT): sol e aumento de nuvens de manhã; pancadas de chuva à tarde e à noite",
+        "url": "https://g1.globo.com/mt/mato-grosso/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-cuiaba-mt-sol-e-aumento-de-nuvens-de-manha-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:17:22.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Campo Grande (MS): sol com aumento de nuvens e pancadas de chuva à tarde e à noite",
+        "url": "https://g1.globo.com/ms/mato-grosso-do-sul/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-campo-grande-ms-sol-com-aumento-de-nuvens-e-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:17:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Porto Alegre (RS): sol com algumas nuvens e chuva passageira durante o dia; à noite o tempo fica firme",
+        "url": "https://g1.globo.com/rs/rio-grande-do-sul/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-porto-alegre-rs-sol-com-algumas-nuvens-e-chuva-passageira-durante-o-dia-a-noite-o-tempo-fica-firme.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:16:48.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Caxias do Sul (RS): sol com aumento de nuvens e pancadas de chuva no fim da manhã e à tarde; à noite, temporal",
+        "url": "https://g1.globo.com/rs/rio-grande-do-sul/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-caxias-do-sul-rs-sol-com-aumento-de-nuvens-e-pancadas-de-chuva-no-fim-da-manha-e-a-tarde-a-noite-temporal.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:16:29.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Joinville (SC): sol com muitas nuvens passando a nublado, com possibilidade de garoa, à noite; à noite ocorrem pancadas de chuva",
+        "url": "https://g1.globo.com/sc/santa-catarina/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-joinville-sc-sol-com-muitas-nuvens-passando-a-nublado-com-possibilidade-de-garoa-a-noite-a-noite-ocorrem-pancadas-de-chuva.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:15:56.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Vandalur tiger captured alive after massive 8-day search | Timeline",
+        "url": "https://www.thehindu.com/news/cities/chennai/vandalur-tiger-escaped-key-day-wise-updates-massive-search-gfd-22-chennai/article71794899.ece",
+        "source": "",
+        "timestamp": "2026-12-13T04:15:53.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Florianópolis (SC): sol com algumas nuvens; chove rápido durante o dia e à noite",
+        "url": "https://g1.globo.com/sc/santa-catarina/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-florianopolis-sc-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:15:30.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Maringá (PR): sol com muitas nuvens; pancadas de chuva à tarde e à noite",
+        "url": "https://g1.globo.com/pr/parana/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-maringa-pr-sol-com-muitas-nuvens-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:15:15.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Londrina (PR): sol com algumas nuvens; chove rápido durante o dia e à noite",
+        "url": "https://g1.globo.com/pr/parana/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-londrina-pr-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:14:55.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Curitiba (PR): sol com algumas nuvens; chove rápido durante o dia e à noite",
+        "url": "https://g1.globo.com/pr/parana/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-curitiba-pr-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:14:25.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para São Paulo (SP): sol com algumas nuvens; chove rápido durante o dia e à noite",
+        "url": "https://g1.globo.com/sp/sao-paulo/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-sao-paulo-sp-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:14:08.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Yemeni government forces take control of new positions in Taiz, report says",
+        "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemeni-government-forces-take-control-new-positions-taiz-report-says",
+        "source": "Hilal Saki",
+        "timestamp": "2026-12-13T04:14:05.000Z",
+        "matchedTracker": "yemen-conflict",
+        "feedOrigin": "rss"
+      },
+      "decision": "update",
+      "reason": "heavy triage: update for yemen-conflict — Yemeni government forces took control of new positions in Taiz, Middle East Eye reported on 13 December 2026.",
+      "confidence": 0.6,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para São Bernardo do Campo (SP): sol com muitas nuvens; pancadas de chuva à tarde e à noite",
+        "url": "https://g1.globo.com/sp/sao-paulo/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-sao-bernardo-do-campo-sp-sol-com-muitas-nuvens-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:13:49.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Santo André (SP): sol com muitas nuvens; pancadas de chuva à tarde e à noite",
+        "url": "https://g1.globo.com/sp/sao-paulo/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-santo-andre-sp-sol-com-muitas-nuvens-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:13:18.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Osasco (SP): sol com muitas nuvens; pancadas de chuva à tarde e à noite",
+        "url": "https://g1.globo.com/sp/sao-paulo/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-osasco-sp-sol-com-muitas-nuvens-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:12:59.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Guarulhos (SP): sol com muitas nuvens; pancadas de chuva à tarde e à noite",
+        "url": "https://g1.globo.com/sp/sao-paulo/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-guarulhos-sp-sol-com-muitas-nuvens-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:12:43.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para São Gonçalo (RJ): sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
+        "url": "https://g1.globo.com/rj/rio-de-janeiro/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-sao-goncalo-rj-sol-com-muitas-nuvens-e-periodos-de-ceu-nublado-noite-com-pancadas-de-chuva.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:12:19.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para o Rio de Janeiro (RJ): sol com muitas nuvens; pancadas de chuva à tarde e à noite",
+        "url": "https://g1.globo.com/rj/rio-de-janeiro/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-o-rio-de-janeiro-rj-sol-com-muitas-nuvens-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:12:02.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Nova Iguaçu (RJ): sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
+        "url": "https://g1.globo.com/rj/rio-de-janeiro/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-nova-iguacu-rj-sol-com-muitas-nuvens-e-periodos-de-ceu-nublado-noite-com-pancadas-de-chuva.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:11:45.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Niterói (RJ): sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
+        "url": "https://g1.globo.com/rj/rio-de-janeiro/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-niteroi-rj-sol-com-muitas-nuvens-e-periodos-de-ceu-nublado-noite-com-pancadas-de-chuva.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:11:25.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Year of defections and realignments in Punjab",
+        "url": "https://www.thehindu.com/news/national/punjab/punjab-2026-political-highlights-reviews-sad-bjp-congress-aap-defections-2027-assembly-polls/article71807197.ece",
+        "source": "",
+        "timestamp": "2026-12-13T04:11:17.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Duque de Caxias (RJ): sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
+        "url": "https://g1.globo.com/rj/rio-de-janeiro/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-duque-de-caxias-rj-sol-com-muitas-nuvens-e-periodos-de-ceu-nublado-noite-com-pancadas-de-chuva.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:10:52.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Vitória (ES): sol com algumas nuvens; chove rápido durante o dia e à noite",
+        "url": "https://g1.globo.com/es/espirito-santo/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-vitoria-es-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:10:28.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Vila Velha (ES): sol com algumas nuvens; chove rápido durante o dia e à noite",
+        "url": "https://g1.globo.com/es/espirito-santo/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-vila-velha-es-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:10:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "25 years of the Parliament attack: Revisiting the events of December 13, 2001",
+        "url": "https://www.thehindu.com/news/national/2001-parliament-terrorist-attack-25th-year-anniversary-afzal-guru-sar-geelani-india-fight-terrorism/article71807485.ece",
+        "source": "",
+        "timestamp": "2026-12-13T04:09:48.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Sete Lagoas (MG): sol o dia todo; muitas nuvens e pancadas de chuva de manhã e à noite",
+        "url": "https://g1.globo.com/mg/minas-gerais/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-sete-lagoas-mg-sol-o-dia-todo-muitas-nuvens-e-pancadas-de-chuva-de-manha-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:09:48.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Proposal sent to Centre for hiking mid-day meal material cost: Minister",
+        "url": "https://www.thehindu.com/news/national/kerala/proposal-sent-to-centre-for-hiking-mid-day-meal-material-cost-minister/article71807418.ece",
+        "source": "",
+        "timestamp": "2026-12-13T04:09:44.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Ribeirão das Neves (MG): sol o dia todo; muitas nuvens e pancadas de chuva de manhã e à noite",
+        "url": "https://g1.globo.com/mg/minas-gerais/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-ribeirao-das-neves-mg-sol-o-dia-todo-muitas-nuvens-e-pancadas-de-chuva-de-manha-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:09:31.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Contagem (MG): sol o dia todo; muitas nuvens e pancadas de chuva de manhã e à noite",
+        "url": "https://g1.globo.com/mg/minas-gerais/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-contagem-mg-sol-o-dia-todo-muitas-nuvens-e-pancadas-de-chuva-de-manha-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:09:01.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Betim (MG): sol o dia todo; muitas nuvens e pancadas de chuva de manhã e à noite",
+        "url": "https://g1.globo.com/mg/minas-gerais/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-betim-mg-sol-o-dia-todo-muitas-nuvens-e-pancadas-de-chuva-de-manha-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:08:37.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Belo Horizonte (MG): sol com algumas nuvens; chove rápido durante o dia e à noite",
+        "url": "https://g1.globo.com/mg/minas-gerais/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-belo-horizonte-mg-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:08:20.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Salvador (BA): sol com algumas nuvens e chuva passageira; à noite, muitas nuvens mas com tempo firme",
+        "url": "https://g1.globo.com/ba/bahia/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-salvador-ba-sol-com-algumas-nuvens-e-chuva-passageira-a-noite-muitas-nuvens-mas-com-tempo-firme.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:08:01.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Feira de Santana (BA): sol com muitas nuvens durante o dia e períodos de céu nublado; noite com muitas nuvens",
+        "url": "https://g1.globo.com/ba/bahia/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-feira-de-santana-ba-sol-com-muitas-nuvens-durante-o-dia-e-periodos-de-ceu-nublado-noite-com-muitas-nuvens.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:07:45.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Aracaju (SE): sol com algumas nuvens e chuva passageira; à noite, muitas nuvens mas com tempo firme",
+        "url": "https://g1.globo.com/se/sergipe/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-aracaju-se-sol-com-algumas-nuvens-e-chuva-passageira-a-noite-muitas-nuvens-mas-com-tempo-firme.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:07:13.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Maceió (AL): sol com algumas nuvens e chuva passageira durante o dia; à noite o tempo fica firme",
+        "url": "https://g1.globo.com/al/alagoas/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-maceio-al-sol-com-algumas-nuvens-e-chuva-passageira-durante-o-dia-a-noite-o-tempo-fica-firme.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:06:58.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para o Recife (PE): sol com algumas nuvens e chuva passageira durante o dia; à noite o tempo fica firme",
+        "url": "https://g1.globo.com/pe/pernambuco/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-o-recife-pe-sol-com-algumas-nuvens-e-chuva-passageira-durante-o-dia-a-noite-o-tempo-fica-firme.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:06:38.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Paulista (PE): sol, com pancadas de chuva de manhã e muitas nuvens à tarde; à noite, tempo firme",
+        "url": "https://g1.globo.com/pe/pernambuco/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-paulista-pe-sol-com-pancadas-de-chuva-de-manha-e-muitas-nuvens-a-tarde-a-noite-tempo-firme.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:06:14.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Olinda (PE): sol, com pancadas de chuva de manhã e muitas nuvens à tarde; à noite, tempo firme",
+        "url": "https://g1.globo.com/pe/pernambuco/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-olinda-pe-sol-com-pancadas-de-chuva-de-manha-e-muitas-nuvens-a-tarde-a-noite-tempo-firme.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:05:59.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Jaboatão dos Guararapes (PE): sol, com pancadas de chuva de manhã e muitas nuvens à tarde; à noite, tempo firme",
+        "url": "https://g1.globo.com/pe/pernambuco/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-jaboatao-dos-guararapes-pe-sol-com-pancadas-de-chuva-de-manha-e-muitas-nuvens-a-tarde-a-noite-tempo-firme.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:05:41.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Cabo de Santo Agostinho (PE): sol, com pancadas de chuva de manhã e muitas nuvens à tarde; à noite, tempo firme",
+        "url": "https://g1.globo.com/pe/pernambuco/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-cabo-de-santo-agostinho-pe-sol-com-pancadas-de-chuva-de-manha-e-muitas-nuvens-a-tarde-a-noite-tempo-firme.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:05:25.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para João Pessoa (PB): sol com algumas nuvens e chuva passageira durante o dia; à noite o tempo fica firme",
+        "url": "https://g1.globo.com/pb/paraiba/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-joao-pessoa-pb-sol-com-algumas-nuvens-e-chuva-passageira-durante-o-dia-a-noite-o-tempo-fica-firme.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:04:54.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Natal (RN): sol com algumas nuvens e chuva passageira durante o dia; à noite o tempo fica firme",
+        "url": "https://g1.globo.com/rn/rio-grande-do-norte/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-natal-rn-sol-com-algumas-nuvens-e-chuva-passageira-durante-o-dia-a-noite-o-tempo-fica-firme.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:04:29.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Fortaleza (CE): sol com algumas nuvens e chuva passageira; à noite, muitas nuvens mas com tempo firme",
+        "url": "https://g1.globo.com/ce/ceara/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-fortaleza-ce-sol-com-algumas-nuvens-e-chuva-passageira-a-noite-muitas-nuvens-mas-com-tempo-firme.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:04:03.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Teresina (PI): sol com algumas nuvens; chove rápido durante o dia e à noite",
+        "url": "https://g1.globo.com/pi/piaui/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-teresina-pi-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:03:31.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para São Luís (MA): sol com algumas nuvens; chove rápido durante o dia e à noite",
+        "url": "https://g1.globo.com/ma/maranhao/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-sao-luis-ma-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:03:07.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Palmas (TO): sol com aumento de nuvens e pancadas de chuva no fim da manhã e à tarde; à noite, temporal",
+        "url": "https://g1.globo.com/to/tocantins/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-palmas-to-sol-com-aumento-de-nuvens-e-pancadas-de-chuva-no-fim-da-manha-e-a-tarde-a-noite-temporal.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:02:51.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Macapá (AP): sol com algumas nuvens; chove rápido durante o dia e à noite",
+        "url": "https://g1.globo.com/ap/amapa/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-macapa-ap-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:02:27.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Belém (PA): sol com algumas nuvens; chove rápido durante o dia e à noite",
+        "url": "https://g1.globo.com/pa/para/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-belem-pa-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:02:01.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Boa Vista (RR): sol com algumas nuvens; chove rápido durante o dia e à noite",
+        "url": "https://g1.globo.com/rr/roraima/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-boa-vista-rr-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:01:44.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:40:25.928Z",
+      "candidate": {
+        "title": "Previsão do tempo hoje para Manaus (AM): sol com algumas nuvens; chove rápido durante o dia e à noite",
+        "url": "https://g1.globo.com/am/amazonas/previsao-do-tempo/noticia/2026/12/13/previsao-do-tempo-hoje-para-manaus-am-sol-com-algumas-nuvens-chove-rapido-durante-o-dia-e-a-noite.ghtml",
+        "source": "",
+        "timestamp": "2026-12-13T04:01:19.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss"
+      },
+      "decision": "discard",
+      "reason": "heavy triage: not cited by any update or new tracker in the plan",
+      "confidence": 0,
+      "model": "claude-code-action default",
+      "scanType": "heavy"
     }
   ],
   "weeks": [
