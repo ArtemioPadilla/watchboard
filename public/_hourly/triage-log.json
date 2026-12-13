@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T02:26:14.746Z",
+  "lastPruned": "2026-12-13T02:47:01.772Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -92135,6 +92135,103 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.64)",
       "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T02:47:01.723Z",
+      "candidate": {
+        "title": "30 arrested as right-wing protest blocks Tel Aviv highway for 5 hours; Netanyahu: ‘We’re just getting started’ - The Times of Israel",
+        "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPNzZYaEJZU0hUMDAyYlVDNEdxNzdnd1N6THo4MnBPUG1BcmREWDhIM29PYlo3NlA5SWs4bGFPaTZ3WkY5ZG9yNFJLS2plQVd3LWsxMUxqcDJYZFdtZDJUb2FrMjZ4N0xXcGd3WGpjRWllcHNySFY4LTJXcy0zT3dGOFQ2Y2pFTTY2ZFdzMDU0bHZleGVCb3hSellRWXc5cTZwa0pxdlppR0hLZnIxSUFZVnA4TnJ6MTdZdEZUT1g3NC00aGd3aGxwZUhKZWJwY05Ca2fSAdcBQVVfeXFMTVBzZkE0UzNTUklaTUpsYkg2NElfUC1aWFVkM2NsM1FGUzJnbXM2TVdTVkNvR0c1Vm1HTFA4N19oWllWbEN3RDdIVWFDYlBsbTUxeVlkYTFLbW1oMEoyTHhUa2N4bHFlakthaWx1QTJoWkVxOFlkR1ZkYVVkSnhDdkIwVlhWSXB3c0wwclppOG56R3l4cXZmVk1teFZ3WHJwaUF2ZmpyMG4wQzZYaVJXQkVPbF9RVXNsOUhaeHVEcF9yQUVKZEtwYVcxUUdvbnItZWFUNGh6MnM?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T01:30:00.000Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T02:47:01.724Z",
+      "candidate": {
+        "title": "Veinte años después - Reforma",
+        "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB5THFrci1aQzNncEtvZ1FKX3U3c0J1NzZNS2pYdWZsYXBzSXJyVkJneXRqclpob2g0bjBieXVoZWRnU3hjcGN6OFdjZndaRTBDSGVrYWNsS0lMVnR5UFdoM0ZxMnJtektKZ1M2Qjluc1E?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T11:10:25.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T02:47:01.726Z",
+      "candidate": {
+        "title": "Narendra Modi reúne a más de 15.000 seguidores en Toronto durante su visita a Canadá - DW.com",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSV90UTU1YkZYWGUwWGNWc2JhWGd0RTd5dkh6cmZqUlhMV01LMmNmNk56Uk41aTBLd1FoaVJuM0hKdVFaVTlENS1oazFkRnowSXd5NmNvdjdjNWNQUzI5R2hJWk9HWVpOQUJaTTRBTTYydDV6dDl3Zjh1ay04MXV5dzVPaFZrWlpwcDBrS2hlNGZCY2plNU1kU2dGeUd5Y29RTThQQmVsZ0ZMTVRZa0F3cVVxU3ZiUdIBtgFBVV95cUxNLW1YdWk3clNFdzFBbnE5cWhXRkNVb3dmaTRUQjBBV1FsU2RMd0REUXNQS3lXWjdSRC05QkZoaGpDOHNHRUJydF80cFR1SlpjN3NldWFvR1Jabk5mNDFNZzdmWGRKbTRNRUhWRzJKUFFYRVU2Q0paZTU4VEdFYVI4MmVsUVlDYjdvMkN6V0s5Q2szVF9Ba2s0b05DOFRUaXkyMGdfUUlxNjhKWXF6OU92N05kRUxUZw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T05:50:47.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 43.65,
+          "lon": -79.39,
+          "place": "Toronto",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T02:47:01.727Z",
+      "candidate": {
+        "title": "The Social Security Administration has cut off computer connections from state unemployment insurance programs to protect its data from cyberattacks affecting state systems earlier this month.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4jeu5lafi2v",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-13T02:30:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched battery-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T02:47:01.728Z",
+      "candidate": {
+        "title": "Thousands rally across US in honor of slain Chinese immigrant Jacky Liang https://aje.news/1vgb7g",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4jeu2tewr2a",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-13T02:30:06.324Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
       "model": null,
       "scanType": "light"
     }
