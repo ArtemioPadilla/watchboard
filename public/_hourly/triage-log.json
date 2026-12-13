@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T11:29:21.454Z",
+  "lastPruned": "2026-12-13T11:43:00.199Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -97513,6 +97513,143 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.79)",
       "confidence": 0.7925,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:43:00.138Z",
+      "candidate": {
+        "title": "Mother of Victim Brutally Murdered by Christa Pike Dies - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNZng0WXpYRk9MQWlhTXRrWklsazE4R20xVVpZQTR1UHp3N0o5anJSQzVRaVhYdW1LUEtKRU5XUi14TllWanBoTE0tX3JmZWhMUzZMZERENThyU2s2RUt3dWxVMDdiNkd1ZXlJeklUM2oyeUx3Nmw2WllFMnFRYl9VN0stM0w3VEhaaGJUTQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T20:15:30.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:43:00.140Z",
+      "candidate": {
+        "title": "Canada clinches India trade deal with farm tariff concessions, investment pledges - CNBC",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNbVNmLUJjUUJFcHdEVEVDQ3JFRWtFNEZRUHpXUTRRWnZNRXhNMmxsRExFMXhsZkVGeVk4STA3d2JNaFpYbmxydHI5MDBXMm9IOHJxVWF6LWNRUktuU21fY1RSMWJ4cVJVc1loeFdrUTVWVzEtNWlNY3VxaFY3cmxzUTVZbG8wMERUUmVmS3RPa2lHd2NwMzB6amllclUwSkXSAaQBQVVfeXFMTUkzcUdIMnk3bTFxTHQyM0MzMVFMU1hUU0ZBQ1VlNW1ncV9FdVVIcjhBYW11c25UZHZOQzFTaTQ0RXFFTFZoSFNBdVJUaXFTa1dGZXZqRUIwNkQwV3pnU3ZkODEtWGJGdWRrejdoSTFYWnk3aVN1N1JzUXFJeHlIdGctQ1RVcnZMeU04Tl9qMG5kX0h6RUNTM3Y1eUVfdlg4VUw5dEU?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T07:50:02.000Z",
+        "matchedTracker": "usmca-trade-rupture",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.79)",
+      "confidence": 0.7915,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:43:00.142Z",
+      "candidate": {
+        "title": "A nun accused a bishop of rape, questioned her faith — and then found it anew - NPR",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5Ic05qclk1SHJEanRKZ0w4V1hKeTdCaHd1ZnhuMW1aQklvQk1zcXJJbnQ2QU9EcWJESzRjZ0VzWEszd2VxVk9pRk5XV1o3N1pPM21JcmJuZ0JNV2pVb096aFNkdHN0bmV5Ny15NFg0eHdMSG56RHRwcm5nZVI?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T10:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:43:00.143Z",
+      "candidate": {
+        "title": "Catean casa Michelle Núñez, alcaldesa de Valle de Bravo; aseguran documentos y dispositivos electrónicos - El Universal",
+        "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcG1GMzEzN3I5UWY2TjNENVZfby1Cc1JTM2h5Y0YxeTNaU2U2NC1ZQzdEelUxQkVCMktMS181TEY5Nkw5UTJFVk9EdjVacU9iQXhhN19kNnM5WC1CNnhnQmRueW1CWE1qSEV0cmlLTFZYazJ5Y1E3eDRUMVRpSUV0bWpqUHBUNzBub3d6eG9pVWtPaVNIWE9rX3NMdHk0dzBhMkFxTDJmaER6d0N1MDhKdzhsa28zMzEtelZiZnp4OS1objhOaFhFeTZLb2tIUXQxN1liNHZvaFLSAewBQVVfeXFMUFZRNm9rWl9hcHlRZXZOOXRfLVNnSm9Ealo3WlI3VzA4X05HdEtsWTM4UUR6RDBvQWVJUE9YWkNlWFdoMzVBWHVTaGI0SWdEZkdXa1NYUW0zb2xQQjdsdjFYM2YzOXIza1pQTlJudl9GeE5qemNQT0gweUxmS0puZ1hDZnhLYURxQ0pvQWNGMHdNZi1pOE5wNllweVhUSG1nNExrUk9YNElwYmJDQzRpQXZaTzJVWXRsLWd3cVZvbXQ2R0NSYkhTcmh5V1I0TnhwVFgtd3hRMjFnbW9PV3BRRVFZZEFCX0QtODFhemc?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T00:31:31.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched pena-nieto-presidency on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:43:00.145Z",
+      "candidate": {
+        "title": "Pope Leo to appoint seven new cardinals in February, including New York archbishop reut.rs/4tT27Iq",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4kczwlp7m2n",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T11:30:15.000Z",
+        "matchedTracker": "pope-leo-health-crisis",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:43:00.147Z",
+      "candidate": {
+        "title": "After two Stanley Cup championships, a Conn Smythe trophy, Norris Trophy and 1,189 career regular-season games as a defenseman, Tampa Bay Lightning captain Victor Hedman added something new to his resume on Sunday — playing as a forward.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4kczrtoir2q",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-13T11:30:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched bad-bunny on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:43:00.148Z",
+      "candidate": {
+        "title": "Oil producers from the Gulf region to Latin America have relied on Chinese demand for two decades. What happens now?",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4kczngzas2f",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-13T11:30:05.800Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched iraq on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
       "model": null,
       "scanType": "light"
     }
