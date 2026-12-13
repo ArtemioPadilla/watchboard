@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T14:17:55.209Z",
+  "lastPruned": "2026-12-13T14:30:20.754Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -99808,6 +99808,126 @@
       "decision": "discard",
       "reason": "matched syria on a single token — no substance (score 0.32)",
       "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T14:30:20.614Z",
+      "candidate": {
+        "title": "Mosque’s Volunteer Security Guard Was Latest Bystander to Stop a Shooting - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOMEE4eE9hbWhNY2EweDIzVUtsYklHWXlKR2hBZ1Zrd2REMFZxa1Q3OUlObG1lbklNR0l3X1RSVThEZTFSLUlSMWJsZTVkOXNsQ01FTVdvZmVORVRmcjJNZVU4bWEteGN1dlV2My0yOVE1SldrVElXRF9fTWVVVHduUndQSWhORDBZUFR0Q3F2WWJ2aTNKdlhjZw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T03:00:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T14:30:20.615Z",
+      "candidate": {
+        "title": "Protest against Israel's new government leads to arrests - NPR",
+        "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQWjA2TndULU5LbklJMjBHdjcwNTZYQlZ0UnU4WllteU5WRlJFdTlCQ1hiLTVZQVlyNVRsanpIbWRaZVMwV05aQm9RNnFFN24zU2wwVFVXR3VWZW13SDhHWnNDd3V6aFBpTGRlLV9kc0MycGFTemcwcnBLNi1ab2M4eFQzQndOTnJUTV93?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T11:52:27.000Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T14:30:20.616Z",
+      "candidate": {
+        "title": "Pope Leo names his first batch of cardinals, including Archbishop of New York - CNN",
+        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5ubXg5LTZhX2hjTmZqNE1WdGg0Q3FFOV95ejY3UldMZWY4a1NqWFJLYUxDRERpNzB5a3czZ3lCQWhrbWJyakVDdGkwdndxcWFfb0RXb2Y2QlhvbjNlUHU0RFQ1dXNLUnRTUzBFOG5sWlBqdEUz?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T12:55:50.000Z",
+        "matchedTracker": "pope-leo-health-crisis",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T14:30:20.617Z",
+      "candidate": {
+        "title": "Houthis say Saudi strike killed 6 children, and other Mideast news - AP News",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE45Q21TbHNjVTMxUzBXdEZ2cngwTzVsemRaNFVZWFN6LVBhX2lfM1JBSUR0ZzRnWW9qcGFMMHJNWFVkdUJFOTFNcjdzWm5PQlR1Q2VfUEx1T19tMnBxUkdOVTJKZVFBWUtrdTY1aGI4ZmNrRExNOTFrS0xvZlU?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T14:04:00.000Z",
+        "matchedTracker": "saudi-arabia",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T14:30:20.618Z",
+      "candidate": {
+        "title": "El vórtice polar y El Niño 2.0: riesgos invernales - El Universal",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQUFpPRjQ1SENiU3E2ZHdXZGFUM1k0VnpXWlBDX1ZZVlJoSmVPRmVYcDBPTjRYSTU5a1lUdm95RjFUeS1aazZyQ2FuLTZjMHFJUzJENnBhbjBUMHFmRGZQWUtrZDFPeFR0TzJIdWNUekFaSDk2SmRWN0ZFRktDVFN4TE1iTmlzRkJidmdtRjYyb9IBowFBVV95cUxQaktSU25acXQybDN1SVlwSHo4Sm5mdTRVNGFnZGRUVnc2VVlrakctQ0t4MGNmSU5CU3QtS0g5ODVtSEFzRjdjamQzQzRQWUpUQzdoM0ZLUG4xQ09DMElBR0Z5Unlwa2l4am9oNk9zSHhfd2w3bTZKOFViSmNyNzg4Q18wOVB5Uk5NU3poa1dOSmp5NmtKT3BGc1ZoZWNaR2Vra2NR?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T09:56:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched super-el-nino-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T14:30:20.619Z",
+      "candidate": {
+        "title": "How X amplified Milwaukee mosque shooter’s video, manifesto https://aje.news/xbxbn2",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4kn3ij4cr2k",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-13T14:30:05.028Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
       "model": null,
       "scanType": "light"
     }
