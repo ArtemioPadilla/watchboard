@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T19:28:19.898Z",
+  "lastPruned": "2026-12-13T19:43:17.691Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -106424,6 +106424,86 @@
       "decision": "discard",
       "reason": "matched southeast-asia-escalation on a single token — no substance (score 0.26)",
       "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T19:43:17.642Z",
+      "candidate": {
+        "title": "Israel’s new foreign minister promises dramatic changes in first remarks - CNN",
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQZnJkNlF0T3JRV3E4RDBUMUJRS2NkUlRIZzhualA5SVVhTEV1N2FtcFY3RkdWNGlsVlJmejdLX18zYWU0RjY2QXRVZWFPNXlRamRsMUFWUkh2TDIyRXhsVzNFeHkzVWJ1bkpLcVhuMDJ4S3EwcVE3MW05c3YtZFhjNg?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T15:24:47.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T19:43:17.644Z",
+      "candidate": {
+        "title": "Atento conductor: estas cuatro vialidades cerrarán por Segundo Informe de Armenta en Los Fuertes - Diario Cambio",
+        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOZnJuYzA0Yl85MmdPTlQ0VVBJaGNQYlEwNDlPY1g0UW9mNlJzNmt0SzhTVlBfcEFuZE5oSHlJUFA4bjVPZXYxR05BdkQzejJQRXVBdjhrWU05ckdGd0VIMk0zNS1pQm51a3BHOXQ5V0tkRklTYUp0NHpRdWJHcDlKcmdTY29OV21pQWZCMlVTSnc3bDloSldlV0Rqc3owdk14WVpMR0wwYXlDRzNwMEp1QnJYSGhWTDdUT1U5bklNMGs1TDlwd2lfaHI1dkxKUERBT2ZQekoyZw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T01:05:29.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ecuador-narco-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T19:43:17.646Z",
+      "candidate": {
+        "title": "Monaco miss chance to close Ligue 1 gap after 4-2 defeat by Rennes reut.rs/4AlhDOY",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4l6fuz2er26",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T19:40:07.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T19:43:17.647Z",
+      "candidate": {
+        "title": "Somalia seeks to boost its economy and strengthen ties with its diaspora as its airline enters a competitive market.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4l5tvrydh24",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-13T19:30:04.395Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 5.2,
+          "lon": 46.2,
+          "place": "Somalia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched somalia-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
       "model": null,
       "scanType": "light"
     }
