@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T21:28:55.502Z",
+  "lastPruned": "2026-12-13T21:42:46.419Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -108660,6 +108660,126 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T21:42:45.850Z",
+      "candidate": {
+        "title": "Trump to meet Israel's Eisenkot at Mar-a-Lago as he weighs Iran strikes - Axios",
+        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5lSjQtZ21OQnNyNEsyS3ZDaFVRbW9tVnRzUzF0UndYWjlRY3FGUWhXTEFuMjM5LUNZWFM0NVVhUGI4OEZfbE9UQkVDaW9za0pMdHlBbGZ0WlFvWUlEOWVmTjlZRWRZZ3hqZnFtdV9rZGZ4ZDdveVdzUFdR?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T18:39:06.000Z",
+        "matchedTracker": "iran-conflict",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 32.07,
+          "lon": 34.78,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.66)",
+      "confidence": 0.6590833333333332,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T21:42:45.851Z",
+      "candidate": {
+        "title": "Arab Israelis trapped in car during Tel Aviv right-wing riot say they ‘feared for our lives’ - The Times of Israel",
+        "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPc0dQQ1J0YVVwdjBRTUhSdVNTVW1rMHJhOW1mV3gxTzcxVF9GdWk5dENyaElWX3BxMlNkTUxvUDVjOWYtTUpIZEN5YzZrc1RZaHI4SmI3bWxIQ05KRTFmdGhlMC1PbS1VcXVRSlg0ZTdGUnE5ci05eWdaS1RVMkExZnBUQ0t6MXM3d3FZUUh4MHBXT2JqT29lS2VNaU1HME9wdGFPdEV6cXhNQVFBZllPeFBYa3o1NmdlWmlzYTlR0gHDAUFVX3lxTE1STDVBNDNHbFRJd3FKQkt1eFBhWWVwLWNaUlhDS2haNGcwdUJGNzhCVEhtQ0RwY3haWTkzQ1Z4WEhFYThGdzM1Vm5BUG5Lbkx4RnJnWEZONEYyQ3RFWGNYRVYtTVU5eVZFMUNNSEtzYVd0RURLUmtjRjZxcER6aEJ3RVF1bWFIN0V2VTNtLUMwQXRtdDdlOTh4ckYta0otUEhxeFRkUHpDQi1NTGFxZmNxRHl3RWl3c3gwY2NYYmFwNk5vSQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T10:48:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T21:42:45.853Z",
+      "candidate": {
+        "title": "Microsoft President Calls on Congress to Move Faster on AI Rules - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNNHRKV2ZEN3g5cm04TE0xZHVSR3VBMGdsSFJxWlFybmJFTW5rYjlENlhhSXNCVTB6ck5aYzlJRzc3SnZuMzJpaWtLMEVCdW5ua3RzUG9YZjBXWGhUS0Mtb29QSzVjYVRYbl9HRE0wdnVDRVRwV2EtUm9HeG1jRnNqb2VnNlY2YVZESndJdURVVXYwZUJYSmFyamFnOVQ2ZmQ5bDZielV3?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T18:25:35.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T21:42:45.855Z",
+      "candidate": {
+        "title": "Deen Castronovo, Longtime Journey Drummer, Dies at 62 - Billboard",
+        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQUFJ0UERLLUpQMW81LUxxbHBkNmF6bGFvSkJ6Y2pEVFJNZkJubHBEUjZYbTJka1BVNnNFLU1YQVlDaGRHT0h3bU5PWC1OWnFrZEVrdl9EVko2TkplM25TOXhZb05ZdGFaaGZxYjNaQWJPNWNacWVuNFFJYlcxUjdiUTh2dTVrOEdCYkdOcXFiQUtkTmt0NEUzSHgxYzVYcEdsTEE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T20:03:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched bts on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T21:42:45.855Z",
+      "candidate": {
+        "title": "Magnitude 5.6 earthquake hits Gansu in China, GFZ says reut.rs/49T70bh",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4letho72527",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T21:35:05.000Z",
+        "matchedTracker": "china-tech-revolution",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T21:42:45.856Z",
+      "candidate": {
+        "title": "Polls have shown David Lisnard rising in popularity as he promotes himself as 'the best antidote to the extemes'.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4lekiebtb2h",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-13T21:30:04.438Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
