@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T07:19:35.321Z",
+  "lastPruned": "2026-12-13T07:32:57.201Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -96439,6 +96439,80 @@
         "url": "https://bsky.app/profile/reuters.com/post/3n4ju7sfosw26",
         "source": "bsky:reuters.com",
         "timestamp": "2026-12-13T07:05:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T07:32:57.138Z",
+      "candidate": {
+        "title": "Judge Blocks Trump Administration From Closing D.C. Golf Course - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNc2dyOGhuOVBjZGtBQnZmR2sxQ0ZXalp0OTJ6X3c0Skw3QTRCM1VTTVdxQ0FkYUd1Ynd0NnhFV3piWlhLaWtRbllTVmczRkVFRUNkUi1uM0pCUGk5UVlEUVp2VDNwbjVHN3F2dHR1MUZZTF9FR1dJQi1rMDdROEwzWUFOd2NhV0kxWVlyNUV5MGg?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T05:32:55.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T07:32:57.141Z",
+      "candidate": {
+        "title": "May Martinez, mother of 1995 Knoxville murder victim Colleen Slemmer, dies - WJHL",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOdlI2SjVGZ1hkdVd0QWhhRWd6UUlsWGdQWjhCOUJpejN3ZXNHY1BXTXlJVFlnejY5S1BGYXBZSHctYTRQanROcTVHTlFxMXFoNGxxS0N5MWQwLVAyNmcwelZXb0JucFlMdVFLdGhXTnJWeDAzbDkyYnM1TWNTenc3RXVlbWdNUkVFQVRkMS1tVFc4RFNQblB4ZE5tUXcxS0ZC0gGmAUFVX3lxTFBxWXhhdEdOZkkyVGd4OVREeVNPQ3dnV1l1MHNFYnBndVNhV3ctUmc2Z3Q3RldRdjdQUEJ2Vlgya1VJU2dwbDRGc3JrdkZ3bU5RcGJWZ0VVQ3pKSjZHOTY1OWFLaC01M0pCckIwRG1SaEVVSlN4aklvNi10YkdKd0E2NHZKdVJ6Qy1EVFdoRFBxMWpneGZWVXpEX0h1LWFwODRiS1UtZFE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T14:08:20.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T07:32:57.142Z",
+      "candidate": {
+        "title": "Marsh retiring from IPL for family reasons reut.rs/4ByKHUg",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4jvmpgalf22",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T07:30:13.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T07:32:57.144Z",
+      "candidate": {
+        "title": "Rescuers tranquilised the tiger with a dart gun after using drones, elephants and live bait to track it down.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4jvmglt3m2v",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-13T07:30:03.859Z",
         "matchedTracker": null,
         "feedOrigin": "bluesky",
         "sourceTier": 2
