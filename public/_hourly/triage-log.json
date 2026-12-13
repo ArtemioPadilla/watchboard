@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T21:42:46.419Z",
+  "lastPruned": "2026-12-13T21:57:16.632Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -108773,6 +108773,80 @@
         "timestamp": "2026-12-13T21:30:04.438Z",
         "matchedTracker": null,
         "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T21:57:16.567Z",
+      "candidate": {
+        "title": "Destruction of Serbian explosives plant leaves US and European military supply chains vulnerable - Fortune",
+        "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOOUtaUzZYaTEwUzF6V1ZndEJEUGRlU2JpTjZVamE3a3Jyc3RVNFFpaUEwMldONG16YVozRHVBWHJWSm5EZGdLblpSZEtUMHk5a0c5YW1KaFdHRC1iSjFaakpKWHBXbTUxMVk2TXZwaTRQV25oVVRmOFRXRHdIb0NQX3F4SWJRdmIwam9jN2VqajRabDFMTGdRUUFQZUxrZXh5SjdxM1pzSTd3N2FQQkZXNHFfQ0xEdGg2cDFFd0w3V0x6OUFtcW5BVmhIbXE4ZnR0d09ldFMzei0?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T17:30:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched hormuz-food-security-crisis on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T21:57:16.569Z",
+      "candidate": {
+        "title": "New York Archbishop named among Pope Leo’s first new cardinals - NPR",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOcW9xWWMtTFlGbkl1RTVVZmVDdmQ3V0sxQS12dFhOVU9PX2RrTlVKRjN3ZHNBSEJwQmcwSk9QeXREakJ6SEl5NENGaWw5T3RhOERNZ2NZS0NLOUF0dzNyTHdYMDNoUUVwakttVXJuUFNVMXBQWlZpc2UycWp5N2JWc01ISzdvTGtVNjNHOTVGc1JibzdRN1VEZlJld1NLenZkSHJ5dFBoV216QQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T17:58:29.000Z",
+        "matchedTracker": "pope-leo-health-crisis",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T21:57:16.571Z",
+      "candidate": {
+        "title": "Credit card bills might go up for millions: ‘Unwelcome news’ - Cleveland.com",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOXzlzamt1QV9mcGd6WEN4XzlKTWhIOVM4NkxMTFV6b2hIMmhvNjctaUpRblVPOTRiNUJhY3ZWU29WWGMxcFhIQS01bGY3SlNheHQxZGdDdS1DYWtQUVBVOEFCOF9jWWl2RFVPYzAwWkk3MHp1R1NhYnJpSXRVRWlTZXZoMWtnMDhpRW5sOUJYaDV0TkN5RURIU3pYSzhuYVFkcTh30gG3AUFVX3lxTE1KaHRnVXc0aXhJSUVNZWtITDFVbnp5dWRDQm5sLXdjU2JvUWE4MFZieER3eXhmTUt1X2c3bWlxTnVuVEd6b2t0WjdWZXg4YjN0RnZoVlRyQldTUjFaaU5SMmlXNFB1RjJvWlN2dFJJM1lqZjBUSUQ2WUlLaUlfSjBHOGpyYkRiemJBSUVOdGRUeHV0dVo0VmlWekNTcHpuaExwZm5maFpfNGlOWV9HYmVQWDh4dzd5UQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T17:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T21:57:16.572Z",
+      "candidate": {
+        "title": "Meganoticia feliz del IMSS e ISSSTE: listado completo de pensionados que recibirán doble depósito en enero 2027 - Ambito",
+        "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQR3cyMy1scTVCdmVVa0dQaEdzbk9TenFySWVLY3ZQeThMWExyNXhScVp3eFBNRU1nT3ZWY28zdUx3REpYcHdVMkhldHBuUGV0UlRzMHdYVlFBRDFzNkhRMmtuZDVYZy1LR2JyQVFWb2hfMHU2Z0REeUZZcnZvNDU0Y0c0VHdZeW9fM1BHSHVleHRhak1aU2pySDJCbUhsQnE4cmMzbnVWSmo5T3A4cU0zNDBRZUdZdTVOVzZfSFdjZUJQOUF3Z1JuNUZGa3BQYzFMUGdmdUZEMHhaY3Zpbl80N2Y0Ujh5ZzjSAewBQVVfeXFMTjNOODFWTWtJb1luTEFkbUpSWU5mRHY4N2J5UFNrUy1TdmsxWkZ6V0NnTm16VC1kTkNYVjZsZDl4NE1QN3pnUzhNaFgzaGN1NG01TWV4LV96NmxxblVkUS1QbFJwTm03QWktckF0cExzZzNqRmVNYmFXc3VoR3NQWk00T0UyaUtwRjZza3ZNeDRKTnhMZlVDZmRhUHJkNDRjRHBpRDh0dDFtTlFvdXNWSDFNQ0ljeTlTR0ZicG1LQ2lJNmVJZjVsMWRQZGQ1a3NHajVJYjB1VE1CLVotWU9MX2psNmVlLUtweGhic1o?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T18:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
         "sourceTier": 2
       },
       "decision": "discard",
