@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T23:16:47.057Z",
+  "lastPruned": "2026-12-13T23:28:40.916Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -109434,6 +109434,80 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.53)",
       "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T23:28:40.867Z",
+      "candidate": {
+        "title": "US commerce secretary faces mounting scrutiny in Nvidia scandal: ‘All roads lead to Lutnick’ - The Guardian",
+        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPZHdlRVBqczk4dmFLUUxvbG9PN016eDhqMk51elJVZWxGXzBTc0VGZU1xRDIxVnVxTDdUamVNZWJaaWxLWnBhSDZPc0RvdVFWT0NvLUp5ckRYT0RPby1XZXVfM0s2aEgtaU9ublhIOV9GYWhuM2I2b3FSajBDZ051Ymllcw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T18:23:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T23:28:40.868Z",
+      "candidate": {
+        "title": "Banks scramble to block a credit card rate cap as Washington eyes a crackdown - PBS",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNaGNmWS1vN0x4NmhLWjVQVHhnTEJLTGRNRmVxX2tibmhUdWU0ZF9ndE92QmFsRm9PbHRBQmZseHZZYVZORTNDc25SaTVXMmczbFhhak9jYzBQLV9wbXhXajlPTWJFTGRNSm12aFFCQ2pTZG9BLTVzMnlYbUlqN2tUVHp3YUZZaUtEN1lTWHFlRU9OQjNxRHRreFZtQ1RLMVg1b01iV1dwb3dwUl9zSVRIbl9panc?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T16:54:08.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T23:28:40.870Z",
+      "candidate": {
+        "title": "Bruce Campbell, William Shatner, Rob Lowe and More Remember Lee Majors: “The Man Earned His Stripes” - The Hollywood Reporter",
+        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPT1VHWWJqLUJMaUczVjE1V2l1WVFjLXZCa0FGYTVoNEhlMmw0WUFJTHZwb1BCT1EwdXJXY1N2OURDVzMzVHE1RUs1em8yNk9FZjcxU1BUWVo2bUc2eXJPaWsxcUdqR242THNBWUd6bTFER1Y4LVdtSEY1U1llQWZaQ3ZkWHBWUFhuVi1Zc2pDY2FwTkdBeDdDREFrbw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T22:32:14.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T23:28:40.871Z",
+      "candidate": {
+        "title": "Maestros de la CNTE recaudan fondos y víveres para apoyar estancia del EZLN en CDMX - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQcTRkd05sR2ZQUlRMYkF0a1NQVzJINDNYWDZNNC1IV0RvYXJFRzVxZ25VNVdSZy14VVdZdV9JcjVpdzZPQ3JndGVHVWw4RGVXa1FvZjJNU3k1aDlsX2l3WThybHRueDR0c1hVMFZtZVlvWG1kMDhjQmU1dmoxRE5VbUJRb2Y1blJmWm53WWl6S3FQbWd1LVQ0UHk4eWs1THFYd2lZcFlZSWtJZUxxanYxT29XYXg5ZXRscG1EVjQ2UXdvZVZWdDByTUxfdXhWSFF6VERpZw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T19:31:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 19.43,
+          "lon": -99.14,
+          "place": "CDMX",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched cdmx on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
       "model": null,
       "scanType": "light"
     }
