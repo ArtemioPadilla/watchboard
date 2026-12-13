@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T10:57:50.152Z",
+  "lastPruned": "2026-12-13T11:17:04.511Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -97302,6 +97302,217 @@
       "decision": "discard",
       "reason": "low score (0.00)",
       "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:17:04.463Z",
+      "candidate": {
+        "title": "Smoke rises from site of Serbia blast as cause remains unclear",
+        "url": "https://www.bbc.co.uk/news/videos/cq39gmk09wk7o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-13T10:38:08.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:17:04.464Z",
+      "candidate": {
+        "title": "What we know about the deadly Serbia factory blast",
+        "url": "https://www.bbc.co.uk/news/articles/c6jrevxpgnrgo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-13T06:34:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:17:04.466Z",
+      "candidate": {
+        "title": "Canada and India will cut or eliminate most bilateral tariffs, Carney says",
+        "url": "https://www.bbc.co.uk/news/articles/cqp9deerlrgdo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-13T03:36:30.000Z",
+        "matchedTracker": "usmca-trade-rupture",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:17:04.467Z",
+      "candidate": {
+        "title": "The hunt for missing flight MH370 is back on - but will finding it solve the mystery?",
+        "url": "https://www.bbc.co.uk/news/articles/c6x29kex5ly4o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-13T00:27:57.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:17:04.468Z",
+      "candidate": {
+        "title": "Exclusive: Vance warns of anti-AI revolution, prods CEOs to share gains - Axios",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5EeDYxMDZxUi1pODY5MWl1cFo3cFlXd21OdDBjMmNYQWFTd0V2bnl2c240dTBod0ZTT1RoYUczeHBtRGRrVGo2RUVvSFJjS0xUdXJBajVXZ3Y1aTgxaVNqRWFPM0hhX3NJcmxoVnhhZ3oyX1g1MWh6QjZKd2ZrNmc?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T01:02:31.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:17:04.469Z",
+      "candidate": {
+        "title": "Ukraine hits back on battlefield while suffering under Russian strikes - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQZUpsYWx0cmoyVXkyTDZNSjVGYXpUekdKMGVobzhmNWV6Q0lxM1Q0cERMTlNWc2ZMSzNWRFZrVldtYU1XZnVVS09SNUIta1VGcTJnaU9nbDc2clhQYTRGOVFCOUJkb2xQODlCb3lDYlFaLVhmVTQtc2dtYlJnOC1MbDg3aWZLVnNfNWRYbUw2bWkzRlVBcmVERTNFMVJEQW9kdlhES282MTUtYjlxM1JVaVdfZ3RlZzczbU52a3o4SUtZSWROeExDUTJ3?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T09:25:54.000Z",
+        "matchedTracker": "russia",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 48.4,
+          "lon": 31.2,
+          "place": "Ukraine",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.66)",
+      "confidence": 0.6590833333333332,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:17:04.470Z",
+      "candidate": {
+        "title": "AI Bust Threat Gets Xi’s Attention as China Faces Off Against US - Bloomberg.com",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQRzNGZ0NyVlpES01pQnpldktkRktHNzR1Tk5QWHduYVgwdXZrUU42LVg1YWxYRFFJdnVfYnlYZXlJVFZSaVZkdjM3UzRmZnQ2RFEwQlFHWGlBNGRPODdEMEJIT2xjdmFnMDU3SXRHUElieTl0SGVQckJybmFFMUtuMjhfdzhYbGE0T2dEcmc5a3FYU19hQU1GM1FVXzRYNUhWQlI0UGNBY2sydWFodmo1NTVEWllmdw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T05:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:17:04.470Z",
+      "candidate": {
+        "title": "Wordle today: The answer and hints for December 13, 2026 - Mashable",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE01dGsybUNYcVBUdDZiUnBpWEc5d2tMTkVlLVh0OHEyWjJaWFdoSHZGTWlKcFhZWjhFd0tDMkdJWmYyUWVHVU1LWS1RbmU2YTRmNlVBTEZDTjZCUjlvSnNMaXlCalgxVnNLTTRJSVktTm15NEh4RU1YVDlwcw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T06:34:29.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched papua-riots-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:17:04.471Z",
+      "candidate": {
+        "title": "Weakened Trump goes to G20 in Florida in search of win reut.rs/49hUtxW",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4kc6uddvi2m",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T11:15:07.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 27.77,
+          "lon": -81.69,
+          "place": "Florida",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:17:04.472Z",
+      "candidate": {
+        "title": "Explainer: What to expect from this week's G20 summit reut.rs/4BAABlU",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4kbmwrpw42y",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T11:05:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T11:17:04.472Z",
+      "candidate": {
+        "title": "In occupied West Bank, Google Maps takes Palestinians to wall, checkpoints https://aje.news/h0bjrn",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4kbdxcny22u",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-13T11:00:04.236Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.79)",
+      "confidence": 0.7925,
       "model": null,
       "scanType": "light"
     }
