@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T03:47:46.383Z",
+  "lastPruned": "2026-12-13T03:57:19.154Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -93816,6 +93816,63 @@
       "confidence": 0.6,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T03:57:19.105Z",
+      "candidate": {
+        "title": "Trump expected to sign Vietnam trade deal and meet China's Xi at G20 summit - CNBC",
+        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPV2lvMFNYZVJfMC1laDNBdGFrN1JZYkdlNGZBS3I4eWFHdXQtandOTVA4cUdVc016STFaQkN3SHh2Um5QVXVpTWwwcUxOMFhhWDYzbWRBY2FGSDYzajFLUkM0MlhseHp2WnpNRDFqOUhrSDB1TElBbTVRMGpqNHdLdWxaT0NTaXREZHAtS2Y3MEdKVTVDWm9WcHp6cnc5S2l2NUHSAacBQVVfeXFMTXBJWFdUcFZrdHB4U1l2ZGdmNG1ES2hHc2dyUTNCSGE3TEw3LUVIY0tZVm9FYXlUR0RPcnI5UlcwSzZFTUJUNDJNcWhXbWxNbjdBMXZwV1dodW03enZGT3JWem9oczJQUHFrS1RpeW4yNVlTaGF4QVRLTVdPRDFQOGlsS1JRNXQxOUpwY2lmcEpzQ0tzOFJURU5pYXZrbHlxUU9CMktVd1E?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T20:28:14.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 14.1,
+          "lon": 108.3,
+          "place": "Vietnam",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched trump-presidencies on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T03:57:19.107Z",
+      "candidate": {
+        "title": "Vance Implores Business Leaders to Boost Worker Prosperity - Bloomberg",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQVjM1Sm96TUR0QlloTzBYMHBzVGxLd09XS0pxaWg3Z1ExQ0VEazFjUU1rU0xYeEQ0STV6blFkVGg4Ynpoa21xQ2h3eDlJblFOSVhZSmg4SVRCaUtfSnh3ZWMtMTZkdVFNMzhKcHNwWGNrVS1aYXlfWE1vdW0xU0xSb2F4cWRBZFNETFFJSXVUR05iSWhJUFhUdnRJM2E3U3B6NWtPVVBJRTNIdUR5eWhQdA?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T23:50:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T03:57:19.110Z",
+      "candidate": {
+        "title": "Trump’s G20 arrives with notable absences and low expectations – but it could signal a future of smaller, more focused summits - The Conversation",
+        "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOaHg5NjNodWxyazktRjVvUUFkcTZXcnB0RHpLMjFMbXJkNWFSekhrTW1DUEZXR0RoOEM2dE41R3VyY0hmeGtRRFlRRDQtTzdXU1RpOGFKMEVfVzhkdkdfRk56cHFDWm5YRlJjeUdfTGVWcWNLMm16ckN5YzNzbXZzc0pabjg0TnRFSVFXSldEMWRhNmU4Sy1maDI4QWtjdDVJWkF2dDRzY3NKd2JCc184S1BVVUUtTnloT1JETk9MeWgtSHZpbmo3TEQ2cXpHTTl2MXlITjV6T09CdTV1UE5TWkdwUm1rbFhIRkdYZGJ3?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T22:03:18.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
