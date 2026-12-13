@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T09:43:21.206Z",
+  "lastPruned": "2026-12-13T09:57:46.966Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -96954,6 +96954,52 @@
       "decision": "discard",
       "reason": "matched iran on a single token — no substance (score 0.26)",
       "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T09:57:46.919Z",
+      "candidate": {
+        "title": "Trump and Xi prepare to meet again as Nvidia fallout leaves a rockier path for US-China relations - AP News",
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNRUh4YzRjMkt3NXFsdkJKWFJwaGFLT3lfVlZfR2FlbkpNbGhYT0FqaDZVUlRic2Z5bWFlbW9YLVR1Y0x2M3dqcXd2emtJTmFGcWkxaFB3SkFKZFBoY2FvT01vZUJhSjFiWHk2UGNvRnVMb084VEtRZXV0cGViWHh1NUV6UVktTWNIMW5NMjln?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T05:06:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T09:57:46.922Z",
+      "candidate": {
+        "title": "Thousands Heed Netanyahu’s Call to Protest Israel’s New Government - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNVmdrV3RUVUFGY0dVeUtkazdXVVJiZGtEMHdCbEJWblVEWGcxcXB2OWRVdkFJVlltMmVJZ1FJWlNFMElPTTVxa0FRTzNaVjB4VkJKX0wtVV83aG04YWthMFJ4UjdUZXNQVzUwZlNocFVZMDF3SWFKN3ozdzJBdkhRbUtiX1Vsa1NSenJEWk0xNWJORjds?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T04:28:18.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
       "model": null,
       "scanType": "light"
     }
