@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T16:42:18.833Z",
+  "lastPruned": "2026-12-13T16:57:57.678Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -103789,6 +103789,57 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T16:57:57.622Z",
+      "candidate": {
+        "title": "The Tesla-SpaceX Merger Is Off. Here's My Tesla Stock Prediction for 2027. - The Motley Fool",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPS2ZhWndhV1pBQnhidS1NenB1ZURiTnFJSkFlNVFPal9VOTVrb0tBandJdXVLQ3lnSXItRk5uWjVWZUFoRGZvSjBTbzlfS1lZZDFXTWRQS3pveFlYQ3RxUGdZOC1INndJRW9zVlFIT29tR2xIamZRV1RvaWhJT3Z0dnhxNFJmb1ZNRkRXUmY0dmctT2VaZ2dkckpLalNLcXZXWmtVUFMyekwtMDl5NmlHQ3VtSXg?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T12:14:01.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched spacex-history on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T16:57:57.625Z",
+      "candidate": {
+        "title": "'Six Million Dollar Man' star Lee Majors dies at 87, reports say reut.rs/4jSnsND",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4kuvxdj2x26",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T16:50:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T16:57:57.626Z",
+      "candidate": {
+        "title": "Odegaard double helps Arsenal thrash Bournemouth, stretch lead to six points reut.rs/4jNH7yf",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4kumz4mrv2y",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T16:45:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
