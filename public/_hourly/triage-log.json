@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T12:46:49.040Z",
+  "lastPruned": "2026-12-13T12:57:15.742Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -99251,6 +99251,46 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T12:57:15.693Z",
+      "candidate": {
+        "title": "Nano Banana 3 Is Eerily Good at Editing Photos: 10 Tricks to Try in Gemini - PCMag",
+        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQeThZUUg5Vi1nQlFjU0x5YUZjejd5TTgzUjR1SUFrMWd0WEMwX21OVjFrVm00b3BPYXpzUVVWMlhTQ2tpdENfUldqYmpXQWFMMWhzWE4xUG5LalcySlFPcGhjZ01TX0d3SXJKSTZWWGF6aHFndllnb2hKQzhUQWQ1OTNVZ2RfeG84X2tPNjNvUUtPcVpDUllEM0RKTmVjaFFMWHc?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T13:01:26.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ai-for-good on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T12:57:15.695Z",
+      "candidate": {
+        "title": "La historia de la meta de 3% para la inflación - El Financiero",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNSy16YmRpUk53RzNaanYwcXFZTU9IMndWY0RyY1Z4YXBaaUJucTZUc2RwTkg1c1hSRkRXOUowVWplM3NGMkRyUGpabUkzcThGZWZWbzlvMXJsNC1nejVBRFM1bm5aYzVSdHI2am9PS0RhYnZxVmt1UklpZlV2UDZrcFh4VkZRNVp3RGRSNkwyVXp0Wk1haWE4N3FFWG8wcW1QdUJvT1RHcHg3UFFCTlhwUy1WYzY?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T04:03:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 3.99,
+          "lon": -73.64,
+          "place": "Meta",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
