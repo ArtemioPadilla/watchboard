@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T22:17:16.288Z",
+  "lastPruned": "2026-12-13T22:29:31.424Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -109046,6 +109046,86 @@
       "decision": "discard",
       "reason": "matched sudan-conflict on a single token — no substance (score 0.26)",
       "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T22:29:31.325Z",
+      "candidate": {
+        "title": "Canada and India reach trade deal to eliminate almost all tariffs - The Washington Post",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOdGtnQUFnaGhPel9UZTY2TG1fMlMyUHlqZnpPakpGYUhVNEsxTUtaaEsxeGtDU0Rrb2pfUnFNYy1UMzZmYUhWaHFuLW01ekc3SlhEWGRNQXZBR3RCb1RFYmlNVWcxYTl0RmpjaWMtQ21wTjR0ZWdhcXVSbUlDT1BiV3M2UUVBN0poZDVLOG96S1ppUHR5NmNuM242LUdNNDd1?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T21:25:21.000Z",
+        "matchedTracker": "usmca-trade-rupture",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.79)",
+      "confidence": 0.7915,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T22:29:31.329Z",
+      "candidate": {
+        "title": "AstraZeneca Nears Rhythm Deal That Could Top $10.5 Billion - WSJ",
+        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOSzJQQnhZSV85YTFiQlhiNS1WeW1kSzVBZ0dyUS13R0l6T0VQNnZJVElKQlR1ZEkxTG95cC1tWEUtVkx4elBtTm01RlpRYU1maEZaaExoX3NjQTA4ODJNSWNTV2VnTTE4emJWWG1RNDdpeTBUMTRGVnpXM0tQaVBQRlhiOFVudGgxNGVqMGpLX2FiTTYzSmdRMmY0RkZHY09FakE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T20:29:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 52.21,
+          "lon": 0.19,
+          "place": "AstraZeneca",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T22:29:31.331Z",
+      "candidate": {
+        "title": "John McCarthy, el científico estadounidense que hace más de 70 años acuñó el término \"inteligencia artificial\" y predijo la actual revolución de la IA - BBC",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBzQ2p6Wkd5RGxTME11YVNLMDZiOV9jazNZYzVTdGFiODRVRGdvdmh4Si1GU0tmUzExR1FIc3ZMUFVJUGlCRnE5ZVk3Y1hQd1k2bFEtQlpvaG9OTzZS0gFiQVVfeXFMTXFzd2N1WWZBZHZQcWhmelBxX3dJSnJLcmhkZ3BMdUExZzZsa3g4OTg4ZWFmbTBPX09SaHRXbTM1Mkl5ZnJXV3JmNnFla3RnZmFmQ0pXQUU3UXVKcGVDejZNZFE?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T18:18:53.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ai-for-good on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T22:29:31.332Z",
+      "candidate": {
+        "title": "UK's Burnham rules out funding BBC with licence fee top-up for on-demand TV users reut.rs/3Y40k7x",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4lhmtup772m",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T22:25:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched horn-of-africa-drought on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
       "model": null,
       "scanType": "light"
     }
