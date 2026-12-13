@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T04:48:28.840Z",
+  "lastPruned": "2026-12-13T04:57:56.633Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -95427,6 +95427,154 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-13T04:57:56.549Z",
+      "candidate": {
+        "title": "Milwaukee mosque leaders praise sacrifice of man killed by gunman - NPR",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFA4NUlFblVOZ2JDX0J3R0gzQzZMX1hkdURmdDRRXzhJazlRNThqS3dKOXdKUUtOZXRnc0Z0VVhDbkhjS0V4U1ZIdlNoUzRndndxOUhmY0YwSW1fOF85bDdwRjNtY0pId0xtSV9lZjQwRnpZNkJhOF95SEZmZFlwQQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T03:02:46.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T04:57:56.550Z",
+      "candidate": {
+        "title": "Canada and India Reach Sweeping Trade Deal - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNdW5Ca3h4c2N1eU4tVjhCaFZqUkpPNmVwZVFGUDdqVldPbnZNa1E5ZHVYQ2dxQ0hHZHBVLTl4cDJqaWpfNHU5b2F0aHFjM1had3pOakI0dFN0UUg0LXZvVTZZdFVkbU95N1dPYXFPM0x5aGNiUWU2UUN0bEF1SWlveldB?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T23:22:38.000Z",
+        "matchedTracker": "usmca-trade-rupture",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T04:57:56.552Z",
+      "candidate": {
+        "title": "Vance pitches populism as ‘economic patriotism’ to business leaders at G20 summit - NBC News",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNclg3SEpUWW0zNVVkN2Vxd0lGX1pOVGNrdnoxakVnQVBSNUdYUVJkQWp4UmJlcWpDUHNpcVVUR3NmakdmR3o1ODBrQmxrNjR1X2RLbUhlNVlQTzV5YzNha0gxc1RKV1czeGVDcTl2aXc1NVlDM2hwVDhXeVgteDgtaEp5TEI3aDFhY3AxbEpDTF8tOW9ZM1R2VEpYVmhPUXdhRjlVQldGSVFCVl9neFJySnVudVpJTTZOT0IzYnFVY0Y?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T00:18:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T04:57:56.553Z",
+      "candidate": {
+        "title": "Key US allies decline Trump’s invitation to stay at his Florida golf club while attending G20 - The Independent",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOa0tBLWxxSHJBLVh0Y3JORndDN2pVVGotZ3V1X1dlM2xyTUdaVWt0VW9TSUdPU2otYTFOVTV6TmlCSTBPLS1QZ1BkTk5YV3ctaUwxamFGY2MxMkFtVXlxdlUxVTh2SC1kS2Y1TzMwYVM5T0dWclluVkYxQkNhN0I4aGNGcXVWeXRIRE8td3VkRTdqYmE1bGdvaWdDU0doQWFhbWpmcGs4UG1SYVp4NFpIY1M3WkRMLTM2NklpbHNKU1c?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T23:50:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 27.77,
+          "lon": -81.69,
+          "place": "Florida",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T04:57:56.555Z",
+      "candidate": {
+        "title": "Maestro Shifu recorre 120 km rumbo a la Basílica de Guadalupe cargando a la Virgen; dona ganancias a los peregrinos - El Universal",
+        "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOanRwTERXN3VxeHU2cGJxbXR1TzlVQi1lN2h3S2FVWHRNbVI1NkhsaG95MnlQSDVMY2NwUW5xaG9uWXMwQnlLR042MFRmampDOC1MUDFVNGw5YTVVdjd2YnpvMHR5TW9HUkNiVUpRNC1OQUxhMml1NjlPZTVxZDVZdy1yd183Z3d5SVRrOHdRMm9CV0oySnlfWmJyNjJRQWc4am5fcGN3TUw0Um9PTjZkd0hkR3RJMzR2dHVYUHdicVJ6dGJnWmhfTlJrR1Judm51Rl82RE5XbUxUMmhUSHhSOXcyTGNIQTM1NzNUcG93?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T18:02:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ecuador-narco-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T04:57:56.556Z",
+      "candidate": {
+        "title": "\"Lobos\" de la GN detienen a \"El Apa\", presunto jefe regional del CJNG en el Edomex - El Universal",
+        "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPY1BJalZwWF93V1BjUEVCcnA3U29oUm9xc052MTdOOEppSlZTcDk1SVotbFczdDV3MERlY1ZZeDBHQ2ZYTEo5anB4Rnh3dTEwN2d6ZzNreVZubHJGbXUtY0I5c0dRbjRBMTU0aExjOEtCZHE3ZlM2RTJqOFlQZVFQYnhJakRpSm1zT2kybjJLWl9qUGVId0Zjd3M1dUtrMHg5ckM1aExoODFCUGNHcUYwQ0x5bC05SDJyTjBMOWZEZkU2bWJIYlg5bnBvZEhtTmlTbkg3S2ZycUtRbFJaM3IwbNIB9AFBVV95cUxPZlFtTjA3TW9LU1hLWVJ1MFlHaUdVZXQ2bzRBMlEzY08zR0NBTHRxbUVDQlZla3Q5WS1LcXZlc01vSmJOWXh4cEdaUlFNMzBfNEpURjcwenB4R0JHc0h5Rm8zWEJnVmlmQzJKYWc2Vk9xNFdYdGFsQS1UVDYyU01xenFFbHVZanBuRHAzT21EalRLbVdZMzMzRmZVRlVYV2JYNVpDVjA5QmxaQS1sQldQdjdiMmlWdXBuNkJtdHU2VXBKRE5VdXB5Y3h0VUVkNEl0UmVMVUs2Q1VSb3gwNHRGR1lJMDJOSHRtOGhqcDdHcDVIaUdV?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T21:32:55.000Z",
+        "matchedTracker": "mencho-cjng",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T04:57:56.556Z",
+      "candidate": {
+        "title": "Fuertes Videos: Explota Pirotecnia En Festejos Guadalupanos - UnoTV",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNUVE4QVI0M1hhd1RkenlWZnZBVWd3Y1ZEUzJleUlqWURMN0hrZV90dnJ1TUlrVEgtN3RQTURncG9qQ0l4RmFFa2ZGb3ZCWVE0STIxazY0bk5SODNsQmVpNFU5YWYwYVFDa1dBdWxwRE5IY05vX205STBaX0c1elNOa2ZueVNBRmNUV1ZYemp4LUt2Ym4y?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T00:39:58.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T04:57:56.557Z",
+      "candidate": {
+        "title": "BREAKING: A federal judge blocks Trump’s planned renovation of a DC golf course in the latest setback for the president’s Washington revamp.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4jmr4e6qz2g",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-13T04:51:37.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
