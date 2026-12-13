@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T08:44:50.939Z",
+  "lastPruned": "2026-12-13T08:57:44.022Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -96709,6 +96709,63 @@
       "decision": "discard",
       "reason": "matched chernobyl-disaster on a single token — no substance (score 0.28)",
       "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T08:57:43.965Z",
+      "candidate": {
+        "title": "Escaped tiger captured in India after eight-day search - Al Jazeera",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxON2ZfclpqZ0FVem5EbGFNSmg0cVYyWXgzMDRfUzhTWFJUTV9FYXFPdEY0WmRNcXNoZGN2X0xsdjNWTE9yRWh2Wm5sS1FURDNVUmlRZld4YUFESlJFQlFmSjg3SzJMd2NEbVY1b1pkNUc0d2NZcHFIWlluVVNBbElQYUFkTER3S200bFpKdWp6VENLWmhXSlVHZGFtNk3SAaIBQVVfeXFMTXlwZ1B2QXp1MWtpRm1xamhDbzFic3VqeVVXd3RIVnJaVTZXZkFJa19xVEx3MHpndWNCNTY2ajE0WUFoc0xjRHF3Vktha0ozMVFSQU56dGY1Q2pqcTVPbmlhVzRfUDF2dHhTUWttQ1lYbTdMbmQ4U2l3Wl9rMGt2b09PZ1o1QVhOVkk2UFVtR2V1YUNJVE5Kdi1RUUpKLWhGblVn?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T07:09:26.000Z",
+        "matchedTracker": "india-youth-uprising",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T08:57:43.968Z",
+      "candidate": {
+        "title": "Prediction: A $10,000 Investment in Nvidia Made Now Will Be Worth This Much by the End of 2027 - The Motley Fool",
+        "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNY2FId2VDMjltXzk4RlJPQnd2ZGdmYVRIalc3YjVLZ3dueEVkTUllS1pKZE5RR1p6Y1U3LUd1WWVBQnhHcmF0MEt4emN5dFQ4eTdOZHZVbzctMlNXUVBpQ3B3aEN3cXRNTVMyazJGN0l2eFJhMU44WmZYUnNNczBiS3Z6MXRFTF92UXNqanAzdDZHc3VycEpZS19MMjZvUWhsZk9fUVBnSFlBUzIwTTNIamdpRUJDelAzaWFJVVJCZGJ0eFFnSlVlYjNOdGFTV3RZYXd6aQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T21:30:02.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T08:57:43.970Z",
+      "candidate": {
+        "title": "Robert De Niro Goes Method In 'Taxi Driver'-Coded 'SNL' Monologue - Deadline",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPUmhjRjBNSHhxN20yWGxiWnVqMThkS0hkMlRZTXdTVG15aDhveUgzOWxyeFpCM1J6YkxVa0xHUDhNbkQxd3pQSEVmTG1VNVU3QTZwenhKZnN1Q05pbHI0TEFndW9KZk5yNkdfUk9QSjE3SnFNelhYZ09Sd2FUV1dnQWF2TlUtcC1xa0phby1KWGpZQThmMk5NQWFJYVpaUF9JU3d3?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T05:01:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
       "model": null,
       "scanType": "light"
     }
