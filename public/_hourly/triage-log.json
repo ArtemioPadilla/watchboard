@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T10:42:08.292Z",
+  "lastPruned": "2026-12-13T10:57:50.152Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -97262,6 +97262,46 @@
       "decision": "discard",
       "reason": "matched mexico on a single token — no substance (score 0.32)",
       "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T10:57:50.100Z",
+      "candidate": {
+        "title": "Canada and India sign deal to cut or lower 95% of tariffs - Financial Times",
+        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPMDF1dmhGOHM3dzdIOGpFYWFsaEpPTEdreG1lQ0xmUTMxbmd0ekk0RDFWRUh6clVma05tcEhZQV84UFdGb0IwN0t1Y19MUGtrdTEyNUVmeG1FQjFYOVo5TlpvcVVGdEIxZXRmbldMME40OTdJZG4zNDBHeE9ubzBoMlVlemc?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T23:21:34.000Z",
+        "matchedTracker": "usmca-trade-rupture",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T10:57:50.102Z",
+      "candidate": {
+        "title": "Nace bebé de Carlos Rivera y Cynthia Rodríguez: con tierna foto anunciaron la llegada de María - Univision",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPeHV0TG1jczFES2pfWTRXZ0pyMFNkTmJ0bGRRbEdaT1dGZzEtNm1xMjZyT1JXckp3WWhTeVZMdVdKVjVqaDNUS2Z0MF9EWTd6QndlNWhlaHpvNDdBNENVMi1mYzRBb29BdTRZXzRyN1IzbDlpVWtPLXl4YmRhLV84ZHJkV3kyRlpYeUZtSkdodw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-12T22:44:49.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
       "model": null,
       "scanType": "light"
     }
