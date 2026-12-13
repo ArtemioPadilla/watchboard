@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-13T06:27:46.225Z",
+  "lastPruned": "2026-12-13T06:52:23.960Z",
   "entries": [
     {
       "timestamp": "2026-11-30T02:58:36.148Z",
@@ -96166,6 +96166,138 @@
       "decision": "discard",
       "reason": "matched global-recession-risk on a single token — no substance (score 0.26)",
       "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T06:52:23.920Z",
+      "candidate": {
+        "title": "Canada and India will cut or eliminate most bilateral tariffs, Carney says - BBC",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9CdzJjSTZNSzcyQTlvWTgydzhOZ2k0c21KamhvSzFHSkoxcW5VTlEyYW1kbG1EZS1DY2IzQ0xlS1A0YXdwN1pSOVRwcVFvbnZzUlNGNzFVOEZ1OWs?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T03:36:30.000Z",
+        "matchedTracker": "usmca-trade-rupture",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T06:52:23.922Z",
+      "candidate": {
+        "title": "Haiti evacuates thousands from city near capital as forces battle gangs - Al Jazeera",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYVhuOWplOWtKTm5fRXZGeFZ6aUFGSTlaZHVJRF9tdjdGTlExZURtbkJ5YlZocDJDaWVBX09sUm14LXdJSFlNSk03djZ4ZUZRc3dQY3hLM3lfWkZLVXdRa0JzdE1lOGYxUXJPb0N3M3BuaTVRbUxkMzhTQ2tFMUc5MVhvNm1mOGlKM3FHaDRsdWJuNjJZcFVBeDA2cVBlamlSREM5V1cwSXNrU0NfbkplQVk1NNIBuAFBVV95cUxQdl9oRWhSOXhvZUw2YU5yYUVLczFLa0tneExGalI1dEMtazZOc3oxcHQ0a0NiRFd6cDZ0dG5HREhtb0F2YVFKREJ0NDZuQlE5SkttX3hFYlh4dS1ERDJvUjlfcExJNXB5RE4zTS04RnRlblNlSGxVV3prUTQyNXNST0xFUlU3N2l5eDhhLU1zSlZfOVBiU2dLRVRleWFMU2hGTTRmdnd6YjJOdlNESWJfOWNMYkhRNnFw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T04:25:51.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 19,
+          "lon": -72.3,
+          "place": "Haiti",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched haiti-collapse on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T06:52:23.923Z",
+      "candidate": {
+        "title": "Indiana not to enforce nationwide hemp ban - Fox 59",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9odFFwWHlMSlh0WkN4TGVuQ1FTdkt1dHA3SzVVSDJLZFNkTHFuTmhFcmk0amN2c1UtRDBhNlF6bVY0b2JscUU3UWlsc0VtT3U0bHR0RnoxWVVWc2pmZnlRYkV4SjZYQWZOb0NIZjZKVzhpOFZFUExaOUhudjY4YUXSAYQBQVVfeXFMT1BDYTJrS3g4cW5fZnhnU3g2anRUcHJCR05EZlFVNWsyQTFDR3NMdS03S3MxY1JnYVg3Tml2ZTMyZVlTczNnVmJvRFAtUUoyN1VtWmxjSXBMSzdVNEtiSDFHRnh2UDBBaHlCYUlvZVBub2pCaTVDcFF5aUV4VGxfN2lONndN?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-12T16:20:54.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 39.79,
+          "lon": -86.13,
+          "place": "Indiana",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched fox-presidency on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T06:52:23.925Z",
+      "candidate": {
+        "title": "Díaz-Canel ante el plan de intervención de Estados Unidos en Cuba: “Ninguna fuerza del mundo podrá ser capaz de vencernos” - EL PAÍS",
+        "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQdzdQM1hraG9CWkZVbzU3ejlQRGdaOUthNVVLVDhidnFtZWktTDgwYzNXQi1RcndwUDBSNGlSbEtkdlNtX1g1cTVJbEVSY3lmRWE1NVliajQ2UDBuM3M4Unp5bl9jbkswY3FYU0FLNm9lWnY2ZkQ0eXZld3NIR1MwU1FCVm5pNHVtS0FKeTNyaGF4ZzZJZG43UVpBN1FXcVdsZDFxUzg2aDlMakNtc0E1clR0bVlMazlxczhzUDhmMlU5RHpxWFV1dDNHUTNVV2xDcDhUSlRXZU82SlRRVW5Zd0Myck9DSjRqdmNMZTBR?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T02:48:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 21.5,
+          "lon": -77.8,
+          "place": "Cuba",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched cuba-crises on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T06:52:23.926Z",
+      "candidate": {
+        "title": "Saudi firm Kingdom Holding plans to buy 17% stake in Riyad Bank for $3.8 billion reut.rs/4CX4vSJ",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4jteylizz2y",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T06:50:06.000Z",
+        "matchedTracker": "saudi-arabia",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-13T06:52:23.928Z",
+      "candidate": {
+        "title": "Reports: Michigan coach Jake Dickert firing remainder of Kyle Whittingham's staff reut.rs/4AIvEav",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4jt43nofq2k",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-13T06:45:08.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 42.75,
+          "lon": -84.55,
+          "place": "Michigan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
       "model": null,
       "scanType": "light"
     }
