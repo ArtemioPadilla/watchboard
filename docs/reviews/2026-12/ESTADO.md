@@ -1,6 +1,6 @@
 # Estado de la revisión 2026-12 — implementación
 
-Actualizado el 2026-12-09, tras la ronda de decisiones del dueño. El backlog de [README.md](README.md) marca cada ítem hecho con ✅ y el PR que lo cerró. Los issues de GitHub (label `review-2026-12`) siguen el mismo estado.
+Actualizado el 2026-12-14, tras la ronda de costo cero (§ "Ronda del 2026-12-14"). El backlog de [README.md](README.md) marca cada ítem hecho con ✅ y el PR que lo cerró. Los issues de GitHub (label `review-2026-12`) siguen el mismo estado.
 
 ## Resumen
 
@@ -26,6 +26,9 @@ Sin esto, varias piezas ya mergeadas están instaladas pero inactivas.
 | `X_POSTING_ENABLED=false` | Variable del repo (Settings → Secrets and variables → Actions → Variables) | X apagado; el notificador deja de anunciar propuestas (#566). Desde una sesión de Claude no se puede cambiar |
 | Correr `kv-newsletter-audit.yml` (después de `CLOUDFLARE_ACCOUNT_ID`) | Actions | Cuenta las claves `newsletter:` sin imprimir correos (#565); las claves se conservan por decisión K1 |
 | Perfil de Bluesky (nombre, bio, avatar, link) | App de Bluesky | C-06 |
+| Cuenta gratis en Resend, dominio verificado, `RESEND_API_KEY` (Worker y repo), `NEWSLETTER_POSTAL_ADDRESS` | resend.com, `npx wrangler secret put`, `gh secret set`, `gh variable set` | La newsletter (#594): hasta entonces `/newsletter/` dice "próximamente" y no se envía nada. Pasos 1–8 en la runbook, sección "Newsletter" |
+| Aprobar o descartar el borrador `serbia-explosives-factory-blast` (#577) | `gh workflow run approve-tracker.yml -f slug=serbia-explosives-factory-blast`, o cerrar #577 | Desde una sesión de Claude el dispatch fue rechazado; es decisión del dueño |
+| `TRACKER_DRAFTS_PER_WEEK` (opcional, hoy `0`) | Variable del repo | Que el tablero #600 ofrezca borradores de tracker; con `0` solo integra y encola |
 
 Comandos y pasos detallados: [docs/runbooks/secrets-and-variables.md](../../runbooks/secrets-and-variables.md). Todas las decisiones pendientes (33, con contexto medido, opciones y recomendación) están en [decisiones.html](decisiones.html); el plan de ontología entre trackers y eventos, en [docs/specs/2026-12-ontologia-trackers-eventos.md](../../specs/2026-12-ontologia-trackers-eventos.md).
 
@@ -59,15 +62,45 @@ El dueño respondió la hoja [decisiones.html](decisiones.html). Resultado:
 | B2 OG en proceso hijo | Hacerlo ya | #562 |
 | CA canary | Cerrar #387 | Cerrado |
 | ON, O1, O2, O4, O5, O6 ontología | Arrancar; O5 todo automático | ON-02 en #564 (63 pares, 41 trackers) |
-| O3 vocabulario de tipos | "No entiendo" | Pendiente: explicación en el spec; ON-01 bloqueado |
+| O3 vocabulario de tipos | "No entiendo"; el 2026-12-14, la recomendación | Vocabulario propio de 22 tipos alineado con PLOVER, el texto original se conserva (#598) |
 
 Hallazgos de esta ronda: el dispatch del heavy scan desde el light scan nunca pasaba del triage (faltaba `allowed_bots`, #560); el gate de axe dependía de los datos del día (#559); zod 4 sin adaptar habría dejado pasar datos inválidos en el nightly (#571); el heavy scan despacha el seed de un borrador antes de que se apruebe.
+
+## Ronda del 2026-12-14 (costo cero)
+
+El dueño pidió "todo, con tus recomendaciones, pero a costo cero": nada de servicios ni servidores de pago. Todo lo que sigue corre en GitHub Actions, el Worker gratuito o el plan gratuito de Resend.
+
+| PR | Qué | Estado |
+|---|---|---|
+| #590 | La validación que falla o revienta ya no deja pasar datos (#391, #384) | En `main` |
+| #591 | Traducciones servidas archivo por archivo cuando el hash del inglés coincide | En `main`; antes es y pt no servían traducido ningún tracker |
+| #596 | Traducción por tabla de frases con memoria (`i18n/memory/`) y write-back diario sin modelo | En `main` |
+| #588 | Embeds libres con atribución; datos y textos siguen reservados (decisión LI) | En `main`; `/embeds/` lo dice |
+| #592 | Subtítulos quemados en el video, sincronizados con la narración | En `main` |
+| #594 | Newsletter con doble opt-in en el plan gratuito de Resend, apagada hasta configurarla | En `main`; falta la cuenta (tabla de arriba) |
+| #593 | Una sola cola de historias ausentes con presupuesto semanal y tablero | En `main`; tablero #600, 20 issues sueltas de Scout cerradas con comentario (13 integradas, 5 a la cola, 1 duplicada, 1 cerrada; #381 caducó por la regla de 21 días) |
+| #589, #595 | Panel del modo sombra en `/metrics/`; arranque robusto del modelo de decisión y prefiltro del heavy scan detrás de una compuerta automática (≥ 7 días, ≥ 15 pp de mejora, < 5 % de descartes contradichos) | En `main`; la compuerta se abre sola, `DECIDER_PREFILTER=off` la apaga |
+| #598 | ON-01: 22 tipos de evento (decisión O3), `typeId` derivado en el build, el `type` original intacto | En `main` |
+| #597 | ON-03: 77 temas para los trackers | En `main` |
+| #599 | ON-04: catálogo de 509 entidades con QIDs de Wikidata | En `main` |
+| #601 | ON-05: entidades por evento, 91.4 % de cobertura, 99.0 % de precisión en 200 eventos etiquetados | En `main` |
+| #602 | ON-06: 236 sucesos con 509 eventos, 0 agrupaciones falsas en 100 revisados, 30.6 % de cobertura (meta 90 %); refresco semanal `ontology-refresh.yml` | En `main` |
+
+También: #434 cerrado.
+
+Medido el 2026-12-14 sobre lo aplicado el 9 de diciembre:
+- el video alterna corte por semana (W50 hook, W51 brief);
+- KPIs vivos frescos: 6 % (antes 1 %); se vuelve a medir hacia el 23 de diciembre (decisión KP);
+- modo sombra: la política B acierta 53 % frente a 36 % de las palabras clave (+17.4 pp), 3 de 67 descartes contradichos, 4 de 7 días;
+- el dispatch del heavy scan desde el light scan funciona (#560);
+- nightly en verde.
+
+Verificado en producción tras el deploy: `/newsletter/`, `/privacy/`, `/es/privacidad/` y `/metrics/` responden 200.
 
 ## Issues que quedan para el dueño
 
 - **#475 D-02**, **#477 D-04**, **#478 D-05** (ofrecer los embeds a medios), **#527 AUD-01** y **#528 AUD-02**.
-- O3 (vocabulario de tipos de evento), con la explicación en `docs/specs/2026-12-ontologia-trackers-eventos.md`.
-- Las propuestas de `docs/proposals/` (newsletter, video, Scout), que esperan su decisión.
+- Las propuestas de `docs/proposals/` ya aplicadas: newsletter (#594), Scout (#593) y video (#592, subtítulos). Queda la de herramientas de video (`video-tools.md`), sin decisión pendiente.
 
 ## Verificado en producción (2026-12-08, tras el deploy de #555)
 
@@ -103,4 +136,5 @@ Cada PR lista lo suyo en "Pendiente de verificar en CI/producción". Lo más imp
 - Dos PRs que mergean sin conflicto de texto pueden romper el build: #530 quitó `buildNow` de la página de tracker y #533 lo seguía usando (arreglado en #546). Desde entonces cada merge que toca páginas se verifica con un build completo de `main`.
 - El e2e de `main` llegó a estar en rojo por specs que otros PRs dejaron desactualizados (#536, #542, #548); #549 los arregló. Un spec que falla en `main` pone en rojo a todos los PRs y esconde fallos reales.
 - El navegador de CI (headless shell de Chrome 145) y el local (Chromium más nuevo) no siempre coinciden: un ticker renderizado en el servidor rompía el primer Tab solo en el de CI (#552). Para reproducir un fallo de e2e de CI, usar el mismo build del navegador.
+- Resolver conflictos uniendo las dos versiones línea a línea rompe código y documentos: en esta ronda dejó dos listas de imports y una llave sin cerrar en `mcp/lib.test.ts` (#598) y triplicó la línea de estado del spec de la ontología. Después de cada merge con `main`, leer el diff de los archivos en conflicto antes de subir.
 - Un `npm ci` dentro de un worktree cuyo `node_modules` es un enlace vació la instalación compartida durante la implementación; se restauró.
