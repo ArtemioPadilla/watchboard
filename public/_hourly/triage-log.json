@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T08:58:08.743Z",
+  "lastPruned": "2026-12-14T09:26:21.766Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -93258,6 +93258,229 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.53)",
       "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:26:21.699Z",
+      "candidate": {
+        "title": "UK 'almost certain' Russia behind energy cyberattack, Burnham says - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPb2hBSjVGSHFhRVhjWHkwR3F6NHZRNGw5Ui1WY2xyVTRCOFlfVVozUW9vRUlWbllOMEdDNFJ2Sl9BQlJDa01DcllXZFFia2FlT1VHWi1yZkZJMzhacWpfNVU3TGFzQWdid1J3VEpYTWFMcGN1NVQwZ1JjTnY5T3Vhd0xWRW5waWxWNU5tRU1oM2wwS1pvUG1zNlJmYVdySms2dGd6UEFhREdsaU1p?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T07:18:40.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched russia on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:26:21.702Z",
+      "candidate": {
+        "title": "Vietnam announces Boeing deals, approval of Trump Tower ahead of US trade agreement - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNLU5tbzlLc1ZaMVhQcVpETlY5QkcyUUttZ0doTFkwUm0wQXVSRUVlRElGYU9tMVRJME12RzVJai1SbW9pVUJjU0U2US1qaUVWcXlHM3U0VWpyWl8tOUc2dFRmZmR3ZzVxSC1Oc2RGX1Z5VlVRMV84MkxrX05fZmR1U0NwRTF3cnlvbWluRW9RQzlmZ3hCc0tZTDRwaW9IeWppcWVXLWpDcmVBWnQ2Mk9vekRmMmF0d2RfWEo1STRmMkZFZmRzbUZWLTBpbi1OZmhhMF9uTU5n?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T07:49:22.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 14.1,
+          "lon": 108.3,
+          "place": "Vietnam",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched trump-presidencies on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:26:21.704Z",
+      "candidate": {
+        "title": "Global regulators intensify scrutiny of hedge fund trading in government bonds - Financial Times",
+        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQRnJFdkMwVF9sb1N4djJsVUx6aExUMUZzakl0Q2U1aUxnbXlZandPWUExMm5JNDhnTE9uWTh5WkZwN3N5TUpwR2dkWmhOVmZUbzVlUEFDYU5FaHA2U3RMeGM3dkU0M05GbTZ0ZHF5VmVCOUlZbTJLQnFzaFZpX2JiV3BXMnI?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T06:00:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:26:21.706Z",
+      "candidate": {
+        "title": "South African rand softens as focus turns to inflation data reut.rs/4BwlCco",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mmiz5ji62d",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T09:25:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched argentina on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:26:21.709Z",
+      "candidate": {
+        "title": "Emergency service crews rescued people from a damaged building in Gansu province, China, following a magnitude 5.8 earthquake. The quake killed at least 61 people, injured more than 100 others and damaged thousands of houses, state media reported. reut.rs/4tWenrz",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mlx42oqz27",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T09:15:03.000Z",
+        "matchedTracker": "china-tech-revolution",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:26:21.711Z",
+      "candidate": {
+        "title": "As the UK accuses Russia of launching a major cyberattack on its energy sector, banks are under pressure to improve their security amid fears AI may soon be able to break existing encryption. Elena Casas takes a look.",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mlv4sxhs26",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T09:13:57.571Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched russia on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:26:21.713Z",
+      "candidate": {
+        "title": "India's wholesale prices rise 11.92% year-on-year in November reut.rs/49n9z5e",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mlob3jyc2y",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T09:10:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:26:21.714Z",
+      "candidate": {
+        "title": "Chery, NIO, JAC plan to form new JV reut.rs/4CRH1ye",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mlfafocq26",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T09:05:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:26:21.714Z",
+      "candidate": {
+        "title": "UAE's etisalat to buy 25% of Iraqi telecoms firm iQ to boost regional connectivity reut.rs/4AqYQls",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ml4qqyaj2u",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T09:00:19.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched iraq on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:26:21.715Z",
+      "candidate": {
+        "title": "Even the dead are not safe from settlers as Palestinian cemeteries attacked https://aje.news/unbe7g",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4ml4efztr2h",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-14T09:00:06.413Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:26:21.717Z",
+      "candidate": {
+        "title": "BREAKING - WhatsApp, Facebook, Instagram and Microsoft Azure are facing global service disruptions, including in Pakistan, the country’s IT minister says.",
+        "url": "https://t.me/insiderpaper/46508",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-14T09:25:54.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": 30.4,
+          "lon": 69.3,
+          "place": "Pakistan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.24)",
+      "confidence": 0.23716666666666666,
       "model": null,
       "scanType": "light"
     }
