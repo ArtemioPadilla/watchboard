@@ -1,0 +1,40 @@
+[
+  {
+    "id": "2026-12-09-alpha-casualties",
+    "date": "2026-12-09",
+    "trackers": [
+      "alpha-war"
+    ],
+    "sections": [
+      "casualties"
+    ],
+    "wrong": {
+      "en": "A casualty figure was doubled.",
+      "es": "Una cifra de víctimas estaba duplicada."
+    },
+    "fixed": {
+      "en": "The casualty figure now matches the UN count.",
+      "es": "La cifra de víctimas ahora coincide con el conteo de la ONU."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/1"
+  },
+  {
+    "id": "2026-11-01-old",
+    "date": "2026-11-01",
+    "trackers": [
+      "*"
+    ],
+    "sections": [
+      "other"
+    ],
+    "wrong": {
+      "en": "Old.",
+      "es": "Viejo."
+    },
+    "fixed": {
+      "en": "Old fix.",
+      "es": "Arreglo viejo."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/2"
+  }
+]

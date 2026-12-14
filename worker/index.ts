@@ -21,9 +21,16 @@
  *   POST /alerts                 → store a new alerts.json; requires
  *                                  `Authorization: Bearer <ALERTS_SECRET>`
  *                                  (sent by light-scan.yml, handlers/alerts.ts)
+ *   GET  /newsletter/status      → { configured } — the site form shows
+ *                                  "coming soon" until RESEND_API_KEY is set
+ *   POST /newsletter/subscribe   → double opt-in: 202 + confirmation email;
+ *                                  503 while RESEND_API_KEY is unset
+ *   GET|POST /newsletter/confirm → confirm page / confirm once (POST)
+ *   GET|POST /newsletter/cancel  → drop a pending request
  *   POST /newsletter/unsubscribe → remove an address stored before the
  *   GET  /newsletter/unsubscribe   newsletter was retired (HMAC link)
- *   /newsletter/subscribe, /newsletter/send → 410 Gone (newsletter retired)
+ *   POST /newsletter/send        → 410 Gone (the issue is sent from CI)
+ *   See handlers/newsletter.ts.
  *
  * Scheduled (cron trigger, see wrangler.toml):
  *   - RSS poll → web push (handlers/cron.ts)
@@ -62,6 +69,14 @@ export interface Env {
    * serving whatever was stored last until it is ALERTS_MAX_AGE_MS old.
    */
   ALERTS_SECRET?: string;
+  /**
+   * Worker secret: Resend API key (full access) for the newsletter's double
+   * opt-in. Unset = POST /newsletter/subscribe answers 503 and the site form
+   * stays "coming soon" (handlers/newsletter.ts).
+   */
+  RESEND_API_KEY?: string;
+  /** Optional [vars] entry; default "Watchboard <newsletter@watchboard.dev>". */
+  NEWSLETTER_FROM?: string;
 }
 
 // Import handler modules
@@ -152,8 +167,12 @@ export default {
         case '/':
           return jsonResponse({
             service: 'Watchboard Push Notifications',
-            endpoints: ['/subscribe', '/unsubscribe', '/preferences', '/cron', '/health', '/alerts', '/newsletter/unsubscribe'],
-            retired: ['/newsletter/subscribe', '/newsletter/send'],
+            endpoints: [
+              '/subscribe', '/unsubscribe', '/preferences', '/cron', '/health', '/alerts',
+              '/newsletter/status', '/newsletter/subscribe', '/newsletter/confirm', '/newsletter/cancel',
+              '/newsletter/unsubscribe',
+            ],
+            retired: ['/newsletter/send'],
           });
         default:
           // Newsletter routes (all under /newsletter/*)
