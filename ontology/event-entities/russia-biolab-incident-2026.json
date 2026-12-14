@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "tracker": "russia-biolab-incident-2026",
+  "catalog": "2026-12-14T05:05:54.319Z",
+  "events": {
+    "death_not_linked_to_plague_oct8": {"entities":[]},
+    "lab_worker_death_reported_oct5": {"entities":["Q159"],"agent":"Q159","place":{"name":"Irkutsk","lat":52.3,"lon":104.3,"kind":"center"}},
+    "rospotrebnadzor_denies_second_case_oct9": {"entities":["Q7817"],"place":{"name":"Irkutsk","lat":52.3,"lon":104.3,"kind":"center"}},
+    "russia_denies_antiplague_measures_oct6": {"entities":["Q159","Q7817"],"agent":"Q159","place":{"name":"Russia","lat":61.5,"lon":105.3,"kind":"country","id":"Q159"}},
+    "who_confirms_russia_lab_death_oct10": {"entities":["Q7817","Q159","Q30","Q324546","Q649"],"agent":"Q7817","place":{"name":"Russia","lat":61.5,"lon":105.3,"kind":"country","id":"Q159"}}
+  }
+}
