@@ -1,8 +1,6 @@
 # Ontología de trackers y eventos — plan detallado
 
-**Fecha:** 2026-12-09 · **Estado:** aprobada el 2026-12-09 con las decisiones O1, O2, O4, O5 y O6 del dueño (§11); O3 decidida el 2026-12-14 (vocabulario propio alineado con PLOVER). ON-01, ON-02 y ON-03 implementados · **Actualiza:** [2026-04-22-knowledge-graph-design.md](2026-04-22-knowledge-graph-design.md), aprobada en abril y nunca implementada.
-**Fecha:** 2026-12-09 · **Estado:** aprobada el 2026-12-09 con las decisiones O1, O2, O4, O5 y O6 del dueño (§11); **O3 sigue pendiente** (el dueño pidió explicación), así que ON-01 no empieza. ON-02 y ON-04 implementados · **Actualiza:** [2026-04-22-knowledge-graph-design.md](2026-04-22-knowledge-graph-design.md), aprobada en abril y nunca implementada.
-**Fecha:** 2026-12-09 · **Estado:** aprobada el 2026-12-09 con las decisiones O1, O2, O4, O5 y O6 del dueño (§11); **O3 sigue pendiente** (el dueño pidió explicación), así que ON-01 no empieza. ON-02 y ON-03 implementados · **Actualiza:** [2026-04-22-knowledge-graph-design.md](2026-04-22-knowledge-graph-design.md), aprobada en abril y nunca implementada.
+**Fecha:** 2026-12-09 · **Estado:** aprobada el 2026-12-09 con las decisiones O1, O2, O4, O5 y O6 del dueño (§11); O3 decidida el 2026-12-14 (vocabulario propio alineado con PLOVER). ON-01 a ON-04 implementados · **Actualiza:** [2026-04-22-knowledge-graph-design.md](2026-04-22-knowledge-graph-design.md), aprobada en abril y nunca implementada.
 
 ## 1. Resumen
 
