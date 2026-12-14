@@ -1,8 +1,64 @@
 {
   "version": 1,
-  "generated": "2026-12-14T11:20:16.736Z",
+  "generated": "2026-12-14T11:33:55.287Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261214113303-www-scmp-com-news-world-africa-article-3378029-nigeria-becom",
+      "timestamp": "2026-12-14T11:33:03.356Z",
+      "tracker": "nigeria",
+      "title": "Nigeria becomes deadliest conflict-hit country after Ukraine",
+      "url": "https://www.scmp.com/news/world/africa/article/3378029/nigeria-becomes-deadliest-conflict-hit-country-after-ukraine",
+      "source": "Agence France-Presse",
+      "sourceTier": null,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "heavy"
+    },
+    {
+      "id": "20261214113303-www-aljazeera-com-news-2026-12-14-uk-accuses-russia-of-cyber",
+      "timestamp": "2026-12-14T11:33:03.356Z",
+      "tracker": "ukraine-war",
+      "title": "UK accuses Russia of cyberattack on energy sector this summer",
+      "url": "https://www.aljazeera.com/news/2026/12/14/uk-accuses-russia-of-cyberattack-on-energy-sector?traffic_source=rss",
+      "source": "",
+      "sourceTier": null,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "heavy"
+    },
+    {
+      "id": "20261214113303-www-aljazeera-com-news-2026-12-14-china-earthquake-kills-at-",
+      "timestamp": "2026-12-14T11:33:03.356Z",
+      "tracker": "gansu-earthquake-2026",
+      "title": "China earthquake kills at least 61: Why Gansu region is so vulnerable",
+      "url": "https://www.aljazeera.com/news/2026/12/14/china-earthquake-kills-at-least-61-why-gansu-region-is-so-vulnerable?traffic_source=rss",
+      "source": "",
+      "sourceTier": null,
+      "score": 0.8,
+      "severity": "elevated",
+      "decision": "new_tracker",
+      "feedOrigin": "rss",
+      "scanType": "heavy"
+    },
+    {
+      "id": "20261214113303-bsky-app-profile-reuters-com-post-3n4msesiqbd26",
+      "timestamp": "2026-12-14T11:33:03.356Z",
+      "tracker": "myanmar-civil-war",
+      "title": "EXCLUSIVE: Myanmar's military-backed government prepares new peace plan to engage rebels reut.rs/49kWsBD",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4msesiqbd26",
+      "source": "bsky:reuters.com",
+      "sourceTier": 2,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "heavy"
+    },
     {
       "id": "20261214104510-bsky-app-profile-reuters-com-post-3n4mqg6sj2p26",
       "timestamp": "2026-12-14T10:45:10.500Z",
@@ -929,76 +985,6 @@
       "feedOrigin": "rss",
       "scanType": "heavy",
       "resolved": true
-    },
-    {
-      "id": "20261213122935-timesofindia-indiatimes-com-defence-international-russia-put",
-      "timestamp": "2026-12-13T12:29:35.248Z",
-      "tracker": "russia",
-      "title": "Russia puts Sarmat 'Satan' nuclear missile into service: All about the ICBM",
-      "url": "https://timesofindia.indiatimes.com/defence/international/russia-puts-sarmat-satan-nuclear-capable-missile-into-operational-service-what-to-know-about-its-icbm/articleshow/136697910.cms",
-      "source": "YASHASVI VASISTHA",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "resolved": true
-    },
-    {
-      "id": "20261213122935-bsky-app-profile-reuters-com-post-3n4jwhdbvmu2r",
-      "timestamp": "2026-12-13T12:29:35.248Z",
-      "tracker": "ukraine-war",
-      "title": "Russia says it struck three cargo ships near Ukraine's Odesa reut.rs/4AwtKZO",
-      "url": "https://bsky.app/profile/reuters.com/post/3n4jwhdbvmu2r",
-      "source": "bsky:reuters.com",
-      "sourceTier": 2,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "bluesky",
-      "scanType": "heavy",
-      "geo": {
-        "lat": 61.5,
-        "lon": 105.3,
-        "place": "Russia",
-        "method": "gazetteer"
-      },
-      "resolved": true
-    },
-    {
-      "id": "20261213082315-news-google-com-rss-articles-CBMimgFBVV95cUxQRTBoM05PMXlHcTU",
-      "timestamp": "2026-12-13T08:23:15.899Z",
-      "tracker": "israel-palestine",
-      "title": "Baby delivered alive but in critical condition after Israeli strike kills his parents in Gaza - CBS News",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQRTBoM05PMXlHcTUtZXc4V1Bud1dES2twVkZSZFR5RV9KbTNUcDZib3pWRkZiVXg1X3NfUnJNX2ljVGUxNFlYOGtscXpydjEtZExIWS1tSDdBME1EYlFpczlqWTlKYy02VXZnVnpQVXpyd2NHVjkxNFFtZDA0S29sVG9GNHctTWRsQ1RrN0JYNks1TGE0ak5aV1hR?oc=5",
-      "source": "google-news-en",
-      "sourceTier": 2,
-      "score": 0.953,
-      "severity": "critical",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "light",
-      "geo": {
-        "lat": 31.51,
-        "lon": 34.47,
-        "place": "Gaza",
-        "method": "gazetteer"
-      }
-    },
-    {
-      "id": "20261213044025-www-aljazeera-com-news-2026-12-13-haiti-evacuates-thousands-",
-      "timestamp": "2026-12-13T04:40:25.928Z",
-      "tracker": "haiti-collapse",
-      "title": "Haiti evacuates thousands from city near capital as forces battle gangs",
-      "url": "https://www.aljazeera.com/news/2026/12/13/haiti-evacuates-thousands-from-city-near-capital-as-forces-battle-gangs?traffic_source=rss",
-      "source": "",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy"
     }
   ]
 }
