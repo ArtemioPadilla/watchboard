@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T17:18:24.039Z",
+  "lastPruned": "2026-12-14T17:31:41.970Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -103109,6 +103109,230 @@
       "decision": "discard",
       "reason": "low score (0.24)",
       "confidence": 0.23716666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T17:31:39.975Z",
+      "candidate": {
+        "title": "Japanese choose 'storm' as nation's word of the year",
+        "url": "https://www.bbc.co.uk/news/articles/cw7823kyn30xo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-14T17:17:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched japan on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T17:31:39.976Z",
+      "candidate": {
+        "title": "Tears flow in court as judge rules teen will be tried as adult in Jacky Liang killing - NBC News",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOb1BmbVhHUUNLemlzLXNrRWp3RF9vaDZXSmYxX1JGeGkzUGYybHpFQ3J4eXJnSnp2R040NElVSWVPTHRXcTd4Z0YxZG9TbHFBSUJnZkQtZk9kdkRZTndoMWVLOG05QVh6TkxVUlRnT0ptU19OcjQxX0NUeFJ4NngwSmd3YXMzSmxqRmNKQXVDZXVTZ2VnejVQWXc3aEZGSThvV0Fj?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T16:46:37.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched united-states on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T17:31:39.979Z",
+      "candidate": {
+        "title": "Israel Starts Oct. 7 Inquiry, Including Into Netanyahu’s Actions Before - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOVHlPS2FSSUtjSGh0OF9keEhqMDVOQTdpT25rR25zNW01VzZfTDIzaURtMlh0SDB3N1M3VDl5Vi00MHFFSDVoWkZRVENHMUZ4Z0R5TXExUzhTX2JNaGZVQVVyQll3Z2RRQ0VNWE9vLThfcTN1eXYzbFNNLVhzUWd1cUQzOEFYQ0N5WkI5RFJMdk55WFVr?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T16:39:58.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T17:31:39.980Z",
+      "candidate": {
+        "title": "Trump panel says Lisa Cook isn’t under active criminal investigation - The Washington Post",
+        "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNWG5FWi0zaHhKaDNpUl9JZ0ljZHZRTF9NY0hWZ1gyc3J4NU52RC13bU1RTUswb05KcmN6Wk9lQTkzMW1KMjNJUEptVkkxVEg1bnMyMlZMU3RmcHFSRXB4aWZsb2VxV2ZHTWp4NnBKNWJ4STZXQk1ydUQtMEhtTVhsOEhZaEhpdV83eU5PaU9MTEpxb0lpWEUwVGNJekt4VklReHYtaFVIQ2hQV19fOWVkUzN5dnBhTTg5ZGc?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T16:50:15.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched mh17-shootdown on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T17:31:39.981Z",
+      "candidate": {
+        "title": "HSBC, Oppenheimer expect 20% gain for S&P 500 by end of 2027 on earnings optimism - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNN21wYWhKekxtNXBONnozV1A2YktfMFRNREZrd2xvMU9HOWFwUWZUQVViNTU2TWQyczdiWkxUX3NLelBhLUVMMnRhSWpqcHlHb05HTGhIZ3BmZktmOE5wcnUydXNha1Mya0NoM2tDRGt3NGFmbmVVaUQxMVRHZkVTaElSY3QtRGhITmxibDlLdGJ2MzhITExzOWdEZXRiTVlm?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T14:31:56.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched iran on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T17:31:39.982Z",
+      "candidate": {
+        "title": "La Granja VIP Semifinal: Gala completa del 13 de diciembre de 2026 - TV Azteca",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZTZlbGhUeWlFdWxrRDA3Z2pINV9xcnAzV1IxT3F4Ym04VnRuWWZMMWJfVFpzYzBZWkE1WkVoQ3B4cFFTUE5QdW9NS1FaNTFBOHpiSUUtcEEzem9WdWhOQTNCRE1VRnlfQlAyUzBtRHlxTkZZMHE5Znd3QlNDY09FQTg5bElpQ3RscEROMWpsQVY2UE5IVFVTZ1ZWWnZ3NUtUd1kyTmdWQ1VHazkwNGU1X21IRE9Pdw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T14:13:53.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T17:31:39.983Z",
+      "candidate": {
+        "title": "At least 13 killed, seven injured in southwest Colombia attack reut.rs/4kfQBDK",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nhn2xep32g",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T17:30:31.000Z",
+        "matchedTracker": "colombia-earthquake-2026",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 4.6,
+          "lon": -74.3,
+          "place": "Colombia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T17:31:41.922Z",
+      "candidate": {
+        "title": "Colombia starts process to extradite four suspects in attack on president to US reut.rs/4tZXAEn",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nhdcyjjx2l",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T17:25:04.000Z",
+        "matchedTracker": "colombia",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 4.6,
+          "lon": -74.3,
+          "place": "Colombia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan posted directly; bluesky sent + queued for heavy scan (score 0.95)",
+      "confidence": 0.953,
+      "model": null,
+      "scanType": "light",
+      "alertedAt": "2026-12-14T17:31:41.339Z"
+    },
+    {
+      "timestamp": "2026-12-14T17:31:41.923Z",
+      "candidate": {
+        "title": "France’s Greens back Mélenchon: Can they reshape the 2027 presidential race? https://aje.news/yyrj06",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4nhmbzr762k",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-14T17:30:05.690Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 46.2,
+          "lon": 2.2,
+          "place": "France",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched france on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T17:31:41.923Z",
+      "candidate": {
+        "title": "BREAKING: Brazil s Lula says lack of AI regulation a  recipe for disaster  - G20",
+        "url": "https://t.me/insiderpaper/46527",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-14T17:27:12.000Z",
+        "matchedTracker": "brazil",
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": -14.2,
+          "lon": -51.9,
+          "place": "Brazil",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.47)",
+      "confidence": 0.47333333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T17:31:41.924Z",
+      "candidate": {
+        "title": "BREAKING - Putin blasts Western sanctions against Russia in G20 video speech  READ:  https://insiderpaper.com/putin-blasts-western-sanctions-against-russia-in-g20-video-speech/   Follow  @InsiderPaper  for more news",
+        "url": "https://t.me/insiderpaper/46526",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-14T17:19:16.000Z",
+        "matchedTracker": "russia",
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.47)",
+      "confidence": 0.47333333333333333,
       "model": null,
       "scanType": "light"
     }
