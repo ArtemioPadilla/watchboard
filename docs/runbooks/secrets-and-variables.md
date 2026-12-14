@@ -50,7 +50,8 @@ switch or an id, never for a token.
 | `PUBLIC_POSTHOG_KEY` | **set** | no analytics, and no CSP-violation reporting (it is the sink — see `src/lib/csp-report.ts`) | credential-canary, deploy |
 | `META_PAGE_ACCESS_TOKEN` | **MISSING** | Instagram Reels and Facebook stay no-op. Needs `META_IG_USER_ID` / `META_FB_PAGE_ID` as variables too | daily-video |
 | `LINKEDIN_ACCESS_TOKEN` / `LINKEDIN_ORG_ID` | **MISSING**, and that is correct | nothing: no code reads them. Their only reader, `scripts/post-social.ts`, ran in no workflow and was deleted (review 2026-12, H-01); `weekly-digest.yml` mentions them only in a commented-out step | none |
-| `NEWSLETTER_SECRET` | **MISSING**, and that is correct | nothing: the newsletter is retired and no workflow reads it any more (the Worker's unsubscribe link still accepts it as a fallback signing secret) | none |
+| `NEWSLETTER_SECRET` | **MISSING**, and that is correct | nothing: no workflow reads it (the relaunched newsletter uses `RESEND_API_KEY` instead) (the Worker's unsubscribe link still accepts it as a fallback signing secret) | none |
+| `RESEND_API_KEY` | **MISSING** until the owner signs up (see "Newsletter" below) | `newsletter.yml` warns and sends nothing; the step summary still lists the issues that would go out. Same key as the Worker secret of the same name | newsletter |
 | `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `AI_PROVIDER` | **MISSING**, and that is correct | only the legacy `backfill` path uses direct API keys. The nightly pipeline runs on OAuth. Setting these would start billing per token for no benefit | backfill |
 | `ALERTS_SECRET` | **MISSING** until the owner creates it | the light scan does not publish `alerts.json` to `push.watchboard.dev/alerts`; its "Publish alerts.json" step warns and the site keeps the static copy, which only changes on a deploy (~200 min late). Must equal the Worker secret of the same name — see "`ALERTS_SECRET`" below | light-scan |
 | `TRAFFIC_TOKEN` | **MISSING** | GitHub's 14-day traffic (views, clones, referrers) is not archived and is lost after two weeks. The workflow `GITHUB_TOKEN` cannot read `/traffic`: it needs a fine-grained PAT on this repo only with **Administration: read** | metrics-daily |
@@ -111,6 +112,7 @@ with `npx wrangler secret put NAME` (prompts, nothing echoed), list names with
 | `GITHUB_DISPATCH_TOKEN` | **MISSING** until the owner creates it | the external scheduler logs a warning every 15 min and dispatches nothing: the light scan falls back to GitHub's own schedule, which ran 3–4 of 96 slots a day in December 2026 |
 | `CRON_SECRET` | **MISSING** (optional) | `POST /cron` answers 401 to everyone. The cron trigger still polls RSS every 15 min on its own; the route is only for a manual poll |
 | `ALERTS_SECRET` | **MISSING** until the owner creates it | `POST /alerts` answers 503, nothing new is stored, and `GET /alerts` answers 404 (or 503 once its last copy is 2 h old), so the site falls back to the static `alerts.json` |
+| `RESEND_API_KEY` | **MISSING** until the owner signs up (see "Newsletter" below) | `POST /newsletter/subscribe` answers 503 before reading the body, `GET /newsletter/status` says `configured: false`, and the `/newsletter/` form stays "coming soon" |
 
 ### `GITHUB_DISPATCH_TOKEN` — the external scheduler (decision D1)
 
@@ -223,13 +225,66 @@ that the step fails with a 404 hint. Check it by hand:
 curl -sI https://push.watchboard.dev/alerts   # 200 + ETag once the first scan has posted
 ```
 
+### Newsletter (relaunch with double opt-in)
+
+The newsletter was retired in #409 (it stored addresses and never sent
+anything). It is back, built per docs/proposals/newsletter.md, at zero cost on
+**Resend's free tier** (checked 2026-12-14: 3,000 transactional emails a month
+and 100 a day for the confirmations; marketing up to 1,000 contacts, 3
+segments, no send cap). The list lives at Resend; Watchboard keeps an address
+only while its confirmation is pending (≤ 48 h, KV prefix `nl-pending:`).
+The `newsletter:` keys of the old form are never read or written by the new
+code and are never emailed.
+
+Why Resend and not Kit (the proposal's first pick): Kit cannot send our
+confirmation email and its API documents no double opt-in, so double opt-in
+would hang on a form setting in Kit's dashboard that nothing in the repo can
+check. Resend sends the confirmation the Worker writes, keeps the confirmed
+list, and gives every broadcast a one-click unsubscribe
+(`{{{RESEND_UNSUBSCRIBE_URL}}}`) and a per-topic preference page.
+
+Until all of this is done, everything is a no-op with a warning: the form
+says "coming soon", `POST /newsletter/subscribe` answers 503, and
+`newsletter.yml` sends nothing.
+
+1. Create a free account at resend.com and **verify the sending domain**
+   `watchboard.dev` (Domains → Add; add the SPF/DKIM records in Cloudflare
+   DNS, and a DMARC record if there is none). Leave open and click tracking
+   **off** — the privacy notice says links carry campaign-level utm only.
+2. Create an API key with **Full access** (sending, contacts and broadcasts).
+3. Store it in both places:
+
+   ```bash
+   npx wrangler secret put RESEND_API_KEY   # the Worker (double opt-in)
+   gh secret set RESEND_API_KEY             # the repo (newsletter.yml)
+   ```
+
+4. Set the postal address for the footer (CAN-SPAM; a PO box works):
+   `gh variable set NEWSLETTER_POSTAL_ADDRESS --body "…"`.
+5. Create the segments and topics once:
+   `gh workflow run newsletter.yml -f mode=setup` (names are in
+   `src/lib/newsletter.ts`; the Worker and the sender look them up by name).
+6. Check the privacy notice (`/privacy/`, `/es/privacidad/`) — it names
+   `admin@watchboard.dev` as the contact for data requests — and the Worker
+   deploy (`deploy-worker.yml`, needs `CLOUDFLARE_ACCOUNT_ID`).
+7. Subscribe yourself on `/newsletter/`, confirm, then
+   `gh workflow run newsletter.yml -f mode=draft` and read the drafts in
+   Resend. Scheduled runs (Sundays 18:17 UTC) keep creating drafts until you
+   set `NEWSLETTER_SEND_MODE=send`.
+8. Delete the old `newsletter:` KV keys on the date you choose (proposal,
+   step 5); `kv-newsletter-audit.yml` counts them first.
+
+```bash
+curl -s https://push.watchboard.dev/newsletter/status   # {"configured":true,…} once the Worker has the key
+```
+
 ---
 
 ## Variables
 
-**One of the eight is set**: `X_POSTING_ENABLED`, `true` from 18 Oct 2026 and
-`false` from 9 Dec 2026 (owner decision D2, see "X is off" below). The other
-seven fall back to their defaults, which is why some features look broken when
+**One of the variables is set**: `X_POSTING_ENABLED`, `true` from 18 Oct 2026 and
+`false` from 9 Dec 2026 (owner decision D2, see "X is off" below). The rest
+fall back to their defaults, which is why some features look broken when
 they are simply switched off.
 
 | variable | default when unset | set it to | workflow |
@@ -247,6 +302,9 @@ they are simply switched off.
 | `LIGHT_SCAN_MAX_AGE_MIN` | `60` — the delivery canary alerts when the last light scan is older | `30` once the Worker scheduler (#416) dispatches the light scan; GitHub's own `*/15` cron runs too late and too rarely for 30 | credential-canary (delivery job) |
 | `VIDEO_CUT` | **alternates a week each** (decision V1, 9 Dec 2026): odd ISO weeks the daily brief — 23s, logo intro, three trackers, outro; even ISO weeks the hook-first cut — 18s, opens on a real headline at ~1s, on-screen CTA. Both carry 15.0s of news; the difference is 8.0s of bookend against 3.0s (#243). Each day's cut is recorded as `cut` in `video/state/daily-log.json` | nothing while comparing. `hook` or `daily` pins one cut and stops the alternation. Breaking brief only — the progress brief has no hook variant | daily-video |
 | `TRACKER_DRAFTS_PER_WEEK` | **`0`: the story queue proposes no draft tracker** (owner decision "none for now", docs/proposals/trackers-scout-raiz.md) | a small integer such as `1`. The board issue "Cola de trackers (historias ausentes)" then offers that many "crear borrador" boxes a week, and only while `public/_metrics/quota.json` reads under 70 % (a fresh reading, at most 72 h old). Folding stories into existing trackers needs no budget | tracker-lifecycle (queue job) |
+| `NEWSLETTER_POSTAL_ADDRESS` | **no newsletter is sent** (warning, exit 0): CAN-SPAM requires a postal address in every issue | a postal address or PO box, as it should appear in the footer | newsletter |
+| `NEWSLETTER_FROM` | `Watchboard <newsletter@watchboard.dev>` | another sender on a domain verified in Resend (set the Worker `[vars]` entry of the same name too) | newsletter |
+| `NEWSLETTER_SEND_MODE` | scheduled runs create **drafts** you send from the Resend dashboard | `send`, after reviewing the first few weeks of drafts | newsletter |
 
 ---
 

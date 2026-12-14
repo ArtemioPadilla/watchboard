@@ -108,7 +108,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `GITHUB_OUTPUT` | CI scripts, video render | `scripts/check-data-freshness.ts`, `scripts/ci/parse-triage-plan.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/record-heavy-triage.ts`, `scripts/self-review-pick.ts`, `scripts/story-queue.ts`, `scripts/translation-run.ts`, `video/src/resolve-cut.ts` |
 | `GITHUB_REPOSITORY` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts`, `scripts/notify-social-proposals.ts`, `scripts/story-queue.ts`, `scripts/tally-tracker-votes.ts` |
 | `GITHUB_RUN_ID` | CI scripts | `scripts/story-queue.ts` |
-| `GITHUB_STEP_SUMMARY` | CI scripts, video render | `scripts/check-data-freshness.ts`, `scripts/check-media-fingerprints.ts`, `scripts/check-video-destinations.ts`, `scripts/ci/kv-newsletter-audit.ts`, `scripts/ci/prune-candidates.ts`, `scripts/ci/publish-alerts.ts`, `scripts/decider-shadow.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/notify-social-proposals.ts`, `scripts/self-review-file.ts`, `scripts/self-review-notify.ts`, `scripts/story-queue.ts`, `scripts/translation-run.ts`, `video/src/resolve-cut.ts` |
+| `GITHUB_STEP_SUMMARY` | CI scripts, video render | `scripts/check-data-freshness.ts`, `scripts/check-media-fingerprints.ts`, `scripts/check-video-destinations.ts`, `scripts/ci/kv-newsletter-audit.ts`, `scripts/ci/prune-candidates.ts`, `scripts/ci/publish-alerts.ts`, `scripts/decider-shadow.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/newsletter/send.ts`, `scripts/notify-social-proposals.ts`, `scripts/self-review-file.ts`, `scripts/self-review-notify.ts`, `scripts/story-queue.ts`, `scripts/translation-run.ts`, `video/src/resolve-cut.ts` |
 | `GITHUB_TOKEN` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts`, `scripts/tally-tracker-votes.ts` |
 | `GRADUATES_OUT` | CI scripts | `scripts/tally-tracker-votes.ts` |
 | `MAX_BACKFILL_GAPS` | CI scripts | `scripts/backfill-gaps.ts` |
@@ -118,6 +118,8 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `META_PAGE_ACCESS_TOKEN` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/meta-publish.ts` |
 | `META_VIDEO_URL` | CI scripts | `scripts/lib/meta-publish.ts` |
 | `NAME` | video render | `video/render.ts` |
+| `NEWSLETTER_FROM` | CI scripts | `scripts/newsletter/send.ts` |
+| `NEWSLETTER_POSTAL_ADDRESS` | CI scripts | `scripts/newsletter/build.ts`, `scripts/newsletter/send.ts` |
 | `NIGHTLY_STRUCTURED_OUTPUT` | CI scripts | `scripts/nightly-run-report.ts` |
 | `OG_EVENT_LIMIT` | site build | `src/pages/og/[tracker]/[eventSlug].png.ts` |
 | `OPENAI_API_KEY` | CI scripts | `scripts/backfill.ts`, `scripts/update-data.ts` |
@@ -128,6 +130,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `PUBLIC_POSTHOG_HOST` | site build | `src/layouts/BaseLayout.astro` |
 | `PUBLIC_POSTHOG_KEY` | site build | `src/layouts/BaseLayout.astro` |
 | `RADIO_TOWERS_ACCEPT_DROP` | CI scripts | `scripts/geo/refresh-layers.ts` |
+| `RESEND_API_KEY` | CI scripts | `scripts/newsletter/send.ts` |
 | `REVIEW_WINDOW_MAX_DAYS` | CI scripts | `scripts/generate-review-manifest.ts` |
 | `SCOUT_OUTPUT_FILE` | CI scripts | `scripts/story-queue.ts` |
 | `SENDER` | CI scripts | `scripts/story-queue.ts` |

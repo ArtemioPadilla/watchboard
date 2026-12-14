@@ -337,7 +337,10 @@ jobs:
           done < <(find "trackers/${SLUG}" -name '*.json' -type f)
           if [ "$invalid" -gt 0 ]; then
             echo "valid=false" >> $GITHUB_OUTPUT
-            echo "$invalid file(s) failed JSON validation"
+            # Fail: every later step, the commit included, is skipped, so a
+            # green run here would mean "initialised" with nothing on main.
+            echo "::error::$invalid file(s) failed JSON validation; nothing was committed"
+            exit 1
           else
             echo "valid=true" >> $GITHUB_OUTPUT
             echo "All JSON files valid"
@@ -357,6 +360,10 @@ jobs:
         id: build_test
         if: steps.changes.outputs.changed == 'true' && steps.config_check.outputs.valid == 'true'
         run: |
+          # pipefail: the default `bash -e` shell takes the pipeline's status
+          # from `tail`, which always exits 0, so a failed build still set
+          # build=true and the tracker was committed broken.
+          set -o pipefail
           npm run build 2>&1 | tail -20
           echo "build=true" >> $GITHUB_OUTPUT
 
@@ -621,6 +628,10 @@ jobs:
           done < <(find "trackers/${SLUG}" -name '*.json' -path '*/data/*' -type f)
           if [ "$invalid" -gt 0 ]; then
             echo "valid=false" >> $GITHUB_OUTPUT
+            # Fail, as seed-tracker.yml does (#391): the commit is skipped and
+            # the tracker init just published stays live but empty.
+            echo "::error::$invalid seeded JSON file(s) are invalid; nothing was committed and ${SLUG} is live but empty"
+            exit 1
           else
             echo "valid=true" >> $GITHUB_OUTPUT
           fi

@@ -72,16 +72,26 @@ export function correctionIssueUrl(tracker?: string): string {
 
 /**
  * Licence notice for Watchboard's data and text (LICENSE-DATA.md): the MIT
- * licence covers the code only; data and text are all rights reserved, and
- * embedding a card needs permission (owner decision, review item D-05).
+ * licence covers the code only; data and text are all rights reserved.
+ * Embedding a card unmodified is free (owner decision LI); republishing,
+ * datasets, AI training and commercial reuse of the data or text need
+ * permission (review item D-05).
  */
 export { CODE_LICENSE_URL, DATA_LICENSE_URL } from './licence';
 
-/** Label the embed-permission template applies (it must exist in the repo's labels). */
-export const EMBED_REQUEST_LABEL = 'embed-request';
+/**
+ * Label the reuse-request template applies. It must exist in the repo's
+ * labels, so it keeps the name it had when the template was for embed
+ * requests.
+ */
+export const REUSE_REQUEST_LABEL = 'embed-request';
 
-/** New issue from the embed-permission template (.github/ISSUE_TEMPLATE/embed-permission.yml). */
-export function embedPermissionIssueUrl(tracker?: string): string {
+/**
+ * New issue from the data and text reuse request template
+ * (.github/ISSUE_TEMPLATE/embed-permission.yml; the file name predates
+ * decision LI and is kept so links already given out still work).
+ */
+export function reuseRequestIssueUrl(tracker?: string): string {
   const params = new URLSearchParams({ template: 'embed-permission.yml' });
   if (tracker) params.set('tracker', tracker);
   return `${REPO_URL}/issues/new?${params.toString()}`;

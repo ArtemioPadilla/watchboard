@@ -775,6 +775,9 @@ jobs:
         id: validate
         if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
         run: |
+          # The validator writes these last; files from an earlier run must
+          # not speak for this one.
+          rm -f /tmp/zod-error-count.txt /tmp/zod-errors.json
           npx tsx -e "
           import { z } from 'zod';
           import * as S from './src/lib/schemas.js';
@@ -860,12 +863,17 @@ jobs:
             process.exit(1);
           }
           console.log('All files pass Zod schema validation');
-          " 2>&1 || true
+          " 2>&1 && ZOD_EXIT=0 || ZOD_EXIT=$?
 
-          if [ -f /tmp/zod-error-count.txt ]; then
-            ERROR_COUNT=$(cat /tmp/zod-error-count.txt)
-          else
-            ERROR_COUNT=0
+          # A validator that died before writing its count used to read as
+          # ERROR_COUNT=0, so valid=true and the data went on to the build
+          # gate and the commit unvalidated (#384). zod-count.sh reads a
+          # crash, a missing or an unreadable count as a failure.
+          ERROR_COUNT=$(bash scripts/ci/zod-count.sh /tmp/zod-error-count.txt "$ZOD_EXIT")
+          if [ "$ERROR_COUNT" -gt 0 ] && [ ! -s /tmp/zod-errors.json ]; then
+            # Crashed before listing errors: tell the fix agent and the
+            # metrics run file what happened instead of leaving them empty.
+            printf '[{"tracker":"*","file":"*","field":"","message":"Zod validator exited %s before listing errors (crash); see the Validate Zod schemas step log"}]\n' "$ZOD_EXIT" > /tmp/zod-errors.json
           fi
 
           if [ "$ERROR_COUNT" -gt 0 ]; then
@@ -1031,6 +1039,7 @@ jobs:
             echo "$invalid file(s) have invalid JSON after fix agent — aborting"
             exit 0
           fi
+          rm -f /tmp/zod-error-count-after-fix.txt /tmp/zod-errors-after-fix.json
           npx tsx -e "
           import { z } from 'zod';
           import * as S from './src/lib/schemas.js';
@@ -1076,13 +1085,13 @@ jobs:
           fs.writeFileSync('/tmp/zod-error-count-after-fix.txt', String(failures));
           if (failures > 0) { console.error(failures + ' still failing'); process.exit(1); }
           console.log('All pass after fix');
-          " 2>&1 || true
-          AFTER=$(cat /tmp/zod-error-count-after-fix.txt 2>/dev/null || echo 0)
-          # An empty or non-numeric file made `[ "$AFTER" -eq 0 ]` fail as a
-          # shell error, which happened to fall through to valid=false. Keep
-          # that conservative outcome explicitly — an unreadable error count
-          # must never be treated as "zero errors" and let data through.
-          case "$AFTER" in ''|*[!0-9]*) AFTER=1 ;; esac
+          " 2>&1 && ZOD_EXIT=0 || ZOD_EXIT=$?
+          # The count file is written last, so a validator that crashed (a
+          # failed import, a throw inside the loop) leaves none. This read
+          # `cat ... || echo 0` and let unvalidated data through to the build
+          # gate and the commit (#384). A missing, empty or non-numeric count,
+          # or a non-zero exit with a zero count, is a failure.
+          AFTER=$(bash scripts/ci/zod-count.sh /tmp/zod-error-count-after-fix.txt "$ZOD_EXIT")
           echo "valid=$( [ "$AFTER" -eq 0 ] && echo true || echo false )" >> $GITHUB_OUTPUT
           echo "error_count=$AFTER" >> $GITHUB_OUTPUT
 
@@ -1698,6 +1707,28 @@ jobs:
             CA=$(node -e "try{console.log(JSON.parse(require('fs').readFileSync('$dir/casualties.json','utf8')).length)}catch{console.log(0)}")
             echo "| $SLUG | $KPI | $TL | $MP | $ML | $CL | $PO | $CA |" >> $GITHUB_STEP_SUMMARY
           done
+
+      - name: Fail when the night's data was held back
+        # Invalid JSON, a Zod failure the fix agent could not repair, a
+        # crashed validator or a failed build gate all skip the data commit
+        # without failing a step, so the run went green with nothing on main
+        # and notify-failure never fired (#384, same class as #391). Last, so
+        # the metrics commit and the summary above still run.
+        if: always() && steps.changes.outputs.changed == 'true'
+        env:
+          PUSH_OUTCOME: ${{ steps.push_data.outcome }}
+          JSON_VALID: ${{ steps.json_check.outputs.valid || 'skipped' }}
+          SCHEMA_VALID: ${{ steps.validate.outputs.valid || 'skipped' }}
+          FIX_OUTCOME: ${{ steps.fix_agent.outcome || 'skipped' }}
+          REVALIDATE_VALID: ${{ steps.revalidate.outputs.valid || 'skipped' }}
+          BUILD_OK: ${{ steps.build_check.outputs.build_ok || 'skipped' }}
+        run: |
+          if [ "$PUSH_OUTCOME" = "success" ]; then
+            echo "Data commit pushed"
+            exit 0
+          fi
+          echo "::error::Tracker changes were not committed (data push: ${PUSH_OUTCOME:-skipped}; JSON valid: ${JSON_VALID}; schema valid: ${SCHEMA_VALID}; fix agent: ${FIX_OUTCOME}; valid after fix: ${REVALIDATE_VALID}; build ok: ${BUILD_OK}). The night's data is only in this run's artifacts."
+          exit 1
 
   # ── Phase 4: Notify on failure ──
   notify-failure:

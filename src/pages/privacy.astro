@@ -1,0 +1,13 @@
+---
+/** /privacy/ — what Watchboard collects: analytics, browser storage, push, newsletter. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PrivacyContent from '../components/static/PrivacyContent.astro';
+---
+<BaseLayout
+  title="Privacy notice — Watchboard"
+  description="What Watchboard collects and why: analytics without session recording and with Do Not Track honoured, push notification subscriptions and the double opt-in newsletter."
+>
+  <main id="main-content">
+    <PrivacyContent locale="en" />
+  </main>
+</BaseLayout>

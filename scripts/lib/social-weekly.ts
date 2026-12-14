@@ -55,11 +55,21 @@ export function fits(text: string): boolean {
   return twitterWeightedLength(text) <= X_MAX && graphemes(text) <= BSKY_MAX;
 }
 
+/**
+ * Sentences split at a `.`, `!` or `?` followed by whitespace, so "5.1" or
+ * "U.S." inside a sentence does not cut it (the old match() silently dropped
+ * "A magnitude 5." from "A magnitude 5.1 aftershock…").
+ */
+function sentencesOf(flat: string): string[] {
+  return flat.split(/(?<=[.!?])\s+/).filter((x) => x.trim() !== '');
+}
+
 /** Whole sentences of `summary` that fit in `make(summary)`, else a word cut. */
 export function fitSummary(summary: string, make: (s: string) => string): string {
   const flat = summary.replace(/\s+/g, ' ').trim();
   if (fits(make(flat))) return flat;
-  const sentences = flat.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [flat];
+  const sentences = sentencesOf(flat).filter((x) => /[.!?]$/.test(x)).map((x) => `${x} `);
+  if (sentences.length === 0) sentences.push(flat);
   let acc = '';
   for (const s of sentences) {
     const next = `${acc}${s}`.trim();
@@ -85,7 +95,7 @@ const NOTHING_SENTENCE = /^(no (new|other|further|verifi)|nightly review[^.]*\bn
  */
 export function newsText(summary: string): string {
   const flat = summary.replace(/\s+/g, ' ').trim();
-  const sentences = flat.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) ?? [flat];
+  const sentences = sentencesOf(flat);
   return sentences.map((s) => s.trim()).filter((s) => s && !NOTHING_SENTENCE.test(s)).join(' ');
 }
 
