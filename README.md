@@ -42,7 +42,7 @@ Watchboard does not try to be the fastest alert map. It is where you check the c
 - **3D globe visualization** — CesiumJS with missile animations, satellite tracking, cinematic event mode, and live ship AIS data
 - **Full-text search** — Pagefind indexes all 190+ pages at build time; zero runtime overhead
 - **One-command tracker creation** — GitHub Actions `init-tracker.yml` generates a fully populated tracker in ~25 minutes via Claude Code
-- **Embeddable cards** — each tracker has a `/embed/{slug}/` card (theme- and language-aware); embedding it on another site requires permission, see [watchboard.dev/embeds](https://watchboard.dev/embeds/)
+- **Embeddable cards** — each tracker has a `/embed/{slug}/` card (theme- and language-aware); free to embed on any site, no permission needed, as long as the card stays unmodified with its attribution, link back and AI label; see [watchboard.dev/embeds](https://watchboard.dev/embeds/)
 - **Public JSON API** — static JSON with CORS, no key required
 - **MCP server** — Model Context Protocol integration for AI agents
 - **Push notifications** — subscribe to specific trackers for breaking news and daily digest browser notifications
@@ -423,5 +423,6 @@ This platform aggregates publicly available information from multiple sources an
 ## Licence
 
 - **Code:** [MIT](LICENSE). The MIT licence covers the code only.
-- **Data and text:** © Watchboard, all rights reserved. That is everything under `trackers/` and what the site publishes from it: the JSON API, the feeds, the embeddable cards, OG images, videos, posts and the AI-written summaries. Quoting short excerpts with attribution ("Watchboard (watchboard.dev), AI-generated summary") and a link is fine; anything else, including embedding a card on another site, needs permission. Terms and how to ask: [LICENSE-DATA.md](LICENSE-DATA.md); embed requests use the [embed permission template](https://github.com/ArtemioPadilla/watchboard/issues/new?template=embed-permission.yml).
+- **Embeds:** free. Any site may embed a tracker card (`/embed/{slug}/`, code at [watchboard.dev/embeds](https://watchboard.dev/embeds/)) without asking, as long as the card stays unmodified, with its attribution, the link back and the AI label intact.
+- **Data and text:** otherwise © Watchboard, all rights reserved. That is everything under `trackers/` and what the site publishes from it: the JSON API, the feeds, OG images, videos, posts and the AI-written summaries. Quoting short excerpts with attribution ("Watchboard (watchboard.dev), AI-generated summary") and a link is fine; republishing, building a dataset, training an AI model or any commercial use of the data or text needs permission. Terms: [LICENSE-DATA.md](LICENSE-DATA.md); ask with the [data and text reuse request template](https://github.com/ArtemioPadilla/watchboard/issues/new?template=embed-permission.yml).
 - Sources, images and videos from third parties belong to their owners.

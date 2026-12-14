@@ -1,0 +1,92 @@
+name: Newsletter
+
+# The weekly newsletter (docs/proposals/newsletter.md): scripts/newsletter/
+# builds one issue per language and topic from the trackers' digests — no
+# model, no Claude quota — and hands them to Resend as broadcasts.
+#
+# Off until the owner configures it: without the RESEND_API_KEY secret, or
+# without the NEWSLETTER_POSTAL_ADDRESS variable (CAN-SPAM footer), the send
+# step prints a `::warning::` and exits 0 having called nothing. The step
+# summary always shows the issues that would go out.
+#
+# Scheduled runs create *drafts* unless the variable NEWSLETTER_SEND_MODE is
+# `send`: the proposal reviews the first four weeks by hand in Resend's
+# dashboard. A manual dispatch picks the mode; `setup` creates the Resend
+# segments and topics once. Re-running a week never sends twice: a broadcast
+# whose name exists is skipped. Each broadcast is read back and must report
+# the expected state, or the job fails and alerts the private ops chat.
+# Setup steps: docs/runbooks/secrets-and-variables.md ("Newsletter").
+
+on:
+  schedule:
+    - cron: '17 18 * * 0'  # Sundays 18:17 UTC, after weekly-digest.yml (16:00)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dry-run (build only), draft, send, or setup (create Resend segments/topics)'
+        type: choice
+        options: [dry-run, draft, send, setup]
+        default: dry-run
+      date:
+        description: 'Week ending on this date (YYYY-MM-DD); empty = today'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: newsletter
+  cancel-in-progress: false
+
+jobs:
+  newsletter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build and send
+        id: send
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          NEWSLETTER_POSTAL_ADDRESS: ${{ vars.NEWSLETTER_POSTAL_ADDRESS }}
+          NEWSLETTER_FROM: ${{ vars.NEWSLETTER_FROM }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_DATE: ${{ inputs.date }}
+          SCHEDULED_MODE: ${{ vars.NEWSLETTER_SEND_MODE }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            mode="${SCHEDULED_MODE:-draft}"
+          else
+            mode="${INPUT_MODE:-dry-run}"
+          fi
+          case "$mode" in dry-run|draft|send|setup) ;; *) echo "::error::unknown mode '$mode'"; exit 1 ;; esac
+          args=(--mode "$mode" --out "$RUNNER_TEMP/newsletter")
+          if [ -n "$INPUT_DATE" ]; then args+=(--date "$INPUT_DATE"); fi
+          npx tsx scripts/newsletter/send.ts "${args[@]}"
+
+      - name: Upload the issues
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newsletter-issues
+          path: ${{ runner.temp }}/newsletter
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Alert the ops chat on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: bash scripts/ci/ops-alert.sh "Newsletter workflow failed (see the step summary)."

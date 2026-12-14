@@ -10,7 +10,14 @@
  * expects, and everything downstream is unchanged.
  *
  * Contract:
- *   exit 0  — the MP3 exists at --out, is ≥ MIN_BYTES and starts like MPEG audio
+ *   exit 0  — the MP3 exists at --out, is ≥ MIN_BYTES and starts like MPEG audio.
+ *             Beside it, `<out>.delay-ms` (where the mix starts the voice) and,
+ *             when the API returned a usable one, `<out>.alignment.json`: the
+ *             time of every character spoken, which video/src/build-captions.ts
+ *             turns into the burned-in subtitles. The request goes to
+ *             `/with-timestamps`, which takes the same body and is billed by the
+ *             same input characters; only the response changes (JSON with the
+ *             audio in base64 plus `alignment`).
  *   exit 3  — ELEVENLABS_API_KEY is not set: nothing was attempted (the
  *             workflow treats this as "ship without narration" with a warning)
  *   exit 4  — `--lang es` and no tracker in the brief has a current Spanish
@@ -367,16 +374,23 @@ export interface TtsRequest {
   body: string;
 }
 
+/**
+ * The `/with-timestamps` variant of text-to-speech: same voice, model, body
+ * and character count, but the response is JSON carrying the audio as base64
+ * and `alignment` — each input character with its start and end time. Those
+ * times are what the burned-in captions are cut from, so the subtitles show the
+ * words exactly when they are heard, without transcribing anything.
+ */
 export function buildRequest(opts: { text: string; voiceId: string; apiKey: string; modelId?: string; apiBase?: string }): TtsRequest {
   if (opts.text.length > MAX_CHARS) throw new Error(`narration is ${opts.text.length} chars, API limit is ${MAX_CHARS}`);
   if (!/^[A-Za-z0-9]{10,40}$/.test(opts.voiceId)) throw new Error(`voice id "${opts.voiceId}" does not look like an ElevenLabs voice id`);
   const base = (opts.apiBase ?? API_BASE).replace(/\/$/, '');
   return {
-    url: `${base}/v1/text-to-speech/${opts.voiceId}?output_format=mp3_44100_128`,
+    url: `${base}/v1/text-to-speech/${opts.voiceId}/with-timestamps?output_format=mp3_44100_128`,
     headers: {
       'xi-api-key': opts.apiKey,
       'Content-Type': 'application/json',
-      Accept: 'audio/mpeg',
+      Accept: 'application/json',
     },
     body: JSON.stringify({
       text: opts.text,
@@ -404,15 +418,47 @@ export type FetchLike = (url: string, init: { method: string; headers: Record<st
   arrayBuffer(): Promise<ArrayBuffer>;
 }>;
 
-export async function synthesize(req: TtsRequest, fetchImpl: FetchLike = fetch as unknown as FetchLike): Promise<Uint8Array> {
+/** `alignment` as `/with-timestamps` returns it: one entry per input character. */
+export interface CharacterAlignment {
+  characters: string[];
+  character_start_times_seconds: number[];
+  character_end_times_seconds: number[];
+}
+
+/** Same arrays, same length, finite times — otherwise the captions would be invented. */
+export function isCharacterAlignment(x: unknown): x is CharacterAlignment {
+  if (!x || typeof x !== 'object') return false;
+  const a = x as Record<string, unknown>;
+  const { characters: c, character_start_times_seconds: s, character_end_times_seconds: e } = a;
+  if (!Array.isArray(c) || !Array.isArray(s) || !Array.isArray(e)) return false;
+  if (c.length === 0 || c.length !== s.length || c.length !== e.length) return false;
+  const time = (n: unknown) => typeof n === 'number' && Number.isFinite(n) && n >= 0;
+  return c.every((ch) => typeof ch === 'string') && s.every(time) && e.every(time);
+}
+
+export interface Synthesis {
+  audio: Uint8Array;
+  /** Absent when the response carried none (or a malformed one): voice, no captions. */
+  alignment?: CharacterAlignment;
+}
+
+export async function synthesize(req: TtsRequest, fetchImpl: FetchLike = fetch as unknown as FetchLike): Promise<Synthesis> {
   const res = await fetchImpl(req.url, { method: 'POST', headers: req.headers, body: req.body });
   if (!res.ok) {
     const detail = (await res.text().catch(() => '')).slice(0, 300);
     throw new Error(`ElevenLabs HTTP ${res.status}: ${detail || 'no body'}`);
   }
-  const bytes = new Uint8Array(await res.arrayBuffer());
-  if (!looksLikeMp3(bytes)) throw new Error(`response is not MPEG audio (${bytes.length} bytes)`);
-  return bytes;
+  const raw = await res.text();
+  let payload: { audio_base64?: unknown; alignment?: unknown };
+  try {
+    payload = JSON.parse(raw);
+  } catch {
+    throw new Error(`response is not MPEG audio (not the JSON /with-timestamps returns, ${raw.length} bytes)`);
+  }
+  const b64 = typeof payload.audio_base64 === 'string' ? payload.audio_base64 : '';
+  const audio = new Uint8Array(Buffer.from(b64, 'base64'));
+  if (!looksLikeMp3(audio)) throw new Error(`response is not MPEG audio (${audio.length} bytes of audio_base64)`);
+  return { audio, alignment: isCharacterAlignment(payload.alignment) ? payload.alignment : undefined };
 }
 
 interface Args { mode: NarrationMode; lang: NarrationLang; out?: string; print: boolean; videoSeconds?: number; leadIn?: number }
@@ -500,11 +546,22 @@ async function main(): Promise<void> {
 
   const out = resolve(args.out!);
   mkdirSync(dirname(out), { recursive: true });
-  const bytes = await synthesize(req);
+  const { audio: bytes, alignment } = await synthesize(req);
   // Write beside, then rename: the merge step must never see a partial file.
   const tmp = `${out}.part`;
   writeFileSync(tmp, bytes);
   renameSync(tmp, out);
+  // The character times, for the burned-in captions. Written only from this
+  // response, beside this MP3, so a caption can never describe a voice that
+  // was not mixed. Missing alignment keeps the voice: the caption step then
+  // reports it rather than shipping subtitles from nowhere.
+  if (alignment) {
+    const at = `${out}.alignment.json`;
+    writeFileSync(`${at}.part`, JSON.stringify({ text, alignment }));
+    renameSync(`${at}.part`, at);
+  } else {
+    console.warn(`::warning::narrate-elevenlabs: the response carried no usable alignment — ${args.lang} narration without captions`);
+  }
   // Where the mix should start the voice, for the ffmpeg step to read. A
   // sidecar rather than a stdout value because the two run in different shell
   // steps, and rather than recomputing it there because that would be the same

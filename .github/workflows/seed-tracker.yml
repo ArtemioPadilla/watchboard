@@ -282,7 +282,10 @@ jobs:
           done < <(find "trackers/${SLUG}" -name '*.json' -path '*/data/*' -type f)
           if [ "$invalid" -gt 0 ]; then
             echo "valid=false" >> $GITHUB_OUTPUT
-            echo "$invalid JSON file(s) failed syntax validation — skipping commit"
+            # Fail, like "Check for changes" above: the commit is skipped, so a
+            # green run here would leave the tracker empty on main (#391).
+            echo "::error::$invalid JSON file(s) failed syntax validation; nothing was committed"
+            exit 1
           else
             echo "valid=true" >> $GITHUB_OUTPUT
             echo "All JSON files have valid syntax"
@@ -293,6 +296,9 @@ jobs:
         if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
         run: |
           echo "=== Validating data against Zod schemas ==="
+          # The validator writes its count last; a file from an earlier run
+          # must not speak for this one.
+          rm -f /tmp/zod-failure-count.txt
           npx tsx -e "
           import { z } from 'zod';
           import * as S from './src/lib/schemas.js';
@@ -365,17 +371,21 @@ jobs:
             process.exit(1);
           }
           console.log('All files pass Zod schema validation');
-          " 2>&1 || true
+          " 2>&1 && ZOD_EXIT=0 || ZOD_EXIT=$?
 
-          # Explicitly set valid=true/false from the captured failure count
-          # (a tsx crash before the count file is written also counts as failure).
-          FAILURES=$(cat /tmp/zod-failure-count.txt 2>/dev/null || echo 1)
+          # zod-count.sh trusts the count only when the validator wrote one and
+          # its exit code agrees; a crash, a missing or an empty count file is
+          # a failure (an empty one used to make `[ "" -gt 0 ]` error out into
+          # the valid=true branch).
+          FAILURES=$(bash scripts/ci/zod-count.sh /tmp/zod-failure-count.txt "$ZOD_EXIT")
           if [ "$FAILURES" -gt 0 ]; then
             echo "valid=false" >> $GITHUB_OUTPUT
-            echo "$FAILURES file(s) failed Zod schema validation — commit will be skipped"
-          else
-            echo "valid=true" >> $GITHUB_OUTPUT
+            # Fail the job: the commit is skipped, and a green run would leave
+            # the tracker empty on main (#391).
+            echo "::error::$FAILURES file(s) failed Zod schema validation; nothing was committed"
+            exit 1
           fi
+          echo "valid=true" >> $GITHUB_OUTPUT
 
       - name: Commit and push
         id: push
