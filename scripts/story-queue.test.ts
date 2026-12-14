@@ -1,8 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { canDecide, dispatchDraft, publishBoard, type Gh } from './story-queue';
 import { emptyState, type Story } from './lib/story-queue';
 
 const NOW = new Date('2026-12-14T12:00:00Z');
+
+// CI runners set GITHUB_REPOSITORY; the fake gh keys below assume it is empty.
+beforeAll(() => { vi.stubEnv('GITHUB_REPOSITORY', ''); });
+afterAll(() => { vi.unstubAllEnvs(); });
 
 function fakeGh(answers: Record<string, string> = {}, fail: RegExp | null = null) {
   const calls: Array<{ args: string[]; input?: string }> = [];
