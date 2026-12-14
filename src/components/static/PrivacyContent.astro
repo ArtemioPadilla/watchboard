@@ -1,0 +1,154 @@
+---
+/**
+ * Body of /privacy/ and /es/privacidad/ — what Watchboard collects, factually,
+ * from the code that collects it: analytics (BaseLayout.astro: Cloudflare Web
+ * Analytics, PostHog with no session recording and Do Not Track honoured),
+ * browser storage, push subscriptions (worker/handlers/subscribe.ts) and the
+ * newsletter (worker/handlers/newsletter.ts, Resend). When one of those
+ * changes, change this page and PRIVACY_NOTICE_VERSION in the same PR.
+ */
+import { PENDING_TTL_SECONDS, PRIVACY_NOTICE_VERSION, newsletterPath, type NewsletterLocale } from '../../lib/newsletter';
+
+interface Props {
+  locale: NewsletterLocale;
+}
+
+const { locale } = Astro.props;
+const es = locale === 'es';
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const newsletterHref = `${basePath}${newsletterPath(locale).replace(/^\//, '')}`;
+const hours = PENDING_TTL_SECONDS / 3600;
+const CONTACT = 'admin@watchboard.dev';
+const REPO = 'https://github.com/ArtemioPadilla/watchboard';
+---
+<article class="privacy-page" lang={locale}>
+  <h1>{es ? 'Aviso de privacidad' : 'Privacy notice'}</h1>
+  <p class="privacy-version">{es ? 'Versión' : 'Version'} {PRIVACY_NOTICE_VERSION}</p>
+
+  {es ? (
+    <p>
+      Watchboard (watchboard.dev) es un proyecto independiente y de código abierto mantenido por Artemio Padilla. No hay
+      cuentas de usuario ni publicidad, y no vendemos ni compartimos datos con fines comerciales. Esta página dice qué
+      datos se recogen, para qué y dónde quedan. El código que lo hace es público en <a href={REPO}>GitHub</a>.
+    </p>
+  ) : (
+    <p>
+      Watchboard (watchboard.dev) is an independent, open-source project maintained by Artemio Padilla. There are no user
+      accounts and no advertising, and we do not sell or share data for commercial purposes. This page says what is
+      collected, why, and where it is kept. The code that does it is public on <a href={REPO}>GitHub</a>.
+    </p>
+  )}
+
+  <h2 id="analytics">{es ? 'Analítica' : 'Analytics'}</h2>
+  {es ? (
+    <ul>
+      <li><strong>PostHog</strong> (servidores en EE. UU.): páginas vistas, salidas de página, clics en enlaces y botones, métricas de rendimiento (Web Vitals) y avisos de errores de la política de seguridad del navegador. <strong>No grabamos sesiones</strong> ni mostramos encuestas, y no creamos perfiles con nombre: no sabemos quién eres. Si tu navegador envía <strong>Do Not Track</strong>, PostHog no recoge nada.</li>
+      <li><strong>Cloudflare Web Analytics</strong>: conteos agregados de visitas, sin cookies.</li>
+      <li>Para qué: saber qué se lee y qué falla, para mejorar el sitio.</li>
+    </ul>
+  ) : (
+    <ul>
+      <li><strong>PostHog</strong> (US servers): page views, page leaves, clicks on links and buttons, performance metrics (Web Vitals) and reports of browser security-policy errors. <strong>No session recording</strong> and no surveys, and no named profiles: we do not know who you are. If your browser sends <strong>Do Not Track</strong>, PostHog collects nothing.</li>
+      <li><strong>Cloudflare Web Analytics</strong>: aggregate visit counts, no cookies.</li>
+      <li>Why: to learn what is read and what breaks, to improve the site.</li>
+    </ul>
+  )}
+
+  <h2 id="storage">{es ? 'Almacenamiento en tu navegador' : 'Storage in your browser'}</h2>
+  {es ? (
+    <p>
+      El sitio guarda en tu navegador (localStorage y sessionStorage) tus preferencias: trackers que sigues, temas de
+      interés, si ya viste el recorrido inicial, pausa de animaciones, orden de la barra lateral, cachés de datos
+      públicos y, solo si tú las escribes, tus propias claves (la de AIS para barcos en el globo, un token de GitHub en
+      /social/). Se quedan en tu dispositivo: no nos llegan. Bórralas desde la configuración de tu navegador.
+    </p>
+  ) : (
+    <p>
+      The site keeps your preferences in your browser (localStorage and sessionStorage): trackers you follow, interests,
+      whether you saw the tour, paused motion, sidebar order, caches of public data and, only if you type them in, your own
+      keys (an AIS key for ships on the globe, a GitHub token on /social/). They stay on your device and are
+      not sent to us. Clear them in your browser settings.
+    </p>
+  )}
+
+  <h2 id="push">{es ? 'Notificaciones push' : 'Push notifications'}</h2>
+  {es ? (
+    <p>
+      Solo si las activas: guardamos la suscripción que crea tu navegador (una URL del servicio push de tu navegador y sus
+      claves), los trackers y categorías que elegiste y la fecha, en Cloudflare (push.watchboard.dev). No incluye tu nombre
+      ni tu correo. Se borra cuando las desactivas o cuando el servicio push nos dice que la suscripción ya no existe.
+    </p>
+  ) : (
+    <p>
+      Only if you turn them on: we store the subscription your browser creates (a URL of your browser's push service and its
+      keys), the trackers and categories you chose and the date, at Cloudflare (push.watchboard.dev). It contains no name or
+      email. It is deleted when you turn notifications off, or when the push service tells us the subscription is gone.
+    </p>
+  )}
+
+  <h2 id="newsletter">{es ? 'Boletín' : 'Newsletter'}</h2>
+  {es ? (
+    <ul>
+      <li><strong>Qué:</strong> tu correo, los temas y el idioma que elegiste, la fecha de la solicitud y la versión de este aviso que aceptaste.</li>
+      <li><strong>Doble confirmación:</strong> mientras no confirmas, esos datos esperan en Cloudflare un máximo de {hours} horas y se borran. También guardamos una huella (SHA-256) de tu correo durante 1 hora para no enviarte dos confirmaciones seguidas.</li>
+      <li><strong>Al confirmar:</strong> los datos pasan a nuestro proveedor de correo, Resend (EE. UU.), que guarda la lista y envía los correos. Watchboard deja de guardar tu dirección.</li>
+      <li><strong>Para qué:</strong> solo para enviarte el boletín de los temas que elegiste. Los enlaces llevan parámetros utm por campaña, no por persona.</li>
+      <li><strong>Baja:</strong> en un clic desde cualquier correo; al darte de baja dejamos de escribirte.</li>
+      <li><strong>Direcciones anteriores:</strong> las recogidas por el formulario anterior (abril a diciembre de 2026, sin confirmación) no se usan ni reciben nada, y se borrarán.</li>
+    </ul>
+  ) : (
+    <ul>
+      <li><strong>What:</strong> your email, the topics and language you chose, when you asked, and the version of this notice you accepted.</li>
+      <li><strong>Double opt-in:</strong> until you confirm, that data waits at Cloudflare for at most {hours} hours and is then deleted. We also keep a fingerprint (SHA-256) of your address for 1 hour so we never send two confirmations in a row.</li>
+      <li><strong>Once you confirm:</strong> the data moves to our email provider, Resend (US), which keeps the list and sends the emails. Watchboard stops holding your address.</li>
+      <li><strong>Why:</strong> only to send you the newsletter for the topics you chose. Links carry utm parameters per campaign, not per person.</li>
+      <li><strong>Unsubscribe:</strong> one click from any email; once you do, we stop writing to you.</li>
+      <li><strong>Earlier addresses:</strong> those collected by the previous form (April to December 2026, without confirmation) are not used, receive nothing, and will be deleted.</li>
+    </ul>
+  )}
+  <p><a href={newsletterHref}>{es ? 'Ir al boletín' : 'Go to the newsletter'}</a></p>
+
+  <h2 id="third-parties">{es ? 'Servicios que tu navegador contacta' : 'Services your browser contacts'}</h2>
+  {es ? (
+    <p>
+      El sitio se sirve desde GitHub Pages. Los mapas y capas en vivo piden datos directamente a terceros (por ejemplo
+      CARTO y OpenStreetMap para el mapa base, Wikipedia y Wikidata, Nominatim al abrir una ficha de lugar, OpenSky o USGS);
+      esos servicios ven tu dirección IP como en cualquier visita web, según sus propias políticas.
+    </p>
+  ) : (
+    <p>
+      The site is served by GitHub Pages. Maps and live layers request data directly from third parties (for example CARTO
+      and OpenStreetMap for base maps, Wikipedia and Wikidata, Nominatim when you open a place dossier, OpenSky or USGS);
+      those services see your IP address as on any web visit, under their own policies.
+    </p>
+  )}
+
+  <h2 id="rights">{es ? 'Tus derechos' : 'Your rights'}</h2>
+  {es ? (
+    <p>
+      Puedes pedir acceso, rectificación, cancelación u oposición (derechos ARCO; también los del RGPD) escribiendo a
+      <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. No pongas datos personales en un issue público de GitHub.
+    </p>
+  ) : (
+    <p>
+      You can ask to access, correct or delete your data, or object to its use (GDPR rights; ARCO rights under Mexican law),
+      by writing to <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. Please do not put personal data in a public GitHub issue.
+    </p>
+  )}
+
+  <h2 id="changes">{es ? 'Cambios' : 'Changes'}</h2>
+  {es ? (
+    <p>Si cambia lo que se recoge, cambia esta página y su versión. El historial está en GitHub.</p>
+  ) : (
+    <p>If what is collected changes, this page and its version change. The history is on GitHub.</p>
+  )}
+</article>
+
+<style>
+  .privacy-page { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--text-primary); line-height: 1.6; }
+  .privacy-page h1 { font-size: 1.8rem; margin: 0 0 0.25rem; }
+  .privacy-page h2 { font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+  .privacy-version { color: var(--text-secondary); margin: 0 0 1.5rem; }
+  .privacy-page a { color: var(--accent-blue); }
+</style>

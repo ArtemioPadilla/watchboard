@@ -1,0 +1,98 @@
+---
+/**
+ * Body of /newsletter/ and /es/newsletter/ — the relaunched newsletter
+ * (docs/proposals/newsletter.md): what it is, how it is built, the form, and
+ * the notice for people who signed up before December 2026.
+ */
+import NewsletterSignup from './NewsletterSignup.astro';
+import { disclosureLabel, methodologyPath } from '../../lib/ai-disclosure';
+import { PENDING_TTL_SECONDS, privacyPath, type NewsletterLocale } from '../../lib/newsletter';
+
+interface Props {
+  locale: NewsletterLocale;
+}
+
+const { locale } = Astro.props;
+const es = locale === 'es';
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const methodologyHref = methodologyPath(locale, basePath);
+const privacyHref = `${basePath}${privacyPath(locale).replace(/^\//, '')}`;
+const hours = PENDING_TTL_SECONDS / 3600;
+---
+<article class="nl-page" lang={locale}>
+  <h1>{es ? 'Boletín semanal de Watchboard' : 'Watchboard weekly newsletter'}</h1>
+  {es ? (
+    <p class="nl-lead">
+      Un correo breve cada domingo con los trackers que más se movieron en la semana, las cifras que cambiaron y las
+      correcciones que publicamos. Puedes elegir el resumen general o temas concretos (conflictos, ciencia, desastres…);
+      cada tema que elijas es un correo aparte.
+    </p>
+  ) : (
+    <p class="nl-lead">
+      One short email every Sunday with the trackers that moved most during the week, the figures that changed and the
+      corrections we published. Choose the general overview or specific topics (conflict, science, disasters…); each topic
+      you pick is its own email.
+    </p>
+  )}
+
+  <NewsletterSignup locale={locale} />
+
+  <h2>{es ? 'Cómo se hace' : 'How it is made'}</h2>
+  {es ? (
+    <ul>
+      <li>Cada línea sale de los datos del sitio: los resúmenes diarios de cada tracker (sin los que dicen "no hubo novedades"), ordenados por el índice de actividad, y los KPI que cambiaron en los últimos 7 días. Ningún modelo de IA escribe el boletín.</li>
+      <li>Esos resúmenes sí los redacta un modelo de lenguaje a partir de fuentes citadas, así que cada correo lleva la etiqueta «{disclosureLabel('ai', 'es')}» y el enlace a la <a href={methodologyHref}>metodología</a>.</li>
+      <li>Si una traducción al español no está al día, el tracker sale en inglés con la marca «(en inglés)», igual que en el sitio.</li>
+    </ul>
+  ) : (
+    <ul>
+      <li>Every line comes from the site's own data: each tracker's daily digests (leaving out the ones that say "nothing new"), ranked by the activity index, and the KPIs that changed in the last 7 days. No AI model writes the newsletter.</li>
+      <li>Those digests are drafted by a language model from cited sources, so every email carries the label "{disclosureLabel('ai', 'en')}" and a link to the <a href={methodologyHref}>methodology</a>.</li>
+    </ul>
+  )}
+
+  <h2>{es ? 'Tu dirección' : 'Your address'}</h2>
+  {es ? (
+    <ul>
+      <li><strong>Doble confirmación:</strong> te enviamos un enlace; si no lo pulsas, no te escribimos nunca y la solicitud se borra en {hours} horas.</li>
+      <li>Al confirmar, tu dirección y tus temas los guarda nuestro proveedor de correo (Resend), no Watchboard.</li>
+      <li>Cada correo trae un enlace para darte de baja en un clic. Detalles en el <a href={privacyHref}>aviso de privacidad</a>.</li>
+    </ul>
+  ) : (
+    <ul>
+      <li><strong>Double opt-in:</strong> we send you a link; if you don't press it we never write to you, and the request is deleted within {hours} hours.</li>
+      <li>Once you confirm, your address and topics are kept by our email provider (Resend), not by Watchboard.</li>
+      <li>Every email has a one-click unsubscribe link. Details in the <a href={privacyHref}>privacy notice</a>.</li>
+    </ul>
+  )}
+
+  <h2 id="before-2026-12">{es ? '¿Te suscribiste antes de diciembre de 2026?' : 'Signed up before December 2026?'}</h2>
+  {es ? (
+    <p>
+      El formulario anterior (abril a diciembre de 2026) guardaba direcciones sin confirmación ni aviso de privacidad, y
+      nunca envió nada. No usaremos esas direcciones ni les escribiremos. Si quieres el boletín, suscríbete de nuevo aquí.
+    </p>
+  ) : (
+    <p>
+      The previous form (April to December 2026) stored addresses without a confirmation or a privacy notice, and never
+      sent anything. We will not use those addresses or write to them. If you want the newsletter, please sign up again here.
+    </p>
+  )}
+
+  <h2>{es ? 'Otras formas de seguir Watchboard' : 'Other ways to follow Watchboard'}</h2>
+  <p>
+    <a href={`${basePath}feeds/`}>RSS</a> ·
+    <a href="https://t.me/watchboard_dev" rel="noopener noreferrer">Telegram</a> ·
+    <a href="https://bsky.app/profile/watchboard.bsky.social" rel="noopener noreferrer">Bluesky</a> ·
+    <a href={`${basePath}briefing/`}>{es ? 'Resúmenes diarios' : 'Daily briefings'}</a>
+  </p>
+</article>
+
+<style>
+  .nl-page { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--text-primary); line-height: 1.6; }
+  .nl-page h1 { font-size: 1.8rem; margin: 0 0 0.5rem; }
+  .nl-page h2 { font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+  .nl-lead { color: var(--text-secondary); font-size: 1.05rem; }
+  .nl-page a { color: var(--accent-blue); }
+</style>
