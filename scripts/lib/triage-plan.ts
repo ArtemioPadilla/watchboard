@@ -95,3 +95,20 @@ export function parseTriagePlan(
 
   return { entries, dropped };
 }
+
+/**
+ * The act matrix the heavy scan runs: updates only.
+ *
+ * A kept `new_tracker` decision no longer creates a tracker here (no 80-turn
+ * agent, no draft, no seed dispatched before anyone approved it). It stays in
+ * the plan, so record-heavy-triage.ts still logs it as `new_tracker` in
+ * public/_hourly/heavy-triage.json, and the story queue (scripts/story-queue.ts,
+ * docs/proposals/trackers-scout-raiz.md) takes it from there: fold, draft
+ * within the weekly budget, or expire.
+ */
+export function actMatrix(entries: MatrixEntry[]): { matrix: MatrixEntry[]; queued: MatrixEntry[] } {
+  return {
+    matrix: entries.filter((e) => e.type !== 'new_tracker'),
+    queued: entries.filter((e) => e.type === 'new_tracker'),
+  };
+}

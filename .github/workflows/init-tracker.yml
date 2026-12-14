@@ -19,6 +19,10 @@ on:
         description: 'Automatically trigger seed-tracker.yml after init'
         required: false
         default: 'true'
+      draft:
+        description: 'Create it as a draft (status draft, never seeded here): the story-queue board dispatches this; approve-tracker.yml publishes it'
+        required: false
+        default: 'false'
       domain:
         description: 'Domain category (conflict, security, governance, disaster, human-rights, science, space, economy, culture, history)'
         required: false
@@ -72,6 +76,7 @@ jobs:
       INIT_START_DATE: ${{ github.event.inputs.start_date }}
       INIT_REGION: ${{ github.event.inputs.region }}
       INIT_AUTO_SEED: ${{ github.event.inputs.auto_seed }}
+      INIT_DRAFT: ${{ github.event.inputs.draft || 'false' }}
       INIT_DOMAIN: ${{ github.event.inputs.domain }}
       INIT_SERIES_ID: ${{ github.event.inputs.series_id }}
       INIT_TEMPLATE: ${{ github.event.inputs.template || 'none' }}
@@ -293,6 +298,13 @@ jobs:
             IMPORTANT: Do NOT seed/populate data. The seed-tracker workflow handles that separately.
           claude_args: "--max-turns 40 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
 
+      # A draft from the story-queue board (scripts/story-queue.ts): forced to
+      # status draft (and validated) whatever the agent wrote, so it is not
+      # built or updated until approve-tracker.yml flips it to active.
+      - name: Mark as draft
+        if: env.INIT_DRAFT == 'true'
+        run: npx tsx scripts/ci/draft-tracker.ts mark "$TRACKER_SLUG"
+
       - name: Check for changes
         id: changes
         run: |
@@ -455,7 +467,7 @@ jobs:
 
   seed:
     needs: init
-    if: github.event.inputs.auto_seed == 'true' && needs.init.outputs.created == 'true' && needs.init.outputs.built == 'true'
+    if: github.event.inputs.auto_seed == 'true' && github.event.inputs.draft != 'true' && needs.init.outputs.created == 'true' && needs.init.outputs.built == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     # See the init job: inputs reach run: blocks only through env (S-03).

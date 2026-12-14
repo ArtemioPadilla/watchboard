@@ -368,7 +368,11 @@ jobs:
             - Run at least 6 WebSearch queries. Each query MUST contain a date or a month
               (e.g. "Sudan RSF El Fasher December 2026"). Cover (a) the topic, (b) its 2-3
               main actors, (c) each KPI whose value can move, (d) each group of gap days
-              in the review manifest. Send independent searches in parallel.
+              in the review manifest, (e) each `storyHints` entry in the review manifest:
+              a story the scout or the heavy scan saw that the story queue judged to belong
+              to this tracker. Record it only as sourced events, like anything else; if it
+              does not belong here, leave it and say so in quietReason or the report.
+              Send independent searches in parallel.
             - WebFetch at least 3 candidate articles to read their publication date and
               their facts. A search snippet is not a source.
 
