@@ -417,6 +417,30 @@
       }
     },
     {
+      "id": "Q888935",
+      "kind": "place",
+      "labels": {
+        "en": "Boca Chica",
+        "es": "Boca Chica",
+        "fr": "Boca Chica",
+        "pt": "Boca Chica"
+      },
+      "aliases": {},
+      "description": "human settlement in the Dominican Republic",
+      "instanceOf": ["Q6005581"],
+      "countries": ["Q786"],
+      "coords": {
+        "lat": 18.45,
+        "lon": -69.61
+      },
+      "sitelinks": 25,
+      "corpus": {
+        "term": "Boca Chica",
+        "events": 41,
+        "trackers": 2
+      }
+    },
+    {
       "id": "Q2841",
       "kind": "place",
       "labels": {
@@ -919,30 +943,6 @@
         "term": "Donetsk Oblast",
         "events": 57,
         "trackers": 4
-      }
-    },
-    {
-      "id": "Q941023",
-      "kind": "place",
-      "labels": {
-        "en": "Eastern Time Zone",
-        "es": "Horario del este de Norteamérica",
-        "fr": "heure de l'Est",
-        "pt": "Zona de Tempo Oriental"
-      },
-      "aliases": {
-        "en": ["D.C. time", "DC time", "EDT", "EST", "Eastern Standard Time", "NY time", "New York Time", "North American Eastern Time Zone"],
-        "es": ["Hora estándar del este"],
-        "fr": ["HAE", "HNE"]
-      },
-      "description": "time zone observing UTC−05:00 during standard time and UTC−04:00 during daylight saving time",
-      "instanceOf": ["Q125359378"],
-      "countries": ["Q16", "Q18221", "Q241", "Q30", "Q5785", "Q766", "Q778", "Q790", "Q804", "Q96"],
-      "sitelinks": 50,
-      "corpus": {
-        "term": "EDT",
-        "events": 91,
-        "trackers": 7
       }
     },
     {
@@ -1593,6 +1593,35 @@
         "term": "Kharkiv",
         "events": 85,
         "trackers": 6
+      }
+    },
+    {
+      "id": "Q170666",
+      "kind": "place",
+      "labels": {
+        "en": "Kharkiv Oblast",
+        "es": "Óblast de Járkov",
+        "fr": "oblast de Kharkiv",
+        "pt": "Oblast de Kharkiv"
+      },
+      "aliases": {
+        "en": ["Kharkiv", "Kharkiv Oblast (Ukraine)", "Kharkivshchyna"],
+        "es": ["Jarkov", "Oblast de Jarkiv"],
+        "fr": ["Oblast de kharkov"],
+        "pt": ["Carcóvia", "Oblast de Carcóvia", "Oblast de Kharkiv (Ucrânia)"]
+      },
+      "description": "oblast of Ukraine",
+      "instanceOf": ["Q3348196"],
+      "countries": ["Q212"],
+      "coords": {
+        "lat": 49.59,
+        "lon": 36.43
+      },
+      "sitelinks": 100,
+      "corpus": {
+        "term": "Kharkiv Oblast",
+        "events": 41,
+        "trackers": 2
       }
     },
     {
@@ -3057,33 +3086,6 @@
         "term": "Texas",
         "events": 159,
         "trackers": 29
-      }
-    },
-    {
-      "id": "Q559549",
-      "kind": "place",
-      "labels": {
-        "en": "United States Naval Academy",
-        "es": "Academia Naval de los Estados Unidos",
-        "fr": "Académie navale d'Annapolis",
-        "pt": "Academia Naval dos Estados Unidos"
-      },
-      "aliases": {
-        "en": ["Annapolis", "Annapolis Naval Academy", "Naval Academy", "Navy", "U.S. Naval Academy", "U.S. Naval Academy at Annapolis", "US Naval Academy", "USNA", "United States Navy Academy"],
-        "es": ["Academia Naval de Estados Unidos"]
-      },
-      "description": "U.S. Navy federal service academy in the Annapolis, Maryland area",
-      "instanceOf": ["Q1898357", "Q23002039", "Q498162", "Q62832"],
-      "countries": ["Q30"],
-      "coords": {
-        "lat": 38.98,
-        "lon": -76.48
-      },
-      "sitelinks": 41,
-      "corpus": {
-        "term": "Navy",
-        "events": 83,
-        "trackers": 27
       }
     },
     {

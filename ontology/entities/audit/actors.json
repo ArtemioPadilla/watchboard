@@ -1429,12 +1429,12 @@
     },
     {
       "term": "EDT",
-      "qid": "Q941023",
-      "kind": "place",
-      "reason": "search rank 1, place by alias, 50 sitelinks",
+      "qid": null,
+      "kind": null,
+      "reason": "term rejected in overrides.json",
       "events": 91,
       "trackers": 7,
-      "outcome": "accepted"
+      "outcome": "override-rejected"
     },
     {
       "term": "Bloomberg",
@@ -1591,12 +1591,12 @@
     },
     {
       "term": "Navy",
-      "qid": "Q559549",
-      "kind": "place",
-      "reason": "search rank 1, place by alias, 41 sitelinks",
+      "qid": null,
+      "kind": null,
+      "reason": "term rejected in overrides.json",
       "events": 83,
       "trackers": 27,
-      "outcome": "accepted"
+      "outcome": "override-rejected"
     },
     {
       "term": "Nvidia",
@@ -4134,7 +4134,7 @@
       "reason": "search rank 2, place by label, 25 sitelinks",
       "events": 41,
       "trackers": 2,
-      "outcome": "over-limit"
+      "outcome": "accepted"
     },
     {
       "term": "Chinese AI",
@@ -4161,7 +4161,7 @@
       "reason": "search rank 1, place by label, 100 sitelinks",
       "events": 41,
       "trackers": 2,
-      "outcome": "over-limit"
+      "outcome": "accepted"
     },
     {
       "term": "Independence Day",
