@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T02:58:04.158Z",
+  "lastPruned": "2026-12-14T03:25:42.170Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -87898,6 +87898,131 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.64)",
       "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T03:25:42.111Z",
+      "candidate": {
+        "title": "Watch: Bondi surf lifesavers reflect on first anniversary of shooting",
+        "url": "https://www.bbc.co.uk/news/videos/cmq5vx3195lyo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-14T01:45:17.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T03:25:42.112Z",
+      "candidate": {
+        "title": "14 dead in earthquake in north-west China - state media - BBC",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE00YjhhZzNsMVg4eTdZMGVhandvVzItOXJkeGRlYTJsX3Bpc1JlU3JVZW5ZZy1VeDFOempZLUt5cEZnVXB0RnkxM2RRemhZV1J6SlQ3NXJKUlh4ajA?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T01:32:35.000Z",
+        "matchedTracker": "china-tech-revolution",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T03:25:42.113Z",
+      "candidate": {
+        "title": "9 takeaways from Anthropic CEO Dario Amodei's 60 Minutes interview: AI promise, risk, and what some tech firms get wrong - CBS News",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQREdHZmROYnVfQ1JQek9HQWJNTS05VUhRSEZUOUNtS05YX3ZIYWQyOVdoNlVMQnpvUm4xVWQ5THdMYkZoc2xNT1dPbktnT1p1d3ZidlNxN2NudnVOWnBvQlpfWTU2dVFxTFZnY3hiVGhoaEdoOGdMb2wzZ1ZHamJrS2NsbUZyS0ZyNDF2bWR4TC1DUzRO?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T00:27:16.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T03:25:42.115Z",
+      "candidate": {
+        "title": "Halo: Campaign Evolved recibirá 'Firefight' el 15 de diciembre con 9 modos de juego, 10 mapas y más - Detalles y Trailer - PC Master Race Latinoamérica",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5zN0JYbG4tV2xGZ3U0cDFydnEtOFBsWjhjRTlHUkZqNU9fWXZrQ01KMkhpNmd3eUZSYkw5aUNOaFBoTjNNSVpXUE5yRlBaSXZKb2loNHB0cUJpeTN2aU12OUE2WjhFQzV4YXNOYkg2bUlQaGVqRXk1b19uMmozMFU?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T21:18:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched fusion-energy on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T03:25:42.116Z",
+      "candidate": {
+        "title": "Australia's Monash IVF says stolen patient data published online after cyberattack reut.rs/4u1YVKU",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ly4g6i4q2y",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T03:20:07.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched vera-rubin-lsst on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T03:25:42.118Z",
+      "candidate": {
+        "title": "Brice Dessert scored 18 points as No. 14 LSU beat top-ranked Houston 76-63 Sunday in a matchup of undefeated teams.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4lwysbt7i2h",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-14T03:00:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched world-cup-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T03:25:42.119Z",
+      "candidate": {
+        "title": "Expanding farms and settlements threaten migration routes across the Amboseli ecosystem.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4lwylgzos2z",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-14T03:00:04.503Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched reforestation on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
       "model": null,
       "scanType": "light"
     }
