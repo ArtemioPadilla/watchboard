@@ -88,7 +88,8 @@ export function evaluateGate(
   if (result.n > 0) {
     result.kwAgreement = kwRight / result.n;
     result.bAgreement = bRight / result.n;
-    result.liftPp = (result.bAgreement - result.kwAgreement) * 100;
+    // From the integer counts, not the two ratios: +15.000 must not become 14.999….
+    result.liftPp = ((bRight - kwRight) * 100) / result.n;
   }
   if (result.drops > 0) result.missRate = disagreed / result.drops;
 
