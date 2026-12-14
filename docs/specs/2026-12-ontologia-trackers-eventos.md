@@ -1,6 +1,6 @@
 # Ontología de trackers y eventos — plan detallado
 
-**Fecha:** 2026-12-09 · **Estado:** aprobada el 2026-12-09 con las decisiones O1, O2, O4, O5 y O6 del dueño (§11); **O3 sigue pendiente** (el dueño pidió explicación), así que ON-01 no empieza. ON-02 implementado · **Actualiza:** [2026-04-22-knowledge-graph-design.md](2026-04-22-knowledge-graph-design.md), aprobada en abril y nunca implementada.
+**Fecha:** 2026-12-09 · **Estado:** aprobada el 2026-12-09 con las decisiones O1, O2, O4, O5 y O6 del dueño (§11); **O3 sigue pendiente** (el dueño pidió explicación), así que ON-01 no empieza. ON-02 y ON-03 implementados · **Actualiza:** [2026-04-22-knowledge-graph-design.md](2026-04-22-knowledge-graph-design.md), aprobada en abril y nunca implementada.
 
 ## 1. Resumen
 
@@ -72,7 +72,7 @@ Ejemplo: el artículo de NPR del 2 de mayo sobre la contrapropuesta iraní de 14
 | **Suceso** | el hecho del mundo, independiente de quién lo cuente | `hp_{YYYYMMDD}_{hash6}` | `ontology/happenings/{YYYY-MM}.json` |
 | **Entidad** | persona, organización, Estado, grupo armado, lugar o concepto | QID de Wikidata (`Q794` = Irán); `x_{slug}` solo si no existe en Wikidata | `ontology/entities/{tipo}.json` |
 | **Tipo de evento** | vocabulario controlado de ~20 tipos en 2 niveles | `conflict.attack`, `diplomacy.agreement`… | `ontology/vocab/event-types.json` |
-| **Tema** | vocabulario controlado que reemplaza a los 729 tags | `topic:nuclear`, `topic:migration`… | `ontology/vocab/topics.json` |
+| **Tema** | vocabulario controlado que reemplaza a los 729 tags | `nuclear-weapons`, `migration`… (nombre en el grafo: `topic:<id>`) | `ontology/topics.json` (ON-03) |
 
 El Evento local **no se mueve ni se reescribe**: gana campos opcionales (`happening`, `typeId`, `actors`, `place`). Así la migración es aditiva, el sitio sigue funcionando en cada paso y la traducción (#404) no se toca.
 
@@ -127,7 +127,8 @@ La tabla completa (302 → ~20) se genera con un script que propone el mapeo por
    - mismo `domain`, fechas solapadas e inicios a ≤ 365 días → `parallel`;
    - todo lo demás → `context`.
    Entrada `{slug: X, relation: R}` en el tracker T se lee "X es el R de T". Cada decisión queda en `ontology/related-audit.json` (par, artículos compartidos, cobertura, tres ejemplos, relación escrita en cada lado y por qué), con los pares de 3–4 artículos listados como casi-candidatos sin aplicar. Para deshacer: `ontology/related-overrides.json` rechaza un par para siempre, y `--revert` quita todo lo que el script escribió. Una entrada escrita o editada por una persona no se toca y el par queda como `declared`. Correr dos veces sobre los mismos datos no cambia nada. Por ahora se corre a mano (`npx tsx scripts/ontology/suggest-related.ts`, `--dry-run` para ver sin escribir); programarlo como job semanal que commitea con `push-state.sh` queda pendiente.
-3. `ai.relatedTrackers` pasa a calcularse a partir de `related` y del grafo; deja de escribirse a mano. ON-02 hace la mitad: el brief de hermanos del nightly pone primero los `related` tipados y descarta los slugs que no son trackers construidos (las 4 referencias colgantes: `ceuta-schengen-crisis` → `morocco-spain-relations`, `eu-migration-policy`, `italy-politics`; `libya-conflict` → `sahel-crisis`). Los `tracker.json` conservan esas entradas hasta que se decida borrar `ai.relatedTrackers`.
+3. `scripts/ontology/assign-topics.ts` (**hecho en ON-03**): vocabulario de 77 temas en `ontology/topics.json` (etiquetas en/es/fr/pt, definición, dominios esperados y `aliases`, las formas normalizadas de tag que señalan el tema). Se derivó de los 729 tags agrupados por frecuencia y los dominios, y se podó con reglas fijas (`scripts/lib/topics.ts`): la geografía no es tema, las entidades tampoco (solo quedan como alias), las variantes se funden, un tema debe poder aplicarse a ≥ 2 trackers, los dominios no son temas, los tags comodín no son temas, ≤ 80 en total. Cada tracker no draft recibe 2–6: preselección por tags, texto y dominio; una pregunta `noul` por candidato al modelo de decisión local; se queda lo que tiene p ≥ 0.6, con tope 6 y relleno hasta 2 con los más probables. `ontology/topics-audit.json` guarda probabilidades, señales y regla de cada tracker (y sirve de caché: con las mismas entradas no se pregunta otra vez) más el destino de cada tag. Lo que edita una persona se respeta; `--revert` quita lo escrito. Los `tags` no se tocan (el light scan los usa).
+4. `ai.relatedTrackers` pasa a calcularse a partir de `related` y del grafo; deja de escribirse a mano. ON-02 hace la mitad: el brief de hermanos del nightly pone primero los `related` tipados y descarta los slugs que no son trackers construidos (las 4 referencias colgantes: `ceuta-schengen-crisis` → `morocco-spain-relations`, `eu-migration-policy`, `italy-politics`; `libya-conflict` → `sahel-crisis`). Los `tracker.json` conservan esas entradas hasta que se decida borrar `ai.relatedTrackers`.
 
 ### 6.2 Entidades (determinista primero, modelo después)
 

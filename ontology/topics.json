@@ -1,0 +1,544 @@
+{
+  "version": 1,
+  "topics": [
+    {
+      "id": "armed-conflict",
+      "label": {"en": "Armed conflict", "es": "Conflicto armado", "fr": "Conflit armé", "pt": "Conflito armado"},
+      "definition": "Wars and armed hostilities between states or organised armed groups: offensives, frontlines, strikes and casualties.",
+      "domains": ["conflict"],
+      "aliases": ["adf", "airstrikes", "frontline", "gulf-war", "hamas", "hezbollah", "houthi", "idf", "invasion", "irgc", "korean-war", "m23", "military", "offensive", "pla", "rsf", "saf", "tatmadaw", "ukraine-war", "war", "wars"]
+    },
+    {
+      "id": "civil-war",
+      "label": {"en": "Civil war", "es": "Guerra civil", "fr": "Guerre civile", "pt": "Guerra civil"},
+      "definition": "Armed conflict fought mainly inside one country, between the state and rebels or between rival factions.",
+      "domains": ["conflict"],
+      "aliases": ["civil-war", "clan-conflict", "endf", "fano", "farc", "gns", "gnu", "lna", "militia", "ola", "rebels", "rsf", "saf", "shining-path", "tatmadaw", "tplf"]
+    },
+    {
+      "id": "terrorism",
+      "label": {"en": "Terrorism", "es": "Terrorismo", "fr": "Terrorisme", "pt": "Terrorismo"},
+      "definition": "Attacks on civilians by non-state groups to spread fear, the groups behind them and counter-terrorism.",
+      "domains": ["conflict", "security"],
+      "aliases": ["al-qaeda", "al-shabaab", "boko-haram", "gwot", "hostage-crisis", "isis", "isis-k", "october-7", "post-9-11", "september-11", "terrorism", "terrorist", "world-trade-center"]
+    },
+    {
+      "id": "insurgency",
+      "label": {"en": "Insurgency", "es": "Insurgencia", "fr": "Insurrection armée", "pt": "Insurgência"},
+      "definition": "Long armed campaigns by rebel or jihadist groups against a state, and the counter-insurgency waged against them.",
+      "domains": ["conflict", "security"],
+      "aliases": ["al-shabaab", "amisom", "atmis", "boko-haram", "insurgency", "isgs", "islamist", "jihadist", "jnim", "taliban", "ttp", "wagner"]
+    },
+    {
+      "id": "organized-crime",
+      "label": {"en": "Organised crime", "es": "Crimen organizado", "fr": "Crime organisé", "pt": "Crime organizado"},
+      "definition": "Drug cartels, gangs and trafficking networks, their violence and the state's fight against them.",
+      "domains": ["security"],
+      "aliases": ["abrazos-no-balazos", "cartel", "cartel-violence", "cartels", "chapitos", "cjng", "drug-war", "fentanyl", "g9", "gang-violence", "gangs", "los-choneros", "los-lobos", "mayos", "merida-initiative", "narco", "narco-trafficking", "narco-violence", "prisons", "sinaloa-cartel", "trafficking", "war-on-drugs"]
+    },
+    {
+      "id": "nuclear-weapons",
+      "label": {"en": "Nuclear weapons", "es": "Armas nucleares", "fr": "Armes nucléaires", "pt": "Armas nucleares"},
+      "definition": "Nuclear arsenals, weapons programmes, missile tests and non-proliferation.",
+      "domains": ["conflict", "security"],
+      "aliases": ["atomic-bomb", "cuban-missile-crisis", "enrichment", "iaea", "icbm", "nuclear", "nuclear-program", "proliferation"]
+    },
+    {
+      "id": "nuclear-power",
+      "label": {"en": "Nuclear power", "es": "Energía nuclear", "fr": "Énergie nucléaire", "pt": "Energia nuclear"},
+      "definition": "Civil nuclear energy: reactors, nuclear accidents and radiation.",
+      "domains": ["disaster", "science", "economy"],
+      "aliases": ["chernobyl", "daiichi", "fukushima", "nuclear", "nuclear-power", "pripyat", "radiation", "reactor", "tepco"]
+    },
+    {
+      "id": "military-alliances",
+      "label": {"en": "Military alliances", "es": "Alianzas militares", "fr": "Alliances militaires", "pt": "Alianças militares"},
+      "definition": "Collective defence pacts and alliances: their commitments, burden-sharing and military basing.",
+      "domains": ["security", "conflict"],
+      "aliases": ["alliance", "article-4", "article-5", "aukus", "basing-agreements", "burden-sharing", "defense-pact", "european-autonomy", "european-security", "gulf-security", "hemispheric-defense", "mutual-defense", "nato", "southcom", "transatlantic"]
+    },
+    {
+      "id": "drones-air-defence",
+      "label": {"en": "Drones and air defence", "es": "Drones y defensa aérea", "fr": "Drones et défense aérienne", "pt": "Drones e defesa aérea"},
+      "definition": "Drone and missile attacks, airspace violations and the air-defence systems that answer them.",
+      "domains": ["conflict", "security"],
+      "aliases": ["air-defence", "air-defense", "airspace", "airspace-violation", "buk", "drone", "drone-incursion", "drones", "missile", "missiles", "shootdown"]
+    },
+    {
+      "id": "maritime-security",
+      "label": {"en": "Maritime security", "es": "Seguridad marítima", "fr": "Sécurité maritime", "pt": "Segurança marítima"},
+      "definition": "Control of seas and chokepoints: naval standoffs, attacks on shipping and piracy.",
+      "domains": ["security", "conflict", "economy"],
+      "aliases": ["hormuz", "maritime", "naval", "navy", "piracy", "red-sea", "second-thomas-shoal", "shipping", "south-china-sea", "strait-of-hormuz"]
+    },
+    {
+      "id": "territorial-disputes",
+      "label": {"en": "Territorial disputes", "es": "Disputas territoriales", "fr": "Différends territoriaux", "pt": "Disputas territoriais"},
+      "definition": "Contested borders, occupied or annexed territory and rival sovereignty claims between states.",
+      "domains": ["conflict", "governance"],
+      "aliases": ["annexation", "border", "kashmir", "loc", "occupation", "preah-vihear", "strait", "territorial", "transnistria", "west-bank"]
+    },
+    {
+      "id": "peace-processes",
+      "label": {"en": "Peace processes and ceasefires", "es": "Procesos de paz y altos el fuego", "fr": "Processus de paix et cessez-le-feu", "pt": "Processos de paz e cessar-fogo"},
+      "definition": "Negotiations, ceasefires, peace agreements and reconciliation after conflict.",
+      "domains": ["conflict", "governance"],
+      "aliases": ["ceasefire", "peace", "peace-agreement", "peace-process", "peace-talks", "reconciliation", "truce"]
+    },
+    {
+      "id": "intelligence-secrecy",
+      "label": {"en": "Intelligence and state secrecy", "es": "Inteligencia y secreto de Estado", "fr": "Renseignement et secret d'État", "pt": "Inteligência e segredo de Estado"},
+      "definition": "Intelligence services, covert operations, espionage, classified programmes and their disclosure.",
+      "domains": ["security"],
+      "aliases": ["aaro", "aatip", "cia", "classified", "covert", "disclosure", "espionage", "grusch", "intelligence", "uap", "ufo", "whistleblower"]
+    },
+    {
+      "id": "coups",
+      "label": {"en": "Coups and military rule", "es": "Golpes de Estado y gobiernos militares", "fr": "Coups d'État et régimes militaires", "pt": "Golpes de Estado e regimes militares"},
+      "definition": "Seizures of power by force, juntas and governments run by the armed forces.",
+      "domains": ["governance", "conflict"],
+      "aliases": ["1973-coup", "aes", "coup", "coups", "junta", "military-rule"]
+    },
+    {
+      "id": "political-violence",
+      "label": {"en": "Political violence", "es": "Violencia política", "fr": "Violence politique", "pt": "Violência política"},
+      "definition": "Assassinations and plots, riots, violent repression of crowds and other violence with political aims.",
+      "domains": ["security", "human-rights", "governance"],
+      "aliases": ["assassination", "assassination-plot", "police-brutality", "political-violence", "riots"]
+    },
+    {
+      "id": "elections",
+      "label": {"en": "Elections", "es": "Elecciones", "fr": "Élections", "pt": "Eleições"},
+      "definition": "Votes for office and referendums: campaigns, results and disputes over them.",
+      "domains": ["governance"],
+      "aliases": ["campaign", "election", "elections", "electoral", "referendum", "vote", "voting"]
+    },
+    {
+      "id": "democracy",
+      "label": {"en": "Democracy and its institutions", "es": "Democracia e instituciones", "fr": "Démocratie et institutions", "pt": "Democracia e instituições"},
+      "definition": "Democratic transitions, constitutions, parliaments, checks and balances, and democratic backsliding.",
+      "domains": ["governance"],
+      "aliases": ["constitution", "democracy", "democratic-backsliding", "democratic-transition", "fifth-republic", "parliament", "rainbow-nation", "republic", "weimar"]
+    },
+    {
+      "id": "authoritarianism",
+      "label": {"en": "Authoritarianism", "es": "Autoritarismo", "fr": "Autoritarisme", "pt": "Autoritarismo"},
+      "definition": "Dictatorships and one-party or personalist rule: emergency powers, censorship and political prisoners.",
+      "domains": ["governance", "human-rights"],
+      "aliases": ["authoritarianism", "bolivarian", "censorship", "dictatorship", "emergency-rule", "kim-dynasty", "political-prisoners", "repression", "state-of-emergency"]
+    },
+    {
+      "id": "political-transition",
+      "label": {"en": "Political transitions", "es": "Transiciones políticas", "fr": "Transitions politiques", "pt": "Transições políticas"},
+      "definition": "Changes of regime or leader: successions, interim governments and the transition after a fall from power.",
+      "domains": ["governance"],
+      "aliases": ["democratic-transition", "interim", "papal-health", "reunification", "succession", "transition", "transitional-council"]
+    },
+    {
+      "id": "protest-movements",
+      "label": {"en": "Protest movements", "es": "Movimientos de protesta", "fr": "Mouvements de contestation", "pt": "Movimentos de protesto"},
+      "definition": "Mass protests, general strikes, student and youth movements and popular uprisings.",
+      "domains": ["governance"],
+      "aliases": ["2021-protests", "cob", "euromaidan", "finance-act", "genz", "protest", "protests", "student-movement", "students", "uprising"]
+    },
+    {
+      "id": "corruption",
+      "label": {"en": "Corruption", "es": "Corrupción", "fr": "Corruption", "pt": "Corrupção"},
+      "definition": "Bribery, embezzlement and abuse of office, and the investigations and scandals that follow.",
+      "domains": ["governance"],
+      "aliases": ["bribery", "casa-blanca", "corruption", "lava-jato", "scandal", "ueno-bank"]
+    },
+    {
+      "id": "executive-power",
+      "label": {"en": "Presidencies and governments", "es": "Presidencias y gobiernos", "fr": "Présidences et gouvernements", "pt": "Presidências e governos"},
+      "definition": "A head of state or government's time in office: agenda, cabinet, decrees, reforms and record.",
+      "domains": ["governance"],
+      "aliases": ["administration", "amlo", "biden", "calderon", "erdogan", "first-female-president", "fourth-transformation", "fox", "maga", "milei", "noboa", "orban", "ortega", "pena-nieto", "presidency", "president", "prime-minister", "sheinbaum", "structural-reforms", "trump"]
+    },
+    {
+      "id": "political-parties",
+      "label": {"en": "Political parties", "es": "Partidos políticos", "fr": "Partis politiques", "pt": "Partidos políticos"},
+      "definition": "Parties and party systems: their rise and fall, coalitions and splits.",
+      "domains": ["governance"],
+      "aliases": ["ccp", "fidesz", "georgian-dream", "morena", "pan", "parti-quebecois", "parties", "party", "prd", "pri", "pti", "tisza"]
+    },
+    {
+      "id": "judiciary",
+      "label": {"en": "Courts and the rule of law", "es": "Tribunales y Estado de derecho", "fr": "Tribunaux et État de droit", "pt": "Tribunais e Estado de direito"},
+      "definition": "National courts, judicial reform, prosecutions, impeachments and the rule of law.",
+      "domains": ["governance"],
+      "aliases": ["court", "impeachment", "judicial-reform", "judiciary", "prosecution", "rule-of-law", "supreme-court"]
+    },
+    {
+      "id": "international-justice",
+      "label": {"en": "International justice", "es": "Justicia internacional", "fr": "Justice internationale", "pt": "Justiça internacional"},
+      "definition": "International courts and tribunals, war-crimes and genocide cases, and transitional justice.",
+      "domains": ["human-rights", "conflict"],
+      "aliases": ["genocide", "icc", "icj", "transitional-justice", "tribunal", "war-crimes"]
+    },
+    {
+      "id": "self-determination",
+      "label": {"en": "Independence and self-determination", "es": "Independencia y autodeterminación", "fr": "Indépendance et autodétermination", "pt": "Independência e autodeterminação"},
+      "definition": "Independence struggles, secession movements, sovereignty referendums and decolonisation.",
+      "domains": ["governance", "history"],
+      "aliases": ["decolonization", "independence", "partition", "secession", "separatist", "sovereignty"]
+    },
+    {
+      "id": "monarchy",
+      "label": {"en": "Monarchy", "es": "Monarquía", "fr": "Monarchie", "pt": "Monarquia"},
+      "definition": "Kings, emperors and royal or dynastic rule, past and present.",
+      "domains": ["governance", "history"],
+      "aliases": ["dynasty", "emperor", "kim-dynasty", "king", "mbs", "monarchy", "napoleon", "royal", "shogunate"]
+    },
+    {
+      "id": "religion",
+      "label": {"en": "Religion", "es": "Religión", "fr": "Religion", "pt": "Religião"},
+      "definition": "Faiths, religious institutions and religion in public life, including the papacy.",
+      "domains": ["culture", "governance"],
+      "aliases": ["catholic-church", "church", "confessionalism", "hinduism", "holy-land", "islam", "islamichistory", "islamist-governance", "islamization", "papal-health", "pope", "pope-leo", "reformation", "vatican"]
+    },
+    {
+      "id": "european-integration",
+      "label": {"en": "European integration", "es": "Integración europea", "fr": "Intégration européenne", "pt": "Integração europeia"},
+      "definition": "The European Union: its institutions, enlargement, the euro, Schengen and departures such as Brexit.",
+      "domains": ["governance", "economy"],
+      "aliases": ["brexit", "enlargement", "eu", "eu-accession", "euro", "european-union", "integration", "schengen", "treaties"]
+    },
+    {
+      "id": "geopolitics",
+      "label": {"en": "Geopolitics and great-power rivalry", "es": "Geopolítica y rivalidad entre potencias", "fr": "Géopolitique et rivalité des puissances", "pt": "Geopolítica e rivalidade entre potências"},
+      "definition": "Competition between major powers: spheres of influence, blocs such as BRICS and regional realignment.",
+      "domains": ["governance", "economy"],
+      "aliases": ["belt-and-road", "brics", "de-dollarization", "geopolitics", "global-south", "great-power", "imperialism", "multilateral", "regional-realignment", "tech-war"]
+    },
+    {
+      "id": "diplomacy",
+      "label": {"en": "Diplomacy", "es": "Diplomacia", "fr": "Diplomatie", "pt": "Diplomacia"},
+      "definition": "Relations between states: summits, negotiations, envoys, recognition and international organisations.",
+      "domains": ["governance"],
+      "aliases": ["asean", "diplomacy", "diplomatic", "foreign-policy", "multilateral", "oas", "summit", "un", "un-speech"]
+    },
+    {
+      "id": "sanctions",
+      "label": {"en": "Sanctions and embargoes", "es": "Sanciones y embargos", "fr": "Sanctions et embargos", "pt": "Sanções e embargos"},
+      "definition": "Economic and financial sanctions, embargoes and export controls used to pressure states.",
+      "domains": ["economy", "governance"],
+      "aliases": ["embargo", "export-controls", "sanctions"]
+    },
+    {
+      "id": "foreign-intervention",
+      "label": {"en": "Foreign intervention", "es": "Intervención extranjera", "fr": "Intervention étrangère", "pt": "Intervenção estrangeira"},
+      "definition": "Military, covert or political intervention by one state in another's affairs, such as US policy in Latin America.",
+      "domains": ["governance", "conflict", "history"],
+      "aliases": ["bay-of-pigs", "bsap", "coups", "intervention", "interventions", "kenya-mss", "manifest-destiny", "mexican-american-war", "monroe-doctrine", "nicaragua-contras", "operation-condor", "us-mexico"]
+    },
+    {
+      "id": "human-rights",
+      "label": {"en": "Human rights", "es": "Derechos humanos", "fr": "Droits humains", "pt": "Direitos humanos"},
+      "definition": "Abuses of civil and political rights, torture and repression, and the people and bodies that document them.",
+      "domains": ["human-rights"],
+      "aliases": ["amnesty", "civil-rights", "hrw", "human-rights", "police-brutality", "political-prisoners", "torture"]
+    },
+    {
+      "id": "enforced-disappearances",
+      "label": {"en": "Enforced disappearances", "es": "Desapariciones forzadas", "fr": "Disparitions forcées", "pt": "Desaparecimentos forçados"},
+      "definition": "People taken by state agents or armed groups and never accounted for, and the search for them.",
+      "domains": ["human-rights"],
+      "aliases": ["ayotzinapa", "desaparecidos", "disappearances", "disappeared", "iguala"]
+    },
+    {
+      "id": "mass-atrocities",
+      "label": {"en": "Mass atrocities", "es": "Atrocidades masivas", "fr": "Atrocités de masse", "pt": "Atrocidades em massa"},
+      "definition": "Genocide, ethnic cleansing, massacres and crimes against humanity.",
+      "domains": ["human-rights", "conflict", "history"],
+      "aliases": ["1968", "darfur", "ethnic-cleansing", "genocide", "holocaust", "holodomor", "massacre", "rohingya", "tlatelolco"]
+    },
+    {
+      "id": "humanitarian-crisis",
+      "label": {"en": "Humanitarian crises", "es": "Crisis humanitarias", "fr": "Crises humanitaires", "pt": "Crises humanitárias"},
+      "definition": "Emergencies where people lack food, water, shelter or care, and the aid response and access to it.",
+      "domains": ["human-rights", "disaster", "conflict"],
+      "aliases": ["aid", "humanitarian", "humanitarian-aid", "humanitarian-crisis", "humanitarian-funding", "ocha"]
+    },
+    {
+      "id": "displacement",
+      "label": {"en": "Displacement and refugees", "es": "Desplazamiento y refugiados", "fr": "Déplacements et réfugiés", "pt": "Deslocamento e refugiados"},
+      "definition": "People forced from their homes by war or disaster: refugees, the internally displaced and evacuations.",
+      "domains": ["human-rights", "disaster", "conflict"],
+      "aliases": ["displaced", "displacement", "evacuation", "idps", "refugee", "refugee-crisis", "refugees"]
+    },
+    {
+      "id": "migration",
+      "label": {"en": "Migration and borders", "es": "Migración y fronteras", "fr": "Migrations et frontières", "pt": "Migração e fronteiras"},
+      "definition": "Movement of people across borders and the policies that govern it: asylum, deportation, detention and border control.",
+      "domains": ["governance", "human-rights"],
+      "aliases": ["asylum", "border", "deportation", "detention", "dhs", "ice", "immigration", "migrants", "migration", "schengen"]
+    },
+    {
+      "id": "food-security",
+      "label": {"en": "Famine and food security", "es": "Hambruna y seguridad alimentaria", "fr": "Famine et sécurité alimentaire", "pt": "Fome e segurança alimentar"},
+      "definition": "Hunger, famine declarations, food prices and disruptions to the food supply.",
+      "domains": ["disaster", "economy", "human-rights"],
+      "aliases": ["famine", "fishery-collapse", "food-insecurity", "food-security", "hunger", "ipc"]
+    },
+    {
+      "id": "trade",
+      "label": {"en": "Trade and supply chains", "es": "Comercio y cadenas de suministro", "fr": "Commerce et chaînes d'approvisionnement", "pt": "Comércio e cadeias de suprimentos"},
+      "definition": "Tariffs, trade agreements and trade wars, and disruptions to shipping and supply chains.",
+      "domains": ["economy"],
+      "aliases": ["belt-and-road", "columbian-exchange", "nafta", "shipping", "silk-road", "supply-chain", "tariffs", "trade", "trade-war", "usmca", "ustr"]
+    },
+    {
+      "id": "inflation-money",
+      "label": {"en": "Inflation and monetary policy", "es": "Inflación y política monetaria", "fr": "Inflation et politique monétaire", "pt": "Inflação e política monetária"},
+      "definition": "Prices, central banks, interest rates, currencies and debt markets.",
+      "domains": ["economy"],
+      "aliases": ["bond-market", "central-bank", "currency", "de-dollarization", "euro", "fed", "hyperinflation", "inflation", "interest-rates", "peso"]
+    },
+    {
+      "id": "economic-growth",
+      "label": {"en": "Growth and recession", "es": "Crecimiento y recesión", "fr": "Croissance et récession", "pt": "Crescimento e recessão"},
+      "definition": "The business cycle: growth, recessions, markets, investment and economic reform.",
+      "domains": ["economy"],
+      "aliases": ["china-slowdown", "economic", "economy", "emerging-markets", "gdp", "markets", "neoliberalism", "recession", "structural-reforms"]
+    },
+    {
+      "id": "cost-of-living",
+      "label": {"en": "Cost of living and jobs", "es": "Costo de vida y empleo", "fr": "Coût de la vie et emploi", "pt": "Custo de vida e emprego"},
+      "definition": "Household prices, taxes, wages, unemployment and shortages as people feel them.",
+      "domains": ["economy", "governance"],
+      "aliases": ["cost-of-living", "finance-act", "gasoline-shortage", "rationing", "shortages", "unemployment", "wages"]
+    },
+    {
+      "id": "oil-and-gas",
+      "label": {"en": "Oil and gas", "es": "Petróleo y gas", "fr": "Pétrole et gaz", "pt": "Petróleo e gás"},
+      "definition": "Oil and gas production, prices, pipelines, refineries and fuel supply.",
+      "domains": ["economy"],
+      "aliases": ["aramco", "fuel", "fuel-crisis", "gas", "gasoline-shortage", "oil", "oil-prices", "opec", "petroleum", "refineries"]
+    },
+    {
+      "id": "energy-security",
+      "label": {"en": "Energy security and power grids", "es": "Seguridad energética y redes eléctricas", "fr": "Sécurité énergétique et réseaux électriques", "pt": "Segurança energética e redes elétricas"},
+      "definition": "Reliable access to energy: supply shocks, blackouts, grid failures and energy dependence.",
+      "domains": ["economy"],
+      "aliases": ["blackout", "energy", "energy-crisis", "energy-security", "grid", "power-outage", "rationing"]
+    },
+    {
+      "id": "clean-energy",
+      "label": {"en": "Clean energy", "es": "Energía limpia", "fr": "Énergie propre", "pt": "Energia limpa"},
+      "definition": "Renewable power, batteries and storage, electric vehicles and other low-carbon energy, including fusion.",
+      "domains": ["science", "economy"],
+      "aliases": ["battery", "clean-energy", "energy-storage", "ev", "fusion", "grid-scale", "lithium-ion", "renewable-energy", "renewables", "sodium-ion", "solar", "solid-state", "wind"]
+    },
+    {
+      "id": "critical-minerals",
+      "label": {"en": "Mining and critical minerals", "es": "Minería y minerales críticos", "fr": "Mines et minerais critiques", "pt": "Mineração e minerais críticos"},
+      "definition": "Extraction of lithium, copper, cobalt, coltan and other strategic minerals, and the contest over them.",
+      "domains": ["economy"],
+      "aliases": ["cobalt", "coltan", "copper", "lithium", "minerals", "mining", "rare-earths"]
+    },
+    {
+      "id": "public-health",
+      "label": {"en": "Public health", "es": "Salud pública", "fr": "Santé publique", "pt": "Saúde pública"},
+      "definition": "Health systems, epidemiology, health agencies and mortality.",
+      "domains": ["science", "disaster"],
+      "aliases": ["cdc", "epidemiology", "excess-mortality", "fda", "food-safety", "health", "healthcare", "nhs", "paho", "public-health", "who"]
+    },
+    {
+      "id": "epidemics",
+      "label": {"en": "Epidemics and outbreaks", "es": "Epidemias y brotes", "fr": "Épidémies et flambées", "pt": "Epidemias e surtos"},
+      "definition": "Outbreaks of infectious disease and pandemics: cases, spread, containment and lockdowns.",
+      "domains": ["disaster", "science"],
+      "aliases": ["covid-19", "cyclosporiasis", "ebola", "elimination-status", "foodborne-illness", "hemorrhagic-fever", "lockdowns", "measles", "outbreak", "pandemic", "plague", "produce-recall", "variants", "who-pheic", "zoonosis"]
+    },
+    {
+      "id": "vaccines",
+      "label": {"en": "Vaccines", "es": "Vacunas", "fr": "Vaccins", "pt": "Vacinas"},
+      "definition": "Vaccine development, approval, rollout, coverage and hesitancy.",
+      "domains": ["science"],
+      "aliases": ["immunization", "mmr", "vaccination", "vaccine", "vaccines"]
+    },
+    {
+      "id": "biomedicine",
+      "label": {"en": "Biotechnology and medicine", "es": "Biotecnología y medicina", "fr": "Biotechnologie et médecine", "pt": "Biotecnologia e medicina"},
+      "definition": "New therapies and medical science: gene editing, mRNA, cell therapies, clinical trials and approvals.",
+      "domains": ["science"],
+      "aliases": ["biotech", "biotechnology", "car-t", "clinical-trials", "crispr", "gene-editing", "gene-therapy", "genomics", "immunotherapy", "medicine", "mrna", "personalized-medicine"]
+    },
+    {
+      "id": "cancer",
+      "label": {"en": "Cancer", "es": "Cáncer", "fr": "Cancer", "pt": "Câncer"},
+      "definition": "Cancer research, detection and treatment.",
+      "domains": ["science"],
+      "aliases": ["cancer", "early-detection", "lung-cancer", "oncology", "tumor"]
+    },
+    {
+      "id": "artificial-intelligence",
+      "label": {"en": "Artificial intelligence", "es": "Inteligencia artificial", "fr": "Intelligence artificielle", "pt": "Inteligência artificial"},
+      "definition": "AI models, their uses and risks, and the companies and policy around them.",
+      "domains": ["science"],
+      "aliases": ["ai", "artificial-intelligence", "deepseek", "machine-learning"]
+    },
+    {
+      "id": "technology",
+      "label": {"en": "Technology industry", "es": "Industria tecnológica", "fr": "Industrie technologique", "pt": "Indústria de tecnologia"},
+      "definition": "Semiconductors, telecoms, platforms and tech companies, internet access, and the rivalry over technology.",
+      "domains": ["science", "economy"],
+      "aliases": ["affordable-devices", "connectivity", "digital-divide", "digital-literacy", "huawei", "internet-access", "samsung", "semiconductors", "starlink", "tech", "tech-war", "technology", "tiktok"]
+    },
+    {
+      "id": "space",
+      "label": {"en": "Space exploration", "es": "Exploración espacial", "fr": "Exploration spatiale", "pt": "Exploração espacial"},
+      "definition": "Rockets, launches, crewed and robotic missions, satellites and the space industry.",
+      "domains": ["space", "science"],
+      "aliases": ["artemis", "dragon", "falcon-9", "launch", "lunar-gateway", "mars", "moon", "nasa", "orion", "reusability", "rocket", "sls", "spaceflight", "spacex-hls", "starlink", "starship"]
+    },
+    {
+      "id": "astronomy",
+      "label": {"en": "Astronomy", "es": "Astronomía", "fr": "Astronomie", "pt": "Astronomia"},
+      "definition": "Observatories and telescopes, and discoveries about planets, stars, asteroids and the universe.",
+      "domains": ["science", "space"],
+      "aliases": ["asteroids", "astronomy", "cosmology", "lsst", "simonyi-telescope", "telescope", "transients", "vera-rubin-observatory"]
+    },
+    {
+      "id": "physics",
+      "label": {"en": "Physics", "es": "Física", "fr": "Physique", "pt": "Física"},
+      "definition": "Fundamental physics and its applications: quantum theory, quantum computing, plasma and fusion research.",
+      "domains": ["science"],
+      "aliases": ["bell-theorem", "copenhagen", "fusion", "inertial-confinement", "iter", "nif", "physics", "plasma", "quantum", "quantum-computing", "tokamak"]
+    },
+    {
+      "id": "climate-change",
+      "label": {"en": "Climate change", "es": "Cambio climático", "fr": "Changement climatique", "pt": "Mudança climática"},
+      "definition": "Global warming, its measured effects and attribution, and climate policy and agreements.",
+      "domains": ["science", "disaster"],
+      "aliases": ["carbon-capture", "climate", "climate-attribution", "climate-change", "emissions", "global-warming", "paris-agreement"]
+    },
+    {
+      "id": "extreme-weather",
+      "label": {"en": "Extreme weather", "es": "Clima extremo", "fr": "Phénomènes météorologiques extrêmes", "pt": "Clima extremo"},
+      "definition": "Heatwaves, droughts, floods, storms and climate patterns such as El Niño.",
+      "domains": ["disaster"],
+      "aliases": ["drought", "el-nino", "enso", "flash-flood", "flooding", "floods", "glacial-lake", "glof", "habagat", "heatwave", "hurricane", "landslide", "nino-3-4", "storm", "typhoon"]
+    },
+    {
+      "id": "earthquakes",
+      "label": {"en": "Earthquakes and tsunamis", "es": "Sismos y tsunamis", "fr": "Séismes et tsunamis", "pt": "Terremotos e tsunamis"},
+      "definition": "Earthquakes, aftershocks, tsunamis and volcanic eruptions, and the damage they cause.",
+      "domains": ["disaster"],
+      "aliases": ["aftershocks", "earthquake", "earthquakes", "seismic", "tsunami", "usgs-pager", "volcano"]
+    },
+    {
+      "id": "wildfires",
+      "label": {"en": "Wildfires", "es": "Incendios forestales", "fr": "Feux de forêt", "pt": "Incêndios florestais"},
+      "definition": "Forest and land fires, the smoke they produce and the evacuations they force.",
+      "domains": ["disaster"],
+      "aliases": ["air-quality", "smoke", "wildfire", "wildfires"]
+    },
+    {
+      "id": "disaster-response",
+      "label": {"en": "Disaster response and recovery", "es": "Respuesta y recuperación ante desastres", "fr": "Réponse et relèvement après catastrophe", "pt": "Resposta e recuperação de desastres"},
+      "definition": "Emergency response, search and rescue, relief and reconstruction after a disaster.",
+      "domains": ["disaster"],
+      "aliases": ["bnpb", "disaster-response", "evacuation", "natural-disaster", "ocha", "reconstruction", "rescue"]
+    },
+    {
+      "id": "industrial-accidents",
+      "label": {"en": "Industrial accidents", "es": "Accidentes industriales", "fr": "Accidents industriels", "pt": "Acidentes industriais"},
+      "definition": "Explosions, chemical and biological safety failures, and nuclear and other technological accidents.",
+      "domains": ["disaster"],
+      "aliases": ["biolab", "biosafety", "chernobyl", "explosion", "explosives", "fukushima", "industrial-accident", "tepco"]
+    },
+    {
+      "id": "biodiversity",
+      "label": {"en": "Biodiversity and conservation", "es": "Biodiversidad y conservación", "fr": "Biodiversité et conservation", "pt": "Biodiversidade e conservação"},
+      "definition": "Wildlife, endangered species, ecosystems and forests, and the efforts to protect or restore them.",
+      "domains": ["science"],
+      "aliases": ["amazon", "biodiversity", "conservation", "ecology", "endangered-species", "environment", "marine", "reforestation", "rewilding", "wildlife"]
+    },
+    {
+      "id": "pollution",
+      "label": {"en": "Pollution", "es": "Contaminación", "fr": "Pollution", "pt": "Poluição"},
+      "definition": "Pollution of air, water and oceans, plastic waste and contamination, and the clean-up.",
+      "domains": ["science", "disaster"],
+      "aliases": ["air-quality", "contamination", "environment", "ocean", "plastic", "pollution", "radiation"]
+    },
+    {
+      "id": "ancient-history",
+      "label": {"en": "Ancient history and archaeology", "es": "Historia antigua y arqueología", "fr": "Histoire ancienne et archéologie", "pt": "História antiga e arqueologia"},
+      "definition": "Early civilisations, ancient empires and the archaeology that reveals them.",
+      "domains": ["history"],
+      "aliases": ["abbasid", "ancient-history", "archaeology", "aztec", "babylon", "inca", "indus-valley", "joseon", "kyivan-rus", "majapahit", "mesopotamia", "paleo-indian", "persia", "phoenicia", "prehistoric", "tenochtitlan"]
+    },
+    {
+      "id": "colonialism",
+      "label": {"en": "Colonialism and empire", "es": "Colonialismo e imperio", "fr": "Colonialisme et empire", "pt": "Colonialismo e império"},
+      "definition": "Colonial conquest and rule, empires, and the struggles and legacies of decolonisation.",
+      "domains": ["history"],
+      "aliases": ["british-raj", "colonial-history", "colonialism", "colonization", "columbian-exchange", "columbus", "conquistadors", "decolonization", "empire", "french-mandate", "imperialism", "mughal", "new-spain", "ottoman"]
+    },
+    {
+      "id": "cold-war",
+      "label": {"en": "Cold War", "es": "Guerra Fría", "fr": "Guerre froide", "pt": "Guerra Fria"},
+      "definition": "The US–Soviet rivalry from 1947 to 1991 and its proxy wars, crises and legacies.",
+      "domains": ["history"],
+      "aliases": ["bay-of-pigs", "cold-war", "cuban-missile-crisis", "operation-condor", "reunification", "soviet-union"]
+    },
+    {
+      "id": "world-wars",
+      "label": {"en": "World wars", "es": "Guerras mundiales", "fr": "Guerres mondiales", "pt": "Guerras mundiais"},
+      "definition": "The First and Second World Wars: their battles, the Holocaust, and how they were fought and remembered.",
+      "domains": ["history"],
+      "aliases": ["atomic-bomb", "d-day", "entente", "gallipoli", "holocaust", "normandy", "pacific-theater", "somme", "stalingrad", "trench-warfare", "verdun", "versailles", "world-war", "ww2"]
+    },
+    {
+      "id": "national-history",
+      "label": {"en": "National history", "es": "Historia nacional", "fr": "Histoire nationale", "pt": "História nacional"},
+      "definition": "The long-run history of a country, people or civilisation, from its origins to the present.",
+      "domains": ["history", "governance"],
+      "aliases": ["civilization", "dynasty", "history", "meiji", "reformation"]
+    },
+    {
+      "id": "revolutions",
+      "label": {"en": "Revolutions", "es": "Revoluciones", "fr": "Révolutions", "pt": "Revoluções"},
+      "definition": "The overthrow of a political order by popular or armed revolt, from the French and Mexican revolutions to recent ones.",
+      "domains": ["history", "governance"],
+      "aliases": ["euromaidan", "mexican-revolution", "revolution", "revolutionary", "texas-revolution"]
+    },
+    {
+      "id": "indigenous-peoples",
+      "label": {"en": "Indigenous peoples", "es": "Pueblos indígenas", "fr": "Peuples autochtones", "pt": "Povos indígenas"},
+      "definition": "Indigenous nations and communities: their history, rights and land.",
+      "domains": ["history", "human-rights"],
+      "aliases": ["aztec", "inca", "indigenous", "mapuche", "native", "paleo-indian"]
+    },
+    {
+      "id": "music",
+      "label": {"en": "Music", "es": "Música", "fr": "Musique", "pt": "Música"},
+      "definition": "Musicians, albums, tours, charts and the music industry.",
+      "domains": ["culture"],
+      "aliases": ["billboard", "k-pop", "kpop", "latin-music", "music", "reggaeton", "spotify", "trap"]
+    },
+    {
+      "id": "popular-culture",
+      "label": {"en": "Popular culture", "es": "Cultura popular", "fr": "Culture populaire", "pt": "Cultura pop"},
+      "definition": "Celebrities, fandoms, entertainment industries and other cultural phenomena with mass audiences.",
+      "domains": ["culture"],
+      "aliases": ["army", "bighit", "celebrity", "entertainment", "fandom", "hybe", "k-pop", "kpop"]
+    },
+    {
+      "id": "sport",
+      "label": {"en": "Sport", "es": "Deporte", "fr": "Sport", "pt": "Esporte"},
+      "definition": "Sporting competitions, teams and the organisations that run them.",
+      "domains": ["culture"],
+      "aliases": ["48-teams", "fifa", "football", "olympics", "soccer", "world-cup"]
+    },
+    {
+      "id": "education",
+      "label": {"en": "Education and youth", "es": "Educación y juventud", "fr": "Éducation et jeunesse", "pt": "Educação e juventude"},
+      "definition": "Schools, universities, exams and education policy, and the young people they serve.",
+      "domains": ["governance", "science"],
+      "aliases": ["education", "education-policy", "neet", "student-movement", "students", "youth"]
+    }
+  ]
+}
