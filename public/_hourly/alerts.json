@@ -1,8 +1,22 @@
 {
   "version": 1,
-  "generated": "2026-12-14T20:18:59.114Z",
+  "generated": "2026-12-14T20:32:06.947Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261214203206-bsky-app-profile-reuters-com-post-3n4nrf6ww5w2o",
+      "timestamp": "2026-12-14T20:32:06.788Z",
+      "tracker": "mexico",
+      "title": "Mexican influencer shot on livestream in latest attack on content creators reut.rs/3YuJUFp",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4nrf6ww5w2o",
+      "source": "bsky:reuters.com",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "light"
+    },
     {
       "id": "20261214201858-news-google-com-rss-articles-CBMid0FVX3lxTE9pckQ1dlRTWDlOUUh",
       "timestamp": "2026-12-14T20:18:58.918Z",
@@ -981,27 +995,6 @@
       "decision": "update",
       "feedOrigin": "rss",
       "scanType": "heavy",
-      "resolved": true
-    },
-    {
-      "id": "20261214005043-news-google-com-rss-articles-CBMilgFBVV95cUxNMGxiTE96RE5lSDB",
-      "timestamp": "2026-12-14T00:50:43.888Z",
-      "tracker": "mencho-cjng",
-      "title": "Detienen en Michoacán a líder del CJNG buscado por el FBI - Reforma",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNMGxiTE96RE5lSDBTSEhmdG91TjJXNjljT1h3d3MzZThscFF6bnRya0s1VEdBMFlOWEtad2s1c1hYZVFaa1ZKb3lCV2hoaFJqbkZUVDVnTXFUS1J3dG9jY2FhellpMUhWd0hkYUliYlpjalBMRVlFekJGMWdMR2VpT1VJcXFSczVENklJYnZhV3NRWGdRTFE?oc=5",
-      "source": "google-news-mx",
-      "sourceTier": 2,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "geo": {
-        "lat": 19.706,
-        "lon": -101.195,
-        "place": "Michoacán",
-        "method": "gazetteer"
-      },
       "resolved": true
     }
   ]

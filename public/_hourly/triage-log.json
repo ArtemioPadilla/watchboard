@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T20:18:58.987Z",
+  "lastPruned": "2026-12-14T20:32:06.836Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -109540,6 +109540,92 @@
       "decision": "discard",
       "reason": "matched iran-conflict on a single token — no substance (score 0.26)",
       "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T20:32:05.481Z",
+      "candidate": {
+        "title": "Manhunt underway for partner of convicted murderer who escaped prison in her daughter's clothes - CBS News",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQM1dINTlqV0VsYzZ0MUdrRFBUWEpXZHRNTjc4NzVpZE1kWHl3cVBlSm9MOFNWbEhZeVlMSUxFa2tlQXhyQzRsVXRQODlPUURra290emZiV2h1V2h5WjMzMk9YUHJGbF9Kb2Nhc1BqQWdjOUVSbVhqdEc4eU9KUEZ0MWI4dzBYSmQzMzM4amozd3pzYXhZOEdZZjgtcXJhZ2FQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T18:03:47.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched covid-pandemic on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T20:32:05.483Z",
+      "candidate": {
+        "title": "Asesinan a ‘El Seras’, comerciante de Irapuato, mientras transmitía en vivo; era fanático del Cruz Azul - El Financiero",
+        "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPLVE3U01NdlM1RGprR2xfbUxIalphN1M5bzVzMTNnQzZhb0M2REt6cWxGX0c3ZjZQR3pCNHlEb1RMRk5lNnpUUDUtS0dwT1JVdG9PYU93YUQ3cFZoLU81c2NWY25XN2pVQUVoYzZWUWZMelBDY2ZjdHN2YUd1WFNia3dmQWN2NDl1Tzk1d2t3aUtwcFpkWmZ4M0JucUdiQmF5Zkl2aE1JRGZzSDU2M3c5RnE5R3htYU1pQWk3VUwxOWdTOTYteEdjRkt6Y2d5d1RGX2tWeC1uaUZ2WWVzMW9mVmdYYWQ?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T17:29:25.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T20:32:05.484Z",
+      "candidate": {
+        "title": "¿Por qué el precio del jitomate se disparó hasta los 100 pesos por kilo? Banxico explica las causas - El Financiero",
+        "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNcVhBR3VMQWtKb29uanV1S3hXYzV6aUtySzJaXzdlV1kzajBDQjBrLW1VQzRrU3VpbDNLTUZXSmUtS1dGVTliUXlldG9Db29icnJxWGFmZE1qaE9FVnVSM3FpdWRaMENTcVowT3dVTnlWUF9nOTZpeXRSZUd1NTl5SEFyb0ZhX3R5ZXpFM1NicXFZb1JxWjRVY2hoRW9rTG91U2ltUnR4QVJJeGxIbko1OEozYzdxRHp2X2JRLUxjQURTa2lrLUxFbnVsa1pJZVo1M2Q2S2xySXZhZzRpdVlXNXBhajU?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T19:01:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ecuador-narco-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T20:32:06.788Z",
+      "candidate": {
+        "title": "Mexican influencer shot on livestream in latest attack on content creators reut.rs/3YuJUFp",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nrf6ww5w2o",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T20:25:05.000Z",
+        "matchedTracker": "mexico",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "update",
+      "reason": "light-scan posted directly; bluesky sent + queued for heavy scan (score 0.95)",
+      "confidence": 0.953,
+      "model": null,
+      "scanType": "light",
+      "alertedAt": "2026-12-14T20:32:06.036Z"
+    },
+    {
+      "timestamp": "2026-12-14T20:32:06.789Z",
+      "candidate": {
+        "title": "Instagram, Facebook, WhatsApp restored after a widespread outage hit users https://aje.news/0d5ypu",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4nro5dgkw2t",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-14T20:30:04.952Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
       "model": null,
       "scanType": "light"
     }
