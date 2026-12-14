@@ -60,6 +60,8 @@ El problema de diseño es el orden. Hoy la narración se escribe después del re
 
 Riesgo: si ElevenLabs falla, el video sale sin voz ni subtítulos, como hoy sale sin voz. No debe salir con subtítulos de una narración que no existe.
 
+**Implementado (2026-12-14)** por otra ruta: en vez de invertir el orden con `selectComposition`, los subtítulos se queman en una segunda pasada de ffmpeg (libass) después de la mezcla, con los tiempos de `/with-timestamps` (`video/src/captions.ts`, `video/src/build-captions.ts`, `video/burn-captions.sh`). El render sigue primero y el presupuesto del guion no cambia; cada idioma se quema con su propia alineación. Ver CLAUDE.md, "Burned-in captions".
+
 ### Plan de medición de la alternancia (mejora 2)
 
 - **Asignación:** en semanas ISO pares, brief; en impares, hook. Es una regla en `selectCut()` (por ejemplo, `VIDEO_CUT=alternate`) y no un cambio manual de la variable. Así cada brazo cae en todos los días de la semana.

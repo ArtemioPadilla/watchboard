@@ -1,0 +1,422 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-14",
+  "source": "gh api 'repos/ArtemioPadilla/watchboard/issues?labels=scout&state=open' (2026-12-14), coverage re-checked with grep over trackers/*/data/events/2026-1[0-2]-*.json",
+  "howToApply": [
+    "After the merge: npx tsx scripts/story-queue.ts import docs/proposals/scout-migration.json (already applied to scripts/state/story-queue.json in this PR; re-running is a no-op).",
+    "Then close each issue below with a comment linking the board (fold/duplicate: also the tracker); queue rows live on the board from now on.",
+    "Nothing here closes or comments on GitHub by itself."
+  ],
+  "notes": [
+    "#317 (panama-earthquake-2026) and #318 (hurricane-simon-2026) from the proposal table were closed by the 60-day auto-close before this migration; #586 and #587 were opened by the 14 Dec Scout run.",
+    "papua-unrest-2026 (#395): papua-riots-2026 is now active, so the row is a duplicate of an existing tracker, not of a draft.",
+    "hint=false: the tracker already covers the story, so the fold only stops re-proposals and sends no storyHints."
+  ],
+  "counts": {
+    "fold": 13,
+    "queue": 5,
+    "close": 1,
+    "duplicate": 1
+  },
+  "issues": [
+    {
+      "issue": 587,
+      "slug": "spain-snap-election-puigdemont-return",
+      "action": "queue",
+      "tracker": null,
+      "alsoRelevant": [],
+      "reason": "No tracker covers Spanish national politics: ceuta-schengen-crisis has 2 events naming Sánchez and none on the snap election, the amnesty ruling or Junts. Absorbs the manual E7 candidate spain-political-crisis-2026.",
+      "story": {
+        "name": "Spain Snap Election & Puigdemont Return",
+        "topic": "Spain's late-2026 snap general election, the Supreme Court's full application of the amnesty to Carles Puigdemont, his return to Catalonia on 12 Dec 2026 after nine years in exile, and the coalition bargaining with Junts that follows.",
+        "domain": "governance",
+        "region": "europe",
+        "country": "ES",
+        "startDate": "2026-10-06",
+        "confidence": 0.62,
+        "proposedAt": "2026-12-14T01:34:05Z"
+      }
+    },
+    {
+      "issue": 586,
+      "slug": "france-unrest-2026",
+      "action": "fold",
+      "tracker": "france",
+      "alsoRelevant": [],
+      "reason": "france is active and already carries the unrest: 12 events since October mention the student protests and 6 the Lecornu government.",
+      "hint": true,
+      "story": {
+        "name": "France Unrest & Government Crisis 2026",
+        "topic": "Student protests that turned into France's worst rioting in years in October 2026, followed by cost-of-living protests, curfews, a parliamentary inquiry, a minimum-wage concession and repeated no-confidence motions against the Lecornu government.",
+        "domain": "governance",
+        "region": "europe",
+        "country": "FR",
+        "startDate": "2026-10-01",
+        "confidence": 0.7,
+        "proposedAt": "2026-12-14T01:34:02Z"
+      }
+    },
+    {
+      "issue": 397,
+      "slug": "nvidia-chip-diversion-scandal",
+      "action": "fold",
+      "tracker": "china-tech-revolution",
+      "alsoRelevant": [
+        "global-recession-risk"
+      ],
+      "reason": "china-tech-revolution already has the Megaspeed diversion (event of 17 Nov) and 3 Nvidia events; same subject as #349.",
+      "hint": true,
+      "story": {
+        "name": "Nvidia Chip Diversion & Megaspeed Scandal Tracker",
+        "topic": "Congressional and Commerce probes into Nvidia AI chips diverted to China through Megaspeed and similar neoclouds, covering Jensen Huang's testimony, Entity List actions and Lutnick's role.",
+        "domain": "security",
+        "region": "north-america",
+        "country": "US",
+        "startDate": "2026-11-23",
+        "confidence": 0.65,
+        "proposedAt": "2026-12-06T18:32:16Z"
+      }
+    },
+    {
+      "issue": 396,
+      "slug": "sara-duterte-impeachment",
+      "action": "queue",
+      "tracker": null,
+      "alsoRelevant": [],
+      "reason": "No coverage: no tracker has an event naming Duterte. Top of the queue in the proposal; E7 suggests one philippines-duterte-reckoning tracker with the ICC case of Rodrigo Duterte.",
+      "story": {
+        "name": "Sara Duterte Impeachment Trial Tracker",
+        "topic": "Senate impeachment trial of Philippine Vice President Sara Duterte over unexplained wealth and SALN disclosure, with her own testimony on 4 Dec 2026.",
+        "domain": "governance",
+        "region": "southeast-asia",
+        "country": "PH",
+        "startDate": "2026-07-06",
+        "confidence": 0.75,
+        "proposedAt": "2026-12-06T18:32:12Z"
+      }
+    },
+    {
+      "issue": 395,
+      "slug": "papua-unrest-2026",
+      "action": "duplicate",
+      "tracker": "papua-riots-2026",
+      "alsoRelevant": [],
+      "reason": "Same story as papua-riots-2026, created by the heavy scan (#545) and now an active tracker (decision P1).",
+      "story": {
+        "name": "Papua Unrest 2026 Tracker",
+        "topic": "Deadly riots and security crackdown in Indonesian Papua (Wamena and elsewhere) after 1 December independence-anniversary protests, with 62+ killed and 11,000+ displaced.",
+        "domain": "human-rights",
+        "region": "southeast-asia",
+        "country": "ID",
+        "startDate": "2026-12-01",
+        "confidence": 0.8,
+        "proposedAt": "2026-12-06T18:32:07Z"
+      }
+    },
+    {
+      "issue": 393,
+      "slug": "tunisia-saied-protest-crisis",
+      "action": "queue",
+      "tracker": null,
+      "alsoRelevant": [],
+      "reason": "No coverage (no event names Tunisia or Saied); proposed three times (#256, #283, #393): repeated sightings are the signal the queue adds up.",
+      "story": {
+        "name": "Tunisia Anti-Saied Protest Movement Tracker",
+        "topic": "Escalating protests, union and opposition mobilisation, and police clashes against President Kais Saied's emergency rule, economic hardship and repression of opponents in Tunisia.",
+        "domain": "governance",
+        "region": "africa",
+        "country": "TN",
+        "startDate": "2026-07-25",
+        "confidence": 0.62,
+        "proposedAt": "2026-11-29T18:31:31Z"
+      }
+    },
+    {
+      "issue": 392,
+      "slug": "albania-anti-government-protests-2026",
+      "action": "queue",
+      "tracker": null,
+      "alsoRelevant": [],
+      "reason": "No coverage: Albania appears only in passing in nato-us-tensions and france; the 28-29 Nov violence has no event.",
+      "story": {
+        "name": "Albania Anti-Government Protests & Sazan Resort Tracker",
+        "topic": "Mass protests in Tirana and other cities demanding PM Edi Rama's resignation, sparked by the Kushner-linked Sazan Island/Adriatic coast resort and corruption allegations, turning violent on 28-29 Nov 2026.",
+        "domain": "governance",
+        "region": "europe",
+        "country": "AL",
+        "startDate": "2026-06-02",
+        "confidence": 0.72,
+        "proposedAt": "2026-11-29T18:31:28Z"
+      }
+    },
+    {
+      "issue": 390,
+      "slug": "trump-xi-putin-trilateral-2026",
+      "action": "fold",
+      "tracker": "peace-processes",
+      "alsoRelevant": [
+        "trump-presidencies",
+        "ukraine-war"
+      ],
+      "reason": "peace-processes (2 trilateral events, 10 Oct and 10 Nov) and trump-presidencies (7 Oct); ukraine-war carries 7 trilateral-summit events. The keyword router would pick russia, also a reasonable home.",
+      "hint": true,
+      "story": {
+        "name": "Trump–Xi–Putin Trilateral Diplomacy Tracker",
+        "topic": "Follow-through from the first US-China-Russia leaders' trilateral at APEC in Shenzhen on Nov 19 2026, covering nuclear arms dialogue, UN reform, fuel supplies and a possible second meeting at the Miami G20.",
+        "domain": "governance",
+        "region": "global",
+        "country": "CN",
+        "startDate": "2026-11-19",
+        "confidence": 0.6,
+        "proposedAt": "2026-11-22T17:37:43Z"
+      }
+    },
+    {
+      "issue": 389,
+      "slug": "faa-nationwide-ground-stop-2026",
+      "action": "fold",
+      "tracker": "united-states",
+      "alsoRelevant": [],
+      "reason": "Already covered: united-states has the 13 Nov ground stop; it was a one-day event.",
+      "hint": false,
+      "story": {
+        "name": "FAA Nationwide Ground Stop & ATC Modernization Tracker",
+        "topic": "Aftermath of the Nov 13 2026 nationwide US ground stop caused by an air traffic control network failure, covering the root-cause probe, router replacement, flight disruption and modernization funding.",
+        "domain": "security",
+        "region": "north-america",
+        "country": "US",
+        "startDate": "2026-11-13",
+        "confidence": 0.6,
+        "proposedAt": "2026-11-22T17:37:40Z"
+      }
+    },
+    {
+      "issue": 388,
+      "slug": "israel-coalition-deadlock-2026",
+      "action": "fold",
+      "tracker": "israel",
+      "alsoRelevant": [
+        "israel-palestine"
+      ],
+      "reason": "Already covered by israel (27 Oct election); israel-palestine names Netanyahu in 17 events since October.",
+      "hint": false,
+      "story": {
+        "name": "Israel Post-Election Coalition Deadlock Tracker",
+        "topic": "Coalition negotiations and possible repeat election after Israel's Oct 27 2026 vote left Netanyahu's bloc at 53 seats, the opposition at 48 and Arab-led parties at a record 19.",
+        "domain": "governance",
+        "region": "middle-east",
+        "country": "IL",
+        "startDate": "2026-10-27",
+        "confidence": 0.68,
+        "proposedAt": "2026-11-22T17:37:37Z"
+      }
+    },
+    {
+      "issue": 386,
+      "slug": "chile-fuel-price-truckers-strike-2026",
+      "action": "fold",
+      "tracker": "chile",
+      "alsoRelevant": [],
+      "reason": "chile is active; no event on the truckers strike yet.",
+      "hint": true,
+      "story": {
+        "name": "Chile Fuel Price & Truckers Strike Tracker",
+        "topic": "Nationwide independent-truckers strike and road blockades in Chile, including at the San Antonio port, after the Kast government's historic fuel price hikes and its changes to the MEPCO price-stabilization mechanism.",
+        "domain": "economy",
+        "region": "south-america",
+        "country": "CL",
+        "startDate": "2026-10-30",
+        "confidence": 0.65,
+        "proposedAt": "2026-11-15T16:48:42Z"
+      }
+    },
+    {
+      "issue": 385,
+      "slug": "europe-hybrid-attack-wave-2026",
+      "action": "fold",
+      "tracker": "russia",
+      "alsoRelevant": [
+        "nato-airspace-incursions"
+      ],
+      "reason": "russia has the 7 Dec event on hybrid attacks in Europe. nato-airspace-incursions would need \"hybrid incidents\" in its searchContext (one-line tracker.json change, left to its owner).",
+      "hint": true,
+      "story": {
+        "name": "Europe Hybrid Attack Wave Tracker",
+        "topic": "Coordinated wave of hoax bomb threats against European flights and about 6,300 Italian schools, plus cyberattacks on supermarket refrigeration and French blood-bank cold storage across at least 11 countries, with suspected but unattributed Russian or Iranian involvement.",
+        "domain": "security",
+        "region": "europe",
+        "country": "FR",
+        "startDate": "2026-10-15",
+        "confidence": 0.8,
+        "proposedAt": "2026-11-15T16:48:38Z"
+      }
+    },
+    {
+      "issue": 383,
+      "slug": "drc-cholera-outbreak",
+      "action": "fold",
+      "tracker": "drc-conflict",
+      "alsoRelevant": [],
+      "reason": "drc-conflict (humanitarian impact in the Kivus); ebola-outbreak is a different disease. No cholera event yet.",
+      "hint": true,
+      "story": {
+        "name": "DRC Cholera Outbreak Tracker",
+        "topic": "The Democratic Republic of the Congo's worst cholera epidemic in decades: about 60,000 cases and 1,800 deaths in 2026, centred on the Kivus, with WHO warning of risk to Kinshasa.",
+        "domain": "disaster",
+        "region": "africa",
+        "country": "CD",
+        "startDate": "2025-01-01",
+        "confidence": 0.6,
+        "proposedAt": "2026-11-08T16:31:45Z"
+      }
+    },
+    {
+      "issue": 382,
+      "slug": "krakow-attack-poland-extremism",
+      "action": "fold",
+      "tracker": "poland-political-crisis",
+      "alsoRelevant": [],
+      "reason": "poland-political-crisis (security domain); no event on the Kraków attack yet.",
+      "hint": true,
+      "story": {
+        "name": "Kraków Mass Shooting & Polish Far-Right Terrorism Probe",
+        "topic": "The 7 Nov 2026 shooting in Kraków's Main Square that killed six, the terrorism investigation into a far-right attacker, and the political and security fallout in Poland.",
+        "domain": "security",
+        "region": "europe",
+        "country": "PL",
+        "startDate": "2026-11-07",
+        "confidence": 0.62,
+        "proposedAt": "2026-11-08T16:31:42Z"
+      }
+    },
+    {
+      "issue": 381,
+      "slug": "tanzania-political-repression",
+      "action": "queue",
+      "tracker": null,
+      "alsoRelevant": [],
+      "reason": "No coverage: no event names Tanzania or Lissu, and kenya-genz-protests is archived. Slow story; low rank.",
+      "story": {
+        "name": "Tanzania Post-Election Repression & Lissu Trial",
+        "topic": "Tanzania's crackdown on opposition after the October 2025 election, centred on the treason trial and sentencing of opposition leader Tundu Lissu.",
+        "domain": "human-rights",
+        "region": "africa",
+        "country": "TZ",
+        "startDate": "2025-10-29",
+        "confidence": 0.65,
+        "proposedAt": "2026-11-08T16:31:39Z"
+      }
+    },
+    {
+      "issue": 379,
+      "slug": "germany-youth-welfare-protests",
+      "action": "fold",
+      "tracker": "germany",
+      "alsoRelevant": [],
+      "reason": "germany is active; no event on these protests or on conscription yet.",
+      "hint": true,
+      "story": {
+        "name": "Germany Youth, Welfare & Conscription Protests",
+        "topic": "Wave of mass demonstrations against Merz government welfare and education cuts, cost of living and planned military conscription, including the Sep 27 union rally (175,000) and Oct 31 youth protests in 23 cities (130,000+ registered).",
+        "domain": "governance",
+        "region": "europe",
+        "country": "DE",
+        "startDate": "2026-09-27",
+        "confidence": 0.6,
+        "proposedAt": "2026-11-01T16:35:43Z"
+      }
+    },
+    {
+      "issue": 378,
+      "slug": "india-electoral-roll-revision-protests",
+      "action": "fold",
+      "tracker": "india-youth-uprising",
+      "alsoRelevant": [],
+      "reason": "Already covered: india-youth-uprising has 8 events on the roll revision and Gyanesh Kumar. Repeat of #313.",
+      "hint": false,
+      "story": {
+        "name": "India Electoral Roll Revision (SIR) & CEC Protests",
+        "topic": "Near-daily INDIA-bloc and youth-movement protests since late September demanding the resignation of Chief Election Commissioner Gyanesh Kumar over the Special Intensive Revision of electoral rolls and alleged mass disenfranchisement, with Supreme Court petitions.",
+        "domain": "governance",
+        "region": "south-asia",
+        "country": "IN",
+        "startDate": "2026-09-25",
+        "confidence": 0.65,
+        "proposedAt": "2026-11-01T16:35:40Z"
+      }
+    },
+    {
+      "issue": 377,
+      "slug": "poland-constitutional-tribunal-crisis",
+      "action": "fold",
+      "tracker": "poland-political-crisis",
+      "alsoRelevant": [],
+      "reason": "Already covered: poland-political-crisis has 4 Constitutional Tribunal events since October.",
+      "hint": false,
+      "story": {
+        "name": "Poland Constitutional Tribunal Standoff",
+        "topic": "Dual-legitimacy fight over Poland's Constitutional Tribunal between the Tusk government and President Nawrocki: refused judicial oaths, rival judges, ECHR order, criminal charges against tribunal officials and scuffles outside the court.",
+        "domain": "governance",
+        "region": "europe",
+        "country": "PL",
+        "startDate": "2026-04-09",
+        "confidence": 0.72,
+        "proposedAt": "2026-11-01T16:35:37Z"
+      }
+    },
+    {
+      "issue": 375,
+      "slug": "southeast-asia-haze-crisis-2026",
+      "action": "close",
+      "tracker": null,
+      "alsoRelevant": [],
+      "reason": "Fire season over; no tracker covered it. If it returns in 2027 the queue receives it as a new story.",
+      "story": {
+        "name": "Southeast Asia Transboundary Haze Crisis 2026",
+        "topic": "Indonesian peatland and forest fires driving record haze across Malaysia and Singapore, with school closures, PSI/AQI spikes and Singapore enforcement against Indonesian firms.",
+        "domain": "disaster",
+        "region": "southeast-asia",
+        "country": "ID",
+        "startDate": "2026-08-01",
+        "confidence": 0.72,
+        "proposedAt": "2026-10-25T14:07:20Z"
+      }
+    },
+    {
+      "issue": 349,
+      "slug": "ai-chip-rout-export-controls-2026",
+      "action": "fold",
+      "tracker": "china-tech-revolution",
+      "alsoRelevant": [
+        "global-recession-risk"
+      ],
+      "reason": "china-tech-revolution and global-recession-risk carry the Nvidia and chip-rout events; same subject as #397.",
+      "hint": true,
+      "story": {
+        "name": "AI Chip Selloff & Tech Export-Control Race",
+        "topic": "October 2026 chip-stock rout (Nasdaq -4.5% in a week, CoreWeave strain), China's draft export controls on 23 AI technologies, and Taiwan's AI-chip export curbs agreed in a US trade deal.",
+        "domain": "economy",
+        "region": "global",
+        "country": "US",
+        "startDate": "2026-10-14",
+        "confidence": 0.62,
+        "proposedAt": "2026-10-18T13:46:55Z"
+      }
+    }
+  ],
+  "manual": [
+    {
+      "slug": "ai-crypto-encryption-shock",
+      "action": "queue",
+      "reason": "E7 candidate without an issue: no tracker has events on encryption or post-quantum cryptography.",
+      "story": {
+        "name": "AI and the encryption shock",
+        "topic": "AI-driven cryptanalysis claims, post-quantum migration deadlines and the policy response to broken or weakened encryption.",
+        "domain": "science",
+        "region": "global",
+        "confidence": 0.6,
+        "proposedAt": "2026-12-09T00:00:00Z"
+      }
+    }
+  ]
+}

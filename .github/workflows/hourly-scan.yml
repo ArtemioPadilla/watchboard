@@ -64,7 +64,10 @@ jobs:
     needs: guard
     if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20  # Increased: RSS poll (~10m) + triage (~5m) need more room
+    # RSS poll (~10m) + triage (~5m), plus the decision-model prefilter
+    # (install, download and load ~3-5m, then ~2-4 s per eligible candidate;
+    # its own steps are capped at 12 + 8 min and fail open).
+    timeout-minutes: 30
     outputs:
       has_actions: ${{ steps.freshness.outputs.has_actions || steps.triage.outputs.has_actions || steps.triage-defaults.outputs.has_actions || 'false' }}
       plan_json: ${{ steps.freshness.outputs.plan_json || steps.triage.outputs.plan_json || steps.triage-defaults.outputs.plan_json || '[]' }}
@@ -193,9 +196,56 @@ jobs:
           npx tsx scripts/check-source-tiers.ts --print-table > /tmp/tier-table.txt
           bash scripts/ci/set-output-file.sh tiers /tmp/tier-table.txt
 
+      # ── Decision-model prefilter (docs/proposals/decision-models.md, phase 2)
+      # Policy B re-routes the candidates about to go to the Claude triage;
+      # only while the gate in src/lib/decider-gate.ts is open (the shadow
+      # numbers in public/_metrics/decider-shadow.json) does it drop the ones
+      # it discards, recording each in heavy-triage.json. Gate closed it only
+      # logs what it would drop. Every step here is fail-open: a failure, a
+      # timeout or a missing model leaves /tmp/hourly-candidates.json as it
+      # was. Skipped below 3 candidates, and with the repo variable
+      # DECIDER_PREFILTER set to `off`.
+      - name: Count candidates for the decision model
+        id: decider-count
+        if: steps.poll.outputs.has_candidates == 'true' && vars.DECIDER_PREFILTER != 'off'
+        continue-on-error: true
+        run: |
+          n=$(node -e "console.log(JSON.parse(require('fs').readFileSync('/tmp/hourly-candidates.json','utf8')).length)")
+          echo "n=$n" >> "$GITHUB_OUTPUT"
+          echo "decision-model prefilter: $n candidate(s)"
+
+      # The model is 9.6 GB of bf16 weights; the runner starts with ~14 GB free.
+      - name: Free disk for the decision model
+        if: fromJSON(steps.decider-count.outputs.n || '0') >= 3
+        continue-on-error: true
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup || true
+          df -h / | tail -1
+
+      - name: Serve the decision model
+        id: decider
+        if: fromJSON(steps.decider-count.outputs.n || '0') >= 3
+        continue-on-error: true
+        timeout-minutes: 12
+        uses: ./.github/actions/decider-serve
+
+      - name: Decision-model prefilter
+        id: decider-prefilter
+        if: fromJSON(steps.decider-count.outputs.n || '0') >= 3
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          DECIDER_URL: ${{ steps.decider.outputs.url }}
+          DECIDER_MODEL: ${{ steps.decider.outputs.model }}
+          DECIDER_REVISION: ${{ steps.decider.outputs.revision }}
+          DECIDER_SERVE_OUTCOME: ${{ steps.decider.outcome }}
+        run: npx tsx scripts/decider/prefilter.ts /tmp/hourly-candidates.json
+
       - name: AI triage
         id: triage-agent
-        if: steps.poll.outputs.has_candidates == 'true'
+        # Skipped only when the prefilter (gate open) dropped every candidate;
+        # its output is empty whenever it did not run, which keeps the triage.
+        if: steps.poll.outputs.has_candidates == 'true' && steps.decider-prefilter.outputs.remaining != '0'
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -368,6 +418,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           POLL_OUTCOME: ${{ steps.poll.outcome }}
           TRIAGE_RECORDED: ${{ steps.triage-log.outputs.recorded || 0 }}
+          PREFILTER_RECORDED: ${{ steps.decider-prefilter.outputs.recorded || 0 }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -394,7 +445,7 @@ jobs:
           # Same check for the decisions, but heavy-state.json still lands
           # first: the job fails after the push, not instead of it.
           log_missing=false
-          if [ "${TRIAGE_RECORDED:-0}" -gt 0 ]; then
+          if [ "${TRIAGE_RECORDED:-0}" -gt 0 ] || [ "${PREFILTER_RECORDED:-0}" -gt 0 ]; then
             git diff --cached --name-only | grep -q '^public/_hourly/heavy-triage.json$' || log_missing=true
           fi
           if git diff --cached --quiet; then

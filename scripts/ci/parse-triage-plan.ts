@@ -7,10 +7,13 @@
  * $GITHUB_OUTPUT. Logs go to stderr: the inline version of this step
  * redirected stdout into $GITHUB_OUTPUT, so a "Dropping ..." log line landed
  * in the output file as a malformed entry.
+ *
+ * New-tracker decisions never reach the matrix: they go to the story queue
+ * through the audit file (see actMatrix in scripts/lib/triage-plan.ts).
  */
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseTriagePlan } from '../lib/triage-plan.js';
+import { actMatrix, parseTriagePlan } from '../lib/triage-plan.js';
 
 const [planPath, outPath] = process.argv.slice(2);
 if (!planPath || !outPath) {
@@ -20,7 +23,7 @@ if (!planPath || !outPath) {
 
 const plan = JSON.parse(readFileSync(planPath, 'utf8'));
 const configPath = (slug: string) => join('trackers', slug, 'tracker.json');
-const { entries, dropped } = parseTriagePlan(
+const { entries: kept, dropped } = parseTriagePlan(
   plan,
   slug => existsSync(configPath(slug)),
   slug => {
@@ -32,6 +35,11 @@ const { entries, dropped } = parseTriagePlan(
     }
   },
 );
+
+const { matrix: entries, queued } = actMatrix(kept);
+for (const q of queued) {
+  console.error(`::notice::new tracker ${q.tracker} goes to the story queue, not to the act matrix (docs/proposals/trackers-scout-raiz.md)`);
+}
 
 for (const d of dropped) {
   console.error(`::warning::Dropping ${d.type} entry for tracker slug ${d.slug}: ${d.reason}`);

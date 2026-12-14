@@ -168,6 +168,12 @@ describe('gateVerdict', () => {
     expect(gateVerdict({ published: [t('a')], rejected: [] }, 1, false).ok).toBe(false);
   });
 
+  it('counts strings added to the translation memory as progress, if pushed', () => {
+    expect(gateVerdict({ published: [], rejected: [] }, 30, true, 120)).toMatchObject({ ok: true });
+    expect(gateVerdict({ published: [], rejected: [] }, 30, false, 120).ok).toBe(false);
+    expect(gateVerdict({ published: [], rejected: [] }, 30, true, 0).ok).toBe(false);
+  });
+
   it('is green when everything validated was pushed, or nothing was pending', () => {
     expect(gateVerdict({ published: [t('a')], rejected: [] }, 1, true).ok).toBe(true);
     expect(gateVerdict({ published: [], rejected: [] }, 0, false).ok).toBe(true);
@@ -233,6 +239,44 @@ describe('pendingFiles / buildPlan', () => {
 
 describe('processRun', () => {
   const NOW = '2026-12-08T22:30:00.000Z';
+
+  it('validates and records `also` files git sees no change in, and only this locale\'s', () => {
+    // A translation committed earlier without a hash (e.g. a version-1 file
+    // that was dropped): byte-identical to what the write-back produces.
+    put('trackers/good/data-es/meta.json', META_ES);
+    git('add', '-A');
+    git('commit', '-qm', 'es meta without a hash');
+    expect(pendingFiles(join(root, 'trackers/good'), 'es')).toContain('meta.json');
+    expect(processRun({ root, locale: 'es', now: NOW }).published).toEqual([]); // git sees nothing
+    const report = processRun({
+      root,
+      locale: 'es',
+      now: NOW,
+      also: ['trackers/good/data-es/meta.json', 'trackers/good/data-fr/meta.json', 'trackers/good/data/meta.json'],
+    });
+    expect(report.published).toEqual([{ slug: 'good', files: ['meta.json'] }]);
+    expect(readHashes(join(root, 'trackers/good')).locales.es.hashes['meta.json']).toBe(sha256(read('trackers/good/data/meta.json')));
+    expect(pendingFiles(join(root, 'trackers/good'), 'es')).toEqual(['kpis.json']);
+  });
+
+  it('keeps a digests prefix pending until it covers the whole English log', () => {
+    const digests = [
+      { date: '2026-12-08', title: 'New', summary: 'Newest', sectionsUpdated: [] },
+      { date: '2026-12-07', title: 'Old', summary: 'Older', sectionsUpdated: [] },
+    ];
+    put('trackers/good/data/digests.json', digests);
+    put('trackers/good/data-es/digests.json', [{ ...digests[0], title: 'Nuevo', summary: 'Lo más reciente' }]);
+    put('trackers/good/translation-hashes.json', {
+      version: 2,
+      locales: { es: { hashes: { 'digests.json': sha256(read('trackers/good/data/digests.json')) } } },
+    });
+    expect(pendingFiles(join(root, 'trackers/good'), 'es')).toContain('digests.json');
+    put('trackers/good/data-es/digests.json', [
+      { ...digests[0], title: 'Nuevo', summary: 'Lo más reciente' },
+      { ...digests[1], title: 'Viejo', summary: 'Anterior' },
+    ]);
+    expect(pendingFiles(join(root, 'trackers/good'), 'es')).not.toContain('digests.json');
+  });
 
   it('publishes the trackers that validate and undoes only the one that does not', () => {
     put('trackers/good/data-es/meta.json', META_ES);

@@ -5,8 +5,8 @@
  * GitHub Actions outputs.
  *
  *   tsx scripts/translation-run.ts plan --locale es --slugs "a b c" --out plan.json
- *   tsx scripts/translation-run.ts validate --locale es --report report.json --stage stage.txt
- *   tsx scripts/translation-run.ts gate --report report.json --pending 12 --pushed true
+ *   tsx scripts/translation-run.ts validate --locale es --report report.json --stage stage.txt [--also written.txt]
+ *   tsx scripts/translation-run.ts gate --report report.json --pending 12 --pushed true [--memory-added 340]
  *   tsx scripts/translation-run.ts inventory --locale es
  *   tsx scripts/translation-run.ts migrate      # rewrite every translation-hashes.json as version 2
  */
@@ -70,7 +70,12 @@ function main(argv: string[]): number {
 
     case 'validate': {
       const locale = required(args, 'locale');
-      const report = processRun({ root: ROOT, locale, now: new Date().toISOString() });
+      // Newline-separated repo-relative paths the string-table write-back
+      // produced (scripts/translate/cli.ts apply), validated even when git
+      // sees no change in them.
+      const alsoPath = flag(args, 'also');
+      const also = alsoPath && existsSync(alsoPath) ? readFileSync(alsoPath, 'utf8').split('\n').filter(Boolean) : [];
+      const report = processRun({ root: ROOT, locale, now: new Date().toISOString(), also });
       writeFileSync(required(args, 'report'), JSON.stringify(report, null, 2) + '\n');
       // NUL-separated for `git add --pathspec-from-file --pathspec-file-nul`.
       writeFileSync(required(args, 'stage'), report.stage.map((p) => p + '\0').join(''));
@@ -94,7 +99,12 @@ function main(argv: string[]): number {
       const report: Pick<RunReport, 'published' | 'rejected'> = existsSync(reportPath)
         ? JSON.parse(readFileSync(reportPath, 'utf8'))
         : { published: [], rejected: [] };
-      const verdict = gateVerdict(report, Number(flag(args, 'pending') ?? '0'), flag(args, 'pushed') === 'true');
+      const verdict = gateVerdict(
+        report,
+        Number(flag(args, 'pending') ?? '0'),
+        flag(args, 'pushed') === 'true',
+        Number(flag(args, 'memory-added') ?? '0') || 0,
+      );
       output('reason', verdict.reason);
       if (!verdict.ok) {
         console.log(`::error::${verdict.reason}`);
