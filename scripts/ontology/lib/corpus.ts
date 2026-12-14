@@ -46,6 +46,8 @@ export interface CorpusTracker {
   domain?: string;
   name?: string;
   config: Record<string, unknown>;
+  /** data/map-points.json labels and coordinates (for the gazetteer). */
+  mapPoints: { label: string; lat: number; lon: number }[];
 }
 
 export interface Corpus {
@@ -75,6 +77,7 @@ function fsReader(root: string): Reader {
         if (!fs.existsSync(path.join(dir, 'tracker.json'))) continue;
         out.push(`trackers/${slug}/tracker.json`);
         if (fs.existsSync(path.join(dir, 'data', 'timeline.json'))) out.push(`trackers/${slug}/data/timeline.json`);
+        if (fs.existsSync(path.join(dir, 'data', 'map-points.json'))) out.push(`trackers/${slug}/data/map-points.json`);
         const ev = path.join(dir, 'data', 'events');
         if (fs.existsSync(ev)) for (const f of fs.readdirSync(ev).sort()) if (f.endsWith('.json')) out.push(`trackers/${slug}/data/events/${f}`);
       }
@@ -95,7 +98,7 @@ function gitReader(root: string, ref: string): Reader {
   const ls = spawnSync('git', ['-C', root, 'ls-tree', '-r', '--name-only', ref, 'trackers/'], { encoding: 'utf8', maxBuffer: 64 << 20 });
   if (ls.status !== 0) throw new Error(`git ls-tree ${ref} failed: ${ls.stderr}`);
   const all = ls.stdout.split('\n').filter(Boolean);
-  const wanted = all.filter((p) => /^trackers\/[^/]+\/(tracker\.json|data\/timeline\.json|data\/events\/[^/]+\.json)$/.test(p)).sort();
+  const wanted = all.filter((p) => /^trackers\/[^/]+\/(tracker\.json|data\/timeline\.json|data\/map-points\.json|data\/events\/[^/]+\.json)$/.test(p)).sort();
   return {
     list: () => wanted,
     read(rel) { return this.readMany([rel]).get(rel) ?? null; },
@@ -162,6 +165,7 @@ export function loadCorpus(opts: LoadOptions = {}): Corpus {
       domain: typeof cfg.domain === 'string' ? cfg.domain : undefined,
       name: typeof cfg.name === 'string' ? cfg.name : undefined,
       config: cfg,
+      mapPoints: [],
     });
   }
   const events: CorpusEvent[] = [];
@@ -173,6 +177,13 @@ export function loadCorpus(opts: LoadOptions = {}): Corpus {
       const list = parse<unknown[]>(texts.get(f));
       if (!Array.isArray(list)) continue;
       for (const raw of list) { const e = asEvent(raw, slug, f, 'partition', part ? part[1] : null); if (e) events.push(e); }
+    } else if (f.endsWith('/data/map-points.json')) {
+      const pts = parse<unknown[]>(texts.get(f));
+      if (Array.isArray(pts)) {
+        trackers.get(slug)!.mapPoints = pts
+          .filter((x: any) => x && typeof x.label === 'string')
+          .map((x: any) => ({ label: x.label, lat: Number(x.lat), lon: Number(x.lon) }));
+      }
     } else if (f.endsWith('/data/timeline.json')) {
       const eras = parse<Array<{ events?: unknown[] }>>(texts.get(f));
       if (!Array.isArray(eras)) continue;
@@ -181,6 +192,14 @@ export function loadCorpus(opts: LoadOptions = {}): Corpus {
   }
   if (!opts.keepTexts) for (const f of [...texts.keys()]) if (!f.endsWith('tracker.json')) texts.delete(f);
   return { trackers, events, texts };
+}
+
+/** Gazetteer inputs (src/lib/gazetteer.ts) from a loaded corpus. */
+export function gazetteerInputsOf(corpus: Corpus): import('../../../src/lib/gazetteer').GazetteerTrackerInput[] {
+  return [...corpus.trackers.values()].map((t) => {
+    const map = t.config.map as { center?: { lat: number; lon: number } } | undefined;
+    return { slug: t.slug, country: t.country, city: t.city, state: t.state, map: map?.center ? { center: map.center } : undefined, points: t.mapPoints };
+  });
 }
 
 /** `--git <ref>` from argv, for scripts that accept either backend. */

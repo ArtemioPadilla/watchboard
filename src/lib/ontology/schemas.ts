@@ -136,3 +136,49 @@ export function catalogProblems(files: unknown[]): string[] {
   }
   return problems;
 }
+
+// ── Event → entity references (ON-05) ──
+
+/**
+ * Where an event happened, from the gazetteer (src/lib/gazetteer.ts):
+ * the place name, its coordinates and kind, and the catalog entity when the
+ * place is one.
+ */
+export const EventPlaceSchema = z.object({
+  name: nonEmpty,
+  lat: z.number().min(-90).max(90),
+  lon: z.number().min(-180).max(180),
+  kind: z.enum(['point', 'center', 'country']),
+  id: EntityIdSchema.optional(),
+});
+
+export const EventEntitiesSchema = z.object({
+  /** Catalog entities the event names, in order of first mention (title first). */
+  entities: z.array(EntityIdSchema),
+  /** The entity that opens the title, read as the one acting ("Iran Submits…"). */
+  agent: EntityIdSchema.optional(),
+  place: EventPlaceSchema.optional(),
+});
+export type EventEntities = z.infer<typeof EventEntitiesSchema>;
+
+/**
+ * ontology/event-entities/{tracker}.json — written by
+ * scripts/ontology/extract-entities.ts. The references live beside the
+ * events instead of inside the ~20k bot-edited event files (see the spec,
+ * §6.2 step 4), keyed by the event's id within its tracker.
+ */
+export const EventEntitiesFileSchema = z
+  .object({
+    version: z.literal(1),
+    tracker: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    /** `fetchedAt` of the catalog the references were extracted with. */
+    catalog: z.string(),
+    events: z.record(z.string(), EventEntitiesSchema),
+  })
+  .superRefine((f, ctx) => {
+    for (const [id, ev] of Object.entries(f.events)) {
+      if (new Set(ev.entities).size !== ev.entities.length) ctx.addIssue({ code: 'custom', path: ['events', id, 'entities'], message: 'duplicate entity' });
+      if (ev.agent && !ev.entities.includes(ev.agent)) ctx.addIssue({ code: 'custom', path: ['events', id, 'agent'], message: 'agent is not among the entities' });
+    }
+  });
+export type EventEntitiesFile = z.infer<typeof EventEntitiesFileSchema>;
