@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-14T10:34:02.159Z",
+  "generated": "2026-12-14T10:45:10.684Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261214104510-bsky-app-profile-reuters-com-post-3n4mqg6sj2p26",
+      "timestamp": "2026-12-14T10:45:10.500Z",
+      "tracker": "yemen-conflict",
+      "title": "Yemen's Houthis say Saudi strike on Hodeidah hospital kills seven people reut.rs/4fybU0G",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4mqg6sj2p26",
+      "source": "bsky:reuters.com",
+      "sourceTier": 2,
+      "score": 0.954,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "light",
+      "geo": {
+        "lat": 14.7979,
+        "lon": 42.9545,
+        "place": "Hodeidah",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261214102037-www-bbc-co-uk-news-articles-cm930evq1nv1o-at-medium-RSS-at-c",
       "timestamp": "2026-12-14T10:20:37.958Z",
@@ -979,21 +999,6 @@
       "decision": "update",
       "feedOrigin": "rss",
       "scanType": "heavy"
-    },
-    {
-      "id": "20261213044025-www-lemonde-fr-international-live-2026-12-13-en-direct-guerr",
-      "timestamp": "2026-12-13T04:40:25.928Z",
-      "tracker": "ukraine-war",
-      "title": "EN DIRECT, guerre en Ukraine : Vladimir Poutine participera au sommet du G20 par visioconférence, selon Donald Trump",
-      "url": "https://www.lemonde.fr/international/live/2026/12/13/en-direct-guerre-en-ukraine-vladimir-poutine-participera-au-sommet-du-g20-par-visioconference-selon-donald-trump_6821338_3210.html",
-      "source": "",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "resolved": true
     }
   ]
 }
