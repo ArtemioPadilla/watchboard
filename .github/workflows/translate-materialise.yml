@@ -1,0 +1,125 @@
+name: Translate Tracker Data (daily write-back)
+
+# No model, no quota. Rewrites every pending es/fr/pt locale file whose
+# strings are all in the translation memory (i18n/memory/{locale}.json),
+# validates it like translate-data.yml does, records the hashes and commits.
+#
+# Why it exists: since #591 a locale file is served only while its recorded
+# hash matches the English file of today, and the nightly and the hourly scan
+# move meta, kpis and digests every day, while translate-data.yml runs once or
+# twice a week per locale. Without this, a weekly run's meta and kpis would be
+# served for less than a day. Most days the strings in them did not change
+# (12 new meta strings across 135 trackers in five days, measured 2026-12-14),
+# so the memory rewrites them for free: today's values, yesterday's
+# translations.
+#
+# 19:05 UTC: after the nightly (cron 14:00, often hours late) has usually
+# committed, and before the daily 19:30 deploy safety net picks the commit up
+# (this push touches trackers/** only, which deploy.yml ignores).
+on:
+  schedule:
+    - cron: '5 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Shared with translate-data.yml: both write data-{locale}/, the memory and
+# the hash files, so they never run at the same time.
+concurrency:
+  group: translate-tracker-data
+  cancel-in-progress: false
+
+jobs:
+  materialise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # One locale at a time, each committed before the next: `processRun`
+      # undoes any change outside the locale it judges, so a second locale
+      # must not see the first one's work as uncommitted changes.
+      - name: Write back, validate and commit per locale
+        id: run
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          commits=0
+          rejected=0
+          for LOCALE in es fr pt; do
+            npx tsx scripts/translate/cli.ts materialise \
+              --locale "$LOCALE" \
+              --report "$RUNNER_TEMP/materialise-$LOCALE.json" \
+              --written "$RUNNER_TEMP/written-$LOCALE.txt"
+            npx tsx scripts/translation-run.ts validate \
+              --locale "$LOCALE" \
+              --report "$RUNNER_TEMP/report-$LOCALE.json" \
+              --stage "$RUNNER_TEMP/stage-$LOCALE.txt" \
+              --also "$RUNNER_TEMP/written-$LOCALE.txt"
+            n=$(node -e "console.log(require(process.argv[1]).rejected.length)" "$RUNNER_TEMP/report-$LOCALE.json")
+            rejected=$((rejected + n))
+            if [ -s "$RUNNER_TEMP/stage-$LOCALE.txt" ]; then
+              git --literal-pathspecs add --pathspec-from-file="$RUNNER_TEMP/stage-$LOCALE.txt" --pathspec-file-nul
+            fi
+            if [ -n "$(git status --porcelain -- "i18n/memory/${LOCALE}.json")" ]; then
+              git add -- "i18n/memory/${LOCALE}.json"
+            fi
+            if git diff --cached --quiet; then
+              echo "$LOCALE: nothing to commit"
+            else
+              git commit -q -m "chore(i18n): rewrite ${LOCALE} tracker data from the translation memory $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+              commits=$((commits + 1))
+            fi
+            # Whatever validation rejected was undone; nothing else may remain.
+            if [ -n "$(git status --porcelain -- trackers i18n)" ]; then
+              echo "::error::$LOCALE left uncommitted changes under trackers/ or i18n/"
+              git status --short -- trackers i18n | head -20
+              exit 1
+            fi
+          done
+          echo "commits=$commits" >> "$GITHUB_OUTPUT"
+          echo "rejected=$rejected" >> "$GITHUB_OUTPUT"
+          echo "$commits commit(s); $rejected tracker(s) rejected by validation"
+
+      - name: Push
+        if: steps.run.outputs.commits != '' && steps.run.outputs.commits != '0'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PUSH_STATE_HINT: 'Nothing is lost: the next daily run rewrites the same files from the memory.'
+        run: bash scripts/ci/push-state.sh "translation write-back" 5
+
+      # A rejected tracker means the English fails its own schema or the
+      # write-back has a bug: red, and the ops chat hears about it.
+      - name: Gate
+        env:
+          REJECTED: ${{ steps.run.outputs.rejected || '0' }}
+        run: |
+          if [ "$REJECTED" != "0" ]; then
+            echo "::error::$REJECTED tracker(s) rejected by validation — see the step log above"
+            exit 1
+          fi
+
+      - name: Alert the ops chat if the write-back failed
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          bash scripts/ci/ops-alert.sh \
+            "⚠️ Daily translation write-back failed. Locale pages fall back to English for every file whose English moved since the last translation run. Check the run log."

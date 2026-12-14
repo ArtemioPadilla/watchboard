@@ -9,6 +9,8 @@
  * triaged the same URL — which of the two agreed with it.
  */
 
+import { scoreCandidateDetailed, type KeywordIndex } from '../../src/lib/keyword-match.js';
+
 export type Route = 'alert' | 'queue' | 'discard';
 
 export interface TriageEntry {
@@ -110,6 +112,47 @@ export function policyB(kw: Decision, model: ModelAnswer | null): Decision {
   if (!model) return kw;
   if (model.route === 'discard' || !model.tracker) return { decision: 'discard', tracker: '' };
   return { decision: 'queue', tracker: model.tracker };
+}
+
+/** The tracker fields the keyword indices and the model's options are built from. */
+export interface TrackerConfigLike {
+  slug: string;
+  name?: string;
+  status?: string;
+  tags?: unknown;
+  ai?: { searchContext?: string };
+}
+
+/** The light scan's keyword-index inputs: tags plus name, and the search context. */
+export function keywordInputs(trackers: TrackerConfigLike[]): { slug: string; keywords: string[]; searchContext?: string }[] {
+  return trackers.map((t) => ({
+    slug: t.slug,
+    keywords: [...(Array.isArray(t.tags) ? (t.tags as string[]) : []), ...(t.name ? [t.name] : [])],
+    searchContext: t.ai?.searchContext,
+  }));
+}
+
+export function trackerDescriptions(trackers: TrackerConfigLike[]): Map<string, TrackerDescription> {
+  return new Map(
+    trackers.map((t) => [
+      t.slug,
+      { slug: t.slug, name: t.name, tags: Array.isArray(t.tags) ? (t.tags as string[]) : [], searchContext: t.ai?.searchContext },
+    ]),
+  );
+}
+
+/** The `size` trackers the keywords score highest for a headline (score > 0), best first. */
+export function shortlistFor(
+  cand: Parameters<typeof scoreCandidateDetailed>[0],
+  indices: Map<string, KeywordIndex>,
+  size = 8,
+): string[] {
+  return [...indices]
+    .map(([slug, idx]) => ({ slug, s: scoreCandidateDetailed(cand, idx, indices).score }))
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s)
+    .slice(0, size)
+    .map((x) => x.slug);
 }
 
 export const ROUTE_CRITERIA: Record<Route, string> = {

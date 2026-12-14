@@ -1,9 +1,13 @@
 /**
  * Centralized data loader — reads tracker data files, merges partitioned events,
  * validates everything through Zod schemas, and returns typed data object.
- * Supports locale parameter for i18n: data-{locale}/ is used only while it is a
- * translation of the current English data (see locale-data.ts); otherwise data/.
+ * Supports locale parameter for i18n: each data-{locale}/ file is used only
+ * while it is a translation of the current English file (see locale-data.ts);
+ * otherwise that file comes from data/.
  */
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { z } from 'zod';
 import {
   KpiSchema,
@@ -25,7 +29,7 @@ import {
 import type { Locale } from '../i18n/translations';
 import { aggregateTrackerData } from './geo-utils';
 import { loadAllTrackers } from './tracker-registry';
-import { isLocaleFileUsable, isTranslationCurrent, unwrapModule } from './locale-data';
+import { isLocaleFileServable, recordedSourceHash, unwrapModule } from './locale-data';
 import { deriveKpis, deriveMeta, inheritDayCounters } from './day-count';
 
 // ── Eagerly load all tracker data at build time ──
@@ -52,22 +56,68 @@ const localeEventModules = import.meta.glob<{ default: unknown }>(
   { eager: true },
 );
 
+// Per tracker, the sha256 of each English file every locale translated (written
+// by scripts/lib/translation-run.ts after validation).
+const translationHashModules = import.meta.glob<{ default: unknown }>(
+  '../../trackers/*/translation-hashes.json',
+  { eager: true },
+);
+
 // ── Locale freshness gate ──
 // A stale translation used to replace fresh English data unconditionally, so
 // es/pt pages (and the homepage's Spanish headline) froze in April 2026 while
-// the English moved on. Translations are now served only while they translate
-// the English that is live; the rule lives in locale-data.ts.
-const localeCurrentCache = new Map<string, boolean>();
+// the English moved on. Then the gate was per tracker, keyed on meta, and the
+// English meta moves daily: es and pt served English everywhere. Now each file
+// is judged on its own — served while the English bytes it was translated from
+// are the English bytes on disk; the rule lives in locale-data.ts.
+const englishHashCache = new Map<string, string>();
 
-function isLocaleCurrent(slug: string, locale: Locale): boolean {
-  const cacheKey = `${slug}:${locale}`;
-  const cached = localeCurrentCache.get(cacheKey);
+/**
+ * sha256 of the English file's bytes, the definition translation-run.ts records.
+ * Read from disk because the glob yields parsed JSON. Only called for a file
+ * the glob loaded, so a miss means the build runs from somewhere other than
+ * the repository root, and every translation would silently fall back to
+ * English: that throws instead.
+ */
+function englishSourceHash(slug: string, rel: string): string {
+  const key = `${slug}/${rel}`;
+  const cached = englishHashCache.get(key);
   if (cached !== undefined) return cached;
-  const enMeta = unwrapModule(dataModules[`../../trackers/${slug}/data/meta.json`]);
-  const localeMeta = unwrapModule(localeDataModules[`../../trackers/${slug}/data-${locale}/meta.json`]);
-  const current = isTranslationCurrent(enMeta, localeMeta);
-  localeCurrentCache.set(cacheKey, current);
-  return current;
+  const abs = resolve(process.cwd(), 'trackers', slug, 'data', rel);
+  if (!existsSync(abs)) {
+    throw new Error(
+      `trackers/${slug}/data/${rel} is loaded but not found at ${abs}; ` +
+      'the locale gate hashes English files relative to process.cwd(), which must be the repository root',
+    );
+  }
+  const hash = createHash('sha256').update(readFileSync(abs)).digest('hex');
+  englishHashCache.set(key, hash);
+  return hash;
+}
+
+const servableCache = new Map<string, boolean>();
+
+/**
+ * The translated `rel` (relative to data-{locale}/) when it may replace the
+ * English file, else undefined. Cached: dashboards, cards, the API and
+ * aggregates all load the same tracker × locale.
+ */
+function servableLocaleFile(slug: string, locale: Locale, rel: string, enData: unknown): unknown {
+  const localeMod = rel.startsWith('events/')
+    ? localeEventModules[`../../trackers/${slug}/data-${locale}/${rel}`]
+    : localeDataModules[`../../trackers/${slug}/data-${locale}/${rel}`];
+  if (!localeMod) return undefined;
+  const localeData = unwrapModule(localeMod);
+  const cacheKey = `${slug}:${locale}:${rel}`;
+  let servable = servableCache.get(cacheKey);
+  if (servable === undefined) {
+    const hashes = unwrapModule(translationHashModules[`../../trackers/${slug}/translation-hashes.json`]);
+    const recordedHash = recordedSourceHash(hashes, locale, rel);
+    servable = recordedHash !== null && enData !== undefined && enData !== null &&
+      isLocaleFileServable({ rel, recordedHash, englishHash: englishSourceHash(slug, rel), enData, localeData });
+    servableCache.set(cacheKey, servable);
+  }
+  return servable ? localeData : undefined;
 }
 
 // ── Helper: get a data file for a specific tracker, with locale fallback ──
@@ -76,13 +126,10 @@ function getTrackerData(slug: string, filename: string, locale?: Locale): unknow
   const mod = dataModules[key];
   const enData = mod ? unwrapModule(mod) : undefined;
 
-  // Locale-specific file only while it translates the current English
-  if (locale && locale !== 'en' && isLocaleCurrent(slug, locale)) {
-    const localeMod = localeDataModules[`../../trackers/${slug}/data-${locale}/${filename}`];
-    if (localeMod) {
-      const localeData = unwrapModule(localeMod);
-      if (isLocaleFileUsable(filename, enData, localeData)) return localeData;
-    }
+  // Locale-specific file only while it translates the current English file
+  if (locale && locale !== 'en') {
+    const localeData = servableLocaleFile(slug, locale, filename, enData);
+    if (localeData !== undefined) return localeData;
   }
   // Fall back to English
   return enData;
@@ -105,17 +152,17 @@ const PAYLOAD_FILES = [
 export function servesLocaleData(slug: string, locale: Locale): boolean {
   if (locale === 'en') return false;
   if (loadAllTrackers().find(t => t.slug === slug)?.aggregate) return true;
-  if (!isLocaleCurrent(slug, locale)) return false;
   for (const filename of PAYLOAD_FILES) {
-    const localeMod = localeDataModules[`../../trackers/${slug}/data-${locale}/${filename}`];
-    if (!localeMod) continue;
     const enMod = dataModules[`../../trackers/${slug}/data/${filename}`];
-    if (isLocaleFileUsable(filename, enMod ? unwrapModule(enMod) : undefined, unwrapModule(localeMod))) {
+    if (servableLocaleFile(slug, locale, filename, enMod ? unwrapModule(enMod) : undefined) !== undefined) {
       return true;
     }
   }
-  const eventPrefix = `../../trackers/${slug}/data-${locale}/events/`;
-  return Object.keys(localeEventModules).some(p => p.startsWith(eventPrefix));
+  const enPrefix = `../../trackers/${slug}/data/events/`;
+  return Object.keys(eventModules).some(p =>
+    p.startsWith(enPrefix) &&
+    servableLocaleFile(slug, locale, `events/${p.slice(enPrefix.length)}`, unwrapModule(eventModules[p])) !== undefined,
+  );
 }
 
 // ── Timeline assembly ──
@@ -128,33 +175,22 @@ function loadTimeline(slug: string, eraLabel?: string, locale?: Locale) {
   const timelineRaw = getTrackerData(slug, 'timeline.json', locale);
   const eras = z.array(TimelineEraSchema).parse(timelineRaw ?? []);
 
-  // Collect partitioned daily events for this tracker
-  // Use locale-specific events if available and current, otherwise English
-  const useLocaleEvents = !!locale && locale !== 'en' && isLocaleCurrent(slug, locale);
-  const prefix = `../../trackers/${slug}/data-${locale}/events/`;
-
-  // Also check English events as fallback
+  // Collect partitioned daily events for this tracker. Each English partition
+  // is replaced by its translation only while that translates the partition as
+  // it is now; a locale partition with no English counterpart is never served.
   const enPrefix = `../../trackers/${slug}/data/events/`;
-
-  // Collect event file paths (prefer locale, fall back to English)
   const enPaths = Object.keys(eventModules).filter(p => p.startsWith(enPrefix));
-  const localePaths = useLocaleEvents
-    ? Object.keys(localeEventModules).filter(p => p.startsWith(prefix))
-    : [];
+  const useLocale = !!locale && locale !== 'en';
 
-  // Build a map of date → module (locale overrides English)
   const dateModuleMap = new Map<string, { path: string; mod: any }>();
   for (const path of enPaths) {
     const dateMatch = path.match(/(\d{4}-\d{2}-\d{2})\.json$/);
-    if (dateMatch) {
-      dateModuleMap.set(dateMatch[1], { path, mod: eventModules[path] });
-    }
-  }
-  for (const path of localePaths) {
-    const dateMatch = path.match(/(\d{4}-\d{2}-\d{2})\.json$/);
-    if (dateMatch) {
-      dateModuleMap.set(dateMatch[1], { path, mod: localeEventModules[path] });
-    }
+    if (!dateMatch) continue;
+    const enMod = eventModules[path];
+    const localeData = useLocale
+      ? servableLocaleFile(slug, locale!, `events/${path.slice(enPrefix.length)}`, unwrapModule(enMod))
+      : undefined;
+    dateModuleMap.set(dateMatch[1], localeData !== undefined ? { path, mod: { default: localeData } } : { path, mod: enMod });
   }
 
   const dailyEvents = [...dateModuleMap.entries()]

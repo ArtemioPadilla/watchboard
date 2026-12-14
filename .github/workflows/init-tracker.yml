@@ -19,6 +19,10 @@ on:
         description: 'Automatically trigger seed-tracker.yml after init'
         required: false
         default: 'true'
+      draft:
+        description: 'Create it as a draft (status draft, never seeded here): the story-queue board dispatches this; approve-tracker.yml publishes it'
+        required: false
+        default: 'false'
       domain:
         description: 'Domain category (conflict, security, governance, disaster, human-rights, science, space, economy, culture, history)'
         required: false
@@ -72,6 +76,7 @@ jobs:
       INIT_START_DATE: ${{ github.event.inputs.start_date }}
       INIT_REGION: ${{ github.event.inputs.region }}
       INIT_AUTO_SEED: ${{ github.event.inputs.auto_seed }}
+      INIT_DRAFT: ${{ github.event.inputs.draft || 'false' }}
       INIT_DOMAIN: ${{ github.event.inputs.domain }}
       INIT_SERIES_ID: ${{ github.event.inputs.series_id }}
       INIT_TEMPLATE: ${{ github.event.inputs.template || 'none' }}
@@ -293,6 +298,13 @@ jobs:
             IMPORTANT: Do NOT seed/populate data. The seed-tracker workflow handles that separately.
           claude_args: "--max-turns 40 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
 
+      # A draft from the story-queue board (scripts/story-queue.ts): forced to
+      # status draft (and validated) whatever the agent wrote, so it is not
+      # built or updated until approve-tracker.yml flips it to active.
+      - name: Mark as draft
+        if: env.INIT_DRAFT == 'true'
+        run: npx tsx scripts/ci/draft-tracker.ts mark "$TRACKER_SLUG"
+
       - name: Check for changes
         id: changes
         run: |
@@ -325,7 +337,10 @@ jobs:
           done < <(find "trackers/${SLUG}" -name '*.json' -type f)
           if [ "$invalid" -gt 0 ]; then
             echo "valid=false" >> $GITHUB_OUTPUT
-            echo "$invalid file(s) failed JSON validation"
+            # Fail: every later step, the commit included, is skipped, so a
+            # green run here would mean "initialised" with nothing on main.
+            echo "::error::$invalid file(s) failed JSON validation; nothing was committed"
+            exit 1
           else
             echo "valid=true" >> $GITHUB_OUTPUT
             echo "All JSON files valid"
@@ -345,6 +360,10 @@ jobs:
         id: build_test
         if: steps.changes.outputs.changed == 'true' && steps.config_check.outputs.valid == 'true'
         run: |
+          # pipefail: the default `bash -e` shell takes the pipeline's status
+          # from `tail`, which always exits 0, so a failed build still set
+          # build=true and the tracker was committed broken.
+          set -o pipefail
           npm run build 2>&1 | tail -20
           echo "build=true" >> $GITHUB_OUTPUT
 
@@ -455,7 +474,7 @@ jobs:
 
   seed:
     needs: init
-    if: github.event.inputs.auto_seed == 'true' && needs.init.outputs.created == 'true' && needs.init.outputs.built == 'true'
+    if: github.event.inputs.auto_seed == 'true' && github.event.inputs.draft != 'true' && needs.init.outputs.created == 'true' && needs.init.outputs.built == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     # See the init job: inputs reach run: blocks only through env (S-03).
@@ -609,6 +628,10 @@ jobs:
           done < <(find "trackers/${SLUG}" -name '*.json' -path '*/data/*' -type f)
           if [ "$invalid" -gt 0 ]; then
             echo "valid=false" >> $GITHUB_OUTPUT
+            # Fail, as seed-tracker.yml does (#391): the commit is skipped and
+            # the tracker init just published stays live but empty.
+            echo "::error::$invalid seeded JSON file(s) are invalid; nothing was committed and ${SLUG} is live but empty"
+            exit 1
           else
             echo "valid=true" >> $GITHUB_OUTPUT
           fi
