@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T19:28:07.442Z",
+  "lastPruned": "2026-12-14T19:43:08.387Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -107674,6 +107674,189 @@
       "decision": "discard",
       "reason": "matched crispr-gene-therapy on a single token — no substance (score 0.26)",
       "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:43:08.315Z",
+      "candidate": {
+        "title": "Thousands dress up as Santa for annual Mexico City race",
+        "url": "https://www.bbc.co.uk/news/videos/c5gm3rke4ywro?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-14T19:31:20.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 19.4326,
+          "lon": -99.1332,
+          "place": "Mexico City",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:43:08.317Z",
+      "candidate": {
+        "title": "iOS 27.3 is Out With a New Health App and Siri AI Usage Limits - MacRumors",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5HdktVM0E3MGhVR0NJbFY3eG1UdnRqZDR3MzJCQk9VWVpxM29BVFdMR0tSbnRRMXBrNlhDSTVRbW5WUW9ES1JJZHNnM2xycU9rS3V1VVl2MElmbV9WUEJZNXJLQklEaTNOcWlPTmNR?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T18:13:29.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched syria on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:43:08.320Z",
+      "candidate": {
+        "title": "OpenAI Will Let Users Control Computers by Voice at Human Speed - Bloomberg",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPMmRCTGlCRVNTUVlxbkx6OVVGb01xbF90eVdhZWFoaXRzclR4X2RYVGdpY3lTeUVuMDRseHRGSk5GZkZnNjhxSDFaQ0tYSFhpZUQ4aEM4a092MUhOMkx4dDk4aUhRQWVPRjBJcEV3TW54OG96SEtXSGJuQW9pMWtRRC01UXVHWG5tbXJnQ1RZTmJlWk5HNWVkWm5MXzU4dFZ4a1hXQWZKSURrRWg4ZGFfSDYwM0s2N0hyZWRQRHhKR05nZw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T19:00:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched chile-allende-pinochet on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:43:08.322Z",
+      "candidate": {
+        "title": "Sheinbaum descarta que México y Estados Unidos lleguen a un acuerdo sobre los aranceles en el G-20 - EL PAÍS",
+        "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNTDR0YW1ra3JiNHBZc3RaUlJlZmctNzJkSTB2WEVGTWt1NFJXYlJSYVU1QXlCc2d0cVdYRW9BcW5RRnF6YzV6OGdvNkwxYjhwMEYzMlktVTkxazJTdVBpbDhvdDRKZHM1S3cxMmR1NUlqbVd1S3hHYlJkdTREWldleHVLUEw1djJkMWRsVFREWkRIMXJMV2oxcVh4Mm9PaFlOeUJzZklCaW5qS1hUZVBhNFBoSmZ1UjVzUVlTMVBsZEdISndqODNtUUtTc005NjZNMENUdklueko3aF9kSm1uQXhWTQ?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T16:48:58.000Z",
+        "matchedTracker": "mexico",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 23.6,
+          "lon": -102.6,
+          "place": "Mexico",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:43:08.325Z",
+      "candidate": {
+        "title": "Chipotle's new AI-powered tool predicts how much food to cook at restaurants reut.rs/4jRntBC",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nouyoxah2o",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T19:40:14.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched hormuz-food-security-crisis on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:43:08.326Z",
+      "candidate": {
+        "title": "India, US likely to sign trade deal on Monday afternoon, ANI reports reut.rs/4AIa3ON",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nolsv4vu2p",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T19:35:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:43:08.327Z",
+      "candidate": {
+        "title": "UK, said to oppose UAE diplomat for top UN job, says it will push stance at G20 reut.rs/4DjIUnR",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nodm3gnb23",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T19:30:30.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:43:08.327Z",
+      "candidate": {
+        "title": "The Indiana Fever have fired coach Stephanie White, wiping the slate clean after failing to advance in this year's WNBA playoffs.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4noixytxa2q",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-14T19:33:30.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 39.79,
+          "lon": -86.13,
+          "place": "Indiana",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched battery-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:43:08.329Z",
+      "candidate": {
+        "title": "Thirteen killed in Colombia’s Cauca region amid wave of attacks https://aje.news/0g7zgp",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4nocvl4ib2k",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-14T19:30:06.839Z",
+        "matchedTracker": "colombia-earthquake-2026",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 4.6,
+          "lon": -74.3,
+          "place": "Colombia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
       "model": null,
       "scanType": "light"
     }
