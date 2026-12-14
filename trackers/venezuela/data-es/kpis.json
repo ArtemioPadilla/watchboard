@@ -1,0 +1,106 @@
+[
+  {
+    "id": "diaspora-total",
+    "label": "Venezolanos desplazados",
+    "value": "7.9M",
+    "color": "red",
+    "source": "UNHCR / R4V (2024)",
+    "contested": false,
+    "delta": "+400K vs 2023",
+    "trend": "up",
+    "lastUpdated": "2026-04-24T00:00:00Z"
+  },
+  {
+    "id": "oil-production",
+    "label": "Producción diaria de petróleo",
+    "value": "~900K–1.2M bpd",
+    "color": "amber",
+    "source": "EIA / Chevron / PDVSA (May 2026)",
+    "contested": true,
+    "contestNote": "Chevron anunció el 2 de septiembre un nuevo acuerdo con Venezuela que cubre términos actualizados de la empresa conjunta más superficie adicional en la Faja del Orinoco; el plan compromete más de 7 mil millones de dólares de inversión en cinco años, con la meta de duplicar la producción de la empresa conjunta de Chevron a ~600 mil bpd manteniendo costos por debajo de 20 $/barril, sobre una producción que ya había subido 15 % en 2026; Eni también amplió sus proyectos petroleros en Venezuela esa misma semana; las negociaciones con ExxonMobil/ConocoPhillips y el acuerdo de gas costa afuera con BP (abril de 2026) continúan ampliando el acceso al sector tras Maduro",
+    "delta": "−67% vs 1998 peak (3.3M bpd); +29% vs 2020 low",
+    "trend": "up",
+    "lastUpdated": "2026-09-02T00:00:00.000Z"
+  },
+  {
+    "id": "inflation-peak",
+    "label": "Pico de hiperinflación",
+    "value": "1,698,488%",
+    "color": "red",
+    "source": "IMF (2018)",
+    "contested": true,
+    "contestNote": "El BCV retuvo datos durante años; economistas de la oposición estimaron cifras aún mayores",
+    "deltaNote": "La peor inflación en la historia de Venezuela (2018)",
+    "lastUpdated": "2026-04-24T00:00:00Z"
+  },
+  {
+    "id": "poverty-rate",
+    "label": "Tasa de pobreza extrema",
+    "value": "~65%",
+    "color": "red",
+    "source": "ENCOVI / Universidad Católica Andrés Bello (2023)",
+    "contested": true,
+    "contestNote": "El gobierno disputa las cifras; las encuestas independientes muestran de forma constante entre 50 y 80 %",
+    "trend": "down",
+    "deltaNote": "Mejoró desde ~80 % (2021) por la dolarización parcial",
+    "lastUpdated": "2026-04-24T00:00:00Z"
+  },
+  {
+    "id": "political-prisoners",
+    "label": "Presos políticos",
+    "value": "344 (Foro Penal, Sep 14 2026)",
+    "color": "amber",
+    "source": "Foro Penal / El Diario (September 2026)",
+    "contested": true,
+    "contestNote": "Foro Penal contó 344 presos políticos al 14 de septiembre (330 hombres, 14 mujeres; 200 civiles, 144 militares; 153 condenados, 191 sin condena; 32 extranjeros), frente a 391 a fines de agosto, con 7 liberaciones y 23 nuevos agregados a la lista en ese periodo. Con ello, el total de liberaciones desde la detención de Maduro el 3 de enero llega a unas 1,046 o más según los conteos del gobierno y la oposición. El secretario de Estado de EE. UU., Rubio, ha calificado las liberaciones de presos de «un paso crucial» para la reconciliación; figuras de la oposición siguen exigiendo que todos los presos restantes sean liberados «sin excepción, sin demora».",
+    "trend": "down",
+    "delta": "−47 vs Aug 26 (391); 344 still detained per Foro Penal",
+    "deltaDetail": { "value": -47, "direction": "down", "period": "since Aug 26" },
+    "lastUpdated": "2026-09-18T00:00:00.000Z"
+  },
+  {
+    "id": "gdp-decline",
+    "label": "Caída del PIB (2013–2021)",
+    "value": "−80%",
+    "color": "red",
+    "source": "IMF / World Bank (2022)",
+    "contested": false,
+    "deltaNote": "La mayor contracción económica en tiempos de paz de la historia moderna; el primer trimestre de 2026 muestra un repunte interanual de ~23 %",
+    "lastUpdated": "2026-05-04T00:00:00Z"
+  },
+  {
+    "id": "remittances",
+    "label": "Remesas anuales",
+    "value": "~$4.6B",
+    "color": "blue",
+    "source": "World Bank (2023)",
+    "contested": false,
+    "trend": "up",
+    "delta": "+15% vs 2022",
+    "deltaNote": "La mayor fuente individual de ingresos del hogar para muchas familias",
+    "lastUpdated": "2026-04-24T00:00:00Z"
+  },
+  {
+    "id": "minimum-wage",
+    "label": "Salario mínimo mensual",
+    "value": "$5.50",
+    "color": "amber",
+    "source": "BCV / Datanálisis (2024)",
+    "contested": false,
+    "deltaNote": "Salario nominal en bolívares; la mayoría de los trabajadores depende de remesas en dólares",
+    "trend": "up",
+    "lastUpdated": "2026-04-24T00:00:00Z"
+  },
+  {
+    "id": "earthquake-death-toll",
+    "label": "Cifra de muertos del terremoto (sismos del 24 de jun.)",
+    "value": "6,509",
+    "color": "red",
+    "source": "Jorge Rodríguez / Government figures (Aug 25, 2026)",
+    "contested": true,
+    "contestNote": "El modelo PAGER del USGS proyectó inicialmente una cifra potencial superior a 10,000; una estimación de la ONU situó en ~50,000 las personas aún desaparecidas a fines de julio; solo 28.61 % de los escombros se había retirado al 25 de agosto, según Rodríguez; las cifras del gobierno son autorreportadas, sin verificación independiente. Solo 335 de las 4,000 viviendas de reposición prometidas se habían entregado a mediados de agosto, y una inundación repentina del 22 de agosto, sin relación con los sismos pero en la misma región en recuperación, mató a una persona más y dejó seis desaparecidos.",
+    "delta": "+71 since Aug 17 (6,438)",
+    "trend": "up",
+    "lastUpdated": "2026-08-26T16:11:48.000Z"
+  }
+]

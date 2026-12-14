@@ -1,0 +1,113 @@
+[
+  {
+    "id": "civilian-deaths-aapp",
+    "label": "Personas asesinadas por la junta (AAPP)",
+    "value": "8,414+",
+    "color": "red",
+    "source": "AAPP (Sep 21, 2026)",
+    "contested": true,
+    "contestNote": "La AAPP documenta muertes confirmadas; la cifra real es mucho mayor: ACLED confirmó que el total de muertes por el conflicto (todos los actores, todas las causas) superó las 100,000 en julio de 2026. El informe de la OACNUDH de la ONU del 26 de ago. de 2026 documentó por separado 8,075 muertes civiles confirmadas (hasta 15,731 estimadas) desde 2021 con su propia metodología.",
+    "delta": "+79 since Sep 7, 2026",
+    "deltaNote": "El ritmo de muertes se acelera en 2025–2026 por el aumento de los ataques aéreos",
+    "trend": "up",
+    "lastUpdated": "2026-09-21",
+    "deltaDetail": {
+      "value": 79,
+      "direction": "up",
+      "period": "since Sep 7, 2026"
+    }
+  },
+  {
+    "id": "idps-total",
+    "label": "Desplazados internos",
+    "value": "~5.2 million",
+    "color": "amber",
+    "source": "UN OCHA / WFP (June 2026)",
+    "contested": false,
+    "delta": "Up from 3.6M in Nov 2025",
+    "deltaNote": "Desplazamiento acelerado por la ofensiva multifrente del SAC de mayo-junio de 2026 en Rakáin, Chin, Tanintharyi, Sagaing y Kachín; 16.2 M requieren asistencia humanitaria",
+    "trend": "up",
+    "lastUpdated": "2026-06-02"
+  },
+  {
+    "id": "political-prisoners",
+    "label": "Presos políticos",
+    "value": "22,709",
+    "color": "red",
+    "source": "AAPP (Sep 21, 2026)",
+    "contested": false,
+    "contestNote": "31,954 detenidos en total desde el golpe (14,839 confirmados aún detenidos, 7,870 en espera de verificación); más de 2,000 murieron bajo custodia",
+    "delta": "31,954 total arrested",
+    "deltaNote": "Incluye muertes bajo custodia por tortura y negación de atención médica",
+    "trend": "up",
+    "lastUpdated": "2026-09-21",
+    "deltaDetail": {
+      "value": 46,
+      "direction": "up",
+      "period": "since Sep 7, 2026"
+    }
+  },
+  {
+    "id": "junta-territory",
+    "label": "Control territorial del SAC",
+    "value": "~20%",
+    "color": "green",
+    "source": "SAC-M / NUG Defense Ministry (2025)",
+    "contested": true,
+    "contestNote": "El SAC afirma un control más amplio; el NUG estima que la junta controla menos de 100 de más de 350 municipios (townships) a ago. de 2024",
+    "delta": "Down from ~70% in 2021",
+    "trend": "down",
+    "lastUpdated": "2026-03-20"
+  },
+  {
+    "id": "days-since-coup",
+    "label": "Días desde el golpe",
+    "value": "2,060",
+    "color": "amber",
+    "source": "Calculated from Feb 1, 2021",
+    "contested": false,
+    "lastUpdated": "2026-09-23",
+    "deltaDetail": {
+      "value": 3,
+      "direction": "up",
+      "period": "since Sep 20, 2026"
+    },
+    "dayCounter": { "from": "startDate", "mode": "daysSince" }
+  },
+  {
+    "id": "airstrikes-documented",
+    "label": "Ataques aéreos desde el golpe (ACLED)",
+    "value": "9,400+",
+    "color": "red",
+    "source": "ACLED (June 2026 cumulative)",
+    "contested": true,
+    "contestNote": "Acumulado de ACLED desde feb. de 2021; más de 3,800 civiles muertos por ataques aéreos; más de 3,300 ataques solo en 2025–2026; la junta realiza hasta 50 ataques aéreos diarios solo en Bhamo",
+    "delta": "+3,488 since Mar 2026 update",
+    "trend": "up",
+    "lastUpdated": "2026-06-02"
+  },
+  {
+    "id": "townships-resistance",
+    "label": "Municipios (townships) bajo control de la resistencia",
+    "value": "250+",
+    "color": "blue",
+    "source": "NUG Ministry of Defense / Crisis Group (2024)",
+    "contested": true,
+    "contestNote": "Disputado y dinámico; la junta rechaza estas cifras",
+    "delta": "Out of ~330 total townships",
+    "trend": "up",
+    "lastUpdated": "2026-03-20"
+  },
+  {
+    "id": "humanitarian-funding",
+    "label": "Plan humanitario de 2025 financiado",
+    "value": "26%",
+    "color": "amber",
+    "source": "UN OCHA Myanmar Humanitarian Needs and Response Plan 2026",
+    "contested": false,
+    "contestNote": "El llamamiento de 890 M de dólares de 2025 terminó con solo 26 % financiado; el plan de 2026 apunta a 4.9 M de más de 16 M necesitados con 521 M de dólares para el caso hiperpriorizado de 2.6 M: solo ~1.6 M atendidos a fines de marzo de 2026",
+    "delta": "One of the world's worst-funded humanitarian crises",
+    "trend": "down",
+    "lastUpdated": "2026-07-13"
+  }
+]

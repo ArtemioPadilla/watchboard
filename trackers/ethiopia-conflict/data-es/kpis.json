@@ -1,0 +1,156 @@
+[
+  {
+    "id": "days-since-war-restart",
+    "label": "Días desde que comenzó la crisis electoral / reinicio de la guerra",
+    "value": "245",
+    "color": "red",
+    "source": "Watchboard calculation from Jan 29, 2026 Tselemt clashes",
+    "contested": false,
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "24h"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-10-05T21:33:15.000Z"
+  },
+  {
+    "id": "shererina-days-since",
+    "label": "Días desde la batalla de Shererina",
+    "value": "61",
+    "color": "amber",
+    "source": "Watchboard calculation from Aug 1, 2026 clash",
+    "contested": false,
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "24h"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-10-05T21:33:15.000Z"
+  },
+  {
+    "id": "acled-drone-strikes-2026-tigray",
+    "label": "Ataques con drones registrados en Tigray (2026, ACLED)",
+    "value": "14",
+    "color": "red",
+    "source": "ACLED, cited via AFP/Arab News, Sep 8, 2026",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-09-08T14:45:00Z"
+  },
+  {
+    "id": "election-voters-disenfranchised",
+    "label": "Votantes registrados a quienes se impidió votar",
+    "value": "5-6 million",
+    "color": "amber",
+    "source": "Critical Threats Project analysis, election-day reporting",
+    "contested": true,
+    "contestNote": "El gobierno presenta las interrupciones como limitadas a circunscripciones específicas; la oposición y los analistas las describen como una exclusión sistémica si se incluye el boicot total de Tigray.",
+    "trend": "stable",
+    "lastUpdated": "2026-06-22T14:00:00Z"
+  },
+  {
+    "id": "amhara-constituencies-cancelled",
+    "label": "Circunscripciones de Amhara con votación cancelada",
+    "value": "8",
+    "color": "amber",
+    "source": "Election-day reporting, Jun 1, 2026",
+    "contested": false,
+    "trend": "stable",
+    "lastUpdated": "2026-06-01T22:00:00Z"
+  },
+  {
+    "id": "polling-stations-closed",
+    "label": "Centros de votación cerrados el día de la elección",
+    "value": "143+",
+    "color": "amber",
+    "source": "Election-day security incident reporting, Amhara/Oromia",
+    "contested": false,
+    "trend": "stable",
+    "lastUpdated": "2026-06-01T22:00:00Z"
+  },
+  {
+    "id": "prosperity-party-seats",
+    "label": "Escaños obtenidos por el Partido de la Prosperidad",
+    "value": "438 / 486 (90%)",
+    "color": "blue",
+    "source": "National Election Board of Ethiopia, Jun 22, 2026",
+    "contested": false,
+    "trend": "stable",
+    "lastUpdated": "2026-06-22T14:00:00Z"
+  },
+  {
+    "id": "amhara-drone-strikes-march",
+    "label": "Ataques registrados con drones/aéreos en Amhara (marzo 2026)",
+    "value": "25",
+    "color": "red",
+    "source": "Local monitoring cited by Human Rights Watch World Report 2026",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-03-31T09:00:00Z"
+  },
+  {
+    "id": "fano-attack-rate-increase",
+    "label": "Aumento de la tasa de ataques de Fano (mar-may frente a dic-feb)",
+    "value": "+50%",
+    "color": "red",
+    "source": "Critical Threats Project, Africa File May 28, 2026",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-05-28T09:00:00Z"
+  },
+  {
+    "id": "amhara-woredas-fighting-election-week",
+    "label": "Woredas de Amhara con combates registrados (semana electoral)",
+    "value": "64+",
+    "color": "red",
+    "source": "Amhara America / War Updates, Jun 1-7 2026",
+    "contested": true,
+    "contestNote": "Proviene de un medio de monitoreo prófano; no corroborado de forma independiente por el gobierno ni por observadores neutrales.",
+    "trend": "up",
+    "lastUpdated": "2026-06-07T09:00:00Z"
+  },
+  {
+    "id": "ethiopia-inflation-rate",
+    "label": "Inflación general de Etiopía",
+    "value": "11.7%",
+    "color": "amber",
+    "source": "IMF Country Report / Ethiopian statistics, April 2026",
+    "contested": false,
+    "delta": "+2.3pp",
+    "deltaNote": "Sube desde 9.4% en marzo de 2026",
+    "trend": "up",
+    "lastUpdated": "2026-04-30T09:00:00Z"
+  },
+  {
+    "id": "gdp-growth-forecast",
+    "label": "Pronóstico de crecimiento del PIB 2026 del FMI",
+    "value": "7.1%",
+    "color": "green",
+    "source": "IMF Country Report No. 26/174",
+    "contested": false,
+    "trend": "stable",
+    "lastUpdated": "2026-05-15T09:00:00Z"
+  },
+  {
+    "id": "tia-council-suspension-duration",
+    "label": "Años que el Consejo de Tigray estuvo suspendido antes de su reconstitución",
+    "value": "3.5 years",
+    "color": "blue",
+    "source": "Wikipedia \u2014 Reinstatement of the Tigray Regional Council",
+    "contested": false,
+    "trend": "stable",
+    "lastUpdated": "2026-05-05T09:00:00Z"
+  },
+  {
+    "id": "sudan-refugee-response-plan-total",
+    "label": "Personas objetivo del Plan Regional de Respuesta a los Refugiados de Sudán 2026",
+    "value": "5.9 million (7 countries incl. Ethiopia)",
+    "color": "blue",
+    "source": "UNHCR 2026 Regional Refugee Response Plan",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-02-01T09:00:00Z"
+  }
+]

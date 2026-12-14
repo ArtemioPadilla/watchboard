@@ -1,0 +1,97 @@
+[
+  {
+    "id": "israelis-killed-oct7",
+    "label": "Israelíes muertos (7 de octubre)",
+    "value": "1,195",
+    "color": "red",
+    "source": "Israel Police / IDF (Oct 2023)",
+    "contested": true,
+    "contestNote": "Los informes iniciales citaban ~1,400; se revisó a ~1,195 tras eliminar conteos duplicados de extranjeros",
+    "delta": "Deadliest day for Jews since the Holocaust",
+    "trend": "stable",
+    "lastUpdated": "2026-03-20"
+  },
+  {
+    "id": "hostages-taken-oct7",
+    "label": "Rehenes llevados a Gaza",
+    "value": "251",
+    "color": "amber",
+    "source": "Israeli Government / Hostages and Missing Families Forum",
+    "contested": false,
+    "delta": "ALL accounted for as of Jan 2026",
+    "deltaNote": "168 regresaron con vida; 85 cuerpos repatriados. Los últimos restos se recuperaron el 26 de enero de 2026: no queda ningún rehén en Gaza",
+    "trend": "down",
+    "lastUpdated": "2026-03-27"
+  },
+  {
+    "id": "rockets-fired-oct7",
+    "label": "Cohetes disparados (andanada del 7 de octubre)",
+    "value": "~3,000",
+    "color": "red",
+    "source": "IDF Spokesperson",
+    "contested": false,
+    "delta": "+3,000 in first 20 minutes",
+    "deltaNote": "La mayor andanada individual en la historia de Israel; rebasó la Cúpula de Hierro en el sur",
+    "trend": "stable",
+    "lastUpdated": "2026-03-20"
+  },
+  {
+    "id": "hamas-fighters-infiltrated",
+    "label": "Combatientes de Hamás que se infiltraron en Israel",
+    "value": "~3,000",
+    "color": "red",
+    "source": "IDF (estimate)",
+    "contested": true,
+    "contestNote": "Las estimaciones van de 2,500 a 3,500; la cifra de las FDI es la más citada",
+    "trend": "stable",
+    "lastUpdated": "2026-03-20"
+  },
+  {
+    "id": "communities-attacked",
+    "label": "Comunidades y bases atacadas",
+    "value": "22+",
+    "color": "amber",
+    "source": "IDF / Israeli Police",
+    "contested": false,
+    "delta": "22+ kibbutzim, towns, moshavim, military bases",
+    "deltaNote": "Comunidades del Envolvente de Gaza (Otef Aza) a menos de 7 km de la frontera con Gaza",
+    "trend": "stable",
+    "lastUpdated": "2026-03-20"
+  },
+  {
+    "id": "idf-soldiers-killed-oct7",
+    "label": "Soldados de las FDI muertos (7 de octubre)",
+    "value": "~373",
+    "color": "red",
+    "source": "IDF / Israeli Ministry of Defense",
+    "contested": false,
+    "delta": "Included in total civilian+military figure of 1,195",
+    "deltaNote": "Soldados muertos en bases tomadas, puestos de control y durante los contraataques a lo largo del 7 de octubre",
+    "trend": "stable",
+    "lastUpdated": "2026-03-20"
+  },
+  {
+    "id": "fence-breach-points",
+    "label": "Puntos de ruptura de la valla de Gaza",
+    "value": "~29",
+    "color": "red",
+    "source": "IDF Engineering Corps",
+    "contested": false,
+    "delta": "~29 separate breach sites",
+    "deltaNote": "Se usaron bulldozers, explosivos y paramotores; la valla fue rota simultáneamente en un tramo de 65 km",
+    "trend": "stable",
+    "lastUpdated": "2026-03-20"
+  },
+  {
+    "id": "foreign-nationals-killed",
+    "label": "Extranjeros muertos",
+    "value": "71+",
+    "color": "amber",
+    "source": "Israeli Foreign Ministry",
+    "contested": false,
+    "delta": "From ~40+ countries",
+    "deltaNote": "La mayor pérdida de vidas estadounidenses en un solo día desde el 11 de septiembre (33 estadounidenses); también ciudadanos de Tailandia, Alemania, Francia y el Reino Unido",
+    "trend": "stable",
+    "lastUpdated": "2026-03-20"
+  }
+]

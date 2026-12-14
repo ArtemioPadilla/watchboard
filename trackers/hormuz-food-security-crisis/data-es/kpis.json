@@ -1,0 +1,157 @@
+[
+  {
+    "id": "brent_crude",
+    "label": "Petróleo Brent",
+    "value": "~$100/bbl (Nov 6)",
+    "color": "red",
+    "source": "Invezz / House of Saud (Nov 6, 2026)",
+    "contested": false,
+    "delta": "Back above $100 on Nov 6 after tanker incidents; ~12% below a week earlier",
+    "trend": "down",
+    "lastUpdated": "2026-11-07T18:36:08.000Z",
+    "deltaDetail": {
+      "value": -18,
+      "direction": "down",
+      "period": "7d"
+    }
+  },
+  {
+    "id": "saudi_pipeline_status",
+    "label": "Oleoducto Este-Oeste de Arabia Saudita",
+    "value": "Restarted Sep 22 at a reduced rate",
+    "color": "amber",
+    "source": "The National / OilPrice.com / Bloomberg (Sep 22, 2026)",
+    "contested": true,
+    "contestNote": "El secretario de Energía de EE. UU., Chris Wright, había dicho que la interrupción se \"mediría en días\"; funcionarios británicos y algunas fuentes de la industria citaron estimaciones de reparación de cinco a seis semanas -- la reanudación del 22 de sep, unos 11-12 días después del cierre del 10-11 de sep, quedó más cerca del planteamiento de Wright, aunque una fuente de seguridad advierte que la reanudación total podría tardar semanas más",
+    "delta": "Restarted pumping Tuesday Sep 22 after seven supertankers (14M bbl combined) loaded via Hormuz over the preceding weekend as a stopgap; one cargo was scheduled to load at Yanbu for China as flows resumed",
+    "trend": "down",
+    "lastUpdated": "2026-09-22T18:00:00Z"
+  },
+  {
+    "id": "saudi_crude_export_decline",
+    "label": "Cargas de crudo saudí frente al nivel previo a la crisis",
+    "value": "-70% (2.1-2.3M bpd, down from 7.5M bpd Jan-Feb)",
+    "color": "red",
+    "source": "Kpler (Sep 17, 2026)",
+    "contested": false,
+    "delta": "Replacement flow moving via Sohar ship-to-ship transfers and the Strait of Hormuz itself (2M+ bpd), a smaller volume via Suez/Sumed, and limited use of the much longer Cape of Good Hope route",
+    "trend": "down",
+    "lastUpdated": "2026-09-17T20:00:00Z"
+  },
+  {
+    "id": "bab_el_mandeb_transits",
+    "label": "Tránsitos diarios por Bab el-Mandeb",
+    "value": "12/day (down from 30)",
+    "color": "red",
+    "source": "The National / Euronews (Sep 10-11, 2026)",
+    "contested": false,
+    "delta": "New second chokepoint risk: Houthi capture of Yemen's Mokha port and advance toward the strait cut Red Sea vessel crossings from 30 (Wed) to 12 (Thu), narrowing the Suez/Red Sea bypass route shippers have used to avoid the closed Strait of Hormuz",
+    "deltaDetail": {
+      "value": -18,
+      "direction": "down",
+      "period": "24h"
+    },
+    "trend": "down",
+    "lastUpdated": "2026-09-11T18:02:37Z"
+  },
+  {
+    "id": "us_diesel_price",
+    "label": "Precio del diésel en EE. UU.",
+    "value": "$6.00+/gal (first time)",
+    "color": "red",
+    "source": "Rigzone / Washington Times (Sep 10-11, 2026)",
+    "contested": false,
+    "delta": "Crossed $6/gallon for the first time as the Sep 9-10 shipping-attack wave and the new Red Sea front pushed Brent toward its $108 crisis peak",
+    "trend": "up",
+    "lastUpdated": "2026-09-11T18:02:37Z"
+  },
+  {
+    "id": "fao_food_price_index",
+    "label": "Índice de precios de los alimentos de la FAO",
+    "value": "133.3",
+    "color": "red",
+    "source": "FAO (Aug 2026, released Sep 4 -- highest since late 2022)",
+    "contested": false,
+    "delta": "Up 1.9% from July's revised level and 2.5% y/y; broad-based across all five commodity groups -- sugar +11.9% m/m, cereals +2.2% m/m (highest since May 2024), dairy +2.3% m/m",
+    "deltaDetail": {
+      "value": 2.2,
+      "direction": "up",
+      "period": "30d"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-09-04T00:00:00Z"
+  },
+  {
+    "id": "hormuz_daily_transits",
+    "label": "Recuperación de las exportaciones de petróleo por Ormuz",
+    "value": "~80% of prewar export volumes restored (Sep 29)",
+    "color": "amber",
+    "source": "Reuters (Sep 29, 2026)",
+    "contested": true,
+    "contestNote": "El CENTCOM informa de más de mil millones de barriles acumulados bajo protección de paso; el seguimiento independiente sitúa los tránsitos diarios en 10-17 buques grandes por día frente a la referencia previa a la guerra de ~125 por día, lo que implica que los volúmenes podrían reflejar cargamentos individuales más ligeros o mejor programación, y no una recuperación completa del conteo de tránsitos",
+    "delta": "Exports recovered to ~80% of prewar levels by Sep 29, up from ~72% reported Sep 28; Iran's blockade capability assessed as weakening under sustained US Navy passage-protection operations",
+    "deltaDetail": {
+      "value": 80,
+      "direction": "up",
+      "period": "vs prewar"
+    },
+    "deltaNote": "La hoja de ruta de siete días de Irán condicionó cualquier reapertura a que EE. UU. levante su bloqueo naval; funcionarios estadounidenses describen a Irán como \"exhausto\" por la campaña de interdicción en curso",
+    "trend": "up",
+    "lastUpdated": "2026-09-29T02:55:24Z"
+  },
+  {
+    "id": "war_risk_insurance",
+    "label": "Seguro de riesgo de guerra (valor del casco)",
+    "value": "7.5-10% (a $100M tanker now faces $3-10M in war-risk premiums)",
+    "color": "amber",
+    "source": "Lloyd's List / Discovery Alert / Aju Press (Sep 15, 2026)",
+    "contested": false,
+    "delta": "vs 0.125-0.25% pre-crisis; container surcharges now running $1,800-3,800 per box plus an extra $1,000/container for Hormuz transits",
+    "trend": "up",
+    "lastUpdated": "2026-09-15T00:00:00Z"
+  },
+  {
+    "id": "global_growth_forecast",
+    "label": "Pronóstico de crecimiento global 2026",
+    "value": "2.5%",
+    "color": "amber",
+    "source": "World Bank (Aug 2026)",
+    "contested": true,
+    "contestNote": "El Banco Mundial advierte que el crecimiento podría caer a 1.3% en un escenario adverso de choque energético; la referencia del propio FMI es más optimista, 3.1%",
+    "delta": "-0.1pt vs January",
+    "trend": "down",
+    "lastUpdated": "2026-08-20T04:00:00Z"
+  },
+  {
+    "id": "acute_hunger_risk",
+    "label": "Personas en riesgo de hambre aguda (vinculadas al conflicto)",
+    "value": "45 million",
+    "color": "red",
+    "source": "World Food Programme (Jul 2026)",
+    "contested": true,
+    "contestNote": "Cifra específica del contagio del conflicto en Medio Oriente; el total más amplio de hambre por crisis del PMA para 2026 (318 millones) es aparte y obedece a múltiples conflictos",
+    "trend": "up",
+    "lastUpdated": "2026-08-20T04:00:00Z"
+  },
+  {
+    "id": "opec_spare_capacity_locked",
+    "label": "Capacidad excedente de la OPEP inaccesible",
+    "value": "~10 mb/d",
+    "color": "amber",
+    "source": "IEA / CNBC (May 2026)",
+    "contested": false,
+    "deltaNote": "Concentrada en Arabia Saudita y EAU, ambos dependientes de Ormuz",
+    "lastUpdated": "2026-08-20T04:00:00Z"
+  },
+  {
+    "id": "eu_fossil_import_bill",
+    "label": "Costo extra de importaciones fósiles de la UE",
+    "value": "€22bn+",
+    "color": "amber",
+    "source": "European Commission / Fortune (Apr 2026)",
+    "contested": false,
+    "deltaNote": "En un lapso de seis semanas de la crisis",
+    "trend": "up",
+    "lastUpdated": "2026-08-20T04:00:00Z"
+  }
+]

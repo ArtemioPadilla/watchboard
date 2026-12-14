@@ -1,0 +1,106 @@
+[
+  {
+    "id": "kpi-population",
+    "label": "Población (est. 2024)",
+    "value": "223 million",
+    "color": "blue",
+    "source": "World Bank / NBS 2024",
+    "contested": false,
+    "delta": "+3.2%/yr",
+    "deltaNote": "País más poblado de África; 7.º a nivel mundial",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "kpi-gdp",
+    "label": "PIB nominal (est. 2026)",
+    "value": "$395 billion",
+    "color": "green",
+    "source": "NBS Q1 2026 GDP / IMF World Economic Outlook Apr 2026",
+    "contested": false,
+    "delta": "+3.89% real growth (Q1 2026 actual); +4.1% full-year forecast",
+    "deltaNote": "La NBS publicó el PIB del 1T 2026 el 25 de mayo, que muestra un crecimiento real interanual de 3.89% (110.79 billones de nairas nominales); el sector no petrolero aportó 96% del PIB; el pronóstico del FMI para todo 2026 sigue en 4.1%",
+    "trend": "up",
+    "lastUpdated": "2026-05-25"
+  },
+  {
+    "id": "kpi-inflation",
+    "label": "Tasa de inflación (sep 2026)",
+    "value": "14.63%",
+    "color": "amber",
+    "source": "NBS Nigeria",
+    "contested": false,
+    "delta": "-0.76pp vs August (15.39%); -6.35pp vs Sep 2025 (20.98%)",
+    "deltaNote": "La NBS reportó una inflación general de 14.63% en sep de 2026; inflación de alimentos 19.59% interanual (-1.55% mensual); subyacente 12.95%",
+    "trend": "down",
+    "lastUpdated": "2026-10-15",
+    "deltaDetail": {
+      "value": -0.76,
+      "direction": "down",
+      "period": "since Aug 2026"
+    }
+  },
+  {
+    "id": "kpi-oil-production",
+    "label": "Producción de crudo (jun 2026)",
+    "value": "1.56 mbpd crude / 1.735 mbpd incl. condensate",
+    "color": "green",
+    "source": "NNPC / OPEC Monthly Report June 2026",
+    "contested": true,
+    "contestNote": "Cifras de la OPEP cuestionadas; las ONG estiman una producción menor por pérdidas por robo de petróleo superiores a 150,000 bpd",
+    "delta": "74-month high; 104% of 1.5 mbpd OPEC quota; +11% vs 2024 avg",
+    "deltaNote": "4.º mes consecutivo de aumento de la producción; el mejor día llegó a 1.89 mbpd; impulsado por la mayor seguridad de los oleoductos del delta del Níger",
+    "trend": "up",
+    "lastUpdated": "2026-07-13"
+  },
+  {
+    "id": "kpi-poverty-rate",
+    "label": "Número de personas en pobreza (2023)",
+    "value": "40.1%",
+    "color": "red",
+    "source": "World Bank Poverty & Equity Brief 2023",
+    "contested": true,
+    "contestNote": "Se cuestionan las revisiones metodológicas de la NBS; el índice de pobreza multidimensional muestra más de 65%",
+    "delta": "+4pp since 2019",
+    "deltaNote": "Efecto de la COVID-19 y de la eliminación de subsidios; ~87 millones en pobreza extrema",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "kpi-conflict-fatalities",
+    "label": "Muertes por el conflicto (est. 2025)",
+    "value": "10,600+",
+    "color": "red",
+    "source": "ACLED Nigeria / US AFRICOM / Council on Foreign Relations Nigeria Security Tracker",
+    "contested": true,
+    "contestNote": "Las cifras del gobierno son significativamente menores; ACLED contrasta varias fuentes independientes; los ataques conjuntos EE. UU.-Nigeria mataron a más de 240 combatientes del ISWAP en mayo–junio de 2026; el brote de cólera en Borno añade un saldo humanitario aparte (no incluido en la cifra del conflicto)",
+    "delta": "-13% vs 2023 peak (12,200)",
+    "deltaNote": "Violencia combinada del ISWAP/JAS, bandolerismo, conflictos entre agricultores y pastores y separatistas; un enfrentamiento fulani-kamuku del 1 de julio en Tegina, estado de Níger, mató a 48; el general de división retirado Rabe Batsari murió en cautiverio de bandidos el 13 de junio; el ISWAP continuó con ataques de sondeo en julio pese a los ataques conjuntos sostenidos de mayo",
+    "trend": "down",
+    "lastUpdated": "2026-07-11"
+  },
+  {
+    "id": "kpi-nollywood",
+    "label": "Películas de Nollywood por año",
+    "value": "2,500+",
+    "color": "green",
+    "source": "NOFiA / UNESCO Cultural Statistics 2022",
+    "contested": false,
+    "delta": "+60% vs 2010",
+    "deltaNote": "Tercera mayor industria cinematográfica del mundo por volumen; ~1 mil millones de dólares de ingresos anuales",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "kpi-naira-exchange",
+    "label": "Tipo de cambio naira/dólar (jul 2026)",
+    "value": "₦1,380/$1",
+    "color": "amber",
+    "source": "Trading Economics / CBN",
+    "contested": false,
+    "delta": "-66% vs Jan 2023 (₦460/$); +9.8% over trailing 12 months; -1.52% over trailing month",
+    "deltaNote": "La naira se debilitó moderadamente a fines de junio y principios de julio hasta ₦1,380.20 (15 de julio) tras un tramo más fuerte a principios de junio cerca de ₦1,362–1,367; aún sube casi 10% interanual mientras se mantienen las reservas y la credibilidad de las reformas",
+    "trend": "up",
+    "lastUpdated": "2026-07-16"
+  }
+]

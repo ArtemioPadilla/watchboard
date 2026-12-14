@@ -1,0 +1,125 @@
+[
+  {
+    "id": "kpi-total-killed",
+    "label": "Total estimado de muertos",
+    "value": "140+",
+    "color": "red",
+    "source": "Aggregated independent media/WHO estimates",
+    "contested": true,
+    "contestNote": "Los conteos de los gobiernos de Tailandia y Camboya difieren; las estimaciones independientes combinan las fases de julio (más de 43) y diciembre (más de 101).",
+    "trend": "stable",
+    "lastUpdated": "2026-08-20T12:00:00.000Z"
+  },
+  {
+    "id": "kpi-peak-displaced",
+    "label": "Pico de desplazamiento (dic. de 2025)",
+    "value": "644,589",
+    "color": "amber",
+    "source": "Cambodia National Committee for Disaster Management (NCDM)",
+    "contested": true,
+    "contestNote": "El pico oficial del NCDM (25-27 de dic. de 2025) es mayor que las estimaciones agregadas anteriores de Reuters/AP de más de 500,000; cerca de 85 % del total del pico había regresado a casa para cuando se elaboró el informe de situación de World Vision de julio de 2026.",
+    "delta": "20,923 still unable to return as of Jul 8, 2026",
+    "deltaNote": "Descenso gradual desde el cese al fuego del 27 de dic. de 2025",
+    "trend": "down",
+    "lastUpdated": "2026-09-19T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-still-displaced",
+    "label": "Aún sin poder regresar (jul. de 2026)",
+    "value": "20,923",
+    "color": "amber",
+    "source": "World Vision International Situation Report #25",
+    "contested": false,
+    "deltaDetail": {
+      "value": -388077,
+      "direction": "down",
+      "period": "since Jan 1, 2026"
+    },
+    "trend": "down",
+    "lastUpdated": "2026-09-19T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-ceasefire-day-count",
+    "label": "Días desde el cese al fuego del 27 de dic.",
+    "value": "268",
+    "color": "blue",
+    "source": "Watchboard calculation",
+    "contested": false,
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "2d"
+    },
+    "trend": "stable",
+    "lastUpdated": "2026-09-21T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-displaced-children",
+    "label": "Niños camboyanos desplazados que no pueden regresar",
+    "value": "6,066",
+    "color": "amber",
+    "source": "Cambodia Ministry of Information",
+    "contested": false,
+    "contestNote": "Subconjunto de los ~20,000 civiles que Camboya dice que siguen sin poder entrar a aldeas ocupadas; Tailandia rechaza la caracterización de ocupación.",
+    "trend": "stable",
+    "lastUpdated": "2026-09-09T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-fence-length-planned",
+    "label": "Longitud de valla planeada/construida",
+    "value": "8.38km planned (2 of 3 phases built)",
+    "color": "blue",
+    "source": "Khaosod English, Dec 2, 2026",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-12-10",
+    "deltaDetail": {
+      "value": 0,
+      "direction": "flat",
+      "period": "since Sep 2026"
+    }
+  },
+  {
+    "id": "kpi-bilateral-trade",
+    "label": "Valor del comercio bilateral de 2024",
+    "value": "366.7B baht (~$10B)",
+    "color": "amber",
+    "source": "ITD Thailand",
+    "contested": false,
+    "delta": "Land trade down from $1.9B to $0.9B, Q2 to Q4 2025",
+    "deltaNote": "Cierres fronterizos durante las escaladas",
+    "trend": "down",
+    "lastUpdated": "2026-08-20T12:00:00.000Z"
+  },
+  {
+    "id": "kpi-us-tariff-rate",
+    "label": "Arancel de EE. UU.",
+    "value": "19%",
+    "color": "green",
+    "source": "US Trade Representative",
+    "contested": false,
+    "delta": "Down from 36% threatened",
+    "deltaNote": "Reducido tras mantenerse el cese al fuego del 28 de jul. de 2025",
+    "trend": "down",
+    "lastUpdated": "2026-08-20T12:00:00.000Z"
+  },
+  {
+    "id": "kpi-conflict-day-count",
+    "label": "Días desde el punto crítico del 28 de mayo de 2025",
+    "value": "481",
+    "color": "red",
+    "source": "Watchboard calculation",
+    "contested": false,
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "2d"
+    },
+    "trend": "stable",
+    "lastUpdated": "2026-09-21T00:00:00.000Z",
+    "dayCounter": {
+      "from": "startDate",
+      "mode": "daysSince"
+    }
+  }
+]

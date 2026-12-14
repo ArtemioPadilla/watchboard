@@ -1,0 +1,99 @@
+[
+  {
+    "id": "russian-casualties",
+    "label": "Bajas militares rusas",
+    "value": "~1.526M+",
+    "color": "red",
+    "source": "Ukrainian General Staff / CSIS / BBC-Mediazona estimate (Sep 25, 2026)",
+    "contested": true,
+    "contestNote": "Rusia nunca ha publicado cifras oficiales de bajas. El Estado Mayor ucraniano informó de unas 1,525,570 bajas de personal totales al 25 de septiembre de 2026 (día 1,675), incluidos ~1,590 soldados muertos o heridos en las 24 horas previas. Meduza/Mediazona confirmó por nombre más de 239,354 soldados rusos muertos. The Economist (17 may): 1.1-1.5 M entre muertos y heridos. MIVD de Países Bajos (abr 2026): 1.2 M de pérdidas permanentes, más de 500,000 muertos.",
+    "delta": "+~1,590/day (Sep 24-25)",
+    "deltaNote": "Rusia atacó Kyiv con misiles balísticos y drones el 24 de sep (2 muertos, 8 heridos; dañados una maternidad y una iglesia histórica de 1906), y volvió a atacar Kyiv durante la noche del 25 de sep con una andanada masiva de drones que mató a 7 (incluidos 2 niños) e hirió a 59 en seis distritos, además de Brovary y Lutsk. Ucrania atacó la refinería de Lukoil en Perm (~1,450 km dentro de Rusia), la planta de electrónica de defensa Iskra en Uliánovsk y la planta de caucho y propelentes Voronezhsintezkauchuk en Vorónezh (25 sep); drones rusos también alcanzaron un centro médico de Zaporiyia (25 sep).",
+    "deltaDetail": { "value": 1590, "direction": "up", "period": "24h" },
+    "trend": "up",
+    "lastUpdated": "2026-09-25T19:20:00.000Z"
+  },
+  {
+    "id": "ukrainian-casualties",
+    "label": "Bajas militares ucranianas",
+    "value": "~500\u2013600K",
+    "color": "amber",
+    "source": "CSIS estimate (Jan 2026)",
+    "contested": true,
+    "contestNote": "Zelenski declaró 55,000 muertos (2026); el proyecto UALosses documentó 86,142 por nombre y más de 89,000 desaparecidos. El CSIS estima entre 100 mil y 140 mil muertos. Funcionarios occidentales (feb 2026): 250 mil–300 mil entre muertos y heridos.",
+    "trend": "up",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "civilian-casualties-un",
+    "label": "Muertes civiles verificadas (ONU)",
+    "value": "15,172+",
+    "color": "red",
+    "source": "UN OHCHR (through Jan 2026)",
+    "contested": true,
+    "contestNote": "La ONU subraya que las cifras reales son considerablemente mayores por subregistro. 2025 fue el año más mortífero para los civiles desde 2022; 31% más que en 2024.",
+    "delta": "+2,514 in 2025",
+    "deltaNote": "31% más que en 2024",
+    "trend": "up",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "territory-occupied",
+    "label": "Territorio ucraniano bajo control ruso",
+    "value": "19.26% (116,250 km\u00b2)",
+    "color": "red",
+    "source": "ISW / Ukrainian MoD (Mar 2026)",
+    "contested": true,
+    "contestNote": "Rusia anexó los óblasts de Donetsk, Lugansk, Zaporiyia y Jersón en sep de 2022, pero no controla por completo ninguno de los cuatro. Continúan los combates intensos en los sectores de Pokrovsk, Kostiantynivka y Lyman. Los avances rusos en el óblast de Zaporiyia están ya a unos 7 km de la capital provincial.",
+    "delta": "~79 sq mi gained recently",
+    "deltaNote": "Más lento que el promedio de 2025 de 171 millas cuadradas/mes; la presión de la ofensiva de primavera se intensifica",
+    "trend": "up",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "displaced-persons",
+    "label": "Ucranianos desplazados",
+    "value": "9.5M+",
+    "color": "amber",
+    "source": "UNHCR (Dec 2025)",
+    "contested": false,
+    "delta": "5.86M abroad",
+    "deltaNote": "Más 3.7 M de desplazados internos; 10.8 M necesitan asistencia humanitaria en 2026",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "frozen-russian-assets",
+    "label": "Activos estatales rusos congelados",
+    "value": "~$300B",
+    "color": "blue",
+    "source": "G7 / EU (2025)",
+    "contested": false,
+    "contestNote": "Principalmente en Euroclear, Bélgica (~210 mil millones de euros). El G7 usa los intereses (~3 mil millones de dólares/año) para respaldar un préstamo de 50 mil millones de dólares a Ucrania. La UE mantiene el congelamiento; el Tesoro de EE. UU. emitió una exención petrolera de 30 días en mar de 2026.",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "war-day-count",
+    "dayCounter": { "from": "startDate" },
+    "label": "Días de invasión a gran escala",
+    "value": "1,675",
+    "color": "amber",
+    "source": "Since Feb 24, 2022",
+    "contested": false,
+    "deltaDetail": { "value": 2, "direction": "up", "period": "48h" },
+    "trend": "up",
+    "lastUpdated": "2026-09-25T19:20:00.000Z"
+  },
+  {
+    "id": "western-aid-total",
+    "label": "Ayuda occidental total a Ucrania",
+    "value": "$250B+",
+    "color": "green",
+    "source": "Kiel Institute / US DoD (through early 2026)",
+    "contested": false,
+    "contestNote": "Incluye a EE. UU., la UE, Alemania, Reino Unido, Canadá y otros aliados. El acuerdo de minerales EE. UU.-Ucrania firmado en abr de 2025 cuenta la futura ayuda militar estadounidense como aportes al fondo. La OTAN apunta a 15 mil millones de dólares adicionales en 2026.",
+    "delta": "$61B US Apr 2024",
+    "deltaNote": "Mayor paquete individual de EE. UU.; acuerdo de minerales firmado el 30 de abr de 2025",
+    "trend": "up",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  }
+]
