@@ -10,6 +10,7 @@ import { mkdtempSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileS
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { apiDisclaimer } from '../src/lib/ai-disclosure';
+import { resolveTypeId } from '../src/lib/ontology/event-types';
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((f) => {
@@ -54,5 +55,11 @@ describe('public API disclaimer', () => {
     const trackers = JSON.parse(readFileSync(join(dir, 'public', 'api', 'v1', 'trackers.json'), 'utf8'));
     expect(trackers.count).toBe(1);
     expect(trackers.trackers[0].slug).toBe('test-tracker');
+    // ON-01: events keep the raw `type` and gain its vocabulary `typeId`.
+    const events = JSON.parse(readFileSync(join(dir, 'public', 'api', 'v1', 'events', 'test-tracker.json'), 'utf8'));
+    expect(events.events[0]).toMatchObject({ type: 'military', typeId: resolveTypeId('military') });
+    expect(events.events[0].typeId).not.toBe('other');
+    const search = JSON.parse(readFileSync(join(dir, 'public', 'api', 'v1', 'search-index.json'), 'utf8'));
+    expect(search.events[0].typeId).toBe(events.events[0].typeId);
   }, 60_000);
 });
