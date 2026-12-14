@@ -17,6 +17,7 @@ import type { TrackerConfig } from '../../../lib/tracker-config';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import { jsonLd } from '../../../lib/json-ld';
 import { ogEventCutoff, eventOgImageUrl } from '../../../lib/og-event-policy';
+import { eventTypeBadge as typeBadge } from '../../../lib/ontology/event-types';
 
 export function getStaticPaths() {
   const trackers = loadAllTrackers().filter(t => t.status !== 'draft');
@@ -105,6 +106,10 @@ const typeColors: Record<string, string> = {
   investigation: 'var(--accent-blue)',
 };
 const typeBadgeColor = typeColors[event.type] || 'var(--text-muted)';
+
+// ON-01: the badge shows the normalised vocabulary group; the raw `type`
+// text stays in the tooltip (see eventTypeBadge).
+const eventTypeBadge = typeBadge(event.type, 'en');
 
 // Confidence badge
 const confidenceColors: Record<string, string> = {
@@ -220,8 +225,8 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
         {/* Header */}
         <header class="event-header">
           <div class="event-badges">
-            <span class="type-badge" style={`--badge-color: ${typeBadgeColor}`}>
-              {event.type}
+            <span class="type-badge" style={`--badge-color: ${typeBadgeColor}`} title={eventTypeBadge.title} data-type-id={eventTypeBadge.id}>
+              {eventTypeBadge.text}
             </span>
             {event.confidence && (
               <span class="confidence-badge" style={`--badge-color: ${confidenceColor}`}>
@@ -355,8 +360,8 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
                 <a href={adjUrl} class="adjacent-event">
                   <time datetime={adj.resolvedDate}>{adjDisplay}</time>
                   <span class="adjacent-title">{adj.title}</span>
-                  <span class={`adjacent-type`} style={`--badge-color: ${typeColors[adj.type] || 'var(--text-muted)'}`}>
-                    {adj.type}
+                  <span class={`adjacent-type`} style={`--badge-color: ${typeColors[adj.type] || 'var(--text-muted)'}`} title={typeBadge(adj.type, 'en').title} data-type-id={typeBadge(adj.type, 'en').id}>
+                    {typeBadge(adj.type, 'en').text}
                   </span>
                 </a>
               );
@@ -383,8 +388,8 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
                 <a href={adjUrl} class="adjacent-event">
                   <time datetime={adj.resolvedDate}>{adjDisplay}</time>
                   <span class="adjacent-title">{adj.title}</span>
-                  <span class={`adjacent-type`} style={`--badge-color: ${typeColors[adj.type] || 'var(--text-muted)'}`}>
-                    {adj.type}
+                  <span class={`adjacent-type`} style={`--badge-color: ${typeColors[adj.type] || 'var(--text-muted)'}`} title={typeBadge(adj.type, 'en').title} data-type-id={typeBadge(adj.type, 'en').id}>
+                    {typeBadge(adj.type, 'en').text}
                   </span>
                 </a>
               );

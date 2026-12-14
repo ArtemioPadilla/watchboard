@@ -206,7 +206,7 @@ Args:
 
 Returns:
   { tracker, total, returned, truncated, hint?,
-    events: [{ id, date, year, title, type, detail, sources: [{ name, tier, pole }], media?: [...] }] }
+    events: [{ id, date, year, title, type, typeId, detail, sources: [{ name, tier, pole }], media?: [...] }] }
 
 Examples:
   - "Latest 10 events from Gaza" → slug="gaza-war", limit=10
@@ -316,7 +316,7 @@ Args:
 
 Returns:
   { query, tracker, total, returned, truncated, hint?,
-    results: [{ id, date, year, title, type, detail, tracker, sources: [...], media?: [...] }] }
+    results: [{ id, date, year, title, type, typeId, detail, tracker, sources: [...], media?: [...] }] }
   The search stops at limit, so total is at most limit, not every match in the archive.
 
 Examples:

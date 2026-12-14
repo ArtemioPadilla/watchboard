@@ -95,7 +95,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `DECIDER_PREFILTER_BUDGET_S` | CI scripts | `scripts/decider/prefilter.ts` |
 | `DECIDER_REVISION` | CI scripts | `scripts/decider-shadow.ts`, `scripts/decider/prefilter.ts` |
 | `DECIDER_SERVE_OUTCOME` | CI scripts | `scripts/decider/prefilter.ts` |
-| `DECIDER_URL` | CI scripts | `scripts/decider-shadow.ts`, `scripts/decider/prefilter.ts`, `scripts/ontology/assign-topics.ts` |
+| `DECIDER_URL` | CI scripts | `scripts/decider-shadow.ts`, `scripts/decider/prefilter.ts`, `scripts/ontology/assign-topics.ts`, `scripts/ontology/map-event-types.ts` |
 | `ELEVENLABS_API_KEY` | CI scripts | `scripts/narrate-elevenlabs.ts` |
 | `ELEVENLABS_MODEL_ID` | CI scripts | `scripts/narrate-elevenlabs.ts` |
 | `ELEVENLABS_VOICE_EN` | CI scripts | `scripts/narrate-elevenlabs.ts` |
