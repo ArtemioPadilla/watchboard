@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T16:44:49.531Z",
+  "lastPruned": "2026-12-14T16:57:04.587Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -102721,6 +102721,97 @@
       "decision": "discard",
       "reason": "matched mexico-us-conflict on a single token — no substance (score 0.26)",
       "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T16:57:04.541Z",
+      "candidate": {
+        "title": "All the Celebs Who Were Spotted at Taylor Swift’s NYC Birthday Party - Yahoo News Singapore",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFA0a2k3c1NNWVBhRkp0TkR2dTdHdFl6ZjZGXzdxRzl3dnh1MFI2aW8tOU9hdGdUbEFnNUtxTXJFMElXNjZXRnQwcE5DS21FcVhNbFA3ZHc4a3huQ29KYVFJajVPOUxYcHJvZ1NwS19pbGtwQXpqQkxKbUxjakhCZw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T12:23:50.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 1.36,
+          "lon": 103.82,
+          "place": "Singapore",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched covid-pandemic on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T16:57:04.542Z",
+      "candidate": {
+        "title": "Alertan: Bajará mañana temperatura; pronostican -1ºC - Tiempo La Noticia Digital",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQNTdYZnZsa2Jfd2hZWm00N2lGSDJpVXMxdFQ3ajVxbjhhWEJuVnEzTW4zMnpZZFgyYkNBd1VtbWhfaWtJZlhXbE15Q1RPcnhMczdBa3pORE1Da0ZZWGVvOTJxczBPcjg4STNTTk9CamNTRFR0RE1fb0RJbzJlTm41RHpzcXFVdWNIR20ybENDV1VWalNvb3c5Z1R0dlVGN0lTQjZrSkN3?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T01:50:25.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched digital-inclusion on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T16:57:04.544Z",
+      "candidate": {
+        "title": "Sterling dips as Bank of England comes into focus reut.rs/4D8efK3",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nfey5nop2o",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T16:50:13.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T16:57:04.545Z",
+      "candidate": {
+        "title": "Stanley Black & Decker flags employees' retirement plan blackout tied to Principal outage reut.rs/4jEFQe9",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nf3zntkv2o",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T16:45:12.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched philippines-disasters-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T16:57:04.546Z",
+      "candidate": {
+        "title": "JUST IN - Microsoft is investigating a network-level Microsoft 365 outage  READ:  https://insiderpaper.com/microsoft-is-investigating-a-network-level-microsoft-365-outage/   Follow  @InsiderPaper  for more news",
+        "url": "https://t.me/insiderpaper/46524",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-14T16:45:17.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "telegram",
+        "sourceTier": 3
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
       "model": null,
       "scanType": "light"
     }
