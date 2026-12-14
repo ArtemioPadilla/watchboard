@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T18:36:58.210Z",
+  "lastPruned": "2026-12-14T18:50:08.766Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -105623,6 +105623,172 @@
       "decision": "discard",
       "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
       "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:50:08.720Z",
+      "candidate": {
+        "title": "Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'",
+        "url": "https://www.bbc.co.uk/news/articles/cwe9kepe14mdo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-14T18:17:42.000Z",
+        "matchedTracker": "ukraine",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 48.4,
+          "lon": 31.2,
+          "place": "Ukraine",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan posted directly; bluesky sent + queued for heavy scan (score 0.95)",
+      "confidence": 0.953,
+      "model": null,
+      "scanType": "light",
+      "alertedAt": "2026-12-14T18:50:07.857Z"
+    },
+    {
+      "timestamp": "2026-12-14T18:50:08.722Z",
+      "candidate": {
+        "title": "UK Leader Burnham Says He Would Call Out Putin Over Ukraine at G20 - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPeWRsaEdVaENGQV9rRTE2ZWJ4TTBnTG5MZ1hLUnJ3RGdKVUFMbGU0VnVfUDg1UnEyTDk1Q2daaC1hbWJ2dFp1a2dOYU9NeE0zWDRuUWxmYTVFcWJaRVdnaUNqVGdVY2sxWmF3VUdoU3RqZGFKc24xLTlzOW5mRE5DQTJpOUR5UFRnbWFjcXJYZUY?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T14:04:20.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 48.4,
+          "lon": 31.2,
+          "place": "Ukraine",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched russia on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:50:08.723Z",
+      "candidate": {
+        "title": "iOS 27.3 Brings Four Handy New Features To Apple's iPhone Duo - SlashGear",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1rTEIweUZ4X2ktNWZWaXQyQmc3RHZhXzdTQjNwamRkc3NFU0FFQVdzOV9Na3h4dUx5NkRCZ2p0aTRDbmRCLVBZOW9UaFROdTU4R0tUZXYwTXl2cW5ZOVhGcjV2NXBZZml2Qlk4UVVmVVAzbGNuTFE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T21:45:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:50:08.725Z",
+      "candidate": {
+        "title": "This iPhone app re-creates the iPod — and turns the Duo into an iTunes library - TechCrunch",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPOU1PdFJnMTJ0UUpCYnlndnloVzVVSGlPVS1saVJPQURvWmpzUnVUX29HS18xcDU4aDJoMmZ1bVlZNlJ3OENSLUJPdFN2TVFDam9fRExWS3l5aTVKX3FUVHRDY0VSbDBqTG03eEoyQ3UydUtmWG1TUDlIMTlyMUVEdEszM3R4R3R0NTdLTVdrVktROXdZWjVpU1Rxbm9Ucm0wRTZLTDRfYUVidC1tUmpF?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T16:21:38.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:50:08.726Z",
+      "candidate": {
+        "title": "‘The Lord Of The Rings: Hunt For Gollum’ Trailer: Kate Winslet, Anya Taylor-Joy & More Are On A Quest - Deadline",
+        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPamdVRGNZdDFGNDBQODBJc25JdF9xeFNzTExfNmYwV1FlcWNlZGtRX2gwM3NsME5vSjg1RWVMYTlpMDZpYmhBaDhQbXk3MU51RmZvOTJReVo2Q0xGRl9sd01nRUpuajZqVzVXVDVtRXNNczZXOEw5R2sxU0RLemxjZ05CSDMyRC1pbkE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T17:03:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:50:08.726Z",
+      "candidate": {
+        "title": "Solicitud de ASF para congelar cuentas de Samuel García no obedece a intenciones electorales: Rosa Icela Rodríguez - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQTDdBeWtSMXRDcUpMWktNb3NpNzU1emdDajRfd0VCNWFSOVhoTDNmazJkeVRCMDg0OTl4bXhtaVlwbmEzOEFjemFvNy0yNzNqcGF0cm5uenQybzBfTXhFTnRtRnhDbWZadHY4Q2tfYWRBVUJNd3FVOXNsYTNOMXhGVzdVV3ZwSDNxaFRQOV9KZ0hoNWN6UER6Qm43b1ZmWHdZRVlkVWFJdmVjMHBRbDFqWVBCdkZnSzE2YXAzb2VWcS1CSmI2ZkdxampJY0lYMlRMR1pZT2h2WG9rb1ZjRW0xc1pKSTM0cER1UDk0cUk1NVNpcWs?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T15:29:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:50:08.727Z",
+      "candidate": {
+        "title": "Justin Timberlake responde a Britney Spears y rechaza disculparse por su pasado - EstiloDF",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVHRQbUtNcDRXZjhsazVibkxMRjFpVEVYT3pWQ3BPYVVoVjktT29ZNUFadGh1eGNtd2lST3BzUW1jd21LeFZLMWVaVU9UTThIeGI5Wi1pQzZSVWp1OV9RZE5ERDRMTGVXVEpoenp3ZXBUNHBORXNsRDhhUnpfUE02cWZqZDFTZDRXLTd1Y1E1VGExRlBmRVNPbVhkMzdhNGh6bV9qeTlIaw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T02:11:19.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:50:08.727Z",
+      "candidate": {
+        "title": "Boeing shares slide as GE engine fix raises fresh 777X delay fears reut.rs/4lPRcx6",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nlsjm4dr2o",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T18:45:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:50:08.727Z",
+      "candidate": {
+        "title": "J&J names CFO Joe Wolk as vice chairman, medtech chief retires reut.rs/3Y6nyKg",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nljqdxgm2g",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T18:40:15.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
       "model": null,
       "scanType": "light"
     }

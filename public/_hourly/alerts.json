@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-14T18:36:58.324Z",
+  "generated": "2026-12-14T18:50:08.863Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261214185008-www-bbc-co-uk-news-articles-cwe9kepe14mdo-at-medium-RSS-at-c",
+      "timestamp": "2026-12-14T18:50:08.720Z",
+      "tracker": "ukraine",
+      "title": "Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'",
+      "url": "https://www.bbc.co.uk/news/articles/cwe9kepe14mdo?at_medium=RSS&at_campaign=rss",
+      "source": "bbc",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "light",
+      "geo": {
+        "lat": 48.4,
+        "lon": 31.2,
+        "place": "Ukraine",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261214174325-t-me-insiderpaper-46528",
       "timestamp": "2026-12-14T17:43:25.928Z",
@@ -960,26 +980,6 @@
       "feedOrigin": "rss",
       "scanType": "heavy",
       "resolved": true
-    },
-    {
-      "id": "20261213211702-news-google-com-rss-articles-CBMitAFBVV95cUxQaDhXWnh2X2YxR0Z",
-      "timestamp": "2026-12-13T21:17:02.615Z",
-      "tracker": "israel-palestine",
-      "title": "Israel seeks diplomatic reset with the West under Eisenkot, but continues Gaza strikes - NBC News",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaDhXWnh2X2YxR0ZvMUUxb1ZMd1JCd0psUDdCLTdFamVDay1RRW1jUHk2WnBuVlphaGplRXl6YWViTUJWWHFnZFAwelMzSDM4Zy1HZnRkRFlvYjZLMTZSN25lakRTLVdhWkNKTmVMbHpwZ2l2YkxnUDgwZmxEUUN3VnlMRTItUVh0Umt6dzlmZTZIb2w4dWVrNEg5U292TmtNZFRONlgxMXFhREVmenpBa09vTUs?oc=5",
-      "source": "google-news-en",
-      "sourceTier": 2,
-      "score": 0.954,
-      "severity": "critical",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "light",
-      "geo": {
-        "lat": 31,
-        "lon": 34.9,
-        "place": "Israel",
-        "method": "gazetteer"
-      }
     }
   ]
 }
