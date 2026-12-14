@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T16:21:33.103Z",
+  "lastPruned": "2026-12-14T16:34:34.373Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -102396,6 +102396,200 @@
       "decision": "discard",
       "reason": "low score (0.24)",
       "confidence": 0.23616666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T16:34:34.321Z",
+      "candidate": {
+        "title": "Russia confirms Christmas and New Year ceasefires in Ukraine",
+        "url": "https://www.bbc.co.uk/news/articles/ckq6e3jy6gv5o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-14T16:23:19.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched russia on a single token — no substance (score 0.28)",
+      "confidence": 0.28454583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T16:34:34.323Z",
+      "candidate": {
+        "title": "Russia announces 3 holiday ceasefires in Ukraine, warning it will respond if Kyiv fights on - AP News",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPSVdpRzFIWFd4ZGZKNDFaeE10WGR2djlvZDYyWlhEdkVnT2hhdTF3RG5uMFJnMDA0YU1QZ1k4cXNKU0xYVTAxbHIzZEJzeTFJQV9qVFAxSk1ad21xREpvNjFBejVHZXhFNUtJaGktRWY1eDFMV3ZXQjJ4OHFOak1FbHc2MHBqUHZTX29FdTlfQzFka0pvczFPS3VLa2F6ZXVvZmI2elExWDY?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T14:31:00.000Z",
+        "matchedTracker": "ukraine",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 50.45,
+          "lon": 30.52,
+          "place": "Kyiv",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.55)",
+      "confidence": 0.5483791666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T16:34:34.324Z",
+      "candidate": {
+        "title": "Nothing Ear (Note) Review: Great Case, Unfinished Software - Engadget",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5SMXJyRUJlY0dZcWI5WklXZHFSZW5qVzRWUmhDUzBiRkUyZ1JwXzlOaXNUTG11T2tteUlMSEJaMktaV1Nudmk4VzV1N08yMlBUOFJpMWJOTjhjZElWV0NraUZBNUM2ZzBF?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T15:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ayotzinapa on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T16:34:34.326Z",
+      "candidate": {
+        "title": "Sheinbaum arriba a la sede del G20; descartada reunión con Trump - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeFpNQjlGTm0wSThyX3J6VFdoeld1QmViOHUzUjF6LWZkdkZKOS14bGhwZGpPclM5NVhKcTRpRW95aXBCclNBZ2lYeXZ6aTNONWZJcUVfNE1XdTV4eER5X3ZEUmJEOGFCVGM0VXU0YnUwNVVsVzM5YVVPaHZHNmFzTGtZb0NuUnlQOXVTYnZ6SjVMWWQ0a3Z0ZzI1ZGtCR1VDeDNTU3N1TTFEd0VsVDNSMUNCSHJMQnhkUHc?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T15:11:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.28)",
+      "confidence": 0.28454583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T16:34:34.327Z",
+      "candidate": {
+        "title": "Desabasto de tomate en el país provoca precios de “locura” para el consumidor en Sinaloa: Aarc - Línea Directa Portal",
+        "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPaElhMnRfS3BJVDJyU0p2WnVyNTRXak1xRVM2dmRPUTlfOHZUOXM0QXBKSDJlZG0xSlRiRnU0M3RXWE1IclpCS2hNQko3UXZTT3RxU0g2OFZ1RWFhZFV0a0Z4ODBfRDJfOUhka1RtTHlXVmFNd2pBTmNRcGd5dVdldE5ldEc0dEEtQ2FrWl81X3lQYmY0Y01GRVZnYURmVElaNDlyTGo5c21KVWFSalpVNG9IdlhNdTlqNWJaVnk2RkR1YVhEdzktb3JGUXZwX1BSRW5sRE1iX2pRNS16bjJwZ05DRkc?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T21:22:20.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 25.5,
+          "lon": -107.4,
+          "place": "Sinaloa",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched sinaloa-fragmentation on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T16:34:34.328Z",
+      "candidate": {
+        "title": "UK sets out regulatory plan for approving personalised cancer therapies reut.rs/4jNOnLX",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ndxzrtz52s",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T16:25:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched cancer-breakthroughs on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T16:34:34.329Z",
+      "candidate": {
+        "title": "Sudanese military says drones were launched by the paramilitary Rapid Support Forces from Ethiopian territory.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4neay2ask24",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-14T16:30:04.624Z",
+        "matchedTracker": "ethiopia-conflict",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T16:34:34.330Z",
+      "candidate": {
+        "title": "JUST IN - President Trump at G20:   We will  sell all of you oil   Follow  @InsiderPaper  for more news",
+        "url": "https://t.me/insiderpaper/46523",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-14T16:32:53.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "telegram",
+        "sourceTier": 3
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.25)",
+      "confidence": 0.25380416666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T16:34:34.330Z",
+      "candidate": {
+        "title": "BREAKING: Trump at G20 says Ukraine and Russia  want to make a deal",
+        "url": "https://t.me/insiderpaper/46522",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-14T16:31:32.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched russia on a single token — no substance (score 0.25)",
+      "confidence": 0.25480416666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T16:34:34.332Z",
+      "candidate": {
+        "title": "JUST IN - Trump-hosted G20 summit opens, leaders gather for family photo  Follow  @InsiderPaper  for more news",
+        "url": "https://t.me/insiderpaper/46521",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-14T16:25:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "telegram",
+        "sourceTier": 3
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0176375,
       "model": null,
       "scanType": "light"
     }
