@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { TrackerTopicsSchema } from './ontology/topics';
 
 // ── Camera preset ──
 const CameraPresetSchema = z.object({
@@ -167,7 +168,11 @@ export const TrackerConfigSchema = z.object({
   // Taxonomy
   domain: DomainSchema.optional(),
   region: RegionSchema.optional(),
+  // Free tags: kept, the light scan's keyword index reads them.
   tags: z.array(z.string()).optional(),
+  // 2–6 ids from the topic vocabulary (ontology/topics.json, ON-03),
+  // written by scripts/ontology/assign-topics.ts.
+  topics: TrackerTopicsSchema.optional(),
   series: SeriesSchema.optional(),
   related: z.array(RelatedTrackerSchema).optional(),
   country: z.string().optional(),
