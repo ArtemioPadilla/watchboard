@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T23:18:00.184Z",
+  "lastPruned": "2026-12-14T23:30:35.750Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -112910,6 +112910,155 @@
       "decision": "discard",
       "reason": "matched iran-conflict on a single token — no substance (score 0.26)",
       "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T23:30:35.685Z",
+      "candidate": {
+        "title": "Putin tells the G20 that Russia is open to peace with Ukraine, but European leaders hit back hard - AP News",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVGxBdkxDbTFSaGg5OE5aQndlY3NBbjRlTkhnT1A3U0N0R184MXlmUWVqaXZnQWwzcEhZa0haVDkwcFF4ZFNiZHZVVmo3Qm8xdExKNS1Udl9Zd3I4d0VabTYyVldmZmZ6aHFlbk0yYU9MYVpuSDVwODY1TEJ5R1N2X0ZrTDhWc0xwZ3Bfa18zdm42QTI3cWxTRlVGVHpuV25oUTBB?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T20:09:00.000Z",
+        "matchedTracker": "russia",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.55)",
+      "confidence": 0.5483791666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T23:30:35.687Z",
+      "candidate": {
+        "title": "Oracle: Fiscal Q2 Earnings Snapshot - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQd3ZHNVN5UDRnS3k3V1N1eUdMdXF4LVh5U0Rrd1haVnpocHRScXJpREJBUXpMUFBTY1Z3QWtLRER1dnZ2QjRuQjNxS0lVemNVN1FJcFhlUVZoTUhWU2NSLTJsWVR1OHhRMlp3dlhpQzhjem41c0lINVdNQTlQOTNnQTRXVDl5akdhQkp1UEI3azRBejZodHFWX3pfM0tXelA1?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T21:49:27.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T23:30:35.690Z",
+      "candidate": {
+        "title": "Anthropic’s Dario Amodei warns of ‘snowball effect’ in AI advancing beyond human control - New York Post",
+        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNU09RRmtXZGprZTV6UXd0NGt2YmRsWXhlZkktcEtmRUN0RWNuS3VpeG5HcnpWajF5X3dCM2JpWXNoaWhjaVJ6bV9uT0phU3ByVDF5T3B0WXcxUDRDZmIxeWlHS1oxSmVnRFlJTFhmWGk3U3UwRGdtLW1tejVzT1RIWTVKRTdwSmVrUUx5LW12cVA3NVd4WkE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T19:36:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched chile-allende-pinochet on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T23:30:35.691Z",
+      "candidate": {
+        "title": "Iran issues orders aimed at breaking the US naval blockade, top security official says reut.rs/4AHfRbS",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4o3qlb3jz2g",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T23:30:24.000Z",
+        "matchedTracker": "iran-conflict",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.32,
+          "lon": 48.67,
+          "place": "Iran",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T23:30:35.693Z",
+      "candidate": {
+        "title": "EU lawmakers back including British EVs, Asian auto parts as 'Made in Europe' reut.rs/4D9dWP9",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4o3gzxqhk2a",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T23:25:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched europe-climate-crisis-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T23:30:35.693Z",
+      "candidate": {
+        "title": "What are the powers of Israel’s new October 7 commission? https://aje.news/nr2vnx",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4o3pziqor2h",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-14T23:30:05.805Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched october-7-attack on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T23:30:35.694Z",
+      "candidate": {
+        "title": "JUST IN - Whistleblower says a  widespread  CIA and ODNI pressure campaign kept intelligence on China s 2020 election interference from Congress.  Read here:  https://www.disclose.tv/id/1uhjft764h/    @disclosetv",
+        "url": "https://t.me/disclosetv/22417",
+        "source": "tg:disclosetv",
+        "timestamp": "2026-12-14T23:18:55.000Z",
+        "matchedTracker": "uap-disclosure",
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.47)",
+      "confidence": 0.4723333333333333,
       "model": null,
       "scanType": "light"
     }
