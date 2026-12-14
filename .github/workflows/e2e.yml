@@ -34,6 +34,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # packages.microsoft.com answers 403 to the runner now and then, and one
+      # failing apt source fails `--with-deps` outright (seen on #588 and #603).
+      # Chromium's system deps come from the Ubuntu archive; drop that source.
+      - name: Drop the runner's Microsoft apt source
+        run: grep -l packages.microsoft.com /etc/apt/sources.list.d/* 2>/dev/null | xargs -r sudo rm -f
       - run: npx playwright install --with-deps chromium
       - name: Generate the static API (public/api/v1, read by the activity spec)
         run: npm run generate-api
@@ -76,6 +81,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # packages.microsoft.com answers 403 to the runner now and then, and one
+      # failing apt source fails `--with-deps` outright (seen on #588 and #603).
+      # Chromium's system deps come from the Ubuntu archive; drop that source.
+      - name: Drop the runner's Microsoft apt source
+        run: grep -l packages.microsoft.com /etc/apt/sources.list.d/* 2>/dev/null | xargs -r sudo rm -f
       - run: npx playwright install --with-deps chromium
 
       - name: Build with a sampled OG endpoint
