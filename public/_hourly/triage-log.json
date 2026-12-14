@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T15:20:02.925Z",
+  "lastPruned": "2026-12-14T15:34:31.970Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -101464,6 +101464,297 @@
       "decision": "discard",
       "reason": "low score (0.02)",
       "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:34:31.894Z",
+      "candidate": {
+        "title": "G20 summit live: Trump hosts world leaders in Miami for talks on trade, AI and Ukraine - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWHFUTWh6eXZSSU83emxTbDRzblBhUWs2XzUyNC12ZkhJbmhIRU9WeF9FVzRVUTh4THd4SHAzSUxqZ2hjeEpBTnUtYWg2Z3RkZkFUbmp5ZEFFS3F1NE5xWkdKNUlvemNyRzBFcU1DWlllU09xZ1A5S2liTE5Id1ZlcC1PT2tsYl9waW5LS2RlajNMRm9FWDZ5M2M4Mi1JNERPRnNydllqdVN4bkNxQzJIcQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T15:08:24.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 48.4,
+          "lon": 31.2,
+          "place": "Ukraine",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched september-11 on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:34:31.896Z",
+      "candidate": {
+        "title": "Entire Oklahoma police force resigns after outrage over 70-year-old woman’s arrest - The Guardian",
+        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQdUZfQjhkWTFmeWg1RHZVTzQ3Z2FDRWludVhyUzh4MTdFY041UDVQbFNJQm9oa1liUlROMlQ0cWtGaVZxVktrTVg5ZmdyQmJub3ZxVnlGRzk5Z1ZzM3JpbUZXbjRtSWx0a2tISFRmWEhMSVAzS3hNblRpNXoxRGNUYktfUVUyblBfU1E?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T14:25:00.000Z",
+        "matchedTracker": "papua-riots-2026",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.47,
+          "lon": -97.51,
+          "place": "Oklahoma",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:34:31.899Z",
+      "candidate": {
+        "title": "Lisa Cook, Fed Governor Targeted by Trump, to Face Fresh Scrutiny in Closed-Door Hearing - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBmUThya0s5VDZZZjNRaC1pb2JvbUdHTkp4SmxhTzhsbXBKOXFiRE80UlQxNHRraThxcUt0cDUyY1lzOXd6T2c2ckEwaWhEejE4eXJPRElJb093ZnN5NGptMGpNOWJUSDV2UWJxbDk3bFVMQy1XU180Tkxn?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T13:49:40.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.71,
+          "lon": -74.01,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched global-recession-risk on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:34:31.900Z",
+      "candidate": {
+        "title": "Stock market today: Dow, S&P 500, Nasdaq edge higher with Oracle earnings, AI trade in focus - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQUUV0M2x2aEdiNnhVdGFXeGRvXzhyYndMcW5uVDI5NTJVdlU1NWxwOUdmaTR5SVZtcFZUeG95WVFldlVYSGNJOXBDeTdaVU5uX1plYXVKcEc1N1pPVVczRGh6OWdSdFpKRl84SFFFVXlyY1h5NmFobDRoYmhpbkFsZ0Y3RldyaFByQnhMWk00MWNvbkR3N2dULWlNVjZna2x5a3BqQUkwX1R4WkNrSl9MaEh5MXg4aG9QUUE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T15:23:02.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched global-recession-risk on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:34:31.901Z",
+      "candidate": {
+        "title": "Galaxy S27 Pro might be Samsung's next big flop and I've got the numbers to prove it - PhoneArena",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQcnNES0RMNWRPM2RxRjlNdHpaWGFUWUQ3djM4ajlubGFlS1NZWlpKRGY1TDUydU02TGwtdEJLcnRYeU1WVFRHd3VyQ3ZJVm45a0xHNUktOW91TS1XdDZaR0FWdkZzSUZjeC1mQnlpVFJIMnFXbnQxdDRVa2pDWTI1RlY4d3lublF1WnZjQTdONzc?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T11:30:58.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched south-korea on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:34:31.902Z",
+      "candidate": {
+        "title": "Taylor Swift Steps Out in Ice-Blue Minidress to Celebrate Her 37th Birthday with Karlie Kloss, Lena Dunham and More - Yahoo News UK",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBzZTlFamxTaF95RUVUSk9BYm4zb09VOTNwYWI3TjdBMG5hSGVaUXBuQURfOXU3cjVNRGdGZ0FtbkQtcEIyd29TbnNqeUJJWDRNMndQX1ZiX1BXYV9UOUIyaUpqUmJpWUFRLWgzajlIaF9yZ2VJR1Fr?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T12:22:27.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched artemis-2 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:34:31.903Z",
+      "candidate": {
+        "title": "Cimbra a campañas caso contra Samuel - El Norte",
+        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5BMWMzeTFPZ2lDYTBRZzVHM3BwMUs3S0NQSjgzN09FamtLR1F2VTRwd29hUng1cXVlOVhtaXdNOTQ1Y0NobWNmXzFHODh0dmFpUUZrd2hrR3c1eXhGNkN1a3RlTHJHaXhER0FqeHhxV2M2VU5sQ2c5bWp3?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T11:01:16.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:34:31.905Z",
+      "candidate": {
+        "title": "Estos tres líderes latinoamericanos participan del G20. Son muy diferentes, pero tienen un objetivo en común - CNN en Español",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWUtRZTF4MXUyeHd4VEZDb3lQS2h3N3BUUnFqVnlDaEtGSkhiWFpZTUdFUml3dmVzc3dBZV9NVWZQNGtnZmZzRTRBS2ZvZjludE5wLXQtVV9Xc2t2eC15eTJjUnZnc1oza2x2TTB5WDN5X3ZzNk1vRFY0WDdYb3R6Qk9hYVdCa0EtbzBIVUJ5bWVUdWltUkNGOEJwU1JxRHBy?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T11:47:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched tlatelolco-1968 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:34:31.906Z",
+      "candidate": {
+        "title": "QatarEnergy to cut gas supply to Petronet by a third in 2027 reut.rs/3XBn8vq",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nawfzz522o",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T15:30:29.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched hormuz-food-security-crisis on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:34:31.907Z",
+      "candidate": {
+        "title": "UK stocks edge higher with financials and energy lift reut.rs/49Xr8ZQ",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4namrllmk23",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T15:25:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:34:31.908Z",
+      "candidate": {
+        "title": "🔊 Netanyahu vows 'we've only just begun' as street protests against the new prime minister turn violent. Gadi Eisenkot gets to work regardless. Find out more on the Reuters World News podcast reut.rs/4jFhHEb",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nalb6lb22l",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T15:24:15.178Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched crispr-gene-therapy on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:34:31.910Z",
+      "candidate": {
+        "title": "World leaders are meeting at President Trump's Doral golf resort in Florida for the G20 summit. Here's what to watch over the next two days reut.rs/3Wml1Lz",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4najz4qpc2l",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T15:23:33.178Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 27.77,
+          "lon": -81.69,
+          "place": "Florida",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:34:31.911Z",
+      "candidate": {
+        "title": "BREAKING: The Supreme Court declined to hear challenges to laws in Texas and Louisiana requiring public schools to display the Ten Commandments.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4nai6dua42x",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-14T15:22:31.000Z",
+        "matchedTracker": "united-states",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.4,
+          "lon": -99.9,
+          "place": "Texas",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:34:31.911Z",
+      "candidate": {
+        "title": "Relatives gather near the coal mine as anger and anxiety grow with no contact 24 hours after the explosion.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4navowus32l",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-14T15:30:05.057Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:34:31.912Z",
+      "candidate": {
+        "title": "France can ban under 15s from social media, EU says  READ:  https://insiderpaper.com/france-can-ban-under-15s-from-social-media-eu-says/   Follow  @InsiderPaper  for more news",
+        "url": "https://t.me/insiderpaper/46517",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-14T15:27:08.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": 46.2,
+          "lon": 2.2,
+          "place": "France",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.24)",
+      "confidence": 0.23716666666666666,
       "model": null,
       "scanType": "light"
     }
