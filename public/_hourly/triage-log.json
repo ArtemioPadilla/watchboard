@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T03:59:36.356Z",
+  "lastPruned": "2026-12-14T04:24:06.367Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -89574,6 +89574,229 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-14T04:24:06.304Z",
+      "candidate": {
+        "title": "Rare Earth Shortages Raise the Stakes for Trump’s Meeting With Xi - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1aRlU2aGRUeng5b1d5VzhKd2d1WlRQdDh4VGMtd1VZdVJwdFoydWNOR0FDc2RkN1VORGVnLUVqRkkwNmhxbkUwYlBPT0dOZXBfem90OUZhZjluMzh2M1NFTng2YXczVGpGZ3JxZFJRVXhXWlBCMF93NQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T22:40:07.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T04:24:06.305Z",
+      "candidate": {
+        "title": "In 2027, Apple could launch smart glasses and so many iPhones - TechCrunch",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQT2lwN0FGd0dseUlLYTF6SVNtazFBX1JOeW13SlBNaU05MXZjcnZiR1hGVnhrc1hkQmtrakp2eGExNDdrc056d0xtbW92V3JCVlozdTZTZDdLMU9iVEJ0Zk1WZUJ3eHZjbmhDSkdZY0NXMTBVRVU1T0hib1dKXzFDLXBRb2dyRWJNdUp3RE9iMmkySTV0UlIzQk4wQ3Fkdw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T21:51:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched spacex-history on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T04:24:06.308Z",
+      "candidate": {
+        "title": "Jake Reiner Speaks Out on Deaths of Parents Rob and Michele One Year Later, Says ‘There Was No Argument’ With Brother Nick at Conan O’Brien Party - Variety",
+        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOcHBWTUluUEZjM0Z5T25OWjZ1ak41bjBIc0pCb3NGT2FTdUhXTzhRNTB4VFNHNWZwSnNOTEdReVdLMmZXek1aSTZFX1FkcjFmVWxKRzExdUFhcUd6cUZ1a0lpWFNZa0UyYl9Od29wbThtRTlqMkJFeVYzLVBmc0hrYlVwNGFCUHcyVXJiSDdiNUlQbVF1RWR3Vjlsbw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T02:30:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched iran on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T04:24:06.310Z",
+      "candidate": {
+        "title": "Presidente de China Xi Jinping llega a Miami para cumbre del G20 - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVHZZOXU4blB1YnoyYjVHV1dDVExnMHRYdlB5bEFxWndPdTgwOWFQQ3V3LWktM21JZGdtTi1rc0pPYWh6Ty1mZjBBeExwSWhMVUNlSnNGeTRpY2VJc0tKQnh3QmNKZW9MT044WFdzMklVRmZhYi01alpMNzQ0ejFGWjI5aEJGMU96T1BINzFNODE0aGs1d0pBWl9XYlZjMGRWLVIzQXN0WVFTanhSZU5UdXVWTEQ4Z21yOWJr?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T17:39:00.000Z",
+        "matchedTracker": "china",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T04:24:06.311Z",
+      "candidate": {
+        "title": "Muere baterista de Journey tras \"colapso a consecuencia de una emergencia\" durante show privado - Univision",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPN3FLbVRncVJlWEpFaWExODVzbVpqSWpBQ1dTMVRZRHBIZU5TYkV4Ti1IdklTeHFsYW5XaW1ldkF0NUVIOG5ROElEOTgwd01mZ2pha3FtQURCckVrY1NqQWpxSXkwaTktQ3JSSU85Z2lhT2JHY0lBT2t5eXpwSWRVdFpZak9JQXdqTDludjFSYVJwVkxfOGRn?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T21:51:59.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T04:24:06.314Z",
+      "candidate": {
+        "title": "Vietnam licences Trump Tower project in Hanoi reut.rs/4Bx9B6r",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4m3hon2o726",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T04:20:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 14.1,
+          "lon": 108.3,
+          "place": "Vietnam",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T04:24:06.315Z",
+      "candidate": {
+        "title": "Indonesia and US sign seven MoUs worth $3.4 billion reut.rs/4greiXl",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4m2vro2mz2k",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T04:10:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": -2.5,
+          "lon": 118,
+          "place": "Indonesia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched indonesia on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T04:24:06.317Z",
+      "candidate": {
+        "title": "India allows unrestricted duty-free raw sugar imports until July 2027 reut.rs/49jMDUA",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4m2elmf2626",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T04:00:28.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T04:24:06.318Z",
+      "candidate": {
+        "title": "Vietnamese authorities have approved plans for a $920 million Trump Tower in Hanoi following an unusually swift review, according to documents reviewed by The Associated Press.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4m3guouuh2h",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-14T04:19:39.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T04:24:06.319Z",
+      "candidate": {
+        "title": "Colorado State has hired Brent Vigen as its football coach.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4m2eba6nk2h",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-14T04:00:18.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 39.7392,
+          "lon": -104.9903,
+          "place": "Colorado",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched battery-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T04:24:06.320Z",
+      "candidate": {
+        "title": "Officials say rescue operations under way after Sunday evening blast in West Bengal; local media report two deaths",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4m2duwnml24",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-14T04:00:04.930Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
