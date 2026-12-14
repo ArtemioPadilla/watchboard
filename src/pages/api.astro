@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { CODE_LICENSE_URL, DATA_LICENSE_URL, LICENCE_REPO_URL } from '../lib/licence';
+import { CODE_LICENSE_URL, DATA_LICENSE_URL } from '../lib/licence';
+import { reuseRequestIssueUrl } from '../lib/methodology';
 
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : `${base}/`;
@@ -184,9 +185,11 @@ cd watchboard/mcp && npm install && npm start`}</code></pre>
           </p>
           <p data-api-terms>
             You may read and query it for your own use and research, and quote short excerpts with attribution
-            ("Watchboard (watchboard.dev), AI-generated summary") and a link. Republishing or redistributing the data,
-            building a dataset, product or model from it, commercial use or embedding it elsewhere needs permission:
-            ask by <a href={`${LICENCE_REPO_URL}/issues/new/choose`}>opening an issue on GitHub</a>. Data is sourced from public reporting and may contain errors or
+            ("Watchboard (watchboard.dev), AI-generated summary") and a link. Embedding a tracker card
+            (<a href={`${basePath}embeds/`}>/embeds/</a>) unmodified, with its attribution, link back and AI label intact,
+            is free too. Republishing or redistributing the data, building a dataset, product or service from it,
+            training an AI model on it or any commercial use of the data or text needs permission: ask with the
+            <a href={reuseRequestIssueUrl()} data-reuse-request-link>reuse request template on GitHub</a>. Data is sourced from public reporting and may contain errors or
             contested claims — verify independently for critical applications.
           </p>
         </section>
