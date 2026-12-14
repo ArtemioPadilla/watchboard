@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T11:45:14.045Z",
+  "lastPruned": "2026-12-14T11:57:32.257Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -97514,6 +97514,143 @@
       "decision": "discard",
       "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
       "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T11:57:32.184Z",
+      "candidate": {
+        "title": "King Mohammed welcomes first Israeli prime minister with Moroccan roots",
+        "url": "https://www.bbc.co.uk/news/articles/c820q7g14q55o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-14T10:55:44.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T11:57:32.187Z",
+      "candidate": {
+        "title": "US-China AI dialogue stalled ahead of Xi-Trump meeting in Miami - Financial Times",
+        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQd2xiM0RtRGlpSUk0VWUzQm1ENmFxSWN3YUZpcDdUMXBtME9Ha00wMTBEMjgyVnF3WFNXR1loREJZdnNGQ29LdGtITk5hWEhIVTh6MFdCUHgyU082NUx1R0RyX1lBT3MxNkZXTVY1bjVmTDJjTmhMMmk0XzNqWWpQRWk1X2I?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T10:32:32.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T11:57:32.190Z",
+      "candidate": {
+        "title": "Instagram, Facebook y WhatsApp, de Meta, sufren caídas para miles de usuarios en Estados Unidos, según Downdetector - MarketScreener España",
+        "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQbVFsNnBDb0JFSHdfZ0dsWnpOLTByV0MxUGk1VVhxdGhWOWZZZHhDcTRleEw0MVk4dmhMd01hUG1kTTUzYWU0b05MakM4YmFkclJDSWl5QV85Ui16MzZaVjNWR1FhVE9mbEUzMlZWaEpEVzBSM1JMbFhVQ2RoWldtblBpWVN5VmczeHZDVlN3ZjlhU2xMc0hRYUNqSnpRNGMwbGdYTXhBSVM4QTY4QUhQV3I0SWgzbGtZWExQNUNMN2J2dGRLOHNhdTJyZHNVeWhSamwwNGNqTzJQQi1WQkNKakZSZ1lEdUk?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T04:59:44.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 39.8,
+          "lon": -98.6,
+          "place": "United States",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T11:57:32.192Z",
+      "candidate": {
+        "title": "Thai Airways set to appoint its first female CEO, local media report reut.rs/4By2laC",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mumfbhyf2k",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T11:50:07.000Z",
+        "matchedTracker": "sheinbaum-presidency",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T11:57:32.194Z",
+      "candidate": {
+        "title": "TPG-backed Indian digital lender Fibe's IPO fully subscribed reut.rs/3WrAmKP",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mudhogzt26",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T11:45:08.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T11:57:32.196Z",
+      "candidate": {
+        "title": "IndiGo flights resume after Microsoft outage sparks chaos in India    Read:  https://insiderpaper.com/indigo-flights-resume-after-microsoft-outage-sparks-chaos-in-india/     Follow  @insiderpaper",
+        "url": "https://t.me/insiderpaper/46511",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-14T11:45:01.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.24)",
+      "confidence": 0.23716666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T11:57:32.197Z",
+      "candidate": {
+        "title": "NEW - BP sells its UK North Sea oil and gas fields to Serica Energy in a deal worth up to  3,600,000,000.  Read here:  https://www.disclose.tv/id/pis437oiq0/    @disclosetv",
+        "url": "https://t.me/disclosetv/22415",
+        "source": "tg:disclosetv",
+        "timestamp": "2026-12-14T11:50:19.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "telegram",
+        "sourceTier": 3
+      },
+      "decision": "discard",
+      "reason": "low score (0.24)",
+      "confidence": 0.23616666666666666,
       "model": null,
       "scanType": "light"
     }
