@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-14T19:57:55.172Z",
+  "generated": "2026-12-14T20:18:59.114Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261214201858-news-google-com-rss-articles-CBMid0FVX3lxTE9pckQ1dlRTWDlOUUh",
+      "timestamp": "2026-12-14T20:18:58.918Z",
+      "tracker": "brazil",
+      "title": "Brazil's Chief Raoni, who took the fight for the Amazon global, dies at 94 - NPR",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9pckQ1dlRTWDlOUUhZSGVfVTBsWkNCLU14dGtCVl80YUVxM1JBY2pYaU1Md3ZZX3htNDltVXlHWkxUQ1EtVm4wQW9nZW5vU01kaVZzbEpFUjNTWUJjTGtVUnBpbEpFdTFlbW96OTN3RkU3b1ItU3l3?oc=5",
+      "source": "google-news-en",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "light",
+      "geo": {
+        "lat": -14.2,
+        "lon": -51.9,
+        "place": "Brazil",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261214195548-www-lemonde-fr-politique-article-2026-12-14-budget-2027-l-as",
       "timestamp": "2026-12-14T19:55:48.107Z",
@@ -982,21 +1002,6 @@
         "place": "Michoacán",
         "method": "gazetteer"
       },
-      "resolved": true
-    },
-    {
-      "id": "20261214005043-www-france24-com-en-americas-20261214-trump-calls-for-respec",
-      "timestamp": "2026-12-14T00:50:43.888Z",
-      "tracker": "ukraine-war",
-      "title": "Trump urges ‘respect’ for Putin as UK vows to confront Russian leader at G20",
-      "url": "https://www.france24.com/en/americas/20261214-trump-calls-for-respect-for-putin-as-uk-vows-to-confront-russian-leader-at-g20",
-      "source": "FRANCE 24",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
       "resolved": true
     }
   ]

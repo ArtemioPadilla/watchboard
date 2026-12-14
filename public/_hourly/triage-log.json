@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T19:57:55.088Z",
+  "lastPruned": "2026-12-14T20:18:58.987Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -109377,6 +109377,171 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-14T20:18:58.918Z",
+      "candidate": {
+        "title": "Brazil's Chief Raoni, who took the fight for the Amazon global, dies at 94 - NPR",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9pckQ1dlRTWDlOUUhZSGVfVTBsWkNCLU14dGtCVl80YUVxM1JBY2pYaU1Md3ZZX3htNDltVXlHWkxUQ1EtVm4wQW9nZW5vU01kaVZzbEpFUjNTWUJjTGtVUnBpbEpFdTFlbW96OTN3RkU3b1ItU3l3?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T19:04:49.000Z",
+        "matchedTracker": "brazil",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": -14.2,
+          "lon": -51.9,
+          "place": "Brazil",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan alert withheld: NPR is tier 4 with 1 independent source(s) + queued for heavy scan (score 0.95)",
+      "confidence": 0.953,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T20:18:58.920Z",
+      "candidate": {
+        "title": "Apple’s iOS 27.3 update expands Siri AI - The Verge",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1JVVQ0SE43RUFPZ2lyU281Q0dpUWpmSURtVGFyMnBTb0EzNzRWWGNQUzZCWi1xQlNNRXc2UnhDN1l0eWJrWXlZNEY2TTlUSWxFZGU2Rng0Q1AyenZobnk5RW90bDJ2MmYzcmUzMHFGYVJ2ZGZEc0Mtblp2ckw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T18:32:19.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched syria on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T20:18:58.922Z",
+      "candidate": {
+        "title": "HRTG to buy energy-focused private equity group EIG reut.rs/4jRsTws",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nqtiori42p",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T20:15:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T20:18:58.923Z",
+      "candidate": {
+        "title": "EXCLUSIVE: Barclays reviewing return to office policy after staff backlash, memo shows reut.rs/4AHLv99",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nqkkxobu2f",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T20:10:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched syria on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T20:18:58.924Z",
+      "candidate": {
+        "title": "Fed's Musalem tells CNBC that interest rates need to rise reut.rs/4jJ02eM",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nqbi3a7n2a",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T20:05:06.000Z",
+        "matchedTracker": "global-recession-risk",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T20:18:58.926Z",
+      "candidate": {
+        "title": "Homes surrounded a Serbian explosives plant for decades. Then disaster struck reut.rs/3XJxZ6p",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4npzzeqjt2o",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T20:00:56.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.02375,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T20:18:58.927Z",
+      "candidate": {
+        "title": "A new polio vaccination campaign has started in several Afghan provinces, but women have been banned from administering the vaccines.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4npz2bn462a",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-14T20:00:23.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched covid-pandemic on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T20:18:58.928Z",
+      "candidate": {
+        "title": "All five military services are pursuing changes to their processes for buying weapons that would allow military officials greater authority to shift money between programs without seeking congressional approval. interc.pt/4D7Bioj",
+        "url": "https://bsky.app/profile/theintercept.com/post/3n4nqlqsdhg2w",
+        "source": "bsky:theintercept.com",
+        "timestamp": "2026-12-14T20:10:51.409Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched brazil on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T20:18:58.929Z",
+      "candidate": {
+        "title": "OPEC can deal with instability from conflict in Iran and Yemen: Al Ghais https://aje.news/4tko3a",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4npyjxnh524",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-14T20:00:06.548Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.32,
+          "lon": 48.67,
+          "place": "Iran",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched iran-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
