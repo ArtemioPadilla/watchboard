@@ -1,0 +1,252 @@
+/**
+ * happenings.ts — group local events of different trackers that tell the
+ * same fact into one happening (ontology plan ON-06, §6.3). Pure.
+ *
+ * Signal 1 (candidate): the two events cite the same article
+ * (`articleKey` of scripts/lib/related-trackers.ts) and fall within
+ * WINDOW_DAYS of each other. Signal 2 (confirmation): their titles say the
+ * same thing (`titleOverlap` of scripts/lib/self-review.ts, the measure the
+ * self-review dedupe uses), with the entities named in both titles as the
+ * tie-breaker in the middle band. A pair with only the first signal is not
+ * grouped: it goes to the audit. Measured on the corpus, most single-signal
+ * pairs are distinct facts that cite one roundup (a UN daily update, an
+ * ISW assessment), which is why the title must agree.
+ *
+ * Clustering is union-find over confirmed pairs, strongest first, refusing
+ * a merge that would put two events of one tracker in a happening or
+ * stretch it beyond WINDOW_DAYS.
+ */
+import crypto from 'node:crypto';
+import { articleKey } from '../../lib/related-trackers';
+import { titleOverlap, titleTokens } from '../../lib/self-review';
+
+export const WINDOW_DAYS = 2;
+/** An article cited by more events than this is a roundup, not one fact's source. */
+export const MAX_EVENTS_PER_ARTICLE = 6;
+/**
+ * Confirmation bands, strongest first: minimum title overlap, minimum common
+ * significant title words, whether a shared title actor is needed, whether
+ * the two events must carry the same date. Calibrated by hand on the
+ * corpus (2026-12-14): the weaker bands grouped a reaction with the event
+ * it reacts to, or two strikes of consecutive days, unless held to one day.
+ */
+export const CONFIRM_RULES: { overlap: number; common: number; entity: boolean; sameDay: boolean }[] = [
+  { overlap: 0.6, common: 3, entity: false, sameDay: false },
+  { overlap: 0.5, common: 4, entity: false, sameDay: true },
+  { overlap: 0.4, common: 4, entity: true, sameDay: true },
+];
+
+export interface HpEvent {
+  tracker: string;
+  id: string;
+  date: string | null;
+  title: string;
+  sources: { url?: string; name?: string; tier?: number }[];
+  /** Actors named in the title (persons, organisations, armed groups): the tie-breaker of the weakest band. */
+  titleEntities?: string[];
+  /** Existing `happening` field, if any (ids are kept stable across runs). */
+  happening?: string;
+}
+
+export const keyOf = (e: Pick<HpEvent, 'tracker' | 'id'>): string => `${e.tracker}/${e.id}`;
+const dayNum = (d: string): number => Math.round(Date.parse(`${d}T00:00:00Z`) / 864e5);
+
+export interface PairSignals {
+  a: string;
+  b: string;
+  articles: string[];
+  days: number;
+  overlap: number;
+  common: number;
+  sharedTitleEntities: string[];
+}
+
+export interface PairDecision extends PairSignals {
+  decision: 'confirmed' | 'single-signal' | 'rejected-override' | 'conflict';
+  reason: string;
+}
+
+export function commonWords(a: string, b: string): number {
+  const A = titleTokens(a);
+  const B = titleTokens(b);
+  let n = 0;
+  for (const w of A) if (B.has(w)) n++;
+  return n;
+}
+
+/** Articles → events, skipping roundups cited by more than MAX_EVENTS_PER_ARTICLE events. */
+export function articleIndex(events: HpEvent[]): Map<string, number[]> {
+  const idx = new Map<string, number[]>();
+  events.forEach((e, i) => {
+    const seen = new Set<string>();
+    for (const s of e.sources) {
+      const k = articleKey(s.url);
+      if (!k || seen.has(k)) continue;
+      seen.add(k);
+      const l = idx.get(k) ?? [];
+      l.push(i);
+      idx.set(k, l);
+    }
+  });
+  for (const [k, l] of idx) if (l.length > MAX_EVENTS_PER_ARTICLE || new Set(l.map((i) => events[i].tracker)).size < 2) idx.delete(k);
+  return idx;
+}
+
+/** Events sharing an article with another tracker (any date): the duplicate count of §2. */
+export function crossTrackerDuplicates(events: HpEvent[]): Set<string> {
+  const by = new Map<string, Set<number>>();
+  events.forEach((e, i) => {
+    for (const s of e.sources) {
+      const k = articleKey(s.url);
+      if (!k) continue;
+      const set = by.get(k) ?? new Set();
+      set.add(i);
+      by.set(k, set);
+    }
+  });
+  const out = new Set<string>();
+  for (const set of by.values()) {
+    if (new Set([...set].map((i) => events[i].tracker)).size < 2) continue;
+    for (const i of set) out.add(keyOf(events[i]));
+  }
+  return out;
+}
+
+export function candidatePairs(events: HpEvent[]): PairSignals[] {
+  const idx = articleIndex(events);
+  const pairs = new Map<string, PairSignals>();
+  for (const [article, list] of [...idx].sort(([a], [b]) => a.localeCompare(b))) {
+    for (let x = 0; x < list.length; x++) {
+      for (let y = x + 1; y < list.length; y++) {
+        const A = events[list[x]];
+        const B = events[list[y]];
+        if (A.tracker === B.tracker || !A.date || !B.date) continue;
+        const days = Math.abs(dayNum(A.date) - dayNum(B.date));
+        if (days > WINDOW_DAYS) continue;
+        const [ka, kb] = [keyOf(A), keyOf(B)].sort();
+        const k = `${ka}|${kb}`;
+        const cur = pairs.get(k);
+        if (cur) { if (!cur.articles.includes(article)) cur.articles.push(article); continue; }
+        const ea = new Set(A.titleEntities ?? []);
+        pairs.set(k, {
+          a: ka,
+          b: kb,
+          articles: [article],
+          days,
+          overlap: Math.round(titleOverlap(A.title, B.title) * 100) / 100,
+          common: commonWords(A.title, B.title),
+          sharedTitleEntities: (B.titleEntities ?? []).filter((id) => ea.has(id)).sort(),
+        });
+      }
+    }
+  }
+  return [...pairs.values()].sort((p, q) => q.overlap - p.overlap || q.common - p.common || p.a.localeCompare(q.a) || p.b.localeCompare(q.b));
+}
+
+/** Which confirmation rule a pair meets, or null. */
+export function confirmRule(p: Pick<PairSignals, 'overlap' | 'common' | 'sharedTitleEntities' | 'days'>): number | null {
+  const i = CONFIRM_RULES.findIndex(
+    (r) => p.overlap >= r.overlap && p.common >= r.common && (!r.entity || p.sharedTitleEntities.length > 0) && (!r.sameDay || p.days === 0),
+  );
+  return i < 0 ? null : i;
+}
+
+export interface Happening {
+  id: string;
+  date: string;
+  title: string;
+  members: { tracker: string; event: string; date: string; title: string }[];
+  sources: { url: string; name?: string; tier?: number }[];
+  articles: string[];
+}
+
+export function happeningId(date: string, firstMemberKey: string): string {
+  return `hp_${date.replace(/-/g, '')}_${crypto.createHash('sha1').update(firstMemberKey).digest('hex').slice(0, 6)}`;
+}
+
+export interface ClusterResult {
+  happenings: Happening[];
+  decisions: PairDecision[];
+}
+
+/**
+ * Confirm pairs, cluster them and build the happenings. `rejected` holds
+ * pair keys ("a|b", sorted) an override rejects for good.
+ */
+export function cluster(events: HpEvent[], pairs: PairSignals[], rejected: Set<string> = new Set()): ClusterResult {
+  const byKey = new Map(events.map((e) => [keyOf(e), e]));
+  const parent = new Map<string, string>();
+  const members = new Map<string, Set<string>>();
+  const find = (k: string): string => {
+    let r = k;
+    while (parent.get(r) && parent.get(r) !== r) r = parent.get(r)!;
+    parent.set(k, r);
+    return r;
+  };
+  const ensure = (k: string) => { if (!parent.has(k)) { parent.set(k, k); members.set(k, new Set([k])); } };
+  const decisions: PairDecision[] = [];
+  for (const p of pairs) {
+    const rule = confirmRule(p);
+    if (rejected.has(`${p.a}|${p.b}`)) { decisions.push({ ...p, decision: 'rejected-override', reason: 'pair rejected in ontology/happenings/overrides.json' }); continue; }
+    if (rule === null) {
+      decisions.push({ ...p, decision: 'single-signal', reason: `same article within ${p.days} d, titles do not agree (overlap ${p.overlap}, ${p.common} common words, ${p.sharedTitleEntities.length} shared title entities)` });
+      continue;
+    }
+    ensure(p.a);
+    ensure(p.b);
+    const ra = find(p.a);
+    const rb = find(p.b);
+    if (ra === rb) { decisions.push({ ...p, decision: 'confirmed', reason: `rule ${rule + 1}; already in the same happening` }); continue; }
+    const merged = [...members.get(ra)!, ...members.get(rb)!].map((k) => byKey.get(k)!);
+    const trackers = merged.map((e) => e.tracker);
+    const days = merged.map((e) => dayNum(e.date!));
+    if (new Set(trackers).size !== trackers.length) { decisions.push({ ...p, decision: 'conflict', reason: 'would put two events of one tracker in a happening' }); continue; }
+    if (Math.max(...days) - Math.min(...days) > WINDOW_DAYS) { decisions.push({ ...p, decision: 'conflict', reason: `would stretch the happening beyond ${WINDOW_DAYS} days` }); continue; }
+    parent.set(rb, ra);
+    for (const k of members.get(rb)!) members.get(ra)!.add(k);
+    members.delete(rb);
+    decisions.push({ ...p, decision: 'confirmed', reason: `rule ${rule + 1}: overlap >= ${CONFIRM_RULES[rule].overlap}, >= ${CONFIRM_RULES[rule].common} common words${CONFIRM_RULES[rule].entity ? ', a shared title actor' : ''}${CONFIRM_RULES[rule].sameDay ? ', same day' : ''}` });
+  }
+  const happenings: Happening[] = [];
+  const pairArticles = new Map<string, string[]>();
+  for (const d of decisions) if (d.decision === 'confirmed') for (const k of [d.a, d.b]) pairArticles.set(k, [...new Set([...(pairArticles.get(k) ?? []), ...d.articles])]);
+  for (const [root, set] of members) {
+    // A pair whose merge was refused leaves its events as singletons: not happenings.
+    if (find(root) !== root || set.size < 2) continue;
+    const evs = [...set].map((k) => byKey.get(k)!).sort((x, y) => x.date!.localeCompare(y.date!) || keyOf(x).localeCompare(keyOf(y)));
+    const date = evs[0].date!;
+    // Keep an id the members already carry (the majority one), so re-runs and growing groups do not churn.
+    const carried = new Map<string, number>();
+    for (const e of evs) if (e.happening) carried.set(e.happening, (carried.get(e.happening) ?? 0) + 1);
+    const kept = [...carried].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0];
+    // A kept id must still carry the happening's date (an earlier member may have joined).
+    const id = kept && kept.slice(3, 11) === date.replace(/-/g, '') ? kept : happeningId(date, keyOf(evs[0]));
+    const bestTier = (e: HpEvent) => Math.min(...e.sources.map((s) => (typeof s.tier === 'number' ? s.tier : 9)), 9);
+    const canonical = [...evs].sort((x, y) => bestTier(x) - bestTier(y) || x.date!.localeCompare(y.date!) || keyOf(x).localeCompare(keyOf(y)))[0];
+    const sources = new Map<string, Happening['sources'][number]>();
+    for (const e of evs) {
+      for (const s of e.sources) {
+        if (typeof s.url !== 'string') continue;
+        const k = articleKey(s.url) ?? s.url;
+        const prev = sources.get(k);
+        if (!prev || (s.tier ?? 9) < (prev.tier ?? 9)) sources.set(k, { url: s.url, ...(s.name ? { name: s.name } : {}), ...(typeof s.tier === 'number' ? { tier: s.tier } : {}) });
+      }
+    }
+    happenings.push({
+      id,
+      date,
+      title: canonical.title,
+      members: evs.map((e) => ({ tracker: e.tracker, event: e.id, date: e.date!, title: e.title })),
+      sources: [...sources.values()].sort((a, b) => (a.tier ?? 9) - (b.tier ?? 9) || a.url.localeCompare(b.url)),
+      articles: [...new Set(evs.flatMap((e) => pairArticles.get(keyOf(e)) ?? []))].sort(),
+    });
+  }
+  // Two groups must never share an id (a kept id is claimed by the first group, by date).
+  happenings.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+  const used = new Set<string>();
+  for (const h of happenings) {
+    if (used.has(h.id)) h.id = happeningId(h.date, `${h.members[0].tracker}/${h.members[0].event}`);
+    used.add(h.id);
+  }
+  return { happenings: happenings.sort((a, b) => a.id.localeCompare(b.id)), decisions };
+}

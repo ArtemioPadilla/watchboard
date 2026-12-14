@@ -182,3 +182,47 @@ export const EventEntitiesFileSchema = z
     }
   });
 export type EventEntitiesFile = z.infer<typeof EventEntitiesFileSchema>;
+
+// ── Happenings (ON-06) ──
+
+export const HAPPENING_ID_RE = /^hp_\d{8}_[0-9a-f]{6}$/;
+const IsoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+/**
+ * A fact in the world, told by events of several trackers (§4, class
+ * "Suceso"). Each member event carries `happening: id`.
+ */
+export const HappeningSchema = z
+  .object({
+    id: z.string().regex(HAPPENING_ID_RE),
+    /** The earliest member's date. */
+    date: IsoDate,
+    /** The title of the member with the best-tier source. */
+    title: nonEmpty,
+    members: z
+      .array(z.object({ tracker: z.string().min(1), event: z.string().min(1), date: IsoDate, title: z.string() }))
+      .min(2),
+    /** Union of the members' sources, best tier first. */
+    sources: z.array(z.object({ url: z.string(), name: z.string().optional(), tier: z.number().int().min(1).max(4).optional() })),
+    /** Normalised article keys that paired the members. */
+    articles: z.array(z.string()).min(1),
+  })
+  .superRefine((h, ctx) => {
+    const trackers = h.members.map((m) => m.tracker);
+    if (new Set(trackers).size !== trackers.length) ctx.addIssue({ code: 'custom', path: ['members'], message: 'two members from one tracker' });
+    if (h.id.slice(3, 11) !== h.date.replace(/-/g, '')) ctx.addIssue({ code: 'custom', path: ['id'], message: 'id date is not the happening date' });
+  });
+export type Happening = z.infer<typeof HappeningSchema>;
+
+/** ontology/happenings/{YYYY-MM}.json */
+export const HappeningFileSchema = z
+  .object({
+    version: z.literal(1),
+    month: z.string().regex(/^\d{4}-\d{2}$/),
+    happenings: z.array(HappeningSchema),
+  })
+  .superRefine((f, ctx) => {
+    f.happenings.forEach((h, i) => {
+      if (!h.date.startsWith(f.month)) ctx.addIssue({ code: 'custom', path: ['happenings', i, 'date'], message: `not in ${f.month}` });
+    });
+  });

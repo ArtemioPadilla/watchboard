@@ -135,6 +135,14 @@ export const TimelineEventSchema = z.object({
    * `scripts/lint-new-events.ts`. Absent = meets the bar or not high impact.
    */
   status: z.enum(['unverified']).optional(),
+  /**
+   * The happening (ontology plan ON-06, owner decision O1) this event is one
+   * telling of: the same fact as events of other trackers, grouped by
+   * scripts/ontology/build-happenings.ts and described in
+   * ontology/happenings/{YYYY-MM}.json. Written only on events of a
+   * multi-tracker happening; absent otherwise.
+   */
+  happening: z.string().regex(/^hp_\d{8}_[0-9a-f]{6}$/).optional(),
 });
 
 export const TimelineEraSchema = z.object({
