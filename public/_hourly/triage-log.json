@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T21:42:49.588Z",
+  "lastPruned": "2026-12-14T21:57:59.774Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -111888,6 +111888,120 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.79)",
       "confidence": 0.7935,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T21:57:59.727Z",
+      "candidate": {
+        "title": "Apple delaying the launch of Siri Recap and Live Rewind for Apple Watch - 9to5Mac",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOWVVkTWdvb0RxNEFSd1hCdHJ4MjRsU1Ric0N6WXJCbld1WU5QZm9zak9aV2R3bG5qa0VVeWFjQjFQMmlMc2FleTdvMXNfQlpmU09DWEE5YUU0VmtFY1h0Q0xWS3U5VTlBZzNnMXE0VUY4Vy13YUFqWjhLcXN5Nkx4MXZHbWFpcmNLUjRKT0NaWmRPWE1iX3RNNg?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T18:15:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched syria on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T21:57:59.728Z",
+      "candidate": {
+        "title": "Argentina: gobierno de Milei declara terroristas al cártel del Golfo y cártel del Noreste - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOUTdFM1k0VEpXZzFWQ3hUX3NCMGo1eTNpendZMTdoVXo5NzQ0b1B2eGdGeW9LODBkT2V3U3NjMkZ2c1FHNDdaT2J4em9zUmFPZ0FNR0hCeUF0ajZyNXNUdmc1cGtDSUp5VGpzQ0I0cGZJZUZWeUl2ekJUVWlVZTFBQ3RsNzJ0SXdQLUN1TGZxY2dNSzQ2OHNSamhzYlhXVXRkY1NFMVN2OGVCLWswM19CTkx0Qk54S3RLQTY3MmFla3lPUUpHY1FFQ2N3TXZ6TUFsa3EtVFh6d3BJOXV3RHN1OVBscEhsdUhlakxFS3ZVdllEZ0Nid0E?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T15:43:00.000Z",
+        "matchedTracker": "argentina",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": -38.4,
+          "lon": -63.6,
+          "place": "Argentina",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T21:57:59.730Z",
+      "candidate": {
+        "title": "Incluye Buffett en testamento a empleados de más trayectoria - Reforma",
+        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTTJnSVJtVGpxOUZFQXdac3R6ZExkX2RXQksySzhCdHZoOUVEMWZIVlFvSG5OWE9leWFBOWZyVldRcVBJc1NlbWxJNHYyTnhMYmxFTFZQMUsxMHU4ZmdtQ1UtSERZamZ1NHhXUDR2cUlLVThNYXBxNkJfaFRGU0lSV0JiQklkUzBXWFdQeTltZzExcUw3dmpCLUdn?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T18:17:55.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T21:57:59.731Z",
+      "candidate": {
+        "title": "Law firm Kirkland says some files accessed in cyber breach reut.rs/4jQnXrx",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nw5ejp5x2q",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T21:50:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched hungary-transition on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T21:57:59.732Z",
+      "candidate": {
+        "title": "The United States and India signed a trade deal on the sidelines of the G20 gathering in Doral, Florida reut.rs/4tWpsZP",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nw3w3jcc2h",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T21:49:22.538Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 39.8,
+          "lon": -98.6,
+          "place": "United States",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched usmca-trade-rupture on a single token — no substance (score 0.30)",
+      "confidence": 0.3032583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T21:57:59.733Z",
+      "candidate": {
+        "title": "EU sanctions senior Rwandan mining official over minerals trafficked from Congo reut.rs/4tX53E7",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nvugly5h2q",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T21:45:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched drc-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
       "model": null,
       "scanType": "light"
     }
