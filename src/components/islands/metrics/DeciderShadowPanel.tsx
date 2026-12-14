@@ -237,7 +237,8 @@ export function DeciderShadowPanel({ data, now = new Date() }: { data: ShadowFil
         </ul>
       </div>
 
-      <div style={{ overflowX: 'auto' }}>
+      {/* 13 columns overflow on narrow screens: a focusable, named region keeps the scroll reachable by keyboard (axe scrollable-region-focusable). */}
+      <div role="region" aria-label="Shadow mode per day" tabIndex={0} style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', color: 'var(--text-secondary)' }}>
           <caption style={{ textAlign: 'left', fontSize: '0.72rem', color: 'var(--text-muted)', paddingBottom: '0.4rem' }}>
             Per day: keywords → policy B transitions, and agreement with the heavy scan (drops = keyword queue that B would discard).
