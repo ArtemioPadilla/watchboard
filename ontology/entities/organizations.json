@@ -1,0 +1,2560 @@
+{
+  "version": 1,
+  "kind": "organization",
+  "provenance": {
+    "method": "wikidata-sparql",
+    "source": "https://query.wikidata.org/sparql",
+    "selection": "Capitalised name runs in event details (lib/actor-candidates.ts) found in >= 2 trackers and >= 12 events, the 900 most frequent; each resolved with Wikidata EntitySearch (top 3) and accepted by lib/actor-resolve.ts (class = the nearest of the CLASS_ROOTS within 3 P279 steps of a P31 value, not a class itself, minimum sitelinks {\"person\":10,\"organization\":8,\"armed_group\":5,\"place\":15}, term equal to a label, an exact-case acronym or initials, or a surname; its Wikidata countries mentioned in the term's events); at most 260 actors and 120 places, most mentioned first. Decisions in ontology/entities/audit/actors.json.",
+    "fetchedAt": "2026-12-14T05:05:54.319Z",
+    "script": "scripts/ontology/build-entity-catalog.ts"
+  },
+  "entities": [
+    {
+      "id": "Q7159",
+      "kind": "organization",
+      "labels": {
+        "en": "African Union",
+        "es": "Unión Africana",
+        "fr": "Union africaine",
+        "pt": "União Africana"
+      },
+      "aliases": {
+        "en": ["AU", "The African Union", "UA"]
+      },
+      "description": "supranational union in Africa",
+      "instanceOf": ["Q4120211", "Q484652", "Q769802"],
+      "sitelinks": 182,
+      "corpus": {
+        "term": "African Union",
+        "events": 48,
+        "trackers": 11
+      }
+    },
+    {
+      "id": "Q6721203",
+      "kind": "organization",
+      "labels": {
+        "en": "Alternative for Germany",
+        "es": "Alternativa para Alemania",
+        "fr": "Alternative pour l'Allemagne",
+        "pt": "Alternativa para Alemanha"
+      },
+      "aliases": {
+        "en": ["AfD", "Alternative für Deutschland"]
+      },
+      "description": "political party in Germany",
+      "instanceOf": ["Q105085320", "Q2023214", "Q7278"],
+      "countries": ["Q183"],
+      "sitelinks": 89,
+      "corpus": {
+        "term": "AfD",
+        "events": 26,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q21637",
+      "kind": "organization",
+      "labels": {
+        "en": "American Civil Liberties Union",
+        "es": "Unión Estadounidense por las Libertades Civiles",
+        "fr": "Union américaine pour les libertés civiles",
+        "pt": "União Americana pelas Liberdades Civis"
+      },
+      "aliases": {
+        "en": ["ACLU", "ACLU National", "American Civil Liberties Union, Inc."]
+      },
+      "description": "American advocacy group",
+      "instanceOf": ["Q163740", "Q431603", "Q6458277", "Q79913"],
+      "countries": ["Q30"],
+      "sitelinks": 32,
+      "corpus": {
+        "term": "ACLU",
+        "events": 21,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q42970",
+      "kind": "organization",
+      "labels": {
+        "en": "Amnesty International",
+        "es": "Amnistía Internacional",
+        "fr": "Amnesty International",
+        "pt": "Amnistia Internacional"
+      },
+      "aliases": {
+        "en": ["AI", "Amnesty International European Association", "Amnesty International Limited"],
+        "fr": ["Amnesty.org", "Amnistie Internationale"]
+      },
+      "description": "non-governmental organization based in the United Kingdom",
+      "instanceOf": ["Q137126043", "Q163740", "Q17084016", "Q79913"],
+      "countries": ["Q145"],
+      "sitelinks": 108,
+      "corpus": {
+        "term": "Amnesty International",
+        "events": 120,
+        "trackers": 35
+      }
+    },
+    {
+      "id": "Q7172",
+      "kind": "organization",
+      "labels": {
+        "en": "Arab League",
+        "es": "Liga Árabe",
+        "fr": "Ligue arabe",
+        "pt": "Liga Árabe"
+      },
+      "aliases": {
+        "en": ["League of Arab States"],
+        "pt": ["LEA", "Liga dos Estados Árabes"]
+      },
+      "description": "organization of Arab states",
+      "instanceOf": ["Q1140229", "Q137290726", "Q4120211", "Q484652"],
+      "sitelinks": 151,
+      "corpus": {
+        "term": "Arab League",
+        "events": 21,
+        "trackers": 10
+      }
+    },
+    {
+      "id": "Q3076950",
+      "kind": "organization",
+      "labels": {
+        "en": "Armed Forces of the Democratic Republic of the Congo",
+        "es": "Fuerzas Armadas de la República Democrática del Congo",
+        "fr": "Forces armées de la république démocratique du Congo",
+        "pt": "Forças Armadas da República Democrática do Congo"
+      },
+      "aliases": {
+        "en": ["Congolese armed forces", "FARDC", "Forces armées congolaises", "Military of the Democratic Republic of the Congo", "mil DRC"],
+        "es": ["Fuerzas Militares de la Republica Democratica del Congo"],
+        "fr": ["Armée de la République démocratique du Congo"]
+      },
+      "description": "combined military forces of the Democratic Republic of the Congo",
+      "instanceOf": ["Q204310", "Q772547"],
+      "countries": ["Q974"],
+      "sitelinks": 16,
+      "corpus": {
+        "term": "FARDC",
+        "events": 45,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q7768",
+      "kind": "organization",
+      "labels": {
+        "en": "ASEAN",
+        "es": "Asociación de las Naciones de Asia Sudoriental",
+        "fr": "Association des nations de l'Asie du Sud-Est",
+        "pt": "Associação das Nações da Ásia Sudoriental"
+      },
+      "aliases": {
+        "en": ["Association of South-East Asian Nations", "Association of Southeast Asian Nations"],
+        "es": ["ANASO", "Asociación de las Naciones del Sudeste Asiático"],
+        "fr": ["ANASE"],
+        "pt": ["Associação das Nações do Sudeste Asiático", "Associação de Nações da Ásia Sudoriental", "Associação de Nações da Ásia Suloriental", "Associação de Nações do Sudeste Asiático"]
+      },
+      "description": "international organisation of Southeast Asian countries",
+      "instanceOf": ["Q170156", "Q245065", "Q4120211", "Q52110228"],
+      "countries": ["Q252"],
+      "sitelinks": 168,
+      "corpus": {
+        "term": "ASEAN",
+        "events": 65,
+        "trackers": 7
+      }
+    },
+    {
+      "id": "Q885836",
+      "kind": "organization",
+      "labels": {
+        "en": "Blue Origin",
+        "es": "Blue Origin",
+        "fr": "Blue Origin",
+        "pt": "Blue Origin"
+      },
+      "aliases": {},
+      "description": "American aerospace developer and manufacturer",
+      "instanceOf": ["Q11753232", "Q4830453", "Q6881511"],
+      "countries": ["Q30"],
+      "sitelinks": 45,
+      "corpus": {
+        "term": "Blue Origin",
+        "events": 29,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q136402081",
+      "kind": "organization",
+      "labels": {
+        "en": "Board of Peace",
+        "es": "Junta de Paz",
+        "fr": "Conseil de la paix",
+        "pt": "Conselho da Paz"
+      },
+      "aliases": {
+        "en": ["BoP"],
+        "es": ["Consejo de Paz"]
+      },
+      "description": "international organization",
+      "instanceOf": ["Q484652"],
+      "countries": ["Q30"],
+      "sitelinks": 54,
+      "corpus": {
+        "term": "Board of Peace",
+        "events": 138,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q66",
+      "kind": "organization",
+      "labels": {
+        "en": "Boeing",
+        "es": "Boeing",
+        "fr": "Boeing"
+      },
+      "aliases": {
+        "en": ["BA", "Boeing Company", "The Boeing Company", "The Boeing Company (Chicago, IL)", "United Aircraft and Transport Corp"]
+      },
+      "description": "American global aerospace and defense corporation",
+      "instanceOf": ["Q2995256", "Q891723", "Q936518"],
+      "countries": ["Q30"],
+      "sitelinks": 107,
+      "corpus": {
+        "term": "Boeing",
+        "events": 36,
+        "trackers": 17
+      }
+    },
+    {
+      "id": "Q243630",
+      "kind": "organization",
+      "labels": {
+        "en": "BRICS",
+        "es": "BRICS",
+        "fr": "BRICS",
+        "pt": "BRICS"
+      },
+      "aliases": {
+        "en": ["Brazil, Russia, India, China and South Africa", "Brazil, Russia, India, China, South Africa"],
+        "fr": ["BRIC", "Brésil, Russie, Inde, Chine et Afrique du Sud"],
+        "pt": ["Brasil, Rússia, Índia e China", "Brasil, Rússia, Índia, China e África do Sul"]
+      },
+      "description": "Association of Brazil, Russia, India, China, South Africa, Egypt, Indonesia, Iran, United Arab Emirates, and Ethiopia",
+      "instanceOf": ["Q124964", "Q484652", "Q52110228"],
+      "sitelinks": 112,
+      "corpus": {
+        "term": "BRICS",
+        "events": 79,
+        "trackers": 8
+      }
+    },
+    {
+      "id": "Q13580495",
+      "kind": "organization",
+      "labels": {
+        "en": "BTS",
+        "es": "BTS",
+        "fr": "BTS",
+        "pt": "BTS"
+      },
+      "aliases": {
+        "en": ["Bangtan", "Bangtan Boys", "Bangtan Sonyeondan", "Bulletproof Boy Scouts", "Bulletproof Boyscouts"],
+        "pt": ["Beyond The Scene"]
+      },
+      "description": "South Korean musical group; boy band",
+      "instanceOf": ["Q215380", "Q216337"],
+      "sitelinks": 126,
+      "corpus": {
+        "term": "BTS",
+        "events": 301,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q2608329",
+      "kind": "organization",
+      "labels": {
+        "en": "BYD Company",
+        "es": "BYD (Compañía)",
+        "fr": "BYD",
+        "pt": "BYD Company"
+      },
+      "aliases": {
+        "en": ["BYD Company Limited", "Build Your Dreams"],
+        "pt": ["BYD Co."]
+      },
+      "description": "Chinese battery and electric vehicles manufacturer",
+      "instanceOf": ["Q4830453", "Q6881511", "Q778575", "Q891723"],
+      "countries": ["Q148"],
+      "sitelinks": 37,
+      "corpus": {
+        "term": "BYD",
+        "events": 40,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q55606242",
+      "kind": "organization",
+      "labels": {
+        "en": "ByteDance",
+        "es": "ByteDance",
+        "fr": "ByteDance",
+        "pt": "ByteDance"
+      },
+      "aliases": {
+        "en": ["Beijing ByteDance Technology Co., Ltd.", "Douyin Co., Ltd.", "Douyin Company Limited", "Douyin Group", "Douyin Limited."],
+        "fr": ["Byte Dance"]
+      },
+      "description": "Chinese Internet and technology company",
+      "instanceOf": ["Q1058914", "Q1589009", "Q4830453"],
+      "countries": ["Q148"],
+      "sitelinks": 53,
+      "corpus": {
+        "term": "ByteDance",
+        "events": 49,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q334465",
+      "kind": "organization",
+      "labels": {
+        "en": "Cape Canaveral Space Force Station",
+        "es": "Estación de la Fuerza Espacial de Cabo Cañaveral",
+        "fr": "base de lancement de Cap Canaveral",
+        "pt": "Estação da Força Aérea de Cabo Canaveral"
+      },
+      "aliases": {
+        "en": ["CCAFS", "CCSFS", "Cape Canaveral Air Force Station"],
+        "es": ["Cabo Canaveral Air Force Station", "Estacion de la Fuerza Aerea de Cabo Canaveral"],
+        "fr": ["Base de Cap Canaveral", "Base de Cape Canaveral", "Base de lancement de Cape Canaveral", "Cap Canaveral Air Force Station", "Centre de Cap Canaveral", "Centre spatial de Cap Canaveral", "Centre spatial de Cape Canaveral"]
+      },
+      "description": "United States Space Force facility in Brevard County, Florida",
+      "instanceOf": ["Q194188", "Q695850"],
+      "countries": ["Q30"],
+      "sitelinks": 52,
+      "corpus": {
+        "term": "Cape Canaveral Space Force Station",
+        "events": 33,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q9592",
+      "kind": "organization",
+      "labels": {
+        "en": "Catholic Church",
+        "es": "Iglesia católica",
+        "fr": "Église catholique",
+        "pt": "Igreja Católica"
+      },
+      "aliases": {
+        "en": ["Roman Apostolic Catholic Church", "Roman Catholic Church", "Roman Rite Catholic Church"],
+        "es": ["Iglesia", "Iglesia católica apostólica romana", "Iglesia católica romana", "Iglesia de los 21 concilios", "La Iglesia"],
+        "fr": ["Église catholique apostolique romaine", "Église catholique romaine"],
+        "pt": ["Igreja Católica Apostólica Romana", "Igreja Católica Romana", "Igreja Romana"]
+      },
+      "description": "largest Christian Church, made up of 24 autonomous Churches in communion with the Pope, part of the Latin Church aka Latin Christianity a.k.a. western Christianity",
+      "instanceOf": ["Q2638480", "Q34651", "Q4204511", "Q879146"],
+      "countries": ["Q237"],
+      "sitelinks": 208,
+      "corpus": {
+        "term": "Catholic Church",
+        "events": 21,
+        "trackers": 12
+      }
+    },
+    {
+      "id": "Q1053614",
+      "kind": "organization",
+      "labels": {
+        "en": "Center for Strategic and International Studies",
+        "es": "Center for Strategic and International Studies",
+        "fr": "Center for Strategic and International Studies",
+        "pt": "Center for Strategic and International Studies"
+      },
+      "aliases": {
+        "en": ["CSIS", "Center for Strategic & International Studies", "csis.org"]
+      },
+      "description": "American think tank in Washington, D.C.",
+      "instanceOf": ["Q155271", "Q163740", "Q431603"],
+      "countries": ["Q30"],
+      "sitelinks": 28,
+      "corpus": {
+        "term": "CSIS",
+        "events": 21,
+        "trackers": 12
+      }
+    },
+    {
+      "id": "Q37230",
+      "kind": "organization",
+      "labels": {
+        "en": "Central Intelligence Agency",
+        "es": "Agencia Central de Inteligencia",
+        "fr": "Central Intelligence Agency",
+        "pt": "Agência Central de Inteligência"
+      },
+      "aliases": {
+        "en": ["C.I.A.", "CIA"],
+        "fr": ["Agence Centrale du Renseignement"],
+        "pt": ["Agência Central de Inteligência (Estados Unidos)", "Agência Central de Inteligência dos Estados Unidos", "Agência de Inteligência Central"]
+      },
+      "description": "national foreign intelligence agency of the United States",
+      "instanceOf": ["Q125577386", "Q1752939", "Q47913"],
+      "countries": ["Q30"],
+      "sitelinks": 141,
+      "corpus": {
+        "term": "CIA",
+        "events": 131,
+        "trackers": 26
+      }
+    },
+    {
+      "id": "Q1172005",
+      "kind": "organization",
+      "labels": {
+        "en": "China Coast Guard",
+        "es": "Guardia Costera de China",
+        "fr": "Garde côtière chinoise",
+        "pt": "Guarda Costeira da China"
+      },
+      "aliases": {
+        "en": ["CCG", "CCG No. 3", "CCG PRC", "CGC", "CMP", "China Coast Guard Bureau", "China Maritime Police Bureau", "Haijing", "Maritime Police", "PAP CGC", "PAPCGC", "PRC coast guard", "People's Armed Police Force Coast Guard Corps", "coast guard of the People's Republic of China"]
+      },
+      "description": "current coast guard of the People's Republic of China since 2018",
+      "instanceOf": ["Q1353040", "Q142128597"],
+      "countries": ["Q148"],
+      "sitelinks": 16,
+      "corpus": {
+        "term": "China Coast Guard",
+        "events": 49,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q49762",
+      "kind": "organization",
+      "labels": {
+        "en": "Christian Democratic Union",
+        "es": "Unión Demócrata Cristiana",
+        "fr": "Union chrétienne-démocrate d'Allemagne",
+        "pt": "União Democrata-Cristã"
+      },
+      "aliases": {
+        "en": ["CDU", "Christian Democratic Union of Germany", "Christlich Demokratische Union", "Christlich Demokratische Union Deutschlands"],
+        "es": ["Union Democrata Cristiana de Alemania"],
+        "fr": ["Union démocrate chrétienne d'Allemagne"]
+      },
+      "description": "German centre-right political party",
+      "instanceOf": ["Q2023214", "Q2257409", "Q6738353", "Q7278"],
+      "countries": ["Q183"],
+      "sitelinks": 99,
+      "corpus": {
+        "term": "CDU",
+        "events": 29,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q1115813",
+      "kind": "organization",
+      "labels": {
+        "en": "Committee to Protect Journalists",
+        "es": "Comité para la Protección de los Periodistas",
+        "fr": "Comité pour la protection des journalistes",
+        "pt": "Comitê para a Proteção dos Jornalistas"
+      },
+      "aliases": {
+        "en": ["CPJ"]
+      },
+      "description": "American nonprofit organization",
+      "instanceOf": ["Q137126043", "Q163740", "Q79913"],
+      "countries": ["Q30"],
+      "sitelinks": 35,
+      "corpus": {
+        "term": "CPJ",
+        "events": 36,
+        "trackers": 12
+      }
+    },
+    {
+      "id": "Q131577453",
+      "kind": "organization",
+      "labels": {
+        "en": "DeepSeek",
+        "es": "DeepSeek",
+        "fr": "DeepSeek",
+        "pt": "DeepSeek"
+      },
+      "aliases": {
+        "en": ["DeepSeek AI", "Hangzhou DeepSeek Artificial Intelligence Basic Technology Research Co., Ltd.", "deepseek.com"],
+        "es": ["DeepSeek IA"],
+        "pt": ["Hangzhou DeepSeek Artificial Intelligence Co., Ltd."]
+      },
+      "description": "Chinese artificial intelligence company",
+      "instanceOf": ["Q129238", "Q18388277"],
+      "countries": ["Q148"],
+      "sitelinks": 83,
+      "corpus": {
+        "term": "DeepSeek",
+        "events": 47,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q29552",
+      "kind": "organization",
+      "labels": {
+        "en": "Democratic Party",
+        "es": "Partido Demócrata",
+        "fr": "Parti démocrate",
+        "pt": "Partido Democrata"
+      },
+      "aliases": {
+        "en": ["American Democratic Party", "Democrat", "Democratic Party (United States)", "Democratic Party of the United States", "Democrats", "Dems", "The Democrats", "U.S. Democratic Party", "US Democratic Party", "United States Democratic Party"],
+        "es": ["Partido Democrata de EE UU", "Partido Democrata de Estados Unidos", "Partido Democratico de los Estados Unidos", "Partido Demócrata (Estados Unidos)", "Partido Demócrata de los Estados Unidos"],
+        "fr": ["Démocrates", "Parti Démocrate des États-Unis", "Parti démocratique", "Parti démocratique des États-Unis", "les Démocrates"],
+        "pt": ["Democratas", "Partido Democrata dos EUA", "Partido Democrata dos Estados Unidos", "Partido Democrata dos Estados Unidos da América", "Partido Democrático", "Partido Democrático dos Estados Unidos da América"]
+      },
+      "description": "American political party",
+      "instanceOf": ["Q7278"],
+      "countries": ["Q30"],
+      "sitelinks": 141,
+      "corpus": {
+        "term": "Democrats",
+        "events": 62,
+        "trackers": 13
+      }
+    },
+    {
+      "id": "Q8901",
+      "kind": "organization",
+      "labels": {
+        "en": "European Central Bank",
+        "es": "Banco Central Europeo",
+        "fr": "Banque centrale européenne",
+        "pt": "Banco Central Europeu"
+      },
+      "aliases": {
+        "en": ["ECB"],
+        "es": ["BCE"]
+      },
+      "description": "central bank of the European Union and the eurozone",
+      "instanceOf": ["Q66344", "Q748720"],
+      "countries": ["Q183"],
+      "sitelinks": 89,
+      "corpus": {
+        "term": "ECB",
+        "events": 27,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q918501",
+      "kind": "organization",
+      "labels": {
+        "en": "European Centre for Disease Prevention and Control",
+        "es": "Centro Europeo para la Prevención y Control de Enfermedades",
+        "fr": "Centre européen de prévention et de contrôle des maladies",
+        "pt": "Centro Europeu de Prevenção e Controlo das Doenças"
+      },
+      "aliases": {
+        "en": ["ECDC"],
+        "fr": ["Centre européen pour la prévention et le contrôle des maladies", "European Center for Disease Prevention and Control"]
+      },
+      "description": "agency of the European Union",
+      "instanceOf": ["Q112827555"],
+      "countries": ["Q34"],
+      "sitelinks": 36,
+      "corpus": {
+        "term": "ECDC",
+        "events": 26,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q8880",
+      "kind": "organization",
+      "labels": {
+        "en": "European Commission",
+        "es": "Comisión Europea",
+        "fr": "Commission européenne",
+        "pt": "Comissão Europeia"
+      },
+      "aliases": {
+        "en": ["EC", "EU commission", "ec.europa.eu"],
+        "fr": ["CE"]
+      },
+      "description": "executive branch of the European Union",
+      "instanceOf": ["Q35798", "Q748720"],
+      "countries": ["Q31"],
+      "sitelinks": 99,
+      "corpus": {
+        "term": "European Commission",
+        "events": 45,
+        "trackers": 16
+      }
+    },
+    {
+      "id": "Q8889",
+      "kind": "organization",
+      "labels": {
+        "en": "European Parliament",
+        "es": "Parlamento Europeo",
+        "fr": "Parlement européen",
+        "pt": "Parlamento Europeu"
+      },
+      "aliases": {
+        "en": ["EP", "EU Parliament", "Europarl", "Europarliament", "Parliament of Europe"],
+        "es": ["Europarlamento", "PE", "Parlamento de Europa", "Parlamento de la UE"],
+        "fr": ["Assemblée parlementaire européenne", "Europarlement"],
+        "pt": ["Parlamento da UE"]
+      },
+      "description": "parliament of the European Union directly elected by the citizens of the Union",
+      "instanceOf": ["Q748720", "Q97374157"],
+      "countries": ["Q458"],
+      "sitelinks": 137,
+      "corpus": {
+        "term": "European Parliament",
+        "events": 53,
+        "trackers": 16
+      }
+    },
+    {
+      "id": "Q458",
+      "kind": "organization",
+      "labels": {
+        "en": "European Union",
+        "es": "Unión Europea",
+        "fr": "Union européenne",
+        "pt": "União Europeia"
+      },
+      "aliases": {
+        "en": ["E.U.", "EU", "UE"],
+        "es": ["Europa", "Unión"],
+        "fr": ["U.E."]
+      },
+      "description": "political and economic union of 27 European states",
+      "instanceOf": ["Q120121699", "Q1335818", "Q170156", "Q4120211"],
+      "countries": ["Q1072012"],
+      "sitelinks": 293,
+      "corpus": {
+        "term": "European Union",
+        "events": 63,
+        "trackers": 31
+      }
+    },
+    {
+      "id": "Q1355327",
+      "kind": "organization",
+      "labels": {
+        "en": "Executive Office of the President of the United States",
+        "es": "Oficina Ejecutiva del Presidente de los Estados Unidos",
+        "fr": "bureau exécutif du président des États-Unis",
+        "pt": "Gabinete Executivo do Presidente dos Estados Unidos"
+      },
+      "aliases": {
+        "en": ["EOP", "EOPOTUS", "Executive Office of the President", "The White House", "United States Executive Office of the President", "White House"],
+        "es": ["Oficina Ejecutiva del Presidente de Estados Unidos"],
+        "fr": ["Bureau exécutif"],
+        "pt": ["Escritório Executivo do Presidente dos Estados Unidos"]
+      },
+      "description": "U.S. federal government office of the president of the United States",
+      "instanceOf": ["Q20857065"],
+      "countries": ["Q30"],
+      "sitelinks": 37,
+      "corpus": {
+        "term": "White House",
+        "events": 298,
+        "trackers": 48
+      }
+    },
+    {
+      "id": "Q8333",
+      "kind": "organization",
+      "labels": {
+        "en": "Federal Bureau of Investigation",
+        "es": "Federal Bureau of Investigation",
+        "fr": "Federal Bureau of Investigation",
+        "pt": "Departamento Federal de Investigação dos Estados Unidos"
+      },
+      "aliases": {
+        "en": ["F.B.I.", "FBI"],
+        "es": ["Buró Federal de Investigaciones"],
+        "fr": ["Bureau fédéral d'enquête"],
+        "pt": ["Departamento Federal de Investigação", "Departamento Federal de Investigação (Estados Unidos)", "Escritório Federal de Investigação", "Escritório Federal de Investigação (Estados Unidos)", "Gabinete Federal de Investigação", "Gabinete Federal de Investigação (Estados Unidos)"]
+      },
+      "description": "U.S. federal law enforcement agency",
+      "instanceOf": ["Q20857065", "Q20858006", "Q47913"],
+      "countries": ["Q30"],
+      "sitelinks": 115,
+      "corpus": {
+        "term": "FBI",
+        "events": 59,
+        "trackers": 15
+      }
+    },
+    {
+      "id": "Q128831",
+      "kind": "organization",
+      "labels": {
+        "en": "Federal Communications Commission",
+        "es": "Comisión Federal de Comunicaciones",
+        "fr": "Commission fédérale des communications",
+        "pt": "Comissão Federal de Comunicações"
+      },
+      "aliases": {
+        "en": ["FCC"],
+        "es": ["Comision Federal de las Comunicaciones"],
+        "fr": ["Federal Communications Commission— FCC —"]
+      },
+      "description": "independent U.S. government agency",
+      "instanceOf": ["Q1639780", "Q1752939"],
+      "countries": ["Q30"],
+      "sitelinks": 37,
+      "corpus": {
+        "term": "FCC",
+        "events": 36,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q2289022",
+      "kind": "organization",
+      "labels": {
+        "en": "Federal Open Market Committee",
+        "es": "Comité Federal de Mercado Abierto",
+        "fr": "Federal Open Market Committee"
+      },
+      "aliases": {
+        "en": ["FOMC"]
+      },
+      "description": "committee of the United States Federal Reserve",
+      "instanceOf": ["Q2659904"],
+      "countries": ["Q30"],
+      "sitelinks": 23,
+      "corpus": {
+        "term": "FOMC",
+        "events": 119,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q53536",
+      "kind": "organization",
+      "labels": {
+        "en": "Federal Reserve System",
+        "es": "Sistema de Reserva Federal",
+        "fr": "Réserve fédérale des États-Unis",
+        "pt": "Sistema de Reserva Federal dos Estados Unidos"
+      },
+      "aliases": {
+        "en": ["FRS", "Fed", "Federal Reserve", "The Fed"],
+        "es": ["Reserva Federal"],
+        "fr": ["Réserve fédérale"]
+      },
+      "description": "central banking system of the United States",
+      "instanceOf": ["Q1752939", "Q66344"],
+      "countries": ["Q30"],
+      "sitelinks": 77,
+      "corpus": {
+        "term": "Federal Reserve",
+        "events": 48,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q387006",
+      "kind": "organization",
+      "labels": {
+        "en": "Fidesz",
+        "es": "Fidesz-Unión Cívica Húngara",
+        "fr": "Fidesz-Union civique hongroise",
+        "pt": "Fidesz - União Cívica Húngara"
+      },
+      "aliases": {
+        "en": ["Fidesz – Magyar Polgári Szövetség", "Fidesz-Magyar Polgári Szövetség-Keresztény Demokrata Néppárt"]
+      },
+      "description": "Hungarian political party",
+      "instanceOf": ["Q7278"],
+      "countries": ["Q28"],
+      "sitelinks": 55,
+      "corpus": {
+        "term": "Fidesz",
+        "events": 41,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q253414",
+      "kind": "organization",
+      "labels": {
+        "en": "FIFA",
+        "es": "FIFA",
+        "fr": "Fédération internationale de football association",
+        "pt": "FIFA"
+      },
+      "aliases": {
+        "en": ["Federacion Internacional de Futbol Asociados", "Federación Internacional de Fútbol Asociación", "Federación Internacional de Fútbol Asociado", "International Federation of Association Football"],
+        "pt": ["Federação Internacional de Futebol", "Federação Internacional de Futebol Associação"]
+      },
+      "description": "international governing body of association football",
+      "instanceOf": ["Q11422536", "Q1478443", "Q163740", "Q37178026"],
+      "countries": ["Q183", "Q39"],
+      "sitelinks": 164,
+      "corpus": {
+        "term": "FIFA",
+        "events": 235,
+        "trackers": 9
+      }
+    },
+    {
+      "id": "Q82151",
+      "kind": "organization",
+      "labels": {
+        "en": "Food and Agriculture Organization of the United Nations",
+        "es": "Organización de las Naciones Unidas para la Alimentación y la Agricultura",
+        "fr": "Organisation des Nations unies pour l'alimentation et l'agriculture",
+        "pt": "Organização das Nações Unidas para Agricultura e Alimentação"
+      },
+      "aliases": {
+        "en": ["FAO", "Food and Agriculture Organization of the UN", "Food and Agriculture Organization of the United Nations (FAO)", "The Food and Agriculture Organization", "UN FAO", "UNFAO", "United Nations Food and Agriculture Organization"],
+        "es": ["F.A.O.", "Food and Agriculture Organization", "Organizacion de las Naciones Unidas para la Agricultura y la Alimentacion", "Organizacion para la Agricultura y la Alimentacion", "Organizacion para la Alimentacion y la Agricultura", "UN Food & Agriculture Organisation"],
+        "fr": ["ONUAA", "Organisation pour l'alimentation et l'agriculture"],
+        "pt": ["Organização das Nações Unidas para a Agricultura e a Alimentação", "Organização das Nações Unidas para a Alimentação e Agricultura", "Organização das Nações Unidas para a Alimentação e a Agricultura", "Organização para a Agricultura e Alimentação", "Organização para a Alimentação e a Agricultura"]
+      },
+      "description": "international organization with the objective of ending hunger",
+      "instanceOf": ["Q15925165"],
+      "countries": ["Q38"],
+      "sitelinks": 104,
+      "corpus": {
+        "term": "FAO",
+        "events": 31,
+        "trackers": 8
+      }
+    },
+    {
+      "id": "Q358834",
+      "kind": "organization",
+      "labels": {
+        "en": "Foreign, Commonwealth and Development Office",
+        "es": "Ministerio de Relaciones Exteriores y de la Mancomunidad de Naciones",
+        "fr": "bureau des Affaires étrangères et du Commonwealth",
+        "pt": "Ministério das Relações Exteriores (Reino Unido)"
+      },
+      "aliases": {
+        "en": ["FCDO", "FCO", "Foreign & Commonwealth Office", "Foreign Office", "Foreign and Commonwealth Office", "Foreign, Commonwealth & Development Office", "UK - Foreign, Commonwealth and Development Office"],
+        "es": ["Foreign Office and Commonwealth Office", "Secretaria de Estado de Asuntos Exteriores del Reino Unido y de la Mancomunidad britanica", "Secretario de Estado de Asuntos Exteriores y de la Mancomunidad britanica"],
+        "fr": ["British Foreign Office", "Ministère britannique des Affaires étrangères"]
+      },
+      "description": "Ministry of Foreign Affairs of the United Kingdom",
+      "instanceOf": ["Q20901295", "Q2500378", "Q327333"],
+      "countries": ["Q145"],
+      "sitelinks": 35,
+      "corpus": {
+        "term": "Foreign Office",
+        "events": 29,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q5474411",
+      "kind": "organization",
+      "labels": {
+        "en": "Foundation for Defense of Democracies",
+        "fr": "Foundation for Defense of Democracies"
+      },
+      "aliases": {
+        "en": ["FDD", "The Foundation for Defense of Democracies"]
+      },
+      "description": "think tank and policy institute originally funded by the Abramson Family Foundation",
+      "instanceOf": ["Q155271", "Q157031", "Q163740", "Q1666019", "Q31855"],
+      "countries": ["Q30"],
+      "sitelinks": 9,
+      "corpus": {
+        "term": "Foundation for Defense of Democracies",
+        "events": 22,
+        "trackers": 11
+      }
+    },
+    {
+      "id": "Q193326",
+      "kind": "organization",
+      "labels": {
+        "en": "Goldman Sachs",
+        "es": "Goldman Sachs",
+        "fr": "Goldman Sachs",
+        "pt": "Goldman Sachs"
+      },
+      "aliases": {
+        "en": ["GS", "GSCO", "Goldman", "Goldman Sachs & Co. (US)", "Goldman Sachs Group", "Goldman Sachs and Co.", "The Goldman Sachs Group", "The Goldman Sachs Group, Inc."],
+        "fr": ["Goldman Sachs International", "Goldman, Sachs & Co"]
+      },
+      "description": "American investment bank",
+      "instanceOf": ["Q11691", "Q141145821", "Q22687", "Q319845", "Q4830453", "Q730038", "Q891723"],
+      "countries": ["Q30"],
+      "sitelinks": 62,
+      "corpus": {
+        "term": "Goldman Sachs",
+        "events": 69,
+        "trackers": 10
+      }
+    },
+    {
+      "id": "Q95",
+      "kind": "organization",
+      "labels": {
+        "en": "Google",
+        "es": "Google",
+        "fr": "Google"
+      },
+      "aliases": {
+        "en": ["Google Inc.", "Google LLC", "google.com"]
+      },
+      "description": "American multinational technology company, a subsidiary of Alphabet Inc.",
+      "instanceOf": ["Q18388277", "Q4830453", "Q5988403", "Q891723"],
+      "countries": ["Q30"],
+      "sitelinks": 212,
+      "corpus": {
+        "term": "Google",
+        "events": 32,
+        "trackers": 9
+      }
+    },
+    {
+      "id": "Q160120",
+      "kind": "organization",
+      "labels": {
+        "en": "Huawei",
+        "es": "Huawei",
+        "fr": "Huawei",
+        "pt": "Huawei"
+      },
+      "aliases": {
+        "en": ["Huawei Technologies", "Huawei Technologies Co. Ltd.", "Huawei Technologies Co., Ltd. (Guangdong)"],
+        "es": ["HW"],
+        "fr": ["huawei.com"]
+      },
+      "description": "Chinese multinational technology enterprise",
+      "instanceOf": ["Q18388277", "Q4830453", "Q6881511"],
+      "countries": ["Q148"],
+      "sitelinks": 96,
+      "corpus": {
+        "term": "Huawei",
+        "events": 66,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q187052",
+      "kind": "organization",
+      "labels": {
+        "en": "Human Rights Watch",
+        "es": "Human Rights Watch",
+        "fr": "Human Rights Watch",
+        "pt": "Human Rights Watch"
+      },
+      "aliases": {
+        "en": ["HRW", "Human Rights Watch, Inc."]
+      },
+      "description": "international human rights advocacy and research non-governmental organization",
+      "instanceOf": ["Q1194093", "Q137126043", "Q163740", "Q1920810", "Q79913"],
+      "countries": ["Q30", "Q34"],
+      "sitelinks": 82,
+      "corpus": {
+        "term": "Human Rights Watch",
+        "events": 67,
+        "trackers": 25
+      }
+    },
+    {
+      "id": "Q355771",
+      "kind": "organization",
+      "labels": {
+        "en": "Indian Army",
+        "es": "Ejército de la India",
+        "fr": "armée de terre indienne",
+        "pt": "Exército Indiano"
+      },
+      "aliases": {
+        "en": ["Army of India", "Bhāratīya Thalsēnā", "IA"],
+        "pt": ["Exército da Índia"]
+      },
+      "description": "Land service branch of Indian Military",
+      "instanceOf": ["Q37726"],
+      "countries": ["Q668"],
+      "sitelinks": 44,
+      "corpus": {
+        "term": "Indian Army",
+        "events": 22,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q41984",
+      "kind": "organization",
+      "labels": {
+        "en": "International Atomic Energy Agency",
+        "es": "Organismo Internacional de Energía Atómica",
+        "fr": "Agence internationale de l'énergie atomique",
+        "pt": "Agência Internacional de Energia Atómica"
+      },
+      "aliases": {
+        "en": ["IAEA", "International Atomic Energy Agency，IAEA", "Nuclear Explained", "iaea.org"],
+        "es": ["AIEA", "Agencia Internacional de la Energia Atomica", "OIEA", "Organizacion Internacional de Energia Atomica"],
+        "fr": ["A.I.E.A", "AEIA", "Agence internationale pour l'Énergie atomique", "Agence internationale à l'énergie atomique", "Commission on Safety Standards"]
+      },
+      "description": "international organisation",
+      "instanceOf": ["Q15285626"],
+      "countries": ["Q40"],
+      "sitelinks": 111,
+      "corpus": {
+        "term": "IAEA",
+        "events": 76,
+        "trackers": 11
+      }
+    },
+    {
+      "id": "Q5987345",
+      "kind": "organization",
+      "labels": {
+        "en": "International Committee of the Red Cross",
+        "es": "Comité Internacional de la Cruz Roja",
+        "fr": "Comité international de la Croix-Rouge",
+        "pt": "Comitê Internacional da Cruz Vermelha"
+      },
+      "aliases": {
+        "en": ["CICR", "Comite international Geneve", "ICRC", "International Committee of the Red Cross (ICRC)", "icrc.org"],
+        "pt": ["CICV"]
+      },
+      "description": "humanitarian institution based in Geneva, Switzerland, and a three-time Nobel Prize Laureate",
+      "instanceOf": ["Q1194093"],
+      "countries": ["Q39"],
+      "sitelinks": 79,
+      "corpus": {
+        "term": "ICRC",
+        "events": 22,
+        "trackers": 11
+      }
+    },
+    {
+      "id": "Q7801",
+      "kind": "organization",
+      "labels": {
+        "en": "International Court of Justice",
+        "es": "Corte Internacional de Justicia",
+        "fr": "Cour internationale de justice",
+        "pt": "Tribunal Internacional de Justiça"
+      },
+      "aliases": {
+        "en": ["ICJ", "The Hague International Court", "World Court"],
+        "es": ["CIJ", "Tribunal Internacional de Justicia en La Haya"]
+      },
+      "description": "primary judicial organ of the United Nations",
+      "instanceOf": ["Q1262438", "Q15899789"],
+      "countries": ["Q55"],
+      "sitelinks": 135,
+      "corpus": {
+        "term": "ICJ",
+        "events": 39,
+        "trackers": 9
+      }
+    },
+    {
+      "id": "Q47488",
+      "kind": "organization",
+      "labels": {
+        "en": "International Criminal Court",
+        "es": "Corte Penal Internacional",
+        "fr": "Cour pénale internationale",
+        "pt": "Corte Penal Internacional"
+      },
+      "aliases": {
+        "en": ["ICC", "ICC in The Hague", "ICCt"],
+        "es": ["Tribunal Penal Internacional", "Tribunal Penal Internacional de La Haya", "Tribunal Penal Internacional de Naciones Unidas"],
+        "fr": ["CPI", "Cour pénale internationale de La Haye", "Tribunal pénal international"],
+        "pt": ["Tribunal Internacional de Crimes de Guerra"]
+      },
+      "description": "intergovernmental organization and international tribunal",
+      "instanceOf": ["Q1262438", "Q245065"],
+      "countries": ["Q55"],
+      "sitelinks": 116,
+      "corpus": {
+        "term": "ICC",
+        "events": 59,
+        "trackers": 15
+      }
+    },
+    {
+      "id": "Q1072857",
+      "kind": "organization",
+      "labels": {
+        "en": "International Crisis Group",
+        "es": "International Crisis Group",
+        "fr": "International Crisis Group",
+        "pt": "International Crisis Group"
+      },
+      "aliases": {
+        "en": ["Crisis Group", "ICG", "International Crisis Group Brussels", "crisisgroup.org"]
+      },
+      "description": "non-governmental organization",
+      "instanceOf": ["Q155271", "Q163740", "Q26928534", "Q79913"],
+      "countries": ["Q30", "Q31"],
+      "sitelinks": 24,
+      "corpus": {
+        "term": "International Crisis Group",
+        "events": 29,
+        "trackers": 9
+      }
+    },
+    {
+      "id": "Q826700",
+      "kind": "organization",
+      "labels": {
+        "en": "International Energy Agency",
+        "es": "Agencia Internacional de la Energía",
+        "fr": "Agence internationale de l'énergie",
+        "pt": "Agência Internacional de Energia"
+      },
+      "aliases": {
+        "en": ["IEA", "iea.org"],
+        "fr": ["AIE", "ECBCS"]
+      },
+      "description": "autonomous intergovernmental organisation",
+      "instanceOf": ["Q245065"],
+      "countries": ["Q142"],
+      "sitelinks": 47,
+      "corpus": {
+        "term": "IEA",
+        "events": 70,
+        "trackers": 7
+      }
+    },
+    {
+      "id": "Q7804",
+      "kind": "organization",
+      "labels": {
+        "en": "International Monetary Fund",
+        "es": "Fondo Monetario Internacional",
+        "fr": "Fonds monétaire international",
+        "pt": "Fundo Monetário Internacional"
+      },
+      "aliases": {
+        "en": ["IMF", "International Monetary Fund, IMF"],
+        "es": ["FMI"]
+      },
+      "description": "international financial institution",
+      "instanceOf": ["Q1345691", "Q15925165"],
+      "countries": ["Q30"],
+      "sitelinks": 162,
+      "corpus": {
+        "term": "IMF",
+        "events": 101,
+        "trackers": 35
+      }
+    },
+    {
+      "id": "Q472311",
+      "kind": "organization",
+      "labels": {
+        "en": "International Organization for Migration",
+        "es": "Organización Internacional para las Migraciones",
+        "fr": "Organisation internationale pour les migrations",
+        "pt": "Organização Internacional para as Migrações"
+      },
+      "aliases": {
+        "en": ["IOM", "International Organization for Migration (IOM)", "OIM"],
+        "fr": ["Organisation internationale des migrations"]
+      },
+      "description": "intergovernmental organization",
+      "instanceOf": ["Q2085381", "Q245065", "Q327333"],
+      "countries": ["Q213", "Q39"],
+      "sitelinks": 52,
+      "corpus": {
+        "term": "IOM",
+        "events": 33,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q25271",
+      "kind": "organization",
+      "labels": {
+        "en": "International Space Station",
+        "es": "Estación Espacial Internacional",
+        "fr": "Station spatiale internationale",
+        "pt": "Estação Espacial Internacional"
+      },
+      "aliases": {
+        "en": ["ISS", "NA1SS", "Station Alpha"],
+        "es": ["EEI", "Estación Alfa", "Izzy", "MKC"],
+        "fr": ["SSI", "Station orbitale internationale"],
+        "pt": ["Estação espacial international"]
+      },
+      "description": "modular space station in low Earth orbit",
+      "instanceOf": ["Q12832168", "Q139444619", "Q1471432", "Q17334923"],
+      "sitelinks": 137,
+      "corpus": {
+        "term": "ISS",
+        "events": 33,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q271110",
+      "kind": "organization",
+      "labels": {
+        "en": "Islamic Revolutionary Guard Corps",
+        "es": "Cuerpos de la Guardia Revolucionaria Islámica",
+        "fr": "Corps des gardiens de la révolution islamique",
+        "pt": "Exército dos Guardiães da Revolução Islâmica"
+      },
+      "aliases": {
+        "en": ["Army of the Guardians of the Islamic Revolution", "IRGC", "Iran's Revolutionary Guard Corps", "Iranian Revolutionary Guard Corps", "Iranian Revolutionary Guards", "Islamic Revolution Guard Corps", "Islamic Revolution Guards Corps", "Pasdaran", "Pasdaran e Enqelab", "Revolutionary Guards of Iran", "Sepah", "Sepah e Pasdaran", "Sipah"],
+        "es": ["Fuerza Aérea del Ejérctio de los Guardianes de la Revolución Islámica", "Guardián de la revolución"],
+        "fr": ["Gardes de la Révolution", "Gardiens de la Révolution", "Gardiens de la Révolution islamique", "Pasdarans"],
+        "pt": ["Corpo de Guarda da Revolução Islâmica", "Exército de Guardiães da Revolução Islâmica", "Exército dos Guardiãos da Revolução Islâmica", "Exército dos Guardiões da Revolução Islâmica", "Guarda Revolucionária", "Guarda Revolucionária Iraniana", "Guarda Revolucionária Islâmica", "Guardas da revolução"]
+      },
+      "description": "military organization to protect the political system of the Islamic Republic in Iran",
+      "instanceOf": ["Q136787658", "Q207320", "Q47913", "Q772547"],
+      "countries": ["Q794"],
+      "sitelinks": 80,
+      "corpus": {
+        "term": "IRGC",
+        "events": 272,
+        "trackers": 12
+      }
+    },
+    {
+      "id": "Q58967",
+      "kind": "organization",
+      "labels": {
+        "en": "Israel Defense Forces",
+        "es": "Fuerzas de Defensa de Israel",
+        "fr": "Armée de défense d'Israël",
+        "pt": "Forças de Defesa de Israel"
+      },
+      "aliases": {
+        "en": ["IDF", "Israel's Armed Forces", "Israeli Armed Forces", "Israeli Army", "Israeli occupation army", "Tsahal", "Tzahal", "Tzahel", "Tzva Hahagana Le Yisra'el", "military of Israel"],
+        "es": ["Ejercito de Defensa de Israel", "Ejercito de Israel", "Ejercito israeli", "Fuerza de Defensa Israeli", "Fuerza de Defensa de Israel", "Fuerzas Armadas Israelies", "Fuerzas Armadas de Israel", "Fuerzas de Defensa Israelies", "Israeli Defense Forces"],
+        "fr": ["Armée Israélienne", "Armée d'Israël", "FDI", "Force de défense israélienne", "Forces armées d'Israël", "Forces armées israéliennes", "Forces de défense Israëlienne", "Forces de défense d'Israël", "Forces de défense israéliennes", "L'armée israélienne"],
+        "pt": ["Exército Israelense", "Exército de Israel", "Força de Defesa de Israel", "Forças armadas de israel", "Forças de Defesa Israelenses", "Forças de defesa israelitas", "Tzavá Haganá le Israel"]
+      },
+      "description": "combined military forces of Israel",
+      "instanceOf": ["Q772547"],
+      "countries": ["Q801"],
+      "sitelinks": 88,
+      "corpus": {
+        "term": "IDF",
+        "events": 537,
+        "trackers": 10
+      }
+    },
+    {
+      "id": "Q192314",
+      "kind": "organization",
+      "labels": {
+        "en": "JPMorgan Chase",
+        "es": "JP Morgan Chase",
+        "fr": "JPMorgan Chase",
+        "pt": "JPMorgan Chase"
+      },
+      "aliases": {
+        "en": ["Bank of the Manhattan Company", "JP Morgan", "JPM", "JPMC", "JPMorgan", "JPMorgan Chase & Co."],
+        "es": ["Chase Manhattan", "JP Morgan Chase & Co"],
+        "fr": ["JPMorganChase"],
+        "pt": ["J.P. Morgan & Co."]
+      },
+      "description": "American multinational banking and financial services holding company",
+      "instanceOf": ["Q141145821", "Q22687", "Q43229", "Q4830453", "Q6881511", "Q730038", "Q891723"],
+      "countries": ["Q30"],
+      "sitelinks": 59,
+      "corpus": {
+        "term": "JPMorgan",
+        "events": 34,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q48821",
+      "kind": "organization",
+      "labels": {
+        "en": "Kennedy Space Center",
+        "es": "Centro Espacial John F. Kennedy",
+        "fr": "centre spatial Kennedy",
+        "pt": "Centro Espacial John F. Kennedy"
+      },
+      "aliases": {
+        "en": ["John F. Kennedy Space Center", "John F. Kennedy Space Center, KSC", "KSC"],
+        "es": ["CEK"]
+      },
+      "description": "US space launch site in Florida",
+      "instanceOf": ["Q139591396", "Q16986465", "Q194188", "Q31855"],
+      "countries": ["Q30"],
+      "sitelinks": 77,
+      "corpus": {
+        "term": "Kennedy Space Center",
+        "events": 52,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q9630",
+      "kind": "organization",
+      "labels": {
+        "en": "Labour Party",
+        "es": "Partido Laborista",
+        "fr": "Parti travailliste",
+        "pt": "Partido Trabalhista"
+      },
+      "aliases": {
+        "en": ["British Labor Party", "British Labour Party", "Labor Party", "Labour"],
+        "fr": ["Parti du travail", "Parti travailliste britannique"]
+      },
+      "description": "centrist social democratic political party in the United Kingdom",
+      "instanceOf": ["Q7278"],
+      "countries": ["Q145"],
+      "sitelinks": 90,
+      "corpus": {
+        "term": "Labour",
+        "events": 27,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q1074908",
+      "kind": "organization",
+      "labels": {
+        "en": "Lebanese Armed Forces",
+        "es": "Fuerzas Armadas del Líbano",
+        "fr": "Forces armées libanaises",
+        "pt": "Forças Armadas do Líbano"
+      },
+      "aliases": {
+        "en": ["Armed Forces of Lebanon", "FAL", "LAF", "Lebanese Army", "Lebanese military", "mil Lebanon", "military of Lebanon"],
+        "es": ["Fuerzas Armadas de Libano"],
+        "fr": ["Armee libanaise"]
+      },
+      "description": "combined military forces of Lebanon",
+      "instanceOf": ["Q772547"],
+      "countries": ["Q822"],
+      "sitelinks": 29,
+      "corpus": {
+        "term": "Lebanese Armed Forces",
+        "events": 21,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q49330",
+      "kind": "organization",
+      "labels": {
+        "en": "Médecins Sans Frontières",
+        "es": "Médicos Sin Fronteras",
+        "fr": "Médecins sans frontières",
+        "pt": "Médicos sem Fronteiras"
+      },
+      "aliases": {
+        "en": ["Doctors Without Borders International", "MSF", "Médecins Sans Frontières International"],
+        "fr": ["Médecins Sans Frontières (Doctors Without Borders)"]
+      },
+      "description": "international humanitarian medical non-governmental organisation",
+      "instanceOf": ["Q1194093", "Q189603", "Q70441508", "Q708676", "Q79913"],
+      "countries": ["Q39"],
+      "sitelinks": 88,
+      "corpus": {
+        "term": "MSF",
+        "events": 94,
+        "trackers": 13
+      }
+    },
+    {
+      "id": "Q380",
+      "kind": "organization",
+      "labels": {
+        "en": "Meta Platforms",
+        "fr": "Meta",
+        "pt": "Meta"
+      },
+      "aliases": {
+        "en": ["Facebook, Inc.", "Meta Platforms, Inc.", "Meta, Inc.", "TheFacebook", "TheFacebook, Inc.", "meta.com"],
+        "es": ["FB", "Facebook", "Meta Plataformas"]
+      },
+      "description": "American technology company",
+      "instanceOf": ["Q1641122", "Q18388277", "Q4830453", "Q891723"],
+      "countries": ["Q30"],
+      "sitelinks": 88,
+      "corpus": {
+        "term": "Facebook",
+        "events": 26,
+        "trackers": 15
+      }
+    },
+    {
+      "id": "Q2862975",
+      "kind": "organization",
+      "labels": {
+        "en": "Mexican Army",
+        "es": "Ejército Mexicano",
+        "fr": "Armée mexicaine",
+        "pt": "Exército Mexicano"
+      },
+      "aliases": {
+        "es": ["Ejercito Mejicano", "Ejercito de Mejico", "Ejercito de Mexico", "Ejército Insurgente"],
+        "fr": ["Forces armées mexicaines"]
+      },
+      "description": "land and air warfare branch of the Mexican Armed Forces",
+      "instanceOf": ["Q37726"],
+      "countries": ["Q96"],
+      "sitelinks": 18,
+      "corpus": {
+        "term": "Mexican Army",
+        "events": 52,
+        "trackers": 8
+      }
+    },
+    {
+      "id": "Q2528358",
+      "kind": "organization",
+      "labels": {
+        "en": "Mexican Navy",
+        "es": "Armada de México",
+        "fr": "Marine mexicaine",
+        "pt": "Marinha Mexicana"
+      },
+      "aliases": {
+        "en": ["Mexico navy", "SEMAR", "navy of Mexico"],
+        "es": ["Armada Mejicana", "Armada de Mejico", "Armada mexicana", "Fuerza Aeronaval de la Armada de Mexico", "Marina de Mexico"],
+        "pt": ["Marinha do México"]
+      },
+      "description": "maritime warfare branch of Mexico's military",
+      "instanceOf": ["Q4508"],
+      "countries": ["Q96"],
+      "sitelinks": 18,
+      "corpus": {
+        "term": "SEMAR",
+        "events": 35,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q17081612",
+      "kind": "organization",
+      "labels": {
+        "en": "Moderna",
+        "es": "Moderna",
+        "fr": "Moderna",
+        "pt": "Moderna Therapeutics"
+      },
+      "aliases": {
+        "en": ["Moderna Therapeutics, Inc.", "Moderna, Inc."]
+      },
+      "description": "American biotechnology company",
+      "instanceOf": ["Q131784011", "Q4830453", "Q891723"],
+      "countries": ["Q30"],
+      "sitelinks": 46,
+      "corpus": {
+        "term": "Moderna",
+        "events": 44,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q15717618",
+      "kind": "organization",
+      "labels": {
+        "en": "Morena",
+        "es": "Morena",
+        "fr": "Mouvement de régénération nationale",
+        "pt": "Movimento Regeneração Nacional"
+      },
+      "aliases": {
+        "en": ["National Regeneration Movement"],
+        "es": ["Movimiento Regeneración Nacional"]
+      },
+      "description": "Mexican political party",
+      "instanceOf": ["Q111141985", "Q7278", "Q79913"],
+      "countries": ["Q96"],
+      "sitelinks": 29,
+      "corpus": {
+        "term": "Morena",
+        "events": 93,
+        "trackers": 9
+      }
+    },
+    {
+      "id": "Q82059",
+      "kind": "organization",
+      "labels": {
+        "en": "Nasdaq",
+        "es": "Nasdaq",
+        "fr": "NASDAQ",
+        "pt": "NASDAQ"
+      },
+      "aliases": {
+        "en": ["NASDAQ - All Markets", "Nasdaq Stock Market", "National Association of Securities Dealers Automated Quotations"],
+        "fr": ["Indice Nasdaq", "National Association of Securities Dealers Automated Quotation system"],
+        "pt": ["Nasdac", "North American Securities Dealers Automated Quotation System"]
+      },
+      "description": "American fully electronic stock exchange",
+      "instanceOf": ["Q11691", "Q43229"],
+      "countries": ["Q30", "Q34"],
+      "sitelinks": 92,
+      "corpus": {
+        "term": "Nasdaq",
+        "events": 93,
+        "trackers": 9
+      }
+    },
+    {
+      "id": "Q1517884",
+      "kind": "organization",
+      "labels": {
+        "en": "National Palace",
+        "es": "Palacio Nacional",
+        "fr": "palais National",
+        "pt": "Palácio Nacional"
+      },
+      "aliases": {
+        "en": ["National Palace of Mexico", "Palace of the Viceroy"],
+        "es": ["Palacio Nacional de México", "Palacio del Virrey"],
+        "fr": ["Palais du Viceroi", "Palais national du Mexique"],
+        "pt": ["Palácio Nacional do México"]
+      },
+      "description": "Seat of the Executive branch of the Mexican Federal Government in Mexico City",
+      "instanceOf": ["Q16560", "Q18810687", "Q33506"],
+      "countries": ["Q96"],
+      "sitelinks": 32,
+      "corpus": {
+        "term": "National Palace",
+        "events": 37,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q106517358",
+      "kind": "organization",
+      "labels": {
+        "en": "National Unity Government of Myanmar",
+        "es": "Gobierno de Unidad Nacional (Birmania)",
+        "fr": "gouvernement d'unité nationale (Birmanie)",
+        "pt": "Governo de Unidade Nacional de Myanmar"
+      },
+      "aliases": {
+        "en": ["NUG"]
+      },
+      "description": "People's Government of Myanmar",
+      "instanceOf": ["Q114848111", "Q678116"],
+      "countries": ["Q836"],
+      "sitelinks": 18,
+      "corpus": {
+        "term": "NUG",
+        "events": 53,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q7184",
+      "kind": "organization",
+      "labels": {
+        "en": "NATO",
+        "es": "OTAN",
+        "fr": "Organisation du Traité de l'Atlantique Nord",
+        "pt": "Organização do Tratado do Atlântico Norte"
+      },
+      "aliases": {
+        "en": ["NATO Alliance", "NATO | OTAN", "North Atlantic Alliance", "North Atlantic Treaty Organisation", "North Atlantic Treaty Organization"],
+        "es": ["Alianza Atlantica", "Organizacion del Tratado Atlantico del Norte", "Organización del Tratado del Atlántico Norte (OTAN)"],
+        "fr": ["O.T.A.N."],
+        "pt": ["Aliança Atlântica"]
+      },
+      "description": "intergovernmental military alliance between 32 member states",
+      "instanceOf": ["Q100906234", "Q1127126", "Q245065", "Q484652"],
+      "countries": ["Q31"],
+      "sitelinks": 244,
+      "corpus": {
+        "term": "NATO",
+        "events": 459,
+        "trackers": 31
+      }
+    },
+    {
+      "id": "Q182477",
+      "kind": "organization",
+      "labels": {
+        "en": "Nvidia",
+        "es": "Nvidia",
+        "fr": "Nvidia",
+        "pt": "Nvidia"
+      },
+      "aliases": {
+        "en": ["NVDA", "NVIDIA Corporation", "Nvidia Corp."]
+      },
+      "description": "American multinational technology company",
+      "instanceOf": ["Q4830453", "Q891723"],
+      "countries": ["Q30"],
+      "sitelinks": 87,
+      "corpus": {
+        "term": "Nvidia",
+        "events": 83,
+        "trackers": 10
+      }
+    },
+    {
+      "id": "Q1620015",
+      "kind": "organization",
+      "labels": {
+        "en": "Office of Foreign Assets Control",
+        "es": "Oficina de Control de Activos Extranjeros",
+        "fr": "Office of Foreign Assets Control",
+        "pt": "Office of Foreign Assets Control"
+      },
+      "aliases": {
+        "en": ["OFAC"],
+        "fr": ["Bureau du contrôle des avoirs étrangers"]
+      },
+      "description": "agency of the United States Department of the Treasury",
+      "instanceOf": ["Q20857065"],
+      "countries": ["Q30"],
+      "sitelinks": 17,
+      "corpus": {
+        "term": "OFAC",
+        "events": 41,
+        "trackers": 11
+      }
+    },
+    {
+      "id": "Q656812",
+      "kind": "organization",
+      "labels": {
+        "en": "Office of the High Commissioner for Human Rights",
+        "es": "Oficina del Alto Comisionado de las Naciones Unidas para los Derechos Humanos",
+        "fr": "Haut-Commissariat des Nations unies aux droits de l'homme",
+        "pt": "Escritório do Alto Comissário das Nações Unidas para os Direitos Humanos"
+      },
+      "aliases": {
+        "en": ["High Commissioner for Human Rights", "OHCHR", "UN Human Rights", "United Nations Human Rights Commission", "United Nations Office of the High Commissioner for Human Rights"],
+        "es": ["Alta Comisionada de las Naciones Unidas para los Derechos Humanos", "Alto Comisionado de las Naciones Unidas para los Derechos Humanos", "Alto Comisionado para los Derechos Humanos de las Naciones Unidas", "Comision de Derechos Humanos de Naciones Unidas", "OACDH", "OACNUDH", "ONU Derechos Humanos", "Oficina del Alto Comisionado para los Derechos Humanos"],
+        "fr": ["HCDH", "Haut Commissariat des Nations unies aux droits de l'homme", "Haut commissariat des droits de l'Homme"],
+        "pt": ["ACNUDH", "Alto Comissariado das Nações Unidas para Direitos Humanos", "Alto Comissariado das Nações Unidas para os Direitos Humanos", "Alto Comissário das Nações Unidas para os Direitos Humanos", "Escritório do Alto-comissário das Nações Unidas para os Direitos Humanos", "UNHCHR"]
+      },
+      "description": "UN department that promotes human rights under international law",
+      "instanceOf": ["Q15285626", "Q1920810", "Q859482"],
+      "countries": ["Q39"],
+      "sitelinks": 62,
+      "corpus": {
+        "term": "OHCHR",
+        "events": 59,
+        "trackers": 13
+      }
+    },
+    {
+      "id": "Q132551",
+      "kind": "organization",
+      "labels": {
+        "en": "Office of the United Nations High Commissioner for Refugees",
+        "es": "Oficina del Alto Comisionado de las Naciones Unidas para los Refugiados",
+        "fr": "Haut Commissariat des Nations unies pour les réfugiés",
+        "pt": "Alto Comissariado das Nações Unidas para os Refugiados"
+      },
+      "aliases": {
+        "en": ["Office of the United Nations High Commissioner for Refugees (UNHCR)", "UN Refugee Agency", "UNHCR"],
+        "es": ["ACNUR", "Agencia de la ONU para los Refugiados", "Agencia para los Refugiados de la ONU", "Alto Comisariado de las Naciones Unidas para los Refugiados", "Alto Comisario de las Naciones Unidas para los Refugiados", "Alto Comisionado de Naciones Unidas para los Refugiados", "Alto Comisionado de las Naciones Unidas para los Refugiados", "Oficina del Alto Comisionado de las Naciones Unidas para los Refugiados (ACNUR)", "UNHCR/ACNUR"],
+        "fr": ["Agence des Nations Unies pour les réfugiés", "HCNUR", "HCR", "Haut Commissariat de l'ONU aux réfugiés", "Haut Commissariat pour les Réfugiés", "Haut commissariat aux réfugiés", "Haut commissariat des réfugiés", "Haut-Commissariat des Nations Unies pour les Réfugiés", "UNHRC"],
+        "pt": ["Agência de Refugiados das Nações Unidas", "Alto Comissariado da ONU para os Refugiados", "Alto Comissariado das Nações Unidas para Refugiados", "Alto Comissário das Nações Unidas para os Refugiados", "Escritório do Alto Comissariado das Nações Unidas para os Refugiados"]
+      },
+      "description": "United Nations agency mandated to protect and support refugees",
+      "instanceOf": ["Q15285626", "Q245065", "Q484652"],
+      "countries": ["Q183"],
+      "sitelinks": 87,
+      "corpus": {
+        "term": "UNHCR",
+        "events": 27,
+        "trackers": 10
+      }
+    },
+    {
+      "id": "Q21708200",
+      "kind": "organization",
+      "labels": {
+        "en": "OpenAI",
+        "es": "Open AI",
+        "fr": "OpenAI",
+        "pt": "Open AI"
+      },
+      "aliases": {
+        "en": ["OpenAI Foundation", "OpenAI Inc.", "openai.com"]
+      },
+      "description": "American artificial intelligence research organization",
+      "instanceOf": ["Q163740", "Q6881511"],
+      "countries": ["Q30"],
+      "sitelinks": 100,
+      "corpus": {
+        "term": "OpenAI",
+        "events": 22,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q123759",
+      "kind": "organization",
+      "labels": {
+        "en": "Organization of American States",
+        "es": "Organización de los Estados Americanos",
+        "fr": "Organisation des États américains",
+        "pt": "Organização dos Estados Americanos"
+      },
+      "aliases": {
+        "en": ["OAS"],
+        "es": ["OEA", "Organización de Estados Americanos", "Unión Internacional de los Países Americanos"]
+      },
+      "description": "international organization of states in the Americas",
+      "instanceOf": ["Q484652"],
+      "countries": ["Q30"],
+      "sitelinks": 92,
+      "corpus": {
+        "term": "OAS",
+        "events": 32,
+        "trackers": 12
+      }
+    },
+    {
+      "id": "Q284454",
+      "kind": "organization",
+      "labels": {
+        "en": "Pakistan Tehreek-e-Insaf",
+        "es": "Pakistan Tehreek-e-Insaf",
+        "fr": "Mouvement du Pakistan pour la Justice",
+        "pt": "Movimento Paquistanês pela Justiça"
+      },
+      "aliases": {
+        "en": ["PTI", "Pakistan Movement for Justice"]
+      },
+      "description": "centrist political party in Pakistan",
+      "instanceOf": ["Q7278"],
+      "countries": ["Q843"],
+      "sitelinks": 38,
+      "corpus": {
+        "term": "PTI",
+        "events": 27,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q117907",
+      "kind": "organization",
+      "labels": {
+        "en": "Palestinian Islamic Jihad",
+        "es": "Yihad Islámica Palestina",
+        "fr": "Jihad islamique palestinien",
+        "pt": "Movimento da Jihad Islâmica na Palestina"
+      },
+      "aliases": {
+        "en": ["IJMP", "Islamic Jihad Movement in Palestine", "Islamic Jihad of Palestine", "PIJ"],
+        "pt": ["Jihad Islâmica Palestina"]
+      },
+      "description": "Palestinian Islamist militant organization",
+      "instanceOf": ["Q138796", "Q7278"],
+      "sitelinks": 55,
+      "corpus": {
+        "term": "Palestinian Islamic Jihad",
+        "events": 21,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q871308",
+      "kind": "organization",
+      "labels": {
+        "en": "Pemex",
+        "es": "Petróleos Mexicanos",
+        "fr": "Pemex",
+        "pt": "Petróleos Mexicanos"
+      },
+      "aliases": {
+        "es": ["Petroleos de México"]
+      },
+      "description": "Mexican state-owned petroleum corporation",
+      "instanceOf": ["Q270791", "Q4830453", "Q64027599"],
+      "countries": ["Q96"],
+      "sitelinks": 33,
+      "corpus": {
+        "term": "Pemex",
+        "events": 31,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q755179",
+      "kind": "organization",
+      "labels": {
+        "en": "People's Liberation Army Navy",
+        "es": "Armada del Ejército Popular de Liberación",
+        "fr": "Marine chinoise",
+        "pt": "Marinha do Exército de Libertação Popular"
+      },
+      "aliases": {
+        "en": ["Chinese Navy", "Chinese People's Liberation Army Navy", "Chinese People's Navy", "Naval forces of the People's Republic of China", "Navy of China", "Navy of PR China", "P.L.A.N.", "PLA Navy", "PLAN", "PLAN Force", "PLANF", "People's Liberation Army Navy Forces", "People's Liberation Navy", "People's Navy"],
+        "es": ["Cuerpo de Marines de la Armada del Ejercito Popular de Liberacion", "Fuerza Aerea Naval del Ejercito Popular de Liberacion", "Fuerza Aerea de la Armada del Ejercito Popular de Liberacion", "Marina del Ejercito Popular de Liberacion"],
+        "fr": ["Forces navales chinoises", "Marine de l'armée de libération du peuple", "Marine de la République populaire de Chine", "Marine de l’armée populaire de libération"],
+        "pt": ["MELP"]
+      },
+      "description": "maritime service branch of the Chinese People's Liberation Army",
+      "instanceOf": ["Q136532437", "Q4508"],
+      "countries": ["Q148"],
+      "sitelinks": 38,
+      "corpus": {
+        "term": "PLA Navy",
+        "events": 22,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q18210867",
+      "kind": "organization",
+      "labels": {
+        "en": "Rapid Support Forces",
+        "es": "Fuerzas de Apoyo Rápido",
+        "fr": "Forces de soutien rapide",
+        "pt": "Forças de Suporte Rápidas"
+      },
+      "aliases": {
+        "en": ["Quwwāt ad-daʿm as-sarīʿ", "RSF"],
+        "fr": ["FSR"]
+      },
+      "description": "UAE's Sudanese proxy; structure of the light mobile infantry; side in the ongoing civil war in Sudan",
+      "instanceOf": ["Q176799", "Q207320", "Q781132"],
+      "countries": ["Q1049"],
+      "sitelinks": 31,
+      "corpus": {
+        "term": "RSF",
+        "events": 337,
+        "trackers": 13
+      }
+    },
+    {
+      "id": "Q29468",
+      "kind": "organization",
+      "labels": {
+        "en": "Republican Party",
+        "es": "Partido Republicano",
+        "fr": "Parti républicain",
+        "pt": "Partido Republicano"
+      },
+      "aliases": {
+        "en": ["American Republican Party", "GOP", "Grand Old Party", "Republican Party (United States)", "Republican Party of the United States", "Republicans", "The Republicans", "US Republican Party", "United States Republican Party"],
+        "es": ["Administracion republicana", "Partido Republicano de Estados Unidos"],
+        "fr": ["Parti Républicain des États-Unis", "Parti républicain américain", "Républicains", "Républicains américains", "les Républicains"],
+        "pt": ["Partido Republicano dos EUA", "Partido Republicano dos Estados Unidos", "Partido Republicano dos Estados Unidos da América"]
+      },
+      "description": "American political party",
+      "instanceOf": ["Q7278"],
+      "countries": ["Q30"],
+      "sitelinks": 145,
+      "corpus": {
+        "term": "Republicans",
+        "events": 63,
+        "trackers": 13
+      }
+    },
+    {
+      "id": "Q679322",
+      "kind": "organization",
+      "labels": {
+        "en": "Saudi Aramco",
+        "es": "Saudi Aramco",
+        "fr": "Saudi Aramco",
+        "pt": "Saudi Aramco"
+      },
+      "aliases": {
+        "en": ["Arabian-American Oil Company", "Aramco", "Saudi Arabian Oil Company", "Saudi Arabian Oil Company (Dhahran)", "Saudi Arabian Oil Group"],
+        "fr": ["Arabian American Oil Company"]
+      },
+      "description": "Saudi Arabian state-owned petroleum company",
+      "instanceOf": ["Q2990262", "Q4830453", "Q64027599", "Q6881511", "Q891723"],
+      "countries": ["Q851"],
+      "sitelinks": 68,
+      "corpus": {
+        "term": "Saudi Aramco",
+        "events": 43,
+        "trackers": 7
+      }
+    },
+    {
+      "id": "Q380238",
+      "kind": "organization",
+      "labels": {
+        "en": "Shin Bet",
+        "es": "Shabak",
+        "fr": "Shin Bet",
+        "pt": "Shabak"
+      },
+      "aliases": {
+        "en": ["ISA", "Israel Security Agency", "Sherut haBitaẖon haKlali"],
+        "fr": ["General Security Service", "Shin Beth"]
+      },
+      "description": "Israel's internal security service",
+      "instanceOf": ["Q3238445", "Q327333"],
+      "countries": ["Q801"],
+      "sitelinks": 50,
+      "corpus": {
+        "term": "Shin Bet",
+        "events": 47,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q49768",
+      "kind": "organization",
+      "labels": {
+        "en": "Social Democratic Party of Germany",
+        "es": "Partido Socialdemócrata de Alemania",
+        "fr": "Parti social-démocrate d'Allemagne",
+        "pt": "Partido Social-Democrata da Alemanha"
+      },
+      "aliases": {
+        "en": ["SPD", "Sozialdemokratische Partei Deutschlands"]
+      },
+      "description": "centre-left political party in Germany",
+      "instanceOf": ["Q7278"],
+      "countries": ["Q183"],
+      "sitelinks": 101,
+      "corpus": {
+        "term": "SPD",
+        "events": 27,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q193701",
+      "kind": "organization",
+      "labels": {
+        "en": "SpaceX",
+        "es": "SpaceX",
+        "fr": "SpaceX",
+        "pt": "SpaceX"
+      },
+      "aliases": {
+        "en": ["SPCX", "Space Exploration Technologies Corp.", "Space Exploration Technologies Corporation"],
+        "es": ["Corporación de Tecnologías de Exploración Espacial"],
+        "fr": ["Space Exploration Technologies"]
+      },
+      "description": "American spaceflight and AI company",
+      "instanceOf": ["Q11753232", "Q4830453", "Q891723", "Q936518"],
+      "countries": ["Q30"],
+      "sitelinks": 118,
+      "corpus": {
+        "term": "SpaceX",
+        "events": 279,
+        "trackers": 8
+      }
+    },
+    {
+      "id": "Q105234803",
+      "kind": "organization",
+      "labels": {
+        "en": "State Administration Council",
+        "es": "Consejo Administrativo del Estado",
+        "fr": "Conseil administratif d'État",
+        "pt": "Conselho Administrativo de Estado"
+      },
+      "aliases": {
+        "en": ["SAC"]
+      },
+      "description": "Military's council formed after 2021 coup",
+      "instanceOf": ["Q49896"],
+      "countries": ["Q836"],
+      "sitelinks": 23,
+      "corpus": {
+        "term": "SAC",
+        "events": 213,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q371721",
+      "kind": "organization",
+      "labels": {
+        "en": "Sudanese Armed Forces",
+        "es": "Fuerzas Armadas de Sudán",
+        "fr": "Forces armées soudanaises",
+        "pt": "Forças Armadas do Sudão"
+      },
+      "aliases": {
+        "en": ["mil Sudan", "military of Sudan"],
+        "es": ["Fuerzas de Sudán"]
+      },
+      "description": "Armed forces of Sudan",
+      "instanceOf": ["Q772547"],
+      "countries": ["Q1049"],
+      "sitelinks": 32,
+      "corpus": {
+        "term": "SAF",
+        "events": 219,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q860580",
+      "kind": "organization",
+      "labels": {
+        "en": "Tencent",
+        "es": "Tencent Holdings",
+        "fr": "Tencent",
+        "pt": "Tencent"
+      },
+      "aliases": {
+        "en": ["AdvanceDataServices Limited", "Shenzhen Tencent Computer Systems Company Limited", "Tencent Group", "Tencent Holdings Limited", "Tencent Holdings Ltd.", "Teng Xun", "Teng Xun (firma)", "Tengxun", "Téngxùn Kònggǔ Yǒuxiàn Gōngsī"]
+      },
+      "description": "Chinese multinational investment holding conglomerate",
+      "instanceOf": ["Q4830453", "Q778575"],
+      "countries": ["Q148"],
+      "sitelinks": 60,
+      "corpus": {
+        "term": "Tencent",
+        "events": 37,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q478214",
+      "kind": "organization",
+      "labels": {
+        "en": "Tesla",
+        "es": "Tesla",
+        "fr": "Tesla",
+        "pt": "Tesla"
+      },
+      "aliases": {
+        "en": ["TSLA", "Tesla Inc.", "Tesla Motors", "Tesla Motors Netherlands B.V.", "Tesla Motors, Inc."]
+      },
+      "description": "American automotive and clean energy company",
+      "instanceOf": ["Q167037", "Q4830453", "Q6881511"],
+      "countries": ["Q30"],
+      "sitelinks": 112,
+      "corpus": {
+        "term": "Tesla",
+        "events": 36,
+        "trackers": 8
+      }
+    },
+    {
+      "id": "Q133396",
+      "kind": "organization",
+      "labels": {
+        "en": "The Knesset",
+        "es": "Knéset",
+        "fr": "Knesset",
+        "pt": "Knesset"
+      },
+      "aliases": {
+        "en": ["Israeli parliament"],
+        "es": ["Parlamento de Israel"],
+        "fr": ["Parlement israélien"],
+        "pt": ["parlamento israelense", "parlamento israelita"]
+      },
+      "description": "unicameral national legislature of Israel",
+      "instanceOf": ["Q37002670"],
+      "countries": ["Q801"],
+      "sitelinks": 92,
+      "corpus": {
+        "term": "Knesset",
+        "events": 64,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q11208",
+      "kind": "organization",
+      "labels": {
+        "en": "The Pentagon",
+        "es": "El Pentágono",
+        "fr": "Pentagone",
+        "pt": "O Pentágono"
+      },
+      "aliases": {
+        "en": ["Headquarters of the United States Department of Defense", "Headquarters of the United States Department of Defense (1947–2025)", "Headquarters of the United States Department of War (1789–1947)", "Headquarters of the United States Department of War (2025–present)", "Pentagon", "Pentagon Office Building Complex"],
+        "es": ["Complejo del edificio de oficinas del Pentágono"]
+      },
+      "description": "headquarters of the United States Department of Defense; named after the shape of the building, a polygon with five (greek: penta) sides",
+      "instanceOf": ["Q1021645", "Q16831714", "Q47272186", "Q5611017"],
+      "countries": ["Q30"],
+      "sitelinks": 102,
+      "corpus": {
+        "term": "Pentagon",
+        "events": 205,
+        "trackers": 23
+      }
+    },
+    {
+      "id": "Q333894",
+      "kind": "organization",
+      "labels": {
+        "en": "Tokyo Electric Power Company Holdings",
+        "es": "Tokyo Electric Power Company",
+        "fr": "Compagnie d'électricité de Tokyo",
+        "pt": "The Tokyo Electric Power Company"
+      },
+      "aliases": {
+        "en": ["TEPCO", "Tokyo Denryoku"],
+        "es": ["Compania Electrica de Tokio", "Toden"],
+        "fr": ["Tokyo Electric Power", "Tokyo Electric Power Co"]
+      },
+      "description": "Japanese electric utility holding company",
+      "instanceOf": ["Q1326624", "Q219577", "Q891723"],
+      "countries": ["Q17"],
+      "sitelinks": 40,
+      "corpus": {
+        "term": "TEPCO",
+        "events": 33,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q713418",
+      "kind": "organization",
+      "labels": {
+        "en": "TSMC",
+        "es": "TSMC",
+        "fr": "TSMC",
+        "pt": "TSMC"
+      },
+      "aliases": {
+        "en": ["TAIWAN SEMICONDUCTOR MANUFACTURING CO., LTD. (Hsinchu)", "TSM", "Taiwan Semiconductor", "Taiwan Semiconductor Co., Ltd.", "Taiwan Semiconductor Manufacturing Company", "Taiwan Semiconductor Manufacturing Company Ltd", "Taiwan Semiconductor Manufacturing Corporation", "Táiwān Jītǐ Diànlù Zhìzào Gōngsī"],
+        "es": ["Taiwan Semiconductor Manufacturing Company Limited"]
+      },
+      "description": "semiconductor foundry company headquartered in Taiwan",
+      "instanceOf": ["Q43229", "Q6881511", "Q891723"],
+      "countries": ["Q865"],
+      "sitelinks": 55,
+      "corpus": {
+        "term": "TSMC",
+        "events": 26,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q740308",
+      "kind": "organization",
+      "labels": {
+        "en": "UNICEF",
+        "es": "Unicef",
+        "fr": "Fonds des Nations unies pour l'enfance",
+        "pt": "Fundo das Nações Unidas para a Infância"
+      },
+      "aliases": {
+        "en": ["ICEF International Children's Emergency Fund", "International Children's Emergency Fund", "UNICEF United Nations Children's Fund", "United Nations Children's Fund", "United Nations Children's Fund (UNICEF)", "United Nations International Children's Emergency Fund"]
+      },
+      "description": "specialised agency of the United Nations",
+      "instanceOf": ["Q139312011"],
+      "countries": ["Q30"],
+      "sitelinks": 118,
+      "corpus": {
+        "term": "UNICEF",
+        "events": 49,
+        "trackers": 18
+      }
+    },
+    {
+      "id": "Q35572",
+      "kind": "organization",
+      "labels": {
+        "en": "Union of European Football Associations",
+        "es": "UEFA",
+        "fr": "Union des associations européennes de football",
+        "pt": "União das Federações Europeias de Futebol"
+      },
+      "aliases": {
+        "en": ["Union Europea de Asociaciones de Futbol", "Vereinigung Europäischer Fußballverbände"],
+        "es": ["Unión de Federaciones Europeas de Fútbol"],
+        "fr": ["Liste des présidents de l'UEFA", "Union européenne de football", "Union européenne de football association", "Union européenne de football-association"],
+        "pt": ["União das Associações Europeias de Futebol"]
+      },
+      "description": "international governing body for association football in Europe",
+      "instanceOf": ["Q11422536", "Q1478443", "Q163740"],
+      "countries": ["Q39"],
+      "sitelinks": 126,
+      "corpus": {
+        "term": "UEFA",
+        "events": 50,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q1065",
+      "kind": "organization",
+      "labels": {
+        "en": "United Nations",
+        "es": "Organización de las Naciones Unidas",
+        "fr": "Organisation des Nations unies",
+        "pt": "Organização das Nações Unidas"
+      },
+      "aliases": {
+        "en": ["ONU", "U.N.", "UN", "UNO", "United Nations Organisation", "United Nations Organization", "the U.N.", "the UN"],
+        "es": ["NN. UU.", "Naciones Unidas"],
+        "fr": ["NU", "Nations unies"],
+        "pt": ["Nações Unidas"]
+      },
+      "description": "global international and intergovernmental organization",
+      "instanceOf": ["Q163740", "Q245065", "Q43229", "Q484652"],
+      "countries": ["Q30"],
+      "sitelinks": 337,
+      "corpus": {
+        "term": "United Nations",
+        "events": 60,
+        "trackers": 28
+      }
+    },
+    {
+      "id": "Q47423",
+      "kind": "organization",
+      "labels": {
+        "en": "United Nations General Assembly",
+        "es": "Asamblea General de las Naciones Unidas",
+        "fr": "Assemblée générale des Nations unies",
+        "pt": "Assembleia Geral das Nações Unidas"
+      },
+      "aliases": {
+        "en": ["GA", "General Assembly", "General Assembly of the United Nations", "U.N. General Assembly", "UN GA", "UN General Assembly", "UNGA"],
+        "es": ["Asamblea General de Naciones Unidas", "Asamblea General de la ONU"],
+        "fr": ["AGONU", "Assemblée Générale de l'ONU", "Assemblée Générale des Nations-Unies", "Assemblée générale", "Assemblée générale de l'Organisation des Nations unies"],
+        "pt": ["AGNU", "Assembleia Geral", "Assembleia Geral da ONU", "Assembleia das Nações Unidas", "Assembleia-Geral da ONU", "Assembleia-geral das Nações Unidas"]
+      },
+      "description": "principal organ of the United Nations",
+      "instanceOf": ["Q15899789", "Q97374157"],
+      "countries": ["Q30"],
+      "sitelinks": 118,
+      "corpus": {
+        "term": "UN General Assembly",
+        "events": 123,
+        "trackers": 51
+      }
+    },
+    {
+      "id": "Q1065854",
+      "kind": "organization",
+      "labels": {
+        "en": "United Nations Office for the Coordination of Humanitarian Affairs",
+        "es": "Oficina Para la Coordinación de Asuntos Humanitarios OCHA",
+        "fr": "Bureau de la coordination des affaires humanitaires",
+        "pt": "Escritório das Nações Unidas para a Coordenação de Assuntos Humanitários"
+      },
+      "aliases": {
+        "en": ["OCHA", "Office for the Coordination of Humanitarian Affairs", "UN OCHA", "UNOCHA", "United Nations Department of Humanitarian Affairs", "United Nations Office for the Coordination of Humanitarian Affairs (OCHA)"],
+        "es": ["Oficina Para la Coordinación de Asuntos Humanitarios", "Oficina de Coordinacion de Asuntos Humanitarios", "Oficina de las Naciones Unidas para la Coordinacion de Asuntos Humanitarios"],
+        "fr": ["BCAH"],
+        "pt": ["Escritório de Coordenação de Assuntos Humanitários", "UN Office for the Coordination of Humanitarian Affairs"]
+      },
+      "description": "United Nations body managing response to complex emergencies",
+      "instanceOf": ["Q15285626"],
+      "countries": ["Q30", "Q39"],
+      "sitelinks": 40,
+      "corpus": {
+        "term": "OCHA",
+        "events": 77,
+        "trackers": 13
+      }
+    },
+    {
+      "id": "Q846656",
+      "kind": "organization",
+      "labels": {
+        "en": "United Nations Relief and Works Agency for Palestine Refugees in the Near East",
+        "es": "Agencia de Naciones Unidas para los Refugiados de Palestina en Oriente Próximo",
+        "fr": "Office de secours et de travaux des Nations unies pour les réfugiés de Palestine dans le Proche-Orient",
+        "pt": "Agência das Nações Unidas de Assistência aos Refugiados da Palestina no Próximo Oriente"
+      },
+      "aliases": {
+        "en": ["The United Nations Relief and Works Agency for Palestine Refugees in the Near East (UNRWA)", "UN Relief for Palestine Refugees", "UNRPR", "UNRWA"],
+        "es": ["Agencia de Naciones Unidas para la Ayuda a los Refugiados Palestinos en Oriente Proximo", "Agencia de Naciones Unidas para los Refugiados Palestina en Oriente Proximo", "Agencia de las Naciones Unidas para los Refugiados Palestinos"],
+        "pt": ["Agência da ONU para os Refugiados Palestinos", "Agência das Nações Unidas de Assistência aos Refugiados da Palestina", "Agência das Nações Unidas para os Refugiados Palestinos"]
+      },
+      "description": "United Nations agency founded in 1949, whose stated purpose is to help and protect Palestinian refugees",
+      "instanceOf": ["Q15285626"],
+      "countries": ["Q219060", "Q810"],
+      "sitelinks": 52,
+      "corpus": {
+        "term": "UNRWA",
+        "events": 46,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q37470",
+      "kind": "organization",
+      "labels": {
+        "en": "United Nations Security Council",
+        "es": "Consejo de Seguridad de las Naciones Unidas",
+        "fr": "Conseil de sécurité des Nations unies",
+        "pt": "Conselho de Segurança das Nações Unidas"
+      },
+      "aliases": {
+        "en": ["Security Council", "U.N. Security Council", "U.N.S.C", "UN Security Council", "UNSC"],
+        "es": ["Consejo de Seguridad de Naciones Unidas", "Consejo de seguridad", "Consejo de seguridad de la ONU"],
+        "fr": ["CSONU", "Conseil de Sécurité", "Conseil de Sécurité de l'ONU", "Conseil de sécurité de l'Organisation des Nations unies"],
+        "pt": ["CSNU", "Conselho de Segurança", "Conselho de Segurança da ONU"]
+      },
+      "description": "one of the six principal organs of the UN, charged with the maintenance of international peace and security",
+      "instanceOf": ["Q15899789", "Q4358176"],
+      "countries": ["Q30"],
+      "sitelinks": 131,
+      "corpus": {
+        "term": "UN Security Council",
+        "events": 155,
+        "trackers": 32
+      }
+    },
+    {
+      "id": "Q664743",
+      "kind": "organization",
+      "labels": {
+        "en": "United States Africa Command",
+        "es": "Mando África de Estados Unidos",
+        "fr": "United States Africa Command",
+        "pt": "Comando Africano dos Estados Unidos"
+      },
+      "aliases": {
+        "en": ["AFRICOM", "Africa Command", "U.S. Africa Command", "USAFRICOM"],
+        "es": ["Comando africa de estados unidos", "Comando de Africa de Estados Unidos"],
+        "fr": ["US Africa Command"],
+        "pt": ["Africa Commmand", "Comando Africano", "Comando Africano dos EUA", "Comando da África", "Comando de África"]
+      },
+      "description": "one of the Unified Combatant Commands of the United States Armed Forces",
+      "instanceOf": ["Q143467"],
+      "countries": ["Q30"],
+      "sitelinks": 23,
+      "corpus": {
+        "term": "AFRICOM",
+        "events": 22,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q1476046",
+      "kind": "organization",
+      "labels": {
+        "en": "United States Central Command",
+        "es": "Comando Central de los Estados Unidos",
+        "fr": "United States Central Command",
+        "pt": "Comando Central dos Estados Unidos"
+      },
+      "aliases": {
+        "en": ["CENTCOM", "Central Command", "U.S. Central Command", "US CENTCOM", "US Central Command", "USCENTCOM"],
+        "es": ["Comando Central de Estados Unidos", "Mando Central de Estados Unidos", "Mando Central de los EE.UU."],
+        "pt": ["Comando Central", "Comando Central dos EUA", "Comando do Oriente Médio"]
+      },
+      "description": "theater-level Unified Combatant Command of the U.S. Department of Defense responsible for the broader Middle East",
+      "instanceOf": ["Q143467"],
+      "countries": ["Q30"],
+      "sitelinks": 39,
+      "corpus": {
+        "term": "CENTCOM",
+        "events": 56,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q204711",
+      "kind": "organization",
+      "labels": {
+        "en": "United States Food and Drug Administration",
+        "es": "Administración de Alimentos y Medicamentos",
+        "fr": "Food and Drug Administration",
+        "pt": "Food and Drug Administration"
+      },
+      "aliases": {
+        "en": ["FDA", "U.S. Food and Drug Administration", "US Food and Drug Administration", "USFDA"],
+        "es": ["Administracion de Alimentos y Drogas", "Administracion de Alimentos y Farmacos de EU", "Administracion de Alimentos y Medicamentos de Estados Unidos", "Administracion de Drogas y Alimentos", "Administracion de Drogas y Alimentos de los EE.UU.", "Administracion de Farmacos y Alimentos", "Agencia de Alimentos y Medicamentos", "Agencia de Drogas y Alimentos"],
+        "fr": ["Agence Fédérale américaine des produits alimentaires et médicamenteux", "Food & Drug Administration", "Food and drugs administration", "Fédération américaine des aliments et drogues"]
+      },
+      "description": "agency of the US Department of Health and Human Services",
+      "instanceOf": ["Q20857065", "Q30234158"],
+      "countries": ["Q30"],
+      "sitelinks": 57,
+      "corpus": {
+        "term": "FDA",
+        "events": 174,
+        "trackers": 7
+      }
+    },
+    {
+      "id": "Q851756",
+      "kind": "organization",
+      "labels": {
+        "en": "United States National Security Council",
+        "es": "Consejo de Seguridad Nacional de los Estados Unidos",
+        "fr": "Conseil de sécurité nationale",
+        "pt": "Conselho de Segurança Nacional"
+      },
+      "aliases": {
+        "en": ["NSC", "National Security Council", "U.S National Security Council", "White House National Security Council"],
+        "es": ["Consejo de Seguridad Nacional de Estados Unidos"],
+        "fr": ["Conseil National de Sécurité", "Conseil de la sécurité nationale", "Conseil de sécurité nationale des États-Unis d'Amérique", "Conseil à la sécurité nationale"],
+        "pt": ["Conselho de Segurança Nacional dos Estados Unidos"]
+      },
+      "description": "U.S. federal executive national security and intelligence forum",
+      "instanceOf": ["Q327333", "Q4358176", "Q4686866"],
+      "countries": ["Q30"],
+      "sitelinks": 35,
+      "corpus": {
+        "term": "National Security Council",
+        "events": 29,
+        "trackers": 16
+      }
+    },
+    {
+      "id": "Q11220",
+      "kind": "organization",
+      "labels": {
+        "en": "United States Navy",
+        "es": "Armada de los Estados Unidos",
+        "fr": "United States Navy",
+        "pt": "Marinha dos Estados Unidos"
+      },
+      "aliases": {
+        "en": ["U.S. Navy", "US Navy", "USN"],
+        "es": ["Marina de los Estados Unidos"],
+        "fr": ["Marine américaine", "Marine des États-Unis"]
+      },
+      "description": "maritime branch of the United States military",
+      "instanceOf": ["Q4508"],
+      "countries": ["Q30"],
+      "sitelinks": 87,
+      "corpus": {
+        "term": "US Navy",
+        "events": 64,
+        "trackers": 17
+      }
+    },
+    {
+      "id": "Q66096",
+      "kind": "organization",
+      "labels": {
+        "en": "United States Senate",
+        "es": "Senado de los Estados Unidos",
+        "fr": "Sénat des États-Unis",
+        "pt": "Senado dos Estados Unidos"
+      },
+      "aliases": {
+        "en": ["Senate", "Senate of the United States", "U.S. Senate", "US Senate", "United States Congress Senate", "senate.gov"],
+        "es": ["Senado de EE.UU", "Senado de Estados Unidos", "Senado de los Estados Unidos de America"],
+        "fr": ["Sénat", "Sénat américain", "Sénat des États-Unis d'Amérique"],
+        "pt": ["Senado americano", "Senado dos EUA", "Senado dos Estados Unidos da América", "Senado estadunidense", "Senado norte-americano", "Senador dos Estados Unidos"]
+      },
+      "description": "upper house of the United States Congress",
+      "instanceOf": ["Q110315658", "Q115456878", "Q2570643", "Q471855"],
+      "countries": ["Q30"],
+      "sitelinks": 102,
+      "corpus": {
+        "term": "Senate",
+        "events": 261,
+        "trackers": 47
+      }
+    },
+    {
+      "id": "Q461492",
+      "kind": "organization",
+      "labels": {
+        "en": "Vandenberg Space Force Base",
+        "es": "Base de la Fuerza Espacial Vandenberg",
+        "fr": "base spatiale de Vandenberg",
+        "pt": "Base da Força Aérea de Vandenberg"
+      },
+      "aliases": {
+        "en": ["Camp Cooke", "Cooke AFB", "Cooke Air Force Base", "KVBG", "VAFB", "VBG", "VSFB", "Vandenberg AFB", "Vandenberg Air Force Base", "Vandenberg SFB"],
+        "es": ["Base Vandenberg", "Base Vandenberg de la Fuerza Aerea", "Base Vanderberg", "Base de la Fuerza Aerea Vandenberg", "Vandenberg"],
+        "fr": ["Base de lancement de Vandenberg", "Vanderberg AFB", "base aérienne de Vandenberg"],
+        "pt": ["Base aérea de vandenberg"]
+      },
+      "description": "United States Space Force Base located in Santa Barbara County, California",
+      "instanceOf": ["Q194188", "Q695850"],
+      "countries": ["Q30"],
+      "sitelinks": 47,
+      "corpus": {
+        "term": "Vandenberg Space Force Base",
+        "events": 47,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q7164",
+      "kind": "organization",
+      "labels": {
+        "en": "World Bank",
+        "es": "Banco Mundial",
+        "fr": "Banque mondiale",
+        "pt": "Banco Mundial"
+      },
+      "aliases": {
+        "en": ["The World Bank", "WB", "World Bank, WB"],
+        "fr": ["BM", "La Banque mondiale"]
+      },
+      "description": "international financial institution",
+      "instanceOf": ["Q1345691", "Q5266746"],
+      "countries": ["Q30"],
+      "sitelinks": 146,
+      "corpus": {
+        "term": "World Bank",
+        "events": 39,
+        "trackers": 23
+      }
+    },
+    {
+      "id": "Q204344",
+      "kind": "organization",
+      "labels": {
+        "en": "World Food Programme",
+        "es": "Programa Mundial de Alimentos",
+        "fr": "Programme alimentaire mondial",
+        "pt": "Programa Alimentar Mundial"
+      },
+      "aliases": {
+        "en": ["United Nations World Food Program", "United Nations World Food Programme", "United Nations World Food Programme (WFP)", "WFP", "World Food Program"],
+        "es": ["PMA", "Programa Mundial de Alimentacion"],
+        "fr": ["PAM"],
+        "pt": ["Programa Mundial de Alimentação", "Programa Mundial para a Alimentação"]
+      },
+      "description": "United Nations branch related to food-assistance",
+      "instanceOf": ["Q139312011"],
+      "countries": ["Q38"],
+      "sitelinks": 83,
+      "corpus": {
+        "term": "WFP",
+        "events": 94,
+        "trackers": 16
+      }
+    },
+    {
+      "id": "Q7817",
+      "kind": "organization",
+      "labels": {
+        "en": "World Health Organization",
+        "es": "Organización Mundial de la Salud",
+        "fr": "Organisation mondiale de la santé",
+        "pt": "Organização Mundial de Saúde"
+      },
+      "aliases": {
+        "en": ["WHO", "World Health Organisation", "World Health Organization (WHO)", "who.int"],
+        "es": ["OMS"]
+      },
+      "description": "United Nations agency concerned with international public health",
+      "instanceOf": ["Q15925165", "Q45400320", "Q484652", "Q96888669"],
+      "countries": ["Q39"],
+      "sitelinks": 211,
+      "corpus": {
+        "term": "WHO",
+        "events": 195,
+        "trackers": 26
+      }
+    }
+  ]
+}

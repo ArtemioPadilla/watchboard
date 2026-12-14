@@ -1,0 +1,5572 @@
+{
+  "version": 1,
+  "kind": "state",
+  "provenance": {
+    "method": "wikidata-sparql",
+    "source": "https://query.wikidata.org/sparql",
+    "selection": "Every non-dissolved Wikidata item with an ISO 3166-1 alpha-2 code (P297) that is a sovereign state (P31 Q3624078), is in src/lib/country-names.ts, or is one of DK, NL, HK, MO, GL, EH, XK; one item per code (most sitelinks). Labels, aliases and demonyms (P1549) in en/es/fr/pt.",
+    "fetchedAt": "2026-12-14T05:05:54.319Z",
+    "script": "scripts/ontology/build-entity-catalog.ts"
+  },
+  "entities": [
+    {
+      "id": "Q228",
+      "kind": "state",
+      "labels": {
+        "en": "Andorra",
+        "es": "Andorra",
+        "fr": "Andorre",
+        "pt": "Andorra"
+      },
+      "aliases": {
+        "en": ["AD", "AND", "Principality of Andorra", "Principality of the Valleys of Andorra"],
+        "es": ["Principado de Andorra"],
+        "fr": ["Principauté d'Andorre", "la Principauté d’Andorre"],
+        "pt": ["Principado dos Vales de Andorra", "Principat d'Andorra"]
+      },
+      "demonyms": {
+        "en": ["Andorran"],
+        "es": ["andorrana", "andorrano"],
+        "fr": ["Andorran", "Andorrane", "andorran", "andorrane", "andorranes", "andorrans"],
+        "pt": ["andorrano", "andorrense", "andorriano"]
+      },
+      "description": "sovereign microstate between France and Spain, in Western Europe",
+      "iso2": "AD",
+      "coords": {
+        "lat": 42.5,
+        "lon": 1.6
+      },
+      "sitelinks": 333
+    },
+    {
+      "id": "Q878",
+      "kind": "state",
+      "labels": {
+        "en": "United Arab Emirates",
+        "es": "Emiratos Árabes Unidos",
+        "fr": "Émirats arabes unis",
+        "pt": "Emirados Árabes Unidos"
+      },
+      "aliases": {
+        "en": ["AE", "ARE", "Emirates", "U.A.E.", "UAE", "the Emirates", "the U.A.E.", "the UAE", "the United Arab Emirates"],
+        "es": ["EAU"],
+        "fr": ["les Émirats arabes unis", "É.A.U.", "Émir. ar. unis", "Émirats"],
+        "pt": ["Emirados", "Emirados Árabes"]
+      },
+      "demonyms": {
+        "en": ["Emirati", "Emiri", "Emirian"],
+        "es": ["emiratí"],
+        "fr": ["Émirien", "Émirienne"]
+      },
+      "description": "country in Western Asia",
+      "iso2": "AE",
+      "coords": {
+        "lat": 24.4,
+        "lon": 54.3
+      },
+      "sitelinks": 319
+    },
+    {
+      "id": "Q889",
+      "kind": "state",
+      "labels": {
+        "en": "Afghanistan",
+        "es": "Afganistán",
+        "fr": "Afghanistan",
+        "pt": "Afeganistão"
+      },
+      "aliases": {
+        "en": ["AF", "AFG", "Affghanistan", "Affghanisthan", "Affghaunistan", "Afghania", "Afghanisthan", "Afghaunistan", "Afghaunistaun"],
+        "fr": ["pays des Cavaliers"]
+      },
+      "demonyms": {
+        "en": ["Afghan"],
+        "es": ["afgana", "afgano"],
+        "fr": ["Afghan", "Afghane"],
+        "pt": ["afegão"]
+      },
+      "description": "country in Central and South Asia",
+      "iso2": "AF",
+      "coords": {
+        "lat": 33,
+        "lon": 66
+      },
+      "sitelinks": 364
+    },
+    {
+      "id": "Q781",
+      "kind": "state",
+      "labels": {
+        "en": "Antigua and Barbuda",
+        "es": "Antigua y Barbuda",
+        "fr": "Antigua-et-Barbuda",
+        "pt": "Antígua e Barbuda"
+      },
+      "aliases": {
+        "en": ["A&B", "AG", "ANT", "ATG", "Antigua & Barbuda", "Antigua-Barbuda"],
+        "fr": ["Antigue-et-Barbude"]
+      },
+      "demonyms": {
+        "en": ["Antigua and Barbuda", "Antiguan", "Barbudan"],
+        "fr": ["Antiguayen", "Antiguayenne"],
+        "pt": ["antiguano"]
+      },
+      "description": "island sovereign state in the Caribbean Sea",
+      "iso2": "AG",
+      "coords": {
+        "lat": 17.1,
+        "lon": -61.8
+      },
+      "sitelinks": 266
+    },
+    {
+      "id": "Q222",
+      "kind": "state",
+      "labels": {
+        "en": "Albania",
+        "es": "Albania",
+        "fr": "Albanie",
+        "pt": "Albânia"
+      },
+      "aliases": {
+        "en": ["AL", "ALB", "People's Republic of Albania", "People's Socialist Republic of Albania", "Republic of Albania", "Republika Popullore Socialiste e Shqiperise", "Republika Popullore e Shqiperise", "Republika e Shqipërisë", "Shqipërisë"],
+        "es": ["República de Albania"],
+        "fr": ["la république d’Albanie", "république d'Albanie"],
+        "pt": ["República da Albânia"]
+      },
+      "demonyms": {
+        "en": ["Albanian", "Albanians"],
+        "fr": ["Albanais", "Albanaise"],
+        "pt": ["albano", "albanês"]
+      },
+      "description": "country in southeastern Europe",
+      "iso2": "AL",
+      "coords": {
+        "lat": 41,
+        "lon": 20
+      },
+      "sitelinks": 388
+    },
+    {
+      "id": "Q399",
+      "kind": "state",
+      "labels": {
+        "en": "Armenia",
+        "es": "Armenia",
+        "fr": "Arménie",
+        "pt": "Arménia"
+      },
+      "aliases": {
+        "en": ["AM", "ARM", "Hayastan", "Hayastani Hanrapetut’yun", "Republic of Armenia"],
+        "es": ["República de Armenia"],
+        "fr": ["République d'Arménie"]
+      },
+      "demonyms": {
+        "en": ["Armenian"],
+        "fr": ["Arménien", "Arménienne", "Arméniens"],
+        "pt": ["armênio"]
+      },
+      "description": "sovereign state in the South Caucasus region of Eurasia",
+      "iso2": "AM",
+      "coords": {
+        "lat": 40.4,
+        "lon": 45
+      },
+      "sitelinks": 357
+    },
+    {
+      "id": "Q916",
+      "kind": "state",
+      "labels": {
+        "en": "Angola",
+        "es": "Angola",
+        "fr": "Angola",
+        "pt": "Angola"
+      },
+      "aliases": {
+        "en": ["AGO", "ANG", "AO", "Ngola", "Republic of Angola"],
+        "es": ["República de Angola"],
+        "fr": ["république d'Angola"]
+      },
+      "demonyms": {
+        "en": ["Angolan"],
+        "fr": ["Angolais", "Angolaise"],
+        "pt": ["angolano", "angolense"]
+      },
+      "description": "country on the west coast of Southern Africa",
+      "iso2": "AO",
+      "coords": {
+        "lat": -12.3,
+        "lon": 17.4
+      },
+      "sitelinks": 326
+    },
+    {
+      "id": "Q414",
+      "kind": "state",
+      "labels": {
+        "en": "Argentina",
+        "es": "Argentina",
+        "fr": "Argentine",
+        "pt": "Argentina"
+      },
+      "aliases": {
+        "en": ["AR", "ARG", "Argentine Republic", "Republic of Argentina", "Republica Argentina"],
+        "es": ["Nación Argentina"],
+        "fr": ["République argentine", "la République argentine"]
+      },
+      "demonyms": {
+        "en": ["Argentine", "Argentinian"],
+        "es": ["argentina", "argentino"],
+        "fr": ["Argentin", "Argentine"],
+        "pt": ["argentino"]
+      },
+      "description": "country in South America",
+      "iso2": "AR",
+      "coords": {
+        "lat": -34,
+        "lon": -64
+      },
+      "sitelinks": 372
+    },
+    {
+      "id": "Q40",
+      "kind": "state",
+      "labels": {
+        "en": "Austria",
+        "es": "Austria",
+        "fr": "Autriche",
+        "pt": "Áustria"
+      },
+      "aliases": {
+        "en": ["AT", "AUT", "Republic of Austria"],
+        "es": ["República de Austria"],
+        "fr": ["République d'Autriche"],
+        "pt": ["República da Áustria"]
+      },
+      "demonyms": {
+        "en": ["Austrian"],
+        "es": ["austriaco"],
+        "fr": ["Autrichien", "Autrichienne"],
+        "pt": ["austríaco"]
+      },
+      "description": "country in Central Europe",
+      "iso2": "AT",
+      "coords": {
+        "lat": 48,
+        "lon": 14
+      },
+      "sitelinks": 372
+    },
+    {
+      "id": "Q408",
+      "kind": "state",
+      "labels": {
+        "en": "Australia",
+        "es": "Australia",
+        "fr": "Australie",
+        "pt": "Austrália"
+      },
+      "aliases": {
+        "en": ["'Straya", "AU", "AUS", "Aussieland", "Commonwealth of Australia", "Down Under", "New Holland", "New Hollandia", "Nova Hollandia", "Oz", "Stralia", "Straya", "Stria", "The Commonwealth of Australia"],
+        "es": ["Mancomunidad de Australia"],
+        "fr": ["Commonwealth d'Australie", "Nouvelle-Hollande", "l'Australie"],
+        "pt": ["Comunidade da Austrália"]
+      },
+      "demonyms": {
+        "en": ["Aussie", "Aussies", "Australian", "Australians"],
+        "es": ["australiana", "australiano"],
+        "fr": ["Australien", "Australienne"],
+        "pt": ["australiano", "austrálio"]
+      },
+      "description": "country in Oceania",
+      "iso2": "AU",
+      "coords": {
+        "lat": -25,
+        "lon": 133
+      },
+      "sitelinks": 401
+    },
+    {
+      "id": "Q227",
+      "kind": "state",
+      "labels": {
+        "en": "Azerbaijan",
+        "es": "Azerbaiyán",
+        "fr": "Azerbaïdjan",
+        "pt": "Azerbaijão"
+      },
+      "aliases": {
+        "en": ["AZ", "AZE", "Azərbaycan", "Azərbaycan Respublikası", "Republic of Azerbaijan"],
+        "es": ["República de Azerbaiyán"],
+        "fr": ["la République d'Azerbaïdjan"],
+        "pt": ["República do Azerbaijão"]
+      },
+      "demonyms": {
+        "en": ["Azerbaijani", "Azerbaijanis", "Azeri", "Azeris"],
+        "fr": ["Azerbaïdjanais", "Azerbaïdjanaise"],
+        "pt": ["azerbaijano", "azerbaijanês", "azeri"]
+      },
+      "description": "country in the Caucasus in Eastern Europe and Western Asia",
+      "iso2": "AZ",
+      "coords": {
+        "lat": 40.3,
+        "lon": 47.7
+      },
+      "sitelinks": 364
+    },
+    {
+      "id": "Q225",
+      "kind": "state",
+      "labels": {
+        "en": "Bosnia and Herzegovina",
+        "es": "Bosnia y Herzegovina",
+        "fr": "Bosnie-Herzégovine",
+        "pt": "Bósnia e Herzegovina"
+      },
+      "aliases": {
+        "en": ["B&H", "BiH", "Bosnia & Herzegovina", "Bosnia and Hercegovina", "Bosnia-Herzegovina", "ba"],
+        "es": ["Bosnia-Herzegovia", "República de Bosnia"],
+        "fr": ["Bosnie Herzégovine", "Bosnie et Herzégovine", "Bosnie-et-Herzégovine", "la Bosnie-Herzégovine"],
+        "pt": ["Bósnia", "Categoria:Bósnia-Herzegovina"]
+      },
+      "demonyms": {
+        "en": ["Bosnian", "Herzegovinian"],
+        "es": ["bosnia", "bosnio"],
+        "fr": ["Bosnien", "Bosnienne"],
+        "pt": ["bosnense", "bosniano", "bosniense", "bosníaco", "bósnio"]
+      },
+      "description": "country in Southeast Europe",
+      "iso2": "BA",
+      "coords": {
+        "lat": 44,
+        "lon": 18
+      },
+      "sitelinks": 342
+    },
+    {
+      "id": "Q244",
+      "kind": "state",
+      "labels": {
+        "en": "Barbados",
+        "es": "Barbados",
+        "fr": "Barbade",
+        "pt": "Barbados"
+      },
+      "aliases": {
+        "en": ["BAR", "BB", "BRB", "Barbadoes"],
+        "fr": ["la Barbade"]
+      },
+      "demonyms": {
+        "en": ["Barbadian"],
+        "es": ["Barbadense"],
+        "fr": ["Barbadien", "Barbadienne"],
+        "pt": ["barbadense", "barbadiano"]
+      },
+      "description": "island nation in the Caribbean",
+      "iso2": "BB",
+      "coords": {
+        "lat": 13.2,
+        "lon": -59.6
+      },
+      "sitelinks": 278
+    },
+    {
+      "id": "Q902",
+      "kind": "state",
+      "labels": {
+        "en": "Bangladesh",
+        "es": "Bangladés",
+        "fr": "Bangladesh",
+        "pt": "Bangladesh"
+      },
+      "aliases": {
+        "en": ["BAN", "BD", "BGD", "Bangla Desh", "Country of Bengal", "Land of Bengal", "People's Republic of Bangladesh"],
+        "es": ["República Popular de Bangladés"],
+        "fr": ["la République populaire du Bangladesh"]
+      },
+      "demonyms": {
+        "en": ["Bangladeshi"],
+        "fr": ["Bangladais", "Bangladaise"],
+        "pt": ["bangladense", "bangladeshiano", "bangladês"]
+      },
+      "description": "country in South Asia",
+      "iso2": "BD",
+      "coords": {
+        "lat": 24,
+        "lon": 89.9
+      },
+      "sitelinks": 349
+    },
+    {
+      "id": "Q31",
+      "kind": "state",
+      "labels": {
+        "en": "Belgium",
+        "es": "Bélgica",
+        "fr": "Belgique",
+        "pt": "Bélgica"
+      },
+      "aliases": {
+        "en": ["BE", "BEL", "Kingdom of Belgium"],
+        "es": ["Reino de Bélgica"],
+        "fr": ["Belg.", "Royaume de Belgique"]
+      },
+      "demonyms": {
+        "en": ["Belgian"],
+        "es": ["belga"],
+        "fr": ["Belge"],
+        "pt": ["belga", "bélgico"]
+      },
+      "description": "country in western Europe",
+      "iso2": "BE",
+      "coords": {
+        "lat": 50.6,
+        "lon": 4.7
+      },
+      "sitelinks": 385
+    },
+    {
+      "id": "Q965",
+      "kind": "state",
+      "labels": {
+        "en": "Burkina Faso",
+        "es": "Burkina Faso",
+        "fr": "Burkina Faso",
+        "pt": "Burquina Fasso"
+      },
+      "aliases": {
+        "en": ["BF", "BFA", "Republic of Burkina Faso", "Republic of Upper Volta (-1984)"],
+        "fr": ["Burk. F.", "Burk. Faso", "Burkina", "Pays des Hommes intègres", "le Burkina Faso"]
+      },
+      "demonyms": {
+        "en": ["Burkinabe", "Burkinabè", "Burkinabé"],
+        "fr": ["Burkinabè"]
+      },
+      "description": "sovereign state in Africa",
+      "iso2": "BF",
+      "coords": {
+        "lat": 12.3,
+        "lon": -2.1
+      },
+      "sitelinks": 309
+    },
+    {
+      "id": "Q219",
+      "kind": "state",
+      "labels": {
+        "en": "Bulgaria",
+        "es": "Bulgaria",
+        "fr": "Bulgarie",
+        "pt": "Bulgária"
+      },
+      "aliases": {
+        "en": ["BG", "BGR", "BUL", "Bulgarian Republic", "Republic of Bulgaria"],
+        "es": ["República de Bulgaria"],
+        "fr": ["Bulg.", "République de Bulgarie"],
+        "pt": ["República da Bulgária"]
+      },
+      "demonyms": {
+        "en": ["Bulgarian"],
+        "fr": ["Bulgare", "bulgare", "bulgares"],
+        "pt": ["búlgaro"]
+      },
+      "description": "country in southeast Europe",
+      "iso2": "BG",
+      "coords": {
+        "lat": 42.8,
+        "lon": 25.5
+      },
+      "sitelinks": 361
+    },
+    {
+      "id": "Q398",
+      "kind": "state",
+      "labels": {
+        "en": "Bahrain",
+        "es": "Baréin",
+        "fr": "Bahreïn",
+        "pt": "Bahrein"
+      },
+      "aliases": {
+        "en": ["BAH", "BH", "BHR", "Bahrein Islands", "Dawlat al-Bahrain", "ISO 3166-1:BH", "Kingdom of Bahrain", "Mamlakat al-Baḥrayn"],
+        "es": ["Reino de Barein"],
+        "fr": ["Royaume de Bahreïn", "le Royaume de Bahreïn"],
+        "pt": ["Barém"]
+      },
+      "demonyms": {
+        "en": ["Bahraini"],
+        "fr": ["Bahreïnien", "Bahreïnienne"]
+      },
+      "description": "country in the Persian Gulf",
+      "iso2": "BH",
+      "coords": {
+        "lat": 26.1,
+        "lon": 50.6
+      },
+      "sitelinks": 307
+    },
+    {
+      "id": "Q967",
+      "kind": "state",
+      "labels": {
+        "en": "Burundi",
+        "es": "Burundi",
+        "fr": "Burundi",
+        "pt": "Burundi"
+      },
+      "aliases": {
+        "en": ["BDI", "BI", "Gouvernement du Burundi", "Republic of Burundi", "Republika y'Uburundi"],
+        "es": ["República de Burundi"],
+        "fr": ["République du Burundi", "la République du Burundi"]
+      },
+      "demonyms": {
+        "en": ["Burundian"],
+        "es": ["burundesa", "burundés"],
+        "fr": ["Burundais", "Burundaise"],
+        "pt": ["burundiano", "burundiense", "burundinês", "burundês"]
+      },
+      "description": "sovereign state in Africa",
+      "iso2": "BI",
+      "coords": {
+        "lat": -3.7,
+        "lon": 29.8
+      },
+      "sitelinks": 304
+    },
+    {
+      "id": "Q962",
+      "kind": "state",
+      "labels": {
+        "en": "Benin",
+        "es": "Benín",
+        "fr": "Bénin",
+        "pt": "Benim"
+      },
+      "aliases": {
+        "en": ["BEN", "BJ", "Dahomey", "Republic of Benin"],
+        "es": ["República de Benín"],
+        "fr": ["République du Bénin", "la République du Bénin"]
+      },
+      "demonyms": {
+        "en": ["Beninese"],
+        "fr": ["Béninien", "Béninienne", "Béniniennes", "Béniniens", "Béninois", "Béninoise", "Béninoises"]
+      },
+      "description": "sovereign state in West Africa",
+      "iso2": "BJ",
+      "coords": {
+        "lat": 8.8,
+        "lon": 2.2
+      },
+      "sitelinks": 308
+    },
+    {
+      "id": "Q921",
+      "kind": "state",
+      "labels": {
+        "en": "Brunei",
+        "es": "Brunéi",
+        "fr": "Brunei",
+        "pt": "Brunei"
+      },
+      "aliases": {
+        "en": ["BN", "BRN", "BRU", "Brunei Darussalam", "Nation of Brunei, the Abode of Peace", "Negara Brunei Darussalam"],
+        "es": ["Bruney", "Estado de Bruney Darussalam", "Estado de Brunéi, Morada de la Paz"],
+        "fr": ["le Brunei Darussalam"]
+      },
+      "demonyms": {
+        "fr": ["Brunéien", "Brunéienne"],
+        "pt": ["bruneano", "bruneíno"]
+      },
+      "description": "sovereign country and sultanate on the island of Borneo in south-east Asia, member of the Commonwealth of Nations",
+      "iso2": "BN",
+      "coords": {
+        "lat": 4.4,
+        "lon": 114.6
+      },
+      "sitelinks": 298
+    },
+    {
+      "id": "Q750",
+      "kind": "state",
+      "labels": {
+        "en": "Bolivia",
+        "es": "Bolivia",
+        "fr": "Bolivie",
+        "pt": "Bolívia"
+      },
+      "aliases": {
+        "en": ["BO", "BOL", "Bolivia (Plurinational State of)", "Plurinational State of Bolivia", "Republic of Bolivia"],
+        "es": ["Estado Plurinacional de Bolivia", "República de Bolivia"],
+        "fr": ["l’État plurinational de Bolivie"]
+      },
+      "demonyms": {
+        "en": ["Bolivian"],
+        "es": ["boliviana", "boliviano"],
+        "fr": ["Bolivien", "Bolivienne"],
+        "pt": ["boliviano"]
+      },
+      "description": "sovereign state in South America",
+      "iso2": "BO",
+      "coords": {
+        "lat": -17.1,
+        "lon": -65
+      },
+      "sitelinks": 314
+    },
+    {
+      "id": "Q155",
+      "kind": "state",
+      "labels": {
+        "en": "Brazil",
+        "es": "Brasil",
+        "fr": "Brésil",
+        "pt": "Brasil"
+      },
+      "aliases": {
+        "en": ["BR", "BRA", "Federative Republic of Brazil"],
+        "es": ["República Federativa de Brasil", "República Federativa del Brasil"],
+        "fr": ["Amérique lusophone", "Auriverde", "Bré.", "Brés.", "Brésilien", "Brésilienne", "Brézil", "République des États-Unis du Brésil", "République fédérative du Brésil", "la République fédérative du Brésil"],
+        "pt": ["Pindorama", "República Federativa do Brasil"]
+      },
+      "demonyms": {
+        "en": ["Brazilian", "Brazilians"],
+        "es": ["brasileña", "brasileño"],
+        "fr": ["Brésilien", "Brésilienne"],
+        "pt": ["brasileiro"]
+      },
+      "description": "country in South America",
+      "iso2": "BR",
+      "coords": {
+        "lat": -14,
+        "lon": -53
+      },
+      "sitelinks": 387
+    },
+    {
+      "id": "Q778",
+      "kind": "state",
+      "labels": {
+        "en": "The Bahamas",
+        "es": "Bahamas",
+        "fr": "Bahamas",
+        "pt": "Bahamas"
+      },
+      "aliases": {
+        "en": ["BAH", "BHS", "BS", "Bahama Islands", "Bahamas, The", "Commonwealth of The Bahamas"],
+        "es": ["Mancomunidad de las Bahamas"],
+        "fr": ["Commonwealth des Bahamas", "les Bahamas"],
+        "pt": ["As Bahamas", "Comunidade das Bahamas", "Ilhas Bahamas"]
+      },
+      "demonyms": {
+        "en": ["Bahamian"],
+        "fr": ["Bahaméen", "Bahaméenne"],
+        "pt": ["baamense", "baamiano", "baamês", "bahamense", "bahamiano"]
+      },
+      "description": "island sovereign state in the West Indies",
+      "iso2": "BS",
+      "coords": {
+        "lat": 25,
+        "lon": -77.4
+      },
+      "sitelinks": 281
+    },
+    {
+      "id": "Q917",
+      "kind": "state",
+      "labels": {
+        "en": "Bhutan",
+        "es": "Bután",
+        "fr": "Bhoutan",
+        "pt": "Butão"
+      },
+      "aliases": {
+        "en": ["BHU", "Kingdom of Bhutan"],
+        "es": ["Reino de Bután"],
+        "fr": ["BT", "le Royaume du Bhoutan"],
+        "pt": ["Reino do Butão"]
+      },
+      "demonyms": {
+        "en": ["Bhutanese"],
+        "fr": ["Bhoutanais", "Bhoutanaise", "bhoutanais", "bhoutanaise"],
+        "pt": ["butanense", "butani", "butanês", "butâni"]
+      },
+      "description": "sovereign state in South Asia",
+      "iso2": "BT",
+      "coords": {
+        "lat": 27.5,
+        "lon": 90.5
+      },
+      "sitelinks": 306
+    },
+    {
+      "id": "Q963",
+      "kind": "state",
+      "labels": {
+        "en": "Botswana",
+        "es": "Botsuana",
+        "fr": "Botswana",
+        "pt": "Botsuana"
+      },
+      "aliases": {
+        "en": ["BOT", "BW", "BWA", "Lefatshe la Botswana", "Republic of Botswana"],
+        "es": ["República de Botsuana"],
+        "fr": ["la République du Botswana"],
+        "pt": ["República do Botswana"]
+      },
+      "demonyms": {
+        "en": ["Batswana", "Botswanan", "Botswanans", "Motswana"],
+        "fr": ["Botswanais", "Botswanaise"],
+        "pt": ["bechuano", "botsuanense", "botsuano", "botsuanês"]
+      },
+      "description": "sovereign state in Southern Africa",
+      "iso2": "BW",
+      "coords": {
+        "lat": -22.2,
+        "lon": 23.7
+      },
+      "sitelinks": 315
+    },
+    {
+      "id": "Q184",
+      "kind": "state",
+      "labels": {
+        "en": "Belarus",
+        "es": "Bielorrusia",
+        "fr": "Biélorussie",
+        "pt": "Bielorrússia"
+      },
+      "aliases": {
+        "en": ["BLR", "BY", "Belorussia", "Bielaruś", "Bielorussia", "Byeloruss", "Byelorussia", "Republic of Belarus", "Respublika Belarus'", "Respublika Bielaruś", "White Russia", "White Ruthenia"],
+        "es": ["República de Belarús"],
+        "fr": ["Biélor.", "la République de Biélorussie", "république de Biélorussie"],
+        "pt": ["República da Bielorrússia"]
+      },
+      "demonyms": {
+        "en": ["Belarusian"],
+        "fr": ["Biélorusse"]
+      },
+      "description": "country in Eastern Europe",
+      "iso2": "BY",
+      "coords": {
+        "lat": 53.5,
+        "lon": 28
+      },
+      "sitelinks": 360
+    },
+    {
+      "id": "Q242",
+      "kind": "state",
+      "labels": {
+        "en": "Belize",
+        "es": "Belice",
+        "fr": "Belize",
+        "pt": "Belize"
+      },
+      "aliases": {
+        "en": ["BLZ", "BZ"],
+        "fr": ["le Bélize"]
+      },
+      "demonyms": {
+        "en": ["Belizean"],
+        "es": ["beliceño"],
+        "fr": ["Bélizien", "Bélizienne"],
+        "pt": ["belizenho", "belizense"]
+      },
+      "description": "sovereign state in Central America",
+      "iso2": "BZ",
+      "coords": {
+        "lat": 17.1,
+        "lon": -88.7
+      },
+      "sitelinks": 282
+    },
+    {
+      "id": "Q16",
+      "kind": "state",
+      "labels": {
+        "en": "Canada",
+        "es": "Canadá",
+        "fr": "Canada",
+        "pt": "Canadá"
+      },
+      "aliases": {
+        "en": ["CA", "CAN"],
+        "es": ["Dominio de Canadá", "Norteamérica Británica"],
+        "fr": ["le Canada"]
+      },
+      "demonyms": {
+        "en": ["Canadian", "Canadians"],
+        "fr": ["Canadien", "Canadienne"],
+        "pt": ["canadense", "canadiana", "canadiano", "canadiense"]
+      },
+      "description": "country in North America",
+      "iso2": "CA",
+      "coords": {
+        "lat": 56,
+        "lon": -109
+      },
+      "sitelinks": 398
+    },
+    {
+      "id": "Q974",
+      "kind": "state",
+      "labels": {
+        "en": "Democratic Republic of the Congo",
+        "es": "República Democrática del Congo",
+        "fr": "République démocratique du Congo",
+        "pt": "República Democrática do Congo"
+      },
+      "aliases": {
+        "en": ["CD", "COD", "Congo", "Congo (Kinshasa)", "Congo-Kinshasa", "D.R.C.", "DR Congo", "DR Kongo", "DRC", "Dem. Rep. Congo", "Dem. Republic of Congo", "Dem. Republic of the Congo", "Democratic Republic of Congo", "Kongo-Kinshasa", "Zaire"],
+        "fr": ["RD Congo", "RD du Congo", "RDC", "Rep. Dem. du Congo"],
+        "pt": ["Congo, R.D.", "Congo-Quinxassa"]
+      },
+      "demonyms": {
+        "en": ["Congolese"],
+        "fr": ["Congolais", "Congolaise"],
+        "pt": ["congolês"]
+      },
+      "description": "country in Central Africa",
+      "iso2": "CD",
+      "coords": {
+        "lat": -2.9,
+        "lon": 23.7
+      },
+      "sitelinks": 335
+    },
+    {
+      "id": "Q929",
+      "kind": "state",
+      "labels": {
+        "en": "Central African Republic",
+        "es": "República Centroafricana",
+        "fr": "République centrafricaine",
+        "pt": "República Centro-Africana"
+      },
+      "aliases": {
+        "en": ["CAF", "CAR", "CF", "Central Africa"],
+        "fr": ["Centrafrique", "Rep. Centrafrique", "la République"]
+      },
+      "demonyms": {
+        "en": ["Central African"],
+        "fr": ["Centrafricain", "Centrafricaine"],
+        "pt": ["centro-africano"]
+      },
+      "description": "country in Central Africa",
+      "iso2": "CF",
+      "coords": {
+        "lat": 6.7,
+        "lon": 20.9
+      },
+      "sitelinks": 302
+    },
+    {
+      "id": "Q971",
+      "kind": "state",
+      "labels": {
+        "en": "Republic of the Congo",
+        "es": "Congo",
+        "fr": "République du Congo",
+        "pt": "República do Congo"
+      },
+      "aliases": {
+        "en": ["CG", "CGO", "COG", "Congo (Brazzaville)", "Congo Republic", "Congo-Brazzaville", "Rep. Congo", "Republic of Congo"],
+        "es": ["República del Congo"],
+        "fr": ["Congo Brazza", "RC"],
+        "pt": ["Congo-Brazavile"]
+      },
+      "demonyms": {
+        "en": ["Congolese"],
+        "fr": ["Congolais", "Congolaise"]
+      },
+      "description": "country in Central Africa, capital Brazzaville",
+      "iso2": "CG",
+      "coords": {
+        "lat": -0.7,
+        "lon": 15.4
+      },
+      "sitelinks": 300
+    },
+    {
+      "id": "Q39",
+      "kind": "state",
+      "labels": {
+        "en": "Switzerland",
+        "es": "Suiza",
+        "fr": "Suisse",
+        "pt": "Suíça"
+      },
+      "aliases": {
+        "en": ["CH", "CHE", "Confoederatio Helvetica", "SUI", "Schweizerische Eidgenossenschaft", "Swiss", "Swiss Confederation"],
+        "es": ["Confederación Helvética", "Confederación Suiza"],
+        "fr": ["Confédération helvétique", "Confédération suisse", "Helvétie", "la Confédération suisse"],
+        "pt": ["Confederação Helvética", "Confederação Suíça"]
+      },
+      "demonyms": {
+        "en": ["Swiss"],
+        "es": ["suiza", "suizo"],
+        "fr": ["Suisse", "Suissesse"],
+        "pt": ["helvético", "suíço"]
+      },
+      "description": "country in Central Europe",
+      "iso2": "CH",
+      "coords": {
+        "lat": 46.8,
+        "lon": 8.2
+      },
+      "sitelinks": 386
+    },
+    {
+      "id": "Q1008",
+      "kind": "state",
+      "labels": {
+        "en": "Ivory Coast",
+        "es": "Costa de Marfil",
+        "fr": "Côte d'Ivoire",
+        "pt": "Costa do Marfim"
+      },
+      "aliases": {
+        "en": ["CI", "CIV", "Cote Ivoire", "Cote d'lvoire", "Cote-d'Ivoire", "Republic of Cote d'Ivoire", "Republic of Ivory Coast", "Republic of the Ivory Coast", "The Ivory Coast"],
+        "es": ["República de Costa de Marfil"],
+        "fr": ["république de Côte d’Ivoire"]
+      },
+      "demonyms": {
+        "en": ["Ivoirian", "Ivorian"],
+        "es": ["marfileña", "marfileño"],
+        "fr": ["Ivoirien", "Ivoirienne"],
+        "pt": ["costa-marfinense", "ebúrneo", "marfinense", "marfiniano"]
+      },
+      "description": "sovereign state in West Africa",
+      "iso2": "CI",
+      "coords": {
+        "lat": 8,
+        "lon": -6
+      },
+      "sitelinks": 314
+    },
+    {
+      "id": "Q298",
+      "kind": "state",
+      "labels": {
+        "en": "Chile",
+        "es": "Chile",
+        "fr": "Chili",
+        "pt": "Chile"
+      },
+      "aliases": {
+        "en": ["CHI", "CHL", "CL", "Republic of Chile"],
+        "es": ["República de Chile"],
+        "fr": ["République du Chili"]
+      },
+      "demonyms": {
+        "en": ["Chilean"],
+        "es": ["chilena", "chileno"],
+        "fr": ["Chilien", "Chilienne"],
+        "pt": ["chileno"]
+      },
+      "description": "country in South America",
+      "iso2": "CL",
+      "coords": {
+        "lat": -33,
+        "lon": -71
+      },
+      "sitelinks": 384
+    },
+    {
+      "id": "Q1009",
+      "kind": "state",
+      "labels": {
+        "en": "Cameroon",
+        "es": "Camerún",
+        "fr": "Cameroun",
+        "pt": "Camarões"
+      },
+      "aliases": {
+        "en": ["CAM", "CM", "CMR", "Republic of Cameroon"],
+        "es": ["República de Camerún"],
+        "fr": ["République du Cameroun", "la République du Cameroun"]
+      },
+      "demonyms": {
+        "en": ["Cameroonian"],
+        "fr": ["Camerounais", "Camerounaise", "camerounais"],
+        "pt": ["camaronense", "camaronês"]
+      },
+      "description": "sovereign state in West-Central Africa",
+      "iso2": "CM",
+      "coords": {
+        "lat": 5.1,
+        "lon": 12.7
+      },
+      "sitelinks": 314
+    },
+    {
+      "id": "Q148",
+      "kind": "state",
+      "labels": {
+        "en": "People's Republic of China",
+        "es": "República Popular China",
+        "fr": "République populaire de Chine",
+        "pt": "China"
+      },
+      "aliases": {
+        "en": ["China PR", "Communist China", "P.R.C.", "PR China", "PRC", "Red China", "The PRC", "Zhongguo", "cn", "the People's Republic of China"],
+        "es": ["China Popular", "República Popular de China"],
+        "fr": ["Chine", "Chine communiste", "Chine continentale", "Chine populaire"],
+        "pt": ["República Popular da China"]
+      },
+      "demonyms": {
+        "en": ["Chinese"],
+        "es": ["china", "chino"],
+        "fr": ["Chinois", "Chinoise"],
+        "pt": ["chinês"]
+      },
+      "description": "country in East Asia",
+      "iso2": "CN",
+      "coords": {
+        "lat": 35.8,
+        "lon": 103.5
+      },
+      "sitelinks": 402
+    },
+    {
+      "id": "Q739",
+      "kind": "state",
+      "labels": {
+        "en": "Colombia",
+        "es": "Colombia",
+        "fr": "Colombie",
+        "pt": "Colômbia"
+      },
+      "aliases": {
+        "en": ["CO", "COL", "Republic of Colombia", "The Republic of Colombia"],
+        "es": ["República de Colombia"],
+        "fr": ["République de Colombie", "la République de Colombie"],
+        "pt": ["República da Colômbia"]
+      },
+      "demonyms": {
+        "en": ["Colombian"],
+        "es": ["colombiana", "colombianas", "colombiano", "colombianos"],
+        "fr": ["colombien", "colombienne", "colombiennes", "colombiens"],
+        "pt": ["colombiense"]
+      },
+      "description": "country in South America",
+      "iso2": "CO",
+      "coords": {
+        "lat": 4,
+        "lon": -73.2
+      },
+      "sitelinks": 367
+    },
+    {
+      "id": "Q800",
+      "kind": "state",
+      "labels": {
+        "en": "Costa Rica",
+        "es": "Costa Rica",
+        "fr": "Costa Rica",
+        "pt": "Costa Rica"
+      },
+      "aliases": {
+        "en": ["CR", "CRC", "CRI", "Republic of Costa Rica"],
+        "es": ["República de Costa Rica"],
+        "fr": ["Costa-Rica", "la République du Costa Rica"],
+        "pt": ["República da Costa Rica"]
+      },
+      "demonyms": {
+        "en": ["Costa Rican", "Costa Ricans"],
+        "fr": ["Costaricien", "Costaricienne"],
+        "pt": ["costa-riquense"]
+      },
+      "description": "country in Central America",
+      "iso2": "CR",
+      "coords": {
+        "lat": 10,
+        "lon": -84
+      },
+      "sitelinks": 303
+    },
+    {
+      "id": "Q241",
+      "kind": "state",
+      "labels": {
+        "en": "Cuba",
+        "es": "Cuba",
+        "fr": "Cuba",
+        "pt": "Cuba"
+      },
+      "aliases": {
+        "en": ["CU", "CUB", "Republic of Cuba"],
+        "es": ["República de Cuba"],
+        "fr": ["République de Cuba"]
+      },
+      "demonyms": {
+        "en": ["Cuban"],
+        "es": ["cubana", "cubano"],
+        "fr": ["Cubain", "Cubaine", "cubain"],
+        "pt": ["cubano"]
+      },
+      "description": "sovereign state situated on an island in the Caribbean Sea",
+      "iso2": "CU",
+      "coords": {
+        "lat": 22,
+        "lon": -79.5
+      },
+      "sitelinks": 312
+    },
+    {
+      "id": "Q1011",
+      "kind": "state",
+      "labels": {
+        "en": "Cape Verde",
+        "es": "Cabo Verde",
+        "fr": "Cap-Vert",
+        "pt": "Cabo Verde"
+      },
+      "aliases": {
+        "en": ["CPV", "CV", "Cape Verde Islands", "Republic of Cabo Verde", "Republic of Cape Verde"],
+        "es": ["República de Cabo Verde"],
+        "fr": ["République du Cap-Vert", "la République du Cap-Vert"]
+      },
+      "demonyms": {
+        "en": ["Cabo Verdean", "Cape Verdean"],
+        "fr": ["Cap-Verdien", "Cap-Verdienne", "Cap-verdien", "Cap-verdienne", "Capverdien", "Capverdienne"],
+        "pt": ["cabo-verdense", "cabo-verdiano"]
+      },
+      "description": "sovereign state comprising ten islands off the Western coast of Africa",
+      "iso2": "CV",
+      "coords": {
+        "lat": 15.3,
+        "lon": -23.7
+      },
+      "sitelinks": 294
+    },
+    {
+      "id": "Q229",
+      "kind": "state",
+      "labels": {
+        "en": "Cyprus",
+        "es": "Chipre",
+        "fr": "Chypre",
+        "pt": "Chipre"
+      },
+      "aliases": {
+        "en": ["CY", "CYP", "Greek Administration of Southern Cyprus", "Greek Cypriot State", "Republic of Cyprus"],
+        "es": ["República de Chipre"],
+        "fr": ["Chypre-Sud", "Chypriotes", "République de Chypre"],
+        "pt": ["República do Chipre"]
+      },
+      "demonyms": {
+        "en": ["Cypriot"],
+        "fr": ["Chypriote", "Cypriote"],
+        "pt": ["cipriota", "cíprio"]
+      },
+      "description": "country in the Mediterranean Sea",
+      "iso2": "CY",
+      "coords": {
+        "lat": 35,
+        "lon": 33
+      },
+      "sitelinks": 327
+    },
+    {
+      "id": "Q213",
+      "kind": "state",
+      "labels": {
+        "en": "Czech Republic",
+        "es": "República Checa",
+        "fr": "Tchéquie",
+        "pt": "Chéquia"
+      },
+      "aliases": {
+        "en": ["CZ", "CZE", "CZR", "Czechia", "the Czech Republic", "Česká republika"],
+        "es": ["Bohemia"],
+        "fr": ["Rep. Tcheque", "République tchèque", "la République tchèque", "tchèque (rép.)"],
+        "pt": ["Tchéquia"]
+      },
+      "demonyms": {
+        "en": ["Czech"],
+        "fr": ["Tchèque"]
+      },
+      "description": "country in Central Europe",
+      "iso2": "CZ",
+      "coords": {
+        "lat": 50,
+        "lon": 15
+      },
+      "sitelinks": 355
+    },
+    {
+      "id": "Q183",
+      "kind": "state",
+      "labels": {
+        "en": "Germany",
+        "es": "Alemania",
+        "fr": "Allemagne",
+        "pt": "Alemanha"
+      },
+      "aliases": {
+        "en": ["BRD", "DE", "DEU", "FRG", "Federal Republic of Germany", "GER"],
+        "es": ["República Federal de Alemania"],
+        "fr": ["All.", "R. F. A.", "RFA", "République fédérale allemande", "République fédérale d'Allemagne", "la République fédérale d’Allemagne"],
+        "pt": ["República Federal da Alemanha"]
+      },
+      "demonyms": {
+        "en": ["German"],
+        "es": ["alemana", "alemanas", "alemanes", "alemán"],
+        "fr": ["Allemand", "Allemande", "Allemandes", "Allemands", "allemand", "allemande"],
+        "pt": ["alemânico", "alemão", "germano", "germânico", "tudesco"]
+      },
+      "description": "country in Central Europe",
+      "iso2": "DE",
+      "coords": {
+        "lat": 51,
+        "lon": 10
+      },
+      "sitelinks": 404
+    },
+    {
+      "id": "Q977",
+      "kind": "state",
+      "labels": {
+        "en": "Djibouti",
+        "es": "Yibuti",
+        "fr": "Djibouti",
+        "pt": "Djibouti"
+      },
+      "aliases": {
+        "en": ["DJ", "DJI", "Gabuuti", "Jabuuti", "Jībūtī", "Republic of Djibouti"],
+        "es": ["República de Yibuti"],
+        "fr": ["la République de Djibouti"],
+        "pt": ["Republica do Jibuti"]
+      },
+      "demonyms": {
+        "en": ["Djiboutian"],
+        "fr": ["Djiboutien", "Djiboutienne"]
+      },
+      "description": "sovereign state in Africa",
+      "iso2": "DJ",
+      "coords": {
+        "lat": 11.8,
+        "lon": 42.4
+      },
+      "sitelinks": 300
+    },
+    {
+      "id": "Q35",
+      "kind": "state",
+      "labels": {
+        "en": "Denmark",
+        "es": "Dinamarca",
+        "fr": "Danemark",
+        "pt": "Dinamarca"
+      },
+      "aliases": {
+        "en": ["DEK", "DEN", "DK", "DNK", "Dania", "Danmark", "Denmark proper", "TAN", "metropolitan Denmark"],
+        "fr": ["Dan.", "Danemark métropolitain", "Danemark propre"]
+      },
+      "demonyms": {
+        "en": ["Dane", "Danish"],
+        "es": ["danesa", "danés"],
+        "fr": ["Danois", "Danoise"],
+        "pt": ["dinamarquês"]
+      },
+      "description": "country in Northern Europe",
+      "iso2": "DK",
+      "coords": {
+        "lat": 56,
+        "lon": 10
+      },
+      "sitelinks": 369
+    },
+    {
+      "id": "Q784",
+      "kind": "state",
+      "labels": {
+        "en": "Dominica",
+        "es": "Dominica",
+        "fr": "Dominique",
+        "pt": "Dominica"
+      },
+      "aliases": {
+        "en": ["Commonwealth of Dominica", "DM", "DMA", "DOM", "Island of Dominica", "The Commonwealth of Dominica", "Wai'tu kubuli"],
+        "es": ["Mancomunidad de Dominica"],
+        "fr": ["Isle de la Dominique", "le Commonwealth de Dominique"],
+        "pt": ["Comunidade da Dominica"]
+      },
+      "demonyms": {
+        "en": ["Dominican"],
+        "fr": ["Dominiquais", "Dominiquaise"],
+        "pt": ["dominiquense", "dominiquês"]
+      },
+      "description": "island sovereign state in the Caribbean Sea",
+      "iso2": "DM",
+      "coords": {
+        "lat": 15.4,
+        "lon": -61.3
+      },
+      "sitelinks": 268
+    },
+    {
+      "id": "Q786",
+      "kind": "state",
+      "labels": {
+        "en": "Dominican Republic",
+        "es": "República Dominicana",
+        "fr": "République dominicaine",
+        "pt": "República Dominicana"
+      },
+      "aliases": {
+        "en": ["DO", "DOM", "DR", "DomRep", "Dominicana", "RD"],
+        "fr": ["Dominicaine", "Rep. Dominicaine", "la République dominicaine"]
+      },
+      "demonyms": {
+        "en": ["Dominican"],
+        "es": ["Dominicana", "Dominicano"],
+        "fr": ["Dominicain", "Dominicaine"],
+        "pt": ["dominicano"]
+      },
+      "description": "island sovereign state in the Caribbean Sea",
+      "iso2": "DO",
+      "coords": {
+        "lat": 18.8,
+        "lon": -70.2
+      },
+      "sitelinks": 282
+    },
+    {
+      "id": "Q262",
+      "kind": "state",
+      "labels": {
+        "en": "Algeria",
+        "es": "Argelia",
+        "fr": "Algérie",
+        "pt": "Argélia"
+      },
+      "aliases": {
+        "en": ["ALG", "DZ", "DZA", "Djazaïr", "Dzayer", "People's Democratic Republic of Algeria"],
+        "es": ["República Argelina Democrática y Popular", "República Democrática Popular de Argelia"],
+        "fr": ["RADP", "République algérienne démocratique et populaire", "République algérienne démocratique populaire"],
+        "pt": ["República Democrática e Popular da Argélia"]
+      },
+      "demonyms": {
+        "en": ["Algerian"],
+        "fr": ["Algérien", "Algérienne"],
+        "pt": ["argeliano", "argelino"]
+      },
+      "description": "country in North Africa",
+      "iso2": "DZ",
+      "coords": {
+        "lat": 28,
+        "lon": 1
+      },
+      "sitelinks": 374
+    },
+    {
+      "id": "Q736",
+      "kind": "state",
+      "labels": {
+        "en": "Ecuador",
+        "es": "Ecuador",
+        "fr": "Équateur",
+        "pt": "Equador"
+      },
+      "aliases": {
+        "en": ["EC", "ECU", "Republic of Ecuador", "Republic of Equator", "Republic of the Equator", "República del Ecuador", "The Ecuadorian State"],
+        "es": ["Estado Ecuatoriano", "el Ecuador"],
+        "fr": ["L’Équateur", "République d'Équateur", "République de l'Équateur", "la République d’Équateur"],
+        "pt": ["República do Equador"]
+      },
+      "demonyms": {
+        "en": ["Ecuadoran", "Ecuadorian"],
+        "es": ["ecuatoriana", "ecuatoriano"],
+        "fr": ["Équatorien", "Équatorienne"],
+        "pt": ["equadoense"]
+      },
+      "description": "sovereign state in South America",
+      "iso2": "EC",
+      "coords": {
+        "lat": -1,
+        "lon": -78
+      },
+      "sitelinks": 317
+    },
+    {
+      "id": "Q191",
+      "kind": "state",
+      "labels": {
+        "en": "Estonia",
+        "es": "Estonia",
+        "fr": "Estonie",
+        "pt": "Estónia"
+      },
+      "aliases": {
+        "en": ["EE", "EST", "Eesti", "Eesti Vabariik", "Estland", "Republic of Estonia"],
+        "es": ["República de Estonia"],
+        "fr": ["Esthonie", "République d'Estonie", "la République d'Estonie"],
+        "pt": ["República da Estónia"]
+      },
+      "demonyms": {
+        "en": ["Estonian"],
+        "fr": ["Estonien", "Estonienne"],
+        "pt": ["estoniano", "estônio"]
+      },
+      "description": "country in Northern Europe",
+      "iso2": "EE",
+      "coords": {
+        "lat": 59,
+        "lon": 26
+      },
+      "sitelinks": 353
+    },
+    {
+      "id": "Q79",
+      "kind": "state",
+      "labels": {
+        "en": "Egypt",
+        "es": "Egipto",
+        "fr": "Égypte",
+        "pt": "Egito"
+      },
+      "aliases": {
+        "en": ["Arab Rep. Egypt", "Arab Republic of Egypt", "EG", "EGY", "Misr", "Rep. Egypt", "Republic of Egypt"],
+        "es": ["República Árabe de Egipto"],
+        "fr": ["République arabe d'Égypte"],
+        "pt": ["Republica Arabe do Egipto"]
+      },
+      "demonyms": {
+        "en": ["Egyptian"],
+        "fr": ["Égyptien", "Égyptienne"],
+        "pt": ["egipciano", "egipcíaco", "egípcio"]
+      },
+      "description": "country in Northeast Africa and Southwest Asia",
+      "iso2": "EG",
+      "coords": {
+        "lat": 27,
+        "lon": 29
+      },
+      "sitelinks": 393
+    },
+    {
+      "id": "Q6250",
+      "kind": "state",
+      "labels": {
+        "en": "Western Sahara",
+        "es": "Sahara Occidental",
+        "fr": "Sahara occidental",
+        "pt": "Sara Ocidental"
+      },
+      "aliases": {
+        "en": ["EH", "ESH", "Southern Provinces", "Spanish Sahara", "West Sahara"],
+        "fr": ["Sahara de l'Ouest"],
+        "pt": ["Saara Ocidental"]
+      },
+      "demonyms": {
+        "es": ["saharaui"]
+      },
+      "description": "territory in North and West Africa",
+      "iso2": "EH",
+      "coords": {
+        "lat": 25,
+        "lon": -13
+      },
+      "sitelinks": 202
+    },
+    {
+      "id": "Q986",
+      "kind": "state",
+      "labels": {
+        "en": "Eritrea",
+        "es": "Eritrea",
+        "fr": "Érythrée",
+        "pt": "Eritreia"
+      },
+      "aliases": {
+        "en": ["ER", "ERI", "Ertrā", "IRI", "Iritriyā", "State of Eritrea"],
+        "es": ["Estado de Eritrea"],
+        "fr": ["État d'Érythrée"],
+        "pt": ["Estado da Eritreia"]
+      },
+      "demonyms": {
+        "en": ["Eritrean"],
+        "fr": ["Érythréen", "Érythréenne"],
+        "pt": ["eritreu"]
+      },
+      "description": "country in the Horn of Africa",
+      "iso2": "ER",
+      "coords": {
+        "lat": 15.5,
+        "lon": 38.3
+      },
+      "sitelinks": 309
+    },
+    {
+      "id": "Q29",
+      "kind": "state",
+      "labels": {
+        "en": "Spain",
+        "es": "España",
+        "fr": "Espagne",
+        "pt": "Espanha"
+      },
+      "aliases": {
+        "en": ["ES", "ESP", "Kingdom of Spain"],
+        "es": ["Reino de España"],
+        "fr": ["Royaume d'Espagne"],
+        "pt": ["Reino da Espanha", "Reino de Espanha"]
+      },
+      "demonyms": {
+        "en": ["Spaniard", "Spanish"],
+        "es": ["español", "española", "españolas", "españoles"],
+        "fr": ["Espagnol", "Espagnole"],
+        "pt": ["espanhol", "espanhola", "hispaniense", "hispano", "hispânico"]
+      },
+      "description": "country in southwestern Europe",
+      "iso2": "ES",
+      "coords": {
+        "lat": 40.2,
+        "lon": -3.5
+      },
+      "sitelinks": 396
+    },
+    {
+      "id": "Q115",
+      "kind": "state",
+      "labels": {
+        "en": "Ethiopia",
+        "es": "Etiopía",
+        "fr": "Éthiopie",
+        "pt": "Etiópia"
+      },
+      "aliases": {
+        "en": ["ET", "ETH", "Federal Democratic Republic of Ethiopia"],
+        "es": ["Asamblea Parlamentaria Federal", "República Democrática Federal de Etiopía"],
+        "fr": ["République fédérale démocratique d'Éthiopie", "la République démocratique fédérale d’Éthiopie"],
+        "pt": ["República Democrática Federal da Etiópia"]
+      },
+      "demonyms": {
+        "en": ["Ethiopian"],
+        "fr": ["Éthiopien", "Éthiopienne", "Éthiopique"],
+        "pt": ["etíope"]
+      },
+      "description": "country in the Horn of Africa",
+      "iso2": "ET",
+      "coords": {
+        "lat": 9,
+        "lon": 40
+      },
+      "sitelinks": 349
+    },
+    {
+      "id": "Q33",
+      "kind": "state",
+      "labels": {
+        "en": "Finland",
+        "es": "Finlandia",
+        "fr": "Finlande",
+        "pt": "Finlândia"
+      },
+      "aliases": {
+        "en": ["FI", "FIN", "Finnia", "Land of Thousand Lakes", "Republic of Finland", "Republiken Finland", "Suomen tasavalta", "Suomi"],
+        "es": ["República de Finlandia"],
+        "fr": ["Finl.", "la République de Finlande"],
+        "pt": ["República da Finlândia"]
+      },
+      "demonyms": {
+        "en": ["Finn", "Finnish"],
+        "es": ["finesa", "finesas", "fineses", "finlandesa", "finlandesas", "finlandeses", "finlandés", "finés"],
+        "fr": ["Finlandais", "Finlandaise"],
+        "pt": ["finense", "finlandês", "fino", "finês", "fínico"]
+      },
+      "description": "country in Northern Europe",
+      "iso2": "FI",
+      "coords": {
+        "lat": 65,
+        "lon": 27
+      },
+      "sitelinks": 402
+    },
+    {
+      "id": "Q712",
+      "kind": "state",
+      "labels": {
+        "en": "Fiji",
+        "es": "Fiyi",
+        "fr": "Fidji",
+        "pt": "Fiji"
+      },
+      "aliases": {
+        "en": ["FIJ", "FJ", "Fijī Gaṇarājya", "Matanitu Tugalala o Viti", "Republic of Fiji", "Republic of the Fiji Islands", "Viti"],
+        "es": ["República de Fiji", "República de Fiyi"],
+        "fr": ["République des Fidji", "République des îles Fidji", "la République des Fidji", "îles Fidji", "îles Fiji"]
+      },
+      "demonyms": {
+        "en": ["Fijian"],
+        "fr": ["Fidjien", "Fidjienne"],
+        "pt": ["fidjiano", "fijiano"]
+      },
+      "description": "island sovereign state in Oceania",
+      "iso2": "FJ",
+      "coords": {
+        "lat": -18,
+        "lon": 178
+      },
+      "sitelinks": 282
+    },
+    {
+      "id": "Q702",
+      "kind": "state",
+      "labels": {
+        "en": "Federated States of Micronesia",
+        "es": "Estados Federados de Micronesia",
+        "fr": "États fédérés de Micronésie",
+        "pt": "Micronésia"
+      },
+      "aliases": {
+        "en": ["FSM", "Fed. Sts. Micronesia", "Fed. Sts. of Micronesia", "Federated States of Micronesia, FSM", "fm"],
+        "fr": ["EFM", "Micronésie", "les États fédérés de Micronésie"]
+      },
+      "demonyms": {
+        "en": ["Micronesian"],
+        "fr": ["Micronésien", "Micronésienne"],
+        "pt": ["micronésio"]
+      },
+      "description": "island sovereign state in Oceania",
+      "iso2": "FM",
+      "coords": {
+        "lat": 6.9,
+        "lon": 158.2
+      },
+      "sitelinks": 225
+    },
+    {
+      "id": "Q142",
+      "kind": "state",
+      "labels": {
+        "en": "France",
+        "es": "Francia",
+        "fr": "France",
+        "pt": "França"
+      },
+      "aliases": {
+        "en": ["FR", "FRA", "French Republic", "République française"],
+        "es": ["República Francesa"],
+        "fr": ["L'Hexagone", "La France", "RF", "la République française"],
+        "pt": ["República da França"]
+      },
+      "demonyms": {
+        "en": ["French"],
+        "es": ["francesa", "francés"],
+        "fr": ["Français", "Française", "françaises"],
+        "pt": ["francesa", "francês"]
+      },
+      "description": "country in Western Europe and other continents (through its overseas territories in America, Africa and Oceania)",
+      "iso2": "FR",
+      "coords": {
+        "lat": 47,
+        "lon": 2
+      },
+      "sitelinks": 428
+    },
+    {
+      "id": "Q1000",
+      "kind": "state",
+      "labels": {
+        "en": "Gabon",
+        "es": "Gabón",
+        "fr": "Gabon",
+        "pt": "Gabão"
+      },
+      "aliases": {
+        "en": ["GAB", "Gabonese Republic", "Republique Gabonaise", "ga"],
+        "es": ["República Gabonesa"],
+        "fr": ["Le Gabon", "République du Gabon", "la République gabonaise"]
+      },
+      "demonyms": {
+        "en": ["Gabonese"],
+        "fr": ["Gabonais", "Gabonaise"],
+        "pt": ["gabonense", "gabonês"]
+      },
+      "description": "country on the Atlantic coast of Central Africa",
+      "iso2": "GA",
+      "coords": {
+        "lat": -0.7,
+        "lon": 11.5
+      },
+      "sitelinks": 296
+    },
+    {
+      "id": "Q145",
+      "kind": "state",
+      "labels": {
+        "en": "United Kingdom",
+        "es": "Reino Unido",
+        "fr": "Royaume-Uni",
+        "pt": "Reino Unido"
+      },
+      "aliases": {
+        "en": ["Britain", "G B", "G. B. R.", "GB", "GBR", "Great Britain", "Great Britain and Northern Ireland", "U K", "UK", "United Kingdom of Great Britain and Northern Ireland", "the UK", "the United Kingdom", "the United Kingdom of Great Britain and Northern Ireland"],
+        "es": ["El Reino Unido", "Reino Unido de Gran Bretaña e Irlanda del Norte", "Reino Unido de la Gran Bretaña e Irlanda del Norte"],
+        "fr": ["Grande-Bretagne", "R.-U.", "R.U.", "Royaume Uni", "Royaume-Uni de Grande-Bretagne et Irlande du Nord", "Royaume-Uni de Grande-Bretagne et d'Irlande du Nord"],
+        "pt": ["Reino Unido da Grã-Bretanha e Irlanda do Norte"]
+      },
+      "demonyms": {
+        "en": ["British", "Briton"],
+        "es": ["británicos"],
+        "fr": ["Anglais", "Anglaise", "Britannique"],
+        "pt": ["bretão", "britânico", "britânicos"]
+      },
+      "description": "island country in north-west Europe",
+      "iso2": "GB",
+      "coords": {
+        "lat": 54.6,
+        "lon": -2
+      },
+      "sitelinks": 397
+    },
+    {
+      "id": "Q769",
+      "kind": "state",
+      "labels": {
+        "en": "Grenada",
+        "es": "Granada",
+        "fr": "Grenade",
+        "pt": "Granada"
+      },
+      "aliases": {
+        "en": ["GD", "GRD", "GRN"],
+        "es": ["Isla de Granada"],
+        "fr": ["la Grenade"]
+      },
+      "demonyms": {
+        "en": ["Grenadian"],
+        "fr": ["Grenadien", "Grenadienne"],
+        "pt": ["granadino"]
+      },
+      "description": "island sovereign state in the Caribbean Sea",
+      "iso2": "GD",
+      "coords": {
+        "lat": 12.1,
+        "lon": -61.7
+      },
+      "sitelinks": 253
+    },
+    {
+      "id": "Q230",
+      "kind": "state",
+      "labels": {
+        "en": "Georgia",
+        "es": "Georgia",
+        "fr": "Géorgie",
+        "pt": "Geórgia"
+      },
+      "aliases": {
+        "en": ["GE", "GEO", "Georgia (Sakartvelo)", "Georgia (country)", "Republic of Georgia", "Sakartvelo"],
+        "es": ["República de Georgia"],
+        "fr": ["Géorg.", "Géorgie (pays)", "République de Géorgie"]
+      },
+      "demonyms": {
+        "en": ["Georgian"],
+        "fr": ["Géorgien", "Géorgienne", "Géorgiens", "géorgien"],
+        "pt": ["georgiano"]
+      },
+      "description": "country in the Caucasus region of Europe and Asia",
+      "iso2": "GE",
+      "coords": {
+        "lat": 42,
+        "lon": 44
+      },
+      "sitelinks": 350
+    },
+    {
+      "id": "Q117",
+      "kind": "state",
+      "labels": {
+        "en": "Ghana",
+        "es": "Ghana",
+        "fr": "Ghana",
+        "pt": "Gana"
+      },
+      "aliases": {
+        "en": ["GH", "GHA", "Republic of Ghana"],
+        "es": ["República de Ghana"],
+        "fr": ["République du Ghana", "la République du Ghana"]
+      },
+      "demonyms": {
+        "en": ["Ghanaian"]
+      },
+      "description": "country in West Africa",
+      "iso2": "GH",
+      "coords": {
+        "lat": 7.9,
+        "lon": -1
+      },
+      "sitelinks": 326
+    },
+    {
+      "id": "Q223",
+      "kind": "state",
+      "labels": {
+        "en": "Greenland",
+        "es": "Groenlandia",
+        "fr": "Groenland",
+        "pt": "Gronelândia"
+      },
+      "aliases": {
+        "en": ["GL", "GRL", "Greenlandia", "Kalaallit Nunaat"],
+        "pt": ["Groelândia", "Grønland"]
+      },
+      "demonyms": {
+        "en": ["Greenlandic"],
+        "fr": ["groenlandais", "groenlandaise"]
+      },
+      "description": "autonomous territory of the Kingdom of Denmark and world's largest island",
+      "iso2": "GL",
+      "coords": {
+        "lat": 72,
+        "lon": -40
+      },
+      "sitelinks": 260
+    },
+    {
+      "id": "Q1005",
+      "kind": "state",
+      "labels": {
+        "en": "The Gambia",
+        "es": "Gambia",
+        "fr": "Gambie",
+        "pt": "Gâmbia"
+      },
+      "aliases": {
+        "en": ["GAM", "GM", "GMB", "Islamic Republic of the Gambia", "Republic of the Gambia"],
+        "es": ["República de Gambia"],
+        "fr": ["République de Gambie"],
+        "pt": ["Categoria:Gâmbia", "República Islâmica da Gâmbia", "República da Gâmbia"]
+      },
+      "demonyms": {
+        "en": ["Gambian"],
+        "es": ["gambiana", "gambiano"],
+        "fr": ["Gambien", "Gambienne"],
+        "pt": ["gambiano"]
+      },
+      "description": "sovereign state in West Africa",
+      "iso2": "GM",
+      "coords": {
+        "lat": 13.5,
+        "lon": -15.5
+      },
+      "sitelinks": 301
+    },
+    {
+      "id": "Q1006",
+      "kind": "state",
+      "labels": {
+        "en": "Guinea",
+        "es": "Guinea",
+        "fr": "Guinée",
+        "pt": "Guiné"
+      },
+      "aliases": {
+        "en": ["GIN", "GN", "GUI", "Guinea-Conakry", "Republic of Guinea"],
+        "es": ["Guinea Francesa", "Guinea-Conakri", "República de Guinea"],
+        "fr": ["Guinée-Conakry", "République de Guinée"],
+        "pt": ["Guiné-Conacri", "República da Guiné"]
+      },
+      "demonyms": {
+        "en": ["Guinean"],
+        "fr": ["Guinéen", "Guinéenne", "guinéen", "guinéenne"],
+        "pt": ["guineano", "guineense"]
+      },
+      "description": "sovereign state in West Africa",
+      "iso2": "GN",
+      "coords": {
+        "lat": 10,
+        "lon": -11
+      },
+      "sitelinks": 302
+    },
+    {
+      "id": "Q983",
+      "kind": "state",
+      "labels": {
+        "en": "Equatorial Guinea",
+        "es": "Guinea Ecuatorial",
+        "fr": "Guinée équatoriale",
+        "pt": "Guiné Equatorial"
+      },
+      "aliases": {
+        "en": ["GEQ", "GNQ", "GQ", "Republic of Equatorial Guinea"],
+        "es": ["República de Guinea Ecuatorial"],
+        "fr": ["Guinee Equat.", "Guinée-Équatoriale", "République de Guinée équatoriale"],
+        "pt": ["República da Guiné Equatorial"]
+      },
+      "demonyms": {
+        "en": ["Equatoguinean", "Equatorial Guinean"],
+        "es": ["ecuatoguineana", "ecuatoguineano", "guineoecuatoriano"],
+        "fr": ["Équatoguinéen", "Équatoguinéenne", "équatoguinéen", "équatoguinéenne"],
+        "pt": ["equato-guineense", "guineense", "guinéu-equatoriano"]
+      },
+      "description": "sovereign state in Central Africa",
+      "iso2": "GQ",
+      "coords": {
+        "lat": 1.5,
+        "lon": 10
+      },
+      "sitelinks": 285
+    },
+    {
+      "id": "Q41",
+      "kind": "state",
+      "labels": {
+        "en": "Greece",
+        "es": "Grecia",
+        "fr": "Grèce",
+        "pt": "Grécia"
+      },
+      "aliases": {
+        "en": ["Ellada", "GR", "GRC", "GRE", "Greek Republic", "Hellas", "Hellas, Greece", "Hellenic Republic", "el"],
+        "es": ["Hélade", "República Helénica"],
+        "fr": ["République hellénique"]
+      },
+      "demonyms": {
+        "en": ["Greek"],
+        "fr": ["Grec", "Grecque", "grec", "grecque"],
+        "pt": ["grego", "heleno", "helênico"]
+      },
+      "description": "country in Southeast Europe",
+      "iso2": "GR",
+      "coords": {
+        "lat": 38.5,
+        "lon": 23
+      },
+      "sitelinks": 377
+    },
+    {
+      "id": "Q774",
+      "kind": "state",
+      "labels": {
+        "en": "Guatemala",
+        "es": "Guatemala",
+        "fr": "Guatemala",
+        "pt": "Guatemala"
+      },
+      "aliases": {
+        "en": ["GT", "GTM", "Republic of Guatemala", "República de Guatemala"],
+        "fr": ["République du Guatémala"],
+        "pt": ["República da Guatemala"]
+      },
+      "demonyms": {
+        "en": ["Guatemalan"],
+        "fr": ["Guatémalien", "Guatémalienne", "Guatémaltèque"],
+        "pt": ["guatemalense", "guatemalteco"]
+      },
+      "description": "sovereign state in Central America",
+      "iso2": "GT",
+      "coords": {
+        "lat": 15.5,
+        "lon": -90.2
+      },
+      "sitelinks": 283
+    },
+    {
+      "id": "Q1007",
+      "kind": "state",
+      "labels": {
+        "en": "Guinea-Bissau",
+        "es": "Guinea-Bisáu",
+        "fr": "Guinée-Bissau",
+        "pt": "Guiné-Bissau"
+      },
+      "aliases": {
+        "en": ["GBS", "GNB", "GW", "Republic of Guinea-Bissau"],
+        "es": ["República de Guinea-Bisáu"],
+        "fr": ["GB.", "Guinee Bissau", "Guinée-Bissao", "République de Guinée-Bissau", "la République de Guinée-Bissao", "la République de Guinée-Bissau"],
+        "pt": ["República da Guiné-Bissau"]
+      },
+      "demonyms": {
+        "en": ["Bissau-Guinean", "Guinea-Bissauan"],
+        "fr": ["Bissaoguinéen", "Bissaoguinéenne", "Guinéen", "Guinéenne"],
+        "pt": ["bissau-guineense", "guineense", "guinéu"]
+      },
+      "description": "sovereign state in Western Africa",
+      "iso2": "GW",
+      "coords": {
+        "lat": 12,
+        "lon": -15
+      },
+      "sitelinks": 302
+    },
+    {
+      "id": "Q734",
+      "kind": "state",
+      "labels": {
+        "en": "Guyana",
+        "es": "Guyana",
+        "fr": "Guyana",
+        "pt": "Guiana"
+      },
+      "aliases": {
+        "en": ["Co-operative Republic of Guyana", "GUY", "GY", "Republic of Guyana"],
+        "es": ["República Cooperativa de Guyana"],
+        "fr": ["République coopérative du Guyana"],
+        "pt": ["República Cooperativa da Guiana", "República da Guiana"]
+      },
+      "demonyms": {
+        "en": ["Guyanese"],
+        "fr": ["Guyanien", "Guyanienne"],
+        "pt": ["guianense", "guianês"]
+      },
+      "description": "country in South America",
+      "iso2": "GY",
+      "coords": {
+        "lat": 5.7,
+        "lon": -59.3
+      },
+      "sitelinks": 287
+    },
+    {
+      "id": "Q8646",
+      "kind": "state",
+      "labels": {
+        "en": "Hong Kong",
+        "es": "Hong Kong",
+        "fr": "Hong Kong",
+        "pt": "Hong Kong"
+      },
+      "aliases": {
+        "en": ["HK", "HKG", "HKSAR", "Hong Kong SAR", "Hong Kong SAR, China", "Hong Kong Special Administrative Region", "Hong Kong Special Administrative Region of the People's Republic of China", "Hong Kong, China", "Hongkong"],
+        "es": ["Xianggang"],
+        "fr": ["H. K.", "H.-K.", "Hong-kong", "RAS de Hong Kong", "RAS de Hong Kong, Chine"],
+        "pt": ["Honguecongue", "Região Administrativa Especial de Hong Kong"]
+      },
+      "demonyms": {
+        "en": ["Hong Kong", "Hong Kong people", "Hongkonger"],
+        "es": ["hongkonesa", "hongkonés"],
+        "fr": ["Hongkongais", "Hongkongaise", "Hongkongaises"]
+      },
+      "description": "city and special administrative region of China",
+      "iso2": "HK",
+      "coords": {
+        "lat": 22.3,
+        "lon": 114.2
+      },
+      "sitelinks": 304
+    },
+    {
+      "id": "Q783",
+      "kind": "state",
+      "labels": {
+        "en": "Honduras",
+        "es": "Honduras",
+        "fr": "Honduras",
+        "pt": "Honduras"
+      },
+      "aliases": {
+        "en": ["HN", "HND", "HON", "Honduran Republic", "Republic of Honduras"],
+        "es": ["Guaymuras", "Higueras", "República de Honduras"],
+        "fr": ["République du Honduras", "la République du Honduras"],
+        "pt": ["República das Honduras"]
+      },
+      "demonyms": {
+        "en": ["Honduran"],
+        "es": ["Catracho"],
+        "fr": ["Hondurien", "Hondurienne"],
+        "pt": ["hondurenho"]
+      },
+      "description": "sovereign state in Central America",
+      "iso2": "HN",
+      "coords": {
+        "lat": 14.6,
+        "lon": -86.8
+      },
+      "sitelinks": 301
+    },
+    {
+      "id": "Q224",
+      "kind": "state",
+      "labels": {
+        "en": "Croatia",
+        "es": "Croacia",
+        "fr": "Croatie",
+        "pt": "Croácia"
+      },
+      "aliases": {
+        "en": ["CRO", "HR", "HRV", "RH", "Republic of Croatia"],
+        "es": ["República de Croacia"],
+        "fr": ["la République de Croatie"],
+        "pt": ["República da Croácia"]
+      },
+      "demonyms": {
+        "en": ["Croatian"],
+        "fr": ["Croate"],
+        "pt": ["croata", "croácio"]
+      },
+      "description": "country in Central Europe",
+      "iso2": "HR",
+      "coords": {
+        "lat": 45.3,
+        "lon": 15.5
+      },
+      "sitelinks": 358
+    },
+    {
+      "id": "Q790",
+      "kind": "state",
+      "labels": {
+        "en": "Haiti",
+        "es": "Haití",
+        "fr": "Haïti",
+        "pt": "Haiti"
+      },
+      "aliases": {
+        "en": ["Ayiti", "HAI", "HT", "HTI", "Haitian Republic", "Hayti", "Republic of Haiti"],
+        "es": ["República de Haití"],
+        "fr": ["République d'Haïti", "la République d’Haïti"],
+        "pt": ["República do Haiti"]
+      },
+      "demonyms": {
+        "en": ["Haitian"],
+        "fr": ["Haïtien", "Haïtienne"],
+        "pt": ["haitiano"]
+      },
+      "description": "country in the Caribbean Sea",
+      "iso2": "HT",
+      "coords": {
+        "lat": 19,
+        "lon": -72.8
+      },
+      "sitelinks": 294
+    },
+    {
+      "id": "Q28",
+      "kind": "state",
+      "labels": {
+        "en": "Hungary",
+        "es": "Hungría",
+        "fr": "Hongrie",
+        "pt": "Hungria"
+      },
+      "aliases": {
+        "en": ["HU", "HUN"],
+        "fr": ["la Hongrie"]
+      },
+      "demonyms": {
+        "en": ["Hungarian"],
+        "fr": ["Hongrois", "Hongroise"],
+        "pt": ["húngaro", "magiar"]
+      },
+      "description": "country in Central Europe",
+      "iso2": "HU",
+      "coords": {
+        "lat": 47,
+        "lon": 19
+      },
+      "sitelinks": 358
+    },
+    {
+      "id": "Q252",
+      "kind": "state",
+      "labels": {
+        "en": "Indonesia",
+        "es": "Indonesia",
+        "fr": "Indonésie",
+        "pt": "Indonésia"
+      },
+      "aliases": {
+        "en": ["ID", "IDN", "INA", "Republic of Indonesia", "Republik Indonesia"],
+        "es": ["República de Indonesia"],
+        "fr": ["République d'Indonésie"],
+        "pt": ["República da Indonésia"]
+      },
+      "demonyms": {
+        "en": ["Indonesian"],
+        "fr": ["Indonésien", "Indonésienne", "indonésien"],
+        "pt": ["indonésio"]
+      },
+      "description": "island country in Southeast Asia and Oceania",
+      "iso2": "ID",
+      "coords": {
+        "lat": -2,
+        "lon": 118
+      },
+      "sitelinks": 366
+    },
+    {
+      "id": "Q27",
+      "kind": "state",
+      "labels": {
+        "en": "Ireland",
+        "es": "Irlanda",
+        "fr": "Irlande",
+        "pt": "Irlanda"
+      },
+      "aliases": {
+        "en": ["Hibernia", "IE", "IR", "IRL", "Irish Republic", "Irlandia", "Republic of Ireland", "Southern Ireland", "Éire"],
+        "es": ["República de Irlanda"],
+        "fr": ["République d'Irlande", "République irlandaise", "l'Irlande"],
+        "pt": ["República da Irlanda"]
+      },
+      "demonyms": {
+        "en": ["Irish"],
+        "fr": ["Irlandais", "Irlandaise"],
+        "pt": ["irlandês"]
+      },
+      "description": "country in Northwestern Europe",
+      "iso2": "IE",
+      "coords": {
+        "lat": 53,
+        "lon": -8
+      },
+      "sitelinks": 344
+    },
+    {
+      "id": "Q801",
+      "kind": "state",
+      "labels": {
+        "en": "Israel",
+        "es": "Israel",
+        "fr": "Israël",
+        "pt": "Israel"
+      },
+      "aliases": {
+        "en": ["IL", "ISR", "State of Israel", "Yisrael"],
+        "es": ["Estado de Israel"],
+        "fr": ["l’État d’Israël", "État d'Israël", "État hébreu"],
+        "pt": ["Estado Judeu", "Terra Sagrada", "Terra Santa"]
+      },
+      "demonyms": {
+        "en": ["Israeli", "Israelis"],
+        "es": ["israelí"],
+        "fr": ["Israélien", "Israélienne"],
+        "pt": ["israelense", "israeliano", "israelita"]
+      },
+      "description": "country in West Asia",
+      "iso2": "IL",
+      "coords": {
+        "lat": 31,
+        "lon": 35
+      },
+      "sitelinks": 380
+    },
+    {
+      "id": "Q668",
+      "kind": "state",
+      "labels": {
+        "en": "India",
+        "es": "India",
+        "fr": "Inde",
+        "pt": "Índia"
+      },
+      "aliases": {
+        "en": ["Al Hind", "Bharat", "Bharat Ganarajya", "Bharata", "Bharatvarsh", "Hindoostan", "Hindustan", "IN", "IND", "Indostan", "Republic of India", "Tenjiku", "Tianzhu"],
+        "es": ["La India", "República de la India"],
+        "fr": ["République d'Inde", "République de l'Inde"]
+      },
+      "demonyms": {
+        "en": ["Indian"],
+        "es": ["india", "indias", "indio", "indios"],
+        "fr": ["Indien", "Indienne"],
+        "pt": ["indiano"]
+      },
+      "description": "country in South Asia",
+      "iso2": "IN",
+      "coords": {
+        "lat": 22.8,
+        "lon": 83
+      },
+      "sitelinks": 404
+    },
+    {
+      "id": "Q796",
+      "kind": "state",
+      "labels": {
+        "en": "Iraq",
+        "es": "Irak",
+        "fr": "Irak",
+        "pt": "Iraque"
+      },
+      "aliases": {
+        "en": ["IQ", "IRQ", "Republic of Iraq"],
+        "es": ["República de Irak", "República de Iraq", "iraquí"],
+        "fr": ["République d’Irak", "al-‘Irāq"]
+      },
+      "demonyms": {
+        "en": ["Iraqi"],
+        "es": ["Iraquí"],
+        "fr": ["Irakien", "Irakienne"],
+        "pt": ["iraquiano"]
+      },
+      "description": "sovereign state in Western Asia",
+      "iso2": "IQ",
+      "coords": {
+        "lat": 33,
+        "lon": 43
+      },
+      "sitelinks": 350
+    },
+    {
+      "id": "Q794",
+      "kind": "state",
+      "labels": {
+        "en": "Iran",
+        "es": "Irán",
+        "fr": "Iran",
+        "pt": "Irão"
+      },
+      "aliases": {
+        "en": ["IR", "IRI", "IRN", "Islamic Rep. Iran", "Islamic Republic of Iran"],
+        "es": ["República Islámica de Irán", "República Islámica del Irán"],
+        "fr": ["La République Islamique d’Iran", "Perse", "République islamique d'Iran", "République islamique iranienne"],
+        "pt": ["Irã", "República Islâmica do Irão"]
+      },
+      "demonyms": {
+        "en": ["Iranian", "Persian"],
+        "fr": ["Iranien", "Iranienne", "iranien"],
+        "pt": ["iraniano", "irânico"]
+      },
+      "description": "country in Western Asia",
+      "iso2": "IR",
+      "coords": {
+        "lat": 32,
+        "lon": 53
+      },
+      "sitelinks": 378
+    },
+    {
+      "id": "Q189",
+      "kind": "state",
+      "labels": {
+        "en": "Iceland",
+        "es": "Islandia",
+        "fr": "Islande",
+        "pt": "Islândia"
+      },
+      "aliases": {
+        "en": ["IS", "ISL", "Icelandic republic", "Republic of Iceland", "Ysland"],
+        "es": ["República de Islandia"],
+        "fr": ["République d'Islande", "l'Islande"]
+      },
+      "description": "Nordic island country in the North Atlantic Ocean",
+      "iso2": "IS",
+      "coords": {
+        "lat": 65,
+        "lon": -19
+      },
+      "sitelinks": 356
+    },
+    {
+      "id": "Q38",
+      "kind": "state",
+      "labels": {
+        "en": "Italy",
+        "es": "Italia",
+        "fr": "Italie",
+        "pt": "Itália"
+      },
+      "aliases": {
+        "en": ["IT", "ITA", "Italian Republic", "Republic of Italy"],
+        "es": ["República Italiana"],
+        "fr": ["Ital.", "République italienne", "la République italienne"],
+        "pt": ["Repubblica Italiana", "República da Itália"]
+      },
+      "demonyms": {
+        "en": ["Italian"],
+        "fr": ["Italien", "Italienne"],
+        "pt": ["italiano"]
+      },
+      "description": "country in southern Europe",
+      "iso2": "IT",
+      "coords": {
+        "lat": 42.5,
+        "lon": 12.5
+      },
+      "sitelinks": 408
+    },
+    {
+      "id": "Q766",
+      "kind": "state",
+      "labels": {
+        "en": "Jamaica",
+        "es": "Jamaica",
+        "fr": "Jamaïque",
+        "pt": "Jamaica"
+      },
+      "aliases": {
+        "en": ["Commonwealth of Jamaica", "JA", "JAM", "JM"],
+        "fr": ["la Jamaïque"]
+      },
+      "demonyms": {
+        "en": ["Jamaican"],
+        "es": ["jamaicano"],
+        "fr": ["Jamaïcain", "Jamaïcaine", "Jamaïquain", "Jamaïquaine"],
+        "pt": ["jamaicano"]
+      },
+      "description": "island state in the Caribbean Sea",
+      "iso2": "JM",
+      "coords": {
+        "lat": 18.2,
+        "lon": -77.4
+      },
+      "sitelinks": 283
+    },
+    {
+      "id": "Q810",
+      "kind": "state",
+      "labels": {
+        "en": "Jordan",
+        "es": "Jordania",
+        "fr": "Jordanie",
+        "pt": "Jordânia"
+      },
+      "aliases": {
+        "en": ["Giordania", "HKJ", "Hashemite Kingdom of Jordan", "ISO 3166-1:JO", "JO", "JOR", "Kingdom of Jordan", "State of Jordan", "Yarden"],
+        "es": ["Reino Hachemita de Jordania"],
+        "fr": ["Jord.", "Royaume hachémite de Jordanie"]
+      },
+      "demonyms": {
+        "en": ["Jordanian"],
+        "fr": ["Jordanien", "Jordanienne"]
+      },
+      "description": "country in West Asia",
+      "iso2": "JO",
+      "coords": {
+        "lat": 31.2,
+        "lon": 36.5
+      },
+      "sitelinks": 316
+    },
+    {
+      "id": "Q17",
+      "kind": "state",
+      "labels": {
+        "en": "Japan",
+        "es": "Japón",
+        "fr": "Japon",
+        "pt": "Japão"
+      },
+      "aliases": {
+        "en": ["Iapan", "Iapon", "JA", "JAP", "JP", "JPN", "Land of Rising Sun", "Land of the Rising Sun", "Nihon", "Nihon-koku", "Nippon", "Nippon-koku", "State of Japan"],
+        "es": ["Estado de Japón"],
+        "fr": ["le Japon", "pays du soleil levant", "État du Japon"],
+        "pt": ["Estado do Japão", "Terra do Sol Nascente"]
+      },
+      "demonyms": {
+        "en": ["Japanese"],
+        "es": ["japonesa", "japonés"],
+        "fr": ["Japonais", "Japonaise", "Japonaises"],
+        "pt": ["japonês", "japônico", "nipônico"]
+      },
+      "description": "island country in East Asia",
+      "iso2": "JP",
+      "coords": {
+        "lat": 35,
+        "lon": 136
+      },
+      "sitelinks": 419
+    },
+    {
+      "id": "Q114",
+      "kind": "state",
+      "labels": {
+        "en": "Kenya",
+        "es": "Kenia",
+        "fr": "Kenya",
+        "pt": "Quénia"
+      },
+      "aliases": {
+        "en": ["KE", "KEN", "Republic of Kenya"],
+        "es": ["República de Kenia"],
+        "fr": ["la République du Kenya"],
+        "pt": ["Republica do Quenia"]
+      },
+      "demonyms": {
+        "en": ["Kenyan"],
+        "es": ["keniana", "keniano"],
+        "fr": ["Kényan", "Kényane"],
+        "pt": ["queniano"]
+      },
+      "description": "country in Eastern Africa",
+      "iso2": "KE",
+      "coords": {
+        "lat": 0.1,
+        "lon": 38
+      },
+      "sitelinks": 338
+    },
+    {
+      "id": "Q813",
+      "kind": "state",
+      "labels": {
+        "en": "Kyrgyzstan",
+        "es": "Kirguistán",
+        "fr": "Kirghizistan",
+        "pt": "Quirguistão"
+      },
+      "aliases": {
+        "en": ["KG", "KGZ", "Kyrgyz Republic"],
+        "es": ["Kirguisia", "Kirguizistán", "República Kirguisa"],
+        "fr": ["Kirghizie", "Kirghizstan", "République kirghize"],
+        "pt": ["Quirguizistão", "Quirguízia"]
+      },
+      "demonyms": {
+        "en": ["Kyrgyz", "Kyrgyzstani"],
+        "fr": ["Kirghiz", "Kirghize"],
+        "pt": ["quirguistanês", "quirguiz"]
+      },
+      "description": "sovereign state in Central Asia",
+      "iso2": "KG",
+      "coords": {
+        "lat": 41,
+        "lon": 75
+      },
+      "sitelinks": 321
+    },
+    {
+      "id": "Q424",
+      "kind": "state",
+      "labels": {
+        "en": "Cambodia",
+        "es": "Camboya",
+        "fr": "Cambodge",
+        "pt": "Camboja"
+      },
+      "aliases": {
+        "en": ["Campuchia", "KH", "KHM", "KKH", "Kambodzha", "Kamboja", "Kampuchea", "Kingdom of Cambodia"],
+        "es": ["Reino de Camboya"],
+        "fr": ["Royaume du Cambodge", "le Royaume du Cambodge"],
+        "pt": ["Cambodja", "Reino do Camboja"]
+      },
+      "demonyms": {
+        "en": ["Cambodian"],
+        "fr": ["Cambodgien", "Cambodgienne"],
+        "pt": ["cambojano"]
+      },
+      "description": "country in Southeast Asia",
+      "iso2": "KH",
+      "coords": {
+        "lat": 12.5,
+        "lon": 105
+      },
+      "sitelinks": 333
+    },
+    {
+      "id": "Q710",
+      "kind": "state",
+      "labels": {
+        "en": "Kiribati",
+        "es": "Kiribati",
+        "fr": "Kiribati",
+        "pt": "Quiribáti"
+      },
+      "aliases": {
+        "en": ["KI", "KIR", "Republic of Kiribati"],
+        "es": ["República de Kiribati"],
+        "fr": ["la république des Kiribati", "république des Kiribati", "Îles Gilbert"]
+      },
+      "demonyms": {
+        "en": ["I-Kiribati"],
+        "fr": ["Gilbertin", "Gilbertine"]
+      },
+      "description": "island sovereign state in the central Pacific Ocean",
+      "iso2": "KI",
+      "coords": {
+        "lat": 1.5,
+        "lon": 173
+      },
+      "sitelinks": 251
+    },
+    {
+      "id": "Q970",
+      "kind": "state",
+      "labels": {
+        "en": "Comoros",
+        "es": "Comoras",
+        "fr": "Comores",
+        "pt": "Comores"
+      },
+      "aliases": {
+        "en": ["COM", "Juzur al-Qamar", "Juzur al-Qumur", "KM", "Massiwa ya komori", "Udzima wa Komori", "Union des Comores", "Union of the Comoros", "al-Ittiḥād al-Qumurī", "ouvoimoja wakomori", "the Comoros"],
+        "es": ["Unión de las Comoras"],
+        "fr": ["l’Union des Comores"]
+      },
+      "demonyms": {
+        "en": ["Comoran", "Comorans", "Comorian", "Comorians"],
+        "fr": ["Comorien", "Comorienne"],
+        "pt": ["comorense", "comoriano"]
+      },
+      "description": "sovereign state situated on an archipelago in the Indian Ocean off the eastern coast of Africa",
+      "iso2": "KM",
+      "coords": {
+        "lat": -12.3,
+        "lon": 43.7
+      },
+      "sitelinks": 284
+    },
+    {
+      "id": "Q763",
+      "kind": "state",
+      "labels": {
+        "en": "Saint Kitts and Nevis",
+        "es": "San Cristóbal y Nieves",
+        "fr": "Saint-Christophe-et-Niévès",
+        "pt": "São Cristóvão e Neves"
+      },
+      "aliases": {
+        "en": ["Federation of Saint Christopher and Nevis", "Federation of Saint Kitts and Nevis", "KN", "KNA", "Kitts & Nevis", "Kitts and Nevis", "SKN", "Saint Christopher and Nevis", "St Kitts & Nevis", "St Kitts and Nevis"],
+        "es": ["Federación de San Cristóbal y Nieves"],
+        "fr": ["Fédération de Saint-Christophe-et-Niévès", "Saint-Christophe-et-Nevis", "Saint-Christopher-et-Nevis", "Saint-Kitts-et-Nevis", "la fédération de Saint-Christophe-et-Niévès"],
+        "pt": ["Federação de São Cristóvão e Neves", "São Cristóvão e Nevis"]
+      },
+      "demonyms": {
+        "en": ["Kittitian", "Nevisian"],
+        "fr": ["Christophien", "Christophienne"]
+      },
+      "description": "island sovereign state in the Caribbean Sea",
+      "iso2": "KN",
+      "coords": {
+        "lat": 17.3,
+        "lon": -62.7
+      },
+      "sitelinks": 239
+    },
+    {
+      "id": "Q423",
+      "kind": "state",
+      "labels": {
+        "en": "North Korea",
+        "es": "Corea del Norte",
+        "fr": "Corée du Nord",
+        "pt": "Coreia do Norte"
+      },
+      "aliases": {
+        "en": ["DPR Korea", "DPRK", "Democratic People's Republic of Korea", "KP", "N. Korea", "NK", "PRK"],
+        "es": ["Corea Popular", "Norcorea", "RPDC", "República Popular Democrática de Corea"],
+        "fr": ["République populaire de Corée", "République populaire démocratique de Corée", "la République populaire démocratique de Corée"],
+        "pt": ["República Popular Democrática da Coreia"]
+      },
+      "demonyms": {
+        "en": ["North Korean"],
+        "es": ["norcoreana", "norcoreano"],
+        "fr": ["Nord-coréen", "Nord-coréenne"]
+      },
+      "description": "sovereign state in East Asia",
+      "iso2": "KP",
+      "coords": {
+        "lat": 40,
+        "lon": 127
+      },
+      "sitelinks": 314
+    },
+    {
+      "id": "Q884",
+      "kind": "state",
+      "labels": {
+        "en": "South Korea",
+        "es": "Corea del Sur",
+        "fr": "Corée du Sud",
+        "pt": "Coreia do Sul"
+      },
+      "aliases": {
+        "en": ["Choson", "Daehan Minguk", "Daehanminguk", "Hanguk", "KOR", "KR", "Korea (South)", "Korea Republic", "ROK", "Rep. Korea", "Republic of Korea", "S. Korea", "SK", "Silla"],
+        "es": ["República de Corea", "Sudcorea", "Surcorea"],
+        "fr": ["Cor. du Sud", "République de Corée", "la République de Corée"],
+        "pt": ["Coreia", "Coreia (Sul)", "Rep. da Coreia", "República da Coreia"]
+      },
+      "demonyms": {
+        "en": ["South Korean"],
+        "fr": ["Sud-coréen", "Sud-coréenne", "sud-coréen"]
+      },
+      "description": "country in East Asia",
+      "iso2": "KR",
+      "coords": {
+        "lat": 36,
+        "lon": 128
+      },
+      "sitelinks": 356
+    },
+    {
+      "id": "Q817",
+      "kind": "state",
+      "labels": {
+        "en": "Kuwait",
+        "es": "Kuwait",
+        "fr": "Koweït",
+        "pt": "Kuwait"
+      },
+      "aliases": {
+        "en": ["KUW", "KW", "KWT", "State of Kuwait"],
+        "es": ["Estado de Kuwait"],
+        "fr": ["État du Koweït"],
+        "pt": ["Covaite", "Cuvaite", "Kuaite", "Kuweit"]
+      },
+      "demonyms": {
+        "en": ["Kuwaiti"],
+        "fr": ["Koweïtien", "Koweïtienne"],
+        "pt": ["kuwaitiano"]
+      },
+      "description": "sovereign state in Western Asia",
+      "iso2": "KW",
+      "coords": {
+        "lat": 29.2,
+        "lon": 47.6
+      },
+      "sitelinks": 306
+    },
+    {
+      "id": "Q232",
+      "kind": "state",
+      "labels": {
+        "en": "Kazakhstan",
+        "es": "Kazajistán",
+        "fr": "Kazakhstan",
+        "pt": "Cazaquistão"
+      },
+      "aliases": {
+        "en": ["KAZ", "KZ", "Qazaqstan", "Republic of Kazakhstan", "Republic of Qazaqstan"],
+        "es": ["Kazajastán", "Kazajia", "Kazakstán", "República de Kazajistán"],
+        "fr": ["Kazakh.", "la République du Kazakhstan"],
+        "pt": ["Republica do Cazaquistao"]
+      },
+      "demonyms": {
+        "en": ["Kazakh", "Kazakhstani"],
+        "es": ["kazajo"],
+        "fr": ["Kazakhstanais", "Kazakhstanaise"],
+        "pt": ["casaco", "cazaque", "cazaquistanês"]
+      },
+      "description": "sovereign state in Eastern Europe and Central Asia",
+      "iso2": "KZ",
+      "coords": {
+        "lat": 48,
+        "lon": 68
+      },
+      "sitelinks": 350
+    },
+    {
+      "id": "Q819",
+      "kind": "state",
+      "labels": {
+        "en": "Laos",
+        "es": "Laos",
+        "fr": "Laos",
+        "pt": "Laos"
+      },
+      "aliases": {
+        "en": ["LA", "LAO", "Lao PDR", "Lao People's Democratic Republic"],
+        "es": ["República Democrática Popular Lao"],
+        "fr": ["République démocratique populaire lao", "République populaire démocratique du Laos"],
+        "pt": ["Lau", "Laus", "República Democrática Popular Lau"]
+      },
+      "demonyms": {
+        "en": ["Lao", "Laos", "Laotian", "Laotians"],
+        "fr": ["Laotien", "Laotienne"],
+        "pt": ["laociano", "laosiano", "lausiano"]
+      },
+      "description": "country in Southeast Asia",
+      "iso2": "LA",
+      "coords": {
+        "lat": 18.2,
+        "lon": 104.1
+      },
+      "sitelinks": 318
+    },
+    {
+      "id": "Q822",
+      "kind": "state",
+      "labels": {
+        "en": "Lebanon",
+        "es": "Líbano",
+        "fr": "Liban",
+        "pt": "Líbano"
+      },
+      "aliases": {
+        "en": ["LB", "LBN", "Lebanese Republic", "Lubnan", "Republic of Lebanon", "State of Lebanon"],
+        "es": ["República Libanesa"],
+        "fr": ["République libanaise"],
+        "pt": ["República do Líbano"]
+      },
+      "demonyms": {
+        "en": ["Lebanese"],
+        "fr": ["Libanais", "Libanaise"],
+        "pt": ["libanês"]
+      },
+      "description": "country in West Asia",
+      "iso2": "LB",
+      "coords": {
+        "lat": 33.8,
+        "lon": 35.8
+      },
+      "sitelinks": 330
+    },
+    {
+      "id": "Q760",
+      "kind": "state",
+      "labels": {
+        "en": "Saint Lucia",
+        "es": "Santa Lucía",
+        "fr": "Sainte-Lucie",
+        "pt": "Santa Lúcia"
+      },
+      "aliases": {
+        "en": ["Hewanorra", "Iyonola", "LC", "LCA", "St Lucia"],
+        "fr": ["Sainte Lucie"]
+      },
+      "demonyms": {
+        "en": ["Saint Lucian"],
+        "fr": ["Lucien", "Lucienne"],
+        "pt": ["santa-luciense"]
+      },
+      "description": "island sovereign state in the Caribbean Sea",
+      "iso2": "LC",
+      "coords": {
+        "lat": 13.9,
+        "lon": -61
+      },
+      "sitelinks": 237
+    },
+    {
+      "id": "Q347",
+      "kind": "state",
+      "labels": {
+        "en": "Liechtenstein",
+        "es": "Liechtenstein",
+        "fr": "Liechtenstein",
+        "pt": "Liechtenstein"
+      },
+      "aliases": {
+        "en": ["FL", "LI", "LIE", "Principality of Liechtenstein"],
+        "es": ["Principado de Liechtenstein"],
+        "fr": ["la Principauté du Liechtenstein", "principauté de Liechtenstein"]
+      },
+      "demonyms": {
+        "en": ["Liechtensteiner"],
+        "fr": ["Liechtensteinois", "Liechtensteinoise", "liechtensteinoise"]
+      },
+      "description": "country in Central Europe",
+      "iso2": "LI",
+      "coords": {
+        "lat": 47.1,
+        "lon": 9.6
+      },
+      "sitelinks": 315
+    },
+    {
+      "id": "Q854",
+      "kind": "state",
+      "labels": {
+        "en": "Sri Lanka",
+        "es": "Sri Lanka",
+        "fr": "Sri Lanka",
+        "pt": "Sri Lanka"
+      },
+      "aliases": {
+        "en": ["Ceylan", "Ceylon", "Democratic Socialist Republic of Sri Lanka", "LK", "LKA", "Lanka, Sri", "SRI", "Serendib", "Srilanka", "Taprobane", "ce", "lke"],
+        "es": ["Ceilán", "Esrilanca", "Heladiva", "República Democrática Socialista de Sri Lanka"],
+        "fr": ["la République socialiste démocratique de Sri Lanka", "île de Ceylan"],
+        "pt": ["Ceilao", "República Democrática Socialista do Sri Lanka"]
+      },
+      "demonyms": {
+        "en": ["Sri Lankan"],
+        "fr": ["Srilankais", "Srilankaise"]
+      },
+      "description": "island country in South Asia",
+      "iso2": "LK",
+      "coords": {
+        "lat": 7,
+        "lon": 81
+      },
+      "sitelinks": 311
+    },
+    {
+      "id": "Q1014",
+      "kind": "state",
+      "labels": {
+        "en": "Liberia",
+        "es": "Liberia",
+        "fr": "Liberia",
+        "pt": "Libéria"
+      },
+      "aliases": {
+        "en": ["LBR", "LR", "Liber", "Republic of Liberia"],
+        "es": ["República de Liberia"],
+        "fr": ["la République du Libéria"]
+      },
+      "demonyms": {
+        "en": ["Liberian"],
+        "fr": ["Libérien", "Libérienne"],
+        "pt": ["liberiano"]
+      },
+      "description": "sovereign state in West Africa",
+      "iso2": "LR",
+      "coords": {
+        "lat": 6.5,
+        "lon": -9.7
+      },
+      "sitelinks": 292
+    },
+    {
+      "id": "Q1013",
+      "kind": "state",
+      "labels": {
+        "en": "Lesotho",
+        "es": "Lesoto",
+        "fr": "Lesotho",
+        "pt": "Lesoto"
+      },
+      "aliases": {
+        "en": ["Kingdom of Lesotho", "LES", "The Mountain Kingdom", "ls"],
+        "es": ["Reino de Lesotho", "Reino de Lesoto"],
+        "fr": ["le Royaume du Lesotho"]
+      },
+      "demonyms": {
+        "en": ["Basotho", "Mosotho"],
+        "es": ["lesotense"],
+        "fr": ["Lesothien", "Lesothienne", "Lésothan", "Lésothane"],
+        "pt": ["lesotiano"]
+      },
+      "description": "sovereign state in southern Africa",
+      "iso2": "LS",
+      "coords": {
+        "lat": -29.5,
+        "lon": 28.3
+      },
+      "sitelinks": 283
+    },
+    {
+      "id": "Q37",
+      "kind": "state",
+      "labels": {
+        "en": "Lithuania",
+        "es": "Lituania",
+        "fr": "Lituanie",
+        "pt": "Lituânia"
+      },
+      "aliases": {
+        "en": ["LR", "LT", "LTU", "Lietuvos Respublika", "Republic of Lithuania"],
+        "es": ["República de Lituania"],
+        "fr": ["Lithuanie", "République de Lituanie", "la République de Lituanie"],
+        "pt": ["República da Lituânia"]
+      },
+      "demonyms": {
+        "en": ["Lithuanian"],
+        "fr": ["Lituanien", "Lituanienne"],
+        "pt": ["lituano"]
+      },
+      "description": "country in northeastern Europe",
+      "iso2": "LT",
+      "coords": {
+        "lat": 55.2,
+        "lon": 24
+      },
+      "sitelinks": 351
+    },
+    {
+      "id": "Q32",
+      "kind": "state",
+      "labels": {
+        "en": "Luxembourg",
+        "es": "Luxemburgo",
+        "fr": "Luxembourg",
+        "pt": "Luxemburgo"
+      },
+      "aliases": {
+        "en": ["Grand Duchy of Luxembourg", "LU", "LUX", "Luxemburg"],
+        "es": ["Gran Ducado de Luxemburgo"],
+        "fr": ["Grand-Duché de Luxembourg", "le Grand-Duché de Luxembourg"],
+        "pt": ["Grão-Ducado de Luxemburgo"]
+      },
+      "demonyms": {
+        "en": ["Luxembourgian", "Luxembourgish"],
+        "fr": ["luxembourgeois", "luxembourgeoise"],
+        "pt": ["luxemburguês"]
+      },
+      "description": "country in Western Europe",
+      "iso2": "LU",
+      "coords": {
+        "lat": 49.8,
+        "lon": 6.1
+      },
+      "sitelinks": 334
+    },
+    {
+      "id": "Q211",
+      "kind": "state",
+      "labels": {
+        "en": "Latvia",
+        "es": "Letonia",
+        "fr": "Lettonie",
+        "pt": "Letónia"
+      },
+      "aliases": {
+        "en": ["LAT", "LV", "LVA", "Latveja", "Latvejas Republika", "Latvian Republic", "Latvija", "Latvijas Republika", "Leţmо̄", "Leţmо̄ Vabāmо̄", "Republic of Latvia"],
+        "es": ["República de Letonia"],
+        "fr": ["la République de Lettonie"],
+        "pt": ["Republica da Letonia"]
+      },
+      "demonyms": {
+        "en": ["Latvian", "Latvians"],
+        "es": ["letona", "letón"],
+        "fr": ["Letton", "Lettonne"],
+        "pt": ["letão"]
+      },
+      "description": "sovereign state in northeastern Europe",
+      "iso2": "LV",
+      "coords": {
+        "lat": 57,
+        "lon": 25
+      },
+      "sitelinks": 335
+    },
+    {
+      "id": "Q1016",
+      "kind": "state",
+      "labels": {
+        "en": "Libya",
+        "es": "Libia",
+        "fr": "Libye",
+        "pt": "Líbia"
+      },
+      "aliases": {
+        "en": ["LBA", "LBY", "LY", "State of Libya"],
+        "es": ["Estado de Libia"],
+        "fr": ["l’État de Libye"],
+        "pt": ["Republica da Líbia"]
+      },
+      "demonyms": {
+        "en": ["Libyan"],
+        "fr": ["Libyen", "Libyenne"],
+        "pt": ["líbico", "líbio"]
+      },
+      "description": "sovereign state in North Africa",
+      "iso2": "LY",
+      "coords": {
+        "lat": 27,
+        "lon": 17
+      },
+      "sitelinks": 334
+    },
+    {
+      "id": "Q1028",
+      "kind": "state",
+      "labels": {
+        "en": "Morocco",
+        "es": "Marruecos",
+        "fr": "Maroc",
+        "pt": "Marrocos"
+      },
+      "aliases": {
+        "en": ["Kingdom of Morocco", "Lmaġrib", "MA", "MAR", "Marocco", "al-Maġrib"],
+        "es": ["Reino de Marruecos"],
+        "fr": ["Royaume du Maroc"]
+      },
+      "demonyms": {
+        "en": ["Moroccan"],
+        "es": ["marroquí"],
+        "fr": ["Marocain", "Marocaine"],
+        "pt": ["marroquino"]
+      },
+      "description": "sovereign state in North Africa",
+      "iso2": "MA",
+      "coords": {
+        "lat": 32,
+        "lon": -6
+      },
+      "sitelinks": 335
+    },
+    {
+      "id": "Q235",
+      "kind": "state",
+      "labels": {
+        "en": "Monaco",
+        "es": "Mónaco",
+        "fr": "Monaco",
+        "pt": "Mónaco"
+      },
+      "aliases": {
+        "en": ["Fort-Hercule", "MC", "MCO", "MON", "Mùnegu", "Principality and Diocese of Monaco", "Principality of Monaco", "Principato di Monaco", "Principatu de Mu̍negu", "Principauté de Monaco"],
+        "es": ["Principado de Mónaco"],
+        "fr": ["Monaco (rattachée au District de Menton en 1793)", "la Principauté de Monaco"],
+        "pt": ["Principado do Mónaco"]
+      },
+      "demonyms": {
+        "en": ["Monacan", "Monegasque", "Monégasque"],
+        "es": ["monegasca", "monegasco"],
+        "fr": ["Monégasque"],
+        "pt": ["monegasco"]
+      },
+      "description": "microstate in Western Europe",
+      "iso2": "MC",
+      "coords": {
+        "lat": 43.7,
+        "lon": 7.4
+      },
+      "sitelinks": 321
+    },
+    {
+      "id": "Q217",
+      "kind": "state",
+      "labels": {
+        "en": "Moldova",
+        "es": "Moldavia",
+        "fr": "Moldavie",
+        "pt": "Moldávia"
+      },
+      "aliases": {
+        "en": ["MD", "MDA", "Republic of Moldova"],
+        "es": ["República de Moldova", "República de Moldovia"],
+        "fr": ["République de Moldavie", "République de Moldova", "la République de Moldavie"],
+        "pt": ["Republica Moldova", "Republica da Moldavia"]
+      },
+      "demonyms": {
+        "en": ["Moldavian", "Moldovan"],
+        "fr": ["Moldave"],
+        "pt": ["moldavo", "moldovo", "moldávico", "moldávio"]
+      },
+      "description": "country in Eastern Europe",
+      "iso2": "MD",
+      "coords": {
+        "lat": 47.3,
+        "lon": 28.5
+      },
+      "sitelinks": 330
+    },
+    {
+      "id": "Q236",
+      "kind": "state",
+      "labels": {
+        "en": "Montenegro",
+        "es": "Montenegro",
+        "fr": "Monténégro",
+        "pt": "Montenegro"
+      },
+      "aliases": {
+        "en": ["Cernogoria", "ME", "MNE", "Republic of Montenegro"],
+        "fr": ["Montén.", "le Monténégro"]
+      },
+      "demonyms": {
+        "en": ["Montenegrin"],
+        "es": ["montenegrina", "montenegrinas", "montenegrino", "montenegrinos"],
+        "fr": ["Monténégrin", "Monténégrine"],
+        "pt": ["montenegrino"]
+      },
+      "description": "country in southeastern Europe",
+      "iso2": "ME",
+      "coords": {
+        "lat": 42.8,
+        "lon": 19.2
+      },
+      "sitelinks": 322
+    },
+    {
+      "id": "Q1019",
+      "kind": "state",
+      "labels": {
+        "en": "Madagascar",
+        "es": "Madagascar",
+        "fr": "Madagascar",
+        "pt": "Madagáscar"
+      },
+      "aliases": {
+        "en": ["MAD", "MDG", "MG", "Malagascar", "Malagaskar", "Republic of Madagascar"],
+        "es": ["República Malgache", "República de Madagascar"],
+        "fr": ["la république de Madagascar", "république de Madagascar"],
+        "pt": ["Repoblikan'i Madagasikara", "República Malgaxe"]
+      },
+      "demonyms": {
+        "en": ["Malagasy"],
+        "fr": ["Malgache"],
+        "pt": ["madagascarense", "malgaxe"]
+      },
+      "description": "island sovereign state off the coast of Southeast Africa, in the Indian Ocean",
+      "iso2": "MG",
+      "coords": {
+        "lat": -20,
+        "lon": 47
+      },
+      "sitelinks": 321
+    },
+    {
+      "id": "Q709",
+      "kind": "state",
+      "labels": {
+        "en": "Marshall Islands",
+        "es": "Islas Marshall",
+        "fr": "Îles Marshall",
+        "pt": "Ilhas Marshall"
+      },
+      "aliases": {
+        "en": ["MH", "MHL", "Republic of the Marshall Islands"],
+        "es": ["Islas de los Pintados", "República de las Islas Marshall"],
+        "fr": ["Marshall", "la République des Îles Marshall", "république des Îles Marshall"],
+        "pt": ["Categoria:Ilhas Marshall"]
+      },
+      "demonyms": {
+        "en": ["Marshallese"],
+        "fr": ["Marshallais", "Marshallaise", "marshallais"]
+      },
+      "description": "country near the equator in the Pacific Ocean",
+      "iso2": "MH",
+      "coords": {
+        "lat": 9.8,
+        "lon": 169.3
+      },
+      "sitelinks": 238
+    },
+    {
+      "id": "Q221",
+      "kind": "state",
+      "labels": {
+        "en": "North Macedonia",
+        "es": "Macedonia del Norte",
+        "fr": "Macédoine du Nord",
+        "pt": "Macedónia do Norte"
+      },
+      "aliases": {
+        "en": ["FYR Macedonia", "Former Yugoslav Republic of Macedonia", "MK", "MKD", "Macedonia", "Makedonia", "NM", "Republic of Macedonia", "Republic of North Macedonia"],
+        "es": ["Antigua República Yugoslava de Macedonia", "Ex República Yugoslava de Macedonia", "República de Macedonia", "República de Macedonia del Norte"],
+        "fr": ["ARYM", "L'Ancienne République yougoslave de Macédoine", "L'ex-République yougoslave de Macédoine", "Macedoine", "République de Macédoine", "la République de Macédoine du Nord"],
+        "pt": ["ARJM", "Antiga República Jugoslava da Macedónia", "República da Macedónia", "República da Macedónia do Norte"]
+      },
+      "demonyms": {
+        "en": ["Macedonian"],
+        "es": ["macedonia", "macedonio"],
+        "fr": ["Macédonien", "Macédonienne", "macédonien", "macédonienne"]
+      },
+      "description": "country in southeastern Europe",
+      "iso2": "MK",
+      "coords": {
+        "lat": 41.7,
+        "lon": 21.7
+      },
+      "sitelinks": 327
+    },
+    {
+      "id": "Q912",
+      "kind": "state",
+      "labels": {
+        "en": "Mali",
+        "es": "Mali",
+        "fr": "Mali",
+        "pt": "Mali"
+      },
+      "aliases": {
+        "en": ["ML", "MLI", "Republic of Mali"],
+        "es": ["República de Mali"],
+        "fr": ["République du Mali"],
+        "pt": ["República do Mali"]
+      },
+      "demonyms": {
+        "en": ["Malian"],
+        "fr": ["Malien", "Malienne"],
+        "pt": ["maliano", "malinês"]
+      },
+      "description": "country in West Africa",
+      "iso2": "ML",
+      "coords": {
+        "lat": 17,
+        "lon": -4
+      },
+      "sitelinks": 312
+    },
+    {
+      "id": "Q836",
+      "kind": "state",
+      "labels": {
+        "en": "Myanmar",
+        "es": "Birmania",
+        "fr": "Birmanie",
+        "pt": "Myanmar"
+      },
+      "aliases": {
+        "en": ["BUR", "Birma", "Burma", "MM", "MMR", "MYA", "Republic of the Union of Myanmar", "Union of Burma"],
+        "es": ["Miagmá", "Miamá", "Mianmá", "República de la Unión de Myanmar", "Unión de Myanmar"],
+        "fr": ["République de l'Union du Myanmar", "République de l’Union de Birmanie"],
+        "pt": ["Mianmar", "República da União de Myanmar"]
+      },
+      "demonyms": {
+        "en": ["Burmese", "Myanma"],
+        "fr": ["Birman", "Birmane"]
+      },
+      "description": "country in Southeast Asia",
+      "iso2": "MM",
+      "coords": {
+        "lat": 22,
+        "lon": 96
+      },
+      "sitelinks": 318
+    },
+    {
+      "id": "Q711",
+      "kind": "state",
+      "labels": {
+        "en": "Mongolia",
+        "es": "Mongolia",
+        "fr": "Mongolie",
+        "pt": "Mongólia"
+      },
+      "aliases": {
+        "en": ["MN", "MNG", "Mongol State", "State of Mongolia"],
+        "fr": ["MGL", "Mongalie", "Mongolie-extérieure"]
+      },
+      "demonyms": {
+        "en": ["Mongol", "Mongolian"],
+        "fr": ["Mongol", "Mongole"],
+        "pt": ["mongol", "mongólico"]
+      },
+      "description": "country in East Asia",
+      "iso2": "MN",
+      "coords": {
+        "lat": 46,
+        "lon": 105
+      },
+      "sitelinks": 323
+    },
+    {
+      "id": "Q14773",
+      "kind": "state",
+      "labels": {
+        "en": "Macau",
+        "es": "Macao",
+        "fr": "Macao",
+        "pt": "Macau"
+      },
+      "aliases": {
+        "en": ["Aomen", "MAC", "MO", "Macao S.A.R.", "Macao SAR", "Macao SAR, China", "Macao Special Administrative Region", "Macao Special Administrative Region of the People's Republic of China", "Macau SAR", "Macau SAR, China", "Macau Special Administrative Region", "Macau Special Administrative Region of the People's Republic of China"],
+        "es": ["Provincia de Macao"],
+        "fr": ["RAS de Macao", "RAS de Macao, Chine"],
+        "pt": ["RAEM"]
+      },
+      "demonyms": {
+        "pt": ["macauense"]
+      },
+      "description": "city and special administrative region of China",
+      "iso2": "MO",
+      "coords": {
+        "lat": 22.2,
+        "lon": 113.5
+      },
+      "sitelinks": 226
+    },
+    {
+      "id": "Q1025",
+      "kind": "state",
+      "labels": {
+        "en": "Mauritania",
+        "es": "Mauritania",
+        "fr": "Mauritanie",
+        "pt": "Mauritânia"
+      },
+      "aliases": {
+        "en": ["Agawej", "Gannaar", "Islamic Republic of Mauritania", "MR", "MRT", "MTN", "Mauretania", "Moritani", "Muritanya", "Murutaane"],
+        "es": ["República Islámica de Mauritania"],
+        "fr": ["République islamique de Mauritanie", "la République islamique de Mauritanie"]
+      },
+      "demonyms": {
+        "en": ["Mauritanian"],
+        "es": ["mauritano"],
+        "fr": ["Mauritanien", "Mauritanienne"],
+        "pt": ["mauritano"]
+      },
+      "description": "sovereign state in West Africa and North Africa",
+      "iso2": "MR",
+      "coords": {
+        "lat": 21,
+        "lon": -11
+      },
+      "sitelinks": 307
+    },
+    {
+      "id": "Q233",
+      "kind": "state",
+      "labels": {
+        "en": "Malta",
+        "es": "Malta",
+        "fr": "Malte",
+        "pt": "Malta"
+      },
+      "aliases": {
+        "en": ["MLT", "MT", "Republic of Malta"],
+        "es": ["República de Malta"],
+        "fr": ["la République de Malte"]
+      },
+      "demonyms": {
+        "en": ["Maltese"],
+        "fr": ["Maltais", "Maltaise"],
+        "pt": ["maltense"]
+      },
+      "description": "country in Southern Europe situated on an archipelago in the Mediterranean Sea",
+      "iso2": "MT",
+      "coords": {
+        "lat": 35.9,
+        "lon": 14.4
+      },
+      "sitelinks": 326
+    },
+    {
+      "id": "Q1027",
+      "kind": "state",
+      "labels": {
+        "en": "Mauritius",
+        "es": "Mauricio",
+        "fr": "Maurice",
+        "pt": "Maurícia"
+      },
+      "aliases": {
+        "en": ["MRI", "MU", "Moris", "Republic of Mauritius"],
+        "es": ["República de Mauricio"],
+        "fr": ["Ile Maurice", "République de Maurice", "la République de Maurice"],
+        "pt": ["Mauricias", "Republica da Mauricia"]
+      },
+      "demonyms": {
+        "en": ["Mauritian"],
+        "fr": ["Mauricien", "Mauricienne", "mauricien", "mauricienne", "mauriciennes", "mauriciens"],
+        "pt": ["mauriciano"]
+      },
+      "description": "island sovereign state off of East Africa in the Indian Ocean",
+      "iso2": "MU",
+      "coords": {
+        "lat": -20.2,
+        "lon": 57.5
+      },
+      "sitelinks": 285
+    },
+    {
+      "id": "Q826",
+      "kind": "state",
+      "labels": {
+        "en": "Maldives",
+        "es": "Maldivas",
+        "fr": "Maldives",
+        "pt": "Maldivas"
+      },
+      "aliases": {
+        "en": ["MDV", "Republic of Maldives", "mv"],
+        "es": ["República de Maldivas"],
+        "fr": ["la République des Maldives", "îles Maldives"]
+      },
+      "demonyms": {
+        "en": ["Maldivian"],
+        "fr": ["Maldivien", "Maldivienne"],
+        "pt": ["maldivano", "maldivo", "maldívio"]
+      },
+      "description": "sovereign state in South Asia, situated on an archipelago in the Arabian Sea",
+      "iso2": "MV",
+      "coords": {
+        "lat": 4.2,
+        "lon": 73.5
+      },
+      "sitelinks": 290
+    },
+    {
+      "id": "Q1020",
+      "kind": "state",
+      "labels": {
+        "en": "Malawi",
+        "es": "Malaui",
+        "fr": "Malawi",
+        "pt": "Malawi"
+      },
+      "aliases": {
+        "en": ["MAW", "MW", "MWI", "Republic of Malawi"],
+        "es": ["República de Malaui"],
+        "fr": ["République du Malawi", "la République du Malawi"],
+        "pt": ["Malavi", "República do Malawi"]
+      },
+      "demonyms": {
+        "en": ["Malawian"],
+        "fr": ["Malawite"]
+      },
+      "description": "sovereign state in Africa",
+      "iso2": "MW",
+      "coords": {
+        "lat": -13,
+        "lon": 34
+      },
+      "sitelinks": 298
+    },
+    {
+      "id": "Q96",
+      "kind": "state",
+      "labels": {
+        "en": "Mexico",
+        "es": "México",
+        "fr": "Mexique",
+        "pt": "México"
+      },
+      "aliases": {
+        "en": ["MEX", "MX", "MXN", "Mexican Republic", "Mexican United States", "US of M", "United Mexican States", "United States of Mexico"],
+        "es": ["Estados Unidos Mejicanos", "Estados Unidos Mexicanos", "Méjico", "República Mejicana", "República Mexicana"],
+        "fr": ["États-Unis du Mexique", "États-Unis mexicains"]
+      },
+      "demonyms": {
+        "en": ["Mexican", "Mexicans"],
+        "es": ["mexicana", "mexicanas", "mexicano", "mexicanos"],
+        "fr": ["Mexicain", "Mexicaine"],
+        "pt": ["mexicano"]
+      },
+      "description": "country in North America",
+      "iso2": "MX",
+      "coords": {
+        "lat": 23,
+        "lon": -102
+      },
+      "sitelinks": 402
+    },
+    {
+      "id": "Q833",
+      "kind": "state",
+      "labels": {
+        "en": "Malaysia",
+        "es": "Malasia",
+        "fr": "Malaisie",
+        "pt": "Malásia"
+      },
+      "aliases": {
+        "en": ["Federation of Malaysia", "MAS", "MY", "MYS", "Malaysia Federation"],
+        "fr": ["Fédération de Malaisie", "Fédération malaise"]
+      },
+      "demonyms": {
+        "en": ["Malaysian"],
+        "es": ["malaya", "malayo"],
+        "fr": ["Malais", "Malaise", "Malaisien", "Malaisienne", "malaisien", "malaisienne", "malaisiennes", "malaisiens"],
+        "pt": ["malásio"]
+      },
+      "description": "country in Southeast Asia",
+      "iso2": "MY",
+      "coords": {
+        "lat": 3.8,
+        "lon": 102.3
+      },
+      "sitelinks": 343
+    },
+    {
+      "id": "Q1029",
+      "kind": "state",
+      "labels": {
+        "en": "Mozambique",
+        "es": "Mozambique",
+        "fr": "Mozambique",
+        "pt": "Moçambique"
+      },
+      "aliases": {
+        "en": ["MOZ", "MZ", "Republic of Mozambique", "República de Moçambique"],
+        "es": ["República de Mozambique"],
+        "fr": ["la République du Mozambique", "république du Mozambique"]
+      },
+      "demonyms": {
+        "en": ["Mozambican"],
+        "fr": ["Mozambicain", "Mozambicaine"],
+        "pt": ["moçambicano"]
+      },
+      "description": "country in Southeastern Africa; the current form of Mozambique since 1975",
+      "iso2": "MZ",
+      "coords": {
+        "lat": -19,
+        "lon": 35
+      },
+      "sitelinks": 304
+    },
+    {
+      "id": "Q1030",
+      "kind": "state",
+      "labels": {
+        "en": "Namibia",
+        "es": "Namibia",
+        "fr": "Namibie",
+        "pt": "Namíbia"
+      },
+      "aliases": {
+        "en": ["NA", "NAM", "Republic of Namibia"],
+        "es": ["República de Namibia"],
+        "fr": ["République de Namibie", "la République de Namibie"],
+        "pt": ["República da Namíbia"]
+      },
+      "demonyms": {
+        "en": ["Namibian"],
+        "fr": ["Namibien", "Namibienne"],
+        "pt": ["namibiano"]
+      },
+      "description": "country in Southern Africa",
+      "iso2": "NA",
+      "coords": {
+        "lat": -23,
+        "lon": 17
+      },
+      "sitelinks": 317
+    },
+    {
+      "id": "Q1032",
+      "kind": "state",
+      "labels": {
+        "en": "Niger",
+        "es": "Níger",
+        "fr": "Niger",
+        "pt": "Níger"
+      },
+      "aliases": {
+        "en": ["Republic Niger", "Republic of Niger", "Republic of the Niger", "The Niger", "ne"],
+        "es": ["República del Níger"],
+        "fr": ["NIG", "République du Niger", "la République du Niger"],
+        "pt": ["Categoria:Níger"]
+      },
+      "demonyms": {
+        "en": ["Nigerien"],
+        "fr": ["Nigérien", "Nigérienne"]
+      },
+      "description": "sovereign state in western Africa",
+      "iso2": "NE",
+      "coords": {
+        "lat": 17,
+        "lon": 10
+      },
+      "sitelinks": 302
+    },
+    {
+      "id": "Q1033",
+      "kind": "state",
+      "labels": {
+        "en": "Nigeria",
+        "es": "Nigeria",
+        "fr": "Nigeria",
+        "pt": "Nigéria"
+      },
+      "aliases": {
+        "en": ["FRN", "Federal Republic of Nigeria", "NG", "NGA", "NGR", "Naija", "RFN"],
+        "es": ["República Federal de Nigeria"],
+        "fr": ["République fédérale du Nigeria", "République fédérale nigériane", "la République fédérale du Nigéria"],
+        "pt": ["República Federal da Nigéria"]
+      },
+      "demonyms": {
+        "en": ["Nigerian", "Nigerians"],
+        "fr": ["Nigérian", "Nigériane", "nigérian", "nigériane"],
+        "pt": ["nigeriano"]
+      },
+      "description": "sovereign state in West Africa",
+      "iso2": "NG",
+      "coords": {
+        "lat": 9,
+        "lon": 8
+      },
+      "sitelinks": 350
+    },
+    {
+      "id": "Q811",
+      "kind": "state",
+      "labels": {
+        "en": "Nicaragua",
+        "es": "Nicaragua",
+        "fr": "Nicaragua",
+        "pt": "Nicarágua"
+      },
+      "aliases": {
+        "en": ["NCA", "NI", "NIC", "Republic of Nicaragua"],
+        "es": ["República de Nicaragua"],
+        "fr": ["République du Nicaragua", "République nicaraguayenne", "la République du Nicaragua"],
+        "pt": ["República da Nicaragua"]
+      },
+      "demonyms": {
+        "en": ["Nicaraguan"],
+        "fr": ["Nicaraguayen", "Nicaraguayenne"],
+        "pt": ["nicaraguano", "nicaraguense"]
+      },
+      "description": "sovereign state in Central America",
+      "iso2": "NI",
+      "coords": {
+        "lat": 13,
+        "lon": -85
+      },
+      "sitelinks": 284
+    },
+    {
+      "id": "Q55",
+      "kind": "state",
+      "labels": {
+        "en": "Netherlands",
+        "es": "Países Bajos",
+        "fr": "Pays-Bas",
+        "pt": "Países Baixos"
+      },
+      "aliases": {
+        "en": ["Holland", "NED", "NL", "NLD", "Nederland", "Nederlanden", "Olanda", "de Nederlanden", "the Netherlands"],
+        "es": ["Holanda", "Los Paises Bajos", "Neerlandia"],
+        "fr": ["Hollande", "P-B", "P.-B.", "P.B."],
+        "pt": ["os Países Baixos"]
+      },
+      "demonyms": {
+        "en": ["Dutch"],
+        "es": ["neerlandesa", "neerlandés"],
+        "fr": ["néerlandais", "néerlandaise", "néerlandaises"],
+        "pt": ["holandês", "neerlandês"]
+      },
+      "description": "one of the four autonomous countries of the Kingdom of the Netherlands; with territories in the Caribbean",
+      "iso2": "NL",
+      "coords": {
+        "lat": 52.3,
+        "lon": 5.6
+      },
+      "sitelinks": 375
+    },
+    {
+      "id": "Q20",
+      "kind": "state",
+      "labels": {
+        "en": "Norway",
+        "es": "Noruega",
+        "fr": "Norvège",
+        "pt": "Noruega"
+      },
+      "aliases": {
+        "en": ["Kingdom of Norway", "NO", "NOR"],
+        "es": ["Reino de Noruega"],
+        "fr": ["Norv.", "Royaume de Norvège", "le Royaume de Norvège"],
+        "pt": ["Reino da Noruega"]
+      },
+      "demonyms": {
+        "en": ["Norwegian"],
+        "es": ["noruega", "noruego"],
+        "fr": ["Norvégien", "Norvégienne", "Norvégiennes", "Norvégiens"],
+        "pt": ["norueguês"]
+      },
+      "description": "country in Northern Europe",
+      "iso2": "NO",
+      "coords": {
+        "lat": 59.9,
+        "lon": 10.7
+      },
+      "sitelinks": 394
+    },
+    {
+      "id": "Q837",
+      "kind": "state",
+      "labels": {
+        "en": "Nepal",
+        "es": "Nepal",
+        "fr": "Népal",
+        "pt": "Nepal"
+      },
+      "aliases": {
+        "en": ["Bal-bo", "Bal-po'i yul", "Bal-yul", "Balbo", "Balpo", "Balpo-yul", "Federal Democratic Republic of Nepal", "NEP", "NP", "NPL", "Naipala", "Naipál", "Ne-pel", "Necbal", "Nehpal", "Nei-pal", "Nekbal", "Nekpal", "Nepall", "Nepaul", "Nercerri", "Ni-po-lo", "Ni-po-louo", "Niepal", "Nipal", "Népaal", "Pa-eul-pou", "Pa-le-pou", "Pa-lo-pou", "Pai-pou", "Palpa", "Palpou"],
+        "es": ["República Federal Democrática de Nepal"],
+        "fr": ["République démocratique fédérale du Népal", "la République démocratique fédérale du Népal"],
+        "pt": ["República Democrática Federal do Nepal"]
+      },
+      "demonyms": {
+        "en": ["Nepalese", "Nepali"],
+        "es": ["nepalí"],
+        "fr": ["Népalais", "Népalaise"],
+        "pt": ["nepalês"]
+      },
+      "description": "country in South Asia",
+      "iso2": "NP",
+      "coords": {
+        "lat": 28,
+        "lon": 84
+      },
+      "sitelinks": 325
+    },
+    {
+      "id": "Q697",
+      "kind": "state",
+      "labels": {
+        "en": "Nauru",
+        "es": "Nauru",
+        "fr": "Nauru",
+        "pt": "Naoero"
+      },
+      "aliases": {
+        "en": ["Pleasant Island", "Republic of Naoero", "Republic of Nauru"],
+        "es": ["República de Naoero", "República de Nauru"],
+        "fr": ["la République de Nauru"],
+        "pt": ["Ilha Aprazível"]
+      },
+      "demonyms": {
+        "en": ["Nauruan"],
+        "fr": ["Nauruan", "Nauruane"],
+        "pt": ["nauruano"]
+      },
+      "description": "country in Oceania",
+      "iso2": "NR",
+      "coords": {
+        "lat": -0.5,
+        "lon": 166.9
+      },
+      "sitelinks": 266
+    },
+    {
+      "id": "Q664",
+      "kind": "state",
+      "labels": {
+        "en": "New Zealand",
+        "es": "Nueva Zelanda",
+        "fr": "Nouvelle-Zélande",
+        "pt": "Nova Zelândia"
+      },
+      "aliases": {
+        "en": ["Aotearoa", "Aotearoa New Zealand", "Dominion of New Zealand", "NZ", "NZL", "Niu Tīreni"],
+        "es": ["Nueva Zelandia"],
+        "fr": ["Nouvelle Zélande"]
+      },
+      "demonyms": {
+        "en": ["New Zealand", "New Zealander"],
+        "fr": ["Néozélandais", "Néozélandaise"],
+        "pt": ["neozelandês"]
+      },
+      "description": "island country in the southwest Pacific Ocean",
+      "iso2": "NZ",
+      "coords": {
+        "lat": -41.2,
+        "lon": 174
+      },
+      "sitelinks": 354
+    },
+    {
+      "id": "Q842",
+      "kind": "state",
+      "labels": {
+        "en": "Oman",
+        "es": "Omán",
+        "fr": "Oman",
+        "pt": "Omã"
+      },
+      "aliases": {
+        "en": ["OM", "OMN", "Sultanate of Oman", "Uman"],
+        "es": ["Sultanato de Omán"],
+        "fr": ["Sultanat d’Oman", "le Sultanat d’Oman"]
+      },
+      "demonyms": {
+        "en": ["Omani"],
+        "fr": ["Omanais", "Omanaise"],
+        "pt": ["omanense", "omani", "omaniano"]
+      },
+      "description": "sovereign state in western Asia",
+      "iso2": "OM",
+      "coords": {
+        "lat": 21,
+        "lon": 57
+      },
+      "sitelinks": 298
+    },
+    {
+      "id": "Q804",
+      "kind": "state",
+      "labels": {
+        "en": "Panama",
+        "es": "Panamá",
+        "fr": "Panama",
+        "pt": "Panamá"
+      },
+      "aliases": {
+        "en": ["PA", "PAN", "Republic of Panama"],
+        "es": ["República de Panamá"],
+        "fr": ["PM", "République du Panama", "la République du Panama"],
+        "pt": ["República do Panamá"]
+      },
+      "demonyms": {
+        "en": ["Panamanian"],
+        "fr": ["Panaméen", "Panaméenne"],
+        "pt": ["panamenho", "panamiana", "panamiano"]
+      },
+      "description": "sovereign state in Central America",
+      "iso2": "PA",
+      "coords": {
+        "lat": 8.6,
+        "lon": -80.4
+      },
+      "sitelinks": 304
+    },
+    {
+      "id": "Q419",
+      "kind": "state",
+      "labels": {
+        "en": "Peru",
+        "es": "Perú",
+        "fr": "Pérou",
+        "pt": "Peru"
+      },
+      "aliases": {
+        "en": ["PE", "PER", "Republic of Peru", "Republica del Peru"],
+        "fr": ["République du Pérou"]
+      },
+      "demonyms": {
+        "en": ["Peruvian"],
+        "es": ["peruana", "peruano"],
+        "fr": ["Péruvien", "Péruvienne"],
+        "pt": ["peruano", "peruviano"]
+      },
+      "description": "sovereign state in South America",
+      "iso2": "PE",
+      "coords": {
+        "lat": -9.4,
+        "lon": -76
+      },
+      "sitelinks": 333
+    },
+    {
+      "id": "Q691",
+      "kind": "state",
+      "labels": {
+        "en": "Papua New Guinea",
+        "es": "Papúa Nueva Guinea",
+        "fr": "Papouasie-Nouvelle-Guinée",
+        "pt": "Papua-Nova Guiné"
+      },
+      "aliases": {
+        "en": ["Independent State of Papua New Guinea", "PNG", "pg"],
+        "es": ["Estado Independiente de Papua Nueva Guinea"],
+        "fr": ["l’État indépendant de Papouasie- Nouvelle-Guinée", "État indépendant de Papouasie-Nouvelle-Guinée"],
+        "pt": ["Estado Independente da Papua-Nova Guiné"]
+      },
+      "demonyms": {
+        "en": ["Papua New Guinean"],
+        "fr": ["Néoguinéen", "Néoguinéenne", "Papouasien", "Papouasienne"]
+      },
+      "description": "country in Oceania",
+      "iso2": "PG",
+      "coords": {
+        "lat": -6.3,
+        "lon": 147
+      },
+      "sitelinks": 289
+    },
+    {
+      "id": "Q928",
+      "kind": "state",
+      "labels": {
+        "en": "Philippines",
+        "es": "Filipinas",
+        "fr": "Philippines",
+        "pt": "Filipinas"
+      },
+      "aliases": {
+        "en": ["PH", "PHI", "PHL", "Philippine Islands", "RP", "Republic of the Philippines", "The Philippines"],
+        "es": ["República de Filipinas"],
+        "fr": ["Phil.", "République des Philippines", "la République des Philippines", "Îles Philippines"],
+        "pt": ["República das Filipinas"]
+      },
+      "demonyms": {
+        "en": ["Filipina", "Filipino", "Philippine"],
+        "fr": ["Philippin", "Philippine"],
+        "pt": ["filipino"]
+      },
+      "description": "archipelagic country in Southeast Asia",
+      "iso2": "PH",
+      "coords": {
+        "lat": 12,
+        "lon": 123
+      },
+      "sitelinks": 335
+    },
+    {
+      "id": "Q843",
+      "kind": "state",
+      "labels": {
+        "en": "Pakistan",
+        "es": "Pakistán",
+        "fr": "Pakistan",
+        "pt": "Paquistão"
+      },
+      "aliases": {
+        "en": ["Hồi Quốc", "Islamic Republic of Pakistan", "PAK", "PK", "Republic of Pakistan", "Tây Hồi"],
+        "es": ["Paquistán", "República Islámica del Pakistán", "República Islámica del Paquistán"],
+        "fr": ["République islamique du Pakistan", "la République islamique du Pakistan"],
+        "pt": ["República Islâmica do Paquistão"]
+      },
+      "demonyms": {
+        "en": ["Pakistani"],
+        "es": ["pakistaní", "pakistaníes"],
+        "fr": ["Pakistanais", "Pakistanaise"],
+        "pt": ["paquistanês"]
+      },
+      "description": "sovereign state in South Asia",
+      "iso2": "PK",
+      "coords": {
+        "lat": 30,
+        "lon": 71
+      },
+      "sitelinks": 358
+    },
+    {
+      "id": "Q36",
+      "kind": "state",
+      "labels": {
+        "en": "Poland",
+        "es": "Polonia",
+        "fr": "Pologne",
+        "pt": "Polónia"
+      },
+      "aliases": {
+        "en": ["PL", "POL", "Republic of Poland"],
+        "es": ["República de Polonia"],
+        "fr": ["République de Pologne", "République polonaise", "la République de Pologne"],
+        "pt": ["República da Polónia"]
+      },
+      "demonyms": {
+        "en": ["Polish"],
+        "es": ["polaca", "polacas", "polaco", "polacos"],
+        "fr": ["Polonais", "Polonaise", "Polonaises"],
+        "pt": ["polaca", "polaco", "polonês"]
+      },
+      "description": "country in Central Europe",
+      "iso2": "PL",
+      "coords": {
+        "lat": 52,
+        "lon": 19
+      },
+      "sitelinks": 391
+    },
+    {
+      "id": "Q1183",
+      "kind": "state",
+      "labels": {
+        "en": "Puerto Rico",
+        "es": "Puerto Rico",
+        "fr": "Porto Rico",
+        "pt": "Porto Rico"
+      },
+      "aliases": {
+        "en": ["Borikén", "Borinquen", "Boriquén", "Commonwealth of Puerto Rico", "Free Associated State of Puerto Rico", "ISO 3166-1:PR", "Island of Enchantment", "Isle of Enchantment", "PR", "PRI", "PUR", "Territory of Porto Rico", "Territory of Puerto Rico", "US-PR"],
+        "es": ["Estado Libre Asociado de Puerto Rico", "Isla del Encanto", "Mancomunidad de Puerto Rico", "Territorio Estadounidense de Puerto Rico", "Territorio de Puerto Rico"],
+        "fr": ["État libre associé de Porto Rico"],
+        "pt": ["Estado Livre Associado de Porto Rico", "Território de Porto Rico"]
+      },
+      "demonyms": {
+        "en": ["Puerto Rican"],
+        "es": ["boricua", "portorriqueño", "puertorriqueño"],
+        "fr": ["portoricain", "portoricaine"]
+      },
+      "description": "unincorporated territory of the United States of America",
+      "iso2": "PR",
+      "coords": {
+        "lat": 18.3,
+        "lon": -66.5
+      },
+      "sitelinks": 223
+    },
+    {
+      "id": "Q219060",
+      "kind": "state",
+      "labels": {
+        "en": "Palestine",
+        "es": "Palestina",
+        "fr": "État de Palestine",
+        "pt": "Estado da Palestina"
+      },
+      "aliases": {
+        "en": ["PSE", "State of Palestine"],
+        "es": ["Estado de Palestina"],
+        "fr": ["Autorité nationale palestinienne", "Autorité palestinienne", "État palestinien"],
+        "pt": ["Terra Santa"]
+      },
+      "demonyms": {
+        "en": ["Palestinian"],
+        "fr": ["Palestinien", "Palestinienne"]
+      },
+      "description": "political entity that enjoys incomplete recognition as a state, located in West Asia",
+      "iso2": "PS",
+      "coords": {
+        "lat": 32,
+        "lon": 35.3
+      },
+      "sitelinks": 227
+    },
+    {
+      "id": "Q45",
+      "kind": "state",
+      "labels": {
+        "en": "Portugal",
+        "es": "Portugal",
+        "fr": "Portugal",
+        "pt": "Portugal"
+      },
+      "aliases": {
+        "en": ["POR", "PRT", "PT", "Portuguese Republic", "República Portuguesa"],
+        "es": ["República de Portugal"],
+        "fr": ["République portugaise"]
+      },
+      "demonyms": {
+        "en": ["Portuguese"],
+        "fr": ["Portugais", "Portugaise"],
+        "pt": ["portuguesa", "português"]
+      },
+      "description": "country in Southwestern Europe",
+      "iso2": "PT",
+      "coords": {
+        "lat": 38.7,
+        "lon": -9.2
+      },
+      "sitelinks": 372
+    },
+    {
+      "id": "Q695",
+      "kind": "state",
+      "labels": {
+        "en": "Palau",
+        "es": "Palaos",
+        "fr": "Palaos",
+        "pt": "Palau"
+      },
+      "aliases": {
+        "en": ["Belau", "Peeloo", "Pelew", "Pelew islands", "Pellew", "Republic of Belau", "Republic of Palau", "pw"],
+        "es": ["República de Palaos"],
+        "fr": ["la République des Palaos"]
+      },
+      "demonyms": {
+        "en": ["Palauan"],
+        "fr": ["Palaois", "Palaoise"],
+        "pt": ["palauano", "palauense"]
+      },
+      "description": "island sovereign state in Oceania",
+      "iso2": "PW",
+      "coords": {
+        "lat": 7.5,
+        "lon": 134.6
+      },
+      "sitelinks": 259
+    },
+    {
+      "id": "Q733",
+      "kind": "state",
+      "labels": {
+        "en": "Paraguay",
+        "es": "Paraguay",
+        "fr": "Paraguay",
+        "pt": "Paraguai"
+      },
+      "aliases": {
+        "en": ["Heart of South America", "PAR", "PRY", "PY", "Republic of Paraguay"],
+        "es": ["República de Paraguay", "República del Paraguay"],
+        "fr": ["Cœur de l’Amérique du Sud", "République du Paraguay", "la République du Paraguay"]
+      },
+      "demonyms": {
+        "en": ["Paraguayan"],
+        "fr": ["Paraguayen", "Paraguayenne"],
+        "pt": ["paraguaiano", "paraguaio"]
+      },
+      "description": "sovereign state in South America",
+      "iso2": "PY",
+      "coords": {
+        "lat": -23.5,
+        "lon": -58
+      },
+      "sitelinks": 312
+    },
+    {
+      "id": "Q846",
+      "kind": "state",
+      "labels": {
+        "en": "Qatar",
+        "es": "Catar",
+        "fr": "Qatar",
+        "pt": "Catar"
+      },
+      "aliases": {
+        "en": ["QA", "QAT", "State of Qatar"],
+        "es": ["Estado de Catar", "Estado de Qatar", "catarí", "qatarí"],
+        "fr": ["Katar", "l’État du Qatar"],
+        "pt": ["Estado do Catar"]
+      },
+      "demonyms": {
+        "en": ["Qatari"],
+        "fr": ["Qatarien", "Qatarienne"],
+        "pt": ["catarense", "catari", "catariano"]
+      },
+      "description": "country in West Asia",
+      "iso2": "QA",
+      "coords": {
+        "lat": 25.3,
+        "lon": 51.2
+      },
+      "sitelinks": 291
+    },
+    {
+      "id": "Q218",
+      "kind": "state",
+      "labels": {
+        "en": "Romania",
+        "es": "Rumania",
+        "fr": "Roumanie",
+        "pt": "Roménia"
+      },
+      "aliases": {
+        "en": ["RO", "ROU", "Roumania"],
+        "fr": ["Roum.", "la Roumanie"]
+      },
+      "demonyms": {
+        "en": ["Romanian"],
+        "fr": ["Roumain", "Roumaine"],
+        "pt": ["romeno"]
+      },
+      "description": "country in Southeast Europe",
+      "iso2": "RO",
+      "coords": {
+        "lat": 46,
+        "lon": 25
+      },
+      "sitelinks": 348
+    },
+    {
+      "id": "Q403",
+      "kind": "state",
+      "labels": {
+        "en": "Serbia",
+        "es": "Serbia",
+        "fr": "Serbie",
+        "pt": "Sérvia"
+      },
+      "aliases": {
+        "en": ["RS", "Republic of Serbia", "Republika Srbija"],
+        "es": ["República de Serbia"],
+        "fr": ["République de Serbie"],
+        "pt": ["República da Sérvia"]
+      },
+      "demonyms": {
+        "en": ["Serbian"],
+        "fr": ["Serbe"],
+        "pt": ["sérvio"]
+      },
+      "description": "country in Southeast Europe",
+      "iso2": "RS",
+      "coords": {
+        "lat": 44,
+        "lon": 20.9
+      },
+      "sitelinks": 351
+    },
+    {
+      "id": "Q159",
+      "kind": "state",
+      "labels": {
+        "en": "Russia",
+        "es": "Rusia",
+        "fr": "Russie",
+        "pt": "Rússia"
+      },
+      "aliases": {
+        "en": ["RF", "RU", "RUS", "Russian Federation"],
+        "es": ["Federación Rusa", "Federación de Rusia"],
+        "fr": ["Fédération de Russie", "Fédération russe"],
+        "pt": ["Federação Russa"]
+      },
+      "demonyms": {
+        "en": ["Russian"],
+        "es": ["rusa", "rusas", "ruso", "rusos"],
+        "fr": ["Russe", "russe"]
+      },
+      "description": "country in Eastern Europe and Northern Asia, the largest in the world by area",
+      "iso2": "RU",
+      "coords": {
+        "lat": 66.4,
+        "lon": 94.3
+      },
+      "sitelinks": 421
+    },
+    {
+      "id": "Q1037",
+      "kind": "state",
+      "labels": {
+        "en": "Rwanda",
+        "es": "Ruanda",
+        "fr": "Rwanda",
+        "pt": "Ruanda"
+      },
+      "aliases": {
+        "en": ["RW", "RWA", "Republic of Rwanda", "The Land of a Thousand Hills"],
+        "es": ["República Ruandesa"],
+        "fr": ["République Rwandaise", "la République du Rwanda"]
+      },
+      "demonyms": {
+        "en": ["Rwandan", "Rwandese"],
+        "fr": ["Rwandais", "Rwandaise"],
+        "pt": ["ruandês"]
+      },
+      "description": "country in East Africa",
+      "iso2": "RW",
+      "coords": {
+        "lat": -2,
+        "lon": 30
+      },
+      "sitelinks": 304
+    },
+    {
+      "id": "Q851",
+      "kind": "state",
+      "labels": {
+        "en": "Saudi Arabia",
+        "es": "Arabia Saudí",
+        "fr": "Arabie saoudite",
+        "pt": "Arábia Saudita"
+      },
+      "aliases": {
+        "en": ["KSA", "Kingdom of Saudi Arabia", "SA", "SAU", "Saudi"],
+        "es": ["Reino de Arabia Saudita", "Reino de Arabia Saudí"],
+        "fr": ["Arabie Séoudite", "Royaume d’Arabie saoudite", "Royaume d’Arabie séoudite"],
+        "pt": ["Reino da Arábia Saudita"]
+      },
+      "description": "country in West Asia",
+      "iso2": "SA",
+      "coords": {
+        "lat": 23.7,
+        "lon": 44.1
+      },
+      "sitelinks": 351
+    },
+    {
+      "id": "Q685",
+      "kind": "state",
+      "labels": {
+        "en": "Solomon Islands",
+        "es": "Islas Salomón",
+        "fr": "Îles Salomon",
+        "pt": "Ilhas Salomão"
+      },
+      "aliases": {
+        "en": ["SOL", "sb", "the Solomon Islands"],
+        "es": ["Islas Solomón"],
+        "fr": ["Salomon", "les Îles Salomon"]
+      },
+      "demonyms": {
+        "en": ["Solomon Islander", "Solomon Islands"],
+        "fr": ["Salomonais", "Salomonaise", "Salomonien", "Salomonienne"]
+      },
+      "description": "island sovereign state in Oceania",
+      "iso2": "SB",
+      "coords": {
+        "lat": -9.5,
+        "lon": 159.8
+      },
+      "sitelinks": 245
+    },
+    {
+      "id": "Q1042",
+      "kind": "state",
+      "labels": {
+        "en": "Seychelles",
+        "es": "Seychelles",
+        "fr": "Seychelles",
+        "pt": "Seychelles"
+      },
+      "aliases": {
+        "en": ["Republic of Seychelles", "SC", "SEY", "SYC"],
+        "es": ["República de las Seychelles"],
+        "fr": ["Repiblik Sesel", "République des Seychelles", "la République des Seychelles"],
+        "pt": ["República das Seychelles"]
+      },
+      "demonyms": {
+        "en": ["Seychellois", "Seychelloise"],
+        "fr": ["Seychellois", "Seychelloise"]
+      },
+      "description": "island sovereign state off the eastern coast of Africa",
+      "iso2": "SC",
+      "coords": {
+        "lat": -7.1,
+        "lon": 52.8
+      },
+      "sitelinks": 278
+    },
+    {
+      "id": "Q1049",
+      "kind": "state",
+      "labels": {
+        "en": "Sudan",
+        "es": "Sudán",
+        "fr": "Soudan",
+        "pt": "Sudão"
+      },
+      "aliases": {
+        "en": ["North Sudan", "Republic of Sudan", "Republic of the Sudan", "SUD", "al-Sudan", "as-Sudan", "sd", "the Sudan"],
+        "es": ["República de Sudán"],
+        "fr": ["la République du Soudan"]
+      },
+      "demonyms": {
+        "en": ["Sudanese"],
+        "fr": ["Soudanais", "Soudanaise"],
+        "pt": ["sudanês"]
+      },
+      "description": "country in Northeast Africa",
+      "iso2": "SD",
+      "coords": {
+        "lat": 15,
+        "lon": 32
+      },
+      "sitelinks": 335
+    },
+    {
+      "id": "Q34",
+      "kind": "state",
+      "labels": {
+        "en": "Sweden",
+        "es": "Suecia",
+        "fr": "Suède",
+        "pt": "Suécia"
+      },
+      "aliases": {
+        "en": ["Kingdom of Sweden", "SE", "SWE", "Swedish Kingdom"],
+        "es": ["Reino de Suecia"],
+        "fr": ["Royaume de Suède"],
+        "pt": ["Reino da Suécia"]
+      },
+      "demonyms": {
+        "en": ["Swedish"],
+        "fr": ["Suédois", "Suédoise", "suédois", "suédoise", "suédoises"],
+        "pt": ["sueco"]
+      },
+      "description": "country in Northern Europe",
+      "iso2": "SE",
+      "coords": {
+        "lat": 61,
+        "lon": 15
+      },
+      "sitelinks": 369
+    },
+    {
+      "id": "Q334",
+      "kind": "state",
+      "labels": {
+        "en": "Singapore",
+        "es": "Singapur",
+        "fr": "Singapour",
+        "pt": "Singapura"
+      },
+      "aliases": {
+        "en": ["Garden City", "Lion City", "Republic of Singapore", "S'pore", "SG", "SGP", "SIN", "Singapore City"],
+        "es": ["Ciudad de Singapur", "República de Singapur"],
+        "fr": ["République de Singapour"],
+        "pt": ["República de Singapura"]
+      },
+      "demonyms": {
+        "en": ["Singaporean"],
+        "fr": ["Singapourien", "Singapourienne", "singapourien", "singapourienne", "singapouriennes", "singapouriens"],
+        "pt": ["singapurense"]
+      },
+      "description": "sovereign island country and city-state in maritime Southeast Asia",
+      "iso2": "SG",
+      "coords": {
+        "lat": 1.3,
+        "lon": 103.8
+      },
+      "sitelinks": 333
+    },
+    {
+      "id": "Q215",
+      "kind": "state",
+      "labels": {
+        "en": "Slovenia",
+        "es": "Eslovenia",
+        "fr": "Slovénie",
+        "pt": "Eslovénia"
+      },
+      "aliases": {
+        "en": ["Republic of Slovenia", "Republika Slovenija", "SI", "SLO", "SVN", "Slovenija"],
+        "es": ["República de Eslovenia"],
+        "fr": ["Carniole", "République de Slovénie", "la République de Slovénie"],
+        "pt": ["República da Eslovênia"]
+      },
+      "demonyms": {
+        "en": ["Slovene", "Slovenian"],
+        "fr": ["Slovène"],
+        "pt": ["esloveno"]
+      },
+      "description": "country in Central Europe",
+      "iso2": "SI",
+      "coords": {
+        "lat": 46,
+        "lon": 15
+      },
+      "sitelinks": 331
+    },
+    {
+      "id": "Q214",
+      "kind": "state",
+      "labels": {
+        "en": "Slovakia",
+        "es": "Eslovaquia",
+        "fr": "Slovaquie",
+        "pt": "Eslováquia"
+      },
+      "aliases": {
+        "en": ["SK", "SR", "SVK", "Slovak Republic"],
+        "es": ["República Eslovaca"],
+        "fr": ["République slovaque", "la République slovaque"]
+      },
+      "demonyms": {
+        "en": ["Slovak"],
+        "fr": ["Slovaque"],
+        "pt": ["eslovaco"]
+      },
+      "description": "country in Central Europe",
+      "iso2": "SK",
+      "coords": {
+        "lat": 48.7,
+        "lon": 19.7
+      },
+      "sitelinks": 340
+    },
+    {
+      "id": "Q1044",
+      "kind": "state",
+      "labels": {
+        "en": "Sierra Leone",
+        "es": "Sierra Leona",
+        "fr": "Sierra Leone",
+        "pt": "Serra Leoa"
+      },
+      "aliases": {
+        "en": ["Republic of Sierra Leone", "SLE", "sl"],
+        "es": ["República de Sierra Leona"],
+        "fr": ["République de Sierra Leone"]
+      },
+      "demonyms": {
+        "en": ["Sierra Leonean"],
+        "fr": ["Sierraléonais", "Sierraléonaise"],
+        "pt": ["serra-leonino", "serra-leonês"]
+      },
+      "description": "sovereign state in West Africa",
+      "iso2": "SL",
+      "coords": {
+        "lat": 8.5,
+        "lon": -12.1
+      },
+      "sitelinks": 294
+    },
+    {
+      "id": "Q238",
+      "kind": "state",
+      "labels": {
+        "en": "San Marino",
+        "es": "San Marino",
+        "fr": "Saint-Marin",
+        "pt": "San Marino"
+      },
+      "aliases": {
+        "en": ["Most Serene Republic of San Marino", "SM", "SMR"],
+        "es": ["República de San Marino", "Serenísima República de San Marino"],
+        "fr": ["République de Saint-Marin", "Sérénissime république de Saint-Marin", "la République de Saint-Marin"],
+        "pt": ["Mais Serena República de San Marino", "Sereníssima República de San Marino"]
+      },
+      "demonyms": {
+        "en": ["Sammarinese"],
+        "fr": ["Saint-marinais", "Saint-marinaise"]
+      },
+      "description": "sovereign state in southern Europe, enclaved within Italy",
+      "iso2": "SM",
+      "coords": {
+        "lat": 43.9,
+        "lon": 12.5
+      },
+      "sitelinks": 313
+    },
+    {
+      "id": "Q1041",
+      "kind": "state",
+      "labels": {
+        "en": "Senegal",
+        "es": "Senegal",
+        "fr": "Sénégal",
+        "pt": "Senegal"
+      },
+      "aliases": {
+        "en": ["Republic of Senegal", "SEN", "SN"],
+        "es": ["República de Senegal"],
+        "fr": ["République du Sénégal", "la République du Sénégal"],
+        "pt": ["República do Senegal"]
+      },
+      "demonyms": {
+        "en": ["Senegalese"],
+        "es": ["senegalesa", "senegalesas", "senegaleses", "senegalés"],
+        "fr": ["Sénégalais", "Sénégalaise", "Sénégalien", "Sénégalienne"],
+        "pt": ["senegalense", "senegalês"]
+      },
+      "description": "country on the coast of West Africa",
+      "iso2": "SN",
+      "coords": {
+        "lat": 14.4,
+        "lon": -14.3
+      },
+      "sitelinks": 309
+    },
+    {
+      "id": "Q1045",
+      "kind": "state",
+      "labels": {
+        "en": "Somalia",
+        "es": "Somalia",
+        "fr": "Somalie",
+        "pt": "Somália"
+      },
+      "aliases": {
+        "en": ["Federal Republic of Somalia"],
+        "es": ["República Federal de Somalia"],
+        "fr": ["la République fédérale de Somalie"],
+        "pt": ["República Federal da Somália"]
+      },
+      "demonyms": {
+        "en": ["Somali", "Somalian"],
+        "fr": ["Somalien", "Somalienne"],
+        "pt": ["somali", "somaliano"]
+      },
+      "description": "sovereign state in Africa",
+      "iso2": "SO",
+      "coords": {
+        "lat": 6,
+        "lon": 47
+      },
+      "sitelinks": 326
+    },
+    {
+      "id": "Q730",
+      "kind": "state",
+      "labels": {
+        "en": "Suriname",
+        "es": "Surinam",
+        "fr": "Suriname",
+        "pt": "Suriname"
+      },
+      "aliases": {
+        "en": ["Dutch Guiana", "Republic of Surinam", "Republic of Suriname", "SR", "SUR", "Surrinam"],
+        "es": ["República de Surinam"],
+        "fr": ["République du Surinam", "République du Suriname"],
+        "pt": ["Guiana Holandesa"]
+      },
+      "demonyms": {
+        "en": ["Surinamese"],
+        "es": ["surinamesa", "surinamés"],
+        "fr": ["Surinamien", "Surinamienne"],
+        "pt": ["surinamês"]
+      },
+      "description": "country in South America",
+      "iso2": "SR",
+      "coords": {
+        "lat": 4,
+        "lon": -56
+      },
+      "sitelinks": 288
+    },
+    {
+      "id": "Q958",
+      "kind": "state",
+      "labels": {
+        "en": "South Sudan",
+        "es": "Sudán del Sur",
+        "fr": "Soudan du Sud",
+        "pt": "Sudão do Sul"
+      },
+      "aliases": {
+        "en": ["Republic of South Sudan", "SS", "SSD", "Southern Sudan"],
+        "es": ["República de Sudán del Sur"],
+        "fr": ["République du Soudan du Sud", "Soudan-du-Sud", "Sud Soudan", "Sud-Soudan"],
+        "pt": ["República do Sudão do Sul", "Sul do Sudão"]
+      },
+      "demonyms": {
+        "en": ["South Sudanese"],
+        "fr": ["Sud-soudanais", "Sud-soudanaise", "Sudsoudanais", "Sudsoudanaise"],
+        "pt": ["sul-sudanesa", "sul-sudanês"]
+      },
+      "description": "country in East Africa",
+      "iso2": "SS",
+      "coords": {
+        "lat": 7,
+        "lon": 30
+      },
+      "sitelinks": 283
+    },
+    {
+      "id": "Q1039",
+      "kind": "state",
+      "labels": {
+        "en": "São Tomé and Príncipe",
+        "es": "Santo Tomé y Príncipe",
+        "fr": "Sao Tomé-et-Principe",
+        "pt": "São Tomé e Príncipe"
+      },
+      "aliases": {
+        "en": ["Democratic Republic of São Tomé and Príncipe", "ST", "STP", "Sao Tome & Principe", "São Tomé og Príncipe"],
+        "es": ["República Democrática de Santo Tomé y Príncipe"],
+        "fr": ["Saint-Thomas-et-Prince", "Saint-Thomas-et-Île-du-Prince", "Sao Tomé-et-Pr.", "São Tomé et Príncipe", "la République démocratique de Sao Tomé-et-Principe"],
+        "pt": ["República Democrática de São Tomé e Príncipe"]
+      },
+      "demonyms": {
+        "en": ["Santomean", "Sao Tomean", "Sao Tomeans", "São Toméan", "São Toméans"],
+        "fr": ["Santoméen", "Santoméenne"]
+      },
+      "description": "island sovereign state in Africa",
+      "iso2": "ST",
+      "coords": {
+        "lat": 0.3,
+        "lon": 6.6
+      },
+      "sitelinks": 275
+    },
+    {
+      "id": "Q792",
+      "kind": "state",
+      "labels": {
+        "en": "El Salvador",
+        "es": "El Salvador",
+        "fr": "Salvador",
+        "pt": "El Salvador"
+      },
+      "aliases": {
+        "en": ["ESA", "Republic of El Salvador", "SLV", "SV"],
+        "es": ["República de El Salvador"],
+        "fr": ["la République du Salvador"]
+      },
+      "demonyms": {
+        "en": ["Salvadoran"],
+        "fr": ["Salvadorien", "Salvadorienne"],
+        "pt": ["salvadorenho"]
+      },
+      "description": "sovereign state in Central America",
+      "iso2": "SV",
+      "coords": {
+        "lat": 13.7,
+        "lon": -88.9
+      },
+      "sitelinks": 289
+    },
+    {
+      "id": "Q858",
+      "kind": "state",
+      "labels": {
+        "en": "Syria",
+        "es": "Siria",
+        "fr": "Syrie",
+        "pt": "Síria"
+      },
+      "aliases": {
+        "en": ["SY", "SYR", "Syrian Arab Republic", "Sūriyā"],
+        "es": ["República Árabe Siria"],
+        "fr": ["République arabe syrienne"]
+      },
+      "demonyms": {
+        "en": ["Syrian"],
+        "fr": ["Syrien", "Syrienne"],
+        "pt": ["siríaco", "sírio"]
+      },
+      "description": "country in West Asia",
+      "iso2": "SY",
+      "coords": {
+        "lat": 35.2,
+        "lon": 38.6
+      },
+      "sitelinks": 338
+    },
+    {
+      "id": "Q1050",
+      "kind": "state",
+      "labels": {
+        "en": "Eswatini",
+        "es": "Suazilandia",
+        "fr": "Eswatini",
+        "pt": "Essuatíni"
+      },
+      "aliases": {
+        "en": ["Kingdom of Eswatini", "Kingdom of Swaziland", "SWZ", "SZ", "Swaziland", "Umbuso weSwatini"],
+        "es": ["Esuatini", "Reino de Esuatini", "Reino de Suazilandia"],
+        "fr": ["Ngwané", "Royaume d'Eswatini", "Royaume du Swaziland"],
+        "pt": ["Reino da Suazilândia", "Reino de Essuatíni"]
+      },
+      "demonyms": {
+        "en": ["Swazi", "Swazis", "emaSwati", "liSwati"],
+        "fr": ["Eswatinien", "Eswatinienne"]
+      },
+      "description": "sovereign state in southern Africa",
+      "iso2": "SZ",
+      "coords": {
+        "lat": -26.5,
+        "lon": 31.4
+      },
+      "sitelinks": 287
+    },
+    {
+      "id": "Q657",
+      "kind": "state",
+      "labels": {
+        "en": "Chad",
+        "es": "Chad",
+        "fr": "Tchad",
+        "pt": "Chade"
+      },
+      "aliases": {
+        "en": ["CHA", "GUM", "Republic of Chad", "TCD", "TD"],
+        "es": ["República de Chad"],
+        "fr": ["République du Tchad", "la République du Tchad"]
+      },
+      "demonyms": {
+        "en": ["Chadian"],
+        "fr": ["Tchadien", "Tchadienne", "tchadien"],
+        "pt": ["chadiano", "chadiense"]
+      },
+      "description": "sovereign state in central Africa",
+      "iso2": "TD",
+      "coords": {
+        "lat": 15.5,
+        "lon": 19.4
+      },
+      "sitelinks": 319
+    },
+    {
+      "id": "Q945",
+      "kind": "state",
+      "labels": {
+        "en": "Togo",
+        "es": "Togo",
+        "fr": "Togo",
+        "pt": "Togo"
+      },
+      "aliases": {
+        "en": ["TG", "TGO", "TOG", "Togolese Republic"],
+        "es": ["República Togolesa"],
+        "fr": ["République togolaise", "la République togolaise"]
+      },
+      "demonyms": {
+        "en": ["Togolese"],
+        "fr": ["Togolais", "Togolaise", "Togolaises"],
+        "pt": ["togolês"]
+      },
+      "description": "country in West Africa",
+      "iso2": "TG",
+      "coords": {
+        "lat": 8.3,
+        "lon": 1.2
+      },
+      "sitelinks": 302
+    },
+    {
+      "id": "Q869",
+      "kind": "state",
+      "labels": {
+        "en": "Thailand",
+        "es": "Tailandia",
+        "fr": "Thaïlande",
+        "pt": "Tailândia"
+      },
+      "aliases": {
+        "en": ["Kingdom of Siam", "Kingdom of Thailand", "Prathet Thai", "Ratcha-anachak Thai", "Siam", "TH", "THA", "Thai", "The Kingdom of Siam", "The Kingdom of Thailand"],
+        "es": ["Reino de Tailandia"],
+        "fr": ["Royaume de Thailande", "Thaïl"]
+      },
+      "demonyms": {
+        "en": ["Thai"],
+        "fr": ["Thaïlandais", "Thaïlandaise"],
+        "pt": ["tailandense"]
+      },
+      "description": "country in Southeast Asia",
+      "iso2": "TH",
+      "coords": {
+        "lat": 14,
+        "lon": 101
+      },
+      "sitelinks": 356
+    },
+    {
+      "id": "Q863",
+      "kind": "state",
+      "labels": {
+        "en": "Tajikistan",
+        "es": "Tayikistán",
+        "fr": "Tadjikistan",
+        "pt": "Tajiquistão"
+      },
+      "aliases": {
+        "en": ["Republic of Tajikistan", "TJ", "TJK"],
+        "es": ["República de Tayikistán"],
+        "fr": ["la République du Tadjikistan"]
+      },
+      "demonyms": {
+        "en": ["Tajikistani"],
+        "fr": ["Tadjik", "Tadjike"]
+      },
+      "description": "sovereign state in Central Asia",
+      "iso2": "TJ",
+      "coords": {
+        "lat": 38.6,
+        "lon": 71.4
+      },
+      "sitelinks": 308
+    },
+    {
+      "id": "Q574",
+      "kind": "state",
+      "labels": {
+        "en": "Timor-Leste",
+        "es": "Timor Oriental",
+        "fr": "Timor oriental",
+        "pt": "Timor-Leste"
+      },
+      "aliases": {
+        "en": ["Democratic Republic of Timor-Leste", "East Timor", "TL", "Timor Leste"],
+        "es": ["República Democrática de Timor Oriental"],
+        "fr": ["République démocratique du Timor oriental", "République démocratique du Timor-Leste", "République démocratique du Timor-Oriental", "Timor-Oriental", "la République démocratique du Timor oriental"],
+        "pt": ["República Democrática de Timor-Leste"]
+      },
+      "demonyms": {
+        "en": ["East Timorese"],
+        "fr": ["Timorais", "Timoraise"],
+        "pt": ["timorense"]
+      },
+      "description": "sovereign state situated on several islands in Southeast Asia",
+      "iso2": "TL",
+      "coords": {
+        "lat": -9,
+        "lon": 125.8
+      },
+      "sitelinks": 293
+    },
+    {
+      "id": "Q874",
+      "kind": "state",
+      "labels": {
+        "en": "Turkmenistan",
+        "es": "Turkmenistán",
+        "fr": "Turkménistan",
+        "pt": "Turquemenistão"
+      },
+      "aliases": {
+        "en": ["TKM", "TM", "Turkmenia"],
+        "es": ["Turcmenistán"],
+        "fr": ["Turkménie"],
+        "pt": ["Turcomenistao", "Turcomênia"]
+      },
+      "demonyms": {
+        "en": ["Turkmen", "Turkmenistani"],
+        "fr": ["Turkmène"],
+        "pt": ["turcomeno"]
+      },
+      "description": "country in Central Asia",
+      "iso2": "TM",
+      "coords": {
+        "lat": 39,
+        "lon": 60
+      },
+      "sitelinks": 299
+    },
+    {
+      "id": "Q948",
+      "kind": "state",
+      "labels": {
+        "en": "Tunisia",
+        "es": "Túnez",
+        "fr": "Tunisie",
+        "pt": "Tunísia"
+      },
+      "aliases": {
+        "en": ["Republic of Tunisia", "TN", "TUN", "Tunisian Republic"],
+        "es": ["República Tunecina", "Tunicia"],
+        "fr": ["République tunisienne"],
+        "pt": ["Republica Tunisina"]
+      },
+      "demonyms": {
+        "en": ["Tunisian"],
+        "es": ["tunecina", "tunecinas", "tunecino", "tunecinos"],
+        "fr": ["Tunisien", "Tunisienne", "tunisien"],
+        "pt": ["tunetano", "tunisiano", "tunisino"]
+      },
+      "description": "country in North Africa",
+      "iso2": "TN",
+      "coords": {
+        "lat": 34,
+        "lon": 10
+      },
+      "sitelinks": 329
+    },
+    {
+      "id": "Q678",
+      "kind": "state",
+      "labels": {
+        "en": "Tonga",
+        "es": "Tonga",
+        "fr": "Tonga",
+        "pt": "Tonga"
+      },
+      "aliases": {
+        "en": ["Friendly Islands", "Kingdom of Tonga", "TGA", "TO", "TON", "Tonga Islands"],
+        "es": ["Reino de Tonga"],
+        "fr": ["Royaume des Tonga"]
+      },
+      "demonyms": {
+        "en": ["Tongan"],
+        "fr": ["Tongien", "Tongienne"],
+        "pt": ["tonganês"]
+      },
+      "description": "sovereign state in Oceania, situated on an archipelago",
+      "iso2": "TO",
+      "coords": {
+        "lat": -20.6,
+        "lon": -174.8
+      },
+      "sitelinks": 263
+    },
+    {
+      "id": "Q43",
+      "kind": "state",
+      "labels": {
+        "en": "Turkey",
+        "es": "Turquía",
+        "fr": "Turquie",
+        "pt": "Turquia"
+      },
+      "aliases": {
+        "en": ["Republic of Turkey", "Republic of Türkiye", "TR", "TUR", "Türkiye"],
+        "es": ["República Turca", "República de Turquía"],
+        "fr": ["République de Turquie", "République turque", "Turq", "la République de Turquie"],
+        "pt": ["República da Turquia"]
+      },
+      "demonyms": {
+        "en": ["Turkish"],
+        "fr": ["Turc", "Turque"],
+        "pt": ["turco"]
+      },
+      "description": "country in West Asia and Southeast Europe",
+      "iso2": "TR",
+      "coords": {
+        "lat": 39,
+        "lon": 36
+      },
+      "sitelinks": 434
+    },
+    {
+      "id": "Q754",
+      "kind": "state",
+      "labels": {
+        "en": "Trinidad and Tobago",
+        "es": "Trinidad y Tobago",
+        "fr": "Trinité-et-Tobago",
+        "pt": "Trindade e Tobago"
+      },
+      "aliases": {
+        "en": ["Republic of Trinidad and Tobago", "TRI", "TT", "TTO", "Trinidad & Tobago"],
+        "es": ["República de Trinidad y Tobago", "Trinidad y Tabago"],
+        "fr": ["République de Trinidad-et-Tobago", "République de Trinité-et-Tobago", "Trinidad-et-Tobago"],
+        "pt": ["Trinidad e Tobago"]
+      },
+      "demonyms": {
+        "en": ["Trinidadian"],
+        "es": ["trinitensa", "trinitense"],
+        "fr": ["trinibagonien", "trinidadien", "trinidadienne"]
+      },
+      "description": "island sovereign state in the Caribbean",
+      "iso2": "TT",
+      "coords": {
+        "lat": 10.7,
+        "lon": -61.5
+      },
+      "sitelinks": 251
+    },
+    {
+      "id": "Q672",
+      "kind": "state",
+      "labels": {
+        "en": "Tuvalu",
+        "es": "Tuvalu",
+        "fr": "Tuvalu",
+        "pt": "Tuvalu"
+      },
+      "aliases": {
+        "en": ["Ellice Islands", "TUV", "tv"],
+        "es": ["Islas Ellice"],
+        "fr": ["les Tuvalu", "État des Tuvalu"]
+      },
+      "demonyms": {
+        "en": ["Tuvaluan"],
+        "fr": ["Tuvalais", "Tuvalaise"],
+        "pt": ["tuvaluano"]
+      },
+      "description": "country in Oceania",
+      "iso2": "TV",
+      "coords": {
+        "lat": -7.5,
+        "lon": 178
+      },
+      "sitelinks": 255
+    },
+    {
+      "id": "Q865",
+      "kind": "state",
+      "labels": {
+        "en": "Taiwan",
+        "es": "República de China",
+        "fr": "Taïwan",
+        "pt": "Taiwan"
+      },
+      "aliases": {
+        "en": ["China, Republic of", "Chinese Republic", "Chinese Taipei", "Chunghwa Minkuo", "Chunghwa Minkwo", "Free China", "Nationalist China", "ROC", "Republic of China", "Republic of China (Taiwan)", "TW", "TWN", "Taiwan ROC", "The ROC"],
+        "es": ["China", "China Nacionalista", "China ROC", "China Taipei", "China libre", "Taipéi"],
+        "fr": ["Chine nationaliste", "Formose", "RDC", "république de Chine", "république nationaliste de Chine"],
+        "pt": ["China (anteriormente conhecida como)", "China Livre", "China, República", "RC", "República da China", "República da China (Taiwan)", "Taipé", "Taipé Chinesa", "Taiwan RC", "Área livre da República da China"]
+      },
+      "demonyms": {
+        "en": ["Taiwan", "Taiwanese", "taiwanese"],
+        "fr": ["Taïwanais", "Taïwanaise"]
+      },
+      "description": "country in East Asia",
+      "iso2": "TW",
+      "coords": {
+        "lat": 24,
+        "lon": 121
+      },
+      "sitelinks": 317
+    },
+    {
+      "id": "Q924",
+      "kind": "state",
+      "labels": {
+        "en": "Tanzania",
+        "es": "Tanzania",
+        "fr": "Tanzanie",
+        "pt": "Tanzânia"
+      },
+      "aliases": {
+        "en": ["TZ", "TZA", "Tanzania, United Republic of", "United Republic of Tanganyika and Zanzibar", "United Republic of Tanzania"],
+        "es": ["República Unida de Tanzania"],
+        "fr": ["la république unie de Tanzanie", "république unie de Tanzanie", "république-unie de Tanzanie"],
+        "pt": ["Republica Unida da Tanzania"]
+      },
+      "demonyms": {
+        "en": ["Tanzanian"],
+        "fr": ["Tanzanien", "Tanzanienne"],
+        "pt": ["tanzaniano"]
+      },
+      "description": "country in East Africa",
+      "iso2": "TZ",
+      "coords": {
+        "lat": -6.3,
+        "lon": 34.9
+      },
+      "sitelinks": 321
+    },
+    {
+      "id": "Q212",
+      "kind": "state",
+      "labels": {
+        "en": "Ukraine",
+        "es": "Ucrania",
+        "fr": "Ukraine",
+        "pt": "Ucrânia"
+      },
+      "aliases": {
+        "en": ["UA", "UKR", "Ukraina", "Ukrainia"],
+        "es": ["Ucraina"]
+      },
+      "description": "country in Eastern Europe",
+      "iso2": "UA",
+      "coords": {
+        "lat": 49,
+        "lon": 32
+      },
+      "sitelinks": 389
+    },
+    {
+      "id": "Q1036",
+      "kind": "state",
+      "labels": {
+        "en": "Uganda",
+        "es": "Uganda",
+        "fr": "Ouganda",
+        "pt": "Uganda"
+      },
+      "aliases": {
+        "en": ["+256", "Pearl of Africa", "Republic of Uganda", "The Republic of Uganda", "UG", "UGA", "Ugandah"],
+        "es": ["República de Uganda"],
+        "fr": ["République d'Ouganda", "République de l'Ouganda"],
+        "pt": ["República do Uganda"]
+      },
+      "demonyms": {
+        "en": ["Ugandan"],
+        "fr": ["Ougandais", "Ougandaise"],
+        "pt": ["ugandense", "ugandês"]
+      },
+      "description": "country in East Africa",
+      "iso2": "UG",
+      "coords": {
+        "lat": 1.3,
+        "lon": 32.4
+      },
+      "sitelinks": 312
+    },
+    {
+      "id": "Q30",
+      "kind": "state",
+      "labels": {
+        "en": "United States",
+        "es": "Estados Unidos",
+        "fr": "États-Unis",
+        "pt": "Estados Unidos"
+      },
+      "aliases": {
+        "en": ["'Murica", "EUA", "Merica", "Murica", "U. S.", "U. S. A.", "U.S. of America", "US", "US of A", "US of America", "USA", "United States of America", "the States", "the U.S.", "the U.S. of A", "the U.S. of America", "the U.S.A.", "the US", "the US of A", "the US of America", "the USA", "the United States", "the United States of America"],
+        "es": ["EE.UU.", "EE.UU. de América", "EEUU", "Estados Unidos de América", "Los Estados Unidos", "Los Estados Unidos de América", "Unión Americana", "los Estados"],
+        "fr": ["Amérique", "E.-U.", "Oncle Sam", "Pays de l'Oncle Sam", "States", "les États", "les États-Unis d’Amérique", "É-U", "É.-U. A.", "É.U.", "ÉU", "États-Unis d'Amérique"],
+        "pt": ["América", "E.U.A.", "Estados Unidos da América"]
+      },
+      "demonyms": {
+        "en": ["American", "Americans"],
+        "es": ["estadounidense", "estadounidenses"],
+        "fr": ["Américain", "Américaine", "États-Unien"],
+        "pt": ["americana", "americano", "estadunidense", "norte-americano"]
+      },
+      "description": "country located primarily in North America",
+      "iso2": "US",
+      "coords": {
+        "lat": 39.8,
+        "lon": -98.6
+      },
+      "sitelinks": 427
+    },
+    {
+      "id": "Q77",
+      "kind": "state",
+      "labels": {
+        "en": "Uruguay",
+        "es": "Uruguay",
+        "fr": "Uruguay",
+        "pt": "Uruguai"
+      },
+      "aliases": {
+        "en": ["Eastern Republic of Uruguay", "Oriental Republic of Uruguay", "URU", "URY", "UY"],
+        "es": ["República Oriental de Uruguay"],
+        "fr": ["la République orientale de l’Uruguay"],
+        "pt": ["República Oriental do Uruguai"]
+      },
+      "demonyms": {
+        "en": ["Uruguayan"],
+        "es": ["uruguaya", "uruguayas", "uruguayo", "uruguayos"],
+        "fr": ["Uruguayen", "Uruguayenne"],
+        "pt": ["uruguaio"]
+      },
+      "description": "sovereign state in South America",
+      "iso2": "UY",
+      "coords": {
+        "lat": -33,
+        "lon": -56
+      },
+      "sitelinks": 325
+    },
+    {
+      "id": "Q265",
+      "kind": "state",
+      "labels": {
+        "en": "Uzbekistan",
+        "es": "Uzbekistán",
+        "fr": "Ouzbékistan",
+        "pt": "Usbequistão"
+      },
+      "aliases": {
+        "en": ["Republic of Uzbekistan", "UZ", "UZB"],
+        "es": ["República de Uzbekistán"],
+        "fr": ["Ouzbekisthan", "la République d’Ouzbékistan"],
+        "pt": ["República do Usbequistão", "República do Uzbequistão", "Uzbequistão"]
+      },
+      "demonyms": {
+        "en": ["Uzbek", "Uzbekistani"],
+        "fr": ["Ouzbek", "Ouzbekèke"]
+      },
+      "description": "sovereign state in Central Asia",
+      "iso2": "UZ",
+      "coords": {
+        "lat": 41,
+        "lon": 66
+      },
+      "sitelinks": 310
+    },
+    {
+      "id": "Q237",
+      "kind": "state",
+      "labels": {
+        "en": "Vatican City",
+        "es": "Ciudad del Vaticano",
+        "fr": "Vatican",
+        "pt": "Vaticano"
+      },
+      "aliases": {
+        "en": ["Città del Vaticano", "Civitas Vaticana", "Holy See", "Papal State", "State of Vatican City", "Stato della Città del Vaticano", "Status Civitatis Vaticanae", "The Vatican", "VA", "VAT", "Vatican City State"],
+        "es": ["Estado de la Ciudad del Vaticano", "Santa Sede"],
+        "fr": ["Cité du Vatican", "État de la Cité du Vatican"],
+        "pt": ["Cidade do Vaticano", "Estado Pontifício", "Estado da Cidade do Vaticano", "Estado do Vaticano"]
+      },
+      "demonyms": {
+        "en": ["Vatican"],
+        "es": ["vaticano"]
+      },
+      "description": "Holy See's independent state, an enclave within Rome, Italy",
+      "iso2": "VA",
+      "coords": {
+        "lat": 41.9,
+        "lon": 12.5
+      },
+      "sitelinks": 345
+    },
+    {
+      "id": "Q757",
+      "kind": "state",
+      "labels": {
+        "en": "Saint Vincent and the Grenadines",
+        "es": "San Vicente y las Granadinas",
+        "fr": "Saint-Vincent-et-les-Grenadines",
+        "pt": "São Vicente e Granadinas"
+      },
+      "aliases": {
+        "en": ["Saint Vincent", "St Vincent", "St Vincent and the Grenadines", "VC", "VCT"],
+        "fr": ["SVG", "Saint-Vincent-et-Grenadines"],
+        "pt": ["São Vicente"]
+      },
+      "demonyms": {
+        "en": ["Saint Vincentian", "Saint Vincentians", "Vincentian", "Vincentians", "Vincy"],
+        "fr": ["Vincentais", "Vincentaise"]
+      },
+      "description": "island sovereign state in the Caribbean Sea",
+      "iso2": "VC",
+      "coords": {
+        "lat": 13.3,
+        "lon": -61.2
+      },
+      "sitelinks": 238
+    },
+    {
+      "id": "Q717",
+      "kind": "state",
+      "labels": {
+        "en": "Venezuela",
+        "es": "Venezuela",
+        "fr": "Venezuela",
+        "pt": "Venezuela"
+      },
+      "aliases": {
+        "en": ["BR Venezuela", "Bolivarian Republic of Venezuela", "Republic of Venezuela", "VE", "VEN", "Vzla"],
+        "es": ["Estados Unidos de Venezuela", "RB Venezuela", "República Bolivariana de Venezuela", "República de Venezuela"],
+        "fr": ["République bolivarienne du Venezuela"],
+        "pt": ["República Bolivariana da Venezuela"]
+      },
+      "demonyms": {
+        "en": ["Venezuelan", "Venezuelans"],
+        "es": ["venezolano", "venezolanos"],
+        "fr": ["Vénézuélien", "Vénézuélienne"],
+        "pt": ["venezuelano"]
+      },
+      "description": "country in South America",
+      "iso2": "VE",
+      "coords": {
+        "lat": 8,
+        "lon": -67
+      },
+      "sitelinks": 347
+    },
+    {
+      "id": "Q881",
+      "kind": "state",
+      "labels": {
+        "en": "Vietnam",
+        "es": "Vietnam",
+        "fr": "Vietnam",
+        "pt": "Vietname"
+      },
+      "aliases": {
+        "en": ["Cộng hòa Xã hội chủ nghĩa Việt Nam", "SRV", "Socialist Republic of Viet Nam", "Socialist Republic of Vietnam", "VIE", "VN", "VNM", "Viet Nam"],
+        "es": ["República Socialista de Vietnam"],
+        "fr": ["Viet-Nam", "la République socialiste du Vietnam"],
+        "pt": ["Republica Socialista do Vietname", "Vietnã"]
+      },
+      "demonyms": {
+        "en": ["Vietnamese"],
+        "fr": ["Vietnamien", "Vietnamienne"],
+        "pt": ["vietnamense", "vietnamiano", "vietnamita", "vietnamês"]
+      },
+      "description": "country in Southeast Asia",
+      "iso2": "VN",
+      "coords": {
+        "lat": 16,
+        "lon": 108
+      },
+      "sitelinks": 370
+    },
+    {
+      "id": "Q686",
+      "kind": "state",
+      "labels": {
+        "en": "Vanuatu",
+        "es": "Vanuatu",
+        "fr": "Vanuatu",
+        "pt": "Vanuatu"
+      },
+      "aliases": {
+        "en": ["Republic of Vanuatu", "VAN", "VU", "vut"],
+        "es": ["República de Vanuatu"],
+        "fr": ["République de Vanuatu", "la République du Vanuatu"]
+      },
+      "demonyms": {
+        "en": ["Ni-Vanuatu", "Vanuatuan", "Vanuatuans"],
+        "fr": ["Vanouatais", "Vanouataise"],
+        "pt": ["vanuatuense"]
+      },
+      "description": "island country in Oceania",
+      "iso2": "VU",
+      "coords": {
+        "lat": -16.6,
+        "lon": 168
+      },
+      "sitelinks": 266
+    },
+    {
+      "id": "Q683",
+      "kind": "state",
+      "labels": {
+        "en": "Samoa",
+        "es": "Samoa",
+        "fr": "Samoa",
+        "pt": "Samoa"
+      },
+      "aliases": {
+        "en": ["Independent State of Samoa", "SAM", "Western Samoa", "ws"],
+        "es": ["Estado Independiente de Samoa"],
+        "fr": ["Samoa occidentales", "État indépendant des Samoa"]
+      },
+      "demonyms": {
+        "en": ["Samoan"],
+        "fr": ["Samoen", "Samoenne"],
+        "pt": ["samoano"]
+      },
+      "description": "sovereign state made up of six islands in the Pacific Ocean",
+      "iso2": "WS",
+      "coords": {
+        "lat": -13.7,
+        "lon": -172.2
+      },
+      "sitelinks": 264
+    },
+    {
+      "id": "Q1246",
+      "kind": "state",
+      "labels": {
+        "en": "Kosovo",
+        "es": "Kosovo",
+        "fr": "Kosovo",
+        "pt": "Kosovo"
+      },
+      "aliases": {
+        "en": ["KOS", "KV", "Kosova", "RKS", "Republic of Kosovo", "XK", "XKX"],
+        "es": ["Republica de Kosovo"],
+        "fr": ["Kossovo", "la République du Kosovo"],
+        "pt": ["República do Kosovo"]
+      },
+      "demonyms": {
+        "en": ["Kosovan", "Kosovar"],
+        "fr": ["Kosovar", "Kosovare", "Kossovien", "Kossovienne"]
+      },
+      "description": "country in southeastern Europe",
+      "iso2": "XK",
+      "coords": {
+        "lat": 42.6,
+        "lon": 20.8
+      },
+      "sitelinks": 285
+    },
+    {
+      "id": "Q805",
+      "kind": "state",
+      "labels": {
+        "en": "Yemen",
+        "es": "Yemen",
+        "fr": "Yémen",
+        "pt": "Iémen"
+      },
+      "aliases": {
+        "en": ["Rep. Yemen", "Republic of Yemen", "YE", "YEM"],
+        "es": ["República de Yemen"],
+        "fr": ["la République du Yémen"],
+        "pt": ["Iémene"]
+      },
+      "demonyms": {
+        "en": ["Yemeni"],
+        "fr": ["Yéménite"],
+        "pt": ["iemenita"]
+      },
+      "description": "country in West Asia",
+      "iso2": "YE",
+      "coords": {
+        "lat": 15.5,
+        "lon": 48
+      },
+      "sitelinks": 315
+    },
+    {
+      "id": "Q258",
+      "kind": "state",
+      "labels": {
+        "en": "South Africa",
+        "es": "Sudáfrica",
+        "fr": "Afrique du Sud",
+        "pt": "África do Sul"
+      },
+      "aliases": {
+        "en": ["R.S.A.", "RSA", "Republic of South Africa", "SA", "ZA", "ZAF"],
+        "es": ["República de Sudáfrica"],
+        "fr": ["République d’Afrique du Sud", "République sud-africaine"],
+        "pt": ["República da África do Sul"]
+      },
+      "demonyms": {
+        "en": ["South African"],
+        "fr": ["Sud-africain", "Sud-africaine"]
+      },
+      "description": "country in southern Africa",
+      "iso2": "ZA",
+      "coords": {
+        "lat": -29,
+        "lon": 24
+      },
+      "sitelinks": 368
+    },
+    {
+      "id": "Q953",
+      "kind": "state",
+      "labels": {
+        "en": "Zambia",
+        "es": "Zambia",
+        "fr": "Zambie",
+        "pt": "Zâmbia"
+      },
+      "aliases": {
+        "en": ["Republic of Zambia", "ZAM", "ZED", "ZM", "ZMB"],
+        "es": ["República de Zambia"],
+        "fr": ["République de Zambie"]
+      },
+      "demonyms": {
+        "en": ["Zambian", "Zambians"],
+        "fr": ["Zambien", "Zambienne"],
+        "pt": ["zambiano"]
+      },
+      "description": "country at the crossroads of Central and Southern Africa",
+      "iso2": "ZM",
+      "coords": {
+        "lat": -14,
+        "lon": 28
+      },
+      "sitelinks": 309
+    },
+    {
+      "id": "Q954",
+      "kind": "state",
+      "labels": {
+        "en": "Zimbabwe",
+        "es": "Zimbabue",
+        "fr": "Zimbabwe",
+        "pt": "Zimbábue"
+      },
+      "aliases": {
+        "en": ["Republic of Zimbabwe", "Rhodesia", "Southern Rhodesia", "ZIM", "ZW", "ZWE", "Zimbabwe Rhodesia"],
+        "es": ["República de Zimbabue", "Zimbagüe"],
+        "fr": ["République du Zimbabwe"],
+        "pt": ["Republica do Zimbabue", "Zimbaué"]
+      },
+      "demonyms": {
+        "en": ["Zimbabwean", "Zimbabweans"],
+        "fr": ["Zimbabwéen", "Zimbabwéenne"],
+        "pt": ["zimbabuano", "zimbabueano", "zimbabuense"]
+      },
+      "description": "sovereign state in southern Africa",
+      "iso2": "ZW",
+      "coords": {
+        "lat": -19,
+        "lon": 30
+      },
+      "sitelinks": 320
+    }
+  ]
+}

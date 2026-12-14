@@ -1,0 +1,1457 @@
+{
+  "version": 1,
+  "kind": "person",
+  "provenance": {
+    "method": "wikidata-sparql",
+    "source": "https://query.wikidata.org/sparql",
+    "selection": "Capitalised name runs in event details (lib/actor-candidates.ts) found in >= 2 trackers and >= 12 events, the 900 most frequent; each resolved with Wikidata EntitySearch (top 3) and accepted by lib/actor-resolve.ts (class = the nearest of the CLASS_ROOTS within 3 P279 steps of a P31 value, not a class itself, minimum sitelinks {\"person\":10,\"organization\":8,\"armed_group\":5,\"place\":15}, term equal to a label, an exact-case acronym or initials, or a surname; its Wikidata countries mentioned in the term's events); at most 260 actors and 120 places, most mentioned first. Decisions in ontology/entities/audit/actors.json.",
+    "fetchedAt": "2026-12-14T05:05:54.319Z",
+    "script": "scripts/ontology/build-entity-catalog.ts"
+  },
+  "entities": [
+    {
+      "id": "Q7459020",
+      "kind": "person",
+      "labels": {
+        "en": "Abbas Araghchi",
+        "es": "Abbas Araghchi",
+        "fr": "Abbas Araghtchi",
+        "pt": "Abbas Araghchi"
+      },
+      "aliases": {
+        "en": ["Abbas Araqchi", "Sayyid Abbas Araghchi"],
+        "es": ["Seyed Abbas Araghchi"]
+      },
+      "description": "Iranian diplomat, Minister of Foreign Affairs (born 1962)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q794"],
+      "sitelinks": 47,
+      "corpus": {
+        "term": "Abbas Araghchi",
+        "events": 87,
+        "trackers": 16
+      }
+    },
+    {
+      "id": "Q137204778",
+      "kind": "person",
+      "labels": {
+        "en": "Abelardo de la Espriella",
+        "es": "Abelardo de la Espriella",
+        "pt": "Abelardo de la Espriella"
+      },
+      "aliases": {
+        "en": ["Abelardo Gabriel de la Espriella Otero"],
+        "es": ["Abelardo Gabriel de la Espriella", "De la Espriella"]
+      },
+      "description": "43ᵗʰ President of Colombia since 2026",
+      "instanceOf": ["Q5"],
+      "countries": ["Q739"],
+      "sitelinks": 39,
+      "corpus": {
+        "term": "Abelardo de la Espriella",
+        "events": 32,
+        "trackers": 7
+      }
+    },
+    {
+      "id": "Q57336",
+      "kind": "person",
+      "labels": {
+        "en": "Ali Khamenei",
+        "es": "Alí Jameneí",
+        "fr": "Ali Khamenei",
+        "pt": "Ali Khamenei"
+      },
+      "aliases": {
+        "en": ["Ali Hosseini Khamenei", "Ali Xāmenei", "Ayatollah Ali Khamenei", "Ayatollah Khamenei", "Əli Xamenei"],
+        "es": ["Ayatola Ali Khamenei", "Khamenei", "Sayyid Ali Jamenei", "Seyyed Ali Khamene'i"],
+        "fr": ["Imam Khamenei", "Seyyed Ali Hossaini Khamenei"],
+        "pt": ["Aiatolá Khamenei", "Ali Hoseini-Khamenei"]
+      },
+      "description": "Supreme Leader of Iran from 1989 to 2026",
+      "instanceOf": ["Q5"],
+      "countries": ["Q107258515", "Q794"],
+      "sitelinks": 162,
+      "corpus": {
+        "term": "Ali Khamenei",
+        "events": 28,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q318508",
+      "kind": "person",
+      "labels": {
+        "en": "Andrés Manuel López Obrador"
+      },
+      "aliases": {
+        "en": ["AMLO", "Lopez Obrador"],
+        "es": ["Andrés Manuel", "Obrador"]
+      },
+      "description": "Mexican politician. President of Mexico from 2018 to 2024",
+      "instanceOf": ["Q5"],
+      "countries": ["Q96"],
+      "sitelinks": 90,
+      "corpus": {
+        "term": "AMLO",
+        "events": 144,
+        "trackers": 13
+      }
+    },
+    {
+      "id": "Q4806973",
+      "kind": "person",
+      "labels": {
+        "en": "Asim Munir",
+        "es": "Asim Munir",
+        "fr": "Asim Munir"
+      },
+      "aliases": {
+        "en": ["Syed Asim Munir", "Syed Asim Munir Ahmed Shah"]
+      },
+      "description": "Chief of Defence Forces and Chief of the Army Staff of Pakistan (born 1968)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q843"],
+      "sitelinks": 26,
+      "corpus": {
+        "term": "Asim Munir",
+        "events": 30,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q44333953",
+      "kind": "person",
+      "labels": {
+        "en": "Bad Bunny"
+      },
+      "aliases": {
+        "en": ["Benito Antonio Martínez Ocasio"]
+      },
+      "description": "Puerto Rican rapper, singer, and record producer (born 1994)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q1183", "Q30"],
+      "sitelinks": 68,
+      "corpus": {
+        "term": "Bad Bunny",
+        "events": 159,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q43723",
+      "kind": "person",
+      "labels": {
+        "en": "Benjamin Netanyahu",
+        "es": "Benjamín Netanyahu",
+        "fr": "Benjamin Netanyahou",
+        "pt": "Benjamin Netanyahu"
+      },
+      "aliases": {
+        "en": ["Ben Nitai", "Ben Nitay", "Benjamin Netanjahu", "Benjamin Nitai", "Benyamin Netanyahu", "Bibi", "Bibi Netanyahu", "Binyamin Netanyahu", "Netanyahu"],
+        "es": ["Benjamín Mileikowsky"],
+        "fr": ["Benyamin Nétanyahou", "Netanyahou"]
+      },
+      "description": "Israeli politician and diplomat (born 1949)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q801"],
+      "sitelinks": 175,
+      "corpus": {
+        "term": "Netanyahu",
+        "events": 232,
+        "trackers": 15
+      }
+    },
+    {
+      "id": "Q18759744",
+      "kind": "person",
+      "labels": {
+        "en": "Bezalel Smotrich",
+        "es": "Bezalel Smotrich",
+        "fr": "Bezalel Smotrich",
+        "pt": "Bezalel Smotrich"
+      },
+      "aliases": {
+        "en": ["Besalel of Smotrych", "Betzalel Smotrich", "Bezalel Eliyahu Smotrych", "Bezalel Joel Smotrich", "Bezalel Yechoel Smotrich / Besalel Yoel Smotrych", "Bezalel Yoel Smotrich"],
+        "fr": ["Bezalel Smotrych", "Bezalel Yoel Smotrych"]
+      },
+      "description": "Israeli politician and lawyer (born 1980)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q801"],
+      "sitelinks": 36,
+      "corpus": {
+        "term": "Bezalel Smotrich",
+        "events": 23,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q5771800",
+      "kind": "person",
+      "labels": {
+        "en": "Claudia Sheinbaum"
+      },
+      "aliases": {
+        "en": ["Claudia Sheinbaum Pardo", "Claudia Sheinbaum-Pardo"]
+      },
+      "description": "president of Mexico since 2024",
+      "instanceOf": ["Q5"],
+      "countries": ["Q96"],
+      "sitelinks": 101,
+      "corpus": {
+        "term": "Sheinbaum",
+        "events": 395,
+        "trackers": 15
+      }
+    },
+    {
+      "id": "Q15081116",
+      "kind": "person",
+      "labels": {
+        "en": "Delcy Rodriguez",
+        "es": "Delcy Rodríguez",
+        "fr": "Delcy Rodríguez"
+      },
+      "aliases": {
+        "en": ["Delcy Eloina Rodriguez Gomez", "Delcy Rodríguez Gómez"],
+        "es": ["Caso Delcy"]
+      },
+      "description": "Acting President of Venezuela since 2026",
+      "instanceOf": ["Q5"],
+      "countries": ["Q717"],
+      "sitelinks": 60,
+      "corpus": {
+        "term": "Delcy Rodríguez",
+        "events": 38,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q4359688",
+      "kind": "person",
+      "labels": {
+        "en": "Dmitry Peskov",
+        "es": "Dmitry Peskov",
+        "fr": "Dmitri Peskov",
+        "pt": "Dmitry Peskov"
+      },
+      "aliases": {
+        "en": ["Dmitry Sergeyevich Peskov"]
+      },
+      "description": "Russian politician and diplomat (born 1967)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q15180", "Q159"],
+      "sitelinks": 53,
+      "corpus": {
+        "term": "Dmitry Peskov",
+        "events": 24,
+        "trackers": 7
+      }
+    },
+    {
+      "id": "Q22686",
+      "kind": "person",
+      "labels": {
+        "en": "Donald Trump"
+      },
+      "aliases": {
+        "en": ["DJT", "Don Trump", "Donald J. Trump", "Donald John Trump", "POTUS45", "POTUS47", "President Don Trump", "President Donald John Trump", "President Donald Trump", "President Trump"],
+        "pt": ["Presidente Trump"]
+      },
+      "description": "President of the United States (2017–2021; since 2025)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q30"],
+      "sitelinks": 340,
+      "corpus": {
+        "term": "Trump",
+        "events": 1980,
+        "trackers": 82
+      }
+    },
+    {
+      "id": "Q317521",
+      "kind": "person",
+      "labels": {
+        "en": "Elon Musk",
+        "es": "Elon Musk",
+        "fr": "Elon Musk",
+        "pt": "Elon Musk"
+      },
+      "aliases": {
+        "en": ["Elon R Musk", "Elon Reeve Musk", "Musk"]
+      },
+      "description": "businessman (born 1971)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q16", "Q258", "Q30"],
+      "sitelinks": 204,
+      "corpus": {
+        "term": "Elon Musk",
+        "events": 59,
+        "trackers": 14
+      }
+    },
+    {
+      "id": "Q3052772",
+      "kind": "person",
+      "labels": {
+        "en": "Emmanuel Macron"
+      },
+      "aliases": {
+        "en": ["Emmanuel Jean-Michel Frédéric Macron", "Jupiter", "Macron"]
+      },
+      "description": "President of France and Co-Prince of Andorra since 2017",
+      "instanceOf": ["Q5"],
+      "countries": ["Q142"],
+      "sitelinks": 205,
+      "corpus": {
+        "term": "Macron",
+        "events": 48,
+        "trackers": 16
+      }
+    },
+    {
+      "id": "Q296741",
+      "kind": "person",
+      "labels": {
+        "en": "Enrique Peña Nieto"
+      },
+      "aliases": {
+        "en": ["EPN"],
+        "es": ["Peña", "Peña Nieto"]
+      },
+      "description": "64th President of Mexico",
+      "instanceOf": ["Q5"],
+      "countries": ["Q96"],
+      "sitelinks": 85,
+      "corpus": {
+        "term": "Peña Nieto",
+        "events": 44,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q975492",
+      "kind": "person",
+      "labels": {
+        "en": "Eyal Zamir",
+        "es": "Eyal Zamir",
+        "fr": "Eyal Zamir",
+        "pt": "Eyal Zamir"
+      },
+      "aliases": {},
+      "description": "Chief of the General Staff of Israel Defense Forces",
+      "instanceOf": ["Q5"],
+      "countries": ["Q801"],
+      "sitelinks": 32,
+      "corpus": {
+        "term": "Eyal Zamir",
+        "events": 24,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q57269",
+      "kind": "person",
+      "labels": {
+        "en": "Felipe Calderón"
+      },
+      "aliases": {
+        "en": ["FCH", "Felipe Calderón Hinojosa", "Felipe de Jesús Calderón Hinojosa"],
+        "es": ["Presidente Felipe Calderón"]
+      },
+      "description": "63th President of Mexico",
+      "instanceOf": ["Q5"],
+      "countries": ["Q96"],
+      "sitelinks": 75,
+      "corpus": {
+        "term": "Felipe Calderón",
+        "events": 21,
+        "trackers": 7
+      }
+    },
+    {
+      "id": "Q10283057",
+      "kind": "person",
+      "labels": {
+        "en": "Flávio Bolsonaro",
+        "fr": "Flávio Bolsonaro"
+      },
+      "aliases": {},
+      "description": "Brazilian politician (born 1981)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q155", "Q38"],
+      "sitelinks": 40,
+      "corpus": {
+        "term": "Flávio Bolsonaro",
+        "events": 55,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q796885",
+      "kind": "person",
+      "labels": {
+        "en": "Gadi Eisenkot",
+        "es": "Gadi Eisenkot",
+        "fr": "Gadi Eisenkot",
+        "pt": "Gadi Eisenkot"
+      },
+      "aliases": {
+        "en": ["Eisenkot", "Gadi Eizenkot"]
+      },
+      "description": "Prime Minister of Israel since 2026",
+      "instanceOf": ["Q5"],
+      "countries": ["Q801"],
+      "sitelinks": 68,
+      "corpus": {
+        "term": "Gadi Eisenkot",
+        "events": 24,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q124138",
+      "kind": "person",
+      "labels": {
+        "en": "Gianni Infantino",
+        "es": "Gianni Infantino",
+        "fr": "Gianni Infantino",
+        "pt": "Gianni Infantino"
+      },
+      "aliases": {
+        "en": ["Gianni Vincenzo Infantino", "Giovanni Infantino", "Giovanni Vincenzo Infantino"]
+      },
+      "description": "Swiss-Italian-Lebanese football administrator",
+      "instanceOf": ["Q5"],
+      "countries": ["Q38", "Q39", "Q822"],
+      "sitelinks": 83,
+      "corpus": {
+        "term": "Gianni Infantino",
+        "events": 43,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q704022",
+      "kind": "person",
+      "labels": {
+        "en": "Gustavo Petro",
+        "es": "Gustavo Petro",
+        "fr": "Gustavo Petro",
+        "pt": "Gustavo Petro"
+      },
+      "aliases": {
+        "en": ["Gustavo Francisco Petro Urrego", "Gustavo Petro Urrego", "Petro"]
+      },
+      "description": "42rd President of Colombia 2022–2026",
+      "instanceOf": ["Q5"],
+      "countries": ["Q38", "Q739"],
+      "sitelinks": 76,
+      "corpus": {
+        "term": "Gustavo Petro",
+        "events": 38,
+        "trackers": 7
+      }
+    },
+    {
+      "id": "Q319153",
+      "kind": "person",
+      "labels": {
+        "en": "Hassan Sheikh Mohamud",
+        "es": "Hassan Sheikh Mohamud",
+        "fr": "Hassan Sheikh Mohamoud",
+        "pt": "Hassan Sheikh Mohamud"
+      },
+      "aliases": {
+        "fr": ["Hassan Cheikh Mohamoud"]
+      },
+      "description": "Somali  removal of president",
+      "instanceOf": ["Q5"],
+      "countries": ["Q1045"],
+      "sitelinks": 55,
+      "corpus": {
+        "term": "Hassan Sheikh Mohamud",
+        "events": 62,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q3155254",
+      "kind": "person",
+      "labels": {
+        "en": "Ishaq Dar",
+        "es": "Ishaq Dar",
+        "fr": "Ishaq Dar"
+      },
+      "aliases": {
+        "en": ["Muhammad Ishaq Dar"]
+      },
+      "description": "Deputy Prime Minister of the Islamic Republic of Pakistan",
+      "instanceOf": ["Q5"],
+      "countries": ["Q843"],
+      "sitelinks": 16,
+      "corpus": {
+        "term": "Ishaq Dar",
+        "events": 22,
+        "trackers": 8
+      }
+    },
+    {
+      "id": "Q487304",
+      "kind": "person",
+      "labels": {
+        "en": "Israel Katz",
+        "es": "Israel Katz",
+        "fr": "Israel Katz",
+        "pt": "Israel Katz"
+      },
+      "aliases": {
+        "en": ["Jisra'el Kac", "Jisra'el Katz", "Yisrael Katz"]
+      },
+      "description": "Israeli politician, Minister of Defense of Israel",
+      "instanceOf": ["Q5"],
+      "countries": ["Q801"],
+      "sitelinks": 47,
+      "corpus": {
+        "term": "Israel Katz",
+        "events": 46,
+        "trackers": 12
+      }
+    },
+    {
+      "id": "Q524949",
+      "kind": "person",
+      "labels": {
+        "en": "Iván Cepeda",
+        "es": "Iván Cepeda",
+        "fr": "Iván Cepeda Castro",
+        "pt": "Iván Cepeda"
+      },
+      "aliases": {},
+      "description": "Colombian politician (born 1962)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q739"],
+      "sitelinks": 21,
+      "corpus": {
+        "term": "Iván Cepeda",
+        "events": 23,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q10304982",
+      "kind": "person",
+      "labels": {
+        "en": "Jair Bolsonaro",
+        "es": "Jair Bolsonaro",
+        "fr": "Jair Bolsonaro",
+        "pt": "Jair Bolsonaro"
+      },
+      "aliases": {
+        "en": ["Bolsonaro", "Jair Messias Bolsonaro", "President Bolsonaro", "President Jair Bolsonaro"],
+        "pt": ["Capitão Bolsonaro", "Capitão Jair Bolsonaro", "Presidente Bolsonaro", "Presidente Jair Bolsonaro", "Presidente Jair Messias Bolsonaro"]
+      },
+      "description": "38th president of Brazil from 2019 to 2023",
+      "instanceOf": ["Q5"],
+      "countries": ["Q155"],
+      "sitelinks": 151,
+      "corpus": {
+        "term": "Bolsonaro",
+        "events": 22,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q13628723",
+      "kind": "person",
+      "labels": {
+        "en": "Jared Kushner",
+        "es": "Jared Kushner",
+        "fr": "Jared Kushner",
+        "pt": "Jared Kushner"
+      },
+      "aliases": {
+        "en": ["Jared Corey Kushner"]
+      },
+      "description": "American businessman and real estate investor (born 1981)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q30"],
+      "sitelinks": 61,
+      "corpus": {
+        "term": "Jared Kushner",
+        "events": 94,
+        "trackers": 14
+      }
+    },
+    {
+      "id": "Q28935729",
+      "kind": "person",
+      "labels": {
+        "en": "JD Vance",
+        "es": "JD Vance",
+        "fr": "JD Vance",
+        "pt": "JD Vance"
+      },
+      "aliases": {
+        "en": ["J. D. Hamel", "J. D. Vance", "James David Aikins", "James David Hamel", "James David Vance", "James Donald Bowman"],
+        "es": ["James Vance", "VP JD"],
+        "pt": ["James David \"J. D.\" Vance"]
+      },
+      "description": "Vice President of the United States since 2025",
+      "instanceOf": ["Q5"],
+      "countries": ["Q30"],
+      "sitelinks": 113,
+      "corpus": {
+        "term": "JD Vance",
+        "events": 39,
+        "trackers": 14
+      }
+    },
+    {
+      "id": "Q6182718",
+      "kind": "person",
+      "labels": {
+        "en": "Jerome Powell",
+        "es": "Jerome Powell",
+        "fr": "Jerome Powell",
+        "pt": "Jerome Powell"
+      },
+      "aliases": {
+        "en": ["Jay Powell", "Jerome H. Powell", "Jerome Hayden Powell"]
+      },
+      "description": "American financier (born 1953)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q30"],
+      "sitelinks": 44,
+      "corpus": {
+        "term": "Jerome Powell",
+        "events": 27,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q456321",
+      "kind": "person",
+      "labels": {
+        "en": "Joaquín Guzmán",
+        "es": "Joaquín Guzmán Loera",
+        "fr": "Joaquín Guzmán Loera",
+        "pt": "El Chapo"
+      },
+      "aliases": {
+        "en": ["Chapo", "El ''701''", "Joaquin Archivaldo Guzman", "Joaquin El Chapo Guzman", "Joaquín Archivaldo Guzmán Loera"],
+        "es": ["El Chapo Guzmán"]
+      },
+      "description": "Mexican drug lord (born 1957)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q96"],
+      "sitelinks": 54,
+      "corpus": {
+        "term": "El Chapo",
+        "events": 31,
+        "trackers": 8
+      }
+    },
+    {
+      "id": "Q6279",
+      "kind": "person",
+      "labels": {
+        "en": "Joe Biden",
+        "fr": "Joe Biden"
+      },
+      "aliases": {
+        "en": ["Biden", "JRB", "Joe R. Biden Jr.", "Joseph Biden", "Joseph R. Biden", "Joseph R. Biden Jr.", "Joseph Robinette Biden", "Joseph Robinette Biden Jr.", "President Biden"],
+        "es": ["JRB Ware", "Robert L. Peters", "Robin Ware"],
+        "pt": ["Joey Biden"]
+      },
+      "description": "46th President of the United States (2021–2025)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q30"],
+      "sitelinks": 279,
+      "corpus": {
+        "term": "Biden",
+        "events": 79,
+        "trackers": 27
+      }
+    },
+    {
+      "id": "Q5937916",
+      "kind": "person",
+      "labels": {
+        "en": "José Antonio Kast",
+        "es": "José Antonio Kast",
+        "fr": "José Antonio Kast",
+        "pt": "José Antonio Kast"
+      },
+      "aliases": {
+        "en": ["JAK", "José Antonio Kast Rist"]
+      },
+      "description": "president of Chile since 2026",
+      "instanceOf": ["Q5"],
+      "countries": ["Q298"],
+      "sitelinks": 59,
+      "corpus": {
+        "term": "Kast",
+        "events": 78,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q29033962",
+      "kind": "person",
+      "labels": {
+        "en": "Joseph Aoun",
+        "es": "Joseph Aoun",
+        "fr": "Joseph Aoun",
+        "pt": "Joseph Aoun"
+      },
+      "aliases": {
+        "en": ["Joseph Khalil Aoun"]
+      },
+      "description": "President of the Republic of Lebanon since 2025",
+      "instanceOf": ["Q5"],
+      "countries": ["Q822"],
+      "sitelinks": 50,
+      "corpus": {
+        "term": "Joseph Aoun",
+        "events": 43,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q235137",
+      "kind": "person",
+      "labels": {
+        "en": "Keiko Fujimori",
+        "es": "Keiko Fujimori",
+        "fr": "Keiko Fujimori",
+        "pt": "Keiko Fujimori"
+      },
+      "aliases": {
+        "en": ["Keiko Fujimori Higuchi", "Keiko Sofía Fujimori Higuchi"],
+        "es": ["Keiko Sofía Fujimori", "La China", "Ruth", "Señora K"]
+      },
+      "description": "67th President of Peru",
+      "instanceOf": ["Q5"],
+      "countries": ["Q419"],
+      "sitelinks": 70,
+      "corpus": {
+        "term": "Keiko Fujimori",
+        "events": 28,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q6383803",
+      "kind": "person",
+      "labels": {
+        "en": "Keir Starmer",
+        "es": "Keir Starmer",
+        "fr": "Keir Starmer",
+        "pt": "Keir Starmer"
+      },
+      "aliases": {
+        "en": ["Keir Rodney Starmer", "Rt Hon. Sir Keir Starmer", "Sir Keir Rodney Starmer", "Sir Keir Starmer"]
+      },
+      "description": "Prime Minister of the United Kingdom from 2024 to 2026",
+      "instanceOf": ["Q5"],
+      "countries": ["Q145"],
+      "sitelinks": 125,
+      "corpus": {
+        "term": "Keir Starmer",
+        "events": 33,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q6397725",
+      "kind": "person",
+      "labels": {
+        "en": "Kevin Warsh"
+      },
+      "aliases": {
+        "en": ["Kevin M. Warsh", "Kevin Maxwell Warsh"]
+      },
+      "description": "Chairman of the Federal Reserve since 2026",
+      "instanceOf": ["Q5"],
+      "countries": ["Q30"],
+      "sitelinks": 27,
+      "corpus": {
+        "term": "Kevin Warsh",
+        "events": 47,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q56226",
+      "kind": "person",
+      "labels": {
+        "en": "Kim Jong-un",
+        "es": "Kim Jong-un",
+        "fr": "Kim Jong-un",
+        "pt": "Kim Jong-un"
+      },
+      "aliases": {
+        "en": ["Gim Jeong-eun", "Kim Jong Eun", "Kim Jong Un", "Kim Jong Woon", "Kim Jong-Eun", "Kim Jong-Woon", "Kim Jung Woon", "Kim Jung-Woon", "Kim Jung-eun"],
+        "es": ["Mariscal Kim Jong-un"],
+        "fr": ["Josef Pwag", "KJU"]
+      },
+      "description": "Supreme Leader of North Korea since 2011",
+      "instanceOf": ["Q5"],
+      "countries": ["Q423"],
+      "sitelinks": 178,
+      "corpus": {
+        "term": "Kim Jong-un",
+        "events": 62,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q3847080",
+      "kind": "person",
+      "labels": {
+        "en": "Lai Ching-te",
+        "es": "Lai Ching‑te",
+        "fr": "Lai Ching‑te",
+        "pt": "Lai Ching‑te"
+      },
+      "aliases": {
+        "en": ["Ching-te Lai", "Lai Ching Tak", "Lai Qingde", "Qingde Lai", "William Ching-te Lai", "William Lai", "William Lai Ching-te"]
+      },
+      "description": "President of Taiwan (ROC) since 2024",
+      "instanceOf": ["Q5"],
+      "countries": ["Q865"],
+      "sitelinks": 67,
+      "corpus": {
+        "term": "Lai Ching-te",
+        "events": 36,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q6109517",
+      "kind": "person",
+      "labels": {
+        "en": "Leo XIV",
+        "es": "León XIV",
+        "fr": "Léon XIV",
+        "pt": "Leão XIV"
+      },
+      "aliases": {
+        "en": ["Bob Prevost", "Cardinal Prevost", "Cardinal Robert Francis Prevost", "Cardinal Robert Prevost", "Pope Leo XIV", "Robert F. Prevost", "Robert Francis Prevost", "Robert Francis Prevost Martínez", "Robert Prevost", "Roberto Prevost"],
+        "es": ["papa León XIV"],
+        "pt": ["Leão 14", "Papa Leão XIV"]
+      },
+      "description": "267th Pope of the Catholic Church (2025–)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q237", "Q30", "Q419"],
+      "sitelinks": 177,
+      "corpus": {
+        "term": "Leo XIV",
+        "events": 29,
+        "trackers": 10
+      }
+    },
+    {
+      "id": "Q615",
+      "kind": "person",
+      "labels": {
+        "en": "Lionel Messi",
+        "es": "Lionel Messi",
+        "fr": "Lionel Messi",
+        "pt": "Lionel Messi"
+      },
+      "aliases": {
+        "en": ["D10S", "El Messías", "LM10", "La Pulga", "Leo", "Leo Messi", "Leíto", "Lionel Andrés Messi", "Lionel Andrés Messi Cuccittini", "Lío", "Lío Messi", "Messi Cuccittini, Leo", "Messi Cuccittini, Lionel", "Messi Cuccittini, Lionel Andrés", "Messi, Leo", "Messi, Lionel", "Messi, Lionel Andrés", "The Boy from Rosario", "The Little Boy from Rosario"]
+      },
+      "description": "Argentine association football player (born 1987)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q29", "Q38", "Q414"],
+      "sitelinks": 228,
+      "corpus": {
+        "term": "Lionel Messi",
+        "events": 22,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q37181",
+      "kind": "person",
+      "labels": {
+        "en": "Luiz Inácio Lula da Silva",
+        "es": "Luiz Inácio Lula da Silva",
+        "fr": "Luiz Inácio Lula da Silva",
+        "pt": "Luiz Inácio Lula da Silva"
+      },
+      "aliases": {
+        "en": ["Luiz Inàcio", "Luiz Inàcio da Silva", "Lula"],
+        "es": ["Luis Inácio Lula", "Luiz Inácio Lula"],
+        "fr": ["Luis Inacio da Silva"]
+      },
+      "description": "president of Brazil from 2003 to 2011 and since 2023",
+      "instanceOf": ["Q5"],
+      "countries": ["Q155"],
+      "sitelinks": 165,
+      "corpus": {
+        "term": "Lula",
+        "events": 84,
+        "trackers": 7
+      }
+    },
+    {
+      "id": "Q324546",
+      "kind": "person",
+      "labels": {
+        "en": "Marco Rubio",
+        "es": "Marco Rubio",
+        "fr": "Marco Rubio",
+        "pt": "Marco Rubio"
+      },
+      "aliases": {
+        "en": ["Marco A. Rubio", "Marco Antonio Rubio", "Sec. Marco Rubio", "Sec. Rubio", "Secretary Marco Rubio", "Secretary Rubio", "Sen. Marco Rubio", "Sen. Rubio", "Senator Marco Rubio", "Senator Rubio"],
+        "es": ["Secretario Marco Rubio", "Secretario Rubio"]
+      },
+      "description": "American politician and diplomat (born 1971)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q30"],
+      "sitelinks": 87,
+      "corpus": {
+        "term": "Marco Rubio",
+        "events": 140,
+        "trackers": 39
+      }
+    },
+    {
+      "id": "Q439564",
+      "kind": "person",
+      "labels": {
+        "en": "María Corina Machado",
+        "es": "María Corina Machado"
+      },
+      "aliases": {
+        "en": ["Corina Machado", "MCM", "María Corina Machado Parisca"]
+      },
+      "description": "Venezuelan politician, activist and Nobel laureate (born 1967)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q717"],
+      "sitelinks": 93,
+      "corpus": {
+        "term": "María Corina Machado",
+        "events": 23,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q192533",
+      "kind": "person",
+      "labels": {
+        "en": "Mark Carney",
+        "es": "Mark Carney",
+        "fr": "Mark Carney",
+        "pt": "Mark Carney"
+      },
+      "aliases": {
+        "en": ["Mark Joseph Carney"]
+      },
+      "description": "24th prime minister of Canada since 2025",
+      "instanceOf": ["Q5"],
+      "countries": ["Q145", "Q16", "Q27"],
+      "sitelinks": 90,
+      "corpus": {
+        "term": "Mark Carney",
+        "events": 32,
+        "trackers": 12
+      }
+    },
+    {
+      "id": "Q5933752",
+      "kind": "person",
+      "labels": {
+        "en": "Masoud Pezeshkian",
+        "es": "Masoud Pezeshkian",
+        "fr": "Masoud Pezeshkian",
+        "pt": "Masoud Pezeshkian"
+      },
+      "aliases": {
+        "en": ["Maʾsud Pezeškiyān"]
+      },
+      "description": "9th President of Iran (2024-) and former Co-Interim Supreme Leader of Iran (in 2026)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q794"],
+      "sitelinks": 91,
+      "corpus": {
+        "term": "Masoud Pezeshkian",
+        "events": 39,
+        "trackers": 10
+      }
+    },
+    {
+      "id": "Q3462649",
+      "kind": "person",
+      "labels": {
+        "en": "Min Aung Hlaing",
+        "es": "Min Aung Hlaing",
+        "fr": "Min Aung Hlaing",
+        "pt": "Min Aung Hlaing"
+      },
+      "aliases": {
+        "en": ["Acting President Min Aung Hlaing", "General Min Aung Hlaing", "General U Min Aung Hlaing", "Maha Thray Sithu Min Aung Hlaing", "Maha Thray Sithu Thiri Thudhamma Min Aung Hlaing", "Min Ong Lai", "President Min Aung Hlaing", "Prime Minister Min Aung Hlaing", "Senior General Maha Thray Sithu Min Aung Hlaing", "Senior General Maha Thray Sithu Thiri Thudhamma Min Aung Hlaing", "Senior General Min Aung Hlaing", "Senior General U Min Aung Hlaing", "Thiri Thudhamma Min Aung Hlaing", "U Min Aung Hlaing"],
+        "es": ["General superior Min Aung Hlaing"],
+        "fr": ["Général Senior Min Aung Hlaing"]
+      },
+      "description": "11th President of Myanmar",
+      "instanceOf": ["Q5"],
+      "countries": ["Q836"],
+      "sitelinks": 52,
+      "corpus": {
+        "term": "Min Aung Hlaing",
+        "events": 73,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q6892571",
+      "kind": "person",
+      "labels": {
+        "en": "Mohammed bin Salman Al Saud",
+        "es": "Mohamed bin Salmán",
+        "fr": "Mohammed ben Salmane ben Abdelaziz Al Saoud",
+        "pt": "Mohammad bin Salman"
+      },
+      "aliases": {
+        "en": ["Crown Prince Mohammed Bin Salman Bin Abdulaziz Al Sa‘ud", "Crown Prince Mohammed bin Salman", "Crown Prince Mohammed bin Salman al-Saud", "Crown Prince of Saudi Arabia", "MBS", "Mohammad bin Salman bin Abdulaziz Al Saud", "Mohammed bin Salman", "Mohammed bin Salman bin Abdulaziz Al Saud", "Muḥammad bin Salmān bin ʻAbd al-ʻAzīz Āl Suʻūd", "Prince Mohammed bin Salman", "bin Salman"],
+        "fr": ["Mohammed ben Salmane", "Mohammed ben Salmane Al Saoud"]
+      },
+      "description": "Saudi crown prince (born 1985)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q851"],
+      "sitelinks": 94,
+      "corpus": {
+        "term": "Mohammed bin Salman",
+        "events": 31,
+        "trackers": 9
+      }
+    },
+    {
+      "id": "Q136126216",
+      "kind": "person",
+      "labels": {
+        "en": "Mohammed Odeh"
+      },
+      "aliases": {
+        "en": ["Mohamed Odeh", "Mohammad Odeh", "Mohammed Owda"]
+      },
+      "description": "Hamas military leader (may 2026)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q219060"],
+      "sitelinks": 10,
+      "corpus": {
+        "term": "Mohammed Odeh",
+        "events": 24,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q2919350",
+      "kind": "person",
+      "labels": {
+        "en": "Mojtaba Khamenei",
+        "es": "Mochtabá Jameneí",
+        "fr": "Mojtaba Khamenei"
+      },
+      "aliases": {
+        "en": ["Ayatollah Khamenei", "Ayatollah Mojtaba Hosseini Khamenei", "Ayatollah Mojtaba Khamenei", "Ayatollah Seyyed Mojtaba Hosseini Khamenei", "Ayatollah Seyyed Mojtaba Khamenei", "Khamenei Jr", "Mojtaba Hosseini Khamenei", "Seyyed Mojtaba Hosseini Khamenei", "Seyyed Mojtaba Khamenei"],
+        "fr": ["Modjtaba Khameneï"]
+      },
+      "description": "3rd Supreme Leader of Iran since 2026",
+      "instanceOf": ["Q5"],
+      "countries": ["Q107258515", "Q794"],
+      "sitelinks": 91,
+      "corpus": {
+        "term": "Mojtaba Khamenei",
+        "events": 42,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q1058",
+      "kind": "person",
+      "labels": {
+        "en": "Narendra Modi",
+        "es": "Narendra Modi"
+      },
+      "aliases": {
+        "en": ["Modi", "NaMo", "Narendra Damodardas Modi"]
+      },
+      "description": "Prime Minister of India since 2014",
+      "instanceOf": ["Q5"],
+      "sitelinks": 175,
+      "corpus": {
+        "term": "Narendra Modi",
+        "events": 35,
+        "trackers": 11
+      }
+    },
+    {
+      "id": "Q28858771",
+      "kind": "person",
+      "labels": {
+        "en": "Nemesio Oseguera Cervantes",
+        "fr": "Nemesio Oseguera Cervantes",
+        "pt": "Nemesio Oseguera Cervantes"
+      },
+      "aliases": {
+        "en": ["Don Nemesio", "El Chapito", "El Mata Zetas", "El Mencho", "El Señor de los Gallos", "Nemesio Rubén Oseguera Cervantes", "el rival del inteligencho"],
+        "es": ["El patrón", "el jefe"]
+      },
+      "description": "Mexican drug lord (1966–2026)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q96"],
+      "sitelinks": 36,
+      "corpus": {
+        "term": "El Mencho",
+        "events": 147,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q58132",
+      "kind": "person",
+      "labels": {
+        "en": "Nicolás Maduro",
+        "es": "Nicolás Maduro",
+        "fr": "Nicolás Maduro",
+        "pt": "Nicolás Maduro"
+      },
+      "aliases": {
+        "en": ["Maduro", "Nicolas Maduro Moros"]
+      },
+      "description": "Venezuelan politician and autocratic president of Venezuela (2013–2026)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q717"],
+      "sitelinks": 141,
+      "corpus": {
+        "term": "Maduro",
+        "events": 28,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q71848197",
+      "kind": "person",
+      "labels": {
+        "en": "Ovidio Guzmán López",
+        "es": "Ovidio Guzmán López",
+        "fr": "Ovidio Guzmán López",
+        "pt": "Ovidio Guzman Lopez"
+      },
+      "aliases": {},
+      "description": "Mexican drug lord (born 1990)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q96"],
+      "sitelinks": 14,
+      "corpus": {
+        "term": "Ovidio Guzmán López",
+        "events": 29,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q7172014",
+      "kind": "person",
+      "labels": {
+        "en": "Pete Hegseth",
+        "es": "Pete Hegseth",
+        "fr": "Pete Hegseth",
+        "pt": "Pete Hegseth"
+      },
+      "aliases": {
+        "en": ["Pentagon Pete", "Peter B. Hegseth", "Peter Brian \"Pete\" Hegseth", "Peter Brian Hegseth", "Peter Hegseth", "Secretary of War"]
+      },
+      "description": "United States Secretary of Defense",
+      "instanceOf": ["Q5"],
+      "countries": ["Q30"],
+      "sitelinks": 59,
+      "corpus": {
+        "term": "Pete Hegseth",
+        "events": 69,
+        "trackers": 20
+      }
+    },
+    {
+      "id": "Q124488292",
+      "kind": "person",
+      "labels": {
+        "en": "Péter Magyar"
+      },
+      "aliases": {
+        "en": ["Magyar Péter"]
+      },
+      "description": "Hungarian lawyer and politician, Prime Minister of Hungary since 2026",
+      "instanceOf": ["Q5"],
+      "countries": ["Q28"],
+      "sitelinks": 70,
+      "corpus": {
+        "term": "Péter Magyar",
+        "events": 51,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q39259",
+      "kind": "person",
+      "labels": {
+        "en": "Recep Tayyip Erdoğan"
+      },
+      "aliases": {
+        "en": ["Erdogan", "Recep Erdogan", "Tayyip Erdogan"],
+        "es": ["Recep Tayip Erdogan"]
+      },
+      "description": "President of Turkey since 2014",
+      "instanceOf": ["Q5"],
+      "countries": ["Q43"],
+      "sitelinks": 186,
+      "corpus": {
+        "term": "Erdoğan",
+        "events": 52,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q3116390",
+      "kind": "person",
+      "labels": {
+        "en": "Reid Wiseman"
+      },
+      "aliases": {
+        "en": ["G. R. Wiseman", "G. Reid Wiseman", "GR Wiseman", "Gregory R. Wiseman", "Gregory Reid Wiseman", "Gregory Wiseman", "R. Wiseman"]
+      },
+      "description": "American astronaut (born 1975)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q30"],
+      "sitelinks": 45,
+      "corpus": {
+        "term": "Reid Wiseman",
+        "events": 49,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q6113350",
+      "kind": "person",
+      "labels": {
+        "en": "Rocha Moya"
+      },
+      "aliases": {},
+      "instanceOf": ["Q5"],
+      "countries": ["Q96"],
+      "sitelinks": 5,
+      "corpus": {
+        "term": "Rocha Moya",
+        "events": 76,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q2096387",
+      "kind": "person",
+      "labels": {
+        "en": "Shehbaz Sharif",
+        "es": "Shahbaz Sharif",
+        "fr": "Shahbaz Sharif",
+        "pt": "Shehbaz Sharif"
+      },
+      "aliases": {
+        "en": ["HE Muhammad Shehbaz Sharif", "Mian Muhammad Shahbaz Sharif", "Mian Muhammad Shehbaz Sharif", "Mian Shahbaz Sharif", "Muhammad Shehbaz Sharif"]
+      },
+      "description": "Prime Minister of Pakistan (2022–2023; 2024–present)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q843"],
+      "sitelinks": 73,
+      "corpus": {
+        "term": "Shehbaz Sharif",
+        "events": 34,
+        "trackers": 10
+      }
+    },
+    {
+      "id": "Q16189572",
+      "kind": "person",
+      "labels": {
+        "en": "Steve Witkoff",
+        "es": "Steve Witkoff",
+        "fr": "Steve Witkoff"
+      },
+      "aliases": {
+        "en": ["Steven Charles Witkoff", "Steven Witkoff"]
+      },
+      "description": "American businessman and diplomat (born 1957)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q30"],
+      "sitelinks": 41,
+      "corpus": {
+        "term": "Steve Witkoff",
+        "events": 101,
+        "trackers": 14
+      }
+    },
+    {
+      "id": "Q190572",
+      "kind": "person",
+      "labels": {
+        "en": "Vicente Fox"
+      },
+      "aliases": {
+        "en": ["Vicente Fox Quesada"],
+        "es": ["Vicente M. Fox Quesada"],
+        "fr": ["Vicente Fox Quezada"]
+      },
+      "description": "62th president of Mexico",
+      "instanceOf": ["Q5"],
+      "countries": ["Q96"],
+      "sitelinks": 69,
+      "corpus": {
+        "term": "Vicente Fox",
+        "events": 27,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q57641",
+      "kind": "person",
+      "labels": {
+        "en": "Viktor Orbán",
+        "fr": "Viktor Orbán"
+      },
+      "aliases": {
+        "en": ["Orbán Viktor", "Victor Orban", "Viktor Mihaly Orban"],
+        "fr": ["Victor Michael Orban"]
+      },
+      "description": "Prime Minister of Hungary (1998–2002; 2010–2026) (born 1963)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q28"],
+      "sitelinks": 117,
+      "corpus": {
+        "term": "Orbán",
+        "events": 79,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q7747",
+      "kind": "person",
+      "labels": {
+        "en": "Vladimir Putin",
+        "es": "Vladímir Putin",
+        "fr": "Vladimir Poutine",
+        "pt": "Vladimir Putin"
+      },
+      "aliases": {
+        "en": ["President Putin", "Putin", "Vladimir Vladimirovich Putin"],
+        "fr": ["Vladimir Vladimirovitch Poutine"],
+        "pt": ["Presidente Putin", "Presidente Vladimir Putin"]
+      },
+      "description": "President of the Russian Federation",
+      "instanceOf": ["Q5"],
+      "countries": ["Q159"],
+      "sitelinks": 317,
+      "corpus": {
+        "term": "Putin",
+        "events": 188,
+        "trackers": 23
+      }
+    },
+    {
+      "id": "Q3874799",
+      "kind": "person",
+      "labels": {
+        "en": "Volodymyr Zelenskyy",
+        "es": "Volodímir Zelenski",
+        "fr": "Volodymyr Zelensky",
+        "pt": "Volodymyr Zelenski"
+      },
+      "aliases": {
+        "en": ["President Volodymyr Oleksandrovych Zelenskyy", "President Volodymyr Zelenskyy", "President Zelenskyy", "Vladimir Zelenski", "Volodymyr Oleksandrovych Zelensky", "Volodymyr Oleksandrovych Zelenskyy", "Volodymyr Zelenskiy", "Volodymyr Zelenskyi", "Volodymyr Zelenskyj"],
+        "es": ["Vladimir Zelenskiy"],
+        "fr": ["Vladimir Aleksandrovitch Zelenski", "Volodymyr Oleksandrovytch Zelensky"],
+        "pt": ["Volodymyr Olexandrovytch Zelensky"]
+      },
+      "description": "President of Ukraine since 2019",
+      "instanceOf": ["Q5"],
+      "countries": ["Q212"],
+      "sitelinks": 215,
+      "corpus": {
+        "term": "Zelensky",
+        "events": 235,
+        "trackers": 10
+      }
+    },
+    {
+      "id": "Q15031",
+      "kind": "person",
+      "labels": {
+        "en": "Xi Jinping",
+        "es": "Xi Jinping",
+        "fr": "Xi Jinping",
+        "pt": "Xi Jinping"
+      },
+      "aliases": {
+        "en": ["General Secretary Xi Jinping", "Hsi Chin-p'ing", "Jaahp Gahnpìhng", "Jinping Xi", "Shyi Jinnpyng", "Shí Jin-ping", "Si̍p Kīn-pêng", "Si̍p Kīn-pîng", "Sí Jìnping", "Síp Gîn-bíng", "Sĭk Gê̤ṳng-ping", "Xi Jin Ping", "Xi-Jinping", "Xijinping"],
+        "es": ["Xi"]
+      },
+      "description": "General Secretary of the Chinese Communist Party since 2012 (born 1953)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q148"],
+      "sitelinks": 192,
+      "corpus": {
+        "term": "Xi Jinping",
+        "events": 146,
+        "trackers": 25
+      }
+    },
+    {
+      "id": "Q123819200",
+      "kind": "person",
+      "labels": {
+        "en": "Yahya Saree",
+        "es": "Yahya Sarea",
+        "fr": "Yahya Saree",
+        "pt": "Yahya Saree"
+      },
+      "aliases": {},
+      "description": "spokesperson for the Houthis, a paramilitary organization linked to the Yemeni Armed Forces in the Middle East",
+      "instanceOf": ["Q5"],
+      "countries": ["Q805"],
+      "sitelinks": 19,
+      "corpus": {
+        "term": "Yahya Saree",
+        "events": 28,
+        "trackers": 7
+      }
+    },
+    {
+      "id": "Q22690797",
+      "kind": "person",
+      "labels": {
+        "en": "Yahya Sinwar",
+        "es": "Yahya Sinwar",
+        "fr": "Yahya Sinwar",
+        "pt": "Yahya Sinwar"
+      },
+      "aliases": {
+        "en": ["Jihia al-Sinwar", "Sinwar Yahya", "Y. Sinwar", "Yahia Sinwar", "Yahyā as-Sinwār"],
+        "fr": ["Yahya Sinouar"]
+      },
+      "description": "Palestinian politician and Hamas leader (1962–2024)",
+      "instanceOf": ["Q5"],
+      "countries": ["Q219060"],
+      "sitelinks": 73,
+      "corpus": {
+        "term": "Yahya Sinwar",
+        "events": 35,
+        "trackers": 3
+      }
+    }
+  ]
+}
