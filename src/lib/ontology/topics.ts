@@ -14,7 +14,7 @@
  * and how the assigner shortlists candidates, not synonyms to display.
  */
 import { z } from 'zod';
-import raw from '../../../ontology/topics.json';
+import raw from '../../../ontology/topics.json' with { type: 'json' };
 
 /** Hard cap on the vocabulary size (spec §8, ON-03). */
 export const MAX_VOCABULARY = 80;
