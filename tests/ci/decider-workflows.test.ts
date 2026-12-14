@@ -1,10 +1,11 @@
 /**
  * The decision model on the runners: the shared decider-serve action (its
  * readiness wait, which used to abort every probe on a cold CPU), the shadow
- * workflow that uses it (docs/proposals/decision-models.md).
+ * workflow that uses it, and the heavy scan's prefilter wiring
+ * (docs/proposals/decision-models.md).
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -23,6 +24,7 @@ const action = parse(readFileSync(join(ACTION_DIR, 'action.yml'), 'utf8')) as {
   runs: { using: string; steps: Step[] };
 };
 const shadow = parse(WF('decider-shadow.yml')) as { jobs: { shadow: { env: Record<string, string>; steps: Step[] } } };
+const heavy = parse(WF('hourly-scan.yml')) as { jobs: { scan: { steps: Step[]; ['timeout-minutes']: number } } };
 
 describe('decider-serve action', () => {
   it('is a composite action whose defaults are the pins decider-shadow.yml runs', () => {
@@ -138,5 +140,64 @@ describe('decider-shadow.yml', () => {
     expect(idx('Free disk space')).toBeLessThan(idx('Serve the decision model'));
     expect(steps[idx('Shadow run')].env?.DECIDER_URL).toBe('${{ steps.decider.outputs.url }}');
     expect(WF('decider-shadow.yml')).not.toMatch(/strands-decider" serve|curl -sf -m 10/);
+  });
+});
+
+// ── hourly-scan.yml: the prefilter ──────────────────────────────────────
+
+describe('hourly-scan.yml: decision-model prefilter', () => {
+  const steps = heavy.jobs.scan.steps;
+  const at = (name: string) => {
+    const i = steps.findIndex((s) => s.name === name);
+    expect(i, name).toBeGreaterThanOrEqual(0);
+    return i;
+  };
+  const GATED = "fromJSON(steps.decider-count.outputs.n || '0') >= 3";
+
+  it('runs after the triage context is built and before the AI triage', () => {
+    const order = ['Build triage context', 'Count candidates for the decision model', 'Free disk for the decision model', 'Serve the decision model', 'Decision-model prefilter', 'AI triage', 'Record triage decisions', 'Commit state'];
+    const positions = order.map(at);
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+  });
+
+  it('starts the model only with 3 or more candidates, and can be switched off by a repo variable', () => {
+    expect(steps[at('Count candidates for the decision model')].if).toBe("steps.poll.outputs.has_candidates == 'true' && vars.DECIDER_PREFILTER != 'off'");
+    for (const n of ['Free disk for the decision model', 'Serve the decision model', 'Decision-model prefilter']) expect(steps[at(n)].if, n).toBe(GATED);
+  });
+
+  it('never stops the heavy scan: every decider step fails open, with a time cap on the slow ones', () => {
+    for (const n of ['Count candidates for the decision model', 'Free disk for the decision model', 'Serve the decision model', 'Decision-model prefilter']) {
+      expect(steps[at(n)]['continue-on-error'], n).toBe(true);
+    }
+    expect(steps[at('Serve the decision model')]['timeout-minutes']).toBeLessThanOrEqual(12);
+    expect(steps[at('Decision-model prefilter')]['timeout-minutes']).toBeLessThanOrEqual(8);
+    expect(heavy.jobs.scan['timeout-minutes']).toBeGreaterThanOrEqual(20 + 8);
+  });
+
+  it('hands the prefilter the server and its outcome through env, not the script text', () => {
+    const p = steps[at('Decision-model prefilter')];
+    expect(p.run).toBe('npx tsx scripts/decider/prefilter.ts /tmp/hourly-candidates.json');
+    expect(p.env).toEqual({
+      DECIDER_URL: '${{ steps.decider.outputs.url }}',
+      DECIDER_MODEL: '${{ steps.decider.outputs.model }}',
+      DECIDER_REVISION: '${{ steps.decider.outputs.revision }}',
+      DECIDER_SERVE_OUTCOME: '${{ steps.decider.outcome }}',
+    });
+    expect(steps[at('Serve the decision model')].uses).toBe('./.github/actions/decider-serve');
+  });
+
+  it('skips the Claude triage only when the prefilter left nothing (an unset output keeps it on)', () => {
+    expect(steps[at('AI triage')].if).toBe("steps.poll.outputs.has_candidates == 'true' && steps.decider-prefilter.outputs.remaining != '0'");
+  });
+
+  it('checks that the prefilter\'s discards were staged with the other heavy decisions', () => {
+    const commit = steps[at('Commit state')];
+    expect(commit.env?.PREFILTER_RECORDED).toBe('${{ steps.decider-prefilter.outputs.recorded || 0 }}');
+    expect(commit.run).toMatch(/PREFILTER_RECORDED:-0\}" -gt 0[\s\S]*heavy-triage\.json/);
+  });
+
+  it('only the heavy scan runs the prefilter', () => {
+    const runners = readdirSync(join(ROOT, '.github/workflows')).filter((f) => WF(f).includes('scripts/decider/prefilter.ts'));
+    expect(runners).toEqual(['hourly-scan.yml']);
   });
 });
