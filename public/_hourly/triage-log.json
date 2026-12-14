@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T08:26:43.598Z",
+  "lastPruned": "2026-12-14T08:47:36.675Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -93023,6 +93023,201 @@
       "decision": "discard",
       "reason": "matched battery-revolution on a single token — no substance (score 0.32)",
       "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T08:47:36.635Z",
+      "candidate": {
+        "title": "Nigeria ranks world's second-deadliest conflict nation after Ukraine",
+        "url": "https://www.bbc.co.uk/news/articles/crvg2yvdxqx8o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-14T06:38:01.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 9.1,
+          "lon": 8.7,
+          "place": "Nigeria",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched nigeria on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T08:47:36.636Z",
+      "candidate": {
+        "title": "Somalia's national airline takes off again after 35 years on the ground",
+        "url": "https://www.bbc.co.uk/news/articles/cq39gmrkx92do?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-14T05:18:43.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 5.2,
+          "lon": 46.2,
+          "place": "Somalia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched somalia-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T08:47:36.638Z",
+      "candidate": {
+        "title": "Tracking severe weather threats across Central Florida Monday | Heavy rain, tornadoes possible - WESH",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWWF5WVJLNHlmVkVnNGlPQTZPcHBYclhwNnNtQlozYVU4Z2ZjZ2dIOWZkRGZsNXFfNGMzalRvV3BvNWdUN0hqNFp2Q0szSTl1ZVNMS0F4b1RROXpNek04aUd6V3JUbG5kYlQ4RW8xNlNhQ1ktOGw2eUdOaDRnbmdFNFFNcWo1YWdJVWhNbU9mcUFhZm51?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T06:38:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 27.77,
+          "lon": -81.69,
+          "place": "Florida",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched nicaragua-ortega-crisis on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T08:47:36.639Z",
+      "candidate": {
+        "title": "Boeing says Vietnam's Sun PhuQuoc Airways orders up to 20 777-9 jets - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNMnNUczZQWVJib1JmZjRZMzRmRE1XdUotcW9qb2ZsaEJnd2txSUUwa0JfNTUxbV8wLWlEbHM1d2xmekZDdWtaYWFrdjZUaF9hTnJUcG9ZV3NhUjNFYnZOXzlUR0hEWTBOZ3hGOGVoM0U0c2FvaUZmdG02M2pYbmt1TDVfVGhUenczbnZETU9Mc2FsZF92MW9rWlFTNjFmNUZlbXdPQVRfLTJsbHZXbi1xaUtkSXNkTUZGaTloa05obzF6NjQyRy1Jbg?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T03:10:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 14.1,
+          "lon": 108.3,
+          "place": "Vietnam",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched trump-presidencies on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T08:47:36.639Z",
+      "candidate": {
+        "title": "Lee Majors, star of TV's 'The Six Million Dollar Man' and 'The Fall Guy,' dead at 87 - ABC News - Breaking News, Latest News and Videos",
+        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNalZ3bHJYenUwcUVvVFpyTkw1M0RkMnU2MWh4M2xRQUhJN25ObzMzNF9qNXZfYlZody1WNEFKOTNPWXlqck5IcFJmc0hPQU85dmFBSjN2NHBVSVNZUlFxYzJBb0N1UFR4SjFGZnJqa0s3UTJRLWNKN0ZQSDV3OVA4NFRqMk9HaHhoUFdIemxMN0ZwQ2ZCS1hLU3ln0gGfAUFVX3lxTE5lektOZ2ZZMkVHTVZkM3ZYSUNxZ3VaSGRUb0lsU1pzZk1rZXRpeFNUYWhYdjZQaXo3T2VncF9OdjE3RkR0QUF1QnM1dG15SWZEYTdlamdzTTVSRmlqZk1GOG5HMTQ4ekFKTl9PNHQtQXhkdzUtTzBoMjRvdEJsMWRKdkp3OGZXNTdLUXFXcEpHZGpSRnJXalhHZE5XM3RaSQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T21:16:59.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T08:47:36.640Z",
+      "candidate": {
+        "title": "SS Innovations plans $108 million India surgical robotics plant reut.rs/4jOyxz8",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mkbkf2cm22",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T08:45:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T08:47:36.641Z",
+      "candidate": {
+        "title": "Bank of England set to raise rates again to tackle Iran war inflation risks reut.rs/4AM25VB",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mjylaxfo2r",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T08:40:05.000Z",
+        "matchedTracker": "global-recession-risk",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 32.4,
+          "lon": 53.7,
+          "place": "Iran",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T08:47:36.641Z",
+      "candidate": {
+        "title": "Global watchdog calls for more oversight of hedge funds reut.rs/4l73UHH",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mjplivkd22",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T08:35:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T08:47:36.642Z",
+      "candidate": {
+        "title": "A powerful explosion at an underground coal mine in India’s eastern state of West Bengal killed two people and left at least 53 workers trapped, officials said.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4mjgofnq426",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-14T08:30:05.000Z",
+        "matchedTracker": "india-youth-uprising",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
       "model": null,
       "scanType": "light"
     }
