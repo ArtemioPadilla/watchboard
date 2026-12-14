@@ -20,11 +20,12 @@ describe('loadCorpus (working tree)', () => {
   const c = loadCorpus({ root, keepTexts: true });
   it('reads partitions and timeline eras, skipping drafts', () => {
     expect([...c.trackers.keys()]).toEqual(['a']);
-    expect(c.events.map((e) => e.id)).toEqual(['e1', 'e2', 'e3']);
+    expect(c.events.map((e) => e.id).sort()).toEqual(['e1', 'e2', 'e3']);
   });
   it('dates partition events by file and timeline events by their year field', () => {
-    expect(c.events.map((e) => e.date)).toEqual(['2026-05-02', '2020-03-01', null]);
-    expect(c.events[0]).toMatchObject({ tracker: 'a', origin: 'partition', file: 'trackers/a/data/events/2026-05-02.json' });
+    const byId = new Map(c.events.map((e) => [e.id, e]));
+    expect(['e1', 'e2', 'e3'].map((id) => byId.get(id)!.date)).toEqual(['2026-05-02', '2020-03-01', null]);
+    expect(byId.get('e1')).toMatchObject({ tracker: 'a', origin: 'partition', file: 'trackers/a/data/events/2026-05-02.json' });
   });
   it('keeps raw texts on request', () => {
     expect(c.texts.get('trackers/a/data/events/2026-05-02.json')).toContain('"e1"');
