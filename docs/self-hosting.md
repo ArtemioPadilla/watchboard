@@ -91,7 +91,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `DECIDER_MAX_CANDIDATES` | CI scripts | `scripts/decider-shadow.ts` |
 | `DECIDER_MODEL` | CI scripts | `scripts/decider-shadow.ts` |
 | `DECIDER_REVISION` | CI scripts | `scripts/decider-shadow.ts` |
-| `DECIDER_URL` | CI scripts | `scripts/decider-shadow.ts` |
+| `DECIDER_URL` | CI scripts | `scripts/decider-shadow.ts`, `scripts/ontology/assign-topics.ts` |
 | `ELEVENLABS_API_KEY` | CI scripts | `scripts/narrate-elevenlabs.ts` |
 | `ELEVENLABS_MODEL_ID` | CI scripts | `scripts/narrate-elevenlabs.ts` |
 | `ELEVENLABS_VOICE_EN` | CI scripts | `scripts/narrate-elevenlabs.ts` |
