@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T10:45:10.563Z",
+  "lastPruned": "2026-12-14T10:57:39.851Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -95681,6 +95681,74 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.57)",
       "confidence": 0.5686666666666667,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T10:57:39.802Z",
+      "candidate": {
+        "title": "Xbox is banning users for dumb reasons again — this time a GTA 6 achievement - Windows Central",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQN0F2bjc5MEQtRVhCUkhZZ0tqWkdES1kwUE9FYVRMcGUxQkNpUUhCWkl3RWlrdHFLMk5wSThQZ3Z0a0ZnSEc5Y2hkeDc2eXY0dm1ZbHMtYjQtRWFlbVo4Wmp3RlotMnhycm43UDloZV9zZFB3RVQzS2swQmo4eWg5dm5YRHZieUowM2oycnAwVUFTaktWSm1GdF8tYmFqSXI2LVlwR3I0RFVMU0pwNUtsMm9MQVNMSUZQSFdR?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T03:19:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched nicaragua-ortega-crisis on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T10:57:39.803Z",
+      "candidate": {
+        "title": "Taylor Swift’s Baby Blue Birthday Dress Turns Heads After Chiefs Loss - Yahoo",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQaXV1ZXIwMkROb1pzUDc5OG04dGwtRXdjbVhBcEx5QjdjdFUtTnlWZ3JoVkdMSFZKRGJFRWYyN2c2X3hOWDg2a2dJTF92UlF0SkVNV0FmTjh3UFRTNmt6WUxlQlFtY3VGd3JJTHZrVVdHRlZkeWJ5eTJYcERjMTNOOVh1YjJFOVR3VTVDX2lDM3Nqem8zSV9McjlxLThoTmhSbXpPVDNuUlFiZE9GdFE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T08:10:37.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched artemis-2 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T10:57:39.804Z",
+      "candidate": {
+        "title": "European shares gain on strength in banks, autos; Puma falls reut.rs/4fC2tNT",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mrb53jfu22",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T10:50:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T10:57:39.805Z",
+      "candidate": {
+        "title": "Patient Landaluce emulates Alcaraz with Next Gen triumph reut.rs/49qDZ6H",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mqy5p4ox2m",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T10:45:07.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
       "model": null,
       "scanType": "light"
     }
