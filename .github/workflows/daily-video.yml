@@ -33,8 +33,11 @@ jobs:
         with:
           ref: main
 
+      # fonts-dejavu-core: the font the burned-in captions are drawn in
+      # (video/src/captions.ts DEFAULT_ASS_STYLE), so libass never falls back
+      # to whatever fontconfig finds first.
       - name: Install ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
 
       - uses: actions/setup-node@v5
         with:
@@ -146,6 +149,10 @@ jobs:
       # expects; the text lives in scripts/narrate-elevenlabs.ts so it is
       # unit-tested and shell quoting cannot mangle a headline.
       #
+      # Beside each MP3 it also leaves `.delay-ms` (the mix's lead-in) and
+      # `.alignment.json` (ElevenLabs' per-character times, from the
+      # `/with-timestamps` endpoint), which the captions step below burns in.
+      #
       # Exit codes: 0 audio written · 3 no API key (ship without voice, warn) ·
       # 4 (Spanish only) no tracker has a current Spanish headline, so there
       # is no Spanish track to make or publish — no API call either ·
@@ -230,6 +237,61 @@ jobs:
             echo "[merge] ${lang}: voice starts at ${DELAY}ms"
             bash video/mix-narration.sh "$VIDEO" "$NARR" "$DELAY" "$OUT" || rc=1
           done
+          exit $rc
+
+      # Burned-in subtitles (docs/proposals/video-tools.md, improvement 1): most
+      # short video is watched muted, and the voice only reached viewers who
+      # turned the sound on. The narration step saved, beside each MP3, the
+      # time of every character ElevenLabs spoke (`/with-timestamps`, same
+      # request and characters); build-captions.ts cuts it into pages of two
+      # short lines shifted by the same `.delay-ms` lead-in the mix used, and
+      # burn-captions.sh draws them into the narrated file in place, checking
+      # the result (streams, duration, a frame that really changed).
+      #
+      # A second pass after the mix, not a Remotion prop: the script is written
+      # to fit the rendered duration, so the render has to come first; this
+      # keeps that order, one render a day and both cuts as they are. Each
+      # language gets its own captions because each narrated file is burned
+      # from its own alignment — the Spanish post carries Spanish captions.
+      #
+      # No narrated file (no key, failed narration or mix) = nothing to caption:
+      # the video ships as before, never with subtitles of a voice it lacks. A
+      # failure here leaves the narrated file uncaptioned and still posted; the
+      # private ops chat is told and the final gate turns the job red.
+      - name: Burn captions into the narrated video
+        id: captions
+        if: steps.render.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          VIDEO="video/output/watchboard-${DATE}.mp4"
+          SECS=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$VIDEO" 2>/dev/null || echo "")
+          rc=0
+          for lang in en es; do
+            NARRATED="video/output/watchboard-${DATE}-narrated-${lang}.mp4"
+            [ -f "$NARRATED" ] || continue
+            NARR="video/output/narration-${lang}.mp3"
+            ALIGN="${NARR}.alignment.json"
+            if [ ! -f "$ALIGN" ]; then
+              echo "::error::${NARRATED} has a voice but no ${ALIGN} — posted without captions"
+              rc=1
+              continue
+            fi
+            DELAY=$(cat "${NARR}.delay-ms" 2>/dev/null || echo 0)
+            case "$DELAY" in ''|*[!0-9]*) DELAY=0 ;; esac
+            ASS="video/output/captions-${lang}.ass"
+            echo "[captions] ${lang}: voice at ${DELAY}ms, video ${SECS:-unknown} s"
+            npx tsx video/src/build-captions.ts --alignment "$ALIGN" --delay-ms "$DELAY" \
+              --video-seconds "$SECS" --out "$ASS" || { rc=1; continue; }
+            bash video/burn-captions.sh "$NARRATED" "$ASS" "$NARRATED" || rc=1
+          done
+          if [ "$rc" -ne 0 ]; then
+            bash scripts/ci/ops-alert.sh "⚠️ Daily video captions failed (breaking) — the narrated video was posted without captions. See 'Burn captions into the narrated video'."
+          fi
           exit $rc
 
       # Meta (Instagram Reels / Facebook Page) cannot take a file upload: it
@@ -422,6 +484,7 @@ jobs:
           path: |
             video/output/*.mp4
             video/output/*.mp3
+            video/output/*.ass
           retention-days: 30
 
       - name: Summary
@@ -472,6 +535,10 @@ jobs:
             echo "::error::The narration was generated but not merged — see 'Merge narration into video' above. The brief shipped silent."
             failed=1
           fi
+          if [ "${{ steps.captions.outcome }}" = "failure" ]; then
+            echo "::error::Captions were not burned in — see 'Burn captions into the narrated video' above. The brief shipped with voice but without captions."
+            failed=1
+          fi
           if [ "${{ steps.social_post.outcome }}" = "failure" ]; then
             echo "::error::The video did not reach every enabled social platform — see 'Post to social media' above. Platforms in the post record are skipped on a re-run."
             failed=1
@@ -509,8 +576,11 @@ jobs:
         with:
           ref: main
 
+      # fonts-dejavu-core: the font the burned-in captions are drawn in
+      # (video/src/captions.ts DEFAULT_ASS_STYLE), so libass never falls back
+      # to whatever fontconfig finds first.
       - name: Install ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
 
       - uses: actions/setup-node@v5
         with:
@@ -671,6 +741,61 @@ jobs:
           done
           exit $rc
 
+      # Burned-in subtitles (docs/proposals/video-tools.md, improvement 1): most
+      # short video is watched muted, and the voice only reached viewers who
+      # turned the sound on. The narration step saved, beside each MP3, the
+      # time of every character ElevenLabs spoke (`/with-timestamps`, same
+      # request and characters); build-captions.ts cuts it into pages of two
+      # short lines shifted by the same `.delay-ms` lead-in the mix used, and
+      # burn-captions.sh draws them into the narrated file in place, checking
+      # the result (streams, duration, a frame that really changed).
+      #
+      # A second pass after the mix, not a Remotion prop: the script is written
+      # to fit the rendered duration, so the render has to come first; this
+      # keeps that order, one render a day and both cuts as they are. Each
+      # language gets its own captions because each narrated file is burned
+      # from its own alignment — the Spanish post carries Spanish captions.
+      #
+      # No narrated file (no key, failed narration or mix) = nothing to caption:
+      # the video ships as before, never with subtitles of a voice it lacks. A
+      # failure here leaves the narrated file uncaptioned and still posted; the
+      # private ops chat is told and the final gate turns the job red.
+      - name: Burn captions into the narrated video (progress)
+        id: captions_progress
+        if: steps.render.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          VIDEO="video/output/watchboard-${DATE}-progress.mp4"
+          SECS=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$VIDEO" 2>/dev/null || echo "")
+          rc=0
+          for lang in en es; do
+            NARRATED="video/output/watchboard-${DATE}-progress-narrated-${lang}.mp4"
+            [ -f "$NARRATED" ] || continue
+            NARR="video/output/narration-progress-${lang}.mp3"
+            ALIGN="${NARR}.alignment.json"
+            if [ ! -f "$ALIGN" ]; then
+              echo "::error::${NARRATED} has a voice but no ${ALIGN} — posted without captions"
+              rc=1
+              continue
+            fi
+            DELAY=$(cat "${NARR}.delay-ms" 2>/dev/null || echo 0)
+            case "$DELAY" in ''|*[!0-9]*) DELAY=0 ;; esac
+            ASS="video/output/captions-progress-${lang}.ass"
+            echo "[captions] ${lang}: voice at ${DELAY}ms, video ${SECS:-unknown} s"
+            npx tsx video/src/build-captions.ts --alignment "$ALIGN" --delay-ms "$DELAY" \
+              --video-seconds "$SECS" --out "$ASS" || { rc=1; continue; }
+            bash video/burn-captions.sh "$NARRATED" "$ASS" "$NARRATED" || rc=1
+          done
+          if [ "$rc" -ne 0 ]; then
+            bash scripts/ci/ops-alert.sh "⚠️ Daily video captions failed (progress) — the narrated video was posted without captions. See 'Burn captions into the narrated video (progress)'."
+          fi
+          exit $rc
+
       # Meta (Instagram Reels / Facebook Page) cannot take a file upload: it
       # fetches the MP4 from a public URL. Workflow artifacts are not public, so
       # the file is uploaded as an asset on the rolling `daily-video` release
@@ -816,6 +941,7 @@ jobs:
           path: |
             video/output/*.mp4
             video/output/*.mp3
+            video/output/*.ass
           retention-days: 30
 
       - name: Summary
@@ -858,6 +984,10 @@ jobs:
           fi
           if [ "${{ steps.merge_progress.outcome }}" = "failure" ]; then
             echo "::error::The progress narration was generated but not merged — see 'Merge narration into progress video' above. The brief shipped silent."
+            failed=1
+          fi
+          if [ "${{ steps.captions_progress.outcome }}" = "failure" ]; then
+            echo "::error::Progress captions were not burned in — see 'Burn captions into the narrated video (progress)' above. The brief shipped with voice but without captions."
             failed=1
           fi
           if [ "${{ steps.social_post_progress.outcome }}" = "failure" ]; then
