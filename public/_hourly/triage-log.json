@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T15:46:01.731Z",
+  "lastPruned": "2026-12-14T15:57:56.007Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -101967,6 +101967,115 @@
       "decision": "discard",
       "reason": "low score (0.24)",
       "confidence": 0.23616666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:57:55.949Z",
+      "candidate": {
+        "title": "British leader says Russia was behind a cyberattack on the UK energy sector in June - AP News",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOZ29KTEJ0VVRGM3FySUdGTWczYzZaN1UwVjdUYUl3Z3RCNk1HLVR1ZzBkZ3JmdWlPMGhfNzJYLWJCZ3c4ZDE0R3pVZkd6SWZjTmpmZU9Xc0VfXzBTem52N0VvSWhOM1RxcWM4b2lDbDdNQ2kzbXMyMWJQNzJna0JfclRtamFfWkk4UTBvOFRRUQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T10:16:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched russia on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:57:55.950Z",
+      "candidate": {
+        "title": "Stock Market Today: Dow, S&P Futures Move Higher; Trump Media in Focus — Live Updates - WSJ",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPT0xtaWtZRkNwQ2MweXlIOGtNa2xtcTFqZVpZalgxQnR1Vnd5TTMzWFNIaVctUTRhWDBmRUNPbUdVVzJKOEM2cUY3X3hnWjZmUU5OLXItQ1MzT24xb1FXNElON3NhejFyd1JvUU9FcEpuXy1Na3BCS25CLXBONUd2TXpsSnJsZU0?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T14:24:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched global-recession-risk on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:57:55.953Z",
+      "candidate": {
+        "title": "The Deepening Challenges Facing A.I. Data Center Companies - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQSzY1Uncwc0JucXhIZDIyQ09HZFNXdjNUaHJvalhwU1dJOERBQ1M4T1JkS2IwQU5VMkZ1aGdjVFZrdXJpTlc3YkFILS1MRmQxYjF6cHF0LUJQVE5vai1ZSm9EMjhBTTdKZ2FPYm85N3liMkNxNkZsNmh4TVg5YVVYWHdXaW9tbmZwXzh1c0J3?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T14:32:19.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:57:55.954Z",
+      "candidate": {
+        "title": "Two leading Belarus dissidents renounce EU human rights award, laying bare opposition split reut.rs/4tW1qhq",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nbznfuva2h",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T15:50:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 53.7,
+          "lon": 27.9,
+          "place": "Belarus",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched chile-allende-pinochet on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T15:57:55.955Z",
+      "candidate": {
+        "title": "JUST IN - Chinese President Xi Jinping arrives at the Trump National Doral Miami for the G20 summit.  Follow  @InsiderPaper  for more news",
+        "url": "https://t.me/insiderpaper/46519",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-14T15:48:08.000Z",
+        "matchedTracker": "china",
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": 25.73,
+          "lon": -80.29,
+          "place": "Miami",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.47)",
+      "confidence": 0.47333333333333333,
       "model": null,
       "scanType": "light"
     }
