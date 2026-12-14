@@ -14,8 +14,9 @@
  * silently asked nothing would report "no difference".
  */
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { buildKeywordIndices, scoreCandidateDetailed } from '../src/lib/keyword-match.js';
+import { buildKeywordIndices } from '../src/lib/keyword-match.js';
 import { loadAllTrackers } from './lib/load-trackers-node.js';
+import { askDecider } from './decider/client.js';
 import {
   buildRequest,
   heavyVerdicts,
@@ -23,9 +24,12 @@ import {
   lightRoute,
   mergeDay,
   parseAnswer,
+  keywordInputs,
   policyB,
   shadowWindow,
+  shortlistFor,
   summarize,
+  trackerDescriptions,
   type ShadowFile,
   type ShadowRow,
   type TrackerDescription,
@@ -35,22 +39,12 @@ import {
 const TRIAGE = 'public/_hourly/triage-log.json';
 const OUT_FILE = 'public/_metrics/decider-shadow.json';
 const SHORTLIST = 8;
+/** Consecutive failed candidates after which the server is taken as down and nobody else is asked. */
+const MAX_CONSECUTIVE_FAILURES = 3;
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(name);
   return i >= 0 ? process.argv[i + 1] : undefined;
-}
-
-async function ask(url: string, body: unknown): Promise<{ json: any; ms: number }> {
-  const t = Date.now();
-  const res = await fetch(`${url.replace(/\/$/, '')}/v1/systemone`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(60_000),
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return { json: await res.json(), ms: Date.now() - t };
 }
 
 async function main() {
@@ -78,35 +72,36 @@ async function main() {
 
   // The same corpus the light scan builds its indices from.
   const trackers = (loadAllTrackers() as any[]).filter((t) => t.status === 'active');
-  const indices = buildKeywordIndices(
-    trackers.map((t) => ({ slug: t.slug, keywords: [...(Array.isArray(t.tags) ? t.tags : []), ...(t.name ? [t.name] : [])], searchContext: t.ai?.searchContext })),
-  );
-  const desc = new Map<string, TrackerDescription>(
-    trackers.map((t) => [t.slug, { slug: t.slug, name: t.name, tags: Array.isArray(t.tags) ? t.tags : [], searchContext: t.ai?.searchContext }]),
-  );
+  const indices = buildKeywordIndices(keywordInputs(trackers));
+  const desc: Map<string, TrackerDescription> = trackerDescriptions(trackers);
   const heavy = heavyVerdicts(entries);
 
   const rows: ShadowRow[] = [];
   let failures = 0;
+  let consecutive = 0;
   for (const e of cands) {
     const c = e.candidate;
     const cand = { title: c.title, url: c.url ?? '', source: c.source ?? '', timestamp: c.timestamp ?? '', matchedTracker: null, feedOrigin: 'rss', sourceTier: c.sourceTier } as any;
-    const shortlist = [...indices]
-      .map(([slug, idx]) => ({ slug, s: scoreCandidateDetailed(cand, idx, indices).score }))
-      .filter((x) => x.s > 0)
-      .sort((a, b) => b.s - a.s)
-      .slice(0, SHORTLIST)
-      .map((x) => x.slug);
+    const shortlist = shortlistFor(cand, indices, SHORTLIST);
     const kw = { decision: lightRoute(e.decision), tracker: c.matchedTracker ?? '' };
     let answer = null;
     let ms: number | null = null;
-    if (shortlist.length) {
+    if (shortlist.length && consecutive >= MAX_CONSECUTIVE_FAILURES) {
+      // The server looks down: count the rest as failed instead of spending
+      // three timed-out attempts on each of them.
+      failures++;
+    } else if (shortlist.length) {
       try {
-        const r = await ask(url, buildRequest(c, shortlist, desc));
+        // 503 (queue timeout) and timeouts are retried twice, 5 s then 10 s.
+        const r = await askDecider(url, buildRequest(c, shortlist, desc), {
+          onRetry: (n, err, wait) => console.log(`[decider-shadow] attempt ${n} failed (${(err as Error).message}); retrying in ${wait / 1000} s`),
+        });
         answer = parseAnswer(r.json);
         ms = r.ms;
+        consecutive = 0;
       } catch (err) {
         failures++;
+        consecutive++;
         console.log(`::warning::decider call failed for ${c.url ?? c.title}: ${(err as Error).message}`);
       }
     }
