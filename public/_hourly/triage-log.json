@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T08:47:36.675Z",
+  "lastPruned": "2026-12-14T08:58:08.743Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -93218,6 +93218,46 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.64)",
       "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T08:58:08.704Z",
+      "candidate": {
+        "title": "Haleon explores replacing CEO Brian McNamara, FT reports reut.rs/3VOGCMu",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mkkh53nj2m",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T08:50:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T08:58:08.707Z",
+      "candidate": {
+        "title": "US President Donald Trump said that the United States could launch further offensive operations against Iran to bring the war to an end, speaking alongside Saudi Defense Minister Prince Khalid bin Salman on the sidelines ahead of the G20 summit in Doral, Florida. reut.rs/4ByhcBW",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mkil3ais2n",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T08:49:02.000Z",
+        "matchedTracker": "mecca-defense-pact",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 39.8,
+          "lon": -98.6,
+          "place": "United States",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
       "model": null,
       "scanType": "light"
     }
