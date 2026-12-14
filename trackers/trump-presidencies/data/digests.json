@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-12-14",
+    "title": "Trump Presidencies Update — Dec 14, 2026",
+    "summary": "Added the November jobs report (6,000 jobs shed, unemployment 4.0%) and the Dec 7 Reuters/Ipsos poll (approval 32%, economy 27%). Refreshed the unemployment and approval KPIs accordingly.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-14T14:19:42Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-14",
     "title": "Breaking: Trump said at the G20 in Miami that he will meet the leaders of France and Italy",
     "summary": "Trump said at the G20 in Miami that he will meet the leaders of France and Italy and Saudi Arabia's defense minister, Reuters reported on 14 December 2026.",
     "sectionsUpdated": [
@@ -123,6 +138,20 @@
       "model": "claude",
       "generatedAt": "2026-12-08T03:30:04.000Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "title": "Trump Presidencies Tracker Update — Mon Dec 7, 2026",
+    "summary": "A Reuters/Ipsos poll completed Dec 7 of 4,136 US adults (margin of error 2 points) put Trump's overall approval at 32%, unchanged across five polls since late October.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-14T14:28:06.254Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -743,53 +772,6 @@
       "model": "claude",
       "generatedAt": "2026-10-24T02:35:33.405Z",
       "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-23",
-    "title": "Breaking: Trump drops some tariffs on Canadian exports, exempting certain goods from his 5",
-    "summary": "Trump drops some tariffs on Canadian exports, exempting certain goods from his 50% tariffs, in a bid to boost Sen. Susan Collins in Maine ahead of the midterms",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-23T20:51:07.067Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-22",
-    "title": "Breaking: Trump delays wind turbine tariffs, allowing 180 days for talks (Bloomberg)",
-    "summary": "Trump delays wind turbine tariffs, allowing 180 days for talks (Bloomberg)",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-22T21:01:05.595Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-21",
-    "title": "Trump Presidencies Tracker Update — Oct 21, 2026",
-    "summary": "Verified and upgraded the Oct 20 farm-aid event: Trump announced an $8 billion Harvest Fuel Relief program at a Kansas rally to offset diesel costs, with USDA payment rates due in November. The program follows December 2025's $12 billion bridge aid and lands 15 days before the midterms. No other confirmed new developments were found for Oct 21.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-21T18:37:44.000Z",
-      "pipeline": "update-data"
     }
   }
 ]

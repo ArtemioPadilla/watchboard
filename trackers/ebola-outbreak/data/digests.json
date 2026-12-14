@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-14",
+    "title": "Ebola Outbreak Update — Dec 14, 2026",
+    "summary": "Added Nigeria's 7 December end-of-outbreak declaration after 42 days without a case, per ECDC. ECDC's 10 December figures (12,956 cases, 6,445 deaths in DRC) remain the latest verified totals; Africa CDC's later 13,037-case count was only seen in a search snippet and is not recorded. Kenya's end-of-outbreak countdown points to 23 December.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-14T14:15:24Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-13",
     "title": "Ebola Outbreak Update — Dec 13, 2026",
     "summary": "ECDC's 10 December update puts the DRC at 12,956 confirmed cases and 6,445 deaths as of 9 December, with 472 cases and 283 deaths added since 3 December. Ituri holds 8,491 cases and 4,032 deaths. Contact follow-up stood at 81.6% and 69 of 178 health zones across eight provinces are affected. Nigeria was declared Ebola-free on 7 December; Kenya's countdown ends 23 December.",
@@ -118,6 +133,20 @@
       "model": "claude",
       "generatedAt": "2026-12-08T03:26:48.000Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "title": "Ebola Outbreak Tracker Update — Mon Dec 7, 2026",
+    "summary": "Nigeria's Bundibugyo outbreak was declared over on 7 December 2026 after 42 consecutive days with no new confirmed case, per ECDC's 10 December update.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-14T14:28:06.160Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -718,38 +747,6 @@
       "model": "claude",
       "generatedAt": "2026-10-19T02:28:52.488Z",
       "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-18",
-    "title": "Breaking: DR Congo's fast-moving Ebola outbreak spreads to an eighth province.",
-    "summary": "DR Congo's fast-moving Ebola outbreak spreads to an eighth province.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-18T19:54:20.853Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-18",
-    "title": "Ebola Outbreak Tracker Update — Oct 18, 2026",
-    "summary": "CDC's situation summary now lists 9,277 confirmed DRC cases and 4,478 deaths, up from 9,066 and 4,381 in the DRC Health Ministry's 11 October report. Ituri remains the epicenter with about 74% of cases across seven affected provinces. Figures vary by source date and are still being revised. Only KPIs, events and meta were updated.",
-    "sectionsUpdated": [
-      "kpis",
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-18T17:13:53.000Z",
-      "pipeline": "update-data"
     }
   }
 ]

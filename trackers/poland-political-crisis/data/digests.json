@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-14",
+    "title": "Poland Political Crisis Update — Dec 14, 2026",
+    "summary": "Added PiS leader Kaczyński's 7 December opening to an alliance with Braun's far-right KKP, with the 4–6 December IBRiS poll projecting a right-wing bloc at 233 of 460 seats. No new court, indictment or foreign-link news was found on the October plot against the prime minister.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-14T14:17:47Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-13",
     "title": "Poland Political Crisis Update — Dec 13, 2026",
     "summary": "Added the 1 December presidential veto of the government's bill on the status of KRS-appointed judges, a further blow to efforts to resolve the judicial dispute. No new court, indictment or foreign-link news was found on the October plot against the prime minister.",
@@ -67,6 +82,20 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-12-12T14:29:33.512Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "title": "Poland Political Crisis Tracker Update — Mon Dec 7, 2026",
+    "summary": "Kaczyński opens door to possible alliance with Braun's far-right KKP.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-14T14:28:06.222Z",
       "pipeline": "ensure-digests"
     }
   },
