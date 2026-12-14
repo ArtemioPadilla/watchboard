@@ -1,0 +1,13 @@
+---
+/** /newsletter/ — the relaunched weekly newsletter, double opt-in (docs/proposals/newsletter.md). */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterContent from '../components/static/NewsletterContent.astro';
+---
+<BaseLayout
+  title="Weekly newsletter — Watchboard"
+  description="One short email every Sunday with the trackers that moved most, the figures that changed and the week's corrections. Double opt-in, one-click unsubscribe."
+>
+  <main id="main-content">
+    <NewsletterContent locale="en" />
+  </main>
+</BaseLayout>

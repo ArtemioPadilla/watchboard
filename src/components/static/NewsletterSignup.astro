@@ -1,0 +1,144 @@
+---
+/**
+ * The newsletter sign-up form of /newsletter/ and /es/newsletter/.
+ *
+ * Rendered closed ("coming soon", fieldset disabled). The script opens it only
+ * when the Worker's GET /newsletter/status answers `configured: true`, i.e.
+ * once the owner has set RESEND_API_KEY; without JavaScript it stays closed.
+ * The form posts JSON to push.watchboard.dev (already in connect-src), which
+ * sends the confirmation email: double opt-in, nothing is added to the list
+ * until the reader presses the link. Logic: src/lib/newsletter-form.ts.
+ */
+import {
+  NEWSLETTER_API_BASE,
+  NEWSLETTER_TOPICS,
+  TOPIC_LABELS,
+  privacyPath,
+  type NewsletterLocale,
+} from '../../lib/newsletter';
+import { FORM_TEXT } from '../../lib/newsletter-form';
+
+interface Props {
+  locale: NewsletterLocale;
+}
+
+const { locale } = Astro.props;
+const es = locale === 'es';
+const text = FORM_TEXT[locale];
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const privacyHref = `${basePath}${privacyPath(locale).replace(/^\//, '')}`;
+---
+<section class="nl-signup" data-newsletter data-state="soon" data-locale={locale} data-api={NEWSLETTER_API_BASE}>
+  <p class="nl-message" role="status" aria-live="polite" data-nl-message>{text.soonBanner}</p>
+  <form data-nl-form novalidate>
+    <fieldset class="nl-fields" disabled data-nl-fieldset>
+      <label class="nl-email">
+        <span>{es ? 'Correo electrónico' : 'Email address'}</span>
+        <input type="email" name="email" required autocomplete="email" inputmode="email" maxlength="254" />
+      </label>
+      <fieldset class="nl-topics">
+        <legend>{es ? 'Temas (cada uno es un correo breve el domingo)' : 'Topics (each is one short email on Sunday)'}</legend>
+        {NEWSLETTER_TOPICS.map((t) => (
+          <label class="nl-topic">
+            <input type="checkbox" name="topics" value={t} checked={t === 'overview'} />
+            <span>{TOPIC_LABELS[t][locale]}</span>
+          </label>
+        ))}
+      </fieldset>
+      <label class="nl-hp" aria-hidden="true">
+        <span>Website</span>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" />
+      </label>
+      <label class="nl-consent">
+        <input type="checkbox" name="consent" required />
+        <span>
+          {es ? 'Leí el ' : 'I have read the '}
+          <a href={privacyHref}>{es ? 'aviso de privacidad' : 'privacy notice'}</a>
+          {es
+            ? ' y acepto recibir el boletín. Puedo darme de baja en un clic desde cualquier correo.'
+            : ' and want to receive the newsletter. I can unsubscribe in one click from any email.'}
+        </span>
+      </label>
+      <button type="submit">{es ? 'Suscribirme' : 'Subscribe'}</button>
+    </fieldset>
+  </form>
+</section>
+
+<script>
+  import { FORM_TEXT, isOpen, signupPayload, submitOutcome } from '../../lib/newsletter-form';
+  import type { NewsletterLocale } from '../../lib/newsletter';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-newsletter]')) {
+    const locale = (root.dataset.locale === 'es' ? 'es' : 'en') as NewsletterLocale;
+    const api = root.dataset.api ?? '';
+    const text = FORM_TEXT[locale];
+    const form = root.querySelector<HTMLFormElement>('[data-nl-form]');
+    const fields = root.querySelector<HTMLFieldSetElement>('[data-nl-fieldset]');
+    const message = root.querySelector<HTMLElement>('[data-nl-message]');
+    if (!form || !fields || !message) continue;
+    const say = (s: string) => { message.textContent = s; };
+    const set = (state: string) => { root.dataset.state = state; };
+
+    fetch(`${api}/status`, { headers: { Accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((status) => {
+        if (!isOpen(status)) return;
+        fields.disabled = false;
+        set('open');
+        say('');
+      })
+      .catch(() => { /* stays "coming soon" */ });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const { payload, problem } = signupPayload({
+        email: String(data.get('email') ?? ''),
+        locale,
+        topics: data.getAll('topics').map(String),
+        consent: data.get('consent') !== null,
+        website: String(data.get('website') ?? ''),
+      });
+      if (!payload) { say(text[problem!]); return; }
+      fields.disabled = true;
+      set('sending');
+      say(text.sending);
+      try {
+        const res = await fetch(`${api}/subscribe`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const outcome = submitOutcome(res.status, await res.json().catch(() => null));
+        say(text[outcome]);
+        set(outcome === 'sent' ? 'sent' : outcome === 'soon' ? 'soon' : 'error');
+        if (outcome !== 'sent' && outcome !== 'soon') fields.disabled = false;
+      } catch {
+        say(text.error);
+        set('error');
+        fields.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .nl-signup { background: var(--bg-card, #181b23); border: 1px solid var(--border, #2a2d3a); border-radius: 8px; padding: 20px; margin: 24px 0; }
+  .nl-message { margin: 0 0 12px; color: var(--text-secondary, #9498a8); }
+  .nl-signup[data-state='soon'] .nl-message { color: var(--accent-amber, #f39c12); }
+  .nl-signup[data-state='sent'] .nl-message { color: var(--accent-green, #2ecc71); }
+  .nl-signup[data-state='error'] .nl-message { color: var(--accent-red, #e74c3c); }
+  .nl-fields { border: 0; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .nl-fields[disabled] { opacity: 0.55; }
+  .nl-email { display: grid; gap: 4px; }
+  .nl-email input { min-height: 40px; padding: 8px 10px; font-size: 16px; border-radius: 4px; border: 1px solid var(--border, #2a2d3a); background: var(--bg-primary, #0a0b0e); color: inherit; }
+  .nl-topics { border: 1px solid var(--border, #2a2d3a); border-radius: 6px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .nl-topics legend { padding: 0 4px; color: var(--text-secondary, #9498a8); }
+  .nl-topic, .nl-consent { display: flex; gap: 8px; align-items: flex-start; min-height: 24px; }
+  .nl-topic input, .nl-consent input { width: 20px; height: 20px; margin: 0; flex: none; }
+  .nl-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .nl-fields button { justify-self: start; min-height: 40px; padding: 8px 20px; border: 0; border-radius: 4px; background: var(--accent-red, #c0392b); color: #fff; font-size: 15px; cursor: pointer; }
+  .nl-fields[disabled] button { cursor: not-allowed; }
+  .nl-consent a { color: var(--accent-blue, #3498db); }
+</style>

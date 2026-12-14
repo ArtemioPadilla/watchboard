@@ -10,7 +10,7 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import type { LatencyFile, StageStat } from '../../../lib/latency';
 
-const FONT_MONO = "'JetBrains Mono', monospace";
+export const FONT_MONO = "'JetBrains Mono', monospace";
 const FONT_SERIF = "'Cormorant Garamond', serif";
 
 export interface AudienceRowLite {
@@ -71,7 +71,7 @@ const STATUS_STYLE: Record<SloStatus, { icon: string; label: string; color: stri
   'no-slo': { icon: '·', label: 'no target', color: 'var(--text-muted)' },
 };
 
-function Panel({ title, subtitle, children, testId }: { title: string; subtitle?: string; children: ReactNode; testId: string }) {
+export function Panel({ title, subtitle, children, testId }: { title: string; subtitle?: string; children: ReactNode; testId: string }) {
   return (
     <section data-testid={testId} style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '8px', padding: '1.25rem', marginBottom: '1.5rem' }}>
       <h2 style={{ fontFamily: FONT_SERIF, fontSize: '1.3rem', margin: '0 0 0.25rem', color: 'var(--text-primary)' }}>{title}</h2>
@@ -81,8 +81,8 @@ function Panel({ title, subtitle, children, testId }: { title: string; subtitle?
   );
 }
 
-const cell: CSSProperties = { padding: '6px 10px', borderBottom: '1px solid var(--border)', fontSize: '0.78rem', textAlign: 'left' };
-const num: CSSProperties = { ...cell, fontFamily: FONT_MONO, textAlign: 'right' };
+export const cell: CSSProperties = { padding: '6px 10px', borderBottom: '1px solid var(--border)', fontSize: '0.78rem', textAlign: 'left' };
+export const num: CSSProperties = { ...cell, fontFamily: FONT_MONO, textAlign: 'right' };
 
 /* ── Latency (O-01) ── */
 

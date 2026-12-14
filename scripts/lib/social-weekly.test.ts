@@ -94,3 +94,12 @@ describe('weekly thread links /vote (VT-01)', () => {
     });
   }
 });
+
+describe('sentence cuts keep decimals and abbreviations', () => {
+  it('newsText does not drop the start of a sentence with "5.1" in it', async () => {
+    const { newsText, fitSummary } = await import('./social-weekly');
+    expect(newsText('A magnitude 5.1 aftershock struck. No new events were found.')).toBe('A magnitude 5.1 aftershock struck.');
+    const long = `A magnitude 5.1 aftershock struck the U.S. coast. ${'More detail follows here. '.repeat(20)}`;
+    expect(fitSummary(long, (s) => s)).toMatch(/^A magnitude 5\.1 aftershock struck the U\.S\. coast\./);
+  });
+});
