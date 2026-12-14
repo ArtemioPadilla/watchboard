@@ -126,7 +126,12 @@ export function formatBlueskyPost(
   const slug = extractSlug(link);
   const linkText = `🔗 watchboard.dev/${slug}/\n${labelLine(lang)}`;
   // RSS descriptions already end with the long label; the short one replaces it.
-  description = stripDisclosure(description);
+  description = stripDisclosure(description).trim();
+  // Queue entries pass their first line as the title and the whole text as
+  // the description, so a one-line entry repeated itself, cut short at the
+  // grapheme budget ("Title.\n\nTitle…", 18 of 40 posts in Dec 2026). Only
+  // what follows the title is description.
+  if (description.startsWith(title)) description = description.slice(title.length).trim();
 
   // Calculate available space for description
   // Structure: "{emoji} {title}\n\n{description}\n\n{link}"
@@ -142,7 +147,7 @@ export function formatBlueskyPost(
   }
 
   const descBudget = BLUESKY_MAX_GRAPHEMES - skeletonLength;
-  if (descBudget <= 10) {
+  if (!description || descBudget <= 10) {
     // Not enough room for a meaningful description
     return `${emoji} ${title}\n\n${linkText}`;
   }

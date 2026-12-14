@@ -167,6 +167,18 @@ describe('the AI label on Bluesky posts', () => {
     expect(graphemes(hugeTitle)).toBeLessThanOrEqual(300);
   });
 
+  it('does not repeat a one-line text as its own description', () => {
+    const text = "The UK accuses Russia's FSB of a cyberattack on the British energy sector in June and sanctions FSB Centre 16, Al Jazeera reports on 14 December 2026. Russia's response not yet recorded.";
+    const post = formatBlueskyPost(text, text, 'https://watchboard.dev/ukraine-war/events/x', '🇺🇦');
+    expect(post).toBe(`🇺🇦 ${text}\n\n🔗 watchboard.dev/ukraine-war/\n${shortDisclosureLine()}`);
+    expect(post.match(/The UK accuses/g)).toHaveLength(1);
+  });
+
+  it('keeps the lines after the title as the description', () => {
+    const post = formatBlueskyPost('Headline', 'Headline\nBody line.', 'https://watchboard.dev/gaza-war/', '🕊');
+    expect(post).toBe(`🕊 Headline\n\nBody line.\n\n🔗 watchboard.dev/gaza-war/\n${shortDisclosureLine()}`);
+  });
+
   it('replaces the long RSS label with the short one instead of carrying both', () => {
     const post = formatBlueskyPost('Headline', withDisclosure('Body.'), 'https://watchboard.dev/gaza-war/', '🕊');
     expect(post).not.toContain('cited sources');
