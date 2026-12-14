@@ -8,10 +8,13 @@
  * `loadTrackerData(slug, era, 'es').meta.heroHeadline`) goes through the same
  * path, so it is covered too.
  */
-import { describe, it, expect } from 'vitest';
-import { loadTrackerData } from './data';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { loadTrackerData, type TrackerData } from './data';
 import { loadAllTrackers } from './tracker-registry';
-import { newestEntryDate } from './locale-data';
+import { isLocaleFileServable, newestEntryDate, recordedSourceHash } from './locale-data';
+import { sha256 } from '../../scripts/lib/translation-run';
 import type { Locale } from '../i18n/translations';
 
 const LOCALES: Locale[] = ['es', 'fr', 'pt'];
@@ -44,4 +47,101 @@ describe('loadTrackerData locale fallback (real data)', () => {
     expect(checked).toBeGreaterThan(100);
     expect(problems).toEqual([]);
   }, 120_000);
+});
+
+// Top-level data files and the TrackerData field each one becomes.
+const FIELDS: Record<string, keyof TrackerData> = {
+  'kpis.json': 'kpis',
+  'meta.json': 'meta',
+  'digests.json': 'digests',
+  'map-points.json': 'mapPoints',
+  'map-lines.json': 'mapLines',
+  'strike-targets.json': 'strikeTargets',
+  'retaliation.json': 'retaliationData',
+  'assets.json': 'assetsData',
+  'casualties.json': 'casualties',
+  'econ.json': 'econ',
+  'claims.json': 'claims',
+  'political.json': 'political',
+};
+
+const readJson = (p: string): unknown => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : undefined);
+
+describe('loadTrackerData per-file locale rule (real data)', () => {
+  // Day-counter KPIs and derived meta are stamped with the build clock.
+  beforeAll(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-14T12:00:00Z'));
+  });
+  afterAll(() => vi.useRealTimers());
+
+  it('serves a translated file exactly when its recorded hash matches today\'s English, keeping the English ids', () => {
+    const root = process.cwd();
+    const problems: string[] = [];
+    let servedFiles = 0;
+    let servedPartitions = 0;
+    for (const t of loadAllTrackers().filter(c => c.status !== 'draft' && !c.aggregate)) {
+      const dir = join(root, 'trackers', t.slug);
+      let en: TrackerData;
+      try {
+        en = loadTrackerData(t.slug, t.eraLabel);
+      } catch {
+        continue;
+      }
+      const hashes = readJson(join(dir, 'translation-hashes.json'));
+      // Computed independently of data.ts, with the hash translation-run.ts records.
+      const expected = (locale: Locale, rel: string): boolean => {
+        const enPath = join(dir, 'data', rel);
+        const locPath = join(dir, `data-${locale}`, rel);
+        if (!existsSync(enPath) || !existsSync(locPath)) return false;
+        return isLocaleFileServable({
+          rel,
+          recordedHash: recordedSourceHash(hashes, locale, rel),
+          englishHash: sha256(readFileSync(enPath)),
+          enData: readJson(enPath),
+          localeData: readJson(locPath),
+        });
+      };
+      for (const locale of LOCALES) {
+        const loc = loadTrackerData(t.slug, t.eraLabel, locale);
+        for (const [rel, field] of Object.entries(FIELDS)) {
+          const same = JSON.stringify(loc[field]) === JSON.stringify(en[field]);
+          if (expected(locale, rel)) {
+            servedFiles++;
+            const identical = JSON.stringify(readJson(join(dir, `data-${locale}`, rel))) ===
+              JSON.stringify(readJson(join(dir, 'data', rel)));
+            if (same && !identical) problems.push(`${t.slug} ${locale} ${rel}: current translation not served`);
+          } else if (!same) {
+            problems.push(`${t.slug} ${locale} ${rel}: served without a matching hash`);
+          }
+        }
+        const ids = (d: TrackerData) => d.kpis.map(k => k.id).sort().join(',');
+        if (ids(loc) !== ids(en)) problems.push(`${t.slug} ${locale}: KPI ids differ from the English`);
+
+        const enEvents = en.timeline.flatMap(e => e.events);
+        const locEvents = loc.timeline.flatMap(e => e.events);
+        if (enEvents.map(e => e.id).join(',') !== locEvents.map(e => e.id).join(',')) {
+          problems.push(`${t.slug} ${locale}: event ids differ from the English`);
+          continue;
+        }
+        const translatable = new Set<string>();
+        const evDir = join(dir, `data-${locale}`, 'events');
+        if (existsSync(evDir)) {
+          for (const f of readdirSync(evDir)) {
+            if (!expected(locale, `events/${f}`)) continue;
+            servedPartitions++;
+            for (const ev of readJson(join(evDir, f)) as { id: string }[]) translatable.add(ev.id);
+          }
+        }
+        const timelineServed = expected(locale, 'timeline.json');
+        enEvents.forEach((ev, i) => {
+          if (JSON.stringify(ev) !== JSON.stringify(locEvents[i]) && !translatable.has(ev.id) && !timelineServed) {
+            problems.push(`${t.slug} ${locale}: event ${ev.id} served translated without a matching hash`);
+          }
+        });
+      }
+    }
+    expect(problems).toEqual([]);
+    console.log(`translated files served: ${servedFiles}, translated partitions: ${servedPartitions}`);
+  }, 300_000);
 });

@@ -40,6 +40,12 @@
  * translation was accepted — the same definition the version-1 file used, so
  * migrated entries stay valid. `lastTranslated` is when that locale last had a
  * file accepted for this tracker.
+ *
+ * The site reads these hashes too: `src/lib/data.ts` serves a `data-{locale}/`
+ * file only while its recorded hash equals the sha256 of the English file as it
+ * is at build time (`src/lib/locale-data.ts`), and only from a file that is
+ * itself version 2. So a hash must be recorded only for a translation that
+ * passed validation, and only of the English bytes it was translated from.
  */
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
