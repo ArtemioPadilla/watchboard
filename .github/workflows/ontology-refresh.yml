@@ -1,0 +1,110 @@
+name: Ontology refresh (weekly)
+
+# Re-runs the three deterministic ontology passes over the current corpus so
+# the derived files keep up with the events the nightly and the hourly scan
+# add every day. No model, no network, no quota:
+#
+#   extract-entities.ts  → ontology/event-entities/{tracker}.json   (ON-05)
+#   build-happenings.ts  → ontology/happenings/, `happening` fields  (ON-06)
+#   suggest-related.ts   → typed `related` in tracker.json          (ON-02)
+#
+# Each script is idempotent (a second run on the same corpus writes nothing)
+# and keeps its own audit and --revert, so this job only decides *when* they
+# run. Without it the three files froze on the day their PRs merged.
+#
+# Mondays 17:41 UTC: after the Sunday nightly and lifecycle runs, before the
+# 19:05 translation write-back and the 19:30 deploy safety net, which picks
+# the commit up (a GITHUB_TOKEN push starts no workflow).
+on:
+  schedule:
+    - cron: '41 17 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ontology-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Extract entities, build happenings, suggest related trackers
+        run: |
+          npx tsx scripts/ontology/extract-entities.ts
+          npx tsx scripts/ontology/build-happenings.ts
+          npx tsx scripts/ontology/suggest-related.ts
+
+      # The passes write ontology/ files, `happening` on event files and
+      # `related` in tracker.json. Anything else changing means a script
+      # wandered, and the commit would carry it to main unseen.
+      - name: Check what changed
+        id: changes
+        run: |
+          git status --porcelain=v1 -uall > "$RUNNER_TEMP/status.txt"
+          if [ ! -s "$RUNNER_TEMP/status.txt" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing to refresh: the corpus produced the same ontology files." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          stray=$(cut -c4- "$RUNNER_TEMP/status.txt" | grep -vE '^(ontology/|public/_metrics/happenings\.json$|trackers/[^/]+/tracker\.json$|trackers/[^/]+/data/events/[^/]+\.json$)' || true)
+          if [ -n "$stray" ]; then
+            echo "::error::the ontology passes changed files outside their outputs:"
+            echo "$stray"
+            exit 1
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Ontology refresh"
+            echo
+            echo "| Output | Files changed |"
+            echo "|---|---|"
+            echo "| ontology/ | $(cut -c4- "$RUNNER_TEMP/status.txt" | grep -c '^ontology/' || true) |"
+            echo "| event files (\`happening\`) | $(cut -c4- "$RUNNER_TEMP/status.txt" | grep -c '/data/events/' || true) |"
+            echo "| tracker.json (\`related\`) | $(cut -c4- "$RUNNER_TEMP/status.txt" | grep -c '/tracker\.json$' || true) |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Validate tracker data
+        if: steps.changes.outputs.changed == 'true'
+        run: npx tsx scripts/validate-tracker-data.ts
+
+      - name: Commit and push
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # push-state.sh alerts the PRIVATE ops chat on a final push failure;
+          # TELEGRAM_CHANNEL_ID is passed only so it can refuse the public one.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PUSH_STATE_HINT: "The weekly ontology refresh did not reach main; the next run recomputes it, or dispatch ontology-refresh.yml."
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # --literal-pathspecs: `[tracker]`-style names are globs to plain git.
+          cut -c4- "$RUNNER_TEMP/status.txt" | tr '\n' '\0' > "$RUNNER_TEMP/paths.txt"
+          git --literal-pathspecs add --pathspec-from-file="$RUNNER_TEMP/paths.txt" --pathspec-file-nul
+          if git diff --cached --quiet; then
+            echo "::error::the changed files were not staged"
+            exit 1
+          fi
+          git commit -m "chore(ontology): weekly refresh $(date -u +%Y-%m-%d)"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+          bash scripts/ci/push-state.sh ontology-refresh 5 --resolve --all-trackers

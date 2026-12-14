@@ -11,7 +11,7 @@
       "a": "ukraine",
       "b": "ukraine-war",
       "shared": 128,
-      "coverage": 0.228,
+      "coverage": 0.226,
       "examples": [
         "abcnews.com/International/wireStory/russia-launched-massive-overnight-strike-9-ukrainian-cities-135997859",
         "aljazeera.com/amp/news/2026/5/31/ukrainian-drone-attacks-hit-multiple-russian-targets-including-refinery",
@@ -36,7 +36,7 @@
       "a": "gaza-war",
       "b": "israel-palestine",
       "shared": 72,
-      "coverage": 0.166,
+      "coverage": 0.164,
       "examples": [
         "al-monitor.com/originals/2026/08/israeli-fire-kills-five-people-gaza-medics-say",
         "aljazeera.com/features/2026/8/18/palestine-weekly-global-outcry-fails-break-west-bank-siege",
@@ -136,7 +136,7 @@
       "a": "iran-conflict",
       "b": "trump-presidencies",
       "shared": 30,
-      "coverage": 0.04,
+      "coverage": 0.039,
       "examples": [
         "abcnews.go.com/US/wireStory/details-potential-us-iran-deal-begin-emerge-after-133264607",
         "aljazeera.com/news/2026/4/20/us-captures-iranian-ship-touska-amid-mediation-efforts-all-we-know",
@@ -286,7 +286,7 @@
       "a": "hormuz-food-security-crisis",
       "b": "iran-conflict",
       "shared": 18,
-      "coverage": 0.107,
+      "coverage": 0.105,
       "examples": [
         "aljazeera.com/economy/2026/8/12/oil-prices-rise-as-attacks-dent-hopes-for-strait-of-hormuz-reopening",
         "aljazeera.com/news/2026/8/24/trump-administration-announces-global-economic-war-on-iran",
@@ -308,10 +308,35 @@
       ]
     },
     {
+      "a": "saudi-arabia",
+      "b": "yemen-conflict",
+      "shared": 18,
+      "coverage": 0.12,
+      "examples": [
+        "aljazeera.com/news/2026/12/9/saudi-led-coalition-yemeni-government-attack-houthis-after-riyadh-strike",
+        "aljazeera.com/news/2026/7/14/leading-houthi-threatens-siege-on-saudi-arabia-after-yemen-airport-attack",
+        "aljazeera.com/news/2026/7/24/saudis-strike-yemens-houthi-held-hodeida-rebel-media"
+      ],
+      "decision": "applied",
+      "reason": "shared sources only; different domains (governance / conflict)",
+      "writes": [
+        {
+          "tracker": "saudi-arabia",
+          "slug": "yemen-conflict",
+          "relation": "context"
+        },
+        {
+          "tracker": "yemen-conflict",
+          "slug": "saudi-arabia",
+          "relation": "context"
+        }
+      ]
+    },
+    {
       "a": "trump-presidencies",
       "b": "united-states",
       "shared": 18,
-      "coverage": 0.067,
+      "coverage": 0.066,
       "examples": [
         "aljazeera.com/news/2026/4/22/iran-war-whats-happening-on-day-54-as-trump-extends-ceasefire",
         "axios.com/2026/04/15/ice-deportations-us-immigration-trump-biden-2025",
@@ -328,31 +353,6 @@
         {
           "tracker": "united-states",
           "slug": "trump-presidencies",
-          "relation": "context"
-        }
-      ]
-    },
-    {
-      "a": "saudi-arabia",
-      "b": "yemen-conflict",
-      "shared": 17,
-      "coverage": 0.119,
-      "examples": [
-        "aljazeera.com/news/2026/7/14/leading-houthi-threatens-siege-on-saudi-arabia-after-yemen-airport-attack",
-        "aljazeera.com/news/2026/7/24/saudis-strike-yemens-houthi-held-hodeida-rebel-media",
-        "aljazeera.com/news/2026/7/30/saudi-arabia-announces-maritime-defence-alliance-to-secure-vital-waterways"
-      ],
-      "decision": "applied",
-      "reason": "shared sources only; different domains (governance / conflict)",
-      "writes": [
-        {
-          "tracker": "saudi-arabia",
-          "slug": "yemen-conflict",
-          "relation": "context"
-        },
-        {
-          "tracker": "yemen-conflict",
-          "slug": "saudi-arabia",
           "relation": "context"
         }
       ]
@@ -511,7 +511,7 @@
       "a": "russia",
       "b": "ukraine-war",
       "shared": 13,
-      "coverage": 0.14,
+      "coverage": 0.138,
       "examples": [
         "aljazeera.com/news/2026/5/4/russia-and-ukraine-declare-competing-ceasefires",
         "aljazeera.com/news/2026/5/5/russian-attack-kills-five-at-ukraines-naftogaz-gas-facility",
@@ -586,7 +586,7 @@
       "a": "russia",
       "b": "ukraine",
       "shared": 11,
-      "coverage": 0.118,
+      "coverage": 0.117,
       "examples": [
         "aljazeera.com/news/2026/4/25/overnight-russian-attacks-on-ukraine-kill-five-wound-over-30",
         "aljazeera.com/news/2026/5/5/russian-attack-kills-five-at-ukraines-naftogaz-gas-facility",
@@ -761,7 +761,7 @@
       "a": "colombia",
       "b": "peace-processes",
       "shared": 8,
-      "coverage": 0.055,
+      "coverage": 0.054,
       "examples": [
         "aljazeera.com/news/2026/8/8/car-bomb-attack-rattles-colombia-after-inauguration-of-hardline-president",
         "aljazeera.com/news/2026/8/8/de-la-espriella-sworn-in-as-colombia-leader-vows-crackdown-on-armed-groups",
@@ -786,7 +786,7 @@
       "a": "global-recession-risk",
       "b": "united-states",
       "shared": 8,
-      "coverage": 0.03,
+      "coverage": 0.029,
       "examples": [
         "bls.gov/news.release/cpi.nr0.htm",
         "cnbc.com/2026/04/16/stocks-record-highs-iran-war.html",
@@ -836,7 +836,7 @@
       "a": "iran-conflict",
       "b": "yemen-conflict",
       "shared": 8,
-      "coverage": 0.056,
+      "coverage": 0.053,
       "examples": [
         "aljazeera.com/news/2026/8/12/six-killed-in-houthi-attack-on-bab-al-mandeb-ship-yemens-government-says",
         "aljazeera.com/news/2026/8/9/saudi-arabia-says-fire-extinguished-at-aramco-facility-in-jizan",
@@ -861,7 +861,7 @@
       "a": "russian-fuel-crisis",
       "b": "ukraine",
       "shared": 8,
-      "coverage": 0.06,
+      "coverage": 0.058,
       "examples": [
         "kyivindependent.com/ukrainian-drones-reportedly-strike-saratov-oil-refinery-ozon-warehouse",
         "kyivindependent.com/ukrainian-drones-target-moscow-one-of-russias-largest-oil-refineries-in-yaroslavl-sparking-fire-media-reports",
@@ -911,7 +911,7 @@
       "a": "lebanon",
       "b": "peace-processes",
       "shared": 7,
-      "coverage": 0.045,
+      "coverage": 0.044,
       "examples": [
         "aljazeera.com/news/2026/5/8/more-than-a-dozen-reported-killed-in-israeli-attacks-on-south-lebanon",
         "aljazeera.com/news/2026/6/4/israel-and-lebanon-agree-to-conditional-ceasefire",
@@ -1086,7 +1086,7 @@
       "a": "colombia",
       "b": "colombia-earthquake-2026",
       "shared": 6,
-      "coverage": 0.046,
+      "coverage": 0.045,
       "examples": [
         "cnn.com/2026/08/12/americas/colombia-earthquake-aid-delay-intl-latam",
         "elfinanciero.com.mx/mundo/2026/08/24/de-la-espriella-inicia-reconstruccion-tras-terremoto-en-colombia-daran-hasta-800-mil-pesos-a-familias",
@@ -1211,7 +1211,7 @@
       "a": "russian-fuel-crisis",
       "b": "ukraine-war",
       "shared": 6,
-      "coverage": 0.045,
+      "coverage": 0.043,
       "examples": [
         "euromaidanpress.com/2026/08/30/ukraine-strikes-russias-second-largest-oil-refinery-again",
         "kyivindependent.com/ukrainian-drones-reportedly-strike-oil-terminal-in-russias-novorossiysk",
@@ -1311,7 +1311,7 @@
       "a": "afghanistan-pakistan-war",
       "b": "united-states",
       "shared": 5,
-      "coverage": 0.019,
+      "coverage": 0.018,
       "examples": [
         "aljazeera.com/news/2026/4/21/us-and-iran-exchange-threats-as-fragile-ceasefire-set-to-expire",
         "cnbc.com/2026/04/11/us-iran-talks-set-to-begin-in-islamabad-after-delegations-arrive.html",
@@ -1361,7 +1361,7 @@
       "a": "cuba-crises",
       "b": "usa-latam-interventions",
       "shared": 5,
-      "coverage": 0.077,
+      "coverage": 0.076,
       "examples": [
         "aljazeera.com/news/2026/7/10/cuba-suffers-second-island-wide-blackout-in-a-week-amid-trump-fuel-blockade",
         "aljazeera.com/news/2026/7/14/cubas-power-grid-collapses-again-triggering-third-blackout-in-10-days",
@@ -1511,7 +1511,7 @@
       "a": "iran-conflict",
       "b": "lebanon",
       "shared": 5,
-      "coverage": 0.032,
+      "coverage": 0.031,
       "examples": [
         "aljazeera.com/news/2026/5/28/israel-intensifies-attacks-on-southern-lebanon-killing-at-least-16-people",
         "bloomberg.com/news/articles/2026-05-15/israel-lebanon-extend-ceasefire-45-days-after-washington-talks",
