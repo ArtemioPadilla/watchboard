@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T22:17:40.509Z",
+  "lastPruned": "2026-12-14T22:31:28.263Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -112202,6 +112202,120 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.79)",
       "confidence": 0.7915,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T22:31:28.114Z",
+      "candidate": {
+        "title": "Judge throws out charges accusing former FBI director James Comey of leaking sensitive information - CNN",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQeVptZVRISml5a0VxM1g2a1ZRcmlhY1Q3N3FJVUFXenhGUzV2QV96ZlR2aUN0bVI5dGJZbmN3a2hDVDNWTzlNSWJfVTdfdEtCUVIxMUt5aS1TckVBM01feFBDVFpXaVY4dGRhbzdXcmc0M0lHM200VTVSRE54Q21pa29hS1JJSzlaQ1RmM2ZLX0U?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T21:00:39.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T22:31:28.116Z",
+      "candidate": {
+        "title": "Former Israeli Ministers Stand Against the New Government. They Claim Eisenkot is Undermining the Iran War. - Yahoo",
+        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQVdveTZySXBjZ0lwbmFkMjZETkJFVGM5anVqdElYeGdSN2hOZVd0NERwdi1CVnlRd1U0azNJbldYdHNZR2FiY0FrRjBpYTlNaUtMcGRpZHV0eXBMSVlicG1WZEhRaDdyd004YWxTZ1c1QmNzRC1XYlZNU3IzVjdBOVdfYVd4VHVBN0doVS04eFczRDhkSEFaWmxBbw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T16:00:15.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.32,
+          "lon": 48.67,
+          "place": "Iran",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched iran-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T22:31:28.118Z",
+      "candidate": {
+        "title": "Dario Amodei says none of Anthropic's AI models are 'too dangerous or too unpredictable' to release - Yahoo Tech",
+        "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQY2hEZHBrT3hURWlBWlVENmlESlp1NTdnV3pvTm0tekNYa2dlNEtyWnpGYm85aHpqWGZ4SE14bFpxUlFIVkxoSldxZlBfZFk5SW1JakwtWUx0ZGpGZTAxU0d1b0dpUVRXSGFfSTVsUF9WWmdqTm5UMG1mR1gwWnRCRkNrRlFxYWdBUERUakFfRERjVmtUOENfdG1pR210UkhyZ1ZscjNCbDVKSjlIcC1iZTlnZzhvY3VmMGcyUWJZVWRUNkhXUFdteTh1QTdHZ2EyeTBqNWVXVGJzaHZncXRXZmtQYWNUN3FDWEhRRkxYZ1U?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T16:20:19.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T22:31:28.119Z",
+      "candidate": {
+        "title": "Eisenkot investigará las fallas que propiciaron el ataque de Hamas - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOM3B1RDJyZGhxaUJCX2ViWWFtOWZURUJhWG5kY29fci1vQVVFOHE2UXVNX3FrNUdwbmlTNXlPX0NNbU45R19HcWRTekdhVDFEa005VUhma2ZmOW5GYkJ5TUhXSXRGMTY2ZDI2Z2xsRUZzYzAzU0RhNG1rVkFJVWo3RV9XdVFMbUpBYmNFMFlNRVZUOW9BVl9Eckp0d29pUjJXWnhiUmR3a24yT2MtdnVRdmd2b2pURFZfM3c?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T13:44:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched gaza-war on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T22:31:28.119Z",
+      "candidate": {
+        "title": "Birds, rivers to feature on new euro banknotes after makeover reut.rs/4g602TO",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ny3rkp7v2q",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T22:25:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched european-union on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T22:31:28.120Z",
+      "candidate": {
+        "title": "US and India announce trade deal at G20 summit https://aje.news/y1ae71",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4nyeqluon2h",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-14T22:30:06.151Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
       "model": null,
       "scanType": "light"
     }
