@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T17:56:47.623Z",
+  "lastPruned": "2026-12-14T18:20:55.118Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -105049,6 +105049,285 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-14T18:20:55.048Z",
+      "candidate": {
+        "title": "In the absence of answers, rumours swirl over deadly Serbian explosion",
+        "url": "https://www.bbc.co.uk/news/articles/cm702ly4n49eo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-14T17:55:28.000Z",
+        "matchedTracker": "papua-riots-2026",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:20:55.049Z",
+      "candidate": {
+        "title": "Supreme Court rebuffs challenge to laws requiring Ten Commandments in public schools - NBC News",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRVhxVW1Nd0h1YkRUM3lKVkxIdVhoalk5bFBXU0ZfVlNCUVlueDJxWjRZM192eVU0WklnS1VqMUJCVXZCbzRwamU2YmhhS1VfYzkzRjRIbGRwNjh4XzJLN2hoN2RGQ0JXSU9SMTBTa25UTzlSaDFNaDVXb0tNSWpOTFRLeEVnZHZlQjFKa2hKTkZsWHkxSTJWaEh4cnhUaWprUmxnTlNTb1dTaUUzUC04TWtKZ3FxaERYRHJ6WjhYM2VSdw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T16:00:47.000Z",
+        "matchedTracker": "united-states",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:20:55.051Z",
+      "candidate": {
+        "title": "Billionaire Warren Buffett’s will sets aside money for all the longtime employees at his HQ - AP News",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQeXJmU1RwZjF1V2hHcEhYMnZNRl81eHptd002RlhUWlhFbUFhaDk3TFI4cHp2VjZuOFNON0NfTmFiUkhMTU1oQ2otMVVqSTZLOFRXUXB2QzBSaXNVajlPcXpPMDdCUXZIOU11VF9zbTZEMzN2cWk3Wk5DMjdlSzFsekxjcXJsX2FZTEdudGVsX2JHNHF4dC1UVnhpUU41dnNOeHR5Q2dwVFh5eG5nWXRQc0pYanI0aXFQaXAyZlc1dG0?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T17:15:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:20:55.052Z",
+      "candidate": {
+        "title": "Exclusive | Journey drummer Deen Castronovo suffered 'cardiac arrest' before sudden death at 62 - Page Six",
+        "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQTHhERk5qa0FqYm1ySmYxXzBMbEM2ZFI4V2U4cjhiWklLZUhBY2U4LWpremZDRmQ5LURSdU5qbDJWTC1qTVotOTd1cUM1eTl0LTBiTW5rd2lpREJQNFBpZkFUczM2S0ZqZ0U5RVR3ekNZeVZRRWFRY0tNQ3c0QjEwd2pRU2Z0cVdfTUc3Y3B3cDBrSGxhQTFNcW9mN2tpYmpaQlVKZmZkSm84RUhIODR2cDVuNnBVdHJuOHFHVlgtSlVWZWU2Q19N?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T16:01:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched papua-riots-2026 on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:20:55.054Z",
+      "candidate": {
+        "title": "ASF no tiene tiempos políticos, dice Rosa Icela sobre Samuel - Reforma",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQS0hMOE1BMTRYT2NRMWpwWG5oZU1XU1NWV0JKNXFmVFM5b3ljQ2gyQy1iWXFqV0hMNGVDOVJIZFotM1Q1OTNlcHA4ekdFMV8xUzV3SDVGdmFuYmxUMjFsSHdsN2ZueWt3VHAzWlJfZ2JaYmdvc3lELXVsQ0tkV3RZR19VSTdIVnMtVVFzdnQtUk5KVVJOR0lpUA?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T15:03:12.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:20:55.055Z",
+      "candidate": {
+        "title": "Gobierno federal da seguimiento a 79 mexicanos reclutados para la guerra entre Rusia y Ucrania - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNN2FtSkR3RXo1SVF3ZW1DUjFtcGw5N3BTQzRzMHMtZjMzbzFJNjJid0UzUWxWdmRFbm9aSDd0M3N3WGJFTHBOZTVRbXg0cFhSTjRCeE9lU1d0NUxJQzRZV25BMnF2bU1ndzRZZUdwWmpXVTR6LW1zdVlaZkNuaU5pLVV6N3g4em9fcTR3ZzVJQzJIQUJOamFHd01wNXBzYkhCZjJNZzBsTzBzZGt2bFM2bEVfb0dEdms5ckk3YnhvMTFQT3F0cEZTV1BFeC01UmZKZ3NBSGlLa0dtbml6TXhUNDlPSQ?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T14:45:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched russia on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:20:55.056Z",
+      "candidate": {
+        "title": "Jitomate llega a 100 pesos el kilo: ¿Cuál es el plan de Sheinbaum para bajar su precio? - El Financiero",
+        "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPOXhieWdpZFo4Zi1lZDhCZTRjM0RIT3czWmhQRmxkMk9jYjIxWlpudDJURjdfcWtkTEo3TkxWYXV0UVVyNVZJVEdfYURZRGxRR0dqa1RlTUs2dUREZUZicmV0Zy1McFBxck5DdDY3SmRoODRRU0htOXk4T2JDdHpZSnNQSFBXaWhRamZOLW5Fd1FEZzAxN2pQXzEtOXd1czBaS0ZJaDRqYWNGdGZLTTdfQktRajVFbnE4VlVPT3lwWm1xZGltTTRXSDdTbVIyUG9HNjl3?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T15:51:57.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:20:55.057Z",
+      "candidate": {
+        "title": "Se aproxima Gran Masa de Aire Frío a México; junto al Frente Frío 12, azotarán con heladas de -10 grados, lluvias granizadas y fuertes ráfagas de viento de hasta 60 km/h - vanguardia.com.mx",
+        "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxNTTc5M0cydjRDVjIwSmZlbmNLRW1kNHIxbE9Ha3pzeEtKajZ3NU9YU0paaWNsZWk0a215WlRMbWpod0tKdXh0VXpFMjFObkFJSndiRmxrUFJENFo2XzFBTW5ITGtKQnZoWlB0cm9sZUx1azZpUDBtSExWRXdjOHZfM0R4bHFxT0IzQ0ZWZmZoMjF4RS02RktOMzhvdTQ3RXRBNkZMN196RUtrSEVsVHlOckthQzlLcENmMWFEckRROVpFdVJtdktHUVR2WEE1MUtiR1JkVlduVlppamhFMHdmOGRDTF9GenEwMGhmMzFSaDF0YnlzUXNaaktTZEM3clh3LTZXU3lEeGtBeWR1ZTZCbm9HWXlhRUx6Y3JXdGxORnA?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T12:49:27.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 23.6,
+          "lon": -102.6,
+          "place": "Mexico",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:20:55.059Z",
+      "candidate": {
+        "title": "Se cayó WhatsApp, Instagram y Facebook: usuarios reportan fallas en Colombia y otros países - Infobae",
+        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPbk04Z0dGY082WDAtYzhqS1RvdE1WOGNNT2tfUllCWDV3SUVLcDRTMUQ1cmJhUzdhTGhnVzVKelRJNkZTQzVwWXBwTWJNZEhTajNUVmhqeF9JcWJzX3lEb3dSQUd0a3Z1UENQVUxPbndtVndHUFVsY1RIRmlqX1V6V0dpNE1Vb2g3SWd6YWVjdjEyRnNzNTJvZmZSNTJCYVB2cGo5elB2dHAzRkxxMWV6NDRUWUxpWXdvZERyeGFFTmZvb1dpTGFaZ3dLdG9XRXM?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T05:40:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 4.6,
+          "lon": -74.3,
+          "place": "Colombia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched colombia-earthquake-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:20:55.060Z",
+      "candidate": {
+        "title": "Apollo's Athene reveals data breach as AI-fuelled hacks surge reut.rs/4BBDy5C",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nk4vguw423",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T18:15:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ceuta-schengen-crisis on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:20:55.062Z",
+      "candidate": {
+        "title": "France seeks UN vote this week on reduced Lebanon peacekeeper role, diplomats say reut.rs/4Btuj7h",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4njtwipo32o",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T18:10:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 46.2,
+          "lon": 2.2,
+          "place": "France",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched france on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:20:55.063Z",
+      "candidate": {
+        "title": "US Supreme Court turns down Apple Watch import ban case reut.rs/4u3mSS4",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4njktp2gv24",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T18:05:04.000Z",
+        "matchedTracker": "united-states",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:20:55.064Z",
+      "candidate": {
+        "title": "Stellantis to cut production at nine North American plants in early 2027 reut.rs/3WsBqy3",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4njd6kwnl2g",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T18:00:47.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched cancer-breakthroughs on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:20:55.065Z",
+      "candidate": {
+        "title": "Mississippi's sole surviving home designed by Frank Lloyd Wright is set to open to the public for the first time.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4njc5yxwh2a",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-14T18:00:13.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T18:20:55.066Z",
+      "candidate": {
+        "title": "UK’s Metropolitan Police arrest senior officers amid corruption probe https://aje.news/0kj7g2",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4njbxwhdb2l",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-14T18:00:06.899Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched brazil on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
