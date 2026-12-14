@@ -35,6 +35,8 @@ export interface CorpusEvent {
   /** Path relative to the repo root, e.g. trackers/x/data/events/2026-05-02.json. */
   file: string;
   origin: 'partition' | 'timeline';
+  /** The event's `happening` id (ON-06), when it has one. */
+  happening?: string;
 }
 
 export interface CorpusTracker {
@@ -142,6 +144,7 @@ function asEvent(raw: any, tracker: string, file: string, origin: CorpusEvent['o
     sources: Array.isArray(raw.sources) ? raw.sources.filter((s: unknown) => s && typeof s === 'object') : [],
     file,
     origin,
+    ...(typeof raw.happening === 'string' ? { happening: raw.happening } : {}),
   };
 }
 

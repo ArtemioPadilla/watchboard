@@ -1,6 +1,6 @@
 # Ontología de trackers y eventos — plan detallado
 
-**Fecha:** 2026-12-09 · **Estado:** aprobada el 2026-12-09 con las decisiones O1, O2, O4, O5 y O6 del dueño (§11); O3 decidida el 2026-12-14 (vocabulario propio alineado con PLOVER). ON-01 a ON-05 implementados · **Actualiza:** [2026-04-22-knowledge-graph-design.md](2026-04-22-knowledge-graph-design.md), aprobada en abril y nunca implementada.
+**Fecha:** 2026-12-09 · **Estado:** aprobada el 2026-12-09 con las decisiones O1, O2, O4, O5 y O6 del dueño (§11); O3 decidida el 2026-12-14 (vocabulario propio alineado con PLOVER). ON-01 a ON-06 implementados (ON-06 por debajo de su meta de cobertura, ver §6.3) · **Actualiza:** [2026-04-22-knowledge-graph-design.md](2026-04-22-knowledge-graph-design.md), aprobada en abril y nunca implementada.
 
 ## 1. Resumen
 
@@ -177,6 +177,14 @@ El dueño decidió O3 el 2026-12-14: vocabulario propio de ~20 tipos alineado co
 3. **Canónico**: el suceso toma la fecha más temprana bien soportada, la unión de fuentes (con tier de la tabla fija) y el título de la copia con mejor fuente. Cada evento local guarda `happening: "hp_…"` y conserva su propio título y detalle.
 4. **En la ingesta**: antes de escribir un evento, el agente recibe los sucesos de las últimas 72 h de los trackers vecinos. Si el hecho ya existe, enlaza (`happening`) y solo escribe lo específico de su tracker. Es el cambio que más cuota ahorra.
 5. **Lint**: regla nueva `duplicate-happening` en `event-lint.ts`: un evento nuevo que comparte artículo con otro tracker y no enlaza el suceso es un aviso; tras dos semanas, error.
+
+**Hecho en ON-06** (`scripts/ontology/build-happenings.ts`, reglas en `scripts/ontology/lib/happenings.ts`), medido sobre main del 2026-12-14:
+
+- **Candidatos**: eventos de dos trackers que citan el mismo artículo (`articleKey` de ON-02) a ±2 días. Un artículo citado por más de 6 eventos es un resumen (el parte diario de la ONU, el de ISW) y no cuenta.
+- **Confirmación**: los títulos tienen que coincidir (`titleOverlap` de #413): solapamiento ≥ 0.6 con ≥ 3 palabras comunes, o ≥ 0.5 con ≥ 4 el mismo día, o ≥ 0.4 con ≥ 4 y un actor (persona, organización o grupo armado) en los dos títulos, el mismo día. Las entidades solas **no** sirven de segunda señal: dos eventos de Gaza del mismo día que citan un mismo resumen comparten Israel, Hamás y Gaza y cuentan hechos distintos (Jaccard 0.4–0.7 en pares falsos). Ningún suceso junta dos eventos del mismo tracker ni pasa de 2 días.
+- **Resultado**: 236 sucesos con 509 eventos. El campo `happening` (O1) se escribió en esos 509 eventos de 449 archivos por empalme (`json-splice`): cada archivo cambia solo en la coma y la línea nuevas, y un archivo cuyo empalme no se puede probar igual al JSON esperado no se escribe. `ontology/happenings/{YYYY-MM}.json` guarda cada suceso (fecha más temprana, título de la copia con mejor tier, miembros, unión de fuentes, artículos que los unieron); `ontology/happenings/audit.json` lista los 597 pares con una sola señal, los 13 conflictos y los rechazados; `ontology/happenings/overrides.json` rechaza un par para siempre; `--revert` quita todos los campos y archivos generados. La métrica va a `public/_metrics/happenings.json` (el panel de `/metrics/` es de otro PR).
+- **Precisión**: 0 agrupaciones falsas en 100 sucesos revisados a mano (`ontology/happenings/sample-checked.json`). La primera revisión encontró una (una amenaza del 7 de mayo agrupada con el colapso de la tregua del 8); quedó rechazada en `overrides.json` y la muestra se volvió a sacar.
+- **Cobertura: 30.6 % de los eventos duplicados, no el ≥ 90 % de §8.** La cifra de §2 cambió con los datos (hoy 2 183 eventos con la definición simple de URL, 1 662 con `articleKey`), y casi un cuarto de esos 1 662 no puede agruparse con estas reglas: 129 no tienen fecha de día y unos 270 solo comparten el artículo con eventos a más de 2 días. De los 1 263 restantes, la mayoría de los pares citan un mismo resumen y cuentan hechos distintos. "≥ 90 %" y "0 agrupaciones falsas" no se pueden cumplir a la vez con artículo + título + entidades; se priorizó la precisión (O5 publica sin revisión). Subir la cobertura sin perder precisión pide comparar el detalle de los eventos o que el modelo enlace el suceso al escribir (ON-07).
 
 ## 7. Cómo se usa
 
