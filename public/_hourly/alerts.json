@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-14T20:32:06.947Z",
+  "generated": "2026-12-14T20:43:15.474Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261214204315-bsky-app-profile-reuters-com-post-3n4nsezebb22s",
+      "timestamp": "2026-12-14T20:43:15.300Z",
+      "tracker": "brazil",
+      "title": "Raoni Metuktire, the Indigenous chief from Brazil's Amazon who became globally known for his environmental campaigning in the 1980s with musician Sting at his side, died after a battle with cancer, Brazil's government confirmed reut.rs/4jIF4wz",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4nsezebb22s",
+      "source": "bsky:reuters.com",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "light",
+      "geo": {
+        "lat": -14.2,
+        "lon": -51.9,
+        "place": "Brazil",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261214203206-bsky-app-profile-reuters-com-post-3n4nrf6ww5w2o",
       "timestamp": "2026-12-14T20:32:06.788Z",
@@ -979,21 +999,6 @@
       "severity": "elevated",
       "decision": "update",
       "feedOrigin": "bluesky",
-      "scanType": "heavy",
-      "resolved": true
-    },
-    {
-      "id": "20261214005043-news-google-com-rss-articles-CBMi-AFBVV95cUxPa2tuM3FfbGxqMEx",
-      "timestamp": "2026-12-14T00:50:43.888Z",
-      "tracker": "israel-palestine",
-      "title": "Israel arrests nine during removal of illegal West Bank outpost - Haaretz",
-      "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPa2tuM3FfbGxqMExYRnBjQ0FWMXhVU1dDOHo2aS1jWlBhUzA2ZHZnOXBsN3J4MjlOZ2FXS0lMT1FwLUc3TlpyV21rdm94T2hGT3JVWHJmWXkwN1VCZ0tHNUF3ODM0Z3FVVGk3TnBScC1RRVp2YWdVQ2UwNVVtNU42c04yeEJiTDBiM3NRNzVmQXl6N1ZWcVNzVHM5RkRIRld6MzZqZWRMU196ekVSSmplZVcyRFVLRElwT0dKazFHZVpjUzdiaHA0T2U1OGR2RUdrU0wyS29BQjctc1pWM0ZBeTR5QTZ3SUd5MkZYdDlrVlhfZi1RX0R2eQ?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "source": "",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
       "scanType": "heavy",
       "resolved": true
     }
