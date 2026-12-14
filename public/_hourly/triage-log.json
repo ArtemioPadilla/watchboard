@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T01:09:19.637Z",
+  "lastPruned": "2026-12-14T01:36:12.545Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -86958,6 +86958,177 @@
       "confidence": 0.6,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-14T01:36:12.486Z",
+      "candidate": {
+        "title": "Trump set to meet with new Israeli PM Gadi Eisenkot - NBC News",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQZUN4c3RtY3BZa0VsSG1VbkFud2FwQVNROTFfY1VwSy1ZQUxrWGQ4cFFORElKblhfenRSREg4TjcwUUhuY2YzZzBPY0JWLUZkZjBxRlpDSU5WTlZua0Z4NjFpeHZkSVp4MWxUWElSak54UWthbXZBMmhnOW04LWEyWWZVdkh5NGUwMFdPQVE2RjFzS3F1a3NoY1dYT3JPQUV4bS12allMMll1Y2tR?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T21:37:56.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T01:36:12.488Z",
+      "candidate": {
+        "title": "Man killed, suspect flees after shooting at Indiana shopping mall prompts university lockdown - AP News",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNVkExYkJZTVBwSFl6aHZNWWloZEtsNE80NmtWdXdOcWIxUzhZREF3TFp1U3pRSWRiNHlvVWE3LVlDeFpqRFd5VGttdnFLaGVhbWtteUJMMGhUWFJ4Zk01MzBWX1hpeGE4ODJqVWJld0NET3ZRYmMyMmtYT19HU0JteWN0VkxoNFVXQ2JmRy1WeGRVODdfNm1JTy1WNTZIQ1F0?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T23:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 39.79,
+          "lon": -86.13,
+          "place": "Indiana",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T01:36:12.491Z",
+      "candidate": {
+        "title": "Judge Orders Trump Administration to Keep Operating D.C. Golf Course - WSJ",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPZS0xeElfX3ZMRFBHdjR5RTdvZW9melYtQWdKN0NCeHdOZENXVnJuQlEwQU9jSl9ZengzSjZLdmlhOGJReHVyRXFRQ3pEdzNGT3VHSW5WSHRzUmE3emtfTGJ2aURNbVB3ODdoaV9hV3gtekVtMzhSbk5ZR2ZpT2NERkUyZFpFVWVkTEY2cjd4ak9Qb1NoWGt1RWc2dU1xYnR6c3MwZE1DeW5Tb21S?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-13T17:02:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched trump-presidencies on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T01:36:12.493Z",
+      "candidate": {
+        "title": "Cae “El Güero Loco”, líder de una célula del CJNG en Michoacán buscado por el FBI - Infobae",
+        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPQnFoREVVeUdNcU13M1d2R1d2enlEay1XajhqcmI1MHp5MlNEY3ZTSEdhZ0lydGc5NGxXNTdQNjFKMmt4aVk3SGh1Y1dKSTRSbkZnQ1pJTDdZNURKcjJNZXNLT0k5RGw4UUpxVWhUVndBcGQzYXUwYWpUQTJRS0tuM1plS0N6RzZCTExuNWxxZjBpSFNDR2JQR3I2R1h2N0g0WFVJUG1UdHJCNERKaFVfSEQxZFAzblF6NUNOU2paMEMxdDB0MUlhWNIB4wFBVV95cUxQZHVWUzNveHlicWZJUEI2bndyZEtBZUlpbHhiS2RBTXRxU1JNYmxIck1UWlVTMlRXeDFQV05EaXpNSFVvcGRTVkprUllRaG9kaHZPR1BqSjNFdnlUZ0huRzZodkhleU5kckozNVBYZTJQU0pqY055OFR4NFZqa3hGd2ZraFBnOExsaHJRamJTbTJ0eUI3MFRyWFpVZi1JdzZQcGZuUVl1VHlUQ0Z0eGRtQW1WRlN4bW5jUnF2NFhNZkdaQ0FVTHl2Uzh3NG91UDhidklxQzUwWVFQejZQTHk3ZzFBcw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T19:25:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 19.706,
+          "lon": -101.195,
+          "place": "Michoacán",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mencho-cjng on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T01:36:12.494Z",
+      "candidate": {
+        "title": "Hallan camioneta de sicarios tras triple ejecución en Villa Juárez🎦 - Tiempo La Noticia Digital",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQWjhqM05obVg1MXlrdWp0NzdlU01SRnRMcjV0TFByVFBlTWsxSVd1VnU5eVcxSGVSSVd5cWhfeWpRbUF3NHB6bnJJWTRIQWhidkpRY1dSSVRwWGZoMTRES25rd2JCV0JZMlZnZFBmd19rSjlEZ1huTEROMjlvWGthWktZUWhydFBhd2s2aXplOXZENHpIampmRXhJZ1IwLTdG?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T23:37:21.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched digital-inclusion on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T01:36:12.495Z",
+      "candidate": {
+        "title": "Muere Deen Castronovo, histórico baterista y vocalista de Journey, a los 62 años - Sin Embargo",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOVXAyUDhJdExtRHF3Qk1vcUFtZGdJSElaQmNWZnl1bml0a2xudGcwQ0hWc2ZsRGNSZS1vRkVPUERLLTVGODVOV05zdGVoZXNna0NoNHdrWS0wcXp3d203c294bkoxZkhNcE5VT3pLbnhLZll3Tk9rVXRsWUxDTGR0TlBxZlFXRERwOFpobnlVUXZPQ1VvNF9HcnV5WGJjb0dMWEpRWlgzYjNYdkRaa2xSbEkycw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T23:11:57.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched cuba-crises on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T01:36:12.498Z",
+      "candidate": {
+        "title": "Dollar firms as traders await slew of key central bank decisions reut.rs/4kalFEZ",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4lrxwzrkv26",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T01:30:14.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T01:36:12.499Z",
+      "candidate": {
+        "title": "Earthquake in northwest China kills 14, state media reports reut.rs/3WlPkC2",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4lqtx4mbo27",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T01:10:06.000Z",
+        "matchedTracker": "china-tech-revolution",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T01:36:12.501Z",
+      "candidate": {
+        "title": "The Democratic National Committee said the 'diverse city' would represent the 'broad coalition' it hopes to build https://aje.news/boydoh",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4lrxo6abb2h",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-14T01:30:05.372Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched cdmx on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
