@@ -1,0 +1,81 @@
+name: Serve the decision model
+description: >-
+  Installs strands-decider with CPU-only torch, starts a Strands Decider server
+  in the background on the runner and waits until it has answered one real
+  request. Used by decider-shadow.yml and by the heavy scan's prefilter
+  (docs/proposals/decision-models.md). No API key, no quota.
+
+# The defaults are the pins decider-shadow.yml passes explicitly
+# (tests/ci/decider-workflows.test.ts keeps the two equal): the heavy scan's
+# gate only trusts shadow numbers measured on the same model and revision.
+inputs:
+  model:
+    description: Hugging Face model id
+    default: StrandsAgents/strands-decider-E2B-gemma4-v2-2611
+  revision:
+    description: Pinned model revision (a commit of the model repo)
+    default: eca68159a790d1e7ff93559d166dc3fbe24d5975
+  version:
+    description: strands-decider package version
+    default: '0.4.0'
+  port:
+    description: Local port
+    default: '8011'
+  ready-timeout-seconds:
+    description: How long to wait for GET /health (install, download and load)
+    default: '600'
+
+outputs:
+  url:
+    description: Base URL of the running server
+    value: ${{ steps.serve.outputs.url }}
+  model:
+    description: The model it serves
+    value: ${{ inputs.model }}
+  revision:
+    description: The revision it serves
+    value: ${{ inputs.revision }}
+
+runs:
+  using: composite
+  steps:
+    # Pinned Python: ubuntu-latest moves to a new image (and Python) without
+    # notice, and torch/strands-decider wheels lag new Python releases.
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    # CPU-only torch: the default wheel pulls ~5 GB of CUDA libraries the
+    # runner cannot use. Measured: 1.1 GB, ~25 s.
+    - name: Install strands-decider (CPU)
+      shell: bash
+      env:
+        STRANDS_DECIDER_VERSION: ${{ inputs.version }}
+        # No wheel cache: it would keep a second 1.1 GB copy of torch on a
+        # disk that has to hold 9.6 GB of weights.
+        PIP_NO_CACHE_DIR: '1'
+      run: |
+        python -m venv "$HOME/.decider"
+        "$HOME/.decider/bin/pip" install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision
+        "$HOME/.decider/bin/pip" install -q "strands-decider==${STRANDS_DECIDER_VERSION}"
+
+    # bf16 on CPU: in fp32 the E2B model does not fit in the runner's 16 GB.
+    # Measured on 4 vCPU / 15 GB: peak 6.0 GB, 13 s to load from disk; the
+    # first forward pass then takes 15-35 s, which wait-ready.sh absorbs in
+    # one warm-up request instead of in every readiness probe.
+    - name: Start the model server and wait for it
+      id: serve
+      shell: bash
+      env:
+        DECIDER_MODEL: ${{ inputs.model }}
+        DECIDER_REVISION: ${{ inputs.revision }}
+        DECIDER_PORT: ${{ inputs.port }}
+        DECIDER_READY_TIMEOUT_S: ${{ inputs.ready-timeout-seconds }}
+      run: |
+        log="$RUNNER_TEMP/decider-serve.log"
+        nohup "$HOME/.decider/bin/strands-decider" serve "$DECIDER_MODEL" \
+          --revision "$DECIDER_REVISION" --port "$DECIDER_PORT" --device cpu --dtype bfloat16 \
+          > "$log" 2>&1 &
+        DECIDER_PID=$! DECIDER_LOG="$log" DECIDER_URL="http://127.0.0.1:${DECIDER_PORT}" \
+          bash "$GITHUB_ACTION_PATH/wait-ready.sh"
+        echo "url=http://127.0.0.1:${DECIDER_PORT}" >> "$GITHUB_OUTPUT"
