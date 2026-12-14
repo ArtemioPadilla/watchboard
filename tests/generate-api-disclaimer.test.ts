@@ -25,7 +25,7 @@ describe('public API disclaimer', () => {
     mkdirSync(join(data, 'events'), { recursive: true });
     writeFileSync(join(dir, 'trackers', 'test-tracker', 'tracker.json'), JSON.stringify({
       slug: 'test-tracker', name: 'Test Tracker', shortName: 'Test', description: 'd', status: 'active',
-      startDate: '2026-01-01', sections: ['timeline'],
+      startDate: '2026-01-01', sections: ['timeline'], topics: ['armed-conflict', 'diplomacy'],
     }));
     writeFileSync(join(data, 'meta.json'), JSON.stringify({ heroHeadline: 'Headline', breaking: true, lastUpdated: '2026-12-07T00:00:00Z' }));
     writeFileSync(join(data, 'kpis.json'), '[]');
@@ -54,5 +54,9 @@ describe('public API disclaimer', () => {
     const trackers = JSON.parse(readFileSync(join(dir, 'public', 'api', 'v1', 'trackers.json'), 'utf8'));
     expect(trackers.count).toBe(1);
     expect(trackers.trackers[0].slug).toBe('test-tracker');
+    // ON-03: the topic vocabulary ids ride along in the index and the per-tracker file.
+    expect(trackers.trackers[0].topics).toEqual(['armed-conflict', 'diplomacy']);
+    const one = JSON.parse(readFileSync(join(dir, 'public', 'api', 'v1', 'trackers', 'test-tracker.json'), 'utf8'));
+    expect(one.config.topics).toEqual(['armed-conflict', 'diplomacy']);
   }, 60_000);
 });

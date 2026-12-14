@@ -63,6 +63,8 @@ interface TrackerConfig {
   region?: string;
   country?: string;
   tags?: string[];
+  /** Topic vocabulary ids (ontology/topics.json, ON-03). */
+  topics?: string[];
   startDate: string;
   endDate?: string;
   eraLabel?: string;
@@ -252,6 +254,7 @@ function generate(): void {
     status: string;
     temporal?: string;
     tags?: string[];
+    topics?: string[];
     startDate: string;
     endDate?: string;
     lastUpdated?: string;
@@ -314,6 +317,7 @@ function generate(): void {
         status: config.status,
         temporal: config.temporal,
         tags: config.tags,
+        topics: config.topics,
         startDate: config.startDate,
         endDate: config.endDate,
         series: config.series,
@@ -353,6 +357,7 @@ function generate(): void {
       status: config.status,
       temporal: config.temporal,
       tags: config.tags,
+      topics: config.topics,
       startDate: config.startDate,
       endDate: config.endDate,
       lastUpdated: meta.lastUpdated ?? undefined,
