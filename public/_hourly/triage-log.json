@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T12:27:10.494Z",
+  "lastPruned": "2026-12-14T12:51:05.390Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -97868,6 +97868,286 @@
       "decision": "discard",
       "reason": "low score (0.24)",
       "confidence": 0.23616666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T12:51:05.330Z",
+      "candidate": {
+        "title": "Six soldiers killed and nine injured in drone attacks in Colombia, army says",
+        "url": "https://www.bbc.co.uk/news/articles/cjy5xz7y7y0do?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-14T12:38:03.000Z",
+        "matchedTracker": "colombia-earthquake-2026",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 4.6,
+          "lon": -74.3,
+          "place": "Colombia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T12:51:05.331Z",
+      "candidate": {
+        "title": "Russia likely to step up hybrid warfare against Europe, UK armed forces chief warns",
+        "url": "https://www.bbc.co.uk/news/articles/c6zxvz1k5rneo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-14T12:36:25.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched russia on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T12:51:05.333Z",
+      "candidate": {
+        "title": "Most of you called the Galaxy S27 Ultra's new back ugly, and I voted the same way - PhoneArena",
+        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOejFZdjVmU3RmU3dIbXNzS1I5OUVESlNvYWFEbkdqQXhwMVV4TXAtQmhudVJKV3c1enJrRHVoMUZIZXJWdmwxNzdwVGJGdlNrM1ZpUWhLNE1ILVJpR2ZEUjdtM0xvTU5FeUs2Yms0Tl9DVVEyZ3pTbHduQ2dQLS1aOWRLNDIyWHJ5cDlNaE4wZEZhZU1YOWlsTElaR0EzVDZkdF8xLUp0MXk5aGRUaEhKTWZjRVM4OUJCWFNVWQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T03:10:55.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T12:51:05.334Z",
+      "candidate": {
+        "title": "Xbox walks back profanity suspensions over GTA 6 achievement - The Verge",
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPYll4QVpmLUQxdmlXcGg4YlFXRllDYU0zRW5uX3FJOWxkckY5N3BOaDJSS1ZkeHpybjVPNUhSRVBUMC1iMEZKN0l3UVVoQzdYeFcwUXFUeUZod0oxdUtnRXpnNVhHc3pNOTlwaXY2c08yOFdZdFVQVm5BcGsxVWo1eU5tMnFvb2ZiZXNMMkhB?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T10:36:50.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched papua-riots-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T12:51:05.335Z",
+      "candidate": {
+        "title": "Taylor Swift Sends Message After Chiefs’ Loss vs. Bengals Amid Major Personal News - Yahoo",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQY2FNY1JKZ1V6dTNiY0R2ZXJyY2s0MV9fWFR2OUY4dzUxOWYwcnlMVWk4NHpjTmRXc1g1b1dFMWREenFnQnlOQUs3SXFOQURVY1Vpc3o5b0U1LTZCTDFGVDlHa1E2SDZHczJwejlxWjBQT0stOFRqdWpyRVowM00tUk1HR21ydjBTQXQ4enNySjFyMUZIY2lvNDFBeFNaR254VnpqTUxR?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T05:28:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T12:51:05.336Z",
+      "candidate": {
+        "title": "Que no se te vaya el aguinaldo en multas: Hoy No Circula de este lunes 14 de diciembre de 2026 - El Financiero",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPVlJaTmE0bnduZEFUV3o0MmlCUFd5TkRPSC11T19NT0xsNi0tWjBmRjZqUEpBeWNjRDNtOTZZeVczazk2dTQtYUUxYmhEeXpqOFZGb251TjlneC1RZnh5SEJPUFVucVp2OFY0dFRQMXVhMHVYa0RFMnVRZUg2Q1Y2M3pSWmE0Q3RFT0RDT2NpemZsT0dKcG0tN19fVFZZYk8yRWh3b3U2V2FpanotWnF4MkZFcVI1OUk?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T23:58:22.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T12:51:05.337Z",
+      "candidate": {
+        "title": "Fallas en WhatsApp, Instagram y Facebook: Meta reconoce problemas de acceso y ofrece disculpas a los usuarios - El Tiempo",
+        "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNVmI4VDB4a2t6b3N3T3NDM01fOEhtZjZJMjRKci1WcldSTXFRVmxuZTNXb2lILS15QnhOMG9vNHVVNDB6VEs2UGpha2VOZEE2cF9HRGotYUZPQ1pyZFBwc25UVjEwa2pDeHRRUTNzVnJxYUVXOWJEY1BUX2g2dW1weXFySm5JSXM0TUM4Znlma3Z6LVF0c0dVcWd5TGZmRTVGVXdrMkx6bE5yeE13dWNNT1FjM1d0eXNXcG84YzVFeE53T0lGdE9KRVUwUmZ5bTZVSExHak5sd000eTM5T1RrekVWdmY3OExDT29jOdIB8gFBVV95cUxPemUwb190OW5WZUtHVzlDcXA5aTRpdmhRbG92Z29mRTJ5NzJqM0FnaUxpTmZuNkNVVXY0cHQ1S2hKdm1fenFyUC1Va1JXSy1mc0E5TVBTM0lCVDZudUIyRk1HUkR2aDVocU5tb2NnSDVneFVVcGQtR3VvR05CNWJiVDY1Y2h2ZUVKYi1ocnN3cUJNWk1tVDFfcEVvY3FIQ3hOT0V4RDVaWDd2b0lvMF9BREw0RHg0LVY1UHV4WlM4NDBReXJjd00yVmYtQzRBcFhybmU3LXV2WDN4RzVVTEk1cDJpMG1JdUV5cXZabGZTdjZGZw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T04:34:38.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 3.99,
+          "lon": -73.64,
+          "place": "Meta",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched ecuador-narco-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T12:51:05.337Z",
+      "candidate": {
+        "title": "A year after selling BofA's revival, Moynihan confronts a tougher reality reut.rs/4BxZy1d",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mxxp6gfg22",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T12:50:08.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched iran on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T12:51:05.338Z",
+      "candidate": {
+        "title": "🌍 Trump and Xi meet at the G20 summit in Florida, with expectations of a trade breakthrough running low. The Reuters Morning Bid podcast looks at what's at stake for the markets reut.rs/49ezNXH",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mxpe3vbs2l",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T12:45:28.779Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 27.77,
+          "lon": -81.69,
+          "place": "Florida",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched trump-presidencies on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T12:51:05.339Z",
+      "candidate": {
+        "title": "China's H3C plans $1 billion Nvidia product purchase-credit guarantee, down from $2 billion reut.rs/49V36P4",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mxoru5ls2b",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T12:45:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T12:51:05.340Z",
+      "candidate": {
+        "title": "India's goods trade deficit widens to record on oil, gold imports reut.rs/4AJdDZr",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mxfwm6sh26",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T12:40:12.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T12:51:05.342Z",
+      "candidate": {
+        "title": "President Donald Trump is hosting leaders from the G20 at his south Florida golf club for two days of talks. The gathering is expected to focus on trade and AI, with Chinese President Xi Jinping among those attending. Follow our live coverage ➡️ reut.rs/4AjyMst",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mx4zawjk2l",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T12:35:13.431Z",
+        "matchedTracker": "china",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 25.75,
+          "lon": -80.46,
+          "place": "South Florida",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T12:51:05.343Z",
+      "candidate": {
+        "title": "Wall Street bullish on Anthropic as analysts initiate coverage after IPO reut.rs/3WrFZIX",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mx4t3ag327",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T12:35:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched reforestation on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T12:51:05.344Z",
+      "candidate": {
+        "title": "Local officials blame Houthi attacks for civilian casualties, attack on amputee centre at al-Thawra General Hospital.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4mwtt45qo2f",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-14T12:30:04.854Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched lebanon-war-2026 on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
       "model": null,
       "scanType": "light"
     }
