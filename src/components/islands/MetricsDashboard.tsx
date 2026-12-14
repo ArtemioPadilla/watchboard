@@ -8,6 +8,8 @@ import {
   type AudienceFileLite, type QuotaFileLite,
 } from './metrics/ObservabilityPanels';
 import type { LatencyFile } from '../../lib/latency';
+import { DeciderShadowPanel } from './metrics/DeciderShadowPanel';
+import type { ShadowFile } from '../../../scripts/lib/decider-shadow';
 
 /* ── Types ── */
 
@@ -1483,6 +1485,7 @@ function MetricsDashboardInner() {
   const [latency, setLatency] = useState<LatencyFile | null>(null);
   const [audience, setAudience] = useState<AudienceFileLite | null>(null);
   const [quota, setQuota] = useState<QuotaFileLite | null>(null);
+  const [deciderShadow, setDeciderShadow] = useState<ShadowFile | null>(null);
   const mountedRef = useRef(true);
 
   useEffect(() => {
@@ -1514,6 +1517,8 @@ function MetricsDashboardInner() {
     load<LatencyFile>('latency.json', (v): v is LatencyFile => isObj(v) && Array.isArray(v.stages), setLatency);
     load<AudienceFileLite>('audience.json', (v): v is AudienceFileLite => isObj(v) && Array.isArray(v.series) && isObj(v.totals), setAudience);
     load<QuotaFileLite>('quota.json', (v): v is QuotaFileLite => isObj(v) && 'latest' in v, setQuota);
+    // Decision-model shadow mode (docs/proposals/decision-models.md); absent until decider-shadow.yml runs.
+    load<ShadowFile>('decider-shadow.json', (v): v is ShadowFile => isObj(v) && isObj(v.days), setDeciderShadow);
   }, []);
 
   // Fetch index
@@ -1687,6 +1692,7 @@ function MetricsDashboardInner() {
       {/* Latency SLO per stage (O-01) and audience series (AUD-03) */}
       <LatencyPanel data={latency} />
       <AudiencePanel data={audience} />
+      <DeciderShadowPanel data={deciderShadow} />
 
       {/* Section 3: Uptime Calendar */}
       <UptimeCalendar entries={filteredEntries} />
