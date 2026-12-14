@@ -66,7 +66,7 @@ export const HASHES_FILE = 'translation-hashes.json';
  * newest-first log of up to ~60 entries, and the translation may stop early —
  * it must be a prefix of the English (see `compareDigests`).
  */
-const FIELD_SPECS: Record<string, FieldSpec[]> = {
+export const FIELD_SPECS: Record<string, FieldSpec[]> = {
   'digests.json': [{ path: '[].title' }, { path: '[].summary' }],
   ...TRANSLATABLE_FIELDS,
 };
@@ -177,9 +177,28 @@ export function translatableSourceFiles(dataDir: string): string[] {
 export function pendingFiles(trackerDir: string, locale: string, hashes = readHashes(trackerDir)): string[] {
   const known = hashes.locales[locale]?.hashes ?? {};
   return translatableSourceFiles(join(trackerDir, 'data')).filter((rel) => {
-    if (!existsSync(join(trackerDir, `data-${locale}`, rel))) return true;
-    return known[rel] !== sha256(readFileSync(join(trackerDir, 'data', rel)));
+    const trPath = join(trackerDir, `data-${locale}`, rel);
+    if (!existsSync(trPath)) return true;
+    if (known[rel] !== sha256(readFileSync(join(trackerDir, 'data', rel)))) return true;
+    return rel === 'digests.json' && isPartialDigests(join(trackerDir, 'data', rel), trPath);
   });
+}
+
+/**
+ * A digests translation may be a newest-first prefix of the English log
+ * (`compareDigests`), and the string-table run writes one when only the
+ * newest entries are translated yet (scripts/translate/string-table.ts). Its
+ * hash then matches, so without this the older entries would never be
+ * planned again.
+ */
+function isPartialDigests(enPath: string, trPath: string): boolean {
+  try {
+    const en = JSON.parse(readFileSync(enPath, 'utf8'));
+    const tr = JSON.parse(readFileSync(trPath, 'utf8'));
+    return Array.isArray(en) && Array.isArray(tr) && tr.length < en.length;
+  } catch {
+    return true;
+  }
 }
 
 /** meta.json, kpis.json, then digests.json, then the rest. */
@@ -417,14 +436,27 @@ function undo(root: string, git: Git, changes: Change[]): void {
  * - A tracker with any failing file has all of this run's changes to it undone
  *   and is reported with its problems. It stays pending for the next run.
  */
-export function processRun(opts: { root: string; locale: string; now: string; git?: Git }): RunReport {
+export function processRun(opts: { root: string; locale: string; now: string; git?: Git; also?: string[] }): RunReport {
   const { root, locale, now } = opts;
   const git = opts.git ?? realGit(root);
   const report: RunReport = { locale, published: [], rejected: [], outOfScope: [], stage: [] };
 
   const byTracker = new Map<string, Change[]>();
   const stray: Change[] = [];
-  for (const c of git.changes()) {
+  const changes = git.changes();
+  // Files the string-table run wrote that came out byte-identical to the
+  // committed translation: git sees no change, but their hash still has to be
+  // recorded or they stay pending forever. Only paths inside this locale's
+  // directories are taken; they are tracked (an untracked one is a change).
+  const seen = new Set(changes.map((c) => c.path));
+  for (const p of opts.also ?? []) {
+    const m = TRANSLATED_PATH.exec(p);
+    if (m && m[2] === locale && !seen.has(p)) {
+      changes.push({ path: p, untracked: false });
+      seen.add(p);
+    }
+  }
+  for (const c of changes) {
     const m = TRANSLATED_PATH.exec(c.path);
     if (m && m[2] === locale) {
       const list = byTracker.get(m[1]) ?? [];
@@ -471,17 +503,29 @@ export interface Verdict {
  * others were published — that is what makes it visible; so is a run that had
  * work to do and published nothing, which is how the job used to finish green.
  */
-export function gateVerdict(report: Pick<RunReport, 'published' | 'rejected'>, pendingBefore: number, pushed: boolean): Verdict {
+export function gateVerdict(
+  report: Pick<RunReport, 'published' | 'rejected'>,
+  pendingBefore: number,
+  pushed: boolean,
+  /** Strings the run added to the translation memory (scripts/translate/). */
+  memoryAdded = 0,
+): Verdict {
   const n = report.published.length;
-  if (n > 0 && !pushed) return { ok: false, reason: `${n} tracker(s) validated but the commit was not pushed` };
+  if ((n > 0 || memoryAdded > 0) && !pushed) {
+    return { ok: false, reason: `${n} tracker(s) validated and ${memoryAdded} string(s) translated but the commit was not pushed` };
+  }
   if (report.rejected.length > 0) {
     const names = report.rejected.map((r) => r.slug).join(', ');
     return { ok: false, reason: `${report.rejected.length} tracker(s) rejected by validation (${names}); ${n} published` };
   }
-  if (pendingBefore > 0 && n === 0) {
-    return { ok: false, reason: `${pendingBefore} file(s) were pending and nothing was published` };
+  // A run whose strings only partly cover its files still made progress: the
+  // memory is committed and the next run finishes those files. A run that
+  // neither published a file nor added a string did nothing.
+  if (pendingBefore > 0 && n === 0 && memoryAdded === 0) {
+    return { ok: false, reason: `${pendingBefore} file(s) were pending and nothing was published or translated` };
   }
-  return { ok: true, reason: n > 0 ? `${n} tracker(s) published` : 'nothing pending' };
+  const parts = [n > 0 ? `${n} tracker(s) published` : '', memoryAdded > 0 ? `${memoryAdded} string(s) added to the translation memory` : ''].filter(Boolean);
+  return { ok: true, reason: parts.length ? parts.join('; ') : 'nothing pending' };
 }
 
 export function reportMarkdown(report: RunReport): string[] {
