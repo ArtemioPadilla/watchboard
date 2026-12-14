@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T17:31:41.970Z",
+  "lastPruned": "2026-12-14T17:43:26.050Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -103333,6 +103333,172 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.47)",
       "confidence": 0.47333333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T17:43:25.917Z",
+      "candidate": {
+        "title": "Jacky Liang case: 3 teens due in Brooklyn court - ABC7 New York",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQNjMtb05lODVvY2hpc0lwUzBCejQxSVpsU1Q1WlU5N0VOVkREYlFmYk5MLUNheGFONmkzb1RCbERQbGt1SzdBSUpfVTl0MFJYelU0dGM3UnhNYXJSZ0lrcUlPNFNnMDVDQmpuSGpLSVdPbmpkYnppaEdsMHpNc0ZWWDlNRWIyM1ZuaDNCMElMaklfWHpnbUR2N19ub0F6V1lJYl9iUWN2Q1NVR1lR0gGyAUFVX3lxTE1zdkRlR3cwbEdDejNFWFB4TDdTby14Wm5Pc0dDbjZ0c2xPMEp0by1UdU10WEJkU1VXT3FGenM5ZXlZQmdCV2EzZnhDLUxaa0tzVXM1RHUyeDEwVmw1aFN0SWJaYUlVY0JMREM5dXp5emd4Q2ZvdGNqUVl4eXBDeDRNc2IyNTVmX3BMS3hVTk1hX1Q0VElROUZyY3ctRDQtUmhGdzJ6alRBSGVfV25KVThpNXc?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T09:26:42.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched ayotzinapa on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T17:43:25.919Z",
+      "candidate": {
+        "title": "Russia says it is on board with Trump's Christmas ceasefire plan - Politico",
+        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNeFd2anZTZWtMVkZXejVjc3lDNllaQ2o5a2p0OHpQU3dGNUZUNmRxaUJoQjQwUVdiazZVX1YzckZQZXV6cUxPN1Nya1h0ZWhNYlUtUTdWZXdWdzgzS2x6UnJXTk1pY1VfUU4wZ3Y2aU1kNEN0TC1KeWhIR0FTYmdyemVIeDdOMkFGNDM1SDlyWERHQmVPc0xLc3Bn?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T15:50:00.000Z",
+        "matchedTracker": "russia",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T17:43:25.920Z",
+      "candidate": {
+        "title": "Taylor Swift Has Enchanted Birthday Dinner With Karlie Kloss, Lena Dunham, Jack Antonoff and More - E! News",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOLWdhenhwVDNpTWM4S2ZhSTJwRGx0QUpmLUtLM3Y4Ulc0WHpfSDVfRjdqZDBDMzBaZ3FoRHl4Wi1VYmhtZXpadU1Lb0tIUU5nMkxOOFNuVGpOZnZiVHFPQ0VmUUtuSTdsSjhhY2pVZ0MxMTRoSTRKQ1puNUhnNmYwMTFHQWNGSmdoall5bERmUktJREtObkhnUG9rcC02WGg3d25ac3VIRWFNQQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T13:41:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T17:43:25.921Z",
+      "candidate": {
+        "title": "Saudi Arabia cuts oil production sharply in November reut.rs/4AN79ZO",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ni6fvkge2o",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T17:40:13.000Z",
+        "matchedTracker": "saudi-arabia",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 23.9,
+          "lon": 45.1,
+          "place": "Saudi Arabia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.55)",
+      "confidence": 0.5493791666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T17:43:25.922Z",
+      "candidate": {
+        "title": "US Supreme Court leaves intact rulings allowing Ten Commandments in schools reut.rs/4ByL2X1",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nhv777ww2o",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T17:35:04.000Z",
+        "matchedTracker": "united-states",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T17:43:25.923Z",
+      "candidate": {
+        "title": "We spoke with six ICE officials who said their offices had deportation officers onboarded through the shortened training academy; they had not been retrained and remained in the field. interc.pt/3WlZ7rP",
+        "url": "https://bsky.app/profile/theintercept.com/post/3n4nhy2fmkv23",
+        "source": "bsky:theintercept.com",
+        "timestamp": "2026-12-14T17:36:40.453Z",
+        "matchedTracker": "ice-history",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T17:43:25.926Z",
+      "candidate": {
+        "title": "JUST IN - UK PM Burnham says at G20 summit that Zelensky is ready to make peace and that Putin is the only person who can end the killing and bring about a permanent ceasefire in Ukraine.  Follow  @InsiderPaper  for more news",
+        "url": "https://t.me/insiderpaper/46529",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-14T17:41:45.000Z",
+        "matchedTracker": "ukraine",
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": 48.4,
+          "lon": 31.2,
+          "place": "Ukraine",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan alert withheld: @insiderpaper (Telegram) is tier 4 with 1 independent source(s) + queued for heavy scan (score 0.85)",
+      "confidence": 0.853,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T17:43:25.928Z",
+      "candidate": {
+        "title": "JUST IN - Putin denies Russian  invasion  of Ukraine in speech to G20  READ:  https://insiderpaper.com/putin-denies-russian-invasion-of-ukraine-in-speech-to-g20/   Follow  @InsiderPaper  for more news",
+        "url": "https://t.me/insiderpaper/46528",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-14T17:35:04.000Z",
+        "matchedTracker": "russia",
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": 48.4,
+          "lon": 31.2,
+          "place": "Ukraine",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan alert withheld: @insiderpaper (Telegram) is tier 4 with 0 independent source(s) + queued for heavy scan (score 0.85)",
+      "confidence": 0.853,
       "model": null,
       "scanType": "light"
     }
