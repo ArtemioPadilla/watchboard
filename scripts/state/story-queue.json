@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T04:42:27.063Z",
+  "updatedAt": "2026-12-14T05:48:38.921Z",
   "drafts": [],
   "stories": [
     {
@@ -448,10 +448,12 @@
           "tier12": 0
         }
       ],
-      "status": "queued",
-      "statusAt": "2026-12-14T04:42:27.063Z",
-      "reason": "No coverage: no event names Tanzania or Lissu, and kenya-genz-protests is archived. Slow story; low rank.",
-      "issue": 381
+      "status": "expired",
+      "statusAt": "2026-12-14T05:48:38.921Z",
+      "reason": "no sighting in 21 days",
+      "issue": 381,
+      "tombstoneUntil": "2027-03-14T05:48:38.921Z",
+      "sightingsSinceTombstone": 0
     },
     {
       "id": "germany-youth-welfare-protests",
@@ -631,6 +633,113 @@
       "status": "queued",
       "statusAt": "2026-12-14T04:42:27.063Z",
       "reason": "E7 candidate without an issue: no tracker has events on encryption or post-quantum cryptography."
+    },
+    {
+      "id": "serbia-explosives-plant-blast-2026",
+      "slug": "serbia-explosives-plant-blast-2026",
+      "name": "Serbia Explosives Plant Blast 2026 Tracker",
+      "topic": "Blasts at an explosives plant near Belgrade, Serbia, killed at least 7 people and injured more than 1,300, with evacuation ordered in Baric amid fears of further explosions, per The New York Times liv",
+      "startDate": "2026-12-12",
+      "firstSeen": "2026-12-12T14:47:14.824Z",
+      "lastSeen": "2026-12-12T16:23:26.907Z",
+      "sightingCount": 2,
+      "sightings": [
+        {
+          "at": "2026-12-12T14:47:14.824Z",
+          "source": "heavy",
+          "ref": "https://www.nytimes.com/live/2026/12/12/world/serbia-factory-explosion",
+          "confidence": 0.8,
+          "tier12": 0
+        },
+        {
+          "at": "2026-12-12T16:23:26.907Z",
+          "source": "heavy",
+          "ref": "https://www.theguardian.com/world/live/2026/dec/12/serbia-explosvies-factory-blast-belgrade-baric-explosion-latest-news-updates",
+          "confidence": 0.8,
+          "tier12": 0
+        }
+      ],
+      "status": "folded",
+      "statusAt": "2026-12-14T05:48:38.921Z",
+      "reason": "folded into serbia-explosives-factory-blast: keyword score 1.00, 3 anchor(s)",
+      "fold": {
+        "tracker": "serbia-explosives-factory-blast",
+        "score": 1,
+        "at": "2026-12-14T05:48:38.921Z",
+        "runsSeen": 0
+      }
+    },
+    {
+      "id": "serbia-explosives-factory-blast",
+      "slug": "serbia-explosives-factory-blast",
+      "name": "Serbia Defence Factory Explosions Tracker",
+      "topic": "Explosions at a state-owned Serbian defence facility killed at least 11 people and injured more than 1,700, Al Jazeera reported on 12 December 2026.",
+      "startDate": "2026-12-12",
+      "firstSeen": "2026-12-12T17:32:21.656Z",
+      "lastSeen": "2026-12-12T17:32:21.656Z",
+      "sightingCount": 2,
+      "sightings": [
+        {
+          "at": "2026-12-12T17:32:21.656Z",
+          "source": "heavy",
+          "ref": "https://bsky.app/profile/aljazeera.com/post/3n4ieyrzg7k2f",
+          "confidence": 0.8,
+          "tier12": 1
+        },
+        {
+          "at": "2026-12-12T17:32:21.656Z",
+          "source": "heavy",
+          "ref": "https://www.bbc.co.uk/news/articles/crjeqjz25z27o?at_medium=RSS&at_campaign=rss",
+          "confidence": 0.8,
+          "tier12": 0
+        }
+      ],
+      "status": "folded",
+      "statusAt": "2026-12-14T05:48:38.921Z",
+      "reason": "folded into serbia-explosives-factory-blast: a draft tracker already has this slug",
+      "fold": {
+        "tracker": "serbia-explosives-factory-blast",
+        "score": 1,
+        "at": "2026-12-14T05:48:38.921Z",
+        "runsSeen": 0
+      }
+    },
+    {
+      "id": "gansu-earthquake-2026",
+      "slug": "gansu-earthquake-2026",
+      "name": "Gansu Earthquake 2026 Tracker",
+      "topic": "An earthquake struck Gansu province in northwest China early on 14 December 2026, killing at least 39 people and injuring 88, according to state media.",
+      "country": "CN",
+      "startDate": "2026-12-14",
+      "firstSeen": "2026-12-14T03:54:10.351Z",
+      "lastSeen": "2026-12-14T03:54:10.351Z",
+      "sightingCount": 2,
+      "sightings": [
+        {
+          "at": "2026-12-14T03:54:10.351Z",
+          "source": "heavy",
+          "ref": "https://www.aljazeera.com/news/2026/12/14/earthquake-in-northwest-china-kills-at-least-39?traffic_source=rss",
+          "confidence": 0.8,
+          "tier12": 0
+        },
+        {
+          "at": "2026-12-14T03:54:10.351Z",
+          "source": "heavy",
+          "ref": "https://bsky.app/profile/apnews.com/post/3n4lwqlmv4z2u",
+          "confidence": 0.8,
+          "tier12": 1
+        }
+      ],
+      "status": "folded",
+      "statusAt": "2026-12-14T05:48:38.921Z",
+      "reason": "folded into china: keyword score 0.67, 1 anchor(s), same country CN",
+      "fold": {
+        "tracker": "china",
+        "score": 0.67,
+        "at": "2026-12-14T05:48:38.921Z",
+        "runsSeen": 0
+      }
     }
-  ]
+  ],
+  "boardIssue": 600
 }
