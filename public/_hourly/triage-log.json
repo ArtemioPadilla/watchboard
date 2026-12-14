@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T09:26:21.766Z",
+  "lastPruned": "2026-12-14T09:47:36.609Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -93481,6 +93481,281 @@
       "decision": "discard",
       "reason": "low score (0.24)",
       "confidence": 0.23716666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:47:36.562Z",
+      "candidate": {
+        "title": "Race to find survivors as dozens feared trapped in India coal mine",
+        "url": "https://www.bbc.co.uk/news/articles/c32l5875vrpqo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-14T06:57:45.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:47:36.563Z",
+      "candidate": {
+        "title": "India's biggest airline cancels more than 200 flights after Microsoft outage",
+        "url": "https://www.bbc.co.uk/news/articles/cmlyd4k9gk25o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-14T07:54:07.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:47:36.564Z",
+      "candidate": {
+        "title": "Netanyahu vows to fight government ‘without violence,’ toning down rhetoric as protests go on - The Times of Israel",
+        "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOdVhPUE43MzdZUzE4dG1mSFZiQ1FfUW9xRVp6Vml1dFJCWko2MXlTazVCYnQ0TVB1cHZWeWhhZl9INndoellMX0NrZG01T240NDh5UERiNEZESldnNkNobVhVQkN5THV4dld2SkdEd2xVVkpDOUxIS0lqSFM1U1Fib2Z4RDhuc0E1dzl0VDN2QmRVbzFNUF9BbGJPdWw1S01VVm1aMTlJNEFvc2JRZF90ZjJVZ000NklTRklGN1lR0gHDAUFVX3lxTE01NEg1NGlzX0R3MzN0clFnd3BtdXNSRTY4RDduVHM1M2NaemE3S0RpMUdUc2xyVDBTemdoNWtTLWtjVFMwalh1VzI2NGZQWW9vaFJXRng4VHFPTlNleWUzY21Ld3ppVVJ6SWJEanBveWJtb0NJdGtOQk03Y2FfSC1VbFoxSkZTVkI1eVptLUJtV0tsR3JkWWdVYXNETEluM3RJWWZCQjRxM1dnZmx4dUM2TEVCVm14dkpadU05TmtaazBCYw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T01:59:29.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:47:36.565Z",
+      "candidate": {
+        "title": "UK says it's ‘almost certain’ Russia was behind energy cyberattack - CNBC",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9KTGE1MkNZMzczeFBKdGJ5dEhpRUFSWDBQOW1VWXZQSnJIdERqVDVJRTIyRWxVOEJVcGU1dmQ0SDVQUk1UUnJkdWNWMU5rNjF5TmJlQmhTTFI1Z3FsdUIxU2UtUmRvdlNPQ1dOOVVSclNuVHPSAXhBVV95cUxOZERkZ0ZsNVFFeFRpSWhvT0tUZ0RaVmQ0U0lQSjF1TVpEWGJ3WFRoVFJjZ0oya01BZndlNUlpb2VXRHRDZXdLOUM4VVVOZ1Y4ckR4S1J2WEdscXBXTDN3enJGTmlVa0VKNDlHYkFhbFRGajUwcjFtdE8?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T08:21:32.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched russia on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:47:36.566Z",
+      "candidate": {
+        "title": "Anthropic's Amodei on how AI can help study and potentially cure disease - CBS News",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNNF9ZMExjZGpCUlFMNDN1cEdRUE5fNE8xNG9MNHg0SjliTWNBMkNXeDFaZm5wcHd1THVXakJkaWt0YWRXYk15dDZoOGJvRmYtRTlweF9kb3ZWRWVmdkJlVkpfblM3VjI5ZnJHeURTX0RjUXRxMVlQRF84RDlhdVJrZnJGYzJKZ3pfLUliQzVVOU9PSlVqQTZiUnZnckpuWmxRejFkbnhaaG9lby0xWWJOdmR3?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T00:27:21.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:47:36.567Z",
+      "candidate": {
+        "title": "Aprueban en comisiones Ley de Rentas de CDMX - Reforma",
+        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQaVBLUXc5RmtUbHNBeXZLOW0wUTFvdS1LZHhXQlJjTUwyV0d6SDYweFkwNkNNRUlGWmd6aFJ1Ry1kTzdGZ2RqNC1LakZ2Q3F0MGFvbDBJMzNvclQxNUc3T0tkOGtaRzd5SWNXU0dxSmdoZzdLWG1wQ01fWExHeEdLNVdSZlg?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-13T21:10:44.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 19.43,
+          "lon": -99.14,
+          "place": "CDMX",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched cdmx on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:47:36.568Z",
+      "candidate": {
+        "title": "Surf lifesavers lined Sydney's Bondi Beach and raised their oars in tribute, as mourners laid flowers and the national flag flew at half-mast to mark the first anniversary of a shooting at a Jewish Hanukkah celebration that killed 16 people. reut.rs/3WmaU9w",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mnmyyfet26",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T09:45:12.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": -33.9,
+          "lon": 151.2,
+          "place": "Sydney",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:47:36.569Z",
+      "candidate": {
+        "title": "UK competition watchdog blocks Nexfibre's takeover of Netomnia owner reut.rs/4BuGGzU",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mnmtpbqr2d",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T09:45:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:47:36.569Z",
+      "candidate": {
+        "title": "India solar module makers seek extension for imported cells, warn of severe shortage reut.rs/3Wv95Hk",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mndvd34y2k",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T09:40:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:47:36.570Z",
+      "candidate": {
+        "title": "TotalEnergies to sell 65% stake in Yanga-Sendji oil fields reut.rs/4jEdX5Y",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mn2veuna2k",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T09:35:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:47:36.570Z",
+      "candidate": {
+        "title": "Berkshire-backed Itochu, Mitsubishi among trading houses interested in TEPCO deal, sources say reut.rs/4u0lZts",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4mms6knuu2y",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T09:30:12.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched fukushima-disaster on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:47:36.571Z",
+      "candidate": {
+        "title": "BREAKING: Israel’s new government approves a state commission of inquiry into security failures around the Oct. 7, 2023, attack.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4mn5emzhy26",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-14T09:36:27.000Z",
+        "matchedTracker": "october-7-attack",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.66)",
+      "confidence": 0.6590833333333332,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T09:47:36.572Z",
+      "candidate": {
+        "title": "Economists predicted cheap oil, cooling inflation and rate cuts, but the US-Israel war on Iran delivered the opposite.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4mmrw3ke62c",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-14T09:30:03.103Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 32.07,
+          "lon": 34.78,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched iran-conflict on a single token — no substance (score 0.28)",
+      "confidence": 0.28454583333333333,
       "model": null,
       "scanType": "light"
     }
