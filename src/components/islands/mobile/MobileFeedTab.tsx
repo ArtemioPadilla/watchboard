@@ -9,6 +9,7 @@ import { useLocale } from '../../../i18n/useLocale';
 import AlertsList from '../shared/AlertsList';
 import { useAlerts } from '../shared/useAlerts';
 import { firstThumbnail, SMALL_THUMB_WIDTH } from '../../../lib/media-utils';
+import { eventTypeBadge } from '../../../lib/ontology/event-types';
 
 interface Props {
   heroSubtitle: string;
@@ -275,7 +276,15 @@ function FeedEventCard({ event: ev, onTap, locale }: { event: FlatEvent; onTap: 
         )}
         <div className="mtab-event-card-content">
           <div className="mtab-event-header">
-            <span className="mtab-event-type">{ev.type}</span>
+            {(() => {
+              // ON-01: normalised group label in the page's language; the raw type stays in the tooltip.
+              const badge = eventTypeBadge(ev.type, locale);
+              return (
+                <span className="mtab-event-type" title={badge.title} data-type-id={badge.id}>
+                  {badge.text}
+                </span>
+              );
+            })()}
             <span className="mtab-event-time" suppressHydrationWarning>
               {relativeTime(ev.resolvedDate, locale)}
             </span>

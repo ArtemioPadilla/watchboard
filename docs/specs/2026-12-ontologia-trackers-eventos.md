@@ -1,11 +1,10 @@
 # Ontología de trackers y eventos — plan detallado
 
-**Fecha:** 2026-12-09 · **Estado:** aprobada el 2026-12-09 con las decisiones O1, O2, O4, O5 y O6 del dueño (§11); **O3 sigue pendiente** (el dueño pidió explicación), así que ON-01 no empieza. ON-02 y ON-04 implementados · **Actualiza:** [2026-04-22-knowledge-graph-design.md](2026-04-22-knowledge-graph-design.md), aprobada en abril y nunca implementada.
-**Fecha:** 2026-12-09 · **Estado:** aprobada el 2026-12-09 con las decisiones O1, O2, O4, O5 y O6 del dueño (§11); **O3 sigue pendiente** (el dueño pidió explicación), así que ON-01 no empieza. ON-02 y ON-03 implementados · **Actualiza:** [2026-04-22-knowledge-graph-design.md](2026-04-22-knowledge-graph-design.md), aprobada en abril y nunca implementada.
+**Fecha:** 2026-12-09 · **Estado:** aprobada el 2026-12-09 con las decisiones O1, O2, O4, O5 y O6 del dueño (§11); O3 decidida el 2026-12-14 (vocabulario propio alineado con PLOVER). ON-01 a ON-04 implementados · **Actualiza:** [2026-04-22-knowledge-graph-design.md](2026-04-22-knowledge-graph-design.md), aprobada en abril y nunca implementada.
 
 ## 1. Resumen
 
-Hoy cada tracker es una isla: un mismo hecho se escribe varias veces en trackers distintos, con títulos e IDs diferentes, y nada sabe que son el mismo. Este plan añade cinco cosas, en este orden: un **vocabulario de tipos de evento** (302 → ~20), **relaciones tipadas entre trackers** (ya existe el campo; nadie lo usa), **entidades con ID de Wikidata** (personas, organizaciones, estados, lugares), **identidad canónica de eventos** (un "suceso" agrupa sus apariciones en varios trackers) y las **superficies** que lo aprovechan ("también en", páginas de entidad, alertas por entidad, API). Todo vive en JSON dentro del repo y se indexa en el build: no necesita D1 ni ningún servicio nuevo. Son 12 PRs en 4 fases; las dos primeras casi no cambian nada visible y se pueden hacer ya (el vocabulario de tipos espera la decisión O3).
+Hoy cada tracker es una isla: un mismo hecho se escribe varias veces en trackers distintos, con títulos e IDs diferentes, y nada sabe que son el mismo. Este plan añade cinco cosas, en este orden: un **vocabulario de tipos de evento** (302 → ~20), **relaciones tipadas entre trackers** (ya existe el campo; nadie lo usa), **entidades con ID de Wikidata** (personas, organizaciones, estados, lugares), **identidad canónica de eventos** (un "suceso" agrupa sus apariciones en varios trackers) y las **superficies** que lo aprovechan ("también en", páginas de entidad, alertas por entidad, API). Todo vive en JSON dentro del repo y se indexa en el build: no necesita D1 ni ningún servicio nuevo. Son 12 PRs en 4 fases; las dos primeras casi no cambian nada visible (el vocabulario de tipos, ON-01, ya está: §4).
 
 ## 2. Por qué ahora: lo que se midió (main, 2026-12-08)
 
@@ -72,10 +71,10 @@ Ejemplo: el artículo de NPR del 2 de mayo sobre la contrapropuesta iraní de 14
 | **Evento local** | cómo cuenta un tracker un hecho: su título, su detalle, su era | `{slug}/{id}` (como hoy) | `trackers/{slug}/data/events/*.json`, `timeline.json` |
 | **Suceso** | el hecho del mundo, independiente de quién lo cuente | `hp_{YYYYMMDD}_{hash6}` | `ontology/happenings/{YYYY-MM}.json` |
 | **Entidad** | persona, organización, Estado, grupo armado, lugar o concepto | QID de Wikidata (`Q794` = Irán); `x_{slug}` solo si no existe en Wikidata | `ontology/entities/{tipo}.json` |
-| **Tipo de evento** | vocabulario controlado de ~20 tipos en 2 niveles | `conflict.attack`, `diplomacy.agreement`… | `ontology/vocab/event-types.json` |
+| **Tipo de evento** | vocabulario controlado de ~20 tipos en 2 niveles | `conflict.assault`, `diplomacy.agreement`… (o el grupo, `diplomacy`) | `ontology/event-types.json` |
 | **Tema** | vocabulario controlado que reemplaza a los 729 tags | `nuclear-weapons`, `migration`… (nombre en el grafo: `topic:<id>`) | `ontology/topics.json` (ON-03) |
 
-El Evento local **no se mueve ni se reescribe**: gana campos opcionales (`happening`, `typeId`, `actors`, `place`). Así la migración es aditiva, el sitio sigue funcionando en cada paso y la traducción (#404) no se toca.
+El Evento local **no se mueve ni se reescribe**: gana campos opcionales (`happening`, `actors`, `place`); `typeId` ni siquiera se escribe, se deriva en el build del texto de `type` (ON-01, §4). Así la migración es aditiva, el sitio sigue funcionando en cada paso y la traducción (#404) no se toca.
 
 ### Relaciones
 
@@ -89,25 +88,54 @@ El Evento local **no se mueve ni se reescribe**: gana campos opcionales (`happen
 | `focus` | Tracker → Entidad | `primary`, `secondary` | derivado: entidades con más sucesos en el tracker; editable |
 | `memberOf`, `leaderOf`, `locatedIn` | Entidad → Entidad | — | Wikidata (P463, P35/P6, P131/P17), cacheado |
 
-### Vocabulario de tipos (propuesta; **pendiente de O3**)
+### Vocabulario de tipos (O3 decidido; **hecho en ON-01**)
 
-Nada de esta sección se implementa hasta que el dueño decida O3 (§11). Los valores de `type` de los eventos no se tocan.
+El dueño decidió O3 el 2026-12-14: vocabulario propio de ~20 tipos alineado con PLOVER, **sin tocar el texto original de `type`**. Está en `ontology/event-types.json`: 22 tipos en 11 grupos más `other`, cada uno con etiqueta en en/es/fr/pt, una definición corta y los códigos PLOVER que le corresponden (los 16 de PLOVER tienen un tipo; ciencia, cultura, salud, desastres y sociedad no tienen código porque PLOVER no los cubre).
 
-Dos niveles. El primero sale del `domain` de los trackers; el segundo se alinea con PLOVER (el sucesor de CAMEO que usan los datasets de eventos políticos) donde aplica, para poder comparar con GDELT/ACLED más adelante.
+| Tipo | Etiqueta (es) | PLOVER | Definición |
+|---|---|---|---|
+| `conflict.assault` | Ataque | ASSAULT | Use of armed force: attacks, air or missile strikes, battles, bombings, shelling, shootdowns, killings, massacres, terror attacks. |
+| `conflict.mobilize` | Movimiento militar | MOBILIZE, THREATEN | Military posture without reported combat: deployments, buildups, exercises, operations, weapons tests, explicit threats of force. |
+| `conflict.coerce` | Coerción | COERCE | Coercion by security forces short of battle: crackdowns, raids, seizures, blockades, detentions, kidnappings, repression, censorship. |
+| `conflict.ceasefire` | Desescalada | RETREAT, CONCEDE | De-escalation: ceasefires, truces, withdrawals, surrenders, prisoner or hostage releases. |
+| `diplomacy.agreement` | Acuerdo | AGREE, COOPERATE | Agreements and cooperation between states or parties: treaties, accords, peace deals, alliances, accessions, partnerships. |
+| `diplomacy.talks` | Negociaciones | CONSULT | Diplomatic contact: negotiations, summits, meetings, official visits, mediation. |
+| `diplomacy.statement` | Declaración | ACCUSE, REJECT, REQUEST, SUPPORT | Public positions of governments and officials: statements, reactions, accusations, demands, rejections, expressions of support. |
+| `diplomacy.sanction` | Sanción | SANCTION | Punitive non-military measures between states: sanctions, embargoes, punitive tariffs, expulsions, severed ties. |
+| `politics.election` | Elección | — | Elections, referendums, campaigns, primaries and their results. |
+| `politics.government` | Gobierno | — | Domestic politics and power: appointments, resignations, cabinets, leadership changes, coups, party politics, scandals. |
+| `politics.policy` | Política pública | — | Laws and public policy: legislation, decrees, regulation, reforms, constitutional changes, government programmes. |
+| `politics.protest` | Protesta | PROTEST | Protests, demonstrations, labour strikes, riots, civil unrest, resistance movements. |
+| `legal.judicial` | Judicial | — | Justice and law enforcement: court rulings, trials, charges, indictments, investigations, criminal arrests, corruption cases. |
+| `economy.finance` | Economía | — | Economy and finance: markets, prices, inflation, interest rates, budgets, investment, company results, economic forecasts. |
+| `economy.trade` | Comercio y suministro | — | Trade and supply: trade deals, tariffs, shipping, energy and commodity supply, supply-chain and infrastructure disruption. |
+| `humanitarian.crisis` | Humanitario | AID | Civilian harm and relief: casualty tolls, displacement, refugees, famine, aid delivery, evacuations, human-rights abuses. |
+| `disaster.hazard` | Desastre | — | Natural hazards and accidents: earthquakes, storms, floods, wildfires, droughts, landslides, explosions, outages, environmental damage. |
+| `health.outbreak` | Salud | — | Public health: disease outbreaks, case counts, variants, lockdowns, vaccination campaigns, health advisories. |
+| `science.research` | Investigación | — | Science: discoveries, breakthroughs, studies, publications, experiments, clinical trials, regulatory approvals of products. |
+| `science.technology` | Tecnología | — | Technology and engineering: launches, missions, product releases, technical milestones, infrastructure and energy projects. |
+| `culture.event` | Cultura y deporte | — | Culture, entertainment and sport: concerts, tours, albums, films, awards, records, matches, tournaments, qualifications. |
+| `society.social` | Sociedad | — | Society and history: social issues, religion, migration, crime, commemorations, public controversies, historical developments. |
+| `other` | Otro | — | None of the types above fits, or the raw type is too generic to classify (for example 'update' or 'event'). |
 
-| Nivel 1 | Nivel 2 (ejemplos) | Tipos actuales que absorbe |
+**Diferencia deliberada con el plan original: no hay backfill.** El plan decía escribir `typeId` en cada evento. ON-01 no reescribe ningún archivo de eventos: `ontology/event-types.json` lleva un mapa `aliases` del texto crudo normalizado (minúsculas, sin espacios sobrantes) a un id, y `src/lib/ontology/event-types.ts` (`typeIdFor`, `resolveTypeId`) deriva `typeId` en el build. Así no hay diff de 21 000 eventos, ni conflictos con los bots que escriben esos archivos cada 15 minutos, ni nada que traducir, y corregir un mapeo es cambiar una línea del mapa.
+
+**Dos niveles en el mapa.** Un alias apunta a un tipo (`protest` → `politics.protest`) o, cuando el texto crudo es demasiado amplio para un solo tipo de su grupo, al grupo (`diplomatic` → `diplomacy`, `political` → `politics`): el modelo reparte esos casos entre varios tipos del mismo grupo y ninguno pasa el umbral, pero el grupo sí.
+
+**Cómo se pobló (O5, sin revisión humana).** `scripts/ontology/map-event-types.ts` hace una pregunta `choice` al modelo de decisión compartido (Strands Decider v2 E2B) por cada texto crudo sin alias; el estado es el texto y tres títulos de ejemplo del corpus (de trackers distintos cuando los hay) y los criterios son los 23 tipos con su definición. Con confianza ≥ 0.6 se acepta el tipo; si no, y el grupo del tipo elegido suma ≥ 0.6 de la probabilidad, se acepta el grupo; si no, el alias es `other` y la decisión queda en `lowConfidence` de `ontology/event-types-audit.json` con el top 2. Todas las decisiones (con modelo, revisión, ejemplos y las cinco opciones más probables) están en ese archivo. El script es idempotente: solo pregunta lo que no tiene alias (`--retry-low` vuelve a preguntar los `other`, `--dry-run` solo lista), y un alias escrito a mano no se toca.
+
+**Resultado del 2026-12-14** (21 188 eventos, 303 textos crudos distintos; `other` ya era un id):
+
+| | Textos crudos | Eventos |
 |---|---|---|
-| `conflict` | `attack`, `strike`, `ceasefire`, `mobilization`, `casualties` | `military`, `security`, `attack`, `strike`… |
-| `diplomacy` | `agreement`, `talks`, `statement`, `sanction`, `recognition` | `diplomatic`, `diplomacy`, `sanctions`… |
-| `politics` | `election`, `appointment`, `protest`, `legislation`, `scandal` | `political`, `policy`, `protest`… |
-| `legal` | `ruling`, `charge`, `arrest`, `investigation` | `legal`, `judicial`… |
-| `economy` | `market`, `trade`, `policy-rate`, `aid` | `economic`, `trade`… |
-| `humanitarian` | `displacement`, `famine`, `aid-access` | `humanitarian`, `refugees`… |
-| `disaster` | `earthquake`, `storm`, `fire`, `outbreak` | `disaster`, `natural`… |
-| `science` | `breakthrough`, `trial`, `launch`, `milestone` | `breakthrough`, `milestone`, `launch`… |
-| `culture` | `release`, `award`, `tour`, `record` | `cultural`, `music`… |
+| Tipo aceptado con confianza ≥ 0.6 | 138 (45.7 %) | 9 790 (46.2 %) |
+| Grupo aceptado (tipo < 0.6, grupo ≥ 0.6) | 37 (12.3 %) | 7 643 (36.1 %) |
+| `other` por confianza baja | 127 (42.1 %) | 3 754 (17.7 %) |
+| `other` como texto crudo | 1 | 1 |
 
-La tabla completa (302 → ~20) se genera con un script que propone el mapeo por frecuencia y similitud; si O3 elige un vocabulario, el mapeo se revisa una vez en el PR ON-01 (es una tabla, no curación continua).
+303 textos crudos → 27 ids distintos (21 tipos, 5 grupos y `other`; `conflict.mobilize` no lo eligió ningún texto). Los `other` más grandes son textos que los trackers usan con sentidos distintos (`milestone` 639: récords de K-pop, satélites, zapatillas; `legal` 451, confianza 0.57; `social` 198; `security` 176; `controversy` 155; `battle` 134, cuyos ejemplos son conmemoraciones). Es el límite de mapear por texto crudo y no por evento: `military` (3 522) va entero a `conflict.assault` aunque incluya despliegues. Por eso la insignia de la página de evento y del feed móvil muestra la etiqueta del **grupo** ("Conflicto"), que es correcta para todos, y deja el tipo y el texto crudo en el tooltip.
+
+**Dónde se usa.** `typeId` en `public/api/v1/events/*.json`, `trackers/*.json` y `search-index.json` (`scripts/generate-api.ts`); en la salida de eventos del MCP (`get_tracker_events`, `search_events`); insignias de tipo de la página de evento y del feed móvil. `event-lint.ts` avisa (`unmapped-type`, nunca error) cuando un evento nuevo trae un texto sin alias, para que la siguiente corrida del script lo mapee. Pendiente: filtro por tipo en el timeline (fase 3) y, si `other` resulta molesto, mapear por par (tracker, texto) en vez de por texto.
 
 ## 5. Formatos
 
@@ -121,7 +149,7 @@ La tabla completa (302 → ~20) se genera con un script que propone el mapeo por
 
 ### 6.1 Vocabularios y relaciones de tracker (sin modelo)
 
-1. `scripts/ontology/propose-event-types.ts` (**pendiente de O3**): cuenta los 302 tipos, propone el mapeo a ~20 y escribe `event-types.json` con `aliases`.
+1. `scripts/ontology/map-event-types.ts` (**hecho en ON-01**): cuenta los tipos crudos del corpus y, por cada uno sin alias, hace una pregunta `choice` al modelo de decisión compartido; escribe `aliases` en `ontology/event-types.json` y cada decisión en `ontology/event-types-audit.json` (§4).
 2. `scripts/ontology/suggest-related.ts` (**hecho en ON-02**): por cada par de trackers no draft cuenta los artículos que citan los dos (particiones de eventos y eras de `timeline.json`; URL sin esquema, `www`/`m.`, parámetros de rastreo ni barra final; fuera los ids de Google News, wikis, blogs en vivo, portadas y secciones). Con ≥ 5 artículos escribe la relación en `related` de los dos `tracker.json`, sin pasar por revisión humana (O5), con reglas fijas:
    - misma `series` y uno es el hub → el hub lista al otro como `component`; el miembro lista al hub como `context`;
    - misma `series`, `order` consecutivo y el primero tiene `endDate` ≤ `startDate` del segundo → `predecessor` / `successor` (sin las dos señales no adivina un orden);
@@ -169,7 +197,7 @@ La tabla completa (302 → ~20) se genera con un script que propone el mapeo por
 
 | PR | Fase | Qué | Esfuerzo | Depende | Hecho cuando |
 |---|---|---|---|---|---|
-| **ON-01** | 1 | **Bloqueado: O3 pendiente.** Vocabulario de tipos (302 → ~20) con `aliases`; campo opcional `typeId` en eventos; backfill por script; regla de lint para eventos nuevos | M | O3 | 100 % de los eventos con `typeId`; 0 eventos nuevos con tipo fuera del vocabulario en una semana |
+| **ON-01** | 1 | **Hecho.** Vocabulario de tipos (303 → 22 tipos en 11 grupos + `other`) con `aliases` mapeados por el modelo de decisión; `typeId` derivado en el build (API, MCP, insignias), **sin backfill** de los archivos de eventos; regla de lint `unmapped-type` para eventos nuevos | M | O3 | 100 % de los eventos con `typeId` (cumplido: test de cobertura del corpus); 0 eventos nuevos con tipo sin alias en una semana (se mide con el aviso del lint) |
 | **ON-02** | 1 | `suggest-related.ts` aplica `related` tipado automáticamente, con auditoría, rechazos y `--revert`; el brief de hermanos lo usa primero y descarta las 4 referencias colgantes; lista "Trackers relacionados" en el dashboard (4 idiomas) | S | — | cada par con ≥ 5 artículos compartidos tiene relación escrita, declarada o rechazada a propósito en `ontology/related-audit.json` (63 pares con la definición de artículo de ON-02, 2026-12-09) |
 | **ON-03** | 1 | Vocabulario de temas que reemplaza tags; mapeo de los 729 | S | — | ≤ 80 temas; cada tracker con 2–6 |
 | **ON-04** | 2 | Esquemas Zod de `ontology/`, catálogo semilla (países + gazetteer + ~150 actores) con QIDs y alias en 4 idiomas desde Wikidata | M | O2 | catálogo valida; ≥ 300 entidades con QID |
@@ -189,7 +217,7 @@ Las fases 1 y 2 no cambian nada visible del sitio, salvo la lista "Trackers rela
 | Métrica | Hoy | Meta |
 |---|---|---|
 | Eventos que duplican un hecho ya escrito en otro tracker | 8.4 % (1 760) | < 2 % en eventos nuevos |
-| Tipos de evento | 302 | ~20 (+ aliases) |
+| Tipos de evento | 302 (303 el 2026-12-14) | ~20 (+ aliases); tras ON-01: 27 ids (303 textos crudos); 82 % de los eventos en un tipo o grupo, 17.7 % en `other` |
 | Pares con ≥ 5 artículos compartidos sin relación declarada | 39 de 68 (medición del §2); 0 de 63 tras ON-02 | 0 sin decisión |
 | Eventos con al menos una entidad | 0 | ≥ 70 % |
 | Cuota del modelo por hecho cubierto en N trackers | N escrituras | 1 escritura + N enlaces |
@@ -212,12 +240,12 @@ Respuestas del dueño del 2026-12-09.
 |---|---|---|---|---|
 | **O1** | ¿Identidad canónica de eventos? | (a) campo `happening` en los eventos locales, que no se mueven; (b) mover todos los eventos a un almacén global con "apariciones" por tracker | **(a)**: aditivo, no rompe páginas, traducciones ni bots; (b) solo si las superficies de la fase 3 lo piden | **(a)** campo `happening` en cada evento local |
 | **O2** | ¿IDs de entidades? | QID de Wikidata; slugs propios | **Wikidata**: nombres en 4 idiomas, relaciones y datos gratis; `x_…` para lo que no esté | **QID de Wikidata** |
-| **O3** | ¿Vocabulario de tipos? | propio de ~20 alineado con PLOVER; CAMEO completo (~300 códigos); dejarlo libre | **propio alineado con PLOVER**: cubre ciencia y cultura, que CAMEO no | **Pendiente: el dueño pidió explicación** (respondió "dejarlo libre" con la nota "no entiendo"). ON-01 no empieza y los `type` de los eventos no se tocan. Explicación abajo |
+| **O3** | ¿Vocabulario de tipos? | propio de ~20 alineado con PLOVER; CAMEO completo (~300 códigos); dejarlo libre | **propio alineado con PLOVER**: cubre ciencia y cultura, que CAMEO no | **Propio de ~20 alineado con PLOVER** (2026-12-14, tras la explicación de abajo), conservando intacto el texto original de `type`. Implementado en ON-01 (§4) |
 | **O4** | ¿Páginas públicas de entidad? | sí con guarda de SEO; solo internas (API/MCP); no | **sí con guarda**: las entidades con ≥ 10 sucesos en ≥ 2 trackers son contenido útil y enlazable | **Sí, con la guarda de SEO** del §7 |
 | **O5** | ¿Quién crea entidades nuevas? | modelo directo; modelo propone + revisión semanal; solo humano | **propone + revisión**: igual que los trackers draft de #540 | **Todo automático**: sin revisión humana; umbrales de confianza, registro de auditoría y reversión fácil (§6.1, §6.2, §6.3, §10) |
 | **O6** | ¿Almacén? | JSON en el repo + índices de build; D1 (spec de abril) | **JSON en el repo**: auditable, sin dependencia de Cloudflare; D1 solo si hace falta consulta en vivo | **JSON en el repo** |
 
-### O3 explicado (para decidir)
+### O3 explicado (decidido el 2026-12-14: vocabulario propio)
 
 Cada evento tiene un campo `type` que dice de qué clase de hecho se trata. Hoy el modelo lo escribe libremente, y por eso hay **302 tipos distintos** para lo que en realidad son unas pocas clases. Por ejemplo, `diplomatic`, `diplomacy` y `Diplomatic` son tres tipos diferentes para la computadora, aunque signifiquen lo mismo; igual pasa con `military`, `attack` y `strike`. Consecuencia: un filtro "solo eventos diplomáticos" se pierde dos de cada tres, y no se puede contar ni comparar entre trackers.
 
@@ -231,5 +259,5 @@ Un **vocabulario** es una lista corta y fija de tipos (~20). Cada evento conserv
 
 - **Se mantiene**: entidades con alias y QID, "también en", página de entidad, bonus de arcos en video, integración con el prompt.
 - **Cambia**: D1 deja de ser el centro (JSON + índices de build); las "relationships" entre trackers usan el campo `related` que ya existe en `tracker.json`; los "event-links" escritos a mano se sustituyen por sucesos agrupados automáticamente a partir de artículos compartidos, que es donde está el 8.4 % medido.
-- **Se añade**: vocabulario de tipos (si O3 lo decide) y de temas, métrica de duplicados, guarda de SEO, regla de lint, cifras de partida.
+- **Se añade**: vocabulario de tipos (O3, ON-01) y de temas, métrica de duplicados, guarda de SEO, regla de lint, cifras de partida.
 - **Cambia por O5**: la revisión humana de pendientes de la spec de abril desaparece; la curación es automática con umbrales, auditoría y reversión.

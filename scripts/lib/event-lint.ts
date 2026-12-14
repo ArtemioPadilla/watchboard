@@ -30,6 +30,7 @@
  */
 import { checkSourceTier, hostMatches, hostOf, isAggregatorHost, isOfficialHost, REFERENCE_HOSTS } from '../../src/lib/source-tiers';
 import { assessEvent } from '../../src/lib/event-verification';
+import { typeIdFor } from '../../src/lib/ontology/event-types';
 
 export type RuleId =
   | 'source-tier'
@@ -40,6 +41,7 @@ export type RuleId =
   | 'stale-source'
   | 'figure-not-in-source'
   | 'unverified-high-impact'
+  | 'unmapped-type'
   | 'duplicate-id'
   | 'invalid-file';
 
@@ -467,6 +469,24 @@ function ruleVerification(ev: Record<string, unknown>, ctx: LintContext): LintIs
   return [issue(ctx, 'unverified-high-impact', 'error', `${r.reason}; cite a tier ≤ 2 source or a second independent one, or set "status": "unverified"`)];
 }
 
+/**
+ * A raw `type` the vocabulary has no alias for. Never blocking: the event
+ * still resolves (to `other`), and the fix is a mapping run, not an edit of
+ * the event.
+ */
+function ruleUnmappedType(ev: Record<string, unknown>, ctx: LintContext): LintIssue[] {
+  if (typeof ev.type !== 'string' || !ev.type.trim()) return [];
+  if (typeIdFor(ev.type) !== undefined) return [];
+  return [
+    issue(
+      ctx,
+      'unmapped-type',
+      'warning',
+      `type "${ev.type}" has no alias in ontology/event-types.json; it counts as "other" until npx tsx scripts/ontology/map-event-types.ts maps it`,
+    ),
+  ];
+}
+
 export interface EventLintResult {
   issues: LintIssue[];
   /** False when the title has figures but no source text was available to check them. */
@@ -484,6 +504,7 @@ export function lintEvent(ev: Record<string, unknown>, ctx: LintContext): EventL
     ...ruleDuplicateTitle(ctx, prior),
     ...ruleStaleSource(ev, ctx),
     ...ruleVerification(ev, ctx),
+    ...ruleUnmappedType(ev, ctx),
     ...figures.issues,
   ];
   const dupId = prior.find((r) => r.id === ctx.self.id && r.file !== ctx.self.file);
