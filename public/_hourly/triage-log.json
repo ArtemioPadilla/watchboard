@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T19:00:00.613Z",
+  "lastPruned": "2026-12-14T19:17:08.778Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -107127,6 +107127,269 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-14T19:17:08.709Z",
+      "candidate": {
+        "title": "Jacky Liang case live updates: Suspect Naizaya Gaddist, 17, pleads not guilty to murder - New York Post",
+        "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQYThoTnNrVDhnRXd6bWtBb0ZnUjZYMldkT1RtdGM2NHFzRWFHSHBXeE42Sk1ONnQxS2t5SW9aZjhvM2lzSGVvS3hDUXRTSm1UT3FhU2FSbkdYQVJ2VUFpcnRRS2xDVVp0UG5WcHNnWjRaVFVJMUk5SUJwa0lHazFvWTU4UG5jTGxnZDRv?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T17:32:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched ayotzinapa on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:17:08.711Z",
+      "candidate": {
+        "title": "Shooting forces Wisconsin mosques to urgently reassess security plans - Milwaukee Journal Sentinel",
+        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPdTkyUF9QenhjOXVpUFZDc2dRVXFmc3lldU0wXy1WNC1QUkZOYUc1Z0pNU3VKMVhLZXpiSFlTTGZoTkJEY0dGS2lXb1ljbHlrbVlNQUw5N0V0NDVJOHdONWoxYnFZMFk3RnRxX0tnMHZDRDBPQVRkZmpYWUpQa3d3ZGZ6Y3B2WWItdWE4Q1RFT1pjSTRmYVdtb1dUTENOQjlONUlNN3ZBX0ZQQzFrSjlvNEIxWTJ2cWd2UHJ3NGo2eVdla3FQaVhHY21YR3k1MVhwNDNXWjA0Z1BvZw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T14:18:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:17:08.712Z",
+      "candidate": {
+        "title": "White House kicks off probe of Fed's Cook in move that could reshape central bank - Politico",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNR3RuYW5YSzhESWlmelBTX01vVHJJeHR5ZmhGUGFtdThjR1FwVzE1VWRRYzF3ekx4VE9KSERiQWxLWndXbjFPU0c0NlB4OE5GMko4VmRweGZhMmFjaGxsQ2FEeURwOHFMWmhrWGJ1eWNURUE4NXo1QVZYcEFqdzFXbzU0LUJGUTBYamtveldSNlphUHpfV19J?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T17:08:00.000Z",
+        "matchedTracker": "paraguay-pena-impeachment",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 38.897,
+          "lon": -77.037,
+          "place": "White House",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:17:08.714Z",
+      "candidate": {
+        "title": "iOS 27.3 is out with these new iPhone features - 9to5Mac",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5zSjNUMjRET0FFY1JsU1Y5R3ZDUlhBSXczMUVMckQ5eUVvQUtwX01QTXZ3VjNHNnRGUEpIN2JWYkdWOU5fTU4tRVN4UkI0ZExKV3BxNWpZS0l3ODdpWkI3TVlXeGQwY2VtdkhTNQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T18:14:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:17:08.716Z",
+      "candidate": {
+        "title": "Think 'Barbenheimer' was big? 'Dunesday' may produce the biggest moviegoing weekend ever - AP News",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPTjFXZXlZLUdLYjJfUWl1LWxSUThHNm5QSWlxbWFpQnprSkVaeVY2cDlHRkNlbjlDNl91ZTE3cjY2ak5zaG1yOGpHam9NZ19KaEFnTEUxRmpZLTFFNFR5Y3hTQjN1MWRmYWFXQW10cTJieXVOSXFxRDdlMXhQYnJHTnBQNU9lS0g4cUh3dVVmeU1BcEluSGpFUA?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T18:17:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched us-cyclosporiasis-outbreak on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:17:08.718Z",
+      "candidate": {
+        "title": "‘Lord of the Rings: Hunt for Gollum’ Trailer: Jamie Dornan Is Aragorn, Ian McKellen Back as Gandalf in First Look at Prequel - Variety",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPOU9WYVBHTUp4Q0gwVXhYOE40R0Rfd3drZGZlVnhiRDJITng0dHphdkxRR2JVLWdpOUVqcHhvczdGRndtemhyaC16ZzA2UGlZdWNxaDhPMmQyUXBQaE01VHBnZUItRjZDalMwUER5WlUtTlBpMTZaam93V014QVlDb2NoakdGWmtZS1JZalRqWlpZQW5TemNuR3dBRlJoT1VSUE84YmZ4NXo5LTl0c1E?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T17:05:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:17:08.719Z",
+      "candidate": {
+        "title": "Reporta Microsoft afectación en sus servicios - Reforma",
+        "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOZFBkTjBQOGtyZXpDN3ZlS3MwM1dFb0dkRFJoZ3ZOYVZMLVhyN2Fad2xYQ1gtRVRZS0EzS00tS3lzNm9Nb1MwVmdoSUJoVnZwcUhJbmlSaVFfcnJaa0c0NmhXZDFteWJBOEh6R2RMUkEyV3hWR1JiNEtnVjZBelNYNnNiWWRyQQ?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T16:32:55.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:17:08.720Z",
+      "candidate": {
+        "title": "Multinational operation disrupts Akira ransomware group, police say reut.rs/4AExqJE",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nni7ddpr23",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T19:15:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched chile-allende-pinochet on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:17:08.720Z",
+      "candidate": {
+        "title": "UK's Burnham to tell China's Xi it's time to act on cyberattacks, AI reut.rs/49s3VyP",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nn7dqvpw2o",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T19:10:13.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:17:08.721Z",
+      "candidate": {
+        "title": "Top Massachusetts court bars Kalshi from allowing sports bets on prediction market reut.rs/4a22Ldr",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nmw7fzan2o",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T19:05:07.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 42.25,
+          "lon": -71.53,
+          "place": "Massachusetts",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched global-recession-risk on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:17:08.722Z",
+      "candidate": {
+        "title": "Explainer: India, Canada clinch trade deal after years of talks: What's in it for both sides? reut.rs/4fBm4h5",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4nmom2ouk2q",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T19:00:51.000Z",
+        "matchedTracker": "india",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:17:08.723Z",
+      "candidate": {
+        "title": "Sofia Goggia of Italy powered through the Birds of Prey course to win the season opening World Cup super-G in a race where Mikaela Shiffrin tied for 10th place.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4nmnzuryk2x",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-14T19:00:33.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 41.9028,
+          "lon": 12.4964,
+          "place": "Italy",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched world-cup-2026 on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T19:17:08.724Z",
+      "candidate": {
+        "title": "Brussels sanctions IRGC's 'offensive cyber unit' Shahid Kaveh for attacks that sparked fires and wasted food https://aje.news/lbriea",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4nmn7ky5l2n",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-14T19:00:05.353Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 50.85,
+          "lon": 4.35,
+          "place": "Brussels",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched hormuz-food-security-crisis on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
