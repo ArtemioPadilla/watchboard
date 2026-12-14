@@ -16,6 +16,11 @@
 #   ALERTS_SECRET          bearer token for POST /alerts, same value as the repo
 #                          secret light-scan.yml sends. Unset = 503, GET keeps
 #                          the last stored copy until it is 2 h old.
+#   RESEND_API_KEY         newsletter double opt-in (worker/handlers/newsletter.ts).
+#                          Unset = POST /newsletter/subscribe answers 503 and the
+#                          /newsletter/ form shows "coming soon". Same key as the
+#                          repo secret newsletter.yml reads.
+# Optional var: NEWSLETTER_FROM (default "Watchboard <newsletter@watchboard.dev>").
 
 name = "watchboard-push"
 main = "worker/index.ts"

@@ -325,11 +325,13 @@ describe('fitting the script to the picture', () => {
 });
 
 describe('buildRequest', () => {
-  it('targets the voice endpoint with the key header and multilingual model', () => {
+  it('targets the /with-timestamps voice endpoint with the key header and multilingual model', () => {
     const r = buildRequest({ text: 'hola', voiceId: DEFAULT_VOICES.es, apiKey: 'k' });
-    expect(r.url).toBe(`https://api.elevenlabs.io/v1/text-to-speech/${DEFAULT_VOICES.es}?output_format=mp3_44100_128`);
+    // Same voice, model, body and output format; the response adds the
+    // character times the burned-in captions are cut from.
+    expect(r.url).toBe(`https://api.elevenlabs.io/v1/text-to-speech/${DEFAULT_VOICES.es}/with-timestamps?output_format=mp3_44100_128`);
     expect(r.headers['xi-api-key']).toBe('k');
-    expect(r.headers.Accept).toBe('audio/mpeg');
+    expect(r.headers.Accept).toBe('application/json');
     const body = JSON.parse(r.body);
     expect(body.text).toBe('hola');
     expect(body.model_id).toBe(DEFAULT_MODEL_ID);
@@ -359,25 +361,53 @@ describe('looksLikeMp3', () => {
 
 describe('synthesize', () => {
   const req = buildRequest({ text: 'hi', voiceId: DEFAULT_VOICES.en, apiKey: 'k' });
-  const fake = (status: number, payload: Uint8Array | string): FetchLike => async () => ({
+  const fake = (status: number, payload: string): FetchLike => async () => ({
     ok: status >= 200 && status < 300,
     status,
-    text: async () => (typeof payload === 'string' ? payload : ''),
-    arrayBuffer: async () => (typeof payload === 'string' ? new TextEncoder().encode(payload).buffer : payload.buffer) as ArrayBuffer,
+    text: async () => payload,
+    arrayBuffer: async () => new TextEncoder().encode(payload).buffer as ArrayBuffer,
+  });
+  const mp3 = () => {
+    const b = new Uint8Array(MIN_BYTES + 1);
+    b.set([0x49, 0x44, 0x33]);
+    return b;
+  };
+  const alignment = {
+    characters: ['h', 'i'],
+    character_start_times_seconds: [0, 0.1],
+    character_end_times_seconds: [0.1, 0.2],
+  };
+  const body = (extra: Record<string, unknown>) =>
+    JSON.stringify({ audio_base64: Buffer.from(mp3()).toString('base64'), ...extra });
+
+  it('decodes the audio and keeps the character alignment of a /with-timestamps response', async () => {
+    const r = await synthesize(req, fake(200, body({ alignment, normalized_alignment: alignment })));
+    expect(r.audio).toHaveLength(MIN_BYTES + 1);
+    expect(r.audio.slice(0, 3)).toEqual(new Uint8Array([0x49, 0x44, 0x33]));
+    expect(r.alignment).toEqual(alignment);
   });
 
-  it('returns the bytes for a real audio response', async () => {
-    const mp3 = new Uint8Array(MIN_BYTES + 1);
-    mp3.set([0x49, 0x44, 0x33]);
-    await expect(synthesize(req, fake(200, mp3))).resolves.toHaveLength(MIN_BYTES + 1);
+  it('keeps the voice but drops an alignment it cannot trust', async () => {
+    for (const bad of [
+      undefined,
+      { ...alignment, character_end_times_seconds: [0.1] }, // lengths disagree
+      { ...alignment, character_start_times_seconds: [0, Number.NaN] },
+      { characters: [], character_start_times_seconds: [], character_end_times_seconds: [] },
+    ]) {
+      const r = await synthesize(req, fake(200, body({ alignment: bad })));
+      expect(r.audio).toHaveLength(MIN_BYTES + 1);
+      expect(r.alignment).toBeUndefined();
+    }
   });
 
   it('surfaces the API error body on a non-2xx', async () => {
     await expect(synthesize(req, fake(401, '{"detail":{"status":"invalid_api_key"}}'))).rejects.toThrow(/HTTP 401.*invalid_api_key/);
   });
 
-  it('refuses a 200 whose body is not audio', async () => {
+  it('refuses a 200 whose body carries no audio', async () => {
     await expect(synthesize(req, fake(200, '{"detail":"quota_exceeded"}'))).rejects.toThrow(/not MPEG audio/);
+    await expect(synthesize(req, fake(200, JSON.stringify({ audio_base64: Buffer.from('{"x":1}').toString('base64'), alignment })))).rejects.toThrow(/not MPEG audio/);
+    await expect(synthesize(req, fake(200, 'ID3 raw bytes, not JSON'))).rejects.toThrow(/not MPEG audio/);
   });
 });
 
