@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-14T01:36:12.545Z",
+  "lastPruned": "2026-12-14T01:52:45.649Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -87127,6 +87127,69 @@
       "decision": "discard",
       "reason": "matched cdmx on a single token — no substance (score 0.26)",
       "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T01:52:45.598Z",
+      "candidate": {
+        "title": "Frío no da tregua: alertan por -15 grados y lluvias intensas en estos estados - UnoTV",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOLXJIcDBCanYyQ19qMTkyWERHbHNUeWhhTHFiMjd0andhUWJIakU4YVJrcTYwRFg4YVozekNlVjNHeFFCSUdxcXhrOVMwTlRXQk9VZXpuZnV3MEVqbnlIbDlqb1h4SmNtNE9ubkQ0d0hBWE9ZX2did0VKT1VST3E1OU5EMDZqaDNsV2hEWjNtVmV4ODlzQVVHX0pMVmdhdnM3ZDlnbVJ3SQ?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T00:45:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T01:52:45.600Z",
+      "candidate": {
+        "title": "India's IndiGo adjusts flight schedule amid global Microsoft outage reut.rs/4CYhO5n",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4lt3i772p2t",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-14T01:50:07.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-14T01:52:45.602Z",
+      "candidate": {
+        "title": "A strong earthquake struck northwestern China’s Gansu province early Monday, killing at least 14 people and injuring 66 others, according to state media.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4lsrzcvvb2k",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-14T01:44:49.000Z",
+        "matchedTracker": "china-tech-revolution",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
       "model": null,
       "scanType": "light"
     }
