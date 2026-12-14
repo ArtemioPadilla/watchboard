@@ -8,7 +8,7 @@
  *   public/api/v1/trackers/{slug}.json    — full tracker data per slug
  *   public/api/v1/breaking.json           — current breaking news items
  *   public/api/v1/kpis/{slug}.json        — KPIs for a tracker
- *   public/api/v1/events/{slug}.json      — last 30 events for a tracker
+ *   public/api/v1/events/{slug}.json      — last 30 events for a tracker (each with `type` and its vocabulary `typeId`, ON-01)
  *   public/api/v1/search-index.json       — flattened event titles for search
  *
  * Every file starts with a `disclaimer` object (review item E6-01): the text
@@ -28,6 +28,7 @@ import { computeActivity, countKpiDeltas, type ActivityIndex } from '../src/lib/
 import { deriveKpis, deriveMeta } from '../src/lib/day-count.js';
 import type { KpiItem, Meta } from '../src/lib/schemas.js';
 import { apiDisclaimer } from '../src/lib/ai-disclosure.js';
+import { resolveTypeId } from '../src/lib/ontology/event-types.js';
 import { join, basename, dirname } from 'path';
 
 const TRACKERS_DIR = join(process.cwd(), 'trackers');
@@ -196,6 +197,7 @@ function flattenEvents(timeline: TimelineEra[]): Array<{
   date: string;
   title: string;
   type: string;
+  typeId: string;
   detail: string;
   sources: TimelineEvent['sources'];
 }> {
@@ -204,6 +206,7 @@ function flattenEvents(timeline: TimelineEra[]): Array<{
     date: string;
     title: string;
     type: string;
+    typeId: string;
     detail: string;
     sources: TimelineEvent['sources'];
   }> = [];
@@ -217,6 +220,8 @@ function flattenEvents(timeline: TimelineEra[]): Array<{
           date,
           title: ev.title,
           type: ev.type,
+          // ON-01: the vocabulary id next to the model's free text; `other` when unmapped.
+          typeId: resolveTypeId(ev.type),
           detail: ev.detail,
           sources: ev.sources,
         });
@@ -279,6 +284,7 @@ function generate(): void {
     title: string;
     date: string;
     type: string;
+    typeId: string;
   }> = [];
 
   const buildNow = new Date();
@@ -395,6 +401,7 @@ function generate(): void {
         title: ev.title,
         date: ev.date,
         type: ev.type,
+        typeId: ev.typeId,
       });
     }
 

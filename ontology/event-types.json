@@ -1,0 +1,734 @@
+{
+  "version": 1,
+  "description": "Fixed vocabulary of event types (ON-01, decision O3), in two levels: a group (conflict, diplomacy…) and a type within it (conflict.assault…), aligned with PLOVER where PLOVER has a code. Each event keeps its free-text `type`; `aliases` maps the normalised raw text (lowercase, trimmed, single spaces) to a type id, or to a group id when the raw text is too broad for one type of its group (`political` → `politics`). Aliases are written by scripts/ontology/map-event-types.ts; ontology/event-types-audit.json records how each one was decided.",
+  "groups": [
+    {
+      "id": "conflict",
+      "label": {
+        "en": "Conflict",
+        "es": "Conflicto",
+        "fr": "Conflit",
+        "pt": "Conflito"
+      },
+      "definition": "Armed conflict and security in general, when no single conflict type fits: fighting, military activity, coercion, de-escalation."
+    },
+    {
+      "id": "diplomacy",
+      "label": {
+        "en": "Diplomacy",
+        "es": "Diplomacia",
+        "fr": "Diplomatie",
+        "pt": "Diplomacia"
+      },
+      "definition": "Relations between states in general, when no single diplomacy type fits: talks, statements, agreements, sanctions."
+    },
+    {
+      "id": "politics",
+      "label": {
+        "en": "Politics",
+        "es": "Política",
+        "fr": "Politique",
+        "pt": "Política"
+      },
+      "definition": "Domestic politics in general, when no single politics type fits: government, elections, policy, protest."
+    },
+    {
+      "id": "legal",
+      "label": {
+        "en": "Legal",
+        "es": "Judicial",
+        "fr": "Judiciaire",
+        "pt": "Judicial"
+      },
+      "definition": "Justice and law enforcement in general."
+    },
+    {
+      "id": "economy",
+      "label": {
+        "en": "Economy",
+        "es": "Economía",
+        "fr": "Économie",
+        "pt": "Economia"
+      },
+      "definition": "The economy in general, when no single economy type fits: finance, markets, trade, supply."
+    },
+    {
+      "id": "humanitarian",
+      "label": {
+        "en": "Humanitarian",
+        "es": "Humanitario",
+        "fr": "Humanitaire",
+        "pt": "Humanitário"
+      },
+      "definition": "Civilian harm and humanitarian relief in general."
+    },
+    {
+      "id": "disaster",
+      "label": {
+        "en": "Disaster",
+        "es": "Desastre",
+        "fr": "Catastrophe",
+        "pt": "Desastre"
+      },
+      "definition": "Natural hazards and accidents in general."
+    },
+    {
+      "id": "health",
+      "label": {
+        "en": "Health",
+        "es": "Salud",
+        "fr": "Santé",
+        "pt": "Saúde"
+      },
+      "definition": "Public health in general."
+    },
+    {
+      "id": "science",
+      "label": {
+        "en": "Science and technology",
+        "es": "Ciencia y tecnología",
+        "fr": "Science et technologie",
+        "pt": "Ciência e tecnologia"
+      },
+      "definition": "Science and technology in general, when no single type fits: research, discoveries, launches, milestones."
+    },
+    {
+      "id": "culture",
+      "label": {
+        "en": "Culture and sport",
+        "es": "Cultura y deporte",
+        "fr": "Culture et sport",
+        "pt": "Cultura e esporte"
+      },
+      "definition": "Culture, entertainment and sport in general."
+    },
+    {
+      "id": "society",
+      "label": {
+        "en": "Society",
+        "es": "Sociedad",
+        "fr": "Société",
+        "pt": "Sociedade"
+      },
+      "definition": "Society, religion and history in general."
+    },
+    {
+      "id": "other",
+      "label": {
+        "en": "Other",
+        "es": "Otro",
+        "fr": "Autre",
+        "pt": "Outro"
+      },
+      "definition": "None of the groups fits."
+    }
+  ],
+  "types": [
+    {
+      "id": "conflict.assault",
+      "group": "conflict",
+      "plover": [
+        "ASSAULT"
+      ],
+      "label": {
+        "en": "Attack",
+        "es": "Ataque",
+        "fr": "Attaque",
+        "pt": "Ataque"
+      },
+      "definition": "Use of armed force: attacks, air or missile strikes, battles, bombings, shelling, shootdowns, killings, massacres, terror attacks."
+    },
+    {
+      "id": "conflict.mobilize",
+      "group": "conflict",
+      "plover": [
+        "MOBILIZE",
+        "THREATEN"
+      ],
+      "label": {
+        "en": "Military movement",
+        "es": "Movimiento militar",
+        "fr": "Mouvement militaire",
+        "pt": "Movimento militar"
+      },
+      "definition": "Military posture without reported combat: deployments, buildups, exercises, operations, weapons tests, explicit threats of force."
+    },
+    {
+      "id": "conflict.coerce",
+      "group": "conflict",
+      "plover": [
+        "COERCE"
+      ],
+      "label": {
+        "en": "Coercion",
+        "es": "Coerción",
+        "fr": "Coercition",
+        "pt": "Coerção"
+      },
+      "definition": "Coercion by security forces short of battle: crackdowns, raids, seizures, blockades, detentions, kidnappings, repression, censorship."
+    },
+    {
+      "id": "conflict.ceasefire",
+      "group": "conflict",
+      "plover": [
+        "RETREAT",
+        "CONCEDE"
+      ],
+      "label": {
+        "en": "De-escalation",
+        "es": "Desescalada",
+        "fr": "Désescalade",
+        "pt": "Desescalada"
+      },
+      "definition": "De-escalation: ceasefires, truces, withdrawals, surrenders, prisoner or hostage releases."
+    },
+    {
+      "id": "diplomacy.agreement",
+      "group": "diplomacy",
+      "plover": [
+        "AGREE",
+        "COOPERATE"
+      ],
+      "label": {
+        "en": "Agreement",
+        "es": "Acuerdo",
+        "fr": "Accord",
+        "pt": "Acordo"
+      },
+      "definition": "Agreements and cooperation between states or parties: treaties, accords, peace deals, alliances, accessions, partnerships."
+    },
+    {
+      "id": "diplomacy.talks",
+      "group": "diplomacy",
+      "plover": [
+        "CONSULT"
+      ],
+      "label": {
+        "en": "Talks",
+        "es": "Negociaciones",
+        "fr": "Négociations",
+        "pt": "Negociações"
+      },
+      "definition": "Diplomatic contact: negotiations, summits, meetings, official visits, mediation."
+    },
+    {
+      "id": "diplomacy.statement",
+      "group": "diplomacy",
+      "plover": [
+        "ACCUSE",
+        "REJECT",
+        "REQUEST",
+        "SUPPORT"
+      ],
+      "label": {
+        "en": "Statement",
+        "es": "Declaración",
+        "fr": "Déclaration",
+        "pt": "Declaração"
+      },
+      "definition": "Public positions of governments and officials: statements, reactions, accusations, demands, rejections, expressions of support."
+    },
+    {
+      "id": "diplomacy.sanction",
+      "group": "diplomacy",
+      "plover": [
+        "SANCTION"
+      ],
+      "label": {
+        "en": "Sanction",
+        "es": "Sanción",
+        "fr": "Sanction",
+        "pt": "Sanção"
+      },
+      "definition": "Punitive non-military measures between states: sanctions, embargoes, punitive tariffs, expulsions, severed ties."
+    },
+    {
+      "id": "politics.election",
+      "group": "politics",
+      "plover": [],
+      "label": {
+        "en": "Election",
+        "es": "Elección",
+        "fr": "Élection",
+        "pt": "Eleição"
+      },
+      "definition": "Elections, referendums, campaigns, primaries and their results."
+    },
+    {
+      "id": "politics.government",
+      "group": "politics",
+      "plover": [],
+      "label": {
+        "en": "Government",
+        "es": "Gobierno",
+        "fr": "Gouvernement",
+        "pt": "Governo"
+      },
+      "definition": "Domestic politics and power: appointments, resignations, cabinets, leadership changes, coups, party politics, scandals."
+    },
+    {
+      "id": "politics.policy",
+      "group": "politics",
+      "plover": [],
+      "label": {
+        "en": "Policy",
+        "es": "Política pública",
+        "fr": "Politique publique",
+        "pt": "Política pública"
+      },
+      "definition": "Laws and public policy: legislation, decrees, regulation, reforms, constitutional changes, government programmes."
+    },
+    {
+      "id": "politics.protest",
+      "group": "politics",
+      "plover": [
+        "PROTEST"
+      ],
+      "label": {
+        "en": "Protest",
+        "es": "Protesta",
+        "fr": "Manifestation",
+        "pt": "Protesto"
+      },
+      "definition": "Protests, demonstrations, labour strikes, riots, civil unrest, resistance movements."
+    },
+    {
+      "id": "legal.judicial",
+      "group": "legal",
+      "plover": [],
+      "label": {
+        "en": "Legal",
+        "es": "Judicial",
+        "fr": "Judiciaire",
+        "pt": "Judicial"
+      },
+      "definition": "Justice and law enforcement: court rulings, trials, charges, indictments, investigations, criminal arrests, corruption cases."
+    },
+    {
+      "id": "economy.finance",
+      "group": "economy",
+      "plover": [],
+      "label": {
+        "en": "Economy",
+        "es": "Economía",
+        "fr": "Économie",
+        "pt": "Economia"
+      },
+      "definition": "Economy and finance: markets, prices, inflation, interest rates, budgets, investment, company results, economic forecasts."
+    },
+    {
+      "id": "economy.trade",
+      "group": "economy",
+      "plover": [],
+      "label": {
+        "en": "Trade and supply",
+        "es": "Comercio y suministro",
+        "fr": "Commerce et approvisionnement",
+        "pt": "Comércio e abastecimento"
+      },
+      "definition": "Trade and supply: trade deals, tariffs, shipping, energy and commodity supply, supply-chain and infrastructure disruption."
+    },
+    {
+      "id": "humanitarian.crisis",
+      "group": "humanitarian",
+      "plover": [
+        "AID"
+      ],
+      "label": {
+        "en": "Humanitarian",
+        "es": "Humanitario",
+        "fr": "Humanitaire",
+        "pt": "Humanitário"
+      },
+      "definition": "Civilian harm and relief: casualty tolls, displacement, refugees, famine, aid delivery, evacuations, human-rights abuses."
+    },
+    {
+      "id": "disaster.hazard",
+      "group": "disaster",
+      "plover": [],
+      "label": {
+        "en": "Disaster",
+        "es": "Desastre",
+        "fr": "Catastrophe",
+        "pt": "Desastre"
+      },
+      "definition": "Natural hazards and accidents: earthquakes, storms, floods, wildfires, droughts, landslides, explosions, outages, environmental damage."
+    },
+    {
+      "id": "health.outbreak",
+      "group": "health",
+      "plover": [],
+      "label": {
+        "en": "Health",
+        "es": "Salud",
+        "fr": "Santé",
+        "pt": "Saúde"
+      },
+      "definition": "Public health: disease outbreaks, case counts, variants, lockdowns, vaccination campaigns, health advisories."
+    },
+    {
+      "id": "science.research",
+      "group": "science",
+      "plover": [],
+      "label": {
+        "en": "Research",
+        "es": "Investigación",
+        "fr": "Recherche",
+        "pt": "Pesquisa"
+      },
+      "definition": "Science: discoveries, breakthroughs, studies, publications, experiments, clinical trials, regulatory approvals of products."
+    },
+    {
+      "id": "science.technology",
+      "group": "science",
+      "plover": [],
+      "label": {
+        "en": "Technology",
+        "es": "Tecnología",
+        "fr": "Technologie",
+        "pt": "Tecnologia"
+      },
+      "definition": "Technology and engineering: launches, missions, product releases, technical milestones, infrastructure and energy projects."
+    },
+    {
+      "id": "culture.event",
+      "group": "culture",
+      "plover": [],
+      "label": {
+        "en": "Culture and sport",
+        "es": "Cultura y deporte",
+        "fr": "Culture et sport",
+        "pt": "Cultura e esporte"
+      },
+      "definition": "Culture, entertainment and sport: concerts, tours, albums, films, awards, records, matches, tournaments, qualifications."
+    },
+    {
+      "id": "society.social",
+      "group": "society",
+      "plover": [],
+      "label": {
+        "en": "Society",
+        "es": "Sociedad",
+        "fr": "Société",
+        "pt": "Sociedade"
+      },
+      "definition": "Society and history: social issues, religion, migration, crime, commemorations, public controversies, historical developments."
+    },
+    {
+      "id": "other",
+      "group": "other",
+      "plover": [],
+      "label": {
+        "en": "Other",
+        "es": "Otro",
+        "fr": "Autre",
+        "pt": "Outro"
+      },
+      "definition": "None of the types above fits, or the raw type is too generic to classify (for example 'update' or 'event')."
+    }
+  ],
+  "aliases": {
+    "accession": "diplomacy.agreement",
+    "accord": "diplomacy.agreement",
+    "advisory": "health.outbreak",
+    "aerial-incident": "conflict",
+    "aftershock": "disaster.hazard",
+    "ai": "science.technology",
+    "air-quality": "disaster",
+    "airstrike": "conflict.assault",
+    "album": "culture.event",
+    "alert": "other",
+    "alliance": "diplomacy.agreement",
+    "analysis": "other",
+    "announcement": "other",
+    "approval": "science.research",
+    "archaeological": "other",
+    "arrest": "legal.judicial",
+    "assassination": "other",
+    "assessment": "other",
+    "atrocity": "other",
+    "attack": "conflict.assault",
+    "award": "culture.event",
+    "battle": "other",
+    "biosafety": "health.outbreak",
+    "border-change": "other",
+    "breakthrough": "science",
+    "cartel-action": "conflict",
+    "cartel-violence": "other",
+    "case-count": "health.outbreak",
+    "casualties": "humanitarian.crisis",
+    "casualty": "other",
+    "ceasefire": "conflict.ceasefire",
+    "chemical-weapons": "conflict",
+    "cia-op": "conflict",
+    "citizenship": "other",
+    "civilian_casualties": "humanitarian.crisis",
+    "civilian-incident": "other",
+    "claim": "diplomacy.statement",
+    "claims": "other",
+    "clash": "conflict",
+    "clashes": "conflict",
+    "cleanup": "other",
+    "climate": "disaster.hazard",
+    "clinical": "science.research",
+    "clinical_trial": "science.research",
+    "clinical-trial": "science.research",
+    "collab": "other",
+    "collaboration": "other",
+    "colonization": "other",
+    "commemoration": "society.social",
+    "commissioning": "science.technology",
+    "computing": "science.technology",
+    "concert": "culture.event",
+    "conflict": "conflict",
+    "conquest": "other",
+    "conservation": "other",
+    "constitutional": "politics",
+    "contract": "other",
+    "controversy": "other",
+    "corruption": "legal.judicial",
+    "coup": "politics.government",
+    "coverup": "other",
+    "crackdown": "conflict.coerce",
+    "crew": "other",
+    "crime": "other",
+    "crisis": "other",
+    "cultural": "other",
+    "cyber": "other",
+    "cyclone": "disaster.hazard",
+    "data": "health.outbreak",
+    "data-release": "science",
+    "defense": "other",
+    "demolition": "other",
+    "deployment": "science",
+    "detention": "other",
+    "development": "other",
+    "diplomacy": "diplomacy",
+    "diplomatic": "diplomacy",
+    "disaster": "disaster.hazard",
+    "discovery": "science.research",
+    "displacement": "humanitarian.crisis",
+    "dispute": "other",
+    "domestic-policy": "politics",
+    "draw": "other",
+    "drone-incident": "conflict.assault",
+    "drought-flood": "disaster.hazard",
+    "earthquake": "disaster.hazard",
+    "ecclesiastical": "other",
+    "econ": "economy.finance",
+    "economic": "economy.finance",
+    "economic-impact": "economy.finance",
+    "economics": "economy.finance",
+    "economy": "economy.finance",
+    "election": "politics.election",
+    "elimination-status": "health.outbreak",
+    "energy": "other",
+    "energy-agriculture": "other",
+    "energy-crisis": "other",
+    "energy-supply": "economy.trade",
+    "enforcement": "other",
+    "enlargement": "other",
+    "environment": "disaster.hazard",
+    "environmental": "disaster.hazard",
+    "epidemiology": "health.outbreak",
+    "escalation": "other",
+    "eu-relation": "diplomacy",
+    "evacuation": "other",
+    "evacuation-emergency": "other",
+    "event": "other",
+    "executive": "politics",
+    "expansion": "other",
+    "experiment": "science.research",
+    "explosion": "disaster.hazard",
+    "export-policy": "other",
+    "extreme-weather": "disaster.hazard",
+    "failure": "other",
+    "financial": "economy.finance",
+    "firefighting": "disaster.hazard",
+    "fishery-agriculture": "other",
+    "fixture": "culture.event",
+    "forecast-update": "other",
+    "foreign-policy": "other",
+    "freshness": "other",
+    "frontline": "other",
+    "funding": "other",
+    "gang-attack": "conflict",
+    "glof": "disaster.hazard",
+    "governance": "politics",
+    "government": "politics",
+    "ground": "other",
+    "hardware": "science.technology",
+    "hazard": "disaster.hazard",
+    "health": "health.outbreak",
+    "health-monitoring": "health.outbreak",
+    "heat-drought": "disaster.hazard",
+    "historical": "society.social",
+    "holocaust": "society.social",
+    "hospitalization": "health.outbreak",
+    "human_rights": "other",
+    "human-rights": "other",
+    "humanitarian": "humanitarian.crisis",
+    "humanitarian-response": "humanitarian.crisis",
+    "hybrid-warfare": "conflict",
+    "immigration": "other",
+    "impact": "other",
+    "implementation": "other",
+    "incident": "other",
+    "incursion": "conflict",
+    "industry": "other",
+    "infrastructure": "disaster.hazard",
+    "infrastructure-strike": "conflict.assault",
+    "institution": "other",
+    "institutional": "other",
+    "integrity": "other",
+    "intelligence": "other",
+    "intercept": "conflict",
+    "international": "other",
+    "invasion": "conflict",
+    "investigation": "other",
+    "investment": "economy.finance",
+    "judicial": "legal.judicial",
+    "justice": "other",
+    "kidnapping": "other",
+    "kinetic": "conflict.assault",
+    "landing": "science.technology",
+    "landslide": "disaster.hazard",
+    "launch": "science.technology",
+    "leadership": "politics.government",
+    "legal": "other",
+    "legal-political": "other",
+    "legislation": "politics.policy",
+    "legislative": "politics",
+    "listing": "other",
+    "lockdown": "health.outbreak",
+    "logistics": "economy.trade",
+    "maritime": "other",
+    "maritime-attack": "conflict.assault",
+    "maritime-incident": "conflict",
+    "market": "economy.finance",
+    "markets": "economy.finance",
+    "massacre": "conflict.assault",
+    "match": "culture.event",
+    "match-result": "culture.event",
+    "medical": "health.outbreak",
+    "medical-update": "other",
+    "memorial": "society.social",
+    "migration": "society.social",
+    "milestone": "other",
+    "military": "conflict.assault",
+    "military-advance": "conflict",
+    "military-escalation": "conflict",
+    "military-op": "conflict",
+    "mission": "science.technology",
+    "nato": "other",
+    "naval": "conflict",
+    "negotiation": "diplomacy.talks",
+    "nuclear": "other",
+    "obituary": "other",
+    "observation": "other",
+    "occupation": "other",
+    "offensive": "conflict",
+    "oil-infrastructure-strike": "other",
+    "operation": "other",
+    "operations": "other",
+    "outage": "other",
+    "outbreak": "health.outbreak",
+    "outbreak-spread": "health.outbreak",
+    "partnership": "diplomacy.agreement",
+    "peace": "other",
+    "personnel": "politics.government",
+    "piracy": "other",
+    "planting": "other",
+    "police-response": "other",
+    "policy": "politics.policy",
+    "policy-response": "diplomacy",
+    "political": "politics",
+    "political-response": "diplomacy.statement",
+    "politics": "politics.government",
+    "price": "economy.finance",
+    "prison": "other",
+    "product": "science",
+    "protest": "politics.protest",
+    "public-appearance": "other",
+    "public-statement": "diplomacy.statement",
+    "publication": "other",
+    "qualification": "culture.event",
+    "raid": "conflict.coerce",
+    "rationing": "other",
+    "reaction": "diplomacy.statement",
+    "recall": "other",
+    "reconstruction": "other",
+    "record": "culture.event",
+    "recovery": "other",
+    "refinery-outage": "other",
+    "reforestation": "other",
+    "reform": "politics.policy",
+    "regulatory": "other",
+    "religious": "other",
+    "renewable": "other",
+    "report": "other",
+    "rescue": "other",
+    "research": "science.research",
+    "resistance": "other",
+    "response": "other",
+    "restoration": "other",
+    "retaliation": "other",
+    "revolution": "other",
+    "rewilding": "other",
+    "rule-of-law": "other",
+    "safety": "other",
+    "sanction": "diplomacy.sanction",
+    "sanctions": "diplomacy.sanction",
+    "scandal": "politics.government",
+    "scientific": "science.research",
+    "security": "other",
+    "security-operation": "other",
+    "seismic": "disaster.hazard",
+    "seizure": "other",
+    "setback": "other",
+    "settlement": "other",
+    "settler-violence": "conflict",
+    "shipping": "economy.trade",
+    "shipping-attack": "conflict.assault",
+    "shipping-disruption": "economy.trade",
+    "shootdown": "conflict.assault",
+    "siege": "conflict",
+    "situation-update": "other",
+    "social": "other",
+    "society": "society.social",
+    "space": "science.technology",
+    "spending": "other",
+    "spoiler": "other",
+    "sports": "culture.event",
+    "squad": "culture.event",
+    "statement": "diplomacy.statement",
+    "strategic-bombing": "conflict.assault",
+    "strategic-update": "other",
+    "strike": "conflict.assault",
+    "strike-claim": "other",
+    "summit": "diplomacy.talks",
+    "supplychain": "economy.trade",
+    "surrender": "conflict.ceasefire",
+    "surveillance": "other",
+    "tariff": "economy.trade",
+    "technical": "science.technology",
+    "technology": "science.technology",
+    "territorial": "other",
+    "terror-attack": "conflict.assault",
+    "test-flight": "science.technology",
+    "threat": "other",
+    "trade": "economy.trade",
+    "treaty": "diplomacy.agreement",
+    "trial": "science.research",
+    "typhoon": "disaster.hazard",
+    "unrest": "politics.protest",
+    "update": "other",
+    "vaccination": "health.outbreak",
+    "vaccine": "other",
+    "variant": "health.outbreak",
+    "venue": "other",
+    "violence": "conflict",
+    "west-bank": "other",
+    "wildfire": "disaster.hazard"
+  }
+}

@@ -3,7 +3,17 @@ import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { boundedList, boundedObject, createStore, filterTrackers, isSafeSlug, isWatchboardRoot, resolveRepoRoot } from "./lib.js";
+import {
+  boundedList,
+  boundedObject,
+  createStore,
+  filterTrackers,
+  isSafeSlug,
+  isWatchboardRoot,
+  loadEventTypeResolver,
+  normalizeRawType,
+  resolveRepoRoot,
+} from "./lib.js";
 
 function write(path: string, value: unknown): void {
   mkdirSync(join(path, ".."), { recursive: true });
@@ -142,6 +152,54 @@ test("boundedObject withholds an oversized object as valid JSON", () => {
   const out = JSON.parse(boundedObject({ big: "x".repeat(100) }, 50));
   assert.equal(out.truncated, true);
   assert.match(out.error, /exceeded 50 characters/);
+});
+
+// ── Event-type vocabulary (ON-01) ──
+
+function withVocabulary(root: string): string {
+  write(join(root, "ontology", "event-types.json"), {
+    types: [{ id: "diplomacy.talks" }, { id: "conflict.assault" }, { id: "other" }],
+    groups: [{ id: "diplomacy" }, { id: "conflict" }, { id: "other" }],
+    aliases: { diplomacy: "diplomacy.talks", strike: "conflict.assault", "peace talks": "diplomacy" },
+  });
+  return root;
+}
+
+test("normalizeRawType matches src/lib/ontology/event-types.ts (same cases as its test)", () => {
+  assert.equal(normalizeRawType("  Diplomatic  "), "diplomatic");
+  assert.equal(normalizeRawType("Peace\t Talks"), "peace talks");
+  assert.equal(normalizeRawType("MILITARY-OP"), "military-op");
+});
+
+test("events carry the vocabulary typeId next to the raw type", () => {
+  const store = createStore(withVocabulary(fixture()));
+  const events = store.loadTrackerEvents("zulu", 10);
+  assert.deepEqual(
+    events.map((e) => [e.id, e.type, e.typeId]),
+    [
+      ["z1", "strike", "conflict.assault"],
+      ["z2", "diplomacy", "diplomacy.talks"],
+    ],
+  );
+  const hit = store.searchEvents("ceasefire", "zulu", 5)[0];
+  assert.equal(hit.typeId, "diplomacy.talks");
+});
+
+test("the resolver is case-insensitive, accepts type ids and group aliases, and falls back to other", () => {
+  const resolve = loadEventTypeResolver(withVocabulary(fixture()));
+  assert.ok(resolve);
+  assert.equal(resolve(" STRIKE "), "conflict.assault");
+  assert.equal(resolve("Peace Talks"), "diplomacy");
+  assert.equal(resolve("conflict.assault"), "conflict.assault");
+  assert.equal(resolve("never-seen"), "other");
+  assert.equal(resolve("constructor"), "other");
+  assert.equal(resolve(undefined), "other");
+});
+
+test("without a vocabulary file events are returned unchanged", () => {
+  const store = createStore(fixture());
+  assert.equal(loadEventTypeResolver(fixture()), null);
+  assert.equal("typeId" in store.loadTrackerEvents("zulu", 10)[0], false);
 });
 
 test("filterTrackers drops drafts and filters by domain, status and topic", () => {
