@@ -33,6 +33,8 @@ export interface TrackerConfig {
   region?: string;
   country?: string;
   tags?: string[];
+  /** Topic vocabulary ids (ontology/topics.json). */
+  topics?: string[];
   series?: string;
 }
 
@@ -374,6 +376,22 @@ export function createStore(repoRoot: string, onParseError?: ParseErrorReporter)
 export type Store = ReturnType<typeof createStore>;
 
 // ── Response shaping ──
+
+/**
+ * The trackers list_trackers returns: never drafts, then the optional exact
+ * filters. `topic` matches one id of the topic vocabulary
+ * (ontology/topics.json), e.g. "nuclear-weapons".
+ */
+export function filterTrackers(
+  configs: TrackerConfig[],
+  filter: { domain?: string; status?: string; topic?: string },
+): TrackerConfig[] {
+  return configs
+    .filter((t) => t.status !== "draft")
+    .filter((t) => !filter.domain || t.domain === filter.domain)
+    .filter((t) => !filter.status || t.status === filter.status)
+    .filter((t) => !filter.topic || (Array.isArray(t.topics) && t.topics.includes(filter.topic)));
+}
 
 /**
  * Serialise a list inside an envelope, dropping whole items from the end

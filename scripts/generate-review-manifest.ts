@@ -1,5 +1,7 @@
 import fs from 'fs';
 import path from 'path';
+import { hintsFor } from './lib/story-queue.js';
+import { loadQueue } from './story-queue.js';
 
 const trackersDir = 'trackers';
 const slugs = (process.env.ELIGIBLE_SLUGS || '').split(/\s+/).filter(Boolean);
@@ -11,6 +13,9 @@ if (slugs.length === 0) {
 
 const today = new Date();
 const todayStr = today.toISOString().slice(0, 10);
+// Stories the missing-story queue folded into a tracker (scripts/lib/story-queue.ts):
+// each reaches the tracker's next FOLD_HINT_RUNS nightly runs as a storyHints entry.
+const storyQueue = loadQueue();
 
 for (const slug of slugs) {
   const dataDir = path.join(trackersDir, slug, 'data');
@@ -124,6 +129,7 @@ for (const slug of slugs) {
     totalEvents,
     gapDays: gapDaysCapped,
     gapDaysDropped,
+    storyHints: hintsFor(storyQueue, slug),
   };
 
   const manifestPath = path.join(dataDir, 'review-manifest.json');
@@ -133,5 +139,6 @@ for (const slug of slugs) {
   const dropped = gapDaysDropped.length
     ? ` (${gapDaysDropped.length} older gaps deferred: ${gapDaysDropped[gapDaysDropped.length - 1]}..${gapDaysDropped[0]})`
     : '';
-  console.log(`Generated manifest for ${slug}: ${days.length} days, ${gapDaysCapped.length} gaps${dropped}, ${totalEvents} total events`);
+  const hints = manifest.storyHints.length ? `, ${manifest.storyHints.length} story hint(s)` : '';
+  console.log(`Generated manifest for ${slug}: ${days.length} days, ${gapDaysCapped.length} gaps${dropped}, ${totalEvents} total events${hints}`);
 }

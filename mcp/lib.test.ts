@@ -13,6 +13,7 @@ import {
   normalizeRawType,
   resolveRepoRoot,
 } from "./lib.js";
+import { boundedList, boundedObject, createStore, filterTrackers, isSafeSlug, isWatchboardRoot, resolveRepoRoot } from "./lib.js";
 
 function write(path: string, value: unknown): void {
   mkdirSync(join(path, ".."), { recursive: true });
@@ -199,4 +200,17 @@ test("without a vocabulary file events are returned unchanged", () => {
   const store = createStore(fixture());
   assert.equal(loadEventTypeResolver(fixture()), null);
   assert.equal("typeId" in store.loadTrackerEvents("zulu", 10)[0], false);
+test("filterTrackers drops drafts and filters by domain, status and topic", () => {
+  const base = { name: "n", shortName: "s", description: "d" };
+  const configs = [
+    { ...base, slug: "a", domain: "conflict", status: "active" as const, topics: ["armed-conflict", "nuclear-weapons"] },
+    { ...base, slug: "b", domain: "conflict", status: "archived" as const, topics: ["armed-conflict"] },
+    { ...base, slug: "c", domain: "science", status: "active" as const },
+    { ...base, slug: "d", domain: "conflict", status: "draft" as const, topics: ["nuclear-weapons"] },
+  ];
+  const slugs = (f: Parameters<typeof filterTrackers>[1]) => filterTrackers(configs, f).map((t) => t.slug);
+  assert.deepEqual(slugs({}), ["a", "b", "c"]);
+  assert.deepEqual(slugs({ topic: "nuclear-weapons" }), ["a"]);
+  assert.deepEqual(slugs({ topic: "armed-conflict", status: "archived" }), ["b"]);
+  assert.deepEqual(slugs({ domain: "science", topic: "armed-conflict" }), []);
 });

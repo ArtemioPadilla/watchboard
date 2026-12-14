@@ -11,6 +11,7 @@
  * agreed with the heavy scan, and whether the promotion gate is met.
  */
 import type { CSSProperties } from 'react';
+import { evaluateGate, GATE_THRESHOLDS } from '../../../lib/decider-gate';
 import type { DaySummary, ShadowFile } from '../../../../scripts/lib/decider-shadow';
 import { Panel, cell, num, FONT_MONO, isStale } from './ObservabilityPanels';
 
@@ -90,15 +91,14 @@ export function splitTransitions(tr: Record<string, number>): { unchanged: numbe
 }
 
 /*
- * Promotion gate. TODO: switch to src/lib/decider-gate.ts once it is merged
- * (written in parallel); until then the same three thresholds live here, read
- * from the proposal, so the panel and the gate cannot be compared yet.
+ * Promotion gate: the panel shows the same verdict the heavy-scan prefilter
+ * acts on (src/lib/decider-gate.ts), split into its three checks.
  */
 export const GATE = {
-  minDays: 7,
-  minPointsOverKeywords: 15,
-  maxContradictedShare: 0.05,
-  minDrops: 30,
+  minDays: GATE_THRESHOLDS.minDays,
+  minPointsOverKeywords: GATE_THRESHOLDS.minLiftPp,
+  maxContradictedShare: GATE_THRESHOLDS.maxMissRate,
+  minDrops: GATE_THRESHOLDS.minDrops,
 } as const;
 
 export type GateStatus = 'met' | 'not-met' | 'not-enough-data';
@@ -112,41 +112,36 @@ export interface GateCheck {
 
 export interface GateResult {
   checks: GateCheck[];
-  /** True only when every check is met. */
+  /** True only when every check is met — the prefilter's own verdict. */
   met: boolean;
 }
 
 export function deciderGate(file: ShadowFile | null): GateResult {
-  const t = totals(file ?? { version: 1, model: '', revision: '', lastWindowEnd: null, days: {} });
+  const g = evaluateGate(file);
   const days: GateCheck = {
     id: 'days',
     threshold: `≥ ${GATE.minDays} days with data`,
-    status: t.daysWithData >= GATE.minDays ? 'met' : 'not-enough-data',
-    detail: `${t.daysWithData} day(s) with data`,
+    status: g.days >= GATE.minDays ? 'met' : 'not-enough-data',
+    detail: `${g.days} day(s) with data`,
   };
-
-  const kwPct = percent(t.vsHeavy.kwRight, t.vsHeavy.n);
-  const bPct = percent(t.vsHeavy.bRight, t.vsHeavy.n);
+  const kwPct = g.kwAgreement == null ? null : g.kwAgreement * 100;
+  const bPct = g.bAgreement == null ? null : g.bAgreement * 100;
   const agreement: GateCheck = {
     id: 'agreement',
     threshold: `policy B agrees with the heavy scan ≥ keywords + ${GATE.minPointsOverKeywords} points`,
-    status: kwPct == null || bPct == null ? 'not-enough-data' : bPct - kwPct >= GATE.minPointsOverKeywords ? 'met' : 'not-met',
-    detail: kwPct == null || bPct == null
+    status: g.liftPp == null ? 'not-enough-data' : g.liftPp >= GATE.minPointsOverKeywords ? 'met' : 'not-met',
+    detail: kwPct == null || bPct == null || g.liftPp == null
       ? 'no candidate triaged by the heavy scan yet'
-      : `B ${formatPercent(bPct)} vs keywords ${formatPercent(kwPct)} of ${t.vsHeavy.n} (${bPct - kwPct >= 0 ? '+' : ''}${(bPct - kwPct).toFixed(1)} points)`,
+      : `B ${formatPercent(bPct)} vs keywords ${formatPercent(kwPct)} of ${g.n} (${g.liftPp >= 0 ? '+' : ''}${g.liftPp.toFixed(1)} points)`,
   };
-
-  const drops = t.vsHeavy.droppedHeavyAgreed + t.vsHeavy.droppedHeavyDisagreed;
-  const contradicted = drops > 0 ? t.vsHeavy.droppedHeavyDisagreed / drops : null;
+  const contradicted = g.missRate;
   const dropCheck: GateCheck = {
     id: 'drops',
     threshold: `drops contradicted by the heavy scan < ${Math.round(GATE.maxContradictedShare * 100)}% with ≥ ${GATE.minDrops} drops`,
-    status: drops < GATE.minDrops ? 'not-enough-data' : (contradicted ?? 1) < GATE.maxContradictedShare ? 'met' : 'not-met',
-    detail: `${t.vsHeavy.droppedHeavyDisagreed} of ${drops} drop(s) contradicted${contradicted == null ? '' : ` (${formatPercent(contradicted * 100)})`}`,
+    status: g.drops < GATE.minDrops ? 'not-enough-data' : (contradicted ?? 1) < GATE.maxContradictedShare ? 'met' : 'not-met',
+    detail: `${Math.round((contradicted ?? 0) * g.drops)} of ${g.drops} drop(s) contradicted${contradicted == null ? '' : ` (${formatPercent(contradicted * 100)})`}`,
   };
-
-  const checks = [days, agreement, dropCheck];
-  return { checks, met: checks.every((c) => c.status === 'met') };
+  return { checks: [days, agreement, dropCheck], met: g.open };
 }
 
 export interface RescuedItem { day: string; title: string; url: string; tracker: string }

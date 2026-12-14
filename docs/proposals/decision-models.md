@@ -1,6 +1,6 @@
 # Modelos de decisión ("System 1") para rutear el light scan
 
-**Fecha:** 2026-12-10 · **Estado:** evaluado, propuesta para decidir
+**Fecha:** 2026-12-10 · **Estado:** modo sombra y prefiltro del heavy scan con compuerta automática implementados (2026-12-14)
 
 ## Recomendación
 
@@ -105,7 +105,7 @@ Lo que se ve en los ejemplos:
 
 ## Modo sombra (implementado)
 
-`.github/workflows/decider-shadow.yml` corre 6 veces al día. Sus límites:
+`.github/workflows/decider-shadow.yml` corre 6 veces al día. Levanta el modelo con `.github/actions/decider-serve`: espera `GET /health` con sondas cortas y luego manda una sola petición de calentamiento con 300 s de límite. Antes sondeaba `/v1/systemone` con 10 s de límite, y como la primera pasada en CPU fría tarda 15–35 s, la mitad de las corridas fallaba con el servidor ya arriba. Sus límites:
 - no toca el light scan;
 - no usa secretos ni cuota de Claude;
 - corre E2B con revisión fija, torch solo CPU (1.1 GB) y bf16.
@@ -134,10 +134,38 @@ Prueba local con 40 candidatos reales del 10 de diciembre:
    - escribe las dos decisiones en un artefacto y en `public/_metrics/decider-shadow.json`;
    - cuando el heavy scan haya triado esos candidatos, compara las dos rutas con su decisión.
    - Sin secretos y sin tocar el light scan.
-2. Tras una o dos semanas, decidir con esos números si se pasa a producción (servidor pequeño) y si se extiende a otras decisiones:
+2. ~~**Prefiltro del heavy scan detrás de una compuerta automática**~~ (hecho, ver abajo). Ya no hace falta decidir a mano cuándo pasar a producción para esta decisión: la compuerta lo decide con los números de la sombra.
+3. Después, con los mismos números, decidir si se extiende a otras decisiones:
    - O3, tipos de evento;
    - "¿mismo suceso?" en la ontología;
    - "¿merece tracker?" para borradores y Scout.
+
+## Prefiltro del heavy scan (fase 2, implementado)
+
+En el job `scan` de `hourly-scan.yml`, antes del triage con Claude:
+- con 3 candidatos o más, levanta el modelo en el runner con la acción `.github/actions/decider-serve` (la misma que usa la sombra) y corre `scripts/decider/prefilter.ts`;
+- con menos de 3, o con la variable del repo `DECIDER_PREFILTER` en `off`, no levanta nada.
+
+Qué puede descartar (`scripts/decider/prefilter-plan.ts`): solo los candidatos que las palabras clave mandan a la cola y que la política B descarta. Nunca descarta:
+- una alerta de las palabras clave;
+- nada que el light scan haya alertado (puntaje de alerta en la cola, o `update` del light scan en el triage log);
+- un descarte de las palabras clave (la sombra no mide esa transición contra el heavy scan);
+- un titular que el modelo llama noticia de última hora sin tracker en la lista corta: es justo lo que el triage puede convertir en tracker nuevo. Se agregó tras la prueba local: un sismo con muertos en China que las palabras clave habían mandado a `china-tech-revolution`.
+
+La compuerta (`src/lib/decider-gate.ts`) lee `public/_metrics/decider-shadow.json` y se abre sola cuando, sumando todos los días del archivo:
+- hay al menos 7 días con candidatos que el heavy scan ya triagió;
+- la coincidencia de la política B con el heavy scan supera a la de las palabras clave por 15 puntos o más (`bRight/n − kwRight/n`);
+- de lo que B descartó, el heavy scan usó menos del 5 %, con al menos 30 descartes medidos;
+- el archivo midió el mismo modelo y la misma revisión que corre el prefiltro.
+
+Con la compuerta cerrada solo registra en el resumen del paso lo que descartaría. Abierta:
+- quita esos candidatos de la entrada del triage;
+- registra cada uno en `heavy-triage.json` como `discard` con la razón "decision-model prefilter (gate open)";
+- si no queda ninguno, no llama al triage.
+
+Nunca detiene el heavy scan: si el modelo no arranca, si una llamada falla tras dos reintentos o si se agota el presupuesto de 360 s, todo va al triage como antes. Cada paso del modelo tiene `continue-on-error` y un límite de tiempo.
+
+Al 14 de diciembre la compuerta está cerrada solo por los días (4 de 7): B coincide 17.4 puntos más que las palabras clave y el heavy scan usó 3 de sus 67 descartes (4.5 %).
 
 ## Cómo repetir la evaluación
 
