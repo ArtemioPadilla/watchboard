@@ -103,6 +103,16 @@ describe('hourly triage parse (scripts/ci/parse-triage-plan.ts)', () => {
     expect(stderr).toContain('no-such-tracker');
   });
 
+  it('sends new trackers to the story queue, never to the act matrix', () => {
+    const { entries, output, stderr } = runParse({
+      updates: [],
+      newTrackers: [{ suggestedSlug: 'gansu-earthquake-2026', suggestedName: 'Gansu Earthquake', triggerEvent: ev }],
+    });
+    expect(entries).toEqual([]);
+    expect(output).toContain('has_actions=false');
+    expect(stderr).toContain('gansu-earthquake-2026 goes to the story queue');
+  });
+
   it('writes only name=value lines to GITHUB_OUTPUT', () => {
     const { output } = runParse({
       updates: [
