@@ -1,7 +1,6 @@
 # Ontología de trackers y eventos — plan detallado
 
-**Fecha:** 2026-12-09 · **Estado:** aprobada el 2026-12-09 con las decisiones O1, O2, O4, O5 y O6 del dueño (§11); O3 decidida el 2026-12-14 (vocabulario propio alineado con PLOVER). ON-01 y ON-02 implementados · **Actualiza:** [2026-04-22-knowledge-graph-design.md](2026-04-22-knowledge-graph-design.md), aprobada en abril y nunca implementada.
-**Fecha:** 2026-12-09 · **Estado:** aprobada el 2026-12-09 con las decisiones O1, O2, O4, O5 y O6 del dueño (§11); **O3 sigue pendiente** (el dueño pidió explicación), así que ON-01 no empieza. ON-02 y ON-03 implementados · **Actualiza:** [2026-04-22-knowledge-graph-design.md](2026-04-22-knowledge-graph-design.md), aprobada en abril y nunca implementada.
+**Fecha:** 2026-12-09 · **Estado:** aprobada el 2026-12-09 con las decisiones O1, O2, O4, O5 y O6 del dueño (§11); O3 decidida el 2026-12-14 (vocabulario propio alineado con PLOVER). ON-01, ON-02 y ON-03 implementados · **Actualiza:** [2026-04-22-knowledge-graph-design.md](2026-04-22-knowledge-graph-design.md), aprobada en abril y nunca implementada.
 
 ## 1. Resumen
 
@@ -73,8 +72,6 @@ Ejemplo: el artículo de NPR del 2 de mayo sobre la contrapropuesta iraní de 14
 | **Suceso** | el hecho del mundo, independiente de quién lo cuente | `hp_{YYYYMMDD}_{hash6}` | `ontology/happenings/{YYYY-MM}.json` |
 | **Entidad** | persona, organización, Estado, grupo armado, lugar o concepto | QID de Wikidata (`Q794` = Irán); `x_{slug}` solo si no existe en Wikidata | `ontology/entities/{tipo}.json` |
 | **Tipo de evento** | vocabulario controlado de ~20 tipos en 2 niveles | `conflict.assault`, `diplomacy.agreement`… (o el grupo, `diplomacy`) | `ontology/event-types.json` |
-| **Tema** | vocabulario controlado que reemplaza a los 729 tags | `topic:nuclear`, `topic:migration`… | `ontology/vocab/topics.json` |
-| **Tipo de evento** | vocabulario controlado de ~20 tipos en 2 niveles | `conflict.attack`, `diplomacy.agreement`… | `ontology/vocab/event-types.json` |
 | **Tema** | vocabulario controlado que reemplaza a los 729 tags | `nuclear-weapons`, `migration`… (nombre en el grafo: `topic:<id>`) | `ontology/topics.json` (ON-03) |
 
 El Evento local **no se mueve ni se reescribe**: gana campos opcionales (`happening`, `actors`, `place`); `typeId` ni siquiera se escribe, se deriva en el build del texto de `type` (ON-01, §4). Así la migración es aditiva, el sitio sigue funcionando en cada paso y la traducción (#404) no se toca.

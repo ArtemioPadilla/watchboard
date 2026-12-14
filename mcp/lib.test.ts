@@ -7,13 +7,13 @@ import {
   boundedList,
   boundedObject,
   createStore,
+  filterTrackers,
   isSafeSlug,
   isWatchboardRoot,
   loadEventTypeResolver,
   normalizeRawType,
   resolveRepoRoot,
 } from "./lib.js";
-import { boundedList, boundedObject, createStore, filterTrackers, isSafeSlug, isWatchboardRoot, resolveRepoRoot } from "./lib.js";
 
 function write(path: string, value: unknown): void {
   mkdirSync(join(path, ".."), { recursive: true });
@@ -200,6 +200,8 @@ test("without a vocabulary file events are returned unchanged", () => {
   const store = createStore(fixture());
   assert.equal(loadEventTypeResolver(fixture()), null);
   assert.equal("typeId" in store.loadTrackerEvents("zulu", 10)[0], false);
+});
+
 test("filterTrackers drops drafts and filters by domain, status and topic", () => {
   const base = { name: "n", shortName: "s", description: "d" };
   const configs = [
