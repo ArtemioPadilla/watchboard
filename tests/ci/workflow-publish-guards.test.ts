@@ -308,10 +308,13 @@ describe('daily-video narration reaches every destination, and fits the picture'
       const narrate = stepWith(jobsOf()[job], 'narrate-elevenlabs.ts --mode');
       expect(narrate).toMatch(/ffprobe .*format=duration/s);
       expect((narrate.match(/--video-seconds/g) ?? []).length).toBeGreaterThanOrEqual(1);
-      // Both languages, or one track fits the picture and the other overruns.
+      // One track, English (owner decision 2026-12-14), fitted to the picture.
       const invocations = narrate.split('\n').filter((l) => l.includes('narrate-elevenlabs.ts --mode'));
-      expect(invocations).toHaveLength(2);
-      for (const line of invocations) expect(line).toContain('$FIT');
+      expect(invocations).toHaveLength(1);
+      for (const line of invocations) {
+        expect(line).toContain('$FIT');
+        expect(line).toContain('--lang en');
+      }
     });
 
     it(`${job} job starts the voice where the script says, not at frame 0`, () => {

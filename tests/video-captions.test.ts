@@ -52,7 +52,9 @@ describe('daily-video.yml burns captions after the mix, in both jobs', () => {
       expect(s).toMatch(new RegExp(`\\n\\s+id: ${id}\\n`));
       expect(s).toContain("if: steps.render.outputs.skip != 'true'");
       expect(s).toContain('continue-on-error: true');
-      expect(s).toContain('for lang in en es; do');
+      // English only (owner decision 2026-12-14): no Spanish cut is made.
+      expect(s).toContain('for lang in en; do');
+      expect(s).not.toMatch(/for lang in [^\n]*\bes\b/);
       // No voice, no captions: the loop skips a language without a narrated file.
       expect(s).toContain(`NARRATED="video/output/watchboard-\${DATE}${kind}-narrated-\${lang}.mp4"`);
       expect(s).toMatch(/\[ -f "\$NARRATED" \] \|\| continue/);

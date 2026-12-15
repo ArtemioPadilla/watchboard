@@ -16,6 +16,13 @@
  *     is excluded — the filter used to be the tracker's tone, not the headline's
  *   - Fewer than MIN_ITEMS[mode] usable items → the day is skipped, not padded
  *
+ * Headline source: a tracker's `meta.heroHeadline`. In the progress brief,
+ * when the hero headline is excluded, the tracker's newest verified event of
+ * the last MAX_AGE_HOURS that passes the same rules stands in for it
+ * (`progressEventHeadline`): the 13 progress trackers rewrite their hero
+ * headline every few weeks, so with a 14-day window the brief had nothing
+ * left from 2026-12-08 on, while they were adding events every week.
+ *
  * Diversity rules (conflict mode):
  *   - Trackers that appeared recently receive a decaying cooldown penalty
  *   - Max 2 trackers from the same domain in the final top 3 (domain diversity pick)
@@ -25,6 +32,7 @@
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { computeActivity, countKpiDeltas } from '../../../src/lib/activity-index.js';
+import { resolveEventDate } from '../../../src/lib/timeline-utils.js';
 import { join, resolve } from 'node:path';
 import { SAMPLE_DATA, type BreakingData, type BreakingTracker } from './types.js';
 
@@ -213,10 +221,119 @@ export function datedHeadlineAgeDays(headline: string, now: Date = new Date()): 
  * the past ("Tesla Unveils New Roadster After Nine Years of Delays"), not news
  * of a setback.
  */
-const SETBACK = /(?<!\b(?:of|despite)\s)\b(fail(s|ed|ure|ures)?|halt(s|ed)?|delay(s|ed)?|postpone(s|d)?|cancel(s|led|ed)?|suspend(s|ed)?|scrap(s|ped)?|abandon(s|ed)?|setbacks?|collapse(s|d)?|crash(es|ed)?|explode(s|d)?|recall(s|ed)?|dies|died|killed|shut(s)? down)\b/i;
+const SETBACK = /(?<!\b(?:of|despite)\s)\b(fail(s|ed|ure|ures)?|halt(s|ed)?|delay(s|ed)?|postpone(s|d)?|cancel(s|led|ed)?|suspend(s|ed)?|scrap(s|ped)?|abandon(s|ed)?|pause[sd]|setbacks?|collapse(s|d)?|crash(es|ed)?|explode(s|d)?|recall(s|ed)?|dies|died|killed|shut(s)? down)\b/i;
 
 export function isSetbackHeadline(headline: string): boolean {
   return SETBACK.test(headline);
+}
+
+// ── Events as headlines (progress brief) and as link targets ─────────
+
+/** One event of a tracker's daily partitions, reduced to what selection needs. */
+export interface RecentEvent {
+  id: string;
+  title: string;
+  /** YYYY-MM-DD: the event's own date (`year`), else its partition's. */
+  date: string;
+  /**
+   * The date in the event's permalink — `resolveEventDate(year)`, which is
+   * what the event pages are built from. Absent when `year` does not resolve:
+   * that event has no page, so nothing may link to one.
+   */
+  pageDate?: string;
+  type?: string;
+  status?: string;
+}
+
+/**
+ * The events of a tracker's newest `maxFiles` daily partitions, newest
+ * first. Unreadable partitions and events without an id or title are skipped.
+ */
+export function loadRecentEvents(slug: string, trackersDir: string = TRACKERS_DIR, maxFiles = 20): RecentEvent[] {
+  const dir = join(trackersDir, slug, 'data', 'events');
+  if (!existsSync(dir)) return [];
+  const out: RecentEvent[] = [];
+  const files = readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse().slice(0, maxFiles);
+  for (const file of files) {
+    try {
+      const events = JSON.parse(readFileSync(join(dir, file), 'utf-8'));
+      if (!Array.isArray(events)) continue;
+      for (const e of events) {
+        if (typeof e?.id !== 'string' || typeof e?.title !== 'string' || !e.title.trim()) continue;
+        const own = typeof e.year === 'string' ? resolveEventDate(e.year) : null;
+        out.push({
+          id: e.id,
+          title: e.title.trim(),
+          date: own && /^\d{4}-\d{2}-\d{2}$/.test(own) ? own : file.slice(0, 10),
+          ...(own && /^\d{4}-\d{2}-\d{2}$/.test(own) ? { pageDate: own } : {}),
+          ...(typeof e.type === 'string' ? { type: e.type } : {}),
+          ...(typeof e.status === 'string' ? { status: e.status } : {}),
+        });
+      }
+    } catch {
+      // an unreadable partition is fewer candidates, not a failed render
+    }
+  }
+  return out.sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/**
+ * The progress brief's stand-in for an excluded hero headline: the newest
+ * event that is
+ *   - dated inside MAX_AGE_HOURS.positive and not in the future,
+ *   - not marked `status: "unverified"` (a public brief does not state an
+ *     unverified event as news),
+ *   - not of type `setback`,
+ *   - and passes `exclusionReason` itself — so a title already shown in
+ *     either brief in the last HEADLINE_DEDUP_DAYS days, a self-dated stale
+ *     one or a setback headline is skipped exactly as a hero headline is.
+ * The no-repeat guarantee holds because the title chosen is what the brief
+ * shows and records (`trackerHeadlines` of the post record).
+ */
+export function progressEventHeadline(
+  events: RecentEvent[],
+  shown: ShownHeadlines,
+  now: Date = new Date(),
+): RecentEvent | null {
+  const today = now.toISOString().slice(0, 10);
+  for (const e of events) {
+    if (e.date > today) continue;
+    if (e.status === 'unverified' || e.type === 'setback') continue;
+    if (exclusionReason({ headline: e.title, lastUpdated: `${e.date}T12:00:00Z` }, 'positive', shown, now)) continue;
+    return e;
+  }
+  return null;
+}
+
+const MATCH_WORD = /[\p{L}\p{N}]{3,}/gu;
+const matchWords = (s: string) => new Set((normalizeHeadline(s).match(MATCH_WORD) ?? []));
+
+/**
+ * The recent event a hero headline is about, so a caption can link to the
+ * event page instead of the tracker page. Conservative: at least 70 % of the
+ * shorter title's words (3+ letters) must be in the other, and at least
+ * three of them. Measured on the 119 active trackers with a hero headline
+ * (2026-12-15): 52 matched an event of their last five partitions at ≥ 0.6;
+ * between 0.5 and 0.6 the "match" was often a different event, so 0.7 it is.
+ * No match → null, and the caption links the tracker page.
+ */
+export function matchEventForHeadline(headline: string, events: RecentEvent[]): RecentEvent | null {
+  const h = matchWords(headline);
+  if (h.size < 3) return null;
+  let best: RecentEvent | null = null;
+  let bestScore = 0;
+  for (const e of events) {
+    const t = matchWords(e.title);
+    if (t.size < 3) continue;
+    let shared = 0;
+    for (const w of h) if (t.has(w)) shared++;
+    const score = shared / Math.min(h.size, t.size);
+    if (shared >= 3 && score >= 0.7 && score > bestScore) {
+      best = e;
+      bestScore = score;
+    }
+  }
+  return best;
 }
 
 /** One earlier brief, reduced to what dedup needs: when, and which headline each tracker showed. */
@@ -912,6 +1029,7 @@ export function fetchBreakingData(options: FetchBreakingOptions = {}): BreakingD
 
   const scored: ScoredCandidate[] = [];
   const excluded: string[] = [];
+  const eventHeadlines: string[] = [];
 
   for (const slug of slugs) {
     const loaded = loadTrackerBreaking(slug, trackersDir);
@@ -931,8 +1049,9 @@ export function fetchBreakingData(options: FetchBreakingOptions = {}): BreakingD
       lastShownHeadline: shown.lastBySlug.get(slug)?.headline,
     };
 
-    const calculatedScore = scoreCandidate(candidate, mode, trackerHistory);
-    if (calculatedScore === null) continue; // excluded by mode filter (tone)
+    // Tone first (positive mode takes progress trackers only): no point
+    // reading the events of a tracker this brief never shows.
+    if (scoreCandidate(candidate, mode) === null) continue;
 
     // Repeated, stale, self-dated or (progress) setback headlines never reach
     // the ranking — a penalty only works while something better exists, and
@@ -943,11 +1062,35 @@ export function fetchBreakingData(options: FetchBreakingOptions = {}): BreakingD
       shown,
       now,
     );
+    const events = loadRecentEvents(slug, trackersDir);
     if (reason) {
-      excluded.push(`${slug}: ${reason}`);
-      continue;
+      // The progress brief's trackers rewrite their hero headline every few
+      // weeks but add events every week: an excluded hero headline gives way
+      // to the newest event that passes the same rules.
+      const stand = mode === 'positive' ? progressEventHeadline(events, shown, now) : null;
+      if (!stand) {
+        excluded.push(`${slug}: ${reason}${mode === 'positive' ? '; no recent verified event passes either' : ''}`);
+        continue;
+      }
+      eventHeadlines.push(`${slug}: hero headline excluded (${reason}) — using event ${stand.id} (${stand.date})`);
+      candidate.tracker = {
+        ...loaded.tracker,
+        headline: stand.title,
+        headlineSource: 'event',
+        ...(stand.pageDate ? { eventId: stand.id, eventDate: stand.pageDate } : {}),
+      };
+      delete candidate.tracker.headlineEs; // a translation of the hero headline, not of this event
+    } else {
+      const ev = matchEventForHeadline(loaded.tracker.headline, events.slice(0, 40));
+      candidate.tracker = {
+        ...loaded.tracker,
+        headlineSource: 'hero',
+        ...(ev?.pageDate ? { eventId: ev.id, eventDate: ev.pageDate } : {}),
+      };
     }
 
+    const calculatedScore = scoreCandidate(candidate, mode, trackerHistory);
+    if (calculatedScore === null) continue;
     candidate.score = calculatedScore;
     scored.push(candidate);
   }
@@ -981,6 +1124,10 @@ export function fetchBreakingData(options: FetchBreakingOptions = {}): BreakingD
   } else if (excluded.length > 0) {
     console.log(`[dedup] excluded ${excluded.length} candidates:`);
     for (const line of excluded) console.log(`  ${line}`);
+  }
+  if (eventHeadlines.length > 0) {
+    console.log(`[progress] ${eventHeadlines.length} candidate(s) from events:`);
+    for (const line of eventHeadlines) console.log(`  ${line}`);
   }
 
   const top3candidates = pickWithDiversity(scored, mode);

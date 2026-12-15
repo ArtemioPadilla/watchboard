@@ -16,6 +16,17 @@ export interface BreakingTracker {
    * to `headline` and the narration script says how many did.
    */
   headlineEs?: string;
+  /**
+   * The event the headline is, when the selection knows it: the progress
+   * brief's headline taken from an event, or a hero headline that matches a
+   * recent event's title. Captions link to the event page
+   * (`/<slug>/events/<eventDate>-<eventId>/`) instead of the tracker page.
+   */
+  eventId?: string;
+  /** YYYY-MM-DD, the event's date (its permalink's prefix). */
+  eventDate?: string;
+  /** Where the headline came from: the tracker's `meta.heroHeadline`, or one of its events. */
+  headlineSource?: 'hero' | 'event';
   kpiLabel: string;
   kpiValue: number;
   kpiPrefix: string;

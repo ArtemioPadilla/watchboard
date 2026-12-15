@@ -84,63 +84,48 @@ jobs:
           fi
           exit "$rc"
 
-      # Snapshot the caption RIGHT after the render — before any git pull/rebase
-      # can clobber breaking.json. Fix for: caption was reading a stale
-      # breaking.json that the rebase reverted to main's older version.
-      - name: Snapshot Telegram caption from breaking.json
-        if: steps.render.outputs.skip != 'true'
+      # A skipped day is green, which is right once and wrong for a week: the
+      # progress brief skipped every day from 2026-12-08 and nothing turned
+      # red. On the third skipped day in a row (then weekly while it lasts)
+      # one line goes to the PRIVATE ops chat. Runs only on a skipped day, so
+      # it publishes nothing; the streak is read from the post records on main.
+      - name: Alert when the brief keeps being skipped
+        if: steps.render.outputs.skip == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: |
-          DATE=$(date -u +%Y-%m-%d)
-          DATE="$DATE" node -e "
-            function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-            function slugTag(slug){return '#' + slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('');}
-            function headlineTags(text){
-              const STOP = new Set(['The','And','For','With','From','This','That','New','Day','Week','April','March','May','June','July','August','September','October','November','December','January','February','At','In','On','Of','To','By','As','Is','It','Be','Are','An','A','Or','But','If','So','We','You','Our','Their','Its','Has','Have','After','Before','When','While','Where','Why','How','First','Last','Big','Top','Two','Three','Four']);
-              const tokens = (text.match(/\b[A-Z][A-Za-z0-9]{1,}(?:\s[A-Z][A-Za-z0-9]+)?\b|\b[A-Z]{2,}\b/g) || [])
-                .map(t => t.replace(/\s+/g, ''))
-                .filter(t => t.length >= 3 && !STOP.has(t));
-              return tokens.map(t => '#' + t);
-            }
-            const fs = require('fs');
-            const date = process.env.DATE;
-            try {
-              const d = JSON.parse(fs.readFileSync('video/src/data/breaking.json', 'utf8'));
-              const lines = d.trackers.map(t => {
-                const head = (t.headline || t.name || '').trim();
-                return '• <b>' + escapeHtml(t.name) + '</b>: ' + escapeHtml(head);
-              }).join('\n');
-              const topical = [];
-              const seen = new Set();
-              for (const t of d.trackers) {
-                const tag = slugTag(t.slug);
-                if (!seen.has(tag.toLowerCase())) { topical.push(tag); seen.add(tag.toLowerCase()); }
-                if (topical.length >= 4) break;
-              }
-              if (topical.length < 4) {
-                const allHeadlines = d.trackers.map(t => t.headline || '').join(' ');
-                for (const tag of headlineTags(allHeadlines)) {
-                  if (seen.has(tag.toLowerCase())) continue;
-                  topical.push(tag); seen.add(tag.toLowerCase());
-                  if (topical.length >= 4) break;
-                }
-              }
-              const hashtags = (topical.slice(0, 4).join(' ') + ' #Watchboard').trim();
-              const cap = '🔴 <b>Watchboard Daily Brief</b> — ' + date + '\n\n' + lines + '\n\n🔗 watchboard.dev\n\n' + hashtags;
-              fs.writeFileSync('/tmp/telegram-caption-breaking.txt', cap);
-              console.log('Snapshotted caption (' + cap.length + ' chars)');
-            } catch (e) {
-              const cap = '🔴 Watchboard Daily Brief — ' + date + '\n\n🔗 watchboard.dev\n\n#Watchboard';
-              fs.writeFileSync('/tmp/telegram-caption-breaking.txt', cap);
-              console.log('Caption snapshot fell back to minimal — ' + e.message);
-            }
-          "
+          MSG=$(cd video && npx tsx src/skip-streak.ts --kind breaking --date "$(date -u +%Y-%m-%d)") || MSG=""
+          if [ -n "$MSG" ]; then
+            echo "::warning::${MSG}"
+            bash scripts/ci/ops-alert.sh "$MSG"
+          fi
 
-      # Root deps are needed here (tsx for the narration script) and again
-      # below for the social post; installing once, before both, changes nothing
-      # else in the order.
+      # Root deps are needed here (tsx for the caption and narration scripts)
+      # and again below for the social post; installing once, before all of
+      # them, changes nothing else in the order.
       - name: Install root dependencies
         if: steps.render.outputs.skip != 'true'
         run: npm ci
+
+      # Snapshot the caption RIGHT after the render — before any git pull/rebase
+      # can clobber breaking.json. Fix for: caption was reading a stale
+      # breaking.json that the rebase reverted to main's older version.
+      # npm ci above does not touch it. The text is built by
+      # scripts/lib/video-caption.ts (unit-tested): headlines in sentence case,
+      # each tracker linked to its event page when the selection matched one,
+      # whole items dropped (never cut) to stay inside Telegram's 1024
+      # characters with the AI label. It used to be ~40 lines of inline JS here.
+      # A failure here must not stop the posts: telegram-video-post.ts has a
+      # default caption for a missing file.
+      - name: Snapshot Telegram caption from breaking.json
+        if: steps.render.outputs.skip != 'true'
+        run: |
+          npx tsx scripts/lib/video-caption.ts --kind breaking \
+            --data video/src/data/breaking.json --date "$(date -u +%Y-%m-%d)" \
+            --out /tmp/telegram-caption-breaking.txt \
+            || echo "::warning::Caption builder failed — the Telegram post falls back to its default caption"
 
       # Narration moved from AWS Polly to ElevenLabs (#244). Polly had failed
       # with NoCredentials on every run — this workflow never configured AWS —
@@ -153,9 +138,13 @@ jobs:
       # `.alignment.json` (ElevenLabs' per-character times, from the
       # `/with-timestamps` endpoint), which the captions step below burns in.
       #
+      # English only: the Spanish track fed one destination, a Spanish Bluesky
+      # post, and the owner decided on 2026-12-14 that social stays English.
+      # Nothing else used the Spanish cut (the /videos archive reads the English
+      # one), so it is no longer synthesised — no ElevenLabs characters spent
+      # on a file nobody receives.
+      #
       # Exit codes: 0 audio written · 3 no API key (ship without voice, warn) ·
-      # 4 (Spanish only) no tracker has a current Spanish headline, so there
-      # is no Spanish track to make or publish — no API call either ·
       # anything else is a real failure: private ops alert, and the final
       # gate turns the job red. The video still renders and posts.
       - name: Generate narration with ElevenLabs
@@ -190,22 +179,13 @@ jobs:
           # shellcheck disable=SC2086 # FIT is flag pairs, deliberately split
           npx tsx scripts/narrate-elevenlabs.ts --mode breaking --lang en $FIT --out video/output/narration-en.mp3
           rc_en=$?
-          # shellcheck disable=SC2086
-          npx tsx scripts/narrate-elevenlabs.ts --mode breaking --lang es $FIT --out video/output/narration-es.mp3
-          rc_es=$?
           set -e
           if [ "$rc_en" -eq 3 ]; then
             echo "::warning::ELEVENLABS_API_KEY is not set — the daily brief ships without narration"
             exit 0
           fi
-          # The Spanish cut is published (Bluesky, in Spanish) whenever it
-          # exists; with no current Spanish headline there is nothing to say.
-          if [ "$rc_es" -eq 4 ]; then
-            echo "::notice::No tracker in today's breaking brief has a current Spanish headline — no Spanish track today"
-            rc_es=0
-          fi
-          if [ "$rc_en" -ne 0 ] || [ "$rc_es" -ne 0 ]; then
-            bash scripts/ci/ops-alert.sh "⚠️ Daily video narration failed (breaking: en=${rc_en} es=${rc_es}). The video was still rendered and posted, without voice."
+          if [ "$rc_en" -ne 0 ]; then
+            bash scripts/ci/ops-alert.sh "⚠️ Daily video narration failed (breaking: exit ${rc_en}). The video was still rendered and posted, without voice."
             exit 1
           fi
           ls -la video/output/narration-*.mp3
@@ -224,7 +204,7 @@ jobs:
           VIDEO="video/output/watchboard-${DATE}.mp4"
           rc=0
 
-          for lang in en es; do
+          for lang in en; do
             NARR="video/output/narration-${lang}.mp3"
             [ -f "$NARR" ] && [ -f "$VIDEO" ] || continue
             OUT="video/output/watchboard-${DATE}-narrated-${lang}.mp4"
@@ -250,9 +230,8 @@ jobs:
       #
       # A second pass after the mix, not a Remotion prop: the script is written
       # to fit the rendered duration, so the render has to come first; this
-      # keeps that order, one render a day and both cuts as they are. Each
-      # language gets its own captions because each narrated file is burned
-      # from its own alignment — the Spanish post carries Spanish captions.
+      # keeps that order, one render a day and both cuts as they are. The
+      # captions are burned from the English narration's own alignment.
       #
       # No narrated file (no key, failed narration or mix) = nothing to caption:
       # the video ships as before, never with subtitles of a voice it lacks. A
@@ -271,7 +250,7 @@ jobs:
           VIDEO="video/output/watchboard-${DATE}.mp4"
           SECS=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$VIDEO" 2>/dev/null || echo "")
           rc=0
-          for lang in en es; do
+          for lang in en; do
             NARRATED="video/output/watchboard-${DATE}-narrated-${lang}.mp4"
             [ -f "$NARRATED" ] || continue
             NARR="video/output/narration-${lang}.mp3"
@@ -352,16 +331,10 @@ jobs:
             echo "No video file found — skipping social post"
             exit 0
           fi
+          # English only (owner decision 2026-12-14): one post per brief, with
+          # langs ['en']; no Spanish cut is made or posted.
           rc=0
           npx tsx scripts/post-video-social.ts "$FILE" || rc=$?
-          # The Spanish cut, when today has one: its own Bluesky post, tagged
-          # Spanish, recorded as posted.bluesky-es in the same record.
-          ES_FILE="video/output/watchboard-${DATE}-narrated-es.mp4"
-          if [ -f "$ES_FILE" ]; then
-            rc_es=0
-            npx tsx scripts/post-video-social.ts "$ES_FILE" --lang es || rc_es=$?
-            [ "$rc" -ne 0 ] || rc=$rc_es
-          fi
           if [ "$rc" -ne 0 ]; then
             bash scripts/ci/ops-alert.sh "⚠️ Daily video was not posted to every social platform (exit ${rc}) — see 'Post to social media'."
             exit "$rc"
@@ -609,65 +582,43 @@ jobs:
           fi
           exit "$rc"
 
-      # Snapshot the progress caption immediately after the progress render.
-      # Must read breaking-data-progress.json (written by render.ts --mode positive),
-      # NOT breaking.json which belongs to the conflict job and may carry stale
-      # or conflict-mode trackers. See: https://github.com/ArtemioPadilla/watchboard/issues/141
-      - name: Snapshot Telegram caption (progress) from breaking-data-progress.json
-        if: steps.render.outputs.skip != 'true'
+      # Same guard as the breaking job's: the third skipped day in a row (then
+      # weekly) is one line in the PRIVATE ops chat, not a silent green run.
+      - name: Alert when the brief keeps being skipped
+        if: steps.render.outputs.skip == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: |
-          DATE=$(date -u +%Y-%m-%d)
-          DATE="$DATE" node -e "
-            function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-            function slugTag(slug){return '#' + slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('');}
-            function headlineTags(text){
-              const STOP = new Set(['The','And','For','With','From','This','That','New','Day','Week','April','March','May','June','July','August','September','October','November','December','January','February','At','In','On','Of','To','By','As','Is','It','Be','Are','An','A','Or','But','If','So','We','You','Our','Their','Its','Has','Have','After','Before','When','While','Where','Why','How','First','Last','Big','Top','Two','Three','Four']);
-              const tokens = (text.match(/\b[A-Z][A-Za-z0-9]{1,}(?:\s[A-Z][A-Za-z0-9]+)?\b|\b[A-Z]{2,}\b/g) || [])
-                .map(t => t.replace(/\s+/g, ''))
-                .filter(t => t.length >= 3 && !STOP.has(t));
-              return tokens.map(t => '#' + t);
-            }
-            const fs = require('fs');
-            const date = process.env.DATE;
-            try {
-              const progressPath = 'video/src/data/breaking-data-progress.json';
-              const fallbackPath = 'video/src/data/breaking.json';
-              const srcPath = fs.existsSync(progressPath) ? progressPath : fallbackPath;
-              if (srcPath === fallbackPath) console.warn('WARNING: breaking-data-progress.json not found, falling back to breaking.json');
-              const d = JSON.parse(fs.readFileSync(srcPath, 'utf8'));
-              const lines = d.trackers.map(t => {
-                const head = (t.headline || t.name || '').trim();
-                return '✅ <b>' + escapeHtml(t.name) + '</b>: ' + escapeHtml(head);
-              }).join('\n');
-              const topical = [];
-              const seen = new Set();
-              for (const t of d.trackers) {
-                const tag = slugTag(t.slug);
-                if (!seen.has(tag.toLowerCase())) { topical.push(tag); seen.add(tag.toLowerCase()); }
-                if (topical.length >= 4) break;
-              }
-              if (topical.length < 4) {
-                const allHeadlines = d.trackers.map(t => t.headline || '').join(' ');
-                for (const tag of headlineTags(allHeadlines)) {
-                  if (seen.has(tag.toLowerCase())) continue;
-                  topical.push(tag); seen.add(tag.toLowerCase());
-                  if (topical.length >= 4) break;
-                }
-              }
-              const hashtags = (topical.slice(0, 4).join(' ') + ' #Watchboard').trim();
-              const cap = '🌱 <b>Watchboard Progress Brief</b> — ' + date + '\n\n' + lines + '\n\nScience doesn\\'t take days off.\n🔗 watchboard.dev\n\n' + hashtags;
-              fs.writeFileSync('/tmp/telegram-caption-progress.txt', cap);
-              console.log('Snapshotted progress caption (' + cap.length + ' chars)');
-            } catch (e) {
-              const cap = '🌱 Watchboard Progress Brief — ' + date + '\n\n🔗 watchboard.dev\n\n#Watchboard';
-              fs.writeFileSync('/tmp/telegram-caption-progress.txt', cap);
-              console.log('Progress caption snapshot fell back — ' + e.message);
-            }
-          "
+          MSG=$(cd video && npx tsx src/skip-streak.ts --kind progress --date "$(date -u +%Y-%m-%d)") || MSG=""
+          if [ -n "$MSG" ]; then
+            echo "::warning::${MSG}"
+            bash scripts/ci/ops-alert.sh "$MSG"
+          fi
 
       - name: Install root dependencies
         if: steps.render.outputs.skip != 'true'
         run: npm ci
+
+      # Snapshot the progress caption immediately after the progress render
+      # (npm ci above does not touch the data). Reads
+      # breaking-data-progress.json (written by render.ts --mode positive),
+      # NOT breaking.json, which belongs to the conflict job and may carry
+      # stale or conflict-mode trackers (#141). Same builder as the breaking
+      # caption: scripts/lib/video-caption.ts.
+      - name: Snapshot Telegram caption (progress) from breaking-data-progress.json
+        if: steps.render.outputs.skip != 'true'
+        run: |
+          SRC=video/src/data/breaking-data-progress.json
+          if [ ! -f "$SRC" ]; then
+            echo "::warning::breaking-data-progress.json not found, falling back to breaking.json"
+            SRC=video/src/data/breaking.json
+          fi
+          npx tsx scripts/lib/video-caption.ts --kind progress \
+            --data "$SRC" --date "$(date -u +%Y-%m-%d)" \
+            --out /tmp/telegram-caption-progress.txt \
+            || echo "::warning::Caption builder failed — the Telegram post falls back to its default caption"
 
       # Same contract as the "video" job's narration step (see the comment there).
       - name: Generate narration with ElevenLabs (progress tone)
@@ -696,29 +647,19 @@ jobs:
           # shellcheck disable=SC2086
           npx tsx scripts/narrate-elevenlabs.ts --mode progress --lang en $FIT --out video/output/narration-progress-en.mp3
           rc_en=$?
-          # shellcheck disable=SC2086
-          npx tsx scripts/narrate-elevenlabs.ts --mode progress --lang es $FIT --out video/output/narration-progress-es.mp3
-          rc_es=$?
           set -e
           if [ "$rc_en" -eq 3 ]; then
             echo "::warning::ELEVENLABS_API_KEY is not set — the progress brief ships without narration"
             exit 0
           fi
-          # The Spanish cut is published (Bluesky, in Spanish) whenever it
-          # exists; with no current Spanish headline there is nothing to say.
-          if [ "$rc_es" -eq 4 ]; then
-            echo "::notice::No tracker in today's progress brief has a current Spanish headline — no Spanish track today"
-            rc_es=0
-          fi
-          if [ "$rc_en" -ne 0 ] || [ "$rc_es" -ne 0 ]; then
-            bash scripts/ci/ops-alert.sh "⚠️ Daily video narration failed (progress: en=${rc_en} es=${rc_es}). The video was still rendered and posted, without voice."
+          if [ "$rc_en" -ne 0 ]; then
+            bash scripts/ci/ops-alert.sh "⚠️ Daily video narration failed (progress: exit ${rc_en}). The video was still rendered and posted, without voice."
             exit 1
           fi
           ls -la video/output/narration-progress-*.mp3
 
       # Same mix and checks as the breaking job (video/mix-narration.sh),
-      # for both languages: the Spanish cut exists only when narration wrote
-      # a Spanish track.
+      # English only, like the narration.
       - name: Merge narration into progress video
         id: merge_progress
         if: steps.render.outputs.skip != 'true'
@@ -728,7 +669,7 @@ jobs:
           VIDEO="video/output/watchboard-${DATE}-progress.mp4"
           rc=0
 
-          for lang in en es; do
+          for lang in en; do
             NARR="video/output/narration-progress-${lang}.mp3"
             [ -f "$NARR" ] && [ -f "$VIDEO" ] || continue
             OUT="video/output/watchboard-${DATE}-progress-narrated-${lang}.mp4"
@@ -752,9 +693,8 @@ jobs:
       #
       # A second pass after the mix, not a Remotion prop: the script is written
       # to fit the rendered duration, so the render has to come first; this
-      # keeps that order, one render a day and both cuts as they are. Each
-      # language gets its own captions because each narrated file is burned
-      # from its own alignment — the Spanish post carries Spanish captions.
+      # keeps that order, one render a day and both cuts as they are. The
+      # captions are burned from the English narration's own alignment.
       #
       # No narrated file (no key, failed narration or mix) = nothing to caption:
       # the video ships as before, never with subtitles of a voice it lacks. A
@@ -773,7 +713,7 @@ jobs:
           VIDEO="video/output/watchboard-${DATE}-progress.mp4"
           SECS=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$VIDEO" 2>/dev/null || echo "")
           rc=0
-          for lang in en es; do
+          for lang in en; do
             NARRATED="video/output/watchboard-${DATE}-progress-narrated-${lang}.mp4"
             [ -f "$NARRATED" ] || continue
             NARR="video/output/narration-progress-${lang}.mp3"
@@ -852,15 +792,9 @@ jobs:
             echo "No progress video file found — skipping social post"
             exit 0
           fi
+          # English only (see the breaking job).
           rc=0
           VIDEO_TYPE=progress npx tsx scripts/post-video-social.ts "$FILE" || rc=$?
-          # The Spanish cut, when today has one (see the breaking job).
-          ES_FILE="video/output/watchboard-${DATE}-progress-narrated-es.mp4"
-          if [ -f "$ES_FILE" ]; then
-            rc_es=0
-            VIDEO_TYPE=progress npx tsx scripts/post-video-social.ts "$ES_FILE" --lang es || rc_es=$?
-            [ "$rc" -ne 0 ] || rc=$rc_es
-          fi
           if [ "$rc" -ne 0 ]; then
             bash scripts/ci/ops-alert.sh "⚠️ Progress video was not posted to every social platform (exit ${rc}) — see 'Post to social media (progress)'."
             exit "$rc"
