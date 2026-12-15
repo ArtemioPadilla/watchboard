@@ -833,33 +833,15 @@ jobs:
         # Not when the agent wrote nothing: the act prompt now tells it to
         # stop on old, duplicate or sourceless items, and a "Breaking:" digest
         # for a story that was rejected would announce it anyway (AI-03).
+        # The digest records the ids of the events this run wrote
+        # (`eventIds`, checked against the event files), so the Telegram
+        # channel post links the event page, not the tracker home.
         if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
         env:
           ENTRY_DATA: ${{ matrix.entry.data }}
           TRACKER_SLUG: ${{ matrix.entry.tracker }}
-        run: |
-          node -e "
-            const fs = require('fs');
-            const tracker = process.env.TRACKER_SLUG;
-            const data = JSON.parse(process.env.ENTRY_DATA || '{}');
-            const digestPath = 'trackers/' + tracker + '/data/digests.json';
-            let digests = [];
-            try { digests = JSON.parse(fs.readFileSync(digestPath, 'utf8')); } catch {}
-            const today = new Date().toISOString().split('T')[0];
-            const existing = digests.findIndex(d => d.source === 'breaking' && d.date === today);
-            const event = (data.events || [])[0] || {};
-            const entry = {
-              date: today,
-              title: 'Breaking: ' + (event.summary || '').substring(0, 80),
-              summary: (event.summary || '').substring(0, 200),
-              sectionsUpdated: ['events', 'meta'],
-              source: 'breaking',
-              provenance: { method: 'llm', model: 'claude', generatedAt: new Date().toISOString(), pipeline: 'hourly-scan' }
-            };
-            if (existing >= 0) { digests[existing] = entry; } else { digests.unshift(entry); }
-            fs.writeFileSync(digestPath, JSON.stringify(digests, null, 2));
-            console.log('Digest updated for ' + tracker);
-          "
+          STRUCTURED_OUTPUT: ${{ steps.update.outputs.structured_output }}
+        run: npx tsx scripts/ci/write-breaking-digest.ts
 
       - name: Scaffold new tracker from template
         # D-03: picks a shock template (war, disaster, election,

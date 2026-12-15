@@ -45,6 +45,7 @@ import {
   safeFetchText,
   ThumbnailDeduplicator,
 } from './thumbnail-utils.js';
+import { buildBreakingDigest, upsertBreakingDigest } from './lib/breaking-digest.js';
 
 // --- Constants ---
 
@@ -570,30 +571,16 @@ function validateTrackerJSON(tracker: string): boolean {
 
 // --- Step 7: Digests ---
 
-function writeDigestEntry(tracker: string, summary: string): void {
+function writeDigestEntry(tracker: string, summary: string, eventIds: string[]): void {
   const digestPath = join(ROOT, 'trackers', tracker, 'data', 'digests.json');
   let digests: any[] = [];
   if (existsSync(digestPath)) {
     try { digests = JSON.parse(readFileSync(digestPath, 'utf8')); } catch {}
   }
-
-  const today = new Date().toISOString().split('T')[0];
-  const existing = digests.findIndex((d: any) => d.source === 'breaking' && d.date === today);
-  const entry = {
-    date: today,
-    title: 'Breaking: ' + summary.substring(0, 80),
-    summary: summary.substring(0, 200),
-    sectionsUpdated: ['events', 'meta'],
-    source: 'breaking',
-    provenance: { method: 'llm', model: 'claude', generatedAt: new Date().toISOString(), pipeline: 'local-hourly' },
-  };
-
-  if (existing >= 0) {
-    digests[existing] = entry;
-  } else {
-    digests.unshift(entry);
-  }
-  writeFileSync(digestPath, JSON.stringify(digests, null, 2));
+  // Same shape as the hourly-scan act job (scripts/lib/breaking-digest.ts):
+  // word-boundary title/summary and the ids of the events this run wrote.
+  const entry = buildBreakingDigest({ summary, pipeline: 'local-hourly', now: new Date(), eventIds });
+  writeFileSync(digestPath, JSON.stringify(upsertBreakingDigest(digests, entry), null, 2));
 }
 
 // --- Step 8: Git commit + push ---
@@ -709,14 +696,15 @@ async function main() {
 
         // Step 7: Write digest + manifest
         const summary = update.events[0]?.summary || 'Breaking update';
-        writeDigestEntry(update.tracker, summary);
+        const writtenIds: string[] = result.events?.map((e: any) => e.id).filter(Boolean) || [];
+        writeDigestEntry(update.tracker, summary, writtenIds);
 
         // Update hourly manifest (triggers Telegram workflow on push)
         const manifest = loadManifest();
         manifest.updates.push({
           tracker: update.tracker,
           action: 'update',
-          eventIds: result.events?.map((e: any) => e.id).filter(Boolean) || [],
+          eventIds: writtenIds,
           sections: result.sections || ['events', 'meta'],
           tweetId: null,
           timestamp: new Date().toISOString(),
