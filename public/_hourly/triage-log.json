@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T02:47:10.916Z",
+  "lastPruned": "2026-12-15T02:58:01.371Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -117661,6 +117661,143 @@
       },
       "decision": "discard",
       "reason": "matched venezuela on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T02:58:01.296Z",
+      "candidate": {
+        "title": "Piers Morgan: Milwaukee gunman who cited me in mosque attack was ‘sick, delusional loner’ - The Guardian",
+        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPRmU2ZlB4eGpvaEJkT3dUeVltYmpNTnctQmR6Z0dzWVBONWVCZ0s4andIRTQ3UDN5d0NaM3hhWEc5Y2pfRU1PeGVEMlVTUUhjb20tQnppZVo2eGNyRjBwa1hmdElSb0NRUTNMWmVpYWZieUtEVzdqQUJFamlFei1QVVdwOGo4M1lDcjkxNk9SQ1RuVkZfSUR1TXJBYkJvRG1FS2RYYVkxTjNnWE1JZjZ3Qm5VTmd3a2lzeGJDVnV4Z1IwVnBEV0VwMm85VQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T23:49:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched covid-pandemic on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T02:58:01.298Z",
+      "candidate": {
+        "title": "Trump administration agrees to new restrictions on federal employee layoffs - Federal News Network",
+        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOT21JMlR4U2NMamJVTlByQnZvTFlGZGVxSWdqcDJ6dE9YVHo3YkoxZHZ0bkRBN0pRLW1ZOXN1UjVnbmFLZTFYUDNXYm9laGtVaWdWeVJwZi1ZMmFWbXI0c1BEXzU4UkduYjk0SmZPeDNnLVNKM0dheEdHVTlHYnJnRjlhWE1EWDNmTUl3TWJTNWRoWmdBek9BWERGRks4S2NWNEdCdWlfY3ROQ01xNjU3YXQ2Tk5PV2NQTHN1eTIyTWpuWlE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T02:25:45.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched germany on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T02:58:01.300Z",
+      "candidate": {
+        "title": "Justin Timberlake Doth Protest Too Much - Defector",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAySlUyeXpEd3RKQnJYeW1oY2JveHJKMUNtUzIyRVcxam93ZzVmTHU1d3pJdjBBSDZIMXlYS0xKUFFCc3Ixc3RzZTNOQmlibGhKSmdfSGZ3aGhyTlg0LUowcVVWOHQ1aHkzUFVQNw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T21:06:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched cdmx on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T02:58:01.304Z",
+      "candidate": {
+        "title": "Putin asegura que la guerra de Ucrania \"no es una invasión ilegal\" en una desafiante intervención en la cumbre del G-20 - BBC",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9xMW5NVGFHdlFLcl9VY2FrM2JobTlOUV9HRnhUZ2xZbHZZS2dJblRMdm5jdjBBdFdFaEVmdTlibDl1SGF1WWhrVXJaOXpFRVhWVUFOS0lFa1hMTEE00gFiQVVfeXFMTlFpV2NmbjJRVENaSHR3dnNTZHBIenZUaEROVzFuZDNNZjFla09zZ3liT2JvcHZYZkRxMTdidmU0R3VSOGhGSURJZFI1dDRvLXlaMzdaNFdUdXdhVGRhcjQ0WEE?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T22:20:44.000Z",
+        "matchedTracker": "ukraine",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 48.4,
+          "lon": 31.2,
+          "place": "Ukraine",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan alert withheld: BBC is tier 4 with 1 independent source(s) + queued for heavy scan (score 0.95)",
+      "confidence": 0.953,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T02:58:01.306Z",
+      "candidate": {
+        "title": "Mery Pozos es designada como Coordinadora de Morena por Guadalajara - El Informador",
+        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOTGdweUVRY0Y3TjdFV2p1cnhLQVN1bGNDQVNaeGdkUlU5RjJwejRJdU5icl9PN0lRQW9HUmtjY0hEdGthekIxTC1fMWtkSTMtQ1ZkNzBpUEQ4RHJieGdsLUtPMGhDdl9sNnFSWHJkaTA0Y2xXZ0tCcW41ZzlZM2R2T3hPWUM0LWpXTFlnVk8wb2s5LUg4emZPS281a1B1d08zXzEtSUp6M2prZkdWUFdNQVNNN0F2QlJR0gG-AUFVX3lxTFBzZnc3cEhtcXBtcVBMZUJCNEdRd0hPVVZfQWx2SEw1NmNSbUxDaGlZUzI3Sld4TVZRZmJqMEFzVVVueVhOQzBMWmZoS1lPVTluSEtkTnVDb0ZveUZLSDB3QzRsdU9PZEJaTUZieHcxOTllempzREUxZHFEa2RIamx3akdJaGZaS09sV29ic29zUkhYcF9faU9JYjdSMnAyRENJSVJkbEx2V2RhMXZKMmdldlBHN0dMRVpWRXB4Y3c?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-15T00:17:36.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6597,
+          "lon": -103.3496,
+          "place": "Guadalajara",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T02:58:01.308Z",
+      "candidate": {
+        "title": "El Tribunal Supremo respalda la obligación de exhibir los Diez Mandamientos en las escuelas públicas - EL PAÍS",
+        "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPc3A2LUhJbWRZUklqNzlNMFMxYUJKZ3ctRm1ubGFpUXp6ZmpDQjBDWDJXNVBjY3RSVnpzYS1CcXRyVmtkMy0xeVhmTGZtek9GbVRqcjk1R05sNkpuZHJfelZZaml1SGNYYWw5M1dZaDQ1OFhvdWpEOXh6SGRYemM1R3phTnFvV3RXS2I2bGhzcmZaWHdsSnRkVWhDS3lfR0FjSkNXcndPVlFFSEpsM3BnV1ZOWEkxdlVMX3h1V29sN200cXFnRjZKRlVOcXJDcGt0QUpsMdIB6AFBVV95cUxPMEVjVDJFaWVHUldHVFZqSWx0ZnlqbmFES0xXbWNBZmlsZFRtQmlQUXBfZHNlRU8zb2lVR0FDekZKWDBPZW1vODZLZEZUYnZIQlE2U2xnR3F4cTFhRnVnblQxVlpnVjI5cDRzNlhPT195RjRfOGJVU0c1bEVsMjRicVJXZnJ0VS1SWXlveTFGZXplNEhZVFVncURpSW01cHlvQl9LVTlWanI1LWpGLXMzd1NZSXFuTWZlN1RpVXUzMDZWZGQ1VWdOT1E5UTNFQ2RuZnlra0F0d0tQM285VXNFdXlod2JEWC1Z?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T16:24:25.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ecuador-narco-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T02:58:01.310Z",
+      "candidate": {
+        "title": "SK Hynix to build semiconductor facility in Japan, Nikkei reports reut.rs/4AWBXHx",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ogvvvfmq23",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T02:50:14.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 36.2,
+          "lon": 138.3,
+          "place": "Japan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched japan on a single token — no substance (score 0.26)",
       "confidence": 0.2648333333333333,
       "model": null,
       "scanType": "light"

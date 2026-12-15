@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-15T02:47:11.011Z",
+  "generated": "2026-12-15T02:58:01.484Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261215025801-news-google-com-rss-articles-CBMiXEFVX3lxTE9xMW5NVGFHdlFLcl9",
+      "timestamp": "2026-12-15T02:58:01.304Z",
+      "tracker": "ukraine",
+      "title": "Putin asegura que la guerra de Ucrania \"no es una invasión ilegal\" en una desafiante intervención en la cumbre del G-20 - BBC",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9xMW5NVGFHdlFLcl9VY2FrM2JobTlOUV9HRnhUZ2xZbHZZS2dJblRMdm5jdjBBdFdFaEVmdTlibDl1SGF1WWhrVXJaOXpFRVhWVUFOS0lFa1hMTEE00gFiQVVfeXFMTlFpV2NmbjJRVENaSHR3dnNTZHBIenZUaEROVzFuZDNNZjFla09zZ3liT2JvcHZYZkRxMTdidmU0R3VSOGhGSURJZFI1dDRvLXlaMzdaNFdUdXdhVGRhcjQ0WEE?oc=5",
+      "source": "google-news-mx",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "light",
+      "geo": {
+        "lat": 48.4,
+        "lon": 31.2,
+        "place": "Ukraine",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261215024710-bsky-app-profile-apnews-com-post-3n4ofs5yfvj2q",
       "timestamp": "2026-12-15T02:47:10.863Z",
@@ -974,21 +994,6 @@
       "decision": "update",
       "feedOrigin": "rss",
       "scanType": "heavy"
-    },
-    {
-      "id": "20261214113303-www-scmp-com-news-world-africa-article-3378029-nigeria-becom",
-      "timestamp": "2026-12-14T11:33:03.356Z",
-      "tracker": "nigeria",
-      "title": "Nigeria becomes deadliest conflict-hit country after Ukraine",
-      "url": "https://www.scmp.com/news/world/africa/article/3378029/nigeria-becomes-deadliest-conflict-hit-country-after-ukraine",
-      "source": "Agence France-Presse",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "resolved": true
     }
   ]
 }
