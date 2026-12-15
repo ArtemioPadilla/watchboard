@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T10:46:01.336Z",
+  "lastPruned": "2026-12-15T11:00:51.830Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -124477,6 +124477,183 @@
       "decision": "discard",
       "reason": "matched mexico on a single token — no substance (score 0.26)",
       "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T11:00:51.751Z",
+      "candidate": {
+        "title": "South Africa's poet laureate Wally Serote dies aged 82",
+        "url": "https://www.bbc.co.uk/news/articles/cq8j4z9w13myo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-15T10:53:57.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": -30.6,
+          "lon": 22.9,
+          "place": "South Africa",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.02375,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T11:00:51.753Z",
+      "candidate": {
+        "title": "Child safety advocates hoped TikTok settlement fund would help kids. Trump is using it to remake DC - AP News",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOU0dSNEdNRVJEaFo1aDhtTnBYQmZGYlFGVFh2bERoV3VnZ2ZJem1ZWmtXX3hpb2hPUHZqYXdHMXRrQU5DMFVZa3diME5SdXRBc0pybWVLQndIV2NIcVYxQm5DWFFSMlEwRDhSS1pTOHFiOE05b2Nhemx5U0FzY3otX1hMa21DQ2p0aWlvS0tqVnV0cGU0UDdGMkdQcFMxb3lnQ21R?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T05:03:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T11:00:51.754Z",
+      "candidate": {
+        "title": "Netanyahu vows return to power amid protests in Israel. What to know - USA Today",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTE1vcVJSZXdiaW5LUm56aWdwUWlfck85M2hTVEJqUGFreDBhZWMyTjFVb1BOd3BObUJtM0ZqNGZsbUo0bGwyQm9BZkR6RU1LU2FsUU5Sd05ldnFJbzNZdmNqdHlOaWNXQzhwaGJsRDIwZXlqWFRuR3JEZ296UnhUYThDcUF3dk1YdzRzWmtDSXNkajRuMmR0RWF5VGc2Ym55T3FlYV94UTd5dTU0OHg5Y1Zhcw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T21:42:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T11:00:51.756Z",
+      "candidate": {
+        "title": "Claudia Sheinbaum asiste a cena de gala del G20 ofrecida por Trump en Mar-a-Lago - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOSkkwSnA5RTZ5SkNfSi04V0U5YUVWUEMwRktYTFJnSkJjaVBNOXZEcHRKN0d3OVdpcXEwRlQ2aG53Z0xxSFRIZ2pMVDJKYU5MYlVKcmJOWjZhd05IWkttWXR6ZW5LNnVFYlpHMEVtYlZ5Y2tEblNtbURVSXoyY3hzV2hxZWx3SGJWUkNPSGhQX3pVOElUOHhENWljeDVmek81ZW9CY1E4LXg0ZkN6NEVtVER2Tm96ZHk4ZGs1Rk0zSUNKUlNFejhRNzJZejl1QQ?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-15T01:11:00.000Z",
+        "matchedTracker": "sheinbaum-presidency",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.55)",
+      "confidence": 0.5483791666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T11:00:51.757Z",
+      "candidate": {
+        "title": "Hargreaves Lansdown delays new wealthy-client service plan after cyberattack, FT reports reut.rs/4BAQCbm",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pcc5keoh2p",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T11:00:15.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched bts on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T11:00:51.758Z",
+      "candidate": {
+        "title": "Shanghai vice mayor visits Taiwan for last remaining high-level dialogue reut.rs/4kfDWk9",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pbq7fgvy2o",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T10:50:14.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.23,
+          "lon": 121.47,
+          "place": "Shanghai",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched taiwan-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T11:00:51.761Z",
+      "candidate": {
+        "title": "🔊 Cybersecurity is becoming an increasingly expensive problem for businesses and governments. Reuters Morning Bid explores how those costs could squeeze budgets for adopting AI reut.rs/4tUvIRL",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pbp2k73c25",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T10:49:35.657Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T11:00:51.762Z",
+      "candidate": {
+        "title": "Menon is accused of violating a judge’s order when delivering a closing speech on behalf of a Palestine Action client.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4pcbt6pu424",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-15T11:00:05.342Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.9,
+          "lon": 35.2,
+          "place": "Palestine",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T11:00:51.763Z",
+      "candidate": {
+        "title": "NEW: New COVID-19 Variant PJ.2.1 Detected in 24 Countries, WHO Steps Up Monitoring    Read:  https://insiderpaper.com/new-covid-19-variant-pj-2-1-detected-in-24-countries-who-steps-up-monitoring/     Follow  @insiderpaper",
+        "url": "https://t.me/insiderpaper/46532",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-15T10:50:17.000Z",
+        "matchedTracker": "covid-pandemic",
+        "feedOrigin": "telegram",
+        "sourceTier": 3
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.47)",
+      "confidence": 0.47333333333333333,
       "model": null,
       "scanType": "light"
     }
