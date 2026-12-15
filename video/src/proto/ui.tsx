@@ -1,0 +1,179 @@
+import React from 'react';
+import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import type {GeoProjection} from 'd3-geo';
+import {C, FONT, MONO, SAFE, TIER, W} from './theme';
+
+export type Word = {w: string; s: number; e: number};
+
+export const useT = () => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  return f / fps;
+};
+
+/** Ease-out reveal between t0 and t0+dur seconds, 0..1. */
+export const reveal = (t: number, t0: number, dur = 0.45) =>
+  interpolate(t, [t0, t0 + dur], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (x) => 1 - Math.pow(1 - x, 3)});
+
+/** Time of the first word matching re, or fallback. */
+export const wordTime = (words: Word[], re: RegExp, fallback = 0) => words.find((w) => re.test(w.w))?.s ?? fallback;
+
+const chunkWords = (words: Word[]) => {
+  const chunks: Word[][] = [];
+  let cur: Word[] = [];
+  let len = 0;
+  for (const w of words) {
+    if (cur.length && len + w.w.length + 1 > 30) {
+      chunks.push(cur);
+      cur = [];
+      len = 0;
+    }
+    cur.push(w);
+    len += w.w.length + 1;
+    if (/[.;:?!]$/.test(w.w) || (/,$/.test(w.w) && len > 14)) {
+      chunks.push(cur);
+      cur = [];
+      len = 0;
+    }
+  }
+  if (cur.length) chunks.push(cur);
+  return chunks;
+};
+
+/** Word-by-word captions; the spoken word lights up. t is seconds since the narration started. */
+export const Captions: React.FC<{words: Word[]; t: number; top?: number}> = ({words, t, top = 1270}) => {
+  const chunks = chunkWords(words);
+  const chunk = chunks.find((c) => t >= c[0].s - 0.05 && t < c[c.length - 1].e + 0.25);
+  if (!chunk) return null;
+  const pop = reveal(t, chunk[0].s - 0.05, 0.12);
+  return (
+    <div style={{position: 'absolute', top, left: SAFE.left, width: SAFE.right - SAFE.left, textAlign: 'center', transform: `scale(${0.96 + 0.04 * pop})`, opacity: pop}}>
+      <span style={{fontFamily: FONT, fontWeight: 800, fontSize: 60, lineHeight: 1.18, color: C.ink, textShadow: '0 3px 18px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9)', letterSpacing: -0.5}}>
+        {chunk.map((w, i) => {
+          const active = t >= w.s && t < w.e + 0.05;
+          const numeric = /\d/.test(w.w);
+          return (
+            <span key={i} style={{color: active ? C.amber : numeric ? '#FFD58A' : C.ink, opacity: t < w.s - 0.02 ? 0.55 : 1}}>
+              {w.w}{i < chunk.length - 1 ? ' ' : ''}
+            </span>
+          );
+        })}
+      </span>
+    </div>
+  );
+};
+
+/** Story-style progress segments under the platform's top bar. */
+export const Progress: React.FC<{durations: number[]; t: number; top?: number}> = ({durations, t, top = 236}) => {
+  let acc = 0;
+  return (
+    <div style={{position: 'absolute', top, left: SAFE.left, right: W - SAFE.right, display: 'flex', gap: 10}}>
+      {durations.map((d, i) => {
+        const p = Math.max(0, Math.min(1, (t - acc) / d));
+        acc += d;
+        return (
+          <div key={i} style={{flex: d, height: 6, borderRadius: 3, background: 'rgba(255,255,255,.18)', overflow: 'hidden'}}>
+            <div style={{width: `${p * 100}%`, height: '100%', background: C.ink}} />
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+export const Kicker: React.FC<{left: string; right?: string; top?: number; color?: string}> = ({left, right, top = 276, color = C.red}) => (
+  <div style={{position: 'absolute', top, left: SAFE.left, right: W - SAFE.right, display: 'flex', alignItems: 'center', gap: 16, fontFamily: MONO, fontSize: 28, fontWeight: 700, letterSpacing: 2}}>
+    <span style={{width: 14, height: 14, borderRadius: 7, background: color, boxShadow: `0 0 14px ${color}`}} />
+    <span style={{color: C.ink}}>{left}</span>
+    {right ? <span style={{color: C.mute, marginLeft: 'auto'}}>{right}</span> : null}
+  </div>
+);
+
+export const TierBadge: React.FC<{tier: number; size?: number}> = ({tier, size = 24}) => {
+  const t = TIER[tier] ?? TIER[4];
+  return (
+    <span style={{display: 'inline-flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap', flexShrink: 0, padding: `${size * 0.25}px ${size * 0.5}px`, borderRadius: 999, border: `2px solid ${t.color}`, color: t.color, fontFamily: MONO, fontWeight: 700, fontSize: size, letterSpacing: 1}}>
+      TIER {tier} · {t.label}
+    </span>
+  );
+};
+
+export const SourceLine: React.FC<{name: string; tier: number; date?: string; style?: React.CSSProperties}> = ({name, tier, date, style}) => (
+  <div style={{display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', ...style}}>
+    <TierBadge tier={tier} />
+    <span style={{fontFamily: FONT, fontWeight: 600, fontSize: 30, color: C.ink}}>{name}</span>
+    {date ? <span style={{fontFamily: MONO, fontSize: 26, color: C.mute}}>{date}</span> : null}
+  </div>
+);
+
+export const Wordmark: React.FC<{top?: number; size?: number}> = ({top = 1650, size = 30}) => (
+  <div style={{position: 'absolute', top, left: 0, right: 0, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: size, letterSpacing: 6, color: C.mute}}>
+    WATCHBOARD<span style={{color: C.red}}>.</span>DEV
+  </div>
+);
+
+export const AiLabel: React.FC<{top: number; text?: string}> = ({top, text = 'AI-generated summary from cited sources · synthetic voice'}) => (
+  <div style={{position: 'absolute', top, left: SAFE.left, right: W - SAFE.right, textAlign: 'center', fontFamily: MONO, fontSize: 24, color: C.mute, letterSpacing: 0.5}}>
+    {text}
+  </div>
+);
+
+/** A labelled place pin, drawn in HTML on top of the map. */
+export const Pin: React.FC<{p: GeoProjection; lon: number; lat: number; label?: string; color?: string; t: number; t0: number; kind?: 'dot' | 'ring' | 'label'; sub?: string; align?: 'left' | 'right'; dy?: number}> = ({p, lon, lat, label, color = C.red, t, t0, kind = 'ring', sub, align = 'right', dy = 0}) => {
+  const xy = p([lon, lat]);
+  if (!xy) return null;
+  const a = reveal(t, t0, 0.35);
+  if (a <= 0) return null;
+  const pulse = ((t - t0) % 1.6) / 1.6;
+  return (
+    <div style={{position: 'absolute', left: xy[0], top: xy[1], opacity: a}}>
+      {kind !== 'label' ? (
+        <>
+          <div style={{position: 'absolute', left: -12, top: -12, width: 24, height: 24, borderRadius: 12, background: color, border: '3px solid #fff', boxShadow: `0 0 18px ${color}`}} />
+          {kind === 'ring' ? <div style={{position: 'absolute', left: -12 - pulse * 40, top: -12 - pulse * 40, width: 24 + pulse * 80, height: 24 + pulse * 80, borderRadius: 999, border: `3px solid ${color}`, opacity: 1 - pulse}} /> : null}
+        </>
+      ) : null}
+      {label ? (
+        <div style={{position: 'absolute', top: (kind === 'label' ? -20 : -22) + dy, [align === 'right' ? 'left' : 'right']: kind === 'label' ? -10 : 26, whiteSpace: 'nowrap', fontFamily: MONO, fontWeight: 700, fontSize: kind === 'label' ? 30 : 32, letterSpacing: 2, color: kind === 'label' ? C.mute : C.ink, textShadow: '0 2px 10px #000', transform: `translateY(${(1 - a) * 10}px)`} as React.CSSProperties}>
+          {label}
+          {sub ? <div style={{fontSize: 24, color: color, letterSpacing: 1, marginTop: 4}}>{sub}</div> : null}
+        </div>
+      ) : null}
+    </div>
+  );
+};
+
+/** A curved strike / link arc in screen space that draws itself between t0 and t0+dur. */
+export const Arc: React.FC<{p: GeoProjection; from: [number, number]; to: [number, number]; t: number; t0: number; dur?: number; color?: string; lift?: number; dashed?: boolean; cut?: number}> = ({p, from, to, t, t0, dur = 0.9, color = C.red, lift = 0.28, dashed, cut}) => {
+  const a = p(from);
+  const b = p(to);
+  if (!a || !b) return null;
+  const k = reveal(t, t0, dur);
+  if (k <= 0) return null;
+  const mx = (a[0] + b[0]) / 2;
+  const my = (a[1] + b[1]) / 2;
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const len = Math.hypot(dx, dy);
+  const cx = mx - (dy / len) * len * lift;
+  const cy = my + (dx / len) * len * lift;
+  const d = `M ${a[0]} ${a[1]} Q ${cx} ${cy} ${b[0]} ${b[1]}`;
+  // quadratic Bezier length approximation
+  const L = len * (1 + lift * lift * 1.6);
+  const cutK = cut === undefined ? 0 : reveal(t, cut, 0.4);
+  const midX = 0.25 * a[0] + 0.5 * cx + 0.25 * b[0];
+  const midY = 0.25 * a[1] + 0.5 * cy + 0.25 * b[1];
+  return (
+    <g>
+      <path d={d} fill="none" stroke={color} strokeWidth={6} strokeLinecap="round" strokeDasharray={dashed ? '14 12' : `${L} ${L}`} strokeDashoffset={dashed ? 0 : L * (1 - k)} opacity={dashed ? k * (1 - cutK * 0.6) : 1 - cutK * 0.6} style={{filter: `drop-shadow(0 0 8px ${color})`}} />
+      {cutK > 0 ? (
+        <g transform={`translate(${midX} ${midY}) scale(${0.6 + 0.4 * cutK})`} opacity={cutK}>
+          <circle r={30} fill={C.bg} stroke={color} strokeWidth={5} />
+          <path d="M -12 -12 L 12 12 M 12 -12 L -12 12" stroke={color} strokeWidth={6} strokeLinecap="round" />
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
+export const springIn = (frame: number, fps: number, delay = 0) => spring({frame: frame - delay, fps, config: {damping: 200, stiffness: 120, mass: 0.6}});
