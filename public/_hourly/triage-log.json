@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T08:15:43.954Z",
+  "lastPruned": "2026-12-15T08:30:45.077Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -121929,6 +121929,104 @@
       "confidence": 0,
       "model": null,
       "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T08:30:42.373Z",
+      "candidate": {
+        "title": "Hope and anguish as Indian miners remain trapped since Sunday",
+        "url": "https://www.bbc.co.uk/news/articles/cm2klej1zw49o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-15T07:53:41.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T08:30:42.374Z",
+      "candidate": {
+        "title": "Europe's market rally faces a 2027 stress test reut.rs/4AOr7U0",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ozms2w7g2q",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T08:25:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched europe-climate-crisis-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T08:30:42.375Z",
+      "candidate": {
+        "title": "Australian shoppers are dealing with empty shelves at some Woolworths stores after cyberattacks exposed customer data and disrupted logistics.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4ozw3znuy2t",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-15T08:30:21.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched vera-rubin-lsst on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T08:30:42.376Z",
+      "candidate": {
+        "title": "Thousands of people displaced by a deadly earthquake in northwestern China are facing freezing temperatures as authorities rush relief supplies to the area.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4ozmqfrlw2a",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-15T08:25:07.000Z",
+        "matchedTracker": "china-tech-revolution",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T08:30:45.032Z",
+      "candidate": {
+        "title": "Sudan’s army bombs RSF military headquarters in Nyala https://aje.news/1cxzsg",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4ozvkgslw2m",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-15T08:30:03.343Z",
+        "matchedTracker": "sudan-conflict",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 12.05,
+          "lon": 24.88,
+          "place": "Nyala",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan posted directly; bluesky sent + queued for heavy scan (score 0.95)",
+      "confidence": 0.953,
+      "model": null,
+      "scanType": "light",
+      "alertedAt": "2026-12-15T08:30:42.973Z"
     }
   ],
   "weeks": [
