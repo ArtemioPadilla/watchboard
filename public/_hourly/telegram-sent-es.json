@@ -1,0 +1,40 @@
+{
+  "entries": [
+    {
+      "key": "hourly::ice-history::2026-12-15T06:56:24.683Z",
+      "status": "capped",
+      "sentAt": "2026-12-15T06:57:54.013Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::spacex-history::2026-12-15T06:56:27.207Z",
+      "status": "capped",
+      "sentAt": "2026-12-15T06:57:54.013Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::taiwan-conflict::2026-12-15T06:56:35.961Z",
+      "status": "capped",
+      "sentAt": "2026-12-15T06:57:54.070Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ukraine-war::2026-12-15T06:56:21.357Z",
+      "status": "sent",
+      "telegramMessageId": 2,
+      "sentAt": "2026-12-15T06:57:54.454Z"
+    },
+    {
+      "key": "hourly::cuba-crises::2026-12-15T06:56:27.433Z",
+      "status": "sent",
+      "telegramMessageId": 3,
+      "sentAt": "2026-12-15T06:57:56.405Z"
+    },
+    {
+      "key": "hourly::france::2026-12-15T06:56:15.996Z",
+      "status": "sent",
+      "telegramMessageId": 4,
+      "sentAt": "2026-12-15T06:57:58.341Z"
+    }
+  ]
+}

@@ -123,7 +123,7 @@
     "image": "https://watchboard.dev/og/ukraine-war/2026-12-14-uk-accuses-russia-fsb-cyberattack-energy-sector-20261214.png",
     "memegenUrl": null,
     "publishAt": "2026-12-14T18:00:00Z",
-    "status": "pending_review",
+    "status": "dropped",
     "estimatedCost": 0.02,
     "judge": {
       "method": "rules",
@@ -161,7 +161,8 @@
     },
     "threadTweets": null,
     "tweetId": null,
-    "postedAt": null
+    "postedAt": null,
+    "dropReason": "social is English-only (owner decision 2026-12-14)"
   },
   {
     "id": "5ccbfe6b-3934-413f-9be8-828c170c60d1",
@@ -178,7 +179,7 @@
     "image": null,
     "memegenUrl": null,
     "publishAt": "2026-12-14T18:00:00Z",
-    "status": "pending_review",
+    "status": "posted",
     "estimatedCost": 0.01,
     "judge": {
       "method": "rules",
@@ -215,8 +216,15 @@
       }
     },
     "threadTweets": null,
-    "tweetId": null,
-    "postedAt": null
+    "tweetId": "at://did:plc:nul3cjuuve2xnf7xwzihjpyc/app.bsky.feed.post/3n4owclacsb2c",
+    "postedAt": "2026-12-15T07:25:45.828Z",
+    "approval": "rules",
+    "postedTo": {
+      "bluesky": {
+        "id": "at://did:plc:nul3cjuuve2xnf7xwzihjpyc/app.bsky.feed.post/3n4owclacsb2c",
+        "at": "2026-12-15T07:25:45.828Z"
+      }
+    }
   },
   {
     "id": "4e92b4da-f7a8-40de-9acd-4e6228e477f6",
@@ -296,12 +304,17 @@
     },
     "threadTweets": null,
     "tweetId": "at://did:plc:nul3cjuuve2xnf7xwzihjpyc/app.bsky.feed.post/3n4njn43tyh2c",
-    "postedAt": "2026-12-14T18:06:20.690Z",
+    "postedAt": "2026-12-15T07:25:50.504Z",
     "approval": "auto",
     "postedTo": {
       "bluesky": {
         "id": "at://did:plc:nul3cjuuve2xnf7xwzihjpyc/app.bsky.feed.post/3n4njn43tyh2c",
         "at": "2026-12-14T18:06:20.690Z"
+      },
+      "x": {
+        "id": "2132738889680867614",
+        "url": "https://x.com/watchboard_dev/status/2132738889680867614",
+        "at": "2026-12-15T07:25:50.504Z"
       }
     }
   },
