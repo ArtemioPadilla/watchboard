@@ -12,7 +12,8 @@
  * was approved (`approval`), so:
  *   - each platform posts an entry at most once;
  *   - Bluesky may post anything approved or auto-approved;
- *   - X posts only what a human approved unless `allowAutoApproved` is set.
+ *   - X posts only what a human approved unless `allowAutoApproved` is set
+ *     (X_AUTO_MODE=rules, which also applies scripts/lib/x-rules.ts).
  * Entries with `status: 'posted'` and no `postedTo` predate this module and
  * are treated as fully posted — never re-sent anywhere.
  *
@@ -20,8 +21,9 @@
  *   - `approval: 'rules'` marks an entry the deterministic judge approved for
  *     Bluesky that used to wait in `pending_review` (contested, stale_data,
  *     escalation, cross_tracker). Bluesky posts it (`allowRulesApproved`); X
- *     does not, whatever X_ALLOW_AUTO_APPROVED says, until a human approves it
- *     in /social/ (which sets `approval: 'manual'`) — X's gate is unchanged;
+ *     only with X_AUTO_MODE=rules, and then under its own stricter rules
+ *     (scripts/lib/x-rules.ts), or once a human approves it in /social/
+ *     (which sets `approval: 'manual'`);
  *   - `droppedOn[platform]` records why a poster refused an entry at post time
  *     (language, contradiction, daily cap); it is never due there again;
  *   - Bluesky posts are spaced: at most one per BLUESKY_MIN_GAP_MS.
@@ -46,7 +48,7 @@ export interface PlatformPost {
 /**
  * manual — a human approved it in /social/; auto — the judge auto-approved a
  * type that always could be; rules — the judge approved a type that used to
- * need a human, for Bluesky only (X still needs `manual`).
+ * need a human (Bluesky; X only with X_AUTO_MODE=rules or a `manual` approval).
  */
 export type Approval = 'manual' | 'auto' | 'rules';
 
@@ -64,8 +66,8 @@ export interface DueOptions {
   /** Post entries the judge auto-approved, not only ones a human approved. */
   allowAutoApproved: boolean;
   /**
-   * Post entries approved by the rules (`approval: 'rules'`). Bluesky only:
-   * those types waited for a human before, and X keeps that gate.
+   * Post entries approved by the rules (`approval: 'rules'`). Bluesky always;
+   * X only with X_AUTO_MODE=rules, whose own rules then decide.
    */
   allowRulesApproved?: boolean;
   /** When set, only these `lang` codes are due (config.languages). */

@@ -284,15 +284,15 @@ curl -s https://push.watchboard.dev/newsletter/status   # {"configured":true,…
 
 ## Variables
 
-**One of the variables is set**: `X_POSTING_ENABLED`, `true` from 18 Oct 2026 and
-`false` from 9 Dec 2026 (owner decision D2, see "X is off" below). The rest
-fall back to their defaults, which is why some features look broken when
+**One of the variables is set**: `X_POSTING_ENABLED` (see "X" below). The
+rest fall back to their defaults, which is why some features look broken when
 they are simply switched off.
 
 | variable | default when unset | set it to | workflow |
 | --- | --- | --- | --- |
-| `X_POSTING_ENABLED` | X posting off, and nothing announced in the ops chat | **`false`** since 9 Dec 2026 (decision D2). `true` turns the X poster back on — it still sends only entries a human approved in `/social/` — and turns the approval announcements back on. See "X is off" below | post-social-queue, update-data (notifier) |
-| `X_ALLOW_AUTO_APPROVED` | **only human-approved entries post** | **leave unset.** Setting `true` lets the AI publish without you approving in `/social/`. The account was suspended once for "inauthentic behavior" | post-social-queue |
+| `X_POSTING_ENABLED` | X posting off, and nothing announced in the ops chat | `true` turns the X poster on (human approvals only, unless `X_AUTO_MODE=rules`). Read `true` on 15 Dec 2026. See "X" below | post-social-queue, update-data (notifier) |
+| `X_AUTO_MODE` | **X posts only what a human approved in `/social/`** | `rules` once the preview reads well: X posts the rules judge's approvals itself — digest, data_viz, contested, cross_tracker, never breaking; English, text only, no repeats; ≤ 3 a day, 3 h apart; within budget. See "X" below | post-social-queue |
+| `X_ALLOW_AUTO_APPROVED` | — | **retired, delete it.** Ignored (with a warning) since `X_AUTO_MODE` replaced it | — |
 | `CLAUDE_MODEL` | `claude-sonnet-5-5` | nothing, normally. Set it to roll the hourly scan back to an older model without a commit | hourly-scan |
 | `META_IG_USER_ID` | Instagram adapter disabled | your Instagram professional account id | daily-video |
 | `META_FB_PAGE_ID` | Facebook adapter disabled | your Facebook Page id | daily-video |
@@ -310,81 +310,145 @@ they are simply switched off.
 
 ---
 
-## X is off (decision D2, 9 Dec 2026)
+## X
 
-Seventy-five proposals were announced in the ops chat between October and
-December and none was approved, so X is off again: `X_POSTING_ENABLED=false`.
-What that changes, and what it deliberately does not:
+X (@watchboard_dev) was suspended in April 2026 for "inauthentic behavior"
+after a run of high-volume automated "BREAKING:" posts. From October it was
+allowed to post only what a human approved in `/social/`; nobody approved
+anything (75 proposals announced, none approved), so it posted nothing. Since
+December 2026 it can post **by rules, without a human**, behind one switch.
 
-- **The X poster does not run** (`post-social-queue.yml` gates the step on
-  `vars.X_POSTING_ENABLED == 'true'`).
-- **The ops chat hears nothing about proposals.**
-  `scripts/notify-social-proposals.ts` reads the same variable (passed by
-  both workflows that run it) and, unless it is exactly `true`, writes a
-  `::notice::` and a step-summary line with how many entries are waiting,
-  sends nothing and records nothing.
-- **The nightly still writes and judges the queue.** Every entry in
-  `public/_social/queue-YYYY-MM-DD.json` keeps its type, tracker, language,
-  text, the rules judge's verdict, comment and fact checks, and its status.
-  Nothing deletes queue files (there are files back to March 2026), so they
-  are the record of what would have gone to X.
-- **Bluesky is unchanged**: it posts what the judge auto-approved, as before.
-  Approving an entry by hand in `/social/` still works and sends it to
-  Bluesky.
+### The switches
 
-### Reviewing the X proposal history
+| variable | what it does |
+| --- | --- |
+| `X_POSTING_ENABLED` | Master switch. Anything but `true` = the X step of `post-social-queue.yml` does not run (and the script refuses to post if run by hand), and `notify-social-proposals.ts` announces nothing. Docs said `false` from 9 Dec 2026 (decision D2); on 15 Dec 2026 it read `true`. Check its value under Settings → Secrets and variables → Actions → Variables |
+| `X_AUTO_MODE` | `rules` = X also posts what the rules judge approved, under the X rules below. Unset or `off` = X posts only entries a human approved in `/social/`. Any other value is treated as off, with a warning |
+| `X_ALLOW_AUTO_APPROVED` | **Retired.** It let every auto-approved entry through in arrival order with none of the rules below. Ignored, with a warning in the run log while it is still set; delete it |
+
+### What X posts with `X_AUTO_MODE=rules`
+
+`scripts/post-social-queue.ts` (rules in `scripts/lib/x-rules.ts`, numbers in
+`social-config.json` → `x`), on every hourly run of `post-social-queue.yml`,
+after the Bluesky steps:
+
+- **Only entries the rules judge approved** (`PUBLISH` at or above
+  `judge.autoApproveThreshold`, `approval` `auto` or `rules`) and that
+  Bluesky has not dropped.
+- **Types:** `digest`, `data_viz`, `contested`, `cross_tracker`. Never
+  `breaking` (fast-moving single-source news is what got the account
+  flagged) and never a `thread` (threads are self-replies), whatever the
+  config says. `stale_data` and `escalation` are not on the list. Light-scan
+  alerts never reach X: they are not queue entries, and the X poster reads
+  only the queue.
+- **English only.** No mentions, no replies, no "BREAKING:"-style opener, no
+  hashtags in the text; the post carries `x.hashtag` (none by default: X's
+  spam rules name the misuse of popular hashtags, the topic tags we used
+  — #Gaza, #Ukraine — are exactly those, and #Watchboard brings no reach).
+- **No repeats:** never the same text as an X post of the last 30 days; no
+  near-duplicate (60 % of the same words) of the same tracker's X posts of
+  the last 7 days, no figure that contradicts or merely repeats them
+  (`findInconsistency`); one X post per tracker per day; one `contested` a
+  day.
+- **Text only, never a media upload.** The link — the event page when the
+  entry has one, else the tracker page, with `utm_source=x` — is the post's
+  last line, so X draws the card under it from the page's `og:image`; the
+  post is billed as text ($0.01; an image post is $0.02). At most 280
+  characters with the link counted as 23 (t.co) and emoji as 2. A long text loses whole sentences from the end,
+  never part of one; if its first sentence does not fit, it is not posted.
+  The AI label line is added when it fits.
+- **Pace:** at most **3 X posts per UTC day**, at least **3 h apart**, one
+  per run. When several are eligible, the best-ranked goes first: judge
+  score (40), mean source tier of the tracker's last 7 days of events (25),
+  tracker activity index (25), freshness of the slot (10). The rest wait for
+  a later run, up to the 26 h catch-up window.
+- **Budget:** never more than `budget.json` → `remaining`; each post is
+  charged on the day it goes out. 3 a day × 31 days × $0.01 = $0.93 of the
+  $1.00 monthly target.
+
+A **human approval in `/social/`** (`approval: 'manual'`) still posts to X
+with the switch on or off: it skips the type, language and judge rules (you
+decided), goes ahead of the rule approvals, and is still held to the pace,
+the budget, text only and the exact-duplicate check. Approvals older than the
+26 h catch-up window are reported as warnings, not posted.
+
+### Preview before turning it on
+
+Read-only; posts nothing (Bluesky included), writes nothing, needs no X
+secret:
+
+```bash
+gh workflow run post-social-queue.yml -f x_preview=true   # output in the run's step summary
+npx tsx scripts/post-social-queue.ts --dry-run --mode rules   # the same, locally
+```
+
+It prints what X would post at this run and at every remaining hourly run
+today (07:13–23:13 UTC), the exact text of each post, and for every other
+candidate why it was skipped or would wait (type, duplicate, daily cap,
+spacing, budget…). `--mode off` previews the human-approvals-only path.
+
+### Turning it on
+
+1. On X, signed in as @watchboard_dev: **Settings and privacy → Your
+   account → Account information → Automation** → mark the account as
+   automated and set the managing account to the owner's personal X
+   account. X then shows the "Automated" label on the profile, which is
+   what its automation rules ask of a bot account.
+2. Keep the profile bio saying the account posts automatically (for
+   example "Automated posts from watchboard.dev, AI-written from cited
+   sources").
+3. In the [X developer portal](https://developer.x.com/), check that the
+   app behind `X_API_KEY` is listed under the project, has Read and Write
+   permission, and that pay-per-use credits are available (about $1 a
+   month at this pace). Then `gh workflow run x-api-check.yml -f
+   mode=verify` (read-only).
+4. Run the preview above and read the posts it would make.
+5. Set the repository variable `X_AUTO_MODE` to `rules` (and
+   `X_POSTING_ENABLED` to `true` if it is not). Delete
+   `X_ALLOW_AUTO_APPROVED` if it exists.
+
+The first post goes out at the next hourly run with an eligible entry.
+Every post is in `public/_social/history.json` (`platform: 'x'`), the
+queue entry's `postedTo.x`, and `budget.json`.
+
+### Rolling back
+
+- **Stop the rules, keep human approvals:** set `X_AUTO_MODE` to `off` (or
+  delete it). Takes effect at the next run.
+- **Stop X entirely:** set `X_POSTING_ENABLED` to `false`. The queue is
+  still written and judged every night as history
+  (`npx tsx scripts/social-proposal-history.ts`, `--from <date>`, `--json`).
+- A post already published is deleted on X by hand; nothing re-posts it
+  (its entry carries `postedTo.x`).
+
+### Reviewing the proposal history
 
 ```bash
 npx tsx scripts/social-proposal-history.ts                    # all queue files, one row per month + total
-npx tsx scripts/social-proposal-history.ts --from 2026-12-09  # only since X was turned off
+npx tsx scripts/social-proposal-history.ts --from 2026-12-09  # since a given day
 npx tsx scripts/social-proposal-history.ts --json             # the same numbers as JSON
 ```
 
-Per month it counts entries by status, judge verdict (PUBLISH / REVIEW /
-KILL), type and language, plus three columns that answer the question
-before turning X back on:
+Per month it counts entries by status, judge verdict, type and language,
+plus human-approved entries, entries judged PUBLISH and approved, and what
+actually went to X and to Bluesky. A REVIEW entry's `judge.comment` says
+which figure was not found in the tracker data.
 
-- **human-approved** — entries someone approved in `/social/`;
-- **X-eligible if auto** — judged PUBLISH and approved (auto or by hand):
-  what X would have posted with `X_ALLOW_AUTO_APPROVED=true`;
-- **posted to X / posted to Bluesky** — what actually went out (old entries
-  kept Bluesky's post URI in `tweetId`; the script tells the two apart).
+### Announcements in the ops chat
 
-To read individual proposals, open a queue file (or `/social/`, which shows
-the judge panel per entry). The REVIEW entries' `judge.comment` says which
-figure was not found in the tracker data, which is where the prompt or the
-judge can improve. To turn X back on: set `X_POSTING_ENABLED=true`; the
-announcements and the approval loop below resume with it.
-
-## Approving what X posts (while `X_POSTING_ENABLED=true`)
-
-`X_POSTING_ENABLED=true` opens the path; it does not publish anything.
-`post-social-queue.ts` sends only entries whose status is `approved` — what a
-human approved in `/social/` — because `X_ALLOW_AUTO_APPROVED` is unset and
-should stay that way. Across the 49 queue files written before 18 Oct 2026
-there was **not one** approved entry, so the measured output to X was zero a
-day while 1–5 proposals a day waited in the queue.
-
-Nothing used to tell you they were there. Now
-`scripts/notify-social-proposals.ts` announces each new one in the **private
-ops chat** (`TELEGRAM_ALERT_CHAT_ID`, never the public channel) with its type,
-tracker, judge score and verdict, the judge's comment, a fact-check summary,
-its slot, a link to the tracker and a link to `/social/`. It runs after the
-nightly writes the queue and again at each of the four posting slots, and
-records what it announced in `public/_social/notified-proposals.json` so it
-never repeats itself. A failed send is deliberately **not** recorded, so the
-next run tries again.
-
-So the working loop is: alert arrives → open `/social/` → approve or reject →
-the next slot (08:00 / 13:00 / 18:00 / 22:00 UTC) posts what you approved.
+While `X_POSTING_ENABLED=true`, `scripts/notify-social-proposals.ts`
+announces each entry still waiting for a human in the **private ops chat**
+(`TELEGRAM_ALERT_CHAT_ID`, never the public channel), with a link to
+`/social/`, once (`public/_social/notified-proposals.json`). With
+`X_AUTO_MODE=rules`, entries the X rules will post anyway may still be
+announced; approving one only moves it ahead in X's order.
 
 ---
 
 ## What to configure, in priority order
 
-1. ~~**`X_POSTING_ENABLED=true`**~~ — done 18 Oct 2026, set back to `false`
-   on 9 Dec 2026 (decision D2; see "X is off"). Keep `X_ALLOW_AUTO_APPROVED`
-   unset so nothing publishes without your approval if it is turned back on.
+1. **`X_AUTO_MODE=rules`** — X then posts by rules, ≤ 3 a day. First the
+   X-side steps and the preview in "X" → "Turning it on".
 2. **`META_PAGE_ACCESS_TOKEN`** (secret) + **`META_IG_USER_ID`**,
    **`META_FB_PAGE_ID`** (variables) — all three or Instagram and Facebook
    stay off. Partial configuration is detected and reported, not guessed at.
