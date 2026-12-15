@@ -1,0 +1,104 @@
+[
+  {
+    "id": "kpi-2026-national-cases",
+    "label": "Casos confirmados de sarampión en 2026 (EE. UU.)",
+    "value": "6,943",
+    "color": "red",
+    "source": "CDC via Contagion Live, Dec 4, 2026 update (data through Dec 3)",
+    "contested": true,
+    "contestNote": "Los CDC publican solo casos confirmados por laboratorio a una fecha de corte semanal; los tableros estatales y los rastreadores independientes suelen mostrar cifras más altas.",
+    "delta": "+904",
+    "deltaNote": "frente a 6,039 en la actualización anterior (lapso de nueve días)",
+    "deltaDetail": {
+      "value": 904,
+      "direction": "up",
+      "period": "since Nov 24"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-12-06T23:00:00.000Z"
+  },
+  {
+    "id": "kpi-2025-national-cases",
+    "label": "Casos confirmados de todo 2025",
+    "value": "2,289",
+    "color": "amber",
+    "source": "CDC year-end 2025 measles data",
+    "contested": false,
+    "trend": "stable",
+    "lastUpdated": "2026-08-20T04:28:03Z"
+  },
+  {
+    "id": "kpi-states-affected",
+    "label": "Jurisdicciones con casos en 2026",
+    "value": "47",
+    "color": "amber",
+    "source": "CDC measles case count dashboard, Nov 6, 2026 update",
+    "contested": false,
+    "trend": "stable",
+    "lastUpdated": "2026-11-07T18:36:52.000Z"
+  },
+  {
+    "id": "kpi-outbreak-associated-share",
+    "label": "Casos asociados a brotes (2026)",
+    "value": "96%",
+    "color": "red",
+    "source": "CDC via Contagion Live, Nov 13, 2026 (5,216 of 5,412)",
+    "contested": false,
+    "trend": "stable",
+    "lastUpdated": "2026-11-21T20:30:56.000Z"
+  },
+  {
+    "id": "kpi-deaths-total",
+    "label": "Muertes confirmadas por sarampión",
+    "value": "CDC: 17 (now matches state counts)",
+    "color": "red",
+    "source": "STAT News (AP), Dec 11, 2026: CDC adopts state-style death definition",
+    "contested": true,
+    "contestNote": "Pensilvania usa una clasificación amplia de \"asociada al sarampión\" (prueba positiva sin importar la causa inmediata). El forense del condado de Lancaster dictaminó el 9 de sep que solo 1 de las primeras 2 muertes de PA fue causada directamente por sarampión. El conteo federal de los CDC excluye a los bebés de PA por indicación del secretario de HHS, Kennedy.",
+    "delta": "+4 CDC",
+    "deltaNote": "Los CDC pasaron de 13 a 17 el 11 de dic tras adoptar la definición del CSTE",
+    "deltaDetail": {
+      "value": 4,
+      "direction": "up",
+      "period": "Dec 11 update"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-12-11"
+  },
+  {
+    "id": "kpi-mmr-kindergarten-coverage",
+    "label": "Cobertura nacional de la vacuna SRP en kínder",
+    "value": "92.4%",
+    "color": "amber",
+    "source": "CDC SchoolVaxView, 2025-2026 school year (released Aug 17, 2026)",
+    "contested": false,
+    "delta": "-0.1pp",
+    "deltaNote": "frente a 92.5% en 2024-2025",
+    "trend": "down",
+    "lastUpdated": "2026-08-20T04:28:03Z"
+  },
+  {
+    "id": "kpi-kindergarten-exemption-rate",
+    "label": "Tasa de exención de vacunas en kínder",
+    "value": "4.2%",
+    "color": "amber",
+    "source": "CDC SchoolVaxView, 2025-2026 school year",
+    "contested": false,
+    "delta": "+0.6pp",
+    "deltaNote": "frente a 3.6% del año anterior; máximo histórico",
+    "trend": "up",
+    "lastUpdated": "2026-08-20T04:28:03Z"
+  },
+  {
+    "id": "kpi-hospitalization-rate-2026",
+    "label": "Tasa de hospitalización en 2026",
+    "value": "11%",
+    "color": "blue",
+    "source": "CIDRAP, Nov 6, 2026 (CDC data)",
+    "contested": false,
+    "delta": "+2pp",
+    "deltaNote": "frente a 8% en septiembre; 37 hospitalizaciones más que la semana anterior",
+    "trend": "up",
+    "lastUpdated": "2026-11-07T18:36:52.000Z"
+  }
+]

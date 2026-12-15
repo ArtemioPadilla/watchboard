@@ -23,7 +23,7 @@ export function isBlueskyPostId(id: string | null | undefined): boolean {
   return typeof id === 'string' && id.startsWith('at://');
 }
 
-function platformOf(h: HistoryEntry): 'bluesky' | 'x' {
+function platformOf(h: HistoryEntry): 'bluesky' | 'x' | 'bluesky_es' {
   if (h.platform) return h.platform;
   return isBlueskyPostId(h.tweetId) ? 'bluesky' : 'x';
 }

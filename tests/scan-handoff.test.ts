@@ -84,7 +84,13 @@ describe('workflow commit steps', () => {
     expect(commit).toMatch(/if \[ "\$SCAN_OUTCOME" = "success" \]; then\n\s+checks=\(--require pending-candidates\.json --changed alerts\.json\)/);
     expect(commit).toMatch(/npx tsx scripts\/ci\/state-branch\.ts push light-scan "\$\{checks\[@\]\}"/);
     expect(commit).toContain('SCAN_OUTCOME: ${{ steps.scan.outcome }}');
-    expect(commit).not.toMatch(/\bgit (add|commit)\b/);
+    // The only thing it commits to main is a thawed tracker.json (#613); no
+    // file of public/_hourly/ is ever staged there (ADR-0005).
+    expect(commit!.split('\n').filter((l) => /\bgit (add|commit)\b/.test(l)).map((l) => l.trim())).toEqual([
+      'trackers/*/tracker.json) git add -- "$f" && staged=1 ;;',
+      expect.stringMatching(/^git commit -m "chore\(freezer\): thaw /),
+    ]);
+    expect(commit).not.toMatch(/git add[^\n]*_hourly/);
     expect(commit).not.toContain('scripts/state/pending-candidates.json');
   });
 
@@ -98,7 +104,9 @@ describe('workflow commit steps', () => {
     expect(commit).toMatch(/POLL_OUTCOME" = "success" \]; then\n\s+checks\+=\(--changed heavy-state\.json\)/);
     // P-09: decisions recorded but not written fails the job, after the state lands.
     expect(commit).toMatch(/steps\.triage-log\.outputs\.recorded/);
-    expect(commit).toMatch(/TRIAGE_RECORDED:-0\}" -gt 0 \]; then\n\s+checks\+=\(--changed heavy-triage\.json\)/);
+    // ...and so do the decision-model prefilter's discards.
+    expect(commit).toMatch(/steps\.decider-prefilter\.outputs\.recorded/);
+    expect(commit).toMatch(/TRIAGE_RECORDED:-0\}" -gt 0 \] \|\| \[ "\$\{PREFILTER_RECORDED:-0\}" -gt 0 \]; then\n\s+checks\+=\(--changed heavy-triage\.json\)/);
     expect(commit).not.toMatch(/triage-log\.json/);
   });
 

@@ -10,6 +10,13 @@
  * `pending_review` with nothing telling anyone they were there. A queue nobody
  * is told about is the same as no queue.
  *
+ * Owner decision D2 (2026-12-09): X is off again (`X_POSTING_ENABLED=false`)
+ * after 75 announced proposals drew no approval. The nightly keeps writing
+ * and judging entries — the queue files are the record of what would have
+ * gone to X, for later analysis — but nothing is announced while X is off:
+ * the human gate exists for X (#235); Bluesky posts what the judge
+ * auto-approves without anyone (see `proposalAnnouncement`).
+ *
  * Pure: the message is composed from data, the sending and the state live in
  * scripts/notify-social-proposals.ts.
  */
@@ -21,6 +28,24 @@ const WAITING: Partial<Record<QueueStatus, string>> = {
   held: 'held by the judge',
 };
 
+/**
+ * Whether waiting entries are announced at all, from the X_POSTING_ENABLED
+ * repo variable as the workflow passes it. Same test as the X poster's gate in
+ * post-social-queue.yml (`vars.X_POSTING_ENABLED == 'true'`), so an unset or
+ * mistyped variable means "X off" in both places.
+ *
+ * Off means: keep the proposals in the queue (they are the history), send
+ * nothing, record nothing. Bluesky is unaffected either way — it posts
+ * auto-approved entries, and a human can still approve one in /social/.
+ */
+export function proposalAnnouncement(xPostingEnabled: string | undefined): { announce: boolean; reason: string } {
+  if (xPostingEnabled === 'true') return { announce: true, reason: 'X posting is on and posts only what a human approves' };
+  return {
+    announce: false,
+    reason: `X posting is off (X_POSTING_ENABLED=${xPostingEnabled === undefined || xPostingEnabled === '' ? 'unset' : xPostingEnabled}): proposals stay in the queue as history and are not announced`,
+  };
+}
+
 export interface NotifiedState {
   /** Entry id → ISO timestamp it was announced. */
   notified: Record<string, string>;
@@ -28,17 +53,29 @@ export interface NotifiedState {
 
 export const EMPTY_STATE: NotifiedState = { notified: {} };
 
+/** Approved by the rules for Bluesky (2026-12-15), so X still needs a human. */
+type MaybeRules = QueueEntry & { approval?: string; postedTo?: { x?: unknown } | null };
+const RULES_FOR_X = 'approved by rules for Bluesky; X needs a human';
+
+function waitsForXApproval(e: MaybeRules): boolean {
+  return e.approval === 'rules' && !e.postedTo?.x && (e.status === 'auto_approved' || e.status === 'posted');
+}
+
 /**
- * Entries waiting on a person that have not been announced yet.
+ * Entries waiting on a person that have not been announced yet: still in
+ * review or held, or — since Bluesky publishes by rules (2026-12-15) — the
+ * types that used to wait in review, which X still posts only after a human
+ * approves them (`approval: 'rules'`).
  *
  * Order is the queue's own, so the message reads in publish order rather than
  * in whatever order the model emitted.
  */
 export function selectProposals(queue: readonly QueueEntry[], state: NotifiedState): QueueEntry[] {
-  return queue.filter((e) => WAITING[e.status] !== undefined && !state.notified[e.id]);
+  return queue.filter((e) => (WAITING[e.status] !== undefined || waitsForXApproval(e)) && !state.notified[e.id]);
 }
 
-export function waitingLabel(status: QueueStatus): string {
+export function waitingLabel(status: QueueStatus, entry?: QueueEntry): string {
+  if (entry && waitsForXApproval(entry)) return RULES_FOR_X;
   return WAITING[status] ?? status;
 }
 
@@ -143,7 +180,7 @@ export function describeProposal(entry: QueueEntry, index: number, opts: Message
   const head = [
     `${index}. ${entry.type} · ${entry.tracker} · ${entry.lang}`,
     judgeLabel(judge),
-    waitingLabel(entry.status),
+    waitingLabel(entry.status, entry),
   ].join(' · ');
   lines.push(head);
   lines.push(`   “${preview(entry.text)}”`);

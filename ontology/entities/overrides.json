@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "reject": [
+    {
+      "term": "Ali",
+      "reason": "a given name; resolves to Ali ibn Abi Talib"
+    },
+    {
+      "term": "Bab",
+      "reason": "resolves to the Báb (religious figure); the corpus means Bab al-Mandeb or a crossing"
+    },
+    {
+      "term": "AFP",
+      "reason": "in the corpus AFP is the news agency (an attribution), not the Armed Forces of the Philippines"
+    },
+    {
+      "term": "Cebu",
+      "reason": "resolves to Cebu City as an organisation"
+    },
+    {
+      "term": "DNA",
+      "reason": "the molecule, not an organisation"
+    },
+    {
+      "term": "LOC",
+      "reason": "the Line of Control in Kashmir, not the Library of Congress"
+    },
+    {
+      "term": "Starship",
+      "reason": "a vehicle, not an organisation"
+    },
+    {
+      "term": "WWII",
+      "reason": "the war, not the memorial"
+    },
+    {
+      "term": "USA",
+      "reason": "the country, not the United States Army"
+    },
+    {
+      "term": "National Assembly",
+      "reason": "ambiguous: every country has one"
+    },
+    {
+      "term": "National Guard",
+      "reason": "ambiguous: US National Guard or Mexico's Guardia Nacional"
+    },
+    {
+      "term": "Ministry of Foreign Affairs",
+      "reason": "ambiguous across countries"
+    },
+    {
+      "term": "Ministry of National Defense",
+      "reason": "ambiguous across countries"
+    },
+    {
+      "term": "Parliament",
+      "reason": "ambiguous across countries"
+    },
+    {
+      "term": "Bloomberg",
+      "reason": "a news outlet (attribution)"
+    },
+    {
+      "term": "Dow Jones",
+      "reason": "the stock index, not the company"
+    },
+    {
+      "term": "England",
+      "reason": "resolves to the historical Kingdom of England"
+    },
+    {
+      "term": "Hormuz",
+      "reason": "resolves to Hormuz Island; the corpus means the strait"
+    },
+    {
+      "term": "Washington",
+      "reason": "metonym for the US government; resolves to Washington state"
+    },
+    {
+      "term": "Gaza",
+      "reason": "resolves to Gaza City; the corpus mostly means the Gaza Strip"
+    },
+    {
+      "term": "El Mayo",
+      "reason": "resolves to a painter; pinned through Mayo Zambada instead"
+    },
+    {
+      "term": "AFC",
+      "reason": "in the corpus mostly Alliance Fleuve Congo (DRC) as well as the football confederation: ambiguous"
+    },
+    {
+      "term": "CDC",
+      "reason": "the US Centers for Disease Control, not Control Data Corporation"
+    },
+    {
+      "term": "CEO",
+      "reason": "a job title, not Corporate Europe Observatory"
+    },
+    {
+      "term": "PRD",
+      "reason": "Mexico's Party of the Democratic Revolution, not the Swiss FDP"
+    },
+    {
+      "term": "TPS",
+      "reason": "Temporary Protected Status, not a hockey club"
+    },
+    {
+      "term": "IPC",
+      "reason": "the Integrated Food Security Phase Classification, not the Paralympic Committee"
+    },
+    {
+      "term": "PPI",
+      "reason": "producer price index, not Pirate Parties International"
+    },
+    {
+      "term": "USD",
+      "reason": "the currency, not the University of San Diego"
+    },
+    {
+      "term": "MSS",
+      "reason": "China's Ministry of State Security, not Mobutu Sese Seko"
+    },
+    {
+      "term": "Army",
+      "reason": "generic, not the US Military Academy"
+    },
+    {
+      "term": "MND",
+      "reason": "ambiguous: Taiwan's and other countries' defence ministries"
+    },
+    {
+      "term": "USMCA",
+      "reason": "a trade agreement, not an organisation"
+    },
+    {
+      "term": "Kennedy",
+      "reason": "ambiguous: the space center, Robert F. Kennedy Jr. or John F. Kennedy"
+    },
+    {
+      "term": "Bush",
+      "reason": "ambiguous: George H. W. Bush or George W. Bush"
+    },
+    {
+      "term": "Chamber of Deputies",
+      "reason": "ambiguous across countries"
+    },
+    {
+      "term": "High Court of Justice",
+      "reason": "ambiguous across countries"
+    },
+    {
+      "term": "Defence Force",
+      "reason": "generic; resolves to a Guyanese football club"
+    },
+    {
+      "term": "Supreme Court",
+      "reason": "ambiguous across countries; resolves to the US court"
+    },
+    {
+      "term": "EDT",
+      "reason": "a time zone, not an entity"
+    },
+    {
+      "term": "Navy",
+      "reason": "generic; resolves to the US Naval Academy"
+    }
+  ],
+  "pin": [
+    {
+      "term": "Trump",
+      "id": "Q22686",
+      "reason": "Donald Trump is not in the top search results for the surname"
+    },
+    {
+      "term": "Zelensky",
+      "id": "Q3874799",
+      "reason": "Volodymyr Zelenskyy; the spelling Zelensky does not surface him"
+    },
+    {
+      "term": "Sheinbaum",
+      "id": "Q5771800",
+      "reason": "Claudia Sheinbaum"
+    },
+    {
+      "term": "AMLO",
+      "id": "Q318508",
+      "reason": "Andrés Manuel López Obrador"
+    },
+    {
+      "term": "El Mencho",
+      "id": "Q28858771",
+      "reason": "Nemesio Oseguera Cervantes, CJNG leader"
+    },
+    {
+      "term": "Mayo Zambada",
+      "id": "Q6084644",
+      "reason": "Ismael Zambada"
+    },
+    {
+      "term": "Rocha Moya",
+      "id": "Q6113350",
+      "reason": "Rubén Rocha Moya, governor of Sinaloa"
+    },
+    {
+      "term": "Orbán",
+      "id": "Q57641",
+      "reason": "Viktor Orbán"
+    },
+    {
+      "term": "Kast",
+      "id": "Q5937916",
+      "reason": "José Antonio Kast"
+    },
+    {
+      "term": "Rubio",
+      "id": "Q324546",
+      "reason": "Marco Rubio, not the village of Rubió"
+    },
+    {
+      "term": "RSF",
+      "id": "Q18210867",
+      "reason": "Rapid Support Forces (Sudan), not Reporters Without Borders"
+    },
+    {
+      "term": "SAF",
+      "id": "Q371721",
+      "reason": "Sudanese Armed Forces"
+    },
+    {
+      "term": "SAC",
+      "id": "Q105234803",
+      "reason": "Myanmar's State Administration Council"
+    },
+    {
+      "term": "DHS",
+      "id": "Q11231",
+      "reason": "United States Department of Homeland Security"
+    },
+    {
+      "term": "US State Department",
+      "id": "Q789915",
+      "reason": "United States Department of State"
+    },
+    {
+      "term": "Treasury",
+      "id": "Q648666",
+      "reason": "United States Department of the Treasury"
+    },
+    {
+      "term": "FDA",
+      "id": "Q204711",
+      "reason": "United States Food and Drug Administration"
+    },
+    {
+      "term": "Los Angeles",
+      "id": "Q65",
+      "reason": "the city, not the county"
+    },
+    {
+      "term": "Riyadh",
+      "id": "Q3692",
+      "reason": "the city, not the province"
+    },
+    {
+      "term": "Mecca",
+      "id": "Q5806",
+      "reason": "the city, not the province"
+    }
+  ],
+  "dropSurfaces": [
+    {
+      "id": "Q47492",
+      "surface": "Gaza",
+      "reason": "the corpus means the Gaza Strip; Gaza City keeps its full name"
+    },
+    {
+      "id": "Q971",
+      "surface": "Congo",
+      "reason": "in the corpus 'Congo' is almost always the DRC"
+    },
+    {
+      "id": "Q828",
+      "surface": "America",
+      "reason": "'America' means the United States in the corpus"
+    },
+    {
+      "id": "Q828",
+      "surface": "New World",
+      "reason": "'New World Record'"
+    },
+    {
+      "id": "Q66096",
+      "surface": "Senate",
+      "reason": "every country has one; the US Senate keeps 'US Senate'"
+    },
+    {
+      "id": "Q6126837",
+      "surface": "CDM",
+      "reason": "Myanmar's Civil Disobedience Movement, not a CJNG alias"
+    },
+    {
+      "id": "Q812",
+      "surface": "FLA",
+      "reason": "Azawad Liberation Front in the Sahel trackers"
+    },
+    {
+      "id": "Q812",
+      "surface": "Fla.",
+      "reason": "same"
+    },
+    {
+      "id": "Q358834",
+      "surface": "Foreign Office",
+      "reason": "used for any country's foreign ministry"
+    }
+  ]
+}

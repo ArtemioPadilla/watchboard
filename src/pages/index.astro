@@ -6,10 +6,12 @@ import { computeActivity, countKpiDeltas } from '../lib/activity-index';
 import { resolveEventDate } from '../lib/timeline-utils';
 import CommandCenter from '../components/islands/CommandCenter/CommandCenter';
 import { jsonLd } from '../lib/json-ld';
+import { homeMeta } from '../lib/home-meta';
 import { firstThumbnail } from '../lib/media-utils';
 
 const trackers = loadAllTrackers();
 const nonDraft = trackers.filter(t => t.status !== 'draft');
+const home = homeMeta('en', nonDraft.length);
 const active = trackers.filter(t => t.status === 'active');
 const liveTrackers = active.filter(t => t.temporal !== 'historical');
 const historicalTrackers = active.filter(t => t.temporal === 'historical');
@@ -192,14 +194,14 @@ const breakingTrackers = [...serializedTrackers]
     isBreaking: t.isBreaking,
   }));
 ---
-<BaseLayout title="Watchboard — Open-Source Intelligence Dashboard for Global Conflicts, Security & Geopolitics" description={`Track ${nonDraft.length} global events with AI-sourced intelligence — real-time maps, casualty data, contested claims, and daily digests for conflicts, politics, and security worldwide.`}>
+<BaseLayout title={home.title} description={home.description}>
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={jsonLd({
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "Watchboard",
       "url": "https://watchboard.dev/",
-      "description": `Open-source intelligence dashboard tracking ${nonDraft.length} global events with AI-sourced data, interactive maps, casualty tracking, and contested claims analysis.`,
+      "description": home.jsonLdDescription,
       "applicationCategory": "NewsApplication",
       "operatingSystem": "Web",
       "offers": {

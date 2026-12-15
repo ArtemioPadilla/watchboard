@@ -85,8 +85,10 @@ jobs:
     # alerts that already went public. Keep job >= scan + 3, plus the 2 min
     # of the alerts publish step that runs after the commit, plus the 1 min
     # of the heavy-scan dispatch after that, plus the 2 min of the state pull
-    # before the scan (ADR-0005).
-    timeout-minutes: 12
+    # before the scan (ADR-0005), plus 1 min each for the freezer step before
+    # the commit and its nightly dispatch at the end, plus 1 min for the main
+    # commit of thawed tracker.json files (rare: only when the freezer thaws).
+    timeout-minutes: 15
     steps:
       # ref: main, not the run's SHA, for the code. The state itself is not on
       # main any more: "Pull scan state" reads state/light-scan (ADR-0005), so
@@ -129,7 +131,32 @@ jobs:
           # Missing secrets = Telegram only, with a warning in the log.
           BLUESKY_HANDLE:   ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_PASSWORD: ${{ secrets.BLUESKY_PASSWORD }}
+          # Alerts whose headline is Spanish go ONLY to the separate Spanish
+          # channels (never to the English ones above). Unset = those alerts
+          # are queued for the heavy scan, not posted, with a warning.
+          TELEGRAM_CHANNEL_ID_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES }}
+          BLUESKY_HANDLE_ES:      ${{ secrets.BLUESKY_HANDLE_ES }}
+          BLUESKY_PASSWORD_ES:    ${{ secrets.BLUESKY_PASSWORD_ES }}
         run: npx tsx scripts/hourly-light-scan.ts
+
+      # The freezer (scripts/lib/freezer.ts): a frozen tracker is still scored
+      # above, and this step thaws it when the triage log just written shows
+      # new coverage (>= 2 independent publishers, or one tier 1 source, at
+      # the alert score within 72 h). It rewrites that tracker.json and
+      # public/_hourly/freezer-log.json, which only this workflow writes, and
+      # records the freezes Prune made. Before the commit, so the heavy scan
+      # dispatched below already finds the tracker thawed on main.
+      - name: Thaw frozen trackers with new coverage
+        id: freezer
+        if: always() && steps.scan.outcome == 'success'
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # The copy pulled from state/light-scan is kept: the commit step puts
+        # it back when the thaw it records could not be pushed to main.
+        run: |
+          if [ -f public/_hourly/freezer-log.json ]; then cp public/_hourly/freezer-log.json "$RUNNER_TEMP/freezer-log.before.json"; fi
+          npx tsx scripts/ci/freezer.ts thaw
 
       - name: Commit pending-candidates + triage-log + state
         id: commit
@@ -146,25 +173,58 @@ jobs:
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           STATE_SNAPSHOT_DIR: ${{ runner.temp }}/state-snapshot
+          # tracker.json files the freezer step thawed (space-separated paths).
+          THAWED_CONFIGS: ${{ steps.freezer.outputs.changed }}
         # ADR-0005: one parentless commit force-pushed to state/light-scan
         # (--force-with-lease on the SHA the pull read), never a commit on
         # main. The branch holds exactly the files the scan left in
         # public/_hourly/: state.json, pending-candidates.json (the queue the
         # heavy scan triages, #376), triage-log.json and its weekly partitions
-        # (a partition the scan pruned is simply absent, #411), alerts.json and
-        # gdacs.json. History of these files is the run artifact below.
+        # (a partition the scan pruned is simply absent, #411), alerts.json,
+        # gdacs.json and freezer-log.json (#613). History of these files is
+        # the run artifact below.
         # Verify the artefact after a successful scan: the queue must be on the
         # branch and alerts.json rewritten by this run (its `generated` stamp
         # changes every run). A crashed scan never reaches those writes, and
         # the check must not stop its saved state landing, so it only runs
         # after a success and after the push.
+        # A thawed tracker.json is configuration, not state, so it is still
+        # committed to main (push-state.sh: rebase, retry, private alert), and
+        # before the state push: freezer-log.json records the thaw and blocks
+        # another one for 24 h, so a thaw that did not land on main must not
+        # be recorded. When that push fails the log goes back to the copy the
+        # freezer step started from, the tracker stays frozen and the next
+        # scan thaws it again. Rare (only when the freezer thaws), and
+        # covered by the extra minute of the job budget.
         run: |
+          rc=0
+          staged=0
+          for f in $THAWED_CONFIGS; do
+            case "$f" in
+              trackers/*/tracker.json) git add -- "$f" && staged=1 ;;
+              *) echo "::warning::freezer output names an unexpected path; not staged" ;;
+            esac
+          done
+          if [ "$staged" = 1 ] && ! git diff --cached --quiet; then
+            git config user.name  "watchboard-bot"
+            git config user.email "bot@watchboard.dev"
+            git commit -m "chore(freezer): thaw $(git diff --cached --name-only | cut -d/ -f2 | paste -sd, -) $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            if ! PUSH_STATE_HINT="The tracker stays frozen on main; the next light scan thaws it again." \
+                 PUSH_STATE_DETAIL="freezer thaw — $(git show --stat --format= HEAD | tail -1)" \
+                 bash scripts/ci/push-state.sh light-scan-thaw 5; then
+              rc=1
+              before="$RUNNER_TEMP/freezer-log.before.json"
+              if [ -f "$before" ]; then cp "$before" public/_hourly/freezer-log.json; else rm -f public/_hourly/freezer-log.json; fi
+              echo "::error::thawed tracker.json not pushed to main; freezer-log.json restored so the next scan thaws again"
+            fi
+          fi
           checks=()
           if [ "$SCAN_OUTCOME" = "success" ]; then
             checks=(--require pending-candidates.json --changed alerts.json)
           fi
           PUSH_STATE_DETAIL="light-scan state.alerted" \
-            npx tsx scripts/ci/state-branch.ts push light-scan "${checks[@]}"
+            npx tsx scripts/ci/state-branch.ts push light-scan "${checks[@]}" || rc=$?
+          exit "$rc"
 
       # 14 days of every pushed state, where a re-post is debugged now that
       # the branch keeps no history (ADR-0005, "Se pierde").
@@ -211,6 +271,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: npx tsx scripts/ci/heavy-dispatch.ts dispatch
+
+      # A thawed tracker gets a full nightly run right away (the heavy scan
+      # above only acts on the queued items). Only after the commit landed, and
+      # the freezer step asked for it only when no nightly was queued or
+      # running: a dispatch would replace a pending run, which may be the
+      # scheduled nightly. A refused dispatch turns the step red; the tracker
+      # is thawed either way and the schedule takes it when it is due.
+      - name: Dispatch the nightly for thawed trackers
+        if: always() && steps.freezer.outputs.dispatch != '' && steps.commit.outcome == 'success'
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISPATCH_SLUGS: ${{ steps.freezer.outputs.dispatch }}
+        run: npx tsx scripts/ci/freezer.ts dispatch
 
   # ── Notify Telegram on failure (deduped: only first failure in a streak) ──
   # Light scan runs every 15 min, so naive alerting would spam. We check the

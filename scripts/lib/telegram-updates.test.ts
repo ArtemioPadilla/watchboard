@@ -2,7 +2,9 @@ import { disclosureLine } from '../../src/lib/ai-disclosure';
 import { describe, it, expect } from 'vitest';
 import {
   hourlyUpdatesFor, selectUpdates, visibleLength, formatUpdateMessage, sendUpdate, runChannelUpdates, updateKey,
-  CAPTION_LIMIT, MAX_PER_RUN, type TrackerLike, type SentLog, type HourlyUpdate,
+  tidySummary, eventForUpdate, eventUrl, eventPageDate, sourceTier, bestTier, relevantKpis, topicWords, displayName,
+  updatePriority, recentlyPosted, asOfLabel, contentWords, formatUpdateMessageEs, spanishKpis,
+  CAPTION_LIMIT, MAX_PER_RUN, DAILY_CAP, type TrackerLike, type SentLog, type HourlyUpdate, type EventLike, type KpiLike,
 } from './telegram-updates';
 
 const NOW = new Date('2026-12-08T18:30:00Z');
@@ -35,6 +37,12 @@ describe('hourlyUpdatesFor', () => {
     expect(u[0].key).toBe(updateKey('iran-conflict', '2026-12-08T17:56:39.288Z'));
   });
 
+  it('carries the digest date and the event ids it recorded', () => {
+    const t = tracker('x', [{ ...breaking('2026-12-08T18:00:00Z'), eventIds: ['e1', 7, ''] }]);
+    expect(hourlyUpdatesFor(t, NOW)[0]).toMatchObject({ date: '2026-12-08', eventIds: ['e1'] });
+    expect(hourlyUpdatesFor(tracker('y', [breaking('2026-12-08T18:00:00Z')]), NOW)[0].eventIds).toBeUndefined();
+  });
+
   it('never announces a draft tracker', () => {
     expect(hourlyUpdatesFor(tracker('x', [breaking('2026-12-08T18:00:00Z')], { status: 'draft' }), NOW)).toEqual([]);
   });
@@ -58,6 +66,17 @@ describe('selectUpdates', () => {
     expect(r.capped.map((x) => x.tracker)).toEqual(['b', 'a']);
   });
 
+  it('with a priority, sends the highest-ranked first and caps the rest, whatever the arrival order', () => {
+    const rank: Record<string, number> = { a: 50, b: 10, c: 40, d: 30, e: 5, f: 20 };
+    const r = selectUpdates(six, { entries: [] }, NOW, undefined, (x) => rank[x.tracker]);
+    expect(r.toSend.map((x) => x.tracker)).toEqual(['a', 'c', 'd']);
+    expect(r.capped.map((x) => x.tracker)).toEqual(['f', 'b', 'e']);
+    // Same caps as without a priority.
+    expect(r.toSend).toHaveLength(MAX_PER_RUN);
+    const full = selectUpdates(six, { entries: Array.from({ length: DAILY_CAP - 1 }, (_, i) => ({ key: `k${i}`, status: 'sent' as const, sentAt: '2026-12-08T01:00:00Z' })) }, NOW, undefined, (x) => rank[x.tracker]);
+    expect(full.toSend.map((x) => x.tracker)).toEqual(['a']);
+  });
+
   it('counts sent and unknown posts of today against the daily cap, not rejected or capped ones', () => {
     const entries = [
       ...Array.from({ length: 8 }, (_, i) => ({ key: `k${i}`, status: 'sent' as const, sentAt: '2026-12-08T01:00:00Z' })),
@@ -77,27 +96,253 @@ describe('formatUpdateMessage', () => {
 
   it('escapes HTML, links the tracker with Telegram attribution and labels the summary as AI-written', () => {
     const m = formatUpdateMessage(up, tracker('iran-conflict', []));
-    expect(m).toContain('<b>IRAN-CONFLICT</b> · tracker update');
+    expect(m).toContain('⚔️ <b>IRAN-CONFLICT</b> · tracker update');
     expect(m).toContain('Strikes on &lt;Isfahan&gt; &amp; Natanz');
-    expect(m).toContain('📊 Killed: 1,200 (+40) · Displaced: 3M');
     expect(m).toContain('href="https://watchboard.dev/iran-conflict/?utm_source=telegram&utm_medium=channel&utm_campaign=tracker_update"');
     expect(m).toContain('AI-generated summary');
-    expect(m).toContain('#Watchboard #conflict');
-    // E6-01: the one label line, with the methodology link.
-    expect(m).toContain(disclosureLine({ format: 'html' }));
+    // E6-01: the one label line, with the methodology link, last.
+    expect(m.split('\n').at(-1)).toBe(disclosureLine({ format: 'html' }));
     expect(m).toContain('<a href="https://watchboard.dev/methodology/">Methodology</a>');
     // Not the light scan's unverified alert format, and no internals.
-    expect(m).not.toMatch(/BREAKING|score/i);
+    expect(m).not.toMatch(/BREAKING|score|priority/i);
+  });
+
+  it('shows no KPI the update is not about, and no generic domain hashtag', () => {
+    // The fixture's KPIs are "Killed" and "Displaced"; the update is about neither.
+    const m = formatUpdateMessage(up, tracker('iran-conflict', []));
+    expect(m).not.toMatch(/Killed|Displaced|📊/);
+    expect(m).not.toMatch(/#\w/);
   });
 
   it('always fits a photo caption', () => {
     const long = '&'.repeat(5000);
-    const m = formatUpdateMessage({ ...up, summary: long }, {
-      slug: 'a', name: long, domain: long,
-      kpis: [{ label: long, value: long, delta: long }, { label: long, value: long }, { label: long, value: long }],
-    });
+    const words = Array.from({ length: 900 }, (_, i) => `word${i % 7}`).join(' ');
+    const m = formatUpdateMessage({ ...up, summary: `${words} ${long}`, eventIds: ['e'] }, {
+      slug: 'a', name: long, shortName: words, domain: long,
+      kpis: [
+        { label: `${words} ${long}`, value: `${words} ${long}`, delta: long, lastUpdated: '2026-12-08' },
+        { label: `${words} ${long}`, value: long, lastUpdated: '2026-12-08' },
+        { label: `${words}`, value: words },
+      ],
+      events: [{
+        id: 'e', year: 'Dec 8, 2026', partitionDate: '2026-12-08', title: words, status: 'unverified',
+        sources: [{ name: `${words}${long}`, tier: 2 }, { name: words, tier: 3 }, { name: long, tier: 1 }],
+      }],
+    }, { now: NOW });
     expect(visibleLength(m)).toBeLessThanOrEqual(CAPTION_LIMIT);
     expect(visibleLength(m)).toBeGreaterThan(500);
+  });
+});
+
+// ── Real-shape fixture: the Nigeria post of 2026-12-14 (finding 11) ────────
+
+const NG_NOW = new Date('2026-12-14T12:39:00Z');
+const NG_SUMMARY = 'Agence France-Presse reports Nigeria has become the deadliest conflict-hit country in the world after Ukraine, according to a conflict-data report published 14 December 2026.';
+const NG_EVENT: EventLike = {
+  id: 'nigeria-deadliest-conflict-country-after-ukraine-dec-2026', year: 'Dec 14, 2026', partitionDate: '2026-12-14',
+  title: "Report: Nigeria is now the world's deadliest conflict-hit country after Ukraine",
+  status: 'unverified',
+  sources: [{ name: 'South China Morning Post (AFP)', tier: 2, url: 'https://www.scmp.com/news/world/africa/article/3378029/x' }],
+};
+const NG_KPIS: KpiLike[] = [
+  { id: 'kpi-population', label: 'Population (2024 est.)', value: '223 million', delta: '+3.2%/yr', lastUpdated: '2026-04-25' },
+  { id: 'kpi-gdp', label: 'Nominal GDP (2026 est.)', value: '$395 billion', lastUpdated: '2026-05-25' },
+  { id: 'kpi-inflation', label: 'Inflation Rate (Sep 2026)', value: '14.63%', lastUpdated: '2026-10-15', deltaDetail: { value: -0.76, direction: 'down', period: 'since Aug 2026' } },
+  { id: 'kpi-conflict', label: 'Conflict Fatalities (2025 est.)', value: '10,600+', lastUpdated: '2026-07-11' },
+];
+const ngTracker = (digest: Record<string, unknown> = {}): TrackerLike => ({
+  slug: 'nigeria', name: 'Nigeria History Tracker', shortName: 'Nigeria', domain: 'governance', status: 'active',
+  digests: [{ ...breaking('2026-12-14T11:34:02.347Z', NG_SUMMARY), ...digest }],
+  kpis: NG_KPIS,
+  events: [
+    NG_EVENT,
+    { id: 'atiku-assassination-attempt-port-harcourt', year: 'Dec 12, 2026', partitionDate: '2026-12-12', title: 'Atiku Abubakar survives assassination attempt in Port Harcourt', sources: [{ name: 'Al Jazeera', tier: 2, url: 'https://www.aljazeera.com/x' }] },
+  ],
+});
+
+describe('post content on real-shape data', () => {
+  it('before/after: Nigeria conflict story no longer carries population, GDP and inflation', () => {
+    const t = ngTracker();
+    const [u] = hourlyUpdatesFor(t, NG_NOW);
+    const m = formatUpdateMessage(u, t, { now: NG_NOW });
+    expect(m.split('\n')[0]).toBe('🏛️ <b>Nigeria</b> · tracker update');
+    expect(m).not.toContain('History Tracker');
+    expect(m).not.toMatch(/Population|Nominal GDP|Inflation/);
+    expect(m).toContain('Conflict Fatalities (2025 est.): 10,600+, as of Jul 11');
+    expect(m).toContain('Source: South China Morning Post (AFP) · tier 2, major outlet');
+    expect(m).toContain("Marked unverified: below Watchboard's sourcing bar so far.");
+    expect(m).toContain('href="https://watchboard.dev/nigeria/events/2026-12-14-nigeria-deadliest-conflict-country-after-ukraine-dec-2026/?utm_source=telegram&utm_medium=channel&utm_campaign=tracker_update"');
+    expect(visibleLength(m)).toBeLessThanOrEqual(CAPTION_LIMIT);
+  });
+
+  it('links the tracker, not the event page, while the event page is not deployed', () => {
+    const t = ngTracker();
+    const [u] = hourlyUpdatesFor(t, NG_NOW);
+    const m = formatUpdateMessage(u, t, { now: NG_NOW, eventLive: false });
+    expect(m).not.toContain('/events/');
+    expect(m).toContain('href="https://watchboard.dev/nigeria/?utm_source=telegram');
+    // The sources line still comes from the event.
+    expect(m).toContain('tier 2, major outlet');
+  });
+});
+
+describe('tidySummary', () => {
+  it('drops the "Breaking:" prefix and keeps a complete summary as written', () => {
+    expect(tidySummary('Breaking: Strikes on Natanz.')).toBe('Strikes on Natanz.');
+    expect(tidySummary(NG_SUMMARY)).toBe(NG_SUMMARY);
+  });
+
+  it('trims a summary the old writer cut at 200 characters back to a whole sentence or word', () => {
+    const first = 'The first sentence is complete, and it is long enough to be more than half of the two hundred characters kept.';
+    const cut = (first + ' The second one runs on and on'.repeat(10)).slice(0, 200);
+    expect(cut).toHaveLength(200);
+    expect(tidySummary(cut)).toBe(first);
+    const oneSentence = ('Word '.repeat(60)).slice(0, 199) + 'x';
+    expect(oneSentence).toHaveLength(200);
+    expect(tidySummary(oneSentence)).toMatch(/Word…$/);
+  });
+});
+
+describe('eventForUpdate', () => {
+  const u = (extra: Partial<HourlyUpdate> = {}): HourlyUpdate => ({
+    key: 'k', tracker: 'nigeria', generatedAt: '2026-12-14T11:34:02Z', date: '2026-12-14', summary: NG_SUMMARY, ...extra,
+  });
+
+  it('takes the event the digest recorded', () => {
+    const t = ngTracker();
+    expect(eventForUpdate(u({ eventIds: ['atiku-assassination-attempt-port-harcourt'] }), t)).toMatchObject({
+      how: 'recorded', event: { id: 'atiku-assassination-attempt-port-harcourt' },
+    });
+  });
+
+  it('ignores a recorded id that is not filed near the digest date (renamed or old event)', () => {
+    const t = { ...ngTracker(), events: [...ngTracker().events!, { id: 'old', partitionDate: '2026-10-01', title: 'x' }] };
+    // Falls through to title matching, which finds the real one.
+    expect(eventForUpdate(u({ eventIds: ['old'] }), t)).toMatchObject({ how: 'matched', event: { id: NG_EVENT.id } });
+  });
+
+  it('matches older digests by title words, and gives up when unsure', () => {
+    const t = ngTracker();
+    expect(eventForUpdate(u(), t)).toMatchObject({ how: 'matched', event: { id: NG_EVENT.id } });
+    expect(eventForUpdate(u({ summary: 'Lagos traffic changes announced for the holidays.' }), t)).toBeNull();
+    // Two equally good candidates: no guess.
+    const twin = { ...NG_EVENT, id: 'twin' };
+    expect(eventForUpdate(u(), { ...t, events: [NG_EVENT, twin] })).toBeNull();
+    // An event from a week before the digest is not this update.
+    expect(eventForUpdate(u({ date: '2026-12-21' }), t)).toBeNull();
+  });
+});
+
+describe('event pages and tiers', () => {
+  it('builds the permalink the event page route builds (date from year, partial years from the partition)', () => {
+    expect(eventUrl('nigeria', NG_EVENT)).toBe('https://watchboard.dev/nigeria/events/2026-12-14-nigeria-deadliest-conflict-country-after-ukraine-dec-2026/?utm_source=telegram&utm_medium=channel&utm_campaign=tracker_update');
+    expect(eventPageDate({ id: 'a', year: '2026', partitionDate: '2026-12-03' })).toBe('2026-12-03');
+    expect(eventPageDate({ id: 'a', year: 'Dec 2', partitionDate: '2026-12-03' })).toBe('2026-12-02');
+    expect(eventUrl('x', { id: 'Mixed_Case ID', year: 'Dec 3, 2026', partitionDate: '2026-12-03' })).toContain('/x/events/2026-12-03-mixed-case-id/');
+    expect(eventUrl('x', { id: 'a', year: 'winter', partitionDate: '2026-12-03' })).toBeNull();
+  });
+
+  it('never rates a source better than the fixed tier table', () => {
+    expect(sourceTier({ name: 'Google News', tier: 1, url: 'https://news.google.com/rss/articles/x' })).toBe(4);
+    expect(sourceTier({ name: 'Reuters', tier: 2, url: 'https://www.reuters.com/world/x' })).toBe(2);
+    expect(sourceTier({ name: 'Reuters', tier: 3, url: 'https://www.reuters.com/world/x' })).toBe(3);
+    expect(sourceTier({ name: 'Some ministry', tier: 1 })).toBe(1);
+    expect(bestTier({ partitionDate: '2026-12-14', sources: [{ name: 'X', tier: 3, url: 'https://www.hrw.org/x' }, { name: 'AP', tier: 2, url: 'https://apnews.com/x' }] })).toBe(2);
+    expect(bestTier({ partitionDate: '2026-12-14' })).toBeNull();
+  });
+});
+
+describe('relevantKpis', () => {
+  const t = ngTracker();
+
+  it('keeps KPIs the update is about and those that moved this week, at most two', () => {
+    expect(relevantKpis(NG_SUMMARY, t, NG_NOW).map((k) => k.id)).toEqual(['kpi-conflict']);
+    expect(relevantKpis('Nigeria inflation eased in November, the statistics bureau said.', t, NG_NOW).map((k) => k.id)).toEqual(['kpi-inflation']);
+    const moved = { ...t, kpis: [...NG_KPIS, { id: 'kpi-naira', label: 'Naira/USD', value: '₦1,380', lastUpdated: '2026-12-12', deltaDetail: { value: 12, direction: 'up' } }] };
+    expect(relevantKpis(NG_SUMMARY, moved, NG_NOW).map((k) => k.id)).toEqual(['kpi-conflict', 'kpi-naira']);
+    expect(relevantKpis('Lagos traffic changes announced.', t, NG_NOW)).toEqual([]);
+  });
+
+  it('does not match on years, on the tracker name or on one word of a longer label', () => {
+    // "(Sep 2026)" vs "14 December 2026"; "Nigeria" is the tracker's name.
+    expect(contentWords('14 December 2026')).toEqual(new Set());
+    expect(relevantKpis('Nigeria: something in 2026 happened.', t, NG_NOW)).toEqual([]);
+    const myanmar: TrackerLike = { slug: 'myanmar-civil-war', name: 'Myanmar', digests: [], kpis: [{ label: '2025 Humanitarian Plan Funded', value: '26%' }] };
+    expect(relevantKpis("Myanmar's government prepares a new peace plan.", myanmar, NG_NOW)).toEqual([]);
+  });
+
+  it('a shared figure is enough', () => {
+    const k = { ...t, kpis: [{ id: 'cases', label: 'Confirmed cases', value: '13,000' }] };
+    expect(relevantKpis('Cases passed 13,000 on Friday.', k, NG_NOW).map((x) => x.id)).toEqual(['cases']);
+  });
+
+  it('skips day counters, whose stored value goes stale', () => {
+    const k = { ...t, kpis: [
+      { id: 'd1', label: 'Days since inauguration', value: '219', lastUpdated: '2026-12-13', deltaDetail: { value: 1 } },
+      { id: 'd2', label: 'War day', value: '290', dayCounter: { from: 'startDate' }, lastUpdated: '2026-12-13', deltaDetail: { value: 1 } },
+    ] };
+    expect(relevantKpis('War enters day 291 with no inauguration in sight.', k, NG_NOW)).toEqual([]);
+  });
+
+  it('treats words in a fifth of the tracker\'s recent event titles as its topic', () => {
+    const events: EventLike[] = Array.from({ length: 10 }, (_, i) => ({
+      id: `e${i}`, partitionDate: '2026-12-10', title: i < 3 ? `Houthi attack number ${i} on shipping` : `Unrelated story ${i} about ports`,
+    }));
+    const yemen: TrackerLike = { slug: 'yemen-conflict', name: 'Yemen Conflict', digests: [], kpis: [{ label: 'Houthi fighters killed', value: '50+' }], events };
+    expect(topicWords(yemen).has('houthi')).toBe(true);
+    expect(relevantKpis('Houthis say a hospital was hit.', yemen, NG_NOW)).toEqual([]);
+  });
+
+  it('dates "as of" with the year only outside the current one', () => {
+    expect(asOfLabel('2026-07-11', NG_NOW)).toBe('Jul 11');
+    expect(asOfLabel('2025-07-11T10:00:00Z', NG_NOW)).toBe('Jul 11, 2025');
+    expect(asOfLabel(undefined, NG_NOW)).toBeNull();
+  });
+});
+
+describe('displayName', () => {
+  it('prefers the short name, else drops a trailing "Tracker"', () => {
+    expect(displayName({ slug: 'nigeria', name: 'Nigeria History Tracker', shortName: 'Nigeria' })).toBe('Nigeria');
+    expect(displayName({ slug: 'nigeria', name: 'Nigeria History Tracker' })).toBe('Nigeria');
+    expect(displayName({ slug: 'x', name: 'Sudan Conflict Tracker' })).toBe('Sudan Conflict');
+    expect(displayName({ slug: 'x' })).toBe('x');
+  });
+});
+
+describe('updatePriority', () => {
+  const ev = (id: string, tier: number, url: string, status?: string): EventLike => ({
+    id, year: 'Dec 8, 2026', partitionDate: '2026-12-08', title: `story ${id}`, status, sources: [{ name: id, tier, url }],
+  });
+  const t = (slug: string, e: EventLike): TrackerLike => ({ slug, name: slug, digests: [], kpis: [], events: [e] });
+  const up = (slug: string, id: string, at = '2026-12-08T18:00:00Z'): HourlyUpdate => ({
+    key: updateKey(slug, at), tracker: slug, generatedAt: at, date: '2026-12-08', summary: 's', eventIds: [id],
+  });
+
+  it('ranks official over major outlet over unverified, then penalises a tracker posted recently', () => {
+    const official = updatePriority(up('a', 'gov'), t('a', ev('gov', 1, 'https://www.state.gov/x')), NOW, { activity: 0 });
+    const outlet = updatePriority(up('b', 'ap'), t('b', ev('ap', 2, 'https://apnews.com/x')), NOW, { activity: 0 });
+    const unverified = updatePriority(up('c', 'ap2'), t('c', ev('ap2', 2, 'https://apnews.com/y', 'unverified')), NOW, { activity: 0 });
+    expect(official).toBeGreaterThan(outlet);
+    expect(outlet).toBeGreaterThan(unverified);
+    const repeat = updatePriority(up('b', 'ap'), t('b', ev('ap', 2, 'https://apnews.com/x')), NOW, { activity: 0, postedRecently: new Set(['b']) });
+    expect(repeat).toBeLessThan(outlet);
+  });
+
+  it('activity and recency break ties between equal sources', () => {
+    const tb = t('b', ev('ap', 2, 'https://apnews.com/x'));
+    expect(updatePriority(up('b', 'ap'), tb, NOW, { activity: 80 })).toBeGreaterThan(updatePriority(up('b', 'ap'), tb, NOW, { activity: 10 }));
+    expect(updatePriority(up('b', 'ap', '2026-12-08T18:20:00Z'), tb, NOW, { activity: 10 }))
+      .toBeGreaterThan(updatePriority(up('b', 'ap', '2026-12-08T08:00:00Z'), tb, NOW, { activity: 10 }));
+  });
+
+  it('recentlyPosted counts sent and unknown posts of the window only', () => {
+    const log: SentLog = { entries: [
+      { key: 'hourly::a::1', status: 'sent', sentAt: '2026-12-08T10:00:00Z' },
+      { key: 'hourly::b::1', status: 'unknown', sentAt: '2026-12-08T10:00:00Z' },
+      { key: 'hourly::c::1', status: 'capped', sentAt: '2026-12-08T10:00:00Z' },
+      { key: 'hourly::d::1', status: 'sent', sentAt: '2026-12-07T10:00:00Z' },
+    ] };
+    expect([...recentlyPosted(log, NOW)].sort()).toEqual(['a', 'b']);
   });
 });
 
@@ -147,12 +392,15 @@ describe('runChannelUpdates', () => {
     const alerts: string[] = [];
     const lines: string[] = [];
     const f = fakeFetch(replies);
+    const probes: string[] = [];
+    let live = true;
     const run = (e: Record<string, string | undefined> = env) => runChannelUpdates({
       env: e, loadTrackers: () => trackers, loadSentLog: () => log,
       saveSentLog: (l) => { log = l; saves.push(l); }, alert: (m) => alerts.push(m),
       fetchFn: f.fetchFn, now: () => NOW, log: (m) => lines.push(m), sleep: async () => {},
+      isLive: async (url) => { probes.push(url); return live; },
     });
-    return { run, f, alerts, lines, saves, get log() { return log; } };
+    return { run, f, alerts, lines, saves, probes, setLive: (v: boolean) => { live = v; }, get log() { return log; } };
   };
 
   it('posts each new hourly update once and a re-run posts nothing', async () => {
@@ -206,6 +454,41 @@ describe('runChannelUpdates', () => {
     expect(h.f.calls).toHaveLength(MAX_PER_RUN);
   });
 
+  it('links the event page once it is deployed, the tracker page before', async () => {
+    const withEvent = (slug: string, at: string) => tracker(slug, [{ ...breaking(at, 'Strike on depot'), eventIds: [`${slug}-depot`] }], {
+      events: [{ id: `${slug}-depot`, year: 'Dec 8, 2026', partitionDate: '2026-12-08', title: 'Strike on depot', sources: [{ name: 'AP', tier: 2, url: 'https://apnews.com/x' }] }],
+    });
+    const h = harness([withEvent('a', '2026-12-08T18:00:00Z')], [ok(1)]);
+    expect(await h.run()).toBe(0);
+    expect(h.probes).toEqual(['https://watchboard.dev/a/events/2026-12-08-a-depot/?utm_source=telegram&utm_medium=channel&utm_campaign=tracker_update']);
+    expect(h.f.calls[0].body.caption).toContain(`href="${h.probes[0]}"`);
+
+    const g = harness([withEvent('b', '2026-12-08T18:00:00Z')], [ok(2)]);
+    g.setLive(false);
+    expect(await g.run()).toBe(0);
+    expect(g.f.calls[0].body.caption).not.toContain('/events/');
+    expect(g.f.calls[0].body.caption).toContain('href="https://watchboard.dev/b/?utm_source=telegram');
+    expect(g.lines.some((l) => /not deployed yet/.test(l))).toBe(true);
+    // Recorded as sent like any other post.
+    expect(g.log.entries).toEqual([expect.objectContaining({ status: 'sent', telegramMessageId: 2 })]);
+  });
+
+  it('over the cap, posts the best-sourced updates instead of the newest', async () => {
+    const at = (i: number) => `2026-12-08T17:5${i}:00Z`;
+    const mk = (slug: string, i: number, tier: number, url: string) => tracker(slug, [{ ...breaking(at(i), `Story ${slug}`), eventIds: [slug] }], {
+      events: [{ id: slug, year: 'Dec 8, 2026', partitionDate: '2026-12-08', title: `Story ${slug}`, sources: [{ name: slug, tier, url }] }],
+    });
+    // Newest first would be e, d, c; the tier-1 and tier-2 stories are older.
+    const trackers = [
+      mk('a', 0, 1, 'https://www.state.gov/x'), mk('b', 1, 2, 'https://apnews.com/x'), mk('c', 2, 4, 'https://news.google.com/x'),
+      mk('d', 3, 4, 'https://x.com/x'), mk('e', 4, 2, 'https://www.reuters.com/x'),
+    ];
+    const h = harness(trackers, []);
+    expect(await h.run()).toBe(0);
+    expect(h.log.entries.filter((e) => e.status === 'sent').map((e) => e.key.split('::')[1]).sort()).toEqual(['a', 'b', 'e']);
+    expect(h.log.entries.filter((e) => e.status === 'capped').map((e) => e.key.split('::')[1]).sort()).toEqual(['c', 'd']);
+  });
+
   it('without secrets it warns and posts nothing', async () => {
     const h = harness([tracker('a', [breaking('2026-12-08T18:00:00Z')])], []);
     expect(await h.run({})).toBe(0);
@@ -217,5 +500,114 @@ describe('runChannelUpdates', () => {
     const h = harness([tracker('a', [breaking('2026-12-08T18:00:00Z')])], []);
     expect(await h.run({ ...env, TELEGRAM_ALERT_CHAT_ID: '-100public' })).toBe(1);
     expect(h.f.calls).toHaveLength(0);
+  });
+});
+
+// ── Spanish channel (2026-12-15) ────────────────────────────────────────────
+
+describe('Spanish channel: tracker updates', () => {
+  const ES = 'Irán dispara misiles contra una base de EE. UU. en Qatar; el Pentágono reporta 1,200 muertos.';
+  const withEs = (generatedAt: string, summary: string, summaryEs?: string) => ({ ...breaking(generatedAt, summary), ...(summaryEs ? { summaryEs } : {}) });
+
+  it('hourlyUpdatesFor carries the Spanish summary when the digest has one', () => {
+    const t = tracker('iran-conflict', [withEs('2026-12-08T17:56:39Z', 'Iran fires missiles at a US base in Qatar', ES), breaking('2026-12-08T17:00:00Z', 'No Spanish')]);
+    const u = hourlyUpdatesFor(t, NOW);
+    expect(u[0].summaryEs).toBe(ES);
+    expect(u[1].summaryEs).toBeUndefined();
+  });
+
+  it('formats a Spanish message: Spanish labels, Spanish summary, /es/ tracker page, Spanish AI label, no English line', () => {
+    const t = tracker('iran-conflict', [], { shortName: 'Iran', kpis: [] });
+    const [u] = hourlyUpdatesFor(tracker('iran-conflict', [withEs('2026-12-08T17:56:39Z', 'Iran fires missiles at a US base in Qatar', ES)]), NOW);
+    const html = formatUpdateMessageEs(u, t, { now: NOW });
+    expect(html.split('\n')[0]).toBe('⚔️ <b>Iran</b> · actualización del tracker');
+    expect(html).toContain(ES);
+    expect(html).toContain('href="https://watchboard.dev/es/iran-conflict/?utm_source=telegram_es&utm_medium=channel&utm_campaign=tracker_update"');
+    expect(html).toContain(disclosureLine({ format: 'html', locale: 'es' }));
+    expect(html).not.toMatch(/tracker update|Timeline, sources|Source:|AI-generated/);
+    expect(visibleLength(html)).toBeLessThanOrEqual(CAPTION_LIMIT);
+  });
+
+  it('the event page (English only) is marked as such, with Spanish source tiers', () => {
+    const ev: EventLike = { id: 'iran-strikes-qatar', year: 'Dec 8, 2026', title: 'Iran fires missiles at US base in Qatar', partitionDate: '2026-12-08', sources: [{ name: 'Reuters', url: 'https://www.reuters.com/x', tier: 2 }] };
+    const t = tracker('iran-conflict', [], { shortName: 'Iran', kpis: [], events: [ev] });
+    const u: HourlyUpdate = { key: 'k', tracker: 'iran-conflict', generatedAt: '2026-12-08T17:56:39Z', date: '2026-12-08', summary: 'Iran fires missiles at a US base in Qatar', summaryEs: ES, eventIds: ['iran-strikes-qatar'] };
+    const html = formatUpdateMessageEs(u, t, { now: NOW });
+    expect(html).toContain('Fuente: Reuters · tier 2, medio principal');
+    expect(html).toMatch(/<a href="https:\/\/watchboard\.dev\/iran-conflict\/events\/[^"]+utm_source=telegram_es[^"]*">Página del evento en Watchboard \(en inglés\): fuentes, tiers y cronología<\/a>/);
+  });
+
+  it('KPI lines only from the served Spanish translation, matched by id; none without it', () => {
+    const en: KpiLike[] = [{ id: 'killed', label: 'Killed', value: '1,200', lastUpdated: '2026-12-08', deltaDetail: { value: 40 } }];
+    expect(spanishKpis(en, null)).toEqual([]);
+    expect(spanishKpis(en, [{ id: 'other', label: 'Otro', value: '1' }])).toEqual([]);
+    const es: KpiLike[] = [{ id: 'killed', label: 'Muertos', value: '1,200', lastUpdated: '2026-12-08' }];
+    expect(spanishKpis(en, es)).toEqual(es);
+    const u: HourlyUpdate = { key: 'k', tracker: 'iran-conflict', generatedAt: '2026-12-08T17:56:39Z', summary: 'Pentagon says 1,200 killed', summaryEs: ES };
+    const withServed = formatUpdateMessageEs(u, tracker('iran-conflict', [], { kpis: en, kpisEs: es }), { now: NOW });
+    expect(withServed).toContain('Muertos: 1,200, al 8 dic');
+    const without = formatUpdateMessageEs(u, tracker('iran-conflict', [], { kpis: en }), { now: NOW });
+    expect(without).not.toMatch(/Killed|Muertos/);
+  });
+
+  const envEs = { TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_CHANNEL_ID: '-100public', TELEGRAM_CHANNEL_ID_ES: '-100publico', TELEGRAM_ALERT_CHAT_ID: '-100ops' };
+  const runEs = (trackers: TrackerLike[], env: Record<string, string | undefined>, replies: Parameters<typeof fakeFetch>[0] = []) => {
+    let log: SentLog = { entries: [] };
+    const lines: string[] = [];
+    const f = fakeFetch(replies);
+    const go = () => runChannelUpdates({
+      env, lang: 'es', loadTrackers: () => trackers, loadSentLog: () => log, saveSentLog: (l) => { log = l; },
+      alert: () => {}, fetchFn: f.fetchFn, now: () => NOW, log: (m) => lines.push(m), sleep: async () => {}, isLive: async () => true,
+    });
+    return { go, f, lines, get log() { return log; } };
+  };
+
+  it('posts only updates with a Spanish summary, to the Spanish channel, in Spanish', async () => {
+    const h = runEs([
+      tracker('iran-conflict', [withEs('2026-12-08T17:56:39Z', 'Iran fires missiles at a US base in Qatar', ES)]),
+      tracker('ukraine-war', [breaking('2026-12-08T17:56:36Z', 'English only update')]),
+    ], envEs, [ok(21)]);
+    expect(await h.go()).toBe(0);
+    expect(h.f.calls).toHaveLength(1);
+    expect(h.f.calls[0].body.chat_id).toBe('-100publico');
+    expect(String(h.f.calls[0].body.caption ?? h.f.calls[0].body.text)).toContain(ES);
+    expect(String(h.f.calls[0].body.caption ?? h.f.calls[0].body.text)).not.toContain('English only update');
+    expect(h.log.entries.map((e) => e.key)).toEqual(['hourly::iran-conflict::2026-12-08T17:56:39Z']);
+  });
+
+  it('is a clean no-op with a warning without TELEGRAM_CHANNEL_ID_ES (never the English channel)', async () => {
+    const h = runEs([tracker('a', [withEs('2026-12-08T18:00:00Z', 'x', ES)])], { TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_CHANNEL_ID: '-100public' });
+    expect(await h.go()).toBe(0);
+    expect(h.f.calls).toHaveLength(0);
+    expect(h.log.entries).toEqual([]);
+    expect(h.lines[0]).toMatch(/^::warning::TELEGRAM_CHANNEL_ID_ES not set/);
+  });
+
+  it('refuses a Spanish channel equal to the English channel or the ops chat', async () => {
+    for (const bad of ['-100public', '-100ops']) {
+      const h = runEs([tracker('a', [withEs('2026-12-08T18:00:00Z', 'x', ES)])], { ...envEs, TELEGRAM_CHANNEL_ID_ES: bad });
+      expect(await h.go()).toBe(1);
+      expect(h.f.calls).toHaveLength(0);
+    }
+  });
+
+  it('the English run never posts the Spanish summary', async () => {
+    let log: SentLog = { entries: [] };
+    const f = fakeFetch([ok(1)]);
+    await runChannelUpdates({
+      env: envEs, loadTrackers: () => [tracker('a', [withEs('2026-12-08T18:00:00Z', 'Iran fires missiles at a US base in Qatar', ES)])],
+      loadSentLog: () => log, saveSentLog: (l) => { log = l; }, alert: () => {}, fetchFn: f.fetchFn, now: () => NOW,
+      log: () => {}, sleep: async () => {}, isLive: async () => true,
+    });
+    expect(f.calls[0].body.chat_id).toBe('-100public');
+    expect(JSON.stringify(f.calls[0].body)).not.toContain('Irán');
+  });
+
+  it('keeps the same caps as the English channel, counted on its own log', async () => {
+    const trackers = ['a', 'b', 'c', 'd', 'e'].map((s, i) => tracker(s, [withEs(`2026-12-08T17:5${i}:00Z`, 'x', ES)]));
+    const h = runEs(trackers, envEs, [ok(1), ok(2), ok(3)]);
+    expect(await h.go()).toBe(0);
+    expect(h.f.calls).toHaveLength(MAX_PER_RUN);
+    expect(h.log.entries.filter((e) => e.status === 'capped')).toHaveLength(5 - MAX_PER_RUN);
   });
 });

@@ -17,12 +17,13 @@ import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { loadRenderers } from 'astro:container';
-import { getContainerRenderer } from '@astrojs/react';
+import { getContainerRenderer } from '@astrojs/react/container-renderer';
 import EmbedPage from '../../src/pages/embed/[tracker].astro';
 import EmbedDocs from '../../src/pages/embeds.astro';
 import EmbedDocsEs from '../../src/pages/es/embeds.astro';
 import Footer from '../../src/components/static/Footer.astro';
 import EmbedModal from '../../src/components/static/EmbedModal.astro';
+import ApiPage from '../../src/pages/api.astro';
 import { loadTrackerConfig } from '../../src/lib/tracker-registry';
 import { EMBED_CSP, EMBED_SIZE } from '../../src/lib/embed';
 import { CSP_META_RE, extractPolicies } from '../../scripts/lib/csp-hosts';
@@ -173,9 +174,21 @@ describe('/embeds/ documentation', () => {
     expect(html).toContain('href="/methodology/"');
     expect(html).toContain('href="/corrections/"');
     expect(html).toContain('template=data-correction.yml');
+    // Owner decision LI (2026-12): embeds free when unmodified; data and text
+    // otherwise all rights reserved, other reuse asked for with the template.
+    expect(t).toContain('Embedding it is free: no need to ask');
+    expect(t).toContain('You may embed the card on any site without asking');
+    expect(t).toContain('Still needs permission:');
+    expect(t).not.toContain('requires permission');
+    expect(t).not.toContain('Wait for the answer in the same issue before you publish the card');
     expect(t).toContain('MIT licence');
-    expect(t).toContain('does not state a licence or terms of use for the data');
-    expect(html).toContain('/issues/new/choose');
+    expect(t).toContain('all rights reserved');
+    expect(t).not.toContain('free, needs no sign-up');
+    expect(t).not.toContain('does not state a licence');
+    expect(html).toMatch(/href="https:\/\/github\.com\/[^"]+\/issues\/new\?template=embed-permission\.yml"[^>]*data-reuse-request-link/);
+    expect(html).not.toContain('data-embed-permission-link');
+    expect(html).toContain('/blob/main/LICENSE-DATA.md');
+    expect(html).toMatch(/<code[^>]*>embed-request<\/code>/);
     expect(html).toMatch(new RegExp(`<iframe data-embed-preview src="/embed/${SLUG}/"`));
     // Every non-draft tracker is offered in the generator.
     expect((html.match(/<option value="[a-z0-9-]+"/g) ?? []).length).toBeGreaterThan(100);
@@ -192,6 +205,11 @@ describe('/embeds/ documentation', () => {
     expect(t).toContain('Resumen generado con IA');
     expect(html).toContain('href="/es/methodology/"');
     expect(t).toContain('licencia MIT');
+    expect(t).toContain('Insertarla es libre: no hace falta pedir permiso');
+    expect(t).toContain('Puedes insertar la tarjeta en cualquier sitio sin pedir permiso');
+    expect(t).not.toContain('requiere permiso');
+    expect(t).toContain('todos los derechos reservados');
+    expect(html).toMatch(/template=embed-permission\.yml"[^>]*data-reuse-request-link/);
   });
 });
 
@@ -208,7 +226,23 @@ describe('links to the documentation', () => {
   it('the Embed dialog links the docs, previews same-origin and uses the shared snippet', async () => {
     const html = await render(EmbedModal, `/${SLUG}/`, { trackerSlug: SLUG, trackerName: 'Iran' });
     expect(html).toMatch(/href="\/embeds\/"[^>]*data-embed-docs-link/);
+    expect(decode(html)).toContain('Free to embed on any site, no permission needed');
+    expect(decode(html)).not.toContain('requires permission');
     expect(html).toMatch(new RegExp(`<iframe src="/embed/${SLUG}/" width="${EMBED_SIZE.width}" height="${EMBED_SIZE.height}"`));
     expect(decode(html)).toContain(`<iframe src="${SITE}/embed/${SLUG}/" width="${EMBED_SIZE.width}" height="${EMBED_SIZE.height}"`);
+  });
+});
+
+describe('/api/ terms (decision LI)', () => {
+  it('says embedding the unmodified card is free and links the reuse template for the rest', async () => {
+    const html = await render(ApiPage, '/api/');
+    const terms = text(html.slice(html.indexOf('data-api-terms'), html.indexOf('</section>', html.indexOf('data-api-terms'))));
+    expect(terms).toContain('Embedding a tracker card');
+    expect(terms).toContain('unmodified');
+    expect(terms).toContain('is free too');
+    expect(terms).toContain('training an AI model');
+    expect(terms).not.toContain('embedding it elsewhere');
+    expect(html).toMatch(/href="\/embeds\/"/);
+    expect(html).toMatch(/template=embed-permission\.yml"[^>]*data-reuse-request-link/);
   });
 });

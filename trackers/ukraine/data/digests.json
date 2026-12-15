@@ -1,5 +1,78 @@
 [
   {
+    "date": "2026-12-14",
+    "title": "Ukraine Update — Dec 14, 2026",
+    "summary": "Zelensky said Ukraine supports a holiday ceasefire proposed by Trump, with dates between Dec 24 and Jan 8 under discussion. Russia's Ushakov said a 1,702-for-1,702 prisoner exchange agreed in Abu Dhabi could happen Dec 15–16.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-14T14:19:27Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-13",
+    "title": "Ukraine Update — Dec 13, 2026",
+    "summary": "Added the UN's June–November civilian casualty report (2,087 killed, 12,390 injured in Ukrainian-held areas, up 76% year on year). Recorded the Dec 10 agreement on positions for the next peace-talk rounds and Putin's Dec 11 claim of 8,100 sq km seized in 2026, which ISW puts at about 83 sq km.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-13T14:18:13Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-12",
+    "title": "Ukraine Update — Dec 12, 2026",
+    "summary": "Added the Dec 9-10 Russian attacks that killed five and injured 60 across Ukraine, including a Chernihiv drone raid and strikes reaching Chernivtsi and Ternopil. Updated the Russian casualty estimate to ~1,678,639 per the Ukrainian General Staff as of Dec 10 (+2,274 in 24h).",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-12T14:16:00Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Ukraine Update — Dec 11, 2026",
+    "summary": "Added the Dec 3 Ukrainian long-range drone raid on Russia (918 drones claimed downed by Moscow). Updated the Russian casualty estimate to ~1,676,365 per the Ukrainian General Staff as of Dec 9 (+1,728 in 24h).",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-11T07:05:35Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Ukraine Update — Dec 10, 2026",
+    "summary": "Added the Dec 1 daytime Russian missile attack on Kyiv (at least 5 killed, 63 injured, British ambassador's residence damaged). Updated the Russian casualty estimate to ~1,672,784 per the Ukrainian General Staff as of Dec 7.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-10T05:04:41Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-09",
     "title": "Ukraine Update — Dec 9, 2026",
     "summary": "Two Russian strike waves were added: Dec 2 (at least 24 killed across Ukraine, Kyiv opera and German embassy damaged) and Dec 4-5 (at least 12 killed, Kaniv dam road damaged). The Ukrainian General Staff's Russian casualty total was updated to about 1,670,117 as of Dec 6.",
@@ -25,6 +98,20 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-12-09T00:45:33.146Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Ukraine History Tracker Update — Thu Dec 3, 2026",
+    "summary": "Russia Says It Downed 918 Ukrainian Drones in Overnight Raid Across 20+ Regions.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-11T07:18:10.417Z",
       "pipeline": "ensure-digests"
     }
   },
@@ -646,101 +733,6 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-10-12T14:01:47.293Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-11",
-    "title": "Breaking: Russia continues striking Ukrainian power plants despite Trump's announced energ",
-    "summary": "Russia continues striking Ukrainian power plants despite Trump's announced energy ceasefire, with Zelensky confirming attacks are ongoing.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-11T21:19:28.659Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-10",
-    "title": "Breaking: Trump calls for Zelensky to resign and be replaced, blaming him for US diesel pr",
-    "summary": "Trump calls for Zelensky to resign and be replaced, blaming him for US diesel prices and claiming Ukraine needs a new president willing to reach a deal; multiple outlets including NYT, The Times, and ",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-10T21:00:42.845Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-09",
-    "title": "Breaking: Analysis: Russia-Ukraine geopolitical competition finds new battleground in West",
-    "summary": "Analysis: Russia-Ukraine geopolitical competition finds new battleground in West Africa's Sahel, as Russian military influence and Wagner-successor forces expand while Ukraine courts regional governme",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-09T12:24:01.634Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-07",
-    "title": "Ukraine Update — Oct 07, 2026",
-    "summary": "No new events for Oct 6–7 could be confirmed by two independent sources at the time of this run, so no event, map or KPI data was added. The latest verified coverage remains the Oct 1–3 strikes on Kyiv's Dnipro bridges and Russian attacks across Ukraine that killed at least 26 civilians since Oct 1.",
-    "sectionsUpdated": [
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-07T19:58:50.251Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-06",
-    "title": "Ukraine Update — Oct 06, 2026",
-    "summary": "Backfilled Oct 3: a Russian drone strike hit Kyiv's Northern Bridge, the third straight day of attacks on the capital's Dnipro crossings, leaving three of six road bridges fully or partly closed. Russian attacks have killed at least 26 civilians since Oct 1, concentrated in Kharkiv and Sumy, where glide bombs struck residential areas. Russia also claimed strikes on fuel storage at Chornomorsk port.",
-    "sectionsUpdated": [
-      "events",
-      "mapLines",
-      "mapPoints",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-06T19:24:26.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-05",
-    "title": "Breaking: NATO assessed to be at risk of direct conflict with Russia as Ukraine war enters",
-    "summary": "NATO assessed to be at risk of direct conflict with Russia as Ukraine war enters 'new phase', according to reporting from The Independent.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-05T13:08:51.602Z",
       "pipeline": "hourly-scan"
     }
   }

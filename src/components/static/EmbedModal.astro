@@ -5,7 +5,8 @@
  *
  * The snippet and the size come from src/lib/embed.ts, the same module the
  * widget and the /embeds/ documentation use, and the dialog links to that page
- * (options, sizes, attribution, licence).
+ * (options, sizes, attribution, and the conditions: embedding the card
+ * unmodified is free, no request needed; owner decision LI).
  */
 import { EMBED_SIZE, embedDocsPath, embedUrl, iframeSnippet } from '../../lib/embed';
 import { getLocaleFromUrl } from '../../i18n/translations';
@@ -53,9 +54,10 @@ const dialogId = `embed-dialog-${trackerSlug}`;
 
     <!-- Description -->
     <p class="embed-dialog-desc">
-      Copy this code to embed a live-updating widget on your site.
-      ~5 KB, self-contained, no third-party scripts.
-      <a class="embed-docs-link" href={docsHref} data-embed-docs-link>Sizes, options, attribution and terms &#8594;</a>
+      A live-updating widget, ~5 KB, self-contained, no third-party scripts.
+      Free to embed on any site, no permission needed, as long as the card stays unmodified with its attribution,
+      the link back and the AI label intact.
+      <a class="embed-docs-link" href={docsHref} data-embed-docs-link>Conditions, sizes, options and attribution &#8594;</a>
     </p>
 
     <!-- Code block + copy button -->

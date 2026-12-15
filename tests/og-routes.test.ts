@@ -8,12 +8,17 @@
  *   the mocked data carries thumbnails the old code would have fetched.
  * - The per-event endpoint must render exactly the events whose page
  *   advertises their own card (B-01), or an og:image points at a missing PNG.
+ * - A renderer that crashes natively (process.abort(), what glibc does on heap
+ *   corruption) must cost one image, not the build (B-02): both endpoints
+ *   answer with the fallback PNG and a warning naming the route.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { ogEventCutoff, eventOgImageUrl } from '../src/lib/og-event-policy';
 import { eventToSlug } from '../src/lib/event-slug';
 import { flattenTimelineEvents } from '../src/lib/timeline-utils';
 import { TrackerConfigSchema } from '../src/lib/tracker-config';
+import { createRenderPool, setOgRenderPool, type RenderPool } from '../src/lib/og-render-pool';
+import { fallbackOgPng } from '../src/lib/og-fallback-png';
 
 // vi.mock factories are hoisted above the imports, so the config is built
 // inside vi.hoisted from a real tracker.json run through the real schema.
@@ -128,4 +133,56 @@ describe('/og/[tracker]/[eventSlug].png', () => {
       ).toBe('https://watchboard.dev/og/test-tracker.png');
     }
   });
+});
+
+describe('OG endpoints when the renderer process crashes', () => {
+  let pool: RenderPool;
+  let warn: ReturnType<typeof vi.spyOn>;
+
+  beforeEach(() => {
+    // Every render aborts the renderer process with SIGABRT. In-process (or in
+    // a Worker thread, which shares the heap) this would kill vitest itself.
+    pool = createRenderPool({
+      workerPath: `${process.cwd()}/tests/fixtures/og-fake-renderer.mjs`,
+      workerArgs: ['abort-always'],
+      stderr: 'ignore',
+      log: () => {},
+    });
+    setOgRenderPool(pool);
+    warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+
+  afterEach(async () => {
+    setOgRenderPool(undefined);
+    warn.mockRestore();
+    await pool.close();
+  });
+
+  it('the tracker card answers with the fallback PNG and names the image', async () => {
+    const config = TrackerConfigSchema.parse(CONFIG);
+    const mod = await import('../src/pages/og/[tracker].png');
+    const res = await (mod.GET as (ctx: unknown) => Promise<Response>)({ props: { config }, params: { tracker: config.slug } });
+
+    expect(res.status).toBe(200);
+    expect(res.headers.get('Content-Type')).toBe('image/png');
+    const bytes = Buffer.from(await res.arrayBuffer());
+    expect(bytes.equals(fallbackOgPng(config.color))).toBe(true);
+    expect(pool.stats).toMatchObject({ crashes: 2, retries: 1 });
+    expect(warn).toHaveBeenCalledWith(expect.stringMatching(/^::warning title=OG image fell back::\/og\/test-tracker\.png .*SIGABRT/));
+  }, 60_000);
+
+  it('a per-event card answers with the fallback PNG and names the image', async () => {
+    const config = TrackerConfigSchema.parse(CONFIG);
+    const mod = await import('../src/pages/og/[tracker]/[eventSlug].png');
+    const paths = (await (mod.getStaticPaths as () => unknown)()) as { params: Record<string, string>; props: unknown }[];
+    const newest = paths.find((p) => p.params.eventSlug === '2026-12-07-newest')!;
+    const res = await (mod.GET as (ctx: unknown) => Promise<Response>)({ props: newest.props, params: newest.params });
+
+    expect(res.status).toBe(200);
+    const bytes = Buffer.from(await res.arrayBuffer());
+    expect(bytes.equals(fallbackOgPng(config.color))).toBe(true);
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringMatching(/^::warning title=OG image fell back::\/og\/test-tracker\/2026-12-07-newest\.png .*SIGABRT/),
+    );
+  }, 60_000);
 });

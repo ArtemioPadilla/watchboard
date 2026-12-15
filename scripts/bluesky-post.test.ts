@@ -17,7 +17,7 @@ vi.mock('./social-types.js', () => ({
   saveBudget: (b: any) => { store.budgetSaves.push(JSON.parse(JSON.stringify(b))); },
   saveHistory: () => {},
 }));
-import { postFromQueue, formatBlueskyPost, threadLastPost } from './bluesky-post';
+import { postFromQueue, formatBlueskyPost, threadLastPost, fitWhole, linkDisplay, withLinkFacet } from './bluesky-post';
 import { shortDisclosureLine, withDisclosure } from '../src/lib/ai-disclosure';
 
 const TODAY = '2026-09-24';
@@ -44,8 +44,8 @@ function makeAgent(onPost?: (r: any, n: number) => any) {
   return { agent, posted };
 }
 
-const run = (agent: any, now = NOW) =>
-  postFromQueue(false, { getAgent: async () => agent, sleep: async () => {}, now: () => now });
+const run = (agent: any, now = NOW, minGapMs?: number) =>
+  postFromQueue(false, { getAgent: async () => agent, sleep: async () => {}, now: () => now, minGapMs });
 
 describe('postFromQueue', () => {
   beforeEach(() => {
@@ -68,7 +68,7 @@ describe('postFromQueue', () => {
       if (n === 2) { savedBeforeSecondPost = store.saves.map(s => ({ ...s, posted: [...s.posted] })); throw new Error('network'); }
       return undefined;
     });
-    await run(agent);
+    await run(agent, NOW, 0);
     expect(posted).toHaveLength(2);
     expect(savedBeforeSecondPost).not.toBeNull();
     expect(savedBeforeSecondPost!.at(-1)).toEqual({ date: TODAY, posted: ['a'] });
@@ -109,16 +109,17 @@ describe('postFromQueue', () => {
       entry('a', 'Earlier headline\nbody', { publishAt: '2026-09-23T13:00:00Z' }),
     ];
     const { agent, posted } = makeAgent();
-    await run(agent);
+    await run(agent, NOW, 0);
     expect(posted.map(p => p.text.split('\n')[0].replace(/^\S+ /, ''))).toEqual(['Earlier headline', 'Later headline']);
   });
 
-  it('leaves an entry older than the 26 h catch-up window alone', async () => {
+  it('does not post an entry older than the 26 h catch-up window, and closes it with the reason', async () => {
     store.queues[YESTERDAY] = [entry('old', 'Stale headline\nbody', { publishAt: '2026-09-23T05:00:00Z' })];
     const { agent, posted } = makeAgent();
     await run(agent);
     expect(posted).toHaveLength(0);
-    expect(store.queues[YESTERDAY][0].status).toBe('approved');
+    expect(store.queues[YESTERDAY][0]).toMatchObject({ status: 'dropped', droppedOn: { bluesky: expect.stringContaining('26 h catch-up window') } });
+    expect(store.saves.some(s => s.date === YESTERDAY)).toBe(true);
   });
 
   // SC-03: Bluesky is free; it used to charge (and be blocked by) X's budget.
@@ -134,8 +135,9 @@ describe('postFromQueue', () => {
   });
 
   // C-06: links carried utm_source=x and posts had no language.
-  it('tags the post with its language and links with utm_source=bluesky', async () => {
-    store.queues[TODAY] = [entry('a', 'Titular\ncuerpo', { lang: 'es', link: 'https://watchboard.dev/gaza-war/?utm_source=x&utm_medium=digest' })];
+  // 2026-12-14: social is English-only; 443 of 517 posts had no `langs`.
+  it('tags the post langs [en] and links with utm_source=bluesky', async () => {
+    store.queues[TODAY] = [entry('a', 'Headline\nbody', { link: 'https://watchboard.dev/gaza-war/?utm_source=x&utm_medium=digest' })];
     const { agent, posted } = makeAgent();
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
     try {
@@ -143,7 +145,7 @@ describe('postFromQueue', () => {
     } finally {
       fetchSpy.mockRestore();
     }
-    expect(posted[0].langs).toEqual(['es']);
+    expect(posted[0].langs).toEqual(['en']);
     const uri = new URL(posted[0].embed.external.uri);
     expect(uri.searchParams.get('utm_source')).toBe('bluesky');
     expect(uri.searchParams.get('utm_medium')).toBe('digest');
@@ -167,6 +169,19 @@ describe('the AI label on Bluesky posts', () => {
     expect(graphemes(hugeTitle)).toBeLessThanOrEqual(300);
   });
 
+  it('does not repeat a one-line text as its own description', () => {
+    const text = "The UK accuses Russia's FSB of a cyberattack on the British energy sector in June and sanctions FSB Centre 16, Al Jazeera reports on 14 December 2026. Russia's response not yet recorded.";
+    const post = formatBlueskyPost(text, text, 'https://watchboard.dev/ukraine-war/events/x', '🇺🇦');
+    // Since 2026-12-15 the link shown is the event page, not the tracker home.
+    expect(post).toBe(`🇺🇦 ${text}\n\n🔗 watchboard.dev/ukraine-war/events/x\n${shortDisclosureLine()}`);
+    expect(post.match(/The UK accuses/g)).toHaveLength(1);
+  });
+
+  it('keeps the lines after the title as the description', () => {
+    const post = formatBlueskyPost('Headline', 'Headline\nBody line.', 'https://watchboard.dev/gaza-war/', '🕊');
+    expect(post).toBe(`🕊 Headline\n\nBody line.\n\n🔗 watchboard.dev/gaza-war/\n${shortDisclosureLine()}`);
+  });
+
   it('replaces the long RSS label with the short one instead of carrying both', () => {
     const post = formatBlueskyPost('Headline', withDisclosure('Body.'), 'https://watchboard.dev/gaza-war/', '🕊');
     expect(post).not.toContain('cited sources');
@@ -174,7 +189,7 @@ describe('the AI label on Bluesky posts', () => {
   });
 
   it('labels the last post of a thread when it fits', () => {
-    expect(threadLastPost('Wrap-up.', 'https://watchboard.dev/x/', 'es')).toBe(`Wrap-up.\n\n🔗 https://watchboard.dev/x/\n${shortDisclosureLine({ locale: 'es' })}`);
+    expect(threadLastPost('Wrap-up.', 'https://watchboard.dev/x/?utm_source=bluesky', 'es')).toBe(`Wrap-up.\n\n🔗 watchboard.dev/x/\n${shortDisclosureLine({ locale: 'es' })}`);
   });
 
   it('is what goes out', async () => {
@@ -189,5 +204,204 @@ describe('the AI label on Bluesky posts', () => {
       fetchSpy.mockRestore();
     }
     expect(posted[0].text).toContain(shortDisclosureLine());
+  });
+});
+
+// Owner decision O5 (2026-12-15): publish by rules, spaced, consistent, English.
+describe('publishing by rules (2026-12-15)', () => {
+  beforeEach(() => {
+    store.saves = [];
+    store.budgetSaves = [];
+    store.history = [];
+    store.queues = {};
+    store.budget = { monthlyTarget: 1, currentMonth: '2026-09', spent: 0, tweetsPosted: 0, remaining: 1, ledger: 2, bluesky: { posts: 0 } };
+  });
+  const offline = async (fn: () => Promise<void>) => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+    try { await fn(); } finally { fetchSpy.mockRestore(); }
+  };
+
+  // Audit finding 7: up to 8 posts went out in the same minute.
+  it('posts at most one entry per 45 minutes; the rest wait for a later slot', async () => {
+    store.queues[TODAY] = ['a', 'b', 'c'].map((id, i) => entry(id, `Headline ${id}\nbody`, { publishAt: `2026-09-24T0${i}:00:00Z`, status: 'auto_approved' }));
+    const { agent, posted } = makeAgent();
+    await offline(() => run(agent));
+    expect(posted).toHaveLength(1);
+    expect(store.queues[TODAY].map(e => e.status)).toEqual(['posted', 'auto_approved', 'auto_approved']);
+
+    await offline(() => run(agent, new Date(NOW.getTime() + 30 * 60_000)));
+    expect(posted).toHaveLength(1);
+
+    await offline(() => run(agent, new Date(NOW.getTime() + 46 * 60_000)));
+    expect(posted).toHaveLength(2);
+    expect(store.queues[TODAY][1].status).toBe('posted');
+  });
+
+  it('counts a post recorded in history.json (another run, another file) for the spacing', async () => {
+    store.history = [{ tracker: 'x', text: 't', type: 'digest', lang: 'en', platform: 'bluesky', publishedAt: '2026-09-24T07:40:00Z' }];
+    store.queues[TODAY] = [entry('a', 'Headline\nbody')];
+    const { agent, posted } = makeAgent();
+    await offline(() => run(agent));
+    expect(posted).toHaveLength(0);
+    expect(store.queues[TODAY][0].status).toBe('approved');
+  });
+
+  it('the English account never posts a Spanish entry, and leaves it for the Spanish account', async () => {
+    store.queues[TODAY] = [entry('es', 'Titular\ncuerpo', { lang: 'es', status: 'auto_approved' })];
+    const { agent, posted } = makeAgent();
+    await offline(() => run(agent));
+    expect(posted).toHaveLength(0);
+    expect(store.queues[TODAY][0]).toMatchObject({ status: 'auto_approved' });
+    expect(store.queues[TODAY][0].droppedOn).toBeUndefined();
+  });
+
+  // Audit finding 10: "passed 13,000 confirmed cases" on Dec 12, "12,956 confirmed" on Dec 13.
+  it('drops a post whose figure is lower than one the tracker posted this week, unexplained', async () => {
+    store.history = [{ tracker: 'gaza-war', text: 'The outbreak has passed 13,000 confirmed cases, health authorities told AP.', type: 'breaking', lang: 'en', platform: 'bluesky', publishedAt: '2026-09-22T08:00:00Z' }];
+    store.queues[TODAY] = [entry('low', 'ECDC counts 12,956 confirmed cases and 6,445 deaths.')];
+    const { agent, posted } = makeAgent();
+    await offline(() => run(agent));
+    expect(posted).toHaveLength(0);
+    expect(store.queues[TODAY][0].status).toBe('dropped');
+    expect(store.queues[TODAY][0].dropReason).toMatch(/12,956 confirmed cases.*lower than.*13,000 confirmed cases.*2026-09-22/);
+  });
+
+  it('settles what was waiting for a human: rules PUBLISH goes out, anything else is dropped with the reason', async () => {
+    store.queues[TODAY] = [
+      entry('ok', "Ukraine's General Staff says 42.74% of capacity is disabled. The IEA says losses were above 20% at peak.", {
+        type: 'contested', status: 'pending_review', judge: { method: 'rules', verdict: 'PUBLISH', score: 1, comment: 'ok', factChecks: ['42.74', '20'].map(claim => ({ claim, status: 'verified', source: 'data' })) },
+      }),
+      entry('no', 'A figure 77,777.', { status: 'pending_review', publishAt: '2026-09-24T01:00:00Z', judge: { method: 'rules', verdict: 'REVIEW', score: 0, comment: 'figure not in the tracker data: 77,777', factChecks: [] } }),
+    ];
+    const { agent, posted } = makeAgent();
+    await offline(() => run(agent));
+    expect(posted).toHaveLength(1);
+    expect(store.queues[TODAY][0]).toMatchObject({ status: 'posted', approval: 'rules' });
+    expect(store.queues[TODAY][1]).toMatchObject({ status: 'dropped', dropReason: 'judge: figure not in the tracker data: 77,777' });
+  });
+
+  // Audit finding 12: links went to the tracker home.
+  it('shows the event page and links it, with the UTM URL, through a facet', async () => {
+    store.queues[TODAY] = [entry('ev', 'Headline\nbody', { link: 'https://watchboard.dev/gaza-war/events/2026-09-24-ceasefire-talks' })];
+    const { agent, posted } = makeAgent();
+    await offline(() => run(agent));
+    const text: string = posted[0].text;
+    expect(text).toContain('🔗 watchboard.dev/gaza-war/events/2026-09-24-cease…');
+    const linkFacets = posted[0].facets.filter((f: any) => f.features[0].$type === 'app.bsky.richtext.facet#link');
+    const facet = linkFacets.find((f: any) => f.features[0].uri.includes('/events/'));
+    const uri = new URL(facet.features[0].uri);
+    expect(uri.pathname).toBe('/gaza-war/events/2026-09-24-ceasefire-talks');
+    expect(uri.searchParams.get('utm_source')).toBe('bluesky');
+    const bytes = new TextEncoder().encode(text);
+    expect(new TextDecoder().decode(bytes.slice(facet.index.byteStart, facet.index.byteEnd))).toBe('watchboard.dev/gaza-war/events/2026-09-24-cease…');
+  });
+});
+
+describe('fitting without cutting words (audit finding 2)', () => {
+  it('drops whole sentences from the end, never cuts one', () => {
+    const text = 'First sentence is here. Second sentence follows it. Third one is long enough to overflow.';
+    expect(fitWhole(text, 55)).toBe('First sentence is here. Second sentence follows it.');
+    expect(fitWhole(text, 30)).toBe('First sentence is here.');
+    expect(fitWhole(text, 200)).toBe(text);
+  });
+
+  it('does not treat "5.1" or "U.S." as a sentence end', () => {
+    const text = 'A 5.1 quake hit the U.S. coast on Dec 14. Damage is being assessed.';
+    expect(fitWhole(text, 50)).toBe('A 5.1 quake hit the U.S. coast on Dec 14.');
+  });
+
+  it('cuts at a word, with "…", only when the first sentence alone does not fit', () => {
+    const out = fitWhole('Alpha beta gamma delta epsilon.', 20);
+    expect(out).toBe('Alpha beta gamma…');
+  });
+
+  it('formatBlueskyPost keeps a long post whole-sentenced, adds one leading emoji, and shortens long links', () => {
+    const text = 'Officials counted 4,386 dead since Mar 2. ' + 'Another sentence with more detail follows here. '.repeat(8);
+    const post = formatBlueskyPost(text.split('\n')[0], text, 'https://watchboard.dev/lebanon-war-2026/events/2026-12-14-a-very-long-event-id-that-goes-on', '🇱🇧');
+    const body = post.split('\n\n🔗')[0];
+    expect(body.endsWith('.')).toBe(true);
+    expect([...new Intl.Segmenter().segment(post)].length).toBeLessThanOrEqual(300);
+    expect(formatBlueskyPost('🔥 Fire spreads.', '🔥 Fire spreads.', 'https://watchboard.dev/x/', '🇱🇧').startsWith('🔥 Fire')).toBe(true);
+    expect(linkDisplay('https://watchboard.dev/gaza-war/?utm_source=bluesky')).toBe('watchboard.dev/gaza-war/');
+  });
+
+  it('withLinkFacet replaces a detected facet that overlaps the shown link', () => {
+    const text = 'Body\n\n🔗 watchboard.dev/x/events/abc…\nlabel';
+    const detected = [{ index: { byteStart: 12, byteEnd: 30 }, features: [{ $type: 'app.bsky.richtext.facet#link', uri: 'https://watchboard.dev/x/events/abc' }] }];
+    const out = withLinkFacet(text, detected, 'watchboard.dev/x/events/abc…', 'https://watchboard.dev/x/events/abcdef?utm_source=bluesky');
+    expect(out).toHaveLength(1);
+    expect(out[0].features[0].uri).toContain('abcdef?utm_source=bluesky');
+  });
+});
+
+// 2026-12-15: the separate Spanish account (--account es).
+describe('the Spanish Bluesky account', () => {
+  beforeEach(() => {
+    store.saves = [];
+    store.budgetSaves = [];
+    store.history = [];
+    store.queues = {};
+    store.budget = { monthlyTarget: 1, currentMonth: '2026-09', spent: 0, tweetsPosted: 0, remaining: 1, ledger: 2, bluesky: { posts: 0 } };
+  });
+  const offline = async (fn: () => Promise<void>) => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+    try { await fn(); } finally { fetchSpy.mockRestore(); }
+  };
+  const esEnv = { BLUESKY_HANDLE: 'watchboard.bsky.social', BLUESKY_HANDLE_ES: 'watchboard-es.bsky.social', BLUESKY_PASSWORD_ES: 'pw' };
+  const runEs = (agent: any, now = NOW, env: Record<string, string | undefined> = esEnv) =>
+    postFromQueue(false, { account: 'es', env, getAgent: async () => agent, sleep: async () => {}, now: () => now });
+
+  it('is a clean no-op with a warning without its secrets: nothing read, settled or written', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    store.queues[TODAY] = [entry('es', 'Titular\ncuerpo', { lang: 'es', status: 'auto_approved' })];
+    const getAgent = vi.fn();
+    await postFromQueue(false, { account: 'es', env: { BLUESKY_HANDLE: 'x' }, getAgent, now: () => NOW });
+    expect(getAgent).not.toHaveBeenCalled();
+    expect(store.saves).toEqual([]);
+    expect(log.mock.calls.flat().join(' ')).toMatch(/::warning::BLUESKY_HANDLE_ES\/BLUESKY_PASSWORD_ES not set/);
+    log.mockRestore();
+  });
+
+  it('refuses a Spanish handle equal to the English one', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    store.queues[TODAY] = [entry('es', 'Titular\ncuerpo', { lang: 'es', status: 'auto_approved' })];
+    const getAgent = vi.fn();
+    await postFromQueue(false, { account: 'es', env: { ...esEnv, BLUESKY_HANDLE_ES: 'watchboard.bsky.social' }, getAgent, now: () => NOW });
+    expect(getAgent).not.toHaveBeenCalled();
+    log.mockRestore();
+  });
+
+  it('posts only Spanish entries, tagged es, with its own UTM and history platform; English entries are left alone', async () => {
+    store.queues[TODAY] = [
+      entry('en', 'Headline\nbody', { status: 'auto_approved', publishAt: '2026-09-24T00:00:00Z' }),
+      entry('es', 'Titular en español\ncuerpo', { lang: 'es', status: 'auto_approved', publishAt: '2026-09-24T01:00:00Z', link: 'https://watchboard.dev/es/gaza-war/' }),
+    ];
+    const { agent, posted } = makeAgent();
+    await offline(() => runEs(agent));
+    expect(posted).toHaveLength(1);
+    expect(posted[0].langs).toEqual(['es']);
+    expect(posted[0].text).toContain('Titular en español');
+    expect(posted[0].text).toContain(shortDisclosureLine({ locale: 'es' }));
+    expect(posted[0].text).toContain('🔗 watchboard.dev/es/gaza-war/');
+    const uri = posted[0].facets.find((f: any) => f.features[0].$type === 'app.bsky.richtext.facet#link').features[0].uri;
+    expect(new URL(uri).searchParams.get('utm_source')).toBe('bluesky_es');
+    expect(store.queues[TODAY][1].postedTo.bluesky_es).toBeDefined();
+    expect(store.queues[TODAY][0]).toMatchObject({ status: 'auto_approved' });
+    expect(store.history.at(-1)).toMatchObject({ platform: 'bluesky_es', lang: 'es' });
+    // The English budget counter is not the Spanish account's.
+    expect(store.budget.bluesky.posts).toBe(0);
+  });
+
+  it('spacing is per account: an English post a minute ago does not hold the Spanish one back', async () => {
+    store.history = [{ tracker: 'x', text: 't', type: 'digest', lang: 'en', platform: 'bluesky', publishedAt: '2026-09-24T08:04:00Z' }];
+    store.queues[TODAY] = [
+      entry('a', 'Uno\ncuerpo', { lang: 'es', status: 'auto_approved' }),
+      entry('b', 'Dos\ncuerpo', { lang: 'es', status: 'auto_approved', publishAt: '2026-09-24T01:00:00Z' }),
+    ];
+    const { agent, posted } = makeAgent();
+    await offline(() => runEs(agent));
+    expect(posted).toHaveLength(1);
+    await offline(() => runEs(agent, new Date(NOW.getTime() + 20 * 60_000)));
+    expect(posted).toHaveLength(1);
   });
 });

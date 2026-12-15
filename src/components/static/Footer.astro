@@ -1,6 +1,6 @@
 ---
 import type { Meta } from '../../lib/schemas';
-import { getLocaleFromUrl } from '../../i18n/translations';
+import { getLocaleFromUrl, t } from '../../i18n/translations';
 import { correctionsPath, methodologyPath } from '../../lib/ai-disclosure';
 import { embedDocsPath } from '../../lib/embed';
 
@@ -38,13 +38,17 @@ const githubUrl = githubRepo ? `https://github.com/${githubRepo}` : 'https://git
       <span class="footer-sep">&middot;</span>
       <a href={correctionsHref} data-footer-link="corrections"><span data-i18n data-es="Correcciones" data-fr="Corrections" data-pt="Correções">Corrections</span></a>
       <span class="footer-sep">&middot;</span>
+      <a href={pageLocale === 'es' ? `${basePath}es/privacidad/` : `${basePath}privacy/`} data-footer-link="privacy"><span data-i18n data-es="Privacidad" data-fr="Confidentialité" data-pt="Privacidade">Privacy</span></a>
+      <span class="footer-sep">&middot;</span>
+      <a href={pageLocale === 'es' ? `${basePath}es/newsletter/` : `${basePath}newsletter/`} data-footer-link="newsletter"><span data-i18n data-es="Boletín" data-fr="Lettre d'information" data-pt="Boletim">Newsletter</span></a>
+      <span class="footer-sep">&middot;</span>
       <a href={embedDocsHref} data-footer-link="embeds"><span data-i18n data-es="Insertar en tu sitio" data-fr="Intégrer sur votre site" data-pt="Incorporar no seu site">Embed on your site</span></a>
       <span class="footer-sep">&middot;</span>
       <a href={`${basePath}metrics/`}><span data-i18n data-es="Estado" data-fr="Statut" data-pt="Status">Status</span></a>
       <span class="footer-sep">&middot;</span>
       <a href={`${basePath}videos/`}><span data-i18n data-es="Videos" data-fr="Vidéos" data-pt="Vídeos">Videos</span></a>
       <span class="footer-sep">&middot;</span>
-      <a href={`${basePath}vote/`}><span data-i18n data-es="Votar" data-fr="Voter" data-pt="Votar">Vote</span></a>
+      <a href={`${basePath}vote/`} data-footer-link="vote" title={t('footer.voteTitle', pageLocale)}>{t('footer.vote', pageLocale)}</a>
       <span class="footer-sep">&middot;</span>
       <a href={`${basePath}social/`}>Social</a>
       <span class="footer-sep">&middot;</span>

@@ -37,6 +37,12 @@
  *          → alerts ops at ≥ warn, filters nothing (the daily credential canary)
  *   record --dir <dir with reading*.json> [--state public/_metrics/quota.json] [--baseline <reading.json>]
  *          → appends the night's worst reading; alerts ops if it is worse than the baseline
+ *   headroom --reading <reading.json> [--max <0-1>] [--what <text>]
+ *          → GITHUB_OUTPUT: proceed=true|false, detail. For OPTIONAL runs (the
+ *            extra Spanish translation, owner decision TR): they go ahead only
+ *            with a reading below --max (default OPTIONAL_RUN_MAX_UTILIZATION).
+ *            Never fails; a skip is a visible ::notice:: (::warning:: when the
+ *            quota could not be read at all).
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync, appendFileSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -47,6 +53,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 export const WARN_UTILIZATION = 0.85;
 export const CRITICAL_UTILIZATION = 0.95;
+/**
+ * An optional run (one that only exists to use spare quota, such as the extra
+ * Spanish translation run, owner decision TR) goes ahead only below this.
+ */
+export const OPTIONAL_RUN_MAX_UTILIZATION = 0.7;
 /** "Slow" trackers (R9): effective update interval of a week or more. */
 export const SLOW_INTERVAL_DAYS = 7;
 const MAX_HISTORY = 120;
@@ -157,6 +168,32 @@ export function applyGuard(
   const skipped: string[] = [];
   for (const s of slugs) (intervalOf(s) >= SLOW_INTERVAL_DAYS ? skipped : keep).push(s);
   return { keep, skipped };
+}
+
+/**
+ * Whether an optional run may spend quota now. Pure.
+ *
+ * Unlike the nightly guard, which fails open (the nightly is the product),
+ * an optional run fails closed: it proceeds only on a reading that shows
+ * headroom. A figure ≥ `max`, the warning band without a figure, a cut-off
+ * session, or no reading at all mean skip. Known gap (see the header): below
+ * the CLI's warning band the event carries no figure, so `allowed` without
+ * one is taken as below `max`; the 2026-12 audit saw no figure below 0.75.
+ */
+export function optionalRunVerdict(
+  r: Pick<QuotaReading, 'status' | 'utilization' | 'level'>, max = OPTIONAL_RUN_MAX_UTILIZATION,
+): { proceed: boolean; detail: string } {
+  const limit = `${Math.round(max * 100)}%`;
+  if (r.level === 'rejected') return { proceed: false, detail: 'the probe session was cut off by the plan limit' };
+  if (r.utilization != null) {
+    const pct = `${Math.round(r.utilization * 100)}%`;
+    return r.utilization >= max
+      ? { proceed: false, detail: `Max window at ${pct} (limit for optional runs: ${limit})` }
+      : { proceed: true, detail: `Max window at ${pct}, under ${limit}` };
+  }
+  if (r.status === 'allowed_warning') return { proceed: false, detail: `Max window in the warning band (no figure reported; limit for optional runs: ${limit})` };
+  if (r.status === 'allowed') return { proceed: true, detail: 'Max window below the warning band (no figure reported)' };
+  return { proceed: false, detail: 'quota unknown: the probe emitted no rate_limit_event, so an optional run does not spend quota blind' };
 }
 
 export function describe(r: QuotaReading): string {
@@ -308,6 +345,20 @@ function recordCmd(arg: (n: string) => string | undefined) {
   }
 }
 
+/** Optional run gate: never fails, writes proceed=true|false. */
+function headroomCmd(arg: (n: string) => string | undefined) {
+  const reading = readJson<QuotaReading | null>(arg('--reading') ?? '', null)
+    ?? readingFromMessages([], 'missing', new Date().toISOString());
+  const maxArg = Number(arg('--max'));
+  const max = Number.isFinite(maxArg) && maxArg > 0 && maxArg <= 1 ? maxArg : OPTIONAL_RUN_MAX_UTILIZATION;
+  const what = arg('--what') ?? 'optional run';
+  const v = optionalRunVerdict(reading, max);
+  if (v.proceed) console.log(`[quota] ${what}: proceeding — ${v.detail}`);
+  else console.log(`${reading.level === 'unknown' ? '::warning::' : '::notice::'}Skipping the ${what}: ${v.detail}`);
+  summary(['## Quota headroom', '', `- ${describe(reading)}`, `- ${what}: **${v.proceed ? 'runs' : 'skipped'}** — ${v.detail}`]);
+  setOutput({ proceed: String(v.proceed), detail: v.detail.replace(/\n/g, ' ') });
+}
+
 function main() {
   const [cmd, ...args] = process.argv.slice(2);
   const arg = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -316,7 +367,8 @@ function main() {
   if (cmd === 'guard') return guardCmd(arg, flag);
   if (cmd === 'record') return recordCmd(arg);
   if (cmd === 'alert') return alertCmd(arg);
-  console.error('usage: quota.ts read|guard|record|alert …');
+  if (cmd === 'headroom') return headroomCmd(arg);
+  console.error('usage: quota.ts read|guard|record|alert|headroom …');
   process.exit(2);
 }
 

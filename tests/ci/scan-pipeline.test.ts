@@ -10,7 +10,7 @@
  *   - every reader pulls the branches it reads before it reads them;
  *   - the scripts that write those files run in that workflow only;
  *   - the dispatch rule (something waiting, nothing in flight, 24 h cap,
- *     90/300 min interval) and the heavy scan's guard;
+ *     60/180 min interval, 10 a day) and the heavy scan's guard;
  *   - the fallback schedules and the concurrency groups still exist.
  */
 import { describe, it, expect } from 'vitest';
@@ -97,7 +97,8 @@ function stateBranchCalls(script: string): Array<{ mode: string; names: string[]
 
 const SCAN_STATE_FILES = [
   'state.json', 'pending-candidates.json', 'heavy-state.json', 'heavy-triage.json', 'triage-log.json',
-  'triage-log-2026-W50.json', 'alerts.json', 'gdacs.json', 'telegram-sent.json',
+  'triage-log-2026-W50.json', 'alerts.json', 'gdacs.json', 'freezer-log.json', 'telegram-sent.json',
+  'telegram-sent-es.json',
 ].map((f) => `public/_hourly/${f}`);
 
 const allSteps = () =>
@@ -174,11 +175,12 @@ describe('one workflow writes each scan state file (ADR-0004), on its own state 
   it('each file belongs to the workflow ADR-0004 assigns it to', () => {
     const writers = branchWriters();
     const owner = (f: string) => [...(writers.get(ownerOf(f) ?? '') ?? [])];
-    for (const f of ['state.json', 'pending-candidates.json', 'triage-log.json', 'triage-log-2026-W50.json', 'alerts.json', 'gdacs.json']) {
+    for (const f of ['state.json', 'pending-candidates.json', 'triage-log.json', 'triage-log-2026-W50.json', 'alerts.json', 'gdacs.json', 'freezer-log.json']) {
       expect(owner(f), f).toEqual(['light-scan.yml']);
     }
     for (const f of ['heavy-state.json', 'heavy-triage.json']) expect(owner(f), f).toEqual(['hourly-scan.yml']);
     expect(owner('telegram-sent.json')).toEqual(['telegram-notify.yml']);
+    expect(owner('telegram-sent-es.json')).toEqual(['telegram-notify.yml']);
   });
 
   it('no workflow commits a scan state file to main (git add / git rm), nor the whole public/_hourly/ directory', () => {
@@ -255,26 +257,55 @@ describe('every reader pulls the state it reads (ADR-0005)', () => {
 
   it.each([
     ['light-scan.yml', 'scan', 'Run light scan', ['light-scan', 'hourly-scan']],
+    // The freezer reads triage-log.json and freezer-log.json (#613).
+    ['light-scan.yml', 'scan', 'Thaw frozen trackers with new coverage', ['light-scan']],
     ['hourly-scan.yml', 'guard', 'Skip a run inside the minimum interval', ['hourly-scan']],
     ['hourly-scan.yml', 'scan', 'Poll news sources', ['light-scan', 'hourly-scan']],
     ['hourly-scan.yml', 'act', 'Lint new events', ['light-scan']],
-    ['telegram-notify.yml', 'notify', 'Post hourly tracker updates', ['telegram']],
+    ['telegram-notify.yml', 'notify', 'Post hourly tracker updates', ['telegram', 'light-scan']],
     ['deploy.yml', 'build', 'Build Astro site', ['light-scan', 'hourly-scan', 'telegram']],
     ['docker-publish.yml', 'build', 'Build amd64 image', ['light-scan', 'hourly-scan', 'telegram']],
     ['metrics-daily.yml', 'collect', 'Latency ledger', ['light-scan']],
+    // Light-scan alerts from the triage log, tracker updates from telegram-sent.json.
+    ['metrics-daily.yml', 'collect', 'Social engagement by kind of post', ['light-scan', 'telegram']],
+    ['decider-shadow.yml', 'shadow', 'Shadow run', ['light-scan']],
+    // new_tracker decisions from triage-log.json and heavy-triage.json.
+    ['tracker-lifecycle.yml', 'queue', 'Run the queue', ['light-scan', 'hourly-scan']],
     ['credential-canary.yml', 'delivery', 'Check delivery', ['light-scan', 'telegram']],
     ['update-data.yml', 'finalize', 'Lint new events', ['light-scan']],
   ] as const)('%s %s pulls before "%s"', (wfName, jobName, before, names) => {
     expect(pulledBefore(wfName, jobName, before)).toEqual(expect.arrayContaining([...names]));
   });
 
-  it('the scans themselves fail on a pull they cannot make (no --optional): a scan without its memory re-posts', () => {
-    for (const [wfName, jobName] of [['light-scan.yml', 'scan'], ['hourly-scan.yml', 'scan'], ['telegram-notify.yml', 'notify']] as const) {
-      const pulls = (wfYaml(wfName).jobs[jobName].steps ?? []).filter((s) => stateBranchCalls(s.run ?? '').some((c) => c.mode === 'pull'));
+  it('the scans themselves fail on a pull of their own branch they cannot make (no --optional): a scan without its memory re-posts', () => {
+    for (const [wfName, jobName, own] of [['light-scan.yml', 'scan', 'light-scan'], ['hourly-scan.yml', 'scan', 'hourly-scan'], ['telegram-notify.yml', 'notify', 'telegram']] as const) {
+      const pulls = (wfYaml(wfName).jobs[jobName].steps ?? []).filter((s) => stateBranchCalls(s.run ?? '').some((c) => c.mode === 'pull' && c.names.includes(own)));
       expect(pulls, `${wfName} ${jobName}`).toHaveLength(1);
       expect(pulls[0].run, `${wfName} ${jobName}`).not.toMatch(/--optional/);
       expect(pulls[0].if, `${wfName} ${jobName}`).toBeUndefined();
+      expect((pulls[0] as Step & { ['continue-on-error']?: boolean })['continue-on-error'], `${wfName} ${jobName}`).toBeUndefined();
     }
+  });
+
+  it('every file a script reads from public/_hourly/ belongs to a state branch or stays on main on purpose', () => {
+    // A file a script reads there that no branch owns would be read from a
+    // checkout that never has it (gitignored) or from a stale copy on main.
+    const scripts = (dir: string): string[] =>
+      readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((d) =>
+        d.isDirectory() ? scripts(join(dir, d.name)) : /\.(ts|mjs|sh)$/.test(d.name) && !/\.test\.ts$/.test(d.name) ? [join(dir, d.name)] : [],
+      );
+    const named = new Set<string>();
+    for (const f of [...scripts('scripts'), ...scripts('src/lib')]) {
+      const text = readFileSync(join(ROOT, f), 'utf8');
+      for (const m of text.matchAll(/_hourly['"]?\s*,\s*['"]([\w.-]+\.json)['"]/g)) named.add(m[1]);
+      for (const m of text.matchAll(/_hourly\/([\w.-]+\.json)/g)) named.add(m[1]);
+    }
+    // On main on purpose (ADR-0005): not high-churn state. realtime-state.json
+    // is declared in hourly-types.ts and written by nothing.
+    const onMain = new Set(['today-updates.json', 'realtime-state.json']);
+    const orphan = [...named].filter((f) => !ownerOf(f) && !onMain.has(f) && !/YYYY|\*/.test(f)).sort();
+    expect(orphan).toEqual([]);
+    for (const f of ['freezer-log.json', 'telegram-sent-es.json', 'heavy-triage.json', 'gdacs.json']) expect(named.has(f), f).toBe(true);
   });
 });
 
@@ -347,6 +378,17 @@ describe('decideDispatch', () => {
     expect(GUARD_MIN_INTERVAL_MIN).toBe(HIGH_MIN_INTERVAL_MIN);
     expect(HIGH_MIN_INTERVAL_MIN).toBeGreaterThanOrEqual(60);
     expect(MAX_DISPATCHES_PER_24H).toBeLessThanOrEqual(24);
+  });
+
+  it('uses the limits the owner chose (decision HD, 2026-12-09): 60 / 180 min and 10 a day', () => {
+    expect(HIGH_MIN_INTERVAL_MIN).toBe(60);
+    expect(PENDING_MIN_INTERVAL_MIN).toBe(180);
+    expect(MAX_DISPATCHES_PER_24H).toBe(10);
+    // A moderate-only queue is triaged at 3 h, no longer held for 5.
+    expect(decideDispatch({ waiting: [MODERATE], lastHeavyScan: ago(180), runs: [], now: NOW })).toMatchObject({ dispatch: true, reason: 'pending' });
+    // Nine dispatches in a day leave room for a tenth.
+    const nine = Array.from({ length: 9 }, (_, i) => run({ event: 'workflow_dispatch', created_at: ago(70 + i * 120) }));
+    expect(decideDispatch({ waiting: [HIGH], lastHeavyScan: ago(70), runs: nine, now: NOW })).toMatchObject({ dispatch: true, reason: 'high' });
   });
 });
 

@@ -10,7 +10,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { gzipSync } from 'node:zlib';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { loadRenderers } from 'astro:container';
-import { getContainerRenderer } from '@astrojs/react';
+import { getContainerRenderer } from '@astrojs/react/container-renderer';
 import EnPage from '../../src/pages/[tracker]/index.astro';
 import EsPage from '../../src/pages/es/[tracker]/index.astro';
 import FrPage from '../../src/pages/fr/[tracker]/index.astro';
@@ -83,6 +83,20 @@ describe(`/${SLUG}/ in every locale`, () => {
     });
   }
 
+  it('lists the typed related trackers with their relation, in the page locale (ON-02)', () => {
+    const heading = { en: 'Related trackers', es: 'Trackers relacionados', fr: 'Dossiers liés', pt: 'Rastreadores relacionados' };
+    const context = { en: 'Context', es: 'Contexto', fr: 'Contexte', pt: 'Contexto' };
+    const related = loadTrackerConfig(SLUG)!.related ?? [];
+    expect(related.length).toBeGreaterThan(0);
+    for (const { locale, prefix } of ROUTES) {
+      const page = html.get(locale)!;
+      const block = /<section class="related-trackers[^>]*>[\s\S]*?<\/section>/.exec(page)?.[0] ?? '';
+      expect(block, locale).toContain(heading[locale]);
+      expect(block, locale).toContain(`href="/${prefix}peace-processes/"`);
+      expect(block, locale).toMatch(new RegExp(`data-relation="context"[^>]*>[\\s\\S]*?${context[locale]}`));
+    }
+  });
+
   it('localized routes render in their language', () => {
     expect(html.get('es')).toMatch(/<html lang="es"/);
     expect(html.get('es')).toContain('Panel de Inteligencia');
@@ -101,5 +115,45 @@ describe(`/${SLUG}/ in every locale`, () => {
         expect(html.get(locale), `${locale} #${id}`).toContain(`id="${id}"`);
       }
     }
+  });
+});
+
+// A frozen tracker (scripts/lib/freezer.ts) is still active and built, but
+// nothing updates it automatically: the header must not say ACTIVE with a
+// live dot, and the FAQ must not promise daily updates.
+describe('a frozen tracker says it is paused', () => {
+  const FROZEN_SLUG = 'fusion-energy';
+  const pages = new Map<string, string>();
+
+  beforeAll(async () => {
+    // The marker is set here, not read from the data: a real thaw must not
+    // break this test.
+    const config = { ...loadTrackerConfig(FROZEN_SLUG)!, frozen: { since: '2026-12-15', reason: 'Prune: test' } };
+    for (const { locale, prefix, Page } of ROUTES.filter(r => r.locale === 'en' || r.locale === 'es')) {
+      pages.set(locale, await container.renderToString(Page, {
+        props: { config },
+        params: { tracker: FROZEN_SLUG },
+        request: new Request(`${SITE}/${prefix}${FROZEN_SLUG}/`),
+      }));
+    }
+  }, 120_000);
+
+  it('labels the header PAUSED with the reason as tooltip, without the live dot', () => {
+    // Astro adds scoped-style attributes to every element; drop them.
+    const header = (p: string) => (/<header class="site-header"[\s\S]*?<\/header>/.exec(p)?.[0] ?? '').replace(/ data-astro-cid-\w+/g, '');
+    const en = header(pages.get('en')!);
+    expect(en).toContain('<strong>PAUSED SCIENCE</strong>');
+    expect(en).toContain('title="Automatic updates paused since 15 December 2026 because this story went quiet. They resume on their own when new reporting appears."');
+    expect(en).not.toContain('live-dot');
+    expect(header(pages.get('es')!)).toContain('<strong>EN PAUSA CIENCIA</strong>');
+    // The live tracker keeps its dot.
+    expect(header(html.get('en')!)).toContain('live-dot');
+    expect(header(html.get('en')!)).toContain('ACTIVE');
+  });
+
+  it('does not promise daily updates in the FAQ', () => {
+    const en = pages.get('en')!;
+    expect(en).not.toContain('with daily updates adding new developments');
+    expect(en).toContain('They resume on their own when new reporting appears.');
   });
 });

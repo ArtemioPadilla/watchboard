@@ -14,6 +14,7 @@ import { Resvg } from '@resvg/resvg-js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadAllTrackers } from '../lib/tracker-registry';
+import { SATORI_LEGACY_DEFAULTS } from '../lib/satori-defaults';
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -28,7 +29,7 @@ function loadFont(file: string): ArrayBuffer {
 
 type SatoriNode = Record<string, unknown>;
 function el(style: Record<string, unknown>, children: SatoriNode[] | SatoriNode | string): SatoriNode {
-  return { type: 'div', props: { style: { display: 'flex', ...style }, children } };
+  return { type: 'div', props: { style: { ...SATORI_LEGACY_DEFAULTS, ...style }, children } };
 }
 
 export const GET: APIRoute = async () => {
@@ -73,7 +74,7 @@ export const GET: APIRoute = async () => {
             { flexDirection: 'row', alignItems: 'center', gap: 12, color: '#3fb950', fontSize: 22, letterSpacing: 2 },
             [
               el({ width: 12, height: 12, borderRadius: 6, backgroundColor: '#3fb950' }, []),
-              el({}, '● MULTI-TOPIC INTELLIGENCE DASHBOARD'),
+              el({}, '● VERIFIABLE CONTEXT AFTER THE ALERT'),
             ],
           ),
           // Wordmark
@@ -84,7 +85,7 @@ export const GET: APIRoute = async () => {
           // Tagline
           el(
             { fontSize: 32, color: '#9498a8', lineHeight: 1.3, maxWidth: 920 },
-            'Sourced data, interactive maps, contested-claims tracking — across conflicts, history, science, and culture.',
+            'AI-written summaries from cited sources, a tier on every source, a public methodology.',
           ),
           // Stats row
           el(

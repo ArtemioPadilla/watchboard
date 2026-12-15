@@ -1,0 +1,89 @@
+---
+/**
+ * "Related trackers" on the dashboard: the typed `related` links of the
+ * tracker (ontology ON-02), each with what it is to this one. Renders nothing
+ * when there are none. Server-rendered, no client JS.
+ */
+import { loadAllTrackers } from '../../lib/tracker-registry';
+import { relatedLinks, type Relation } from '../../lib/related-links';
+import type { TrackerConfig } from '../../lib/tracker-config';
+import { t, trackerHref, type Locale } from '../../i18n/translations';
+
+interface Props {
+  config: TrackerConfig;
+  locale: Locale;
+  basePath: string;
+}
+
+const { config, locale, basePath } = Astro.props;
+const links = relatedLinks(config, loadAllTrackers());
+const RELATION_KEY: Record<Relation, Parameters<typeof t>[0]> = {
+  predecessor: 'related.predecessor',
+  successor: 'related.successor',
+  continuation: 'related.continuation',
+  component: 'related.component',
+  parallel: 'related.parallel',
+  context: 'related.context',
+};
+---
+{links.length > 0 && (
+  <section class="related-trackers" aria-labelledby="related-trackers-heading" data-related-count={links.length}>
+    <h2 class="related-heading" id="related-trackers-heading">{t('related.heading', locale)}</h2>
+    <ul class="related-list">
+      {links.map((l) => (
+        <li>
+          <a href={trackerHref(basePath, l.slug, locale)} class="related-link" data-relation={l.relation}>
+            <span class="related-name">{l.name}</span>
+            <span class="related-relation">{t(RELATION_KEY[l.relation], locale)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .related-trackers {
+    max-width: 900px;
+    margin: 0 auto 1.5rem;
+    padding: 0 1rem;
+  }
+  .related-heading {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin: 0 0 0.5rem;
+  }
+  .related-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .related-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    min-height: 24px;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    transition: background 0.15s;
+  }
+  .related-link:hover { background: var(--bg-card); }
+  .related-relation {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+</style>

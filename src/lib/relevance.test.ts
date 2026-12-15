@@ -1,9 +1,13 @@
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { computeRelevanceScore, sortByRelevance, sortByActivity, snapshotTime, ACTIVITY_WEIGHT, INTEREST_BONUS } from './relevance';
 
 const NOW = new Date().toISOString();
 
 describe('computeRelevanceScore', () => {
+  // Freshness decays with the wall clock; on a slow runner the few ms between
+  // NOW and the call moved the score past the 5-decimal tolerance.
+  beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(new Date(NOW)); });
+  afterEach(() => { vi.useRealTimers(); });
   it('uses the activity index for the editorial block when present', () => {
     const withActivity = computeRelevanceScore({ lastUpdated: NOW, isFollowed: false, activityScore: 100 });
     const legacyMax = computeRelevanceScore({ lastUpdated: NOW, isFollowed: false, recentEventCount: 10, avgSourceTier: 1, sectionsUpdatedCount: 5 });

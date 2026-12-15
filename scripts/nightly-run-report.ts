@@ -145,7 +145,7 @@ export function parseReported(raw: string | undefined): { reported: Reported | n
   }
   const r = ReportedSchema.safeParse(json);
   if (!r.success) {
-    const e = r.error.errors[0];
+    const e = r.error.issues[0];
     return { reported: null, error: `structured output invalid: ${e.path.join('.') || '(root)'} ${e.message}` };
   }
   return { reported: r.data };
@@ -291,7 +291,7 @@ export function summarize(raw: Array<{ name: string; json: unknown }>, expectedS
   for (const { name, json } of raw) {
     const r = ReportSchema.safeParse(json);
     if (r.success) reports.push(r.data);
-    else invalid.push(`${name}: ${r.error.errors[0].path.join('.')} ${r.error.errors[0].message}`);
+    else invalid.push(`${name}: ${r.error.issues[0].path.join('.')} ${r.error.issues[0].message}`);
   }
   reports.sort((a, b) => a.slug.localeCompare(b.slug));
   const have = new Set(reports.map((r) => r.slug));

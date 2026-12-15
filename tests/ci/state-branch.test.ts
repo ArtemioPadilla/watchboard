@@ -42,11 +42,13 @@ function setup(): Repo {
   w('alerts.json', '{"generated":"t0"}\n');
   w('heavy-state.json', '{"lastHeavyScan":"t0"}\n');
   w('telegram-sent.json', '{"entries":[]}\n');
+  w('telegram-sent-es.json', '{"entries":["es"]}\n');
+  w('freezer-log.json', '{"version":1,"entries":[]}\n');
   w('today-updates.json', '{}\n'); // not scan state under ADR-0005: stays on main
   writeFileSync(join(seed, 'README'), 'x\n');
   git(seed, 'add', '.'); git(seed, 'commit', '-qm', 'base'); git(seed, 'push', '-q', 'origin', 'main');
   const lastWithFiles = git(seed, 'rev-parse', 'HEAD');
-  git(seed, 'rm', '-q', '--cached', ...['state.json', 'pending-candidates.json', 'triage-log.json', 'triage-log-2026-W48.json', 'alerts.json', 'heavy-state.json', 'telegram-sent.json'].map((f) => `${STATE_DIR}/${f}`));
+  git(seed, 'rm', '-q', '--cached', ...['state.json', 'pending-candidates.json', 'triage-log.json', 'triage-log-2026-W48.json', 'alerts.json', 'freezer-log.json', 'heavy-state.json', 'telegram-sent.json', 'telegram-sent-es.json'].map((f) => `${STATE_DIR}/${f}`));
   git(seed, 'commit', '-qm', 'ADR-0005: state leaves main'); git(seed, 'push', '-q', 'origin', 'main');
   const removal = git(seed, 'rev-parse', 'HEAD');
   return { root, origin, seed, lastWithFiles, removal };
@@ -88,7 +90,7 @@ const branchFile = (r: Repo, b: string, f: string) => git(r.origin, 'show', `ref
 
 describe('STATE_BRANCHES (the ADR-0005 table)', () => {
   it('gives every scan state file exactly one branch, and that branch one workflow', () => {
-    const files = ['state.json', 'pending-candidates.json', 'triage-log.json', 'triage-log-2026-W50.json', 'alerts.json', 'gdacs.json', 'heavy-state.json', 'heavy-triage.json', 'telegram-sent.json'];
+    const files = ['state.json', 'pending-candidates.json', 'triage-log.json', 'triage-log-2026-W50.json', 'alerts.json', 'gdacs.json', 'freezer-log.json', 'heavy-state.json', 'heavy-triage.json', 'telegram-sent.json', 'telegram-sent-es.json'];
     const owners = files.map((f) => {
       const all = (Object.keys(STATE_BRANCHES) as StateName[]).filter((n) => (STATE_BRANCHES[n].patterns as readonly RegExp[]).some((p) => p.test(f)));
       expect(all, f).toHaveLength(1);
@@ -97,12 +99,14 @@ describe('STATE_BRANCHES (the ADR-0005 table)', () => {
     expect(Object.fromEntries(owners)).toEqual({
       'state.json': 'light-scan', 'pending-candidates.json': 'light-scan', 'triage-log.json': 'light-scan',
       'triage-log-2026-W50.json': 'light-scan', 'alerts.json': 'light-scan', 'gdacs.json': 'light-scan',
-      'heavy-state.json': 'hourly-scan', 'heavy-triage.json': 'hourly-scan', 'telegram-sent.json': 'telegram',
+      'freezer-log.json': 'light-scan',
+      'heavy-state.json': 'hourly-scan', 'heavy-triage.json': 'hourly-scan',
+      'telegram-sent.json': 'telegram', 'telegram-sent-es.json': 'telegram',
     });
     expect(Object.values(STATE_BRANCHES).map((b) => [b.branch, b.workflow])).toEqual([
       ['state/light-scan', 'light-scan.yml'], ['state/hourly-scan', 'hourly-scan.yml'], ['state/telegram', 'telegram-notify.yml'],
     ]);
-    for (const f of ['today-updates.json', 'realtime-state.json', 'archive', 'triage-log-latest.json']) expect(ownerOf(f), f).toBeUndefined();
+    for (const f of ['today-updates.json', 'realtime-state.json', 'archive', 'triage-log-latest.json', 'telegram-sent-fr.json', 'freezer-log-old.json']) expect(ownerOf(f), f).toBeUndefined();
   });
 });
 
@@ -126,7 +130,7 @@ describe('state-branch.ts', () => {
     write(job, 'state.json', '{"alerted":["a","b"]}\n');
     write(job, 'alerts.json', '{"generated":"t1"}\n');
     expect(await push(h.deps, 'light-scan', { require: ['pending-candidates.json'], changed: ['alerts.json'] })).toBe(0);
-    expect(branchFiles(r, 'state/light-scan')).toEqual(['alerts.json', 'pending-candidates.json', 'state.json', 'triage-log-2026-W48.json', 'triage-log.json']);
+    expect(branchFiles(r, 'state/light-scan')).toEqual(['alerts.json', 'freezer-log.json', 'pending-candidates.json', 'state.json', 'triage-log-2026-W48.json', 'triage-log.json']);
     expect(branchFile(r, 'state/light-scan', 'state.json')).toBe('{"alerted":["a","b"]}');
     expect(git(r.origin, 'rev-list', '--count', 'refs/heads/state/light-scan')).toBe('1');
     // main is untouched: nothing of the state lands there.
@@ -267,6 +271,43 @@ describe('state-branch.ts', () => {
     await pull(h.deps, 'telegram');
     expect(existsSync(join(job, STATE_DIR, 'telegram-sent.json'))).toBe(false);
     expect(h.logs.join('\n')).toMatch(/starting with no telegram state/);
+  });
+
+  it('telegram: seeds and pushes both sent logs, English and Spanish (#614)', async () => {
+    const job = clone(r, 'job', true);
+    const h = harness(r, job);
+    await pull(h.deps, 'telegram');
+    expect(read(job, 'telegram-sent.json')).toBe('{"entries":[]}\n');
+    expect(read(job, 'telegram-sent-es.json')).toBe('{"entries":["es"]}\n');
+    write(job, 'telegram-sent-es.json', '{"entries":["es","es2"]}\n');
+    expect(await push(h.deps, 'telegram', { changed: ['telegram-sent-es.json'] })).toBe(0);
+    expect(branchFiles(r, 'state/telegram')).toEqual(['telegram-sent-es.json', 'telegram-sent.json']);
+    expect(branchFile(r, 'state/telegram', 'telegram-sent-es.json')).toBe('{"entries":["es","es2"]}');
+  });
+
+  it("seeds from main's tip while main still has the files, not from the commit that last touched the marker", async () => {
+    // Before the merge: a Spanish-only run rewrote telegram-sent-es.json after
+    // the last change to telegram-sent.json. The commits API (path = the
+    // marker) answers with that older commit; seeding from it would bring
+    // back a sent log without the latest Spanish posts, and re-post them.
+    const pre = join(r.root, 'pre');
+    git(r.root, 'init', '-q', '--bare', '-b', 'main', pre);
+    git(pre, 'config', 'uploadpack.allowAnySHA1InWant', 'true');
+    const w = clone({ ...r, origin: pre }, 'pre-work');
+    write(w, 'telegram-sent.json', '{"entries":["en"]}\n');
+    write(w, 'telegram-sent-es.json', '{"entries":["es1"]}\n');
+    git(w, 'add', '.'); git(w, 'commit', '-qm', 'both'); git(w, 'push', '-q', 'origin', 'main');
+    const touchedMarker = git(w, 'rev-parse', 'HEAD');
+    write(w, 'telegram-sent-es.json', '{"entries":["es1","es2"]}\n');
+    git(w, 'add', '.'); git(w, 'commit', '-qm', 'spanish only'); git(w, 'push', '-q', 'origin', 'main');
+
+    const job = clone({ ...r, origin: pre }, 'pre-job', true);
+    const h = harness(r, job);
+    h.deps.fetch = (async () => new Response(JSON.stringify([{ sha: touchedMarker, parents: [] }]), { status: 200 })) as unknown as typeof fetch;
+    await pull(h.deps, 'telegram');
+    expect(read(job, 'telegram-sent-es.json')).toBe('{"entries":["es1","es2"]}\n');
+    expect(read(job, 'telegram-sent.json')).toBe('{"entries":["en"]}\n');
+    expect(readLease(h.deps, 'telegram')).toBe('');
   });
 
   it('CLI: rejects unknown names and a push of two branches at once', async () => {

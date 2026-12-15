@@ -59,14 +59,19 @@
   {
     "id": "brent-crude-price",
     "label": "Brent Crude Price",
-    "value": "$94/bbl",
+    "value": "$89.70/bbl",
     "color": "amber",
-    "source": "Trading Economics",
+    "source": "Nation Thailand (Brent settle), Dec 9, 2026",
     "contested": false,
-    "delta": "+1",
-    "deltaNote": "Peaked near $100/bbl on Jul 23 after the Saudi tanker strikes, eased to ~$89 by mid-August, then climbed to a one-month high near $94 by Sep 1 — driven by the broader run of Middle East strikes (Yemen-Saudi and the wider Iran war) rather than any single new Yemen incident.",
-    "trend": "up",
-    "lastUpdated": "2026-09-01T00:00:00.000Z"
+    "delta": "-1.05",
+    "deltaNote": "Settled at $89.70 on Dec 9, a two-week low, as US crude stocks rose 2.4M barrels and the dollar firmed; Brent had risen 1% to $90.75 on Dec 8 after a drone hit a gas facility in Khamis Mushait.",
+    "trend": "down",
+    "lastUpdated": "2026-12-12",
+    "deltaDetail": {
+      "value": -1.05,
+      "direction": "down",
+      "period": "24h"
+    }
   },
   {
     "id": "red-sea-coalition-members",
@@ -198,6 +203,9 @@
     },
     "trend": "up",
     "lastUpdated": "2026-09-26T00:00:00.000Z",
-    "dayCounter": { "from": "2026-07-13", "mode": "daysSince" }
+    "dayCounter": {
+      "from": "2026-07-13",
+      "mode": "daysSince"
+    }
   }
 ]

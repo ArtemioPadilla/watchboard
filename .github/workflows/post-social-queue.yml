@@ -2,8 +2,17 @@ name: Post Social Queue
 
 on:
   schedule:
-    - cron: '0 8,13,18,22 * * *'
+    # Hourly 07:13-23:13 UTC: bluesky-post.ts spaces queue posts at least
+    # 45 min apart and posts one per run, so four slots a day capped Bluesky
+    # at about four queue posts (fewer with the runs GitHub skips) and the
+    # rest expired after 26 h. Minute 13 keeps clear of the :00 rush.
+    - cron: '13 7-23 * * *'
   workflow_dispatch:
+    inputs:
+      x_preview:
+        description: 'Only preview X: print what X would post today under X_AUTO_MODE=rules and why the rest is skipped. Posts nothing (Bluesky included), writes nothing.'
+        type: boolean
+        default: false
   push:
     paths:
       - '.github/workflows/post-social-queue.yml'
@@ -20,7 +29,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    if: github.event_name != 'push'
+    if: github.event_name != 'push' && inputs.x_preview != true
     timeout-minutes: 5
     steps:
       # ref: main, not the run's SHA: a re-run reuses GITHUB_SHA and would not
@@ -42,16 +51,30 @@ jobs:
           BLUESKY_PASSWORD: ${{ secrets.BLUESKY_PASSWORD }}
         run: npx tsx scripts/bluesky-post.ts
 
-      # X, staged restart after the April 2026 suspension (#235).
-      #   - Off until the repository variable X_POSTING_ENABLED is 'true'.
-      #   - Even then, only entries a human approved in /social/ are posted.
-      #     Set X_ALLOW_AUTO_APPROVED to 'true' once a week of output reads well.
-      #   - Languages come from social-config.json (en, es).
+      # The SEPARATE Spanish Bluesky account (2026-12-15): only `lang: es`
+      # entries, which the nightly drafts only while this account exists.
+      # Without the secrets: a warning, nothing read or written. The English
+      # step above never posts Spanish, and this one never posts English.
+      - name: Post due items from queue to the Spanish Bluesky account
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_HANDLE_ES: ${{ secrets.BLUESKY_HANDLE_ES }}
+          BLUESKY_PASSWORD_ES: ${{ secrets.BLUESKY_PASSWORD_ES }}
+        run: npx tsx scripts/bluesky-post.ts --account es
+
+      # X (scripts/post-social-queue.ts, rules in scripts/lib/x-rules.ts).
+      #   - Off until the repository variable X_POSTING_ENABLED is 'true'
+      #     (checked here and again by the script).
+      #   - Always: entries a human approved in /social/.
+      #   - X_AUTO_MODE=rules: also the judge's approvals under X's own rules —
+      #     digest, data_viz, contested, cross_tracker (never breaking), English,
+      #     text only, no repeats, at most 3 a UTC day, 3 h apart, best-ranked
+      #     first, within budget.json. Unset or 'off' = human approvals only.
+      #   - X_ALLOW_AUTO_APPROVED is retired (the script warns if it is set).
       # Both posters share the queue; scripts/lib/social-due.ts keeps per-platform
-      # state so Bluesky posting first does not starve X or vice versa.
-      # Both read yesterday's queue as well as today's and post anything up to
-      # 26 h overdue (CATCH_UP_MS): GitHub skips about half of these crons, and
-      # a slot it skipped used to be lost at midnight.
+      # state so Bluesky posting first does not starve X or vice versa. Both read
+      # yesterday's queue as well as today's (26 h catch-up, CATCH_UP_MS).
+      # Preview without posting: dispatch this workflow with x_preview.
       - name: Post due items from queue to X
         if: vars.X_POSTING_ENABLED == 'true'
         env:
@@ -59,7 +82,8 @@ jobs:
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
-          X_ALLOW_AUTO_APPROVED: ${{ vars.X_ALLOW_AUTO_APPROVED }}
+          X_POSTING_ENABLED: ${{ vars.X_POSTING_ENABLED }}
+          X_AUTO_MODE: ${{ vars.X_AUTO_MODE }}
         run: npx tsx scripts/post-social-queue.ts
 
       # After both posters, before the commit that stages public/_social/.
@@ -75,6 +99,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          # Off (anything but 'true') = announce nothing; the queue stays as the
+          # X proposal history (decision D2, 2026-12-09).
+          X_POSTING_ENABLED: ${{ vars.X_POSTING_ENABLED }}
         run: npx tsx scripts/notify-social-proposals.ts
 
       - name: Commit and push
@@ -104,3 +131,40 @@ jobs:
           # (TELEGRAM_ALERT_CHAT_ID only) so the record is landed by hand.
           PUSH_STATE_DETAIL="social queue/history/budget $(date -u +%F): Bluesky entries are re-found by the own-feed dedupe (48 h); X entries are not, so check the X account before any re-run" \
             bash scripts/ci/push-state.sh social-queue 5
+
+  # Read-only preview of the X poster (workflow_dispatch with x_preview):
+  # what X would post at this and every remaining hourly run today with
+  # X_AUTO_MODE=rules, and why each other candidate is skipped. No secrets,
+  # no X client, no commit.
+  x-preview:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' && inputs.x_preview == true
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Preview what X would post today (dry run)
+        env:
+          X_POSTING_ENABLED: ${{ vars.X_POSTING_ENABLED }}
+          X_AUTO_MODE: ${{ vars.X_AUTO_MODE }}
+        run: |
+          set -o pipefail
+          npx tsx scripts/post-social-queue.ts --dry-run --mode rules | tee /tmp/x-preview.txt
+          {
+            echo '### X preview (dry run, X_AUTO_MODE=rules)'
+            echo '```'
+            cat /tmp/x-preview.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

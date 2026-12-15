@@ -1,10 +1,13 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import {
   EMPTY_STATE,
   TELEGRAM_MAX_CHARS,
   composeProposalMessage,
   describeProposal,
   markNotified,
+  proposalAnnouncement,
   pruneNotified,
   resolveAlertTarget,
   selectProposals,
@@ -55,6 +58,21 @@ describe('selectProposals', () => {
   it('keeps the queue order, so the message reads in publish order', () => {
     const queue = [entry({ id: 'late', publishAt: '2026-10-17T22:00:00Z' }), entry({ id: 'early', publishAt: '2026-10-17T08:00:00Z' })];
     expect(selectProposals(queue, EMPTY_STATE).map(e => e.id)).toEqual(['late', 'early']);
+  });
+});
+
+describe('selectProposals after publishing by rules (2026-12-15)', () => {
+  it('still offers X the rule-approved types (they used to wait in review), and never a dropped entry', () => {
+    const base = { type: 'contested', voice: 'analyst', tracker: 't', lang: 'en', text: 'x', hashtags: [], link: 'https://watchboard.dev/t/', image: null, memegenUrl: null, publishAt: '2026-12-08T08:00:00Z', estimatedCost: 0, judge: { score: 1, verdict: 'PUBLISH', comment: '', factChecks: [], method: 'rules' }, threadTweets: null, tweetId: null, postedAt: null };
+    const q = [
+      { ...base, id: 'rules', status: 'auto_approved', approval: 'rules' },
+      { ...base, id: 'rules-on-bsky', status: 'posted', approval: 'rules', postedTo: { bluesky: { id: 'a', at: 'z' } } },
+      { ...base, id: 'rules-on-x', status: 'posted', approval: 'rules', postedTo: { x: { id: 'a', at: 'z' } } },
+      { ...base, id: 'dropped', status: 'dropped', dropReason: 'judge: …' },
+      { ...base, id: 'auto', type: 'digest', status: 'auto_approved' },
+    ] as unknown as QueueEntry[];
+    expect(selectProposals(q, EMPTY_STATE).map((e) => e.id)).toEqual(['rules', 'rules-on-bsky']);
+    expect(waitingLabel(q[0].status, q[0])).toBe('approved by rules for Bluesky; X needs a human');
   });
 });
 
@@ -201,5 +219,39 @@ describe('resolveAlertTarget', () => {
 
   it('still sends when only the channel id is absent', () => {
     expect(resolveAlertTarget({ botToken: 't', alertChatId: '-100ops', channelId: undefined }).kind).toBe('send');
+  });
+});
+
+// Owner decision D2 (2026-12-09): X is off; proposals are still generated and
+// judged as history, but the ops chat stops hearing about them.
+describe('proposalAnnouncement', () => {
+  it('announces only while X_POSTING_ENABLED is exactly "true", like the poster gate', () => {
+    expect(proposalAnnouncement('true').announce).toBe(true);
+    for (const v of ['false', '', undefined, 'TRUE', '1', 'yes']) {
+      expect(proposalAnnouncement(v).announce, String(v)).toBe(false);
+    }
+  });
+
+  it('says why, naming the variable and that the queue is kept', () => {
+    expect(proposalAnnouncement('false').reason).toMatch(/X_POSTING_ENABLED=false.*stay in the queue as history/);
+    expect(proposalAnnouncement(undefined).reason).toContain('X_POSTING_ENABLED=unset');
+  });
+});
+
+describe('workflows that run the notifier', () => {
+  it('pass X_POSTING_ENABLED from the repo variable, so "off" reaches the script', () => {
+    for (const f of ['update-data.yml', 'post-social-queue.yml']) {
+      const src = readFileSync(join('.github/workflows', f), 'utf8');
+      const step = src.split(/\n\s+- name: /).find((s) => s.includes('npx tsx scripts/notify-social-proposals.ts'));
+      expect(step, f).toBeTruthy();
+      expect(step, f).toContain('X_POSTING_ENABLED: ${{ vars.X_POSTING_ENABLED }}');
+    }
+  });
+
+  it('keeps generating and judging the queue whatever X_POSTING_ENABLED says (the history)', () => {
+    const src = readFileSync('.github/workflows/update-data.yml', 'utf8');
+    const gen = src.split(/\n\s+- name: /).filter((s) => s.includes('generate-social-queue.ts'));
+    expect(gen.length).toBeGreaterThan(0);
+    for (const s of gen) expect(s).not.toContain('X_POSTING_ENABLED');
   });
 });

@@ -33,6 +33,8 @@ export interface TrackerConfig {
   region?: string;
   country?: string;
   tags?: string[];
+  /** Topic vocabulary ids (ontology/topics.json). */
+  topics?: string[];
   series?: string;
 }
 
@@ -83,9 +85,53 @@ export interface TimelineEvent {
   year: string;
   title: string;
   type: string;
+  /**
+   * `type` normalised to the fixed vocabulary in ontology/event-types.json
+   * (ON-01): `other` when the raw text has no alias yet. Absent only when the
+   * repository has no vocabulary file.
+   */
+  typeId?: string;
   detail: string;
   sources: Array<{ name: string; tier: number; url?: string; pole?: string }>;
   media?: Array<{ type: string; url: string; caption?: string; source?: string }>;
+}
+
+// ── Event-type vocabulary (ON-01) ──
+
+/**
+ * Same normalisation as `normalizeRawType` in src/lib/ontology/event-types.ts
+ * (lowercase, trimmed, single spaces). Duplicated because this package is
+ * built on its own (rootDir "."); lib.test.ts and the root
+ * event-types.test.ts assert the same cases against each copy.
+ */
+export function normalizeRawType(raw: string): string {
+  return raw.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+/** raw type → vocabulary id, from ontology/event-types.json; null when the file is missing or unreadable. */
+export function loadEventTypeResolver(repoRoot: string): ((rawType: unknown) => string) | null {
+  const file = join(repoRoot, "ontology", "event-types.json");
+  if (!existsSync(file)) return null;
+  let vocab: { types?: Array<{ id?: unknown }>; groups?: Array<{ id?: unknown }>; aliases?: Record<string, unknown> };
+  try {
+    vocab = JSON.parse(readFileSync(file, "utf-8"));
+  } catch {
+    return null;
+  }
+  const idsOf = (list: Array<{ id?: unknown }> | undefined) =>
+    new Set((list ?? []).map((t) => t?.id).filter((id): id is string => typeof id === "string"));
+  // An alias may point at a type (`diplomacy.talks`) or a whole group (`diplomacy`);
+  // only a type id written as the raw text maps to itself, as in src/lib.
+  const typeIds = idsOf(vocab.types);
+  const targets = new Set([...typeIds, ...idsOf(vocab.groups)]);
+  const aliases = vocab.aliases ?? {};
+  return (rawType) => {
+    if (typeof rawType !== "string") return "other";
+    const key = normalizeRawType(rawType);
+    const alias = Object.hasOwn(aliases, key) ? aliases[key] : undefined;
+    if (typeof alias === "string" && targets.has(alias)) return alias;
+    return typeIds.has(key) ? key : "other";
+  };
 }
 
 // ── Repository root ──
@@ -169,6 +215,7 @@ export function isSafeSlug(slug: string): boolean {
 
 export function createStore(repoRoot: string, onParseError?: ParseErrorReporter) {
   const trackersDir = join(repoRoot, "trackers");
+  const typeIdOf = loadEventTypeResolver(repoRoot);
 
   function readJsonFile<T>(filePath: string): T | undefined {
     if (!existsSync(filePath)) return undefined;
@@ -232,7 +279,10 @@ export function createStore(repoRoot: string, onParseError?: ParseErrorReporter)
   function readPartition(p: { day: string; file: string }): TimelineEvent[] {
     const value = readJsonFile<unknown>(p.file);
     if (!Array.isArray(value)) return [];
-    return (value as TimelineEvent[]).map((evt) => (evt.date ? evt : { ...evt, date: p.day }));
+    return (value as TimelineEvent[]).map((evt) => {
+      const withDate = evt.date ? evt : { ...evt, date: p.day };
+      return typeIdOf ? { ...withDate, typeId: typeIdOf(evt.type) } : withDate;
+    });
   }
 
   function loadTrackerEvents(slug: string, limit: number = DEFAULT_EVENT_LIMIT): TimelineEvent[] {
@@ -326,6 +376,22 @@ export function createStore(repoRoot: string, onParseError?: ParseErrorReporter)
 export type Store = ReturnType<typeof createStore>;
 
 // ── Response shaping ──
+
+/**
+ * The trackers list_trackers returns: never drafts, then the optional exact
+ * filters. `topic` matches one id of the topic vocabulary
+ * (ontology/topics.json), e.g. "nuclear-weapons".
+ */
+export function filterTrackers(
+  configs: TrackerConfig[],
+  filter: { domain?: string; status?: string; topic?: string },
+): TrackerConfig[] {
+  return configs
+    .filter((t) => t.status !== "draft")
+    .filter((t) => !filter.domain || t.domain === filter.domain)
+    .filter((t) => !filter.status || t.status === filter.status)
+    .filter((t) => !filter.topic || (Array.isArray(t.topics) && t.topics.includes(filter.topic)));
+}
 
 /**
  * Serialise a list inside an envelope, dropping whole items from the end

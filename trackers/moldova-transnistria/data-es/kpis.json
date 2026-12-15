@@ -1,0 +1,161 @@
+[
+  {
+    "id": "kpi-transnistria-russian-citizens",
+    "label": "Residentes de Transnistria elegibles bajo el decreto de pasaportización",
+    "value": "~220,000",
+    "color": "red",
+    "source": "Sergei Shoigu statement (Apr 2026); Putin decree, May 15, 2026",
+    "contested": true,
+    "contestNote": "La cifra es una estimación de Moscú; no hay verificación independiente pública de la población elegible. Menos de 40 % tenía antes la ciudadanía rusa.",
+    "trend": "up",
+    "lastUpdated": "2026-08-20T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-drone-incidents-9days",
+    "label": "Violaciones del espacio aéreo moldavo (desde el 9 de ago. de 2026)",
+    "value": "23",
+    "color": "red",
+    "source": "Moldovan Army Air Operations Service / Moldova1 / Ukrinform / Anadolu Agency / Moldpres",
+    "contested": false,
+    "trend": "up",
+    "delta": "+4 since Sep 24 — a second Geran-4 loitering munition was recovered near Cotiujeni, Briceni district, and a drone reportedly exploded near a cannery in Camenca, Transnistria, rounding out the four incursions reported that morning; a brief two-minute crossing near Novokotovsk, Transnistria followed on Sep 26, along with drone fragments found near Volintiri, Ștefan Vodă district the same evening",
+    "deltaDetail": {
+      "value": 4,
+      "direction": "up",
+      "period": "since Sep 24"
+    },
+    "lastUpdated": "2026-09-27T14:00:00.000Z"
+  },
+  {
+    "id": "kpi-border-crossings-struck",
+    "label": "Cruces fronterizos Ucrania-Moldavia atacados (3 semanas)",
+    "value": "4",
+    "color": "red",
+    "source": "Ukraine State Border Guard Service / Al Jazeera / Kyiv Independent",
+    "contested": false,
+    "trend": "up",
+    "delta": "Reni (Aug 20), Tabachi-Mirne (Aug 21), Vynohradivka (Aug 25), Starokozache (Sep 9) — first with fatalities: 2 killed, 3 injured",
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Aug 25"
+    },
+    "lastUpdated": "2026-09-09T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-romania-drones-downed-2026",
+    "label": "Drones derribados sobre Rumania (total de 2026)",
+    "value": "4",
+    "color": "amber",
+    "source": "Romanian Ministry of National Defence",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-08-20T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-ogrf-troop-strength",
+    "label": "Efectivos del OGRF en Transnistria",
+    "value": "~1,500",
+    "color": "amber",
+    "source": "Operational Group of Russian Forces order of battle estimates",
+    "contested": true,
+    "contestNote": "El núcleo es de 70-100 oficiales rusos; el resto es personal transnistrio reclutado localmente: la composición se disputa entre los planteamientos de Moldavia y de Rusia.",
+    "trend": "stable",
+    "lastUpdated": "2026-08-20T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-cobasna-depot-tonnage",
+    "label": "Reservas del depósito de municiones de Cobasna",
+    "value": "~19,000-22,000 tonnes",
+    "color": "amber",
+    "source": "Balkan Insight / regional security analysts",
+    "contested": true,
+    "contestNote": "Sin inspección independiente reciente; las estimaciones varían según la fuente.",
+    "trend": "stable",
+    "lastUpdated": "2026-08-20T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-eu-clusters-opened",
+    "label": "Clústeres de negociación de adhesión a la UE abiertos",
+    "value": "2 of 6",
+    "color": "green",
+    "source": "Council of the European Union",
+    "contested": false,
+    "trend": "stable",
+    "delta": "Sep 9: Hungary did not extend its Ukraine veto to Moldova's cluster 3, opening a possible procedural path to decouple the two tracks; no formal cluster-opening ceremony confirmed yet, and Ukraine's parallel cluster remains blocked",
+    "lastUpdated": "2026-09-10T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-pas-election-margin",
+    "label": "Mayoría parlamentaria del PAS (elección de sep. de 2025)",
+    "value": "50.2% / 55 seats",
+    "color": "green",
+    "source": "OSW Centre for Eastern Studies",
+    "contested": true,
+    "contestNote": "Resultado certificado por la CEC de Moldavia; el líder del Bloque Patriótico, Igor Dodon, disputa su legitimidad sin respaldo de observadores internacionales.",
+    "trend": "stable",
+    "lastUpdated": "2026-08-20T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-electricity-cuciurgan-share",
+    "label": "Electricidad de Moldavia proveniente de Cuciurgan (MGRES)",
+    "value": "~70%",
+    "color": "amber",
+    "source": "Ministry of Energy of Moldova",
+    "contested": false,
+    "trend": "down",
+    "deltaNote": "En descenso a medida que entra en operación la nueva interconexión con Rumania",
+    "lastUpdated": "2026-08-20T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-duma-polling-stations-disputed",
+    "label": "Centros de votación para las elecciones a la Duma rusa abiertos en Transnistria (frente a los autorizados por Moldavia)",
+    "value": "17 opened / 1 authorised",
+    "color": "red",
+    "source": "Vadim Krasnoselsky via Ukrinform / Moldovan Ministry of Foreign Affairs",
+    "contested": true,
+    "contestNote": "Moldavia ha autorizado solo el centro de votación de la Embajada de Rusia en Chisinau; Rusia y las autoridades de Transnistria abrieron 17 centros adicionales (15 direcciones divulgadas) en 8 ciudades sin el consentimiento de Chisinau para las elecciones a la Duma Estatal del 18 al 20 de sep.",
+    "trend": "up",
+    "delta": "Voting closed Sep 20 after more than 21,000 people voted by midday; Romania's Foreign Ministry formally condemned the vote on Sep 19 as a violation of Moldovan sovereignty, while Russian MFA spokeswoman Maria Zakharova told Chisinau to stop actions 'against democracy, international law and common sense'. Final official turnout not yet published.",
+    "lastUpdated": "2026-09-20T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-citizenship-applications-filed",
+    "label": "Solicitudes de ciudadanía rusa presentadas (total de 3 meses)",
+    "value": "60,000+",
+    "color": "red",
+    "source": "Vadim Krasnoselsky via Izvestia, reported by Meduza, Aug 10, 2026",
+    "contested": true,
+    "contestNote": "Cifra autorreportada por la dirigencia de Transnistria; no se han publicado datos consulares rusos independientes.",
+    "trend": "up",
+    "lastUpdated": "2026-08-21T15:01:34.000Z"
+  },
+  {
+    "id": "kpi-drone-incursions-2026-official-tally",
+    "label": "Incursiones de drones rusos en el espacio aéreo moldavo (conteo oficial de 2026)",
+    "value": "39",
+    "color": "red",
+    "source": "President Maia Sandu, after National Security Council meeting, Sep 21-22, 2026",
+    "contested": false,
+    "trend": "up",
+    "delta": "vs. 17 incursions in all of 2025 — more than double in under 9 months",
+    "deltaDetail": {
+      "value": 22,
+      "direction": "up",
+      "period": "vs. full year 2025"
+    },
+    "deltaNote": "Un conteo más acotado específico de drones (STRATCOM/Sandu); el conteo más amplio del Ministerio de Defensa del 24 de sep. de todos los tipos de violación del espacio aéreo (véase kpi-defense-ministry-2026-airspace-tally) no es directamente comparable",
+    "lastUpdated": "2026-09-26T14:00:00.000Z"
+  },
+  {
+    "id": "kpi-defense-ministry-2026-airspace-tally",
+    "label": "Violaciones no autorizadas del espacio aéreo, todos los tipos (conteo de 2026 del Ministerio de Defensa)",
+    "value": "44",
+    "color": "red",
+    "source": "Moldovan Ministry of National Defence, Sep 24, 2026",
+    "contested": false,
+    "trend": "up",
+    "delta": "81 total violations recorded since 2022 across drones, missiles and other aircraft; more than 10 instances have forced Moldova to close airspace to protect civil aviation",
+    "lastUpdated": "2026-09-27T14:00:00.000Z"
+  }
+]

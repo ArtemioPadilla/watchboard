@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
+import { ownerOf } from '../../scripts/ci/state-branch';
 
 // P-12 (review 2026-12): telegram-notify.yml ran green 74 times from 9 Aug
 // without sending anything, because its only input, today-updates.json, was
@@ -73,5 +74,41 @@ describe('telegram-notify.yml publishes once and fails loudly', () => {
     expect(gate).toBeGreaterThan(commit);
     expect(all[gate]).toContain("steps.send.outcome == 'failure'");
     expect(all[gate]).toMatch(/exit 1/);
+  });
+});
+
+// 2026-12-15: the SEPARATE Spanish channels are wired, and off until their secrets exist.
+describe('Spanish channels wiring', () => {
+  const read = (f: string) => readFileSync(`.github/workflows/${f}`, 'utf8');
+
+  it('telegram-notify passes the Spanish channel and commits its own sent log', () => {
+    expect(step('Post hourly tracker updates')).toContain('TELEGRAM_CHANNEL_ID_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES }}');
+    // Its own sent log rides on state/telegram with the English one (ADR-0005).
+    expect(ownerOf('telegram-sent-es.json')).toBe('telegram');
+    expect(step('Commit sent log')).toContain('public/_hourly/telegram-sent-es.json');
+    expect(step('Commit sent log')).toContain('npx tsx scripts/ci/state-branch.ts push telegram');
+  });
+
+  it('the hourly act agent is asked for a Spanish sentence only while the Spanish channel exists, in the same call', () => {
+    const wf = read('hourly-scan.yml');
+    expect(wf).toContain("HAS_ES_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL_ID_ES != '' }}");
+    expect(wf).toMatch(/\$\{\{ steps\.es\.outputs\.ask == 'true' && 'When you wrote or updated an event, also return `summaryEs`/);
+    const schema = wf.match(/--json-schema '([^']+)'/)![1];
+    const parsed = JSON.parse(schema);
+    expect(parsed.properties.summaryEs).toEqual({ type: 'string' });
+    expect(parsed.required).not.toContain('summaryEs');
+    expect(readFileSync('scripts/ci/write-breaking-digest.ts', 'utf8')).toContain('checkSpanishSummary(structured.summaryEs');
+  });
+
+  it('light scan, social queue and nightly read the Spanish secrets; the English steps keep the English ones', () => {
+    const ls = read('light-scan.yml');
+    for (const k of ['TELEGRAM_CHANNEL_ID_ES', 'BLUESKY_HANDLE_ES', 'BLUESKY_PASSWORD_ES']) expect(ls).toContain(`${k}: `);
+    const psq = read('post-social-queue.yml');
+    expect(psq).toContain('npx tsx scripts/bluesky-post.ts --account es');
+    expect(psq).toMatch(/- name: Post due items from queue to Bluesky\n[\s\S]*?run: npx tsx scripts\/bluesky-post\.ts\n/);
+    const nightly = read('update-data.yml');
+    expect((nightly.match(/SOCIAL_ES_ENABLED: \$\{\{ secrets\.BLUESKY_HANDLE_ES != '' && secrets\.BLUESKY_PASSWORD_ES != '' \}\}/g) ?? []).length).toBe(2);
+    // The password itself never reaches the nightly.
+    expect(nightly).not.toMatch(/BLUESKY_PASSWORD_ES: \$\{\{/);
   });
 });

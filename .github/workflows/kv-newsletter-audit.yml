@@ -1,0 +1,51 @@
+name: KV newsletter audit
+
+# Read-only count of the retired newsletter's records in the Worker KV
+# (PUSH_SUBSCRIPTIONS, prefix `newsletter:`). The owner kept them (decision K1,
+# review 2026-12); docs/proposals/newsletter.md needs to know how many there
+# are and since when before any of them is asked to re-confirm.
+#
+# Reports to the step summary: number of keys, first and last `subscribedAt`,
+# the names of the stored fields and a per-month count. It never prints an
+# email address or a key (scripts/ci/kv-newsletter-audit.ts refuses to emit
+# anything shaped like either; tests/ci/kv-newsletter-audit.test.ts).
+# It reads nothing else and changes nothing.
+#
+# Needs CLOUDFLARE_API_TOKEN (Workers KV Storage: Read or Edit — the "Edit
+# Cloudflare Workers" token used by deploy-worker.yml has it) and
+# CLOUDFLARE_ACCOUNT_ID. Without both it warns and reads nothing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      by_month:
+        description: 'Include the per-month sign-up table'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kv-newsletter-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Count newsletter records (aggregates only)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          AUDIT_BY_MONTH: ${{ inputs.by_month }}
+        # Node built-ins only, so no `npm ci`; tsx pinned to a major as in
+        # credential-canary.yml.
+        run: npx --yes tsx@4 scripts/ci/kv-newsletter-audit.ts

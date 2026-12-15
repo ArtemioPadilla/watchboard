@@ -1,0 +1,230 @@
+[
+  {
+    "id": "trump-dividend-proposal",
+    "label": "Propuesta de \"dividendo\" de Trump (10 sep 2026 — 5,000 dólares por adulto, condicionada a que el Partido Republicano conserve el Congreso)",
+    "value": "$5,000/adult (proposed; ~$1.2T total)",
+    "color": "amber",
+    "source": "PBS News / Tax Foundation / CNBC",
+    "contested": true,
+    "contestNote": "Trump prometió el pago en su discurso de clausura de la convención de Dallas del 10 de sep, condicionado a que los republicanos conserven la Cámara y el Senado en noviembre. Erica York, de la Tax Foundation, dijo que consumiría casi una década de ingresos arancelarios proyectados; Kenneth Rogoff advirtió del impacto en el déficit. No se ha presentado legislación de financiamiento; dos promesas anteriores de dividendo de Trump en 2025 nunca se concretaron.",
+    "delta": "New pledge, unfunded",
+    "trend": "up",
+    "lastUpdated": "2026-09-10T00:00:00.000Z"
+  },
+  {
+    "id": "china-tariff-rate",
+    "label": "Arancel a China (2025–2026)",
+    "value": "145%",
+    "color": "red",
+    "source": "Office of the US Trade Representative",
+    "contested": false,
+    "delta": "+120pp",
+    "deltaNote": "Desde una base de 25%; la Corte Suprema anuló los aranceles IEEPA en feb de 2026; la tasa a China se mantiene vía la Sección 301",
+    "trend": "up",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "avg-tariff-rate",
+    "label": "Arancel promedio de EE. UU. (18 sep 2026 — la Ley Graham añade autoridad para aranceles de 100% a compradores de petróleo ruso)",
+    "value": "~10-12.5% baseline + sector tariffs (up to 100% authorized on Russia-oil buyers)",
+    "color": "amber",
+    "source": "Peterson Institute for International Economics / USTR",
+    "contested": true,
+    "contestNote": "18 sep: Trump firmó la Ley Lindsey O. Graham de Sanciones a Rusia e Irán, que le da autoridad permanente para imponer aranceles de hasta 100% a países — sobre todo China e India — que compren petróleo crudo o gas natural rusos o ayuden a Rusia a evadir sanciones; ningún país ha sido gravado aún bajo ella. 21 ago: las conversaciones comerciales EE. UU.-Canadá colapsaron horas antes de un plazo de medianoche; entraron en vigor los aranceles de 50% de la Sección 338 sobre ~20 mil millones de dólares de lácteos, alcohol, muebles y vehículos canadienses (pausados el 19 de ago). 24 ago: Trump dijo que los aranceles a automóviles, autopartes y acero de Canadá subirían a 50% el 1 de ene de 2027. 25 ago: Canadá tomó represalias con 27.6 mil millones de dólares canadienses (~19.94 mil millones de dólares) en contraaranceles dólar por dólar sobre ~700 productos de EE. UU. (niveles de 15/25/50% sobre acero, aluminio, queso, electrodomésticos, electrónicos), vigentes desde el 8 de sep, más un paquete de apoyo a empresas y trabajadores de 7.5 mil millones de dólares canadienses. 23 jul: el USTR finalizó aranceles de la Sección 301 por trabajo forzoso (10-12.5%) a más de 80 socios comerciales; la tasa a China se mantiene en 145% vía la Sección 301. La Corte Suprema anuló los aranceles IEEPA en feb de 2026; se procesan 166 mil millones de dólares en reembolsos.",
+    "delta": "+11pp vs pre-Trump baseline; new 100% authority unexercised",
+    "deltaNote": "La guerra comercial EE. UU.-Canadá se intensificó del 21 al 25 de ago: las conversaciones colapsaron, entraron en vigor aranceles sectoriales de 50%, Trump amenazó con nuevos gravámenes de 50% a automóviles y acero para 2027 y Canadá respondió con ~20 mil millones de dólares en represalias dólar por dólar vigentes desde el 8 de sep. La Ley Graham del 18 de sep añade una nueva palanca aún no usada dirigida a compradores de petróleo ruso.",
+    "trend": "up",
+    "lastUpdated": "2026-09-18T00:00:00.000Z"
+  },
+  {
+    "id": "border-crossings-2025",
+    "label": "Detenciones en la frontera suroeste (2025)",
+    "value": "~8,300/mo",
+    "color": "green",
+    "source": "US Customs and Border Protection",
+    "contested": false,
+    "delta": "-95%",
+    "deltaNote": "Comparado con el pico de dic de 2023 de ~302,000/mes; más de 605,000 deportados y 1.9 M de autodeportados desde ene de 2025",
+    "trend": "down",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "jan6-pardons",
+    "label": "Indultos del 6 de enero concedidos",
+    "value": "1,500+",
+    "color": "red",
+    "source": "White House / DOJ",
+    "contested": true,
+    "contestNote": "Los críticos dicen que los indultos generales incluyen a alborotadores violentos; los partidarios lo llaman corregir un exceso de la fiscalía",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "executive-orders-term2",
+    "label": "Órdenes ejecutivas (2.º mandato)",
+    "value": "260+",
+    "color": "amber",
+    "source": "Federal Register / Ballotpedia / White House",
+    "contested": false,
+    "delta": "256 EOs + 59 memoranda + 135 proclamations",
+    "deltaNote": "La OE 14415 (20 jul 2026) delega la autoridad de la Ley de Producción de Defensa sobre minerales críticos y cadenas de suministro de defensa; la OE 14416 (24 jul) vinculada a un hito del programa piloto de reactores nucleares del DOE; OE de la comisión para cónyuges de militares firmada el 3 ago 2026; dos nuevas OE sobre ciudadanía por nacimiento y \"turismo de parto\" firmadas el 6 ago 2026 tras anular la Corte Suprema la orden original de ene 2025. OE de ahorro para el retiro TrumpIRA.gov firmada el 1 may 2026.",
+    "trend": "up",
+    "lastUpdated": "2026-08-10T00:00:00.000Z"
+  },
+  {
+    "id": "federal-employees-buyout",
+    "label": "Reducción de la plantilla federal (2025)",
+    "value": "~278,000",
+    "color": "amber",
+    "source": "Pew Research Center / OPM",
+    "contested": true,
+    "contestNote": "La plantilla federal cayó ~12% de sep 2024 a ene 2026 (de 2.31 M a 2.04 M); la OPM ya señala que hará falta recontratar a algunos; costo de ~135 mil millones de dólares según Partnership for Public Service",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "national-debt",
+    "label": "Deuda nacional de EE. UU. (superó los 40 billones el 18-19 ago 2026 — meses antes de lo previsto)",
+    "value": "$40.05 T",
+    "color": "red",
+    "source": "US Treasury Department / CBS News",
+    "contested": false,
+    "delta": "+$19.4T since 2017",
+    "deltaNote": "El estado diario del Tesoro mostró que la deuda pública total superó los 40.05 billones de dólares el 18-19 de ago de 2026 — meses antes de lo que esperaban los pronosticadores, en parte por la pérdida de ingresos arancelarios tras anular la Corte Suprema los aranceles IEEPA en feb de 2026. La deuda se ha más que duplicado desde 2017 y alcanzó el hito solo 5 meses después de cruzar los 39 billones en marzo de 2026; deuda/PIB cerca de un récord de 123%. El Centro de Política Bipartidista estima que el techo de deuda de 41.1 billones se alcanzará entre fines del invierno y mediados del verano de 2027.",
+    "trend": "up",
+    "lastUpdated": "2026-08-19T00:00:00.000Z"
+  },
+  {
+    "id": "doge-savings-claimed",
+    "label": "Ahorros declarados por DOGE (DISUELTO el 30 may 2026)",
+    "value": "$215B+ (claimed)",
+    "color": "blue",
+    "source": "DOGE (doge.gov) / White House / TIME / CBS News",
+    "contested": true,
+    "contestNote": "DOGE se disolvió formalmente el 30 de mayo de 2026 — venció el contrato de Musk como empleado especial del gobierno; sus funciones fueron absorbidas por la OPM. Cato: \"sin efecto apreciable en la trayectoria del gasto\"; el gasto federal subió interanual según el Tesoro; los despidos y recontrataciones costaron unos 135 mil millones de dólares; el IRS proyecta 500 mil millones de dólares en ingresos fiscales perdidos; la GAO cuestiona las cifras. Trump dijo estar \"seguro\" de que DOGE recortará 1 billón de dólares con el tiempo.",
+    "lastUpdated": "2026-05-31T14:00:00.000Z"
+  },
+  {
+    "id": "unemployment-rate-2025",
+    "label": "Tasa de desempleo de EE. UU. (ago 2026 — nóminas se disparan 162 mil, el triple de lo previsto)",
+    "value": "4.1%",
+    "color": "amber",
+    "source": "Bureau of Labor Statistics / CNBC",
+    "contested": false,
+    "delta": "+162,000 jobs in Aug 2026",
+    "deltaNote": "Informe de nóminas no agrícolas de agosto de 2026 (publicado el 4 de sep de 2026 por la BLS): las nóminas saltaron 162,000, casi el triple del pronóstico de consenso de ~56 mil; el desempleo se mantuvo en 4.1%. Junio se revisó al alza en 11,000 a +31,000 y julio al alza en 44,000 a +21,000 — una revisión al alza combinada de +55,000 que revierte la lectura negativa de julio. Bares y restaurantes lideraron las ganancias de empleo; cayeron los empleos del sector de información, posiblemente por un freno a la contratación impulsado por la IA. Trump lo llamó un \"gran dato de empleo\" en Truth Social e instó a la Fed a recortar tasas en lugar de subirlas.",
+    "trend": "stable",
+    "lastUpdated": "2026-09-04T00:00:00.000Z"
+  },
+  {
+    "id": "trump-approval-rating",
+    "label": "Aprobación de Trump (23 sep 2026 — mínimo de su carrera de 32% en Reuters/Ipsos; Verasight/Morris 33%, demócratas +10 en boleta genérica)",
+    "value": "~32-33% approve / ~58-63% disapprove (mid-Sep polls)",
+    "color": "red",
+    "source": "Reuters/Ipsos / Verasight (G. Elliott Morris) / Silver Bulletin / FiftyPlusOne aggregate / CBS News/YouGov / Quinnipiac",
+    "contested": true,
+    "contestNote": "Una encuesta de Reuters/Ipsos publicada el 21 de sep de 2026 situó la aprobación de Trump en un mínimo de su carrera de 32% por el peso del alto costo de vida entre los votantes. Una encuesta de Verasight publicada el 23 de sep por G. Elliott Morris encontró una aprobación de 33% (mínimo histórico en esa serie), con republicanos desencantados con la economía y demócratas con 10 puntos de ventaja en la boleta genérica de la Cámara entre votantes probables. El agregado Silver Bulletin de Nate Silver tenía una aprobación de 37.8% / desaprobación de 58.4% (neto -20.6) al 15 de sep; el agregado ponderado aparte de FiftyPlusOne situó la aprobación en 36.0% / desaprobación 60.4% al 14 de sep. Una encuesta de CBS News/YouGov (13 sep) situó la aprobación en 39%/61%; una encuesta de Focaldata/Financial Times halló un mínimo del segundo mandato de 32% durante el fin de semana del Día del Trabajo. Una encuesta de Fox News realizada del 11 al 14 de sep halló que 63% de los votantes — incluido un cuarto de los republicanos — dice que el gobierno ha empeorado la economía.",
+    "delta": "-4 to -5pp on individual polls since Sep 15 aggregate; new career-low readings Sep 21 and Sep 23",
+    "deltaDetail": {
+      "value": -5,
+      "direction": "down",
+      "period": "since Sep 15"
+    },
+    "trend": "down",
+    "lastUpdated": "2026-09-23T00:00:00.000Z",
+    "deltaNote": "Dos encuestadoras distintas (Reuters/Ipsos el 21 de sep, Verasight el 23 de sep) situaron la aprobación en nuevos mínimos de su carrera o récord de 32-33% en la misma semana en que Trump habló ante la ONU y lanzó Trump TV en medio de la disputa por la prohibición a la prensa; los agregados aún no alcanzan del todo los mínimos de las encuestas individuales."
+  },
+  {
+    "id": "aca-enrollee-removal",
+    "label": "Inscritos en la ACA eliminados por denuncias de fraude (23 sep 2026 — grupo de trabajo de Vance, ahorros declarados de 2.2 mil millones de dólares)",
+    "value": "760,000 people (~315,000 enrollments) removed",
+    "color": "amber",
+    "source": "White House Task Force to Eliminate Fraud / NPR / The Hill / ABC News",
+    "contested": true,
+    "contestNote": "El vicepresidente Vance dijo que el grupo de trabajo canceló unas 315,000 inscripciones en el mercado de la ACA que abarcan a unas 760,000 personas que, según dice, eran fraudulentas, inelegibles o ficticias, además de un congelamiento de seis meses a nuevos corredores de inscripción, con un ahorro declarado de 2.2 mil millones de dólares. Legisladores demócratas y defensores de la salud cuestionan el planteamiento de fraude y advierten que inscritos elegibles perderán cobertura y las primas subirán; ~19.2 M de estadounidenses están inscritos en planes del mercado de la ACA a principios de 2026.",
+    "delta": "New action, first reported Sep 23, 2026",
+    "trend": "up",
+    "lastUpdated": "2026-09-23T00:00:00.000Z"
+  },
+  {
+    "id": "iran-war-casualties",
+    "label": "Bajas de EE. UU. en la guerra con Irán (sep 2026 — 19 muertos en acción + 1 contratista, más de 757 heridos)",
+    "value": "19 US KIA + 1 contractor / 757+ WIA",
+    "color": "red",
+    "source": "Pentagon (DCAS) / Wikipedia (DoD-sourced) / Washington Post / CNN / The Hill",
+    "contested": true,
+    "contestNote": "Los recuentos compilados a partir de los comunicados del DCAS del Pentágono sitúan ahora las muertes militares de EE. UU. en 19 (más 1 contratista muerto) y más de 757 heridos (más 5 contratistas heridos), frente a la cifra de 18 muertos en acción que Trump citó públicamente el 3 de sep tras corregir la afirmación en televisión del secretario de Comercio, Lutnick, de que no había habido muertes estadounidenses. Rastreadores independientes citan recuentos extraoficiales de heridos más altos; las cifras generales de bajas del lado iraní y regionales de la guerra (iniciada el 28 de feb de 2026) se siguen con más detalle en el tracker del conflicto con Irán.",
+    "delta": "+1 US KIA since Sep 3",
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Sep 3"
+    },
+    "deltaNote": "El conteo confirmado de muertos de EE. UU. en acción subió de 18 a 19 (más 1 contratista) al continuar la guerra más allá de los seis meses.",
+    "trend": "up",
+    "lastUpdated": "2026-09-13T00:00:00.000Z"
+  },
+  {
+    "id": "foreign-born-population-decline",
+    "label": "Descenso de la población nacida en el extranjero (3 sep 2026 — CIS: primera caída sostenida desde la década de 1930)",
+    "value": "-2.9M total / -2.3M illegal",
+    "color": "green",
+    "source": "Center for Immigration Studies / Census Bureau Current Population Survey",
+    "contested": true,
+    "contestNote": "El análisis del CIS de datos de la encuesta de hogares de la Oficina del Censo publicado el 3 de sep de 2026 halló que la población total nacida en el extranjero en EE. UU. cayó 2.9 millones (de 53.3 M a 50.5 M) de enero de 2025 a julio de 2026; la población de inmigrantes ilegales explica la mayor parte de la caída (est. 2.3 M, de 15.8 M a 13.5 M) y la de inmigrantes legales bajó unos 600,000. El CIS lo calificó como la primera disminución neta sostenida de la migración desde la década de 1930. La estimación se basa en la Encuesta de Población Actual de ~60,000 hogares (margen de error de ~±1 M) y no en un conteo oficial del gobierno de entradas y salidas; los críticos señalan que el CIS es un grupo de investigación restriccionista en materia de inmigración.",
+    "delta": "First sustained decline since the 1930s",
+    "deltaNote": "Revierte un aumento de 8.3 M en la población nacida en el extranjero durante la oleada fronteriza posterior a la COVID bajo el gobierno de Biden.",
+    "trend": "down",
+    "lastUpdated": "2026-09-03T00:00:00.000Z"
+  },
+  {
+    "id": "russia-ukraine-ceasefire-may9",
+    "label": "Guerra Rusia-Ucrania — Trump firma la Ley de Sanciones Graham el 18 de sep como nueva palanca; aún sin cese al fuego",
+    "value": "Talks Revived, No Ceasefire; New Sanctions Leverage Signed",
+    "color": "amber",
+    "source": "Washington Post / Al Jazeera / NBC News / NPR",
+    "contested": true,
+    "contestNote": "18 sep 2026: Trump firmó la Ley Lindsey O. Graham de Sanciones a Rusia e Irán, que le da autoridad para imponer aranceles de hasta 100% a países que compren petróleo o gas rusos y para sancionar aún más a funcionarios, bancos, redes de defensa y la \"flota fantasma\" de petroleros de Rusia — una nueva herramienta de presión que Zelenski celebró, aunque ningún país ha sido gravado aún bajo ella. 11 may 2026: el cese al fuego de 72 horas mediado por EE. UU. expiró sin prórroga; Rusia alegó 16,071 violaciones de Ucrania, Ucrania documentó un ataque con dron en Járkov y muertes en Dnipropetrovsk. El impulso por la paz se estancó luego durante meses al desviarse la atención de EE. UU. a la guerra con Irán. 5-6 sep 2026: los enviados de EE. UU. Steve Witkoff y Jared Kushner se reunieron con Putin en Moscú por más de 3 horas (\"muy franca y constructiva\", según un asesor del Kremlin) y luego viajaron a Kyiv para lo que Witkoff llamó conversaciones \"sustantivas\" con Zelenski; ambas partes acordaron abstenerse de ataques aéreos contra las capitales durante el fin de semana de la visita. No se anunciaron detalles de un cese al fuego ni de un plan de paz; Kushner planteó volver a un formato trilateral.",
+    "delta": "New sanctions/tariff leverage signed into law Sept 18, 2026",
+    "deltaNote": "La Ley Graham formaliza en ley permanente la presión económica contra Rusia (y sus compradores de petróleo), tras la diplomacia itinerante de Witkoff y Kushner; aún no ha resultado en un cese al fuego",
+    "trend": "stable",
+    "lastUpdated": "2026-09-18T00:00:00.000Z"
+  },
+  {
+    "id": "oil-price-iran-war",
+    "label": "Brent / precio de la gasolina en EE. UU. (25 sep 2026 — el petróleo baja a ~98 dólares/barril tras superar 103 por un ataque a un buque en Ormuz; la gasolina llega a un récord de 4.48 dólares/galón)",
+    "value": "~$98/bbl; $4.48/gal avg",
+    "color": "amber",
+    "source": "NBC News / CNBC / Yahoo Finance / AAA",
+    "contested": false,
+    "delta": "+$0.04/gal since Sep 17; Brent volatile between ~$98-114/bbl intraweek",
+    "deltaDetail": {
+      "value": 0.04,
+      "direction": "up",
+      "period": "since Sep 17"
+    },
+    "deltaNote": "El Brent saltó 3.8% a 103.08 dólares/barril el 23 de sep después de que un buque de carga fuera alcanzado por un proyectil desconocido en el estrecho de Ormuz, con el rendimiento del bono del Tesoro a 10 años en un máximo de 19 años (~5.18%) esa misma semana por temores de inflación impulsada por los combustibles; el petróleo bajó de nuevo por debajo de 98 dólares/barril el 25 de sep mientras negociadores de EE. UU. e Irán exploraban un acuerdo por fases para reabrir el estrecho. El promedio nacional de gasolina de AAA llegó a 4.48 dólares/galón el 24 de sep de 2026 — un récord para esta época del año — frente a 4.44 el 17 de sep.",
+    "trend": "up",
+    "lastUpdated": "2026-09-25T00:00:00.000Z"
+  },
+  {
+    "id": "obbba-deficit-impact",
+    "label": "Impacto en el déficit de la \"Gran y Hermosa Ley\"",
+    "value": "+$4.1T (10yr)",
+    "color": "red",
+    "source": "Congressional Budget Office",
+    "contested": true,
+    "contestNote": "La CBO proyecta 4.1 billones de dólares de déficit adicional en 10 años; la Casa Blanca afirma que el crecimiento compensa los costos; promulgada el 4 de julio de 2025",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "iran-ceasefire-status",
+    "label": "Estado del cese al fuego con Irán (26 sep 2026 — Trump rechaza propuesta de 7 días y contempla reanudar ataques tras las elecciones intermedias)",
+    "value": "No ceasefire; Trump expects to resume bombing after Nov. midterms",
+    "color": "amber",
+    "source": "Wall Street Journal (via Bloomberg / Times of Israel)",
+    "contested": true,
+    "contestNote": "El WSJ informó el 26 de sep de 2026 que Trump rechazó la propuesta iraní de cese al fuego de siete días y reapertura del estrecho de Ormuz, y dijo a sus asesores que espera reanudar los bombardeos después de las elecciones intermedias del 3 de nov, aunque en privado es escéptico de los términos de Irán y ha dejado abierta la puerta a cambiar de opinión. Irán califica su oferta de \"concreta\"; el secretario Rubio dijo que las conversaciones Witkoff-Kushner del 22 de sep en Qatar fueron \"significativas\" pero no un avance decisivo.",
+    "delta": "New KPI, added Sep 26, 2026",
+    "trend": "stable",
+    "lastUpdated": "2026-09-26T00:00:00.000Z"
+  }
+]

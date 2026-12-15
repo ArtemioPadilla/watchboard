@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import {
   isHollowDigest, extractFigures, figureSet, isGrounded, judgeEntry, assignStatus, postprocessEntries, mergeQueue,
+  decideStatus, contestedProblems, capContestedPerDay, findInconsistency, measuresOf, blueskyPostGate, settlePending,
+  stripLeadingEmoji, ENGLISH_ONLY_REASON, CONTESTED_CAP_REASON, NO_SPANISH_ACCOUNT_REASON, WRONG_ACCOUNT_REASON,
+  capLanguagePerDay, type PriorPost,
 } from './social-judge';
 import type { SocialConfig } from '../social-types';
 
@@ -78,7 +81,9 @@ describe('judgeEntry (SC-04)', () => {
     expect(j.score).toBe(0.5);
     expect(j.comment).toContain('13,000');
     expect(j.factChecks.find((c) => c.claim === '13,000')?.status).toBe('unverifiable');
-    expect(assignStatus('digest', j, 0.85)).toBe('pending_review');
+    // Nobody reviews any more (owner decision O5): REVIEW means dropped, with the reason.
+    expect(assignStatus('digest', j, 0.85)).toBe('dropped');
+    expect(decideStatus({ type: 'digest', lang: 'en' }, j, 0.85).dropReason).toContain('13,000');
   });
 
   it('KILL for a language or type the config does not allow, and for an X post over 280', () => {
@@ -100,11 +105,31 @@ describe('judgeEntry (SC-04)', () => {
     expect(loose.verdict).toBe('REVIEW');
   });
 
-  it('data-derived types never auto-approve', () => {
-    const j = judgeEntry(draft({ type: 'contested' }), ctx);
+  it('data-derived types are approved by the rules for Bluesky only (X keeps its human gate)', () => {
+    const j = judgeEntry(draft({ type: 'contested', text: 'DRC Ebola: ECDC counts 12,484 confirmed cases. WHO says 6,162 deaths.' }), ctx);
     expect(j.verdict).toBe('PUBLISH');
-    expect(assignStatus('contested', j, 0.85)).toBe('pending_review');
-    expect(assignStatus('digest', j, 0.85)).toBe('auto_approved');
+    expect(decideStatus({ type: 'contested', lang: 'en' }, j, 0.85)).toEqual({ status: 'auto_approved', approval: 'rules' });
+    expect(decideStatus({ type: 'stale_data', lang: 'en' }, j, 0.85).approval).toBe('rules');
+    expect(decideStatus({ type: 'digest', lang: 'en' }, j, 0.85)).toEqual({ status: 'auto_approved' });
+  });
+
+  it('nothing is left pending: KILL is rejected, REVIEW and HOLD dropped, Spanish dropped — each with its reason', () => {
+    const ok = judgeEntry(draft(), ctx);
+    expect(decideStatus({ type: 'digest', lang: 'es' }, ok, 0.85)).toEqual({ status: 'dropped', dropReason: NO_SPANISH_ACCOUNT_REASON });
+    expect(decideStatus({ type: 'digest', lang: 'fr' }, ok, 0.85, { spanish: true })).toEqual({ status: 'dropped', dropReason: ENGLISH_ONLY_REASON });
+    expect(decideStatus({ type: 'digest', lang: 'en' }, judgeEntry(draft({ judge: { verdict: 'KILL' } }), ctx), 0.85)).toMatchObject({ status: 'rejected', dropReason: expect.stringContaining('rejected its own post') });
+    expect(decideStatus({ type: 'digest', lang: 'en' }, judgeEntry(draft({ judge: { verdict: 'HOLD' } }), ctx), 0.85).status).toBe('dropped');
+    for (const type of ['digest', 'breaking', 'thread', 'data_viz', 'contested', 'stale_data', 'escalation', 'cross_tracker'] as const) {
+      for (const verdict of ['PUBLISH', 'REVIEW', 'HOLD', 'KILL'] as const) {
+        expect(decideStatus({ type, lang: 'en' }, { ...ok, verdict }, 0.85).status).not.toBe('pending_review');
+      }
+    }
+  });
+
+  it('KILLs a single post whose first sentence cannot be posted whole on Bluesky', () => {
+    const long = `DRC Ebola: 12,484 confirmed cases ${'and more words '.repeat(12)}today.`;
+    expect(judgeEntry(draft({ text: long }), ctx).verdict).toBe('KILL');
+    expect(judgeEntry(draft(), ctx).verdict).toBe('PUBLISH');
   });
 });
 
@@ -117,7 +142,8 @@ describe('postprocessEntries', () => {
       ...draft({ text: 'Made-up 77,777 figure.' }),
       status: 'auto_approved', approval: 'manual', postedTo: { x: { id: '1' } }, tweetId: '9', estimatedCost: 0,
     }], opts);
-    expect(e.status).toBe('pending_review');
+    expect(e.status).toBe('dropped');
+    expect(e.dropReason).toContain('77,777');
     expect(e.judge.method).toBe('rules');
     expect(e.tweetId).toBeNull();
     expect((e as unknown as Record<string, unknown>).approval).toBeUndefined();
@@ -141,6 +167,16 @@ describe('postprocessEntries', () => {
     expect(e.status).toBe('auto_approved');
   });
 
+  it('strips a leading emoji the model wrote (the poster adds the tracker\'s), and marks rule approvals', () => {
+    const [e, c] = postprocessEntries([
+      draft({ text: '🦠 DRC Ebola: 12,484 cases.' }),
+      draft({ type: 'contested', text: 'ECDC counts 12,484 cases. WHO reports 6,162 deaths.' }),
+    ], opts);
+    expect(e.text).toBe('DRC Ebola: 12,484 cases.');
+    expect(stripLeadingEmoji('🇺🇦 Kyiv')).toBe('Kyiv');
+    expect(c).toMatchObject({ status: 'auto_approved', approval: 'rules' });
+  });
+
   it('drops non-X/Bluesky platforms and malformed items', () => {
     expect(postprocessEntries([{ ...draft(), platform: 'linkedin' }, null, { text: 1 }], opts)).toHaveLength(0);
   });
@@ -148,5 +184,222 @@ describe('postprocessEntries', () => {
   it('mergeQueue keeps existing entries (posted state included) and appends new ones', () => {
     const existing = [{ id: 'a', status: 'posted' }, { id: 'a', status: 'approved' }, { id: 'b' }];
     expect(mergeQueue(existing, [{ id: 'c' }])).toEqual([{ id: 'a', status: 'posted' }, { id: 'b' }, { id: 'c' }]);
+  });
+});
+
+// Contested posts — sources that disagree (audit 2026-12-14, item 6).
+describe('contested rules', () => {
+  const real = [
+    "How much Russian refining is disabled? Ukraine's General Staff: 42.74% (July 2026). IEA: 'more than 20%' at peak. Reuters: national oil processing fell only 3–6%.",
+    "Lebanon's health ministry counts 4,386 dead since 2 Mar, with no civilian/combatant split. Israel puts Hezbollah dead at 1,700-2,500; Hezbollah publishes no totals.",
+    "Putin claimed on 11 December that Russia seized 8,100 sq km in 2026. ISW's estimate for the same period is about 83 sq km.",
+    "Yemen's Aug 6 offensive: the government confirmed 30 soldiers killed. A military source told AFP the toll may be 58. The Houthis claimed 45 killed.",
+  ];
+
+  it('passes real Nov–Dec contested posts that attribute both sides', () => {
+    for (const t of real) expect(contestedProblems(t, '')).toEqual([]);
+  });
+
+  it('needs a source for each side', () => {
+    expect(contestedProblems('Sudan has seen 150,000 deaths in the war. Others suggest 400,000.', '')[0]).toMatch(/only one side|no side/);
+    expect(contestedProblems('Two numbers: 150,000 and 400,000.', '')[0]).toMatch(/no side/);
+  });
+
+  it('does not adjudicate, unless the tracker data itself uses the word', () => {
+    const t = "The ministry says 4,386 dead. Israel's claim of 2,500 fighters is actually inflated.";
+    expect(contestedProblems(t, '')).toEqual([expect.stringMatching(/"actually", "inflated"/)]);
+    expect(contestedProblems("The ministry says 4,386. Israel says 2,500, which OCHA called debunked.", 'OCHA: the figure was debunked')).toEqual([]);
+  });
+
+  it('a contested draft that breaks them is dropped, not posted and not left pending', () => {
+    const j = judgeEntry(draft({ type: 'contested', text: 'DRC Ebola: 12,484 cases is false; the real figure is 6,162.' }), ctx);
+    expect(j.verdict).toBe('REVIEW');
+    expect(assignStatus('contested', j, 0.85)).toBe('dropped');
+  });
+
+  it('checks the sides on what Bluesky will show: one that only survives past the budget does not count', () => {
+    const long = `DRC Ebola: ECDC counts 12,484 confirmed cases. The outbreak spans ${'many health zones and provinces, '.repeat(4)}in the east. WHO says 6,162 deaths.`;
+    const j = judgeEntry(draft({ type: 'contested', text: long, hashtags: [] }), ctx);
+    expect(j.comment).toMatch(/only one side/);
+    expect(j.verdict).toBe('REVIEW');
+  });
+
+  it('caps contested posts at one a day; a posted one counts first, a human approval is left alone', () => {
+    const c = (publishAt: string, over: Record<string, unknown> = {}) => ({ type: 'contested' as const, status: 'auto_approved' as const, publishAt, approval: 'rules' as const, ...over });
+    const day = [c('2026-12-08T18:00:00Z'), c('2026-12-08T08:00:00Z'), { type: 'digest' as const, status: 'auto_approved' as const, publishAt: '2026-12-08T09:00:00Z' }];
+    expect(capContestedPerDay(day)).toBe(1);
+    expect(day.map((e) => e.status)).toEqual(['dropped', 'auto_approved', 'auto_approved']);
+    expect((day[0] as { dropReason?: string }).dropReason).toBe(CONTESTED_CAP_REASON);
+
+    const withPosted = [c('2026-12-08T08:00:00Z', { status: 'posted', postedTo: { bluesky: {} } }), c('2026-12-08T13:00:00Z'), c('2026-12-08T14:00:00Z', { status: 'approved', approval: 'manual' })];
+    capContestedPerDay(withPosted);
+    expect(withPosted.map((e) => e.status)).toEqual(['posted', 'dropped', 'approved']);
+  });
+});
+
+// Consistency with what the tracker posted this week (audit 2026-12-14, item 10).
+describe('findInconsistency', () => {
+  const now = new Date('2026-12-13T18:06:00Z');
+  const prior = (text: string, publishedAt = '2026-12-12T08:06:54Z', over: Partial<PriorPost> = {}): PriorPost => ({ tracker: 'ebola-outbreak', text, publishedAt, lang: 'en', ...over });
+  const dec12 = prior("DR Congo's Ebola outbreak has passed 13,000 confirmed cases, health authorities told AP on 11 December 2026.");
+  const dec13 = "DRC Ebola: ECDC's 10 December update counts 12,956 confirmed cases and 6,445 deaths as of 9 December. Ituri holds 8,491 cases and 4,032 deaths.";
+
+  it('reads counts and what they count', () => {
+    expect(measuresOf(dec13).map((m) => [m.value, m.head, m.quals])).toEqual([
+      [12956, 'case', ['confirmed']], [6445, 'death', []], [8491, 'case', []], [4032, 'death', []],
+    ]);
+    expect(measuresOf('In 2026 the toll rose 5% to $3 million; on Dec 14 there were 12 deaths.')).toEqual([]);
+  });
+
+  it('the real Ebola case: 12,956 after "passed 13,000" is dropped', () => {
+    expect(findInconsistency({ tracker: 'ebola-outbreak', text: dec13 }, [dec12], now)).toMatch(/"12,956 confirmed cases" is lower than "13,000 confirmed cases" in the 2026-12-12 post/);
+  });
+
+  it('allows it when the post says why, when the figure rises, or for another tracker', () => {
+    const explained = "ECDC's count through Dec 9 is 12,956 confirmed cases, below the 13,000 AP reported on Dec 11.";
+    expect(findInconsistency({ tracker: 'ebola-outbreak', text: explained }, [dec12], now)).toBeNull();
+    expect(findInconsistency({ tracker: 'ebola-outbreak', text: 'ECDC counts 13,104 confirmed cases.' }, [dec12], now)).toBeNull();
+    expect(findInconsistency({ tracker: 'other', text: dec13 }, [dec12], now)).toBeNull();
+  });
+
+  it('a much smaller count of the same thing is a part (one province), not a contradiction', () => {
+    expect(findInconsistency({ tracker: 'ebola-outbreak', text: 'Ituri holds 8,491 cases.' }, [prior('DRC counts 12,956 cases.')], now)).toBeNull();
+  });
+
+  it('looks back 7 days only, and only at English posts', () => {
+    expect(findInconsistency({ tracker: 'ebola-outbreak', text: dec13 }, [prior(dec12.text, '2026-12-05T08:00:00Z')], now)).toBeNull();
+    expect(findInconsistency({ tracker: 'ebola-outbreak', text: dec13 }, [{ ...dec12, lang: 'es' }], now)).toBeNull();
+  });
+
+  it('drops a post whose figures all repeat one recent post', () => {
+    const lebanon = "Lebanon's health ministry counts 4,386 dead since 2 Mar. Israel puts Hezbollah dead at 1,700-2,500.";
+    const again = "How many of Lebanon's dead were fighters? The ministry counts 4,386 killed; Israel estimates 1,700-2,500.";
+    expect(findInconsistency({ tracker: 'lebanon', text: again }, [prior(lebanon, '2026-12-10T08:00:00Z', { tracker: 'lebanon' })], now)).toMatch(/repeats the figures of the 2026-12-10 post/);
+    expect(findInconsistency({ tracker: 'lebanon', text: `${again} UNIFIL reports 120 new strikes.` }, [prior(lebanon, '2026-12-10T08:00:00Z', { tracker: 'lebanon' })], now)).toBeNull();
+  });
+});
+
+describe('blueskyPostGate', () => {
+  const now = new Date('2026-12-14T13:00:00Z');
+  const e = (over: Record<string, unknown> = {}) => ({ type: 'digest' as const, tracker: 't', lang: 'en', text: 'Plain news.', threadTweets: null, ...over });
+
+  it('English only', () => {
+    expect(blueskyPostGate(e({ lang: 'es' }), { priors: [], now })).toBe(ENGLISH_ONLY_REASON);
+    expect(blueskyPostGate(e(), { priors: [], now })).toBeNull();
+  });
+
+  it('one contested post per UTC day, whichever queue file it came from', () => {
+    const priors = [{ tracker: 'x', text: 'a', type: 'contested', publishedAt: '2026-12-14T08:00:00Z' }];
+    expect(blueskyPostGate(e({ type: 'contested' }), { priors, now })).toBe(CONTESTED_CAP_REASON);
+    expect(blueskyPostGate(e({ type: 'contested' }), { priors, now: new Date('2026-12-15T08:00:00Z') })).toBeNull();
+    expect(blueskyPostGate(e({ type: 'contested', approval: 'manual' }), { priors, now })).toBeNull();
+  });
+});
+
+describe('settlePending', () => {
+  const base = { type: 'digest' as const, text: 'News.', threadTweets: null, lang: 'en' };
+  it('approves the rules judge\'s PUBLISH, rule-approval for the data-derived types', () => {
+    const d = { ...base, status: 'pending_review' as const, judge: { method: 'rules' as const, verdict: 'PUBLISH' as const } };
+    expect(settlePending(d)).toBe(true);
+    expect(d).toMatchObject({ status: 'auto_approved' });
+    const c = { ...base, type: 'contested' as const, text: 'The ministry says 4,386. Israel says 2,500.', status: 'pending_review' as const, judge: { method: 'rules' as const, verdict: 'PUBLISH' as const, factChecks: [{ claim: '4,386', status: 'verified' as const, source: 'd' }, { claim: '2,500', status: 'verified' as const, source: 'd' }] } };
+    settlePending(c);
+    expect(c).toMatchObject({ status: 'auto_approved', approval: 'rules' });
+  });
+
+  it('drops everything else with a reason', () => {
+    const cases = [
+      { ...base, status: 'pending_review' as const, judge: { method: 'rules' as const, verdict: 'REVIEW' as const, comment: 'figure not in the data: 9,999' } },
+      { ...base, status: 'pending_review' as const, judge: { verdict: 'REVIEW' as const, comment: 'old self-assessment' } },
+      { ...base, status: 'held' as const, judge: null },
+      { ...base, lang: 'es', status: 'pending_review' as const, judge: { method: 'rules' as const, verdict: 'PUBLISH' as const } },
+      { ...base, type: 'contested' as const, text: 'It is 4,386, not the false 2,500.', status: 'pending_review' as const, judge: { method: 'rules' as const, verdict: 'PUBLISH' as const } },
+    ];
+    for (const c of cases) {
+      expect(settlePending(c)).toBe(true);
+      expect(c.status).toBe('dropped');
+      expect((c as { dropReason?: string }).dropReason).toBeTruthy();
+    }
+    // Edited in /social/ after judging: a new figure the judge never saw.
+    const edited = { ...base, text: 'Now 55,555 cases.', status: 'pending_review' as const, judge: { method: 'rules' as const, verdict: 'PUBLISH' as const, factChecks: [] } };
+    settlePending(edited);
+    expect(edited).toMatchObject({ status: 'dropped', dropReason: expect.stringContaining('55,555') });
+    const posted = { ...base, status: 'posted' as const };
+    expect(settlePending(posted)).toBe(false);
+  });
+});
+
+// ── Spanish account (2026-12-15) ────────────────────────────────────────────
+
+describe('Spanish entries: their own account, the same rules', () => {
+  const es = (over: Record<string, unknown> = {}) => draft({
+    lang: 'es', text: 'Ébola en RD Congo: 12,484 casos confirmados y 6,162 muertes, según el ECDC.', hashtags: ['#Ébola', '#Watchboard'], ...over,
+  });
+
+  it('a Spanish entry is killed without the Spanish account and judged like any other with it', () => {
+    const enOnly = { ...ctx, config: { ...config, languages: ['en'] } };
+    expect(judgeEntry(es(), enOnly).verdict).toBe('KILL');
+    const j = judgeEntry(es(), { ...enOnly, spanish: true });
+    expect(j.verdict).toBe('PUBLISH');
+    expect(decideStatus({ type: 'digest', lang: 'es' }, j, 0.85, { spanish: true })).toEqual({ status: 'auto_approved' });
+    expect(decideStatus({ type: 'contested', lang: 'es' }, j, 0.85, { spanish: true })).toEqual({ status: 'auto_approved', approval: 'rules' });
+  });
+
+  it('figures not in the data drop a Spanish post too (Spanish separators count as the same figure)', () => {
+    expect(judgeEntry(es({ text: 'Ébola en RD Congo: 12.484 casos confirmados, según el ECDC.' }), { ...ctx, spanish: true }).verdict).toBe('PUBLISH');
+    const j = judgeEntry(es({ text: 'Ébola en RD Congo: 13,900 casos confirmados, según el ECDC.' }), { ...ctx, spanish: true });
+    expect(j.verdict).toBe('REVIEW');
+    expect(decideStatus({ type: 'digest', lang: 'es' }, j, 0.85, { spanish: true }).status).toBe('dropped');
+  });
+
+  it('postprocess: Spanish entries link the /es/ dashboard; event pages stay', () => {
+    const raw = [
+      { ...es(), link: 'https://watchboard.dev/drc-ebola/', publishAt: '2026-12-15T13:00:00Z' },
+      { ...es(), link: 'https://watchboard.dev/drc-ebola/events/2026-12-14-ecdc-update', publishAt: '2026-12-15T18:00:00Z' },
+      { ...draft(), publishAt: '2026-12-15T08:00:00Z' },
+    ];
+    const out = postprocessEntries(raw, { ...ctx, spanish: true, today: '2026-12-15', config: config as never, newId: () => 'id' });
+    expect(out.map((e) => [e.lang, e.link, e.status])).toEqual([
+      ['es', 'https://watchboard.dev/es/drc-ebola/', 'auto_approved'],
+      ['es', 'https://watchboard.dev/drc-ebola/events/2026-12-14-ecdc-update', 'auto_approved'],
+      ['en', 'https://watchboard.dev/drc-ebola/', 'auto_approved'],
+    ]);
+    const off = postprocessEntries(raw, { ...ctx, today: '2026-12-15', config: config as never, newId: () => 'id' });
+    expect(off.filter((e) => e.lang === 'es').every((e) => e.status !== 'auto_approved')).toBe(true);
+  });
+
+  it('the gate never crosses accounts', () => {
+    const now = new Date('2026-12-15T12:00:00Z');
+    const e = (lang: string) => ({ type: 'digest' as const, tracker: 't', lang, text: 'Noticias.', threadTweets: null });
+    expect(blueskyPostGate(e('es'), { priors: [], now })).toBe(ENGLISH_ONLY_REASON);
+    expect(blueskyPostGate(e('en'), { priors: [], now, platform: 'bluesky_es' })).toBe(WRONG_ACCOUNT_REASON);
+    expect(blueskyPostGate(e('es'), { priors: [], now, platform: 'bluesky_es' })).toBeNull();
+  });
+
+  it('one contested post a day per account: the English one does not block the Spanish one', () => {
+    const now = new Date('2026-12-15T12:00:00Z');
+    const contested = (lang: string) => ({ type: 'contested' as const, tracker: 't', lang, text: 'El ministerio dice 4,386. Israel dice 2,500.', threadTweets: null });
+    const enDone: PriorPost = { tracker: 'x', text: 'A says 1. B says 2.', publishedAt: '2026-12-15T08:00:00Z', type: 'contested', lang: 'en', platform: 'bluesky' };
+    expect(blueskyPostGate(contested('es'), { priors: [enDone], now, platform: 'bluesky_es' })).toBeNull();
+    const esDone: PriorPost = { ...enDone, lang: 'es', platform: 'bluesky_es' };
+    expect(blueskyPostGate(contested('es'), { priors: [esDone], now, platform: 'bluesky_es' })).toBe(CONTESTED_CAP_REASON);
+    expect(blueskyPostGate(contested('en'), { priors: [esDone], now })).toBeNull();
+  });
+
+  it('consistency is checked against the same account\'s posts, with Spanish separators', () => {
+    const now = new Date('2026-12-15T12:00:00Z');
+    const prior: PriorPost = { tracker: 't', text: 'Superó 13.000 casos confirmados.', publishedAt: '2026-12-14T08:00:00Z', lang: 'es', platform: 'bluesky_es' };
+    const lower = { type: 'digest' as const, tracker: 't', lang: 'es', text: 'Hay 12.956 casos confirmados.', threadTweets: null };
+    expect(blueskyPostGate(lower, { priors: [prior], now, platform: 'bluesky_es' })).toMatch(/12,956|12\.956/);
+    // An English post's figures do not hold the Spanish account back.
+    expect(blueskyPostGate(lower, { priors: [{ ...prior, lang: 'en', platform: 'bluesky', text: 'Passed 13,000 confirmed cases.' }], now, platform: 'bluesky_es' })).toBeNull();
+    expect(measuresOf('Superó 13.000 casos confirmados.', 'es')[0]).toMatchObject({ value: 13000 });
+  });
+
+  it('caps the Spanish entries of a day', () => {
+    const mk = (h: number, status = 'auto_approved') => ({ type: 'digest' as const, lang: 'es', status: status as 'auto_approved', publishAt: `2026-12-15T${String(h).padStart(2, '0')}:00:00Z` });
+    const entries = [mk(18), mk(8, 'posted'), mk(13), mk(22), mk(9), { ...mk(10), lang: 'en' }];
+    expect(capLanguagePerDay(entries, 'es', 3)).toBe(2);
+    expect(entries.map((e) => e.status)).toEqual(['dropped', 'posted', 'auto_approved', 'dropped', 'auto_approved', 'auto_approved']);
   });
 });

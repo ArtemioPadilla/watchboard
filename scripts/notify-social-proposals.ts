@@ -14,12 +14,16 @@
  *   npx tsx scripts/notify-social-proposals.ts --dry-run            # print, send nothing, record nothing
  *   npx tsx scripts/notify-social-proposals.ts --api-base <url>     # test seam (see below)
  *
+ * While X posting is off (X_POSTING_ENABLED is not 'true', owner decision D2,
+ * 2026-12-09) it announces nothing: it counts what is waiting, says so in the
+ * log and the step summary, and leaves the queue as the X proposal history.
+ *
  * Exit 0 when there was nothing to say, when it sent, and when the credentials
  * are absent (a missing secret is a warning here, as everywhere in this repo).
  * Exit 1 only when a send was attempted and failed, or the public-channel
  * guard tripped.
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadConfig, loadQueue, todayDateString, PATHS } from './social-types.js';
 import type { QueueEntry } from './social-types.js';
 import {
@@ -27,6 +31,7 @@ import {
   composeProposalMessage,
   markNotified,
   pruneNotified,
+  proposalAnnouncement,
   resolveAlertTarget,
   selectProposals,
   type NotifiedState,
@@ -117,6 +122,18 @@ async function main(): Promise<void> {
 
   const state = readState();
   const proposals = selectProposals(queue, state);
+
+  const gate = proposalAnnouncement(process.env.X_POSTING_ENABLED);
+  if (!gate.announce) {
+    // Nothing sent and nothing recorded: the entries keep their status and
+    // judge verdict in the queue file, which is what the X history reads.
+    console.log(`::notice::notify-social-proposals: ${gate.reason}. ${proposals.length} waiting in ${queueFile}.`);
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Social proposals\n\n${gate.reason}. ${proposals.length} waiting in \`${queueFile}\`.\n`);
+    }
+    return;
+  }
+
   console.log(`[notify] ${queue.length} in queue, ${proposals.length} new proposal(s) waiting for a human`);
   if (proposals.length === 0) return;
 

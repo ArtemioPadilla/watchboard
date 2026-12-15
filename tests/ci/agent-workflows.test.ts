@@ -98,6 +98,7 @@ const NO_BACKGROUND_EXEMPT = new Set([
   // One-word probes: nothing to delegate.
   'credential-canary.yml',
   'update-data.yml:Quota probe',
+  'translate-data.yml:Quota probe',
   // Runs with --allowedTools "Read,Write,Edit": no Task tool to call.
   'update-data.yml:Generate social queue via Claude',
 ]);

@@ -50,12 +50,15 @@ switch or an id, never for a token.
 | `PUBLIC_POSTHOG_KEY` | **set** | no analytics, and no CSP-violation reporting (it is the sink — see `src/lib/csp-report.ts`) | credential-canary, deploy |
 | `META_PAGE_ACCESS_TOKEN` | **MISSING** | Instagram Reels and Facebook stay no-op. Needs `META_IG_USER_ID` / `META_FB_PAGE_ID` as variables too | daily-video |
 | `LINKEDIN_ACCESS_TOKEN` / `LINKEDIN_ORG_ID` | **MISSING**, and that is correct | nothing: no code reads them. Their only reader, `scripts/post-social.ts`, ran in no workflow and was deleted (review 2026-12, H-01); `weekly-digest.yml` mentions them only in a commented-out step | none |
-| `NEWSLETTER_SECRET` | **MISSING**, and that is correct | nothing: the newsletter is retired and no workflow reads it any more (the Worker's unsubscribe link still accepts it as a fallback signing secret) | none |
+| `NEWSLETTER_SECRET` | **MISSING**, and that is correct | nothing: no workflow reads it (the relaunched newsletter uses `RESEND_API_KEY` instead) (the Worker's unsubscribe link still accepts it as a fallback signing secret) | none |
+| `RESEND_API_KEY` | **MISSING** until the owner signs up (see "Newsletter" below) | `newsletter.yml` warns and sends nothing; the step summary still lists the issues that would go out. Same key as the Worker secret of the same name | newsletter |
 | `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `AI_PROVIDER` | **MISSING**, and that is correct | only the legacy `backfill` path uses direct API keys. The nightly pipeline runs on OAuth. Setting these would start billing per token for no benefit | backfill |
 | `ALERTS_SECRET` | **MISSING** until the owner creates it | the light scan does not publish `alerts.json` to `push.watchboard.dev/alerts`; its "Publish alerts.json" step warns and the site keeps the static copy, which only changes on a deploy (~200 min late). Must equal the Worker secret of the same name — see "`ALERTS_SECRET`" below | light-scan |
 | `TRAFFIC_TOKEN` | **MISSING** | GitHub's 14-day traffic (views, clones, referrers) is not archived and is lost after two weeks. The workflow `GITHUB_TOKEN` cannot read `/traffic`: it needs a fine-grained PAT on this repo only with **Administration: read** | metrics-daily |
 | `POSTHOG_PERSONAL_API_KEY` | **MISSING** | `audience.json` has no site visitors and `utmClicks` in `public/_social/history.json` stays a constant 0 that is not a measurement. A PostHog personal API key with `query:read`; needs the `POSTHOG_PROJECT_ID` variable too. Not the public `PUBLIC_POSTHOG_KEY` | metrics-daily |
 | `YOUTUBE_CLIENT_ID` / `YOUTUBE_CLIENT_SECRET` / `YOUTUBE_REFRESH_TOKEN` | **MISSING** | YouTube Shorts stays disabled; the adapter logs why and the video posts normally everywhere else | daily-video (after #325) |
+| `TELEGRAM_CHANNEL_ID_ES` | **MISSING** until the owner creates the channel (see "Canales en español") | nothing in Spanish goes to Telegram: tracker updates, Spanish-headline light-scan alerts and the Spanish video cut stay off with a `::warning::`. Spanish-headline alerts are then not posted anywhere (they never go to the English channel) | telegram-notify, light-scan, daily-video, hourly-scan (asks the act agent for the Spanish sentence only when set), credential-canary |
+| `BLUESKY_HANDLE_ES` / `BLUESKY_PASSWORD_ES` | **MISSING** until the owner creates the account | no Spanish Bluesky posts: the nightly drafts no Spanish queue entries, the Spanish poster step warns and touches nothing, Spanish alerts and the Spanish video skip Bluesky | update-data (only as a yes/no), post-social-queue, light-scan, daily-video, credential-canary |
 
 ### Cloudflare — the Worker deploy (no longer dormant)
 
@@ -67,8 +70,8 @@ them. It needs a partner that was never set:
 
 | secret | status | without it | workflows |
 | --- | --- | --- | --- |
-| `CLOUDFLARE_API_TOKEN` | **set** (verify it still has the permissions below) | the Worker is not deployed; the job warns and the step summary says "Worker deploy skipped" | deploy-worker |
-| `CLOUDFLARE_ACCOUNT_ID` | **MISSING** | same — both are required, a partial pair deploys nothing | deploy-worker |
+| `CLOUDFLARE_API_TOKEN` | **set** (verify it still has the permissions below) | the Worker is not deployed; the job warns and the step summary says "Worker deploy skipped". `kv-newsletter-audit` (manual) warns and reads nothing | deploy-worker, kv-newsletter-audit |
+| `CLOUDFLARE_ACCOUNT_ID` | **MISSING** | same — both are required, a partial pair deploys nothing | deploy-worker, kv-newsletter-audit |
 
 The token needs the **"Edit Cloudflare Workers"** template permissions
 (Workers Scripts: Edit, Workers KV Storage: Edit, Workers Routes: Edit on the
@@ -111,6 +114,7 @@ with `npx wrangler secret put NAME` (prompts, nothing echoed), list names with
 | `GITHUB_DISPATCH_TOKEN` | **MISSING** until the owner creates it | the external scheduler logs a warning every 15 min and dispatches nothing: the light scan falls back to GitHub's own schedule, which ran 3–4 of 96 slots a day in December 2026 |
 | `CRON_SECRET` | **MISSING** (optional) | `POST /cron` answers 401 to everyone. The cron trigger still polls RSS every 15 min on its own; the route is only for a manual poll |
 | `ALERTS_SECRET` | **MISSING** until the owner creates it | `POST /alerts` answers 503, nothing new is stored, and `GET /alerts` answers 404 (or 503 once its last copy is 2 h old), so the site falls back to the static `alerts.json` |
+| `RESEND_API_KEY` | **MISSING** until the owner signs up (see "Newsletter" below) | `POST /newsletter/subscribe` answers 503 before reading the body, `GET /newsletter/status` says `configured: false`, and the `/newsletter/` form stays "coming soon" |
 
 ### `GITHUB_DISPATCH_TOKEN` — the external scheduler (decision D1)
 
@@ -223,18 +227,72 @@ that the step fails with a 404 hint. Check it by hand:
 curl -sI https://push.watchboard.dev/alerts   # 200 + ETag once the first scan has posted
 ```
 
+### Newsletter (relaunch with double opt-in)
+
+The newsletter was retired in #409 (it stored addresses and never sent
+anything). It is back, built per docs/proposals/newsletter.md, at zero cost on
+**Resend's free tier** (checked 2026-12-14: 3,000 transactional emails a month
+and 100 a day for the confirmations; marketing up to 1,000 contacts, 3
+segments, no send cap). The list lives at Resend; Watchboard keeps an address
+only while its confirmation is pending (≤ 48 h, KV prefix `nl-pending:`).
+The `newsletter:` keys of the old form are never read or written by the new
+code and are never emailed.
+
+Why Resend and not Kit (the proposal's first pick): Kit cannot send our
+confirmation email and its API documents no double opt-in, so double opt-in
+would hang on a form setting in Kit's dashboard that nothing in the repo can
+check. Resend sends the confirmation the Worker writes, keeps the confirmed
+list, and gives every broadcast a one-click unsubscribe
+(`{{{RESEND_UNSUBSCRIBE_URL}}}`) and a per-topic preference page.
+
+Until all of this is done, everything is a no-op with a warning: the form
+says "coming soon", `POST /newsletter/subscribe` answers 503, and
+`newsletter.yml` sends nothing.
+
+1. Create a free account at resend.com and **verify the sending domain**
+   `watchboard.dev` (Domains → Add; add the SPF/DKIM records in Cloudflare
+   DNS, and a DMARC record if there is none). Leave open and click tracking
+   **off** — the privacy notice says links carry campaign-level utm only.
+2. Create an API key with **Full access** (sending, contacts and broadcasts).
+3. Store it in both places:
+
+   ```bash
+   npx wrangler secret put RESEND_API_KEY   # the Worker (double opt-in)
+   gh secret set RESEND_API_KEY             # the repo (newsletter.yml)
+   ```
+
+4. Set the postal address for the footer (CAN-SPAM; a PO box works):
+   `gh variable set NEWSLETTER_POSTAL_ADDRESS --body "…"`.
+5. Create the segments and topics once:
+   `gh workflow run newsletter.yml -f mode=setup` (names are in
+   `src/lib/newsletter.ts`; the Worker and the sender look them up by name).
+6. Check the privacy notice (`/privacy/`, `/es/privacidad/`) — it names
+   `admin@watchboard.dev` as the contact for data requests — and the Worker
+   deploy (`deploy-worker.yml`, needs `CLOUDFLARE_ACCOUNT_ID`).
+7. Subscribe yourself on `/newsletter/`, confirm, then
+   `gh workflow run newsletter.yml -f mode=draft` and read the drafts in
+   Resend. Scheduled runs (Sundays 18:17 UTC) keep creating drafts until you
+   set `NEWSLETTER_SEND_MODE=send`.
+8. Delete the old `newsletter:` KV keys on the date you choose (proposal,
+   step 5); `kv-newsletter-audit.yml` counts them first.
+
+```bash
+curl -s https://push.watchboard.dev/newsletter/status   # {"configured":true,…} once the Worker has the key
+```
+
 ---
 
 ## Variables
 
-**One of the eight is set** (`X_POSTING_ENABLED=true`, 18 Oct 2026). The other
-seven fall back to their defaults, which is why some features look broken when
+**One of the variables is set**: `X_POSTING_ENABLED` (see "X" below). The
+rest fall back to their defaults, which is why some features look broken when
 they are simply switched off.
 
 | variable | default when unset | set it to | workflow |
 | --- | --- | --- | --- |
-| `X_POSTING_ENABLED` | X posting off | **set to `true`.** On its own it publishes nothing: the poster still sends only entries a human approved in `/social/`. See "Approving what X posts" below | post-social-queue |
-| `X_ALLOW_AUTO_APPROVED` | **only human-approved entries post** | **leave unset.** Setting `true` lets the AI publish without you approving in `/social/`. The account was suspended once for "inauthentic behavior" | post-social-queue |
+| `X_POSTING_ENABLED` | X posting off, and nothing announced in the ops chat | `true` turns the X poster on (human approvals only, unless `X_AUTO_MODE=rules`). Read `true` on 15 Dec 2026. See "X" below | post-social-queue, update-data (notifier) |
+| `X_AUTO_MODE` | **X posts only what a human approved in `/social/`** | `rules` once the preview reads well: X posts the rules judge's approvals itself — digest, data_viz, contested, cross_tracker, never breaking; English, text only, no repeats; ≤ 3 a day, 3 h apart; within budget. See "X" below | post-social-queue |
+| `X_ALLOW_AUTO_APPROVED` | — | **retired, delete it.** Ignored (with a warning) since `X_AUTO_MODE` replaced it | — |
 | `CLAUDE_MODEL` | `claude-sonnet-5-5` | nothing, normally. Set it to roll the hourly scan back to an older model without a commit | hourly-scan |
 | `META_IG_USER_ID` | Instagram adapter disabled | your Instagram professional account id | daily-video |
 | `META_FB_PAGE_ID` | Facebook adapter disabled | your Facebook Page id | daily-video |
@@ -244,38 +302,153 @@ they are simply switched off.
 | `POSTHOG_PROJECT_ID` | no PostHog numbers in `audience.json` | the numeric project id from PostHog's project settings | metrics-daily |
 | `POSTHOG_API_HOST` | `https://us.posthog.com` | `https://eu.posthog.com` only if the project lives in the EU cloud | metrics-daily |
 | `LIGHT_SCAN_MAX_AGE_MIN` | `60` — the delivery canary alerts when the last light scan is older | `30` once the Worker scheduler (#416) dispatches the light scan; GitHub's own `*/15` cron runs too late and too rarely for 30 | credential-canary (delivery job) |
-| `VIDEO_CUT` | the daily brief — 23s, logo intro, three trackers, outro | `hook` to publish the hook-first cut instead: 18s, opens on a real headline at ~1s, on-screen CTA. Both carry 15.0s of news; the difference is 8.0s of bookend against 3.0s (#243). Breaking brief only — the progress brief has no hook variant | daily-video |
+| `VIDEO_CUT` | **alternates a week each** (decision V1, 9 Dec 2026): odd ISO weeks the daily brief — 23s, logo intro, three trackers, outro; even ISO weeks the hook-first cut — 18s, opens on a real headline at ~1s, on-screen CTA. Both carry 15.0s of news; the difference is 8.0s of bookend against 3.0s (#243). Each day's cut is recorded as `cut` in `video/state/daily-log.json` | nothing while comparing. `hook` or `daily` pins one cut and stops the alternation. Breaking brief only — the progress brief has no hook variant | daily-video |
+| `TRACKER_DRAFTS_PER_WEEK` | **`0`: the story queue proposes no draft tracker** (owner decision "none for now", docs/proposals/trackers-scout-raiz.md) | a small integer such as `1`. The board issue "Cola de trackers (historias ausentes)" then offers that many "crear borrador" boxes a week, and only while `public/_metrics/quota.json` reads under 70 % (a fresh reading, at most 72 h old). Folding stories into existing trackers needs no budget | tracker-lifecycle (queue job) |
+| `NEWSLETTER_POSTAL_ADDRESS` | **no newsletter is sent** (warning, exit 0): CAN-SPAM requires a postal address in every issue | a postal address or PO box, as it should appear in the footer | newsletter |
+| `NEWSLETTER_FROM` | `Watchboard <newsletter@watchboard.dev>` | another sender on a domain verified in Resend (set the Worker `[vars]` entry of the same name too) | newsletter |
+| `NEWSLETTER_SEND_MODE` | scheduled runs create **drafts** you send from the Resend dashboard | `send`, after reviewing the first few weeks of drafts | newsletter |
 
 ---
 
-## Approving what X posts
+## X
 
-`X_POSTING_ENABLED=true` opens the path; it does not publish anything.
-`post-social-queue.ts` sends only entries whose status is `approved` — what a
-human approved in `/social/` — because `X_ALLOW_AUTO_APPROVED` is unset and
-should stay that way. Across the 49 queue files written before 18 Oct 2026
-there was **not one** approved entry, so the measured output to X was zero a
-day while 1–5 proposals a day waited in the queue.
+X (@watchboard_dev) was suspended in April 2026 for "inauthentic behavior"
+after a run of high-volume automated "BREAKING:" posts. From October it was
+allowed to post only what a human approved in `/social/`; nobody approved
+anything (75 proposals announced, none approved), so it posted nothing. Since
+December 2026 it can post **by rules, without a human**, behind one switch.
 
-Nothing used to tell you they were there. Now
-`scripts/notify-social-proposals.ts` announces each new one in the **private
-ops chat** (`TELEGRAM_ALERT_CHAT_ID`, never the public channel) with its type,
-tracker, judge score and verdict, the judge's comment, a fact-check summary,
-its slot, a link to the tracker and a link to `/social/`. It runs after the
-nightly writes the queue and again at each of the four posting slots, and
-records what it announced in `public/_social/notified-proposals.json` so it
-never repeats itself. A failed send is deliberately **not** recorded, so the
-next run tries again.
+### The switches
 
-So the working loop is: alert arrives → open `/social/` → approve or reject →
-the next slot (08:00 / 13:00 / 18:00 / 22:00 UTC) posts what you approved.
+| variable | what it does |
+| --- | --- |
+| `X_POSTING_ENABLED` | Master switch. Anything but `true` = the X step of `post-social-queue.yml` does not run (and the script refuses to post if run by hand), and `notify-social-proposals.ts` announces nothing. Docs said `false` from 9 Dec 2026 (decision D2); on 15 Dec 2026 it read `true`. Check its value under Settings → Secrets and variables → Actions → Variables |
+| `X_AUTO_MODE` | `rules` = X also posts what the rules judge approved, under the X rules below. Unset or `off` = X posts only entries a human approved in `/social/`. Any other value is treated as off, with a warning |
+| `X_ALLOW_AUTO_APPROVED` | **Retired.** It let every auto-approved entry through in arrival order with none of the rules below. Ignored, with a warning in the run log while it is still set; delete it |
+
+### What X posts with `X_AUTO_MODE=rules`
+
+`scripts/post-social-queue.ts` (rules in `scripts/lib/x-rules.ts`, numbers in
+`social-config.json` → `x`), on every hourly run of `post-social-queue.yml`,
+after the Bluesky steps:
+
+- **Only entries the rules judge approved** (`PUBLISH` at or above
+  `judge.autoApproveThreshold`, `approval` `auto` or `rules`) and that
+  Bluesky has not dropped.
+- **Types:** `digest`, `data_viz`, `contested`, `cross_tracker`. Never
+  `breaking` (fast-moving single-source news is what got the account
+  flagged) and never a `thread` (threads are self-replies), whatever the
+  config says. `stale_data` and `escalation` are not on the list. Light-scan
+  alerts never reach X: they are not queue entries, and the X poster reads
+  only the queue.
+- **English only.** No mentions, no replies, no "BREAKING:"-style opener, no
+  hashtags in the text; the post carries `x.hashtag` (none by default: X's
+  spam rules name the misuse of popular hashtags, the topic tags we used
+  — #Gaza, #Ukraine — are exactly those, and #Watchboard brings no reach).
+- **No repeats:** never the same text as an X post of the last 30 days; no
+  near-duplicate (60 % of the same words) of the same tracker's X posts of
+  the last 7 days, no figure that contradicts or merely repeats them
+  (`findInconsistency`); one X post per tracker per day; one `contested` a
+  day.
+- **Text only, never a media upload.** The link — the event page when the
+  entry has one, else the tracker page, with `utm_source=x` — is the post's
+  last line, so X draws the card under it from the page's `og:image`; the
+  post is billed as text ($0.01; an image post is $0.02). At most 280
+  characters with the link counted as 23 (t.co) and emoji as 2. A long text loses whole sentences from the end,
+  never part of one; if its first sentence does not fit, it is not posted.
+  The AI label line is added when it fits.
+- **Pace:** at most **3 X posts per UTC day**, at least **3 h apart**, one
+  per run. When several are eligible, the best-ranked goes first: judge
+  score (40), mean source tier of the tracker's last 7 days of events (25),
+  tracker activity index (25), freshness of the slot (10). The rest wait for
+  a later run, up to the 26 h catch-up window.
+- **Budget:** never more than `budget.json` → `remaining`; each post is
+  charged on the day it goes out. 3 a day × 31 days × $0.01 = $0.93 of the
+  $1.00 monthly target.
+
+A **human approval in `/social/`** (`approval: 'manual'`) still posts to X
+with the switch on or off: it skips the type, language and judge rules (you
+decided), goes ahead of the rule approvals, and is still held to the pace,
+the budget, text only and the exact-duplicate check. Approvals older than the
+26 h catch-up window are reported as warnings, not posted.
+
+### Preview before turning it on
+
+Read-only; posts nothing (Bluesky included), writes nothing, needs no X
+secret:
+
+```bash
+gh workflow run post-social-queue.yml -f x_preview=true   # output in the run's step summary
+npx tsx scripts/post-social-queue.ts --dry-run --mode rules   # the same, locally
+```
+
+It prints what X would post at this run and at every remaining hourly run
+today (07:13–23:13 UTC), the exact text of each post, and for every other
+candidate why it was skipped or would wait (type, duplicate, daily cap,
+spacing, budget…). `--mode off` previews the human-approvals-only path.
+
+### Turning it on
+
+1. On X, signed in as @watchboard_dev: **Settings and privacy → Your
+   account → Account information → Automation** → mark the account as
+   automated and set the managing account to the owner's personal X
+   account. X then shows the "Automated" label on the profile, which is
+   what its automation rules ask of a bot account.
+2. Keep the profile bio saying the account posts automatically (for
+   example "Automated posts from watchboard.dev, AI-written from cited
+   sources").
+3. In the [X developer portal](https://developer.x.com/), check that the
+   app behind `X_API_KEY` is listed under the project, has Read and Write
+   permission, and that pay-per-use credits are available (about $1 a
+   month at this pace). Then `gh workflow run x-api-check.yml -f
+   mode=verify` (read-only).
+4. Run the preview above and read the posts it would make.
+5. Set the repository variable `X_AUTO_MODE` to `rules` (and
+   `X_POSTING_ENABLED` to `true` if it is not). Delete
+   `X_ALLOW_AUTO_APPROVED` if it exists.
+
+The first post goes out at the next hourly run with an eligible entry.
+Every post is in `public/_social/history.json` (`platform: 'x'`), the
+queue entry's `postedTo.x`, and `budget.json`.
+
+### Rolling back
+
+- **Stop the rules, keep human approvals:** set `X_AUTO_MODE` to `off` (or
+  delete it). Takes effect at the next run.
+- **Stop X entirely:** set `X_POSTING_ENABLED` to `false`. The queue is
+  still written and judged every night as history
+  (`npx tsx scripts/social-proposal-history.ts`, `--from <date>`, `--json`).
+- A post already published is deleted on X by hand; nothing re-posts it
+  (its entry carries `postedTo.x`).
+
+### Reviewing the proposal history
+
+```bash
+npx tsx scripts/social-proposal-history.ts                    # all queue files, one row per month + total
+npx tsx scripts/social-proposal-history.ts --from 2026-12-09  # since a given day
+npx tsx scripts/social-proposal-history.ts --json             # the same numbers as JSON
+```
+
+Per month it counts entries by status, judge verdict, type and language,
+plus human-approved entries, entries judged PUBLISH and approved, and what
+actually went to X and to Bluesky. A REVIEW entry's `judge.comment` says
+which figure was not found in the tracker data.
+
+### Announcements in the ops chat
+
+While `X_POSTING_ENABLED=true`, `scripts/notify-social-proposals.ts`
+announces each entry still waiting for a human in the **private ops chat**
+(`TELEGRAM_ALERT_CHAT_ID`, never the public channel), with a link to
+`/social/`, once (`public/_social/notified-proposals.json`). With
+`X_AUTO_MODE=rules`, entries the X rules will post anyway may still be
+announced; approving one only moves it ahead in X's order.
 
 ---
 
 ## What to configure, in priority order
 
-1. ~~**`X_POSTING_ENABLED=true`**~~ — done, 18 Oct 2026. Keep
-   `X_ALLOW_AUTO_APPROVED` unset so nothing publishes without your approval.
+1. **`X_AUTO_MODE=rules`** — X then posts by rules, ≤ 3 a day. First the
+   X-side steps and the preview in "X" → "Turning it on".
 2. **`META_PAGE_ACCESS_TOKEN`** (secret) + **`META_IG_USER_ID`**,
    **`META_FB_PAGE_ID`** (variables) — all three or Instagram and Facebook
    stay off. Partial configuration is detected and reported, not guessed at.
@@ -417,6 +590,90 @@ accounts only the owner has. Everything scriptable is already scripted:
 `scripts/youtube-oauth.ts` mints the refresh token locally, and
 `video-destinations-check.yml` verifies any configured destination read-only,
 publishing nothing.
+
+---
+
+## Canales en español
+
+Decisión del dueño (2026-12-15): canales en español **aparte** de los
+ingleses. Telegram @watchboard_dev y Bluesky @watchboard.bsky.social siguen
+solo en inglés (decisión del 2026-12-14: su audiencia llegó por el inglés);
+el español va a un canal de Telegram y una cuenta de Bluesky nuevos. Todo el
+código ya está en `main` y no hace nada (solo un `::warning::`) hasta que
+existan estos tres secretos:
+
+| secreto | qué es |
+| --- | --- |
+| `TELEGRAM_CHANNEL_ID_ES` | id del canal de Telegram en español; el mismo bot de `TELEGRAM_BOT_TOKEN` debe ser administrador |
+| `BLUESKY_HANDLE_ES` | handle de la cuenta de Bluesky en español (p. ej. `watchboard-es.bsky.social`) |
+| `BLUESKY_PASSWORD_ES` | una **app password** de esa cuenta, nunca la contraseña de la cuenta |
+
+Qué publica cada canal en cuanto existe (lógica en
+`scripts/lib/spanish-channels.ts`):
+
+- **Actualizaciones de trackers** (Telegram ES, `telegram-notify.yml`): el
+  agente del hourly escribe, en la misma llamada, una oración en español
+  (`summaryEs` en el digest; solo se le pide si existe
+  `TELEGRAM_CHANNEL_ID_ES`). Se descarta si no se lee como español o trae una
+  cifra que el resumen en inglés no tiene. Mismo formato que el canal inglés,
+  etiquetas en español, KPI solo de una traducción servida, enlace a la página
+  del evento (marcada "en inglés") o a `/es/<tracker>/`. Mismos topes: 3 por
+  corrida, 10 por día. Registro propio: `public/_hourly/telegram-sent-es.json`.
+- **Alertas del light scan** (Telegram ES y Bluesky ES): solo las de titular
+  en español ("Alerta automática, sin verificar · medio (tier N) · fuente").
+  Tope de 6 por día y enfriamiento de 12 h contados por canal de idioma. Sin
+  los secretos, esas alertas no se publican en ningún lado (nunca en el canal
+  inglés).
+- **Cola social** (Bluesky ES, `post-social-queue.yml`): el nightly pide
+  versiones en español de hasta 4 entradas al día, primero trackers de
+  Latinoamérica (`social-config.json` → `spanish`), con las mismas reglas del
+  juez; separación de 45 min y un `contested` al día por cuenta.
+- **Video diario** (Telegram ES y Bluesky ES, `daily-video.yml`): el corte
+  narrado en español (ElevenLabs `--lang es`) solo se produce si hay un canal
+  en español, y solo con trackers que tengan titular en español vigente.
+
+### Configurarlo, paso a paso
+
+1. **Canal de Telegram.** En Telegram: *Nuevo canal* → nombre (p. ej.
+   "Watchboard en español") → público, con usuario (p. ej.
+   `@watchboard_es`).
+2. **El bot como administrador.** En el canal: *Administradores* → *Agregar
+   administrador* → busca el bot de Watchboard (el mismo de
+   `TELEGRAM_BOT_TOKEN`) → con permiso **Publicar mensajes**.
+3. **El id del canal.** Si el canal es público, sirve el usuario con arroba:
+   `@watchboard_es`. Para el id numérico: publica cualquier mensaje en el
+   canal y luego
+   ```bash
+   curl -s "https://api.telegram.org/bot<TOKEN>/getUpdates" | jq '.result[].channel_post.chat | {id, title}'
+   ```
+   El id es un número negativo que empieza con `-100`. No debe ser el de
+   `TELEGRAM_CHANNEL_ID` ni el de `TELEGRAM_ALERT_CHAT_ID`: el código se
+   niega a publicar si coinciden.
+4. **Cuenta de Bluesky.** Crea la cuenta en bsky.app (handle propio, p. ej.
+   `watchboard-es.bsky.social`; no puede ser el de `BLUESKY_HANDLE`).
+5. **App password.** En Bluesky: *Configuración* → *Privacidad y seguridad*
+   → *Contraseñas de app* → *Agregar* (sin acceso a mensajes directos).
+   Cópiala; solo se muestra una vez.
+6. **Los secretos:**
+   ```bash
+   gh secret set TELEGRAM_CHANNEL_ID_ES --body "@watchboard_es"     # o el id -100…
+   gh secret set BLUESKY_HANDLE_ES --body "watchboard-es.bsky.social"
+   gh secret set BLUESKY_PASSWORD_ES                                 # pega la app password cuando la pida
+   ```
+   Se pueden crear por separado: cada canal funciona solo.
+
+### Verificarlo sin publicar nada
+
+```bash
+gh workflow run credential-canary.yml   # paso "Check Spanish channels": getMe + getChatMember + login, sin enviar nada
+```
+
+El paso queda verde con un `::warning::` mientras no haya secretos, y rojo si
+el bot no es administrador que puede publicar, si la app password no entra o
+si un id en español coincide con uno inglés. En local, con las variables en
+el entorno: `npx tsx scripts/check-spanish-channels.ts`. Y para ver qué
+publicaría la cuenta de Bluesky en español sin publicar:
+`npx tsx scripts/bluesky-post.ts --account es --dry-run`.
 
 ---
 

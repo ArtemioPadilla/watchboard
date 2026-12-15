@@ -14,10 +14,18 @@ on:
   # near it. Splitting the three locales across three days means one run is one
   # locale's worth of quota rather than three, and a day that fails loses that
   # locale for a week instead of taking the other two down with it.
+  #
+  # Wednesday is an EXTRA Spanish run (owner decision TR, 2026-12-09: Spanish
+  # is the locale that matters and the one furthest behind — 22 trackers, a
+  # median 234 days). It only exists to use spare quota, so it runs only when
+  # a one-turn probe shows the Max window under 70% (scripts/metrics/quota.ts
+  # `headroom`); otherwise it stops with a notice and Sunday's run is the one
+  # that counts. Same plan, same validation, same commit path as every run.
   schedule:
-    - cron: '0 22 * * 0'  # Sunday   — es
-    - cron: '0 22 * * 2'  # Tuesday  — fr
-    - cron: '0 22 * * 4'  # Thursday — pt
+    - cron: '0 22 * * 0'  # Sunday    — es
+    - cron: '0 22 * * 2'  # Tuesday   — fr
+    - cron: '0 22 * * 3'  # Wednesday — es, extra, only with quota headroom
+    - cron: '0 22 * * 4'  # Thursday  — pt
   workflow_dispatch:
     inputs:
       tracker_slug:
@@ -28,6 +36,12 @@ on:
         description: 'Target locale code (e.g., es, fr, pt)'
         required: false
         default: 'es'
+
+# Shared with translate-materialise.yml (the daily write-back from the
+# memory): both write data-{locale}/, i18n/memory/ and the hash files.
+concurrency:
+  group: translate-tracker-data
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -43,7 +57,8 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       github.event_name == 'schedule' ||
       github.event.workflow_run.conclusion == 'success'
-    timeout-minutes: 90
+    # Three agent sessions of four chunks each, then the deterministic steps.
+    timeout-minutes: 150
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -84,10 +99,13 @@ jobs:
           # the locale. Defaulting to `es` here instead would have translated
           # Spanish three times a week and left fr and pt frozen — silently,
           # because every page still renders.
+          # `optional=true` marks the run that must find quota headroom first.
+          OPTIONAL=false
           if [ -z "$LOCALE" ]; then
             case "$EVENT_SCHEDULE" in
               '0 22 * * 0') LOCALE=es ;;
               '0 22 * * 2') LOCALE=fr ;;
+              '0 22 * * 3') LOCALE=es; OPTIONAL=true ;;
               '0 22 * * 4') LOCALE=pt ;;
               '') LOCALE=es ;;  # dispatch with the input left blank
               *)
@@ -96,7 +114,8 @@ jobs:
                 ;;
             esac
           fi
-          echo "Locale for this run: $LOCALE (event: $EVENT_NAME)"
+          echo "Locale for this run: $LOCALE (event: $EVENT_NAME, optional: $OPTIONAL)"
+          echo "optional=$OPTIONAL" >> "$GITHUB_OUTPUT"
 
           if [ "$SLUG" != "all" ]; then
             # Manual trigger for a specific tracker
@@ -131,176 +150,184 @@ jobs:
             echo "Trackers to translate: $SLUGS"
           fi
 
-      # What to translate is decided here, not by the model: one entry per file
-      # whose English changed since *this locale* last accepted it. The hash
-      # file used to hold a single "locale" that every run overwrote, so a fr
-      # run marked es and pt as done (all 134 files said "fr" in Dec 2026).
-      # Format and migration: scripts/lib/translation-run.ts.
+      # ── Quota headroom for the optional run (decision TR) ──
+      # The same one-turn probe as the nightly's quota guard, same model
+      # expression (plans can carry per-model weekly windows). Only the
+      # Wednesday run asks; the weekly runs keep their slot whatever the quota.
+      - name: Quota probe
+        id: quota_probe
+        if: steps.resolve.outputs.optional == 'true' && steps.resolve.outputs.slugs != ''
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: "--max-turns 3 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
+          prompt: 'Reply with exactly: ok'
+
+      # Fails closed: ≥ 70% of the Max window, the warning band without a
+      # figure, a rejected session or no reading at all mean `proceed=false`,
+      # a ::notice:: (a ::warning:: when nothing could be read) and a line in
+      # the summary. The job stays green: skipping is the intended outcome.
+      - name: Quota headroom
+        id: quota_gate
+        if: steps.resolve.outputs.optional == 'true' && steps.resolve.outputs.slugs != ''
+        env:
+          EXECUTION_FILE: ${{ steps.quota_probe.outputs.execution_file }}
+          LOCALE: ${{ steps.resolve.outputs.locale }}
+        run: |
+          npx tsx scripts/metrics/quota.ts read --file "$EXECUTION_FILE" --source translate-extra --out "$RUNNER_TEMP/quota/probe.json"
+          npx tsx scripts/metrics/quota.ts headroom --reading "$RUNNER_TEMP/quota/probe.json" --max 0.70 --what "extra ${LOCALE} translation run"
+
+      # What to translate is decided here, not by the model. The pending files
+      # are planned per locale by sha256 of the English (hash format and
+      # migration: scripts/lib/translation-run.ts). Their translatable strings
+      # go into one table: ordered by what readers see (meta, kpis, the newest
+      # digests and the last 30 days of events across every tracker, most
+      # active tracker first, then timeline, claims, political, the rest, and
+      # older partitions last), deduplicated, minus what the translation
+      # memory (i18n/memory/{locale}.json) already holds, cut into chunks of
+      # MAX_CHARS English characters (scripts/translate/string-table.ts).
+      #
+      # The model used to read and rewrite whole JSON files with tools; a run
+      # finished about three files while 9,837 were pending per locale. Now it
+      # only sees strings and returns strings.
       - name: Plan pending translations
         id: plan
-        if: steps.resolve.outputs.slugs != ''
+        # quota_gate only runs on the optional Wednesday run; elsewhere its
+        # output is empty and the plan goes ahead.
+        if: steps.resolve.outputs.slugs != '' && steps.quota_gate.outputs.proceed != 'false'
         env:
           LOCALE: ${{ steps.resolve.outputs.locale }}
           SLUGS: ${{ steps.resolve.outputs.slugs }}
         run: |
-          npx tsx scripts/translation-run.ts plan \
+          # Three agent sessions (the three "Translate strings" steps below),
+          # each with a fresh context, of four chunks each.
+          npx tsx scripts/translate/cli.ts extract \
             --locale "$LOCALE" \
             --slugs "$SLUGS" \
-            --out "$RUNNER_TEMP/translation-plan.json"
-          cp "$RUNNER_TEMP/translation-plan.json" "$GITHUB_WORKSPACE/.translation-plan.json"
+            --out-dir .translate \
+            --state "$RUNNER_TEMP/translate-state.json" \
+            --rules-out "$RUNNER_TEMP/translate-rules.txt" \
+            --max-chars 40000 --batches 3 --per-batch 4
+          bash scripts/ci/set-output-file.sh rules "$RUNNER_TEMP/translate-rules.txt"
 
-      - name: Translate data with Claude Code
-        id: translate
-        if: steps.plan.outputs.pending_files != '' && steps.plan.outputs.pending_files != '0'
+      - name: Translate strings (session 1)
+        id: translate1
+        if: steps.plan.outputs.batch1 != ''
         uses: anthropics/claude-code-action@v1
-        env:
-          TRANSLATOR_LOCALE: ${{ steps.resolve.outputs.locale }}
-          TRACKER_SLUG: ${{ steps.plan.outputs.slugs }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: true
+          # Read and Write only: no shell, no web, no sub-agents. The agent
+          # reads chunk files and writes reply files under .translate/;
+          # anything it changes under trackers/ or i18n/ is undone before the
+          # replies are applied.
+          claude_args: >-
+            --allowedTools "Read,Write"
+            --max-turns 12 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
           prompt: |
-            You are the data translator for the Watchboard platform.
-            Your task: translate tracker data files into ${{ steps.resolve.outputs.locale }}.
+            You are the data translator for the Watchboard platform. Target locale: ${{ steps.resolve.outputs.locale }}.
 
-            Target locale: ${{ steps.resolve.outputs.locale }}
-            Work list: .translation-plan.json (in the repository root)
+            YOUR CHUNKS: ${{ steps.plan.outputs.batch1 }}
+            For each chunk number N, in order: Read .translate/in-N.json, then write
+            .translate/out-N.json with ONE Write call, then go to the next chunk. Do
+            not read anything else and do not edit any other file. Finish a chunk
+            before starting the next: if you run out of turns, what you wrote is kept.
 
-            STEP 1 — READ THE WORK LIST AND THE FIELD SPEC:
-            Read .translation-plan.json. For each tracker it lists `files`: the
-            files under trackers/{slug}/data/ whose English changed since the
-            last ${{ steps.resolve.outputs.locale }} translation (or that have no translation yet), and
-            `pendingEvents`: how many data/events/*.json partitions are pending.
-            Only these need work. Trackers are ordered most visible first.
-            Read src/lib/translation-fields.ts for which fields are translatable
-            in each file. digests.json is also translatable: `title` and
-            `summary` of each entry.
+            Do the work yourself in this turn: no sub-agents (Task/Agent) and no
+            background tasks. When you stop, the run ends and nothing resumes.
 
-            STEP 2 — WORK ORDER (you may run out of turns; what you finish is kept):
-            1. meta.json and kpis.json for every tracker in the list, in list order.
-            2. digests.json for every tracker in the list.
-            3. The other listed files (timeline.json, claims.json, …).
-            4. Event partitions (data/events/*.json), only if turns remain.
+            ${{ steps.plan.outputs.rules }}
 
-            For each file, read trackers/{slug}/data/{file} and write the
-            translation to trackers/{slug}/data-${{ steps.resolve.outputs.locale }}/{file}
-            (events: data-${{ steps.resolve.outputs.locale }}/events/{date}.json). Create the directory if needed.
-            Always start from the CURRENT English file, never from an existing
-            translation — an existing translation may be months old and have
-            a different shape.
+      # Later sessions only start while the Max window has room: the reading
+      # comes from the previous session's own rate_limit_event. Fails closed
+      # (no reading, the warning band without a figure, ≥ 85 %) — the run then
+      # applies what it has.
+      - name: Quota after session 1
+        id: quota1
+        if: ${{ !cancelled() && steps.plan.outputs.batch2 != '' }}
+        env:
+          EXECUTION_FILE: ${{ steps.translate1.outputs.execution_file }}
+        run: |
+          npx tsx scripts/metrics/quota.ts read --file "$EXECUTION_FILE" --source translate-session-1 --out "$RUNNER_TEMP/quota/session1.json"
+          npx tsx scripts/metrics/quota.ts headroom --reading "$RUNNER_TEMP/quota/session1.json" --max 0.85 --what "translation session 2"
 
-            Translation rules for meta.json — translate these fields:
-            - heroHeadline
-            - heroSubtitle
-            - dateline — all of it: "DAY 4214 — APRIL 2026 — INVESTIGATION STATUS"
-              and "July 25, 2024–Present" are text, not names. Translate the
-              words and write dates the target-language way (see FORMAT below).
-            - footerNote — translate the sentence; outlet and agency names in it stay as written
-            - operationName — see NAMES below; usually copied unchanged
-            Copy ALL other fields (lastUpdated, dayCount, breaking, provenance, etc.) exactly as-is.
-            `lastUpdated` in particular must be the English value byte for byte:
-            the site serves a translation only while its lastUpdated is not older
-            than the English one.
+      - name: Translate strings (session 2)
+        id: translate2
+        if: ${{ !cancelled() && steps.plan.outputs.batch2 != '' && steps.quota1.outputs.proceed == 'true' }}
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
+          claude_args: >-
+            --allowedTools "Read,Write"
+            --max-turns 12 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+          prompt: |
+            You are the data translator for the Watchboard platform. Target locale: ${{ steps.resolve.outputs.locale }}.
 
-            Translation rules for kpis.json — for each item in the array, translate:
-            - label
-            - contestNote (if present)
-            - deltaNote (if present)
-            Copy ALL other fields (id, value, color, source, contested, delta, deltaDetail, trend, lastUpdated, tier) exactly as-is.
+            YOUR CHUNKS: ${{ steps.plan.outputs.batch2 }}
+            For each chunk number N, in order: Read .translate/in-N.json, then write
+            .translate/out-N.json with ONE Write call, then go to the next chunk. Do
+            not read anything else and do not edit any other file. Finish a chunk
+            before starting the next: if you run out of turns, what you wrote is kept.
 
-            Translation rules for digests.json — translate `title` and `summary`
-            of each entry, copy every other field. Keep the English order
-            (newest first). You may stop early and leave out the OLDEST entries
-            at the end, but never skip, reorder or add an entry.
+            Do the work yourself in this turn: no sub-agents (Task/Agent) and no
+            background tasks. When you stop, the run ends and nothing resumes.
 
-            LANGUAGE VARIANT (target locale: ${{ steps.resolve.outputs.locale }}):
-            - es: Mexican / neutral Latin American Spanish, never Castilian
-              ("presiona", not "pulsa"; "computadora", not "ordenador";
-              "financiamiento", not "financiación").
-            - fr: French as written in France, with French typography: a
-              non-breaking space before « : ; ? ! », quotes as « … ».
-            - pt: Brazilian Portuguese.
-            Every translatable string must end up in the target language. An
-            English sentence left in a translated file is caught after the run
-            (scripts/check-translations.ts) and the file is deleted, so the
-            reader sees English anyway and the work is lost.
+            ${{ steps.plan.outputs.rules }}
 
-            CAPITALISATION — sentence case in es, fr and pt. The English
-            headlines and KPI labels are in Title Case; the translations are not:
-            capital on the first word and on proper nouns only.
-              EN "Record Poverty Reduction Under AMLO's Social Programs"
-              es "Reducción récord de la pobreza con los programas sociales de AMLO"  (not "Reducción Récord de Pobreza…")
-              pt "Chernobyl: 40 anos após o desastre"  (not "40 Anos Após…")
-            Month and weekday names are lowercase in all three: "18 de maio",
-            "12 de abril de 2026", "le 7 décembre".
+      - name: Quota after session 2
+        id: quota2
+        if: ${{ !cancelled() && steps.plan.outputs.batch3 != '' && steps.quota1.outputs.proceed == 'true' }}
+        env:
+          EXECUTION_FILE: ${{ steps.translate2.outputs.execution_file }}
+        run: |
+          npx tsx scripts/metrics/quota.ts read --file "$EXECUTION_FILE" --source translate-session-2 --out "$RUNNER_TEMP/quota/session2.json"
+          npx tsx scripts/metrics/quota.ts headroom --reading "$RUNNER_TEMP/quota/session2.json" --max 0.85 --what "translation session 3"
 
-            FORMAT — numbers and dates inside translated text:
-            - es (Mexico): 1,234.5 · "28 mil millones de dólares" (not "$28 mil
-              millones de USD") · "12 de abril de 2026"
-            - fr: 1 234,5 (non-breaking space) · "14 millions" (never the
-              English word "million" after a number) · "3 130 milliards de
-              dollars" · "12 avril 2026"
-            - pt (Brazil): 1.234,5 · "13,4 milhões" · "US$ 28 bi" · "12 de abril de 2026"
-            Change the format, never the figure: every number, date and
-            percentage must say exactly what the English says. The KPI `value`
-            field is NOT translatable and must stay byte-identical (the
-            workflow rejects the tracker otherwise) — format only numbers that
-            appear inside the translatable strings listed above.
+      - name: Translate strings (session 3)
+        id: translate3
+        if: ${{ !cancelled() && steps.plan.outputs.batch3 != '' && steps.quota2.outputs.proceed == 'true' }}
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
+          claude_args: >-
+            --allowedTools "Read,Write"
+            --max-turns 12 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+          prompt: |
+            You are the data translator for the Watchboard platform. Target locale: ${{ steps.resolve.outputs.locale }}.
 
-            NAMES:
-            - People, places, organisations, outlets and acronyms stay as
-              written (Reuters, AP, BBC, IAEA, UN, NATO, HRANA, IDF, IRGC, etc.).
-            - operationName: copy it unchanged unless the operation or case
-              has an established official name in the target language. Never
-              half-translate one ("Opération Epic Fury / Lion rugissant" is
-              wrong; "Operation Epic Fury" is right). A plain descriptive
-              label such as "Full-Scale Invasion" is not a name: translate it.
-            - Source names are in the `source` field, which you do not translate.
+            YOUR CHUNKS: ${{ steps.plan.outputs.batch3 }}
+            For each chunk number N, in order: Read .translate/in-N.json, then write
+            .translate/out-N.json with ONE Write call, then go to the next chunk. Do
+            not read anything else and do not edit any other file. Finish a chunk
+            before starting the next: if you run out of turns, what you wrote is kept.
 
-            GLOSSARY — use these renderings consistently:
-            | English | es | fr | pt |
-            | forced disappearance / were forcibly disappeared | desaparición forzada / fueron víctimas de desaparición forzada | disparition forcée / ont été victimes de disparition forcée | desaparecimento forçado / foram vítimas de desaparecimento forçado |
-            | ceasefire | cese al fuego (one form per text; not "alto al fuego" next to it) | cessez-le-feu | cessar-fogo |
-            | police officers (killed, wounded) | policías, agentes | policiers | policiais, agentes (not "oficiais", a military rank) |
-            | Breaking: (title prefix) | Última hora: | Dernière minute : | Urgente: |
-            | Day 45 / DAY 45 | Día 45 / DÍA 45 | Jour 45 / JOUR 45 | Dia 45 / DIA 45 |
-            | Present (in "2016–Present") | presente | aujourd'hui | presente |
-            | casualties (military) | bajas | pertes | baixas |
-            | an estimated N | unos N, alrededor de N (not "un estimado de N") | environ N | cerca de N |
-            | curated | seleccionado (not "curado") | sélectionné | selecionado |
-            | tracker (the product) | tracker | tracker | rastreador |
+            Do the work yourself in this turn: no sub-agents (Task/Agent) and no
+            background tasks. When you stop, the run ends and nothing resumes.
 
-            ACCURACY — translate, do not edit: no sentence left out, nothing
-            added that the English does not say (an April 2026 pt digest
-            dropped "an estimated 1,000–1,200 people jailed" and invented "um
-            ponto de impasse nas negociações"). If a sentence is hard, render it
-            plainly rather than skip it.
+            ${{ steps.plan.outputs.rules }}
 
-            OUTPUT:
-            - Preserve HTML tags (like <br>) exactly as-is
-            - Maintain the exact same JSON structure and field order
-            - Output valid, pretty-printed JSON (2-space indent)
-
-            HOW YOUR OUTPUT IS CHECKED (per tracker, by the workflow):
-            A translated file must be the English file with only the translatable
-            strings changed: same keys, same array lengths, every other value
-            identical, and valid against the site's schema. If any file you
-            changed for a tracker fails, ALL of your changes to that tracker are
-            discarded; other trackers are unaffected. So a tracker you cannot
-            finish correctly is better left untouched.
-
-            IMPORTANT RULES:
-            - Do NOT read or write translation-hashes.json — the workflow records
-              what was translated after validating it. Edits to it are discarded.
-            - Do NOT modify any English file under trackers/*/data/, or any other
-              locale's data-*/ directory. Such edits are discarded.
-            - Do NOT translate source names, organization names, or acronyms
-            - Do NOT commit or push — the workflow handles that
-            - Do the work yourself in this turn: no sub-agents (Task/Agent) and no
-              background tasks. When you stop, the run ends and nothing resumes —
-              5 of 13 translation runs ended "waiting for background agents" with
-              nothing written.
-          claude_args: "--max-turns 50 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
+      # Deterministic from here on. Each reply entry is checked (empty, English
+      # left in, tags/URLs/placeholders broken, padded → rejected and retried
+      # in a later run); accepted ones go into the memory. Then every pending
+      # file the memory now fully covers is written back: the English file's
+      # own text with only the translatable strings replaced, so ids, values,
+      # dates, sources and lastUpdated are the English bytes. Runs even when a
+      # session failed (turn limit, quota): what was finished is kept.
+      - name: Apply translations and write locale files
+        id: apply
+        if: ${{ !cancelled() && steps.plan.outputs.pending_files != '' && steps.plan.outputs.pending_files != '0' }}
+        env:
+          LOCALE: ${{ steps.resolve.outputs.locale }}
+        run: |
+          npx tsx scripts/translate/cli.ts apply \
+            --locale "$LOCALE" \
+            --dir .translate \
+            --state "$RUNNER_TEMP/translate-state.json" \
+            --report "$RUNNER_TEMP/translate-apply.json" \
+            --written "$RUNNER_TEMP/translate-written.txt"
 
       # Judged per tracker, on the files this run changed. This used to be two
       # bash loops over every data-{locale}/ in the repo, all or nothing: April
@@ -308,7 +335,13 @@ jobs:
       # commit, and the job went green having published nothing (the 4 and 7
       # December 2026 runs translated 30+ files each and discarded them).
       #
-      # Runs even when the translate step failed (turn limit, quota): what was
+      # The files come from the write-back above now, not from the model, so
+      # a rejection here means the English itself fails its schema (or a bug
+      # in the write-back), not a translation slip. `--also` names files that
+      # came out byte-identical to the committed translation: git sees no
+      # change, but their hash still has to be recorded.
+      #
+      # Runs even when a translate step failed (turn limit, quota): what was
       # finished is still published, and the failed step keeps the job red.
       - name: Validate per tracker and record hashes
         id: validate
@@ -316,20 +349,27 @@ jobs:
         env:
           LOCALE: ${{ steps.resolve.outputs.locale }}
         run: |
-          rm -f .translation-plan.json
+          rm -rf .translate
           npx tsx scripts/translation-run.ts validate \
             --locale "$LOCALE" \
             --report "$RUNNER_TEMP/translation-report.json" \
-            --stage "$RUNNER_TEMP/translation-stage.txt"
+            --stage "$RUNNER_TEMP/translation-stage.txt" \
+            --also "$RUNNER_TEMP/translate-written.txt"
 
       - name: Commit and push
         id: push
-        if: ${{ !cancelled() && steps.validate.outputs.published != '' && steps.validate.outputs.published != '0' }}
+        # A run whose strings did not yet complete any file still commits the
+        # memory: the next run finishes those files from it.
+        if: >-
+          ${{ !cancelled() && steps.validate.outcome == 'success' && (
+            (steps.validate.outputs.published != '' && steps.validate.outputs.published != '0') ||
+            (steps.apply.outputs.memory_added != '' && steps.apply.outputs.memory_added != '0')) }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LOCALE: ${{ steps.resolve.outputs.locale }}
-          PUBLISHED: ${{ steps.validate.outputs.published }}
-          REJECTED: ${{ steps.validate.outputs.rejected }}
+          PUBLISHED: ${{ steps.validate.outputs.published || '0' }}
+          REJECTED: ${{ steps.validate.outputs.rejected || '0' }}
+          MEMORY_ADDED: ${{ steps.apply.outputs.memory_added || '0' }}
         run: |
           # Restore remote URL with GITHUB_TOKEN (claude-code-action may have changed it)
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
@@ -338,17 +378,30 @@ jobs:
           # Stage exactly what validation accepted. Everything else it found
           # has already been put back, but staging by list means a stray file
           # can never ride along.
-          git --literal-pathspecs add --pathspec-from-file="$RUNNER_TEMP/translation-stage.txt" --pathspec-file-nul
+          if [ -s "$RUNNER_TEMP/translation-stage.txt" ]; then
+            git --literal-pathspecs add --pathspec-from-file="$RUNNER_TEMP/translation-stage.txt" --pathspec-file-nul
+          fi
+          # The translation memory (scripts/translate/string-table.ts). LOCALE
+          # was checked against ^[a-z]{2}$ in the resolve step.
+          MEMORY="i18n/memory/${LOCALE}.json"
+          if [ "$MEMORY_ADDED" != "0" ]; then
+            if [ ! -s "$MEMORY" ]; then
+              echo "::error::${MEMORY_ADDED} string(s) were accepted but ${MEMORY} is missing or empty"
+              exit 1
+            fi
+            git add -- "$MEMORY"
+          fi
           STAGED=$(git diff --cached --name-only | wc -l)
           EXPECTED=$(tr -cd '\0' < "$RUNNER_TEMP/translation-stage.txt" | wc -c)
-          echo "Staged $STAGED file(s); validation accepted $EXPECTED path(s)"
+          echo "Staged $STAGED file(s); validation accepted $EXPECTED path(s); memory +${MEMORY_ADDED}"
           if [ "$STAGED" -eq 0 ]; then
-            echo "::error::validation accepted ${PUBLISHED} tracker(s) but nothing was staged"
+            echo "::error::validation accepted ${PUBLISHED} tracker(s) and ${MEMORY_ADDED} string(s) but nothing was staged"
             exit 1
           fi
           TRACKERS=$(node -e "const r=require(process.argv[1]);console.log(r.published.map(t=>t.slug).join(' '))" "$RUNNER_TEMP/translation-report.json")
           git commit -q -m "chore(i18n): translate tracker data to ${LOCALE} $(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             -m "Published (${PUBLISHED}): ${TRACKERS}" \
+            -m "Translation memory: +${MEMORY_ADDED} string(s)" \
             -m "Rejected: ${REJECTED} (see the run summary)"
           # Retry up to 3 times in case remote has new commits
           pushed=false
@@ -380,11 +433,13 @@ jobs:
         env:
           PENDING_FILES: ${{ steps.plan.outputs.pending_files }}
           PUSHED: ${{ steps.push.outputs.pushed || 'false' }}
+          MEMORY_ADDED: ${{ steps.apply.outputs.memory_added || '0' }}
         run: |
           npx tsx scripts/translation-run.ts gate \
             --report "$RUNNER_TEMP/translation-report.json" \
             --pending "$PENDING_FILES" \
-            --pushed "$PUSHED"
+            --pushed "$PUSHED" \
+            --memory-added "$MEMORY_ADDED"
 
       - name: Job summary
         if: always()
@@ -395,13 +450,27 @@ jobs:
           PUBLISHED: ${{ steps.validate.outputs.published || '0' }}
           REJECTED: ${{ steps.validate.outputs.rejected || '0' }}
           PUSHED: ${{ steps.push.outputs.pushed || 'false' }}
+          STRINGS: ${{ steps.plan.outputs.strings || '0' }}
+          ACCEPTED: ${{ steps.apply.outputs.accepted || '0' }}
+          REJECTED_STRINGS: ${{ steps.apply.outputs.rejected_strings || '0' }}
+          OPTIONAL: ${{ steps.resolve.outputs.optional || 'false' }}
+          QUOTA_PROCEED: ${{ steps.quota_gate.outputs.proceed || '' }}
+          QUOTA_DETAIL: ${{ steps.quota_gate.outputs.detail || '' }}
         run: |
           {
             echo "## Translation Report"
             echo ""
             echo "**Date**: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             echo "**Locale**: ${LOCALE}"
+            if [ "$OPTIONAL" = "true" ]; then
+              if [ "$QUOTA_PROCEED" = "false" ]; then
+                echo "**Extra run skipped for quota**: ${QUOTA_DETAIL}"
+              else
+                echo "**Extra run**: quota headroom ${QUOTA_DETAIL:-not read}"
+              fi
+            fi
             echo "**Pending before the run**: ${PENDING_FILES} file(s) in ${PENDING_TRACKERS} tracker(s)"
+            echo "**Strings sent**: ${STRINGS} · **Accepted**: ${ACCEPTED} · **Rejected strings**: ${REJECTED_STRINGS}"
             echo "**Published**: ${PUBLISHED} tracker(s) · **Rejected**: ${REJECTED} · **Pushed**: ${PUSHED}"
             echo ""
             echo "### Translation Inventory (${LOCALE})"
@@ -429,6 +498,7 @@ jobs:
           PUBLISHED: ${{ steps.validate.outputs.published || '0' }}
           REJECTED: ${{ steps.validate.outputs.rejected || '0' }}
           PENDING_FILES: ${{ steps.plan.outputs.pending_files || '?' }}
+          ACCEPTED: ${{ steps.apply.outputs.accepted || '0' }}
         run: |
           bash scripts/ci/ops-alert.sh \
-            "⚠️ Translation run failed (${LOCALE}, ${REQ_SLUG}): ${PUBLISHED} tracker(s) published, ${REJECTED} rejected, ${PENDING_FILES} file(s) were pending. The locale stops moving silently — every page still renders. Check the run summary, and scripts/check-translation-freshness.ts for how far behind it now is."
+            "⚠️ Translation run failed (${LOCALE}, ${REQ_SLUG}): ${ACCEPTED} string(s) accepted, ${PUBLISHED} tracker(s) published, ${REJECTED} rejected, ${PENDING_FILES} file(s) were pending. The locale stops moving silently — every page still renders. Check the run summary, and scripts/check-translation-freshness.ts for how far behind it now is."

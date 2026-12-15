@@ -26,7 +26,7 @@
     "test:live": "RUN_LIVE_TESTS=1 vitest run"
   },
   "dependencies": {
-    "@astrojs/react": "^4.4.2",
+    "@astrojs/react": "^7.1.9",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.2",
     "@resvg/resvg-js": "^2.6.2",
@@ -41,9 +41,9 @@
     "react-leaflet": "^5.0.0",
     "resium": "^1.19.4",
     "satellite.js": "^6.0.2",
-    "satori": "^0.26.0",
+    "satori": "^0.64.3",
     "sharp": "^0.35.5",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^0.78.0",

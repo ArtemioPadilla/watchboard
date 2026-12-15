@@ -10,6 +10,12 @@
  * queue entries (judge, status, merge). Locally: ANTHROPIC_API_KEY makes the
  * call directly and post-processes the same way.
  *
+ * Spanish (2026-12-15): with SOCIAL_ES_ENABLED=true (update-data.yml sets it
+ * when BLUESKY_HANDLE_ES and BLUESKY_PASSWORD_ES exist) the prompt also asks
+ * for Spanish versions of the best entries, LatAm trackers first, for the
+ * SEPARATE Spanish Bluesky account; they are judged by the same rules and
+ * capped at `spanish.maxPerDay`. Without it nothing Spanish is drafted.
+ *
  * Usage:
  *   npx tsx scripts/generate-social-queue.ts [--dry-run]
  *   npx tsx scripts/generate-social-queue.ts --postprocess <raw.json> [--existing <main-copy.json>] [--count-file <path>]
@@ -23,7 +29,11 @@ import {
   todayDateString,
   PATHS,
   type QueueEntry, type SocialConfig, type BudgetData, type HistoryEntry } from './social-types.js';
-import { isHollowDigest, postprocessEntries, mergeQueue } from './lib/social-judge.js';
+import { isHollowDigest, postprocessEntries, mergeQueue, capContestedPerDay, capLanguagePerDay, SPANISH_LANGUAGE } from './lib/social-judge.js';
+import { toSpanishLink } from './lib/social-links.js';
+import { RUNBOOK } from './lib/spanish-channels.js';
+import { eventToSlug } from '../src/lib/event-slug.js';
+import { resolveEventDate } from '../src/lib/timeline-utils.js';
 
 // ── Prompt-injection hardening ──
 
@@ -66,6 +76,12 @@ export interface TrackerContext {
   /** Figures flagged as disputed or frozen — the material for `stale_data`. */
   staleFigures: string;
   /**
+   * Event pages (https://watchboard.dev/<slug>/events/<date>-<id>) of the
+   * tracker's last week of events, so a post about one event links to it and
+   * a link the model made up is replaced by the dashboard. Not in the prompt.
+   */
+  eventLinks?: string[];
+  /**
    * The raw data a post about this tracker may take figures from (today's
    * digest, KPIs, last three event days, claims, casualties, economy), for the
    * judge in scripts/lib/social-judge.ts. Not shown to the model.
@@ -74,6 +90,16 @@ export interface TrackerContext {
 }
 
 const GROUNDING_MAX = 400_000;
+const SITE = 'https://watchboard.dev';
+/** Event files whose pages count as known links (one week). */
+const LINKED_EVENT_DAYS = 7;
+
+/** The event page an event gets, as src/pages/[tracker]/events/[...slug].astro builds it; null when it has none. */
+export function eventPageUrl(tracker: string, evt: { id?: unknown; year?: unknown }, fileDate: string): string | null {
+  if (typeof evt.id !== 'string' || !evt.id) return null;
+  const date = typeof evt.year === 'string' ? resolveEventDate(evt.year) : null;
+  return `${SITE}/${tracker}/events/${eventToSlug(date ?? fileDate, evt.id)}`;
+}
 
 function readRaw(p: string): string {
   try {
@@ -169,14 +195,27 @@ export function collectTrackerContexts(today: string): TrackerContext[] {
           const dayEvents = JSON.parse(fs.readFileSync(path.join(eventsDir, file), 'utf8'));
           const fileDate = file.replace('.json', '');
           for (const evt of dayEvents.slice(0, 3)) {
-            const evtId = sanitizeForPrompt(evt.id || '', 80);
             const evtTitle = sanitizeForPrompt(evt.title || evt.headline || '');
-            // Include event ID so LLM can construct permalink URLs for breaking tweets
-            events.push(`[${fileDate}] (id: ${evtId}) ${evtTitle}`);
+            // The exact event page, so the post links to it (audit 2026-12-14, item 12).
+            const url = eventPageUrl(slug, evt, fileDate);
+            events.push(`[${fileDate}] ${evtTitle}${url ? ` (link: ${url})` : ''}`);
           }
         } catch { /* skip */ }
       }
       recentEvents = events.join('\n');
+    }
+
+    const eventLinks: string[] = [];
+    if (fs.existsSync(eventsDir)) {
+      for (const file of fs.readdirSync(eventsDir).filter(f => f.endsWith('.json')).sort().slice(-LINKED_EVENT_DAYS)) {
+        try {
+          const dayEvents = JSON.parse(fs.readFileSync(path.join(eventsDir, file), 'utf8'));
+          for (const evt of Array.isArray(dayEvents) ? dayEvents : []) {
+            const url = eventPageUrl(slug, evt, file.replace('.json', ''));
+            if (url) eventLinks.push(url);
+          }
+        } catch { /* skip */ }
+      }
     }
 
     const dataDir = path.join(PATHS.trackersDir, slug, 'data');
@@ -199,6 +238,7 @@ export function collectTrackerContexts(today: string): TrackerContext[] {
       recentEvents,
       contestedClaims,
       staleFigures,
+      eventLinks,
       grounding,
     });
   }
@@ -208,12 +248,45 @@ export function collectTrackerContexts(today: string): TrackerContext[] {
 
 // ── Prompt builder ──
 
+/**
+ * The prompt's Spanish section, or '' when the Spanish account is off. The
+ * model writes Spanish versions of a few of its own entries: no extra call.
+ */
+export function spanishSection(contexts: TrackerContext[], config: SocialConfig, history: HistoryEntry[], today: string): string {
+  const es = config.spanish;
+  if (!es) return '';
+  const withNews = new Set(contexts.filter(c => c.digest).map(c => c.slug));
+  const latam = es.priorityTrackers.filter(s => withNews.has(s));
+  const weekAgo = new Date(new Date(`${today}T00:00:00Z`).getTime() - 7 * 86_400_000).toISOString();
+  const recentEs = history
+    .filter(h => h.lang === SPANISH_LANGUAGE && typeof h.publishedAt === 'string' && h.publishedAt >= weekAgo)
+    .slice(-15)
+    .map(h => `- ${h.publishedAt.slice(0, 10)} ${h.tracker} [${h.type}]: ${sanitizeForPrompt(h.text, 220).replace(/\s+/g, ' ')}`)
+    .join('\n');
+  return `
+## SPANISH ACCOUNT (separate Bluesky account, Spanish readers)
+Also write Spanish versions ("lang": "es") of at most ${es.maxPerDay} of your entries above, for a separate Spanish Bluesky account (X and the English account never post them). Pick:
+1. Latin American trackers with news today first: ${latam.length ? latam.join(', ') : 'none today'};
+2. then the day's top story.
+Rules for each Spanish entry:
+- It is its own JSON object, same "type", "tracker", "link", "image" and "publishAt" as the English one; single posts only ("threadTweets": null; for a thread, summarise its first post).
+- Mexican/neutral Spanish, sentence case, plain and specific. "tracker" stays "tracker" (el tracker). No anglicisms where a common Spanish word exists.
+- The same figures as the English entry and the data, written exactly as the data writes them (1,200 stays 1,200); no new figure, no rounding.
+- Dates in Spanish ("el 14 de diciembre", "hoy", "ayer").
+- Same limits and checks as the English posts (first sentence under 180 characters, about 190 in all); hashtags: 1 topic tag in Spanish + ${config.hashtags.brandTag}.
+- Contested posts keep each side with its source ("según…", "de acuerdo con…") and never adjudicate.
+Spanish posts of the last 7 days (do not repeat them):
+${recentEs || 'none'}
+`;
+}
+
 export function buildPrompt(
   contexts: TrackerContext[],
   budget: BudgetData,
   history: HistoryEntry[],
   config: SocialConfig,
   today: string,
+  opts: { spanish?: boolean } = {},
 ): string {
   const trackersWithDigests = contexts.filter(c => c.digest);
   const recentHistory = history.slice(-50);
@@ -227,6 +300,16 @@ export function buildPrompt(
     .sort((a, b) => b.utmClicks - a.utmClicks)
     .slice(0, 10);
 
+  // What went out in the last 7 days: the poster drops a post that repeats
+  // or quietly lowers one of these figures (social-judge.ts findInconsistency),
+  // so the model sees them first.
+  const weekAgo = new Date(new Date(`${today}T00:00:00Z`).getTime() - 7 * 86_400_000).toISOString();
+  const recentPosts = history
+    .filter(h => (h.lang ?? 'en') === 'en' && typeof h.publishedAt === 'string' && h.publishedAt >= weekAgo)
+    .slice(-30)
+    .map(h => `- ${h.publishedAt.slice(0, 10)} ${h.tracker} [${h.type}]: ${sanitizeForPrompt(h.text, 220).replace(/\s+/g, ' ')}`)
+    .join('\n');
+
   const performanceSummary = topPerformers.length > 0
     ? topPerformers.map(h => `- ${h.type}/${h.voice} on ${h.tracker}: ${h.utmClicks} clicks`).join('\n')
     : 'No performance data yet. Prioritize variety and coverage.';
@@ -239,7 +322,7 @@ TODAY: ${today}
 Review the tracker updates below and decide what is WORTH posting today. You are a curator, not a factory. Quality over volume.
 
 ## PLATFORMS
-Each entry is ONE post, published as written to Bluesky and, once a human approves it, to X (${config.handle}). Write for both: the 280-character X limit below applies. No other platforms.
+Each entry is ONE post, published on Bluesky by rules (no human reads it first) and, only if a human approves it, on X (${config.handle}). Write for both: the limits below apply. No other platforms.
 
 ## X BUDGET
 X charges per post; Bluesky is free. X spent this month: $${budget.spent.toFixed(2)} of $${budget.monthlyTarget.toFixed(2)} (${budget.tweetsPosted} posts). A text post costs $${config.apiCosts.contentCreate}, one with an image $${config.apiCosts.contentCreate + config.apiCosts.mediaCreate}, a thread $${config.apiCosts.contentCreate} per part.
@@ -247,10 +330,17 @@ X charges per post; Bluesky is free. X spent this month: $${budget.spent.toFixed
 ## ALREADY POSTED (avoid duplication)
 ${Object.entries(recentByTracker).map(([t, n]) => `- ${t}: ${n} tweet(s) today`).join('\n') || 'Nothing posted today yet.'}
 
+Posts of the last 7 days:
+${recentPosts || 'none'}
+
+- Do not repeat a post above: a post whose figures all appeared in one of them is dropped.
+- If your figure for something is LOWER than the one a post above gave (e.g. "passed 13,000 cases" then "12,956 cases"), say why in the post ("ECDC's count through Dec 9, below the 13,000 AP reported on Dec 11"); a lower figure with no explanation is dropped.
+
 ## HISTORIC PERFORMANCE (what gets clicks)
 ${performanceSummary}
 
 ## CHARACTER LIMITS — CRITICAL
+- Bluesky: the poster adds the tracker's emoji, the link and a short AI label line, so keep "text" to about 190 characters and its FIRST sentence under 180. A longer text loses whole sentences from the end on Bluesky; it is never cut mid-word.
 - Twitter max: 280 characters per tweet
 - URLs are wrapped to 23 characters by t.co regardless of actual length
 - Hashtags count toward the 280 limit
@@ -269,6 +359,14 @@ One voice: analyst. Sober, precise, data-first. Authority comes from the figures
 and their provenance, not from tone. Never adopt a persona, never perform wit,
 never write provocatively for its own sake.
 
+## COPY
+- Plain and specific: who did what, when, with the number. No hype, no ALL CAPS.
+- Do NOT start "text" with an emoji or put emoji in it: the poster adds the tracker's one leading emoji.
+- Natural dates: "on Dec 14" (or "today" / "yesterday" relative to ${today}), never "on 14 December 2026". Add the year only when it is not the current one.
+- No filler about what the data lacks ("Russia's response not yet recorded", "no further details are available", "it remains to be seen"). If something is unconfirmed, say who reported it; otherwise leave it out.
+- Never end with "…" or a cut sentence. Fewer, complete sentences.
+- Give Watchboard's context in one short clause when the data has it (day N, the previous figure with its date, the source).
+
 ## TWEET TYPES
 Choose the best type for each piece of content:
 - digest — daily summary, data-first
@@ -281,8 +379,12 @@ that has actually tracked the data, which is the whole point — a competitor ca
 copy a tone with a prompt, not a year of dated figures:
 
 - contested — a figure where sourced authorities genuinely disagree. State BOTH
-  sides with attribution. Do not adjudicate, do not average. The disagreement
-  IS the story.
+  sides, each with its source ("Ukraine's General Staff: 42.74%. The IEA: more
+  than 20%."). Do not adjudicate, do not average: never write "actually",
+  "false", "debunked", "wrong", "inflated", "the real figure" or the like unless
+  the tracker data itself says so. The disagreement IS the story. At most ONE
+  contested post per day across all trackers; a second one is dropped, and so
+  is one that repeats a dispute already posted this week.
     e.g. "Two UN agencies put the Venezuela quake damage at $37bn and $6.7bn.
           Same OCHA report, same paragraph."
 - stale_data — an official figure frozen while the situation moved. Give the
@@ -299,20 +401,20 @@ RULES FOR THESE FOUR
 - If the data does not support a clean claim, do not write the tweet. Returning
   fewer tweets is correct; inventing a pattern is not.
 
-## LANGUAGES
-Available: ${config.languages.join(', ')}
-Each language version is a SEPARATE tweet (separate cost). Only translate high-impact tweets.
-Spanish: use Latin American Spanish. Keep proper nouns, org names, acronyms untranslated.
-
+## LANGUAGE
+${opts.spanish && config.spanish
+    ? `English (${config.languages.join(', ')}) for every entry of the English account and X. Spanish only as described in SPANISH ACCOUNT below, never as a translation inside an English entry.
+${spanishSection(contexts, config, history, today)}`
+    : `English only (${config.languages.join(', ')}). Social posts are English; Spanish lives on the site. Do not write translations: any other language is dropped.`}
 ## SCHEDULING
 Assign each tweet to a time slot: ${config.scheduling.slots.join(', ')} UTC.
 Spread content across slots. Put breaking news in the earliest available slot.
 
 ## CHECKS AFTER YOU
-A deterministic checker reads every post after you. Every number in a post must appear in that tracker's data (the digest, KPIs, events, disputes and figures below, or the tracker's data files); a number it cannot find sends the post to a human instead of publishing it. So use the figures exactly as the data writes them, and do not round, convert or compute new ones.
+A deterministic checker reads every post after you, and nobody else does: what passes is published, what fails is dropped (there is no human review). Every number in a post must appear in that tracker's data (the digest, KPIs, events, disputes and figures below, or the tracker's data files); a number it cannot find drops the post. So use the figures exactly as the data writes them, and do not round, convert or compute new ones. Contested posts are also dropped without a source for each side or with an adjudicating word.
 
 Also give your own assessment in "judge" (it is recorded and can only make the outcome stricter):
-- verdict: PUBLISH, REVIEW (needs human eyes), HOLD (defer) or KILL (do not post)
+- verdict: PUBLISH, or KILL (do not post). REVIEW and HOLD also drop the post: there is no one to review it
 - comment: one sentence
 - factChecks: each claim you are unsure of, with status verified/warning/unverifiable/failed. A "failed" one rejects the post.
 
@@ -335,7 +437,7 @@ Respond with a JSON array of tweet objects. Each object MUST have ALL these fiel
   "type": "digest|breaking|thread|data_viz|contested|stale_data|escalation|cross_tracker",
   "voice": "analyst",
   "tracker": "tracker-slug",
-  "lang": "${config.languages.join('|')}",
+  "lang": "${[...config.languages, ...(opts.spanish && config.spanish ? [SPANISH_LANGUAGE] : [])].join('|')}",
   "text": "the tweet body text ONLY — do NOT include the link or hashtags in this field, they are appended automatically by the poster",
   "hashtags": ["#TopicTag", "#Watchboard"],
   "link": "(see LINK RULES below)",
@@ -352,12 +454,10 @@ Respond with a JSON array of tweet objects. Each object MUST have ALL these fiel
 }
 
 LINK RULES:
-- For "breaking" tweets: link to the specific event permalink. Format the event ID as a slug (lowercase, replace non-alphanumeric with hyphens). URL: https://watchboard.dev/{tracker}/events/{date}-{event-id-slug}
-  Also set "image" to the per-event OG card: https://watchboard.dev/og/{tracker}/{date}-{event-id-slug}.png
-- For ALL other tweet types: link to the tracker dashboard: https://watchboard.dev/{tracker}/
-  Set "image" to null.
+- A post about one event (every "breaking" post, and any other post about a single event) links to that event's page, copied exactly from its "(link: ...)" in "Recent events". Do not build or edit event links: one that is not an event of the last week is replaced by the dashboard link.
+  Also set "image" to the event's card: the same path under /og/ with ".png" (https://watchboard.dev/og/{tracker}/{event-page-slug}.png).
+- Any other post links to the tracker dashboard: https://watchboard.dev/{tracker}/ and sets "image" to null.
 - No query string: each poster adds its own utm_source (bluesky or x), utm_medium and utm_campaign.
-- The event IDs are shown in the "Recent events" data as (id: ...) — use them to build slugs.
 
 CRITICAL RULES:
 - "text" must NOT contain the link URL or hashtags — the poster appends those automatically. Including them causes duplication.
@@ -385,14 +485,53 @@ function readArray(p: string | undefined): unknown[] {
   }
 }
 
+/**
+ * An event link the model wrote, if it is one of the tracker's event pages of
+ * the last week; otherwise the tracker dashboard (a made-up slug is a 404).
+ * Links that are not event pages pass through (the judge checks the host).
+ */
+export function checkEventLink(link: string, tracker: string, known: ReadonlyMap<string, ReadonlySet<string>>, baseUrl: string): string {
+  let url: URL;
+  try {
+    url = new URL(link);
+  } catch {
+    return link;
+  }
+  const m = /^\/([^/]+)\/events\/([^/]+)\/?$/.exec(url.pathname);
+  if (!m) return link;
+  const page = `${url.origin}${url.pathname.replace(/\/$/, '')}`;
+  if (known.get(tracker)?.has(page) && m[1] === tracker) return link;
+  return `${baseUrl.replace(/\/$/, '')}/${tracker}/`;
+}
+
 /** Judge, assign status and merge `raw` into today's queue file. */
 export function writeQueueFromRaw(raw: unknown[], opts: {
   today: string; config: SocialConfig; contexts: TrackerContext[]; existing?: unknown[];
+  /** The Spanish Bluesky account is configured (SOCIAL_ES_ENABLED). */
+  spanish?: boolean;
 }): { entries: QueueEntry[]; kept: number } {
   const grounding = new Map(opts.contexts.map(c => [c.slug, c.grounding]));
-  const entries = postprocessEntries(raw, { today: opts.today, config: opts.config, grounding });
+  const spanish = Boolean(opts.spanish && opts.config.spanish);
+  const entries = postprocessEntries(raw, { today: opts.today, config: opts.config, grounding, spanish });
+  const eventLinks = new Map(opts.contexts.map(c => [c.slug, new Set(c.eventLinks ?? [])]));
+  for (const e of entries) {
+    const fixed = checkEventLink(e.link, e.tracker, eventLinks, opts.config.baseUrl);
+    if (fixed !== e.link) {
+      console.log(`[social-queue] ${e.tracker}: ${e.link} is not an event page of the last week — linking the dashboard`);
+      e.link = fixed;
+      if (e.image && /\/og\//.test(e.image)) e.image = null;
+    }
+    // A Spanish post links the /es/ dashboard when it links a dashboard.
+    if (e.lang === SPANISH_LANGUAGE) e.link = toSpanishLink(e.link, opts.config.baseUrl.replace(/\/$/, ''));
+  }
   const existing = [...(opts.existing ?? []), ...loadQueue(opts.today)] as QueueEntry[];
   const merged = mergeQueue(existing, entries);
+  const capped = capContestedPerDay(merged);
+  if (capped > 0) console.log(`[social-queue] ${capped} contested entr${capped === 1 ? 'y' : 'ies'} dropped: at most one a day per account`);
+  if (opts.config.spanish) {
+    const over = capLanguagePerDay(merged, SPANISH_LANGUAGE, opts.config.spanish.maxPerDay);
+    if (over > 0) console.log(`[social-queue] ${over} Spanish entr${over === 1 ? 'y' : 'ies'} dropped: at most ${opts.config.spanish.maxPerDay} a day`);
+  }
   saveQueue(opts.today, merged);
   return { entries, kept: merged.length - entries.length };
 }
@@ -400,8 +539,8 @@ export function writeQueueFromRaw(raw: unknown[], opts: {
 function summarize(entries: QueueEntry[]): string {
   const n = (s: string) => entries.filter(e => e.status === s).length;
   const dataReview = entries.filter(e => e.judge.factChecks.some(c => c.status !== 'verified')).length;
-  return `${entries.length} entries: ${n('auto_approved')} auto_approved, ${n('pending_review')} pending_review `
-    + `(${dataReview} with a figure not in the tracker data), ${n('held')} held, ${n('rejected')} rejected`;
+  return `${entries.length} entries: ${n('auto_approved')} auto_approved, ${n('dropped')} dropped `
+    + `(${dataReview} with a figure not in the tracker data), ${n('rejected')} rejected, ${n('pending_review')} pending_review`;
 }
 
 async function main(): Promise<void> {
@@ -409,12 +548,16 @@ async function main(): Promise<void> {
   const rawPath = argValue('--postprocess');
   const today = todayDateString();
   const config = loadConfig();
+  // The Spanish Bluesky account exists (update-data.yml derives this from
+  // BLUESKY_HANDLE_ES / BLUESKY_PASSWORD_ES without passing the password).
+  const spanish = process.env.SOCIAL_ES_ENABLED === 'true' && Boolean(config.spanish);
+  if (!spanish) console.log(`::warning::BLUESKY_HANDLE_ES/BLUESKY_PASSWORD_ES not set — no Spanish queue entries drafted (setup: ${RUNBOOK})`);
 
   if (rawPath) {
     const raw = readArray(rawPath);
     const contexts = collectTrackerContexts(today);
     const { entries, kept } = writeQueueFromRaw(raw, {
-      today, config, contexts, existing: readArray(argValue('--existing')),
+      today, config, contexts, existing: readArray(argValue('--existing')), spanish,
     });
     console.log(`[social-queue] ${summarize(entries)}; ${kept} existing kept in public/_social/queue-${today}.json`);
     const countFile = argValue('--count-file');
@@ -437,7 +580,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  const prompt = buildPrompt(contexts, budget, history, config, today);
+  const prompt = buildPrompt(contexts, budget, history, config, today, { spanish });
 
   const promptPath = path.join(PATHS.socialDir, 'prompt-latest.txt');
   fs.mkdirSync(PATHS.socialDir, { recursive: true });
@@ -496,7 +639,7 @@ async function main(): Promise<void> {
     raw = JSON.parse(match[0]);
   }
 
-  const { entries } = writeQueueFromRaw(Array.isArray(raw) ? raw : [], { today, config, contexts });
+  const { entries } = writeQueueFromRaw(Array.isArray(raw) ? raw : [], { today, config, contexts, spanish });
   console.log(`[social-queue] ${summarize(entries)}; written to public/_social/queue-${today}.json`);
 }
 

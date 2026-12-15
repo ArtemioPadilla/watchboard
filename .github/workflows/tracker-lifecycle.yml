@@ -1,20 +1,38 @@
-name: Tracker Lifecycle (Scout + Prune)
+name: Tracker Lifecycle (Scout + Queue + Prune)
 
+# Scout proposes, the story queue decides, Prune freezes quiet trackers.
+#
+# Scout (Sundays) no longer opens one issue per candidate: its validated
+# output goes to the story queue (scripts/story-queue.ts, rules in
+# scripts/lib/story-queue.ts, design in docs/proposals/trackers-scout-raiz.md),
+# which also reads the heavy scan's new_tracker decisions, every day. Each
+# story leaves by one exit: fold into an existing tracker (a storyHints entry
+# in its review manifest), draft (weekly budget TRACKER_DRAFTS_PER_WEEK,
+# default 0, and only under 70 % of the Max window), or expire with a
+# tombstone. One board issue replaces the loose Scout issues; ticking a box on
+# it (issues: edited) is how a human decides.
+#
+# The `queue` job is the only writer of scripts/state/story-queue.json
+# (ADR-0004's one-writer rule), whatever triggered it.
 on:
   schedule:
-    - cron: '0 10 * * 0'  # Sundays 10:00 UTC
+    - cron: '0 10 * * 0'    # Sundays 10:00 UTC: Scout + queue + Prune
+    - cron: '17 10 * * 1-6' # other days: the queue alone
+  issues:
+    types: [edited]         # a ticked box on the board
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Which jobs to run'
+        description: 'Which jobs to run (the queue runs with every mode but prune)'
         type: choice
         options:
           - both
           - scout
+          - queue
           - prune
         default: both
       dry_run:
-        description: 'Prune: list archive candidates without filing issues'
+        description: 'Prune: list freeze candidates without freezing them'
         type: boolean
         default: false
 
@@ -26,7 +44,9 @@ permissions:
 jobs:
   # ── Scout: discover new tracker candidates ──
   scout:
-    if: inputs.mode != 'prune'
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule == '0 10 * * 0') ||
+      (github.event_name == 'workflow_dispatch' && (inputs.mode == 'both' || inputs.mode == 'scout'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -137,232 +157,60 @@ jobs:
             Do the research yourself in this turn: no sub-agents (Task/Agent) and
             no background tasks. When you stop, the run ends and nothing resumes.
 
-      - name: Create GitHub Issues for candidates
+      # The validated reply goes to the story queue, not to one issue per
+      # candidate: the queue job dedupes it against the queue, its tombstones
+      # and every tracker (Scout's own dedupe only saw open issues, so Tunisia
+      # came back three times), folds what an existing tracker owns, and
+      # lists the rest on the one board issue.
+      - name: Hand the candidates to the story queue
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # claude-code-action exposes no `outputs.result` — gating on it made
-          # this step never run, so the scout burned turns and created nothing.
-          # With --json-schema set on the scout, the validated reply arrives
-          # here as a JSON string, so no prose-scraping is needed.
+          # claude-code-action exposes no `outputs.result`; with --json-schema
+          # the validated reply is `outputs.structured_output`.
           STRUCTURED_OUTPUT: ${{ steps.scout.outputs.structured_output }}
         run: |
+          mkdir -p /tmp/scout
           if [ -z "$STRUCTURED_OUTPUT" ]; then
-            echo "No structured output from scout — skipping issue creation"
+            echo "::warning::Scout returned no structured output: nothing reaches the story queue this week"
             exit 0
           fi
-          printf '%s' "$STRUCTURED_OUTPUT" | node -e "
-            let input = '';
-            process.stdin.on('data', d => input += d);
-            process.stdin.on('end', async () => {
-              let parsed;
-              try { parsed = JSON.parse(input); }
-              catch(e) { console.error('Failed to parse structured output:', e.message); process.exit(0); }
-              const candidates = Array.isArray(parsed) ? parsed : (parsed && parsed.candidates) || [];
-              if (!candidates.length) { console.log('Scout returned no candidates'); process.exit(0); }
-              console.log('Scout returned ' + candidates.length + ' candidate(s)');
+          printf '%s' "$STRUCTURED_OUTPUT" > /tmp/scout/scout-output.json
+          COUNT=$(node -e "const o=JSON.parse(require('fs').readFileSync('/tmp/scout/scout-output.json','utf8')); console.log((Array.isArray(o)?o:o.candidates||[]).length)")
+          echo "Scout returned ${COUNT} candidate(s) for the story queue" | tee -a "$GITHUB_STEP_SUMMARY"
 
-              // execFileSync, not execSync: arguments go straight to gh instead
-              // of through a shell, so no quoting or escaping is involved. The
-              // shell-string version below used to carry an unescaped double
-              // quote inside a regex, which terminated the surrounding bash
-              // string and killed the step with a syntax error. It never
-              // surfaced because the step was gated on a non-existent output
-              // and so had never once run.
-              const { execFileSync } = require('child_process');
-              const fs = require('fs');
-              for (const c of candidates) {
-                if (c.confidence < 0.6) continue;
+      - name: Upload Scout output
+        uses: actions/upload-artifact@v4
+        with:
+          name: scout-output
+          path: /tmp/scout/scout-output.json
+          retention-days: 7
+          if-no-files-found: ignore
 
-                const title = '[Scout] Proposed tracker: ' + c.slug;
-
-                // Dedupe on the EVENT, not the slug.
-                //
-                // This used to search by title, which embeds the slug — so it
-                // only caught a re-proposal that happened to pick the same
-                // slug. The model picks a new one each time, and the same
-                // Nepal glacier collapse of 2026-08-26 was proposed three
-                // times over four weeks as nepal-china-flash-floods,
-                // nepal-tibet-floods-2026 and nepal-tibet-glacier-floods.
-                // Maldives and Tunisia duplicated the same way.
-                //
-                // startDate is the stable identifier: an event starts once,
-                // whatever it ends up being called.
-                try {
-                  const openIssues = JSON.parse(execFileSync(
-                    'gh',
-                    ['issue','list','--label','scout','--state','open','--limit','200',
-                     '--json','number,title,body'],
-                    { encoding: 'utf8' }
-                  ));
-                  const dateOf = (b) => (b.match(/\| Start Date \| ([0-9-]+) \|/) || [])[1];
-                  const countryOf = (b) => (b.match(/\| Country \| ([^|]+) \|/) || [])[1]?.trim();
-                  const dup = openIssues.find((i) => {
-                    if (i.title === title) return true;
-                    const d = dateOf(i.body || '');
-                    if (!d || d !== c.startDate) return false;
-                    // Same start date alone is weak across unrelated regions,
-                    // so require the country to match when both declare one.
-                    const ic = countryOf(i.body || '');
-                    if (ic && c.country && ic !== 'unknown' && c.country !== 'unknown') {
-                      return ic === c.country;
-                    }
-                    return true;
-                  });
-                  if (dup) {
-                    console.log('Skipping ' + c.slug + ': #' + dup.number + ' already covers this event');
-                    continue;
-                  }
-                } catch (e) {
-                  // A failed lookup must not block proposing: losing a
-                  // candidate is worse than a duplicate we can close.
-                  console.warn('Dedupe lookup failed, proposing anyway:', e.message);
-                }
-
-                const labels = ['scout', 'auto-triage', 'domain:' + c.domain];
-                if (c.confidence >= 0.9) labels.push('auto-approve');
-
-                const body = [
-                  '## Proposed Tracker: ' + c.name,
-                  '',
-                  '| Field | Value |',
-                  '|-------|-------|',
-                  '| Slug | \`' + c.slug + '\` |',
-                  '| Domain | ' + c.domain + ' |',
-                  '| Region | ' + (c.region || 'unknown') + ' |',
-                  '| Country | ' + (c.country || 'unknown') + ' |',
-                  '| Start Date | ' + c.startDate + ' |',
-                  '| Confidence | ' + c.confidence + ' |',
-                  '| Suggested Profile | ' + c.suggestedProfile + ' |',
-                  '| Overlapping Trackers | ' + (c.overlappingTrackers?.join(', ') || 'none') + ' |',
-                  '',
-                  '### Topic',
-                  c.topic,
-                  '',
-                  '### Rationale',
-                  c.rationale,
-                  '',
-                  '---',
-                  'To create this tracker, dispatch \`init-tracker.yml\` with slug \`' + c.slug + '\`.',
-                ].join('\n');
-
-                try {
-                  // --body-file rather than inlining the body: it can contain
-                  // quotes, newlines and backticks from the model's prose.
-                  const bodyFile = '/tmp/scout-issue-' + c.slug + '.md';
-                  fs.writeFileSync(bodyFile, body);
-                  const base = ['issue','create','--title',title,'--body-file',bodyFile];
-                  // gh refuses the whole call if any single label is missing,
-                  // so create them first. Without this the fallback below
-                  // silently swallowed ALL labels whenever ONE was undefined,
-                  // which is what left #177-#180 completely unlabelled while
-                  // #205-#208 a week later came out fine — the labels happened
-                  // to exist by then. A new domain would have repeated it.
-                  for (const name of labels) {
-                    try {
-                      execFileSync('gh', ['label','create',name,'--force'],
-                                   { stdio: 'ignore' });
-                    } catch {
-                      // Non-fatal: if label creation is not permitted, the
-                      // fallback below still gets the issue filed.
-                    }
-                  }
-                  try {
-                    execFileSync('gh', [...base,'--label',labels.join(',')], { stdio: 'inherit' });
-                  } catch {
-                    // Last resort. Losing a candidate over a label would be
-                    // worse than losing the label.
-                    console.warn('Label(s) rejected — creating issue without labels');
-                    execFileSync('gh', base, { stdio: 'inherit' });
-                  }
-                  console.log('Created issue for: ' + c.slug);
-                } catch(e) {
-                  console.error('Failed to create issue for ' + c.slug + ':', e.message);
-                }
-              }
-            });
-          "
-
-      - name: Close stale scout proposals
-        # A proposal nobody acts on is one the scout re-raises later under a
-        # new slug. The dedupe above stops the duplicate; this stops the
-        # backlog growing at ~4/week forever.
-        #
-        # Never closes an auto-approve proposal: those are the scout's own
-        # >=0.9 confidence picks and deserve a human no, not a timeout.
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          CUTOFF=$(date -u -d '60 days ago' +%Y-%m-%d 2>/dev/null || date -u -v-60d +%Y-%m-%d)
-          echo "Closing scout proposals opened before $CUTOFF"
-
-          {
-            echo "Closed automatically: open for more than 60 days with no action."
-            echo ""
-            echo "This is not a verdict on the candidate. An un-actioned proposal is one"
-            echo "the scout re-raises later under a different slug — which is how a single"
-            echo "Nepal glacier collapse ended up proposed three times. Closing keeps the"
-            echo "backlog legible."
-            echo ""
-            echo "Reopen it if it still matters; nothing about the event changed."
-          } > /tmp/stale-note.md
-
-          gh issue list --label scout --state open --limit 200 \
-            --json number,title,createdAt,labels \
-            --jq '.[] | select(.createdAt < "'"$CUTOFF"'") | select([.labels[].name] | index("auto-approve") | not) | .number' \
-            > /tmp/stale-scout.txt || true
-
-          # `$(grep -c . f || echo 0)` captures BOTH outputs when the file is
-          # empty — grep prints its own 0, exits 1, and the fallback appends a
-          # second one, so COUNT becomes "0\n0" and every message using it
-          # reads "Found 0 0 stale proposals". Assign on failure instead.
-          COUNT=$(grep -c . /tmp/stale-scout.txt) || COUNT=0
-          echo "Found ${COUNT} stale proposals"
-
-          # `|| true` per issue so one failure does not abandon the rest, but
-          # the failures are counted and the step ends red. Without the count
-          # a permanent failure — a token without issues:write, a repo with
-          # issues disabled — would print "closing #N" for every proposal,
-          # close none of them, and stay green week after week. That is the
-          # defect class this repo keeps producing, and it would hide in the
-          # one step whose whole job is to keep the backlog honest.
-          FAILED=0
-          CLOSED=0
-          while read -r num; do
-            [ -z "$num" ] && continue
-            echo "  closing #$num"
-            # The comment is the explanation, not the action: if only it fails
-            # the issue still closes, and the note is recoverable by hand.
-            gh issue comment "$num" --body-file /tmp/stale-note.md \
-              || echo "::warning::could not comment on #${num} before closing it"
-            if gh issue close "$num" --reason "not planned"; then
-              CLOSED=$((CLOSED + 1))
-            else
-              echo "::error::failed to close #${num}"
-              FAILED=$((FAILED + 1))
-            fi
-          done < /tmp/stale-scout.txt
-
-          echo "Closed ${CLOSED} of ${COUNT} stale proposals" >> "$GITHUB_STEP_SUMMARY"
-          if [ "$FAILED" -gt 0 ]; then
-            echo "::error::${FAILED} stale proposal(s) selected for closure are still open"
-            exit 1
-          fi
-
-  # ── Prune: detect dormant trackers ──
-  #
-  # Rules and rationale: scripts/lib/prune.ts (E7-02). The inline version that
-  # lived here never opened an issue: it skipped every tracker without
-  # ai.updatePolicy — the quietest ones — and required escalation length + 4
-  # quiet runs, which a tracker on that ladder is run too rarely to reach.
-  # Every active live tracker is now a candidate after 45 days without an
-  # event or 10 consecutive quiet runs. Issues propose; a human archives.
-  prune:
-    if: inputs.mode != 'scout'
+  # ── Story queue: the only exit for proposed stories ──
+  queue:
+    needs: scout
+    # always(): a failed or skipped Scout must not stop the daily pass. On an
+    # issue edit, only the board counts, and never an edit by a bot (the
+    # job's own rewrite uses GITHUB_TOKEN, which starts no workflow anyway).
+    if: >-
+      always() && !cancelled() && (
+        github.event_name == 'schedule' ||
+        (github.event_name == 'workflow_dispatch' && inputs.mode != 'prune') ||
+        (github.event_name == 'issues' && github.event.issue.title == 'Cola de trackers (historias ausentes)' && github.event.sender.type != 'Bot')
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write   # scripts/state/story-queue.json
+      issues: write     # the board
+      actions: write    # init-tracker.yml for an approved draft
+    concurrency:
+      group: story-queue
+      cancel-in-progress: false
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          ref: main
 
       - uses: actions/setup-node@v5
         with:
@@ -371,9 +219,121 @@ jobs:
 
       - run: npm ci
 
-      - name: Detect archive candidates
+      - name: Download Scout output
+        if: needs.scout.result == 'success'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: scout-output
+          path: /tmp/scout
+
+      # The heavy scan's new_tracker decisions are read from triage-log.json
+      # (state/light-scan) and heavy-triage.json (state/hourly-scan), not from
+      # main (ADR-0005). Optional: without them this run proposes nothing
+      # from the heavy scan, with a warning, and the next run reads them (the
+      # triage log keeps two weeks).
+      - name: Pull scan state
+        if: github.event_name != 'issues'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull light-scan hourly-scan --optional
+
+      - name: Run the queue
+        id: run
+        if: github.event_name != 'issues'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TRACKER_DRAFTS_PER_WEEK: ${{ vars.TRACKER_DRAFTS_PER_WEEK }}
+          SCOUT_OUTPUT_FILE: /tmp/scout/scout-output.json
+        run: npx tsx scripts/story-queue.ts run
+
+      - name: Apply the board edit
+        id: board
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TRACKER_DRAFTS_PER_WEEK: ${{ vars.TRACKER_DRAFTS_PER_WEEK }}
+          # Untrusted text: reaches the script only as data (S-03).
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          EVENT_ISSUE: ${{ github.event.issue.number }}
+          SENDER: ${{ github.event.sender.login }}
+          BOARD_BODY_FILE: /tmp/board-body.md
+        run: |
+          printf '%s' "$ISSUE_BODY" > "$BOARD_BODY_FILE"
+          npx tsx scripts/story-queue.ts board
+
+      - name: Shock alert (private ops chat)
+        if: always() && steps.run.outputs.shock == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: bash scripts/ci/ops-alert.sh "$(cat /tmp/story-queue-shock.txt)"
+
+      - name: Commit the queue state
+        # always(): a board that failed to publish still changed the state
+        # (and that run is already red).
+        if: always() && (steps.run.outcome == 'success' || steps.run.outcome == 'failure' || steps.board.outcome == 'success' || steps.board.outcome == 'failure')
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PUSH_STATE_HINT: "scripts/state/story-queue.json did not reach main: the board and the state disagree until it is committed by hand."
+          DAILY_RUN: ${{ github.event_name != 'issues' }}
+        run: |
+          if [ -z "$(git status --porcelain -- scripts/state/story-queue.json)" ]; then
+            # The daily pass always stamps updatedAt: no change means it never wrote.
+            if [ "$DAILY_RUN" = "true" ]; then
+              echo "::error::scripts/state/story-queue.json unchanged after the daily pass"
+              exit 1
+            fi
+            echo "Board edit changed nothing"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/state/story-queue.json
+          git commit -m "chore(story-queue): update queue state $(date -u +%Y-%m-%dT%H:%MZ)"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+          bash scripts/ci/push-state.sh story-queue-state 5
+
+  # ── Prune: freeze dormant trackers ──
+  #
+  # Rules and rationale: scripts/lib/prune.ts (E7-02) and the freezer,
+  # scripts/lib/freezer.ts (owner decision 2026-12-15, O5). Every active live
+  # tracker with no event in 45 days or 10 consecutive quiet runs is frozen:
+  # `"frozen": {"since", "reason"}` in its tracker.json. It stays online and
+  # active, leaves the nightly and the heavy scan's act step, and the light
+  # scan thaws it when new coverage appears. Nothing is filed; the step
+  # summary lists what was frozen. Already-frozen trackers and those thawed in
+  # the last 30 days are left alone. `archived` stays a human decision.
+  prune:
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule == '0 10 * * 0') ||
+      (github.event_name == 'workflow_dispatch' && (inputs.mode == 'both' || inputs.mode == 'prune'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write   # trackers/<slug>/tracker.json (the frozen marker)
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Freeze dormant trackers
+        id: prune
+        env:
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then
@@ -381,3 +341,29 @@ jobs:
           else
             npx tsx scripts/ci/prune-candidates.ts
           fi
+
+      - name: Commit the frozen markers
+        # always(): a run that froze some trackers and failed on another must
+        # still land what it wrote.
+        if: always() && steps.prune.outputs.frozen != ''
+        env:
+          FROZEN_CONFIGS: ${{ steps.prune.outputs.frozen }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PUSH_STATE_HINT: "The frozen markers did not reach main: those trackers keep their nightly runs until Prune runs again."
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in $FROZEN_CONFIGS; do
+            case "$f" in
+              trackers/*/tracker.json) git add -- "$f" ;;
+              *) echo "::warning::prune output names an unexpected path; not staged" ;;
+            esac
+          done
+          if git diff --cached --quiet; then
+            echo "::error::Prune reported frozen trackers but nothing was staged"
+            exit 1
+          fi
+          git commit -m "chore(lifecycle): freeze $(git diff --cached --name-only | wc -l | tr -d ' ') dormant tracker(s)"
+          bash scripts/ci/push-state.sh prune-freeze 5

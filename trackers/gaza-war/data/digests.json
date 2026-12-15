@@ -1,5 +1,125 @@
 [
   {
+    "date": "2026-12-14",
+    "title": "Gaza War Update — Dec 14, 2026",
+    "summary": "Gaza Health Ministry cumulative toll rose to 74,893 killed and 176,555 wounded as of Dec 13; the ceasefire-period toll reached 1,773 killed and 6,412 wounded. OCHA's Dec 10 report puts about 1.6 million people in 1,721 displacement sites, with 899,000 at flood risk. No new sourced events were found for Dec 14.",
+    "sectionsUpdated": [
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-14T14:15:26Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-13",
+    "title": "Breaking: The Gaza death toll rose to seven after an Israeli attack on Khan Younis killed ",
+    "summary": "The Gaza death toll rose to seven after an Israeli attack on Khan Younis killed at least one Palestinian.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-13T21:23:02.113Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-13",
+    "title": "Gaza War Update — Dec 13, 2026",
+    "summary": "Added two previously unfiled strike events: the Dec 7 Sheikh Radwan air strike in Gaza City and the Dec 9 Halawa camp drone strike in Jabalia that killed a six-year-old girl. The Health Ministry now counts 1,749 killed since the October 2025 ceasefire. OCHA's Dec 10 report puts offloaded aid trucks at 394 for Dec 1-7, up 36%.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-13T14:13:54Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-12",
+    "title": "Breaking: A Palestinian baby was delivered alive in an emergency operation after his mothe",
+    "summary": "A Palestinian baby was delivered alive in an emergency operation after his mother and her husband were killed in an Israeli strike in Gaza, health officials told AP on 12 December 2026.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-12T17:33:13.512Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Gaza War Update — Dec 11, 2026",
+    "summary": "Gaza's Health Ministry reported 13 weather-related deaths in a month and over 120,000 tents flooded as winter hits displaced families. Cumulative toll rose to 74,820 killed and 176,457 wounded; the ceasefire-period toll reached 1,747 killed. OCHA says November aid trucks fell 35% from October and winter-shelter funding covers only 10% of need.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-11T14:14:29Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Breaking: The US congratulated Israel's new prime minister Gadi Eisenkot and said it seeks",
+    "summary": "The US congratulated Israel's new prime minister Gadi Eisenkot and said it seeks progress on the Gaza ceasefire plan, Middle East Eye reported on 10 December 2026.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-10T22:36:26.733Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Gaza War Update — Dec 10, 2026",
+    "summary": "Gaza Health Ministry's Dec 2 update puts the cumulative toll at 74,808 killed and 176,416 wounded. The ceasefire-period toll reached 1,735 killed and 6,276 wounded, with 859 bodies recovered. Disarmament and Israeli withdrawal remain deadlocked; a pilot International Stabilization Force deployment of up to 500 troops was cleared but had not entered Gaza.",
+    "sectionsUpdated": [
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-10T04:59:01Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "title": "Gaza War Tracker Update — Wed Dec 9, 2026",
+    "summary": "An Israeli drone struck a tent camp in Jabalia, northern Gaza, killing Sanaa al-Najjar, 6, and Mohammed Nabhan, 35, as a week-long storm flooded displacement shelters.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-13T14:29:11.189Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-08",
     "title": "Gaza War Tracker Update — Dec 08, 2026",
     "summary": "Searches for Dec 2, 4, 5, 7 and 8 found no reporting that could be confirmed by two independent sources, so no new events were added and the gap days stay empty. The latest confirmed items remain the Dec 3 UNRWA dismissals and the Dec 6 IDF/Shin Bet claim of a strike on a senior Hamas member. Coverage found for late November showed Hamas calling for a genuine ceasefire and restating its commitment to disarm while Israel continues near-daily strikes.",
@@ -9,6 +129,20 @@
       "model": "claude",
       "generatedAt": "2026-12-08T03:26:25.425Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "title": "Gaza War Tracker Update — Mon Dec 7, 2026",
+    "summary": "Israeli air strike in Gaza City's Sheikh Radwan kills at least two Palestinians.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-13T14:29:11.189Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -616,142 +750,6 @@
       "model": "claude",
       "generatedAt": "2026-10-25T17:34:09.132Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-23",
-    "title": "Gaza War Update — Oct 23, 2026",
-    "summary": "Added a verified Oct 20 event: Israeli strikes and gunfire killed seven Palestinians across Gaza, and the IDF said it killed senior Hamas security official Akram Yassin in al-Rimal, Gaza City. Gaza's Health Ministry figures (about 1,534 killed since the Oct 2025 ceasefire) were unchanged from the Oct 21 record. No new verifiable incidents were found for Oct 23, so map, KPI and other sections were left as is.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-23T18:15:51.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-22",
-    "title": "Breaking: Israeli attacks in Gaza kill four, including a young girl",
-    "summary": "Israeli attacks in Gaza kill four, including a young girl",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-22T16:20:37.657Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-21",
-    "title": "Gaza War Update — Oct 21, 2026",
-    "summary": "Gaza's Health Ministry reported 1,534 killed and 5,486 injured since the Oct 2025 ceasefire, up from 1,511 killed on Oct 18, with 7 deaths and 24 injuries in the latest 24 hours and 841 bodies recovered. No other verifiable new incidents were found for Oct 19-21; the figure rests on a single report.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-21T18:31:52.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-20",
-    "title": "Gaza War Tracker Update — Tue Oct 20, 2026",
-    "summary": "Israeli Strikes Kill Seven Across Gaza; IDF Says It Killed Senior Hamas Security Official.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-10-23T18:41:19.560Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-10-19",
-    "title": "Gaza War Update — Oct 19, 2026",
-    "summary": "No new verifiable incidents were found for Oct 17-19 beyond the Health Ministry figures already recorded (74,469 killed cumulatively; 1,511 killed and 5,375 injured since the Oct 2025 ceasefire). The most recent corroborated strike report remains the Oct 15 Gaza City strike that killed a woman and wounded two. No event files, map entries or other sections were changed.",
-    "sectionsUpdated": [
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-19T19:46:35.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-18",
-    "title": "Gaza War Update — Oct 18, 2026",
-    "summary": "Gaza's Health Ministry updated the cumulative toll to 74,469 killed and 175,492 wounded, with 1,511 killed and 5,375 injured since the Oct 2025 ceasefire; six deaths and 43 injuries were logged in the latest 24 hours. No other verifiable new incidents were found for Oct 17-18.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-18T17:13:52.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-17",
-    "title": "Gaza War Update — Oct 17, 2026",
-    "summary": "Backfilled Oct 13 with the one-year ceasefire toll: Gaza's Health Ministry reports 1,493 killed and 5,299 wounded since the truce (as of Oct 12) and 74,382 killed cumulatively. Al Jazeera reports Israel controls nearly two-thirds of the Strip and aid enters at about a third of the agreed rate. No verifiable new strike reports were found for Oct 16-17.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-17T16:57:38.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-16",
-    "title": "Breaking: UN warns nearly 1 million people in Gaza face flood risks as winter approaches",
-    "summary": "UN warns nearly 1 million people in Gaza face flood risks as winter approaches",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-16T10:23:03.431Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-15",
-    "title": "Breaking: Israel bars a US contractor from Gaza, blocking a base for Moroccan and Kosovan ",
-    "summary": "Israel bars a US contractor from Gaza, blocking a base for Moroccan and Kosovan troops",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-15T16:02:06.896Z",
-      "pipeline": "hourly-scan"
     }
   }
 ]

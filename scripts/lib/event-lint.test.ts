@@ -265,3 +265,19 @@ describe('helpers', () => {
     expect(resolveEventDateStrict('2026')).toBeNull();
   });
 });
+
+describe('unmapped-type (ON-01)', () => {
+  it('warns, never errors, on a raw type the vocabulary has no alias for', () => {
+    const issues = lint(base({ type: 'brand-new-kind-of-thing' }), '2026-12-05');
+    const hit = issues.filter((i) => i.rule === 'unmapped-type');
+    expect(hit).toHaveLength(1);
+    expect(hit[0].severity).toBe('warning');
+    expect(hit[0].message).toContain('map-event-types.ts');
+  });
+
+  it('is silent for a mapped raw type in any case or spacing, and for a vocabulary id', () => {
+    for (const type of ['political', '  Political ', 'DIPLOMATIC', 'conflict.assault']) {
+      expect(rules(lint(base({ type }), '2026-12-05')), type).not.toContain('unmapped-type');
+    }
+  });
+});

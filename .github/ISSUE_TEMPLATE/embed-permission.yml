@@ -1,0 +1,73 @@
+name: Data or text reuse request
+description: Ask for permission to republish Watchboard's data or text, build a dataset or model from it, or use it commercially
+title: "[Reuse] "
+labels: ["embed-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Embedding a tracker card needs no permission.** Paste the code from the [embed guide](https://watchboard.dev/embeds/) and keep the card unmodified, with its attribution, the "Open on Watchboard" link and the AI label intact. You do not need this form for that, nor for quoting a figure or a sentence with attribution and a link.
+
+        Watchboard's data and text are otherwise © Watchboard, all rights reserved (see [LICENSE-DATA.md](https://github.com/ArtemioPadilla/watchboard/blob/main/LICENSE-DATA.md)). Use this form to ask for anything beyond that: republishing or redistributing the data or text, building a dataset, product or service from it, training or evaluating an AI model on it, any commercial use, or embedding a modified card or another page.
+
+        *¿Prefieres español? Puedes llenar este formulario en español.*
+  - type: input
+    id: tracker
+    attributes:
+      label: Tracker(s) or data
+      description: Slug or name of the tracker(s), or which part of the data (events, KPIs, the whole API...)
+      placeholder: e.g., "iran-conflict events since March 2026"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of use
+      multiple: true
+      options:
+        - Republish or redistribute the data or text
+        - Build a dataset, product or service
+        - Train or evaluate an AI model
+        - Embed a modified card or another page
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: site
+    attributes:
+      label: Who and where
+      description: Your name or organisation, and the site, product or publication the use is for
+      placeholder: e.g., "Example News — https://example.com"
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What and how
+      description: What you want to use, how much of it, how it will be shown or processed, and for how long
+    validations:
+      required: true
+  - type: dropdown
+    id: commercial
+    attributes:
+      label: Is the use commercial (paid product, ads, paywall, sponsorship)?
+      options:
+        - "No"
+        - "Yes"
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Contact (optional)
+      description: A way to reach you if we need to follow up outside this issue. This issue is public; do not post anything you want to keep private.
+  - type: checkboxes
+    id: conditions
+    attributes:
+      label: Conditions
+      options:
+        - label: I will not use the data or text this way until permission is given in this issue.
+          required: true
+        - label: Wherever the data or text appears, I will attribute it to "Watchboard (watchboard.dev), AI-generated summary" with a link, and check the source Watchboard cites for a figure before relying on it.
+          required: true

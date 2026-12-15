@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { buildPrompt, type TrackerContext } from '../scripts/generate-social-queue';
+import { buildPrompt, checkEventLink, eventPageUrl, type TrackerContext } from '../scripts/generate-social-queue';
 import type { BudgetData, SocialConfig } from '../scripts/social-types';
 
 const config = JSON.parse(readFileSync('social-config.json', 'utf8')) as SocialConfig;
@@ -20,7 +20,7 @@ describe('social queue prompt (AI-10)', () => {
     expect(prompt).not.toMatch(/\bfr\|pt\b|en\|es\|fr/);
     expect(prompt).not.toMatch(/X\/Twitter ONLY/);
     expect(prompt).not.toContain('utm_source=x');
-    expect(prompt).toContain('"lang": "en|es"');
+    expect(prompt).toContain('"lang": "en"');
     expect(prompt).toContain('Bluesky');
   });
 
@@ -35,11 +35,97 @@ describe('social queue prompt (AI-10)', () => {
   });
 });
 
+// 2026-12-15: published by rules, English only, linked to the event, natural copy.
+describe('social queue prompt (communications review 2026-12-14)', () => {
+  const history = [
+    { tweetId: '1', date: '2026-12-07', tracker: 'ebola-outbreak', type: 'breaking' as const, voice: 'analyst' as const, lang: 'en', text: 'Passed 13,000 confirmed cases.', cost: 0, utmClicks: 0, publishedAt: '2026-12-07T08:00:00Z', platform: 'bluesky' as const },
+    { tweetId: '2', date: '2026-12-07', tracker: 'ebola-outbreak', type: 'breaking' as const, voice: 'analyst' as const, lang: 'es', text: 'Superó 13,000 casos.', cost: 0, utmClicks: 0, publishedAt: '2026-12-07T08:00:03Z', platform: 'bluesky' as const },
+    { tweetId: '3', date: '2026-11-20', tracker: 'old', type: 'digest' as const, voice: 'analyst' as const, lang: 'en', text: 'Old post.', cost: 0, utmClicks: 0, publishedAt: '2026-11-20T08:00:00Z', platform: 'bluesky' as const },
+  ];
+  const prompt = buildPrompt([ctx('haiti-crisis', 'Forces retook the base.')], budget, history, config, '2026-12-08');
+
+  it('asks for English only and no translations', () => {
+    expect(config.languages).toEqual(['en']);
+    expect(prompt).toMatch(/English only/);
+    expect(prompt).not.toMatch(/Latin American Spanish|Only translate/);
+  });
+
+  it('says there is no human review: what fails is dropped', () => {
+    expect(prompt).toMatch(/there is no human review/);
+    expect(prompt).not.toMatch(/sends the post to a human|needs human eyes/);
+  });
+
+  it('asks contested posts to attribute each side and not to adjudicate, one a day', () => {
+    expect(prompt).toMatch(/each with its source/);
+    expect(prompt).toMatch(/"actually",\s+"false", "debunked"/);
+    expect(prompt).toMatch(/At most ONE\s+contested post per day/);
+  });
+
+  it('asks for natural dates, no filler, no emoji, whole sentences within the Bluesky budget', () => {
+    expect(prompt).toContain('"on Dec 14"');
+    expect(prompt).toContain("Russia's response not yet recorded");
+    expect(prompt).toMatch(/Do NOT start "text" with an emoji/);
+    expect(prompt).toMatch(/FIRST sentence under 180/);
+  });
+
+  it('shows the last week of English posts, so it neither repeats nor quietly lowers a figure', () => {
+    expect(prompt).toContain('2026-12-07 ebola-outbreak [breaking]: Passed 13,000 confirmed cases.');
+    expect(prompt).not.toContain('Superó');
+    expect(prompt).not.toContain('Old post.');
+  });
+
+  it('links a post about one event to the exact event page it is given', () => {
+    expect(prompt).toMatch(/copied exactly from its "\(link: \.\.\.\)"/);
+    expect(prompt).not.toMatch(/Format the event ID as a slug/);
+  });
+});
+
+describe('event links', () => {
+  it('builds the page URL the event route builds (resolved date + kebab id)', () => {
+    expect(eventPageUrl('ebola-outbreak', { id: 'ebola_tops 10000', year: 'Oct 31, 2026' }, '2026-11-01'))
+      .toBe('https://watchboard.dev/ebola-outbreak/events/2026-10-31-ebola-tops-10000');
+    expect(eventPageUrl('x', { id: 'e1', year: 'sometime' }, '2026-11-01')).toBe('https://watchboard.dev/x/events/2026-11-01-e1');
+    expect(eventPageUrl('x', { year: 'Oct 31, 2026' }, '2026-11-01')).toBeNull();
+  });
+
+  it('keeps a known event page, replaces an unknown one with the dashboard, leaves other links alone', () => {
+    const known = new Map([['gaza-war', new Set(['https://watchboard.dev/gaza-war/events/2026-12-14-talks'])]]);
+    expect(checkEventLink('https://watchboard.dev/gaza-war/events/2026-12-14-talks', 'gaza-war', known, 'https://watchboard.dev'))
+      .toBe('https://watchboard.dev/gaza-war/events/2026-12-14-talks');
+    expect(checkEventLink('https://watchboard.dev/gaza-war/events/2026-12-14-made-up', 'gaza-war', known, 'https://watchboard.dev'))
+      .toBe('https://watchboard.dev/gaza-war/');
+    expect(checkEventLink('https://watchboard.dev/gaza-war/', 'gaza-war', known, 'https://watchboard.dev')).toBe('https://watchboard.dev/gaza-war/');
+  });
+});
+
 describe('/social/ writes (SC-01)', () => {
   const src = readFileSync('src/components/islands/SocialCommandCenter.tsx', 'utf8');
   it('never PUTs the queue on screen; writes go through patchQueueFile for the date on screen', () => {
     expect(src).not.toMatch(/method: 'PUT'/);
     expect(src).not.toMatch(/queue-\$\{todayStr\(\)\}|queue-\$\{date\}/);
     expect(src).toMatch(/patchQueueFile[\s\S]{0,200}date: queueDate/);
+  });
+});
+
+// 2026-12-15: Spanish versions for the separate Spanish Bluesky account.
+describe('social queue prompt: Spanish account', () => {
+  const contexts = [ctx('mexico', 'Congress passed the judicial reform.'), ctx('iran-conflict', 'Strikes on Isfahan.'), ctx('colombia', null)];
+
+  it('asks for nothing Spanish while the Spanish account is not configured', () => {
+    const p = buildPrompt(contexts, budget, [], config, '2026-12-15');
+    expect(p).not.toContain('SPANISH ACCOUNT');
+    expect(p).toContain('"lang": "en"');
+    expect(p).toMatch(/English only/);
+  });
+
+  it('with it: Spanish versions of a few entries, LatAm trackers with news first, same figures, own account', () => {
+    const p = buildPrompt(contexts, budget, [], config, '2026-12-15', { spanish: true });
+    expect(p).toContain('## SPANISH ACCOUNT');
+    expect(p).toContain(`at most ${config.spanish!.maxPerDay} of your entries`);
+    expect(p).toMatch(/Latin American trackers with news today first: mexico\b/);
+    expect(p).not.toMatch(/news today first: [^\n]*colombia/);
+    expect(p).toMatch(/same figures/i);
+    expect(p).toContain('"lang": "en|es"');
+    expect(p).toMatch(/X and the English account never post them/);
   });
 });

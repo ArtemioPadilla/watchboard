@@ -6,9 +6,11 @@ import { computeActivity, countKpiDeltas } from '../../lib/activity-index';
 import { resolveEventDate } from '../../lib/timeline-utils';
 import CommandCenter from '../../components/islands/CommandCenter/CommandCenter';
 import { jsonLd } from '../../lib/json-ld';
+import { homeMeta } from '../../lib/home-meta';
 
 const trackers = loadAllTrackers();
 const nonDraft = trackers.filter(t => t.status !== 'draft');
+const home = homeMeta('fr', nonDraft.length);
 const active = trackers.filter(t => t.status === 'active');
 const liveTrackers = active.filter(t => t.temporal !== 'historical');
 const historicalTrackers = active.filter(t => t.temporal === 'historical');
@@ -191,14 +193,14 @@ const breakingTrackers = [...serializedTrackers]
     isBreaking: t.isBreaking,
   }));
 ---
-<BaseLayout title="Watchboard — Tableau de Renseignement Open Source sur les Conflits, la Sécurité et la Géopolitique" description={`Suivez ${nonDraft.length} événements mondiaux avec des renseignements sourcés — cartes en temps réel, données de victimes, affirmations contestées et synthèses quotidiennes.`} locale="fr">
+<BaseLayout title={home.title} description={home.description} locale="fr">
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={jsonLd({
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "Watchboard",
       "url": "https://watchboard.dev/fr/",
-      "description": `Tableau de renseignement open source suivant ${nonDraft.length} événements mondiaux avec des données sourcées, des cartes interactives, le suivi des victimes et l'analyse des affirmations contestées.`,
+      "description": home.jsonLdDescription,
       "applicationCategory": "NewsApplication",
       "operatingSystem": "Web",
       "offers": {

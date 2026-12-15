@@ -7,6 +7,10 @@
  * /social/, and the posters read only the day's file, so all five threads of
  * November expired unposted at midnight (audit 2026-12, SC-04 / S-e).
  *
+ * Its quality rules are this module's: no hollow digest, every part within
+ * X's 280 and Bluesky's 300 with the poster's link and label, and whole
+ * sentences only (a summary whose first sentence does not fit is left out).
+ *
  * The thread is now auto-approved, because nothing in it is written by a
  * model: every part is a tracker's own digest text, hollow digests ("no new
  * events") left out, cut at a sentence to fit. Its judge says exactly that
@@ -35,6 +39,18 @@ export interface WeeklyOptions {
 const X_MAX = 280;
 const BSKY_MAX = 300;
 
+/**
+ * What bluesky-post.ts adds to a thread's last post: "\n\n🔗 " + the link with
+ * its utm_* parameters (~90) and, when it fits, "\n" + the short AI label
+ * (~55). Kept free so the vote line never costs the post its label.
+ */
+const POSTER_RESERVE = 160;
+
+/** The weekly thread's invitation to /vote. */
+export function voteLine(baseUrl: string): string {
+  return `Which tracker should we build next? Vote: ${baseUrl.replace(/\/$/, '')}/vote/`;
+}
+
 function graphemes(s: string): number {
   return [...new Intl.Segmenter().segment(s)].length;
 }
@@ -43,26 +59,32 @@ export function fits(text: string): boolean {
   return twitterWeightedLength(text) <= X_MAX && graphemes(text) <= BSKY_MAX;
 }
 
-/** Whole sentences of `summary` that fit in `make(summary)`, else a word cut. */
+/**
+ * Sentences split at a `.`, `!` or `?` followed by whitespace, so "5.1" or
+ * "U.S." inside a sentence does not cut it (the old match() silently dropped
+ * "A magnitude 5." from "A magnitude 5.1 aftershock…").
+ */
+function sentencesOf(flat: string): string[] {
+  return flat.split(/(?<=[.!?])\s+/).filter((x) => x.trim() !== '');
+}
+
+/**
+ * Whole sentences of `summary` that fit in `make(summary)`, else '' (the part
+ * then carries only the tracker name and link). Never a sentence cut in the
+ * middle: "…" endings read as a broken post (audit 2026-12-14, item 2).
+ */
 export function fitSummary(summary: string, make: (s: string) => string): string {
   const flat = summary.replace(/\s+/g, ' ').trim();
   if (fits(make(flat))) return flat;
-  const sentences = flat.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [flat];
+  const sentences = sentencesOf(flat).filter((x) => /[.!?]$/.test(x)).map((x) => `${x} `);
+  if (sentences.length === 0) sentences.push(flat);
   let acc = '';
   for (const s of sentences) {
     const next = `${acc}${s}`.trim();
     if (!fits(make(next))) break;
     acc = `${next} `;
   }
-  if (acc.trim()) return acc.trim();
-  const words = flat.split(' ');
-  let cut = '';
-  for (const w of words) {
-    const next = cut ? `${cut} ${w}` : w;
-    if (!fits(make(`${next}…`))) break;
-    cut = next;
-  }
-  return `${cut}…`;
+  return acc.trim();
 }
 
 const NOTHING_SENTENCE = /^(no (new|other|further|verifi)|nightly review[^.]*\bno\b|searches?\b[^.]*\b(no|nothing)\b|only the meta)/i;
@@ -73,7 +95,7 @@ const NOTHING_SENTENCE = /^(no (new|other|further|verifi)|nightly review[^.]*\bn
  */
 export function newsText(summary: string): string {
   const flat = summary.replace(/\s+/g, ' ').trim();
-  const sentences = flat.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) ?? [flat];
+  const sentences = sentencesOf(flat);
   return sentences.map((s) => s.trim()).filter((s) => s && !NOTHING_SENTENCE.test(s)).join(' ');
 }
 
@@ -102,12 +124,18 @@ export function buildWeeklyThread(trackers: readonly WeeklyTrackerInput[], opts:
     const url = `${base}/${r.slug}/`;
     const make = (s: string) => `${head}\n${s}\n${url}`;
     const text = r.week.map((d) => newsText(d.summary ?? '')).find((t) => t) ?? '';
-    parts.push(text ? make(fitSummary(text, make)) : `${head}\n${url}`);
+    const fitted = text ? fitSummary(text, make) : '';
+    parts.push(fitted ? make(fitted) : `${head}\n${url}`);
   }
-  // The poster appends "\n\n{link}" to the last part.
+  // The poster appends "\n\n{link}" to the last part (Bluesky also the AI
+  // label, bluesky-post.ts threadLastPost), so the closing line stays last.
   const more = rows.length > maxTrackers ? `…and ${rows.length - maxTrackers} more trackers.` : 'Every tracker:';
   const closing = `${more} #Watchboard`;
-  parts.push(fits(`${closing}\n\n${base}`) ? closing : more);
+  const tail = fits(`${closing}\n\n${base}`) ? closing : more;
+  // The /vote invitation (owner decision VT-01): weekly thread only, and only
+  // when the last post still fits with the poster's link and label.
+  const withVote = `${voteLine(base)}\n\n${tail}`;
+  parts.push(fits(`${withVote}\n\n${base}`) && graphemes(withVote) <= BSKY_MAX - POSTER_RESERVE ? withVote : tail);
 
   const cost = opts.costPerPost ?? 0.01;
   return {

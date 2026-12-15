@@ -1,0 +1,32 @@
+[
+  {
+    "id": "days-since-impact",
+    "dayCounter": {
+      "from": "startDate"
+    },
+    "label": "Day of Response",
+    "value": "1",
+    "color": "amber",
+    "source": "Since Dec 12, 2026",
+    "contested": false
+  },
+  {
+    "id": "deaths",
+    "label": "Deaths",
+    "value": "At least 11",
+    "color": "red",
+    "source": "Interior Ministry emergency sector via Al Jazeera, Dec 12",
+    "contested": false,
+    "lastUpdated": "2026-12-12T17:30:00Z"
+  },
+  {
+    "id": "injured",
+    "label": "Injured",
+    "value": "1,600+",
+    "color": "red",
+    "source": "Interior Ministry (Causic) via Al Jazeera, Dec 12",
+    "contested": true,
+    "contestNote": "Al Jazeera's explainer says more than 1,700; early reports said about 700.",
+    "lastUpdated": "2026-12-12T17:30:00Z"
+  }
+]

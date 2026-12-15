@@ -164,7 +164,10 @@ jobs:
       - name: Validate all tracker configs
         if: steps.changes.outputs.changed == 'true'
         run: |
-          # Validate every tracker.json against schema
+          # Validate every tracker.json against schema. A failure fails the
+          # step, so "Push all commits" is skipped: it used to print a WARNING
+          # and push the invalid config anyway, breaking the next build.
+          failed=0
           for dir in trackers/*/; do
             slug=$(basename "$dir")
             config="$dir/tracker.json"
@@ -175,13 +178,17 @@ jobs:
               const raw = JSON.parse(fs.readFileSync('${config}', 'utf8'));
               const result = TrackerConfigSchema.safeParse(raw);
               if (!result.success) {
-                console.error('✗ ${slug}:', result.error.errors.map(e => e.path.join('.') + ': ' + e.message).join(', '));
+                console.error('✗ ${slug}:', result.error.issues.map(e => e.path.join('.') + ': ' + e.message).join(', '));
                 process.exit(1);
               }
               console.log('✓ ${slug}');
-              " || echo "WARNING: ${slug} failed validation"
+              " || { echo "::error::${slug}/tracker.json failed TrackerConfigSchema validation"; failed=$((failed + 1)); }
             fi
           done
+          if [ "$failed" -gt 0 ]; then
+            echo "::error::$failed tracker config(s) invalid; nothing was pushed"
+            exit 1
+          fi
 
       - name: Push all commits
         if: steps.changes.outputs.changed == 'true'

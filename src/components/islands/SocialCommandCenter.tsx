@@ -18,7 +18,7 @@ type TweetType = 'digest' | 'breaking' | 'thread' | 'data_viz' | 'contested' | '
 type Voice = 'analyst';
 type Verdict = 'PUBLISH' | 'REVIEW' | 'HOLD' | 'KILL';
 type FactCheckStatus = 'verified' | 'warning' | 'unverifiable' | 'failed';
-type QueueStatus = 'auto_approved' | 'pending_review' | 'held' | 'approved' | 'rejected' | 'posted' | 'expired';
+type QueueStatus = 'auto_approved' | 'pending_review' | 'held' | 'approved' | 'rejected' | 'posted' | 'expired' | 'dropped';
 
 interface FactCheck {
   claim: string;
@@ -51,7 +51,11 @@ interface QueueEntry {
   status: QueueStatus;
   /** Per-platform post state; see scripts/lib/social-due.ts. */
   postedTo?: Partial<Record<'bluesky' | 'x', { id: string; url?: string; at: string }>>;
-  approval?: 'manual' | 'auto';
+  /** 'rules': approved by the rules for Bluesky; X still needs a human (scripts/lib/social-due.ts). */
+  approval?: 'manual' | 'auto' | 'rules';
+  /** Why the rules dropped it (status `dropped`) or a poster refused it. */
+  dropReason?: string;
+  droppedOn?: Partial<Record<'bluesky' | 'x', string>>;
   estimatedCost: number;
   judge: JudgeAssessment;
   threadTweets: string[] | null;
@@ -1055,6 +1059,13 @@ function QueueCard({
           <span className="scc-voice-tag">{entry.voice}</span>
           <span className="scc-lang-tag">{entry.lang.toUpperCase()}</span>
         </div>
+
+        {/* Publishing is by rules: say why one did not go out. */}
+        {(entry.dropReason || entry.droppedOn?.bluesky) && (
+          <div className="scc-drop-reason" data-status={entry.status} style={{ fontSize: '0.7rem', color: '#8b949e' }}>
+            {entry.status} — {entry.dropReason ?? entry.droppedOn?.bluesky}
+          </div>
+        )}
 
         {/* Verdict, and what it rests on. Only the rules judge's figure count
             is shown as a measure; a model grading its own post is not one. */}

@@ -11,10 +11,11 @@
  * The status is forced here rather than only asked of the model: a prompt is
  * a request, and the gate has to hold even when the model writes "active".
  *
- * Approval is a one-line change: `"status": "draft"` → `"status": "active"`
- * in trackers/<slug>/tracker.json, committed to main, followed by a deploy
- * dispatch (deploy.yml ignores pushes under trackers/**). The issue body
- * spells that out, because the issue is where the owner reads it.
+ * Approval is one command, `gh workflow run approve-tracker.yml -f slug=<slug>`
+ * (D-03), or by hand a one-line change: `"status": "draft"` → `"status":
+ * "active"` in trackers/<slug>/tracker.json, committed to main, followed by a
+ * deploy dispatch (deploy.yml ignores pushes under trackers/**). The issue
+ * body spells both out, because the issue is where the owner reads it.
  */
 import { TrackerConfigSchema } from '../../src/lib/tracker-config.js';
 
@@ -177,6 +178,14 @@ export function buildApprovalIssueBody(input: ApprovalIssueInput): string {
   lines.push(
     '',
     '### To approve',
+    '',
+    'One line (validates the config, flips the status, publishes, starts the first full update and closes this issue):',
+    '',
+    '```',
+    `gh workflow run approve-tracker.yml -f slug=${slug}`,
+    '```',
+    '',
+    'Or by hand:',
     '',
     `1. In [${file}](${edit}) change \`"status": "draft"\` to \`"status": "active"\` and commit to \`main\``,
     '   (directly or through a PR).',

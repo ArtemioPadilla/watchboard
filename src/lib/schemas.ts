@@ -135,6 +135,14 @@ export const TimelineEventSchema = z.object({
    * `scripts/lint-new-events.ts`. Absent = meets the bar or not high impact.
    */
   status: z.enum(['unverified']).optional(),
+  /**
+   * The happening (ontology plan ON-06, owner decision O1) this event is one
+   * telling of: the same fact as events of other trackers, grouped by
+   * scripts/ontology/build-happenings.ts and described in
+   * ontology/happenings/{YYYY-MM}.json. Written only on events of a
+   * multi-tracker happening; absent otherwise.
+   */
+  happening: z.string().regex(/^hp_\d{8}_[0-9a-f]{6}$/).optional(),
 });
 
 export const TimelineEraSchema = z.object({
@@ -189,12 +197,13 @@ export const MapPointSchema = z.object({
 /**
  * The line's fields, before the cross-field rule below.
  *
- * `.superRefine()` returns a ZodEffects, which has no `.omit()`, `.extend()`
- * or `.shape` — so anything that needs to introspect or relax the fields has
- * to start from here. `scripts/backfill.ts` did not: it called
- * `MapLineSchema.omit({ lastUpdated: true })`, which is not a function at
- * runtime, so the line-backfill path threw as soon as a payload contained
- * lines. The type checker had been saying so all along; nothing was running it.
+ * Anything that needs to relax the fields has to start from here. Under zod 3
+ * `.superRefine()` returned a ZodEffects with no `.omit()`, `.extend()` or
+ * `.shape`; under zod 4 it keeps the object type, but `.omit()`, `.pick()` and
+ * `.partial()` throw "cannot be used on object schemas containing
+ * refinements". `scripts/backfill.ts` once called
+ * `MapLineSchema.omit({ lastUpdated: true })`, so the line-backfill path threw
+ * as soon as a payload contained lines.
  */
 export const MapLineFieldsSchema = z.object({
   id: z.string(),
@@ -220,10 +229,10 @@ export const MapLineSchema = MapLineFieldsSchema.superRefine((line, ctx) => {
   // strike/retaliation lines require weaponType + time for build compatibility
   if (line.cat === 'strike' || line.cat === 'retaliation') {
     if (!line.weaponType) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['weaponType'], message: 'weaponType is required for strike/retaliation lines' });
+      ctx.addIssue({ code: 'custom', path: ['weaponType'], message: 'weaponType is required for strike/retaliation lines' });
     }
     if (!line.time) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['time'], message: 'time is required for strike/retaliation lines' });
+      ctx.addIssue({ code: 'custom', path: ['time'], message: 'time is required for strike/retaliation lines' });
     }
   }
 });
@@ -323,6 +332,10 @@ export const DigestEntrySchema = z.object({
   sectionsUpdated: z.array(z.string()).optional(),
   source: z.enum(['daily', 'breaking', 'seed', 'freshness']).optional().default('daily'),
   provenance: ProvenanceSchema.optional(),
+  /** Events the update wrote (breaking digests since 2026-12); the Telegram post links the first one's page. */
+  eventIds: z.array(z.string()).optional(),
+  /** One-sentence Spanish summary of a breaking digest, for the Spanish Telegram channel (2026-12-15). */
+  summaryEs: z.string().optional(),
 });
 
 // ── Ingestion Metrics ──
@@ -382,7 +395,72 @@ export const MetricsIndexEntrySchema = z.object({
   pipeline: z.enum(['nightly', 'hourly', 'seed', 'init']).optional().default('nightly'),
 });
 
+// ── Social engagement (public/_metrics/social-engagement.json) ──
+// Written daily by scripts/metrics/social-engagement.ts (metrics-daily.yml):
+// how each kind of post does per channel and ISO week. Engagement counts are
+// null where the channel does not expose them (Telegram gives a bot no
+// per-message stats), never 0.
+export const SocialChannelSchema = z.enum(['bluesky', 'telegram']);
+
+export const SocialEngagementRowSchema = z.object({
+  channel: SocialChannelSchema,
+  /** Post kind: a social-queue type (breaking, digest, contested, thread…),
+   *  alert, video_daily, video_progress, video, tracker_update, reply, other. */
+  kind: z.string().min(1),
+  /** ISO week, e.g. "2026-W50". */
+  week: z.string().regex(/^\d{4}-W\d{2}$/),
+  posts: z.number().int().nonnegative(),
+  likes: z.number().int().nonnegative().nullable(),
+  reposts: z.number().int().nonnegative().nullable(),
+  replies: z.number().int().nonnegative().nullable(),
+  quotes: z.number().int().nonnegative().nullable(),
+  /** likes + reposts + replies + quotes; null where not measurable. */
+  interactions: z.number().int().nonnegative().nullable(),
+  interactionsPerPost: z.number().nonnegative().nullable(),
+  /** Posts per declared language ("none" when the post declares none). */
+  langs: z.record(z.string(), z.number().int().nonnegative()),
+  /** PostHog pageviews carrying this utm_source/utm_medium that week; null when PostHog is not configured. */
+  utmClicks: z.number().int().nonnegative().nullable(),
+});
+
+export const SocialPostRefSchema = z.object({
+  kind: z.string(),
+  url: z.string(),
+  text: z.string(),
+  createdAt: z.string(),
+  interactions: z.number().int().nonnegative(),
+});
+
+export const SocialEngagementFileSchema = z.object({
+  version: z.literal(1),
+  generatedAt: z.string(),
+  /** First day (UTC, a Monday) of the window measured this run. */
+  windowStart: z.string(),
+  followers: z.object({
+    bluesky: z.number().int().nonnegative().nullable(),
+    telegram: z.number().int().nonnegative().nullable(),
+  }),
+  /** Per source: "ok" or why it is null / missing today. */
+  sources: z.record(z.string(), z.string()),
+  /** "channel/kind" → first day its send record covers; earlier weeks are "not recorded", not 0. */
+  coverageStart: z.record(z.string(), z.string()),
+  rows: z.array(SocialEngagementRowSchema),
+  /** Best and worst Bluesky post of each week by interactions. */
+  highlights: z.array(z.object({
+    channel: SocialChannelSchema,
+    week: z.string().regex(/^\d{4}-W\d{2}$/),
+    best: SocialPostRefSchema.nullable(),
+    worst: SocialPostRefSchema.nullable(),
+    /** Posts tied at the worst post's interaction count. */
+    worstTies: z.number().int().nonnegative(),
+  })),
+  notes: z.array(z.string()),
+});
+
 // ── Inferred types ──
+export type SocialEngagementRow = z.infer<typeof SocialEngagementRowSchema>;
+export type SocialPostRef = z.infer<typeof SocialPostRefSchema>;
+export type SocialEngagementFile = z.infer<typeof SocialEngagementFileSchema>;
 export type MediaItem = z.infer<typeof MediaItemSchema>;
 export type Provenance = z.infer<typeof ProvenanceSchema>;
 export type ProvenanceMethod = z.infer<typeof ProvenanceMethodSchema>;

@@ -19,6 +19,8 @@
  * Pure: no I/O. Safe to import from Astro pages and from Node scripts.
  */
 
+import { DATA_LICENSE_LINE } from './licence';
+
 export type DisclosureLocale = 'en' | 'es' | 'fr' | 'pt';
 export type DisclosureKind = 'ai' | 'automated';
 
@@ -179,6 +181,8 @@ export interface ApiDisclaimer {
   label: string;
   methodology: string;
   corrections: string;
+  /** Terms for the data and text (LICENSE-DATA.md): all rights reserved, code MIT. */
+  license: string;
 }
 
 export function apiDisclaimer(site = SITE_URL): ApiDisclaimer {
@@ -187,6 +191,7 @@ export function apiDisclaimer(site = SITE_URL): ApiDisclaimer {
     label: disclosureLabel('ai', 'en'),
     methodology: methodologyUrl('en', site),
     corrections: correctionsUrl('en', site),
+    license: DATA_LICENSE_LINE,
   };
 }
 

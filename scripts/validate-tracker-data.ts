@@ -253,7 +253,7 @@ async function main() {
 
       const result = schema.safeParse(parsed.value);
       if (!result.success) {
-        for (const err of result.error.errors.slice(0, 5)) {
+        for (const err of result.error.issues.slice(0, 5)) {
           issues.push({
             tracker: slug,
             file: path.relative(process.cwd(), filePath),

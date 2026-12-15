@@ -2,22 +2,30 @@
   {
     "id": "pq-seats",
     "label": "PQ Seats (of 127)",
-    "value": "~59",
+    "value": "60",
     "color": "blue",
-    "source": "The Globe and Mail / Wikipedia (election-night count)",
-    "contested": true,
-    "contestNote": "Preliminary count; majority needs 64. Final tally not yet confirmed by Elections Québec.",
-    "lastUpdated": "2026-10-09T19:28:56.000Z"
+    "source": "National Assembly of Quebec seat standings (since Oct 5, 2026); Wikipedia results table",
+    "contested": false,
+    "lastUpdated": "2026-12-12",
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Dec 11"
+    }
   },
   {
     "id": "pq-vote-share",
     "label": "PQ Popular Vote",
-    "value": "~28%",
+    "value": "28.0%",
     "color": "amber",
-    "source": "CTV News / Canadian Press",
-    "contested": true,
-    "contestNote": "Preliminary; reportedly lowest winning share in Quebec history.",
-    "lastUpdated": "2026-10-09T19:28:56.000Z"
+    "source": "Official results table, 2026 Quebec general election (Wikipedia)",
+    "contested": false,
+    "lastUpdated": "2026-12-12",
+    "deltaDetail": {
+      "value": 0,
+      "direction": "flat",
+      "period": "since Dec 11"
+    }
   },
   {
     "id": "sovereignty-support",
@@ -31,11 +39,15 @@
   {
     "id": "liberal-seats",
     "label": "Liberal Seats (Official Opposition)",
-    "value": "~40",
+    "value": "39",
     "color": "blue",
-    "source": "CTV News / Canadian Press",
-    "contested": true,
-    "contestNote": "Preliminary count; early tallies showed 37.",
-    "lastUpdated": "2026-10-09T19:28:56.000Z"
+    "source": "National Assembly of Quebec seat standings (Oct 2026)",
+    "contested": false,
+    "lastUpdated": "2026-12-12",
+    "deltaDetail": {
+      "value": -1,
+      "direction": "down",
+      "period": "since Dec 11"
+    }
   }
 ]

@@ -75,8 +75,8 @@ Contrato (`scripts/ci/heavy-dispatch.ts`, la única fuente de estas reglas):
    - ≥ `MAX_DISPATCHES_PER_24H` (**10**) runs `workflow_dispatch` en las últimas
      24 h → no;
    - si espera un candidato con score ≥ `HIGH_THRESHOLD` (0.85): sí, cuando
-     pasaron **90 min** desde el último intento; si solo hay moderados: sí,
-     a los **300 min**. "Último intento" = `lastHeavyScan` o el último run
+     pasaron **60 min** desde el último intento; si solo hay moderados: sí,
+     a los **180 min**. "Último intento" = `lastHeavyScan` o el último run
      fallido, para que un heavy roto no se redispare cada 15 min. Un run que el
      guard saltó (verde, sin trabajo) no cuenta.
    - si no se puede leer la lista de runs → no se dispara a ciegas (`::warning::`);
@@ -84,9 +84,9 @@ Contrato (`scripts/ci/heavy-dispatch.ts`, la única fuente de estas reglas):
 3. **Guard en el heavy** (`guardHeavyRun`, primer job de `hourly-scan.yml`, lee
    `heavy-state.json` de `main`):
    - `workflow_dispatch` con `reason = manual` (el default) → corre siempre;
-   - `reason = high | pending` → se salta si un heavy sondeó hace < 90 min
+   - `reason = high | pending` → se salta si un heavy sondeó hace < 60 min
      (cubre dos light runs que compitieron con el commit de un heavy);
-   - `schedule` → se salta si un heavy sondeó hace < 300 min. Con el light
+   - `schedule` → se salta si un heavy sondeó hace < 180 min. Con el light
      arriba y algo en cola (98% del tiempo), el light dispara al menos así de
      seguido, así que el respaldo solo trabaja cuando ese camino está caído o
      la cola vacía.
@@ -107,12 +107,12 @@ Contrato (`scripts/ci/heavy-dispatch.ts`, la única fuente de estas reglas):
 un reporte de la comunidad, sin medir aquí), salvo que haya habido un heavy en
 los 60 min anteriores. Después: guard + scan (~4 min), act y deploy (17 min de
 mediana, `audits/latencia.md`). Del orden de 40 min de detección a sitio,
-contra horas hoy. Los moderados esperan hasta 4 h. Nada de esto toca la
+contra horas hoy. Los moderados esperan hasta 3 h. Nada de esto toca la
 cadencia del light: el paso nuevo dura segundos (tope 1 min) y el job sigue
 por debajo de 15 min (timeout 11).
 
 **Cuota.** Cota dura: 10 runs disparados al día + el respaldo, que solo
-trabaja tras 4 h sin heavy. Estimación [inferida de las tasas de arriba]:
+trabaja tras 3 h sin heavy. Estimación [inferida de las tasas de arriba]:
 ~8–10 heavy runs/día contra ~2.5 que se ejecutaron de verdad en noviembre.
 Triage: ~$1.7–2.1/día. Act escala con trackers distintos por run, no con
 runs: estimo 15–25 invocaciones/día, ~$2.3–3.8/día. En total, **~$4–6/día
@@ -121,6 +121,13 @@ Es caro con la ventana al 98%, y por eso las palancas están en constantes
 con nombre (`HIGH_MIN_INTERVAL_MIN`, `PENDING_MIN_INTERVAL_MIN`,
 `MAX_DISPATCHES_PER_24H`). La guardia de cuota de AI-07 debería poder
 bajarlas cuando `utilization` ≥ 0.85. Ese cableado no existe todavía.
+
+*Actualización 2026-12-09 (decisión HD del dueño):* el código salió con
+90/300 min y 6 al día, más prudente que este texto; el dueño eligió
+**60/180 min y 10 al día**, que es lo que dicen ahora el contrato y
+`heavy-dispatch.ts`. Es hasta ~4 heavy runs más al día contra la misma
+ventana de Max; si el probe de cuota marca ≥ 0.85 de forma sostenida, estas
+tres constantes son lo primero que hay que bajar.
 
 **Aislamiento de fallos.** Siguen separados. Si el triage se queda sin cuota,
 el heavy sale en rojo y el light (alertas, `state.alerted`, `alerts.json`)

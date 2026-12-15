@@ -62,9 +62,12 @@ Lo que **no** se puede perder:
 
    | Rama | Escritor | Archivos |
    |---|---|---|
-   | `state/light-scan` | `light-scan.yml` | `state.json`, `pending-candidates.json`, `triage-log.json`, `triage-log-YYYY-Www.json`, `alerts.json`, `gdacs.json` |
+   | `state/light-scan` | `light-scan.yml` | `state.json`, `pending-candidates.json`, `triage-log.json`, `triage-log-YYYY-Www.json`, `alerts.json`, `gdacs.json`, `freezer-log.json` |
    | `state/hourly-scan` | `hourly-scan.yml` | `heavy-state.json`, `heavy-triage.json` |
-   | `state/telegram` | `telegram-notify.yml` | `telegram-sent.json` |
+   | `state/telegram` | `telegram-notify.yml` | `telegram-sent.json`, `telegram-sent-es.json` |
+
+   (`freezer-log.json` y `telegram-sent-es.json` se añadieron el 2026-12-15:
+   llegaron a `main` con #613 y #614 después de aceptar este ADR.)
 
    - Una rama por escritor es la tabla de ADR-0004 trasladada a ramas: un
      force-push nunca pisa el trabajo de otro workflow.
@@ -131,6 +134,36 @@ se aparta del texto de arriba:
   (`light-scan-state`, `hourly-scan-state`, `telegram-state`, 14 días).
 - `public/_hourly/archive/` y `today-updates.json` no son state de alta
   rotación y siguen en `main`.
+
+### Actualización (2026-12-15)
+
+La rama se puso al día con `main` antes del rollout (S1 está activo desde el
+2026-12-15 06:15 UTC: el light scan corre los 96 turnos del día). Lo nuevo:
+
+- **Dos archivos más, cada uno con su único escritor.** `freezer-log.json`
+  (el paso "Thaw frozen trackers" del light scan, #613) va a
+  `state/light-scan`; `telegram-sent-es.json` (el canal en español, #614) va a
+  `state/telegram` junto al log en inglés.
+- **El deshielo sigue yendo a `main`.** El `tracker.json` que el freezer
+  descongela es configuración, no state: se commitea a `main` con
+  `push-state.sh` *antes* del push del state. `freezer-log.json` registra el
+  deshielo y bloquea otro durante 24 h, así que si ese push falla el paso
+  devuelve el log a la copia que leyó del pull y el siguiente scan vuelve a
+  descongelar.
+- **Lectores nuevos.** `decider-shadow.yml` (lee el triage log; sin
+  `--optional`: un run sin log registraría "sin diferencias"), el job `queue`
+  de `tracker-lifecycle.yml` (las decisiones `new_tracker` de `triage-log.json`
+  y `heavy-triage.json`), `metrics-daily.yml` también para
+  `social-engagement.ts` (triage log y `telegram-sent.json`), y
+  `telegram-notify.yml`, que además de su rama lee `state/light-scan` en modo
+  lectura y opcional. Un test nuevo de `scan-pipeline.test.ts` falla si un
+  script lee de `public/_hourly/` un archivo que ninguna rama posee.
+- **Siembra.** Mientras `main` todavía tiene el archivo marcador, `pull`
+  siembra desde la punta de `main` y no desde el último commit que tocó el
+  marcador: un run que solo publica en español reescribe
+  `telegram-sent-es.json` sin tocar `telegram-sent.json`, y sembrar desde ese
+  commit traería un log viejo y re-postearía. Después del merge se sigue
+  sembrando desde el padre del commit que borró los archivos.
 
 ## Consecuencias
 

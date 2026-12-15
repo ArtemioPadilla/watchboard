@@ -29,6 +29,7 @@ import {
   boundedList,
   boundedObject,
   createStore,
+  filterTrackers,
   resolveRepoRoot,
   type DigestEntry,
   type Store,
@@ -75,20 +76,28 @@ Status values: active (updated regularly), archived (historical, no longer updat
 Args:
   - domain (optional): only trackers of this domain (exact match, e.g. "conflict")
   - status (optional): "active" | "archived"
+  - topic (optional): only trackers with this topic id from the topic vocabulary (ontology/topics.json), e.g. "nuclear-weapons", "migration", "elections"
   - sort (optional): "name" (default) | "lastUpdated" | "activity" (most active first)
 
 Returns:
-  { domain, status, sort, total, returned, truncated, hint?,
-    trackers: [{ slug, name, shortName, domain, status, region, country, tags, lastUpdated, activity }] }
+  { domain, status, topic, sort, total, returned, truncated, hint?,
+    trackers: [{ slug, name, shortName, domain, status, region, country, tags, topics, lastUpdated, activity }] }
+  topics are 2-6 ids from the topic vocabulary; tags are free text.
   activity is the 0-100 activity index from public/api/v1/trackers.json (null when the API has not been generated).
   If truncated is true the list was cut at ${CHARACTER_LIMIT} characters: narrow it with domain or status.
 
 Examples:
   - "Show me all active conflict trackers" → domain="conflict", status="active"
+  - "Which trackers cover migration?" → topic="migration"
   - "What is moving right now?" → sort="activity"`,
       inputSchema: {
         domain: z.string().min(1).max(64).optional().describe("Only trackers of this domain, e.g. 'conflict'"),
         status: z.enum(["active", "archived"]).optional().describe("Only trackers with this status"),
+        topic: z
+          .string()
+          .regex(/^[a-z0-9-]{1,64}$/)
+          .optional()
+          .describe("Only trackers with this topic id (ontology/topics.json), e.g. 'nuclear-weapons'"),
         sort: z
           .enum(["name", "lastUpdated", "activity"])
           .optional()
@@ -96,12 +105,8 @@ Examples:
       },
       annotations: READ_ONLY,
     },
-    async ({ domain, status, sort }) => {
-      const configs = store
-        .loadAllTrackerConfigs()
-        .filter((t) => t.status !== "draft")
-        .filter((t) => !domain || t.domain === domain)
-        .filter((t) => !status || t.status === status);
+    async ({ domain, status, topic, sort }) => {
+      const configs = filterTrackers(store.loadAllTrackerConfigs(), { domain, status, topic });
       const activityBySlug = store.loadActivityIndex();
       const trackers = configs.map((t) => ({
         slug: t.slug,
@@ -112,6 +117,7 @@ Examples:
         region: t.region,
         country: t.country,
         tags: t.tags,
+        topics: t.topics ?? [],
         lastUpdated: store.getLastUpdated(t.slug),
         activity: activityBySlug.get(t.slug) ?? null,
       }));
@@ -127,8 +133,8 @@ Examples:
         boundedList(
           "trackers",
           trackers,
-          { domain: domain ?? null, status: status ?? null, sort: sort ?? "name" },
-          { hint: "Narrow the list with the domain or status arguments." },
+          { domain: domain ?? null, status: status ?? null, topic: topic ?? null, sort: sort ?? "name" },
+          { hint: "Narrow the list with the domain, status or topic arguments." },
         ),
       );
     },
@@ -200,7 +206,7 @@ Args:
 
 Returns:
   { tracker, total, returned, truncated, hint?,
-    events: [{ id, date, year, title, type, detail, sources: [{ name, tier, pole }], media?: [...] }] }
+    events: [{ id, date, year, title, type, typeId, detail, sources: [{ name, tier, pole }], media?: [...] }] }
 
 Examples:
   - "Latest 10 events from Gaza" → slug="gaza-war", limit=10
@@ -310,7 +316,7 @@ Args:
 
 Returns:
   { query, tracker, total, returned, truncated, hint?,
-    results: [{ id, date, year, title, type, detail, tracker, sources: [...], media?: [...] }] }
+    results: [{ id, date, year, title, type, typeId, detail, tracker, sources: [...], media?: [...] }] }
   The search stops at limit, so total is at most limit, not every match in the archive.
 
 Examples:

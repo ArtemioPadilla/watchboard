@@ -6,9 +6,11 @@ import { computeActivity, countKpiDeltas } from '../../lib/activity-index';
 import { resolveEventDate } from '../../lib/timeline-utils';
 import CommandCenter from '../../components/islands/CommandCenter/CommandCenter';
 import { jsonLd } from '../../lib/json-ld';
+import { homeMeta } from '../../lib/home-meta';
 
 const trackers = loadAllTrackers();
 const nonDraft = trackers.filter(t => t.status !== 'draft');
+const home = homeMeta('es', nonDraft.length);
 const active = trackers.filter(t => t.status === 'active');
 const liveTrackers = active.filter(t => t.temporal !== 'historical');
 const historicalTrackers = active.filter(t => t.temporal === 'historical');
@@ -191,14 +193,14 @@ const breakingTrackers = [...serializedTrackers]
     isBreaking: t.isBreaking,
   }));
 ---
-<BaseLayout title="Watchboard — Panel de Inteligencia de Código Abierto sobre Conflictos, Seguridad y Geopolítica" description={`Sigue ${nonDraft.length} eventos globales con inteligencia de fuentes verificadas — mapas en tiempo real, datos de víctimas, afirmaciones en disputa y resúmenes diarios.`} locale="es">
+<BaseLayout title={home.title} description={home.description} locale="es">
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={jsonLd({
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "Watchboard",
       "url": "https://watchboard.dev/es/",
-      "description": `Panel de inteligencia de código abierto que sigue ${nonDraft.length} eventos globales con datos de fuentes verificadas, mapas interactivos, seguimiento de víctimas y análisis de afirmaciones en disputa.`,
+      "description": home.jsonLdDescription,
       "applicationCategory": "NewsApplication",
       "operatingSystem": "Web",
       "offers": {

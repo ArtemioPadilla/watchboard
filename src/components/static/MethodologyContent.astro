@@ -69,8 +69,11 @@ const es = locale === 'es';
         ni ninguna persona. Con puntuación ≥ {n.lightScanHigh} (y un mínimo de contenido) el titular puede salir como
         <strong>alerta automática sin verificar</strong> en Telegram y Bluesky, pero solo si lo publica una fuente de
         tier ≤ {n.publicAlertMaxTier} o al menos {n.corroborationMinSources} medios independientes de tier ≤ {n.corroborationMaxTier};
-        si no, queda en cola. Con puntuación ≥ {n.lightScanModerate} pasa a la cola del escaneo pesado; por debajo se
-        descarta. El escaneo ligero nunca escribe datos de un tracker. Cada decisión queda en la
+        si no, queda en cola. La alerta muestra el titular tal como lo publicó el medio (sin su firma, enlaces cortos ni
+        hashtags), una línea de contexto tomada solo de los datos del propio tracker cuando la hay (una cifra
+        relacionada con su fecha, o el último evento registrado), el enlace al tracker y, al final, «Automated alert,
+        not yet verified» con el medio y su tier; en redes se publica en inglés. Con puntuación ≥ {n.lightScanModerate}
+        pasa a la cola del escaneo pesado; por debajo se descarta. El escaneo ligero nunca escribe datos de un tracker. Cada decisión queda en la
         <a href={`${basePath}breaking-news-audit/`}>auditoría pública</a> y en el
         <a href={`${basePath}rss/light-scan.xml`}>feed RSS del escaneo ligero</a>.
       </p>
@@ -81,7 +84,11 @@ const es = locale === 'es';
         score ≥ {n.lightScanHigh} (and a minimum of substance) the headline may go out as an
         <strong>unverified automated alert</strong> on Telegram and Bluesky, but only when a tier ≤ {n.publicAlertMaxTier}
         source published it or at least {n.corroborationMinSources} independent outlets of tier ≤ {n.corroborationMaxTier} did;
-        otherwise it is queued. At ≥ {n.lightScanModerate} it is queued for the heavy scan; below that it is discarded.
+        otherwise it is queued. The alert shows the headline as the outlet published it (without its byline, short
+        links or hashtags), one line of context taken only from the tracker's own data when there is any (a related
+        figure with its date, or the latest logged event), the tracker link and, last, "Automated alert, not yet
+        verified" with the publisher and its tier. At ≥ {n.lightScanModerate} it is queued for the heavy scan; below
+        that it is discarded.
         The light scan never writes tracker data. Every decision is logged in the
         <a href={`${basePath}breaking-news-audit/`}>public audit</a> and the
         <a href={`${basePath}rss/light-scan.xml`}>light-scan RSS feed</a>.

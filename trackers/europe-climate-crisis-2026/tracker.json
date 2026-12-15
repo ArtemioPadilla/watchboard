@@ -6,6 +6,10 @@
   "icon": "🔥",
   "color": "#e67e22",
   "status": "active",
+  "frozen": {
+    "since": "2026-12-15",
+    "reason": "Prune: no event in 88 days (last 2026-09-18, from digest); 10 consecutive quiet runs"
+  },
   "tone": "alert",
   "temporal": "live",
   "domain": "disaster",
@@ -34,6 +38,11 @@
     "Danube",
     "nuclear power",
     "climate change"
+  ],
+  "topics": [
+    "extreme-weather",
+    "wildfires",
+    "climate-change"
   ],
   "sections": [
     "hero",

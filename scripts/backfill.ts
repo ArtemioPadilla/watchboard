@@ -188,8 +188,8 @@ async function backfillDate(date: string, existingPointIds: Set<string>, existin
   const humanDate = formatDateHuman(date);
   const eventFields = describeFields(TimelineEventSchema);
   const pointFields = describeFields(MapPointSchema);
-  // MapLineFieldsSchema, not MapLineSchema: the latter is a ZodEffects and has
-  // no shape to describe (see src/lib/schemas.ts).
+  // MapLineFieldsSchema, not MapLineSchema: the latter carries the
+  // strike/retaliation refinement (see src/lib/schemas.ts).
   const lineFields = describeFields(MapLineFieldsSchema);
 
   const needEvents = !hasEvents;
@@ -276,8 +276,9 @@ Return ONLY the JSON object with the requested arrays. No explanation or markdow
     // Process lines
     if (needLines && Array.isArray(raw.lines)) {
       const normalized = normalizeItems(raw.lines);
-      // `.omit()` does not exist on the refined schema — this threw at runtime
-      // every time a payload carried lines.
+      // `.omit()` throws on the refined schema (zod 3: not a function; zod 4:
+      // "cannot be used on object schemas containing refinements") — this
+      // threw at runtime every time a payload carried lines.
       const LineLoose = MapLineFieldsSchema.omit({ lastUpdated: true }).extend({ lastUpdated: z.string().optional() });
       const validLines = validateItemwise(normalized, LineLoose, `${date}/lines`)
         .filter(l => !existingLineIds.has(l.id)); // avoid ID conflicts

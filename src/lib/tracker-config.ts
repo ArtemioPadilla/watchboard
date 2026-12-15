@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { TrackerTopicsSchema } from './ontology/topics';
 
 // ── Camera preset ──
 const CameraPresetSchema = z.object({
@@ -135,6 +136,10 @@ const SeriesSchema = z.object({
 });
 
 // ── Cross-tracker relationship ──
+// An entry `{ slug: X, relation: R }` in tracker T reads "X is T's R": in
+// sheinbaum-presidency, amlo-presidency is the `predecessor`; in the hub
+// israel-palestine, gaza-war is a `component`. Kept in step with the articles
+// trackers share by scripts/ontology/suggest-related.ts (ontology ON-02).
 const RelatedTrackerSchema = z.object({
   slug: z.string(),
   relation: z.enum([
@@ -142,6 +147,22 @@ const RelatedTrackerSchema = z.object({
     'parallel', 'component', 'continuation',
   ]),
   label: z.string().optional(),
+});
+
+// ── Freezer (scripts/lib/freezer.ts) ──
+// A quiet tracker is frozen instead of archived: it stays `active` on the
+// site, the nightly and the heavy scan's act step skip it, and the light scan
+// thaws it when new coverage reaches the thaw rule. `thawed` records the last
+// thaw, which keeps Prune from refreezing it for FREEZE_GRACE_DAYS. The
+// marker means something only on an active tracker; it is not an error on an
+// archived one (archiving a frozen tracker must not break the build).
+const FrozenSchema = z.object({
+  since: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  reason: z.string().min(1),
+});
+const ThawedSchema = z.object({
+  at: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?Z$/),
+  reason: z.string().min(1),
 });
 
 // ── Full tracker config schema ──
@@ -153,6 +174,8 @@ export const TrackerConfigSchema = z.object({
   icon: z.string().optional(),
   color: z.string().optional(),
   status: z.enum(['active', 'archived', 'draft']),
+  frozen: FrozenSchema.optional(),
+  thawed: ThawedSchema.optional(),
   temporal: z.enum(['live', 'historical']).default('live'),
 
   // Tracker type classification
@@ -163,7 +186,11 @@ export const TrackerConfigSchema = z.object({
   // Taxonomy
   domain: DomainSchema.optional(),
   region: RegionSchema.optional(),
+  // Free tags: kept, the light scan's keyword index reads them.
   tags: z.array(z.string()).optional(),
+  // 2–6 ids from the topic vocabulary (ontology/topics.json, ON-03),
+  // written by scripts/ontology/assign-topics.ts.
+  topics: TrackerTopicsSchema.optional(),
   series: SeriesSchema.optional(),
   related: z.array(RelatedTrackerSchema).optional(),
   country: z.string().optional(),
@@ -198,6 +225,17 @@ export const TrackerConfigSchema = z.object({
 
   ogImage: z.string().optional(),
   githubRepo: z.string().optional(),
+
+  /**
+   * The shock template (src/data/tracker-templates/<kind>.json) this tracker
+   * was scaffolded from, if any (D-03). Provenance only: nothing renders it,
+   * but scripts/ci/draft-tracker.ts uses it to refuse a config that still
+   * carries the template's placeholder values.
+   */
+  template: z.object({
+    kind: z.string().regex(/^[a-z0-9-]+$/),
+    version: z.number().int().positive(),
+  }).optional(),
 })
 // Validate: geoPath[0] must be the ISO country code matching `country`.
 // This ensures geographic tree construction is consistent.
@@ -205,7 +243,7 @@ export const TrackerConfigSchema = z.object({
 .superRefine((data, ctx) => {
   if (data.geoPath && data.country && data.geoPath[0] !== data.country) {
     ctx.addIssue({
-      code: z.ZodIssueCode.custom,
+      code: 'custom',
       message: `geoPath[0] "${data.geoPath[0]}" must match country "${data.country}"`,
       path: ['geoPath'],
     });
@@ -222,4 +260,5 @@ export type Region = z.infer<typeof RegionSchema>;
 export type Series = z.infer<typeof SeriesSchema>;
 export type RelatedTracker = z.infer<typeof RelatedTrackerSchema>;
 export type UpdatePolicy = z.infer<typeof UpdatePolicySchema>;
+export type FrozenMarker = z.infer<typeof FrozenSchema>;
 export type GlobeLayout = z.infer<typeof GlobeLayoutSchema>;

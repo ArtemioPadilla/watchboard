@@ -1,0 +1,3286 @@
+{
+  "version": 1,
+  "kind": "place",
+  "provenance": {
+    "method": "wikidata-sparql",
+    "source": "https://query.wikidata.org/sparql",
+    "selection": "Capitalised name runs in event details (lib/actor-candidates.ts) found in >= 2 trackers and >= 12 events, the 900 most frequent; each resolved with Wikidata EntitySearch (top 3) and accepted by lib/actor-resolve.ts (class = the nearest of the CLASS_ROOTS within 3 P279 steps of a P31 value, not a class itself, minimum sitelinks {\"person\":10,\"organization\":8,\"armed_group\":5,\"place\":15}, term equal to a label, an exact-case acronym or initials, or a surname; its Wikidata countries mentioned in the term's events); at most 260 actors and 120 places, most mentioned first. Decisions in ontology/entities/audit/actors.json.",
+    "fetchedAt": "2026-12-14T05:05:54.319Z",
+    "script": "scripts/ontology/build-entity-catalog.ts"
+  },
+  "entities": [
+    {
+      "id": "Q1519",
+      "kind": "place",
+      "labels": {
+        "en": "Abu Dhabi",
+        "es": "Abu Dhabi",
+        "fr": "Abou Dabi",
+        "pt": "Abu Dhabi"
+      },
+      "aliases": {
+        "en": ["Abudhabi"],
+        "fr": ["Abou Dhabi"]
+      },
+      "description": "capital city of the United Arab Emirates",
+      "instanceOf": ["Q200250", "Q257391", "Q486972", "Q5119", "Q515"],
+      "countries": ["Q878"],
+      "coords": {
+        "lat": 24.45,
+        "lon": 54.4
+      },
+      "sitelinks": 189,
+      "corpus": {
+        "term": "Abu Dhabi",
+        "events": 41,
+        "trackers": 14
+      }
+    },
+    {
+      "id": "Q15",
+      "kind": "place",
+      "labels": {
+        "en": "Africa",
+        "es": "África",
+        "fr": "Afrique",
+        "pt": "África"
+      },
+      "aliases": {
+        "en": ["African continent"],
+        "es": ["continente africano"],
+        "fr": ["continent africain"]
+      },
+      "description": "continent",
+      "instanceOf": ["Q2221906", "Q5107", "Q82794"],
+      "coords": {
+        "lat": 0,
+        "lon": 15
+      },
+      "sitelinks": 378,
+      "corpus": {
+        "term": "Africa",
+        "events": 135,
+        "trackers": 41
+      }
+    },
+    {
+      "id": "Q828",
+      "kind": "place",
+      "labels": {
+        "en": "Americas",
+        "es": "América",
+        "fr": "Amérique",
+        "pt": "América"
+      },
+      "aliases": {
+        "en": ["American continent", "North and South America", "North, Central, and South America", "the Americas", "the New World"],
+        "es": ["América del norte, central y del sur", "Las Américas", "Las tres Américas", "Nuevo Mundo", "continente americano", "continente de América", "supercontinente americano"],
+        "fr": ["Amériques", "continent américain", "les Amériques"],
+        "pt": ["Novo Mundo"]
+      },
+      "description": "North America and South America taken together as a single continent or landmass",
+      "instanceOf": ["Q2418896", "Q5107", "Q55833"],
+      "coords": {
+        "lat": 19,
+        "lon": -96
+      },
+      "sitelinks": 267,
+      "corpus": {
+        "term": "Americas",
+        "events": 63,
+        "trackers": 22
+      }
+    },
+    {
+      "id": "Q3640",
+      "kind": "place",
+      "labels": {
+        "en": "Ankara",
+        "es": "Ankara",
+        "fr": "Ankara",
+        "pt": "Ancara"
+      },
+      "aliases": {
+        "en": ["Ancyra", "Angora"],
+        "es": ["Ancira"],
+        "pt": ["Ankuwash", "Engürü"]
+      },
+      "description": "capital of Turkey",
+      "instanceOf": ["Q2716259", "Q515"],
+      "countries": ["Q43"],
+      "coords": {
+        "lat": 39.94,
+        "lon": 32.84
+      },
+      "sitelinks": 245,
+      "corpus": {
+        "term": "Ankara",
+        "events": 118,
+        "trackers": 23
+      }
+    },
+    {
+      "id": "Q816",
+      "kind": "place",
+      "labels": {
+        "en": "Arizona"
+      },
+      "aliases": {
+        "en": ["AZ", "Ariz.", "Arizona, United States", "Grand Canyon State", "State of Arizona", "The Grand Canyon State", "US-AZ"],
+        "es": ["Arizona (Estados Unidos)", "El Estado del Gran Cañón", "Estado de Arizona", "Talaith y Gran Cañón"]
+      },
+      "description": "state of the United States of America",
+      "instanceOf": ["Q35657"],
+      "countries": ["Q30"],
+      "coords": {
+        "lat": 34.29,
+        "lon": -111.66
+      },
+      "sitelinks": 245,
+      "corpus": {
+        "term": "Arizona",
+        "events": 52,
+        "trackers": 19
+      }
+    },
+    {
+      "id": "Q48",
+      "kind": "place",
+      "labels": {
+        "en": "Asia",
+        "es": "Asia",
+        "fr": "Asie",
+        "pt": "Ásia"
+      },
+      "aliases": {
+        "en": ["Asian continent", "Continental Asia"],
+        "es": ["Asia continental", "continente asiático", "continente de Asia"],
+        "fr": ["Asie continentale", "continent asiatique"]
+      },
+      "description": "part of terrestrial continent, mainly in the northeastern quadrant",
+      "instanceOf": ["Q2418896", "Q5107", "Q82794"],
+      "coords": {
+        "lat": 35,
+        "lon": 108
+      },
+      "sitelinks": 366,
+      "corpus": {
+        "term": "Asia",
+        "events": 78,
+        "trackers": 35
+      }
+    },
+    {
+      "id": "Q1530",
+      "kind": "place",
+      "labels": {
+        "en": "Baghdad",
+        "es": "Bagdad",
+        "fr": "Bagdad",
+        "pt": "Bagdá"
+      },
+      "aliases": {
+        "en": ["Bagdat"],
+        "pt": ["Bagdade", "Baguedade"]
+      },
+      "description": "capital city of Iraq",
+      "instanceOf": ["Q1549591", "Q257391", "Q51929311"],
+      "countries": ["Q796"],
+      "coords": {
+        "lat": 33.32,
+        "lon": 44.37
+      },
+      "sitelinks": 252,
+      "corpus": {
+        "term": "Baghdad",
+        "events": 53,
+        "trackers": 10
+      }
+    },
+    {
+      "id": "Q163239",
+      "kind": "place",
+      "labels": {
+        "en": "Balochistan",
+        "es": "Baluchistán",
+        "fr": "Baloutchistan",
+        "pt": "Baluchistão"
+      },
+      "aliases": {
+        "en": ["Balochistan province", "Balouchistan", "Baluchestan", "Beloochistan"],
+        "es": ["Beluschistan"],
+        "pt": ["Baluquistão"]
+      },
+      "description": "province of Islamic Republic of Pakistan",
+      "instanceOf": ["Q15058985"],
+      "countries": ["Q843"],
+      "coords": {
+        "lat": 30.12,
+        "lon": 67.01
+      },
+      "sitelinks": 109,
+      "corpus": {
+        "term": "Balochistan",
+        "events": 42,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q545",
+      "kind": "place",
+      "labels": {
+        "en": "Baltic Sea",
+        "es": "Mar Báltico",
+        "fr": "mer Baltique",
+        "pt": "Mar Báltico"
+      },
+      "aliases": {
+        "en": ["Baltic", "Baltick Sea", "East Sea", "Sarmatian Ocean", "the Baltic"],
+        "fr": ["Baltique"]
+      },
+      "description": "inland sea of the Atlantic Ocean basin",
+      "instanceOf": ["Q204894", "Q2578218"],
+      "countries": ["Q159", "Q183", "Q191", "Q211", "Q33", "Q34", "Q35", "Q36", "Q37"],
+      "coords": {
+        "lat": 58,
+        "lon": 20
+      },
+      "sitelinks": 206,
+      "corpus": {
+        "term": "Baltic",
+        "events": 57,
+        "trackers": 10
+      }
+    },
+    {
+      "id": "Q1492",
+      "kind": "place",
+      "labels": {
+        "en": "Barcelona",
+        "es": "Barcelona",
+        "fr": "Barcelone",
+        "pt": "Barcelona"
+      },
+      "aliases": {
+        "en": ["B'na", "BCN", "Barcelona City", "Barcelona, Catalonia", "Barcelona, Spain", "City of Barcelona"],
+        "es": ["Barcino", "Barna", "Ciudad Condal"],
+        "fr": ["Ville de Barcelone"],
+        "pt": ["Cidade de Barcelona"]
+      },
+      "description": "city in Catalonia, Spain",
+      "instanceOf": ["Q33146843", "Q515"],
+      "countries": ["Q29"],
+      "coords": {
+        "lat": 41.38,
+        "lon": 2.18
+      },
+      "sitelinks": 246,
+      "corpus": {
+        "term": "Barcelona",
+        "events": 49,
+        "trackers": 10
+      }
+    },
+    {
+      "id": "Q956",
+      "kind": "place",
+      "labels": {
+        "en": "Beijing",
+        "es": "Pekín",
+        "fr": "Pékin",
+        "pt": "Pequim"
+      },
+      "aliases": {
+        "en": ["BJ", "Beeijing", "Bei Jing Shi", "Beijing Shi", "Beiping", "Bākgīng", "Chi", "Chi-ch'eng", "Chi-cheng", "Chung-tu", "Chungtu", "Ji", "Jicheng", "Khanbalik", "Khanbaliq", "Pak-kiann", "Pe-king", "Pei-ching", "Pei-p'ing", "Pei-ping", "Peip'ing", "Peiping", "Peking", "Peking Shi", "Poh-cin", "Shun-t'ien", "Shun-tien", "Shuntian", "Shuntian Fu", "Shuntianfu", "Yan-ching", "Yanjing", "Yanking", "Zhongdu"],
+        "pt": ["Categoria:Pequim"]
+      },
+      "description": "capital city of China",
+      "instanceOf": ["Q1066538", "Q108178728", "Q1208802", "Q129268952", "Q1549591", "Q174844", "Q200250", "Q208511", "Q515"],
+      "countries": ["Q148"],
+      "coords": {
+        "lat": 39.9,
+        "lon": 116.41
+      },
+      "sitelinks": 307,
+      "corpus": {
+        "term": "Beijing",
+        "events": 343,
+        "trackers": 27
+      }
+    },
+    {
+      "id": "Q3820",
+      "kind": "place",
+      "labels": {
+        "en": "Beirut",
+        "es": "Beirut",
+        "fr": "Beyrouth",
+        "pt": "Beirute"
+      },
+      "aliases": {
+        "en": ["Beyrout"]
+      },
+      "description": "capital and largest city of Lebanon",
+      "instanceOf": ["Q108178728", "Q1549591", "Q51929311", "Q56061"],
+      "countries": ["Q822"],
+      "coords": {
+        "lat": 33.89,
+        "lon": 35.51
+      },
+      "sitelinks": 214,
+      "corpus": {
+        "term": "Beirut",
+        "events": 86,
+        "trackers": 10
+      }
+    },
+    {
+      "id": "Q64",
+      "kind": "place",
+      "labels": {
+        "en": "Berlin",
+        "es": "Berlín",
+        "fr": "Berlin",
+        "pt": "Berlim"
+      },
+      "aliases": {
+        "en": ["Berlin, Germany", "DE-BE"],
+        "es": ["Berlin, Deutschland", "Berlín, Alemania", "Ciudad de Berlín", "Stadt Berlin"]
+      },
+      "description": "federated state, capital and largest city of Germany",
+      "instanceOf": ["Q114401982", "Q1221156", "Q133442", "Q15974307", "Q1901835", "Q200250", "Q257391", "Q42744322", "Q51929311", "Q67123843", "Q707813"],
+      "countries": ["Q183"],
+      "coords": {
+        "lat": 52.52,
+        "lon": 13.38
+      },
+      "sitelinks": 334,
+      "corpus": {
+        "term": "Berlin",
+        "events": 73,
+        "trackers": 22
+      }
+    },
+    {
+      "id": "Q166",
+      "kind": "place",
+      "labels": {
+        "en": "Black Sea",
+        "es": "mar Negro",
+        "fr": "mer Noire",
+        "pt": "Mar Negro"
+      },
+      "aliases": {
+        "en": ["Euxine", "Ponto mare", "Rucenum mare"],
+        "fr": ["Pont Euxin"]
+      },
+      "description": "sea between Europe and Asia",
+      "instanceOf": ["Q1973404"],
+      "countries": ["Q159", "Q212", "Q218", "Q219", "Q230", "Q31354462", "Q43"],
+      "coords": {
+        "lat": 43.41,
+        "lon": 34.26
+      },
+      "sitelinks": 241,
+      "corpus": {
+        "term": "Black Sea",
+        "events": 69,
+        "trackers": 7
+      }
+    },
+    {
+      "id": "Q882739",
+      "kind": "place",
+      "labels": {
+        "en": "Blue Nile",
+        "es": "Río Nilo Azul",
+        "fr": "Nil Bleu",
+        "pt": "Nilo Azul"
+      },
+      "aliases": {
+        "en": ["Abai (river)", "Abay (river)", "Abbai River", "Abbay River", "Al-Bahr al-azraq", "Blue Nile River", "El Bahr el Azraq", "El Bahr el Azraq River"],
+        "es": ["Rio Abay"],
+        "fr": ["Abbay", "Bahr al Azrak", "Bahr al Azraq", "Bahr el Azrak", "Bahr el Azraq", "Bahr el-Azrak", "Bahr el-Azraq", "Bahr-el-Azrak", "Bahr-el-Azraq"]
+      },
+      "description": "river originating at Lake Tana in Ethiopia that is a tributary of the Nile River",
+      "instanceOf": ["Q4022"],
+      "countries": ["Q1049", "Q115"],
+      "coords": {
+        "lat": 15.62,
+        "lon": 32.5
+      },
+      "sitelinks": 95,
+      "corpus": {
+        "term": "Blue Nile",
+        "events": 58,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q888935",
+      "kind": "place",
+      "labels": {
+        "en": "Boca Chica",
+        "es": "Boca Chica",
+        "fr": "Boca Chica",
+        "pt": "Boca Chica"
+      },
+      "aliases": {},
+      "description": "human settlement in the Dominican Republic",
+      "instanceOf": ["Q6005581"],
+      "countries": ["Q786"],
+      "coords": {
+        "lat": 18.45,
+        "lon": -69.61
+      },
+      "sitelinks": 25,
+      "corpus": {
+        "term": "Boca Chica",
+        "events": 41,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q2841",
+      "kind": "place",
+      "labels": {
+        "en": "Bogotá",
+        "es": "Bogotá",
+        "fr": "Bogota",
+        "pt": "Bogotá"
+      },
+      "aliases": {
+        "en": ["Bogota, Colombia", "Bogotá, D.C.", "Santa Fe de Bogotá", "Santafé de Bogotá"],
+        "es": ["Bogotá, Distrito Capital", "Distrito Capital (Colombia)"]
+      },
+      "description": "capital city of Colombia",
+      "instanceOf": ["Q10864048", "Q1549591", "Q2555896", "Q395994", "Q486972", "Q499073", "Q51929311"],
+      "countries": ["Q739"],
+      "coords": {
+        "lat": 4.61,
+        "lon": -74.08
+      },
+      "sitelinks": 285,
+      "corpus": {
+        "term": "Bogotá",
+        "events": 45,
+        "trackers": 11
+      }
+    },
+    {
+      "id": "Q1781",
+      "kind": "place",
+      "labels": {
+        "en": "Budapest",
+        "es": "Budapest",
+        "fr": "Budapest",
+        "pt": "Budapeste"
+      },
+      "aliases": {
+        "en": ["Alt-Ofen", "Buda", "Buda Pest", "Buda-Pest", "Buda-Pesth", "Budapest, Hungary", "Budapesta", "Budapeszt", "Budim", "Budon", "Budín", "Ofen", "Pest", "Pešta"]
+      },
+      "description": "capital and largest city of Hungary",
+      "instanceOf": ["Q108178728", "Q13218690", "Q171441", "Q51929311"],
+      "countries": ["Q28"],
+      "coords": {
+        "lat": 47.5,
+        "lon": 19.04
+      },
+      "sitelinks": 260,
+      "corpus": {
+        "term": "Budapest",
+        "events": 46,
+        "trackers": 9
+      }
+    },
+    {
+      "id": "Q1362129",
+      "kind": "place",
+      "labels": {
+        "en": "Bundibugyo District",
+        "es": "Distrito de Bundibugyo",
+        "fr": "Bundibugyo",
+        "pt": "Distrito de Bundibugyo"
+      },
+      "aliases": {},
+      "description": "district in Western Region, Uganda",
+      "instanceOf": ["Q3539870"],
+      "countries": ["Q1036"],
+      "coords": {
+        "lat": 0.83,
+        "lon": 30.25
+      },
+      "sitelinks": 19,
+      "corpus": {
+        "term": "Bundibugyo",
+        "events": 79,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q85",
+      "kind": "place",
+      "labels": {
+        "en": "Cairo",
+        "es": "El Cairo",
+        "fr": "Le Caire",
+        "pt": "Cairo"
+      },
+      "aliases": {
+        "en": ["Cairo, Egypt", "Qahira", "al-Qāhira"],
+        "fr": ["Caire"]
+      },
+      "description": "capital city of Egypt",
+      "instanceOf": ["Q108178728", "Q1200957", "Q1549591", "Q15661340", "Q174844", "Q200250", "Q51929311"],
+      "countries": ["Q79"],
+      "coords": {
+        "lat": 30.04,
+        "lon": 31.24
+      },
+      "sitelinks": 262,
+      "corpus": {
+        "term": "Cairo",
+        "events": 94,
+        "trackers": 12
+      }
+    },
+    {
+      "id": "Q99",
+      "kind": "place",
+      "labels": {
+        "en": "California",
+        "es": "California",
+        "fr": "Californie",
+        "pt": "Califórnia"
+      },
+      "aliases": {
+        "en": ["CA", "Cal.", "Cali.", "Calif.", "California, United States", "Golden State", "State of California", "The Golden State", "US-CA"],
+        "es": ["California (Estados Unidos)", "El Estado Dorado", "Estado de California"],
+        "fr": ["l'État doré", "État doré"]
+      },
+      "description": "state of the United States of America",
+      "instanceOf": ["Q35657"],
+      "countries": ["Q30"],
+      "coords": {
+        "lat": 37,
+        "lon": -120
+      },
+      "sitelinks": 290,
+      "corpus": {
+        "term": "California",
+        "events": 130,
+        "trackers": 33
+      }
+    },
+    {
+      "id": "Q1533",
+      "kind": "place",
+      "labels": {
+        "en": "Caracas",
+        "es": "Caracas",
+        "fr": "Caracas",
+        "pt": "Caracas"
+      },
+      "aliases": {
+        "en": ["CCS", "Carracas", "Santiago de León de Caracas"],
+        "es": ["Valle de Los Caracas"]
+      },
+      "description": "capital and largest city of Venezuela, situated along the Guaire River in the Capital District and Miranda State, with approximately 3.2 million inhabitants",
+      "instanceOf": ["Q1549591", "Q257391", "Q5119", "Q515", "Q51929311"],
+      "countries": ["Q717"],
+      "coords": {
+        "lat": 10.51,
+        "lon": -66.91
+      },
+      "sitelinks": 216,
+      "corpus": {
+        "term": "Caracas",
+        "events": 43,
+        "trackers": 8
+      }
+    },
+    {
+      "id": "Q664609",
+      "kind": "place",
+      "labels": {
+        "en": "Caribbean",
+        "es": "Caribe",
+        "fr": "Caraïbes",
+        "pt": "Caraíbas"
+      },
+      "aliases": {
+        "en": ["Caribbean region", "The Caribbean"],
+        "es": ["El Caribe", "región del Caribe"],
+        "fr": ["Caraïbe", "espace caraïbe", "espace des Caraïbes"]
+      },
+      "description": "region to the center-east of America composed of many islands / coastal regions surrounding the Caribbean Sea",
+      "instanceOf": ["Q137186904", "Q33837"],
+      "coords": {
+        "lat": 15,
+        "lon": -73
+      },
+      "sitelinks": 172,
+      "corpus": {
+        "term": "Caribbean",
+        "events": 43,
+        "trackers": 17
+      }
+    },
+    {
+      "id": "Q5823",
+      "kind": "place",
+      "labels": {
+        "en": "Ceuta",
+        "es": "Ceuta",
+        "fr": "Ceuta",
+        "pt": "Ceuta"
+      },
+      "aliases": {
+        "en": ["Sabtah"]
+      },
+      "description": "Spanish autonomous city in northwestern Africa",
+      "instanceOf": ["Q16532593"],
+      "countries": ["Q29"],
+      "coords": {
+        "lat": 35.89,
+        "lon": -5.3
+      },
+      "sitelinks": 160,
+      "corpus": {
+        "term": "Ceuta",
+        "events": 95,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q1297",
+      "kind": "place",
+      "labels": {
+        "en": "Chicago",
+        "es": "Chicago",
+        "fr": "Chicago",
+        "pt": "Chicago"
+      },
+      "aliases": {
+        "en": ["Chi-Raq", "Chi-Town", "Chicago, IL", "Chicago, Illinois", "Chitown", "City by the Lake", "City of Broad Shoulders", "City of Chicago", "The Queen of the West", "The Second City", "The Windy City"],
+        "es": ["Ciudad Junto al Lago", "Ciudad de Chicago", "Ciudad de Hombros Anchos", "La Ciudad Ventosa", "La Reina de Occidente", "La Segunda Ciudad"]
+      },
+      "description": "city and county seat of Cook County, and largest city in State of Illinois, United States of America",
+      "instanceOf": ["Q110071194", "Q1549591", "Q208511"],
+      "countries": ["Q30"],
+      "coords": {
+        "lat": 41.88,
+        "lon": -87.63
+      },
+      "sitelinks": 280,
+      "corpus": {
+        "term": "Chicago",
+        "events": 55,
+        "trackers": 14
+      }
+    },
+    {
+      "id": "Q655",
+      "kind": "place",
+      "labels": {
+        "en": "Chihuahua",
+        "es": "Chihuahua",
+        "fr": "Chihuahua",
+        "pt": "Chihuahua"
+      },
+      "aliases": {
+        "es": ["Estado Libre y Soberano de Chihuahua"],
+        "pt": ["Estado de Chihuahua"]
+      },
+      "description": "state of Mexico",
+      "instanceOf": ["Q15149663"],
+      "countries": ["Q96"],
+      "coords": {
+        "lat": 28.64,
+        "lon": -106.07
+      },
+      "sitelinks": 110,
+      "corpus": {
+        "term": "Chihuahua",
+        "events": 56,
+        "trackers": 9
+      }
+    },
+    {
+      "id": "Q230584",
+      "kind": "place",
+      "labels": {
+        "en": "Chocó Department",
+        "es": "Chocó",
+        "fr": "Chocó",
+        "pt": "Chocó"
+      },
+      "aliases": {
+        "es": ["Chocoanos", "Departamento de Choco", "Departamento del Choco"],
+        "fr": ["Département de Chocó", "Département du Chocó"]
+      },
+      "description": "department of Colombia",
+      "instanceOf": ["Q215655"],
+      "countries": ["Q739"],
+      "coords": {
+        "lat": 5.7,
+        "lon": -76.66
+      },
+      "sitelinks": 67,
+      "corpus": {
+        "term": "Chocó",
+        "events": 59,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q61320",
+      "kind": "place",
+      "labels": {
+        "en": "Colima",
+        "es": "Colima",
+        "fr": "Colima",
+        "pt": "Colima"
+      },
+      "aliases": {
+        "en": ["Ciudad de Colima", "Colima City"],
+        "fr": ["Estado Libre y Soberano de Colima"]
+      },
+      "description": "capital of the State of Colima, Mexico",
+      "instanceOf": ["Q1549591", "Q20202352", "Q515"],
+      "countries": ["Q96"],
+      "coords": {
+        "lat": 19.24,
+        "lon": -103.73
+      },
+      "sitelinks": 67,
+      "corpus": {
+        "term": "Colima",
+        "events": 46,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q7835",
+      "kind": "place",
+      "labels": {
+        "en": "Crimea",
+        "es": "península de Crimea",
+        "fr": "Crimée",
+        "pt": "península da Crimeia"
+      },
+      "aliases": {
+        "en": ["Cimmeria", "Crim.", "Crimean P.", "Crimean Peninsula", "Kimmeria", "Kirim", "Qırım", "Taurica", "Taurike"],
+        "pt": ["Crimeia"]
+      },
+      "description": "Eastern European peninsula, in the Black Sea and Sea of Azov, disputed between Ukraine (de jure) and Russia (de facto)",
+      "instanceOf": ["Q15239622", "Q34763"],
+      "countries": ["Q159", "Q212"],
+      "coords": {
+        "lat": 45,
+        "lon": 34
+      },
+      "sitelinks": 195,
+      "corpus": {
+        "term": "Crimea",
+        "events": 61,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q2485095",
+      "kind": "place",
+      "labels": {
+        "en": "Culiacán Municipality",
+        "es": "Municipio de Culiacán",
+        "fr": "Culiacán"
+      },
+      "aliases": {},
+      "description": "municipality in the State of Sinaloa, Mexico",
+      "instanceOf": ["Q1952852"],
+      "countries": ["Q96"],
+      "coords": {
+        "lat": 24.67,
+        "lon": -107.43
+      },
+      "sitelinks": 20,
+      "corpus": {
+        "term": "Culiacán",
+        "events": 166,
+        "trackers": 8
+      }
+    },
+    {
+      "id": "Q3766",
+      "kind": "place",
+      "labels": {
+        "en": "Damascus",
+        "es": "Damasco",
+        "fr": "Damas",
+        "pt": "Damasco"
+      },
+      "aliases": {
+        "en": ["Jasmine city", "Mint of Damascus", "Sham city"],
+        "fr": ["Dimashq", "Dimashq ach-Cham"]
+      },
+      "description": "capital and largest city of Syria",
+      "instanceOf": ["Q108178728", "Q1549591", "Q15661340", "Q16127605", "Q515", "Q51929311"],
+      "countries": ["Q858"],
+      "coords": {
+        "lat": 33.51,
+        "lon": 36.29
+      },
+      "sitelinks": 243,
+      "corpus": {
+        "term": "Damascus",
+        "events": 55,
+        "trackers": 8
+      }
+    },
+    {
+      "id": "Q46733",
+      "kind": "place",
+      "labels": {
+        "en": "Darfur",
+        "es": "Darfur",
+        "fr": "Darfour",
+        "pt": "Darfur"
+      },
+      "aliases": {
+        "fr": ["Dâr Fûr"]
+      },
+      "description": "region of Sudan",
+      "instanceOf": ["Q28070554"],
+      "countries": ["Q1049"],
+      "coords": {
+        "lat": 13,
+        "lon": 25
+      },
+      "sitelinks": 87,
+      "corpus": {
+        "term": "Darfur",
+        "events": 101,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q3861",
+      "kind": "place",
+      "labels": {
+        "en": "Doha",
+        "es": "Doha",
+        "fr": "Doha",
+        "pt": "Doha"
+      },
+      "aliases": {},
+      "description": "capital of Qatar",
+      "instanceOf": ["Q108178728", "Q486972", "Q51929311"],
+      "countries": ["Q846"],
+      "coords": {
+        "lat": 25.29,
+        "lon": 51.53
+      },
+      "sitelinks": 189,
+      "corpus": {
+        "term": "Doha",
+        "events": 62,
+        "trackers": 14
+      }
+    },
+    {
+      "id": "Q43070",
+      "kind": "place",
+      "labels": {
+        "en": "Donetsk",
+        "es": "Donetsk",
+        "fr": "Donetsk",
+        "pt": "Donetsk"
+      },
+      "aliases": {
+        "en": ["Aleksandrovka", "Hughesovka", "Stalin", "Stalino", "Yuzovka"],
+        "es": ["Donets'k", "Donezk"],
+        "fr": ["Iouzovka", "Jousofka"],
+        "pt": ["Donetz"]
+      },
+      "description": "city in Russia",
+      "instanceOf": ["Q12131624", "Q5123999", "Q515", "Q7930989"],
+      "countries": ["Q212"],
+      "coords": {
+        "lat": 48.02,
+        "lon": 37.8
+      },
+      "sitelinks": 149,
+      "corpus": {
+        "term": "Donetsk",
+        "events": 55,
+        "trackers": 7
+      }
+    },
+    {
+      "id": "Q2012050",
+      "kind": "place",
+      "labels": {
+        "en": "Donetsk Oblast",
+        "es": "Óblast de Donetsk",
+        "fr": "oblast de Donetsk",
+        "pt": "Oblast de Donetsk"
+      },
+      "aliases": {
+        "en": ["Donechyna", "Donets Oblast", "Donetsian Oblast"],
+        "es": ["Donets'k (region)", "Oblast de Donets'k", "Prelesne", "Region de Donetsk"],
+        "fr": ["Donetsk"],
+        "pt": ["Oblast de Donetsk (Ucrânia)"]
+      },
+      "description": "oblast of Ukraine",
+      "instanceOf": ["Q3348196"],
+      "countries": ["Q212"],
+      "coords": {
+        "lat": 48.14,
+        "lon": 37.74
+      },
+      "sitelinks": 111,
+      "corpus": {
+        "term": "Donetsk Oblast",
+        "events": 57,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q46",
+      "kind": "place",
+      "labels": {
+        "en": "Europe",
+        "es": "Europa",
+        "fr": "Europe",
+        "pt": "Europa"
+      },
+      "aliases": {
+        "en": ["European Continent", "European Peninsula", "Old Continent", "The Old Continent"],
+        "es": ["continente europeo"],
+        "fr": ["Vieux Continent", "continent européen"],
+        "pt": ["continente europeu"]
+      },
+      "description": "terrestrial continent located in north-western Eurasia",
+      "instanceOf": ["Q2418896", "Q5107"],
+      "coords": {
+        "lat": 53.5,
+        "lon": 15.5
+      },
+      "sitelinks": 408,
+      "corpus": {
+        "term": "Europe",
+        "events": 333,
+        "trackers": 67
+      }
+    },
+    {
+      "id": "Q812",
+      "kind": "place",
+      "labels": {
+        "en": "Florida",
+        "es": "Florida",
+        "fr": "Floride",
+        "pt": "Flórida"
+      },
+      "aliases": {
+        "en": ["FL", "Fla.", "Florida, United States", "Peninsular State", "State of Florida", "Sunshine State", "The Gator State", "The Sunshine State", "US-FL"],
+        "es": ["El Estado del Sol", "Estado de Florida", "Estado de la Península", "Florida (Estados Unidos)"],
+        "fr": ["État de Floride"],
+        "pt": ["Estado da Flórida"]
+      },
+      "description": "state of the United States of America",
+      "instanceOf": ["Q35657"],
+      "countries": ["Q30"],
+      "coords": {
+        "lat": 28.13,
+        "lon": -81.63
+      },
+      "sitelinks": 263,
+      "corpus": {
+        "term": "Florida",
+        "events": 98,
+        "trackers": 32
+      }
+    },
+    {
+      "id": "Q47492",
+      "kind": "place",
+      "labels": {
+        "en": "Gaza City",
+        "es": "Gaza",
+        "fr": "Gaza",
+        "pt": "Gaza"
+      },
+      "aliases": {
+        "en": ["Azza", "Ghazzah", "Ġazzah"],
+        "es": ["Ciudad de Gaza", "Region de Gaza"],
+        "fr": ["Ville de Gaza"],
+        "pt": ["Cidade de Gaza"]
+      },
+      "description": "ancient Levantine metropolis and modern city in Gaza Strip",
+      "instanceOf": ["Q136721998", "Q1549591", "Q515"],
+      "countries": ["Q219060"],
+      "coords": {
+        "lat": 31.51,
+        "lon": 34.46
+      },
+      "sitelinks": 128,
+      "corpus": {
+        "term": "Gaza City",
+        "events": 175,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q39760",
+      "kind": "place",
+      "labels": {
+        "en": "Gaza Strip",
+        "es": "Franja de Gaza",
+        "fr": "bande de Gaza",
+        "pt": "Faixa de Gaza"
+      },
+      "aliases": {
+        "en": ["Gaza", "Strip of Gaza"]
+      },
+      "description": "self-governing Palestinian territory next to Egypt and Israel",
+      "instanceOf": ["Q1078001", "Q15239622", "Q2577883", "Q45220060", "Q82794", "Q933394"],
+      "countries": ["Q170468", "Q219060", "Q42620", "Q575187", "Q7075778"],
+      "coords": {
+        "lat": 31.45,
+        "lon": 34.4
+      },
+      "sitelinks": 180,
+      "corpus": {
+        "term": "Gaza Strip",
+        "events": 84,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q71",
+      "kind": "place",
+      "labels": {
+        "en": "Geneva",
+        "es": "Ginebra",
+        "fr": "Genève",
+        "pt": "Genebra"
+      },
+      "aliases": {
+        "en": ["Geneva GE", "Genf"],
+        "fr": ["Cité de Calvin", "GE", "Ville de Genève"]
+      },
+      "description": "capital of the canton of Geneva, Switzerland",
+      "instanceOf": ["Q1187811", "Q14770218", "Q1549591", "Q54935504", "Q70208"],
+      "countries": ["Q39"],
+      "coords": {
+        "lat": 46.2,
+        "lon": 6.15
+      },
+      "sitelinks": 200,
+      "corpus": {
+        "term": "Geneva",
+        "events": 57,
+        "trackers": 22
+      }
+    },
+    {
+      "id": "Q9022",
+      "kind": "place",
+      "labels": {
+        "en": "Guadalajara",
+        "es": "Guadalajara",
+        "fr": "Guadalajara",
+        "pt": "Guadalajara"
+      },
+      "aliases": {
+        "en": ["GDL", "Guadalajara, Jalisco", "Guadalajara, Jalisco, Mexico", "Guadalajara, Mexico"],
+        "es": ["Ciudad de las rosas", "La Perla Tapatía"],
+        "fr": ["La Perla del Occidente"]
+      },
+      "description": "capital of the State of Jalisco, Mexico",
+      "instanceOf": ["Q11271835", "Q1549591", "Q200250", "Q20202352", "Q208511"],
+      "countries": ["Q96"],
+      "coords": {
+        "lat": 20.68,
+        "lon": -103.34
+      },
+      "sitelinks": 183,
+      "corpus": {
+        "term": "Guadalajara",
+        "events": 64,
+        "trackers": 8
+      }
+    },
+    {
+      "id": "Q60158",
+      "kind": "place",
+      "labels": {
+        "en": "Guerrero",
+        "es": "Guerrero",
+        "fr": "Guerrero",
+        "pt": "Guerrero"
+      },
+      "aliases": {
+        "en": ["Free and Sovereign State of Guerrero"],
+        "es": ["Edogro", "Estado libre y soberano de Guerrero", "Guerrerense", "La Poderosa", "estado de Guerrero"],
+        "fr": ["Etat de Guerrero", "MX-GRO"]
+      },
+      "description": "state in Mexico",
+      "instanceOf": ["Q15149663"],
+      "countries": ["Q96"],
+      "coords": {
+        "lat": 17.61,
+        "lon": -99.95
+      },
+      "sitelinks": 106,
+      "corpus": {
+        "term": "Guerrero",
+        "events": 61,
+        "trackers": 9
+      }
+    },
+    {
+      "id": "Q41837",
+      "kind": "place",
+      "labels": {
+        "en": "Gulf of Aden",
+        "es": "Golfo de Adén",
+        "fr": "golfe d'Aden",
+        "pt": "Golfo de Áden"
+      },
+      "aliases": {
+        "en": ["Gulf of Berbera"],
+        "es": ["Mar Aden"],
+        "pt": ["Golfo de Adem"]
+      },
+      "description": "gulf of the Indian Ocean between Yemen and the Horn of Africa",
+      "instanceOf": ["Q1322134"],
+      "countries": ["Q1045", "Q805", "Q977"],
+      "coords": {
+        "lat": 12,
+        "lon": 48
+      },
+      "sitelinks": 106,
+      "corpus": {
+        "term": "Gulf of Aden",
+        "events": 44,
+        "trackers": 8
+      }
+    },
+    {
+      "id": "Q12630",
+      "kind": "place",
+      "labels": {
+        "en": "Gulf of Mexico",
+        "es": "golfo de México",
+        "fr": "golfe du Mexique",
+        "pt": "Golfo do México"
+      },
+      "aliases": {
+        "en": ["Bay of Mexico", "Gulf of America", "Mexican Gulf", "The Gulf"],
+        "es": ["Bahía de México", "Ensenada Mexicana", "Golfo de Cortés", "Golfo de Florida", "Golfo de Nueva España", "Golfo de San Miguel", "Golfo de Yucatán", "Mar del Norte", "Seno Mexicano"],
+        "pt": ["Baía do México", "Golfo Mexicano"]
+      },
+      "description": "marginal sea of the Atlantic Ocean",
+      "instanceOf": ["Q1322134", "Q986177"],
+      "countries": ["Q241", "Q30", "Q96"],
+      "coords": {
+        "lat": 25,
+        "lon": -90
+      },
+      "sitelinks": 136,
+      "corpus": {
+        "term": "Gulf of Mexico",
+        "events": 44,
+        "trackers": 10
+      }
+    },
+    {
+      "id": "Q1563",
+      "kind": "place",
+      "labels": {
+        "en": "Havana",
+        "es": "La Habana",
+        "fr": "La Havane",
+        "pt": "Havana"
+      },
+      "aliases": {
+        "en": ["Habana", "Havana, Cuba"],
+        "es": ["San Cristóbal de la Habana"]
+      },
+      "description": "capital and largest city of Cuba",
+      "instanceOf": ["Q5119", "Q515", "Q51929311"],
+      "countries": ["Q241"],
+      "coords": {
+        "lat": 23.14,
+        "lon": -82.36
+      },
+      "sitelinks": 199,
+      "corpus": {
+        "term": "Havana",
+        "events": 48,
+        "trackers": 7
+      }
+    },
+    {
+      "id": "Q16555",
+      "kind": "place",
+      "labels": {
+        "en": "Houston",
+        "es": "Houston",
+        "fr": "Houston",
+        "pt": "Houston"
+      },
+      "aliases": {
+        "en": ["City of Houston", "H-Town", "Houston TX", "Houston, Texas", "Petro metro", "Space City", "USHOU"],
+        "es": ["Ciudad Espacial", "Ciudad de Houston"]
+      },
+      "description": "seat of Harris County, and largest city in State of Texas, United States",
+      "instanceOf": ["Q1093829", "Q1549591", "Q2264924", "Q62049"],
+      "countries": ["Q30"],
+      "coords": {
+        "lat": 29.76,
+        "lon": -95.38
+      },
+      "sitelinks": 192,
+      "corpus": {
+        "term": "Houston",
+        "events": 55,
+        "trackers": 14
+      }
+    },
+    {
+      "id": "Q1239",
+      "kind": "place",
+      "labels": {
+        "en": "Indian Ocean",
+        "es": "océano Índico",
+        "fr": "océan Indien",
+        "pt": "Oceano Índico"
+      },
+      "aliases": {
+        "en": ["Eastern Ocean", "Eastern Sea", "Indian Sea", "Oriental Ocean", "Oriental Sea"],
+        "es": ["Indico"]
+      },
+      "description": "ocean bounded by Africa, Asia, Australia, and Antarctica",
+      "instanceOf": ["Q165", "Q82794", "Q9430"],
+      "coords": {
+        "lat": -20,
+        "lon": 80
+      },
+      "sitelinks": 251,
+      "corpus": {
+        "term": "Indian Ocean",
+        "events": 61,
+        "trackers": 10
+      }
+    },
+    {
+      "id": "Q1547309",
+      "kind": "place",
+      "labels": {
+        "en": "Indo-Pacific",
+        "es": "Indo-Pacífico",
+        "fr": "bassin Indo-Pacifique",
+        "pt": "Indo-Pacífico"
+      },
+      "aliases": {
+        "en": ["Indo - West Pacific", "Indo-Pacific Asia", "Indo-Pacific Ocean"],
+        "es": ["Indo Pacifico"],
+        "fr": ["Bassin Indo Pacifique", "Indo-Pacifique", "Indopacifique"]
+      },
+      "description": "region of Earth's seas",
+      "instanceOf": ["Q82794", "Q944816"],
+      "sitelinks": 38,
+      "corpus": {
+        "term": "Indo-Pacific",
+        "events": 41,
+        "trackers": 9
+      }
+    },
+    {
+      "id": "Q42053",
+      "kind": "place",
+      "labels": {
+        "en": "Isfahan",
+        "es": "Isfahán",
+        "fr": "Ispahan",
+        "pt": "Isfahan"
+      },
+      "aliases": {
+        "en": ["Aspadāna", "Culture City Of Iran", "Esfahan", "Hispahan", "IFN", "Sepahan", "Spahan"],
+        "fr": ["Espahan", "Isphahan"],
+        "pt": ["Aspão", "Ispaã", "Ispaão"]
+      },
+      "description": "city in Isfahan Province, Iran",
+      "instanceOf": ["Q1549591", "Q200250", "Q208511", "Q56557504"],
+      "countries": ["Q794"],
+      "coords": {
+        "lat": 32.65,
+        "lon": 51.67
+      },
+      "sitelinks": 143,
+      "corpus": {
+        "term": "Isfahan",
+        "events": 54,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q1362",
+      "kind": "place",
+      "labels": {
+        "en": "Islamabad",
+        "es": "Islamabad",
+        "fr": "Islamabad",
+        "pt": "Islamabade"
+      },
+      "aliases": {},
+      "description": "capital city of Pakistan",
+      "instanceOf": ["Q1549591", "Q257391"],
+      "countries": ["Q843"],
+      "coords": {
+        "lat": 33.7,
+        "lon": 73.04
+      },
+      "sitelinks": 197,
+      "corpus": {
+        "term": "Islamabad",
+        "events": 206,
+        "trackers": 14
+      }
+    },
+    {
+      "id": "Q406",
+      "kind": "place",
+      "labels": {
+        "en": "Istanbul",
+        "es": "Estambul",
+        "fr": "Istanbul",
+        "pt": "Istambul"
+      },
+      "aliases": {
+        "fr": ["Istamboul", "Stamboul"]
+      },
+      "description": "largest city in Turkey",
+      "instanceOf": ["Q1549591", "Q174844", "Q2264924", "Q2716259", "Q27554677", "Q51929311"],
+      "countries": ["Q43"],
+      "coords": {
+        "lat": 41.01,
+        "lon": 28.96
+      },
+      "sitelinks": 290,
+      "corpus": {
+        "term": "Istanbul",
+        "events": 77,
+        "trackers": 14
+      }
+    },
+    {
+      "id": "Q24909562",
+      "kind": "place",
+      "labels": {
+        "en": "Ituri Province",
+        "es": "Ituri",
+        "fr": "Ituri",
+        "pt": "Ituri"
+      },
+      "aliases": {
+        "fr": ["province d'Ituri", "province de l'Ituri"]
+      },
+      "description": "province of DR Congo",
+      "instanceOf": ["Q654140"],
+      "countries": ["Q974"],
+      "coords": {
+        "lat": 1.83,
+        "lon": 29.5
+      },
+      "sitelinks": 48,
+      "corpus": {
+        "term": "Ituri",
+        "events": 84,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q13160",
+      "kind": "place",
+      "labels": {
+        "en": "Jalisco",
+        "es": "Jalisco",
+        "fr": "Jalisco",
+        "pt": "Jalisco"
+      },
+      "aliases": {
+        "en": ["Free and sovereign state of Jalisco", "JAL", "JC", "Jalisco State"],
+        "es": ["Estado Libre y Soberano de Jalisco", "Estado de Jalisco"]
+      },
+      "description": "state of Mexico",
+      "instanceOf": ["Q15149663"],
+      "countries": ["Q96"],
+      "coords": {
+        "lat": 20.68,
+        "lon": -103.35
+      },
+      "sitelinks": 113,
+      "corpus": {
+        "term": "Jalisco",
+        "events": 154,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q255455",
+      "kind": "place",
+      "labels": {
+        "en": "Jammu",
+        "es": "Jammu",
+        "fr": "Jammu",
+        "pt": "Jammu"
+      },
+      "aliases": {
+        "en": ["Jammu City"]
+      },
+      "description": "city in Jammu Division, India",
+      "instanceOf": ["Q515"],
+      "countries": ["Q668"],
+      "coords": {
+        "lat": 32.73,
+        "lon": 74.85
+      },
+      "sitelinks": 72,
+      "corpus": {
+        "term": "Jammu",
+        "events": 46,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q1218",
+      "kind": "place",
+      "labels": {
+        "en": "Jerusalem",
+        "es": "Jerusalén",
+        "fr": "Jérusalem",
+        "pt": "Jerusalém"
+      },
+      "aliases": {
+        "en": ["Aelia Capitolina", "Al-Quds", "J'lem", "Mint of Aelia Capitolina", "Yerushalayim"],
+        "es": ["Al Quds"],
+        "fr": ["Hiérosolyme", "Salem", "Solyme", "ville sainte", "ville trois fois sainte"],
+        "pt": ["Jerusalém, Oriente Médio"]
+      },
+      "description": "city in the Middle East, holy to the three Abrahamic religions",
+      "instanceOf": ["Q515"],
+      "countries": ["Q219060", "Q801"],
+      "coords": {
+        "lat": 31.78,
+        "lon": 35.23
+      },
+      "sitelinks": 300,
+      "corpus": {
+        "term": "Jerusalem",
+        "events": 98,
+        "trackers": 15
+      }
+    },
+    {
+      "id": "Q5838",
+      "kind": "place",
+      "labels": {
+        "en": "Kabul",
+        "es": "Kabul",
+        "fr": "Kaboul",
+        "pt": "Cabul"
+      },
+      "aliases": {
+        "en": ["Cabool", "Caubul", "Kabol"]
+      },
+      "description": "capital and the largest city of Afghanistan",
+      "instanceOf": ["Q108178728", "Q486972", "Q515", "Q51929311"],
+      "countries": ["Q889"],
+      "coords": {
+        "lat": 34.53,
+        "lon": 69.17
+      },
+      "sitelinks": 227,
+      "corpus": {
+        "term": "Kabul",
+        "events": 61,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q43100",
+      "kind": "place",
+      "labels": {
+        "en": "Kashmir",
+        "es": "Cachemira",
+        "fr": "Cachemire",
+        "pt": "Caxemira"
+      },
+      "aliases": {
+        "en": ["Cashmere", "Kashir", "Kashmar", "Keshmar", "Keshmir"],
+        "es": ["Cachemir", "Cashmir", "Kachemira", "Kashmira", "Region cachemira", "Region de Cachemira", "Region de Kashmir", "Region kashmir"],
+        "pt": ["Kashimir"]
+      },
+      "description": "disputed territory between China, India and Pakistan",
+      "instanceOf": ["Q15239622"],
+      "countries": ["Q148", "Q668", "Q843"],
+      "coords": {
+        "lat": 34.5,
+        "lon": 76
+      },
+      "sitelinks": 126,
+      "corpus": {
+        "term": "Kashmir",
+        "events": 92,
+        "trackers": 7
+      }
+    },
+    {
+      "id": "Q309348",
+      "kind": "place",
+      "labels": {
+        "en": "Khan Yunis",
+        "es": "Jan Yunis",
+        "fr": "Khan Younès",
+        "pt": "Khan Yunis"
+      },
+      "aliases": {
+        "en": ["Chan Junis", "Khan Younis"],
+        "es": ["Jan Younis"]
+      },
+      "description": "City in Gaza Strip, State of Palestine",
+      "instanceOf": ["Q1549591", "Q515"],
+      "countries": ["Q219060"],
+      "coords": {
+        "lat": 31.34,
+        "lon": 34.3
+      },
+      "sitelinks": 57,
+      "corpus": {
+        "term": "Khan Younis",
+        "events": 128,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q42308",
+      "kind": "place",
+      "labels": {
+        "en": "Kharkiv",
+        "es": "Járkov",
+        "fr": "Kharkiv",
+        "pt": "Carcóvia"
+      },
+      "aliases": {
+        "en": ["Chárkiv", "Harkov", "Khar'kov", "Kharkoff", "Kharkov"],
+        "es": ["Jarkiv"],
+        "fr": ["Charcovie", "Charkhov", "Charkov", "Karkhov", "Karkiv", "Karkov"],
+        "pt": ["Charkow"]
+      },
+      "description": "capital city of Kharkiv Oblast in eastern Ukraine",
+      "instanceOf": ["Q12131624", "Q12134916"],
+      "countries": ["Q212"],
+      "coords": {
+        "lat": 49.99,
+        "lon": 36.23
+      },
+      "sitelinks": 172,
+      "corpus": {
+        "term": "Kharkiv",
+        "events": 85,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q170666",
+      "kind": "place",
+      "labels": {
+        "en": "Kharkiv Oblast",
+        "es": "Óblast de Járkov",
+        "fr": "oblast de Kharkiv",
+        "pt": "Oblast de Kharkiv"
+      },
+      "aliases": {
+        "en": ["Kharkiv", "Kharkiv Oblast (Ukraine)", "Kharkivshchyna"],
+        "es": ["Jarkov", "Oblast de Jarkiv"],
+        "fr": ["Oblast de kharkov"],
+        "pt": ["Carcóvia", "Oblast de Carcóvia", "Oblast de Kharkiv (Ucrânia)"]
+      },
+      "description": "oblast of Ukraine",
+      "instanceOf": ["Q3348196"],
+      "countries": ["Q212"],
+      "coords": {
+        "lat": 49.59,
+        "lon": 36.43
+      },
+      "sitelinks": 100,
+      "corpus": {
+        "term": "Kharkiv Oblast",
+        "events": 41,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q1963",
+      "kind": "place",
+      "labels": {
+        "en": "Khartoum",
+        "es": "Jartum",
+        "fr": "Khartoum",
+        "pt": "Cartum"
+      },
+      "aliases": {
+        "en": ["Khartum"],
+        "es": ["Kartum"]
+      },
+      "description": "capital city of Sudan",
+      "instanceOf": ["Q1549591", "Q257391", "Q515"],
+      "countries": ["Q1049"],
+      "coords": {
+        "lat": 15.6,
+        "lon": 32.53
+      },
+      "sitelinks": 186,
+      "corpus": {
+        "term": "Khartoum",
+        "events": 97,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q156732",
+      "kind": "place",
+      "labels": {
+        "en": "Kherson",
+        "es": "Jersón",
+        "fr": "Kherson",
+        "pt": "Kherson"
+      },
+      "aliases": {
+        "es": ["Cherson", "Oblast de Jerson", "Oblast de Kherson"]
+      },
+      "description": "capital city of Kherson Oblast in southern Ukraine",
+      "instanceOf": ["Q12131624"],
+      "countries": ["Q212"],
+      "coords": {
+        "lat": 46.64,
+        "lon": 32.63
+      },
+      "sitelinks": 120,
+      "corpus": {
+        "term": "Kherson",
+        "events": 67,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q183314",
+      "kind": "place",
+      "labels": {
+        "en": "Khyber Pakhtunkhwa",
+        "es": "Khyber Pakhtunkhwa",
+        "fr": "Khyber Pakhtunkhwa",
+        "pt": "Caiber Paquetuncuá"
+      },
+      "aliases": {
+        "en": ["KP", "KPK", "Sarhad Province"],
+        "es": ["Afgania", "Jaiber Pajtunjua", "Jaiber Pastunjua", "Jaiber Pujtunjua", "Jiber-Pajtunjua", "Khyber Pukhtunkhwa", "Pakhtunkhwa", "Provincia de Jaiber Pastunjua", "Provincia de Khyber Pakhtunkhwa", "Pujtunjua", "Pukhtunkhwa"],
+        "fr": ["province de Khyber-Pakhtunkhwa"],
+        "pt": ["Província da Fronteira Noroeste"]
+      },
+      "description": "province of Pakistan",
+      "instanceOf": ["Q15058985"],
+      "countries": ["Q843"],
+      "coords": {
+        "lat": 34.34,
+        "lon": 72.18
+      },
+      "sitelinks": 91,
+      "corpus": {
+        "term": "Khyber Pakhtunkhwa",
+        "events": 53,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q867052",
+      "kind": "place",
+      "labels": {
+        "en": "Kordofan",
+        "es": "Kordofán",
+        "fr": "Kordofan",
+        "pt": "Cordofão"
+      },
+      "aliases": {
+        "en": ["Kurdufan"]
+      },
+      "description": "geographic region of Sudan",
+      "instanceOf": ["Q82794"],
+      "countries": ["Q1049"],
+      "coords": {
+        "lat": 13,
+        "lon": 29.5
+      },
+      "sitelinks": 37,
+      "corpus": {
+        "term": "Kordofan",
+        "events": 66,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q133274",
+      "kind": "place",
+      "labels": {
+        "en": "Kremlin",
+        "es": "Kremlin",
+        "fr": "Kremlin",
+        "pt": "Kremlin"
+      },
+      "aliases": {
+        "en": ["Moscow Kremlin"],
+        "es": ["Kremlin de Moscu"],
+        "fr": ["Kremlin de Moscou"],
+        "pt": ["Kremlin de Moscovo"]
+      },
+      "description": "fortified complex in Moscow, Russia",
+      "instanceOf": ["Q15243209", "Q16831714", "Q2319498", "Q263274", "Q481289"],
+      "countries": ["Q159"],
+      "coords": {
+        "lat": 55.75,
+        "lon": 37.62
+      },
+      "sitelinks": 99,
+      "corpus": {
+        "term": "Kremlin",
+        "events": 106,
+        "trackers": 13
+      }
+    },
+    {
+      "id": "Q188147",
+      "kind": "place",
+      "labels": {
+        "en": "Kunar Province",
+        "es": "Kunar",
+        "fr": "Kounar",
+        "pt": "Kunar"
+      },
+      "aliases": {
+        "es": ["Provincia de Kunar"],
+        "fr": ["Konar"]
+      },
+      "description": "province of Afghanistan",
+      "instanceOf": ["Q158683"],
+      "countries": ["Q889"],
+      "coords": {
+        "lat": 35,
+        "lon": 71.2
+      },
+      "sitelinks": 74,
+      "corpus": {
+        "term": "Kunar",
+        "events": 45,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q1899",
+      "kind": "place",
+      "labels": {
+        "en": "Kyiv",
+        "es": "Kiev",
+        "fr": "Kiev",
+        "pt": "Kiev"
+      },
+      "aliases": {
+        "en": ["Kief", "Kieff", "Kiew", "Kiof", "Kioff", "Kiou", "Kiovia", "Kiow", "Kiowia", "Kiyev", "Kyiw", "Kyjiv", "Kyjiw", "Kyyiv", "Kyїv"],
+        "es": ["Kie"]
+      },
+      "description": "capital and largest city of Ukraine",
+      "instanceOf": ["Q1200957", "Q12131624", "Q51929311", "Q7930989"],
+      "countries": ["Q212"],
+      "coords": {
+        "lat": 50.45,
+        "lon": 30.52
+      },
+      "sitelinks": 277,
+      "corpus": {
+        "term": "Kyiv",
+        "events": 296,
+        "trackers": 16
+      }
+    },
+    {
+      "id": "Q23768",
+      "kind": "place",
+      "labels": {
+        "en": "Las Vegas",
+        "es": "Las Vegas",
+        "fr": "Las Vegas",
+        "pt": "Las Vegas"
+      },
+      "aliases": {
+        "en": ["City of Las Vegas", "Las Vegas, NV", "Sin City", "The Entertainment Capital of the World", "The Gambling Capital of the World", "Vegas"],
+        "es": ["Ciudad de Las Vegas", "La Capital Mundial del Entretenimiento de la Ciudad del Pecado", "Las Vegas (Nevada)"],
+        "fr": ["Capitale du jeu", "ville du péché"],
+        "pt": ["A Capital Mundial do Entretenimento", "Cidade de Las Vegas", "Cidade do Pecado"]
+      },
+      "description": "seat of Clark County, and largest city in state of Nevada, United States",
+      "instanceOf": ["Q1093829", "Q1187811", "Q1200957", "Q1549591", "Q62049"],
+      "countries": ["Q30"],
+      "coords": {
+        "lat": 36.17,
+        "lon": -115.15
+      },
+      "sitelinks": 198,
+      "corpus": {
+        "term": "Las Vegas",
+        "events": 48,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q12585",
+      "kind": "place",
+      "labels": {
+        "en": "Latin America",
+        "es": "América Latina",
+        "fr": "Amérique latine",
+        "pt": "América Latina"
+      },
+      "aliases": {
+        "en": ["Central & South America", "Central and South America", "LatAm", "Romance-speaking America", "South and Central America"],
+        "es": ["L. Am.", "Lat. Am.", "Lat. América", "Latinoamerica"]
+      },
+      "description": "region of the Americas where Romance languages are primarily spoken",
+      "instanceOf": ["Q137186904", "Q3502482"],
+      "coords": {
+        "lat": -1.11,
+        "lon": -68.1
+      },
+      "sitelinks": 171,
+      "corpus": {
+        "term": "Latin America",
+        "events": 88,
+        "trackers": 31
+      }
+    },
+    {
+      "id": "Q456415",
+      "kind": "place",
+      "labels": {
+        "en": "Litani River",
+        "es": "Río Litani",
+        "fr": "Litani",
+        "pt": "Rio Litani"
+      },
+      "aliases": {
+        "en": ["Leontes", "Nahr el Litani"]
+      },
+      "description": "river in Lebanon",
+      "instanceOf": ["Q4022"],
+      "countries": ["Q822"],
+      "coords": {
+        "lat": 33.34,
+        "lon": 35.24
+      },
+      "sitelinks": 51,
+      "corpus": {
+        "term": "Litani River",
+        "events": 45,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q84",
+      "kind": "place",
+      "labels": {
+        "en": "London",
+        "es": "Londres",
+        "fr": "Londres",
+        "pt": "Londres"
+      },
+      "aliases": {
+        "en": ["Augusta", "Big Smoke", "Kaerlud", "Karelundein", "LDN", "Llan Dian", "Llyn Dain", "Lon.", "Lond.", "Londini", "Londiniensium", "Londinio", "Londinion", "Londinium", "London U.K.", "London UK", "London, England", "London, United Kingdom", "Loniniensi", "Lunden", "Lundenburgh", "Lundenburh", "Lundenwic", "Trinovantum", "the Big Smoke"],
+        "es": ["Londres (Inglaterra)", "Londres (Reino Unido)"],
+        "fr": ["Londres, Angleterre"],
+        "pt": ["Londres, GBR", "Londres, UK"]
+      },
+      "description": "capital and largest city of England and the United Kingdom",
+      "instanceOf": ["Q1048835", "Q1066984", "Q108178728", "Q174844", "Q200250", "Q208511", "Q515", "Q51929311"],
+      "countries": ["Q145"],
+      "coords": {
+        "lat": 51.51,
+        "lon": -0.13
+      },
+      "sitelinks": 357,
+      "corpus": {
+        "term": "London",
+        "events": 70,
+        "trackers": 36
+      }
+    },
+    {
+      "id": "Q2807",
+      "kind": "place",
+      "labels": {
+        "en": "Madrid",
+        "es": "Madrid",
+        "fr": "Madrid",
+        "pt": "Madrid"
+      },
+      "aliases": {
+        "en": ["Villa de Madrid"],
+        "fr": ["Madrid (Espagne)"]
+      },
+      "description": "capital of Spain",
+      "instanceOf": ["Q2074737"],
+      "countries": ["Q29"],
+      "coords": {
+        "lat": 40.42,
+        "lon": -3.7
+      },
+      "sitelinks": 307,
+      "corpus": {
+        "term": "Madrid",
+        "events": 68,
+        "trackers": 17
+      }
+    },
+    {
+      "id": "Q1461",
+      "kind": "place",
+      "labels": {
+        "en": "Manila",
+        "es": "Manila",
+        "fr": "Manille",
+        "pt": "Manila"
+      },
+      "aliases": {
+        "en": ["City of Manila", "Pearl of the Orient", "Queen City of the Pacific and others"],
+        "es": ["ciudad de Manila"],
+        "fr": ["Ville de Manille"]
+      },
+      "description": "capital city of the Philippines",
+      "instanceOf": ["Q108178728", "Q1549591", "Q174844", "Q200250", "Q29946056"],
+      "countries": ["Q928"],
+      "coords": {
+        "lat": 14.6,
+        "lon": 120.98
+      },
+      "sitelinks": 210,
+      "corpus": {
+        "term": "Manila",
+        "events": 70,
+        "trackers": 8
+      }
+    },
+    {
+      "id": "Q40194",
+      "kind": "place",
+      "labels": {
+        "en": "Mazatlán",
+        "es": "Mazatlán",
+        "fr": "Mazatlán",
+        "pt": "Mazatlán"
+      },
+      "aliases": {
+        "en": ["Mzt"],
+        "pt": ["Carnaval do México"]
+      },
+      "description": "Mexican city on the Pacific Ocean",
+      "instanceOf": ["Q1549591", "Q20202352", "Q515"],
+      "countries": ["Q96"],
+      "coords": {
+        "lat": 23.22,
+        "lon": -106.41
+      },
+      "sitelinks": 55,
+      "corpus": {
+        "term": "Mazatlán",
+        "events": 76,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q5806",
+      "kind": "place",
+      "labels": {
+        "en": "Mecca",
+        "es": "La Meca",
+        "fr": "La Mecque",
+        "pt": "Meca"
+      },
+      "aliases": {
+        "en": ["Bakkah", "Holy City of Mecca", "Macoraba", "Makkah", "Makkah al-Mukarramah", "Mecca (Saudi Arabia)", "Mother of All Settlements", "The Holy City of Mecca", "Umm al-Qurā"]
+      },
+      "description": "Saudi Arabian city and capital of the Makkah province",
+      "instanceOf": ["Q116291701", "Q486972", "Q692581"],
+      "countries": ["Q851"],
+      "coords": {
+        "lat": 21.42,
+        "lon": 39.83
+      },
+      "sitelinks": 234,
+      "corpus": {
+        "term": "Mecca",
+        "events": 63,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q1489",
+      "kind": "place",
+      "labels": {
+        "en": "Mexico City",
+        "es": "Ciudad de México",
+        "fr": "Mexico",
+        "pt": "Cidade do México"
+      },
+      "aliases": {
+        "en": ["CDMX", "City of Mexico", "Mexico City, Mexico", "Mexico D.F."],
+        "es": ["Cd Méx", "Ciudad de Méjico", "D. F.", "DF", "Distrito Federal", "Mexico DF", "México Distrito Federal"],
+        "fr": ["Cité de Mexico", "Cité du Mexique", "Ville du Mexique"]
+      },
+      "description": "capital and largest city of Mexico",
+      "instanceOf": ["Q1422929", "Q1549591", "Q174844", "Q200250", "Q20528428", "Q257391", "Q515", "Q51929311"],
+      "countries": ["Q96"],
+      "coords": {
+        "lat": 19.35,
+        "lon": -99.14
+      },
+      "sitelinks": 260,
+      "corpus": {
+        "term": "Mexico City",
+        "events": 357,
+        "trackers": 21
+      }
+    },
+    {
+      "id": "Q8652",
+      "kind": "place",
+      "labels": {
+        "en": "Miami",
+        "es": "Miami",
+        "fr": "Miami",
+        "pt": "Miami"
+      },
+      "aliases": {
+        "en": ["City of Miami", "Miami, FL", "Miami, Florida", "The Magic City"],
+        "pt": ["Cidade de Miami"]
+      },
+      "description": "city in Miami-Dade County, Florida, United States",
+      "instanceOf": ["Q1093829"],
+      "countries": ["Q30"],
+      "coords": {
+        "lat": 25.77,
+        "lon": -80.19
+      },
+      "sitelinks": 203,
+      "corpus": {
+        "term": "Miami",
+        "events": 45,
+        "trackers": 16
+      }
+    },
+    {
+      "id": "Q1166",
+      "kind": "place",
+      "labels": {
+        "en": "Michigan",
+        "es": "Míchigan",
+        "fr": "Michigan",
+        "pt": "Michigan"
+      },
+      "aliases": {
+        "en": ["Great Lakes State", "MI", "Mich.", "Michigan, United States", "State of Michigan", "US-MI", "Wolverine State"],
+        "es": ["El Estado de El Mitón", "El Estado de los Grandes Lagos", "Estado de Míchigan", "Estado de Wolverine", "Míchigan (Estados Unidos)"],
+        "fr": ["État du Michigan"]
+      },
+      "description": "state of the United States of America",
+      "instanceOf": ["Q35657"],
+      "countries": ["Q30"],
+      "coords": {
+        "lat": 44.34,
+        "lon": -85.58
+      },
+      "sitelinks": 227,
+      "corpus": {
+        "term": "Michigan",
+        "events": 44,
+        "trackers": 9
+      }
+    },
+    {
+      "id": "Q79861",
+      "kind": "place",
+      "labels": {
+        "en": "Michoacán",
+        "es": "Michoacán",
+        "fr": "Michoacán",
+        "pt": "Michoacán"
+      },
+      "aliases": {
+        "en": ["Michoacan State", "Michoacan, Mexico", "Michoacán de Ocampo"],
+        "es": ["Estado de Michoacan", "Estado de Michoacan de Ocampo"],
+        "fr": ["Estado Libre y Soberano de Michoacán de Ocampo", "MX-MIC", "État de Michoacán", "État de Michoacán de Ocampo"]
+      },
+      "description": "state of Mexico",
+      "instanceOf": ["Q15149663"],
+      "countries": ["Q96"],
+      "coords": {
+        "lat": 19.21,
+        "lon": -101.91
+      },
+      "sitelinks": 101,
+      "corpus": {
+        "term": "Michoacán",
+        "events": 99,
+        "trackers": 8
+      }
+    },
+    {
+      "id": "Q7204",
+      "kind": "place",
+      "labels": {
+        "en": "Middle East",
+        "es": "Medio Oriente",
+        "fr": "Moyen-Orient",
+        "pt": "Médio Oriente"
+      },
+      "aliases": {
+        "en": ["Mid East", "Mideast"],
+        "es": ["Cercano Oriente", "Oriente Medio", "Oriente proximo", "Proximo Oriente"]
+      },
+      "description": "geopolitical region encompassing Egypt and most of Western Asia, including Iran",
+      "instanceOf": ["Q137186904", "Q3502482"],
+      "countries": ["Q219060", "Q229", "Q23681", "Q398", "Q43", "Q79", "Q794", "Q796", "Q801", "Q805", "Q810", "Q817", "Q822", "Q842", "Q846", "Q851", "Q858", "Q878", "Q889"],
+      "coords": {
+        "lat": 28,
+        "lon": 45
+      },
+      "sitelinks": 226,
+      "corpus": {
+        "term": "Middle East",
+        "events": 216,
+        "trackers": 52
+      }
+    },
+    {
+      "id": "Q81033",
+      "kind": "place",
+      "labels": {
+        "en": "Monterrey",
+        "es": "Monterrey",
+        "fr": "Monterrey",
+        "pt": "Monterrei"
+      },
+      "aliases": {
+        "fr": ["La ciudad de las montañas", "La sultana del norte", "Monterrey NL"]
+      },
+      "description": "capital of the State of Nuevo Leon, Mexico",
+      "instanceOf": ["Q1549591", "Q20202352", "Q3257686", "Q515"],
+      "countries": ["Q96"],
+      "coords": {
+        "lat": 25.68,
+        "lon": -100.32
+      },
+      "sitelinks": 122,
+      "corpus": {
+        "term": "Monterrey",
+        "events": 42,
+        "trackers": 7
+      }
+    },
+    {
+      "id": "Q649",
+      "kind": "place",
+      "labels": {
+        "en": "Moscow",
+        "es": "Moscú",
+        "fr": "Moscou",
+        "pt": "Moscovo"
+      },
+      "aliases": {
+        "en": ["City of Moscow", "Moscow, Russia", "Moscow, Russian Federation", "Moscow, Russian SFSR", "Moscow, Soviet Union", "Moscow, USSR", "Moskovĭ", "Moskva", "Moskva Federal City, Russia", "Moskva, Rossiya", "Moskva, Russia", "Moskve", "Moskvi", "Mosky"],
+        "es": ["ciudad de Moscú"]
+      },
+      "description": "capital and most populous city of Russia",
+      "instanceOf": ["Q1549591", "Q174844", "Q183342", "Q43263", "Q4442912", "Q51929311", "Q7930989"],
+      "countries": ["Q159"],
+      "coords": {
+        "lat": 55.75,
+        "lon": 37.62
+      },
+      "sitelinks": 339,
+      "corpus": {
+        "term": "Moscow",
+        "events": 306,
+        "trackers": 30
+      }
+    },
+    {
+      "id": "Q79920",
+      "kind": "place",
+      "labels": {
+        "en": "Nayarit",
+        "es": "Nayarit",
+        "fr": "Nayarit",
+        "pt": "Naiarite"
+      },
+      "aliases": {
+        "en": ["Estado de Nayarit", "Free and Sovereign State of Nayarit", "State of Nayarit"],
+        "es": ["Estado Libre y Soberano de Nayarit", "La Poderosa", "Rapadura"],
+        "fr": ["MX-NAY", "État de Nayarit"],
+        "pt": ["Estado de Naiarite"]
+      },
+      "description": "state of Mexico",
+      "instanceOf": ["Q15149663"],
+      "countries": ["Q96"],
+      "coords": {
+        "lat": 22,
+        "lon": -105
+      },
+      "sitelinks": 99,
+      "corpus": {
+        "term": "Nayarit",
+        "events": 44,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q987",
+      "kind": "place",
+      "labels": {
+        "en": "New Delhi",
+        "es": "Nueva Delhi",
+        "fr": "New Delhi",
+        "pt": "Nova Deli"
+      },
+      "aliases": {
+        "en": ["NDMC area", "Nai Dilli", "Nayi Dilli", "New Delhi Municipal Council Area"],
+        "es": ["Nueva Deli"]
+      },
+      "description": "capital city of India",
+      "instanceOf": ["Q112684326", "Q257391"],
+      "countries": ["Q668"],
+      "coords": {
+        "lat": 28.61,
+        "lon": 77.21
+      },
+      "sitelinks": 223,
+      "corpus": {
+        "term": "New Delhi",
+        "events": 105,
+        "trackers": 18
+      }
+    },
+    {
+      "id": "Q1384",
+      "kind": "place",
+      "labels": {
+        "en": "New York",
+        "es": "Nueva York",
+        "fr": "New York",
+        "pt": "Nova Iorque"
+      },
+      "aliases": {
+        "en": ["Empire State", "NY", "NY state", "NYS", "New York (state)", "New York, United States", "State of New York", "The Empire State", "US-NY"],
+        "es": ["Estado de Nueva York", "Estado del Imperio", "Nueva York (estado)", "Nueva York, Estados Unidos"],
+        "fr": ["État de New York", "État de l'Empire"],
+        "pt": ["Nova York", "estado de Nova Iorque"]
+      },
+      "description": "state of the United States of America",
+      "instanceOf": ["Q35657"],
+      "countries": ["Q30"],
+      "coords": {
+        "lat": 43,
+        "lon": -75
+      },
+      "sitelinks": 249,
+      "corpus": {
+        "term": "New York",
+        "events": 151,
+        "trackers": 59
+      }
+    },
+    {
+      "id": "Q60",
+      "kind": "place",
+      "labels": {
+        "en": "New York City",
+        "es": "Nueva York",
+        "fr": "New York",
+        "pt": "Nova Iorque"
+      },
+      "aliases": {
+        "en": ["Big Apple", "Capital of the World", "Center of the Universe", "City of New York", "Empire City", "N. Y.", "N. Y. C.", "N. Y., N. Y.", "NY", "NY City", "NY, NY", "NYC", "New York (NY)", "New York City (NYC)", "New York City, NY", "New York City, New York", "New York City, New York, United States", "New York City, USA", "New York City, United States", "New York City, United States of America", "New York, N.Y.", "New York, New York", "New York, New York, USA", "the five boroughs"],
+        "es": ["Capital del Mundo", "Centro del Universo", "Ciudad de Nueva York", "Ciudad de Nueva York (NYC)", "La Ciudad Tan Bonita Que La Nombraron Dos Veces", "La Gran Manzana", "Los Cinco Distritos", "NY Ciudad"],
+        "fr": ["La Grosse Pomme", "New-York", "Ville de New York", "Ville de New-York"],
+        "pt": ["Capital do Mundo", "Caput Mundi", "Cidade de NY", "Cidade de New York", "Cidade de Nova Iorque", "Cidade de Nova Iorque, Nova Iorque", "Cidade de Nova York", "Cidade de Nova York, NY", "Cidade de Nova York, Nova York", "Nova Iorque, Nova Iorque", "Nova Orca", "Nova York", "Nova York (cidade)", "Nova York, NY", "Nova York, Nova York"]
+      },
+      "description": "most populous city in the United States",
+      "instanceOf": ["Q1093829", "Q15063611", "Q1549591", "Q174844", "Q200250", "Q208511", "Q2264924", "Q515", "Q51929311"],
+      "countries": ["Q30"],
+      "coords": {
+        "lat": 40.71,
+        "lon": -74.01
+      },
+      "sitelinks": 326,
+      "corpus": {
+        "term": "New York City",
+        "events": 43,
+        "trackers": 16
+      }
+    },
+    {
+      "id": "Q130625",
+      "kind": "place",
+      "labels": {
+        "en": "North Kivu",
+        "es": "Kivu del Norte",
+        "fr": "Nord-Kivu",
+        "pt": "Quivu do Norte"
+      },
+      "aliases": {
+        "en": ["North Kivu Province"],
+        "es": ["Kivu Norte"],
+        "fr": ["Province du Nord Kivu"],
+        "pt": ["Kivu do Norte"]
+      },
+      "description": "province of the Democratic Republic of the Congo",
+      "instanceOf": ["Q654140"],
+      "countries": ["Q974"],
+      "coords": {
+        "lat": -0.55,
+        "lon": 28.8
+      },
+      "sitelinks": 58,
+      "corpus": {
+        "term": "North Kivu",
+        "events": 60,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q864093",
+      "kind": "place",
+      "labels": {
+        "en": "North Kordofan",
+        "es": "Kordofán del Norte",
+        "fr": "Kordofan du Nord",
+        "pt": "Cordofão do Norte"
+      },
+      "aliases": {
+        "en": ["North Kurdufan"],
+        "es": ["Shamal Kurdufan"],
+        "fr": ["Chamal Kourdoufan", "Kordofan septentrional", "Kordofan-Septentrional", "Kurdufan du Nord", "Kurdufan septentrional", "Kurdufan-Septentrional", "Nord-Kordofan", "Nord-Kurdufan", "Shamal Kordofan"],
+        "pt": ["Kurdufan do Norte"]
+      },
+      "description": "state of Sudan",
+      "instanceOf": ["Q746290"],
+      "countries": ["Q1049"],
+      "coords": {
+        "lat": 14.37,
+        "lon": 29.53
+      },
+      "sitelinks": 41,
+      "corpus": {
+        "term": "North Kordofan",
+        "events": 76,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q1874",
+      "kind": "place",
+      "labels": {
+        "en": "Odesa",
+        "es": "Odesa",
+        "fr": "Odesa",
+        "pt": "Odessa"
+      },
+      "aliases": {
+        "en": ["Odesa, Ukraine"]
+      },
+      "description": "city in southwestern Ukraine, administrative center of Odesa Oblast and Odesa Raion",
+      "instanceOf": ["Q12131624"],
+      "countries": ["Q212"],
+      "coords": {
+        "lat": 46.48,
+        "lon": 30.73
+      },
+      "sitelinks": 177,
+      "corpus": {
+        "term": "Odesa",
+        "events": 58,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q98",
+      "kind": "place",
+      "labels": {
+        "en": "Pacific Ocean",
+        "es": "Océano Pacífico",
+        "fr": "océan Pacifique",
+        "pt": "Oceano Pacífico"
+      },
+      "aliases": {
+        "en": ["Great Southern Ocean", "Great Southern Sea", "Pacific", "Pacific Sea", "Pacifick", "Pacifick Ocean", "Pacifick Sea", "Southern Ocean", "Southern Sea", "the Great Southern Ocean", "the Great Southern Sea", "the Pacific", "the Pacific Ocean", "the Pacifick", "the Southern Ocean", "the Southern Sea"],
+        "es": ["Mar del Sur"],
+        "fr": ["Pacifique"],
+        "pt": ["Pacífico"]
+      },
+      "description": "ocean between Asia, Australia and the Americas",
+      "instanceOf": ["Q9430"],
+      "coords": {
+        "lat": 0,
+        "lon": -160
+      },
+      "sitelinks": 266,
+      "corpus": {
+        "term": "Pacific",
+        "events": 127,
+        "trackers": 33
+      }
+    },
+    {
+      "id": "Q2085326",
+      "kind": "place",
+      "labels": {
+        "en": "Pahalgam",
+        "es": "Pahalgam",
+        "fr": "Pahalgam",
+        "pt": "Pahalgam"
+      },
+      "aliases": {
+        "en": ["Pahalgom"]
+      },
+      "description": "town in Anantnag district, Jammu and Kashmir, India",
+      "instanceOf": ["Q2322432", "Q3957"],
+      "countries": ["Q668"],
+      "coords": {
+        "lat": 34.03,
+        "lon": 75.32
+      },
+      "sitelinks": 41,
+      "corpus": {
+        "term": "Pahalgam",
+        "events": 52,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q90",
+      "kind": "place",
+      "labels": {
+        "en": "Paris",
+        "es": "París",
+        "fr": "Paris",
+        "pt": "Paris"
+      },
+      "aliases": {
+        "en": ["City of Light", "City of Love", "Lutetia"],
+        "es": ["La Ciudad Luz", "La Ciudad de la Luz", "La Ciudad del Amor"],
+        "fr": ["FR-75", "Lutèce", "Paname", "Pantruche", "Ville de Paris", "Ville de l'Amour", "Ville-Lumière"],
+        "pt": ["Paris, França"]
+      },
+      "description": "capital and most populous city in France",
+      "instanceOf": ["Q108178728", "Q174844", "Q200250", "Q208511", "Q22923920", "Q51929311"],
+      "countries": ["Q142"],
+      "coords": {
+        "lat": 48.86,
+        "lon": 2.35
+      },
+      "sitelinks": 367,
+      "corpus": {
+        "term": "Paris",
+        "events": 105,
+        "trackers": 37
+      }
+    },
+    {
+      "id": "Q34675",
+      "kind": "place",
+      "labels": {
+        "en": "Persian Gulf",
+        "es": "golfo Pérsico",
+        "fr": "golfe Persique",
+        "pt": "Golfo Pérsico"
+      },
+      "aliases": {
+        "en": ["Al-Farsi Gulf", "Arabian Gulf", "Gulf of Iran", "The Gulf"],
+        "es": ["Golfo de Iran", "Isla Yas", "pars"],
+        "fr": ["Golfe de l'Iran"],
+        "pt": ["Golfo Arábico", "Golfo do Irã"]
+      },
+      "description": "extension of the Indian Ocean",
+      "instanceOf": ["Q1322134", "Q165"],
+      "countries": ["Q398", "Q794", "Q796", "Q817", "Q842", "Q846", "Q851", "Q878"],
+      "coords": {
+        "lat": 26,
+        "lon": 52
+      },
+      "sitelinks": 162,
+      "corpus": {
+        "term": "Persian Gulf",
+        "events": 95,
+        "trackers": 12
+      }
+    },
+    {
+      "id": "Q1000446",
+      "kind": "place",
+      "labels": {
+        "en": "Pokrovsk",
+        "es": "Pokrovsk",
+        "fr": "Pokrovsk",
+        "pt": "Pokrovsk"
+      },
+      "aliases": {
+        "en": ["Krasnoarmiisk", "Krasnoarmijsk", "Krasnoarmiysk"],
+        "es": ["Krasnoarmisk"]
+      },
+      "description": "city in Pokrovsk Raion, Donetsk Oblast, Ukraine",
+      "instanceOf": ["Q12131624"],
+      "countries": ["Q212"],
+      "coords": {
+        "lat": 48.28,
+        "lon": 37.18
+      },
+      "sitelinks": 56,
+      "corpus": {
+        "term": "Pokrovsk",
+        "events": 57,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q34261",
+      "kind": "place",
+      "labels": {
+        "en": "Port-au-Prince",
+        "es": "Puerto Príncipe",
+        "fr": "Port-au-Prince",
+        "pt": "Porto Príncipe"
+      },
+      "aliases": {
+        "en": ["Port au Prince", "Pòtoprens"],
+        "es": ["Port au-Prince"],
+        "fr": ["Port-Républicain"],
+        "pt": ["Porto au Prince", "Porto do Príncipe", "Porto-au-Príncipe", "Porto-do-Príncipe"]
+      },
+      "description": "capital of Haiti",
+      "instanceOf": ["Q1549591", "Q3685462", "Q7930989"],
+      "countries": ["Q790"],
+      "coords": {
+        "lat": 18.55,
+        "lon": -72.34
+      },
+      "sitelinks": 158,
+      "corpus": {
+        "term": "Port-au-Prince",
+        "events": 143,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q18808",
+      "kind": "place",
+      "labels": {
+        "en": "Pyongyang",
+        "es": "Pionyang",
+        "fr": "Pyongyang",
+        "pt": "Pyongyang"
+      },
+      "aliases": {
+        "en": ["Capital of Revolution", "Pyeongyang", "P’yŏng-yang", "Ryugyong"],
+        "fr": ["Hpyeng-yang", "Hpyengyang", "P'yŏngyang", "Phyŏngyang"]
+      },
+      "description": "capital city of North Korea",
+      "instanceOf": ["Q10864048", "Q1549591", "Q499073", "Q515", "Q51929311"],
+      "countries": ["Q423"],
+      "coords": {
+        "lat": 39.02,
+        "lon": 125.75
+      },
+      "sitelinks": 202,
+      "corpus": {
+        "term": "Pyongyang",
+        "events": 74,
+        "trackers": 7
+      }
+    },
+    {
+      "id": "Q172343",
+      "kind": "place",
+      "labels": {
+        "en": "Rafah",
+        "es": "Rafah",
+        "fr": "Rafah",
+        "pt": "Rafah"
+      },
+      "aliases": {
+        "en": ["Rafa", "Rafah City", "Raphia", "Raphiah"],
+        "es": ["Rafihu", "Robihwa"]
+      },
+      "description": "city in the Gaza Strip, Palestine",
+      "instanceOf": ["Q515", "Q902814"],
+      "countries": ["Q219060"],
+      "coords": {
+        "lat": 31.29,
+        "lon": 34.25
+      },
+      "sitelinks": 71,
+      "corpus": {
+        "term": "Rafah",
+        "events": 43,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q23406",
+      "kind": "place",
+      "labels": {
+        "en": "Red Sea",
+        "es": "mar Rojo",
+        "fr": "mer Rouge",
+        "pt": "Mar Vermelho"
+      },
+      "aliases": {
+        "en": ["Al Baḩr al Aḩmar", "Arabian Gulf", "Erythraean Sea", "Sinus Arabicus", "the Red Sea"],
+        "es": ["mar Eritrea"],
+        "fr": ["golfe Arabe", "golfe Arabique", "mer Érythrée"],
+        "pt": ["Golfo de colzum", "Mar ruivo"]
+      },
+      "description": "seawater inlet of the Indian Ocean",
+      "instanceOf": ["Q165"],
+      "countries": ["Q1049", "Q79", "Q801", "Q805", "Q810", "Q851", "Q977", "Q986"],
+      "coords": {
+        "lat": 22,
+        "lon": 38
+      },
+      "sitelinks": 192,
+      "corpus": {
+        "term": "Red Sea",
+        "events": 134,
+        "trackers": 16
+      }
+    },
+    {
+      "id": "Q3692",
+      "kind": "place",
+      "labels": {
+        "en": "Riyadh",
+        "es": "Riad",
+        "fr": "Riyad",
+        "pt": "Riade"
+      },
+      "aliases": {
+        "en": ["Al Riyadh", "Al-Riyadh", "AlRiyadh", "Ar-Riyadh", "Reyadh"],
+        "fr": ["ar-Riyāḍ"]
+      },
+      "description": "capital and largest city of Saudi Arabia",
+      "instanceOf": ["Q108178728", "Q110571169", "Q486972"],
+      "countries": ["Q851"],
+      "coords": {
+        "lat": 24.64,
+        "lon": 46.72
+      },
+      "sitelinks": 197,
+      "corpus": {
+        "term": "Riyadh",
+        "events": 157,
+        "trackers": 14
+      }
+    },
+    {
+      "id": "Q220",
+      "kind": "place",
+      "labels": {
+        "en": "Rome",
+        "es": "Roma",
+        "fr": "Rome",
+        "pt": "Roma"
+      },
+      "aliases": {
+        "en": ["Capital of the World", "City of Marble", "City of Seven Hills", "Eternal City", "Rome, Italy", "The Capital of the World", "The City of Marble", "The Eternal City"],
+        "es": ["La Ciudad Eterna"],
+        "fr": ["La ville aux sept collines", "La ville éternelle", "l'Urbs"]
+      },
+      "description": "capital and largest city of Italy",
+      "instanceOf": ["Q108178728", "Q1187811", "Q1200957", "Q1549591", "Q200250", "Q3685476", "Q5119", "Q51929311", "Q747074", "Q902814"],
+      "countries": ["Q38"],
+      "coords": {
+        "lat": 41.89,
+        "lon": 12.48
+      },
+      "sitelinks": 344,
+      "corpus": {
+        "term": "Rome",
+        "events": 65,
+        "trackers": 27
+      }
+    },
+    {
+      "id": "Q847289",
+      "kind": "place",
+      "labels": {
+        "en": "Sagaing Region",
+        "es": "Región de Sagaing",
+        "fr": "Sagaing",
+        "pt": "Sagaing"
+      },
+      "aliases": {
+        "en": ["Sagaing Division"],
+        "es": ["División de Sagaing"]
+      },
+      "description": "administrative region of Myanmar",
+      "instanceOf": ["Q15072454"],
+      "countries": ["Q836"],
+      "coords": {
+        "lat": 21.5,
+        "lon": 95.62
+      },
+      "sitelinks": 52,
+      "corpus": {
+        "term": "Sagaing",
+        "events": 53,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q66065",
+      "kind": "place",
+      "labels": {
+        "en": "Sahel",
+        "es": "Sahel",
+        "fr": "Sahel",
+        "pt": "Sahel"
+      },
+      "aliases": {
+        "en": ["West African Sahel", "West African Sahel region"],
+        "fr": ["Afrique sub-sahélienne", "Sahel africain"]
+      },
+      "description": "ecoclimatic and biogeographic transition zone in Africa",
+      "instanceOf": ["Q82794"],
+      "countries": ["Q1009", "Q1025", "Q1032", "Q1033", "Q1041", "Q1049", "Q262", "Q657", "Q79", "Q912", "Q929", "Q958", "Q965", "Q986"],
+      "coords": {
+        "lat": 14.47,
+        "lon": 13.51
+      },
+      "sitelinks": 115,
+      "corpus": {
+        "term": "Sahel",
+        "events": 71,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q8684",
+      "kind": "place",
+      "labels": {
+        "en": "Seoul",
+        "es": "Seúl",
+        "fr": "Séoul",
+        "pt": "Seul"
+      },
+      "aliases": {
+        "en": ["Gyeongseong", "Hanseong", "Hanyang", "Keijou", "Keijō", "Namgyeong", "Seoul Special City", "Sŏul T'ŭkpyŏlsi", "Wiryeseong"],
+        "es": ["Ciudad Especial de Seul"],
+        "fr": ["Kenghi", "Sŏul", "Ville spéciale de Séoul"]
+      },
+      "description": "capital and largest city of South Korea",
+      "instanceOf": ["Q108178728", "Q174844", "Q200250", "Q515", "Q51929311", "Q7574799"],
+      "countries": ["Q884"],
+      "coords": {
+        "lat": 37.56,
+        "lon": 126.99
+      },
+      "sitelinks": 260,
+      "corpus": {
+        "term": "Seoul",
+        "events": 70,
+        "trackers": 11
+      }
+    },
+    {
+      "id": "Q80252",
+      "kind": "place",
+      "labels": {
+        "en": "Sinaloa",
+        "es": "Sinaloa",
+        "fr": "Sinaloa",
+        "pt": "Sinaloa"
+      },
+      "aliases": {
+        "en": ["Estado de Sinaloa"],
+        "es": ["Sinaloense"],
+        "fr": ["Estado Libre y Soberano de Sinaloa", "MX-SIN", "État de Sinaloa"]
+      },
+      "description": "state of Mexico",
+      "instanceOf": ["Q15149663"],
+      "countries": ["Q96"],
+      "coords": {
+        "lat": 25,
+        "lon": -107.5
+      },
+      "sitelinks": 104,
+      "corpus": {
+        "term": "Sinaloa",
+        "events": 254,
+        "trackers": 10
+      }
+    },
+    {
+      "id": "Q37660",
+      "kind": "place",
+      "labels": {
+        "en": "South China Sea",
+        "es": "mar de China Meridional",
+        "fr": "mer de Chine méridionale",
+        "pt": "Mar da China Meridional"
+      },
+      "aliases": {
+        "en": ["East Sea", "East Vietnamese Sea", "Nan Hai", "Nan Zhong Guo Hai", "South East Asia Sea", "South Sea", "West Philippine Sea", "the South China Sea"],
+        "es": ["Mar de Filipinas Occidental", "Mar de Luzon"],
+        "fr": ["Mer de Chine du Sud", "Mer de Sud-Est Asiatique"],
+        "pt": ["Mar Leste", "Mar Oriental", "Mar da China do Sul", "Mar das Filipinas Ocidental", "Mar do Sudeste Asiático", "Mar do Sul", "Mar do Sul da China"]
+      },
+      "description": "marginal sea in the Pacific Ocean",
+      "instanceOf": ["Q165"],
+      "countries": ["Q148", "Q252", "Q424", "Q833", "Q865", "Q881", "Q921", "Q928"],
+      "coords": {
+        "lat": 12,
+        "lon": 113
+      },
+      "sitelinks": 147,
+      "corpus": {
+        "term": "South China Sea",
+        "events": 124,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q488326",
+      "kind": "place",
+      "labels": {
+        "en": "South Kivu",
+        "es": "Kivu del Sur",
+        "fr": "Sud-Kivu",
+        "pt": "Quivu do Sul"
+      },
+      "aliases": {
+        "en": ["south Kivu Province"],
+        "es": ["Kivu sur"],
+        "fr": ["Province du Sud Kivu"],
+        "pt": ["Kivu do Sul"]
+      },
+      "description": "province of the Democratic Republic of the Congo",
+      "instanceOf": ["Q654140"],
+      "countries": ["Q974"],
+      "coords": {
+        "lat": -3.02,
+        "lon": 28.27
+      },
+      "sitelinks": 58,
+      "corpus": {
+        "term": "South Kivu",
+        "events": 50,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q11708",
+      "kind": "place",
+      "labels": {
+        "en": "Southeast Asia",
+        "es": "Sudeste Asiático",
+        "fr": "Asie du Sud-Est",
+        "pt": "Sudeste Asiático"
+      },
+      "aliases": {
+        "en": ["Asia, Southeastern", "SE Asia", "SEA", "South East Asia", "South-east Asia", "Southeastern Asia"],
+        "es": ["Asia Sudoriental", "Asia Suroriental", "Sudeste de Asia", "Sureste Asiatico", "Sureste de Asia"],
+        "fr": ["Asie sud-orientale", "Sud-Est asiatique"]
+      },
+      "description": "south-eastern region of Asia",
+      "instanceOf": ["Q82794"],
+      "countries": ["Q148", "Q252", "Q30", "Q334", "Q408", "Q424", "Q574", "Q668", "Q691", "Q695", "Q819", "Q833", "Q836", "Q854", "Q865", "Q869", "Q881", "Q902", "Q928"],
+      "coords": {
+        "lat": 12,
+        "lon": 105.1
+      },
+      "sitelinks": 185,
+      "corpus": {
+        "term": "Southeast Asia",
+        "events": 42,
+        "trackers": 18
+      }
+    },
+    {
+      "id": "Q79883",
+      "kind": "place",
+      "labels": {
+        "en": "Strait of Hormuz",
+        "es": "Estrecho de Ormuz",
+        "fr": "détroit d'Ormuz",
+        "pt": "Estreito de Ormuz"
+      },
+      "aliases": {
+        "en": ["SoH", "Strait of Ormus", "Strait of Ormuz"],
+        "es": ["Estrecho de Hormuz", "Hormuz"],
+        "fr": ["Ormuz"],
+        "pt": ["Estreito de Hormuz"]
+      },
+      "description": "strait in the eastern Persian Gulf",
+      "instanceOf": ["Q37901"],
+      "countries": ["Q794", "Q842", "Q878"],
+      "coords": {
+        "lat": 26.6,
+        "lon": 56.5
+      },
+      "sitelinks": 136,
+      "corpus": {
+        "term": "Strait of Hormuz",
+        "events": 664,
+        "trackers": 32
+      }
+    },
+    {
+      "id": "Q127031",
+      "kind": "place",
+      "labels": {
+        "en": "Taiwan Strait",
+        "es": "Estrecho de Taiwán",
+        "fr": "détroit de Taïwan",
+        "pt": "Estreito de Taiwan"
+      },
+      "aliases": {
+        "en": ["Black Ditch", "Fokien Str.", "Fokien Strait", "Formosa Str.", "Formosa Strait", "Fujian Str.", "Fujian Strait", "Strait of Fokien", "Strait of Formosa", "Strait of Fujian", "Strait of Taiwan", "Taiwan Str."],
+        "es": ["Estrecho de Formosa"],
+        "fr": ["Détroit de Formose", "frontière entre la République de Chine et la République populaire de Chine"],
+        "pt": ["Estreito de Fokien", "Estreito de Formosa", "Estreito de Fujian"]
+      },
+      "description": "strait between mainland China and Taiwan",
+      "instanceOf": ["Q12413618", "Q133346", "Q3089219", "Q37901"],
+      "countries": ["Q148", "Q865"],
+      "coords": {
+        "lat": 24.81,
+        "lon": 119.93
+      },
+      "sitelinks": 83,
+      "corpus": {
+        "term": "Taiwan Strait",
+        "events": 120,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q20291006",
+      "kind": "place",
+      "labels": {
+        "en": "Tapalpa Municipality",
+        "es": "Municipio de Tapalpa",
+        "fr": "Tapalpa",
+        "pt": "Tapalpa"
+      },
+      "aliases": {},
+      "description": "municipality in the State of Jalisco, Mexico",
+      "instanceOf": ["Q1952852"],
+      "countries": ["Q96"],
+      "coords": {
+        "lat": 19.95,
+        "lon": -103.75
+      },
+      "sitelinks": 17,
+      "corpus": {
+        "term": "Tapalpa",
+        "events": 87,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q3616",
+      "kind": "place",
+      "labels": {
+        "en": "Tehran",
+        "es": "Teherán",
+        "fr": "Téhéran",
+        "pt": "Teerão"
+      },
+      "aliases": {
+        "en": ["Ṭihrán"]
+      },
+      "description": "capital city of Iran",
+      "instanceOf": ["Q108178728", "Q174844", "Q208511", "Q56557504"],
+      "countries": ["Q794"],
+      "coords": {
+        "lat": 35.69,
+        "lon": 51.39
+      },
+      "sitelinks": 242,
+      "corpus": {
+        "term": "Tehran",
+        "events": 420,
+        "trackers": 25
+      }
+    },
+    {
+      "id": "Q33935",
+      "kind": "place",
+      "labels": {
+        "en": "Tel Aviv",
+        "es": "Tel Aviv",
+        "fr": "Tel Aviv",
+        "pt": "Tel Aviv"
+      },
+      "aliases": {
+        "en": ["TLV", "Tel Aviv City", "Tel Aviv Jaffa", "Tel Aviv, Israel", "Tel Aviv-Jaffa", "Tel Aviv-Jafo", "Tel Aviv-Yaffo", "Tel Aviv-Yafo", "Tel-Aviv", "Tel-Aviv Jaffa", "Tel-Aviv Yafo", "תל אביב-יפו"],
+        "es": ["Tel Aviv Yafo"],
+        "fr": ["Tel-Aviv-Jaffa"],
+        "pt": ["Cidade de Tel Aviv", "Tel Aviv-Jafa", "Telavive"]
+      },
+      "description": "city in Israel",
+      "instanceOf": ["Q1549591", "Q3505887", "Q515"],
+      "countries": ["Q801"],
+      "coords": {
+        "lat": 32.08,
+        "lon": 34.78
+      },
+      "sitelinks": 192,
+      "corpus": {
+        "term": "Tel Aviv",
+        "events": 48,
+        "trackers": 9
+      }
+    },
+    {
+      "id": "Q1439",
+      "kind": "place",
+      "labels": {
+        "en": "Texas",
+        "es": "Texas",
+        "fr": "Texas",
+        "pt": "Texas"
+      },
+      "aliases": {
+        "en": ["Lone Star State", "State of Texas", "TX", "Tex.", "Texas, United States", "US-TX"],
+        "es": ["Estado De Texas", "Estado de Tejas", "Estado de la Estrella Solitaria", "TJ", "Tejas", "Texas (Estados Unidos)"]
+      },
+      "description": "state of the United States of America",
+      "instanceOf": ["Q35657"],
+      "countries": ["Q30"],
+      "coords": {
+        "lat": 31,
+        "lon": -100
+      },
+      "sitelinks": 262,
+      "corpus": {
+        "term": "Texas",
+        "events": 159,
+        "trackers": 29
+      }
+    },
+    {
+      "id": "Q16959",
+      "kind": "place",
+      "labels": {
+        "en": "Ürümqi",
+        "es": "Urumqi",
+        "fr": "Ürümqi",
+        "pt": "Ürümqi"
+      },
+      "aliases": {
+        "en": ["Dihua", "Dihuacheng", "Ouroumtsi", "Ti-hua", "Ti-hua-ch'eng", "Ti-hua-cheng", "Tihwa", "Urumchi", "Urumtsi", "Wu-lu-mu-ch'i", "Wu-lu-mu-ch'i Shih", "Wu-lu-mu-ch'i-shih", "Wu-lu-mu-chi", "Wu-lu-mu-chi Shih", "Wu-lu-mu-chi-shih", "Wulumuqi", "Wulumuqi Shi", "Wulumuqishi"]
+      },
+      "description": "capital of Xinjiang Uyghur Autonomous Region, China",
+      "instanceOf": ["Q1549591", "Q748149"],
+      "countries": ["Q148"],
+      "coords": {
+        "lat": 43.82,
+        "lon": 87.61
+      },
+      "sitelinks": 123,
+      "corpus": {
+        "term": "Urumqi",
+        "events": 47,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q1370",
+      "kind": "place",
+      "labels": {
+        "en": "Virginia",
+        "es": "Virginia",
+        "fr": "Virginie",
+        "pt": "Virgínia"
+      },
+      "aliases": {
+        "en": ["Commonwealth of Virginia", "Old Dominion", "State of Virginia", "US-VA", "VA", "Virginia, United States"],
+        "es": ["Antiguo Dominio", "Estado de Virginia", "Madre de presidentes y madre de estadistas", "Mancomunidad de Virginia", "Virginia, Estados Unidos"],
+        "fr": ["Commonwealth de Virginie"]
+      },
+      "description": "state of the United States of America",
+      "instanceOf": ["Q35657"],
+      "countries": ["Q30"],
+      "coords": {
+        "lat": 37.5,
+        "lon": -79
+      },
+      "sitelinks": 235,
+      "corpus": {
+        "term": "Virginia",
+        "events": 41,
+        "trackers": 18
+      }
+    },
+    {
+      "id": "Q36678",
+      "kind": "place",
+      "labels": {
+        "en": "West Bank",
+        "es": "Cisjordania",
+        "fr": "Cisjordanie",
+        "pt": "Cisjordânia"
+      },
+      "aliases": {
+        "en": ["Cisjordan", "Judea and Samaria", "WestBank"],
+        "es": ["Judea y Samaria", "Ribera Occidental", "Rivera Occidental"],
+        "fr": ["Cisjordanie occupée", "Judée et Samarie", "Judée-Samarie"],
+        "pt": ["Margem ocidental do rio jordão"]
+      },
+      "description": "Palestinian territory on the western bank of the Jordan River, occupied by Israel",
+      "instanceOf": ["Q82794"],
+      "countries": ["Q219060", "Q801", "Q810"],
+      "coords": {
+        "lat": 32,
+        "lon": 35.35
+      },
+      "sitelinks": 141,
+      "corpus": {
+        "term": "West Bank",
+        "events": 301,
+        "trackers": 7
+      }
+    },
+    {
+      "id": "Q466027",
+      "kind": "place",
+      "labels": {
+        "en": "Yanbu",
+        "es": "Yanbu",
+        "fr": "Yanbu",
+        "pt": "Iambo"
+      },
+      "aliases": {
+        "en": ["Yambo", "Yambu", "Yanbu' al Bahr", "Yenbo"],
+        "es": ["Yanbu al Bahr", "Yembo"],
+        "fr": ["Yanbo", "Yanbou", "Yanbu'"]
+      },
+      "description": "place in Al Madinah, Saudi Arabia",
+      "instanceOf": ["Q1549591"],
+      "countries": ["Q851"],
+      "coords": {
+        "lat": 24.09,
+        "lon": 38.06
+      },
+      "sitelinks": 45,
+      "corpus": {
+        "term": "Yanbu",
+        "events": 41,
+        "trackers": 6
+      }
+    },
+    {
+      "id": "Q80269",
+      "kind": "place",
+      "labels": {
+        "en": "Zacatecas",
+        "es": "Zacatecas",
+        "fr": "Zacatecas",
+        "pt": "Zacatecas"
+      },
+      "aliases": {
+        "en": ["Free and Sovereign State of Zacatecas", "State of Zacatecas"],
+        "es": ["Estado de Zacatecas", "Zacatecano"],
+        "fr": ["Estado Libre y Soberano de Zacatecas", "Etat de Zacatecas", "MX-ZAC", "Zacatecas (État)", "État du Zacatecas"]
+      },
+      "description": "state of Mexico",
+      "instanceOf": ["Q15149663"],
+      "countries": ["Q96"],
+      "coords": {
+        "lat": 23.29,
+        "lon": -102.7
+      },
+      "sitelinks": 106,
+      "corpus": {
+        "term": "Zacatecas",
+        "events": 45,
+        "trackers": 4
+      }
+    },
+    {
+      "id": "Q157835",
+      "kind": "place",
+      "labels": {
+        "en": "Zaporizhzhia",
+        "es": "Zaporiyia",
+        "fr": "Zaporijjia",
+        "pt": "Zaporíjia"
+      },
+      "aliases": {
+        "en": ["Aleksandrovsk", "Oleksandrivsk", "Zaporizhia", "Zaporizhzhya"],
+        "es": ["Saporiyia", "Zaporiya", "Zaporoye", "Zaporozh'ye", "Zaporozhie", "Zaporozhye"],
+        "fr": ["Alexandrovsk", "Zaporijie", "Zaporijjya", "Zaporoje", "Zaporojia", "Zaporojie"]
+      },
+      "description": "city and administrative centre of Zaporizhzhia Oblast, Ukraine",
+      "instanceOf": ["Q1549591", "Q5123999"],
+      "countries": ["Q212"],
+      "coords": {
+        "lat": 47.85,
+        "lon": 35.12
+      },
+      "sitelinks": 125,
+      "corpus": {
+        "term": "Zaporizhzhia",
+        "events": 89,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q1348507",
+      "kind": "place",
+      "labels": {
+        "en": "Zócalo",
+        "es": "Plaza de la Constitución",
+        "fr": "place de la Constitution",
+        "pt": "Praça da Constituição"
+      },
+      "aliases": {
+        "en": ["Constitution Square", "Zocalo Square", "Zocolo"],
+        "es": ["El Zócalo", "Zócalo CDMX", "Zócalo de la Ciudad de México"]
+      },
+      "description": "plaza in Mexico City",
+      "instanceOf": ["Q181368"],
+      "countries": ["Q96"],
+      "coords": {
+        "lat": 19.43,
+        "lon": -99.13
+      },
+      "sitelinks": 30,
+      "corpus": {
+        "term": "Zócalo",
+        "events": 64,
+        "trackers": 12
+      }
+    }
+  ]
+}

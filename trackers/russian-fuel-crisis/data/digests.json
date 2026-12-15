@@ -1,5 +1,94 @@
 [
   {
+    "date": "2026-12-14",
+    "title": "Fuel Crisis Watch Update — Dec 14, 2026",
+    "summary": "Added the Dec 7 drone attack on the Tyumen refinery region, where witnesses reported a drone hitting the plant fence and staff being evacuated. Rosstat's AI-95 price and Kpler's November throughput figure were re-confirmed.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-14T14:18:15Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-13",
+    "title": "Fuel Crisis Watch Update — Dec 13, 2026",
+    "summary": "Deputy PM Novak called the domestic fuel market situation difficult on Dec 6, saying refinery restoration is underway and gasoline imports are managed to demand. At his Dec 10 weekly meeting, officials said they are studying expanded seaport capacity to raise fuel imports; no firm decisions were reported.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-13T14:17:30Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-12",
+    "title": "Fuel Crisis Watch Update — Dec 12, 2026",
+    "summary": "Rosstat data show AI-95 at 77.86 RUB/L on Dec 7, up from 77.12 a week earlier, with retail gasoline up 1.0% in the week. Press reports citing Kpler and Bloomberg put November crude processing at about 3.2M bbl/day, the lowest since the late 1990s and down from about 4.2M in October. No new events were filed.",
+    "sectionsUpdated": [
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-12T14:15:07Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Breaking: Russian oil output plunged as refinery production hit post-Soviet lows after Ukr",
+    "summary": "Russian oil output plunged as refinery production hit post-Soviet lows after Ukrainian strikes, Reuters reported on 11 December 2026.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-11T14:04:25.394Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Russian Fuel Crisis Tracker Update — Dec 10, 2026",
+    "summary": "Added a Meduza-sourced report that purchase limits (by 7x7's count) now apply in at least eight Russian regions, including Khakassia's 40 L gasoline cap. Station availability KPI re-confirmed at 49% (Nov 29).",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-10T05:03:04Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "title": "Breaking: Russia is weighing converting fuel export terminals for imports, Kommersant repo",
+    "summary": "Russia is weighing converting fuel export terminals for imports, Kommersant reported, as relayed by the Moscow Times on 9 December 2026.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-09T15:47:29.776Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
     "date": "2026-12-08",
     "title": "Breaking: A major Russian oil company began rationing gasoline as fuel shortages deepened,",
     "summary": "A major Russian oil company began rationing gasoline as fuel shortages deepened, TVP World reported on 7 December 2026.",
@@ -603,130 +692,6 @@
       "model": "claude",
       "generatedAt": "2026-10-01T19:30:55.000Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-09-30",
-    "title": "Russian Fuel Crisis Tracker Update — Sep 30, 2026",
-    "summary": "Russia extended its diesel export ban for fuel producers through Oct 31, citing harvest-season demand; the gasoline export ban remains in place through January 2027. Regions including Kaluga (odd-even plates), Zabaikalsky (15 L cap) and Leningrad (30 L cap) have reimposed purchase limits. The national average gasoline price is 78.51 RUB/L (+21% year to date) and the anti-monopoly service is probing 58 price-gouging cases.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "daily",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-09-30T19:07:11.117Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-09-28",
-    "title": "Russian Fuel Crisis Tracker Update — Mon Sep 28, 2026",
-    "summary": "Putin decree classifies refinery output, export contracts and tanker-route data.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-10-01T19:48:55.736Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-27",
-    "title": "Russian Fuel Crisis Tracker Update — Sun Sep 27, 2026",
-    "summary": "Enriched the Sept 26 Ilsky refinery strike with confirmed casualties (3 killed, 2 injured) and additional sourcing (Bloomberg, Kyiv Independent, Militarnyi) after the hourly pipeline's initial single-source entry. Updated crude processing KPI/econ figures to the more recent 3.6M bbl/day (24-year low, Jul 2026) reading. Added a claim tracking the credibility of the Trump-brokered 'energy ceasefire' proposal, which neither side has yet honored, plus political entries for Trump, Zelensky and Krasnodar Governor Kondratiev. No new events found for the Sept 24 gap day beyond what is already captured in the Sept 25 overnight-strikes entry.",
-    "sectionsUpdated": [
-      "events",
-      "timeline",
-      "mapPoints",
-      "kpis",
-      "econ",
-      "claims",
-      "political",
-      "meta"
-    ],
-    "source": "daily",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-09-27T00:00:00Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-09-26",
-    "title": "Breaking: Ukraine struck the Ilsky oil refinery in southern Russia (Krasnodar region), a t",
-    "summary": "Ukraine struck the Ilsky oil refinery in southern Russia (Krasnodar region), a target distinct from the Perm and Novoshakhtinsk refineries hit in earlier strikes.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-09-26T10:35:26.014Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-09-25",
-    "title": "Russian Fuel Crisis Tracker Update — Fri Sep 25, 2026",
-    "summary": "Ukraine hits Perm and Novoshakhtinsk refineries again overnight; one killed near Perm.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-25T20:13:31.502Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-23",
-    "title": "Russian Fuel Crisis Tracker Update — Wed Sep 23, 2026",
-    "summary": "More Russian regions reimposed fuel purchase limits this week as the renewed drone campaign against refineries (Yaroslavl Sept 17, Moscow Sept 20, Samara/Ufa Sept 22) fed through to retail supply.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-23T19:42:58.073Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-22",
-    "title": "Russian Fuel Crisis Tracker Update — Tue Sep 22, 2026",
-    "summary": "Drones hit Kuibyshev refinery in Samara and Bashneft-UNPZ refinery in Ufa; one killed.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-23T19:42:58.073Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-21",
-    "title": "Russian Fuel Crisis Tracker Update — Mon Sep 21, 2026",
-    "summary": "Moscow Oil Refinery confirmed fully halted after Sept 20 drone strike; repairs expected to take weeks.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-23T19:42:58.073Z",
-      "pipeline": "ensure-digests"
     }
   }
 ]

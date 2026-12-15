@@ -6,6 +6,11 @@ name: Telegram Channel Notifications
 # the daily video is a recap. Infra alerts never come here: they go to
 # TELEGRAM_ALERT_CHAT_ID through scripts/ci/ops-alert.sh / push-state.sh.
 #
+# The same run posts the Spanish version to a SEPARATE Spanish channel
+# (TELEGRAM_CHANNEL_ID_ES) for updates whose digest carries the act agent's
+# Spanish summary; until that secret exists it is a warning and nothing else.
+# Spanish never goes to the English channel, nor English to the Spanish one.
+#
 # Input is the breaking digest each hourly update commits to
 # trackers/<slug>/data/digests.json. Until 2026-12 it read
 # public/_hourly/today-updates.json, which only the disabled X steps of
@@ -60,15 +65,27 @@ jobs:
 
       - run: npm ci
 
-      # telegram-sent.json lives on state/telegram, not on main (ADR-0005).
-      # A failed pull stops the job before anything is posted: without the
-      # sent log every digest of the last 12 h would go out again.
+      # telegram-sent.json and telegram-sent-es.json live on state/telegram,
+      # not on main (ADR-0005). A failed pull stops the job before anything is
+      # posted: without the sent logs every digest of the last 12 h would go
+      # out again, in both languages.
       - name: Pull sent log
         id: state
         timeout-minutes: 2
         env:
           GH_TOKEN: ${{ github.token }}
         run: npx tsx scripts/ci/state-branch.ts pull telegram
+
+      # Read-only: the light scan's state (state.json `alerted`, alerts.json)
+      # is on state/light-scan, not main (ADR-0005), for any count of the
+      # alerts the channels already received. This job never pushes it.
+      # Optional: an unreadable copy is a warning, never a reason not to post.
+      - name: Pull light-scan state (read-only)
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull light-scan --optional
 
       - name: Post hourly tracker updates
         id: send
@@ -78,6 +95,8 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          # The Spanish channel (optional; unset = warning, no Spanish posts).
+          TELEGRAM_CHANNEL_ID_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES }}
           # ops-alert.sh: PRIVATE ops chat only (refuses if equal to the channel).
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
         run: npx tsx scripts/telegram-channel.ts
@@ -92,16 +111,18 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
-          PUSH_STATE_HINT: "These updates are public but telegram-sent.json is not on state/telegram — do NOT re-run; push the sent log by hand."
+          PUSH_STATE_HINT: "These updates are public but the sent logs (telegram-sent.json, telegram-sent-es.json) are not on state/telegram — do NOT re-run; push them by hand."
           STATE_SNAPSHOT_DIR: ${{ runner.temp }}/state-snapshot
         # ADR-0005: one force-pushed commit on state/telegram (lease = the SHA
-        # "Pull sent log" read), never a commit on main. Unchanged log = no push.
+        # "Pull sent log" read), never a commit on main, holding both sent logs:
+        # telegram-sent.json (English channel) and telegram-sent-es.json
+        # (Spanish channel, #614). Unchanged logs = no push.
         run: |
-          if [ ! -f public/_hourly/telegram-sent.json ]; then
+          if [ ! -f public/_hourly/telegram-sent.json ] && [ ! -f public/_hourly/telegram-sent-es.json ]; then
             echo "No sent log written"
             exit 0
           fi
-          PUSH_STATE_DETAIL="$(grep -o '"key": *"[^"]*"' public/_hourly/telegram-sent.json | tail -20)"
+          PUSH_STATE_DETAIL="$(cat public/_hourly/telegram-sent.json public/_hourly/telegram-sent-es.json 2>/dev/null | grep -o '"key": *"[^"]*"' | tail -20)"
           export PUSH_STATE_DETAIL
           npx tsx scripts/ci/state-branch.ts push telegram
 

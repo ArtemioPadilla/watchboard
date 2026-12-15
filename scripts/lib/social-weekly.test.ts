@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { buildWeeklyThread, mergeWeekly, fits } from './social-weekly';
+import { buildWeeklyThread, mergeWeekly, fits, voteLine } from './social-weekly';
+import { threadLastPost } from '../bluesky-post';
+import { platformLink } from './social-links';
+import { hasDisclosure } from '../../src/lib/ai-disclosure';
+import { graphemes, withXLabel } from './social-disclosure';
 import { isDueOn } from './social-due';
 
 const now = new Date('2026-12-06T16:03:20Z'); // a Sunday run
@@ -60,5 +64,54 @@ describe('weekly thread (SC-04 / S-e)', () => {
     const oldWeekly = { id: 'o', type: 'thread', tracker: 'watchboard', status: 'auto_approved' } as never;
     const posted = { id: 'p', type: 'thread', tracker: 'watchboard', status: 'posted', postedTo: { bluesky: {} } } as never;
     expect(mergeWeekly([daily, oldWeekly, posted], e as never).map((x: { id: string }) => x.id)).toEqual(['d', 'p', 'w1']);
+  });
+});
+
+describe('weekly thread links /vote (VT-01)', () => {
+  const base = 'https://watchboard.dev';
+  const many = Array.from({ length: 14 }, (_, i) => ({
+    slug: `tracker-${i}`, name: `Tracker ${i}`,
+    digests: [{ date: '2026-12-05', summary: long, sectionsUpdated: ['events'] }],
+  }));
+
+  for (const [label, input] of [['one tracker', trackers], ['more trackers than fit', many]] as const) {
+    it(`puts the vote link in the last post only, within Bluesky's 300 graphemes with the poster's link and AI label (${label})`, () => {
+      const t = buildWeeklyThread(input, { now, baseUrl: base, newId: () => 'v' })!;
+      const parts = t.threadTweets!;
+      const last = parts[parts.length - 1];
+      expect(last.startsWith(voteLine(base))).toBe(true);
+      expect(last).toContain('https://watchboard.dev/vote/');
+      expect(parts.slice(0, -1).join('\n')).not.toContain('/vote/');
+      // The closing line still leads into the link the poster appends.
+      expect(last).toMatch(/(Every tracker:|more trackers\.) #Watchboard$/);
+
+      const bsky = threadLastPost(last, platformLink(t.link, 'bluesky', t), t.lang);
+      expect(graphemes(bsky)).toBeLessThanOrEqual(300);
+      expect(hasDisclosure(bsky)).toBe(true);
+
+      expect(fits(`${last}\n\n${t.link}`)).toBe(true);
+      expect(hasDisclosure(withXLabel(`${last}\n\n${platformLink(t.link, 'x', t)}`))).toBe(true);
+    });
+  }
+});
+
+describe('sentence cuts keep decimals and abbreviations', () => {
+  it('newsText does not drop the start of a sentence with "5.1" in it', async () => {
+    const { newsText, fitSummary } = await import('./social-weekly');
+    expect(newsText('A magnitude 5.1 aftershock struck. No new events were found.')).toBe('A magnitude 5.1 aftershock struck.');
+    const long = `A magnitude 5.1 aftershock struck the U.S. coast. ${'More detail follows here. '.repeat(20)}`;
+    expect(fitSummary(long, (s) => s)).toMatch(/^A magnitude 5\.1 aftershock struck the U\.S\. coast\./);
+  });
+});
+
+describe('weekly thread never cuts a sentence (2026-12-15)', () => {
+  it('leaves out a summary whose first sentence does not fit, instead of cutting it with "…"', async () => {
+    const { buildWeeklyThread, fitSummary } = await import('./social-weekly');
+    const huge = `${'The longest single sentence anyone ever wrote about this tracker goes on '.repeat(6)}and ends here.`;
+    expect(fitSummary(huge, (x) => x)).toBe('');
+    const t = buildWeeklyThread([{ slug: 'big', name: 'Big', digests: [{ date: '2026-12-05', summary: huge, sectionsUpdated: ['events'] }] }],
+      { now: new Date('2026-12-06T10:00:00Z'), baseUrl: 'https://watchboard.dev', newId: () => 'w' })!;
+    expect(t.threadTweets![1]).toBe('Big (1 update)\nhttps://watchboard.dev/big/');
+    expect(t.threadTweets!.join('\n')).not.toContain('…');
   });
 });

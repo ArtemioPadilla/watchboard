@@ -12,13 +12,30 @@
  * was approved (`approval`), so:
  *   - each platform posts an entry at most once;
  *   - Bluesky may post anything approved or auto-approved;
- *   - X posts only what a human approved unless `allowAutoApproved` is set.
+ *   - X posts only what a human approved unless `allowAutoApproved` is set
+ *     (X_AUTO_MODE=rules, which also applies scripts/lib/x-rules.ts).
  * Entries with `status: 'posted'` and no `postedTo` predate this module and
  * are treated as fully posted — never re-sent anywhere.
+ *
+ * 2026-12-15 (owner decision O5: publish by rules, never wait for a human):
+ *   - `approval: 'rules'` marks an entry the deterministic judge approved for
+ *     Bluesky that used to wait in `pending_review` (contested, stale_data,
+ *     escalation, cross_tracker). Bluesky posts it (`allowRulesApproved`); X
+ *     only with X_AUTO_MODE=rules, and then under its own stricter rules
+ *     (scripts/lib/x-rules.ts), or once a human approves it in /social/
+ *     (which sets `approval: 'manual'`);
+ *   - `droppedOn[platform]` records why a poster refused an entry at post time
+ *     (language, contradiction, daily cap); it is never due there again;
+ *   - Bluesky posts are spaced: at most one per BLUESKY_MIN_GAP_MS.
+ *
+ * 2026-12-15: `bluesky_es` is the separate Spanish Bluesky account. It posts
+ * only `lang: 'es'` entries and the English account only `lang: 'en'` ones
+ * (each poster passes `languages`), so neither ever drops or posts the
+ * other's entries; spacing is per account.
  */
 import type { QueueEntry } from '../social-types.js';
 
-export type SocialPlatformId = 'bluesky' | 'x';
+export type SocialPlatformId = 'bluesky' | 'x' | 'bluesky_es';
 
 export interface PlatformPost {
   /** Platform-native id (Bluesky AT URI, X tweet id). */
@@ -28,12 +45,19 @@ export interface PlatformPost {
   at: string;
 }
 
-export type Approval = 'manual' | 'auto';
+/**
+ * manual — a human approved it in /social/; auto — the judge auto-approved a
+ * type that always could be; rules — the judge approved a type that used to
+ * need a human (Bluesky; X only with X_AUTO_MODE=rules or a `manual` approval).
+ */
+export type Approval = 'manual' | 'auto' | 'rules';
 
 /** Fields added to QueueEntry by this module; all optional for older queues. */
 export interface PlatformTracking {
   postedTo?: Partial<Record<SocialPlatformId, PlatformPost>>;
   approval?: Approval;
+  /** Platform → why its poster refused the entry at post time. */
+  droppedOn?: Partial<Record<SocialPlatformId, string>>;
 }
 
 export type TrackedEntry = QueueEntry & PlatformTracking;
@@ -41,6 +65,11 @@ export type TrackedEntry = QueueEntry & PlatformTracking;
 export interface DueOptions {
   /** Post entries the judge auto-approved, not only ones a human approved. */
   allowAutoApproved: boolean;
+  /**
+   * Post entries approved by the rules (`approval: 'rules'`). Bluesky always;
+   * X only with X_AUTO_MODE=rules, whose own rules then decide.
+   */
+  allowRulesApproved?: boolean;
   /** When set, only these `lang` codes are due (config.languages). */
   languages?: readonly string[];
   /**
@@ -89,10 +118,12 @@ export function isDueOn(entry: TrackedEntry, platform: SocialPlatformId, now: Da
   // Legacy: posted before per-platform tracking existed → posted everywhere.
   if (entry.status === 'posted' && !entry.postedTo) return false;
   if (entry.postedTo?.[platform]) return false;
+  if (entry.droppedOn?.[platform]) return false;
 
   const approval = approvalOf(entry);
-  if (!approval) return false; // pending_review, held, rejected, expired
+  if (!approval) return false; // pending_review, held, rejected, expired, dropped
   if (approval === 'auto' && !opts.allowAutoApproved) return false;
+  if (approval === 'rules' && !opts.allowRulesApproved) return false;
 
   // Only approved/auto_approved/posted(by another platform) reach here.
   if (entry.status !== 'approved' && entry.status !== 'auto_approved' && entry.status !== 'posted') return false;
@@ -130,6 +161,20 @@ export function markPostedOn(entry: TrackedEntry, platform: SocialPlatformId, po
   entry.status = 'posted';
   entry.postedAt = post.at;
   if (!entry.tweetId) entry.tweetId = post.id;
+}
+
+/**
+ * A poster refused the entry at post time. Recorded per platform; when no
+ * platform has posted it, the entry is closed as `dropped` with the reason,
+ * so it never sits in the queue looking due (or pending) again.
+ */
+export function markDroppedOn(entry: TrackedEntry, platform: SocialPlatformId, reason: string): void {
+  entry.droppedOn = { ...(entry.droppedOn ?? {}), [platform]: reason };
+  const postedSomewhere = Boolean(entry.postedTo && Object.keys(entry.postedTo).length > 0) || entry.status === 'posted';
+  if (!postedSomewhere) {
+    entry.status = 'dropped';
+    entry.dropReason = reason;
+  }
 }
 
 export function selectDue(queue: readonly TrackedEntry[], platform: SocialPlatformId, now: Date, opts: DueOptions): TrackedEntry[] {
@@ -184,4 +229,45 @@ export function selectMissedAcross<E extends TrackedEntry>(
   return files.flatMap((file) =>
     file.entries.filter((e) => isMissedOn(e, platform, now, opts)).map((entry) => ({ file, entry })),
   );
+}
+
+// ── Spacing ──
+
+/**
+ * At most one Bluesky queue post per 45 minutes. The four posting slots used
+ * to send everything due at once — up to 8 posts in the same minute (audit
+ * 2026-12-14, finding 7) — which reads as a bot dumping its backlog. A run
+ * lasts seconds, so in practice one post per run; the rest wait for the next
+ * slot, and an entry that waits past CATCH_UP_MS is reported as missed.
+ */
+export const BLUESKY_MIN_GAP_MS = 45 * 60 * 1000;
+
+export interface PostedRecord {
+  platform?: string;
+  publishedAt?: string;
+}
+
+/**
+ * When `platform` last posted a queue entry, from the queue files' `postedTo`
+ * and history.json (which also covers files this run did not read). Null when
+ * nothing is recorded.
+ */
+export function lastPostedAt(
+  files: readonly QueueFile[], history: readonly PostedRecord[], platform: SocialPlatformId,
+): number | null {
+  let last: number | null = null;
+  const see = (iso: string | undefined) => {
+    const t = iso ? Date.parse(iso) : NaN;
+    if (!Number.isNaN(t) && (last === null || t > last)) last = t;
+  };
+  for (const f of files) for (const e of f.entries) see(e.postedTo?.[platform]?.at);
+  for (const h of history) if (h.platform === platform) see(h.publishedAt);
+  return last;
+}
+
+/** Whether a post may go out at `now`, given the last one; 0 = yes, else ms to wait. */
+export function spacingWaitMs(last: number | null, now: Date, gapMs = BLUESKY_MIN_GAP_MS): number {
+  if (last === null) return 0;
+  const elapsed = now.getTime() - last;
+  return elapsed >= gapMs ? 0 : gapMs - elapsed;
 }

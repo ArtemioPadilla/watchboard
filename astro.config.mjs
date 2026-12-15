@@ -48,9 +48,9 @@ export default defineConfig({
   //
   // sharp IS invoked, though not through this config:
   // src/pages/og/[tracker].png.ts imports it directly to compose the tracker
-  // OG cards. Its inputs are public/textures/earth-dark-blend-4k.webp (checked
-  // into this repo) and, for the fallback card, an SVG built from the
-  // tracker's own config. An earlier version of this comment said that was
+  // OG cards. Its only input is public/textures/earth-dark-blend-4k.webp
+  // (checked into this repo); the fallback card no longer goes through sharp
+  // (src/lib/og-fallback-png.ts, B-02). An earlier version of this comment said that was
   // already all it received; it was wrong — the same file also downloaded up
   // to four third-party thumbnails per tracker and decoded them with sharp
   // during the build, which is the probable cause of the exit-134 heap

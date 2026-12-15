@@ -85,6 +85,17 @@ describe('parseTriagePlan', () => {
     expect(asked).toEqual(['iran-conflict', 'sahel']);
   });
 
+  it('drops updates for a frozen tracker, which stays active for the site', () => {
+    const { entries, dropped } = parseTriagePlan(
+      { updates: [{ tracker: 'iran-conflict', events: [] }, { tracker: 'sahel-insurgency', events: [] }] },
+      exists,
+      () => 'active',
+      slug => slug === 'sahel-insurgency',
+    );
+    expect(entries.map(e => e.tracker)).toEqual(['iran-conflict']);
+    expect(dropped).toEqual([{ type: 'update', slug: 'sahel-insurgency (frozen)', reason: 'frozen-tracker' }]);
+  });
+
   it('tolerates a plan with missing or malformed arrays', () => {
     expect(parseTriagePlan({}, exists)).toEqual({ entries: [], dropped: [] });
     expect(parseTriagePlan({ updates: 'x', newTrackers: [null, 3] }, exists)).toEqual({ entries: [], dropped: [] });

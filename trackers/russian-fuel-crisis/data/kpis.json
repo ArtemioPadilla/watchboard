@@ -34,37 +34,37 @@
   {
     "id": "gasoline-retail-price",
     "label": "AI-95 retail price",
-    "value": "80.79 RUB/L official; 200–350 RUB/L black market (Crimea)",
+    "value": "77.86 RUB/L official; 200–350 RUB/L black market (Crimea)",
     "color": "amber",
-    "source": "Rosstat, Sep 25 2026 (week of Sep 15-21) / Meduza, Aug 27 2026",
+    "source": "Rosstat via The Moscow Times, Dec 9 2026 (week of Dec 1-7) / Meduza, Aug 27 2026",
     "contested": true,
     "contestNote": "Official Rosstat national averages remain well below independent-station and black-market prices; the gap is most extreme in occupied Crimea, where AI-95 averaged 155.96 RUB/L even at formally reporting stations, with unofficial black-market prices reported far higher still.",
-    "delta": "+0.19 RUB/L",
+    "delta": "+0.74 RUB/L",
     "deltaDetail": {
-      "value": 0.19,
+      "value": 0.74,
       "direction": "up",
       "period": "7d"
     },
-    "deltaNote": "Rosstat's weekly monitoring showed nationwide AI-95 up from 80.78 to 80.79 RUB/L over Sep 15-21 — a sharp slowdown to +0.05% overall basket growth, versus +0.36% the prior week",
+    "deltaNote": "Rosstat weekly monitoring: AI-95 77.86 RUB/L on Dec 7 vs 77.12 on Nov 30; retail gasoline +1.0% in the week, +0.8% the week before",
     "trend": "up",
-    "lastUpdated": "2026-09-21T00:00:00Z"
+    "lastUpdated": "2026-12-14"
   },
   {
     "id": "crude-throughput",
     "label": "Crude processing rate",
-    "value": "3.6M bbl/day (Jul 2026, lowest since May 2002)",
+    "value": "~3.2M bbl/day (Nov 2026, lowest since late 1990s)",
     "color": "red",
-    "source": "Bloomberg via The Moscow Times, Aug 3 2026",
+    "source": "Kpler / Bloomberg via press reports, Dec 2026",
     "contested": false,
-    "delta": "-0.5M bbl/day",
+    "delta": "-1.0M bbl/day",
     "deltaDetail": {
-      "value": -0.5,
+      "value": -1.0,
       "direction": "down",
-      "period": "since Jun 2026"
+      "period": "since Oct 2026"
     },
-    "deltaNote": "Down from 4.1M bbl/day in June; roughly one-third below the 2020-2025 seasonal norm of 5.3-5.6M bbl/day, after 18 refineries were targeted in 30 attacks during July alone",
+    "deltaNote": "Down from ~4.2M bbl/day in October; at least 18 refineries attacked since late October; Kpler expects a partial recovery to ~3.4M in December",
     "trend": "down",
-    "lastUpdated": "2026-09-27T00:00:00Z"
+    "lastUpdated": "2026-12-14"
   },
   {
     "id": "states-of-emergency",
@@ -109,7 +109,7 @@
     "delta": "-41pp",
     "deltaNote": "Down from 90% on Nov 10 to 49% on Nov 29",
     "trend": "down",
-    "lastUpdated": "2026-12-01T00:00:00Z",
+    "lastUpdated": "2026-12-11",
     "deltaDetail": {
       "value": -41,
       "direction": "down",

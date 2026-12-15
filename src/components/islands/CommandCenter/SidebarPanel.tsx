@@ -828,6 +828,8 @@ export default function SidebarPanel({
           <span style={S.footerSep}>·</span>
           <a href={`${basePath}about/`} style={S.footerLink}>{t('footer.about', locale)}</a>
           <span style={S.footerSep}>·</span>
+          <a href={`${basePath}vote/`} style={S.footerLink} title={t('footer.voteTitle', locale)} data-footer-link="vote">{t('footer.vote', locale)}</a>
+          <span style={S.footerSep}>·</span>
           <a href="https://github.com/ArtemioPadilla/watchboard" target="_blank" rel="noopener noreferrer" style={S.footerLink}>GitHub</a>
         </div>
       </div>
@@ -1300,12 +1302,17 @@ const S = {
   footerLinks: {
     display: 'flex',
     alignItems: 'center',
-    gap: '6px',
+    // Four links (Vote joined them, VT-01): in es/fr they can outgrow a narrow
+    // sidebar, so they wrap as whole words instead of breaking inside a label.
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
+    gap: '2px 6px',
   } as CSSProperties,
 
   footerLink: {
     color: 'var(--accent-blue)',
     textDecoration: 'none',
+    whiteSpace: 'nowrap',
   } as CSSProperties,
 
   footerSep: {

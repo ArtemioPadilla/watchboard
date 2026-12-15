@@ -25,7 +25,10 @@ describe('daily-video Telegram post', () => {
   it('daily-video.yml never posts to Telegram with a bare curl', () => {
     const src = wf('daily-video.yml');
     expect(src).not.toMatch(/api\.telegram\.org\/bot[^\n]*\/sendVideo/);
-    expect((src.match(/npx tsx scripts\/telegram-video-post\.ts /g) ?? []).length).toBe(2);
+    // One English post per job, plus the Spanish channel's (--channel es) per job.
+    expect((src.match(/npx tsx scripts\/telegram-video-post\.ts /g) ?? []).length).toBe(4);
+    const spanish = src.split('\n').filter((l) => l.includes('--channel es'));
+    expect(spanish).toHaveLength(2);
   });
 
   for (const job of ['video', 'progress'] as const) {
@@ -240,39 +243,47 @@ describe('claude-code-action workflows declare id-token: write', () => {
   }
 });
 
-// The 60-day scout closure is the only thing keeping the proposal backlog
-// bounded, and it had `|| true` on the close itself: a token without
-// issues:write would print "closing #N" for every proposal, close none, and
-// leave the job green week after week. Nobody would notice until the backlog
-// had grown back.
-describe('scout stale-proposal closure fails when it cannot close', () => {
-  const step = () => {
-    const src = wf('tracker-lifecycle.yml');
-    const start = src.indexOf('- name: Close stale scout proposals');
+// The 60-day scout closure (and its "|| true" on `gh issue close`) is gone:
+// Scout hands its output to the story queue, and the queue job is what keeps
+// the backlog bounded. Its own silent-failure guard is that the daily pass
+// always stamps the state, so an unchanged file means it never wrote.
+describe('tracker-lifecycle: Scout feeds the story queue, which is the only writer', () => {
+  const src = () => wf('tracker-lifecycle.yml');
+  const job = (name: string) => {
+    const s = src();
+    const start = s.indexOf(`\n  ${name}:\n`);
     expect(start).toBeGreaterThan(0);
-    const end = src.indexOf('\n  prune:', start);
-    return src.slice(start, end === -1 ? undefined : end);
+    const rest = s.slice(start + 1);
+    const end = rest.slice(1).search(/\n  [a-z]+:\n/);
+    return end === -1 ? rest : rest.slice(0, end + 1);
   };
 
-  it('never swallows the outcome of `gh issue close`', () => {
-    expect(step()).not.toMatch(/gh issue close[^\n]*\|\|\s*true/);
+  it('Scout opens no issues and closes none any more', () => {
+    const scout = job('scout');
+    expect(scout).not.toMatch(/gh issue (create|close|comment)/);
+    expect(scout).toContain('scout-output.json');
   });
 
-  it('counts failures and ends the step red', () => {
-    const s = step();
-    expect(s).toMatch(/FAILED=\$\(\(FAILED \+ 1\)\)/);
-    expect(s).toMatch(/if \[ "\$FAILED" -gt 0 \]/);
-    expect(s).toMatch(/exit 1/);
+  it('the queue job runs the script and commits its state, red when the daily pass wrote nothing', () => {
+    const q = job('queue');
+    expect(q).toContain('npx tsx scripts/story-queue.ts run');
+    expect(q).toContain('npx tsx scripts/story-queue.ts board');
+    expect(q).toMatch(/git add scripts\/state\/story-queue\.json/);
+    expect(q).toMatch(/unchanged after the daily pass"\n\s+exit 1/);
+    expect(q).toContain('bash scripts/ci/push-state.sh story-queue-state');
+    expect(q).not.toContain('prune-candidates'); // the slice stops at the next job
   });
 
-  it('still tolerates a failed comment, which is explanation and not action', () => {
-    expect(step()).toMatch(/gh issue comment[\s\S]{0,120}::warning::/);
+  it('the edited board body reaches the script only through env (S-03)', () => {
+    const q = job('queue');
+    expect(q).toMatch(/ISSUE_BODY: \$\{\{ github\.event\.issue\.body \}\}/);
+    expect(q).not.toMatch(/run: [^\n]*\$\{\{ github\.event\.issue/);
+    expect(q).not.toMatch(/\n\s+(printf|echo|npx)[^\n]*\$\{\{ github\.event/);
   });
 
-  it('does not count an empty selection as "0 0"', () => {
-    // `COUNT=$(grep -c . f || echo 0)` captures grep's own 0 and the fallback.
-    expect(step()).not.toMatch(/COUNT=\$\(grep -c \. [^\n]*\|\| echo 0\)/);
-    expect(step()).toMatch(/COUNT=\$\(grep -c \. [^\n]*\) \|\| COUNT=0/);
+  it('only the queue job writes scripts/state/story-queue.json', () => {
+    const writers = readdirSync('.github/workflows').filter((f) => /story-queue\.json/.test(wf(f)) && /git add[^\n]*story-queue\.json/.test(wf(f)));
+    expect(writers).toEqual(['tracker-lifecycle.yml']);
   });
 });
 
@@ -302,9 +313,12 @@ describe('daily-video narration reaches every destination, and fits the picture'
       const narrate = stepWith(jobsOf()[job], 'narrate-elevenlabs.ts --mode');
       expect(narrate).toMatch(/ffprobe .*format=duration/s);
       expect((narrate.match(/--video-seconds/g) ?? []).length).toBeGreaterThanOrEqual(1);
-      // Both languages, or one track fits the picture and the other overruns.
+      // English always, Spanish only with a Spanish channel (ES_ON), both
+      // fitted to the picture.
       const invocations = narrate.split('\n').filter((l) => l.includes('narrate-elevenlabs.ts --mode'));
       expect(invocations).toHaveLength(2);
+      expect(invocations[0]).toContain('--lang en');
+      expect(invocations[1]).toContain('--lang es');
       for (const line of invocations) expect(line).toContain('$FIT');
     });
 
@@ -357,6 +371,39 @@ describe('workflows that can stop without anyone noticing', () => {
   });
 });
 
+// Owner decision V1 (2026-12-09, #243): the breaking brief alternates
+// WatchboardDaily and WatchboardDaily-Hook a week each. The cut is resolved
+// once and handed, concrete, to the render, the narration (whose lead-in
+// depends on it) and the daily log; reading vars.VIDEO_CUT in any of those
+// would let them disagree on a hook week.
+describe('daily-video.yml cut alternation', () => {
+  const video = () => {
+    const src = wf('daily-video.yml');
+    return src.slice(0, src.indexOf('\n  video-progress:\n'));
+  };
+  const steps = () => video().split(/\n\s+- name: /);
+  const step = (name: string) => steps().find((s) => s.startsWith(name))!;
+
+  it('resolves the cut before the render, from the variable', () => {
+    const names = steps().map((s) => s.split('\n')[0]);
+    expect(names.indexOf('Choose the cut')).toBeGreaterThan(0);
+    expect(names.indexOf('Choose the cut')).toBeLessThan(names.indexOf('Render video'));
+    expect(step('Choose the cut')).toMatch(/\n\s+id: cut\n/);
+    expect(step('Choose the cut')).toContain('VIDEO_CUT: ${{ vars.VIDEO_CUT }}');
+    expect(step('Choose the cut')).toContain('npx tsx src/resolve-cut.ts');
+  });
+
+  it('renders, narrates and logs the resolved cut, never the raw variable', () => {
+    expect(step('Render video')).toContain('VIDEO_CUT: ${{ steps.cut.outputs.cut }}');
+    expect(step('Generate narration with ElevenLabs')).toContain('VIDEO_CUT: ${{ steps.cut.outputs.cut }}');
+    const log = step('Append to daily-log.json');
+    expect(log).toContain('CUT: ${{ steps.cut.outputs.cut }}');
+    expect(log).toContain('video/src/daily-log.ts');
+    expect(log).toMatch(/--cut "\$CUT"/);
+    expect(video().match(/vars\.VIDEO_CUT/g)).toHaveLength(1);
+  });
+});
+
 // Every scheduled cron must name a locale. The failure this guards against is
 // not a crash: an unmapped cron that defaulted to `es` would translate Spanish
 // again and leave fr or pt frozen, with every page still rendering.
@@ -383,6 +430,40 @@ describe('translate-data.yml schedule', () => {
     }
     // And an unmapped one is an error, not a silent Spanish run.
     expect(resolve).toMatch(/::error::cron .* has no locale mapping/);
+  });
+
+  // Owner decision TR (2026-12-09): one extra Spanish run a week, only when a
+  // quota probe shows headroom. Without the gate it would be a second weekly
+  // Spanish run spending quota whatever the Max window says.
+  it('runs an extra Spanish translation on Wednesday, gated on quota headroom', () => {
+    const y = src();
+    expect(y).toContain("- cron: '0 22 * * 3'");
+    const resolve = y.split(/\n\s+- name: /).find((s) => s.startsWith('Resolve target trackers'))!;
+    expect(resolve).toContain("'0 22 * * 3') LOCALE=es; OPTIONAL=true ;;");
+    // The weekly runs are not optional.
+    for (const c of ['0 22 * * 0', '0 22 * * 2', '0 22 * * 4']) {
+      expect(resolve).toMatch(new RegExp(`'${c.replace(/\*/g, '\\*')}'\\) LOCALE=[a-z]{2} ;;`));
+    }
+    expect(resolve).toMatch(/echo "optional=\$OPTIONAL" >> "\$GITHUB_OUTPUT"/);
+
+    const steps = y.split(/\n\s+- name: /);
+    const idx = (name: string) => steps.findIndex((s) => s.startsWith(name));
+    const probe = steps[idx('Quota probe')];
+    const gate = steps[idx('Quota headroom')];
+    expect(probe, 'no quota probe step').toBeTruthy();
+    expect(gate, 'no quota headroom step').toBeTruthy();
+    expect(probe).toMatch(/if: steps\.resolve\.outputs\.optional == 'true'/);
+    expect(probe).toContain('continue-on-error: true');
+    expect(gate).toMatch(/if: steps\.resolve\.outputs\.optional == 'true'/);
+    expect(gate).toContain('scripts/metrics/quota.ts headroom');
+    expect(gate).toContain('--max 0.70');
+    expect(gate).not.toContain('continue-on-error');
+    // The gate runs before the plan, and the plan (hence the translation)
+    // stops when the gate says no.
+    expect(idx('Quota headroom')).toBeLessThan(idx('Plan pending translations'));
+    expect(steps[idx('Plan pending translations')]).toContain("steps.quota_gate.outputs.proceed != 'false'");
+    // Validation is untouched: same plan → validate → gate chain.
+    expect(steps[idx('Validate per tracker and record hashes')]).toContain('translation-run.ts validate');
   });
 
   it('covers every locale that has translated data in the repo', () => {

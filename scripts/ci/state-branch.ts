@@ -90,6 +90,8 @@ export const STATE_BRANCHES = {
       /^triage-log-\d{4}-W\d{2}\.json$/,
       /^alerts\.json$/,
       /^gdacs\.json$/,
+      // The freezer's audit log (#613): written by light-scan.yml's thaw step.
+      /^freezer-log\.json$/,
     ],
     marker: 'state.json',
   },
@@ -102,7 +104,8 @@ export const STATE_BRANCHES = {
   telegram: {
     branch: 'state/telegram',
     workflow: 'telegram-notify.yml',
-    patterns: [/^telegram-sent\.json$/],
+    // English channel and, since #614, the separate Spanish channel.
+    patterns: [/^telegram-sent\.json$/, /^telegram-sent-es\.json$/],
     marker: 'telegram-sent.json',
   },
 } as const satisfies Record<string, StateBranch>;
@@ -235,8 +238,13 @@ function repoSlug(deps: Deps): string {
 
 /**
  * The newest commit on main whose tree still has public/_hourly/<marker>:
- * the commit that last touched the file if it still exists there, else that
- * commit's first parent (the file was deleted by it — ADR-0005's own PR).
+ * main's tip while the file is still there (before ADR-0005's PR is merged),
+ * else the first parent of the commit that deleted it (ADR-0005's own PR,
+ * which removes every file of every branch in one commit). Not the commit
+ * that last touched the marker while it exists: a branch's other files can
+ * change without it (a run that only posts to the Spanish channel rewrites
+ * telegram-sent-es.json, not telegram-sent.json), and seeding from there
+ * would bring back an older sent log and re-post.
  * null when main never had the file (a fresh fork: start empty).
  */
 export async function findSeed(deps: Deps, name: StateName): Promise<string | null> {
@@ -253,7 +261,11 @@ export async function findSeed(deps: Deps, name: StateName): Promise<string | nu
   const last = commits[0];
   if (!last) return null;
   const sha = fetchCommit(deps, last.sha);
-  if (gitStatus(deps, ['cat-file', '-e', `${sha}:${marker}`]).status === 0) return sha;
+  const has = (rev: string) => gitStatus(deps, ['cat-file', '-e', `${rev}:${marker}`]).status === 0;
+  if (has(sha)) {
+    const tip = fetchCommit(deps, `refs/heads/${MAIN_BRANCH}`);
+    return has(tip) ? tip : sha;
+  }
   const parent = last.parents?.[0]?.sha;
   if (!parent) return null;
   return fetchCommit(deps, parent);

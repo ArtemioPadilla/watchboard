@@ -1,10 +1,17 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { alertAndRecord, postTelegram, sendOpsAlert, makeBlueskyPoster, buildPublicAlert, sameStoryPool } from './hourly-light-scan';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import {
+  alertAndRecord, postTelegram, sendOpsAlert, makeBlueskyPoster, buildPublicAlert, sameStoryPool,
+  loadAlertContext, fetchCardThumb, BSKY_BLOB_MAX_BYTES, alertRoute, alertLimits,
+} from './hourly-light-scan';
 
 const empty = () => ({ seen: [], alerted: [], telegramFailed: [] }) as never;
 const cand = {
   title: 't', url: 'u', score: 0.9, tracker: 'gaza-war', topicKey: 'k',
-  telegramText: 'text', bluesky: { text: 'text', facets: [], langs: ['en'] },
+  telegramText: 'text', bluesky: { text: 'text', facets: [], langs: ['en'] }, lang: 'en' as const,
 };
 const env = { TELEGRAM_BOT_TOKEN: 'tok', TELEGRAM_CHAT_ID: '@public' };
 const json = (status: number, body: unknown) =>
@@ -243,6 +250,23 @@ describe('Bluesky copy of the alert (P-10)', () => {
     const body = JSON.parse((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
     expect(body).toMatchObject({ chat_id: '@public', text: '⚠️ label\nheadline' });
   });
+
+  it('postTelegram sends HTML with the link preview pinned to the tracker page', async () => {
+    const fetchImpl = vi.fn(async () => json(200, { ok: true, result: { message_id: 7 } }));
+    await postTelegram('<b>h</b>', { env, fetchImpl: fetchImpl as never, previewUrl: 'https://watchboard.dev/ukraine/' });
+    const body = JSON.parse((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    expect(body).toEqual({
+      chat_id: '@public', text: '<b>h</b>', parse_mode: 'HTML',
+      link_preview_options: { url: 'https://watchboard.dev/ukraine/', prefer_large_media: true },
+    });
+  });
+
+  it('alertAndRecord hands the alert to the Telegram poster, for its preview URL', async () => {
+    const post = vi.fn(async () => 'sent' as const);
+    const a = { ...cand, telegramPreviewUrl: 'https://watchboard.dev/gaza-war/' };
+    await alertAndRecord(empty(), a, { post, save: () => {} });
+    expect(post).toHaveBeenCalledWith('text', a);
+  });
 });
 
 describe('makeBlueskyPoster', () => {
@@ -303,6 +327,60 @@ describe('makeBlueskyPoster', () => {
     expect(new Set(k.calls.creates).size).toBe(1);
   });
 
+  const card = {
+    uri: 'https://watchboard.dev/ukraine/?utm_source=bluesky&utm_medium=alert',
+    title: 'Ukraine History Tracker · Watchboard',
+    description: 'Intelligence dashboard.',
+    thumbUrl: 'https://watchboard.dev/og/ukraine.png',
+  };
+  it('posts the tracker as a link card, its image uploaded once even when the post is retried', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const k = fakeClient(1, false);
+    const uploads: string[] = [];
+    const records: Record<string, unknown>[] = [];
+    const login = async () => {
+      const c = await k.login();
+      return {
+        ...c,
+        createRecord: async (i: { repo: string; collection: string; rkey: string; record: Record<string, unknown> }) => { records.push(i.record); return c.createRecord(i); },
+        uploadBlob: async (_d: Uint8Array, mime: string) => { uploads.push(mime); return { ref: 'blob1', mimeType: mime }; },
+      };
+    };
+    const fetchThumb = vi.fn(async () => ({ data: new Uint8Array([1, 2, 3]), mime: 'image/jpeg' }));
+    const post = makeBlueskyPoster({ env: creds, login, fetchThumb, sleep: async () => {} });
+    expect((await post({ ...rec, card })).outcome).toBe('sent');
+    expect(fetchThumb).toHaveBeenCalledTimes(1);
+    expect(uploads).toEqual(['image/jpeg']);
+    expect(k.calls.creates).toHaveLength(2);
+    expect(new Set(k.calls.creates).size).toBe(1);
+    for (const r of records) {
+      expect(r).not.toHaveProperty('card');
+      expect(r.embed).toEqual({
+        $type: 'app.bsky.embed.external',
+        external: { uri: card.uri, title: card.title, description: card.description, thumb: { ref: 'blob1', mimeType: 'image/jpeg' } },
+      });
+    }
+  });
+
+  it('an image that cannot be uploaded leaves a card without it, never a failed post', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const k = fakeClient();
+    const records: Record<string, unknown>[] = [];
+    const login = async () => {
+      const c = await k.login();
+      return {
+        ...c,
+        createRecord: async (i: { repo: string; collection: string; rkey: string; record: Record<string, unknown> }) => { records.push(i.record); return c.createRecord(i); },
+        uploadBlob: async () => { throw new Error('BlobTooLarge'); },
+      };
+    };
+    const post = makeBlueskyPoster({ env: creds, login, fetchThumb: async () => ({ data: new Uint8Array([1]), mime: 'image/png' }) });
+    expect((await post({ ...rec, card })).outcome).toBe('sent');
+    expect(records[0].embed).toEqual({ $type: 'app.bsky.embed.external', external: { uri: card.uri, title: card.title, description: card.description } });
+  });
+
   it('a failed login is reported as failed, not thrown', async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     const post = makeBlueskyPoster({ env: creds, login: async () => { throw new Error('AuthenticationRequired'); } });
@@ -314,11 +392,25 @@ describe('buildPublicAlert + sameStoryPool (C-05)', () => {
   it('formats both channels from one candidate, without slug label or score', () => {
     const a = buildPublicAlert(
       { title: 'Israel strikes Beirut suburb - Reuters', url: 'https://news.google.com/rss/articles/abc', source: 'google-news-en', sourceTier: 2 },
-      { score: 0.95, tracker: 'israel-lebanon', trackerName: 'Israel–Lebanon', topicKey: 'k', sources: 2 },
+      {
+        score: 0.95, tracker: 'israel-lebanon', topicKey: 'k', sources: 2,
+        info: { name: 'Israel–Lebanon Tracker', shortName: 'Israel–Lebanon', icon: '🇱🇧' },
+        context: { kind: 'event', date: '2026-12-07', title: 'Israeli strike hits Dahiyeh building' },
+        now: new Date('2026-12-08T12:00:00Z'),
+      },
     );
-    expect(a.telegramText.split('\n')[0]).toBe('⚠️ Unverified automated alert · Reuters via Google News · tier 4 (low confidence) · 2 sources');
+    expect(a.telegramText.split('\n')).toEqual([
+      '<b>🇱🇧 Israel strikes Beirut suburb</b>',
+      '',
+      'Previously on the tracker (Dec 7): Israeli strike hits Dahiyeh building',
+      '<a href="https://watchboard.dev/israel-lebanon/?utm_source=telegram&amp;utm_medium=alert">Israel–Lebanon tracker on Watchboard</a>',
+      '',
+      '<i>Automated alert, not yet verified · Reuters via Google News (tier 4) · 2 sources · <a href="https://news.google.com/rss/articles/abc">source</a></i>',
+    ]);
+    expect(a.telegramPreviewUrl).toBe('https://watchboard.dev/israel-lebanon/?utm_source=telegram&utm_medium=alert');
     expect(a.telegramText).not.toContain('0.95');
     expect(a.bluesky.langs).toEqual(['en']);
+    expect(a.bluesky.card?.thumbUrl).toBe('https://watchboard.dev/og/israel-lebanon.png');
   });
 
   it('collects same-story items published in the last 24 h, the candidate first', () => {
@@ -331,5 +423,181 @@ describe('buildPublicAlert + sameStoryPool (C-05)', () => {
       cand,
     ];
     expect(sameStoryPool(cand, pool, now).map((c) => c.url)).toEqual(['a', 'b']);
+  });
+});
+
+describe('loadAlertContext: reads the matched tracker\'s own files', () => {
+  const now = new Date('2026-12-15T12:00:00Z');
+  const setup = (files: Record<string, unknown>) => {
+    const root = mkdtempSync(join(tmpdir(), 'alert-ctx-'));
+    for (const [rel, body] of Object.entries(files)) {
+      const p = join(root, 'yemen-conflict', 'data', rel);
+      mkdirSync(join(p, '..'), { recursive: true });
+      writeFileSync(p, typeof body === 'string' ? body : JSON.stringify(body));
+    }
+    return root;
+  };
+  const info = { name: 'Yemen Conflict Tracker', shortName: 'Yemen Conflict' };
+
+  it('a KPI that shares a word with the headline', () => {
+    const root = setup({
+      'kpis.json': [{ id: 'k', label: 'Civilians Killed in Saudi Strikes', value: '1,240', lastUpdated: '2026-12-12', contested: false }],
+      'events/2026-12-14.json': [{ title: 'Houthi drone downed near Riyadh' }],
+    });
+    expect(loadAlertContext('yemen-conflict', 'Saudi strike on Hodeidah hospital kills seven reut.rs/4fy', info, { trackersDir: root, now }))
+      .toEqual({ kind: 'kpi', label: 'Civilians Killed in Saudi Strikes', value: '1,240', asOf: '2026-12-12', contested: false });
+  });
+
+  it('otherwise the newest event that is not this same story', () => {
+    const root = setup({
+      'kpis.json': [],
+      'events/2026-12-13.json': [{ title: 'Houthi drone downed near Riyadh' }],
+      'events/2026-12-14.json': [{ title: 'Houthis claim attacks on Jeddah port and Saudi oil pipeline' }],
+    });
+    expect(loadAlertContext('yemen-conflict', "Yemen's Houthis claim attacks on Jeddah port, Saudi oil pipeline reut.rs/3Y6WuKR", info, { trackersDir: root, now }))
+      .toEqual({ kind: 'event', date: '2026-12-13', title: 'Houthi drone downed near Riyadh' });
+  });
+
+  it('missing or broken files mean no context, never a thrown alert', () => {
+    const root = setup({ 'kpis.json': '{not json', 'events/2026-12-14.json': '[' });
+    expect(loadAlertContext('yemen-conflict', 'Anything at all happens', info, { trackersDir: root, now })).toBeUndefined();
+    expect(loadAlertContext('no-such-tracker', 'Anything', undefined, { trackersDir: root, now })).toBeUndefined();
+  });
+});
+
+describe('fetchCardThumb', () => {
+  it('re-encodes an OG PNG over Bluesky\'s 1 MB blob limit as a JPEG under it', async () => {
+    const { default: sharp } = await import('sharp');
+    // Random noise does not compress: a PNG over the limit, like ukraine.png (1,000,282 bytes).
+    const w = 1200, h = 630;
+    const noise = Buffer.alloc(w * h * 3);
+    for (let i = 0; i < noise.length; i++) noise[i] = (i * 2654435761) >>> 24;
+    const png = await sharp(noise, { raw: { width: w, height: h, channels: 3 } }).png({ compressionLevel: 0 }).toBuffer();
+    expect(png.length).toBeGreaterThan(BSKY_BLOB_MAX_BYTES);
+    const fetchImpl = async () => new Response(png, { status: 200, headers: { 'content-type': 'image/png' } });
+    const out = await fetchCardThumb('https://watchboard.dev/og/ukraine.png', fetchImpl as never);
+    expect(out?.mime).toBe('image/jpeg');
+    expect(out!.data.length).toBeLessThanOrEqual(BSKY_BLOB_MAX_BYTES);
+  });
+
+  it('null for a page that is not an image', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const fetchImpl = async () => new Response('<html>', { status: 200, headers: { 'content-type': 'text/html' } });
+    expect(await fetchCardThumb('https://watchboard.dev/og/x.png', fetchImpl as never)).toBeNull();
+  });
+});
+
+// ── Spanish channels (2026-12-15) ───────────────────────────────────────────
+
+describe('alert language routing: never across languages', () => {
+  const es = { TELEGRAM_BOT_TOKEN: 'tok', TELEGRAM_CHAT_ID: '@public', TELEGRAM_CHANNEL_ID: '@public', TELEGRAM_CHANNEL_ID_ES: '@publico' };
+
+  it('English goes to the English channel; Spanish only to the Spanish one', () => {
+    expect(alertRoute('en', es)).toEqual({ ok: true });
+    expect(alertRoute('es', es)).toEqual({ ok: true, chatId: '@publico' });
+  });
+
+  it('without TELEGRAM_CHANNEL_ID_ES a Spanish alert goes nowhere (not to the English channel)', () => {
+    const r = alertRoute('es', { TELEGRAM_BOT_TOKEN: 'tok', TELEGRAM_CHAT_ID: '@public' });
+    expect(r.ok).toBe(false);
+    expect(!r.ok && r.reason).toMatch(/TELEGRAM_CHANNEL_ID_ES not set/);
+  });
+
+  it('refuses a Spanish channel that is the English channel or the ops chat', () => {
+    expect(alertRoute('es', { ...es, TELEGRAM_CHANNEL_ID_ES: '@public' }).ok).toBe(false);
+    expect(alertRoute('es', { ...es, TELEGRAM_ALERT_CHAT_ID: '-100ops', TELEGRAM_CHANNEL_ID_ES: '-100ops' }).ok).toBe(false);
+  });
+
+  it('postTelegram sends to the chat it is given, not the English one', async () => {
+    const fetchImpl = vi.fn(async () => json(200, { ok: true, result: { message_id: 7 } }));
+    expect(await postTelegram('hola', { env, fetchImpl, chatId: '@publico' })).toBe('sent');
+    expect(JSON.parse((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].body as string).chat_id).toBe('@publico');
+  });
+
+  it('buildPublicAlert: a Spanish headline is a Spanish alert, an English one an English alert', () => {
+    const esAlert = buildPublicAlert(
+      { title: 'Sheinbaum anuncia reforma tras la elección judicial - El Universal', url: 'https://www.eluniversal.com.mx/nacion/x', source: 'google-news-mx' },
+      { score: 0.9, tracker: 'sheinbaum-presidency', topicKey: 'k' },
+    );
+    expect(esAlert.lang).toBe('es');
+    expect(esAlert.bluesky.langs).toEqual(['es']);
+    expect(esAlert.telegramText).toContain('Alerta automática, sin verificar');
+    const enAlert = buildPublicAlert(
+      { title: 'Iran fires missiles at US base in Qatar', url: 'https://www.reuters.com/world/x' },
+      { score: 0.9, tracker: 'iran-conflict', topicKey: 'k' },
+    );
+    expect(enAlert.lang).toBe('en');
+    expect(enAlert.bluesky.langs).toEqual(['en']);
+    expect(enAlert.telegramText).not.toMatch(/Alerta|fuente/);
+  });
+
+  it('records a Spanish alert as lang es in state.alerted', async () => {
+    const state = empty() as { alerted: unknown[] };
+    await alertAndRecord(state as never, { ...cand, lang: 'es' }, { post: async () => 'sent', save: () => {}, now: () => new Date('2026-12-15T10:00:00Z') });
+    expect(state.alerted).toEqual([{ tracker: 'gaza-war', topicKey: 'k', ts: '2026-12-15T10:00:00.000Z', lang: 'es' }]);
+  });
+
+  it('cap and cooldown are counted per language channel', () => {
+    const now = new Date('2026-12-15T12:00:00Z');
+    const alerted = [
+      ...Array.from({ length: 6 }, (_, i) => ({ tracker: 'iran-conflict', topicKey: `en${i}`, ts: `2026-12-15T0${i}:00:00.000Z` })),
+      { tracker: 'mexico', topicKey: 'reforma judicial sheinbaum', ts: '2026-12-15T09:00:00.000Z', lang: 'es' as const },
+    ];
+    expect(alertLimits(alerted, 'en', 'iran-conflict', 'zzz', now).sentToday).toBe(6);
+    expect(alertLimits(alerted, 'es', 'mexico', 'zzz', now).sentToday).toBe(1);
+    // The same story in the other language's channel does not count as a repeat.
+    expect(alertLimits(alerted, 'es', 'mexico', 'reforma judicial sheinbaum', now).dupe).toBe(true);
+    expect(alertLimits(alerted, 'en', 'mexico', 'reforma judicial sheinbaum', now).dupe).toBe(false);
+  });
+
+  it('the Spanish Bluesky poster is a clean skip without its secrets, and never posts an English record', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const login = vi.fn();
+    const post = makeBlueskyPoster({ env: { BLUESKY_HANDLE: 'watchboard.bsky.social', BLUESKY_PASSWORD: 'pw' }, account: 'es', login });
+    expect(await post({ text: 'hola', facets: [], langs: ['es'] })).toEqual({ outcome: 'skipped' });
+    expect(login).not.toHaveBeenCalled();
+    expect(warn.mock.calls.flat().join(' ')).toMatch(/::warning::BLUESKY_HANDLE_ES\/BLUESKY_PASSWORD_ES not set/);
+
+    const login2 = vi.fn();
+    const both = { BLUESKY_HANDLE: 'en.bsky.social', BLUESKY_PASSWORD: 'pw', BLUESKY_HANDLE_ES: 'es.bsky.social', BLUESKY_PASSWORD_ES: 'pw2' };
+    expect(await makeBlueskyPoster({ env: both, account: 'es', login: login2 })({ text: 'hello', facets: [], langs: ['en'] })).toEqual({ outcome: 'skipped' });
+    expect(await makeBlueskyPoster({ env: both, account: 'en', login: login2 })({ text: 'hola', facets: [], langs: ['es'] })).toEqual({ outcome: 'skipped' });
+    expect(login2).not.toHaveBeenCalled();
+  });
+
+  it('the Spanish Bluesky poster logs in with the Spanish account, and refuses one equal to the English account', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const seen: string[] = [];
+    const client = {
+      did: 'did:plc:es',
+      async createRecord(i: { rkey: string }) { return { uri: `at://did:plc:es/app.bsky.feed.post/${i.rkey}`, cid: 'c' }; },
+      async getRecord() { throw new Error('nf'); },
+    };
+    const login = async (e: Record<string, string | undefined>, account: 'en' | 'es') => { seen.push(`${account}:${e.BLUESKY_HANDLE_ES}`); return client; };
+    const env2 = { BLUESKY_HANDLE: 'en.bsky.social', BLUESKY_PASSWORD: 'pw', BLUESKY_HANDLE_ES: 'es.bsky.social', BLUESKY_PASSWORD_ES: 'pw2' };
+    expect((await makeBlueskyPoster({ env: env2, account: 'es', login })({ text: 'hola', facets: [], langs: ['es'] })).outcome).toBe('sent');
+    expect(seen).toEqual(['es:es.bsky.social']);
+    const same = { ...env2, BLUESKY_HANDLE_ES: 'EN.bsky.social' };
+    expect(await makeBlueskyPoster({ env: same, account: 'es', login })({ text: 'hola', facets: [], langs: ['es'] })).toEqual({ outcome: 'skipped' });
+  });
+
+  it('a Spanish alert takes context only from a served Spanish KPI translation, never English events', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ls-es-'));
+    const t = join(dir, 'mexico');
+    mkdirSync(join(t, 'data', 'events'), { recursive: true });
+    mkdirSync(join(t, 'data-es'), { recursive: true });
+    const enKpis = JSON.stringify([{ id: 'approval', label: 'Presidential approval', value: '68%', lastUpdated: '2026-12-10' }]);
+    writeFileSync(join(t, 'data', 'kpis.json'), enKpis);
+    writeFileSync(join(t, 'data', 'events', '2026-12-14.json'), JSON.stringify([{ id: 'e1', title: 'Congress passes the judicial reform bill' }]));
+    writeFileSync(join(t, 'data-es', 'kpis.json'), JSON.stringify([{ id: 'approval', label: 'Aprobación presidencial', value: '68%', lastUpdated: '2026-12-10' }]));
+    const now = new Date('2026-12-15T00:00:00Z');
+    const title = 'Encuesta: aprobación presidencial de Sheinbaum sube a 70%';
+    // Not served (no hash record): no context at all, not the English event.
+    expect(loadAlertContext('mexico', title, undefined, { trackersDir: dir, now, lang: 'es' })).toBeUndefined();
+    const hash = createHash('sha256').update(enKpis).digest('hex');
+    writeFileSync(join(t, 'translation-hashes.json'), JSON.stringify({ version: 2, locales: { es: { hashes: { 'kpis.json': hash } } } }));
+    expect(loadAlertContext('mexico', title, undefined, { trackersDir: dir, now, lang: 'es' }))
+      .toEqual({ kind: 'kpi', label: 'Aprobación presidencial', value: '68%', asOf: '2026-12-10', contested: false });
   });
 });

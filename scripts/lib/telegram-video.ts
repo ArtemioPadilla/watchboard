@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { basename, dirname } from 'node:path';
 import { addLabelParagraph, disclosureLine } from '../../src/lib/ai-disclosure.js';
+import { RUNBOOK, SPANISH_SECRETS, spanishChannels, spanishTelegramProblem } from './spanish-channels.js';
 
 export interface PostedEntry { url: string; postedAt: string; uncertain?: true }
 export interface VideoRecordLike { date: string; posted: Record<string, PostedEntry>; [k: string]: unknown }
@@ -48,15 +49,17 @@ export async function postVideoOnce(deps: {
   recordPath: string; date: string; videoPath: string; caption: string; chatId: string; token: string;
   fetchFn?: typeof fetch; readFile?: (p: string) => Buffer; now?: () => Date;
   loadRecord?: (p: string) => VideoRecordLike | null; saveRecord?: (p: string, r: VideoRecordLike) => void;
+  /** Where the post is recorded: `telegram` (English channel) or `telegram-es` (Spanish channel). */
+  recordKey?: string;
 }): Promise<'skipped' | 'sent' | 'rejected' | 'unknown'> {
   const {
     recordPath, date, videoPath, caption, chatId, token,
     fetchFn = fetch, readFile = (p: string) => readFileSync(p), now = () => new Date(),
-    loadRecord = defaultLoad, saveRecord = defaultSave,
+    loadRecord = defaultLoad, saveRecord = defaultSave, recordKey = 'telegram',
   } = deps;
   const record: VideoRecordLike = loadRecord(recordPath) ?? { date, posted: {} };
   record.posted ??= {};
-  if (record.posted.telegram) return 'skipped';
+  if (record.posted[recordKey]) return 'skipped';
 
   const form = new FormData();
   form.append('chat_id', chatId);
@@ -73,7 +76,7 @@ export async function postVideoOnce(deps: {
     outcome = { status: 'unknown', reason: String(err) };
   }
   if (outcome.status === 'rejected') return 'rejected';
-  record.posted.telegram = outcome.status === 'sent'
+  record.posted[recordKey] = outcome.status === 'sent'
     ? { url: `telegram:message/${outcome.messageId}`, postedAt: now().toISOString() }
     : { url: 'telegram:unknown', postedAt: now().toISOString(), uncertain: true };
   saveRecord(recordPath, record);
@@ -91,8 +94,8 @@ const visible = (html: string) =>
  * the headlines in the caption and on screen are AI-written. If the label
  * pushes the caption past Telegram's limit, the hashtags go, never the label.
  */
-export function labelVideoCaption(caption: string): string {
-  const labelled = addLabelParagraph(caption, disclosureLine({ format: 'html' }));
+export function labelVideoCaption(caption: string, locale: 'en' | 'es' = 'en'): string {
+  const labelled = addLabelParagraph(caption, disclosureLine({ format: 'html', locale }));
   if (visible(labelled) <= VIDEO_CAPTION_LIMIT) return labelled;
   const paragraphs = labelled.split(/\n{2,}/);
   if (paragraphs.length > 1 && /^(?:#\S+\s*)+$/.test(paragraphs[paragraphs.length - 1].trim())) {
@@ -134,8 +137,16 @@ export async function runTelegramVideoPost(
   const video = args.find((a, i) => !a.startsWith('--') && !args[i - 1]?.startsWith('--'));
   const recordPath = flag('--record');
   const captionFile = flag('--caption-file');
+  // `--channel es`: the SEPARATE Spanish channel (TELEGRAM_CHANNEL_ID_ES),
+  // recorded as posted['telegram-es']; never the English channel.
+  const spanish = flag('--channel') === 'es';
   const token = env.TELEGRAM_BOT_TOKEN ?? '';
-  const chatId = env.TELEGRAM_CHANNEL_ID ?? '';
+  const chatId = spanish ? (spanishChannels(env).telegramChatId ?? '') : (env.TELEGRAM_CHANNEL_ID ?? '');
+  if (spanish && !chatId) {
+    log(`::warning::${SPANISH_SECRETS.telegram} not set — the Spanish video was not posted to the Spanish Telegram channel (setup: ${RUNBOOK})`);
+    return EXIT_OK;
+  }
+  if (spanish && spanishTelegramProblem(env)) { log(`::error::${spanishTelegramProblem(env)}`); return EXIT_REJECTED; }
   if (!token || !chatId) { log('Telegram secrets not configured — skipping'); return EXIT_OK; }
   if (!video || !recordPath) {
     log('::error::usage: telegram-video-post.ts <video> --record <path> [--caption-file <path>]');
@@ -145,12 +156,13 @@ export async function runTelegramVideoPost(
 
   try {
     const date = today();
-    const caption = labelVideoCaption(captionFile && fileExists(captionFile)
-      ? readText(captionFile)
-      : `Watchboard Daily Brief — ${date}\n\nwatchboard.dev\n\n#Watchboard`);
-    const r = await post({ recordPath, date, videoPath: video, caption, chatId, token });
-    if (r === 'skipped') log(`Telegram: already posted per ${recordPath} — skipping`);
-    if (r === 'sent') log('✅ Video posted to Telegram');
+    const fallback = spanish
+      ? `Resumen diario de Watchboard — ${date}\n\nwatchboard.dev/es\n\n#Watchboard`
+      : `Watchboard Daily Brief — ${date}\n\nwatchboard.dev\n\n#Watchboard`;
+    const caption = labelVideoCaption(captionFile && fileExists(captionFile) ? readText(captionFile) : fallback, spanish ? 'es' : 'en');
+    const r = await post({ recordPath, date, videoPath: video, caption, chatId, token, recordKey: spanish ? 'telegram-es' : 'telegram' });
+    if (r === 'skipped') log(`Telegram${spanish ? ' (es)' : ''}: already posted per ${recordPath} — skipping`);
+    if (r === 'sent') log(`✅ Video posted to Telegram${spanish ? ' (Spanish channel)' : ''}`);
     if (r === 'unknown') {
       log('::warning::Telegram video post outcome unknown — recorded as posted to avoid a duplicate; check the channel');
       alert(`⚠️ Daily video Telegram post outcome unknown (timeout/network/5xx) — recorded in ${recordPath} and NOT retried. Check the channel.`);

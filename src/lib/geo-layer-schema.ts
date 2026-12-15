@@ -66,7 +66,7 @@ export const GeoLayerSchema = z.object({
   features: z.array(GeoLayerFeatureSchema),
 }).superRefine((layer, ctx) => {
   if (layer._provenance.featureCount !== layer.features.length) {
-    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['_provenance', 'featureCount'], message: `featureCount ${layer._provenance.featureCount} != features.length ${layer.features.length}` });
+    ctx.addIssue({ code: 'custom', path: ['_provenance', 'featureCount'], message: `featureCount ${layer._provenance.featureCount} != features.length ${layer.features.length}` });
   }
 });
 export type GeoLayer = z.infer<typeof GeoLayerSchema>;

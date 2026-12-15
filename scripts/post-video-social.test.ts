@@ -1,13 +1,25 @@
 import { describe, it, expect } from 'vitest';
 import { disclosureLine, shortDisclosureLine } from '../src/lib/ai-disclosure';
+import { buildCaseLexicon } from './lib/video-caption';
+
+/**
+ * Casing evidence, as loadCaseLexicon would read it from the trackers' prose:
+ * common words appear lowercase mid-sentence, names capitalised.
+ */
+const lexicon = buildCaseLexicon([
+  'The strikes hit two towers in Riyadh on Sunday as the Saudi-led coalition said the war escalates.',
+  'Officials in Riyadh said a meeting would stress the need for continued efforts; the minister says more.',
+  'The regulator approves a vaccine for children, and another vaccine for adults.',
+]);
 import {
   buildCaptionEn,
   narratedName,
   spanishLines,
   buildCaptionEs,
   buildBlueskyPostText,
-  blueskyPlatformName,
   parseVideoArgs,
+  platformNamesFor,
+  withLinkFacet,
   type VideoMeta,
 } from './post-video-social';
 
@@ -41,68 +53,91 @@ describe('narratedName', () => {
 });
 
 /**
- * The Spanish cut (review 2026-12, V-04 + accesibilidad-traducciones.md T10):
- * the Spanish narration was synthesised every night and posted nowhere, and
- * the record's Spanish caption was the title and a link.
+ * Owner decision 2026-12-14: the social channels stay in English. The Spanish
+ * cut was posted to Bluesky as its own post (review 2026-12, V-04); it no
+ * longer is, and the script says so instead of posting it.
  */
-describe('the Spanish post', () => {
-  const meta: VideoMeta = {
-    date: '2026-12-07',
-    duration: 23,
-    videoPath: 'watchboard-2026-12-07-narrated-es.mp4',
-    trackers: [
-      { slug: 'ukraine-war', name: 'Ukraine', headline: 'Russia Hammers Kyiv', headlineEs: 'Rusia castiga Kiev' },
-      { slug: 'israel-palestine', name: 'Israel', headline: 'Herzog Taps Eisenkot' },
-      { slug: 'measles', name: 'Measles', headline: 'CDC counts 6,943 cases', headlineEs: '   ' },
-    ],
-  };
-
-  it('uses only real Spanish headlines, never the English fallback', () => {
-    expect(spanishLines(meta)).toEqual([{ name: 'Ukraine', headline: 'Rusia castiga Kiev' }]);
-  });
-
-  it('the Spanish caption carries the Spanish headlines', () => {
-    const cap = buildCaptionEs(meta, 'conflict');
-    expect(cap).toContain('Rusia castiga Kiev');
-    expect(cap).not.toContain('Herzog');
-    expect(cap).toBe(`Resumen Diario Watchboard — 2026-12-07\n\nRusia castiga Kiev\n\nhttps://watchboard.dev\n\n${disclosureLine({ locale: 'es' })}`);
-    expect(buildCaptionEs({ ...meta, trackers: [] }, 'progress')).toBe(`\uD83C\uDF31 Resumen de Progreso Watchboard — 2026-12-07\n\nhttps://watchboard.dev\n\n${disclosureLine({ locale: 'es' })}`);
-  });
-
-  it('the Bluesky text is Spanish in the Spanish post and unchanged in the English one', () => {
-    const es = buildBlueskyPostText(meta, 'es');
-    expect(es).toContain('• Ukraine: Rusia castiga Kiev');
-    expect(es).not.toContain('Russia Hammers Kyiv');
-    expect(es).not.toContain('Herzog');
-    const en = buildBlueskyPostText(meta);
-    expect(en).toContain('• Ukraine: Russia Hammers Kyiv');
-    expect(en).toContain('• Israel: Herzog Taps Eisenkot');
-  });
-
-  it('records the Spanish post under its own key, so a re-run skips only what went out', () => {
-    expect(blueskyPlatformName('en')).toBe('bluesky');
-    expect(blueskyPlatformName('es')).toBe('bluesky-es');
-  });
-
-  it('takes --lang without mistaking its value for the video path', () => {
-    expect(parseVideoArgs(['--lang', 'es', 'v.mp4'])).toEqual({ videoPath: 'v.mp4', dryRun: false, lang: 'es' });
+describe('one language per run', () => {
+  it('takes the video path and --dry-run; en by default, es for the Spanish account only, nothing else', () => {
     expect(parseVideoArgs(['v.mp4', '--dry-run'])).toEqual({ videoPath: 'v.mp4', dryRun: true, lang: 'en' });
-    expect(() => parseVideoArgs(['v.mp4', '--lang', 'pt'])).toThrow(/en\|es/);
+    expect(parseVideoArgs(['--lang', 'en', 'v.mp4'])).toEqual({ videoPath: 'v.mp4', dryRun: false, lang: 'en' });
+    expect(parseVideoArgs(['v-es.mp4', '--lang', 'es'])).toEqual({ videoPath: 'v-es.mp4', dryRun: false, lang: 'es' });
+    expect(() => parseVideoArgs(['--lang', 'fr', 'v.mp4'])).toThrow(/--lang fr/);
+  });
+
+  it('a Spanish run posts only to the Spanish Bluesky account; an English run never to it', () => {
+    expect(platformNamesFor('es')).toEqual(['bluesky-es']);
+    expect(platformNamesFor('en')).not.toContain('bluesky-es');
+  });
+
+  it('keeps the Spanish caption in the record only, from real Spanish headlines', () => {
+    const meta: VideoMeta = {
+      date: '2026-12-07',
+      duration: 23,
+      videoPath: 'watchboard-2026-12-07-narrated-en.mp4',
+      trackers: [
+        { slug: 'ukraine-war', name: 'Ukraine', headline: 'Russia Hammers Kyiv', headlineEs: 'Rusia castiga Kiev' },
+        { slug: 'israel-palestine', name: 'Israel', headline: 'Herzog Taps Eisenkot' },
+      ],
+    };
+    expect(spanishLines(meta)).toEqual([{ name: 'Ukraine', headline: 'Rusia castiga Kiev' }]);
+    expect(buildCaptionEs(meta, 'conflict')).toBe(`Resumen Diario Watchboard — 2026-12-07\n\nRusia castiga Kiev\n\nhttps://watchboard.dev\n\n${disclosureLine({ locale: 'es' })}`);
   });
 });
 
-/** E6-01: every video caption and post says the headlines are AI-written. */
-describe('the AI label on the video posts', () => {
+/**
+ * Audit 2026-12-14, item 2: the Bluesky text listed every headline in full
+ * and cut the last one at 300 graphemes — "• Iran His…", "Hegseth Impeachm…".
+ */
+describe('the Bluesky video post', () => {
+  // The 2026-12-14 brief, as breaking.json had it.
+  const dec14: VideoMeta = {
+    date: '2026-12-14',
+    duration: 23,
+    videoPath: 'watchboard-2026-12-14-narrated-en.mp4',
+    trackers: [
+      { slug: 'saudi-arabia', name: 'Saudi Arabia', headline: "Houthi Strikes Hit Riyadh's Faisaliah and Kingdom Towers as Saudi-Led Coalition Escalates" },
+      { slug: 'mecca-defense-pact', name: 'Mecca Pact', headline: 'Mecca Alliance Meeting Stresses Need for Continued Joint Efforts, Saudi Minister Says' },
+      { slug: 'iran', name: 'Iran', headline: 'Iran Sets Red Lines for US Talks: Sanctions Relief First, Enriched Uranium Stays' },
+    ],
+  };
+  const graphemes = (s: string) => [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(s)].length;
+
+  it('is one sentence with the lead headline, the others by name, and no cut word', () => {
+    const text = buildBlueskyPostText(dec14, 'conflict', lexicon);
+    expect(text.split('\n')[0]).toBe("\uD83D\uDCCA Today's brief: Houthi strikes hit Riyadh's Faisaliah and Kingdom towers as Saudi-led coalition escalates. Also: Mecca Pact and Iran.");
+    expect(text).not.toContain('\u2026');
+    expect(text).toContain('watchboard.dev/saudi-arabia/');
+    expect(text.endsWith(shortDisclosureLine({ locale: 'en' }))).toBe(true);
+    expect(graphemes(text)).toBeLessThanOrEqual(300);
+  });
+
+  it('says progress in the progress brief', () => {
+    expect(buildBlueskyPostText(dec14, 'progress')).toMatch(/^\uD83C\uDF31 Today's progress brief: /);
+  });
+
+  it('keeps the short AI label and the 300-grapheme limit on a long day', () => {
+    const meta: VideoMeta = {
+      ...dec14,
+      trackers: Array.from({ length: 6 }, (_, i) => ({
+        slug: `t${i}`, name: `Tracker number ${i}`, headline: `A long headline about something that happened today in a place far away, number ${i}`,
+      })),
+    };
+    const text = buildBlueskyPostText(meta, 'conflict');
+    expect(text.endsWith(shortDisclosureLine({ locale: 'en' }))).toBe(true);
+    expect(graphemes(text)).toBeLessThanOrEqual(300);
+    expect(text).not.toContain('\u2026');
+  });
+});
+
+/** E6-01: every video caption says the headlines are AI-written. */
+describe('the AI label on the video captions', () => {
   const meta: VideoMeta = {
     date: '2026-12-08',
     duration: 23,
     videoPath: 'watchboard-2026-12-08-narrated-en.mp4',
-    trackers: Array.from({ length: 6 }, (_, i) => ({
-      slug: `t${i}`, name: `Tracker number ${i}`, headline: `A long headline about something that happened today, number ${i}`,
-      headlineEs: `Un titular largo sobre algo que pasó hoy, número ${i}`,
-    })),
+    trackers: [{ slug: 't0', name: 'Tracker', headline: 'FDA Approves New Vaccine For Children' }],
   };
-  const graphemes = (s: string) => [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(s)].length;
 
   it('ends both captions (record, Instagram, Facebook, YouTube) with the label and methodology link', () => {
     for (const type of ['conflict', 'progress'] as const) {
@@ -112,11 +147,28 @@ describe('the AI label on the video posts', () => {
     expect(buildCaptionEn(meta, 'conflict')).toContain('https://watchboard.dev/methodology/');
   });
 
-  it('keeps the short label on Bluesky even when headlines fill the post', () => {
-    for (const lang of ['en', 'es'] as const) {
-      const text = buildBlueskyPostText(meta, lang);
-      expect(text.endsWith(shortDisclosureLine({ locale: lang }))).toBe(true);
-      expect(graphemes(text)).toBeLessThanOrEqual(300);
-    }
+  it('puts the headlines in sentence case', () => {
+    expect(buildCaptionEn(meta, 'conflict', lexicon)).toContain('FDA approves new vaccine for children');
+  });
+});
+
+describe('withLinkFacet', () => {
+  const text = 'Brief.\n\nwatchboard.dev/iran/events/\u2026\nAI label';
+  const link = { display: 'watchboard.dev/iran/events/\u2026', url: 'https://watchboard.dev/iran/events/2026-12-14-x/' };
+  const at = new TextEncoder().encode('Brief.\n\n').length;
+  const end = at + new TextEncoder().encode(link.display).length;
+
+  it('replaces the facet detection put over the shown link and keeps the others', () => {
+    const detected = [
+      { index: { byteStart: 0, byteEnd: 5 }, features: [{ $type: 'app.bsky.richtext.facet#tag', tag: 'x' }] },
+      { index: { byteStart: at, byteEnd: end - 3 }, features: [{ $type: 'app.bsky.richtext.facet#link', uri: 'https://watchboard.dev/iran/events/' }] },
+    ] as never;
+    const out = withLinkFacet(text, detected, link)!;
+    expect(out).toHaveLength(2);
+    expect(out[1]).toEqual({ index: { byteStart: at, byteEnd: end }, features: [{ $type: 'app.bsky.richtext.facet#link', uri: link.url }] });
+  });
+
+  it('leaves the facets alone when there is no link to place', () => {
+    expect(withLinkFacet(text, undefined, null)).toBeUndefined();
   });
 });

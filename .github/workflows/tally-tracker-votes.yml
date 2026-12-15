@@ -7,6 +7,9 @@ on:
   workflow_dispatch:
   issues:
     types: [opened, labeled, unlabeled, edited, deleted, reopened, closed]
+  # A "+1" comment is a vote; count it without waiting for the daily run.
+  issue_comment:
+    types: [created, edited, deleted]
 
 permissions:
   contents: write
@@ -21,8 +24,17 @@ concurrency:
 
 jobs:
   tally:
+    # Issue and comment events only for vote issues (T-d): any issue in the
+    # repo used to start a run (62 runs on 2026-08-20). A vote is recognised
+    # by its `vote-slug:` line, because visitors' issues arrive without the
+    # label (T-b, scripts/lib/vote-tally.ts).
+    if: >-
+      (github.event_name != 'issues' && github.event_name != 'issue_comment')
+      || contains(github.event.issue.labels.*.name, 'tracker-vote')
+      || github.event.label.name == 'tracker-vote'
+      || contains(github.event.issue.body, 'vote-slug:')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -31,84 +43,20 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: '22'
+          cache: npm
 
+      - run: npm ci
+
+      # Counts every issue with a `vote-slug: <candidate>` line, labelled or
+      # not, then adds the tracker-vote label to the ones a visitor opened
+      # without it. Writes tally.json only when a count changed, so a quiet
+      # day commits nothing (T-d). An API error fails the run and writes
+      # nothing, instead of publishing a lower count.
       - name: Compute tally
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VOTE_THRESHOLD: '10'
-        run: |
-          set -e
-          mkdir -p public/_tracker-votes
-          # Fetch all open + closed issues with the tracker-vote label.
-          # The vote-slug marker is in the issue body as: <!-- vote-slug: <slug> -->
-          # Each unique author across (issue body) ∪ (issue comments containing "+1") = 1 vote.
-          # +1 reactions on the issue itself also count.
-          ISSUES_JSON=$(gh api -X GET "repos/${GITHUB_REPOSITORY}/issues" \
-            -F labels=tracker-vote -F state=all -F per_page=100 \
-            --paginate --jq '[.[] | select(.pull_request | not) | {number, body, user: .user.login, reactions, comments_url}]')
-
-          echo "$ISSUES_JSON" > /tmp/issues.json
-
-          node <<'NODE'
-          const fs = require('fs');
-          const { execSync } = require('child_process');
-          const issues = JSON.parse(fs.readFileSync('/tmp/issues.json', 'utf8'));
-
-          // slug -> Set of voter logins
-          const voters = new Map();
-
-          for (const issue of issues) {
-            const m = (issue.body || '').match(/vote-slug:\s*([a-z0-9-]+)/i);
-            if (!m) continue;
-            const slug = m[1].toLowerCase();
-            if (!voters.has(slug)) voters.set(slug, new Set());
-            // Issue author counts as 1 vote
-            voters.get(slug).add(issue.user);
-
-            // +1 reactions on the issue
-            try {
-              const reacts = execSync(`gh api repos/${process.env.GITHUB_REPOSITORY}/issues/${issue.number}/reactions --jq '[.[] | select(.content == "+1") | .user.login]'`, { encoding: 'utf8' });
-              JSON.parse(reacts).forEach(login => voters.get(slug).add(login));
-            } catch (e) { /* swallow */ }
-
-            // Comments with "+1" (text or reaction)
-            try {
-              const comments = execSync(`gh api repos/${process.env.GITHUB_REPOSITORY}/issues/${issue.number}/comments --jq '[.[] | {body, user: .user.login}]'`, { encoding: 'utf8' });
-              const parsed = JSON.parse(comments);
-              for (const c of parsed) {
-                if (/(?:^|\s)\+1(?:\s|$)|👍/.test(c.body || '')) {
-                  voters.get(slug).add(c.user);
-                }
-              }
-            } catch (e) { /* swallow */ }
-          }
-
-          const candidates = Array.from(voters.entries())
-            .map(([slug, set]) => ({ slug, votes: set.size, voters: Array.from(set).sort() }))
-            .sort((a, b) => b.votes - a.votes);
-
-          const totalVotes = candidates.reduce((s, c) => s + c.votes, 0);
-
-          const threshold = Number(process.env.VOTE_THRESHOLD) || 10;
-          const out = {
-            lastUpdated: new Date().toISOString(),
-            totalVotes,
-            threshold,
-            candidates,
-          };
-
-          fs.mkdirSync('public/_tracker-votes', { recursive: true });
-          fs.writeFileSync('public/_tracker-votes/tally.json', JSON.stringify(out, null, 2) + '\n');
-          console.log(`Tallied ${candidates.length} candidates, ${totalVotes} total voter-slug pairs (threshold=${threshold})`);
-          for (const c of candidates) {
-            const flag = c.votes >= threshold ? ' [READY]' : '';
-            console.log(`  ${c.slug}: ${c.votes}${flag}`);
-          }
-
-          // Emit graduates list for the next step
-          const graduates = candidates.filter(c => c.votes >= threshold);
-          fs.writeFileSync('/tmp/graduates.json', JSON.stringify(graduates));
-          NODE
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GRADUATES_OUT: /tmp/graduates.json
+        run: npx tsx scripts/tally-tracker-votes.ts
 
       - name: Open graduation issues for first-time threshold crossers
         env:

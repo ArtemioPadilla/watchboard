@@ -5,7 +5,12 @@ name: Daily Metrics (latency, audience, GitHub traffic)
 #   public/_metrics/github-traffic.json  GitHub's 14-day traffic, archived for good
 #   public/_metrics/audience.json        daily audience series + totals
 #   public/_social/history.json          utmClicks, only when PostHog is configured
-# /metrics/ fetches the first three at runtime, so no deploy is needed.
+#   public/_metrics/social-engagement.json  posts and interactions per channel ×
+#                                        kind of post × ISO week; on Mondays a
+#                                        summary of last week goes to the PRIVATE
+#                                        ops chat (owner decision 2026-12-15:
+#                                        measure each kind weekly and iterate)
+# /metrics/ fetches the metrics files at runtime, so no deploy is needed.
 #
 # Every source that needs a credential the repo does not have yet is a warning
 # and a null, never a 0 (docs/runbooks/secrets-and-variables.md lists them).
@@ -15,7 +20,12 @@ name: Daily Metrics (latency, audience, GitHub traffic)
 on:
   schedule:
     - cron: '41 5 * * *'   # 05:41 UTC: off the minute-0 rush, before the 06:00 canary
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      weekly_summary:
+        description: 'Send the weekly social summary to the private ops chat even if today is not Monday'
+        type: boolean
+        default: false
 
 concurrency:
   group: metrics-daily
@@ -78,14 +88,30 @@ jobs:
           POSTHOG_API_HOST: ${{ vars.POSTHOG_API_HOST }}
         run: npx tsx scripts/metrics/audience.ts utm
 
-      # triage-log.json and state.json (alerted) are on state/light-scan, not
-      # main (ADR-0005). Gitignored, so the metrics commit never picks them up.
-      - name: Pull light-scan state
+      # The scan state is not on main (ADR-0005): triage-log.json (light-scan
+      # alerts) and state.json (alerted) are on state/light-scan,
+      # telegram-sent.json on state/telegram. Both the engagement count and
+      # the latency ledger read them. Gitignored, so the metrics commit never
+      # picks them up. Optional: a failed pull is a warning, and the readers
+      # treat a missing file as "not recorded".
+      - name: Pull scan state
         continue-on-error: true
         timeout-minutes: 2
         env:
           GH_TOKEN: ${{ github.token }}
-        run: npx tsx scripts/ci/state-branch.ts pull light-scan --optional
+        run: npx tsx scripts/ci/state-branch.ts pull light-scan telegram --optional
+
+      # After the audience step: Telegram members are read from audience.json.
+      # The Bluesky feed is public (no key). A failed fetch is a warning and
+      # leaves yesterday's file in place; the script never writes an empty one.
+      - name: Social engagement by kind of post
+        id: engagement
+        continue-on-error: true
+        env:
+          POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}
+          POSTHOG_PROJECT_ID: ${{ vars.POSTHOG_PROJECT_ID }}
+          POSTHOG_API_HOST: ${{ vars.POSTHOG_API_HOST }}
+        run: npx tsx scripts/metrics/social-engagement.ts collect
 
       - name: Latency ledger
         id: latency
@@ -109,7 +135,7 @@ jobs:
           # One path at a time: a single missing pathspec makes `git add a b c`
           # stage nothing at all (silent-failure-patterns.md), and
           # github-traffic.json does not exist until TRAFFIC_TOKEN does.
-          for f in public/_metrics/latency.json public/_metrics/audience.json public/_metrics/github-traffic.json public/_social/history.json; do
+          for f in public/_metrics/latency.json public/_metrics/audience.json public/_metrics/github-traffic.json public/_metrics/social-engagement.json public/_social/history.json; do
             [ -f "$f" ] && git add -- "$f"
           done
           # Verify the artefact, not the exit code: say what is actually staged.
@@ -118,17 +144,40 @@ jobs:
             echo "::warning::No metrics changed — every collector failed or had nothing new"
             exit 0
           fi
-          git commit -q -m "chore(metrics): daily latency + audience $(date -u +%Y-%m-%d)"
+          git commit -q -m "chore(metrics): daily latency + audience + social engagement $(date -u +%Y-%m-%d)"
           # --resolve with no tracker owned: public/_metrics/* takes this job's
           # copy, history.json keeps main's (the posters' record wins; utmClicks
           # is refilled tomorrow), any other conflict fails loudly.
           bash scripts/ci/push-state.sh metrics-daily 5 --resolve no-tracker-owned
 
+      # Monday's note on last week, per kind of post: posts, interactions/post
+      # against the week before, best and worst post. PRIVATE ops chat only:
+      # ops-alert.sh refuses when the alert chat equals the public channel.
+      - name: Weekly social summary
+        id: summary
+        if: always()
+        continue-on-error: true
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          FORCE_SUMMARY: ${{ inputs.weekly_summary }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          if [ "$(date -u +%u)" != "1" ] && [ "${FORCE_SUMMARY:-false}" != "true" ]; then
+            echo "Not Monday (event ${EVENT_NAME}); no weekly summary."
+            exit 0
+          fi
+          summary="$(npx tsx scripts/metrics/social-engagement.ts summary)" || { echo "::error::weekly social summary could not be built"; exit 1; }
+          printf '%s\n' "$summary"
+          { echo '### Weekly social summary'; echo '```'; printf '%s\n' "$summary"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          bash scripts/ci/ops-alert.sh "$summary"
+
       - name: Fail if a configured collector failed
         if: always()
         run: |
           failed=""
-          for s in "traffic:${{ steps.traffic.outcome }}" "audience:${{ steps.audience.outcome }}" "utm:${{ steps.utm.outcome }}" "latency:${{ steps.latency.outcome }}"; do
+          for s in "traffic:${{ steps.traffic.outcome }}" "audience:${{ steps.audience.outcome }}" "utm:${{ steps.utm.outcome }}" "engagement:${{ steps.engagement.outcome }}" "latency:${{ steps.latency.outcome }}" "summary:${{ steps.summary.outcome }}"; do
             [ "${s#*:}" = "failure" ] && failed="$failed ${s%%:*}"
           done
           if [ -n "$failed" ]; then

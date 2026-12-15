@@ -1,0 +1,149 @@
+[
+  {
+    "id": "enrichment-level",
+    "label": "Nivel de enriquecimiento de uranio",
+    "value": "60% (pre-war stockpile)",
+    "color": "red",
+    "source": "IAEA Board of Governors / Carnegie Endowment 2026",
+    "contested": true,
+    "contestNote": "El OIEA no tiene acceso a las cuatro instalaciones de enriquecimiento declaradas de Irán desde febrero de 2026. La reserva de ~440.9 kg al 60% es la cifra previa a la guerra; el estado real se desconoce. Irán rechaza el \"enriquecimiento cero\" como condición previa para la paz.",
+    "delta": "IAEA access suspended since Feb 2026",
+    "trend": "up",
+    "lastUpdated": "2026-05-09"
+  },
+  {
+    "id": "advanced-centrifuges",
+    "label": "Centrifugadoras avanzadas en operación (IR-2m+)",
+    "value": "~8,500 (pre-war estimate)",
+    "color": "amber",
+    "source": "IAEA Safeguards Report, Nov 2024 / Carnegie Endowment 2026",
+    "contested": true,
+    "contestNote": "El OIEA no puede verificar el estado actual de las centrifugadoras tras el conflicto de junio de 2025. Según reportes, varias instalaciones fueron atacadas. Irán se niega a dar acceso al OIEA a los sitios alcanzados durante la \"Guerra de los Doce Días\".",
+    "delta": "Status unknown since June 2025",
+    "trend": "down",
+    "lastUpdated": "2026-05-09"
+  },
+  {
+    "id": "years-islamic-republic",
+    "label": "Años de la República Islámica",
+    "value": "47 years",
+    "color": "blue",
+    "source": "Islamic Republic declared 1 April 1979",
+    "contested": false,
+    "lastUpdated": "2026-05-09"
+  },
+  {
+    "id": "peace-negotiations-status",
+    "label": "Negociaciones de paz EE. UU.-Irán",
+    "value": "No deal — Iran offers 7-day Hormuz reopening plan",
+    "color": "red",
+    "source": "Al Jazeera / NPR / CBS News (Sep 23-25, 2026)",
+    "contested": true,
+    "contestNote": "El cese al fuego de 60 días se vino abajo el 8 de julio después de que Irán atacara buques comerciales en el estrecho de Ormuz sin autorización del marco estadounidense; Trump declaró el acuerdo \"terminado\" en la cumbre de la OTAN en Ankara. Irán alcanzó en cambio un arreglo bilateral casi definitivo con Omán para gestionar conjuntamente el tráfico marítimo por Ormuz, que excluye a buques de EE. UU. e Israel. El 24 de agosto EE. UU. lanzó la \"Operación Paria Económico\", una campaña de sanciones contra más de 60 objetivos, en lugar de reanudar las negociaciones.",
+    "delta": "At the UN, Trump said Sep 22 he was weighing whether to 'annihilate' Iran; Pezeshkian responded Sep 23 that Iran would 'never bow.' Araghchi met US envoys Witkoff and Kushner in Qatar-mediated talks and on Sep 25 proposed a 7-day plan to reopen Hormuz in exchange for a regional truce, $12B+ in unfrozen assets and an end to the naval blockade. Rubio said it was not a breakthrough. The US Senate separately rejected 49-50 a resolution to curb Trump's war powers over Iran on Sep 24.",
+    "deltaNote": "Funcionarios iraníes dicen que el alivio de las sanciones es \"desesperadamente necesario\" mientras el bloqueo empuja a la economía al colapso, pero Teherán mantiene condiciones previas maximalistas antes de dialogar directamente con Washington. Trump ha dicho que es improbable un acuerdo antes de las elecciones intermedias de noviembre.",
+    "trend": "down",
+    "lastUpdated": "2026-09-25"
+  },
+  {
+    "id": "supreme-leader-health-status",
+    "label": "Situación pública del Líder Supremo",
+    "value": "Unconfirmed — no in-person appearance since March",
+    "color": "amber",
+    "source": "Anadolu Agency / The Week / Iran International / Al Jazeera / CBS News (Aug 8-30, 2026)",
+    "contested": true,
+    "contestNote": "Mojtaba Jamenei no ha hecho ninguna aparición pública confirmada desde que fue nombrado Líder Supremo en marzo de 2026, tras el ataque del 28 de febrero que mató a su padre y, según reportes, lo hirió a él. Medios israelíes lo informaron en \"estado extremadamente crítico\" a principios de agosto; Mehr News de Irán difundió días después un video sin fecha de 12 segundos que lo muestra con asesores, lo cual aclaró poco por la falta de marcas de fecha y lugar. El presidente Pezeshkian ha dicho que la comunicación con él es \"muy difícil\". Trump ha afirmado que está \"90 por ciento ido\". El 30 de agosto, un mensaje escrito atribuido a Jamenei — al cumplirse seis meses del inicio de la guerra — pidió a los Estados musulmanes \"identificar a su verdadero enemigo\"; fue solo texto, no video ni audio.",
+    "delta": "Aug 30 written message is the most recent proof-of-activity, but still no confirmed in-person appearance or verified voice/video recording since taking office",
+    "trend": "stable",
+    "lastUpdated": "2026-08-30"
+  },
+  {
+    "id": "inflation-rate",
+    "label": "Tasa de inflación anual",
+    "value": "88.7% (y/y, Oct 2026); food 113%+",
+    "color": "red",
+    "source": "Statistical Centre of Iran via Al Jazeera (Nov 29, 2026)",
+    "contested": true,
+    "contestNote": "Las estimaciones varían según la metodología: las cifras oficiales a 12 meses a principios de 2026 rondaban ~54%, mientras que los reportes punto a punto/anualizados sitúan la tasa cerca de 84-88% hasta mediados de 2026. Solo la inflación de alimentos llegó a 128% en agosto. Pan +140%, carne roja +135%, aceites/grasas +219% interanual. La proyección del FMI para todo 2026 era de 68.9% antes de la escalada del bloqueo de julio-agosto.",
+    "delta": "Rose from 84.4% in August to 88.7% in October; 12-month average 76.8%",
+    "deltaDetail": {
+      "value": 4.3,
+      "direction": "up",
+      "period": "since Aug 2026"
+    },
+    "deltaNote": "La proyección anual de 68.9% del FMI parece ahora conservadora, dadas tasas persistentemente superiores a 84% en medio de la suspensión de exportaciones desde la isla de Kharg y el bloqueo naval.",
+    "trend": "up",
+    "lastUpdated": "2026-12-13"
+  },
+  {
+    "id": "rial-exchange-rate-2026",
+    "label": "Rial frente al dólar (mercado libre, 2026)",
+    "value": "~3 million IRR/USD",
+    "color": "red",
+    "source": "Al Jazeera (Nov 29, 2026)",
+    "contested": false,
+    "delta": "Crossed 3 million per USD in late Nov, from ~2.6 million a week earlier and ~2.335 million on Sep 26",
+    "deltaDetail": {
+      "value": 665000,
+      "direction": "down",
+      "period": "since Sep 26"
+    },
+    "deltaNote": "La tasa previa al conflicto era de ~580,000 IRR/USD. Funcionarios del régimen han reconocido el impacto devastador del bloqueo en el comercio; los precios de los bienes básicos han subido más de 400% desde que comenzó el conflicto.",
+    "trend": "down",
+    "lastUpdated": "2026-12-13"
+  },
+  {
+    "id": "proven-oil-reserves",
+    "label": "Reservas probadas de petróleo (lugar mundial)",
+    "value": "155.6 Bn bbl (#4)",
+    "color": "green",
+    "source": "OPEC Annual Statistical Bulletin 2024",
+    "contested": false,
+    "trend": "stable",
+    "lastUpdated": "2026-05-09"
+  },
+  {
+    "id": "population",
+    "label": "Población",
+    "value": "87.9 million",
+    "color": "blue",
+    "source": "Statistical Centre of Iran / World Bank 2024",
+    "contested": false,
+    "delta": "+1.0% YoY",
+    "trend": "up",
+    "lastUpdated": "2026-05-09"
+  },
+  {
+    "id": "frozen-sanctioned-assets",
+    "label": "Activos congelados / restringidos (est.)",
+    "value": "$100–150B+",
+    "color": "amber",
+    "source": "US Treasury OFAC / Reuters analysis 2024",
+    "contested": true,
+    "contestNote": "La liberación de los activos congelados es una exigencia clave de Irán en las negociaciones de paz. Irán afirma que se han incautado ilegalmente montos mayores.",
+    "lastUpdated": "2026-05-09"
+  },
+  {
+    "id": "nuclear-standoff-years",
+    "label": "Años de enfrentamiento nuclear internacional",
+    "value": "24 years",
+    "color": "red",
+    "source": "IAEA — Natanz facility publicly revealed August 2002",
+    "contested": false,
+    "deltaNote": "Entra ahora en una fase posterior al conflicto; la duración de la moratoria del enriquecimiento (rango de compromiso de 12–15 años) es un punto central de desacuerdo del acuerdo al 22 de mayo",
+    "lastUpdated": "2026-05-22"
+  },
+  {
+    "id": "executions-2025-2026",
+    "label": "Ejecuciones en 2025 / acumulado 2026",
+    "value": "2,159 (2025) / 549+ in 2026 through Sep 10 / 78 documented Aug 23-Sep 22",
+    "color": "red",
+    "source": "Iran Human Rights (Oslo) / Human Rights Watch / NCRI (Sep 25, 2026)",
+    "contested": false,
+    "contestNote": "La cifra de Irán de 2025 es la más alta desde 1981. Las ejecuciones políticas se han disparado a niveles no vistos desde la década de 1980. HRW y el Centro Abdorrahman Boroumand documentaron al menos 59 hombres ejecutados por cargos políticos entre marzo y agosto de 2026, 29 de ellos vinculados con las protestas de diciembre de 2025 a enero de 2026. El NCRI registró por separado 78 ejecuciones en 24 prisiones entre el 23 de ago y el 22 de sep, incluidas 6 mujeres y 9 ciudadanos baluchis. Los totales reales son mayores, pues el régimen oculta los datos de ejecuciones y no avisa a las familias.",
+    "delta": "NCRI documented 78 executions Aug 23-Sep 22 (incl. 6 women, 9 Baluch citizens); student Najmeh Amini, 23, was sentenced to death Sep 16 after 8 months' detention in Mashhad following denial of a lawyer of her choosing",
+    "deltaNote": "El informe \"Architects of Atrocities\" de Amnistía Internacional del 16 de sep nombró a 87 funcionarios responsables de crímenes de lesa humanidad en la represión de 2022 y concluyó que la represión de 2025-2026 tiene las \"mismas características\", pero a una escala aún mayor. El poder judicial comenzó a demoler la prisión de Gohardasht (Karaj) el 13 de sep, parte de un patrón más amplio de destrucción de pruebas en centros de detención y sitios de fosas comunes.",
+    "trend": "up",
+    "lastUpdated": "2026-09-25"
+  }
+]

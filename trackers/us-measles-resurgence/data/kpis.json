@@ -50,20 +50,20 @@
   {
     "id": "kpi-deaths-total",
     "label": "Confirmed measles deaths",
-    "value": "CDC: 12 (2026) · States: 15+ (2026)",
+    "value": "CDC: 17 (now matches state counts)",
     "color": "red",
-    "source": "CDC / Contagion Live Dec 4, 2026 / Star-Advertiser Dec 1, 2026",
+    "source": "STAT News (AP), Dec 11, 2026: CDC adopts state-style death definition",
     "contested": true,
     "contestNote": "Pennsylvania uses a broad 'measles-associated' classification (positive test regardless of immediate cause). Lancaster County Coroner ruled Sept 9 only 1 of the first 2 PA deaths was directly caused by measles. CDC's federal tally excludes the PA infants per HHS Secretary Kennedy's direction.",
-    "delta": "+3 CDC",
-    "deltaNote": "CDC rose from 9 to 12 in Dec 1 update; PA 9, WI 4 per state counts",
+    "delta": "+4 CDC",
+    "deltaNote": "CDC rose from 13 to 17 on Dec 11 after adopting the CSTE definition",
     "deltaDetail": {
-      "value": 3,
+      "value": 4,
       "direction": "up",
-      "period": "since last update"
+      "period": "Dec 11 update"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-06T23:00:00.000Z"
+    "lastUpdated": "2026-12-11"
   },
   {
     "id": "kpi-mmr-kindergarten-coverage",

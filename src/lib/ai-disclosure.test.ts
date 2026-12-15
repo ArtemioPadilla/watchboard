@@ -76,6 +76,10 @@ describe('API disclaimer', () => {
       label: 'AI-generated summary from cited sources',
       methodology: 'https://watchboard.dev/methodology/',
       corrections: 'https://watchboard.dev/corrections/',
+      license:
+        'Data and text © Watchboard, all rights reserved (code: MIT). Embedding the /embed/ cards unmodified, and short quotes, ' +
+        'with attribution and a link are free; republishing, datasets, AI training, commercial or other reuse of the data or text ' +
+        'needs permission: https://github.com/ArtemioPadilla/watchboard/blob/main/LICENSE-DATA.md',
     });
   });
 });

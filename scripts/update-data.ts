@@ -568,8 +568,9 @@ Return [] if nothing new.`,
     );
 
     const parsed = normalizeItems(JSON.parse(extractJSON(text)));
-    // MapLineFieldsSchema, not MapLineSchema: the refined schema is a
-    // ZodEffects and `.omit()` is not a function on it, so this line threw
+    // MapLineFieldsSchema, not MapLineSchema: `.omit()` throws on the refined
+    // schema (zod 3 had no such method on a ZodEffects; zod 4 refuses it on an
+    // object with refinements), so this line threw
     // every time the map-lines section ran. Identical bug, identical fix, in
     // scripts/backfill.ts (#346) — the two scripts were written from each
     // other. The 13 "'l' is of type 'unknown'" errors below were all

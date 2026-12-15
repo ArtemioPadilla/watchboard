@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "kind": "armed_group",
+  "provenance": {
+    "method": "wikidata-sparql",
+    "source": "https://query.wikidata.org/sparql",
+    "selection": "Capitalised name runs in event details (lib/actor-candidates.ts) found in >= 2 trackers and >= 12 events, the 900 most frequent; each resolved with Wikidata EntitySearch (top 3) and accepted by lib/actor-resolve.ts (class = the nearest of the CLASS_ROOTS within 3 P279 steps of a P31 value, not a class itself, minimum sitelinks {\"person\":10,\"organization\":8,\"armed_group\":5,\"place\":15}, term equal to a label, an exact-case acronym or initials, or a surname; its Wikidata countries mentioned in the term's events); at most 260 actors and 120 places, most mentioned first. Decisions in ontology/entities/audit/actors.json.",
+    "fetchedAt": "2026-12-14T05:05:54.319Z",
+    "script": "scripts/ontology/build-entity-catalog.ts"
+  },
+  "entities": [
+    {
+      "id": "Q309998",
+      "kind": "armed_group",
+      "labels": {
+        "en": "Al-Shabaab",
+        "es": "Al-Shabbaab",
+        "fr": "Al-Shabbaab",
+        "pt": "Al-Shabaab"
+      },
+      "aliases": {
+        "en": ["Al-Shabab", "HSM", "Harakat al-Shabaab al-Mujahideen", "Harakat ash-Shabāb", "Shabab militia", "Shabab militias"],
+        "es": ["Al Shabaab", "Al Shabbaab"],
+        "fr": ["Al Chabaab", "Harakat al-Shabaab Mujahideen", "Shebab"],
+        "pt": ["Al Shabab", "Al-Shabab Club"]
+      },
+      "description": "Horn of Africa-based Islamist movement affiliated with al-Qaeda",
+      "instanceOf": ["Q17127659", "Q207320"],
+      "countries": ["Q1045"],
+      "sitelinks": 58,
+      "corpus": {
+        "term": "Al-Shabaab",
+        "events": 123,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q38799",
+      "kind": "armed_group",
+      "labels": {
+        "en": "Hamas",
+        "es": "Hamás"
+      },
+      "aliases": {
+        "en": ["Harakat al-Muqawama al-Islamiya", "Islamic Resistance Movement"],
+        "es": ["Movimiento de Resistencia Islámica"],
+        "fr": ["Mouvement de résistance islamique"]
+      },
+      "description": "Palestinian Islamist political and military organization",
+      "instanceOf": ["Q138796", "Q1530022", "Q15627509", "Q17127659", "Q6762254", "Q7210356"],
+      "countries": ["Q23792"],
+      "sitelinks": 150,
+      "corpus": {
+        "term": "Hamas",
+        "events": 519,
+        "trackers": 14
+      }
+    },
+    {
+      "id": "Q41053",
+      "kind": "armed_group",
+      "labels": {
+        "en": "Hezbollah",
+        "es": "Hezbolá",
+        "fr": "Hezbollah",
+        "pt": "Hizbollah"
+      },
+      "aliases": {
+        "en": ["Hizballah", "Hizbullah", "Lebanese Hezbollah", "Lebanese Hizbullah"],
+        "es": ["Hisbollah", "Hisbula", "Hizbola", "Hizbolab", "Hizbula", "Hizbulah"],
+        "fr": ["Hesbollah", "Parti de Dieu"],
+        "pt": ["Esbolá", "Hezbolah", "Hezbullah", "Hezzbolah"]
+      },
+      "description": "Iranian-backed Shia Islamist political party and terrorist organization in Lebanon",
+      "instanceOf": ["Q17149090", "Q7278"],
+      "countries": ["Q822"],
+      "sitelinks": 128,
+      "corpus": {
+        "term": "Hezbollah",
+        "events": 276,
+        "trackers": 15
+      }
+    },
+    {
+      "id": "Q3042087",
+      "kind": "armed_group",
+      "labels": {
+        "en": "Houthis",
+        "es": "Hutíes",
+        "fr": "Houthis",
+        "pt": "Houthis"
+      },
+      "aliases": {
+        "en": ["Ansar Allah", "Ansarullah", "Houthi movement", "Houthi rebels"],
+        "es": ["Ansar-Alah", "Ansar-Alá", "Ansarolá", "Hutí", "Huzí", "Huzíes", "Partidarios de Alá", "Partidarios de Dios", "Rebeldes hutíes", "al-hūṯiyyūn"],
+        "fr": ["Ansarallah"]
+      },
+      "description": "Yemeni Islamist organization",
+      "instanceOf": ["Q17149090", "Q2738074", "Q7210356"],
+      "countries": ["Q805"],
+      "sitelinks": 85,
+      "corpus": {
+        "term": "Houthis",
+        "events": 145,
+        "trackers": 9
+      }
+    },
+    {
+      "id": "Q21070585",
+      "kind": "armed_group",
+      "labels": {
+        "en": "Islamic State – Khorasan Province",
+        "es": "Estado Islámico del Jorasán",
+        "fr": "État islamique - province de Khorassan",
+        "pt": "Estado Islâmico de Coraçone"
+      },
+      "aliases": {
+        "en": ["IS Khorasan Province", "IS-KP", "ISIL-K", "ISIL-KP", "ISIL-Khorasan", "ISIS Khorasan Province", "ISIS-K", "ISIS-KP", "ISIS-Khurasan", "ISK", "ISK Khorasan", "ISKP", "Islamic State Khorasan", "Islamic State of Iraq and ash-Sham-Khorasan", "Islamic State of Iraq and ash-Sham-Khorasan Province", "Khurasan Wilayah", "The Islamic State in the Khorasan Province", "Wilayah Khorasan"],
+        "es": ["Estado Islámico de Afganistán"],
+        "fr": ["État islamique - Khorassan"]
+      },
+      "description": "branch of the Islamic State operating in Afghanistan and Pakistan",
+      "instanceOf": ["Q17127659", "Q17149090"],
+      "countries": ["Q889"],
+      "sitelinks": 39,
+      "corpus": {
+        "term": "ISIS-K",
+        "events": 23,
+        "trackers": 2
+      }
+    },
+    {
+      "id": "Q6126837",
+      "kind": "armed_group",
+      "labels": {
+        "en": "Jalisco New Generation Cartel",
+        "es": "cártel de Jalisco Nueva Generación",
+        "fr": "cartel de Jalisco Nouvelle Génération",
+        "pt": "Cartel de Jalisco Nova Geração"
+      },
+      "aliases": {
+        "en": ["CJNG", "Cártel Jalisco Nueva Generación"],
+        "es": ["CDM", "Los Mata Zetas"]
+      },
+      "description": "Mexican narco-terrorist organization and paramilitary group",
+      "instanceOf": ["Q17127659", "Q21234891"],
+      "countries": ["Q96"],
+      "sitelinks": 27,
+      "corpus": {
+        "term": "CJNG",
+        "events": 251,
+        "trackers": 9
+      }
+    },
+    {
+      "id": "Q155801",
+      "kind": "armed_group",
+      "labels": {
+        "en": "Revolutionary Armed Forces of Colombia",
+        "es": "Fuerzas Armadas Revolucionarias de Colombia",
+        "fr": "Forces armées révolutionnaires de Colombie",
+        "pt": "Forças Armadas Revolucionárias da Colômbia"
+      },
+      "aliases": {
+        "en": ["FARC", "FARC–EP", "Revolutionary Armed Forces of Colombia—People's Army"],
+        "es": ["FARC-BCPN", "Fuerzas Armadas Luis Revolucionarias de Colombia - Ejército del Pueblo", "Las FARC"],
+        "fr": ["FARC-EP", "FARCS", "Forces Armées Révolutionnaire de Colombie", "Forces armées révolutionnaires colombiennes", "Fuerzas armadas revolucionarias de Colombia – Ejército del Pueblo"],
+        "pt": ["Forças Armadas Revolucionárias Colombianas", "Forças Armadas Revolucionárias da Colômbia - Exercito do Povo"]
+      },
+      "description": "Colombian guerrilla movement",
+      "instanceOf": ["Q17127659", "Q20642011"],
+      "countries": ["Q739"],
+      "sitelinks": 67,
+      "corpus": {
+        "term": "FARC",
+        "events": 48,
+        "trackers": 5
+      }
+    },
+    {
+      "id": "Q1586503",
+      "kind": "armed_group",
+      "labels": {
+        "en": "Sinaloa Cartel",
+        "es": "Cártel de Sinaloa",
+        "fr": "cartel de Sinaloa",
+        "pt": "Cartel de Sinaloa"
+      },
+      "aliases": {
+        "en": ["CDS", "El Chapo Organization", "Pacific Cartel"],
+        "es": ["Cártel del Pacífico"],
+        "fr": ["cartel du Pacifique", "la Fédération", "organisation Reynosa"]
+      },
+      "description": "Mexican drug cartel and terrorist organization",
+      "instanceOf": ["Q17127659", "Q21234891"],
+      "countries": ["Q96"],
+      "sitelinks": 40,
+      "corpus": {
+        "term": "Sinaloa Cartel",
+        "events": 140,
+        "trackers": 11
+      }
+    },
+    {
+      "id": "Q42418",
+      "kind": "armed_group",
+      "labels": {
+        "en": "Taliban",
+        "es": "talibán",
+        "fr": "taliban",
+        "pt": "Taliban"
+      },
+      "aliases": {
+        "en": ["Afghan Taliban", "Islamic Emirate of Afghanistan", "Taleban"],
+        "es": ["Insurgencia Taliban", "Talibanas", "Talibano", "talibanes"],
+        "fr": ["Le pouvoir Taliban", "Talibans"],
+        "pt": ["Talebã", "Talebão", "Talib", "Talibã", "Talibãs"]
+      },
+      "description": "Afghan islamist organization",
+      "instanceOf": ["Q1530022", "Q15627509", "Q17127659", "Q2738074", "Q7210356"],
+      "countries": ["Q889"],
+      "sitelinks": 146,
+      "corpus": {
+        "term": "Taliban",
+        "events": 169,
+        "trackers": 10
+      }
+    },
+    {
+      "id": "Q1699287",
+      "kind": "armed_group",
+      "labels": {
+        "en": "Tigray People's Liberation Front",
+        "es": "Frente de Liberación Popular de Tigray",
+        "fr": "Front de libération du peuple du Tigray",
+        "pt": "Frente de Libertação do Povo Tigré"
+      },
+      "aliases": {
+        "en": ["TPLF", "Tigrai People's Liberation Front", "Tigrayan People's Liberation Front", "Tigre People's Liberation Front", "Tigrean People's Liberation Front"],
+        "es": ["FLPT"]
+      },
+      "description": "Tigrayan nationalist political party in Ethiopia",
+      "instanceOf": ["Q4456236", "Q7278"],
+      "countries": ["Q115"],
+      "sitelinks": 31,
+      "corpus": {
+        "term": "TPLF",
+        "events": 25,
+        "trackers": 3
+      }
+    },
+    {
+      "id": "Q125243620",
+      "kind": "armed_group",
+      "labels": {
+        "en": "Wazalendo",
+        "fr": "Wazalendo",
+        "pt": "Wazalendo"
+      },
+      "aliases": {
+        "fr": ["Volontaires pour la défense de la patrie"]
+      },
+      "description": "Congolese rebel coalition and irregular force based in the east of DRC; allied to FARDC & opposed to M23 in Kivu conflict; consists of APCLS, NDC-R, CMC, MPA, different Nyatura groups",
+      "instanceOf": ["Q207320"],
+      "countries": ["Q974"],
+      "sitelinks": 6,
+      "corpus": {
+        "term": "Wazalendo",
+        "events": 30,
+        "trackers": 2
+      }
+    }
+  ]
+}
