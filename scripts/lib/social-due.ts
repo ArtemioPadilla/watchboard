@@ -25,10 +25,15 @@
  *   - `droppedOn[platform]` records why a poster refused an entry at post time
  *     (language, contradiction, daily cap); it is never due there again;
  *   - Bluesky posts are spaced: at most one per BLUESKY_MIN_GAP_MS.
+ *
+ * 2026-12-15: `bluesky_es` is the separate Spanish Bluesky account. It posts
+ * only `lang: 'es'` entries and the English account only `lang: 'en'` ones
+ * (each poster passes `languages`), so neither ever drops or posts the
+ * other's entries; spacing is per account.
  */
 import type { QueueEntry } from '../social-types.js';
 
-export type SocialPlatformId = 'bluesky' | 'x';
+export type SocialPlatformId = 'bluesky' | 'x' | 'bluesky_es';
 
 export interface PlatformPost {
   /** Platform-native id (Bluesky AT URI, X tweet id). */

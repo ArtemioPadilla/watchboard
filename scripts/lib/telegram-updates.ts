@@ -24,6 +24,15 @@
  * link to the event page when the event is known and its page is live. Over
  * the cap, updates are ranked by source tier, tracker activity and recency
  * instead of arrival order (see updatePriority).
+ *
+ * Spanish (2026-12-15): the same updates go to a SEPARATE Spanish channel
+ * (TELEGRAM_CHANNEL_ID_ES) when the digest carries `summaryEs`, the act
+ * agent's one-sentence Spanish summary written in the same call and checked
+ * by scripts/lib/spanish-channels.ts checkSpanishSummary. Same layout, Spanish
+ * labels, KPIs only from a served Spanish translation (never English lines in
+ * a Spanish post), the /es/ tracker page or the English event page marked
+ * "(en inglés)". Own sent log and the same caps. The English channel never
+ * gets Spanish, and the Spanish one never gets English.
  */
 import { classifyTelegramResponse, type TelegramOutcome } from './telegram-video.js';
 import { clipAtWord } from './breaking-digest.js';
@@ -32,6 +41,9 @@ import { classifySource } from '../../src/lib/source-tiers.js';
 import { computeActivity, countKpiDeltas } from '../../src/lib/activity-index.js';
 import { resolveEventDate } from '../../src/lib/timeline-utils.js';
 import { eventToSlug } from '../../src/lib/event-slug.js';
+import {
+  TIER_WORD_ES, esShortDate, spanishChannels, spanishTelegramProblem, missingSpanishWarning, spanishTrackerUrl,
+} from './spanish-channels.js';
 
 export const BASE_URL = 'https://watchboard.dev';
 /** Pipelines whose breaking digests are hourly tracker updates. */
@@ -62,6 +74,8 @@ export interface DigestLike {
   date?: string;
   title?: string;
   summary?: string;
+  /** One-sentence Spanish summary by the same act agent call (2026-12-15). */
+  summaryEs?: string;
   source?: string;
   /** Events the update wrote (written by scripts/lib/breaking-digest.ts since 2026-12). */
   eventIds?: string[];
@@ -100,6 +114,8 @@ export interface TrackerLike {
   updateIntervalDays?: number;
   digests: DigestLike[];
   kpis: KpiLike[];
+  /** data-es/kpis.json when the site serves it (same ids as `kpis`), else absent. */
+  kpisEs?: KpiLike[] | null;
   /** Recent daily-partition events (the loader reads the last few weeks only). */
   events?: EventLike[];
   meta?: { breaking?: boolean; lastUpdated?: string | null };
@@ -110,6 +126,8 @@ export interface HourlyUpdate {
   tracker: string;
   generatedAt: string;
   summary: string;
+  /** Spanish summary, when the digest has one. */
+  summaryEs?: string;
   /** The digest's date (YYYY-MM-DD). */
   date?: string;
   eventIds?: string[];
@@ -148,8 +166,10 @@ export function hourlyUpdatesFor(tracker: TrackerLike, now: Date, windowHours = 
     const summary = tidySummary(d.summary || d.title || '');
     if (!summary) continue;
     const eventIds = Array.isArray(d.eventIds) ? d.eventIds.filter((id): id is string => typeof id === 'string' && !!id) : [];
+    const summaryEs = typeof d.summaryEs === 'string' ? tidySummary(d.summaryEs) : '';
     out.push({
       key: updateKey(tracker.slug, generatedAt), tracker: tracker.slug, generatedAt, summary,
+      ...(summaryEs ? { summaryEs } : {}),
       date: typeof d.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.date) ? d.date : generatedAt.slice(0, 10),
       ...(eventIds.length ? { eventIds } : {}),
     });
@@ -326,12 +346,16 @@ export function eventPageDate(e: EventLike): string | null {
 }
 
 const UTM = 'utm_source=telegram&utm_medium=channel&utm_campaign=tracker_update';
+/** The Spanish channel's clicks are told apart by their source. */
+const UTM_ES = 'utm_source=telegram_es&utm_medium=channel&utm_campaign=tracker_update';
+
+export type ChannelLang = 'en' | 'es';
 
 /** `/<tracker>/events/<date>-<kebab-id>/` as src/pages/[tracker]/events/[...slug].astro builds it, or null. */
-export function eventUrl(slug: string, e: EventLike): string | null {
+export function eventUrl(slug: string, e: EventLike, lang: ChannelLang = 'en'): string | null {
   const date = eventPageDate(e);
   if (!date || !e.id) return null;
-  return `${BASE_URL}/${slug}/events/${eventToSlug(date, e.id)}/?${UTM}`;
+  return `${BASE_URL}/${slug}/events/${eventToSlug(date, e.id)}/?${lang === 'es' ? UTM_ES : UTM}`;
 }
 
 /** A source's tier: what the data declares, never better than the fixed table allows. */
@@ -521,24 +545,39 @@ export function displayName(t: Pick<TrackerLike, 'slug' | 'name' | 'shortName'>)
 /** The tier scale in two words (src/lib/source-tiers.ts TIER_SCALE). */
 const TIER_WORD: Record<number, string> = { 1: 'official', 2: 'major outlet', 3: 'institutional', 4: 'unvetted' };
 
-function sourceLine(e: EventLike): string | null {
+function sourceLine(e: EventLike, lang: ChannelLang = 'en'): string | null {
   const rows = (e.sources ?? []).filter((x) => x?.name?.trim())
     .map((x) => ({ name: clipAtWord(x.name!.trim(), 48), tier: sourceTier(x) }))
     .sort((a, b) => (a.tier ?? 5) - (b.tier ?? 5));
   if (!rows.length) return null;
-  const fmt = (r: { name: string; tier: number | null }) => (r.tier ? `${r.name} · tier ${r.tier}, ${TIER_WORD[r.tier]}` : r.name);
-  if (rows.length === 1) return `Source: ${fmt(rows[0])}`;
-  const more = rows.length - 2;
-  return `Sources: ${rows.slice(0, 2).map(fmt).join('; ')}${more > 0 ? `; ${more} more` : ''}`;
+  const words = lang === 'es' ? TIER_WORD_ES : TIER_WORD;
+  const fmt = (r: { name: string; tier: number | null }) => (r.tier ? `${r.name} · tier ${r.tier}, ${words[r.tier]}` : r.name);
+  const [one, many, more] = lang === 'es' ? ['Fuente', 'Fuentes', 'más'] : ['Source', 'Sources', 'more'];
+  if (rows.length === 1) return `${one}: ${fmt(rows[0])}`;
+  const extra = rows.length - 2;
+  return `${many}: ${rows.slice(0, 2).map(fmt).join('; ')}${extra > 0 ? `; ${extra} ${more}` : ''}`;
 }
 
-function kpiLine(k: KpiLike, now: Date): string {
+function kpiLine(k: KpiLike, now: Date, lang: ChannelLang = 'en'): string {
   // Values and deltas are free text ("23 (Pentagon tally, per Oct 3…)"):
   // keep the figure, drop the parenthetical, and show a delta only if short.
   const value = clipAtWord(stripNote(k.value!), 40);
   const delta = k.delta ? stripNote(k.delta) : '';
-  const asOf = asOfLabel(k.lastUpdated, now);
-  return `${clipAtWord(kpiLabel(k.label!), 48)}: ${value}${delta && delta.length <= 14 ? ` (${delta})` : ''}${asOf ? `, as of ${asOf}` : ''}`;
+  const asOf = lang === 'es' ? esShortDate(k.lastUpdated, now) : asOfLabel(k.lastUpdated, now);
+  const label = lang === 'es' ? k.label!.replace(/\s*\((?:al|a partir del?|as of) [^)]*\)/gi, '').trim() || k.label!.trim() : kpiLabel(k.label!);
+  return `${clipAtWord(label, 48)}: ${value}${delta && delta.length <= 14 ? ` (${delta})` : ''}${asOf ? `, ${lang === 'es' ? 'al' : 'as of'} ${asOf}` : ''}`;
+}
+
+/**
+ * The Spanish versions of the KPIs the English post would show, by id, from
+ * the served Spanish translation only. A KPI with no served Spanish text is
+ * left out: a Spanish post never carries an English line.
+ */
+export function spanishKpis(english: KpiLike[], served: KpiLike[] | null | undefined): KpiLike[] {
+  if (!served?.length) return [];
+  const byId = new Map(served.filter((k) => k?.id).map((k) => [k.id!, k]));
+  return english.map((k) => (k.id ? byId.get(k.id) : undefined))
+    .filter((k): k is KpiLike => !!k?.label && !!k?.value);
 }
 
 /**
@@ -579,6 +618,43 @@ export function formatUpdateMessage(
       : `<a href="${trackerUrl(tracker.slug)}">Timeline, sources and context on Watchboard</a>`,
     // E6-01: the one AI label line, linking to the methodology page.
     disclosureLine({ format: 'html' }),
+  ];
+  return lines.join('\n');
+}
+
+/**
+ * The Spanish channel's message: the same layout as formatUpdateMessage, in
+ * Spanish. The summary is `update.summaryEs` (callers skip updates without
+ * one); the event is found from the English summary, as for the English post.
+ * The event page exists only in English, so its link says so; without one the
+ * link is the tracker's /es/ page.
+ */
+export function formatUpdateMessageEs(
+  update: HourlyUpdate,
+  tracker: Pick<TrackerLike, 'slug' | 'name' | 'shortName' | 'domain' | 'kpis' | 'kpisEs' | 'events'>,
+  opts: { now?: Date; eventLive?: boolean } = {},
+): string {
+  const now = opts.now ?? new Date(update.generatedAt);
+  const found = eventForUpdate(update, tracker);
+  const event = found?.event ?? null;
+  const evUrl = event && opts.eventLive !== false ? eventUrl(tracker.slug, event, 'es') : null;
+  const emoji = DOMAIN_EMOJI[tracker.domain ?? ''] ?? DEFAULT_EMOJI;
+  const context: string[] = [];
+  const src = event ? sourceLine(event, 'es') : null;
+  if (src) context.push(src);
+  if (event?.status === 'unverified') context.push('Marcado sin verificar: por ahora no alcanza el estándar de fuentes de Watchboard.');
+  const kpis = spanishKpis(relevantKpis(`${update.summary} ${event?.title ?? ''}`, tracker, now), tracker.kpisEs);
+  for (const k of kpis) context.push(kpiLine(k, now, 'es'));
+  const lines = [
+    `${emoji} <b>${escapeHtml(clipAtWord(displayName(tracker), 60))}</b> · actualización del tracker`,
+    '',
+    escapeHtml(clipAtWord(update.summaryEs ?? '', SUMMARY_LIMIT)),
+    '',
+    ...(context.length ? [...context.map(escapeHtml), ''] : []),
+    evUrl
+      ? `<a href="${evUrl}">Página del evento en Watchboard (en inglés): fuentes, tiers y cronología</a>`
+      : `<a href="${spanishTrackerUrl(tracker.slug, UTM_ES)}">Cronología, fuentes y contexto en Watchboard</a>`,
+    disclosureLine({ format: 'html', locale: 'es' }),
   ];
   return lines.join('\n');
 }
@@ -640,6 +716,12 @@ export interface RunDeps {
   sleep?: (ms: number) => Promise<void>;
   /** Whether a URL is deployed; default: HEAD through fetchFn (see pageIsLive). */
   isLive?: (url: string) => Promise<boolean>;
+  /**
+   * Which channel: 'en' (TELEGRAM_CHANNEL_ID, the default) or 'es'
+   * (TELEGRAM_CHANNEL_ID_ES, updates with a Spanish summary only). Each has
+   * its own sent log, passed in by the caller.
+   */
+  lang?: ChannelLang;
 }
 
 /**
@@ -655,23 +737,45 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
     now = () => new Date(), log = console.log, sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
   } = deps;
   const isLive = deps.isLive ?? ((url: string) => pageIsLive(url, fetchFn));
+  const lang: ChannelLang = deps.lang ?? 'en';
+  const tag = lang === 'es' ? '[telegram-es]' : '[telegram]';
   const token = env.TELEGRAM_BOT_TOKEN ?? '';
-  const chatId = env.TELEGRAM_CHANNEL_ID ?? '';
-  if (!token || !chatId) {
-    log('::warning::TELEGRAM_BOT_TOKEN / TELEGRAM_CHANNEL_ID not set — no tracker update was posted to the public channel');
-    return 0;
-  }
-  if (env.TELEGRAM_ALERT_CHAT_ID && env.TELEGRAM_ALERT_CHAT_ID === chatId) {
-    // Not an infra problem this script can publish about: the guard exists so
-    // nothing meant for ops ever lands in the public channel.
-    log('::error::TELEGRAM_ALERT_CHAT_ID equals TELEGRAM_CHANNEL_ID — refusing to run with ops and public chats merged');
-    return 1;
+  let chatId: string;
+  if (lang === 'es') {
+    chatId = spanishChannels(env).telegramChatId ?? '';
+    if (!chatId) {
+      log(missingSpanishWarning('telegram', 'tracker updates'));
+      return 0;
+    }
+    if (!token) {
+      log('::warning::TELEGRAM_BOT_TOKEN not set — no tracker update was posted to the Spanish channel');
+      return 0;
+    }
+    const problem = spanishTelegramProblem(env);
+    if (problem) {
+      log(`::error::${problem}`);
+      return 1;
+    }
+  } else {
+    chatId = env.TELEGRAM_CHANNEL_ID ?? '';
+    if (!token || !chatId) {
+      log('::warning::TELEGRAM_BOT_TOKEN / TELEGRAM_CHANNEL_ID not set — no tracker update was posted to the public channel');
+      return 0;
+    }
+    if (env.TELEGRAM_ALERT_CHAT_ID && env.TELEGRAM_ALERT_CHAT_ID === chatId) {
+      // Not an infra problem this script can publish about: the guard exists so
+      // nothing meant for ops ever lands in the public channel.
+      log('::error::TELEGRAM_ALERT_CHAT_ID equals TELEGRAM_CHANNEL_ID — refusing to run with ops and public chats merged');
+      return 1;
+    }
   }
 
   const trackers = loadTrackers();
   const bySlug = new Map(trackers.map((t) => [t.slug, t]));
   const started = now();
-  const updates = trackers.flatMap((t) => hourlyUpdatesFor(t, started));
+  // The Spanish channel posts only what has a Spanish summary: no
+  // translation of ours, no English text.
+  const updates = trackers.flatMap((t) => hourlyUpdatesFor(t, started)).filter((u) => lang === 'en' || !!u.summaryEs);
   let sentLog = loadSentLog();
   const postedRecently = recentlyPosted(sentLog, started);
   const activity = new Map<string, number>();
@@ -681,7 +785,7 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
     return updatePriority(u, t, started, { postedRecently, activity: activity.get(u.tracker) });
   };
   const { toSend, capped, alreadySent } = selectUpdates(updates, sentLog, started, undefined, priority);
-  log(`[telegram] ${updates.length} hourly update(s) in the last ${UPDATE_WINDOW_HOURS} h across ${trackers.length} trackers: ` +
+  log(`${tag} ${updates.length} hourly update(s)${lang === 'es' ? ' with a Spanish summary' : ''} in the last ${UPDATE_WINDOW_HOURS} h across ${trackers.length} trackers: ` +
     `${alreadySent} already handled, ${toSend.length} to post, ${capped.length} over the cap`);
 
   const record = (entry: SentEntry) => {
@@ -691,7 +795,7 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
 
   for (const u of capped) {
     record({ key: u.key, status: 'capped', sentAt: now().toISOString(), reason: 'per-run or daily cap' });
-    log(`[telegram] over the cap, not posted: ${u.tracker} (${u.generatedAt})`);
+    log(`${tag} over the cap, not posted: ${u.tracker} (${u.generatedAt})`);
   }
 
   let failures = 0;
@@ -702,28 +806,30 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
     // (a few minutes, sometimes more): link it only when it answers, else the
     // tracker page, which is always there.
     const found = eventForUpdate(u, tracker);
-    const evUrl = found ? eventUrl(tracker.slug, found.event) : null;
+    const evUrl = found ? eventUrl(tracker.slug, found.event, lang) : null;
     const eventLive = evUrl ? await isLive(evUrl) : false;
-    if (evUrl && !eventLive) log(`[telegram] event page not deployed yet for ${u.tracker} (${found!.event.id}) — linking the tracker`);
-    const text = formatUpdateMessage(u, tracker, { now: started, eventLive });
+    if (evUrl && !eventLive) log(`${tag} event page not deployed yet for ${u.tracker} (${found!.event.id}) — linking the tracker`);
+    const text = lang === 'es'
+      ? formatUpdateMessageEs(u, tracker, { now: started, eventLive })
+      : formatUpdateMessage(u, tracker, { now: started, eventLive });
     const outcome = await sendUpdate({ token, chatId, text, photoUrl: trackerImageUrl(u.tracker), fetchFn });
     const sentAt = now().toISOString();
     if (outcome.status === 'sent') {
       record({ key: u.key, status: 'sent', telegramMessageId: outcome.messageId, sentAt });
-      log(`[telegram] ✓ ${u.tracker} posted (message ${outcome.messageId}${outcome.viaPhoto ? ', with card' : ', text only'}` +
+      log(`${tag} ✓ ${u.tracker} posted (message ${outcome.messageId}${outcome.viaPhoto ? ', with card' : ', text only'}` +
         `${eventLive ? `, event ${found!.how}` : ', tracker link'}, priority ${priority(u)})`);
     } else if (outcome.status === 'unknown') {
       failures++;
       record({ key: u.key, status: 'unknown', telegramMessageId: null, sentAt, reason: outcome.reason });
-      log(`::warning::Telegram outcome unknown for ${u.tracker} (${outcome.reason}) — recorded as posted, never retried`);
-      alert(`⚠️ Tracker update post for ${u.tracker}: outcome unknown (${outcome.reason}). Recorded and NOT retried — check the public channel.`);
+      log(`::warning::Telegram outcome unknown for ${u.tracker}${lang === 'es' ? ' (Spanish channel)' : ''} (${outcome.reason}) — recorded as posted, never retried`);
+      alert(`⚠️ Tracker update post for ${u.tracker}${lang === 'es' ? ' (Spanish channel)' : ''}: outcome unknown (${outcome.reason}). Recorded and NOT retried — check the channel.`);
     } else {
       failures++;
       record({ key: u.key, status: 'rejected', telegramMessageId: null, sentAt, reason: `HTTP ${outcome.httpStatus}` });
-      log(`::error::Telegram rejected the update post for ${u.tracker} (HTTP ${outcome.httpStatus})`);
-      alert(`⚠️ Telegram rejected the tracker update post for ${u.tracker} (HTTP ${outcome.httpStatus}). Nothing was published; it will not be retried.`);
+      log(`::error::Telegram rejected the update post for ${u.tracker}${lang === 'es' ? ' (Spanish channel)' : ''} (HTTP ${outcome.httpStatus})`);
+      alert(`⚠️ Telegram rejected the tracker update post for ${u.tracker}${lang === 'es' ? ' (Spanish channel)' : ''} (HTTP ${outcome.httpStatus}). Nothing was published; it will not be retried.`);
     }
   }
-  log(`[telegram] done: ${toSend.length - failures}/${toSend.length} posted`);
+  log(`${tag} done: ${toSend.length - failures}/${toSend.length} posted`);
   return failures > 0 ? 1 : 0;
 }

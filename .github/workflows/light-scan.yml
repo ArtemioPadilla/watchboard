@@ -114,6 +114,12 @@ jobs:
           # Missing secrets = Telegram only, with a warning in the log.
           BLUESKY_HANDLE:   ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_PASSWORD: ${{ secrets.BLUESKY_PASSWORD }}
+          # Alerts whose headline is Spanish go ONLY to the separate Spanish
+          # channels (never to the English ones above). Unset = those alerts
+          # are queued for the heavy scan, not posted, with a warning.
+          TELEGRAM_CHANNEL_ID_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES }}
+          BLUESKY_HANDLE_ES:      ${{ secrets.BLUESKY_HANDLE_ES }}
+          BLUESKY_PASSWORD_ES:    ${{ secrets.BLUESKY_PASSWORD_ES }}
         run: npx tsx scripts/hourly-light-scan.ts
 
       # The freezer (scripts/lib/freezer.ts): a frozen tracker is still scored

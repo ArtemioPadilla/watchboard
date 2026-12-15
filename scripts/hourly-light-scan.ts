@@ -34,6 +34,7 @@ import {
   type Candidate,
   type TriageLogEntry,
   type HourlyState,
+  type AlertedEntry,
   type SkipCounts,
   PATHS,
   loadState,
@@ -72,12 +73,17 @@ import {
   CONTEXT_MAX_AGE_DAYS,
   type AlertContext,
   type AlertInput,
+  type AlertLang,
   type BlueskyAlertRecord,
   type BlueskyCard,
   type ContextEvent,
   type ContextKpi,
 } from './lib/alert-format.js';
 import { createPostOnce, type BskyRecordClient } from './lib/bsky-retry.js';
+import {
+  missingSpanishWarning, servedSpanishFile, spanishBlueskyProblem, spanishChannels, spanishTelegramProblem,
+  SPANISH_SECRETS,
+} from './lib/spanish-channels.js';
 
 // HIGH_THRESHOLD / MODERATE_THRESHOLD live in src/lib/keyword-match.ts (shared with alert-severity).
 
@@ -93,7 +99,7 @@ import { createPostOnce, type BskyRecordClient } from './lib/bsky-retry.js';
 // path had no cap at all.
 /** Hours a topic stays suppressed after being alerted. */
 const TOPIC_COOLDOWN_HOURS = 12;
-/** Max light-scan alerts per day, across all trackers. */
+/** Max light-scan alerts per day and language channel, across all trackers. */
 const ALERT_DAILY_CAP = 6;
 /** Word overlap above which two headlines are treated as the same story. */
 const TOPIC_MATCH_RATIO = 0.6;
@@ -304,6 +310,8 @@ export interface PublicAlert {
   /** Link preview target: the tracker page, so the preview is its card. */
   telegramPreviewUrl?: string;
   bluesky: BlueskyAlertRecord;
+  /** The message's language: 'es' goes only to the Spanish channels. */
+  lang: AlertLang;
 }
 
 export interface AlertResult {
@@ -347,6 +355,7 @@ export async function alertAndRecord(
     topicKey: alert.topicKey,
     ts: alertedAt,
     ...(outcome === 'unknown' ? { uncertain: true } : {}),
+    ...(alert.lang === 'es' ? { lang: 'es' as const } : {}),
   });
   deps.save(state);
   if (outcome === 'unknown') await deps.onUncertain?.(alert);
@@ -366,12 +375,13 @@ export async function alertAndRecord(
  *  outcome (see SendOutcome). Only `rejected` may be retried by a later scan. */
 export async function postTelegram(
   text: string,
-  opts: { fetchImpl?: FetchLike; env?: Env; timeoutMs?: number; previewUrl?: string } = {},
+  opts: { fetchImpl?: FetchLike; env?: Env; timeoutMs?: number; previewUrl?: string; chatId?: string } = {},
 ): Promise<SendOutcome> {
   const env = opts.env ?? process.env;
   const doFetch = opts.fetchImpl ?? (fetch as FetchLike);
   const token = env.TELEGRAM_BOT_TOKEN;
-  const chatId = env.TELEGRAM_CHAT_ID;
+  // The English channel unless the caller names another (the Spanish one).
+  const chatId = opts.chatId ?? env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) {
     console.warn('[light-scan] TELEGRAM_BOT_TOKEN/CHAT_ID missing; skipping post');
     return 'rejected';
@@ -490,11 +500,20 @@ export async function buildCardEmbed(
   };
 }
 
+/** The env names of a Bluesky account's credentials: the English account
+ *  (BLUESKY_HANDLE / BLUESKY_PASSWORD) or the Spanish one (…_ES). */
+function blueskyVars(account: AlertLang): { handle: string; password: string } {
+  return account === 'es'
+    ? { handle: SPANISH_SECRETS.blueskyHandle, password: SPANISH_SECRETS.blueskyPassword }
+    : { handle: 'BLUESKY_HANDLE', password: 'BLUESKY_PASSWORD' };
+}
+
 /** Log in with BLUESKY_HANDLE / BLUESKY_PASSWORD (the secrets the video and
- *  social posters already use). Null when either is missing. */
-async function loginBluesky(env: Env): Promise<BskyAlertClient | null> {
-  const handle = env.BLUESKY_HANDLE;
-  const password = env.BLUESKY_PASSWORD;
+ *  social posters already use), or the Spanish account's. Null when either is missing. */
+async function loginBluesky(env: Env, account: AlertLang = 'en'): Promise<BskyAlertClient | null> {
+  const vars = blueskyVars(account);
+  const handle = env[vars.handle];
+  const password = env[vars.password];
   if (!handle || !password) return null;
   const { BskyAgent } = await import('@atproto/api');
   const agent = new BskyAgent({ service: 'https://bsky.social' });
@@ -517,24 +536,46 @@ async function loginBluesky(env: Env): Promise<BskyAlertClient | null> {
  */
 export function makeBlueskyPoster(opts: {
   env?: Env;
-  login?: (env: Env) => Promise<BskyAlertClient | null>;
+  /** Which account posts: the English one (default) or the Spanish one. */
+  account?: AlertLang;
+  login?: (env: Env, account: AlertLang) => Promise<BskyAlertClient | null>;
   fetchThumb?: (url: string) => Promise<{ data: Uint8Array; mime: string } | null>;
   sleep?: (ms: number) => Promise<void>;
   delaysMs?: readonly number[];
   now?: () => Date;
 } = {}): (record: BlueskyAlertRecord) => Promise<BlueskyResult> {
   const env = opts.env ?? process.env;
+  const account = opts.account ?? 'en';
+  const vars = blueskyVars(account);
   const login = opts.login ?? loginBluesky;
   let client: Promise<BskyAlertClient | null> | null = null;
   let warned = false;
   return async (record) => {
-    if (!env.BLUESKY_HANDLE || !env.BLUESKY_PASSWORD) {
-      if (!warned) console.warn('[light-scan] ::warning::BLUESKY_HANDLE/BLUESKY_PASSWORD missing — alerts go to Telegram only');
+    // A record in the other language never reaches this account.
+    const recordLang: AlertLang = record.langs.includes('es') ? 'es' : 'en';
+    if (recordLang !== account) {
+      console.warn(`[light-scan] ::error::refused a ${recordLang} alert on the ${account} Bluesky account`);
+      return { outcome: 'skipped' };
+    }
+    if (!env[vars.handle] || !env[vars.password]) {
+      if (!warned) {
+        console.warn(account === 'es'
+          ? `[light-scan] ${missingSpanishWarning('bluesky', 'Spanish alerts')}`
+          : '[light-scan] ::warning::BLUESKY_HANDLE/BLUESKY_PASSWORD missing — alerts go to Telegram only');
+      }
       warned = true;
       return { outcome: 'skipped' };
     }
+    if (account === 'es') {
+      const problem = spanishBlueskyProblem(env);
+      if (problem) {
+        if (!warned) console.warn(`[light-scan] ::error::${problem}`);
+        warned = true;
+        return { outcome: 'skipped' };
+      }
+    }
     try {
-      client ??= login(env);
+      client ??= login(env, account);
       const c = await client;
       if (!c) return { outcome: 'skipped' };
       const { card, ...fields } = record;
@@ -576,7 +617,7 @@ export async function sendOpsAlert(
     return false;
   }
   // TELEGRAM_CHAT_ID is the public channel in this script (light-scan.yml).
-  if (chat === env.TELEGRAM_CHANNEL_ID || chat === env.TELEGRAM_CHAT_ID) {
+  if (chat === env.TELEGRAM_CHANNEL_ID || chat === env.TELEGRAM_CHAT_ID || chat === env.TELEGRAM_CHANNEL_ID_ES) {
     console.error('[light-scan] TELEGRAM_ALERT_CHAT_ID equals the public channel — refusing to send ops alert');
     return false;
   }
@@ -650,6 +691,38 @@ export function buildPublicAlert(
     telegramText: telegram.html,
     telegramPreviewUrl: telegram.previewUrl,
     bluesky: formatBlueskyAlert(input),
+    lang: input.lang,
+  };
+}
+
+/**
+ * Where an alert in `lang` may go. English: the English channel
+ * (TELEGRAM_CHAT_ID). Spanish: only the Spanish channel
+ * (TELEGRAM_CHANNEL_ID_ES), never the English one; without it, nowhere.
+ */
+export function alertRoute(lang: AlertLang, env: Env): { ok: true; chatId?: string } | { ok: false; reason: string } {
+  if (lang === 'en') return { ok: true };
+  const problem = spanishTelegramProblem(env);
+  if (problem) return { ok: false, reason: problem };
+  const chatId = spanishChannels(env).telegramChatId;
+  if (!chatId) return { ok: false, reason: `Spanish headline and no Spanish channel (${SPANISH_SECRETS.telegram} not set)` };
+  return { ok: true, chatId };
+}
+
+/**
+ * The cooldown and daily cap, counted per language channel: a story already
+ * alerted in the same language within TOPIC_COOLDOWN_HOURS, and the alerts
+ * that channel sent today. Entries without `lang` are the English channel's.
+ */
+export function alertLimits(
+  alerted: readonly AlertedEntry[], lang: AlertLang, tracker: string, key: string, now: Date = new Date(),
+): { dupe: boolean; sentToday: number } {
+  const mine = alerted.filter((a) => (a.lang ?? 'en') === lang);
+  const cooldownFrom = new Date(now.getTime() - TOPIC_COOLDOWN_HOURS * 3600_000).toISOString();
+  const today = now.toISOString().slice(0, 10);
+  return {
+    dupe: mine.some((a) => a.ts > cooldownFrom && a.tracker === tracker && sameTopic(a.topicKey, key)),
+    sentToday: mine.filter((a) => a.ts.slice(0, 10) === today).length,
   };
 }
 
@@ -667,16 +740,20 @@ export function loadAlertContext(
   slug: string,
   title: string,
   info: AlertTrackerInfo | undefined,
-  opts: { trackersDir?: string; now?: Date } = {},
+  opts: { trackersDir?: string; now?: Date; lang?: AlertLang } = {},
 ): AlertContext | undefined {
   try {
     const now = opts.now ?? new Date();
-    const dataDir = join(opts.trackersDir ?? PATHS.trackersDir, slug, 'data');
-    const kpisRaw = readJson(join(dataDir, 'kpis.json'));
+    const trackerDir = join(opts.trackersDir ?? PATHS.trackersDir, slug);
+    const dataDir = join(trackerDir, 'data');
+    // A Spanish alert takes context only from a Spanish translation the site
+    // serves (KPIs); events are English, so none.
+    const spanish = opts.lang === 'es';
+    const kpisRaw = spanish ? servedSpanishFile(trackerDir, 'kpis.json') : readJson(join(dataDir, 'kpis.json'));
     const kpis = (Array.isArray(kpisRaw) ? kpisRaw : []) as ContextKpi[];
     const events: ContextEvent[] = [];
     const evDir = join(dataDir, 'events');
-    if (existsSync(evDir)) {
+    if (!spanish && existsSync(evDir)) {
       const from = new Date(now.getTime() - CONTEXT_MAX_AGE_DAYS * 86_400_000).toISOString().slice(0, 10);
       for (const f of readdirSync(evDir)) {
         const m = f.match(/^(\d{4}-\d{2}-\d{2})\.json$/);
@@ -757,15 +834,26 @@ async function pollGdacs(): Promise<Candidate[]> {
 async function main() {
   const state = loadState();
   const seenUrls = new Set(state.seen.map((s) => s.url));
-  // One Bluesky session per scan, opened on the first alert that needs it.
-  const postBluesky = makeBlueskyPoster();
+  // One Bluesky session per scan and account, opened on the first alert that
+  // needs it. Each account takes only alerts in its own language.
+  const postBluesky: Record<AlertLang, ReturnType<typeof makeBlueskyPoster>> = {
+    en: makeBlueskyPoster(),
+    es: makeBlueskyPoster({ account: 'es' }),
+  };
   const allTrackers = loadAllTrackers();
   const trackerInfo = new Map(allTrackers.map((t) => [t.slug, alertTrackerInfo(t)]));
-  const alertMeta = (slug: string, title: string) => ({
+  const alertMeta = (slug: string, title: string, lang: AlertLang) => ({
     info: trackerInfo.get(slug),
-    context: loadAlertContext(slug, title, trackerInfo.get(slug)),
+    context: loadAlertContext(slug, title, trackerInfo.get(slug), { lang }),
   });
-  const postAlert = (text: string, a: PublicAlert) => postTelegram(text, { previewUrl: a.telegramPreviewUrl });
+  // English alerts to the English channel, Spanish ones to the Spanish
+  // channel only (alertRoute); never across.
+  const postAlert = (text: string, a: PublicAlert): Promise<SendOutcome> => {
+    const route = alertRoute(a.lang, process.env);
+    if (!route.ok) return Promise.resolve('rejected');
+    return postTelegram(text, { previewUrl: a.telegramPreviewUrl, chatId: route.chatId });
+  };
+  let warnedSpanish = false;
 
   // Retry Telegram alerts that Telegram rejected on a previous scan (the
   // candidate was already queued to pending — only the alert was lost). Only
@@ -776,20 +864,26 @@ async function main() {
     const stillFailed: typeof state.telegramFailed = [];
     for (let i = 0; i < pending.length; i++) {
       const f = pending[i];
-      // The retry entry kept only URL and title; publisherOf() works from the
-      // URL, so the label still names the source and its tier.
+      // The retry entry kept only URL, title and language; publisherOf()
+      // works from the URL, so the label still names the source and its tier.
+      const lang: AlertLang = f.lang ?? 'en';
+      if (!alertRoute(lang, process.env).ok) {
+        console.log(`[light-scan] dropped a queued ${lang} alert retry: its channel is no longer configured (${f.url})`);
+        continue;
+      }
+      const alert = buildPublicAlert({ ...f, language: lang }, {
+        score: f.score, tracker: f.tracker, topicKey: topicKeyOf(f.title), ...alertMeta(f.tracker, f.title, lang),
+      });
       const { outcome } = await alertAndRecord(
         state,
-        buildPublicAlert(f, {
-          score: f.score, tracker: f.tracker, topicKey: topicKeyOf(f.title), ...alertMeta(f.tracker, f.title),
-        }),
+        alert,
         {
           post: postAlert,
           // Drop the entry before saving, so a crash later in this scan never
           // re-sends a retried alert that went (or may have gone) public.
           save: (s) => { s.telegramFailed = [...stillFailed, ...pending.slice(i + 1)]; saveState(s); },
           onUncertain: notifyUncertain,
-          postBluesky,
+          postBluesky: postBluesky[alert.lang],
           onBlueskyFailed: notifyBlueskyFailed,
         },
       );
@@ -905,15 +999,14 @@ async function main() {
 
       // Suppress a repeat of a story already announced, and stop a busy day
       // from flooding the channel. Queuing for the heavy scan still happens
-      // below either way — this only governs what gets *posted*.
+      // below either way — this only governs what gets *posted*. Both are
+      // counted per language channel: a Spanish headline goes only to the
+      // Spanish channels, an English one only to the English ones.
       state.alerted = state.alerted ?? [];
       const key = topicKeyOf(cand.title);
-      const cooldownFrom = new Date(Date.now() - TOPIC_COOLDOWN_HOURS * 3600_000).toISOString();
-      const dupe = state.alerted.find(
-        (a) => a.ts > cooldownFrom && a.tracker === bestSlug && sameTopic(a.topicKey, key),
-      );
-      const today = new Date().toISOString().slice(0, 10);
-      const sentToday = state.alerted.filter((a) => a.ts.slice(0, 10) === today).length;
+      const lang = guessAlertLang(cand);
+      const route = alertRoute(lang, process.env);
+      const { dupe, sentToday } = alertLimits(state.alerted, lang, bestSlug, key);
 
       // Public only from a tier 1–2 publisher, or with a second independent
       // publisher on the same story (C-05). Tier 3–4 goes to the queue only.
@@ -931,18 +1024,28 @@ async function main() {
         console.log(
           `[light-scan] alert withheld (${publisher.name}, tier ${publisher.tier}, ${sources} independent source(s)) — queued only: ${cand.title.slice(0, 70)}`,
         );
+      } else if (!route.ok) {
+        note = `alert not posted: ${route.reason}`;
+        if (!warnedSpanish) {
+          console.log(lang === 'es' && !spanishChannels(process.env).telegramChatId
+            ? `[light-scan] ${missingSpanishWarning('telegram', 'Spanish-headline alerts')}`
+            : `[light-scan] ::error::${route.reason}`);
+          warnedSpanish = true;
+        }
+        console.log(`[light-scan] ${lang} alert not posted (${route.reason}) — queued only: ${cand.title.slice(0, 70)}`);
       } else if (dupe) {
         note = 'alert skipped (same story already alerted)';
         console.log(`[light-scan] skip alert (same story as earlier post): ${cand.title.slice(0, 70)}`);
       } else if (sentToday >= ALERT_DAILY_CAP) {
-        note = `alert skipped (daily cap ${ALERT_DAILY_CAP})`;
-        console.log(`[light-scan] daily alert cap reached (${ALERT_DAILY_CAP}) — queued only`);
+        note = `alert skipped (daily cap ${ALERT_DAILY_CAP}${lang === 'es' ? ', Spanish channel' : ''})`;
+        console.log(`[light-scan] daily alert cap reached (${ALERT_DAILY_CAP}, ${lang}) — queued only`);
       } else {
+        const alert = buildPublicAlert({ ...cand, language: lang }, {
+          score: bestScore, tracker: bestSlug, topicKey: key, sources, ...alertMeta(bestSlug, cand.title, lang),
+        });
         const result = await alertAndRecord(
           state,
-          buildPublicAlert(cand, {
-            score: bestScore, tracker: bestSlug, topicKey: key, sources, ...alertMeta(bestSlug, cand.title),
-          }),
+          alert,
           {
             post: postAlert,
             // state.seen already holds this scan's earlier candidates; write
@@ -950,7 +1053,7 @@ async function main() {
             // on disk but missing from pending-candidates.json.
             save: (s) => { saveState(s); savePending(pending, PATHS.pendingCandidates); },
             onUncertain: notifyUncertain,
-            postBluesky,
+            postBluesky: postBluesky[alert.lang],
             onBlueskyFailed: notifyBlueskyFailed,
           },
         );
@@ -970,6 +1073,7 @@ async function main() {
         state.telegramFailed.push({
           url: cand.url, title: cand.title, tracker: bestSlug,
           score: bestScore, ts: new Date().toISOString(),
+          ...(lang === 'es' ? { lang: 'es' as const } : {}),
         });
       }
       // Also queue for the next heavy scan: Telegram is just an alert channel,

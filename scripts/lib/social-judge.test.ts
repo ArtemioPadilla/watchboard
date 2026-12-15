@@ -2,7 +2,8 @@ import { describe, it, expect } from 'vitest';
 import {
   isHollowDigest, extractFigures, figureSet, isGrounded, judgeEntry, assignStatus, postprocessEntries, mergeQueue,
   decideStatus, contestedProblems, capContestedPerDay, findInconsistency, measuresOf, blueskyPostGate, settlePending,
-  stripLeadingEmoji, ENGLISH_ONLY_REASON, CONTESTED_CAP_REASON, type PriorPost,
+  stripLeadingEmoji, ENGLISH_ONLY_REASON, CONTESTED_CAP_REASON, NO_SPANISH_ACCOUNT_REASON, WRONG_ACCOUNT_REASON,
+  capLanguagePerDay, type PriorPost,
 } from './social-judge';
 import type { SocialConfig } from '../social-types';
 
@@ -114,7 +115,8 @@ describe('judgeEntry (SC-04)', () => {
 
   it('nothing is left pending: KILL is rejected, REVIEW and HOLD dropped, Spanish dropped — each with its reason', () => {
     const ok = judgeEntry(draft(), ctx);
-    expect(decideStatus({ type: 'digest', lang: 'es' }, ok, 0.85)).toEqual({ status: 'dropped', dropReason: ENGLISH_ONLY_REASON });
+    expect(decideStatus({ type: 'digest', lang: 'es' }, ok, 0.85)).toEqual({ status: 'dropped', dropReason: NO_SPANISH_ACCOUNT_REASON });
+    expect(decideStatus({ type: 'digest', lang: 'fr' }, ok, 0.85, { spanish: true })).toEqual({ status: 'dropped', dropReason: ENGLISH_ONLY_REASON });
     expect(decideStatus({ type: 'digest', lang: 'en' }, judgeEntry(draft({ judge: { verdict: 'KILL' } }), ctx), 0.85)).toMatchObject({ status: 'rejected', dropReason: expect.stringContaining('rejected its own post') });
     expect(decideStatus({ type: 'digest', lang: 'en' }, judgeEntry(draft({ judge: { verdict: 'HOLD' } }), ctx), 0.85).status).toBe('dropped');
     for (const type of ['digest', 'breaking', 'thread', 'data_viz', 'contested', 'stale_data', 'escalation', 'cross_tracker'] as const) {
@@ -324,5 +326,80 @@ describe('settlePending', () => {
     expect(edited).toMatchObject({ status: 'dropped', dropReason: expect.stringContaining('55,555') });
     const posted = { ...base, status: 'posted' as const };
     expect(settlePending(posted)).toBe(false);
+  });
+});
+
+// ── Spanish account (2026-12-15) ────────────────────────────────────────────
+
+describe('Spanish entries: their own account, the same rules', () => {
+  const es = (over: Record<string, unknown> = {}) => draft({
+    lang: 'es', text: 'Ébola en RD Congo: 12,484 casos confirmados y 6,162 muertes, según el ECDC.', hashtags: ['#Ébola', '#Watchboard'], ...over,
+  });
+
+  it('a Spanish entry is killed without the Spanish account and judged like any other with it', () => {
+    const enOnly = { ...ctx, config: { ...config, languages: ['en'] } };
+    expect(judgeEntry(es(), enOnly).verdict).toBe('KILL');
+    const j = judgeEntry(es(), { ...enOnly, spanish: true });
+    expect(j.verdict).toBe('PUBLISH');
+    expect(decideStatus({ type: 'digest', lang: 'es' }, j, 0.85, { spanish: true })).toEqual({ status: 'auto_approved' });
+    expect(decideStatus({ type: 'contested', lang: 'es' }, j, 0.85, { spanish: true })).toEqual({ status: 'auto_approved', approval: 'rules' });
+  });
+
+  it('figures not in the data drop a Spanish post too (Spanish separators count as the same figure)', () => {
+    expect(judgeEntry(es({ text: 'Ébola en RD Congo: 12.484 casos confirmados, según el ECDC.' }), { ...ctx, spanish: true }).verdict).toBe('PUBLISH');
+    const j = judgeEntry(es({ text: 'Ébola en RD Congo: 13,900 casos confirmados, según el ECDC.' }), { ...ctx, spanish: true });
+    expect(j.verdict).toBe('REVIEW');
+    expect(decideStatus({ type: 'digest', lang: 'es' }, j, 0.85, { spanish: true }).status).toBe('dropped');
+  });
+
+  it('postprocess: Spanish entries link the /es/ dashboard; event pages stay', () => {
+    const raw = [
+      { ...es(), link: 'https://watchboard.dev/drc-ebola/', publishAt: '2026-12-15T13:00:00Z' },
+      { ...es(), link: 'https://watchboard.dev/drc-ebola/events/2026-12-14-ecdc-update', publishAt: '2026-12-15T18:00:00Z' },
+      { ...draft(), publishAt: '2026-12-15T08:00:00Z' },
+    ];
+    const out = postprocessEntries(raw, { ...ctx, spanish: true, today: '2026-12-15', config: config as never, newId: () => 'id' });
+    expect(out.map((e) => [e.lang, e.link, e.status])).toEqual([
+      ['es', 'https://watchboard.dev/es/drc-ebola/', 'auto_approved'],
+      ['es', 'https://watchboard.dev/drc-ebola/events/2026-12-14-ecdc-update', 'auto_approved'],
+      ['en', 'https://watchboard.dev/drc-ebola/', 'auto_approved'],
+    ]);
+    const off = postprocessEntries(raw, { ...ctx, today: '2026-12-15', config: config as never, newId: () => 'id' });
+    expect(off.filter((e) => e.lang === 'es').every((e) => e.status !== 'auto_approved')).toBe(true);
+  });
+
+  it('the gate never crosses accounts', () => {
+    const now = new Date('2026-12-15T12:00:00Z');
+    const e = (lang: string) => ({ type: 'digest' as const, tracker: 't', lang, text: 'Noticias.', threadTweets: null });
+    expect(blueskyPostGate(e('es'), { priors: [], now })).toBe(ENGLISH_ONLY_REASON);
+    expect(blueskyPostGate(e('en'), { priors: [], now, platform: 'bluesky_es' })).toBe(WRONG_ACCOUNT_REASON);
+    expect(blueskyPostGate(e('es'), { priors: [], now, platform: 'bluesky_es' })).toBeNull();
+  });
+
+  it('one contested post a day per account: the English one does not block the Spanish one', () => {
+    const now = new Date('2026-12-15T12:00:00Z');
+    const contested = (lang: string) => ({ type: 'contested' as const, tracker: 't', lang, text: 'El ministerio dice 4,386. Israel dice 2,500.', threadTweets: null });
+    const enDone: PriorPost = { tracker: 'x', text: 'A says 1. B says 2.', publishedAt: '2026-12-15T08:00:00Z', type: 'contested', lang: 'en', platform: 'bluesky' };
+    expect(blueskyPostGate(contested('es'), { priors: [enDone], now, platform: 'bluesky_es' })).toBeNull();
+    const esDone: PriorPost = { ...enDone, lang: 'es', platform: 'bluesky_es' };
+    expect(blueskyPostGate(contested('es'), { priors: [esDone], now, platform: 'bluesky_es' })).toBe(CONTESTED_CAP_REASON);
+    expect(blueskyPostGate(contested('en'), { priors: [esDone], now })).toBeNull();
+  });
+
+  it('consistency is checked against the same account\'s posts, with Spanish separators', () => {
+    const now = new Date('2026-12-15T12:00:00Z');
+    const prior: PriorPost = { tracker: 't', text: 'Superó 13.000 casos confirmados.', publishedAt: '2026-12-14T08:00:00Z', lang: 'es', platform: 'bluesky_es' };
+    const lower = { type: 'digest' as const, tracker: 't', lang: 'es', text: 'Hay 12.956 casos confirmados.', threadTweets: null };
+    expect(blueskyPostGate(lower, { priors: [prior], now, platform: 'bluesky_es' })).toMatch(/12,956|12\.956/);
+    // An English post's figures do not hold the Spanish account back.
+    expect(blueskyPostGate(lower, { priors: [{ ...prior, lang: 'en', platform: 'bluesky', text: 'Passed 13,000 confirmed cases.' }], now, platform: 'bluesky_es' })).toBeNull();
+    expect(measuresOf('Superó 13.000 casos confirmados.', 'es')[0]).toMatchObject({ value: 13000 });
+  });
+
+  it('caps the Spanish entries of a day', () => {
+    const mk = (h: number, status = 'auto_approved') => ({ type: 'digest' as const, lang: 'es', status: status as 'auto_approved', publishAt: `2026-12-15T${String(h).padStart(2, '0')}:00:00Z` });
+    const entries = [mk(18), mk(8, 'posted'), mk(13), mk(22), mk(9), { ...mk(10), lang: 'en' }];
+    expect(capLanguagePerDay(entries, 'es', 3)).toBe(2);
+    expect(entries.map((e) => e.status)).toEqual(['dropped', 'posted', 'auto_approved', 'dropped', 'auto_approved', 'auto_approved']);
   });
 });

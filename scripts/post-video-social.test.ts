@@ -18,6 +18,7 @@ import {
   buildCaptionEs,
   buildBlueskyPostText,
   parseVideoArgs,
+  platformNamesFor,
   withLinkFacet,
   type VideoMeta,
 } from './post-video-social';
@@ -56,11 +57,17 @@ describe('narratedName', () => {
  * cut was posted to Bluesky as its own post (review 2026-12, V-04); it no
  * longer is, and the script says so instead of posting it.
  */
-describe('English only', () => {
-  it('takes the video path and --dry-run, and refuses --lang es', () => {
-    expect(parseVideoArgs(['v.mp4', '--dry-run'])).toEqual({ videoPath: 'v.mp4', dryRun: true });
-    expect(parseVideoArgs(['--lang', 'en', 'v.mp4'])).toEqual({ videoPath: 'v.mp4', dryRun: false });
-    expect(() => parseVideoArgs(['--lang', 'es', 'v.mp4'])).toThrow(/English only/);
+describe('one language per run', () => {
+  it('takes the video path and --dry-run; en by default, es for the Spanish account only, nothing else', () => {
+    expect(parseVideoArgs(['v.mp4', '--dry-run'])).toEqual({ videoPath: 'v.mp4', dryRun: true, lang: 'en' });
+    expect(parseVideoArgs(['--lang', 'en', 'v.mp4'])).toEqual({ videoPath: 'v.mp4', dryRun: false, lang: 'en' });
+    expect(parseVideoArgs(['v-es.mp4', '--lang', 'es'])).toEqual({ videoPath: 'v-es.mp4', dryRun: false, lang: 'es' });
+    expect(() => parseVideoArgs(['--lang', 'fr', 'v.mp4'])).toThrow(/--lang fr/);
+  });
+
+  it('a Spanish run posts only to the Spanish Bluesky account; an English run never to it', () => {
+    expect(platformNamesFor('es')).toEqual(['bluesky-es']);
+    expect(platformNamesFor('en')).not.toContain('bluesky-es');
   });
 
   it('keeps the Spanish caption in the record only, from real Spanish headlines', () => {

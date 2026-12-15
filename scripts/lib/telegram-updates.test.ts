@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import {
   hourlyUpdatesFor, selectUpdates, visibleLength, formatUpdateMessage, sendUpdate, runChannelUpdates, updateKey,
   tidySummary, eventForUpdate, eventUrl, eventPageDate, sourceTier, bestTier, relevantKpis, topicWords, displayName,
-  updatePriority, recentlyPosted, asOfLabel, contentWords,
+  updatePriority, recentlyPosted, asOfLabel, contentWords, formatUpdateMessageEs, spanishKpis,
   CAPTION_LIMIT, MAX_PER_RUN, DAILY_CAP, type TrackerLike, type SentLog, type HourlyUpdate, type EventLike, type KpiLike,
 } from './telegram-updates';
 
@@ -500,5 +500,114 @@ describe('runChannelUpdates', () => {
     const h = harness([tracker('a', [breaking('2026-12-08T18:00:00Z')])], []);
     expect(await h.run({ ...env, TELEGRAM_ALERT_CHAT_ID: '-100public' })).toBe(1);
     expect(h.f.calls).toHaveLength(0);
+  });
+});
+
+// ── Spanish channel (2026-12-15) ────────────────────────────────────────────
+
+describe('Spanish channel: tracker updates', () => {
+  const ES = 'Irán dispara misiles contra una base de EE. UU. en Qatar; el Pentágono reporta 1,200 muertos.';
+  const withEs = (generatedAt: string, summary: string, summaryEs?: string) => ({ ...breaking(generatedAt, summary), ...(summaryEs ? { summaryEs } : {}) });
+
+  it('hourlyUpdatesFor carries the Spanish summary when the digest has one', () => {
+    const t = tracker('iran-conflict', [withEs('2026-12-08T17:56:39Z', 'Iran fires missiles at a US base in Qatar', ES), breaking('2026-12-08T17:00:00Z', 'No Spanish')]);
+    const u = hourlyUpdatesFor(t, NOW);
+    expect(u[0].summaryEs).toBe(ES);
+    expect(u[1].summaryEs).toBeUndefined();
+  });
+
+  it('formats a Spanish message: Spanish labels, Spanish summary, /es/ tracker page, Spanish AI label, no English line', () => {
+    const t = tracker('iran-conflict', [], { shortName: 'Iran', kpis: [] });
+    const [u] = hourlyUpdatesFor(tracker('iran-conflict', [withEs('2026-12-08T17:56:39Z', 'Iran fires missiles at a US base in Qatar', ES)]), NOW);
+    const html = formatUpdateMessageEs(u, t, { now: NOW });
+    expect(html.split('\n')[0]).toBe('⚔️ <b>Iran</b> · actualización del tracker');
+    expect(html).toContain(ES);
+    expect(html).toContain('href="https://watchboard.dev/es/iran-conflict/?utm_source=telegram_es&utm_medium=channel&utm_campaign=tracker_update"');
+    expect(html).toContain(disclosureLine({ format: 'html', locale: 'es' }));
+    expect(html).not.toMatch(/tracker update|Timeline, sources|Source:|AI-generated/);
+    expect(visibleLength(html)).toBeLessThanOrEqual(CAPTION_LIMIT);
+  });
+
+  it('the event page (English only) is marked as such, with Spanish source tiers', () => {
+    const ev: EventLike = { id: 'iran-strikes-qatar', year: 'Dec 8, 2026', title: 'Iran fires missiles at US base in Qatar', partitionDate: '2026-12-08', sources: [{ name: 'Reuters', url: 'https://www.reuters.com/x', tier: 2 }] };
+    const t = tracker('iran-conflict', [], { shortName: 'Iran', kpis: [], events: [ev] });
+    const u: HourlyUpdate = { key: 'k', tracker: 'iran-conflict', generatedAt: '2026-12-08T17:56:39Z', date: '2026-12-08', summary: 'Iran fires missiles at a US base in Qatar', summaryEs: ES, eventIds: ['iran-strikes-qatar'] };
+    const html = formatUpdateMessageEs(u, t, { now: NOW });
+    expect(html).toContain('Fuente: Reuters · tier 2, medio principal');
+    expect(html).toMatch(/<a href="https:\/\/watchboard\.dev\/iran-conflict\/events\/[^"]+utm_source=telegram_es[^"]*">Página del evento en Watchboard \(en inglés\): fuentes, tiers y cronología<\/a>/);
+  });
+
+  it('KPI lines only from the served Spanish translation, matched by id; none without it', () => {
+    const en: KpiLike[] = [{ id: 'killed', label: 'Killed', value: '1,200', lastUpdated: '2026-12-08', deltaDetail: { value: 40 } }];
+    expect(spanishKpis(en, null)).toEqual([]);
+    expect(spanishKpis(en, [{ id: 'other', label: 'Otro', value: '1' }])).toEqual([]);
+    const es: KpiLike[] = [{ id: 'killed', label: 'Muertos', value: '1,200', lastUpdated: '2026-12-08' }];
+    expect(spanishKpis(en, es)).toEqual(es);
+    const u: HourlyUpdate = { key: 'k', tracker: 'iran-conflict', generatedAt: '2026-12-08T17:56:39Z', summary: 'Pentagon says 1,200 killed', summaryEs: ES };
+    const withServed = formatUpdateMessageEs(u, tracker('iran-conflict', [], { kpis: en, kpisEs: es }), { now: NOW });
+    expect(withServed).toContain('Muertos: 1,200, al 8 dic');
+    const without = formatUpdateMessageEs(u, tracker('iran-conflict', [], { kpis: en }), { now: NOW });
+    expect(without).not.toMatch(/Killed|Muertos/);
+  });
+
+  const envEs = { TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_CHANNEL_ID: '-100public', TELEGRAM_CHANNEL_ID_ES: '-100publico', TELEGRAM_ALERT_CHAT_ID: '-100ops' };
+  const runEs = (trackers: TrackerLike[], env: Record<string, string | undefined>, replies: Parameters<typeof fakeFetch>[0] = []) => {
+    let log: SentLog = { entries: [] };
+    const lines: string[] = [];
+    const f = fakeFetch(replies);
+    const go = () => runChannelUpdates({
+      env, lang: 'es', loadTrackers: () => trackers, loadSentLog: () => log, saveSentLog: (l) => { log = l; },
+      alert: () => {}, fetchFn: f.fetchFn, now: () => NOW, log: (m) => lines.push(m), sleep: async () => {}, isLive: async () => true,
+    });
+    return { go, f, lines, get log() { return log; } };
+  };
+
+  it('posts only updates with a Spanish summary, to the Spanish channel, in Spanish', async () => {
+    const h = runEs([
+      tracker('iran-conflict', [withEs('2026-12-08T17:56:39Z', 'Iran fires missiles at a US base in Qatar', ES)]),
+      tracker('ukraine-war', [breaking('2026-12-08T17:56:36Z', 'English only update')]),
+    ], envEs, [ok(21)]);
+    expect(await h.go()).toBe(0);
+    expect(h.f.calls).toHaveLength(1);
+    expect(h.f.calls[0].body.chat_id).toBe('-100publico');
+    expect(String(h.f.calls[0].body.caption ?? h.f.calls[0].body.text)).toContain(ES);
+    expect(String(h.f.calls[0].body.caption ?? h.f.calls[0].body.text)).not.toContain('English only update');
+    expect(h.log.entries.map((e) => e.key)).toEqual(['hourly::iran-conflict::2026-12-08T17:56:39Z']);
+  });
+
+  it('is a clean no-op with a warning without TELEGRAM_CHANNEL_ID_ES (never the English channel)', async () => {
+    const h = runEs([tracker('a', [withEs('2026-12-08T18:00:00Z', 'x', ES)])], { TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_CHANNEL_ID: '-100public' });
+    expect(await h.go()).toBe(0);
+    expect(h.f.calls).toHaveLength(0);
+    expect(h.log.entries).toEqual([]);
+    expect(h.lines[0]).toMatch(/^::warning::TELEGRAM_CHANNEL_ID_ES not set/);
+  });
+
+  it('refuses a Spanish channel equal to the English channel or the ops chat', async () => {
+    for (const bad of ['-100public', '-100ops']) {
+      const h = runEs([tracker('a', [withEs('2026-12-08T18:00:00Z', 'x', ES)])], { ...envEs, TELEGRAM_CHANNEL_ID_ES: bad });
+      expect(await h.go()).toBe(1);
+      expect(h.f.calls).toHaveLength(0);
+    }
+  });
+
+  it('the English run never posts the Spanish summary', async () => {
+    let log: SentLog = { entries: [] };
+    const f = fakeFetch([ok(1)]);
+    await runChannelUpdates({
+      env: envEs, loadTrackers: () => [tracker('a', [withEs('2026-12-08T18:00:00Z', 'Iran fires missiles at a US base in Qatar', ES)])],
+      loadSentLog: () => log, saveSentLog: (l) => { log = l; }, alert: () => {}, fetchFn: f.fetchFn, now: () => NOW,
+      log: () => {}, sleep: async () => {}, isLive: async () => true,
+    });
+    expect(f.calls[0].body.chat_id).toBe('-100public');
+    expect(JSON.stringify(f.calls[0].body)).not.toContain('Irán');
+  });
+
+  it('keeps the same caps as the English channel, counted on its own log', async () => {
+    const trackers = ['a', 'b', 'c', 'd', 'e'].map((s, i) => tracker(s, [withEs(`2026-12-08T17:5${i}:00Z`, 'x', ES)]));
+    const h = runEs(trackers, envEs, [ok(1), ok(2), ok(3)]);
+    expect(await h.go()).toBe(0);
+    expect(h.f.calls).toHaveLength(MAX_PER_RUN);
+    expect(h.log.entries.filter((e) => e.status === 'capped')).toHaveLength(5 - MAX_PER_RUN);
   });
 });

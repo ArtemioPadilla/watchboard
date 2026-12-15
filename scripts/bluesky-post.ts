@@ -17,12 +17,20 @@
  * `langs: ['en']` and shows the most specific link (the event page) with a
  * link facet that carries the full UTM URL.
  *
+ * `--account es` (2026-12-15) runs the same loop for the SEPARATE Spanish
+ * account: only `lang: 'es'` entries, `langs: ['es']`, its own spacing,
+ * contested cap and consistency history (`platform: 'bluesky_es'`), the
+ * Spanish AI label. The English run takes only `lang: 'en'` entries, so
+ * neither account ever posts or drops the other's. Without the Spanish
+ * secrets the Spanish run is a warning and touches nothing.
+ *
  * Usage:
- *   npx tsx scripts/bluesky-post.ts [--dry-run] [--from-rss]
+ *   npx tsx scripts/bluesky-post.ts [--dry-run] [--from-rss] [--account es]
  *
  * Environment:
  *   BLUESKY_HANDLE   — Bluesky handle (e.g. watchboard.bsky.social)
  *   BLUESKY_PASSWORD  — App password (not account password)
+ *   BLUESKY_HANDLE_ES / BLUESKY_PASSWORD_ES — the Spanish account (--account es)
  */
 import {
   loadBudget, saveBudget, loadHistory, saveHistory,
@@ -44,6 +52,7 @@ import { readFileSync, existsSync, statSync } from 'fs';
 import { join, basename } from 'path';
 import { pathToFileURL } from 'url';
 import { postKey, recentOwnPostIndex, type FeedAgentLike } from './lib/bluesky-feed-dedupe.js';
+import { missingSpanishWarning, spanishBlueskyProblem, spanishChannels } from './lib/spanish-channels.js';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
@@ -51,8 +60,12 @@ const BLUESKY_MAX_LENGTH = 300;
 const BLUESKY_MAX_GRAPHEMES = 300;
 const THREAD_DELAY_MS = 2000;
 const POST_DELAY_MS = 3000;
-/** Queue posts are English (owner decision 2026-12-14). */
+/** English-account posts are English (owner decision 2026-12-14); --from-rss uses it. */
 const POST_LANGS = [SOCIAL_LANGUAGE];
+
+/** Which Bluesky account a queue run posts as. */
+export type QueueAccount = 'en' | 'es';
+const PLATFORM: Record<QueueAccount, 'bluesky' | 'bluesky_es'> = { en: 'bluesky', es: 'bluesky_es' };
 
 // ── RSS types (for --from-rss mode) ──────────────────────────────────────────
 
@@ -67,11 +80,12 @@ interface RSSItem {
 
 // ── Bluesky client ────────────────────────────────────────────────────────────
 
-async function getBlueskyAgent(): Promise<BskyAgent | null> {
-  const handle = process.env.BLUESKY_HANDLE;
-  const password = process.env.BLUESKY_PASSWORD;
+async function getBlueskyAgent(account: QueueAccount = 'en'): Promise<BskyAgent | null> {
+  const es = account === 'es' ? spanishChannels(process.env).bluesky : null;
+  const handle = account === 'es' ? es?.handle : process.env.BLUESKY_HANDLE;
+  const password = account === 'es' ? es?.password : process.env.BLUESKY_PASSWORD;
   if (!handle || !password) {
-    console.log('[bluesky] Missing BLUESKY_HANDLE or BLUESKY_PASSWORD — skipping');
+    console.log(account === 'es' ? missingSpanishWarning('bluesky', 'queue posts') : '[bluesky] Missing BLUESKY_HANDLE or BLUESKY_PASSWORD — skipping');
     return null;
   }
   const agent = new BskyAgent({ service: 'https://bsky.social' });
@@ -456,6 +470,10 @@ function parseRSSItems(xmlText: string): RSSItem[] {
 
 export interface PostFromQueueDeps {
   getAgent?: () => Promise<BskyAgent | null>;
+  /** The English account (default) or the separate Spanish one. */
+  account?: QueueAccount;
+  /** Environment for the Spanish account check; process.env by default. */
+  env?: Record<string, string | undefined>;
   sleep?: (ms: number) => Promise<void>;
   now?: () => Date;
   /** Spacing between posts; BLUESKY_MIN_GAP_MS unless a test needs otherwise. */
@@ -465,6 +483,24 @@ export interface PostFromQueueDeps {
 export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {}): Promise<void> {
   const wait = deps.sleep ?? sleep;
   const now = (deps.now ?? (() => new Date()))();
+  const account = deps.account ?? 'en';
+  const platform = PLATFORM[account];
+  const lang = account === 'es' ? 'es' : SOCIAL_LANGUAGE;
+  const postLangs = [lang];
+  const tag = account === 'es' ? '[bluesky-es]' : '[bluesky]';
+  if (account === 'es' && !dryRun) {
+    // No Spanish account: nothing is read, settled or written.
+    const env = deps.env ?? process.env;
+    if (!spanishChannels(env).bluesky) {
+      console.log(missingSpanishWarning('bluesky', 'queue posts'));
+      return;
+    }
+    const problem = spanishBlueskyProblem(env);
+    if (problem) {
+      console.log(`::error::${problem}`);
+      return;
+    }
+  }
   const budget = loadBudget();
   const history = loadHistory();
   // Yesterday's file too: a slot GitHub never ran (60 of 120 in November)
@@ -472,7 +508,7 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
   const files: QueueFile[] = queueDatesToRead(now).map(date => ({ date, entries: loadQueue(date) as TrackedEntry[] }));
 
   if (files.every(f => f.entries.length === 0)) {
-    console.log(`[bluesky] No queue for ${files.map(f => f.date).join(' or ')}`);
+    console.log(`${tag} No queue for ${files.map(f => f.date).join(' or ')}`);
     return;
   }
 
@@ -497,7 +533,7 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
     for (const e of f.entries) {
       if (settlePending(e)) {
         touched.add(f);
-        console.log(`[bluesky] settled ${e.tracker}/${e.type}/${e.lang}: ${e.status}${e.dropReason ? ` (${e.dropReason})` : ''}`);
+        console.log(`${tag} settled ${e.tracker}/${e.type}/${e.lang}: ${e.status}${e.dropReason ? ` (${e.dropReason})` : ''}`);
       }
     }
   }
@@ -505,30 +541,31 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
   // Find due posts. Per-platform tracking (scripts/lib/social-due.ts): an
   // entry X already posted is still due here, and vice versa. Rule-approved
   // entries are Bluesky's to post; X waits for a human.
-  const dueOpts = { allowAutoApproved: true, allowRulesApproved: true, maxLatenessMs: CATCH_UP_MS };
-  for (const { file, entry } of selectMissedAcross(files, 'bluesky', now, dueOpts)) {
+  // Each account takes only entries in its own language.
+  const dueOpts = { allowAutoApproved: true, allowRulesApproved: true, maxLatenessMs: CATCH_UP_MS, languages: [lang] };
+  for (const { file, entry } of selectMissedAcross(files, platform, now, dueOpts)) {
     const reason = `not posted within the ${CATCH_UP_MS / 3_600_000} h catch-up window (slot ${entry.publishAt})`;
-    console.log(`::warning::[bluesky] ${entry.tracker}/${entry.type}/${entry.lang} (${file.date}): ${reason}`);
-    markDroppedOn(entry, 'bluesky', reason);
+    console.log(`::warning::${tag} ${entry.tracker}/${entry.type}/${entry.lang} (${file.date}): ${reason}`);
+    markDroppedOn(entry, platform, reason);
     touched.add(file);
   }
-  const due = selectDueAcross(files, 'bluesky', now, dueOpts);
+  const due = selectDueAcross(files, platform, now, dueOpts);
 
-  console.log(`[bluesky] ${due.length} posts due (${files.map(f => `${f.entries.length} in ${f.date}`).join(', ')})`);
+  console.log(`${tag} ${due.length} posts due (${files.map(f => `${f.entries.length} in ${f.date}`).join(', ')})`);
   const saveTouched = () => { for (const f of touched) saveQueue(f.date, f.entries); };
   if (due.length === 0) {
     if (!dryRun) saveTouched();
     return;
   }
 
-  let lastAt = lastPostedAt(files, history, 'bluesky');
+  let lastAt = lastPostedAt(files, history, platform);
   const gapMs = deps.minGapMs ?? BLUESKY_MIN_GAP_MS;
   const minutesSince = (t: number) => Math.round((now.getTime() - t) / 60_000);
 
   if (dryRun) {
     console.log('\n[DRY RUN] Would post:');
     for (const { entry } of due) {
-      const gate = blueskyPostGate(entry, { priors: history, now });
+      const gate = blueskyPostGate(entry, { priors: history, now, platform });
       if (gate) {
         console.log(`\n  [drop ${entry.type}/${entry.lang}] ${entry.tracker}: ${gate}`);
         continue;
@@ -553,7 +590,7 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
     return;
   }
 
-  const agent = await (deps.getAgent ?? getBlueskyAgent)();
+  const agent = await (deps.getAgent ?? (() => getBlueskyAgent(account)))();
   if (!agent) return;
 
   // Persist after every post: a crash or a cancelled job between two posts
@@ -567,7 +604,7 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
   const feedIndex = await recentOwnPostIndex(
     agent as unknown as FeedAgentLike, agent.session?.did ?? '', Date.now(), 48 * 3600_000,
   );
-  const linkFor = (entry: QueueEntry): string => platformLink(entry.link, 'bluesky', entry);
+  const linkFor = (entry: QueueEntry): string => platformLink(entry.link, platform, entry);
   const firstPostText = (entry: QueueEntry, emoji: string): string =>
     entry.threadTweets && entry.threadTweets.length > 0
       ? fitWhole(
@@ -579,8 +616,9 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
   // The injected clock in tests; the real one in production (they agree there).
   const stamp = () => (deps.now ? now : new Date()).toISOString();
   const record = (file: QueueFile, entry: TrackedEntry, uri: string) => {
-    markPostedOn(entry, 'bluesky', { id: uri, at: stamp() });
-    recordBlueskyPost(budget);
+    markPostedOn(entry, platform, { id: uri, at: stamp() });
+    // The budget's Bluesky counter is the English account's (social-budget.ts).
+    if (platform === 'bluesky') recordBlueskyPost(budget);
     history.push({
       tweetId: uri,
       date: file.date,
@@ -592,7 +630,7 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
       cost: 0,
       utmClicks: 0,
       publishedAt: entry.postedAt ?? stamp(),
-      platform: 'bluesky',
+      platform,
     });
     persist(file);
   };
@@ -610,16 +648,16 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
       if (existing) {
         // History was written by the run that published it; counting here
         // would double it.
-        markPostedOn(entry, 'bluesky', { id: existing, at: new Date().toISOString() });
-        console.log(`::notice::[bluesky] ${entry.tracker}/${entry.type}/${entry.lang} already on the feed (${existing}) — marked posted, not re-posted`);
+        markPostedOn(entry, platform, { id: existing, at: new Date().toISOString() });
+        console.log(`::notice::${tag} ${entry.tracker}/${entry.type}/${entry.lang} already on the feed (${existing}) — marked posted, not re-posted`);
         persist(file);
         continue;
       }
 
-      const gate = blueskyPostGate(entry, { priors: history, now });
+      const gate = blueskyPostGate(entry, { priors: history, now, platform });
       if (gate) {
-        markDroppedOn(entry, 'bluesky', gate);
-        console.log(`::notice::[bluesky] dropped ${entry.tracker}/${entry.type}/${entry.lang}: ${gate}`);
+        markDroppedOn(entry, platform, gate);
+        console.log(`::notice::${tag} dropped ${entry.tracker}/${entry.type}/${entry.lang}: ${gate}`);
         persist(file);
         continue;
       }
@@ -657,7 +695,7 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
             root: rootRef,
             parent: parentRef,
             embed,
-            langs: POST_LANGS,
+            langs: postLangs,
             ...(isLast ? { link } : {}),
           });
 
@@ -709,8 +747,8 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
           console.warn(`[bluesky] Embed creation failed, posting without:`, err);
         }
 
-        const result = await postSkeet(agent, formatted, { embed, langs: POST_LANGS, link });
-        console.log(`[bluesky] Posted: ${entry.tracker}/${entry.type}/${entry.lang} → ${result?.uri ?? 'FAILED'}${imageUrl ? ' (with image)' : ''}`);
+        const result = await postSkeet(agent, formatted, { embed, langs: postLangs, link });
+        console.log(`${tag} Posted: ${entry.tracker}/${entry.type}/${entry.lang} → ${result?.uri ?? 'FAILED'}${imageUrl ? ' (with image)' : ''}`);
 
         // Only mark as posted if the post succeeded
         if (result?.uri) {
@@ -731,9 +769,11 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
   saveHistory(history);
 
   if (waiting > 0) {
-    console.log(`[bluesky] ${waiting} due entr${waiting === 1 ? 'y waits' : 'ies wait'} for a later slot: at most one post per ${gapMs / 60_000} min${lastAt === null ? '' : ` (last ${minutesSince(lastAt)} min ago)`}.`);
+    console.log(`${tag} ${waiting} due entr${waiting === 1 ? 'y waits' : 'ies wait'} for a later slot: at most one post per ${gapMs / 60_000} min${lastAt === null ? '' : ` (last ${minutesSince(lastAt)} min ago)`}.`);
   }
-  console.log(`[bluesky] Done. ${posted}/${due.length} posted (${budget.bluesky?.posts ?? 0} this month; Bluesky is not charged to the X budget).`);
+  console.log(account === 'es'
+    ? `${tag} Done. ${posted}/${due.length} posted.`
+    : `${tag} Done. ${posted}/${due.length} posted (${budget.bluesky?.posts ?? 0} this month; Bluesky is not charged to the X budget).`);
 }
 
 // ── RSS mode ──────────────────────────────────────────────────────────────────
@@ -848,11 +888,15 @@ async function postFromRSS(dryRun: boolean): Promise<void> {
 async function main(): Promise<void> {
   const dryRun = process.argv.includes('--dry-run');
   const fromRSS = process.argv.includes('--from-rss');
+  const i = process.argv.indexOf('--account');
+  const account: QueueAccount = i >= 0 && process.argv[i + 1] === 'es' ? 'es' : 'en';
 
   if (fromRSS) {
+    // The RSS feed is English: never the Spanish account.
+    if (account === 'es') { console.log('::error::--from-rss posts English only; not with --account es'); process.exitCode = 1; return; }
     await postFromRSS(dryRun);
   } else {
-    await postFromQueue(dryRun);
+    await postFromQueue(dryRun, { account });
   }
 }
 

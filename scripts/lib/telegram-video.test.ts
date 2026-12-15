@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { postVideoOnce, classifyTelegramResponse, runTelegramVideoPost, labelVideoCaption, VIDEO_CAPTION_LIMIT, type VideoRecordLike } from './telegram-video';
 import { disclosureLine } from '../../src/lib/ai-disclosure';
 
@@ -124,5 +124,48 @@ describe('labelVideoCaption', () => {
     await runTelegramVideoPost(['v.mp4', '--record', 'r.json'], env, { ...deps, fileExists: (p) => p === 'v.mp4' });
     expect(sent).toHaveLength(2);
     for (const c of sent) expect(c).toContain(disclosureLine({ format: 'html' }));
+  });
+});
+
+// 2026-12-15: the separate Spanish channel.
+describe('runTelegramVideoPost --channel es', () => {
+  const deps = { log: () => {}, today: () => '2026-12-15', fileExists: () => true, readText: () => '🔴 <b>Resumen diario de Watchboard</b>\n\n#Watchboard' };
+  const args = ['v-es.mp4', '--record', 'r.json', '--caption-file', 'c.txt', '--channel', 'es'];
+
+  it('posts to TELEGRAM_CHANNEL_ID_ES, recorded as telegram-es, with the Spanish AI label', async () => {
+    const calls: Array<{ chatId: string; recordKey?: string; caption: string }> = [];
+    const post: typeof postVideoOnce = async (d) => { calls.push(d); return 'sent'; };
+    const env = { TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_CHANNEL_ID: '-100en', TELEGRAM_CHANNEL_ID_ES: '-100es' };
+    expect(await runTelegramVideoPost(args, env, { ...deps, post })).toBe(0);
+    expect(calls).toHaveLength(1);
+    expect(calls[0].chatId).toBe('-100es');
+    expect(calls[0].recordKey).toBe('telegram-es');
+    expect(calls[0].caption).toContain(disclosureLine({ format: 'html', locale: 'es' }));
+    expect(calls[0].caption).not.toContain(disclosureLine({ format: 'html' }));
+  });
+
+  it('is a clean no-op with a warning without the secret: never the English channel', async () => {
+    const lines: string[] = [];
+    const post = vi.fn();
+    expect(await runTelegramVideoPost(args, { TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_CHANNEL_ID: '-100en' }, { ...deps, post, log: (m) => lines.push(m) })).toBe(0);
+    expect(post).not.toHaveBeenCalled();
+    expect(lines[0]).toMatch(/^::warning::TELEGRAM_CHANNEL_ID_ES not set/);
+  });
+
+  it('refuses a Spanish channel equal to the English one', async () => {
+    const post = vi.fn();
+    expect(await runTelegramVideoPost(args, { TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_CHANNEL_ID: '-100en', TELEGRAM_CHANNEL_ID_ES: '-100en' }, { ...deps, post })).toBe(1);
+    expect(post).not.toHaveBeenCalled();
+  });
+
+  it('the Spanish post has its own record key, so it is not skipped because the English one went out', async () => {
+    const record: VideoRecordLike = { date: '2026-12-15', posted: { telegram: { url: 'telegram:message/1', postedAt: 'x' } } };
+    const fetchFn = (async () => new Response(JSON.stringify({ ok: true, result: { message_id: 9 } }), { status: 200 })) as unknown as typeof fetch;
+    const r = await postVideoOnce({
+      recordPath: 'r.json', date: '2026-12-15', videoPath: 'v.mp4', caption: 'c', chatId: '-100es', token: 'T', recordKey: 'telegram-es',
+      fetchFn, readFile: () => Buffer.from('mp4'), loadRecord: () => record, saveRecord: () => {},
+    });
+    expect(r).toBe('sent');
+    expect(record.posted['telegram-es']).toMatchObject({ url: 'telegram:message/9' });
   });
 });

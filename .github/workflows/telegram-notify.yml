@@ -6,6 +6,11 @@ name: Telegram Channel Notifications
 # the daily video is a recap. Infra alerts never come here: they go to
 # TELEGRAM_ALERT_CHAT_ID through scripts/ci/ops-alert.sh / push-state.sh.
 #
+# The same run posts the Spanish version to a SEPARATE Spanish channel
+# (TELEGRAM_CHANNEL_ID_ES) for updates whose digest carries the act agent's
+# Spanish summary; until that secret exists it is a warning and nothing else.
+# Spanish never goes to the English channel, nor English to the Spanish one.
+#
 # Input is the breaking digest each hourly update commits to
 # trackers/<slug>/data/digests.json. Until 2026-12 it read
 # public/_hourly/today-updates.json, which only the disabled X steps of
@@ -67,6 +72,8 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          # The Spanish channel (optional; unset = warning, no Spanish posts).
+          TELEGRAM_CHANNEL_ID_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES }}
           # ops-alert.sh: PRIVATE ops chat only (refuses if equal to the channel).
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
         run: npx tsx scripts/telegram-channel.ts
@@ -85,17 +92,18 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [ ! -f public/_hourly/telegram-sent.json ]; then
+          if [ ! -f public/_hourly/telegram-sent.json ] && [ ! -f public/_hourly/telegram-sent-es.json ]; then
             echo "No sent log written"
             exit 0
           fi
-          git add public/_hourly/telegram-sent.json
+          [ -f public/_hourly/telegram-sent.json ] && git add public/_hourly/telegram-sent.json
+          [ -f public/_hourly/telegram-sent-es.json ] && git add public/_hourly/telegram-sent-es.json
           if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0
           fi
           git commit -m "chore(telegram): update sent log $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          PUSH_STATE_DETAIL="$(git show -p --format= HEAD -- public/_hourly/telegram-sent.json | grep '^+.*"key"' | head -20)"
+          PUSH_STATE_DETAIL="$(git show -p --format= HEAD -- public/_hourly/telegram-sent.json public/_hourly/telegram-sent-es.json | grep '^+.*"key"' | head -20)"
           export PUSH_STATE_DETAIL
           bash scripts/ci/push-state.sh telegram-sent 5
 

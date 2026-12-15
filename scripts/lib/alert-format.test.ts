@@ -267,15 +267,25 @@ describe('formatTelegramAlert: headline first, context, tracker, honesty line la
     expect(m.previewUrl).toBe('https://watchboard.dev/iran-conflict/?utm_source=telegram&utm_medium=alert');
   });
 
-  it('aggregator, corroborated, Spanish headline: English around it, no /es/ link', () => {
+  it('aggregator, corroborated, Spanish headline: Spanish all round, the /es/ tracker page (Spanish channel only)', () => {
     const m = formatTelegramAlert(input(GN_ES, { tracker: 'sheinbaum-presidency', trackerShortName: 'Sheinbaum', icon: undefined, sources: 2 }));
     expect(m.html).toMatchInlineSnapshot(`
       "<b>Sheinbaum anuncia reforma tras la elección judicial</b>
 
-      <a href="https://watchboard.dev/sheinbaum-presidency/?utm_source=telegram&amp;utm_medium=alert">Sheinbaum tracker on Watchboard</a>
+      <a href="https://watchboard.dev/es/sheinbaum-presidency/?utm_source=telegram_es&amp;utm_medium=alert">Tracker de Sheinbaum en Watchboard</a>
 
-      <i>Automated alert, not yet verified · El Universal via Google News (tier 4) · 2 sources · <a href="https://news.google.com/rss/articles/CBMiabc?oc=5">source</a></i>"
+      <i>Alerta automática, sin verificar · El Universal vía Google News (tier 4) · 2 fuentes · <a href="https://news.google.com/rss/articles/CBMiabc?oc=5">fuente</a></i>"
     `);
+    expect(m.previewUrl).toBe('https://watchboard.dev/es/sheinbaum-presidency/?utm_source=telegram_es&utm_medium=alert');
+  });
+
+  it('a Spanish context line is Spanish (KPI from a served Spanish translation)', () => {
+    const m = formatTelegramAlert(input(GN_ES, {
+      tracker: 'sheinbaum-presidency', trackerShortName: 'Sheinbaum', icon: '🇲🇽',
+      context: { kind: 'kpi', label: 'Aprobación presidencial', value: '68%', asOf: '2026-12-10', contested: true },
+    }));
+    expect(m.html.split('\n')[2]).toBe('En el tracker: Aprobación presidencial: 68%, al 10 dic (en disputa)');
+    expect(m.html).not.toMatch(/On the tracker|as of|Automated alert|tracker on Watchboard/);
   });
 
   it('escapes HTML in everything it did not write', () => {
@@ -290,7 +300,9 @@ describe('formatTelegramAlert: headline first, context, tracker, honesty line la
       expect(html).not.toMatch(/breaking|⚡|⚠️/i);
       expect(html).not.toMatch(/score|0\.\d\d/);
       expect(html).not.toContain('(mh17-shootdown');
-      expect(html.split('\n').pop()).toMatch(/^<i>Automated alert, not yet verified · .+ \(tier [1-4]\) · /);
+      expect(html.split('\n').pop()).toMatch(c === GN_ES
+        ? /^<i>Alerta automática, sin verificar · .+ \(tier [1-4]\) · /
+        : /^<i>Automated alert, not yet verified · .+ \(tier [1-4]\) · /);
     }
   });
 
@@ -323,8 +335,12 @@ describe('formatBlueskyAlert', () => {
     });
   });
 
-  it('a Spanish headline is tagged es as well as en', () => {
-    expect(formatBlueskyAlert(input(GN_ES)).langs).toEqual(['en', 'es']);
+  it('a Spanish alert is Spanish only: langs [es], the /es/ page as its card, a Spanish card description', () => {
+    const r = formatBlueskyAlert(input(GN_ES, { tracker: 'sheinbaum-presidency', trackerName: 'Sheinbaum Presidency' }));
+    expect(r.langs).toEqual(['es']);
+    expect(r.card?.uri).toBe('https://watchboard.dev/es/sheinbaum-presidency/?utm_source=bluesky_es&utm_medium=alert');
+    expect(r.card?.description).toBe('Tracker en vivo con cronología, cifras y el nivel (tier) de cada fuente.');
+    expect(r.text).not.toMatch(/Automated|source$/);
   });
 
   it('drops the context line before it shortens the headline', () => {
@@ -343,8 +359,8 @@ describe('formatBlueskyAlert', () => {
     const head = r.text.split('\n')[0];
     expect(head.endsWith('…')).toBe(true);
     for (const w of head.slice('🇮🇷 '.length, -1).split(' ')) expect(long.title.split(' ')).toContain(w);
-    expect(r.text.split('\n').pop()).toBe('Automated alert, not yet verified · El Universal via Google News (tier 4) · 2 sources · source');
-    expect(decode(r.text, r.facets[0])).toBe('source');
+    expect(r.text.split('\n').pop()).toBe('Alerta automática, sin verificar · El Universal vía Google News (tier 4) · 2 fuentes · fuente');
+    expect(decode(r.text, r.facets[0])).toBe('fuente');
   });
 
   it('every real title fits both channels with the footer intact and no word cut', () => {

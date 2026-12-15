@@ -46,6 +46,17 @@ jobs:
           BLUESKY_PASSWORD: ${{ secrets.BLUESKY_PASSWORD }}
         run: npx tsx scripts/bluesky-post.ts
 
+      # The SEPARATE Spanish Bluesky account (2026-12-15): only `lang: es`
+      # entries, which the nightly drafts only while this account exists.
+      # Without the secrets: a warning, nothing read or written. The English
+      # step above never posts Spanish, and this one never posts English.
+      - name: Post due items from queue to the Spanish Bluesky account
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_HANDLE_ES: ${{ secrets.BLUESKY_HANDLE_ES }}
+          BLUESKY_PASSWORD_ES: ${{ secrets.BLUESKY_PASSWORD_ES }}
+        run: npx tsx scripts/bluesky-post.ts --account es
+
       # X, staged restart after the April 2026 suspension (#235).
       #   - Off until the repository variable X_POSTING_ENABLED is 'true'.
       #   - Even then, only entries a human approved in /social/ are posted.

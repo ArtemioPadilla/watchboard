@@ -246,12 +246,13 @@ describe('publishing by rules (2026-12-15)', () => {
     expect(store.queues[TODAY][0].status).toBe('approved');
   });
 
-  it('drops a Spanish entry with the owner-decision reason and posts nothing in Spanish', async () => {
+  it('the English account never posts a Spanish entry, and leaves it for the Spanish account', async () => {
     store.queues[TODAY] = [entry('es', 'Titular\ncuerpo', { lang: 'es', status: 'auto_approved' })];
     const { agent, posted } = makeAgent();
     await offline(() => run(agent));
     expect(posted).toHaveLength(0);
-    expect(store.queues[TODAY][0]).toMatchObject({ status: 'dropped', dropReason: 'social is English-only (owner decision 2026-12-14)' });
+    expect(store.queues[TODAY][0]).toMatchObject({ status: 'auto_approved' });
+    expect(store.queues[TODAY][0].droppedOn).toBeUndefined();
   });
 
   // Audit finding 10: "passed 13,000 confirmed cases" on Dec 12, "12,956 confirmed" on Dec 13.
@@ -330,5 +331,77 @@ describe('fitting without cutting words (audit finding 2)', () => {
     const out = withLinkFacet(text, detected, 'watchboard.dev/x/events/abc…', 'https://watchboard.dev/x/events/abcdef?utm_source=bluesky');
     expect(out).toHaveLength(1);
     expect(out[0].features[0].uri).toContain('abcdef?utm_source=bluesky');
+  });
+});
+
+// 2026-12-15: the separate Spanish account (--account es).
+describe('the Spanish Bluesky account', () => {
+  beforeEach(() => {
+    store.saves = [];
+    store.budgetSaves = [];
+    store.history = [];
+    store.queues = {};
+    store.budget = { monthlyTarget: 1, currentMonth: '2026-09', spent: 0, tweetsPosted: 0, remaining: 1, ledger: 2, bluesky: { posts: 0 } };
+  });
+  const offline = async (fn: () => Promise<void>) => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+    try { await fn(); } finally { fetchSpy.mockRestore(); }
+  };
+  const esEnv = { BLUESKY_HANDLE: 'watchboard.bsky.social', BLUESKY_HANDLE_ES: 'watchboard-es.bsky.social', BLUESKY_PASSWORD_ES: 'pw' };
+  const runEs = (agent: any, now = NOW, env: Record<string, string | undefined> = esEnv) =>
+    postFromQueue(false, { account: 'es', env, getAgent: async () => agent, sleep: async () => {}, now: () => now });
+
+  it('is a clean no-op with a warning without its secrets: nothing read, settled or written', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    store.queues[TODAY] = [entry('es', 'Titular\ncuerpo', { lang: 'es', status: 'auto_approved' })];
+    const getAgent = vi.fn();
+    await postFromQueue(false, { account: 'es', env: { BLUESKY_HANDLE: 'x' }, getAgent, now: () => NOW });
+    expect(getAgent).not.toHaveBeenCalled();
+    expect(store.saves).toEqual([]);
+    expect(log.mock.calls.flat().join(' ')).toMatch(/::warning::BLUESKY_HANDLE_ES\/BLUESKY_PASSWORD_ES not set/);
+    log.mockRestore();
+  });
+
+  it('refuses a Spanish handle equal to the English one', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    store.queues[TODAY] = [entry('es', 'Titular\ncuerpo', { lang: 'es', status: 'auto_approved' })];
+    const getAgent = vi.fn();
+    await postFromQueue(false, { account: 'es', env: { ...esEnv, BLUESKY_HANDLE_ES: 'watchboard.bsky.social' }, getAgent, now: () => NOW });
+    expect(getAgent).not.toHaveBeenCalled();
+    log.mockRestore();
+  });
+
+  it('posts only Spanish entries, tagged es, with its own UTM and history platform; English entries are left alone', async () => {
+    store.queues[TODAY] = [
+      entry('en', 'Headline\nbody', { status: 'auto_approved', publishAt: '2026-09-24T00:00:00Z' }),
+      entry('es', 'Titular en español\ncuerpo', { lang: 'es', status: 'auto_approved', publishAt: '2026-09-24T01:00:00Z', link: 'https://watchboard.dev/es/gaza-war/' }),
+    ];
+    const { agent, posted } = makeAgent();
+    await offline(() => runEs(agent));
+    expect(posted).toHaveLength(1);
+    expect(posted[0].langs).toEqual(['es']);
+    expect(posted[0].text).toContain('Titular en español');
+    expect(posted[0].text).toContain(shortDisclosureLine({ locale: 'es' }));
+    expect(posted[0].text).toContain('🔗 watchboard.dev/es/gaza-war/');
+    const uri = posted[0].facets.find((f: any) => f.features[0].$type === 'app.bsky.richtext.facet#link').features[0].uri;
+    expect(new URL(uri).searchParams.get('utm_source')).toBe('bluesky_es');
+    expect(store.queues[TODAY][1].postedTo.bluesky_es).toBeDefined();
+    expect(store.queues[TODAY][0]).toMatchObject({ status: 'auto_approved' });
+    expect(store.history.at(-1)).toMatchObject({ platform: 'bluesky_es', lang: 'es' });
+    // The English budget counter is not the Spanish account's.
+    expect(store.budget.bluesky.posts).toBe(0);
+  });
+
+  it('spacing is per account: an English post a minute ago does not hold the Spanish one back', async () => {
+    store.history = [{ tracker: 'x', text: 't', type: 'digest', lang: 'en', platform: 'bluesky', publishedAt: '2026-09-24T08:04:00Z' }];
+    store.queues[TODAY] = [
+      entry('a', 'Uno\ncuerpo', { lang: 'es', status: 'auto_approved' }),
+      entry('b', 'Dos\ncuerpo', { lang: 'es', status: 'auto_approved', publishAt: '2026-09-24T01:00:00Z' }),
+    ];
+    const { agent, posted } = makeAgent();
+    await offline(() => runEs(agent));
+    expect(posted).toHaveLength(1);
+    await offline(() => runEs(agent, new Date(NOW.getTime() + 20 * 60_000)));
+    expect(posted).toHaveLength(1);
   });
 });
