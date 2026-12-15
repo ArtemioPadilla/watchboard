@@ -2,6 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { shortDisclosureLine } from '../../src/lib/ai-disclosure';
 import { labelVideoCaption, VIDEO_CAPTION_LIMIT } from './telegram-video';
 import {
+  buildBlueskyVideoTextEs, buildTelegramVideoCaptionEs, blueskyLeadLinkEs, listNamesEs, displayDateEs, NOTHING_IN_SPANISH,
+} from './video-caption';
+import { disclosureLine } from '../../src/lib/ai-disclosure';
+import {
   blueskyLeadLink,
   blueskyLinkDisplay,
   blueskyLinkFacet,
@@ -245,5 +249,53 @@ describe('helpers', () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+});
+
+// 2026-12-15: texts for the separate Spanish channels.
+
+describe('Spanish video texts', () => {
+  const brief = {
+    date: '2026-12-14',
+    trackers: [
+      { slug: 'mexico', name: 'Mexico', headline: 'Sheinbaum Claims 51% Drop In Homicides', headlineEs: 'El Segundo Informe de Sheinbaum afirma una caída de 51% en homicidios' },
+      { slug: 'ukraine-war', name: 'Ukraine', headline: 'Russia Hammers Kyiv' },
+      { slug: 'colombia', name: 'Colombia', headline: 'Petro Signs Decree', headlineEs: 'Petro firma un decreto de emergencia económica' },
+    ],
+  };
+
+  it('Bluesky: Spanish headlines only, /es/ link, Spanish AI label, within 300 and no English item', () => {
+    const t = buildBlueskyVideoTextEs(brief)!;
+    expect(t).toBe(`📊 Resumen de hoy: El Segundo Informe de Sheinbaum afirma una caída de 51% en homicidios. También: Colombia.\n\nwatchboard.dev/es/mexico/\n${shortDisclosureLine({ locale: 'es' })}`);
+    expect(t).not.toMatch(/Ukraine|Russia|Today/);
+    expect(graphemeLength(t)).toBeLessThanOrEqual(300);
+    expect(blueskyLeadLinkEs(t, brief)).toEqual({ display: 'watchboard.dev/es/mexico/', url: 'https://watchboard.dev/es/mexico/' });
+  });
+
+  it('Bluesky: fits by dropping names and leads, never cutting a headline; null with no Spanish headline', () => {
+    const long = { date: brief.date, trackers: [{ ...brief.trackers[0], headlineEs: `${'Una frase muy larga sobre el informe '.repeat(9).trim()}` }, brief.trackers[2]] };
+    const t = buildBlueskyVideoTextEs(long)!;
+    expect(graphemeLength(t)).toBeLessThanOrEqual(300);
+    expect(t).toContain('Petro firma un decreto de emergencia económica.');
+    expect(t).not.toContain('…');
+    expect(buildBlueskyVideoTextEs({ date: brief.date, trackers: [brief.trackers[1]] })).toBeNull();
+  });
+
+  it('Telegram: Spanish title and date, /es/ links with telegram_es, Spanish headlines only, room for the Spanish label', () => {
+    const c = buildTelegramVideoCaptionEs(brief, 'breaking')!;
+    expect(c.split('\n')[0]).toBe('🔴 <b>Resumen diario de Watchboard</b> · 14 dic 2026');
+    expect(c).toContain('<a href="https://watchboard.dev/es/mexico/?utm_source=telegram_es&amp;utm_medium=video&amp;utm_campaign=daily-brief">Mexico</a></b>: El Segundo Informe de Sheinbaum afirma una caída de 51% en homicidios.');
+    expect(c).not.toMatch(/Ukraine|Russia|Daily brief/);
+    const labelled = labelVideoCaption(c, 'es');
+    expect(labelled).toContain(disclosureLine({ format: 'html', locale: 'es' }));
+    expect(labelled.length).toBeLessThan(VIDEO_CAPTION_LIMIT * 2);
+    expect(buildTelegramVideoCaptionEs({ date: brief.date, trackers: [brief.trackers[1]] })).toBeNull();
+    expect(buildTelegramVideoCaptionEs(brief, 'progress')!.split('\n')[0]).toBe('🌱 <b>Resumen de avances de Watchboard</b> · 14 dic 2026');
+  });
+
+  it('helpers', () => {
+    expect(listNamesEs(['A', 'B', 'C'])).toBe('A, B y C');
+    expect(displayDateEs('2026-01-03')).toBe('3 ene 2026');
+    expect(NOTHING_IN_SPANISH).toBe(4);
   });
 });

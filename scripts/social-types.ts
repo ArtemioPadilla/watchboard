@@ -139,8 +139,22 @@ export interface HistoryEntry {
   cost: number;
   utmClicks: number;
   publishedAt: string;
-  /** Absent on rows written before per-platform history; see social-budget.ts. */
-  platform?: 'bluesky' | 'x';
+  /** Absent on rows written before per-platform history; see social-budget.ts.
+   *  `bluesky_es` is the separate Spanish Bluesky account (2026-12-15). */
+  platform?: 'bluesky' | 'x' | 'bluesky_es';
+}
+
+/**
+ * The Spanish Bluesky account's queue entries (2026-12-15). Drafted only
+ * when that account is configured (BLUESKY_HANDLE_ES / BLUESKY_PASSWORD_ES);
+ * posted only there, never on the English account or X.
+ */
+export interface SpanishSocialConfig {
+  lang: 'es';
+  /** At most this many Spanish entries per queue file (day). */
+  maxPerDay: number;
+  /** Trackers to prefer for Spanish versions (LatAm first). */
+  priorityTrackers: string[];
 }
 
 export interface SocialConfig {
@@ -151,8 +165,10 @@ export interface SocialConfig {
   scheduling: { slots: string[]; timezone: string };
   judge: { autoApproveThreshold: number; reviewThreshold: number };
   hashtags: { brandTag: string; maxPerTweet: number; threadsLastOnly: boolean };
+  /** Languages of the English account and X: ['en']. */
   languages: string[];
   tweetTypes: TweetType[];
+  spanish?: SpanishSocialConfig;
 }
 
 // ── Paths ──

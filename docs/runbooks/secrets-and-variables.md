@@ -57,6 +57,8 @@ switch or an id, never for a token.
 | `TRAFFIC_TOKEN` | **MISSING** | GitHub's 14-day traffic (views, clones, referrers) is not archived and is lost after two weeks. The workflow `GITHUB_TOKEN` cannot read `/traffic`: it needs a fine-grained PAT on this repo only with **Administration: read** | metrics-daily |
 | `POSTHOG_PERSONAL_API_KEY` | **MISSING** | `audience.json` has no site visitors and `utmClicks` in `public/_social/history.json` stays a constant 0 that is not a measurement. A PostHog personal API key with `query:read`; needs the `POSTHOG_PROJECT_ID` variable too. Not the public `PUBLIC_POSTHOG_KEY` | metrics-daily |
 | `YOUTUBE_CLIENT_ID` / `YOUTUBE_CLIENT_SECRET` / `YOUTUBE_REFRESH_TOKEN` | **MISSING** | YouTube Shorts stays disabled; the adapter logs why and the video posts normally everywhere else | daily-video (after #325) |
+| `TELEGRAM_CHANNEL_ID_ES` | **MISSING** until the owner creates the channel (see "Canales en español") | nothing in Spanish goes to Telegram: tracker updates, Spanish-headline light-scan alerts and the Spanish video cut stay off with a `::warning::`. Spanish-headline alerts are then not posted anywhere (they never go to the English channel) | telegram-notify, light-scan, daily-video, hourly-scan (asks the act agent for the Spanish sentence only when set), credential-canary |
+| `BLUESKY_HANDLE_ES` / `BLUESKY_PASSWORD_ES` | **MISSING** until the owner creates the account | no Spanish Bluesky posts: the nightly drafts no Spanish queue entries, the Spanish poster step warns and touches nothing, Spanish alerts and the Spanish video skip Bluesky | update-data (only as a yes/no), post-social-queue, light-scan, daily-video, credential-canary |
 
 ### Cloudflare — the Worker deploy (no longer dormant)
 
@@ -524,6 +526,90 @@ accounts only the owner has. Everything scriptable is already scripted:
 `scripts/youtube-oauth.ts` mints the refresh token locally, and
 `video-destinations-check.yml` verifies any configured destination read-only,
 publishing nothing.
+
+---
+
+## Canales en español
+
+Decisión del dueño (2026-12-15): canales en español **aparte** de los
+ingleses. Telegram @watchboard_dev y Bluesky @watchboard.bsky.social siguen
+solo en inglés (decisión del 2026-12-14: su audiencia llegó por el inglés);
+el español va a un canal de Telegram y una cuenta de Bluesky nuevos. Todo el
+código ya está en `main` y no hace nada (solo un `::warning::`) hasta que
+existan estos tres secretos:
+
+| secreto | qué es |
+| --- | --- |
+| `TELEGRAM_CHANNEL_ID_ES` | id del canal de Telegram en español; el mismo bot de `TELEGRAM_BOT_TOKEN` debe ser administrador |
+| `BLUESKY_HANDLE_ES` | handle de la cuenta de Bluesky en español (p. ej. `watchboard-es.bsky.social`) |
+| `BLUESKY_PASSWORD_ES` | una **app password** de esa cuenta, nunca la contraseña de la cuenta |
+
+Qué publica cada canal en cuanto existe (lógica en
+`scripts/lib/spanish-channels.ts`):
+
+- **Actualizaciones de trackers** (Telegram ES, `telegram-notify.yml`): el
+  agente del hourly escribe, en la misma llamada, una oración en español
+  (`summaryEs` en el digest; solo se le pide si existe
+  `TELEGRAM_CHANNEL_ID_ES`). Se descarta si no se lee como español o trae una
+  cifra que el resumen en inglés no tiene. Mismo formato que el canal inglés,
+  etiquetas en español, KPI solo de una traducción servida, enlace a la página
+  del evento (marcada "en inglés") o a `/es/<tracker>/`. Mismos topes: 3 por
+  corrida, 10 por día. Registro propio: `public/_hourly/telegram-sent-es.json`.
+- **Alertas del light scan** (Telegram ES y Bluesky ES): solo las de titular
+  en español ("Alerta automática, sin verificar · medio (tier N) · fuente").
+  Tope de 6 por día y enfriamiento de 12 h contados por canal de idioma. Sin
+  los secretos, esas alertas no se publican en ningún lado (nunca en el canal
+  inglés).
+- **Cola social** (Bluesky ES, `post-social-queue.yml`): el nightly pide
+  versiones en español de hasta 4 entradas al día, primero trackers de
+  Latinoamérica (`social-config.json` → `spanish`), con las mismas reglas del
+  juez; separación de 45 min y un `contested` al día por cuenta.
+- **Video diario** (Telegram ES y Bluesky ES, `daily-video.yml`): el corte
+  narrado en español (ElevenLabs `--lang es`) solo se produce si hay un canal
+  en español, y solo con trackers que tengan titular en español vigente.
+
+### Configurarlo, paso a paso
+
+1. **Canal de Telegram.** En Telegram: *Nuevo canal* → nombre (p. ej.
+   "Watchboard en español") → público, con usuario (p. ej.
+   `@watchboard_es`).
+2. **El bot como administrador.** En el canal: *Administradores* → *Agregar
+   administrador* → busca el bot de Watchboard (el mismo de
+   `TELEGRAM_BOT_TOKEN`) → con permiso **Publicar mensajes**.
+3. **El id del canal.** Si el canal es público, sirve el usuario con arroba:
+   `@watchboard_es`. Para el id numérico: publica cualquier mensaje en el
+   canal y luego
+   ```bash
+   curl -s "https://api.telegram.org/bot<TOKEN>/getUpdates" | jq '.result[].channel_post.chat | {id, title}'
+   ```
+   El id es un número negativo que empieza con `-100`. No debe ser el de
+   `TELEGRAM_CHANNEL_ID` ni el de `TELEGRAM_ALERT_CHAT_ID`: el código se
+   niega a publicar si coinciden.
+4. **Cuenta de Bluesky.** Crea la cuenta en bsky.app (handle propio, p. ej.
+   `watchboard-es.bsky.social`; no puede ser el de `BLUESKY_HANDLE`).
+5. **App password.** En Bluesky: *Configuración* → *Privacidad y seguridad*
+   → *Contraseñas de app* → *Agregar* (sin acceso a mensajes directos).
+   Cópiala; solo se muestra una vez.
+6. **Los secretos:**
+   ```bash
+   gh secret set TELEGRAM_CHANNEL_ID_ES --body "@watchboard_es"     # o el id -100…
+   gh secret set BLUESKY_HANDLE_ES --body "watchboard-es.bsky.social"
+   gh secret set BLUESKY_PASSWORD_ES                                 # pega la app password cuando la pida
+   ```
+   Se pueden crear por separado: cada canal funciona solo.
+
+### Verificarlo sin publicar nada
+
+```bash
+gh workflow run credential-canary.yml   # paso "Check Spanish channels": getMe + getChatMember + login, sin enviar nada
+```
+
+El paso queda verde con un `::warning::` mientras no haya secretos, y rojo si
+el bot no es administrador que puede publicar, si la app password no entra o
+si un id en español coincide con uno inglés. En local, con las variables en
+el entorno: `npx tsx scripts/check-spanish-channels.ts`. Y para ver qué
+publicaría la cuenta de Bluesky en español sin publicar:
+`npx tsx scripts/bluesky-post.ts --account es --dry-run`.
 
 ---
 

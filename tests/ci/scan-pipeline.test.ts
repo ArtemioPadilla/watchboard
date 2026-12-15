@@ -85,6 +85,7 @@ function hourlyFiles(): string[] {
   const written = [
     'state.json', 'pending-candidates.json', 'heavy-state.json', 'heavy-triage.json', 'triage-log.json',
     'triage-log-2026-W50.json', 'alerts.json', 'gdacs.json', 'realtime-state.json', 'telegram-sent.json',
+    'telegram-sent-es.json',
   ].map((f) => `public/_hourly/${f}`);
   return [...new Set([...tracked, ...written])].sort();
 }
@@ -153,6 +154,7 @@ describe('one workflow writes each public/_hourly state file (ADR-0004)', () => 
     }
     for (const f of ['heavy-state.json', 'heavy-triage.json']) expect(owner(f), f).toEqual(['hourly-scan.yml']);
     expect(owner('telegram-sent.json')).toEqual(['telegram-notify.yml']);
+    expect(owner('telegram-sent-es.json')).toEqual(['telegram-notify.yml']);
   });
 
   it('no workflow stages the whole public/_hourly/ directory', () => {

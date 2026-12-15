@@ -669,6 +669,19 @@ jobs:
           "
           bash scripts/ci/set-output-file.sh prefetch /tmp/media-prefetch.json
 
+      # The Spanish Telegram channel (TELEGRAM_CHANNEL_ID_ES) posts each
+      # update in Spanish. The Spanish sentence is written by the agent below
+      # in the same call (no extra call), and only once that channel exists:
+      # until then the prompt does not ask for it. `secrets` is not available
+      # in a step `if:` or in `with:` conditions, so it is read here.
+      - name: Spanish summary wanted
+        id: es
+        if: matrix.entry.type == 'update'
+        env:
+          HAS_ES_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL_ID_ES != '' }}
+        run: |
+          if [ "$HAS_ES_CHANNEL" = "true" ]; then echo "ask=true" >> "$GITHUB_OUTPUT"; else echo "ask=false" >> "$GITHUB_OUTPUT"; fi
+
       - name: Update tracker data
         id: update
         if: matrix.entry.type == 'update'
@@ -697,7 +710,7 @@ jobs:
           claude_args: >-
             --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
-            --json-schema '{"type":"object","properties":{"eventIds":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string","enum":["events","map-points","map-lines","kpis","meta","casualties","econ","claims","political","strike-targets","retaliation","assets","timeline"]}},"skipReason":{"type":"string"}},"required":["eventIds","sections"]}'
+            --json-schema '{"type":"object","properties":{"eventIds":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string","enum":["events","map-points","map-lines","kpis","meta","casualties","econ","claims","political","strike-targets","retaliation","assets","timeline"]}},"skipReason":{"type":"string"},"summaryEs":{"type":"string"}},"required":["eventIds","sections"]}'
           prompt: |
             You are updating the Watchboard tracker "${{ matrix.entry.tracker }}" from one breaking-news item.
             Today is ${{ steps.run.outputs.today }} (UTC); now is ${{ steps.run.outputs.now }}.
@@ -742,6 +755,7 @@ jobs:
             ${{ steps.media.outputs.prefetch }}
 
             FINALLY: return `eventIds` (the ids of events you created or updated), `sections` (only the files you actually wrote — never one you did not touch) and, when you wrote nothing, `skipReason`. Your reply is validated against a JSON schema.
+            ${{ steps.es.outputs.ask == 'true' && 'When you wrote or updated an event, also return `summaryEs`: the triage item''s summary as ONE sentence in Spanish (Mexican/neutral register, sentence case, the same facts and the same figures, nothing added; "tracker" stays "tracker"; at most 300 characters). It is published as is in the Spanish channel; a sentence that is not Spanish or adds a figure is discarded.' || '' }}
 
       - name: Assess update outcome
         id: update_outcome

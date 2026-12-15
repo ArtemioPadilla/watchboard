@@ -1439,6 +1439,11 @@ jobs:
       - name: Build social queue prompt
         id: social_prompt
         if: steps.build_check.outputs.build_ok == 'true'
+        env:
+          # Spanish versions for the separate Spanish Bluesky account are
+          # drafted only once it exists; a boolean, the password never leaves
+          # the secret store here.
+          SOCIAL_ES_ENABLED: ${{ secrets.BLUESKY_HANDLE_ES != '' && secrets.BLUESKY_PASSWORD_ES != '' }}
         run: |
           npx tsx scripts/generate-social-queue.ts --dry-run
           if [ -f "public/_social/prompt-latest.txt" ]; then
@@ -1493,6 +1498,7 @@ jobs:
         if: steps.social_prompt.outputs.has_prompt == 'true'
         env:
           SOCIAL_OUTCOME: ${{ steps.social.outcome }}
+          SOCIAL_ES_ENABLED: ${{ secrets.BLUESKY_HANDLE_ES != '' && secrets.BLUESKY_PASSWORD_ES != '' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}

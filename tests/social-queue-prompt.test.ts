@@ -106,3 +106,26 @@ describe('/social/ writes (SC-01)', () => {
     expect(src).toMatch(/patchQueueFile[\s\S]{0,200}date: queueDate/);
   });
 });
+
+// 2026-12-15: Spanish versions for the separate Spanish Bluesky account.
+describe('social queue prompt: Spanish account', () => {
+  const contexts = [ctx('mexico', 'Congress passed the judicial reform.'), ctx('iran-conflict', 'Strikes on Isfahan.'), ctx('colombia', null)];
+
+  it('asks for nothing Spanish while the Spanish account is not configured', () => {
+    const p = buildPrompt(contexts, budget, [], config, '2026-12-15');
+    expect(p).not.toContain('SPANISH ACCOUNT');
+    expect(p).toContain('"lang": "en"');
+    expect(p).toMatch(/English only/);
+  });
+
+  it('with it: Spanish versions of a few entries, LatAm trackers with news first, same figures, own account', () => {
+    const p = buildPrompt(contexts, budget, [], config, '2026-12-15', { spanish: true });
+    expect(p).toContain('## SPANISH ACCOUNT');
+    expect(p).toContain(`at most ${config.spanish!.maxPerDay} of your entries`);
+    expect(p).toMatch(/Latin American trackers with news today first: mexico\b/);
+    expect(p).not.toMatch(/news today first: [^\n]*colombia/);
+    expect(p).toMatch(/same figures/i);
+    expect(p).toContain('"lang": "en|es"');
+    expect(p).toMatch(/X and the English account never post them/);
+  });
+});

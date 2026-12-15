@@ -25,7 +25,10 @@ describe('daily-video Telegram post', () => {
   it('daily-video.yml never posts to Telegram with a bare curl', () => {
     const src = wf('daily-video.yml');
     expect(src).not.toMatch(/api\.telegram\.org\/bot[^\n]*\/sendVideo/);
-    expect((src.match(/npx tsx scripts\/telegram-video-post\.ts /g) ?? []).length).toBe(2);
+    // One English post per job, plus the Spanish channel's (--channel es) per job.
+    expect((src.match(/npx tsx scripts\/telegram-video-post\.ts /g) ?? []).length).toBe(4);
+    const spanish = src.split('\n').filter((l) => l.includes('--channel es'));
+    expect(spanish).toHaveLength(2);
   });
 
   for (const job of ['video', 'progress'] as const) {
@@ -308,13 +311,13 @@ describe('daily-video narration reaches every destination, and fits the picture'
       const narrate = stepWith(jobsOf()[job], 'narrate-elevenlabs.ts --mode');
       expect(narrate).toMatch(/ffprobe .*format=duration/s);
       expect((narrate.match(/--video-seconds/g) ?? []).length).toBeGreaterThanOrEqual(1);
-      // One track, English (owner decision 2026-12-14), fitted to the picture.
+      // English always, Spanish only with a Spanish channel (ES_ON), both
+      // fitted to the picture.
       const invocations = narrate.split('\n').filter((l) => l.includes('narrate-elevenlabs.ts --mode'));
-      expect(invocations).toHaveLength(1);
-      for (const line of invocations) {
-        expect(line).toContain('$FIT');
-        expect(line).toContain('--lang en');
-      }
+      expect(invocations).toHaveLength(2);
+      expect(invocations[0]).toContain('--lang en');
+      expect(invocations[1]).toContain('--lang es');
+      for (const line of invocations) expect(line).toContain('$FIT');
     });
 
     it(`${job} job starts the voice where the script says, not at frame 0`, () => {

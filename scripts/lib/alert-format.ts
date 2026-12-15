@@ -23,8 +23,14 @@
  * as-of date, or the tracker's latest event), links the tracker (Bluesky: as
  * a link card with its OG image), and keeps the honesty line last:
  * "Automated alert, not yet verified · <publisher> (tier N) · source".
- * Everything is English (owner decision 2026-12-14); only the headline keeps
- * its own language. To fit a limit the context line goes first, then whole
+ * One language per message (2026-12-15): an English headline gets the
+ * English labels and goes to the English channels; a Spanish headline gets
+ * Spanish labels ("Alerta automática, sin verificar · <medio> (tier N) ·
+ * fuente"), the /es/ tracker page and `langs: ['es']`, and goes only to the
+ * separate Spanish channels (scripts/lib/spanish-channels.ts) — never to the
+ * English ones, whose audience came for English (owner decision 2026-12-14).
+ * The Spanish context line comes only from a served Spanish translation of
+ * the tracker's KPIs: no English line in a Spanish message. To fit a limit the context line goes first, then whole
  * sentences of the headline, then whole words: a word is never cut.
  *
  * And an alert is public only when its publisher is tier 1–2, or when at
@@ -40,6 +46,7 @@ import {
   majorOutletForName,
   type Tier,
 } from '../../src/lib/source-tiers.js';
+import { esShortDate, spanishTrackerUrl } from './spanish-channels.js';
 
 export const SITE_URL = 'https://watchboard.dev';
 
@@ -337,6 +344,10 @@ const STOP = new Set([
   // KPI-label boilerplate that matches everything
   'total', 'estimated', 'estimate', 'confirmed', 'number', 'days', 'since', 'current', 'latest', 'reported',
   'percent', 'rate', 'level', 'official', 'count', 'status', 'cumulative', 'overall',
+  // Spanish function and boilerplate words (a Spanish headline against a served Spanish KPI label)
+  'para', 'sobre', 'entre', 'desde', 'hasta', 'tras', 'segun', 'como', 'pero', 'este', 'esta', 'estos', 'estas',
+  'tambien', 'donde', 'cuando', 'porque', 'sido', 'tiene', 'tienen', 'hace', 'ante', 'contra', 'durante',
+  'nuevo', 'nueva', 'dias', 'actual', 'oficial', 'estimado', 'confirmados', 'reportados',
 ]);
 
 function stem(w: string): string {
@@ -423,8 +434,12 @@ export function shortDate(iso: string, now: Date): string {
   return y === now.getUTCFullYear() ? md : `${md}, ${y}`;
 }
 
-/** The context line's text. */
-export function contextLine(c: AlertContext, now: Date): string {
+/** The context line's text, in the message's language. */
+export function contextLine(c: AlertContext, now: Date, lang: AlertLang = 'en'): string {
+  if (lang === 'es') {
+    if (c.kind === 'event') return `Antes en el tracker (${esShortDate(c.date, now) ?? c.date}): ${c.title}`;
+    return `En el tracker: ${c.label}: ${c.value}, al ${esShortDate(c.asOf, now) ?? c.asOf}${c.contested ? ' (en disputa)' : ''}`;
+  }
   if (c.kind === 'event') return `Previously on the tracker (${shortDate(c.date, now)}): ${c.title}`;
   return `On the tracker: ${c.label}: ${c.value}, as of ${shortDate(c.asOf, now)}${c.contested ? ' (contested)' : ''}`;
 }
@@ -447,7 +462,7 @@ export interface AlertInput {
   publisher: AlertPublisher;
   /** Independent publishers carrying the story (shown when ≥ 2). */
   sources?: number;
-  /** Language of the headline. The rest of the message is English (owner decision 2026-12-14). */
+  /** Language of the headline, and of the whole message: labels follow it. */
   lang: AlertLang;
   /** From pickAlertContext(); omitted when the tracker has nothing reliable. */
   context?: AlertContext;
@@ -456,26 +471,39 @@ export interface AlertInput {
 }
 
 export const ALERT_DISCLOSURE = 'Automated alert, not yet verified';
+export const ALERT_DISCLOSURE_ES = 'Alerta automática, sin verificar';
 
-export function trackerUrl(slug: string, utm?: string): string {
+export function trackerUrl(slug: string, utm?: string, lang: AlertLang = 'en'): string {
+  if (lang === 'es') return spanishTrackerUrl(slug, utm);
   return `${SITE_URL}/${slug}/${utm ? `?${utm}` : ''}`;
 }
+
+/** Labels of an alert, by language. */
+const WORDS: Record<AlertLang, { disclosure: string; via: string; sources: string; source: string; on: string }> = {
+  en: { disclosure: ALERT_DISCLOSURE, via: 'via', sources: 'sources', source: 'source', on: 'on Watchboard' },
+  es: { disclosure: ALERT_DISCLOSURE_ES, via: 'vía', sources: 'fuentes', source: 'fuente', on: 'en Watchboard' },
+};
 
 export function ogImageUrl(slug: string): string {
   return `${SITE_URL}/og/${slug}.png`;
 }
 
 /** "Reuters via Google News (tier 4) · 2 sources" — who published it, never the score. */
-export function publisherLine(a: Pick<AlertInput, 'publisher' | 'sources'>): string {
+export function publisherLine(a: Pick<AlertInput, 'publisher' | 'sources'> & { lang?: AlertLang }): string {
+  const w = WORDS[a.lang ?? 'en'];
   const p = a.publisher;
-  const who = p.via && p.via !== p.name ? `${p.name} via ${p.via}` : p.name;
+  const who = p.via && p.via !== p.name ? `${p.name} ${w.via} ${p.via}` : p.name;
   const parts = [`${who} (tier ${p.tier})`];
-  if ((a.sources ?? 0) >= CORROBORATION_MIN_SOURCES) parts.push(`${a.sources} sources`);
+  if ((a.sources ?? 0) >= CORROBORATION_MIN_SOURCES) parts.push(`${a.sources} ${w.sources}`);
   return parts.join(' · ');
 }
 
 function trackerLabel(a: AlertInput): string {
   const short = a.trackerShortName?.trim();
+  if (a.lang === 'es') {
+    if (short) return /\btracker\b/i.test(short) ? short : `Tracker de ${short}`;
+    return a.trackerName?.trim() || 'Tracker';
+  }
   if (short) return /\btracker\b/i.test(short) ? short : `${short} tracker`;
   return a.trackerName?.trim() || 'Tracker';
 }
@@ -514,7 +542,7 @@ function fit(a: AlertInput, build: (head: string, context?: string) => Line[], m
   const headline = cleanHeadline(a.title, a.publisher);
   const icon = a.icon?.trim();
   const head = (h: string) => (icon ? `${icon} ${h}` : h);
-  const context = a.context ? contextLine(a.context, now) : undefined;
+  const context = a.context ? contextLine(a.context, now, a.lang) : undefined;
 
   let lines = build(head(headline), context);
   if (measure(plainOf(lines)) <= max) return lines;
@@ -547,12 +575,13 @@ export interface TelegramAlertMessage {
  *   <i>Automated alert, not yet verified · BBC (tier 2) · <a>source</a></i>
  */
 export function formatTelegramAlert(a: AlertInput): TelegramAlertMessage {
-  const link = trackerUrl(a.tracker, 'utm_source=telegram&utm_medium=alert');
+  const w = WORDS[a.lang];
+  const link = trackerUrl(a.tracker, `utm_source=${a.lang === 'es' ? 'telegram_es' : 'telegram'}&utm_medium=alert`, a.lang);
   const build = (head: string, context?: string) => layout({
     head,
     context,
-    link: [{ text: `${trackerLabel(a)} on Watchboard`, href: link }],
-    foot: [{ text: `${ALERT_DISCLOSURE} · ${publisherLine(a)} · ` }, { text: 'source', href: a.url }],
+    link: [{ text: `${trackerLabel(a)} ${w.on}`, href: link }],
+    foot: [{ text: `${w.disclosure} · ${publisherLine(a)} · ` }, { text: w.source, href: a.url }],
   }, { boldHead: true, italicFoot: true });
   const lines = fit(a, build, TELEGRAM_MAX_CHARS, (s) => s.length);
   const html = lines.map((l) => {
@@ -610,14 +639,15 @@ export function shortLinkText(url: string, max = 40): string {
  *   Automated alert, not yet verified · BBC (tier 2) · source
  *   [card: the tracker page with its OG image]
  *
- * `source` is a link facet to the original. `langs` is ['en'] — the message
- * is English — plus the headline's language when that is Spanish.
+ * `source` is a link facet to the original. `langs` is the message's one
+ * language: ['en'], or ['es'] for a Spanish alert (Spanish account only).
  */
 export function formatBlueskyAlert(a: AlertInput): BlueskyAlertRecord {
+  const w = WORDS[a.lang];
   const build = (head: string, context?: string) => layout({
     head,
     context,
-    foot: [{ text: `${ALERT_DISCLOSURE} · ${publisherLine(a)} · ` }, { text: 'source', href: a.url }],
+    foot: [{ text: `${w.disclosure} · ${publisherLine(a)} · ` }, { text: w.source, href: a.url }],
   }, { boldHead: false, italicFoot: false });
   const lines = fit(a, build, BSKY_MAX_GRAPHEMES, graphemeLength);
 
@@ -634,15 +664,18 @@ export function formatBlueskyAlert(a: AlertInput): BlueskyAlertRecord {
   });
 
   const name = a.trackerName?.trim() || trackerLabel(a);
-  const description = a.trackerDescription?.trim()
-    ? fitHeadline(a.trackerDescription.replace(/\s+/g, ' ').trim(), BSKY_CARD_DESCRIPTION_MAX)
-    : 'Live tracker with sourced timeline, figures and source tiers.';
+  // tracker.json descriptions are English: the Spanish card says what the page is.
+  const description = a.lang === 'es'
+    ? 'Tracker en vivo con cronología, cifras y el nivel (tier) de cada fuente.'
+    : a.trackerDescription?.trim()
+      ? fitHeadline(a.trackerDescription.replace(/\s+/g, ' ').trim(), BSKY_CARD_DESCRIPTION_MAX)
+      : 'Live tracker with sourced timeline, figures and source tiers.';
   return {
     text: plainOf(lines),
     facets,
-    langs: a.lang === 'es' ? ['en', 'es'] : ['en'],
+    langs: [a.lang],
     card: {
-      uri: trackerUrl(a.tracker, 'utm_source=bluesky&utm_medium=alert'),
+      uri: trackerUrl(a.tracker, `utm_source=${a.lang === 'es' ? 'bluesky_es' : 'bluesky'}&utm_medium=alert`, a.lang),
       title: `${name} · Watchboard`,
       description,
       thumbUrl: ogImageUrl(a.tracker),

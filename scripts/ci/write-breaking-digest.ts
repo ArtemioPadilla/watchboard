@@ -7,7 +7,12 @@
  * Env:
  *   TRACKER_SLUG       the tracker
  *   ENTRY_DATA         the triage entry ({events: [{summary, sources: [url]}]})
- *   STRUCTURED_OUTPUT  the act agent's validated reply ({eventIds, sections}); may be empty
+ *   STRUCTURED_OUTPUT  the act agent's validated reply ({eventIds, sections, summaryEs?}); may be empty
+ *
+ * `summaryEs` is asked for only when the Spanish Telegram channel exists
+ * (hourly-scan.yml); it is kept only if checkSpanishSummary accepts it
+ * (reads as Spanish, no figure the English summary lacks), else dropped with
+ * a notice — that update then simply has no Spanish post.
  *
  * Event ids: the agent's `eventIds` that exist in the tracker's event files;
  * without them (the agent hit its turn limit but its data was kept), the
@@ -18,6 +23,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildBreakingDigest, pickEventIds, upsertBreakingDigest } from '../lib/breaking-digest.js';
 import { changedEventFiles, eventsOfFile, loadTrackerCorpus, newEventIds, readAtRef } from '../lib/new-events.js';
+import { checkSpanishSummary } from '../lib/spanish-channels.js';
 
 const ROOT = process.cwd();
 
@@ -33,7 +39,7 @@ if (!/^[a-z0-9][a-z0-9-]*$/.test(tracker)) {
 }
 
 const data = parse<{ events?: Array<{ summary?: string; sources?: unknown }> }>(process.env.ENTRY_DATA, {});
-const structured = parse<{ eventIds?: unknown }>(process.env.STRUCTURED_OUTPUT, {});
+const structured = parse<{ eventIds?: unknown; summaryEs?: unknown }>(process.env.STRUCTURED_OUTPUT, {});
 const first = (data.events ?? [])[0] ?? {};
 const sourceUrls = Array.isArray(first.sources) ? first.sources.filter((u): u is string => typeof u === 'string') : [];
 
@@ -59,7 +65,13 @@ try {
 }
 
 const eventIds = pickEventIds({ claimed: structured.eventIds, existing, added, sourceUrls });
-const entry = buildBreakingDigest({ summary: first.summary || '', pipeline: 'hourly-scan', now: new Date(), eventIds });
+let summaryEs: string | undefined;
+if (structured.summaryEs !== undefined) {
+  const es = checkSpanishSummary(structured.summaryEs, first.summary || '');
+  if (es.ok) summaryEs = es.text;
+  else console.log(`::notice::write-breaking-digest: Spanish summary not kept (${es.reason}) — no Spanish channel post for this update`);
+}
+const entry = buildBreakingDigest({ summary: first.summary || '', pipeline: 'hourly-scan', now: new Date(), eventIds, summaryEs });
 
 const digestPath = join(ROOT, 'trackers', tracker, 'data', 'digests.json');
 let digests: unknown[] = [];

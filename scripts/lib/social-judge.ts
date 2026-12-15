@@ -32,6 +32,13 @@
  * repeats a recent post of the same tracker keeps the post off the feed
  * (`blueskyPostGate`).
  *
+ * Spanish (2026-12-15): `lang: 'es'` entries are for the SEPARATE Spanish
+ * Bluesky account (`bluesky_es`) and exist only while it is configured
+ * (`spanish` in JudgeContext / PostprocessOptions). The same rules apply to
+ * them — figures in the data, contested rules, one contested post a day and
+ * consistency with recent posts — counted per account. The English account
+ * and X never take them, and the Spanish account takes nothing else.
+ *
  * Also here: which digests are hollow ("no new events, only meta refreshed"),
  * so they never reach the prompt, and the post-processing that turns the
  * model's raw JSON into queue entries (moved out of an inline `node -e` in
@@ -43,7 +50,7 @@ import type {
 } from '../social-types.js';
 import type { Approval } from './social-due.js';
 import { estimateCost, twitterWeightedLength } from '../social-types.js';
-import { stripUtm } from './social-links.js';
+import { stripUtm, toSpanishLink } from './social-links.js';
 import { labelLine } from './social-disclosure.js';
 
 // ── Hollow digests ──
@@ -125,6 +132,8 @@ export interface JudgeContext {
   /** Tracker slug → the text its posts may draw figures from. */
   grounding: ReadonlyMap<string, string>;
   config: Pick<SocialConfig, 'baseUrl' | 'languages' | 'tweetTypes'>;
+  /** The Spanish Bluesky account is configured: `lang: 'es'` entries are allowed. */
+  spanish?: boolean;
 }
 
 export type DraftForJudge = Pick<QueueEntry, 'type' | 'tracker' | 'lang' | 'text' | 'link' | 'hashtags' | 'threadTweets'> & {
@@ -146,7 +155,8 @@ export function judgeEntry(e: DraftForJudge, ctx: JudgeContext): JudgeAssessment
   const reasons: string[] = [];
   const raise = (v: Verdict, why: string) => { verdict = stricter(verdict, v); reasons.push(why); };
 
-  if (!ctx.config.languages.includes(e.lang)) raise('KILL', `language "${e.lang}" is not one of ${ctx.config.languages.join('/')}`);
+  const languages = ctx.spanish ? [...ctx.config.languages, SPANISH_LANGUAGE] : ctx.config.languages;
+  if (!languages.includes(e.lang)) raise('KILL', `language "${e.lang}" is not one of ${languages.join('/')}`);
   if (!(ctx.config.tweetTypes as string[]).includes(e.type)) raise('KILL', `type "${e.type}" is not allowed`);
   postedParts(e).forEach((part, i, all) => {
     const w = twitterWeightedLength(part);
@@ -224,9 +234,13 @@ export function judgeEntry(e: DraftForJudge, ctx: JudgeContext): JudgeAssessment
  */
 export const NEEDS_REVIEW_TYPES: readonly TweetType[] = ['contested', 'stale_data', 'escalation', 'cross_tracker'];
 
-/** Social posts are English (owner decision 2026-12-14); Spanish stays on the site. */
+/** The English account and X post English (owner decision 2026-12-14). */
 export const SOCIAL_LANGUAGE = 'en';
+/** The separate Spanish Bluesky account posts Spanish (2026-12-15). */
+export const SPANISH_LANGUAGE = 'es';
 export const ENGLISH_ONLY_REASON = 'social is English-only (owner decision 2026-12-14)';
+export const NO_SPANISH_ACCOUNT_REASON = 'no Spanish Bluesky account configured (BLUESKY_HANDLE_ES / BLUESKY_PASSWORD_ES)';
+export const WRONG_ACCOUNT_REASON = 'entry language does not match this account';
 export const CONTESTED_PER_DAY = 1;
 export const CONTESTED_CAP_REASON = `at most ${CONTESTED_PER_DAY} contested post per day`;
 
@@ -238,15 +252,19 @@ export interface StatusDecision {
 
 /**
  * Where an entry goes, by rules alone. Nothing is left in `pending_review`:
- *  - not English → dropped (ENGLISH_ONLY_REASON);
+ *  - Spanish → the Spanish account's, judged the same way, when it is
+ *    configured (`opts.spanish`); else dropped (NO_SPANISH_ACCOUNT_REASON);
+ *  - any other language but English → dropped (ENGLISH_ONLY_REASON);
  *  - KILL → rejected; REVIEW or HOLD → dropped; both with the judge's reasons;
  *  - PUBLISH → auto_approved; the four data-derived types with
  *    `approval: 'rules'`, so X still waits for a human.
  */
 export function decideStatus(
   entry: { type: TweetType; lang: string }, judge: JudgeAssessment, autoApproveThreshold: number,
+  opts: { spanish?: boolean } = {},
 ): StatusDecision {
-  if (entry.lang !== SOCIAL_LANGUAGE) return { status: 'dropped', dropReason: ENGLISH_ONLY_REASON };
+  if (entry.lang === SPANISH_LANGUAGE && !opts.spanish) return { status: 'dropped', dropReason: NO_SPANISH_ACCOUNT_REASON };
+  if (entry.lang !== SOCIAL_LANGUAGE && entry.lang !== SPANISH_LANGUAGE) return { status: 'dropped', dropReason: ENGLISH_ONLY_REASON };
   if (judge.verdict === 'KILL') return { status: 'rejected', dropReason: `judge: ${judge.comment}` };
   if (judge.verdict === 'HOLD' || judge.verdict === 'REVIEW') return { status: 'dropped', dropReason: `judge: ${judge.comment}` };
   if (judge.score < autoApproveThreshold) return { status: 'dropped', dropReason: `judge: score ${judge.score} below ${autoApproveThreshold}` };
@@ -395,16 +413,23 @@ export function contestedProblems(text: string, grounding: string): string[] {
 }
 
 type CapEntry = Pick<QueueEntry, 'type' | 'status' | 'publishAt'> & {
-  approval?: Approval; postedTo?: Record<string, unknown> | null; dropReason?: string;
+  approval?: Approval; postedTo?: Record<string, unknown> | null; dropReason?: string; lang?: string;
 };
 
 /**
- * At most CONTESTED_PER_DAY contested posts per queue file (one day): already
- * posted ones count first, then the earliest scheduled. Later rule-approved
- * ones are dropped; a human approval is left alone. Mutates; returns how many
- * were dropped.
+ * At most CONTESTED_PER_DAY contested posts per queue file (one day) and
+ * account (language): already posted ones count first, then the earliest
+ * scheduled. Later rule-approved ones are dropped; a human approval is left
+ * alone. Mutates; returns how many were dropped.
  */
 export function capContestedPerDay(entries: CapEntry[], max = CONTESTED_PER_DAY): number {
+  const langs = new Set(entries.filter(Boolean).map((e) => e.lang ?? SOCIAL_LANGUAGE));
+  let dropped = 0;
+  for (const lang of langs) dropped += capContestedIn(entries.filter((e) => e && (e.lang ?? SOCIAL_LANGUAGE) === lang), max);
+  return dropped;
+}
+
+function capContestedIn(entries: CapEntry[], max: number): number {
   const contested = entries.filter((e) => e && e.type === 'contested');
   const posted = contested.filter((e) => e.status === 'posted' || (e.postedTo && Object.keys(e.postedTo).length > 0));
   const open = contested
@@ -422,6 +447,29 @@ export function capContestedPerDay(entries: CapEntry[], max = CONTESTED_PER_DAY)
   return dropped;
 }
 
+/**
+ * At most `max` open entries in `lang` per queue file (the Spanish account's
+ * daily volume, config `spanish.maxPerDay`): posted ones count first, then
+ * the earliest scheduled; the rest are dropped with the reason. Mutates;
+ * returns how many were dropped.
+ */
+export function capLanguagePerDay(entries: CapEntry[], lang: string, max: number): number {
+  const mine = entries.filter((e) => e && e.lang === lang);
+  const posted = mine.filter((e) => e.status === 'posted' || (e.postedTo && Object.keys(e.postedTo).length > 0));
+  const open = mine
+    .filter((e) => !posted.includes(e) && (e.status === 'auto_approved' || e.status === 'approved'))
+    .sort((a, b) => Date.parse(a.publishAt) - Date.parse(b.publishAt));
+  let used = posted.length;
+  let dropped = 0;
+  for (const e of open) {
+    if (used < max) { used++; continue; }
+    e.status = 'dropped';
+    e.dropReason = `at most ${max} ${lang} posts per day`;
+    dropped++;
+  }
+  return dropped;
+}
+
 // ── Consistency with recent posts ──
 
 /** A post already published, as history.json records it. */
@@ -431,6 +479,7 @@ export interface PriorPost {
   publishedAt: string;
   lang?: string;
   type?: string;
+  platform?: string;
 }
 
 export const CONSISTENCY_WINDOW_MS = 7 * 86_400_000;
@@ -449,6 +498,9 @@ const MEASURE_STOP = new Set([
   'than', 'that', 'this', 'is', 'are', 'was', 'were', 'has', 'have', 'had', 'will', 'up', 'down', 'over', 'under',
   'per', 'into', 'after', 'before', 'through', 'until', 'while', 'but', 'so', 'not', 'no', 'its', 'their', 'his', 'her',
   'it', 'they', 'we', 'he', 'she', 'out', 'more', 'less', 'about', 'some', 'all', 'each', 'new',
+  // Spanish (posts of the Spanish account are compared with each other only)
+  'de', 'del', 'el', 'la', 'los', 'las', 'en', 'y', 'o', 'por', 'para', 'con', 'desde', 'tras', 'que', 'su', 'sus',
+  'un', 'una', 'al', 'es', 'son', 'fue', 'ha', 'han', 'mas', 'menos', 'segun', 'hasta', 'sobre',
 ]);
 
 function singular(w: string): string {
@@ -464,8 +516,13 @@ const MULTIPLIER: Record<string, number> = { thousand: 1e3, k: 1e3, million: 1e6
  * money and small numbers are left out: small numbers are usually one
  * incident's toll, not a running total.
  */
-export function measuresOf(text: string): Measure[] {
-  const clean = text.replace(/https?:\/\/\S+/g, ' ').replace(/#\w+/g, ' ');
+export function measuresOf(text: string, lang: string = SOCIAL_LANGUAGE): Measure[] {
+  let clean = text.replace(/https?:\/\/\S+/g, ' ').replace(/#\w+/g, ' ');
+  // Spanish separators (12.484 / 6,7) read as English ones (12,484 / 6.7).
+  if (lang === SPANISH_LANGUAGE) {
+    clean = clean.replace(/\b\d{1,3}(?:\.\d{3})+\b/g, (m) => m.replace(/\./g, ','))
+      .replace(/\b(\d+),(\d{1,2})\b/g, '$1.$2');
+  }
   const out: Measure[] = [];
   for (const m of clean.matchAll(/(?<![\w.,$€£])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?![\d,.]\d)/g)) {
     const raw = m[1];
@@ -523,19 +580,19 @@ function day(iso: string): string {
  * the account's credibility.
  */
 export function findInconsistency(
-  post: { tracker: string; text: string }, priors: readonly PriorPost[], now: Date,
+  post: { tracker: string; text: string }, priors: readonly PriorPost[], now: Date, lang: string = SOCIAL_LANGUAGE,
 ): string | null {
   const from = now.getTime() - CONSISTENCY_WINDOW_MS;
   const recent = priors
-    .filter((p) => p.tracker === post.tracker && (p.lang ?? 'en') === SOCIAL_LANGUAGE)
+    .filter((p) => p.tracker === post.tracker && (p.lang ?? 'en') === lang)
     .filter((p) => { const t = Date.parse(p.publishedAt); return !Number.isNaN(t) && t >= from && t < now.getTime(); })
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
   if (recent.length === 0) return null;
 
   if (!EXPLAINED.test(post.text)) {
-    const mine = measuresOf(post.text);
+    const mine = measuresOf(post.text, lang);
     for (const p of recent) {
-      for (const old of measuresOf(p.text)) {
+      for (const old of measuresOf(p.text, lang)) {
         const lower = mine.find((n) => sameThing(n, old) && n.value < old.value && n.value >= old.value * CLOSE_RATIO);
         if (lower) {
           return `"${lower.raw} ${lower.label}" is lower than "${old.raw} ${old.label}" in the ${day(p.publishedAt)} post, with nothing saying why`;
@@ -560,25 +617,31 @@ export interface GateContext {
   /** Posts already published (history.json), any tracker. */
   priors: readonly PriorPost[];
   now: Date;
+  /** The account posting: the English one (default) or the Spanish one. */
+  platform?: 'bluesky' | 'bluesky_es';
 }
 
 type GateEntry = Pick<QueueEntry, 'type' | 'tracker' | 'lang' | 'text' | 'threadTweets'> & { approval?: Approval };
 
 /**
  * The last check before an entry goes to Bluesky; returns why not, or null.
- * Language, the contested cap across files (an entry rescheduled into another
- * day's file still counts against the day it is posted), and consistency
- * with the tracker's recent posts.
+ * Language (English on the English account, Spanish on the Spanish one), the
+ * contested cap across files (an entry rescheduled into another day's file
+ * still counts against the day it is posted) per account, and consistency
+ * with the tracker's recent posts in the same language.
  */
 export function blueskyPostGate(entry: GateEntry, ctx: GateContext): string | null {
-  if (entry.lang !== SOCIAL_LANGUAGE) return ENGLISH_ONLY_REASON;
+  const spanish = ctx.platform === 'bluesky_es';
+  const lang = spanish ? SPANISH_LANGUAGE : SOCIAL_LANGUAGE;
+  if (entry.lang !== lang) return spanish ? WRONG_ACCOUNT_REASON : ENGLISH_ONLY_REASON;
+  const sameAccount = (p: PriorPost) => (spanish ? p.platform === 'bluesky_es' : p.platform !== 'bluesky_es');
   if (entry.type === 'contested' && entry.approval !== 'manual') {
     const today = day(ctx.now.toISOString());
-    const done = ctx.priors.filter((p) => p.type === 'contested' && day(p.publishedAt) === today).length;
+    const done = ctx.priors.filter((p) => p.type === 'contested' && sameAccount(p) && day(p.publishedAt) === today).length;
     if (done >= CONTESTED_PER_DAY) return CONTESTED_CAP_REASON;
   }
   const text = entry.threadTweets && entry.threadTweets.length > 0 ? entry.threadTweets.join('\n') : entry.text;
-  return findInconsistency({ tracker: entry.tracker, text }, ctx.priors, ctx.now);
+  return findInconsistency({ tracker: entry.tracker, text }, ctx.priors.filter(sameAccount), ctx.now, lang);
 }
 
 type SettleEntry = Pick<QueueEntry, 'type' | 'status' | 'text' | 'threadTweets'> & { link?: string;
@@ -596,6 +659,8 @@ export function settlePending(e: SettleEntry): boolean {
   if (e.status !== 'pending_review' && e.status !== 'held') return false;
   const j = e.judge ?? null;
   const why = (s: string) => { e.status = 'dropped'; e.dropReason = s; return true; };
+  // A pending Spanish entry predates the Spanish account: it was never meant
+  // for it, so it is dropped like any other non-English one.
   if (e.lang !== undefined && e.lang !== SOCIAL_LANGUAGE) return why(ENGLISH_ONLY_REASON);
   if (e.status === 'held') return why(`held by the judge${j?.comment ? `: ${j.comment}` : ''}`);
   if (!j || j.method !== 'rules') return why(`waited for a human review that no longer exists; judged before the rules judge${j?.comment ? ` (${j.comment})` : ''}`);
@@ -655,7 +720,11 @@ export function postprocessEntries(raw: unknown[], opts: PostprocessOptions): Qu
     const hashtags = (Array.isArray(r.hashtags) ? r.hashtags : [])
       .filter((h): h is string => typeof h === 'string' && h.trim() !== '')
       .map((h) => (h.startsWith('#') ? h : `#${h}`));
-    const link = stripUtm(typeof r.link === 'string' ? r.link : '');
+    const lang = typeof r.lang === 'string' ? r.lang : '';
+    // A Spanish post links the tracker's /es/ page (event pages are English only).
+    const link = lang === SPANISH_LANGUAGE
+      ? toSpanishLink(stripUtm(typeof r.link === 'string' ? r.link : ''), config.baseUrl.replace(/\/$/, ''))
+      : stripUtm(typeof r.link === 'string' ? r.link : '');
     // The poster appends the link: any URL of this site in the text is a duplicate.
     const site = escapeRe(config.baseUrl.replace(/\/$/, ''));
     let text = r.text.replace(new RegExp(`${site}(/\\S*)?`, 'g'), '');
@@ -670,7 +739,7 @@ export function postprocessEntries(raw: unknown[], opts: PostprocessOptions): Qu
     const draft = {
       type: r.type as TweetType,
       tracker: r.tracker,
-      lang: typeof r.lang === 'string' ? r.lang : '',
+      lang,
       text,
       link,
       hashtags,
@@ -679,7 +748,7 @@ export function postprocessEntries(raw: unknown[], opts: PostprocessOptions): Qu
     };
     const judge = judgeEntry(draft, opts);
     const image = typeof r.image === 'string' && r.image ? r.image : null;
-    const decision = decideStatus(draft, judge, config.judge.autoApproveThreshold);
+    const decision = decideStatus(draft, judge, config.judge.autoApproveThreshold, { spanish: opts.spanish });
 
     const entry: QueueEntry = {
       id: newId(),

@@ -10,6 +10,12 @@
  * queue entries (judge, status, merge). Locally: ANTHROPIC_API_KEY makes the
  * call directly and post-processes the same way.
  *
+ * Spanish (2026-12-15): with SOCIAL_ES_ENABLED=true (update-data.yml sets it
+ * when BLUESKY_HANDLE_ES and BLUESKY_PASSWORD_ES exist) the prompt also asks
+ * for Spanish versions of the best entries, LatAm trackers first, for the
+ * SEPARATE Spanish Bluesky account; they are judged by the same rules and
+ * capped at `spanish.maxPerDay`. Without it nothing Spanish is drafted.
+ *
  * Usage:
  *   npx tsx scripts/generate-social-queue.ts [--dry-run]
  *   npx tsx scripts/generate-social-queue.ts --postprocess <raw.json> [--existing <main-copy.json>] [--count-file <path>]
@@ -23,7 +29,9 @@ import {
   todayDateString,
   PATHS,
   type QueueEntry, type SocialConfig, type BudgetData, type HistoryEntry } from './social-types.js';
-import { isHollowDigest, postprocessEntries, mergeQueue, capContestedPerDay } from './lib/social-judge.js';
+import { isHollowDigest, postprocessEntries, mergeQueue, capContestedPerDay, capLanguagePerDay, SPANISH_LANGUAGE } from './lib/social-judge.js';
+import { toSpanishLink } from './lib/social-links.js';
+import { RUNBOOK } from './lib/spanish-channels.js';
 import { eventToSlug } from '../src/lib/event-slug.js';
 import { resolveEventDate } from '../src/lib/timeline-utils.js';
 
@@ -240,12 +248,45 @@ export function collectTrackerContexts(today: string): TrackerContext[] {
 
 // ── Prompt builder ──
 
+/**
+ * The prompt's Spanish section, or '' when the Spanish account is off. The
+ * model writes Spanish versions of a few of its own entries: no extra call.
+ */
+export function spanishSection(contexts: TrackerContext[], config: SocialConfig, history: HistoryEntry[], today: string): string {
+  const es = config.spanish;
+  if (!es) return '';
+  const withNews = new Set(contexts.filter(c => c.digest).map(c => c.slug));
+  const latam = es.priorityTrackers.filter(s => withNews.has(s));
+  const weekAgo = new Date(new Date(`${today}T00:00:00Z`).getTime() - 7 * 86_400_000).toISOString();
+  const recentEs = history
+    .filter(h => h.lang === SPANISH_LANGUAGE && typeof h.publishedAt === 'string' && h.publishedAt >= weekAgo)
+    .slice(-15)
+    .map(h => `- ${h.publishedAt.slice(0, 10)} ${h.tracker} [${h.type}]: ${sanitizeForPrompt(h.text, 220).replace(/\s+/g, ' ')}`)
+    .join('\n');
+  return `
+## SPANISH ACCOUNT (separate Bluesky account, Spanish readers)
+Also write Spanish versions ("lang": "es") of at most ${es.maxPerDay} of your entries above, for a separate Spanish Bluesky account (X and the English account never post them). Pick:
+1. Latin American trackers with news today first: ${latam.length ? latam.join(', ') : 'none today'};
+2. then the day's top story.
+Rules for each Spanish entry:
+- It is its own JSON object, same "type", "tracker", "link", "image" and "publishAt" as the English one; single posts only ("threadTweets": null; for a thread, summarise its first post).
+- Mexican/neutral Spanish, sentence case, plain and specific. "tracker" stays "tracker" (el tracker). No anglicisms where a common Spanish word exists.
+- The same figures as the English entry and the data, written exactly as the data writes them (1,200 stays 1,200); no new figure, no rounding.
+- Dates in Spanish ("el 14 de diciembre", "hoy", "ayer").
+- Same limits and checks as the English posts (first sentence under 180 characters, about 190 in all); hashtags: 1 topic tag in Spanish + ${config.hashtags.brandTag}.
+- Contested posts keep each side with its source ("según…", "de acuerdo con…") and never adjudicate.
+Spanish posts of the last 7 days (do not repeat them):
+${recentEs || 'none'}
+`;
+}
+
 export function buildPrompt(
   contexts: TrackerContext[],
   budget: BudgetData,
   history: HistoryEntry[],
   config: SocialConfig,
   today: string,
+  opts: { spanish?: boolean } = {},
 ): string {
   const trackersWithDigests = contexts.filter(c => c.digest);
   const recentHistory = history.slice(-50);
@@ -361,8 +402,10 @@ RULES FOR THESE FOUR
   fewer tweets is correct; inventing a pattern is not.
 
 ## LANGUAGE
-English only (${config.languages.join(', ')}). Social posts are English; Spanish lives on the site. Do not write translations: any other language is dropped.
-
+${opts.spanish && config.spanish
+    ? `English (${config.languages.join(', ')}) for every entry of the English account and X. Spanish only as described in SPANISH ACCOUNT below, never as a translation inside an English entry.
+${spanishSection(contexts, config, history, today)}`
+    : `English only (${config.languages.join(', ')}). Social posts are English; Spanish lives on the site. Do not write translations: any other language is dropped.`}
 ## SCHEDULING
 Assign each tweet to a time slot: ${config.scheduling.slots.join(', ')} UTC.
 Spread content across slots. Put breaking news in the earliest available slot.
@@ -394,7 +437,7 @@ Respond with a JSON array of tweet objects. Each object MUST have ALL these fiel
   "type": "digest|breaking|thread|data_viz|contested|stale_data|escalation|cross_tracker",
   "voice": "analyst",
   "tracker": "tracker-slug",
-  "lang": "${config.languages.join('|')}",
+  "lang": "${[...config.languages, ...(opts.spanish && config.spanish ? [SPANISH_LANGUAGE] : [])].join('|')}",
   "text": "the tweet body text ONLY — do NOT include the link or hashtags in this field, they are appended automatically by the poster",
   "hashtags": ["#TopicTag", "#Watchboard"],
   "link": "(see LINK RULES below)",
@@ -464,9 +507,12 @@ export function checkEventLink(link: string, tracker: string, known: ReadonlyMap
 /** Judge, assign status and merge `raw` into today's queue file. */
 export function writeQueueFromRaw(raw: unknown[], opts: {
   today: string; config: SocialConfig; contexts: TrackerContext[]; existing?: unknown[];
+  /** The Spanish Bluesky account is configured (SOCIAL_ES_ENABLED). */
+  spanish?: boolean;
 }): { entries: QueueEntry[]; kept: number } {
   const grounding = new Map(opts.contexts.map(c => [c.slug, c.grounding]));
-  const entries = postprocessEntries(raw, { today: opts.today, config: opts.config, grounding });
+  const spanish = Boolean(opts.spanish && opts.config.spanish);
+  const entries = postprocessEntries(raw, { today: opts.today, config: opts.config, grounding, spanish });
   const eventLinks = new Map(opts.contexts.map(c => [c.slug, new Set(c.eventLinks ?? [])]));
   for (const e of entries) {
     const fixed = checkEventLink(e.link, e.tracker, eventLinks, opts.config.baseUrl);
@@ -475,11 +521,17 @@ export function writeQueueFromRaw(raw: unknown[], opts: {
       e.link = fixed;
       if (e.image && /\/og\//.test(e.image)) e.image = null;
     }
+    // A Spanish post links the /es/ dashboard when it links a dashboard.
+    if (e.lang === SPANISH_LANGUAGE) e.link = toSpanishLink(e.link, opts.config.baseUrl.replace(/\/$/, ''));
   }
   const existing = [...(opts.existing ?? []), ...loadQueue(opts.today)] as QueueEntry[];
   const merged = mergeQueue(existing, entries);
   const capped = capContestedPerDay(merged);
-  if (capped > 0) console.log(`[social-queue] ${capped} contested entr${capped === 1 ? 'y' : 'ies'} dropped: at most one a day`);
+  if (capped > 0) console.log(`[social-queue] ${capped} contested entr${capped === 1 ? 'y' : 'ies'} dropped: at most one a day per account`);
+  if (opts.config.spanish) {
+    const over = capLanguagePerDay(merged, SPANISH_LANGUAGE, opts.config.spanish.maxPerDay);
+    if (over > 0) console.log(`[social-queue] ${over} Spanish entr${over === 1 ? 'y' : 'ies'} dropped: at most ${opts.config.spanish.maxPerDay} a day`);
+  }
   saveQueue(opts.today, merged);
   return { entries, kept: merged.length - entries.length };
 }
@@ -496,12 +548,16 @@ async function main(): Promise<void> {
   const rawPath = argValue('--postprocess');
   const today = todayDateString();
   const config = loadConfig();
+  // The Spanish Bluesky account exists (update-data.yml derives this from
+  // BLUESKY_HANDLE_ES / BLUESKY_PASSWORD_ES without passing the password).
+  const spanish = process.env.SOCIAL_ES_ENABLED === 'true' && Boolean(config.spanish);
+  if (!spanish) console.log(`::warning::BLUESKY_HANDLE_ES/BLUESKY_PASSWORD_ES not set — no Spanish queue entries drafted (setup: ${RUNBOOK})`);
 
   if (rawPath) {
     const raw = readArray(rawPath);
     const contexts = collectTrackerContexts(today);
     const { entries, kept } = writeQueueFromRaw(raw, {
-      today, config, contexts, existing: readArray(argValue('--existing')),
+      today, config, contexts, existing: readArray(argValue('--existing')), spanish,
     });
     console.log(`[social-queue] ${summarize(entries)}; ${kept} existing kept in public/_social/queue-${today}.json`);
     const countFile = argValue('--count-file');
@@ -524,7 +580,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  const prompt = buildPrompt(contexts, budget, history, config, today);
+  const prompt = buildPrompt(contexts, budget, history, config, today, { spanish });
 
   const promptPath = path.join(PATHS.socialDir, 'prompt-latest.txt');
   fs.mkdirSync(PATHS.socialDir, { recursive: true });
@@ -583,7 +639,7 @@ async function main(): Promise<void> {
     raw = JSON.parse(match[0]);
   }
 
-  const { entries } = writeQueueFromRaw(Array.isArray(raw) ? raw : [], { today, config, contexts });
+  const { entries } = writeQueueFromRaw(Array.isArray(raw) ? raw : [], { today, config, contexts, spanish });
   console.log(`[social-queue] ${summarize(entries)}; written to public/_social/queue-${today}.json`);
 }
 

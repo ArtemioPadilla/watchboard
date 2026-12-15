@@ -30,6 +30,22 @@ export function platformLink(link: string, platform: SocialPlatformId, ctx: Link
   return url.toString();
 }
 
+/**
+ * The Spanish page for a link, when there is one: a tracker dashboard
+ * (`https://watchboard.dev/<slug>/`) becomes `/es/<slug>/` (every non-draft
+ * tracker has one). Event pages exist only in English, so they and anything
+ * else stay as they are.
+ */
+export function toSpanishLink(link: string, site = 'https://watchboard.dev'): string {
+  let url: URL;
+  try { url = new URL(link); } catch { return link; }
+  if (`${url.protocol}//${url.host}` !== site) return link;
+  const m = /^\/([a-z0-9][a-z0-9-]*)\/?$/.exec(url.pathname);
+  if (!m || m[1] === 'es' || m[1] === 'fr' || m[1] === 'pt') return link;
+  url.pathname = `/es/${m[1]}/`;
+  return url.toString();
+}
+
 /** The link without any utm_* parameters (what the queue stores). */
 export function stripUtm(link: string): string {
   let url: URL;

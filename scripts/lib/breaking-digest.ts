@@ -13,6 +13,12 @@
  * Title and summary are cut at a word boundary, never mid-word: they used to
  * be `substring(0, 80)` / `substring(0, 200)` ("…the deadliest conflict-hit
  * count"), and both feed the breaking RSS feed and the channel post.
+ *
+ * `summaryEs` (2026-12-15) is the act agent's one-sentence Spanish summary,
+ * written in the same call and kept only after
+ * scripts/lib/spanish-channels.ts checkSpanishSummary accepted it; the
+ * Spanish Telegram channel posts it. Absent when the Spanish channel is not
+ * configured (the agent is not asked) or the check refused it.
  */
 
 export const TITLE_MAX = 90;
@@ -22,6 +28,7 @@ export interface BreakingDigest {
   date: string;
   title: string;
   summary: string;
+  summaryEs?: string;
   sectionsUpdated: string[];
   source: 'breaking';
   eventIds?: string[];
@@ -49,6 +56,8 @@ export function buildBreakingDigest(opts: {
   pipeline: 'hourly-scan' | 'local-hourly';
   now: Date;
   eventIds?: string[];
+  /** Already checked (checkSpanishSummary); stored as given. */
+  summaryEs?: string;
 }): BreakingDigest {
   const summary = (opts.summary || '').replace(/\s+/g, ' ').trim();
   const generatedAt = opts.now.toISOString();
@@ -57,6 +66,7 @@ export function buildBreakingDigest(opts: {
     date: generatedAt.slice(0, 10),
     title: 'Breaking: ' + clipAtWord(summary, TITLE_MAX),
     summary: clipAtWord(summary, SUMMARY_MAX),
+    ...(opts.summaryEs ? { summaryEs: opts.summaryEs } : {}),
     sectionsUpdated: ['events', 'meta'],
     source: 'breaking',
     ...(ids.length ? { eventIds: ids } : {}),

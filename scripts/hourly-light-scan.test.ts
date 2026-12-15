@@ -1,16 +1,17 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { createHash } from 'node:crypto';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
   alertAndRecord, postTelegram, sendOpsAlert, makeBlueskyPoster, buildPublicAlert, sameStoryPool,
-  loadAlertContext, fetchCardThumb, BSKY_BLOB_MAX_BYTES,
+  loadAlertContext, fetchCardThumb, BSKY_BLOB_MAX_BYTES, alertRoute, alertLimits,
 } from './hourly-light-scan';
 
 const empty = () => ({ seen: [], alerted: [], telegramFailed: [] }) as never;
 const cand = {
   title: 't', url: 'u', score: 0.9, tracker: 'gaza-war', topicKey: 'k',
-  telegramText: 'text', bluesky: { text: 'text', facets: [], langs: ['en'] },
+  telegramText: 'text', bluesky: { text: 'text', facets: [], langs: ['en'] }, lang: 'en' as const,
 };
 const env = { TELEGRAM_BOT_TOKEN: 'tok', TELEGRAM_CHAT_ID: '@public' };
 const json = (status: number, body: unknown) =>
@@ -483,5 +484,120 @@ describe('fetchCardThumb', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     const fetchImpl = async () => new Response('<html>', { status: 200, headers: { 'content-type': 'text/html' } });
     expect(await fetchCardThumb('https://watchboard.dev/og/x.png', fetchImpl as never)).toBeNull();
+  });
+});
+
+// ── Spanish channels (2026-12-15) ───────────────────────────────────────────
+
+describe('alert language routing: never across languages', () => {
+  const es = { TELEGRAM_BOT_TOKEN: 'tok', TELEGRAM_CHAT_ID: '@public', TELEGRAM_CHANNEL_ID: '@public', TELEGRAM_CHANNEL_ID_ES: '@publico' };
+
+  it('English goes to the English channel; Spanish only to the Spanish one', () => {
+    expect(alertRoute('en', es)).toEqual({ ok: true });
+    expect(alertRoute('es', es)).toEqual({ ok: true, chatId: '@publico' });
+  });
+
+  it('without TELEGRAM_CHANNEL_ID_ES a Spanish alert goes nowhere (not to the English channel)', () => {
+    const r = alertRoute('es', { TELEGRAM_BOT_TOKEN: 'tok', TELEGRAM_CHAT_ID: '@public' });
+    expect(r.ok).toBe(false);
+    expect(!r.ok && r.reason).toMatch(/TELEGRAM_CHANNEL_ID_ES not set/);
+  });
+
+  it('refuses a Spanish channel that is the English channel or the ops chat', () => {
+    expect(alertRoute('es', { ...es, TELEGRAM_CHANNEL_ID_ES: '@public' }).ok).toBe(false);
+    expect(alertRoute('es', { ...es, TELEGRAM_ALERT_CHAT_ID: '-100ops', TELEGRAM_CHANNEL_ID_ES: '-100ops' }).ok).toBe(false);
+  });
+
+  it('postTelegram sends to the chat it is given, not the English one', async () => {
+    const fetchImpl = vi.fn(async () => json(200, { ok: true, result: { message_id: 7 } }));
+    expect(await postTelegram('hola', { env, fetchImpl, chatId: '@publico' })).toBe('sent');
+    expect(JSON.parse((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].body as string).chat_id).toBe('@publico');
+  });
+
+  it('buildPublicAlert: a Spanish headline is a Spanish alert, an English one an English alert', () => {
+    const esAlert = buildPublicAlert(
+      { title: 'Sheinbaum anuncia reforma tras la elección judicial - El Universal', url: 'https://www.eluniversal.com.mx/nacion/x', source: 'google-news-mx' },
+      { score: 0.9, tracker: 'sheinbaum-presidency', topicKey: 'k' },
+    );
+    expect(esAlert.lang).toBe('es');
+    expect(esAlert.bluesky.langs).toEqual(['es']);
+    expect(esAlert.telegramText).toContain('Alerta automática, sin verificar');
+    const enAlert = buildPublicAlert(
+      { title: 'Iran fires missiles at US base in Qatar', url: 'https://www.reuters.com/world/x' },
+      { score: 0.9, tracker: 'iran-conflict', topicKey: 'k' },
+    );
+    expect(enAlert.lang).toBe('en');
+    expect(enAlert.bluesky.langs).toEqual(['en']);
+    expect(enAlert.telegramText).not.toMatch(/Alerta|fuente/);
+  });
+
+  it('records a Spanish alert as lang es in state.alerted', async () => {
+    const state = empty() as { alerted: unknown[] };
+    await alertAndRecord(state as never, { ...cand, lang: 'es' }, { post: async () => 'sent', save: () => {}, now: () => new Date('2026-12-15T10:00:00Z') });
+    expect(state.alerted).toEqual([{ tracker: 'gaza-war', topicKey: 'k', ts: '2026-12-15T10:00:00.000Z', lang: 'es' }]);
+  });
+
+  it('cap and cooldown are counted per language channel', () => {
+    const now = new Date('2026-12-15T12:00:00Z');
+    const alerted = [
+      ...Array.from({ length: 6 }, (_, i) => ({ tracker: 'iran-conflict', topicKey: `en${i}`, ts: `2026-12-15T0${i}:00:00.000Z` })),
+      { tracker: 'mexico', topicKey: 'reforma judicial sheinbaum', ts: '2026-12-15T09:00:00.000Z', lang: 'es' as const },
+    ];
+    expect(alertLimits(alerted, 'en', 'iran-conflict', 'zzz', now).sentToday).toBe(6);
+    expect(alertLimits(alerted, 'es', 'mexico', 'zzz', now).sentToday).toBe(1);
+    // The same story in the other language's channel does not count as a repeat.
+    expect(alertLimits(alerted, 'es', 'mexico', 'reforma judicial sheinbaum', now).dupe).toBe(true);
+    expect(alertLimits(alerted, 'en', 'mexico', 'reforma judicial sheinbaum', now).dupe).toBe(false);
+  });
+
+  it('the Spanish Bluesky poster is a clean skip without its secrets, and never posts an English record', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const login = vi.fn();
+    const post = makeBlueskyPoster({ env: { BLUESKY_HANDLE: 'watchboard.bsky.social', BLUESKY_PASSWORD: 'pw' }, account: 'es', login });
+    expect(await post({ text: 'hola', facets: [], langs: ['es'] })).toEqual({ outcome: 'skipped' });
+    expect(login).not.toHaveBeenCalled();
+    expect(warn.mock.calls.flat().join(' ')).toMatch(/::warning::BLUESKY_HANDLE_ES\/BLUESKY_PASSWORD_ES not set/);
+
+    const login2 = vi.fn();
+    const both = { BLUESKY_HANDLE: 'en.bsky.social', BLUESKY_PASSWORD: 'pw', BLUESKY_HANDLE_ES: 'es.bsky.social', BLUESKY_PASSWORD_ES: 'pw2' };
+    expect(await makeBlueskyPoster({ env: both, account: 'es', login: login2 })({ text: 'hello', facets: [], langs: ['en'] })).toEqual({ outcome: 'skipped' });
+    expect(await makeBlueskyPoster({ env: both, account: 'en', login: login2 })({ text: 'hola', facets: [], langs: ['es'] })).toEqual({ outcome: 'skipped' });
+    expect(login2).not.toHaveBeenCalled();
+  });
+
+  it('the Spanish Bluesky poster logs in with the Spanish account, and refuses one equal to the English account', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const seen: string[] = [];
+    const client = {
+      did: 'did:plc:es',
+      async createRecord(i: { rkey: string }) { return { uri: `at://did:plc:es/app.bsky.feed.post/${i.rkey}`, cid: 'c' }; },
+      async getRecord() { throw new Error('nf'); },
+    };
+    const login = async (e: Record<string, string | undefined>, account: 'en' | 'es') => { seen.push(`${account}:${e.BLUESKY_HANDLE_ES}`); return client; };
+    const env2 = { BLUESKY_HANDLE: 'en.bsky.social', BLUESKY_PASSWORD: 'pw', BLUESKY_HANDLE_ES: 'es.bsky.social', BLUESKY_PASSWORD_ES: 'pw2' };
+    expect((await makeBlueskyPoster({ env: env2, account: 'es', login })({ text: 'hola', facets: [], langs: ['es'] })).outcome).toBe('sent');
+    expect(seen).toEqual(['es:es.bsky.social']);
+    const same = { ...env2, BLUESKY_HANDLE_ES: 'EN.bsky.social' };
+    expect(await makeBlueskyPoster({ env: same, account: 'es', login })({ text: 'hola', facets: [], langs: ['es'] })).toEqual({ outcome: 'skipped' });
+  });
+
+  it('a Spanish alert takes context only from a served Spanish KPI translation, never English events', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ls-es-'));
+    const t = join(dir, 'mexico');
+    mkdirSync(join(t, 'data', 'events'), { recursive: true });
+    mkdirSync(join(t, 'data-es'), { recursive: true });
+    const enKpis = JSON.stringify([{ id: 'approval', label: 'Presidential approval', value: '68%', lastUpdated: '2026-12-10' }]);
+    writeFileSync(join(t, 'data', 'kpis.json'), enKpis);
+    writeFileSync(join(t, 'data', 'events', '2026-12-14.json'), JSON.stringify([{ id: 'e1', title: 'Congress passes the judicial reform bill' }]));
+    writeFileSync(join(t, 'data-es', 'kpis.json'), JSON.stringify([{ id: 'approval', label: 'Aprobación presidencial', value: '68%', lastUpdated: '2026-12-10' }]));
+    const now = new Date('2026-12-15T00:00:00Z');
+    const title = 'Encuesta: aprobación presidencial de Sheinbaum sube a 70%';
+    // Not served (no hash record): no context at all, not the English event.
+    expect(loadAlertContext('mexico', title, undefined, { trackersDir: dir, now, lang: 'es' })).toBeUndefined();
+    const hash = createHash('sha256').update(enKpis).digest('hex');
+    writeFileSync(join(t, 'translation-hashes.json'), JSON.stringify({ version: 2, locales: { es: { hashes: { 'kpis.json': hash } } } }));
+    expect(loadAlertContext('mexico', title, undefined, { trackersDir: dir, now, lang: 'es' }))
+      .toEqual({ kind: 'kpi', label: 'Aprobación presidencial', value: '68%', asOf: '2026-12-10', contested: false });
   });
 });

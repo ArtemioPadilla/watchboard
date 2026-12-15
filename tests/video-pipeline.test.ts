@@ -69,35 +69,45 @@ describe('a day with nothing new is skipped, not padded', () => {
 });
 
 /**
- * Owner decision 2026-12-14: the social channels stay in English. The Spanish
- * cut went to one place, a Spanish Bluesky post; nothing else read it (the
- * /videos archive records the English cut), so it is neither made nor posted.
+ * Owner decision 2026-12-14: the English channels stay in English. Owner,
+ * 2026-12-15: Spanish goes to SEPARATE Spanish channels. So the Spanish cut
+ * is made only while one exists, and only its own step posts it, to them.
  */
-describe('the video is published in English only', () => {
+describe('one language per channel', () => {
   for (const job of ['video', 'progress'] as const) {
-    it(`${job}: one narration track, English`, () => {
+    it(`${job}: the Spanish track is synthesised only with a Spanish channel`, () => {
       const narrate = stepWith(jobs()[job], 'narrate-elevenlabs.ts --mode');
       expect(narrate).toContain('--lang en');
-      expect(narrate).not.toContain('--lang es');
-      expect(narrate).not.toContain('rc_es');
+      expect(narrate).toContain('ES_ON: ${{ steps.es.outputs.on }}');
+      expect(narrate).toMatch(/if \[ "\$ES_ON" = "true" \][^\n]*\n[^\n]*\n\s+npx tsx scripts\/narrate-elevenlabs\.ts --mode \w+ --lang es/);
+      const es = stepWith(jobs()[job], 'HAS_ES:');
+      expect(es).toContain("secrets.TELEGRAM_CHANNEL_ID_ES != ''");
+      expect(es).toContain("secrets.BLUESKY_HANDLE_ES != '' && secrets.BLUESKY_PASSWORD_ES != ''");
+      expect(es).toContain('::warning::No Spanish channel configured');
     });
 
-    it(`${job}: only the English cut is mixed and posted, never a Spanish one`, () => {
-      const merge = stepWith(jobs()[job], 'bash video/mix-narration.sh');
-      expect(merge).toMatch(/for lang in en; do/);
-      const post = stepWith(jobs()[job], 'scripts/post-video-social.ts');
-      expect(post).not.toMatch(/--lang es/);
-      expect(post).not.toMatch(/narrated-es/);
+    it(`${job}: the English posting steps never take the Spanish cut`, () => {
+      const post = stepWith(jobs()[job], 'scripts/post-video-social.ts "$FILE"');
+      expect(post).not.toMatch(/--lang es|narrated-es/);
+      const tg = stepWith(jobs()[job], '--caption-file /tmp/telegram-caption-' + (job === 'video' ? 'breaking' : 'progress') + '.txt');
+      expect(tg).not.toMatch(/--channel es|narrated-es/);
+    });
+
+    it(`${job}: the Spanish cut goes only to the Spanish channels, gated on them`, () => {
+      const s = stepWith(jobs()[job], '--channel es');
+      expect(s).toContain("if: steps.render.outputs.skip != 'true' && steps.es.outputs.on == 'true'");
+      expect(s).toMatch(/post-video-social\.ts "\$ES_FILE" --lang es/);
+      expect(s).toMatch(/narrated-es\.mp4/);
+      expect(s).toContain('TELEGRAM_CHANNEL_ID_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES }}');
+      expect(s).not.toContain('BLUESKY_PASSWORD: ');
+      expect(s).toContain('continue-on-error: true');
     });
   }
 
-  it('nothing in the workflow posts a Spanish cut', () => {
-    expect(wf()).not.toMatch(/--lang es|narrated-es|bluesky-es/);
-  });
-
-  it('every Bluesky video post is tagged English', () => {
+  it('English Bluesky video posts are tagged English; Spanish ones Spanish', () => {
     const src = readFileSync('scripts/post-video-social.ts', 'utf8');
-    expect(src).toMatch(/langs: \['en'\]/);
+    expect(src).toMatch(/langs: \[lang\]/);
+    expect(src).toMatch(/createBlueskyPost\(agent, es\.handle, postText, videoEmbed, link, 'es'\)/);
   });
 
   it('the cron comment no longer claims 6 PM CDMX', () => {

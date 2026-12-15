@@ -20,6 +20,8 @@ export interface TelegramFailedEntry {
   tracker: string;
   score: number;
   ts: string;
+  /** 'es' when the alert was for the Spanish channel (TELEGRAM_CHANNEL_ID_ES). */
+  lang?: 'es';
 }
 
 export interface HourlyState {
@@ -48,6 +50,9 @@ export interface AlertedEntry {
   /** The send timed out or got a 5xx: it may have published. Recorded so it
    *  counts toward cooldown and the daily cap, and is never re-sent. */
   uncertain?: boolean;
+  /** 'es': sent to the Spanish channels. Cap and cooldown count per language
+   *  channel; an entry without it is the English channel's. */
+  lang?: 'es';
 }
 
 export interface ManifestUpdate {

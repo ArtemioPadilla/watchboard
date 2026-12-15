@@ -109,6 +109,22 @@ jobs:
         if: steps.render.outputs.skip != 'true'
         run: npm ci
 
+      # The SEPARATE Spanish channels (2026-12-15): Spanish narration, a
+      # Spanish caption and the Spanish posts happen only while at least one
+      # of them exists. The English channels never get the Spanish cut.
+      - name: Spanish channels configured
+        id: es
+        if: steps.render.outputs.skip != 'true'
+        env:
+          HAS_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES != '' || (secrets.BLUESKY_HANDLE_ES != '' && secrets.BLUESKY_PASSWORD_ES != '') }}
+        run: |
+          if [ "$HAS_ES" = "true" ]; then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "on=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::No Spanish channel configured (TELEGRAM_CHANNEL_ID_ES, or BLUESKY_HANDLE_ES + BLUESKY_PASSWORD_ES) — no Spanish cut is made or posted (setup: docs/runbooks/secrets-and-variables.md, Canales en español)"
+          fi
+
       # Snapshot the caption RIGHT after the render — before any git pull/rebase
       # can clobber breaking.json. Fix for: caption was reading a stale
       # breaking.json that the rebase reverted to main's older version.
@@ -121,11 +137,20 @@ jobs:
       # default caption for a missing file.
       - name: Snapshot Telegram caption from breaking.json
         if: steps.render.outputs.skip != 'true'
+        env:
+          ES_ON: ${{ steps.es.outputs.on }}
         run: |
           npx tsx scripts/lib/video-caption.ts --kind breaking \
             --data video/src/data/breaking.json --date "$(date -u +%Y-%m-%d)" \
             --out /tmp/telegram-caption-breaking.txt \
             || echo "::warning::Caption builder failed — the Telegram post falls back to its default caption"
+          # The Spanish channel's caption, from the trackers' own Spanish
+          # headlines only; exit 4 = none today, so no file and no Spanish post.
+          if [ "$ES_ON" = "true" ]; then
+            npx tsx scripts/lib/video-caption.ts --kind breaking --lang es \
+              --data video/src/data/breaking.json --date "$(date -u +%Y-%m-%d)" \
+              --out /tmp/telegram-caption-breaking-es.txt || true
+          fi
 
       # Narration moved from AWS Polly to ElevenLabs (#244). Polly had failed
       # with NoCredentials on every run — this workflow never configured AWS —
@@ -138,13 +163,14 @@ jobs:
       # `.alignment.json` (ElevenLabs' per-character times, from the
       # `/with-timestamps` endpoint), which the captions step below burns in.
       #
-      # English only: the Spanish track fed one destination, a Spanish Bluesky
-      # post, and the owner decided on 2026-12-14 that social stays English.
-      # Nothing else used the Spanish cut (the /videos archive reads the English
-      # one), so it is no longer synthesised — no ElevenLabs characters spent
-      # on a file nobody receives.
+      # The English track always; the Spanish one only while a SEPARATE
+      # Spanish channel exists (steps.es) — the English channels stay English
+      # (owner decision 2026-12-14), so no ElevenLabs characters are spent on
+      # a Spanish file nobody receives.
       #
       # Exit codes: 0 audio written · 3 no API key (ship without voice, warn) ·
+      # 4 (Spanish only) no tracker has a current Spanish headline: no Spanish
+      # track today, no API call ·
       # anything else is a real failure: private ops alert, and the final
       # gate turns the job red. The video still renders and posts.
       - name: Generate narration with ElevenLabs
@@ -156,6 +182,7 @@ jobs:
           ELEVENLABS_VOICE_EN: ${{ vars.ELEVENLABS_VOICE_EN }}
           ELEVENLABS_VOICE_ES: ${{ vars.ELEVENLABS_VOICE_ES }}
           VIDEO_CUT: ${{ steps.cut.outputs.cut }}
+          ES_ON: ${{ steps.es.outputs.on }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
@@ -179,13 +206,23 @@ jobs:
           # shellcheck disable=SC2086 # FIT is flag pairs, deliberately split
           npx tsx scripts/narrate-elevenlabs.ts --mode breaking --lang en $FIT --out video/output/narration-en.mp3
           rc_en=$?
+          rc_es=0
+          if [ "$ES_ON" = "true" ] && [ "$rc_en" -ne 3 ]; then
+            # shellcheck disable=SC2086
+            npx tsx scripts/narrate-elevenlabs.ts --mode breaking --lang es $FIT --out video/output/narration-es.mp3
+            rc_es=$?
+            if [ "$rc_es" -eq 4 ]; then
+              echo "::notice::No tracker in today's breaking brief has a current Spanish headline — no Spanish cut today"
+              rc_es=0
+            fi
+          fi
           set -e
           if [ "$rc_en" -eq 3 ]; then
             echo "::warning::ELEVENLABS_API_KEY is not set — the daily brief ships without narration"
             exit 0
           fi
-          if [ "$rc_en" -ne 0 ]; then
-            bash scripts/ci/ops-alert.sh "⚠️ Daily video narration failed (breaking: exit ${rc_en}). The video was still rendered and posted, without voice."
+          if [ "$rc_en" -ne 0 ] || [ "$rc_es" -ne 0 ]; then
+            bash scripts/ci/ops-alert.sh "⚠️ Daily video narration failed (breaking: en=${rc_en} es=${rc_es}). The video was still rendered and posted, without that voice."
             exit 1
           fi
           ls -la video/output/narration-*.mp3
@@ -204,7 +241,8 @@ jobs:
           VIDEO="video/output/watchboard-${DATE}.mp4"
           rc=0
 
-          for lang in en; do
+          # es exists only when a Spanish channel is configured (steps.es).
+          for lang in en es; do
             NARR="video/output/narration-${lang}.mp3"
             [ -f "$NARR" ] && [ -f "$VIDEO" ] || continue
             OUT="video/output/watchboard-${DATE}-narrated-${lang}.mp4"
@@ -230,8 +268,8 @@ jobs:
       #
       # A second pass after the mix, not a Remotion prop: the script is written
       # to fit the rendered duration, so the render has to come first; this
-      # keeps that order, one render a day and both cuts as they are. The
-      # captions are burned from the English narration's own alignment.
+      # keeps that order, one render a day and both cuts as they are. Each
+      # language is burned from its own narration's alignment.
       #
       # No narrated file (no key, failed narration or mix) = nothing to caption:
       # the video ships as before, never with subtitles of a voice it lacks. A
@@ -250,7 +288,8 @@ jobs:
           VIDEO="video/output/watchboard-${DATE}.mp4"
           SECS=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$VIDEO" 2>/dev/null || echo "")
           rc=0
-          for lang in en; do
+          # es exists only when a Spanish channel is configured (steps.es).
+          for lang in en es; do
             NARRATED="video/output/watchboard-${DATE}-narrated-${lang}.mp4"
             [ -f "$NARRATED" ] || continue
             NARR="video/output/narration-${lang}.mp3"
@@ -331,8 +370,8 @@ jobs:
             echo "No video file found — skipping social post"
             exit 0
           fi
-          # English only (owner decision 2026-12-14): one post per brief, with
-          # langs ['en']; no Spanish cut is made or posted.
+          # The English cut, langs ['en'], to the English channels only (owner
+          # decision 2026-12-14); the Spanish cut has its own step below.
           rc=0
           npx tsx scripts/post-video-social.ts "$FILE" || rc=$?
           if [ "$rc" -ne 0 ]; then
@@ -381,6 +420,48 @@ jobs:
             --caption-file /tmp/telegram-caption-breaking.txt || rc=$?
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
           exit $rc
+
+      # The Spanish-narrated cut, to the SEPARATE Spanish channels only:
+      # the Spanish Bluesky account (post-video-social.ts in Spanish mode,
+      # recorded as bluesky-es) and the Spanish Telegram channel
+      # (telegram-video-post.ts on the Spanish channel, recorded as
+      # telegram-es), with the caption built from the trackers' own Spanish
+      # headlines. No Spanish
+      # cut (no Spanish headline, no narration) = nothing posted in Spanish.
+      # Each script records before it returns, so a re-run skips what went out.
+      - name: Post the Spanish cut to the Spanish channels
+        id: post_es
+        if: steps.render.outputs.skip != 'true' && steps.es.outputs.on == 'true'
+        continue-on-error: true
+        env:
+          VIDEO_TYPE: conflict
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_HANDLE_ES: ${{ secrets.BLUESKY_HANDLE_ES }}
+          BLUESKY_PASSWORD_ES: ${{ secrets.BLUESKY_PASSWORD_ES }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # TELEGRAM_CHANNEL_ID only for the guard that refuses a Spanish channel equal to it.
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_CHANNEL_ID_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES }}
+          # ops-alert.sh: PRIVATE ops chat only.
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          ES_FILE="video/output/watchboard-${DATE}-narrated-es.mp4"
+          CAP=/tmp/telegram-caption-breaking-es.txt
+          if [ ! -f "$ES_FILE" ] || [ ! -f "$CAP" ]; then
+            echo "::notice::No Spanish cut today (no current Spanish headline, or no Spanish narration) — nothing posted in Spanish"
+            exit 0
+          fi
+          rc=0
+          npx tsx scripts/post-video-social.ts "$ES_FILE" --lang es || rc=$?
+          trc=0
+          npx tsx scripts/telegram-video-post.ts "$ES_FILE" \
+            --record "public/_social/video-post-${DATE}.json" \
+            --caption-file "$CAP" --channel es || trc=$?
+          if [ "$rc" -ne 0 ] || [ "$trc" -ne 0 ]; then
+            bash scripts/ci/ops-alert.sh "⚠️ The Spanish breaking video was not posted to every Spanish channel (bluesky-es exit ${rc}, telegram-es exit ${trc})."
+            exit 1
+          fi
 
       - name: Commit social post record
         id: commit_social
@@ -516,6 +597,10 @@ jobs:
             echo "::error::The video did not reach every enabled social platform — see 'Post to social media' above. Platforms in the post record are skipped on a re-run."
             failed=1
           fi
+          if [ "${{ steps.post_es.outcome }}" = "failure" ]; then
+            echo "::error::The Spanish cut did not reach every Spanish channel — see 'Post the Spanish cut to the Spanish channels' above. Channels in the post record are skipped on a re-run."
+            failed=1
+          fi
           if [ "${{ steps.telegram.outcome }}" = "failure" ]; then
             failed=1
             if [ "$TELEGRAM_RC" = "1" ] && [ "${{ steps.commit_social.outcome }}" = "success" ] && [ "${{ steps.commit_video_state.outcome }}" = "success" ]; then
@@ -601,6 +686,22 @@ jobs:
         if: steps.render.outputs.skip != 'true'
         run: npm ci
 
+      # The SEPARATE Spanish channels (2026-12-15): Spanish narration, a
+      # Spanish caption and the Spanish posts happen only while at least one
+      # of them exists. The English channels never get the Spanish cut.
+      - name: Spanish channels configured
+        id: es
+        if: steps.render.outputs.skip != 'true'
+        env:
+          HAS_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES != '' || (secrets.BLUESKY_HANDLE_ES != '' && secrets.BLUESKY_PASSWORD_ES != '') }}
+        run: |
+          if [ "$HAS_ES" = "true" ]; then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "on=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::No Spanish channel configured (TELEGRAM_CHANNEL_ID_ES, or BLUESKY_HANDLE_ES + BLUESKY_PASSWORD_ES) — no Spanish cut is made or posted (setup: docs/runbooks/secrets-and-variables.md, Canales en español)"
+          fi
+
       # Snapshot the progress caption immediately after the progress render
       # (npm ci above does not touch the data). Reads
       # breaking-data-progress.json (written by render.ts --mode positive),
@@ -609,6 +710,8 @@ jobs:
       # caption: scripts/lib/video-caption.ts.
       - name: Snapshot Telegram caption (progress) from breaking-data-progress.json
         if: steps.render.outputs.skip != 'true'
+        env:
+          ES_ON: ${{ steps.es.outputs.on }}
         run: |
           SRC=video/src/data/breaking-data-progress.json
           if [ ! -f "$SRC" ]; then
@@ -619,6 +722,11 @@ jobs:
             --data "$SRC" --date "$(date -u +%Y-%m-%d)" \
             --out /tmp/telegram-caption-progress.txt \
             || echo "::warning::Caption builder failed — the Telegram post falls back to its default caption"
+          if [ "$ES_ON" = "true" ]; then
+            npx tsx scripts/lib/video-caption.ts --kind progress --lang es \
+              --data "$SRC" --date "$(date -u +%Y-%m-%d)" \
+              --out /tmp/telegram-caption-progress-es.txt || true
+          fi
 
       # Same contract as the "video" job's narration step (see the comment there).
       - name: Generate narration with ElevenLabs (progress tone)
@@ -630,6 +738,7 @@ jobs:
           ELEVENLABS_VOICE_EN: ${{ vars.ELEVENLABS_VOICE_EN }}
           ELEVENLABS_VOICE_ES: ${{ vars.ELEVENLABS_VOICE_ES }}
           VIDEO_CUT: ${{ vars.VIDEO_CUT }}
+          ES_ON: ${{ steps.es.outputs.on }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
@@ -647,19 +756,29 @@ jobs:
           # shellcheck disable=SC2086
           npx tsx scripts/narrate-elevenlabs.ts --mode progress --lang en $FIT --out video/output/narration-progress-en.mp3
           rc_en=$?
+          rc_es=0
+          if [ "$ES_ON" = "true" ] && [ "$rc_en" -ne 3 ]; then
+            # shellcheck disable=SC2086
+            npx tsx scripts/narrate-elevenlabs.ts --mode progress --lang es $FIT --out video/output/narration-progress-es.mp3
+            rc_es=$?
+            if [ "$rc_es" -eq 4 ]; then
+              echo "::notice::No tracker in today's progress brief has a current Spanish headline — no Spanish cut today"
+              rc_es=0
+            fi
+          fi
           set -e
           if [ "$rc_en" -eq 3 ]; then
             echo "::warning::ELEVENLABS_API_KEY is not set — the progress brief ships without narration"
             exit 0
           fi
-          if [ "$rc_en" -ne 0 ]; then
-            bash scripts/ci/ops-alert.sh "⚠️ Daily video narration failed (progress: exit ${rc_en}). The video was still rendered and posted, without voice."
+          if [ "$rc_en" -ne 0 ] || [ "$rc_es" -ne 0 ]; then
+            bash scripts/ci/ops-alert.sh "⚠️ Daily video narration failed (progress: en=${rc_en} es=${rc_es}). The video was still rendered and posted, without that voice."
             exit 1
           fi
           ls -la video/output/narration-progress-*.mp3
 
-      # Same mix and checks as the breaking job (video/mix-narration.sh),
-      # English only, like the narration.
+      # Same mix and checks as the breaking job (video/mix-narration.sh), for
+      # every track the narration step made (Spanish only with a Spanish channel).
       - name: Merge narration into progress video
         id: merge_progress
         if: steps.render.outputs.skip != 'true'
@@ -669,7 +788,8 @@ jobs:
           VIDEO="video/output/watchboard-${DATE}-progress.mp4"
           rc=0
 
-          for lang in en; do
+          # es exists only when a Spanish channel is configured (steps.es).
+          for lang in en es; do
             NARR="video/output/narration-progress-${lang}.mp3"
             [ -f "$NARR" ] && [ -f "$VIDEO" ] || continue
             OUT="video/output/watchboard-${DATE}-progress-narrated-${lang}.mp4"
@@ -693,8 +813,8 @@ jobs:
       #
       # A second pass after the mix, not a Remotion prop: the script is written
       # to fit the rendered duration, so the render has to come first; this
-      # keeps that order, one render a day and both cuts as they are. The
-      # captions are burned from the English narration's own alignment.
+      # keeps that order, one render a day and both cuts as they are. Each
+      # language is burned from its own narration's alignment.
       #
       # No narrated file (no key, failed narration or mix) = nothing to caption:
       # the video ships as before, never with subtitles of a voice it lacks. A
@@ -713,7 +833,8 @@ jobs:
           VIDEO="video/output/watchboard-${DATE}-progress.mp4"
           SECS=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$VIDEO" 2>/dev/null || echo "")
           rc=0
-          for lang in en; do
+          # es exists only when a Spanish channel is configured (steps.es).
+          for lang in en es; do
             NARRATED="video/output/watchboard-${DATE}-progress-narrated-${lang}.mp4"
             [ -f "$NARRATED" ] || continue
             NARR="video/output/narration-progress-${lang}.mp3"
@@ -839,6 +960,48 @@ jobs:
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
           exit $rc
 
+      # The Spanish-narrated cut, to the SEPARATE Spanish channels only:
+      # the Spanish Bluesky account (post-video-social.ts in Spanish mode,
+      # recorded as bluesky-es) and the Spanish Telegram channel
+      # (telegram-video-post.ts on the Spanish channel, recorded as
+      # telegram-es), with the caption built from the trackers' own Spanish
+      # headlines. No Spanish
+      # cut (no Spanish headline, no narration) = nothing posted in Spanish.
+      # Each script records before it returns, so a re-run skips what went out.
+      - name: Post the Spanish cut to the Spanish channels (progress)
+        id: post_es
+        if: steps.render.outputs.skip != 'true' && steps.es.outputs.on == 'true'
+        continue-on-error: true
+        env:
+          VIDEO_TYPE: progress
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_HANDLE_ES: ${{ secrets.BLUESKY_HANDLE_ES }}
+          BLUESKY_PASSWORD_ES: ${{ secrets.BLUESKY_PASSWORD_ES }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # TELEGRAM_CHANNEL_ID only for the guard that refuses a Spanish channel equal to it.
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_CHANNEL_ID_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES }}
+          # ops-alert.sh: PRIVATE ops chat only.
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          ES_FILE="video/output/watchboard-${DATE}-progress-narrated-es.mp4"
+          CAP=/tmp/telegram-caption-progress-es.txt
+          if [ ! -f "$ES_FILE" ] || [ ! -f "$CAP" ]; then
+            echo "::notice::No Spanish cut today (no current Spanish headline, or no Spanish narration) — nothing posted in Spanish"
+            exit 0
+          fi
+          rc=0
+          npx tsx scripts/post-video-social.ts "$ES_FILE" --lang es || rc=$?
+          trc=0
+          npx tsx scripts/telegram-video-post.ts "$ES_FILE" \
+            --record "public/_social/video-post-progress-${DATE}.json" \
+            --caption-file "$CAP" --channel es || trc=$?
+          if [ "$rc" -ne 0 ] || [ "$trc" -ne 0 ]; then
+            bash scripts/ci/ops-alert.sh "⚠️ The Spanish progress video was not posted to every Spanish channel (bluesky-es exit ${rc}, telegram-es exit ${trc})."
+            exit 1
+          fi
+
       - name: Commit social post record
         id: commit_progress_social
         if: steps.render.outputs.skip != 'true'
@@ -926,6 +1089,10 @@ jobs:
           fi
           if [ "${{ steps.social_post_progress.outcome }}" = "failure" ]; then
             echo "::error::The progress video did not reach every enabled social platform — see 'Post to social media (progress)' above. Platforms in the post record are skipped on a re-run."
+            failed=1
+          fi
+          if [ "${{ steps.post_es.outcome }}" = "failure" ]; then
+            echo "::error::The Spanish progress cut did not reach every Spanish channel — see 'Post the Spanish cut to the Spanish channels (progress)' above. Channels in the post record are skipped on a re-run."
             failed=1
           fi
           if [ "${{ steps.telegram.outcome }}" = "failure" ]; then
