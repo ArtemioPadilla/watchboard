@@ -1,6 +1,6 @@
 name: Tracker Lifecycle (Scout + Queue + Prune)
 
-# Scout proposes, the story queue decides, Prune proposes archiving.
+# Scout proposes, the story queue decides, Prune freezes quiet trackers.
 #
 # Scout (Sundays) no longer opens one issue per candidate: its validated
 # output goes to the story queue (scripts/story-queue.ts, rules in
@@ -32,7 +32,7 @@ on:
           - prune
         default: both
       dry_run:
-        description: 'Prune: list archive candidates without filing issues'
+        description: 'Prune: list freeze candidates without freezing them'
         type: boolean
         default: false
 
@@ -287,23 +287,29 @@ jobs:
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
           bash scripts/ci/push-state.sh story-queue-state 5
 
-  # ── Prune: detect dormant trackers ──
+  # ── Prune: freeze dormant trackers ──
   #
-  # Rules and rationale: scripts/lib/prune.ts (E7-02). The inline version that
-  # lived here never opened an issue: it skipped every tracker without
-  # ai.updatePolicy — the quietest ones — and required escalation length + 4
-  # quiet runs, which a tracker on that ladder is run too rarely to reach.
-  # Every active live tracker is now a candidate after 45 days without an
-  # event or 10 consecutive quiet runs. Issues propose; a human archives.
+  # Rules and rationale: scripts/lib/prune.ts (E7-02) and the freezer,
+  # scripts/lib/freezer.ts (owner decision 2026-12-15, O5). Every active live
+  # tracker with no event in 45 days or 10 consecutive quiet runs is frozen:
+  # `"frozen": {"since", "reason"}` in its tracker.json. It stays online and
+  # active, leaves the nightly and the heavy scan's act step, and the light
+  # scan thaws it when new coverage appears. Nothing is filed; the step
+  # summary lists what was frozen. Already-frozen trackers and those thawed in
+  # the last 30 days are left alone. `archived` stays a human decision.
   prune:
     if: >-
       (github.event_name == 'schedule' && github.event.schedule == '0 10 * * 0') ||
       (github.event_name == 'workflow_dispatch' && (inputs.mode == 'both' || inputs.mode == 'prune'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write   # trackers/<slug>/tracker.json (the frozen marker)
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          ref: main
 
       - uses: actions/setup-node@v5
         with:
@@ -312,9 +318,9 @@ jobs:
 
       - run: npm ci
 
-      - name: Detect archive candidates
+      - name: Freeze dormant trackers
+        id: prune
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then
@@ -322,3 +328,29 @@ jobs:
           else
             npx tsx scripts/ci/prune-candidates.ts
           fi
+
+      - name: Commit the frozen markers
+        # always(): a run that froze some trackers and failed on another must
+        # still land what it wrote.
+        if: always() && steps.prune.outputs.frozen != ''
+        env:
+          FROZEN_CONFIGS: ${{ steps.prune.outputs.frozen }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PUSH_STATE_HINT: "The frozen markers did not reach main: those trackers keep their nightly runs until Prune runs again."
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in $FROZEN_CONFIGS; do
+            case "$f" in
+              trackers/*/tracker.json) git add -- "$f" ;;
+              *) echo "::warning::prune output names an unexpected path; not staged" ;;
+            esac
+          done
+          if git diff --cached --quiet; then
+            echo "::error::Prune reported frozen trackers but nothing was staged"
+            exit 1
+          fi
+          git commit -m "chore(lifecycle): freeze $(git diff --cached --name-only | wc -l | tr -d ' ') dormant tracker(s)"
+          bash scripts/ci/push-state.sh prune-freeze 5

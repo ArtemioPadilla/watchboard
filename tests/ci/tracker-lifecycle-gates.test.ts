@@ -1,5 +1,5 @@
 /**
- * E7-02 (Prune that files issues) and E7-04 (hourly new_tracker lands as a
+ * E7-02 (Prune, which now freezes instead of filing issues) and E7-04 (hourly new_tracker lands as a
  * draft plus an approval issue). The CLIs run against fixture trackers/ trees
  * with a fake `gh`, and the workflows are checked to still call them in the
  * right order — a string match on the workflow alone would keep passing after
@@ -54,17 +54,21 @@ function fakeGh(opts: { list?: unknown[]; listFails?: boolean; createFails?: boo
 }
 
 describe('Prune (scripts/ci/prune-candidates.ts)', () => {
-  function tracker(slug: string, o: { status?: string; temporal?: string; policy?: boolean; quiet?: number; events?: string[] }) {
+  function tracker(slug: string, o: { status?: string; temporal?: string; policy?: boolean; quiet?: number; events?: string[]; extra?: Record<string, unknown> }) {
     const dir = join(root, 'trackers', slug, 'data', 'events');
     mkdirSync(dir, { recursive: true });
-    const ai: Record<string, unknown> = { updateIntervalDays: 1 };
+    const ai: Record<string, unknown> = { systemPrompt: 's', searchContext: 'c', enabledSections: [], updateIntervalDays: 1 };
     if (o.policy) ai.updatePolicy = { escalation: [1, 1, 3, 7, 14, 30, 60, 90], quietThreshold: 0 };
-    writeFileSync(join(root, 'trackers', slug, 'tracker.json'), JSON.stringify({
-      slug, name: slug, status: o.status ?? 'active', temporal: o.temporal ?? 'live', startDate: '2026-01-01', ai,
-    }));
+    // A schema-valid config: Prune validates what it writes.
+    const config = {
+      slug, name: slug, shortName: slug, description: 'd', status: o.status ?? 'active', ...(o.extra ?? {}),
+      temporal: o.temporal ?? 'live', startDate: '2026-01-01', sections: ['hero'], navSections: [], ai,
+    };
+    writeFileSync(join(root, 'trackers', slug, 'tracker.json'), JSON.stringify(config, null, 2) + '\n');
     writeFileSync(join(root, 'trackers', slug, 'data', 'update-log.json'), JSON.stringify({ lastRun: '2026-12-07T00:00:00Z', consecutiveQuietRuns: o.quiet ?? 0 }));
     for (const e of o.events ?? ['2026-12-05']) writeFileSync(join(dir, `${e}.json`), '[]');
   }
+  const config = (slug: string) => JSON.parse(readFileSync(join(root, 'trackers', slug, 'tracker.json'), 'utf8'));
 
   beforeEach(() => {
     tracker('no-policy-quiet', { quiet: 17 }); // paraguay-pena-impeachment's shape
@@ -73,62 +77,77 @@ describe('Prune (scripts/ci/prune-candidates.ts)', () => {
     tracker('healthy', { policy: true, quiet: 2 });
     tracker('old-history', { temporal: 'historical', quiet: 40, events: ['2020-01-01'] });
     tracker('done', { status: 'archived', quiet: 70 });
+    tracker('already-frozen', { quiet: 30, extra: { frozen: { since: '2026-11-01', reason: 'Prune: earlier' } } });
+    tracker('just-thawed', { quiet: 12, extra: { thawed: { at: '2026-11-29T10:00:00.000Z', reason: '2 independent publishers' } } });
   });
 
   const argv = (...extra: string[]) => ['--trackers-dir', join(root, 'trackers'), '--now', '2026-12-08', ...extra];
-  const exec = (args: string[], gh = fakeGh()) => {
+  const exec = (args: string[]) => {
     const log: string[] = [];
     const summary: string[] = [];
-    const code = runPrune(args, { gh: gh.gh, log: m => log.push(m), summary: m => summary.push(m) });
-    return { code, log: log.join('\n'), summary: summary.join('\n'), gh };
+    const output: string[] = [];
+    const code = runPrune(args, { log: m => log.push(m), summary: m => summary.push(m), output: l => output.push(l) });
+    return { code, log: log.join('\n'), summary: summary.join('\n'), output };
   };
 
-  it('dry run lists candidates the old inline job skipped, and files nothing', () => {
-    const { code, log, summary, gh } = exec(argv('--dry-run'));
+  it('dry run lists candidates the old inline job skipped, and freezes nothing', () => {
+    const { code, log, summary, output } = exec(argv('--dry-run'));
     expect(code).toBe(0);
     for (const slug of ['no-policy-quiet', 'policy-quiet', 'stale-events']) expect(log).toContain(`CANDIDATE ${slug}`);
     expect(log).not.toContain('CANDIDATE healthy');
-    expect(log).not.toMatch(/old-history|done/);
-    expect(summary).toContain('3 archive candidate(s)');
-    expect(gh.calls).toEqual([]);
+    expect(log).not.toMatch(/old-history|CANDIDATE done/);
+    expect(summary).toContain('3 freeze candidate(s) (dry run)');
+    expect(output).toEqual(['frozen=']);
+    for (const slug of ['no-policy-quiet', 'policy-quiet', 'stale-events']) expect(config(slug).frozen).toBeUndefined();
   });
 
-  it('--include-archived audits archived trackers without filing', () => {
-    const { code, log, gh } = exec(argv('--include-archived'));
+  it('--include-archived audits archived trackers without freezing', () => {
+    const { code, log } = exec(argv('--include-archived'));
     expect(code).toBe(0);
     expect(log).toContain('CANDIDATE done');
-    expect(gh.created()).toEqual([]);
+    expect(config('done').frozen).toBeUndefined();
   });
 
-  it('files one issue per candidate with the footer, skipping existing ones', () => {
-    const gh = fakeGh({ list: [{ number: 5, title: '[Prune] Archive candidate: policy-quiet', state: 'OPEN' }] });
-    const { code, log } = exec(argv(), gh);
+  it('freezes every candidate in its tracker.json, files nothing, and outputs the paths', () => {
+    const { code, summary, output, log } = exec(argv());
     expect(code).toBe(0);
-    const created = gh.created();
-    expect(created.map(c => c.args[c.args.indexOf('--title') + 1])).toEqual([
-      '[Prune] Archive candidate: stale-events',
-      '[Prune] Archive candidate: no-policy-quiet',
-    ]);
-    for (const c of created) expect(c.body!.endsWith(ISSUE_FOOTER)).toBe(true);
-    expect(log).toContain('Skipping policy-quiet: open issue #5');
+    for (const slug of ['no-policy-quiet', 'policy-quiet', 'stale-events']) {
+      expect(config(slug).status).toBe('active');
+      expect(config(slug).frozen).toEqual({ since: '2026-12-08', reason: expect.stringMatching(/^Prune: /) });
+      // Placed right after status, layout kept.
+      expect(Object.keys(config(slug)).slice(0, 6)).toEqual(['slug', 'name', 'shortName', 'description', 'status', 'frozen']);
+    }
+    expect(config('stale-events').frozen.reason).toBe('Prune: no event in 69 days (last 2026-09-30, from partition)');
+    expect(config('healthy').frozen).toBeUndefined();
+    const paths = output.find(l => l.startsWith('frozen='))!.slice('frozen='.length).split(' ');
+    expect(paths.map(p => p.split('/').slice(-2, -1)[0]).sort()).toEqual(['no-policy-quiet', 'policy-quiet', 'stale-events']);
+    expect(summary).toMatch(/froze 3 tracker\(s\); 1 were already frozen, 1 in post-thaw grace/);
+    expect(log).toContain('skipped   just-thawed: thawed 9 day(s) ago (grace 30 days)');
   });
 
-  it('respects the per-run cap', () => {
-    const gh = fakeGh();
-    const { log } = exec(argv('--max-issues', '1'), gh);
-    expect(gh.created()).toHaveLength(1);
-    expect(log).toMatch(/Deferred to next run \(cap 1\): /);
+  it('leaves an already-frozen marker and a recent thaw alone', () => {
+    exec(argv());
+    expect(config('already-frozen').frozen).toEqual({ since: '2026-11-01', reason: 'Prune: earlier' });
+    expect(config('just-thawed').frozen).toBeUndefined();
+    expect(config('just-thawed').thawed.at).toBe('2026-11-29T10:00:00.000Z');
   });
 
-  it('refuses to file blind when the existing-issue lookup fails', () => {
-    const gh = fakeGh({ listFails: true });
-    const { code } = exec(argv(), gh);
+  it('refreezes a tracker once the grace period is over, dropping `thawed`', () => {
+    const { code } = exec(['--trackers-dir', join(root, 'trackers'), '--now', '2026-12-30']);
+    expect(code).toBe(0);
+    expect(config('just-thawed').frozen.since).toBe('2026-12-30');
+    expect(config('just-thawed').thawed).toBeUndefined();
+  });
+
+  it('ends red, and leaves the file alone, when a frozen config would not validate', () => {
+    const p = join(root, 'trackers', 'stale-events', 'tracker.json');
+    const bad = { ...config('stale-events'), shortName: undefined };
+    writeFileSync(p, JSON.stringify(bad, null, 2) + '\n');
+    const before = readFileSync(p, 'utf8');
+    const { code, log } = exec(argv());
     expect(code).toBe(1);
-    expect(gh.created()).toEqual([]);
-  });
-
-  it('ends red when an issue cannot be created', () => {
-    expect(exec(argv(), fakeGh({ createFails: true })).code).toBe(1);
+    expect(log).toContain('::error::could not freeze stale-events');
+    expect(readFileSync(p, 'utf8')).toBe(before);
   });
 });
 
@@ -148,8 +167,16 @@ describe('tracker-lifecycle.yml prune job', () => {
     expect(prune()).toContain('scripts/ci/prune-candidates.ts --dry-run');
   });
 
-  it('keeps issues: write', () => {
-    expect(wf('tracker-lifecycle.yml')).toMatch(/^permissions:\n(?: {2}.+\n)*? {2}issues: write$/m);
+  it('commits the markers it wrote, from main, with contents: write and no issue filing', () => {
+    const p = prune();
+    expect(stepNames(p)).toEqual(['Checkout', 'Freeze dormant trackers', 'Commit the frozen markers']);
+    expect(p).toMatch(/permissions:\n\s+contents: write/);
+    expect(p).toMatch(/ref: main/);
+    const commit = step(p, 'Commit the frozen markers');
+    expect(commit).toContain('FROZEN_CONFIGS: ${{ steps.prune.outputs.frozen }}');
+    expect(commit).toContain('git add -- "$f"');
+    expect(commit).toContain('bash scripts/ci/push-state.sh prune-freeze');
+    expect(p).not.toMatch(/gh issue|issues: write/);
   });
 });
 

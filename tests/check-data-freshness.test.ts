@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import {
   evaluate,
   collectStaleKpis,
+  collectFreshness,
   renderKpiSummary,
   type TrackerFreshness,
 } from '../scripts/check-data-freshness.js';
@@ -81,13 +82,13 @@ describe('check-data-freshness', () => {
 describe('check-data-freshness: live KPIs (E4-02)', () => {
   const NOW = new Date('2026-12-08T12:00:00Z');
 
-  function fixture(trackers: Record<string, { status?: string; temporal?: string; kpis: object[] }>): string {
+  function fixture(trackers: Record<string, { status?: string; temporal?: string; frozen?: object; kpis: object[] }>): string {
     const root = mkdtempSync(join(tmpdir(), 'freshness-kpis-'));
     for (const [slug, t] of Object.entries(trackers)) {
       mkdirSync(join(root, 'trackers', slug, 'data'), { recursive: true });
       writeFileSync(
         join(root, 'trackers', slug, 'tracker.json'),
-        JSON.stringify({ status: t.status ?? 'active', ...(t.temporal ? { temporal: t.temporal } : {}) }),
+        JSON.stringify({ status: t.status ?? 'active', ...(t.temporal ? { temporal: t.temporal } : {}), ...(t.frozen ? { frozen: t.frozen } : {}) }),
       );
       writeFileSync(join(root, 'trackers', slug, 'data', 'kpis.json'), JSON.stringify(t.kpis));
     }
@@ -114,6 +115,15 @@ describe('check-data-freshness: live KPIs (E4-02)', () => {
       'iran-conflict': { kpis: [kpi('days', '2026-01-01', { dayCounter: { from: 'startDate' } })] },
     });
     expect(collectStaleKpis(NOW, root)).toEqual({ liveCount: 0, stale: [] });
+  });
+
+  it('ignores frozen trackers: they are paused on purpose, not stalled', () => {
+    const root = fixture({
+      'fusion-energy': { frozen: { since: '2026-12-01', reason: 'Prune: quiet' }, kpis: [kpi('x', '2025-01-01')] },
+    });
+    expect(collectStaleKpis(NOW, root)).toEqual({ liveCount: 0, stale: [] });
+    writeFileSync(join(root, 'trackers', 'fusion-energy', 'data', 'update-log.json'), JSON.stringify({ lastRun: '2026-09-01T00:00:00Z' }));
+    expect(collectFreshness(NOW, root)).toEqual([]);
   });
 
   const healthyFleet = [t('a', 0), t('b', 1)];

@@ -2,11 +2,9 @@ import { describe, it, expect } from 'vitest';
 import {
   PRUNE_EVENT_DAYS,
   PRUNE_QUIET_RUNS,
-  archiveIssueTitle,
-  buildArchiveIssueBody,
   evaluateTracker,
-  existingIssueBlock,
   lastEventDate,
+  pruneFreezeMarker,
   rankCandidates,
   type PruneInput,
 } from './prune';
@@ -106,27 +104,29 @@ describe('rankCandidates', () => {
   });
 });
 
-describe('existingIssueBlock', () => {
-  const title = archiveIssueTitle('t');
-  it('blocks on an open issue and on one closed within 90 days', () => {
-    expect(existingIssueBlock([{ number: 1, title, state: 'OPEN' }], 't', NOW)).toBe('open issue #1');
-    expect(existingIssueBlock([{ number: 2, title, state: 'CLOSED', closedAt: '2026-11-01T00:00:00Z' }], 't', NOW)).toMatch(/^#2 closed 37 days ago$/);
+describe('freezing instead of filing', () => {
+  const stale = { eventFiles: ['2026-09-01.json'], consecutiveQuietRuns: 11 };
+
+  it('does not judge a tracker that is already frozen', () => {
+    expect(evaluateTracker(input({ ...stale, frozenSince: '2026-11-01' }), NOW)).toMatchObject({
+      candidate: false,
+      skipped: 'frozen since 2026-11-01',
+    });
   });
 
-  it('allows a new proposal after 90 days, and ignores other trackers', () => {
-    expect(existingIssueBlock([{ number: 3, title, state: 'CLOSED', closedAt: '2026-08-01T00:00:00Z' }], 't', NOW)).toBeNull();
-    expect(existingIssueBlock([{ number: 4, title: archiveIssueTitle('t-2'), state: 'OPEN' }], 't', NOW)).toBeNull();
+  it('gives a thawed tracker 30 days before it can be frozen again', () => {
+    expect(evaluateTracker(input({ ...stale, thawedAt: '2026-11-20T03:00:00Z' }), NOW)).toMatchObject({
+      candidate: false,
+      skipped: 'thawed 18 day(s) ago (grace 30 days)',
+    });
+    expect(evaluateTracker(input({ ...stale, thawedAt: '2026-11-01T03:00:00Z' }), NOW).candidate).toBe(true);
   });
-});
 
-describe('buildArchiveIssueBody', () => {
-  it('states the evidence and ends with the footer it is given', () => {
-    const v = evaluateTracker(input({ eventFiles: ['2026-09-01.json'], consecutiveQuietRuns: 11 }), NOW);
-    const body = buildArchiveIssueBody(v, '\n\nFOOTER');
-    expect(body).toContain('no event in 98 days');
-    expect(body).toContain('11 consecutive quiet runs');
-    expect(body).toContain('none (runs at updateIntervalDays forever)');
-    expect(body).toContain('`"status": "archived"`');
-    expect(body.endsWith('\n\nFOOTER')).toBe(true);
+  it('dates the marker today and carries the evidence as its reason', () => {
+    const v = evaluateTracker(input(stale), NOW);
+    expect(pruneFreezeMarker(v, NOW)).toEqual({
+      since: '2026-12-08',
+      reason: 'Prune: no event in 98 days (last 2026-09-01, from partition); 11 consecutive quiet runs',
+    });
   });
 });

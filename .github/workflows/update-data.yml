@@ -93,7 +93,10 @@ jobs:
             SLUG=$(basename "$DIR")
             LOG="$DIR/data/update-log.json"
 
-            STATUS=$(node -e "console.log(JSON.parse(require('fs').readFileSync('$config','utf8')).status)")
+            # A frozen tracker (scripts/lib/freezer.ts) stays `active` for the
+            # site but takes no automatic update until the light scan thaws it,
+            # which dispatches this workflow for its slug (the manual path above).
+            STATUS=$(node -e "const c = JSON.parse(require('fs').readFileSync('$config','utf8')); console.log(c.status === 'active' && c.frozen ? 'frozen' : c.status)")
             INTERVAL=$(node -e "
               const c = JSON.parse(require('fs').readFileSync('$config','utf8'));
               const policy = c.ai?.updatePolicy;
@@ -111,6 +114,10 @@ jobs:
               }
             ")
 
+            if [ "$STATUS" = "frozen" ]; then
+              echo "Skipping $SLUG: frozen (no automatic updates until new coverage thaws it)"
+              continue
+            fi
             [ "$STATUS" != "active" ] && continue
 
             if [ -f "$LOG" ]; then
