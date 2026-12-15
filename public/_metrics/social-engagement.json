@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T00:43:43.176Z",
+  "generatedAt": "2026-12-15T05:48:59.244Z",
   "windowStart": "2026-11-16",
   "followers": {
     "bluesky": 17,
@@ -11,7 +11,7 @@
     "blueskyFollowers": "ok",
     "telegramMembers": "ok (audience.json)",
     "telegram": "ok (messages counted from the repo send records; no per-message engagement available)",
-    "posthog": "missing secret POSTHOG_PERSONAL_API_KEY / variable POSTHOG_PROJECT_ID"
+    "posthog": "error: Error: HTTP 404 for https://us.posthog.com/api/projects/phc_CtJ5gPA3KykaauRYyqjkjq3ELJrBeJWxeKFoZkFNHwuw/query/"
   },
   "coverageStart": {
     "telegram/tracker_update": "2026-12-08"
@@ -280,7 +280,7 @@
       "channel": "bluesky",
       "kind": "alert",
       "week": "2026-W51",
-      "posts": 6,
+      "posts": 7,
       "likes": 0,
       "reposts": 0,
       "replies": 0,
@@ -288,7 +288,7 @@
       "interactions": 0,
       "interactionsPerPost": 0,
       "langs": {
-        "en": 6
+        "en": 7
       },
       "utmClicks": null
     },
@@ -543,7 +543,7 @@
       "channel": "telegram",
       "kind": "tracker_update",
       "week": "2026-W51",
-      "posts": 10,
+      "posts": 13,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -557,7 +557,7 @@
       "channel": "telegram",
       "kind": "alert",
       "week": "2026-W51",
-      "posts": 6,
+      "posts": 7,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -676,7 +676,7 @@
         "createdAt": "2026-12-14T00:45:53.638Z",
         "interactions": 0
       },
-      "worstTies": 11
+      "worstTies": 12
     }
   ],
   "notes": [
