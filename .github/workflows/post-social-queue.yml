@@ -2,7 +2,11 @@ name: Post Social Queue
 
 on:
   schedule:
-    - cron: '0 8,13,18,22 * * *'
+    # Hourly 07:13-23:13 UTC: bluesky-post.ts spaces queue posts at least
+    # 45 min apart and posts one per run, so four slots a day capped Bluesky
+    # at about four queue posts (fewer with the runs GitHub skips) and the
+    # rest expired after 26 h. Minute 13 keeps clear of the :00 rush.
+    - cron: '13 7-23 * * *'
   workflow_dispatch:
   push:
     paths:
@@ -46,7 +50,7 @@ jobs:
       #   - Off until the repository variable X_POSTING_ENABLED is 'true'.
       #   - Even then, only entries a human approved in /social/ are posted.
       #     Set X_ALLOW_AUTO_APPROVED to 'true' once a week of output reads well.
-      #   - Languages come from social-config.json (en, es).
+      #   - Languages come from social-config.json (English only since 2026-12-15).
       # Both posters share the queue; scripts/lib/social-due.ts keeps per-platform
       # state so Bluesky posting first does not starve X or vice versa.
       # Both read yesterday's queue as well as today's and post anything up to
