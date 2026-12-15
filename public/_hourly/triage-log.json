@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T11:15:57.620Z",
+  "lastPruned": "2026-12-15T11:30:45.278Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -124791,6 +124791,195 @@
       "decision": "discard",
       "reason": "low score (0.24)",
       "confidence": 0.23616666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T11:30:45.219Z",
+      "candidate": {
+        "title": "Supreme Court lets Louisiana, Texas mandate Ten Commandments in public schools - Axios",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWkQteUlOLWF0elNkVHNuZXhRSUktd0lGYUYwYl9kNkNyeFpsVVNTNW5RR2ZIMDBwd0l3LVo3Vl92RVdFeXAwei1qSzRReFBiVEk2N1BCVGFjX09La1ZOalh2VnZmZzYwVC1hazZGblBuRnRPNnhhZlUwa0swUWxINlpfcTNkR3h4VE9nU2ZfcTV3QU4wRGdBdTJzUHZJYVltd0RUeU41M3Q?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T23:52:10.000Z",
+        "matchedTracker": "united-states",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.4,
+          "lon": -99.9,
+          "place": "Texas",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T11:30:45.221Z",
+      "candidate": {
+        "title": "How Gadi Eisenkot Navigated Intrigue and Deception to Become Israel’s Prime Minister - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSmRwbEh4b2NDZVc3a2NDMDdhbDlNRzZ3dDFXdlh3NTBJQUJGc1BlSDNKbVVFVGtjMzZxaXJjY0tUcWxQOUxUU3ZZblhEWGVWa1lBRnBZdDBWQ09QY1ktT1BYNDZzRENaMUN6ajl5bDNFNl80bUViWVhKR2lUNW12cFl6d3B1VDhEeTh4SEczbE4?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T10:02:24.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T11:30:45.224Z",
+      "candidate": {
+        "title": "Horoscope for Tuesday, 12/15/26, by Christopher Renstrom - SFGATE",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOclA3cWQwb2YxalVQcDFZa09ELTVUWEV2blpXSG5vbkN0cUJJdmkwSG1RcjNqUkhrbzBPNUJROHVXNzN5VGM3a1JWRjlWMktoVmFLSHFnbE1HQXF0TlZJNlJsNHRydzJvYVVtRWEyNVU5WEhSUDR1YUlvUzY5ZlA4bDVRWHFpcFlKYzlnTzh1S2FFOVNGR095SnlRQ181OV9LdjVv?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T06:10:53.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T11:30:45.226Z",
+      "candidate": {
+        "title": "Al menos 13 personas mueren en una masacre en el suroeste de Colombia - Telemundo",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOemctMUZURm5QMmFzX3Y2Nk41QWs4MU9Bc3o4Vk9ObGVGVy10QktZRjJPdW10NFB2V0FqT3BrRkFJczBYcHNrenZtQ3psNlBoUnR2Qm5yVWpjZkhfZ1BrRHN6UUJyRktyZVJ5djNqWWNGTHp1ajRjcEQwbkZjbWJpczZFX1dfcHpCOXppQzhlYWFzUWJQb1VyRWtBWUttbV9ETkE1YXp2MWg3bnFySjhxeEVn?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T18:13:13.000Z",
+        "matchedTracker": "colombia-earthquake-2026",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 4.6,
+          "lon": -74.3,
+          "place": "Colombia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T11:30:45.227Z",
+      "candidate": {
+        "title": "Memory chip prices set to slide from 2028 as supply outpaces demand reut.rs/4gz7OFU",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pdxysmbv24",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T11:30:23.000Z",
+        "matchedTracker": "hormuz-food-security-crisis",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T11:30:45.228Z",
+      "candidate": {
+        "title": "India's Shapoorji Pallonji Group unit raises $390 million via rupee bonds, bankers say reut.rs/49m2EJI",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pdop2rd42p",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T11:25:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T11:30:45.228Z",
+      "candidate": {
+        "title": "Rescue teams have worked through the night to reach more than 50 workers feared trapped after a powerful underground explosion at a coal mine in India's eastern state of West Bengal.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4pdxxtyxh2x",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-15T11:30:22.000Z",
+        "matchedTracker": "india-youth-uprising",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T11:30:45.229Z",
+      "candidate": {
+        "title": "“Pulpit Kwa Streets’' (Pulpit in the Streets) draws thousands of young Kenyans to celebrate their faith through music and dance in a setting far removed from a traditional church service. It has become an outlet for a generation seeking community.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4pddy6jsb2i",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-15T11:19:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched bad-bunny on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T11:30:45.230Z",
+      "candidate": {
+        "title": "Palestine Weekly: Eisenkot takes office, but few changes on the ground https://aje.news/0n33p0",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4pdxiuzr32k",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-15T11:30:06.204Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.9,
+          "lon": 35.2,
+          "place": "Palestine",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
       "model": null,
       "scanType": "light"
     }
