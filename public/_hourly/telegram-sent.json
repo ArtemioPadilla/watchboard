@@ -1,72 +1,6 @@
 {
   "entries": [
     {
-      "key": "hourly::sudan-conflict::2026-12-08T06:00:37.494Z",
-      "status": "capped",
-      "sentAt": "2026-12-08T06:02:17.223Z",
-      "reason": "per-run or daily cap"
-    },
-    {
-      "key": "hourly::trump-presidencies::2026-12-08T06:00:36.670Z",
-      "status": "capped",
-      "sentAt": "2026-12-08T06:02:17.223Z",
-      "reason": "per-run or daily cap"
-    },
-    {
-      "key": "hourly::afghanistan-pakistan-war::2026-12-08T06:00:32.978Z",
-      "status": "capped",
-      "sentAt": "2026-12-08T06:02:17.224Z",
-      "reason": "per-run or daily cap"
-    },
-    {
-      "key": "hourly::us-measles-resurgence::2026-12-08T06:00:32.803Z",
-      "status": "capped",
-      "sentAt": "2026-12-08T06:02:17.224Z",
-      "reason": "per-run or daily cap"
-    },
-    {
-      "key": "hourly::nato-us-tensions::2026-12-08T06:00:32.742Z",
-      "status": "capped",
-      "sentAt": "2026-12-08T06:02:17.224Z",
-      "reason": "per-run or daily cap"
-    },
-    {
-      "key": "hourly::spacex-history::2026-12-08T06:00:31.978Z",
-      "status": "capped",
-      "sentAt": "2026-12-08T06:02:17.224Z",
-      "reason": "per-run or daily cap"
-    },
-    {
-      "key": "hourly::battery-revolution::2026-12-08T06:00:30.695Z",
-      "status": "capped",
-      "sentAt": "2026-12-08T06:02:17.224Z",
-      "reason": "per-run or daily cap"
-    },
-    {
-      "key": "hourly::iran-conflict::2026-12-08T06:00:28.176Z",
-      "status": "capped",
-      "sentAt": "2026-12-08T06:02:17.224Z",
-      "reason": "per-run or daily cap"
-    },
-    {
-      "key": "hourly::ukraine-war::2026-12-08T06:01:02.273Z",
-      "status": "sent",
-      "telegramMessageId": 1452,
-      "sentAt": "2026-12-08T06:02:17.912Z"
-    },
-    {
-      "key": "hourly::russian-fuel-crisis::2026-12-08T06:00:43.826Z",
-      "status": "sent",
-      "telegramMessageId": 1453,
-      "sentAt": "2026-12-08T06:02:19.735Z"
-    },
-    {
-      "key": "hourly::ebola-outbreak::2026-12-08T06:00:37.502Z",
-      "status": "sent",
-      "telegramMessageId": 1454,
-      "sentAt": "2026-12-08T06:02:21.554Z"
-    },
-    {
       "key": "hourly::yemen-conflict::2026-12-08T23:44:10.451Z",
       "status": "capped",
       "sentAt": "2026-12-08T23:45:30.327Z",
@@ -1200,6 +1134,72 @@
       "status": "sent",
       "telegramMessageId": 1539,
       "sentAt": "2026-12-15T00:55:41.830Z"
+    },
+    {
+      "key": "hourly::france::2026-12-15T06:56:15.996Z",
+      "status": "capped",
+      "sentAt": "2026-12-15T06:57:48.963Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::venezuela::2026-12-15T02:00:56.891Z",
+      "status": "capped",
+      "sentAt": "2026-12-15T06:57:48.964Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::yemen-conflict::2026-12-15T02:00:57.846Z",
+      "status": "capped",
+      "sentAt": "2026-12-15T06:57:48.964Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::hormuz-food-security-crisis::2026-12-15T02:00:57.535Z",
+      "status": "capped",
+      "sentAt": "2026-12-15T06:57:48.967Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ice-history::2026-12-15T06:56:24.683Z",
+      "status": "capped",
+      "sentAt": "2026-12-15T06:57:48.967Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::spacex-history::2026-12-15T06:56:27.207Z",
+      "status": "capped",
+      "sentAt": "2026-12-15T06:57:48.968Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::taiwan-conflict::2026-12-15T06:56:35.961Z",
+      "status": "capped",
+      "sentAt": "2026-12-15T06:57:48.968Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::turkey::2026-12-15T02:00:53.994Z",
+      "status": "capped",
+      "sentAt": "2026-12-15T06:57:48.968Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ukraine-war::2026-12-15T06:56:21.357Z",
+      "status": "sent",
+      "telegramMessageId": 1541,
+      "sentAt": "2026-12-15T06:57:49.945Z"
+    },
+    {
+      "key": "hourly::cuba-crises::2026-12-15T06:56:27.433Z",
+      "status": "sent",
+      "telegramMessageId": 1542,
+      "sentAt": "2026-12-15T06:57:51.826Z"
+    },
+    {
+      "key": "hourly::trump-presidencies::2026-12-15T02:00:57.620Z",
+      "status": "sent",
+      "telegramMessageId": 1543,
+      "sentAt": "2026-12-15T06:57:53.976Z"
     }
   ]
 }
