@@ -1,8 +1,58 @@
 {
   "version": 1,
-  "generated": "2026-12-15T14:45:59.419Z",
+  "generated": "2026-12-15T15:00:57.538Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261215144546-news-google-com-rss-articles-CBMisAFBVV95cUxNZjFlazNnS29FUkZ",
+      "timestamp": "2026-12-15T14:45:46.262Z",
+      "tracker": "haiti-collapse",
+      "title": "Security operation against Haitian gangs kills nearly 300 in Carrefour - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNZjFlazNnS29FUkZFZ2dIMXI5SmNOOHBubkRvd3VSTlJZRXBHem1KUEdvQkkzdnNQeTBtSDNRcXNkWkZMN1dWaEJ6WEFYdjFMYlo3eGNzV0lCMDFfTXBGRlN2VDgyMnBydFJtN3RwQVN3MFhSU0gxVE1LSUVUZDA0ZVJUb1Foc3dmalBhYmdoZThxYUtGdGJQQ2hjYlpKSUMwNkdYMk1BWUJWVkhqWlRrRg?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "source": "",
+      "sourceTier": null,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "heavy"
+    },
+    {
+      "id": "20261215144546-news-google-com-rss-articles-CBMiowJBVV95cUxPaTNTNzktMi1LOGJ",
+      "timestamp": "2026-12-15T14:45:46.262Z",
+      "tracker": "israel-palestine",
+      "title": "Israeli Officials to Weigh Plans for 2,688 New Homes in West Bank Settlements - Haaretz",
+      "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxPaTNTNzktMi1LOGJyNEYtQk91M3pscU00UFJ6d3cwLWhZb1h1OXRWQnowWU4xYzlRTk9NeW5RbEJiQ0RsTzlkc1RrSy1fZmp0b0NXeGhLbVZ0MTdXXzB2T1BoRnF5aHBURXk2RE5kWExacHJqMHFYaTg3OERYZThEVndLODR6ak5aX2VEVHBaXzRrX0RCNG9GMEpDeTR4aUtOTkpjNGptX1RCVXJkVnY5Q3phVnIzNExWMV81OHBORGQtdzcwWXpXalpEZjFJVVpnd1JDYUZSX05FN0xQSGY0SjVHQ3g5SjRDd005ZEJZc3lWamR6Q0VySGVhX0d4THdSV0RReXdySTRaSzREUXY4ck1fTGtLWGJtamQtYjJqOFFmYUU?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "source": "",
+      "sourceTier": null,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "heavy",
+      "resolved": true
+    },
+    {
+      "id": "20261215144546-bsky-app-profile-apnews-com-post-3n4pj3takfv2a",
+      "timestamp": "2026-12-15T14:45:46.262Z",
+      "tracker": "sudan-conflict",
+      "title": "A military drone strike hit a paramilitary camp in Sudan’s western region of Darfur and killed at least 160 fighters, Sudanese officials said.",
+      "url": "https://bsky.app/profile/apnews.com/post/3n4pj3takfv2a",
+      "source": "bsky:apnews.com",
+      "sourceTier": 2,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "heavy",
+      "geo": {
+        "lat": 12.9,
+        "lon": 30.2,
+        "place": "Sudan",
+        "method": "gazetteer"
+      },
+      "resolved": true
+    },
     {
       "id": "20261215134548-bsky-app-profile-reuters-com-post-3n4placqaov2o",
       "timestamp": "2026-12-15T13:45:48.225Z",
@@ -20,26 +70,6 @@
         "lat": 26.35,
         "lon": 56.4,
         "place": "Strait of Hormuz",
-        "method": "gazetteer"
-      }
-    },
-    {
-      "id": "20261215131556-bsky-app-profile-apnews-com-post-3n4pj3takfv2a",
-      "timestamp": "2026-12-15T13:15:56.820Z",
-      "tracker": "sudan-conflict",
-      "title": "A military drone strike hit a paramilitary camp in Sudan’s western region of Darfur and killed at least 160 fighters, Sudanese officials said.",
-      "url": "https://bsky.app/profile/apnews.com/post/3n4pj3takfv2a",
-      "source": "bsky:apnews.com",
-      "sourceTier": 2,
-      "score": 0.953,
-      "severity": "critical",
-      "decision": "update",
-      "feedOrigin": "bluesky",
-      "scanType": "light",
-      "geo": {
-        "lat": 12.9,
-        "lon": 30.2,
-        "place": "Sudan",
         "method": "gazetteer"
       }
     },
@@ -987,36 +1017,6 @@
         "place": "Saudi Arabia",
         "method": "gazetteer"
       }
-    },
-    {
-      "id": "20261214184956-news-google-com-rss-articles-CBMi8wFBVV95cUxNcm1jZnZxUHhWTnp",
-      "timestamp": "2026-12-14T18:49:56.382Z",
-      "tracker": "ukraine-war",
-      "title": "Civilian casualties in Ukraine surge 76% as human cost of war reaches 'highest level' since 2022: UN rights chief - Anadolu Ajansı",
-      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNcm1jZnZxUHhWTnpjaUVoQU10cmRkNVpRQ2xRWnRXMDkxcXVaUmVvaUVqcUhlSU9nVGg3VFZuVUkxN2QxVXRtYU5fUV9Ha0hzRTlSWTdUb3hKRHpaa0h6UVdYaFh1WHY4UHZ5NHE1WXdvUFFid1RycGUtaUU2RG1NdkRmeFhrLWJsLWxoVFU0RmVMZE16RVplNXlNQkJiaDJmRXpXaFNSVy03eG5WUG5fMXU3dEhyLXJ3Slg2a3Y4ZTNwUnBzYjZmU19rMEhkTU95YmNXN0ZlSkJObUI0eWRRYm1FU09vcVBPdFByNW91NDg3RVk?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "source": "",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "resolved": true
-    },
-    {
-      "id": "20261214184956-bsky-app-profile-apnews-com-post-3n4nlavrmyz2t",
-      "timestamp": "2026-12-14T18:49:56.382Z",
-      "tracker": "brazil",
-      "title": "Raoni Metuktire, the Amazonian leader known for resisting encroachment on Indigenous lands and fighting deforestation, has passed away in Brazil at an estimated age of 94, according to the Raoni Institute.",
-      "url": "https://bsky.app/profile/apnews.com/post/3n4nlavrmyz2t",
-      "source": "bsky:apnews.com",
-      "sourceTier": 2,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "bluesky",
-      "scanType": "heavy",
-      "resolved": true
     }
   ]
 }
