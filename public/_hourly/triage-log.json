@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T07:30:38.582Z",
+  "lastPruned": "2026-12-15T07:45:52.292Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -121549,6 +121549,155 @@
       },
       "decision": "discard",
       "reason": "matched russia on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T07:45:52.218Z",
+      "candidate": {
+        "title": "Ghana's controversial anti-LGBT bill heads to president for approval",
+        "url": "https://www.bbc.co.uk/news/articles/c623jdlzrx2mo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-15T07:34:59.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 5.79,
+          "lon": 0.9,
+          "place": "Ghana",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T07:45:52.220Z",
+      "candidate": {
+        "title": "Xi calls out 'protectionism' while seated next to Trump as US-China tensions surface at G20 - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPbUQ1T01YQkhkNWxzOG9Jd0lIcGg5b1NsZmhPSk14MXNRUTM3aDZYUDdFWjI1T2hBVDhZWkZPdUJqdndHUzZrckptN3J2Y0tDMkFqMVRjYXpSWWFXVXc5TDRDdUxBTlFNSlVkVGxObkZfTldMOVZrM204cV82WjBOTHJ5R25IOTFqM0hVVzNDRmkxSUFEakluYTJHTnpCNFFybnRwbnVZZnRJa0o2VHBYdGhvemo5Vm54dHBhTVdNdEZCQU1SYURyZWRkX3paNDRnM2Ewa0p5SjRyc2dVOU5z?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T18:28:08.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched nato-us-tensions on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T07:45:52.221Z",
+      "candidate": {
+        "title": "Nvidia shares erase all gains since Jensen Huang returned as CEO - CNBC",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5RNnpEMmd5RHpzNTFsRDVoZHg4ZEJDRjJ0MWhNX0cxSlBUQkVJOEJnYUNHNVFLRDB2WU13NVQ2bXZ1MlJjaGZCREZsMWRlTDVKUmZvektXNkFySkhoYWNYYmpPOWNaWm9hRHZQN1Z0MFVnNGxvMlhyTtIBfkFVX3lxTE5jQ2hGa0tvdFU0ek9oa1RIWUdKQ2RSbEVwUy1UTFlLRVRHNVpjSmtQaXgtSWdTQm9HWndwc0d1VDlNWXpxTEF0X3c0cVVlS3pkX0dNc3NKUmgxNWRrX05qSVFqaWEtdGRWMTRaRTN6YjFzUmJ3TFZQU1g0R3Fqdw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T04:29:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T07:45:52.224Z",
+      "candidate": {
+        "title": "Avengers Doomsday: Ver ONLINE y GRATIS las últimas noticias de la Premiere HOY lunes 14 de diciembre de 2026, previo al ESTRENO - TV Azteca",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVXRyMW5KSlk1TEFUblNNUFl6WHoyR3NDamI1MGcwZ1JZQk5DakdvcDRRd2pZUHBOR1l3em9uUC1taXJDNmdiNGltZFpRMzJjNkpSbWF6VUN1SXFDYVlCcjFHUFVzU2lGUWNJQkQyd3NVSWxuMjdLZXJUXzBUUVhmd1VWc1FvRmJQS29KWnVieVBvOFE3anB2UkNkRGtTYlZGbzhIY052anVJTkZJd0FBRGdWOTV2UdIBygFBVV95cUxNckxNVTRjZFZCdXptbjU3VHZZTTZITzlhbXM5U3hwSFZ1SkdTM2k5R2UxUjJ5TkVMRVc3UzA4VlhmYVpxMklybTZETUl0WUxjemVlS3FoQUpqVGprS3hWd3pjZm1VUXNWYUNoV3RXT1ZlWEEyZUI3MGp0LXdTYmJaX1BtM2NBS2RGTEJvTHQ4RTJoYnNqcHEwYTFRd2RtTENPbVlMN3hjTk90MmVzZzMxeUpQR09zdkV0TkpOMVdrdHVINVJKRkhtRnRn?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-15T03:28:28.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched tlatelolco-1968 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T07:45:52.225Z",
+      "candidate": {
+        "title": "Chipmaker Hygon's chair warns of China's computing-power crunch over next 3 to 5 years reut.rs/4At4rrk",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4oxfezhvp2f",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T07:45:13.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T07:45:52.226Z",
+      "candidate": {
+        "title": "Indian exporters rally after US-India trade deal reut.rs/4CWUQeN",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ox4gfvhw2p",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T07:40:12.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T07:45:52.227Z",
+      "candidate": {
+        "title": "Driverless taxi begins service in Seoul as South Korea chases US, China reut.rs/4CU2SoK",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4owtfr6wx2g",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T07:35:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
       "confidence": 0.2648333333333333,
       "model": null,
       "scanType": "light"
