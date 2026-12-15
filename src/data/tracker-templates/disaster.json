@@ -7,6 +7,7 @@
     { "path": "name", "hint": "Full tracker name, e.g. \"Colombia Earthquake 2026 Tracker\"" },
     { "path": "shortName", "hint": "Two or three words, e.g. \"Colombia Earthquake\"" },
     { "path": "description", "hint": "1-2 sentences: the hazard, its magnitude or category, where and when it struck" },
+    { "path": "tags", "hint": "3-10 keywords the light scan routes news by: the places, the actors and the event's own name" },
     { "path": "region", "hint": "One RegionSchema value (src/lib/tracker-config.ts)" },
     { "path": "country", "hint": "ISO 3166-1 alpha-2 code of the most affected country" },
     { "path": "map.bounds", "hint": "Real bounds of the affected area" },
