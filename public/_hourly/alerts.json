@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-15T13:30:58.765Z",
+  "generated": "2026-12-15T13:45:48.371Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261215134548-bsky-app-profile-reuters-com-post-3n4placqaov2o",
+      "timestamp": "2026-12-15T13:45:48.225Z",
+      "tracker": "hormuz-food-security-crisis",
+      "title": "LNG tanker hit in Strait of Hormuz, Iran says two tankers struck naval mines reut.rs/49qCPIj",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4placqaov2o",
+      "source": "bsky:reuters.com",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "light",
+      "geo": {
+        "lat": 26.35,
+        "lon": 56.4,
+        "place": "Strait of Hormuz",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261215131556-bsky-app-profile-apnews-com-post-3n4pj3takfv2a",
       "timestamp": "2026-12-15T13:15:56.820Z",
@@ -997,26 +1017,6 @@
       "feedOrigin": "bluesky",
       "scanType": "heavy",
       "resolved": true
-    },
-    {
-      "id": "20261214174325-t-me-insiderpaper-46528",
-      "timestamp": "2026-12-14T17:43:25.928Z",
-      "tracker": "russia",
-      "title": "JUST IN - Putin denies Russian  invasion  of Ukraine in speech to G20  READ:  https://insiderpaper.com/putin-denies-russian-invasion-of-ukraine-in-speech-to-g20/   Follow  @InsiderPaper  for more news",
-      "url": "https://t.me/insiderpaper/46528",
-      "source": "tg:insiderpaper",
-      "sourceTier": 3,
-      "score": 0.853,
-      "severity": "high",
-      "decision": "update",
-      "feedOrigin": "telegram",
-      "scanType": "light",
-      "geo": {
-        "lat": 48.4,
-        "lon": 31.2,
-        "place": "Ukraine",
-        "method": "gazetteer"
-      }
     }
   ]
 }
