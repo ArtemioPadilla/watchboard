@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T13:45:48.281Z",
+  "lastPruned": "2026-12-15T14:00:51.983Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -127887,6 +127887,217 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.47)",
       "confidence": 0.4723333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:00:51.896Z",
+      "candidate": {
+        "title": "Trump tells G20 leaders he doesn’t respect some of them ‘even the slightest’ - The Hill",
+        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNM3B4amtqaFdXaXdhV3MwYnRVclZJZlFWRktlWjM0eDF3Rl9yYVkyQ2VCTlBFalZXYzA3SzlSblk0eXRTUjVFXzZfQ3hDcGlTdGl2TzhVZWRfUzlpYTNRMzBZSm5xUzBKczY1NkxJbzJHbEs0dDhvemhLOTN1V0VjQ3NDVk04MFNPWVJJOEpxVGh5UFFZbjI4VmpETdIBoAFBVV95cUxOTzJZOUFuTU13R1BhU3JXLWxGd2tRcHJFRTljSXJTUVJNZlhrNVhKeHVoZk0xTzA4Ums2R09seHQ2bXZWdmtPM3duc0tsWkwzVUlwWDdoMHc4N3dLdTdmcnJobzNtck93aFk5U3B6SDZzV0cxT0lXVzdKbXN5RUJGX3ROTF9sSGlsYzRXbkIzOHlmUWZVazY3VWFza01tSkxX?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T12:40:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:00:51.898Z",
+      "candidate": {
+        "title": "Russia and Ukraine to conduct the biggest prisoner swap of the war - CNN",
+        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBIM3hmeFBlbWdxMTIxVWZWWjhUQ0dSQUpFbDRFT1NCMnB0Q1FpRU1pLTIxQlgyUVN5Ty1fQV9BbzhnbWloUS1vS015RzF3YkliSll3S096UGZEbUJlamozdnJBdTlZWVVOamIwRHY1NWJJdzN6b3pmMFlB?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T09:58:26.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched russia on a single token — no substance (score 0.28)",
+      "confidence": 0.28454583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:00:51.900Z",
+      "candidate": {
+        "title": "Pope calls for ban on lethal autonomous weapons and binding global rules on AI - ABC News - Breaking News, Latest News and Videos",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZ0swVGFqTnFmYzYyd3JhS181U2NuR3UxdkZzLWtzZFg1bUJ5MU5pb0tyek5fZm43MVJhRGh4eHhxN2NnZWRPQkVqX3R2VjQ0M1lyMDZ0U2UyM1lUSzQ0cXFvNUpvNnFFMlFENnhRV0dEblppRVNET1JaSjhOYjJIbnJFYVpoQmZvM25SWm9MbnU4THkycVphRGxycEJQQ0hTckVkbEc5T0dPd20tMWfSAbMBQVVfeXFMUHlGeG45eFg1bE5mNXRvWnJZR3BLZFhILVdCUlhjdVZGTXEzRFZhRzJjaE9rN1U0YU5FZHp2a21mclRBQmxuVDhfeDUtQlIydnVjSkNXbzlXbWdoMmVTaGdCQ1lXNVRhR1F6bTY0NlJHdXJUZEw1V3BCckxOaXVVYU1JbkxaRFlaWHVhTl9IUVVxckViQnIxeXBqN0xyaDRzRS1DUzdIbm1MN1hHVzBQVlg3cEE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T11:37:56.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched pope-leo-health-crisis on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:00:51.901Z",
+      "candidate": {
+        "title": "Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4% - CNBC",
+        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNSnVPTkZzWmdrenluR0I2WkpfUUFPczlUTmRET0FOTU1mVk1BLUpFQ1NaazJaZWJBeWF4Z1UwNExjUkNVMGZGYXQ3ZUZXTjQ0bnRsWWNxN0ZraHN6VHAyX1NaX19QcHQ5Y2hDTXVIZlVfU1pGcGM2ckZ0VERqd0F3bXdHQjhkWnF2U0tQZWktU3FKVGNjaGdtTzllOC1vUlJZbEdRX2pPczNVUURROVdlODluMnpEWHAtSnRNU2EyUVJTWFN4UVFwcVUxbEpzOTE1M3YtNy12TQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T13:33:42.000Z",
+        "matchedTracker": "hormuz-food-security-crisis",
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:00:51.902Z",
+      "candidate": {
+        "title": "Even AI agents get distracted by video games, study finds - The Guardian",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQWGN6MGJmTk5WS0gxUFVzbF9nX0NSbExYQzJKMGtYbERTUWwycGEzYWpYQzRjaHAwN1gtYXJ3SkgtZ2kzcGhVdWpkZV9wV1g4eTZJSGlDdGlfamJfNFFKR0VjVDNqY2U5Z0pNd0RiT21zaFhXajVlRmE2a1VXcnRfTC1NWXJGUmdBRXowb2EyR0o4OVJEZEEwQzc0RGtwY2U3Y0I1dmxvQ0p3dFpsM1dNNjR0cFlIM3M?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T10:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:00:51.905Z",
+      "candidate": {
+        "title": "Bienvenidos al misterioso objeto del que nacen las Gemínidas: 5,8 km de diámetro, 140.000 millones de toneladas y 71.640 km/h - National Geographic España",
+        "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNRDhORUt5dHF6ZWZpakdxYmR1TkxodHFEejFzOGJtMWhhbXpaZXc2NUpLbVRYai1iY3ItcGNqZXMtYVk0bzkxRHFsZnQwNncxdzdNcHpaRmp1UkV3WXpDQlpXSTlLUGZPRU80UUdMek0weFE2SGtwR3gzdVR3UXcwVFpNbEk4MTBrOWRBQ0xvOVpwQklRNzV5eFhjNlVkekhha1l5OWtiTnJUWXQ0WU04YS10QVc0RDdtU2JYZHJGZFp6c2hxemNsVGVCSFB2elJkVGt3clUtV3VSMlNIMVpPZjRfcmpKa09TNzFPWg?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-15T07:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.5,
+          "lon": -3.7,
+          "place": "Spain",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:00:51.906Z",
+      "candidate": {
+        "title": "Chinese executive Shao resigns from Lettall days after US Nvidia-chip indictment reut.rs/4fwcX1i",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pme43uy424",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T14:00:19.000Z",
+        "matchedTracker": "china-tech-revolution",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:00:51.907Z",
+      "candidate": {
+        "title": "IPL feels the heat as Pakistan league lures away overseas players reut.rs/4a2ONbe",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pls6bbzw2q",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T13:50:17.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 30.4,
+          "lon": 69.3,
+          "place": "Pakistan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched afghanistan-pakistan-war on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:00:51.908Z",
+      "candidate": {
+        "title": "A long-running joke about a trip to Ikea turning into a marathon has become reality.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4pmeps2lb2j",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-15T14:00:39.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:00:51.909Z",
+      "candidate": {
+        "title": "Dozens of prisoners were released on Monday night following an announcement by Venezuela’s acting president of a presidential pardon that could benefit more than 1,000 people. ",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4plmomwtq2x",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-15T13:47:13.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 6.4,
+          "lon": -66.6,
+          "place": "Venezuela",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched venezuela on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:00:51.909Z",
+      "candidate": {
+        "title": "Tunisia court upholds life sentence for Rached Ghannouchi https://aje.news/6c1oxx",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4pmdojt5r24",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-15T14:00:05.013Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched united-states on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
       "model": null,
       "scanType": "light"
     }
