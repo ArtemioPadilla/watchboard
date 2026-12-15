@@ -53,7 +53,14 @@ export type Voice = 'analyst';
 export type ArchivedVoice = Voice | 'journalist' | 'edgy';
 export type Verdict = 'PUBLISH' | 'REVIEW' | 'HOLD' | 'KILL';
 export type FactCheckStatus = 'verified' | 'warning' | 'unverifiable' | 'failed';
-export type QueueStatus = 'auto_approved' | 'pending_review' | 'held' | 'approved' | 'rejected' | 'posted' | 'expired';
+/**
+ * `dropped` (2026-12-15): the rules said no — the judge did not return
+ * PUBLISH, the entry is not English, it contradicts a recent post, or the
+ * day's contested post has gone out — and `dropReason` says which. Final, like
+ * `rejected`: nothing waits for a human any more (owner decision O5, social
+ * queue review 2026-12-14).
+ */
+export type QueueStatus = 'auto_approved' | 'pending_review' | 'held' | 'approved' | 'rejected' | 'posted' | 'expired' | 'dropped';
 
 export interface FactCheck {
   claim: string;
@@ -101,6 +108,8 @@ export interface QueueEntry {
   threadTweets: string[] | null;
   tweetId: string | null;
   postedAt: string | null;
+  /** Why the rules dropped (or rejected) it; see QueueStatus `dropped`. */
+  dropReason?: string;
 }
 
 /**

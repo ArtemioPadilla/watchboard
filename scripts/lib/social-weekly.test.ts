@@ -103,3 +103,15 @@ describe('sentence cuts keep decimals and abbreviations', () => {
     expect(fitSummary(long, (s) => s)).toMatch(/^A magnitude 5\.1 aftershock struck the U\.S\. coast\./);
   });
 });
+
+describe('weekly thread never cuts a sentence (2026-12-15)', () => {
+  it('leaves out a summary whose first sentence does not fit, instead of cutting it with "…"', async () => {
+    const { buildWeeklyThread, fitSummary } = await import('./social-weekly');
+    const huge = `${'The longest single sentence anyone ever wrote about this tracker goes on '.repeat(6)}and ends here.`;
+    expect(fitSummary(huge, (x) => x)).toBe('');
+    const t = buildWeeklyThread([{ slug: 'big', name: 'Big', digests: [{ date: '2026-12-05', summary: huge, sectionsUpdated: ['events'] }] }],
+      { now: new Date('2026-12-06T10:00:00Z'), baseUrl: 'https://watchboard.dev', newId: () => 'w' })!;
+    expect(t.threadTweets![1]).toBe('Big (1 update)\nhttps://watchboard.dev/big/');
+    expect(t.threadTweets!.join('\n')).not.toContain('…');
+  });
+});

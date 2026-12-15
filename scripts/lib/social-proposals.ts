@@ -53,17 +53,29 @@ export interface NotifiedState {
 
 export const EMPTY_STATE: NotifiedState = { notified: {} };
 
+/** Approved by the rules for Bluesky (2026-12-15), so X still needs a human. */
+type MaybeRules = QueueEntry & { approval?: string; postedTo?: { x?: unknown } | null };
+const RULES_FOR_X = 'approved by rules for Bluesky; X needs a human';
+
+function waitsForXApproval(e: MaybeRules): boolean {
+  return e.approval === 'rules' && !e.postedTo?.x && (e.status === 'auto_approved' || e.status === 'posted');
+}
+
 /**
- * Entries waiting on a person that have not been announced yet.
+ * Entries waiting on a person that have not been announced yet: still in
+ * review or held, or — since Bluesky publishes by rules (2026-12-15) — the
+ * types that used to wait in review, which X still posts only after a human
+ * approves them (`approval: 'rules'`).
  *
  * Order is the queue's own, so the message reads in publish order rather than
  * in whatever order the model emitted.
  */
 export function selectProposals(queue: readonly QueueEntry[], state: NotifiedState): QueueEntry[] {
-  return queue.filter((e) => WAITING[e.status] !== undefined && !state.notified[e.id]);
+  return queue.filter((e) => (WAITING[e.status] !== undefined || waitsForXApproval(e)) && !state.notified[e.id]);
 }
 
-export function waitingLabel(status: QueueStatus): string {
+export function waitingLabel(status: QueueStatus, entry?: QueueEntry): string {
+  if (entry && waitsForXApproval(entry)) return RULES_FOR_X;
   return WAITING[status] ?? status;
 }
 
@@ -168,7 +180,7 @@ export function describeProposal(entry: QueueEntry, index: number, opts: Message
   const head = [
     `${index}. ${entry.type} · ${entry.tracker} · ${entry.lang}`,
     judgeLabel(judge),
-    waitingLabel(entry.status),
+    waitingLabel(entry.status, entry),
   ].join(' · ');
   lines.push(head);
   lines.push(`   “${preview(entry.text)}”`);
