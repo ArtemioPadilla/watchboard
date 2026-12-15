@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-15T02:26:14.487Z",
+  "generated": "2026-12-15T02:47:11.011Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261215024710-bsky-app-profile-apnews-com-post-3n4ofs5yfvj2q",
+      "timestamp": "2026-12-15T02:47:10.863Z",
+      "tracker": "mexico",
+      "title": "A Mexican social media personality was shot and killed during a Facebook livestream in central Mexico.",
+      "url": "https://bsky.app/profile/apnews.com/post/3n4ofs5yfvj2q",
+      "source": "bsky:apnews.com",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "light",
+      "geo": {
+        "lat": 23.6,
+        "lon": -102.6,
+        "place": "Mexico",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261215015951-news-google-com-rss-articles-CBMiXEFVX3lxTE42SW1CVE5VcFZYSkV",
       "timestamp": "2026-12-15T01:59:51.733Z",
@@ -969,20 +989,6 @@
       "feedOrigin": "rss",
       "scanType": "heavy",
       "resolved": true
-    },
-    {
-      "id": "20261214113303-www-aljazeera-com-news-2026-12-14-uk-accuses-russia-of-cyber",
-      "timestamp": "2026-12-14T11:33:03.356Z",
-      "tracker": "ukraine-war",
-      "title": "UK accuses Russia of cyberattack on energy sector this summer",
-      "url": "https://www.aljazeera.com/news/2026/12/14/uk-accuses-russia-of-cyberattack-on-energy-sector?traffic_source=rss",
-      "source": "",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy"
     }
   ]
 }
