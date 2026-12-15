@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T01:49:03.458Z",
+  "lastPruned": "2026-12-15T01:58:46.934Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -115752,6 +115752,132 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.64)",
       "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T01:58:46.876Z",
+      "candidate": {
+        "title": "Gold, golf and a grilling for Putin: Takeaways from Trump's G20 summit in Florida - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOdWg0UGhMN2RHTVFfbGlYVDlXTkhRaFRYTUMwYUNyUnJYdzFNQTJpQm1JRFhxSkk2Q3F6bHR2dW1jX1F0MFdQalpYbTBwYmZlNExQQmFDZV9NemRaN2t0bVlrUmQ4eU1aU0hkSWdMN1NIaGM5bkVIUHBHTnBlNDktVDkzOEZMZnB4SGhzejl0ZDFYYkVXZlVRUkViY3phMm1Wd05CMFZRVlBBWjdn?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T20:37:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 27.77,
+          "lon": -81.69,
+          "place": "Florida",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched russia on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T01:58:46.878Z",
+      "candidate": {
+        "title": "Raoni Metuktire, Indigenous leader who campaigned to save the Amazon, dies - The Washington Post",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNYVZ1aUxNQzJsSXJ5Z2ZIVmxPYTlOaU1Fa0pDaWl0Q0JZVWpXeFVvYzNfOWdEYjdDZ0pGbXFuNHhFeGZEdGRZUlVRU3VIOTdoMjcyNkNxUjc3NXRSa1E5d002WEVYSEQ0eExmb0N2emN1ZjdCVTVrNmU2c2tycWd1ajJHV1ZhNUZSNVd5Q1RrZURVOEtNVVNvNEJ1LW83MnVraVo2aGJzeHAwdExaYncyX255ZWI?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T00:46:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": -3.1,
+          "lon": -63,
+          "place": "Amazon",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched brazil on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T01:58:46.881Z",
+      "candidate": {
+        "title": "Netanyahu-era Gaza Board of Peace commitments to be honored by Gadi Eisenkot government - The Jerusalem Post",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE45QWlZbVphSmp4REduZjNuSFdDSWpZanhyMFZ2YkRWSGRhOGdHNlh3Ymdsci02cDlodUhESWhlcDRBQmprUUdaLWZrQzhtaW81a2RYRnMzVU5KQ0hzUGlpYWxWWFRWNThqbGF4WWJfa1BZM3FnNHhUSHFfYw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T21:23:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.77,
+          "lon": 35.23,
+          "place": "Jerusalem",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched gaza-war on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T01:58:46.882Z",
+      "candidate": {
+        "title": "Sheinbaum alerta por frente frío 12: provocará lluvias intensas en 7 estados y bajas temperaturas - UnoTV",
+        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQdjRLVmFfY2xTUU5ndWpMMnloZ1ZTMXFMR19reFExNUl4bUpNY2RHa3RQbWlfTkRJOVF2UmxWWWNCb1U3Z0RHWW5Ld0FCbEdHNFVfa3g1YkpmWXBrTjAzUURhdEx5aXhZbDhLbGkyTnItWWFnWVVTMmtMN0xOX09aZGRKSk0tVWx3dFZSOUlJMWw1eXhLYjQta2VOSkVrQ2FOWHV5cUVPNTBjUWhOZlJlWlY0U0JUYklPY28yRw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-15T01:09:24.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T01:58:46.883Z",
+      "candidate": {
+        "title": "Delcy Rodríguez anuncia el indulto de más de 1.000 “personas vinculadas al conflicto político” en Venezuela - EL PAÍS",
+        "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQdXVtZzVwZXdoTU9Ca0c2RGE4NkY2anFkSkZab2FMM195VUp2OFhBb0ZJczZvMHFwZGlYeXplZ3hrTjlXbzlFYlhzNVRqdGpXbDc0WHQzT05UakNVVDczZTVaYU9qQzZ1eW9yb1JsSzdhUXM0QTBZLUdvdnpQbVhQeG5zLXc1NGtYMUpwU0FoRkFTbk93aEhVMkdmZWxLU0pyZElxdllrLTBkMWNKUUU4NjN3ZllHNUotT0RJNzZWalJaNkdqWS1GN2RqRkgzUk5INE9PZDBqRTdVeWJvUG5PUF9FNNIB9wFBVV95cUxOZkZPTHJzMkZ0a3FjaEprWENWUFNhaC1kVGk2VlBkN2N3MjlaS2FJYkczT3hfWFprZGZ4ajdCUmx6Zk1iMFVESzdMc3BJVThmbDBXVldPN1JkQmNuSWpCWmlucTlJZUd4eUN4bmdzR3RkV2NVMXNsbDBfdm5abWxrcUF3MHV6bmU5RDJBY25NNmhFMlMyRGN4YmhkeTZuMVpCOTVMY0ZfV0ZJTGtWcDA2M2pCU3lyY2kwTjRtNmNjUnVDdWlpaURhR2NKUTdaeENnTnNoenMyczBNS3I3UTl5alRXR0pmUlItSmZQU09kQ3Jybkk4OEJZ?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T23:34:57.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 6.4,
+          "lon": -66.6,
+          "place": "Venezuela",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched venezuela on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T01:58:46.884Z",
+      "candidate": {
+        "title": "WHO prequalifies Novo Nordisk's injectable semaglutide for type 2 diabetes reut.rs/4kfkP9T",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4odkhr73c23",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T01:50:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched covid-pandemic on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
       "model": null,
       "scanType": "light"
     }
