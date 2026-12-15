@@ -28,6 +28,7 @@ function filled(t: TrackerTemplate, slug = 'test-shock'): Record<string, any> {
   c.name = 'Test Shock 2026';
   c.shortName = 'Test Shock';
   c.description = 'A test story in Chocó, Colombia.';
+  c.tags = ['Chocó', 'Colombia'];
   c.region = 'south-america';
   c.country = 'CO';
   c.map.bounds = { lonMin: -78, lonMax: -75.3, latMin: 2.8, latMax: 6.8 };
