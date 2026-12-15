@@ -14,6 +14,7 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { actMatrix, parseTriagePlan } from '../lib/triage-plan.js';
+import { isFrozen, type FreezerConfig } from '../lib/freezer.js';
 
 const [planPath, outPath] = process.argv.slice(2);
 if (!planPath || !outPath) {
@@ -23,17 +24,23 @@ if (!planPath || !outPath) {
 
 const plan = JSON.parse(readFileSync(planPath, 'utf8'));
 const configPath = (slug: string) => join('trackers', slug, 'tracker.json');
+const readConfig = (slug: string): Record<string, unknown> | undefined => {
+  try {
+    return JSON.parse(readFileSync(configPath(slug), 'utf8'));
+  } catch {
+    return undefined;
+  }
+};
 const { entries: kept, dropped } = parseTriagePlan(
   plan,
   slug => existsSync(configPath(slug)),
   slug => {
-    try {
-      const status = JSON.parse(readFileSync(configPath(slug), 'utf8')).status;
-      return typeof status === 'string' ? status : undefined;
-    } catch {
-      return undefined;
-    }
+    const status = readConfig(slug)?.status;
+    return typeof status === 'string' ? status : undefined;
   },
+  // Frozen trackers (scripts/lib/freezer.ts) take no update until the light
+  // scan thaws them; the thaw runs before the light scan dispatches this scan.
+  slug => isFrozen(readConfig(slug) as FreezerConfig | undefined),
 );
 
 const { matrix: entries, queued } = actMatrix(kept);

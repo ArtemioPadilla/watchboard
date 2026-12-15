@@ -149,6 +149,22 @@ const RelatedTrackerSchema = z.object({
   label: z.string().optional(),
 });
 
+// ── Freezer (scripts/lib/freezer.ts) ──
+// A quiet tracker is frozen instead of archived: it stays `active` on the
+// site, the nightly and the heavy scan's act step skip it, and the light scan
+// thaws it when new coverage reaches the thaw rule. `thawed` records the last
+// thaw, which keeps Prune from refreezing it for FREEZE_GRACE_DAYS. The
+// marker means something only on an active tracker; it is not an error on an
+// archived one (archiving a frozen tracker must not break the build).
+const FrozenSchema = z.object({
+  since: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  reason: z.string().min(1),
+});
+const ThawedSchema = z.object({
+  at: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?Z$/),
+  reason: z.string().min(1),
+});
+
 // ── Full tracker config schema ──
 export const TrackerConfigSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
@@ -158,6 +174,8 @@ export const TrackerConfigSchema = z.object({
   icon: z.string().optional(),
   color: z.string().optional(),
   status: z.enum(['active', 'archived', 'draft']),
+  frozen: FrozenSchema.optional(),
+  thawed: ThawedSchema.optional(),
   temporal: z.enum(['live', 'historical']).default('live'),
 
   // Tracker type classification
@@ -242,4 +260,5 @@ export type Region = z.infer<typeof RegionSchema>;
 export type Series = z.infer<typeof SeriesSchema>;
 export type RelatedTracker = z.infer<typeof RelatedTrackerSchema>;
 export type UpdatePolicy = z.infer<typeof UpdatePolicySchema>;
+export type FrozenMarker = z.infer<typeof FrozenSchema>;
 export type GlobeLayout = z.infer<typeof GlobeLayoutSchema>;

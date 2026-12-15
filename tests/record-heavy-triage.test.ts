@@ -74,6 +74,14 @@ describe('buildHeavyTriageEntries (P-09)', () => {
     expect(entries[3].reason).toMatch(/tracker-exists/);
   });
 
+  it('logs an update for a frozen tracker as a discard with reason frozen-tracker', () => {
+    const candidates = [cand('https://a.test/1')];
+    const plan = { updates: [{ tracker: 'gaza-war', events: [{ summary: 'quiet story', sources: ['https://a.test/1'] }] }] };
+    const entries = buildHeavyTriageEntries({ ...base, candidates, plan, trackerFrozen: (s: string) => s === 'gaza-war' });
+    expect(entries.map((e) => e.decision)).toEqual(['discard']);
+    expect(entries[0].reason).toMatch(/frozen-tracker/);
+  });
+
   it('matches plan sources to candidates ignoring a trailing slash or fragment', () => {
     const candidates = [cand('https://a.test/story/')];
     const plan = { updates: [{ tracker: 'gaza-war', events: [{ summary: 's', sources: ['https://a.test/story#top'] }] }] };
