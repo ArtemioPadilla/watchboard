@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T12:15:49.809Z",
+  "lastPruned": "2026-12-15T12:30:52.821Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -126855,6 +126855,137 @@
         "url": "https://t.me/insiderpaper/46534",
         "source": "tg:insiderpaper",
         "timestamp": "2026-12-15T12:09:56.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "telegram",
+        "sourceTier": 3
+      },
+      "decision": "discard",
+      "reason": "low score (0.24)",
+      "confidence": 0.23616666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T12:30:52.757Z",
+      "candidate": {
+        "title": "Top court asks for Air India crash report to be submitted confidentially",
+        "url": "https://www.bbc.co.uk/news/articles/cm8x0zjr92eeo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-15T11:29:12.000Z",
+        "matchedTracker": "india-youth-uprising",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T12:30:52.760Z",
+      "candidate": {
+        "title": "Trump, Xi take centre stage at G20 as trade truce nears expiry - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZGNEU0pmYTFPc3FTZWR4Z1JLbkE2dzVreHFucUY3SlRXSWw3UjdYbDZHUDVTa0hvbXNTcjBPRlFZTklsWTkzZ3pJS2Zhb21LQ0trQnpkVUdCUGNjOUFvNmNSd3BZelZnX2w5c3o4Zy1VZkllcEU5WmRRTS01dldhdGJveC1rWTNEUk1jN1NnV0Q5ajVOU2MxNThHZmZsT2RCeWw0aUZn?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T10:01:29.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched trump-presidencies on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T12:30:52.761Z",
+      "candidate": {
+        "title": "Principal's 401(k) outage has lasted almost two weeks. Cybersecurity pros say that's the new normal. - Business Insider",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOOGFxU1Q3Ym5zaWo0QmZvVjRCRDN2UU1XVk9LUXNwb1hvd05USEZpcHpUYnY0b2pyV0lWLTNYODkzY09QY0Yyd0RvZFYwclBzUVppOGRORGQzY1V5Nk41Tm5tVVpMS0t3VndKOWFRVjgwcmJwZXdjc1NuWE45ZTcwRk5Tbk1sWnNYZk83aV9CaWtZcU1zMHZ6bGVGSTFGY0lQMDhjWDk5WGxvQQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T00:02:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T12:30:52.762Z",
+      "candidate": {
+        "title": "More than 80 government agencies targeted by hackers exploiting Microsoft flaw: Report - The Hill",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOOEFWOUZSVGxsRU5iTlVfczZqQ24tMVY0bUtLaHZaYXJJN0RIU0lRa0w0b0RqcFgwUmJNeHNQSlAyVUxueG9RTGRwd3pia0VfYWx0NmNIQUVhVWM1MmRSRjVJY0lUZGtQV0hWM3BpZWpZcWpoQi03MWt5dy16eVNZblBfOTc5akFlZ0dpSHhIMUzSAZYBQVVfeXFMTXRtdkN5d1JnYk5KMnBQZWotRUlLSm9WMGQwOThkVlUzdUdNaVJTZDNBMFI3eU1JVXVHTnVFTkFYbnZteDIyTXdiU3hfWVEzVnphYWNuSlhyQ3A1YzBFRUhyTEdHdDVJN3pHeVhxakZsZkFLRnFfWkRLX2Z0OVRVSC1kUXNuXzRHWnRRMlZWblVkdm1qc1p3?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T23:22:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T12:30:52.763Z",
+      "candidate": {
+        "title": "Japan seeks nearly $100 billion in new funds for defence buildup reut.rs/4jR5VFs",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pgzx35cs23",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T12:25:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 36.2,
+          "lon": 138.3,
+          "place": "Japan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched japan on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T12:30:52.764Z",
+      "candidate": {
+        "title": "‘Containment dressed up as deal-making’: Trump, Xi set for 4th meet of 2026 https://aje.news/ryx0ep",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4phcqxnw32k",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-15T12:30:05.303Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T12:30:52.765Z",
+      "candidate": {
+        "title": "JUST N - European Parliament votes to abandon the phase-out of combustion engines.   @disclosetv",
+        "url": "https://t.me/disclosetv/22421",
+        "source": "tg:disclosetv",
+        "timestamp": "2026-12-15T12:16:11.000Z",
         "matchedTracker": null,
         "feedOrigin": "telegram",
         "sourceTier": 3
