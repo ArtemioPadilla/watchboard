@@ -1,8 +1,100 @@
 {
   "version": 1,
-  "generated": "2026-12-15T10:15:48.758Z",
+  "generated": "2026-12-15T10:30:51.244Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261215101622-bsky-app-profile-reuters-com-post-3n4p6cw2jec2a",
+      "timestamp": "2026-12-15T10:16:22.784Z",
+      "tracker": "trump-presidencies",
+      "title": "US President Donald Trump, who is hosting this year's G20 summit, entertained Chinese President Xi Jinping and other world leaders at a dinner at his Mar-a-Lago estate in Palm Beach, Florida. reut.rs/4At89RM",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4p6cw2jec2a",
+      "source": "bsky:reuters.com",
+      "sourceTier": 2,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "heavy",
+      "geo": {
+        "lat": 27.77,
+        "lon": -81.69,
+        "place": "Florida",
+        "method": "gazetteer"
+      },
+      "resolved": true
+    },
+    {
+      "id": "20261215101622-www-lemonde-fr-international-live-2026-12-15-en-direct-guerr",
+      "timestamp": "2026-12-15T10:16:22.784Z",
+      "tracker": "ukraine-war",
+      "title": "EN DIRECT, guerre en Ukraine : un premier avion transportant des prisonniers de guerre ukrainiens a atterri en Biélorussie",
+      "url": "https://www.lemonde.fr/international/live/2026/12/15/en-direct-guerre-en-ukraine-un-premier-avion-transportant-des-prisonniers-de-guerre-ukrainiens-a-atterri-en-bielorussie_6821338_3210.html",
+      "source": "",
+      "sourceTier": null,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "heavy",
+      "resolved": true
+    },
+    {
+      "id": "20261215101622-bsky-app-profile-aljazeera-com-post-3n4p3la72y22g",
+      "timestamp": "2026-12-15T10:16:22.784Z",
+      "tracker": "hormuz-food-security-crisis",
+      "title": "Qatar LNG carrier hit by ‘unidentified object’ in Strait of Hormuz https://aje.news/1jpjh9",
+      "url": "https://bsky.app/profile/aljazeera.com/post/3n4p3la72y22g",
+      "source": "bsky:aljazeera.com",
+      "sourceTier": 2,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "heavy",
+      "geo": {
+        "lat": 26.35,
+        "lon": 56.4,
+        "place": "Strait of Hormuz",
+        "method": "gazetteer"
+      },
+      "resolved": true
+    },
+    {
+      "id": "20261215101622-bsky-app-profile-aljazeera-com-post-3n4ozvkgslw2m",
+      "timestamp": "2026-12-15T10:16:22.784Z",
+      "tracker": "sudan-conflict",
+      "title": "Sudan’s army bombs RSF military headquarters in Nyala https://aje.news/1cxzsg",
+      "url": "https://bsky.app/profile/aljazeera.com/post/3n4ozvkgslw2m",
+      "source": "bsky:aljazeera.com",
+      "sourceTier": 2,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "bluesky",
+      "scanType": "heavy",
+      "geo": {
+        "lat": 12.05,
+        "lon": 24.88,
+        "place": "Nyala",
+        "method": "gazetteer"
+      }
+    },
+    {
+      "id": "20261215101622-news-google-com-rss-articles-CBMigwJBVV95cUxPTEZPc2xBeXVSZVp",
+      "timestamp": "2026-12-15T10:16:22.784Z",
+      "tracker": "israel-palestine",
+      "title": "Palestinian Man Dies After IDF Troops Beat Him in West Bank, Sources Say - Haaretz",
+      "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPTEZPc2xBeXVSZVpuaUxueVR0VTZ0bFJQS2pDU0RFWEQxcDZfMmxHbDdqSm9hb1hkSEdPcnZ3VlFHTGRyN3lhaFdHOXJqVGN6cW1SNVlIcDdrOE85ZFFjUURuTVNHMGhrVEdYRXBJOE04V1NvMmxkQnlHdlBtQW9pdVBSRklVN3N5blZfQTE5NW4zdDlwRllxN2tZSXB3bGJfdWp1dW13bXJnaE8tVDJrd09CMGRCV0YzbnhIY2FJODdrN214RHVZbFVwV0xqUVZVTEU4M1lTaS1INkZmX0VBXzQ0akQzYXdYZmRUX1R1Mkg0dVlneFJaSXE5aDBwM3cwc3hJ?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "source": "",
+      "sourceTier": null,
+      "score": 0.6,
+      "severity": "elevated",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "heavy",
+      "resolved": true
+    },
     {
       "id": "20261215091554-news-google-com-rss-articles-CBMiowFBVV95cUxOVkZhczEycEhMcWt",
       "timestamp": "2026-12-15T09:15:54.695Z",
@@ -20,26 +112,6 @@
         "lat": 48.4,
         "lon": 31.2,
         "place": "Ukraine",
-        "method": "gazetteer"
-      }
-    },
-    {
-      "id": "20261215083045-bsky-app-profile-aljazeera-com-post-3n4ozvkgslw2m",
-      "timestamp": "2026-12-15T08:30:45.032Z",
-      "tracker": "sudan-conflict",
-      "title": "Sudan’s army bombs RSF military headquarters in Nyala https://aje.news/1cxzsg",
-      "url": "https://bsky.app/profile/aljazeera.com/post/3n4ozvkgslw2m",
-      "source": "bsky:aljazeera.com",
-      "sourceTier": 2,
-      "score": 0.953,
-      "severity": "critical",
-      "decision": "update",
-      "feedOrigin": "bluesky",
-      "scanType": "light",
-      "geo": {
-        "lat": 12.05,
-        "lon": 24.88,
-        "place": "Nyala",
         "method": "gazetteer"
       }
     },
@@ -959,65 +1031,6 @@
       "feedOrigin": "rss",
       "scanType": "heavy",
       "resolved": true
-    },
-    {
-      "id": "20261214174312-news-google-com-rss-articles-CBMi3gFBVV95cUxNaHhlMko1Zk5BTXY",
-      "timestamp": "2026-12-14T17:43:12.317Z",
-      "tracker": "lebanon-war-2026",
-      "title": "Some 150 Lebanese Security Personnel Injured As Hezbollah Protests Enter Third Week - i24NEWS",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNaHhlMko1Zk5BTXYySE42TEFFNE5nVGNJZy1tbUk3N3VXUmF6bE5qLXRlMkZhOWg2bTd6UVBjQ0tNb2g2c3I5NnNPR09odVM4T0xaNFpwU2lGYVoydTNGcE1BLWZMWjd4SnV5blVyU1FlRGtHZmRwV3JHUnQ5djhUdERwSGZMY3liU3pPTFZNa1RDS2J1WTVlbndPdzNtUzR2UHBfRWpLRmhlS1FnZEJQSUFORHl1OFBfTmNqUXRHYU0yTWRzVjFxMTFYS0N4ZnJMMFl3cDI5V0RDRGRiNnc?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "source": "",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "resolved": true
-    },
-    {
-      "id": "20261214174312-timesofindia-indiatimes-com-world-us-not-an-invasion-putin-d",
-      "timestamp": "2026-12-14T17:43:12.317Z",
-      "tracker": "ukraine-war",
-      "title": "'Not an invasion': Putin defends Ukraine conflict, blasts western sanctions at G20",
-      "url": "https://timesofindia.indiatimes.com/world/us/not-an-invasion-putin-defends-ukraine-conflict-blasts-western-sanctions-at-g20-summit/articleshow/136735677.cms",
-      "source": "PRANJAL PANDEY",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "resolved": true
-    },
-    {
-      "id": "20261214174312-www-middleeasteye-net-live-blog-live-blog-update-trump-iran-",
-      "timestamp": "2026-12-14T17:43:12.317Z",
-      "tracker": "iran-conflict",
-      "title": "Trump tells G20: Iran cannot have nuclear weapon",
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/trump-iran-cannot-have-nuclear-weapon",
-      "source": "Hossam Desouky",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy",
-      "resolved": true
-    },
-    {
-      "id": "20261214174312-www-aljazeera-com-video-newsfeed-2026-12-14-india-says-sailo",
-      "timestamp": "2026-12-14T17:43:12.317Z",
-      "tracker": "hormuz-food-security-crisis",
-      "title": "India says sailors missing after attack on UAE boat near Oman",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/14/india-says-sailors-missing-after-attack-on-uae-boat-near-oman?traffic_source=rss",
-      "source": "",
-      "sourceTier": null,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "rss",
-      "scanType": "heavy"
     }
   ]
 }
