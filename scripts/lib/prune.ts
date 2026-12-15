@@ -23,17 +23,21 @@
  * "2026" and cannot be ordered.
  *
  * Historical trackers are not judged: they cover a closed period and are not
- * expected to receive news. A candidate is only a proposal — the issue asks a
- * human, it never archives anything.
+ * expected to receive news.
+ *
+ * A candidate is frozen, not archived (owner decision 2026-12-15, O5;
+ * scripts/lib/freezer.ts): the job used to file an "[Prune] Archive
+ * candidate" issue per tracker and wait for a human. A frozen tracker stays
+ * online and active, leaves the nightly and the heavy scan's act step, and
+ * the light scan thaws it when new coverage appears. Trackers already frozen
+ * are not judged, nor those thawed less than FREEZE_GRACE_DAYS ago, so a thaw
+ * gets a month to prove itself before the next Sunday can undo it.
+ * `archived` stays for what a human archives on purpose.
  */
+import { freezeGraceBlock, PRUNE_FREEZE_REASON_PREFIX, type FrozenMarker } from './freezer.js';
 
 export const PRUNE_EVENT_DAYS = 45;
 export const PRUNE_QUIET_RUNS = 10;
-/** First run after the fix finds ~20; spread them instead of filing all at once. */
-export const PRUNE_MAX_ISSUES_PER_RUN = 10;
-/** A candidate a human closed recently is not re-proposed until this has passed. */
-export const PRUNE_RECENTLY_CLOSED_DAYS = 90;
-
 const DAY_MS = 86_400_000;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}/;
 
@@ -50,6 +54,10 @@ export interface PruneInput {
   digests: unknown;
   consecutiveQuietRuns: number;
   lastRun?: string;
+  /** tracker.json `frozen.since`, when frozen. */
+  frozenSince?: string;
+  /** tracker.json `thawed.at`, when it was thawed. */
+  thawedAt?: string;
 }
 
 export interface LastEvent {
@@ -124,6 +132,9 @@ export function evaluateTracker(t: PruneInput, now: Date, opts: PruneOptions = {
   const statusOk = t.status === 'active' || (opts.includeArchived && t.status === 'archived');
   if (!statusOk) return { ...base, skipped: `status ${t.status}` };
   if (t.temporal === 'historical') return { ...base, skipped: 'historical' };
+  if (t.frozenSince) return { ...base, skipped: `frozen since ${t.frozenSince}` };
+  const grace = t.thawedAt ? freezeGraceBlock({ thawed: { at: t.thawedAt, reason: '' } }, now) : null;
+  if (grace) return { ...base, skipped: grace };
 
   const reasons: string[] = [];
   if (daysSinceEvent !== null && daysSinceEvent >= PRUNE_EVENT_DAYS) {
@@ -151,56 +162,10 @@ export function rankCandidates(verdicts: PruneVerdict[]): PruneVerdict[] {
     .sort((a, b) => key(b) - key(a) || b.quietRuns - a.quietRuns || a.slug.localeCompare(b.slug));
 }
 
-export function archiveIssueTitle(slug: string): string {
-  return `[Prune] Archive candidate: ${slug}`;
-}
-
-export interface ExistingIssue {
-  number: number;
-  title: string;
-  state: string;
-  closedAt?: string | null;
-}
-
-/**
- * Why a candidate should not get a new issue, or null when it should.
- * An open issue is never duplicated; a closed one means a human answered, and
- * the answer stands for PRUNE_RECENTLY_CLOSED_DAYS.
- */
-export function existingIssueBlock(issues: ExistingIssue[], slug: string, now: Date): string | null {
-  const title = archiveIssueTitle(slug);
-  for (const i of issues) {
-    if (i.title !== title) continue;
-    if (i.state.toUpperCase() === 'OPEN') return `open issue #${i.number}`;
-    if (i.closedAt) {
-      const ageDays = (now.getTime() - Date.parse(i.closedAt)) / DAY_MS;
-      if (ageDays < PRUNE_RECENTLY_CLOSED_DAYS) return `#${i.number} closed ${Math.floor(ageDays)} days ago`;
-    }
-  }
-  return null;
-}
-
-export function buildArchiveIssueBody(v: PruneVerdict, footer: string): string {
-  const lines = [
-    `## Archive candidate: ${v.name}`,
-    '',
-    `\`${v.slug}\` looks dormant: ${v.reasons.join('; ')}.`,
-    '',
-    '| Field | Value |',
-    '|-------|-------|',
-    `| Slug | \`${v.slug}\` |`,
-    `| Last event | ${v.lastEvent.date ?? 'none on record'}${v.lastEvent.source ? ` (${v.lastEvent.source})` : ''} |`,
-    `| Days since last event | ${v.daysSinceEvent ?? 'n/a'} (threshold ${PRUNE_EVENT_DAYS}) |`,
-    `| Consecutive quiet runs | ${v.quietRuns} (threshold ${PRUNE_QUIET_RUNS}) |`,
-    `| Update policy | ${v.hasUpdatePolicy ? 'yes' : 'none (runs at updateIntervalDays forever)'} |`,
-    `| Last run | ${v.lastRun ?? 'unknown'} |`,
-    '',
-    '**Recommendation:** set `"status": "archived"` in `trackers/' + v.slug + '/tracker.json`.',
-    'The dashboard stays online read-only and the nightly and hourly updates stop spending turns on it.',
-    '',
-    'If the story is still alive, close this issue as not planned: Prune will not propose it again',
-    `for ${PRUNE_RECENTLY_CLOSED_DAYS} days. If it moves slowly rather than not at all, consider adding or`,
-    'lengthening `ai.updatePolicy.escalation` instead.',
-  ];
-  return lines.join('\n') + footer;
+/** The marker Prune writes: dated today (UTC), with the evidence that made it a candidate. */
+export function pruneFreezeMarker(v: PruneVerdict, now: Date): FrozenMarker {
+  return {
+    since: now.toISOString().slice(0, 10),
+    reason: `${PRUNE_FREEZE_REASON_PREFIX} ${v.reasons.join('; ')}`,
+  };
 }

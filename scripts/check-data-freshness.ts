@@ -113,13 +113,16 @@ export function collectStaleKpis(now: Date, root: string = ROOT): KpiFreshness {
   let liveCount = 0;
 
   for (const slug of readdirSync(trackersDir)) {
-    let config: { status?: string; temporal?: string };
+    let config: { status?: string; temporal?: string; frozen?: unknown };
     try {
       config = JSON.parse(readFileSync(join(trackersDir, slug, 'tracker.json'), 'utf8'));
     } catch {
       continue;
     }
     if (config.status !== 'active' || (config.temporal ?? 'live') !== 'live') continue;
+    // Frozen (scripts/lib/freezer.ts): not updated on purpose, so its age is
+    // not a pipeline failure. The dashboard says it is paused.
+    if (config.frozen) continue;
 
     let kpis: unknown;
     try {
@@ -159,6 +162,7 @@ export function collectFreshness(now: Date, root: string = ROOT): TrackerFreshne
 
     let config: {
       status?: string;
+      frozen?: unknown;
       ai?: { updatePolicy?: { escalation?: number[] }; updateIntervalDays?: number };
     };
     try {
@@ -166,7 +170,7 @@ export function collectFreshness(now: Date, root: string = ROOT): TrackerFreshne
     } catch {
       continue;
     }
-    if (config.status !== 'active') continue;
+    if (config.status !== 'active' || config.frozen) continue;
 
     // The slowest step of the escalation ladder is the real deadline: a quiet
     // tracker is allowed to drift out to it before anything is wrong.

@@ -23,6 +23,7 @@ import EmbedModal from './EmbedModal.astro';
 import Footer from './Footer.astro';
 import GeoBreadcrumb from './GeoBreadcrumb.astro';
 import RelatedTrackers from './RelatedTrackers.astro';
+import { pausedSince, pausedNote, PAUSED_STATUS } from '../../lib/paused-tracker';
 
 import TimelineSectionLoader from '../islands/TimelineSectionLoader';
 import IntelMapLoader from '../islands/IntelMapLoader';
@@ -96,7 +97,13 @@ const STATUS_LABELS: Record<Locale, { live: string; historical: string; fallback
   },
 };
 const statusText = STATUS_LABELS[locale];
-const temporalLabel = config.temporal === 'historical' ? statusText.historical : statusText.live;
+// A frozen tracker (scripts/lib/freezer.ts) is not updated automatically:
+// say PAUSED, not ACTIVE, and why in the tooltip.
+const frozenSince = pausedSince(config);
+const paused = frozenSince ? pausedNote(frozenSince, locale) : undefined;
+const temporalLabel = config.temporal === 'historical'
+  ? statusText.historical
+  : frozenSince ? PAUSED_STATUS[locale] : statusText.live;
 const statusLabel = `${temporalLabel} ${statusText.domains[config.domain || ''] || statusText.fallback}`;
 
 const TITLE_SUFFIX: Record<Locale, string> = {
@@ -136,12 +143,12 @@ const faqSchema = isEnglish ? {
     {
       "@type": "Question",
       "name": "How often is this tracker updated?",
-      "acceptedAnswer": { "@type": "Answer", "text": `This tracker is updated every ${config.updateIntervalDays || 1} day(s) via automated AI research across Tier 1-4 sources.` },
+      "acceptedAnswer": { "@type": "Answer", "text": paused ?? `This tracker is updated every ${config.updateIntervalDays || 1} day(s) via automated AI research across Tier 1-4 sources.` },
     },
     {
       "@type": "Question",
       "name": "How many events are tracked?",
-      "acceptedAnswer": { "@type": "Answer", "text": `${flatEvents.length} events have been tracked since ${config.startDate}, with daily updates adding new developments.` },
+      "acceptedAnswer": { "@type": "Answer", "text": `${flatEvents.length} events have been tracked since ${config.startDate}${paused ? '.' : ', with daily updates adding new developments.'}` },
     },
   ],
 } : null;
@@ -159,7 +166,7 @@ const faqSchema = isEnglish ? {
 
   <!-- Desktop layout -->
   <div class="desktop-layout">
-    <Header meta={meta} navSections={config.navSections} trackerSlug={config.slug} globeEnabled={config.globe?.enabled} statusLabel={statusLabel} locale={locale} />
+    <Header meta={meta} navSections={config.navSections} trackerSlug={config.slug} globeEnabled={config.globe?.enabled} statusLabel={statusLabel} pausedNote={paused} locale={locale} />
     <main id="main-content">
       {isEnglish && (
         <GeoBreadcrumb

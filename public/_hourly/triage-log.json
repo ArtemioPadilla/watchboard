@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T02:58:01.371Z",
+  "lastPruned": "2026-12-15T03:23:24.999Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -117799,6 +117799,148 @@
       "decision": "discard",
       "reason": "matched japan on a single token — no substance (score 0.26)",
       "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T03:23:24.930Z",
+      "candidate": {
+        "title": "Guterres laments deepening conflict and division in farewell to United Nations",
+        "url": "https://www.bbc.co.uk/news/articles/c615e85zzq7lo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-15T02:18:29.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T03:23:24.932Z",
+      "candidate": {
+        "title": "First major redesign of Euro banknotes revealed",
+        "url": "https://www.bbc.co.uk/news/articles/cxdd1v8p9844o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-15T02:21:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T03:23:24.933Z",
+      "candidate": {
+        "title": "‘Avengers: Doomsday’ Premiere Photos: Robert Downey Jr., Chris Evans and More Assemble - Variety",
+        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPTEdQUlZKTVJra2ZEMlpCODFJYTl5R1BQS0xfU05NVmJCQUR2bHJrbE1QTFktQTFCYl9FN1d6TFRzX0MtcXZIbm9sZVAzaEhVZWVpa3gxdkk4MGxKMlQxVE5RSllKNmo2NWFhbDVPVnFEdEdrak1ZdzlrQ0l0WW91em1GMDk3M2E0bjQzdGRta0U1NXQ5aVE?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T01:31:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T03:23:24.934Z",
+      "candidate": {
+        "title": "Musk’s SpaceX faces mass litigation over AI-generated child sexual abuse images reut.rs/4BA1jLl",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4oilg3fw72q",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T03:20:09.000Z",
+        "matchedTracker": "spacex-history",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T03:23:24.936Z",
+      "candidate": {
+        "title": "LIVE: Venezuelans meet loved ones released from prison\n\nVenezuelan interim President Delcy Rodriguez announced a presidential pardon for more than 1,000 people which she said had been prosecuted for or convicted of acts of political violence and destabilization.\n\nwww.youtube.com/",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4oib5ya7s2n",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T03:14:25.955Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched venezuela on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T03:23:24.937Z",
+      "candidate": {
+        "title": "Kodiak AI launches driverless trucking service for IKEA in Texas reut.rs/49Xw4Oj",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ohzk6f5b2s",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T03:10:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31.4,
+          "lon": -99.9,
+          "place": "Texas",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched bts on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T03:23:24.939Z",
+      "candidate": {
+        "title": "Trump invites tech CEOs to G20 dinner but Jensen Huang will not attend, source says reut.rs/4fxRfKf",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ohiclczf2q",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T03:00:31.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T03:23:24.940Z",
+      "candidate": {
+        "title": "Senegal’s Faye bypasses parliament to enact 2027 budget for IMF bailout https://aje.news/y58gnz",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4ohhkcti32k",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-15T03:00:05.992Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched argentina on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
       "model": null,
       "scanType": "light"
     }

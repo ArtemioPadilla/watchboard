@@ -84,8 +84,9 @@ jobs:
     # push of state.alerted could be cancelled and the next run re-post
     # alerts that already went public. Keep job >= scan + 3, plus the 2 min
     # of the alerts publish step that runs after the commit, plus the 1 min
-    # of the heavy-scan dispatch after that.
-    timeout-minutes: 11
+    # of the heavy-scan dispatch after that, plus 1 min each for the freezer
+    # step before the commit and its nightly dispatch at the end.
+    timeout-minutes: 13
     steps:
       # ref: main, not the run's SHA: a re-run reuses GITHUB_SHA and would not
       # see the state.alerted an earlier attempt pushed.
@@ -121,6 +122,21 @@ jobs:
           BLUESKY_PASSWORD_ES:    ${{ secrets.BLUESKY_PASSWORD_ES }}
         run: npx tsx scripts/hourly-light-scan.ts
 
+      # The freezer (scripts/lib/freezer.ts): a frozen tracker is still scored
+      # above, and this step thaws it when the triage log just written shows
+      # new coverage (>= 2 independent publishers, or one tier 1 source, at
+      # the alert score within 72 h). It rewrites that tracker.json and
+      # public/_hourly/freezer-log.json, which only this workflow writes, and
+      # records the freezes Prune made. Before the commit, so the heavy scan
+      # dispatched below already finds the tracker thawed on main.
+      - name: Thaw frozen trackers with new coverage
+        id: freezer
+        if: always() && steps.scan.outcome == 'success'
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/freezer.ts thaw
+
       - name: Commit pending-candidates + triage-log + state
         id: commit
         # always(): a scan that alerted the public channel and then failed must
@@ -133,6 +149,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          # tracker.json files the freezer step thawed (space-separated paths).
+          THAWED_CONFIGS: ${{ steps.freezer.outputs.changed }}
         run: |
           git config user.name  "watchboard-bot"
           git config user.email "bot@watchboard.dev"
@@ -157,8 +175,15 @@ jobs:
           # checkout, and 0 of 649 queued URLs became an event source (#376).
           for f in public/_hourly/triage-log.json public/_hourly/state.json \
                    public/_hourly/pending-candidates.json \
-                   public/_hourly/alerts.json public/_hourly/gdacs.json public/_hourly/triage-log-[0-9]*.json; do
+                   public/_hourly/alerts.json public/_hourly/gdacs.json public/_hourly/triage-log-[0-9]*.json \
+                   public/_hourly/freezer-log.json; do
             [ -f "$f" ] && git add "$f"
+          done
+          for f in $THAWED_CONFIGS; do
+            case "$f" in
+              trackers/*/tracker.json) git add -- "$f" ;;
+              *) echo "::warning::freezer output names an unexpected path; not staged" ;;
+            esac
           done
           # The scan writes the queue on every successful run, even empty.
           # Fail if it is neither committed nor staged: that is the #376
@@ -224,6 +249,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: npx tsx scripts/ci/heavy-dispatch.ts dispatch
+
+      # A thawed tracker gets a full nightly run right away (the heavy scan
+      # above only acts on the queued items). Only after the commit landed, and
+      # the freezer step asked for it only when no nightly was queued or
+      # running: a dispatch would replace a pending run, which may be the
+      # scheduled nightly. A refused dispatch turns the step red; the tracker
+      # is thawed either way and the schedule takes it when it is due.
+      - name: Dispatch the nightly for thawed trackers
+        if: always() && steps.freezer.outputs.dispatch != '' && steps.commit.outcome == 'success'
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISPATCH_SLUGS: ${{ steps.freezer.outputs.dispatch }}
+        run: npx tsx scripts/ci/freezer.ts dispatch
 
   # ── Notify Telegram on failure (deduped: only first failure in a streak) ──
   # Light scan runs every 15 min, so naive alerting would spam. We check the

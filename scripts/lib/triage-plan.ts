@@ -24,7 +24,7 @@ export interface MatrixEntry {
 export interface DroppedEntry {
   type: 'update' | 'new_tracker';
   slug: string;
-  reason: 'invalid-slug' | 'unknown-tracker' | 'inactive-tracker' | 'tracker-exists' | 'duplicate';
+  reason: 'invalid-slug' | 'unknown-tracker' | 'inactive-tracker' | 'frozen-tracker' | 'tracker-exists' | 'duplicate';
 }
 
 export interface ParsedPlan {
@@ -52,11 +52,16 @@ const show = (v: unknown): string => JSON.stringify(v ?? null).slice(0, 80);
  *   can name any slug it sees in hourly-context.json, and an archived or
  *   draft tracker must take no further data updates (E7-01). Omitted, every
  *   existing tracker counts as active.
+ * @param trackerFrozen whether that tracker.json carries a `frozen` marker
+ *   (scripts/lib/freezer.ts). A frozen tracker is still `active` for the site
+ *   but takes no automatic update until the light scan thaws it. Omitted,
+ *   nothing counts as frozen.
  */
 export function parseTriagePlan(
   plan: RawPlan,
   trackerExists: (slug: string) => boolean,
   trackerStatus?: (slug: string) => string | undefined,
+  trackerFrozen?: (slug: string) => boolean,
 ): ParsedPlan {
   const entries: MatrixEntry[] = [];
   const dropped: DroppedEntry[] = [];
@@ -71,6 +76,8 @@ export function parseTriagePlan(
       dropped.push({ type: 'update', slug, reason: 'unknown-tracker' });
     } else if (trackerStatus && trackerStatus(slug) !== 'active') {
       dropped.push({ type: 'update', slug: `${slug} (${trackerStatus(slug) ?? 'unreadable'})`, reason: 'inactive-tracker' });
+    } else if (trackerFrozen && trackerFrozen(slug)) {
+      dropped.push({ type: 'update', slug: `${slug} (frozen)`, reason: 'frozen-tracker' });
     } else {
       entries.push({ type: 'update', tracker: slug, data: JSON.stringify(u) });
     }

@@ -34,6 +34,7 @@ import { fileURLToPath } from 'node:url';
 import type { Candidate, TriageLogEntry } from './hourly-types.js';
 import { PATHS } from './hourly-types.js';
 import { parseTriagePlan, isValidTrackerSlug } from './lib/triage-plan.js';
+import { isFrozen } from './lib/freezer.js';
 import { recordHeavyDecisions, heavyTriagePath } from '../src/lib/triage-log.js';
 
 type Obj = Record<string, unknown>;
@@ -81,6 +82,7 @@ export interface BuildInput {
   plan: unknown;
   trackerExists: (slug: string) => boolean;
   trackerStatus?: (slug: string) => string | undefined;
+  trackerFrozen?: (slug: string) => boolean;
   now: Date;
   model: string | null;
 }
@@ -91,7 +93,7 @@ export interface BuildInput {
  * citations of the same URL are named in the reason.
  */
 export function buildHeavyTriageEntries(input: BuildInput): TriageLogEntry[] {
-  const { candidates, trackerExists, trackerStatus, now, model } = input;
+  const { candidates, trackerExists, trackerStatus, trackerFrozen, now, model } = input;
   const plan = (input.plan && typeof input.plan === 'object' ? input.plan : {}) as Obj;
   const ts = now.toISOString();
   const rank = { new_tracker: 3, update: 2, discard: 1, defer: 0 } as const;
@@ -114,7 +116,7 @@ export function buildHeavyTriageEntries(input: BuildInput): TriageLogEntry[] {
   };
 
   for (const u of asArray(plan.updates)) {
-    const parsed = parseTriagePlan({ updates: [u] }, trackerExists, trackerStatus);
+    const parsed = parseTriagePlan({ updates: [u] }, trackerExists, trackerStatus, trackerFrozen);
     const kept = parsed.entries.length > 0;
     const slug = isValidTrackerSlug(u.tracker) ? u.tracker : null;
     const dropReason = parsed.dropped[0]?.reason;
@@ -141,7 +143,7 @@ export function buildHeavyTriageEntries(input: BuildInput): TriageLogEntry[] {
   const created = new Set<string>();
   for (const nt of asArray(plan.newTrackers)) {
     const slug = isValidTrackerSlug(nt.suggestedSlug) ? nt.suggestedSlug : null;
-    const parsed = parseTriagePlan({ newTrackers: [nt] }, trackerExists, trackerStatus);
+    const parsed = parseTriagePlan({ newTrackers: [nt] }, trackerExists, trackerStatus, trackerFrozen);
     let dropReason = parsed.dropped[0]?.reason;
     if (!dropReason && slug && created.has(slug)) dropReason = 'duplicate';
     if (!dropReason && slug) created.add(slug);
@@ -261,6 +263,13 @@ function main(): void {
         return typeof status === 'string' ? status : undefined;
       } catch {
         return undefined;
+      }
+    },
+    trackerFrozen: (slug) => {
+      try {
+        return isFrozen(JSON.parse(readFileSync(configPath(slug), 'utf8')));
+      } catch {
+        return false;
       }
     },
     now: new Date(),
