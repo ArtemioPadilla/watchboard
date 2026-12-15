@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T09:45:50.026Z",
+  "lastPruned": "2026-12-15T10:00:55.218Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -122648,6 +122648,149 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.53)",
       "confidence": 0.5276666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T10:00:55.143Z",
+      "candidate": {
+        "title": "PODCAST: Israel October 7 inquiry, G20, AI hacks hit US agencies (Updated) - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdDF6WHlWbkRjWU9jWXFBMngwckdjeXNQUUFISGhSLXBrNnJaTHRFLURtS1ZfQWFxc0sxSjNlaVpISkZDSXFVSzEyY3FwUXhldmtacl96Wm96VzhyS0VxNi14MEZxVWViNHl2Z3B6WURiTVFHWUM1YVhzU2h3YUE4N2FDRFctT3ZKcFQwX2RZR3A1clR4OFVhVlNpV1JlTjEwS0RoSA?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T09:28:52.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched october-7-attack on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T10:00:55.144Z",
+      "candidate": {
+        "title": "Who Won ‘The Voice’ 2026? Season 30 Winner Spoilers Revealed for NBC Show! - IMDb",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFAwRS1la0ZheWZBN0loSERCWklDMFpHaGMyMDB0ZERvUGZCcHJDUzVfT3VnUmJpMHF4NmpWbE1lSjNCNzFkVDdzRnkyLXF0RjMyNWNJLTdEXzAxR3VVV25rRmlR?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T08:25:24.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched covid-pandemic on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T10:00:55.146Z",
+      "candidate": {
+        "title": "ABB to spend $200 million expanding factories for data centres, electrification components reut.rs/3WtVtfx",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4p6woj3bm2g",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T10:00:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched vera-rubin-lsst on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T10:00:55.147Z",
+      "candidate": {
+        "title": "Reactions to India-US trade deal reut.rs/4BxeFHY",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4p6evsqxr2q",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T09:50:13.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T10:00:55.148Z",
+      "candidate": {
+        "title": "US President Donald Trump, who is hosting this year's G20 summit, entertained Chinese President Xi Jinping and other world leaders at a dinner at his Mar-a-Lago estate in Palm Beach, Florida. reut.rs/4At89RM",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4p6cw2jec2a",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T09:49:06.000Z",
+        "matchedTracker": "china",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 27.77,
+          "lon": -81.69,
+          "place": "Florida",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T10:00:55.149Z",
+      "candidate": {
+        "title": "World shares are lower after Wall Street retreated on renewed selling of artificial intelligence-related stocks.",
+        "url": "https://bsky.app/profile/apnews.com/post/3n4p6wwrq672b",
+        "source": "bsky:apnews.com",
+        "timestamp": "2026-12-15T10:00:18.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ai-for-good on a single token — no substance (score 0.30)",
+      "confidence": 0.3032583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T10:00:55.150Z",
+      "candidate": {
+        "title": "While Russia's war in Ukraine was a major topic, there was hardly any mention of Israel's genocidal war on Gaza.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4p6wilvdd2n",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-15T10:00:03.505Z",
+        "matchedTracker": "israel-palestine",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
       "model": null,
       "scanType": "light"
     }
