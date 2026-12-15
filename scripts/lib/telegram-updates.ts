@@ -16,9 +16,22 @@
  * written to the sent log immediately, so a crash halfway never re-posts what
  * already went public. A rejected or unknown send is reported to the PRIVATE
  * ops chat by the caller-supplied `alert` (scripts/ci/ops-alert.sh).
+ *
+ * What a post says (2026-12 communications review, finding 11-12): the
+ * tracker's short name, the update, the event's sources with their tier from
+ * the fixed table, at most two KPIs that the update is about or that moved
+ * this week (with their as-of date; none rather than unrelated ones), and a
+ * link to the event page when the event is known and its page is live. Over
+ * the cap, updates are ranked by source tier, tracker activity and recency
+ * instead of arrival order (see updatePriority).
  */
 import { classifyTelegramResponse, type TelegramOutcome } from './telegram-video.js';
+import { clipAtWord } from './breaking-digest.js';
 import { disclosureLine } from '../../src/lib/ai-disclosure.js';
+import { classifySource } from '../../src/lib/source-tiers.js';
+import { computeActivity, countKpiDeltas } from '../../src/lib/activity-index.js';
+import { resolveEventDate } from '../../src/lib/timeline-utils.js';
+import { eventToSlug } from '../../src/lib/event-slug.js';
 
 export const BASE_URL = 'https://watchboard.dev';
 /** Pipelines whose breaking digests are hourly tracker updates. */
@@ -34,23 +47,62 @@ export const CAPTION_LIMIT = 1024;
 /** Sent-log entries older than this are pruned on save. */
 export const SENT_LOG_RETENTION_DAYS = 7;
 
+/** Before 2026-12 the digest writer cut summaries with substring(0, 200). */
+export const LEGACY_SUMMARY_CUT = 200;
+/** Longest summary a post shows; cut after a sentence or a word, never inside one. */
+export const SUMMARY_LIMIT = 400;
+/** At most this many KPIs per post. */
+export const MAX_KPIS = 2;
+/** A KPI "moved recently" when updated with a non-zero structured delta within this many days. */
+export const KPI_RECENT_DAYS = 7;
+/** An event belongs to an update when filed within this many days before the digest date. */
+export const EVENT_MATCH_DAYS = 2;
+
 export interface DigestLike {
   date?: string;
   title?: string;
   summary?: string;
   source?: string;
+  /** Events the update wrote (written by scripts/lib/breaking-digest.ts since 2026-12). */
+  eventIds?: string[];
   provenance?: { pipeline?: string; generatedAt?: string };
 }
 
-export interface KpiLike { label?: string; value?: string; delta?: string }
+export interface KpiLike {
+  id?: string;
+  label?: string;
+  value?: string;
+  delta?: string;
+  lastUpdated?: string;
+  deltaDetail?: { value?: number; direction?: string; period?: string } | null;
+  dayCounter?: unknown;
+}
+
+export interface EventSourceLike { name?: string; url?: string; tier?: number }
+
+export interface EventLike {
+  id?: string;
+  year?: string;
+  title?: string;
+  status?: string;
+  sources?: EventSourceLike[];
+  /** Date of the daily partition the event is filed in (YYYY-MM-DD). */
+  partitionDate: string;
+}
 
 export interface TrackerLike {
   slug: string;
   name?: string;
+  shortName?: string;
   domain?: string;
   status?: string;
+  temporal?: string;
+  updateIntervalDays?: number;
   digests: DigestLike[];
   kpis: KpiLike[];
+  /** Recent daily-partition events (the loader reads the last few weeks only). */
+  events?: EventLike[];
+  meta?: { breaking?: boolean; lastUpdated?: string | null };
 }
 
 export interface HourlyUpdate {
@@ -58,6 +110,9 @@ export interface HourlyUpdate {
   tracker: string;
   generatedAt: string;
   summary: string;
+  /** The digest's date (YYYY-MM-DD). */
+  date?: string;
+  eventIds?: string[];
 }
 
 export interface SentEntry {
@@ -90,29 +145,333 @@ export function hourlyUpdatesFor(tracker: TrackerLike, now: Date, windowHours = 
     if (!pipeline || !(HOURLY_PIPELINES as readonly string[]).includes(pipeline) || !generatedAt) continue;
     const t = Date.parse(generatedAt);
     if (!Number.isFinite(t) || t < oldest || t > now.getTime() + 5 * 60_000) continue;
-    const summary = (d.summary || d.title || '').replace(/^Breaking:\s*/i, '').trim();
+    const summary = tidySummary(d.summary || d.title || '');
     if (!summary) continue;
-    out.push({ key: updateKey(tracker.slug, generatedAt), tracker: tracker.slug, generatedAt, summary });
+    const eventIds = Array.isArray(d.eventIds) ? d.eventIds.filter((id): id is string => typeof id === 'string' && !!id) : [];
+    out.push({
+      key: updateKey(tracker.slug, generatedAt), tracker: tracker.slug, generatedAt, summary,
+      date: typeof d.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.date) ? d.date : generatedAt.slice(0, 10),
+      ...(eventIds.length ? { eventIds } : {}),
+    });
   }
   return out.sort((a, b) => b.generatedAt.localeCompare(a.generatedAt));
 }
 
 /**
+ * The summary as a post shows it: without the "Breaking:" prefix, and never
+ * ending inside a word. A legacy digest cut at exactly LEGACY_SUMMARY_CUT
+ * characters without closing punctuation is trimmed back to its last whole
+ * sentence (or word, with "…"); anything longer than SUMMARY_LIMIT likewise.
+ */
+export function tidySummary(raw: string): string {
+  const s = raw.replace(/^\s*Breaking:\s*/i, '').replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  const cutByLegacyWriter = raw.length === LEGACY_SUMMARY_CUT && !/[.!?…"'”’)\]]$/.test(s);
+  if (!cutByLegacyWriter) return clipAtWord(s, SUMMARY_LIMIT);
+  const sentenceEnd = Math.max(s.lastIndexOf('. '), s.lastIndexOf('! '), s.lastIndexOf('? '));
+  if (sentenceEnd >= s.length / 2) return s.slice(0, sentenceEnd + 1);
+  const space = s.lastIndexOf(' ');
+  return (space >= s.length / 2 ? s.slice(0, space) : s).replace(/[\s,;:–—-]+$/, '') + '…';
+}
+
+/**
  * Splits the updates not yet in the sent log into what to post now and what
  * is over the cap. Counted against the daily cap: anything that went (or may
- * have gone) public today.
+ * have gone) public today. With `priority`, the highest-ranked updates go
+ * first (ties: newest first); without it, newest first.
  */
 export function selectUpdates(
   updates: HourlyUpdate[], log: SentLog, now: Date,
   caps: { perRun: number; daily: number } = { perRun: MAX_PER_RUN, daily: DAILY_CAP },
+  priority?: (u: HourlyUpdate) => number,
 ): { toSend: HourlyUpdate[]; capped: HourlyUpdate[]; alreadySent: number } {
   const known = new Set(log.entries.map((e) => e.key));
-  const fresh = updates.filter((u) => !known.has(u.key))
-    .sort((a, b) => b.generatedAt.localeCompare(a.generatedAt));
+  const score = new Map<string, number>();
+  const fresh = updates.filter((u) => !known.has(u.key));
+  if (priority) for (const u of fresh) score.set(u.key, priority(u));
+  fresh.sort((a, b) => ((score.get(b.key) ?? 0) - (score.get(a.key) ?? 0)) || b.generatedAt.localeCompare(a.generatedAt));
   const today = now.toISOString().slice(0, 10);
   const publicToday = log.entries.filter((e) => e.sentAt.startsWith(today) && (e.status === 'sent' || e.status === 'unknown')).length;
   const room = Math.max(0, Math.min(caps.perRun, caps.daily - publicToday));
   return { toSend: fresh.slice(0, room), capped: fresh.slice(room), alreadySent: updates.length - fresh.length };
+}
+
+// ── Which event an update is about ──────────────────────────────────────────
+
+const DAY_MS = 86_400_000;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+const dayDiff = (a: string, b: string) => Math.round((Date.parse(`${a}T00:00:00Z`) - Date.parse(`${b}T00:00:00Z`)) / DAY_MS);
+
+/** Words that say nothing about what a text is about. */
+const STOPWORDS = new Set(`
+a an the and or but nor so yet of in on at to for from by with without into onto over under about above below after before
+since until during between among against through via per as than then that this these those there here it its it's is are was
+were be been being has have had having do does did done will would could should may might must can not no yes also just only
+very more most less least much many some any all each every both other another such same own he she they them their his her
+him we our you your who whom whose which what when where why how said says say saying told tells according report reports
+reported reporting new news latest update updates breaking today yesterday week weeks month months year years day days hour
+hours time first second third last next one two three four five per cent percent est estimate estimated total overall
+annual average current official officials people number numbers million millions billion billions thousand thousands rate
+rates level levels data figure figures country countries government national world global international state states nation
+nations region regional city area public january february march april may june july august september october november december
+jan feb mar apr jun jul aug sep sept oct nov dec mon tue wed thu fri sat sun
+`.split(/\s+/).filter(Boolean));
+
+const fold = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+function stem(w: string): string {
+  if (w.length > 4 && w.endsWith('ies')) return w.slice(0, -3) + 'y';
+  if (w.length > 4 && w.endsWith('s') && !w.endsWith('ss')) return w.slice(0, -1);
+  return w;
+}
+
+/**
+ * Content words of `text`: folded, stemmed, without stopwords, without the
+ * words in `exclude` (a tracker's own name says nothing about which of its
+ * KPIs or events a story is about), and figures of three or more digits
+ * ("13,000" → "13000"). Years (1900-2099) are left out: "14 December 2026"
+ * says nothing about a KPI labelled "(Sep 2026)".
+ */
+export function contentWords(text: string, exclude: ReadonlySet<string> = new Set()): Set<string> {
+  const out = new Set<string>();
+  const flat = fold(text).replace(/(\d),(?=\d{3}\b)/g, '$1');
+  for (const raw of flat.split(/[^a-z0-9.]+/)) {
+    const w = raw.replace(/^\.+|\.+$/g, '');
+    if (!w) continue;
+    if (/^\d+(\.\d+)?$/.test(w)) {
+      if (w.replace('.', '').length >= 3 && !/^(19|20)\d\d$/.test(w)) out.add(w);
+      continue;
+    }
+    for (const part of w.split('.')) {
+      if (part.length < 4 || /\d/.test(part) || STOPWORDS.has(part)) continue;
+      const st = stem(part);
+      if (!exclude.has(st)) out.add(st);
+    }
+  }
+  return out;
+}
+
+/** The tracker's own name, as words to leave out of every match. */
+function nameWords(t: Pick<TrackerLike, 'slug' | 'name' | 'shortName'>): Set<string> {
+  return contentWords([t.slug.replace(/-/g, ' '), t.name ?? '', t.shortName ?? ''].join(' '));
+}
+
+/** A word in at least this share of the tracker's recent event titles is its topic, not a detail. */
+export const TOPIC_WORD_SHARE = 0.2;
+
+/**
+ * Words that name the tracker's topic rather than a detail of one story: its
+ * own name, and any word in TOPIC_WORD_SHARE or more of its recent event
+ * titles (with at least five events) — "Houthi" on the Yemen tracker,
+ * "Ukrainian" and "Russian" on the Ukraine one. Sharing them with a KPI says
+ * nothing about whether the KPI belongs under the story.
+ */
+export function topicWords(t: Pick<TrackerLike, 'slug' | 'name' | 'shortName' | 'events'>): Set<string> {
+  const out = nameWords(t);
+  const titles = (t.events ?? []).map((e) => contentWords(e.title ?? '', out)).filter((w) => w.size);
+  if (titles.length < 5) return out;
+  const df = new Map<string, number>();
+  for (const words of titles) for (const w of words) df.set(w, (df.get(w) ?? 0) + 1);
+  for (const [w, n] of df) if (!/^\d/.test(w) && n / titles.length >= TOPIC_WORD_SHARE) out.add(w);
+  return out;
+}
+
+export interface UpdateEvent {
+  event: EventLike;
+  /** `recorded`: the digest named it; `matched`: found by title similarity. */
+  how: 'recorded' | 'matched';
+}
+
+/**
+ * The event an update is about. The digest's own `eventIds` first (only an
+ * event filed near the digest date, so a dedupe rename or an old event the
+ * agent touched never wins); for older digests, the event of that date (or
+ * the day before) whose title shares the most words with the summary — at
+ * least three words and half the title, and clearly ahead of the runner-up.
+ * Anything less certain is no event: the post then links the tracker.
+ */
+export function eventForUpdate(u: HourlyUpdate, t: Pick<TrackerLike, 'slug' | 'name' | 'shortName' | 'events'>): UpdateEvent | null {
+  const date = u.date ?? u.generatedAt.slice(0, 10);
+  const near = (t.events ?? []).filter((e) => {
+    const d = dayDiff(date, e.partitionDate);
+    return typeof e.id === 'string' && e.id && d >= 0 && d <= EVENT_MATCH_DAYS;
+  });
+  for (const id of u.eventIds ?? []) {
+    const hit = near.find((e) => e.id === id);
+    if (hit) return { event: hit, how: 'recorded' };
+  }
+  const exclude = nameWords(t);
+  const summary = contentWords(u.summary, exclude);
+  const scored = near.map((e) => {
+    const title = contentWords(e.title ?? '', exclude);
+    let shared = 0;
+    for (const w of title) if (summary.has(w)) shared++;
+    return { e, shared, share: title.size ? shared / title.size : 0 };
+  }).sort((a, b) => b.share - a.share || b.shared - a.shared);
+  const [best, second] = scored;
+  if (!best || best.shared < 3 || best.share < 0.5) return null;
+  if (second && second.shared >= 3 && best.share - second.share < 0.15) return null;
+  return { event: best.e, how: 'matched' };
+}
+
+/** The date the event page is built under (src/lib/data.ts completes partial years from the partition). */
+export function eventPageDate(e: EventLike): string | null {
+  const year = (e.year ?? '').trim();
+  const [y, m, d] = e.partitionDate.split('-');
+  let full = year;
+  if (/^\d{4}$/.test(year)) full = `${MONTHS[Number(m) - 1]} ${Number(d)}, ${y}`;
+  else if (/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}$/i.test(year)) full = `${year}, ${y}`;
+  return full ? resolveEventDate(full) : null;
+}
+
+const UTM = 'utm_source=telegram&utm_medium=channel&utm_campaign=tracker_update';
+
+/** `/<tracker>/events/<date>-<kebab-id>/` as src/pages/[tracker]/events/[...slug].astro builds it, or null. */
+export function eventUrl(slug: string, e: EventLike): string | null {
+  const date = eventPageDate(e);
+  if (!date || !e.id) return null;
+  return `${BASE_URL}/${slug}/events/${eventToSlug(date, e.id)}/?${UTM}`;
+}
+
+/** A source's tier: what the data declares, never better than the fixed table allows. */
+export function sourceTier(s: EventSourceLike): number | null {
+  const declared = typeof s.tier === 'number' && s.tier >= 1 && s.tier <= 4 ? s.tier : null;
+  const c = classifySource(s);
+  if (c.by === 'none') return declared;
+  return Math.max(declared ?? c.bestTier, c.bestTier);
+}
+
+/** The event's strongest source tier (1 best), or null with no rated source. */
+export function bestTier(e: EventLike): number | null {
+  const tiers = (e.sources ?? []).map(sourceTier).filter((x): x is number => x !== null);
+  return tiers.length ? Math.min(...tiers) : null;
+}
+
+// ── Which KPIs belong in the post ──────────────────────────────────────────
+
+/**
+ * How strongly a KPI is about `words`: shared figures count double. A KPI is
+ * "about" the update when it shares a figure, two words, or one word that is
+ * at least half of its own words ("Inflation rate" and "inflation"; not
+ * "Humanitarian plan funded" and a "peace plan").
+ */
+function kpiMatch(k: KpiLike, words: ReadonlySet<string>, exclude: ReadonlySet<string>): number {
+  const own = contentWords(`${kpiLabel(k.label!)} ${stripNote(k.value!)}`, exclude);
+  let figures = 0;
+  let shared = 0;
+  for (const w of own) {
+    if (!words.has(w)) continue;
+    if (/^\d/.test(w)) figures++;
+    else shared++;
+  }
+  const textual = [...own].filter((w) => !/^\d/.test(w)).length;
+  if (figures > 0 || shared >= 2 || (shared === 1 && shared / Math.max(1, textual) >= 0.5)) return figures * 2 + shared;
+  return 0;
+}
+
+/** "Days since inauguration", "Day of war": counters whose stored value goes stale between builds. */
+const COUNTER_LABEL = /^\s*days?\s+(since|of|in)\b/i;
+
+/** A KPI label without its own "(as of …)" note: the post adds the as-of date from `lastUpdated`. */
+const kpiLabel = (label: string) => label.replace(/\s*\(as of [^)]*\)/gi, '').trim() || label.trim();
+
+/**
+ * At most MAX_KPIS KPIs: first those the update is about (kpiMatch, the
+ * strongest first), then those updated within
+ * KPI_RECENT_DAYS with a non-zero structured delta (newest first). Nothing
+ * else: a population KPI under a story about an attack is noise. KPIs with a
+ * `dayCounter`, or labelled as a day counter, are skipped (their stored value
+ * is recomputed at build time).
+ */
+export function relevantKpis(
+  text: string, t: Pick<TrackerLike, 'slug' | 'name' | 'shortName' | 'kpis'>, now: Date,
+): KpiLike[] {
+  const exclude = topicWords(t);
+  const words = contentWords(text, exclude);
+  const recentCutoff = now.getTime() - KPI_RECENT_DAYS * DAY_MS;
+  const rows = (t.kpis || []).filter((k) => k?.label && k?.value && !k.dayCounter && !COUNTER_LABEL.test(k.label)).map((k, i) => {
+    const shared = kpiMatch(k, words, exclude);
+    const updated = k.lastUpdated ? Date.parse(k.lastUpdated.length === 10 ? `${k.lastUpdated}T00:00:00Z` : k.lastUpdated) : NaN;
+    const moved = Number.isFinite(updated) && updated >= recentCutoff && updated <= now.getTime() + DAY_MS
+      && typeof k.deltaDetail?.value === 'number' && k.deltaDetail.value !== 0;
+    return { k, i, shared, moved, updated: Number.isFinite(updated) ? updated : 0 };
+  });
+  const matched = rows.filter((r) => r.shared > 0).sort((a, b) => b.shared - a.shared || b.updated - a.updated || a.i - b.i);
+  const moved = rows.filter((r) => r.shared === 0 && r.moved).sort((a, b) => b.updated - a.updated || a.i - b.i);
+  return [...matched, ...moved].slice(0, MAX_KPIS).map((r) => r.k);
+}
+
+/** "Dec 14", or "Dec 14, 2025" outside the current year. */
+export function asOfLabel(iso: string | undefined, now: Date): string | null {
+  const m = (iso ?? '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m || Number(m[2]) < 1 || Number(m[2]) > 12) return null;
+  const label = `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}`;
+  return Number(m[1]) === now.getUTCFullYear() ? label : `${label}, ${m[1]}`;
+}
+
+// ── Ranking over the cap ───────────────────────────────────────────────────
+
+export const PRIORITY = {
+  /** Points by the event's best source tier; an unknown event sits with tier 3. */
+  tier: { 1: 30, 2: 20, 3: 10, 4: 0, unknown: 10 } as Record<string, number>,
+  /** An event marked `status: "unverified"` loses this much. */
+  unverified: 10,
+  /** Activity index 0-100 scaled to 0-20. */
+  activityMax: 20,
+  /** Newest update gets 10, one UPDATE_WINDOW_HOURS old gets 0. */
+  recencyMax: 10,
+  /** The tracker already had a public post within UPDATE_WINDOW_HOURS. */
+  repeatPenalty: 15,
+} as const;
+
+/** The tracker's activity index (src/lib/activity-index.ts) from what the loader read. */
+export function trackerActivity(t: TrackerLike, now: Date): number {
+  return computeActivity({
+    events: (t.events ?? []).map((e) => ({
+      date: e.partitionDate,
+      sources: (e.sources ?? []).map((s) => ({ tier: sourceTier(s) ?? 4 })),
+    })),
+    breaking: !!t.meta?.breaking,
+    lastUpdated: t.meta?.lastUpdated ?? null,
+    sectionsUpdatedCount: (t.digests[0] as { sectionsUpdated?: unknown[] } | undefined)?.sectionsUpdated?.length ?? 0,
+    kpiDeltaCount: countKpiDeltas(t.kpis as Array<{ deltaDetail?: { value: number } | null }>),
+    latestDigestDate: t.digests[0]?.date ?? null,
+    temporal: t.temporal,
+    updateIntervalDays: t.updateIntervalDays,
+  }, now).score;
+}
+
+/**
+ * Rank of an update when there are more than the cap allows: the event's
+ * source tier first (official > major outlet > institutional; unverified
+ * events lower), then the tracker's activity, then recency, and a penalty
+ * for a tracker that already had a post in the window, so one busy story
+ * does not fill the channel.
+ */
+export function updatePriority(
+  u: HourlyUpdate, t: TrackerLike | undefined, now: Date,
+  opts: { postedRecently?: ReadonlySet<string>; activity?: number } = {},
+): number {
+  if (!t) return 0;
+  const found = eventForUpdate(u, t);
+  const tier = found ? bestTier(found.event) : null;
+  let p = PRIORITY.tier[tier === null ? 'unknown' : String(tier)] ?? 0;
+  if (found?.event.status === 'unverified') p -= PRIORITY.unverified;
+  p += ((opts.activity ?? trackerActivity(t, now)) / 100) * PRIORITY.activityMax;
+  const ageH = (now.getTime() - Date.parse(u.generatedAt)) / 3_600_000;
+  p += Math.max(0, Math.min(1, 1 - ageH / UPDATE_WINDOW_HOURS)) * PRIORITY.recencyMax;
+  if (opts.postedRecently?.has(u.tracker)) p -= PRIORITY.repeatPenalty;
+  return Math.round(p * 100) / 100;
+}
+
+/** Trackers with a public (sent or maybe-sent) post within UPDATE_WINDOW_HOURS. */
+export function recentlyPosted(log: SentLog, now: Date): Set<string> {
+  const cutoff = new Date(now.getTime() - UPDATE_WINDOW_HOURS * 3_600_000).toISOString();
+  return new Set(log.entries
+    .filter((e) => (e.status === 'sent' || e.status === 'unknown') && e.sentAt >= cutoff)
+    .map((e) => e.key.split('::')[1])
+    .filter(Boolean));
 }
 
 export function escapeHtml(text: string): string {
@@ -120,10 +479,9 @@ export function escapeHtml(text: string): string {
 }
 
 const stripNote = (s: string) => s.replace(/\s*\(.*$/, '').trim() || s.trim();
-const clip = (s: string, n: number) => (s.length <= n ? s : s.slice(0, n - 1).trimEnd() + '…');
 
 export function trackerUrl(slug: string): string {
-  return `${BASE_URL}/${slug}/?utm_source=telegram&utm_medium=channel&utm_campaign=tracker_update`;
+  return `${BASE_URL}/${slug}/?${UTM}`;
 }
 
 /** The tracker's OG card, the same image link previews use. */
@@ -137,36 +495,102 @@ export function visibleLength(html: string): number {
   return [...text].length;
 }
 
+/** One topic emoji per domain (src/lib/tracker-config.ts DomainSchema). */
+export const DOMAIN_EMOJI: Readonly<Record<string, string>> = {
+  conflict: '⚔️',
+  security: '🛡️',
+  governance: '🏛️',
+  disaster: '⛑️',
+  science: '🔬',
+  space: '🚀',
+  'human-rights': '⚖️',
+  culture: '🎭',
+  history: '📜',
+  economy: '📈',
+};
+const DEFAULT_EMOJI = '🗂';
+
+/** "Nigeria", not "Nigeria History Tracker": the short name, else the name without a trailing "Tracker". */
+export function displayName(t: Pick<TrackerLike, 'slug' | 'name' | 'shortName'>): string {
+  const short = t.shortName?.trim();
+  if (short) return short;
+  const name = (t.name ?? '').replace(/\s+(History\s+)?Tracker$/i, '').trim();
+  return name || t.slug;
+}
+
+/** The tier scale in two words (src/lib/source-tiers.ts TIER_SCALE). */
+const TIER_WORD: Record<number, string> = { 1: 'official', 2: 'major outlet', 3: 'institutional', 4: 'unvetted' };
+
+function sourceLine(e: EventLike): string | null {
+  const rows = (e.sources ?? []).filter((x) => x?.name?.trim())
+    .map((x) => ({ name: clipAtWord(x.name!.trim(), 48), tier: sourceTier(x) }))
+    .sort((a, b) => (a.tier ?? 5) - (b.tier ?? 5));
+  if (!rows.length) return null;
+  const fmt = (r: { name: string; tier: number | null }) => (r.tier ? `${r.name} · tier ${r.tier}, ${TIER_WORD[r.tier]}` : r.name);
+  if (rows.length === 1) return `Source: ${fmt(rows[0])}`;
+  const more = rows.length - 2;
+  return `Sources: ${rows.slice(0, 2).map(fmt).join('; ')}${more > 0 ? `; ${more} more` : ''}`;
+}
+
+function kpiLine(k: KpiLike, now: Date): string {
+  // Values and deltas are free text ("23 (Pentagon tally, per Oct 3…)"):
+  // keep the figure, drop the parenthetical, and show a delta only if short.
+  const value = clipAtWord(stripNote(k.value!), 40);
+  const delta = k.delta ? stripNote(k.delta) : '';
+  const asOf = asOfLabel(k.lastUpdated, now);
+  return `${clipAtWord(kpiLabel(k.label!), 48)}: ${value}${delta && delta.length <= 14 ? ` (${delta})` : ''}${asOf ? `, as of ${asOf}` : ''}`;
+}
+
 /**
  * HTML message (parse_mode HTML) that always fits a photo caption
- * (CAPTION_LIMIT visible characters: every variable part is clipped). Says it
- * is an update to a tracker — not "BREAKING", which is the light scan's
- * unverified alert — and that the summary is machine-written.
+ * (CAPTION_LIMIT visible characters: every variable part is bounded and cut
+ * at a word). Says it is an update to a tracker — not "BREAKING", which is
+ * the light scan's unverified alert — and that the summary is machine-written.
+ *
+ * `eventLive: false` (the event page is not deployed yet) links the tracker
+ * instead of the event page.
  */
-export function formatUpdateMessage(update: HourlyUpdate, tracker: Pick<TrackerLike, 'slug' | 'name' | 'domain' | 'kpis'>): string {
-  const name = tracker.name || tracker.slug;
-  const kpis = (tracker.kpis || []).filter((k) => k?.label && k?.value).slice(0, 3)
-    .map((k) => {
-      // Values and deltas are free text ("23 (Pentagon tally, per Oct 3…)"):
-      // keep the figure, drop the parenthetical, and show a delta only if short.
-      const value = stripNote(k.value!);
-      const delta = k.delta ? stripNote(k.delta) : '';
-      return `${clip(k.label!, 40)}: ${clip(value, 30)}${delta && delta.length <= 12 ? ` (${delta})` : ''}`;
-    });
-  const domainTag = clip((tracker.domain || '').replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, ''), 30);
+export function formatUpdateMessage(
+  update: HourlyUpdate,
+  tracker: Pick<TrackerLike, 'slug' | 'name' | 'shortName' | 'domain' | 'kpis' | 'events'>,
+  opts: { now?: Date; eventLive?: boolean } = {},
+): string {
+  const now = opts.now ?? new Date(update.generatedAt);
+  const found = eventForUpdate(update, tracker);
+  const event = found?.event ?? null;
+  const evUrl = event && opts.eventLive !== false ? eventUrl(tracker.slug, event) : null;
+  const emoji = DOMAIN_EMOJI[tracker.domain ?? ''] ?? DEFAULT_EMOJI;
+  const context: string[] = [];
+  const src = event ? sourceLine(event) : null;
+  if (src) context.push(src);
+  if (event?.status === 'unverified') context.push("Marked unverified: below Watchboard's sourcing bar so far.");
+  const kpis = relevantKpis(`${update.summary} ${event?.title ?? ''}`, tracker, now);
+  for (const k of kpis) context.push(kpiLine(k, now));
   const lines = [
-    `🗂 <b>${escapeHtml(clip(name, 80))}</b> · tracker update`,
+    `${emoji} <b>${escapeHtml(clipAtWord(displayName(tracker), 60))}</b> · tracker update`,
     '',
-    escapeHtml(clip(update.summary, 280)),
+    escapeHtml(clipAtWord(update.summary, SUMMARY_LIMIT)),
     '',
-    ...(kpis.length ? [escapeHtml(`📊 ${kpis.join(' · ')}`), ''] : []),
-    `🔗 <a href="${trackerUrl(tracker.slug)}">Timeline, sources and context on Watchboard</a>`,
+    ...(context.length ? [...context.map(escapeHtml), ''] : []),
+    // URLs as before (raw "&" between UTM parameters, which Telegram accepts):
+    // slugs and event slugs are [a-z0-9-] only, nothing else needs escaping.
+    evUrl
+      ? `<a href="${evUrl}">Event page on Watchboard: sources, tiers and timeline</a>`
+      : `<a href="${trackerUrl(tracker.slug)}">Timeline, sources and context on Watchboard</a>`,
     // E6-01: the one AI label line, linking to the methodology page.
     disclosureLine({ format: 'html' }),
-    '',
-    `#Watchboard${domainTag ? ` #${domainTag}` : ''}`,
   ];
   return lines.join('\n');
+}
+
+/** Whether a page answers 200 (HEAD, redirects followed); any error is "no". */
+export async function pageIsLive(url: string, fetchFn: typeof fetch = fetch): Promise<boolean> {
+  try {
+    const res = await fetchFn(url, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(10_000) });
+    return res.ok;
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -214,6 +638,8 @@ export interface RunDeps {
   now?: () => Date;
   log?: (msg: string) => void;
   sleep?: (ms: number) => Promise<void>;
+  /** Whether a URL is deployed; default: HEAD through fetchFn (see pageIsLive). */
+  isLive?: (url: string) => Promise<boolean>;
 }
 
 /**
@@ -228,6 +654,7 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
     env, loadTrackers, loadSentLog, saveSentLog, alert, fetchFn = fetch,
     now = () => new Date(), log = console.log, sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
   } = deps;
+  const isLive = deps.isLive ?? ((url: string) => pageIsLive(url, fetchFn));
   const token = env.TELEGRAM_BOT_TOKEN ?? '';
   const chatId = env.TELEGRAM_CHANNEL_ID ?? '';
   if (!token || !chatId) {
@@ -246,7 +673,14 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
   const started = now();
   const updates = trackers.flatMap((t) => hourlyUpdatesFor(t, started));
   let sentLog = loadSentLog();
-  const { toSend, capped, alreadySent } = selectUpdates(updates, sentLog, started);
+  const postedRecently = recentlyPosted(sentLog, started);
+  const activity = new Map<string, number>();
+  const priority = (u: HourlyUpdate) => {
+    const t = bySlug.get(u.tracker);
+    if (t && !activity.has(t.slug)) activity.set(t.slug, trackerActivity(t, started));
+    return updatePriority(u, t, started, { postedRecently, activity: activity.get(u.tracker) });
+  };
+  const { toSend, capped, alreadySent } = selectUpdates(updates, sentLog, started, undefined, priority);
   log(`[telegram] ${updates.length} hourly update(s) in the last ${UPDATE_WINDOW_HOURS} h across ${trackers.length} trackers: ` +
     `${alreadySent} already handled, ${toSend.length} to post, ${capped.length} over the cap`);
 
@@ -264,12 +698,20 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
   for (const [i, u] of toSend.entries()) {
     if (i > 0) await sleep(1500);
     const tracker = bySlug.get(u.tracker)!;
-    const text = formatUpdateMessage(u, tracker);
+    // The event page exists only once the deploy after this scan has finished
+    // (a few minutes, sometimes more): link it only when it answers, else the
+    // tracker page, which is always there.
+    const found = eventForUpdate(u, tracker);
+    const evUrl = found ? eventUrl(tracker.slug, found.event) : null;
+    const eventLive = evUrl ? await isLive(evUrl) : false;
+    if (evUrl && !eventLive) log(`[telegram] event page not deployed yet for ${u.tracker} (${found!.event.id}) — linking the tracker`);
+    const text = formatUpdateMessage(u, tracker, { now: started, eventLive });
     const outcome = await sendUpdate({ token, chatId, text, photoUrl: trackerImageUrl(u.tracker), fetchFn });
     const sentAt = now().toISOString();
     if (outcome.status === 'sent') {
       record({ key: u.key, status: 'sent', telegramMessageId: outcome.messageId, sentAt });
-      log(`[telegram] ✓ ${u.tracker} posted (message ${outcome.messageId}${outcome.viaPhoto ? ', with card' : ', text only'})`);
+      log(`[telegram] ✓ ${u.tracker} posted (message ${outcome.messageId}${outcome.viaPhoto ? ', with card' : ', text only'}` +
+        `${eventLive ? `, event ${found!.how}` : ', tracker link'}, priority ${priority(u)})`);
     } else if (outcome.status === 'unknown') {
       failures++;
       record({ key: u.key, status: 'unknown', telegramMessageId: null, sentAt, reason: outcome.reason });

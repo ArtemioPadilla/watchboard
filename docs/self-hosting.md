@@ -101,6 +101,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `ELEVENLABS_VOICE_EN` | CI scripts | `scripts/narrate-elevenlabs.ts` |
 | `ELEVENLABS_VOICE_ES` | CI scripts | `scripts/narrate-elevenlabs.ts` |
 | `ELIGIBLE_SLUGS` | CI scripts | `scripts/generate-review-manifest.ts` |
+| `ENTRY_DATA` | CI scripts | `scripts/ci/write-breaking-digest.ts` |
 | `EVENT_ISSUE` | CI scripts | `scripts/story-queue.ts` |
 | `FRESHNESS_CADENCE_FACTOR` | CI scripts | `scripts/check-data-freshness.ts` |
 | `FRESHNESS_GLOBAL_STALE_DAYS` | CI scripts | `scripts/check-data-freshness.ts` |
@@ -140,11 +141,12 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `SITE` | site build | `src/layouts/BaseLayout.astro`, `src/pages/[tracker]/events/[...slug].astro`, `src/pages/briefing/[date].astro`, `src/pages/briefing/index.astro` |
 | `SKIP_FETCH` | video render | `video/render.ts` |
 | `STAMP_TODAY` | CI scripts | `scripts/stamp-provenance.ts` |
+| `STRUCTURED_OUTPUT` | CI scripts | `scripts/ci/write-breaking-digest.ts` |
 | `TELEGRAM_ALERT_CHAT_ID` | CI scripts | `scripts/notify-social-proposals.ts`, `scripts/telegram-channel.ts` |
 | `TELEGRAM_BOT_TOKEN` | CI scripts | `scripts/metrics/audience.ts`, `scripts/notify-social-proposals.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts` |
 | `TELEGRAM_CHANNEL_ID` | CI scripts | `scripts/metrics/audience.ts`, `scripts/notify-social-proposals.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts` |
 | `TRACKER_DRAFTS_PER_WEEK` | CI scripts | `scripts/story-queue.ts` |
-| `TRACKER_SLUG` | CI scripts | `scripts/update-data.ts` |
+| `TRACKER_SLUG` | CI scripts | `scripts/ci/write-breaking-digest.ts`, `scripts/update-data.ts` |
 | `TRAFFIC_TOKEN` | CI scripts | `scripts/metrics/audience.ts` |
 | `TRIAGE_MODEL` | CI scripts | `scripts/record-heavy-triage.ts` |
 | `UPDATE_SECTIONS` | CI scripts | `scripts/update-data.ts` |

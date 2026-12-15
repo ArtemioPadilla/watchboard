@@ -332,6 +332,8 @@ export const DigestEntrySchema = z.object({
   sectionsUpdated: z.array(z.string()).optional(),
   source: z.enum(['daily', 'breaking', 'seed', 'freshness']).optional().default('daily'),
   provenance: ProvenanceSchema.optional(),
+  /** Events the update wrote (breaking digests since 2026-12); the Telegram post links the first one's page. */
+  eventIds: z.array(z.string()).optional(),
 });
 
 // ── Ingestion Metrics ──
