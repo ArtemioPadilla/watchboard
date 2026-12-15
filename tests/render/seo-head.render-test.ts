@@ -51,6 +51,26 @@ describe('BaseLayout SEO head', () => {
     expect(hreflangs(html)).toEqual({});
   });
 
+  it('emits ONE og:image: the page card when given, the tracker card otherwise', async () => {
+    const metas = (html: string, attr: string) =>
+      [...html.matchAll(new RegExp(`<meta[^>]+${attr}[^>]*content="([^"]+)"`, 'g'))].map((m) => m[1]);
+    const card = `${SITE}/og/iran-conflict/2026-03-01-some-event.png`;
+    const ev = await layoutAt('/iran-conflict/events/2026-03-01-some-event/', { trackerSlug: 'iran-conflict', ogImage: card, ogType: 'article' });
+    expect(metas(ev, 'property="og:image"')).toEqual([card]);
+    expect(metas(ev, 'name="twitter:image"')).toEqual([card]);
+    expect(metas(ev, 'property="og:type"')).toEqual(['article']);
+    const dash = await layoutAt('/iran-conflict/', { trackerSlug: 'iran-conflict' });
+    expect(metas(dash, 'property="og:image"')).toEqual([`${SITE}/og/iran-conflict.png`]);
+    expect(metas(dash, 'property="og:type"')).toEqual(['website']);
+  });
+
+  it('the event page passes its card to the layout instead of adding a second og:image', async () => {
+    const { readFileSync } = await import('node:fs');
+    const src = readFileSync('src/pages/[tracker]/events/[...slug].astro', 'utf8');
+    expect(src).toMatch(/<BaseLayout[^>]*ogImage=\{ogImageUrl\}[^>]*ogType="article"/);
+    expect(src).not.toMatch(/<meta[^>]+(og:image|twitter:image|og:type)/);
+  });
+
   it('puts the brand in the document title', async () => {
     expect(title(await layoutAt('/iran-conflict/'))).toBe('Iran — Intel Dashboard | Watchboard');
   });
