@@ -101,9 +101,16 @@ describe('daily metrics (O-01, AUD-03)', () => {
     expect(step(wf, 'Archive GitHub traffic')).toContain('TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}');
   });
 
-  it('has history for git log -S and permission to read deploy runs', () => {
+  it('has history for git log -S and permission to read and dispatch deploy runs', () => {
     expect(wf).toContain('--shallow-since');
-    expect(wf).toMatch(/actions: read/);
+    expect(wf).toMatch(/actions: write/);
+  });
+  it('dispatches deploy.yml after a metrics commit, so /metrics/ shows the day (the site serves the deployed copy)', () => {
+    order(wf, ['Commit metrics', 'Deploy so /metrics/ shows today\'s numbers', 'Weekly social summary']);
+    expect(step(wf, 'Commit metrics')).toContain('echo "committed=true" >> "$GITHUB_OUTPUT"');
+    const deploy = step(wf, "Deploy so /metrics/ shows today's numbers");
+    expect(deploy).toContain("steps.commit.outputs.committed == 'true'");
+    expect(deploy).toContain('gh workflow run deploy.yml');
   });
   it('measures social engagement after audience.json exists and commits it', () => {
     order(wf, ['Audience series', 'Social engagement by kind of post', 'Commit metrics', 'Weekly social summary', 'Fail if a configured collector failed']);
