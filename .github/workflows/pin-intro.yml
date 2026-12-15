@@ -1,0 +1,62 @@
+name: Pin intro posts
+
+# Posts and pins a short intro on the public channels: what Watchboard is,
+# what source tiers 1-4 mean, that summaries are AI-written from cited
+# sources, and the methodology link. English: Telegram TELEGRAM_CHANNEL_ID and
+# Bluesky BLUESKY_HANDLE; Spanish: TELEGRAM_CHANNEL_ID_ES and BLUESKY_HANDLE_ES,
+# skipped with a warning until those secrets exist. Never the private ops
+# chat: TELEGRAM_ALERT_CHAT_ID is passed only so the script can refuse it.
+#
+# The texts are in src/data/intro-posts.json. Idempotent: a channel whose
+# pinned post already has the text is left alone. Run with dry_run=true first
+# (reads what is pinned, posts nothing), then dry_run=false.
+#
+# Manual dispatch only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: read what is pinned and report, post nothing'
+        required: false
+        default: true
+        type: boolean
+
+concurrency:
+  group: pin-intro
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Post and pin the intros
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_CHANNEL_ID_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES }}
+          # Read only to refuse it as a destination.
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_PASSWORD: ${{ secrets.BLUESKY_PASSWORD }}
+          BLUESKY_HANDLE_ES: ${{ secrets.BLUESKY_HANDLE_ES }}
+          BLUESKY_PASSWORD_ES: ${{ secrets.BLUESKY_PASSWORD_ES }}
+          # Inputs reach the shell through env, never `${{ }}` in `run:` (S-03).
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "false" ]; then
+            npx tsx scripts/pin-intro.ts
+          else
+            npx tsx scripts/pin-intro.ts --dry-run
+          fi

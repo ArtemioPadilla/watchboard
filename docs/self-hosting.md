@@ -114,7 +114,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `GITHUB_OUTPUT` | CI scripts, video render | `scripts/check-data-freshness.ts`, `scripts/ci/freezer.ts`, `scripts/ci/parse-triage-plan.ts`, `scripts/ci/prune-candidates.ts`, `scripts/decider/prefilter.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/record-heavy-triage.ts`, `scripts/self-review-pick.ts`, `scripts/story-queue.ts`, `scripts/translate/cli.ts`, `scripts/translation-run.ts`, `video/src/resolve-cut.ts` |
 | `GITHUB_REPOSITORY` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts`, `scripts/notify-social-proposals.ts`, `scripts/story-queue.ts`, `scripts/tally-tracker-votes.ts` |
 | `GITHUB_RUN_ID` | CI scripts | `scripts/story-queue.ts` |
-| `GITHUB_STEP_SUMMARY` | CI scripts, video render | `scripts/check-data-freshness.ts`, `scripts/check-media-fingerprints.ts`, `scripts/check-video-destinations.ts`, `scripts/ci/kv-newsletter-audit.ts`, `scripts/ci/prune-candidates.ts`, `scripts/ci/publish-alerts.ts`, `scripts/decider-shadow.ts`, `scripts/decider/prefilter.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/newsletter/send.ts`, `scripts/notify-social-proposals.ts`, `scripts/self-review-file.ts`, `scripts/self-review-notify.ts`, `scripts/story-queue.ts`, `scripts/translate/cli.ts`, `scripts/translation-run.ts`, `video/src/resolve-cut.ts` |
+| `GITHUB_STEP_SUMMARY` | CI scripts, video render | `scripts/check-data-freshness.ts`, `scripts/check-media-fingerprints.ts`, `scripts/check-video-destinations.ts`, `scripts/ci/kv-newsletter-audit.ts`, `scripts/ci/prune-candidates.ts`, `scripts/ci/publish-alerts.ts`, `scripts/decider-shadow.ts`, `scripts/decider/prefilter.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/newsletter/send.ts`, `scripts/notify-social-proposals.ts`, `scripts/pin-intro.ts`, `scripts/self-review-file.ts`, `scripts/self-review-notify.ts`, `scripts/story-queue.ts`, `scripts/translate/cli.ts`, `scripts/translation-run.ts`, `video/src/resolve-cut.ts` |
 | `GITHUB_TOKEN` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts`, `scripts/tally-tracker-votes.ts` |
 | `GRADUATES_OUT` | CI scripts | `scripts/tally-tracker-votes.ts` |
 | `MAX_BACKFILL_GAPS` | CI scripts | `scripts/backfill-gaps.ts` |
@@ -138,6 +138,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `RADIO_TOWERS_ACCEPT_DROP` | CI scripts | `scripts/geo/refresh-layers.ts` |
 | `RESEND_API_KEY` | CI scripts | `scripts/newsletter/send.ts` |
 | `REVIEW_WINDOW_MAX_DAYS` | CI scripts | `scripts/generate-review-manifest.ts` |
+| `SCHEDULER_HEALTH_URL` | CI scripts | `scripts/metrics/delivery-canary.ts` |
 | `SCOUT_OUTPUT_FILE` | CI scripts | `scripts/story-queue.ts` |
 | `SENDER` | CI scripts | `scripts/story-queue.ts` |
 | `SHOCK_FILE` | CI scripts | `scripts/story-queue.ts` |
@@ -147,7 +148,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `STAMP_TODAY` | CI scripts | `scripts/stamp-provenance.ts` |
 | `STRUCTURED_OUTPUT` | CI scripts | `scripts/ci/write-breaking-digest.ts` |
 | `TELEGRAM_ALERT_CHAT_ID` | CI scripts | `scripts/notify-social-proposals.ts`, `scripts/telegram-channel.ts` |
-| `TELEGRAM_BOT_TOKEN` | CI scripts | `scripts/metrics/audience.ts`, `scripts/notify-social-proposals.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts` |
+| `TELEGRAM_BOT_TOKEN` | CI scripts | `scripts/metrics/audience.ts`, `scripts/notify-social-proposals.ts`, `scripts/pin-intro.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts` |
 | `TELEGRAM_CHANNEL_ID` | CI scripts | `scripts/metrics/audience.ts`, `scripts/notify-social-proposals.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts` |
 | `TELEGRAM_CHANNEL_ID_ES` | CI scripts | `scripts/telegram-channel.ts` |
 | `TRACKER_DRAFTS_PER_WEEK` | CI scripts | `scripts/story-queue.ts` |

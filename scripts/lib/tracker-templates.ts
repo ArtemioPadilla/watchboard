@@ -293,7 +293,7 @@ export function renderTemplateBrief(t: TrackerTemplate, slug: string): string {
     'Edit tracker.json in place; do not recreate it or the data files.',
     'KEEP as they are: slug, status, startDate, template, sections, navSections, militaryTabs, map.categories, eventTypes,',
     'ai.enabledSections, ai.updateIntervalDays, ai.updatePolicy, ai.backfillTargets. You may add one map category if the story needs it,',
-    'and add tags, eraLabel, state, city or geoPath when they apply.',
+    'and add eraLabel, state, city or geoPath when they apply.',
     '',
     'FILL each of these (the workflow refuses the tracker while any still holds the template value or a "FILL:" placeholder):',
     ...t.fill.map(f => `- ${f.path}: ${f.hint}`),

@@ -16,10 +16,15 @@ name: Telegram Channel Notifications
 # public/_hourly/today-updates.json, which only the disabled X steps of
 # hourly-scan.yml wrote, so this ran green 74 times from 9 Aug without
 # sending anything (review 2026-12, P-12).
+#
+# Also after every deploy (2026-12-15): an update whose event page was not
+# deployed yet went out at once with the tracker link; the run after "Build
+# and Deploy to GitHub Pages" edits that message to the event page
+# (scripts/lib/telegram-updates.ts, `linkEdit`). Editing never posts again.
 on:
-  # zizmor: dangerous-triggers reviewed (S-03): the only upstream, "Hourly Breaking News Scan", runs on schedule and workflow_dispatch in this repo, never on fork pull requests, so the triggering run is not attacker-controlled.
+  # zizmor: dangerous-triggers reviewed (S-03): the upstreams, "Hourly Breaking News Scan" (schedule, workflow_dispatch) and "Build and Deploy to GitHub Pages" (push to main, schedule, workflow_dispatch, workflow_run of the nightly), never run on fork pull requests in this repo, so the triggering run is not attacker-controlled.
   workflow_run:  # zizmor: ignore[dangerous-triggers]
-    workflows: ["Hourly Breaking News Scan"]
+    workflows: ["Hourly Breaking News Scan", "Build and Deploy to GitHub Pages"]
     types:
       - completed
   # Hourly commits pushed with GITHUB_TOKEN do not trigger `push`; this catches

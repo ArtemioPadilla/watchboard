@@ -57,7 +57,7 @@ const brief = () => readFileSync(join(root, 'brief.md'), 'utf8');
 /** Fill the topic-specific fields the way the create agent is asked to. */
 function fillIn(slug: string) {
   const c = readCfg(slug);
-  Object.assign(c, { name: 'Oaxaca Earthquake 2026', shortName: 'Oaxaca Quake', description: 'M7.4 earthquake in Oaxaca.', region: 'north-america', country: 'MX' });
+  Object.assign(c, { name: 'Oaxaca Earthquake 2026', shortName: 'Oaxaca Quake', description: 'M7.4 earthquake in Oaxaca.', tags: ['Oaxaca', 'earthquake'], region: 'north-america', country: 'MX' });
   c.map.bounds = { lonMin: -98.6, lonMax: -93.8, latMin: 15.6, latMax: 18.7 };
   c.map.center = { lon: -96.7, lat: 17.1 };
   c.globe.cameraPresets = { overview: { lon: -96.7, lat: 17.1, alt: 600000, pitch: -90, heading: 0, label: 'Oaxaca' } };
@@ -131,6 +131,17 @@ describe('draft-tracker.ts mark / approve with a template', () => {
   });
 
   it('approve refuses a draft that still holds placeholders, and leaves it a draft', () => {
+    expect(runDraft(['approve', slug], deps())).toBe(1);
+    expect(readCfg(slug).status).toBe('draft');
+  });
+
+  it('mark and approve refuse a tracker without tags (the light scan cannot route news to it)', () => {
+    fillIn(slug);
+    const c = readCfg(slug);
+    delete c.tags;
+    writeFileSync(cfgPath(slug), JSON.stringify(c));
+    expect(runDraft(['mark', slug], deps())).toBe(1);
+    expect(logs.join('\n')).toMatch(/::error::.*tags/);
     expect(runDraft(['approve', slug], deps())).toBe(1);
     expect(readCfg(slug).status).toBe('draft');
   });

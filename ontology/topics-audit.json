@@ -2859,7 +2859,7 @@
     }
   },
   "tags": {
-    "summary": {"distinct":699,"spellings":729,"uses":921,"mapped":514,"geography":96,"entity":35,"catch-all":1,"singleton":53,"unmapped":0},
+    "summary": {"distinct":707,"spellings":738,"uses":929,"mapped":515,"geography":96,"entity":40,"catch-all":1,"singleton":55,"unmapped":0},
     "mapping": {
       "1968": {"forms":["1968"],"trackers":["tlatelolco-1968"],"rule":"mapped","topics":["mass-atrocities"]},
       "1973-coup": {"forms":["1973 coup"],"trackers":["chile-allende-pinochet"],"rule":"mapped","topics":["coups"]},
@@ -2932,10 +2932,12 @@
       "babylon": {"forms":["babylon"],"trackers":["iraq"],"rule":"mapped","topics":["ancient-history"]},
       "bad-bunny": {"forms":["Bad Bunny"],"trackers":["bad-bunny"],"rule":"entity"},
       "baltic-states": {"forms":["baltic-states"],"trackers":["nato-airspace-incursions"],"rule":"geography"},
+      "baric": {"forms":["Baric","Barič"],"trackers":["serbia-explosives-factory-blast"],"rule":"entity"},
       "basing-agreements": {"forms":["basing-agreements"],"trackers":["shield-of-the-americas"],"rule":"mapped","topics":["military-alliances"]},
       "battery": {"forms":["battery"],"trackers":["battery-revolution"],"rule":"mapped","topics":["clean-energy"]},
       "bay-of-pigs": {"forms":["Bay of Pigs"],"trackers":["cuba-crises"],"rule":"mapped","topics":["foreign-intervention","cold-war"]},
       "beirut": {"forms":["beirut"],"trackers":["lebanon-war-2026"],"rule":"singleton"},
+      "belgrade": {"forms":["Belgrade"],"trackers":["serbia-explosives-factory-blast"],"rule":"entity"},
       "bell-theorem": {"forms":["Bell theorem"],"trackers":["quantum-theory"],"rule":"mapped","topics":["physics"]},
       "belt-and-road": {"forms":["belt-and-road"],"trackers":["china"],"rule":"mapped","topics":["geopolitics","trade"]},
       "benghazi": {"forms":["benghazi"],"trackers":["libya-conflict"],"rule":"singleton"},
@@ -3057,6 +3059,7 @@
       "de-dollarization": {"forms":["de-dollarization"],"trackers":["brics"],"rule":"mapped","topics":["geopolitics","inflation-money"]},
       "decolonization": {"forms":["decolonization"],"trackers":["south-africa"],"rule":"mapped","topics":["self-determination","colonialism"]},
       "deepseek": {"forms":["DeepSeek"],"trackers":["china-tech-revolution"],"rule":"mapped","topics":["artificial-intelligence"]},
+      "defence-factory": {"forms":["defence factory"],"trackers":["serbia-explosives-factory-blast"],"rule":"singleton"},
       "defense-pact": {"forms":["defense-pact"],"trackers":["mecca-defense-pact"],"rule":"mapped","topics":["military-alliances"]},
       "democracy": {
         "forms": ["democracy"],
@@ -3172,6 +3175,8 @@
         "topics": ["displacement","disaster-response"]
       },
       "excess-mortality": {"forms":["excess mortality"],"trackers":["covid-pandemic","europe-climate-crisis-2026"],"rule":"mapped","topics":["public-health"]},
+      "explosion": {"forms":["explosion"],"trackers":["serbia-explosives-factory-blast"],"rule":"mapped","topics":["industrial-accidents"]},
+      "explosives-plant": {"forms":["explosives plant"],"trackers":["serbia-explosives-factory-blast"],"rule":"singleton"},
       "falcon-9": {"forms":["Falcon 9"],"trackers":["spacex-history"],"rule":"mapped","topics":["space"]},
       "famine": {"forms":["famine"],"trackers":["horn-of-africa-drought","sudan-conflict"],"rule":"mapped","topics":["food-security"]},
       "fano": {"forms":["Fano"],"trackers":["ethiopia-conflict"],"rule":"mapped","topics":["civil-war"]},
@@ -3591,6 +3596,8 @@
         "rule": "mapped",
         "topics": ["protest-movements"]
       },
+      "prva-iskra": {"forms":["Prva Iskra"],"trackers":["serbia-explosives-factory-blast"],"rule":"entity"},
+      "prva-iskra-namenska": {"forms":["Prva Iskra-Namenska"],"trackers":["serbia-explosives-factory-blast"],"rule":"entity"},
       "pti": {"forms":["pti"],"trackers":["pakistan-kp-emergency-2026"],"rule":"mapped","topics":["political-parties"]},
       "public-health": {
         "forms": ["public-health"],
@@ -3658,6 +3665,7 @@
       "sedena": {"forms":["SEDENA"],"trackers":["calderon-presidency"],"rule":"entity"},
       "semiconductors": {"forms":["semiconductors"],"trackers":["china-tech-revolution"],"rule":"mapped","topics":["technology"]},
       "september-11": {"forms":["september-11"],"trackers":["september-11"],"rule":"mapped","topics":["terrorism"]},
+      "serbia": {"forms":["Serbia"],"trackers":["serbia-explosives-factory-blast"],"rule":"entity"},
       "sheinbaum": {"forms":["Sheinbaum"],"trackers":["sheinbaum-presidency"],"rule":"mapped","topics":["executive-power"]},
       "shining-path": {"forms":["shining-path"],"trackers":["peru"],"rule":"mapped","topics":["civil-war"]},
       "shipping": {"forms":["shipping"],"trackers":["hormuz-food-security-crisis"],"rule":"mapped","topics":["maritime-security","trade"]},

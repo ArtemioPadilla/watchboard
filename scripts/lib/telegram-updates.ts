@@ -33,6 +33,19 @@
  * a Spanish post), the /es/ tracker page or the English event page marked
  * "(en inglés)". Own sent log and the same caps. The English channel never
  * gets Spanish, and the Spanish one never gets English.
+ *
+ * Alert and confirmation together (2026-12-15): when the light scan alerted
+ * the same story in the same channel within ALERT_REPLY_WINDOW_HOURS, the
+ * update is sent as a reply to that alert (alertForUpdate: the alerted URL
+ * among the event's sources, else a strict topic match; no match rather than
+ * a wrong one). The alert ids are READ from public/_hourly/state.json, whose
+ * only writer is the light scan.
+ *
+ * Event link after the deploy (2026-12-15): the update goes out at once, with
+ * the tracker link when the event page is not deployed yet, and remembers the
+ * event link (`linkEdit`). A later run — telegram-notify.yml also runs when
+ * the deploy finishes — edits that message to the event link once the page
+ * answers, within LINK_EDIT_WINDOW_MINUTES. An edit never posts anything new.
  */
 import { classifyTelegramResponse, type TelegramOutcome } from './telegram-video.js';
 import { clipAtWord } from './breaking-digest.js';
@@ -44,6 +57,8 @@ import { eventToSlug } from '../../src/lib/event-slug.js';
 import {
   TIER_WORD_ES, esShortDate, spanishChannels, spanishTelegramProblem, missingSpanishWarning, spanishTrackerUrl,
 } from './spanish-channels.js';
+import { topicKeyOf } from './topic-key.js';
+import { normalizeUrl, isStandingPage } from './event-lint.js';
 
 export const BASE_URL = 'https://watchboard.dev';
 /** Pipelines whose breaking digests are hourly tracker updates. */
@@ -145,9 +160,29 @@ export interface SentEntry {
   telegramMessageId?: number | null;
   sentAt: string;
   reason?: string;
+  /** The light-scan alert this update was sent as a reply to (its message id). */
+  replyTo?: number;
+  /** Set while the post links the tracker and its event page is not live yet. */
+  linkEdit?: LinkEdit;
+  /** When the post was edited to the event link. */
+  linkEditedAt?: string;
+  /** Why the event link was not edited in (expired, rejected). */
+  linkEditSkipped?: string;
 }
 
 export interface SentLog { entries: SentEntry[] }
+
+/** A pending edit of a sent post from the tracker link to the event page. */
+export interface LinkEdit {
+  /** The event page to link once it answers 200. */
+  eventUrl: string;
+  /** The whole message as it should read then (same formatter, eventLive). */
+  text: string;
+  /** Sent as a photo caption (editMessageCaption) or as text (editMessageText). */
+  viaPhoto: boolean;
+  /** Give up after this time (ISO): the tracker link then stays. */
+  until: string;
+}
 
 export const updateKey = (tracker: string, generatedAt: string) => `hourly::${tracker}::${generatedAt}`;
 
@@ -370,6 +405,89 @@ export function sourceTier(s: EventSourceLike): number | null {
 export function bestTier(e: EventLike): number | null {
   const tiers = (e.sources ?? []).map(sourceTier).filter((x): x is number => x !== null);
   return tiers.length ? Math.min(...tiers) : null;
+}
+
+// ── Which light-scan alert an update confirms ──────────────────────────────
+
+/** An entry of public/_hourly/state.json `alerted` (scripts/hourly-types.ts AlertedEntry). */
+export interface AlertLike {
+  tracker?: string;
+  topicKey?: string;
+  ts?: string;
+  lang?: 'es';
+  url?: string;
+  telegramMessageId?: number;
+  uncertain?: boolean;
+}
+
+/** An alert this much older or newer than the update is another story's. */
+export const ALERT_REPLY_WINDOW_HOURS = 48;
+/** Topic match: at least this many of the alert's words in the update… */
+export const ALERT_TOPIC_MIN_SHARED = 3;
+/** …and at least this share of the alert's words (tracker name words left out). */
+export const ALERT_TOPIC_MIN_SHARE = 0.5;
+
+export interface AlertReply {
+  messageId: number;
+  /** `url`: the alerted article is one of the event's sources; `topic`: headline words. */
+  how: 'url' | 'topic';
+}
+
+const keyWords = (key: string | undefined) => new Set((key ?? '').split(' ').filter(Boolean));
+
+/**
+ * The light-scan alert of the same story in the same channel, to answer.
+ *
+ * Candidates: alerts of the same tracker and channel language, with a
+ * Telegram message id, sent no later than now and within
+ * ALERT_REPLY_WINDOW_HOURS of the update. First by URL: the alerted article
+ * is among the sources of the event the update is about (live blogs and
+ * standing pages excluded; they back many stories). Else by topic: the
+ * alert's topic key (scripts/lib/topic-key.ts), minus the tracker's own name,
+ * shares at least ALERT_TOPIC_MIN_SHARED words and ALERT_TOPIC_MIN_SHARE of
+ * its words with the update's summary and event title — and only one alert
+ * qualifies. Anything less certain is no reply: a confirmation under the
+ * wrong alert is worse than a confirmation on its own.
+ */
+export function alertForUpdate(
+  u: HourlyUpdate,
+  t: Pick<TrackerLike, 'slug' | 'name' | 'shortName' | 'events'>,
+  alerts: readonly AlertLike[],
+  lang: ChannelLang,
+  now: Date,
+): AlertReply | null {
+  const updatedAt = Date.parse(u.generatedAt);
+  if (!Number.isFinite(updatedAt)) return null;
+  const windowMs = ALERT_REPLY_WINDOW_HOURS * 3_600_000;
+  const eligible = alerts.filter((a) => {
+    if (!a || a.tracker !== u.tracker || (a.lang ?? 'en') !== lang) return false;
+    if (typeof a.telegramMessageId !== 'number' || !Number.isInteger(a.telegramMessageId) || a.telegramMessageId <= 0) return false;
+    const ts = Date.parse(a.ts ?? '');
+    return Number.isFinite(ts) && ts <= now.getTime() && Math.abs(updatedAt - ts) <= windowMs;
+  }).sort((a, b) => (b.ts ?? '').localeCompare(a.ts ?? ''));
+  if (!eligible.length) return null;
+
+  const event = eventForUpdate(u, t)?.event ?? null;
+  const sourceUrls = new Set((event?.sources ?? [])
+    .map((s) => normalizeUrl(s?.url))
+    .filter((n): n is string => !!n && !isStandingPage(n)));
+  const byUrl = eligible.find((a) => {
+    const n = normalizeUrl(a.url);
+    return !!n && sourceUrls.has(n);
+  });
+  if (byUrl) return { messageId: byUrl.telegramMessageId!, how: 'url' };
+
+  const own = keyWords(topicKeyOf([t.slug.replace(/-/g, ' '), t.name ?? '', t.shortName ?? ''].join(' ')));
+  const story = keyWords(topicKeyOf([u.summary, lang === 'es' ? u.summaryEs ?? '' : '', event?.title ?? ''].join(' ')));
+  const hits = eligible.filter((a) => {
+    const key = [...keyWords(a.topicKey)].filter((w) => !own.has(w));
+    if (!key.length) return false;
+    const shared = key.filter((w) => story.has(w)).length;
+    return shared >= ALERT_TOPIC_MIN_SHARED && shared / key.length >= ALERT_TOPIC_MIN_SHARE;
+  });
+  const ids = new Set(hits.map((a) => a.telegramMessageId));
+  if (ids.size !== 1) return null;
+  return { messageId: hits[0].telegramMessageId!, how: 'topic' };
 }
 
 // ── Which KPIs belong in the post ──────────────────────────────────────────
@@ -676,14 +794,18 @@ export async function pageIsLive(url: string, fetchFn: typeof fetch = fetch): Pr
  */
 export async function sendUpdate(opts: {
   token: string; chatId: string; text: string; photoUrl?: string; fetchFn?: typeof fetch;
+  /** Send as a reply to this message (the light-scan alert of the same story). */
+  replyTo?: number;
 }): Promise<TelegramOutcome & { viaPhoto?: boolean }> {
-  const { token, chatId, text, photoUrl, fetchFn = fetch } = opts;
+  const { token, chatId, text, photoUrl, fetchFn = fetch, replyTo } = opts;
+  // allow_sending_without_reply: a deleted alert must not cost the update.
+  const reply = typeof replyTo === 'number' ? { reply_parameters: { message_id: replyTo, allow_sending_without_reply: true } } : {};
   const call = async (method: string, body: Record<string, unknown>): Promise<TelegramOutcome> => {
     try {
       const res = await fetchFn(`https://api.telegram.org/bot${token}/${method}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: chatId, parse_mode: 'HTML', ...body }),
+        body: JSON.stringify({ chat_id: chatId, parse_mode: 'HTML', ...reply, ...body }),
         signal: AbortSignal.timeout(30_000),
       });
       return classifyTelegramResponse(res.status, await res.json().catch(() => null));
@@ -696,6 +818,39 @@ export async function sendUpdate(opts: {
     if (photo.status !== 'rejected') return { ...photo, viaPhoto: true };
   }
   return call('sendMessage', { text });
+}
+
+/** How long after a post its tracker link may still be edited to the event page. */
+export const LINK_EDIT_WINDOW_MINUTES = 180;
+
+export type EditOutcome = { status: 'edited' } | { status: 'rejected'; httpStatus: number; description: string } | { status: 'unknown'; reason: string };
+
+/**
+ * Edits a sent update in place (editMessageCaption for a photo post,
+ * editMessageText otherwise). "message is not modified" counts as edited: an
+ * earlier attempt went through. Never sends a new message.
+ */
+export async function editUpdate(opts: {
+  token: string; chatId: string; messageId: number; text: string; viaPhoto: boolean; fetchFn?: typeof fetch;
+}): Promise<EditOutcome> {
+  const { token, chatId, messageId, text, viaPhoto, fetchFn = fetch } = opts;
+  const method = viaPhoto ? 'editMessageCaption' : 'editMessageText';
+  try {
+    const res = await fetchFn(`https://api.telegram.org/bot${token}/${method}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, message_id: messageId, parse_mode: 'HTML', ...(viaPhoto ? { caption: text } : { text }) }),
+      signal: AbortSignal.timeout(30_000),
+    });
+    const body = await res.json().catch(() => null) as { ok?: boolean; description?: string } | null;
+    const description = typeof body?.description === 'string' ? body.description : '';
+    if (res.ok && body?.ok === true) return { status: 'edited' };
+    if (res.status === 400 && /message is not modified/i.test(description)) return { status: 'edited' };
+    if (res.status >= 400 && res.status < 500) return { status: 'rejected', httpStatus: res.status, description };
+    return { status: 'unknown', reason: `HTTP ${res.status}` };
+  } catch (err) {
+    return { status: 'unknown', reason: String(err) };
+  }
 }
 
 export function pruneSentLog(log: SentLog, now: Date): SentLog {
@@ -722,6 +877,8 @@ export interface RunDeps {
    * its own sent log, passed in by the caller.
    */
   lang?: ChannelLang;
+  /** The light scan's `alerted` entries (state.json, read only); none → no replies. */
+  loadAlerts?: () => readonly AlertLike[];
 }
 
 /**
@@ -770,13 +927,45 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
     }
   }
 
+  let sentLog = loadSentLog();
+  const save = () => saveSentLog(pruneSentLog(sentLog, now()));
+
+  // First, posts of earlier runs that still link the tracker: edit them to
+  // the event page once it is deployed (telegram-notify also runs when the
+  // deploy finishes). An edit is idempotent, so an unknown outcome is retried.
+  for (const e of sentLog.entries) {
+    const pending = e.linkEdit;
+    if (!pending) continue;
+    if (now().toISOString() > pending.until || typeof e.telegramMessageId !== 'number') {
+      delete e.linkEdit;
+      e.linkEditSkipped = 'event page not live within the edit window';
+      save();
+      log(`${tag} event page of ${e.key} not live within ${LINK_EDIT_WINDOW_MINUTES} min — the post keeps the tracker link`);
+      continue;
+    }
+    if (!(await isLive(pending.eventUrl))) continue;
+    const edit = await editUpdate({ token, chatId, messageId: e.telegramMessageId, text: pending.text, viaPhoto: pending.viaPhoto, fetchFn });
+    if (edit.status === 'edited') {
+      delete e.linkEdit;
+      e.linkEditedAt = now().toISOString();
+      save();
+      log(`${tag} ✓ ${e.key}: message ${e.telegramMessageId} now links the event page`);
+    } else if (edit.status === 'rejected') {
+      delete e.linkEdit;
+      e.linkEditSkipped = `edit rejected (HTTP ${edit.httpStatus}${edit.description ? `: ${edit.description}` : ''})`;
+      save();
+      log(`::warning::${tag} could not edit ${e.key} to the event link (HTTP ${edit.httpStatus} ${edit.description}) — it keeps the tracker link`);
+    } else {
+      log(`::warning::${tag} edit of ${e.key} has an unknown outcome (${edit.reason}) — retried on the next run`);
+    }
+  }
+
   const trackers = loadTrackers();
   const bySlug = new Map(trackers.map((t) => [t.slug, t]));
   const started = now();
   // The Spanish channel posts only what has a Spanish summary: no
   // translation of ours, no English text.
   const updates = trackers.flatMap((t) => hourlyUpdatesFor(t, started)).filter((u) => lang === 'en' || !!u.summaryEs);
-  let sentLog = loadSentLog();
   const postedRecently = recentlyPosted(sentLog, started);
   const activity = new Map<string, number>();
   const priority = (u: HourlyUpdate) => {
@@ -790,8 +979,15 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
 
   const record = (entry: SentEntry) => {
     sentLog = { entries: [...sentLog.entries, entry] };
-    saveSentLog(pruneSentLog(sentLog, now()));
+    save();
   };
+  // Alerts are read once per run; an unreadable state.json means no replies.
+  let alerts: readonly AlertLike[] = [];
+  try {
+    alerts = deps.loadAlerts?.() ?? [];
+  } catch (err) {
+    log(`::warning::${tag} could not read the light scan's alerts (${String(err)}) — updates are posted without replying to them`);
+  }
 
   for (const u of capped) {
     record({ key: u.key, status: 'capped', sentAt: now().toISOString(), reason: 'per-run or daily cap' });
@@ -809,15 +1005,28 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
     const evUrl = found ? eventUrl(tracker.slug, found.event, lang) : null;
     const eventLive = evUrl ? await isLive(evUrl) : false;
     if (evUrl && !eventLive) log(`${tag} event page not deployed yet for ${u.tracker} (${found!.event.id}) — linking the tracker`);
-    const text = lang === 'es'
-      ? formatUpdateMessageEs(u, tracker, { now: started, eventLive })
-      : formatUpdateMessage(u, tracker, { now: started, eventLive });
-    const outcome = await sendUpdate({ token, chatId, text, photoUrl: trackerImageUrl(u.tracker), fetchFn });
+    const format = lang === 'es' ? formatUpdateMessageEs : formatUpdateMessage;
+    const text = format(u, tracker, { now: started, eventLive });
+    const reply = alertForUpdate(u, tracker, alerts, lang, started);
+    const outcome = await sendUpdate({ token, chatId, text, photoUrl: trackerImageUrl(u.tracker), fetchFn, ...(reply ? { replyTo: reply.messageId } : {}) });
     const sentAt = now().toISOString();
     if (outcome.status === 'sent') {
-      record({ key: u.key, status: 'sent', telegramMessageId: outcome.messageId, sentAt });
+      // Linked the tracker because the event page was not deployed yet: keep
+      // what the message should say once it is, for a later run to edit in.
+      const linkEdit: LinkEdit | null = evUrl && !eventLive ? {
+        eventUrl: evUrl,
+        text: format(u, tracker, { now: started, eventLive: true }),
+        viaPhoto: !!outcome.viaPhoto,
+        until: new Date(Date.parse(sentAt) + LINK_EDIT_WINDOW_MINUTES * 60_000).toISOString(),
+      } : null;
+      record({
+        key: u.key, status: 'sent', telegramMessageId: outcome.messageId, sentAt,
+        ...(reply ? { replyTo: reply.messageId } : {}),
+        ...(linkEdit ? { linkEdit } : {}),
+      });
       log(`${tag} ✓ ${u.tracker} posted (message ${outcome.messageId}${outcome.viaPhoto ? ', with card' : ', text only'}` +
-        `${eventLive ? `, event ${found!.how}` : ', tracker link'}, priority ${priority(u)})`);
+        `${eventLive ? `, event ${found!.how}` : linkEdit ? ', tracker link until the event page is live' : ', tracker link'}` +
+        `${reply ? `, reply to alert ${reply.messageId} by ${reply.how}` : ''}, priority ${priority(u)})`);
     } else if (outcome.status === 'unknown') {
       failures++;
       record({ key: u.key, status: 'unknown', telegramMessageId: null, sentAt, reason: outcome.reason });

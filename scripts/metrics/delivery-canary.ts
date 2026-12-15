@@ -22,13 +22,22 @@
  *               that touched trackers/ (GitHub API), allowing DEPLOY_GRACE_MIN
  *               for the deploy that commit triggers.
  *   artifact    the last deploy's `github-pages` artifact < 1 GB (Pages limit).
+ *   scheduler   the Worker's external scheduler dispatched light-scan.yml
+ *               within SCHEDULER_MAX_AGE_MIN (default 30): GET
+ *               https://push.watchboard.dev/health, `dispatch.workflows
+ *               ["light-scan.yml"]` present, `ok: true`, `at` recent. Fails
+ *               when it is missing (no GITHUB_DISPATCH_TOKEN, or the Worker is
+ *               down), `ok: false` (token expired or revoked: HTTP 401) or
+ *               stale (the cron trigger stopped). Runbook:
+ *               docs/runbooks/secrets-and-variables.md, GITHUB_DISPATCH_TOKEN.
  *
  * A check that cannot be evaluated (no token, API down) is `unknown`: a
  * warning, never a pass and never an alert. `--break <check>` replaces that
  * check's input with a broken value — the dry-run that proves the alert fires.
  *
- * Usage: npx tsx scripts/metrics/delivery-canary.ts [--alert] [--break light-scan|telegram|deploy|artifact]
- * Env:   GITHUB_TOKEN, GITHUB_REPOSITORY (deploy, artifact); TELEGRAM_BOT_TOKEN +
+ * Usage: npx tsx scripts/metrics/delivery-canary.ts [--alert] [--break light-scan|telegram|deploy|artifact|scheduler]
+ * Env:   GITHUB_TOKEN, GITHUB_REPOSITORY (deploy, artifact); SCHEDULER_HEALTH_URL
+ *        (default the Worker's /health) and SCHEDULER_MAX_AGE_MIN; TELEGRAM_BOT_TOKEN +
  *        TELEGRAM_ALERT_CHAT_ID for the alert (scripts/ci/ops-alert.sh, private chat only).
  * Exit:  0 all ok/unknown, 1 a check failed.
  */
@@ -39,8 +48,19 @@ import { spawnSync } from 'node:child_process';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-export const CHECK_IDS = ['light-scan', 'telegram', 'deploy', 'artifact'] as const;
+export const CHECK_IDS = ['light-scan', 'telegram', 'deploy', 'artifact', 'scheduler'] as const;
 export type CheckId = (typeof CHECK_IDS)[number];
+
+/** What GET /health of the Worker said about the light-scan dispatch. */
+export interface SchedulerHealth {
+  /** The endpoint answered with JSON. */
+  reachable: boolean;
+  error?: string;
+  /** `dispatch.configured`: GITHUB_DISPATCH_TOKEN is set on the Worker. */
+  configured?: boolean;
+  /** `dispatch.workflows["light-scan.yml"]`, or null when absent. */
+  lightScan?: { at?: string; ok?: boolean; status?: number; error?: string } | null;
+}
 
 export interface DeliveryInputs {
   lightScanAt: string | null;
@@ -48,6 +68,8 @@ export interface DeliveryInputs {
   lastDataCommitAt: string | null;
   lastDeployStartedAt: string | null;
   artifactBytes: number | null;
+  /** Absent: not checked (older callers); the check is then `unknown`. */
+  scheduler?: SchedulerHealth | null;
 }
 
 export interface Thresholds {
@@ -55,6 +77,7 @@ export interface Thresholds {
   telegramMaxAgeH: number;
   deployGraceMin: number;
   artifactMaxBytes: number;
+  schedulerMaxAgeMin: number;
 }
 
 export const DEFAULT_THRESHOLDS: Thresholds = {
@@ -62,7 +85,11 @@ export const DEFAULT_THRESHOLDS: Thresholds = {
   telegramMaxAgeH: 24,
   deployGraceMin: 180,
   artifactMaxBytes: 1_000_000_000,
+  // The Worker dispatches every 15 min; two missed slots is a real stop.
+  schedulerMaxAgeMin: 30,
 };
+
+export const SCHEDULER_HEALTH_URL = 'https://push.watchboard.dev/health';
 
 export interface CheckResult { id: CheckId; status: 'ok' | 'fail' | 'unknown'; detail: string }
 
@@ -102,7 +129,50 @@ export function evaluateDelivery(i: DeliveryInputs, now: Date, th: Thresholds = 
     const gb = (i.artifactBytes / 1e9).toFixed(2);
     out.push({ id: 'artifact', status: i.artifactBytes < th.artifactMaxBytes ? 'ok' : 'fail', detail: `Pages artifact ${gb} GB (limit ${(th.artifactMaxBytes / 1e9).toFixed(0)} GB)` });
   }
+
+  out.push(evaluateScheduler(i.scheduler, now, th.schedulerMaxAgeMin));
   return out;
+}
+
+/**
+ * The external scheduler (Worker cron → workflow_dispatch of light-scan.yml).
+ * Missing, `ok: false` or older than `maxAgeMin` fails: the light scan then
+ * runs only on GitHub's own schedule, 3-4 of 96 slots a day in Dec 2026.
+ */
+export function evaluateScheduler(h: SchedulerHealth | null | undefined, now: Date, maxAgeMin: number): CheckResult {
+  const id = 'scheduler' as const;
+  if (h === undefined) return { id, status: 'unknown', detail: 'scheduler health not checked' };
+  if (!h || !h.reachable) return { id, status: 'fail', detail: `Worker /health not reachable (${h?.error ?? 'no answer'})` };
+  const ls = h.lightScan;
+  if (!ls) {
+    return { id, status: 'fail', detail: h.configured === false
+      ? 'no light-scan.yml dispatch recorded: GITHUB_DISPATCH_TOKEN is not set on the Worker'
+      : 'no light-scan.yml dispatch recorded by the Worker' };
+  }
+  if (ls.ok !== true) {
+    return { id, status: 'fail', detail: `last light-scan.yml dispatch failed (HTTP ${ls.status ?? '?'}${ls.error ? `: ${String(ls.error).slice(0, 120)}` : ''}) — token expired or revoked?` };
+  }
+  const age = ageMin(ls.at ?? null, now);
+  if (age == null) return { id, status: 'fail', detail: 'last light-scan.yml dispatch has no readable time' };
+  return age <= maxAgeMin
+    ? { id, status: 'ok', detail: `light-scan.yml dispatched ${fmtAge(age)} ago (limit ${maxAgeMin} min)` }
+    : { id, status: 'fail', detail: `last light-scan.yml dispatch ${fmtAge(age)} ago (limit ${maxAgeMin} min): the Worker cron stopped dispatching` };
+}
+
+/** GET the Worker's /health and keep what the scheduler check needs. */
+export async function fetchSchedulerHealth(url: string, fetchFn: typeof fetch = fetch): Promise<SchedulerHealth> {
+  try {
+    const r = await fetchFn(url, { signal: AbortSignal.timeout(15_000), headers: { Accept: 'application/json' } });
+    if (!r.ok) return { reachable: false, error: `HTTP ${r.status}` };
+    const body = await r.json() as { dispatch?: { configured?: boolean; workflows?: Record<string, SchedulerHealth['lightScan']> } };
+    return {
+      reachable: true,
+      configured: body?.dispatch?.configured,
+      lightScan: body?.dispatch?.workflows?.['light-scan.yml'] ?? null,
+    };
+  } catch (err) {
+    return { reachable: false, error: String(err instanceof Error ? err.message : err) };
+  }
 }
 
 /** A dry-run: the named input set to a value that must fail. */
@@ -113,6 +183,7 @@ export function breakInput(i: DeliveryInputs, id: CheckId, now: Date): DeliveryI
     case 'telegram': return { ...i, telegramAt: longAgo };
     case 'deploy': return { ...i, lastDataCommitAt: new Date(now.getTime() - 86_400_000).toISOString(), lastDeployStartedAt: longAgo };
     case 'artifact': return { ...i, artifactBytes: 2_000_000_000 };
+    case 'scheduler': return { ...i, scheduler: { reachable: true, configured: true, lightScan: { at: longAgo, ok: true, status: 204 } } };
   }
 }
 
@@ -176,6 +247,7 @@ export async function gatherInputs(root: string): Promise<DeliveryInputs> {
     lastDataCommitAt: commits?.[0]?.commit?.committer?.date ?? null,
     lastDeployStartedAt: run ? run.run_started_at ?? run.created_at : null,
     artifactBytes,
+    scheduler: await fetchSchedulerHealth(process.env.SCHEDULER_HEALTH_URL || SCHEDULER_HEALTH_URL),
   };
 }
 
@@ -186,6 +258,7 @@ export function thresholdsFromEnv(env: NodeJS.ProcessEnv): Thresholds {
     telegramMaxAgeH: n(env.TELEGRAM_MAX_AGE_H, DEFAULT_THRESHOLDS.telegramMaxAgeH),
     deployGraceMin: n(env.DEPLOY_GRACE_MIN, DEFAULT_THRESHOLDS.deployGraceMin),
     artifactMaxBytes: DEFAULT_THRESHOLDS.artifactMaxBytes,
+    schedulerMaxAgeMin: n(env.SCHEDULER_MAX_AGE_MIN, DEFAULT_THRESHOLDS.schedulerMaxAgeMin),
   };
 }
 
