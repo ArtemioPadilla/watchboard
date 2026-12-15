@@ -7,6 +7,7 @@
     { "path": "name", "hint": "Full tracker name, e.g. \"Israel–Hezbollah War 2026\"" },
     { "path": "shortName", "hint": "Two or three words for page titles, e.g. \"Lebanon War\"" },
     { "path": "description", "hint": "1-2 sentences: who is fighting whom, where, since when" },
+    { "path": "tags", "hint": "3-10 keywords the light scan routes news by: the places, the actors and the event's own name" },
     { "path": "region", "hint": "One RegionSchema value (src/lib/tracker-config.ts)" },
     { "path": "country", "hint": "ISO 3166-1 alpha-2 code of the main theatre" },
     { "path": "map.bounds", "hint": "Real bounds of the theatre (lonMin, lonMax, latMin, latMax)" },
