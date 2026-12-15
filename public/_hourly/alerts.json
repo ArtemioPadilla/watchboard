@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-15T09:00:51.205Z",
+  "generated": "2026-12-15T09:15:54.906Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261215091554-news-google-com-rss-articles-CBMiowFBVV95cUxOVkZhczEycEhMcWt",
+      "timestamp": "2026-12-15T09:15:54.695Z",
+      "tracker": "ukraine",
+      "title": "Full speech: Putin tells G20 Ukraine war was not an ‘invasion’ - Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOVkZhczEycEhMcWtpVjhJWjRLdzhUQnktMkp6djg4eTY3c3BPakpVNTA5b1ZIVmdwVmVzRFkza2Nvak9YZjFXekwzT2NVcU9VR1BUOHYyQ2lRVUdjZHVKM0s1RDJSbUxNeXl4ZXVLVTNKdkJEdV93RXA0YmtneThzN2l2Z1owbFI1aU9Gcl82WHh6Tm5QWl95RGtWLTc5dlFNVmZN0gGoAUFVX3lxTE9NN29mSnE5eHRMMFFhVWtUY1RYbnNrWGdVeEhZQnU3Q196cDFkZndMR29hV3pzTlF2dlhsZVlWMjhiaEtNdHZxYlBaY2djZURuTDVqQU9XZ29lXzZjNWdtMGZsYU0ydDFhcGlhNFNBajFLZFdKRHU0VktkSUJjX3l6M0RjSzk1NDRLdl81ejE4SHhfQ3FpM2hzMk43MG1BVkdac0xkSUR1Ug?oc=5",
+      "source": "google-news-en",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "light",
+      "geo": {
+        "lat": 48.4,
+        "lon": 31.2,
+        "place": "Ukraine",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261215083045-bsky-app-profile-aljazeera-com-post-3n4ozvkgslw2m",
       "timestamp": "2026-12-15T08:30:45.032Z",
@@ -997,20 +1017,6 @@
       "severity": "elevated",
       "decision": "update",
       "feedOrigin": "rss",
-      "scanType": "heavy"
-    },
-    {
-      "id": "20261214174312-bsky-app-profile-aljazeera-com-post-3n4neay2ask24",
-      "timestamp": "2026-12-14T17:43:12.317Z",
-      "tracker": "sudan-conflict",
-      "title": "Sudanese military says drones were launched by the paramilitary Rapid Support Forces from Ethiopian territory.",
-      "url": "https://bsky.app/profile/aljazeera.com/post/3n4neay2ask24",
-      "source": "bsky:aljazeera.com",
-      "sourceTier": 2,
-      "score": 0.6,
-      "severity": "elevated",
-      "decision": "update",
-      "feedOrigin": "bluesky",
       "scanType": "heavy"
     }
   ]

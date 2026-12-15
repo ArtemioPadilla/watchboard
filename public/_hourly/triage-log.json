@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T09:00:51.096Z",
+  "lastPruned": "2026-12-15T09:15:54.767Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -122231,6 +122231,132 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.53)",
       "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T09:15:54.691Z",
+      "candidate": {
+        "title": "Tails of two planes collide at JFK airport, officials say - CNN",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAwU2Y1VjdHM3dyLWJrYU80Z25wa2Z1VXp2SE9RLXNvcm81NEJER0dLZVBGOHhhS2NIdXQxTkx2NXNSUy1oUjFyNTlfaXcwdy0tZHNITjd5V2VUSHROU3I2WHlVMHJ1NVk0Qm5MUXhjd2FaN3c?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T07:04:59.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.64,
+          "lon": -73.87,
+          "place": "JFK Airport",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T09:15:54.695Z",
+      "candidate": {
+        "title": "Full speech: Putin tells G20 Ukraine war was not an ‘invasion’ - Al Jazeera",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOVkZhczEycEhMcWtpVjhJWjRLdzhUQnktMkp6djg4eTY3c3BPakpVNTA5b1ZIVmdwVmVzRFkza2Nvak9YZjFXekwzT2NVcU9VR1BUOHYyQ2lRVUdjZHVKM0s1RDJSbUxNeXl4ZXVLVTNKdkJEdV93RXA0YmtneThzN2l2Z1owbFI1aU9Gcl82WHh6Tm5QWl95RGtWLTc5dlFNVmZN0gGoAUFVX3lxTE9NN29mSnE5eHRMMFFhVWtUY1RYbnNrWGdVeEhZQnU3Q196cDFkZndMR29hV3pzTlF2dlhsZVlWMjhiaEtNdHZxYlBaY2djZURuTDVqQU9XZ29lXzZjNWdtMGZsYU0ydDFhcGlhNFNBajFLZFdKRHU0VktkSUJjX3l6M0RjSzk1NDRLdl81ejE4SHhfQ3FpM2hzMk43MG1BVkdac0xkSUR1Ug?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T07:06:33.000Z",
+        "matchedTracker": "ukraine",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 48.4,
+          "lon": 31.2,
+          "place": "Ukraine",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "update",
+      "reason": "light-scan alert withheld: Al Jazeera is tier 4 with 1 independent source(s) + queued for heavy scan (score 0.95)",
+      "confidence": 0.953,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T09:15:54.696Z",
+      "candidate": {
+        "title": "Colombia Severs Diplomatic Ties With Cuba and Nicaragua - WSJ",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQck02TklQYzZlSDBELWtjd2VBbkZpeEZacll2blZzNVoxbDk0d1k0WU0weXhuakUyNDg5VkUtZGhuaGFrcVdBSk5qVnprN3RVcmN5RUlmbzlPcnc2WWJwWVFXNnRfSW5rYUFVRUlzWm9GRWVnSEhwajNWNzNwOE44SVV6cU5kTDV6Yzl2RXI0M2lFR3Y3OTlfWlBsWEN0NlFQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T04:30:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 4.6,
+          "lon": -74.3,
+          "place": "Colombia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched colombia-earthquake-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T09:15:54.698Z",
+      "candidate": {
+        "title": "Volkswagen set for tense talks with workers over German cuts reut.rs/4AIy20P",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4p4gbu5vu2p",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T09:15:12.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched papua-riots-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T09:15:54.699Z",
+      "candidate": {
+        "title": "Jefferies cuts 2027 S&P 500 target as market risks mount reut.rs/4jJQgck",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4p45dnzok2f",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T09:10:12.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched global-recession-risk on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T09:15:54.700Z",
+      "candidate": {
+        "title": "Singapore economists upgrade 2026 growth to 6%, central bank survey says reut.rs/4jEDOL1",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4p3ubpbm22s",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T09:05:08.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 1.35,
+          "lon": 103.82,
+          "place": "Singapore",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
       "model": null,
       "scanType": "light"
     }
