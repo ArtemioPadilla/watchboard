@@ -31,6 +31,19 @@
     "maxPerTweet": 2,
     "threadsLastOnly": true
   },
+  "x": {
+    "maxPerDay": 3,
+    "minGapHours": 3,
+    "autoTypes": [
+      "digest",
+      "data_viz",
+      "contested",
+      "cross_tracker"
+    ],
+    "hashtag": null,
+    "duplicateDays": 30,
+    "nearDuplicateDays": 7
+  },
   "languages": [
     "en"
   ],

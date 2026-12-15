@@ -159,10 +159,10 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `WATCHBOARD_VIDEO_STATE_DIR` | video render | `video/src/data/fetch-breaking.ts` |
 | `X_ACCESS_TOKEN` | CI scripts | `scripts/post-social-queue.ts`, `scripts/x-check.ts` |
 | `X_ACCESS_TOKEN_SECRET` | CI scripts | `scripts/post-social-queue.ts`, `scripts/x-check.ts` |
-| `X_ALLOW_AUTO_APPROVED` | CI scripts | `scripts/post-social-queue.ts` |
 | `X_API_KEY` | CI scripts | `scripts/post-social-queue.ts`, `scripts/x-check.ts` |
 | `X_API_SECRET` | CI scripts | `scripts/post-social-queue.ts`, `scripts/x-check.ts` |
-| `X_POSTING_ENABLED` | CI scripts | `scripts/notify-social-proposals.ts` |
+| `X_AUTO_MODE` | CI scripts | `scripts/post-social-queue.ts` |
+| `X_POSTING_ENABLED` | CI scripts | `scripts/notify-social-proposals.ts`, `scripts/post-social-queue.ts` |
 | `X_TEST_TEXT` | CI scripts | `scripts/x-check.ts` |
 | `YOUTUBE_API_KEY` | CI scripts | `scripts/backfill-youtube.ts` |
 | `YOUTUBE_CLIENT_ID` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/youtube-publish.ts`, `scripts/youtube-oauth.ts` |
