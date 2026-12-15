@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T05:36:52.239Z",
+  "lastPruned": "2026-12-15T05:48:53.046Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -119263,6 +119263,92 @@
       "decision": "discard",
       "reason": "low score (0.00)",
       "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T05:48:52.957Z",
+      "candidate": {
+        "title": "Colombia cuts ties with Cuba and Nicaragua, orders diplomats to leave - Al Jazeera",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRGVnVVNIbUFVX1N6dGoxUXNxU1NWNDFtd09XQlY3cjhHX1R3ZkJKV0hwbFZ4bm1uNEFhTVlHbnZwb0o0M2V4SWhfb2s4ZzFjX2djYlV2bUVuMWJKbmxFaEpnSW13V2otdWxiMzNlTFR3QThUU0c5NHBvNVF5WWJOckpKZU1yOHlZbWM0UTVwR2RBSzhJQ183UXdZdzJZX3ktbnBUdHQxbXZtZ3U4RGJ30gG0AUFVX3lxTFA1MjR5XzJUTmdRUmtPc3dTSzItY3BDVHBZTzVOTU1MSFNkTzhjTmJzaXB1eEM5aUE3ZE8tYVo5VkIwUFhjUml1ellZSHcySmhicTQwRjhXQ1U0eEc2TGttOWx1Z0diZm5WWjNiczlKU2VUcndaVTVESnR0RHRHWV9lNlhocTBpMU4weEJJNDZiV3lXaUM4bUxkYVFyVUYwLUI1Y3M4R3hpM2dmRHF2VjJ1cUtZQg?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T04:35:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 4.6,
+          "lon": -74.3,
+          "place": "Colombia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched colombia-earthquake-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T05:48:52.960Z",
+      "candidate": {
+        "title": "Taylor Swift Reunites With Her Posse for an Intimate, Starry 37th Birthday Dinner - Harper's BAZAAR",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPc2dseWdRa2Y4eXRpRHprMklwTjNhdWNlcnU5SF9nYXlwN0tRZnZsdDdoYVJKRk9TYnhXWUJ6dGp5UWNmWDdmMTBfekNjOVhGcEluVmRhSkYtVGRSZ3FUaE01T0hraTdIV0VEWHZKOGVwT2NsbUNoZlVwLV8zRm9CMzZkaDJDMk03STJPWEZON0czaUp1bkhIa0xsQ1MyZnZaY1k1bG5rQXYwX0ZuSGxXNWpORmxjZw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T15:22:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T05:48:52.963Z",
+      "candidate": {
+        "title": "Exclusive: Nvidia has told Chinese customers it is suspending shipments of several AI chips that comply with US export controls, a major reversal of the US chipmaker's long-held strategy of maximizing sales to China reut.rs/49neEup",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4oqgcisgs2n",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T05:40:28.399Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 35.9,
+          "lon": 104.2,
+          "place": "China",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T05:48:52.964Z",
+      "candidate": {
+        "title": "IMF approves new $1.43 billion credit facility for Zambia reut.rs/4BFiBXv",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4oqft3oqy2f",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T05:40:12.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": -15.4,
+          "lon": 28.3,
+          "place": "Zambia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched argentina on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
       "model": null,
       "scanType": "light"
     }
