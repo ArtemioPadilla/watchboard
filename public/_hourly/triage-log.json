@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T15:00:57.411Z",
+  "lastPruned": "2026-12-15T15:15:49.836Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -130178,6 +130178,206 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-15T15:15:49.763Z",
+      "candidate": {
+        "title": "Three people injured in plane collision on the ground at New York’s JFK airport - The Guardian",
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNSzVPbFNqZHJPbWZzRmhzd2laWGhRZWFDTGF5amxmbzZlcUs0aW92aVA2T1NDWmdNdnBhVk9RLVQ3cU9tUGwzNVJkbVRLUWFkWUg2eWxuTnJSU1RZWHNRT0JZVXJGLVF6SDN4dmoyN1V6dnBwTmFhOUpmYm5ubmlpcQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T13:55:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.64,
+          "lon": -73.87,
+          "place": "JFK Airport",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T15:15:49.765Z",
+      "candidate": {
+        "title": "4-month-old baby dies after being attacked by pet raccoon at home daycare in Florida, officials say - ABC7 Chicago",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPLWp6TGNzLW5iTVBySnZraDB5VnFGcjRvdHQwTDIxVnl2U2lhNWZPQmlVUlFyLXlHRi1kcklxMVotQTlyempPWGV0TnBHX3RLS2Zpc1NsQ2FOQUlUa3FxVm9CMVdRZE1sd19OMW9GLTJwRXRlRURfTkFBX0YwcVp6WjZ1aEpFa3JLaF9zN0JTLXFJSGlBUFFJaktIbVJRaDJBVnljSTl0SUljd2FEbGQyWkpRYTNBTGxaZW92bzBRM2E?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T11:25:05.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 41.8781,
+          "lon": -87.6298,
+          "place": "Chicago",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T15:15:49.768Z",
+      "candidate": {
+        "title": "Stock Market Today: Dow, Nasdaq Futures Rise; Oracle Earnings in Focus— Live Updates - WSJ",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNem5wMzRkZVZob2hja1VKNkFpby1QRE9FcVZUam9lR0pNTC1YSEdILWwwV0w0ak5GaGhhd2pXTUxkVDhiMTEzeEJ4bWE2b0hnMlBDOUtYc2tLZ0phZERKaVdvR09uZFA3LW5PWDNlRkdQQVI1cllvUlY4TFV0Ml92S2R3SE5KQk0?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T14:29:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched global-recession-risk on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T15:15:49.769Z",
+      "candidate": {
+        "title": "'Narnia: The Magician's Nephew' Trailer Teases Aslan, Jadis & More - Deadline",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZVBEeWFzUzVVV0pVMVpFRXRhVkpZQVVzUXktcnpwLVdrVmhHU0ZOT01QWUo0enBGVFlIWjRKcG9hcDY1UDUwQmMycE9GQTlBMnpwdjE0b2ZWUzdQS3d4YnZsX3g0VzA0ZTJMbFRiOTFBOGwyb09nVDdzcGpzWmtpTVdNR19iNE0tQU5UYk9tTmtITHFqaVl1bUlJR1dkUQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T13:05:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T15:15:49.769Z",
+      "candidate": {
+        "title": "Le dan contratos a Broxel por 13 mmdp a pesar de alertas - El Universal",
+        "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOZVBJb0hRRXdxWW9KT2VHM3d3YXkyVF84X3lFNTdwMGo5dUVRLVFha0pKWXVKa1NQdW5Vb1daOVRZc1VjdHVTVHJzNFh3RHBNQTk3YjctOVlfelJZZnkxYUJ5RmlTREthaGFOSnAzTms0a2l3WU4teFR1QmxRRjZnSFc0RGgwSnNsaUlKVW9OQ2JFd1pGZWU0RWdyWm8xaThDYTJPUEg2VkNWQUJwX2VBNjRhNzJ5Y0s5RkxSUEktX0F1LUNVTnR6ZnZVSXlzYnRRODVCeng3N1lWVTJTXzdlXw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-15T08:53:48.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T15:15:49.770Z",
+      "candidate": {
+        "title": "UK sanctions South Sudan individuals suspected of driving atrocities and instability reut.rs/4tZdJd7",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pqkbddc32l",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T15:15:21.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 12.9,
+          "lon": 30.2,
+          "place": "Sudan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched sudan-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T15:15:49.771Z",
+      "candidate": {
+        "title": "OPEC+ to set output quotas when security issues resolved, Saudi Arabia says reut.rs/4AIeHwM",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pqb6yvxy2f",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T15:10:16.000Z",
+        "matchedTracker": "saudi-arabia",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 23.9,
+          "lon": 45.1,
+          "place": "Saudi Arabia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5296666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T15:15:49.771Z",
+      "candidate": {
+        "title": "LIVE: G20 leaders meet in Florida for second day of summit youtube.com/live/ipETbCM...",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ppyshqpk2f",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T15:05:35.111Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 27.77,
+          "lon": -81.69,
+          "place": "Florida",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched southeast-asia-escalation on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T15:15:49.772Z",
+      "candidate": {
+        "title": "Republican lawmaker urges Trump administration to extend crackdown on Chinese access to US chips reut.rs/49j6sLN",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ppy444pa2h",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T15:05:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T15:15:49.774Z",
+      "candidate": {
+        "title": "BREAKING - Messi named MLS Most Valuable Player for third time  READ:  https://insiderpaper.com/messi-named-mls-most-valuable-player-for-third-time/   Follow  @InsiderPaper  for more news",
+        "url": "https://t.me/insiderpaper/46540",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-15T15:14:03.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "telegram",
+        "sourceTier": 3
+      },
+      "decision": "discard",
+      "reason": "low score (0.24)",
+      "confidence": 0.23616666666666666,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
