@@ -44,7 +44,11 @@ describe('servesLocaleData (real data)', () => {
         if (loc !== en) mismatches.push(`${t.slug} ${locale}`);
       }
     }
-    expect(english).toBeGreaterThan(100);
+    // A floor on what was checked, not on what still falls back: since #591
+    // and #596 serve current translations per file, English fallbacks shrink
+    // (33 on 2026-12-15) and that is the goal. Every tracker × locale pair is
+    // either served localized or compared against English.
+    expect(localized + english).toBeGreaterThan(300);
     expect(mismatches).toEqual([]);
     console.log(`localized payloads: ${localized}, English fallbacks: ${english}`);
   }, 120_000);
