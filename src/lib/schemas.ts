@@ -391,7 +391,72 @@ export const MetricsIndexEntrySchema = z.object({
   pipeline: z.enum(['nightly', 'hourly', 'seed', 'init']).optional().default('nightly'),
 });
 
+// ── Social engagement (public/_metrics/social-engagement.json) ──
+// Written daily by scripts/metrics/social-engagement.ts (metrics-daily.yml):
+// how each kind of post does per channel and ISO week. Engagement counts are
+// null where the channel does not expose them (Telegram gives a bot no
+// per-message stats), never 0.
+export const SocialChannelSchema = z.enum(['bluesky', 'telegram']);
+
+export const SocialEngagementRowSchema = z.object({
+  channel: SocialChannelSchema,
+  /** Post kind: a social-queue type (breaking, digest, contested, thread…),
+   *  alert, video_daily, video_progress, video, tracker_update, reply, other. */
+  kind: z.string().min(1),
+  /** ISO week, e.g. "2026-W50". */
+  week: z.string().regex(/^\d{4}-W\d{2}$/),
+  posts: z.number().int().nonnegative(),
+  likes: z.number().int().nonnegative().nullable(),
+  reposts: z.number().int().nonnegative().nullable(),
+  replies: z.number().int().nonnegative().nullable(),
+  quotes: z.number().int().nonnegative().nullable(),
+  /** likes + reposts + replies + quotes; null where not measurable. */
+  interactions: z.number().int().nonnegative().nullable(),
+  interactionsPerPost: z.number().nonnegative().nullable(),
+  /** Posts per declared language ("none" when the post declares none). */
+  langs: z.record(z.string(), z.number().int().nonnegative()),
+  /** PostHog pageviews carrying this utm_source/utm_medium that week; null when PostHog is not configured. */
+  utmClicks: z.number().int().nonnegative().nullable(),
+});
+
+export const SocialPostRefSchema = z.object({
+  kind: z.string(),
+  url: z.string(),
+  text: z.string(),
+  createdAt: z.string(),
+  interactions: z.number().int().nonnegative(),
+});
+
+export const SocialEngagementFileSchema = z.object({
+  version: z.literal(1),
+  generatedAt: z.string(),
+  /** First day (UTC, a Monday) of the window measured this run. */
+  windowStart: z.string(),
+  followers: z.object({
+    bluesky: z.number().int().nonnegative().nullable(),
+    telegram: z.number().int().nonnegative().nullable(),
+  }),
+  /** Per source: "ok" or why it is null / missing today. */
+  sources: z.record(z.string(), z.string()),
+  /** "channel/kind" → first day its send record covers; earlier weeks are "not recorded", not 0. */
+  coverageStart: z.record(z.string(), z.string()),
+  rows: z.array(SocialEngagementRowSchema),
+  /** Best and worst Bluesky post of each week by interactions. */
+  highlights: z.array(z.object({
+    channel: SocialChannelSchema,
+    week: z.string().regex(/^\d{4}-W\d{2}$/),
+    best: SocialPostRefSchema.nullable(),
+    worst: SocialPostRefSchema.nullable(),
+    /** Posts tied at the worst post's interaction count. */
+    worstTies: z.number().int().nonnegative(),
+  })),
+  notes: z.array(z.string()),
+});
+
 // ── Inferred types ──
+export type SocialEngagementRow = z.infer<typeof SocialEngagementRowSchema>;
+export type SocialPostRef = z.infer<typeof SocialPostRefSchema>;
+export type SocialEngagementFile = z.infer<typeof SocialEngagementFileSchema>;
 export type MediaItem = z.infer<typeof MediaItemSchema>;
 export type Provenance = z.infer<typeof ProvenanceSchema>;
 export type ProvenanceMethod = z.infer<typeof ProvenanceMethodSchema>;

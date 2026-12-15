@@ -322,7 +322,8 @@ Served as static assets from GitHub Pages:
 - `latency.json` (`src/lib/latency.ts` + `scripts/metrics/latency-ledger.ts`) — per item `publishedAt / firstSeenAt / alertedAt / committedAt / liveAt` from the triage log, alert state, tracker event commits and deploy runs; p50/p90 per stage over 7 days and the lead against the first tier 1-2 source
 - `audience.json` + `github-traffic.json` (`scripts/metrics/audience.ts`) — daily series of Telegram members, Bluesky followers, GitHub stars/views, `/vote`, PostHog visitors; archives GitHub's 14-day traffic (`TRAFFIC_TOKEN`) and fills `utmClicks` from PostHog. Missing credentials are warnings and nulls
 - `quota.json` — the night's worst Max-window reading
-- `metrics-daily.yml` writes `latency.json`, `audience.json` and `github-traffic.json`
+- `social-engagement.json` (`scripts/metrics/social-engagement.ts`, schema `SocialEngagementFileSchema`) — posts and likes/reposts/replies/quotes per channel × kind of post × ISO week, best/worst post per week. Bluesky from the public author feed (no key), each post classified by queue URI → own thread (folded into its root) → video records → light-scan alert (triage log URL, `utm_medium=alert`, label line) → `utm_medium` → reply/other; Telegram counts messages sent (no per-message stats for a bot), with "not recorded" before a send record began. A failed fetch keeps yesterday's file. On Mondays `metrics-daily.yml` sends last week's summary to the private ops chat; `/metrics/` shows it in `metrics/SocialEngagementPanel.tsx`
+- `metrics-daily.yml` writes `latency.json`, `audience.json`, `github-traffic.json` and `social-engagement.json`
 
 Metrics page at `/metrics/` (`src/components/islands/MetricsDashboard.tsx`) fetches these at runtime — no build dependency, so metrics from runs after the last deploy are still visible.
 

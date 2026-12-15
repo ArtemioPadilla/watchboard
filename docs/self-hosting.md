@@ -126,9 +126,9 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `OG_EVENT_LIMIT` | site build | `src/pages/og/[tracker]/[eventSlug].png.ts` |
 | `OPENAI_API_KEY` | CI scripts | `scripts/backfill.ts`, `scripts/update-data.ts` |
 | `OPENAI_MODEL` | CI scripts | `scripts/backfill-osint.ts`, `scripts/backfill.ts`, `scripts/update-data.ts` |
-| `POSTHOG_API_HOST` | CI scripts | `scripts/metrics/audience.ts` |
-| `POSTHOG_PERSONAL_API_KEY` | CI scripts | `scripts/metrics/audience.ts` |
-| `POSTHOG_PROJECT_ID` | CI scripts | `scripts/metrics/audience.ts` |
+| `POSTHOG_API_HOST` | CI scripts | `scripts/metrics/audience.ts`, `scripts/metrics/social-engagement.ts` |
+| `POSTHOG_PERSONAL_API_KEY` | CI scripts | `scripts/metrics/audience.ts`, `scripts/metrics/social-engagement.ts` |
+| `POSTHOG_PROJECT_ID` | CI scripts | `scripts/metrics/audience.ts`, `scripts/metrics/social-engagement.ts` |
 | `PUBLIC_POSTHOG_HOST` | site build | `src/layouts/BaseLayout.astro` |
 | `PUBLIC_POSTHOG_KEY` | site build | `src/layouts/BaseLayout.astro` |
 | `RADIO_TOWERS_ACCEPT_DROP` | CI scripts | `scripts/geo/refresh-layers.ts` |
