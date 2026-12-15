@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T04:38:28.214Z",
+  "lastPruned": "2026-12-15T04:57:53.825Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -118840,6 +118840,86 @@
       "decision": "discard",
       "reason": "matched sudan-conflict on a single token — no substance (score 0.26)",
       "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T04:57:53.755Z",
+      "candidate": {
+        "title": "Reports identify CBP officer who shot Olivia Kim Quinn as Christopher Woo - Mission Local",
+        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQbXUyTXF1Tk9WdkdLQloxdldUdVFzUFBMUkhGaUtRaGtTWXU2MHBBRkJla3Y5MW9YTkFjRjNMRi1nTVpYNVFoVTZIN2Fic1ZDMXR0TjBJNjVPMVZUb2k0YWREWG4xcTlaTzhZNUtLT0JKRDA4eEE4RVlPS01kcEZXMjdZNE4?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T02:10:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched artemis-2 on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T04:57:53.757Z",
+      "candidate": {
+        "title": "Colombia rompe relaciones diplomáticas con Cuba y Nicaragua - Excélsior",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNeERHaXA3dkE2dkNRZVFxcDYzWnpsRTczRFBLZC11c2hWRFp4ZnNHNXFKQk1YWmJHay00WF81amxvVTZyeW15Z2pKb1A0amhsTEFhMUEwX1Ryclk5VXNKalRvNHNmZjRwVThpUzUteDIzOHV1WDJfaFdQYVNQQUJEZFFYTVJndVR0X0hBYmVLbzhHX3NrbkFMQ3VYS19OaFJtV3pJMtIBqgFBVV95cUxOaHFwakJQUGQ3dkoxdDlHOWYxd0xYS3EzUTRzOGcxZzVLeHplVmJyb2RLUldJVzZEZlVjdDExVHRQdmZYYzRpN3JzNkNJeE14OElKMHM1Q21vV0tDdkkxdmpuSUxFYmc0Yk9xcW4tZEoxY1dXTkFkNkxBcnNBYWYwUmE3dy03YmJwY21kX1FFY2dPRkU0SjVWc3hkMWNybjNaaHlVV3EwV1Rpdw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-15T01:55:33.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 4.6,
+          "lon": -74.3,
+          "place": "Colombia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched colombia-earthquake-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T04:57:53.758Z",
+      "candidate": {
+        "title": "EXCLUSIVE: Japan to delay replacing Aegis destroyers as budget pressures bite, sources say reut.rs/4AtIwQF",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4onmenpiu2q",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T04:50:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 36.2,
+          "lon": 138.3,
+          "place": "Japan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched japan on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T04:57:53.760Z",
+      "candidate": {
+        "title": "US asks secretive terrorism court to deport Iraqi man accused of al Qaeda ties reut.rs/4u171U3",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4on2j3gkg2p",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T04:40:11.000Z",
+        "matchedTracker": "september-11",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
       "model": null,
       "scanType": "light"
     }
