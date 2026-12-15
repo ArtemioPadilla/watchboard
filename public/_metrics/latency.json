@@ -1,15 +1,15 @@
 {
  "version": 1,
- "generatedAt": "2026-12-15T05:49:03.701Z",
+ "generatedAt": "2026-12-15T06:32:00.262Z",
  "windowDays": 7,
  "stages": [
   {
    "id": "publish_to_detect",
    "label": "Publication → detection",
-   "n": 5613,
+   "n": 5635,
    "negative": 0,
-   "p50Min": 69,
-   "p90Min": 460.6
+   "p50Min": 68.7,
+   "p90Min": 461.2
   },
   {
    "id": "detect_to_alert",
@@ -63,8 +63,8 @@
   "ahead": 24
  },
  "counts": {
-  "items": 5613,
-  "datedItems": 5613,
+  "items": 5635,
+  "datedItems": 5635,
   "alerted": 28,
   "committed": 230,
   "live": 230
