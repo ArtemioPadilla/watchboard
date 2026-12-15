@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T06:30:47.575Z",
+  "lastPruned": "2026-12-15T06:45:39.184Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -119684,6 +119684,92 @@
       },
       "decision": "discard",
       "reason": "matched ukraine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T06:45:39.127Z",
+      "candidate": {
+        "title": "De la Espriella rompe relaciones con Cuba y Nicaragua - CNN en Español",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbmRwaUtSYlJETjN2cHZJV3BvMWZVRlR3dHdlckh4cVpSQ21menQtM2xaUW1ybXZHN3lGMVlBUnZCR2N4YUMwbk5kWU1KNXNaU2l6SXFYUlhWN1dRUTA1S0g4UHFjb0JPRGppT184YzBZdVZJREtPV1Y2Zm02b3NkS3o0MHhuUUUtMkZqdmdoU2ZQc2NKRnhIMzhxbE1USkdD?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-15T02:10:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 21.5,
+          "lon": -77.8,
+          "place": "Cuba",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched cuba-crises on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T06:45:39.129Z",
+      "candidate": {
+        "title": "Rupee hits two-week high on US-India trade deal, boost for flows in focus reut.rs/3WxFQng",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4ou22qv2l2h",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T06:45:12.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T06:45:39.130Z",
+      "candidate": {
+        "title": "Bank of Japan set to hike rates to 31-year high, signal more to come reut.rs/3WqTMzu",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4otr5nzec2o",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T06:40:13.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 36.2,
+          "lon": 138.3,
+          "place": "Japan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched japan on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T06:45:39.131Z",
+      "candidate": {
+        "title": "Rescue teams struggle to reach 50 workers trapped in Indian coal mine reut.rs/4jOLIA3",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4oti464uu2g",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T06:35:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
       "confidence": 0.2648333333333333,
       "model": null,
       "scanType": "light"
