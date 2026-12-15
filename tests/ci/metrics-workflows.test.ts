@@ -93,4 +93,23 @@ describe('daily metrics (O-01, AUD-03)', () => {
     expect(wf).toContain('--shallow-since');
     expect(wf).toMatch(/actions: read/);
   });
+  it('measures social engagement after audience.json exists and commits it', () => {
+    order(wf, ['Audience series', 'Social engagement by kind of post', 'Commit metrics', 'Weekly social summary', 'Fail if a configured collector failed']);
+    expect(step(wf, 'Social engagement by kind of post')).toContain('scripts/metrics/social-engagement.ts collect');
+    expect(step(wf, 'Commit metrics')).toContain('public/_metrics/social-engagement.json');
+    expect(step(wf, 'Fail if a configured collector failed')).toContain('engagement:${{ steps.engagement.outcome }}');
+  });
+
+  it('sends the weekly summary on Mondays to the private ops chat only', () => {
+    const s = step(wf, 'Weekly social summary');
+    expect(s).toMatch(/date -u \+%u\)" != "1"/);
+    expect(s).toContain('bash scripts/ci/ops-alert.sh "$summary"');
+    expect(s).toContain('TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}');
+    // The public channel id is there only for ops-alert.sh's guard; nothing posts to it.
+    expect(s).not.toMatch(/chat_id=\$\{?TELEGRAM_CHANNEL_ID/);
+    expect(s).not.toContain('sendMessage');
+    // The dispatch input reaches the script through env, never inline.
+    expect(s).toContain('FORCE_SUMMARY: ${{ inputs.weekly_summary }}');
+    expect(s.split('run: |')[1]).not.toContain('${{');
+  });
 });

@@ -9,6 +9,8 @@ import {
 } from './metrics/ObservabilityPanels';
 import type { LatencyFile } from '../../lib/latency';
 import { DeciderShadowPanel } from './metrics/DeciderShadowPanel';
+import { SocialEngagementPanel } from './metrics/SocialEngagementPanel';
+import type { SocialEngagementFile } from '../../lib/schemas';
 import type { ShadowFile } from '../../../scripts/lib/decider-shadow';
 
 /* ── Types ── */
@@ -1486,6 +1488,7 @@ function MetricsDashboardInner() {
   const [audience, setAudience] = useState<AudienceFileLite | null>(null);
   const [quota, setQuota] = useState<QuotaFileLite | null>(null);
   const [deciderShadow, setDeciderShadow] = useState<ShadowFile | null>(null);
+  const [engagement, setEngagement] = useState<SocialEngagementFile | null>(null);
   const mountedRef = useRef(true);
 
   useEffect(() => {
@@ -1519,6 +1522,9 @@ function MetricsDashboardInner() {
     load<QuotaFileLite>('quota.json', (v): v is QuotaFileLite => isObj(v) && 'latest' in v, setQuota);
     // Decision-model shadow mode (docs/proposals/decision-models.md); absent until decider-shadow.yml runs.
     load<ShadowFile>('decider-shadow.json', (v): v is ShadowFile => isObj(v) && isObj(v.days), setDeciderShadow);
+    // Posts and interactions per channel × kind × week (scripts/metrics/social-engagement.ts).
+    load<SocialEngagementFile>('social-engagement.json', (v): v is SocialEngagementFile =>
+      isObj(v) && Array.isArray(v.rows) && Array.isArray(v.highlights) && isObj(v.followers) && isObj(v.sources) && isObj(v.coverageStart), setEngagement);
   }, []);
 
   // Fetch index
@@ -1692,6 +1698,7 @@ function MetricsDashboardInner() {
       {/* Latency SLO per stage (O-01) and audience series (AUD-03) */}
       <LatencyPanel data={latency} />
       <AudiencePanel data={audience} />
+      <SocialEngagementPanel data={engagement} />
       <DeciderShadowPanel data={deciderShadow} />
 
       {/* Section 3: Uptime Calendar */}
