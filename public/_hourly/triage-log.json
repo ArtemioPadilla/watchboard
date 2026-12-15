@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T03:47:20.265Z",
+  "lastPruned": "2026-12-15T03:57:28.970Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -118198,6 +118198,69 @@
       "decision": "discard",
       "reason": "matched covid-pandemic on a single token — no substance (score 0.26)",
       "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T03:57:28.873Z",
+      "candidate": {
+        "title": "Trump y Melania posan junto a los líderes mundiales en la cena del G20 en Mar-a-Lago - Univision",
+        "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQcHBtYklHdC1BQ2lhSkQxM0RfcFR6X3hLcTk3NTJfR0lUemo2U2ROdHlNNGpUeWIzSkw0Q2FhVjNoQzJXdlA5cU51eWdyTkd1ODV0YVFwaFB3ZVhuOERkazQ4ODFlUFRESFdIaWFMR2g5T2dkNWZwbWloSzRtdlIzOHhLd2lTZ0FxLTc1VXRvYmVJTFgwdF9US3RtSjQ2dllIQXRxeWFTbFVTbEJjVi0yOTdfTm9LTjhMOUpCYTgwaDNGaWw2anJiQ3RaUFJTdmxrV014WXV5OTVyU0NKN3J1Sl9GYjlod2h3SGpJSFk3SlFmNHpod3VfMXZGd1NNdw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-15T03:12:36.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched ecuador-narco-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T03:57:28.876Z",
+      "candidate": {
+        "title": "ÙLTIMOS CARTONES - El Sol de México",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBWbkJncm0yR290SXFWc28zbHFMTzZWX0hvY3EzdlZ3TC1vV2dDYjdISWJDQnNSYm1uSElTY2xscG0zM0dCNlU3YjRzYTlSTDBrRWFOeG5pcklRcHRlZUEzSFZiSVFWekRGNjVuTlhn?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-15T03:39:56.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 23.6,
+          "lon": -102.6,
+          "place": "Mexico",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T03:57:28.877Z",
+      "candidate": {
+        "title": "Venezuela grants amnesty to more than 1,000 detainees reut.rs/4AOWvSr",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4okazrowm2q",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T03:50:08.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 6.4,
+          "lon": -66.6,
+          "place": "Venezuela",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched venezuela on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
       "model": null,
       "scanType": "light"
     }
