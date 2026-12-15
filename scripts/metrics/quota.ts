@@ -214,7 +214,16 @@ export interface QuotaStateFile {
 
 export function recordReading(state: QuotaStateFile | null, r: QuotaReading, now: string): QuotaStateFile {
   const history = [...(state?.history ?? []), r].slice(-MAX_HISTORY);
-  return { version: 1, updatedAt: now, latest: r, history };
+  // A run whose sessions emitted no rate_limit_event (a short single-tracker
+  // dispatch, say) knows nothing about the quota. It goes into the history,
+  // but it must not replace an informative reading as `latest`: on 2026-12-15
+  // a 2-session manual run overwrote the nightly's "allowed" from two hours
+  // earlier, and every optional run gated on `latest` (story-queue drafts,
+  // the extra translation run) stood down until the next nightly. The age
+  // check of each consumer still retires an old informative reading.
+  const prev = state?.latest ?? null;
+  const latest = r.level === 'unknown' && prev && prev.level !== 'unknown' ? prev : r;
+  return { version: 1, updatedAt: now, latest, history };
 }
 
 // ── CLI ──────────────────────────────────────────────────────────────────

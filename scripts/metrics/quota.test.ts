@@ -85,6 +85,19 @@ describe('recordReading', () => {
     expect(s!.history).toHaveLength(120);
     expect(s!.latest?.source).toBe('r129');
   });
+
+  it('keeps the last informative reading as latest when a run reports nothing', () => {
+    const known = readingFromMessages([event({ status: 'allowed', rateLimitType: 'seven_day' })], 'nightly', NOW);
+    const blank = readingFromMessages([], 'manual', NOW);
+    expect(blank.level).toBe('unknown');
+    const s = recordReading(recordReading(null, known, NOW), blank, NOW);
+    expect(s.latest?.source).toBe('nightly');
+    expect(s.history.map((h) => h.source)).toEqual(['nightly', 'manual']);
+    expect(optionalRunVerdict(s.latest!).proceed).toBe(true);
+    // An informative reading after it takes over again, a rejection included.
+    const cut = readingFromMessages([event({ status: 'rejected' })], 'later', NOW);
+    expect(recordReading(s, cut, NOW).latest?.source).toBe('later');
+  });
 });
 
 // Owner decision TR (2026-12-09): an extra Spanish translation run "when the
