@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T08:45:58.020Z",
+  "lastPruned": "2026-12-15T09:00:51.096Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -122151,6 +122151,86 @@
       "decision": "discard",
       "reason": "matched ecuador-narco-conflict on a single token — no substance (score 0.32)",
       "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T09:00:51.040Z",
+      "candidate": {
+        "title": "Avengers Doomsday: Resumen y Mejores Momentos de la Premiere Mundial del lunes 14 de diciembre; detalles de duración, entrevistas con el reparto de la película del MCU y TODAS las novedades sin spoilers - TV Azteca",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVXRyMW5KSlk1TEFUblNNUFl6WHoyR3NDamI1MGcwZ1JZQk5DakdvcDRRd2pZUHBOR1l3em9uUC1taXJDNmdiNGltZFpRMzJjNkpSbWF6VUN1SXFDYVlCcjFHUFVzU2lGUWNJQkQyd3NVSWxuMjdLZXJUXzBUUVhmd1VWc1FvRmJQS29KWnVieVBvOFE3anB2UkNkRGtTYlZGbzhIY052anVJTkZJd0FBRGdWOTV2UQ?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-15T03:28:28.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched tlatelolco-1968 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T09:00:51.042Z",
+      "candidate": {
+        "title": "For weeks, Paris university student Harmonie Dulac-Lelievre has been suffering crippling period pains. She blames exposure to tear gas used by French police against protesters like herself during this autumn's student and pupil demonstrations.",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4p3lnnp7t2f",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T09:00:18.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 48.85,
+          "lon": 2.35,
+          "place": "Paris",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched climate-solutions on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T09:00:51.044Z",
+      "candidate": {
+        "title": "Australia's APA Group slides on $774 million equity raise to fund power generation push reut.rs/4Di46um",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4p2zk2xhd23",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T08:50:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched europe-climate-crisis-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T09:00:51.045Z",
+      "candidate": {
+        "title": "Qatar LNG carrier hit by ‘unidentified object’ in Strait of Hormuz https://aje.news/1jpjh9",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4p3la72y22g",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-15T09:00:04.645Z",
+        "matchedTracker": "hormuz-food-security-crisis",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 26.35,
+          "lon": 56.4,
+          "place": "Strait of Hormuz",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
       "model": null,
       "scanType": "light"
     }
