@@ -12,11 +12,13 @@
  * paths queue to pending so high-confidence breaking news actually reaches
  * the tracker's events file.
  *
- * The public alert (scripts/lib/alert-format.ts, C-05) is labelled as an
- * unverified automated alert with the publisher's name and tier, and goes out
- * only from a tier 1–2 publisher or with two independent publishers on the
- * story; the rest is queued without alerting. Each recorded alert is copied
- * to Bluesky after Telegram (P-10), under a pre-chosen rkey.
+ * The public alert (scripts/lib/alert-format.ts) leads with the cleaned
+ * headline, adds one line of context from the matched tracker's own data
+ * (loadAlertContext), links the tracker and ends with "Automated alert, not
+ * yet verified · publisher (tier N)". It goes out only from a tier 1–2
+ * publisher or with two independent publishers on the story (C-05); the rest
+ * is queued without alerting. Each recorded alert is copied to Bluesky after
+ * Telegram (P-10), under a pre-chosen rkey, with the tracker as a link card.
  *
  * This scan is the only writer of the queue. The heavy scan records the URLs
  * it triaged in public/_hourly/heavy-state.json, and the next light run drops
@@ -25,7 +27,8 @@
  * No LLM call — by design, this path is keyword-only.
  */
 import { pathToFileURL } from 'node:url';
-import { writeFileSync } from 'fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'fs';
+import { join } from 'path';
 import { XMLParser } from 'fast-xml-parser';
 import {
   type Candidate,
@@ -64,8 +67,15 @@ import {
   guessAlertLang,
   isPublicAlert,
   countIndependentSources,
+  cleanHeadline,
+  pickAlertContext,
+  CONTEXT_MAX_AGE_DAYS,
+  type AlertContext,
   type AlertInput,
   type BlueskyAlertRecord,
+  type BlueskyCard,
+  type ContextEvent,
+  type ContextKpi,
 } from './lib/alert-format.js';
 import { createPostOnce, type BskyRecordClient } from './lib/bsky-retry.js';
 
@@ -289,7 +299,10 @@ export interface PublicAlert {
   score: number;
   tracker: string;
   topicKey: string;
+  /** HTML for Telegram's parse_mode "HTML" (alert-format escapes it). */
   telegramText: string;
+  /** Link preview target: the tracker page, so the preview is its card. */
+  telegramPreviewUrl?: string;
   bluesky: BlueskyAlertRecord;
 }
 
@@ -318,7 +331,7 @@ export async function alertAndRecord(
   state: HourlyState,
   alert: PublicAlert,
   deps: {
-    post: (text: string) => Promise<SendOutcome>;
+    post: (text: string, alert: PublicAlert) => Promise<SendOutcome>;
     save: (s: HourlyState) => void;
     onUncertain?: (cand: { title: string; url: string; tracker: string }) => unknown;
     postBluesky?: (record: BlueskyAlertRecord) => Promise<BlueskyResult>;
@@ -326,7 +339,7 @@ export async function alertAndRecord(
     now?: () => Date;
   },
 ): Promise<AlertResult> {
-  const outcome = await deps.post(alert.telegramText);
+  const outcome = await deps.post(alert.telegramText, alert);
   if (outcome === 'rejected') return { outcome };
   const alertedAt = (deps.now ?? (() => new Date()))().toISOString();
   (state.alerted ??= []).push({
@@ -353,7 +366,7 @@ export async function alertAndRecord(
  *  outcome (see SendOutcome). Only `rejected` may be retried by a later scan. */
 export async function postTelegram(
   text: string,
-  opts: { fetchImpl?: FetchLike; env?: Env; timeoutMs?: number } = {},
+  opts: { fetchImpl?: FetchLike; env?: Env; timeoutMs?: number; previewUrl?: string } = {},
 ): Promise<SendOutcome> {
   const env = opts.env ?? process.env;
   const doFetch = opts.fetchImpl ?? (fetch as FetchLike);
@@ -363,16 +376,22 @@ export async function postTelegram(
     console.warn('[light-scan] TELEGRAM_BOT_TOKEN/CHAT_ID missing; skipping post');
     return 'rejected';
   }
-  // Plain text, not Markdown: headlines routinely contain `_`, `*`, `[`, `]`,
-  // `(`, `)` which Telegram's Markdown parser treats as formatting. The text
-  // comes from formatTelegramAlert (label · source · tier, headline, links).
+  // HTML, not Markdown: headlines routinely contain `_`, `*`, `[`, `]`, `(`,
+  // `)` which Markdown treats as formatting, while formatTelegramAlert escapes
+  // `&`, `<`, `>` in everything it did not write itself. The link preview is
+  // pinned to the tracker page so the card shows Watchboard, not the outlet.
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), opts.timeoutMs ?? TELEGRAM_TIMEOUT_MS);
   try {
     const res = await doFetch(`${env.TELEGRAM_API_BASE || 'https://api.telegram.org'}/bot${token}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: false }),
+      body: JSON.stringify({
+        chat_id: chatId,
+        text,
+        parse_mode: 'HTML',
+        link_preview_options: opts.previewUrl ? { url: opts.previewUrl, prefer_large_media: true } : { is_disabled: false },
+      }),
       signal: ac.signal,
     });
     if (res.ok) {
@@ -402,9 +421,78 @@ export async function postTelegram(
   }
 }
 
+/** The record calls plus blob upload, for the link card's image. */
+export interface BskyAlertClient extends BskyRecordClient {
+  /** Upload bytes; resolves to the blob ref an embed's `thumb` takes. */
+  uploadBlob?(data: Uint8Array, encoding: string): Promise<unknown>;
+}
+
+/** Bluesky's limit for an uploaded image blob, in bytes. */
+export const BSKY_BLOB_MAX_BYTES = 1_000_000;
+const THUMB_TIMEOUT_MS = 10_000;
+
+/**
+ * The tracker's OG image as a card thumbnail. The OG PNGs run to ~1 MB
+ * (ukraine.png was 1,000,282 bytes on 2026-12-15, over Bluesky's blob
+ * limit), so it is re-encoded as a 1200-px JPEG with sharp, already a
+ * dependency. Null on any failure: the card then goes out without an image.
+ */
+export async function fetchCardThumb(url: string, fetchImpl: FetchLike = fetch as FetchLike): Promise<{ data: Uint8Array; mime: string } | null> {
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(), THUMB_TIMEOUT_MS);
+  try {
+    const res = await fetchImpl(url, { signal: ac.signal } as RequestInit);
+    const type = res.headers.get('content-type') ?? '';
+    if (!res.ok || !type.startsWith('image/')) {
+      console.warn(`[light-scan] card image ${url}: HTTP ${res.status} ${type}`);
+      return null;
+    }
+    const raw = new Uint8Array(await res.arrayBuffer());
+    try {
+      const { default: sharp } = await import('sharp');
+      const jpeg = await sharp(raw).resize({ width: 1200, withoutEnlargement: true }).jpeg({ quality: 80 }).toBuffer();
+      if (jpeg.length <= BSKY_BLOB_MAX_BYTES) return { data: new Uint8Array(jpeg), mime: 'image/jpeg' };
+    } catch (err) {
+      console.warn('[light-scan] card image re-encode failed:', (err as Error).message);
+    }
+    return raw.length <= BSKY_BLOB_MAX_BYTES ? { data: raw, mime: type } : null;
+  } catch (err) {
+    console.warn(`[light-scan] card image ${url} failed:`, (err as Error).message);
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * The `app.bsky.embed.external` card for an alert's tracker. The image is
+ * uploaded before the post is created, so createPostOnce's retries reuse
+ * one blob and the no-double-post guarantee is unchanged. An image that
+ * cannot be fetched or uploaded leaves a card without one, never a failed post.
+ */
+export async function buildCardEmbed(
+  client: BskyAlertClient,
+  card: BlueskyCard,
+  fetchThumb: (url: string) => Promise<{ data: Uint8Array; mime: string } | null>,
+): Promise<Record<string, unknown>> {
+  let thumb: unknown;
+  if (client.uploadBlob) {
+    try {
+      const img = await fetchThumb(card.thumbUrl);
+      if (img) thumb = await client.uploadBlob(img.data, img.mime);
+    } catch (err) {
+      console.warn('[light-scan] card image upload failed, posting the card without it:', (err as Error).message);
+    }
+  }
+  return {
+    $type: 'app.bsky.embed.external',
+    external: { uri: card.uri, title: card.title, description: card.description, ...(thumb ? { thumb } : {}) },
+  };
+}
+
 /** Log in with BLUESKY_HANDLE / BLUESKY_PASSWORD (the secrets the video and
  *  social posters already use). Null when either is missing. */
-async function loginBluesky(env: Env): Promise<BskyRecordClient | null> {
+async function loginBluesky(env: Env): Promise<BskyAlertClient | null> {
   const handle = env.BLUESKY_HANDLE;
   const password = env.BLUESKY_PASSWORD;
   if (!handle || !password) return null;
@@ -417,24 +505,27 @@ async function loginBluesky(env: Env): Promise<BskyRecordClient | null> {
     did,
     createRecord: async (input) => (await agent.com.atproto.repo.createRecord(input)).data,
     getRecord: async (input) => (await agent.com.atproto.repo.getRecord(input)).data,
+    uploadBlob: async (data, encoding) => (await agent.uploadBlob(data, { encoding })).data.blob,
   };
 }
 
 /**
  * Post the Bluesky copy of an alert. The rkey is chosen before the first
  * attempt (createPostOnce), so a lost response is looked up instead of being
- * posted again. One login per scan, shared by every alert of the run.
+ * posted again. One login per scan, shared by every alert of the run. A
+ * record's `card` becomes the tracker link card (buildCardEmbed).
  */
 export function makeBlueskyPoster(opts: {
   env?: Env;
-  login?: (env: Env) => Promise<BskyRecordClient | null>;
+  login?: (env: Env) => Promise<BskyAlertClient | null>;
+  fetchThumb?: (url: string) => Promise<{ data: Uint8Array; mime: string } | null>;
   sleep?: (ms: number) => Promise<void>;
   delaysMs?: readonly number[];
   now?: () => Date;
 } = {}): (record: BlueskyAlertRecord) => Promise<BlueskyResult> {
   const env = opts.env ?? process.env;
   const login = opts.login ?? loginBluesky;
-  let client: Promise<BskyRecordClient | null> | null = null;
+  let client: Promise<BskyAlertClient | null> | null = null;
   let warned = false;
   return async (record) => {
     if (!env.BLUESKY_HANDLE || !env.BLUESKY_PASSWORD) {
@@ -446,9 +537,11 @@ export function makeBlueskyPoster(opts: {
       client ??= login(env);
       const c = await client;
       if (!c) return { outcome: 'skipped' };
+      const { card, ...fields } = record;
+      const embed = card ? await buildCardEmbed(c, card, opts.fetchThumb ?? ((u) => fetchCardThumb(u))) : undefined;
       const post = await createPostOnce(
         c,
-        { ...record, createdAt: (opts.now ?? (() => new Date()))().toISOString() },
+        { ...fields, ...(embed ? { embed } : {}), createdAt: (opts.now ?? (() => new Date()))().toISOString() },
         {
           sleep: opts.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms))),
           delaysMs: opts.delaysMs,
@@ -521,25 +614,94 @@ function notifyBlueskyFailed(c: { title: string; url: string; tracker: string },
   );
 }
 
+/** What an alert shows of its tracker (tracker.json). */
+export interface AlertTrackerInfo { name?: string; shortName?: string; icon?: string; description?: string }
+
+export function alertTrackerInfo(t: { name?: unknown; shortName?: unknown; icon?: unknown; description?: unknown }): AlertTrackerInfo {
+  const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : undefined);
+  return { name: str(t.name), shortName: str(t.shortName), icon: str(t.icon), description: str(t.description) };
+}
+
 /** Formatted texts for one alert. `sources` is the corroboration count. */
 export function buildPublicAlert(
   cand: { title: string; url: string; source?: string; sourceTier?: 1 | 2 | 3; language?: string },
-  meta: { score: number; tracker: string; trackerName?: string; topicKey: string; sources?: number },
+  meta: {
+    score: number; tracker: string; topicKey: string; sources?: number;
+    info?: AlertTrackerInfo; context?: AlertContext; now?: Date;
+  },
 ): PublicAlert {
   const input: AlertInput = {
     title: cand.title,
     url: cand.url,
     tracker: meta.tracker,
-    trackerName: meta.trackerName,
+    trackerName: meta.info?.name,
+    trackerShortName: meta.info?.shortName,
+    icon: meta.info?.icon,
+    trackerDescription: meta.info?.description,
     publisher: publisherOf(cand),
     sources: meta.sources,
     lang: guessAlertLang(cand),
+    context: meta.context,
+    now: meta.now,
   };
+  const telegram = formatTelegramAlert(input);
   return {
     title: cand.title, url: cand.url, score: meta.score, tracker: meta.tracker, topicKey: meta.topicKey,
-    telegramText: formatTelegramAlert(input),
+    telegramText: telegram.html,
+    telegramPreviewUrl: telegram.previewUrl,
     bluesky: formatBlueskyAlert(input),
   };
+}
+
+const readJson = (path: string): unknown => {
+  try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return null; }
+};
+
+/**
+ * The context line's data for one alert, read from the tracker's own files:
+ * kpis.json and the event partitions of the last CONTEXT_MAX_AGE_DAYS. The
+ * alert's own story (an event the heavy scan already filed) is skipped.
+ * Undefined when nothing qualifies; a read error is never fatal to an alert.
+ */
+export function loadAlertContext(
+  slug: string,
+  title: string,
+  info: AlertTrackerInfo | undefined,
+  opts: { trackersDir?: string; now?: Date } = {},
+): AlertContext | undefined {
+  try {
+    const now = opts.now ?? new Date();
+    const dataDir = join(opts.trackersDir ?? PATHS.trackersDir, slug, 'data');
+    const kpisRaw = readJson(join(dataDir, 'kpis.json'));
+    const kpis = (Array.isArray(kpisRaw) ? kpisRaw : []) as ContextKpi[];
+    const events: ContextEvent[] = [];
+    const evDir = join(dataDir, 'events');
+    if (existsSync(evDir)) {
+      const from = new Date(now.getTime() - CONTEXT_MAX_AGE_DAYS * 86_400_000).toISOString().slice(0, 10);
+      for (const f of readdirSync(evDir)) {
+        const m = f.match(/^(\d{4}-\d{2}-\d{2})\.json$/);
+        if (!m || m[1] < from) continue;
+        const day = readJson(join(evDir, f));
+        if (!Array.isArray(day)) continue;
+        for (const e of day as { title?: unknown; status?: unknown }[]) {
+          if (typeof e?.title === 'string') events.push({ date: m[1], title: e.title, status: typeof e.status === 'string' ? e.status : undefined });
+        }
+      }
+    }
+    const headline = cleanHeadline(title);
+    const key = topicKeyOf(headline);
+    return pickAlertContext({
+      headline,
+      trackerWords: [slug, info?.name ?? '', info?.shortName ?? ''],
+      kpis,
+      events,
+      now,
+      isSameStory: (eventTitle) => sameTopic(key, topicKeyOf(eventTitle)),
+    });
+  } catch (err) {
+    console.warn(`[light-scan] alert context for ${slug} unavailable:`, (err as Error).message);
+    return undefined;
+  }
 }
 
 /** Max age of a queued candidate that may still corroborate a new one. */
@@ -598,7 +760,12 @@ async function main() {
   // One Bluesky session per scan, opened on the first alert that needs it.
   const postBluesky = makeBlueskyPoster();
   const allTrackers = loadAllTrackers();
-  const trackerNames = new Map(allTrackers.map((t) => [t.slug, t.name as string | undefined]));
+  const trackerInfo = new Map(allTrackers.map((t) => [t.slug, alertTrackerInfo(t)]));
+  const alertMeta = (slug: string, title: string) => ({
+    info: trackerInfo.get(slug),
+    context: loadAlertContext(slug, title, trackerInfo.get(slug)),
+  });
+  const postAlert = (text: string, a: PublicAlert) => postTelegram(text, { previewUrl: a.telegramPreviewUrl });
 
   // Retry Telegram alerts that Telegram rejected on a previous scan (the
   // candidate was already queued to pending — only the alert was lost). Only
@@ -614,10 +781,10 @@ async function main() {
       const { outcome } = await alertAndRecord(
         state,
         buildPublicAlert(f, {
-          score: f.score, tracker: f.tracker, trackerName: trackerNames.get(f.tracker), topicKey: topicKeyOf(f.title),
+          score: f.score, tracker: f.tracker, topicKey: topicKeyOf(f.title), ...alertMeta(f.tracker, f.title),
         }),
         {
-          post: (text) => postTelegram(text),
+          post: postAlert,
           // Drop the entry before saving, so a crash later in this scan never
           // re-sends a retried alert that went (or may have gone) public.
           save: (s) => { s.telegramFailed = [...stillFailed, ...pending.slice(i + 1)]; saveState(s); },
@@ -774,11 +941,10 @@ async function main() {
         const result = await alertAndRecord(
           state,
           buildPublicAlert(cand, {
-            score: bestScore, tracker: bestSlug, trackerName: trackerNames.get(bestSlug), topicKey: key,
-            sources,
+            score: bestScore, tracker: bestSlug, topicKey: key, sources, ...alertMeta(bestSlug, cand.title),
           }),
           {
-            post: (text) => postTelegram(text),
+            post: postAlert,
             // state.seen already holds this scan's earlier candidates; write
             // the queue with it so a later crash cannot leave them "seen"
             // on disk but missing from pending-candidates.json.
