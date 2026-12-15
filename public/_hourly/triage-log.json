@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T08:00:39.309Z",
+  "lastPruned": "2026-12-15T08:15:43.954Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -121830,6 +121830,103 @@
       "decision": "discard",
       "reason": "matched mexico-us-conflict on a single token — no substance (score 0.26)",
       "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T08:15:43.888Z",
+      "candidate": {
+        "title": "‘He’s going to veto it anyway’: Hopes for year-end legislating fade as Iran talks falter - Politico",
+        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1yc2tvaXJva3h4YUlxTzI4Y29vYWpQNDQxNDQxbGh4WGhzRzFFNmtNZEhUd2lpV1lZVU1PTkhtMG9BMVFYT21RNDgzSWY3dEJDWHpRRmRfQllad0lMRnAyM1hRazdSeFh0SWRPTG5Ub0taeUxnVW94bDZR?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T01:37:00.000Z",
+        "matchedTracker": "iran",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 32.4,
+          "lon": 53.7,
+          "place": "Iran",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T08:15:43.890Z",
+      "candidate": {
+        "title": "Cyberattack leaves shelves empty and halts online shopping at Australia's Woolworths grocery stores - AP News",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPaEJaS0EyX0UzNTlyUU1nc09KZHJ4akF6b0FuTFlPR3JQTkM2d3J2WkpHTkZEOTNMcjRzN19uUGp2MkJHMjZRM1AzSlljM05lSHRlSGVGVWt0MHQ0MjNya0FpalhOclhjSXNfSjJ4WkpzS3JkUkExLTlpWkRMd2pIamZjTk1QNS1rNk9QaWQyWFdYNy1QRWp5aDNuUmhveDJ4a0NlZ204M2ZobWRqa2VxNWp2bF9JUTlES2tjV1AtX24?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T05:31:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T08:15:43.892Z",
+      "candidate": {
+        "title": "India says US trade deal will benefit textiles, drugs, farm exports reut.rs/4kgT7tt",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4oz2ygrqr2q",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T08:15:12.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T08:15:43.894Z",
+      "candidate": {
+        "title": "Dustin Johnson ($42.8M) leads former LIV players seeking $200M+ in unpaid wages reut.rs/3WvT4Rt",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4oys2ahry2a",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T08:10:12.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T08:15:43.895Z",
+      "candidate": {
+        "title": "Aid group criticizes G20 for ignoring conflict proliferation reut.rs/3VTNuIe",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4oyj2q4aq24",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T08:05:10.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
       "model": null,
       "scanType": "light"
     }
