@@ -34,7 +34,7 @@ export interface PatchableEntry {
   id?: string;
   status?: string;
   text?: string;
-  approval?: 'manual' | 'auto';
+  approval?: 'manual' | 'auto' | 'rules';
   postedTo?: Partial<Record<Platform, unknown>> | null;
   [key: string]: unknown;
 }

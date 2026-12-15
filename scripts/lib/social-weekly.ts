@@ -7,6 +7,10 @@
  * /social/, and the posters read only the day's file, so all five threads of
  * November expired unposted at midnight (audit 2026-12, SC-04 / S-e).
  *
+ * Its quality rules are this module's: no hollow digest, every part within
+ * X's 280 and Bluesky's 300 with the poster's link and label, and whole
+ * sentences only (a summary whose first sentence does not fit is left out).
+ *
  * The thread is now auto-approved, because nothing in it is written by a
  * model: every part is a tracker's own digest text, hollow digests ("no new
  * events") left out, cut at a sentence to fit. Its judge says exactly that
@@ -64,7 +68,11 @@ function sentencesOf(flat: string): string[] {
   return flat.split(/(?<=[.!?])\s+/).filter((x) => x.trim() !== '');
 }
 
-/** Whole sentences of `summary` that fit in `make(summary)`, else a word cut. */
+/**
+ * Whole sentences of `summary` that fit in `make(summary)`, else '' (the part
+ * then carries only the tracker name and link). Never a sentence cut in the
+ * middle: "…" endings read as a broken post (audit 2026-12-14, item 2).
+ */
 export function fitSummary(summary: string, make: (s: string) => string): string {
   const flat = summary.replace(/\s+/g, ' ').trim();
   if (fits(make(flat))) return flat;
@@ -76,15 +84,7 @@ export function fitSummary(summary: string, make: (s: string) => string): string
     if (!fits(make(next))) break;
     acc = `${next} `;
   }
-  if (acc.trim()) return acc.trim();
-  const words = flat.split(' ');
-  let cut = '';
-  for (const w of words) {
-    const next = cut ? `${cut} ${w}` : w;
-    if (!fits(make(`${next}…`))) break;
-    cut = next;
-  }
-  return `${cut}…`;
+  return acc.trim();
 }
 
 const NOTHING_SENTENCE = /^(no (new|other|further|verifi)|nightly review[^.]*\bno\b|searches?\b[^.]*\b(no|nothing)\b|only the meta)/i;
@@ -124,7 +124,8 @@ export function buildWeeklyThread(trackers: readonly WeeklyTrackerInput[], opts:
     const url = `${base}/${r.slug}/`;
     const make = (s: string) => `${head}\n${s}\n${url}`;
     const text = r.week.map((d) => newsText(d.summary ?? '')).find((t) => t) ?? '';
-    parts.push(text ? make(fitSummary(text, make)) : `${head}\n${url}`);
+    const fitted = text ? fitSummary(text, make) : '';
+    parts.push(fitted ? make(fitted) : `${head}\n${url}`);
   }
   // The poster appends "\n\n{link}" to the last part (Bluesky also the AI
   // label, bluesky-post.ts threadLastPost), so the closing line stays last.

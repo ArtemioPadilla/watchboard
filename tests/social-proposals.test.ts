@@ -61,6 +61,21 @@ describe('selectProposals', () => {
   });
 });
 
+describe('selectProposals after publishing by rules (2026-12-15)', () => {
+  it('still offers X the rule-approved types (they used to wait in review), and never a dropped entry', () => {
+    const base = { type: 'contested', voice: 'analyst', tracker: 't', lang: 'en', text: 'x', hashtags: [], link: 'https://watchboard.dev/t/', image: null, memegenUrl: null, publishAt: '2026-12-08T08:00:00Z', estimatedCost: 0, judge: { score: 1, verdict: 'PUBLISH', comment: '', factChecks: [], method: 'rules' }, threadTweets: null, tweetId: null, postedAt: null };
+    const q = [
+      { ...base, id: 'rules', status: 'auto_approved', approval: 'rules' },
+      { ...base, id: 'rules-on-bsky', status: 'posted', approval: 'rules', postedTo: { bluesky: { id: 'a', at: 'z' } } },
+      { ...base, id: 'rules-on-x', status: 'posted', approval: 'rules', postedTo: { x: { id: 'a', at: 'z' } } },
+      { ...base, id: 'dropped', status: 'dropped', dropReason: 'judge: …' },
+      { ...base, id: 'auto', type: 'digest', status: 'auto_approved' },
+    ] as unknown as QueueEntry[];
+    expect(selectProposals(q, EMPTY_STATE).map((e) => e.id)).toEqual(['rules', 'rules-on-bsky']);
+    expect(waitingLabel(q[0].status, q[0])).toBe('approved by rules for Bluesky; X needs a human');
+  });
+});
+
 describe('notified state', () => {
   it('adds without dropping what is already there', () => {
     const at = new Date('2026-10-17T22:00:00Z');

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   isDueOn, markPostedOn, selectDue, approvalOf, selectDueAcross, selectMissedAcross, queueDatesToRead, CATCH_UP_MS,
+  markDroppedOn, lastPostedAt, spacingWaitMs, BLUESKY_MIN_GAP_MS,
   type TrackedEntry,
 } from './social-due';
 
@@ -144,5 +145,64 @@ describe('catch-up of missed slots (C-08)', () => {
     expect(selectDueAcross([y, t], 'x', now, opts)).toHaveLength(1);
     markPostedOn(a, 'x', { id: '1', at: now.toISOString() });
     expect(selectDueAcross([y, t], 'x', now, opts)).toHaveLength(0);
+  });
+});
+
+// Owner decision O5 (2026-12-15): Bluesky publishes by rules; X keeps its human gate.
+describe('rule approvals and post-time drops', () => {
+  const bsky = { allowAutoApproved: true, allowRulesApproved: true };
+
+  it('a rule-approved entry is due on Bluesky and never on X, even with X_ALLOW_AUTO_APPROVED', () => {
+    const e = entry({ type: 'contested', status: 'auto_approved', approval: 'rules' });
+    expect(isDueOn(e, 'bluesky', now, bsky)).toBe(true);
+    expect(isDueOn(e, 'x', now, { allowAutoApproved: true })).toBe(false);
+    expect(isDueOn(e, 'x', now, { allowAutoApproved: false })).toBe(false);
+    // Without the Bluesky option, a rules approval is not enough anywhere.
+    expect(isDueOn(e, 'bluesky', now, { allowAutoApproved: true })).toBe(false);
+  });
+
+  it('a human approval in /social/ (approval: manual) opens X again, after Bluesky posted it', () => {
+    const e = entry({ type: 'contested', status: 'auto_approved', approval: 'rules' });
+    markPostedOn(e, 'bluesky', { id: 'at://1', at: now.toISOString() });
+    expect(e.approval).toBe('rules');
+    expect(isDueOn(e, 'x', now, { allowAutoApproved: false })).toBe(false);
+    e.approval = 'manual'; // what applyAction('approve') writes
+    expect(isDueOn(e, 'x', now, { allowAutoApproved: false })).toBe(true);
+    expect(isDueOn(e, 'bluesky', now, bsky)).toBe(false);
+  });
+
+  it('dropped entries are due nowhere; a per-platform drop leaves the other platform alone', () => {
+    expect(isDueOn(entry({ status: 'dropped' as TrackedEntry['status'] }), 'bluesky', now, bsky)).toBe(false);
+
+    const fresh = entry();
+    markDroppedOn(fresh, 'bluesky', 'contradiction');
+    expect(fresh).toMatchObject({ status: 'dropped', dropReason: 'contradiction', droppedOn: { bluesky: 'contradiction' } });
+
+    const onX = entry();
+    markPostedOn(onX, 'x', { id: '1', at: now.toISOString() });
+    markDroppedOn(onX, 'bluesky', 'contradiction');
+    expect(onX.status).toBe('posted');
+    expect(onX.dropReason).toBeUndefined();
+    expect(isDueOn(onX, 'bluesky', now, bsky)).toBe(false);
+  });
+});
+
+describe('Bluesky spacing', () => {
+  it('is 45 minutes', () => {
+    expect(BLUESKY_MIN_GAP_MS).toBe(45 * 60_000);
+  });
+
+  it('reads the last post from the queue files and from history', () => {
+    const files = [{ date: '2026-09-28', entries: [entry({ postedTo: { bluesky: { id: 'a', at: '2026-09-28T08:00:00Z' }, x: { id: 'x', at: '2026-09-28T12:59:00Z' } } })] }];
+    expect(lastPostedAt(files, [], 'bluesky')).toBe(Date.parse('2026-09-28T08:00:00Z'));
+    expect(lastPostedAt(files, [{ platform: 'bluesky', publishedAt: '2026-09-28T12:30:00Z' }, { platform: 'x', publishedAt: '2026-09-28T13:00:00Z' }], 'bluesky'))
+      .toBe(Date.parse('2026-09-28T12:30:00Z'));
+    expect(lastPostedAt([], [], 'bluesky')).toBeNull();
+  });
+
+  it('waits until 45 minutes have passed', () => {
+    expect(spacingWaitMs(null, now)).toBe(0);
+    expect(spacingWaitMs(now.getTime() - 44 * 60_000, now)).toBe(60_000);
+    expect(spacingWaitMs(now.getTime() - 45 * 60_000, now)).toBe(0);
   });
 });
