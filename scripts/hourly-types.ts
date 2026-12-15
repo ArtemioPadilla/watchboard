@@ -53,6 +53,14 @@ export interface AlertedEntry {
   /** 'es': sent to the Spanish channels. Cap and cooldown count per language
    *  channel; an entry without it is the English channel's. */
   lang?: 'es';
+  /** The alerted article's URL. telegram-notify.yml matches a tracker update
+   *  to its alert by this URL among the event's sources (read-only: the light
+   *  scan stays the only writer of state.json). */
+  url?: string;
+  /** Telegram `message_id` of the alert in its language's channel (`lang`),
+   *  so the tracker update for the same story is sent as a reply to it.
+   *  Absent for an `uncertain` send (Telegram returned no id). */
+  telegramMessageId?: number;
 }
 
 export interface ManifestUpdate {

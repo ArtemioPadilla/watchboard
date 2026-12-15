@@ -69,6 +69,17 @@ describe('delivery canary (O-03)', () => {
     expect(s).toContain("LIGHT_SCAN_MAX_AGE_MIN: ${{ vars.LIGHT_SCAN_MAX_AGE_MIN || '60' }}");
   });
 
+  // 2026-12-15: the Worker scheduler (GITHUB_DISPATCH_TOKEN) is watched by the delivery job.
+  it('the delivery job checks the scheduler, and its dry-run can break it', () => {
+    const canary = read('scripts/metrics/delivery-canary.ts');
+    expect(canary).toContain("'https://push.watchboard.dev/health'");
+    expect(canary).toContain("workflows?.['light-scan.yml']");
+    expect(canary).toMatch(/schedulerMaxAgeMin: 30/);
+    expect(wf).toMatch(/options: \[none, light-scan, telegram, deploy, artifact, scheduler\]/);
+    // The delivery job is the one running every 3 h, and it alerts only the ops chat.
+    expect(step(wf, 'Check delivery')).toContain('--alert');
+  });
+
   it('the canary reads the quota of its own Claude session', () => {
     expect(step(wf, 'Check Claude quota')).toContain('steps.claude.outputs.execution_file');
   });
