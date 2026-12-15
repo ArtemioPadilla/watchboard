@@ -9,13 +9,23 @@
  * (audits/notificaciones.md) found tier-4 channels (tg:disclosetv,
  * tg:insiderpaper, osinttechnical) going out as "Breaking".
  *
- * Now every public alert:
- *   - opens with one label line that says what it is: an automated alert,
- *     not verified by anyone, with the publisher's name and its tier from the
- *     fixed table in src/lib/source-tiers.ts (the light scan is keyword-only,
- *     no model involved, so the label says "automated", not "AI");
- *   - carries the headline, the source link and the tracker link;
- *   - never shows the slug-as-label or the score.
+ * Since C-05 an alert never shows the slug-as-label or the score, and names
+ * its publisher with the tier from the fixed table in src/lib/source-tiers.ts
+ * (the light scan is keyword-only, no model involved, so it says
+ * "automated", not "AI").
+ *
+ * The 2026-12-14 communications audit found the C-05 layout still added
+ * nothing of Watchboard's own: a warning label on top, then the outlet's
+ * headline with its own short link ("… reut.rs/3YuJUFp"), 26 Bluesky alerts
+ * and 0 interactions. So the message now leads with the cleaned headline
+ * (cleanHeadline), adds one line of context taken only from the tracker's
+ * own data when there is any (pickAlertContext: a matching KPI with its
+ * as-of date, or the tracker's latest event), links the tracker (Bluesky: as
+ * a link card with its OG image), and keeps the honesty line last:
+ * "Automated alert, not yet verified · <publisher> (tier N) · source".
+ * Everything is English (owner decision 2026-12-14); only the headline keeps
+ * its own language. To fit a limit the context line goes first, then whole
+ * sentences of the headline, then whole words: a word is never cut.
  *
  * And an alert is public only when its publisher is tier 1–2, or when at
  * least two independent publishers carry the same story. Everything else is
@@ -186,15 +196,240 @@ export function guessAlertLang(c: { title: string; source?: string; language?: s
   return es >= 2 && es > en ? 'es' : 'en';
 }
 
-const TIER_WORD: Record<AlertLang, Record<Tier, string>> = {
-  en: { 1: 'official', 2: 'major outlet', 3: 'institutional', 4: 'low confidence' },
-  es: { 1: 'oficial', 2: 'medio principal', 3: 'institucional', 4: 'baja confianza' },
-};
+// ── Headline cleaning ────────────────────────────────────────────────────────
 
-const COPY = {
-  en: { label: 'Unverified automated alert', via: 'via', sources: 'sources', source: 'Source', tracker: 'Tracker' },
-  es: { label: 'Alerta automática sin verificar', via: 'vía', sources: 'fuentes', source: 'Fuente', tracker: 'Seguimiento' },
-} as const;
+/**
+ * Length at which src/lib/realtime-sources.ts cuts Bluesky and Telegram post
+ * text into a candidate title. A title this long may end mid-sentence.
+ */
+export const RAW_TITLE_MAX = 280;
+
+/** Shorteners and link hosts that publishers append to their own posts. */
+const BARE_LINK = /(?:^|\s)(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}\/\S*/gi;
+const URL_ANYWHERE = /\s*https?:\/\/\S*/gi;
+/** "JUST IN -", "BREAKING:", "NEW 🚨" — capitals, or any case followed by a separator. */
+const LEAD_MARKER_CAPS = /^(?:(?:JUST IN|BREAKING NEWS|BREAKING|NEW|ALERT|DEVELOPING|URGENT|UPDATE|FLASH)(?=[\s:\-–—|]|$)\s*[:\-–—|]?\s*)+/;
+const LEAD_MARKER_ANY = /^(?:(?:just in|breaking news|breaking|developing|urgent)\s*[:\-–—|]\s*)+/i;
+const EMOJI = /[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}]/gu;
+
+/** Strip " - Reuters", " | AP News" when the tail names an outlet (or always, for an aggregator's title). */
+function stripOutletSuffix(title: string, publisher?: AlertPublisher): string {
+  let out = title;
+  if (publisher?.via) {
+    // Google News titles always end in " - Outlet"; a tagline after the outlet
+    // ("ABC News - Breaking News, Latest News and Videos") goes with it below.
+    out = splitOutletSuffix(out).headline;
+  }
+  for (let i = 0; i < 2; i++) {
+    const m = out.match(/^(.*\S)\s+[-–—|]\s+([^-–—|]{2,60})$/);
+    if (!m) break;
+    const tail = m[2].trim();
+    const named = majorOutletForName(tail)
+      || (publisher && tail.toLowerCase() === publisher.name.toLowerCase())
+      || /^(?:AP News|AP|Reuters|BBC News|Al Jazeera English)$/i.test(tail);
+    if (!named) break;
+    out = m[1];
+  }
+  return out;
+}
+
+function cleanParagraph(p: string, publisher?: AlertPublisher): string {
+  let s = p
+    // "READ: <link>" and "Follow @X for more news" before spaces collapse:
+    // the double space is what tells a sign-off from a headline ending in "follow".
+    .replace(/\s*\bREAD:\s*\S*/g, ' ')
+    .replace(/(?:\s{2,}|(?<=[.!?”"’)])\s+)Follow\b(?:\s+(?:us|@\w+)[^\n]*)?\s*$/, '')
+    .replace(URL_ANYWHERE, ' ')
+    .replace(BARE_LINK, ' ')
+    .replace(EMOJI, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  s = s.replace(LEAD_MARKER_CAPS, '').replace(LEAD_MARKER_ANY, '');
+  // A trailing run of hashtags is a tag list; an inline one is a word.
+  s = s.replace(/(?:\s*#[\p{L}\p{N}_]+)+\s*$/u, '').replace(/(^|\s)#(?=\p{L})/gu, '$1');
+  // What a removed link leaves behind: "Read here:", "More:", a "@handle" sign-off.
+  s = s.replace(/(?:\s+@\w+)+\s*$/, '')
+    .replace(/\s*\b(?:Read|Read more|Read here|More|More here|Details|Watch here|Listen here)\s*:\s*$/i, '');
+  s = stripOutletSuffix(s.trim(), publisher);
+  return s.replace(/\s*[:|\-–—]\s*$/, '').replace(/\s+/g, ' ').trim();
+}
+
+const SENTENCE_END = /[.!?…]["”’')\]]?$/;
+
+/**
+ * The headline as a reader should see it: no outlet suffix, no short link,
+ * no "JUST IN -" / "BREAKING:", no hashtag list, no "Follow @… for more",
+ * no "READ: <link>", one line. A multi-paragraph post keeps its first
+ * paragraph when that is a sentence of its own. A title the realtime poller
+ * cut at RAW_TITLE_MAX loses its unfinished last sentence, or its unfinished
+ * last word (marked "…"), so a word is never shown cut in half.
+ * Falls back to the flattened raw title if cleaning would leave nothing.
+ */
+export function cleanHeadline(title: string, publisher?: AlertPublisher): string {
+  const raw = title.replace(/\r/g, '');
+  const paras = raw.split(/\n\s*\n/).map((p) => cleanParagraph(p, publisher)).filter(Boolean);
+  if (paras.length === 0) return raw.replace(/\s+/g, ' ').trim();
+  let out = paras[0].split(' ').length >= 6 ? paras[0] : paras.join(' ');
+
+  const rawTail = raw.trimEnd().split(/\s+/).pop() ?? '';
+  const cutByPoller = raw.length >= RAW_TITLE_MAX && out === paras.join(' ') && out.endsWith(rawTail) && !SENTENCE_END.test(out);
+  if (cutByPoller) {
+    const sentences = splitSentences(out);
+    out = sentences.length > 1 ? sentences.slice(0, -1).join(' ') : `${out.replace(/\s+\S+$/, '')}…`;
+  }
+  return out;
+}
+
+/** Sentences of a headline; the last one may lack its full stop. */
+export function splitSentences(s: string): string[] {
+  return s.match(/[^.!?…]+(?:[.!?…]+["”’')\]]?(?=\s|$)|$)\s*/g)?.map((x) => x.trim()).filter(Boolean) ?? [s];
+}
+
+/**
+ * Shorten to at most `max` units of `measure` without cutting a word: whole
+ * sentences first, then whole words with "…". Never returns an empty string
+ * when the first word fits.
+ */
+export function fitHeadline(headline: string, max: number, measure: (s: string) => number = graphemeLength): string {
+  if (measure(headline) <= max) return headline;
+  const sentences = splitSentences(headline);
+  for (let n = sentences.length - 1; n >= 1; n--) {
+    const s = sentences.slice(0, n).join(' ');
+    if (measure(s) <= max) return s;
+  }
+  const words = headline.split(' ');
+  let out = '';
+  for (const w of words) {
+    const next = out ? `${out} ${w}` : w;
+    if (measure(`${next}…`) > max) break;
+    out = next;
+  }
+  return out ? `${out.replace(/[\s,;:\-–—]+$/, '')}…` : '';
+}
+
+// ── Watchboard context ───────────────────────────────────────────────────────
+
+/** Context older than this is not "context" any more. */
+export const CONTEXT_MAX_AGE_DAYS = 14;
+/** Longest event title quoted in the context line. */
+export const CONTEXT_EVENT_TITLE_MAX = 120;
+/** Longest KPI value quoted in the context line. */
+const CONTEXT_KPI_VALUE_MAX = 40;
+
+export type AlertContext =
+  | { kind: 'event'; date: string; title: string }
+  | { kind: 'kpi'; label: string; value: string; asOf: string; contested: boolean };
+
+export interface ContextEvent { date: string; title: string; status?: string }
+export interface ContextKpi {
+  label: string;
+  value: string;
+  lastUpdated?: string;
+  contested?: boolean;
+  dayCounter?: unknown;
+}
+
+const STOP = new Set([
+  'about', 'after', 'against', 'amid', 'among', 'also', 'been', 'before', 'being', 'between', 'could', 'during',
+  'from', 'have', 'into', 'just', 'last', 'more', 'most', 'near', 'over', 'says', 'said', 'than', 'that', 'their',
+  'them', 'then', 'there', 'these', 'they', 'this', 'those', 'three', 'under', 'until', 'upon', 'were', 'what',
+  'when', 'where', 'which', 'while', 'will', 'with', 'within', 'without', 'would', 'year', 'years', 'week', 'today',
+  // KPI-label boilerplate that matches everything
+  'total', 'estimated', 'estimate', 'confirmed', 'number', 'days', 'since', 'current', 'latest', 'reported',
+  'percent', 'rate', 'level', 'official', 'count', 'status', 'cumulative', 'overall',
+]);
+
+function stem(w: string): string {
+  return w.replace(/(?:ings|ing|ies|ied|es|ed|s)$/, '') || w;
+}
+
+/** Meaningful word stems of a text, minus the given identity words. */
+export function contentStems(text: string, exclude: Set<string> = new Set()): Set<string> {
+  const out = new Set<string>();
+  for (const w of text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9]+/g) ?? []) {
+    if (w.length < 4 || STOP.has(w) || /^\d+$/.test(w)) continue;
+    const s = stem(w);
+    if (!exclude.has(s)) out.add(s);
+  }
+  return out;
+}
+
+const DAY_MS = 86_400_000;
+const isoDay = (s: string | undefined): string | null => (s && /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : null);
+
+/**
+ * One line of context from the tracker's own data, or undefined. Never
+ * invented: every word comes from kpis.json or an event partition.
+ *
+ *   1. A KPI whose label shares a meaningful word with the headline (the
+ *      tracker's own name words do not count), re-verified within
+ *      CONTEXT_MAX_AGE_DAYS. Most shared words wins, then the newest, then
+ *      file order. Calendar counters are skipped.
+ *   2. Otherwise the newest event of the last CONTEXT_MAX_AGE_DAYS that is
+ *      not marked unverified, is not this same story, and has a title short
+ *      enough to quote whole.
+ */
+export function pickAlertContext(input: {
+  headline: string;
+  /** Tracker slug, name, short name: words that match every headline of the tracker. */
+  trackerWords: string[];
+  kpis: ContextKpi[];
+  /** Events, any order; `date` is the partition day (YYYY-MM-DD). */
+  events: ContextEvent[];
+  now: Date;
+  isSameStory?: (eventTitle: string) => boolean;
+}): AlertContext | undefined {
+  const today = input.now.toISOString().slice(0, 10);
+  const from = new Date(input.now.getTime() - CONTEXT_MAX_AGE_DAYS * DAY_MS).toISOString().slice(0, 10);
+  const inWindow = (d: string | null): d is string => !!d && d >= from && d <= today;
+
+  const identity = contentStems(input.trackerWords.join(' ').replace(/-/g, ' '));
+  const headWords = contentStems(input.headline, identity);
+  let best: { kpi: ContextKpi; asOf: string; overlap: number; i: number } | null = null;
+  input.kpis.forEach((kpi, i) => {
+    const asOf = isoDay(kpi.lastUpdated);
+    if (!inWindow(asOf) || kpi.dayCounter) return;
+    const value = kpi.value?.trim();
+    if (!value || value.length > CONTEXT_KPI_VALUE_MAX || !kpi.label?.trim()) return;
+    let overlap = 0;
+    for (const w of contentStems(kpi.label, identity)) if (headWords.has(w)) overlap++;
+    if (overlap === 0) return;
+    if (!best || overlap > best.overlap || (overlap === best.overlap && asOf > best.asOf)) best = { kpi, asOf, overlap, i };
+  });
+  if (best) {
+    const { kpi, asOf } = best as { kpi: ContextKpi; asOf: string };
+    return { kind: 'kpi', label: kpi.label.trim(), value: kpi.value.trim(), asOf, contested: kpi.contested === true };
+  }
+
+  const events = input.events
+    .map((e, i) => ({ e, i, date: isoDay(e.date) }))
+    .filter((x): x is { e: ContextEvent; i: number; date: string } => inWindow(x.date))
+    .sort((a, b) => (a.date === b.date ? a.i - b.i : a.date < b.date ? 1 : -1));
+  for (const { e, date } of events) {
+    const title = e.title?.replace(/\s+/g, ' ').trim();
+    if (!title || title.length > CONTEXT_EVENT_TITLE_MAX) continue;
+    if (e.status === 'unverified') continue;
+    if (input.isSameStory?.(title)) continue;
+    return { kind: 'event', date, title };
+  }
+  return undefined;
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** "Dec 12", or "Dec 12, 2025" outside the current year. */
+export function shortDate(iso: string, now: Date): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  const md = `${MONTHS[m - 1]} ${d}`;
+  return y === now.getUTCFullYear() ? md : `${md}, ${y}`;
+}
+
+/** The context line's text. */
+export function contextLine(c: AlertContext, now: Date): string {
+  if (c.kind === 'event') return `Previously on the tracker (${shortDate(c.date, now)}): ${c.title}`;
+  return `On the tracker: ${c.label}: ${c.value}, as of ${shortDate(c.asOf, now)}${c.contested ? ' (contested)' : ''}`;
+}
+
+// ── The message ──────────────────────────────────────────────────────────────
 
 export interface AlertInput {
   title: string;
@@ -203,48 +438,129 @@ export interface AlertInput {
   tracker: string;
   /** Tracker display name; the slug is never shown as a label. */
   trackerName?: string;
+  /** Short name ("Ukraine"), preferred in the link text. */
+  trackerShortName?: string;
+  /** The tracker's own emoji (tracker.json `icon`), the one the social posts use. */
+  icon?: string;
+  /** One-sentence tracker description, for the Bluesky link card. */
+  trackerDescription?: string;
   publisher: AlertPublisher;
   /** Independent publishers carrying the story (shown when ≥ 2). */
   sources?: number;
+  /** Language of the headline. The rest of the message is English (owner decision 2026-12-14). */
   lang: AlertLang;
+  /** From pickAlertContext(); omitted when the tracker has nothing reliable. */
+  context?: AlertContext;
+  /** Clock for the context dates. */
+  now?: Date;
 }
 
-/**
- * The one-line label, e.g.
- *   "⚠️ Alerta automática sin verificar · Reuters · tier 2 (medio principal)"
- *   "⚠️ Unverified automated alert · Reuters via Google News · tier 4 (low confidence) · 2 sources"
- */
-export function alertLabel(a: AlertInput): string {
-  const t = COPY[a.lang];
-  const who = a.publisher.via && a.publisher.via !== a.publisher.name
-    ? `${a.publisher.name} ${t.via} ${a.publisher.via}`
-    : a.publisher.name;
-  const parts = [`⚠️ ${t.label}`, who, `tier ${a.publisher.tier} (${TIER_WORD[a.lang][a.publisher.tier]})`];
-  if ((a.sources ?? 0) >= CORROBORATION_MIN_SOURCES) parts.push(`${a.sources} ${t.sources}`);
+export const ALERT_DISCLOSURE = 'Automated alert, not yet verified';
+
+export function trackerUrl(slug: string, utm?: string): string {
+  return `${SITE_URL}/${slug}/${utm ? `?${utm}` : ''}`;
+}
+
+export function ogImageUrl(slug: string): string {
+  return `${SITE_URL}/og/${slug}.png`;
+}
+
+/** "Reuters via Google News (tier 4) · 2 sources" — who published it, never the score. */
+export function publisherLine(a: Pick<AlertInput, 'publisher' | 'sources'>): string {
+  const p = a.publisher;
+  const who = p.via && p.via !== p.name ? `${p.name} via ${p.via}` : p.name;
+  const parts = [`${who} (tier ${p.tier})`];
+  if ((a.sources ?? 0) >= CORROBORATION_MIN_SOURCES) parts.push(`${a.sources} sources`);
   return parts.join(' · ');
 }
 
-/** One line, no control characters; aggregator titles lose their " - Outlet" tail (the label names it). */
-export function cleanHeadline(a: Pick<AlertInput, 'title' | 'publisher'>): string {
-  const flat = a.title.replace(/\s+/g, ' ').trim();
-  return a.publisher.via ? splitOutletSuffix(flat).headline : flat;
+function trackerLabel(a: AlertInput): string {
+  const short = a.trackerShortName?.trim();
+  if (short) return /\btracker\b/i.test(short) ? short : `${short} tracker`;
+  return a.trackerName?.trim() || 'Tracker';
 }
 
-export function trackerUrl(slug: string, lang: AlertLang, utm?: string): string {
-  return `${SITE_URL}/${lang === 'es' ? 'es/' : ''}${slug}/${utm ? `?${utm}` : ''}`;
+/** A piece of a line: text, optionally a link and a style (Telegram only). */
+interface Seg { text: string; href?: string; style?: 'b' | 'i' }
+type Line = Seg[];
+
+interface Parts {
+  head: string;
+  context?: string;
+  /** Telegram only: the tracker link line. Bluesky carries the tracker as a link card. */
+  link?: Line;
+  foot: Line;
 }
 
-/** Plain-text Telegram message (no Markdown: headlines carry `_*[]()`). */
-export function formatTelegramAlert(a: AlertInput): string {
-  const t = COPY[a.lang];
-  const tracker = a.trackerName ? `${t.tracker} · ${a.trackerName}` : t.tracker;
-  return [
-    alertLabel(a),
-    cleanHeadline(a),
-    '',
-    `${t.source}: ${a.url}`,
-    `${tracker}: ${trackerUrl(a.tracker, a.lang)}`,
-  ].join('\n');
+function layout(p: Parts, opts: { boldHead: boolean; italicFoot: boolean }): Line[] {
+  const lines: Line[] = [[{ text: p.head, ...(opts.boldHead ? { style: 'b' as const } : {}) }]];
+  if (p.context || p.link) lines.push([]);
+  if (p.context) lines.push([{ text: p.context }]);
+  if (p.link) lines.push(p.link);
+  lines.push([]);
+  lines.push(opts.italicFoot ? p.foot.map((s) => ({ ...s, style: 'i' as const })) : p.foot);
+  return lines;
+}
+
+const plainOf = (lines: Line[]) => lines.map((l) => l.map((s) => s.text).join('')).join('\n');
+
+/**
+ * Fit the message: drop the context line first, then shorten the headline by
+ * whole sentences, then by whole words. The footer (honesty line) and the
+ * link are never dropped.
+ */
+function fit(a: AlertInput, build: (head: string, context?: string) => Line[], max: number, measure: (s: string) => number): Line[] {
+  const now = a.now ?? new Date();
+  const headline = cleanHeadline(a.title, a.publisher);
+  const icon = a.icon?.trim();
+  const head = (h: string) => (icon ? `${icon} ${h}` : h);
+  const context = a.context ? contextLine(a.context, now) : undefined;
+
+  let lines = build(head(headline), context);
+  if (measure(plainOf(lines)) <= max) return lines;
+  lines = build(head(headline));
+  const over = measure(plainOf(lines)) - max;
+  if (over <= 0) return lines;
+  const room = measure(headline) - over;
+  return build(head(fitHeadline(headline, room, measure) || headline));
+}
+
+/** Telegram's sendMessage limit, in characters of text after entity parsing. */
+export const TELEGRAM_MAX_CHARS = 4096;
+
+const escHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escAttr = (s: string) => escHtml(s).replace(/"/g, '&quot;');
+
+export interface TelegramAlertMessage {
+  /** HTML (parse_mode "HTML"): every piece of outside text is escaped. */
+  html: string;
+  /** Link preview: the tracker page, so the preview shows its card. */
+  previewUrl: string;
+}
+
+/**
+ *   🇺🇦 <b>Headline</b>
+ *
+ *   Previously on the tracker (Dec 12): …
+ *   <a>Ukraine tracker on Watchboard</a>
+ *
+ *   <i>Automated alert, not yet verified · BBC (tier 2) · <a>source</a></i>
+ */
+export function formatTelegramAlert(a: AlertInput): TelegramAlertMessage {
+  const link = trackerUrl(a.tracker, 'utm_source=telegram&utm_medium=alert');
+  const build = (head: string, context?: string) => layout({
+    head,
+    context,
+    link: [{ text: `${trackerLabel(a)} on Watchboard`, href: link }],
+    foot: [{ text: `${ALERT_DISCLOSURE} · ${publisherLine(a)} · ` }, { text: 'source', href: a.url }],
+  }, { boldHead: true, italicFoot: true });
+  const lines = fit(a, build, TELEGRAM_MAX_CHARS, (s) => s.length);
+  const html = lines.map((l) => {
+    const inner = l.map((s) => (s.href ? `<a href="${escAttr(s.href)}">${escHtml(s.text)}</a>` : escHtml(s.text))).join('');
+    const style = l[0]?.style;
+    return style && l.every((s) => s.style === style) ? `<${style}>${inner}</${style}>` : inner;
+  }).join('\n');
+  return { html, previewUrl: link };
 }
 
 export interface BskyLinkFacet {
@@ -252,14 +568,25 @@ export interface BskyLinkFacet {
   features: { $type: 'app.bsky.richtext.facet#link'; uri: string }[];
 }
 
+/** The tracker page as an external link card; the poster uploads `thumbUrl`. */
+export interface BlueskyCard {
+  uri: string;
+  title: string;
+  description: string;
+  thumbUrl: string;
+}
+
 export interface BlueskyAlertRecord {
   text: string;
   facets: BskyLinkFacet[];
   langs: string[];
+  card?: BlueskyCard;
 }
 
 /** Bluesky's post limit, in graphemes. */
 export const BSKY_MAX_GRAPHEMES = 300;
+/** Bluesky's limit for an external card's description, in graphemes. */
+const BSKY_CARD_DESCRIPTION_MAX = 300;
 
 const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 export function graphemeLength(s: string): number {
@@ -267,17 +594,8 @@ export function graphemeLength(s: string): number {
   for (const _ of segmenter.segment(s)) n++;
   return n;
 }
-function truncateGraphemes(s: string, max: number): string {
-  if (graphemeLength(s) <= max) return s;
-  const out: string[] = [];
-  for (const { segment } of segmenter.segment(s)) {
-    if (out.length >= max - 1) break;
-    out.push(segment);
-  }
-  return `${out.join('').trimEnd()}…`;
-}
 
-/** "reuters.com/world/middle-east/…" — the visible text of a link facet. */
+/** "reuters.com/world/middle-east/…" — a short visible form of a URL. */
 export function shortLinkText(url: string, max = 40): string {
   let shown = url.replace(/^https?:\/\/(www\.)?/, '').replace(/[?#].*$/, '').replace(/\/$/, '');
   if (shown.length > max) shown = `${shown.slice(0, max - 1)}…`;
@@ -285,38 +603,49 @@ export function shortLinkText(url: string, max = 40): string {
 }
 
 /**
- * Bluesky record for one alert: the same label and headline as Telegram, the
- * links as facets with short visible text so a long URL cannot eat the
- * 300-grapheme budget, and `langs` set from the headline language. The
- * headline is the only part shortened to fit.
+ *   🇺🇦 Headline
+ *
+ *   Previously on the tracker (Dec 12): …
+ *
+ *   Automated alert, not yet verified · BBC (tier 2) · source
+ *   [card: the tracker page with its OG image]
+ *
+ * `source` is a link facet to the original. `langs` is ['en'] — the message
+ * is English — plus the headline's language when that is Spanish.
  */
 export function formatBlueskyAlert(a: AlertInput): BlueskyAlertRecord {
-  const t = COPY[a.lang];
-  const label = alertLabel(a);
-  const trackerLink = trackerUrl(a.tracker, a.lang, 'utm_source=bluesky&utm_medium=alert');
-  const sourceText = shortLinkText(a.url);
-  const trackerText = shortLinkText(trackerUrl(a.tracker, a.lang), 80);
-  const sourcePrefix = `${t.source}: `;
-  const trackerPrefix = `${a.trackerName ? `${t.tracker} · ${a.trackerName}` : t.tracker}: `;
-  const tail = `\n\n${sourcePrefix}${sourceText}\n${trackerPrefix}${trackerText}`;
-  const room = BSKY_MAX_GRAPHEMES - graphemeLength(label) - 1 - graphemeLength(tail);
-  // A long tracker name must not squeeze the headline to nothing: drop it first.
-  if (room < 40 && a.trackerName) return formatBlueskyAlert({ ...a, trackerName: undefined });
-  const headline = truncateGraphemes(cleanHeadline(a), Math.max(room, 20));
-  const text = `${label}\n${headline}${tail}`;
+  const build = (head: string, context?: string) => layout({
+    head,
+    context,
+    foot: [{ text: `${ALERT_DISCLOSURE} · ${publisherLine(a)} · ` }, { text: 'source', href: a.url }],
+  }, { boldHead: false, italicFoot: false });
+  const lines = fit(a, build, BSKY_MAX_GRAPHEMES, graphemeLength);
 
   const enc = new TextEncoder();
-  const bytes = (s: string) => enc.encode(s).length;
   const facets: BskyLinkFacet[] = [];
-  const srcStart = bytes(`${label}\n${headline}\n\n${sourcePrefix}`);
-  facets.push({
-    index: { byteStart: srcStart, byteEnd: srcStart + bytes(sourceText) },
-    features: [{ $type: 'app.bsky.richtext.facet#link', uri: a.url }],
+  let bytes = 0;
+  lines.forEach((line, i) => {
+    if (i > 0) bytes += 1; // "\n"
+    for (const s of line) {
+      const n = enc.encode(s.text).length;
+      if (s.href) facets.push({ index: { byteStart: bytes, byteEnd: bytes + n }, features: [{ $type: 'app.bsky.richtext.facet#link', uri: s.href }] });
+      bytes += n;
+    }
   });
-  const trkStart = bytes(`${label}\n${headline}\n\n${sourcePrefix}${sourceText}\n${trackerPrefix}`);
-  facets.push({
-    index: { byteStart: trkStart, byteEnd: trkStart + bytes(trackerText) },
-    features: [{ $type: 'app.bsky.richtext.facet#link', uri: trackerLink }],
-  });
-  return { text, facets, langs: [a.lang] };
+
+  const name = a.trackerName?.trim() || trackerLabel(a);
+  const description = a.trackerDescription?.trim()
+    ? fitHeadline(a.trackerDescription.replace(/\s+/g, ' ').trim(), BSKY_CARD_DESCRIPTION_MAX)
+    : 'Live tracker with sourced timeline, figures and source tiers.';
+  return {
+    text: plainOf(lines),
+    facets,
+    langs: a.lang === 'es' ? ['en', 'es'] : ['en'],
+    card: {
+      uri: trackerUrl(a.tracker, 'utm_source=bluesky&utm_medium=alert'),
+      title: `${name} · Watchboard`,
+      description,
+      thumbUrl: ogImageUrl(a.tracker),
+    },
+  };
 }

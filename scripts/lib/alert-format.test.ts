@@ -8,8 +8,15 @@ import {
   formatBlueskyAlert,
   graphemeLength,
   splitOutletSuffix,
+  cleanHeadline,
+  fitHeadline,
+  pickAlertContext,
+  contextLine,
   BSKY_MAX_GRAPHEMES,
+  RAW_TITLE_MAX,
   type AlertInput,
+  type ContextKpi,
+  type ContextEvent,
 } from './alert-format';
 
 const REUTERS_BSKY = { title: 'Iran fires missiles at US base in Qatar', url: 'https://bsky.app/profile/reuters.com/post/3abc', sourceTier: 2 as const };
@@ -19,13 +26,18 @@ const GN_REUTERS = { title: 'Israel strikes Beirut suburb - Reuters', url: 'http
 const GN_ES = { title: 'Sheinbaum anuncia reforma tras la elección judicial - El Universal', url: 'https://news.google.com/rss/articles/CBMiabc?oc=5', source: 'google-news-mx', sourceTier: 2 as const };
 const BBC = { title: 'Gaza ceasefire talks resume in Cairo', url: 'https://www.bbc.co.uk/news/articles/c123', source: 'bbc', sourceTier: 2 as const };
 
-const input = (c: typeof REUTERS_BSKY | typeof GN_ES | typeof DISCLOSE_TG, extra: Partial<AlertInput> = {}): AlertInput => ({
+const NOW = new Date('2026-12-15T12:00:00Z');
+const input = (c: { title: string; url: string; source?: string; sourceTier?: 1 | 2 | 3 }, extra: Partial<AlertInput> = {}): AlertInput => ({
   title: c.title,
   url: c.url,
   tracker: 'iran-conflict',
-  trackerName: 'Iran Conflict',
+  trackerName: 'Iran Conflict Tracker',
+  trackerShortName: 'Iran Conflict',
+  icon: '🇮🇷',
+  trackerDescription: 'Intelligence dashboard tracking the Iran conflict. Sourced timeline, figures and source tiers.',
   publisher: publisherOf(c),
   lang: guessAlertLang(c),
+  now: NOW,
   ...extra,
 });
 
@@ -99,46 +111,191 @@ describe('splitOutletSuffix', () => {
   });
 });
 
-describe('formatTelegramAlert: the public text (snapshot)', () => {
-  it('English, tier 2', () => {
-    expect(formatTelegramAlert(input(REUTERS_BSKY))).toMatchInlineSnapshot(`
-      "⚠️ Unverified automated alert · Reuters · tier 2 (major outlet)
-      Iran fires missiles at US base in Qatar
+/**
+ * Real candidate titles from public/_hourly/triage-log*.json (Oct–Dec 2026),
+ * copied verbatim: the sources the light scan actually alerts from.
+ */
+const REAL: [title: string, url: string, expected: string][] = [
+  ['Mexican influencer shot on livestream in latest attack on content creators reut.rs/3YuJUFp',
+    'https://bsky.app/profile/reuters.com/post/3n4nrf6ww5w2o',
+    'Mexican influencer shot on livestream in latest attack on content creators'],
+  ['Houthi drone downed near Riyadh as fighting in Yemen’s Taiz intensifies https://aje.news/15f7df',
+    'https://bsky.app/profile/aljazeera.com/post/3n4kqgrwhfs2h',
+    'Houthi drone downed near Riyadh as fighting in Yemen’s Taiz intensifies'],
+  ['Iran claims three oil tankers hit mines and caught fire in the Strait of Hormuz - CNBC',
+    'https://news.google.com/rss/articles/CBMihgFBVV95cUxPNTZz?oc=5',
+    'Iran claims three oil tankers hit mines and caught fire in the Strait of Hormuz'],
+  ['Saudi Kingdom Tower damaged, 13 wounded in latest Houthi attack on a Riyadh landmark - Reuters',
+    'https://news.google.com/rss/articles/CBMizgFBVV95cUxQWEV1?oc=5',
+    'Saudi Kingdom Tower damaged, 13 wounded in latest Houthi attack on a Riyadh landmark'],
+  ['OpenAI employee arrested for listening device communicated with Saudi royal, feds say - ABC News - Breaking News, Latest News and Videos',
+    'https://news.google.com/rss/articles/x?oc=5',
+    'OpenAI employee arrested for listening device communicated with Saudi royal, feds say'],
+  ['Rodney Hinton Jr. found guilty of murdering Hamilton County deputy - FOX19 | Cincinnati',
+    'https://news.google.com/rss/articles/y?oc=5',
+    'Rodney Hinton Jr. found guilty of murdering Hamilton County deputy'],
+  ['JUST IN - Rwandan opposition figure found beheaded in Uganda: Uganda police  READ:  https://insiderpaper.com/rwandan-opposition-figure-found-beheaded-in-uganda-uganda-police/   Follow  @InsiderPaper  for more news',
+    'https://t.me/insiderpaper/1',
+    'Rwandan opposition figure found beheaded in Uganda: Uganda police'],
+  ['NEW   🚨    Elon Musk says he will give every child in the United States a share in his SpaceX rocket company  READ:  https://insiderpaper.com/elon-musk-says-will-give-spacex-share-to-every-kid-in-america/',
+    'https://t.me/insiderpaper/2',
+    'Elon Musk says he will give every child in the United States a share in his SpaceX rocket company'],
+  ['ALERT   🚨   Russian satellite dangerously nears European spacecraft  READ:  https://t.co/puQ0FP3rCx   Follow  @InsiderPaper  for more news',
+    'https://t.me/insiderpaper/3',
+    'Russian satellite dangerously nears European spacecraft'],
+  ['BREAKING: Romania shoots down two drones in its airspace over the Black Sea: defence ministry',
+    'https://t.me/disclosetv/4',
+    'Romania shoots down two drones in its airspace over the Black Sea: defence ministry'],
+  ['NEW - Meta’s new commercial terms let it use web scrapers to crawl sites associated with business accounts, effective October 30.  Read here:  https://www.disclose.tv/id/mofiz3xz9v/    @disclosetv',
+    'https://t.me/disclosetv/5',
+    'Meta’s new commercial terms let it use web scrapers to crawl sites associated with business accounts, effective October 30.'],
+  ['BREAKING: Meghan Markle’s estranged father, Thomas Markle, 82, cut off his ankle monitor days after his arrest over alleged possession of child sexual abuse material in California storage units, authorities said.  Follow',
+    'https://t.me/insiderpaper/6',
+    'Meghan Markle’s estranged father, Thomas Markle, 82, cut off his ankle monitor days after his arrest over alleged possession of child sexual abuse material in California storage units, authorities said.'],
+  ['Firefighters try to bring a blaze under control in Kyiv, after a Russian airstrike that officials say killed three people.\n\nreut.rs/4zNr3TH\n',
+    'https://bsky.app/profile/reuters.com/post/7',
+    'Firefighters try to bring a blaze under control in Kyiv, after a Russian airstrike that officials say killed three people.'],
+  ['Britain says it is expanding military support for Saudi Arabia against Houthis to include “defensive” air patrols by Royal Air Force jets.\n\nDefense Secretary Wes Streeting said the British planes won’t strike Houthi targets.',
+    'https://bsky.app/profile/apnews.com/post/8',
+    'Britain says it is expanding military support for Saudi Arabia against Houthis to include “defensive” air patrols by Royal Air Force jets.'],
+  ['Tom Skerritt, the Emmy-winning actor who starred in “Top Gun,” “Picket Fences” and “Alien,” has died. He was 93.\n\n#TomSkerritt #TopGun #PicketFences #Alien',
+    'https://bsky.app/profile/apnews.com/post/9',
+    'Tom Skerritt, the Emmy-winning actor who starred in “Top Gun,” “Picket Fences” and “Alien,” has died. He was 93.'],
+  ['🔊 A tanker carrying 40,000 metric tons of Russian diesel is heading to New York after an agreement between Moscow and President Trump. Listen to the Reuters World News podcast for the latest reut.rs/4zOaVRF',
+    'https://bsky.app/profile/reuters.com/post/10',
+    'A tanker carrying 40,000 metric tons of Russian diesel is heading to New York after an agreement between Moscow and President Trump. Listen to the Reuters World News podcast for the latest'],
+  ['Ukraine says it hit Russian refinery | AP News', 'https://apnews.com/article/x', 'Ukraine says it hit Russian refinery'],
+  // A dash that is part of the headline stays: only a named outlet is a suffix.
+  ['Toxic algorithms wouldn\'t let them go - now Australia wants an off switch', 'https://www.bbc.co.uk/news/articles/c1',
+    'Toxic algorithms wouldn\'t let them go - now Australia wants an off switch'],
+  ['Putin tells G20 Ukraine war is not an invasion as Burnham urges him to \'end killing now\'', 'https://www.bbc.co.uk/news/articles/cwe9kepe14mdo',
+    'Putin tells G20 Ukraine war is not an invasion as Burnham urges him to \'end killing now\''],
+  ['New York bans horse-drawn carriages after more than 160 years', 'https://www.bbc.co.uk/news/articles/c2',
+    'New York bans horse-drawn carriages after more than 160 years'],
+  ['Inline #Ukraine strikes hit Russian fuel depots, officials say', 'https://www.bbc.co.uk/news/articles/c3',
+    'Inline Ukraine strikes hit Russian fuel depots, officials say'],
+];
 
-      Source: https://bsky.app/profile/reuters.com/post/3abc
-      Tracker · Iran Conflict: https://watchboard.dev/iran-conflict/"
+describe('cleanHeadline: real triage-log titles', () => {
+  it.each(REAL)('%#', (title, url, expected) => {
+    expect(cleanHeadline(title, publisherOf({ title, url }))).toBe(expected);
+  });
+
+  it('a title the realtime poller cut at 280 characters loses its unfinished sentence', () => {
+    const first = 'Haiti evacuated thousands of people from Carrefour, where security forces are battling gangs.';
+    const title = `${first} ${'The second sentence goes on and on about the operation '.repeat(6)}`.slice(0, RAW_TITLE_MAX);
+    expect(cleanHeadline(title)).toBe(first);
+  });
+
+  it('…or, with one sentence only, its unfinished last word, marked with an ellipsis', () => {
+    const title = `${'Protesters marched through the capital demanding wages '.repeat(6)}`.slice(0, RAW_TITLE_MAX);
+    const out = cleanHeadline(title);
+    expect(out.endsWith('…')).toBe(true);
+    const words = out.slice(0, -1).split(' ');
+    for (const w of words) expect(title.split(/\s+/)).toContain(w);
+  });
+
+  it('never returns an empty headline', () => {
+    expect(cleanHeadline('https://insiderpaper.com/x')).toBe('https://insiderpaper.com/x');
+  });
+});
+
+describe('fitHeadline: never cuts a word', () => {
+  const h = 'Three Palestinians killed in a strike on a tent. Israeli attacks continue despite a year-old ceasefire.';
+  it('keeps it whole when it fits', () => expect(fitHeadline(h, 200)).toBe(h));
+  it('drops whole sentences first', () => expect(fitHeadline(h, 60)).toBe('Three Palestinians killed in a strike on a tent.'));
+  it('then whole words, with an ellipsis', () => {
+    const out = fitHeadline(h, 30);
+    expect(out).toBe('Three Palestinians killed in…');
+    expect(graphemeLength(out)).toBeLessThanOrEqual(30);
+  });
+});
+
+describe('pickAlertContext: only the tracker\'s own data, never invented', () => {
+  const kpis: ContextKpi[] = [
+    { label: 'Days of Conflict', value: '132', lastUpdated: '2026-12-14', dayCounter: { from: 'startDate' } },
+    { label: 'Yemen Conflict Intensity', value: 'High', lastUpdated: '2026-12-14' },
+    { label: 'Civilians Killed in Saudi Strikes', value: '1,240', lastUpdated: '2026-12-12', contested: true },
+    { label: 'Hospital Attacks Recorded', value: '31', lastUpdated: '2026-10-01' },
+  ];
+  const events: ContextEvent[] = [
+    { date: '2026-12-13', title: 'Houthi drone downed near Riyadh' },
+    { date: '2026-12-14', title: 'Unconfirmed report of Saudi ground incursion', status: 'unverified' },
+    { date: '2026-12-14', title: 'UK-made munition apparently used in deadly Saudi airstrike on Yemen, Guardian reports' },
+    { date: '2026-11-20', title: 'Too old to be context' },
+  ];
+  const base = { trackerWords: ['yemen-conflict', 'Yemen Conflict Tracker', 'Yemen Conflict'], kpis, events, now: NOW };
+
+  it('a KPI sharing a word with the headline wins, with its as-of date and contested flag', () => {
+    const c = pickAlertContext({ ...base, headline: 'Yemen\'s Houthis say Saudi strike on Hodeidah hospital kills seven people' });
+    expect(c).toEqual({ kind: 'kpi', label: 'Civilians Killed in Saudi Strikes', value: '1,240', asOf: '2026-12-12', contested: true });
+    expect(contextLine(c!, NOW)).toBe('On the tracker: Civilians Killed in Saudi Strikes: 1,240, as of Dec 12 (contested)');
+  });
+
+  it('the tracker\'s own name words, calendar counters and stale KPIs do not match', () => {
+    const c = pickAlertContext({ ...base, headline: 'Yemen conflict: hospital days of talks' });
+    expect(c?.kind).toBe('event');
+  });
+
+  it('otherwise the newest verified event of the window that is not this story', () => {
+    const c = pickAlertContext({ ...base, headline: 'Houthis claim attacks on Jeddah port', isSameStory: (t) => t.startsWith('UK-made') });
+    expect(c).toEqual({ kind: 'event', date: '2026-12-13', title: 'Houthi drone downed near Riyadh' });
+    expect(contextLine(c!, NOW)).toBe('Previously on the tracker (Dec 13): Houthi drone downed near Riyadh');
+  });
+
+  it('skips unverified events and picks the newest day', () => {
+    const c = pickAlertContext({ ...base, headline: 'Houthis claim attacks on Jeddah port' });
+    expect(c).toEqual({ kind: 'event', date: '2026-12-14', title: 'UK-made munition apparently used in deadly Saudi airstrike on Yemen, Guardian reports' });
+  });
+
+  it('nothing reliable → no context line', () => {
+    expect(pickAlertContext({ ...base, headline: 'Houthis claim attacks on Jeddah port', events: [events[1], events[3]], kpis: [] })).toBeUndefined();
+  });
+});
+
+describe('formatTelegramAlert: headline first, context, tracker, honesty line last', () => {
+  it('English, tier 2, with an event context (snapshot)', () => {
+    const m = formatTelegramAlert(input(REUTERS_BSKY, { context: { kind: 'event', date: '2026-12-13', title: 'Iran warns Gulf states over US bases' } }));
+    expect(m.html).toMatchInlineSnapshot(`
+      "<b>🇮🇷 Iran fires missiles at US base in Qatar</b>
+
+      Previously on the tracker (Dec 13): Iran warns Gulf states over US bases
+      <a href="https://watchboard.dev/iran-conflict/?utm_source=telegram&amp;utm_medium=alert">Iran Conflict tracker on Watchboard</a>
+
+      <i>Automated alert, not yet verified · Reuters (tier 2) · <a href="https://bsky.app/profile/reuters.com/post/3abc">source</a></i>"
+    `);
+    expect(m.previewUrl).toBe('https://watchboard.dev/iran-conflict/?utm_source=telegram&utm_medium=alert');
+  });
+
+  it('aggregator, corroborated, Spanish headline: English around it, no /es/ link', () => {
+    const m = formatTelegramAlert(input(GN_ES, { tracker: 'sheinbaum-presidency', trackerShortName: 'Sheinbaum', icon: undefined, sources: 2 }));
+    expect(m.html).toMatchInlineSnapshot(`
+      "<b>Sheinbaum anuncia reforma tras la elección judicial</b>
+
+      <a href="https://watchboard.dev/sheinbaum-presidency/?utm_source=telegram&amp;utm_medium=alert">Sheinbaum tracker on Watchboard</a>
+
+      <i>Automated alert, not yet verified · El Universal via Google News (tier 4) · 2 sources · <a href="https://news.google.com/rss/articles/CBMiabc?oc=5">source</a></i>"
     `);
   });
 
-  it('Spanish, aggregator, corroborated', () => {
-    expect(formatTelegramAlert(input(GN_ES, { tracker: 'sheinbaum-presidency', trackerName: 'Presidencia de Sheinbaum', sources: 2 })))
-      .toMatchInlineSnapshot(`
-        "⚠️ Alerta automática sin verificar · El Universal vía Google News · tier 4 (baja confianza) · 2 fuentes
-        Sheinbaum anuncia reforma tras la elección judicial
-
-        Fuente: https://news.google.com/rss/articles/CBMiabc?oc=5
-        Seguimiento · Presidencia de Sheinbaum: https://watchboard.dev/es/sheinbaum-presidency/"
-      `);
+  it('escapes HTML in everything it did not write', () => {
+    const m = formatTelegramAlert(input({ ...BBC, title: 'Tariffs <25%> hit A&B "imports"', url: 'https://www.bbc.co.uk/a?x=1&y="2"' }));
+    expect(m.html).toContain('<b>🇮🇷 Tariffs &lt;25%&gt; hit A&amp;B "imports"</b>');
+    expect(m.html).toContain('href="https://www.bbc.co.uk/a?x=1&amp;y=&quot;2&quot;"');
   });
 
-  it('never says "Breaking", never shows the score, never labels with the slug', () => {
+  it('never says "Breaking", never shows the score, never labels with the slug, always ends with the honesty line', () => {
     for (const c of [REUTERS_BSKY, DISCLOSE_TG, OSINT_BSKY, GN_REUTERS, GN_ES, BBC]) {
-      const text = formatTelegramAlert(input(c, { tracker: 'mh17-shootdown', trackerName: 'MH17 Shootdown' }));
-      expect(text).not.toMatch(/breaking \(|⚡/i);
-      expect(text).not.toMatch(/score|0\.\d\d/);
-      expect(text).not.toContain('(mh17-shootdown');
-      expect(text.split('\n')[0]).toMatch(/^⚠️ (Unverified automated alert|Alerta automática sin verificar) · .+ · tier [1-4] /);
+      const { html } = formatTelegramAlert(input(c, { tracker: 'mh17-shootdown', trackerShortName: 'MH17' }));
+      expect(html).not.toMatch(/breaking|⚡|⚠️/i);
+      expect(html).not.toMatch(/score|0\.\d\d/);
+      expect(html).not.toContain('(mh17-shootdown');
+      expect(html.split('\n').pop()).toMatch(/^<i>Automated alert, not yet verified · .+ \(tier [1-4]\) · /);
     }
   });
 
   it('a tier-4 source is labelled tier 4 even when the feed registry says 3', () => {
-    expect(formatTelegramAlert(input(DISCLOSE_TG)).split('\n')[0])
-      .toBe('⚠️ Unverified automated alert · @disclosetv (Telegram) · tier 4 (low confidence)');
-  });
-
-  it('flattens multi-line Telegram posts into one headline line', () => {
-    const t = formatTelegramAlert(input({ ...DISCLOSE_TG, title: 'Line one\n\nline two' }));
-    expect(t.split('\n')[1]).toBe('Line one line two');
+    expect(formatTelegramAlert(input(DISCLOSE_TG)).html).toContain('· @disclosetv (Telegram) (tier 4) ·');
   });
 });
 
@@ -146,24 +303,58 @@ describe('formatBlueskyAlert', () => {
   const decode = (text: string, f: { index: { byteStart: number; byteEnd: number } }) =>
     new TextDecoder().decode(new TextEncoder().encode(text).slice(f.index.byteStart, f.index.byteEnd));
 
-  it('links the source and the tracker as facets over their visible text, and sets langs', () => {
-    const r = formatBlueskyAlert(input(REUTERS_BSKY));
+  it('headline first, context, honesty line last; the source as a facet, the tracker as a card', () => {
+    const r = formatBlueskyAlert(input(REUTERS_BSKY, { context: { kind: 'kpi', label: 'US Bases Struck', value: '4', asOf: '2026-12-14', contested: false } }));
+    expect(r.text).toMatchInlineSnapshot(`
+      "🇮🇷 Iran fires missiles at US base in Qatar
+
+      On the tracker: US Bases Struck: 4, as of Dec 14
+
+      Automated alert, not yet verified · Reuters (tier 2) · source"
+    `);
     expect(r.langs).toEqual(['en']);
-    expect(r.text.split('\n')[0]).toBe('⚠️ Unverified automated alert · Reuters · tier 2 (major outlet)');
-    expect(r.facets.map((f) => decode(r.text, f))).toEqual(['bsky.app/profile/reuters.com/post/3abc', 'watchboard.dev/iran-conflict']);
-    expect(r.facets.map((f) => f.features[0].uri)).toEqual([
-      'https://bsky.app/profile/reuters.com/post/3abc',
-      'https://watchboard.dev/iran-conflict/?utm_source=bluesky&utm_medium=alert',
-    ]);
+    expect(r.facets.map((f) => decode(r.text, f))).toEqual(['source']);
+    expect(r.facets[0].features[0].uri).toBe(REUTERS_BSKY.url);
+    expect(r.card).toEqual({
+      uri: 'https://watchboard.dev/iran-conflict/?utm_source=bluesky&utm_medium=alert',
+      title: 'Iran Conflict Tracker · Watchboard',
+      description: 'Intelligence dashboard tracking the Iran conflict. Sourced timeline, figures and source tiers.',
+      thumbUrl: 'https://watchboard.dev/og/iran-conflict.png',
+    });
   });
 
-  it('fits 300 graphemes with a 280-character headline, a long URL and multibyte text', () => {
-    const long = { ...GN_ES, title: `${'Última hora: ñandú '.repeat(15).slice(0, 270)} - El Universal`, url: `https://news.google.com/rss/articles/${'x'.repeat(300)}` };
-    const r = formatBlueskyAlert(input(long, { tracker: 'sheinbaum-presidency', trackerName: 'Presidencia de Claudia Sheinbaum Pardo', sources: 2 }));
+  it('a Spanish headline is tagged es as well as en', () => {
+    expect(formatBlueskyAlert(input(GN_ES)).langs).toEqual(['en', 'es']);
+  });
+
+  it('drops the context line before it shortens the headline', () => {
+    const title = 'Iran says its air defences intercepted several drones over Isfahan overnight as regional tensions rise again after a week of strikes and counter-strikes across the Gulf, officials say';
+    const context = { kind: 'event' as const, date: '2026-12-13', title: 'Iran warns Gulf states over US bases hosting American aircraft and tankers in the region, foreign ministry says' };
+    const r = formatBlueskyAlert(input({ ...REUTERS_BSKY, title }, { context }));
+    expect(r.text).not.toContain('Previously on the tracker');
+    expect(r.text).toContain(title);
     expect(graphemeLength(r.text)).toBeLessThanOrEqual(BSKY_MAX_GRAPHEMES);
-    expect(r.text).toContain('…');
-    expect(r.langs).toEqual(['es']);
-    expect(decode(r.text, r.facets[1])).toBe('watchboard.dev/es/sheinbaum-presidency');
-    expect(r.facets[0].features[0].uri).toBe(long.url);
+  });
+
+  it('fits 300 graphemes with a 280-character multibyte headline, by whole words, honesty line intact', () => {
+    const long = { ...GN_ES, title: `${'Última hora ñandú corre por la pampa '.repeat(8).slice(0, 270).trim()} - El Universal` };
+    const r = formatBlueskyAlert(input(long, { sources: 2, context: { kind: 'event', date: '2026-12-14', title: 'x' } }));
+    expect(graphemeLength(r.text)).toBeLessThanOrEqual(BSKY_MAX_GRAPHEMES);
+    const head = r.text.split('\n')[0];
+    expect(head.endsWith('…')).toBe(true);
+    for (const w of head.slice('🇮🇷 '.length, -1).split(' ')) expect(long.title.split(' ')).toContain(w);
+    expect(r.text.split('\n').pop()).toBe('Automated alert, not yet verified · El Universal via Google News (tier 4) · 2 sources · source');
+    expect(decode(r.text, r.facets[0])).toBe('source');
+  });
+
+  it('every real title fits both channels with the footer intact and no word cut', () => {
+    for (const [title, url] of REAL) {
+      const context = { kind: 'event' as const, date: '2026-12-14', title: 'UK-made munition apparently used in deadly Saudi airstrike on Yemen, Guardian reports' };
+      const r = formatBlueskyAlert(input({ title, url }, { context }));
+      expect(graphemeLength(r.text)).toBeLessThanOrEqual(BSKY_MAX_GRAPHEMES);
+      expect(r.text.split('\n').pop()).toMatch(/^Automated alert, not yet verified · /);
+      const head = r.text.split('\n')[0].replace(/^🇮🇷 /, '').replace(/…$/, '');
+      expect(cleanHeadline(title, publisherOf({ title, url })).startsWith(head)).toBe(true);
+    }
   });
 });
