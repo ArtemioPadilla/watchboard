@@ -71,6 +71,22 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
           df -h /
 
+      # The scan state is not on main (ADR-0005): copy the state/* branches
+      # into public/_hourly/ so the image serves /_hourly/alerts.json and the
+      # audit log like Pages does (tests/docker-smoke.sh checks alerts.json).
+      # .dockerignore leaves .git out but not these gitignored files.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Pull scan state
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npm ci
+          npx tsx scripts/ci/state-branch.ts pull light-scan hourly-scan telegram --optional
+
       - uses: docker/setup-qemu-action@v3
         if: github.event_name != 'pull_request'
       # BuildKit clips each step's log at 2 MiB, which cut the build off in the

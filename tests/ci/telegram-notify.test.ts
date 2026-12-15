@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
+import { ownerOf } from '../../scripts/ci/state-branch';
 
 // P-12 (review 2026-12): telegram-notify.yml ran green 74 times from 9 Aug
 // without sending anything, because its only input, today-updates.json, was
@@ -51,10 +52,17 @@ describe('telegram-notify.yml publishes once and fails loudly', () => {
     expect(readFileSync('scripts/telegram-channel.ts', 'utf8')).toContain('scripts/ci/ops-alert.sh');
   });
 
-  it('always commits the sent log through push-state.sh', () => {
+  it('always pushes the sent log to state/telegram (ADR-0005), after pulling it before the post', () => {
     const s = step('Commit sent log');
-    expect(s).toMatch(/\n\s+if: always\(\)\n/);
-    expect(s).toContain('bash scripts/ci/push-state.sh telegram-sent 5');
+    expect(s).toMatch(/\n\s+if: always\(\) && steps\.state\.outcome == 'success'\n/);
+    expect(s).toContain('npx tsx scripts/ci/state-branch.ts push telegram');
+    expect(s).not.toMatch(/\bgit (add|commit)\b/);
+    const all = steps();
+    const pull = all.findIndex((x) => x.startsWith('Pull sent log\n'));
+    expect(pull).toBeGreaterThanOrEqual(0);
+    expect(pull).toBeLessThan(all.findIndex((x) => x.startsWith('Post hourly tracker updates\n')));
+    expect(all[pull]).toMatch(/run: npx tsx scripts\/ci\/state-branch\.ts pull telegram$/m);
+    expect(all[pull]).not.toContain('--optional');
     expect(s).toContain('TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}');
     expect(s).not.toMatch(/git pull --rebase origin main && git push/);
   });
@@ -75,7 +83,10 @@ describe('Spanish channels wiring', () => {
 
   it('telegram-notify passes the Spanish channel and commits its own sent log', () => {
     expect(step('Post hourly tracker updates')).toContain('TELEGRAM_CHANNEL_ID_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES }}');
-    expect(step('Commit sent log')).toContain('git add public/_hourly/telegram-sent-es.json');
+    // Its own sent log rides on state/telegram with the English one (ADR-0005).
+    expect(ownerOf('telegram-sent-es.json')).toBe('telegram');
+    expect(step('Commit sent log')).toContain('public/_hourly/telegram-sent-es.json');
+    expect(step('Commit sent log')).toContain('npx tsx scripts/ci/state-branch.ts push telegram');
   });
 
   it('the hourly act agent is asked for a Spanish sentence only while the Spanish channel exists, in the same call', () => {

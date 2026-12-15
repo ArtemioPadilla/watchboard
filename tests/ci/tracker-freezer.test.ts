@@ -13,6 +13,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { main as freezer, type Deps } from '../../scripts/ci/freezer';
 import { TrackerConfigSchema } from '../../src/lib/tracker-config';
+import { ownerOf } from '../../scripts/ci/state-branch';
 
 const wf = (name: string) => readFileSync(`.github/workflows/${name}`, 'utf8');
 const stepNames = (src: string) => [...src.matchAll(/\n\s+- name: (.+)/g)].map(m => m[1].trim());
@@ -250,10 +251,22 @@ describe('light-scan.yml wiring', () => {
     expect(dispatch).toContain('DISPATCH_SLUGS: ${{ steps.freezer.outputs.dispatch }}');
   });
 
-  it('commits the freezer log and the thawed tracker.json files', () => {
+  it('pushes the freezer log to state/light-scan and commits the thawed tracker.json files to main first (ADR-0005)', () => {
+    // freezer-log.json is scan state: it rides on the light scan's branch.
+    expect(ownerOf('freezer-log.json')).toBe('light-scan');
     const commit = step(job(), 'Commit pending-candidates + triage-log + state');
-    expect(commit).toContain('public/_hourly/freezer-log.json');
     expect(commit).toContain('THAWED_CONFIGS: ${{ steps.freezer.outputs.changed }}');
     expect(commit).toMatch(/for f in \$THAWED_CONFIGS; do[\s\S]*trackers\/\*\/tracker\.json\) git add -- "\$f"/);
+    // The thaw lands on main before the state push records it in the log
+    // (which blocks another thaw for 24 h); a failed main push puts the log
+    // back to the copy the freezer step started from.
+    const mainPush = commit.indexOf('scripts/ci/push-state.sh light-scan-thaw');
+    const statePush = commit.indexOf('scripts/ci/state-branch.ts push light-scan');
+    expect(mainPush).toBeGreaterThan(0);
+    expect(statePush).toBeGreaterThan(mainPush);
+    expect(commit).toContain('cp "$before" public/_hourly/freezer-log.json');
+    expect(step(job(), 'Thaw frozen trackers with new coverage')).toContain('cp public/_hourly/freezer-log.json "$RUNNER_TEMP/freezer-log.before.json"');
+    // Never staged on main.
+    expect(commit).not.toMatch(/git add[^\n]*freezer-log/);
   });
 });

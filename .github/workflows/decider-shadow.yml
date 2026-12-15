@@ -69,6 +69,15 @@ jobs:
           revision: ${{ env.DECIDER_REVISION }}
           version: ${{ env.STRANDS_DECIDER_VERSION }}
 
+      # The triage log is on state/light-scan, not main (ADR-0005). Not
+      # optional: a run that reads no log would record "no difference" for
+      # its window instead of failing.
+      - name: Pull the triage log
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull light-scan
+
       - name: Shadow run
         env:
           DECIDER_URL: ${{ steps.decider.outputs.url }}
