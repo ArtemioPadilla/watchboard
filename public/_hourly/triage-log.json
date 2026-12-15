@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T14:15:50.693Z",
+  "lastPruned": "2026-12-15T14:30:51.400Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -128274,6 +128274,195 @@
       "decision": "discard",
       "reason": "matched mexico on a single token — no substance (score 0.28)",
       "confidence": 0.2843333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:30:51.327Z",
+      "candidate": {
+        "title": "Tesla's self-driving system approved for whole of EU",
+        "url": "https://www.bbc.co.uk/news/articles/cmd61d5d6dvxo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-15T14:06:38.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:30:51.329Z",
+      "candidate": {
+        "title": "Three people injured after planes clip tails at JFK airport in New York",
+        "url": "https://www.bbc.co.uk/news/articles/cqvg20m52zm1o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-15T12:51:18.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.64,
+          "lon": -73.87,
+          "place": "JFK Airport",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:30:51.331Z",
+      "candidate": {
+        "title": "Netanyahu mobilises supporters against Israel’s new Eisenkot government - Al Jazeera",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ0xNWERLYmwtYVNXbzdnWGlpX01mWUdJRE0wSjVINkQtYWhHRUU4VTdFZEU1NkRRX3ZXSk9sRFU4X1dSV0JTQVNxbWY0NXFKMldFSjk4UW1RVDZHQWVYQ25sSDk0S0VjMzc2eTlEVXpXbk5hbFRSazlBaXRJbnEzYnlidV9HbmFveS1iVGN2b0MzUEVTUUhTZU5RZ0otM05mT0Nn0gGoAUFVX3lxTE9saHlSdzdQS21kcVRWZmtYNVU4SF9kcXpJanpTSTJ3dlFyektKNk9SWVF5VWlFZWtDRGZmM094dmVSRFNxN01lS3F1T1ZzOGg3YXh5M19uODJXajE3ZWl1UWZXR1B0cy1xeExxYURxNV9xX2dVU2V5WFR0TGM5b1pMVW43cWpHeWNHdG9ZUmNHbUd0TElERjZSa1NLRTJCSnY2ZW12N2I4Sw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T11:06:34.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:30:51.332Z",
+      "candidate": {
+        "title": "Pet raccoon kills 4-month-old baby girl at home daycare in Florida; deputy and wife face charges - CBS News",
+        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQ1JBRXdBVW5Db1JNUlU4Y3BlenVNbktxRUFmNG81Z1JJVFhpVFNNR1BfUmtROEl3eXFKWmxWNnJwSkVrWTdYX1dpWnNKUWpzM3A4a0RRNV9KY1VxQjFzUEhVT05vMVk0R2J1cUtROHZXX3BxSGZTVE83MjJCaDdVQzZVOHNIMGFRM2lkYWlhcjhscXREWWZka3d3?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T12:24:04.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 27.77,
+          "lon": -81.69,
+          "place": "Florida",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:30:51.333Z",
+      "candidate": {
+        "title": "Legendary singer moved to ICU after hospitalization - AL.com",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSXU1cDZ6ZlBINE9scHZ4bG9UT2prRl9iU25VRjNVaW5pZlBzWEJaakZPc19tVTh1UVlBam1tSzNHSnNMWHItMDVsTVJBcXg1NUt4c0ZCVUhnbkw3Q1ktOHZlNnRiTV9GUzlLd3V5STdtRFRyejhfMUd4c0RYUkJlYlpwSjBqWkJNdG5HbHlVbEtsQQ?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T13:01:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:30:51.335Z",
+      "candidate": {
+        "title": "Vecinos cierran Insurgentes y Eje 6 Sur en rechazo al Plan General de Desarrollo en CDMX - La Prensa - El Sol de México",
+        "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQXzBibk9sM0VlUnJHNEpGSWNUQk9sWF9OdmhYbGJUaWVpZkhxSlNaZTMydlMxWjBrOVlMUmQ0SDBTSEd4WkwwUkFJOEJoWmV2QkRocC0wdVd6NlgzcHpBQTZjWC1wd2lqTWRMcnZ6MUpNVzFtNWp4TW1WZVBrckZmTl9yd0NNVUNCX201UE13VkgzYXdTXzVNbU9GOWFLeHI2TXl0YjQ2VzVZclM3c3UyLTNBQVg1YmpnbXdkM3dHMm1uLVo3S2ZHamtRNzV4VTdzU1E?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T18:20:30.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 23.6,
+          "lon": -102.6,
+          "place": "Mexico",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched cdmx on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:30:51.336Z",
+      "candidate": {
+        "title": "Ultiman a 13 jóvenes en Colombia; en otro ataque, lesionan a 6 militares con bombas - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9MRkYzMzJRbjdfN1R2SW9GWHVJaER5bm9zTFI4eTVWQkxyZ3N1dlExNjg3anI2OXdhWnVncFFuOEZnUkJydDVzaDk1QjI0RzhfYXpLQkotNTMyV1VGLVpLZnFB?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-15T10:00:00.000Z",
+        "matchedTracker": "colombia-earthquake-2026",
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 4.6,
+          "lon": -74.3,
+          "place": "Colombia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.64)",
+      "confidence": 0.6353333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:30:51.338Z",
+      "candidate": {
+        "title": "French competition watchdog fines Meta €275 million for abusing position in online ad market reut.rs/4AuNs8b",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pnqlnpjh2g",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T14:25:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 3.99,
+          "lon": -73.64,
+          "place": "Meta",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched france on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T14:30:51.339Z",
+      "candidate": {
+        "title": "Trump and Xi will meet for ⁠⁠trade talks and a private dinner on Tuesday, their fourth meeting this year.",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4pnzbkmqg2n",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-15T14:30:02.968Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched sheinbaum-presidency on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
       "model": null,
       "scanType": "light"
     }
