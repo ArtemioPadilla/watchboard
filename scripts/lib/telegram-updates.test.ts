@@ -4,6 +4,7 @@ import {
   hourlyUpdatesFor, selectUpdates, visibleLength, formatUpdateMessage, sendUpdate, runChannelUpdates, updateKey,
   tidySummary, eventForUpdate, eventUrl, eventPageDate, sourceTier, bestTier, relevantKpis, topicWords, displayName,
   updatePriority, recentlyPosted, asOfLabel, contentWords, formatUpdateMessageEs, spanishKpis,
+  alertForUpdate, editUpdate, LINK_EDIT_WINDOW_MINUTES, ALERT_REPLY_WINDOW_HOURS, type AlertLike,
   CAPTION_LIMIT, MAX_PER_RUN, DAILY_CAP, type TrackerLike, type SentLog, type HourlyUpdate, type EventLike, type KpiLike,
 } from './telegram-updates';
 
@@ -609,5 +610,189 @@ describe('Spanish channel: tracker updates', () => {
     expect(await h.go()).toBe(0);
     expect(h.f.calls).toHaveLength(MAX_PER_RUN);
     expect(h.log.entries.filter((e) => e.status === 'capped')).toHaveLength(5 - MAX_PER_RUN);
+  });
+});
+
+// 2026-12-15: the verified update answers the light-scan alert of the same story.
+describe('alertForUpdate: which alert an update confirms', () => {
+  const at = '2026-12-08T18:00:00Z';
+  const t = (sources: Array<{ name: string; url: string; tier?: number }> = [], title = 'Houthi missile strikes tanker in Red Sea') => tracker('yemen-war', [], {
+    name: 'Yemen War', events: [{ id: 'ev1', year: 'Dec 8, 2026', partitionDate: '2026-12-08', title, sources }],
+  });
+  const u: HourlyUpdate = {
+    key: updateKey('yemen-war', at), tracker: 'yemen-war', generatedAt: at, date: '2026-12-08',
+    summary: 'A Houthi missile struck a Greek-owned tanker in the Red Sea, the UK maritime agency said.', eventIds: ['ev1'],
+  };
+  const alert = (over: Partial<AlertLike> = {}): AlertLike => ({
+    tracker: 'yemen-war', topicKey: 'greek houthi missile red sea strike tanker', ts: '2026-12-08T15:00:00.000Z',
+    url: 'https://www.reuters.com/world/middle-east/houthi-tanker-2026-12-08/', telegramMessageId: 501, ...over,
+  });
+
+  it('matches by the alerted URL among the event sources, ignoring tracking params and www', () => {
+    const tr = t([{ name: 'Reuters', url: 'https://reuters.com/world/middle-east/houthi-tanker-2026-12-08?utm_source=rss' }]);
+    expect(alertForUpdate(u, tr, [alert({ topicKey: 'unrelated words only here' })], 'en', NOW)).toEqual({ messageId: 501, how: 'url' });
+  });
+
+  it('else by topic, when the alert headline is clearly the same story', () => {
+    expect(alertForUpdate(u, t(), [alert({ url: 'https://example.com/other' })], 'en', NOW)).toEqual({ messageId: 501, how: 'topic' });
+  });
+
+  it('no reply for a different story on the same tracker (shared words are only the topic)', () => {
+    const other = alert({ topicKey: 'aden houthi saudi talk truce yemen', url: undefined });
+    expect(alertForUpdate(u, t(), [other], 'en', NOW)).toBeNull();
+  });
+
+  it('no reply when two different alerts match the topic (ambiguous beats wrong)', () => {
+    const a = alert({ url: undefined });
+    const b = alert({ url: undefined, telegramMessageId: 502, ts: '2026-12-08T16:00:00.000Z' });
+    expect(alertForUpdate(u, t(), [a, b], 'en', NOW)).toBeNull();
+  });
+
+  it('only the same tracker, the same channel language, with a message id, within the window', () => {
+    const tr = t([{ name: 'Reuters', url: alert().url! }]);
+    expect(alertForUpdate(u, tr, [alert({ tracker: 'gaza-war' })], 'en', NOW)).toBeNull();
+    expect(alertForUpdate(u, tr, [alert({ lang: 'es' })], 'en', NOW)).toBeNull();
+    expect(alertForUpdate(u, tr, [alert()], 'es', NOW)).toBeNull();
+    expect(alertForUpdate(u, tr, [alert({ lang: 'es', telegramMessageId: 9 })], 'es', NOW)).toEqual({ messageId: 9, how: 'url' });
+    expect(alertForUpdate(u, tr, [alert({ telegramMessageId: undefined, uncertain: true })], 'en', NOW)).toBeNull();
+    const old = new Date(Date.parse(at) - (ALERT_REPLY_WINDOW_HOURS + 1) * 3_600_000).toISOString();
+    expect(alertForUpdate(u, tr, [alert({ ts: old })], 'en', NOW)).toBeNull();
+    // An "alert" stamped after now is not one this channel has shown.
+    expect(alertForUpdate(u, tr, [alert({ ts: '2026-12-08T19:00:00.000Z' })], 'en', NOW)).toBeNull();
+  });
+
+  it('a live blog URL is no proof: it backs many stories', () => {
+    const blog = 'https://www.aljazeera.com/news/liveblog/2026/12/8/live-red-sea';
+    const tr = t([{ name: 'Al Jazeera', url: blog }], 'Saudi delegation lands in Sanaa');
+    expect(alertForUpdate({ ...u, summary: 'Saudi delegation lands in Sanaa for talks.' }, tr, [alert({ url: blog })], 'en', NOW)).toBeNull();
+  });
+});
+
+describe('runChannelUpdates: replies to the alert of the same story', () => {
+  const env = { TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_CHANNEL_ID: '-100public', TELEGRAM_ALERT_CHAT_ID: '-100ops' };
+  const url = 'https://apnews.com/article/depot-strike-1';
+  const tr = tracker('a', [{ ...breaking('2026-12-08T18:00:00Z', 'Strike on depot'), eventIds: ['a-depot'] }], {
+    events: [{ id: 'a-depot', year: 'Dec 8, 2026', partitionDate: '2026-12-08', title: 'Strike on depot', sources: [{ name: 'AP', tier: 2, url }] }],
+  });
+  const go = (alerts: AlertLike[] | (() => AlertLike[]), lang: 'en' | 'es' = 'en') => {
+    let log: SentLog = { entries: [] };
+    const f = fakeFetch([ok(40)]);
+    const p = runChannelUpdates({
+      env: { ...env, TELEGRAM_CHANNEL_ID_ES: '-100publico' }, lang, loadTrackers: () => [tr], loadSentLog: () => log, saveSentLog: (l) => { log = l; },
+      alert: () => {}, fetchFn: f.fetchFn, now: () => NOW, log: () => {}, sleep: async () => {}, isLive: async () => true,
+      loadAlerts: typeof alerts === 'function' ? alerts : () => alerts,
+    });
+    return { p, f, get log() { return log; } };
+  };
+
+  it('sends the update as a reply to the alert and records it', async () => {
+    const h = go([{ tracker: 'a', topicKey: 'depot strike', ts: '2026-12-08T16:00:00Z', url, telegramMessageId: 33 }]);
+    expect(await h.p).toBe(0);
+    expect(h.f.calls[0].body.reply_parameters).toEqual({ message_id: 33, allow_sending_without_reply: true });
+    expect(h.log.entries[0]).toMatchObject({ status: 'sent', replyTo: 33 });
+  });
+
+  it('without a matching alert, or with unreadable alerts, it posts on its own', async () => {
+    const h = go([]);
+    await h.p;
+    expect(h.f.calls[0].body.reply_parameters).toBeUndefined();
+    const g = go(() => { throw new Error('bad json'); });
+    expect(await g.p).toBe(0);
+    expect(g.f.calls).toHaveLength(1);
+    expect(g.f.calls[0].body.reply_parameters).toBeUndefined();
+  });
+
+  it('sendUpdate puts reply_parameters on the photo and on the text fallback', async () => {
+    const f = fakeFetch([{ status: 400, body: { ok: false } }, ok(3)]);
+    await sendUpdate({ token: 'T', chatId: 'c', text: 'x', photoUrl: 'p', fetchFn: f.fetchFn, replyTo: 12 });
+    expect(f.calls.map((c) => c.body.reply_parameters)).toEqual([
+      { message_id: 12, allow_sending_without_reply: true }, { message_id: 12, allow_sending_without_reply: true },
+    ]);
+  });
+});
+
+// 2026-12-15: post at once with the tracker link, edit to the event page once deployed.
+describe('runChannelUpdates: event link edited in after the deploy', () => {
+  const env = { TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_CHANNEL_ID: '-100public', TELEGRAM_ALERT_CHAT_ID: '-100ops' };
+  const tr = tracker('b', [{ ...breaking('2026-12-08T18:00:00Z', 'Strike on depot'), eventIds: ['b-depot'] }], {
+    events: [{ id: 'b-depot', year: 'Dec 8, 2026', partitionDate: '2026-12-08', title: 'Strike on depot', sources: [{ name: 'AP', tier: 2, url: 'https://apnews.com/x' }] }],
+  });
+  const evUrl = 'https://watchboard.dev/b/events/2026-12-08-b-depot/?utm_source=telegram&utm_medium=channel&utm_campaign=tracker_update';
+  const setup = (replies: Parameters<typeof fakeFetch>[0]) => {
+    let log: SentLog = { entries: [] };
+    let live = false;
+    let clock = NOW;
+    const f = fakeFetch(replies);
+    const lines: string[] = [];
+    const run = () => runChannelUpdates({
+      env, loadTrackers: () => [tr], loadSentLog: () => log, saveSentLog: (l) => { log = l; }, alert: () => {},
+      fetchFn: f.fetchFn, now: () => clock, log: (m) => lines.push(m), sleep: async () => {}, isLive: async () => live,
+    });
+    return {
+      run, f, lines, setLive: (v: boolean) => { live = v; }, setClock: (d: Date) => { clock = d; }, get log() { return log; },
+    };
+  };
+
+  it('posts once with the tracker link, then edits that message to the event page, never posting again', async () => {
+    const h = setup([ok(70), { status: 200, body: { ok: true, result: { message_id: 70 } } }]);
+    expect(await h.run()).toBe(0);
+    expect(h.f.calls[0].method).toBe('sendPhoto');
+    expect(h.f.calls[0].body.caption).not.toContain('/events/');
+    expect(h.log.entries[0].linkEdit).toMatchObject({ eventUrl: evUrl, viaPhoto: true });
+    expect(h.log.entries[0].linkEdit!.text).toContain(`href="${evUrl}"`);
+
+    // Next run before the deploy: nothing happens.
+    expect(await h.run()).toBe(0);
+    expect(h.f.calls).toHaveLength(1);
+
+    // After the deploy: the same message is edited, nothing new is sent.
+    h.setLive(true);
+    h.setClock(new Date(NOW.getTime() + 25 * 60_000));
+    expect(await h.run()).toBe(0);
+    expect(h.f.calls).toHaveLength(2);
+    expect(h.f.calls[1]).toMatchObject({ method: 'editMessageCaption', body: { chat_id: '-100public', message_id: 70, parse_mode: 'HTML' } });
+    expect(String(h.f.calls[1].body.caption)).toContain(`href="${evUrl}"`);
+    expect(h.log.entries[0].linkEdit).toBeUndefined();
+    expect(h.log.entries[0].linkEditedAt).toBeDefined();
+
+    expect(await h.run()).toBe(0);
+    expect(h.f.calls).toHaveLength(2);
+  });
+
+  it('gives up after the edit window: the tracker link stays', async () => {
+    const h = setup([ok(71)]);
+    await h.run();
+    h.setLive(true);
+    h.setClock(new Date(NOW.getTime() + (LINK_EDIT_WINDOW_MINUTES + 1) * 60_000));
+    await h.run();
+    expect(h.f.calls).toHaveLength(1);
+    expect(h.log.entries[0].linkEdit).toBeUndefined();
+    expect(h.log.entries[0].linkEditSkipped).toMatch(/edit window/);
+  });
+
+  it('an unknown edit outcome is retried next run; a rejected one is dropped', async () => {
+    const h = setup([ok(72), { status: 502, body: null }, { status: 400, body: { ok: false, description: 'Bad Request: message to edit not found' } }]);
+    await h.run();
+    h.setLive(true);
+    await h.run();
+    expect(h.log.entries[0].linkEdit).toBeDefined();
+    await h.run();
+    expect(h.f.calls.map((c) => c.method)).toEqual(['sendPhoto', 'editMessageCaption', 'editMessageCaption']);
+    expect(h.log.entries[0].linkEdit).toBeUndefined();
+    expect(h.log.entries[0].linkEditSkipped).toMatch(/HTTP 400/);
+  });
+
+  it('a live event page at post time needs no edit', async () => {
+    const h = setup([ok(73)]);
+    h.setLive(true);
+    await h.run();
+    expect(h.f.calls[0].body.caption).toContain(`href="${evUrl}"`);
+    expect(h.log.entries[0].linkEdit).toBeUndefined();
+  });
+
+  it('editUpdate: text posts use editMessageText; "not modified" counts as done', async () => {
+    const f = fakeFetch([{ status: 400, body: { ok: false, description: 'Bad Request: message is not modified' } }]);
+    expect(await editUpdate({ token: 'T', chatId: 'c', messageId: 5, text: 'x', viaPhoto: false, fetchFn: f.fetchFn })).toEqual({ status: 'edited' });
+    expect(f.calls[0]).toMatchObject({ method: 'editMessageText', body: { message_id: 5, text: 'x', parse_mode: 'HTML' } });
   });
 });

@@ -18,6 +18,15 @@
  * Spanish, with its own log public/_hourly/telegram-sent-es.json. Without the
  * secret it is a warning and nothing else (scripts/lib/spanish-channels.ts).
  *
+ * Replies: an update whose story the light scan already alerted in the same
+ * channel is sent as a reply to that alert. The alert ids come from
+ * public/_hourly/state.json `alerted`, which this script only READS — the
+ * light scan is that file's one writer (tests/ci/scan-pipeline.test.ts).
+ *
+ * Event link: a post that had to link the tracker (event page not deployed
+ * yet) is edited to the event page by a later run once it answers;
+ * telegram-notify.yml also runs when "Build and Deploy to GitHub Pages" ends.
+ *
  * Env: TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL_ID (missing → warning, exit 0);
  * TELEGRAM_CHANNEL_ID_ES (missing → warning, the Spanish pass is skipped);
  * TELEGRAM_ALERT_CHAT_ID for scripts/ci/ops-alert.sh (private ops chat).
@@ -27,7 +36,9 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { runChannelUpdates, type ChannelLang, type EventLike, type KpiLike, type SentLog, type TrackerLike } from './lib/telegram-updates.js';
+import {
+  runChannelUpdates, type AlertLike, type ChannelLang, type EventLike, type KpiLike, type SentLog, type TrackerLike,
+} from './lib/telegram-updates.js';
 import { servedSpanishFile } from './lib/spanish-channels.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,6 +46,14 @@ const SENT_LOGS: Record<ChannelLang, string> = {
   en: join(ROOT, 'public', '_hourly', 'telegram-sent.json'),
   es: join(ROOT, 'public', '_hourly', 'telegram-sent-es.json'),
 };
+
+/** The light scan's state; read here, never written (one writer per file). */
+const LIGHT_SCAN_STATE = join(ROOT, 'public', '_hourly', 'state.json');
+
+function loadAlerts(): AlertLike[] {
+  const state = readJson<{ alerted?: unknown } | null>(LIGHT_SCAN_STATE, null);
+  return Array.isArray(state?.alerted) ? (state.alerted as AlertLike[]) : [];
+}
 
 function readJson<T>(path: string, fallback: T): T {
   if (!existsSync(path)) return fallback;
@@ -118,7 +137,7 @@ const load = () => (trackers ??= loadTrackers());
 for (const lang of ['en', 'es'] as const) {
   try {
     const rc = await runChannelUpdates({
-      env, lang, loadTrackers: load, loadSentLog: loadSentLog(lang), saveSentLog: saveSentLog(lang), alert,
+      env, lang, loadTrackers: load, loadSentLog: loadSentLog(lang), saveSentLog: saveSentLog(lang), alert, loadAlerts,
     });
     code = Math.max(code, rc);
   } catch (err) {

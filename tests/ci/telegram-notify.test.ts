@@ -26,7 +26,7 @@ describe('telegram-notify.yml reads what the hourly pipeline actually commits', 
   });
 
   it('runs after every hourly scan that may have committed, including a failed one', () => {
-    expect(wf()).toMatch(/workflow_run:(?: +#[^\n]*)?\n\s+workflows: \["Hourly Breaking News Scan"\]/);
+    expect(wf()).toMatch(/workflow_run:(?: +#[^\n]*)?\n\s+workflows: \["Hourly Breaking News Scan"[^\]]*\]/);
     // The scan's name must still be what this listens for.
     expect(readFileSync('.github/workflows/hourly-scan.yml', 'utf8')).toMatch(/^name: Hourly Breaking News Scan$/m);
     expect(wf()).toContain("github.event.workflow_run.conclusion == 'failure'");
@@ -99,5 +99,27 @@ describe('Spanish channels wiring', () => {
     expect((nightly.match(/SOCIAL_ES_ENABLED: \$\{\{ secrets\.BLUESKY_HANDLE_ES != '' && secrets\.BLUESKY_PASSWORD_ES != '' \}\}/g) ?? []).length).toBe(2);
     // The password itself never reaches the nightly.
     expect(nightly).not.toMatch(/BLUESKY_PASSWORD_ES: \$\{\{/);
+  });
+});
+
+// 2026-12-15: alert and confirmation together, and the event link once deployed.
+describe('telegram-notify.yml replies to alerts and edits in the event link', () => {
+  it('also runs when the deploy finishes, so the event link can be edited in', () => {
+    expect(wf()).toMatch(/workflows: \["Hourly Breaking News Scan", "Build and Deploy to GitHub Pages"\]/);
+    expect(readFileSync('.github/workflows/deploy.yml', 'utf8')).toMatch(/^name: Build and Deploy to GitHub Pages$/m);
+    // Neither upstream runs on pull requests (dangerous-triggers review).
+    for (const f of ['deploy.yml', 'hourly-scan.yml']) {
+      const on = readFileSync(`.github/workflows/${f}`, 'utf8').split(/\njobs:/)[0];
+      expect(on, f).not.toMatch(/^\s+pull_request(_target)?:/m);
+    }
+  });
+
+  it("reads the light scan's state.json for alert ids and never writes or stages it", () => {
+    const script = readFileSync('scripts/telegram-channel.ts', 'utf8');
+    expect(script).toContain("join(ROOT, 'public', '_hourly', 'state.json')");
+    expect(script).toMatch(/loadAlerts/);
+    // Only the sent logs are written.
+    for (const m of script.matchAll(/writeFileSync\(([^,]+),/g)) expect(m[1]).toMatch(/SENT_LOGS/);
+    expect(wf()).not.toMatch(/git add[^\n]*state\.json/);
   });
 });
