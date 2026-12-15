@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T09:30:45.663Z",
+  "lastPruned": "2026-12-15T09:45:50.026Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -122540,6 +122540,114 @@
       "decision": "defer",
       "reason": "deferred to next heavy scan (score 0.47)",
       "confidence": 0.4723333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T09:45:49.977Z",
+      "candidate": {
+        "title": "Four takeaways from Trump’s G20 summit - Financial Times",
+        "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1iU1BiZm9IeDVtYm90RmwycU5PZzBCRVhJeG4tR2NYckpQa3BBdUFvX0dWNmE4VHZmYWczOUt5YXlwRDdwMWl1bkFEX3pwMlRfLWRMakhnQmUwVHdiTnJpaXN4amN2dWRfc3A3dXFEZkY?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T05:36:49.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.02)",
+      "confidence": 0.0197125,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T09:45:49.978Z",
+      "candidate": {
+        "title": "Trump Confronted by G-20 Leader Over Signature Policy on His Home Turf: What They Said - Newsweek",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRjYzZDVBTzhncHhTREFDc1lEazhSU1FsbXpCYXNUWk12aDdQTDZ6MzJTOEZLUmZFTVlTT3dGekRpd3dVcmxDN1hiLTZyNDFqV2pldzB4bzBIM0JiZ3M0Vzdxa2x0TC01OTRvRlhtMWxPTlNnRkgzUzZoSXBzRUVZUi15STN2Zjd2LVQyWV82SHlUYlRIc3JMQjBjcHdhZ0Q0N09tbEdTaw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T21:29:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched papua-riots-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T09:45:49.980Z",
+      "candidate": {
+        "title": "Cumbre de G20: la reunión en Miami se ve marcada por la tensión con Trump - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQ05CbGZrQmVBQlBSQzNFa1lWUWhFNDBLTGNvTUY1Vzd1ZDUzTWFVUVVNcl9yeENJbTlpZWlTUV9jQ3JPSW1wbE5YLV96MkJjeFZaNE95VjQ0dUFUUGJaV0dPTDREY3hKckdxRnFGazNlLXFMUzF4UWdxemFIQU5HdkFKbnRZQWN3MUdROXhnWEdtcWdXUTExU2x3?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T13:48:52.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched bts on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T09:45:49.981Z",
+      "candidate": {
+        "title": "South African rand steady ahead of inflation data reut.rs/3XJgcwb",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4p63xj3pk2g",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T09:45:13.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched argentina on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T09:45:49.982Z",
+      "candidate": {
+        "title": "State Street explores deals for UBS US businesses amid Swiss capital curbs, FT reports reut.rs/4fCnXdp",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4p5sz72ky2q",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T09:40:13.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched battery-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T09:45:49.983Z",
+      "candidate": {
+        "title": "Indian court rejects SpiceJet's appeal against share trade suspension reut.rs/4lemVbe",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4p5jwsdpq2f",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T09:35:08.000Z",
+        "matchedTracker": "united-states",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5276666666666666,
       "model": null,
       "scanType": "light"
     }
