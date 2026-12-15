@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "generated": "2026-12-15T01:24:31.761Z",
+  "generated": "2026-12-15T01:49:03.584Z",
   "windowHours": 72,
   "entries": [
+    {
+      "id": "20261215014903-news-google-com-rss-articles-CBMi7AFBVV95cUxNZ1RVelI4SGdtamR",
+      "timestamp": "2026-12-15T01:49:03.387Z",
+      "tracker": "ukraine",
+      "title": "'Not an invasion': Putin defends Ukraine conflict, blasts western sanctions at G20 summit - The Times of India",
+      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNZ1RVelI4SGdtamRIZXJCdnBOeThycTF2RkZtUlAxQlcyQUhxMXRIVUhKbmpnRzRkNG5URkFxRldFWDBJOF84aXdnTFgyX0RoMng5Q0N3X29HVi1KYkUwUDFqUTc3N0tfYkk5UjdTWEFLOUhka1BESDdTRWhnM2JqUUh6UUJILVMtM3RkVk5FZWF4MFlISC12NTlXWTZMLXVqR1NkWWNCRkhtdm9zTzV2dFdRZjgxM3dGYlBWb0ZnWXc2M0ZWSDFFVktTRXUwR0IyOTgzQk9jU2lVWEdRU09ZSFNZTjltdzVZMVVEdw?oc=5",
+      "source": "google-news-en",
+      "sourceTier": 2,
+      "score": 0.953,
+      "severity": "critical",
+      "decision": "update",
+      "feedOrigin": "rss",
+      "scanType": "light",
+      "geo": {
+        "lat": 48.4,
+        "lon": 31.2,
+        "place": "Ukraine",
+        "method": "gazetteer"
+      }
+    },
     {
       "id": "20261215005234-www-aljazeera-com-video-newsfeed-2026-12-15-houthis-claim-do",
       "timestamp": "2026-12-15T00:52:34.535Z",
@@ -959,26 +979,6 @@
       "decision": "new_tracker",
       "feedOrigin": "rss",
       "scanType": "heavy"
-    },
-    {
-      "id": "20261214101133-bsky-app-profile-reuters-com-post-3n4mlx42oqz27",
-      "timestamp": "2026-12-14T10:11:33.678Z",
-      "tracker": "gansu-earthquake-2026",
-      "title": "Emergency service crews rescued people from a damaged building in Gansu province, China, following a magnitude 5.8 earthquake. The quake killed at least 61 people, injured more than 100 others and damaged thousands of houses, state media reported. reut.rs/4tWenrz",
-      "url": "https://bsky.app/profile/reuters.com/post/3n4mlx42oqz27",
-      "source": "bsky:reuters.com",
-      "sourceTier": 2,
-      "score": 0.8,
-      "severity": "elevated",
-      "decision": "new_tracker",
-      "feedOrigin": "bluesky",
-      "scanType": "heavy",
-      "geo": {
-        "lat": 35.9,
-        "lon": 104.2,
-        "place": "China",
-        "method": "gazetteer"
-      }
     }
   ]
 }
