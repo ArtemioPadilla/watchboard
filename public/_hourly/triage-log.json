@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T04:22:17.662Z",
+  "lastPruned": "2026-12-15T04:38:28.214Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -118611,6 +118611,235 @@
       "decision": "update",
       "reason": "light-scan alert skipped (same story already alerted) + queued for heavy scan (score 0.95)",
       "confidence": 0.953,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T04:38:28.134Z",
+      "candidate": {
+        "title": "Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20",
+        "url": "https://www.bbc.co.uk/news/articles/c5y4jzjxy7wko?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-15T04:15:13.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 48.4,
+          "lon": 31.2,
+          "place": "Ukraine",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched russia on a single token — no substance (score 0.28)",
+      "confidence": 0.28354583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T04:38:28.136Z",
+      "candidate": {
+        "title": "US signs trade deals with Vietnam and India at G20",
+        "url": "https://www.bbc.co.uk/news/articles/cm62pex2d7q0o?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-15T04:05:57.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T04:38:28.139Z",
+      "candidate": {
+        "title": "'Guardian of the Amazon' - Chief Raoni Metuktire dies aged 94",
+        "url": "https://www.bbc.co.uk/news/videos/c6gqxw2g0gydo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-15T04:14:31.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": -3.1,
+          "lon": -63,
+          "place": "Amazon",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched brazil on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T04:38:28.142Z",
+      "candidate": {
+        "title": "India and US Sign Interim Trade Deal That Could Open Up Access for Apparel, Textiles and Footwear - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQLWoxdkxPNjRITVEyRXF6VzZOT3hQZkhiRGNjVFM0X2N1V2RkaWxlN0tuNUhEU1lZME5SMVdVbnZDX2VnTXRfbWhKbWRlWkFjbW15V05QdFlIaENBbVJNeDZaZEYxQ3JMLUpOcFFaTmlTajJOZERzLWpxQzhwZUN1VUQwMHNwcTdBRGNZU1JfWFhabVRkNmsw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T00:06:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T04:38:28.143Z",
+      "candidate": {
+        "title": "Who Will Win ‘The Voice’ Tonight? Prediction Market Reveals the Season 30 Favorite - IMDb",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0yYVlMMWNjdTJrd0NmZ3VQRVpIeUFUaVNjWFRfZVVHX0pHTDdHc0RFbENIRXRKZF9kNlZVMk05R3lLZ3B1T1VXd3B4aXczMGgwRlJIbGNhYU9mZ0JTYXNtMzJlWkNxZw?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-14T23:16:20.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched covid-pandemic on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T04:38:28.144Z",
+      "candidate": {
+        "title": "UIF congela las cuentas de Samuel García, Rubén Rocha y Guadalupe Taddei: hay en total 16 entidades intervenidas - Infobae",
+        "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOQkZ5aGNnU3hOS28tTTBMRUZuUTlyaUxQbGJ0ekFLSVduT3c0aXBNRnhnQUdNWmcyUVJEeUotTFR6aC1HQ0duUmxfbEZza2hGdldqVUo5SjIyak5WUnpQSUtEekFXVGJkZzltMk14eTk4QWVSSVNMOENwbGpvcTNsbWVDd0FGRG5KOG5jZU5WTW5Gc1MwcTF2V2RMejEwcnh6d3J0aE96ZWY1aHI3N2FiNU5PMV9mLVVvamhnRHNvWVlOV09tQ0xoVXh4R01Qa0hUT2diVENtWW9DaV9xYVN5a3JKSGdzeFlP0gGDAkFVX3lxTE5VMGdHMm1CeFRNZkNYc1E3bkpvTXAwcGFmNEY0UWlmYkJPbDE2X0xaZmJaWDdVYUM1NXlLS1A3bmN0Rl9xX0tuOWcyaGwzeDNoLUxPWnU4c1N1TmFKR1diLTZGaXFkYTRhZC1aVm1wcXQ4M1hxNzdka0I3cDRPZkVyY2l4cG9QVC1ibWU3UTJyTU5IbWwyZDI2WmJ4RndOeEhmSUpxQkdyb3lsa1JTTXRrMllfclpHdTRhWVUxZ2xlWG5wRDR4VUN1TlNCdm5yTEZxSWVpWlJuWV9PM3NKNFFFMUlFQlM1Nmlray1hT1ViYlVVOHpaR2R0ajhmcmRsdVpwcXM?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T22:50:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched colombia on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T04:38:28.145Z",
+      "candidate": {
+        "title": "Trump inaugura G20 en medio de tensiones con Rusia - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOSHBpclpzM0xyUXRhN2ZyR3VSVm1qZHVqU3dhYlFZbm5FR29PSGc0WGdGNXlUWE9RVVU1V2Q4dDVQQ0t5c0N1Q1JkZ3VKdF9OUDlDc2Faa3habDgzVHV3UTI1ckpIMVBSSThvR1JpUUQ5dmFBWkJkUmlueEQ3MDVWZTRUQml3LTUtcTVCSmxWU3Q3Umw3YTMyZ2R6RnNFODRqM1hiVTQyQkxOU19EREJZ?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T16:47:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched russia on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T04:38:28.145Z",
+      "candidate": {
+        "title": "Lineamientos del registro electrónico laboral salen este miércoles en el DOF con plazos por tamaño de empresa - El Economista",
+        "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNOWVrQ250eEQ2MlZVUEpEZnF1NWxqZzZJRXdtVVpEZUdhOHhCT0VKOVRMUmg2empzdi13ZTR6Y3JVR0l3ZHBxSnp3M21FZ3dBcXFnZDFOVGtwNTM1X1hadFRtWm5VZjh1SmFpU0xiVExfLXJFdUY5NzdDRW01MHRseUdiSWpDLTFOQXc1dHJEZG9idlFxVXdVX24wREVtRU03YmgtZ1I3NE1ZVElfd3Nnd3J0eFFWc2lJT084SW1tQkJoa1VGakxSd3JfYk5zTmlyZU9hV0hoU1ZpYkJocGtJM0ItX3JJQdIB6wFBVV95cUxPSnBtYWtRbFhVbFI3QXpkZ1Z4aUZfWndybnU5enBXS2JoWFJkUlJBX3h6bnIwUHBCcURidHg0a3pmanlMVWRZMkhqckFpcERFN1NMVHk5MWhteTlPN3JmY2dfejlSUDA3SmxPWDN1cXpDQjhOeldVT1d0QlhzZkRzZDZzbUh4VE9rNkxGOHFhdlhnUDZEZy1MN1l0RjBVekktTHZFQlhFYmxMaENmTnBOczRVazZBVVlFSXJwYTBweEZDeXJlcm1iUEZvcjZuSmNfR1p5Q1IyRkVPYTJFbDZjMGU2dlJZUWdEMVFv?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T16:16:40.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T04:38:28.147Z",
+      "candidate": {
+        "title": "US President Donald Trump and Indian Prime Minister Narendra Modi oversaw the signing of a bilateral trade deal on the sidelines of the G20 summit in Doral, Florida, marking a major milestone after more than a year of negotiations. reut.rs/3YuqWyF",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4omuuwg3g2p",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T04:37:02.000Z",
+        "matchedTracker": "india",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 27.77,
+          "lon": -81.69,
+          "place": "Florida",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T04:38:28.150Z",
+      "candidate": {
+        "title": "Burnham says UK will meet defence spending targets, private money can help reut.rs/4u0ip2f",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4omithp6h24",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T04:30:18.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched nato-airspace-incursions on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T04:38:28.150Z",
+      "candidate": {
+        "title": "Going days without food: Inside South Sudan’s hunger crisis https://aje.news/781kwb",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4omigxq6w2t",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-15T04:30:04.953Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 12.9,
+          "lon": 30.2,
+          "place": "Sudan",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched sudan-conflict on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
       "model": null,
       "scanType": "light"
     }
