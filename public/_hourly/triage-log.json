@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T13:15:56.891Z",
+  "lastPruned": "2026-12-15T13:30:58.631Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -127493,6 +127493,218 @@
       "model": null,
       "scanType": "light",
       "alertedAt": "2026-12-15T13:15:55.273Z"
+    },
+    {
+      "timestamp": "2026-12-15T13:30:58.542Z",
+      "candidate": {
+        "title": "Russia and Ukraine set to hold biggest prisoner swap of the war",
+        "url": "https://www.bbc.co.uk/news/articles/cm4gn138dl9wo?at_medium=RSS&at_campaign=rss",
+        "source": "bbc",
+        "timestamp": "2026-12-15T13:18:32.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 61.5,
+          "lon": 105.3,
+          "place": "Russia",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched russia on a single token — no substance (score 0.28)",
+      "confidence": 0.28454583333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T13:30:58.545Z",
+      "candidate": {
+        "title": "4-month-old baby dies after being attacked by pet raccoon at home daycare in Florida, officials say - 6abc Philadelphia",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNRVRnS21UUUFIdHFkZW5jZVhZRHNtQjFsQnFmOFByckZsRUFTMHBLUjRwWXlzT0xnMXZQUHc4U0ZYV19qNFNjTGVEZF9BaU9RNVp4dTJVcEpVaXlxYllLNklqNFRQbnJuMEY2Zl9Bak5hallDQnAwZ0t6UGJUbTB3U1NHUzNtbV8tdk90bFhRbW5TazFyMnhMSENqZTZFdGVnY0Rrdnp3ZmhPQUllbVZsU3dHbkhhY2M?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T11:26:03.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 27.77,
+          "lon": -81.69,
+          "place": "Florida",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T13:30:58.548Z",
+      "candidate": {
+        "title": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers - The Hacker News",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQNW05M2ptTDhta1Z5Y0lHUmh1ODZqSExLWUpuVG0zbHhCS2d0MzJGY0laSUR6b08wbndRb2FlMHJ0MDFCQlNUZWtWLUVrTE5vUTZqbHhhVjR3d1BHbTZLOUxNQUU5TmVGRmszTFdKSlVyNVlNNjNyMVd4Z3hWVDJwZVln?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T09:27:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T13:30:58.549Z",
+      "candidate": {
+        "title": "The Songwriter Who Hurried Her Way to the Grammys - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNb2VtTlBSUnF0RU5vVGFvVUVNV3VuVF9MLUFFYmNFb1NiQ29kOWNOYmdULVJBQW5oNXowZTl3akhPUzh4d0NmSWZqVm1GcWdBRmdLcGFiTjBxYm5DWDgxQlV0aUFHTnVCcVFFRjlldC1fVUh6M1ZzWHNPdEFkRVlhYUJvMjRvbjJRbFhYRm95V2pSc3J0TnpOcFdMYjg?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T10:00:06.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched covid-pandemic on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T13:30:58.550Z",
+      "candidate": {
+        "title": "Revela ASF mapas de presunta corrupción y triangulación en Sinaloa, Nuevo León y la UNAM - La Jornada",
+        "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOUkk2bnd2YmluNThHQUItRzU1czRocWZKNDI2dzFmN09ScXQyY242MmhmYXY2eWhzWjZrcW5BMXRrR1NKeS1LNkhOQkMxbjJEZUVXV1RQc2syMGpaOU9KbHN4NVd3VlpIUVFpWnpMaDhlM2NpWFAwTFV5b1R0QU84SFNDVWlQbzQyRHRWZTdPT3RlcnJVWmJraGdLdGxwLWZNVE1INWJDSFZZazdlbVRlQk5tSWJaS3h3ZXVWT25wWjBpNUNXSzNvVUQtX20xYVdKQmhrMnNVX1BveFZEZGx5bQ?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-15T06:56:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 25.5,
+          "lon": -107.4,
+          "place": "Sinaloa",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched sinaloa-fragmentation on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T13:30:58.551Z",
+      "candidate": {
+        "title": "Martimiércoles Chedraui vs Martes de Frescura Walmart: comparativa de ofertas del 15 y 16 de diciembre - La Crónica de Hoy",
+        "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOc2FzQ3p3alVtenAteW5aVFBpRmVFcURpVmY4YXB5VVFvcC1FaW55b3d0ejl4QlA0LVZEaWlRdVN5VVdMaHU4ZWpFT2VoMjhWYjNBM2J2bkp4dHNYb3FQQjJmaVlrbGtKTFBPaWhqNmw5WkRhLVhsbHA4cmtQU1RoMDQ0MW42cDAtT1Fva0YzX0ZQdUhpTzc3cHRLclBWcEh6Z1hoUEFBSy05emlxQ1VjVEdaN1RLY24xWjhrZVdTV29UYldlalpEam9IelhLZ0FFa1RJcG9QZjZNWnhlRDVUWWFjRl90dw?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-15T05:27:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T13:30:58.553Z",
+      "candidate": {
+        "title": "Nigeria says 13,000 nomads expelled from Niger seek refuge reut.rs/3VW7kCU",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pkoseisy2g",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T13:30:30.000Z",
+        "matchedTracker": "nigeria",
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 9.1,
+          "lon": 8.7,
+          "place": "Nigeria",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "defer",
+      "reason": "deferred to next heavy scan (score 0.53)",
+      "confidence": 0.5286666666666666,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T13:30:58.554Z",
+      "candidate": {
+        "title": "Thailand projects spending of $115 billion for 2028 fiscal year reut.rs/4jB4Ra0",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pkfafjzr23",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T13:25:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched thailand-cambodia-border-war on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T13:30:58.555Z",
+      "candidate": {
+        "title": "Who is Israel’s new deputy foreign minister, Devorah Sharifian Bachar? https://aje.news/7lx4cp",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4pko2lhd425",
+        "source": "bsky:aljazeera.com",
+        "timestamp": "2026-12-15T13:30:05.539Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 31,
+          "lon": 34.9,
+          "place": "Israel",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched israel-palestine on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T13:30:58.558Z",
+      "candidate": {
+        "title": "BREAKING: Apple begins shipping its first US-assembled Mac minis from Houston, Texas, with deliveries starting next week. The company has doubled the size of its Houston manufacturing site, which also produces AI servers.",
+        "url": "https://t.me/insiderpaper/46537",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-15T13:28:51.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "telegram",
+        "sourceTier": 3,
+        "geo": {
+          "lat": 31.4,
+          "lon": -99.9,
+          "place": "Texas",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.24)",
+      "confidence": 0.23616666666666666,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
