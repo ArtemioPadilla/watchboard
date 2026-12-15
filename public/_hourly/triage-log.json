@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T12:00:58.958Z",
+  "lastPruned": "2026-12-15T12:15:49.809Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -126721,6 +126721,149 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-15T12:15:49.727Z",
+      "candidate": {
+        "title": "‘Calling Hospital After Hospital’: South Korea’s E.R. Fix Yet to Reach Patients - The New York Times",
+        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNS19XVDVELXo2VXZIdGN4SVRIamV1WWdRU1Y4bzhYUnZ1dHZXSlBDa1dBckI1MjNaUjBfSHlnUkNhOFVZSktGZ2dEd25yYkVHR1F3ZkNMOUlseGFpS0hwSHRWaURlZlB5U0tGVm94TlcxdEZKa29KWUY3ODUxNTludTN0RldnMzMzZFRBd2p5WDRPRHc?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T07:28:17.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 36.5,
+          "lon": 127.9,
+          "place": "South Korea",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched south-korea on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T12:15:49.729Z",
+      "candidate": {
+        "title": "Hoy No Circula, martes 15 de diciembre de 2026: ¿Qué autos descansan en CDMX y Edomex? - UnoTV",
+        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZHI2c25RS2llM0FBZW5TV1A1b1R4Z0RQb0RheHhkMFZuRnVqdmxNR2pVQnFOTHBBbDlfRDFjSXd0WnVkN2FsVjlvd3hINFdSMWFqUm1qNF92NXI2dVVCYnBjdmE2bnpaNnZTZkZ2SE1DN0x2TVg0WFdnbXlETVRXWlR6QjRNOHBJX1FXbTRNQVFGMkk1TnRXRUItZFNsSzJRX1B2QU8teDFnTjRnYnVzWWdveFBfaFEwRjNlbkVIOXlaY1J3UXhTSEF3?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T16:36:32.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 19.43,
+          "lon": -99.14,
+          "place": "CDMX",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched cdmx on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T12:15:49.732Z",
+      "candidate": {
+        "title": "Italian data centre prepares for hackers as Europe builds digital euro reut.rs/4AFI7vw",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pgi4zqqn2l",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T12:15:11.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched europe-climate-crisis-2026 on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T12:15:49.733Z",
+      "candidate": {
+        "title": "COMMENTARY: Spiking cyber defense costs risk eating AI's lunch reut.rs/4khjmzW",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pg77gmu424",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T12:10:12.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched global-recession-risk on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T12:15:49.735Z",
+      "candidate": {
+        "title": "India's TVS Motor invests $54 million in Royal Challengers Bengaluru reut.rs/4jJyTbB",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pfw6eueq2o",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T12:05:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 12.9716,
+          "lon": 77.5946,
+          "place": "Bengaluru",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T12:15:49.736Z",
+      "candidate": {
+        "title": "LIVE: People gather near site of trapped miners in India youtube.com/live/UuqivmE...",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pfqrodw22f",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T12:02:08.429Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 20.6,
+          "lon": 79,
+          "place": "India",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched india-youth-uprising on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T12:15:49.737Z",
+      "candidate": {
+        "title": "BREAKING: EU countries greenlight Tesla’s assisted driving software    Read:  https://insiderpaper.com/eu-countries-greenlight-approval-of-teslas-assisted-driving-software/     Follow  @insiderpaper",
+        "url": "https://t.me/insiderpaper/46534",
+        "source": "tg:insiderpaper",
+        "timestamp": "2026-12-15T12:09:56.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "telegram",
+        "sourceTier": 3
+      },
+      "decision": "discard",
+      "reason": "low score (0.24)",
+      "confidence": 0.23616666666666666,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
