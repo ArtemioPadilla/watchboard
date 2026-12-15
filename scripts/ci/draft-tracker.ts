@@ -101,6 +101,20 @@ export function scaffold(slug: string, deps: Deps): number {
   return 0;
 }
 
+/**
+ * The light scan routes news to a tracker through its `tags` (with `name` and
+ * `ai.searchContext`, src/lib/keyword-match.ts); tests/tracker-routability.test.ts
+ * requires them on every active tracker. serbia-explosives-factory-blast was
+ * approved on 2026-12-15 without any, so no alert could reach it and every
+ * PR's vitest job failed. A draft is refused until it has some.
+ */
+export function assertHasTags(config: Record<string, unknown>): void {
+  const tags = config.tags;
+  if (!Array.isArray(tags) || tags.filter((t) => typeof t === 'string' && t.trim()).length === 0) {
+    throw new Error('tracker.json has no tags: add 3-10 (places, actors, the event) so the light scan can route news to it');
+  }
+}
+
 const configPath = (root: string, slug: string) => join(root, 'trackers', slug, 'tracker.json');
 
 export function mark(slug: string, deps: Deps): number {
@@ -115,6 +129,7 @@ export function mark(slug: string, deps: Deps): number {
   try {
     const { config, changes } = markAsDraft(raw);
     assertTemplateFilled(config, deps.templateRoot ?? deps.root);
+    assertHasTags(config);
     writeFileSync(path, JSON.stringify(config, null, 2) + '\n');
     deps.log(changes.length ? `Marked ${slug} as draft: ${changes.join('; ')}` : `${slug} was already a valid draft`);
     return 0;
@@ -223,6 +238,7 @@ export function approve(slug: string, deps: Deps): number {
   }
   try {
     assertTemplateFilled(config, deps.templateRoot ?? deps.root);
+    assertHasTags(config);
   } catch (e) {
     deps.log(`::error::${slug}: ${(e as Error).message}`);
     return 1;
