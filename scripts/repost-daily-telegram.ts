@@ -15,6 +15,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { labelVideoCaption } from './lib/telegram-video.js';
+import { buildTelegramVideoCaption, loadCaseLexicon } from './lib/video-caption.js';
 
 const ROOT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -64,52 +65,17 @@ function loadDataForMode(mode: 'breaking' | 'progress'): any | null {
   return null;
 }
 
-function escapeHtml(s: string): string {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-function slugTag(slug: string): string {
-  return '#' + slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('');
-}
-function headlineTags(text: string): string[] {
-  const STOP = new Set(['The','And','For','With','From','This','That','New','Day','Week','April','March','May','June','July','August','September','October','November','December','January','February','At','In','On','Of','To','By','As','Is','It','Be','Are','An','A','Or','But','If','So','We','You','Our','Their','Its','Has','Have','After','Before','When','While','Where','Why','How','First','Last','Big','Top','Two','Three','Four']);
-  const tokens = (text.match(/\b[A-Z][A-Za-z0-9]{1,}(?:\s[A-Z][A-Za-z0-9]+)?\b|\b[A-Z]{2,}\b/g) || [])
-    .map(t => t.replace(/\s+/g, ''))
-    .filter(t => t.length >= 3 && !STOP.has(t));
-  return tokens.map(t => '#' + t);
-}
-
+/** The same caption the workflow sends (scripts/lib/video-caption.ts), from this mode's snapshot. */
 function buildCaption(mode: 'breaking' | 'progress'): string | null {
   const data = loadDataForMode(mode);
   if (!data || !Array.isArray(data.trackers) || data.trackers.length === 0) {
     return null;
   }
-  const bullet = mode === 'progress' ? '✅' : '•';
-  const header = mode === 'progress' ? '🌱 <b>Watchboard Progress Brief</b>' : '🔴 <b>Watchboard Daily Brief</b>';
-  const lines = (data.trackers as Array<{ slug: string; name: string; headline?: string }>).map(t => {
-    const head = (t.headline || t.name || '').trim();
-    return bullet + ' <b>' + escapeHtml(t.name) + '</b>: ' + escapeHtml(head);
-  }).join('\n');
-
-  const topical: string[] = [];
-  const seen = new Set<string>();
-  for (const t of data.trackers) {
-    const tag = slugTag(t.slug);
-    if (!seen.has(tag.toLowerCase())) { topical.push(tag); seen.add(tag.toLowerCase()); }
-    if (topical.length >= 4) break;
-  }
-  if (topical.length < 4) {
-    const allHeadlines = data.trackers.map((t: any) => t.headline || '').join(' ');
-    for (const tag of headlineTags(allHeadlines)) {
-      if (seen.has(tag.toLowerCase())) continue;
-      topical.push(tag); seen.add(tag.toLowerCase());
-      if (topical.length >= 4) break;
-    }
-  }
-  const hashtags = topical.slice(0, 4).join(' ') + ' #Watchboard';
-  const tail = mode === 'progress'
-    ? "\nScience doesn't take days off.\n🔗 watchboard.dev\n\n📌 Subscribe · Collaborate · Get Knowledge\n\n"
-    : '\n🔗 watchboard.dev\n\n📌 Subscribe · Collaborate · Get Knowledge\n\n';
-  return `${header} — ${date}\n\n${lines}\n${tail}${hashtags}`;
+  return buildTelegramVideoCaption(
+    { date: typeof data.date === 'string' ? data.date : date, trackers: data.trackers },
+    mode,
+    loadCaseLexicon(resolve(ROOT_DIR, 'trackers')),
+  );
 }
 
 function videoPathFor(mode: 'breaking' | 'progress'): string | null {

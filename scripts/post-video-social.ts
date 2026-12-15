@@ -11,14 +11,15 @@
  *
  * Usage:
  *   npx tsx scripts/post-video-social.ts <video-path> [--dry-run]
- *   npx tsx scripts/post-video-social.ts <narrated-es.mp4> --lang es [--dry-run]
  *
- * `--lang es` publishes the Spanish cut (the brief with the Spanish narration)
- * to Bluesky only, as its own post tagged `langs: ['es']`, recorded under
- * `posted['bluesky-es']` in the same post record. Meta, YouTube and Telegram
- * stay English: one account each, and the decision on Meta/YouTube (review
- * 2026-12, V-f) is still open. Review 2026-12, V-04: the Spanish narration
- * was synthesised every night and published nowhere.
+ * English only. The Spanish cut used to go to Bluesky as its own post
+ * (`--lang es`, `posted['bluesky-es']`); the owner decided on 2026-12-14
+ * that the social channels stay in English (Spanish lives on the site), so
+ * `--lang es` is refused and every post carries `langs: ['en']`.
+ *
+ * The Bluesky text comes from scripts/lib/video-caption.ts: one sentence
+ * with the lead headline in sentence case and the other trackers by name,
+ * built to fit 300 graphemes by dropping names — never by cutting a word.
  *
  * Environment:
  *   BLUESKY_HANDLE           — Bluesky handle (e.g. watchboard.bsky.social)
@@ -37,7 +38,19 @@ import { execSync } from 'child_process';
 import { todayDateString, PATHS } from './social-types.js';
 import { buildIgCaption, metaConfigFromEnv, publishFacebookVideo, publishInstagramReel } from './lib/meta-publish.js';
 import { createWithRetry, makeTid } from './lib/bsky-retry.js';
-import { disclosureLine, shortDisclosureLine } from '../src/lib/ai-disclosure.js';
+import { disclosureLine } from '../src/lib/ai-disclosure.js';
+import {
+  blueskyLeadLink,
+  blueskyLinkFacet,
+  buildBlueskyVideoText,
+  cleanHeadline,
+  graphemeLength,
+  itemUrl,
+  loadCaseLexicon,
+  sentenceCase,
+  type BriefKind,
+  type CaseLexicon,
+} from './lib/video-caption.js';
 import {
   buildShortDescription,
   buildShortTitle,
@@ -47,11 +60,9 @@ import {
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
-export type PostLang = 'en' | 'es';
-
 export interface VideoMeta {
   date: string;
-  trackers: Array<{ name: string; slug: string; headline: string; headlineEs?: string }>;
+  trackers: Array<{ name: string; slug: string; headline: string; headlineEs?: string; eventId?: string; eventDate?: string }>;
   duration: number;
   videoPath: string;
 }
@@ -77,7 +88,6 @@ interface VideoPostRecord {
 
 // ── Constants ────────────────────────────────────────────────────────────────
 
-const BLUESKY_MAX_GRAPHEMES = 300;
 const BLUESKY_VIDEO_MAX_BYTES = 50 * 1024 * 1024; // 50MB
 const POLL_INTERVAL_MS = 3000;
 const POLL_MAX_ATTEMPTS = 60; // 3 minutes max
@@ -87,27 +97,13 @@ const ROOT = process.cwd();
 const BREAKING_JSON_PATH = join(ROOT, 'video', 'src', 'data', 'breaking.json');
 const SOCIAL_DIR = PATHS.socialDir;
 
-// ── Text utilities ───────────────────────────────────────────────────────────
-
-function graphemeLength(text: string): number {
-  const segmenter = new Intl.Segmenter();
-  return [...segmenter.segment(text)].length;
-}
-
-function truncateToGraphemes(text: string, maxGraphemes: number): string {
-  const segmenter = new Intl.Segmenter();
-  const segments = [...segmenter.segment(text)];
-  if (segments.length <= maxGraphemes) return text;
-  return segments.slice(0, maxGraphemes - 1).map(s => s.segment).join('') + '\u2026';
-}
-
 function sleep(ms: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
 // ── Video metadata ───────────────────────────────────────────────────────────
 
-function loadBreakingData(): { date: string; trackers: Array<{ slug: string; name: string; headline: string; headlineEs?: string }> } {
+function loadBreakingData(): { date: string; trackers: Array<{ slug: string; name: string; headline: string; headlineEs?: string; eventId?: string; eventDate?: string }> } {
   if (!existsSync(BREAKING_JSON_PATH)) {
     throw new Error(`Breaking data not found at ${BREAKING_JSON_PATH}`);
   }
@@ -137,6 +133,7 @@ function buildVideoMeta(videoPath: string): VideoMeta {
       slug: t.slug,
       headline: t.headline,
       ...(t.headlineEs?.trim() ? { headlineEs: t.headlineEs.trim() } : {}),
+      ...(t.eventId && t.eventDate ? { eventId: t.eventId, eventDate: t.eventDate } : {}),
     })),
     duration,
     videoPath,
@@ -147,6 +144,7 @@ function buildVideoMeta(videoPath: string): VideoMeta {
 
 type VideoType = 'progress' | 'conflict';
 const VIDEO_TYPE: VideoType = (process.env.VIDEO_TYPE === 'progress') ? 'progress' : 'conflict';
+const briefKind = (type: VideoType): BriefKind => (type === 'progress' ? 'progress' : 'breaking');
 
 /**
  * The trackers that have something to say in Spanish: a current Spanish
@@ -163,9 +161,10 @@ export function spanishLines(meta: VideoMeta): Array<{ name: string; headline: s
 /**
  * The English caption (post record, Instagram, Facebook, YouTube). Ends with
  * the AI label line (review item E6-01): the headlines are AI-written.
+ * Headlines in sentence case, like the Bluesky and Telegram text.
  */
-export function buildCaptionEn(meta: VideoMeta, type: VideoType = VIDEO_TYPE): string {
-  const headlines = meta.trackers.map(t => `${t.headline}`).join('\n');
+export function buildCaptionEn(meta: VideoMeta, type: VideoType = VIDEO_TYPE, lexicon?: CaseLexicon): string {
+  const headlines = meta.trackers.map(t => sentenceCase(t.headline, lexicon)).join('\n');
   const label = disclosureLine({ locale: 'en' });
   if (type === 'progress') {
     return `\uD83C\uDF31 Watchboard Progress Brief \u2014 ${meta.date}\n\n${headlines}\n\nhttps://watchboard.dev\n\n${label}`;
@@ -174,9 +173,9 @@ export function buildCaptionEn(meta: VideoMeta, type: VideoType = VIDEO_TYPE): s
 }
 
 /**
- * The Spanish caption. It used to be the title and the link and nothing else
- * (`notificaciones.md`: "caption ES vacío"); it now carries every Spanish
- * headline the brief has, and stays empty of English ones.
+ * The Spanish caption, kept in the post record (nothing reads it today). No
+ * social destination publishes it (owner decision 2026-12-14). It carries
+ * every Spanish headline the brief has, and stays empty of English ones.
  */
 export function buildCaptionEs(meta: VideoMeta, type: VideoType = VIDEO_TYPE): string {
   const lines = spanishLines(meta).map((l) => l.headline);
@@ -221,7 +220,7 @@ export function narratedName(videoFile: string): string {
   return videoFile.replace(/\.mp4$/, '-narrated-en.mp4');
 }
 
-function buildInitialRecord(meta: VideoMeta, platforms: SocialPlatform[]): VideoPostRecord {
+function buildInitialRecord(meta: VideoMeta, platforms: SocialPlatform[], lexicon?: CaseLexicon): VideoPostRecord {
   const platformMap: Record<string, 'auto' | 'manual' | 'stub'> = {
     tiktok: 'manual',
     instagram: 'manual', // becomes 'auto' below once the Meta adapter is enabled
@@ -247,7 +246,7 @@ function buildInitialRecord(meta: VideoMeta, platforms: SocialPlatform[]): Video
     date: meta.date,
     videoFile,
     narrationFile,
-    caption_en: buildCaptionEn(meta),
+    caption_en: buildCaptionEn(meta, VIDEO_TYPE, lexicon),
     caption_es: buildCaptionEs(meta),
     hashtags: videoHashtags(),
     trackerSlugs: meta.trackers.map((t) => t.slug),
@@ -259,18 +258,13 @@ function buildInitialRecord(meta: VideoMeta, platforms: SocialPlatform[]): Video
 
 // ── Bluesky adapter ─────────────────────────────────────────────────────────
 
-/** The record key for a Bluesky post in `lang`: `bluesky` for English (as always), `bluesky-es` for Spanish. */
-export function blueskyPlatformName(lang: PostLang): string {
-  return lang === 'en' ? 'bluesky' : `bluesky-${lang}`;
-}
-
-function createBlueskyAdapter(lang: PostLang = 'en'): SocialPlatform {
+function createBlueskyAdapter(lexicon?: CaseLexicon): SocialPlatform {
   const handle = process.env.BLUESKY_HANDLE;
   const password = process.env.BLUESKY_PASSWORD;
   const enabled = Boolean(handle && password);
 
   return {
-    name: blueskyPlatformName(lang),
+    name: 'bluesky',
     enabled,
 
     async postVideo(videoPath: string, meta: VideoMeta): Promise<{ url: string } | null> {
@@ -283,58 +277,34 @@ function createBlueskyAdapter(lang: PostLang = 'en'): SocialPlatform {
       await agent.login({ identifier: handle, password });
       console.log(`[bluesky] Logged in as ${handle}`);
 
-      const postText = buildBlueskyPostText(meta, lang);
-      const altText = lang === 'es'
-        ? `Resumen diario de Watchboard del ${meta.date}, narrado en español. Incluye: ${meta.trackers.map(t => t.name).join(', ')}.`
-        : `Watchboard Daily Intelligence Brief for ${meta.date}. Covers: ${meta.trackers.map(t => t.name).join(', ')}.`;
+      const postText = buildBlueskyPostText(meta, VIDEO_TYPE, lexicon);
+      const link = blueskyLeadLink(postText, { date: meta.date, trackers: meta.trackers });
+      const altText = `Watchboard ${VIDEO_TYPE === 'progress' ? 'progress' : 'daily'} brief video for ${meta.date}, narrated in English. Covers: ${meta.trackers.map(t => t.name).join(', ')}.`;
 
       // Attempt video upload, fall back to text-only
       const videoEmbed = await uploadAndProcessVideo(agent, videoPath, altText);
 
       if (videoEmbed) {
-        return createBlueskyPost(agent, handle, postText, videoEmbed, lang);
+        return createBlueskyPost(agent, handle, postText, videoEmbed, link);
       }
 
       // Fallback: post with external link card
       console.warn('[bluesky] Video upload failed — falling back to link card');
-      const linkEmbed = await createLinkCardEmbed(agent, meta, lang);
-      return createBlueskyPost(agent, handle, postText, linkEmbed, lang);
+      const linkEmbed = await createLinkCardEmbed(agent, meta);
+      return createBlueskyPost(agent, handle, postText, linkEmbed, link);
     },
   };
 }
 
 /**
- * The Bluesky post text. Spanish uses only the Spanish headlines
- * (`spanishLines`). The footer carries the short AI label line (E6-01); it is
- * reserved before the headlines are fitted, so a long day drops headlines,
- * never the label.
+ * The Bluesky post text (scripts/lib/video-caption.ts `buildBlueskyVideoText`):
+ * "📊 Today's brief: <lead headline>. Also: <A> and <B>." with the lead's
+ * most specific page and the short AI label line (E6-01) under it. It used
+ * to list every headline in full and cut the last one mid-word at 300
+ * graphemes ("• Iran His…", audit 2026-12-14 item 2).
  */
-export function buildBlueskyPostText(meta: VideoMeta, lang: PostLang = 'en'): string {
-  const header = lang === 'es' ? `\ud83d\udcca ${meta.date} \u00b7 en espa\u00f1ol` : `\ud83d\udcca ${meta.date}`;
-  const footer = `\ud83d\udd17 watchboard.dev\n${shortDisclosureLine({ locale: lang })}`;
-  const skeleton = `${header}\n\n\n\n${footer}`;
-  const skeletonLen = graphemeLength(skeleton);
-
-  // Budget for headlines: total limit minus skeleton
-  let headlineBudget = BLUESKY_MAX_GRAPHEMES - skeletonLen;
-  const lines: string[] = [];
-
-  const items = lang === 'es' ? spanishLines(meta) : meta.trackers;
-  for (const t of items) {
-    const line = `\u2022 ${t.name}: ${t.headline}`;
-    const lineLen = graphemeLength(line) + 1; // +1 for newline
-    if (lineLen > headlineBudget) {
-      // Try to fit a truncated version
-      if (headlineBudget > 10) {
-        lines.push(truncateToGraphemes(line, headlineBudget - 1));
-      }
-      break;
-    }
-    lines.push(line);
-    headlineBudget -= lineLen;
-  }
-
-  return `${header}\n\n${lines.join('\n')}\n\n${footer}`;
+export function buildBlueskyPostText(meta: VideoMeta, type: VideoType = VIDEO_TYPE, lexicon?: CaseLexicon): string {
+  return buildBlueskyVideoText({ date: meta.date, trackers: meta.trackers }, briefKind(type), lexicon);
 }
 
 async function uploadAndProcessVideo(
@@ -465,16 +435,17 @@ async function pollVideoJob(
 async function createLinkCardEmbed(
   agent: BskyAgent,
   meta: VideoMeta,
-  lang: PostLang = 'en',
 ): Promise<Record<string, unknown>> {
-  const first = lang === 'es' ? spanishLines(meta)[0] : meta.trackers[0];
+  const first = meta.trackers[0];
   const embed: Record<string, unknown> = {
     $type: 'app.bsky.embed.external',
     external: {
-      uri: lang === 'es' ? 'https://watchboard.dev/es/' : 'https://watchboard.dev',
-      title: lang === 'es' ? `Resumen Diario Watchboard \u2014 ${meta.date}` : `Watchboard Daily Brief \u2014 ${meta.date}`,
-      description: first
-        ? first.headline.slice(0, 300)
+      uri: first ? itemUrl(first) : 'https://watchboard.dev/',
+      title: `Watchboard ${VIDEO_TYPE === 'progress' ? 'progress' : 'daily'} brief \u2014 ${meta.date}`,
+      // A card description is a whole headline or the fallback line; one
+      // over 300 characters is left out rather than cut.
+      description: first && cleanHeadline(first.headline).length <= 300
+        ? cleanHeadline(first.headline)
         : 'Daily intelligence brief from Watchboard',
     },
   };
@@ -504,23 +475,43 @@ async function createLinkCardEmbed(
   return embed;
 }
 
+type Facet = NonNullable<RichText['facets']>[number];
+
+/**
+ * The post's facets with the shown link (`watchboard.dev/<slug>/events/…`)
+ * pointing at the full event URL: any facet detection put over the same
+ * bytes is replaced, the others are kept.
+ */
+export function withLinkFacet(
+  text: string,
+  facets: Facet[] | undefined,
+  link: { display: string; url: string } | null,
+): Facet[] | undefined {
+  if (!link) return facets;
+  const own = blueskyLinkFacet(text, link.display, link.url);
+  if (!own) return facets;
+  const kept = (facets ?? []).filter((f) => f.index.byteEnd <= own.index.byteStart || f.index.byteStart >= own.index.byteEnd);
+  return [...kept, own as unknown as Facet].sort((a, b) => a.index.byteStart - b.index.byteStart);
+}
+
 async function createBlueskyPost(
   agent: BskyAgent,
   handle: string,
   text: string,
   embed: Record<string, unknown> | null,
-  lang: PostLang = 'en',
+  link: { display: string; url: string } | null = null,
 ): Promise<{ url: string } | null> {
   try {
     const rt = new RichText({ text });
     await rt.detectFacets(agent);
+    rt.facets = withLinkFacet(text, rt.facets, link);
 
     const record: Record<string, unknown> = {
       text: rt.text,
       facets: rt.facets,
-      // Language tag, so feeds and translation filters treat the English
-      // and Spanish posts as what they are (accesibilidad-traducciones.md T10).
-      langs: [lang],
+      // Language tag, so feeds and translation filters treat the post as
+      // English (accesibilidad-traducciones.md T10). Every video post is.
+      langs: ['en'],
       createdAt: new Date().toISOString(),
     };
     if (embed) {
@@ -573,7 +564,7 @@ function metaEnabled(kind: 'instagram' | 'facebook'): { enabled: boolean; reason
   return { enabled: true };
 }
 
-function createInstagramAdapter(): SocialPlatform {
+function createInstagramAdapter(lexicon?: CaseLexicon): SocialPlatform {
   const gate = metaEnabled('instagram');
   if (!gate.enabled) console.log(`[instagram] disabled: ${gate.reason}`);
   return {
@@ -582,7 +573,7 @@ function createInstagramAdapter(): SocialPlatform {
     async postVideo(_videoPath: string, meta: VideoMeta): Promise<{ url: string } | null> {
       const cfg = metaConfigFromEnv();
       if (!cfg?.videoUrl) return null;
-      const caption = buildIgCaption(buildCaptionEn(meta), videoHashtags());
+      const caption = buildIgCaption(buildCaptionEn(meta, VIDEO_TYPE, lexicon), videoHashtags());
       const result = await publishInstagramReel(cfg, { videoUrl: cfg.videoUrl, caption }, {
         fetch: fetch as never,
         sleep,
@@ -593,7 +584,7 @@ function createInstagramAdapter(): SocialPlatform {
   };
 }
 
-function createFacebookAdapter(): SocialPlatform {
+function createFacebookAdapter(lexicon?: CaseLexicon): SocialPlatform {
   const gate = metaEnabled('facebook');
   if (!gate.enabled) console.log(`[facebook] disabled: ${gate.reason}`);
   return {
@@ -602,7 +593,7 @@ function createFacebookAdapter(): SocialPlatform {
     async postVideo(_videoPath: string, meta: VideoMeta): Promise<{ url: string } | null> {
       const cfg = metaConfigFromEnv();
       if (!cfg?.videoUrl) return null;
-      const description = buildIgCaption(buildCaptionEn(meta), videoHashtags());
+      const description = buildIgCaption(buildCaptionEn(meta, VIDEO_TYPE, lexicon), videoHashtags());
       const title = VIDEO_TYPE === 'progress' ? `Watchboard Progress Brief — ${meta.date}` : `Watchboard Daily Brief — ${meta.date}`;
       const result = await publishFacebookVideo(cfg, { videoUrl: cfg.videoUrl, description, title }, { fetch: fetch as never, log: (l) => console.log(l) });
       return { url: result.url };
@@ -612,7 +603,7 @@ function createFacebookAdapter(): SocialPlatform {
 
 // ── YouTube Shorts adapter (scripts/lib/youtube-publish.ts, #234) ────────────
 
-function createYouTubeAdapter(): SocialPlatform {
+function createYouTubeAdapter(lexicon?: CaseLexicon): SocialPlatform {
   const cfg = youtubeConfigFromEnv();
   if (!cfg) {
     console.log(
@@ -634,7 +625,7 @@ function createYouTubeAdapter(): SocialPlatform {
           durationSeconds: meta.duration,
           meta: {
             title: buildShortTitle(lead?.headline || `Watchboard daily brief ${meta.date}`),
-            description: buildShortDescription(buildCaptionEn(meta), videoHashtags()),
+            description: buildShortDescription(buildCaptionEn(meta, VIDEO_TYPE, lexicon), videoHashtags()),
             tags: videoHashtags().map((h) => h.replace(/^#/, '')),
           },
         },
@@ -663,34 +654,35 @@ function createRedditAdapter(): SocialPlatform {
 
 // ── Main ─────────────────────────────────────────────────────────────────────
 
-export function parseVideoArgs(argv: string[]): { videoPath?: string; dryRun: boolean; lang: PostLang } {
+/**
+ * `--lang en` is accepted (and the default); any other language is refused:
+ * the social channels publish English only (owner decision 2026-12-14).
+ */
+export function parseVideoArgs(argv: string[]): { videoPath?: string; dryRun: boolean } {
   const langAt = argv.indexOf('--lang');
   const rawLang = langAt === -1 ? 'en' : argv[langAt + 1];
-  if (rawLang !== 'en' && rawLang !== 'es') throw new Error(`--lang must be en|es, got ${rawLang}`);
+  if (rawLang !== 'en') {
+    throw new Error(`--lang ${rawLang}: video posts are English only (owner decision 2026-12-14); the Spanish cut is not published`);
+  }
   const videoPath = argv.find((a, i) => !a.startsWith('--') && !(langAt !== -1 && i === langAt + 1));
-  return { videoPath, dryRun: argv.includes('--dry-run'), lang: rawLang };
+  return { videoPath, dryRun: argv.includes('--dry-run') };
 }
 
-/**
- * Which adapters a run uses. English: every destination, as always. Spanish:
- * Bluesky alone — the other destinations are one English account each.
- */
-function platformsFor(lang: PostLang): SocialPlatform[] {
-  if (lang === 'es') return [createBlueskyAdapter('es')];
+function platformsFor(lexicon?: CaseLexicon): SocialPlatform[] {
   return [
-    createBlueskyAdapter('en'),
-    createInstagramAdapter(),
-    createFacebookAdapter(),
-    createYouTubeAdapter(),
+    createBlueskyAdapter(lexicon),
+    createInstagramAdapter(lexicon),
+    createFacebookAdapter(lexicon),
+    createYouTubeAdapter(lexicon),
     createRedditAdapter(),
   ];
 }
 
 async function main(): Promise<void> {
-  const { videoPath, dryRun, lang } = parseVideoArgs(process.argv.slice(2));
+  const { videoPath, dryRun } = parseVideoArgs(process.argv.slice(2));
 
   if (!videoPath) {
-    console.error('Usage: post-video-social.ts <video-path> [--lang en|es] [--dry-run]');
+    console.error('Usage: post-video-social.ts <video-path> [--dry-run]');
     process.exit(1);
   }
 
@@ -703,23 +695,17 @@ async function main(): Promise<void> {
   console.log(`[video-social] Dry run: ${dryRun}`);
 
   const meta = buildVideoMeta(videoPath);
-  console.log(`[video-social] Date: ${meta.date}, Trackers: ${meta.trackers.length}, Duration: ${meta.duration}s, Lang: ${lang}`);
+  console.log(`[video-social] Date: ${meta.date}, Trackers: ${meta.trackers.length}, Duration: ${meta.duration}s`);
 
-  // A Spanish cut exists only when narrate-elevenlabs.ts found a current
-  // Spanish headline in this same breaking.json. If none is here, the two
-  // disagree: say so loudly rather than post Spanish audio under no Spanish text.
-  if (lang === 'es' && spanishLines(meta).length === 0) {
-    console.log('::error::Spanish cut given, but no tracker in breaking.json has a Spanish headline — not posting it');
-    process.exit(2);
-  }
-
-  const platforms = platformsFor(lang);
+  // Casing evidence for the sentence-case headlines: the trackers' own prose.
+  const lexicon = loadCaseLexicon(join(ROOT, 'trackers'));
+  const platforms = platformsFor(lexicon);
 
   // Load or create the post record for idempotency
   const existingRecord = loadPostRecord(meta.date);
   // The Telegram step (scripts/telegram-video-post.ts) may have created the
   // record first with only {date, posted}; fill the rest from the initial shape.
-  const initial = buildInitialRecord(meta, platforms);
+  const initial = buildInitialRecord(meta, platforms, lexicon);
   const record: VideoPostRecord = existingRecord
     ? { ...initial, ...existingRecord, posted: existingRecord.posted ?? {} }
     : initial;
@@ -745,8 +731,9 @@ async function main(): Promise<void> {
       }
     }
     console.log(`\nPost text (Bluesky):`);
-    console.log(`  ${buildBlueskyPostText(meta, lang).replace(/\n/g, '\n  ')}`);
-    console.log(`  (${graphemeLength(buildBlueskyPostText(meta, lang))} graphemes)`);
+    const text = buildBlueskyPostText(meta, VIDEO_TYPE, lexicon);
+    console.log(`  ${text.replace(/\n/g, '\n  ')}`);
+    console.log(`  (${graphemeLength(text)} graphemes)`);
     console.log(`\nCaption (EN):`);
     console.log(`  ${record.caption_en.replace(/\n/g, '\n  ')}`);
 
