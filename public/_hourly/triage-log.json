@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastPruned": "2026-12-15T10:30:51.081Z",
+  "lastPruned": "2026-12-15T10:46:01.336Z",
   "entries": [
     {
       "timestamp": "2026-12-07T04:13:56.774Z",
@@ -124353,6 +124353,132 @@
       "confidence": 0,
       "model": "claude-code-action default",
       "scanType": "heavy"
+    },
+    {
+      "timestamp": "2026-12-15T10:46:01.251Z",
+      "candidate": {
+        "title": "Teen pleads not guilty to murder of Chinese immigrant in New York - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcUZWQzd1eWp0VXp6WU5kaGFEdjVIRW1tUkgydkpWNFBRTk1VREQwS1FERGVEcVBneDAyTDRGa0UySHhOLVRVc2JqVlduYVBELXVVNEJJbE9wUUM4dkh2bl9ZUGl5MnpvbVk5aWJjZWoxMlQ4Vk04VEZvbzFMS05FYUx4bXRiVkhUbWtYUlBfQXJiTnZKTWpPR2o1eHNxNG9RWkI0TUdRdnE5MmczZldRTkt6WmFVMjUtZHV6VnExU2NLNFQtNFhHdUhR?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T05:22:23.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched china-tech-revolution on a single token — no substance (score 0.26)",
+      "confidence": 0.2648333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T10:46:01.253Z",
+      "candidate": {
+        "title": "Rock star shares video of burglars ransacking $17M LA mansion after wife leapt from window with baby - New York Post",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPSDFHRzE4djZldHZLclVESC1xWFlyS003eTZ6UXFyQ2hoZ1NsNVYtMmd4S1JJQWp3VWFfaE5BRXI5MFZvV1FSZWhucDdGOURFcl9KR244Y2k4cWpGd2I4ZDM0WEpiS1JRYmF1R2YxWkY0enlFM3F4UjNrS2QwM3h1X2xYSlRFRnNVbk5mRjhYNWV3cmphRHZ4UWNOVlhIRFBa?oc=5",
+        "source": "google-news-en",
+        "timestamp": "2026-12-15T03:00:00.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.84,
+          "lon": -73.94,
+          "place": "New York",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T10:46:01.255Z",
+      "candidate": {
+        "title": "Anuncia Guadalupe Rodríguez renuncia a militancia en PT - El Norte",
+        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQZS1UVUYzNklqeVNUbU94QzhUaVQyTTNYM1FETDhrRHVSS18xOTVtZ0JXUmFZYUYtVzVOVldGcFFNTUhTb1N5SDZlS0FjZE1SanZfZXlWMkJPbE9yMzVaelVHVjJxVHE0M3B4eEtLQmRrejVWa3hkRkZwQU02UkhKdnRBX21FTk1LZ0dOemlTSTlWNFU?oc=5",
+        "source": "google-news-mx",
+        "timestamp": "2026-12-14T21:09:45.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "rss",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "matched mexico-us-conflict on a single token — no substance (score 0.32)",
+      "confidence": 0.31766666666666665,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T10:46:01.256Z",
+      "candidate": {
+        "title": "AstraZeneca to buy obesity drugmaker Rhythm in $11.2 billion deal reut.rs/4gC0xFp",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pbhd36ts2q",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T10:45:16.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 52.21,
+          "lon": 0.19,
+          "place": "AstraZeneca",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T10:46:01.257Z",
+      "candidate": {
+        "title": "UK watchdog scraps £9.1 billion motor finance scheme in major climbdown reut.rs/49hrWbQ",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pb6cacrt2o",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T10:40:13.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2
+      },
+      "decision": "discard",
+      "reason": "low score (0.00)",
+      "confidence": 0,
+      "model": null,
+      "scanType": "light"
+    },
+    {
+      "timestamp": "2026-12-15T10:46:01.258Z",
+      "candidate": {
+        "title": "Tails of two planes collide on ground at New York's JFK airport; three people slightly hurt reut.rs/3VvWN1b",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4pavap7gj2a",
+        "source": "bsky:reuters.com",
+        "timestamp": "2026-12-15T10:35:09.000Z",
+        "matchedTracker": null,
+        "feedOrigin": "bluesky",
+        "sourceTier": 2,
+        "geo": {
+          "lat": 40.64,
+          "lon": -73.87,
+          "place": "JFK Airport",
+          "method": "gazetteer"
+        }
+      },
+      "decision": "discard",
+      "reason": "matched mexico on a single token — no substance (score 0.26)",
+      "confidence": 0.2638333333333333,
+      "model": null,
+      "scanType": "light"
     }
   ],
   "weeks": [
