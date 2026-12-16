@@ -171,9 +171,15 @@ export interface ClusterResult {
 
 /**
  * Confirm pairs, cluster them and build the happenings. `rejected` holds
- * pair keys ("a|b", sorted) an override rejects for good.
+ * pair keys ("a|b", sorted) an override rejects for good. `accepted` holds
+ * pair keys an ingest proposal linked and scripts/ontology/ingest-accept.ts
+ * accepted (ON-07): a candidate pair (same article within the window) whose
+ * titles do not agree is still confirmed, because the model that wrote one
+ * event said it is the same fact — the second signal. A rejection wins over
+ * it, and the cluster's own refusals (two events of one tracker, a span over
+ * WINDOW_DAYS) still apply.
  */
-export function cluster(events: HpEvent[], pairs: PairSignals[], rejected: Set<string> = new Set()): ClusterResult {
+export function cluster(events: HpEvent[], pairs: PairSignals[], rejected: Set<string> = new Set(), accepted: Set<string> = new Set()): ClusterResult {
   const byKey = new Map(events.map((e) => [keyOf(e), e]));
   const parent = new Map<string, string>();
   const members = new Map<string, Set<string>>();
@@ -186,7 +192,9 @@ export function cluster(events: HpEvent[], pairs: PairSignals[], rejected: Set<s
   const ensure = (k: string) => { if (!parent.has(k)) { parent.set(k, k); members.set(k, new Set([k])); } };
   const decisions: PairDecision[] = [];
   for (const p of pairs) {
-    const rule = confirmRule(p);
+    const titleRule = confirmRule(p);
+    const linked = titleRule === null && accepted.has(`${p.a}|${p.b}`);
+    const rule = linked ? -1 : titleRule;
     if (rejected.has(`${p.a}|${p.b}`)) { decisions.push({ ...p, decision: 'rejected-override', reason: 'pair rejected in ontology/happenings/overrides.json' }); continue; }
     if (rule === null) {
       decisions.push({ ...p, decision: 'single-signal', reason: `same article within ${p.days} d, titles do not agree (overlap ${p.overlap}, ${p.common} common words, ${p.sharedTitleEntities.length} shared title entities)` });
@@ -196,7 +204,8 @@ export function cluster(events: HpEvent[], pairs: PairSignals[], rejected: Set<s
     ensure(p.b);
     const ra = find(p.a);
     const rb = find(p.b);
-    if (ra === rb) { decisions.push({ ...p, decision: 'confirmed', reason: `rule ${rule + 1}; already in the same happening` }); continue; }
+    const ruleName = linked ? 'ingest link' : `rule ${rule + 1}`;
+    if (ra === rb) { decisions.push({ ...p, decision: 'confirmed', reason: `${ruleName}; already in the same happening` }); continue; }
     const merged = [...members.get(ra)!, ...members.get(rb)!].map((k) => byKey.get(k)!);
     const trackers = merged.map((e) => e.tracker);
     const days = merged.map((e) => dayNum(e.date!));
@@ -205,7 +214,13 @@ export function cluster(events: HpEvent[], pairs: PairSignals[], rejected: Set<s
     parent.set(rb, ra);
     for (const k of members.get(rb)!) members.get(ra)!.add(k);
     members.delete(rb);
-    decisions.push({ ...p, decision: 'confirmed', reason: `rule ${rule + 1}: overlap >= ${CONFIRM_RULES[rule].overlap}, >= ${CONFIRM_RULES[rule].common} common words${CONFIRM_RULES[rule].entity ? ', a shared title actor' : ''}${CONFIRM_RULES[rule].sameDay ? ', same day' : ''}` });
+    decisions.push({
+      ...p,
+      decision: 'confirmed',
+      reason: linked
+        ? 'ingest link: the model linked the events and ingest-accept.ts accepted it (same article within the window); titles do not agree'
+        : `rule ${rule + 1}: overlap >= ${CONFIRM_RULES[rule].overlap}, >= ${CONFIRM_RULES[rule].common} common words${CONFIRM_RULES[rule].entity ? ', a shared title actor' : ''}${CONFIRM_RULES[rule].sameDay ? ', same day' : ''}`,
+    });
   }
   const happenings: Happening[] = [];
   const pairArticles = new Map<string, string[]>();

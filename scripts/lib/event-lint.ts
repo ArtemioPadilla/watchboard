@@ -24,6 +24,11 @@
  *                      source or two independent ones, not marked
  *                      `status: "unverified"` (E4-09; the "300% tariffs" and
  *                      "Hamas military wing chief" single-source claims)
+ *   duplicate-happening the same fact as an event of ANOTHER tracker — ON-06
+ *                      would group the two (same article within two days,
+ *                      agreeing titles) — without linking it through
+ *                      `happening` (ontology plan ON-07, §6.3 step 5: the
+ *                      NPR 14-point proposal written five times)
  *
  * Severity: `error` where the rule is certain, `warning` where it is a
  * heuristic. Thresholds are constants below, each with its reason.
@@ -42,6 +47,7 @@ export type RuleId =
   | 'figure-not-in-source'
   | 'unverified-high-impact'
   | 'unmapped-type'
+  | 'duplicate-happening'
   | 'duplicate-id'
   | 'invalid-file';
 
@@ -97,6 +103,27 @@ export interface LintContext {
   sourceTexts?: Map<string, SourceText>;
   /** The run that added the event was a breaking-news run (every new event is high impact). */
   breaking?: boolean;
+  /**
+   * Events of other trackers that ON-06's matcher (scripts/ontology/lib/happenings.ts)
+   * would group with this one, computed by the caller over the whole corpus
+   * (scripts/ontology/ingest-duplicates.ts). Absent: the rule does not run.
+   */
+  happeningMatches?: HappeningMatch[];
+}
+
+/** One event of another tracker that tells the same fact (ON-06 pair). */
+export interface HappeningMatch {
+  /** tracker/event id. */
+  other: string;
+  otherDate: string | null;
+  otherTitle: string;
+  /** The id that links to it: its happening, the one ON-06 gives the pair, or the id the ingest context offers. */
+  link: string | null;
+  otherHappening: string | null;
+  /** Which ON-06 rule confirms the pair ("ON-06 rule 1"…). */
+  rule: string;
+  /** The other event was added by the same run (two trackers wrote it at once). */
+  otherIsNew: boolean;
 }
 
 // ── Thresholds ──
@@ -487,6 +514,30 @@ function ruleUnmappedType(ev: Record<string, unknown>, ctx: LintContext): LintIs
   ];
 }
 
+/**
+ * The same fact as another tracker's event, not linked. A warning, never an
+ * error (plan §6.3 step 5): the fix is a link or an extension of the other
+ * event, and the weekly ON-06 refresh groups the pair anyway. Counted per run
+ * as the ON-07 duplicate metric.
+ */
+function ruleDuplicateHappening(ev: Record<string, unknown>, ctx: LintContext): LintIssue[] {
+  const matches = ctx.happeningMatches ?? [];
+  if (!matches.length) return [];
+  const linkedTo = typeof ev.happening === 'string' ? ev.happening : null;
+  if (linkedTo && matches.some((m) => m.link === linkedTo || m.otherHappening === linkedTo)) return [];
+  const m = matches[0];
+  const link = m.link ? `set "happening": "${m.link}"` : 'link it';
+  const more = matches.length > 1 ? ` (and ${matches.length - 1} more)` : '';
+  return [
+    issue(
+      ctx,
+      'duplicate-happening',
+      'warning',
+      `same fact as ${m.other}${m.otherDate ? ` (${m.otherDate})` : ''}${more}, ${m.rule}${m.otherIsNew ? ', written in this same run' : ''}: "${m.otherTitle.slice(0, 100)}"; ${link} and keep only what is specific to ${ctx.tracker}`,
+    ),
+  ];
+}
+
 export interface EventLintResult {
   issues: LintIssue[];
   /** False when the title has figures but no source text was available to check them. */
@@ -505,6 +556,7 @@ export function lintEvent(ev: Record<string, unknown>, ctx: LintContext): EventL
     ...ruleStaleSource(ev, ctx),
     ...ruleVerification(ev, ctx),
     ...ruleUnmappedType(ev, ctx),
+    ...ruleDuplicateHappening(ev, ctx),
     ...figures.issues,
   ];
   const dupId = prior.find((r) => r.id === ctx.self.id && r.file !== ctx.self.file);

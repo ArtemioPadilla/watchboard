@@ -156,6 +156,15 @@ describe('summarize', () => {
     expect(summarize([{ name: 'a', json: r }], ['a']).warnings.join()).toMatch(/Reported event ids not found.*a/);
   });
 
+  it('adds the ON-07 duplicate line and warns at 2 % or more', () => {
+    const block = { newEvents: 40, duplicates: 1, titleOnly: 1, linked: 3, sharedArticle: 2, duplicateShare: 0.025, sharedArticleShare: 0.05, examples: [] };
+    const s = summarize([{ name: 'a', json: report('a') }], ['a'], block);
+    expect(s.markdown).toContain('- Cross-tracker duplicates (ON-07): **1/40** (2.5 %, target < 2 %; 1 by title only) · linked to the other tracker\'s event: **3**');
+    expect(s.warnings.join()).toMatch(/1\/40 new events \(2\.5 %\) retell a fact/);
+    expect(summarize([{ name: 'a', json: report('a') }], ['a'], { ...block, duplicates: 0, duplicateShare: 0 }).warnings.join()).not.toMatch(/retell/);
+    expect(summarize([{ name: 'a', json: report('a') }], ['a']).markdown).not.toContain('ON-07');
+  });
+
   it('median', () => {
     expect(median([])).toBeNull();
     expect(median([2, 9, 4])).toBe(4);
