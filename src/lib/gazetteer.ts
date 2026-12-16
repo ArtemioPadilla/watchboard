@@ -236,8 +236,20 @@ export function candidateConfidence(entry: GazetteerEntry, matchedTracker: strin
   return entry.kind === 'country' ? base : base - 0.4;
 }
 
+/**
+ * A place name that names a political party is not the place: Paraguay's
+ * "Colorado Party" / "Partido Colorado" put Santiago Peña's impeachment in
+ * the US state of Colorado. The word before "party" / "parties" and the word
+ * after "partido(s)" / "parti" are removed before matching (normalised text).
+ */
+export function withoutPartyNames(normalized: string): string {
+  return normalized
+    .replace(/\b[a-z0-9']+ (part(?:y|ies))\b/g, '$1')
+    .replace(/\b(partidos?|parti) [a-z0-9']+/g, '$1');
+}
+
 export function geoparse(text: string, matchedTracker: string | null | undefined, gz: Gazetteer): GeoparseResult | undefined {
-  const hay = ` ${normalizeName(text)} `;
+  const hay = ` ${withoutPartyNames(normalizeName(text))} `;
   if (hay.trim().length < MIN_NAME_LENGTH) return undefined;
   let best: { c: Compiled; score: number } | null = null;
   for (const c of compile(gz)) {
