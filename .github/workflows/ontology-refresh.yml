@@ -1,16 +1,19 @@
 name: Ontology refresh (weekly)
 
-# Re-runs the three deterministic ontology passes over the current corpus so
+# Re-runs the deterministic ontology passes over the current corpus so
 # the derived files keep up with the events the nightly and the hourly scan
 # add every day. No model, no network, no quota:
 #
 #   extract-entities.ts  → ontology/event-entities/{tracker}.json   (ON-05)
 #   build-happenings.ts  → ontology/happenings/, `happening` fields  (ON-06)
 #   suggest-related.ts   → typed `related` in tracker.json          (ON-02)
+#   build-relations.ts   → ontology/relations/ (causes, respondsTo)  (ON-12)
 #
 # Each script is idempotent (a second run on the same corpus writes nothing)
 # and keeps its own audit and --revert, so this job only decides *when* they
-# run. Without it the three files froze on the day their PRs merged.
+# run. Without it the files froze on the day their PRs merged. The video
+# brief and the social queue recompute relations for the newest events with
+# the same rules (src/lib/ontology/relations.ts), so they do not wait a week.
 #
 # Mondays 17:41 UTC: after the Sunday nightly and lifecycle runs, before the
 # 19:05 translation write-back and the 19:30 deploy safety net, which picks
@@ -46,11 +49,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Extract entities, build happenings, suggest related trackers
+      - name: Extract entities, build happenings, suggest related trackers, build relations
         run: |
           npx tsx scripts/ontology/extract-entities.ts
           npx tsx scripts/ontology/build-happenings.ts
           npx tsx scripts/ontology/suggest-related.ts
+          npx tsx scripts/ontology/build-relations.ts
 
       # The passes write ontology/ files, `happening` on event files and
       # `related` in tracker.json. Anything else changing means a script
@@ -79,6 +83,7 @@ jobs:
             echo "| ontology/ | $(cut -c4- "$RUNNER_TEMP/status.txt" | grep -c '^ontology/' || true) |"
             echo "| event files (\`happening\`) | $(cut -c4- "$RUNNER_TEMP/status.txt" | grep -c '/data/events/' || true) |"
             echo "| tracker.json (\`related\`) | $(cut -c4- "$RUNNER_TEMP/status.txt" | grep -c '/tracker\.json$' || true) |"
+            echo "| ontology/relations/ | $(cut -c4- "$RUNNER_TEMP/status.txt" | grep -c '^ontology/relations/' || true) |"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Validate tracker data

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { buildPrompt, checkEventLink, eventPageUrl, type TrackerContext } from '../scripts/generate-social-queue';
+import { buildPrompt, checkEventLink, eventPageUrl, formatArcs, type TrackerContext } from '../scripts/generate-social-queue';
+import type { Arc } from '../src/lib/ontology/arcs';
 import type { BudgetData, SocialConfig } from '../scripts/social-types';
 
 const config = JSON.parse(readFileSync('social-config.json', 'utf8')) as SocialConfig;
@@ -127,5 +128,42 @@ describe('social queue prompt: Spanish account', () => {
     expect(p).toMatch(/same figures/i);
     expect(p).toContain('"lang": "en|es"');
     expect(p).toMatch(/X and the English account never post them/);
+  });
+});
+
+// ON-12: active story arcs in the prompt.
+describe('social queue prompt: story arcs (ON-12)', () => {
+  const step = (tracker: string, event: string, date: string, title: string, link?: { kind: 'respondsTo' | 'causes' | 'thread' | 'happening'; to: string }) =>
+    ({ tracker, event, date, title, ...(link ? { link } : {}) });
+  const arcs: Arc[] = [
+    {
+      id: 'somalia-conflict/crash', trackers: ['somalia-conflict'], start: '2026-12-11', end: '2026-12-12',
+      steps: [
+        step('somalia-conflict', 'crash', '2026-12-11', 'Thirteen killed in helicopter crash in Somalia'),
+        step('somalia-conflict', 'withdraw', '2026-12-12', 'Uganda to withdraw air crew after helicopter crash', { kind: 'respondsTo', to: 'somalia-conflict/crash' }),
+      ],
+    },
+    {
+      id: 'other/a', trackers: ['other'], start: '2026-12-10', end: '2026-12-11',
+      steps: [step('other', 'a', '2026-12-10', 'A'), step('other', 'b', '2026-12-11', 'B', { kind: 'thread', to: 'other/a' })],
+    },
+  ];
+
+  it('lists a tracker\'s arcs oldest step first, with how each step joins the one before', () => {
+    expect(formatArcs(arcs, 'somalia-conflict')).toBe(
+      'Arc 1, Dec 11 to Dec 12:\n- Dec 11: Thirteen killed in helicopter crash in Somalia\n- Dec 12 (responds to the step before): Uganda to withdraw air crew after helicopter crash',
+    );
+    expect(formatArcs(arcs, 'other')).toContain('(same story as the step before, no stated cause)');
+    expect(formatArcs(arcs, 'nobody')).toBe('');
+  });
+
+  it('shows arcs in the tracker block and says a cause may be claimed only where the link says so', () => {
+    const withArc = { ...ctx('somalia-conflict', 'Uganda withdraws.'), arcs: formatArcs(arcs, 'somalia-conflict') };
+    const prompt = buildPrompt([withArc, ctx('haiti-crisis', 'Forces retook the base.')], budget, [], config, '2026-12-12');
+    expect(prompt).toContain('## STORY ARCS');
+    expect(prompt).toMatch(/only when its link says "responds to" or "follows from"/);
+    expect(prompt).toContain('Active story arcs:\nArc 1, Dec 11 to Dec 12:');
+    // A tracker without an arc gets no empty heading.
+    expect(prompt.split('Active story arcs:').length).toBe(2);
   });
 });

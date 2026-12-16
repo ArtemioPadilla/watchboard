@@ -5,7 +5,8 @@
  * Built from the files under `ontology/` and each tracker.json, never from a
  * model: typed `related` links (ON-02) with the shared-article evidence of
  * ontology/related-audit.json, topics (ON-03), the entity catalog (ON-04),
- * the entities of each event (ON-05) and the happenings (ON-06). Read by
+ * the entities of each event (ON-05), the happenings (ON-06) and the typed
+ * relations between events, `causes` / `respondsTo` (ON-12). Read by
  * scripts/generate-api.ts, which writes /api/v1/graph/…, and by the MCP
  * server's graph tools.
  *
@@ -72,6 +73,18 @@ export interface GraphHappeningInput {
   sources?: Array<{ url: string; name?: string; tier?: number }>;
 }
 
+/**
+ * One relation of ontology/relations/{YYYY-MM}.json (ON-12): "from {type} to".
+ * `causes`: from = the cause, to = what it led to; `respondsTo`: from = the
+ * reaction, to = what it reacts to. Ends are local events.
+ */
+export interface GraphRelationInput {
+  type: string;
+  from: { tracker: string; event: string; date: string; title: string };
+  to: { tracker: string; event: string; date: string; title: string };
+  source?: string;
+}
+
 export interface GraphInput {
   trackers: GraphTrackerInput[];
   topics: GraphTopicInput[];
@@ -81,6 +94,8 @@ export interface GraphInput {
   happenings: GraphHappeningInput[];
   /** Pairs from ontology/related-audit.json: distinct articles both trackers cite. */
   relatedEvidence: Array<{ a: string; b: string; shared: number }>;
+  /** Relations between events (ontology/relations/, ON-12). */
+  relations?: GraphRelationInput[];
 }
 
 // ── Outputs ──
@@ -104,6 +119,16 @@ export interface TrackerNeighbour {
   };
 }
 
+/** A relation seen from one of its ends. */
+export interface EventRelationEdge {
+  type: string;
+  /** `out`: this event is `from` ("this causes / responds to the other"); `in`: it is `to`. */
+  direction: 'out' | 'in';
+  /** This end. */
+  event: { tracker: string; event: string };
+  other: { tracker: string; event: string; date: string; title: string; happening?: string };
+}
+
 export interface SharedHappening {
   id: string;
   date: string;
@@ -125,6 +150,8 @@ export interface TrackerGraph {
   entityCount: number;
   topEntities: Array<EntityRef & { events: number }>;
   happenings: SharedHappening[];
+  /** Relations with at least one end among this tracker's events, newest first. */
+  relations: EventRelationEdge[];
 }
 
 export interface EntityGraph {
@@ -149,6 +176,8 @@ export interface HappeningGraph {
   /** Entities named by any member event, most member events first. */
   entities: EntityRef[];
   sources: Array<{ url: string; name?: string; tier?: number }>;
+  /** Relations of the member events with other events (ON-12), newest first. */
+  relations: EventRelationEdge[];
 }
 
 export interface Graph {
@@ -157,6 +186,8 @@ export interface Graph {
   happenings: Map<string, HappeningGraph>;
   /** `${tracker}/${event}` → happening id. */
   happeningOfEvent: Map<string, string>;
+  /** Relations kept (both ends in published trackers), newest first. */
+  relations: GraphRelationInput[];
 }
 
 // ── Build ──
@@ -180,7 +211,7 @@ export function buildGraph(input: GraphInput): Graph {
   for (const h of [...input.happenings].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id))) {
     const events = h.members.filter((m) => visible.has(m.tracker));
     if (events.length < 2) continue;
-    happenings.set(h.id, { id: h.id, date: h.date, title: h.title, events, entities: [], sources: h.sources ?? [] });
+    happenings.set(h.id, { id: h.id, date: h.date, title: h.title, events, entities: [], sources: h.sources ?? [], relations: [] });
     for (const m of events) happeningOfEvent.set(`${m.tracker}/${m.event}`, h.id);
     for (let i = 0; i < events.length; i++) {
       for (let j = i + 1; j < events.length; j++) {
@@ -239,6 +270,33 @@ export function buildGraph(input: GraphInput): Graph {
       .map(([id]) => ref(catalog.get(id)!));
   }
 
+  // Relations between events of published trackers, newest first.
+  const relations = (input.relations ?? [])
+    .filter((r) => visible.has(r.from.tracker) && visible.has(r.to.tracker))
+    .sort((a, b) => laterDate(b).localeCompare(laterDate(a)) || relKey(a).localeCompare(relKey(b)));
+  const edge = (r: GraphRelationInput, direction: 'out' | 'in'): EventRelationEdge => {
+    const [self, other] = direction === 'out' ? [r.from, r.to] : [r.to, r.from];
+    const hp = happeningOfEvent.get(`${other.tracker}/${other.event}`);
+    return {
+      type: r.type,
+      direction,
+      event: { tracker: self.tracker, event: self.event },
+      other: { tracker: other.tracker, event: other.event, date: other.date, title: other.title, ...(hp ? { happening: hp } : {}) },
+    };
+  };
+  const edgesOf = new Map<string, EventRelationEdge[]>();
+  for (const r of relations) {
+    for (const direction of ['out', 'in'] as const) {
+      const self = direction === 'out' ? r.from : r.to;
+      const k = `${self.tracker}/${self.event}`;
+      edgesOf.set(k, [...(edgesOf.get(k) ?? []), edge(r, direction)]);
+    }
+  }
+  for (const h of happenings.values()) {
+    // A relation between two members of one happening would be a loop: there is none, members tell one fact.
+    h.relations = h.events.flatMap((m) => edgesOf.get(`${m.tracker}/${m.event}`) ?? []);
+  }
+
   const evidence = new Map(input.relatedEvidence.map((p) => [pairKey(p.a, p.b), p.shared]));
 
   const trackers = new Map<string, TrackerGraph>();
@@ -286,6 +344,10 @@ export function buildGraph(input: GraphInput): Graph {
       entityCount: perTracker.size,
       topEntities: top,
       happenings: shared,
+      relations: relations.flatMap((r) => [
+        ...(r.from.tracker === t.slug ? [edge(r, 'out')] : []),
+        ...(r.to.tracker === t.slug ? [edge(r, 'in')] : []),
+      ]),
     });
   }
 
@@ -320,7 +382,16 @@ export function buildGraph(input: GraphInput): Graph {
     });
   }
 
-  return { trackers, entities, happenings, happeningOfEvent };
+  return { trackers, entities, happenings, happeningOfEvent, relations };
+}
+
+/** The later end's date: `causes` runs earlier → later, `respondsTo` later → earlier. */
+function laterDate(r: GraphRelationInput): string {
+  return r.type === 'causes' ? r.to.date : r.from.date;
+}
+
+function relKey(r: GraphRelationInput): string {
+  return `${r.type}|${r.from.tracker}/${r.from.event}|${r.to.tracker}/${r.to.event}`;
 }
 
 // ── Lookup ──
@@ -424,5 +495,17 @@ export function loadGraphInput(root: string, io: GraphIO): GraphInput {
     (p) => typeof p?.a === 'string' && typeof p?.b === 'string' && typeof p?.shared === 'number',
   );
 
-  return { trackers, topics, entities, eventEntities, happenings, relatedEvidence };
+  const relations: GraphRelationInput[] = [];
+  const relDir = io.join(ontology, 'relations');
+  for (const f of io.list(relDir).sort()) {
+    if (!MONTH_FILE.test(f)) continue;
+    const file = io.readJson(io.join(relDir, f)) as { relations?: unknown } | undefined;
+    relations.push(
+      ...asArray<GraphRelationInput>(file?.relations).filter(
+        (r) => typeof r?.type === 'string' && typeof r?.from?.tracker === 'string' && typeof r?.to?.tracker === 'string',
+      ),
+    );
+  }
+
+  return { trackers, topics, entities, eventEntities, happenings, relatedEvidence, relations };
 }

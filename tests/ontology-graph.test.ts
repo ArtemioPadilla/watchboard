@@ -104,6 +104,37 @@ describe('buildGraph', () => {
     expect(graph.happeningOfEvent.get('bravo/b0')).toBe('hp_20260501_aaaaaa');
   });
 
+  it('puts relations between events on both ends, published trackers only (ON-12)', () => {
+    const end = (tracker: string, id: string, date: string) => ({ tracker, event: id, date, title: `${tracker} ${id}` });
+    const g = buildGraph(
+      input({
+        relations: [
+          // bravo b1 reacts to alpha a0, which is in the happening.
+          { type: 'respondsTo', from: end('bravo', 'b1', '2026-05-02'), to: end('alpha', 'a0', '2026-05-01'), source: 'title-cross' },
+          { type: 'causes', from: end('alpha', 'ax1', '2026-05-03'), to: end('alpha', 'ax2', '2026-05-04'), source: 'title' },
+          // A draft end hides the relation.
+          { type: 'causes', from: end('charlie', 'c0', '2026-05-03'), to: end('alpha', 'ax3', '2026-05-04'), source: 'title' },
+        ],
+      }),
+    );
+    expect(g.relations.map((r) => r.type)).toEqual(['causes', 'respondsTo']);
+    const hp = g.happenings.get('hp_20260501_aaaaaa')!;
+    expect(hp.relations).toEqual([
+      { type: 'respondsTo', direction: 'in', event: { tracker: 'alpha', event: 'a0' }, other: { tracker: 'bravo', event: 'b1', date: '2026-05-02', title: 'bravo b1' } },
+    ]);
+    expect(g.trackers.get('bravo')!.relations[0]).toMatchObject({
+      direction: 'out',
+      other: { tracker: 'alpha', event: 'a0', happening: 'hp_20260501_aaaaaa' },
+    });
+    // A relation inside one tracker gives it both ends.
+    expect(g.trackers.get('alpha')!.relations.map((r) => `${r.type}:${r.direction}:${r.event.event}`)).toEqual([
+      'causes:out:ax1',
+      'causes:in:ax2',
+      'respondsTo:in:a0',
+    ]);
+    expect(graphApiFiles(g, 'now').find((f) => f.path === 'graph/index.json')!.data.counts).toMatchObject({ relations: 2 });
+  });
+
   it('finds entities by id, label or alias without case or accents', () => {
     const catalog = input().entities;
     expect(findEntities(graph, catalog, 'Q2').map((e) => e.id)).toEqual(['Q2']);

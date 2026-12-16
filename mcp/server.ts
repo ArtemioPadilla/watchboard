@@ -433,10 +433,12 @@ Returns:
   { slug, name, status, topics: [{ id, label }],
     neighbours: [{ slug, name, relation, evidence: { sharedArticles, sharedHappenings } }],
     eventsWithEntities, entityCount, topEntities: [{ id, kind, label, events }],
+    relations: [{ type, direction, event: { tracker, event }, other: { tracker, event, date, title, happening? } }],
     total, returned, truncated, hint?,
     happenings: [{ id, date, title, event, trackers }] }
   A neighbour reads "{slug} is the {relation} of this tracker" (predecessor, successor, continuation, component, parallel, context).
   sharedArticles is null for a link written by hand that no audit measured. Happenings are newest first; event is this tracker's event id, trackers the other trackers telling it.
+  relations (ON-12): causes / respondsTo between one of this tracker's events and another event, newest first; "out" reads "this event {type} the other".
 
 Examples:
   - "Which trackers are related to the Iran conflict, and how?" → slug="iran-conflict"
@@ -495,7 +497,10 @@ Args:
   - tracker, event (optional): a tracker slug and one of its event ids
 
 Returns:
-  { id, date, title, events: [{ tracker, event, date, title }], entities: [{ id, kind, label }], sources: [{ url, name?, tier? }] }
+  { id, date, title, events: [{ tracker, event, date, title }], entities: [{ id, kind, label }], sources: [{ url, name?, tier? }],
+    relations: [{ type: "causes" | "respondsTo", direction: "out" | "in", event: { tracker, event }, other: { tracker, event, date, title, happening? } }] }
+
+relations (ON-12) link a member event to another event: "out" reads "this event {type} the other" (causes: led to it; respondsTo: reacts to it), "in" the reverse. They come from what the later event's own text says it follows; a tracker's are also on get_tracker_graph.
 
 Examples:
   - "Which other trackers covered this event?" → tracker="iran-conflict", event="<event id>"

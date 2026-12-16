@@ -6,10 +6,10 @@
  * none carries event bodies and none grows with the corpus as a whole:
  *
  *   graph/index.json                  what exists, with the paths and the O4 thresholds
- *   graph/trackers/{slug}.json        neighbours, topics, top entities, shared happenings
+ *   graph/trackers/{slug}.json        neighbours, topics, top entities, shared happenings, relations (ON-12)
  *   graph/entities.json               one line per entity named by an event
  *   graph/entities/{id}.json          trackers, happenings, event and fact counts, page guard
- *   graph/happenings/{YYYY-MM}.json   each happening: its events and entities
+ *   graph/happenings/{YYYY-MM}.json   each happening: its events, entities and relations
  *
  * Pure: the caller does the writing.
  */
@@ -90,6 +90,7 @@ export function graphApiFiles(graph: Graph, generated: string): ApiFile[] {
         indexableEntities: entityIndex.filter((e) => e.indexable).length,
         happenings: graph.happenings.size,
         happeningEvents: graph.happeningOfEvent.size,
+        relations: graph.relations.length,
       },
       rules: {
         entityPage: {
@@ -99,6 +100,8 @@ export function graphApiFiles(graph: Graph, generated: string): ApiFile[] {
         },
         trackerTopEntities: TRACKER_TOP_ENTITIES,
         neighbourRelation: '"{slug} is the {relation} of this tracker" (tracker.json related)',
+        eventRelations:
+          '"from {type} to" between events (ontology/relations/): causes = from led to to; respondsTo = from reacts to to. Built from what the later event\'s own text says it follows; on tracker and happening files as edges with direction out (this event is from) or in.',
       },
       entities: url('graph/entities.json'),
       trackers: [...graph.trackers.values()].map((t) => ({
@@ -106,6 +109,7 @@ export function graphApiFiles(graph: Graph, generated: string): ApiFile[] {
         name: t.name,
         neighbours: t.neighbours.length,
         happenings: t.happenings.length,
+        relations: t.relations.length,
         path: url(graphTrackerPath(t.slug)),
       })),
       happenings: months.map((m) => ({ month: m, count: byMonth.get(m)!.length, path: url(graphHappeningsPath(m)) })),

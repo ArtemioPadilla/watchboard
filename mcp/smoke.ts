@@ -17,7 +17,7 @@
  *   - every tool response is valid JSON and at most 50,000 characters,
  *     including the maximum limits and every tracker's events/KPIs/claims
  *   - search_events comes back newest first
- *   - get_tracker_graph, get_entity and get_happening (ON-08) agree with
+ *   - get_tracker_graph, get_entity and get_happening (ON-08, relations ON-12) agree with
  *     ontology/ and tracker.json read here independently of graph.ts:
  *     neighbours, shared happenings, every happening's events, every
  *     entity's event and tracker counts, and drafts never appear
@@ -92,6 +92,13 @@ const diskHappenings = listJson(join(ONTOLOGY, "happenings"), /^\d{4}-\d{2}\.jso
 /** A happening is public when at least two of its trackers are. */
 const publicMembers = (h: DiskHappening) => h.members.filter((m) => published.has(m.tracker));
 const publicHappenings = diskHappenings.filter((h) => publicMembers(h).length >= 2);
+
+type DiskRelation = { type: string; from: { tracker: string; event: string }; to: { tracker: string; event: string } };
+const diskRelations = listJson(join(ONTOLOGY, "relations"), /^\d{4}-\d{2}\.json$/).flatMap(
+  (f) => (readJson(join(ONTOLOGY, "relations", f)) as { relations: DiskRelation[] }).relations,
+);
+/** A relation is public when both its ends are in published trackers. */
+const publicRelations = diskRelations.filter((r) => published.has(r.from.tracker) && published.has(r.to.tracker));
 
 const catalogIds = new Set(
   listJson(join(ONTOLOGY, "entities"), /^[a-z-]+\.json$/)
@@ -301,13 +308,17 @@ async function smokeGraph(client: Client): Promise<void> {
     const wantNeighbours = [...new Set((cfg.related ?? []).map((x) => x.slug).filter((s) => published.has(s) && s !== t.slug))].sort();
     const gotNeighbours = (r.json.neighbours as Array<{ slug: string }>).map((n) => n.slug).sort();
     const wantHappenings = publicHappenings.filter((h) => publicMembers(h).some((m) => m.tracker === t.slug)).length;
+    // One edge per end in this tracker (ON-12).
+    const wantRelations = publicRelations.reduce((n, x) => n + (x.from.tracker === t.slug ? 1 : 0) + (x.to.tracker === t.slug ? 1 : 0), 0);
+    const gotRelations = Array.isArray(r.json.relations) ? (r.json.relations as unknown[]).length : -1;
     if (JSON.stringify(wantNeighbours) !== JSON.stringify(gotNeighbours)) trackerProblems.push(`${t.slug} neighbours ${gotNeighbours} ≠ ${wantNeighbours}`);
     else if (r.json.total !== wantHappenings) trackerProblems.push(`${t.slug} happenings ${r.json.total} ≠ ${wantHappenings}`);
+    else if (gotRelations !== wantRelations) trackerProblems.push(`${t.slug} relations ${gotRelations} ≠ ${wantRelations}`);
     else trackersOk++;
   }
   check(
     trackersOk === expectedTrackers.length,
-    "get_tracker_graph neighbours and happenings match tracker.json and ontology/happenings for every tracker",
+    "get_tracker_graph neighbours, happenings and relations match tracker.json, ontology/happenings and ontology/relations for every tracker",
     trackerProblems.slice(0, 3).join("; ") || `${trackersOk}/${expectedTrackers.length}`,
   );
 
