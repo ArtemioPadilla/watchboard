@@ -1,0 +1,1265 @@
+{
+ "_about": "Real light-scan candidates (triage logs, state/light-scan) that cleared score, substance and C-05 between 2026-12-02 and 2026-12-16 and would have been posted before the worthiness gate, plus the alerts sent on 2026-12-15/16. becameEvent: a tracker event on the story appeared within 72 h (event citing the URL, a heavy-scan update verdict, or a same-story event). sources: independent publishers on the story at alert time.",
+ "cases": [
+  {
+   "timestamp": "2026-12-02T17:25:29.541Z",
+   "candidate": {
+    "title": "German embassy in Kyiv damaged as eight killed in Russian drone attacks, Ukraine says",
+    "url": "https://www.bbc.co.uk/news/articles/cx7v2m90p87qo?at_medium=RSS&at_campaign=rss",
+    "source": "bbc",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "ukraine",
+    "name": "Ukraine History Tracker",
+    "shortName": "Ukraine"
+   },
+   "sources": 2,
+   "becameEvent": true,
+   "evidence": [
+    "event (ukraine-war, 21 h): Four killed in Russian attack on Kyiv shopping centre"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-02T17:25:30.316Z",
+   "candidate": {
+    "title": "Paraguay's ex-first lady charged with money laundering after Ueno bank collapse",
+    "url": "https://www.bbc.co.uk/news/articles/c62058qv7nx9o?at_medium=RSS&at_campaign=rss",
+    "source": "bbc",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "paraguay-pena-impeachment",
+    "name": "Paraguay: Peña Impeachment & Ueno Bank Crisis",
+    "shortName": "Paraguay Peña"
+   },
+   "sources": 3,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-03T18:58:50.245Z",
+   "candidate": {
+    "title": "Suspected Boko Haram attack kills at least nine travellers in northeast Nigeria, police say reut.rs/4CGubmr",
+    "url": "https://bsky.app/profile/reuters.com/post/3n3rw4k7kpz2y",
+    "source": "bsky:reuters.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "nigeria",
+    "name": "Nigeria History Tracker",
+    "shortName": "Nigeria"
+   },
+   "sources": 1,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-03T18:58:50.506Z",
+   "candidate": {
+    "title": "UNRWA chief says agency fired 70 Gaza workers over risk of Israeli attacks https://aje.news/wbkuue",
+    "url": "https://bsky.app/profile/aljazeera.com/post/3n3rlrlcpih2p",
+    "source": "bsky:aljazeera.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "israel-palestine",
+    "name": "Israel-Palestine Conflict Tracker",
+    "shortName": "Israel-Palestine"
+   },
+   "sources": 1,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-05T09:27:31.315Z",
+   "candidate": {
+    "title": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+    "url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&at_campaign=rss",
+    "source": "bbc",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "hormuz-food-security-crisis",
+    "name": "Hormuz Food & Energy Security Crisis Tracker",
+    "shortName": "Hormuz Crisis"
+   },
+   "sources": 4,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-06T00:23:16.939Z",
+   "candidate": {
+    "title": "Five oil tankers catch fire in Strait of Hormuz, IRGC navy says https://aje.news/7w4k58",
+    "url": "https://bsky.app/profile/aljazeera.com/post/3n3xj7erjfm2p",
+    "source": "bsky:aljazeera.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "hormuz-food-security-crisis",
+    "name": "Hormuz Food & Energy Security Crisis Tracker",
+    "shortName": "Hormuz Crisis"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "new event: IRGC navy says five oil tankers hit or set ablaze in Strait of Hormuz"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-06T07:56:56.814Z",
+   "candidate": {
+    "title": "Israel says it targeted Hamas military chief in overnight Gaza strike",
+    "url": "https://www.bbc.co.uk/news/articles/cmkgk17zkgqeo?at_medium=RSS&at_campaign=rss",
+    "source": "bbc",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "israel-palestine",
+    "name": "Israel-Palestine Conflict Tracker",
+    "shortName": "Israel-Palestine"
+   },
+   "sources": 2,
+   "becameEvent": true,
+   "evidence": [
+    "new event: Israeli strike on Gaza City apartment kills Hamas military wing chief Nafez Sabih"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-06T23:01:42.887Z",
+   "candidate": {
+    "title": "Iran-backed Houthi rebels have attacked a skyscraper in Saudi Arabia's capital with a drone, escalating tensions in the latest front in the Iran war.",
+    "url": "https://bsky.app/profile/apnews.com/post/3n3zwdtgn3n2x",
+    "source": "bsky:apnews.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "saudi-arabia",
+    "name": "Saudi Arabia: Kingdom & Power",
+    "shortName": "Saudi Arabia"
+   },
+   "sources": 1,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-07T15:26:24.207Z",
+   "candidate": {
+    "title": "Pakistan accuses India's spy agency of masterminding copper mine attack",
+    "url": "https://www.bbc.co.uk/news/articles/c60rkxvdvp54o?at_medium=RSS&at_campaign=rss",
+    "source": "bbc",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "india-pakistan-conflict",
+    "name": "India-Pakistan Conflict Tracker",
+    "shortName": "India-Pakistan"
+   },
+   "sources": 2,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "withhold"
+  },
+  {
+   "timestamp": "2026-12-07T15:26:24.215Z",
+   "candidate": {
+    "title": "Pentagon to drop the term ‘friendly fire’ after ‘incorrect targeting’ of US fighter jet near strait of Hormuz – US politics live - The Guardian",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNSUdOR0lpQ3h0Q01fT0p0Y0M1Zi1QZHlVaktlZEZ1RkNVX1JxTExlOHp4ZDQ0T2RWUGFWWmRCQXh6R3cxblYxc1V6R09mbEgwM1czdE1sNVV3cXYtTkxoWGM2cGVIY2RrTjJNcm1NNnlNTnp2dmVWM0dZNElJQVZ6OHJDU0E0OF92Zm9QMGhNVDcwMW5rOWRaY2F3dzRwRzIycEc3VktMeElBMG40TWEzMUpvQQ?oc=5",
+    "source": "google-news-en",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "hormuz-food-security-crisis",
+    "name": "Hormuz Food & Energy Security Crisis Tracker",
+    "shortName": "Hormuz Crisis"
+   },
+   "sources": 5,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-07T15:26:24.858Z",
+   "candidate": {
+    "title": "The Nigerian government declared the country Ebola-free on Monday after reaching 42 days with no new infections. Health Minister Muhammad Pate announced the milestone at an event in the capital, Abuja.",
+    "url": "https://bsky.app/profile/apnews.com/post/3n437hmmje62k",
+    "source": "bsky:apnews.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "ebola-outbreak",
+    "name": "Ebola Outbreak Tracker",
+    "shortName": "Ebola"
+   },
+   "sources": 3,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-07T15:26:24.867Z",
+   "candidate": {
+    "title": "Gaza Civil Defence recovers two bodies after latest Israeli air strike, despite an ongoing 'ceasefire' agreement.",
+    "url": "https://bsky.app/profile/aljazeera.com/post/3n434uszbrj2h",
+    "source": "bsky:aljazeera.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "israel-palestine",
+    "name": "Israel-Palestine Conflict Tracker",
+    "shortName": "Israel-Palestine"
+   },
+   "sources": 2,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-08T17:09:35.111Z",
+   "candidate": {
+    "title": "Far-right AfD’s Ulrich Siegmund elected premier in Germany’s Saxony-Anhalt https://aje.news/ees812",
+    "url": "https://bsky.app/profile/aljazeera.com/post/3n45z3bfvl62p",
+    "source": "bsky:aljazeera.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "germany",
+    "name": "Germany: History & Governance Tracker",
+    "shortName": "Germany"
+   },
+   "sources": 2,
+   "becameEvent": true,
+   "evidence": [
+    "an event cites this URL",
+    "heavy scan verdict: update"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-09T02:48:46.183Z",
+   "candidate": {
+    "title": "San Antonio ICE Shooting Tests Texas Democrats on Immigration - The New York Times",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQT0lhbXotTDhxM2E1MnJCMFA1UWRUWUpFdVpoX2Z6MGhTRGo5elQ0b1pwOWRZQlJpVjRTWThjOXg3V002UmdnZ1VvdkhDei1PZkdwODZNcXA2YVctaXlTLXlfa2RPTW5ZeDc0Ymo4ZGVEaXRTeWdmbU5jaFpVOG0xbFhRZmFJWEhsTkJr?oc=5",
+    "source": "google-news-en",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "ice-history",
+    "name": "ICE History Tracker",
+    "shortName": "ICE"
+   },
+   "sources": 2,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "withhold"
+  },
+  {
+   "timestamp": "2026-12-09T02:48:48.245Z",
+   "candidate": {
+    "title": "Saudi Kingdom Tower damaged, 13 injured in latest Houthi attack on a Riyadh landmark reut.rs/4AF7mOK",
+    "url": "https://bsky.app/profile/reuters.com/post/3n47dkdrxny2m",
+    "source": "bsky:reuters.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "saudi-arabia",
+    "name": "Saudi Arabia: Kingdom & Power",
+    "shortName": "Saudi Arabia"
+   },
+   "sources": 2,
+   "becameEvent": true,
+   "evidence": [
+    "event (yemen-conflict, 9 h): Houthi aerial attack hits Riyadh skyscraper, 13 injured"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-09T02:48:48.667Z",
+   "candidate": {
+    "title": "Ebola outbreak set to worsen in DRC amid ongoing clashes, WHO warns https://aje.news/w105de",
+    "url": "https://bsky.app/profile/aljazeera.com/post/3n46tvkj2pp24",
+    "source": "bsky:aljazeera.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "ebola-outbreak",
+    "name": "Ebola Outbreak Tracker",
+    "shortName": "Ebola"
+   },
+   "sources": 1,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "withhold"
+  },
+  {
+   "timestamp": "2026-12-09T15:39:15.926Z",
+   "candidate": {
+    "title": "Saudi Kingdom Tower damaged, 13 wounded in latest Houthi attack on a Riyadh landmark - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQWEV1aXA3TU5DQUFzbmVsbXQtejd2ejZESEwzalVwN24ycWR2Qmx5YldPQ0hPYzJHbm01MkdsWFhKcHBPVllqUEhVT1VNcFpnQW9ZNmFoX3RwT0J1VllhVl9MdWMyTTU4cjhWbHpJZnBKQ1AxV0t5NFNhQlNUanV1M2hHOVEwTnFBYnp5eXpEc0ZCdmYwY3RhOWJYU1NCZkZSU2ZkWEhCSzZsV3ZzckJKdjN5cFB6SFgzNVVLbmZDbkxZb3NfSW5SU0h2VnB6UQ?oc=5",
+    "source": "google-news-en",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "saudi-arabia",
+    "name": "Saudi Arabia: Kingdom & Power",
+    "shortName": "Saudi Arabia"
+   },
+   "sources": 3,
+   "becameEvent": true,
+   "evidence": [
+    "event (yemen-conflict, 14 h): Saudi-led coalition air strikes on Yemen reported; Houthis say 16 killed, 95 wounded"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-09T15:39:16.406Z",
+   "candidate": {
+    "title": "Top military commander tells Putin that Russian troops are preparing to storm Zaporizhzhia city.",
+    "url": "https://bsky.app/profile/aljazeera.com/post/3n4amvh3xp52f",
+    "source": "bsky:aljazeera.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "russia",
+    "name": "Russia: History & Power",
+    "shortName": "Russia"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "an event cites this URL",
+    "heavy scan verdict: update"
+   ],
+   "sentOn20261215": false,
+   "expect": "withhold"
+  },
+  {
+   "timestamp": "2026-12-09T15:39:16.416Z",
+   "candidate": {
+    "title": "Iran declared a one-day government shutdown on Wednesday to conserve fuel as the Middle East war strains energy supplies, prompting US officials to claim Tehran had been brought “to the brink” by American economic pressure.    Read:  https://insiderpaper.com/iran-shuts-govt-to-co",
+    "url": "https://t.me/insiderpaper/46453",
+    "source": "tg:insiderpaper",
+    "feedOrigin": "telegram"
+   },
+   "tracker": {
+    "slug": "iran",
+    "name": "Iran: 2,500-Year History",
+    "shortName": "Iran History"
+   },
+   "sources": 2,
+   "becameEvent": true,
+   "evidence": [
+    "event (iran-conflict, 0 h): Iran declares public shutdown over flu outbreak and gas shortages"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-10T05:59:36.164Z",
+   "candidate": {
+    "title": "Saudi Arabia’s Powerful Prince Stays in Shadows as Houthi Attacks Escalate - WSJ",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNRWZyLUxuTXNlSUFjdXlxaXdPaDZ5Z0M5bm1IeGpGRkdXa2pBOUNaRmtOOTZXRE84N3BsaGlJNHhQYnloSnZ5NEFJWk5keVBxbG9SMVgyUXc1blVteGN3RlkwT2JRbEhJM2Zlc2c3RnZWSVZWRF9adWhtbm92RVE4TGFBcTVNZ1lpYklNakhfYjJmdlRteUMwa2FmNW55RENBSFJoSTFTSXhFNjhzLU1xMGhNVW0wREE2UEh4cQ?oc=5",
+    "source": "google-news-en",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "saudi-arabia",
+    "name": "Saudi Arabia: Kingdom & Power",
+    "shortName": "Saudi Arabia"
+   },
+   "sources": 2,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "withhold"
+  },
+  {
+   "timestamp": "2026-12-11T11:47:36.871Z",
+   "candidate": {
+    "title": "Insider Paper has gather a list of world leaders who have left office, been ousted, resigned or completed their terms this year:    🇮🇱   Benjamin Netanyahu — Israel   🇻🇪   Nicolás Maduro — Venezuela   🇬🇧   Keir Starmer — United Kingdom   🇭🇺   Viktor Orbán — Hungary   🇷🇸",
+    "url": "https://t.me/insiderpaper/46496",
+    "source": "tg:insiderpaper",
+    "feedOrigin": "telegram"
+   },
+   "tracker": {
+    "slug": "hungary-transition",
+    "name": "Hungary Political Transition",
+    "shortName": "Hungary"
+   },
+   "sources": 2,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "withhold"
+  },
+  {
+   "timestamp": "2026-12-11T12:49:13.507Z",
+   "candidate": {
+    "title": "Russia oil output plunges as refinery production hits post-Soviet lows on Ukraine strikes reut.rs/4AsWQcw",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4ffz5jnw52b",
+    "source": "bsky:reuters.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "russia",
+    "name": "Russia: History & Power",
+    "shortName": "Russia"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "an event cites this URL",
+    "heavy scan verdict: update"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-11T12:58:56.637Z",
+   "candidate": {
+    "title": "Ethiopian army shelling of Tigray towns should be investigated as a war crime, HRW says reut.rs/4jHZtR3",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4fgkxnllf2b",
+    "source": "bsky:reuters.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "ethiopia-conflict",
+    "name": "Ethiopia Conflict Tracker",
+    "shortName": "Ethiopia Conflict"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "an event cites this URL",
+    "heavy scan verdict: update"
+   ],
+   "sentOn20261215": false,
+   "expect": "withhold"
+  },
+  {
+   "timestamp": "2026-12-11T13:45:53.650Z",
+   "candidate": {
+    "title": "A car bomb in central Kyiv kills four people, including a senior Ukrainian military commander, a security official says.",
+    "url": "https://bsky.app/profile/apnews.com/post/3n4fjh6ttxx2v",
+    "source": "bsky:apnews.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "ukraine",
+    "name": "Ukraine History Tracker",
+    "shortName": "Ukraine"
+   },
+   "sources": 2,
+   "becameEvent": true,
+   "evidence": [
+    "an event cites this URL",
+    "heavy scan verdict: update"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-11T14:34:40.257Z",
+   "candidate": {
+    "title": "🔊 Settler attacks on Palestinian villages in the West Bank have surged, straining Israel's relationships with Arab neighbors. 'Eisenkot has signaled a willingness to really crack down on that.' Listen now on the Reuters World News podcast reut.rs/4jtLQGs",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4flwnthgs2a",
+    "source": "bsky:reuters.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "israel-palestine",
+    "name": "Israel-Palestine Conflict Tracker",
+    "shortName": "Israel-Palestine"
+   },
+   "sources": 2,
+   "becameEvent": true,
+   "evidence": [
+    "event (israel-palestine, 0 h): At least three Palestinians killed in Gaza and West Bank as Eisenkot government takes office"
+   ],
+   "sentOn20261215": false,
+   "expect": "withhold"
+  },
+  {
+   "timestamp": "2026-12-11T18:22:58.818Z",
+   "candidate": {
+    "title": "In December 2006, Mexican President Felipe Calderón launched a military offensive against drug cartels, marking the start of Mexico's \"war on drugs.\"\n\nTwenty years later, President Claudia Sheinbaum is taking on cartels, but faces a complex criminal web that seems increasingly im",
+    "url": "https://bsky.app/profile/apnews.com/post/3n4fxvdxzis2h",
+    "source": "bsky:apnews.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "calderon-presidency",
+    "name": "Felipe Calderón Presidency",
+    "shortName": "Calderón (2006–2012)"
+   },
+   "sources": 1,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "withhold"
+  },
+  {
+   "timestamp": "2026-12-11T23:58:01.041Z",
+   "candidate": {
+    "title": "Genocidio: Israel, bajo el nuevo gobierno de Gadi Eisenkot, bombardea y mata al menos 10 en Gaza, incluyendo una niña - La Jornada",
+    "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQd3U0b2dQcFAwTzlmblFlYVQ2OXRYbFNtUlE4WkZWalY1R1otR19jOGxjdmZsVm9qS2ZCcnlaNV91RlExYzJZVEpWQnBDbmRMc3FNbk52emtmQ1piSS1hOEZNVUc1dmp2cnJIbWxYdy1jNTN5NDhrX2FPMHR6X29ZRnA1aXRuMVk0U2hMbEFiWGl5NXZnalpNSzNIbXlSdUVyWjQySGp2MVBodmEtM2hIQkZxMmZyRUNsdllMYldQbXBISW1mMW0zbWZaUzVBQUdzTVpfd19LRHhYZ04xdk5MSzNESEp1R0YxRzEyclVn?oc=5",
+    "source": "google-news-mx",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "israel-palestine",
+    "name": "Israel-Palestine Conflict Tracker",
+    "shortName": "Israel-Palestine"
+   },
+   "sources": 4,
+   "becameEvent": true,
+   "evidence": [
+    "an event cites this URL",
+    "heavy scan verdict: update"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-12T00:41:59.754Z",
+   "candidate": {
+    "title": "Houthi ballistic missiles are downed near Riyadh while fighting rises in Yemen and pressure tightens on besieged Taiz.",
+    "url": "https://bsky.app/profile/aljazeera.com/post/3n4gnojtbr224",
+    "source": "bsky:aljazeera.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "yemen-conflict",
+    "name": "Yemen Conflict Tracker",
+    "shortName": "Yemen Conflict"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "new event: Saudi-led coalition says air defences intercepted two Houthi ballistic missiles near Riyadh"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-12T10:42:50.679Z",
+   "candidate": {
+    "title": "Pregnant woman and husband among five killed in Israeli attacks on Gaza https://aje.news/csc3om",
+    "url": "https://bsky.app/profile/aljazeera.com/post/3n4hp7gbjzk2a",
+    "source": "bsky:aljazeera.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "israel-palestine",
+    "name": "Israel-Palestine Conflict Tracker",
+    "shortName": "Israel-Palestine"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "event (gaza-war, 1 h): Israeli strikes raise Gaza death toll to five since dawn; West Bank raids continue"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-12T16:57:40.180Z",
+   "candidate": {
+    "title": "Houthi-run media says 55 killed in Saudi strikes on Yemen's Saada reut.rs/3VmYBcM",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4iegxz2qv2n",
+    "source": "bsky:reuters.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "yemen-conflict",
+    "name": "Yemen Conflict Tracker",
+    "shortName": "Yemen Conflict"
+   },
+   "sources": 2,
+   "becameEvent": true,
+   "evidence": [
+    "new event: Houthis say a Saudi strike killed six children in Yemen"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-12T19:42:53.295Z",
+   "candidate": {
+    "title": "Blast at Serbia explosives factory kills 11 and injures more than 1,700",
+    "url": "https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&at_campaign=rss",
+    "source": "bbc",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "serbia-explosives-factory-blast",
+    "name": "Serbia Defence Factory Explosions Tracker",
+    "shortName": "Serbia Factory Blasts"
+   },
+   "sources": 7,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-12T20:42:41.840Z",
+   "candidate": {
+    "title": "The wide use of biometric surveillance tools has been a particularly contentious hallmark of the ongoing waves of brutal immigration raids, arrests, and violence perpetrated by CBP and ICE since last year.",
+    "url": "https://bsky.app/profile/theintercept.com/post/3n4iqvlxguc2c",
+    "source": "bsky:theintercept.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "ice-history",
+    "name": "ICE History Tracker",
+    "shortName": "ICE"
+   },
+   "sources": 1,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-12T21:17:10.081Z",
+   "candidate": {
+    "title": "Yemen's Houthis claim attacks on Jeddah port, Saudi oil pipeline reut.rs/3Y6WuKR",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4isgzizlp27",
+    "source": "bsky:reuters.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "saudi-arabia",
+    "name": "Saudi Arabia: Kingdom & Power",
+    "shortName": "Saudi Arabia"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "heavy scan verdict: update",
+    "event (yemen-conflict, 0 h): Houthis claim attacks on Jeddah port, Riyadh financial centre and Saudi East-West oil pipeline"
+   ],
+   "sentOn20261215": false,
+   "expect": "withhold"
+  },
+  {
+   "timestamp": "2026-12-13T02:26:14.693Z",
+   "candidate": {
+    "title": "More than 20 Chinese workers injured in blast at Serbian defence facility, embassy says reut.rs/4ltzi3p",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4jdqcd7e626",
+    "source": "bsky:reuters.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "serbia-explosives-factory-blast",
+    "name": "Serbia Defence Factory Explosions Tracker",
+    "shortName": "Serbia Factory Blasts"
+   },
+   "sources": 3,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-13T04:21:36.860Z",
+   "candidate": {
+    "title": "Haiti evacuated thousands of people from Carrefour, a city where international security forces are battling local gangs just next to the country’s capital, Port-au-Prince.",
+    "url": "https://bsky.app/profile/apnews.com/post/3n4jjvcoa452r",
+    "source": "bsky:apnews.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "haiti-collapse",
+    "name": "Haiti Collapse Tracker",
+    "shortName": "Haiti"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "new event: Haiti evacuates thousands from Carrefour as forces battle gangs"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-13T08:23:15.899Z",
+   "candidate": {
+    "title": "Baby delivered alive but in critical condition after Israeli strike kills his parents in Gaza - CBS News",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQRTBoM05PMXlHcTUtZXc4V1Bud1dES2twVkZSZFR5RV9KbTNUcDZib3pWRkZiVXg1X3NfUnJNX2ljVGUxNFlYOGtscXpydjEtZExIWS1tSDdBME1EYlFpczlqWTlKYy02VXZnVnpQVXpyd2NHVjkxNFFtZDA0S29sVG9GNHctTWRsQ1RrN0JYNks1TGE0ak5aV1hR?oc=5",
+    "source": "google-news-en",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "israel-palestine",
+    "name": "Israel-Palestine Conflict Tracker",
+    "shortName": "Israel-Palestine"
+   },
+   "sources": 5,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-13T10:18:01.121Z",
+   "candidate": {
+    "title": "Serbian rescue teams recovered two more bodies after blasts destroyed an explosives factory and the surrounding town of Baric, raising the death toll to 13, an official said.",
+    "url": "https://bsky.app/profile/apnews.com/post/3n4k6qe6hgd2u",
+    "source": "bsky:apnews.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "serbia-explosives-factory-blast",
+    "name": "Serbia Defence Factory Explosions Tracker",
+    "shortName": "Serbia Factory Blasts"
+   },
+   "sources": 6,
+   "becameEvent": true,
+   "evidence": [
+    "new event: Baric death toll rises to 13–14 as Serbia begins three days of national mourning"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-13T10:42:08.246Z",
+   "candidate": {
+    "title": "Serbia begins national mourning after deadly factory blast - Euronews.com",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPRE4tMEdkYTROc0E3MjFRcHRWck9jVElWQnE5Z085Um5TV3BCM0UtQWVhSERVbTYxcHRvcy1iTktMQjZrZVRQWE1DYXBQUmh1alZhaEVYTC1pSjBkNFVpMjhJYjdramZCcFVoYi1GcElDNlNUTDJmNEZ5YWo4U2JDcjB0ZHdFV242QXBkaG50S2xTMXNEbE9Lakln?oc=5",
+    "source": "google-news-en",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "serbia-explosives-factory-blast",
+    "name": "Serbia Defence Factory Explosions Tracker",
+    "shortName": "Serbia Factory Blasts"
+   },
+   "sources": 5,
+   "becameEvent": true,
+   "evidence": [
+    "new event: Baric death toll rises to 13–14 as Serbia begins three days of national mourning"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-13T15:42:48.253Z",
+   "candidate": {
+    "title": "Houthi drone downed near Riyadh as fighting in Yemen’s Taiz intensifies https://aje.news/15f7df",
+    "url": "https://bsky.app/profile/aljazeera.com/post/3n4kqgrwhfs2h",
+    "source": "bsky:aljazeera.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "yemen-conflict",
+    "name": "Yemen Conflict Tracker",
+    "shortName": "Yemen Conflict"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "new event: Coalition says it downed a Houthi drone near Riyadh as fighting for Taiz enters fourth day"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-14T00:45:53.876Z",
+   "candidate": {
+    "title": "Top diplomat says 'there is no military solution' to disputes as fighting rages in Yemen and Israel kills nine in Gaza.",
+    "url": "https://bsky.app/profile/aljazeera.com/post/3n4lomg33ry2a",
+    "source": "bsky:aljazeera.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "israel-palestine",
+    "name": "Israel-Palestine Conflict Tracker",
+    "shortName": "Israel-Palestine"
+   },
+   "sources": 1,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-14T10:20:37.958Z",
+   "candidate": {
+    "title": "Israel's new cabinet approves inquiry into 7 October 2023 attack",
+    "url": "https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&at_campaign=rss",
+    "source": "bbc",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "october-7-attack",
+    "name": "October 7th Attack Tracker",
+    "shortName": "October 7"
+   },
+   "sources": 3,
+   "becameEvent": true,
+   "evidence": [
+    "event (israel-palestine, 0 h): Prime Minister Eisenkot vows to destroy or disarm Hamas within 18 months and approves October 7 inquiry"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-14T10:45:10.500Z",
+   "candidate": {
+    "title": "Yemen's Houthis say Saudi strike on Hodeidah hospital kills seven people reut.rs/4fybU0G",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4mqg6sj2p26",
+    "source": "bsky:reuters.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "yemen-conflict",
+    "name": "Yemen Conflict Tracker",
+    "shortName": "Yemen Conflict"
+   },
+   "sources": 2,
+   "becameEvent": true,
+   "evidence": [
+    "new event: Houthis say Saudi strike on a Hodeidah hospital killed seven people"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-14T15:20:02.871Z",
+   "candidate": {
+    "title": "EU calls for ‘terrorism’ probe into Serbia arms factory blast - Financial Times",
+    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOVzhvcjJpRWNYemxGRXdIcFN2akpmQ2ZPVGU0eFM4ZVZFTFJaVTZwaHh4bmVUaXY3U1AyX0pDSnNLQzY1NWxTMVhqOGg4Rk5ibUxpUnM3SHJVVWZPUWdsbVg5d2VmaUlxOXcyRGdxT2Z5YzdROGMtRW9nYWUzNzV0RERPVXE?oc=5",
+    "source": "google-news-en",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "serbia-explosives-factory-blast",
+    "name": "Serbia Defence Factory Explosions Tracker",
+    "shortName": "Serbia Factory Blasts"
+   },
+   "sources": 4,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "withhold"
+  },
+  {
+   "timestamp": "2026-12-14T17:31:41.922Z",
+   "candidate": {
+    "title": "Colombia starts process to extradite four suspects in attack on president to US reut.rs/4tZXAEn",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4nhdcyjjx2l",
+    "source": "bsky:reuters.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "colombia",
+    "name": "Colombia History Tracker",
+    "shortName": "Colombia"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "an event cites this URL",
+    "heavy scan verdict: update"
+   ],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-14T17:43:25.926Z",
+   "candidate": {
+    "title": "JUST IN - UK PM Burnham says at G20 summit that Zelensky is ready to make peace and that Putin is the only person who can end the killing and bring about a permanent ceasefire in Ukraine.  Follow  @InsiderPaper  for more news",
+    "url": "https://t.me/insiderpaper/46529",
+    "source": "tg:insiderpaper",
+    "feedOrigin": "telegram"
+   },
+   "tracker": {
+    "slug": "ukraine",
+    "name": "Ukraine History Tracker",
+    "shortName": "Ukraine"
+   },
+   "sources": 2,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "withhold"
+  },
+  {
+   "timestamp": "2026-12-15T02:47:10.863Z",
+   "candidate": {
+    "title": "A Mexican social media personality was shot and killed during a Facebook livestream in central Mexico.",
+    "url": "https://bsky.app/profile/apnews.com/post/3n4ofs5yfvj2q",
+    "source": "bsky:apnews.com",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "mexico",
+    "name": "Mexico — National Intelligence Dashboard",
+    "shortName": "Mexico"
+   },
+   "sources": 2,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "post"
+  },
+  {
+   "timestamp": "2026-12-15T02:58:01.304Z",
+   "candidate": {
+    "title": "Putin asegura que la guerra de Ucrania \"no es una invasión ilegal\" en una desafiante intervención en la cumbre del G-20 - BBC",
+    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9xMW5NVGFHdlFLcl9VY2FrM2JobTlOUV9HRnhUZ2xZbHZZS2dJblRMdm5jdjBBdFdFaEVmdTlibDl1SGF1WWhrVXJaOXpFRVhWVUFOS0lFa1hMTEE00gFiQVVfeXFMTlFpV2NmbjJRVENaSHR3dnNTZHBIenZUaEROVzFuZDNNZjFla09zZ3liT2JvcHZYZkRxMTdidmU0R3VSOGhGSURJZFI1dDRvLXlaMzdaNFdUdXdhVGRhcjQ0WEE?oc=5",
+    "source": "google-news-mx",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "ukraine",
+    "name": "Ukraine History Tracker",
+    "shortName": "Ukraine"
+   },
+   "sources": 2,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "withhold"
+  },
+  {
+   "timestamp": "2026-12-15T04:22:17.591Z",
+   "candidate": {
+    "title": "Israeli military says it struck Hezbollah infrastructure in eastern Lebanon reut.rs/49Tu6P4",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4oku76wqh2l",
+    "source": "bsky:reuters.com",
+    "feedOrigin": "bluesky",
+    "timestamp": "2026-12-15T04:00:52.000Z"
+   },
+   "tracker": {
+    "slug": "lebanon-war-2026",
+    "name": "Lebanon War 2026: Israel–Hezbollah",
+    "shortName": "Lebanon War 2026"
+   },
+   "sources": 2,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": true,
+   "expect": "post",
+   "sameStory": [
+    {
+     "title": "The Israeli military claims the strikes aimed to halt weapons production in eastern Lebanon.",
+     "url": "https://bsky.app/profile/aljazeera.com/post/3n4okstdpfs2k",
+     "source": "bsky:aljazeera.com",
+     "timestamp": "2026-12-15T04:00:06.134Z"
+    }
+   ]
+  },
+  {
+   "timestamp": "2026-12-15T08:30:45.032Z",
+   "candidate": {
+    "title": "Sudan’s army bombs RSF military headquarters in Nyala https://aje.news/1cxzsg",
+    "url": "https://bsky.app/profile/aljazeera.com/post/3n4ozvkgslw2m",
+    "source": "bsky:aljazeera.com",
+    "feedOrigin": "bluesky",
+    "timestamp": "2026-12-15T08:30:03.343Z"
+   },
+   "tracker": {
+    "slug": "sudan-conflict",
+    "name": "Sudan Civil War Tracker",
+    "shortName": "Sudan Conflict"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "heavy scan verdict: update",
+    "new event: Sudan's army bombs RSF military headquarters in Nyala"
+   ],
+   "sentOn20261215": true,
+   "expect": "post",
+   "sameStory": [
+    {
+     "title": "Lebanon judge acts on Beirut port blast: Who could be held responsible? https://aje.news/oa0gog",
+     "url": "https://bsky.app/profile/aljazeera.com/post/3n4nwp3la6n2j",
+     "source": "bsky:aljazeera.com",
+     "timestamp": "2026-12-14T22:00:05.737Z"
+    },
+    {
+     "title": "EU's chief diplomat calls first signs from new Israeli government on Gaza and occupied West Bank 'positive' https://aje.news/wpwvi5",
+     "url": "https://bsky.app/profile/aljazeera.com/post/3n4nuzgx52f2e",
+     "source": "bsky:aljazeera.com",
+     "timestamp": "2026-12-14T21:30:05.496Z"
+    },
+    {
+     "title": "Yemen coalition launches dozens of attacks on Houthis along Taiz front https://aje.news/za2jhn",
+     "url": "https://bsky.app/profile/aljazeera.com/post/3n4ntds2w4q2g",
+     "source": "bsky:aljazeera.com",
+     "timestamp": "2026-12-14T21:00:05.351Z"
+    },
+    {
+     "title": "Thirteen killed in Colombia’s Cauca region amid wave of attacks https://aje.news/0g7zgp",
+     "url": "https://bsky.app/profile/aljazeera.com/post/3n4nocvl4ib2k",
+     "source": "bsky:aljazeera.com",
+     "timestamp": "2026-12-14T19:30:06.839Z"
+    },
+    {
+     "title": "Serbia blast is latest at a European arms factory: What’s going on? https://aje.news/cjes86",
+     "url": "https://bsky.app/profile/aljazeera.com/post/3n4nfwogukf2k",
+     "source": "bsky:aljazeera.com",
+     "timestamp": "2026-12-14T17:00:06.653Z"
+    },
+    {
+     "title": "Why has Iran struck Kuwait’s airbase again? https://aje.news/yoneup",
+     "url": "https://bsky.app/profile/aljazeera.com/post/3n4mtilma4i2h",
+     "source": "bsky:aljazeera.com",
+     "timestamp": "2026-12-14T11:30:06.545Z"
+    },
+    {
+     "title": "Serbia bolsters security at military facilities following deadly blast https://aje.news/kk3z39",
+     "url": "https://bsky.app/profile/aljazeera.com/post/3n4mohngj3f2h",
+     "source": "bsky:aljazeera.com",
+     "timestamp": "2026-12-14T10:00:06.227Z"
+    },
+    {
+     "title": "Even the dead are not safe from settlers as Palestinian cemeteries attacked https://aje.news/unbe7g",
+     "url": "https://bsky.app/profile/aljazeera.com/post/3n4ml4efztr2h",
+     "source": "bsky:aljazeera.com",
+     "timestamp": "2026-12-14T09:00:06.413Z"
+    }
+   ]
+  },
+  {
+   "timestamp": "2026-12-15T09:15:54.695Z",
+   "candidate": {
+    "title": "Full speech: Putin tells G20 Ukraine war was not an ‘invasion’ - Al Jazeera",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOVkZhczEycEhMcWtpVjhJWjRLdzhUQnktMkp6djg4eTY3c3BPakpVNTA5b1ZIVmdwVmVzRFkza2Nvak9YZjFXekwzT2NVcU9VR1BUOHYyQ2lRVUdjZHVKM0s1RDJSbUxNeXl4ZXVLVTNKdkJEdV93RXA0YmtneThzN2l2Z1owbFI1aU9Gcl82WHh6Tm5QWl95RGtWLTc5dlFNVmZN0gGoAUFVX3lxTE9NN29mSnE5eHRMMFFhVWtUY1RYbnNrWGdVeEhZQnU3Q196cDFkZndMR29hV3pzTlF2dlhsZVlWMjhiaEtNdHZxYlBaY2djZURuTDVqQU9XZ29lXzZjNWdtMGZsYU0ydDFhcGlhNFNBajFLZFdKRHU0VktkSUJjX3l6M0RjSzk1NDRLdl81ejE4SHhfQ3FpM2hzMk43MG1BVkdac0xkSUR1Ug?oc=5",
+    "source": "google-news-en",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "ukraine",
+    "name": "Ukraine History Tracker",
+    "shortName": "Ukraine"
+   },
+   "sources": 4,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "withhold"
+  },
+  {
+   "timestamp": "2026-12-15T13:15:56.820Z",
+   "candidate": {
+    "title": "A military drone strike hit a paramilitary camp in Sudan’s western region of Darfur and killed at least 160 fighters, Sudanese officials said.",
+    "url": "https://bsky.app/profile/apnews.com/post/3n4pj3takfv2a",
+    "source": "bsky:apnews.com",
+    "feedOrigin": "bluesky",
+    "timestamp": "2026-12-15T13:02:00.000Z"
+   },
+   "tracker": {
+    "slug": "sudan-conflict",
+    "name": "Sudan Civil War Tracker",
+    "shortName": "Sudan Conflict"
+   },
+   "sources": 2,
+   "becameEvent": true,
+   "evidence": [
+    "an event cites this URL",
+    "heavy scan verdict: update"
+   ],
+   "sentOn20261215": true,
+   "expect": "post",
+   "sameStory": [
+    {
+     "title": "Sudanese military says drones were launched by the paramilitary Rapid Support Forces from Ethiopian territory.",
+     "url": "https://bsky.app/profile/aljazeera.com/post/3n4neay2ask24",
+     "source": "bsky:aljazeera.com",
+     "timestamp": "2026-12-14T16:30:04.624Z"
+    }
+   ]
+  },
+  {
+   "timestamp": "2026-12-15T13:45:48.225Z",
+   "candidate": {
+    "title": "LNG tanker hit in Strait of Hormuz, Iran says two tankers struck naval mines reut.rs/49qCPIj",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4placqaov2o",
+    "source": "bsky:reuters.com",
+    "feedOrigin": "bluesky",
+    "timestamp": "2026-12-15T13:40:18.000Z"
+   },
+   "tracker": {
+    "slug": "hormuz-food-security-crisis",
+    "name": "Hormuz Food & Energy Security Crisis Tracker",
+    "shortName": "Hormuz Crisis"
+   },
+   "sources": 2,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": true,
+   "expect": "post",
+   "sameStory": [
+    {
+     "title": "Qatar LNG carrier hit by ‘unidentified object’ in Strait of Hormuz https://aje.news/1jpjh9",
+     "url": "https://bsky.app/profile/aljazeera.com/post/3n4p3la72y22g",
+     "source": "bsky:aljazeera.com",
+     "timestamp": "2026-12-15T09:00:04.645Z"
+    },
+    {
+     "title": "Five tankers ablaze in Strait of Hormuz, Iran says, blaming mines - Reuters",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNQjhLSDZOenMxQllQbDR0NEQ5ejlrMExBakYybEpkOTJieF9TMFNoQklkcXFEcS10SmphaVI5UkJzd29VMmhMcWxsMTJINFFvY3dobVFtazdRMzhjamR5b0tuUGV4d21vS2NJWkdabWUtdGItcEN1eHNqOTJqeHYwRUtiQk5KclM3MjBsR0p3clBmSmVXZk5QV3U1dklqcG9CSmJfQ09Md21RcDZxUzkxRg?oc=5",
+     "source": "google-news-en",
+     "timestamp": "2026-12-14T16:30:59.000Z"
+    },
+    {
+     "title": "Warning comes as Iran's armed forces claim eight tankers have hit naval mines in the Strait of Hormuz over the past day.",
+     "url": "https://bsky.app/profile/aljazeera.com/post/3n4oaqx35qr2m",
+     "source": "bsky:aljazeera.com",
+     "timestamp": "2026-12-15T01:00:05.252Z"
+    }
+   ]
+  },
+  {
+   "timestamp": "2026-12-15T16:46:03.899Z",
+   "candidate": {
+    "title": "Brazilian President Luiz Inacio Lula da Silva said Brazil, Canada and Mexico launched a 'new framework for cooperation' following a meeting on the G20 summit sidelines reut.rs/4CXMhAF",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4pu2ofuck26",
+    "source": "bsky:reuters.com",
+    "feedOrigin": "bluesky",
+    "timestamp": "2026-12-15T16:18:12.939Z"
+   },
+   "tracker": {
+    "slug": "brazil",
+    "name": "Brazil: Five Centuries",
+    "shortName": "Brazil"
+   },
+   "sources": 1,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": true,
+   "expect": "withhold",
+   "sameStory": [
+    {
+     "title": "BREAKING - Canada, Brazil, Mexico form bloc as Trump seeks to assert influence   READ:  https://insiderpaper.com/companies-must-not-use-ai-to-fire-workers-eu-says/   Follow  @InsiderPaper  for more news",
+     "url": "https://t.me/insiderpaper/46542",
+     "source": "tg:insiderpaper",
+     "timestamp": "2026-12-15T15:38:19.000Z"
+    },
+    {
+     "title": "JUST IN - Brazil, Canada and Mexico plan to form a group to tackle trade and organized crime issues in a push to counter Trump influence - Bloomberg",
+     "url": "https://t.me/insiderpaper/46538",
+     "source": "tg:insiderpaper",
+     "timestamp": "2026-12-15T13:36:56.000Z"
+    },
+    {
+     "title": "US President Donald Trump and Indian Prime Minister Narendra Modi oversaw the signing of a bilateral trade deal on the sidelines of the G20 summit in Doral, Florida, marking a major milestone after more than a year of negotiations. reut.rs/3YuqWyF",
+     "url": "https://bsky.app/profile/reuters.com/post/3n4omuuwg3g2p",
+     "source": "bsky:reuters.com",
+     "timestamp": "2026-12-15T04:37:02.000Z"
+    },
+    {
+     "title": "President Donald Trump and Vietnamese President To Lam signed a trade agreement that both leaders said would deepen relations between the two countries, on the sidelines of the G20 summit. Live updates: reut.rs/4AMEVyo",
+     "url": "https://bsky.app/profile/reuters.com/post/3n4ntmcej222g",
+     "source": "bsky:reuters.com",
+     "timestamp": "2026-12-14T21:04:51.072Z"
+    },
+    {
+     "title": "China' President Xi said the way to address trade imbalances was through greater cooperation, not new restrictions, sharply contrasting with President Trump's defense of tariffs as a driver of investment and growth at the G20 summit reut.rs/4D2M3rE",
+     "url": "https://bsky.app/profile/reuters.com/post/3n4no47rwik2g",
+     "source": "bsky:reuters.com",
+     "timestamp": "2026-12-14T19:26:22.785Z"
+    },
+    {
+     "title": "US President Donald Trump will host Chinese President Xi Jinping for trade talks and a private dinner — their fourth meeting this year — as the G20 summit in Florida draws to a close. Follow our live updates ⬇️ reut.rs/3VWqoks",
+     "url": "https://bsky.app/profile/reuters.com/post/3n4pty6kzgc26",
+     "source": "bsky:reuters.com",
+     "timestamp": "2026-12-15T16:16:49.220Z"
+    }
+   ]
+  },
+  {
+   "timestamp": "2026-12-15T20:31:01.853Z",
+   "candidate": {
+    "title": "Serbian factory held explosives above permitted limit before deadly blast reut.rs/4AmFoGj",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4qbub5vap23",
+    "source": "bsky:reuters.com",
+    "feedOrigin": "bluesky",
+    "timestamp": "2026-12-15T20:25:09.000Z"
+   },
+   "tracker": {
+    "slug": "serbia-explosives-factory-blast",
+    "name": "Serbia Defence Factory Explosions Tracker",
+    "shortName": "Serbia Factory Blasts"
+   },
+   "sources": 2,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": true,
+   "expect": "withhold",
+   "sameStory": [
+    {
+     "title": "EU Commission president to visit Serbia after deadly explosives factory blast - AP News",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQZTk3VklmSHJFbjljTW9XLTNLRWNjOUVuMVQ0S2VCYzk2Y05vMVRudHR4bDl2MEhGQUlvV1dVN1RlaFc5cXNYNjRLZ1NINk9wbFNSV29CaEZpMlVqbXR0b2k1UERyV1VWQ3VOeUFsRUFuYkF2M0x6dkxOWlpOT0FkUmo0ZnZ6TGh4YjVfUElpckpQOGxxaTRkSHlR?oc=5",
+     "source": "google-news-en",
+     "timestamp": "2026-12-15T11:24:36.000Z"
+    }
+   ]
+  },
+  {
+   "timestamp": "2026-12-16T03:00:53.924Z",
+   "candidate": {
+    "title": "Three Salvadoran soldiers killed in Haiti gang raid reut.rs/4jSwHxg",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4qxewxxtn23",
+    "source": "bsky:reuters.com",
+    "feedOrigin": "bluesky",
+    "timestamp": "2026-12-16T02:50:18.000Z"
+   },
+   "tracker": {
+    "slug": "haiti-collapse",
+    "name": "Haiti Collapse Tracker",
+    "shortName": "Haiti"
+   },
+   "sources": 2,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": true,
+   "expect": "post",
+   "sameStory": [
+    {
+     "title": "UN decries Haiti raids that killed nearly 300 people - BBC",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFByMkZiam1tT2VBS1FlQVN0OVhBN25xeGhiNk13aGVJX1JDRHMza3Q4blBsb0FVaWRfM1JNLUF0ZjNLend4QTJqYWEtSUg0emlubWFkM3B3MzNDN2M?oc=5",
+     "source": "google-news-en",
+     "timestamp": "2026-12-15T17:32:27.000Z"
+    },
+    {
+     "title": "UN decries Haiti raids that killed nearly 300 people",
+     "url": "https://www.bbc.co.uk/news/articles/cqly40gg0jglo?at_medium=RSS&at_campaign=rss",
+     "source": "bbc",
+     "timestamp": "2026-12-15T17:32:27.000Z"
+    }
+   ]
+  }
+ ]
+}
