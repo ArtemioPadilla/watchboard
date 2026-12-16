@@ -384,6 +384,21 @@ export const MetricsRunSchema = z.object({
     quietLive: z.number(),
     liveTrackers: z.number(),
   }).optional(),
+  /**
+   * New events that retell a fact another tracker already has (ontology
+   * plan ON-07, target < 2 %): scripts/lint-new-events.ts --ingest-out, from
+   * scripts/ontology/ingest-duplicates.ts. Nightly and hourly runs.
+   */
+  ingest: z.object({
+    newEvents: z.number(),
+    duplicates: z.number(),
+    titleOnly: z.number().optional(),
+    linked: z.number(),
+    sharedArticle: z.number(),
+    duplicateShare: z.number(),
+    sharedArticleShare: z.number(),
+    examples: z.array(z.object({ event: z.string(), other: z.string(), rule: z.string() })).optional(),
+  }).optional(),
 });
 
 export const MetricsIndexEntrySchema = z.object({

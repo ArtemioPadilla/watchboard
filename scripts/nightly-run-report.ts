@@ -31,7 +31,13 @@
  *     --slug iran-conflict --out /tmp/run-report [--execution-file f.json] [--outcome success] \
  *     [--now ISO] [--write-update-log]
  *   npx tsx scripts/nightly-run-report.ts summarize --dir /tmp/run-reports --slugs "a b c" \
- *     [--summary-file $GITHUB_STEP_SUMMARY] [--metrics-out /tmp/nightly-research.json]
+ *     [--summary-file $GITHUB_STEP_SUMMARY] [--metrics-out /tmp/nightly-research.json] \
+ *     [--ingest /tmp/ingest-duplicates.json]
+ *
+ * `--ingest` adds the ON-07 line: how many of the night's new events tell a
+ * fact another tracker already told (lint-new-events.ts --ingest-out), with a
+ * warning at TARGET_DUPLICATE_SHARE or more. The same block goes to the
+ * metrics run file as `ingest` ("Collect metrics" in update-data.yml).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -45,6 +51,21 @@ export const MIN_FETCHES = 3;
 /** Fleet-level targets from the review (AI-02 "Hecho cuando"). */
 export const TARGET_MEDIAN_SEARCHES = 4;
 export const MAX_QUIET_LIVE_RATIO = 0.3;
+/** Ontology plan ON-07: fewer than 2 % of new events may retell another tracker's fact. */
+export const TARGET_DUPLICATE_SHARE = 0.02;
+
+/** The ON-07 block lint-new-events.ts writes with --ingest-out (scripts/ontology/ingest-duplicates.ts). */
+export const IngestBlockSchema = z.object({
+  newEvents: z.number().int().nonnegative(),
+  duplicates: z.number().int().nonnegative(),
+  titleOnly: z.number().int().nonnegative(),
+  linked: z.number().int().nonnegative(),
+  sharedArticle: z.number().int().nonnegative(),
+  duplicateShare: z.number(),
+  sharedArticleShare: z.number(),
+  examples: z.array(z.object({ event: z.string(), other: z.string(), rule: z.string() })),
+});
+export type IngestBlock = z.infer<typeof IngestBlockSchema>;
 
 const ids = z.array(z.string());
 
@@ -285,7 +306,7 @@ export interface Summary {
   markdown: string;
 }
 
-export function summarize(raw: Array<{ name: string; json: unknown }>, expectedSlugs: string[]): Summary {
+export function summarize(raw: Array<{ name: string; json: unknown }>, expectedSlugs: string[], ingest?: IngestBlock | null): Summary {
   const reports: Report[] = [];
   const invalid: string[] = [];
   for (const { name, json } of raw) {
@@ -333,6 +354,11 @@ export function summarize(raw: Array<{ name: string; json: unknown }>, expectedS
   if (noStructured.length) warnings.push(`No valid structured output: ${noStructured.join(', ')}.`);
   // The agent's own claims against git: an event it lists that is not in the
   // data, or data it changed without saying so, means the report is unreliable.
+  if (ingest && ingest.newEvents > 0 && ingest.duplicateShare >= TARGET_DUPLICATE_SHARE) {
+    warnings.push(
+      `${ingest.duplicates}/${ingest.newEvents} new events (${(ingest.duplicateShare * 100).toFixed(1)} %) retell a fact another tracker already has (target < ${TARGET_DUPLICATE_SHARE * 100} %, ON-07); see duplicate-happening in the new-event lint.`,
+    );
+  }
   const mismatched = reports.filter((r) => r.reported && r.reported.eventIds.some((id) => !r.changes.newEventIds.includes(id))).map((r) => r.slug);
   if (mismatched.length) warnings.push(`Reported event ids not found among the new events: ${mismatched.join(', ')}.`);
 
@@ -348,6 +374,11 @@ export function summarize(raw: Array<{ name: string; json: unknown }>, expectedS
     `- Median fetches: **${fmt(aggregate.medianFetches)}** (minimum per tracker ${MIN_FETCHES})`,
     `- Quiet live trackers: **${quietLive}/${live.length}** (target < ${Math.round(MAX_QUIET_LIVE_RATIO * 100)}%)`,
     `- New events: **${aggregate.eventsAdded}** · KPIs changed: **${aggregate.kpisUpdated}**`,
+    ...(ingest
+      ? [
+          `- Cross-tracker duplicates (ON-07): **${ingest.duplicates}/${ingest.newEvents}** (${(ingest.duplicateShare * 100).toFixed(1)} %, target < ${TARGET_DUPLICATE_SHARE * 100} %; ${ingest.titleOnly} by title only) · linked to the other tracker's event: **${ingest.linked}** · sharing an article with another tracker: ${ingest.sharedArticle}`,
+        ]
+      : []),
     '',
     'Searches and fetches are counted from the agent\'s tool calls when the execution log was readable, otherwise taken from its own report (marked *).',
     '',
@@ -458,7 +489,14 @@ function cliSummarize(args: string[]): void {
       }
     }
   }
-  const s = summarize(raw, slugs);
+  let ingest: IngestBlock | null = null;
+  const ingestFile = arg(args, '--ingest');
+  if (ingestFile && fs.existsSync(ingestFile)) {
+    const parsed = IngestBlockSchema.safeParse(JSON.parse(fs.readFileSync(ingestFile, 'utf8')));
+    if (parsed.success) ingest = parsed.data;
+    else console.log(`::warning::${ingestFile} is not an ingest block: ${parsed.error.issues[0].message}`);
+  }
+  const s = summarize(raw, slugs, ingest);
   process.stdout.write(s.markdown);
   for (const w of s.warnings) console.log(`::warning::${w}`);
   for (const m of s.missing) console.log(`::error::No nightly run report for ${m}`);

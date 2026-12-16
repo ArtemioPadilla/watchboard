@@ -326,6 +326,22 @@ jobs:
           # the model a prompt with the section silently missing.
           bash scripts/ci/set-output-file.sh tiers /tmp/tier-table.txt
 
+      - name: Build ontology context for prompt
+        id: onto
+        # ON-07: the tracker's focus entities, its recent happenings and the
+        # neighbour trackers' events of the last 3 days, each with the id to
+        # link it by (scripts/ontology/ingest-context.ts, capped at 6 KB).
+        # A step output like the tier table, never a `$(…)` in the prompt.
+        # If the builder fails the agent still runs, told the list is missing.
+        env:
+          SLUG: ${{ matrix.slug }}
+        run: |
+          if ! npx tsx scripts/ontology/ingest-context.ts --slug "$SLUG" --out /tmp/ingest-context.txt; then
+            echo "::warning::ingest-context.ts failed for $SLUG; the prompt goes without the ontology context"
+            echo "ONTOLOGY CONTEXT: not available this run. Do not set \"happening\" on any event." > /tmp/ingest-context.txt
+          fi
+          bash scripts/ci/set-output-file.sh ontology /tmp/ingest-context.txt
+
       - name: Update data with Claude Code
         id: update
         uses: anthropics/claude-code-action@v1
@@ -363,6 +379,8 @@ jobs:
             anything: when you stop, the run ends and nothing resumes.
 
             ${{ steps.siblings.outputs.context }}
+
+            ${{ steps.onto.outputs.ontology }}
 
             GOAL: leave this tracker's data as current as the public record allows. A run
             that changes nothing is acceptable ONLY after the research minimum below was
@@ -410,6 +428,12 @@ jobs:
             - Before adding, read the files for date-2 … date+2 and skip the event if the
               same incident (same actors + place + action) is already there, even worded
               differently, or belongs to a sibling tracker listed above.
+            - The same fact in ANOTHER tracker (ONTOLOGY CONTEXT above: neighbour events and
+              recent happenings): do not write a second full account. Extend your own event,
+              or write a short event with only what concerns this tracker and set
+              "happening" to the id listed for that fact, citing one of its source articles.
+              Only ids listed there; a check removes any link that does not share an article.
+            - Name the focus entities of the ONTOLOGY CONTEXT as listed there.
             - If the earliest report you can find is older than the review window, it is
               not new: do not file it under a recent date.
 
@@ -786,6 +810,18 @@ jobs:
           fi
           npx tsx scripts/mark-unverified-events.ts --list
 
+      - name: Accept happening links
+        # ON-07 (owner decision O5: automatic, audited). An agent may set
+        # `happening` on an event to link a fact another tracker already has.
+        # scripts/ontology/ingest-accept.ts keeps the link only when the id is
+        # one the ingest context listed and the two events cite the same
+        # article within two days; otherwise it removes the field. Before Zod,
+        # so a malformed id never holds back the night. Every decision goes to
+        # a new file under ontology/ingest-audit/, committed with the data.
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        run: npx tsx scripts/ontology/ingest-accept.ts --pipeline nightly
+
       - name: Validate Zod schemas
         id: validate
         if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
@@ -967,10 +1003,16 @@ jobs:
         # Non-blocking for now: --strict turns the step red when it finds an
         # error so the run shows it, and continue-on-error keeps the data
         # commit going. Exit 2 means the linter could not run at all.
+        #
+        # duplicate-happening (ON-07) compares the new events with every
+        # other tracker's through ON-06's matcher; --ingest-out writes the
+        # share of new events that retell another tracker's fact (target
+        # < 2 %) for the research summary and the metrics run file.
         continue-on-error: true
         run: |
           set +e
-          npx tsx scripts/lint-new-events.ts --strict --github --max-print 100 > /tmp/lint-events.txt 2>&1
+          npx tsx scripts/lint-new-events.ts --strict --github --max-print 100 \
+            --ingest-out /tmp/ingest-duplicates.json > /tmp/lint-events.txt 2>&1
           STATUS=$?
           set -e
           cat /tmp/lint-events.txt
@@ -997,7 +1039,8 @@ jobs:
           SLUGS: ${{ needs.resolve.outputs.slugs }}
         run: |
           npx tsx scripts/nightly-run-report.ts summarize --dir /tmp/run-reports --slugs "$SLUGS" \
-            --summary-file "$GITHUB_STEP_SUMMARY" --metrics-out /tmp/nightly-research.json
+            --summary-file "$GITHUB_STEP_SUMMARY" --metrics-out /tmp/nightly-research.json \
+            --ingest /tmp/ingest-duplicates.json
 
       - name: Fix validation errors
         id: fix_agent
@@ -1190,6 +1233,9 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add trackers/
+          # ON-07 audit of the happening links decided above: a new file per
+          # run, so it never conflicts with the hourly jobs' rebases.
+          if [ -d ontology/ingest-audit ]; then git add ontology/ingest-audit; fi
           git commit -m "chore(data): nightly AI update $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           # The hourly scan commits to the same trackers' events, digests, meta
           # and update-log while this job runs. The old `pull --rebase` /
@@ -1456,6 +1502,10 @@ jobs:
               // Research aggregate from 'Summarise nightly research' (AI-02 / R6).
               ...(require('fs').existsSync('/tmp/nightly-research.json')
                 ? { research: JSON.parse(require('fs').readFileSync('/tmp/nightly-research.json', 'utf8')) }
+                : {}),
+              // New events that retell another tracker's fact (ON-07), from 'Lint new events'.
+              ...(require('fs').existsSync('/tmp/ingest-duplicates.json')
+                ? { ingest: JSON.parse(require('fs').readFileSync('/tmp/ingest-duplicates.json', 'utf8')) }
                 : {}),
             };
             require('fs').writeFileSync('public/_metrics/runs/${FILENAME}.json', JSON.stringify(run, null, 2));

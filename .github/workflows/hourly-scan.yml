@@ -615,6 +615,16 @@ jobs:
           bash scripts/ci/set-output-file.sh config /tmp/tracker-config.txt
           bash scripts/ci/set-output-file.sh tiers /tmp/tier-table.txt
 
+          # ON-07: focus entities, recent happenings and the neighbour
+          # trackers' events of the last 3 days with the id to link each by
+          # (scripts/ontology/ingest-context.ts, capped at 6 KB). A failure
+          # costs the agent this list, not the run.
+          if ! npx tsx scripts/ontology/ingest-context.ts --slug "$TRACKER" --out /tmp/ingest-context.txt; then
+            echo "::warning::ingest-context.ts failed for $TRACKER; the prompt goes without the ontology context"
+            echo "ONTOLOGY CONTEXT: not available this run. Do not set \"happening\" on any event." > /tmp/ingest-context.txt
+          fi
+          bash scripts/ci/set-output-file.sh ontology /tmp/ingest-context.txt
+
       - name: Pre-fetch media thumbnails
         id: media
         if: matrix.entry.type == 'update'
@@ -739,6 +749,7 @@ jobs:
             1. DATE — find the article's publication date and the date the event happened. If the event happened more than 72 hours before now, or the article re-reports an older story, STOP: write nothing and return eventIds [] and sections [] with a skipReason.
             2. SOURCE — if the URL is news.google.com or another aggregator domain in the table below, open it and cite the original outlet with its own article URL. If you cannot resolve it, the source stays tier 4.
             3. DUPLICATE — if the same incident (same actors, place and action, in any wording) is already in the last 3 days' files, add the new source and any new facts to that event instead of creating another, and return its id.
+            4. OTHER TRACKERS — if the ONTOLOGY CONTEXT below lists the same incident for another tracker, keep this tracker's event to what concerns this tracker and set "happening" on it to the id listed for that incident, citing one of that event's source articles. Use only ids listed there; a check removes any link that does not share an article.
 
             HIGH-IMPACT RULE: everything this job writes is breaking news, so every event needs one source of tier 1-2, or two independent sources (different outlets on different domains) of tier 1-3, with tiers taken from the table below. Below that bar, still write the event but set "status": "unverified" and "eventConfidence": "unverified" on it, and say in confidenceReason what is missing. The site labels it instead of presenting it as established.
 
@@ -762,6 +773,8 @@ jobs:
 
             PRE-FETCHED MEDIA (og:image per source URL; "thumbnail": null means the page has none — do not search for images):
             ${{ steps.media.outputs.prefetch }}
+
+            ${{ steps.ctx.outputs.ontology }}
 
             FINALLY: return `eventIds` (the ids of events you created or updated), `sections` (only the files you actually wrote — never one you did not touch) and, when you wrote nothing, `skipReason`. Your reply is validated against a JSON schema.
             ${{ steps.es.outputs.ask == 'true' && 'When you wrote or updated an event, also return `summaryEs`: the triage item''s summary as ONE sentence in Spanish (Mexican/neutral register, sentence case, the same facts and the same figures, nothing added; "tracker" stays "tracker"; at most 300 characters). It is published as is in the Spanish channel; a sentence that is not Spanish or adds a figure is discarded.' || '' }}
@@ -803,6 +816,17 @@ jobs:
           echo "::error::Agent step $UPDATE_RESULT and wrote nothing in $DATA_DIR — nothing to salvage"
           exit 1
 
+      - name: Accept happening links
+        # ON-07 (owner decision O5: automatic, audited): a `happening` the
+        # agent set stays only when the id is one the ontology context listed
+        # and both events cite the same article within two days; otherwise
+        # the field goes. Before the lint and the JSON validation, so a bad
+        # id never blocks the commit. The decisions go to a new file under
+        # ontology/ingest-audit/ (one per run: no rebase conflict).
+        if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
+        continue-on-error: true
+        run: npx tsx scripts/ontology/ingest-accept.ts --pipeline hourly-scan --tracker "$TRACKER"
+
       # The linter checks title figures against the feed headlines in the
       # triage log, which is on state/light-scan, not in this checkout
       # (ADR-0005). Read-only here: this job never pushes scan state.
@@ -830,7 +854,8 @@ jobs:
         continue-on-error: true
         run: |
           set +e
-          npx tsx scripts/lint-new-events.ts --breaking --strict --github --tracker "$TRACKER" > /tmp/lint-events.txt 2>&1
+          npx tsx scripts/lint-new-events.ts --breaking --strict --github --tracker "$TRACKER" \
+            --ingest-out /tmp/ingest-duplicates.json > /tmp/lint-events.txt 2>&1
           STATUS=$?
           set -e
           cat /tmp/lint-events.txt
@@ -1273,6 +1298,10 @@ jobs:
                 errors: [],
               },
               inventory: {},
+              // New events that retell another tracker's fact (ON-07), from 'Lint new events'.
+              ...(fs.existsSync('/tmp/ingest-duplicates.json')
+                ? { ingest: JSON.parse(fs.readFileSync('/tmp/ingest-duplicates.json', 'utf8')) }
+                : {}),
             };
             fs.writeFileSync('public/_metrics/runs/${FILENAME}-' + process.env.TRACKER + '.json', JSON.stringify(run, null, 2));
             console.log('Wrote hourly metrics run file');
@@ -1297,6 +1326,9 @@ jobs:
           # content, so a directory-wide add would commit whatever it left there.
           # Not public/_metrics/index.json either: the metrics-index job owns it.
           git add "trackers/$TRACKER/" public/_social/ public/_metrics/runs/ || true
+          # ON-07 audit of this job's happening links: a new file named after
+          # the run and the tracker, so parallel act jobs never conflict on it.
+          if [ -d ontology/ingest-audit ]; then git add ontology/ingest-audit; fi
           if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0
