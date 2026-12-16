@@ -13,7 +13,7 @@
     "build": "tsc -p tsconfig.build.json",
     "clean": "rm -rf dist",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "tsx --test lib.test.ts",
+    "test": "tsx --test lib.test.ts graph.test.ts",
     "smoke": "tsx smoke.ts"
   },
   "engines": {

@@ -17,6 +17,10 @@
  *   - every tool response is valid JSON and at most 50,000 characters,
  *     including the maximum limits and every tracker's events/KPIs/claims
  *   - search_events comes back newest first
+ *   - get_tracker_graph, get_entity and get_happening (ON-08) agree with
+ *     ontology/ and tracker.json read here independently of graph.ts:
+ *     neighbours, shared happenings, every happening's events, every
+ *     entity's event and tracker counts, and drafts never appear
  *   - a bad WATCHBOARD_ROOT makes the process exit non-zero
  *
  * The server is started from the OS temp directory, not from the repo, so a
@@ -42,6 +46,9 @@ const EXPECTED_TOOLS = [
   "search_events",
   "get_tracker_kpis",
   "get_tracker_claims",
+  "get_tracker_graph",
+  "get_entity",
+  "get_happening",
 ];
 
 type Variant = { name: string; command: string; args: string[] };
@@ -71,6 +78,41 @@ const onDisk = readdirSync(join(REPO_ROOT, "trackers"), { withFileTypes: true })
   });
 const expectedTrackers = onDisk.filter((t) => t.status !== "draft");
 const expectedBreaking = onDisk.filter((t) => t.status === "active" && t.breaking);
+
+// ── Ontology graph expectations (ON-08), straight from ontology/ ──
+
+const published = new Set(expectedTrackers.map((t) => t.slug));
+const ONTOLOGY = join(REPO_ROOT, "ontology");
+const listJson = (dir: string, re: RegExp) => (existsSync(dir) ? readdirSync(dir).filter((f) => re.test(f)).sort() : []);
+
+type DiskHappening = { id: string; members: Array<{ tracker: string; event: string }> };
+const diskHappenings = listJson(join(ONTOLOGY, "happenings"), /^\d{4}-\d{2}\.json$/).flatMap(
+  (f) => (readJson(join(ONTOLOGY, "happenings", f)) as { happenings: DiskHappening[] }).happenings,
+);
+/** A happening is public when at least two of its trackers are. */
+const publicMembers = (h: DiskHappening) => h.members.filter((m) => published.has(m.tracker));
+const publicHappenings = diskHappenings.filter((h) => publicMembers(h).length >= 2);
+
+const catalogIds = new Set(
+  listJson(join(ONTOLOGY, "entities"), /^[a-z-]+\.json$/)
+    .filter((f) => f !== "overrides.json")
+    .flatMap((f) => (readJson(join(ONTOLOGY, "entities", f)) as { entities: Array<{ id: string }> }).entities.map((e) => e.id)),
+);
+/** entity id → events naming it and the trackers of those events, published trackers only. */
+const entityMentions = new Map<string, { events: number; trackers: Set<string> }>();
+for (const f of listJson(join(ONTOLOGY, "event-entities"), /^[a-z0-9-]+\.json$/)) {
+  const file = readJson(join(ONTOLOGY, "event-entities", f)) as { tracker: string; events: Record<string, { entities: string[] }> };
+  if (!published.has(file.tracker)) continue;
+  for (const ev of Object.values(file.events)) {
+    for (const id of new Set(ev.entities)) {
+      if (!catalogIds.has(id)) continue;
+      const m = entityMentions.get(id) ?? { events: 0, trackers: new Set<string>() };
+      m.events++;
+      m.trackers.add(file.tracker);
+      entityMentions.set(id, m);
+    }
+  }
+}
 
 // ── Reporting ──
 
@@ -218,6 +260,8 @@ async function smokeVariant(v: Variant): Promise<void> {
       check(summary.json?.slug === sample, `get_tracker_summary ${sample} names its tracker`);
     }
 
+    await smokeGraph(client);
+
     const missingTracker = await call(client, "get_tracker_summary", { slug: "../../etc" });
     check(
       missingTracker.isError && typeof missingTracker.json?.error === "string",
@@ -242,6 +286,81 @@ async function smokeVariant(v: Variant): Promise<void> {
   } finally {
     await client.close();
   }
+}
+
+/** ON-08 graph tools against ontology/ and tracker.json read in this file. */
+async function smokeGraph(client: Client): Promise<void> {
+  check(publicHappenings.length > 0 && entityMentions.size > 0, "ontology files exist on disk", `${publicHappenings.length} happenings, ${entityMentions.size} entities named`);
+
+  let trackersOk = 0;
+  const trackerProblems: string[] = [];
+  for (const t of expectedTrackers) {
+    const r = await call(client, "get_tracker_graph", { slug: t.slug });
+    if (!wellFormed(`get_tracker_graph ${t.slug}`, r, { quiet: true })) continue;
+    const cfg = readJson(join(REPO_ROOT, "trackers", t.slug, "tracker.json")) as { related?: Array<{ slug: string }> };
+    const wantNeighbours = [...new Set((cfg.related ?? []).map((x) => x.slug).filter((s) => published.has(s) && s !== t.slug))].sort();
+    const gotNeighbours = (r.json.neighbours as Array<{ slug: string }>).map((n) => n.slug).sort();
+    const wantHappenings = publicHappenings.filter((h) => publicMembers(h).some((m) => m.tracker === t.slug)).length;
+    if (JSON.stringify(wantNeighbours) !== JSON.stringify(gotNeighbours)) trackerProblems.push(`${t.slug} neighbours ${gotNeighbours} ≠ ${wantNeighbours}`);
+    else if (r.json.total !== wantHappenings) trackerProblems.push(`${t.slug} happenings ${r.json.total} ≠ ${wantHappenings}`);
+    else trackersOk++;
+  }
+  check(
+    trackersOk === expectedTrackers.length,
+    "get_tracker_graph neighbours and happenings match tracker.json and ontology/happenings for every tracker",
+    trackerProblems.slice(0, 3).join("; ") || `${trackersOk}/${expectedTrackers.length}`,
+  );
+
+  const drafts = onDisk.filter((t) => t.status === "draft");
+  if (drafts.length > 0) {
+    const r = await call(client, "get_tracker_graph", { slug: drafts[0].slug });
+    check(r.isError, `get_tracker_graph refuses the draft ${drafts[0].slug}`);
+  }
+
+  let happeningsOk = 0;
+  const happeningProblems: string[] = [];
+  for (const h of publicHappenings) {
+    const r = await call(client, "get_happening", { id: h.id });
+    if (!wellFormed(`get_happening ${h.id}`, r, { quiet: true })) continue;
+    const want = publicMembers(h).map((m) => `${m.tracker}/${m.event}`).sort().join(",");
+    const got = (r.json.events as Array<{ tracker: string; event: string }>).map((m) => `${m.tracker}/${m.event}`).sort().join(",");
+    if (want === got) happeningsOk++;
+    else happeningProblems.push(`${h.id}: ${got} ≠ ${want}`);
+  }
+  check(
+    happeningsOk === publicHappenings.length,
+    "get_happening returns each happening's published events",
+    happeningProblems.slice(0, 3).join("; ") || `${happeningsOk}/${publicHappenings.length}`,
+  );
+  const hidden = diskHappenings.filter((h) => publicMembers(h).length < 2);
+  if (hidden.length > 0) {
+    const r = await call(client, "get_happening", { id: hidden[0].id });
+    check(r.isError, `get_happening hides ${hidden[0].id} (fewer than two published trackers)`);
+  }
+  const first = publicHappenings[0];
+  if (first) {
+    const m = publicMembers(first)[0];
+    const r = await call(client, "get_happening", { tracker: m.tracker, event: m.event });
+    check(r.json?.id === first.id, "get_happening finds a happening by one of its events", `${m.tracker}/${m.event} → ${r.json?.id}`);
+  }
+
+  let entitiesOk = 0;
+  const entityProblems: string[] = [];
+  for (const [id, want] of entityMentions) {
+    const r = await call(client, "get_entity", { query: id });
+    if (!wellFormed(`get_entity ${id}`, r, { quiet: true })) continue;
+    if (r.json.events === want.events && r.json.trackers.length === want.trackers.size) entitiesOk++;
+    else entityProblems.push(`${id}: ${r.json.events} events/${r.json.trackers.length} trackers ≠ ${want.events}/${want.trackers.size}`);
+  }
+  check(
+    entitiesOk === entityMentions.size,
+    "get_entity event and tracker counts match ontology/event-entities for every named entity",
+    entityProblems.slice(0, 3).join("; ") || `${entitiesOk}/${entityMentions.size}`,
+  );
+  const byName = await call(client, "get_entity", { query: "irán" });
+  check(byName.json?.id === "Q794", "get_entity finds an entity by a Spanish label, accents ignored", `irán → ${byName.json?.id ?? byName.text.slice(0, 100)}`);
+  const unknown = await call(client, "get_entity", { query: "no such entity anywhere" });
+  check(unknown.isError && typeof unknown.json?.error === "string", "an unknown entity is a JSON error with isError");
 }
 
 /** A root that is not a Watchboard repository must stop the process, not serve empty data. */

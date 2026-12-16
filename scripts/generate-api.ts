@@ -10,6 +10,9 @@
  *   public/api/v1/kpis/{slug}.json        — KPIs for a tracker
  *   public/api/v1/events/{slug}.json      — last 30 events for a tracker (each with `type` and its vocabulary `typeId`, ON-01)
  *   public/api/v1/search-index.json       — flattened event titles for search
+ *   public/api/v1/graph/…                 — ontology graph (ON-08): index, per-tracker
+ *                                           neighbours/topics/entities/happenings, per-entity
+ *                                           files, happenings by month (src/lib/ontology/graph-api.ts)
  *
  * Every file starts with a `disclaimer` object (review item E6-01): the text
  * in this API is written by AI from cited sources, and an agent that quotes
@@ -29,6 +32,8 @@ import { deriveKpis, deriveMeta } from '../src/lib/day-count.js';
 import type { KpiItem, Meta } from '../src/lib/schemas.js';
 import { apiDisclaimer } from '../src/lib/ai-disclosure.js';
 import { resolveTypeId } from '../src/lib/ontology/event-types.js';
+import { loadGraph } from '../src/lib/ontology/graph-node.js';
+import { graphApiFiles } from '../src/lib/ontology/graph-api.js';
 import { join, basename, dirname } from 'path';
 
 const TRACKERS_DIR = join(process.cwd(), 'trackers');
@@ -436,6 +441,15 @@ function generate(): void {
     count: searchIndex.length,
     events: searchIndex,
   });
+
+  // ── graph/… — ontology graph (ON-08). Reads ontology/ and tracker.json only;
+  // drafts are dropped inside buildGraph.
+  const { graph } = loadGraph(process.cwd());
+  const graphFiles = graphApiFiles(graph, new Date().toISOString());
+  for (const f of graphFiles) writeOut(f.path, f.data);
+  console.log(
+    `  ✓ graph (${graph.trackers.size} trackers, ${graph.entities.size} entities, ${graph.happenings.size} happenings; ${graphFiles.length} files)`,
+  );
 
   console.log(`\nAPI generated: ${trackerIndex.length} trackers, ${searchIndex.length} events`);
   console.log(`Output: ${OUTPUT_DIR}`);

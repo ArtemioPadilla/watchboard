@@ -77,6 +77,9 @@ If no repository is found — or `WATCHBOARD_ROOT` points somewhere without trac
 | `search_events` | `query`, `tracker?`, `limit?` (1-100, default 20) | Keyword search over titles, details and types, newest first across all trackers |
 | `get_tracker_kpis` | `slug` | Structured KPI data: casualty counts, economic indicators, metrics |
 | `get_tracker_claims` | `slug` | Contested claims with opposing perspectives (sideA vs sideB) |
+| `get_tracker_graph` | `slug` | Typed related trackers (with shared-article and shared-happening counts), topics, the entities its events name most, and the happenings it shares with other trackers |
+| `get_entity` | `query` | A state, person, organization, armed group or place by Wikidata id or name (en/es/fr/pt, accents ignored): its trackers, happenings, event and fact counts |
+| `get_happening` | `id`, or `tracker` + `event` | One fact told by several trackers: each tracker's event, the entities named and the union of sources |
 
 ### Response format
 
