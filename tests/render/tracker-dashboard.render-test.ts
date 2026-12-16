@@ -17,6 +17,8 @@ import FrPage from '../../src/pages/fr/[tracker]/index.astro';
 import PtPage from '../../src/pages/pt/[tracker]/index.astro';
 import { loadTrackerConfig } from '../../src/lib/tracker-registry';
 import { LATEST_EVENTS_LIMIT } from '../../src/lib/latest-events';
+import { neighbourEvidence, pageGraph, trackerActors, trackerSharedHappenings } from '../../src/lib/ontology/page-graph';
+import { eventToSlug } from '../../src/lib/event-slug';
 
 const SITE = 'https://watchboard.dev';
 const SLUG = 'iran-conflict';
@@ -31,6 +33,9 @@ const ROUTES = [
 
 let container: AstroContainer;
 const html = new Map<string, string>();
+/** Astro adds scoped-style attributes to every element; drop them. */
+const clean = (page: string) => page.replace(/ data-astro-cid-\w+/g, '');
+const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 /** `component-url` file stem → decoded `props` attribute of each island. */
 function islands(page: string): { name: string; props: string }[] {
@@ -95,6 +100,51 @@ describe(`/${SLUG}/ in every locale`, () => {
       expect(block, locale).toContain(`href="/${prefix}peace-processes/"`);
       expect(block, locale).toMatch(new RegExp(`data-relation="context"[^>]*>[\\s\\S]*?${context[locale]}`));
     }
+  });
+
+  it('gives each related tracker the evidence from the graph (ON-09)', () => {
+    const evidence = neighbourEvidence(pageGraph(), SLUG);
+    const words = { en: 'articles in common', es: 'artículos en común', fr: 'articles en commun', pt: 'artigos em comum' };
+    for (const { locale } of ROUTES) {
+      const block = clean(/<section class="related-trackers[^>]*>[\s\S]*?<\/section>/.exec(html.get(locale)!)?.[0] ?? '');
+      const yemen = evidence.get('yemen-conflict');
+      expect(yemen?.sharedArticles, 'iran-conflict ↔ yemen-conflict evidence').toBeGreaterThan(1);
+      expect(block, locale).toMatch(
+        new RegExp(`href="[^"]*yemen-conflict/"[^>]*data-relation="parallel"[\\s\\S]*?<span class="related-evidence">${yemen!.sharedArticles} ${words[locale]}`),
+      );
+    }
+  });
+
+  it('shows key actors and shared happenings in the page locale (ON-09)', () => {
+    const heading = {
+      en: ['Key actors', 'Shared with other trackers', 'Also in'],
+      es: ['Actores clave', 'Compartido con otros trackers', 'También en'],
+      fr: ['Acteurs clés', 'Partagé avec d’autres dossiers', 'Également dans'],
+      pt: ['Atores-chave', 'Compartilhado com outros rastreadores', 'Também em'],
+    };
+    const graph = pageGraph();
+    const shared = trackerSharedHappenings(graph, SLUG);
+    expect(shared.length).toBe(5);
+    for (const { locale, prefix } of ROUTES) {
+      const page = clean(html.get(locale)!);
+      const actors = /<section class="key-actors"[\s\S]*?<\/section>/.exec(page)?.[0] ?? '';
+      expect(actors, locale).toContain(heading[locale][0]);
+      for (const a of trackerActors(graph, SLUG, locale)) {
+        expect(actors, `${locale} ${a.id}`).toContain(`data-entity-id="${a.id}" data-kind="${a.kind}"`);
+        expect(actors, `${locale} ${a.id}`).toContain(`>${escapeHtml(a.label)}</span>`);
+      }
+      const block = /<section class="shared-happenings"[\s\S]*?<\/section>/.exec(page)?.[0] ?? '';
+      expect(block, locale).toContain(heading[locale][1]);
+      expect(block, locale).toContain(`${heading[locale][2]}:`);
+      for (const h of shared) {
+        // This tracker's own event page (English only) and the other trackers' dashboards in the page locale.
+        expect(block, `${locale} ${h.id}`).toContain(`href="/${SLUG}/events/${eventToSlug(h.date, h.event)}"`);
+        for (const o of h.others) expect(block, `${locale} ${h.id}`).toContain(`href="/${prefix}${o.slug}/"`);
+      }
+    }
+    // Spanish/Portuguese dates in their word order, and the English link marked as such.
+    expect(clean(html.get('es')!)).toMatch(/class="shared-date">\d{1,2} [a-z]+ \d{4}</);
+    expect(clean(html.get('es')!)).toMatch(/hreflang="en" class="shared-title"/);
   });
 
   it('localized routes render in their language', () => {

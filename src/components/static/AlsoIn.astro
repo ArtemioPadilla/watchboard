@@ -1,0 +1,98 @@
+---
+/**
+ * "Also in" on an event page: the same happening (ontology ON-06) as other
+ * trackers tell it, each linked to that tracker's own event page with its
+ * name and date. Renders nothing when the event shares no happening.
+ * Server-rendered, no client JS.
+ */
+import type { AlsoInEntry } from '../../lib/ontology/page-graph';
+import { eventPermalink } from '../../lib/event-slug';
+import { formatShortDate, t, type Locale } from '../../i18n/translations';
+
+interface Props {
+  entries: AlsoInEntry[];
+  locale: Locale;
+  basePath: string;
+}
+
+const { entries, locale, basePath } = Astro.props;
+// Event permalinks exist in English only (src/pages/[tracker]/events/), so the
+// link carries no locale prefix; a localized page marks it as English.
+const hreflang = locale === 'en' ? undefined : 'en';
+---
+{entries.length > 0 && (
+  <section class="also-in" aria-labelledby="also-in-heading" data-also-in-count={entries.length}>
+    <h2 class="also-in-heading" id="also-in-heading">{t('graph.alsoIn', locale)}</h2>
+    <p class="also-in-note">{t('graph.alsoInNote', locale)}</p>
+    <ul class="also-in-list">
+      {entries.map((e) => (
+        <li class="also-in-item" data-tracker={e.tracker}>
+          <span class="also-in-tracker">{e.trackerName}</span>
+          <time datetime={e.date} class="also-in-date">{formatShortDate(e.date, locale)}</time>
+          {e.hasPage
+            ? <a href={eventPermalink(e.tracker, e.date, e.event, basePath)} hreflang={hreflang} class="also-in-link">{e.title}</a>
+            : <span class="also-in-link">{e.title}</span>}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .also-in { margin: 0 0 2rem; }
+  .also-in-heading {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin: 0 0 0.25rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .also-in-note {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin: 0.4rem 0 0.6rem;
+  }
+  .also-in-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .also-in-item {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.45rem 0.65rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+  }
+  .also-in-tracker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  .also-in-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+  a.also-in-link { color: var(--accent-blue); text-decoration: none; }
+  a.also-in-link:hover { text-decoration: underline; }
+  span.also-in-link { color: var(--text-secondary); }
+  @media (max-width: 600px) {
+    .also-in-item { grid-template-columns: auto 1fr; }
+    .also-in-link { grid-column: 1 / -1; }
+  }
+</style>
