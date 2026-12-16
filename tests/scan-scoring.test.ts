@@ -168,10 +168,10 @@ const logged = measure((c) => ({ decision: c.logged.decision, tracker: c.logged.
  * Beijing, two names (c306).
  */
 const FLOORS: Record<Klass, { precision: number; recall: number }> = {
-  alert: { precision: 0.64, recall: 0.73 },
+  alert: { precision: 0.65, recall: 0.72 },
   queue: { precision: 0.7, recall: 0.63 },
-  discard: { precision: 0.57, recall: 0.64 },
-  actionable: { precision: 0.82, recall: 0.79 },
+  discard: { precision: 0.56, recall: 0.64 },
+  actionable: { precision: 0.83, recall: 0.79 },
 };
 
 describe('scan-scoring fixture', () => {
@@ -322,6 +322,14 @@ describe('entity anchors (ontology ON-11)', () => {
 
   it('an entity the tags do not name needs an event or a second name: Nasdaq market chatter is discarded', () => {
     for (const c of byTitle('Nasdaq Rallies In Tech Turnaround')) expect(route(c).decision).toBe('discard');
+  });
+
+  it('an excluded pair never anchors: the WHO on Cuba stays with cuba-crises and does not alert', () => {
+    for (const c of byTitle('WHO chief calls on US to lift oil blockade on Cuba')) {
+      const r = route(c);
+      expect(r).toMatchObject({ decision: 'queue', tracker: 'cuba-crises' });
+      expect(r.alsoTrackers).toEqual([]);
+    }
   });
 
   it('discards reach no extra tracker', () => {

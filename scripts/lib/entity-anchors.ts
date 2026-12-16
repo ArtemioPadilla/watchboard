@@ -24,7 +24,10 @@
  *  - the tracker's events write one of its strong names (below) at least
  *    ANCHOR_MIN_WRITTEN times, so an extraction slip (the Spanish alias
  *    "Peña" of Peña Nieto read in the Paraguay tracker's "President Peña")
- *    does not make the entity a focus there.
+ *    does not make the entity a focus there;
+ *  - the pair is not in ontology/entity-anchor-overrides.json, the reviewed
+ *    list of pairs whose headlines are mostly not the tracker's news (the WHO
+ *    for ai-for-good, FIFA for mencho-cjng), each with its reason.
  *
  * In a headline, the ON-05 extractor finds the entities (case, ambiguity,
  * surname and weak-name rules included), and only strong mentions count:
@@ -74,6 +77,36 @@ export interface AnchorSelection {
   trackersOf: Map<string, string[]>;
 }
 
+/** Key of a (tracker, entity) pair in an exclusion set. */
+export const anchorKey = (slug: string, id: string): string => `${slug}|${id}`;
+
+export interface AnchorOverride {
+  entity: string;
+  tracker: string;
+  reason: string;
+}
+
+/**
+ * The `exclude` list of ontology/entity-anchor-overrides.json, checked: an
+ * entry needs an entity id, a tracker slug and a reason. Bad entries are
+ * returned as problems, not thrown, so one typo cannot stop the scan.
+ */
+export function parseAnchorOverrides(json: unknown): { exclude: AnchorOverride[]; problems: string[] } {
+  const exclude: AnchorOverride[] = [];
+  const problems: string[] = [];
+  const list = (json as { exclude?: unknown } | null)?.exclude;
+  if (!Array.isArray(list)) return { exclude, problems: json == null ? [] : ['no "exclude" array'] };
+  list.forEach((e, i) => {
+    const o = e as Partial<AnchorOverride> | null;
+    if (!o || typeof o.entity !== 'string' || !/^(Q[1-9]\d*|x_[a-z0-9-]+)$/.test(o.entity) || typeof o.tracker !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(o.tracker) || typeof o.reason !== 'string' || !o.reason.trim()) {
+      problems.push(`exclude[${i}] needs "entity" (a QID), "tracker" (a slug) and a "reason"`);
+      return;
+    }
+    exclude.push({ entity: o.entity, tracker: o.tracker, reason: o.reason });
+  });
+  return { exclude, problems };
+}
+
 /** The tracker's focus candidates: top ANCHOR_TOP by events, with the event and share floors. */
 export function focusCandidates(t: AnchorTrackerStats, known: (id: string) => boolean): string[] {
   const total = t.events || 1;
@@ -94,6 +127,7 @@ export function selectAnchors(
   trackers: AnchorTrackerStats[],
   kinds: Map<string, EntityKind>,
   written?: (slug: string, id: string) => number,
+  excluded: ReadonlySet<string> = new Set(),
 ): AnchorSelection {
   const visible = trackers.filter((t) => t.status !== 'draft');
   const allEvents = new Map<string, number>();
@@ -119,7 +153,9 @@ export function selectAnchors(
   const bySlug = new Map<string, string[]>();
   const trackersOf = new Map<string, string[]>();
   for (const [slug, ids] of focus) {
-    const keep = ids.filter((id) => anchorable(id) && (!written || written(slug, id) >= ANCHOR_MIN_WRITTEN));
+    const keep = ids.filter(
+      (id) => anchorable(id) && !excluded.has(anchorKey(slug, id)) && (!written || written(slug, id) >= ANCHOR_MIN_WRITTEN),
+    );
     if (keep.length === 0) continue;
     bySlug.set(slug, keep);
     for (const id of keep) trackersOf.set(id, [...(trackersOf.get(id) ?? []), slug]);

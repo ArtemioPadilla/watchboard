@@ -3,8 +3,9 @@
  * repository (ontology ON-11; rules in scripts/lib/entity-anchors.ts).
  *
  * Reads the entity catalog (ontology/entities/, ON-04), the entities of each
- * tracker's events (ontology/event-entities/, ON-05) and, for the candidate
- * pairs only, the tracker's own event titles and details. Rebuilt at the
+ * tracker's events (ontology/event-entities/, ON-05), the reviewed exclusions
+ * (ontology/entity-anchor-overrides.json) and, for the candidate pairs only,
+ * the tracker's own event titles and details. Rebuilt at the
  * start of every light scan like the gazetteer; well under a second.
  *
  * Missing or unreadable ontology files are a warning and an empty result:
@@ -19,8 +20,10 @@ import type { EntityKind } from '../../src/lib/ontology/schemas';
 import type { TitleEntity } from '../../src/lib/keyword-match';
 import { loadCatalog } from '../ontology/extract-entities';
 import {
+  anchorKey,
   buildTitleMatcher,
   fold,
+  parseAnchorOverrides,
   selectAnchors,
   strongSurfaces,
   titleEntities,
@@ -30,6 +33,8 @@ import {
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const ROOT = join(here, '..', '..');
+/** Reviewed (entity, tracker) pairs that never anchor, each with a reason. */
+export const ANCHOR_OVERRIDES = join('ontology', 'entity-anchor-overrides.json');
 
 export interface EntityAnchors {
   /** Active tracker → anchor entity ids (feed to buildKeywordIndices as `focusEntities`). */
@@ -123,7 +128,13 @@ export function loadEntityAnchors(
       if (!texts.has(slug)) texts.set(slug, fold(trackerText(root, slug)));
       return writtenCount(texts.get(slug)!, strongSurfaces(e, termsOf.get(id)));
     };
-    const { bySlug, trackersOf } = selectAnchors(stats, kinds, written);
+    const overrides = parseAnchorOverrides(readJson<unknown>(join(root, ANCHOR_OVERRIDES)));
+    for (const p of overrides.problems) log(`[entity-anchors] ::warning::${ANCHOR_OVERRIDES}: ${p}`);
+    for (const o of overrides.exclude) {
+      if (!byId.has(o.entity)) log(`[entity-anchors] ::warning::${ANCHOR_OVERRIDES}: ${o.entity} is not in the catalog`);
+    }
+    const excluded = new Set(overrides.exclude.map((o) => anchorKey(o.tracker, o.entity)));
+    const { bySlug, trackersOf } = selectAnchors(stats, kinds, written, excluded);
     const matcher = buildTitleMatcher(catalog);
     return {
       bySlug,

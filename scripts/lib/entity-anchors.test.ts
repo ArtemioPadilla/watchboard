@@ -3,8 +3,11 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Entity, EntityKind } from '../../src/lib/ontology/schemas';
+import { existsSync, readFileSync } from 'node:fs';
 import {
   ANCHOR_MAX_TRACKERS,
+  anchorKey,
+  parseAnchorOverrides,
   buildTitleMatcher,
   fold,
   isAnchorMention,
@@ -14,7 +17,8 @@ import {
   writtenCount,
   type AnchorTrackerStats,
 } from './entity-anchors';
-import { loadEntityAnchors, ROOT } from './entity-anchors-node';
+import { ANCHOR_OVERRIDES, loadEntityAnchors, ROOT } from './entity-anchors-node';
+import { loadCatalog } from '../ontology/extract-entities';
 
 const stats = (slug: string, events: number, counts: Record<string, number>, extra: Partial<AnchorTrackerStats> = {}): AnchorTrackerStats => ({
   slug,
@@ -87,6 +91,37 @@ describe('selectAnchors', () => {
 
 const entity = (e: Partial<Entity> & Pick<Entity, 'id' | 'kind' | 'labels'>): Entity => ({ aliases: {}, ...e }) as Entity;
 
+describe('anchor exclusions (ontology/entity-anchor-overrides.json)', () => {
+  it('an excluded pair is dropped; the entity still anchors its other trackers', () => {
+    const trackers = [stats('ai-for-good', 100, { QW: 20 }), stats('ebola-outbreak', 100, { QW: 30 })];
+    const { bySlug, trackersOf } = selectAnchors(trackers, kinds({ QW: 'organization' }), undefined, new Set([anchorKey('ai-for-good', 'QW')]));
+    expect(bySlug.has('ai-for-good')).toBe(false);
+    expect(trackersOf.get('QW')).toEqual(['ebola-outbreak']);
+  });
+
+  it('parses entries and reports bad ones instead of throwing', () => {
+    const r = parseAnchorOverrides({ exclude: [
+      { entity: 'Q7817', tracker: 'ai-for-good', reason: 'any health story' },
+      { entity: 'Q7817', tracker: 'ai-for-good' },
+      { entity: 'WHO', tracker: 'ai-for-good', reason: 'x' },
+    ] });
+    expect(r.exclude).toEqual([{ entity: 'Q7817', tracker: 'ai-for-good', reason: 'any health story' }]);
+    expect(r.problems).toHaveLength(2);
+    expect(parseAnchorOverrides(null)).toEqual({ exclude: [], problems: [] });
+  });
+
+  it('the committed list is valid: catalog entities, existing trackers, a reason each, no duplicates', () => {
+    const r = parseAnchorOverrides(JSON.parse(readFileSync(join(ROOT, ANCHOR_OVERRIDES), 'utf8')));
+    expect(r.problems).toEqual([]);
+    const ids = new Set(loadCatalog(join(ROOT, 'ontology', 'entities')).entities.map((e) => e.id));
+    for (const o of r.exclude) {
+      expect(ids.has(o.entity), o.entity).toBe(true);
+      expect(existsSync(join(ROOT, 'trackers', o.tracker, 'tracker.json')), o.tracker).toBe(true);
+    }
+    expect(new Set(r.exclude.map((o) => anchorKey(o.tracker, o.entity))).size).toBe(r.exclude.length);
+  });
+});
+
 describe('strong names', () => {
   const epn = entity({ id: 'QEPN', kind: 'person', labels: { en: 'Enrique Peña Nieto' }, aliases: { en: ['EPN'], es: ['Peña', 'Peña Nieto'] } });
   const lv = entity({ id: 'QLV', kind: 'place', labels: { en: 'Las Vegas' }, aliases: { en: ['Sin City', 'Vegas'] } });
@@ -131,6 +166,7 @@ describe('loadEntityAnchors (repository files)', () => {
     ];
     const a = loadEntityAnchors(trackers, ROOT, () => {});
     expect(a.bySlug.size).toBeGreaterThan(0);
+    expect(a.bySlug.get('yemen-conflict')).not.toContain('Q3692'); // Riyadh, excluded in the overrides
     expect(a.mentions('Houthis fire missiles at Riyadh').map((t) => t.surface)).toContain('Houthis');
     expect(a.ms).toBeLessThan(5000);
   });
