@@ -165,7 +165,13 @@ describe('fold', () => {
   // labelled candidates): measured against today's trackers, with floors.
   describe('against the migration table and the real trackers', () => {
     const migration = JSON.parse(readFileSync('docs/proposals/scout-migration.json', 'utf8')) as { issues: Array<MigrationRow & { alsoRelevant: string[] }> };
-    const real = buildRouteContext(loadTrackers().trackers);
+    // The table is a snapshot of 2026-12-14. A story it queues can become a
+    // tracker later (the board created drafts for three of them on
+    // 2026-12-16), and that tracker then rightly takes its own story and
+    // pulls folds toward it. Route against the trackers the table was
+    // written for: everything except those born from its own rows.
+    const born = new Set(migration.issues.map((r) => r.slug));
+    const real = buildRouteContext(loadTrackers().trackers.filter((t) => !born.has(t.slug)));
     const route = (r: MigrationRow) => routeStory({ slug: r.slug, ...r.story }, real, NOW);
 
     it('folds at least 10 of the 13 fold rows into the table\'s tracker or one it lists', () => {
