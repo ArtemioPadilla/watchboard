@@ -75,11 +75,25 @@ export function placeIds(entities: Entity[]): Map<string, string> {
 
 const firstSentence = (s: string): string => s.split(/(?<=[.!?])\s+/)[0] ?? '';
 
+/** The text with every given name surface removed (case-insensitive, whole words). */
+export function withoutNames(text: string, names: string[]): string {
+  let out = text;
+  for (const n of [...new Set(names)].sort((a, b) => b.length - a.length)) {
+    if (n.trim().length < 3) continue;
+    const esc = n.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    out = out.replace(new RegExp(`(^|[^\\p{L}\\p{N}])${esc}(?=$|[^\\p{L}\\p{N}])`, 'giu'), '$1 ');
+  }
+  return out;
+}
+
 export function extractEvent(m: Matcher, gz: Gazetteer, places: Map<string, string>, ev: CorpusEvent, trackerCountry?: string): EventEntities {
   const x = extractEntities(m, ev, trackerCountry);
   const out: EventEntities = { entities: x.entities };
   if (x.agent) out.agent = x.agent;
-  const g = geoparse(ev.title, ev.tracker, gz) ?? geoparse(firstSentence(ev.detail), ev.tracker, gz);
+  // A person's name is not a place: "Santiago Peña" must not put a
+  // Paraguayan event in Santiago de Chile.
+  const people = x.mentions.filter((mm) => m.kinds.get(mm.entity) === 'person').map((mm) => mm.surface);
+  const g = geoparse(withoutNames(ev.title, people), ev.tracker, gz) ?? geoparse(firstSentence(withoutNames(ev.detail, people)), ev.tracker, gz);
   if (g) {
     const id = places.get(normalizeName(g.place));
     out.place = { name: g.place, lat: g.lat, lon: g.lon, kind: g.kind, ...(id ? { id } : {}) };

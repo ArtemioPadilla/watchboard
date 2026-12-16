@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildGazetteer, geoparse, normalizeName, placeNameFromLabel, type GazetteerTrackerInput } from './gazetteer';
+import { buildGazetteer, geoparse, normalizeName, placeNameFromLabel, withoutPartyNames, type GazetteerTrackerInput } from './gazetteer';
 
 const TRACKERS: GazetteerTrackerInput[] = [
   {
@@ -30,6 +30,7 @@ const TRACKERS: GazetteerTrackerInput[] = [
   { slug: 'us-outbreak', country: 'US', points: [{ label: 'Georgia', lat: 32.75, lon: -83.6 }, { label: 'China', lat: 40.5, lon: 105 }, { label: 'US Supreme Court', lat: 38.89, lon: -77.0 }, { label: 'Cargo Vessel Struck', lat: 0, lon: 0 }, { label: 'Este', lat: 1, lon: 1 }, { label: 'With', lat: 2, lon: 2 }] },
   { slug: 'georgia-crisis', country: 'GE', map: { center: { lat: 41.7, lon: 44.8 } }, city: 'Tbilisi', points: [] },
   { slug: 'mexico-history', country: 'MX', points: [{ label: 'Mexico', lat: 20.6, lon: -87.1 }] },
+  { slug: 'species-recovery', country: 'US', points: [{ label: 'Colorado', lat: 39.74, lon: -104.99 }] },
 ];
 
 const GZ = buildGazetteer(TRACKERS, new Date('2026-09-07T00:00:00Z'));
@@ -136,5 +137,18 @@ describe('geoparse', () => {
   });
   it('does not match inside longer words', () => {
     expect(geoparse('Kyivan Rus history lecture', 'ukraine-war', GZ)).toBeUndefined();
+  });
+});
+
+describe('party names are not places', () => {
+  it('drops the word a party is named after, and keeps the place otherwise', () => {
+    expect(withoutPartyNames('colorado party lawmakers vote')).toBe('party lawmakers vote');
+    expect(withoutPartyNames('el partido colorado aprueba')).toBe('el partido aprueba');
+    expect(withoutPartyNames('wolves return to colorado')).toBe('wolves return to colorado');
+  });
+  it('a Paraguayan "Colorado Party" headline is not placed in the US state', () => {
+    expect(geoparse('Colorado Party deputies approve accusation against Peña', 'paraguay-pena-impeachment', GZ)).toBeUndefined();
+    expect(geoparse('Diputados del Partido Colorado aprueban la acusación', null, GZ)).toBeUndefined();
+    expect(geoparse('Fourth wolf pack confirmed in Colorado', 'species-recovery', GZ)?.place).toBe('Colorado');
   });
 });
