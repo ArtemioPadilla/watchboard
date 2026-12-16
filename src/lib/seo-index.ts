@@ -1,6 +1,7 @@
 /**
  * Build-time index of what the SEO rules in seo.ts need to know per tracker:
- * status, temporal, event count, latest event day, and whether it is thin.
+ * status, temporal, event count, latest event day, and whether it is thin;
+ * plus the entity pages that exist (ontology ON-10) and their lastmod.
  *
  * Read straight from `trackers/` with node:fs rather than through
  * import.meta.glob, because astro.config.mjs (the sitemap `filter` and
@@ -14,10 +15,12 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { getEntityPages } from './ontology/entity-pages-node';
 import {
   latestDay,
   parseEventDay,
   thinTrackerReason,
+  type EntitySeoEntry,
   type SeoIndex,
   type TrackerSeoEntry,
 } from './seo';
@@ -94,7 +97,12 @@ export function buildSeoIndex(rootDir: string, now: Date): SeoIndex {
   if (trackers.size === 0) {
     throw new Error(`[seo-index] found no trackers under ${trackersDir}`);
   }
-  return { trackers, localizedSlugs: new Set(trackers.keys()) };
+  // Entity pages (ontology ON-10): the same memoised computation the
+  // /entity/ routes generate their pages from, so the sitemap lists exactly
+  // the pages that were built.
+  const entityPages = new Map<string, EntitySeoEntry>();
+  for (const page of getEntityPages(rootDir, now).values()) entityPages.set(page.id, { lastmod: page.lastmod });
+  return { trackers, localizedSlugs: new Set(trackers.keys()), entityPages };
 }
 
 let cached: { key: string; index: SeoIndex } | undefined;

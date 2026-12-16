@@ -1,0 +1,17 @@
+---
+// One page per entity over the SEO guard (ontology ON-10); see EntityPage.astro.
+import EntityPage from '../../components/static/EntityPage.astro';
+import { getEntityPages } from '../../lib/ontology/entity-pages-node';
+import type { EntityPage as EntityPageData } from '../../lib/ontology/entity-pages';
+
+export function getStaticPaths() {
+  return [...getEntityPages().values()].map((page) => ({ params: { id: page.id }, props: { page } }));
+}
+
+interface Props {
+  page: EntityPageData;
+}
+
+const { page } = Astro.props;
+---
+<EntityPage page={page} locale="en" />

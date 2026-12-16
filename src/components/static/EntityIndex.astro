@@ -1,0 +1,95 @@
+---
+/**
+ * The entity index (ontology ON-10): /entity/ and /es/entity/. Every entity
+ * that has a page, grouped by kind, most facts first. Static, no client JS.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t, tf, type Locale } from '../../i18n/translations';
+import { disclosureLabel, methodologyLabel, methodologyPath } from '../../lib/ai-disclosure';
+import { ENTITY_PAGE_MIN_FACTS, ENTITY_PAGE_MIN_TRACKERS } from '../../lib/ontology/graph';
+import {
+  ENTITY_KIND_ORDER,
+  entityKindKey,
+  entityLabel,
+  type EntityPage,
+  type EntityPageLocale,
+} from '../../lib/ontology/entity-pages';
+import { getEntityPages } from '../../lib/ontology/entity-pages-node';
+import { entityPath } from '../../lib/ontology/entity-path';
+
+interface Props {
+  locale: EntityPageLocale;
+}
+
+const { locale } = Astro.props;
+const loc = locale as Locale;
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const intl = locale === 'es' ? 'es-MX' : 'en-US';
+const fmtNum = (n: number) => n.toLocaleString(intl);
+
+const pages = [...getEntityPages().values()];
+const kinds = [...new Set(pages.map((p) => p.kind))].sort((a, b) => {
+  const rank = (k: string) => {
+    const i = (ENTITY_KIND_ORDER as readonly string[]).indexOf(k);
+    return i < 0 ? ENTITY_KIND_ORDER.length : i;
+  };
+  return rank(a) - rank(b) || a.localeCompare(b);
+});
+// getEntityPages keeps the graph's order: most facts first.
+const groups: Array<{ kind: string; pages: EntityPage[] }> = kinds.map((kind) => ({
+  kind,
+  pages: pages.filter((p) => p.kind === kind),
+}));
+const thresholds = { minFacts: ENTITY_PAGE_MIN_FACTS, minTrackers: ENTITY_PAGE_MIN_TRACKERS };
+---
+<BaseLayout title={t('entity.indexTitle', loc)} description={tf('entity.indexDescription', loc, thresholds)} locale={locale}>
+  <main id="main-content" class="entity-index">
+    <nav class="entity-crumbs" aria-label="Breadcrumb">
+      <a href={`${basePath}${locale === 'en' ? '' : `${locale}/`}`}>Watchboard</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">{t('entity.breadcrumb', loc)}</span>
+      <a class="entity-other-locale" href={entityPath(undefined, locale === 'en' ? 'es' : 'en', basePath)} hreflang={locale === 'en' ? 'es' : 'en'} lang={locale === 'en' ? 'es' : 'en'}>{t('entity.otherLocale', loc)}</a>
+    </nav>
+    <h1>{t('entity.indexTitle', loc)}</h1>
+    <p class="entity-index-intro">{tf('entity.indexIntro', loc, { ...thresholds, count: fmtNum(pages.length) })}</p>
+    <nav class="entity-index-toc" aria-label={t('entity.breadcrumb', loc)}>
+      {groups.map((g) => (
+        <a href={`#kind-${g.kind}`}>{t(entityKindKey('entity.group', g.kind), loc)} ({fmtNum(g.pages.length)})</a>
+      ))}
+    </nav>
+    {groups.map((g) => (
+      <section class="entity-index-group" aria-labelledby={`kind-${g.kind}`}>
+        <h2 id={`kind-${g.kind}`}>{t(entityKindKey('entity.group', g.kind), loc)}</h2>
+        <ul>
+          {g.pages.map((p) => (
+            <li>
+              <a href={entityPath(p.id, locale, basePath)}>{entityLabel(p.labels, locale)}</a>
+              <span class="entity-index-count">{tf('entity.factsCount', loc, { count: fmtNum(p.facts) })} · {fmtNum(p.trackers.length)} trackers</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="entity-ai">
+      {disclosureLabel('ai', locale)} · <a href={methodologyPath(locale, basePath)}>{methodologyLabel(locale)}</a>
+    </p>
+  </main>
+</BaseLayout>
+
+<style>
+  .entity-index { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; color: var(--text-primary); }
+  .entity-crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.85rem; color: var(--text-muted); }
+  .entity-crumbs a { color: var(--text-secondary); }
+  .entity-other-locale { margin-left: auto; }
+  .entity-index h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 5vw, 2.4rem); margin: 20px 0 8px; }
+  .entity-index-intro { color: var(--text-secondary); max-width: 70ch; }
+  .entity-index-toc { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 16px 0 8px; font-size: 0.9rem; }
+  .entity-index-group { margin-top: 28px; }
+  .entity-index-group h2 { font-size: 1.1rem; margin: 0 0 10px; }
+  .entity-index-group ul { list-style: none; padding: 0; margin: 0; columns: 3 16em; column-gap: 24px; }
+  .entity-index-group li { break-inside: avoid; padding: 3px 0; }
+  .entity-index-count { display: block; font-size: 0.75rem; color: var(--text-muted); }
+  .entity-ai { margin-top: 28px; font-size: 0.75rem; font-style: italic; color: var(--text-muted); }
+  .entity-index a { color: var(--accent-blue); }
+</style>

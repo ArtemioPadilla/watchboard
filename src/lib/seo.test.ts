@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   brandTitle,
+  entityRoute,
   eventDateUpperBound,
   hreflangAlternates,
   isNoindexPath,
@@ -236,6 +237,64 @@ describe('sitemap (F-09)', () => {
     expect((out as { links?: unknown[] }).links).toHaveLength(5);
     const broken = { trackers: null, localizedSlugs: null } as unknown as SeoIndex;
     const item = { url: `${SITE}/iran-conflict/` };
+    expect(serializeSitemapItem(item, { siteUrl: SITE, basePath: '/', index: broken, now: NOW })).toEqual(item);
+  });
+});
+
+describe('entity pages (ontology ON-10)', () => {
+  const WITH_ENTITIES: SeoIndex = {
+    ...IDX,
+    entityPages: new Map([
+      ['Q30', { lastmod: '2026-12-06' }],
+      ['Q794', { lastmod: '2026-12-07' }],
+      ['Q1', { lastmod: null }],
+    ]),
+  };
+  const enEs = (path: string) => [
+    { hreflang: 'en', href: `${SITE}${path}` },
+    { hreflang: 'es', href: `${SITE}/es${path}` },
+    { hreflang: 'x-default', href: `${SITE}${path}` },
+  ];
+
+  it('recognises the entity routes', () => {
+    expect(entityRoute('/entity/')).toEqual({ id: undefined });
+    expect(entityRoute('/entity/Q30/')).toEqual({ id: 'Q30' });
+    expect(entityRoute('/entity/Q30/x/')).toBeNull();
+    expect(entityRoute('/iran-conflict/')).toBeNull();
+  });
+
+  it('entity pages and the index carry an en/es/x-default set and a self canonical', () => {
+    for (const p of ['/entity/Q30/', '/es/entity/Q30/']) {
+      const seo = pageSeoLinks({ siteUrl: SITE, basePath: '/', pathname: p, localizedSlugs: IDX.localizedSlugs });
+      expect(seo.canonical).toBe(`${SITE}${p}`);
+      expect(seo.alternates).toEqual(enEs('/entity/Q30/'));
+    }
+    expect(hreflangAlternates({ siteUrl: SITE, basePath: '/', path: '/entity/', localizedSlugs: IDX.localizedSlugs })).toEqual(enEs('/entity/'));
+    expect(sitemapLinks(`${SITE}/es/entity/Q30/`, SITE, '/', WITH_ENTITIES)).toEqual([
+      { lang: 'en', url: `${SITE}/entity/Q30/` },
+      { lang: 'es', url: `${SITE}/es/entity/Q30/` },
+      { lang: 'x-default', url: `${SITE}/entity/Q30/` },
+    ]);
+  });
+
+  it('the sitemap keeps only the entities the index lists', () => {
+    expect(sitemapIncludes(`${SITE}/entity/Q30/`, '/', WITH_ENTITIES)).toBe(true);
+    expect(sitemapIncludes(`${SITE}/es/entity/Q30/`, '/', WITH_ENTITIES)).toBe(true);
+    expect(sitemapIncludes(`${SITE}/entity/Q999/`, '/', WITH_ENTITIES)).toBe(false);
+    expect(sitemapIncludes(`${SITE}/es/entity/Q999/`, '/', WITH_ENTITIES)).toBe(false);
+    expect(sitemapIncludes(`${SITE}/entity/`, '/', WITH_ENTITIES)).toBe(true);
+  });
+
+  it('lastmod is the newest event the page lists; the index takes the newest of all', () => {
+    expect(sitemapLastmod(`${SITE}/entity/Q30/`, '/', WITH_ENTITIES, NOW)).toBe('2026-12-06');
+    expect(sitemapLastmod(`${SITE}/es/entity/Q794/`, '/', WITH_ENTITIES, NOW)).toBe('2026-12-07');
+    expect(sitemapLastmod(`${SITE}/entity/Q1/`, '/', WITH_ENTITIES, NOW)).toBeUndefined();
+    expect(sitemapLastmod(`${SITE}/entity/`, '/', WITH_ENTITIES, NOW)).toBe('2026-12-07');
+  });
+
+  it('serialize never throws on a broken entity index', () => {
+    const broken = { ...IDX, entityPages: { get: () => { throw new Error('x'); } } } as unknown as SeoIndex;
+    const item = { url: `${SITE}/entity/Q30/` };
     expect(serializeSitemapItem(item, { siteUrl: SITE, basePath: '/', index: broken, now: NOW })).toEqual(item);
   });
 });
