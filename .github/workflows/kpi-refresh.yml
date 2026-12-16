@@ -178,7 +178,10 @@ jobs:
           npx tsx scripts/check-source-tiers.ts --print-table > /tmp/tier-table.txt
           bash scripts/ci/set-output-file.sh tiers /tmp/tier-table.txt
 
-      # 15 turns, explicit tools and no shell: read, edit one file, search
+      # 40 turns (the nightly's budget): ten KPIs took 36 on 2026-12-16, and
+      # claude-code-action fails a finished session that used more turns than
+      # --max-turns and then drops its structured_output (collect falls back to
+      # the execution file). Explicit tools and no shell: read, edit one file, search
       # and fetch. --json-schema makes the closing report a validated
       # `structured_output`; the schema is REPORT_JSON_SCHEMA in
       # scripts/kpi-refresh-check.ts (a test keeps the two identical).
@@ -192,7 +195,7 @@ jobs:
           show_full_output: true
           claude_args: >-
             --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
-            --max-turns 15 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
             --json-schema '{"type":"object","properties":{"kpis":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"outcome":{"type":"string","enum":["changed","verified","not_found"]},"sources":{"type":"array","items":{"type":"string"}},"note":{"type":"string"}},"required":["id","outcome","sources"]}},"searches":{"type":"integer","minimum":0},"fetches":{"type":"integer","minimum":0}},"required":["kpis"]}'
           prompt: |
             You re-verify the KPI figures of one Watchboard tracker: ${{ matrix.slug }}.

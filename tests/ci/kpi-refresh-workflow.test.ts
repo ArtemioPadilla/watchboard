@@ -70,11 +70,11 @@ describe('kpi-refresh.yml', () => {
     expect(src).toContain('slugs_json: ${{ steps.gate.outputs.slugs_json }}');
   });
 
-  it('runs the agent with an explicit tool list, no shell, 15 turns and a structured report', () => {
+  it('runs the agent with an explicit tool list, no shell, 40 turns and a structured report', () => {
     const agent = agentStep();
     expect(agent.claudeArgs).toContain('--allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"');
     expect(agent.claudeArgs).not.toMatch(/dangerously-skip-permissions|Bash/);
-    expect(agent.claudeArgs).toMatch(/--max-turns 15\b/);
+    expect(agent.claudeArgs).toMatch(/--max-turns 40\b/);
     expect(agent.claudeArgs).toContain("--json-schema '");
     expect(agent.allowedBots).toContain('github-actions[bot]');
   });
