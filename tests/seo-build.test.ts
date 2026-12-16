@@ -116,4 +116,38 @@ describe.skipIf(!hasDist)('built site SEO', () => {
     }
     expect([...entries.keys()].some((u) => /\/404\/?$/.test(u))).toBe(false);
   });
+
+  // Ontology ON-10: only entities over the SEO guard have a page, and the
+  // sitemap lists exactly those pages, in English and Spanish.
+  it('the sitemap lists exactly the entity pages that were built', () => {
+    const ids = [...index!.entityPages!.keys()];
+    expect(ids.length).toBeGreaterThan(0);
+    const expected = new Set(ids.flatMap((id) => [`${SITE}/entity/${id}/`, `${SITE}/es/entity/${id}/`]));
+    const entries = sitemapEntries(sitemapXml());
+    const inSitemap = new Set([...entries.keys()].filter((u) => /^https:\/\/watchboard\.dev\/(es\/)?entity\/[^/]+\/$/.test(u)));
+    expect([...inSitemap].sort()).toEqual([...expected].sort());
+    for (const id of ids) {
+      expect(fs.existsSync(path.join(DIST, 'entity', id, 'index.html')), `entity/${id}`).toBe(true);
+      expect(fs.existsSync(path.join(DIST, 'es', 'entity', id, 'index.html')), `es/entity/${id}`).toBe(true);
+    }
+    const built = fs.readdirSync(path.join(DIST, 'entity')).filter((d) => fs.existsSync(path.join(DIST, 'entity', d, 'index.html')));
+    expect(built.sort()).toEqual([...ids].sort());
+    const first = entries.get(`${SITE}/es/entity/${ids[0]}/`)!;
+    expect(first).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}/);
+    expect(first).toMatch(/hreflang="x-default" href="https:\/\/watchboard\.dev\/entity\//);
+    expect(first).not.toMatch(/hreflang="fr"/);
+  });
+
+  it('an entity page has its own canonical and the en/es/x-default set', () => {
+    const id = [...index!.entityPages!.keys()][0];
+    for (const loc of ['', 'es/']) {
+      const html = page(`${loc}entity/${id}/index.html`);
+      expect(canonicals(html)).toEqual([`${SITE}/${loc}entity/${id}/`]);
+      expect(hreflangs(html)).toEqual({
+        en: `${SITE}/entity/${id}/`,
+        es: `${SITE}/es/entity/${id}/`,
+        'x-default': `${SITE}/entity/${id}/`,
+      });
+    }
+  });
 });

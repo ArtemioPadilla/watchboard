@@ -12,8 +12,12 @@ const ROOT = fileURLToPath(new URL('.', import.meta.url));
 // Sitemap (F-03, F-09, E6-03). Every page of a thin tracker is left out — the
 // same index makes BaseLayout.astro mark those pages noindex — and each URL
 // gets lastmod from the latest event it shows plus xhtml:link alternates for
-// the routes that exist in every locale. The index is built lazily, on the
-// first URL, so loading this config (dev server, astro sync) reads no data.
+// the routes that exist in every locale. Entity pages (ontology ON-10) exist
+// only for entities over the SEO guard; the index lists them, so an
+// /entity/{id}/ URL it does not know never enters the sitemap, and each one
+// gets the newest event it shows as lastmod and an en/es/x-default set.
+// The index is built lazily, on the first URL, so loading this config (dev
+// server, astro sync) reads no data.
 // serializeSitemapItem never throws: the integration answers a throwing
 // serialize by writing no sitemap at all while the build stays green.
 const buildNow = new Date();
