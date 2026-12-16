@@ -20,9 +20,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The legacy breaking brief. Since the video formats (video-formats.yml,
+  # docs/proposals/video-formats.md) it runs only while the repo variable
+  # VIDEO_FORMAT is `legacy` — the rollback switch; unset, the brief and deep
+  # dive formats publish instead. The progress job below is unchanged.
   video:
     runs-on: ubuntu-latest
-    if: github.event_name != 'push'
+    if: github.event_name != 'push' && vars.VIDEO_FORMAT == 'legacy'
     timeout-minutes: 40
     steps:
       # `ref: main`, not the default github.sha: a GitHub re-run reuses the

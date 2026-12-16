@@ -10,7 +10,8 @@
 # root vitest `include` is src/, tests/ and scripts/ only. mcp has no tests.
 #
 # Path-filtered because it is two more npm installs. src/lib is in the filter
-# because video/src/data/fetch-breaking.ts imports from it.
+# because video/src/data/fetch-breaking.ts imports from it, and the two
+# scripts/lib modules because video/src/formats does (judge, photos).
 name: Subpackage types and tests
 
 on:
@@ -19,6 +20,8 @@ on:
       - 'video/**'
       - 'mcp/**'
       - 'src/lib/**'
+      - 'scripts/lib/social-judge.ts'
+      - 'scripts/lib/image-probe.ts'
       - '.github/workflows/subpackage-types.yml'
   push:
     branches: [main]
@@ -26,6 +29,8 @@ on:
       - 'video/**'
       - 'mcp/**'
       - 'src/lib/**'
+      - 'scripts/lib/social-judge.ts'
+      - 'scripts/lib/image-probe.ts'
       - '.github/workflows/subpackage-types.yml'
   workflow_dispatch:
 

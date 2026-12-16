@@ -1,5 +1,5 @@
 .PHONY: help dev build preview test \
-        video video-install video-render video-render-progress video-fetch \
+        video video-formats video-install video-render video-render-progress video-fetch \
         backfill-media backfill-wikimedia backfill-wikimedia-videos \
         update-data audit measure clean
 
@@ -19,6 +19,7 @@ help:
 	@echo "  Video — Remotion Studio (interactive timeline editor):"
 	@echo "    make video                   Open Remotion Studio (timeline + preview)"
 	@echo "    make video-prep              Refresh real news + thumbnails for Studio preview"
+	@echo "    make video-formats           Open Studio on the new formats (Brief, DeepDive)"
 	@echo "    make video-install           Install video deps (with --legacy-peer-deps)"
 	@echo "    make video-render            Render daily breaking video → video/output/"
 	@echo "    make video-render-progress   Render daily progress video"
@@ -66,6 +67,11 @@ video: video-install-if-needed
 	@echo "→ Opening Remotion Studio at http://localhost:3000"
 	@echo "  Use ←/→ to step frames, Space to play, edit components for hot reload."
 	cd video && npm run dev
+
+# The production formats (video/src/formats, docs/proposals/video-formats.md).
+# Default props are the fixtures; open output/formats/plan.json for a real plan.
+video-formats: video-install-if-needed
+	cd video && npx remotion studio src/formats/index.ts
 
 # Auto-install only if node_modules is missing — keeps `make video` fast on subsequent runs
 video-install-if-needed:

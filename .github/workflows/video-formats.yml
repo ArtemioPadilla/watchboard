@@ -1,0 +1,380 @@
+name: Video formats (brief + deep dive)
+
+# The two video formats in video/src/formats (docs/proposals/video-formats.md):
+#
+#   - brief: every day, up to three of the last two days' verified events,
+#     one per tracker, each on a map with its source and tier (~35-45 s);
+#   - deepdive: Mondays, Wednesdays and Fridays, one tracker's story
+#     explained in scenes — where, how it got here, the numbers, what is not
+#     known, what comes next (~60-90 s).
+#
+# Zero cost: the narration is Kokoro-82M on the runner's CPU (Apache-2.0),
+# the maps are Natural Earth (public domain), the script is one short
+# claude-code-action turn on the Max subscription. A rules judge
+# (src/formats/judge.ts) checks every figure and id the model writes against
+# the tracker data; a brief story that fails uses its deterministic version,
+# a deep dive whose hook, caveat or map scenes fail is not published.
+#
+# The legacy breaking brief (daily-video.yml, job `video`) runs only while the
+# repo variable VIDEO_FORMAT is `legacy`; this workflow publishes unless it is.
+# The progress brief (daily-video.yml, job `video-progress`) is unchanged.
+# English channels only: the Spanish cut waits for the separate Spanish
+# channels (docs/runbooks/secrets-and-variables.md, Canales en español).
+
+on:
+  schedule:
+    # 01:17 UTC: after the nightly data commits of the previous day settle.
+    # GitHub starts scheduled runs late; the plan uses the run's UTC date.
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+    inputs:
+      format:
+        description: 'brief, deepdive, or auto (brief daily + deep dive Mon/Wed/Fri)'
+        type: choice
+        options: [auto, brief, deepdive]
+        default: auto
+      slug:
+        description: 'Deep dive only: this tracker instead of the ranked choice (still has to qualify)'
+        type: string
+        default: ''
+      dry_run:
+        description: 'Render and upload the videos as artifacts, post nothing, commit nothing'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  # claude-code-action exchanges the OIDC token for its credential.
+  id-token: write
+
+# Shared with the other state-committing workflows so their pushes to main
+# never race; never cancelled (a cancelled run can leave a post unrecorded).
+concurrency:
+  group: main-commits
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      formats: ${{ steps.which.outputs.formats }}
+      publish: ${{ steps.which.outputs.publish }}
+    steps:
+      - name: Which formats run, and whether they publish
+        id: which
+        env:
+          INPUT_FORMAT: ${{ inputs.format }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          EVENT: ${{ github.event_name }}
+          VIDEO_FORMAT: ${{ vars.VIDEO_FORMAT }}
+        run: |
+          fmt="${INPUT_FORMAT:-auto}"
+          dow=$(date -u +%u)   # 1 = Monday
+          case "$fmt" in
+            brief) formats='["brief"]' ;;
+            deepdive) formats='["deepdive"]' ;;
+            *)
+              if [ "$dow" = "1" ] || [ "$dow" = "3" ] || [ "$dow" = "5" ]; then
+                formats='["brief","deepdive"]'
+              else
+                formats='["brief"]'
+              fi ;;
+          esac
+          publish=true
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$DRY_RUN" != "false" ]; then publish=false; fi
+          if [ "$VIDEO_FORMAT" = "legacy" ]; then
+            publish=false
+            echo "::notice::VIDEO_FORMAT=legacy — the legacy brief publishes; these formats render as artifacts only"
+          fi
+          echo "formats=$formats" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+          echo "formats: $formats · publish: $publish"
+
+  video:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      # One at a time: both append to video/state/daily-log.json.
+      max-parallel: 1
+      matrix:
+        format: ${{ fromJSON(needs.setup.outputs.formats) }}
+    env:
+      FORMAT: ${{ matrix.format }}
+      PUBLISH: ${{ needs.setup.outputs.publish }}
+      # The post scripts' record and caption kind for this format.
+      VIDEO_TYPE: ${{ matrix.format == 'deepdive' && 'deepdive' || 'conflict' }}
+      CAPTION_KIND: ${{ matrix.format == 'deepdive' && 'deepdive' || 'breaking' }}
+      RECORD_PREFIX: ${{ matrix.format == 'deepdive' && 'video-post-deepdive-' || 'video-post-' }}
+      NE_DIR: ${{ github.workspace }}/.cache/natural-earth
+      KOKORO_DIR: ${{ github.workspace }}/.cache/kokoro
+    steps:
+      # `ref: main`, not github.sha: a re-run must see the post record an
+      # earlier attempt pushed, or it would post again.
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Run date
+        id: date
+        run: echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            video/package-lock.json
+
+      # The formats import the root's src/lib (gazetteer, tiers, media rules)
+      # and scripts/lib (the social judge's figure check, the captions).
+      - name: Install dependencies
+        run: |
+          npm ci
+          (cd video && npm ci --legacy-peer-deps)
+
+      - name: Plan (selection and context)
+        id: plan
+        env:
+          SLUG: ${{ inputs.slug }}
+          DATE: ${{ steps.date.outputs.date }}
+        run: |
+          rc=0
+          if [ "$FORMAT" = "deepdive" ] && [ -n "$SLUG" ]; then
+            (cd video && npx tsx src/formats/cli.ts plan --format "$FORMAT" --date "$DATE" --slug "$SLUG") || rc=$?
+          else
+            (cd video && npx tsx src/formats/cli.ts plan --format "$FORMAT" --date "$DATE") || rc=$?
+          fi
+          if [ -f video/output/formats/selection.md ]; then cat video/output/formats/selection.md >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ "$rc" -eq 78 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::No ${FORMAT} today — nothing qualifies (see the selection above)"
+            exit 0
+          fi
+          [ "$rc" -eq 0 ] || exit "$rc"
+          bash scripts/ci/set-output-file.sh rules video/output/formats/prompt.txt
+
+      # A skipped day is green, which is right once and wrong for a week: on
+      # the third skipped brief in a row (then weekly) one line goes to the
+      # PRIVATE ops chat. The streak is read from the post records on main
+      # (video-post-<date>.json, shared with the legacy brief).
+      - name: Alert when the brief keeps being skipped
+        if: steps.plan.outputs.skip == 'true' && matrix.format == 'brief' && env.PUBLISH == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          DATE: ${{ steps.date.outputs.date }}
+        run: |
+          MSG=$(cd video && npx tsx src/skip-streak.ts --kind breaking --date "$DATE") || MSG=""
+          if [ -n "$MSG" ]; then
+            echo "::warning::${MSG}"
+            bash scripts/ci/ops-alert.sh "$MSG"
+          fi
+
+      # The model writes text and ids only (no coordinate, date on screen or
+      # KPI value): it reads the context and writes script.json. Read,Write
+      # only, one short session. continue-on-error: a missing or bad script
+      # is the judge's to handle (deterministic brief, rejected deep dive).
+      - name: Write the script (Claude)
+        id: script
+        if: steps.plan.outputs.skip != 'true'
+        continue-on-error: true
+        timeout-minutes: 12
+        uses: anthropics/claude-code-action@v1
+        with:
+          allowed_bots: "github-actions[bot]"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
+          claude_args: "--max-turns 6 --allowedTools Read,Write --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
+          prompt: |
+            Write today's script for a Watchboard video. Work alone: no sub-agents or background tasks, and read no file other than the context file named below.
+
+            ${{ steps.plan.outputs.rules }}
+
+      - name: Judge the script
+        id: judge
+        if: steps.plan.outputs.skip != 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          SCRIPT_OUTCOME: ${{ steps.script.outcome }}
+        run: |
+          rc=0
+          (cd video && npx tsx src/formats/cli.ts judge) || rc=$?
+          if [ -f video/output/formats/judge.md ]; then cat video/output/formats/judge.md >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ "$rc" -ne 0 ]; then
+            # Only the deep dive can be rejected. Not a failure of the
+            # pipeline, but not silence either: one line to the private chat.
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::The ${FORMAT} script was rejected by the judge (script step: ${SCRIPT_OUTCOME}) — nothing is published"
+            bash scripts/ci/ops-alert.sh "🎬 The ${FORMAT} video was not made: the judge rejected the script (see the run's summary)."
+          fi
+
+      - name: Restore pinned maps and voice model
+        if: steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/natural-earth
+            .cache/kokoro
+          key: video-formats-assets-ne-v5.1.2-kokoro-v1.0
+
+      - name: Fetch pinned maps and voice model (sha256-checked)
+        if: steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
+        run: cd video && npx tsx src/formats/cli.ts fetch-assets --geo-dir "$NE_DIR" --kokoro-dir "$KOKORO_DIR"
+
+      - name: Maps and photos
+        if: steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
+        run: cd video && npx tsx src/formats/cli.ts assets --geo-dir "$NE_DIR"
+
+      - uses: actions/setup-python@v5
+        if: steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: video/src/formats/requirements-tts.txt
+
+      - name: Narration (Kokoro, on the runner)
+        if: steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
+        run: |
+          python -m pip install --quiet -r video/src/formats/requirements-tts.txt
+          cd video && KOKORO_PYTHON="$(command -v python)" npx tsx src/formats/cli.ts voice
+
+      - name: Render
+        if: steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
+        env:
+          DATE: ${{ steps.date.outputs.date }}
+        run: |
+          cd video
+          npx remotion browser ensure
+          RENDER_CONCURRENCY=100% npx tsx src/formats/cli.ts render --out "output/formats/${FORMAT}.mp4"
+          npx tsx src/formats/cli.ts finish --in "output/formats/${FORMAT}.mp4" --out "output/watchboard-${FORMAT}-${DATE}.mp4"
+          npx tsx src/formats/cli.ts publish-data --out output/formats/post-data.json
+          echo "VIDEO_FILE=video/output/watchboard-${FORMAT}-${DATE}.mp4" >> "$GITHUB_ENV"
+
+      - name: Upload the video and its working files
+        if: steps.plan.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ matrix.format }}-${{ github.run_id }}
+          path: |
+            video/output/watchboard-${{ matrix.format }}-*.mp4
+            video/output/formats/*.json
+            video/output/formats/*.md
+            video/output/formats/prompt.txt
+          retention-days: 30
+
+      - name: Caption
+        if: env.PUBLISH == 'true' && steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
+        env:
+          DATE: ${{ steps.date.outputs.date }}
+        run: |
+          npx tsx scripts/lib/video-caption.ts --kind "$CAPTION_KIND" \
+            --data video/output/formats/post-data.json --date "$DATE" \
+            --out /tmp/telegram-caption.txt \
+            || echo "::warning::Caption builder failed — the Telegram post falls back to its default caption"
+
+      # Exits 2 when an enabled platform did not get the video (record still
+      # saved, a re-run retries only the missing ones); the gate below turns
+      # the job red.
+      - name: Post to social media
+        id: social_post
+        if: env.PUBLISH == 'true' && steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          VIDEO_DATA_PATH: video/output/formats/post-data.json
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_PASSWORD: ${{ secrets.BLUESKY_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          # ops-alert.sh: PRIVATE ops chat only (refuses if equal to the channel).
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+        run: |
+          rc=0
+          npx tsx scripts/post-video-social.ts "$VIDEO_FILE" || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            bash scripts/ci/ops-alert.sh "⚠️ The ${FORMAT} video was not posted to every social platform (exit ${rc}) — see 'Post to social media'."
+            exit "$rc"
+          fi
+
+      # Exit 1 = rejected (nothing public); 2 = may be public — do not re-run.
+      - name: Post to Telegram
+        id: telegram
+        if: env.PUBLISH == 'true' && steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          DATE: ${{ steps.date.outputs.date }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHANNEL_ID" ]; then
+            echo "Telegram secrets not configured — skipping"
+            exit 0
+          fi
+          rc=0
+          npx tsx scripts/telegram-video-post.ts "$VIDEO_FILE" \
+            --record "public/_social/${RECORD_PREFIX}${DATE}.json" \
+            --caption-file /tmp/telegram-caption.txt || rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit $rc
+
+      - name: Commit the post record and the daily log
+        id: commit_state
+        if: env.PUBLISH == 'true' && steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          DATE: ${{ steps.date.outputs.date }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          (cd video && npx tsx src/formats/cli.ts log --video "../${VIDEO_FILE}" --run-id "$RUN_ID")
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          REC="public/_social/${RECORD_PREFIX}${DATE}.json"
+          [ -f "$REC" ] && git add "$REC"
+          git add video/state/daily-log.json
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git commit -m "chore(video): ${FORMAT} ${DATE} post record + daily log"
+          PUSH_STATE_DETAIL="The ${FORMAT} video is already posted — DO NOT re-run; commit by hand: ${REC}, video/state/daily-log.json" \
+            bash scripts/ci/push-state.sh "video-${FORMAT}-${DATE}" 5
+
+      - name: Fail the job if something did not go out
+        if: always()
+        env:
+          TELEGRAM_RC: ${{ steps.telegram.outputs.rc }}
+          SOCIAL: ${{ steps.social_post.outcome }}
+          TELEGRAM: ${{ steps.telegram.outcome }}
+          COMMIT: ${{ steps.commit_state.outcome }}
+        run: |
+          failed=0
+          if [ "$COMMIT" = "failure" ]; then
+            echo "::error::DO NOT RE-RUN — the post record or the daily log did not reach main (see 'Commit the post record and the daily log'); the video is already public."
+            failed=1
+          fi
+          if [ "$SOCIAL" = "failure" ]; then
+            echo "::error::The video did not reach every enabled social platform — see 'Post to social media'. Platforms in the post record are skipped on a re-run."
+            failed=1
+          fi
+          if [ "$TELEGRAM" = "failure" ]; then
+            failed=1
+            if [ "$TELEGRAM_RC" = "1" ]; then
+              echo "::error::Telegram rejected the video (4xx) — nothing was published there."
+            else
+              echo "::error::DO NOT RE-RUN — the Telegram step failed (exit '${TELEGRAM_RC}', not a rejection); the video may already be public there."
+            fi
+          fi
+          exit $failed

@@ -1,0 +1,126 @@
+{
+ "format": "brief",
+ "date": "2026-12-16",
+ "stories": [
+  {
+   "slug": "iran-conflict",
+   "tracker": "Iran Conflict",
+   "eventId": "rezaei-threatens-hit-any-location-used-for-us-attacks-2026-12-15",
+   "eventDate": "2026-12-15",
+   "headline": "Iran threatens any base used to attack it",
+   "highlight": "any base",
+   "context": "Iran also says eight tankers hit mines in the Strait of Hormuz",
+   "say": "A senior Iranian security official threatened to strike any location the US and Israel use to attack Iran. No target was named, according to Al Jazeera.",
+   "place": {
+    "name": "Iran",
+    "lon": 48.67,
+    "lat": 31.32
+   },
+   "focus": [
+    "Iran"
+   ],
+   "cam": {
+    "lon": 52.652,
+    "lat": 29.895,
+    "scale": 4096
+   },
+   "arcs": [
+    {
+     "from": {
+      "name": "Iran",
+      "lon": 48.67,
+      "lat": 31.32
+     },
+     "to": {
+      "name": "Strait of Hormuz",
+      "lon": 56.45,
+      "lat": 26.4
+     },
+     "kind": "link"
+    }
+   ],
+   "source": {
+    "name": "Al Jazeera",
+    "tier": 2,
+    "url": "https://www.aljazeera.com/news/liveblog/2026/12/15/iran-war-live-rezaei-threatens-to-hit-any-location-used-for-us-attacks"
+   },
+   "caveat": "Single source"
+  },
+  {
+   "slug": "israel-palestine",
+   "tracker": "Israel-Palestine",
+   "eventId": "netanyahu-mobilises-supporters-against-eisenkot-government-dec-15-2026",
+   "eventDate": "2026-12-15",
+   "headline": "Netanyahu mobilises supporters against Eisenkot's new government after violent right-wing protests",
+   "say": "Netanyahu mobilises supporters against Eisenkot's new government after violent right-wing protests. Reported by Al Jazeera.",
+   "place": {
+    "name": "Israel",
+    "lon": 34.9,
+    "lat": 31
+   },
+   "focus": [
+    "Israel"
+   ],
+   "cam": {
+    "lon": 35.039,
+    "lat": 31.862,
+    "scale": 8535
+   },
+   "arcs": [],
+   "source": {
+    "name": "Al Jazeera",
+    "tier": 2,
+    "url": "https://www.aljazeera.com/news/2026/12/15/netanyahu-mobilises-supporters-against-israels-new-eisenkot"
+   },
+   "caveat": "Single source",
+   "fallback": true
+  },
+  {
+   "slug": "north-korea",
+   "tracker": "North Korea",
+   "eventId": "nk-revise-nuclear-posture-threats-2026-12-15",
+   "eventDate": "2026-12-15",
+   "headline": "North Korea says it will reset its nuclear posture",
+   "highlight": "nuclear posture",
+   "context": "A year-end party meeting is to propose new measures",
+   "say": "North Korea says it will reset its nuclear posture, citing threats from the US, South Korea and Japan. The statement comes from state media, relayed by France 24.",
+   "place": {
+    "name": "North Korea",
+    "lon": 127.5,
+    "lat": 40.3
+   },
+   "focus": [
+    "North Korea"
+   ],
+   "cam": {
+    "lon": 127.396,
+    "lat": 41.255,
+    "scale": 4561
+   },
+   "arcs": [],
+   "kpi": {
+    "id": "nuclear-warheads-estimated",
+    "label": "Estimated Nuclear Warheads",
+    "value": "~50",
+    "num": 50,
+    "prefix": "~",
+    "suffix": "",
+    "decimals": 0,
+    "asOf": "AUG 19",
+    "source": "SIPRI Yearbook 2025"
+   },
+   "source": {
+    "name": "France 24",
+    "tier": 2,
+    "url": "https://www.france24.com/en/asia-pacific/20261215-north-korea-to-revise-nuclear-posture-over-threats-from-south-korea-and-japan"
+   },
+   "caveat": "Based on state media"
+  }
+ ],
+ "outro": {
+  "say": "That's the brief. Every story's timeline and sources are on watchboard dot dev.",
+  "trackers": 120
+ },
+ "geo": [],
+ "aiLabel": "AI-generated summary from cited sources · synthetic voice"
+}

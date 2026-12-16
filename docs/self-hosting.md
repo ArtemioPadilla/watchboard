@@ -119,6 +119,9 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `GITHUB_STEP_SUMMARY` | CI scripts, video render | `scripts/check-data-freshness.ts`, `scripts/check-media-fingerprints.ts`, `scripts/check-video-destinations.ts`, `scripts/ci/kv-newsletter-audit.ts`, `scripts/ci/prune-candidates.ts`, `scripts/ci/publish-alerts.ts`, `scripts/decider-shadow.ts`, `scripts/decider/prefilter.ts`, `scripts/kpi-refresh-check.ts`, `scripts/kpi-refresh-pick.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/newsletter/send.ts`, `scripts/notify-social-proposals.ts`, `scripts/pin-intro.ts`, `scripts/self-review-file.ts`, `scripts/self-review-notify.ts`, `scripts/story-queue.ts`, `scripts/translate/cli.ts`, `scripts/translation-run.ts`, `video/src/resolve-cut.ts` |
 | `GITHUB_TOKEN` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts`, `scripts/tally-tracker-votes.ts` |
 | `GRADUATES_OUT` | CI scripts | `scripts/tally-tracker-votes.ts` |
+| `KOKORO_PYTHON` | video render | `video/src/formats/cli.ts` |
+| `KOKORO_SPEED` | video render | `video/src/formats/cli.ts` |
+| `KOKORO_VOICE` | video render | `video/src/formats/cli.ts` |
 | `KPI_REFRESH_TRACKERS` | CI scripts | `scripts/kpi-refresh-pick.ts` |
 | `MAX_BACKFILL_GAPS` | CI scripts | `scripts/backfill-gaps.ts` |
 | `META_FB_PAGE_ID` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/meta-publish.ts` |
@@ -127,6 +130,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `META_PAGE_ACCESS_TOKEN` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/meta-publish.ts` |
 | `META_VIDEO_URL` | CI scripts | `scripts/lib/meta-publish.ts` |
 | `NAME` | video render | `video/render.ts` |
+| `NATURAL_EARTH_DIR` | video render | `video/src/formats/cli.ts` |
 | `NEWSLETTER_FROM` | CI scripts | `scripts/newsletter/send.ts` |
 | `NEWSLETTER_POSTAL_ADDRESS` | CI scripts | `scripts/newsletter/build.ts`, `scripts/newsletter/send.ts` |
 | `NIGHTLY_STRUCTURED_OUTPUT` | CI scripts | `scripts/nightly-run-report.ts` |
@@ -139,6 +143,8 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `PUBLIC_POSTHOG_HOST` | site build | `src/layouts/BaseLayout.astro` |
 | `PUBLIC_POSTHOG_KEY` | site build | `src/layouts/BaseLayout.astro` |
 | `RADIO_TOWERS_ACCEPT_DROP` | CI scripts | `scripts/geo/refresh-layers.ts` |
+| `REMOTION_BROWSER_EXECUTABLE` | video render | `video/src/formats/cli.ts` |
+| `RENDER_CONCURRENCY` | video render | `video/src/formats/cli.ts` |
 | `RESEND_API_KEY` | CI scripts | `scripts/newsletter/send.ts` |
 | `REVIEW_WINDOW_MAX_DAYS` | CI scripts | `scripts/generate-review-manifest.ts` |
 | `SCHEDULER_HEALTH_URL` | CI scripts | `scripts/metrics/delivery-canary.ts` |
@@ -160,6 +166,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `TRIAGE_MODEL` | CI scripts | `scripts/record-heavy-triage.ts` |
 | `UPDATE_SECTIONS` | CI scripts | `scripts/update-data.ts` |
 | `VIDEO_CUT` | CI scripts, video render | `scripts/narrate-elevenlabs.ts`, `video/render.ts`, `video/src/resolve-cut.ts` |
+| `VIDEO_DATA_PATH` | CI scripts | `scripts/post-video-social.ts` |
 | `VIDEO_MODE` | video render | `video/render.ts`, `video/src/data/fetch-breaking.ts` |
 | `VIDEO_TYPE` | CI scripts | `scripts/post-video-social.ts` |
 | `WATCHBOARD_ROOT` | MCP server | `mcp/server.ts` |
