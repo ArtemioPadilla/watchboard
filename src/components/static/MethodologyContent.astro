@@ -65,7 +65,9 @@ const es = locale === 'es';
     {es ? (
       <p>
         Un script lee feeds RSS, Bluesky y canales de Telegram y puntúa cada titular comparando sus palabras con las
-        palabras clave de cada tracker, ponderadas por el tier de la fuente. No interviene ningún modelo de lenguaje
+        palabras clave de cada tracker, ponderadas por el tier de la fuente. También cuentan, en cuatro idiomas, los nombres de
+        las personas, grupos y lugares que más aparecen en los eventos de cada tracker; si el titular nombra a uno que siguen
+        varios trackers, pasa a la cola de cada uno, pero la alerta sale una sola vez. No interviene ningún modelo de lenguaje
         ni ninguna persona. Con puntuación ≥ {n.lightScanHigh} (y un mínimo de contenido) el titular puede salir como
         <strong>alerta automática sin verificar</strong> en Telegram y Bluesky, pero solo si lo publica una fuente de
         tier ≤ {n.publicAlertMaxTier} o al menos {n.corroborationMinSources} medios independientes de tier ≤ {n.corroborationMaxTier},
@@ -84,7 +86,9 @@ const es = locale === 'es';
     ) : (
       <p>
         A script reads RSS feeds, Bluesky and Telegram channels and scores each headline by matching its words against
-        each tracker's keywords, weighted by the source's tier. No language model and no person is involved. At a
+        each tracker's keywords, weighted by the source's tier. The names of the people, groups and places a tracker's
+        own events mention most also count, in four languages; when a headline names one that several trackers follow,
+        it is queued for each of them, but the alert goes out once. No language model and no person is involved. At a
         score ≥ {n.lightScanHigh} (and a minimum of substance) the headline may go out as an
         <strong>unverified automated alert</strong> on Telegram and Bluesky, but only when a tier ≤ {n.publicAlertMaxTier}
         source published it or at least {n.corroborationMinSources} independent outlets of tier ≤ {n.corroborationMaxTier} did,

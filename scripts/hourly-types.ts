@@ -91,6 +91,12 @@ export interface Candidate {
   sourceTier?: 1 | 2 | 3;
   /** ISO 639-1 language code from the source feed (informational; matching is language-agnostic). */
   language?: 'en' | 'es' | 'fr' | 'pt' | 'ar' | 'zh' | 'ja' | 'hi';
+  /**
+   * Other active trackers the light scan queued this candidate for, besides
+   * `matchedTracker`: they follow an entity the headline names (ontology
+   * ON-11, scripts/lib/entity-anchors.ts). Absent when there are none.
+   */
+  alsoTrackers?: string[];
 }
 
 export interface TriageResult {

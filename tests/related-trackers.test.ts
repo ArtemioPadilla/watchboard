@@ -19,7 +19,8 @@ import {
   type RelatedAudit,
   type TrackerFacts,
 } from '../scripts/lib/related-trackers';
-import { buildSiblingBrief, type RawTrackerConfig } from '../scripts/generate-sibling-brief';
+import { buildSiblingBrief, MAX_GRAPH_SIBLINGS, type RawTrackerConfig } from '../scripts/generate-sibling-brief';
+import { buildGraph, type GraphInput } from '../src/lib/ontology/graph';
 import { relatedLinks } from '../src/lib/related-links';
 import { TrackerConfigSchema, type RelatedTracker, type TrackerConfig } from '../src/lib/tracker-config';
 
@@ -293,6 +294,73 @@ describe('sibling brief', () => {
       ['b', { ai: { searchContext: ctx } }],
     ]));
     expect(brief.a.relatedSlugs).toEqual(['b']);
+  });
+});
+
+describe('sibling brief from the ontology graph (ON-11)', () => {
+  // me links to `weak` (1 shared article) and `strong` (9) in that order;
+  // `twin` has no link but tells two happenings with me; `alike` shares three
+  // focus entities; `manualFar` and `manualNear` are ai.relatedTrackers, the
+  // second sharing one focus entity (too little for the graph list, enough to
+  // go first among the manual ones); `draft` would qualify but is a draft.
+  const slugs = ['me', 'weak', 'strong', 'twin', 'alike', 'manualFar', 'manualNear', 'draft'];
+  const configs = new Map<string, RawTrackerConfig>(slugs.map((s) => [s, { name: s }]));
+  configs.get('me')!.related = [{ slug: 'weak', relation: 'context' }, { slug: 'strong', relation: 'parallel' }];
+  configs.get('me')!.ai = { relatedTrackers: ['manualFar', 'manualNear', 'ghost'] };
+  configs.get('draft')!.status = 'draft';
+  const ev = (n: number, ids: string[]) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`e${i}`, { entities: ids }]));
+  const ents = ['QA', 'QB', 'QC'];
+  const hp = (id: string, a: string, b: string) => ({
+    id, date: '2026-12-01', title: id,
+    members: [a, b].map((t) => ({ tracker: t, event: id, date: '2026-12-01', title: id })),
+  });
+  const input: GraphInput = {
+    trackers: slugs.map((slug) => ({
+      slug, name: slug, status: slug === 'draft' ? 'draft' : 'active',
+      related: slug === 'me' ? configs.get('me')!.related as { slug: string; relation: string }[] : [],
+    })),
+    topics: [],
+    entities: ents.map((id) => ({ id, kind: 'person', labels: { en: `Person ${id}` } })),
+    eventEntities: { me: ev(5, ents), alike: ev(5, ents), manualNear: ev(5, ['QA']), draft: ev(5, ents) },
+    happenings: [hp('hp_1', 'me', 'twin'), hp('hp_2', 'me', 'twin'), hp('hp_4', 'me', 'draft')],
+    relatedEvidence: [{ a: 'me', b: 'weak', shared: 1 }, { a: 'me', b: 'strong', shared: 9 }],
+  };
+  const brief = buildSiblingBrief(configs, buildGraph(input));
+
+  it('ranks typed links by evidence, then graph siblings, then manual (evidence first), and drops drafts and unknown slugs', () => {
+    expect(brief.me.relatedSlugs).toEqual(['strong', 'weak', 'twin', 'alike', 'manualNear', 'manualFar']);
+    expect(brief.me.relations).toEqual({ strong: 'parallel', weak: 'context' });
+    expect(brief.draft).toBeUndefined();
+  });
+
+  it('carries the evidence each sibling was picked on', () => {
+    expect(brief.me.evidence).toEqual({
+      strong: { via: 'related', sharedArticles: 9 },
+      weak: { via: 'related', sharedArticles: 1 },
+      twin: { via: 'graph', sharedHappenings: 2 },
+      alike: { via: 'graph', sharedEntities: ['Person QA', 'Person QB', 'Person QC'] },
+      manualNear: { via: 'manual', sharedEntities: ['Person QA'] },
+      manualFar: { via: 'manual' },
+    });
+  });
+
+  it('keeps the shape the nightly prompt reads, and the old order without a graph', () => {
+    const plain = buildSiblingBrief(configs);
+    expect(plain.me.relatedSlugs).toEqual(['weak', 'strong', 'manualFar', 'manualNear']);
+    for (const b of [brief, plain]) expect(Object.keys(b.me).sort()).toEqual(['evidence', 'relatedSlugs', 'relations', 'topic']);
+  });
+
+  it(`adds at most ${MAX_GRAPH_SIBLINGS} graph siblings`, () => {
+    const many = ['n1', 'n2', 'n3', 'n4', 'n5', 'n6'];
+    const cfg = new Map<string, RawTrackerConfig>(['hub', ...many].map((s) => [s, { name: s }]));
+    const g = buildGraph({
+      ...input,
+      trackers: ['hub', ...many].map((slug) => ({ slug, name: slug, status: 'active' })),
+      eventEntities: {},
+      happenings: many.map((m, i) => hp(`hp_${i}`, 'hub', m)),
+      relatedEvidence: [],
+    });
+    expect(buildSiblingBrief(cfg, g).hub.relatedSlugs).toHaveLength(MAX_GRAPH_SIBLINGS);
   });
 });
 

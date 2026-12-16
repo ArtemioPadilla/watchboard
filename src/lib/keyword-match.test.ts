@@ -220,3 +220,84 @@ describe('hasSubstance with anchors', () => {
   });
 });
 
+
+describe('entity anchors (ontology ON-11)', () => {
+  // Three trackers that follow the Houthis (QH), one that also follows a
+  // market index (QN), and a bystander. Keywords are kept apart from the
+  // entity names so each rule is visible.
+  const trackers = [
+    { slug: 'yemen-conflict', keywords: ['Sanaa', 'Taiz'], focusEntities: ['QH'] },
+    { slug: 'saudi-arabia', keywords: ['Aramco', 'Jeddah'], focusEntities: ['QH'] },
+    { slug: 'mecca-defense-pact', keywords: ['pact', 'signatories'], focusEntities: ['QH'] },
+    { slug: 'global-recession-risk', keywords: ['recession', 'stocks', 'tech'], focusEntities: ['QN'] },
+    { slug: 'bystander', keywords: ['hedgehog'] },
+  ];
+  const idx = buildKeywordIndices(trackers);
+  const houthis = [{ id: 'QH', surface: 'Houthis' }];
+
+  it('without title entities the score is what it was', () => {
+    const plain = buildKeywordIndices(trackers.map(({ focusEntities: _, ...t }) => t));
+    const c = mkCandidate('Houthis strike oil tanker near Taiz');
+    for (const slug of trackers.map((t) => t.slug)) {
+      expect(scoreCandidateDetailed(c, idx.get(slug)!, idx), slug).toEqual(scoreCandidateDetailed(c, plain.get(slug)!, plain));
+    }
+  });
+
+  it('an entity anchor plus an event word is substance; the entity is reported', () => {
+    const d = scoreCandidateDetailed(mkCandidate('Houthis claim drone attack'), idx.get('saudi-arabia')!, idx, houthis);
+    expect(d).toMatchObject({ anchorHits: 1, looseHits: 1, entities: ['QH'], event: true });
+    expect(hasSubstance(d)).toBe(true);
+  });
+
+  it('a loose entity anchor with one plain word is not substance; with a second name it is', () => {
+    const nasdaq = [{ id: 'QN', surface: 'Nasdaq' }];
+    const d = scoreCandidateDetailed(mkCandidate('Nasdaq rallies in tech turnaround'), idx.get('global-recession-risk')!, idx, nasdaq);
+    expect(d).toMatchObject({ anchorHits: 1, looseHits: 1, specificHits: 1 });
+    expect(hasSubstance(d)).toBe(false);
+    expect(hasSubstance({ ...d, looseHits: 0 })).toBe(true);
+  });
+
+  it('an entity whose words the tags already count as specific adds nothing', () => {
+    const own = buildKeywordIndex({ slug: 'north-korea', keywords: ['Kim Jong Un'], focusEntities: ['QK'] });
+    const c = mkCandidate('Kim Jong Un to visit China');
+    const d = scoreCandidateDetailed(c, own, undefined, [{ id: 'QK', surface: 'Kim Jong Un' }]);
+    expect(d).toMatchObject({ specificHits: 2, anchorHits: 0, entities: ['QK'] });
+    expect(d.score).toBe(scoreCandidateDetailed(c, own).score);
+  });
+
+  it('an entity a slug anchor already named adds nothing ("Gaza City" for gaza-war)', () => {
+    const g = buildKeywordIndex({ slug: 'gaza-war', keywords: ['ceasefire'], focusEntities: ['QG'] });
+    const d = scoreCandidateDetailed(mkCandidate('Strikes hit Gaza City overnight'), g, undefined, [{ id: 'QG', surface: 'Gaza City' }]);
+    expect(d).toMatchObject({ anchorHits: 1, entities: ['QG'] });
+  });
+
+  it('a third name counts: two slug words and an entity saturate the match', () => {
+    const s = buildKeywordIndex({ slug: 'saudi-arabia', keywords: [], focusEntities: ['QH'] });
+    const c = mkCandidate('Saudi Arabia says Iran arms Houthis');
+    const without = scoreCandidateDetailed(c, s);
+    const withEntity = scoreCandidateDetailed(c, s, undefined, houthis);
+    expect(without.anchorHits).toBe(2);
+    expect(withEntity.anchorHits).toBe(3);
+    expect(withEntity.score).toBeGreaterThan(without.score);
+  });
+
+  it('routes to one best tracker and queues the others that follow the entity', () => {
+    const r = routeCandidate(mkCandidate('Houthis strike Aramco facility in Jeddah, killing two'), idx, houthis);
+    expect(r.decision).toBe('alert');
+    expect(r.tracker).toBe('saudi-arabia');
+    expect(r.alsoTrackers).toEqual(['yemen-conflict', 'mecca-defense-pact']);
+    expect(r.alsoTrackers).not.toContain('bystander');
+  });
+
+  it('a discard reaches nobody, and no entities means no extra trackers', () => {
+    expect(routeCandidate(mkCandidate('Houthis'), idx, houthis)).toMatchObject({ decision: 'discard', alsoTrackers: [] });
+    const r = routeCandidate(mkCandidate('Houthis strike Aramco facility in Jeddah, killing two'), idx);
+    expect(r.alsoTrackers).toEqual([]);
+  });
+
+  it('an entity only the best tracker follows adds no extra tracker', () => {
+    const r = routeCandidate(mkCandidate('Nasdaq crash wipes out tech stocks'), idx, [{ id: 'QN', surface: 'Nasdaq' }]);
+    expect(r.tracker).toBe('global-recession-risk');
+    expect(r.alsoTrackers).toEqual([]);
+  });
+});

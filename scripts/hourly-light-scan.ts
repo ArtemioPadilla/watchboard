@@ -32,6 +32,7 @@ import { join } from 'path';
 import { XMLParser } from 'fast-xml-parser';
 import {
   type Candidate,
+  type PendingCandidates,
   type TriageLogEntry,
   type HourlyState,
   type AlertedEntry,
@@ -52,13 +53,14 @@ import {
   formatSkips,
   SOURCE_FETCH_TIMEOUT_MS,
 } from './hourly-types.js';
-import { buildKeywordIndices, scoreCandidateDetailed, hasSubstance as hasSubstanceFor, HIGH_THRESHOLD, MODERATE_THRESHOLD } from '../src/lib/keyword-match.js';
+import { buildKeywordIndices, routeCandidate, hasSubstance as hasSubstanceFor, HIGH_THRESHOLD, MODERATE_THRESHOLD, type RouteResult } from '../src/lib/keyword-match.js';
 import { pollRealtimeSources } from '../src/lib/realtime-sources.js';
 import { appendTriageEntries, readTriageLog } from '../src/lib/triage-log.js';
 import { buildAlertsFile } from '../src/lib/alerts-file.js';
 import { parseGdacsRss, buildGdacsFile, gdacsToCandidates, GDACS_RSS_URL } from './lib/gdacs.js';
 import { loadAllTrackers } from './lib/load-trackers-node.js';
 import { refreshGazetteerFile } from './lib/gazetteer-node.js';
+import { loadEntityAnchors } from './lib/entity-anchors-node.js';
 import { collectRecentEventUrls } from './lib/event-urls-node.js';
 import { geoparse } from '../src/lib/gazetteer.js';
 import {
@@ -797,6 +799,40 @@ async function pollGdacs(): Promise<Candidate[]> {
   }
 }
 
+/**
+ * Queue a routed candidate for the heavy scan (ontology ON-11): one entry
+ * per story, its URL once, under the best tracker (`matchedTracker`) and
+ * naming in `alsoTrackers` the other trackers that follow an entity the
+ * headline names. The public alert, its cooldown and dedupe stay with the
+ * best tracker alone, so one story is still one alert. Returns whether the
+ * entry was added (false when the URL was already queued).
+ */
+export function queueRouted(
+  pending: PendingCandidates,
+  pendingUrls: Set<string>,
+  cand: Candidate,
+  route: Pick<RouteResult, 'tracker' | 'alsoTrackers' | 'detail'>,
+  now: Date = new Date(),
+): boolean {
+  cand.matchedTracker = route.tracker;
+  if (route.alsoTrackers.length) cand.alsoTrackers = [...route.alsoTrackers];
+  else delete cand.alsoTrackers;
+  if (pendingUrls.has(cand.url)) return false;
+  pending.entries.push({ candidate: cand, score: route.detail.score, recordedAt: now.toISOString() });
+  pendingUrls.add(cand.url);
+  return true;
+}
+
+/** The audit log's note on the extra trackers: "; also queued for saudi-arabia, mecca-defense-pact (Houthis)". */
+export function alsoQueuedNote(
+  route: Pick<RouteResult, 'alsoTrackers' | 'detail'>,
+  labels: ReadonlyMap<string, string> = new Map(),
+): string {
+  if (!route.alsoTrackers.length) return '';
+  const names = (route.detail.entities ?? []).map((id) => labels.get(id) ?? id);
+  return `; also queued for ${route.alsoTrackers.join(', ')}${names.length ? ` (${names.join(', ')})` : ''}`;
+}
+
 async function main() {
   const state = loadState();
   const seenUrls = new Set(state.seen.map((s) => s.url));
@@ -864,6 +900,11 @@ async function main() {
   const trackers = allTrackers.filter((t) => t.status === 'active');
   if (trackers.length === 0) { console.log('[light-scan] no active trackers'); return; }
 
+  // Entity anchors (ontology ON-11): each tracker's focus entities from
+  // ontology/, rebuilt every scan like the gazetteer. Missing ontology files
+  // give none, with a warning, and routing falls back to keywords alone.
+  const anchors = loadEntityAnchors(allTrackers);
+  console.log(`[light-scan] entity anchors: ${[...anchors.bySlug.values()].reduce((n, ids) => n + ids.length, 0)} on ${anchors.bySlug.size} trackers (${anchors.ms} ms)`);
   // Build keyword indices corpus-aware so common tokens (e.g. "history",
   // "war", "2025", "tracker") that appear across many trackers are stripped
   // — they generate false positives on unrelated headlines.
@@ -876,10 +917,10 @@ async function main() {
         ...(t.name ? [t.name] : []),
       ],
       searchContext: t.ai?.searchContext,
+      focusEntities: anchors.bySlug.get(t.slug),
     },
   }));
   const indexMap = buildKeywordIndices(inputs.map((i) => i.config));
-  const indexes = inputs.map((i) => ({ tracker: i.tracker, index: indexMap.get(i.tracker.slug)! }));
   // Gazetteer from our own map points (plan E6.H1): rebuilt every scan, it
   // is cheap and tracks whatever the nightly update added.
   const gazetteer = refreshGazetteerFile();
@@ -921,17 +962,14 @@ async function main() {
   const corroborationPool = [...fresh, ...pending.entries.map((e) => e.candidate)];
 
   for (const cand of fresh) {
-    let bestScore = 0;
-    let bestSlug = '';
-    let bestDetail = { specificHits: 0, commonHits: 0, phraseHits: 0 };
-    for (const { tracker, index } of indexes) {
-      const d = scoreCandidateDetailed(cand, index, indexMap);
-      if (d.score > bestScore) {
-        bestScore = d.score;
-        bestSlug = tracker.slug;
-        bestDetail = d;
-      }
-    }
+    // Best tracker by score (the first wins a tie, in the scan's tracker
+    // order), the decision, and the other trackers that follow an entity the
+    // headline names (ON-11): the same routeCandidate the labelled fixture
+    // in tests/scan-scoring.test.ts measures.
+    // (`routed`, not `route`: the alert branch below has its own channel `route`.)
+    const routed = routeCandidate(cand, indexMap, anchors.mentions(cand.title));
+    const bestScore = routed.detail.score;
+    const bestSlug = routed.tracker;
     // Geoparse once per candidate against the best tracker; GDACS georss
     // coordinates (already on the candidate) are kept as-is.
     if (!cand.geo) {
@@ -960,7 +998,8 @@ async function main() {
     // None of those 143 reached HIGH_THRESHOLD, so requiring substance to
     // route costs no alerts; it only stops the heavy scan's AI triage from
     // spending turns on noise.
-    const hasSubstance = hasSubstanceFor(bestDetail);
+    const hasSubstance = hasSubstanceFor(routed.detail);
+    const also = alsoQueuedNote(routed, anchors.labels);
 
     if (bestScore >= HIGH_THRESHOLD && bestSlug && hasSubstance) {
       cand.matchedTracker = bestSlug;
@@ -1048,32 +1087,23 @@ async function main() {
       // news posts to Telegram but the tracker's events file is never updated
       // (e.g. CJNG El Jardinero detention 2026-04-27 — detected 2× at 0.87,
       // posted to Telegram, but mencho-cjng/data/events/* unchanged).
-      if (!pendingUrls.has(cand.url)) {
-        pending.entries.push({ candidate: cand, score: bestScore, recordedAt: new Date().toISOString() });
-        pendingUrls.add(cand.url);
-        queued++;
-      }
+      if (queueRouted(pending, pendingUrls, cand, routed)) queued++;
       posted++;
       logEntries.push({
         timestamp: new Date().toISOString(), candidate: cand,
         decision: 'update',
-        reason: `light-scan ${note} + queued for heavy scan (score ${bestScore.toFixed(2)})`,
+        reason: `light-scan ${note} + queued for heavy scan (score ${bestScore.toFixed(2)})${also}`,
         confidence: bestScore, model: null, scanType: 'light',
         // The public send time, for the latency ledger. Absent when nothing
         // was sent (withheld, duplicate, capped, or rejected by Telegram).
         ...(alertedAt ? { alertedAt } : {}),
       });
     } else if (bestScore >= MODERATE_THRESHOLD && hasSubstance) {
-      cand.matchedTracker = bestSlug;
-      if (!pendingUrls.has(cand.url)) {
-        pending.entries.push({ candidate: cand, score: bestScore, recordedAt: new Date().toISOString() });
-        pendingUrls.add(cand.url);
-        queued++;
-      }
+      if (queueRouted(pending, pendingUrls, cand, routed)) queued++;
       deferred++;
       logEntries.push({
         timestamp: new Date().toISOString(), candidate: cand,
-        decision: 'defer', reason: `deferred to next heavy scan (score ${bestScore.toFixed(2)})`,
+        decision: 'defer', reason: `deferred to next heavy scan (score ${bestScore.toFixed(2)})${also}`,
         confidence: bestScore, model: null, scanType: 'light',
       });
     } else {

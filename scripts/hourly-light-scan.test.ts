@@ -5,8 +5,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
   alertAndRecord, postTelegram, postTelegramDetailed, sendOpsAlert, makeBlueskyPoster, buildPublicAlert, sameStoryPool,
-  loadAlertContext, fetchCardThumb, BSKY_BLOB_MAX_BYTES, alertRoute, alertLimits,
+  loadAlertContext, fetchCardThumb, BSKY_BLOB_MAX_BYTES, alertRoute, alertLimits, queueRouted, alsoQueuedNote,
 } from './hourly-light-scan';
+import { buildKeywordIndices, routeCandidate } from '../src/lib/keyword-match';
+import { topicKeyOf } from './lib/topic-key';
+import type { Candidate, PendingCandidates } from './hourly-types';
 
 const empty = () => ({ seen: [], alerted: [], telegramFailed: [] }) as never;
 const cand = {
@@ -631,5 +634,64 @@ describe('alert language routing: never across languages', () => {
     writeFileSync(join(t, 'translation-hashes.json'), JSON.stringify({ version: 2, locales: { es: { hashes: { 'kpis.json': hash } } } }));
     expect(loadAlertContext('mexico', title, undefined, { trackersDir: dir, now, lang: 'es' }))
       .toEqual({ kind: 'kpi', label: 'Aprobación presidencial', value: '68%', asOf: '2026-12-10', contested: false });
+  });
+});
+
+describe('entity routing (ontology ON-11): every focus tracker queued, one public alert per story', () => {
+  // Three trackers that follow the Houthis (catalog id QH), one that does not.
+  const followers = ['yemen-conflict', 'saudi-arabia', 'mecca-defense-pact'];
+  const indices = buildKeywordIndices([
+    { slug: 'yemen-conflict', keywords: ['Sanaa', 'Taiz'], focusEntities: ['QH'] },
+    { slug: 'saudi-arabia', keywords: ['Aramco', 'Jeddah'], focusEntities: ['QH'] },
+    { slug: 'mecca-defense-pact', keywords: ['pact', 'signatories'], focusEntities: ['QH'] },
+    { slug: 'gaza-war', keywords: ['Rafah'] },
+  ]);
+  const houthis = [{ id: 'QH', surface: 'Houthis' }];
+  const story = (title: string, url: string): Candidate => ({
+    title, url, source: 'reuters', timestamp: '2026-12-16T05:00:00Z', matchedTracker: null, feedOrigin: 'rss', sourceTier: 2,
+  });
+
+  it('queues the story once for all three followers and posts one alert, under the best tracker', async () => {
+    const cand = story('Houthis strike Aramco facility in Jeddah, killing two', 'https://www.reuters.com/a');
+    const route = routeCandidate(cand, indices, houthis);
+    expect(route.decision).toBe('alert');
+
+    const pending: PendingCandidates = { version: 1, entries: [] };
+    const urls = new Set<string>();
+    expect(queueRouted(pending, urls, cand, route, new Date('2026-12-16T05:01:00Z'))).toBe(true);
+    expect(queueRouted(pending, urls, cand, route)).toBe(false);
+    expect(pending.entries).toHaveLength(1);
+    const queued = pending.entries[0].candidate;
+    expect([queued.matchedTracker, ...(queued.alsoTrackers ?? [])].sort()).toEqual([...followers].sort());
+    expect(queued.alsoTrackers).not.toContain(route.tracker);
+    expect(alsoQueuedNote(route, new Map([['QH', 'Houthis']]))).toBe(`; also queued for ${route.alsoTrackers.join(', ')} (Houthis)`);
+
+    // The alert path gets one tracker: one post, one cooldown record.
+    const state = empty() as { alerted: { tracker: string; topicKey: string }[] };
+    const posts: string[] = [];
+    const alert = buildPublicAlert(cand, { score: route.detail.score, tracker: route.tracker, topicKey: topicKeyOf(cand.title) });
+    await alertAndRecord(state as never, alert, { post: async (t) => { posts.push(t); return 'sent'; }, save: () => {} });
+    expect(posts).toHaveLength(1);
+    expect(state.alerted.map((a) => a.tracker)).toEqual([route.tracker]);
+
+    // The same story from another outlet routes to the same tracker and is
+    // a repeat there: the cooldown key is still the story, not the fan-out.
+    const again = story('Houthi strike on Aramco facility in Jeddah kills two', 'https://www.bbc.com/b');
+    const r2 = routeCandidate(again, indices, houthis);
+    expect(r2.tracker).toBe(route.tracker);
+    expect(alertLimits(state.alerted as never, 'en', r2.tracker, topicKeyOf(again.title)).dupe).toBe(true);
+    for (const other of route.alsoTrackers) {
+      expect(state.alerted.some((a) => a.tracker === other)).toBe(false);
+    }
+  });
+
+  it('a candidate with no entity of several trackers is queued for its best tracker only', () => {
+    const cand = story('Israeli strikes hit Rafah crossing', 'https://www.reuters.com/c');
+    const route = routeCandidate(cand, indices, []);
+    const pending: PendingCandidates = { version: 1, entries: [] };
+    queueRouted(pending, new Set(), cand, route);
+    expect(pending.entries[0].candidate).toMatchObject({ matchedTracker: 'gaza-war' });
+    expect(pending.entries[0].candidate.alsoTrackers).toBeUndefined();
+    expect(alsoQueuedNote(route)).toBe('');
   });
 });
