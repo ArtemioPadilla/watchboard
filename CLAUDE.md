@@ -268,12 +268,13 @@ Three-phase matrix pipeline in `.github/workflows/update-data.yml`:
 - The prompt (rewritten in #533) works in steps: context (sibling brief, review manifest, the fixed tier table from `src/lib/source-tiers.ts` embedded via a step output), a **research minimum** of ≥ 6 dated WebSearch queries and ≥ 3 WebFetch reads before it may conclude nothing happened, events filed under the day they happened, a mandatory KPI pass on live trackers (value ≤ 80 chars, `lastUpdated` set on re-verification), then other sections. The high-impact sourcing bar is stated; `lastUpdated`, `dayCount` and `dateline` stay the workflow's
 - `--json-schema` makes the closing report structured (searches, fetches, eventIds, KPIs, sections, `quietReason`). `scripts/nightly-run-report.ts` checks it against git and the tool calls counted in the execution log, and writes the sections really changed to `update-log.json`
 - A matrix job whose own session was rejected for quota fails, so "Stamp update-log" (`settle-run-meta.ts`) does not fake freshness
+- Ontology context (ON-07, `scripts/ontology/ingest-context.ts`, ≤ 6 KB step output, also in the hourly act prompt): focus entities, the tracker's happenings of 30 days and its neighbours' events of 3 days with the id to link each by. An agent links a fact another tracker has with `happening`; `ingest-accept.ts` (finalize / act job, before Zod) keeps the link only with a shared article within 2 days, logs every decision to `ontology/ingest-audit/{YYYY-MM}/{run}.json` (one file per run) and `build-happenings.ts` confirms accepted pairs weekly
 - Uploads changed `trackers/{slug}/data/` as artifact
 
 **Phase 3 — Finalize:**
 - Downloads all tracker artifacts, applies to working tree
 - Validates JSON syntax, normalises event enums (`scripts/normalize-event-enums.ts`, events and timeline eras), marks unverified high-impact events (`scripts/mark-unverified-events.ts`), then Zod (captures errors as structured JSON)
-- Non-blocking checks: translation freshness, source tiers (`check-source-tiers.ts`), `lint-new-events.ts` on the events the run added, media fingerprints
+- Non-blocking checks: translation freshness, source tiers (`check-source-tiers.ts`), `lint-new-events.ts` on the events the run added (incl. `duplicate-happening`: same fact as another tracker's event by ON-06's matcher or by title, not linked; its share goes to the run file as `ingest`, target < 2 %, `scripts/ontology/ingest-duplicates.ts --days 14` / `--runs 14`), media fingerprints
 - Writes the per-tracker run reports and their medians to the step summary, warning below the research targets
 - **Fix agent** (1 retry): if Zod fails, dispatches lightweight Claude Code agent with 15 turns to fix schema errors using a pattern library (type coercions, invalid enums, missing fields)
 - Re-validates after fix
