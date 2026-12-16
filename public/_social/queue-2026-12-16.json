@@ -13,7 +13,7 @@
     "link": "https://watchboard.dev/hormuz-food-security-crisis/events/2026-12-15-qatari-lng-carrier-hit-by-object-hormuz-dec-15",
     "image": "https://watchboard.dev/og/hormuz-food-security-crisis/2026-12-15-qatari-lng-carrier-hit-by-object-hormuz-dec-15.png",
     "memegenUrl": null,
-    "publishAt": "2026-12-16T00:48:08Z",
+    "publishAt": "2026-12-16T01:50:00Z",
     "status": "auto_approved",
     "estimatedCost": 0.02,
     "judge": {
@@ -191,6 +191,131 @@
             "claim": "Rubio called for a 90-day ceasefire on Dec 10",
             "status": "verified",
             "source": "sudan-conflict event 2026-12-10"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "7d8f1308-3474-4193-9338-99427c533ecb",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "serbia-explosives-factory-blast",
+    "lang": "en",
+    "text": "Serbia's Baric plant blast toll rose to at least 13 (AP) or 14 (Al Jazeera). The injured count reached 1,727. Serbia began three days of national mourning.",
+    "hashtags": [
+      "#Serbia",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/serbia-explosives-factory-blast/events/2026-12-13-baric-death-toll-rises-mourning-dec13",
+    "image": "https://watchboard.dev/og/serbia-explosives-factory-blast/2026-12-13-baric-death-toll-rises-mourning-dec13.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-16T08:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.02,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 3 figures found in the serbia-explosives-factory-blast data.",
+      "factChecks": [
+        {
+          "claim": "13",
+          "status": "verified",
+          "source": "serbia-explosives-factory-blast data"
+        },
+        {
+          "claim": "14",
+          "status": "verified",
+          "source": "serbia-explosives-factory-blast data"
+        },
+        {
+          "claim": "1,727",
+          "status": "verified",
+          "source": "serbia-explosives-factory-blast data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Figures and attributions come straight from the tracker digest and KPIs.",
+        "factChecks": [
+          {
+            "claim": "At least 13 (AP) or 14 (Al Jazeera) dead",
+            "status": "verified",
+            "source": "tracker digest"
+          },
+          {
+            "claim": "1,727 injured",
+            "status": "verified",
+            "source": "tracker KPIs"
+          },
+          {
+            "claim": "Three days of national mourning",
+            "status": "verified",
+            "source": "tracker digest"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "e4a379b4-9070-45a2-84d9-1dba44f9b934",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "serbia-explosives-factory-blast",
+    "lang": "es",
+    "text": "El saldo de la explosión en la planta de Baric subió a al menos 13 muertos (AP) o 14 (Al Jazeera). Los heridos suman 1,727. Serbia inició tres días de duelo nacional.",
+    "hashtags": [
+      "#Serbia",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/serbia-explosives-factory-blast/events/2026-12-13-baric-death-toll-rises-mourning-dec13",
+    "image": "https://watchboard.dev/og/serbia-explosives-factory-blast/2026-12-13-baric-death-toll-rises-mourning-dec13.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-16T13:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.02,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 3 figures found in the serbia-explosives-factory-blast data.",
+      "factChecks": [
+        {
+          "claim": "13",
+          "status": "verified",
+          "source": "serbia-explosives-factory-blast data"
+        },
+        {
+          "claim": "14",
+          "status": "verified",
+          "source": "serbia-explosives-factory-blast data"
+        },
+        {
+          "claim": "1,727",
+          "status": "verified",
+          "source": "serbia-explosives-factory-blast data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Same figures and attributions as the English entry.",
+        "factChecks": [
+          {
+            "claim": "At least 13 (AP) or 14 (Al Jazeera) dead",
+            "status": "verified",
+            "source": "tracker digest"
+          },
+          {
+            "claim": "1,727 injured",
+            "status": "verified",
+            "source": "tracker KPIs"
           }
         ]
       }
