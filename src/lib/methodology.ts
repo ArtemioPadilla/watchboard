@@ -5,7 +5,8 @@
  *
  *   - Tier table: `src/lib/source-tiers.ts` (TIER_SCALE and its domain lists).
  *   - Light-scan thresholds: `src/lib/keyword-match.ts`.
- *   - Public-alert bar: `scripts/lib/alert-format.ts`.
+ *   - Public-alert bar: `scripts/lib/alert-format.ts` (tier, corroboration) and
+ *     `scripts/lib/alert-worthiness.ts` (what the headline must report).
  *   - Nightly research floor: `scripts/nightly-run-report.ts`.
  *
  * Pure apart from those imports.
@@ -23,6 +24,7 @@ import {
 } from './source-tiers';
 import { HIGH_THRESHOLD, MODERATE_THRESHOLD } from './keyword-match';
 import { CORROBORATION_MAX_TIER, CORROBORATION_MIN_SOURCES, PUBLIC_MAX_TIER } from '../../scripts/lib/alert-format';
+import { MOMENTUM_MIN_SOURCES } from '../../scripts/lib/alert-worthiness';
 import { MIN_FETCHES, MIN_SEARCHES } from '../../scripts/nightly-run-report';
 
 export interface TierRow {
@@ -56,6 +58,7 @@ export const PIPELINE_NUMBERS = {
   publicAlertMaxTier: PUBLIC_MAX_TIER,
   corroborationMinSources: CORROBORATION_MIN_SOURCES,
   corroborationMaxTier: CORROBORATION_MAX_TIER,
+  alertMomentumMinSources: MOMENTUM_MIN_SOURCES,
   nightlyMinSearches: MIN_SEARCHES,
   nightlyMinFetches: MIN_FETCHES,
 } as const;

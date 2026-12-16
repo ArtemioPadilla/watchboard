@@ -79,6 +79,7 @@ import {
   type ContextEvent,
   type ContextKpi,
 } from './lib/alert-format.js';
+import { alertWorthiness } from './lib/alert-worthiness.js';
 import { createPostOnce, type BskyRecordClient } from './lib/bsky-retry.js';
 import {
   missingSpanishWarning, servedSpanishFile, spanishBlueskyProblem, spanishChannels, spanishTelegramProblem,
@@ -104,7 +105,9 @@ export { topicKeyOf, sameTopic };
 // path had no cap at all.
 /** Hours a topic stays suppressed after being alerted. */
 const TOPIC_COOLDOWN_HOURS = 12;
-/** Max light-scan alerts per day and language channel, across all trackers. */
+/** Max light-scan alerts per day and language channel, across all trackers.
+ *  A flood guard only: what decides whether an alert is worth sending is
+ *  alertWorthiness (scripts/lib/alert-worthiness.ts), not this number. */
 const ALERT_DAILY_CAP = 6;
 export interface LightFeed { url: string; tier: 1 | 2 | 3; source: string }
 
@@ -746,6 +749,30 @@ export function sameStoryPool(cand: StoryItem, pool: StoryItem[], now: Date = ne
 }
 
 /**
+ * The two content rules a high-scoring candidate must pass before it may be
+ * posted, in order: C-05 (a tier 1–2 publisher, or a second independent
+ * publisher on the story) and worthiness (a hard event, a figure or wide
+ * coverage — scripts/lib/alert-worthiness.ts). `withheld` is the audit-log
+ * note when either fails; the candidate is queued for the heavy scan either
+ * way. Cooldown, daily cap and channel routing come after this.
+ */
+export function publicAlertGate(
+  cand: StoryItem,
+  tracker: { slug: string; name?: string; shortName?: string },
+  pool: StoryItem[],
+  now: Date = new Date(),
+): { sources: number; publisher: ReturnType<typeof publisherOf>; withheld?: string } {
+  const publisher = publisherOf(cand);
+  const sources = countIndependentSources(sameStoryPool(cand, pool, now));
+  if (!isPublicAlert(publisher, sources)) {
+    return { sources, publisher, withheld: `alert withheld: ${publisher.name} is tier ${publisher.tier} with ${sources} independent source(s)` };
+  }
+  const worth = alertWorthiness({ title: cand.title, tracker, sources });
+  if (!worth.worthy) return { sources, publisher, withheld: `alert withheld: ${worth.reason}` };
+  return { sources, publisher };
+}
+
+/**
  * GDACS phase (plan E5.H2): one fetch, 10 s budget, writes the layer file
  * for the globe/map and returns Orange/Red alerts as geo-tagged
  * candidates. On failure the previous gdacs.json is left untouched and
@@ -950,21 +977,20 @@ async function main() {
       const { dupe, sentToday } = alertLimits(state.alerted, lang, bestSlug, key);
 
       // Public only from a tier 1–2 publisher, or with a second independent
-      // publisher on the same story (C-05). Tier 3–4 goes to the queue only.
-      const publisher = publisherOf(cand);
-      const sources = countIndependentSources(sameStoryPool(cand, corroborationPool));
-      const isPublic = isPublicAlert(publisher, sources);
+      // publisher on the same story (C-05), and only when the headline
+      // reports a hard event, carries a figure or the story is widely covered
+      // (alert-worthiness). Anything else goes to the queue only.
+      const gate = publicAlertGate(cand, { slug: bestSlug, ...trackerInfo.get(bestSlug) }, corroborationPool);
+      const sources = gate.sources;
 
       let outcome: SendOutcome | null = null;
       let alertedAt: string | undefined;
       // What happened to the public alert, for the audit log's reason.
       let note: string;
-      if (!isPublic) {
+      if (gate.withheld) {
         withheld++;
-        note = `alert withheld: ${publisher.name} is tier ${publisher.tier} with ${sources} independent source(s)`;
-        console.log(
-          `[light-scan] alert withheld (${publisher.name}, tier ${publisher.tier}, ${sources} independent source(s)) — queued only: ${cand.title.slice(0, 70)}`,
-        );
+        note = gate.withheld;
+        console.log(`[light-scan] ${gate.withheld} — queued only: ${cand.title.slice(0, 70)}`);
       } else if (!route.ok) {
         note = `alert not posted: ${route.reason}`;
         if (!warnedSpanish) {
