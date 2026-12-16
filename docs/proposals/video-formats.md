@@ -1,80 +1,140 @@
-# Video: dos formatos nuevos (prototipo, 2026-12-15)
+# Video: dos formatos nuevos
 
-Estado: **propuesta con prototipo funcionando**. Nada de esto cambia el video
-diario actual: los prototipos tienen su propio punto de entrada
-(`video/src/proto/index.ts`) y `daily-video.yml` no los toca.
+Estado: **en producción desde 2026-12-16** (decisión del dueño: "Sí, hagámoslo",
+tras ver los prototipos del 15-dic). Código en `video/src/formats/`, workflow
+`.github/workflows/video-formats.yml`.
 
 Contexto: `docs/research/reports/Mejoras del video diario.md` (diagnóstico del
-video actual y estado del arte 2025–2026). El dueño pidió, tras ver los videos
-actuales, "libertad creativa" y dos tipos de video: **varias noticias** y
-**una sola noticia animando la situación y explicándola a fondo**.
+video anterior y estado del arte 2025–2026). El dueño pidió "libertad creativa"
+y dos tipos de video: **varias noticias** y **una sola noticia animando la
+situación y explicándola a fondo**.
 
-## Formato A: resumen diario (~30 s)
+| | Resumen (`Brief`) | A fondo (`DeepDive`) |
+|---|---|---|
+| Cuándo | diario, 01:17 UTC | lunes, miércoles y viernes, después del resumen |
+| Duración | 35–45 s (2–3 noticias) | 60–90 s (6–8 escenas) |
+| Voz | Kokoro `af_heart` | Kokoro `am_michael` |
+| Registro de publicación | `public/_social/video-post-<fecha>.json` (el mismo que el resumen anterior) | `public/_social/video-post-deepdive-<fecha>.json` |
+| Texto del post | `video-caption.ts --kind breaking` | `--kind deepdive` ("🔎 Explained", `utm_campaign=explainer`) |
 
-Prototipo: composición `ProtoBrief`, historia `video/src/proto/stories/brief-2026-12-15.json`.
+Canales: Telegram y Bluesky en inglés. Sin corte en español hasta que existan
+los canales en español separados (decisión del dueño, 2026-12-14). Instagram y
+Facebook no están conectados en este workflow (el anterior los tiene, pero
+siguen sin `META_PAGE_ACCESS_TOKEN`).
 
-| Regla | Por qué |
-|---|---|
-| Las noticias salen de los **eventos de las últimas 36 h** (tier ≤ 2, no `unverified`), no de `meta.heroHeadline` | El video del 15-dic presentó como "de hoy" dos titulares de octubre (Ruanda, 29-oct; México, 19–21-oct): `heroHeadline` no se actualiza a diario |
-| El cuadro 0 ya es la primera noticia: titular, mapa y pin | Las plataformas deciden en los primeros 3 s; el actual abría en negro |
-| Cada historia tiene su mapa: el globo vuela de un lugar a otro y acerca hasta el país | El mapa es el dato que Watchboard sí tiene (`map-points`, `map-lines`) y no es imagen generada |
-| Foto **solo si es del evento**; si no, mapa | La foto de la noticia del Bekaa en su fuente era de Gaza (archivo `PalestinianIsraelConflictGaza`): el prototipo la descarta |
-| KPI solo si se relaciona con la historia, con fuente y fecha | Corea del Norte: "~50 ojivas, SIPRI 2025"; Colombia: ninguno antes que uno ajeno |
-| Fuente y tier siempre en pantalla; "Basado en medios estatales" cuando aplica | Es la promesa de la marca |
-| Sin subtítulos corridos: el texto en pantalla (titular + una línea de contexto) **es** lo que se narra | El actual duplicaba titular y subtítulo |
-| Barra de progreso por historia, "1/3 · DEC 14" | Le dice al espectador cuánto falta |
+## Cambiar entre el video anterior y los nuevos
 
-## Formato B: una noticia a fondo (60–90 s)
+Variable de repositorio `VIDEO_FORMAT`:
 
-Prototipo: composición `ProtoDeepDive`, historia `video/src/proto/stories/lebanon-disarm.json`
-(el plan de EE. UU. para desarmar a Hezbolá, 87 s).
+- sin definir (o cualquier valor que no sea `legacy`): publican los formatos
+  nuevos y el job `video` de `daily-video.yml` (el resumen anterior) no corre;
+- `legacy`: vuelve el resumen anterior, y `video-formats.yml` solo renderiza y
+  sube los videos como artefactos, sin publicar.
 
-Capítulos fijos, cada uno un tipo de escena con datos del tracker:
+El resumen de avances (`daily-video.yml`, job `video-progress`) no cambia.
 
-1. **Gancho**: titular grande sobre el país resaltado y la promesa "lo que sabemos / lo que no".
-2. **Dónde**: el globo se aleja para mostrar Líbano, Israel e Irán con arcos, y vuelve a acercarse.
-3. **Cómo llegamos**: los `map-points` del tracker aparecen por fecha mientras corre un reloj
-   (2-mar → 28-oct) y la línea de tiempo marca los hitos que la voz menciona.
-4. **El costo**: tres cifras con fuente, tier y fecha de vigencia.
-5. **Qué dice el documento**: tarjeta tipo memo; cada punto entra cuando se narra.
-6. **¿Quién lo dice?**: la cadena de fuentes (funcionario anónimo → Al Jazeera → Middle East Eye, tier 2)
-   y lo que **no** existe todavía (texto, comunicado de EE. UU., reacciones). Ninguna otra cuenta de
-   noticias en video hace esto; es el diferenciador de Watchboard.
-7. **La presión**: mapa con protestas en Beirut, el ataque al Bekaa y la sede de UNIFIL, con cuenta regresiva
-   ("16 días").
-8. **Qué vigilar** + fuentes con tier + etiqueta de IA.
+`workflow_dispatch` con `dry_run=true` (el valor por defecto) renderiza y sube
+los MP4 como artefactos sin publicar ni hacer commit; `format` elige uno y
+`slug` fuerza el tracker del a fondo (tiene que calificar de todos modos).
 
-Subtítulos palabra por palabra en este formato, porque la narración dice más que el texto en pantalla.
+## Pasos (`video/src/formats/cli.ts`)
 
-## Cómo está hecho (todo gratis)
+1. **plan**: elige las noticias y arma el contexto (`context.json`), la vista
+   para el modelo (`model-context.json`) y sus reglas (`prompt.txt`). Sale con
+   78 cuando nada califica: el día se salta, y al tercer resumen saltado
+   seguido llega una línea al chat privado de operaciones.
+2. **guion**: un turno corto de `claude-code-action` (suscripción Max, sin
+   costo por token; `Read,Write`, 6 turnos) escribe `script.json`: solo texto
+   e ids, nunca coordenadas, fechas en pantalla ni valores de KPI.
+3. **judge**: juez por reglas (`judge.ts`), no el modelo. Cada cifra debe
+   estar en los datos del tracker (`extractFigures`/`isGrounded` de
+   `scripts/lib/social-judge.ts`); sin palabras de clickbait, hashtags,
+   enlaces ni emoji; longitudes máximas. Una noticia del resumen que falla
+   usa su versión determinista (título del evento acortado en una pausa de
+   cláusula, mejor fuente). Un a fondo cuyo gancho, "dónde", línea de tiempo
+   o "quién lo dice" falla **no se publica** (aviso al chat de operaciones).
+4. **fetch-assets / assets**: Natural Earth 1:10m (v5.1.2) y el modelo de
+   Kokoro, fijados por sha256 (`pinned.ts`) y cacheados; las costas se
+   recortan solo a las regiones que visitan las cámaras (`geo-crop.ts`). La
+   foto del artículo (`og:image`) solo si los bytes son una imagen ≥ 640×320.
+5. **voice**: Kokoro-82M en la CPU del runner (`tts_kokoro.py`, dependencias
+   fijadas en `requirements-tts.txt`), con tiempos por palabra.
+6. **render / finish**: Remotion (`index.ts` → `Brief` | `DeepDive`), luego
+   −14 LUFS, AAC 48 kHz, `+faststart`; se verifican pistas y duración.
+7. **publish-data / log**: la entrada de los scripts de publicación (forma
+   de `breaking.json`) y la entrada en `video/state/daily-log.json`
+   (`format`, `mode: brief|explainer`, visible en `/videos/`).
 
-- **Mapas vectoriales** con `d3-geo` (proyección ortográfica: el mismo globo sirve de vista mundial y,
-  con más escala, de mapa localizador) y costas de **Natural Earth 1:10m** (dominio público) recortadas por
-  región en `video/src/proto/geo/`. Sin WebGL ni teselas: corre en CPU.
-- **Tipografía** Inter Tight + JetBrains Mono con `@remotion/google-fonts` (el video actual no cargaba sus fuentes).
-- **Voz de prueba**: Kokoro-82M (Apache-2.0) en CPU, voces `af_heart` (a fondo) y `am_michael` (resumen).
-  En producción puede seguir ElevenLabs; los tiempos por palabra salen de `/with-timestamps`.
-- **Render en este contenedor (4 CPU)**: resumen de 31 s en 1 min 26 s; a fondo de 87 s en 4 min 14 s.
-- Salida normalizada a −14 LUFS, `+faststart`.
+## Selección (`select.ts`)
 
-## Cómo verlo
+**Resumen**: eventos de los **últimos 2 días** (no `meta.heroHeadline`: el
+video del 15-dic presentó como "de hoy" titulares de octubre), con fuente
+tier ≤ 2, no `unverified`, con página de evento y no mostrados en 14 días
+(por id o título). Puntaje: índice de actividad, tier y número de medios,
+frescura, `breaking`, peso del tema, foto; un tracker mostrado ayer pierde
+puntos. Máximo 3 (mínimo 2), no más de 2 por dominio o región, nunca la misma
+historia dos veces. Un a fondo no cuenta para el enfriamiento del resumen.
+
+**A fondo**: tracker `live` con mapa y ≥ 2 KPIs, sin a fondo en 21 días, con
+≥ 6 eventos verificados (tier ≤ 2) en 45 días y un evento ancla de los
+últimos 4 días con detalle (≥ 200 caracteres) que no haya salido en video.
+
+## Qué se ve
+
+**Resumen**: el cuadro 0 ya es la primera noticia. Por historia: rótulo
+`TRACKER · 1/3 · DEC 14`, titular con la frase clave resaltada, una línea de
+contexto, el globo que vuela al lugar y resalta el país, la foto (el mapa sube
+para que el pin no quede debajo), un KPI con fuente y fecha, y la fuente con
+su tier. Cierre: "Every story has a timeline and its sources", número de
+trackers, etiqueta de IA.
+
+**A fondo**, capítulos fijos con datos del tracker:
+
+1. **Gancho**: titular grande sobre el país; "lo que sabemos / lo que no".
+2. **Dónde**: lugares y arcos; el país se resalta cuando la voz lo nombra.
+3. **Cómo llegamos**: la fecha corre hasta la de cada hito cuando la voz lo
+   menciona, y los `map-points` del tracker se encienden por fecha.
+4. **Las cifras**: hasta 3 KPIs con fuente, tier y fecha.
+5. **Cita** o **lista** (opcionales).
+6. **¿Quién lo dice?**: qué descansa en qué fuentes y qué no se sabe todavía.
+   Obligatoria; es el diferenciador de Watchboard.
+7. **Qué vigilar**: la próxima fecha con cuenta regresiva.
+8. Cierre con `watchboard.dev/<slug>` y etiqueta de IA.
+
+Subtítulos palabra por palabra en todo menos el gancho y el cierre.
+
+## Costo y licencias
+
+Todo gratis: Remotion (licencia gratuita para equipos de hasta 3 personas),
+d3-geo, Natural Earth (dominio público), Kokoro-82M (Apache-2.0), fuentes Inter
+Tight y JetBrains Mono (OFL). ElevenLabs sigue solo en el video anterior.
+
+Fotos: las `og:image` de los artículos se muestran con crédito y no se
+versionan, igual que en el video anterior; no son nuestras para
+redistribuirlas de otra forma.
+
+## Editar
 
 ```bash
-cd video && npx remotion studio src/proto/index.ts
+cd video && npx remotion studio src/formats/index.ts
 ```
 
-Las fotos (`video/public/proto/media/`) no se versionan; sin ellas las tarjetas de foto salen vacías.
+Los props por defecto son `src/formats/fixtures/{brief,deepdive}.json`
+(planes sin voz ni fotos, tiempos estimados). Para un plan real del resumen
+sin modelo (cada noticia en su versión determinista) y sin voz:
 
-## Lo que falta para producción
+```bash
+cd video && npx tsx src/formats/cli.ts plan --format brief && npx tsx src/formats/cli.ts judge && npx tsx src/formats/cli.ts voice --silent
+```
 
-1. **Guion automático**: un paso de `claude-code-action` (Max, sin costo por token) que escriba el JSON de
-   escenas con esquema Zod (tipos de escena fijos) a partir del tracker; un juez por reglas, como
-   `scripts/lib/social-judge.ts`, que rechace cualquier cifra o fecha que no esté en los datos, y la escena
-   "¿Quién lo dice?" obligatoria cuando hay una sola fuente o fuentes anónimas.
-2. **Selección**: resumen = 3 eventos de las últimas 36 h por actividad y tier; a fondo = 2–3 por semana,
-   el tracker con más actividad y una historia con contexto suficiente (timeline + mapa).
-3. **Etiquetas sin colisiones** y encuadre automático del mapa a partir de los puntos (hoy son a mano).
-4. **Compuerta de QA** (informe, oleada 2.2) antes de publicar.
-5. **Distribución**: el resumen a Telegram y Bluesky; el a fondo además a YouTube Shorts / Reels cuando se
-   abran, que dan retención y permiten comparar formatos con datos.
-6. Versión en español con texto en pantalla en español, solo para los canales en español.
+y abrir `output/formats/plan.json` como props en Studio. El a fondo necesita
+un `script.json`: sin él, el juez lo rechaza.
+
+## Pendiente
+
+1. Corte en español cuando existan `TELEGRAM_CHANNEL_ID_ES` y la cuenta de
+   Bluesky en español.
+2. Instagram/Facebook (hospedar el MP4 en el release `daily-video`, como el
+   workflow anterior) cuando exista `META_PAGE_ACCESS_TOKEN`.
+3. Comparar retención entre el video anterior y los nuevos con
+   `social-engagement.json` antes de retirar `daily-video.yml`.

@@ -1,0 +1,222 @@
+{
+ "format": "deepdive",
+ "date": "2026-12-16",
+ "slug": "israel-palestine",
+ "tracker": "Israel-Palestine",
+ "title": "Netanyahu takes his fight to the street",
+ "anchorEventId": "netanyahu-mobilises-supporters-against-eisenkot-government-dec-15-2026",
+ "focus": [
+  "Israel"
+ ],
+ "home": {
+  "lon": 34.96,
+  "lat": 31.509,
+  "scale": 6056
+ },
+ "scenes": [
+  {
+   "kind": "hook",
+   "say": "Benjamin Netanyahu has lost power, and is now calling his supporters onto the streets. Here is what we know, and what we don't.",
+   "cam": {
+    "lon": 34.9,
+    "lat": 31.133,
+    "scale": 17190
+   },
+   "headline": "Netanyahu takes his fight to the street",
+   "highlight": "to the street",
+   "sub": "Reported Dec 15 · Al Jazeera",
+   "place": {
+    "name": "Israel",
+    "lon": 34.9,
+    "lat": 31
+   }
+  },
+  {
+   "kind": "where",
+   "say": "The fight is in Israel's cities. Weekend protests in Tel Aviv turned violent, and police used a water cannon on crowds blocking a highway.",
+   "cam": {
+    "lon": 34.91,
+    "lat": 31.736,
+    "scale": 10744
+   },
+   "places": [
+    {
+     "name": "Tel Aviv",
+     "lon": 34.78,
+     "lat": 32.08
+    },
+    {
+     "name": "Jerusalem",
+     "lon": 35.23,
+     "lat": 31.78
+    }
+   ],
+   "highlights": [
+    {
+     "name": "Israel",
+     "color": "amber"
+    }
+   ],
+   "arcs": []
+  },
+  {
+   "kind": "timeline",
+   "say": "On December 6, former army chief Gadi Eisenkot said he was ready to govern. Four days later the Knesset backed his coalition, ending Netanyahu's tenure. By the weekend, rival rallies filled Tel Aviv.",
+   "cam": {
+    "lon": 34.84,
+    "lat": 31.54,
+    "scale": 17190
+   },
+   "items": [
+    {
+     "date": "2026-12-06",
+     "label": "Eisenkot ready to govern",
+     "place": {
+      "name": "Israel",
+      "lon": 34.9,
+      "lat": 31
+     }
+    },
+    {
+     "date": "2026-12-10",
+     "label": "Knesset backs Eisenkot",
+     "place": {
+      "name": "Israel",
+      "lon": 34.9,
+      "lat": 31
+     }
+    },
+    {
+     "date": "2026-12-12",
+     "label": "Rival rallies in Tel Aviv",
+     "place": {
+      "name": "Tel Aviv",
+      "lon": 34.78,
+      "lat": 32.08
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "label": "Netanyahu calls protests",
+     "place": {
+      "name": "Israel",
+      "lon": 34.9,
+      "lat": 31
+     }
+    }
+   ],
+   "points": [
+    {
+     "lon": 34.46,
+     "lat": 31.52,
+     "date": "2026-12-06",
+     "color": "#8D97A8"
+    }
+   ]
+  },
+  {
+   "kind": "numbers",
+   "say": "The new government inherits a West Bank where about 700,000 Israeli settlers live, and where at least 1,156 Palestinians have been killed since October 2023, according to the tracker's sources.",
+   "cam": {
+    "lon": 34.96,
+    "lat": 31.509,
+    "scale": 6056
+   },
+   "kpis": [
+    {
+     "id": "west-bank-settlers",
+     "label": "Israeli Settlers in West Bank",
+     "value": "~700,000",
+     "num": 700000,
+     "prefix": "~",
+     "suffix": "",
+     "decimals": 0,
+     "asOf": "SEP 9",
+     "source": "B'Tselem / UN OHCHR / Peace Now"
+    },
+    {
+     "id": "west-bank-palestinians-killed",
+     "label": "West Bank Palestinians Killed (Since Oct 7 2023)",
+     "value": "1,156+ (95+ in 2026 alone)",
+     "asOf": "SEP 20",
+     "source": "Palestinian Authority / UN OHCHR / B'Tselem / Save the Children / UNSCO"
+    }
+   ]
+  },
+  {
+   "kind": "quote",
+   "say": "Netanyahu reportedly told Eisenkot at the handover that he would set the streets on fire.",
+   "cam": {
+    "lon": 34.96,
+    "lat": 31.509,
+    "scale": 6056
+   },
+   "text": "set the streets on fire",
+   "source": {
+    "name": "Al Jazeera",
+    "tier": 2,
+    "url": "https://www.aljazeera.com/news/2026/12/15/netanyahu-mobilises-supporters-against-israels-new-eisenkot"
+   },
+   "date": "2026-12-15"
+  },
+  {
+   "kind": "caveat",
+   "say": "The handover remark is reported, not recorded, and comes from a single outlet. Eisenkot's coalition holds 54 of 120 seats, so how long it lasts is an open question.",
+   "cam": {
+    "lon": 34.96,
+    "lat": 31.509,
+    "scale": 6056
+   },
+   "known": [
+    "More than 40 arrested in Tel Aviv",
+    "Coalition holds 54 of 120 seats"
+   ],
+   "unknown": [
+    "How long the coalition can last",
+    "Whether protests grow"
+   ],
+   "sources": [
+    {
+     "name": "Al Jazeera",
+     "tier": 2
+    },
+    {
+     "name": "Middle East Eye",
+     "tier": 2
+    },
+    {
+     "name": "The Guardian",
+     "tier": 2
+    }
+   ]
+  },
+  {
+   "kind": "next",
+   "say": "Next, Eisenkot is expected to meet Donald Trump in Florida, during the week of December 21.",
+   "cam": {
+    "lon": -81.69,
+    "lat": 28.01,
+    "scale": 14325
+   },
+   "label": "Eisenkot meets Trump",
+   "date": "2026-12-21",
+   "days": 5,
+   "place": {
+    "name": "Florida",
+    "lon": -81.69,
+    "lat": 27.77
+   }
+  },
+  {
+   "kind": "outro",
+   "say": "Follow this story, with every source, on watchboard dot dev.",
+   "cam": {
+    "lon": 34.96,
+    "lat": 23.509,
+    "scale": 520
+   }
+  }
+ ],
+ "geo": [],
+ "aiLabel": "AI-generated summary from cited sources · synthetic voice"
+}

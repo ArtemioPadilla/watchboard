@@ -209,6 +209,16 @@ describe('buildTelegramVideoCaption', () => {
     expect(cap).toContain('utm_campaign=progress-brief');
   });
 
+  it('the explainer has its own title, campaign and Bluesky lead', () => {
+    const one: VideoBrief = { date: '2026-12-14', trackers: [brief.trackers[0]] };
+    const cap = buildTelegramVideoCaption(one, 'deepdive', lexicon);
+    expect(cap.startsWith('🔎 <b>Watchboard explainer</b> · Dec 14, 2026')).toBe(true);
+    expect(cap).toContain('/saudi-arabia/events/2026-12-14-houthi-riyadh/');
+    expect(cap).toContain('utm_campaign=explainer');
+    expect(cap).not.toContain('daily-brief');
+    expect(buildBlueskyVideoText(one, 'deepdive', lexicon)).toMatch(/^🔎 Explained: Houthi strikes hit Riyadh's Faisaliah towers\.\n/);
+  });
+
   it('caps the topical hashtags at four, plus #Watchboard', () => {
     const six: VideoBrief = { date: '2026-12-14', trackers: Array.from({ length: 6 }, (_, i) => item({ slug: `t-${i}`, name: `T${i}` })) };
     const tags = buildTelegramVideoCaption(six, 'breaking', lexicon).split('\n\n').pop()!;
