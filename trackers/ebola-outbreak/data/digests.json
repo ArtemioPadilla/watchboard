@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-15",
+    "title": "Ebola Outbreak Update — Dec 15, 2026",
+    "summary": "DRC Ministry of Health figures reported by Al Jazeera on 11 December put the outbreak at 13,037 confirmed cases and 6,495 deaths, passing 13,000. North Kivu now accounts for more than half of new cases, and fighting cut seven Ituri health zones off from aid for about two weeks. The AP-only 11 December event was upgraded with a tier-2 source.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-15T14:14:30Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-14",
     "title": "Ebola Outbreak Update — Dec 14, 2026",
     "summary": "Added Nigeria's 7 December end-of-outbreak declaration after 42 days without a case, per ECDC. ECDC's 10 December figures (12,956 cases, 6,445 deaths in DRC) remain the latest verified totals; Africa CDC's later 13,037-case count was only seen in a search snippet and is not recorded. Kenya's end-of-outbreak countdown points to 23 December.",
@@ -731,22 +746,6 @@
       "method": "heuristic",
       "generatedAt": "2026-10-23T18:41:19.550Z",
       "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-10-19",
-    "title": "Breaking: Kenya confirms eighth Ebola case as the DRC-centred outbreak widens across borde",
-    "summary": "Kenya confirms eighth Ebola case as the DRC-centred outbreak widens across borders",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-19T02:28:52.488Z",
-      "pipeline": "hourly-scan"
     }
   }
 ]

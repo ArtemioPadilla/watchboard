@@ -3,8 +3,8 @@
  * matrix job. Every hourly act job used to rewrite the index, which caused
  * ~70% of the matrix's push conflicts (audits/codigo-ci.md §3).
  *
- * Also pins scripts/local-hourly.ts to the public/_hourly files the heavy
- * scan owns (ADR-0004), like hourly-scan.yml.
+ * Also pins scripts/local-hourly.ts to the scan state the heavy scan owns
+ * (ADR-0004), pushed to its state branch like hourly-scan.yml (ADR-0005).
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -87,25 +87,24 @@ describe('public/_metrics/index.json writers', () => {
   });
 });
 
-describe('scripts/local-hourly.ts stages only the heavy scan\'s public/_hourly files', () => {
+describe('scripts/local-hourly.ts writes only the heavy scan\'s state, on its branch (ADR-0004, ADR-0005)', () => {
   const src = readFileSync(join(ROOT, 'scripts/local-hourly.ts'), 'utf8');
-  const heavyStaged = (wf('hourly-scan.yml').jobs.scan.steps ?? [])
+  const code = src.split('\n').filter((l) => !/^\s*(\/\/|\*)/.test(l)).join('\n');
+  const heavyPushed = (wf('hourly-scan.yml').jobs.scan.steps ?? [])
     .flatMap((s) => uncommented(s.run ?? '').split('\n'))
-    .filter((l) => /\bgit\s+add\b/.test(l))
-    .flatMap((l) => l.match(/public\/_hourly\/[^\s"';)|&]+/g) ?? []);
+    .flatMap((l) => [...l.matchAll(/state-branch\.ts push ([\w-]+)/g)].map((m) => m[1]));
 
-  it('never adds the whole public/_hourly/ directory', () => {
-    const code = src.split('\n').filter((l) => !/^\s*(\/\/|\*)/.test(l)).join('\n');
+  it('never git-adds anything under public/_hourly/', () => {
     const adds = code.match(/git add[^'"`]*/g) ?? [];
     expect(adds.length).toBeGreaterThan(0);
-    expect(adds.filter((a) => /public\/_hourly\/?(\s|$)/.test(a))).toEqual([]);
+    expect(adds.filter((a) => /public\/_hourly/.test(a))).toEqual([]);
   });
 
-  it('its list is exactly what hourly-scan.yml stages under public/_hourly', () => {
-    const m = src.match(/const HEAVY_SCAN_HOURLY_FILES = \[([\s\S]*?)\]/);
-    expect(m).not.toBeNull();
-    const listed = [...m![1].matchAll(/'([^']+)'/g)].map((x) => x[1]).sort();
-    expect(listed).toEqual([...new Set(heavyStaged)].sort());
-    expect(listed).toEqual(['public/_hourly/heavy-state.json', 'public/_hourly/heavy-triage.json']);
+  it('pushes exactly the branch hourly-scan.yml pushes, and reads the light scan\'s', () => {
+    expect(heavyPushed).toEqual(['hourly-scan']);
+    expect(code).toMatch(/const STATE_WRITTEN: StateName = 'hourly-scan';/);
+    expect(code).toMatch(/const STATE_READ: StateName\[\] = \['light-scan', 'hourly-scan'\];/);
+    expect(code).toMatch(/pushState\(defaultDeps\(ROOT\), STATE_WRITTEN\)/);
+    expect((code.match(/pushState\(/g) ?? []).length).toBe(1);
   });
 });

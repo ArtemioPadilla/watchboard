@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
-  alertAndRecord, postTelegram, sendOpsAlert, makeBlueskyPoster, buildPublicAlert, sameStoryPool,
+  alertAndRecord, postTelegram, postTelegramDetailed, sendOpsAlert, makeBlueskyPoster, buildPublicAlert, sameStoryPool,
   loadAlertContext, fetchCardThumb, BSKY_BLOB_MAX_BYTES, alertRoute, alertLimits,
 } from './hourly-light-scan';
 
@@ -26,7 +26,7 @@ describe('alertAndRecord', () => {
       { post: async () => 'sent', save: s => saved.push((s as { alerted: unknown[] }).alerted.length), now: () => new Date('2026-09-24T00:00:00Z') });
     expect(out).toEqual({ outcome: 'sent', alertedAt: '2026-09-24T00:00:00.000Z' });
     expect(saved).toEqual([1]);
-    expect(state.alerted).toEqual([{ tracker: 'gaza-war', topicKey: 'k', ts: '2026-09-24T00:00:00.000Z' }]);
+    expect(state.alerted).toEqual([{ tracker: 'gaza-war', topicKey: 'k', ts: '2026-09-24T00:00:00.000Z', url: 'u' }]);
   });
   it('does not record or save a rejected post (the caller queues it for retry)', async () => {
     const state = empty() as { alerted: unknown[] };
@@ -48,8 +48,40 @@ describe('alertAndRecord', () => {
     });
     expect(out).toEqual({ outcome: 'unknown', alertedAt: '2026-09-24T00:00:00.000Z' });
     expect(order).toEqual(['save', 'ops']);
-    expect(state.alerted).toEqual([{ tracker: 'gaza-war', topicKey: 'k', ts: '2026-09-24T00:00:00.000Z', uncertain: true }]);
+    expect(state.alerted).toEqual([{ tracker: 'gaza-war', topicKey: 'k', ts: '2026-09-24T00:00:00.000Z', uncertain: true, url: 'u' }]);
     expect(state.telegramFailed).toEqual([]);
+  });
+});
+
+// The tracker update for the same story is sent as a reply to the alert
+// (telegram-notify.yml reads these fields; only this scan writes state.json).
+describe('alertAndRecord keeps what the confirmation needs to answer the alert', () => {
+  it('records the Telegram message id and the alerted URL of a sent alert', async () => {
+    const state = empty() as { alerted: unknown[] };
+    await alertAndRecord(state as never, { ...cand, url: 'https://www.reuters.com/world/a' }, {
+      post: async () => ({ outcome: 'sent', messageId: 4321 }), save: () => {}, now: () => new Date('2026-12-15T10:00:00Z'),
+    });
+    expect(state.alerted).toEqual([{
+      tracker: 'gaza-war', topicKey: 'k', ts: '2026-12-15T10:00:00.000Z', url: 'https://www.reuters.com/world/a', telegramMessageId: 4321,
+    }]);
+  });
+  it('keeps the Spanish channel\'s own message id under lang es', async () => {
+    const state = empty() as { alerted: unknown[] };
+    await alertAndRecord(state as never, { ...cand, lang: 'es' }, {
+      post: async () => ({ outcome: 'sent', messageId: 77 }), save: () => {}, now: () => new Date('2026-12-15T10:00:00Z'),
+    });
+    expect(state.alerted).toEqual([{ tracker: 'gaza-war', topicKey: 'k', ts: '2026-12-15T10:00:00.000Z', lang: 'es', url: 'u', telegramMessageId: 77 }]);
+  });
+  it('an uncertain send has no message id to answer', async () => {
+    const state = empty() as { alerted: Array<Record<string, unknown>> };
+    await alertAndRecord(state as never, cand, { post: async () => ({ outcome: 'unknown' }), save: () => {} });
+    expect(state.alerted[0].telegramMessageId).toBeUndefined();
+    expect(state.alerted[0].uncertain).toBe(true);
+  });
+  it('postTelegramDetailed returns the message id Telegram gave', async () => {
+    const fetchImpl = vi.fn(async () => json(200, { ok: true, result: { message_id: 99 } }));
+    expect(await postTelegramDetailed('x', { env, fetchImpl: fetchImpl as never })).toEqual({ outcome: 'sent', messageId: 99 });
+    expect(await postTelegram('x', { env, fetchImpl: fetchImpl as never })).toBe('sent');
   });
 });
 
@@ -534,7 +566,7 @@ describe('alert language routing: never across languages', () => {
   it('records a Spanish alert as lang es in state.alerted', async () => {
     const state = empty() as { alerted: unknown[] };
     await alertAndRecord(state as never, { ...cand, lang: 'es' }, { post: async () => 'sent', save: () => {}, now: () => new Date('2026-12-15T10:00:00Z') });
-    expect(state.alerted).toEqual([{ tracker: 'gaza-war', topicKey: 'k', ts: '2026-12-15T10:00:00.000Z', lang: 'es' }]);
+    expect(state.alerted).toEqual([{ tracker: 'gaza-war', topicKey: 'k', ts: '2026-12-15T10:00:00.000Z', lang: 'es', url: 'u' }]);
   });
 
   it('cap and cooldown are counted per language channel', () => {

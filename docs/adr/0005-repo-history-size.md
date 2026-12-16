@@ -1,7 +1,7 @@
 # ADR-0005: El state de alta rotación sale de la historia de `main`; la historia existente no se reescribe
 
-**Estado:** Propuesto
-**Fecha:** 2026-12-08
+**Estado:** Aceptado (2026-12-09; propuesto el 2026-12-08)
+**Fecha:** 2026-12-09
 **Autores:** Watchboard
 
 ## Contexto
@@ -62,9 +62,12 @@ Lo que **no** se puede perder:
 
    | Rama | Escritor | Archivos |
    |---|---|---|
-   | `state/light-scan` | `light-scan.yml` | `state.json`, `pending-candidates.json`, `triage-log.json`, `triage-log-YYYY-Www.json`, `alerts.json`, `gdacs.json` |
+   | `state/light-scan` | `light-scan.yml` | `state.json`, `pending-candidates.json`, `triage-log.json`, `triage-log-YYYY-Www.json`, `alerts.json`, `gdacs.json`, `freezer-log.json` |
    | `state/hourly-scan` | `hourly-scan.yml` | `heavy-state.json`, `heavy-triage.json` |
-   | `state/telegram` | `telegram-notify.yml` | `telegram-sent.json` |
+   | `state/telegram` | `telegram-notify.yml` | `telegram-sent.json`, `telegram-sent-es.json` |
+
+   (`freezer-log.json` y `telegram-sent-es.json` se añadieron el 2026-12-15:
+   llegaron a `main` con #613 y #614 después de aceptar este ADR.)
 
    - Una rama por escritor es la tabla de ADR-0004 trasladada a ramas: un
      force-push nunca pisa el trabajo de otro workflow.
@@ -87,6 +90,80 @@ Lo que **no** se puede perder:
    139 MiB de MP4 se quedan. `git filter-repo` solo se reconsidera con una
    decisión explícita del dueño y si el repo se acerca a 1 GB después de
    aplicar la parte 1 (ver Alternativas).
+
+## Implementación (2026-12-09)
+
+El dueño aprobó la parte 1 para después de S1 (el `GITHUB_DISPATCH_TOKEN`
+que hace que el light scan corra los 96 slots del día). Cómo quedó, y dónde
+se aparta del texto de arriba:
+
+- **Un solo script, `scripts/ci/state-branch.ts`**, con dos modos. `pull
+  <nombre>...` hace `git fetch --depth 1` de la rama, borra de
+  `public/_hourly/` los archivos que esa rama posee (una partición podada no
+  sobrevive desde una copia vieja), copia los de la rama y guarda el SHA leído
+  en `.git/watchboard-state/<nombre>`. `push <nombre>` arma un commit sin
+  padre con un índice temporal (el índice y el árbol del job no se tocan) y
+  hace `git push --force-with-lease=refs/heads/state/<x>:<SHA leído>`. Si la
+  rama se movió desde el pull, no reintenta ni pisa: `::error::` y alerta al
+  chat privado de ops. Un fallo de red se reintenta con backoff y se alerta en
+  el último intento. `push-state.sh` sigue para lo que va a `main`; no se usa
+  para las ramas de state (rebase no tiene sentido en un commit huérfano).
+- **La tabla de ramas vive en el código** (`STATE_BRANCHES`), y
+  `tests/ci/scan-pipeline.test.ts` la cruza con los workflows: un solo
+  workflow hace `push` de cada rama, ninguno hace `git add`/`git rm` de esos
+  archivos en `main`, nadie empuja `state/*` por otro camino, todo `push` va
+  precedido de su `pull` en el mismo job, y cada lector hace `pull` antes de
+  leer.
+- **Lectores.** Además de los de la tabla: el guard del heavy scan
+  (`lastHeavyScan`), `deploy.yml` y `docker-publish.yml` antes de construir el
+  sitio (las rutas `/_hourly/*` y `rss/light-scan.xml` no cambian),
+  `metrics-daily.yml` (latency ledger), el job `delivery` de
+  `credential-canary.yml`, y el linter de eventos nuevos del nightly y de los
+  jobs *act* (lee los titulares del triage log). Los escaneos fallan si no
+  pueden leer su state; los demás usan `--optional` y siguen con un
+  `::warning::`.
+- **Migración: los archivos salen de `main` en el mismo PR** (y `.gitignore`
+  los excluye), no en un commit posterior. La siembra la hace la primera
+  corrida de cada escritor: si su rama no existe, `pull` busca con la API de
+  commits el último commit de `main` que tocó el archivo marcador
+  (`state.json`, `heavy-state.json`, `telegram-sent.json`), que es el que lo
+  borró, y copia los archivos de su padre. El lease vacío hace que solo un
+  push pueda crear la rama. Sembrar en el PR con un push a las tres ramas
+  habría dejado el state congelado en el momento del PR, no en el del merge.
+- **Respaldo.** Cada escritor sube lo que empujó como artefacto
+  (`light-scan-state`, `hourly-scan-state`, `telegram-state`, 14 días).
+- `public/_hourly/archive/` y `today-updates.json` no son state de alta
+  rotación y siguen en `main`.
+
+### Actualización (2026-12-15)
+
+La rama se puso al día con `main` antes del rollout (S1 está activo desde el
+2026-12-15 06:15 UTC: el light scan corre los 96 turnos del día). Lo nuevo:
+
+- **Dos archivos más, cada uno con su único escritor.** `freezer-log.json`
+  (el paso "Thaw frozen trackers" del light scan, #613) va a
+  `state/light-scan`; `telegram-sent-es.json` (el canal en español, #614) va a
+  `state/telegram` junto al log en inglés.
+- **El deshielo sigue yendo a `main`.** El `tracker.json` que el freezer
+  descongela es configuración, no state: se commitea a `main` con
+  `push-state.sh` *antes* del push del state. `freezer-log.json` registra el
+  deshielo y bloquea otro durante 24 h, así que si ese push falla el paso
+  devuelve el log a la copia que leyó del pull y el siguiente scan vuelve a
+  descongelar.
+- **Lectores nuevos.** `decider-shadow.yml` (lee el triage log; sin
+  `--optional`: un run sin log registraría "sin diferencias"), el job `queue`
+  de `tracker-lifecycle.yml` (las decisiones `new_tracker` de `triage-log.json`
+  y `heavy-triage.json`), `metrics-daily.yml` también para
+  `social-engagement.ts` (triage log y `telegram-sent.json`), y
+  `telegram-notify.yml`, que además de su rama lee `state/light-scan` en modo
+  lectura y opcional. Un test nuevo de `scan-pipeline.test.ts` falla si un
+  script lee de `public/_hourly/` un archivo que ninguna rama posee.
+- **Siembra.** Mientras `main` todavía tiene el archivo marcador, `pull`
+  siembra desde la punta de `main` y no desde el último commit que tocó el
+  marcador: un run que solo publica en español reescribe
+  `telegram-sent-es.json` sin tocar `telegram-sent.json`, y sembrar desde ese
+  commit traería un log viejo y re-postearía. Después del merge se sigue
+  sembrando desde el padre del commit que borró los archivos.
 
 ## Consecuencias
 

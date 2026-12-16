@@ -20,7 +20,7 @@ on:
     paths-ignore:
       - 'trackers/**'
       - 'public/_metrics/**'
-      - 'public/_hourly/**'
+      - 'public/_hourly/**'   # nothing writes it on main since ADR-0005; kept for the transition
       - 'public/_social/**'
       - 'public/_tracker-votes/**'
       - 'video/state/**'
@@ -116,6 +116,21 @@ jobs:
           npx tsx scripts/snapshot-tle.ts
           echo "### Satellite TLE snapshot" >> "$GITHUB_STEP_SUMMARY"
           node -e 'const m=require("./public/_tle/manifest.json");for(const g of m.groups)console.log(`- ${g.group}: ${g.ok?g.records+" records":"not fetched — "+g.error}`)' >> "$GITHUB_STEP_SUMMARY" || true
+
+      # The scan state is not on main (ADR-0005): the light scan, heavy scan
+      # and Telegram notifier each keep theirs on a state/* branch. The site
+      # serves /_hourly/triage-log.json and its weekly partitions (read by
+      # /breaking-news-audit/ at runtime), alerts.json and gdacs.json, and
+      # rss/light-scan.xml is built from the triage log, so they are copied
+      # into public/_hourly/ before the build. Optional: a state branch that
+      # cannot be read costs the audit page its freshness, not the deploy.
+      # scripts/strip-private-files.ts still removes state.json,
+      # heavy-state.json and pending-candidates.json from dist/.
+      - name: Pull scan state
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull light-scan hourly-scan telegram --optional
 
       - name: Build Astro site
         env:

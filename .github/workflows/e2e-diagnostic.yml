@@ -42,6 +42,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # ADR-0005: the scan state lives on state/* branches, not on main. The
+      # audit page and the alerts panel read /_hourly/triage-log.json and
+      # alerts.json, so the specs get the same copy deploy.yml builds with.
+      - name: Pull scan state (read-only)
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull light-scan hourly-scan telegram --optional
       # packages.microsoft.com answers 403 to the runner now and then, and one
       # failing apt source fails `--with-deps` outright (seen on #588 and #603).
       # Chromium's system deps come from the Ubuntu archive; drop that source.

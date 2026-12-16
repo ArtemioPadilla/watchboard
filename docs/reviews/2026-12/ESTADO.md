@@ -1,6 +1,6 @@
 # Estado de la revisión 2026-12 — implementación
 
-Actualizado el 2026-12-14, tras la ronda de costo cero (§ "Ronda del 2026-12-14"). El backlog de [README.md](README.md) marca cada ítem hecho con ✅ y el PR que lo cerró. Los issues de GitHub (label `review-2026-12`) siguen el mismo estado.
+Actualizado el 2026-12-15, tras la ronda de comunicación y los pasos manuales del dueño (§ "Ronda del 2026-12-15"). El backlog de [README.md](README.md) marca cada ítem hecho con ✅ y el PR que lo cerró. Los issues de GitHub (label `review-2026-12`) siguen el mismo estado.
 
 ## Resumen
 
@@ -12,23 +12,23 @@ Actualizado el 2026-12-14, tras la ronda de costo cero (§ "Ronda del 2026-12-14
 
 ## Lo que solo puede hacer el dueño
 
-Sin esto, varias piezas ya mergeadas están instaladas pero inactivas.
+El 15 de diciembre el dueño hizo casi todos los pasos de la [Guía de pasos manuales de Watchboard](https://claude.ai/artifact/QDKd2CgDxiy2xAB4LvQNcw), y se comprobaron en producción:
 
-| Qué | Dónde | Activa |
-|---|---|---|
-| `GITHUB_DISPATCH_TOKEN` (PAT fine-grained, solo este repo, `Actions: Read and write`, 90 días) | Secreto del Worker: `npx wrangler secret put GITHUB_DISPATCH_TOKEN` | Scheduler externo cada 15 min (#416) |
-| `CLOUDFLARE_ACCOUNT_ID` | Secreto del repo | Deploy del Worker desde CI (#416); hasta entonces `npx wrangler deploy` a mano |
-| `ALERTS_SECRET` (mismo valor en los dos sitios; primero desplegar el Worker) | Secreto del repo y del Worker | `alerts.json` en vivo sin rebuild (#535) |
-| `CRON_SECRET` (opcional) | Secreto del Worker | `POST /cron` autenticado (#416) |
-| `TRAFFIC_TOKEN` (PAT, `Administration: read`) | Secreto del repo | Archivo diario del tráfico de GitHub (#534) |
-| `POSTHOG_PERSONAL_API_KEY` + `POSTHOG_PROJECT_ID` | Secreto y variable del repo | Visitantes y `utmClicks` en `/metrics/` (#534) |
-| `LIGHT_SCAN_MAX_AGE_MIN=30` | Variable del repo, cuando el scheduler funcione | Canary de entrega más estricto (#534) |
-| `X_POSTING_ENABLED=false` | Variable del repo (Settings → Secrets and variables → Actions → Variables) | X apagado; el notificador deja de anunciar propuestas (#566). Desde una sesión de Claude no se puede cambiar |
-| Correr `kv-newsletter-audit.yml` (después de `CLOUDFLARE_ACCOUNT_ID`) | Actions | Cuenta las claves `newsletter:` sin imprimir correos (#565); las claves se conservan por decisión K1 |
-| Perfil de Bluesky (nombre, bio, avatar, link) | App de Bluesky | C-06 |
-| Cuenta gratis en Resend, dominio verificado, `RESEND_API_KEY` (Worker y repo), `NEWSLETTER_POSTAL_ADDRESS` | resend.com, `npx wrangler secret put`, `gh secret set`, `gh variable set` | La newsletter (#594): hasta entonces `/newsletter/` dice "próximamente" y no se envía nada. Pasos 1–8 en la runbook, sección "Newsletter" |
-| Aprobar o descartar el borrador `serbia-explosives-factory-blast` (#577) | `gh workflow run approve-tracker.yml -f slug=serbia-explosives-factory-blast`, o cerrar #577 | Desde una sesión de Claude el dispatch fue rechazado; es decisión del dueño |
-| `TRACKER_DRAFTS_PER_WEEK` (opcional, hoy `0`) | Variable del repo | Que el tablero #600 ofrezca borradores de tracker; con `0` solo integra y encola |
+| Paso | Estado (2026-12-15) |
+|---|---|
+| Aprobar `serbia-explosives-factory-blast` (#577) | ✅ Aprobado, publicado y #577 cerrado |
+| `GITHUB_DISPATCH_TOKEN` (fine-grained, solo este repo, `Actions: Read and write`, **sin caducidad**; revisar una vez al año) y `CLOUDFLARE_ACCOUNT_ID` | ✅ Worker desplegado a las 06:08 UTC; desde las 06:15 despacha el light scan cada 15 min (`/health`: `ok: true`, 204) |
+| `ALERTS_SECRET` | ✅ `/alerts` responde 200 y el light scan publica las alertas en vivo |
+| `TRAFFIC_TOKEN` | ✅ 14 días de vistas de GitHub archivados |
+| `POSTHOG_PERSONAL_API_KEY` + `POSTHOG_PROJECT_ID` | ✅ 410 visitantes y 503 páginas vistas en 7 días en `/metrics/` (la variable tenía primero la llave `phc_…` y se corrigió al número del proyecto) |
+| `LIGHT_SCAN_MAX_AGE_MIN=30` | ✅ |
+| X por reglas (`X_AUTO_MODE=rules`, cuenta marcada como automatizada) | Pendiente de confirmar con el primer post |
+| Canales en español (`TELEGRAM_CHANNEL_ID_ES`, `BLUESKY_HANDLE_ES`, `BLUESKY_PASSWORD_ES`) | ✅ el canario confirma el bot como admin y el login de Bluesky |
+| Newsletter: Resend, dominio, `RESEND_API_KEY`, dirección postal, setup | ✅ `/newsletter/status` responde `configured: true`; segmentos y temas creados; SPF, DKIM y DMARC en el DNS |
+| Search Console y Bing | ✅ verificación de Google en el DNS |
+| `TRACKER_DRAFTS_PER_WEEK=5` | ✅ (los borradores aparecen cuando la lectura de cuota es válida, #618) |
+| Lanzamiento y embeds para medios (#477, #478) | Pendiente, después del primer resumen semanal (21 de diciembre) |
+| Credenciales de YouTube, Instagram y Facebook (#234) | Opcional, sin decidir |
 
 Comandos y pasos detallados: [docs/runbooks/secrets-and-variables.md](../../runbooks/secrets-and-variables.md). Todas las decisiones pendientes (33, con contexto medido, opciones y recomendación) están en [decisiones.html](decisiones.html); el plan de ontología entre trackers y eventos, en [docs/specs/2026-12-ontologia-trackers-eventos.md](../../specs/2026-12-ontologia-trackers-eventos.md).
 
@@ -97,9 +97,32 @@ Medido el 2026-12-14 sobre lo aplicado el 9 de diciembre:
 
 Verificado en producción tras el deploy: `/newsletter/`, `/privacy/`, `/es/privacidad/` y `/metrics/` responden 200.
 
+## Ronda del 2026-12-15 (mensajes y publicaciones)
+
+Auditoría de todo lo que publica Watchboard y plan en [Plan de mejora de mensajes y publicaciones](https://claude.ai/artifact/1Y1kC7HeTBEjVFTZgpKPiW). Decisiones del dueño: redes en inglés y español en cuentas aparte, nada se apaga, todo se mejora y se itera con medición semanal, X vuelve por reglas.
+
+| PR | Qué |
+|---|---|
+| #605 | Bluesky ya no repite el texto de un post como descripción cortada (83 de 125 posts propios lo hacían) |
+| #606 | Alertas con titular limpio, contexto del tracker y fuente discreta; tarjeta del tracker en Bluesky |
+| #607 | Actualizaciones de Telegram con KPIs pertinentes, fuente y tier, enlace al evento y selección por calidad |
+| #608 | Respuesta por tipo de publicación y canal en `/metrics/`, con resumen semanal al chat privado |
+| #609 | Textos de video sin cortes; el brief de progreso vuelve a salir (sin publicar desde el 8 de diciembre) |
+| #610 | La cola social publica por reglas, sin revisión pendiente, espaciada y coherente |
+| #611 | La prueba con datos reales cuenta lo revisado, no lo que cae al inglés |
+| #612 | La cola se publica cada hora |
+| #613 | Congeladora: 7 trackers inactivos sin autoactualización hasta que haya cobertura nueva; Prune congela en vez de abrir issues |
+| #614 | Canales en español aparte (Telegram y Bluesky) |
+| #615 | Una sola `og:image` por página de evento, la del evento |
+| #616 | X publica solo por reglas: 3 al día, sin breaking, solo texto con enlace |
+| #617 | Las métricas diarias despliegan el sitio para que `/metrics/` muestre el día |
+| #618 | Una corrida sin dato de cuota ya no pisa la última lectura válida |
+
+También: 20 issues sueltas de Scout cerradas (tablero #600), 8 issues de Prune cerrados (#578–#585), #440 y #475 cerrados.
+
 ## Issues que quedan para el dueño
 
-- **#475 D-02**, **#477 D-04**, **#478 D-05** (ofrecer los embeds a medios), **#527 AUD-01** y **#528 AUD-02**.
+- **#477 D-04** (lanzamiento) y **#478 D-05** (ofrecer los embeds a medios), después del 21 de diciembre. **#527 AUD-01** (revisar PostHog) ya se puede hacer: hay datos desde el 15 de diciembre.
 - Las propuestas de `docs/proposals/` ya aplicadas: newsletter (#594), Scout (#593) y video (#592, subtítulos). Queda la de herramientas de video (`video-tools.md`), sin decisión pendiente.
 
 ## Verificado en producción (2026-12-08, tras el deploy de #555)

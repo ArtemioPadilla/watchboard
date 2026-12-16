@@ -88,6 +88,19 @@ jobs:
           POSTHOG_API_HOST: ${{ vars.POSTHOG_API_HOST }}
         run: npx tsx scripts/metrics/audience.ts utm
 
+      # The scan state is not on main (ADR-0005): triage-log.json (light-scan
+      # alerts) and state.json (alerted) are on state/light-scan,
+      # telegram-sent.json on state/telegram. Both the engagement count and
+      # the latency ledger read them. Gitignored, so the metrics commit never
+      # picks them up. Optional: a failed pull is a warning, and the readers
+      # treat a missing file as "not recorded".
+      - name: Pull scan state
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull light-scan telegram --optional
+
       # After the audience step: Telegram members are read from audience.json.
       # The Bluesky feed is public (no key). A failed fetch is a warning and
       # leaves yesterday's file in place; the script never writes an empty one.

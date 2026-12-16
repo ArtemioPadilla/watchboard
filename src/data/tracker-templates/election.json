@@ -7,6 +7,7 @@
     { "path": "name", "hint": "Full tracker name, e.g. \"Brazil General Election 2026\"" },
     { "path": "shortName", "hint": "Two or three words, e.g. \"Brazil Election\"" },
     { "path": "description", "hint": "1-2 sentences: which office or question, the country, the voting date(s)" },
+    { "path": "tags", "hint": "3-10 keywords the light scan routes news by: the places, the actors and the event's own name" },
     { "path": "region", "hint": "One RegionSchema value (src/lib/tracker-config.ts)" },
     { "path": "country", "hint": "ISO 3166-1 alpha-2 code" },
     { "path": "map.bounds", "hint": "Real bounds of the country" },

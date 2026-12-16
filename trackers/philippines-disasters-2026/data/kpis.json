@@ -8,7 +8,11 @@
     "contested": true,
     "contestNote": "Aggregates three distinct NDRRMC/PHIVOLCS tallies (106-107 earthquake, 23+ Bavi, 44 Aug-Sept storms); the national storm-sequence toll's '5 missing' figure (spread across Quezon City, Manila, Batangas, Rizal and Pampanga) has not visibly folded in the 2 people still missing from the Aug 29 Agana Bridge collapse in Tarlac, where PCG suspended the search Sept 1 over strong currents and low visibility; local government counts in Sarangani and Lanao del Sur run higher than national totals in places",
     "delta": "+44 since Aug 9 storm tally began; toll rose from 43 to 44 between Sept 7 and Sept 10 as PAGASA said the habagat itself was beginning to weaken",
-    "deltaDetail": { "value": 1, "direction": "up", "period": "since Sept 7" },
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Sept 7"
+    },
     "trend": "up",
     "lastUpdated": "2026-09-10T06:00:00Z"
   },
@@ -54,7 +58,11 @@
     "source": "DSWD, Sept 13, 2026 (morning report)",
     "contested": false,
     "delta": "10,442,307 people (2,981,477 families) across 6,923 barangays in 10 regions/CAR; evacuation-center population eased to 46,424 people (13,166 families) in 570 centers, down from 60,900/654 on Sept 10, as a further 76,540 displaced people stayed with relatives/friends; ₱2.54 billion in humanitarian assistance disbursed so far, ₱3.54 billion in relief resources still available",
-    "deltaDetail": { "value": 42307, "direction": "up", "period": "since Sept 10" },
+    "deltaDetail": {
+      "value": 42307,
+      "direction": "up",
+      "period": "since Sept 10"
+    },
     "trend": "up",
     "lastUpdated": "2026-09-13T18:05:12Z"
   },
@@ -90,5 +98,21 @@
     "delta": "In effect since March 24, 2026. Instead of a spot-market suspension, ERC ordered (Sept 10) a regional WESM price cap — computed separately per region rather than system-wide — cutting simulated August spot prices 54% in Visayas (₱18.59→₱8.47/kWh) and 56% in Mindanao (₱19.56→₱8.69/kWh); IEMOP is recalculating August bills, due to utilities by Sept 20, and PEMC opened a 60-day probe into generator bidding behavior. The Visayas grid slipped back to yellow alert (4-8pm) Sept 21 and was hit with a further 1-hour red alert (5-6pm) on Sept 22 after the 56.6MW Palinpinon-2 geothermal plant tripped, on top of continued Therma Visayas Unit 1, PEDC Unit 3 and Kepco SPC Unit 2 outages (2,487MW available vs 2,550MW peak demand). The Mindanao grid, by contrast, returned to normal operating status Sept 23 as GNPower Kauswagan and Therma South units resynchronized (2,984MW available vs 2,656MW peak demand). Fuel prices rose a third time this month effective Sept 22 (diesel +₱8.82/L, gasoline +₱4.88/L, kerosene +₱6.47/L; national average ~₱102.78/L diesel, ~₱90.35/L gasoline as of Sept 23), driven by drone-attack damage to Saudi Arabia's East-West Pipeline and the wider Middle East conflict; 3-week cumulative increase now ₱18.31/L diesel, ₱15.25/L gasoline. Separately, a tropical depression (~1,810km east of SE Luzon) is forecast to enter PAR Sept 24 as tropical storm 'Queenie', the 17th cyclone of 2026, threatening to further enhance the habagat over disaster-hit areas.",
     "trend": "down",
     "lastUpdated": "2026-09-23T19:02:20Z"
+  },
+  {
+    "id": "gdp-growth-q3-2026",
+    "label": "Philippine GDP Growth (Q3 2026, YoY)",
+    "value": "2.1%",
+    "color": "red",
+    "source": "PSA via GMA News, Nov 9, 2026",
+    "contested": false,
+    "delta": "Below 3.0% Reuters poll; Q2 revised up to 2.4%; 9-month growth 2.5%",
+    "deltaDetail": {
+      "value": -0.3,
+      "direction": "down",
+      "period": "vs Q2 (revised)"
+    },
+    "trend": "down",
+    "lastUpdated": "2026-12-15"
   }
 ]

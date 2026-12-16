@@ -85,6 +85,11 @@ import {
   SPANISH_SECRETS,
 } from './lib/spanish-channels.js';
 
+import { topicKeyOf, sameTopic } from './lib/topic-key.js';
+// Moved to scripts/lib/topic-key.ts so telegram-updates.ts can match an
+// update to its alert without importing this script; re-exported for callers.
+export { topicKeyOf, sameTopic };
+
 // HIGH_THRESHOLD / MODERATE_THRESHOLD live in src/lib/keyword-match.ts (shared with alert-severity).
 
 // ── Telegram noise control ───────────────────────────────────────────────────
@@ -101,86 +106,6 @@ import {
 const TOPIC_COOLDOWN_HOURS = 12;
 /** Max light-scan alerts per day and language channel, across all trackers. */
 const ALERT_DAILY_CAP = 6;
-/** Word overlap above which two headlines are treated as the same story. */
-const TOPIC_MATCH_RATIO = 0.6;
-/**
- * Shared significant words above which two headlines are the same story
- * regardless of ratio.
- *
- * The ratio alone was too strict in practice. Measured against 242 real
- * headlines from a single day, the same story covered by three outlets scored
- * 0.38-0.40 -- just under the 0.6 bar -- so each outlet alerted separately:
- *
- *   "United Arab Emirates suspends trade with Iran after ..."   } shared:
- *   "UAE says it is suspending trade with Iran after missile"   } iran,
- *   "UAE cuts off trade with Iran after missiles land in water" } missile, trade
- *
- * Outlets write the same event at different lengths and with different framing,
- * which inflates the denominator; what actually identifies a story is the
- * entities it names. Three shared significant words is a strong signal, and
- * over-merging is the cheap direction to err in: the cost is one missed alert
- * in a 12h window, while the heavy scan still ingests every candidate into
- * tracker data. Under-merging spams a public channel with outside subscribers.
- */
-const TOPIC_MIN_SHARED = 3;
-
-const TOPIC_STOPWORDS = new Set([
-  'the','and','for','with','from','that','this','after','over','into','says',
-  'said','amid','new','breaking','update','live','report','reports','reported',
-  'has','have','been','will','its','his','her','their','they','are','was','were',
-  'more','than','who','what','when','where','why','how','about','out','off',
-  // Weak verbs and qualifiers that survive the 3-char filter and pad the
-  // denominator without saying anything about which story this is.
-  'again','could','would','should','may','might','still','back','told','say',
-  'make','made','take','took','get','got','via',
-]);
-
-/**
- * Outlet names, which arrive inside feed titles ("... - The Washington Post")
- * and are pure noise for topic identity: they are precisely the part that
- * differs when two outlets cover one story.
- */
-const TOPIC_OUTLETS = new Set([
-  'reuters','reut','jazeera','aljazeera','wsj','bbc','cnn','nyt','nytimes',
-  'wapo','guardian','bloomberg','axios','cnbc','npr','afp','apnews','politico',
-  'telegraph','independent','newsweek','forbes','thehill','hill',
-]);
-
-/**
- * Significant words of a headline, lowercased, singularised and sorted — the
- * topic key.
- *
- * The trailing-s trim is crude but it is what makes wire copy match: "Houthis
- * claim missile attack" and "Houthi rebels struck with missiles" otherwise
- * share only three words and slip past as separate stories.
- */
-export function topicKeyOf(title: string): string {
-  const words = (title.toLowerCase().match(/[a-z0-9]{3,}/g) ?? [])
-    .filter((w) => !TOPIC_STOPWORDS.has(w) && !TOPIC_OUTLETS.has(w))
-    // Drop mixed letter+digit tokens: these are tracking-slug fragments from
-    // feed URLs ("4x9tv5m"), never topic words. Pure digits are kept -- years
-    // and casualty counts do identify a story (subject to the tokeniser's
-    // 3-char minimum, so "150" survives and "12" does not).
-    .filter((w) => !(/\d/.test(w) && /[a-z]/.test(w)))
-    .map((w) => (w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w));
-  return [...new Set(words)].sort().join(' ');
-}
-
-/** True when two topic keys share enough significant words to be one story. */
-export function sameTopic(a: string, b: string): boolean {
-  const A = new Set(a.split(' ').filter(Boolean));
-  const B = new Set(b.split(' ').filter(Boolean));
-  if (A.size === 0 || B.size === 0) return false;
-  let shared = 0;
-  for (const w of A) if (B.has(w)) shared++;
-  // Ratio against the shorter headline: a wire snippet and a longer writeup of
-  // the same event should still match. The absolute floor catches the case the
-  // ratio misses -- two long, differently-framed writeups naming the same
-  // entities. See TOPIC_MIN_SHARED.
-  if (shared >= TOPIC_MIN_SHARED) return true;
-  return shared / Math.min(A.size, B.size) >= TOPIC_MATCH_RATIO;
-}
-
 export interface LightFeed { url: string; tier: 1 | 2 | 3; source: string }
 
 /** Curated high-signal RSS feeds for the light scan only. The heavy scan
@@ -339,7 +264,9 @@ export async function alertAndRecord(
   state: HourlyState,
   alert: PublicAlert,
   deps: {
-    post: (text: string, alert: PublicAlert) => Promise<SendOutcome>;
+    /** The Telegram send; return the message id with the outcome when known
+     *  (postTelegramDetailed), so the tracker update can reply to the alert. */
+    post: (text: string, alert: PublicAlert) => Promise<SendOutcome | TelegramSend>;
     save: (s: HourlyState) => void;
     onUncertain?: (cand: { title: string; url: string; tracker: string }) => unknown;
     postBluesky?: (record: BlueskyAlertRecord) => Promise<BlueskyResult>;
@@ -347,7 +274,9 @@ export async function alertAndRecord(
     now?: () => Date;
   },
 ): Promise<AlertResult> {
-  const outcome = await deps.post(alert.telegramText, alert);
+  const sent = await deps.post(alert.telegramText, alert);
+  const outcome = typeof sent === 'string' ? sent : sent.outcome;
+  const messageId = typeof sent === 'string' ? undefined : sent.messageId;
   if (outcome === 'rejected') return { outcome };
   const alertedAt = (deps.now ?? (() => new Date()))().toISOString();
   (state.alerted ??= []).push({
@@ -356,6 +285,8 @@ export async function alertAndRecord(
     ts: alertedAt,
     ...(outcome === 'unknown' ? { uncertain: true } : {}),
     ...(alert.lang === 'es' ? { lang: 'es' as const } : {}),
+    ...(alert.url ? { url: alert.url } : {}),
+    ...(outcome === 'sent' && typeof messageId === 'number' ? { telegramMessageId: messageId } : {}),
   });
   deps.save(state);
   if (outcome === 'unknown') await deps.onUncertain?.(alert);
@@ -371,12 +302,20 @@ export async function alertAndRecord(
   return { outcome, alertedAt, ...(bluesky ? { bluesky } : {}) };
 }
 
+/** A Telegram send with the message id Telegram returned (`sent` only). */
+export interface TelegramSend { outcome: SendOutcome; messageId?: number }
+
+type PostTelegramOpts = { fetchImpl?: FetchLike; env?: Env; timeoutMs?: number; previewUrl?: string; chatId?: string };
+
 /** Post a formatted alert to the public Telegram channel and classify the
  *  outcome (see SendOutcome). Only `rejected` may be retried by a later scan. */
-export async function postTelegram(
-  text: string,
-  opts: { fetchImpl?: FetchLike; env?: Env; timeoutMs?: number; previewUrl?: string; chatId?: string } = {},
-): Promise<SendOutcome> {
+export async function postTelegram(text: string, opts: PostTelegramOpts = {}): Promise<SendOutcome> {
+  return (await postTelegramDetailed(text, opts)).outcome;
+}
+
+/** postTelegram, keeping the `message_id` of a `sent` post: it is recorded in
+ *  `state.alerted` so the tracker update for the story can answer the alert. */
+export async function postTelegramDetailed(text: string, opts: PostTelegramOpts = {}): Promise<TelegramSend> {
   const env = opts.env ?? process.env;
   const doFetch = opts.fetchImpl ?? (fetch as FetchLike);
   const token = env.TELEGRAM_BOT_TOKEN;
@@ -384,7 +323,7 @@ export async function postTelegram(
   const chatId = opts.chatId ?? env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) {
     console.warn('[light-scan] TELEGRAM_BOT_TOKEN/CHAT_ID missing; skipping post');
-    return 'rejected';
+    return { outcome: 'rejected' };
   }
   // HTML, not Markdown: headlines routinely contain `_`, `*`, `[`, `]`, `(`,
   // `)` which Markdown treats as formatting, while formatTelegramAlert escapes
@@ -407,25 +346,25 @@ export async function postTelegram(
     if (res.ok) {
       let id: unknown;
       try { id = ((await res.json()) as { result?: { message_id?: unknown } })?.result?.message_id; } catch { /* unreadable body */ }
-      if (typeof id === 'number') return 'sent';
+      if (typeof id === 'number') return { outcome: 'sent', messageId: id };
       console.warn(`[light-scan] telegram HTTP ${res.status} without message_id — outcome unknown, not retrying`);
-      return 'unknown';
+      return { outcome: 'unknown' };
     }
     const body = await res.text().catch(() => '');
     if (res.status >= 400 && res.status < 500) {
       console.warn(`[light-scan] telegram rejected the post (HTTP ${res.status}):`, body);
-      return 'rejected';
+      return { outcome: 'rejected' };
     }
     console.warn(`[light-scan] telegram HTTP ${res.status} — outcome unknown, not retrying:`, body);
-    return 'unknown';
+    return { outcome: 'unknown' };
   } catch (err) {
     const code = (err as { cause?: { code?: string } }).cause?.code;
     if (code && NEVER_REACHED.has(code)) {
       console.warn(`[light-scan] telegram unreachable (${code}); will retry next scan`);
-      return 'rejected';
+      return { outcome: 'rejected' };
     }
     console.warn('[light-scan] telegram post outcome unknown, not retrying:', (err as Error).message);
-    return 'unknown';
+    return { outcome: 'unknown' };
   } finally {
     clearTimeout(timer);
   }
@@ -848,10 +787,12 @@ async function main() {
   });
   // English alerts to the English channel, Spanish ones to the Spanish
   // channel only (alertRoute); never across.
-  const postAlert = (text: string, a: PublicAlert): Promise<SendOutcome> => {
+  // The message id comes back with the outcome and is kept in state.alerted,
+  // so telegram-notify can send the tracker update as a reply to the alert.
+  const postAlert = (text: string, a: PublicAlert): Promise<TelegramSend> => {
     const route = alertRoute(a.lang, process.env);
-    if (!route.ok) return Promise.resolve('rejected');
-    return postTelegram(text, { previewUrl: a.telegramPreviewUrl, chatId: route.chatId });
+    if (!route.ok) return Promise.resolve({ outcome: 'rejected' });
+    return postTelegramDetailed(text, { previewUrl: a.telegramPreviewUrl, chatId: route.chatId });
   };
   let warnedSpanish = false;
 

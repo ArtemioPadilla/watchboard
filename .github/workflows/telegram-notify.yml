@@ -16,10 +16,15 @@ name: Telegram Channel Notifications
 # public/_hourly/today-updates.json, which only the disabled X steps of
 # hourly-scan.yml wrote, so this ran green 74 times from 9 Aug without
 # sending anything (review 2026-12, P-12).
+#
+# Also after every deploy (2026-12-15): an update whose event page was not
+# deployed yet went out at once with the tracker link; the run after "Build
+# and Deploy to GitHub Pages" edits that message to the event page
+# (scripts/lib/telegram-updates.ts, `linkEdit`). Editing never posts again.
 on:
-  # zizmor: dangerous-triggers reviewed (S-03): the only upstream, "Hourly Breaking News Scan", runs on schedule and workflow_dispatch in this repo, never on fork pull requests, so the triggering run is not attacker-controlled.
+  # zizmor: dangerous-triggers reviewed (S-03): the upstreams, "Hourly Breaking News Scan" (schedule, workflow_dispatch) and "Build and Deploy to GitHub Pages" (push to main, schedule, workflow_dispatch, workflow_run of the nightly), never run on fork pull requests in this repo, so the triggering run is not attacker-controlled.
   workflow_run:  # zizmor: ignore[dangerous-triggers]
-    workflows: ["Hourly Breaking News Scan"]
+    workflows: ["Hourly Breaking News Scan", "Build and Deploy to GitHub Pages"]
     types:
       - completed
   # Hourly commits pushed with GITHUB_TOKEN do not trigger `push`; this catches
@@ -52,8 +57,9 @@ jobs:
           || github.event.workflow_run.conclusion == 'success'
           || github.event.workflow_run.conclusion == 'failure' }}
     steps:
-      # ref: main, not the run's SHA: the hourly scan pushed after this
-      # workflow's trigger, and a re-run must see the sent log it pushed.
+      # ref: main, not the run's SHA: the hourly scan pushed digests after
+      # this workflow's trigger. The sent log is read from state/telegram at
+      # run time (ADR-0005), so a re-run sees what an earlier attempt pushed.
       - uses: actions/checkout@v5
         with:
           ref: main
@@ -63,6 +69,28 @@ jobs:
           node-version: 22
 
       - run: npm ci
+
+      # telegram-sent.json and telegram-sent-es.json live on state/telegram,
+      # not on main (ADR-0005). A failed pull stops the job before anything is
+      # posted: without the sent logs every digest of the last 12 h would go
+      # out again, in both languages.
+      - name: Pull sent log
+        id: state
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull telegram
+
+      # Read-only: the light scan's state (state.json `alerted`, alerts.json)
+      # is on state/light-scan, not main (ADR-0005), for any count of the
+      # alerts the channels already received. This job never pushes it.
+      # Optional: an unreadable copy is a warning, never a reason not to post.
+      - name: Pull light-scan state (read-only)
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull light-scan --optional
 
       - name: Post hourly tracker updates
         id: send
@@ -80,32 +108,39 @@ jobs:
 
       - name: Commit sent log
         id: commit
-        if: always()
+        if: always() && steps.state.outcome == 'success'
         env:
-          # push-state.sh alerts the PRIVATE ops chat on a final push failure.
+          # state-branch.ts alerts the PRIVATE ops chat on a final push failure.
           # TELEGRAM_CHANNEL_ID is passed only so it can refuse to alert when
           # the two secrets are ever the same chat.
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
-          PUSH_STATE_HINT: "These updates are public but telegram-sent.json is not on main — do NOT re-run; commit the sent log by hand."
+          PUSH_STATE_HINT: "These updates are public but the sent logs (telegram-sent.json, telegram-sent-es.json) are not on state/telegram — do NOT re-run; push them by hand."
+          STATE_SNAPSHOT_DIR: ${{ runner.temp }}/state-snapshot
+        # ADR-0005: one force-pushed commit on state/telegram (lease = the SHA
+        # "Pull sent log" read), never a commit on main, holding both sent logs:
+        # telegram-sent.json (English channel) and telegram-sent-es.json
+        # (Spanish channel, #614). Unchanged logs = no push.
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
           if [ ! -f public/_hourly/telegram-sent.json ] && [ ! -f public/_hourly/telegram-sent-es.json ]; then
             echo "No sent log written"
             exit 0
           fi
-          [ -f public/_hourly/telegram-sent.json ] && git add public/_hourly/telegram-sent.json
-          [ -f public/_hourly/telegram-sent-es.json ] && git add public/_hourly/telegram-sent-es.json
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-            exit 0
-          fi
-          git commit -m "chore(telegram): update sent log $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          PUSH_STATE_DETAIL="$(git show -p --format= HEAD -- public/_hourly/telegram-sent.json public/_hourly/telegram-sent-es.json | grep '^+.*"key"' | head -20)"
+          PUSH_STATE_DETAIL="$(cat public/_hourly/telegram-sent.json public/_hourly/telegram-sent-es.json 2>/dev/null | grep -o '"key": *"[^"]*"' | tail -20)"
           export PUSH_STATE_DETAIL
-          bash scripts/ci/push-state.sh telegram-sent 5
+          npx tsx scripts/ci/state-branch.ts push telegram
+
+      # 14 days of every pushed sent log (ADR-0005, "Se pierde").
+      - name: Keep this run's state as an artifact
+        if: always() && steps.state.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: telegram-state
+          path: ${{ runner.temp }}/state-snapshot/
+          retention-days: 14
+          if-no-files-found: ignore
 
       - name: Fail job if a post failed
         if: always() && steps.send.outcome == 'failure'

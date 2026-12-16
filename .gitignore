@@ -68,10 +68,10 @@ video/output/*.delay-ms
 video/src/data/breaking-data-*.json
 
 # Internal pipeline state — not for public deployment.
-# The light → heavy queue is NOT here any more: it has to be committed or the
-# heavy scan's fresh checkout never sees it (#376). It lives in
-# public/_hourly/pending-candidates.json and strip-private-files.ts keeps it
-# out of dist/.
+# The light → heavy queue is NOT here any more: the heavy scan's fresh
+# checkout never saw it (#376). It is public/_hourly/pending-candidates.json,
+# kept on state/light-scan (ADR-0005, below), and strip-private-files.ts
+# keeps it out of dist/.
 scripts/state/gazetteer.json
 scripts/state/aggregator-resolutions.json
 scout-coverage.txt
@@ -79,3 +79,20 @@ scout-coverage.txt
 
 # Third-party news photos used by the video prototypes (not ours to redistribute)
 video/public/proto/media/
+
+# Scan state (ADR-0005). Each writer keeps its files on its own orphan branch
+# (state/light-scan, state/hourly-scan, state/telegram), pushed by
+# scripts/ci/state-branch.ts; readers pull them into public/_hourly/ at run
+# time. Committing them to main again would bring back the history growth
+# the ADR removed. public/_hourly/archive/ and today-updates.json stay on main.
+public/_hourly/state.json
+public/_hourly/pending-candidates.json
+public/_hourly/triage-log.json
+public/_hourly/triage-log-[0-9]*.json
+public/_hourly/alerts.json
+public/_hourly/gdacs.json
+public/_hourly/freezer-log.json
+public/_hourly/heavy-state.json
+public/_hourly/heavy-triage.json
+public/_hourly/telegram-sent.json
+public/_hourly/telegram-sent-es.json

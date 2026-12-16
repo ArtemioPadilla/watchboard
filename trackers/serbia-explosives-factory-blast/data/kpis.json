@@ -13,20 +13,31 @@
   {
     "id": "deaths",
     "label": "Deaths",
-    "value": "At least 11",
+    "value": "At least 14",
     "color": "red",
-    "source": "Interior Ministry emergency sector via Al Jazeera, Dec 12",
+    "source": "Al Jazeera, Dec 13 (AP: 13)",
     "contested": false,
-    "lastUpdated": "2026-12-12T17:30:00Z"
+    "lastUpdated": "2026-12-16",
+    "delta": "+3 since Dec 12",
+    "deltaDetail": {
+      "value": 3,
+      "direction": "up",
+      "period": "since Dec 12"
+    }
   },
   {
     "id": "injured",
     "label": "Injured",
-    "value": "1,600+",
+    "value": "1,727",
     "color": "red",
-    "source": "Interior Ministry (Causic) via Al Jazeera, Dec 12",
+    "source": "Health Minister Loncar via Al Jazeera, Dec 13",
     "contested": true,
     "contestNote": "Al Jazeera's explainer says more than 1,700; early reports said about 700.",
-    "lastUpdated": "2026-12-12T17:30:00Z"
+    "lastUpdated": "2026-12-16",
+    "deltaDetail": {
+      "value": 127,
+      "direction": "up",
+      "period": "since Dec 12"
+    }
   }
 ]

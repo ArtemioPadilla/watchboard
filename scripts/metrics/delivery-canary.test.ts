@@ -4,18 +4,21 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawn } from 'node:child_process';
-import { evaluateDelivery, breakInput, lastTelegramSend, thresholdsFromEnv, CHECK_IDS, type DeliveryInputs } from './delivery-canary';
+import {
+  evaluateDelivery, breakInput, lastTelegramSend, thresholdsFromEnv, fetchSchedulerHealth, CHECK_IDS, SCHEDULER_HEALTH_URL, type DeliveryInputs,
+} from './delivery-canary';
 
 const NOW = new Date('2026-12-08T12:00:00Z');
 const ago = (min: number) => new Date(NOW.getTime() - min * 60_000).toISOString();
 const healthy: DeliveryInputs = {
   lightScanAt: ago(20), telegramAt: ago(300), lastDataCommitAt: ago(240), lastDeployStartedAt: ago(200), artifactBytes: 600_000_000,
+  scheduler: { reachable: true, configured: true, lightScan: { at: ago(10), ok: true, status: 204 } },
 };
 const status = (i: DeliveryInputs) => Object.fromEntries(evaluateDelivery(i, NOW).map((r) => [r.id, r.status]));
 
 describe('evaluateDelivery', () => {
   it('all green on a healthy pipeline', () => {
-    expect(status(healthy)).toEqual({ 'light-scan': 'ok', telegram: 'ok', deploy: 'ok', artifact: 'ok' });
+    expect(status(healthy)).toEqual({ 'light-scan': 'ok', telegram: 'ok', deploy: 'ok', artifact: 'ok', scheduler: 'ok' });
   });
 
   it('light scan: 60 min until the Worker scheduler lands, configurable to 30', () => {
@@ -39,6 +42,37 @@ describe('evaluateDelivery', () => {
   it('artifact: 1 GB is the Pages limit; unreadable is unknown, not ok', () => {
     expect(status({ ...healthy, artifactBytes: 1_000_000_000 }).artifact).toBe('fail');
     expect(status({ ...healthy, artifactBytes: null }).artifact).toBe('unknown');
+  });
+
+  // 2026-12-15: GITHUB_DISPATCH_TOKEN exists, with no expiry; this is how we notice it stopped working.
+  it('scheduler: missing, ok:false or older than 30 min fails; unreachable fails too', () => {
+    const sch = (scheduler: DeliveryInputs['scheduler']) => evaluateDelivery({ ...healthy, scheduler }, NOW).find((r) => r.id === 'scheduler')!;
+    expect(sch({ reachable: true, configured: true, lightScan: { at: ago(29), ok: true, status: 204 } }).status).toBe('ok');
+    expect(sch({ reachable: true, configured: true, lightScan: { at: ago(31), ok: true, status: 204 } })).toMatchObject({ status: 'fail', detail: expect.stringMatching(/stopped dispatching/) });
+    expect(sch({ reachable: true, configured: true, lightScan: { at: ago(5), ok: false, status: 401, error: 'Bad credentials' } })).toMatchObject({ status: 'fail', detail: expect.stringMatching(/HTTP 401: Bad credentials/) });
+    expect(sch({ reachable: true, configured: false, lightScan: null })).toMatchObject({ status: 'fail', detail: expect.stringMatching(/GITHUB_DISPATCH_TOKEN is not set/) });
+    expect(sch({ reachable: true, configured: true, lightScan: null }).status).toBe('fail');
+    expect(sch({ reachable: false, error: 'HTTP 503' })).toMatchObject({ status: 'fail', detail: expect.stringMatching(/not reachable \(HTTP 503\)/) });
+    expect(sch(undefined).status).toBe('unknown');
+    const strict = thresholdsFromEnv({ SCHEDULER_MAX_AGE_MIN: '20' } as NodeJS.ProcessEnv);
+    expect(evaluateDelivery({ ...healthy, scheduler: { reachable: true, lightScan: { at: ago(25), ok: true } } }, NOW, strict).at(-1)!.status).toBe('fail');
+  });
+
+  it('fetchSchedulerHealth reads dispatch.workflows["light-scan.yml"] from the Worker', async () => {
+    const calls: string[] = [];
+    const fake = (body: unknown, status = 200) => (async (url: string) => {
+      calls.push(url);
+      return new Response(JSON.stringify(body), { status });
+    }) as unknown as typeof fetch;
+    const live = { ok: true, dispatch: { configured: true, workflows: { 'light-scan.yml': { workflow: 'light-scan.yml', at: ago(3), ok: true, status: 204 }, 'post-social-queue.yml': null } } };
+    expect(await fetchSchedulerHealth(SCHEDULER_HEALTH_URL, fake(live))).toEqual({
+      reachable: true, configured: true, lightScan: live.dispatch.workflows['light-scan.yml'],
+    });
+    expect(calls).toEqual(['https://push.watchboard.dev/health']);
+    expect(await fetchSchedulerHealth('u', fake({ ok: true, dispatch: { configured: false, workflows: {} } }))).toEqual({ reachable: true, configured: false, lightScan: null });
+    expect(await fetchSchedulerHealth('u', fake({}, 500))).toEqual({ reachable: false, error: 'HTTP 500' });
+    const boom = (async () => { throw new Error('ENOTFOUND'); }) as unknown as typeof fetch;
+    expect(await fetchSchedulerHealth('u', boom)).toEqual({ reachable: false, error: 'ENOTFOUND' });
   });
 
   it('every check can be broken on purpose for the dry-run', () => {
@@ -75,7 +109,7 @@ describe('dry-run fires the private ops alert', () => {
       const p = spawn('npx', ['tsx', 'scripts/metrics/delivery-canary.ts', '--alert', '--break', 'light-scan'], {
         env: {
           ...process.env, GITHUB_TOKEN: '', GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '',
-          TELEGRAM_API_BASE: `http://127.0.0.1:${port}`, TELEGRAM_BOT_TOKEN: 'TEST', TELEGRAM_ALERT_CHAT_ID: '-100ops', TELEGRAM_CHANNEL_ID: '@public',
+          TELEGRAM_API_BASE: `http://127.0.0.1:${port}`, SCHEDULER_HEALTH_URL: `http://127.0.0.1:${port}/health`, TELEGRAM_BOT_TOKEN: 'TEST', TELEGRAM_ALERT_CHAT_ID: '-100ops', TELEGRAM_CHANNEL_ID: '@public',
         },
         stdio: 'ignore',
       });
@@ -83,9 +117,11 @@ describe('dry-run fires the private ops alert', () => {
     });
     server.close();
     expect(code).toBe(1);
-    expect(hits).toHaveLength(1);
-    expect(hits[0].url).toBe('/botTEST/sendMessage');
-    const params = new URLSearchParams(hits[0].body);
+    // The scheduler check read /health from the same fake server (no network).
+    const sends = hits.filter((h) => h.url !== '/health');
+    expect(sends).toHaveLength(1);
+    expect(sends[0].url).toBe('/botTEST/sendMessage');
+    const params = new URLSearchParams(sends[0].body);
     expect(params.get('chat_id')).toBe('-100ops');
     expect(params.get('text')).toContain('[DRY-RUN]');
     expect(params.get('text')).toContain('light-scan');

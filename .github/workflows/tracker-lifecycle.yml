@@ -227,6 +227,19 @@ jobs:
           name: scout-output
           path: /tmp/scout
 
+      # The heavy scan's new_tracker decisions are read from triage-log.json
+      # (state/light-scan) and heavy-triage.json (state/hourly-scan), not from
+      # main (ADR-0005). Optional: without them this run proposes nothing
+      # from the heavy scan, with a warning, and the next run reads them (the
+      # triage log keeps two weeks).
+      - name: Pull scan state
+        if: github.event_name != 'issues'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull light-scan hourly-scan --optional
+
       - name: Run the queue
         id: run
         if: github.event_name != 'issues'

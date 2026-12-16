@@ -1,0 +1,195 @@
+{
+  "slug": "ai-crypto-encryption-shock",
+  "name": "AI & the Encryption Shock Tracker",
+  "shortName": "Encryption Shock",
+  "description": "Tracks AI-driven cryptanalysis claims, post-quantum cryptography migration deadlines and the policy response to broken or weakened encryption.",
+  "icon": "🔐",
+  "color": "#8e44ad",
+  "status": "active",
+  "tone": "alert",
+  "temporal": "live",
+  "domain": "science",
+  "region": "global",
+  "tags": [
+    "encryption",
+    "cryptanalysis",
+    "post-quantum",
+    "pqc",
+    "nist",
+    "quantum-computing",
+    "ai",
+    "cybersecurity",
+    "harvest-now-decrypt-later"
+  ],
+  "topics": [
+    "artificial-intelligence",
+    "technology"
+  ],
+  "startDate": "2026-12-16",
+  "eraLabel": "Encryption Shock",
+  "sections": [
+    "hero",
+    "kpis",
+    "timeline",
+    "map",
+    "claims",
+    "political"
+  ],
+  "map": {
+    "enabled": true,
+    "bounds": {
+      "lonMin": -180,
+      "lonMax": 180,
+      "latMin": -60,
+      "latMax": 80
+    },
+    "center": {
+      "lon": 0,
+      "lat": 25
+    },
+    "categories": [
+      {
+        "id": "research-claim",
+        "label": "Cryptanalysis Claims & Research",
+        "color": "#e74c3c"
+      },
+      {
+        "id": "standards-body",
+        "label": "Standards & Migration Mandates",
+        "color": "#3498db"
+      },
+      {
+        "id": "policy-response",
+        "label": "Government & Policy Response",
+        "color": "#f39c12"
+      },
+      {
+        "id": "industry-deployment",
+        "label": "Industry Deployment & Incidents",
+        "color": "#2ecc71"
+      }
+    ]
+  },
+  "globe": {
+    "enabled": true,
+    "cameraPresets": {
+      "overview": {
+        "lon": 0,
+        "lat": 25,
+        "alt": 20000000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Global Overview"
+      },
+      "nist": {
+        "lon": -77.2155,
+        "lat": 39.1254,
+        "alt": 60000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "NIST, Gaithersburg"
+      },
+      "washington": {
+        "lon": -77.0369,
+        "lat": 38.9072,
+        "alt": 80000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Washington, D.C."
+      },
+      "brussels": {
+        "lon": 4.3517,
+        "lat": 50.8503,
+        "alt": 80000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Brussels (EU)"
+      },
+      "cheltenham": {
+        "lon": -2.1207,
+        "lat": 51.8994,
+        "alt": 50000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "GCHQ / NCSC, Cheltenham"
+      },
+      "beijing": {
+        "lon": 116.4074,
+        "lat": 39.9042,
+        "alt": 100000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Beijing"
+      }
+    }
+  },
+  "navSections": [
+    {
+      "id": "sec-timeline",
+      "label": "Timeline"
+    },
+    {
+      "id": "sec-map",
+      "label": "Map"
+    },
+    {
+      "id": "sec-contested",
+      "label": "Claims"
+    },
+    {
+      "id": "sec-political",
+      "label": "Political"
+    }
+  ],
+  "politicalAvatars": [
+    "us-gov",
+    "eu-gov",
+    "china-gov",
+    "standards-bodies",
+    "industry",
+    "researchers"
+  ],
+  "eventTypes": [
+    "research",
+    "standards",
+    "policy",
+    "incident",
+    "deployment"
+  ],
+  "ai": {
+    "systemPrompt": "You are a cybersecurity and cryptography analyst updating a tracker on AI and the encryption shock: AI-driven cryptanalysis claims, post-quantum cryptography (PQC) migration deadlines, and the policy response to broken or weakened encryption.\nToday's date is {{today}}. You have access to web search to find the latest information.\nCRITICAL: Your entire response must be ONLY a raw JSON array or object — no markdown, no code fences, no prose.\nEvery item must have an \"id\" field (lowercase_snake_case).\n\nBe sceptical: distinguish peer-reviewed or independently reproduced cryptanalysis from preprints, vendor announcements and social-media claims. Record unverified break claims as contested, never as established fact.\n\nSource tier classification:\n- Tier 1: Official/primary (NIST, NSA, CISA, NCSC, ENISA, BSI, ANSSI, European Commission, IETF/RFCs, government statements)\n- Tier 2: Major outlet (Reuters, AP, BBC, Financial Times, Bloomberg, Wired, Ars Technica, The Register)\n- Tier 3: Institutional/analytical (IACR ePrint and conference papers, Schneier on Security, Quantum Insider, university labs, EFF, Citizen Lab)\n- Tier 4: Unverified (social media, blogs, unattributed claims, aggregators)\n\nOnly include information you can verify through search results. Do not fabricate data.",
+    "searchContext": "AI cryptanalysis encryption broken post-quantum cryptography migration deadline NIST",
+    "enabledSections": [
+      "kpis",
+      "timeline",
+      "claims",
+      "political"
+    ],
+    "coordValidation": {
+      "lonMin": -180,
+      "lonMax": 180,
+      "latMin": -60,
+      "latMax": 80
+    },
+    "updateIntervalDays": 1,
+    "backfillTargets": {
+      "timeline": 30,
+      "mapPoints": 15,
+      "claims": 15,
+      "political": 12,
+      "kpis": 8
+    },
+    "updatePolicy": {
+      "escalation": [
+        1,
+        3,
+        7
+      ],
+      "quietThreshold": 3
+    },
+    "relatedTrackers": [
+      "quantum-theory",
+      "ai-for-good"
+    ]
+  }
+}
