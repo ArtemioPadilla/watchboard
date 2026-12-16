@@ -8,18 +8,23 @@ import {
   type RouteDecision,
 } from '../src/lib/keyword-match';
 import { loadAllTrackers } from '../scripts/lib/load-trackers-node.js';
+import { buildTitleMatcher, titleEntities } from '../scripts/lib/entity-anchors';
+import { loadEntityAnchors } from '../scripts/lib/entity-anchors-node';
+import { loadCatalog } from '../scripts/ontology/extract-entities';
 
 /**
  * Precision and recall of the light scan's keyword routing (P-11 of the
  * 2026-12 review), measured on a labelled fixture of real candidates.
  *
- * tests/fixtures/scan-scoring/candidates.json holds 262 headlines from the
+ * tests/fixtures/scan-scoring/candidates.json holds 318 headlines from the
  * triage logs, each with the decision and tracker(s) a reader would choose;
  * its header states the labelling policy and how the sample was drawn.
  * corpus.json is a snapshot of the active trackers' index inputs (slug, tags
- * + name, searchContext — what scripts/hourly-light-scan.ts feeds
- * buildKeywordIndices), in the scan's order, so tracker edits cannot move
- * these numbers. Refresh it deliberately:
+ * + name, searchContext, and the focus entities scripts/lib/entity-anchors.ts
+ * picks — what scripts/hourly-light-scan.ts feeds buildKeywordIndices), in
+ * the scan's order, so tracker edits cannot move these numbers. The entities
+ * a headline names come from the committed catalog (ontology/entities/,
+ * ON-04) through the ON-05 extractor. Refresh the corpus deliberately:
  *
  *   UPDATE_SCAN_CORPUS=1 npx vitest run tests/scan-scoring.test.ts
  *
@@ -32,7 +37,7 @@ import { loadAllTrackers } from '../scripts/lib/load-trackers-node.js';
 
 const DIR = join(__dirname, 'fixtures', 'scan-scoring');
 
-interface CorpusEntry { slug: string; keywords: string[]; searchContext?: string }
+interface CorpusEntry { slug: string; keywords: string[]; searchContext?: string; focusEntities?: string[] }
 interface FixtureCandidate {
   id: string;
   title: string;
@@ -44,12 +49,15 @@ interface FixtureCandidate {
 }
 
 function snapshotCorpus(): CorpusEntry[] {
-  return (loadAllTrackers() as any[])
+  const all = loadAllTrackers() as any[];
+  const anchors = loadEntityAnchors(all);
+  return all
     .filter((t) => t.status === 'active')
     .map((t) => ({
       slug: t.slug,
       keywords: [...(Array.isArray(t.tags) ? t.tags : []), ...(t.name ? [t.name] : [])],
       searchContext: t.ai?.searchContext,
+      focusEntities: anchors.bySlug.get(t.slug) ?? [],
     }));
 }
 
@@ -64,8 +72,15 @@ const fixture = JSON.parse(readFileSync(join(DIR, 'candidates.json'), 'utf8')) a
 };
 const candidates = fixture.candidates;
 const indices = buildKeywordIndices(corpus);
+/** The same corpus without entity anchors: routing as it was before ON-11. */
+const keywordOnly = buildKeywordIndices(corpus.map(({ focusEntities: _, ...c }) => c));
+const matcher = buildTitleMatcher(loadCatalog(join(__dirname, '..', 'ontology', 'entities')));
 
-function route(c: Pick<FixtureCandidate, 'title' | 'source' | 'sourceTier'>, idx: Map<string, KeywordIndex> = indices) {
+function route(
+  c: Pick<FixtureCandidate, 'title' | 'source' | 'sourceTier'>,
+  idx: Map<string, KeywordIndex> = indices,
+  entities = true,
+) {
   return routeCandidate(
     {
       title: c.title,
@@ -77,6 +92,7 @@ function route(c: Pick<FixtureCandidate, 'title' | 'source' | 'sourceTier'>, idx
       sourceTier: c.sourceTier,
     },
     idx,
+    entities ? titleEntities(matcher, c.title) : undefined,
   );
 }
 
@@ -130,17 +146,32 @@ function table(title: string, m: Record<Klass, Pr>): string {
 }
 
 const current = measure((c) => route(c));
+// Keyword and slug anchors only, on the same rows: the "before" of ON-11.
+const withoutEntities = measure((c) => route(c, keywordOnly, false));
 // What the light scan actually did at the time, with that day's corpus: the
 // "before" column. Not comparable item by item (trackers were added and
 // archived since), but it is what readers of the alerts saw.
 const logged = measure((c) => ({ decision: c.logged.decision, tracker: c.logged.tracker ?? '' }));
 
-/** Measured on 2026-12-08 after tuning; rounded down. */
+/**
+ * Measured on 2026-12-16 with entity anchors (ON-11), on the 318 rows;
+ * rounded down. The 262 rows of 2026-12-08 gave, before → after ON-11:
+ * alert 0.659/0.707 → 0.674/0.756, queue 0.642/0.542 → 0.645/0.563,
+ * actionable 0.793/0.710 → 0.800/0.743, discard 0.561/0.696 → 0.576/0.671
+ * (precision/recall); the "without entity anchors" table gives the same
+ * comparison on all 318. Discard recall is the one rate that falls (0.707 →
+ * 0.646 on the 318): headlines about Netanyahu's trial and a rally against
+ * him (c199, c209, c301), labelled discard, now queue to israel-palestine
+ * like the coalition headlines labelled queue (c138, c162, c263…), which
+ * keywords cannot tell apart; an investor piece naming Nvidia next to an
+ * event word ("launched", c286); and a market headline naming China and
+ * Beijing, two names (c306).
+ */
 const FLOORS: Record<Klass, { precision: number; recall: number }> = {
-  alert: { precision: 0.65, recall: 0.7 },
-  queue: { precision: 0.64, recall: 0.54 },
-  discard: { precision: 0.56, recall: 0.69 },
-  actionable: { precision: 0.79, recall: 0.71 },
+  alert: { precision: 0.65, recall: 0.72 },
+  queue: { precision: 0.7, recall: 0.63 },
+  discard: { precision: 0.56, recall: 0.64 },
+  actionable: { precision: 0.83, recall: 0.79 },
 };
 
 describe('scan-scoring fixture', () => {
@@ -162,11 +193,23 @@ describe('scan-scoring fixture', () => {
   });
 
   it('reports precision and recall per decision', () => {
-    console.info(`\n${table('routeCandidate (now)', current)}\n\n${table('light scan as logged', logged)}\n`);
+    console.info(
+      `\n${table('routeCandidate (now)', current)}\n\n${table('without entity anchors', withoutEntities)}` +
+        `\n\n${table('light scan as logged', logged)}\n`,
+    );
     for (const k of Object.keys(FLOORS) as Klass[]) {
       expect(current[k].precision, `${k} precision`).toBeGreaterThanOrEqual(FLOORS[k].precision);
       expect(current[k].recall, `${k} recall`).toBeGreaterThanOrEqual(FLOORS[k].recall);
     }
+  });
+
+  it('entity anchors raise alert, queue and actionable precision and recall (ON-11)', () => {
+    for (const k of ['alert', 'queue', 'actionable'] as const) {
+      expect(current[k].precision, `${k} precision`).toBeGreaterThanOrEqual(withoutEntities[k].precision);
+      expect(current[k].recall, `${k} recall`).toBeGreaterThan(withoutEntities[k].recall);
+    }
+    // Fewer headlines that belong nowhere reach the heavy scan's queue.
+    expect(current.discard.precision).toBeGreaterThan(withoutEntities.discard.precision);
   });
 
   it('alerts are at least twice as precise as what the scan logged', () => {
@@ -251,6 +294,49 @@ describe('cases named in the 2026-12 latency audit', () => {
   it('the Pope\'s lung-cancer diagnosis still alerts', () => {
     for (const c of byTitle('Pope Leo diagnosed with lung cancer')) {
       expect(route(c)).toMatchObject({ decision: 'alert', tracker: 'pope-leo-health-crisis' });
+    }
+  });
+});
+
+describe('entity anchors (ontology ON-11)', () => {
+  it('a Houthi attack goes to one tracker and is queued for every tracker that follows the Houthis', () => {
+    for (const c of byTitle('Houthis trade blame for deadly strikes on Taiz market')) {
+      const r = route(c);
+      expect(r).toMatchObject({ decision: 'alert', tracker: 'yemen-conflict' });
+      expect([...r.alsoTrackers].sort()).toEqual(['mecca-defense-pact', 'saudi-arabia']);
+    }
+  });
+
+  it('names absent from the tags count: María Corina Machado queues to venezuela', () => {
+    for (const c of byTitle('María Corina Machado regresa a Venezuela')) {
+      expect(route(c, keywordOnly, false).decision).toBe('discard');
+      expect(route(c)).toMatchObject({ decision: 'queue', tracker: 'venezuela' });
+    }
+  });
+
+  it('a one-word alias is no anchor: Paraguay\'s Peña never reaches pena-nieto-presidency', () => {
+    for (const fragment of ['Santiago Peña', "Paraguay's Peña resigns"]) {
+      for (const c of byTitle(fragment)) expect(route(c).alsoTrackers, c.title).not.toContain('pena-nieto-presidency');
+    }
+  });
+
+  it('an entity the tags do not name needs an event or a second name: Nasdaq market chatter is discarded', () => {
+    for (const c of byTitle('Nasdaq Rallies In Tech Turnaround')) expect(route(c).decision).toBe('discard');
+  });
+
+  it('an excluded pair never anchors: the WHO on Cuba stays with cuba-crises and does not alert', () => {
+    for (const c of byTitle('WHO chief calls on US to lift oil blockade on Cuba')) {
+      const r = route(c);
+      expect(r).toMatchObject({ decision: 'queue', tracker: 'cuba-crises' });
+      expect(r.alsoTrackers).toEqual([]);
+    }
+  });
+
+  it('discards reach no extra tracker', () => {
+    for (const c of candidates) {
+      const r = route(c);
+      if (r.decision === 'discard') expect(r.alsoTrackers, c.id).toEqual([]);
+      expect(r.alsoTrackers, c.id).not.toContain(r.tracker);
     }
   });
 });

@@ -62,6 +62,22 @@ export interface KeywordIndex {
   anchors: Set<string>;
   /** Alphanumeric designators in the index ("mh17"). See conflictingCode(). */
   codes: Set<string>;
+  /**
+   * Catalog entities (Wikidata QIDs, ontology ON-04) that count as anchors
+   * for this tracker: the focus entities scripts/lib/entity-anchors.ts picks
+   * from the tracker's own events (ON-05). Matched against the entities the
+   * light scan extracts from the headline, never by a word of their own.
+   */
+  entityAnchors?: Set<string>;
+}
+
+/**
+ * A catalog entity a headline names, as scripts/lib/entity-anchors.ts
+ * extracts it: the entity id and the words the title wrote it with.
+ */
+export interface TitleEntity {
+  id: string;
+  surface: string;
 }
 
 export interface ScoreDetail {
@@ -84,6 +100,13 @@ export interface ScoreDetail {
   event?: boolean;
   /** The title is an explainer, analysis, video, live blog or guide. */
   feature?: boolean;
+  /** Entity anchors of this tracker the title names (TitleEntity ids), in title order. */
+  entities?: string[];
+  /**
+   * How many of `anchorHits` are entity anchors the tracker's own tags and
+   * searchContext do not name (weaker evidence; see hasSubstance).
+   */
+  looseHits?: number;
 }
 
 /**
@@ -320,10 +343,23 @@ function isEvent(titleTokens: Set<string>): boolean {
  */
 const NOT_BREAKING_FACTOR = 0.83;
 
+/**
+ * Anchor hits that count toward `hits`: slug anchors alone stop at 2 (the
+ * two words of "Saudi Arabia" are one name), and an entity anchor can add a
+ * third ("Houthis" in a Saudi Arabia headline), which saturates the match
+ * like three specific tokens.
+ */
+const ANCHOR_CAP = 3;
+
 /** At most this much is added to a score to rank trackers by raw evidence when the rest saturates. */
 const TIE_BREAK_WEIGHT = 0.01;
 
-type TrackerLike = Pick<TrackerConfig, 'slug'> & { keywords?: string[]; searchContext?: string };
+type TrackerLike = Pick<TrackerConfig, 'slug'> & {
+  keywords?: string[];
+  searchContext?: string;
+  /** Entity ids that anchor this tracker (scripts/lib/entity-anchors.ts). */
+  focusEntities?: string[];
+};
 
 function rawIndex(tracker: TrackerLike): { tokens: Set<string>; phrases: string[] } {
   const tokens = new Set<string>();
@@ -380,6 +416,7 @@ export function buildKeywordIndices(trackers: TrackerLike[]): Map<string, Keywor
       phrases: r.phrases,
       anchors: slugAnchors(t.slug, slugDf),
       codes: codesOf(r.tokens),
+      ...(t.focusEntities?.length ? { entityAnchors: new Set(t.focusEntities) } : {}),
     });
   }
   // Stash df on the map itself so scoreCandidate can resolve specific vs common
@@ -400,6 +437,7 @@ export function buildKeywordIndex(tracker: TrackerLike): KeywordIndex {
     phrases: r.phrases,
     anchors: slugAnchors(tracker.slug),
     codes: codesOf(r.tokens),
+    ...(tracker.focusEntities?.length ? { entityAnchors: new Set(tracker.focusEntities) } : {}),
   };
 }
 
@@ -429,7 +467,7 @@ function titleFeatures(title: string): TitleFeatures {
  * can route on substance (specificHits, phraseHits, anchorHits), not just the
  * scalar score. Empty indices return zero unconditionally.
  *
- *   hits   = specificHits + min(2, anchorHits) + (anchorHits > 0 && event ? 1 : 0)
+ *   hits   = specificHits + min(3, min(2, slugAnchors) + entityAnchors) + (anchorHits > 0 && event ? 1 : 0)
  *   match  = min(1, min(1, hits / 3) + min(1, phraseHits) * 0.3 + min(1, commonHits / 4) * 0.1)
  *   base   = match * tierMult * (breaking ? 1 : NOT_BREAKING_FACTOR)
  *   score  = base + up to TIE_BREAK_WEIGHT for raw evidence (0 when base is 0)
@@ -442,6 +480,11 @@ function titleFeatures(title: string): TitleFeatures {
  *   three tags of europe-climate-crisis-2026 and alerted at 0.95.
  * - A title naming a sibling code of the tracker's own ("MH370" against
  *   "mh17") scores zero for that tracker.
+ * - Entity anchors (ontology ON-11): each focus entity of the tracker that
+ *   `titleEntities` names is one more anchor, like a slug anchor ("Hamas",
+ *   "Nicolás Maduro", "Rapid Support Forces"); its words no longer count as
+ *   plain token hits, and an entity whose words a slug anchor already
+ *   counted adds nothing. Without `titleEntities` the score is what it was.
  *
  * Tier weight is multiplicative: a candidate with no matched tokens scores 0,
  * not the tier floor. Common tokens (high DF) contribute marginally so that
@@ -451,10 +494,12 @@ export function scoreCandidateDetailed(
   candidate: Candidate,
   index: KeywordIndex,
   corpus?: Map<string, KeywordIndex>,
+  titleEntities?: readonly TitleEntity[],
 ): ScoreDetail {
   const zero: ScoreDetail = { score: 0, specificHits: 0, commonHits: 0, phraseHits: 0, anchorHits: 0 };
   const anchors = index.anchors ?? new Set<string>();
-  if (index.tokens.size === 0 && index.phrases.length === 0 && anchors.size === 0) return zero;
+  const entityAnchors = index.entityAnchors;
+  if (index.tokens.size === 0 && index.phrases.length === 0 && anchors.size === 0 && !entityAnchors?.size) return zero;
   const { distinct, event, feature, proper } = titleFeatures(candidate.title);
   if (distinct.size === 0) return zero;
   if (conflictingCode(distinct, index.codes ?? new Set())) return { ...zero, event, feature };
@@ -479,6 +524,31 @@ export function scoreCandidateDetailed(
       anchorHits++;
       named.add(a);
       for (const alias of COUNTRY_ALIAS_TOKENS.get(a) ?? []) named.add(alias);
+    }
+  }
+
+  // Entity anchors add only the evidence the tracker's own words did not
+  // already give. An entity whose words a slug anchor counted ("Gaza City"
+  // after gaza-war's "gaza") or that the tracker's tags name as specific
+  // tokens ("Kim Jong Un": "kim", "jong" for north-korea) adds nothing; any
+  // other is one anchor hit, replacing the common-token hits of its words.
+  // Every one is reported in `entities`, so routing can reach the other
+  // trackers it anchors.
+  const isSpecific = (tok: string): boolean => !useDf || (df!.get(tok) ?? 1) <= specificCutoff;
+  const entities: string[] = [];
+  let entityHits = 0;
+  // Entity anchors none of whose words the tracker's tags and searchContext
+  // contain ("Nasdaq" for global-recession-risk): weaker, see hasSubstance.
+  let looseHits = 0;
+  if (entityAnchors?.size && titleEntities?.length) {
+    for (const te of titleEntities) {
+      if (!entityAnchors.has(te.id) || entities.includes(te.id)) continue;
+      entities.push(te.id);
+      const words = tokenize(te.surface);
+      if (words.some((w) => named.has(w) || (index.tokens.has(w) && isSpecific(w)))) continue;
+      for (const w of words) named.add(w);
+      entityHits++;
+      if (!words.some((w) => index.tokens.has(w))) looseHits++;
     }
   }
 
@@ -514,7 +584,9 @@ export function scoreCandidateDetailed(
   // the same to a keyword matcher, and the alert needs one more piece of
   // evidence. Phrases add up to 0.3; common tokens contribute marginally
   // (0.10 cap) so geo boilerplate can't push past the threshold on its own.
-  const hits = specificHits + Math.min(2, anchorHits) + (anchorHits > 0 && event ? 1 : 0);
+  const slugHits = anchorHits;
+  anchorHits = slugHits + entityHits;
+  const hits = specificHits + Math.min(ANCHOR_CAP, Math.min(2, slugHits) + entityHits) + (anchorHits > 0 && event ? 1 : 0);
   const match = Math.min(
     1,
     Math.min(1, hits / 3) +
@@ -531,7 +603,7 @@ export function scoreCandidateDetailed(
   // Presidency" took every Paraguay story. Up to 0.01 on top ranks
   // by the evidence itself, so the tracker named twice wins. It only ever
   // adds, so no candidate falls under a threshold it used to clear.
-  const evidence = Math.min(1, (specificHits + 2 * anchorHits + phraseHits) / 10);
+  const evidence = Math.min(1, (specificHits + 2 * (slugHits + entityHits) - looseHits + phraseHits) / 10);
   const base = match * tierMult * (breaking ? 1 : NOT_BREAKING_FACTOR);
 
   return {
@@ -542,6 +614,7 @@ export function scoreCandidateDetailed(
     anchorHits,
     event,
     feature,
+    ...(entities.length ? { entities, looseHits } : {}),
   };
 }
 
@@ -571,16 +644,24 @@ export function scoreCandidate(
  * anchor alone does not: "Sheinbaum" or "Gaza" in a headline is a mention,
  * and over the 15k titles of the Oct–Dec triage logs it would have queued 44%
  * more candidates. Both the alert path and the defer path use it.
+ *
+ * An entity anchor (ON-11) that the tracker's own tags and searchContext do
+ * not name ("Nasdaq" for global-recession-risk) is a weaker name than the
+ * tracker's own: it passes with an event word or a second anchor, not with
+ * one plain token. "Nasdaq rallies in tech turnaround" is market chatter,
+ * not news. One the tags name ("Elon Musk", tag "Musk") counts in full.
  */
 export function hasSubstance(
-  detail: Pick<ScoreDetail, 'specificHits' | 'phraseHits'> & { anchorHits?: number; event?: boolean },
+  detail: Pick<ScoreDetail, 'specificHits' | 'phraseHits'> & { anchorHits?: number; looseHits?: number; event?: boolean },
 ): boolean {
   const anchors = detail.anchorHits ?? 0;
+  const own = anchors - (detail.looseHits ?? 0);
   return (
     detail.specificHits >= 2 ||
     (detail.specificHits >= 1 && detail.phraseHits >= 1) ||
     anchors >= 2 ||
-    (anchors >= 1 && (detail.event === true || detail.specificHits >= 1 || detail.phraseHits >= 1))
+    (anchors >= 1 && detail.event === true) ||
+    (own >= 1 && (detail.specificHits >= 1 || detail.phraseHits >= 1))
   );
 }
 
@@ -591,23 +672,61 @@ export interface RouteResult {
   /** Best-scoring tracker, '' when nothing scored above zero. */
   tracker: string;
   detail: ScoreDetail;
+  /**
+   * Other trackers the candidate is queued for (ontology ON-11): those that
+   * have an entity the best tracker matched on among their own entity
+   * anchors, highest score first. Empty for a discard. The public alert,
+   * its cooldown and its dedupe stay with `tracker` alone: one alert per
+   * story, however many trackers follow the entity.
+   */
+  alsoTrackers: string[];
+}
+
+/** At most this many extra trackers per candidate (an anchor entity has at most ANCHOR_MAX_TRACKERS). */
+export const MAX_ALSO_TRACKERS = 3;
+
+/**
+ * Trackers other than `best` whose entity anchors include one of `entities`,
+ * by score (highest first, then in `indices` order).
+ */
+export function focusTrackersOf(
+  entities: readonly string[] | undefined,
+  best: string,
+  indices: Map<string, KeywordIndex>,
+  scores: Map<string, number> = new Map(),
+): string[] {
+  if (!entities?.length) return [];
+  const out: string[] = [];
+  for (const [slug, index] of indices) {
+    if (slug === best || !index.entityAnchors) continue;
+    if (entities.some((id) => index.entityAnchors!.has(id))) out.push(slug);
+  }
+  const order = new Map(out.map((s, i) => [s, i]));
+  return out
+    .sort((a, b) => (scores.get(b) ?? 0) - (scores.get(a) ?? 0) || order.get(a)! - order.get(b)!)
+    .slice(0, MAX_ALSO_TRACKERS);
 }
 
 /**
  * The light scan's routing decision as a pure function: pick the
  * best-scoring tracker (the first one wins a tie, so pass the indices in the
  * scan's order), then alert / queue / discard on the thresholds and the
- * substance gate. scripts/hourly-light-scan.ts inlines the same steps; the
+ * substance gate, and list the other trackers that follow an entity the
+ * best tracker matched on (`alsoTrackers`, ON-11). scripts/hourly-light-scan.ts
+ * calls it with the headline's entities (scripts/lib/entity-anchors.ts); the
  * labelled fixture in tests/fixtures/scan-scoring measures this function.
  */
 export function routeCandidate(
   candidate: Candidate,
   indices: Map<string, KeywordIndex>,
+  titleEntities?: readonly TitleEntity[],
 ): RouteResult {
   let best: ScoreDetail = { score: 0, specificHits: 0, commonHits: 0, phraseHits: 0 };
   let tracker = '';
+  const scores = new Map<string, number>();
   for (const [slug, index] of indices) {
-    const d = scoreCandidateDetailed(candidate, index, indices);
+    const d = scoreCandidateDetailed(candidate, index, indices, titleEntities);
+    scores.set(slug, d.score);
     if (d.score > best.score) {
       best = d;
       tracker = slug;
@@ -617,5 +736,6 @@ export function routeCandidate(
   let decision: RouteDecision = 'discard';
   if (tracker && substance && best.score >= HIGH_THRESHOLD) decision = 'alert';
   else if (tracker && substance && best.score >= MODERATE_THRESHOLD) decision = 'queue';
-  return { decision, tracker, detail: best };
+  const alsoTrackers = decision === 'discard' ? [] : focusTrackersOf(best.entities, tracker, indices, scores);
+  return { decision, tracker, detail: best, alsoTrackers };
 }

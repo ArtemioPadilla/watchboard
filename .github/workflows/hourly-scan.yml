@@ -295,7 +295,7 @@ jobs:
             WORK IT YOURSELF: you have Read and Write only. Do not start sub-agents (Task/Agent) or background tasks, and do not stop to "wait" for anything: when you stop, the run ends and nothing resumes.
 
             STEP 1 — read in parallel:
-            - /tmp/hourly-candidates.json — array of {title, source, matchedTracker, feedOrigin, url, timestamp}. `timestamp` is the feed's publication time. `matchedTracker` is only a keyword guess.
+            - /tmp/hourly-candidates.json — array of {title, source, matchedTracker, alsoTrackers?, feedOrigin, url, timestamp}. `timestamp` is the feed's publication time. `matchedTracker` is only a keyword guess; `alsoTrackers`, when present, lists other trackers that follow a person, group or place the headline names.
             - /tmp/hourly-context.json — {trackerSlug: [titles of events filed in the last 3 days]}
             - /tmp/hourly-context-urls.json — {trackerSlug: [source URLs those events cite]}
             - /tmp/tracker-catalog.json — every tracker: {slug, name, description, status, temporal, domain, region}
@@ -325,6 +325,7 @@ jobs:
             }
             - `decisions` has one entry per candidate, discards included.
             - `updates` groups the "update" decisions by tracker; `newTrackers` holds the "new_tracker" ones. suggestedSlug is lowercase kebab-case and not a slug in the catalog.
+            - An update that is a significant new development for more than one active tracker (check its `alsoTrackers`) goes under each of them in `updates`; its entry in `decisions` names the best one.
             - Every `timestamp` is the item's publication time from the feed, never the scan time.
             - `summary` is one factual sentence: what happened, who, where and when. No speculation, no adjectives the source does not use.
 
