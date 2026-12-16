@@ -81,6 +81,22 @@ export interface KpiFreshness {
   stale: StaleKpi[];
 }
 
+/**
+ * The two kinds of stale KPI, which call for different fixes (#544): an
+ * undated one was never stamped by anybody, so nothing can say when it was
+ * last true; a dated one was checked once and not since, which is what the
+ * KPI refresh rotation (kpi-refresh.yml) re-verifies.
+ */
+export function splitStaleKpis(kpis: KpiFreshness): { undated: number; old: number } {
+  const undated = kpis.stale.filter((k) => k.ageDays === null).length;
+  return { undated, old: kpis.stale.length - undated };
+}
+
+const splitText = (kpis: KpiFreshness): string => {
+  const { undated, old } = splitStaleKpis(kpis);
+  return `${undated} undated, ${old} dated more than ${KPI_STALE_DAYS}d ago`;
+};
+
 export interface TrackerFreshness {
   slug: string;
   lastRun: string | null;
@@ -263,7 +279,7 @@ export function evaluate(trackers: TrackerFreshness[], kpis?: KpiFreshness): Fre
     if (kpis.stale.length > 0 && ratio >= KPI_STALE_RATIO) {
       reasons.push(
         `${kpis.stale.length}/${kpis.liveCount} KPIs on live trackers (${Math.round(ratio * 100)}%) ` +
-          `were last verified more than ${KPI_STALE_DAYS}d ago or carry no date.`,
+          `were last verified more than ${KPI_STALE_DAYS}d ago or carry no date (${splitText(kpis)}).`,
       );
     }
   }
@@ -315,7 +331,7 @@ function main(): void {
   );
 
   console.log(
-    `[freshness] Live KPIs older than ${KPI_STALE_DAYS}d or undated: ${kpis.stale.length}/${kpis.liveCount}`,
+    `[freshness] Live KPIs older than ${KPI_STALE_DAYS}d or undated: ${kpis.stale.length}/${kpis.liveCount} (${splitText(kpis)})`,
   );
   for (const k of kpis.stale) {
     console.log(
@@ -335,6 +351,8 @@ function main(): void {
         `stale_count=${report.staleCount}\n` +
         `active_count=${report.activeCount}\n` +
         `kpi_stale_count=${kpis.stale.length}\n` +
+        `kpi_undated_count=${splitStaleKpis(kpis).undated}\n` +
+        `kpi_old_count=${splitStaleKpis(kpis).old}\n` +
         `kpi_live_count=${kpis.liveCount}\n`,
     );
   }
@@ -356,18 +374,19 @@ export function renderKpiSummary(kpis: KpiFreshness): string {
   const lines = [
     `### Live KPIs older than ${KPI_STALE_DAYS} days`,
     '',
-    `${kpis.stale.length} of ${kpis.liveCount} KPIs on live trackers. Every one is listed in the step log.`,
+    `${kpis.stale.length} of ${kpis.liveCount} KPIs on live trackers (${splitText(kpis)}). Every one is listed in the step log.`,
     '',
   ];
   if (kpis.stale.length === 0) return lines.join('\n') + '\n';
   const byTracker = new Map<string, StaleKpi[]>();
   for (const k of kpis.stale) byTracker.set(k.slug, [...(byTracker.get(k.slug) ?? []), k]);
-  lines.push('| Tracker | Stale KPIs | Oldest |', '|---|---|---|');
+  lines.push('| Tracker | Stale KPIs | Undated | Oldest |', '|---|---|---|---|');
   const rows = [...byTracker.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
   for (const [slug, list] of rows) {
     const oldest = list[0];
     const age = oldest.ageDays === null ? 'undated' : `${oldest.ageDays}d`;
-    lines.push(`| ${slug} | ${list.length} | ${oldest.id} (${age}) |`);
+    const undated = list.filter((k) => k.ageDays === null).length;
+    lines.push(`| ${slug} | ${list.length} | ${undated} | ${oldest.id} (${age}) |`);
   }
   return lines.join('\n') + '\n\n';
 }

@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { HAPPENING_ID_RE, type Happening } from '../src/lib/ontology/schemas';
 import { TimelineEventSchema } from '../src/lib/schemas';
 import { loadHappenings, SAMPLE_PATH, SAMPLE_SIZE, type CheckedHappening } from '../scripts/ontology/sample-happenings';
+import { acceptedLinks } from '../scripts/ontology/ingest-audit';
 
 const ROOT = process.cwd();
 const happenings: Happening[] = loadHappenings(path.join(ROOT, 'ontology', 'happenings'));
@@ -49,7 +50,11 @@ describe('ontology/happenings', () => {
     const want = new Map<string, string>(happenings.flatMap((h) => h.members.map((m): [string, string] => [`${m.tracker}/${m.event}`, h.id])));
     const carried = [...want].filter(([k, id]) => events.get(k) === id).length;
     expect(carried / want.size).toBeGreaterThanOrEqual(0.9);
-    const wrong = [...events].filter(([k, v]) => v !== undefined && want.get(k) !== v);
+    // A link an ingestion agent proposed and ingest-accept.ts accepted
+    // (ON-07) joins the happening files at the next weekly refresh; until
+    // then its audit record is what makes it right.
+    const accepted = acceptedLinks(ROOT);
+    const wrong = [...events].filter(([k, v]) => v !== undefined && want.get(k) !== v && accepted.get(k)?.happening !== v);
     expect(wrong).toEqual([]);
   });
   it('agrees with the metric', () => {

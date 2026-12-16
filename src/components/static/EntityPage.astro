@@ -1,0 +1,190 @@
+---
+/**
+ * One entity page (ontology ON-10): /entity/{id}/ and /es/entity/{id}/ are
+ * thin wrappers around this component, like the tracker dashboards.
+ *
+ * Only entities that clear the SEO guard (graph.ts `entityPageIndexable`)
+ * get a page; see src/lib/ontology/entity-pages.ts. Static, no client JS.
+ * Event pages exist in English only, so event links go to the English page
+ * from every locale; tracker links keep the page locale.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t, tf, trackerHref, type Locale } from '../../i18n/translations';
+import { disclosureLabel, methodologyLabel, methodologyPath } from '../../lib/ai-disclosure';
+import {
+  entityKindKey,
+  entityLabel,
+  entitySchemaType,
+  wikidataUrl,
+  type EntityPage,
+  type EntityPageLocale,
+} from '../../lib/ontology/entity-pages';
+import { entityPath } from '../../lib/ontology/entity-path';
+import { jsonLd } from '../../lib/json-ld';
+
+interface Props {
+  page: EntityPage;
+  locale: EntityPageLocale;
+}
+
+const { page, locale } = Astro.props;
+const loc = locale as Locale;
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const siteUrl = (import.meta.env.SITE || 'https://watchboard.dev').replace(/\/+$/, '');
+
+const label = entityLabel(page.labels, locale);
+const englishLabel = page.labels.en;
+const kindLabel = t(entityKindKey('entity.kind', page.kind), loc);
+const wikidata = wikidataUrl(page.id);
+const intl = locale === 'es' ? 'es-MX' : 'en-US';
+const fmtDate = (day: string, month: 'short' | 'long' = 'short') =>
+  new Date(`${day}T12:00:00Z`).toLocaleDateString(intl, { year: 'numeric', month, day: 'numeric', timeZone: 'UTC' });
+const fmtNum = (n: number) => n.toLocaleString(intl);
+const eventsLabel = (n: number) => (n === 1 ? t('entity.eventsCountOne', loc) : tf('entity.eventsCount', loc, { count: fmtNum(n) }));
+
+// Titles and the description are English (event pages and the Wikidata
+// description exist in English only); mark them so screen readers and
+// search engines read them as English on the Spanish page.
+const enLang = locale === 'en' ? undefined : 'en';
+const eventHref = (tracker: string, slug: string) => `${basePath}${tracker}/events/${slug}/`;
+
+const pageUrl = `${siteUrl}${entityPath(page.id, locale, basePath)}`;
+const otherLocale: EntityPageLocale = locale === 'en' ? 'es' : 'en';
+const latest = page.items[0]?.date;
+const description = latest
+  ? tf('entity.metaDescription', loc, { label, events: fmtNum(page.events), trackers: fmtNum(page.trackers.length), date: fmtDate(latest, 'long') })
+  : tf('entity.summary', loc, { events: fmtNum(page.events), trackers: fmtNum(page.trackers.length) });
+
+const entityLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': entitySchemaType(page.kind),
+  name: label,
+  ...(label !== englishLabel ? { alternateName: englishLabel } : {}),
+  ...(page.description && locale === 'en' ? { description: page.description } : {}),
+  url: pageUrl,
+  ...(wikidata ? { sameAs: [wikidata], identifier: page.id } : {}),
+};
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Watchboard', item: `${siteUrl}${basePath}${locale === 'en' ? '' : `${locale}/`}` },
+    { '@type': 'ListItem', position: 2, name: t('entity.breadcrumb', loc), item: `${siteUrl}${entityPath(undefined, locale, basePath)}` },
+    { '@type': 'ListItem', position: 3, name: label, item: pageUrl },
+  ],
+};
+---
+<BaseLayout title={`${label} — ${kindLabel}`} description={description} locale={locale}>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={jsonLd(entityLd)} />
+    <script is:inline type="application/ld+json" set:html={jsonLd(breadcrumbLd)} />
+  </Fragment>
+  <main id="main-content" class="entity-page" data-entity-id={page.id}>
+    <nav class="entity-crumbs" aria-label="Breadcrumb">
+      <a href={`${basePath}${locale === 'en' ? '' : `${locale}/`}`}>Watchboard</a>
+      <span aria-hidden="true">›</span>
+      <a href={entityPath(undefined, locale, basePath)}>{t('entity.breadcrumb', loc)}</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">{label}</span>
+      <a class="entity-other-locale" href={entityPath(page.id, otherLocale, basePath)} hreflang={otherLocale} lang={otherLocale}>{t('entity.otherLocale', loc)}</a>
+    </nav>
+
+    <header class="entity-head">
+      <p class="entity-kind">{kindLabel}</p>
+      <h1>{label}</h1>
+      {page.description && (
+        <p class="entity-desc">
+          <span lang={enLang}>{page.description}</span>
+          <span class="entity-desc-source">{t('entity.descriptionSource', loc)}</span>
+        </p>
+      )}
+      <p class="entity-summary">
+        {tf('entity.summary', loc, { events: fmtNum(page.events), trackers: fmtNum(page.trackers.length) })}
+        {wikidata && (
+          <>
+            {' '}<a class="entity-wikidata" href={wikidata} rel="noopener noreferrer">{t('entity.wikidata', loc)} ({page.id})</a>
+          </>
+        )}
+      </p>
+    </header>
+
+    <section class="entity-section" aria-labelledby="entity-trackers">
+      <h2 id="entity-trackers">{t('entity.trackersHeading', loc)}</h2>
+      <ul class="entity-trackers">
+        {page.trackers.map((tr) => (
+          <li>
+            <a href={trackerHref(basePath, tr.slug, loc)} data-tracker={tr.slug}>{tr.name}</a>
+            <span class="entity-count">{eventsLabel(tr.events)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="entity-section" aria-labelledby="entity-timeline">
+      <h2 id="entity-timeline">{t('entity.timelineHeading', loc)}</h2>
+      <p class="entity-note">
+        {tf('entity.timelineNote', loc, { shown: fmtNum(page.items.length), facts: fmtNum(page.facts) })}
+        {locale !== 'en' && <> {t('entity.englishTitles', loc)}</>}
+      </p>
+      <ol class="entity-items">
+        {page.items.map((item) => (
+          <li class={`entity-item entity-item-${item.kind}`}>
+            <time datetime={item.date}>{fmtDate(item.date)}</time>
+            {item.kind === 'event' ? (
+              <div class="entity-item-body">
+                <a class="entity-item-title" href={eventHref(item.events[0].tracker, item.events[0].slug)} lang={enLang}>{item.events[0].title}</a>
+                <a class="entity-item-tracker" href={trackerHref(basePath, item.events[0].tracker, loc)}>{item.events[0].trackerName}</a>
+              </div>
+            ) : (
+              <div class="entity-item-body">
+                <span class="entity-item-title" lang={enLang}>{item.title}</span>
+                <span class="entity-item-told">{tf('entity.toldBy', loc, { count: item.events.length })}:</span>
+                <ul class="entity-item-members">
+                  {item.events.map((m) => (
+                    <li><a href={eventHref(m.tracker, m.slug)} title={m.title}>{m.trackerName}</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+      <p class="entity-ai">
+        {disclosureLabel('ai', locale)} · <a href={methodologyPath(locale, basePath)}>{methodologyLabel(locale)}</a>
+      </p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .entity-page { max-width: 880px; margin: 0 auto; padding: 24px 16px 64px; color: var(--text-primary); }
+  .entity-crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.85rem; color: var(--text-muted); }
+  .entity-crumbs a { color: var(--text-secondary); }
+  .entity-other-locale { margin-left: auto; }
+  .entity-head { margin: 20px 0 28px; }
+  .entity-kind { margin: 0; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+  .entity-head h1 { margin: 4px 0 8px; font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 5vw, 2.4rem); }
+  .entity-desc { margin: 0 0 8px; color: var(--text-secondary); }
+  .entity-desc-source { display: block; font-size: 0.75rem; color: var(--text-muted); }
+  .entity-summary { margin: 0; }
+  .entity-section { margin-top: 28px; }
+  .entity-section h2 { font-size: 1.1rem; margin: 0 0 10px; }
+  .entity-trackers { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .entity-trackers li { display: inline-flex; gap: 6px; align-items: baseline; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-card); }
+  .entity-count { font-size: 0.75rem; color: var(--text-muted); }
+  .entity-note { font-size: 0.85rem; color: var(--text-muted); margin: 0 0 12px; }
+  .entity-items { list-style: none; padding: 0; margin: 0; }
+  .entity-item { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+  .entity-item time { font-size: 0.8rem; color: var(--text-muted); padding-top: 2px; }
+  .entity-item-body { display: flex; flex-direction: column; gap: 4px; }
+  .entity-item-title { color: var(--text-primary); }
+  .entity-item-tracker, .entity-item-told { font-size: 0.8rem; color: var(--text-secondary); }
+  .entity-item-members { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.8rem; }
+  .entity-ai { margin-top: 20px; font-size: 0.75rem; font-style: italic; color: var(--text-muted); }
+  .entity-page a { color: var(--accent-blue); }
+  .entity-page a:hover { text-decoration: underline; }
+  @media (max-width: 560px) {
+    .entity-item { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>

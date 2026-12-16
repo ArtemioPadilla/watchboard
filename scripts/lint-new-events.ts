@@ -22,16 +22,26 @@
  *   npx tsx scripts/lint-new-events.ts --strict        # exit 1 on any error-severity issue
  *   options: --json, --github (workflow annotations per issue),
  *            --fetch, --no-triage, --max-print <n>,
- *            --breaking (a breaking-news run: every new event is high impact, E4-09)
+ *            --breaking (a breaking-news run: every new event is high impact, E4-09),
+ *            --no-happenings (skip the cross-tracker rule duplicate-happening),
+ *            --ingest-out <file> (write the ON-07 duplicate metric as JSON)
+ *
+ * duplicate-happening is the one rule that looks beyond the tracker: it runs
+ * ON-06's matcher over the whole corpus (scripts/ontology/ingest-duplicates.ts,
+ * ~3 s) and flags a new event that tells the same fact as another tracker's
+ * event without linking it. The count of such events per run is the ON-07
+ * metric ("< 2 % of new events"), written to `--ingest-out` for the metrics
+ * run file.
  *
  * Exit codes: 0 clean or report-only, 1 errors under --strict, 2 the linter
  * could not run (bad ref, not a git checkout). A broken invocation never
  * reads as "no new events".
  */
-import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { lintEvent, type LintIssue, type RuleId, type SourceText } from './lib/event-lint';
+import { lintEvent, type HappeningMatch, type LintIssue, type RuleId, type SourceText } from './lib/event-lint';
+import { formatStats, ingestStats, ontologyPlan, type IngestStats } from './ontology/ingest-duplicates';
 import {
   changedEventFiles,
   corpusRefs,
@@ -61,6 +71,8 @@ export interface LintOptions {
   fetchImpl?: FetchLike;
   /** The run was a breaking-news run: every new event must meet the high-impact sourcing bar. */
   breaking?: boolean;
+  /** Run the cross-tracker rule duplicate-happening (default true; diff mode only). */
+  happenings?: boolean;
 }
 
 export interface LintReport {
@@ -72,6 +84,10 @@ export interface LintReport {
   /** New events whose title has figures but no source text was available to check them. */
   figuresUnchecked: number;
   fetch?: FetchStats;
+  /** ON-07 duplicate metric over the new events; null when the rule did not run. */
+  ingest?: IngestStats | null;
+  /** Why the rule could not run, when it failed (the other rules still ran). */
+  ingestError?: string;
 }
 
 const key = (file: string, id: string) => `${file}\u0000${id}`;
@@ -139,6 +155,24 @@ export async function lintRepo(opts: LintOptions): Promise<LintReport> {
     }
   }
 
+  // Cross-tracker: ON-06's matcher over the whole corpus, once. A failure
+  // here (no ontology/ in the checkout, a corrupt file) costs this rule only.
+  let matches: Map<string, HappeningMatch[]> | undefined;
+  let ingest: IngestStats | null = null;
+  let ingestError: string | undefined;
+  if (!opts.all && opts.happenings !== false && targets.length > 0) {
+    try {
+      const newTrackerKeys = new Set(targets.map((t) => `${t.ref.tracker}/${t.ref.id}`));
+      const r = ingestStats(ontologyPlan(root), newTrackerKeys);
+      matches = r.matches;
+      ingest = r.stats;
+    } catch (e) {
+      ingestError = (e as Error).message;
+    }
+  } else if (!opts.all && opts.happenings !== false) {
+    ingest = { newEvents: 0, duplicates: 0, titleOnly: 0, linked: 0, sharedArticle: 0, duplicateShare: 0, sharedArticleShare: 0, examples: [] };
+  }
+
   let figuresUnchecked = 0;
   for (const w of work) {
     // In diff mode a broken changed file was reported above; an unchanged
@@ -160,6 +194,7 @@ export async function lintRepo(opts: LintOptions): Promise<LintReport> {
         now,
         sourceTexts: texts,
         breaking: opts.breaking,
+        ...(matches ? { happeningMatches: matches.get(`${w.corpus.slug}/${ref.id}`) ?? [] } : {}),
       });
       issues.push(...result.issues);
       if (!result.figuresChecked) figuresUnchecked++;
@@ -174,6 +209,8 @@ export async function lintRepo(opts: LintOptions): Promise<LintReport> {
     issues,
     figuresUnchecked,
     fetch: fetchStats,
+    ingest,
+    ...(ingestError ? { ingestError } : {}),
   };
 }
 
@@ -200,6 +237,8 @@ export function formatReport(report: LintReport, opts: { maxPrint?: number; gith
     lines.push(`[lint-events] by rule: ${[...byRule.entries()].sort((a, b) => b[1].e + b[1].w - (a[1].e + a[1].w)).map(([r, c]) => `${r}=${c.e}E/${c.w}W`).join(' ')}`);
   }
   if (report.figuresUnchecked) lines.push(`[lint-events] ${report.figuresUnchecked} events with title figures had no source text to check against (offline; --fetch to check)`);
+  if (report.ingest) lines.push(`[lint-events] ${formatStats(report.ingest, 'ontology (ON-07)')}`);
+  if (report.ingestError) lines.push(`[lint-events] duplicate-happening did not run: ${report.ingestError}`);
   if (report.fetch) lines.push(`[lint-events] fetch: ${report.fetch.fetched} fetched, ${report.fetch.failed} failed, ${report.fetch.skipped} skipped`);
   const max = opts.maxPrint ?? 200;
   const ordered = [...errors, ...warnings];
@@ -229,6 +268,7 @@ export async function main(argv: string[], log: (s: string) => void = console.lo
     triage: !argv.includes('--no-triage'),
     fetchImpl: argv.includes('--fetch') ? (globalThis.fetch as unknown as FetchLike) : undefined,
     breaking: argv.includes('--breaking'),
+    happenings: !argv.includes('--no-happenings'),
   };
   let report: LintReport;
   try {
@@ -240,6 +280,8 @@ export async function main(argv: string[], log: (s: string) => void = console.lo
     }
     throw e;
   }
+  const ingestOut = argValue(argv, '--ingest-out');
+  if (ingestOut && report.ingest) writeFileSync(ingestOut, JSON.stringify(report.ingest, null, 2) + '\n');
   if (argv.includes('--json')) {
     log(JSON.stringify(report, null, 2));
   } else {

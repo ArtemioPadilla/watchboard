@@ -12,7 +12,10 @@
  * are grouped only when their titles agree too. A candidate with one
  * signal is not grouped and is listed in ontology/happenings/audit.json.
  * Curation is automatic (O5): ontology/happenings/overrides.json rejects a
- * pair for good, `--revert` undoes everything the script wrote.
+ * pair for good, `--revert` undoes everything the script wrote. A link the
+ * nightly or hourly agent proposed and scripts/ontology/ingest-accept.ts
+ * accepted (ontology/ingest-audit/, ON-07) counts as the second signal of
+ * its candidate pair.
  *
  * Writes:
  *  - ontology/happenings/{YYYY-MM}.json, one file per month;
@@ -32,6 +35,7 @@ import { gitRefFromArgv, loadCorpus, type Corpus } from './lib/corpus';
 import { buildMatcher, extractEntities, lowercaseDominant } from './lib/entity-extract';
 import { CONFIRM_RULES, MAX_EVENTS_PER_ARTICLE, WINDOW_DAYS, candidatePairs, cluster, crossTrackerDuplicates, keyOf, type ClusterResult, type HpEvent } from './lib/happenings';
 import { loadCatalog } from './extract-entities';
+import { acceptedPairKeys } from './ingest-audit';
 
 const ROOT = process.cwd();
 export const HP_DIR = path.join(ROOT, 'ontology', 'happenings');
@@ -109,7 +113,12 @@ export interface Plan {
   events: HpEvent[];
 }
 
-export function plan(corpus: Corpus, overrides: Overrides): Plan {
+/**
+ * `accepted`: pair keys of the happening links ingest-accept.ts accepted
+ * (ontology/ingest-audit/, ON-07). Defaults to none so a caller that does
+ * not pass them gets ON-06's rules alone.
+ */
+export function plan(corpus: Corpus, overrides: Overrides, accepted: Set<string> = new Set()): Plan {
   const catalog = loadCatalog();
   const m = buildMatcher({ entities: catalog.entities, terms: catalog.terms, commonWords: lowercaseDominant(corpus.events.map((e) => e.detail)), dropSurfaces: catalog.dropSurfaces });
   const kind = new Map(catalog.entities.map((e) => [e.id, e.kind]));
@@ -131,7 +140,7 @@ export function plan(corpus: Corpus, overrides: Overrides): Plan {
     });
   }
   const rejected = new Set(overrides.reject.map((r) => [r.a, r.b].sort().join('|')));
-  const result = cluster(events, candidatePairs(events), rejected);
+  const result = cluster(events, candidatePairs(events), rejected, accepted);
   const desired = new Map<string, string>();
   for (const h of result.happenings) for (const mm of h.members) desired.set(`${mm.tracker}/${mm.event}`, h.id);
   return { result, desired, duplicates: crossTrackerDuplicates(events), events };
@@ -220,7 +229,7 @@ function main(): void {
   }
 
   const overrides = readJson<Overrides>(OVERRIDES_PATH, { version: 1, reject: [] });
-  const p = plan(corpus, overrides);
+  const p = plan(corpus, overrides, acceptedPairKeys(ROOT));
   const met = metric(p, corpus);
   console.log(
     `Events ${met.events}; sharing an article with another tracker ${met.crossTrackerDuplicateEvents} (${(met.duplicateShare * 100).toFixed(1)} %); ` +

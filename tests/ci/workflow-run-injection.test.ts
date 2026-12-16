@@ -236,3 +236,34 @@ describe('update-data.yml manual tracker_slug', () => {
     expect(r.stdout + r.stderr).not.toMatch(/uid=\d+/);
   });
 });
+
+describe('kpi-refresh.yml manual tracker_slug', () => {
+  const s = step('kpi-refresh.yml', 'Pick the trackers with the stalest KPIs');
+
+  it('reads the input and the tracker count from env', () => {
+    expect(s.env.MANUAL_SLUG).toBe('${{ github.event.inputs.tracker_slug }}');
+    expect(s.env.KPI_REFRESH_TRACKERS).toBe('${{ vars.KPI_REFRESH_TRACKERS }}');
+    expect(s.script).not.toContain('${{');
+  });
+
+  it('passes a blank input as no --slug, and any other value as one quoted argument', () => {
+    const blank = runStep(s.script, { MANUAL_SLUG: '', RUNNER_TEMP: '/tmp/x' });
+    expect(blank.status, blank.stderr).toBe(0);
+    expect(blank.stdout).toBe('NPX tsx scripts/kpi-refresh-pick.ts pick --out /tmp/x/kpi-refresh/plan.json\n');
+    for (const slug of HOSTILE.filter((h) => !h.includes('\n'))) {
+      const r = runStep(s.script, { MANUAL_SLUG: slug, RUNNER_TEMP: '/tmp/x' });
+      expect(r.stdout).toBe(`NPX tsx scripts/kpi-refresh-pick.ts pick --out /tmp/x/kpi-refresh/plan.json --slug ${slug}\n`);
+      expect(r.stdout + r.stderr).not.toMatch(/uid=\d+/);
+    }
+  });
+
+  // The script, not the shell, validates the slug: run the real one.
+  it.each(['a";id;"', '../../etc', 'no-such-tracker'])('the picker rejects %j', (slug) => {
+    const dir = mkdtempSync(join(tmpdir(), 'kpi-pick-'));
+    const r = spawnSync('npx', ['tsx', 'scripts/kpi-refresh-pick.ts', 'pick', '--out', join(dir, 'plan.json'), '--slug', slug], {
+      cwd: ROOT, encoding: 'utf8', env: { ...process.env, GITHUB_OUTPUT: join(dir, 'out') },
+    });
+    expect(r.status).toBe(1);
+    expect(r.stderr).toMatch(/tracker_slug must be an existing tracker slug/);
+  });
+});

@@ -16,6 +16,12 @@
  *    `noindex` and leaves the sitemap (`thinTrackerReason`). Historical and
  *    archived trackers are evergreen: silence is expected of them.
  *
+ *  - Entity pages (ontology ON-10, `/entity/{id}/` and `/es/entity/{id}/`)
+ *    exist in English and Spanish only, so they carry an en/es/x-default
+ *    hreflang set. Only entities that clear the SEO guard of
+ *    ontology/graph.ts get a page; the sitemap keeps exactly those
+ *    (`index.entityPages`), with the newest event the page lists as lastmod.
+ *
  * Nothing here touches the file system; `seo-index.ts` collects the per-tracker
  * inputs from disk, and both BaseLayout.astro and the sitemap integration in
  * astro.config.mjs read that one index, so a page's robots tag and its
@@ -105,15 +111,46 @@ export function isLocalizedRoute(path: string, localizedSlugs: ReadonlySet<strin
   return !!m && localizedSlugs.has(m[1]);
 }
 
+/** First path segment of the entity pages (ontology ON-10). */
+export const ENTITY_SEGMENT = 'entity';
+/** Locales the entity pages are built in. */
+export const ENTITY_LOCALES: readonly SeoLocale[] = ['en', 'es'];
+
+/**
+ * `/entity/` → `{ id: undefined }` (the index), `/entity/Q30/` → `{ id: 'Q30' }`,
+ * anything else → null. Takes a locale-less path.
+ */
+export function entityRoute(path: string): { id: string | undefined } | null {
+  const segs = normalizePagePath(path).split('/').filter(Boolean);
+  if (segs[0] !== ENTITY_SEGMENT || segs.length > 2) return null;
+  if (segs.length === 1) return { id: undefined };
+  try {
+    return { id: decodeURIComponent(segs[1]) };
+  } catch {
+    return { id: segs[1] };
+  }
+}
+
+/**
+ * The locales a locale-less route exists in: all four for the home page and
+ * the tracker dashboards, English and Spanish for the entity pages, none
+ * (English only, no alternates) for everything else.
+ */
+export function routeLocales(path: string, localizedSlugs: ReadonlySet<string>): readonly SeoLocale[] {
+  if (isLocalizedRoute(path, localizedSlugs)) return SEO_LOCALES;
+  if (entityRoute(path)) return ENTITY_LOCALES;
+  return [];
+}
+
 export interface Alternate {
   hreflang: string;
   href: string;
 }
 
 /**
- * hreflang alternates for a locale-less path: one per locale plus
- * `x-default` (the English page). Empty for routes with a single language —
- * a page that only points at itself says nothing.
+ * hreflang alternates for a locale-less path: one per locale the route exists
+ * in (`routeLocales`) plus `x-default` (the English page). Empty for routes
+ * with a single language — a page that only points at itself says nothing.
  */
 export function hreflangAlternates(opts: {
   siteUrl: string;
@@ -122,8 +159,9 @@ export function hreflangAlternates(opts: {
   localizedSlugs: ReadonlySet<string>;
 }): Alternate[] {
   const { siteUrl, basePath, path, localizedSlugs } = opts;
-  if (!isLocalizedRoute(path, localizedSlugs)) return [];
-  const alts: Alternate[] = SEO_LOCALES.map((l) => ({
+  const locales = routeLocales(path, localizedSlugs);
+  if (locales.length < 2) return [];
+  const alts: Alternate[] = locales.map((l) => ({
     hreflang: l,
     href: absoluteUrl(siteUrl, basePath, localizedPath(path, l)),
   }));
@@ -298,10 +336,20 @@ export interface TrackerSeoEntry extends TrackerSeoInput {
   lastmod: string | null;
 }
 
+export interface EntitySeoEntry {
+  /** Newest event day the entity page lists, clamped to the build date. */
+  lastmod: string | null;
+}
+
 export interface SeoIndex {
   trackers: ReadonlyMap<string, TrackerSeoEntry>;
   /** Non-draft slugs: the ones with /es/, /fr/ and /pt/ dashboards. */
   localizedSlugs: ReadonlySet<string>;
+  /**
+   * Entities with a page (ontology ON-10: the SEO guard passed), by id. When
+   * present, an `/entity/{id}/` URL not in it never enters the sitemap.
+   */
+  entityPages?: ReadonlyMap<string, EntitySeoEntry>;
 }
 
 function pathOfUrl(url: string): string {
@@ -324,9 +372,17 @@ export function isNoindexPath(pathname: string, basePath: string, index: SeoInde
   return !!trackerForPath(path, index)?.thin;
 }
 
-/** Sitemap filter: drop every page of a thin tracker, in every locale. */
+/**
+ * Sitemap filter: drop every page of a thin tracker, in every locale, and any
+ * entity page the index does not list (only entities over the guard have one).
+ */
 export function sitemapIncludes(url: string, basePath: string, index: SeoIndex): boolean {
-  return !isNoindexPath(pathOfUrl(url), basePath, index);
+  const pathname = pathOfUrl(url);
+  if (isNoindexPath(pathname, basePath, index)) return false;
+  const { path } = splitLocale(pathname, basePath);
+  const entity = trackerForPath(path, index) ? null : entityRoute(path);
+  if (entity?.id !== undefined && index.entityPages) return index.entityPages.has(entity.id);
+  return true;
 }
 
 /**
@@ -337,6 +393,8 @@ export function sitemapIncludes(url: string, basePath: string, index: SeoIndex):
  *  - any other tracker page, any locale → the tracker's latest event
  *  - `/briefing/2026-03-01/` → that day
  *  - home pages and `/briefing/` → the latest event across indexed trackers
+ *  - entity page `/entity/Q30/`, any locale → the newest event it lists;
+ *    the entity index `/entity/` → the newest across entity pages
  */
 export function sitemapLastmod(url: string, basePath: string, index: SeoIndex, now: Date): string | undefined {
   const { path } = splitLocale(pathOfUrl(url), basePath);
@@ -350,6 +408,12 @@ export function sitemapLastmod(url: string, basePath: string, index: SeoIndex, n
       if (day) return day;
     }
     return tracker.lastmod ?? undefined;
+  }
+
+  const entity = entityRoute(path);
+  if (entity && index.entityPages) {
+    if (entity.id !== undefined) return index.entityPages.get(entity.id)?.lastmod ?? undefined;
+    return latestDay([...index.entityPages.values()].map((e) => e.lastmod), now) ?? undefined;
   }
 
   if (segs[0] === 'briefing' && segs[1]) {
