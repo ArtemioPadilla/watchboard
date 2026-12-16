@@ -23,6 +23,9 @@ import EmbedModal from './EmbedModal.astro';
 import Footer from './Footer.astro';
 import GeoBreadcrumb from './GeoBreadcrumb.astro';
 import RelatedTrackers from './RelatedTrackers.astro';
+import KeyActors from './KeyActors.astro';
+import SharedHappenings from './SharedHappenings.astro';
+import { pageGraph, trackerActors, trackerSharedHappenings } from '../../lib/ontology/page-graph';
 import { pausedSince, pausedNote, PAUSED_STATUS } from '../../lib/paused-tracker';
 
 import TimelineSectionLoader from '../islands/TimelineSectionLoader';
@@ -40,7 +43,7 @@ import { trackerDataUrl } from '../../lib/tracker-data-payload';
 import { eventPermalink } from '../../lib/event-slug';
 import { countryName } from '../../lib/country-names';
 import { jsonLd } from '../../lib/json-ld';
-import { t, type Locale } from '../../i18n/translations';
+import { t, tf, type Locale } from '../../i18n/translations';
 
 interface Props {
   config: TrackerConfig;
@@ -56,6 +59,17 @@ const { meta, kpis } = data;
 const flatEvents = flattenTimelineEvents(data.timeline);
 const latestEvents = selectLatestEvents(flatEvents);
 const categories = config.map?.categories ?? [];
+
+// Ontology graph (ON-09): built once per build, looked up by slug.
+const graph = pageGraph();
+const keyActors = trackerActors(graph, config.slug, locale);
+const sharedHappenings = trackerSharedHappenings(graph, config.slug);
+// The tracker's own events of those happenings, with the date of their page
+// and the title in the page locale (translated data when it is served).
+const sharedIds = new Set(sharedHappenings.map((h) => h.event));
+const ownSharedEvents = new Map(
+  flatEvents.filter((ev) => sharedIds.has(ev.id)).map((ev) => [ev.id, { date: ev.resolvedDate, title: ev.title }]),
+);
 
 const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
@@ -220,6 +234,15 @@ const faqSchema = isEnglish ? {
       </div>
 
       <RelatedTrackers config={config} locale={locale} basePath={basePath} />
+      <div class="graph-blocks">
+        <KeyActors
+          actors={keyActors}
+          heading={t('graph.keyActors', locale)}
+          headingId="tracker-key-actors-heading"
+          titleFor={(a) => (a.events ? tf('graph.actorEvents', locale, { n: a.events }) : undefined)}
+        />
+      </div>
+      <SharedHappenings trackerSlug={config.slug} items={sharedHappenings} ownEvents={ownSharedEvents} locale={locale} basePath={basePath} />
       {isEnglish && <EmbedModal trackerSlug={config.slug} trackerName={config.shortName} />}
       <SourceLegend />
     </main>
@@ -258,6 +281,11 @@ const faqSchema = isEnglish ? {
 </BaseLayout>
 
 <style>
+  .graph-blocks {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
   .seo-event-previews {
     max-width: 900px;
     margin: 0 auto 1.5rem;

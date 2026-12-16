@@ -1,13 +1,15 @@
 ---
 /**
  * "Related trackers" on the dashboard: the typed `related` links of the
- * tracker (ontology ON-02), each with what it is to this one. Renders nothing
- * when there are none. Server-rendered, no client JS.
+ * tracker (ontology ON-02), each with what it is to this one and the evidence
+ * from the graph (ON-08/ON-09): articles both trackers cite and events both
+ * tell. Renders nothing when there are none. Server-rendered, no client JS.
  */
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { relatedLinks, type Relation } from '../../lib/related-links';
 import type { TrackerConfig } from '../../lib/tracker-config';
-import { t, trackerHref, type Locale } from '../../i18n/translations';
+import { neighbourEvidence, pageGraph } from '../../lib/ontology/page-graph';
+import { t, tf, trackerHref, type Locale } from '../../i18n/translations';
 
 interface Props {
   config: TrackerConfig;
@@ -17,6 +19,16 @@ interface Props {
 
 const { config, locale, basePath } = Astro.props;
 const links = relatedLinks(config, loadAllTrackers());
+const evidence = neighbourEvidence(pageGraph(), config.slug);
+/** "19 articles in common · 4 events in common"; a count nobody measured, or zero, is left out. */
+function evidenceText(slug: string): string {
+  const e = evidence.get(slug);
+  if (!e) return '';
+  const parts: string[] = [];
+  if (e.sharedArticles) parts.push(e.sharedArticles === 1 ? t('related.articlesOne', locale) : tf('related.articles', locale, { n: e.sharedArticles }));
+  if (e.sharedHappenings) parts.push(e.sharedHappenings === 1 ? t('related.eventsOne', locale) : tf('related.events', locale, { n: e.sharedHappenings }));
+  return parts.join(' · ');
+}
 const RELATION_KEY: Record<Relation, Parameters<typeof t>[0]> = {
   predecessor: 'related.predecessor',
   successor: 'related.successor',
@@ -35,6 +47,7 @@ const RELATION_KEY: Record<Relation, Parameters<typeof t>[0]> = {
           <a href={trackerHref(basePath, l.slug, locale)} class="related-link" data-relation={l.relation}>
             <span class="related-name">{l.name}</span>
             <span class="related-relation">{t(RELATION_KEY[l.relation], locale)}</span>
+            {evidenceText(l.slug) && <span class="related-evidence">{evidenceText(l.slug)}</span>}
           </a>
         </li>
       ))}
@@ -80,6 +93,10 @@ const RELATION_KEY: Record<Relation, Parameters<typeof t>[0]> = {
     transition: background 0.15s;
   }
   .related-link:hover { background: var(--bg-card); }
+  .related-evidence {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
   .related-relation {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.65rem;

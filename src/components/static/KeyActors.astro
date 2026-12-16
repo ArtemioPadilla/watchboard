@@ -1,0 +1,75 @@
+---
+/**
+ * "Key actors": catalog entities (ontology ON-04/ON-05) named by an event or
+ * a tracker, labels in the page locale with English as fallback. Renders
+ * nothing when there are none. Server-rendered, no client JS.
+ *
+ * `hrefFor` links an entity to its page; without it (the default) the names
+ * are plain text. Entity pages (ON-10) are wired in by passing it.
+ */
+import type { Actor } from '../../lib/ontology/page-graph';
+
+interface Props {
+  actors: Array<Actor & { events?: number }>;
+  heading: string;
+  /** Tooltip per entity, e.g. "1027 events"; omitted when absent. */
+  titleFor?: (actor: Actor & { events?: number }) => string | undefined;
+  hrefFor?: (entityId: string) => string | undefined;
+  /** `id` of the heading, unique on the page. */
+  headingId?: string;
+}
+
+const { actors, heading, titleFor, hrefFor = () => undefined, headingId = 'key-actors-heading' } = Astro.props;
+---
+{actors.length > 0 && (
+  <section class="key-actors" aria-labelledby={headingId} data-actor-count={actors.length}>
+    <h2 class="key-actors-heading" id={headingId}>{heading}</h2>
+    <ul class="key-actors-list">
+      {actors.map((a) => {
+        const href = hrefFor(a.id);
+        const title = titleFor?.(a);
+        return (
+          <li>
+            {href
+              ? <a href={href} class="key-actor" data-entity-id={a.id} data-kind={a.kind} title={title}>{a.label}</a>
+              : <span class="key-actor" data-entity-id={a.id} data-kind={a.kind} title={title}>{a.label}</span>}
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}
+
+<style>
+  .key-actors { margin: 0 0 1.5rem; }
+  .key-actors-heading {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin: 0 0 0.5rem;
+  }
+  .key-actors-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .key-actor {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  a.key-actor:hover { background: var(--bg-card); color: var(--accent-blue); }
+</style>

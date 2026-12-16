@@ -5,6 +5,12 @@
  *
  * Includes: NewsArticle + BreadcrumbList JSON-LD, OG meta, media gallery,
  * adjacent events sidebar, breadcrumb nav, share button, and CTA.
+ *
+ * Ontology (ON-09): "Also in" (the same happening as other trackers tell it),
+ * "Key actors" (the catalog entities the event names) and, in the
+ * NewsArticle, `about`/`mentions` with each entity's Wikidata item as
+ * `sameAs`. The graph is built once per build (page-graph.ts) and every
+ * lookup here is a map access.
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ShareButton from '../../../components/static/ShareButton.astro';
@@ -18,6 +24,10 @@ import type { FlatEvent } from '../../../lib/timeline-utils';
 import { jsonLd } from '../../../lib/json-ld';
 import { ogEventCutoff, eventOgImageUrl } from '../../../lib/og-event-policy';
 import { eventTypeBadge as typeBadge } from '../../../lib/ontology/event-types';
+import { alsoIn, eventActors, eventEntitiesJsonLd, pageGraph, type AlsoInEntry } from '../../../lib/ontology/page-graph';
+import AlsoIn from '../../../components/static/AlsoIn.astro';
+import KeyActors from '../../../components/static/KeyActors.astro';
+import { t } from '../../../i18n/translations';
 
 export function getStaticPaths() {
   const trackers = loadAllTrackers().filter(t => t.status !== 'draft');
@@ -29,9 +39,14 @@ export function getStaticPaths() {
       adjacentEvents: { prev: FlatEvent[]; next: FlatEvent[] };
       allEvents: FlatEvent[];
       ogCutoff: string | null;
+      alsoIn: AlsoInEntry[];
     };
   }[] = [];
 
+  // First pass: every tracker's events, so "Also in" links only to event
+  // pages this build creates.
+  const loaded: { config: TrackerConfig; allEvents: FlatEvent[] }[] = [];
+  const pages = new Set<string>();
   for (const config of trackers) {
     let data;
     try {
@@ -40,9 +55,15 @@ export function getStaticPaths() {
       console.warn(`[event-pages] Skipping tracker "${config.slug}": ${err}`);
       continue;
     }
-
     const allEvents = flattenTimelineEvents(data.timeline)
       .sort((a, b) => a.resolvedDate.localeCompare(b.resolvedDate));
+    for (const ev of allEvents) pages.add(`${config.slug}/${ev.id}`);
+    loaded.push({ config, allEvents });
+  }
+  const graph = pageGraph();
+  const hasPage = (tracker: string, id: string) => pages.has(`${tracker}/${id}`);
+
+  for (const { config, allEvents } of loaded) {
     // Same input as the OG route's getStaticPaths, so both agree on which
     // events have their own card (src/lib/og-event-policy.ts).
     const ogCutoff = ogEventCutoff(allEvents);
@@ -61,6 +82,7 @@ export function getStaticPaths() {
           adjacentEvents: { prev, next },
           allEvents,
           ogCutoff,
+          alsoIn: alsoIn(graph, config.slug, ev.id, hasPage)?.entries ?? [],
         },
       });
     }
@@ -75,9 +97,14 @@ interface Props {
   adjacentEvents: { prev: FlatEvent[]; next: FlatEvent[] };
   allEvents: FlatEvent[];
   ogCutoff: string | null;
+  /** Other trackers' events of the same happening (ON-09); [] when none. */
+  alsoIn?: AlsoInEntry[];
 }
 
-const { config, event, adjacentEvents, ogCutoff } = Astro.props;
+const { config, event, adjacentEvents, ogCutoff, alsoIn: alsoInEntries = [] } = Astro.props;
+const graph = pageGraph();
+const keyActors = eventActors(graph, config.slug, event.id, 'en');
+const entitiesLD = eventEntitiesJsonLd(graph, config.slug, event.id);
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : `${base}/`;
 const siteUrl = import.meta.env.SITE || 'https://watchboard.dev';
@@ -152,6 +179,8 @@ const newsArticleLD = {
     "@id": `${siteUrl}${dashboardUrl}`,
     "name": config.name,
   },
+  // The catalog entities the event names (ON-05), Wikidata items as sameAs.
+  ...entitiesLD,
 };
 
 // JSON-LD: BreadcrumbList
@@ -257,6 +286,10 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
         <section class="event-detail">
           <p>{event.detail}</p>
         </section>
+
+        <KeyActors actors={keyActors} heading={t('graph.keyActors', 'en')} />
+
+        <AlsoIn entries={alsoInEntries} locale="en" basePath={basePath} />
 
         {/* Media gallery */}
         {event.media && event.media.length > 0 && (

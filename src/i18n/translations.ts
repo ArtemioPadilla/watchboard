@@ -843,6 +843,15 @@ const en = {
   'related.component': 'Part of this story',
   'related.parallel': 'Parallel',
   'related.context': 'Context',
+  'related.articles': '{n} articles in common',
+  'related.articlesOne': '1 article in common',
+  'related.events': '{n} events in common',
+  'related.eventsOne': '1 event in common',
+  'graph.keyActors': 'Key actors',
+  'graph.actorEvents': '{n} events',
+  'graph.alsoIn': 'Also in',
+  'graph.alsoInNote': 'The same event, as other trackers tell it.',
+  'graph.sharedHappenings': 'Shared with other trackers',
 } as const;
 
 const es: TranslationKeys = {
@@ -1655,6 +1664,15 @@ const es: TranslationKeys = {
   'related.component': 'Parte de esta historia',
   'related.parallel': 'En paralelo',
   'related.context': 'Contexto',
+  'related.articles': '{n} artículos en común',
+  'related.articlesOne': '1 artículo en común',
+  'related.events': '{n} hechos en común',
+  'related.eventsOne': '1 hecho en común',
+  'graph.keyActors': 'Actores clave',
+  'graph.actorEvents': '{n} eventos',
+  'graph.alsoIn': 'También en',
+  'graph.alsoInNote': 'El mismo hecho, contado por otros trackers.',
+  'graph.sharedHappenings': 'Compartido con otros trackers',
 };
 
 const fr: TranslationKeys = {
@@ -2467,6 +2485,15 @@ const fr: TranslationKeys = {
   'related.component': 'Volet de ce dossier',
   'related.parallel': 'En parallèle',
   'related.context': 'Contexte',
+  'related.articles': '{n} articles en commun',
+  'related.articlesOne': '1 article en commun',
+  'related.events': '{n} faits en commun',
+  'related.eventsOne': '1 fait en commun',
+  'graph.keyActors': 'Acteurs clés',
+  'graph.actorEvents': '{n} événements',
+  'graph.alsoIn': 'Également dans',
+  'graph.alsoInNote': 'Le même fait, tel que d’autres dossiers le racontent.',
+  'graph.sharedHappenings': 'Partagé avec d’autres dossiers',
 };
 
 const pt: TranslationKeys = {
@@ -3279,6 +3306,15 @@ const pt: TranslationKeys = {
   'related.component': 'Parte desta história',
   'related.parallel': 'Em paralelo',
   'related.context': 'Contexto',
+  'related.articles': '{n} artigos em comum',
+  'related.articlesOne': '1 artigo em comum',
+  'related.events': '{n} fatos em comum',
+  'related.eventsOne': '1 fato em comum',
+  'graph.keyActors': 'Atores-chave',
+  'graph.actorEvents': '{n} eventos',
+  'graph.alsoIn': 'Também em',
+  'graph.alsoInNote': 'O mesmo fato, contado por outros rastreadores.',
+  'graph.sharedHappenings': 'Compartilhado com outros rastreadores',
 };
 
 const translations: Record<Locale, TranslationKeys> = { en, es, fr, pt };
