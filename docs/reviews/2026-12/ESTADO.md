@@ -1,6 +1,6 @@
 # Estado de la revisión 2026-12 — implementación
 
-Actualizado el 2026-12-15, tras la ronda de comunicación y los pasos manuales del dueño (§ "Ronda del 2026-12-15"). El backlog de [README.md](README.md) marca cada ítem hecho con ✅ y el PR que lo cerró. Los issues de GitHub (label `review-2026-12`) siguen el mismo estado.
+Actualizado el 2026-12-16, tras la puesta en marcha de ADR-0005, los tres borradores aprobados y el filtro de calidad de las alertas (§ "Ronda del 2026-12-16"). El backlog de [README.md](README.md) marca cada ítem hecho con ✅ y el PR que lo cerró. Los issues de GitHub (label `review-2026-12`) siguen el mismo estado.
 
 ## Resumen
 
@@ -22,7 +22,7 @@ El 15 de diciembre el dueño hizo casi todos los pasos de la [Guía de pasos man
 | `TRAFFIC_TOKEN` | ✅ 14 días de vistas de GitHub archivados |
 | `POSTHOG_PERSONAL_API_KEY` + `POSTHOG_PROJECT_ID` | ✅ 410 visitantes y 503 páginas vistas en 7 días en `/metrics/` (la variable tenía primero la llave `phc_…` y se corrigió al número del proyecto) |
 | `LIGHT_SCAN_MAX_AGE_MIN=30` | ✅ |
-| X por reglas (`X_AUTO_MODE=rules`, cuenta marcada como automatizada) | Pendiente de confirmar con el primer post |
+| X por reglas (`X_AUTO_MODE=rules`, cuenta marcada como automatizada) | ✅ Primer post desde abril el 15 de diciembre a las 07:25 UTC (resumen de Gaza, $0.01) |
 | Canales en español (`TELEGRAM_CHANNEL_ID_ES`, `BLUESKY_HANDLE_ES`, `BLUESKY_PASSWORD_ES`) | ✅ el canario confirma el bot como admin y el login de Bluesky |
 | Newsletter: Resend, dominio, `RESEND_API_KEY`, dirección postal, setup | ✅ `/newsletter/status` responde `configured: true`; segmentos y temas creados; SPF, DKIM y DMARC en el DNS |
 | Search Console y Bing | ✅ verificación de Google en el DNS |
@@ -119,6 +119,21 @@ Auditoría de todo lo que publica Watchboard y plan en [Plan de mejora de mensaj
 | #618 | Una corrida sin dato de cuota ya no pisa la última lectura válida |
 
 También: 20 issues sueltas de Scout cerradas (tablero #600), 8 issues de Prune cerrados (#578–#585), #440 y #475 cerrados.
+
+## Ronda del 2026-12-16 (estado fuera de `main`, borradores y calidad de las alertas)
+
+| PR | Qué |
+|---|---|
+| #620 | Los borradores necesitan etiquetas (`draft-tracker.ts` mark/approve); Serbia recibe las suyas |
+| #621 | La actualización de Telegram responde a su alerta y su enlace pasa a la página del evento tras el deploy; `pin-intro.yml`; el canario vigila el reloj del Worker |
+| #569 | **ADR-0005 en producción:** el estado de los escaneos vive en `state/light-scan`, `state/hourly-scan` y `state/telegram`; los e2e lo leen en modo lectura. Sembrado desde `main` sin perder `alerted` ni repetir publicaciones |
+| #622 | `allowed_bots` en `update-data.yml` e `init-tracker.yml`: claude-code-action rechazaba a los bots y el paso salía verde sin hacer nada (tres borradores y la primera actualización de Serbia) |
+| #623, #627 | Pruebas con datos reales que rompieron los trackers nuevos (tablero de historias, tipo `disclosure`, auditoría de temas; temas de España a mano) |
+| #625 | **Filtro de calidad de las alertas:** una alerta pública necesita un suceso consumado, una cifra o 3 medios independientes; reuniones, reacciones y análisis se retienen con su motivo y siguen a la cola del escaneo pesado. Calibrado con 8 semanas de triage: lo que pasa se confirma 2,5 veces más que lo retenido. El tope de 6 queda como freno |
+
+Borradores del tablero #600 aprobados y publicados con eventos: `spain-snap-election-puigdemont-return`, `ai-crypto-encryption-shock`, `sara-duterte-impeachment`. Mensajes de presentación fijados en los cuatro canales. #624 (bajar el tope a 3) cerrado sin fusionar: el dueño pidió alertas buenas, no menos alertas.
+
+En curso: ON-07 (la ingesta usa entidades y sucesos), ON-08 (índices del grafo y MCP) y una rotación diaria de KPIs (#544: 894 de 985 KPIs en vivo, 91 %, tienen más de 30 días; una semana antes era el 98 %). Después: ON-09 y ON-10, ON-11, ON-12. Medición el 21 de diciembre con el primer resumen semanal.
 
 ## Issues que quedan para el dueño
 
