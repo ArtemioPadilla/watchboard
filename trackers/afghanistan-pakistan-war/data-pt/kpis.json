@@ -50,22 +50,23 @@
     "label": "Gasto total dos EUA na guerra",
     "value": "$2.3 trillion",
     "color": "amber",
-    "source": "Brown University Costs of War Project",
+    "source": "Brown University Costs of War Project (2001–2022 estimate, $2.313T)",
     "contested": true,
     "contestNote": "Inclui custos diretos da guerra, reconstrução e cuidados de longo prazo com veteranos; as estimativas variam de US$ 1 tri a mais de US$ 2,3 tri",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-16"
   },
   {
     "id": "afghan-humanitarian-need",
     "label": "Afegãos que precisam de ajuda humanitária",
-    "value": "23.7 million",
+    "value": "21.9 million",
     "color": "amber",
-    "source": "UN OCHA 2024",
+    "source": "UN OCHA Humanitarian Needs and Response Plan 2026 (Dec 30, 2025)",
     "contested": false,
-    "delta": "~60% of population",
-    "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "delta": "~45% of population",
+    "deltaDetail": { "value": -1.8, "direction": "down", "period": "since 2024 (23.7M)" },
+    "trend": "down",
+    "lastUpdated": "2026-12-16"
   },
   {
     "id": "afghan-refugees-displaced",
@@ -114,13 +115,14 @@
   {
     "id": "afghan-girls-out-of-school",
     "label": "Meninas afegãs proibidas de estudar (7º ano em diante)",
-    "value": "~1.1 million",
+    "value": "~2.4 million",
     "color": "red",
-    "source": "UNESCO 2024",
+    "source": "UNESCO via Al Jazeera (Aug 11, 2026)",
     "contested": false,
-    "delta": "Since Mar 2022 secondary ban",
-    "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "delta": "Since Mar 2022 secondary ban; UNICEF cites 2.6M+ (Aug 14, 2026)",
+    "deltaDetail": { "value": 1.3, "direction": "up", "period": "since UNESCO 2024 (~1.1M)" },
+    "trend": "up",
+    "lastUpdated": "2026-12-16"
   },
   {
     "id": "war-duration",
@@ -130,17 +132,10 @@
     "source": "Oct 7, 2001 baseline",
     "contested": false,
     "delta": "America's longest war — Day 9,117 as of September 23, 2026; Op Ghazab Day 211. Sep 21: Pakistan resumes cross-border airstrikes on Nurgal (Kunar) and Barmal (Paktika), ending a ~3-month pause — Pakistan claims 28 killed, Afghan officials say 3 civilians killed in a Nurgal home. Sep 21-23: ISPR reports 19 militants killed in Balochistan IBOs across Shaban/Quetta West and Kech (Turbat); Subedar Muhammad Jamil killed in action. Sep 18-19: the Kohat Police Lines mosque bombing death toll rises to 31 (16 police, 7 civilians, 8 attackers) after a 22-hour clearance operation kills all 8 Ittihad-ul-Mujahideen Pakistan attackers. Sep 19-20: Taliban spokesman Zabihullah Mujahid warns Pakistan of a 'crushing response' to any strike on Afghan soil; Pakistan's Ministry of Information calls the remarks 'reprehensible' and demands verifiable action against terrorist sanctuaries.",
-    "deltaDetail": {
-      "value": 3,
-      "direction": "up",
-      "period": "3d"
-    },
+    "deltaDetail": { "value": 3, "direction": "up", "period": "3d" },
     "trend": "up",
     "lastUpdated": "2026-09-23T18:00:00.000Z",
-    "dayCounter": {
-      "from": "startDate",
-      "mode": "daysSince"
-    }
+    "dayCounter": { "from": "startDate", "mode": "daysSince" }
   },
   {
     "id": "ttp-drone-attacks-kp-2026",
