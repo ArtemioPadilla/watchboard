@@ -35,12 +35,27 @@ describe('public API disclaimer', () => {
       { id: 'e1', year: '2026', title: 'Event', type: 'military', detail: 'd', sources: [{ name: 'Reuters', tier: 2 }] },
     ]));
 
+    // ON-08: a one-entity ontology, so the graph files are written too.
+    const ontology = join(dir, 'ontology');
+    mkdirSync(join(ontology, 'entities'), { recursive: true });
+    mkdirSync(join(ontology, 'event-entities'), { recursive: true });
+    writeFileSync(join(ontology, 'entities', 'states.json'), JSON.stringify({
+      version: 1, kind: 'state', entities: [{ id: 'Q794', kind: 'state', labels: { en: 'Iran' }, iso2: 'IR' }],
+    }));
+    writeFileSync(join(ontology, 'event-entities', 'test-tracker.json'), JSON.stringify({
+      version: 1, tracker: 'test-tracker', catalog: 'x', events: { e1: { entities: ['Q794'] } },
+    }));
+
     execFileSync(resolve('node_modules/.bin/tsx'), [resolve('scripts/generate-api.ts')], { cwd: dir, stdio: 'pipe' });
 
     const files = walk(join(dir, 'public', 'api', 'v1'));
     expect(files.map((f) => f.slice(dir.length)).sort()).toEqual([
       '/public/api/v1/breaking.json',
       '/public/api/v1/events/test-tracker.json',
+      '/public/api/v1/graph/entities.json',
+      '/public/api/v1/graph/entities/Q794.json',
+      '/public/api/v1/graph/index.json',
+      '/public/api/v1/graph/trackers/test-tracker.json',
       '/public/api/v1/kpis/test-tracker.json',
       '/public/api/v1/search-index.json',
       '/public/api/v1/trackers.json',
@@ -65,5 +80,8 @@ describe('public API disclaimer', () => {
     expect(trackers.trackers[0].topics).toEqual(['armed-conflict', 'diplomacy']);
     const one = JSON.parse(readFileSync(join(dir, 'public', 'api', 'v1', 'trackers', 'test-tracker.json'), 'utf8'));
     expect(one.config.topics).toEqual(['armed-conflict', 'diplomacy']);
+    // ON-08: the graph names the entity of the tracker's event.
+    const graph = JSON.parse(readFileSync(join(dir, 'public', 'api', 'v1', 'graph', 'trackers', 'test-tracker.json'), 'utf8'));
+    expect(graph.topEntities).toEqual([{ id: 'Q794', kind: 'state', label: 'Iran', events: 1 }]);
   }, 60_000);
 });

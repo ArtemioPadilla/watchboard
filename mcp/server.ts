@@ -29,9 +29,13 @@ import {
   boundedList,
   boundedObject,
   createStore,
+  entityAnswer,
   filterTrackers,
+  happeningAnswer,
   resolveRepoRoot,
+  trackerGraphAnswer,
   type DigestEntry,
+  type GraphAnswer,
   type Store,
 } from "./lib.js";
 
@@ -48,6 +52,12 @@ function text(body: string) {
 
 function errorResult(message: string) {
   return { content: [{ type: "text" as const, text: JSON.stringify({ error: message }) }], isError: true };
+}
+
+function graphResult(answer: GraphAnswer) {
+  if (answer.ok) return text(answer.text);
+  const body = answer.candidates ? { error: answer.error, candidates: answer.candidates } : { error: answer.error };
+  return { content: [{ type: "text" as const, text: boundedObject(body) }], isError: true };
 }
 
 function notFound(slug: string) {
@@ -404,6 +414,100 @@ Examples:
       if (!store.loadTrackerConfig(slug)) return notFound(slug);
       return text(boundedList("claims", store.loadTrackerClaims(slug), { tracker: slug }));
     },
+  );
+
+  // ── Ontology graph (ON-08): the same graph as /api/v1/graph/, read from ontology/ ──
+
+  server.registerTool(
+    "get_tracker_graph",
+    {
+      title: "Get Tracker Graph",
+      description: `Get a tracker's place in the Watchboard graph: its typed related trackers, its topics, the entities its events name most, and the happenings (facts several trackers tell) it shares with other trackers.
+
+Built from the repository's ontology files without a model, like /api/v1/graph/trackers/{slug}.json.
+
+Args:
+  - slug (string): Tracker slug
+
+Returns:
+  { slug, name, status, topics: [{ id, label }],
+    neighbours: [{ slug, name, relation, evidence: { sharedArticles, sharedHappenings } }],
+    eventsWithEntities, entityCount, topEntities: [{ id, kind, label, events }],
+    total, returned, truncated, hint?,
+    happenings: [{ id, date, title, event, trackers }] }
+  A neighbour reads "{slug} is the {relation} of this tracker" (predecessor, successor, continuation, component, parallel, context).
+  sharedArticles is null for a link written by hand that no audit measured. Happenings are newest first; event is this tracker's event id, trackers the other trackers telling it.
+
+Examples:
+  - "Which trackers are related to the Iran conflict, and how?" → slug="iran-conflict"
+  - "Who are the key actors in Sudan?" → slug="sudan-conflict"`,
+      inputSchema: {
+        slug: z.string().min(1).describe("Tracker slug"),
+      },
+      annotations: READ_ONLY,
+    },
+    async ({ slug }) => graphResult(trackerGraphAnswer(store.loadGraph().graph, slug)),
+  );
+
+  server.registerTool(
+    "get_entity",
+    {
+      title: "Get Entity",
+      description: `Get an entity (state, person, organization, armed group or place) from the Watchboard catalog: the trackers whose events name it, the happenings it appears in, and how many events and distinct facts mention it.
+
+Look it up by Wikidata id ("Q794") or by a label or alias in English, Spanish, French or Portuguese ("Iran", "Irán", "IRGC"); case and accents do not matter. A name shared by several entities returns an error listing them with their ids.
+
+Args:
+  - query (string): Wikidata id (Q…), local id (x_…) or a name
+
+Returns:
+  { id, kind, labels: { en, es?, fr?, pt? }, description?, events, facts,
+    trackers: [{ slug, name, events }],
+    page: { indexable, minFacts, minTrackers },
+    total, returned, truncated, hint?,
+    happenings: [{ id, date, title, trackers }] }
+  facts counts happenings once plus the events no happening groups; page.indexable says whether the entity clears the public-page threshold (facts ≥ minFacts told by ≥ minTrackers trackers).
+
+Examples:
+  - "Which trackers follow Hezbollah?" → query="Hezbollah"
+  - "What has Q7459020 been involved in?" → query="Q7459020"`,
+      inputSchema: {
+        query: z.string().min(1).max(200).describe("Wikidata id (Q…), local id (x_…) or a name or alias"),
+      },
+      annotations: READ_ONLY,
+    },
+    async ({ query }) => {
+      const { graph, input } = store.loadGraph();
+      return graphResult(entityAnswer(graph, input.entities, query));
+    },
+  );
+
+  server.registerTool(
+    "get_happening",
+    {
+      title: "Get Happening",
+      description: `Get a happening: one fact in the world told by events of several trackers, with each tracker's event (id, date, title), the entities those events name and the union of their sources.
+
+Look it up by id (hp_YYYYMMDD_xxxxxx, from get_tracker_graph or get_entity), or by one of its events: tracker + event id. An event that no other tracker tells is not a happening, and that is an error.
+
+Args:
+  - id (optional): happening id
+  - tracker, event (optional): a tracker slug and one of its event ids
+
+Returns:
+  { id, date, title, events: [{ tracker, event, date, title }], entities: [{ id, kind, label }], sources: [{ url, name?, tier? }] }
+
+Examples:
+  - "Which other trackers covered this event?" → tracker="iran-conflict", event="<event id>"
+  - "Show happening hp_20260501_05b975" → id="hp_20260501_05b975"`,
+      inputSchema: {
+        id: z.string().regex(/^hp_\d{8}_[0-9a-f]{6}$/).optional().describe("Happening id, e.g. hp_20260501_05b975"),
+        tracker: z.string().min(1).optional().describe("Tracker slug, with event"),
+        event: z.string().min(1).optional().describe("Event id within the tracker, with tracker"),
+      },
+      annotations: READ_ONLY,
+    },
+    async ({ id, tracker, event }) => graphResult(happeningAnswer(store.loadGraph().graph, { id, tracker, event })),
   );
 
   // ── Resources ──

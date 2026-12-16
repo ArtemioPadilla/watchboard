@@ -8,6 +8,14 @@
 
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import {
+  buildGraph,
+  findEntities,
+  loadGraphInput,
+  type Graph,
+  type GraphInput,
+  type GraphIO,
+} from "./graph.js";
 
 // ── Limits ──
 
@@ -19,6 +27,8 @@ export const DEFAULT_BREAKING_LIMIT = 10;
 export const MAX_BREAKING_LIMIT = 50;
 export const DEFAULT_DIGESTS_PER_TRACKER = 3;
 export const MAX_DIGESTS_PER_TRACKER = 20;
+/** The ontology graph is rebuilt from disk at most this often (~150 ms a build). */
+export const GRAPH_CACHE_MS = 60_000;
 
 // ── Types ──
 
@@ -356,9 +366,35 @@ export function createStore(repoRoot: string, onParseError?: ParseErrorReporter)
     return digests.length > 0 ? digests[0].date : undefined;
   }
 
+  /**
+   * The ontology graph (ON-08), built from ontology/ and tracker.json with
+   * the same code as /api/v1/graph/ (graph.ts is a verbatim copy of
+   * src/lib/ontology/graph.ts). Cached for GRAPH_CACHE_MS.
+   */
+  const graphIO: GraphIO = {
+    readJson: (path) => readJsonFile<unknown>(path),
+    list: (dir) => {
+      try {
+        return existsSync(dir) ? readdirSync(dir) : [];
+      } catch {
+        return [];
+      }
+    },
+    join,
+  };
+  let graphCache: { at: number; input: GraphInput; graph: Graph } | undefined;
+  function loadGraph(now: number = Date.now()): { input: GraphInput; graph: Graph } {
+    if (!graphCache || now - graphCache.at > GRAPH_CACHE_MS) {
+      const input = loadGraphInput(repoRoot, graphIO);
+      graphCache = { at: now, input, graph: buildGraph(input) };
+    }
+    return graphCache;
+  }
+
   return {
     repoRoot,
     trackersDir,
+    loadGraph,
     loadTrackerConfig,
     loadAllTrackerConfigs,
     loadTrackerKpis,
@@ -449,4 +485,71 @@ export function boundedObject(value: unknown, limit: number = CHARACTER_LIMIT): 
   const text = JSON.stringify(value);
   if (text.length <= limit) return text;
   return JSON.stringify({ error: `Response exceeded ${limit} characters and was withheld.`, truncated: true });
+}
+
+// ── Ontology graph responses (ON-08) ──
+
+export type GraphAnswer = { ok: true; text: string } | { ok: false; error: string; candidates?: unknown[] };
+
+export const DEFAULT_GRAPH_ENTITY_LIMIT = 20;
+
+/** get_tracker_graph: everything but the happenings in the envelope; happenings cut at item boundaries. */
+export function trackerGraphAnswer(graph: Graph, slug: string): GraphAnswer {
+  const t = graph.trackers.get(slug);
+  if (!t) return { ok: false, error: `Tracker "${slug}" not found (or a draft). Use list_trackers to see available trackers.` };
+  const { happenings, topics, ...rest } = t;
+  return {
+    ok: true,
+    text: boundedList(
+      "happenings",
+      happenings,
+      { ...rest, topics: topics.map((x) => ({ id: x.id, label: x.label.en })) },
+      { hint: "Happenings are newest first; call get_happening with an id for its events and entities." },
+    ),
+  };
+}
+
+/**
+ * get_entity: by id (Q… or x_…) or by a label/alias in en/es/fr/pt, compared
+ * without case or accents. Several entities with that name is an error that
+ * lists them, so the caller can ask again by id.
+ */
+export function entityAnswer(graph: Graph, catalog: GraphInput["entities"], query: string): GraphAnswer {
+  const hits = findEntities(graph, catalog, query);
+  if (hits.length === 0) {
+    const known = catalog.some((e) => e.id === query.trim());
+    return {
+      ok: false,
+      error: known
+        ? `Entity "${query}" is in the catalog but no event of a published tracker names it.`
+        : `No entity with the id, name or alias "${query}". Try an English label ("Iran", "Hamas") or a Wikidata id ("Q794").`,
+    };
+  }
+  if (hits.length > 1) {
+    return {
+      ok: false,
+      error: `"${query}" names ${hits.length} entities; ask again with one id.`,
+      candidates: hits.map((e) => ({ id: e.id, kind: e.kind, label: e.labels.en, description: e.description, facts: e.facts })),
+    };
+  }
+  const { happenings, ...rest } = hits[0];
+  return {
+    ok: true,
+    text: boundedList("happenings", happenings, rest, {
+      hint: "Happenings are newest first; call get_happening with an id for its events.",
+    }),
+  };
+}
+
+/** get_happening: by id, or by the tracker and event id of one of its events. */
+export function happeningAnswer(graph: Graph, by: { id?: string; tracker?: string; event?: string }): GraphAnswer {
+  let id = by.id?.trim();
+  if (!id) {
+    if (!by.tracker || !by.event) return { ok: false, error: "Give a happening id, or both tracker and event." };
+    id = graph.happeningOfEvent.get(`${by.tracker}/${by.event}`);
+    if (!id) return { ok: false, error: `Event "${by.event}" of "${by.tracker}" is not part of any happening (no other tracker tells it).` };
+  }
+  const h = graph.happenings.get(id);
+  if (!h) return { ok: false, error: `Happening "${id}" not found. Ids look like hp_20260501_05b975; get_tracker_graph lists a tracker's.` };
+  return { ok: true, text: boundedObject(h) };
 }
