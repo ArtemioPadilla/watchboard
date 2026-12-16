@@ -12,6 +12,7 @@ import {
   tierRows,
 } from './methodology';
 import { HIGH_THRESHOLD } from './keyword-match';
+import { MOMENTUM_MIN_SOURCES } from '../../scripts/lib/alert-worthiness';
 import { MAJOR_OUTLETS, TIER_SCALE } from './source-tiers';
 
 describe('methodology page data', () => {
@@ -27,6 +28,7 @@ describe('methodology page data', () => {
 
   it('uses the thresholds the light scan uses', () => {
     expect(PIPELINE_NUMBERS.lightScanHigh).toBe(HIGH_THRESHOLD);
+    expect(PIPELINE_NUMBERS.alertMomentumMinSources).toBe(MOMENTUM_MIN_SOURCES);
   });
 
   it('links the existing data-correction issue template', () => {

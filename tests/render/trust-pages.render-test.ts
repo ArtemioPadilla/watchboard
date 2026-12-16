@@ -40,6 +40,7 @@ describe('/methodology/', () => {
     expect(t).toContain('Light scan — every 15 minutes, no AI');
     expect(t).toContain('Heavy scan — every 6 hours, AI');
     expect(t).toContain('structured run report');
+    expect(t).toContain('Meetings, summits, cooperation frameworks, reactions without a figure');
     for (const rule of Object.values(TIER_SCALE)) expect(t).toContain(rule);
     expect(t).toContain('What "unverified" means');
     expect(html).toContain('template=data-correction.yml');
@@ -54,6 +55,7 @@ describe('/methodology/', () => {
     expect(canonicals(html)).toEqual([`${SITE}/es/methodology/`]);
     expect(t).toContain('Resumen generado con IA a partir de fuentes citadas');
     expect(t).toContain('Escaneo ligero — cada 15 minutos, sin IA');
+    expect(t).toContain('Reuniones, cumbres, marcos de cooperación, reacciones sin cifra');
     for (const rule of Object.values(TIER_SCALE)) expect(t).toContain(rule);
     expect(html).toContain('href="/es/corrections/"');
   });
