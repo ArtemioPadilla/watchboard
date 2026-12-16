@@ -13,7 +13,7 @@
     "link": "https://watchboard.dev/hormuz-food-security-crisis/events/2026-12-15-qatari-lng-carrier-hit-by-object-hormuz-dec-15",
     "image": "https://watchboard.dev/og/hormuz-food-security-crisis/2026-12-15-qatari-lng-carrier-hit-by-object-hormuz-dec-15.png",
     "memegenUrl": null,
-    "publishAt": "2026-12-16T03:54:00Z",
+    "publishAt": "2026-12-16T04:09:00Z",
     "status": "auto_approved",
     "estimatedCost": 0.02,
     "judge": {
@@ -755,7 +755,7 @@
     "image": null,
     "memegenUrl": null,
     "publishAt": "2026-12-16T13:00:00Z",
-    "status": "auto_approved",
+    "status": "dropped",
     "estimatedCost": 0.01,
     "judge": {
       "method": "rules",
@@ -802,6 +802,293 @@
             "claim": "PP 132 escaños, Vox 52, mayoría 176",
             "status": "verified",
             "source": "tracker KPIs and digest"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null,
+    "dropReason": "at most 4 es posts per day"
+  },
+  {
+    "id": "314786bc-0831-4f3b-a94f-e1e9eab31a6f",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "serbia-explosives-factory-blast",
+    "lang": "en",
+    "text": "Serbia's Baric defence plant blasts: the death toll is at least 13 per AP and 14 per Al Jazeera, with 1,727 injured. Serbia began three days of national mourning on Dec 13.",
+    "hashtags": [
+      "#Serbia",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/serbia-explosives-factory-blast/events/2026-12-13-baric-death-toll-rises-mourning-dec13",
+    "image": "https://watchboard.dev/og/serbia-explosives-factory-blast/2026-12-13-baric-death-toll-rises-mourning-dec13.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-16T08:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.02,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 3 figures found in the serbia-explosives-factory-blast data.",
+      "factChecks": [
+        {
+          "claim": "13",
+          "status": "verified",
+          "source": "serbia-explosives-factory-blast data"
+        },
+        {
+          "claim": "14",
+          "status": "verified",
+          "source": "serbia-explosives-factory-blast data"
+        },
+        {
+          "claim": "1,727",
+          "status": "verified",
+          "source": "serbia-explosives-factory-blast data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Figures and sources match the tracker digest and KPIs.",
+        "factChecks": [
+          {
+            "claim": "at least 13 per AP and 14 per Al Jazeera",
+            "status": "verified",
+            "source": "tracker digest"
+          },
+          {
+            "claim": "1,727 injured",
+            "status": "verified",
+            "source": "tracker KPIs"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "fc568060-6b49-40ef-aa9d-06570510eaaf",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "serbia-explosives-factory-blast",
+    "lang": "es",
+    "text": "Explosiones en la planta de defensa de Baric, Serbia: el balance es de al menos 13 muertos según AP y 14 según Al Jazeera, con 1,727 heridos. El 13 de diciembre comenzaron tres días de duelo nacional.",
+    "hashtags": [
+      "#Serbia",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/serbia-explosives-factory-blast/events/2026-12-13-baric-death-toll-rises-mourning-dec13",
+    "image": "https://watchboard.dev/og/serbia-explosives-factory-blast/2026-12-13-baric-death-toll-rises-mourning-dec13.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-16T08:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.02,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 3 figures found in the serbia-explosives-factory-blast data.",
+      "factChecks": [
+        {
+          "claim": "13",
+          "status": "verified",
+          "source": "serbia-explosives-factory-blast data"
+        },
+        {
+          "claim": "14",
+          "status": "verified",
+          "source": "serbia-explosives-factory-blast data"
+        },
+        {
+          "claim": "1,727",
+          "status": "verified",
+          "source": "serbia-explosives-factory-blast data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Spanish version of the English entry with the same figures.",
+        "factChecks": [
+          {
+            "claim": "13 per AP, 14 per Al Jazeera, 1,727 injured",
+            "status": "verified",
+            "source": "tracker digest and KPIs"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "cba89f4f-2bcc-40f2-8003-b413419febed",
+    "type": "digest",
+    "voice": "analyst",
+    "tracker": "sara-duterte-impeachment",
+    "lang": "en",
+    "text": "Duterte impeachment: Sen. Tulfo says about 14 of 20 active senator-judges would be needed to convict. The Supreme Court ruled 9-5 that the Senate sets the count. Verdict vote is due Dec 17.",
+    "hashtags": [
+      "#Philippines",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/sara-duterte-impeachment/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-16T13:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 3 figures found in the sara-duterte-impeachment data.",
+      "factChecks": [
+        {
+          "claim": "14",
+          "status": "verified",
+          "source": "sara-duterte-impeachment data"
+        },
+        {
+          "claim": "20",
+          "status": "verified",
+          "source": "sara-duterte-impeachment data"
+        },
+        {
+          "claim": "17",
+          "status": "verified",
+          "source": "sara-duterte-impeachment data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Figures come from the tracker digest and events.",
+        "factChecks": [
+          {
+            "claim": "about 14 of 20 active senator-judges needed",
+            "status": "verified",
+            "source": "tracker digest"
+          },
+          {
+            "claim": "Supreme Court ruled 9-5",
+            "status": "verified",
+            "source": "tracker digest"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "377f6bc8-839a-4014-a29a-ea120f6c0591",
+    "type": "digest",
+    "voice": "analyst",
+    "tracker": "sara-duterte-impeachment",
+    "lang": "es",
+    "text": "Juicio a Duterte: el senador Tulfo dice que se necesitarían unos 14 de 20 senadores-jueces activos para condenar. La Corte Suprema resolvió 9-5 que el Senado define el cómputo. El voto final es el 17 de diciembre.",
+    "hashtags": [
+      "#Filipinas",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/es/sara-duterte-impeachment/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-16T13:00:00Z",
+    "status": "dropped",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 3 figures found in the sara-duterte-impeachment data.",
+      "factChecks": [
+        {
+          "claim": "14",
+          "status": "verified",
+          "source": "sara-duterte-impeachment data"
+        },
+        {
+          "claim": "20",
+          "status": "verified",
+          "source": "sara-duterte-impeachment data"
+        },
+        {
+          "claim": "17",
+          "status": "verified",
+          "source": "sara-duterte-impeachment data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Spanish version of the English entry with the same figures.",
+        "factChecks": [
+          {
+            "claim": "14 of 20 senator-judges, 9-5, Dec 17",
+            "status": "verified",
+            "source": "tracker digest"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null,
+    "dropReason": "at most 4 es posts per day"
+  },
+  {
+    "id": "f8bbcb46-7c77-430d-8abe-d0df534ccb90",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "spain-snap-election-puigdemont-return",
+    "lang": "en",
+    "text": "Puigdemont returned to Catalonia on Dec 12 after nine years in exile. He promised an independence proposal for Dec 17.",
+    "hashtags": [
+      "#Spain",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/spain-snap-election-puigdemont-return/events/2026-12-12-puigdemont-returns-to-catalonia-2026-12-12",
+    "image": "https://watchboard.dev/og/spain-snap-election-puigdemont-return/2026-12-12-puigdemont-returns-to-catalonia-2026-12-12.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-16T18:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.02,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 2 figures found in the spain-snap-election-puigdemont-return data.",
+      "factChecks": [
+        {
+          "claim": "12",
+          "status": "verified",
+          "source": "spain-snap-election-puigdemont-return data"
+        },
+        {
+          "claim": "17",
+          "status": "verified",
+          "source": "spain-snap-election-puigdemont-return data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Both facts are in the tracker digest and event.",
+        "factChecks": [
+          {
+            "claim": "returned Dec 12 after nine years in exile",
+            "status": "verified",
+            "source": "tracker event"
+          },
+          {
+            "claim": "independence proposal promised for Dec 17",
+            "status": "verified",
+            "source": "tracker digest"
           }
         ]
       }
