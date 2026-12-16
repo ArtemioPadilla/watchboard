@@ -133,7 +133,24 @@ También: 20 issues sueltas de Scout cerradas (tablero #600), 8 issues de Prune 
 
 Borradores del tablero #600 aprobados y publicados con eventos: `spain-snap-election-puigdemont-return`, `ai-crypto-encryption-shock`, `sara-duterte-impeachment`. Mensajes de presentación fijados en los cuatro canales. #624 (bajar el tope a 3) cerrado sin fusionar: el dueño pidió alertas buenas, no menos alertas.
 
-En curso: ON-07 (la ingesta usa entidades y sucesos), ON-08 (índices del grafo y MCP) y una rotación diaria de KPIs (#544: 894 de 985 KPIs en vivo, 91 %, tienen más de 30 días; una semana antes era el 98 %). Después: ON-09 y ON-10, ON-11, ON-12. Medición el 21 de diciembre con el primer resumen semanal.
+Después, el mismo día ("¿puedes implementar absolutamente todo?"):
+
+| PR | Qué |
+|---|---|
+| #629 | Cifras de trackers leídas de los archivos (#626); ESTADO del 16 |
+| #630 | ON-08: grafo en `/api/v1/graph/` (652 archivos, 4.2 MB) y tools MCP `get_tracker_graph`, `get_entity`, `get_happening` |
+| #631 | Rotación diaria de KPIs (`kpi-refresh.yml`, 08:29 UTC, 8 trackers, guarda de cuota al 70 %; un KPI solo se da por verificado con una fuente tier 1–3 consultada en la sesión) |
+| #632 | ON-07: la ingesta recibe entidades foco, sucesos y eventos vecinos; enlaza `happening` con auditoría; regla `duplicate-happening` y métrica de duplicados por corrida |
+| #633 | ON-10: 455 páginas de entidad en inglés y español con guarda de SEO, índice `/entity/` |
+| #634 | ON-09: "También en", actores clave, evidencia de los relacionados y sucesos compartidos; JSON-LD con Wikidata |
+| #635 | ON-11: el escaneo ligero ancla por entidades (140 pares en 60 trackers, 29 exclusiones revisadas a mano) y encola a todos los trackers foco con una sola alerta por historia; brief de hermanos desde el grafo |
+| #636 | Los actores clave enlazan a su página de entidad |
+| #637 | ON-12: filtros de búsqueda por tema, tipo de evento, actor, tracker y periodo |
+| #638 | Nombres de partido y de persona no son lugares ("Colorado Party", Putin en Vladímir) |
+| #639 | ON-12: relaciones `causes`/`respondsTo` (44, 93 % de precisión) y arcos en el video y la cola social |
+| #640 | `/es/search/` |
+
+Pendiente con fecha: primera rotación de KPIs (16 dic 08:29 UTC), video del 17, resumen semanal del 21 (iterar textos, alertas y anclas), KPIs el 23, meta de duplicados de ON-07 hacia el 30. Santiago Peña falta en el catálogo de entidades (un evento de Paraguay queda en "Santiago").
 
 ## Issues que quedan para el dueño
 
