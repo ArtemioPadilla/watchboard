@@ -2,24 +2,24 @@
   {
     "id": "kpi-2026-national-cases",
     "label": "Cas de rougeole confirmés en 2026 (États-Unis)",
-    "value": "5,412",
+    "value": "6,943",
     "color": "red",
-    "source": "CDC national measles dashboard via Contagion Live, Nov 13, 2026 update (data through Nov 12)",
+    "source": "CDC via Contagion Live, Dec 4, 2026 update (data through Dec 3)",
     "contested": true,
-    "contestNote": "Les CDC ne publient que les cas confirmés en laboratoire à une date limite hebdomadaire ; les tableaux de bord des États et les suivis indépendants affichent souvent des chiffres plus élevés.",
-    "delta": "+230",
-    "deltaNote": "contre 5 182 à la mise à jour précédente ; hausse hebdomadaire de 4,4 %",
+    "contestNote": "Le CDC ne publie que les cas confirmés en laboratoire à une date limite hebdomadaire ; les tableaux de bord des États et les trackers indépendants affichent souvent des chiffres plus élevés.",
+    "delta": "+904",
+    "deltaNote": "contre 6 039 lors de la mise à jour précédente (période de neuf jours)",
     "deltaDetail": {
-      "value": 230,
+      "value": 904,
       "direction": "up",
-      "period": "7d"
+      "period": "since Nov 24"
     },
     "trend": "up",
-    "lastUpdated": "2026-11-21T20:30:56.000Z"
+    "lastUpdated": "2026-12-06T23:00:00.000Z"
   },
   {
     "id": "kpi-2025-national-cases",
-    "label": "Cas confirmés sur l'année 2025",
+    "label": "Cas confirmés sur l'ensemble de 2025",
     "value": "2,289",
     "color": "amber",
     "source": "CDC year-end 2025 measles data",
@@ -39,7 +39,7 @@
   },
   {
     "id": "kpi-outbreak-associated-share",
-    "label": "Cas associés à des foyers (2026)",
+    "label": "Cas liés à des foyers épidémiques (2026)",
     "value": "96%",
     "color": "red",
     "source": "CDC via Contagion Live, Nov 13, 2026 (5,216 of 5,412)",
@@ -50,24 +50,24 @@
   {
     "id": "kpi-deaths-total",
     "label": "Décès confirmés dus à la rougeole",
-    "value": "CDC: 4 (2026) · States: 8 (2026) · PA: 6 measles-associated",
+    "value": "CDC: 17 (now matches state counts)",
     "color": "red",
-    "source": "CDC / Texas DSHS / New Mexico DOH / Pennsylvania DOH / Lancaster County Coroner — 2 children (TX) + 1 adult (NM) in 2025, all unvaccinated; Pennsylvania reports 5 measles-associated deaths as of Oct 1, 2026",
+    "source": "STAT News (AP), Dec 11, 2026: CDC adopts state-style death definition",
     "contested": true,
-    "contestNote": "La Pennsylvanie utilise une classification large de « décès associé à la rougeole » (test positif quelle que soit la cause immédiate). Le coroner du comté de Lancaster a jugé le 9 sept. qu'un seul des deux premiers décès en Pennsylvanie était directement causé par la rougeole. Le décompte fédéral des CDC exclut les nourrissons de Pennsylvanie sur instruction du secrétaire à la Santé Kennedy.",
-    "delta": "+3 deaths in one week",
-    "deltaNote": "Décès en Pennsylvanie (6e), à New York et dans le Wisconsin rapportés les 3-4 nov. ; les CDC en ont confirmé 4 contre 8 comptés par les États",
+    "contestNote": "La Pennsylvanie utilise une classification large de « lié à la rougeole » (test positif quelle que soit la cause immédiate). Le coroner du comté de Lancaster a jugé le 9 sept. qu'un seul des 2 premiers décès en Pennsylvanie avait été directement causé par la rougeole. Le décompte fédéral du CDC exclut les nourrissons de Pennsylvanie sur instruction du secrétaire à la Santé Kennedy.",
+    "delta": "+4 CDC",
+    "deltaNote": "Le CDC est passé de 13 à 17 le 11 déc. après avoir adopté la définition du CSTE",
     "deltaDetail": {
-      "value": 3,
+      "value": 4,
       "direction": "up",
-      "period": "7d"
+      "period": "Dec 11 update"
     },
     "trend": "up",
-    "lastUpdated": "2026-11-07T18:36:52.000Z"
+    "lastUpdated": "2026-12-11"
   },
   {
     "id": "kpi-mmr-kindergarten-coverage",
-    "label": "Couverture nationale ROR en maternelle",
+    "label": "Couverture vaccinale nationale ROR en maternelle",
     "value": "92.4%",
     "color": "amber",
     "source": "CDC SchoolVaxView, 2025-2026 school year (released Aug 17, 2026)",
@@ -85,13 +85,13 @@
     "source": "CDC SchoolVaxView, 2025-2026 school year",
     "contested": false,
     "delta": "+0.6pp",
-    "deltaNote": "contre 3,6 % l'année précédente ; niveau record",
+    "deltaNote": "contre 3,6 % l'année précédente ; record",
     "trend": "up",
     "lastUpdated": "2026-08-20T04:28:03Z"
   },
   {
     "id": "kpi-hospitalization-rate-2026",
-    "label": "Taux d'hospitalisation en 2026",
+    "label": "Taux d'hospitalisation 2026",
     "value": "11%",
     "color": "blue",
     "source": "CIDRAP, Nov 6, 2026 (CDC data)",

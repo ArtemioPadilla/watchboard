@@ -6,9 +6,9 @@
     "color": "red",
     "source": "AAPP (Sep 21, 2026)",
     "contested": true,
-    "contestNote": "L'AAPP documente les décès confirmés ; le bilan réel est bien plus élevé — l'ACLED a confirmé que le bilan total du conflit (tous acteurs, toutes causes) a dépassé 100 000 morts en juillet 2026. Le rapport du HCDH de l'ONU du 26 août 2026 a séparément documenté 8 075 décès civils confirmés (jusqu'à 15 731 estimés) depuis 2021 selon sa propre méthodologie.",
+    "contestNote": "L'AAPP documente les décès confirmés ; le bilan réel est bien plus élevé — l'ACLED a confirmé que le bilan total du conflit (tous acteurs, toutes causes) a dépassé 100 000 morts en juillet 2026. Le rapport du HCDH de l'ONU du 26 août 2026 a documenté séparément 8 075 décès de civils confirmés (jusqu'à 15 731 estimés) depuis 2021 selon sa propre méthodologie.",
     "delta": "+79 since Sep 7, 2026",
-    "deltaNote": "Le rythme des tueries s'accélère en 2025–2026 avec la multiplication des attaques aériennes",
+    "deltaNote": "Le rythme des meurtres s'accélère en 2025-2026 avec la multiplication des attaques aériennes",
     "trend": "up",
     "lastUpdated": "2026-09-21",
     "deltaDetail": {
@@ -25,7 +25,7 @@
     "source": "UN OCHA / WFP (June 2026)",
     "contested": false,
     "delta": "Up from 3.6M in Nov 2025",
-    "deltaNote": "Déplacements en accélération du fait de l'offensive multi-fronts du SAC de mai-juin 2026 à Rakhine, Chin, Tanintharyi, Sagaing, Kachin ; 16,2 M de personnes ont besoin d'aide humanitaire",
+    "deltaNote": "Déplacements en accélération à la suite de l'offensive multi-front du CAE de mai-juin 2026 à Rakhine, Chin, Tanintharyi, Sagaing, Kachin ; 16,2 M de personnes ont besoin d'une aide humanitaire",
     "trend": "up",
     "lastUpdated": "2026-06-02"
   },
@@ -49,12 +49,12 @@
   },
   {
     "id": "junta-territory",
-    "label": "Contrôle territorial du SAC",
+    "label": "Contrôle du territoire par le CAE",
     "value": "~20%",
     "color": "green",
     "source": "SAC-M / NUG Defense Ministry (2025)",
     "contested": true,
-    "contestNote": "Le SAC revendique un contrôle plus large ; le NUG estime que la junte contrôle moins de 100 des plus de 350 cantons en août 2024",
+    "contestNote": "Le CAE revendique un contrôle plus large ; le NUG estime que la junte contrôle moins de 100 des plus de 350 cantons en août 2024",
     "delta": "Down from ~70% in 2021",
     "trend": "down",
     "lastUpdated": "2026-03-20"
@@ -71,7 +71,8 @@
       "value": 3,
       "direction": "up",
       "period": "since Sep 20, 2026"
-    }
+    },
+    "dayCounter": { "from": "startDate", "mode": "daysSince" }
   },
   {
     "id": "airstrikes-documented",
@@ -80,7 +81,7 @@
     "color": "red",
     "source": "ACLED (June 2026 cumulative)",
     "contested": true,
-    "contestNote": "Données ACLED cumulées depuis février 2021 ; plus de 3 800 civils tués par des frappes aériennes ; plus de 3 300 attaques rien qu'en 2025-2026 ; la junte mène jusqu'à 50 frappes aériennes par jour sur Bhamo seul",
+    "contestNote": "Cumul ACLED depuis février 2021 ; plus de 3 800 civils tués par des frappes aériennes ; plus de 3 300 attaques rien qu'en 2025-2026 ; la junte mène jusqu'à 50 frappes aériennes par jour à Bhamo seul",
     "delta": "+3,488 since Mar 2026 update",
     "trend": "up",
     "lastUpdated": "2026-06-02"
@@ -92,7 +93,7 @@
     "color": "blue",
     "source": "NUG Ministry of Defense / Crisis Group (2024)",
     "contested": true,
-    "contestNote": "Chiffres contestés et mouvants ; la junte les conteste",
+    "contestNote": "Contesté et fluctuant ; la junte conteste ces chiffres",
     "delta": "Out of ~330 total townships",
     "trend": "up",
     "lastUpdated": "2026-03-20"
@@ -104,7 +105,7 @@
     "color": "amber",
     "source": "UN OCHA Myanmar Humanitarian Needs and Response Plan 2026",
     "contested": false,
-    "contestNote": "L'appel de 890 M$ de 2025 n'a été financé qu'à 26 % ; le plan 2026 vise 4,9 M sur plus de 16 M de personnes dans le besoin, pour 521 M$, avec une cohorte ultra-prioritaire de 2,6 M — seulement ~1,6 M atteints fin mars 2026",
+    "contestNote": "L'appel de 890 M$ de 2025 s'est achevé financé à seulement 26 % ; le plan 2026 vise 4,9 M sur plus de 16 M de personnes dans le besoin, pour 521 M$ pour les 2,6 M de cas hyper-prioritaires — seuls environ 1,6 M atteints fin mars 2026",
     "delta": "One of the world's worst-funded humanitarian crises",
     "trend": "down",
     "lastUpdated": "2026-07-13"

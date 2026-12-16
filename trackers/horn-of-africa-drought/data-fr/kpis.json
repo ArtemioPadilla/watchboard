@@ -11,25 +11,30 @@
   },
   {
     "id": "somalia-ipc3",
-    "label": "Somalie IPC 3+ (projection oct.-déc. 2026)",
-    "value": "5.4M",
+    "label": "Somalie IPC 3+ (projection oct.–déc. 2026)",
+    "value": "5.3M",
     "color": "red",
-    "source": "WFP / IPC, 23 Sep 2026",
+    "source": "FSNAU / IPC update, 25 Nov 2026 (via FAO GIEWS, 9 Dec)",
     "contested": false,
-    "lastUpdated": "2026-10-15T12:00:00.000Z"
+    "lastUpdated": "2026-12-13",
+    "deltaDetail": {
+      "value": -0.1,
+      "direction": "down",
+      "period": "since Aug 2026 (millions)"
+    }
   },
   {
     "id": "somalia-ipc4",
     "label": "Somalie IPC 4+ (oct.–déc. 2026)",
     "value": "1.5M",
     "color": "red",
-    "source": "WFP / IPC, 23 Sep 2026",
+    "source": "FSNAU / IPC update, 25 Nov 2026",
     "contested": false,
-    "lastUpdated": "2026-10-15T12:00:00.000Z"
+    "lastUpdated": "2026-12-13"
   },
   {
     "id": "somalia-displaced-2026",
-    "label": "Déplacés en Somalie en 2026 (à avril)",
+    "label": "Déplacés en Somalie en 2026 (en avr.)",
     "value": "500K+",
     "color": "amber",
     "source": "NRC via Al Jazeera, 27 Apr 2026",
@@ -38,7 +43,7 @@
   },
   {
     "id": "somalia-plan-ask",
-    "label": "Appel HNRP 2026 pour la Somalie",
+    "label": "Appel du HNRP 2026 pour la Somalie",
     "value": "$852M",
     "color": "blue",
     "source": "OCHA",
@@ -53,11 +58,11 @@
     "source": "OCHA via press, May 2026",
     "contested": true,
     "lastUpdated": "2026-10-15T12:00:00.000Z",
-    "contestNote": "10,9 % (5 mars), 12,2 % (6 avr.), ~15 % (mai)"
+    "contestNote": "10,9 % (5 mars), 12,2 % (6 avr.), environ 15 % (mai)"
   },
   {
     "id": "kenya-food-insecure",
-    "label": "Personnes en insécurité alimentaire dans les ASAL du Kenya (janv. 2026)",
+    "label": "Insécurité alimentaire dans les ASAL du Kenya (janv. 2026)",
     "value": "3.3M",
     "color": "amber",
     "source": "Kenya NDMA",
@@ -66,11 +71,11 @@
   },
   {
     "id": "children-malnutrition",
-    "label": "Enfants somaliens nécessitant un traitement contre la malnutrition (juil. 2026–juin 2027)",
+    "label": "Enfants somaliens nécessitant un traitement de la malnutrition (juil. 2026–juin 2027)",
     "value": "1.92M",
     "color": "red",
-    "source": "WFP / UNICEF, 23 Sep 2026",
+    "source": "FSNAU / IPC update, 25 Nov 2026",
     "contested": false,
-    "lastUpdated": "2026-10-15T12:00:00.000Z"
+    "lastUpdated": "2026-12-13"
   }
 ]

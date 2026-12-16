@@ -6,7 +6,7 @@
     "color": "red",
     "source": "DFS / Interior Ministry 1968",
     "contested": true,
-    "contestNote": "Le chiffre officiel de 30 est largement rejeté. Les estimations de journalistes, de survivants et de chercheurs vont de 200 à 400 morts. Les documents de 1993 de la National Security Archive font état d'au moins 200 à 300 morts.",
+    "contestNote": "Le chiffre officiel de 30 morts est largement rejeté. Les estimations de journalistes, de survivants et de chercheurs vont de 200 à 400 morts. Les documents de 1993 de la National Security Archive font état d'au moins 200 à 300 morts.",
     "trend": "stable",
     "lastUpdated": "2026-03-19"
   },
@@ -17,7 +17,7 @@
     "color": "red",
     "source": "Elena Poniatowska / NSA Declassified Docs",
     "contested": true,
-    "contestNote": "Le livre de référence de la journaliste Elena Poniatowska de 1971, « La Noche de Tlatelolco », et des câbles de la NSA déclassifiés de 1968 suggèrent des bilans bien supérieurs aux chiffres officiels. Certains témoins rapportent que des corps ont été évacués par des camions de l'armée pendant la nuit.",
+    "contestNote": "Le livre fondateur de la journaliste Elena Poniatowska, « La Noche de Tlatelolco » (1971), et des câbles déclassifiés de la NSA datant de 1968 laissent penser que le bilan est bien supérieur aux chiffres officiels. Certains témoins affirment que des corps ont été emportés dans des camions de l'armée pendant la nuit.",
     "trend": "stable",
     "lastUpdated": "2026-03-19"
   },
@@ -28,7 +28,7 @@
     "color": "amber",
     "source": "CNDH / Amnesty International",
     "contested": true,
-    "contestNote": "Les estimations du nombre de personnes détenues vont de 1 500 à 2 500. Beaucoup ont été détenues au Campo Militar no 1 (Camp militaire 1) sans inculpation. Les chiffres exacts restent inconnus.",
+    "contestNote": "Les estimations du nombre de détenus vont de 1 500 à 2 500. Beaucoup ont été détenus sans inculpation au Campo Militar No. 1 (Camp militaire 1). Les chiffres exacts restent inconnus.",
     "trend": "stable",
     "lastUpdated": "2026-03-19"
   },
@@ -46,16 +46,17 @@
       "direction": "up",
       "period": "since 2026-10-09"
     },
-    "lastUpdated": "2026-11-09"
+    "lastUpdated": "2026-11-09",
+    "dayCounter": { "from": "startDate", "mode": "daysSince" }
   },
   {
     "id": "prosecutions",
-    "label": "Poursuites ayant abouti",
+    "label": "Condamnations obtenues",
     "value": "0",
     "color": "red",
     "source": "FEMOSPP / CNDH",
     "contested": false,
-    "contestNote": "Malgré le rapport 2006 de la FEMOSPP nommant Díaz Ordaz, Echeverría et de hauts responsables militaires comme responsables de génocide et de crimes contre l'humanité, toutes les accusations ont finalement été abandonnées ou rejetées. Aucun auteur n'a purgé de peine de prison.",
+    "contestNote": "Malgré le rapport de 2006 de la FEMOSPP, qui désignait Díaz Ordaz, Echeverría et de hauts responsables militaires comme responsables de génocide et de crimes contre l'humanité, toutes les poursuites ont finalement été abandonnées ou rejetées. Aucun auteur n'a purgé de peine de prison.",
     "trend": "stable",
     "lastUpdated": "2026-03-19"
   },
@@ -66,7 +67,7 @@
     "color": "blue",
     "source": "NSA / CIA / State Dept via National Security Archive",
     "contested": false,
-    "contestNote": "Des centaines de documents du gouvernement américain publiés depuis 1997 à la suite de demandes fondées sur le Freedom of Information Act par le National Security Archive révèlent la surveillance du mouvement étudiant mexicain par la CIA et la NSA et leur connaissance du massacre.",
+    "contestNote": "Des centaines de documents du gouvernement américain publiés depuis 1997 à la suite de demandes fondées sur le Freedom of Information Act déposées par la National Security Archive révèlent la surveillance du mouvement étudiant mexicain par la CIA et la NSA, ainsi que leur connaissance du massacre.",
     "trend": "stable",
     "lastUpdated": "2026-03-19"
   },
@@ -77,7 +78,7 @@
     "color": "blue",
     "source": "CNH historical record / UNAM Archives",
     "contested": false,
-    "contestNote": "La grève du CNH (Consejo Nacional de Huelga) a duré approximativement du 22 juillet au 2 octobre 1968 — interrompue par le massacre. Elle a impliqué l'UNAM, l'IPN et des dizaines d'autres établissements mexicains.",
+    "contestNote": "La grève du CNH (Consejo Nacional de Huelga) a duré approximativement du 22 juillet au 2 octobre 1968 — elle a pris fin avec le massacre. Elle a mobilisé l'UNAM, l'IPN et des dizaines d'autres établissements mexicains.",
     "trend": "stable",
     "lastUpdated": "2026-03-19"
   },
@@ -88,7 +89,7 @@
     "color": "amber",
     "source": "IOC / Historical record",
     "contested": false,
-    "contestNote": "Les Jeux olympiques d'été de 1968 à Mexico se sont ouverts le 12 octobre 1968 — soit seulement 10 jours après le massacre. La volonté du gouvernement de projeter une image de stabilité devant la scène mondiale est considérée comme un facteur clé dans la décision de recourir à la force létale.",
+    "contestNote": "Les Jeux olympiques d'été de 1968 à Mexico se sont ouverts le 12 octobre 1968 — à peine 10 jours après le massacre. La volonté du gouvernement de projeter une image de stabilité devant le monde est considérée comme un facteur clé de la décision de recourir à la force létale.",
     "trend": "stable",
     "lastUpdated": "2026-03-19"
   }

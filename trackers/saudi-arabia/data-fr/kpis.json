@@ -2,13 +2,18 @@
   {
     "id": "oil-production",
     "label": "Production quotidienne de pétrole (réelle)",
-    "value": "6.77M bbl/day",
+    "value": "~9.22M bbl/day (Nov avg)",
     "color": "amber",
-    "source": "OPEC monthly report, Bloomberg, May 13 2026; Hormuz still effectively closed as of Aug 22, 2026",
+    "source": "Bloomberg survey via Energy Connects, Dec 2026",
     "contested": false,
-    "delta": "A Sept 10 drone attack launched from Iraq's Maysan province forced a precautionary shutdown of the East-West pipeline, the kingdom's main Hormuz-bypass route, sending Brent above $108/barrel; Aramco restored the line to full 7M bpd capacity by Sept 15. A renewed Houthi offensive — a Sept 8 multi-province barrage (73 wounded) and a Sept 14 strike on King Khalid Air Base — triggered a 54-strike Saudi-led retaliation on Sept 15, underscoring how fragile export routes remain even as the pipeline itself recovered.",
-    "trend": "up",
-    "lastUpdated": "2026-09-15T18:09:37.000Z"
+    "delta": "Bloomberg survey: Saudi output fell 650,000 bbl/day in November; OPEC's own Oct figure was 10.56M. Houthi attacks continue to target the East-West pipeline route.",
+    "trend": "down",
+    "lastUpdated": "2026-12-13",
+    "deltaDetail": {
+      "value": -650,
+      "direction": "down",
+      "period": "since Oct (thousand bbl/day)"
+    }
   },
   {
     "id": "gdp-2025",
@@ -43,7 +48,7 @@
   },
   {
     "id": "yemen-war-deaths",
-    "label": "Total des décès de la guerre au Yémen (est.)",
+    "label": "Nombre total de morts de la guerre au Yémen (est.)",
     "value": "233,000+",
     "color": "red",
     "source": "UN OHCHR, Dec 2020",
@@ -58,19 +63,19 @@
     "color": "green",
     "source": "Saudi Vision 2030 Annual Report 2024",
     "contested": true,
-    "contestNote": "Les revenus pétroliers financent encore ~87 % du budget de l'État ; la Fondation Carnegie note une responsabilité limitée dans l'auto-évaluation de Vision 2030.",
+    "contestNote": "Les revenus pétroliers financent encore environ 87 % du budget de l'État ; le Carnegie Endowment note une responsabilité limitée dans l'auto-déclaration de la Vision 2030.",
     "delta": "+10pp since 2016 baseline",
     "trend": "up",
     "lastUpdated": "2026-04-26T00:00:00.000Z"
   },
   {
     "id": "proven-oil-reserves",
-    "label": "Réserves prouvées de pétrole",
+    "label": "Réserves pétrolières prouvées",
     "value": "267 billion barrels",
     "color": "amber",
     "source": "OPEC / EIA (2025)",
     "contested": true,
-    "contestNote": "Les chiffres des réserves sont restés quasiment inchangés depuis 1990 malgré des décennies de production ; des analystes indépendants remettent en question la méthodologie des audits de réserves de Saudi Aramco.",
+    "contestNote": "Les chiffres de réserves sont restés presque inchangés depuis 1990 malgré des décennies de production ; des analystes indépendants remettent en question la méthodologie des audits de réserves de Saudi Aramco.",
     "lastUpdated": "2026-04-26T00:00:00.000Z"
   },
   {

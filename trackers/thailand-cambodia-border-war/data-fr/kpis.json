@@ -1,12 +1,12 @@
 [
   {
     "id": "kpi-total-killed",
-    "label": "Total estimé de tués",
+    "label": "Nombre total estimé de morts",
     "value": "140+",
     "color": "red",
     "source": "Aggregated independent media/WHO estimates",
     "contested": true,
-    "contestNote": "Les bilans des gouvernements thaïlandais et cambodgien diffèrent ; les estimations indépendantes combinent les phases de juillet (plus de 43) et de décembre (plus de 101).",
+    "contestNote": "Les décomptes des gouvernements thaïlandais et cambodgien diffèrent ; les estimations indépendantes combinent les phases de juillet (plus de 43) et de décembre (plus de 101).",
     "trend": "stable",
     "lastUpdated": "2026-08-20T12:00:00.000Z"
   },
@@ -17,7 +17,7 @@
     "color": "amber",
     "source": "Cambodia National Committee for Disaster Management (NCDM)",
     "contested": true,
-    "contestNote": "Le pic officiel du NCDM (25-27 déc. 2025) est supérieur aux estimations agrégées antérieures de Reuters/AP de plus de 500 000 ; environ 85 % du total au pic étaient rentrés chez eux au moment du rapport de situation de World Vision de juillet 2026.",
+    "contestNote": "Le pic officiel du NCDM (25-27 déc. 2025) est supérieur aux estimations agrégées antérieures de Reuters/AP de plus de 500 000 ; environ 85 % du total du pic étaient rentrés chez eux à la date du rapport de situation de World Vision de juillet 2026.",
     "delta": "20,923 still unable to return as of Jul 8, 2026",
     "deltaNote": "Baisse progressive depuis le cessez-le-feu du 27 déc. 2025",
     "trend": "down",
@@ -60,23 +60,28 @@
     "color": "amber",
     "source": "Cambodia Ministry of Information",
     "contested": false,
-    "contestNote": "Sous-ensemble des quelque 20 000 civils que, selon le Cambodge, on empêche toujours de regagner les villages occupés ; la Thaïlande conteste la qualification d'occupation.",
+    "contestNote": "Sous-ensemble des quelque 20 000 civils dont le Cambodge dit qu'ils restent empêchés d'accéder aux villages occupés ; la Thaïlande conteste la qualification d'occupation.",
     "trend": "stable",
     "lastUpdated": "2026-09-09T00:00:00.000Z"
   },
   {
     "id": "kpi-fence-length-planned",
     "label": "Longueur de clôture prévue/construite",
-    "value": "1.3km built / 17km+ planned",
+    "value": "8.38km planned (2 of 3 phases built)",
     "color": "blue",
-    "source": "Bangkok Post / Bloomberg",
+    "source": "Khaosod English, Dec 2, 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-08-20T12:00:00.000Z"
+    "lastUpdated": "2026-12-10",
+    "deltaDetail": {
+      "value": 0,
+      "direction": "flat",
+      "period": "since Sep 2026"
+    }
   },
   {
     "id": "kpi-bilateral-trade",
-    "label": "Valeur des échanges bilatéraux en 2024",
+    "label": "Valeur des échanges bilatéraux 2024",
     "value": "366.7B baht (~$10B)",
     "color": "amber",
     "source": "ITD Thailand",
@@ -88,7 +93,7 @@
   },
   {
     "id": "kpi-us-tariff-rate",
-    "label": "Taux de droits de douane américain",
+    "label": "Taux de droits de douane américains",
     "value": "19%",
     "color": "green",
     "source": "US Trade Representative",
@@ -100,7 +105,7 @@
   },
   {
     "id": "kpi-conflict-day-count",
-    "label": "Jours depuis l'accrochage du 28 mai 2025",
+    "label": "Jours depuis l'incident du 28 mai 2025",
     "value": "481",
     "color": "red",
     "source": "Watchboard calculation",
@@ -111,6 +116,10 @@
       "period": "2d"
     },
     "trend": "stable",
-    "lastUpdated": "2026-09-21T00:00:00.000Z"
+    "lastUpdated": "2026-09-21T00:00:00.000Z",
+    "dayCounter": {
+      "from": "startDate",
+      "mode": "daysSince"
+    }
   }
 ]

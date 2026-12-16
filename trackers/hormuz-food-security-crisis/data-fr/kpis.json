@@ -1,7 +1,7 @@
 [
   {
     "id": "brent_crude",
-    "label": "Brent",
+    "label": "Brut Brent",
     "value": "~$100/bbl (Nov 6)",
     "color": "red",
     "source": "Invezz / House of Saud (Nov 6, 2026)",
@@ -17,19 +17,19 @@
   },
   {
     "id": "saudi_pipeline_status",
-    "label": "Oléoduc saoudien Est-Ouest",
+    "label": "Oléoduc est-ouest saoudien",
     "value": "Restarted Sep 22 at a reduced rate",
     "color": "amber",
     "source": "The National / OilPrice.com / Bloomberg (Sep 22, 2026)",
     "contested": true,
-    "contestNote": "Le secrétaire américain à l'Énergie Chris Wright avait affirmé que la panne se « mesurerait en jours » ; des responsables britanniques et certaines sources du secteur ont avancé des estimations de réparation de cinq à six semaines -- la reprise du 22 septembre, environ 11 à 12 jours après l'arrêt des 10 et 11 septembre, s'est rapprochée de la version de Wright, bien qu'une source sécuritaire avertisse qu'un retour complet à la normale pourrait encore prendre des semaines",
+    "contestNote": "Le secrétaire américain à l'Énergie Chris Wright avait dit que l'interruption se « mesurerait en jours » ; des responsables britanniques et certaines sources du secteur évoquaient des réparations de cinq à six semaines — le redémarrage du 22 sept., environ 11-12 jours après l'arrêt des 10-11 sept., s'est rapproché de la version de Wright, bien qu'une source sécuritaire prévienne qu'une reprise complète pourrait encore prendre des semaines supplémentaires",
     "delta": "Restarted pumping Tuesday Sep 22 after seven supertankers (14M bbl combined) loaded via Hormuz over the preceding weekend as a stopgap; one cargo was scheduled to load at Yanbu for China as flows resumed",
     "trend": "down",
     "lastUpdated": "2026-09-22T18:00:00Z"
   },
   {
     "id": "saudi_crude_export_decline",
-    "label": "Chargements de brut saoudien vs avant la crise",
+    "label": "Chargements de brut saoudien par rapport à l'avant-crise",
     "value": "-70% (2.1-2.3M bpd, down from 7.5M bpd Jan-Feb)",
     "color": "red",
     "source": "Kpler (Sep 17, 2026)",
@@ -67,7 +67,7 @@
   },
   {
     "id": "fao_food_price_index",
-    "label": "Indice FAO des prix des produits alimentaires",
+    "label": "Indice FAO des prix alimentaires",
     "value": "133.3",
     "color": "red",
     "source": "FAO (Aug 2026, released Sep 4 -- highest since late 2022)",
@@ -83,12 +83,12 @@
   },
   {
     "id": "hormuz_daily_transits",
-    "label": "Reprise des exportations pétrolières par Ormuz",
+    "label": "Reprise des exportations de pétrole via Ormuz",
     "value": "~80% of prewar export volumes restored (Sep 29)",
     "color": "amber",
     "source": "Reuters (Sep 29, 2026)",
     "contested": true,
-    "contestNote": "Le CENTCOM fait état d'un cumul de plus d'1 milliard de barils placés sous protection de passage ; un suivi indépendant situe les transits quotidiens à 10-17 grands navires par jour contre ~125 par jour avant la guerre, ce qui laisse penser que les volumes peuvent refléter des cargaisons individuelles plus légères ou une meilleure planification plutôt qu'un rétablissement complet du nombre de transits",
+    "contestNote": "Le CENTCOM fait état de plus d'1 milliard de barils cumulés sous protection de passage ; le suivi indépendant situe les transits quotidiens à 10-17 gros navires/jour contre une référence d'avant-guerre d'environ 125/jour, ce qui laisse penser que les volumes pourraient refléter des cargaisons individuelles plus légères ou une meilleure planification plutôt qu'un rétablissement complet du nombre de transits",
     "delta": "Exports recovered to ~80% of prewar levels by Sep 29, up from ~72% reported Sep 28; Iran's blockade capability assessed as weakening under sustained US Navy passage-protection operations",
     "deltaDetail": {
       "value": 80,
@@ -101,7 +101,7 @@
   },
   {
     "id": "war_risk_insurance",
-    "label": "Assurance contre les risques de guerre (valeur de la coque)",
+    "label": "Assurance risque de guerre (valeur de la coque)",
     "value": "7.5-10% (a $100M tanker now faces $3-10M in war-risk premiums)",
     "color": "amber",
     "source": "Lloyd's List / Discovery Alert / Aju Press (Sep 15, 2026)",
@@ -112,24 +112,24 @@
   },
   {
     "id": "global_growth_forecast",
-    "label": "Prévision de croissance mondiale pour 2026",
+    "label": "Prévision de croissance mondiale 2026",
     "value": "2.5%",
     "color": "amber",
     "source": "World Bank (Aug 2026)",
     "contested": true,
-    "contestNote": "La Banque mondiale avertit que la croissance pourrait tomber à 1,3 % dans un scénario de choc énergétique défavorable ; le scénario de référence du FMI est plus optimiste, à 3,1 %",
+    "contestNote": "La Banque mondiale avertit que la croissance pourrait tomber à 1,3 % dans un scénario défavorable de choc énergétique ; la prévision de référence du FMI est plus optimiste, à 3,1 %",
     "delta": "-0.1pt vs January",
     "trend": "down",
     "lastUpdated": "2026-08-20T04:00:00Z"
   },
   {
     "id": "acute_hunger_risk",
-    "label": "Personnes menacées de faim aiguë (liée aux conflits)",
+    "label": "Personnes menacées par la faim aiguë (liées au conflit)",
     "value": "45 million",
     "color": "red",
     "source": "World Food Programme (Jul 2026)",
     "contested": true,
-    "contestNote": "Chiffre propre aux retombées du conflit au Moyen-Orient ; le nombre plus large de personnes en crise alimentaire du PAM pour 2026 (318 millions) est distinct et résulte de multiples conflits",
+    "contestNote": "Chiffre propre aux retombées du conflit au Moyen-Orient ; le nombre plus large de personnes en situation de faim de crise en 2026 selon le PAM (318 millions) est distinct et résulte de plusieurs conflits",
     "trend": "up",
     "lastUpdated": "2026-08-20T04:00:00Z"
   },
@@ -140,12 +140,12 @@
     "color": "amber",
     "source": "IEA / CNBC (May 2026)",
     "contested": false,
-    "deltaNote": "Concentré en Arabie saoudite et aux Émirats arabes unis, tous deux dépendants d'Ormuz",
+    "deltaNote": "Concentrée en Arabie saoudite et aux Émirats arabes unis, tous deux dépendants d'Ormuz",
     "lastUpdated": "2026-08-20T04:00:00Z"
   },
   {
     "id": "eu_fossil_import_bill",
-    "label": "Surcoût des importations de combustibles fossiles de l'UE",
+    "label": "Surcoût des importations fossiles de l'UE",
     "value": "€22bn+",
     "color": "amber",
     "source": "European Commission / Fortune (Apr 2026)",

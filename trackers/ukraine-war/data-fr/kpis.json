@@ -6,25 +6,21 @@
     "color": "red",
     "source": "Ukrainian General Staff / CSIS / BBC-Mediazona estimate (Sep 25, 2026)",
     "contested": true,
-    "contestNote": "La Russie n'a jamais publié de chiffres officiels de pertes. L'état-major ukrainien a fait état d'environ 1 525 570 pertes totales de personnel au 25 septembre 2026 (jour 1 675), dont environ 1 590 soldats tués ou blessés au cours des dernières 24 heures. Meduza/Mediazona ont confirmé nominativement plus de 239 354 soldats russes tués. The Economist (17 mai) : 1,1 à 1,5 M de tués et blessés au total. MIVD des Pays-Bas (avr. 2026) : 1,2 M de pertes permanentes, plus de 500 000 morts.",
+    "contestNote": "La Russie n'a jamais publié de chiffres officiels de pertes. L'état-major ukrainien a fait état d'environ 1 525 570 pertes totales en personnel au 25 septembre 2026 (jour 1 675), dont environ 1 590 soldats tués ou blessés au cours des 24 heures précédentes. Meduza/Mediazona ont confirmé nommément la mort de plus de 239 354 soldats russes. The Economist (17 mai) : 1,1 à 1,5 million de tués + blessés au total. MIVD néerlandais (avril 2026) : 1,2 million de pertes définitives, dont plus de 500 000 morts.",
     "delta": "+~1,590/day (Sep 24-25)",
-    "deltaNote": "La Russie a frappé Kiev avec des missiles balistiques et des drones le 24 sept. (2 morts, 8 blessés ; une maternité et une église historique de 1906 endommagées), puis a de nouveau frappé Kiev dans la nuit du 24 au 25 sept. par une salve massive de drones qui a fait 7 morts (dont 2 enfants) et 59 blessés dans six arrondissements ainsi qu'à Brovary et Loutsk. L'Ukraine a frappé la raffinerie Lukoil de Perm (à environ 1 450 km à l'intérieur de la Russie), l'usine d'électronique de défense Iskra à Oulianovsk et l'usine de caoutchouc/propergols Voronejsintezkaoutchouk à Voronej (25 sept.) ; des drones russes ont aussi touché un centre médical de Zaporijjia (25 sept.).",
-    "deltaDetail": {
-      "value": 1590,
-      "direction": "up",
-      "period": "24h"
-    },
+    "deltaNote": "La Russie a frappé Kyiv avec des missiles balistiques et des drones le 24 sept. (2 morts, 8 blessés ; une maternité et une église historique de 1906 endommagées), puis à nouveau dans la nuit du 24 au 25 sept. avec une attaque massive de drones qui a tué 7 personnes (dont 2 enfants) et en a blessé 59 dans six arrondissements ainsi qu'à Brovary et Loutsk. L'Ukraine a frappé la raffinerie Lukoil de Perm (à environ 1 450 km à l'intérieur de la Russie), l'usine d'électronique de défense Iskra à Oulianovsk et l'usine de caoutchouc/propergol Voronezhsintezkauchuk à Voronej (25 sept.) ; des drones russes ont aussi touché un centre médical de Zaporijjia (25 sept.).",
+    "deltaDetail": { "value": 1590, "direction": "up", "period": "24h" },
     "trend": "up",
     "lastUpdated": "2026-09-25T19:20:00.000Z"
   },
   {
     "id": "ukrainian-casualties",
     "label": "Pertes militaires ukrainiennes",
-    "value": "~500–600K",
+    "value": "~500\u2013600K",
     "color": "amber",
     "source": "CSIS estimate (Jan 2026)",
     "contested": true,
-    "contestNote": "Zelensky a déclaré 55 000 tués (2026) ; le projet UALosses a documenté 86 142 nominativement + plus de 89 000 portés disparus. Le CSIS estime 100 000 à 140 000 tués. Responsables occidentaux (févr. 2026) : 250 000 à 300 000 au total tués + blessés.",
+    "contestNote": "Zelensky a déclaré 55 000 tués (2026) ; le projet UALosses a documenté nommément 86 142 morts + plus de 89 000 disparus. Le CSIS estime entre 100 000 et 140 000 tués. Responsables occidentaux (févr. 2026) : 250 000 à 300 000 tués + blessés au total.",
     "trend": "up",
     "lastUpdated": "2026-03-22T06:00:00.000Z"
   },
@@ -44,13 +40,13 @@
   {
     "id": "territory-occupied",
     "label": "Territoire ukrainien sous contrôle russe",
-    "value": "19.26% (116,250 km²)",
+    "value": "19.26% (116,250 km\u00b2)",
     "color": "red",
     "source": "ISW / Ukrainian MoD (Mar 2026)",
     "contested": true,
-    "contestNote": "La Russie a annexé les oblasts de Donetsk, Louhansk, Zaporijjia et Kherson en sept. 2022, mais n'en contrôle pas entièrement les quatre. De violents combats se poursuivent dans les secteurs de Pokrovsk, Kostiantynivka et Lyman. Les avancées russes dans l'oblast de Zaporijjia se situent désormais à ~7 km du chef-lieu de la province.",
+    "contestNote": "La Russie a annexé les oblasts de Donetsk, Louhansk, Zaporijjia et Kherson en sept. 2022, mais ne les contrôle pas entièrement tous les quatre. De violents combats se poursuivent dans les secteurs de Pokrovsk, Kostiantynivka et Lyman. Les avancées russes dans l'oblast de Zaporijjia se trouvent désormais à environ 7 km du chef-lieu de la région.",
     "delta": "~79 sq mi gained recently",
-    "deltaNote": "Plus lent que la moyenne de 2025 de 171 mi²/mois ; la pression de l'offensive de printemps s'intensifie",
+    "deltaNote": "Plus lent que la moyenne de 2025 de 171 miles carrés/mois ; la pression de l'offensive de printemps s'intensifie",
     "trend": "up",
     "lastUpdated": "2026-03-22T06:00:00.000Z"
   },
@@ -62,7 +58,7 @@
     "source": "UNHCR (Dec 2025)",
     "contested": false,
     "delta": "5.86M abroad",
-    "deltaNote": "Plus 3,7 M de déplacés internes ; 10,8 M de personnes ayant besoin d'une aide humanitaire en 2026",
+    "deltaNote": "Plus 3,7 millions de déplacés internes ; 10,8 millions de personnes ayant besoin d'une aide humanitaire en 2026",
     "lastUpdated": "2026-03-22T06:00:00.000Z"
   },
   {
@@ -72,21 +68,18 @@
     "color": "blue",
     "source": "G7 / EU (2025)",
     "contested": false,
-    "contestNote": "Principalement détenus chez Euroclear, en Belgique (~210 Md€). Le G7 utilise les intérêts (~3 Md$/an) pour garantir un prêt de 50 Md$ à l'Ukraine. L'UE maintient le gel ; le Trésor américain a émis une dérogation pétrolière de 30 jours en mars 2026.",
+    "contestNote": "Principalement détenus chez Euroclear, en Belgique (environ 210 Md€). Le G7 utilise les intérêts (environ 3 Md$/an) pour garantir un prêt de 50 Md$ à l'Ukraine. L'UE maintient le gel ; le Trésor américain a émis une dérogation pétrolière de 30 jours en mars 2026.",
     "lastUpdated": "2026-03-22T06:00:00.000Z"
   },
   {
     "id": "war-day-count",
+    "dayCounter": { "from": "startDate" },
     "label": "Jours d'invasion à grande échelle",
     "value": "1,675",
     "color": "amber",
     "source": "Since Feb 24, 2022",
     "contested": false,
-    "deltaDetail": {
-      "value": 2,
-      "direction": "up",
-      "period": "48h"
-    },
+    "deltaDetail": { "value": 2, "direction": "up", "period": "48h" },
     "trend": "up",
     "lastUpdated": "2026-09-25T19:20:00.000Z"
   },
@@ -97,9 +90,9 @@
     "color": "green",
     "source": "Kiel Institute / US DoD (through early 2026)",
     "contested": false,
-    "contestNote": "Comprend les États-Unis, l'UE, l'Allemagne, le Royaume-Uni, le Canada et d'autres alliés. L'accord sur les minerais entre les États-Unis et l'Ukraine, signé en avr. 2025, comptabilise l'aide militaire américaine future comme contributions au fonds. L'OTAN vise 15 Md$ supplémentaires en 2026.",
+    "contestNote": "Comprend les États-Unis, l'UE, l'Allemagne, le Royaume-Uni, le Canada et d'autres alliés. L'accord sur les minerais États-Unis–Ukraine, signé en avril 2025, compte la future aide militaire américaine comme contributions au fonds. L'OTAN vise 15 Md$ supplémentaires en 2026.",
     "delta": "$61B US Apr 2024",
-    "deltaNote": "Plus important paquet américain unique ; accord sur les minerais signé le 30 avr. 2025",
+    "deltaNote": "Plus grand paquet américain à ce jour ; accord sur les minerais signé le 30 avr. 2025",
     "trend": "up",
     "lastUpdated": "2026-03-22T06:00:00.000Z"
   }

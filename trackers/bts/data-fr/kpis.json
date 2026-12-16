@@ -1,29 +1,29 @@
 [
   {
     "id": "billboard-hot100-no1s",
-    "label": "Titres no 1 au Billboard Hot 100",
+    "label": "Titres n° 1 du Billboard Hot 100",
     "value": "7",
     "color": "blue",
     "source": "Billboard",
     "contested": false,
     "delta": "'SWIM' closed out its Hot 100 run at 20 consecutive weeks — tying (not surpassing) 'Butter' (2021) for BTS's longest-ever run — after exiting the chart dated Aug 22, 2026, following its No. 91 peak week on Aug 15.",
     "trend": "up",
-    "lastUpdated": "2026-08-22T14:30:00.000Z"
+    "lastUpdated": "2026-12-15"
   },
   {
     "id": "billboard-200-no1-albums",
-    "label": "Albums no 1 au Billboard 200",
+    "label": "Albums n° 1 du Billboard 200",
     "value": "7",
     "color": "blue",
     "source": "Billboard",
     "contested": false,
     "delta": "ARIRANG held 3 consecutive #1 weeks (K-pop first); now marks its 25th consecutive charting week (No. 29, chart dated Sept 19) — longest sustained K-pop album run in Billboard 200 history.",
     "trend": "up",
-    "lastUpdated": "2026-09-25T18:28:13.000Z"
+    "lastUpdated": "2026-12-15"
   },
   {
     "id": "global-album-sales",
-    "label": "Ventes d'albums équivalentes dans le monde",
+    "label": "Ventes mondiales d'albums équivalents",
     "value": "146.5M+",
     "color": "green",
     "source": "ChartMasters / HYBE / Hanteo",
@@ -39,8 +39,8 @@
     "color": "amber",
     "source": "Recording Academy",
     "contested": false,
-    "contestNote": "Aucun Grammy remporté malgré 5 nominations sur 3 cérémonies",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "contestNote": "Aucune victoire aux Grammy malgré 5 nominations sur 3 cérémonies",
+    "lastUpdated": "2026-12-15"
   },
   {
     "id": "un-speeches",
@@ -86,7 +86,11 @@
       "period": "since 2026-09-27"
     },
     "trend": "up",
-    "lastUpdated": "2026-10-07T00:00:00.000Z"
+    "lastUpdated": "2026-10-07T00:00:00.000Z",
+    "dayCounter": {
+      "from": "startDate",
+      "mode": "daysSince"
+    }
   },
   {
     "id": "ama-wins-total",
@@ -111,7 +115,7 @@
   },
   {
     "id": "guinness-records",
-    "label": "Records du Guinness World Records détenus",
+    "label": "Records Guinness détenus",
     "value": "25+",
     "color": "amber",
     "source": "Guinness World Records",
@@ -120,7 +124,7 @@
   },
   {
     "id": "arirang-day1-hanteo",
-    "label": "Ventes physiques d'ARIRANG le jour 1 (Hanteo)",
+    "label": "Ventes physiques du premier jour d'ARIRANG (Hanteo)",
     "value": "3.98M",
     "color": "green",
     "source": "Hanteo Chart",
@@ -131,7 +135,7 @@
   },
   {
     "id": "arirang-day1-spotify",
-    "label": "Écoutes Spotify d'ARIRANG le premier jour",
+    "label": "Écoutes Spotify du premier jour d'ARIRANG",
     "value": "110M",
     "color": "green",
     "source": "Spotify / Variety",
@@ -142,7 +146,7 @@
   },
   {
     "id": "arirang-tour-europe-attendance",
-    "label": "Fréquentation de la partie européenne de la tournée mondiale ARIRANG",
+    "label": "Fréquentation de la tournée mondiale ARIRANG, étape européenne",
     "value": "717K+",
     "color": "green",
     "source": "Aju Press / StarNews Korea",
@@ -165,13 +169,18 @@
   {
     "id": "arirang-tour-revenue-record",
     "label": "Recettes brutes de la tournée mondiale ARIRANG",
-    "value": "$433.2M+",
+    "value": "$777.4M",
     "color": "green",
-    "source": "Billboard Boxscore",
+    "source": "Billboard Boxscore via Korea Times (Dec 9, 2026)",
     "contested": false,
-    "delta": "2.3M tickets across 38 shows (through Aug 11) — highest-grossing tour ever by a vocal group, surpassing BTS's own 'Love Yourself' tour and BLACKPINK's 'Born Pink' ($331.8M) as the top Asian-artist tour.",
+    "delta": "65 shows, ~4M tickets through November; record $586.3M year-end gross (48 shows).",
     "trend": "up",
-    "lastUpdated": "2026-09-05T14:00:00.000Z"
+    "lastUpdated": "2026-12-14",
+    "deltaDetail": {
+      "value": 21.6,
+      "direction": "up",
+      "period": "since Dec 10 (USD millions)"
+    }
   },
   {
     "id": "arirang-tour-north-america-attendance",

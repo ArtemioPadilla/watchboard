@@ -1,12 +1,12 @@
 [
   {
     "id": "regions-affected",
-    "label": "Régions touchées par des pénuries de carburant",
+    "label": "Régions confrontées à des pénuries de carburant",
     "value": "78 of 83",
     "color": "red",
     "source": "Novaya Gazeta / Wikipedia tracker, Jul 2026",
     "contested": true,
-    "contestNote": "Les estimations varient selon la source et la date : Novaïa Gazeta comptait 78 régions sur 83 plus les territoires occupés au 2 juil. 2026 ; certains rapports incluant le territoire sous contrôle russe (régions occupées comprises) avancent 88 sur 89.",
+    "contestNote": "Les estimations varient selon la source et la date : Novaya Gazeta comptait 78 régions sur 83 plus les territoires occupés le 2 juil. 2026 ; certains rapports sur le territoire contrôlé par la Russie (y compris les régions occupées) évoquent 88 sur 89.",
     "trend": "up",
     "lastUpdated": "2026-08-20T00:00:00Z"
   },
@@ -27,44 +27,44 @@
     "color": "amber",
     "source": "IEA / Ukraine General Staff / Finnish President Stubb, Jul 2026",
     "contested": true,
-    "contestNote": "L'AIE indique « plus de 20 % » ; l'état-major ukrainien avance 42,74 % ; le président finlandais Alexander Stubb estime 40 %. Reuters a par ailleurs constaté que le raffinage national global n'a baissé que de 3 à 6 %, les raffineries épargnées compensant en partie.",
+    "contestNote": "L'AIE dit « plus de 20 % » ; l'état-major ukrainien revendique 42,74 % ; le président finlandais Alexander Stubb a estimé 40 %. Reuters a constaté séparément que le traitement national global n'a baissé que de 3 à 6 %, les raffineries épargnées compensant en partie.",
     "trend": "up",
     "lastUpdated": "2026-08-20T00:00:00Z"
   },
   {
     "id": "gasoline-retail-price",
     "label": "Prix de détail de l'AI-95",
-    "value": "80.79 RUB/L official; 200–350 RUB/L black market (Crimea)",
+    "value": "77.86 RUB/L official; 200–350 RUB/L black market (Crimea)",
     "color": "amber",
-    "source": "Rosstat, Sep 25 2026 (week of Sep 15-21) / Meduza, Aug 27 2026",
+    "source": "Rosstat via The Moscow Times, Dec 9 2026 (week of Dec 1-7) / Meduza, Aug 27 2026",
     "contested": true,
-    "contestNote": "Les moyennes nationales officielles de Rosstat restent bien inférieures aux prix des stations indépendantes et du marché noir ; l'écart est le plus extrême en Crimée occupée, où l'AI-95 s'est établi en moyenne à 155,96 RUB/L, même dans les stations déclarant officiellement, les prix du marché noir non officiels étant signalés bien plus élevés encore.",
-    "delta": "+0.19 RUB/L",
+    "contestNote": "Les moyennes nationales officielles de Rosstat restent bien inférieures aux prix des stations indépendantes et du marché noir ; l'écart est le plus extrême en Crimée occupée, où l'AI-95 se situait en moyenne à 155,96 RUB/L même dans les stations déclarant officiellement, les prix du marché noir étant signalés encore bien plus élevés.",
+    "delta": "+0.74 RUB/L",
     "deltaDetail": {
-      "value": 0.19,
+      "value": 0.74,
       "direction": "up",
       "period": "7d"
     },
-    "deltaNote": "Le suivi hebdomadaire de Rosstat a montré l'AI-95 à l'échelle nationale passant de 80,78 à 80,79 RUB/L du 15 au 21 sept. — un net ralentissement à +0,05 % pour la croissance globale du panier, contre +0,36 % la semaine précédente",
+    "deltaNote": "Suivi hebdomadaire de Rosstat : AI-95 à 77,86 RUB/L le 7 déc. contre 77,12 le 30 nov. ; essence de détail +1,0 % sur la semaine, +0,8 % la semaine précédente",
     "trend": "up",
-    "lastUpdated": "2026-09-21T00:00:00Z"
+    "lastUpdated": "2026-12-14"
   },
   {
     "id": "crude-throughput",
     "label": "Taux de traitement du brut",
-    "value": "3.6M bbl/day (Jul 2026, lowest since May 2002)",
+    "value": "~3.2M bbl/day (Nov 2026, lowest since late 1990s)",
     "color": "red",
-    "source": "Bloomberg via The Moscow Times, Aug 3 2026",
+    "source": "Kpler / Bloomberg via press reports, Dec 2026",
     "contested": false,
-    "delta": "-0.5M bbl/day",
+    "delta": "-1.0M bbl/day",
     "deltaDetail": {
-      "value": -0.5,
+      "value": -1.0,
       "direction": "down",
-      "period": "since Jun 2026"
+      "period": "since Oct 2026"
     },
-    "deltaNote": "En baisse par rapport à 4,1 M de barils/jour en juin ; environ un tiers sous la norme saisonnière 2020-2025 de 5,3 à 5,6 M de barils/jour, après que 18 raffineries ont été visées par 30 attaques en juillet seulement",
+    "deltaNote": "En baisse par rapport à environ 4,2 M de barils/jour en octobre ; au moins 18 raffineries attaquées depuis fin octobre ; Kpler s'attend à une reprise partielle à environ 3,4 M en décembre",
     "trend": "down",
-    "lastUpdated": "2026-09-27T00:00:00Z"
+    "lastUpdated": "2026-12-14"
   },
   {
     "id": "states-of-emergency",
@@ -78,7 +78,7 @@
   },
   {
     "id": "belarus-gasoline-imports",
-    "label": "Importations d'essence en provenance de Biélorussie",
+    "label": "Importations d'essence depuis la Biélorussie",
     "value": "~141,000 tonnes/month",
     "color": "blue",
     "source": "Meduza / Belarusian export data, Jun 2026",
@@ -101,15 +101,20 @@
   },
   {
     "id": "petrol-station-availability",
-    "label": "Disponibilité de l'essence dans les stations-service à l'échelle nationale",
-    "value": "28% of stations",
+    "label": "Disponibilité des stations-service à l'échelle nationale",
+    "value": "49% of stations",
     "color": "red",
-    "source": "Gdebenz monitoring app via Euronews, Aug 20 2026",
+    "source": "Driver reports via United24 Media / Moscow Times, Dec 1 2026",
     "contested": false,
-    "delta": "-13pp",
-    "deltaNote": "En baisse par rapport à 41 % une semaine plus tôt ; l'AI-92 n'est disponible que dans 1 station moscovite sur 10 selon Yandex Fuel",
+    "delta": "-41pp",
+    "deltaNote": "En baisse de 90 % le 10 nov. à 49 % le 29 nov.",
     "trend": "down",
-    "lastUpdated": "2026-08-21T00:00:00Z"
+    "lastUpdated": "2026-12-11",
+    "deltaDetail": {
+      "value": -41,
+      "direction": "down",
+      "period": "since Nov 10"
+    }
   },
   {
     "id": "regions-under-rationing",
@@ -119,13 +124,13 @@
     "source": "TASS / RBC-Ukraine, Aug 23 2026",
     "contested": false,
     "delta": "+4",
-    "deltaNote": "En hausse par rapport à 59 régions au 20 août ; Poutine a reconnu « certains désagréments » le même jour",
+    "deltaNote": "En hausse par rapport à 59 régions le 20 août ; Poutine a reconnu « certains désagréments » le même jour",
     "trend": "up",
     "lastUpdated": "2026-08-23T00:00:00Z"
   },
   {
     "id": "moscow-station-availability",
-    "label": "Disponibilité de l'essence dans les stations de la région de Moscou",
+    "label": "Disponibilité des stations-service de la région de Moscou",
     "value": "~20-23% of stations",
     "color": "red",
     "source": "Meduza (GdeBenz app data), Aug 18-19 2026",
@@ -143,13 +148,13 @@
     "source": "Reuters, Aug 29 2026",
     "contested": false,
     "delta": "-35,000 t/day gap",
-    "deltaNote": "En baisse par rapport à environ 80 % (moyenne de 90 000 t/jour) plus tôt en août, après de nouvelles frappes de drones sur les raffineries de Perm, Nijni Novgorod et Iaroslavl ; une nouvelle frappe le 30 août a touché Kirichi (KINEF), deuxième plus grande raffinerie de Russie, alors qu'elle s'apprêtait à reprendre sa production après des réparations antérieures",
+    "deltaNote": "En baisse par rapport à environ 80 % (moyenne de 90 000 t/jour) plus tôt en août, après de nouvelles frappes de drones sur les raffineries de Perm, Nijni Novgorod et Iaroslavl ; une nouvelle frappe le 30 août a touché Kirichi (KINEF), deuxième plus grande raffinerie de Russie, au moment où elle s'apprêtait à reprendre sa production après des réparations antérieures",
     "trend": "down",
     "lastUpdated": "2026-08-30T00:00:00Z"
   },
   {
     "id": "diesel-refineries-curtailed",
-    "label": "Six principales raffineries de diesel à l'arrêt ou à production réduite",
+    "label": "Six principales raffineries de diesel à l'arrêt ou au ralenti",
     "value": "3 of 6 largest (50%)",
     "color": "red",
     "source": "Reuters via Meduza / Kyiv Post, Sep 15 2026",
@@ -165,7 +170,7 @@
     "source": "Novaya Gazeta Europe via UA.News, Sep 17 2026",
     "contested": false,
     "delta": "+12pp / +15pp",
-    "deltaNote": "En hausse par rapport à 33 % (AI-92) / 38 % (AI-95) indisponibles fin août ; les stations avec restrictions de vente sont désormais 11-12 %, des files d'attente sont signalées dans 20-27 % des stations, avec la pire situation à Saint-Pétersbourg/oblast de Léningrad",
+    "deltaNote": "En hausse par rapport à 33 % (AI-92) / 38 % (AI-95) d'indisponibilité fin août ; les stations avec restrictions de vente sont désormais à 11-12 %, des files d'attente sont signalées dans 20 à 27 % des stations, avec la pire situation à Saint-Pétersbourg/oblast de Léningrad",
     "trend": "up",
     "lastUpdated": "2026-09-17T00:00:00Z"
   },
@@ -191,7 +196,7 @@
   },
   {
     "id": "perm-novoshakhtinsk-refineries-struck-again",
-    "label": "Raffineries de nouveau frappées (25 sept.)",
+    "label": "Raffineries frappées de nouveau (25 sept.)",
     "value": "Perm (6th strike since April) + Novoshakhtinsk re-hit",
     "color": "red",
     "source": "Militarnyi / The Moscow Times / Kyiv Post, Sep 25 2026",
@@ -201,7 +206,7 @@
   },
   {
     "id": "ilsky-refinery-struck",
-    "label": "Raffinerie d'Ilsky frappée (26 sept.) — 3 morts",
+    "label": "Raffinerie d'Ilski frappée (26 sept.) — 3 morts",
     "value": "Krasnodar refinery halted, 17th strike since war began",
     "color": "red",
     "source": "Bloomberg / Kyiv Independent / Militarnyi, Sep 26 2026",
