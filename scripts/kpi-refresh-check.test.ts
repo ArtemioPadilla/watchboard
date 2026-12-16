@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
+  structuredOutputFromExecution,
   checkKpiEdits,
   mergeOntoMain,
   parseReport,
@@ -286,5 +287,48 @@ describe('collect (CLI)', () => {
     expect(JSON.parse(readFileSync(join(box, 'out/after.json'), 'utf8'))[0].lastUpdated).toBe(DATE);
     expect(JSON.parse(readFileSync(join(box, 'out/base.json'), 'utf8'))[0].lastUpdated).toBe('2026-06-01');
     expect(r.stdout).toMatch(/::warning::kpi-refresh t1: reverted an edit outside/);
+  });
+});
+
+describe('structuredOutputFromExecution', () => {
+  // The shape of claude-code-action's execution file on 2026-12-16: the
+  // session finished ("subtype": "success") after 36 turns, the action failed
+  // it for exceeding --max-turns 15, and its structured_output output was empty.
+  const exec = JSON.stringify([
+    { type: 'system', subtype: 'init', maxTurns: 15 },
+    { type: 'assistant', message: { content: [{ type: 'tool_use', name: 'StructuredOutput', input: { kpis: [] } }] } },
+    {
+      type: 'result', subtype: 'success', is_error: false, num_turns: 36,
+      structured_output: { kpis: [{ id: 'us-gdp-q4-2025', outcome: 'changed', sources: ['https://www.bea.gov/news/2026/gdp'] }], searches: 11, fetches: 8 },
+    },
+  ]);
+
+  it('reads the report from the final result entry', () => {
+    const out = structuredOutputFromExecution(exec);
+    expect(parseReport(out).report?.kpis[0].id).toBe('us-gdp-q4-2025');
+  });
+
+  it('also reads JSON lines, and gives an empty string when there is no report', () => {
+    const lines = JSON.parse(exec).map((m: unknown) => JSON.stringify(m)).join('\n');
+    expect(parseReport(structuredOutputFromExecution(lines)).report).not.toBeNull();
+    expect(structuredOutputFromExecution(null)).toBe('');
+    expect(structuredOutputFromExecution(JSON.stringify([{ type: 'result', subtype: 'error_max_turns' }]))).toBe('');
+  });
+
+  it('collect uses it when the action left STRUCTURED_OUTPUT empty', () => {
+    const box = mkdtempSync(join(tmpdir(), 'kpi-collect-exec-'));
+    const g = (...a: string[]) => spawnSync('git', a, { cwd: box, encoding: 'utf8' });
+    mkdirSync(join(box, 'trackers/t1/data'), { recursive: true });
+    writeFileSync(join(box, 'trackers/t1/data/kpis.json'), JSON.stringify([kpi('a')], null, 2) + '\n');
+    g('init', '-q'); g('add', '.'); g('-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-qm', 'base');
+    // Outside the checkout, as in CI ($RUNNER_TEMP): collect reverts any new file in the repo.
+    const temp = mkdtempSync(join(tmpdir(), 'kpi-exec-'));
+    writeFileSync(join(temp, 'exec.json'), exec);
+    const r = spawnSync('npx', ['tsx', join(ROOT, 'scripts/kpi-refresh-check.ts'), 'collect', '--slug', 't1', '--out', 'out'], {
+      cwd: box, encoding: 'utf8', env: { ...process.env, STRUCTURED_OUTPUT: '', AGENT_OUTCOME: 'failure', EXECUTION_FILE: join(temp, 'exec.json') },
+    });
+    expect(r.status, r.stderr).toBe(0);
+    const res = JSON.parse(readFileSync(join(box, 'out/result.json'), 'utf8'));
+    expect(parseReport(res.structuredOutput).report?.searches).toBe(11);
   });
 });

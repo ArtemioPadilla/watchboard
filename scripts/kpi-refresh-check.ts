@@ -135,18 +135,43 @@ function textOf(x: unknown): string {
  * (missing, or a shape we do not know), so "cannot tell" never reads as
  * "saw nothing".
  */
-export function urlsSeen(raw: string | null): string[] | null {
-  if (!raw || !raw.trim()) return null;
-  let messages: unknown[] = [];
+function executionMessages(raw: string): unknown[] {
   try {
     const parsed = JSON.parse(raw);
-    messages = Array.isArray(parsed) ? parsed : [parsed];
+    return Array.isArray(parsed) ? parsed : [parsed];
   } catch {
+    const messages: unknown[] = [];
     for (const line of raw.split('\n')) {
       if (!line.trim()) continue;
       try { messages.push(JSON.parse(line)); } catch { /* skip */ }
     }
+    return messages;
   }
+}
+
+/**
+ * The session's structured report, read from the final `result` entry of the
+ * execution file. claude-code-action only sets its `structured_output` output
+ * when the step succeeds, and it fails a session that finished normally but
+ * used more turns than `--max-turns` allows: on 2026-12-16 five of the eight
+ * first sessions reported, then lost their report that way. The report is a
+ * claim either way; `apply` checks it against the diff and the tool calls.
+ */
+export function structuredOutputFromExecution(raw: string | null): string {
+  if (!raw || !raw.trim()) return '';
+  const messages = executionMessages(raw);
+  for (let i = messages.length - 1; i >= 0; i--) {
+    const m = messages[i] as { type?: string; structured_output?: unknown } | null;
+    if (m && typeof m === 'object' && m.type === 'result' && m.structured_output && typeof m.structured_output === 'object') {
+      return JSON.stringify(m.structured_output);
+    }
+  }
+  return '';
+}
+
+export function urlsSeen(raw: string | null): string[] | null {
+  if (!raw || !raw.trim()) return null;
+  const messages = executionMessages(raw);
   const seen = new Set<string>();
   let results = 0;
   const add = (text: string) => {
@@ -364,7 +389,7 @@ function collect(slug: string, outDir: string) {
       {
         slug,
         agentOutcome: process.env.AGENT_OUTCOME ?? '',
-        structuredOutput: process.env.STRUCTURED_OUTPUT ?? '',
+        structuredOutput: process.env.STRUCTURED_OUTPUT?.trim() || structuredOutputFromExecution(execRaw),
         seen: urlsSeen(execRaw),
         tools: countToolCalls(execRaw),
         outOfScope,
