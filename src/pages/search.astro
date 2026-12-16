@@ -29,6 +29,7 @@ const fallbackTrackers = loadAllTrackers()
       </a>
       <h1 class="search-title" data-i18n data-es="Buscar en todos los rastreadores" data-fr="Rechercher tous les trackers" data-pt="Pesquisar todos os rastreadores">Search All Trackers</h1>
       <p class="search-subtitle" data-i18n data-es="Búsqueda de texto completo en todos los eventos, líneas de tiempo y datos de los rastreadores." data-fr="Recherche en texte intégral dans tous les événements, chronologies et données des trackers." data-pt="Pesquisa de texto completo em todos os eventos, cronologias e dados dos rastreadores.">Full-text search across all tracker events, timelines, and data.</p>
+      <p class="search-subtitle search-filters-hint" data-i18n data-es="Filtra los resultados por tema, tipo de evento, actor clave, tracker o periodo." data-fr="Affinez les résultats par thème, type d’événement, acteur clé, tracker ou période." data-pt="Refine os resultados por tema, tipo de evento, ator-chave, tracker ou período.">Narrow the results by topic, event type, key actor, tracker or period.</p>
       <p class="search-entities"><a href={`${basePath}entity/`} data-search-link="entities">{t('entity.indexLink', 'en')}</a></p>
     </header>
     <div id="search"></div>
@@ -60,6 +61,9 @@ const fallbackTrackers = loadAllTrackers()
       var list = document.getElementById('search-fallback-list');
       if (!box || !input || !list || !box.hidden) return; // missing nodes or already shown
       box.hidden = false;
+      // No index, no filters: the hint about them would point at nothing.
+      var hint = document.querySelector('.search-filters-hint');
+      if (hint) hint.hidden = true;
 
       // Read the list from the attribute (see the comment on the <ul>). A
       // parse failure degrades to an empty filter rather than throwing and
@@ -126,6 +130,10 @@ const fallbackTrackers = loadAllTrackers()
           showImages: false,
           excerptLength: 30,
           baseUrl: basePath,
+          // Filters come from src/components/static/SearchFacets.astro
+          // (ON-12). Once a query is typed, values with no result are
+          // hidden: 135 trackers at "(0)" would bury the ones that match.
+          showEmptyFilters: false,
         });
       } catch (e) {
         showFallback();
@@ -381,5 +389,41 @@ const fallbackTrackers = loadAllTrackers()
   .pagefind-ui .pagefind-ui__filter-name,
   .pagefind-ui .pagefind-ui__filter-label {
     color: var(--text-secondary) !important;
+  }
+
+  /* Search filters (ON-12): dark borders, a visible focus ring on the
+     group toggles and the checkboxes (Pagefind's own has none). */
+  .search-filters-hint {
+    margin-top: 6px;
+    font-size: 0.85rem;
+  }
+
+  .pagefind-ui .pagefind-ui__filter-block {
+    border-bottom-color: var(--border) !important;
+  }
+
+  .pagefind-ui .pagefind-ui__filter-name {
+    color: var(--text-primary) !important;
+    font-family: 'DM Sans', sans-serif !important;
+  }
+
+  .pagefind-ui .pagefind-ui__filter-label {
+    font-family: 'DM Sans', sans-serif !important;
+  }
+
+  .pagefind-ui .pagefind-ui__filter-name:focus-visible,
+  .pagefind-ui .pagefind-ui__filter-checkbox:focus-visible {
+    outline: 2px solid var(--accent-blue) !important;
+    outline-offset: 2px !important;
+  }
+
+  .pagefind-ui .pagefind-ui__filter-checkbox {
+    border-color: var(--text-muted) !important;
+    background-color: var(--bg-card) !important;
+  }
+
+  .pagefind-ui .pagefind-ui__filter-checkbox:checked {
+    background-color: var(--accent-blue) !important;
+    border-color: var(--accent-blue) !important;
   }
 </style>

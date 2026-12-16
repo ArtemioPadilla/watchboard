@@ -22,6 +22,7 @@ import { tierLabel, tierClass } from '../../../lib/tier-utils';
 import type { TrackerConfig } from '../../../lib/tracker-config';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import { jsonLd } from '../../../lib/json-ld';
+import SearchFacets from '../../../components/static/SearchFacets.astro';
 import { ogEventCutoff, eventOgImageUrl } from '../../../lib/og-event-policy';
 import { eventTypeBadge as typeBadge } from '../../../lib/ontology/event-types';
 import { alsoIn, eventActors, eventEntitiesJsonLd, pageGraph, type AlsoInEntry } from '../../../lib/ontology/page-graph';
@@ -431,6 +432,7 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
         </a>
       </aside>
     </div>
+    <SearchFacets kind="event" config={config} event={event} />
   </main>
 </BaseLayout>
 

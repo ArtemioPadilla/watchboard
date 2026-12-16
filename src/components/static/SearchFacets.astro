@@ -1,0 +1,36 @@
+---
+/**
+ * Hidden Pagefind filter values for the site search (ontology ON-12): topic,
+ * event type, key actor, tracker and period. See src/lib/search-facets.ts for
+ * what each one holds and why the values are labels in the page locale.
+ *
+ * One line per indexed page includes it: event permalinks, tracker
+ * dashboards (every locale) and entity pages (en/es). The element is
+ * `hidden` and its spans are empty, so nothing reaches the page text, the
+ * accessibility tree or the indexed content; Pagefind reads the attributes.
+ */
+import type { Locale } from '../../i18n/translations';
+import type { TrackerConfig } from '../../lib/tracker-config';
+import type { FlatEvent } from '../../lib/timeline-utils';
+import type { EntityPage } from '../../lib/ontology/entity-pages';
+import { entityPageFacets, eventPageFacets, trackerPageFacets } from '../../lib/search-facets-node';
+import { pagefindFilterAttr, type Facet } from '../../lib/search-facets';
+
+type Props =
+  | { kind: 'event'; config: TrackerConfig; event: FlatEvent; locale?: Locale }
+  | { kind: 'tracker'; config: TrackerConfig; locale: Locale }
+  | { kind: 'entity'; page: EntityPage; locale: Locale };
+
+const props = Astro.props;
+const facets: Facet[] =
+  props.kind === 'event'
+    ? eventPageFacets(props.config, props.event, props.locale ?? 'en')
+    : props.kind === 'tracker'
+      ? trackerPageFacets(props.config, props.locale)
+      : entityPageFacets(props.page, props.locale);
+---
+{facets.length > 0 && (
+  <div hidden class="search-facets" data-search-facets={props.kind}>
+    {facets.map((f) => <span data-pagefind-filter={pagefindFilterAttr(f)} data-value={f.value} />)}
+  </div>
+)}

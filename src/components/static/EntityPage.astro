@@ -21,6 +21,7 @@ import {
 } from '../../lib/ontology/entity-pages';
 import { entityPath } from '../../lib/ontology/entity-path';
 import { jsonLd } from '../../lib/json-ld';
+import SearchFacets from './SearchFacets.astro';
 
 interface Props {
   page: EntityPage;
@@ -154,6 +155,7 @@ const breadcrumbLd = {
         {disclosureLabel('ai', locale)} · <a href={methodologyPath(locale, basePath)}>{methodologyLabel(locale)}</a>
       </p>
     </section>
+    <SearchFacets kind="entity" page={page} locale={locale} />
   </main>
 </BaseLayout>
 

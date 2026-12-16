@@ -200,7 +200,7 @@ Metrics schemas: `MetricsRunSchema`, `MetricsIndexEntrySchema`, `MetricsInventor
 - `src/pages/[tracker]/index.astro` and `src/pages/{es,fr,pt}/[tracker]/index.astro` — thin wrappers (`getStaticPaths()` + `locale`) around `src/components/static/TrackerDashboard.astro`, the one dashboard component. Heavy data is not inlined: the map, mobile shell and timeline loaders share one fetch of `/api/data/{slug}.json` (or `/api/data/{locale}/{slug}.json` where a current translation exists), LatestEvents gets ≤ 20 events, and a render test keeps every variant of `/iran-conflict/` under 300 KB gzipped (#551)
 - `src/pages/[tracker]/globe.astro` — 3D globe (only for trackers with `globe.enabled`)
 - `src/pages/[tracker]/about.astro` — about page per tracker
-- `src/pages/search.astro` — full-text search page (Pagefind UI, dark themed)
+- `src/pages/search.astro` — full-text search page (Pagefind UI, dark themed); filters by topic, event type, key actor (top 50 entities), tracker and period come from a hidden block of empty `data-pagefind-filter` spans that `SearchFacets.astro` adds to event pages, dashboards and entity pages (`src/lib/search-facets.ts`, ON-12). Values are labels in the page locale: Pagefind keeps one index per `<html lang>`. Never add `data-pagefind-body` to one page: Pagefind would then index only such pages
 - `src/pages/metrics.astro` — ingestion metrics dashboard (Salesforce-style status page)
 - `src/pages/vote.astro` — community vote on Tier 2-4 backlog trackers
 - `src/pages/videos.astro` — daily brief video archive (reads `video/state/daily-log.json` through `src/lib/static-page-data.ts`, resolved from `process.cwd()`: a path from `import.meta.url` points into `dist/` in the static build, #399)

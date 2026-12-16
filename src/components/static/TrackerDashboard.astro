@@ -44,6 +44,7 @@ import { eventPermalink } from '../../lib/event-slug';
 import { countryName } from '../../lib/country-names';
 import { jsonLd } from '../../lib/json-ld';
 import { t, tf, type Locale } from '../../i18n/translations';
+import SearchFacets from './SearchFacets.astro';
 
 interface Props {
   config: TrackerConfig;
@@ -245,6 +246,7 @@ const faqSchema = isEnglish ? {
       <SharedHappenings trackerSlug={config.slug} items={sharedHappenings} ownEvents={ownSharedEvents} locale={locale} basePath={basePath} />
       {isEnglish && <EmbedModal trackerSlug={config.slug} trackerName={config.shortName} />}
       <SourceLegend />
+      <SearchFacets kind="tracker" config={config} locale={locale} />
     </main>
     <Footer meta={meta} trackerSlug={config.slug} githubRepo={config.githubRepo} />
   </div>

@@ -127,7 +127,7 @@ jobs:
       - name: Run specs against the built site
         env:
           E2E_TARGET: dist
-        run: npx playwright test e2e/dist-csp.spec.ts e2e/tracker-page.spec.ts e2e/provenance.spec.ts --reporter=list
+        run: npx playwright test e2e/dist-csp.spec.ts e2e/tracker-page.spec.ts e2e/provenance.spec.ts e2e/search-facets.spec.ts --reporter=list
 
       - name: Upload traces on failure
         if: failure()
