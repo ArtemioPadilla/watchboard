@@ -7,6 +7,7 @@ import {
   collectStaleKpis,
   collectFreshness,
   renderKpiSummary,
+  splitStaleKpis,
   type TrackerFreshness,
 } from '../scripts/check-data-freshness.js';
 
@@ -149,7 +150,24 @@ describe('check-data-freshness: live KPIs (E4-02)', () => {
         { slug: 'gaza-war', id: 'old', label: '', lastUpdated: '2026-09-01', ageDays: 98 },
       ],
     });
-    expect(out).toContain('2 of 3 KPIs on live trackers');
-    expect(out).toContain('| gaza-war | 2 | older (190d) |');
+    expect(out).toContain('2 of 3 KPIs on live trackers (0 undated, 2 dated more than 30d ago)');
+    expect(out).toContain('| gaza-war | 2 | 0 | older (190d) |');
+  });
+
+  // #544: an undated KPI was never stamped; a dated one was checked once and
+  // not since. They need different fixes, so the alarm says which it is.
+  it('splits stale KPIs into undated and dated-but-old, in the alarm text too', () => {
+    const kpis = {
+      liveCount: 4,
+      stale: [
+        { slug: 's', id: 'never', label: '', lastUpdated: null, ageDays: null },
+        { slug: 's', id: 'a', label: '', lastUpdated: '2026-09-01', ageDays: 98 },
+        { slug: 's', id: 'b', label: '', lastUpdated: '2026-08-01', ageDays: 129 },
+      ],
+    };
+    expect(splitStaleKpis(kpis)).toEqual({ undated: 1, old: 2 });
+    const r = evaluate(healthyFleet, kpis);
+    expect(r.reasons.join(' ')).toMatch(/3\/4 KPIs .*\(1 undated, 2 dated more than 30d ago\)/);
+    expect(renderKpiSummary(kpis)).toContain('| s | 3 | 1 | never (undated) |');
   });
 });
