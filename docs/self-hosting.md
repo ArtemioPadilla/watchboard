@@ -151,7 +151,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `SCOUT_OUTPUT_FILE` | CI scripts | `scripts/story-queue.ts` |
 | `SENDER` | CI scripts | `scripts/story-queue.ts` |
 | `SHOCK_FILE` | CI scripts | `scripts/story-queue.ts` |
-| `SITE` | site build | `src/layouts/BaseLayout.astro`, `src/pages/[tracker]/events/[...slug].astro`, `src/pages/briefing/[date].astro`, `src/pages/briefing/index.astro` |
+| `SITE` | site build | `src/components/static/EntityPage.astro`, `src/layouts/BaseLayout.astro`, `src/pages/[tracker]/events/[...slug].astro`, `src/pages/briefing/[date].astro`, `src/pages/briefing/index.astro` |
 | `SKIP_FETCH` | video render | `video/render.ts` |
 | `SOCIAL_ES_ENABLED` | CI scripts | `scripts/generate-social-queue.ts` |
 | `STAMP_TODAY` | CI scripts | `scripts/stamp-provenance.ts` |
