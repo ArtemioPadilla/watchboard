@@ -1,0 +1,188 @@
+{
+  "slug": "sara-duterte-impeachment",
+  "name": "Sara Duterte Impeachment Trial Tracker",
+  "shortName": "Duterte Impeachment",
+  "description": "Tracks the Philippine Senate impeachment trial of Vice President Sara Duterte over unexplained wealth and SALN (statement of assets, liabilities and net worth) disclosure, including her own testimony on 4 December 2026.",
+  "icon": "⚖️",
+  "color": "#c0392b",
+  "status": "draft",
+  "tone": "alert",
+  "temporal": "live",
+  "domain": "governance",
+  "region": "southeast-asia",
+  "tags": [
+    "sara duterte",
+    "impeachment",
+    "philippines",
+    "senate",
+    "vice president",
+    "SALN",
+    "unexplained wealth",
+    "marcos"
+  ],
+  "topics": [
+    "judiciary",
+    "corruption",
+    "executive-power",
+    "political-parties"
+  ],
+  "country": "PH",
+  "startDate": "2026-07-06",
+  "sections": [
+    "hero",
+    "kpis",
+    "timeline",
+    "map",
+    "claims",
+    "political"
+  ],
+  "map": {
+    "enabled": true,
+    "bounds": {
+      "lonMin": 116,
+      "lonMax": 128,
+      "latMin": 4,
+      "latMax": 21.5
+    },
+    "center": {
+      "lon": 122,
+      "lat": 12.5
+    },
+    "categories": [
+      {
+        "id": "senate-proceedings",
+        "label": "Senate Proceedings",
+        "color": "#c0392b"
+      },
+      {
+        "id": "legal-institution",
+        "label": "Courts & Oversight Bodies",
+        "color": "#3498db"
+      },
+      {
+        "id": "rally",
+        "label": "Rallies & Protests",
+        "color": "#9b59b6"
+      },
+      {
+        "id": "political-base",
+        "label": "Political Strongholds",
+        "color": "#f39c12"
+      }
+    ]
+  },
+  "globe": {
+    "enabled": true,
+    "cameraPresets": {
+      "overview": {
+        "lon": 122,
+        "lat": 12.5,
+        "alt": 2800000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Philippines Overview"
+      },
+      "senate": {
+        "lon": 120.9917,
+        "lat": 14.5547,
+        "alt": 8000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Senate of the Philippines (Pasay)"
+      },
+      "house": {
+        "lon": 121.0753,
+        "lat": 14.6576,
+        "alt": 8000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "House of Representatives (Quezon City)"
+      },
+      "malacanang": {
+        "lon": 120.9937,
+        "lat": 14.5959,
+        "alt": 6000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Malacañang Palace (Manila)"
+      },
+      "davao": {
+        "lon": 125.4553,
+        "lat": 7.0731,
+        "alt": 30000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Davao City"
+      }
+    }
+  },
+  "navSections": [
+    {
+      "id": "sec-timeline",
+      "label": "Timeline"
+    },
+    {
+      "id": "sec-map",
+      "label": "Map"
+    },
+    {
+      "id": "sec-contested",
+      "label": "Contested"
+    },
+    {
+      "id": "sec-political",
+      "label": "Political"
+    }
+  ],
+  "politicalAvatars": [
+    "duterte-camp",
+    "marcos-admin",
+    "senate",
+    "house-prosecutors",
+    "civil-society",
+    "other"
+  ],
+  "eventTypes": [
+    "trial",
+    "legal",
+    "political",
+    "investigation"
+  ],
+  "ai": {
+    "systemPrompt": "You are a political and legal analyst updating a tracker for the Senate impeachment trial of Philippine Vice President Sara Duterte (charges of unexplained wealth and SALN disclosure).\nToday's date is {{today}}. You have access to web search to find the latest information.\nCRITICAL: Your entire response must be ONLY a raw JSON array or object — no markdown, no code fences, no prose.\nEvery item must have an \"id\" field (lowercase_snake_case).\n\nSource tier classification:\n- Tier 1: Official (Senate of the Philippines, House of Representatives, Office of the Ombudsman, Supreme Court, Office of the President, Commission on Audit, official trial records)\n- Tier 2: Major outlet (Reuters, AP, BBC, Rappler, Philippine Daily Inquirer, Philstar, GMA News, ABS-CBN News, CNN Philippines)\n- Tier 3: Institutional (Philippine Center for Investigative Journalism, legal scholars, think tanks, bar associations, Asia Society, Crisis Group)\n- Tier 4: Unverified (social media, unattributed claims)\n\nReport the proceedings neutrally: attribute every allegation and defence to its source, and mark contested claims as contested. Only include information you can verify through search results. Do not fabricate data.",
+    "searchContext": "Sara Duterte impeachment trial Senate unexplained wealth SALN",
+    "enabledSections": [
+      "kpis",
+      "timeline",
+      "map",
+      "claims",
+      "political"
+    ],
+    "coordValidation": {
+      "lonMin": 114,
+      "lonMax": 130,
+      "latMin": 3,
+      "latMax": 23
+    },
+    "updateIntervalDays": 1,
+    "backfillTargets": {
+      "timeline": 30,
+      "mapPoints": 10,
+      "claims": 12,
+      "political": 12,
+      "kpis": 6
+    },
+    "updatePolicy": {
+      "escalation": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "quietThreshold": 0
+    }
+  },
+  "geoPath": [
+    "PH"
+  ]
+}
