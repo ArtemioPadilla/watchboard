@@ -177,6 +177,10 @@ jobs:
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
+          # Dispatched by bots too (approve-tracker, the freezer thaw, the story
+          # queue all use GITHUB_TOKEN): without this the action refuses a bot
+          # actor and, with continue-on-error, the job still goes green (2026-12-15).
+          allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # Same model as the matrix (the same --model expression, AI-09):
           # plans can carry per-model weekly windows (seven_day_opus /
@@ -327,6 +331,10 @@ jobs:
         uses: anthropics/claude-code-action@v1
         continue-on-error: true
         with:
+          # Dispatched by bots too (approve-tracker, the freezer thaw, the story
+          # queue all use GITHUB_TOKEN): without this the action refuses a bot
+          # actor and, with continue-on-error, the job still goes green (2026-12-15).
+          allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: true
           # Model: the repo variable CLAUDE_MODEL, same default as every other
@@ -997,6 +1005,10 @@ jobs:
         uses: anthropics/claude-code-action@v1
         continue-on-error: true
         with:
+          # Dispatched by bots too (approve-tracker, the freezer thaw, the story
+          # queue all use GITHUB_TOKEN): without this the action refuses a bot
+          # actor and, with continue-on-error, the job still goes green (2026-12-15).
+          allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: true
           prompt: |
@@ -1482,6 +1494,10 @@ jobs:
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
+          # Dispatched by bots too (approve-tracker, the freezer thaw, the story
+          # queue all use GITHUB_TOKEN): without this the action refuses a bot
+          # actor and, with continue-on-error, the job still goes green (2026-12-15).
+          allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: true
           # This step had no claude_args, so it ran with the action's default
