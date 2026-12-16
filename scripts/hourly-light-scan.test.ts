@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
   alertAndRecord, postTelegram, postTelegramDetailed, sendOpsAlert, makeBlueskyPoster, buildPublicAlert, sameStoryPool,
-  loadAlertContext, fetchCardThumb, BSKY_BLOB_MAX_BYTES, alertRoute, alertLimits,
+  loadAlertContext, fetchCardThumb, BSKY_BLOB_MAX_BYTES, alertRoute, alertLimits, ALERT_DAILY_CAP, ALERT_MIN_GAP_HOURS,
 } from './hourly-light-scan';
 
 const empty = () => ({ seen: [], alerted: [], telegramFailed: [] }) as never;
@@ -580,6 +580,17 @@ describe('alert language routing: never across languages', () => {
     // The same story in the other language's channel does not count as a repeat.
     expect(alertLimits(alerted, 'es', 'mexico', 'reforma judicial sheinbaum', now).dupe).toBe(true);
     expect(alertLimits(alerted, 'en', 'mexico', 'reforma judicial sheinbaum', now).dupe).toBe(false);
+  });
+
+  it('allows at most 3 alerts a day per channel, at least 2 h apart', () => {
+    expect(ALERT_DAILY_CAP).toBe(3);
+    expect(ALERT_MIN_GAP_HOURS).toBe(2);
+    const at = (iso: string) => new Date(iso);
+    const one = [{ tracker: 'gaza-war', topicKey: 'a b c', ts: '2026-12-16T10:00:00.000Z' }];
+    expect(alertLimits(one, 'en', 'iran-conflict', 'x y z', at('2026-12-16T11:30:00Z')).tooSoon).toBe(true);
+    expect(alertLimits(one, 'en', 'iran-conflict', 'x y z', at('2026-12-16T12:01:00Z')).tooSoon).toBe(false);
+    // The gap is per language channel.
+    expect(alertLimits(one, 'es', 'mexico', 'x y z', at('2026-12-16T10:30:00Z')).tooSoon).toBe(false);
   });
 
   it('the Spanish Bluesky poster is a clean skip without its secrets, and never posts an English record', async () => {

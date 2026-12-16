@@ -104,8 +104,16 @@ export { topicKeyOf, sameTopic };
 // path had no cap at all.
 /** Hours a topic stays suppressed after being alerted. */
 const TOPIC_COOLDOWN_HOURS = 12;
-/** Max light-scan alerts per day and language channel, across all trackers. */
-const ALERT_DAILY_CAP = 6;
+/**
+ * Max light-scan alerts per day and language channel, across all trackers.
+ * 6 until 2026-12-15: with GitHub's sparse cron the scan ran 3-4 times a day
+ * and rarely reached it; once the Worker clock ran it 96 times a day the cap
+ * was hit every day and the owner found the channels noisy. 3 a day, at least
+ * ALERT_MIN_GAP_HOURS apart, so they do not arrive in a burst.
+ */
+export const ALERT_DAILY_CAP = 3;
+/** Minimum hours between two alerts on the same language channel. */
+export const ALERT_MIN_GAP_HOURS = 2;
 export interface LightFeed { url: string; tier: 1 | 2 | 3; source: string }
 
 /** Curated high-signal RSS feeds for the light scan only. The heavy scan
@@ -655,13 +663,15 @@ export function alertRoute(lang: AlertLang, env: Env): { ok: true; chatId?: stri
  */
 export function alertLimits(
   alerted: readonly AlertedEntry[], lang: AlertLang, tracker: string, key: string, now: Date = new Date(),
-): { dupe: boolean; sentToday: number } {
+): { dupe: boolean; sentToday: number; tooSoon: boolean } {
   const mine = alerted.filter((a) => (a.lang ?? 'en') === lang);
   const cooldownFrom = new Date(now.getTime() - TOPIC_COOLDOWN_HOURS * 3600_000).toISOString();
+  const gapFrom = new Date(now.getTime() - ALERT_MIN_GAP_HOURS * 3600_000).toISOString();
   const today = now.toISOString().slice(0, 10);
   return {
     dupe: mine.some((a) => a.ts > cooldownFrom && a.tracker === tracker && sameTopic(a.topicKey, key)),
     sentToday: mine.filter((a) => a.ts.slice(0, 10) === today).length,
+    tooSoon: mine.some((a) => a.ts > gapFrom),
   };
 }
 
@@ -947,7 +957,7 @@ async function main() {
       const key = topicKeyOf(cand.title);
       const lang = guessAlertLang(cand);
       const route = alertRoute(lang, process.env);
-      const { dupe, sentToday } = alertLimits(state.alerted, lang, bestSlug, key);
+      const { dupe, sentToday, tooSoon } = alertLimits(state.alerted, lang, bestSlug, key);
 
       // Public only from a tier 1–2 publisher, or with a second independent
       // publisher on the same story (C-05). Tier 3–4 goes to the queue only.
@@ -980,6 +990,9 @@ async function main() {
       } else if (sentToday >= ALERT_DAILY_CAP) {
         note = `alert skipped (daily cap ${ALERT_DAILY_CAP}${lang === 'es' ? ', Spanish channel' : ''})`;
         console.log(`[light-scan] daily alert cap reached (${ALERT_DAILY_CAP}, ${lang}) — queued only`);
+      } else if (tooSoon) {
+        note = `alert skipped (less than ${ALERT_MIN_GAP_HOURS} h since the last one${lang === 'es' ? ', Spanish channel' : ''})`;
+        console.log(`[light-scan] last ${lang} alert under ${ALERT_MIN_GAP_HOURS} h ago — queued only`);
       } else {
         const alert = buildPublicAlert({ ...cand, language: lang }, {
           score: bestScore, tracker: bestSlug, topicKey: key, sources, ...alertMeta(bestSlug, cand.title, lang),
