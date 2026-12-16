@@ -1,0 +1,203 @@
+{
+  "slug": "spain-snap-election-puigdemont-return",
+  "name": "Spain Snap Election & Puigdemont Return",
+  "shortName": "Spain Snap Election",
+  "description": "Tracks Spain's late-2026 snap general election, the Supreme Court's full application of the amnesty to Carles Puigdemont, his return to Catalonia on 12 December 2026 after nine years in exile, and the coalition bargaining with Junts that follows.",
+  "icon": "🗳️",
+  "color": "#c0392b",
+  "status": "draft",
+  "temporal": "live",
+  "tone": "neutral",
+  "domain": "governance",
+  "region": "europe",
+  "tags": [
+    "spain",
+    "snap election",
+    "puigdemont",
+    "junts",
+    "amnesty",
+    "catalonia",
+    "supreme court",
+    "coalition",
+    "sanchez",
+    "psoe",
+    "pp",
+    "vox"
+  ],
+  "country": "ES",
+  "startDate": "2026-10-06",
+  "sections": [
+    "hero",
+    "kpis",
+    "timeline",
+    "map",
+    "claims",
+    "political"
+  ],
+  "map": {
+    "enabled": true,
+    "bounds": {
+      "lonMin": -10,
+      "lonMax": 5,
+      "latMin": 35.5,
+      "latMax": 44.5
+    },
+    "center": {
+      "lon": -3.7,
+      "lat": 40.4
+    },
+    "categories": [
+      {
+        "id": "election",
+        "label": "Election & Campaign Events",
+        "color": "#3498db"
+      },
+      {
+        "id": "judicial",
+        "label": "Courts & Legal Rulings",
+        "color": "#9b59b6"
+      },
+      {
+        "id": "puigdemont",
+        "label": "Puigdemont Return",
+        "color": "#f1c40f"
+      },
+      {
+        "id": "negotiation",
+        "label": "Coalition Talks",
+        "color": "#2ecc71"
+      },
+      {
+        "id": "protest",
+        "label": "Protests & Rallies",
+        "color": "#e74c3c"
+      }
+    ]
+  },
+  "globe": {
+    "enabled": true,
+    "cameraPresets": {
+      "overview": {
+        "lon": -3.7,
+        "lat": 40,
+        "alt": 2500000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Spain Overview"
+      },
+      "madrid": {
+        "lon": -3.7038,
+        "lat": 40.4168,
+        "alt": 40000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Madrid (Congress, Moncloa)"
+      },
+      "barcelona": {
+        "lon": 2.1734,
+        "lat": 41.3851,
+        "alt": 40000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Barcelona (Palau de la Generalitat)"
+      },
+      "arc_de_triomf": {
+        "lon": 2.1806,
+        "lat": 41.3911,
+        "alt": 5000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Arc de Triomf, Barcelona"
+      },
+      "waterloo": {
+        "lon": 4.3993,
+        "lat": 50.7153,
+        "alt": 60000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Waterloo, Belgium (exile)"
+      },
+      "perpignan": {
+        "lon": 2.8956,
+        "lat": 42.6887,
+        "alt": 40000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Perpignan (French Catalonia)"
+      }
+    }
+  },
+  "navSections": [
+    {
+      "id": "sec-timeline",
+      "label": "Timeline"
+    },
+    {
+      "id": "sec-map",
+      "label": "Map"
+    },
+    {
+      "id": "sec-contested",
+      "label": "Contested"
+    },
+    {
+      "id": "sec-political",
+      "label": "Political"
+    }
+  ],
+  "politicalAvatars": [
+    "psoe",
+    "pp",
+    "vox",
+    "junts",
+    "regional",
+    "judiciary",
+    "eu"
+  ],
+  "eventTypes": [
+    "election",
+    "legal",
+    "political",
+    "negotiation"
+  ],
+  "ai": {
+    "systemPrompt": "You are a political analyst updating a tracker on Spain's snap general election, the Supreme Court's application of the amnesty law to Carles Puigdemont, his return to Catalonia on 12 December 2026, and the coalition bargaining with Junts.\nToday's date is {{today}}. You have access to web search to find the latest information.\nCRITICAL: Your entire response must be ONLY a raw JSON array or object — no markdown, no code fences, no prose.\nEvery item must have an \"id\" field (lowercase_snake_case).\n\nSource tier classification:\n- Tier 1: Official (Spanish government and Moncloa, Congreso de los Diputados, BOE, Tribunal Supremo, Tribunal Constitucional, Junta Electoral Central, Interior Ministry results, Generalitat de Catalunya, CJEU)\n- Tier 2: Major outlet (Reuters, AP, AFP, BBC, El País, El Mundo, La Vanguardia, EFE, RTVE, Financial Times, Politico Europe)\n- Tier 3: Institutional/analytical (CIS, Elcano Royal Institute, 40dB, Sigma Dos, Venice Commission, Amnesty International, think tanks)\n- Tier 4: Unverified (social media, party spokespeople without documents, unattributed claims)\n\nPresent contested claims (legality of the amnesty, EU court rulings, party positions) with attribution to each side; do not adjudicate.\nOnly include information you can verify through search results. Do not fabricate data.",
+    "searchContext": "Spain snap general election Puigdemont return Catalonia amnesty Supreme Court Junts coalition Sánchez",
+    "enabledSections": [
+      "kpis",
+      "timeline",
+      "map",
+      "claims",
+      "political"
+    ],
+    "coordValidation": {
+      "lonMin": -10,
+      "lonMax": 5,
+      "latMin": 35,
+      "latMax": 51
+    },
+    "updateIntervalDays": 1,
+    "updatePolicy": {
+      "escalation": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "quietThreshold": 0
+    },
+    "backfillTargets": {
+      "timeline": 30,
+      "mapPoints": 12,
+      "claims": 12,
+      "political": 12,
+      "kpis": 8
+    },
+    "relatedTrackers": []
+  },
+  "state": "Catalonia",
+  "city": "Barcelona",
+  "geoPath": [
+    "ES"
+  ]
+}
