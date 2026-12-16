@@ -27,6 +27,7 @@ import { eventTypeBadge as typeBadge } from '../../../lib/ontology/event-types';
 import { alsoIn, eventActors, eventEntitiesJsonLd, pageGraph, type AlsoInEntry } from '../../../lib/ontology/page-graph';
 import AlsoIn from '../../../components/static/AlsoIn.astro';
 import KeyActors from '../../../components/static/KeyActors.astro';
+import { entityPath, hasEntityPage } from '../../../lib/ontology/entity-path';
 import { t } from '../../../i18n/translations';
 
 export function getStaticPaths() {
@@ -287,7 +288,7 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
           <p>{event.detail}</p>
         </section>
 
-        <KeyActors actors={keyActors} heading={t('graph.keyActors', 'en')} />
+        <KeyActors actors={keyActors} heading={t('graph.keyActors', 'en')} hrefFor={(id) => (hasEntityPage(id) ? entityPath(id, 'en', basePath) : undefined)} />
 
         <AlsoIn entries={alsoInEntries} locale="en" basePath={basePath} />
 

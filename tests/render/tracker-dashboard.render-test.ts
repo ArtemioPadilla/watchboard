@@ -18,6 +18,7 @@ import PtPage from '../../src/pages/pt/[tracker]/index.astro';
 import { loadTrackerConfig } from '../../src/lib/tracker-registry';
 import { LATEST_EVENTS_LIMIT } from '../../src/lib/latest-events';
 import { neighbourEvidence, pageGraph, trackerActors, trackerSharedHappenings } from '../../src/lib/ontology/page-graph';
+import { entityPath, hasEntityPage } from '../../src/lib/ontology/entity-path';
 import { eventToSlug } from '../../src/lib/event-slug';
 
 const SITE = 'https://watchboard.dev';
@@ -131,7 +132,8 @@ describe(`/${SLUG}/ in every locale`, () => {
       expect(actors, locale).toContain(heading[locale][0]);
       for (const a of trackerActors(graph, SLUG, locale)) {
         expect(actors, `${locale} ${a.id}`).toContain(`data-entity-id="${a.id}" data-kind="${a.kind}"`);
-        expect(actors, `${locale} ${a.id}`).toContain(`>${escapeHtml(a.label)}</span>`);
+        if (hasEntityPage(a.id)) expect(actors, `${locale} ${a.id} link`).toContain(`href="${entityPath(a.id, locale)}"`);
+        expect(actors, `${locale} ${a.id}`).toContain(`>${escapeHtml(a.label)}</${hasEntityPage(a.id) ? 'a' : 'span'}>`);
       }
       const block = /<section class="shared-happenings"[\s\S]*?<\/section>/.exec(page)?.[0] ?? '';
       expect(block, locale).toContain(heading[locale][1]);
