@@ -2,10 +2,22 @@
   {
     "id": "deepseek-model-upgrade-nvidia-huawei-chips-dec-14",
     "year": "Dec 14, 2026",
-    "title": "DeepSeek releases AI model upgrade trained on Nvidia and Huawei chips, Bloomberg reports",
+    "title": "DeepSeek releases V4.1-Flash-1214, jointly trained on Nvidia and Huawei Ascend 950DT chips",
     "type": "breakthrough",
-    "detail": "DeepSeek released an upgrade to its AI model that was reportedly trained on a mix of Nvidia and Huawei chips, according to a Bloomberg report relayed through a Google News aggregator link. The original Bloomberg article could not be opened, so details of the upgrade and the chip split are not confirmed.",
+    "detail": "DeepSeek's API changelog lists DeepSeek-V4.1-Flash-1214 on Dec 14, 2026, an update to V4.1 Flash live on web, app and API with unchanged pricing and calling method. DeepSeek says it was jointly trained on Nvidia and Ascend 950DT GPUs, and adds parallel tool calls and better long-horizon computer use. Its own figures: OSWorld V2.1 83.3 (from 74.9), Terminal-Bench 4.1 61.1, and an internal Ascend kernel benchmark 65.3% (from 50.0%). TestingCatalog reports open weights under the MIT license on Hugging Face and ModelScope. Benchmarks are DeepSeek's own and not independently verified.",
     "sources": [
+      {
+        "name": "DeepSeek API Docs — Change Log",
+        "tier": 2,
+        "url": "https://api-docs.deepseek.com/updates",
+        "pole": "eastern"
+      },
+      {
+        "name": "TestingCatalog",
+        "tier": 3,
+        "url": "https://www.testingcatalog.com/deepseek-releases-v4-1-flash-1214-with-better-computer-use/",
+        "pole": "international"
+      },
       {
         "name": "Google News (relaying Bloomberg)",
         "tier": 4,
@@ -13,10 +25,9 @@
         "pole": "international"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only an aggregator link (tier 4) was available; the original Bloomberg article could not be resolved, so no tier 1-2 source is cited.",
-    "confidence": "low",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Company's own changelog (tier 2, not an allowlisted official domain) reports the release and chip split; benchmark figures are DeepSeek's claims, not independently verified.",
+    "confidence": "medium",
     "media": []
   }
 ]

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "pipeline": "nightly",
+  "at": "2026-12-16T14:23:14.244Z",
+  "scope": "nightly",
+  "method": "A proposed happening id is accepted when it names a happening of ontology/happenings/, an id other events already carry, or the id the ingest context gave one event (happeningId of ON-06), and the event shares an article (articleKey; articles cited by more than 6 events are roundups) with one of those events within 2 days: the model is one signal, the shared article the other (plan §6.3). Rejected otherwise, and when the target already has an event of the same tracker, the span exceeds the window or ontology/happenings/overrides.json rejects the pair. A rejected proposal loses the field. build-happenings.ts confirms the accepted pairs at the weekly refresh.",
+  "decisions": [
+    {"event":"ukraine/russia-mod-confirms-holiday-ceasefires-dec14-2026","date":"2026-12-14","title":"Russia's Defence Ministry Confirms Three Holiday Ceasefires, Adding Dec 24–26","proposed":"hp_20261214_33119f","outcome":"rejected","rule":"no-shared-article","target":"context-id","with":["ukraine-war/russia-announces-three-holiday-ceasefires-warns-kyiv-20261214"],"articles":[],"reason":"cites no article any member cites within 2 days (roundups excluded)"}
+  ]
+}

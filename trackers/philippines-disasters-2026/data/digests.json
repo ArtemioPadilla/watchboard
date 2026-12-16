@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-16",
+    "title": "Philippines Disaster Cascade Update — Dec 16, 2026",
+    "summary": "Logged the Dec 8 fuel price increase (gasoline +₱2.90/L, diesel +₱1.30/L) after four weeks of cuts, with the DOE tightening pricing rules. No new typhoon or earthquake impacts found for December; PAGASA says one more cyclone ('Tomas') may enter PAR before year-end.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-16T14:14:55Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-15",
     "title": "Philippines Disaster Cascade Update — Dec 15, 2026",
     "summary": "Added Q3 GDP growth of 2.1% (Nov 9), below forecasts, with Q2 revised to 2.4%. Logged the Dec 2 Visayas grid yellow alert, which came after the DOE said none were expected through year-end. No new typhoon or earthquake events found for December.",
@@ -12,6 +27,20 @@
       "model": "claude",
       "generatedAt": "2026-12-15T14:16:49Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Philippines Cascading Disasters 2026 Tracker Update — Tue Dec 8, 2026",
+    "summary": "Oil firms raised pump prices effective Dec 8: gasoline +₱2.90/L, diesel +₱1.30/L, kerosene +₱0.65/L, after four straight weeks of rollbacks.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-16T14:26:58.837Z",
+      "pipeline": "ensure-digests"
     }
   },
   {

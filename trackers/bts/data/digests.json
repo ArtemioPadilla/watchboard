@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-16",
+    "title": "BTS Update — Dec 16, 2026",
+    "summary": "BTS closed three sold-out Bangkok shows (Dec 3, 5, 6) with Lisa attending the finale. ARIRANG ranked No. 2 on Germany's 2026 year-end albums chart. Singapore's four-show run begins Dec 17.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-16T14:11:44Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-15",
     "title": "BTS Update — Dec 15, 2026",
     "summary": "Pollstar's 2026 year-end report ranked BTS the No. 1 worldwide touring artist with about $771.5M from 62 shows and 3.82M tickets, making BTS the first Korean act to top both Billboard and Pollstar touring charts. The tour continues with four Singapore shows from Dec 17.",
@@ -56,6 +71,20 @@
       "model": "claude",
       "generatedAt": "2026-12-10T04:59:06Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "title": "BTS Tracker Update — Wed Dec 9, 2026",
+    "summary": "BTS's ARIRANG placed No.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-16T14:26:58.783Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -683,35 +712,6 @@
       "method": "heuristic",
       "generatedAt": "2026-10-12T22:28:26.776Z",
       "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-10-07",
-    "title": "BTS Tracker Update — Oct 07, 2026",
-    "summary": "No new verified events were found for Oct 4-7. The ARIRANG World Tour's next stop is Lima's Estadio San Marcos on Oct 9-10, followed by Santiago, Buenos Aires and São Paulo. Hero day count refreshed.",
-    "sectionsUpdated": [
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-07T19:51:16.660Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-05",
-    "title": "BTS Tracker Update — Oct 05, 2026",
-    "summary": "BTS completed their second sold-out night at Bogotá's El Campín on Oct 3, finishing their first-ever Colombia run. Tour accounts cite about 53,000 fans per night, higher than the 35,000-45,000 Colombian outlets reported for night one. The ARIRANG World Tour continues in South America.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-05T12:00:00.000Z",
-      "pipeline": "update-data"
     }
   }
 ]

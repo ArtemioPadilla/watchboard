@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-16",
+    "title": "Fuel Crisis Watch Update — Dec 16, 2026",
+    "summary": "Putin said on Dec 10 that Russia has a small fuel deficit that will not be critical, promising continued imports and rapid repair of refining capacity (Interfax). Kpler's November crude throughput of about 3.2M bbl/day was re-confirmed, with its December outlook revised to 3.5-3.6M bbl/day.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-16T14:15:58Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-14",
     "title": "Fuel Crisis Watch Update — Dec 14, 2026",
     "summary": "Added the Dec 7 drone attack on the Tyumen refinery region, where witnesses reported a drone hitting the plant fence and staff being evacuated. Rosstat's AI-95 price and Kpler's November throughput figure were re-confirmed.",
@@ -676,22 +691,6 @@
       "model": "claude",
       "generatedAt": "2026-10-02T11:41:25.302Z",
       "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-01",
-    "title": "Russian Fuel Crisis Tracker Update — Oct 01, 2026",
-    "summary": "Added a Sept 28 event: Putin signed a decree classifying refinery output, export contracts and tanker-route data, cutting independent visibility into the fuel balance. The diesel export ban (to Oct 31) and gasoline export ban (to January) remain in force, and regional purchase limits stay in place. No other sections changed.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "daily",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-01T19:30:55.000Z",
-      "pipeline": "update-data"
     }
   }
 ]
