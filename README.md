@@ -29,7 +29,7 @@ Watchboard does not try to be the fastest alert map. It is where you check the c
 - **Contested figures stay visible.** Casualty figures carry a `contested` field, and claims a status (confirmed, contested, unverifiable, retracted).
 - **A public methodology and corrections log.** [/methodology/](https://watchboard.dev/methodology/) quotes its thresholds and the tier table from the code that enforces them; [/corrections/](https://watchboard.dev/corrections/) is the public corrections log. Both also exist in Spanish.
 - **Provenance and an AI label.** Digests carry a provenance record (method, model, pipeline, date), and the label "AI-generated summary from cited sources" with a link to the methodology appears on tracker pages, RSS items, API files, video captions and social posts.
-- **130+ trackers in one format.** 123 active and 11 archived as of December 2026: current conflicts, country histories, Mexican presidencies, science and culture.
+- **About 140 trackers in one format.** 128 active and 11 archived on 16 December 2026: current conflicts, country histories, Mexican presidencies, science and culture.
 - **Four languages.** The interface is in English, Spanish, French and Portuguese. Tracker data is translated weekly, and a tracker falls back to English wherever its translation is behind.
 - **Open to read and query.** A static JSON API, global, breaking and per-tracker RSS feeds, an MCP server for AI agents, and embeddable cards. The code is MIT; the data and text are not openly licensed (see [Licence](#licence)).
 
