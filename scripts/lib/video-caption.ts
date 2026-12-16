@@ -41,7 +41,8 @@ export const BLUESKY_MAX_GRAPHEMES = 300;
 /** Telegram's limit for a media caption, in visible characters (after HTML parsing). */
 export const TELEGRAM_CAPTION_LIMIT = 1024;
 
-export type BriefKind = 'breaking' | 'progress';
+/** breaking: the daily brief (legacy cut and the brief format); progress: the progress brief; deepdive: one story explained (video/src/formats). */
+export type BriefKind = 'breaking' | 'progress' | 'deepdive';
 
 export interface BriefItem {
   slug: string;
@@ -390,6 +391,7 @@ const endSentence = (s: string) => (/[.!?…]["'’”)]?$/.test(s) ? s : `${s}.
 const BLUESKY_LEAD: Record<BriefKind, string> = {
   breaking: "📊 Today's brief",
   progress: "🌱 Today's progress brief",
+  deepdive: '🔎 Explained',
 };
 
 /**
@@ -465,13 +467,14 @@ export function withUtm(url: string, kind: BriefKind, source = 'telegram'): stri
   const u = new URL(url);
   u.searchParams.set('utm_source', source);
   u.searchParams.set('utm_medium', 'video');
-  u.searchParams.set('utm_campaign', kind === 'progress' ? 'progress-brief' : 'daily-brief');
+  u.searchParams.set('utm_campaign', kind === 'progress' ? 'progress-brief' : kind === 'deepdive' ? 'explainer' : 'daily-brief');
   return u.toString();
 }
 
 const TELEGRAM_TITLE: Record<BriefKind, string> = {
   breaking: '🔴 <b>Watchboard daily brief</b>',
   progress: '🌱 <b>Watchboard progress brief</b>',
+  deepdive: '🔎 <b>Watchboard explainer</b>',
 };
 
 /**
@@ -544,6 +547,7 @@ export function listNamesEs(names: string[]): string {
 const BLUESKY_LEAD_ES: Record<BriefKind, string> = {
   breaking: '📊 Resumen de hoy',
   progress: '🌱 Avances de hoy',
+  deepdive: '🔎 Explicado',
 };
 
 /**
@@ -594,6 +598,7 @@ export function blueskyLeadLinkEs(text: string, brief: VideoBrief): { display: s
 const TELEGRAM_TITLE_ES: Record<BriefKind, string> = {
   breaking: '🔴 <b>Resumen diario de Watchboard</b>',
   progress: '🌱 <b>Resumen de avances de Watchboard</b>',
+  deepdive: '🔎 <b>Explicado por Watchboard</b>',
 };
 
 /**
@@ -684,12 +689,13 @@ export const NOTHING_IN_SPANISH = 4;
 
 function main(argv: string[]): number {
   const flag = (n: string) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : undefined; };
-  const kind: BriefKind = flag('--kind') === 'progress' ? 'progress' : 'breaking';
+  const k = flag('--kind');
+  const kind: BriefKind = k === 'progress' || k === 'deepdive' ? k : 'breaking';
   const data = flag('--data');
   const out = flag('--out');
   const date = flag('--date') ?? new Date().toISOString().slice(0, 10);
   if (!data || !out) {
-    console.error('usage: video-caption.ts --kind breaking|progress [--lang es] --data <brief.json> --out <caption.txt>');
+    console.error('usage: video-caption.ts --kind breaking|progress|deepdive [--lang es] --data <brief.json> --out <caption.txt>');
     return 2;
   }
   if (flag('--lang') === 'es') {

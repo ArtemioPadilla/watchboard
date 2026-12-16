@@ -1,0 +1,439 @@
+/**
+ * The video formats, step by step (docs/proposals/video-formats.md). Run from
+ * the video/ directory; each step reads and writes files under --dir
+ * (default output/formats), so the workflow can put the model between them.
+ *
+ *   plan     --format brief|deepdive [--date D] [--slug S]
+ *            → context.json, model-context.json, prompt.txt, selection.md
+ *              exit 78: nothing good enough to make today (a skipped day)
+ *   judge    → plan.json, judge.md from context.json + script.json (if any)
+ *              brief: a story whose text fails uses its deterministic version
+ *              deepdive: exit 1 when the script is rejected
+ *   assets   [--geo-dir DIR] → detailed coastlines + article photos into the plan
+ *   voice    [--silent] → Kokoro narration into public/formats/run/, word times into the plan
+ *   render   --out FILE → Remotion render of the plan (Brief | DeepDive)
+ *   finish   --in FILE --out FILE → loudness to -14 LUFS, faststart, checked
+ *   publish-data --out FILE → the post scripts' input (breaking.json shape)
+ *   log      --video FILE [--run-id ID] → append to video/state/daily-log.json
+ *   fetch-assets [--geo-dir DIR] [--kokoro-dir DIR] → the pinned Natural Earth
+ *            and Kokoro files (pinned.ts), checked by sha256
+ */
+import { execFileSync, spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import type { FeatureCollection } from 'geojson';
+import { buildGazetteer } from '../../../src/lib/gazetteer.js';
+import { briefContext, deepContext, modelView, type BriefContext, type DeepContext } from './context.js';
+import { categoryColors, gazetteerInputs, loadEvents, loadKpis, loadMapPoints, loadShownVideos, loadTrackers, type TrackerEvent } from './data.js';
+import { cropForCams, loadGeoSources } from './geo-crop.js';
+import { judgeBrief, judgeDeep } from './judge.js';
+import { fetchPhoto } from './photos.js';
+import { GEO, KOKORO, ensurePinned } from './pinned.js';
+import { buildPrompt } from './prompt.js';
+import { pickBrief, pickDeepDive, BRIEF_MIN } from './select.js';
+import { briefTimeline, deepTimeline, estimateSegment } from './timing.js';
+import { BriefPlanSchema, DeepPlanSchema, type Cam, type Plan, type Segment } from './types.js';
+
+export const SKIP = 78;
+const VIDEO_DIR = resolve(import.meta.dirname ?? '.', '../..');
+const PUBLIC_RUN = 'formats/run';
+const world = JSON.parse(readFileSync(join(VIDEO_DIR, 'src', 'formats', 'geo', 'world-110m.json'), 'utf8')) as FeatureCollection;
+
+const args = process.argv.slice(2);
+const cmd = args[0];
+const opt = (name: string, fallback?: string) => {
+  const i = args.indexOf(`--${name}`);
+  return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : fallback;
+};
+const flag = (name: string) => args.includes(`--${name}`);
+const dir = resolve(opt('dir', 'output/formats')!);
+const file = (name: string) => join(dir, name);
+const readJson = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
+const writeJson = (p: string, v: unknown, pretty = true) => {
+  mkdirSync(dirname(p), { recursive: true });
+  writeFileSync(p, JSON.stringify(v, null, pretty ? 1 : 0) + '\n');
+};
+const today = () => opt('date') ?? new Date().toISOString().slice(0, 10);
+
+function loadPlan(): Plan {
+  const raw = readJson<{ format?: string }>(file('plan.json'));
+  return raw.format === 'deepdive' ? DeepPlanSchema.parse(raw) : BriefPlanSchema.parse(raw);
+}
+
+// ── plan ─────────────────────────────────────────────────────────────────────
+
+function cmdPlan(): number {
+  const format = opt('format');
+  if (format !== 'brief' && format !== 'deepdive') throw new Error('--format brief|deepdive');
+  const date = today();
+  const now = new Date(`${date}T23:59:00Z`) < new Date() ? new Date(`${date}T23:59:00Z`) : new Date();
+  mkdirSync(dir, { recursive: true });
+  const trackers = loadTrackers(now);
+  const eventsBySlug = new Map<string, TrackerEvent[]>();
+  for (const t of trackers) eventsBySlug.set(t.slug, loadEvents(t.slug, format === 'brief' ? 4 : 50));
+  const videos = loadShownVideos();
+  const gz = buildGazetteer(gazetteerInputs());
+  const md: string[] = [];
+  let ctx: BriefContext | DeepContext;
+
+  if (format === 'brief') {
+    const { picks, ranked, excluded } = pickBrief(trackers, eventsBySlug, videos, date);
+    md.push(`### Brief ${date}`, '', `${trackers.length} active trackers · ${ranked.length} with a usable event · ${excluded.length} recent events excluded`, '');
+    md.push('| | tracker | event | score | why |', '|---|---|---|---|---|');
+    ranked.slice(0, 10).forEach((c) => md.push(`| ${picks.includes(c) ? '✅' : ''} | ${c.tracker.slug} | ${c.event.title.replace(/\|/g, '/')} | ${c.score} | ${c.why.join('; ')} |`));
+    const reasons = new Map<string, number>();
+    for (const x of excluded) reasons.set(x.reason, (reasons.get(x.reason) ?? 0) + 1);
+    md.push('', 'Excluded: ' + ([...reasons].map(([r, n]) => `${r} (${n})`).join(', ') || 'none'));
+    writeFileSync(file('selection.md'), md.join('\n') + '\n');
+    if (picks.length < BRIEF_MIN) {
+      console.log(`[skip] ${picks.length} usable stor${picks.length === 1 ? 'y' : 'ies'} (< ${BRIEF_MIN}) — no brief today`);
+      return SKIP;
+    }
+    const kpis = new Map(picks.map((p) => [p.tracker.slug, loadKpis(p.tracker.slug)]));
+    ctx = briefContext(date, picks, kpis, gz, world, trackers.length);
+  } else {
+    const kpiCount = new Map(trackers.map((t) => [t.slug, loadKpis(t.slug).length]));
+    const { pick, ranked, excluded } = pickDeepDive(trackers, eventsBySlug, kpiCount, videos, date, opt('slug') || undefined);
+    md.push(`### Deep dive ${date}`, '', '| tracker | anchor | score | verified events |', '|---|---|---|---|');
+    ranked.slice(0, 8).forEach((c) => md.push(`| ${c === pick ? '✅ ' : ''}${c.tracker.slug} | ${c.anchor.title.replace(/\|/g, '/')} | ${c.score} | ${c.verifiedEvents} |`));
+    if (opt('slug')) md.push('', `Asked for: ${opt('slug')} — ${excluded.find((x) => x.slug === opt('slug'))?.reason ?? (pick ? 'chosen' : 'not an active tracker')}`);
+    writeFileSync(file('selection.md'), md.join('\n') + '\n');
+    if (!pick) {
+      console.log('[skip] no tracker qualifies for a deep dive today');
+      return SKIP;
+    }
+    const slug = pick.tracker.slug;
+    ctx = deepContext(date, pick, eventsBySlug.get(slug) ?? [], loadKpis(slug), loadMapPoints(slug), categoryColors(slug), gz, world);
+  }
+  writeJson(file('context.json'), ctx);
+  writeJson(file('model-context.json'), modelView(ctx));
+  writeFileSync(file('prompt.txt'), buildPrompt(format));
+  rmSync(file('script.json'), { force: true });
+  console.log(md.join('\n'));
+  return 0;
+}
+
+// ── judge ────────────────────────────────────────────────────────────────────
+
+function cmdJudge(): number {
+  const ctx = readJson<BriefContext | DeepContext>(file('context.json'));
+  const scriptPath = opt('script', file('script.json'))!;
+  let raw: unknown;
+  let readProblem: string | null = null;
+  if (existsSync(scriptPath)) {
+    try {
+      raw = readJson(scriptPath);
+    } catch (err) {
+      readProblem = `script.json is not JSON: ${(err as Error).message}`;
+    }
+  } else readProblem = 'no script.json (the model step wrote nothing)';
+  const md: string[] = [`### Judge (${ctx.format})`, ''];
+  if (readProblem) md.push(`- ⚠️ ${readProblem}`);
+  if (ctx.format === 'brief') {
+    const v = judgeBrief(ctx, raw, world);
+    for (const p of v.problems) md.push(`- ${p}`);
+    md.push('', `${ctx.stories.length - v.fallbacks.length}/${ctx.stories.length} stories use the model's text; ${v.fallbacks.length} the deterministic version.`);
+    writeJson(file('plan.json'), v.plan, false);
+    writeFileSync(file('judge.md'), md.join('\n') + '\n');
+    console.log(md.join('\n'));
+    return 0;
+  }
+  if (readProblem) {
+    writeFileSync(file('judge.md'), md.join('\n') + '\n');
+    console.log(md.join('\n'));
+    return 1;
+  }
+  const v = judgeDeep(ctx, raw, world);
+  for (const p of v.problems) md.push(`- ❌ ${p}`);
+  for (const d of v.dropped) md.push(`- dropped ${d}`);
+  md.push('', v.plan ? `Accepted: ${v.plan.scenes.length} scenes.` : 'Rejected: nothing is published.');
+  writeFileSync(file('judge.md'), md.join('\n') + '\n');
+  console.log(md.join('\n'));
+  if (!v.plan) return 1;
+  writeJson(file('plan.json'), v.plan, false);
+  return 0;
+}
+
+// ── assets ───────────────────────────────────────────────────────────────────
+
+const camsOf = (plan: Plan): Cam[] =>
+  plan.format === 'brief' ? plan.stories.map((s) => s.cam) : [plan.home, ...plan.scenes.flatMap((s) => (s.cam ? [s.cam] : []))];
+
+async function cmdAssets(): Promise<number> {
+  const plan = loadPlan();
+  const src = loadGeoSources(opt('geo-dir', process.env.NATURAL_EARTH_DIR));
+  if (!src.countries) console.warn('::warning::Natural Earth 10m files not found — close-ups use the 110m outlines');
+  plan.geo = cropForCams(camsOf(plan), src);
+  const runDir = join(VIDEO_DIR, 'public', PUBLIC_RUN);
+  rmSync(runDir, { recursive: true, force: true });
+  mkdirSync(runDir, { recursive: true });
+  if (plan.format === 'brief') {
+    const ctx = readJson<BriefContext>(file('context.json'));
+    for (const [i, s] of plan.stories.entries()) {
+      const c = ctx.stories.find((x) => x.eventId === s.eventId);
+      if (!c?.thumbnail) continue;
+      const got = await fetchPhoto(c.thumbnail, runDir, `photo-${i}`);
+      if ('problem' in got) {
+        console.log(`[photo] ${s.slug}: not used — ${got.problem}`);
+        continue;
+      }
+      s.photo = { src: `${PUBLIC_RUN}/${got.file}`, credit: `Photo: ${c.thumbnailSource ?? s.source.name}`, aspect: got.width / got.height, mode: 'band' };
+      console.log(`[photo] ${s.slug}: ${got.width}×${got.height}`);
+    }
+  }
+  writeJson(file('plan.json'), plan, false);
+  const kb = Math.round(statSync(file('plan.json')).size / 1024);
+  console.log(`[assets] ${plan.geo.length} detailed region(s); plan.json ${kb} KB`);
+  return 0;
+}
+
+// ── voice ────────────────────────────────────────────────────────────────────
+
+export function narrationOf(plan: Plan): string[] {
+  return plan.format === 'brief' ? [...plan.stories.map((s) => s.say), plan.outro.say] : plan.scenes.map((s) => s.say);
+}
+
+function cmdVoice(): number {
+  const plan = loadPlan();
+  const texts = narrationOf(plan);
+  if (flag('silent')) {
+    plan.segments = texts.map(estimateSegment);
+    writeJson(file('plan.json'), plan, false);
+    console.log(`[voice] silent: ${texts.length} estimated segments`);
+    return 0;
+  }
+  const runDir = join(VIDEO_DIR, 'public', PUBLIC_RUN);
+  mkdirSync(runDir, { recursive: true });
+  const voice = process.env.KOKORO_VOICE || (plan.format === 'brief' ? 'af_heart' : 'am_michael');
+  writeJson(file('tts.json'), { voice, speed: Number(process.env.KOKORO_SPEED || 1), segments: texts });
+  const py = process.env.KOKORO_PYTHON || 'python3';
+  const r = spawnSync(py, ['-I', join(VIDEO_DIR, 'src', 'formats', 'tts_kokoro.py'), file('tts.json'), runDir], { stdio: 'inherit' });
+  if (r.status !== 0) {
+    console.error(`::error::Kokoro narration failed (exit ${r.status})`);
+    return 1;
+  }
+  const timing = readJson<{ segments: { file: string; duration: number; words: Segment['words'] }[] }>(join(runDir, 'timing.json'));
+  if (timing.segments.length !== texts.length) {
+    console.error(`::error::${timing.segments.length} narration segments for ${texts.length} texts`);
+    return 1;
+  }
+  plan.segments = timing.segments.map((s) => ({ file: `${PUBLIC_RUN}/${s.file}`, duration: s.duration, words: s.words }));
+  writeJson(file('plan.json'), plan, false);
+  return 0;
+}
+
+// ── render / finish ──────────────────────────────────────────────────────────
+
+export function durationOf(plan: Plan): number {
+  const segs = plan.segments ?? narrationOf(plan).map(estimateSegment);
+  return (plan.format === 'brief' ? briefTimeline(segs) : deepTimeline(segs)).total;
+}
+
+function cmdRender(): number {
+  const plan = loadPlan();
+  const out = resolve(opt('out', join(dir, `${plan.format}.mp4`))!);
+  if (!plan.segments) {
+    console.error('::error::the plan has no narration segments — run the voice step (or voice --silent) first');
+    return 1;
+  }
+  const comp = plan.format === 'brief' ? 'Brief' : 'DeepDive';
+  const cli = [
+    'remotion', 'render', 'src/formats/index.ts', comp, out,
+    `--props=${file('plan.json')}`,
+    `--concurrency=${process.env.RENDER_CONCURRENCY || '50%'}`,
+    '--crf=18', '--log=error',
+  ];
+  if (process.env.REMOTION_BROWSER_EXECUTABLE) cli.push(`--browser-executable=${process.env.REMOTION_BROWSER_EXECUTABLE}`);
+  console.log(`[render] ${comp}: ${durationOf(plan).toFixed(1)} s → ${out}`);
+  const r = spawnSync('npx', cli, { cwd: VIDEO_DIR, stdio: 'inherit' });
+  return r.status ?? 1;
+}
+
+const probe = (f: string) =>
+  JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration:stream=codec_type', '-of', 'json', f], { encoding: 'utf8' })) as {
+    format: { duration: string };
+    streams: { codec_type: string }[];
+  };
+
+function cmdFinish(): number {
+  const input = resolve(opt('in')!);
+  const out = resolve(opt('out')!);
+  execFileSync('ffmpeg', [
+    '-y', '-v', 'error', '-i', input,
+    '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
+    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000',
+    '-movflags', '+faststart', out,
+  ], { stdio: 'inherit' });
+  const a = probe(input);
+  const b = probe(out);
+  const types = b.streams.map((s) => s.codec_type);
+  const da = Number(a.format.duration);
+  const db = Number(b.format.duration);
+  if (!types.includes('video') || !types.includes('audio')) {
+    console.error(`::error::${out} has streams [${types.join(', ')}], expected video and audio`);
+    return 1;
+  }
+  if (!(Math.abs(da - db) < 0.5)) {
+    console.error(`::error::${out} lasts ${db}s, the render ${da}s`);
+    return 1;
+  }
+  console.log(`[finish] ${out}: ${db.toFixed(1)} s, ${(statSync(out).size / 1e6).toFixed(1)} MB`);
+  return 0;
+}
+
+// ── publish-data / log ───────────────────────────────────────────────────────
+
+/**
+ * What the post scripts read (scripts/post-video-social.ts, video-caption.ts,
+ * daily-log.ts): the old breaking.json shape, one entry per story — for a deep
+ * dive, the one tracker with the video's title as its headline.
+ */
+export function publishData(plan: Plan, ctx: BriefContext | DeepContext) {
+  if (plan.format === 'brief') {
+    return {
+      date: plan.date,
+      format: 'brief',
+      totalTrackers: plan.outro.trackers,
+      trackers: plan.stories.map((s) => {
+        const c = (ctx as BriefContext).stories.find((x) => x.eventId === s.eventId);
+        return {
+          slug: s.slug,
+          name: c?.trackerName ?? s.tracker,
+          icon: '',
+          headline: s.headline,
+          headlineSource: 'event',
+          eventId: s.eventId,
+          eventDate: s.eventDate,
+          kpiLabel: s.kpi?.label ?? '',
+          kpiValue: s.kpi?.num ?? 0,
+          kpiPrefix: s.kpi?.prefix ?? '',
+          kpiSuffix: s.kpi?.suffix ?? '',
+          sourceTier: s.source.tier,
+          sourceLabel: s.source.name,
+          mapCenter: [s.place.lat, s.place.lon],
+          thumbnailUrls: c?.thumbnail ? [c.thumbnail] : [],
+        };
+      }),
+    };
+  }
+  const d = ctx as DeepContext;
+  const anchor = d.events.find((e) => e.id === plan.anchorEventId);
+  return {
+    date: plan.date,
+    format: 'deepdive',
+    title: plan.title,
+    trackers: [{
+      slug: plan.slug,
+      name: d.trackerName,
+      icon: '',
+      headline: plan.title,
+      headlineSource: 'event',
+      eventId: plan.anchorEventId,
+      eventDate: anchor?.date ?? plan.date,
+      kpiLabel: '',
+      kpiValue: 0,
+      kpiPrefix: '',
+      kpiSuffix: '',
+      sourceTier: Math.min(4, ...(anchor?.sources.map((s) => s.tier) ?? [])),
+      sourceLabel: anchor?.sources[0]?.name ?? '',
+      mapCenter: [plan.home.lat, plan.home.lon],
+      thumbnailUrls: [],
+    }],
+  };
+}
+
+function cmdPublishData(): number {
+  const plan = loadPlan();
+  const ctx = readJson<BriefContext | DeepContext>(file('context.json'));
+  writeJson(resolve(opt('out')!), publishData(plan, ctx));
+  return 0;
+}
+
+function cmdLog(): number {
+  const plan = loadPlan();
+  const ctx = readJson<BriefContext | DeepContext>(file('context.json'));
+  const video = resolve(opt('video')!);
+  const logPath = resolve(opt('log', join(VIDEO_DIR, 'state', 'daily-log.json'))!);
+  const size = existsSync(video) ? statSync(video).size : 0;
+  const data = publishData(plan, ctx);
+  const entry = {
+    date: plan.date,
+    renderedAt: new Date().toISOString(),
+    // What /videos shows beside the date.
+    mode: plan.format === 'deepdive' ? 'explainer' : 'brief',
+    format: plan.format,
+    cut: plan.format,
+    compositionId: plan.format === 'brief' ? 'Brief' : 'DeepDive',
+    ...(plan.format === 'deepdive' ? { title: plan.title } : {}),
+    items: data.trackers.map((t) => ({
+      slug: t.slug,
+      name: t.name,
+      headline: t.headline,
+      eventId: t.eventId,
+      eventDate: t.eventDate,
+      sourceTier: t.sourceTier,
+      sourceLabel: t.sourceLabel,
+      thumbnailUrl: t.thumbnailUrls[0] ?? null,
+    })),
+    durationSeconds: Math.round(durationOf(plan) * 10) / 10,
+    file: size ? video.split('/').pop() : null,
+    fileSizeMb: size ? +(size / 1024 / 1024).toFixed(2) : null,
+    narratedFile: size ? video.split('/').pop() : null,
+    narratedSizeMb: size ? +(size / 1024 / 1024).toFixed(2) : null,
+    ...(opt('run-id') ? { runId: opt('run-id') } : {}),
+  };
+  const log = existsSync(logPath) ? readJson<{ date: string; format?: string }[]>(logPath) : [];
+  if (log.some((e) => e.date === entry.date && (e.format ?? 'legacy') === entry.format)) {
+    console.log(`[log] ${entry.date} ${entry.format} already logged`);
+    return 0;
+  }
+  const next = [...log, entry].sort((a, b) => b.date.localeCompare(a.date));
+  writeJson(logPath, next);
+  console.log(`[log] ${entry.date} ${entry.format}: ${entry.items.length} item(s)`);
+  return 0;
+}
+
+// ── fetch-assets ─────────────────────────────────────────────────────────────
+
+async function cmdFetchAssets(): Promise<number> {
+  const jobs: [string | undefined, typeof GEO][] = [
+    [opt('geo-dir'), GEO],
+    [opt('kokoro-dir'), [KOKORO.model, KOKORO.voices]],
+  ];
+  for (const [d, files] of jobs) {
+    if (!d) continue;
+    for (const f of files) console.log(`[fetch] ${f.file}: ${await ensurePinned(f, resolve(d))}`);
+  }
+  return 0;
+}
+
+// ── main ─────────────────────────────────────────────────────────────────────
+
+const COMMANDS: Record<string, () => number | Promise<number>> = {
+  plan: cmdPlan,
+  judge: cmdJudge,
+  assets: cmdAssets,
+  voice: cmdVoice,
+  render: cmdRender,
+  finish: cmdFinish,
+  'publish-data': cmdPublishData,
+  log: cmdLog,
+  'fetch-assets': cmdFetchAssets,
+};
+
+const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename ?? '');
+if (isMain) {
+  const run = COMMANDS[cmd ?? ''];
+  if (!run) {
+    console.error(`usage: cli.ts <${Object.keys(COMMANDS).join('|')}> [options]`);
+    process.exit(2);
+  }
+  Promise.resolve()
+    .then(run)
+    .then((code) => process.exit(code))
+    .catch((err) => {
+      console.error(`::error::formats ${cmd}: ${(err as Error)?.stack ?? err}`);
+      process.exit(1);
+    });
+}
+

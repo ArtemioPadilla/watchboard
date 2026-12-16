@@ -1,0 +1,184 @@
+/**
+ * The daily brief: up to three stories, each on the map where it happened,
+ * with its headline, one line of context, the article's photo when there is
+ * a usable one, a KPI when the script tied one to the story, and its source
+ * with the tier from the fixed table. Everything comes from the plan
+ * (types.ts BriefPlan) — this file decides only how it looks and moves.
+ */
+import React, {useMemo} from 'react';
+import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useVideoConfig} from 'remotion';
+import {MapView, type Region} from './MapView';
+import {camAt, keysThrough, makeProjection} from './camera';
+import {C, FONT, H, MONO, SAFE, W} from './theme';
+import {AiLabel, Arc, Kicker, Pin, Progress, SourceLine, Wordmark, kpiText, reveal, useT} from './ui';
+import {BRIEF_TIMING, briefTimeline, estimateSegment} from './timing';
+import type {BriefPlan, BriefStory, Word} from './types';
+import {shortDate} from './dates';
+
+/** The map's centre line, and the lowest a pin may sit while the photo band (from y 830) shows. */
+const MAP_CY = H * 0.47;
+const PIN_ABOVE_PHOTO = 770;
+
+const ARC = {strike: {color: C.red, lift: 0.35}, cut: {color: C.amber, lift: 0.14}, link: {color: C.blue, lift: 0.22}} as const;
+
+export const Brief: React.FC<BriefPlan> = (plan) => {
+  const t = useT();
+  const {fps} = useVideoConfig();
+  const segs = plan.segments ?? [...plan.stories.map((s) => estimateSegment(s.say)), estimateSegment(plan.outro.say)];
+  const tl = useMemo(() => briefTimeline(segs), [segs]);
+  const {starts, voice} = tl;
+  const n = plan.stories.length;
+  const keys = useMemo(() => {
+    const last = plan.stories[n - 1].cam;
+    return keysThrough([...plan.stories.map((s) => s.cam), {lon: last.lon, lat: Math.max(-40, Math.min(40, last.lat - 6)), scale: 470}], starts, {hopDur: BRIEF_TIMING.hop});
+  }, [plan, starts, n]);
+  const i = Math.max(0, starts.findIndex((s, k) => t >= s && t < starts[k + 1]));
+  const isOutro = i >= n;
+  const st = plan.stories[Math.min(i, n - 1)];
+  // The photo and the context line arrive with the second sentence, or ~40% in when the first one runs long.
+  const si = Math.min(i, n - 1);
+  const firstEnd = voice[si] + Math.max(2.5, Math.min(firstSentenceEnd(segs[si].words), segs[si].duration * 0.42));
+  const cam = camAt(keys, t);
+  // While a photo shows, the map slides up so the story's pin stays above it.
+  const photoIn = !isOutro && st.photo ? reveal(t, firstEnd - 0.1, 0.5) * (1 - reveal(t, starts[i + 1] - 0.55, 0.45)) : 0;
+  const pinY = photoIn > 0 ? makeProjection(cam, W / 2, MAP_CY)([st.place.lon, st.place.lat])?.[1] ?? 0 : 0;
+  const cy = MAP_CY - Math.min(320, Math.max(0, pinY - PIN_ABOVE_PHOTO)) * photoIn;
+  const enter = i === 0 ? 1 : reveal(t, starts[i] + BRIEF_TIMING.hop * 0.55, 0.35);
+  const durations = starts.slice(1).map((s, k) => s - starts[k]);
+  const landed = i === 0 ? -1 : BRIEF_TIMING.hop * 0.8;
+
+  return (
+    <AbsoluteFill style={{backgroundColor: C.bg}}>
+      <MapView
+        cam={cam}
+        cy={cy}
+        regions={(plan.geo ?? []) as Region[]}
+        focus={st.focus}
+        focusAmount={isOutro ? 1 - reveal(t, starts[i], 0.6) : 1}
+        dim={isOutro ? 0.35 : 0}
+        svg={(p) =>
+          !isOutro
+            ? st.arcs.map((a, k) => (
+                <Arc key={k} p={p} from={[a.from.lon, a.from.lat]} to={[a.to.lon, a.to.lat]} t={t} t0={starts[i] + (i === 0 ? -0.5 : BRIEF_TIMING.hop) + k * 0.3} color={ARC[a.kind].color} lift={ARC[a.kind].lift} cut={a.kind === 'cut' ? starts[i] + BRIEF_TIMING.hop + 1.4 + k * 0.25 : undefined} />
+              ))
+            : null
+        }
+        html={(p) => {
+          if (isOutro) return null;
+          const xy = p([st.place.lon, st.place.lat]);
+          const right = !!xy && xy[0] > W * 0.58;
+          return (
+            <>
+              <Pin p={p} lon={st.place.lon} lat={st.place.lat} label={st.place.name.toUpperCase()} t={t} t0={starts[i] + landed} color={C.red} align={right ? 'left' : 'right'} />
+              {st.arcs.map((a, k) => {
+                const to = p([a.to.lon, a.to.lat]);
+                return <Pin key={k} p={p} lon={a.to.lon} lat={a.to.lat} label={a.to.name.toUpperCase()} t={t} t0={starts[i] + BRIEF_TIMING.hop + 0.6 + k * 0.3} kind="dot" color={C.ink} align={to && to[0] > W * 0.58 ? 'left' : 'right'} />;
+              })}
+            </>
+          );
+        }}
+      />
+      {!isOutro ? (
+        <>
+          <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(6,8,12,.94) 0%, rgba(6,8,12,.75) 28%, rgba(6,8,12,0) 42%, rgba(6,8,12,0) 58%, rgba(6,8,12,.88) 72%)'}} />
+          <div style={{opacity: enter}}>
+            <Kicker left={st.tracker.toUpperCase()} right={`${i + 1}/${n} · ${shortDate(st.eventDate)}`} />
+            <Headline text={st.headline} highlight={st.highlight} a={enter} />
+            {st.context ? <Context text={st.context} headline={st.headline} a={reveal(t, firstEnd - 0.2, 0.35)} /> : null}
+          </div>
+          {st.photo ? <Band src={st.photo.src} credit={st.photo.credit} a={photoIn} /> : null}
+          <Bottom st={st} t={t} t0={starts[i] + (i === 0 ? 1.2 : BRIEF_TIMING.hop + 1.0)} />
+        </>
+      ) : (
+        <OutroCard t={t} t0={starts[i]} trackers={plan.outro.trackers} label={plan.aiLabel} />
+      )}
+      <Progress durations={durations} t={t} />
+      {segs.map((sg, k) =>
+        sg.file ? (
+          <Sequence key={k} from={Math.round(voice[k] * fps)} durationInFrames={Math.ceil((sg.duration + 0.2) * fps)}>
+            <Audio src={staticFile(sg.file)} />
+          </Sequence>
+        ) : null,
+      )}
+      <Audio src={staticFile('bg-music.mp3')} loop volume={(f) => interpolate(f / fps, [0, 0.3, tl.total - 1, tl.total], [0, 0.07, 0.07, 0], {extrapolateRight: 'clamp'})} />
+    </AbsoluteFill>
+  );
+};
+
+/** When the first sentence of a segment ends (seconds after its voice starts). */
+export const firstSentenceEnd = (words: Word[]) => {
+  const w = words.find((x) => /[.!?]$/.test(x.w));
+  return w ? w.e + 0.25 : 2;
+};
+
+/** Longer headlines get a smaller size so four lines still fit above the map. */
+export const headlineSize = (text: string) => (text.length <= 48 ? 84 : text.length <= 66 ? 74 : text.length <= 84 ? 64 : 56);
+
+const Headline: React.FC<{text: string; highlight?: string; a: number}> = ({text, highlight, a}) => {
+  const parts = highlight && text.includes(highlight) ? text.split(highlight) : [text];
+  return (
+    <div style={{position: 'absolute', top: 336, left: SAFE.left, width: SAFE.right - SAFE.left, fontFamily: FONT, fontWeight: 800, fontSize: headlineSize(text), lineHeight: 1.03, letterSpacing: -2, color: C.ink, transform: `translateY(${(1 - a) * 26}px)`}}>
+      {parts.length >= 2 ? (
+        <>
+          {parts[0]}
+          <span style={{color: C.amber}}>{highlight}</span>
+          {parts.slice(1).join(highlight)}
+        </>
+      ) : (
+        text
+      )}
+    </div>
+  );
+};
+
+/** Under the headline: placed by the headline's likely height (lines × size). */
+const Context: React.FC<{text: string; headline: string; a: number}> = ({text, headline, a}) => {
+  const size = headlineSize(headline);
+  const perLine = Math.floor((SAFE.right - SAFE.left) / (size * 0.52));
+  const lines = Math.min(5, Math.ceil(headline.length / perLine));
+  const top = 336 + lines * size * 1.03 + 36;
+  return (
+    <div style={{position: 'absolute', top, left: SAFE.left, width: SAFE.right - SAFE.left - 40, fontFamily: FONT, fontWeight: 600, fontSize: 40, lineHeight: 1.2, color: '#C9CFDA', opacity: a, transform: `translateY(${(1 - a) * 16}px)`}}>{text}</div>
+  );
+};
+
+const Band: React.FC<{src: string; credit: string; a: number}> = ({src, credit, a}) => (
+  <div style={{position: 'absolute', top: 830, left: SAFE.left - 20, right: W - SAFE.right - 20, height: 380, opacity: a, transform: `translateY(${(1 - a) * 60}px)`, borderRadius: 14, overflow: 'hidden', boxShadow: '0 30px 70px rgba(0,0,0,.7)'}}>
+    <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.02 + 0.06 * a})`}} />
+    <div style={{position: 'absolute', bottom: 10, left: 14, fontFamily: MONO, fontSize: 20, color: '#fff', textShadow: '0 1px 6px #000'}}>{credit}</div>
+  </div>
+);
+
+const Bottom: React.FC<{st: BriefStory; t: number; t0: number}> = ({st, t, t0}) => {
+  const a = reveal(t, t0, 0.4);
+  return (
+    <div style={{position: 'absolute', top: 1218, left: SAFE.left, right: W - SAFE.right, opacity: a, transform: `translateY(${(1 - a) * 20}px)`}}>
+      {st.kpi ? (
+        <div style={{display: 'flex', alignItems: 'baseline', gap: 20}}>
+          <span style={{fontFamily: FONT, fontWeight: 800, fontSize: st.kpi.num === undefined ? 64 : 96, color: C.ink, letterSpacing: -3, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums'}}>{kpiText(st.kpi, reveal(t, t0, 0.9))}</span>
+          <span style={{fontFamily: FONT, fontWeight: 700, fontSize: 32, color: C.ink, lineHeight: 1.15}}>
+            {st.kpi.label}
+            <br />
+            <span style={{fontFamily: MONO, fontSize: 22, color: C.mute}}>{[st.kpi.source, st.kpi.asOf ? `as of ${st.kpi.asOf}` : ''].filter(Boolean).join(' · ')}</span>
+          </span>
+        </div>
+      ) : null}
+      <SourceLine name={st.source.name} tier={st.source.tier} date={st.caveat ? `· ${st.caveat}` : undefined} style={{marginTop: st.kpi ? 10 : 30}} />
+    </div>
+  );
+};
+
+const OutroCard: React.FC<{t: number; t0: number; trackers: number; label: string}> = ({t, t0, trackers, label}) => {
+  const a = reveal(t, t0 + 0.2, 0.5);
+  return (
+    <div style={{opacity: a}}>
+      <div style={{position: 'absolute', top: 400, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 64, color: C.ink, letterSpacing: -1.5, lineHeight: 1.1}}>
+        Every story has
+        <br />a timeline and its sources.
+      </div>
+      <Wordmark top={1200} size={52} />
+      <div style={{position: 'absolute', top: 1280, left: 0, right: 0, textAlign: 'center', fontFamily: MONO, fontSize: 28, color: C.mute}}>{trackers} live trackers · updated daily</div>
+      <AiLabel top={1340} text={label} />
+    </div>
+  );
+};

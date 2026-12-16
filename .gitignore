@@ -62,6 +62,11 @@ video/output/*.mp4
 video/output/*.mp3
 # Narration offset written beside each mp3 for the ffmpeg mix to read.
 video/output/*.delay-ms
+# The brief / deep-dive formats (video/src/formats/cli.ts): the run's plan,
+# contexts, script and render under output/formats/, its narration, photos and
+# nothing else under public/formats/ (rewritten by every run).
+video/output/formats/
+video/public/formats/
 
 # Per-mode breaking-data snapshots written by render.ts so the repost script
 # can read the right tracker set per mode without contention. Regenerable.
@@ -76,6 +81,8 @@ scripts/state/gazetteer.json
 scripts/state/aggregator-resolutions.json
 scout-coverage.txt
 .translate/
+
+# Third-party news photos used by the video prototypes (not ours to redistribute)
 
 # Scan state (ADR-0005). Each writer keeps its files on its own orphan branch
 # (state/light-scan, state/hourly-scan, state/telegram), pushed by

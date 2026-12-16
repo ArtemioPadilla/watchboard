@@ -40,6 +40,8 @@ export interface DailyLogEntry {
   /** Which cut was rendered and published (since 2026-12-09; absent = `daily`). */
   cut: VideoCut;
   compositionId: string;
+  /** brief | deepdive for the formats in src/formats (cli.ts log); absent for this legacy cut. */
+  format?: string;
   items: DailyLogItem[];
   file: string | null;
   fileSizeMb: number | null;
@@ -106,10 +108,15 @@ export function buildDailyLogEntry(input: EntryInput): DailyLogEntry {
   };
 }
 
-/** Appends unless the date is already logged (a re-run); newest first. Returns null when nothing changed. */
+/**
+ * Appends unless that date and format are already logged (a re-run); newest
+ * first. A legacy entry has no format, so a brief and a deep dive of the same
+ * day both stay. Returns null when nothing changed.
+ */
 export function appendDailyLogEntry(log: unknown, entry: DailyLogEntry): DailyLogEntry[] | null {
   const list = Array.isArray(log) ? (log as DailyLogEntry[]) : [];
-  if (list.some((e) => e.date === entry.date)) return null;
+  const format = (e: { format?: string }) => e.format ?? 'legacy';
+  if (list.some((e) => e.date === entry.date && format(e) === format(entry))) return null;
   return [...list, entry].sort((a, b) => b.date.localeCompare(a.date));
 }
 

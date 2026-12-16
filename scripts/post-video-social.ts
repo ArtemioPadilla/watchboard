@@ -72,6 +72,8 @@ import {
 
 export interface VideoMeta {
   date: string;
+  /** brief | deepdive when the data came from the formats' publish-data step. */
+  format?: string;
   trackers: Array<{ name: string; slug: string; headline: string; headlineEs?: string; eventId?: string; eventDate?: string }>;
   duration: number;
   videoPath: string;
@@ -92,6 +94,10 @@ interface VideoPostRecord {
   hashtags: string[];
   trackerSlugs: string[];
   trackerHeadlines: Record<string, string>;
+  /** The events shown (brief and deep-dive formats); the formats' selection skips them for 14 days. */
+  eventIds?: string[];
+  /** brief | deepdive for the formats in video/src/formats; absent for the legacy cut. */
+  format?: string;
   platforms: Record<string, 'auto' | 'manual' | 'stub'>;
   posted: Record<string, { url: string; postedAt: string }>;
 }
@@ -104,7 +110,8 @@ const POLL_MAX_ATTEMPTS = 60; // 3 minutes max
 const PLATFORM_DELAY_MS = 2000;
 
 const ROOT = process.cwd();
-const BREAKING_JSON_PATH = join(ROOT, 'video', 'src', 'data', 'breaking.json');
+// The formats' publish-data step writes its own file (VIDEO_DATA_PATH); the legacy cut reads breaking.json.
+const BREAKING_JSON_PATH = process.env.VIDEO_DATA_PATH ? resolve(process.env.VIDEO_DATA_PATH) : join(ROOT, 'video', 'src', 'data', 'breaking.json');
 const SOCIAL_DIR = PATHS.socialDir;
 
 function sleep(ms: number): Promise<void> {
@@ -113,7 +120,7 @@ function sleep(ms: number): Promise<void> {
 
 // ── Video metadata ───────────────────────────────────────────────────────────
 
-function loadBreakingData(): { date: string; trackers: Array<{ slug: string; name: string; headline: string; headlineEs?: string; eventId?: string; eventDate?: string }> } {
+function loadBreakingData(): { date: string; format?: string; trackers: Array<{ slug: string; name: string; headline: string; headlineEs?: string; eventId?: string; eventDate?: string }> } {
   if (!existsSync(BREAKING_JSON_PATH)) {
     throw new Error(`Breaking data not found at ${BREAKING_JSON_PATH}`);
   }
@@ -138,6 +145,7 @@ function buildVideoMeta(videoPath: string): VideoMeta {
   const duration = getVideoDuration(videoPath);
   return {
     date: data.date,
+    ...(data.format ? { format: data.format } : {}),
     trackers: data.trackers.map(t => ({
       name: t.name,
       slug: t.slug,
@@ -152,9 +160,11 @@ function buildVideoMeta(videoPath: string): VideoMeta {
 
 // ── Caption generation ───────────────────────────────────────────────────────
 
-type VideoType = 'progress' | 'conflict';
-const VIDEO_TYPE: VideoType = (process.env.VIDEO_TYPE === 'progress') ? 'progress' : 'conflict';
-const briefKind = (type: VideoType): BriefKind => (type === 'progress' ? 'progress' : 'breaking');
+type VideoType = 'progress' | 'conflict' | 'deepdive';
+const VIDEO_TYPE: VideoType = process.env.VIDEO_TYPE === 'progress' || process.env.VIDEO_TYPE === 'deepdive' ? process.env.VIDEO_TYPE : 'conflict';
+const briefKind = (type: VideoType): BriefKind => (type === 'progress' ? 'progress' : type === 'deepdive' ? 'deepdive' : 'breaking');
+/** "daily brief" / "progress brief" / "explainer", for alt texts and titles. */
+const kindLabel = (type: VideoType) => (type === 'progress' ? 'progress brief' : type === 'deepdive' ? 'explainer' : 'daily brief');
 
 /**
  * The trackers that have something to say in Spanish: a current Spanish
@@ -179,6 +189,11 @@ export function buildCaptionEn(meta: VideoMeta, type: VideoType = VIDEO_TYPE, le
   if (type === 'progress') {
     return `\uD83C\uDF31 Watchboard Progress Brief \u2014 ${meta.date}\n\n${headlines}\n\nhttps://watchboard.dev\n\n${label}`;
   }
+  if (type === 'deepdive') {
+    const t = meta.trackers[0];
+    const link = t ? itemUrl(t) : 'https://watchboard.dev';
+    return `Watchboard Explained \u2014 ${meta.date}\n\n${headlines}\n\n${link}\n\n${label}`;
+  }
   return `Watchboard Daily Brief \u2014 ${meta.date}\n\n${headlines}\n\nhttps://watchboard.dev\n\n${label}`;
 }
 
@@ -200,9 +215,9 @@ export function buildCaptionEs(meta: VideoMeta, type: VideoType = VIDEO_TYPE): s
 
 /** Hashtags for the post record and the Meta captions (same list, one place). */
 function videoHashtags(): string[] {
-  return VIDEO_TYPE === 'progress'
-    ? ['#science', '#progress', '#breakthroughs', '#Watchboard']
-    : ['#OSINT', '#geopolitics', '#Watchboard'];
+  if (VIDEO_TYPE === 'progress') return ['#science', '#progress', '#breakthroughs', '#Watchboard'];
+  if (VIDEO_TYPE === 'deepdive') return ['#explainer', '#OSINT', '#Watchboard'];
+  return ['#OSINT', '#geopolitics', '#Watchboard'];
 }
 
 // ── Post record (idempotency file) ───────────────────────────────────────────
@@ -210,6 +225,9 @@ function videoHashtags(): string[] {
 function postRecordPath(date: string): string {
   if (VIDEO_TYPE === 'progress') {
     return join(SOCIAL_DIR, `video-post-progress-${date}.json`);
+  }
+  if (VIDEO_TYPE === 'deepdive') {
+    return join(SOCIAL_DIR, `video-post-deepdive-${date}.json`);
   }
   return join(SOCIAL_DIR, `video-post-${date}.json`);
 }
@@ -262,6 +280,8 @@ function buildInitialRecord(meta: VideoMeta, platforms: SocialPlatform[], lexico
     hashtags: videoHashtags(),
     trackerSlugs: meta.trackers.map((t) => t.slug),
     trackerHeadlines: Object.fromEntries(meta.trackers.map((t) => [t.slug, t.headline])),
+    ...(meta.trackers.some((t) => t.eventId) ? { eventIds: meta.trackers.flatMap((t) => (t.eventId ? [t.eventId] : [])) } : {}),
+    ...(meta.format ? { format: meta.format } : {}),
     platforms: platformMap,
     posted: {},
   };
@@ -290,7 +310,9 @@ function createBlueskyAdapter(lexicon?: CaseLexicon): SocialPlatform {
 
       const postText = buildBlueskyPostText(meta, VIDEO_TYPE, lexicon);
       const link = blueskyLeadLink(postText, { date: meta.date, trackers: meta.trackers });
-      const altText = `Watchboard ${VIDEO_TYPE === 'progress' ? 'progress' : 'daily'} brief video for ${meta.date}, narrated in English. Covers: ${meta.trackers.map(t => t.name).join(', ')}.`;
+      const altText = VIDEO_TYPE === 'deepdive'
+        ? `Watchboard explainer video for ${meta.date}, narrated in English: ${meta.trackers[0]?.headline ?? ''} (${meta.trackers[0]?.name ?? ''}).`
+        : `Watchboard ${kindLabel(VIDEO_TYPE)} video for ${meta.date}, narrated in English. Covers: ${meta.trackers.map(t => t.name).join(', ')}.`;
 
       // Attempt video upload, fall back to text-only
       const videoEmbed = await uploadAndProcessVideo(agent, videoPath, altText);
@@ -494,7 +516,7 @@ async function createLinkCardEmbed(
     $type: 'app.bsky.embed.external',
     external: {
       uri: first ? itemUrl(first) : 'https://watchboard.dev/',
-      title: `Watchboard ${VIDEO_TYPE === 'progress' ? 'progress' : 'daily'} brief \u2014 ${meta.date}`,
+      title: `Watchboard ${kindLabel(VIDEO_TYPE)} \u2014 ${meta.date}`,
       // A card description is a whole headline or the fallback line; one
       // over 300 characters is left out rather than cut.
       description: first && cleanHeadline(first.headline).length <= 300
@@ -649,7 +671,7 @@ function createFacebookAdapter(lexicon?: CaseLexicon): SocialPlatform {
       const cfg = metaConfigFromEnv();
       if (!cfg?.videoUrl) return null;
       const description = buildIgCaption(buildCaptionEn(meta, VIDEO_TYPE, lexicon), videoHashtags());
-      const title = VIDEO_TYPE === 'progress' ? `Watchboard Progress Brief — ${meta.date}` : `Watchboard Daily Brief — ${meta.date}`;
+      const title = VIDEO_TYPE === 'progress' ? `Watchboard Progress Brief — ${meta.date}` : VIDEO_TYPE === 'deepdive' ? `Watchboard Explained — ${meta.trackers[0]?.headline ?? meta.date}` : `Watchboard Daily Brief — ${meta.date}`;
       const result = await publishFacebookVideo(cfg, { videoUrl: cfg.videoUrl, description, title }, { fetch: fetch as never, log: (l) => console.log(l) });
       return { url: result.url };
     },
