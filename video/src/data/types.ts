@@ -25,6 +25,12 @@ export interface BreakingTracker {
   eventId?: string;
   /** YYYY-MM-DD, the event's date (its permalink's prefix). */
   eventDate?: string;
+  /**
+   * "Follows Dec 12: …": the earlier event the headline's event says it
+   * follows (a `causes` / `respondsTo` relation, src/lib/ontology/relations.ts),
+   * shown under the headline. Absent when there is none or it would not fit.
+   */
+  arcContext?: string;
   /** Where the headline came from: the tracker's `meta.heroHeadline`, or one of its events. */
   headlineSource?: 'hero' | 'event';
   kpiLabel: string;

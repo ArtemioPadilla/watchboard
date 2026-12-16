@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "month": "2026-12",
+  "relations": [
+    {"type":"respondsTo","from":{"tracker":"turkey","event":"erdogan-warns-foreign-pressure-imamoglu-degree-dec2026","date":"2026-12-02","title":"Erdoğan Warns Against Foreign Attempts to Shape Turkish Politics Over İmamoğlu Degree"},"to":{"tracker":"turkey","event":"vub-awards-imamoglu-degree-nov2026","date":"2026-11-30","title":"Belgian University VUB Says It Awarded Jailed Istanbul Mayor İmamoğlu a Bachelor's Degree"},"source":"title","rule":"response-cue","cue":"Over","clause":"İmamoğlu Degree","score":1,"common":["imamoglu","degre"],"days":2},
+    {"type":"respondsTo","from":{"tracker":"somalia-conflict","event":"uganda-withdraw-air-crew-somalia-after-helicopter-crash","date":"2026-12-12","title":"Uganda to withdraw remaining air crew from Somalia after helicopter crash"},"to":{"tracker":"somalia-conflict","event":"somalia-helicopter-crash-13-dead-dec-11","date":"2026-12-11","title":"Thirteen killed in helicopter crash in Somalia, defence ministry says"},"source":"title","rule":"consequence-cue","cue":"after","clause":"helicopter crash","score":1,"common":["helicopter","crash"],"days":1}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "month": "2026-11",
+  "relations": [
+    {"type":"respondsTo","from":{"tracker":"israel-palestine","event":"eisenkot-condemns-jewish-terrorism-settler-arson-nov-22-2026","date":"2026-11-22","title":"Eisenkot condemns 'Jewish terrorism' after settler arson attacks in West Bank"},"to":{"tracker":"israel-palestine","event":"settler-arson-attacks-west-bank-vehicles-nov-22-2026","date":"2026-11-22","title":"Coordinated settler arson attacks torch Palestinian vehicles across West Bank villages"},"source":"title","rule":"consequence-cue","cue":"after","clause":"settler arson attacks in West Bank","score":1,"common":["settler","arson","attack","west","bank"],"days":0},
+    {"type":"causes","from":{"tracker":"china","event":"taiwan-local-elections-china-watches-2026-11-28","date":"2026-11-28","title":"Taiwan votes in key local elections as China looks on"},"to":{"tracker":"china","event":"beijing-reunification-unstoppable-taiwan-elections-2026-11-29","date":"2026-11-29","title":"Beijing says 'reunification' cannot be stopped after Taiwan local elections"},"source":"title","rule":"consequence-cue","cue":"after","clause":"Taiwan local elections","score":1,"common":["taiwan","local","election"],"days":1}
+  ]
+}

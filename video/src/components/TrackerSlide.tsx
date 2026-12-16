@@ -304,6 +304,25 @@ export const TrackerSlide: React.FC<TrackerSlideProps> = ({
           {displayHeadline}
         </div>
 
+        {/* What the story follows (arc step, ON-12). Built to fit maxChars, never cut here. */}
+        {tracker.arcContext && tracker.arcContext.length <= S.arcLine.maxChars && (
+          <div
+            style={{
+              opacity: headlineOpacity,
+              fontFamily: S.arcLine.fontFamily,
+              fontSize: S.arcLine.fontSize,
+              fontWeight: S.arcLine.fontWeight,
+              color: S.arcLine.color,
+              lineHeight: S.arcLine.lineHeight,
+              textAlign: 'center',
+              maxWidth: S.arcLine.maxWidth,
+              marginBottom: S.arcLine.marginBottom,
+            }}
+          >
+            {stripEmoji(tracker.arcContext)}
+          </div>
+        )}
+
         {/* KPI section — centered with chevron arrows */}
         <div
           style={{

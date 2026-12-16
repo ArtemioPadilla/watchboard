@@ -226,3 +226,55 @@ export const HappeningFileSchema = z
       if (!h.date.startsWith(f.month)) ctx.addIssue({ code: 'custom', path: ['happenings', i, 'date'], message: `not in ${f.month}` });
     });
   });
+
+// ── Relations between events (ON-12) ──
+
+const RelationEndSchema = z.object({
+  tracker: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  event: z.string().min(1),
+  date: IsoDate,
+  title: z.string(),
+});
+
+/**
+ * "from {type} to" (src/lib/ontology/relations.ts): `causes` — from led to
+ * to, from is the earlier; `respondsTo` — from reacts to to, from is the later.
+ */
+export const EventRelationSchema = z
+  .object({
+    type: z.enum(['causes', 'respondsTo']),
+    from: RelationEndSchema,
+    to: RelationEndSchema,
+    source: z.enum(['title', 'detail', 'title-cross']),
+    rule: z.enum(['response-cue', 'consequence-cue']),
+    cue: nonEmpty,
+    clause: nonEmpty,
+    score: z.number().min(0).max(1),
+    common: z.array(z.string()).min(1),
+    days: z.number().int().min(0),
+  })
+  .superRefine((r, ctx) => {
+    const [earlier, later] = r.type === 'causes' ? [r.from, r.to] : [r.to, r.from];
+    if (earlier.date > later.date) ctx.addIssue({ code: 'custom', path: ['type'], message: `${r.type}: the earlier end is dated after the later one` });
+    if (r.from.tracker === r.to.tracker && r.from.event === r.to.event) ctx.addIssue({ code: 'custom', path: ['to'], message: 'an event cannot relate to itself' });
+    if ((r.source === 'title-cross') !== (r.from.tracker !== r.to.tracker)) ctx.addIssue({ code: 'custom', path: ['source'], message: 'title-cross is for, and only for, ends in two trackers' });
+  });
+export type EventRelationRecord = z.infer<typeof EventRelationSchema>;
+
+/** ontology/relations/{YYYY-MM}.json — by the month of the later event. */
+export const RelationFileSchema = z
+  .object({
+    version: z.literal(1),
+    month: z.string().regex(/^\d{4}-\d{2}$/),
+    relations: z.array(EventRelationSchema),
+  })
+  .superRefine((f, ctx) => {
+    const seen = new Set<string>();
+    f.relations.forEach((r, i) => {
+      const later = r.type === 'causes' ? r.to : r.from;
+      if (!later.date.startsWith(f.month)) ctx.addIssue({ code: 'custom', path: ['relations', i], message: `later event not in ${f.month}` });
+      const k = `${r.type}|${r.from.tracker}/${r.from.event}|${r.to.tracker}/${r.to.event}`;
+      if (seen.has(k)) ctx.addIssue({ code: 'custom', path: ['relations', i], message: `duplicate relation ${k}` });
+      seen.add(k);
+    });
+  });

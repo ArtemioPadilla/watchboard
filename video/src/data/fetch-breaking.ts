@@ -35,6 +35,8 @@ import { computeActivity, countKpiDeltas } from '../../../src/lib/activity-index
 import { resolveEventDate } from '../../../src/lib/timeline-utils.js';
 import { join, resolve } from 'node:path';
 import { SAMPLE_DATA, type BreakingData, type BreakingTracker } from './types.js';
+import { arcContextFor, loadTrackerEvents } from './arc-context.js';
+import { DEFAULT_SLIDE_STYLE } from './slide-style.js';
 
 const TRACKERS_DIR = resolve(import.meta.dirname ?? '.', '../../../trackers');
 const OUTPUT_PATH = resolve(import.meta.dirname ?? '.', './breaking.json');
@@ -1131,7 +1133,7 @@ export function fetchBreakingData(options: FetchBreakingOptions = {}): BreakingD
   }
 
   const top3candidates = pickWithDiversity(scored, mode);
-  const top3 = top3candidates.map((c) => c.tracker);
+  const top3 = top3candidates.map((c) => withArcContext(c.tracker, trackersDir, today));
 
   if (dryRun) {
     console.log('=== SELECTED (after diversity pick) ===');
@@ -1158,6 +1160,24 @@ export function fetchBreakingData(options: FetchBreakingOptions = {}): BreakingD
   }
 
   return { date: today, trackers: top3, totalTrackers: scored.length };
+}
+
+/**
+ * The slide's "Follows Dec 12: …" line (arc-context.ts), when the story the
+ * headline tells is an event that names an earlier one it follows.
+ */
+export function withArcContext(tracker: BreakingTracker, trackersDir: string, today: string): BreakingTracker {
+  if (!tracker.eventId) return tracker;
+  try {
+    const line = arcContextFor(loadTrackerEvents(tracker.slug, trackersDir), tracker.slug, tracker.eventId, today, DEFAULT_SLIDE_STYLE.arcLine.maxChars);
+    if (!line) return tracker;
+    console.log(`[arc] ${tracker.slug}: ${line}`);
+    return { ...tracker, arcContext: line };
+  } catch (err) {
+    // The line is an extra: a failure to build it never costs the slide.
+    console.warn(`[arc] ${tracker.slug}: no arc line (${(err as Error).message})`);
+    return tracker;
+  }
 }
 
 // Main execution — only when run directly

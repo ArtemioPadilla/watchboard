@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "month": "2026-08",
+  "relations": [
+    {"type":"respondsTo","from":{"tracker":"israel-palestine","event":"danon-un-security-council-settlements-aug11-2026","date":"2026-08-11","title":"Israeli Ambassador Danon Defends West Bank Settlements at UN Security Council: 'Not Going Anywhere'"},"to":{"tracker":"israel-palestine","event":"un-sc-west-bank-breaking-point-aug11-2026","date":"2026-08-11","title":"UN Security Council: West Bank at 'Breaking Point' Amid Settler Violence, Displacement Surge"},"source":"detail","rule":"response-cue","cue":"Responding to","clause":"the Security Council's 'breaking point' briefing on the West Bank","score":0.79,"common":["security","council","break","point","west","bank"],"days":0},
+    {"type":"causes","from":{"tracker":"pakistan","event":"ajk-election-phase3-bagh-haveli-2026-08-10","date":"2026-08-10","title":"AJK Election Phase 3: Voting Held in Bagh, Haveli as Poonch Polls Postponed"},"to":{"tracker":"india-pakistan-conflict","event":"ajk-election-concludes-pmln-25-seats-aug15-2026","date":"2026-08-15","title":"AJK Election Process Concludes: PML-N Wins 25 Seats, PPP 12, After Bagh Re-Polling"},"source":"title-cross","rule":"consequence-cue","cue":"After","clause":"Bagh Re-Polling","score":1,"common":["bagh","pol"],"days":5},
+    {"type":"respondsTo","from":{"tracker":"india-youth-uprising","event":"nsui_protest_nta_irregularities","date":"2026-08-17","title":"NSUI Stages Protest Against NTA Over UGC-NET Irregularities"},"to":{"tracker":"india-youth-uprising","event":"ugc_net_papers_reconducted","date":"2026-08-16","title":"NTA Orders Re-Conduct of Three UGC-NET Papers"},"source":"title","rule":"response-cue","cue":"Over","clause":"UGC-NET Irregularities","score":0.66,"common":["ugc","net"],"days":1}
+  ]
+}

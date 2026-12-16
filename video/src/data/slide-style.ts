@@ -54,6 +54,19 @@ export interface SlideStyle {
     marginBottom: number;
   };
 
+  // "Follows Dec 12: …" under the headline when the story is a step of an
+  // arc (src/lib/ontology/arcs.ts). Lines longer than maxChars are not shown.
+  arcLine: {
+    fontFamily: string;
+    fontSize: number;
+    fontWeight: number;
+    color: string;
+    lineHeight: number;
+    maxWidth: number;
+    marginBottom: number;
+    maxChars: number;
+  };
+
   // KPI block (label + chevrons + big value)
   kpi: {
     labelFontFamily: string;
@@ -152,6 +165,16 @@ export const DEFAULT_SLIDE_STYLE: SlideStyle = {
     lineHeight: 1.25,
     maxWidth: 940,
     marginBottom: 18,
+  },
+  arcLine: {
+    fontFamily: "'DM Sans', sans-serif",
+    fontSize: 26,
+    fontWeight: 500,
+    color: '#9498a8',
+    lineHeight: 1.3,
+    maxWidth: 900,
+    marginBottom: 14,
+    maxChars: 90,
   },
   kpi: {
     labelFontFamily: "'JetBrains Mono', monospace",
@@ -283,6 +306,16 @@ export const slideStyleSchema = z.object({
     lineHeight: z.number().min(0.8).max(2.5),
     maxWidth: z.number().min(200).max(1080),
     marginBottom: z.number().min(0).max(80),
+  }),
+  arcLine: z.object({
+    fontFamily: z.string(),
+    fontSize: z.number().min(12).max(80),
+    fontWeight: z.number().min(100).max(900),
+    color: z.string(),
+    lineHeight: z.number().min(0.8).max(2.5),
+    maxWidth: z.number().min(200).max(1080),
+    marginBottom: z.number().min(0).max(80),
+    maxChars: z.number().int().min(20).max(200),
   }),
   kpi: z.object({
     labelFontFamily: z.string(),

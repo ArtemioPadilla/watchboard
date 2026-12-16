@@ -34,6 +34,8 @@ import { toSpanishLink } from './lib/social-links.js';
 import { RUNBOOK } from './lib/spanish-channels.js';
 import { eventToSlug } from '../src/lib/event-slug.js';
 import { resolveEventDate } from '../src/lib/timeline-utils.js';
+import { activeArcsFromDisk } from '../src/lib/ontology/arcs-node.js';
+import { shortDate, type Arc, type ArcLinkKind } from '../src/lib/ontology/arcs.js';
 
 // ── Prompt-injection hardening ──
 
@@ -75,6 +77,12 @@ export interface TrackerContext {
   contestedClaims: string;
   /** Figures flagged as disputed or frozen — the material for `stale_data`. */
   staleFigures: string;
+  /**
+   * Active story arcs this tracker is in (src/lib/ontology/arcs.ts, ON-12),
+   * as prompt lines; '' when none. Lets a thread or digest tell a story
+   * across days.
+   */
+  arcs?: string;
   /**
    * Event pages (https://watchboard.dev/<slug>/events/<date>-<id>) of the
    * tracker's last week of events, so a post about one event links to it and
@@ -243,7 +251,56 @@ export function collectTrackerContexts(today: string): TrackerContext[] {
     });
   }
 
+  attachArcs(contexts, today);
   return contexts;
+}
+
+/** Arcs listed per tracker, and steps per arc (newest kept). */
+export const ARCS_PER_TRACKER = 2;
+export const STEPS_PER_ARC = 5;
+
+const LINK_LABEL: Record<ArcLinkKind, string> = {
+  respondsTo: 'responds to the step before',
+  causes: 'follows from the step before',
+  happening: 'the same fact as the step before, told by another tracker',
+  thread: 'same story as the step before, no stated cause',
+};
+
+/** Prompt lines for the arcs that include `slug`. */
+export function formatArcs(arcs: Arc[], slug: string): string {
+  const mine = arcs.filter((a) => a.steps.some((s) => s.tracker === slug)).slice(0, ARCS_PER_TRACKER);
+  return mine
+    .map((a, i) => {
+      const steps = a.steps.slice(-STEPS_PER_ARC);
+      const lines = steps.map((st, j) => {
+        const where = st.tracker === slug ? '' : ` [${st.tracker}]`;
+        const how = j > 0 && st.link ? ` (${LINK_LABEL[st.link.kind]})` : '';
+        return `- ${shortDate(st.date)}${where}${how}: ${sanitizeForPrompt(st.title, 160)}`;
+      });
+      return `Arc ${i + 1}, ${shortDate(steps[0].date)} to ${shortDate(steps[steps.length - 1].date)}:\n${lines.join('\n')}`;
+    })
+    .join('\n');
+}
+
+/**
+ * Fill `arcs` on the contexts with news today. Relations are recomputed from
+ * the event files (the weekly ontology file would miss this week's events);
+ * a failure leaves the prompt as it was, with a warning.
+ */
+function attachArcs(contexts: TrackerContext[], today: string): void {
+  if (!contexts.some((c) => c.digest)) return;
+  try {
+    const { arcs } = activeArcsFromDisk(PATHS.trackersDir, contexts.map((c) => c.slug), today);
+    let n = 0;
+    for (const c of contexts) {
+      if (!c.digest) continue;
+      c.arcs = formatArcs(arcs, c.slug);
+      if (c.arcs) n++;
+    }
+    console.log(`[social-queue] ${arcs.length} active arcs; ${n} trackers with news today are in one`);
+  } catch (err) {
+    console.log(`::warning::story arcs not computed (${(err as Error).message}); the prompt goes out without them`);
+  }
 }
 
 // ── Prompt builder ──
@@ -418,6 +475,9 @@ Also give your own assessment in "judge" (it is recorded and can only make the o
 - comment: one sentence
 - factChecks: each claim you are unsure of, with status verified/warning/unverifiable/failed. A "failed" one rejects the post.
 
+## STORY ARCS
+Some trackers below list active story arcs: their events of the last days that belong to one story, oldest first. A thread or a digest may tell that story across days, in order, with each step's date. Say that one step answered or led to another only when its link says "responds to" or "follows from"; "same story" means only that the subject continued. Take figures from the digest, KPIs and recent events, not from older arc steps: the checker reads those.
+
 ## TRACKER DATA FOR TODAY
 (Only trackers with real news today; nightly runs that found nothing new are left out.)
 
@@ -429,7 +489,7 @@ Recent events:
 ${c.recentEvents || 'none'}
 Unresolved disputes: ${c.contestedClaims || 'none'}
 Disputed or frozen figures: ${c.staleFigures || 'none'}
-`).join('\n')}
+${c.arcs ? `Active story arcs:\n${c.arcs}\n` : ''}`).join('\n')}
 
 ## OUTPUT FORMAT
 Respond with a JSON array of tweet objects. Each object MUST have ALL these fields:
