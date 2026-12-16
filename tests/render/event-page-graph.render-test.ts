@@ -12,6 +12,7 @@ import { loadRenderers } from 'astro:container';
 import { getContainerRenderer } from '@astrojs/react/container-renderer';
 import * as EventModule from '../../src/pages/[tracker]/events/[...slug].astro';
 import { eventActors, pageGraph, wikidataUrl } from '../../src/lib/ontology/page-graph';
+import { entityPath, hasEntityPage } from '../../src/lib/ontology/entity-path';
 import { eventToSlug } from '../../src/lib/event-slug';
 
 type Path = {
@@ -82,13 +83,18 @@ describe('event page: also in (ON-09)', () => {
 });
 
 describe('event page: key actors and JSON-LD (ON-09)', () => {
-  it('lists the event\'s entities, without links until entity pages exist', () => {
+  it('lists the event\'s entities, linked to their entity pages when they have one', () => {
     const actors = eventActors(pageGraph(), shared.params.tracker, shared.props.event.id, 'en');
     const block = /<section class="key-actors"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
     expect(block).toContain('Key actors');
     expect(actors.length).toBeLessThanOrEqual(6);
     for (const a of actors) expect(block).toContain(`data-entity-id="${a.id}"`);
-    expect(block).not.toContain('<a ');
+    // An actor with an entity page (ON-10) links to it; one below the SEO guard stays plain text.
+    for (const a of actors) {
+      if (hasEntityPage(a.id)) expect(block, a.id).toContain(`href="${entityPath(a.id, 'en')}"`);
+      else expect(block, a.id).not.toContain(`href="${entityPath(a.id, 'en')}"`);
+    }
+    expect(actors.some((a) => hasEntityPage(a.id))).toBe(true);
   });
 
   it('adds about/mentions with Wikidata sameAs to a NewsArticle that still parses', () => {

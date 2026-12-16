@@ -24,6 +24,7 @@ import Footer from './Footer.astro';
 import GeoBreadcrumb from './GeoBreadcrumb.astro';
 import RelatedTrackers from './RelatedTrackers.astro';
 import KeyActors from './KeyActors.astro';
+import { entityPath, hasEntityPage } from '../../lib/ontology/entity-path';
 import SharedHappenings from './SharedHappenings.astro';
 import { pageGraph, trackerActors, trackerSharedHappenings } from '../../lib/ontology/page-graph';
 import { pausedSince, pausedNote, PAUSED_STATUS } from '../../lib/paused-tracker';
@@ -240,6 +241,7 @@ const faqSchema = isEnglish ? {
           heading={t('graph.keyActors', locale)}
           headingId="tracker-key-actors-heading"
           titleFor={(a) => (a.events ? tf('graph.actorEvents', locale, { n: a.events }) : undefined)}
+          hrefFor={(id) => (hasEntityPage(id) ? entityPath(id, locale, basePath) : undefined)}
         />
       </div>
       <SharedHappenings trackerSlug={config.slug} items={sharedHappenings} ownEvents={ownSharedEvents} locale={locale} basePath={basePath} />
