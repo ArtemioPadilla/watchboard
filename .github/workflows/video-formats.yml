@@ -337,10 +337,16 @@ jobs:
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           DATE: ${{ steps.date.outputs.date }}
           RUN_ID: ${{ github.run_id }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           (cd video && npx tsx src/formats/cli.ts log --video "../${VIDEO_FILE}" --run-id "$RUN_ID")
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          # claude-code-action ("Write the script") points git at its own app
+          # token and revokes it when it ends, so every push after it in this
+          # job failed with "could not read Password" (2026-12-17: the video
+          # went out, its post record and daily log did not reach main).
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           REC="public/_social/${RECORD_PREFIX}${DATE}.json"
           [ -f "$REC" ] && git add "$REC"
           git add video/state/daily-log.json
