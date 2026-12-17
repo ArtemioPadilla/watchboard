@@ -1,0 +1,108 @@
+[
+  {
+    "id": "eu-hectares-burned",
+    "label": "Hectáreas quemadas en la UE (2026, al 23 de sep.)",
+    "value": "678,978 ha",
+    "color": "red",
+    "source": "Joint Research Centre / EFFIS (European Forest Fire Information System)",
+    "contested": false,
+    "delta": "vs. 1,026,104 ha same date 2025",
+    "deltaDetail": {
+      "value": 9860,
+      "direction": "up",
+      "period": "7d"
+    },
+    "deltaNote": "La página de situación actual del JRC muestra ahora 678,978 ha al 23 de septiembre, frente a 669,118 ha una semana antes; 2,101 incendios detectados en lo que va del año, justo por debajo de los 2,125 registrados a la misma fecha en 2025. Sigue muy por debajo del ritmo récord de 2025 en toda la UE, pero muy por encima del promedio de largo plazo de 2006-2025 de 355,397 ha para este punto de la temporada. El pronóstico del EFFIS del 24 al 30 de sep. señala anomalías de peligro de incendio muy extremo en el sur y centro de Francia y partes del norte de España y Portugal, con peligro de extremo a muy alto en gran parte de Iberia, Italia y los Balcanes. No se han confirmado nuevos brotes de incendios, víctimas mortales ni evacuaciones en España, Francia, Italia, Portugal, Grecia o Rumanía hasta el 27 de septiembre.",
+    "trend": "up",
+    "lastUpdated": "2026-09-27T18:00:00Z"
+  },
+  {
+    "id": "spain-hectares-burned",
+    "label": "Hectáreas quemadas en España (2026)",
+    "value": "283,988 ha",
+    "color": "red",
+    "source": "Spanish civil protection / EFFIS",
+    "contested": false,
+    "delta": "+198% vs. 20-yr average",
+    "trend": "up",
+    "lastUpdated": "2026-08-20T00:00:00Z"
+  },
+  {
+    "id": "france-hectares-burned",
+    "label": "Hectáreas quemadas en Francia (2026)",
+    "value": "115,000+ ha",
+    "color": "red",
+    "source": "Sécurité Civile / Wikipedia — 2026 France wildfires",
+    "contested": false,
+    "delta": "National record",
+    "trend": "up",
+    "lastUpdated": "2026-08-20T00:00:00Z"
+  },
+  {
+    "id": "total-wildfire-fatalities",
+    "label": "Total de víctimas mortales de incendios forestales (España, Francia, Grecia)",
+    "value": "42+",
+    "color": "red",
+    "source": "AP / national civil protection agencies",
+    "contested": true,
+    "contestNote": "Los balances por país (España 17, Francia 25, Grecia 8) evolucionan cada uno de forma independiente y no se concilian de manera central en un solo conteo para toda Europa.",
+    "trend": "up",
+    "lastUpdated": "2026-08-21T00:00:00Z"
+  },
+  {
+    "id": "june-heatwave-excess-deaths",
+    "label": "Muertes en exceso por la ola de calor de junio (confirmadas por la OMS)",
+    "value": "1,300+",
+    "color": "amber",
+    "source": "World Health Organization Europe",
+    "contested": true,
+    "contestNote": "Las estimaciones independientes modeladas de exceso de mortalidad para la misma semana llegan hasta 20,390; véase la afirmación disputada sobre la metodología del balance de muertes por la ola de calor.",
+    "trend": "up",
+    "lastUpdated": "2026-08-20T00:00:00Z"
+  },
+  {
+    "id": "total-evacuated",
+    "label": "Total de evacuados (España + Francia + Grecia + Bélgica)",
+    "value": "342,000+",
+    "color": "amber",
+    "source": "AP / Reuters wire reports",
+    "contested": false,
+    "delta": "Includes 220,000+ Gironde, 60,000 Ávila/Madrid, 18,000 Castellón, 10,000+ Greece, plus new mid-Aug evacuations in Aragón (1,045), Landes/Luglon (650) and Halkidiki (481 by sea)",
+    "trend": "up",
+    "lastUpdated": "2026-08-21T00:00:00Z"
+  },
+  {
+    "id": "danube-water-level",
+    "label": "Nivel del Danubio (estación clave, ago. de 2026)",
+    "value": "~10 cm",
+    "color": "red",
+    "source": "Romanian/Hungarian river authorities",
+    "contested": true,
+    "contestNote": "Casi 70% menos que el mínimo récord anterior de 2018 de 33 cm en esta estación; otras estaciones del Danubio (Serbia, Bulgaria) reportan otros récords locales.",
+    "trend": "down",
+    "lastUpdated": "2026-08-20T00:00:00Z"
+  },
+  {
+    "id": "europe-summer-excess-deaths",
+    "label": "Muertes en exceso en Europa, verano de 2026",
+    "value": "36,000+",
+    "color": "amber",
+    "source": "The Irish Times / Euronews, citing national health agencies (Robert Koch Institute, Santé publique France, Carlos III Health Institute, Italy Health Ministry, Sciensano, et al.)",
+    "contested": true,
+    "contestNote": "Un conteo entre países que cubre apenas la mitad del continente y excluye la mayor parte de agosto (Alemania 14,000, Francia 7,300, España 4,947, Italia 5,000-8,000 est., Inglaterra 2,877, Bélgica 2,935, Polonia ~1,070, Países Bajos 900+, Suiza 220) suma más de 36,000; Sciensano, de Bélgica, revisó su propia cifra de 1,222 a 2,935 el 3 de septiembre, y el total general es provisional y seguirá subiendo cuando se contabilice por completo agosto, históricamente el mes de calor más mortífero de Europa.",
+    "delta": "up from WHO's 1,300+ confirmed-attributed figure for the June heatwave alone",
+    "trend": "up",
+    "lastUpdated": "2026-09-07T18:54:59Z"
+  },
+  {
+    "id": "eu-gdp-impact",
+    "label": "Impacto en el PIB de la UE (est. 2026)",
+    "value": "-1.0% (~€180B)",
+    "color": "amber",
+    "source": "Economist estimates cited by The Cool Down / The National",
+    "contested": true,
+    "contestNote": "Una estimación más acotada de un centro de estudios, que cubre solo 5 olas de calor puntuales, calcula la producción perdida en apenas 4.4 mil millones de libras; las dos cifras usan metodologías muy distintas.",
+    "trend": "down",
+    "lastUpdated": "2026-08-20T00:00:00Z"
+  }
+]

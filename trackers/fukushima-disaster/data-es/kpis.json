@@ -1,0 +1,106 @@
+[
+  {
+    "id": "peak-evacuees",
+    "label": "Máximo de evacuados (2011)",
+    "value": "154,000",
+    "color": "red",
+    "source": "Cabinet Office of Japan / Reconstruction Agency",
+    "contested": false,
+    "delta": "~28,000 still displaced (2024)",
+    "deltaNote": "Principalmente personas mayores; las tasas de retorno son bajas en la mayoría de los municipios. El Tercer Periodo de Reconstrucción (2026–2030) se inició en abril de 2026.",
+    "trend": "down",
+    "lastUpdated": "2026-05-16"
+  },
+  {
+    "id": "restricted-area-km2",
+    "label": "Área restringida actual",
+    "value": "~309 km²",
+    "color": "amber",
+    "source": "Fukushima Prefectural Government / Japan NRA (as of Dec 2025)",
+    "contested": false,
+    "delta": "↓ from ~1,150 km² in 2012; represents ~2.2% of Fukushima Prefecture",
+    "deltaNote": "Las zonas de difícil retorno en Okuma y Futaba siguen cerradas. Sin nuevos cambios de zona en abril–mayo de 2026.",
+    "trend": "down",
+    "lastUpdated": "2026-05-16"
+  },
+  {
+    "id": "decommission-timeline",
+    "label": "Meta de desmantelamiento",
+    "value": "2041–2051",
+    "color": "blue",
+    "source": "TEPCO / METI Decommissioning Roadmap (confirmed March 2026)",
+    "contested": true,
+    "contestNote": "TEPCO confirmó en marzo de 2026 que mantiene la meta de 2051, pero la mayoría de los expertos independientes la considera muy optimista. La extracción de prueba de 0.7 g de escombros de combustible de la Unidad 2 en nov. de 2024 es el único material retirado hasta ahora.",
+    "trend": "stable",
+    "lastUpdated": "2026-05-16"
+  },
+  {
+    "id": "alps-water-released",
+    "label": "Agua tratada con ALPS descargada (acumulado)",
+    "value": "~165,000+ m³",
+    "color": "amber",
+    "source": "TEPCO / IAEA (as of July 2026, 22nd round in progress)",
+    "contested": true,
+    "contestNote": "El plan del año fiscal 2026 prevé 8 rondas (~62,400 toneladas en total). El 13 de junio de 2026 hubo una breve suspensión automática (por una interrupción eléctrica relacionada con un rayo) sin que se liberara agua fuera de especificación. China levantó la prohibición total en junio de 2025, pero mantiene restricciones parciales a los productos del mar de 10 prefecturas, incluida Fukushima. El sindicato pesquero JFUA sigue oponiéndose.",
+    "delta": "↑ ongoing since Aug 24, 2023; 21st round completed July 24, 2026 (~165,000 tonnes cumulative); 22nd round began July 30, 2026 (runs through Aug 17, ~7,800 tonnes)",
+    "trend": "up",
+    "lastUpdated": "2026-08-10"
+  },
+  {
+    "id": "thyroid-cancer-detected",
+    "label": "Casos de cáncer de tiroides (cohorte de Fukushima)",
+    "value": "295+",
+    "color": "red",
+    "source": "Fukushima Health Management Survey (FHMS), 2024 round",
+    "contested": true,
+    "contestNote": "Un estudio de cohorte de The Lancet de 2024 no halló asociación estadística entre la exposición a la radiación (>99.9% de los casos <5 mSv) y la detección de cáncer de tiroides. La mayoría de los epidemiólogos lo atribuye al efecto del tamizaje. El debate continúa.",
+    "delta": "↑ cumulative since 2012 screening began",
+    "trend": "up",
+    "lastUpdated": "2026-05-16"
+  },
+  {
+    "id": "decommission-cost-estimate",
+    "label": "Costo total estimado de desmantelamiento",
+    "value": "¥21.5 trillion (~$195B)",
+    "color": "blue",
+    "source": "METI Nuclear Damage Liability Facilitation Fund (2016 revised estimate)",
+    "contested": true,
+    "contestNote": "Algunos análisis independientes estiman los costos sociales totales, incluidas compensaciones, reconstrucción y energía no generada, en 50–70 billones de yenes (450–630 mil millones de dólares)",
+    "trend": "up",
+    "lastUpdated": "2026-05-16"
+  },
+  {
+    "id": "fuel-debris-estimated",
+    "label": "Escombros de combustible fundido estimados (Unidades 1–3)",
+    "value": "~880 tonnes",
+    "color": "red",
+    "source": "TEPCO / IRID — 0.7g retrieved in trial (Nov 2024); Unit 1 full-scale rubble removal began June 22, 2026",
+    "contested": true,
+    "contestNote": "Hasta ahora solo se han extraído 0.7 gramos de escombros de combustible (prueba de nov. de 2024). El 22 de junio de 2026 comenzó la remoción a gran escala de ~1,200 toneladas de escombros del piso superior del edificio del reactor de la Unidad 1, requisito previo para el acceso final a la piscina de combustible gastado. TEPCO también comenzó el 2 de junio de 2026 a trasladar los 615 ensamblajes de combustible gastado de la piscina de la Unidad 2 (por separado de la extracción de escombros de combustible). La Unidad 3 requiere de 12 a 15 años de preparación antes del trabajo a gran escala con escombros. Un informe de Asahi Shimbun del 25 de julio de 2026 halló que los residuos radiactivos de todo el sitio podrían llegar a 5.6 millones de m³ (frente a la estimación de TEPCO de 800,000 m³) sin medidas de reducción de volumen, y que una planta de fundición de metales prevista se ha retrasado 3 años hasta los años fiscales 2032–2034.",
+    "trend": "stable",
+    "lastUpdated": "2026-08-10"
+  },
+  {
+    "id": "disaster-related-deaths",
+    "label": "Muertes relacionadas con el desastre (prefectura de Fukushima)",
+    "value": "2,337",
+    "color": "red",
+    "source": "Fukushima Prefectural Government (as of 2024)",
+    "contested": false,
+    "deltaNote": "Muertes causadas por el estrés de la evacuación, la atención médica inadecuada y el suicidio; superan las muertes directas por tsunami/terremoto en Fukushima. No se han confirmado muertes directas por radiación.",
+    "trend": "stable",
+    "lastUpdated": "2026-05-16"
+  },
+  {
+    "id": "japan-reactors-operating",
+    "label": "Reactores nucleares en operación en Japón",
+    "value": "15 of 32",
+    "color": "green",
+    "source": "NRA / Japan Times (as of April 2026)",
+    "contested": false,
+    "delta": "↑ TEPCO's Kashiwazaki-Kariwa Unit 6 began commercial operations April 16, 2026 — first TEPCO commercial nuclear power since 2011",
+    "deltaNote": "Japón se propone que la energía nuclear aporte ~20% de la electricidad para el año fiscal 2040, lo que requiere ~30 reactores en línea",
+    "trend": "up",
+    "lastUpdated": "2026-05-16"
+  }
+]

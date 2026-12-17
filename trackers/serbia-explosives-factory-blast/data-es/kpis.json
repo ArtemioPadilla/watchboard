@@ -1,0 +1,43 @@
+[
+  {
+    "id": "days-since-impact",
+    "dayCounter": {
+      "from": "startDate"
+    },
+    "label": "Día de respuesta",
+    "value": "1",
+    "color": "amber",
+    "source": "Since Dec 12, 2026",
+    "contested": false
+  },
+  {
+    "id": "deaths",
+    "label": "Muertes",
+    "value": "At least 14",
+    "color": "red",
+    "source": "Al Jazeera, Dec 13 (AP: 13)",
+    "contested": false,
+    "lastUpdated": "2026-12-16",
+    "delta": "+3 since Dec 12",
+    "deltaDetail": {
+      "value": 3,
+      "direction": "up",
+      "period": "since Dec 12"
+    }
+  },
+  {
+    "id": "injured",
+    "label": "Heridos",
+    "value": "1,727",
+    "color": "red",
+    "source": "Health Minister Loncar via Al Jazeera, Dec 13",
+    "contested": true,
+    "contestNote": "La explicación de Al Jazeera habla de más de 1,700; los primeros reportes decían unos 700.",
+    "lastUpdated": "2026-12-16",
+    "deltaDetail": {
+      "value": 127,
+      "direction": "up",
+      "period": "since Dec 12"
+    }
+  }
+]

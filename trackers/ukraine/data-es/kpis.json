@@ -34,31 +34,36 @@
   {
     "id": "russian-military-casualties",
     "label": "Bajas militares rusas estimadas (muertos + heridos)",
-    "value": "~1,678,639",
+    "value": "~1,686,822",
     "color": "amber",
-    "source": "Ukrainian General Staff via mod.gov.ua (as of Dec 10, 2026)",
+    "source": "Ukrainian General Staff via mod.gov.ua (as of Dec 14, 2026)",
     "contested": true,
-    "contestNote": "El Ministerio de Defensa ruso no publica cifras; estimaciones independientes rusas sugieren entre 100,000 y 200,000 muertos; las cifras del Reino Unido y Ucrania son más altas. Estado Mayor ucraniano: ~1,678,639 al 10 de dic de 2026 (+2,274 en esas 24 h). Zelenski (11 ago): Rusia sufrió ~225,500 bajas solo en 2026 (131,000 muertos, 93,000 heridos) frente a solo ~221,000 reclutados — las bajas ya superan al reclutamiento, lo que alimenta las evaluaciones de una próxima oleada de movilización. Kyiv Independent: julio de 2026 fue el mes de mayores bajas de Rusia en el año (más de 42,000). La investigación independiente de Mediazona/Meduza confirmó más de 352,000 hombres rusos de 18 a 59 años muertos según registros públicos — considerado un subregistro significativo. MIVD de Países Bajos (abril de 2026): ~1.2 millones de bajas rusas permanentes, más de 500,000 muertos.",
-    "delta": "+2,274 in latest 24h (Dec 10, 2026)",
+    "contestNote": "El Ministerio de Defensa ruso no publica cifras; estimaciones rusas independientes sugieren entre 100,000 y 200,000 muertos; las cifras del Reino Unido y Ucrania son más altas. Estado Mayor ucraniano: ~1,686,822 al 14 de diciembre de 2026 (+2,711 en esas 24 h). Zelensky (11 de agosto): Rusia sufrió unas 225,500 bajas solo en 2026 (131,000 muertos, 93,000 heridos) frente a apenas unos 221,000 reclutados; las pérdidas ya superan al reclutamiento, lo que alimenta las evaluaciones de una próxima ola de movilización. Kyiv Independent: julio de 2026 fue el mes con más bajas rusas del año (más de 42,000). La investigación independiente de Mediazona/Meduza confirmó más de 352,000 hombres rusos de 18 a 59 años muertos según registros públicos, cifra que se considera un subregistro significativo. MIVD de los Países Bajos (abril de 2026): ~1.2 millones de pérdidas rusas permanentes, más de 500,000 muertos.",
+    "delta": "+2,711 in latest 24h (Dec 14, 2026)",
     "deltaDetail": {
-      "value": 2274,
+      "value": 2711,
       "direction": "up",
       "period": "24h"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-12"
+    "lastUpdated": "2026-12-16"
   },
   {
     "id": "ukrainian-civilian-deaths",
     "label": "Muertes civiles ucranianas confirmadas (ONU)",
-    "value": "16,874",
+    "value": "17,994",
     "color": "red",
-    "source": "UN Human Rights Monitoring Mission Ukraine (as of Aug 14, 2026)",
+    "source": "UN Human Rights Monitoring Mission via Ukrainska Pravda, Nov 17, 2026 (as of Oct 31, 2026)",
     "contested": true,
-    "contestNote": "La cifra de la ONU de 16,874 muertos (820 niños) y 51,273 heridos (3,126 niños) desde el 24 de feb de 2022 representa bajas confirmadas y documentadas; analistas independientes estiman un saldo real significativamente mayor. Julio de 2026 fue el mes más mortífero para los civiles ucranianos desde las primeras semanas de la invasión — 437 muertos, 2,610 heridos, 70% más interanual.",
-    "delta": "+4,874 since April 2026 estimate",
+    "contestNote": "La cifra de la ONU de 17,994 muertos y 57,854 heridos desde el 24 de febrero de 2022 representa bajas confirmadas y documentadas; se estima que el balance real es considerablemente mayor. Enero–octubre de 2026: 2,957 muertos, 17,218 heridos, 63% más que en el mismo periodo de 2025. Julio de 2026 fue el mes más letal (448 muertos, cifra revisada).",
+    "delta": "+1,120 since Aug 14, 2026 figure",
     "trend": "up",
-    "lastUpdated": "2026-08-14"
+    "lastUpdated": "2026-12-16",
+    "deltaDetail": {
+      "value": 1120,
+      "direction": "up",
+      "period": "since 2026-08-14"
+    }
   },
   {
     "id": "ukrainians-displaced",

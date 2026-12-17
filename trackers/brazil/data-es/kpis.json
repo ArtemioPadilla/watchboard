@@ -1,0 +1,103 @@
+[
+  {
+    "id": "population-2024",
+    "label": "Población",
+    "value": "216.4 million",
+    "color": "blue",
+    "source": "IBGE (2024 estimate)",
+    "contested": false,
+    "delta": "+0.7%/yr",
+    "deltaNote": "La tasa de crecimiento anual disminuye; urbanización de 87%",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "gdp-2024",
+    "label": "PIB (nominal)",
+    "value": "$2.18 trillion",
+    "color": "green",
+    "source": "Banco Central do Brasil / World Bank (2024)",
+    "contested": false,
+    "delta": "+3.4%",
+    "deltaNote": "Crecimiento del PIB real en 2024: el más fuerte de América Latina",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "gini-2024",
+    "label": "Coeficiente de Gini",
+    "value": "50.3",
+    "color": "amber",
+    "source": "IBGE — PNAD Contínua (2024)",
+    "contested": true,
+    "contestNote": "Mejoró desde 53.4 (2021), pero Brasil sigue entre las grandes economías más desiguales del mundo",
+    "delta": "-1.2 pts",
+    "deltaNote": "En descenso desde el máximo de la era Bolsonaro; se atribuye a las políticas sociales de Lula",
+    "trend": "down",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "unemployment-2026",
+    "label": "Tasa de desempleo",
+    "value": "5.3%",
+    "color": "green",
+    "source": "IBGE — PNAD Contínua (quarter ended July 2026)",
+    "contested": false,
+    "delta": "-0.1 pts",
+    "deltaNote": "Baja desde 5.4%; otra lectura trimestral mínima récord de la PNAD Contínua",
+    "deltaDetail": { "value": -0.1, "direction": "down", "period": "since Jun 2026" },
+    "trend": "down",
+    "lastUpdated": "2026-08-27"
+  },
+  {
+    "id": "inflation-ipca-2024",
+    "label": "Inflación (IPCA)",
+    "value": "4.47%",
+    "color": "amber",
+    "source": "IBGE — IPCA-15 preview (12-month, September 2026)",
+    "contested": false,
+    "delta": "-0.05 pts",
+    "deltaNote": "El adelanto del IPCA-15 se enfría aún más a 4.47% en 12 meses (desde 4.52% en julio); sigue por encima del techo de la meta del BC. La lectura mensual saltó 0.70% por un reajuste de tarifas eléctricas",
+    "deltaDetail": { "value": -0.05, "direction": "down", "period": "since Jul 2026" },
+    "trend": "down",
+    "lastUpdated": "2026-09-25"
+  },
+  {
+    "id": "amazon-deforestation-2024",
+    "label": "Alertas de deforestación en la Amazonía (mínimo de 13 años)",
+    "value": "2,874 km²",
+    "color": "green",
+    "source": "INPE — Sistema DETER (Aug 2025–Jul 2026 monitoring year)",
+    "contested": false,
+    "delta": "-36%",
+    "deltaNote": "Total de alertas de deforestación más bajo desde que DETER comenzó en 2015; el más bajo en general desde 2012/13",
+    "trend": "down",
+    "lastUpdated": "2026-08-10"
+  },
+  {
+    "id": "jan8-convictions",
+    "label": "Participantes del 8 de enero condenados",
+    "value": "310+",
+    "color": "red",
+    "source": "STF — Ações Penais 8 de Janeiro (2024)",
+    "contested": true,
+    "contestNote": "Los aliados de Bolsonaro afirman que las sentencias son excesivas; los grupos de derechos humanos dicen que el proceso fue justo",
+    "delta": "+310",
+    "deltaNote": "De más de 1,430 detenidos; penas promedio de 15 a 17 años",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "bolsa-familia-beneficiaries",
+    "label": "Beneficiarios de Bolsa Família",
+    "value": "21.1 million families",
+    "color": "blue",
+    "source": "Ministério do Desenvolvimento e Assistência Social (2024)",
+    "contested": true,
+    "contestNote": "Los críticos dicen que el programa ampliado genera dependencia; los defensores citan evidencia de reducción de la pobreza",
+    "delta": "+65%",
+    "deltaNote": "Aumentó desde 12.9 millones de familias (2022) tras la ampliación de la cobertura por Lula",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  }
+]

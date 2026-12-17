@@ -1,0 +1,90 @@
+[
+  {
+    "id": "nepal-dead",
+    "label": "Muertos (Nepal)",
+    "value": "1,456",
+    "color": "red",
+    "source": "Nepal Police via nepaldisasterupdatelive, 14 Oct",
+    "contested": true,
+    "lastUpdated": "2026-10-16T17:57:37.000Z",
+    "contestNote": "El cuadro informativo da más de 1,497 en conjunto; el Gabinete del 7 de oct. enumeró 1,455.",
+    "delta": "+451 since 1 Sep (1,003)",
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "since 7 Oct"
+    }
+  },
+  {
+    "id": "nepal-missing",
+    "label": "Desaparecidos (Nepal)",
+    "value": "5,132",
+    "color": "amber",
+    "source": "Nepal Police via nepaldisasterupdatelive, 14 Oct",
+    "contested": true,
+    "lastUpdated": "2026-10-16T17:57:37.000Z",
+    "contestNote": "El boletín policial del 30 de sept. dio 4,718; las tablas dan 6,145; ~1,000 nombres añadidos por contabilidad.",
+    "deltaDetail": {
+      "value": -153,
+      "direction": "down",
+      "period": "since 4 Oct"
+    }
+  },
+  {
+    "id": "nepal-injured",
+    "label": "Heridos (Nepal)",
+    "value": "9,287",
+    "color": "amber",
+    "source": "Wikipedia compilation, 4 Oct",
+    "contested": false,
+    "lastUpdated": "2026-10-15T00:00:00Z"
+  },
+  {
+    "id": "tibet-toll",
+    "label": "Tíbet: muertos / desaparecidos",
+    "value": "43 / 519",
+    "color": "red",
+    "source": "Chinese official figures, 16 Sep",
+    "contested": true,
+    "lastUpdated": "2026-10-15T00:00:00Z",
+    "contestNote": "La International Campaign for Tibet afirma que las bajas tibetanas superan las cifras oficiales."
+  },
+  {
+    "id": "affected-population",
+    "label": "Personas afectadas",
+    "value": "~1.6 million",
+    "color": "blue",
+    "source": "NDRRMA, 2 Sep",
+    "contested": false,
+    "lastUpdated": "2026-10-15T00:00:00Z"
+  },
+  {
+    "id": "damage-total",
+    "label": "Daños (Nepal)",
+    "value": "NPR 277.8 bn (US$1.8 bn)",
+    "color": "red",
+    "source": "Nepal assessment via Wikipedia",
+    "contested": false,
+    "lastUpdated": "2026-10-15T00:00:00Z",
+    "delta": "Rebuild need NPR 723.67 bn"
+  },
+  {
+    "id": "hydropower-hit",
+    "label": "Hidroelectricidad interrumpida",
+    "value": "~430.7 MW",
+    "color": "amber",
+    "source": "Wikipedia compilation",
+    "contested": true,
+    "lastUpdated": "2026-10-15T00:00:00Z",
+    "contestNote": "Los primeros reportes hablaban de más de 12% de la capacidad nacional; después, 10.6% de la producción hidroeléctrica y solar."
+  },
+  {
+    "id": "rescued",
+    "label": "Personas rescatadas",
+    "value": "13,795",
+    "color": "green",
+    "source": "Nepal authorities, 26 Sep",
+    "contested": false,
+    "lastUpdated": "2026-10-15T00:00:00Z"
+  }
+]

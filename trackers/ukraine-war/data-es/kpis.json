@@ -2,21 +2,25 @@
   {
     "id": "russian-casualties",
     "label": "Bajas militares rusas",
-    "value": "~1.526M+",
+    "value": "~1.684M",
     "color": "red",
-    "source": "Ukrainian General Staff / CSIS / BBC-Mediazona estimate (Sep 25, 2026)",
+    "source": "Ukrainian General Staff via mod.gov.ua (Dec 13, 2026)",
     "contested": true,
-    "contestNote": "Rusia nunca ha publicado cifras oficiales de bajas. El Estado Mayor ucraniano informó de unas 1,525,570 bajas de personal totales al 25 de septiembre de 2026 (día 1,675), incluidos ~1,590 soldados muertos o heridos en las 24 horas previas. Meduza/Mediazona confirmó por nombre más de 239,354 soldados rusos muertos. The Economist (17 may): 1.1-1.5 M entre muertos y heridos. MIVD de Países Bajos (abr 2026): 1.2 M de pérdidas permanentes, más de 500,000 muertos.",
-    "delta": "+~1,590/day (Sep 24-25)",
-    "deltaNote": "Rusia atacó Kyiv con misiles balísticos y drones el 24 de sep (2 muertos, 8 heridos; dañados una maternidad y una iglesia histórica de 1906), y volvió a atacar Kyiv durante la noche del 25 de sep con una andanada masiva de drones que mató a 7 (incluidos 2 niños) e hirió a 59 en seis distritos, además de Brovary y Lutsk. Ucrania atacó la refinería de Lukoil en Perm (~1,450 km dentro de Rusia), la planta de electrónica de defensa Iskra en Uliánovsk y la planta de caucho y propelentes Voronezhsintezkauchuk en Vorónezh (25 sep); drones rusos también alcanzaron un centro médico de Zaporiyia (25 sep).",
-    "deltaDetail": { "value": 1590, "direction": "up", "period": "24h" },
+    "contestNote": "Rusia nunca ha publicado cifras oficiales de bajas. El Estado Mayor ucraniano reportó unas 1,684,111 bajas totales de personal ruso al 13 de diciembre de 2026 (+1,552 en el último reporte diario). El ISW señala que las bajas rusas mensuales superan las 40,000 cada mes desde julio de 2026. Estimaciones anteriores: Meduza/Mediazona, 239,354+ muertos confirmados por nombre (2026); The Economist (mayo de 2026), 1.1-1.5 millones de muertos y heridos; MIVD de los Países Bajos (abril de 2026), 1.2 millones de pérdidas permanentes.",
+    "delta": "+1,552 (Dec 13 daily report)",
+    "deltaNote": "El total acumulado pasó de unos 1,525,570 (25 de septiembre) a unos 1,684,111 (13 de diciembre), según el Estado Mayor.",
+    "deltaDetail": {
+      "value": 1552,
+      "direction": "up",
+      "period": "24h"
+    },
     "trend": "up",
-    "lastUpdated": "2026-09-25T19:20:00.000Z"
+    "lastUpdated": "2026-12-16"
   },
   {
     "id": "ukrainian-casualties",
     "label": "Bajas militares ucranianas",
-    "value": "~500\u2013600K",
+    "value": "~500–600K",
     "color": "amber",
     "source": "CSIS estimate (Jan 2026)",
     "contested": true,
@@ -40,7 +44,7 @@
   {
     "id": "territory-occupied",
     "label": "Territorio ucraniano bajo control ruso",
-    "value": "19.26% (116,250 km\u00b2)",
+    "value": "19.26% (116,250 km²)",
     "color": "red",
     "source": "ISW / Ukrainian MoD (Mar 2026)",
     "contested": true,
@@ -73,13 +77,19 @@
   },
   {
     "id": "war-day-count",
-    "dayCounter": { "from": "startDate" },
+    "dayCounter": {
+      "from": "startDate"
+    },
     "label": "Días de invasión a gran escala",
     "value": "1,675",
     "color": "amber",
     "source": "Since Feb 24, 2022",
     "contested": false,
-    "deltaDetail": { "value": 2, "direction": "up", "period": "48h" },
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "48h"
+    },
     "trend": "up",
     "lastUpdated": "2026-09-25T19:20:00.000Z"
   },

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "adiz-incursions-2022",
+    "label": "Incursiones en la ADIZ (2022)",
+    "value": "1,737",
+    "color": "red",
+    "source": "CSIS ChinaPower Project",
+    "contested": false,
+    "delta": "+79%",
+    "deltaNote": "Interanual desde 2021",
+    "trend": "up",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "median-line-days-2024",
+    "label": "Días de cruce de la línea media (2024)",
+    "value": "313",
+    "color": "red",
+    "source": "Global Taiwan Institute / Taiwan MND",
+    "contested": false,
+    "contestNote": "La RPC rechaza el concepto de línea media",
+    "delta": "+42 days",
+    "deltaNote": "frente a 271 días en 2023",
+    "trend": "up",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "pla-sorties-2024",
+    "label": "Salidas de aeronaves del EPL (2024)",
+    "value": "3,070",
+    "color": "red",
+    "source": "Taiwan Ministry of National Defense",
+    "contested": true,
+    "contestNote": "La RPC no publica datos de salidas; las cifras del Ministerio de Defensa de Taiwán no han sido verificadas por el EPL",
+    "trend": "up",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "taiwan-defense-budget-2026",
+    "label": "Presupuesto de defensa de Taiwán 2026",
+    "value": "~$31B USD",
+    "color": "amber",
+    "source": "Taiwan MND / Lai Administration",
+    "contested": false,
+    "delta": "+3.3% GDP",
+    "deltaNote": "Se debate un presupuesto suplementario especial de 1.25 billones de nuevos dólares taiwaneses; meta de 5% del PIB para 2030",
+    "trend": "up",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "tsmc-foundry-share",
+    "label": "Participación de TSMC en la fundición global",
+    "value": "~72%",
+    "color": "green",
+    "source": "Focus Taiwan / TSMC Q2 2025",
+    "contested": false,
+    "contestNote": "92% de los chips de lógica avanzada (<7 nm)",
+    "delta": "+1.8%",
+    "deltaNote": "frente a 70.2% en el 2T de 2025",
+    "trend": "up",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "us-arms-sales-total",
+    "label": "Ventas de armas de EE. UU. a Taiwán (acumuladas)",
+    "value": "$39B+",
+    "color": "blue",
+    "source": "US Congress / DSCA notifications",
+    "contested": false,
+    "delta": "+$11.2B",
+    "deltaNote": "Paquete de Trump de diciembre de 2025; funcionarios de EE. UU. confirman que el conflicto con Irán no ha retrasado los envíos",
+    "trend": "up",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "pla-warships-joint-sword-2024a",
+    "label": "Buques de guerra del EPL desplegados (máximo — mayo de 2024)",
+    "value": "46",
+    "color": "red",
+    "source": "Taiwan MND / Joint Sword-2024A",
+    "contested": true,
+    "contestNote": "Las cifras de la RPC difieren; el conteo del Ministerio de Defensa de Taiwán incluye a la guardia costera",
+    "trend": "up",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "ballistic-missiles-aug2022",
+    "label": "Misiles balísticos disparados (agosto de 2022)",
+    "value": "11",
+    "color": "red",
+    "source": "US DoD / Taiwan MND",
+    "contested": false,
+    "contestNote": "2 veces más que en la Tercera Crisis del Estrecho de Taiwán de 1995-96",
+    "trend": "stable",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "pla-resumption-jul2026",
+    "label": "Actividad del EPL (25 de sep. de 2026) — Las salidas bajan a 2 mientras Xi deja Washington tras una visita de 3 días",
+    "value": "2 sorties, 1 crossing, 6 PLAN + 5 official ships (Sep 25)",
+    "color": "red",
+    "source": "Taiwan MND / GlobalSecurity.org — September 25, 2026",
+    "contested": false,
+    "contestNote": "El número de salidas fluctuó entre 1 y 29 al día desde que concluyó Han Kuang 42 el 14 de agosto. La actividad subió durante cinco días seguidos hasta el simulacro de fuego real en la base de Jioupeng (16-18 de sep.) y luego disminuyó: 19 de sep.: 20 (13 cruzaron) -> 20 de sep.: 5 (5 cruzaron) -> 21 de sep.: 4 (3 cruzaron) -> 22 de sep.: 4 (4 cruzaron, todas) -> 23 de sep.: 10 (9 cruzaron, la cifra más alta desde el 18 de sep.) -> 24 de sep.: 10 (5 cruzaron) -> 25 de sep.: 2 (1 cruzó) — el número de salidas cayó bruscamente cuando Xi Jinping concluyó su visita de Estado de tres días a Washington y partió. Las cifras del Ministerio de Defensa de Taiwán no han sido verificadas por el EPL, que no publica datos de salidas.",
+    "delta": "Sep 23: 10 (9 crossing, highest since Sep 18) → Sep 24: 10 (5 crossing) → Sep 25: 2 (1 crossing)",
+    "deltaNote": "El número de salidas se mantuvo en 10 por segundo día el 24 de sep., mientras Xi y Trump sostenían conversaciones formales, y luego cayó bruscamente a 2 el 25 de sep. cuando Xi dejó Washington; la secuencia completa de la ventana está en map-lines.json.",
+    "trend": "down",
+    "lastUpdated": "2026-09-25T19:22:52.880Z",
+    "deltaDetail": {
+      "value": -8,
+      "direction": "down",
+      "period": "since Sep 23"
+    }
+  },
+  {
+    "id": "taiwan-defense-budget-2027",
+    "label": "Presupuesto de defensa de Taiwán 2027 — Aprobado por el Gabinete el 20 de agosto de 2026, por primera vez por encima del billón de nuevos dólares taiwaneses",
+    "value": "NT$1.1225T (~$35B USD)",
+    "color": "amber",
+    "source": "Executive Yuan / Taipei Times / Aviation Week — August 20, 2026",
+    "contested": false,
+    "contestNote": "La cifra usa el método contable de la OTAN (incluye gasto del Consejo de Asuntos de Veteranos y de la Guardia Costera); +18% frente a 949.5 mil millones de nuevos dólares taiwaneses en 2026",
+    "delta": "+18% YoY",
+    "deltaNote": "Anunciado por el presidente Lai el 17 de agosto y aprobado formalmente por el Gabinete el 20 de agosto; 3.93% del PIB (proyección 2026) o 3.01% (proyección 2027); pasa al Yuan Legislativo para su revisión a finales de agosto. Parte del impulso de Lai hacia el 5% del PIB para 2030.",
+    "trend": "up",
+    "lastUpdated": "2026-08-20T00:00:00.000Z"
+  },
+  {
+    "id": "us-intel-2027-invasion-assessment",
+    "label": "Evaluación de inteligencia de EE. UU. sobre una invasión en 2027",
+    "value": "No imminent plan",
+    "color": "amber",
+    "source": "US Intelligence Community Annual Threat Report 2026",
+    "contested": true,
+    "contestNote": "Evalúa que China busca el control «sin fuerza» en el corto plazo; no evalúa un riesgo nulo. Se sigue esperando el hito de capacidad del EPL en 2027.",
+    "trend": "stable",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "taiwan-drone-budget-legislative-outcome-aug2026",
+    "label": "Presupuesto de adquisición de drones — El Gabinete refrendaría, según reportes, el plan de 240 mil millones de nuevos dólares taiwaneses de la oposición y lo financiaría con un presupuesto suplementario (29 de agosto de 2026)",
+    "value": "NT$240B / 6yr (NT$40B/yr)",
+    "color": "amber",
+    "source": "Legislative Yuan / Taipei Times — August 27-29, 2026",
+    "contested": true,
+    "contestNote": "El ministro de Defensa, Wellington Koo, dice que el tope anual de 40 mil millones de nuevos dólares taiwaneses es insuficiente (solo el Ministerio de Defensa planeaba 42.1 mil millones para el próximo año); por separado, el Ministerio de Asuntos Económicos advirtió el 29 de agosto que la estructura del comité de supervisión del proyecto de la oposición podría causar un estancamiento político. La decisión del Gabinete de refrendarlo, según reportes, se apoya en una sola nota del Taipei Times con fuente anónima, aún no confirmada oficialmente.",
+    "delta": "vs. NT$210B / 210,000-drone special budget sought by the Cabinet",
+    "deltaNote": "La mayoría opositora KMT/TPP aprobó su propio proyecto para financiar drones mediante el presupuesto anual ordinario (27 de agosto); el Gabinete lo refrendaría, según reportes, e incorporaría el financiamiento al presupuesto suplementario de este año en lugar de impulsar su propia asignación especial (29 de agosto)",
+    "trend": "stable",
+    "lastUpdated": "2026-08-29T00:00:00.000Z"
+  }
+]

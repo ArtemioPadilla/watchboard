@@ -104,32 +104,37 @@
   },
   {
     "id": "unemployment-rate-2025",
-    "label": "Tasa de desempleo de EE. UU. (ago 2026 — nóminas se disparan 162 mil, el triple de lo previsto)",
-    "value": "4.1%",
+    "label": "Tasa de desempleo en EE. UU. (nov. de 2026 — nóminas -6 mil)",
+    "value": "4.0%",
     "color": "amber",
-    "source": "Bureau of Labor Statistics / CNBC",
+    "source": "Bureau of Labor Statistics / Fox Business, Dec 4 2026",
     "contested": false,
-    "delta": "+162,000 jobs in Aug 2026",
-    "deltaNote": "Informe de nóminas no agrícolas de agosto de 2026 (publicado el 4 de sep de 2026 por la BLS): las nóminas saltaron 162,000, casi el triple del pronóstico de consenso de ~56 mil; el desempleo se mantuvo en 4.1%. Junio se revisó al alza en 11,000 a +31,000 y julio al alza en 44,000 a +21,000 — una revisión al alza combinada de +55,000 que revierte la lectura negativa de julio. Bares y restaurantes lideraron las ganancias de empleo; cayeron los empleos del sector de información, posiblemente por un freno a la contratación impulsado por la IA. Trump lo llamó un \"gran dato de empleo\" en Truth Social e instó a la Fed a recortar tasas en lugar de subirlas.",
-    "trend": "stable",
-    "lastUpdated": "2026-09-04T00:00:00.000Z"
+    "delta": "-6,000 jobs in Nov 2026",
+    "deltaNote": "Las nóminas de noviembre cayeron 6,000 frente a unos 90 mil esperados; la tasa bajó a 4.0% desde 4.1% al descender la participación a 61.8%. Las cifras de septiembre y octubre se revisaron a la baja en 78,000 en conjunto.",
+    "trend": "down",
+    "lastUpdated": "2026-12-14",
+    "deltaDetail": {
+      "value": -0.1,
+      "direction": "down",
+      "period": "since Oct"
+    }
   },
   {
     "id": "trump-approval-rating",
-    "label": "Aprobación de Trump (23 sep 2026 — mínimo de su carrera de 32% en Reuters/Ipsos; Verasight/Morris 33%, demócratas +10 en boleta genérica)",
-    "value": "~32-33% approve / ~58-63% disapprove (mid-Sep polls)",
+    "label": "Aprobación de Trump (7 de dic. de 2026 — Reuters/Ipsos 32%)",
+    "value": "32% approve (Reuters/Ipsos, Dec 7)",
     "color": "red",
-    "source": "Reuters/Ipsos / Verasight (G. Elliott Morris) / Silver Bulletin / FiftyPlusOne aggregate / CBS News/YouGov / Quinnipiac",
+    "source": "Reuters/Ipsos via Korea Times, Dec 8 2026",
     "contested": true,
     "contestNote": "Una encuesta de Reuters/Ipsos publicada el 21 de sep de 2026 situó la aprobación de Trump en un mínimo de su carrera de 32% por el peso del alto costo de vida entre los votantes. Una encuesta de Verasight publicada el 23 de sep por G. Elliott Morris encontró una aprobación de 33% (mínimo histórico en esa serie), con republicanos desencantados con la economía y demócratas con 10 puntos de ventaja en la boleta genérica de la Cámara entre votantes probables. El agregado Silver Bulletin de Nate Silver tenía una aprobación de 37.8% / desaprobación de 58.4% (neto -20.6) al 15 de sep; el agregado ponderado aparte de FiftyPlusOne situó la aprobación en 36.0% / desaprobación 60.4% al 14 de sep. Una encuesta de CBS News/YouGov (13 sep) situó la aprobación en 39%/61%; una encuesta de Focaldata/Financial Times halló un mínimo del segundo mandato de 32% durante el fin de semana del Día del Trabajo. Una encuesta de Fox News realizada del 11 al 14 de sep halló que 63% de los votantes — incluido un cuarto de los republicanos — dice que el gobierno ha empeorado la economía.",
-    "delta": "-4 to -5pp on individual polls since Sep 15 aggregate; new career-low readings Sep 21 and Sep 23",
+    "delta": "Flat at 32% across five polls since late Oct",
     "deltaDetail": {
-      "value": -5,
-      "direction": "down",
-      "period": "since Sep 15"
+      "value": 0,
+      "direction": "flat",
+      "period": "since late Oct"
     },
     "trend": "down",
-    "lastUpdated": "2026-09-23T00:00:00.000Z",
+    "lastUpdated": "2026-12-14",
     "deltaNote": "Dos encuestadoras distintas (Reuters/Ipsos el 21 de sep, Verasight el 23 de sep) situaron la aprobación en nuevos mínimos de su carrera o récord de 32-33% en la misma semana en que Trump habló ante la ONU y lanzó Trump TV en medio de la disputa por la prohibición a la prensa; los agregados aún no alcanzan del todo los mínimos de las encuestas individuales."
   },
   {

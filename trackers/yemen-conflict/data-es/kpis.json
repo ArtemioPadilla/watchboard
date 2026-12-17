@@ -52,9 +52,9 @@
     "color": "amber",
     "source": "UN OCHA — Yemen Humanitarian Needs and Response Plan 2026",
     "contested": false,
-    "deltaNote": "Incluye 5.2 M de desplazados internos, 329,000 migrantes y 63,000 refugiados/solicitantes de asilo. El llamamiento de 2026 apenas está financiado al 20%.",
+    "deltaNote": "Incluye 5.2 millones de desplazados internos, 329,000 migrantes y 63,000 refugiados/solicitantes de asilo. El llamamiento de 2026 está financiado en un 23.5% (508.1 millones de dólares de 2,160 millones al 6 de diciembre, según OCHA vía Al Jazeera).",
     "trend": "up",
-    "lastUpdated": "2026-08-13T00:00:00.000Z"
+    "lastUpdated": "2026-12-16"
   },
   {
     "id": "brent-crude-price",
@@ -98,13 +98,19 @@
   {
     "id": "yemen-food-insecurity",
     "label": "Yemeníes con inseguridad alimentaria",
-    "value": "18M+",
+    "value": "18.3M",
     "color": "amber",
-    "source": "UN High Commissioner for Human Rights (Volker Türk), Aug 17, 2026",
+    "source": "UN figure via Al Jazeera, Dec 12, 2026",
     "contested": false,
     "deltaNote": "Citada junto con una advertencia de que Yemen corre el riesgo de volver a un conflicto a gran escala; distinta de la cifra más amplia de más de 22 M para la necesidad humanitaria total.",
     "trend": "up",
-    "lastUpdated": "2026-08-17T00:00:00.000Z"
+    "lastUpdated": "2026-12-16",
+    "deltaDetail": {
+      "value": 0.3,
+      "direction": "up",
+      "period": "since Aug 17"
+    },
+    "delta": "+0.3M"
   },
   {
     "id": "yemeni-govt-operations-24h",
@@ -164,17 +170,17 @@
   {
     "id": "yemen-displaced-since-sep1",
     "label": "Desplazados por la reanudación de los combates desde agosto",
-    "value": "340,000+",
+    "value": "378,000+",
     "color": "amber",
-    "source": "Al Jazeera / IOM (Nov 15, 2026)",
+    "source": "UNICEF Yemen flash update (Sep 3–Nov 29, 2026); The National, Nov 26, 2026",
     "contested": false,
-    "deltaNote": "Cifra de la OIM del desplazamiento desde agosto; el conteo anterior de más de 86,000 abarcaba desde el 1 de sep y los combates en Taiz y la costa occidental.",
+    "deltaNote": "UNICEF cuenta unas 378,000 personas (63,000 hogares) desplazadas del 3 de septiembre al 29 de noviembre, el 87% alojadas en Taiz, Lahj y Adén; la OIM había dado antes más de 340,000 desde agosto. Los periodos difieren, por lo que los totales no son estrictamente comparables.",
     "trend": "up",
-    "lastUpdated": "2026-11-17T22:10:44.000Z",
+    "lastUpdated": "2026-12-16",
     "deltaDetail": {
-      "value": 254000,
+      "value": 38000,
       "direction": "up",
-      "period": "since Sep 14"
+      "period": "since Nov 15"
     }
   },
   {

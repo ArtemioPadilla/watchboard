@@ -1,0 +1,138 @@
+[
+  {
+    "id": "direct-deaths-official",
+    "label": "Muertes directas oficiales",
+    "value": "31",
+    "color": "red",
+    "source": "Soviet official count (1986); IAEA/WHO confirmed",
+    "contested": true,
+    "contestNote": "La cifra oficial soviética abarca solo las muertes por síndrome de radiación aguda en las semanas posteriores al accidente. Las estimaciones independientes van de 4,000 a 985,000 muertes por cáncer a largo plazo.",
+    "lastUpdated": "2026-03-17T00:00:00.000Z"
+  },
+  {
+    "id": "liquidators-deployed",
+    "label": "Liquidadores desplegados",
+    "value": "600,000+",
+    "color": "amber",
+    "source": "UNSCEAR 2008 Report; Soviet/Russian government records",
+    "contested": false,
+    "delta": "1986–1990",
+    "deltaNote": "Trabajadores de emergencia desplegados en operaciones de limpieza, descontaminación y construcción",
+    "lastUpdated": "2026-03-17T00:00:00.000Z"
+  },
+  {
+    "id": "people-evacuated",
+    "label": "Personas evacuadas y reasentadas",
+    "value": "350,000+",
+    "color": "amber",
+    "source": "UNSCEAR 2008; UN Chernobyl Forum 2005",
+    "contested": false,
+    "delta": "116,000 in 1986; 220,000 additional by 1990",
+    "deltaNote": "Incluye a residentes de Pripyat y de la zona de 30 km; después se ampliaron los reasentamientos desde áreas contaminadas de Bielorrusia, Ucrania y Rusia",
+    "lastUpdated": "2026-03-17T00:00:00.000Z"
+  },
+  {
+    "id": "exclusion-zone-size",
+    "label": "Superficie de la zona de exclusión",
+    "value": "2,600 km²",
+    "color": "blue",
+    "source": "Ukrainian government; State Agency of Ukraine on Exclusion Zone Management",
+    "contested": false,
+    "delta": "30 km radius",
+    "deltaNote": "La zona de exclusión de Chornobyl sigue siendo la mayor zona de exclusión por radiación del mundo",
+    "lastUpdated": "2026-03-17T00:00:00.000Z"
+  },
+  {
+    "id": "thyroid-cancer-children",
+    "label": "Casos de cáncer de tiroides infantil",
+    "value": "20,000+",
+    "color": "red",
+    "source": "UNSCEAR 2018; WHO; Journal of Thyroid Research",
+    "contested": false,
+    "delta": "~15 confirmed deaths",
+    "deltaNote": "Casos diagnosticados entre 1991 y 2015 en personas menores de 18 años al momento del accidente (Bielorrusia, Rusia, Ucrania); ~6,000 casos atribuidos a Chornobyl hasta 2005; el UNSCEAR de 2018 los revisó a más de 20,000 en todo el rango de edades; la mayoría son tratables con cirugía",
+    "trend": "stable",
+    "lastUpdated": "2026-03-17T00:00:00.000Z"
+  },
+  {
+    "id": "cancer-deaths-estimate-unscear",
+    "label": "Muertes estimadas por cáncer (UNSCEAR/OMS)",
+    "value": "~4,000",
+    "color": "red",
+    "source": "Chernobyl Forum 2005; UNSCEAR 2008",
+    "contested": true,
+    "contestNote": "Estimación conservadora del UNSCEAR/OMS para las poblaciones más expuestas. Greenpeace (2006) estima 985,000. El informe TORCH estima entre 30,000 y 60,000 en Europa.",
+    "trend": "stable",
+    "lastUpdated": "2026-03-17T00:00:00.000Z"
+  },
+  {
+    "id": "nsc-cost",
+    "label": "Costo del Nuevo Confinamiento Seguro",
+    "value": "€2.1 billion",
+    "color": "amber",
+    "source": "EBRD — New Safe Confinement Project Final Cost",
+    "contested": false,
+    "delta": "45+ donor countries",
+    "deltaNote": "El arco del Nuevo Confinamiento Seguro, terminado en 2016, es la mayor estructura móvil jamás construida",
+    "lastUpdated": "2026-03-17T00:00:00.000Z"
+  },
+  {
+    "id": "years-since-disaster",
+    "label": "Años desde la explosión",
+    "value": "40",
+    "color": "blue",
+    "source": "Reactor No. 4 exploded 26 April 1986 at 01:23 local time",
+    "contested": false,
+    "delta": "26 Apr 1986",
+    "deltaNote": "40 años desde el desastre. El Nuevo Confinamiento Seguro requiere aproximadamente 500 millones de euros en reparaciones de emergencia tras un ataque con drones rusos en febrero de 2025; la restauración total está prevista para 2030.",
+    "lastUpdated": "2026-05-16T14:23:47.391Z"
+  },
+  {
+    "id": "war-incidents-chernobyl-2026",
+    "label": "Incidentes relacionados con la guerra en el sitio de Chornobyl (2026)",
+    "value": "3",
+    "color": "red",
+    "source": "IAEA; World Nuclear News; Ukrainian State Emergency Service",
+    "contested": false,
+    "delta": "May–Jul 2026",
+    "deltaNote": "Incluye el incendio forestal provocado por un dron el 7 de mayo (1,100 ha), el ataque con dron del 7 de junio contra la instalación de almacenamiento de combustible gastado ISF-2, y el incendio forestal y tornado de fuego del 25 de junio al 14 de julio, todos atribuidos a la invasión rusa de Ucrania en curso. La radiación se mantuvo dentro de los límites normales en todos los incidentes.",
+    "trend": "up",
+    "lastUpdated": "2026-07-16T14:00:00.000Z"
+  },
+  {
+    "id": "decommissioning-program-budget-2036",
+    "label": "Presupuesto del programa de desmantelamiento (2026–2036)",
+    "value": "UAH 50.8B",
+    "color": "amber",
+    "source": "Ukrainian Cabinet of Ministers; Interfax-Ukraine, Aug 2026",
+    "contested": false,
+    "delta": "~$1.1B",
+    "deltaNote": "El proyecto de ley presentado a la Rada Suprema el 9 de agosto de 2026 extiende hasta 2036 el programa de desmantelamiento de Chornobyl y de transformación del «Refugio»: 45.6 mil millones de UAH del presupuesto interno más 5.2 mil millones de UAH en asistencia técnica internacional, incluidas nuevas tareas para reparar los daños al Nuevo Confinamiento Seguro causados por el ataque con drones de febrero de 2025.",
+    "trend": "up",
+    "lastUpdated": "2026-08-15T14:32:39.000Z"
+  },
+  {
+    "id": "exclusion-zone-defense-fortification",
+    "label": "Fortificación defensiva de la zona de exclusión",
+    "value": "Active",
+    "color": "amber",
+    "source": "Der Spiegel (via Censor.NET, UNN), Aug 2026",
+    "contested": false,
+    "delta": "~15 km from Belarus border",
+    "deltaNote": "Las fuerzas ucranianas han cavado trincheras, construido túneles defensivos de madera y tendido redes antidrones sobre los caminos en el extremo norte de la zona de exclusión, como protección ante un posible nuevo avance ruso desde Bielorrusia.",
+    "trend": "up",
+    "lastUpdated": "2026-08-15T14:32:39.000Z"
+  },
+  {
+    "id": "nsc-solar-cooling-power",
+    "label": "Fuente de energía para el enfriamiento del Reactor 4",
+    "value": "Solar (new, Sep 2026)",
+    "color": "blue",
+    "source": "UNDP; UN News, Sep 2026",
+    "contested": false,
+    "delta": "Opened Sep 9, 2026",
+    "deltaNote": "Una nueva planta de energía solar, construida con el apoyo de Lituania y Japón y la experiencia técnica del PNUD, suministra ahora electricidad a los sistemas de enfriamiento del Reactor n.º 4 del Nuevo Confinamiento Seguro, una protección frente a ataques a la red en otras zonas de Ucrania. El administrador del PNUD, Alexander De Croo, inauguró la planta e inspeccionó los daños del ataque con drones al NSC durante la misma visita.",
+    "trend": "up",
+    "lastUpdated": "2026-09-14T19:18:53.000Z"
+  }
+]

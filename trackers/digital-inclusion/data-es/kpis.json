@@ -1,0 +1,130 @@
+[
+  {
+    "id": "internet-penetration-global",
+    "label": "Penetración global de internet",
+    "value": "75%",
+    "color": "blue",
+    "source": "ITU Global Connectivity Report 2025",
+    "contested": false,
+    "delta": "+7.6 pp",
+    "deltaNote": "aumento interanual según el ITU GCR 2025; 6 mil millones de personas conectadas por primera vez",
+    "trend": "up",
+    "lastUpdated": "2026-04-21T14:35:22Z"
+  },
+  {
+    "id": "people-offline-count",
+    "label": "Personas aún sin conexión en el mundo",
+    "value": "2.2 billion",
+    "color": "red",
+    "source": "ITU Global Connectivity Report 2025",
+    "contested": true,
+    "contestNote": "La UIT estima 2.2 mil millones; las estimaciones van de 2.1 a 2.5 mil millones según las definiciones de «uso activo» frente a «acceso ocasional»; persisten las brechas rurales-urbanas y de ingresos",
+    "trend": "down",
+    "lastUpdated": "2026-04-21T14:35:22Z"
+  },
+  {
+    "id": "starlink-active-subscribers",
+    "label": "Suscriptores activos de Starlink",
+    "value": "13 million+",
+    "color": "blue",
+    "source": "SpaceX internal all-hands meeting (posted publicly on X), August 11, 2026",
+    "contested": false,
+    "delta": "+1M since June 4, 2026",
+    "deltaNote": "SpaceX reveló más de 13 millones de suscriptores de consumo durante una reunión interna entre Elon Musk y empleados, publicada en X el 11 de agosto de 2026, frente a los 12 millones confirmados el 4 de junio de 2026; SpaceX apunta a 25 millones a finales de 2026, mientras los satélites V3 multiplican por 10 el ancho de banda por satélite",
+    "trend": "up",
+    "lastUpdated": "2026-08-11T00:00:00Z"
+  },
+  {
+    "id": "mobile-broadband-coverage",
+    "label": "Cobertura móvil 4G+ (% de la población)",
+    "value": "96%",
+    "color": "green",
+    "source": "GSMA Intelligence / Huawei — Bridging the Divide: Enhancing Digital Literacy in the AI Era, September 10, 2026",
+    "contested": false,
+    "delta": "+1 pp",
+    "deltaNote": "El informe de la GSMA del 10 de septiembre de 2026 sitúa la cobertura de banda ancha móvil en 96% de la población mundial, pero halla que 3.1 mil millones de personas dentro de esa cobertura (38%) siguen sin conexión, lo que replantea la brecha como de alfabetización y uso, no de cobertura",
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Apr 2026"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-09-10T00:00:00Z"
+  },
+  {
+    "id": "gender-digital-gap",
+    "label": "Brecha digital de género (internet móvil, países de ingresos bajos y medios)",
+    "value": "7 pp",
+    "color": "amber",
+    "source": "GSMA Connected Women Report 2023",
+    "contested": false,
+    "delta": "-1 pp",
+    "deltaNote": "se reduce lentamente; las mujeres tienen 7% menos probabilidades que los hombres de usar internet móvil en los países de ingresos bajos y medios",
+    "trend": "down",
+    "lastUpdated": "2026-04-14T00:00:00Z"
+  },
+  {
+    "id": "school-connectivity-lmic",
+    "label": "Conectividad escolar en países de ingresos bajos y medios",
+    "value": "~40%",
+    "color": "red",
+    "source": "UNICEF / ITU Measuring Digital Development 2024",
+    "contested": true,
+    "contestNote": "Las definiciones varían: algunas estimaciones llegan a solo 23% al medir banda ancha con calidad real de aprendizaje",
+    "trend": "up",
+    "lastUpdated": "2026-04-14T00:00:00Z"
+  },
+  {
+    "id": "data-cost-1gb-lmic",
+    "label": "Costo de 1 GB de datos (% promedio del ingreso mensual, países de ingresos bajos y medios)",
+    "value": "1.8%",
+    "color": "amber",
+    "source": "Alliance for Affordable Internet (A4AI) Affordability Report 2024",
+    "contested": false,
+    "delta": "-0.3 pp",
+    "deltaNote": "mejora, pero la meta de asequibilidad de 2% de la UIT sigue sin cumplirse en más de 40 países",
+    "trend": "down",
+    "lastUpdated": "2026-04-14T00:00:00Z"
+  },
+  {
+    "id": "starlink-country-coverage",
+    "label": "Países con servicio activo de Starlink",
+    "value": "160+",
+    "color": "blue",
+    "source": "SpaceX Starlink milestone announcement / Space in Africa, August 2026",
+    "contested": false,
+    "delta": "+45 countries since early 2024",
+    "deltaNote": "Guinea Ecuatorial entró en servicio el 29 de agosto de 2026 como el 30.º mercado africano activo de Starlink, parte de un plan declarado para llegar a 16 mercados africanos más a finales de 2026; por separado, MTN Uganda se asoció con Starlink el 27 de agosto de 2026 para extender la conectividad satelital a clientes empresariales en zonas remotas. La entrada en Sudáfrica sigue estancada por las reglas de propiedad BEE, pese a la aclaración del marco de licencias de ICASA del 30 de junio",
+    "trend": "up",
+    "lastUpdated": "2026-09-02T00:00:00Z"
+  },
+  {
+    "id": "amazon-kuiper-satellites-deployed",
+    "label": "Satélites de Amazon Leo desplegados",
+    "value": "396+",
+    "color": "blue",
+    "source": "About Amazon — Project Kuiper Satellite & Rocket Launch Progress Updates (LA-08 mission, July 2, 2026)",
+    "contested": false,
+    "delta": "+21 since Jul 2",
+    "deltaNote": "El propio rastreador de misiones de Amazon enumera ahora 396 satélites en órbita tras el lanzamiento LA-08 en un Atlas V (2 de julio de 2026), la última misión Atlas V de la campaña; Amazon pasa al Vulcan Centaur de ULA para los siguientes lanzamientos, con la primera misión de Amazon Leo lanzada en un Vulcan (LV-01, 45 satélites) prevista para septiembre de 2026; la FCC eximió en junio de 2026 el plazo del 30 de julio de 2026 para completar la mitad de la constelación; beta empresarial activa con Verizon, AT&T, Vodafone y Vodacom",
+    "deltaDetail": {
+      "value": 21,
+      "direction": "up",
+      "period": "since Jul 2"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-09-10T00:00:00Z"
+  },
+  {
+    "id": "africa-mobile-usage-gap",
+    "label": "Brecha de uso de internet móvil en África",
+    "value": "906 million",
+    "color": "red",
+    "source": "GSMA / Partnership for Digital Access in Africa (PDAA) — Advancing Digital Connectivity in Africa roadmap, September 21, 2026",
+    "contested": false,
+    "delta": "~60% of continent's population",
+    "deltaNote": "La hoja de ruta de la GSMA y la PDAA del 21 de septiembre de 2026 (presentada en la Asamblea General de la ONU) calcula en unos 906 millones los africanos dentro de la cobertura de banda ancha móvil que no usan internet móvil, además de 122 millones (8%) que aún carecen de cobertura; la hoja de ruta se propone conectar a mil millones de africanos para 2030 migrando más de 600 millones de conexiones 2G/3G heredadas a 4G/5G, facilitando la asequibilidad de los dispositivos y cerrando las brechas de energía y habilidades",
+    "trend": "stable",
+    "lastUpdated": "2026-09-21T00:00:00Z"
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "id": "total-artemis-spend",
+    "label": "Inversión total en Artemis",
+    "value": "~$100B",
+    "color": "red",
+    "source": "NASA OIG / Jared Isaacman, Feb 2026",
+    "contested": true,
+    "contestNote": "La NASA no ha publicado una estimación integral del costo del ciclo de vida; la OIG señala la falta de plena transparencia",
+    "trend": "up",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "sls-cost-per-launch",
+    "label": "Costo del SLS por lanzamiento",
+    "value": "~$4.1B",
+    "color": "red",
+    "source": "NASA OIG Report IG-22-003",
+    "contested": true,
+    "contestNote": "La NASA no publica desgloses de costos por misión; la cifra se deriva de los totales del programa",
+    "trend": "up",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "artemis2-target-date",
+    "label": "Estado de la misión Artemis II",
+    "value": "MISSION COMPLETE",
+    "color": "green",
+    "source": "NASA / PBS NewsHour, Apr 11, 2026",
+    "contested": false,
+    "delta": "Artemis III hardware accelerating: RS-25 engine install into core stage began Aug 24; SRB stacking past halfway; Orion crew+service modules joined Jul 30; 4 Moon Base landers cleared test milestones Aug 4. Trump awarded Artemis II crew the Congressional Space Medal of Honor Aug 28 and signed an order creating a US Space Academy.",
+    "deltaNote": "La tripulación del Artemis II (Wiseman, Glover, Koch, Hansen) completó el reacondicionamiento posterior al vuelo en el JSC y recibió la Medalla de Honor Espacial del Congreso del presidente Trump en el Centro Espacial Johnson el 28 de agosto de 2026; menos de 30 personas han recibido el premio. En el mismo acto, Trump firmó una orden ejecutiva que crea la Academia Espacial de Estados Unidos, una nueva institución para formar personal de la Fuerza Espacial, la NASA y el sector espacial comercial, y da a una Comisión Presidencial (presidida por el administrador de la NASA) 120 días para recomendar su gobernanza, plan de estudios y sede permanente. La tripulación del Artemis III (Bresnik, Parmitano, Rubio, Douglas) fue anunciada el 9 de junio y se entrena para una prueba de encuentro/acoplamiento en órbita terrestre en 2027 con artículos de prueba del HLS Starship de SpaceX y Blue Moon de Blue Origin; la NASA seleccionó el 16 de julio terminales láser Starlink de SpaceX para Orion con el fin de transmitir video 4K de la misión. HARDWARE: Los técnicos comenzaron a instalar los cuatro motores RS-25 ya probados en vuelo (E2048, E2052, E2054, E2057) en la etapa central del SLS del Artemis III el 24 de agosto dentro del VAB; los módulos de tripulación y de servicio de Orion se unieron el 30 de julio en el edificio O&C del KSC, reutilizando más de 250 componentes del Artemis II. El apilado de segmentos de los SRB del SLS en el VAB superó la mitad a finales de agosto, ~4 meses antes de lo previsto; los conos de nariz aerodinámicos de los propulsores llegaron al VAB el 13 de agosto. NASASpaceFlight informó el 30 de agosto que cuatro etapas centrales del SLS están en producción simultánea, con hardware de la sección de motores del Artemis V avanzando ya por Michoud. BASE LUNAR: Blue Origin, Firefly, Intuitive Machines y Voyager Technologies superaron cada una hitos importantes de pruebas de módulos de aterrizaje al 4 de agosto, con el Griffin-1 de Voyager previsto para entregarse a finales de 2026. ARQUITECTURA: La NASA y Northrop Grumman dijeron el 6 de agosto que el módulo HALO del cancelado Gateway (~1,900 millones de dólares invertidos desde 2019) se reutilizará en tres misiones de demostración de infraestructura lunar (LID-1/2/3) que alimentan la Fase I de la Base Lunar; Canadá anunció el mismo día que redirigirá su inversión en Canadarm3 del Gateway a las operaciones en la superficie lunar de Artemis. REVÉS: Blue Origin dijo el 6 de agosto que la explosión del LC-36 del 28 de mayo se debió a un problema en la válvula principal de oxígeno del BE-4; el vuelo de carga inaugural del Blue Moon Mark 1, necesario para la entrega del rover de la Base Lunar I, se retrasó de finales del verano de 2026 al 1T de 2027. 14 de agosto: el administrador Isaacman dijo estar «extremadamente seguro» de que el Artemis III se lanzará en 2027, y detalló un orden de tres lanzamientos: primero New Glenn/Blue Moon Mk2, luego SLS/Orion y después Starship V3.",
+    "trend": "up",
+    "lastUpdated": "2026-08-28T11:00:00.000Z"
+  },
+  {
+    "id": "artemis-accords-signatories",
+    "label": "Signatarios de los Acuerdos Artemis",
+    "value": "70 Nations",
+    "color": "green",
+    "source": "NASA.gov / U.S. State Dept — Mauritius (70th, Jul 17, 2026); Serbia (69th, Jul 16, 2026); Paraguay (67th, May 7, 2026)",
+    "contested": false,
+    "trend": "up",
+    "delta": "+3 since May (Serbia + Mauritius, Jul 16–17)",
+    "deltaNote": "Mauricio firmó el 17 de julio como el 70.º signatario y la 7.ª nación africana en unirse, en una ceremonia en Ébène. Serbia firmó el 16 de julio como el 69.º signatario en la sede de la NASA en Washington, D. C., y citó sus vínculos históricos de ingeniería con el programa Apolo. Paraguay firmó el 7 de mayo como 67.º signatario.",
+    "lastUpdated": "2026-07-17T00:00:00.000Z"
+  },
+  {
+    "id": "spacex-hls-contract",
+    "label": "Valor del contrato HLS de SpaceX",
+    "value": "$2.89B",
+    "color": "blue",
+    "source": "NASA HLS Award, Apr 2021",
+    "contested": false,
+    "trend": "stable",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "blue-origin-hls-contract",
+    "label": "Valor del contrato HLS de Blue Origin",
+    "value": "$3.4B",
+    "color": "blue",
+    "source": "NASA SLD Award, May 2023",
+    "contested": false,
+    "trend": "stable",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "orion-distance-record",
+    "label": "Récord de distancia humana en el espacio profundo",
+    "value": "252,706 mi",
+    "color": "green",
+    "source": "NASA Artemis II Mission Data, Apr 6, 2026",
+    "contested": false,
+    "trend": "up",
+    "delta": "Surpassed Apollo 13 crewed record (248,655 mi) at 1:56 p.m. EDT Apr 6",
+    "deltaNote": "La tripulación del Artemis II, los humanos más lejanos de la Tierra en la historia (el Artemis I no tuvo tripulación y llegó a 268,563 mi)",
+    "lastUpdated": "2026-04-06T19:30:00Z"
+  },
+  {
+    "id": "artemis1-mission-duration",
+    "label": "Duración de la misión Artemis I",
+    "value": "25.5 Days",
+    "color": "blue",
+    "source": "NASA Artemis I Post-Flight Report, Dec 2022",
+    "contested": false,
+    "trend": "stable",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "sls-thrust",
+    "label": "Empuje del SLS Block 1 al despegue",
+    "value": "8.8M lbs",
+    "color": "blue",
+    "source": "NASA SLS Program, verified Artemis I",
+    "contested": false,
+    "deltaNote": "15% más de empuje que el Saturno V",
+    "trend": "stable",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "artemis-landing-target",
+    "label": "Meta del primer alunizaje tripulado",
+    "value": "2028",
+    "color": "amber",
+    "source": "NASA Administrator Isaacman, Feb 2026",
+    "contested": true,
+    "contestNote": "La GAO y la OIG han señalado en repetidas ocasiones el riesgo de calendario; la preparación del HLS Starship no está confirmada",
+    "trend": "down",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "starship-hls-tanker-flights",
+    "label": "Vuelos cisterna necesarios para el HLS Starship",
+    "value": "14+",
+    "color": "red",
+    "source": "NASA / SpaceX HLS contract documentation",
+    "contested": true,
+    "contestNote": "El número exacto depende de las tasas de evaporación del propelente; el reabastecimiento orbital aún no se ha demostrado de nave a nave",
+    "trend": "stable",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "nasa-fy2026-proposed-cut",
+    "label": "Recorte propuesto al presupuesto de la NASA para el año fiscal 2027",
+    "value": "23% Overall / 47% Science",
+    "color": "red",
+    "source": "White House FY2027 Budget Request; House Approp. Full Committee Markup May 13, 2026 ($24.438B); House CJS Subcommittee Apr 27; Senate CJS Apr 28 (Moran R-KS + Van Hollen D-MD)",
+    "contested": true,
+    "contestNote": "El markup del pleno del comité de Asignaciones de la Cámara (13 de mayo) recomienda 24,438 millones de dólares, sin cambios respecto del año fiscal 2026, incluidos 8,926 millones para Exploración y 6,000 millones para Ciencia. Ambas cámaras señalan un rechazo bipartidista de la solicitud de 18,800 millones de la Casa Blanca; aún se requiere conciliación en conferencia antes de la promulgación final.",
+    "trend": "down",
+    "lastUpdated": "2026-05-13T14:00:00.000Z"
+  }
+]

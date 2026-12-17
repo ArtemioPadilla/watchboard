@@ -1,0 +1,85 @@
+[
+  {
+    "id": "kpi-deaths",
+    "label": "Muertes confirmadas",
+    "value": "6,509",
+    "color": "red",
+    "source": "OCHA Situation Report #34 (27 Aug 2026), figures as of 24 Aug",
+    "contested": true,
+    "contestNote": "El balance ha subido de forma constante en los sucesivos SitRep; considérese una cifra de un momento dado, no un conteo final.",
+    "trend": "up",
+    "lastUpdated": "2026-08-30T18:30:20.000Z"
+  },
+  {
+    "id": "kpi-injured-frozen",
+    "label": "Heridos oficiales (congelado)",
+    "value": "16,740",
+    "color": "amber",
+    "source": "OCHA Situation Reports (frozen since 5 Jul SitRep)",
+    "contested": true,
+    "contestNote": "Estático desde el 5 de julio aunque las muertes siguieron aumentando; distinto del conteo acumulado de atención hospitalaria, mayor y en aumento.",
+    "trend": "stable",
+    "lastUpdated": "2026-08-20T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-hospital-care",
+    "label": "Atención hospitalaria/médica acumulada",
+    "value": "226,696",
+    "color": "blue",
+    "source": "Government press briefing, Jorge Rodríguez (24 Aug 2026), via Diario Libre",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-08-30T18:30:20.000Z"
+  },
+  {
+    "id": "kpi-people-reached",
+    "label": "Personas alcanzadas con asistencia humanitaria",
+    "value": "364,000+",
+    "color": "blue",
+    "source": "OCHA Situation Report #34 (26 Aug 2026)",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-08-30T18:30:20.000Z"
+  },
+  {
+    "id": "kpi-homes-evaluated",
+    "label": "Viviendas evaluadas (alto riesgo)",
+    "value": "60,785 / 11,001",
+    "color": "amber",
+    "source": "OCHA Situation Report #34 (24 Aug 2026)",
+    "contested": false,
+    "deltaNote": "11,001 de 60,785 viviendas evaluadas calificadas de alto riesgo",
+    "lastUpdated": "2026-08-30T18:30:20.000Z"
+  },
+  {
+    "id": "kpi-econ-damage",
+    "label": "Daño económico directo (UNDRR)",
+    "value": "$37B",
+    "color": "red",
+    "source": "UN Office for Disaster Risk Reduction",
+    "contested": true,
+    "contestNote": "La estimación más acotada del PNUD sobre vivienda y economía sitúa los daños en 6,700 millones de dólares (~6% del PIB); una evaluación separada del Banco Mundial (23 de jul. de 2026) situó el daño físico directo en 19,600 millones de dólares, con un costo total de reconstrucción (incluida la remoción de escombros y la reconstrucción resiliente) cercano a los 50 mil millones.",
+    "lastUpdated": "2026-08-30T18:30:20.000Z"
+  },
+  {
+    "id": "kpi-funding",
+    "label": "Plan de Respuesta Humanitaria financiado",
+    "value": "39%",
+    "color": "amber",
+    "source": "UN OCHA (Tom Fletcher briefing, 8 Jul 2026)",
+    "contested": false,
+    "deltaNote": "Se requieren 931 millones de dólares para 2026; seguía una brecha de financiamiento de aproximadamente 566–627 millones según los reportes de mediados del verano.",
+    "lastUpdated": "2026-08-20T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-homes-repaired",
+    "label": "Viviendas en reparación (Plan Venezuela Se Levanta)",
+    "value": "13,890 under repair",
+    "color": "green",
+    "source": "Plan Venezuela Renace program reporting (mid-Aug 2026)",
+    "contested": false,
+    "deltaNote": "El programa nacional de reparación y rehabilitación (Plan Venezuela Renace) reporta 13,890 viviendas en reparación o rehabilitación activa en todo el país; por separado, al cumplirse dos meses (24 de agosto) el gobierno dijo que se habían entregado por completo 335 viviendas y recuperado 1,001, en beneficio de 3,503 personas, y que prometía más de 4,000 adicionales para fin de año.",
+    "trend": "up",
+    "lastUpdated": "2026-08-30T18:30:20.000Z"
+  }
+]

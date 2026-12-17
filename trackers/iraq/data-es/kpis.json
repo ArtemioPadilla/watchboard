@@ -1,0 +1,99 @@
+[
+  {
+    "id": "iraq-population",
+    "label": "Población (2024)",
+    "value": "42.5 million",
+    "color": "blue",
+    "source": "World Bank / UN Population Division 2024",
+    "contested": false,
+    "delta": "+600,000/yr",
+    "deltaNote": "Tasa de crecimiento de ~1.5% anual; una de las poblaciones más jóvenes del mundo, con edad mediana de ~22 años",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "oil-production",
+    "label": "Producción de petróleo",
+    "value": "~1.5 million bpd",
+    "color": "red",
+    "source": "Iraqi Cabinet / Bloomberg / Turkish Minute / AGBI July 2026",
+    "contested": true,
+    "contestNote": "Antes de la crisis (ene. de 2026): ~4.4 millones de bpd. El bloqueo de Ormuz (feb.–jun. de 2026) redujo la producción a ~800 mil bpd en su punto más bajo; recuperación a ~1.5 millones de bpd. El gabinete de Irak aprobó (2 de junio) triplicar las exportaciones del oleoducto Kirkuk-Ceyhan de 220 mil a una meta de 770 mil bpd para finales de agosto de 2026. Las terminales del sur de Basora siguen severamente limitadas; se necesita la normalización total de Ormuz para una recuperación plena. ~37 millones de barriles en almacenamiento flotante/terrestre. El tratado del oleoducto Irak-Turquía de 1973 que rige las exportaciones por Ceyhan vence el 27 de julio de 2026; Turquía rechazó una prórroga en los mismos términos y ambas partes negocian un protocolo provisional para mantener más de 200 mil bpd mientras se elabora un acuerdo sucesor, lo que añade nueva incertidumbre a la ruta de exportación del norte.",
+    "delta": "-66% vs pre-crisis",
+    "deltaNote": "El bloqueo de Ormuz (guerra EE. UU.-Irán, desde feb. de 2026) restringe la capacidad de exportación del sur. El aumento del oleoducto Kirkuk-Ceyhan a 770 mil bpd está en marcha (jun. de 2026), ahora complicado por el vencimiento del tratado ITP el 27 de julio. El oleoducto Basora-Haditha (1,500 millones de dólares, construcción en mayo de 2026) está a 18–24 meses de ser operativo. La disputa entre el GRK y Bagdad por contratos de gas por 110 mil millones de dólares añade riesgo político a la ruta de exportación del norte. La visita del primer ministro Zaidi a Washington del 13–14 de julio incluyó la propuesta de un fondo energético EE. UU.-Irak basado en 500 mil bpd de exportaciones a cambio de apoyo al sector eléctrico.",
+    "trend": "up",
+    "lastUpdated": "2026-07-16"
+  },
+  {
+    "id": "oil-reserves",
+    "label": "Reservas probadas de petróleo",
+    "value": "145 billion barrels",
+    "color": "green",
+    "source": "OPEC Statistical Bulletin 2023",
+    "contested": false,
+    "delta": "5th largest globally",
+    "deltaNote": "~9% del total mundial; Irak ha explorado apenas su desierto occidental, donde se sospecha la existencia de más campos gigantes",
+    "trend": "stable",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "gdp-total",
+    "label": "PIB (nominal)",
+    "value": "$268 billion",
+    "color": "blue",
+    "source": "World Bank, IMF Article IV Consultation 2024",
+    "contested": false,
+    "delta": "+8% vs 2022",
+    "deltaNote": "Los ingresos petroleros representan ~90% del presupuesto del gobierno y ~45% del PIB; la economía no petrolera sigue poco desarrollada",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "idp-count",
+    "label": "Desplazados internos",
+    "value": "1.18 million",
+    "color": "amber",
+    "source": "IOM Iraq Displacement Tracking Matrix (DTM) Q3 2024",
+    "contested": true,
+    "contestNote": "El desplazamiento máximo fue de 6 millones en el apogeo del conflicto con ISIS (2014–2017); los desplazados restantes enfrentan obstáculos para regresar en Sinjar, los territorios en disputa y la provincia de Anbar",
+    "delta": "-350,000 vs 2022",
+    "trend": "down",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "years-of-civilization",
+    "label": "Años de civilización continua",
+    "value": "~5,500 years",
+    "color": "amber",
+    "source": "Archaeological consensus; Uruk period ~3500 BCE",
+    "contested": false,
+    "delta": "Since ~3500 BCE",
+    "deltaNote": "La civilización urbana continua más antigua del mundo; incluye la invención de la escritura, la rueda, los primeros imperios y códigos de leyes",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "isis-attacks-2024",
+    "label": "Ataques de ISIS en Irak (2024)",
+    "value": "~500 incidents",
+    "color": "red",
+    "source": "ACLED / UNAMI Threat Assessment 2024",
+    "contested": true,
+    "contestNote": "ISIS se atribuyó ~200 ataques; el resto fue atribuido a ISIS por las fuerzas de seguridad iraquíes. ISIS fue derrotado territorialmente (2017), pero mantiene una insurgencia activa, sobre todo en las provincias de Anbar, Diyala, Kirkuk y Salah al-Din",
+    "delta": "-15% vs 2023",
+    "trend": "down",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "oil-export-revenue",
+    "label": "Ingresos anuales por exportación de petróleo",
+    "value": "~$37B annualized (2026 est.)",
+    "color": "red",
+    "source": "Bloomberg / SOMO / IMF / AGBI / The National August 2026",
+    "contested": true,
+    "contestNote": "Los ingresos por exportaciones de petróleo del 1S de 2026 sumaron ~18.5 mil millones de dólares (AGBI), muy por debajo de las proyecciones del presupuesto. Los ingresos mensuales se desplomaron de ~6.8 mil millones en febrero a ~2.3 mil millones en junio mientras persistía el bloqueo de Ormuz. La deuda de Irak alcanzó máximos récord mientras el gobierno se endeuda para cubrir la brecha (~13 billones de dinares iraquíes en los primeros cinco meses de 2026). El FMI y el Banco Mundial proyectan que el déficit presupuestario de 2026 podría llegar a 8-11% del PIB. Un acuerdo de tránsito de un año por Kirkuk-Ceyhan (firmado el 1 de ago., capacidad de 750 mil bpd, flujo real de ~170 mil bpd) ofrece solo un alivio parcial; por separado, Bagdad buscó arreglos especiales de tránsito por Ormuz con Irán durante la visita de Ghalibaf del 19–21 de agosto.",
+    "delta": "-58% vs 2024 ($88B)",
+    "deltaNote": "El presupuesto federal de Irak de 2026, de 74 mil millones de dólares, está severamente subfinanciado; los salarios del sector público siguen siendo el mayor rubro de gasto. La disputa presupuestaria del GRK con Bagdad persiste. El tratado de tránsito de 1973 en que se basa el oleoducto Kirkuk-Ceyhan venció el 27 de julio; el acuerdo provisional de un año del 1 de agosto mantiene un flujo reducido mientras se negocia un sucesor de largo plazo. El gobierno de Zaidi enfrenta crisis simultáneas en petróleo, con el GRK y por el desarme de las FMP rumbo al plazo del 30 de septiembre.",
+    "trend": "down",
+    "lastUpdated": "2026-08-25"
+  }
+]
