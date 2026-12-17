@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-17",
+    "title": "Fuel Crisis Watch Update — Dec 17, 2026",
+    "summary": "Russia banned non-producers from exporting motor-fuel LPG through Apr 30, 2027, per a Cabinet statement reported on Dec 15. Tatneft also capped fuel sales nationwide, and Novak called the market situation complicated while promising domestic supply. Kpler's November refinery runs of about 3.2M bbl/day were re-confirmed.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-17T14:15:15Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-16",
     "title": "Fuel Crisis Watch Update — Dec 16, 2026",
     "summary": "Putin said on Dec 10 that Russia has a small fuel deficit that will not be critical, promising continued imports and rapid repair of refining capacity (Interfax). Kpler's November crude throughput of about 3.2M bbl/day was re-confirmed, with its December outlook revised to 3.5-3.6M bbl/day.",
@@ -12,6 +27,20 @@
       "model": "claude",
       "generatedAt": "2026-12-16T14:15:58Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Russian Fuel Crisis Tracker Update — Tue Dec 15, 2026",
+    "summary": "Russia bans non-producers from exporting motor-fuel LPG until Apr 30, 2027, OilPrice reports.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-17T14:34:39.894Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -659,38 +688,6 @@
       "method": "heuristic",
       "generatedAt": "2026-10-19T20:08:15.086Z",
       "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-10-09",
-    "title": "Breaking: Russia officially confirmed it is ready to begin exporting diesel to the US star",
-    "summary": "Russia officially confirmed it is ready to begin exporting diesel to the US starting in October, following the Trump-Putin agreement announced earlier in the day.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-09T22:07:40.248Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-02",
-    "title": "Breaking: The EU has fully rejected a US threat to ban diesel exports to Europe unless the",
-    "summary": "The EU has fully rejected a US threat to ban diesel exports to Europe unless the bloc releases more fuel from its strategic reserves, escalating a transatlantic dispute over energy supply management.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-02T11:41:25.302Z",
-      "pipeline": "hourly-scan"
     }
   }
 ]

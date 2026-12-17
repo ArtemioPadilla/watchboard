@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-17",
+    "title": "Ukraine War Update — Dec 17, 2026",
+    "summary": "The Ukrainian General Staff's cumulative count of Russian personnel losses reached about 1,691,513 as of December 17 (+1,766 in the daily report). Searches found no new sourced events beyond those already filed for the Dec 15 prisoner exchange and the holiday-ceasefire announcements; the second day of the exchange was not yet confirmed.",
+    "sectionsUpdated": [
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-17T14:17:56Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-16",
     "title": "Ukraine War Update — Dec 16, 2026",
     "summary": "Updated the Russian military casualties KPI to the Ukrainian General Staff cumulative figure of about 1,684,111 as of Dec 13, 2026 (+1,552 in the latest daily report), up from the September reading of about 1.526M. No new events were filed for Dec 16: searches found no dated reporting yet, and the Paris coalition meeting and prisoner exchange outcomes were not confirmed.",
@@ -778,22 +792,6 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-10-28T03:08:13.898Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-27",
-    "title": "Breaking: US-brokered localized Russia-Ukraine ceasefire takes effect in occupied Oleshky ",
-    "summary": "US-brokered localized Russia-Ukraine ceasefire takes effect in occupied Oleshky (Kherson region), in a deal brokered by US First Lady Melania Trump; Russia halts strikes on Kherson, though Russia stru",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-27T02:58:57.958Z",
       "pipeline": "hourly-scan"
     }
   }

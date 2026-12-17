@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-17",
+    "title": "Serbia Factory Blasts Update — Dec 17, 2026",
+    "summary": "Caretaker PM Macut pledged on Dec 15 that all displaced Baric residents will be sheltered and permanent housing planned, and the government recommended up to 30 days of paid leave for affected workers. Two further deaths near Baric are being checked for links to the blast; the confirmed toll remains 14. Injured count stays above 1,700 and no cause has been established.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-17T14:16:37Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-16",
     "title": "Serbia Defence Factory Explosions Tracker Update — Dec 16, 2026",
     "summary": "Added Dec 14 events: a formaldehyde and tap-water advisory near Obrenovac from the Belgrade Public Health Institute, and a union representative's allegations of poor explosives storage at Prva Iskra. The death toll stays at 14 (N1, Dec 14) with about 240 still hospitalised. The cause remains unestablished.",
@@ -27,6 +42,20 @@
       "model": "claude",
       "generatedAt": "2026-12-16T01:29:43Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Serbia Defence Factory Explosions Tracker Update — Tue Dec 15, 2026",
+    "summary": "Caretaker PM Macut pledges housing for all displaced Baric residents; two more deaths near Baric under review.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-17T14:34:39.898Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
