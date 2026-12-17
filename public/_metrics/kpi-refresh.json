@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T08:36:51.633Z",
+  "updatedAt": "2026-12-17T08:36:03.306Z",
   "trackers": {
     "ethiopia-conflict": {
       "lastAttempt": "2026-12-16T08:36:51.633Z",
@@ -61,6 +61,112 @@
         "loc-length-km",
         "siachen-elevation"
       ]
+    },
+    "mx-political-history": {
+      "lastAttempt": "2026-12-17T08:36:03.306Z",
+      "notFound": [
+        "amlo-2018-margin",
+        "calderon-margin-2006",
+        "elections-since-1988",
+        "fox-2000-margin",
+        "judicial-election-2025-turnout",
+        "morena-founding-year",
+        "pri-hegemony-years",
+        "registered-voters-2024",
+        "women-congress-2024"
+      ]
+    },
+    "nato-us-tensions": {
+      "lastAttempt": "2026-12-17T08:36:03.306Z",
+      "notFound": [
+        "eu-rearm-fund",
+        "european-underinvestment-since-2014",
+        "german-defense-fund",
+        "germany-defense-spending",
+        "nato-avg-spending-pct",
+        "nato-members-at-2pct",
+        "nato-new-spending-target",
+        "nato-total-spending",
+        "poland-defense-spending"
+      ]
+    },
+    "sheinbaum-presidency": {
+      "lastAttempt": "2026-12-17T08:36:03.306Z",
+      "notFound": [
+        "approval-rating",
+        "fentanyl-seizure-decline",
+        "international-tourist-arrivals-h1-2026",
+        "total-homicides-2025"
+      ]
+    },
+    "southeast-asia-escalation": {
+      "lastAttempt": "2026-12-17T08:36:03.306Z",
+      "notFound": [
+        "brp-sierra-madre-garrison",
+        "china-artificial-island-acres",
+        "china-ccg-fleet",
+        "china-defense-budget",
+        "china-maritime-militia",
+        "fisher-displacement",
+        "ph-annual-reef-loss",
+        "ph-vfa-partners",
+        "scs-oil-reserves",
+        "scs-trade-value"
+      ]
+    },
+    "spacex-history": {
+      "lastAttempt": "2026-12-17T08:36:03.306Z",
+      "notFound": [
+        "active-starlink-sats",
+        "astronauts-launched",
+        "booster-landings",
+        "company-valuation",
+        "falcon9-success-rate",
+        "launch-cost-per-kg",
+        "max-booster-reflights",
+        "total-orbital-launches"
+      ]
+    },
+    "sinaloa-fragmentation": {
+      "lastAttempt": "2026-12-17T08:36:03.306Z",
+      "notFound": [
+        "cartel-factions",
+        "communities-abandoned",
+        "disappeared-persons",
+        "drugs-seized-20mo",
+        "families-displaced",
+        "fentanyl-pills-seized-2025",
+        "fentanyl-price-culiacan",
+        "mayiza-territory-control",
+        "trafficking-routes-lost",
+        "us-overdose-fentanyl-2024"
+      ]
+    },
+    "sudan-conflict": {
+      "lastAttempt": "2026-12-17T08:36:03.306Z",
+      "notFound": [
+        "aid-workers-killed",
+        "children-displaced",
+        "children-out-of-school",
+        "famine-risk",
+        "food-insecure",
+        "healthcare-facilities-hit",
+        "humanitarian-needs",
+        "mass-graves",
+        "sexual-violence-cases"
+      ]
+    },
+    "taiwan-conflict": {
+      "lastAttempt": "2026-12-17T08:36:03.306Z",
+      "notFound": [
+        "adiz-incursions-2022",
+        "ballistic-missiles-aug2022",
+        "median-line-days-2024",
+        "pla-sorties-2024",
+        "pla-warships-joint-sword-2024a",
+        "taiwan-defense-budget-2026",
+        "us-arms-sales-total"
+      ]
     }
   },
   "runs": [
@@ -72,6 +178,16 @@
       "verified": 2,
       "notFound": 25,
       "rejected": 22,
+      "mismatches": 0
+    },
+    {
+      "at": "2026-12-17T08:36:03.306Z",
+      "trackers": 8,
+      "checked": 80,
+      "changed": 4,
+      "verified": 3,
+      "notFound": 66,
+      "rejected": 7,
       "mismatches": 0
     }
   ]

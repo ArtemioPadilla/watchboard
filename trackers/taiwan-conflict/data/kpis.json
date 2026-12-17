@@ -50,15 +50,20 @@
   {
     "id": "tsmc-foundry-share",
     "label": "TSMC Global Foundry Share",
-    "value": "~72%",
+    "value": "~74%",
     "color": "green",
-    "source": "Focus Taiwan / TSMC Q2 2025",
+    "source": "TrendForce (Dec 10, 2026) / Q3 2026",
     "contested": false,
     "contestNote": "92% share of advanced logic (<7nm) chips",
-    "delta": "+1.8%",
-    "deltaNote": "vs. 70.2% Q2 2025",
+    "delta": "+1.5 pts",
+    "deltaNote": "vs. 72.5% in Q2 2026 (TrendForce)",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-17",
+    "deltaDetail": {
+      "value": 1.5,
+      "direction": "up",
+      "period": "since Q2 2026"
+    }
   },
   {
     "id": "us-arms-sales-total",
@@ -123,18 +128,18 @@
     "delta": "+18% YoY",
     "deltaNote": "Announced by President Lai Aug 17, formally approved by the Cabinet Aug 20; 3.93% of GDP (2026 projection) or 3.01% (2027 projection); heads to the Legislative Yuan for review by end of August. Part of Lai's push toward 5% of GDP by 2030.",
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "lastUpdated": "2026-12-17"
   },
   {
     "id": "us-intel-2027-invasion-assessment",
     "label": "US Intel 2027 Invasion Assessment",
     "value": "No imminent plan",
     "color": "amber",
-    "source": "US Intelligence Community Annual Threat Report 2026",
+    "source": "US Intelligence Community Annual Threat Report 2026 (Mar 18, 2026; confirmed by USNI News / Al Jazeera)",
     "contested": true,
     "contestNote": "Assesses China seeks control 'without force' in near term; does not assess zero risk. PLA capability milestone still expected 2027.",
     "trend": "stable",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-17"
   },
   {
     "id": "taiwan-drone-budget-legislative-outcome-aug2026",
