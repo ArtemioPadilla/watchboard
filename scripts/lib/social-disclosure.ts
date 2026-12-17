@@ -10,13 +10,14 @@
  *    fitted, so a long post loses description, never the label
  *    (bluesky-post.ts `formatBlueskyPost`). Threads get it on the last post
  *    when it fits.
- *  - X (280 characters, every URL weighs 23): the model writes to the limit
+ *  - X (280 characters, every URL weighs 23): the label without its link
+ *    (`xLabelLine`; X builds the card from a link in the text). The model writes to the limit
  *    and the text is not ours to cut, so the label is added only when the
  *    whole post still fits (`withXLabel`).
  *
  * Pure.
  */
-import { hasDisclosure, shortDisclosureLine } from '../../src/lib/ai-disclosure.js';
+import { hasDisclosure, shortDisclosureLabel, shortDisclosureLine } from '../../src/lib/ai-disclosure.js';
 
 export const X_MAX_CHARS = 280;
 /** X counts every link as 23 characters (t.co), whatever its length. */
@@ -47,6 +48,17 @@ export function labelLine(lang: string | undefined): string {
 }
 
 /**
+ * The label on X: "AI-generated summary", without the methodology link. X
+ * builds its card from a link in the text, and with the label's
+ * watchboard.dev/methodology in every post every card was the methodology
+ * page, not the event (2026-12-17). The event page the post links to shows
+ * the full label and links the methodology.
+ */
+export function xLabelLine(lang: string | undefined): string {
+  return shortDisclosureLabel('ai', lang);
+}
+
+/**
  * Composes a single X post: body, label (when it fits), link, hashtags.
  * Without room for the label the post is exactly what it was before.
  */
@@ -54,14 +66,14 @@ export function composeXPost(parts: { text: string; link: string; tags: string; 
   const { text, link, tags, lang } = parts;
   const plain = `${text}\n\n${link}${tags ? `\n\n${tags}` : ''}`;
   if (hasDisclosure(text)) return plain;
-  const labelled = `${text}\n${labelLine(lang)}\n\n${link}${tags ? `\n\n${tags}` : ''}`;
+  const labelled = `${text}\n${xLabelLine(lang)}\n\n${link}${tags ? `\n\n${tags}` : ''}`;
   return xLength(labelled) <= X_MAX_CHARS ? labelled : plain;
 }
 
 /** Appends the label to the last post of an X thread when it still fits. */
 export function withXLabel(text: string, lang?: string): string {
   if (hasDisclosure(text)) return text;
-  const labelled = `${text}\n${labelLine(lang)}`;
+  const labelled = `${text}\n${xLabelLine(lang)}`;
   return xLength(labelled) <= X_MAX_CHARS ? labelled : text;
 }
 
