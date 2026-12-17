@@ -1,0 +1,96 @@
+[
+  {
+    "id": "confirmed-dead",
+    "label": "Mortos confirmados (oficial)",
+    "value": "30",
+    "color": "red",
+    "source": "DFS / Interior Ministry 1968",
+    "contested": true,
+    "contestNote": "O número oficial de 30 é amplamente rejeitado. Estimativas de jornalistas, sobreviventes e pesquisadores vão de 200 a 400 mortos. Os documentos do National Security Archive de 1993 citam pelo menos 200–300 mortos.",
+    "trend": "stable",
+    "lastUpdated": "2026-03-19"
+  },
+  {
+    "id": "estimated-dead",
+    "label": "Mortos estimados (pesquisadores)",
+    "value": "200–400",
+    "color": "red",
+    "source": "Elena Poniatowska / NSA Declassified Docs",
+    "contested": true,
+    "contestNote": "O livro marcante de 1971 da jornalista Elena Poniatowska, \"La Noche de Tlatelolco\", e telegramas desclassificados da NSA de 1968 sugerem números de mortos muito superiores aos oficiais. Algumas testemunhas relatam corpos retirados por caminhões do Exército durante a noite.",
+    "trend": "stable",
+    "lastUpdated": "2026-03-19"
+  },
+  {
+    "id": "detained",
+    "label": "Detidos após o massacre",
+    "value": "~2,000",
+    "color": "amber",
+    "source": "CNDH / Amnesty International",
+    "contested": true,
+    "contestNote": "As estimativas de detidos vão de 1.500 a 2.500. Muitos foram mantidos no Campo Militar nº 1 sem acusação. Os números exatos continuam desconhecidos.",
+    "trend": "stable",
+    "lastUpdated": "2026-03-19"
+  },
+  {
+    "id": "days-since-massacre",
+    "label": "Dias desde o massacre",
+    "value": "21,222",
+    "color": "amber",
+    "source": "Calculated from 1968-10-02",
+    "contested": false,
+    "trend": "up",
+    "delta": "+365/yr",
+    "deltaDetail": {
+      "value": 31,
+      "direction": "up",
+      "period": "since 2026-10-09"
+    },
+    "lastUpdated": "2026-11-09",
+    "dayCounter": { "from": "startDate", "mode": "daysSince" }
+  },
+  {
+    "id": "prosecutions",
+    "label": "Processos bem-sucedidos",
+    "value": "0",
+    "color": "red",
+    "source": "FEMOSPP / CNDH",
+    "contested": false,
+    "contestNote": "Apesar de o relatório da FEMOSPP de 2006 apontar Díaz Ordaz, Echeverría e oficiais militares de alto escalão como responsáveis por genocídio e crimes contra a humanidade, todas as acusações foram, ao fim, retiradas ou arquivadas. Nenhum autor cumpriu pena de prisão.",
+    "trend": "stable",
+    "lastUpdated": "2026-03-19"
+  },
+  {
+    "id": "declassified-docs",
+    "label": "Documentos desclassificados dos EUA",
+    "value": "~500+",
+    "color": "blue",
+    "source": "NSA / CIA / State Dept via National Security Archive",
+    "contested": false,
+    "contestNote": "Centenas de documentos do governo dos EUA divulgados desde 1997 por pedidos baseados na Lei de Liberdade de Informação do National Security Archive revelam vigilância da CIA e da NSA sobre o movimento estudantil mexicano e conhecimento do massacre.",
+    "trend": "stable",
+    "lastUpdated": "2026-03-19"
+  },
+  {
+    "id": "student-strike-duration",
+    "label": "Duração da greve estudantil (1968)",
+    "value": "79 days",
+    "color": "blue",
+    "source": "CNH historical record / UNAM Archives",
+    "contested": false,
+    "contestNote": "A greve do CNH (Consejo Nacional de Huelga) durou de aproximadamente 22 de julho a 2 de outubro de 1968 — encerrada pelo massacre. Envolveu a UNAM, o IPN e dezenas de outras instituições mexicanas.",
+    "trend": "stable",
+    "lastUpdated": "2026-03-19"
+  },
+  {
+    "id": "olympics-days-away",
+    "label": "Dias para as Olimpíadas na data do massacre",
+    "value": "10",
+    "color": "amber",
+    "source": "IOC / Historical record",
+    "contested": false,
+    "contestNote": "Os Jogos Olímpicos de Verão de 1968 na Cidade do México abriram em 12 de outubro de 1968 — apenas 10 dias depois do massacre. O desejo do governo de projetar estabilidade diante do mundo é considerado um fator-chave na decisão de usar força letal.",
+    "trend": "stable",
+    "lastUpdated": "2026-03-19"
+  }
+]

@@ -1,0 +1,139 @@
+[
+  {
+    "id": "days_of_conflict",
+    "dayCounter": { "from": "startDate" },
+    "label": "Dias de conflito",
+    "value": "210",
+    "color": "red",
+    "source": "Al Jazeera / GlobalSecurity.org",
+    "contested": false,
+    "delta": "+4",
+    "deltaDetail": {
+      "value": 4,
+      "direction": "up",
+      "period": "5d"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-09-25T18:00:00.000Z"
+  },
+  {
+    "id": "iran_killed",
+    "label": "Mortos no Irã",
+    "value": "~7,039+",
+    "color": "red",
+    "source": "Hengaw / HRANA / Iran Health Ministry / Iran International / Al Jazeera",
+    "contested": true,
+    "contestNote": "7º relatório da Hengaw (25 de mar.): 6.530 mortos no total, incluindo 640 civis confirmados. HRANA (Dia 34): mais de 3.461 mortos, incluindo 1.551 civis e 244 crianças; 8 civis mortos só em 1º de abril. Iran International (1º de abr.): mais de 4.700 integrantes do IRGC/forças de segurança mortos. Crescente Vermelho Iraniano: mais de 24.800 feridos. OMS: 18 hospitais atingidos; mais de 190 centros de saúde/médicos atingidos. 3,2 milhões de iranianos deslocados (ACNUR). 6 de abr. (Dia 38): a principal universidade do Irã foi bombardeada — 34 mortos no ataque mais mortal a infraestrutura civil em um único local no conflito. O apagão da internet (cerca de 1% de conectividade / mais de 840 horas acumuladas) limita severamente a verificação. Rubio declarou a Epic Fury 'encerrada' em 5 de maio — o bombardeio ativo do território iraniano cessou na prática. Julho de 2026: o Ministério da Saúde do Irã informou pelo menos 35 mortos e mais de 300 feridos em novos ataques dos EUA (6-16 de jul.) após o colapso do MOU de Islamabad, incluindo 7 soldados da 388ª Brigada em um ataque a um quartel em Bampour. Locais atingidos ao longo do mês: Bandar Abbas, Chabahar, Ahvaz, Sirik, Konarak, Rask, ilha de Qeshm e as províncias de Hormozgan e Sistão-Baluchistão.",
+    "delta": "+4 (Saravan clash Sept 12, Hengam/Qeshm vessel strike Sept 13)",
+    "trend": "up",
+    "lastUpdated": "2026-09-13T18:00:00.000Z",
+    "deltaNote": "30 de ago. (Dia 184): o IRGC informa que 'vários' combatentes e civis foram mortos/feridos no ataque dos EUA aos lançadores de minas na ilha de Larak; nenhum total preciso divulgado.  1º de set. (Dia 187): o CENTCOM lançou uma nova onda de ataques contra locais de defesa aérea, radar, marítimos, de lançamento de minas e de comunicações do IRGC após ataques iranianos a 3 petroleiros e a forças/bases dos EUA; o Irã informa pelo menos 12 mortos (4 da Força Aeroespacial do IRGC em Kermanshah, 3 do Basij na ilha de Lavan, 4-5 civis, incluindo uma criança, em um ataque contestado a um casamento em Kuhestak, com 63-71 feridos) — outros relatos variam de 11 a 18 mortos. O CENTCOM diz que está 'investigando' a alegação do casamento em Kuhestak e nega visar civis. 12 de set. (Dia 198): 3 integrantes das forças de segurança iranianas mortos em confronto com um grupo armado em Saravan, Sistão-Baluchistão (Arab News, Xinhua). 13 de set. (Dia 199): 1 marinheiro morto e 4 feridos quando uma embarcação comercial iraniana foi atingida por um projétil não identificado perto da ilha de Hengam, no Estreito de Ormuz (Washington Post, CBC, AP)."
+  },
+  {
+    "id": "us_killed",
+    "label": "Mortos dos EUA",
+    "value": "23 (Pentagon tally, per Oct 30 reports)",
+    "color": "amber",
+    "source": "Pentagon / Washington Post / Time / NPR / AP",
+    "contested": true,
+    "contestNote": "Número oficial do Pentágono pelo sistema público Defense Casualty Analysis System: 18 mortos em combate. O Washington Post (18-19 de set.) informou pelo menos 22 — um sexto funcionário citou 23 — segundo cinco a seis autoridades dos EUA que descrevem mortes não divulgadas de militares enviados ao teatro durante o conflito, nem todas relacionadas a combate; o Pentágono não confirmou o número maior. Isso se segue a uma disputa semelhante e separada com o Intercept (1-2 de abr.), que alegava cerca de 750 mortos/feridos dos EUA no total, contra a contagem do Pentágono — o Pentágono negou; foi solicitada uma investigação da Inspetoria-Geral do Congresso. Incidentes confirmados conhecidos: 6 da Reserva do Exército (Kuwait, 28 de fev.); sargento Pennington (8 de mar.); 6 tripulantes de KC-135 (queda no Iraque, 13 de mar.); 2 tripulantes abatidos por fogo iraniano (6 de abr., ambos resgatados); 6 tripulantes de KC-135 mortos em uma segunda queda no Iraque (8-9 de jul.). 13 de jul.: o Irã afirmou (contestado/não verificado) ter matado mais 3 soldados dos EUA no Kuwait com um ataque de drone/míssil — em conflito com a contagem oficial dos EUA. 10 de out. (Dia 225): o Pentágono elevou oficialmente o total de mortos para 21.",
+    "delta": "+2 (Pentagon tally reportedly raised from 21 to 23)",
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "since Oct 10"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-10-30T02:30:00.000Z"
+  },
+  {
+    "id": "israel_killed",
+    "label": "Mortos em Israel",
+    "value": "21+",
+    "color": "amber",
+    "source": "IDF Spokesperson / Israeli health authorities / Times of Israel",
+    "contested": false,
+    "delta": "+2",
+    "deltaNote": "Mais de 19 mortos em Israel no total. Mais de 4.800 feridos. 28 de mar. (Dia 29): um míssil iraniano atingiu Eshtaol (área de Jerusalém) — falha de interceptação do IDF; vários feridos levemente. Um míssil houthi em direção a Beersheba acionou sirenes. 27 de mar.: 1 soldado do IDF morto por foguetes libaneses; o chefe do IDF, Zamir, alerta para um déficit de 15.000 soldados. Os mísseis pré-estocados do Irã ainda penetram as defesas israelenses, apesar de a produção ter sido destruída. 5 de maio: nenhuma nova morte de militar israelense confirmada. 18 de jun. (Dia 111): o sargento de primeira classe (res.) Alexander Filin, de 29 anos, de Haifa, morto no sul do Líbano. 19-20 de jun. (Dia 112-113): o sargento de primeira classe do IDF Nir Ben Ari, de 21 anos, morto em combate contra o Hezbollah no sul do Líbano durante a noite, depois de anunciado um novo cessar-fogo entre Israel e o Hezbollah.",
+    "trend": "up",
+    "lastUpdated": "2026-07-16T18:00:00.000Z"
+  },
+  {
+    "id": "gulf_killed",
+    "label": "Mortos na região do Golfo",
+    "value": "27+",
+    "color": "red",
+    "source": "Multiple Gulf defense ministries / Al Jazeera / NPR",
+    "contested": false,
+    "delta": "+1",
+    "trend": "up",
+    "deltaNote": "Mais de 26 no total nos Estados do Golfo. 3 de junho (Dia 96): o IRGC atingiu o Aeroporto Internacional do Kuwait — 1 indiano morto, mais de 63 feridos; 13 mísseis balísticos + 17 drones lançados; os EUA atingiram estações de controle de drones do IRGC na ilha de Qeshm (contra-ataque). 8 de maio (Dia 70): o Irã lança 2 mísseis balísticos + 3 drones contra os EAU — todos os 5 interceptados; 3 feridos moderados. 5 de maio (Dia 67): o Irã atingiu uma instalação petrolífera dos EAU — 3 indianos feridos; os EAU enfrentaram 15 mísseis e 4 drones. O GNL do Catar continua paralisado. 28 de jun. (Dia 121): ataques do IRGC ao Kuwait e ao Bahrein mataram 1 cidadão catariano por estilhaços (baixa colateral) e feriram 1 residente árabe; sem vítimas no próprio Kuwait (as defesas aéreas interceptaram drones e 2 mísseis). 10 de jun. (Dia 103): ataques 'True Promise IV' do IRGC ao Bahrein, ao Kuwait e à Jordânia — todos interceptados, sem vítimas.",
+    "lastUpdated": "2026-07-16T18:00:00.000Z"
+  },
+  {
+    "id": "lebanon_killed",
+    "label": "Mortos no Líbano",
+    "value": "4,321+",
+    "color": "red",
+    "source": "Lebanese Ministry of Health / Al Jazeera / NPR / France 24 / UNICEF / Times of Israel / Washington Post",
+    "contested": false,
+    "delta": "+728",
+    "deltaNote": "Mais de 4.321 mortos e mais de 12.121 feridos, segundo o Ministério da Saúde libanês, no fim de junho/início de julho de 2026 (acima de mais de 3.593 em 7 de jun.). 18 de jun. (Dia 111): ataques israelenses nos arredores de Nabatieh, Sidon e Tiro mataram pelo menos 47 e feriram 97 — um dos dias mais mortais da frente libanesa. 8 de jun. (Dia 101): um ataque israelense a Tiro matou 8 e feriu 32. ONU News: cerca de 12 crianças mortas ou mutiladas por dia no Líbano apesar da trégua nominal. 26 de jun.: Rubio anunciou um marco de 'paz duradoura' Israel-Líbano mediado pelos EUA, que exige o desarmamento do Hezbollah; o Hezbollah o rejeitou em 27 de jun. Netanyahu e Katz reafirmaram que as forças israelenses permanecerão indefinidamente nas zonas de segurança do sul do Líbano.",
+    "trend": "up",
+    "lastUpdated": "2026-07-16T18:00:00.000Z"
+  },
+  {
+    "id": "brent_crude",
+    "label": "Petróleo Brent",
+    "value": "~$102.41/bbl",
+    "color": "red",
+    "source": "CNBC / Reuters / Al Jazeera / Bloomberg / Fortune / The Hill / Trading Economics / Al-Monitor / Washington Times / Insurance Journal / Critical Threats Project",
+    "contested": false,
+    "delta": "Fell to $102.41 Sept 19 (third straight down session) as a strike-pause on Iranian territory held through Day 204 and Saudi Arabia rerouted ~2.8M bpd through Hormuz",
+    "deltaDetail": {
+      "value": -1.59,
+      "direction": "down",
+      "period": "7d"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-09-19T18:00:00.000Z",
+    "deltaNote": "8 de set. (Dia 194): o CENTCOM destruiu 5 petroleiros iranianos (Kaviz, Charminar, Horizon 1, Riesco, Derya) após 2 tentativas fracassadas do IRGC de atingir um navio de guerra dos EUA; o Irã retaliou com 20 mísseis balísticos contra a base aérea de Al-Azraq, na Jordânia (18 interceptados) e alegações não confirmadas de ter atingido 2 destróieres dos EUA e 8 petroleiros, que o CENTCOM chamou de 'completamente FALSAS'. 9 de set. (Dia 195): o Brent subiu 2,57% para US$ 100,44/barril — primeira vez acima de US$ 100 desde julho — com a escalada envolvendo petroleiros/Jordânia e a continuação dos ataques houthis a instalações de energia sauditas alimentando temores de interrupção do fornecimento em Ormuz; o Goldman Sachs apontou probabilidades crescentes de o Brent superar US$ 120/barril. 4 de set. (Dia 190): o Brent fechou a US$ 96,28/barril, seu maior nível desde 24 de jul., depois que o Irã atacou o Kuwait. 5 de set. (Dia 191): o CENTCOM atingiu 3 petroleiros iranianos após o fracassado ataque com míssil balístico antinavio do IRGC contra um porta-aviões e um destróier dos EUA; o petróleo subiu no início da negociação asiática com a renovação dos temores de interrupção do fornecimento em Ormuz. 6 de set. (Dia 192): o Brent subiu 0,54% para US$ 96,80/barril (WTI +0,72% para US$ 92,14/barril) depois que o presidente do Parlamento iraniano, Qalibaf, advertiu para uma resposta 'mais rápida, mais pesada e mais dolorosa' e o secretário do Tesouro, Bessent, discutiu tornar o estreito 'um pedaço de água sem valor' em dois anos; a OPEP+ manteve inalterada a produção de outubro. 28 de ago. (Dia 182): Brent a cerca de US$ 88,58/barril, segundo o balanço de seis meses de conflito da Al Jazeera, acima da mínima de duas semanas de 26 de ago., já que a alegação do CENTCOM sobre a remoção de minas foi compensada pela alegação rival do IRGC de 'controle decisivo' e pela continuidade de zero exportação de petróleo iraniano desde a retomada do bloqueio em meados de julho. 26 de ago. (Dia 180): o Brent caiu para uma mínima de duas semanas, cerca de US$ 86/barril (WTI cerca de US$ 80/barril), depois que Irã e Omã acordaram um corredor de navegação conjunto temporário pelo Estreito de Ormuz e um projeto de remoção de minas — a primeira desescalada concreta do bloqueio de Ormuz desde que a janela de passagem segura do MOU de junho expirou. 24 de ago. (Dia 178): o Brent recuou 1,3% para cerca de US$ 93,09-93,17/barril com a realização de lucros após duas semanas fortes de alta, enquanto os operadores aguardavam detalhes do pacote de sanções 'Operation Economic Outcast' do secretário do Tesouro, Bessent, e o rial iraniano atingia mínima recorde (cerca de 2,02 milhões por US$ 1 no câmbio de mercado). 21 de ago. (Dia 175): o Brent fechou a US$ 94,39/barril, segunda alta semanal seguida de mais de 5%, embora a CNBC tenha descrito os preços como 'pouco alterados' ao longo do dia depois que o presidente Pezeshkian disse que o Irã deveria encerrar a guerra agora, de uma 'posição de poder e dignidade'. 19 de ago. (Dia 173): o Brent subiu para perto de US$ 92/barril, estendendo os ganhos por uma quarta sessão seguida, depois que os EAU suspenderam o comércio com o Irã por suposto disparo de mísseis, três superpetroleiros ligados à China deram meia-volta durante o trânsito e o graneleiro Minoan Dignity foi atingido perto do Estreito de Ormuz. 17 de ago. (Dia 171): o Brent subiu 2,7% para US$ 90,87/barril com o vencimento do prazo de 60 dias do MOU EUA-Irã sem acordo. 16 de jul. (Dia 139): Brent a cerca de US$ 84,63/barril (TradingEconomics), alta de 6,39% em relação ao mês anterior, com a retomada dos combates em 6-16 de jul. 10 de jul.: mínima de cerca de US$ 76,80/barril. 19 de jun. (Dia 112): cerca de US$ 80,57/barril após o adiamento das negociações de Genebra/Lucerna. 6-7 de jun. (Dia 99-100): pico de cerca de US$ 97/barril com a troca de drones/mísseis. Referência pré-guerra em 27 de fev.: US$ 77,74/barril. 30-31 de ago. (Dia 184-185): o Brent saltou 2,52% para US$ 90,32/barril (WTI +2,41% para US$ 85,41/barril) depois que forças dos EUA atingiram lançadores de foguetes/minas do IRGC na ilha de Larak e o Irã retaliou contra a Jordânia e os EAU — a primeira troca direta de ataques EUA-Irã desde o fim de julho, reprecificando o risco de escalada após semanas de apostas do mercado na desescalada. 10 de set. (Dia 196): o Brent disparou até US$ 109,20/barril durante o dia -- o maior em quase quatro meses -- antes de fechar perto de US$ 107,6/barril, impulsionado pelos alegados ataques do IRGC a embarcações em Ormuz, pela tomada do porto de Mocha, no Iêmen, pelos houthis e por ataques de drones lançados do Iraque que atingiram o oleoduto Leste-Oeste da Arábia Saudita, forçando seu fechamento; o WTI fechou a US$ 102,48/barril. 11 de set. (Dia 197): o Brent recuou para cerca de US$ 104/barril, depois que o Irã anunciou que se reuniria com Estados do Golfo e o Iraque em Omã em 14 de set. para discutir a gestão de Ormuz, atenuando os temores de interrupção do fornecimento. 12-13 de set. (Dia 198-199): os preços se mantiveram perto de US$ 104-105/barril durante o fim de semana; Trump previu que a guerra terminaria 'logo após as eleições de meio de mandato', com a gasolina 'despencando como uma pedra', ao mesmo tempo em que reiterava indiferença ao resultado das conversas de segunda-feira em Omã."
+  },
+  {
+    "id": "hormuz_corridor_status",
+    "label": "Situação do corredor de Ormuz",
+    "value": "9-day strike pause holds; traffic ~40% of pre-war",
+    "color": "red",
+    "source": "Al Jazeera / Middle East Eye / CNBC / The National / Bloomberg / GlobalSecurity.org / Washington Times / gCaptain / Critical Threats Project / Haaretz",
+    "contested": true,
+    "contestNote": "Marinha do IRGC (28-29 de ago.): alega 'controle decisivo' do estreito, diz que ele permanece fechado a qualquer navio que não se coordene com o Irã e acusa os EUA de mentir sobre sua situação. Casa Branca / CENTCOM (27-29 de ago.): dizem que o estreito está aberto e livre de minas, que o bloqueio naval continua plenamente ativo e que o Irã não exporta petróleo desde meados de julho. As duas alegações não podem ser verdadeiras ao mesmo tempo; dados independentes de navegação mostram o tráfego se recuperando parcialmente (cerca de 40% da linha de base pré-guerra de 130-140/dia em 19 de set.), mas ainda muito abaixo do normal. 8 de set.: as alegações do IRGC de ter atingido 2 destróieres dos EUA foram diretamente negadas pelo CENTCOM como 'completamente FALSAS'.",
+    "delta": "Oman-hosted Iran-Gulf Hormuz talks postponed indefinitely at Saudi request (Sept 14); Saudi Arabia reroutes ~2.8M bpd through the strait vs 700,000 bpd in August as daily transits recover to ~40% of pre-war levels; UN fact-finding mission finds 'reasonable grounds' of US war crimes in the Feb 28 Minab/Lamerd strikes (Sept 17); Houthis threaten Riyadh for the first time with a missile intercepted at dawn plus a claimed Yanbu Aramco strike (Sept 19); Iran's military command warns it has intelligence of a new US attack being prepared and threatens 'sustained retaliation' against US bases and any allied state that supports it (Sept 20)",
+    "trend": "up",
+    "lastUpdated": "2026-09-20T18:00:00.000Z",
+    "deltaNote": "8 de set. (Dia 194): o CENTCOM destruiu 5 petroleiros iranianos (Kaviz, Charminar, Horizon 1, Riesco perto do Golfo de Omã; Derya perto da ilha de Kharg) após 2 tentativas fracassadas do IRGC de atingir um navio de guerra dos EUA em outros tantos dias; o Irã retaliou com 20 mísseis balísticos contra a Base Aérea de Al-Azraq, na Jordânia (18 interceptados, sem vítimas), alegou (sem confirmação, negado pelo CENTCOM) ataques aos destróieres DDG-119/DDG-53 e a 8 petroleiros, e afirmou separadamente ter capturado um drone submarino Anduril Dive-LD da Marinha dos EUA perto de Ormuz (o Pentágono diz que ele já havia apresentado defeito). 9 de set. (Dia 195): o petróleo Brent subiu 2,57% para US$ 100,44/barril, ultrapassando US$ 100 pela primeira vez desde julho; o Conselho de Governadores da AIEA encaminhou o Irã ao Conselho de Segurança da ONU pela primeira vez em 20 anos por descumprimento da verificação nuclear, o que o Irã chamou de baseado em 'fabricações'. 5 de set. (Dia 191): o IRGC disparou mísseis balísticos antinavio (de Isfahan/Kerman) contra um porta-aviões e um destróier de mísseis guiados dos EUA no estreito — ambos se esquivaram, sem confirmação de acerto. O CENTCOM retaliou desativando permanentemente os petroleiros M/T Downy (perto de Kharg) e M/T Stark 1 (perto de Jask) e destruindo o M/T Kylo/Noxen (Golfo de Omã, afundou). Trump ameaçou separadamente atacar 'em breve' o local nuclear subterrâneo 'Pickaxe Mountain'. 6 de set. (Dia 192): o IRGC alegou (sem confirmação) um ataque a um barco-drone dos EUA que entrava em Ormuz; o presidente do Parlamento iraniano, Qalibaf, advertiu que a era das 'respostas proporcionais' acabou, prometendo uma resposta 'mais rápida, mais pesada e mais dolorosa' a novos ataques; o CENTCOM informou 92 embarcações redirecionadas, 3 desativadas e 2 abordadas sob o bloqueio. 7 de set. (Dia 193): o secretário do SNSC, Rezaei, disse que o Irã declarará uma nova 'zona restrita' fora de Ormuz, sancionando navios que transitem sem se coordenar com Teerã, ao mesmo tempo em que disse que mapas de um corredor de navegação Irã-Omã haviam sido acordados; o tráfego de petroleiros caiu a uma mínima de quatro meses. 28-29 de ago. (Dia 182-183): o secretário do SNSC do Irã, Rezaei, disse que Teerã está elaborando condições formais para reabrir Ormuz — fim da guerra regional, suspensão do bloqueio naval dos EUA, compensação por danos de guerra e retirada das sanções — enquanto o IRGC alegava separadamente 'controle decisivo' do estreito, contradizendo diretamente o anúncio do CENTCOM de 27-28 de ago. de que as rotas de navegação foram limpas de minas iranianas e que 1.500 embarcações/750 milhões de barris transitaram sob bloqueio desde meados de julho. 26 de ago. (Dia 180): Irã e Omã acordaram um corredor de navegação conjunto temporário de cerca de 11 km de largura (7 milhas) e um projeto de remoção de minas, com 30-60 dias de novas negociações por uma rota permanente — o primeiro alívio concreto do bloqueio de Ormuz desde que a janela de passagem segura do MOU de junho expirou em meados de agosto. 1-2 de set. (Dia 187-188): dois VLCCs com petróleo saudita (Sidr, Senegal Prosperity) atingidos por projéteis desconhecidos perto de Khasab; o CENTCOM citou os ataques a petroleiros e as agressões a forças/bases dos EUA como o gatilho de uma nova onda de ataques em 1º de set. contra locais iranianos de radar, defesa aérea, marítimos e de lançamento de minas (Kermanshah, ilha de Lavan), além de um ataque contestado a uma reunião de casamento em Kuhestak que, segundo o Irã, matou civis. O Irã retaliou em 2 de set. com uma operação coordenada de mísseis/drones contra Camp Titin e a Base Aérea Prince Hassan, na Jordânia (13 mísseis, 10 interceptados), a Base Aérea Ali Al Salem, no Kuwait, a Base Aérea Sheikh Isa, no Bahrein, e instalações ligadas aos EUA perto de Erbil, no Iraque. O petróleo Brent subiu cerca de 5% para perto de US$ 95/barril (1º de set.) e para US$ 96,59/barril (2 de set.), chegando a US$ 96,80/barril em 6 de set. 10 de set. (Dia 196): drones lançados da província iraquiana de Maysan atingiram o oleoduto Leste-Oeste da Arábia Saudita -- a principal rota do reino para contornar Ormuz --, forçando seu fechamento; o Iraque demitiu o comandante responsável e fechou 3 passagens de fronteira com o Irã. 11 de set. (Dia 197): o Irã anunciou que o ministro das Relações Exteriores, Araghchi, se reunirá com homólogos do CCG e o Iraque em Salalah, Omã, em 14 de set. -- a primeira reunião desse tipo entre o Golfo e o Irã desde o início da guerra. 12 de set. (Dia 198): o Ministério das Relações Exteriores do Bahrein disse que não participará de nenhuma reunião com o Irã antes de os laços diplomáticos serem restabelecidos (rompidos desde 2016), citando o padrão de ataques à infraestrutura regional. 13 de set. (Dia 199): o Iraque apreendeu a plataforma de lançamento de drones perto da fronteira iraniana usada no ataque ao oleoduto; separadamente, uma embarcação comercial iraniana foi atingida por um projétil não identificado perto da ilha de Hengam, matando 1 e ferindo 4 -- o ataque não foi reivindicado nem identificado por nenhuma das partes."
+  },
+  {
+    "id": "flights_cancelled",
+    "label": "Voos cancelados",
+    "value": "36,000+",
+    "color": "blue",
+    "source": "FlightAware / Emirates / Al Jazeera / CNN / IEA",
+    "contested": false,
+    "delta": "0",
+    "deltaNote": "Mais de 1.550 embarcações com cerca de 22.500 marítimos presos (Dia 81). 19 de maio (Dia 81): Estados do Golfo adiam ataque dos EUA — pequena janela diplomática; Ormuz com cerca de 5% do tráfego normal; AIE: 'maior interrupção de fornecimento na história do mercado global de petróleo'. 18 de maio (Dia 80): colapso das negociações de paz com o Irã; a ameaça de 'bombas' dos EUA aumenta a incerteza. 4 de maio: zona de controle formal do IRGC.",
+    "trend": "stable",
+    "lastUpdated": "2026-05-19T14:22:45.000Z"
+  },
+  {
+    "id": "countries_affected",
+    "label": "Países afetados",
+    "value": "19+",
+    "color": "blue",
+    "source": "Al Jazeera / Reuters / France 24 / CNN / NewsNation",
+    "contested": false,
+    "trend": "stable",
+    "lastUpdated": "2026-04-02T14:50:00.000Z",
+    "delta": "0",
+    "deltaNote": "Irã, Israel, Líbano, EAU, Bahrein, Kuwait, Catar, Arábia Saudita, Omã, Iraque, Jordânia, Iêmen (houthis), Azerbaijão, Turquia, Chipre, França, Suíça, Paquistão (intermediário), Eslovênia, Tailândia, Malásia. 7 de maio: Israel bombardeia Beirute pela primeira vez desde o cessar-fogo de 17 de abril; Rubio se reúne com o papa Leão XIV no Vaticano. 8 de maio: o Irã lança 2 mísseis balísticos + 3 drones contra os EAU — todos interceptados. Lula, do Brasil, condena a guerra como 'loucura'. Os mercados da Kalshi mostram probabilidades crescentes de acordo."
+  }
+]

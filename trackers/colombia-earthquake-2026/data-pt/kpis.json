@@ -1,0 +1,147 @@
+[
+  {
+    "id": "confirmed-deaths",
+    "label": "Mortes confirmadas",
+    "value": "335",
+    "color": "red",
+    "source": "UNGRD",
+    "contested": false,
+    "contestNote": "O balanço da UNGRD de 15 de set confirmou mais quatro mortes, elevando o total para 335 — a primeira mudança desde 25 de ago, rompendo um patamar de três semanas em 331.",
+    "trend": "up",
+    "delta": "+4 since Aug 25",
+    "deltaDetail": {
+      "value": 4,
+      "direction": "up",
+      "period": "since Aug 25"
+    },
+    "lastUpdated": "2026-12-15"
+  },
+  {
+    "id": "confirmed-injured",
+    "label": "Feridos",
+    "value": "4,516",
+    "color": "amber",
+    "source": "UNGRD",
+    "contested": false,
+    "contestNote": "O balanço da UNGRD de 15 de set revisou ligeiramente para cima o número de feridos, para 4.516, ante 4.505 no balanço de 7 de set.",
+    "trend": "up",
+    "delta": "+11 since Sept 7",
+    "deltaDetail": {
+      "value": 11,
+      "direction": "up",
+      "period": "since Sept 7"
+    },
+    "lastUpdated": "2026-09-15T16:04:00.000Z"
+  },
+  {
+    "id": "missing-persons",
+    "label": "Desaparecidos",
+    "value": "105",
+    "color": "amber",
+    "source": "UNGRD",
+    "contested": false,
+    "contestNote": "O balanço da UNGRD de 15 de set reduziu ainda mais os desaparecidos, para 105 — ante 111 em 7 de set — à medida que continua o trabalho de identificação.",
+    "trend": "down",
+    "delta": "-6 since Sept 7",
+    "deltaDetail": {
+      "value": -6,
+      "direction": "down",
+      "period": "since Sept 7"
+    },
+    "lastUpdated": "2026-09-15T16:04:00.000Z"
+  },
+  {
+    "id": "displaced-families",
+    "label": "Famílias afetadas",
+    "value": "303,934",
+    "color": "blue",
+    "source": "UNGRD",
+    "contested": true,
+    "contestNote": "O balanço da UNGRD de 15 de set registrou 486.917 pessoas afetadas em 303.934 famílias, em 500 municípios e 16 departamentos — ante 296.738 famílias em 7 de set.",
+    "delta": "+7,196 since Sept 7",
+    "deltaDetail": {
+      "value": 7196,
+      "direction": "up",
+      "period": "since Sept 7"
+    },
+    "lastUpdated": "2026-09-15T16:04:00.000Z"
+  },
+  {
+    "id": "buildings-destroyed",
+    "label": "Estruturas destruídas",
+    "value": "36,478+",
+    "color": "red",
+    "source": "UNGRD",
+    "contested": true,
+    "contestNote": "O balanço da UNGRD de 15 de set citou 36.478 casas destruídas (ante 36.326 em 7 de set) e 206.931 danificadas (ante 202.002), em 500 municípios, com 758 edifícios desabados e outros 6.047 danificados — além de 397 centros de saúde e 4.316 escolas afetados.",
+    "trend": "up",
+    "deltaDetail": {
+      "value": 152,
+      "direction": "up",
+      "period": "since Sept 7"
+    },
+    "lastUpdated": "2026-09-15T16:04:00.000Z"
+  },
+  {
+    "id": "departments-affected",
+    "label": "Departamentos afetados",
+    "value": "16",
+    "color": "blue",
+    "source": "UNGRD",
+    "contested": true,
+    "contestNote": "Mantém-se em 16 departamentos no balanço da UNGRD de 15 de set, mas a contagem de municípios aumentou para 500 (de 498 em 7 de set); segue sem esclarecimento qual departamento foi acrescentado além dos 15 originais do Decreto 1261.",
+    "lastUpdated": "2026-09-15T16:04:00.000Z"
+  },
+  {
+    "id": "reconstruction-cost",
+    "label": "Estimativa de custo de reconstrução",
+    "value": "COP 58.29T (~US$18B)",
+    "color": "red",
+    "source": "UNGRD recovery plan via Rio Times, Nov 11",
+    "contested": true,
+    "contestNote": "O Plano de Ação Específico de Recuperação da UNGRD, divulgado em 11 de nov, estima o custo programado de reconstrução em COP 58,29 tri (~US$ 18,0 bi) — um valor de planejamento, não um orçamento — com COP 15,04 tri identificados e uma lacuna de COP 43,25 tri; a Defensoria contabilizou apenas COP 8,21 tri identificados. Antes: uma avaliação conjunta de danos PNUD-UNGRD divulgada em 30 de ago estimou os danos físicos diretos totais em COP 42,1 trilhões (2,3% do PIB) — COP 37,4 tri em moradias e COP 4,8 tri em saúde, educação e infraestrutura comunitária — acima da estimativa preliminar anterior do governo, de COP 30 tri. Em 17 de set, a diretora regional do PNUD para América Latina e Caribe, Michelle Muschett, citou um valor inicial separado do PNUD, de cerca de US$ 14 bilhões — acima da própria estimativa do governo, de US$ 9,5 bi, para o esforço de reconstrução em três fases do 'Plano Milagro'. As estimativas independentes ainda vão dos US$ 1–2 bi da Oxford Economics a cerca de US$ 40 bi do USGS (7% do PIB).",
+    "trend": "up",
+    "delta": "+16.2T vs COP 42.1T (Aug 30)",
+    "deltaDetail": {
+      "value": 16.19,
+      "direction": "up",
+      "period": "since Aug 30"
+    },
+    "lastUpdated": "2026-12-12"
+  },
+  {
+    "id": "aftershocks-recorded",
+    "label": "Réplicas registradas",
+    "value": "1,500+ Istmina swarm; 900+ Chaparral swarm",
+    "color": "amber",
+    "source": "Servicio Geológico Colombiano",
+    "contested": false,
+    "contestNote": "O enxame superficial original ligado ao Chocó, perto de Istmina/Medio San Juan/Sipí/Litoral del San Juan, passou de 1.500 eventos até 25 de set (29 deles M4,0+), com outra réplica M4,0 perto de Istmina em 26 de set. Uma segunda sequência, sem relação confirmada, começou em 20 de set perto de Chaparral, Tolima — um sistema de falhas diferente que o SGC ainda investiga quanto a qualquer transferência de tensão com a ruptura Mw7,4 de 10 de ago — e havia registrado 891 de 924 eventos regionais até 26 de set, aproximando-se de 1.000 em uma semana, com um M4,5 em 26 de set e um M4,2 em 27 de set. O SGC não publicou um agregado combinado mais recente.",
+    "trend": "up",
+    "lastUpdated": "2026-09-27T00:00:00.000Z"
+  },
+  {
+    "id": "marshall-plan-pledge",
+    "label": "Compromisso de reconstrução 'Plano Marshall' do Chocó",
+    "value": "COP 3T (~$960M)",
+    "color": "green",
+    "source": "Finance Colombia / Pulzo",
+    "contested": true,
+    "contestNote": "Compromisso de COP 2 tri do setor privado + pacote de infraestrutura do governo de COP 1 tri, anunciado na cúpula empresarial de Quibdó de 7 de set. Vários veículos de língua inglesa inicialmente superestimaram a parcela de COP 1 tri do governo como 'US$ 1 bilhão' (na verdade ~US$ 320 mi) — um erro de tradução de 'billón' corrigido pelo Rio Times Online em 8 de set.",
+    "trend": "up",
+    "delta": "new, Sept 7",
+    "lastUpdated": "2026-09-09T00:00:00.000Z"
+  },
+  {
+    "id": "reconstruction-decrees-signed",
+    "label": "Decretos de reconstrução assinados",
+    "value": "11",
+    "color": "blue",
+    "source": "Presidencia / Infobae",
+    "contested": false,
+    "contestNote": "O presidente de la Espriella assinou 11 decretos em 9 de set para acelerar a reconstrução, centrados no Decreto 1379, que cria o fundo fiduciário Fondo Patria Milagro, além de uso único da reserva de pensões Fonpet, reparos de infraestrutura de energia do Fondes, um mecanismo de abatimento de impostos 'obras por impuestos', acesso excepcional a dados do DANE e flexibilidade para a continuidade escolar.",
+    "trend": "up",
+    "delta": "new, Sept 9",
+    "lastUpdated": "2026-09-11T17:30:00.000Z"
+  }
+]

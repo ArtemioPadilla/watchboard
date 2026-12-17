@@ -1,0 +1,105 @@
+[
+  {
+    "id": "combined_personnel",
+    "label": "Efetivo ativo combinado",
+    "value": "~1.4M",
+    "color": "blue",
+    "source": "Al Jazeera / 2026 Global Firepower Index",
+    "contested": false,
+    "lastUpdated": "2026-08-20T12:00:00Z"
+  },
+  {
+    "id": "combined_defense_budget",
+    "label": "Gastos anuais combinados em defesa",
+    "value": "$124.4B",
+    "color": "green",
+    "source": "Al Jazeera / 2026 Global Firepower Index",
+    "contested": false,
+    "deltaNote": "Arábia Saudita US$ 63,9 bi, Turquia US$ 51,4 bi, Paquistão US$ 9,1 bi",
+    "lastUpdated": "2026-08-20T12:00:00Z"
+  },
+  {
+    "id": "combined_aircraft",
+    "label": "Aeronaves combinadas",
+    "value": "3,415",
+    "color": "blue",
+    "source": "Al Jazeera / 2026 Global Firepower Index",
+    "contested": false,
+    "lastUpdated": "2026-08-20T12:00:00Z"
+  },
+  {
+    "id": "combined_tanks",
+    "label": "Tanques combinados",
+    "value": "6,046",
+    "color": "blue",
+    "source": "Al Jazeera / 2026 Global Firepower Index",
+    "contested": false,
+    "lastUpdated": "2026-08-20T12:00:00Z"
+  },
+  {
+    "id": "combined_naval",
+    "label": "Ativos navais combinados",
+    "value": "344",
+    "color": "blue",
+    "source": "Al Jazeera / 2026 Global Firepower Index",
+    "contested": false,
+    "deltaNote": "Inclui 33 fragatas, 24 corvetas, 22 submarinos",
+    "lastUpdated": "2026-08-20T12:00:00Z"
+  },
+  {
+    "id": "days_since_signing",
+    "label": "Dias desde a assinatura em Meca",
+    "value": "50",
+    "color": "amber",
+    "source": "Watchboard (from Aug 7, 2026 signing date)",
+    "contested": false,
+    "trend": "up",
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "1d"
+    },
+    "lastUpdated": "2026-09-26T14:00:00.000Z",
+    "dayCounter": { "from": "startDate", "mode": "daysSince" }
+  },
+  {
+    "id": "alliance_secretariat",
+    "label": "Secretariado permanente",
+    "value": "Riyadh (Pakistani-led)",
+    "color": "green",
+    "source": "Al Jazeera / Dawn",
+    "contested": false,
+    "deltaNote": "Confirmado em 31 de ago. de 2026 em Istambul: o pacto foi formalmente rebatizado \"Aliança de Defesa de Meca\", com secretariado sediado em Riade. Em 23 de set. de 2026, o Paquistão nomeou o tenente-general reformado Nauman Mahmood como primeiro secretário-geral do secretariado, por um mandato de três anos.",
+    "lastUpdated": "2026-09-25T18:51:44.000Z"
+  },
+  {
+    "id": "pakistani_troops_deployed",
+    "label": "Tropas paquistanesas enviadas à Arábia Saudita",
+    "value": "8,000–13,000",
+    "color": "amber",
+    "source": "Wikipedia (Saudi Arabia in the 2026 Iran war / Strategic Mutual Defence Agreement)",
+    "contested": true,
+    "contestNote": "Relatos do período de guerra (maio de 2026) citam cerca de 8.000 soldados; relatos posteriores ao cessar-fogo citam 13.000 — nenhum número único e autoritativo foi publicado.",
+    "lastUpdated": "2026-08-20T12:00:00Z"
+  },
+  {
+    "id": "accession_candidates",
+    "label": "Candidatos à adesão nomeados",
+    "value": "7",
+    "color": "amber",
+    "source": "Al Jazeera / ThePrint",
+    "contested": false,
+    "deltaNote": "Egito, Catar, Kuwait, Bahrein, Jordânia e Síria foram citados por autoridades/analistas; o conselheiro de Relações Exteriores de Bangladesh sinalizou abertura em 20 de ago. Nenhum aderiu formalmente até 21 de ago. de 2026",
+    "lastUpdated": "2026-08-21T15:00:05Z"
+  },
+  {
+    "id": "air_defense_assistance_requested",
+    "label": "Países solicitados para apoio de defesa aérea",
+    "value": "4",
+    "color": "amber",
+    "source": "AP (via Yahoo News)",
+    "contested": false,
+    "deltaNote": "França, Reino Unido, Paquistão e Egito foram solicitados a fornecer equipes de defesa aérea depois que os estoques de interceptadores da Arábia Saudita se esgotaram na guerra com o Irã em 2026; um pedido bilateral fora da própria estrutura institucional do pacto de Meca. Em 24 de set., a França confirmou que enviaria tropas, radar e sistemas de defesa para proteger o porto petrolífero de Yanbu — o primeiro dos quatro a converter sua oferta em um envio concreto.",
+    "lastUpdated": "2026-09-26T14:00:00.000Z"
+  }
+]

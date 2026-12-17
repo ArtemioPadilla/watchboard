@@ -1,0 +1,103 @@
+[
+  {
+    "id": "population-2024",
+    "label": "População",
+    "value": "216.4 million",
+    "color": "blue",
+    "source": "IBGE (2024 estimate)",
+    "contested": false,
+    "delta": "+0.7%/yr",
+    "deltaNote": "Taxa de crescimento anual em queda; urbanização em 87%",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "gdp-2024",
+    "label": "PIB (nominal)",
+    "value": "$2.18 trillion",
+    "color": "green",
+    "source": "Banco Central do Brasil / World Bank (2024)",
+    "contested": false,
+    "delta": "+3.4%",
+    "deltaNote": "Crescimento real do PIB em 2024 — o mais forte da América Latina",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "gini-2024",
+    "label": "Coeficiente de Gini",
+    "value": "50.3",
+    "color": "amber",
+    "source": "IBGE — PNAD Contínua (2024)",
+    "contested": true,
+    "contestNote": "Melhorou em relação a 53,4 (2021), mas o Brasil segue entre as grandes economias mais desiguais do mundo",
+    "delta": "-1.2 pts",
+    "deltaNote": "Em queda desde o pico da era Bolsonaro; políticas sociais de Lula são apontadas como causa",
+    "trend": "down",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "unemployment-2026",
+    "label": "Taxa de desemprego",
+    "value": "5.3%",
+    "color": "green",
+    "source": "IBGE — PNAD Contínua (quarter ended July 2026)",
+    "contested": false,
+    "delta": "-0.1 pts",
+    "deltaNote": "Abaixo dos 5,4%; outra leitura trimestral de mínima histórica da PNAD Contínua",
+    "deltaDetail": { "value": -0.1, "direction": "down", "period": "since Jun 2026" },
+    "trend": "down",
+    "lastUpdated": "2026-08-27"
+  },
+  {
+    "id": "inflation-ipca-2024",
+    "label": "Inflação (IPCA)",
+    "value": "4.47%",
+    "color": "amber",
+    "source": "IBGE — IPCA-15 preview (12-month, September 2026)",
+    "contested": false,
+    "delta": "-0.05 pts",
+    "deltaNote": "A prévia do IPCA-15 esfria mais, para 4,47% em 12 meses (de 4,52% em julho); ainda acima do teto da meta do BC. A variação mensal saltou 0,70% com um reajuste tarifário de eletricidade",
+    "deltaDetail": { "value": -0.05, "direction": "down", "period": "since Jul 2026" },
+    "trend": "down",
+    "lastUpdated": "2026-09-25"
+  },
+  {
+    "id": "amazon-deforestation-2024",
+    "label": "Alertas de desmatamento na Amazônia (mínima de 13 anos)",
+    "value": "2,874 km²",
+    "color": "green",
+    "source": "INPE — Sistema DETER (Aug 2025–Jul 2026 monitoring year)",
+    "contested": false,
+    "delta": "-36%",
+    "deltaNote": "Menor total de alertas de desmatamento desde que o DETER começou, em 2015; menor no geral desde 2012/13",
+    "trend": "down",
+    "lastUpdated": "2026-08-10"
+  },
+  {
+    "id": "jan8-convictions",
+    "label": "Condenados pelos atos de 8 de janeiro",
+    "value": "310+",
+    "color": "red",
+    "source": "STF — Ações Penais 8 de Janeiro (2024)",
+    "contested": true,
+    "contestNote": "Aliados de Bolsonaro alegam que as penas são excessivas; grupos de direitos humanos dizem que o processo foi justo",
+    "delta": "+310",
+    "deltaNote": "De mais de 1.430 presos; penas médias de 15–17 anos",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "bolsa-familia-beneficiaries",
+    "label": "Beneficiários do Bolsa Família",
+    "value": "21.1 million families",
+    "color": "blue",
+    "source": "Ministério do Desenvolvimento e Assistência Social (2024)",
+    "contested": true,
+    "contestNote": "Críticos dizem que o programa ampliado cria dependência; apoiadores citam evidências de redução da pobreza",
+    "delta": "+65%",
+    "deltaNote": "Aumento em relação aos 12,9 milhões de famílias (2022), depois que Lula ampliou a cobertura",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  }
+]

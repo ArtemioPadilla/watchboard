@@ -1,0 +1,123 @@
+[
+  {
+    "id": "population",
+    "label": "População total",
+    "value": "122.6M",
+    "color": "red",
+    "source": "Statistics Bureau of Japan, 2024",
+    "contested": false,
+    "delta": "-910,000",
+    "deltaNote": "Perda líquida de população em 2024 — 9º ano consecutivo de queda",
+    "trend": "down",
+    "lastUpdated": "2026-04-26T00:00:00Z"
+  },
+  {
+    "id": "nominal-gdp",
+    "label": "PIB nominal (USD)",
+    "value": "$4.03T",
+    "color": "blue",
+    "source": "World Bank, 2024",
+    "contested": false,
+    "delta": "4th globally",
+    "deltaNote": "Caiu da 3ª para a 4ª maior economia em 2023 devido ao enfraquecimento do iene",
+    "trend": "down",
+    "lastUpdated": "2026-04-26T00:00:00Z"
+  },
+  {
+    "id": "debt-to-gdp",
+    "label": "Dívida do governo / PIB",
+    "value": "236.7%",
+    "color": "red",
+    "source": "IMF Fiscal Monitor, 2024",
+    "contested": false,
+    "delta": "+2.5 pp YoY",
+    "deltaNote": "A maior entre o G7; ~88% detida internamente por instituições japonesas",
+    "trend": "up",
+    "lastUpdated": "2026-04-26T00:00:00Z"
+  },
+  {
+    "id": "fertility-rate",
+    "label": "Taxa de fecundidade total",
+    "value": "1.15",
+    "color": "red",
+    "source": "Ministry of Health, Labour and Welfare, 2024",
+    "contested": false,
+    "delta": "-0.05 from 2023",
+    "deltaNote": "Mínima recorde; 686.061 nascimentos em 2024 — o menor desde o início dos registros",
+    "trend": "down",
+    "lastUpdated": "2026-04-26T00:00:00Z"
+  },
+  {
+    "id": "defense-budget",
+    "label": "Orçamento de defesa (ano fiscal 2026)",
+    "value": "¥9.035T",
+    "color": "amber",
+    "source": "Ministry of Defense Japan, FY2026 Budget",
+    "contested": false,
+    "delta": "~1.7% of GDP",
+    "deltaNote": "12ª máxima recorde consecutiva; primeiro ano acima de ¥ 9 tri. O ministério pediu mais ¥ 8,9 tri (~US$ 56 bi) para o ano fiscal 2027, último ano do plano quinquenal de reforço de ¥ 43 tri; em 31 de ago de 2026 detalhou o pedido centrado em uma plataforma de comando com 'orquestrador de IA', mísseis hipersônicos lançados de submarinos e drones de ataque produzidos em massa, após o livro branco 'Defesa do Japão 2026' de 4 de ago. Meta de 2,0% do PIB até o ano fiscal 2027 sob a Estratégia de Segurança Nacional de 2022",
+    "trend": "up",
+    "lastUpdated": "2026-08-31T00:00:00Z"
+  },
+  {
+    "id": "cpi-inflation",
+    "label": "Inflação anual IPC (previsão do ano fiscal 2026)",
+    "value": "2.8%",
+    "color": "amber",
+    "source": "Bank of Japan Outlook Report, April 2026",
+    "contested": false,
+    "delta": "Above 2% target",
+    "deltaNote": "O BOJ elevou a previsão de IPC do ano fiscal 2026 para 2,8% (de 1,9%) citando a interrupção de energia no Oriente Médio; o BOJ manteve a taxa em 0,75% em abril de 2026",
+    "trend": "up",
+    "lastUpdated": "2026-05-27T00:00:00Z"
+  },
+  {
+    "id": "unemployment",
+    "label": "Taxa de desemprego",
+    "value": "2.5%",
+    "color": "green",
+    "source": "Statistics Bureau of Japan, 2024",
+    "contested": false,
+    "delta": "-0.1 pp YoY",
+    "deltaNote": "Perto do pleno emprego; entre as menores taxas da OCDE",
+    "trend": "down",
+    "lastUpdated": "2026-04-26T00:00:00Z"
+  },
+  {
+    "id": "trade-balance",
+    "label": "Balança comercial (2024)",
+    "value": "-¥5.5T",
+    "color": "red",
+    "source": "Ministry of Finance Japan, 2024",
+    "contested": false,
+    "delta": "Deficit",
+    "deltaNote": "Mudança histórica em relação a nação superavitária; importações de energia e iene fraco são os principais fatores",
+    "trend": "down",
+    "lastUpdated": "2026-04-26T00:00:00Z"
+  },
+  {
+    "id": "boj-policy-rate",
+    "label": "Taxa de política do BOJ",
+    "value": "1.00%",
+    "color": "amber",
+    "source": "Bank of Japan, July 31, 2026",
+    "contested": false,
+    "delta": "Held at 1.00%; Sept 18 hike widely expected",
+    "deltaNote": "Maior desde setembro de 1995. O BOJ manteve a taxa em sua reunião de 31 de julho; depois que o PIB do 2º tri foi revisado para cima para 1,4% anualizado (de 1,1%) em 7 de set, os mercados de swap precificaram ~98% de probabilidade de alta de 25 pb para 1,25% na reunião de 18 de set de 2026, com nova alta para 1,5% em grande parte precificada até janeiro de 2027",
+    "trend": "up",
+    "lastUpdated": "2026-09-07T00:00:00Z"
+  },
+  {
+    "id": "yen-exchange-rate",
+    "label": "Iene / dólar americano",
+    "value": "¥153.6",
+    "color": "amber",
+    "source": "Reuters/Bloomberg, September 7-9, 2026",
+    "contested": false,
+    "delta": "Strengthened from ¥157.6 (Aug 3 post-intervention level)",
+    "deltaNote": "O iene se fortaleceu cerca de 3,6% no último mês, ao nível mais firme em cerca de 7 meses, com o mercado precificando uma alta quase certa de juros pelo BOJ em 18 de set após a revisão do PIB do 2º tri. O iene mais forte pesou sobre os exportadores, puxando o Nikkei 225 levemente para baixo, a ~65.143 em 9 de set",
+    "deltaDetail": { "value": -4.0, "direction": "down", "period": "since Aug 3" },
+    "trend": "down",
+    "lastUpdated": "2026-09-09T00:00:00Z"
+  }
+]

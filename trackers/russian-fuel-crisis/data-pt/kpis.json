@@ -1,0 +1,217 @@
+[
+  {
+    "id": "regions-affected",
+    "label": "Regiões com escassez de combustível",
+    "value": "78 of 83",
+    "color": "red",
+    "source": "Novaya Gazeta / Wikipedia tracker, Jul 2026",
+    "contested": true,
+    "contestNote": "As estimativas variam por fonte e data: a Novaya Gazeta contou 78 de 83 regiões mais territórios ocupados em 2 de jul. de 2026; alguns relatos sobre território controlado pela Rússia (incluindo regiões ocupadas) indicam 88 de 89.",
+    "trend": "up",
+    "lastUpdated": "2026-08-20T00:00:00Z"
+  },
+  {
+    "id": "population-affected",
+    "label": "Pessoas afetadas pela escassez",
+    "value": "50 million (35% of population)",
+    "color": "red",
+    "source": "Financial Times, Jul 9 2026",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-08-20T00:00:00Z"
+  },
+  {
+    "id": "refining-capacity-offline",
+    "label": "Capacidade de refino desativada",
+    "value": "20–43%",
+    "color": "amber",
+    "source": "IEA / Ukraine General Staff / Finnish President Stubb, Jul 2026",
+    "contested": true,
+    "contestNote": "A AIE diz \"mais de 20%\"; o Estado-Maior ucraniano alega 42,74%; o presidente finlandês Alexander Stubb estimou 40%. A Reuters constatou separadamente que o processamento nacional total caiu apenas 3–6%, pois refinarias não afetadas compensaram em parte.",
+    "trend": "up",
+    "lastUpdated": "2026-08-20T00:00:00Z"
+  },
+  {
+    "id": "gasoline-retail-price",
+    "label": "Preço no varejo da AI-95",
+    "value": "77.86 RUB/L official; 200–350 RUB/L black market (Crimea)",
+    "color": "amber",
+    "source": "Rosstat via The Moscow Times, Dec 9 2026 (week of Dec 1-7) / Meduza, Aug 27 2026",
+    "contested": true,
+    "contestNote": "As médias nacionais oficiais da Rosstat permanecem bem abaixo dos preços de postos independentes e do mercado negro; a diferença é mais extrema na Crimeia ocupada, onde a AI-95 teve média de 155,96 RUB/L mesmo em postos que informam formalmente, com preços do mercado negro não oficiais relatados muito mais altos ainda.",
+    "delta": "+0.74 RUB/L",
+    "deltaDetail": {
+      "value": 0.74,
+      "direction": "up",
+      "period": "7d"
+    },
+    "deltaNote": "Monitoramento semanal da Rosstat: AI-95 a 77,86 RUB/L em 7 de dez. contra 77,12 em 30 de nov.; gasolina no varejo +1,0% na semana, +0,8% na semana anterior",
+    "trend": "up",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "crude-throughput",
+    "label": "Taxa de processamento de petróleo bruto",
+    "value": "~3.2M bbl/day (Nov 2026, lowest since late 1990s)",
+    "color": "red",
+    "source": "Kpler / Bloomberg via Transport Topics, Dec 1 2026",
+    "contested": false,
+    "delta": "-1.0M bbl/day",
+    "deltaDetail": {
+      "value": -1.0,
+      "direction": "down",
+      "period": "since Oct 2026"
+    },
+    "deltaNote": "Abaixo de cerca de 4,2 milhões de barris/dia em outubro; pelo menos 18 refinarias atacadas desde o fim de outubro; a Kpler espera uma recuperação parcial para 3,5-3,6 milhões em dezembro",
+    "trend": "down",
+    "lastUpdated": "2026-12-17"
+  },
+  {
+    "id": "states-of-emergency",
+    "label": "Regiões em estado de emergência",
+    "value": "5+ (Crimea, Sevastopol, Penza, Irkutsk, Zabaykalsky)",
+    "color": "red",
+    "source": "Regional decrees, Jun–Jul 2026",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-08-20T00:00:00Z"
+  },
+  {
+    "id": "belarus-gasoline-imports",
+    "label": "Importações de gasolina da Belarus",
+    "value": "~141,000 tonnes/month",
+    "color": "blue",
+    "source": "Meduza / Belarusian export data, Jun 2026",
+    "contested": false,
+    "delta": "~20x YoY",
+    "trend": "up",
+    "lastUpdated": "2026-08-20T00:00:00Z"
+  },
+  {
+    "id": "inflation-forecast-2026",
+    "label": "Previsão de inflação para o fim de 2026",
+    "value": "6.2%",
+    "color": "amber",
+    "source": "Analyst consensus / Bank of Russia commentary, Jul 2026",
+    "contested": false,
+    "delta": "+4.2pp",
+    "deltaNote": "A inflação mensal de junho atingiu 10,6% anualizada, acima de 2% em maio",
+    "trend": "up",
+    "lastUpdated": "2026-08-20T00:00:00Z"
+  },
+  {
+    "id": "petrol-station-availability",
+    "label": "Disponibilidade de postos de combustível em todo o país",
+    "value": "49% of stations",
+    "color": "red",
+    "source": "Driver reports via United24 Media / Moscow Times, Dec 1 2026",
+    "contested": false,
+    "delta": "-41pp",
+    "deltaNote": "Queda de 90% em 10 de nov. para 49% em 29 de nov.",
+    "trend": "down",
+    "lastUpdated": "2026-12-11",
+    "deltaDetail": {
+      "value": -41,
+      "direction": "down",
+      "period": "since Nov 10"
+    }
+  },
+  {
+    "id": "regions-under-rationing",
+    "label": "Regiões com racionamento ativo de venda de combustível",
+    "value": "63 of 85 (+19 localized)",
+    "color": "red",
+    "source": "TASS / RBC-Ukraine, Aug 23 2026",
+    "contested": false,
+    "delta": "+4",
+    "deltaNote": "Acima de 59 regiões em 20 de ago.; Putin reconheceu 'certos inconvenientes' no mesmo dia",
+    "trend": "up",
+    "lastUpdated": "2026-08-23T00:00:00Z"
+  },
+  {
+    "id": "moscow-station-availability",
+    "label": "Disponibilidade de postos de gasolina na região de Moscou",
+    "value": "~20-23% of stations",
+    "color": "red",
+    "source": "Meduza (GdeBenz app data), Aug 18-19 2026",
+    "contested": false,
+    "delta": "-63pp",
+    "deltaNote": "A região de Moscou caiu de 62% (6 de ago.) para 23% (19 de ago.); a cidade de Moscou caiu de 53% para cerca de 20% na mesma janela",
+    "trend": "down",
+    "lastUpdated": "2026-08-23T00:00:00Z"
+  },
+  {
+    "id": "gasoline-output-vs-demand",
+    "label": "Produção de gasolina vs. demanda interna",
+    "value": "~70% (80,000 vs 115,000 t/day)",
+    "color": "red",
+    "source": "Reuters, Aug 29 2026",
+    "contested": false,
+    "delta": "-35,000 t/day gap",
+    "deltaNote": "Abaixo de cerca de 80% (média de 90.000 t/dia) no início de agosto, após novos ataques de drones às refinarias de Perm, Nizhny Novgorod e Yaroslavl; um novo ataque em 30 de ago. atingiu Kirishi (KINEF), a segunda maior refinaria da Rússia, justamente quando se preparava para retomar a produção após reparos anteriores",
+    "trend": "down",
+    "lastUpdated": "2026-08-30T00:00:00Z"
+  },
+  {
+    "id": "diesel-refineries-curtailed",
+    "label": "Seis principais refinarias de diesel paralisadas ou com produção reduzida",
+    "value": "3 of 6 largest (50%)",
+    "color": "red",
+    "source": "Reuters via Meduza / Kyiv Post, Sep 15 2026",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-09-15T00:00:00Z"
+  },
+  {
+    "id": "ai92-ai95-station-unavailability",
+    "label": "Postos sem AI-92 / AI-95",
+    "value": "45% / 53% of stations",
+    "color": "red",
+    "source": "Novaya Gazeta Europe via UA.News, Sep 17 2026",
+    "contested": false,
+    "delta": "+12pp / +15pp",
+    "deltaNote": "Acima de 33% (AI-92) / 38% (AI-95) indisponíveis no fim de agosto; postos com restrições de venda agora em 11-12%, filas relatadas em 20-27% dos postos, pior em São Petersburgo/oblast de Leningrado",
+    "trend": "up",
+    "lastUpdated": "2026-09-17T00:00:00Z"
+  },
+  {
+    "id": "moscow-kapotnya-refinery-hit",
+    "label": "Capacidade de refino atingida na região de Moscou",
+    "value": "Kapotnya refinery fully halted (40% of Moscow's fuel)",
+    "color": "red",
+    "source": "Kyiv Post / Ukrainska Pravda / Militarnyi, Sep 20-21 2026",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-09-23T00:00:00Z"
+  },
+  {
+    "id": "samara-ufa-refineries-struck",
+    "label": "Refinarias adicionais atacadas (22 de set.)",
+    "value": "Kuibyshev (Samara) + Bashneft-UNPZ (Ufa)",
+    "color": "red",
+    "source": "The Moscow Times / Militarnyi / Kyiv Independent, Sep 22 2026",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-09-23T00:00:00Z"
+  },
+  {
+    "id": "perm-novoshakhtinsk-refineries-struck-again",
+    "label": "Refinarias atacadas novamente (25 de set.)",
+    "value": "Perm (6th strike since April) + Novoshakhtinsk re-hit",
+    "color": "red",
+    "source": "Militarnyi / The Moscow Times / Kyiv Post, Sep 25 2026",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-09-25T19:09:52Z"
+  },
+  {
+    "id": "ilsky-refinery-struck",
+    "label": "Refinaria de Ilsky atacada (26 de set.) — 3 mortos",
+    "value": "Krasnodar refinery halted, 17th strike since war began",
+    "color": "red",
+    "source": "Bloomberg / Kyiv Independent / Militarnyi, Sep 26 2026",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-09-27T00:00:00Z"
+  }
+]

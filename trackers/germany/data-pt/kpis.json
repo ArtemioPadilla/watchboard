@@ -1,0 +1,99 @@
+[
+  {
+    "id": "population",
+    "label": "População",
+    "value": "83.5M",
+    "color": "blue",
+    "source": "Federal Statistical Office (Destatis), 2024",
+    "contested": false,
+    "delta": "+200K",
+    "deltaNote": "Crescimento líquido impulsionado pela imigração, compensando em parte a baixa taxa de natalidade (1,46 filho por mulher)",
+    "trend": "stable",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "gdp-nominal",
+    "label": "PIB (nominal)",
+    "value": "€3.9T",
+    "color": "amber",
+    "source": "Destatis, 2024 estimate",
+    "contested": false,
+    "delta": "-0.2%",
+    "deltaNote": "A Alemanha entrou em recessão leve em 2024 em meio a custos elevados de energia e demanda industrial fraca; 4ª maior economia do mundo",
+    "trend": "down",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "bundeswehr-strength",
+    "label": "Efetivo da Bundeswehr",
+    "value": "186,700",
+    "color": "amber",
+    "source": "German Defense Ministry, July 31, 2026 (dpa wire)",
+    "contested": false,
+    "delta": "+3,700",
+    "deltaNote": "Maior efetivo em 13 anos, dentro do corredor-meta de 2026 de 186.000–190.000; candidaturas +26% a/a; meta de 203.000 até 2031 com o fundo especial de €100 bi",
+    "trend": "up",
+    "lastUpdated": "2026-08-27"
+  },
+  {
+    "id": "years-reunified",
+    "label": "Anos desde a reunificação",
+    "value": "36",
+    "color": "green",
+    "source": "German reunification, October 3, 1990",
+    "contested": false,
+    "deltaNote": "As lacunas econômicas e sociais Leste–Oeste persistem apesar de mais de €2 tri em transferências desde 1990",
+    "trend": "stable",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "afd-vote-share-2025",
+    "label": "Posição da AfD nas pesquisas (set de 2026)",
+    "value": "30%",
+    "color": "red",
+    "source": "GMS Institute, published Sep 15, 2026 (fielded Sep 9–14)",
+    "contested": false,
+    "delta": "+2pp",
+    "deltaDetail": { "value": 2, "direction": "up", "period": "since Aug 18" },
+    "deltaNote": "A AfD atinge recorde de 30% no país, 10 p.p. à frente dos 20% da CDU/CSU (GMS, campo de 9 a 14 de set) — pior resultado da CDU/CSU na história do GMS, dias antes das eleições de 20 de set em Berlim e Mecklenburg-Vorpommern; o cordão sanitário contra coalizão com a AfD é mantido por todos os partidos",
+    "trend": "up",
+    "lastUpdated": "2026-09-15"
+  },
+  {
+    "id": "public-debt-gdp",
+    "label": "Dívida pública / PIB",
+    "value": "63.2%",
+    "color": "amber",
+    "source": "Deutsche Bundesbank, 2024",
+    "contested": false,
+    "delta": "+2.1pp",
+    "deltaNote": "Freio da dívida (Schuldenbremse) suspenso em 2020–2023; debate sobre reformá-lo para financiar defesa e transição climática",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "asylum-applications-2023",
+    "label": "Pedidos de asilo (2023)",
+    "value": "351,915",
+    "color": "red",
+    "source": "Federal Office for Migration and Refugees (BAMF), 2024",
+    "contested": true,
+    "contestNote": "A política migratória é central no debate eleitoral de 2025; o governo Merz promete controles permanentes de fronteira e deportações",
+    "delta": "+51%",
+    "deltaNote": "Maior desde a crise de 2016; requerentes principalmente do Afeganistão, da Síria e da Turquia",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "defense-spending-gdp",
+    "label": "Gastos com defesa (% do PIB)",
+    "value": "2.3%",
+    "color": "green",
+    "source": "SIPRI Military Expenditure Report, 2026",
+    "contested": false,
+    "delta": "+0.73pp",
+    "deltaNote": "A Alemanha é a maior gastadora militar da Europa em 2026, com US$ 114 bi (alta de 24% a/a); prometeu chegar a 3,5% do PIB até 2029",
+    "trend": "up",
+    "lastUpdated": "2026-05-09"
+  }
+]

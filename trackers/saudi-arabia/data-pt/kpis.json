@@ -1,0 +1,113 @@
+[
+  {
+    "id": "oil-production",
+    "label": "Produção diária de petróleo (real)",
+    "value": "~9.22M bbl/day (Nov avg)",
+    "color": "amber",
+    "source": "Bloomberg survey via Energy Connects, Dec 2026",
+    "contested": false,
+    "delta": "Bloomberg survey: Saudi output fell 650,000 bbl/day in November; OPEC's own Oct figure was 10.56M. Houthi attacks continue to target the East-West pipeline route.",
+    "trend": "down",
+    "lastUpdated": "2026-12-13",
+    "deltaDetail": {
+      "value": -650,
+      "direction": "down",
+      "period": "since Oct (thousand bbl/day)"
+    }
+  },
+  {
+    "id": "gdp-2025",
+    "label": "PIB (est. nominal de 2026)",
+    "value": "$1.31 trillion",
+    "color": "green",
+    "source": "Saudi Vision 2030 Annual Report / Arabian Business, May 2026",
+    "contested": false,
+    "delta": "Fivefold FDI growth since 2017; Vision 2030 final phase begins",
+    "trend": "up",
+    "lastUpdated": "2026-05-08T11:50:00.000Z"
+  },
+  {
+    "id": "aramco-market-cap",
+    "label": "Valor de mercado da Saudi Aramco",
+    "value": "$1.76 trillion",
+    "color": "amber",
+    "source": "companiesmarketcap.com, Apr 2026; Q1 net income $33.6B (+26% YoY)",
+    "contested": false,
+    "delta": "Q1 2026 profit +26% YoY to $33.6B as higher oil prices offset volume shortfall",
+    "trend": "up",
+    "lastUpdated": "2026-05-10T00:00:00.000Z"
+  },
+  {
+    "id": "population-2026",
+    "label": "População",
+    "value": "35.2 million",
+    "color": "blue",
+    "source": "Worldometers, 2026 projection",
+    "contested": false,
+    "lastUpdated": "2026-04-26T00:00:00.000Z"
+  },
+  {
+    "id": "yemen-war-deaths",
+    "label": "Total de mortes na guerra do Iêmen (est.)",
+    "value": "233,000+",
+    "color": "red",
+    "source": "UN OHCHR, Dec 2020",
+    "contested": true,
+    "contestNote": "A coalizão liderada pela Arábia Saudita contesta a metodologia de causas indiretas; a HRW contabiliza mais de 19.200 baixas diretas por ataques aéreos da coalizão. Todas as partes têm responsabilidade.",
+    "lastUpdated": "2026-04-26T00:00:00.000Z"
+  },
+  {
+    "id": "non-oil-gdp-share",
+    "label": "Participação não petrolífera no PIB real",
+    "value": "55%",
+    "color": "green",
+    "source": "Saudi Vision 2030 Annual Report 2024",
+    "contested": true,
+    "contestNote": "As receitas do petróleo ainda financiam cerca de 87% do orçamento do governo; o Carnegie Endowment observa a limitada prestação de contas na autoavaliação da Visão 2030.",
+    "delta": "+10pp since 2016 baseline",
+    "trend": "up",
+    "lastUpdated": "2026-04-26T00:00:00.000Z"
+  },
+  {
+    "id": "proven-oil-reserves",
+    "label": "Reservas comprovadas de petróleo",
+    "value": "267 billion barrels",
+    "color": "amber",
+    "source": "OPEC / EIA (2025)",
+    "contested": true,
+    "contestNote": "Os números das reservas permanecem quase inalterados desde 1990, apesar de décadas de produção; analistas independentes questionam a metodologia das auditorias de reservas da Saudi Aramco.",
+    "lastUpdated": "2026-04-26T00:00:00.000Z"
+  },
+  {
+    "id": "military-budget",
+    "label": "Gastos com defesa (2024)",
+    "value": "$80.3 billion",
+    "color": "red",
+    "source": "SIPRI Yearbook 2025",
+    "contested": false,
+    "delta": "Largest in Middle East; 7th globally",
+    "lastUpdated": "2026-04-26T00:00:00.000Z"
+  },
+  {
+    "id": "q1-2026-budget-deficit",
+    "label": "Déficit orçamentário do 1º tri de 2026",
+    "value": "SAR 125.7B (~$33.5B)",
+    "color": "red",
+    "source": "Saudi Ministry of Finance / Gulf News, May 2026",
+    "contested": false,
+    "delta": "Largest single-quarter shortfall since 2018; driven by 26% military spending surge and Hormuz-driven oil revenue collapse",
+    "trend": "down",
+    "lastUpdated": "2026-05-22T00:00:00.000Z"
+  },
+  {
+    "id": "imf-2026-gdp-forecast",
+    "label": "Previsão de crescimento do PIB em 2026 do FMI",
+    "value": "3.1%",
+    "color": "amber",
+    "source": "IMF World Economic Outlook, May 2026",
+    "contested": false,
+    "delta": "Downgraded 1.4pp from prior forecast due to Iran war impact on oil exports and FDI",
+    "trend": "down",
+    "lastUpdated": "2026-05-22T00:00:00.000Z"
+  }
+]

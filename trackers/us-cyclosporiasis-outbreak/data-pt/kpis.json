@@ -1,0 +1,172 @@
+[
+  {
+    "id": "kpi-outbreak-status",
+    "label": "Situação do surto multiestadual da Taylor Farms",
+    "value": "Declared Over",
+    "color": "green",
+    "source": "CDC / FDA",
+    "contested": false,
+    "delta": "changed",
+    "deltaNote": "CDC e FDA declararam o surto encerrado em 11 de set de 2026, com 12.883 doentes, 570 hospitalizações, 2 mortes e 21 estados; a FDA encerrou sua investigação em 2 de out sem estabelecer uma causa raiz e se comprometeu com dez ações antes da temporada de 2027",
+    "trend": "stable",
+    "lastUpdated": "2026-12-17"
+  },
+  {
+    "id": "kpi-confirmed-cases-national",
+    "label": "Casos confirmados em laboratório (temporada, desde 1º de maio)",
+    "value": "21,642",
+    "color": "red",
+    "source": "CDC case data page, updated Dec 11, 2026 (data as of Dec 8)",
+    "contested": false,
+    "delta": "+646",
+    "deltaDetail": {
+      "value": 646,
+      "direction": "up",
+      "period": "since Oct 23"
+    },
+    "deltaNote": "Atualização do CDC de 11 de dez (dados até 8 de dez): 21.642 casos confirmados em laboratório, ante 20.996 em 23 de out",
+    "trend": "up",
+    "lastUpdated": "2026-12-17"
+  },
+  {
+    "id": "kpi-unattributed-cases",
+    "label": "Casos confirmados sem fonte identificada (toda a temporada)",
+    "value": "7,000",
+    "color": "amber",
+    "source": "CDC / Marler Blog",
+    "contested": false,
+    "delta": "-1,137",
+    "deltaDetail": {
+      "value": -1137,
+      "direction": "down",
+      "period": "7d"
+    },
+    "deltaNote": "abaixo de 8.137 na semana anterior, já que 1.137 casos foram reclassificados após entrevistas com pacientes concluídas; apenas 312 têm processo investigativo aberto na FDA",
+    "trend": "down",
+    "lastUpdated": "2026-09-15T00:00:00Z"
+  },
+  {
+    "id": "kpi-total-reported-combined",
+    "label": "Total de casos notificados (confirmados + prováveis + pendentes)",
+    "value": "35,099",
+    "color": "red",
+    "source": "CDC",
+    "contested": true,
+    "contestNote": "Combina os números nacionais do CDC de 8 de set: 19.595 confirmados em laboratório, 9.355 casos adicionais confirmados em laboratório ainda aguardando classificação doméstico vs. internacional (forte alta ante 3.491 em 1º de set) e 6.149 outros casos não confirmados em laboratório/pendentes de entrevista; distinto da contagem mais restrita do surto multiestadual, de 11.458. O CDC reestruturou suas categorias de dados de casos entre as atualizações de 1º e 8 de set, então este total não é diretamente comparável ao valor anterior de 31.950 — grande parte da mudança aparente reflete casos migrando entre as categorias 'pendente de classificação' e 'pendente de entrevista', não uma mudança real no ritmo de crescimento. A contagem independente nos cinquenta estados do advogado de segurança alimentar Bill Marler era de cerca de 33.525 em 4 de set, mesmo com o CDC dizendo em 4 de set que está reduzindo a frequência das atualizações e que apenas 13 dos 41 estados que já divulgaram dados de casos ainda mantêm uma página pública.",
+    "delta": "n/a",
+    "deltaNote": "O CDC mudou a divisão por categorias de casos entre 1º e 8 de set; não é uma comparação equivalente ao valor anterior de 31.950",
+    "trend": "up",
+    "lastUpdated": "2026-09-08T00:00:00Z"
+  },
+  {
+    "id": "kpi-states-still-publishing",
+    "label": "Estados que ainda divulgam dados públicos de casos",
+    "value": "13 of 41",
+    "color": "amber",
+    "source": "Marler Blog",
+    "contested": false,
+    "delta": "down",
+    "deltaNote": "Apenas 13 dos 41 estados que divulgaram uma contagem de casos de Cyclospora em algum momento da temporada ainda mantêm um painel público ativo, em 4 de set",
+    "trend": "down",
+    "lastUpdated": "2026-09-04T00:00:00Z"
+  },
+  {
+    "id": "kpi-multistate-outbreak-cases",
+    "label": "Casos do surto multiestadual (alface Taylor Farms) — surto encerrado",
+    "value": "12,883",
+    "color": "amber",
+    "source": "CDC",
+    "contested": true,
+    "contestNote": "O painel do próprio estado de Michigan informou separadamente 14.277 casos acumulados em 20 de ago, usando metodologia de contagem mais ampla. CDC e FDA declararam este surto multiestadual específico encerrado em 11 de set de 2026, embora o total da vigilância de toda a temporada (outro indicador) continue.",
+    "delta": "+1,425",
+    "deltaDetail": {
+      "value": 1425,
+      "direction": "up",
+      "period": "since Aug 27"
+    },
+    "deltaNote": "desde 27 de ago (11.458); surto declarado encerrado em 11 de set com 21 estados, contagem final de 12.883",
+    "trend": "stable",
+    "lastUpdated": "2026-12-17"
+  },
+  {
+    "id": "kpi-hospitalizations",
+    "label": "Hospitalizações (surto multiestadual) — surto encerrado",
+    "value": "570",
+    "color": "amber",
+    "source": "CDC",
+    "contested": false,
+    "delta": "+75",
+    "deltaDetail": {
+      "value": 75,
+      "direction": "up",
+      "period": "since Aug 27"
+    },
+    "deltaNote": "desde 27 de ago (495); número final com o surto declarado encerrado em 11 de set",
+    "trend": "stable",
+    "lastUpdated": "2026-12-17"
+  },
+  {
+    "id": "kpi-deaths",
+    "label": "Mortes",
+    "value": "2",
+    "color": "red",
+    "source": "Michigan Department of Health and Human Services",
+    "contested": false,
+    "delta": "0",
+    "deltaNote": "inalterado desde o primeiro registro em 3 de ago",
+    "trend": "stable",
+    "lastUpdated": "2026-12-17"
+  },
+  {
+    "id": "kpi-states-affected-outbreak",
+    "label": "Estados no surto multiestadual — final",
+    "value": "21",
+    "color": "amber",
+    "source": "CDC",
+    "contested": false,
+    "delta": "+1",
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Aug 27"
+    },
+    "deltaNote": "acima dos 20 estados de 27 de ago; contagem final com o surto declarado encerrado em 11 de set",
+    "trend": "stable",
+    "lastUpdated": "2026-12-17"
+  },
+  {
+    "id": "kpi-states-surveillance-wide",
+    "label": "Estados com qualquer caso notificado (toda a temporada)",
+    "value": "49",
+    "color": "blue",
+    "source": "CDC case data page, Dec 11, 2026 (49 states + DC)",
+    "contested": false,
+    "delta": "+1",
+    "deltaNote": "de 48 estados em 25 de ago; agora 49 estados mais DC",
+    "trend": "up",
+    "lastUpdated": "2026-12-17"
+  },
+  {
+    "id": "kpi-recall-distribution-states",
+    "label": "Estados que receberam a alface recolhida",
+    "value": "40",
+    "color": "blue",
+    "source": "FDA",
+    "contested": false,
+    "delta": "+9",
+    "deltaNote": "A FDA ampliou discretamente sua lista de distribuição em 13 de ago para incluir CA, DC, DE, ND, PR, RI, SD, VT e WA; apontado por entidades de fiscalização em 23 de ago",
+    "lastUpdated": "2026-08-23T00:00:00Z"
+  },
+  {
+    "id": "kpi-fda-active-investigations",
+    "label": "Investigações ativas da FDA sobre Cyclospora (tabela de surtos)",
+    "value": "7",
+    "color": "amber",
+    "source": "FDA / Food Safety News",
+    "contested": false,
+    "delta": "+1",
+    "deltaNote": "acima das 6 investigações registradas em 30 de jul; a contagem combinada de casos nas sete chega a 11.739 em 3 de set, dos quais 11.458 são do surto da alface Taylor Farms",
+    "trend": "up",
+    "lastUpdated": "2026-09-03T00:00:00Z"
+  }
+]

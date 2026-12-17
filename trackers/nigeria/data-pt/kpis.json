@@ -1,0 +1,106 @@
+[
+  {
+    "id": "kpi-population",
+    "label": "População (est. 2024)",
+    "value": "223 million",
+    "color": "blue",
+    "source": "World Bank / NBS 2024",
+    "contested": false,
+    "delta": "+3.2%/yr",
+    "deltaNote": "País mais populoso da África; 7º do mundo",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "kpi-gdp",
+    "label": "PIB nominal (est. 2026)",
+    "value": "$395 billion",
+    "color": "green",
+    "source": "NBS Q1 2026 GDP / IMF World Economic Outlook Apr 2026",
+    "contested": false,
+    "delta": "+3.89% real growth (Q1 2026 actual); +4.1% full-year forecast",
+    "deltaNote": "O NBS divulgou o PIB do 1º tri de 2026 em 25 de maio, com crescimento real de 3,89% a/a (N110,79 trilhões nominais); o setor não petrolífero respondeu por 96% do PIB; a previsão do FMI para 2026 segue em 4,1%",
+    "trend": "up",
+    "lastUpdated": "2026-05-25"
+  },
+  {
+    "id": "kpi-inflation",
+    "label": "Taxa de inflação (set de 2026)",
+    "value": "14.63%",
+    "color": "amber",
+    "source": "NBS Nigeria",
+    "contested": false,
+    "delta": "-0.76pp vs August (15.39%); -6.35pp vs Sep 2025 (20.98%)",
+    "deltaNote": "O NBS informou inflação geral de 14,63% em set de 2026; inflação de alimentos de 19,59% a/a (-1,55% m/m); núcleo de 12,95%",
+    "trend": "down",
+    "lastUpdated": "2026-10-15",
+    "deltaDetail": {
+      "value": -0.76,
+      "direction": "down",
+      "period": "since Aug 2026"
+    }
+  },
+  {
+    "id": "kpi-oil-production",
+    "label": "Produção de petróleo bruto (jun de 2026)",
+    "value": "1.56 mbpd crude / 1.735 mbpd incl. condensate",
+    "color": "green",
+    "source": "NNPC / OPEC Monthly Report June 2026",
+    "contested": true,
+    "contestNote": "Os números da OPEP são contestados; ONGs estimam menos devido a perdas por roubo de petróleo superiores a 150.000 bpd",
+    "delta": "74-month high; 104% of 1.5 mbpd OPEC quota; +11% vs 2024 avg",
+    "deltaNote": "4º mês consecutivo de alta na produção; o melhor dia chegou a 1,89 mbpd; impulsionada pela melhor segurança dos oleodutos no Delta do Níger",
+    "trend": "up",
+    "lastUpdated": "2026-07-13"
+  },
+  {
+    "id": "kpi-poverty-rate",
+    "label": "Contingente de pobreza (2023)",
+    "value": "40.1%",
+    "color": "red",
+    "source": "World Bank Poverty & Equity Brief 2023",
+    "contested": true,
+    "contestNote": "As revisões metodológicas do NBS são contestadas; o índice de pobreza multidimensional indica mais de 65%",
+    "delta": "+4pp since 2019",
+    "deltaNote": "Impacto da COVID-19 e da retirada de subsídios; ~87 milhões em extrema pobreza",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "kpi-conflict-fatalities",
+    "label": "Mortes por conflitos (est. 2025)",
+    "value": "10,600+",
+    "color": "red",
+    "source": "ACLED Nigeria / US AFRICOM / Council on Foreign Relations Nigeria Security Tracker",
+    "contested": true,
+    "contestNote": "Os números do governo são bem menores; a ACLED cruza várias fontes independentes; ataques conjuntos EUA-Nigéria mataram mais de 240 combatentes do ISWAP em maio–junho de 2026; o surto de cólera em Borno soma um custo humanitário separado (não contado na cifra de conflito)",
+    "delta": "-13% vs 2023 peak (12,200)",
+    "deltaNote": "Violência combinada do ISWAP/JAS, banditismo, conflitos agricultores-pastores e separatistas; um confronto fulani-kamuku em 1º de julho em Tegina, estado do Níger, matou 48; o major-general reformado Rabe Batsari morreu em cativeiro de bandidos em 13 de junho; o ISWAP continuou ataques de sondagem em julho apesar dos ataques conjuntos sustentados de maio",
+    "trend": "down",
+    "lastUpdated": "2026-07-11"
+  },
+  {
+    "id": "kpi-nollywood",
+    "label": "Filmes de Nollywood por ano",
+    "value": "2,500+",
+    "color": "green",
+    "source": "NOFiA / UNESCO Cultural Statistics 2022",
+    "contested": false,
+    "delta": "+60% vs 2010",
+    "deltaNote": "Terceira maior indústria cinematográfica do mundo em volume; ~US$ 1 bi de receita anual",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "kpi-naira-exchange",
+    "label": "Taxa naira/dólar (jul de 2026)",
+    "value": "₦1,380/$1",
+    "color": "amber",
+    "source": "Trading Economics / CBN",
+    "contested": false,
+    "delta": "-66% vs Jan 2023 (₦460/$); +9.8% over trailing 12 months; -1.52% over trailing month",
+    "deltaNote": "O naira enfraqueceu modestamente no fim de junho e início de julho, para ₦1.380,20 (15 de julho), após uma corrida mais forte no início de junho, perto de ₦1.362–1.367; ainda sobe quase 10% em relação ao ano anterior, com reservas e credibilidade das reformas se mantendo",
+    "trend": "up",
+    "lastUpdated": "2026-07-16"
+  }
+]

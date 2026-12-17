@@ -1,0 +1,157 @@
+[
+  {
+    "id": "adiz-incursions-2022",
+    "label": "Incursões na ADIZ (2022)",
+    "value": "1,737",
+    "color": "red",
+    "source": "CSIS ChinaPower Project",
+    "contested": false,
+    "delta": "+79%",
+    "deltaNote": "Variação anual em relação a 2021",
+    "trend": "up",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "median-line-days-2024",
+    "label": "Dias de cruzamento da linha mediana (2024)",
+    "value": "313",
+    "color": "red",
+    "source": "Global Taiwan Institute / Taiwan MND",
+    "contested": false,
+    "contestNote": "A RPC rejeita o conceito de linha mediana",
+    "delta": "+42 days",
+    "deltaNote": "vs. 271 dias em 2023",
+    "trend": "up",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "pla-sorties-2024",
+    "label": "Surtidas de aeronaves do PLA (2024)",
+    "value": "3,070",
+    "color": "red",
+    "source": "Taiwan Ministry of National Defense",
+    "contested": true,
+    "contestNote": "A RPC não divulga dados de surtidas; os números do MND de Taiwan não são verificados pelo PLA",
+    "trend": "up",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "taiwan-defense-budget-2026",
+    "label": "Orçamento de defesa de Taiwan 2026",
+    "value": "~$31B USD",
+    "color": "amber",
+    "source": "Taiwan MND / Lai Administration",
+    "contested": false,
+    "delta": "+3.3% GDP",
+    "deltaNote": "Orçamento suplementar especial de NT$ 1,25 tri em debate; meta de 5% do PIB até 2030",
+    "trend": "up",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "tsmc-foundry-share",
+    "label": "Participação da TSMC no mercado global de foundry",
+    "value": "~74%",
+    "color": "green",
+    "source": "TrendForce (Dec 10, 2026) / Q3 2026",
+    "contested": false,
+    "contestNote": "92% de participação em chips lógicos avançados (<7 nm)",
+    "delta": "+1.5 pts",
+    "deltaNote": "vs. 72,5% no 2º tri de 2026 (TrendForce)",
+    "trend": "up",
+    "lastUpdated": "2026-12-17",
+    "deltaDetail": {
+      "value": 1.5,
+      "direction": "up",
+      "period": "since Q2 2026"
+    }
+  },
+  {
+    "id": "us-arms-sales-total",
+    "label": "Vendas de armas dos EUA a Taiwan (acumulado)",
+    "value": "$39B+",
+    "color": "blue",
+    "source": "US Congress / DSCA notifications",
+    "contested": false,
+    "delta": "+$11.2B",
+    "deltaNote": "Pacote de Trump de dez de 2025; autoridades dos EUA confirmam que o conflito com o Irã não atrasou as entregas",
+    "trend": "up",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "pla-warships-joint-sword-2024a",
+    "label": "Navios de guerra do PLA mobilizados (pico — maio de 2024)",
+    "value": "46",
+    "color": "red",
+    "source": "Taiwan MND / Joint Sword-2024A",
+    "contested": true,
+    "contestNote": "Os números da RPC diferem; a contagem do MND de Taiwan inclui a guarda costeira",
+    "trend": "up",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "ballistic-missiles-aug2022",
+    "label": "Mísseis balísticos disparados (ago de 2022)",
+    "value": "11",
+    "color": "red",
+    "source": "US DoD / Taiwan MND",
+    "contested": false,
+    "contestNote": "2× mais do que na Terceira Crise do Estreito de Taiwan de 1995-96",
+    "trend": "stable",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "pla-resumption-jul2026",
+    "label": "Atividade do PLA (25 de set de 2026) — surtidas caem para 2 quando Xi deixa Washington após visita de 3 dias",
+    "value": "2 sorties, 1 crossing, 6 PLAN + 5 official ships (Sep 25)",
+    "color": "red",
+    "source": "Taiwan MND / GlobalSecurity.org — September 25, 2026",
+    "contested": false,
+    "contestNote": "As contagens de surtidas oscilaram entre 1 e 29 por dia desde o fim do Han Kuang 42, em 14 de ago. A atividade subiu por cinco dias seguidos até o exercício de fogo real na Base de Jioupeng (16 a 18 de set) e depois diminuiu: 19 de set: 20 (13 cruzaram) -> 20 de set: 5 (5 cruzaram) -> 21 de set: 4 (3 cruzaram) -> 22 de set: 4 (4 cruzaram, todas) -> 23 de set: 10 (9 cruzaram, o maior desde 18 de set) -> 24 de set: 10 (5 cruzaram) -> 25 de set: 2 (1 cruzou) — a contagem caiu bruscamente quando Xi Jinping concluiu sua visita de Estado de três dias a Washington e partiu. Números do MND de Taiwan não verificados pelo PLA, que não divulga dados de surtidas.",
+    "delta": "Sep 23: 10 (9 crossing, highest since Sep 18) → Sep 24: 10 (5 crossing) → Sep 25: 2 (1 crossing)",
+    "deltaNote": "A contagem de surtidas se manteve em 10 por um segundo dia em 24 de set, quando Xi e Trump realizaram conversas formais, e caiu bruscamente para 2 em 25 de set, quando Xi deixou Washington; sequência completa da janela em map-lines.json.",
+    "trend": "down",
+    "lastUpdated": "2026-09-25T19:22:52.880Z",
+    "deltaDetail": {
+      "value": -8,
+      "direction": "down",
+      "period": "since Sep 23"
+    }
+  },
+  {
+    "id": "taiwan-defense-budget-2027",
+    "label": "Orçamento de defesa de Taiwan 2027 — aprovado pelo Gabinete em 20 de ago de 2026, primeira vez acima de NT$ 1 trilhão",
+    "value": "NT$1.1225T (~$35B USD)",
+    "color": "amber",
+    "source": "Executive Yuan / Taipei Times / Aviation Week — August 20, 2026",
+    "contested": false,
+    "contestNote": "O valor usa o método contábil da OTAN (inclui gastos do Conselho de Assuntos de Veteranos + Guarda Costeira); +18% vs. NT$ 949,5 bi em 2026",
+    "delta": "+18% YoY",
+    "deltaNote": "Anunciado pelo presidente Lai em 17 de ago, aprovado formalmente pelo Gabinete em 20 de ago; 3,93% do PIB (projeção de 2026) ou 3,01% (projeção de 2027); segue para análise do Yuan Legislativo até o fim de agosto. Parte do esforço de Lai rumo a 5% do PIB até 2030.",
+    "trend": "up",
+    "lastUpdated": "2026-12-17"
+  },
+  {
+    "id": "us-intel-2027-invasion-assessment",
+    "label": "Avaliação da inteligência dos EUA sobre invasão em 2027",
+    "value": "No imminent plan",
+    "color": "amber",
+    "source": "US Intelligence Community Annual Threat Report 2026 (Mar 18, 2026; confirmed by USNI News / Al Jazeera)",
+    "contested": true,
+    "contestNote": "Avalia que a China busca controle 'sem força' no curto prazo; não avalia risco zero. O marco de capacidade do PLA ainda é esperado para 2027.",
+    "trend": "stable",
+    "lastUpdated": "2026-12-17"
+  },
+  {
+    "id": "taiwan-drone-budget-legislative-outcome-aug2026",
+    "label": "Orçamento de aquisição de drones — Gabinete deve, segundo relatos, referendar o plano de NT$ 240 bi da oposição, financiando-o por orçamento suplementar (29 de ago de 2026)",
+    "value": "NT$240B / 6yr (NT$40B/yr)",
+    "color": "amber",
+    "source": "Legislative Yuan / Taipei Times — August 27-29, 2026",
+    "contested": true,
+    "contestNote": "O ministro da Defesa Wellington Koo diz que o teto anual de NT$ 40 bi é insuficiente (só o MND planejava NT$ 42,1 bi para o próximo ano); o Ministério de Assuntos Econômicos alertou separadamente em 29 de ago que a estrutura do comitê de supervisão do projeto da oposição poderia causar impasse político. A decisão do Gabinete de referendar, segundo relatos, baseia-se em uma única reportagem do Taipei Times com fonte anônima, ainda não confirmada oficialmente.",
+    "delta": "vs. NT$210B / 210,000-drone special budget sought by the Cabinet",
+    "deltaNote": "A maioria da oposição KMT/TPP aprovou seu próprio projeto financiando drones pelo orçamento anual regular (27 de ago); o Gabinete deve referendá-lo e incorporar o financiamento ao orçamento suplementar deste ano, em vez de insistir em sua própria dotação especial (29 de ago)",
+    "trend": "stable",
+    "lastUpdated": "2026-08-29T00:00:00.000Z"
+  }
+]

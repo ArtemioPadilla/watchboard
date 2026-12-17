@@ -1,0 +1,135 @@
+[
+  {
+    "id": "kpi-days-since-no-elections-declared",
+    "label": "Dias desde que Ortega declarou 'chega de eleições'",
+    "value": "151",
+    "color": "red",
+    "source": "CNN, Al Jazeera (Jul 19, 2026 speech)",
+    "contested": false,
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "24h"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-12-17"
+  },
+  {
+    "id": "kpi-political-prisoners",
+    "label": "Presos políticos atualmente detidos",
+    "value": "68",
+    "color": "red",
+    "source": "Mechanism for Recognition of Political Prisoners (AMJ)",
+    "contested": true,
+    "contestNote": "O governo nicaraguense nega manter qualquer preso político, descrevendo todos os casos como assuntos criminais comuns. A contagem da AMJ de 24 de set. de 2026 (53 homens, 15 mulheres, 31 em desaparecimento forçado) substitui o número anterior de mais de 46; um registro separado do Colectivo de Derechos Humanos para la Memoria Histórica, sediado na Costa Rica, contou 60 em 31 de ago. de 2026.",
+    "trend": "up",
+    "deltaDetail": {
+      "value": 22,
+      "direction": "up",
+      "period": "since 2026-08-31"
+    },
+    "lastUpdated": "2026-09-24"
+  },
+  {
+    "id": "kpi-stripped-nationality",
+    "label": "Nicaraguenses privados da nacionalidade",
+    "value": "452+",
+    "color": "red",
+    "source": "Human Rights Watch",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-08-20"
+  },
+  {
+    "id": "kpi-us-sanctioned-officials",
+    "label": "Autoridades/parentes nicaraguenses sob proibição de viagem dos EUA",
+    "value": "2,350+",
+    "color": "amber",
+    "source": "US Department of State",
+    "contested": false,
+    "delta": "+100",
+    "deltaNote": "Acrescentados em 8 de jun. de 2026, após a morte de Brooklyn Rivera sob custódia",
+    "trend": "up",
+    "lastUpdated": "2026-08-20"
+  },
+  {
+    "id": "kpi-oas-vote-margin",
+    "label": "Votação da OEA por uma sessão de emergência de chanceleres",
+    "value": "29-1",
+    "color": "blue",
+    "source": "OAS Permanent Council (Aug 19, 2026)",
+    "contested": false,
+    "deltaNote": "O Brasil se opôs; o México se absteve",
+    "trend": "stable",
+    "lastUpdated": "2026-08-20"
+  },
+  {
+    "id": "kpi-exiled-clergy",
+    "label": "Clérigos católicos forçados ao exílio desde 2022",
+    "value": "300+",
+    "color": "amber",
+    "source": "Confidencial / Catholic press; M. Molina report via EWTN (Dec 15, 2026): 326 religious exiled",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-12-17"
+  },
+  {
+    "id": "kpi-dioceses-without-bishop",
+    "label": "Dioceses sem bispo residente",
+    "value": "4",
+    "color": "amber",
+    "source": "Catholic World Report",
+    "contested": false,
+    "deltaNote": "Jinotega, Matagalpa, Estelí, Siuna",
+    "trend": "stable",
+    "lastUpdated": "2026-08-20"
+  },
+  {
+    "id": "kpi-us-tariff-ceiling",
+    "label": "Tarifa dos EUA programada sobre bens nicaraguenses fora do CAFTA (2028)",
+    "value": "15%",
+    "color": "blue",
+    "source": "USTR Section 301 Action",
+    "contested": false,
+    "deltaNote": "Entrada gradual de 0% (2026) para 10% (2027) e 15% (2028), somando-se à tarifa recíproca existente de 18%",
+    "trend": "up",
+    "lastUpdated": "2026-12-13"
+  },
+  {
+    "id": "kpi-forced-disappearances",
+    "label": "Desaparecimentos forçados ainda sem solução (contagem da ONU)",
+    "value": "29",
+    "color": "red",
+    "source": "UN Group of Human Rights Experts on Nicaragua (Sept 22, 2026 report)",
+    "contested": true,
+    "contestNote": "O Colectivo de Derechos Humanos para la Memoria Histórica, sediado na Costa Rica, contou 23 desaparecidos forçadamente na mesma data de corte de 31 de ago. de 2026; o governo não comentou nenhum dos dois totais. O relatório da ONU verificou separadamente 161 desaparecimentos forçados desde abril de 2018.",
+    "trend": "up",
+    "lastUpdated": "2026-09-22",
+    "deltaDetail": {
+      "value": 6,
+      "direction": "up",
+      "period": "since 2026-08-31"
+    }
+  },
+  {
+    "id": "kpi-civil-society-orgs-closed",
+    "label": "Organizações da sociedade civil dissolvidas desde 2018",
+    "value": "5,539",
+    "color": "red",
+    "source": "UN Office of the High Commissioner for Human Rights (Sept 16, 2026 report to HRC63)",
+    "contested": false,
+    "deltaNote": "Inclui pelo menos 56 veículos de comunicação fechados à força no mesmo período de oito anos",
+    "trend": "up",
+    "lastUpdated": "2026-09-18"
+  },
+  {
+    "id": "kpi-deaths-state-custody",
+    "label": "Mortes sob custódia do Estado documentadas desde 2018",
+    "value": "8",
+    "color": "red",
+    "source": "UN Group of Human Rights Experts on Nicaragua (Sept 22, 2026 report)",
+    "contested": false,
+    "trend": "stable",
+    "lastUpdated": "2026-09-22"
+  }
+]

@@ -1,0 +1,197 @@
+[
+  {
+    "id": "dirty-war-disappeared",
+    "label": "Desaparecidos da Guerra Suja",
+    "value": "~30,000",
+    "color": "red",
+    "source": "CONADEP (1984) / Madres de Plaza de Mayo",
+    "contested": true,
+    "contestNote": "A CONADEP documentou formalmente 8.961 casos confirmados; organizações de direitos humanos sustentam que o total é de ~30.000",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "inflation-april-2026",
+    "label": "Inflação anual (out de 2026)",
+    "value": "33.1%",
+    "color": "amber",
+    "source": "INDEC",
+    "contested": false,
+    "delta": "-177.9 pts vs Dec 2023 peak",
+    "deltaDetail": {
+      "value": -0.3,
+      "direction": "down",
+      "period": "since Sep 2026"
+    },
+    "deltaNote": "O IPC mensal acelerou para 2,2% em outubro (de 1,9% em setembro), acima da expectativa de 1,8% do REM; a inflação acumulada de 2026 chegou a 26,3%.",
+    "trend": "down",
+    "lastUpdated": "2026-11-12"
+  },
+  {
+    "id": "inflation-2023",
+    "label": "Pico da inflação anual (dez de 2023)",
+    "value": "211.4%",
+    "color": "red",
+    "source": "INDEC",
+    "contested": false,
+    "delta": "+116.6 pts vs 2022",
+    "deltaNote": "Maior taxa de inflação desde a hiperinflação de 1990; Milei herdou esse cenário ao assumir, em 10 de dez de 2023",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "poverty-rate-2024",
+    "label": "Taxa de pobreza (1º sem. de 2024)",
+    "value": "52.9%",
+    "color": "red",
+    "source": "INDEC",
+    "contested": false,
+    "delta": "+11.2 pts vs H2 2023",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "imf-debt-2018",
+    "label": "Empréstimo do FMI (programa de 2018)",
+    "value": "$57B",
+    "color": "red",
+    "source": "IMF / Argentine Treasury",
+    "contested": false,
+    "deltaNote": "Maior empréstimo da história do FMI à época da assinatura; renegociado sob Fernández (2022) e Milei (2025)",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "imf-program-2025",
+    "label": "Programa EFF do FMI (2025–2028)",
+    "value": "$20B",
+    "color": "amber",
+    "source": "IMF",
+    "contested": false,
+    "delta": "$15.8B disbursed by May 2026",
+    "deltaNote": "2ª revisão aprovada em 21 de maio de 2026; a Argentina firmou 23 programas com o FMI desde 1956 — mais que qualquer outro país",
+    "trend": "up",
+    "lastUpdated": "2026-05-31"
+  },
+  {
+    "id": "malvinas-casualties",
+    "label": "Mortos argentinos nas Malvinas",
+    "value": "649",
+    "color": "amber",
+    "source": "Argentine Ministry of Defense",
+    "contested": false,
+    "deltaNote": "Inclui 323 do naufrágio do ARA General Belgrano; o Reino Unido perdeu 255 militares",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "years-democracy",
+    "label": "Anos consecutivos de democracia",
+    "value": "42+",
+    "color": "green",
+    "source": "Calculated from Dec 10, 1983",
+    "contested": false,
+    "deltaNote": "Maior período democrático ininterrupto da história argentina",
+    "trend": "up",
+    "lastUpdated": "2026-05-31"
+  },
+  {
+    "id": "milei-primary-surplus",
+    "label": "Superávit fiscal primário (2024)",
+    "value": "1.9% GDP",
+    "color": "green",
+    "source": "Argentine Ministry of Economy / INDEC",
+    "contested": true,
+    "contestNote": "Alcançado com cortes severos nos gastos públicos, incluindo serviços para pessoas com deficiência, educação e saúde; o FMI projeta superávit de 1,4% do PIB em 2026",
+    "trend": "up",
+    "lastUpdated": "2026-05-31"
+  },
+  {
+    "id": "gdp-contraction-2002",
+    "label": "Contração do PIB na crise de 2002",
+    "value": "-10.9%",
+    "color": "red",
+    "source": "World Bank / INDEC",
+    "contested": false,
+    "deltaNote": "A contração acumulada de 1999–2002 foi de ~28%; o desemprego atingiu pico de 21,5% em 2002",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "femicides-since-niunamenos",
+    "label": "Feminicídios desde o #NiUnaMenos (2015–mai de 2026)",
+    "value": "3,073",
+    "color": "red",
+    "source": "Observatorio de las Violencias de Género / MuMaLá",
+    "contested": false,
+    "delta": "1 woman killed every ~30 hrs",
+    "deltaNote": "Total de mortes por violência de gênero de 2015 a mai de 2026: 3.424 (3.073 feminicídios). Milei cortou o financiamento do Ministério da Mulher em 2024; o INADI foi extinto. Os números renovaram o foco público no aniversário do #NiUnaMenos em 4 de junho de 2026.",
+    "trend": "up",
+    "lastUpdated": "2026-06-07"
+  },
+  {
+    "id": "gdp-qoq-q2-2026",
+    "label": "Crescimento do PIB, trimestre a trimestre (2º tri de 2026)",
+    "value": "-0.6%",
+    "color": "red",
+    "source": "INDEC",
+    "contested": false,
+    "delta": "First quarterly contraction since 2024, down from +0.7% in Q1",
+    "deltaDetail": {
+      "value": -1.3,
+      "direction": "down",
+      "period": "since Q1 2026"
+    },
+    "deltaNote": "Impulsionado por queda de 2,4% no consumo privado, de 2,3% no consumo público e de 0,8% no investimento. O governo reduziu sua previsão de PIB para 2026 de 5% para 3%; a pesquisa do Banco Central com economistas privados aponta algo mais próximo de 2%.",
+    "trend": "down",
+    "lastUpdated": "2026-09-17"
+  },
+  {
+    "id": "poverty-rate-h1-2026",
+    "label": "Taxa de pobreza (1º sem. de 2026)",
+    "value": "32.3%",
+    "color": "red",
+    "source": "INDEC",
+    "contested": false,
+    "delta": "+4.1 pts vs H2 2025",
+    "deltaDetail": {
+      "value": 4.1,
+      "direction": "up",
+      "period": "since H2 2025"
+    },
+    "deltaNote": "Reverte a queda recente da era Milei; ~9,7 milhões de pessoas abaixo da linha de pobreza em 31 áreas urbanas pesquisadas, incluindo 2,25 milhões em extrema pobreza. O custo da cesta básica subiu ~20% vs. 11,5% de crescimento da renda.",
+    "trend": "up",
+    "lastUpdated": "2026-09-24"
+  },
+  {
+    "id": "milei-approval-sep-2026-atlasintel",
+    "label": "Aprovação de Milei (set de 2026, AtlasIntel)",
+    "value": "38.1%",
+    "color": "amber",
+    "source": "AtlasIntel (LatAm Pulse)",
+    "contested": true,
+    "contestNote": "58% desaprovam no país. Entre os entrevistados de menor renda (~US$ 650/mês ou menos), a desaprovação chegou a quase 70% (ante 57% um ano antes), com aprovação abaixo de 30% — o grupo que garantiu a vitória de Milei em 2023.",
+    "trend": "down",
+    "lastUpdated": "2026-09-24"
+  },
+  {
+    "id": "businesses-closed-milei-era",
+    "label": "Empresas fechadas sob Milei (dez de 2023–out de 2026)",
+    "value": "32,000+",
+    "color": "red",
+    "source": "G1 (Globo) / Argentine business data",
+    "contested": false,
+    "deltaNote": "Mais de 32.000 empresas fecharam desde que Milei assumiu, em 10 de dezembro de 2023, refletindo a demanda interna comprimida sob o programa de choque de austeridade, incluindo cortes profundos de gastos, desvalorização do peso e desregulamentação.",
+    "trend": "up",
+    "lastUpdated": "2026-10-11"
+  },
+  {
+    "id": "milei-approval-aug-2026",
+    "label": "Aprovação de Milei (ago de 2026)",
+    "value": "34%",
+    "color": "amber",
+    "source": "QMonitor",
+    "contested": true,
+    "contestNote": "61% desaprovam o desempenho de Milei; 63% dizem que o governo não tem capacidade de resolver os principais problemas do país; recorde de 73% acredita que ele governa apenas para certos setores",
+    "delta": "+3 pts vs prior QMonitor reading",
+    "deltaNote": "Separadamente, a RDT Consultores situou o potencial eleitoral mais amplo de Milei em 37,4% em agosto, queda de mais de 5 pontos em relação a julho, com 53,1% de rejeição, à medida que se aproximam as eleições legislativas de outubro de 2026 e a disputa de reeleição de 2027",
+    "trend": "up",
+    "lastUpdated": "2026-08-30"
+  }
+]

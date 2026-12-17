@@ -1,0 +1,125 @@
+[
+  {
+    "id": "kpi-total-killed",
+    "label": "Total estimado de mortos",
+    "value": "140+",
+    "color": "red",
+    "source": "Aggregated independent media/WHO estimates",
+    "contested": true,
+    "contestNote": "As contagens dos governos tailandês e cambojano diferem; as estimativas independentes combinam as fases de julho (mais de 43) e dezembro (mais de 101).",
+    "trend": "stable",
+    "lastUpdated": "2026-08-20T12:00:00.000Z"
+  },
+  {
+    "id": "kpi-peak-displaced",
+    "label": "Pico de deslocamento (dez. de 2025)",
+    "value": "644,589",
+    "color": "amber",
+    "source": "Cambodia National Committee for Disaster Management (NCDM)",
+    "contested": true,
+    "contestNote": "O pico oficial do NCDM (25-27 de dez. de 2025) é maior que as estimativas agregadas anteriores da Reuters/AP, de mais de 500.000; cerca de 85% do total do pico haviam voltado para casa quando saiu o relatório de situação da World Vision de julho de 2026.",
+    "delta": "20,923 still unable to return as of Jul 8, 2026",
+    "deltaNote": "Queda gradual desde o cessar-fogo de 27 de dez. de 2025",
+    "trend": "down",
+    "lastUpdated": "2026-09-19T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-still-displaced",
+    "label": "Ainda sem poder retornar (jul. de 2026)",
+    "value": "20,923",
+    "color": "amber",
+    "source": "World Vision International Situation Report #25",
+    "contested": false,
+    "deltaDetail": {
+      "value": -388077,
+      "direction": "down",
+      "period": "since Jan 1, 2026"
+    },
+    "trend": "down",
+    "lastUpdated": "2026-09-19T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-ceasefire-day-count",
+    "label": "Dias desde o cessar-fogo de 27 de dez.",
+    "value": "354",
+    "color": "blue",
+    "source": "Watchboard calculation",
+    "contested": false,
+    "deltaDetail": {
+      "value": 86,
+      "direction": "up",
+      "period": "since Sep 21"
+    },
+    "trend": "stable",
+    "lastUpdated": "2026-12-16"
+  },
+  {
+    "id": "kpi-displaced-children",
+    "label": "Crianças cambojanas deslocadas sem poder retornar",
+    "value": "6,066",
+    "color": "amber",
+    "source": "Cambodia Ministry of Information",
+    "contested": false,
+    "contestNote": "Subconjunto dos cerca de 20.000 civis que o Camboja diz continuarem impedidos de entrar em aldeias ocupadas; a Tailândia contesta a caracterização de ocupação.",
+    "trend": "stable",
+    "lastUpdated": "2026-09-09T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-fence-length-planned",
+    "label": "Extensão da cerca planejada/construída",
+    "value": "8.38km planned (2 of 3 phases built)",
+    "color": "blue",
+    "source": "Khaosod English, Dec 2, 2026",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-12-10",
+    "deltaDetail": {
+      "value": 0,
+      "direction": "flat",
+      "period": "since Sep 2026"
+    }
+  },
+  {
+    "id": "kpi-bilateral-trade",
+    "label": "Valor do comércio bilateral em 2024",
+    "value": "366.7B baht (~$10B)",
+    "color": "amber",
+    "source": "ITD Thailand",
+    "contested": false,
+    "delta": "Land trade down from $1.9B to $0.9B, Q2 to Q4 2025",
+    "deltaNote": "Fechamentos de fronteira durante escaladas",
+    "trend": "down",
+    "lastUpdated": "2026-08-20T12:00:00.000Z"
+  },
+  {
+    "id": "kpi-us-tariff-rate",
+    "label": "Tarifa dos EUA",
+    "value": "19%",
+    "color": "green",
+    "source": "US Trade Representative",
+    "contested": false,
+    "delta": "Down from 36% threatened",
+    "deltaNote": "Reduzida depois que o cessar-fogo de 28 de jul. de 2025 se manteve",
+    "trend": "down",
+    "lastUpdated": "2026-08-20T12:00:00.000Z"
+  },
+  {
+    "id": "kpi-conflict-day-count",
+    "label": "Dias desde o ponto crítico de 28 de maio de 2025",
+    "value": "481",
+    "color": "red",
+    "source": "Watchboard calculation",
+    "contested": false,
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "2d"
+    },
+    "trend": "stable",
+    "lastUpdated": "2026-09-21T00:00:00.000Z",
+    "dayCounter": {
+      "from": "startDate",
+      "mode": "daysSince"
+    }
+  }
+]

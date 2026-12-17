@@ -1,0 +1,113 @@
+[
+  {
+    "id": "civilian-deaths-aapp",
+    "label": "Pessoas mortas pela junta (AAPP)",
+    "value": "8,414+",
+    "color": "red",
+    "source": "AAPP (Sep 21, 2026)",
+    "contested": true,
+    "contestNote": "A AAPP documenta mortes confirmadas; o total real é muito maior — a ACLED confirmou que o total de mortes no conflito (todos os atores, todas as causas) superou 100.000 em julho de 2026. O relatório do ACNUDH da ONU de 26 de ago de 2026 documentou separadamente 8.075 mortes de civis confirmadas (até 15.731 estimadas) desde 2021, usando metodologia própria.",
+    "delta": "+79 since Sep 7, 2026",
+    "deltaNote": "Ritmo de mortes acelera em 2025–2026 com o aumento dos ataques aéreos",
+    "trend": "up",
+    "lastUpdated": "2026-09-21",
+    "deltaDetail": {
+      "value": 79,
+      "direction": "up",
+      "period": "since Sep 7, 2026"
+    }
+  },
+  {
+    "id": "idps-total",
+    "label": "Deslocados internos",
+    "value": "~5.2 million",
+    "color": "amber",
+    "source": "UN OCHA / WFP (June 2026)",
+    "contested": false,
+    "delta": "Up from 3.6M in Nov 2025",
+    "deltaNote": "Deslocamento acelerado pela ofensiva em várias frentes do SAC em maio–junho de 2026 em Rakhine, Chin, Tanintharyi, Sagaing e Kachin; 16,2 milhões precisam de assistência humanitária",
+    "trend": "up",
+    "lastUpdated": "2026-06-02"
+  },
+  {
+    "id": "political-prisoners",
+    "label": "Presos políticos",
+    "value": "22,709",
+    "color": "red",
+    "source": "AAPP (Sep 21, 2026)",
+    "contested": false,
+    "contestNote": "31.954 presos no total desde o golpe (14.839 confirmados ainda detidos, 7.870 aguardando verificação); mais de 2.000 morreram sob detenção",
+    "delta": "31,954 total arrested",
+    "deltaNote": "Inclui mortes sob custódia por tortura e negação de cuidados de saúde",
+    "trend": "up",
+    "lastUpdated": "2026-09-21",
+    "deltaDetail": {
+      "value": 46,
+      "direction": "up",
+      "period": "since Sep 7, 2026"
+    }
+  },
+  {
+    "id": "junta-territory",
+    "label": "Controle territorial do SAC",
+    "value": "~20%",
+    "color": "green",
+    "source": "SAC-M / NUG Defense Ministry (2025)",
+    "contested": true,
+    "contestNote": "O SAC alega controle mais amplo; o NUG estima que a junta controla menos de 100 de mais de 350 distritos em ago de 2024",
+    "delta": "Down from ~70% in 2021",
+    "trend": "down",
+    "lastUpdated": "2026-03-20"
+  },
+  {
+    "id": "days-since-coup",
+    "label": "Dias desde o golpe",
+    "value": "2,060",
+    "color": "amber",
+    "source": "Calculated from Feb 1, 2021",
+    "contested": false,
+    "lastUpdated": "2026-09-23",
+    "deltaDetail": {
+      "value": 3,
+      "direction": "up",
+      "period": "since Sep 20, 2026"
+    },
+    "dayCounter": { "from": "startDate", "mode": "daysSince" }
+  },
+  {
+    "id": "airstrikes-documented",
+    "label": "Ataques aéreos desde o golpe (ACLED)",
+    "value": "9,400+",
+    "color": "red",
+    "source": "ACLED (June 2026 cumulative)",
+    "contested": true,
+    "contestNote": "Acumulado da ACLED desde fev de 2021; mais de 3.800 civis mortos em ataques aéreos; mais de 3.300 ataques só em 2025–2026; a junta realiza até 50 ataques aéreos por dia só em Bhamo",
+    "delta": "+3,488 since Mar 2026 update",
+    "trend": "up",
+    "lastUpdated": "2026-06-02"
+  },
+  {
+    "id": "townships-resistance",
+    "label": "Distritos sob controle da resistência",
+    "value": "250+",
+    "color": "blue",
+    "source": "NUG Ministry of Defense / Crisis Group (2024)",
+    "contested": true,
+    "contestNote": "Contestado e dinâmico; a junta contesta esses números",
+    "delta": "Out of ~330 total townships",
+    "trend": "up",
+    "lastUpdated": "2026-03-20"
+  },
+  {
+    "id": "humanitarian-funding",
+    "label": "Financiamento do plano humanitário de 2025",
+    "value": "26%",
+    "color": "amber",
+    "source": "UN OCHA Myanmar Humanitarian Needs and Response Plan 2026",
+    "contested": false,
+    "contestNote": "O apelo de US$ 890 mi de 2025 terminou com apenas 26% financiado; o plano de 2026 visa 4,9 milhões dos mais de 16 milhões necessitados, a US$ 521 mi para a carga hiperprioritária de 2,6 milhões — apenas ~1,6 milhão atendidos até o fim de março de 2026",
+    "delta": "One of the world's worst-funded humanitarian crises",
+    "trend": "down",
+    "lastUpdated": "2026-07-13"
+  }
+]

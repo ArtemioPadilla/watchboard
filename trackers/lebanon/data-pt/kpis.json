@@ -1,0 +1,115 @@
+[
+  {
+    "id": "killed-2024-conflict",
+    "label": "Mortos — conflito de 2024",
+    "value": "~4,000",
+    "color": "red",
+    "source": "Lebanese Ministry of Public Health / UN OCHA",
+    "contested": true,
+    "contestNote": "Contagens do Ministério da Saúde libanês; as mortes de combatentes do Hezbollah muitas vezes não são separadas dos números de civis",
+    "delta": "+4,000 from Sep–Nov 2024",
+    "trend": "stable",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "displaced-2024",
+    "label": "Deslocados — pico de 2024",
+    "value": "1.2 million",
+    "color": "amber",
+    "source": "UNHCR / IOM (Oct 2024)",
+    "contested": false,
+    "delta": "Most returned after Nov 27 ceasefire",
+    "trend": "down",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "currency-devaluation",
+    "label": "Desvalorização da lira 2019–2023",
+    "value": "~98%",
+    "color": "red",
+    "source": "Banque du Liban / IMF",
+    "contested": false,
+    "delta": "From 1,507 LBP/$ (official 2019) to ~90,000 LBP/$ (2023 Sayrafa)",
+    "trend": "stable",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "syrian-refugees",
+    "label": "Refugiados sírios no Líbano",
+    "value": "~1.5 million",
+    "color": "amber",
+    "source": "UNHCR 2024",
+    "contested": true,
+    "contestNote": "As autoridades libanesas estimam até 2 milhões; muitos sírios não são registrados no ACNUR",
+    "trend": "down",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "presidential-vacuum-days",
+    "label": "Duração da vacância presidencial",
+    "value": "791 days",
+    "color": "amber",
+    "source": "Lebanese Parliament records",
+    "contested": false,
+    "contestNote": "De 1º de nov. de 2022 (fim do mandato de Aoun) a 9 de jan. de 2025 (Joseph Aoun eleito)",
+    "delta": "Ended Jan 9, 2025",
+    "trend": "stable",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "beirut-port-explosion-dead",
+    "label": "Mortos — Porto de Beirute 2020",
+    "value": "217",
+    "color": "red",
+    "source": "Lebanese Red Cross / WHO",
+    "contested": true,
+    "contestNote": "Algumas fontes citam mais de 220, incluindo mortes tardias; investigação bloqueada por interferência política",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "killed-2026-conflict",
+    "label": "Mortos — guerra do Líbano de 2026 (desde 2 de mar.)",
+    "value": "4,375+",
+    "color": "red",
+    "source": "Lebanese Ministry of Public Health (Aug 16, 2026 baseline) + confirmed Sep 4–17 strikes",
+    "contested": true,
+    "contestNote": "Números oficiais do Ministério da Saúde libanês; as mortes de combatentes do Hezbollah nem sempre são separadas das contagens de civis",
+    "delta": "Israel demolished the Ali al-Taher tunnel network Sep 10 (~1,100 tons of explosives, 4.1-magnitude tremor); the Sep 4-onward escalation toll reached at least 29 killed; Netanyahu threatened 'heavier blows' Sep 15 if Hezbollah attacks again; strikes and detonations continued nightly through Sep 17 in al-Mansouri, Kfartebnit and other southern towns without further reported deaths",
+    "deltaDetail": { "value": 4, "direction": "up", "period": "since Sep 9" },
+    "trend": "up",
+    "lastUpdated": "2026-09-17"
+  },
+  {
+    "id": "displaced-2026-conflict",
+    "label": "Deslocados — guerra do Líbano de 2026",
+    "value": "1.2 million+",
+    "color": "amber",
+    "source": "UNHCR / IOM (May 2026)",
+    "contested": false,
+    "delta": "87% outside organized shelters; 596 collective sites, 128,200+ IDPs in shelters",
+    "trend": "up",
+    "lastUpdated": "2026-05-21"
+  },
+  {
+    "id": "unifil-troops",
+    "label": "Soldados da UNIFIL enviados",
+    "value": "7,478",
+    "color": "blue",
+    "source": "UN UNIFIL (June 2026)",
+    "contested": false,
+    "delta": "UN emergency appeal totals $639.9M through Aug 2026; mandate expiring Dec 31, 2026; Round 5 talks June 22",
+    "trend": "down",
+    "lastUpdated": "2026-06-07"
+  },
+  {
+    "id": "poverty-rate",
+    "label": "População abaixo da linha da pobreza",
+    "value": ">80%",
+    "color": "red",
+    "source": "World Bank Lebanese Economic Monitor 2022",
+    "contested": true,
+    "contestNote": "Medida multidimensional do Banco Mundial; leve melhora até 2025 devido às remessas e à dolarização",
+    "trend": "down",
+    "lastUpdated": "2026-04-25"
+  }
+]

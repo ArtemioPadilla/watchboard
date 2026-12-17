@@ -1,0 +1,100 @@
+[
+  {
+    "id": "ukraine-territory-held",
+    "label": "Território ucraniano ocupado",
+    "value": "~20%",
+    "color": "red",
+    "source": "ISW / UN OCHA",
+    "contested": true,
+    "contestNote": "A Rússia alega a anexação de 4 oblasts que não controla totalmente; a Ucrânia contesta todas as reivindicações territoriais russas",
+    "delta": "~115,862 km²",
+    "deltaNote": "Área aproximada sob ocupação russa no início de 2025",
+    "trend": "up",
+    "lastUpdated": "2026-04-25T00:00:00.000Z"
+  },
+  {
+    "id": "russian-military-casualties",
+    "label": "Baixas militares russas (mortos + feridos em combate)",
+    "value": "~790,000+",
+    "color": "red",
+    "source": "US SACEUR (Gen. Cavoli estimate, April 2025)",
+    "contested": true,
+    "contestNote": "A Rússia não divulga números oficiais de baixas. O Ministério da Defesa da Ucrânia alega números maiores; fontes russas independentes sugerem menores.",
+    "delta": "+50,000 since Jan 2025",
+    "deltaNote": "Taxa aproximada de ~1.000 baixas por dia (mortos + feridos) em 2025",
+    "trend": "up",
+    "lastUpdated": "2026-04-25T00:00:00.000Z"
+  },
+  {
+    "id": "nuclear-warheads-total",
+    "label": "Ogivas nucleares (total)",
+    "value": "~5,460",
+    "color": "amber",
+    "source": "Federation of American Scientists / SIPRI 2025",
+    "contested": false,
+    "delta": "~1,718 deployed",
+    "deltaNote": "Maior arsenal nuclear do mundo; programa de modernização em andamento",
+    "trend": "stable",
+    "lastUpdated": "2026-04-25T00:00:00.000Z"
+  },
+  {
+    "id": "russia-gdp-2025",
+    "label": "PIB da Rússia (nominal)",
+    "value": "$2.54T",
+    "color": "amber",
+    "source": "IMF World Economic Outlook 2025",
+    "contested": false,
+    "delta": "+4.3% in 2024",
+    "deltaNote": "Crescimento da economia de guerra impulsionado pelos gastos com defesa; crescimento real projetado em 3,6% para 2025",
+    "trend": "up",
+    "lastUpdated": "2026-04-25T00:00:00.000Z"
+  },
+  {
+    "id": "inflation-rate",
+    "label": "Taxa de inflação da Rússia",
+    "value": "~6.3%",
+    "color": "amber",
+    "source": "Bank of Russia (Sep 7, 2026)",
+    "contested": false,
+    "delta": "Up from 5.9% in Jul 2026",
+    "deltaDetail": { "value": 0.4, "direction": "up", "period": "since Jul 20, 2026" },
+    "deltaNote": "A inflação anual chegou a 6,3% em 7 de set de 2026, dentro da previsão do Banco da Rússia de 6,0-7,0% para 2026. O banco central manteve sua taxa básica em 14,00% em 11 de set de 2026 — sua primeira pausa após 8 cortes consecutivos — citando a pressão subjacente de preços em alta por restrições temporárias de capacidade de produção.",
+    "trend": "up",
+    "lastUpdated": "2026-09-14T00:00:00.000Z"
+  },
+  {
+    "id": "sanctions-count",
+    "label": "Sanções impostas à Rússia",
+    "value": "22,000+",
+    "color": "amber",
+    "source": "EU Council / Castellum.AI / White House (Sep 18, 2026)",
+    "contested": false,
+    "delta": "Trump signs Graham Act into law (Sep 18, 2026); EU pledges new sanctions on Duma election organizers (Sep 21, 2026)",
+    "deltaNote": "A 'Lei Lindsey O. Graham de Sanções à Rússia e ao Irã de 2026' foi aprovada na Câmara por 262 a 159 em 16 de set e sancionada pelo presidente Trump em 18 de set de 2026, dando ao governo ampla nova autoridade para sancionar os setores de energia/financeiro da Rússia e impor tarifas de até 100% a países (incluindo China e Índia) que ainda compram grandes volumes de petróleo/gás russo. Separadamente, a UE prometeu novas sanções aos organizadores da eleição da Duma russa de 18 a 20 de set, incluindo candidatos que concorreram em território ucraniano ocupado.",
+    "trend": "up",
+    "lastUpdated": "2026-09-21T00:00:00.000Z"
+  },
+  {
+    "id": "years-of-russian-statehood",
+    "label": "Anos desde a fundação da Rus de Kiev",
+    "value": "1,164",
+    "color": "blue",
+    "source": "Primary Chronicle (traditional dating, 862 AD)",
+    "contested": true,
+    "contestNote": "Ucrânia, Belarus e Rússia reivindicam descendência da Rus de Kiev; historiadores debatem a continuidade com a Rússia moderna",
+    "trend": "up",
+    "lastUpdated": "2026-04-25T00:00:00.000Z"
+  },
+  {
+    "id": "defense-spending-gdp",
+    "label": "Gastos com defesa (% do PIB)",
+    "value": "~7.5%",
+    "color": "red",
+    "source": "Russian Finance Ministry / SIPRI 2025",
+    "contested": false,
+    "delta": "Military spending $190B in 2025",
+    "deltaNote": "O orçamento de defesa da Rússia em 2025 chegou a ~US$ 190 bi (7,5% do PIB), o maior desde a era soviética. Apesar do gasto maciço, o PIB encolheu 0,3% no 1º tri de 2026.",
+    "trend": "up",
+    "lastUpdated": "2026-05-09T12:00:00.000Z"
+  }
+]

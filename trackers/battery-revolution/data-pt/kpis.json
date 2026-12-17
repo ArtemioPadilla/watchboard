@@ -1,0 +1,110 @@
+[
+  {
+    "id": "global-ev-battery-demand",
+    "label": "Demanda global por baterias de EVs (1º sem. de 2026)",
+    "value": "608.5 GWh",
+    "color": "green",
+    "source": "SNE Research (via battery-tech.net), Aug 2026",
+    "contested": false,
+    "delta": "+20% YoY",
+    "deltaNote": "As instalações globais de baterias de EVs chegaram a 608,5 GWh no 1º sem. de 2026, alta de 20% a/a. A CATL liderou com 242,7 GWh (39,9% de participação), ampliando a liderança mesmo com os fabricantes chineses, como grupo, enfrentando concorrência não chinesa cada vez mais intensa — a participação global da CATL em ESS (armazenamento de rede) ficou em 27,1% no 1º sem. de 2026, quando os mercados de armazenamento fora da China superaram a China em volume instalado pela primeira vez.",
+    "trend": "up",
+    "lastUpdated": "2026-08-26"
+  },
+  {
+    "id": "battery-pack-price-2025",
+    "label": "Preço médio do pacote de baterias",
+    "value": "$108/kWh",
+    "color": "green",
+    "source": "BloombergNEF Battery Price Survey 2025 (Dec 2025)",
+    "contested": false,
+    "delta": "-8% from $118/kWh (2024)",
+    "deltaNote": "Média global de fim de 2025 da BNEF para todos os tipos de pacote; pacotes específicos para BEV a ~US$ 99/kWh; pacotes de armazenamento de rede a partir de US$ 70/kWh. A alta dos preços de metais no 2º sem. de 2025 moderou a queda em relação a projeções anteriores.",
+    "trend": "down",
+    "lastUpdated": "2026-05-14"
+  },
+  {
+    "id": "china-battery-market-share",
+    "label": "Participação da CATL no mercado global de baterias de EVs (1º sem. de 2026)",
+    "value": "39.9%",
+    "color": "blue",
+    "source": "SNE Research (via battery-tech.net), Aug 2026",
+    "contested": false,
+    "delta": "Broadly steady vs. 40.2% (Jan–May 2026)",
+    "deltaNote": "A CATL deteve 39,9% do mercado global de baterias de EVs no 1º sem. de 2026, com 242,7 GWh instalados, de 608,5 GWh instalados no mundo (+20% a/a). A CATL informou separadamente ter despachado 125,0 GWh ao mercado de armazenamento de rede (ESS) no 1º sem. de 2026 (+81% a/a), elevando sua participação em ESS a 27,1%, enquanto os mercados de ESS fora da China superaram a China em volume instalado pela primeira vez.",
+    "trend": "stable",
+    "lastUpdated": "2026-08-26"
+  },
+  {
+    "id": "lithium-carbonate-price",
+    "label": "Carbonato de lítio (spot China, equiv. em USD)",
+    "value": "~$19,830/tonne",
+    "color": "amber",
+    "source": "Benchmark Mineral Intelligence / Carbon Credits, Sep 24, 2026",
+    "contested": false,
+    "delta": "Down ~18% from the ~$24,086/tonne Aug 24 spike",
+    "deltaDetail": { "value": -4256, "direction": "down", "period": "since Aug 24" },
+    "deltaNote": "Após o salto em uma única sessão de 24 de ago para ~US$ 24.086/tonelada (~¥ 160.500) com a demanda por armazenamento de energia, o carbonato de lítio devolveu a maior parte do ganho, caindo ~18% para ~US$ 19.830/tonelada até 24 de set de 2026. O recuo acompanha o prêmio decrescente por interrupção de oferta da mina Jianxiawo da CATL (maior jazida de lítio da China, parada desde a revogação da licença ambiental no início de agosto), junto com o crescimento mais fraco da demanda de curto prazo por EVs.",
+    "trend": "down",
+    "lastUpdated": "2026-09-26"
+  },
+  {
+    "id": "solid-state-energy-density-lab",
+    "label": "Melhor densidade de energia de estado sólido (fase de produção)",
+    "value": "500 Wh/kg (small-batch); 381 Wh/kg (Giga-level mass production)",
+    "color": "blue",
+    "source": "Ganfeng Lithium small-batch production (May 2026); ProLogium Gen 3.5 mass production, TÜV-verified (Sep 2026)",
+    "contested": true,
+    "contestNote": "A célula de 500 Wh/kg da Ganfeng continua a mais alta em fase de produção, mas apenas em dezenas a centenas de células por dia. A ProLogium iniciou em setembro de 2026, em Taiwan, a produção em massa em escala Giga de sua bateria cerâmica de lítio totalmente de estado sólido Gen 3.5 — de 381 Wh/kg (903 Wh/L), menor, mas a primeira célula totalmente de estado sólido verificada de forma independente (TÜV, UL) em verdadeira escala de manufatura em massa, e não em volume piloto/pequenos lotes. A Li Auto disse separadamente (22 de set de 2026) que visa apenas a integração de veículos com estado sólido em pequenos lotes em 2027–2028, com produção em massa madura esperada só para 2032–2033 — o que reforça que a escala, e não a densidade de energia máxima em laboratório, é agora a restrição determinante.",
+    "trend": "up",
+    "lastUpdated": "2026-09-26"
+  },
+  {
+    "id": "world-largest-grid-battery",
+    "label": "Maior bateria de rede do mundo",
+    "value": "3 GWh",
+    "color": "green",
+    "source": "Vistra Energy — Moss Landing, CA (Phase 3, 2025)",
+    "contested": false,
+    "delta": "↑ from ~2 GWh (2024)",
+    "deltaNote": "Substitui usinas de pico a gás; atende mais de 300.000 residências por 4 horas",
+    "trend": "up",
+    "lastUpdated": "2026-04-14"
+  },
+  {
+    "id": "ev-max-range-wltp",
+    "label": "Maior autonomia de EV de produção (WLTP)",
+    "value": "~750 km",
+    "color": "blue",
+    "source": "Mercedes EQS 450+ / WLTP 2024 certification",
+    "contested": true,
+    "contestNote": "A autonomia WLTP e a real diferem em 20–30%; a ansiedade com a autonomia continua sendo a principal barreira do consumidor",
+    "trend": "up",
+    "lastUpdated": "2026-04-14"
+  },
+  {
+    "id": "sodium-ion-annual-production",
+    "label": "Produção global / pipeline de íons de sódio",
+    "value": "65+ GWh ordered; Hina matches Tesla cell quality",
+    "color": "green",
+    "source": "CATL/HyperStrong + CATL/Alfen (Jul 16, 2026); Hina/Cell Reports Physical Science (Jun 21, 2026)",
+    "contested": false,
+    "delta": "CATL's first Europe sodium-ion BESS deployment now confirmed (5 GWh, Alfen, from 2027)",
+    "deltaNote": "A CATL assinou em 16 de julho de 2026 um acordo de 5 GWh de armazenamento TENER Sodium com o integrador holandês Alfen — a primeira implantação planejada de BESS de íons de sódio na Europa — somando-se à sua encomenda doméstica de 60 GWh da HyperStrong. Separadamente, uma pesquisa revisada por pares publicada em 21 de jun constatou que as células de íons de sódio da fabricante chinesa Hina, com projeto de coletor de corrente duplo de alumínio sem abas, agora igualam as células de íons de lítio da Tesla em qualidade de fabricação e desempenho — uma validação notável da maturidade de produção do íon de sódio, e não apenas de sua história de custo.",
+    "trend": "up",
+    "lastUpdated": "2026-07-16"
+  },
+  {
+    "id": "peak-ev-battery-charging-catl-qilin3",
+    "label": "Maior taxa de carregamento de bateria de EV (anunciada)",
+    "value": "10C continuous / 3,000 kW output",
+    "color": "blue",
+    "source": "CATL Qilin 3 (3rd-gen) — CATL Tech Day, Apr 21, 2026",
+    "contested": true,
+    "contestNote": "Anúncio do Tech Day da CATL; qualificação em veículos de produção em andamento com três montadoras não identificadas para 2027. Exige infraestrutura de carregadores de ~1.000 kW ainda não amplamente implantada. O Shenxing LFP de 3ª geração atinge 10-80% em 3m44s. As taxas no mundo real serão limitadas pela capacidade da rede de carregamento.",
+    "delta": "vs 4C peak (Qilin 2, 2023) — 2.5× improvement",
+    "deltaNote": "O Shenxing de 1ª geração da CATL (2024) alcançou 4C; o Qilin 3 alega 10C contínuos com potência de 3.000 kW — permitindo ~400 km recuperados em menos de 5 minutos. Mira mais de 1.000 km de autonomia WLTP em plataforma de veículo premium. Se alcançado comercialmente, elimina o carregamento rápido como objeção aos EVs.",
+    "trend": "up",
+    "lastUpdated": "2026-05-21"
+  }
+]

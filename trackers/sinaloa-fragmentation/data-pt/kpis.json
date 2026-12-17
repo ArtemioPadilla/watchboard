@@ -1,0 +1,151 @@
+[
+  {
+    "id": "total-homicides",
+    "label": "Homicídios desde 9 de set de 2024",
+    "value": "3,892+",
+    "color": "red",
+    "source": "Noroeste cumulative tally / Infobae / ACLED",
+    "contested": true,
+    "contestNote": "O relatório diário do Noroeste (25 de set de 2026, cobrindo até 23 de set) cita um balanço acumulado de 3.892 mortes violentas, 4.424 sequestros e 12.570 roubos de veículos em Sinaloa desde 9 de set de 2024 (média de 5,2 homicídios/dia). Separadamente, a Infobae informa que Sinaloa ficou em 4º lugar nacional em homicídios dolosos de jan a ago de 2026 (866 casos, 7,5% do total nacional), atrás de Guanajuato, Baja California e Chihuahua, mesmo com a média diária caindo 26,1% a/a (2025 vs. 2026) — discrepância que pesquisadores atribuem à subnotificação de desaparecimentos ligados ao conflito como homicídios. ONG Sabuesos Unidas: ~5.800 desaparecimentos desde set de 2024. Os dados oficiais do SNSP continuam menores que as contagens independentes.",
+    "trend": "up",
+    "delta": "+7",
+    "deltaNote": "O balanço acumulado subiu de 3.885 (Noroeste, até 22 de set) para 3.892 (relatório diário do Noroeste, até 23 de set de 2026). 23 de set: homens armados atiraram contra três casas e três veículos no bairro Josefa Ortiz de Domínguez, em Culiacán, ferindo uma mulher com estilhaços, e um homem foi morto no bairro Flores Magón, em Mazatlán. 24 de set: faixas de 'La Chapiza' acusaram comandantes militares e da polícia estadual de conluio com La Mayiza em Mazatlán, Rosario e Concordia; um homem foi morto a tiros perto do Cemitério Civil de Culiacán; homens armados invadiram o restaurante Tai Pak, em Tres Ríos, matando uma pessoa e ferindo seis, incluindo o cantor Víctor Valverde; e um homem algemado foi encontrado executado perto do aterro municipal.",
+    "deltaDetail": {
+      "value": 7,
+      "direction": "up",
+      "period": "since Sep 22"
+    },
+    "lastUpdated": "2026-09-25T18:30:00.000Z"
+  },
+  {
+    "id": "families-displaced",
+    "label": "Famílias deslocadas",
+    "value": "9,000+",
+    "color": "amber",
+    "source": "Universidad Autónoma de Sinaloa",
+    "contested": true,
+    "contestNote": "Contagem oficial da Sebides (assistência social estadual) em 31 de março de 2026: ~3.800 famílias — quase o dobro das 1.763 de out de 2025. As estimativas acadêmicas (UAS) continuam em mais de 9.000. Pelo menos 50 comunidades rurais abandonadas.",
+    "trend": "up",
+    "delta": "+115%",
+    "deltaNote": "A contagem oficial de deslocados quase dobrou entre out de 2025 e mar de 2026 (de 1.763 para 3.800 famílias); as estimativas acadêmicas são ainda maiores",
+    "lastUpdated": "2026-04-22T14:20:00.000Z"
+  },
+  {
+    "id": "disappeared-persons",
+    "label": "Pessoas desaparecidas",
+    "value": "2,133+",
+    "color": "red",
+    "source": "Noroeste",
+    "contested": true,
+    "contestNote": "Os desaparecimentos são o principal mecanismo letal; muitos corpos nunca são recuperados",
+    "trend": "stable",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "trafficking-routes-lost",
+    "label": "Rotas de tráfico perdidas",
+    "value": "30 of 42",
+    "color": "amber",
+    "source": "SEDENA (Sec. Defense Trevilla Trejo)",
+    "contested": false,
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "fentanyl-pills-seized-2025",
+    "label": "Comprimidos de fentanil apreendidos (2025 até agora)",
+    "value": "44M+",
+    "color": "blue",
+    "source": "DEA / DOJ",
+    "contested": false,
+    "trend": "up",
+    "delta": "+38%",
+    "deltaNote": "Em comparação com o mesmo período de 2024",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "fentanyl-price-culiacan",
+    "label": "Preço do kg de fentanil (Culiacán)",
+    "value": "$6,000",
+    "color": "red",
+    "source": "InSight Crime",
+    "contested": true,
+    "contestNote": "O preço antes da guerra era de ~US$ 3.000/kg; mercado volátil",
+    "trend": "up",
+    "delta": "+100%",
+    "deltaNote": "Dobrou desde o início da guerra entre cartéis",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "mayiza-territory-control",
+    "label": "Controle territorial de La Mayiza",
+    "value": "~90%",
+    "color": "amber",
+    "source": "Latin Times / InSight Crime",
+    "contested": true,
+    "contestNote": "Os Chapitos contestam o número; a cidade de Culiacán é disputada. 'Mayito Flaco' posicionado para liderar o Cartel de Sinaloa reconstituído.",
+    "trend": "up",
+    "delta": "~90%",
+    "deltaNote": "Consolidado a partir de ~70% em meados de 2025; 'Mayito Flaco' (filho de Ismael Zambada García) lidera o cartel reconstituído. A mudança pode reduzir a produção de fentanil em favor de cocaína/heroína.",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "days-of-war",
+    "label": "Dias de guerra civil aberta",
+    "value": "797+",
+    "color": "red",
+    "source": "Watchboard / Noroeste",
+    "contested": false,
+    "deltaDetail": {
+      "value": 3,
+      "direction": "up",
+      "period": "since Sep 24"
+    },
+    "lastUpdated": "2026-09-27T18:30:00.000Z"
+  },
+  {
+    "id": "drugs-seized-20mo",
+    "label": "Drogas apreendidas (out de 2024–jun de 2026)",
+    "value": "94.5t",
+    "color": "blue",
+    "source": "SSPC / García Harfuch",
+    "contested": false,
+    "trend": "up",
+    "delta": "2,540 detained / 2,412 labs dismantled",
+    "deltaNote": "Informado em 7 de jul de 2026: 20 meses de operações federais (~16.440 agentes mobilizados) resultaram em 94,5 toneladas de drogas apreendidas (incluindo 2 milhões de comprimidos de fentanil), 2.540 detenções de alto impacto, 5.900 armas de fogo confiscadas e 2.412 laboratórios clandestinos desmantelados — além de uma redução alegada de 44% na média diária de homicídios desde junho de 2025.",
+    "lastUpdated": "2026-07-07T14:15:00.000Z"
+  },
+  {
+    "id": "cartel-factions",
+    "label": "Facções do Cartel de Sinaloa",
+    "value": "4",
+    "color": "amber",
+    "source": "International Crisis Group",
+    "contested": false,
+    "trend": "stable",
+    "delta": "20+ subordinate cells",
+    "deltaNote": "Relatório do Crisis Group de 7 de jul de 2026, 'La guerra de los herederos en Sinaloa': La Mayiza (Mayito Flaco, centro de Sinaloa/Culiacán), Los Chapitos (Iván Archivaldo + El Mochomito, sul de Sinaloa), facção El Chapo Isidro (norte de Sinaloa, foco em fentanil), facção El Guano (Aureliano Guzmán Loera, sem território fixo) — além de mais de 20 células subordinadas nomeadas (Los Ninis, Los Canobbio, rede Martínez Larios, Ranas/40/Amigos e outras).",
+    "lastUpdated": "2026-07-07T14:15:00.000Z"
+  },
+  {
+    "id": "communities-abandoned",
+    "label": "Comunidades rurais abandonadas",
+    "value": "50+",
+    "color": "amber",
+    "source": "InSight Crime",
+    "contested": false,
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  },
+  {
+    "id": "us-overdose-fentanyl-2024",
+    "label": "Mortes por overdose de fentanil nos EUA (2024)",
+    "value": "~48,422",
+    "color": "blue",
+    "source": "CDC / DEA NDTA 2025",
+    "contested": true,
+    "contestNote": "Queda acentuada em relação às 76.282 de 2023; vários fatores causais em debate",
+    "trend": "down",
+    "delta": "-37%",
+    "deltaNote": "Queda significativa em relação ao ano anterior",
+    "lastUpdated": "2026-03-22T06:00:00.000Z"
+  }
+]

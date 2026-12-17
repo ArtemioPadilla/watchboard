@@ -1,0 +1,114 @@
+[
+  {
+    "id": "days-since-invasion",
+    "label": "Dias desde a invasão em grande escala",
+    "value": "1,716",
+    "color": "red",
+    "source": "Feb 24, 2022 invasion date",
+    "contested": false,
+    "delta": "+376 since last year",
+    "deltaDetail": {
+      "value": 40,
+      "direction": "up",
+      "period": "since 2026-09-27"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-12-12",
+    "dayCounter": {
+      "from": "2022-02-24",
+      "mode": "daysSince"
+    }
+  },
+  {
+    "id": "ukrainian-territory-occupied",
+    "label": "Território ucraniano sob ocupação russa",
+    "value": "~18%",
+    "color": "red",
+    "source": "Institute for the Study of War / Ukrainian General Staff",
+    "contested": true,
+    "contestNote": "A Rússia alega mais de 20%, incluindo oblasts anexados que não controla totalmente; a Ucrânia contesta todas as anexações como ilegais",
+    "delta": "-2% from peak occupation (March 2022)",
+    "trend": "stable",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "russian-military-casualties",
+    "label": "Baixas militares russas estimadas (mortos + feridos)",
+    "value": "~1,686,822",
+    "color": "amber",
+    "source": "Ukrainian General Staff via mod.gov.ua (as of Dec 14, 2026)",
+    "contested": true,
+    "contestNote": "O Ministério da Defesa russo não publica números; estimativas russas independentes sugerem 100.000–200.000 mortos; os números do Reino Unido/Ucrânia são maiores. Estado-Maior ucraniano: cerca de 1.686.822 em 14 de dez. de 2026 (+2.711 nessas 24 h). Zelensky (11 de ago.): a Rússia sofreu cerca de 225.500 perdas só em 2026 (131.000 mortos, 93.000 feridos) contra apenas cerca de 221.000 recrutados — as perdas agora superam o recrutamento, alimentando avaliações de uma próxima onda de mobilização. Kyiv Independent: julho de 2026 foi o mês de maiores perdas da Rússia no ano (mais de 42.000). Pesquisa independente da Mediazona/Meduza confirmou mais de 352.000 homens russos de 18 a 59 anos mortos por registros públicos — considerado uma subcontagem significativa. MIVD dos Países Baixos (abril de 2026): cerca de 1,2 milhão de perdas russas permanentes, mais de 500.000 mortos.",
+    "delta": "+2,711 in latest 24h (Dec 14, 2026)",
+    "deltaDetail": {
+      "value": 2711,
+      "direction": "up",
+      "period": "24h"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-12-16"
+  },
+  {
+    "id": "ukrainian-civilian-deaths",
+    "label": "Mortes confirmadas de civis ucranianos (ONU)",
+    "value": "17,994",
+    "color": "red",
+    "source": "UN Human Rights Monitoring Mission via Ukrainska Pravda, Nov 17, 2026 (as of Oct 31, 2026)",
+    "contested": true,
+    "contestNote": "O número da ONU de 17.994 mortos e 57.854 feridos desde 24 de fev. de 2022 representa baixas confirmadas e documentadas; o total real é estimado como significativamente maior. Jan.–out. de 2026: 2.957 mortos, 17.218 feridos, 63% acima do mesmo período de 2025. Julho de 2026 foi o mês mais mortal (448 mortos, revisado).",
+    "delta": "+1,120 since Aug 14, 2026 figure",
+    "trend": "up",
+    "lastUpdated": "2026-12-16",
+    "deltaDetail": {
+      "value": 1120,
+      "direction": "up",
+      "period": "since 2026-08-14"
+    }
+  },
+  {
+    "id": "ukrainians-displaced",
+    "label": "Ucranianos deslocados pela guerra",
+    "value": "~10 million",
+    "color": "amber",
+    "source": "UNHCR / IOM",
+    "contested": false,
+    "deltaNote": "Mais de 6 milhões como refugiados no exterior; mais de 4 milhões deslocados internos",
+    "trend": "down",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "western-aid-total",
+    "label": "Total da ajuda militar ocidental à Ucrânia",
+    "value": "$250B+",
+    "color": "blue",
+    "source": "Kiel Institute for World Economy – Ukraine Support Tracker",
+    "contested": true,
+    "contestNote": "Inclui ajuda militar, financeira e humanitária; contribuição dos EUA de cerca de US$ 110 bi (2022-2025); UE combinada com mais de US$ 100 bi",
+    "delta": "+$50B since 2024",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "ukraine-gdp-recovery",
+    "label": "Variação do PIB da Ucrânia em 2023",
+    "value": "+4.8%",
+    "color": "green",
+    "source": "World Bank / IMF",
+    "contested": false,
+    "deltaNote": "Recuperação do colapso de -29% em 2022; a guerra em curso limita o crescimento sustentado",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "reconstruction-cost",
+    "label": "Custo estimado da reconstrução da Ucrânia",
+    "value": "$524B",
+    "color": "amber",
+    "source": "World Bank – Ukraine Rapid Damage Assessment 2024",
+    "contested": true,
+    "contestNote": "As estimativas do governo ucraniano superam US$ 750 bi, incluindo custos futuros de segurança; crescem a cada ano de guerra",
+    "delta": "+$100B from 2023 estimate",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  }
+]

@@ -1,0 +1,95 @@
+[
+  {
+    "id": "kpi-total-incursions",
+    "label": "Incidentes de incursão confirmados",
+    "value": "34+",
+    "color": "amber",
+    "source": "Aggregated NATO member-state defence ministry reports, Mar 23 – Sep 18, 2026",
+    "contested": true,
+    "contestNote": "A metodologia de contagem varia conforme o governo; segundo reportagem da AP de 17 de set citando o Ministério da Defesa Nacional da Romênia, o painel da própria Romênia agora contabiliza 27 incursões de drones confirmadas em 2026 (ante 25 em 25 de ago, e quase o triplo das 9 de todo 2025), 37 drones/fragmentos encontrados em território romeno (vs. 16 em 2025), 73 ataques russos perto da fronteira (vs. 28 em 2025) e 56 decolagens de emergência de aeronaves (vs. 21 em 2025) — nem todas confirmam uma incursão efetiva. O Ministério das Relações Exteriores da Romênia citou separadamente 44 incursões não autorizadas de drones 'desde o início da guerra' em 2 de set, número acumulado desde 2022 e não diretamente comparável à contagem apenas de 2026. As repetidas interceptações polonesas de voos de reconhecimento Il-20 e a recuperação de drone em Rusinowo, em 14 de set, ficam fora desta contagem, pois autoridades confirmaram que não houve violação do espaço aéreo.",
+    "trend": "up",
+    "delta": "+2 since Sep 12",
+    "deltaDetail": { "value": 2, "direction": "up", "period": "since Sep 12" },
+    "deltaNote": "O painel de incursões da própria Romênia subiu de 25 para 27 incursões confirmadas em 2026, segundo reportagem da AP de 17 de set",
+    "lastUpdated": "2026-09-18T19:20:00.000Z"
+  },
+  {
+    "id": "kpi-nato-shootdowns",
+    "label": "Drones abatidos por forças da OTAN",
+    "value": "8",
+    "color": "red",
+    "source": "Estonia (May 19), Latvia (Jun 8, Aug 14), Romania (Jul 26, Aug 11 x2, Aug 16, Aug 20)",
+    "contested": false,
+    "delta": "+1 since Aug 16",
+    "deltaNote": "Drone do projeto de gás Neptun Deep destruído por tiros de canhão de um F-16 romeno (20 de ago) — primeiro abate a tiros da onda",
+    "trend": "up",
+    "lastUpdated": "2026-08-23T14:56:25.000Z"
+  },
+  {
+    "id": "kpi-member-states-affected",
+    "label": "Membros da OTAN com incursões confirmadas",
+    "value": "6",
+    "color": "amber",
+    "source": "Poland, Romania, Latvia, Lithuania, Estonia, Germany (Finland non-NATO-incursion also affected)",
+    "contested": false,
+    "trend": "stable",
+    "lastUpdated": "2026-08-20T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-days-since-first-incursion",
+    "label": "Dias desde a primeira incursão confirmada",
+    "value": "189",
+    "color": "blue",
+    "source": "First incident: Lithuania, March 23, 2026",
+    "contested": false,
+    "trend": "up",
+    "delta": "+7 since Sep 20",
+    "deltaDetail": { "value": 7, "direction": "up", "period": "since Sep 20" },
+    "lastUpdated": "2026-09-27T00:00:00.000Z",
+    "dayCounter": { "from": "startDate", "mode": "daysSince" }
+  },
+  {
+    "id": "kpi-governments-destabilized",
+    "label": "Governos da OTAN desestabilizados",
+    "value": "1",
+    "color": "red",
+    "source": "Latvian PM Evika Siliņa resigned May 15, 2026 after coalition collapse over drone response",
+    "contested": false,
+    "trend": "stable",
+    "lastUpdated": "2026-08-20T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-civilians-injured",
+    "label": "Civis feridos",
+    "value": "2",
+    "color": "amber",
+    "source": "Galați, Romania apartment-block drone strike, May 29, 2026",
+    "contested": false,
+    "trend": "stable",
+    "lastUpdated": "2026-08-20T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-nac-sessions",
+    "label": "Sessões do Conselho do Atlântico Norte sobre incursões",
+    "value": "3+",
+    "color": "blue",
+    "source": "Formal NAC sessions incl. the Aug 12, 2026 statement assigning Russia full responsibility",
+    "contested": true,
+    "contestNote": "Consultas informais adicionais no estilo do Artigo 4 entre aliados afetados não são todas divulgadas individualmente.",
+    "trend": "up",
+    "lastUpdated": "2026-08-20T00:00:00.000Z"
+  },
+  {
+    "id": "kpi-air-defence-reinforcement",
+    "label": "Unidades de defesa aérea reforçando o flanco leste",
+    "value": "14+",
+    "color": "green",
+    "source": "Dutch Patriot/NASAMS (Poland), Spanish NASAMS (Estonia), Italian Eurofighter & Turkish F-16 detachments (Baltic Air Policing), French Rafale rotation, Spanish F/A-18 rotation (Romania), German counter-drone unit expansion, Cochstedt drone-security research centre, U.S. EA-37B electronic-warfare rotation (Poland/Baltic), Slovak 3D radar & troop deployment (Poland/Romania), German Eurofighter election-security detachment (Latvia)",
+    "contested": false,
+    "delta": "+1 since Aug 28",
+    "deltaDetail": { "value": 1, "direction": "up", "period": "since Aug 28" },
+    "deltaNote": "A Alemanha vai posicionar quatro Eurofighter Typhoon na Base Aérea de Lielvārde, Letônia, para a eleição parlamentar de 3 de out (anunciado em 17 de set)",
+    "trend": "up",
+    "lastUpdated": "2026-09-20T17:53:08.000Z"
+  }
+]

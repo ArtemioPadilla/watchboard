@@ -1,0 +1,170 @@
+[
+  {
+    "id": "years-of-us-embargo",
+    "label": "Anos de embargo dos EUA",
+    "value": "63+",
+    "color": "red",
+    "source": "US State Dept / Federal Register",
+    "contested": false,
+    "delta": "Since Feb 3, 1962",
+    "trend": "stable",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "embargo-cost-to-cuba",
+    "label": "Custo acumulado do embargo (est. de Cuba)",
+    "value": "$150B+",
+    "color": "red",
+    "source": "Cuban Foreign Ministry (to UN, 2023)",
+    "contested": true,
+    "contestNote": "Estimativa do governo cubano; os EUA contestam a metodologia",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "cuban-emigration-total",
+    "label": "Cubanos que emigraram desde 1959",
+    "value": "2.5M+",
+    "color": "amber",
+    "source": "US DHS / IOM / Pew Research Center",
+    "contested": false,
+    "trend": "up",
+    "delta": "+1M+ in 2021–2026 alone (historic exodus)",
+    "lastUpdated": "2026-05-12T14:00:00Z"
+  },
+  {
+    "id": "political-prisoners-2021-protests",
+    "label": "Presos políticos (pós-julho de 2021)",
+    "value": "1,339",
+    "color": "red",
+    "source": "Prisoners Defenders — Aug 31, 2026",
+    "contested": true,
+    "contestNote": "Cuba nega o status de preso político; chama-os de criminosos. Novo total recorde, incluindo 155 mulheres (recorde) e 38 menores (14 ainda detidos); o número agora vem da Prisoners Defenders, e não da Cubalex.",
+    "trend": "up",
+    "delta": "Up from 1,306 in June 2026; 19 new cases added in August, 281 over the prior 12 months",
+    "deltaDetail": { "value": 33, "direction": "up", "period": "since Jun 30, 2026" },
+    "lastUpdated": "2026-09-10T00:00:00Z"
+  },
+  {
+    "id": "infant-mortality-rate-2026",
+    "label": "Taxa de mortalidade infantil",
+    "value": "9.9 per 1,000 births",
+    "color": "red",
+    "source": "UN OHCHR / Associated Press — Jun 2026",
+    "contested": false,
+    "trend": "up",
+    "delta": "Roughly doubled since the US oil blockade began in Jan 2026",
+    "lastUpdated": "2026-06-15T00:00:00Z"
+  },
+  {
+    "id": "nationwide-blackouts-2026",
+    "label": "Total de colapsos da rede elétrica nacional (2026)",
+    "value": "8",
+    "color": "red",
+    "source": "Cuba Electric Union (UNE) / Associated Press / UPI",
+    "contested": true,
+    "contestNote": "As contagens das agências divergem — a maioria das fontes em inglês e oficiais coloca o colapso de 18 de set. como o 8º de 2026; alguns veículos em espanhol o contam como o 7º",
+    "trend": "up",
+    "delta": "8th collapse hit Sep 18, 2026; transmission-line failure cut power to 9M+ people nationwide",
+    "deltaDetail": { "value": 2, "direction": "up", "period": "since Aug 3, 2026" },
+    "lastUpdated": "2026-09-18T18:00:00Z"
+  },
+  {
+    "id": "repressive-actions-h1-2026",
+    "label": "Ações repressivas documentadas (1º sem. de 2026)",
+    "value": "1,949",
+    "color": "red",
+    "source": "Cuban Observatory of Human Rights (OCDH) — Jul 15, 2026",
+    "contested": true,
+    "contestNote": "O governo cubano contesta a caracterização do OCDH; o OCDH é sediado em Madri e Cuba nega suas conclusões",
+    "trend": "up",
+    "delta": "Includes 257 arbitrary detentions, 488 unlawful home confinements; 299 actions in June alone",
+    "lastUpdated": "2026-07-15T00:00:00Z"
+  },
+  {
+    "id": "international-hotel-chains-2026",
+    "label": "Grandes redes hoteleiras internacionais em operação",
+    "value": "0",
+    "color": "red",
+    "source": "CiberCuba / Forbes España",
+    "contested": false,
+    "trend": "down",
+    "delta": "Meliá, Iberostar, and Barceló all exited by Jul 24, 2026 after MINTUR sanctions",
+    "lastUpdated": "2026-07-21T00:00:00Z"
+  },
+  {
+    "id": "gdp-decline-special-period",
+    "label": "Queda do PIB — Período Especial (1990–93)",
+    "value": "-35%",
+    "color": "red",
+    "source": "ECLAC / Cuban ONEI Statistics",
+    "contested": false,
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "soviet-subsidies-annual",
+    "label": "Pico dos subsídios anuais soviéticos",
+    "value": "$5B/yr",
+    "color": "amber",
+    "source": "Wilson Center / RAND estimates (1980s)",
+    "contested": false,
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "bay-of-pigs-prisoners",
+    "label": "Prisioneiros da Baía dos Porcos resgatados",
+    "value": "1,113",
+    "color": "blue",
+    "source": "State Department Archives (1962)",
+    "contested": false,
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "missile-crisis-days",
+    "label": "Duração da Crise dos Mísseis de Cuba",
+    "value": "13 days",
+    "color": "red",
+    "source": "Kennedy Library / National Security Archive",
+    "contested": false,
+    "delta": "Oct 16–28, 1962",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "mariel-boatlift-emigrants",
+    "label": "Emigrantes do êxodo de Mariel (1980)",
+    "value": "125,000",
+    "color": "amber",
+    "source": "INS / State Department Records",
+    "contested": false,
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "cuban-doctors-abroad",
+    "label": "Profissionais de saúde cubanos no exterior",
+    "value": "~28,000",
+    "color": "green",
+    "source": "MINSAP / Cuban Foreign Ministry (2023)",
+    "contested": true,
+    "contestNote": "Cuba chama de solidariedade; críticos chamam de trabalho forçado",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "literacy-rate",
+    "label": "Taxa de alfabetização (UNESCO)",
+    "value": "99.7%",
+    "color": "green",
+    "source": "UNESCO Institute for Statistics",
+    "contested": false,
+    "trend": "stable",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "internet-penetration",
+    "label": "Penetração da internet móvel",
+    "value": "~65%",
+    "color": "amber",
+    "source": "ETECSA / Freedom House 2023",
+    "contested": true,
+    "contestNote": "O governo controla e restringe o acesso; redes sociais bloqueadas durante crises",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  }
+]
