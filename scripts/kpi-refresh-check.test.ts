@@ -45,6 +45,25 @@ describe('checkKpiEdits', () => {
     expect(r.mismatches).toEqual([]);
   });
 
+  it('takes a timestamp on the run date as the run date (2026-12-17: T12:00:00Z refused six KPIs)', () => {
+    const after = [kpi('a', { lastUpdated: `${DATE}T12:00:00Z` }), kpi('b'), kpi('c'), before[3]];
+    const r = checkKpiEdits({
+      before, after, date: DATE, now: NOW, seen: SEEN,
+      report: report([{ id: 'a', outcome: 'verified', sources: [REUTERS] }]),
+    });
+    expect([...r.accepted.keys()]).toEqual(['a']);
+    expect(r.accepted.get('a')!.lastUpdated).toBe(DATE);
+  });
+
+  it('still refuses a timestamp on another day', () => {
+    const after = [kpi('a', { lastUpdated: '2026-12-15T12:00:00Z' }), kpi('b'), kpi('c'), before[3]];
+    const r = checkKpiEdits({
+      before, after, date: DATE, now: NOW, seen: SEEN,
+      report: report([{ id: 'a', outcome: 'verified', sources: [REUTERS] }]),
+    });
+    expect([...r.accepted.keys()]).toEqual([]);
+  });
+
   it('refuses a stamp the report does not back (the silent-failure pattern)', () => {
     const after = [kpi('a', { lastUpdated: DATE }), kpi('b', { lastUpdated: DATE }), kpi('c', { lastUpdated: DATE }), before[3]];
     const r = checkKpiEdits({
