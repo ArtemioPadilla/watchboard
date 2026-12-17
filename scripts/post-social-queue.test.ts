@@ -24,7 +24,7 @@ vi.mock('./social-types.js', () => ({
   saveHistory: () => { store.historySaves++; },
 }));
 import { postToX, remainingRunsToday } from './post-social-queue';
-import { shortDisclosureLine } from '../src/lib/ai-disclosure';
+import { shortDisclosureLabel } from '../src/lib/ai-disclosure';
 
 const NOW = new Date('2026-12-15T13:13:00Z');
 
@@ -102,7 +102,7 @@ describe('postToX', () => {
     expect(p.reply).toBeUndefined();
     expect(p.text).not.toMatch(/#\w/);
     const [body, link] = p.text.split('\n\n');
-    expect(body.split('\n')[1]).toBe(shortDisclosureLine());
+    expect(body.split('\n')[1]).toBe(shortDisclosureLabel());
     expect(new URL(link).searchParams.get('utm_source')).toBe('x');
   });
 

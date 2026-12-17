@@ -6,7 +6,7 @@ import {
 import type { TrackedEntry, DueItem, QueueFile } from './social-due';
 import type { HistoryEntry } from '../social-types';
 import { X_MAX_CHARS } from './social-disclosure';
-import { shortDisclosureLine } from '../../src/lib/ai-disclosure';
+import { shortDisclosureLabel, shortDisclosureLine } from '../../src/lib/ai-disclosure';
 
 const NOW = new Date('2026-12-15T13:13:00Z');
 const LINK = 'https://watchboard.dev/gaza-war/?utm_source=x&utm_medium=digest&utm_campaign=2026-12-15';
@@ -111,10 +111,22 @@ describe('duplicate guard', () => {
   });
 });
 
+describe('the X label has no link (2026-12-17: every card was the methodology page)', () => {
+  it('composeX and threadTail carry "AI-generated summary" and exactly one URL, the event link', () => {
+    const composed = composeX({ body: 'Talks resumed.', link: LINK });
+    if (!('text' in composed)) throw new Error(composed.problem);
+    for (const t of [composed.text, threadTail('Last part.', LINK)]) {
+      expect(t).toContain('AI-generated summary');
+      expect(t).not.toMatch(/watchboard\.dev\/methodology/);
+      expect(t.match(/https?:\/\/\S+|watchboard\.dev\/\S*/g)).toEqual([LINK]);
+    }
+  });
+});
+
 describe('composeX: text only, ≤ 280, never a cut sentence', () => {
   it('body, AI label, link; no hashtag by default', () => {
     const c = composeX({ body: 'Talks resumed.', link: LINK, lang: 'en' });
-    expect(c).toEqual({ text: `Talks resumed.\n${shortDisclosureLine()}\n\n${LINK}`, labelled: true, trimmed: false });
+    expect(c).toEqual({ text: `Talks resumed.\n${shortDisclosureLabel()}\n\n${LINK}`, labelled: true, trimmed: false });
   });
 
   it('the link counts 23 whatever its length', () => {
@@ -149,7 +161,7 @@ describe('composeX: text only, ≤ 280, never a cut sentence', () => {
   });
 
   it('a human-approved thread ends with the link too, label before it when it fits', () => {
-    expect(threadTail('Last part.', LINK)).toBe(`Last part.\n${shortDisclosureLine()}\n\n${LINK}`);
+    expect(threadTail('Last part.', LINK)).toBe(`Last part.\n${shortDisclosureLabel()}\n\n${LINK}`);
     const long = 'w'.repeat(X_MAX_CHARS - 30);
     expect(threadTail(long, LINK)).toBe(`${long}\n\n${LINK}`);
   });

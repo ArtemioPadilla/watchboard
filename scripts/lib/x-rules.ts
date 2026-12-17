@@ -35,7 +35,7 @@
 import type { HistoryEntry, QueueEntry, TweetType, BudgetData } from '../social-types.js';
 import { approvalOf, lastPostedAt, utcDay, type Approval, type DueItem, type QueueFile, type TrackedEntry } from './social-due.js';
 import { isBlueskyPostId } from './social-budget.js';
-import { labelLine, xLength, X_MAX_CHARS } from './social-disclosure.js';
+import { xLabelLine, xLength, X_MAX_CHARS } from './social-disclosure.js';
 import { fitWhole, findInconsistency, CONTESTED_PER_DAY, CONTESTED_CAP_REASON, SOCIAL_LANGUAGE } from './social-judge.js';
 import { hasDisclosure } from '../../src/lib/ai-disclosure.js';
 
@@ -158,7 +158,8 @@ export type ComposedX = { text: string; labelled: boolean; trimmed: boolean } | 
 
 /**
  * One X post: body, the AI label line when it fits, the hashtag (if any),
- * and the link last — X draws the card from the last link.
+ * and the link last. The label carries no link of its own: X drew every
+ * card from it (the methodology page) instead of the event page (2026-12-17).
  * The whole body is kept when it fits (with the label if that fits too);
  * otherwise whole sentences are dropped from the end, the label kept if
  * possible. A body whose first sentence does not fit is refused: X never gets
@@ -169,7 +170,7 @@ export function composeX(parts: { body: string; link: string; lang?: string; has
   if (!body) return { problem: 'empty text' };
   // The link goes last, so X renders its card (from the page's og:image) under the post.
   const tail = `${parts.hashtag ? `\n\n${parts.hashtag}` : ''}\n\n${parts.link}`;
-  const label = hasDisclosure(body) ? null : labelLine(parts.lang);
+  const label = hasDisclosure(body) ? null : xLabelLine(parts.lang);
   const build = (b: string, withLabel: boolean) => `${b}${withLabel && label ? `\n${label}` : ''}${tail}`;
   const fits = (s: string) => xWeight(s) <= X_MAX_CHARS;
 
@@ -347,7 +348,7 @@ export interface PlanContext {
 
 /** A human-approved thread's last post: text, the AI label when it fits, the link last. */
 export function threadTail(text: string, link: string, lang?: string): string {
-  const label = hasDisclosure(text) ? null : labelLine(lang);
+  const label = hasDisclosure(text) ? null : xLabelLine(lang);
   const labelled = `${text}${label ? `\n${label}` : ''}\n\n${link}`;
   return xWeight(labelled) <= X_MAX_CHARS ? labelled : `${text}\n\n${link}`;
 }

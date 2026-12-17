@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { composeXPost, graphemes, withBlueskyLabel, withXLabel, xLength, X_MAX_CHARS } from './social-disclosure';
-import { shortDisclosureLine } from '../../src/lib/ai-disclosure';
+import { shortDisclosureLabel, shortDisclosureLine } from '../../src/lib/ai-disclosure';
 
 const LINK = 'https://watchboard.dev/gaza-war/?utm_source=x&utm_medium=digest&utm_campaign=2026-12-08';
 
@@ -16,14 +16,14 @@ describe('xLength', () => {
 describe('composeXPost (E6-01, where length allows)', () => {
   it('adds the label line between the body and the link when it fits', () => {
     const post = composeXPost({ text: 'Ceasefire talks resume in Cairo.', link: LINK, tags: '#Gaza #Watchboard', lang: 'en' });
-    expect(post).toBe(`Ceasefire talks resume in Cairo.\n${shortDisclosureLine()}\n\n${LINK}\n\n#Gaza #Watchboard`);
+    expect(post).toBe(`Ceasefire talks resume in Cairo.\n${shortDisclosureLabel()}\n\n${LINK}\n\n#Gaza #Watchboard`);
     expect(post.split('\n\n')[1]).toBe(LINK);
     expect(xLength(post)).toBeLessThanOrEqual(X_MAX_CHARS);
   });
 
   it('uses the Spanish label for Spanish posts', () => {
     expect(composeXPost({ text: 'Se reanudan las negociaciones.', link: LINK, tags: '#Gaza', lang: 'es' }))
-      .toContain(shortDisclosureLine({ locale: 'es' }));
+      .toContain(shortDisclosureLabel('ai', 'es'));
   });
 
   it('leaves a post written to the limit exactly as it was', () => {
@@ -33,7 +33,7 @@ describe('composeXPost (E6-01, where length allows)', () => {
   });
 
   it('labels the last post of a thread only when it fits', () => {
-    expect(withXLabel(`Last part.\n\n${LINK}`)).toContain(shortDisclosureLine());
+    expect(withXLabel(`Last part.\n\n${LINK}`)).toContain(shortDisclosureLabel());
     const full = 'y'.repeat(X_MAX_CHARS - 10);
     expect(withXLabel(full)).toBe(full);
   });
