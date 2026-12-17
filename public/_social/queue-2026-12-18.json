@@ -1,0 +1,97 @@
+[
+  {
+    "id": "4b93b9c4-e8f2-465b-853a-267af8295c06",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "south-korea",
+    "lang": "en",
+    "text": "South Korea's Supreme Court finalized a ruling on Dec 14 that the Dec 3 martial law was an insurrection. Yoon Suk-yeol's appeal sentencing is expected next month.",
+    "hashtags": [
+      "#SouthKorea",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/south-korea/events/2026-12-14-supreme-court-finalizes-martial-law-insurrection-ruling",
+    "image": "https://watchboard.dev/og/south-korea/2026-12-14-supreme-court-finalizes-martial-law-insurrection-ruling.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-18T02:41:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.02,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 1 figure found in the south-korea data.",
+      "factChecks": [
+        {
+          "claim": "14",
+          "status": "verified",
+          "source": "south-korea data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Matches the Dec 14 event and digest.",
+        "factChecks": [
+          {
+            "claim": "Appeal sentencing next month",
+            "status": "verified",
+            "source": "south-korea digest"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "b2841100-b0c1-4e2b-8199-0c07ebc9ab15",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "nicaragua-ortega-crisis",
+    "lang": "en",
+    "text": "Researcher Martha Molina's report counts 326 religious forced into exile from Nicaragua, EWTN News reported on Dec 15. Watchboard marks it unverified: single source.",
+    "hashtags": [
+      "#Nicaragua",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/nicaragua-ortega-crisis/events/2026-12-15-molina-persecuted-church-report-326-exiled-religious",
+    "image": "https://watchboard.dev/og/nicaragua-ortega-crisis/2026-12-15-molina-persecuted-church-report-326-exiled-religious.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-18T05:41:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.02,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 2 figures found in the nicaragua-ortega-crisis data.",
+      "factChecks": [
+        {
+          "claim": "326",
+          "status": "verified",
+          "source": "nicaragua-ortega-crisis data"
+        },
+        {
+          "claim": "15",
+          "status": "verified",
+          "source": "nicaragua-ortega-crisis data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Attributed and flagged as unverified.",
+        "factChecks": [
+          {
+            "claim": "326 religious exiled",
+            "status": "warning",
+            "source": "nicaragua digest, single source EWTN News"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  }
+]
