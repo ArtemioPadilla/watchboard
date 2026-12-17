@@ -224,6 +224,10 @@ jobs:
             - WebSearch queries name the figure and a month or date (e.g. "Sudan refugees
               UNHCR December 2026"). Send independent searches in parallel, several per turn.
             - WebFetch the page that states the figure. A search snippet is not a source.
+            - Every KPI gets at least one WebSearch of its own, and you WebFetch the most
+              promising result before you call it not found. On 2026-12-17 sessions
+              marked 66 of 80 KPIs not found after 3-6 searches in all; you have the
+              turns to look.
             - A KPI that measures a current state (a running total, a rate, a price, a
               status) needs a source published in the last 30 days, or the latest edition
               of an official release. A KPI that records a fixed past fact (a vote on a given
@@ -237,7 +241,8 @@ jobs:
               "UNHCR (Dec 12, 2026)"), set "deltaDetail": { "value": <signed change>,
               "direction": "up"|"down"|"flat", "period": "since <date>" } when the change is
               a number, refresh `delta` if the KPI has one, and set `lastUpdated` to
-              "${{ steps.ctx.outputs.today }}". Outcome "changed".
+              "${{ steps.ctx.outputs.today }}". Outcome "changed". If the KPI has a `trend`,
+              it is only "up", "down" or "stable" (not "flat").
             - Found and unchanged: set `lastUpdated` to "${{ steps.ctx.outputs.today }}"; you
               may update `source` to the outlet and date you confirmed it with. Change
               nothing else. Outcome "verified".
@@ -248,6 +253,7 @@ jobs:
               "3.75–4.00%", "Signed Sep 21"). Context goes in `source`, `delta` or
               `contestNote`. The schema rejects longer values.
             - Never invent a delta for a value that did not change.
+            - `lastUpdated` is exactly "${{ steps.ctx.outputs.today }}" (a date, no time).
 
             ${{ steps.ctx.outputs.tiers }}
 

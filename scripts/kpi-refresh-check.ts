@@ -265,8 +265,14 @@ export function checkKpiEdits(input: CheckInput): CheckResult {
     out.results.push({ id, outcome: 'rejected', reason, sources: e?.sources, note: e?.note });
 
   for (const b of before) {
-    const a = afterById.get(b.id);
+    let a = afterById.get(b.id);
     const e = entries.get(b.id);
+    // A timestamp on the run's date is the run's date: sessions wrote
+    // "2026-12-17T12:00:00Z" (a made-up hour, in the future at 08:31) and
+    // six verified KPIs were refused for it. The KPI keeps the plain date.
+    if (a && typeof a.lastUpdated === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(a.lastUpdated) && a.lastUpdated.slice(0, 10) === input.date) {
+      a = { ...a, lastUpdated: input.date };
+    }
     if (!a || isDeepStrictEqual(a, b)) {
       if (e && e.outcome !== 'not_found') {
         out.mismatches.push(`${b.id}: reported ${e.outcome}, but its lastUpdated did not change`);
