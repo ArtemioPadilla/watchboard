@@ -521,6 +521,8 @@ Casualty figures use a `contested` field (`'yes'`/`'no'`/`'evolving'`/`'heavily'
 
 Global stylesheet at `src/styles/global.css`. Dark theme via CSS custom properties on `:root`. Key color semantics: `--accent-red`, `--accent-amber`, `--accent-blue`, `--accent-green`, `--accent-purple`. Tier colors: `--tier-1` through `--tier-4`. Fonts live under `public/fonts/` and are served from `/fonts/` — the base path is configured in `astro.config.mjs` (`base: '/'`), so always build font/asset URLs from `import.meta.env.BASE_URL` rather than hardcoding a prefix.
 
+The site mark is `public/favicon.svg` (radar ring and W; app icons, Apple touch icon, event pages' JSON-LD publisher logo) and `public/favicon-small.svg` (simplified for 16–32 px: browser tab, `favicon.ico`, the header's home link); `npx tsx scripts/render-icons.ts` rasterises both into `public/icons/`, `apple-touch-icon.png`, `favicon-32.png` and `favicon.ico` after either SVG changes.
+
 Broadcast styles in `src/styles/broadcast.css`. Mobile story carousel in `src/styles/mobile-stories.css`.
 
 ## Architecture decisions

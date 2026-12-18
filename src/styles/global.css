@@ -194,6 +194,9 @@ body::before {
   color: var(--accent-blue);
 }
 
+.home-link { display: inline-flex; align-items: center; }
+.home-mark { display: block; width: 20px; height: 20px; border-radius: 4px; }
+
 .header-sep {
   color: var(--text-muted);
   opacity: 0.3;
