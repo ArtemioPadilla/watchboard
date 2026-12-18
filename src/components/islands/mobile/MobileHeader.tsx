@@ -20,7 +20,7 @@ export default function MobileHeader({
   return (
     <header className="mtab-header">
       <div className="mtab-header-left">
-        <a className="mtab-home-link" href="/" title="Watchboard Home">WB</a>
+        <a className="mtab-home-link" href="/" title="Watchboard Home"><img className="mtab-home-mark" src="/favicon-small.svg" alt="Watchboard" width={22} height={22} /></a>
         {!isHistorical && <span className="mtab-live-dot" />}
         <span className="mtab-op-name">{operationName}</span>
       </div>
