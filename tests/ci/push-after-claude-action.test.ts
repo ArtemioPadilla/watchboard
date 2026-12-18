@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 
 const WF = '.github/workflows';
-const PUSH = /\bgit push\b|push-state\.sh|hourly-push\.sh/;
+const PUSH = /\bgit push\b|push-state\.sh|hourly-push\.sh|state-branch\.ts push/;
 const SET_URL = /git remote set-url origin\s+"?https:\/\/x-access-token:\$\{\{?\s*(?:secrets\.)?(?:GITHUB_TOKEN|GH_TOKEN)/;
 
 type Step = { uses?: string; run?: string; name?: string };
@@ -45,6 +45,8 @@ describe('pushes after claude-code-action restore git auth first', () => {
 
   it('finds the jobs it is about', () => {
     expect(cases.some((c) => c.file === 'video-formats.yml')).toBe(true);
+    // ADR-0005's state-branch push after the heavy scan's AI triage (2026-12-18)
+    expect(cases.some((c) => c.file === 'hourly-scan.yml' && c.step === 'Commit state')).toBe(true);
   });
 
   it('every such push is preceded by git remote set-url with GITHUB_TOKEN', () => {
