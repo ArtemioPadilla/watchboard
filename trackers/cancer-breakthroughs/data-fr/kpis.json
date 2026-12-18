@@ -27,14 +27,15 @@
   {
     "id": "cancer-death-decline",
     "label": "Baisse du taux de mortalité par cancer aux États-Unis depuis 1991",
-    "value": "33%",
+    "value": "34%",
     "color": "green",
-    "source": "American Cancer Society Cancer Facts & Figures 2024",
+    "source": "American Cancer Society, Cancer Statistics 2026 (Jan 13, 2026)",
     "contested": false,
-    "delta": "~3.5 million deaths averted",
+    "delta": "~4.8 million deaths averted",
+    "deltaDetail": { "value": 1, "direction": "up", "period": "since Cancer Facts & Figures 2024 (33%)" },
     "deltaNote": "Porté par le dépistage, l'arrêt du tabac et les avancées thérapeutiques, dont l'immunothérapie",
     "trend": "down",
-    "lastUpdated": "2026-04-30"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "active-oncology-trials",
@@ -104,7 +105,7 @@
     "delta": "Includes relacorilant+nab-paclitaxel (ovarian), nivolumab+chemo (Hodgkin lymphoma), Optune Pax (pancreatic)",
     "deltaNote": "Neuf approbations entre janvier et mars 2026, reflet du rythme soutenu de l'activité réglementaire en oncologie",
     "trend": "up",
-    "lastUpdated": "2026-04-30"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "protac-first-fda-approval",
@@ -127,11 +128,7 @@
     "contested": false,
     "delta": "Sep additions: sevabertinib (Hyrnuo) expanded to first-line HER2-mutant NSCLC (Sep 9, 75% ORR), Pixclara (floretyrosine F 18) first-ever FET-PET glioma imaging agent (Sep 14)",
     "deltaNote": "L'ASCO 2026 (29 mai–2 juin) a produit 5 résultats en séance plénière : daraxonrasib/RASolute 302 (cancer du pancréas, HR de SG 0,40), selpercatinib adjuvant/LIBRETTO-432 (CPNPC RET+, HR de SSE 0,172), apalutamide périopératoire/PROTEUS (prostate à haut risque), abémaciclib/SARC041 (liposarcome), ainsi que les données à 5 ans de l'intismeran autogene dans le mélanome (HR 0,51) ; le rythme s'est poursuivi tout l'été avec des approbations dans les cancers du rein, de la prostate, du sarcome, de la transplantation, du sein, du mélanome, du myélome, gastro-œsophagien, du pancréas et du sang, ainsi qu'un diagnostic inédit dans sa catégorie (Pixclara) en septembre",
-    "deltaDetail": {
-      "value": 1,
-      "direction": "up",
-      "period": "since Sep 4"
-    },
+    "deltaDetail": { "value": 1, "direction": "up", "period": "since Sep 4" },
     "trend": "up",
     "lastUpdated": "2026-09-14"
   },
