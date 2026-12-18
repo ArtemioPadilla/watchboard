@@ -83,11 +83,16 @@
   {
     "id": "global-insured-cat-losses-h1",
     "label": "Perdas seguradas globais com catástrofes (1º sem. de 2026)",
-    "value": "$46B",
+    "value": "$44B",
     "color": "blue",
-    "source": "Munich Re",
+    "source": "Munich Re (Jul 30, 2026)",
     "contested": false,
-    "lastUpdated": "2026-08-17T00:00:00.000Z"
+    "deltaDetail": {
+      "value": -2,
+      "direction": "down",
+      "period": "since earlier $46B estimate"
+    },
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "hottest-year-odds-2026",
@@ -123,12 +128,12 @@
     "label": "Probabilidade da OMM de o El Niño persistir até fev de 2027",
     "value": "~100%",
     "color": "red",
-    "source": "World Meteorological Organization (Sep 3, 2026)",
+    "source": "World Meteorological Organization (Dec 3, 2026)",
     "contested": false,
     "delta": "Most definitive ENSO certainty WMO has ever issued",
     "deltaNote": "A secretária-geral da OMM, Celeste Saulo: o evento poderia ficar 'literalmente fora da escala' se a trajetória atual continuar, superando tudo desde que a OMM começou a monitorar, há 50 anos.",
     "trend": "up",
-    "lastUpdated": "2026-09-04T18:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "india-monsoon-seasonal-deficit",
