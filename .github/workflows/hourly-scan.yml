@@ -445,6 +445,7 @@ jobs:
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           PUSH_STATE_HINT: "heavy-state.json is not on state/hourly-scan: the next heavy run triages the same queue again."
           STATE_SNAPSHOT_DIR: ${{ runner.temp }}/state-snapshot
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         # ADR-0005: the heavy scan's two files go to state/hourly-scan as one
         # force-pushed commit (lease = the SHA "Pull scan state" read), never
         # to main. It writes only its own files. It used to write the light
@@ -460,6 +461,11 @@ jobs:
         # recorded decisions (P-09, and the decision-model prefilter's
         # discards) must be in heavy-triage.json.
         run: |
+          # The AI triage step (claude-code-action) points git at its own app
+          # token and revokes it when it ends: every heavy scan from 2026-12-15
+          # (ADR-0005) to 2026-12-18 failed here with "could not read
+          # Password", so no state landed and no act job ran.
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           checks=()
           if [ "$POLL_OUTCOME" = "success" ]; then
             checks+=(--changed heavy-state.json)
