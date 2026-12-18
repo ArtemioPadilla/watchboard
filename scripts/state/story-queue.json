@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T10:20:00.705Z",
+  "updatedAt": "2026-12-18T10:19:51.356Z",
   "drafts": [
     {
       "slug": "spain-snap-election-puigdemont-return",
@@ -791,6 +791,35 @@
         "tracker": "china",
         "score": 0.67,
         "at": "2026-12-14T05:48:38.921Z",
+        "runsSeen": 0
+      }
+    },
+    {
+      "id": "india-coal-mine-blast-2026",
+      "slug": "india-coal-mine-blast-2026",
+      "name": "India Coal Mine Blast Tracker",
+      "topic": "The death toll from a coal mine explosion in India that trapped at least 50 miners rose to 18 on 16 December 2026, in what could be the country's worst coal mine tragedy in two decades, Reuters report",
+      "country": "IN",
+      "startDate": "2026-12-16",
+      "firstSeen": "2026-12-18T02:44:59.758Z",
+      "lastSeen": "2026-12-18T02:44:59.758Z",
+      "sightingCount": 1,
+      "sightings": [
+        {
+          "at": "2026-12-18T02:44:59.758Z",
+          "source": "heavy",
+          "ref": "https://bsky.app/profile/reuters.com/post/3n4rbyzp4o32o",
+          "confidence": 0.8,
+          "tier12": 1
+        }
+      ],
+      "status": "folded",
+      "statusAt": "2026-12-18T10:19:51.356Z",
+      "reason": "folded into serbia-explosives-factory-blast: keyword score 1.00, 1 anchor(s)",
+      "fold": {
+        "tracker": "serbia-explosives-factory-blast",
+        "score": 1,
+        "at": "2026-12-18T10:19:51.356Z",
         "runsSeen": 0
       }
     }
