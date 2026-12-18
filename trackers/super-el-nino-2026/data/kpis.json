@@ -83,11 +83,16 @@
   {
     "id": "global-insured-cat-losses-h1",
     "label": "Global Insured Catastrophe Losses (H1 2026)",
-    "value": "$46B",
+    "value": "$44B",
     "color": "blue",
-    "source": "Munich Re",
+    "source": "Munich Re (Jul 30, 2026)",
     "contested": false,
-    "lastUpdated": "2026-08-17T00:00:00.000Z"
+    "deltaDetail": {
+      "value": -2,
+      "direction": "down",
+      "period": "since earlier $46B estimate"
+    },
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "hottest-year-odds-2026",
@@ -123,12 +128,12 @@
     "label": "WMO Probability El Niño Persists Through Feb 2027",
     "value": "~100%",
     "color": "red",
-    "source": "World Meteorological Organization (Sep 3, 2026)",
+    "source": "World Meteorological Organization (Dec 3, 2026)",
     "contested": false,
     "delta": "Most definitive ENSO certainty WMO has ever issued",
     "deltaNote": "WMO Secretary-General Celeste Saulo: event could be 'literally off the charts' if the current trajectory continues, exceeding anything since WMO monitoring began 50 years ago.",
     "trend": "up",
-    "lastUpdated": "2026-09-04T18:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "india-monsoon-seasonal-deficit",

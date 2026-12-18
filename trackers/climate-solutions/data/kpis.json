@@ -16,12 +16,12 @@
     "label": "Utility-Scale Solar Cost (LCOE)",
     "value": "$0.044/kWh",
     "color": "green",
-    "source": "IRENA Renewable Power Costs 2023",
+    "source": "IRENA Renewable Power Generation Costs in 2025 (via PV Tech)",
     "contested": false,
     "delta": "−89%",
     "deltaNote": "Cost reduction since 2010 ($0.40/kWh)",
     "trend": "down",
-    "lastUpdated": "2026-04-13T00:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "global-ev-share",
@@ -33,54 +33,59 @@
     "delta": "+5 pp",
     "deltaNote": "IEA confirmed 20.2M EVs sold in 2025 — 1 in 4 new cars globally. China: ~55% EV share; Europe: 28%; US: ~10%. Global EV fleet now displaces 1.2 Mb/d of oil. 2026 forecast: 23M EVs (28% share).",
     "trend": "up",
-    "lastUpdated": "2026-05-21T00:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "clean-energy-investment",
     "label": "Global Clean Energy Investment",
     "value": "$2.3 trillion",
     "color": "green",
-    "source": "BloombergNEF Energy Transition Investment Trends 2026",
+    "source": "BloombergNEF Energy Transition Investment Trends 2026 (Jan 26, 2026)",
     "contested": false,
-    "delta": "+10% vs 2024",
-    "deltaNote": "Record $2.3 T in 2025 — first time exceeding $2.3 T; over 2x fossil fuel spending",
+    "delta": "+8% vs 2024",
+    "deltaNote": "Record $2.3 T in 2025; clean energy supply investment exceeded fossil fuel supply investment for a second year",
     "trend": "up",
-    "lastUpdated": "2026-04-29T14:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "netzero-commitments",
     "label": "Countries with Net-Zero Targets",
     "value": "140+",
     "color": "blue",
-    "source": "Energy & Climate Intelligence Unit (2024)",
+    "source": "Net Zero Tracker via Carbon Brief (May 2026): 140 of 198 countries",
     "contested": true,
     "contestNote": "Many targets lack credible implementation plans or legislation",
     "trend": "up",
-    "lastUpdated": "2026-04-13T00:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "india-nonfossil-power-share",
     "label": "India Non-Fossil Installed Power Capacity",
-    "value": ">50%",
+    "value": ">54%",
     "color": "green",
-    "source": "Government of India PIB / MNRE (May 2026)",
+    "source": "MNRE via Mercom (Jul 31, 2026 data)",
     "contested": false,
     "delta": "5 years early",
-    "deltaNote": "Surpassed 50% NDC target in May 2026, five years ahead of 2030 Paris Agreement commitment. 254+ GW non-fossil capacity; 55.3 GW added in FY 2025-26 (record single-year addition).",
+    "deltaNote": "Surpassed 50% NDC target in May 2026, five years ahead of 2030 Paris Agreement commitment. 300.5 GW non-fossil capacity as of Jul 31, 2026 of ~552 GW total; 55.3 GW added in FY 2025-26 (record single-year addition).",
     "trend": "up",
-    "lastUpdated": "2026-05-13T00:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "co2-captured-ccs",
     "label": "CO₂ Captured Annually (CCS + DAC)",
-    "value": "~50 MtCO₂/yr",
+    "value": "68 Mtpa capacity",
     "color": "amber",
-    "source": "IEA CCS Report 2023 / Global CCS Institute",
+    "source": "Global CCS Institute, Global Status of CCS 2026 (data at Jul 31, 2026)",
     "contested": false,
-    "delta": "+15%",
-    "deltaNote": "Still <1% of what's needed by 2050 under net-zero scenarios",
+    "delta": "+6%",
+    "deltaDetail": {
+      "value": 4,
+      "direction": "up",
+      "period": "since GSR 2025 (64 Mtpa)"
+    },
+    "deltaNote": "Operating capture capacity (113 projects), not actual tonnes captured. Still <1% of what's needed by 2050 under net-zero scenarios",
     "trend": "up",
-    "lastUpdated": "2026-04-13T00:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "amazon-deforestation",
@@ -99,12 +104,12 @@
     "label": "Global Battery Storage Deployed (2025)",
     "value": "112 GW / 307 GWh",
     "color": "green",
-    "source": "BloombergNEF Energy Storage Market Outlook 1H 2026",
+    "source": "BloombergNEF Energy Storage Market Outlook 1H 2026 (via pv magazine, May 11, 2026)",
     "contested": false,
     "delta": "+48% vs 2024",
     "deltaNote": "Energy storage entered the '100 GW era' in 2025. Solar-to-storage ratio fell from 56:1 (2016) to 6:1 (2025). BNEF projects 158 GW / 459 GWh installed in 2026 and 2.9 TW cumulative by 2036.",
     "trend": "up",
-    "lastUpdated": "2026-05-21T00:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "wind-capacity-added-2024",
@@ -133,14 +138,19 @@
   {
     "id": "global-monthly-ev-sales-record",
     "label": "Global Monthly EV Sales Record",
-    "value": "2.0 million (June 2026)",
+    "value": "2.26 million (Nov 2026)",
     "color": "blue",
-    "source": "Rho Motion / Benchmark Mineral Intelligence (Jul 9, 2026)",
+    "source": "Benchmark Mineral Intelligence / Rho Motion (Dec 10, 2026)",
     "contested": false,
-    "delta": "+7% YoY",
-    "deltaNote": "First calendar month ever above 2 million EVs sold globally. H1 2026 YTD: 9.6M, +27% YTD. Europe set an all-time monthly record (+31% YoY); North America fell year-to-date after the US federal EV tax credit expired in Sept 2025.",
+    "delta": "+11% YoY",
+    "deltaDetail": {
+      "value": 11,
+      "direction": "up",
+      "period": "since Nov 2025"
+    },
+    "deltaNote": "Highest month of 2026 (Sep 2.15M, Oct 2.09M, Jun 2.0M). YTD 2026: 19.9M, +5%. Europe +34% YoY to 550k; China -6%; North America +22%.",
     "trend": "up",
-    "lastUpdated": "2026-07-09T00:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "germany-solar-capacity-128gwp",

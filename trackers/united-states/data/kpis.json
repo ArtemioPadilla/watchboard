@@ -29,13 +29,14 @@
     "label": "ICE Annual Deportation Target (FY2026)",
     "value": "1 Million",
     "color": "amber",
-    "source": "ICE Congressional Budget Justification / Axios (Apr 15, 2026)",
+    "source": "Al Jazeera / DHS (Nov 13, 2026)",
     "contested": true,
-    "contestNote": "ICE FY2025 total was 442,637 — target represents 2.3x current rate; 70.8% of detainees have no criminal conviction",
-    "delta": "442,637 in FY2025",
-    "deltaNote": "Official FY2025 data released Apr 15, 2026; 500,000/yr criminal deportation goal",
+    "contestNote": "FY2026 DHS total of 483,200 is about half the target; analysts say DHS counts are ambiguous (removals vs. returns and turnbacks)",
+    "delta": "483,200 in FY2026",
+    "deltaNote": "DHS reported a record 483,200 deportations in FY2026 (prior record 442,640 in FY2025); target of 1M removals and returns set in Apr 2026 ICE budget documents",
     "trend": "up",
-    "lastUpdated": "2026-04-18T14:05:00Z"
+    "deltaDetail": { "value": 40560, "direction": "up", "period": "since FY2025" },
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "steel-tariff-rate",
@@ -54,11 +55,11 @@
     "label": "Pharma Tariff (patented imports)",
     "value": "Up to 100%",
     "color": "amber",
-    "source": "White House Executive Order (Apr 2, 2026)",
+    "source": "White House Fact Sheet (Apr 2, 2026)",
     "contested": true,
     "contestNote": "Pharma industry disputes implementation timeline and potential for price shocks",
     "trend": "up",
-    "lastUpdated": "2026-04-06T14:00:00Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "doge-claimed-savings",
@@ -135,15 +136,15 @@
   {
     "id": "ice-budget-reconciliation",
     "label": "ICE/Border Patrol Budget Reconciliation",
-    "value": "$70B Approved (Senate)",
+    "value": "$70B Passed Congress (House 214–212)",
     "color": "red",
-    "source": "NPR / CNBC / Roll Call (Apr 23, 2026)",
+    "source": "OPB / NPR (Jun 9, 2026)",
     "contested": true,
     "contestNote": "Senate passed budget reconciliation resolution 50–48 at 3:30 a.m. Apr 23, instructing committees to produce $70B in new ICE/Border Patrol funding; must pass House before funds allocated; bypasses Democratic filibuster; Rand Paul only Republican to vote for war powers resolution same night",
-    "delta": "Senate 50–48 at 3:30 a.m.",
-    "deltaNote": "Senate all-night vote Apr 23 passed DHS reconciliation resolution; House must still approve; $70B would fund ICE expansion toward 1M/year deportation target",
+    "delta": "House 214–212 on Jun 9",
+    "deltaNote": "House passed the ~$70B ICE/Border Patrol bill 214–212 on Jun 9, 2026, after the Senate; funding available through FY2029. Presidential signature not confirmed in sources read",
     "trend": "up",
-    "lastUpdated": "2026-04-24T13:30:00Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "us-national-debt",
@@ -238,13 +239,14 @@
   {
     "id": "drug-overdose-deaths-2023",
     "label": "Drug Overdose Deaths (2023)",
-    "value": "107,500",
+    "value": "105,007",
     "color": "red",
-    "source": "CDC / NCHS Provisional Data (2024)",
+    "source": "CDC / NCHS Data Brief 522 (final 2023 data)",
     "contested": false,
-    "delta": "−3% from 2022 record 111,000",
+    "delta": "−2,934 from 2022 (107,941)",
     "deltaNote": "First annual decline in drug overdose deaths since 2018; fentanyl involved in ~75% of deaths; DEA seized enough fentanyl in 2023 to kill every American (376M doses); Biden-era crackdown on precursor chemicals from China showed initial results",
     "trend": "down",
-    "lastUpdated": "2026-04-26T20:00:00Z"
+    "deltaDetail": { "value": -2934, "direction": "down", "period": "since 2022" },
+    "lastUpdated": "2026-12-18"
   }
 ]
