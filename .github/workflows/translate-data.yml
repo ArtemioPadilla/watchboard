@@ -211,6 +211,9 @@ jobs:
             --max-chars 40000 --batches 3 --per-batch 4
           bash scripts/ci/set-output-file.sh rules "$RUNNER_TEMP/translate-rules.txt"
 
+      # 20 turns per session: claude-code-action fails a session that finished
+      # normally but used more turns than --max-turns (2026-12-17: 15 of 12,
+      # and the whole run failed); the CLI's own count lets a session overrun.
       - name: Translate strings (session 1)
         id: translate1
         if: steps.plan.outputs.batch1 != ''
@@ -224,7 +227,7 @@ jobs:
           # replies are applied.
           claude_args: >-
             --allowedTools "Read,Write"
-            --max-turns 12 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
           prompt: |
             You are the data translator for the Watchboard platform. Target locale: ${{ steps.resolve.outputs.locale }}.
 
@@ -261,7 +264,7 @@ jobs:
           show_full_output: true
           claude_args: >-
             --allowedTools "Read,Write"
-            --max-turns 12 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
           prompt: |
             You are the data translator for the Watchboard platform. Target locale: ${{ steps.resolve.outputs.locale }}.
 
@@ -294,7 +297,7 @@ jobs:
           show_full_output: true
           claude_args: >-
             --allowedTools "Read,Write"
-            --max-turns 12 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
           prompt: |
             You are the data translator for the Watchboard platform. Target locale: ${{ steps.resolve.outputs.locale }}.
 
