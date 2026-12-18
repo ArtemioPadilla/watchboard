@@ -111,6 +111,18 @@ describe('daily metrics (O-01, AUD-03)', () => {
     expect(step(wf, 'Fail if a configured collector failed')).toContain('engagement:${{ steps.engagement.outcome }}');
   });
 
+  it('breaks down website traffic after audience, commits it and gates on it', () => {
+    order(wf, ['Audience series', 'Website traffic breakdown', 'Commit metrics', 'Weekly social summary', 'Fail if a configured collector failed']);
+    const s = step(wf, 'Website traffic breakdown');
+    expect(s).toContain('scripts/metrics/traffic.ts collect');
+    expect(s).toContain('continue-on-error: true');
+    expect(s).toContain('POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}');
+    expect(step(wf, 'Commit metrics')).toContain('public/_metrics/traffic.json');
+    expect(step(wf, 'Fail if a configured collector failed')).toContain('webtraffic:${{ steps.webtraffic.outcome }}');
+    // Traffic lines ride in the Monday note to the private chat; a failure there never blocks it.
+    expect(step(wf, 'Weekly social summary')).toMatch(/traffic\.ts summary\)" \|\| web=/);
+  });
+
   it('sends the weekly summary on Mondays to the private ops chat only', () => {
     const s = step(wf, 'Weekly social summary');
     expect(s).toMatch(/date -u \+%u\)" != "1"/);

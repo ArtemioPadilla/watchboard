@@ -5,6 +5,9 @@ name: Daily Metrics (latency, audience, GitHub traffic)
 #   public/_metrics/github-traffic.json  GitHub's 14-day traffic, archived for good
 #   public/_metrics/audience.json        daily audience series + totals
 #   public/_social/history.json          utmClicks, only when PostHog is configured
+#   public/_metrics/traffic.json         website sessions by channel, entry page,
+#                                        depth, locale, device (7 and 30 days);
+#                                        "not measured" without the PostHog key
 #   public/_metrics/social-engagement.json  posts and interactions per channel ×
 #                                        kind of post × ISO week; on Mondays a
 #                                        summary of last week goes to the PRIVATE
@@ -88,6 +91,18 @@ jobs:
           POSTHOG_API_HOST: ${{ vars.POSTHOG_API_HOST }}
         run: npx tsx scripts/metrics/audience.ts utm
 
+      # Where website visitors come from and what they do (HogQL over the
+      # last 7 and 30 UTC days). Same PostHog credentials as above; without
+      # them the file says "not measured" and the step stays green.
+      - name: Website traffic breakdown
+        id: webtraffic
+        continue-on-error: true
+        env:
+          POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}
+          POSTHOG_PROJECT_ID: ${{ vars.POSTHOG_PROJECT_ID }}
+          POSTHOG_API_HOST: ${{ vars.POSTHOG_API_HOST }}
+        run: npx tsx scripts/metrics/traffic.ts collect
+
       # The scan state is not on main (ADR-0005): triage-log.json (light-scan
       # alerts) and state.json (alerted) are on state/light-scan,
       # telegram-sent.json on state/telegram. Both the engagement count and
@@ -135,7 +150,7 @@ jobs:
           # One path at a time: a single missing pathspec makes `git add a b c`
           # stage nothing at all (silent-failure-patterns.md), and
           # github-traffic.json does not exist until TRAFFIC_TOKEN does.
-          for f in public/_metrics/latency.json public/_metrics/audience.json public/_metrics/github-traffic.json public/_metrics/social-engagement.json public/_social/history.json; do
+          for f in public/_metrics/latency.json public/_metrics/audience.json public/_metrics/github-traffic.json public/_metrics/social-engagement.json public/_metrics/traffic.json public/_social/history.json; do
             [ -f "$f" ] && git add -- "$f"
           done
           # Verify the artefact, not the exit code: say what is actually staged.
@@ -169,6 +184,9 @@ jobs:
             exit 0
           fi
           summary="$(npx tsx scripts/metrics/social-engagement.ts summary)" || { echo "::error::weekly social summary could not be built"; exit 1; }
+          # Two or three lines on website traffic (traffic.json); never fatal.
+          web="$(npx tsx scripts/metrics/traffic.ts summary)" || web="Web traffic: summary could not be built (see the step log)."
+          summary="$(printf '%s\n\n%s' "$summary" "$web")"
           printf '%s\n' "$summary"
           { echo '### Weekly social summary'; echo '```'; printf '%s\n' "$summary"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           bash scripts/ci/ops-alert.sh "$summary"
@@ -177,7 +195,7 @@ jobs:
         if: always()
         run: |
           failed=""
-          for s in "traffic:${{ steps.traffic.outcome }}" "audience:${{ steps.audience.outcome }}" "utm:${{ steps.utm.outcome }}" "engagement:${{ steps.engagement.outcome }}" "latency:${{ steps.latency.outcome }}" "summary:${{ steps.summary.outcome }}"; do
+          for s in "traffic:${{ steps.traffic.outcome }}" "audience:${{ steps.audience.outcome }}" "utm:${{ steps.utm.outcome }}" "webtraffic:${{ steps.webtraffic.outcome }}" "engagement:${{ steps.engagement.outcome }}" "latency:${{ steps.latency.outcome }}" "summary:${{ steps.summary.outcome }}"; do
             [ "${s#*:}" = "failure" ] && failed="$failed ${s%%:*}"
           done
           if [ -n "$failed" ]; then
