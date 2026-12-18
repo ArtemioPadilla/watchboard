@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-12-18T02:46:23Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 1,
+    "titleOnly": 1,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0.5,
+    "sharedArticleShare": 0,
+    "examples": [
+      {
+        "event": "ukraine-war/russia-attacks-during-largest-prisoner-swap-dec-2026",
+        "other": "ukraine/largest-prisoner-swap-first-stage-dec15-2026",
+        "rule": "titles agree (ON-06 rule 1), no shared article"
+      }
+    ]
+  }
+}
