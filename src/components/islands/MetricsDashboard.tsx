@@ -10,6 +10,8 @@ import {
 import type { LatencyFile } from '../../lib/latency';
 import { DeciderShadowPanel } from './metrics/DeciderShadowPanel';
 import { SocialEngagementPanel } from './metrics/SocialEngagementPanel';
+import { TrafficPanel, isTrafficFile } from './metrics/TrafficPanel';
+import type { TrafficFile } from '../../../scripts/metrics/traffic-core';
 import type { SocialEngagementFile } from '../../lib/schemas';
 import type { ShadowFile } from '../../../scripts/lib/decider-shadow';
 
@@ -1489,6 +1491,7 @@ function MetricsDashboardInner() {
   const [quota, setQuota] = useState<QuotaFileLite | null>(null);
   const [deciderShadow, setDeciderShadow] = useState<ShadowFile | null>(null);
   const [engagement, setEngagement] = useState<SocialEngagementFile | null>(null);
+  const [traffic, setTraffic] = useState<TrafficFile | null>(null);
   const mountedRef = useRef(true);
 
   useEffect(() => {
@@ -1525,6 +1528,8 @@ function MetricsDashboardInner() {
     // Posts and interactions per channel × kind × week (scripts/metrics/social-engagement.ts).
     load<SocialEngagementFile>('social-engagement.json', (v): v is SocialEngagementFile =>
       isObj(v) && Array.isArray(v.rows) && Array.isArray(v.highlights) && isObj(v.followers) && isObj(v.sources) && isObj(v.coverageStart), setEngagement);
+    // Website sessions by channel, entry page and depth (scripts/metrics/traffic.ts).
+    load<TrafficFile>('traffic.json', isTrafficFile, setTraffic);
   }, []);
 
   // Fetch index
@@ -1698,6 +1703,7 @@ function MetricsDashboardInner() {
       {/* Latency SLO per stage (O-01) and audience series (AUD-03) */}
       <LatencyPanel data={latency} />
       <AudiencePanel data={audience} />
+      <TrafficPanel data={traffic} />
       <SocialEngagementPanel data={engagement} />
       <DeciderShadowPanel data={deciderShadow} />
 
