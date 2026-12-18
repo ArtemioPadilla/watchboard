@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-12-18T02:46:08Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "saudi-arabia"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 1,
+    "titleOnly": 1,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 1,
+    "sharedArticleShare": 0,
+    "examples": [
+      {
+        "event": "saudi-arabia/saudi-intercepts-houthi-cruise-missile-riyadh-dec-16",
+        "other": "yemen-conflict/saudi-intercepts-houthi-ballistic-missile-riyadh-2026-12-15",
+        "rule": "titles agree (ON-06 rule 1), no shared article"
+      }
+    ]
+  }
+}
