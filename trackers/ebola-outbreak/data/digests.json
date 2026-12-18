@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-18",
+    "title": "Ebola Outbreak Update — Dec 18, 2026",
+    "summary": "Africa CDC data through 12 December put the DRC at 13,210 confirmed cases and 6,598 deaths, and the five-country total at 13,241 cases and 6,602 deaths (crude CFR about 49.9%). DRC is the only country with active transmission, spread across 69 health zones in eight provinces. Africa CDC says most new cases emerge outside contact lists. Nigeria was declared free on 7 December.",
+    "sectionsUpdated": [
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-18T14:11:01Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-15",
     "title": "Ebola Outbreak Update — Dec 15, 2026",
     "summary": "DRC Ministry of Health figures reported by Al Jazeera on 11 December put the outbreak at 13,037 confirmed cases and 6,495 deaths, passing 13,000. North Kivu now accounts for more than half of new cases, and fighting cut seven Ituri health zones off from aid for about two weeks. The AP-only 11 December event was upgraded with a tier-2 source.",
@@ -732,20 +746,6 @@
       "model": "claude",
       "generatedAt": "2026-10-21T02:35:52.062Z",
       "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-20",
-    "title": "Ebola Outbreak Tracker Update — Tue Oct 20, 2026",
-    "summary": "Kenya confirmed a ninth Bundibugyo case, all linked to known contacts of the first patient.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-10-23T18:41:19.550Z",
-      "pipeline": "ensure-digests"
     }
   }
 ]

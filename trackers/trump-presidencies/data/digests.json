@@ -35,6 +35,20 @@
     }
   },
   {
+    "date": "2026-12-16",
+    "title": "Trump Presidencies Tracker Update — Wed Dec 16, 2026",
+    "summary": "The US Supreme Court agreed on 16 December 2026 to hear President Trump's appeal of the E Jean Carroll defamation verdict, BBC reported.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-18T14:27:51.983Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-15",
     "title": "Breaking: Trump hosted Chinese President Xi Jinping and other G20 leaders at a dinner at his…",
     "summary": "Trump hosted Chinese President Xi Jinping and other G20 leaders at a dinner at his Mar-a-Lago estate in Palm Beach, Florida, Reuters reported on Dec 15.",
@@ -764,37 +778,6 @@
       "model": "claude",
       "generatedAt": "2026-10-27T17:04:48.877Z",
       "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-26",
-    "title": "Breaking: US and Canada working on a deal to ease steel and auto tariffs, sources say; PM ",
-    "summary": "US and Canada working on a deal to ease steel and auto tariffs, sources say; PM Carney says the US is 'coming closer to our position'",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-26T22:09:00.562Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-26",
-    "title": "Trump Presidencies Update — Oct 26, 2026",
-    "summary": "Added Trump's Oct 25 Michigan border rally, where he said a Canada tariff deal is coming 'soon'. Search coverage of Oct 21 and Oct 26 was too thin to verify additional events with two sources, so those days remain empty.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-26T19:56:12.096Z",
-      "pipeline": "update-data"
     }
   }
 ]

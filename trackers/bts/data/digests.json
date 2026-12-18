@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-18",
+    "title": "BTS Update — Dec 18, 2026",
+    "summary": "BTS announced nine more ARIRANG World Tour concerts in Japan on Dec 14: two in Sapporo (Mar 27-28, 2027) and a record seven at Tokyo's National Stadium (Apr 8-28), closing the tour. About 660,000 attendees are expected across the nine shows. Grammy nominations (still 5, no wins) and the $777.4M cumulative tour gross were re-verified.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-18T14:11:00Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-17",
     "title": "BTS Update — Dec 17, 2026",
     "summary": "Added the Kuala Lumpur opener (Dec 12-13, Bukit Jalil National Stadium), BTS's first Malaysian shows in 11 years, with about 180,000 attendees expected over two nights per Bernama. Tour gross KPI re-checked: $777.4M through November remains the latest cumulative figure. Singapore (Dec 17-22) and Jakarta (Dec 26-27) are next.",
@@ -42,6 +57,20 @@
       "model": "claude",
       "generatedAt": "2026-12-15T14:14:36Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-14",
+    "title": "BTS Tracker Update — Mon Dec 14, 2026",
+    "summary": "BTS Add Nine Japan Shows for 2027, Including a Record Seven at Tokyo's National Stadium.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-18T14:27:51.851Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -683,35 +712,6 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-10-11T18:44:59.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-10",
-    "title": "BTS Tracker Update — Sat Oct 10, 2026",
-    "summary": "BTS wrapped three sold-out ARIRANG World Tour shows at Estadio San Marcos in Lima (Oct 7, 9, 10), their first visit to Peru.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-10-15T18:37:15.016Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-10-09",
-    "title": "BTS Tracker Update — Oct 09, 2026",
-    "summary": "BTS arrived in Lima for their first-ever Peru visit ahead of three Estadio San Marcos shows (Oct 7, 9, 10). Santiago de Surco renamed a street 'BTS Avenue' for a week and Lima landmarks were lit purple. The ARIRANG World Tour continues to Santiago, Buenos Aires and São Paulo.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-09T19:23:31.000Z",
       "pipeline": "update-data"
     }
   }
