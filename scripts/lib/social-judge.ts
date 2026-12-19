@@ -136,11 +136,15 @@ export interface JudgeContext {
   config: Pick<SocialConfig, 'baseUrl' | 'languages' | 'tweetTypes'>;
   /** The Spanish Bluesky account is configured: `lang: 'es'` entries are allowed. */
   spanish?: boolean;
+  /** Event-page paths (`/<tracker>/events/<slug>/`) of events marked unverified (unverifiedEventProblem). */
+  unverifiedEvents?: ReadonlySet<string>;
 }
 
 export type DraftForJudge = Pick<QueueEntry, 'type' | 'tracker' | 'lang' | 'text' | 'link' | 'hashtags' | 'threadTweets'> & {
   judge?: Partial<JudgeAssessment> | null;
   publishAt?: string;
+  /** The link the model wrote, before a Spanish post's link became the /es/ dashboard. */
+  eventLink?: string;
 };
 
 // ── Freshness of breaking posts ──
@@ -204,6 +208,45 @@ export function pipelineSpeak(text: string): string | null {
   return null;
 }
 
+// ── Unverified events ──
+
+/** The post itself says the event is unverified. */
+export const SAYS_UNVERIFIED = /\b(?:unverified|not (?:yet )?(?:independently )?verified|unconfirmed|not (?:yet )?confirmed|sin verificar|no verificad[oa]s?|sin confirmar|no confirmad[oa]s?)\b/i;
+
+/** The path of an event-page link (`/<tracker>/events/<slug>/`, trailing slash), or null. */
+export function eventPagePath(link: string | undefined | null): string | null {
+  if (!link) return null;
+  let url: URL;
+  try {
+    url = new URL(link, 'https://watchboard.dev');
+  } catch {
+    return null;
+  }
+  const m = /^(?:\/[a-z]{2})?(\/[^/]+\/events\/[^/]+)\/?$/.exec(url.pathname);
+  return m ? `${m[1]}/` : null;
+}
+
+/**
+ * Why this post must not go out about the event it links, or null. The event
+ * page carries an "Unverified" badge (`status: 'unverified'`,
+ * scripts/mark-unverified-events.ts): 24 of 53 posts with an event link from
+ * Dec 12 to 20 linked one, some sourced only to an aggregator, and went out
+ * as fact (2026-12-19 audit, round 2). X never posts one by rules; Bluesky
+ * posts one only when the text says it is unverified.
+ */
+export function unverifiedEventProblem(
+  entry: { text: string; threadTweets?: string[] | null; link?: string | null },
+  unverified: ReadonlySet<string> | undefined,
+  opts: { x?: boolean } = {},
+): string | null {
+  const path = unverified && unverified.size > 0 ? eventPagePath(entry.link) : null;
+  if (!path || !unverified!.has(path)) return null;
+  if (opts.x) return `links an event marked unverified (${path}); X never posts one by rules`;
+  const text = [entry.text, ...(entry.threadTweets ?? [])].join('\n');
+  if (SAYS_UNVERIFIED.test(text)) return null;
+  return `links an event marked unverified (${path}) and the post does not say so`;
+}
+
 /** Why a post with pipeline wording is not posted. */
 export function pipelineSpeakReason(phrase: string): string {
   return `pipeline wording ("${phrase}"): say who reported it, not what Watchboard logged`;
@@ -242,6 +285,8 @@ export function judgeEntry(e: DraftForJudge, ctx: JudgeContext): JudgeAssessment
   }
   const speak = pipelineSpeak([e.text, ...(e.threadTweets ?? [])].join('\n'));
   if (speak) raise('REVIEW', pipelineSpeakReason(speak));
+  const unverified = unverifiedEventProblem({ ...e, link: e.eventLink ?? e.link }, ctx.unverifiedEvents);
+  if (unverified) raise('KILL', unverified);
 
   if (!e.threadTweets || e.threadTweets.length === 0) {
     const first = firstSentence(e.text);
@@ -725,6 +770,8 @@ export interface GateContext {
   now: Date;
   /** The account posting: the English one (default) or the Spanish one. */
   platform?: 'bluesky' | 'bluesky_es';
+  /** Event-page paths of events marked unverified now (marks change after the queue is judged). */
+  unverifiedEvents?: ReadonlySet<string>;
 }
 
 type GateEntry = Pick<QueueEntry, 'type' | 'tracker' | 'lang' | 'text' | 'threadTweets'> & { approval?: Approval; link?: string };
@@ -732,7 +779,8 @@ type GateEntry = Pick<QueueEntry, 'type' | 'tracker' | 'lang' | 'text' | 'thread
 /**
  * The last check before an entry goes to Bluesky; returns why not, or null.
  * Language (English on the English account, Spanish on the Spanish one), a
- * `breaking` post past BREAKING_MAX_AGE_HOURS, pipeline wording, the
+ * `breaking` post past BREAKING_MAX_AGE_HOURS, pipeline wording, a link to
+ * an event marked unverified that the text does not flag, the
  * contested cap across files (an entry rescheduled into another day's file
  * still counts against the day it is posted) per account, and consistency
  * with the tracker's recent posts in the same language.
@@ -750,6 +798,8 @@ export function blueskyPostGate(entry: GateEntry, ctx: GateContext): string | nu
   // the event logged on Dec 18" / "según un evento registrado".
   const speak = pipelineSpeak([entry.text, ...(entry.threadTweets ?? [])].join('\n'));
   if (speak) return pipelineSpeakReason(speak);
+  const unverified = unverifiedEventProblem(entry, ctx.unverifiedEvents);
+  if (unverified) return unverified;
   const sameAccount = (p: PriorPost) => (spanish ? p.platform === 'bluesky_es' : p.platform !== 'bluesky_es');
   if (entry.type === 'contested' && entry.approval !== 'manual') {
     const today = day(ctx.now.toISOString());
@@ -853,6 +903,7 @@ export function postprocessEntries(raw: unknown[], opts: PostprocessOptions): Qu
       : null;
 
     const draft = {
+      eventLink: stripUtm(typeof r.link === 'string' ? r.link : ''),
       type: r.type as TweetType,
       tracker: r.tracker,
       lang,

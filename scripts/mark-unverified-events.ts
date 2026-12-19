@@ -18,9 +18,27 @@
  * mostly encyclopedia background for pre-tracker history.
  *
  * Re-runnable: an event already marked is left alone. By default it only
- * adds the status, so a status the pipeline set for another reason is never
- * cleared; `--clear` also removes it from events that now meet the bar (a
- * better source was added since).
+ * adds the status; `--clear` also removes it from events that now meet the
+ * bar (a better source was added since, or the table rates a source better:
+ * #656 gave outlets' own Bluesky accounts their outlet's tier). The nightly
+ * runs it with `--clear` (2026-12-19 audit, round 2: 181 events carried a
+ * mark today's rule would not set, 25 of them high impact with a tier 1-2
+ * source, and the social queue posted some of them).
+ *
+ * What `--clear` never clears (`clearableMark`): a mark the event would not
+ * pass under the strictest bar (the hourly scan holds every event to the
+ * high-impact bar, so a quiet event an act agent marked stays marked unless
+ * it has a tier ≤ 2 source or two independent tier ≤ 3 ones), and a mark an
+ * agent explained in `confidenceReason` for anything but the tier of its
+ * sources: "the page could not be fetched", "unconfirmed per Reuters",
+ * "Houthi media says" are the agent's judgment of the claim, which the table
+ * cannot overrule. Only a reason that blames a tier-4 / social / aggregator
+ * source, and nothing about the claim, is the rule's own reason.
+ *
+ * Translations: the same edit, by event id, is applied to a `data-{es,fr,pt}/`
+ * copy whose recorded hash matched the English before the edit, and the hash
+ * is moved to the new English bytes, so a status change does not send a
+ * current translation back to English (`status` is not translated).
  *
  * Edits are spliced into the files (`scripts/lib/json-splice.ts`), so the
  * diff is one added line per event whatever the file's layout.
@@ -34,6 +52,7 @@ import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { assessEvent, effectiveTier, type VerificationResult } from '../src/lib/event-verification';
 import { appendProp, parseLocated, prop, removeProp, replaceValue, spliceOrStringify, type JsonNode, type TextEdit } from './lib/json-splice';
+import { HASHES_FILE, readHashes, serializeHashes, sha256 } from './lib/translation-run';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -73,6 +92,25 @@ export function allSourcesTier4(ev: Record<string, unknown>): boolean {
   return sources.length > 0 && sources.every((s) => effectiveTier(s as Record<string, unknown>) >= 4);
 }
 
+/** The agent blamed the tier of a source (the table's old rating), not the claim. */
+const TIER_CAUSE = /\btier[- ]?4\b|\bsocial[- ]?(?:media|domain|post)\b|\bbluesky\b|\baggregator\b/i;
+/** The agent doubted the claim or could not read what it cites. */
+const CLAIM_DOUBT =
+  /\b(?:unconfirmed|attributed to|assertion|the claim is|not independently|independent(?:ly)? confirm|anonymous|propaganda|den(?:y|ies|ied)|disputed|contradict\w*|claim\w* (?:comes?|is|are) from|according to (?:\w+ )?(?:state |rebel |houthi |hamas |militant )?media|feed summary|could not be (?:fetched|opened)|page could not|403)\b/i;
+
+/**
+ * May `--clear` remove this event's mark? Only when it meets the bar even as
+ * a breaking event, has a source better than tier 4, and no agent recorded a
+ * reason of its own (see the header).
+ */
+export function clearableMark(ev: Record<string, unknown>): boolean {
+  if (ev.status !== 'unverified') return false;
+  if (!assessEvent(ev, { breaking: true }).verified || allSourcesTier4(ev)) return false;
+  const reason = typeof ev.confidenceReason === 'string' ? ev.confidenceReason.trim() : '';
+  if (!reason) return true;
+  return TIER_CAUSE.test(reason) && !CLAIM_DOUBT.test(reason);
+}
+
 /** Plan one file. `data` is re-parsed from `text` so the in-memory change mirrors the splice. */
 export function planMarks(
   text: string,
@@ -105,7 +143,7 @@ export function planMarks(
       edits.push(prop(node, 'status') ? replaceStatus(node) : appendProp(text, node, 'status', 'unverified'));
       objs[i].status = 'unverified';
       changes.push({ ...base, action: 'marked' });
-    } else if (r.verified && ctx.clear && ev.status === 'unverified') {
+    } else if (r.verified && ctx.clear && clearableMark(ev)) {
       const e = removeProp(text, node, 'status');
       if (e) edits.push(e);
       delete objs[i].status;
@@ -122,8 +160,50 @@ function replaceStatus(node: JsonNode): TextEdit {
   return { start: p.value.start, end: p.value.end, text: JSON.stringify('unverified') };
 }
 
-export function markAll(opts: { trackersDir: string; tracker?: string; write: boolean; clear: boolean }): { changes: MarkChange[]; files: number; reserialised: string[] } {
-  const res = { changes: [] as MarkChange[], files: 0, reserialised: [] as string[] };
+const LOCALES = ['es', 'fr', 'pt'] as const;
+
+/**
+ * Apply the English file's changes to a translated copy, by event id: the
+ * copy's strings differ, so the rule is not re-run on it. Null when an id is
+ * missing or repeated in the copy (then the translation goes stale, as any
+ * other English edit makes it).
+ */
+export function applyChangesToCopy(text: string, scope: 'events' | 'timeline', changes: readonly MarkChange[]): string | null {
+  const data = JSON.parse(text) as unknown;
+  const pairs = eventPairs(text, scope);
+  const objs: Record<string, unknown>[] = [];
+  if (Array.isArray(data)) {
+    if (scope === 'events') data.forEach((ev) => ev && typeof ev === 'object' && objs.push(ev));
+    else data.forEach((era) => era && Array.isArray(era.events) && era.events.forEach((ev: unknown) => ev && typeof ev === 'object' && objs.push(ev as Record<string, unknown>)));
+  }
+  if (objs.length !== pairs.length) return null;
+  const byId = new Map<string, number[]>();
+  pairs.forEach(({ ev }, i) => byId.set(String(ev.id), [...(byId.get(String(ev.id)) ?? []), i]));
+  const edits: TextEdit[] = [];
+  for (const c of changes) {
+    const at = byId.get(c.id);
+    if (!at || at.length !== 1) return null;
+    const i = at[0];
+    const { ev, node } = pairs[i];
+    if (c.action === 'confidence') {
+      if (!prop(node, 'eventConfidence')) return null;
+      edits.push(replaceValue(node, 'eventConfidence', 'unverified')!);
+      objs[i].eventConfidence = 'unverified';
+    } else if (c.action === 'marked') {
+      if (ev.status === 'unverified') continue;
+      edits.push(prop(node, 'status') ? replaceStatus(node) : appendProp(text, node, 'status', 'unverified'));
+      objs[i].status = 'unverified';
+    } else {
+      const e = removeProp(text, node, 'status');
+      if (e) edits.push(e);
+      delete objs[i].status;
+    }
+  }
+  return spliceOrStringify(text, edits, data).text;
+}
+
+export function markAll(opts: { trackersDir: string; tracker?: string; write: boolean; clear: boolean }): { changes: MarkChange[]; files: number; reserialised: string[]; translations: number } {
+  const res = { changes: [] as MarkChange[], files: 0, reserialised: [] as string[], translations: 0 };
   for (const slug of readdirSync(opts.trackersDir).sort()) {
     if (opts.tracker && slug !== opts.tracker) continue;
     const dataDir = join(opts.trackersDir, slug, 'data');
@@ -132,6 +212,9 @@ export function markAll(opts: { trackersDir: string; tracker?: string; write: bo
     if (existsSync(join(dataDir, 'timeline.json'))) files.push({ path: join(dataDir, 'timeline.json'), rel: 'timeline.json', scope: 'timeline' });
     const evDir = join(dataDir, 'events');
     if (existsSync(evDir)) for (const f of readdirSync(evDir).sort()) if (f.endsWith('.json')) files.push({ path: join(evDir, f), rel: `events/${f}`, scope: 'events' });
+    const trackerDir = join(opts.trackersDir, slug);
+    const hashes = opts.write && existsSync(join(trackerDir, HASHES_FILE)) ? readHashes(trackerDir) : null;
+    let hashesChanged = false;
     for (const f of files) {
       let plan;
       try {
@@ -144,8 +227,28 @@ export function markAll(opts: { trackersDir: string; tracker?: string; write: bo
       res.files++;
       res.changes.push(...plan.changes);
       if (!plan.spliced) res.reserialised.push(`${slug}/${f.rel}`);
-      if (opts.write) writeFileSync(f.path, plan.text);
+      if (!opts.write) continue;
+      const before = readFileSync(f.path, 'utf8');
+      writeFileSync(f.path, plan.text);
+      const [oldSha, newSha] = [sha256(before), sha256(plan.text)];
+      for (const locale of LOCALES) {
+        const entry = hashes?.locales[locale]?.hashes;
+        const trPath = join(trackerDir, `data-${locale}`, f.rel);
+        if (!entry || entry[f.rel] !== oldSha || !existsSync(trPath)) continue;
+        let copy: string | null = null;
+        try {
+          copy = applyChangesToCopy(readFileSync(trPath, 'utf8'), f.scope, plan.changes);
+        } catch {
+          copy = null;
+        }
+        if (copy === null) continue;
+        writeFileSync(trPath, copy);
+        entry[f.rel] = newSha;
+        hashesChanged = true;
+        res.translations++;
+      }
     }
+    if (hashesChanged && hashes) writeFileSync(join(trackerDir, HASHES_FILE), serializeHashes(hashes));
   }
   return res;
 }
@@ -168,7 +271,8 @@ function main(argv: string[]): number {
   const cleared = res.changes.filter((c) => c.action === 'cleared').length;
   console.log(
     `[mark-unverified] ${write ? 'wrote' : 'dry run:'} ${marked} marked unverified (${tier4} because every source is tier 4), ` +
-      `${confidence} eventConfidence verified → unverified, ${cleared} cleared, in ${res.files} files`,
+      `${confidence} eventConfidence verified → unverified, ${cleared} cleared, in ${res.files} files` +
+      (write ? `; ${res.translations} current translation(s) kept current` : ''),
   );
   if (res.reserialised.length) console.log(`[mark-unverified] WARNING: ${res.reserialised.length} files re-serialised: ${res.reserialised.slice(0, 5).join(', ')}`);
   if (argv.includes('--list')) for (const c of res.changes) console.log(`  ${c.action} ${c.tracker}/${c.file} ${c.id} — ${c.title.slice(0, 90)} (${c.reason})`);

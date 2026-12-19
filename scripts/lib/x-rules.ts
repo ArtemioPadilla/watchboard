@@ -36,7 +36,7 @@ import type { HistoryEntry, QueueEntry, TweetType, BudgetData } from '../social-
 import { approvalOf, lastPostedAt, utcDay, type Approval, type DueItem, type QueueFile, type TrackedEntry } from './social-due.js';
 import { isBlueskyPostId } from './social-budget.js';
 import { xLabelLine, xLength, X_MAX_CHARS } from './social-disclosure.js';
-import { fitWhole, findInconsistency, pipelineSpeak, pipelineSpeakReason, CONTESTED_PER_DAY, CONTESTED_CAP_REASON, SOCIAL_LANGUAGE } from './social-judge.js';
+import { fitWhole, findInconsistency, pipelineSpeak, pipelineSpeakReason, unverifiedEventProblem, CONTESTED_PER_DAY, CONTESTED_CAP_REASON, SOCIAL_LANGUAGE } from './social-judge.js';
 import { hasDisclosure } from '../../src/lib/ai-disclosure.js';
 
 // ── Configuration ──
@@ -260,6 +260,8 @@ export interface RuleContext {
   autoApproveThreshold: number;
   /** Trackers and types X posted today. */
   today: readonly { tracker: string; type: string }[];
+  /** Event-page paths of events marked unverified (social-judge unverifiedEventProblem). */
+  unverifiedEvents?: ReadonlySet<string>;
 }
 
 /**
@@ -285,6 +287,8 @@ export function xRuleProblem(entry: TrackedEntry, ctx: RuleContext): string | nu
   // A PUBLISH from before the judge checked pipeline wording (#656).
   const speak = pipelineSpeak(entry.text);
   if (speak) return pipelineSpeakReason(speak);
+  const unverified = unverifiedEventProblem(entry, ctx.unverifiedEvents, { x: true });
+  if (unverified) return unverified;
   if (BODY_HASHTAG.test(entry.text)) return 'the text carries hashtags (X posts carry at most one, added by the poster)';
   if (ctx.today.some((p) => p.tracker === entry.tracker)) return `${entry.tracker} already had an X post today`;
   if (entry.type === 'contested' && ctx.today.filter((p) => p.type === 'contested').length >= CONTESTED_PER_DAY) return CONTESTED_CAP_REASON;
@@ -347,6 +351,8 @@ export interface PlanContext {
   signals: (tracker: string) => XSignals;
   /** The entry's link as X gets it (the event page when there is one, utm_source=x). */
   linkFor: (entry: TrackedEntry) => string;
+  /** Event-page paths of events marked unverified. */
+  unverifiedEvents?: ReadonlySet<string>;
 }
 
 /** A human-approved thread's last post: text, the AI label when it fits, the link last. */
@@ -368,7 +374,7 @@ export function planX<E extends TrackedEntry>(due: readonly DueItem<E>[], ctx: P
   const { now, rules } = ctx;
   const xHist = xHistory(ctx.history);
   const today = xPostsOn(utcDay(now), ctx.files, xHist);
-  const ruleCtx: RuleContext = { now, xHist, rules, autoApproveThreshold: ctx.autoApproveThreshold, today };
+  const ruleCtx: RuleContext = { now, xHist, rules, autoApproveThreshold: ctx.autoApproveThreshold, today, unverifiedEvents: ctx.unverifiedEvents };
 
   const decided: XDecision<E>[] = [];
   const eligible: XDecision<E>[] = [];

@@ -42,6 +42,7 @@ import {
   lastPostedAt, spacingWaitMs, BLUESKY_MIN_GAP_MS,
   type TrackedEntry, type QueueFile,
 } from './lib/social-due.js';
+import { loadUnverifiedEventPaths } from './lib/unverified-events-node.js';
 import { blueskyPostGate, settlePending, stripLeadingEmoji, fitWhole, linkDisplay, SOCIAL_LANGUAGE } from './lib/social-judge.js';
 import { recordBlueskyPost } from './lib/social-budget.js';
 import { platformLink } from './lib/social-links.js';
@@ -478,6 +479,8 @@ export interface PostFromQueueDeps {
   now?: () => Date;
   /** Spacing between posts; BLUESKY_MIN_GAP_MS unless a test needs otherwise. */
   minGapMs?: number;
+  /** Event-page paths of events marked unverified (default: read from trackers/). */
+  unverifiedEvents?: ReadonlySet<string>;
 }
 
 export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {}): Promise<void> {
@@ -503,6 +506,7 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
   }
   const budget = loadBudget();
   const history = loadHistory();
+  const unverifiedEvents = deps.unverifiedEvents ?? loadUnverifiedEventPaths(now);
   // Yesterday's file too: a slot GitHub never ran (60 of 120 in November)
   // is posted by the next run instead of being lost at midnight.
   const files: QueueFile[] = queueDatesToRead(now).map(date => ({ date, entries: loadQueue(date) as TrackedEntry[] }));
@@ -572,7 +576,7 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
   if (dryRun) {
     console.log('\n[DRY RUN] Would post:');
     for (const { entry } of due) {
-      const gate = repeatOf(entry) ?? blueskyPostGate(entry, { priors: history, now, platform });
+      const gate = repeatOf(entry) ?? blueskyPostGate(entry, { priors: history, now, platform, unverifiedEvents });
       if (gate) {
         console.log(`\n  [drop ${entry.type}/${entry.lang}] ${entry.tracker}: ${gate}`);
         continue;
@@ -661,7 +665,7 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
         continue;
       }
 
-      const gate = repeatOf(entry) ?? blueskyPostGate(entry, { priors: history, now, platform });
+      const gate = repeatOf(entry) ?? blueskyPostGate(entry, { priors: history, now, platform, unverifiedEvents });
       if (gate) {
         markDroppedOn(entry, platform, gate);
         console.log(`::notice::${tag} dropped ${entry.tracker}/${entry.type}/${entry.lang}: ${gate}`);

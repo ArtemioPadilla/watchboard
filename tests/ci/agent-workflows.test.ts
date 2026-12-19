@@ -215,6 +215,8 @@ describe('nightly update prompt (AI-02)', () => {
     // Guarded until the script is on main, and run before Zod and the commit.
     expect(src).toMatch(/if \[ ! -f scripts\/mark-unverified-events\.ts \]; then/);
     expect(mark).toBeLessThan(src.indexOf('- name: Validate Zod schemas'));
+    // Stale marks (2026-12-19 audit, round 2) are cleared every night.
+    expect(src).toMatch(/npx tsx scripts\/mark-unverified-events\.ts --clear --list/);
   });
 
   it('marks web content as untrusted (N9)', () => {

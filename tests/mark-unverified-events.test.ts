@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { markAll, planMarks } from '../scripts/mark-unverified-events';
+import { markAll, planMarks, clearableMark, applyChangesToCopy } from '../scripts/mark-unverified-events';
 import { UnverifiedBadge } from '../src/components/islands/TimelineSection';
 
 const deadlyTier4 = { id: 'a', year: 'Dec 1, 2026', title: 'Gunmen kill 20 in Plateau State', type: 'security', detail: 'd', sources: [{ name: 'Vanguard', tier: 4, url: 'https://news.google.com/rss/articles/X' }] };
@@ -52,6 +52,45 @@ describe('planMarks: every source tier 4 (2026-12-19 audit item 4)', () => {
   });
 });
 
+describe('clearableMark: --clear never overrules an agent (2026-12-19 audit, round 2)', () => {
+  const reutersBsky = { name: 'Reuters', tier: 2, url: 'https://bsky.app/profile/reuters.com/post/3abc' };
+  const reutersWeb = { name: 'Reuters', tier: 2, url: 'https://www.reuters.com/z' };
+  const marked = (over: Record<string, unknown>) => ({ ...deadlyReuters, status: 'unverified', ...over });
+
+  it('clears a mark with no reason, or one the agent gave only for the tier of a Bluesky / social source', () => {
+    expect(clearableMark(marked({}))).toBe(true);
+    // Iran 2026-12-18: the reason was the table's old tier for Reuters' own Bluesky
+    // account; #656 rates it tier 2 and fix-bluesky-outlet-tiers raised the source.
+    expect(clearableMark(marked({ sources: [reutersBsky], eventConfidence: 'unverified',
+      confidenceReason: 'Only a Reuters social-media post (tier 4); no tier 1-2 article URL could be read.' }))).toBe(true);
+  });
+
+  it('keeps a mark the agent explained by the claim or by what it could not read', () => {
+    for (const confidenceReason of [
+      'Casualty claim comes from Houthi media and is unconfirmed per Reuters; only a tier 4 social post is cited.',
+      'Single tier-2 source whose page could not be fetched; headline and date come from the triage feed only.',
+      'Single outlet relaying a NISA statement; no independent confirmation.',
+      'Only a social-media post (tier 4); the claim is an unverified Iranian official assertion.',
+    ]) expect(clearableMark(marked({ sources: [reutersWeb], eventConfidence: 'unverified', confidenceReason })), confidenceReason).toBe(false);
+  });
+
+  it('holds a quiet event to the breaking bar (the hourly scan marks every event by it)', () => {
+    const tier3 = { id: 'q', title: 'Budget passes', status: 'unverified', sources: [{ name: 'CSIS', tier: 3, url: 'https://www.csis.org/a' }] };
+    expect(clearableMark(tier3)).toBe(false);
+    expect(planMarks(JSON.stringify([tier3]), 'events', { tracker: 't', file: 'f', clear: true })).toBeNull();
+  });
+
+  it('applies the same edit, by id, to a translated copy', () => {
+    const en = JSON.stringify([{ ...deadlyReuters, status: 'unverified' }, deadlyTier4], null, 2);
+    const es = JSON.stringify([{ ...deadlyReuters, title: 'Ataque mata a 4', status: 'unverified' }, { ...deadlyTier4, title: 'Hombres armados matan a 20' }], null, 2);
+    const plan = planMarks(en, 'events', { tracker: 't', file: 'f', clear: true })!;
+    expect(plan.changes.map((c) => [c.id, c.action])).toEqual([['b', 'cleared'], ['a', 'marked']]);
+    const out = JSON.parse(applyChangesToCopy(es, 'events', plan.changes)!);
+    expect(out.map((e: { status?: string; title: string }) => [e.title, e.status])).toEqual([['Ataque mata a 4', undefined], ['Hombres armados matan a 20', 'unverified']]);
+    expect(applyChangesToCopy(JSON.stringify([deadlyTier4]), 'events', plan.changes)).toBeNull();
+  });
+});
+
 describe('markAll', () => {
   let dir: string;
   beforeEach(() => {
@@ -68,6 +107,27 @@ describe('markAll', () => {
     markAll({ trackersDir: dir, write: true, clear: false });
     expect(JSON.parse(readFileSync(join(dir, 'demo', 'data', 'timeline.json'), 'utf8'))[0].events[0].status).toBe('unverified');
     expect(markAll({ trackersDir: dir, write: true, clear: false }).changes).toHaveLength(0);
+  });
+
+  it('keeps a current translation current and leaves a stale one alone', async () => {
+    const { sha256, serializeHashes } = await import('../scripts/lib/translation-run');
+    const rel = 'events/2026-12-01.json';
+    const en = readFileSync(join(dir, 'demo', 'data', rel), 'utf8');
+    for (const l of ['es', 'fr']) mkdirSync(join(dir, 'demo', `data-${l}`, 'events'), { recursive: true });
+    writeFileSync(join(dir, 'demo', 'data-es', rel), JSON.stringify([{ ...deadlyTier4, title: 'Matan a 20' }, quiet], null, 2));
+    writeFileSync(join(dir, 'demo', 'data-fr', rel), JSON.stringify([{ ...deadlyTier4, title: 'Vingt tués' }, quiet], null, 2));
+    writeFileSync(join(dir, 'demo', 'translation-hashes.json'), serializeHashes({ version: 2, locales: {
+      es: { lastTranslated: '2026-12-01T00:00:00Z', hashes: { [rel]: sha256(en) } },
+      fr: { lastTranslated: '2026-12-01T00:00:00Z', hashes: { [rel]: 'stale' } },
+    } }));
+    const res = markAll({ trackersDir: dir, write: true, clear: false });
+    expect(res.translations).toBe(1);
+    const newEn = readFileSync(join(dir, 'demo', 'data', rel), 'utf8');
+    const hashes = JSON.parse(readFileSync(join(dir, 'demo', 'translation-hashes.json'), 'utf8'));
+    expect(hashes.locales.es.hashes[rel]).toBe(sha256(newEn));
+    expect(hashes.locales.fr.hashes[rel]).toBe('stale');
+    expect(JSON.parse(readFileSync(join(dir, 'demo', 'data-es', rel), 'utf8'))[0]).toMatchObject({ title: 'Matan a 20', status: 'unverified' });
+    expect(JSON.parse(readFileSync(join(dir, 'demo', 'data-fr', rel), 'utf8'))[0].status).toBeUndefined();
   });
 });
 

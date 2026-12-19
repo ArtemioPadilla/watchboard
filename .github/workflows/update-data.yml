@@ -999,14 +999,17 @@ jobs:
         # deterministically rather than trusted to the prompt (E4-09). Before
         # Zod so the field is validated with everything else. The script and
         # the schema field arrive with E4-09's change; until that is on main
-        # this step is a visible no-op instead of a failure.
+        # this step is a visible no-op instead of a failure. --clear removes
+        # marks the rule no longer supports (a better source, or a source the
+        # table now rates higher), never one an agent explained by the claim
+        # itself (clearableMark in the script).
         if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
         run: |
           if [ ! -f scripts/mark-unverified-events.ts ]; then
             echo "::notice::scripts/mark-unverified-events.ts is not on this commit yet; skipping"
             exit 0
           fi
-          npx tsx scripts/mark-unverified-events.ts --list
+          npx tsx scripts/mark-unverified-events.ts --clear --list
 
       - name: Accept happening links
         # ON-07 (owner decision O5: automatic, audited). An agent may set

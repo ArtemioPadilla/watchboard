@@ -10,6 +10,8 @@ const store = vi.hoisted(() => ({
   history: [] as any[],
   budgetAutoSave: [] as boolean[],
 }));
+// Event marks are read from trackers/; the fixtures link no real event.
+vi.mock('./lib/unverified-events-node.js', () => ({ loadUnverifiedEventPaths: () => new Set<string>() }));
 vi.mock('./social-types.js', () => ({
   loadConfig: () => ({
     handle: '@watchboard_dev', languages: ['en'], judge: { autoApproveThreshold: 0.85, reviewThreshold: 0.5 },

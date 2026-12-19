@@ -33,6 +33,7 @@ import { isHollowDigest, postprocessEntries, mergeQueue, capContestedPerDay, cap
 import { toSpanishLink } from './lib/social-links.js';
 import { RUNBOOK } from './lib/spanish-channels.js';
 import { eventPermalink } from '../src/lib/event-slug.js';
+import { loadUnverifiedEventPaths } from './lib/unverified-events-node.js';
 import { resolveEventDate } from '../src/lib/timeline-utils.js';
 import { activeArcsFromDisk } from '../src/lib/ontology/arcs-node.js';
 import { shortDate, type Arc, type ArcLinkKind } from '../src/lib/ontology/arcs.js';
@@ -224,7 +225,9 @@ export function collectTrackerContexts(today: string): TrackerContext[] {
             const evtTitle = sanitizeForPrompt(evt.title || evt.headline || '');
             // The exact event page, so the post links to it (audit 2026-12-14, item 12).
             const url = eventPageUrl(slug, evt, fileDate);
-            events.push(`[${fileDate}] ${evtTitle}${url ? ` (link: ${url})` : ''}`);
+            // The event page shows an "Unverified" badge: the judge kills a post that links it as fact.
+            const flag = evt.status === 'unverified' ? ' [UNVERIFIED]' : '';
+            events.push(`[${fileDate}]${flag} ${evtTitle}${url ? ` (link: ${url})` : ''}`);
           }
         } catch { /* skip */ }
       }
@@ -442,6 +445,7 @@ never write provocatively for its own sake.
 - Never end with "…" or a cut sentence. Fewer, complete sentences.
 - Give Watchboard's context in one short clause when the data has it (day N, the previous figure with its date, the source).
 - Say who reported it ("AP reported on Dec 18"), never how the data was filed: no "according to an event logged on…", "Watchboard lists…", "the tracker records…" (the checker drops them).
+- An event marked [UNVERIFIED] is not established: never post it as fact or as breaking. Post about it only if the text says it is unverified ("unverified", "sin verificar"); X never takes it (the checker drops it otherwise).
 
 ## MIX AND FRESHNESS
 - "breaking" is only for an event that happened less than 24 hours before ${today}'s first slot (${config.scheduling.slots[0]} UTC): its event link's date must be ${today} or the day before. Anything older is not breaking: write it as a digest or leave it out. A breaking post more than ${BREAKING_MAX_AGE_HOURS} h past its event's day is rejected by the checker, and again at post time.
@@ -597,10 +601,14 @@ export function writeQueueFromRaw(raw: unknown[], opts: {
   spanish?: boolean;
   /** When the queue is judged (default: now); dates breaking posts. */
   now?: Date;
+  /** Event-page paths of events marked unverified (default: read from trackers/). */
+  unverifiedEvents?: ReadonlySet<string>;
 }): { entries: QueueEntry[]; kept: number } {
   const grounding = new Map(opts.contexts.map(c => [c.slug, c.grounding]));
   const spanish = Boolean(opts.spanish && opts.config.spanish);
-  const entries = postprocessEntries(raw, { today: opts.today, config: opts.config, grounding, spanish, now: opts.now ?? new Date() });
+  const now = opts.now ?? new Date();
+  const unverifiedEvents = opts.unverifiedEvents ?? loadUnverifiedEventPaths(now, PATHS.trackersDir);
+  const entries = postprocessEntries(raw, { today: opts.today, config: opts.config, grounding, spanish, now, unverifiedEvents });
   const eventLinks = new Map(opts.contexts.map(c => [c.slug, new Set(c.eventLinks ?? [])]));
   for (const e of entries) {
     const fixed = checkEventLink(e.link, e.tracker, eventLinks, opts.config.baseUrl);
