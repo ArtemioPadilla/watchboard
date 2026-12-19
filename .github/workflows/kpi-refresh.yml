@@ -30,8 +30,6 @@ on:
 
 permissions:
   contents: write
-  # claude-code-action exchanges the OIDC token for the OAuth credential.
-  id-token: write
   # `gh workflow run deploy.yml` after a data commit (a GITHUB_TOKEN push
   # starts no workflow).
   actions: write
@@ -108,6 +106,7 @@ jobs:
         continue-on-error: true
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
+          github_token: ${{ github.token }}
           allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: "--max-turns 3 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
@@ -164,7 +163,6 @@ jobs:
     timeout-minutes: 25
     permissions:
       contents: read
-      id-token: write
     strategy:
       matrix:
         slug: ${{ fromJson(needs.resolve.outputs.slugs_json) }}
@@ -229,6 +227,7 @@ jobs:
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         continue-on-error: true
         with:
+          github_token: ${{ github.token }}
           allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
@@ -310,7 +309,10 @@ jobs:
         env:
           SLUG: ${{ matrix.slug }}
           CONFINE_SHA: ${{ steps.confine.outputs.sha }}
-        run: npx tsx scripts/ci/confine-agent-writes.ts check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA" --allow "trackers/$SLUG/data/kpis.json"
+          CONFINE_CHECKER: ${{ steps.confine.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine.json.mjs" check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA" --allow "trackers/$SLUG/data/kpis.json"
 
       - name: Collect the result
         if: always() && steps.confine_check.outcome != 'failure'

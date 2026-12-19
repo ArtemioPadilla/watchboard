@@ -140,12 +140,18 @@ jobs:
       pull-requests: write   # open the PR
       issues: write          # or the issue with the diagnosis
       actions: write         # dispatch Tests and E2E on the fix branch
-      # claude-code-action exchanges an OIDC token.
-      id-token: write
     steps:
+      # No token in .git/config while the session runs; the publish step sets
+      # the remote itself.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: main
+          persist-credentials: false
+      # The publisher runs from a clean checkout of this commit, not from the
+      # tree the session edited (it can rewrite scripts/self-heal/).
+      - name: Remember the checked-out commit
+        id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
@@ -163,6 +169,7 @@ jobs:
         continue-on-error: true
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
+          github_token: ${{ github.token }}
           allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: "--max-turns 3 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
@@ -193,12 +200,23 @@ jobs:
         if: steps.quota.outputs.proceed == 'true'
         run: bash scripts/ci/set-output-file.sh context "$RUNNER_TEMP/self-heal/context.md"
 
+      # The session's edits anywhere in the working tree are the product (a
+      # PR, or an issue for workflow files), so `--allow .`: the check still
+      # fails the job on a write under .git/ (hooks, config: fsmonitor,
+      # hooksPath, aliases, filters) or node_modules/, which would run code
+      # in the publish step (security audit round 2, N1).
+      - name: Snapshot before the agent
+        id: confine
+        if: steps.quota.outputs.proceed == 'true'
+        run: npx --yes tsx@4 scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-repair.json" --allow .
+
       - name: Repair session
         id: session
         if: steps.quota.outputs.proceed == 'true'
         continue-on-error: true
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
+          github_token: ${{ github.token }}
           allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # 40, not fewer: the action fails a session that ends past
@@ -238,9 +256,39 @@ jobs:
               Do the work yourself in this session: no sub-agents and no background
               tasks. When you stop, the run ends and nothing resumes.
 
-      # claude-code-action pointed git at its own token and revoked it when the
-      # step ended: restore GITHUB_TOKEN before the push
-      # (tests/ci/push-after-claude-action.test.ts).
+      - name: Confine the agent's writes
+        if: ${{ !cancelled() && steps.confine.outcome == 'success' }}
+        env:
+          CONFINE_SHA: ${{ steps.confine.outputs.sha }}
+          CONFINE_CHECKER: ${{ steps.confine.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-repair.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine-repair.json.mjs" check --state "$RUNNER_TEMP/confine-repair.json" --sha "$CONFINE_SHA" --allow .
+
+      # The publisher and ops-alert.sh come from a fresh checkout of the
+      # commit the session started from, never from the edited tree; the
+      # edited tree is only data (its diff) to them. Under .self-heal/, which
+      # the publisher leaves out of the fix.
+      - name: Clean copy of the publisher
+        if: steps.quota.outputs.proceed == 'true'
+        run: rm -rf .self-heal/publisher
+      - name: Check out the publisher
+        if: steps.quota.outputs.proceed == 'true'
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ steps.base.outputs.sha }}
+          path: .self-heal/publisher
+          persist-credentials: false
+          # package.json stops node's lookup of the module type here instead
+          # of in the edited tree.
+          sparse-checkout: |
+            /package.json
+            scripts/self-heal
+            scripts/ci/ops-alert.sh
+          sparse-checkout-cone-mode: false
+
+      # claude-code-action pointed git at its own credential helper: restore
+      # GITHUB_TOKEN before the push (tests/ci/push-after-claude-action.test.ts).
       - name: Publish the fix or the diagnosis
         if: steps.quota.outputs.proceed == 'true'
         env:
@@ -251,4 +299,7 @@ jobs:
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: |
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          npx --yes tsx@4 scripts/self-heal/repair-publish.ts --dir "$RUNNER_TEMP/self-heal"
+          # node strips the types itself: no tsx, npm or .npmrc lookup that
+          # the edited tree could steer.
+          cd .self-heal/publisher
+          node --experimental-strip-types scripts/self-heal/repair-publish.ts --dir "$RUNNER_TEMP/self-heal" --repo "$GITHUB_WORKSPACE"

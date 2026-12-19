@@ -63,11 +63,11 @@ concurrency:
   group: translate-tracker-data
   cancel-in-progress: false
 
+# Each job declares what it needs (security audit round 2, N5): nothing here
+# opens a PR or an issue, and the agent steps pass the job's own token to
+# claude-code-action (github_token), so no OIDC exchange either.
 permissions:
-  contents: write
-  pull-requests: write
-  issues: write
-  id-token: write
+  contents: read
 
 jobs:
   # One run per slot (scripts/ci/schedule-guard.ts): GitHub's schedule run
@@ -108,9 +108,15 @@ jobs:
       github.event_name == 'schedule')
     # Three agent sessions of four chunks each, then the deterministic steps.
     timeout-minutes: 150
+    permissions:
+      contents: write   # the commit and push at the end
     steps:
+      # No token in .git/config while the agents run: "Commit and push" sets
+      # the remote itself.
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
@@ -226,6 +232,8 @@ jobs:
         continue-on-error: true
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
+          github_token: ${{ github.token }}
+          allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: "--max-turns 3 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
           prompt: 'Reply with exactly: ok'
@@ -299,6 +307,14 @@ jobs:
             echo "nothing_to_send=true" >> "$GITHUB_OUTPUT"
           fi
 
+      # Each session reads .translate/in-N.json and writes .translate/out-N.json;
+      # anything else it writes is put back before quota.ts and cli.ts apply run
+      # repo code with a write token (security audit round 2, N1).
+      - name: Snapshot before the agent
+        id: confine1
+        if: steps.plan.outputs.batch1 != ''
+        run: npx --yes tsx@4 scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-translate1.json" --allow .translate/
+
       # 20 turns per session: claude-code-action fails a session that finished
       # normally but used more turns than --max-turns (2026-12-17: 15 of 12,
       # and the whole run failed); the CLI's own count lets a session overrun.
@@ -307,6 +323,8 @@ jobs:
         if: steps.plan.outputs.batch1 != ''
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
+          github_token: ${{ github.token }}
+          allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           # Read and Write only: no shell, no web, no sub-agents. The agent
@@ -330,6 +348,15 @@ jobs:
 
             ${{ steps.plan.outputs.rules }}
 
+      - name: Confine the agent's writes
+        if: ${{ !cancelled() && steps.confine1.outcome == 'success' }}
+        env:
+          CONFINE_SHA: ${{ steps.confine1.outputs.sha }}
+          CONFINE_CHECKER: ${{ steps.confine1.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-translate1.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine-translate1.json.mjs" check --state "$RUNNER_TEMP/confine-translate1.json" --sha "$CONFINE_SHA" --allow .translate/
+
       # Later sessions only start while the Max window has room: the reading
       # comes from the previous session's own rate_limit_event. Fails closed
       # (no reading, the warning band without a figure, ≥ 85 %) — the run then
@@ -343,11 +370,18 @@ jobs:
           npx tsx scripts/metrics/quota.ts read --file "$EXECUTION_FILE" --source translate-session-1 --out "$RUNNER_TEMP/quota/session1.json"
           npx tsx scripts/metrics/quota.ts headroom --reading "$RUNNER_TEMP/quota/session1.json" --max 0.85 --what "translation session 2"
 
+      - name: Snapshot before the agent
+        id: confine2
+        if: ${{ !cancelled() && steps.plan.outputs.batch2 != '' && steps.quota1.outputs.proceed == 'true' }}
+        run: npx --yes tsx@4 scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-translate2.json" --allow .translate/
+
       - name: Translate strings (session 2)
         id: translate2
-        if: ${{ !cancelled() && steps.plan.outputs.batch2 != '' && steps.quota1.outputs.proceed == 'true' }}
+        if: ${{ !cancelled() && steps.plan.outputs.batch2 != '' && steps.quota1.outputs.proceed == 'true' && steps.confine2.outcome == 'success' }}
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
+          github_token: ${{ github.token }}
+          allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           claude_args: >-
@@ -367,6 +401,15 @@ jobs:
 
             ${{ steps.plan.outputs.rules }}
 
+      - name: Confine the agent's writes
+        if: ${{ !cancelled() && steps.confine2.outcome == 'success' }}
+        env:
+          CONFINE_SHA: ${{ steps.confine2.outputs.sha }}
+          CONFINE_CHECKER: ${{ steps.confine2.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-translate2.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine-translate2.json.mjs" check --state "$RUNNER_TEMP/confine-translate2.json" --sha "$CONFINE_SHA" --allow .translate/
+
       - name: Quota after session 2
         id: quota2
         if: ${{ !cancelled() && steps.plan.outputs.batch3 != '' && steps.quota1.outputs.proceed == 'true' }}
@@ -376,11 +419,18 @@ jobs:
           npx tsx scripts/metrics/quota.ts read --file "$EXECUTION_FILE" --source translate-session-2 --out "$RUNNER_TEMP/quota/session2.json"
           npx tsx scripts/metrics/quota.ts headroom --reading "$RUNNER_TEMP/quota/session2.json" --max 0.85 --what "translation session 3"
 
+      - name: Snapshot before the agent
+        id: confine3
+        if: ${{ !cancelled() && steps.plan.outputs.batch3 != '' && steps.quota2.outputs.proceed == 'true' }}
+        run: npx --yes tsx@4 scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-translate3.json" --allow .translate/
+
       - name: Translate strings (session 3)
         id: translate3
-        if: ${{ !cancelled() && steps.plan.outputs.batch3 != '' && steps.quota2.outputs.proceed == 'true' }}
+        if: ${{ !cancelled() && steps.plan.outputs.batch3 != '' && steps.quota2.outputs.proceed == 'true' && steps.confine3.outcome == 'success' }}
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
+          github_token: ${{ github.token }}
+          allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           claude_args: >-
@@ -399,6 +449,15 @@ jobs:
             background tasks. When you stop, the run ends and nothing resumes.
 
             ${{ steps.plan.outputs.rules }}
+
+      - name: Confine the agent's writes
+        if: ${{ !cancelled() && steps.confine3.outcome == 'success' }}
+        env:
+          CONFINE_SHA: ${{ steps.confine3.outputs.sha }}
+          CONFINE_CHECKER: ${{ steps.confine3.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-translate3.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine-translate3.json.mjs" check --state "$RUNNER_TEMP/confine-translate3.json" --sha "$CONFINE_SHA" --allow .translate/
 
       # Deterministic from here on. Each reply entry is checked (empty, English
       # left in, tags/URLs/placeholders broken, padded → rejected and retried

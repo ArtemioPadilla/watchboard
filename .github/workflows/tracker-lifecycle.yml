@@ -48,7 +48,6 @@ on:
         default: ''
 
 permissions:
-  id-token: write
   contents: read
   issues: write
 
@@ -92,15 +91,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # Reads the web and writes nothing: no issues permission here (the queue
-    # job files the board), id-token for claude-code-action's OIDC exchange.
+    # job files the board), and its session gets this job's read-only token.
     permissions:
       contents: read
-      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+
+      # Node 22: the confinement check runs a type-stripped copy of its
+      # script (scripts/ci/confine-agent-writes.ts), made by node itself.
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
 
       - name: Extract existing tracker coverage
         id: coverage
@@ -146,6 +150,8 @@ jobs:
         continue-on-error: true
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
+          github_token: ${{ github.token }}
+          allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           # 5 turns was not enough to run the web searches and emit the JSON
@@ -226,7 +232,10 @@ jobs:
         if: ${{ !cancelled() && steps.confine.outcome == 'success' }}
         env:
           CONFINE_SHA: ${{ steps.confine.outputs.sha }}
-        run: npx tsx scripts/ci/confine-agent-writes.ts check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA"
+          CONFINE_CHECKER: ${{ steps.confine.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine.json.mjs" check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA"
 
       # The validated reply goes to the story queue, not to one issue per
       # candidate: the queue job dedupes it against the queue, its tombstones

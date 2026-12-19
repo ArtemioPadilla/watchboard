@@ -18,7 +18,14 @@
  * Issues are deduplicated by signature: an open issue with the same
  * signature id gets a comment instead. The private ops chat gets the link.
  *
- * Usage: repair-publish.ts --dir <repair dir with meta.json> [--dry-run]
+ * Usage: repair-publish.ts --dir <repair dir with meta.json> [--repo <work tree>] [--dry-run]
+ *
+ * self-heal.yml runs this file from a clean checkout of the commit the
+ * session started from (.self-heal/publisher) and points --repo at the tree
+ * the session edited: the session can rewrite scripts/self-heal/, so the code
+ * that publishes with GITHUB_TOKEN never comes from that tree (security
+ * audit round 2, N1). ops-alert.sh is taken from next to this file for the
+ * same reason. Without --repo the tree is this file's own repository.
  * Env:   GITHUB_TOKEN/GH_TOKEN, GITHUB_REPOSITORY, GITHUB_SERVER_URL,
  *        GITHUB_RUN_ID, TELEGRAM_* (ops-alert.sh).
  */
@@ -27,7 +34,13 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync, spawnSync } from 'node:child_process';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+/** The repository this file belongs to (where ops-alert.sh is read from). */
+const SELF_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+/** The work tree to publish: --repo, else this file's own repository. */
+const ROOT = (() => {
+  const i = process.argv.indexOf('--repo');
+  return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : SELF_ROOT;
+})();
 
 /** Paths the session may leave behind that are never part of a fix. */
 export const NOISE = [/^\.self-heal\//, /^\.claude\//, /^node_modules\//, /^public\/_hourly\//];
@@ -121,7 +134,14 @@ export function issueBody(m: RepairMeta, d: Diagnosis, outcome: Outcome, diff: s
 
 // ── I/O ──────────────────────────────────────────────────────────────────
 
-const git = (args: string[]) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).trim();
+// The work tree's .git/config and hooks were checked after the session
+// (confine-agent-writes.ts); these settings are a second line all the same.
+const git = (args: string[]) =>
+  execFileSync('git', ['-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=/dev/null', ...args], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+  }).trim();
 
 async function api(method: string, path: string, body?: unknown): Promise<{ status: number; json: Record<string, unknown> }> {
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
@@ -208,7 +228,7 @@ async function main() {
   };
   const text = `🛠 Watchboard self-heal: repair session for ${meta.workflow} ${what[outcome]}\n${link}`;
   console.log(text);
-  spawnSync('bash', [join(ROOT, 'scripts/ci/ops-alert.sh'), text], { stdio: 'inherit' });
+  spawnSync('bash', [join(SELF_ROOT, 'scripts/ci/ops-alert.sh'), text], { stdio: 'inherit' });
   if (process.env.GITHUB_STEP_SUMMARY) {
     appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Self-heal repair\n\n- Workflow: \`${meta.workflow}\`\n- Outcome: ${what[outcome]}\n- Link: ${link}\n- Files: ${files.join(', ') || 'none'}\n`);
   }
@@ -217,7 +237,7 @@ async function main() {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((err) => {
     console.error('[repair-publish] fatal:', err);
-    spawnSync('bash', [join(ROOT, 'scripts/ci/ops-alert.sh'), `⚠️ Watchboard self-heal: publishing the repair session's result failed: ${String(err).slice(0, 300)}`], { stdio: 'inherit' });
+    spawnSync('bash', [join(SELF_ROOT, 'scripts/ci/ops-alert.sh'), `⚠️ Watchboard self-heal: publishing the repair session's result failed: ${String(err).slice(0, 300)}`], { stdio: 'inherit' });
     process.exit(1);
   });
 }

@@ -18,7 +18,6 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
-  id-token: write
 
 # Self-concurrency only: prevents overlapping nightly runs without queueing
 # behind the short main-commits workflows (this pipeline runs for hours).
@@ -230,6 +229,7 @@ jobs:
         continue-on-error: true
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
+          github_token: ${{ github.token }}
           # Dispatched by bots too (approve-tracker, the freezer thaw, the story
           # queue all use GITHUB_TOKEN): without this the action refuses a bot
           # actor and, with continue-on-error, the job still goes green (2026-12-15).
@@ -354,11 +354,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     # The agent reads the web. This job only uploads artifacts; finalize
-    # commits. So no write token here (plan step 5): contents read, and
-    # id-token for claude-code-action's OIDC exchange.
+    # commits. So no write token here (plan step 5): contents read, which is
+    # also all the session's own token (github_token) can do.
     permissions:
       contents: read
-      id-token: write
     strategy:
       matrix:
         slug: ${{ fromJson(needs.resolve.outputs.slugs_json) }}
@@ -514,6 +513,7 @@ jobs:
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         continue-on-error: true
         with:
+          github_token: ${{ github.token }}
           # Dispatched by bots too (approve-tracker, the freezer thaw, the story
           # queue all use GITHUB_TOKEN): without this the action refuses a bot
           # actor and, with continue-on-error, the job still goes green (2026-12-15).
@@ -721,7 +721,10 @@ jobs:
         env:
           SLUG: ${{ matrix.slug }}
           CONFINE_SHA: ${{ steps.confine.outputs.sha }}
-        run: npx tsx scripts/ci/confine-agent-writes.ts check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA" --allow "trackers/$SLUG/data/"
+          CONFINE_CHECKER: ${{ steps.confine.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine.json.mjs" check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA" --allow "trackers/$SLUG/data/"
 
       # AI-07: this session's own rate_limit_event. A session cut off by the
       # plan limit (status rejected) fails here, so "Stamp update-log"
@@ -1255,6 +1258,7 @@ jobs:
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         continue-on-error: true
         with:
+          github_token: ${{ github.token }}
           # Dispatched by bots too (approve-tracker, the freezer thaw, the story
           # queue all use GITHUB_TOKEN): without this the action refuses a bot
           # actor and, with continue-on-error, the job still goes green (2026-12-15).
@@ -1310,7 +1314,10 @@ jobs:
         if: ${{ !cancelled() && steps.fix_confine.outcome == 'success' }}
         env:
           CONFINE_SHA: ${{ steps.fix_confine.outputs.sha }}
-        run: npx tsx scripts/ci/confine-agent-writes.ts check --state "$RUNNER_TEMP/confine-fix.json" --sha "$CONFINE_SHA" --allow trackers/
+          CONFINE_CHECKER: ${{ steps.fix_confine.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-fix.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine-fix.json.mjs" check --state "$RUNNER_TEMP/confine-fix.json" --sha "$CONFINE_SHA" --allow trackers/
 
       - name: Re-validate after fix
         id: revalidate
@@ -1791,6 +1798,7 @@ jobs:
         continue-on-error: true
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
+          github_token: ${{ github.token }}
           # Dispatched by bots too (approve-tracker, the freezer thaw, the story
           # queue all use GITHUB_TOKEN): without this the action refuses a bot
           # actor and, with continue-on-error, the job still goes green (2026-12-15).
@@ -1824,7 +1832,10 @@ jobs:
         if: ${{ !cancelled() && steps.social_confine.outcome == 'success' }}
         env:
           CONFINE_SHA: ${{ steps.social_confine.outputs.sha }}
-        run: npx tsx scripts/ci/confine-agent-writes.ts check --state "$RUNNER_TEMP/confine-social.json" --sha "$CONFINE_SHA" --allow public/_social/
+          CONFINE_CHECKER: ${{ steps.social_confine.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-social.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine-social.json.mjs" check --state "$RUNNER_TEMP/confine-social.json" --sha "$CONFINE_SHA" --allow public/_social/
 
       - name: Post-process social queue
         # Runs whenever a prompt was built, not only when the Claude step says

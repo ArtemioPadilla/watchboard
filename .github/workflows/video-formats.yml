@@ -42,10 +42,10 @@ on:
         type: boolean
         default: true
 
+# The video job declares its own write; the script step passes the job's
+# token to claude-code-action (github_token), so no OIDC exchange.
 permissions:
-  contents: write
-  # claude-code-action exchanges the OIDC token for its credential.
-  id-token: write
+  contents: read
 
 # Shared with the other state-committing workflows so their pushes to main
 # never race; never cancelled (a cancelled run can leave a post unrecorded).
@@ -94,6 +94,8 @@ jobs:
   video:
     needs: setup
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # post record + daily log
     timeout-minutes: 50
     strategy:
       fail-fast: false
@@ -112,10 +114,13 @@ jobs:
       KOKORO_DIR: ${{ github.workspace }}/.cache/kokoro
     steps:
       # `ref: main`, not github.sha: a re-run must see the post record an
-      # earlier attempt pushed, or it would post again.
+      # earlier attempt pushed, or it would post again. No token in
+      # .git/config while the script writer runs: the commit step sets the
+      # remote itself.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: main
+          persist-credentials: false
 
       - name: Run date
         id: date
@@ -178,6 +183,14 @@ jobs:
             bash scripts/ci/ops-alert.sh "$MSG"
           fi
 
+      # The script writer may write video/output/formats/script.json and nothing
+      # else: the judge and the posting steps run repo code with the Telegram and
+      # Bluesky secrets after it (security audit round 2, N1).
+      - name: Snapshot before the agent
+        id: confine_script
+        if: steps.plan.outputs.skip != 'true'
+        run: npx --yes tsx@4 scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-script.json" --allow video/output/formats/script.json
+
       # The model writes text and ids only (no coordinate, date on screen or
       # KPI value): it reads the context and writes script.json. Read,Write
       # only, one short session. continue-on-error: a missing or bad script
@@ -189,17 +202,30 @@ jobs:
         timeout-minutes: 12
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
+          github_token: ${{ github.token }}
           allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           # 12, not 6: the action fails a finished session that used more
           # turns than this and drops its work (10 → 11 on the heavy scan's
           # Read,Write triage, #652). A ceiling, not a cost: tests/ci/claude-max-turns.test.ts.
-          claude_args: "--max-turns 12 --allowedTools Read,Write --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
+          # The tool list first, so nothing after it is read as another tool.
+          claude_args: >-
+            --allowedTools "Read,Write"
+            --max-turns 12 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
           prompt: |
             Write today's script for a Watchboard video. Work alone: no sub-agents or background tasks, and read no file other than the context file named below.
 
             ${{ steps.plan.outputs.rules }}
+
+      - name: Confine the agent's writes
+        if: ${{ !cancelled() && steps.confine_script.outcome == 'success' }}
+        env:
+          CONFINE_SHA: ${{ steps.confine_script.outputs.sha }}
+          CONFINE_CHECKER: ${{ steps.confine_script.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-script.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine-script.json.mjs" check --state "$RUNNER_TEMP/confine-script.json" --sha "$CONFINE_SHA" --allow video/output/formats/script.json
 
       - name: Judge the script
         id: judge
