@@ -3,8 +3,8 @@
  * that read the web, or text a model copied from it, run
  *
  *   - with an explicit `--allowedTools` list first in `claude_args`, without
- *     `Bash` and without `--dangerously-skip-permissions` (that flag is left
- *     only on the one-word quota probes, whose prompt is a constant);
+ *     `Bash` and without `--dangerously-skip-permissions` (no agent step keeps
+ *     that flag; the quota probes call no tool);
  *   - in a job whose checkout keeps no token in .git/config
  *     (`persist-credentials: false`; pushes set the remote themselves,
  *     tests/ci/push-after-claude-action.test.ts);
@@ -73,7 +73,12 @@ const CONFINED: Record<string, string[]> = {
 /** Agent steps that are neither confined nor probes, each with the reason. Keep it empty if you can. */
 const EXEMPT: Record<string, string> = {};
 
-/** The only agent steps allowed --dangerously-skip-permissions: one-word quota probes. */
+/**
+ * The one-word quota probes: they read no web content and write nothing, so
+ * they are not confined. Since the round-2 audit (N7) they no longer get
+ * --dangerously-skip-permissions either: they call no tool, and in print mode
+ * a tool nobody allowed is refused, not prompted for.
+ */
 const PROBES = new Set([
   'credential-canary.yml#canary#claude',
   'kpi-refresh.yml#resolve#quota_probe',
@@ -124,11 +129,10 @@ describe('web-reading agents are confined', () => {
     }
   });
 
-  it('only the quota probes skip permissions', () => {
+  it('no agent step skips permissions, the quota probes included', () => {
     const bad = all
       .filter((a) => String(a.s.with?.claude_args ?? '').includes('--dangerously-skip-permissions'))
-      .map((a) => key(a.f, a.job, a.s))
-      .filter((k) => !PROBES.has(k));
+      .map((a) => key(a.f, a.job, a.s));
     expect(bad).toEqual([]);
   });
 
