@@ -440,7 +440,7 @@ describe('buildPublicAlert + sameStoryPool (C-05)', () => {
       'Previously on the tracker (Dec 7): Israeli strike hits Dahiyeh building',
       '<a href="https://watchboard.dev/israel-lebanon/?utm_source=telegram&amp;utm_medium=alert">Israel–Lebanon tracker on Watchboard</a>',
       '',
-      '<i>Automated alert, not yet verified · Reuters via Google News (tier 4) · 2 sources · <a href="https://news.google.com/rss/articles/abc">source</a></i>',
+      '<i>Automated alert, not yet verified · Reuters via Google News (tier 2) · 2 sources · <a href="https://news.google.com/rss/articles/abc">source</a></i>',
     ]);
     expect(a.telegramPreviewUrl).toBe('https://watchboard.dev/israel-lebanon/?utm_source=telegram&utm_medium=alert');
     expect(a.telegramText).not.toContain('0.95');

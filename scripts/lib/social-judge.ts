@@ -131,6 +131,8 @@ export function isGrounded(figure: string, data: Set<string>): boolean {
 export interface JudgeContext {
   /** Tracker slug → the text its posts may draw figures from. */
   grounding: ReadonlyMap<string, string>;
+  /** When the judge runs; with the entry's `publishAt`, dates a `breaking` post (staleBreaking). */
+  now?: Date;
   config: Pick<SocialConfig, 'baseUrl' | 'languages' | 'tweetTypes'>;
   /** The Spanish Bluesky account is configured: `lang: 'es'` entries are allowed. */
   spanish?: boolean;
@@ -138,7 +140,69 @@ export interface JudgeContext {
 
 export type DraftForJudge = Pick<QueueEntry, 'type' | 'tracker' | 'lang' | 'text' | 'link' | 'hashtags' | 'threadTweets'> & {
   judge?: Partial<JudgeAssessment> | null;
+  publishAt?: string;
 };
+
+// ── Freshness of breaking posts ──
+
+/**
+ * A `breaking` post may go out at most this long after the end of the day
+ * of the event it links. In the week to 2026-12-19 the median event linked
+ * by a queue entry was 1.9 days old at its slot and the oldest 6.9 days;
+ * "breaking" posts went out about events of Dec 12-14 on Dec 16-18.
+ */
+export const BREAKING_MAX_AGE_HOURS = 36;
+
+/** The event date in an event-page link (`/<tracker>/events/YYYY-MM-DD-<id>`), or null. */
+export function eventDateOfLink(link: string | undefined | null): string | null {
+  const m = /\/events\/(\d{4}-\d{2}-\d{2})-/.exec(link ?? '');
+  return m && !Number.isNaN(Date.parse(`${m[1]}T00:00:00Z`)) ? m[1] : null;
+}
+
+/**
+ * Why a `breaking` entry is too old to post at `at`, or null. Measured from
+ * the END of the linked event's day (the event may have happened at 23:59),
+ * so an event of Dec 17 may still go out as breaking until Dec 19 12:00 UTC.
+ * Entries of other types, and entries without an event link, are not dated
+ * here.
+ */
+export function staleBreaking(entry: { type: string; link?: string | null }, at: Date): string | null {
+  if (entry.type !== 'breaking') return null;
+  const date = eventDateOfLink(entry.link);
+  if (!date) return null;
+  const hours = (at.getTime() - (Date.parse(`${date}T00:00:00Z`) + 86_400_000)) / 3_600_000;
+  if (hours <= BREAKING_MAX_AGE_HOURS) return null;
+  const days = Math.round(((at.getTime() - Date.parse(`${date}T00:00:00Z`)) / 86_400_000) * 10) / 10;
+  return `breaking post about an event of ${date}, ${days} days old at ${at.toISOString().slice(0, 16)}Z (breaking allows ${BREAKING_MAX_AGE_HOURS} h after the event's day)`;
+}
+
+// ── Pipeline speak ──
+
+/**
+ * How the pipeline talks to itself, not to readers: "according to an event
+ * logged on Dec 15", "Watchboard lists the deportation figure…" (posted on
+ * 2026-12-16 and queued again on 2026-12-19/20). Saying that something is
+ * unverified, or citing the tracker's day count, is not this: "Watchboard
+ * marks it unverified" stays.
+ */
+const PIPELINE_SPEAK: ReadonlyArray<RegExp> = [
+  /\b(?:event|entry)\s+(?:logged|recorded|filed)\b/i,
+  /\baccording to (?:the|an|a|its) (?:event|entry|log|tracker)\b/i,
+  /\bWatchboard(?:'s|’s)? (?:lists|listed|logs|logged|records|recorded|counts|counted|tracks|tracked|shows|notes|noted|has (?:logged|recorded|listed))\b/i,
+  /\b(?:the|this) tracker (?:records|recorded|lists|listed|logs|logged|shows|notes|data)\b/i,
+  /\b(?:evento|registro) registrad[oa]\b/i,
+  /\bseg[uú]n (?:el|un) (?:evento|registro)\b/i,
+  /\bWatchboard (?:registra|registró|lista|cuenta|contabiliza|muestra)\b/i,
+];
+
+/** The pipeline phrase in a post, or null. */
+export function pipelineSpeak(text: string): string | null {
+  for (const re of PIPELINE_SPEAK) {
+    const m = re.exec(text);
+    if (m) return m[0];
+  }
+  return null;
+}
 
 const RANK: Record<Verdict, number> = { PUBLISH: 0, REVIEW: 1, HOLD: 2, KILL: 3 };
 const stricter = (a: Verdict, b: Verdict): Verdict => (RANK[a] >= RANK[b] ? a : b);
@@ -158,10 +222,21 @@ export function judgeEntry(e: DraftForJudge, ctx: JudgeContext): JudgeAssessment
   const languages = ctx.spanish ? [...ctx.config.languages, SPANISH_LANGUAGE] : ctx.config.languages;
   if (!languages.includes(e.lang)) raise('KILL', `language "${e.lang}" is not one of ${languages.join('/')}`);
   if (!(ctx.config.tweetTypes as string[]).includes(e.type)) raise('KILL', `type "${e.type}" is not allowed`);
+  // English entries may go to X (280, weighted); Spanish ones only to the
+  // Spanish Bluesky account, whose limit is 300 graphemes.
   postedParts(e).forEach((part, i, all) => {
-    const w = twitterWeightedLength(part);
-    if (w > 280) raise('KILL', `${all.length > 1 ? `thread part ${i + 1}` : 'post'} is ${w}/280 characters`);
+    const spanishOnly = e.lang === SPANISH_LANGUAGE;
+    const [w, max] = spanishOnly ? [graphemeCount(part), BLUESKY_MAX] : [twitterWeightedLength(part), 280];
+    if (w > max) raise('KILL', `${all.length > 1 ? `thread part ${i + 1}` : 'post'} is ${w}/${max} characters`);
   });
+
+  const at = [ctx.now?.getTime(), e.publishAt ? Date.parse(e.publishAt) : NaN].filter((t): t is number => typeof t === 'number' && Number.isFinite(t));
+  if (at.length > 0) {
+    const stale = staleBreaking(e, new Date(Math.max(...at)));
+    if (stale) raise('KILL', stale);
+  }
+  const speak = pipelineSpeak([e.text, ...(e.threadTweets ?? [])].join('\n'));
+  if (speak) raise('REVIEW', `pipeline wording ("${speak}"): say who reported it, not what Watchboard logged`);
 
   if (!e.threadTweets || e.threadTweets.length === 0) {
     const first = firstSentence(e.text);
@@ -298,7 +373,7 @@ export function fitWhole(text: string, budget: number): string {
   for (const m of text.matchAll(/[.!?]["'”’)\]]?(?=\s+["'“‘(]?[\p{Lu}\d])|\n/gu)) {
     const end = (m.index ?? 0) + (m[0] === '\n' ? 0 : m[0].length);
     const before = text.slice(0, end);
-    if (m[0] !== '\n' && /\b(?:[A-Z]\.){2,}$/.test(before)) continue; // U.S. / U.N.
+    if (m[0] !== '\n' && endsWithAbbreviation(before)) continue; // U.S. / U.N. / EE. UU. / Gen.
     const cand = before.trimEnd();
     if (!cand) continue;
     if (graphemeCount(cand) > budget) break;
@@ -341,11 +416,27 @@ export function blueskyBodyBudget(link: string, lang?: string): number {
   return BLUESKY_MAX - graphemeCount(`📊 \n\n🔗 ${linkDisplay(link)}\n${labelLine(lang)}`);
 }
 
-/** The text up to the first sentence end (". " / "! " / "? ") or line break. */
+/**
+ * Whether `before` ends with an abbreviation's period rather than a
+ * sentence's: "U.S." and "U.N.", the doubled Spanish plurals ("EE." of
+ * "EE. UU.", "FF. AA.", "RR. HH."), titles ("Gen.", "Sr.", "Dr."). The
+ * Spanish posts of 2026-12-17/18 were cut after "EE." (2026-12 audit).
+ */
+export function endsWithAbbreviation(before: string): boolean {
+  return /\b(?:[A-Z]\.){2,}$/.test(before)
+    || /(?:^|[\s(])([A-Z])\1\.$/.test(before)
+    || /(?:^|[\s(])(?:Mr|Mrs|Ms|Dr|Dra|Sr|Sra|Srta|St|Gen|Lt|Col|Sgt|Capt|Gov|Gob|Pdte|Sen|Rep|Prof|No|vs|approx|aprox)\.$/i.test(before);
+}
+
+/** The text up to the first sentence end (". " / "! " / "? ") or line break; abbreviations are not ends. */
 export function firstSentence(text: string): string {
   const t = text.trim();
-  const m = /[.!?](?=\s)|\n/.exec(t);
-  return m ? t.slice(0, m.index + (m[0] === '\n' ? 0 : 1)) : t;
+  for (const m of t.matchAll(/[.!?](?=\s)|\n/g)) {
+    const end = (m.index ?? 0) + (m[0] === '\n' ? 0 : 1);
+    if (m[0] === '.' && endsWithAbbreviation(t.slice(0, end))) continue;
+    return t.slice(0, end);
+  }
+  return t;
 }
 
 /** One leading emoji (or flag) and the space after it. */
@@ -575,7 +666,8 @@ function day(iso: string): string {
  *    20 %, with no word explaining it ("passed 13,000 confirmed cases" on Dec
  *    12, then "12,956 confirmed cases" on Dec 13 — audit 2026-12-14, item 10);
  *  - two or more figures, all of which one recent post already gave: a repeat
- *    (the same contested Lebanon and refinery figures went out a dozen times).
+ *    (the same contested Lebanon and refinery figures went out a dozen times);
+ *    or a first sentence whose two or more figures one recent post gave.
  * Deliberately blunt: a false positive costs one post, a contradiction costs
  * the account's credibility.
  */
@@ -608,6 +700,15 @@ export function findInconsistency(
       if (figures.every((f) => isGrounded(f, set))) return `repeats the figures of the ${day(p.publishedAt)} post (${figures.join(', ')})`;
     }
   }
+  // The lead is the post: ECDC's 12,956 cases and 6,445 deaths went out on
+  // Dec 13 and again on Dec 14 with a new second sentence (2026-12 audit).
+  const lead = extractFigures(firstSentence(post.text));
+  if (lead.length >= 2 && lead.length < figures.length) {
+    for (const p of recent) {
+      const set = figureSet(p.text);
+      if (lead.every((f) => isGrounded(f, set))) return `leads with the figures of the ${day(p.publishedAt)} post (${lead.join(', ')})`;
+    }
+  }
   return null;
 }
 
@@ -621,11 +722,12 @@ export interface GateContext {
   platform?: 'bluesky' | 'bluesky_es';
 }
 
-type GateEntry = Pick<QueueEntry, 'type' | 'tracker' | 'lang' | 'text' | 'threadTweets'> & { approval?: Approval };
+type GateEntry = Pick<QueueEntry, 'type' | 'tracker' | 'lang' | 'text' | 'threadTweets'> & { approval?: Approval; link?: string };
 
 /**
  * The last check before an entry goes to Bluesky; returns why not, or null.
- * Language (English on the English account, Spanish on the Spanish one), the
+ * Language (English on the English account, Spanish on the Spanish one), a
+ * `breaking` post past BREAKING_MAX_AGE_HOURS, the
  * contested cap across files (an entry rescheduled into another day's file
  * still counts against the day it is posted) per account, and consistency
  * with the tracker's recent posts in the same language.
@@ -634,6 +736,10 @@ export function blueskyPostGate(entry: GateEntry, ctx: GateContext): string | nu
   const spanish = ctx.platform === 'bluesky_es';
   const lang = spanish ? SPANISH_LANGUAGE : SOCIAL_LANGUAGE;
   if (entry.lang !== lang) return spanish ? WRONG_ACCOUNT_REASON : ENGLISH_ONLY_REASON;
+  // Re-dated at post time: a slot GitHub ran late, a catch-up of yesterday's
+  // queue or a reslot can push a fresh breaking post past its window.
+  const stale = staleBreaking(entry, ctx.now);
+  if (stale) return stale;
   const sameAccount = (p: PriorPost) => (spanish ? p.platform === 'bluesky_es' : p.platform !== 'bluesky_es');
   if (entry.type === 'contested' && entry.approval !== 'manual') {
     const today = day(ctx.now.toISOString());
@@ -744,6 +850,7 @@ export function postprocessEntries(raw: unknown[], opts: PostprocessOptions): Qu
       link,
       hashtags,
       threadTweets,
+      publishAt,
       judge: (r.judge && typeof r.judge === 'object' ? r.judge : null) as Partial<JudgeAssessment> | null,
     };
     const judge = judgeEntry(draft, opts);

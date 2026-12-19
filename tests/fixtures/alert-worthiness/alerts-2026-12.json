@@ -1,5 +1,5 @@
 {
- "_about": "Real light-scan candidates (triage logs, state/light-scan) that cleared score, substance and C-05 between 2026-12-02 and 2026-12-16 and would have been posted before the worthiness gate, plus the alerts sent on 2026-12-15/16. becameEvent: a tracker event on the story appeared within 72 h (event citing the URL, a heavy-scan update verdict, or a same-story event). sources: independent publishers on the story at alert time.",
+ "_about": "Real light-scan candidates (triage logs, state/light-scan) that cleared score, substance and C-05 between 2026-12-02 and 2026-12-16 and would have been posted before the worthiness gate, plus the alerts sent on 2026-12-15/16. becameEvent: a tracker event on the story appeared within 72 h (event citing the URL, a heavy-scan update verdict, or a same-story event). sources: independent publishers on the story at alert time. Added 2026-12-19: the 13 candidates the worthiness gate withheld from 2026-12-16 to 2026-12-19 and the Kerch bridge candidate C-05 withheld as tier 4 via Google News (`addedOn`, `liveReason` = what the live gate said), labelled the same way.",
  "cases": [
   {
    "timestamp": "2026-12-02T17:25:29.541Z",
@@ -1260,6 +1260,336 @@
      "timestamp": "2026-12-15T17:32:27.000Z"
     }
    ]
+  },
+  {
+   "timestamp": "2026-12-16T12:45:54.992Z",
+   "candidate": {
+    "title": "North Korea fires short-range ballistic missiles off its west coast, Seoul says reut.rs/4jEBIe6",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4rymp6wxf2q",
+    "source": "bsky:reuters.com",
+    "timestamp": "2026-12-16T12:45:12.000Z",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "south-korea",
+    "name": "Korea History Tracker",
+    "shortName": "Korea"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "event (north-korea, same day): North Korea fires short-range ballistic missiles off its west coast, Seoul says"
+   ],
+   "sentOn20261215": false,
+   "expect": "post",
+   "addedOn": "2026-12-19",
+   "liveReason": "light-scan alert withheld: no hard event (no event word beyond the tracker's own name, no figure) and 1 independent source(s), 3 needed"
+  },
+  {
+   "timestamp": "2026-12-16T13:30:57.816Z",
+   "candidate": {
+    "title": "The Group of 20 summit, hosted by Trump, featured Putin’s presence via video and harsh words from European leaders over Russia’s invasion of Ukraine. Concerns about AI revealed a divide between Europe and the U.S. over its potential dangers.",
+    "url": "https://bsky.app/profile/apnews.com/post/3n4s2jh2fdp2a",
+    "source": "bsky:apnews.com",
+    "timestamp": "2026-12-16T13:19:10.000Z",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "ukraine",
+    "name": "Ukraine History Tracker",
+    "shortName": "Ukraine"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "event (ukraine-war, 2026-12-16): G20 summit hosted by Trump hears Putin by video and sharp European criticism of the invasion"
+   ],
+   "sentOn20261215": false,
+   "expect": "withhold",
+   "addedOn": "2026-12-19",
+   "liveReason": "light-scan alert withheld: statement or meeting without a hard event (summit)"
+  },
+  {
+   "timestamp": "2026-12-16T22:30:58.915Z",
+   "candidate": {
+    "title": "Iran says oil tankers on fire in Hormuz, announces new 'phase of management' reut.rs/4jKZ1Tx",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4syzmqrqz2q",
+    "source": "bsky:reuters.com",
+    "timestamp": "2026-12-16T22:25:05.000Z",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "iran-conflict",
+    "name": "Iran Conflict Tracker",
+    "shortName": "Iran Conflict"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "event (iran-conflict, 2026-12-16): Iran says oil tankers on fire in Strait of Hormuz, announces 'phase of management'"
+   ],
+   "sentOn20261215": false,
+   "expect": "post",
+   "addedOn": "2026-12-19",
+   "liveReason": "light-scan alert withheld: no hard event (no event word beyond the tracker's own name, no figure) and 1 independent source(s), 3 needed"
+  },
+  {
+   "timestamp": "2026-12-17T00:30:59.395Z",
+   "candidate": {
+    "title": "Iran war live: Houthi attack on Saudi power plant causes limited outage https://aje.news/cp9fhq",
+    "url": "https://bsky.app/profile/aljazeera.com/post/3n4t7z524gu2s",
+    "source": "bsky:aljazeera.com",
+    "timestamp": "2026-12-17T00:30:05.011Z",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "saudi-arabia",
+    "name": "Saudi Arabia: Kingdom & Power",
+    "shortName": "Saudi Arabia"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "event (saudi-arabia, yemen-conflict, 2026-12-17): Houthi attack on Saudi power plant causes limited outage, Al Jazeera reports"
+   ],
+   "sentOn20261215": false,
+   "expect": "withhold",
+   "addedOn": "2026-12-19",
+   "liveReason": "light-scan alert withheld: no hard event (no event word beyond the tracker's own name, no figure) and 1 independent source(s), 3 needed"
+  },
+  {
+   "timestamp": "2026-12-17T02:31:07.804Z",
+   "candidate": {
+    "title": "Iran steps up attacks on tankers around Strait of Hormuz to squeeze oil trade - Financial Times",
+    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOR3FoOFNIU1U0VFdLbTBGanpzQ0taUk1PMnR2WW9WQmt6Mm9HbnhPemNGVndqLW0xSnRRUXJTcHhXOWlCZ2pwaElsR2k4dnJaTVpydS1VLXExaDB1Y3d4OS1pQkR1R0tneVhsRnNvV1MwbmQ4UnB4eTlNNWFZXzJCekZPYk4?oc=5",
+    "source": "google-news-en",
+    "timestamp": "2026-12-16T16:36:33.000Z",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "hormuz-food-security-crisis",
+    "name": "Hormuz Food & Energy Security Crisis Tracker",
+    "shortName": "Hormuz Crisis"
+   },
+   "sources": 2,
+   "becameEvent": true,
+   "evidence": [
+    "event (iran-conflict, 2026-12-18): Eight oil tankers hit in Strait of Hormuz in record single-day toll, Al Jazeera reports"
+   ],
+   "sentOn20261215": false,
+   "expect": "withhold",
+   "addedOn": "2026-12-19",
+   "liveReason": "light-scan alert withheld: no hard event (no event word beyond the tracker's own name, no figure) and 2 independent source(s), 3 needed"
+  },
+  {
+   "timestamp": "2026-12-17T02:45:57.158Z",
+   "candidate": {
+    "title": "Iran says oil tankers on fire in Hormuz, announces new 'phase of management' - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxObG4xeUNlUFNQZHBsbHgzZWUwZHlmUDRFNW8xeXhUdWJLR1hkakRocE1MZ1VseWtHa1VScm9ET2QxLVBMNHhqdHhmYXljaTBwR0JsT2hFNnl2ek5BT2RHMnJ1WW5VUk1JcUg4Z3o1Nm1wOTFTdU9USWZSVWpveWRnY1BBZ2tyZnRPTzN5eDRSelNIRkwyak03T2hSSlZSRnA1SVdsSGYwdkFrZ0hCRVI2Y3FCZWFQNDNsNXc?oc=5",
+    "source": "google-news-en",
+    "timestamp": "2026-12-16T18:26:27.000Z",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "iran-conflict",
+    "name": "Iran Conflict Tracker",
+    "shortName": "Iran Conflict"
+   },
+   "sources": 2,
+   "becameEvent": true,
+   "evidence": [
+    "event (iran-conflict, 2026-12-16): Iran says oil tankers on fire in Strait of Hormuz, announces 'phase of management'"
+   ],
+   "sentOn20261215": false,
+   "expect": "post",
+   "addedOn": "2026-12-19",
+   "liveReason": "light-scan alert withheld: no hard event (no event word beyond the tracker's own name, no figure) and 2 independent source(s), 3 needed"
+  },
+  {
+   "timestamp": "2026-12-17T18:46:01.099Z",
+   "candidate": {
+    "title": "Maduro’s lawyer urges US judge to grant ousted Venezuelan president immunity - The Guardian",
+    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPTUFiOGdSTzdnR3RmMnpYd0tmZW05eUppRWdyWlZMcGRLVWZBbXFSaU5waElZdHUtZFRRSml2cllmUGhLQnc2b2ZDQU4wcW52VTBkSjRTcTVmdWppZHVaU3dOTDdHamliR2xaMndFcmx3QjdYSVk0eVRsM3QtQVdyd2NIQjdYeGFZeFRNOXJB?oc=5",
+    "source": "google-news-en",
+    "timestamp": "2026-12-17T13:24:00.000Z",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "venezuela",
+    "name": "Venezuela Intelligence Dashboard",
+    "shortName": "Venezuela"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "event (venezuela, 2026-12-17): Maduro due in US court to argue for immunity from US charges"
+   ],
+   "sentOn20261215": false,
+   "expect": "withhold",
+   "addedOn": "2026-12-19",
+   "liveReason": "light-scan alert withheld: reaction without a hard event (urges)"
+  },
+  {
+   "timestamp": "2026-12-17T20:16:16.735Z",
+   "candidate": {
+    "title": "Saudi economy reckons with impact of war as Houthis attack landmark towers reut.rs/4kmGqxe",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4vbo73fat2o",
+    "source": "bsky:reuters.com",
+    "timestamp": "2026-12-17T20:05:05.000Z",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "saudi-arabia",
+    "name": "Saudi Arabia: Kingdom & Power",
+    "shortName": "Saudi Arabia"
+   },
+   "sources": 2,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "withhold",
+   "addedOn": "2026-12-19",
+   "liveReason": "light-scan alert withheld: no hard event (no event word beyond the tracker's own name, no figure) and 2 independent source(s), 3 needed"
+  },
+  {
+   "timestamp": "2026-12-17T23:46:16.001Z",
+   "candidate": {
+    "title": "Romania prevented multiple Russian-linked sabotage attacks, defence ministry says reut.rs/4jXP5F8",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4vnxotier2o",
+    "source": "bsky:reuters.com",
+    "timestamp": "2026-12-17T23:45:08.000Z",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "nato-airspace-incursions",
+    "name": "NATO Airspace Incursions Tracker",
+    "shortName": "NATO Airspace Incursions"
+   },
+   "sources": 1,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "withhold",
+   "addedOn": "2026-12-19",
+   "liveReason": "light-scan alert withheld: no hard event (no event word beyond the tracker's own name, no figure) and 1 independent source(s), 3 needed"
+  },
+  {
+   "timestamp": "2026-12-18T00:46:06.999Z",
+   "candidate": {
+    "title": "Argentine court eases house arrest restrictions on ex-President Kirchner reut.rs/49wa1hC",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4vrd3slq62o",
+    "source": "bsky:reuters.com",
+    "timestamp": "2026-12-18T00:45:12.000Z",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "argentina",
+    "name": "Argentina: 490 Years of History",
+    "shortName": "Argentina"
+   },
+   "sources": 1,
+   "becameEvent": false,
+   "evidence": [],
+   "sentOn20261215": false,
+   "expect": "withhold",
+   "addedOn": "2026-12-19",
+   "liveReason": "light-scan alert withheld: no hard event (no event word beyond the tracker's own name, no figure) and 1 independent source(s), 3 needed"
+  },
+  {
+   "timestamp": "2026-12-18T05:00:55.910Z",
+   "candidate": {
+    "title": "Havana says it has updated plans for possible air strikes as Cuban lawmakers warn against US military intervention.",
+    "url": "https://bsky.app/profile/aljazeera.com/post/3n4w7ktsysg2j",
+    "source": "bsky:aljazeera.com",
+    "timestamp": "2026-12-18T05:00:04.960Z",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "cuba-crises",
+    "name": "Cuba Crises Tracker",
+    "shortName": "Cuba"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "event (cuba-crises, 2026-12-18): Havana says it updated plans for possible air strikes; lawmakers warn against US military intervention"
+   ],
+   "sentOn20261215": false,
+   "expect": "withhold",
+   "addedOn": "2026-12-19",
+   "liveReason": "light-scan alert withheld: statement or meeting without a hard event (plans)"
+  },
+  {
+   "timestamp": "2026-12-19T00:46:07.035Z",
+   "candidate": {
+    "title": "Trump threatens to pull troops from South Korea unless Seoul pays more reut.rs/49y9D28",
+    "url": "https://bsky.app/profile/reuters.com/post/3n4ybrzgu6u2q",
+    "source": "bsky:reuters.com",
+    "timestamp": "2026-12-19T00:45:12.000Z",
+    "feedOrigin": "bluesky"
+   },
+   "tracker": {
+    "slug": "south-korea",
+    "name": "Korea History Tracker",
+    "shortName": "Korea"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "event (south-korea, 2026-12-18): Trump threatens to pull US troops from South Korea unless a trade deal is reached"
+   ],
+   "sentOn20261215": false,
+   "expect": "withhold",
+   "addedOn": "2026-12-19",
+   "liveReason": "light-scan alert withheld: reaction without a hard event (threatens)"
+  },
+  {
+   "timestamp": "2026-12-19T15:16:02.734Z",
+   "candidate": {
+    "title": "Trump says he’ll meet with Kim Jong Un ‘sometime next year,’ threatens to pull troops from South Korea - NBC News",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQM2xGb0l4eGliOWFJYnBqNkdFYjRUQlJ3cl9Dd0tZbl9FZHIybm9VZ2d4V0ZMQmtyQjNTRFZzVmMwSW5IWWJoOWU0VDVBbXhKbktVQVJPQmVsMnhxaFU0ckxZZXlpYTJ0Q2RDVE9kc2p1VnZKY0F0R2E4T3NUSUhOeloyRjNHRE1tNWpEZGtURERLek9pWG9NbmkwNVE2ejByZERVX3VzTlc2NWhXelJsenUxRFRRRU9DaHdQeTU0TTc?oc=5",
+    "source": "google-news-en",
+    "timestamp": "2026-12-19T09:33:27.000Z",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "north-korea",
+    "name": "North Korea / DPRK Tracker",
+    "shortName": "North Korea"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "event (north-korea, 2026-12-19): Trump says meeting with Kim Jong-un will be scheduled next year"
+   ],
+   "sentOn20261215": false,
+   "expect": "withhold",
+   "addedOn": "2026-12-19",
+   "liveReason": "light-scan alert withheld: reaction without a hard event (threatens)"
+  },
+  {
+   "timestamp": "2026-12-18T08:31:00.786Z",
+   "candidate": {
+    "title": "Russia’s Kerch Bridge Reportedly Struck by Ukraine’s Neptune Missiles Overnight - Kyiv Post",
+    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE8xRHJjQk4wRVZsMlhHcW92TENKSzc0SjB2NGlvNmZPQzRJeWVZdkdJN0NzN2NTVWs2NzhjVHd1TUtLM01mRXpuVUxUOA?oc=5",
+    "source": "google-news-en",
+    "timestamp": "2026-12-18T07:40:46.000Z",
+    "feedOrigin": "rss"
+   },
+   "tracker": {
+    "slug": "ukraine",
+    "name": "Ukraine History Tracker",
+    "shortName": "Ukraine"
+   },
+   "sources": 1,
+   "becameEvent": true,
+   "evidence": [
+    "event (ukraine, 2026-12-18): Ukraine strikes Kerch bridge linking annexed Crimea to Russia, Moscow-installed official confirms"
+   ],
+   "sentOn20261215": false,
+   "expect": "post",
+   "addedOn": "2026-12-19",
+   "liveReason": "light-scan alert withheld: Kyiv Post is tier 4 with 1 independent source(s)"
   }
  ]
 }
