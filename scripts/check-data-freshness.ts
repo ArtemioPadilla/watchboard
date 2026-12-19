@@ -16,13 +16,31 @@
  *
  * None of those raised an alert at the time. All of them stopped the data.
  *
- * Exit codes: 0 healthy, 1 stale (alert), 2 usage/read error.
+ * The KPI signal heals itself (#544, self-healing round 2026-12-19): the KPI
+ * rotation (kpi-refresh.yml) re-verifies stale KPIs every day and grows when
+ * the trend lags. So a stale share over the threshold alerts only when the
+ * healing fails (scripts/kpi-refresh-trend.ts decideKpiAlarm): the share rose
+ * or stayed flat for 3 days, the rotation updated nothing twice or stopped
+ * running, or the projection slipped past 45 days. While it falls fast
+ * enough the run is green and says so in the summary. Every run appends a
+ * point to public/_metrics/freshness.json (the workflow commits it).
+ *
+ * Usage:
+ *   npx tsx scripts/check-data-freshness.ts [--series f] [--rotation f] [--alert-out f] [--no-write] [--now ISO] [--root dir]
+ *   npx tsx scripts/check-data-freshness.ts weekly-line [--series f]   (the Monday ops line, Spanish)
+ *
+ * Exit codes: 0 healthy or healing, 1 alert due (stale trackers, or the KPI
+ * healing failed), 2 usage/read error.
  */
 
-import { readFileSync, readdirSync, existsSync, appendFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, appendFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isStaleKpi, kpiAgeDays, KPI_STALE_DAYS } from '../src/lib/kpi-freshness';
+import {
+  SERIES_PATH, computeTrend, decideKpiAlarm, makePoint, readSeries, trendLine, upsertPoint, weeklyLine,
+  type AdaptiveRecord, type FreshnessSeries, type KpiAlarmDecision, type KpiTrend, type RotationRun,
+} from './kpi-refresh-trend';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -79,6 +97,11 @@ export interface KpiFreshness {
   /** KPIs on active live trackers, day counters excluded. */
   liveCount: number;
   stale: StaleKpi[];
+  /**
+   * Age in days of every live KPI that is not stale, for the pace and the
+   * projection in scripts/kpi-refresh-trend.ts.
+   */
+  freshAges?: number[];
 }
 
 /**
@@ -110,6 +133,8 @@ export interface TrackerFreshness {
 export interface FreshnessReport {
   healthy: boolean;
   reasons: string[];
+  /** The KPI reason, when the stale share is at or over the threshold (also in `reasons`). */
+  kpiReason?: string;
   activeCount: number;
   staleCount: number;
   freshest: TrackerFreshness | null;
@@ -126,6 +151,7 @@ export interface FreshnessReport {
 export function collectStaleKpis(now: Date, root: string = ROOT): KpiFreshness {
   const trackersDir = join(root, 'trackers');
   const stale: StaleKpi[] = [];
+  const freshAges: number[] = [];
   let liveCount = 0;
 
   for (const slug of readdirSync(trackersDir)) {
@@ -152,7 +178,10 @@ export function collectStaleKpis(now: Date, root: string = ROOT): KpiFreshness {
       if (!k || typeof k !== 'object' || k.dayCounter) continue;
       liveCount++;
       const dates = { lastUpdated: typeof k.lastUpdated === 'string' ? k.lastUpdated : undefined };
-      if (!isStaleKpi(dates, now)) continue;
+      if (!isStaleKpi(dates, now)) {
+        freshAges.push(kpiAgeDays(dates, now) ?? 0);
+        continue;
+      }
       stale.push({
         slug,
         id: String(k.id ?? '?'),
@@ -165,7 +194,7 @@ export function collectStaleKpis(now: Date, root: string = ROOT): KpiFreshness {
 
   // Undated first (they are the least trustworthy), then oldest first.
   stale.sort((a, b) => (b.ageDays ?? Infinity) - (a.ageDays ?? Infinity) || a.slug.localeCompare(b.slug));
-  return { liveCount, stale };
+  return { liveCount, stale, freshAges };
 }
 
 export function collectFreshness(now: Date, root: string = ROOT): TrackerFreshness[] {
@@ -271,21 +300,23 @@ export function evaluate(trackers: TrackerFreshness[], kpis?: KpiFreshness): Fre
     }
   }
 
+  let kpiReason: string | undefined;
   // Tertiary signal: the figures in the hero strip. A tracker whose events
   // move while its KPIs sit unchanged for months looks fresh to the checks
   // above and is not.
   if (kpis && kpis.liveCount > 0) {
     const ratio = kpis.stale.length / kpis.liveCount;
     if (kpis.stale.length > 0 && ratio >= KPI_STALE_RATIO) {
-      reasons.push(
+      kpiReason =
         `${kpis.stale.length}/${kpis.liveCount} KPIs on live trackers (${Math.round(ratio * 100)}%) ` +
-          `were last verified more than ${KPI_STALE_DAYS}d ago or carry no date (${splitText(kpis)}).`,
-      );
+        `were last verified more than ${KPI_STALE_DAYS}d ago or carry no date (${splitText(kpis)}).`;
+      reasons.push(kpiReason);
     }
   }
 
   return {
     kpis,
+    kpiReason,
     healthy: reasons.length === 0,
     reasons,
     activeCount: trackers.length,
@@ -296,10 +327,118 @@ export function evaluate(trackers: TrackerFreshness[], kpis?: KpiFreshness): Fre
   };
 }
 
+// ── KPI self-heal (#544) ──
+
+export interface RotationState {
+  runs: RotationRun[];
+  adaptive: AdaptiveRecord | null;
+  /** KPIs each tracker's last attempt could not find. */
+  notFound: Record<string, string[]>;
+}
+
+/** public/_metrics/kpi-refresh.json, written by kpi-refresh.yml; empty when missing. */
+export function readRotation(path: string): RotationState {
+  try {
+    const s = JSON.parse(readFileSync(path, 'utf8'));
+    const notFound: Record<string, string[]> = {};
+    for (const [slug, t] of Object.entries((s?.trackers ?? {}) as Record<string, { notFound?: unknown }>)) {
+      if (Array.isArray(t?.notFound) && t.notFound.length) notFound[slug] = t.notFound.map(String);
+    }
+    return { runs: Array.isArray(s?.runs) ? s.runs : [], adaptive: s?.adaptive ?? null, notFound };
+  } catch {
+    return { runs: [], adaptive: null, notFound: {} };
+  }
+}
+
+/** "12-19 21/77 (10 changed, 11 verified)" for the last `n` runs, newest first. */
+export function describeRuns(runs: RotationRun[], n = 3): string {
+  const last = [...runs].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, n);
+  if (!last.length) return 'no run recorded';
+  return last
+    .map((r) => `${r.at.slice(5, 10)}: ${r.changed + r.verified} of ${r.checked} KPIs on ${r.trackers} trackers (${r.changed} changed, ${r.verified} verified)`)
+    .join(' · ');
+}
+
+/** What the rotation did and what it could not do, for the alert. */
+export function selfHealLines(trend: KpiTrend, rotation: RotationState): string[] {
+  const a = rotation.adaptive;
+  const lines = [
+    `Self-heal so far: the KPI rotation runs ${a ? `${a.count} trackers a day (${a.reason})` : 'at its default size (no adaptive decision recorded yet)'}.`,
+    `Last rotation runs: ${describeRuns(rotation.runs)}.`,
+  ];
+  const nf = Object.entries(rotation.notFound).sort((x, y) => y[1].length - x[1].length || x[0].localeCompare(y[0]));
+  const total = nf.reduce((n, [, ids]) => n + ids.length, 0);
+  const cant: string[] = [];
+  if (total) {
+    cant.push(
+      `${total} KPIs the rotation looked for and could not confirm, on ${nf.length} trackers ` +
+        `(${nf.slice(0, 5).map(([slug, ids]) => `${slug} ${ids.length}`).join(', ')}${nf.length > 5 ? ', …' : ''})`,
+    );
+  }
+  if (a && a.count >= 20) cant.push('the rotation is at its cap of 20 trackers a day');
+  if (!trend.belowThreshold) cant.push(`the pace needed is ${trend.neededPerDay} KPIs/day against ${trend.reVerifiedPerDay} now`);
+  if (cant.length) lines.push(`Not fixed by itself: ${cant.join('; ')}.`);
+  return lines;
+}
+
+export interface FreshnessVerdict {
+  /** The job should be red: stale trackers, or the KPI healing failed. */
+  alertDue: boolean;
+  /** Send the ops alert and the issue comment now (at most once a day for the KPI part). */
+  notify: boolean;
+  /** Nothing is wrong and the KPI share is under the threshold: close the freshness issue. */
+  closeIssue: boolean;
+  /** Reasons other than the KPI share (tracker staleness). */
+  otherReasons: string[];
+  kpiFailing: boolean;
+}
+
+export function verdict(report: FreshnessReport, decision: KpiAlarmDecision): FreshnessVerdict {
+  const otherReasons = report.reasons.filter((r) => r !== report.kpiReason);
+  const kpiFailing = !!report.kpiReason && decision.state === 'failing';
+  return {
+    alertDue: otherReasons.length > 0 || kpiFailing,
+    notify: otherReasons.length > 0 || (kpiFailing && decision.notify),
+    closeIssue: otherReasons.length === 0 && !report.kpiReason && decision.recovered,
+    otherReasons,
+    kpiFailing,
+  };
+}
+
+/** The ops alert / issue comment body (plain text, no run URL: ops-alert.sh adds it). */
+export function renderAlert(report: FreshnessReport, v: FreshnessVerdict, trend: KpiTrend, decision: KpiAlarmDecision, rotation: RotationState): string {
+  const lines: string[] = [];
+  if (v.otherReasons.length) {
+    lines.push('📉 Watchboard data is stale', '', ...v.otherReasons.map((r) => `- ${r}`), '');
+    lines.push(`Freshest: ${report.freshest ? `${report.freshest.slug} (${report.freshest.daysSince}d ago)` : 'none'}`);
+    lines.push(`Stale trackers: ${report.staleCount}/${report.activeCount}`);
+  }
+  if (v.kpiFailing) {
+    if (lines.length) lines.push('');
+    lines.push('📉 Stale KPIs are not healing by themselves', '', ...decision.reasons.map((r) => `- ${r}`), '');
+    lines.push(`Now: ${trendLine(trend)}.`, ...selfHealLines(trend, rotation));
+  } else if (report.kpiReason) {
+    lines.push('', `KPIs (healing, no alert): ${trendLine(trend)}.`);
+  }
+  return lines.join('\n').trim() + '\n';
+}
+
 function main(): void {
+  const args = process.argv.slice(2);
+  const arg = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
+  // --root: another checkout (tests); the default is this repo.
+  const root = arg('--root') ?? ROOT;
+  const seriesPath = arg('--series') ?? join(root, SERIES_PATH);
+
+  if (args[0] === 'weekly-line') {
+    console.log(weeklyLine(readSeries(seriesPath, KPI_STALE_RATIO), arg('--now') ? new Date(arg('--now')!) : new Date()));
+    return;
+  }
+
+  const now = arg('--now') ? new Date(arg('--now')!) : new Date();
   let trackers: TrackerFreshness[];
   try {
-    trackers = collectFreshness(new Date());
+    trackers = collectFreshness(now, root);
   } catch (err) {
     console.error('[freshness] Could not read trackers:', (err as Error).message);
     process.exit(2);
@@ -307,7 +446,7 @@ function main(): void {
 
   let kpis: KpiFreshness | undefined;
   try {
-    kpis = collectStaleKpis(new Date());
+    kpis = collectStaleKpis(now, root);
   } catch (err) {
     console.error('[freshness] Could not read KPIs:', (err as Error).message);
     process.exit(2);
@@ -338,8 +477,45 @@ function main(): void {
       `[freshness]   stale KPI ${k.slug}/${k.id} — ${k.ageDays === null ? 'undated' : `${k.ageDays}d`} — ${k.label}`,
     );
   }
+
+  // The trend, and whether the self-heal is keeping up.
+  const rotation = readRotation(arg('--rotation') ?? join(root, 'public', '_metrics', 'kpi-refresh.json'));
+  const series: FreshnessSeries = readSeries(seriesPath, KPI_STALE_RATIO);
+  const profile = { live: kpis.liveCount, stale: kpis.stale.length, freshAges: kpis.freshAges ?? [] };
+  const trend = computeTrend(series.points, profile, rotation.runs, now, KPI_STALE_RATIO);
+  const decision = decideKpiAlarm({ trend, runs: rotation.runs, now, lastAlertDate: series.alarm.lastAlertDate });
+  const v = verdict(report, decision);
+  const today = now.toISOString().slice(0, 10);
+  const next: FreshnessSeries = {
+    ...series,
+    updatedAt: now.toISOString(),
+    points: upsertPoint(
+      series.points,
+      makePoint(now, kpis.liveCount, kpis.stale.length, splitStaleKpis(kpis).undated, profile.freshAges.filter((a) => a < 7).length),
+    ),
+    trend,
+    alarm: {
+      state: decision.state,
+      lastAlertDate: v.kpiFailing && v.notify ? today : series.alarm.lastAlertDate,
+      recoveredAt: decision.recovered && series.alarm.state !== 'ok' ? now.toISOString() : series.alarm.recoveredAt,
+    },
+  };
+  if (!args.includes('--no-write')) {
+    mkdirSync(dirname(seriesPath), { recursive: true });
+    writeFileSync(seriesPath, JSON.stringify(next, null, 2) + '\n');
+  }
+  console.log(`[freshness] KPI trend: ${trendLine(trend)}`);
+  console.log(`[freshness] KPI self-heal: ${decision.state}${decision.reasons.length ? ` — ${decision.reasons.join('; ')}` : ''}`);
+
+  const alertText = renderAlert(report, v, trend, decision, rotation);
+  const alertOut = arg('--alert-out');
+  if (alertOut) {
+    mkdirSync(dirname(alertOut), { recursive: true });
+    writeFileSync(alertOut, alertText);
+  }
+
   if (process.env.GITHUB_STEP_SUMMARY) {
-    appendFileSync(process.env.GITHUB_STEP_SUMMARY, renderKpiSummary(kpis));
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, renderTrendSummary(trend, decision, rotation) + renderKpiSummary(kpis));
   }
 
   if (process.env.GITHUB_OUTPUT) {
@@ -353,20 +529,44 @@ function main(): void {
         `kpi_stale_count=${kpis.stale.length}\n` +
         `kpi_undated_count=${splitStaleKpis(kpis).undated}\n` +
         `kpi_old_count=${splitStaleKpis(kpis).old}\n` +
-        `kpi_live_count=${kpis.liveCount}\n`,
+        `kpi_live_count=${kpis.liveCount}\n` +
+        `kpi_state=${decision.state}\n` +
+        `trend_line=${trendLine(trend)}\n` +
+        `alert_due=${v.alertDue}\n` +
+        `notify=${v.notify}\n` +
+        `close_issue=${v.closeIssue}\n`,
     );
   }
 
   // exitCode, not process.exit(): the stale-KPI list runs to a thousand
   // lines, and exiting with a piped stdout still buffered cut it in half.
-  if (report.healthy) {
-    console.log('[freshness] OK — data is moving');
+  if (!v.alertDue) {
+    console.log(report.healthy
+      ? '[freshness] OK — data is moving'
+      : `[freshness] OK — KPIs ${decision.state}: ${trendLine(trend)} (no alert while the share falls fast enough)`);
     process.exitCode = 0;
     return;
   }
 
-  for (const r of report.reasons) console.error(`[freshness] STALE: ${r}`);
+  for (const r of v.otherReasons) console.error(`[freshness] STALE: ${r}`);
+  if (v.kpiFailing) for (const r of decision.reasons) console.error(`[freshness] KPIs NOT HEALING: ${r}`);
   process.exitCode = 1;
+}
+
+/** The self-heal section of the step summary. */
+export function renderTrendSummary(trend: KpiTrend, decision: KpiAlarmDecision, rotation: RotationState): string {
+  const fmt = (x: number | null) => (x === null ? '—' : `${x > 0 ? '+' : ''}${Math.round(x * 1000) / 10} pts`);
+  const lines = [
+    '### KPI self-heal',
+    '',
+    `- Now: ${trendLine(trend)}`,
+    `- Change: ${fmt(trend.change3d)} in 3 days, ${fmt(trend.change7d)} in 7 days`,
+    `- Alarm state: **${decision.state}**${decision.reasons.length ? ` — ${decision.reasons.join('; ')}` : ''}`,
+    `- Rotation: ${rotation.adaptive ? `${rotation.adaptive.count} trackers/run — ${rotation.adaptive.reason}` : 'default size, no adaptive decision recorded yet'}`,
+    `- Last runs: ${describeRuns(rotation.runs)}`,
+    '',
+  ];
+  return lines.join('\n') + '\n';
 }
 
 /** Per-tracker table of stale live KPIs for the step summary, worst first. */
