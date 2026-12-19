@@ -161,4 +161,17 @@ describe('applyDecision + pendingTypes (idempotency)', () => {
     expect(again.audit.decisions.filter((d) => d.raw === 'milestone')).toHaveLength(1);
     expect(again.audit.lowConfidence).toEqual([]);
   });
+
+  it('asks about provisional aliases (normalize-new-data.ts) until the audit decides them', () => {
+    let v = vocab({ 'by hand': 'legal.judicial', archaeology: 'other' });
+    let audit = emptyAudit();
+    const corpus = new Map(['by hand', 'archaeology'].map((k) => [k, stats(k)]));
+    const provisional = new Set(['archaeology']);
+    expect(pendingTypes(corpus, v, audit)).toEqual([]);
+    expect(pendingTypes(corpus, v, audit, false, provisional).map((s) => s.key)).toEqual(['archaeology']);
+    const d = decide(stats('archaeology'), answer('legal.judicial', 0.8, { 'legal.judicial': 0.8, other: 0.2 }), v, 'm', NOW);
+    ({ vocab: v, audit } = applyDecision(v, audit, d));
+    expect(v.aliases.archaeology).toBe('legal.judicial');
+    expect(pendingTypes(corpus, v, audit, false, provisional)).toEqual([]);
+  });
 });

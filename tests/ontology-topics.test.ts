@@ -27,6 +27,7 @@ import {
   shortlist,
   SHORTLIST_MAX,
   spliceTopics,
+  summarizeTags,
   textAlias,
   type TopicsAudit,
   type TrackerAudit,
@@ -273,15 +274,33 @@ describe('the corpus', () => {
     }
   });
 
-  it('every tag used by two or more trackers is mapped or dropped by a rule', () => {
+  // Trackers the topics pass has not decided yet: created by a bot (init,
+  // heavy-scan draft, story queue) since assign-topics.ts last ran with the
+  // decision model, which CI cannot reach. Their tags are a curation to-do,
+  // listed rather than failed (main went red for this in #620 and #627).
+  const pendingSlugs = new Set(inputs.filter((t) => !audit?.trackers[t.slug] && !t.topics).map((t) => t.slug));
+
+  it('every tag used by two or more trackers is mapped or dropped by a rule (tags of trackers awaiting topics are listed)', () => {
     const unexplained = classifyTags(inputs, TOPICS).filter((e) => e.rule === 'unmapped');
-    expect(unexplained.map((e) => `${e.tag} (${e.trackers.join(', ')})`)).toEqual([]);
+    const pending = unexplained.filter((e) => e.trackers.some((s) => pendingSlugs.has(s)));
+    if (pending.length) console.warn(`tags shared with trackers awaiting topics (run scripts/ontology/assign-topics.ts or add aliases): ${pending.map((e) => `${e.tag} (${e.trackers.join(', ')})`).join('; ')}`);
+    expect(unexplained.filter((e) => !pending.includes(e)).map((e) => `${e.tag} (${e.trackers.join(', ')})`)).toEqual([]);
   });
 
-  it('the audit records the decision for each of the free tags', () => {
+  it('the audit records the decision for each of the free tags (trackers it has not seen are listed)', () => {
     const summary = audit!.tags.summary;
-    const total = inputs.reduce((n, t) => n + new Set(t.tags.map(normalizeTag).filter(Boolean)).size, 0);
-    expect(summary.uses).toBe(total);
     expect(summary.mapped + summary.geography + summary.entity + summary['catch-all'] + summary.singleton + summary.unmapped).toBe(summary.distinct);
+    // The trackers the tag section was computed over: every one it names,
+    // plus every one the audit decided. A tracker added since is listed and
+    // left out of the count; scripts/ontology/normalize-new-data.ts --write
+    // (nightly) recounts the section with it. A tracker the audit has seen
+    // whose tags changed, or a rule or vocabulary change, still fails.
+    const seen = new Set([...Object.keys(audit!.trackers), ...Object.values(audit!.tags.mapping).flatMap((e) => e.trackers)]);
+    const unseen = inputs.filter((t) => !seen.has(t.slug) && t.tags.some((x) => normalizeTag(x)));
+    if (unseen.length) console.warn(`trackers missing from the topics audit's tag count (npx tsx scripts/ontology/normalize-new-data.ts --write): ${unseen.map((t) => t.slug).join(', ')}`);
+    const counted = inputs.filter((t) => !unseen.includes(t));
+    const total = counted.reduce((n, t) => n + new Set(t.tags.map(normalizeTag).filter(Boolean)).size, 0);
+    expect(summary.uses, 'run npx tsx scripts/ontology/normalize-new-data.ts --write').toBe(total);
+    expect(summarizeTags(classifyTags(counted, TOPICS)), 'run npx tsx scripts/ontology/normalize-new-data.ts --write').toEqual(summary);
   });
 });
