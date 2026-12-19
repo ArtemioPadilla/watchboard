@@ -14,7 +14,7 @@
  * its PNG is then re-encoded as a palette PNG with sharp (already a direct
  * dependency), same 1200×630, same .png route and content type. resvg's
  * truecolour PNG of a tracker card (satellite photo behind the text) is
- * 0.8–1.0 MB; the 256-colour version is ~190 KB and an event card goes from
+ * 0.8–1.0 MB; the 256-colour version is ~250 KB and an event card goes from
  * ~44 to ~13 KB. In December 2026 those cards were a sixth of the Pages
  * artifact that is capped at 1 GB. If sharp cannot load or fails on an
  * image, the resvg PNG is sent unchanged: a heavier card, never a missing one.
@@ -31,8 +31,14 @@ if (typeof process.send !== 'function') {
   process.exit(2);
 }
 
-/** Palette PNG settings: quality 80 keeps text and gradients clean at 1200×630 (checked by eye). */
-const PALETTE_PNG = { palette: true, quality: 80, effort: 7, compressionLevel: 9 };
+/**
+ * Palette PNG settings. Quality 95 lets libimagequant use the full 256
+ * colours on a tracker card's photo: at 80 it settled on ~90 and the earth
+ * texture and the dark fade posterized into visible bands (round-2 audit,
+ * 2026-12-19). About +60 KB per tracker card (~250 KB instead of ~190 KB);
+ * text-only event cards stay small either way.
+ */
+const PALETTE_PNG = { palette: true, quality: 95, effort: 7, compressionLevel: 9 };
 
 let sharpPromise;
 function loadSharp() {

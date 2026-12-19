@@ -199,14 +199,16 @@ function buildCardMarkup(
     ),
   );
 
-  // Gradient transition zone (504-696px) — simulated with multiple strips
-  // satori does not support CSS gradients, so we use 4 strips with decreasing opacity
-  const gradientStrips = [
-    { left: 504, width: 48, opacity: 0.88 },
-    { left: 552, width: 48, opacity: 0.76 },
-    { left: 600, width: 48, opacity: 0.6 },
-    { left: 648, width: 48, opacity: 0.45 },
-  ];
+  // Gradient transition zone (504-744px) — simulated with strips, since
+  // satori does not support CSS gradients. 30 strips of 8 px fading from 0.92
+  // to 0: the four 48 px steps used before showed as bands, more so once the
+  // card became a palette PNG (og-render-worker.mjs).
+  const GRADIENT_STRIPS = 30;
+  const gradientStrips = Array.from({ length: GRADIENT_STRIPS }, (_, i) => ({
+    left: 504 + i * 8,
+    width: 8,
+    opacity: Number((0.92 * (1 - i / GRADIENT_STRIPS)).toFixed(3)),
+  }));
   for (const strip of gradientStrips) {
     children.push(
       el(
