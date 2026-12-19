@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { alertText, appendAudit, cadencePass, capFrom, cmdCadence, promptContext, type LoadedTracker } from './pulse-node';
+import { alertText, appendAudit, cadencePass, capFrom, cmdCadence, promptContext, recentPulls, type LoadedTracker } from './pulse-node';
 import { PULSE_MAX_PER_NIGHT_DEFAULT, type CadenceFile, type PulseDecision } from './pulse';
 
 const NOW = new Date('2026-12-18T15:00:00Z');
@@ -166,5 +166,27 @@ describe('audit, alert and cap', () => {
     expect(capFrom('3')).toBe(3);
     expect(capFrom('lots', (m) => warn.push(m))).toBe(PULSE_MAX_PER_NIGHT_DEFAULT);
     expect(warn[0]).toMatch(/::warning::/);
+  });
+});
+
+describe('recentPulls (bounds the cooldown waiver)', () => {
+  it('counts the nights of the cooldown window on which the pulse pulled a tracker and it ran', () => {
+    const now = new Date('2026-12-20T14:00:00Z');
+    const night = (at: string, ran: string[], contextOnly = false) =>
+      ({ at, ran, due: ran, entries: [], windowDays: 3, cap: 8, thresholds: { due: 8, shrink: 4, cooldownDays: 7 }, scheduled: 0, ...(contextOnly ? { contextOnly } : {}) });
+    const audit = {
+      version: 1 as const,
+      nights: [
+        night('2026-12-19T14:00:00Z', ['israel', 'mexico']),
+        night('2026-12-18T14:00:00Z', ['israel']),
+        night('2026-12-18T20:00:00Z', ['japan'], true),
+        night('2026-12-10T14:00:00Z', ['israel']),
+      ],
+    };
+    const m = recentPulls(audit, now);
+    expect(m.get('israel')).toBe(2);
+    expect(m.get('mexico')).toBe(1);
+    expect(m.has('japan')).toBe(false);
+    expect(recentPulls(null, now).size).toBe(0);
   });
 });

@@ -695,7 +695,8 @@ jobs:
               that materially changes the story; false (or remove it) once activity is
               back to the tracker's baseline. Routine daily updates are not breaking.
             - Rewrite heroHeadline/heroSubtitle only if a new event this run changes the
-              story, and then set "provenance": { "method": "llm", "model": "claude",
+              story or the HERO line above says the hero is behind (live and historical
+              trackers alike), and then set "provenance": { "method": "llm", "model": "claude",
               "generatedAt": "${{ steps.ctx.outputs.now }}", "pipeline": "update-data" } on meta.json.
             - Do NOT touch lastUpdated, dayCount or dateline: the workflow sets lastUpdated
               when data changed, and the site computes dayCount and dateline.

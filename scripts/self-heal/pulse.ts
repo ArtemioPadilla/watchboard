@@ -52,6 +52,18 @@ export const PULSE_WINDOW_DAYS = 3;
 /** A tracker visited (nightly or heavy scan) this recently is not pulled again. */
 export const PULSE_COOLDOWN_DAYS = 7;
 export const PULSE_DUE_SCORE = 8;
+/**
+ * A run that recorded none of the events that pull a tracker does not hold it
+ * in the cooldown (round-2 audit, 2026-12-19: a manual run of `israel` added
+ * two archaeology finds, nothing about the government that fell, and the
+ * cooldown then kept it out for 7 days). Waived at most this many times per
+ * cooldown window (counted as nights the pulse pulled it and it ran), and
+ * never for a run less than PULSE_MISS_MIN_DAYS old.
+ */
+export const PULSE_MISS_RETRIES = 1;
+export const PULSE_MISS_MIN_DAYS = 0.5;
+/** Distinctive words two titles must share for one to count as recording the other. */
+export const PULSE_COVER_MIN_SHARED = 2;
 export const PULSE_SHRINK_SCORE = 4;
 /** Default cap; the repo variable PULSE_MAX_PER_NIGHT overrides it (0 turns pulls off). */
 export const PULSE_MAX_PER_NIGHT_DEFAULT = 8;
@@ -171,6 +183,12 @@ export interface PulseSignal {
   counts: { crossEvents: number; lightAlert: number; lightQueued: number; lightAlso: number; lightMentions: number; ownBreaking: number; relatedBreaking: number };
   headlines: PulseHeadline[];
   /**
+   * Events of other trackers that name this one (crossEvent headlines and
+   * prompt context), and how many of them an own event of the tracker
+   * records (PULSE_COVER_MIN_SHARED distinctive words in common).
+   */
+  triggers: { recorded: number; total: number };
+  /**
    * For the prompt: events other trackers filed since the tracker's last run
    * (at most PULSE_CONTEXT_DAYS) that name it, plus the national-politics
    * events of trackers set in the same country; national ones first.
@@ -211,6 +229,7 @@ export function computeSignals(input: SignalInputs): Map<string, PulseSignal> {
         counts: { crossEvents: 0, lightAlert: 0, lightQueued: 0, lightAlso: 0, lightMentions: 0, ownBreaking: 0, relatedBreaking: 0 },
         headlines: [],
         context: [],
+        triggers: { recorded: 0, total: 0 },
       };
       out.set(slug, s);
     }
@@ -378,6 +397,45 @@ export function computeSignals(input: SignalInputs): Map<string, PulseSignal> {
       .slice(0, PULSE_CONTEXT_MAX)
       .map((p) => p.h);
   }
+
+  // Did the tracker record what pulls it? Its own events of the context
+  // window against the other trackers' events that name it.
+  const ownTitles = new Map<string, Array<Set<string>>>();
+  for (const ev of input.events) {
+    if (!ev.title || ev.date < contextFrom || ev.date > to) continue;
+    const list = ownTitles.get(ev.slug) ?? [];
+    list.push(titleWords(ev.title));
+    ownTitles.set(ev.slug, list);
+  }
+  for (const s of out.values()) {
+    const own = ownTitles.get(s.slug) ?? [];
+    const skip = new Set(s.slug.split('-'));
+    const seen = new Set<string>();
+    for (const h of [...s.context, ...s.headlines.filter((x) => x.kind === 'crossEvent')]) {
+      if (seen.has(h.title)) continue;
+      seen.add(h.title);
+      s.triggers.total++;
+      const words = [...titleWords(h.title)].filter((w) => !skip.has(w));
+      if (own.some((o) => words.filter((w) => o.has(w)).length >= PULSE_COVER_MIN_SHARED)) s.triggers.recorded++;
+    }
+  }
+  return out;
+}
+
+const TITLE_STOPWORDS = new Set([
+  'about', 'after', 'again', 'against', 'amid', 'among', 'and', 'before', 'between', 'could', 'during', 'first', 'from',
+  'have', 'into', 'more', 'most', 'new', 'news', 'over', 'says', 'said', 'than', 'that', 'their', 'them', 'there', 'these',
+  'they', 'this', 'those', 'under', 'until', 'upon', 'were', 'what', 'when', 'where', 'which', 'while', 'will', 'with',
+  'would', 'year', 'years', 'report', 'reports', 'reported', 'update', 'latest', 'week', 'today',
+]);
+
+/** Distinctive words of a title: lower case, diacritics folded, 4+ letters, no stopwords; plurals folded. */
+export function titleWords(title: string): Set<string> {
+  const out = new Set<string>();
+  for (const raw of title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/)) {
+    if (raw.length < 4 || TITLE_STOPWORDS.has(raw)) continue;
+    out.add(raw.length > 4 && raw.endsWith('s') && !raw.endsWith('ss') ? raw.slice(0, -1) : raw);
+  }
   return out;
 }
 
@@ -448,6 +506,21 @@ export interface DecideInput {
   now: Date;
   cap?: number;
   windowDays?: number;
+  /**
+   * Nights in the last PULSE_COOLDOWN_DAYS on which the pulse pulled each
+   * tracker and it ran (public/_metrics/pulse.json); bounds the cooldown
+   * waiver (PULSE_MISS_RETRIES).
+   */
+  recentPulls?: ReadonlyMap<string, number>;
+}
+
+/**
+ * The cooldown does not hold a tracker whose last run recorded none of the
+ * other trackers' events that pull it, unless that run is very recent or
+ * the waiver was already spent this cooldown window.
+ */
+export function missedTriggers(s: Pick<PulseSignal, 'triggers'>, daysSinceRun: number, pulls: number): boolean {
+  return s.triggers.total > 0 && s.triggers.recorded === 0 && daysSinceRun >= PULSE_MISS_MIN_DAYS && pulls <= PULSE_MISS_RETRIES;
 }
 
 export function decidePulse(input: DecideInput): PulseDecision {
@@ -485,7 +558,14 @@ export function decidePulse(input: DecideInput): PulseDecision {
     if (s.score < PULSE_DUE_SCORE) {
       entries.push(base);
     } else if (ds !== null && ds < PULSE_COOLDOWN_DAYS) {
-      entries.push({ ...base, action: 'held', reason: `${base.reason} — last run ${ds.toFixed(1)} d ago (cooldown ${PULSE_COOLDOWN_DAYS} d)` });
+      if (missedTriggers(s, ds, input.recentPulls?.get(t.slug) ?? 0)) {
+        candidates.push({
+          ...base,
+          reason: `${base.reason} — last run ${ds.toFixed(1)} d ago recorded none of the ${s.triggers.total} event(s) naming it (cooldown waived)`,
+        });
+      } else {
+        entries.push({ ...base, action: 'held', reason: `${base.reason} — last run ${ds.toFixed(1)} d ago (cooldown ${PULSE_COOLDOWN_DAYS} d)` });
+      }
     } else {
       candidates.push(base);
     }
