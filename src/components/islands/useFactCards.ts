@@ -3,6 +3,8 @@ import type { MapPoint, MapLine } from '../../lib/schemas';
 import type { FlatEvent } from '../../lib/timeline-utils';
 import { firstThumbnail } from '../../lib/media-utils';
 
+const FACT_CARD_THUMB_WIDTH = 480;
+
 // ────────────────────────────────────────────
 //  Types
 // ────────────────────────────────────────────
@@ -107,7 +109,8 @@ export function buildFactCards(
       ? `${matchingLine.time} UTC`
       : '';
 
-    const thumbnail = firstThumbnail(matchingEvent?.media)?.thumbnail;
+    // The card draws the picture ~240 CSS px wide by 80 high.
+    const thumbnail = firstThumbnail(matchingEvent?.media, { width: FACT_CARD_THUMB_WIDTH })?.thumbnail;
 
     const category = catToCategory(pt.cat);
 

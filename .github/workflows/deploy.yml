@@ -191,6 +191,16 @@ jobs:
           mkdir -p dist/_health
           cp public/_health/status.json dist/_health/status.json
 
+      # Where the weight is, and a warning from 0.85 GB of estimated artifact
+      # (the Pages artifact grew 0.59 → 0.70 GB in one week of Dec 2026;
+      # deploys break at 1 GB). gzip -1 errs high against the upload's deflate.
+      # Never fails the build.
+      - name: Report site size
+        continue-on-error: true
+        run: |
+          ARTIFACT_EST=$(tar -cf - -C dist . | gzip -1 | wc -c)
+          npx tsx scripts/ci/site-size.ts dist --artifact-bytes "$ARTIFACT_EST"
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

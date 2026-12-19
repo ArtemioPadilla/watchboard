@@ -33,7 +33,7 @@ export type ThumbnailProblem =
   | 'same-as-page'
   /** Ends in a document extension: .html, .htm, .shtml, .ece, .pdf, .amp, or /amp. */
   | 'page-extension'
-  /** A host/path that only serves pages: Google News, Wikipedia articles, YouTube watch pages. */
+  /** A host/path that only serves pages: Google News, Wikipedia articles, YouTube watch pages, Al Jazeera articles. */
   | 'page-host';
 
 function parseHttpUrl(raw: string): URL | undefined {
@@ -81,7 +81,10 @@ export function thumbnailProblem(
     host === 'news.google.com' ||
     (/(^|\.)wikipedia\.org$/.test(host) && u.pathname.startsWith('/wiki/')) ||
     (/(^|\.)youtube\.com$/.test(host) && u.pathname.startsWith('/watch')) ||
-    host === 'youtu.be'
+    host === 'youtu.be' ||
+    // Al Jazeera serves pictures only from /wp-content/; /news/, /video/,
+    // /features/… are articles (a /video/ page in an <img> is blocked by ORB).
+    (/^(?:www\.)?aljazeera\.com$/.test(host) && !u.pathname.startsWith('/wp-content/'))
   ) {
     return 'page-host';
   }
@@ -136,46 +139,182 @@ export const SMALL_THUMB_WIDTH = 160;
 
 const PHOTON_HOSTS = /^(?:www\.aljazeera\.com|aje\.news|i[0-3]\.wp\.com)$/i;
 const TOI_HOSTS = /^(?:static\.toiimg\.com|timesofindia\.indiatimes\.com)$/i;
+/** Hosts whose image server reads a plain `?w=N` (keeping the aspect ratio). */
+const W_PARAM_HOSTS = /^(?:www\.billboard\.com|i\.abcnewsfe\.com|newsimg\.koreatimes\.co\.kr)$/i;
+/** Middle East Eye's Drupal style that serves without a token: 448×280 WebP. */
+const MEE_TILE_STYLE = 'landing_tile';
+const MEE_TILE_WIDTH = 448;
+/**
+ * Wikimedia widths we ask for. 330 px is what 1,500 corpus thumbnails already
+ * use (cached at the edge); smaller steps exist but a cold one is rendered on
+ * demand and Wikimedia rate-limits hot-linked thumbnail rendering.
+ */
+const WIKIMEDIA_STEPS = [330, 500, 960, 1280, 1920];
+/** Sites whose Cloudflare `/cdn-cgi/image/` URLs were checked to accept another `w=`. */
+const CDN_CGI_HOSTS = /^(?:image\.starnewskorea\.com|www\.freemalaysiatoday\.com|maritime-executive\.com|www\.gsmaintelligence\.com)$/i;
+/** Largest BBC ichef width we ask for; every multiple of 80 up to it is served. */
+const BBC_STEPS = [160, 240, 320, 480, 640, 800, 976];
+
+function smallestStepAtLeast(steps: readonly number[], w: number): number | undefined {
+  return steps.find((s) => s >= w);
+}
+
+function photon(u: URL, w: number, thumbnail: string): string {
+  const isJetpack = /^i[0-3]\.wp\.com$/i.test(u.hostname);
+  if (!isJetpack && !u.pathname.startsWith('/wp-content/uploads/')) return thumbnail;
+  const named = u.searchParams.get('w') ?? (u.searchParams.get('resize') ?? '').split(',')[0];
+  const current = named ? Number(named) : NaN;
+  if (Number.isFinite(current) && current > 0 && current <= w) return thumbnail;
+  for (const k of ['resize', 'w', 'h', 'fit', 'crop']) u.searchParams.delete(k);
+  u.searchParams.set('w', String(w));
+  return u.toString();
+}
+
+function toi(u: URL, w: number, thumbnail: string): string {
+  if (!u.pathname.includes('/thumb/')) return thumbnail;
+  const m = u.pathname.match(/width-(\d+)(?:,height-(\d+))?/);
+  if (!m) return thumbnail;
+  const curW = Number(m[1]);
+  if (!(curW > w)) return thumbnail;
+  const replacement = m[2]
+    ? `width-${w},height-${Math.max(1, Math.round((Number(m[2]) * w) / curW))}`
+    : `width-${w}`;
+  u.pathname = u.pathname.replace(m[0], replacement);
+  return u.toString();
+}
+
+function wParam(u: URL, w: number, thumbnail: string): string {
+  if (!IMAGE_EXTENSION.test(u.pathname)) return thumbnail;
+  const current = Number(u.searchParams.get('w') ?? NaN);
+  if (Number.isFinite(current) && current > 0 && current <= w) return thumbnail;
+  u.searchParams.delete('h');
+  u.searchParams.set('w', String(w));
+  return u.toString();
+}
+
+/**
+ * Middle East Eye originals are 0.1–10 MB. Its Drupal `landing_tile` style
+ * (448×280, WebP) is served for any public file without an `itok` token:
+ * /sites/default/files/<path>.jpg → /sites/default/files/styles/landing_tile/public/<path>.jpg.webp
+ * An already-styled URL is mapped back to its original path first.
+ */
+function middleEastEye(u: URL, w: number, thumbnail: string): string {
+  if (w > MEE_TILE_WIDTH) return thumbnail;
+  const m = u.pathname.match(/^\/sites\/default\/files\/(?:styles\/([^/]+)\/public\/)?(.+)$/);
+  if (!m) return thumbnail;
+  const [, style, rest] = m;
+  if (style === MEE_TILE_STYLE) return thumbnail;
+  // Files directly under files/ (no YYYY-MM/ or images-story/ folder) have no derivative.
+  if (!rest.includes('/')) return thumbnail;
+  // A derivative's name is the original's plus the derivative extension ("a.jpg.jpg", "a.jpg.webp").
+  let original = rest;
+  if (style) original = original.replace(/(\.(?:jpe?g|png|gif|webp))\.(?:jpe?g|png|webp)$/i, '$1');
+  if (!/\.(?:jpe?g|png)$/i.test(original)) return thumbnail;
+  if (original.startsWith('video_thumbnails/')) return thumbnail;
+  return `https://www.middleeasteye.net/sites/default/files/styles/${MEE_TILE_STYLE}/public/${original}.webp`;
+}
+
+/** NPR Brightspot: an unsigned `dims3` URL takes any `/resize/N/`; a signed `dims4` one is rebuilt as dims3 from the S3 original it wraps. */
+function nprBrightspot(u: URL, w: number, thumbnail: string): string {
+  const resize = `/resize/${w}/quality/85/format/jpeg/`;
+  if (u.pathname.startsWith('/dims3/')) {
+    const m = u.pathname.match(/\/resize\/(\d+)(?:x\d+)?!?\//);
+    if (!m) return thumbnail;
+    if (Number(m[1]) <= w) return thumbnail;
+    const crop = u.pathname.match(/\/crop\/\d+x\d+(?:\+|%2B|\s)\d+(?:\+|%2B|\s)\d+/)?.[0] ?? '';
+    const src = u.searchParams.get('url');
+    if (!src) return thumbnail;
+    return `https://npr.brightspotcdn.com/dims3/default/strip/false${crop.replace(/\s|%2B/g, '+')}${resize}?url=${encodeURIComponent(src)}`;
+  }
+  if (u.pathname.startsWith('/dims4/')) {
+    // ?url=https://npr.brightspotcdn.com/dims3/.../?url=http://npr-brightspot.s3.amazonaws.com/...
+    let src = u.searchParams.get('url') ?? '';
+    for (let i = 0; i < 3; i++) {
+      const inner = parseHttpUrl(src);
+      if (!inner) return thumbnail;
+      if (inner.hostname === 'npr-brightspot.s3.amazonaws.com') break;
+      src = inner.searchParams.get('url') ?? '';
+    }
+    if (!/^https?:\/\/npr-brightspot\.s3\.amazonaws\.com\//.test(src)) return thumbnail;
+    return `https://npr.brightspotcdn.com/dims3/default/strip/false${resize}?url=${encodeURIComponent(src)}`;
+  }
+  return thumbnail;
+}
+
+/** BBC ichef: `/ace/<variant>/<N>/…` and `/news/<N>/<variant>/…` take a width step; branded variants (logo burned in) become the plain one. */
+function bbcIchef(u: URL, w: number, thumbnail: string): string {
+  const step = smallestStepAtLeast(BBC_STEPS, w);
+  if (!step) return thumbnail;
+  let m = u.pathname.match(/^\/ace\/([a-z_]+)\/(\d+)\/(.+)$/);
+  if (m) {
+    if (Number(m[2]) <= step) return thumbnail;
+    u.pathname = `/ace/standard/${step}/${m[3]}`;
+    return u.toString();
+  }
+  m = u.pathname.match(/^\/news\/(\d+)\/([a-z_]+)\/([0-9a-f]{4}\/.+)$/);
+  if (m) {
+    if (Number(m[1]) <= step) return thumbnail;
+    u.pathname = `/news/${step}/cpsprodpb/${m[3]}`;
+    return u.toString();
+  }
+  return thumbnail;
+}
+
+/** Cloudflare image transformations already in the URL (`/cdn-cgi/image/<opts>/…`): change their width. */
+function cdnCgiImage(u: URL, w: number, thumbnail: string): string {
+  const m = u.pathname.match(/^\/cdn-cgi\/image\/([^/]+)\/(.+)$/);
+  if (!m) return thumbnail;
+  const opts = m[1].split(',').filter((o) => !/^(?:w|width|h|height|sharpen)=/.test(o));
+  const cur = m[1].match(/(?:^|,)(?:w|width)=(\d+)/);
+  if (cur && Number(cur[1]) <= w) return thumbnail;
+  u.pathname = `/cdn-cgi/image/${[...opts, `w=${w}`].join(',')}/${m[2]}`;
+  return u.toString();
+}
+
+/** Wikimedia Commons `/thumb/…/NNNpx-name`: the smallest standard step at least `w` wide, when smaller than the one named. */
+function wikimedia(u: URL, w: number, thumbnail: string): string {
+  const m = u.pathname.match(/^(\/wikipedia\/[^/]+\/thumb\/.+\/)(\d+)px-([^/]+)$/);
+  if (!m) return thumbnail;
+  const step = smallestStepAtLeast(WIKIMEDIA_STEPS, w);
+  if (!step || Number(m[2]) <= step) return thumbnail;
+  u.pathname = `${m[1]}${step}px-${m[3]}`;
+  return u.toString();
+}
 
 /**
  * Ask a known image CDN for a smaller rendition. Unknown hosts are returned
  * unchanged, and a URL is never asked for something larger than it already
- * names.
+ * names. Every rule below was checked against the live host (December 2026,
+ * scratch probe): the resized URL answers 200 with an image.
  *
  * - Al Jazeera (www.aljazeera.com, aje.news) and Jetpack (i0–i3.wp.com) run
  *   Photon: `?w=N` scales keeping the aspect ratio; `resize=W,H` is dropped.
  * - Times of India (static.toiimg.com): `width-W,height-H` path segments,
  *   scaled together so the crop keeps its shape.
+ * - Billboard (WordPress VIP), ABC News, Korea Times: `?w=N`.
+ * - Middle East Eye: the 448 px `landing_tile` Drupal style (10 MB → 30 KB).
+ * - NPR Brightspot: `dims3` `/resize/N/`.
+ * - BBC ichef: width path step.
+ * - Cloudflare `/cdn-cgi/image/` URLs on four checked sites (StarNews Korea…): `w=N`.
+ *   Not every zone accepts it (403/301 elsewhere), hence the allowlist.
+ * - Wikimedia `/thumb/` URLs: down to 330 px, never below (see WIKIMEDIA_STEPS).
+ * Guardian (i.guim.co.uk) and Arc resizer URLs are signed: changing them
+ * breaks them, so they are left alone.
  */
 export function sizedThumbnail(thumbnail: string, width: number): string {
   const u = parseHttpUrl(thumbnail);
   if (!u || !Number.isFinite(width) || width <= 0) return thumbnail;
   const w = Math.round(width);
-  const host = u.hostname;
+  const host = u.hostname.toLowerCase();
 
-  if (PHOTON_HOSTS.test(host)) {
-    const isJetpack = /^i[0-3]\.wp\.com$/i.test(host);
-    if (!isJetpack && !u.pathname.startsWith('/wp-content/uploads/')) return thumbnail;
-    const named = u.searchParams.get('w') ?? (u.searchParams.get('resize') ?? '').split(',')[0];
-    const current = named ? Number(named) : NaN;
-    if (Number.isFinite(current) && current > 0 && current <= w) return thumbnail;
-    for (const k of ['resize', 'w', 'h', 'fit', 'crop']) u.searchParams.delete(k);
-    u.searchParams.set('w', String(w));
-    return u.toString();
-  }
-
-  if (TOI_HOSTS.test(host) && u.pathname.includes('/thumb/')) {
-    const m = u.pathname.match(/width-(\d+)(?:,height-(\d+))?/);
-    if (!m) return thumbnail;
-    const curW = Number(m[1]);
-    if (!(curW > w)) return thumbnail;
-    const replacement = m[2]
-      ? `width-${w},height-${Math.max(1, Math.round((Number(m[2]) * w) / curW))}`
-      : `width-${w}`;
-    u.pathname = u.pathname.replace(m[0], replacement);
-    return u.toString();
-  }
-
+  if (PHOTON_HOSTS.test(host)) return photon(u, w, thumbnail);
+  if (TOI_HOSTS.test(host)) return toi(u, w, thumbnail);
+  if (W_PARAM_HOSTS.test(host)) return wParam(u, w, thumbnail);
+  if (host === 'www.middleeasteye.net' || host === 'middleeasteye.net') return middleEastEye(u, w, thumbnail);
+  if (host === 'npr.brightspotcdn.com') return nprBrightspot(u, w, thumbnail);
+  if (host === 'ichef.bbci.co.uk') return bbcIchef(u, w, thumbnail);
+  if (host === 'upload.wikimedia.org') return wikimedia(u, w, thumbnail);
+  if (CDN_CGI_HOSTS.test(host)) return cdnCgiImage(u, w, thumbnail);
   return thumbnail;
 }
 
@@ -192,4 +331,22 @@ export function firstThumbnail<T extends ThumbItem>(
   if (!hit || !opts.width || !hit.thumbnail) return hit;
   const sized = sizedThumbnail(hit.thumbnail, opts.width);
   return sized === hit.thumbnail ? hit : { ...hit, thumbnail: sized };
+}
+
+/** The /videos/ archive row draws its thumbnail 96×64. */
+export const VIDEO_ARCHIVE_THUMB_WIDTH = 240;
+
+/**
+ * A /videos/ archive thumbnail as the page may draw it, or undefined. The
+ * daily log stores a bare URL, so it goes through the same usableMedia()
+ * rule as event media (article pages, .ece, YouTube watch pages are not
+ * pictures), `http:` is asked over https (the page's CSP allows https
+ * images only; the browser would upgrade it anyway), and known CDNs are
+ * asked for the row's size.
+ */
+export function videoArchiveThumbnail(url: string | undefined | null): string | undefined {
+  if (!url) return undefined;
+  const https = url.trim().replace(/^http:\/\//i, 'https://');
+  const [usable] = usableMedia([{ thumbnail: https }]);
+  return usable?.thumbnail ? sizedThumbnail(usable.thumbnail, VIDEO_ARCHIVE_THUMB_WIDTH) : undefined;
 }

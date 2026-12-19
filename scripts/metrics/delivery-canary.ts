@@ -24,7 +24,9 @@
  *               scripts/self-heal/watchdog.ts (evaluateDeployLag): the hourly
  *               self-heal watchdog applies the same one and dispatches the
  *               deploy, so this canary only reports it.
- *   artifact    the last deploy's `github-pages` artifact < 1 GB (Pages limit).
+ *   artifact    the last deploy's `github-pages` artifact < 1 GB (Pages limit);
+ *               `warn` from 0.85 GB. It grew 0.59 → 0.70 GB in one week of
+ *               December 2026: the warning leaves weeks, not hours, to cut.
  *   scheduler   the Worker's external scheduler dispatched light-scan.yml
  *               within SCHEDULER_MAX_AGE_MIN (default 30): GET
  *               https://push.watchboard.dev/health, `dispatch.workflows
@@ -81,6 +83,8 @@ export interface Thresholds {
   telegramMaxAgeH: number;
   deployGraceMin: number;
   artifactMaxBytes: number;
+  /** From here the artifact check warns (does not fail). */
+  artifactWarnBytes: number;
   schedulerMaxAgeMin: number;
 }
 
@@ -89,13 +93,15 @@ export const DEFAULT_THRESHOLDS: Thresholds = {
   telegramMaxAgeH: 24,
   deployGraceMin: 180,
   artifactMaxBytes: 1_000_000_000,
+  artifactWarnBytes: 850_000_000,
   // The Worker dispatches every 15 min; two missed slots is a real stop.
   schedulerMaxAgeMin: 30,
 };
 
 export const SCHEDULER_HEALTH_URL = 'https://push.watchboard.dev/health';
 
-export interface CheckResult { id: CheckId; status: 'ok' | 'fail' | 'unknown'; detail: string }
+/** `warn`: still working, close to a limit — a `::warning::`, never an alert or a red run. */
+export interface CheckResult { id: CheckId; status: 'ok' | 'warn' | 'fail' | 'unknown'; detail: string }
 
 const ageMin = (iso: string | null, now: Date) => {
   const t = iso ? Date.parse(iso) : NaN;
@@ -126,7 +132,8 @@ export function evaluateDelivery(i: DeliveryInputs, now: Date, th: Thresholds = 
     out.push({ id: 'artifact', status: 'unknown', detail: 'Pages artifact size not readable' });
   } else {
     const gb = (i.artifactBytes / 1e9).toFixed(2);
-    out.push({ id: 'artifact', status: i.artifactBytes < th.artifactMaxBytes ? 'ok' : 'fail', detail: `Pages artifact ${gb} GB (limit ${(th.artifactMaxBytes / 1e9).toFixed(0)} GB)` });
+    const status = i.artifactBytes >= th.artifactMaxBytes ? 'fail' : i.artifactBytes >= th.artifactWarnBytes ? 'warn' : 'ok';
+    out.push({ id: 'artifact', status, detail: `Pages artifact ${gb} GB (warn ${(th.artifactWarnBytes / 1e9).toFixed(2)} GB, limit ${(th.artifactMaxBytes / 1e9).toFixed(0)} GB)` });
   }
 
   out.push(evaluateScheduler(i.scheduler, now, th.schedulerMaxAgeMin));
@@ -257,6 +264,7 @@ export function thresholdsFromEnv(env: NodeJS.ProcessEnv): Thresholds {
     telegramMaxAgeH: n(env.TELEGRAM_MAX_AGE_H, DEFAULT_THRESHOLDS.telegramMaxAgeH),
     deployGraceMin: n(env.DEPLOY_GRACE_MIN, DEFAULT_THRESHOLDS.deployGraceMin),
     artifactMaxBytes: DEFAULT_THRESHOLDS.artifactMaxBytes,
+    artifactWarnBytes: DEFAULT_THRESHOLDS.artifactWarnBytes,
     schedulerMaxAgeMin: n(env.SCHEDULER_MAX_AGE_MIN, DEFAULT_THRESHOLDS.schedulerMaxAgeMin),
   };
 }
@@ -273,12 +281,12 @@ async function main() {
   if (brk) inputs = breakInput(inputs, brk as CheckId, now);
   const results = evaluateDelivery(inputs, now, thresholdsFromEnv(process.env));
 
-  const icon = { ok: '✅', fail: '❌', unknown: '⚪' } as const;
+  const icon = { ok: '✅', warn: '⚠️', fail: '❌', unknown: '⚪' } as const;
   const table = ['## Delivery canary' + (brk ? ` (dry-run: ${brk} broken on purpose)` : ''), '', '| Check | Result | Detail |', '|---|---|---|',
     ...results.map((r) => `| ${r.id} | ${icon[r.status]} ${r.status} | ${r.detail} |`)];
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, table.join('\n') + '\n');
   console.log(table.join('\n'));
-  for (const r of results) if (r.status === 'unknown') console.log(`::warning::delivery ${r.id}: ${r.detail}`);
+  for (const r of results) if (r.status === 'unknown' || r.status === 'warn') console.log(`::warning::delivery ${r.id}: ${r.detail}`);
 
   const failed = results.filter((r) => r.status === 'fail');
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `failed=${failed.map((f) => f.id).join(' ')}\n`);
