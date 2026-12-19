@@ -30,6 +30,8 @@ import {
   GUARD_MIN_INTERVAL_MIN,
   FALLBACK_MIN_INTERVAL_MIN,
   MAX_DISPATCHES_PER_24H,
+  MAX_DISPATCHES_PER_WINDOW,
+  WINDOW_HOURS,
   type CliDeps,
   type RunSummary,
 } from '../../scripts/ci/heavy-dispatch.js';
@@ -361,11 +363,27 @@ describe('decideDispatch', () => {
   });
 
   it('stops at MAX_DISPATCHES_PER_24H dispatched runs in a rolling day', () => {
-    const runs = Array.from({ length: MAX_DISPATCHES_PER_24H }, (_, i) => run({ event: 'workflow_dispatch', created_at: ago(HIGH_MIN_INTERVAL_MIN + 10 + i * 100) }));
+    // Spread out (150 min apart) so the 6 h window cap is not what stops them.
+    const runs = Array.from({ length: MAX_DISPATCHES_PER_24H }, (_, i) => run({ event: 'workflow_dispatch', created_at: ago(HIGH_MIN_INTERVAL_MIN + 10 + i * 150) }));
     expect(decideDispatch({ waiting: [HIGH], lastHeavyScan: ago(HIGH_MIN_INTERVAL_MIN + 10), runs, now: NOW })).toMatchObject({ dispatch: false, reason: 'daily-cap' });
     // One of them a day old: back under the cap.
     runs[runs.length - 1] = run({ event: 'workflow_dispatch', created_at: ago(24 * 60 + 1) });
     expect(decideDispatch({ waiting: [HIGH], lastHeavyScan: ago(HIGH_MIN_INTERVAL_MIN + 10), runs, now: NOW })).toMatchObject({ dispatch: true });
+  });
+
+  it('spreads the day\'s budget: at most MAX_DISPATCHES_PER_WINDOW in any WINDOW_HOURS (N2, round-2 audit)', () => {
+    expect([MAX_DISPATCHES_PER_WINDOW, WINDOW_HOURS]).toEqual([3, 6]);
+    // The night of 2026-12-18: three dispatches in the last five hours.
+    const night = [70, 160, 290].map((m) => run({ event: 'workflow_dispatch', created_at: ago(m) }));
+    const d = decideDispatch({ waiting: [HIGH], lastHeavyScan: ago(70), runs: night, now: NOW });
+    expect(d).toMatchObject({ dispatch: false, reason: 'window-cap' });
+    expect(d.detail).toBe('3 dispatched runs in the last 6 h (cap 3, 10 a day)');
+    // The oldest leaves the window: room again.
+    night[2] = run({ event: 'workflow_dispatch', created_at: ago(WINDOW_HOURS * 60 + 1) });
+    expect(decideDispatch({ waiting: [HIGH], lastHeavyScan: ago(70), runs: night, now: NOW })).toMatchObject({ dispatch: true, reason: 'high' });
+    // Schedule and manual runs do not count.
+    const mixed = [70, 160, 290].map((m, i) => run({ event: i ? 'schedule' : 'workflow_dispatch', created_at: ago(m) }));
+    expect(decideDispatch({ waiting: [HIGH], lastHeavyScan: ago(70), runs: mixed, now: NOW })).toMatchObject({ dispatch: true });
   });
 
   it('treats a lastHeavyScan in the future as unknown instead of blocking forever', () => {
@@ -387,7 +405,7 @@ describe('decideDispatch', () => {
     // A moderate-only queue is triaged at 3 h, no longer held for 5.
     expect(decideDispatch({ waiting: [MODERATE], lastHeavyScan: ago(180), runs: [], now: NOW })).toMatchObject({ dispatch: true, reason: 'pending' });
     // Nine dispatches in a day leave room for a tenth.
-    const nine = Array.from({ length: 9 }, (_, i) => run({ event: 'workflow_dispatch', created_at: ago(70 + i * 120) }));
+    const nine = Array.from({ length: 9 }, (_, i) => run({ event: 'workflow_dispatch', created_at: ago(70 + i * 150) }));
     expect(decideDispatch({ waiting: [HIGH], lastHeavyScan: ago(70), runs: nine, now: NOW })).toMatchObject({ dispatch: true, reason: 'high' });
   });
 });
