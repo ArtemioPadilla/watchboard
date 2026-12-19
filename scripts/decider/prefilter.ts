@@ -284,7 +284,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1] && pro
     .catch((err) => {
       // Never fail the heavy scan: the candidates file is untouched on any
       // error before the final rename, so the triage sees every candidate.
-      // `remaining` stays unset, which keeps the AI triage step on.
+      // `remaining` stays unset, which keeps the AI triage step on — only
+      // because hourly-scan.yml compares format('{0}', remaining) != '0': a
+      // bare `remaining != '0'` is false for null in GitHub expressions.
       console.log(`::warning::decision-model prefilter failed (${(err as Error)?.message ?? err}); the triage gets every candidate`);
       if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'mode=fallback\n');
       process.exit(0);
