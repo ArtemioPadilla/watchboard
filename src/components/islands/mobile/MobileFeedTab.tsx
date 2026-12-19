@@ -28,6 +28,7 @@ export default function MobileFeedTab({ heroSubtitle, events, trackerSlug }: Pro
   const locale = useLocale();
   const alerts = useAlerts(!!trackerSlug, trackerSlug ?? null);
   const [selectedEvent, setSelectedEvent] = useState<FlatEvent | null>(null);
+  const [alertsOpen, setAlertsOpen] = useState(false);
 
   // ── Pull-to-refresh (#2) — C1 fix: use ref for pull distance ──
   const [pullY, setPullY] = useState(0);
@@ -138,17 +139,44 @@ export default function MobileFeedTab({ heroSubtitle, events, trackerSlug }: Pro
         </div>
       )}
 
-      {trackerSlug && alerts.entries.length > 0 && (
-        <section className="mtab-alerts" aria-label={t('alerts.forTracker', locale)}>
-          <div className="mtab-alerts-title">⚠ {t('alerts.forTracker', locale)} · {alerts.entries.length}</div>
-          <AlertsList entries={alerts.entries} filter="all" onFilter={() => {}} compact />
-        </section>
-      )}
-
       <div className="mtab-brief">
         <div className="mtab-brief-label">{t('feed.situationBrief', locale)}</div>
         <p className="mtab-brief-text">{heroSubtitle}</p>
       </div>
+
+      {/* Alerts arrive at runtime (~1.2 s on a phone). Inserting the list above
+          the brief pushed the whole feed down (CLS 0.29 on gaza-war, 0.30 on
+          iran-conflict, audit 2026-12-19). The slot is now one line of fixed
+          height below the brief, present from the server render on, whose text
+          changes in place; the list opens only on a tap, and a shift that
+          follows input does not count. */}
+      {trackerSlug && (
+        <section className="mtab-alerts" aria-label={t('alerts.forTracker', locale)} data-testid="mtab-alerts">
+          <div className="mtab-alerts-slot">
+            {alerts.entries.length > 0 ? (
+              <button
+                type="button"
+                className="mtab-alerts-toggle"
+                aria-expanded={alertsOpen}
+                aria-controls="mtab-alerts-list"
+                onClick={() => setAlertsOpen(o => !o)}
+              >
+                <span className="mtab-alerts-title">⚠ {t('alerts.forTracker', locale)} · {alerts.entries.length}</span>
+                <span className="mtab-alerts-action">{alertsOpen ? t('alerts.hide', locale) : t('alerts.show', locale)}</span>
+              </button>
+            ) : (
+              <span className="mtab-alerts-status">
+                {alerts.status === 'loading' || alerts.status === 'idle' ? t('alerts.checking', locale) : t('alerts.none', locale)}
+              </span>
+            )}
+          </div>
+          {alertsOpen && alerts.entries.length > 0 && (
+            <div id="mtab-alerts-list">
+              <AlertsList entries={alerts.entries} filter="all" onFilter={() => {}} compact />
+            </div>
+          )}
+        </section>
+      )}
 
       {sortedDates.map(date => {
         const dayEvents = grouped[date];

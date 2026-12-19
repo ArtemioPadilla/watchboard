@@ -30,7 +30,13 @@ const fallbackTrackers = loadAllTrackers()
     tags: [t.shortName, t.domain, t.region, ...(t.tags ?? [])].filter((x): x is string => !!x),
   }));
 ---
-<BaseLayout title={es ? 'Buscar — Watchboard' : 'Search — Watchboard'} locale={locale}>
+<BaseLayout
+  title={es ? 'Buscar — Watchboard' : 'Search — Watchboard'}
+  description={es
+    ? 'Busca en los eventos, las líneas de tiempo y las páginas de entidad de todos los trackers de Watchboard, con filtros por tema, tipo de evento, actor, tracker y periodo.'
+    : 'Search the events, timelines and entity pages of every Watchboard tracker, with filters for topic, event type, actor, tracker and period.'}
+  locale={locale}
+>
   <main id="main-content" class="search-page" data-pagefind-ignore>
     <header class="search-header">
       <a class="search-home-link" href={homePath} title={es ? 'Volver a Watchboard' : 'Back to Watchboard'}>

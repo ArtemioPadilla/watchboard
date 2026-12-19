@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Provenance and honesty UI', () => {
   test('hero headline carries a provenance badge, missing provenance is shown not hidden', async ({ page }) => {
     await page.goto('./iran-conflict/');
-    const badge = page.locator('.hero-kpi-headline .provenance-badge');
+    const badge = page.locator('.hero-kpi-headline-row .provenance-badge');
     await expect(badge).toBeVisible();
     const kind = await badge.getAttribute('data-provenance');
     expect(['ai', 'heuristic', 'editorial', 'unknown']).toContain(kind);
@@ -20,7 +20,7 @@ test.describe('Provenance and honesty UI', () => {
   // both trust pages, which exist in English and Spanish.
   test('the hero badge and the footer lead to the methodology and corrections pages', async ({ page }) => {
     await page.goto('./iran-conflict/');
-    const badge = page.locator('.hero-kpi-headline .provenance-badge');
+    const badge = page.locator('.hero-kpi-headline-row .provenance-badge');
     await expect(badge).toHaveAttribute('href', /\/methodology\/$/);
     await expect(page.locator('footer [data-footer-link="methodology"]')).toHaveAttribute('href', /\/methodology\/$/);
     await expect(page.locator('footer [data-footer-link="corrections"]')).toHaveAttribute('href', /\/corrections\/$/);

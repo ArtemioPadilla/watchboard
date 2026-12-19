@@ -323,7 +323,7 @@ export function cleanHeadline(headline: string): string {
 /** The most specific page for an item: its event page, else its tracker page. */
 export function itemUrl(item: BriefItem, site: string = SITE): string {
   if (item.eventId && item.eventDate && /^\d{4}-\d{2}-\d{2}$/.test(item.eventDate)) {
-    return `${site}${eventPermalink(item.slug, item.eventDate, item.eventId)}/`;
+    return `${site}${eventPermalink(item.slug, item.eventDate, item.eventId)}`;
   }
   return `${site}/${item.slug}/`;
 }
