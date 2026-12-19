@@ -145,6 +145,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `POSTHOG_PROJECT_ID` | CI scripts | `scripts/metrics/audience.ts`, `scripts/metrics/social-engagement.ts` |
 | `PUBLIC_POSTHOG_HOST` | site build | `src/layouts/BaseLayout.astro` |
 | `PUBLIC_POSTHOG_KEY` | site build | `src/layouts/BaseLayout.astro` |
+| `PULSE_MAX_PER_NIGHT` | CI scripts | `scripts/self-heal/pulse-node.ts` |
 | `RADIO_TOWERS_ACCEPT_DROP` | CI scripts | `scripts/geo/refresh-layers.ts` |
 | `REMOTION_BROWSER_EXECUTABLE` | video render | `video/src/formats/cli.ts` |
 | `RENDER_CONCURRENCY` | video render | `video/src/formats/cli.ts` |

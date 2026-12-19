@@ -37,7 +37,7 @@ import { loadCatalog } from '../scripts/ontology/extract-entities';
 
 const DIR = join(__dirname, 'fixtures', 'scan-scoring');
 
-interface CorpusEntry { slug: string; keywords: string[]; searchContext?: string; focusEntities?: string[] }
+interface CorpusEntry { slug: string; keywords: string[]; searchContext?: string; focusEntities?: string[]; historical?: boolean; frozen?: boolean }
 interface FixtureCandidate {
   id: string;
   title: string;
@@ -58,6 +58,10 @@ function snapshotCorpus(): CorpusEntry[] {
       keywords: [...(Array.isArray(t.tags) ? t.tags : []), ...(t.name ? [t.name] : [])],
       searchContext: t.ai?.searchContext,
       focusEntities: anchors.bySlug.get(t.slug) ?? [],
+      // What hourly-light-scan.ts passes too (routeCandidate's
+      // historical-vs-live rule and its tie-break).
+      ...(t.temporal === 'historical' ? { historical: true } : {}),
+      ...(t.frozen ? { frozen: true } : {}),
     }));
 }
 
@@ -71,9 +75,22 @@ const fixture = JSON.parse(readFileSync(join(DIR, 'candidates.json'), 'utf8')) a
   candidates: FixtureCandidate[];
 };
 const candidates = fixture.candidates;
+/**
+ * Rows added by the 2026-12-19 distribution audit: live misroutes of the
+ * best tracker (an Indian coal-mine blast on the Serbia explosives-factory
+ * tracker, UN peacekeepers killed in Syria and Lebanon on the Land of
+ * Israel's deep history). The floors are measured on the rows before them,
+ * so a floor only moves when the scoring does; these rows have their own
+ * cases below and are reported with the rest.
+ */
+const AUDIT_NOTE = '2026-12-19 distribution audit (misroutes of the best tracker)';
+const floorRows = candidates.filter((c) => c.note !== AUDIT_NOTE);
 const indices = buildKeywordIndices(corpus);
-/** The same corpus without entity anchors: routing as it was before ON-11. */
-const keywordOnly = buildKeywordIndices(corpus.map(({ focusEntities: _, ...c }) => c));
+/**
+ * The same corpus without entity anchors: routing as it was before ON-11
+ * (and before the historical/frozen flags of 2026-12-19, which came later).
+ */
+const keywordOnly = buildKeywordIndices(corpus.map(({ focusEntities: _, historical: _h, frozen: _f, ...c }) => c));
 const matcher = buildTitleMatcher(loadCatalog(join(__dirname, '..', 'ontology', 'entities')));
 
 function route(
@@ -105,14 +122,17 @@ interface Pr { precision: number; recall: number; tp: number; predicted: number;
  * merges alert and queue — what reaches a human or the heavy scan at all —
  * and requires the right tracker.
  */
-function measure(predict: (c: FixtureCandidate) => { decision: RouteDecision; tracker: string }): Record<Klass, Pr> {
+function measure(
+  predict: (c: FixtureCandidate) => { decision: RouteDecision; tracker: string },
+  rows: FixtureCandidate[] = floorRows,
+): Record<Klass, Pr> {
   const acc: Record<Klass, { tp: number; predicted: number; expected: number }> = {
     alert: { tp: 0, predicted: 0, expected: 0 },
     queue: { tp: 0, predicted: 0, expected: 0 },
     discard: { tp: 0, predicted: 0, expected: 0 },
     actionable: { tp: 0, predicted: 0, expected: 0 },
   };
-  for (const c of candidates) {
+  for (const c of rows) {
     const got = predict(c);
     const want = c.expected;
     const rightTracker = want.trackers.includes(got.tracker);
@@ -136,16 +156,17 @@ function measure(predict: (c: FixtureCandidate) => { decision: RouteDecision; tr
   return out;
 }
 
-function table(title: string, m: Record<Klass, Pr>): string {
+function table(title: string, m: Record<Klass, Pr>, n = floorRows.length): string {
   const rows = (Object.keys(m) as Klass[]).map(
     (k) =>
       `  ${k.padEnd(10)} precision ${m[k].precision.toFixed(3)}  recall ${m[k].recall.toFixed(3)}` +
       `  (tp ${m[k].tp}, predicted ${m[k].predicted}, labelled ${m[k].expected})`,
   );
-  return [`${title} — ${candidates.length} labelled candidates`, ...rows].join('\n');
+  return [`${title} — ${n} labelled candidates`, ...rows].join('\n');
 }
 
 const current = measure((c) => route(c));
+const currentAll = measure((c) => route(c), candidates);
 // Keyword and slug anchors only, on the same rows: the "before" of ON-11.
 const withoutEntities = measure((c) => route(c, keywordOnly, false));
 // What the light scan actually did at the time, with that day's corpus: the
@@ -169,9 +190,12 @@ const logged = measure((c) => ({ decision: c.logged.decision, tracker: c.logged.
  */
 const FLOORS: Record<Klass, { precision: number; recall: number }> = {
   alert: { precision: 0.65, recall: 0.72 },
-  queue: { precision: 0.7, recall: 0.63 },
+  // 2026-12-19: 0.700/0.640 → 0.712/0.651 and actionable 0.836/0.797 →
+  // 0.844/0.805 with the historical-vs-live rule (russia → ukraine on
+  // Russian strikes in Ukraine, c090, c260); alert and discard unchanged.
+  queue: { precision: 0.71, recall: 0.65 },
   discard: { precision: 0.56, recall: 0.64 },
-  actionable: { precision: 0.83, recall: 0.79 },
+  actionable: { precision: 0.84, recall: 0.8 },
 };
 
 describe('scan-scoring fixture', () => {
@@ -194,7 +218,8 @@ describe('scan-scoring fixture', () => {
 
   it('reports precision and recall per decision', () => {
     console.info(
-      `\n${table('routeCandidate (now)', current)}\n\n${table('without entity anchors', withoutEntities)}` +
+      `\n${table('routeCandidate (now)', current)}\n\n${table('routeCandidate (now), with the 2026-12-19 audit rows', currentAll, candidates.length)}` +
+        `\n\n${table('without entity anchors', withoutEntities)}` +
         `\n\n${table('light scan as logged', logged)}\n`,
     );
     for (const k of Object.keys(FLOORS) as Klass[]) {
@@ -354,5 +379,39 @@ describe('on the live tracker corpus', () => {
     for (const c of byTitle("Paraguay's Peña resigns")) {
       expect(route(c, live).tracker).toBe('paraguay-pena-impeachment');
     }
+  });
+});
+
+describe('cases named in the 2026-12-19 distribution audit', () => {
+  const audit = candidates.filter((c) => c.note === AUDIT_NOTE);
+
+  it('the audit rows are in the fixture', () => {
+    expect(audit.map((c) => c.id)).toEqual(['c319', 'c320', 'c321', 'c322', 'c323', 'c324', 'c325', 'c326']);
+  });
+
+  it('an Indian coal-mine blast is not the Serbia explosives-factory tracker, and never an alert there', () => {
+    for (const c of byTitle('coal mine')) {
+      const r = route(c);
+      expect(r.tracker, c.title).not.toBe('serbia-explosives-factory-blast');
+      expect(r.decision, c.title).not.toBe('discard');
+    }
+    // A tie on "India" between india, india-youth-uprising (frozen) and
+    // india-pakistan-conflict (whose slug names Pakistan too) goes to india.
+    for (const c of [...byTitle('coal mine'), ...byTitle('mine blast')]) expect(route(c).tracker, c.title).toBe('india');
+  });
+
+  it('UN peacekeepers killed in Syria and Lebanon go to the live tracker of where it happened, not the Land of Israel', () => {
+    for (const c of [...byTitle('peacekeepers'), ...byTitle('killed UN personnel')]) {
+      const r = route(c);
+      expect(r.tracker, c.title).not.toBe('israel');
+      expect(c.expected.trackers, c.title).toContain(r.tracker);
+    }
+  });
+
+  it('on the audit rows the routing is right where it used to be wrong (actionable tracker)', () => {
+    const m = measure((c) => route(c), audit);
+    const logged = measure((c) => ({ decision: c.logged.decision, tracker: c.logged.tracker ?? '' }), audit);
+    expect(logged.actionable.tp).toBe(0);
+    expect(m.actionable.tp).toBe(audit.length);
   });
 });
