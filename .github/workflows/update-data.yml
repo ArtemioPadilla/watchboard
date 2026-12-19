@@ -77,6 +77,8 @@ jobs:
           # forward a night. Unset = the default (8); 0 = no pulls (cadence
           # still adapts). docs/runbooks/secrets-and-variables.md.
           PULSE_MAX_PER_NIGHT: ${{ vars.PULSE_MAX_PER_NIGHT }}
+          # Trackers a night takes by cadence (default 40; the pulse adds its own).
+          NIGHTLY_MAX_TRACKERS: ${{ vars.NIGHTLY_MAX_TRACKERS }}
         run: |
           mkdir -p /tmp/pulse
           if [ "$MANUAL_SLUG" != "all" ]; then
@@ -109,6 +111,7 @@ jobs:
           fi
 
           SLUGS=""
+          DUE_LIST=""
           NOW_EPOCH=$(date +%s)
           NIGHTLY_SLACK_HOURS=12
           for config in trackers/*/tracker.json; do
@@ -153,9 +156,16 @@ jobs:
             [ "$STATUS" != "active" ] && continue
 
             if [ -f "$LOG" ]; then
+              # lastNightlyRun, not lastRun: the heavy scan's act job stamps
+              # lastRun on every breaking update, so the busiest trackers
+              # looked "updated 2 h ago" every night and iran-conflict had no
+              # nightly (no KPI pass, no hero step) from 2026-11-24 to
+              # 2026-12-19. lastNightlyRun is stamped only by this workflow's
+              # "Stamp update-log"; a log without it (before the field
+              # existed) falls back to lastRun, as before.
               LAST_RUN=$(node -e "
                 const log = JSON.parse(require('fs').readFileSync('$LOG','utf8'));
-                console.log(log.lastRun || '');
+                console.log(log.lastNightlyRun || log.lastRun || '');
               ")
               if [ -n "$LAST_RUN" ]; then
                 # Due once the interval less NIGHTLY_SLACK_HOURS has passed.
@@ -168,15 +178,36 @@ jobs:
                 ELAPSED_HOURS=$(( (NOW_EPOCH - LAST_EPOCH) / 3600 ))
                 DUE_HOURS=$(( INTERVAL * 24 - NIGHTLY_SLACK_HOURS ))
                 if [ "$ELAPSED_HOURS" -lt "$DUE_HOURS" ]; then
-                  echo "Skipping $SLUG: updated ${ELAPSED_HOURS}h ago, due after ${DUE_HOURS}h (interval ${INTERVAL}d, last run: $LAST_RUN)"
+                  echo "Skipping $SLUG: nightly ran ${ELAPSED_HOURS}h ago, due after ${DUE_HOURS}h (interval ${INTERVAL}d, last nightly: $LAST_RUN)"
                   continue
                 fi
+                # How overdue, in thousandths of the interval (the cap below
+                # keeps the most overdue first).
+                OVERDUE=$(( ELAPSED_HOURS * 1000 / (INTERVAL * 24) ))
+              else
+                OVERDUE=999999
               fi
+            else
+              OVERDUE=999999
             fi
 
-            SLUGS="$SLUGS $SLUG"
+            DUE_LIST="${DUE_LIST}${OVERDUE} ${SLUG}"$'\n'
             echo "Eligible: $SLUG (interval: ${INTERVAL}d)"
           done
+
+          # At most NIGHTLY_MAX_TRACKERS by cadence (the most overdue first; the
+          # rest stay due and come first next night). Normal nights take 20-31;
+          # the switch to lastNightlyRun made 28 more due at once on its first
+          # night (trackers the heavy scan had kept out of the nightly).
+          MAX_NIGHTLY="${NIGHTLY_MAX_TRACKERS:-40}"
+          [[ "$MAX_NIGHTLY" =~ ^[0-9]+$ ]] && [ "$MAX_NIGHTLY" -gt 0 ] || MAX_NIGHTLY=40
+          DUE_COUNT=$(printf '%s' "$DUE_LIST" | grep -c . || true)
+          SLUGS=$(printf '%s' "$DUE_LIST" | { grep . || true; } | sort -k1,1nr -k2,2 | head -n "$MAX_NIGHTLY" | awk '{print $2}' | xargs)
+          if [ "$DUE_COUNT" -gt "$MAX_NIGHTLY" ]; then
+            DEFERRED=$(printf '%s' "$DUE_LIST" | { grep . || true; } | sort -k1,1nr -k2,2 | tail -n +"$((MAX_NIGHTLY + 1))" | awk '{print $2}' | xargs)
+            echo "::notice::$DUE_COUNT trackers due by cadence; running the $MAX_NIGHTLY most overdue, deferring: $DEFERRED"
+            { echo "### Nightly cap"; echo; echo "$DUE_COUNT trackers due by cadence, cap $MAX_NIGHTLY. Deferred to the next night: $DEFERRED"; echo; } >> "$GITHUB_STEP_SUMMARY"
+          fi
 
           # ── Activity pulse (scripts/self-heal/pulse.ts) ──
           # Trackers whose country or focus entities are in the news (other
@@ -753,7 +784,7 @@ jobs:
         # just updated, and the freshness numbers understate reality.
         #
         # Stamping it here rather than asking the model — the hourly scan has
-        # always done it this way. Only lastRun is written here; per-section
+        # always done it this way. Only lastRun and lastNightlyRun are written here; per-section
         # status is written by "Record run report" below from git, not from
         # the agent's say-so (AI-02).
         #
@@ -792,10 +823,13 @@ jobs:
             try { log = JSON.parse(fs.readFileSync(p, 'utf8')); } catch {}
             if (!log || typeof log !== 'object') log = {};
             log.lastRun = '$NOW';
+            // The nightly's own clock (resolve, review window, story-queue
+            // hints, KPI rotation): the heavy scan stamps only lastRun.
+            log.lastNightlyRun = '$NOW';
             log.tracker = process.env.SLUG;
             if (!log.sections || typeof log.sections !== 'object') log.sections = {};
             fs.writeFileSync(p, JSON.stringify(log, null, 2));
-            console.log('Stamped lastRun=' + log.lastRun);
+            console.log('Stamped lastRun=lastNightlyRun=' + log.lastRun);
           "
           npx tsx scripts/settle-run-meta.ts --slug "$SLUG" --now "$NOW"
 

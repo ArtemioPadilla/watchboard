@@ -12,9 +12,14 @@
  * Eligible: `status: active`, `temporal: live`, not frozen, with at least one
  * stale KPI (`isStaleKpi`: undated or older than KPI_STALE_DAYS; day counters
  * never). Skipped:
- *   - trackers whose update-log `lastRun` is within SKIP_RECENT_HOURS: the
- *     nightly (or a heavy-scan act job) has just had its turn at them, and a
- *     second writer on the same kpis.json hours later is a conflict waiting;
+ *   - trackers whose KPIs were updated within SKIP_RECENT_HOURS (update-log
+ *     `sections.kpis.lastRun`, written when a nightly or heavy-scan run
+ *     really changed kpis.json): that pass has just had its turn at them,
+ *     and a second writer on the same kpis.json hours later is a conflict
+ *     waiting. Not the tracker's `lastRun`: the heavy scan stamps it on every
+ *     breaking update, so the busiest trackers (iran-conflict,
+ *     israel-palestine, trump-presidencies…) were skipped every day while
+ *     9 of their 9 KPIs were over 30 days old (data audit 2026-12-19);
  *   - trackers this rotation attempted within COOLDOWN_DAYS (from the state
  *     file), so a tracker whose figures cannot be found does not take a slot
  *     every day.
@@ -44,8 +49,8 @@
  * previous attempt could not find go last, so a retry starts with figures not
  * yet tried.
  *
- * The rotation never writes update-log.json: its `lastRun` drives the
- * nightly's cadence, and a KPI pass is not a tracker update.
+ * The rotation never writes update-log.json: its `lastRun` / `lastNightlyRun`
+ * drive the cadences, and a KPI pass is not a tracker update.
  *
  * Usage:
  *   KPI_REFRESH_TRACKERS=8 npx tsx scripts/kpi-refresh-pick.ts pick --out plan.json [--slug <slug>] [--now ISO] [--contradictions kpi-contradictions.json]
@@ -77,7 +82,7 @@ export const DEFAULT_TRACKERS = 8;
 export const MAX_TRACKERS = 20;
 /** KPIs one 15-turn session is asked to check. */
 export const MAX_KPIS_PER_TRACKER = 10;
-/** A tracker whose update-log moved this recently is left to the nightly. */
+/** A tracker whose KPIs a run changed this recently (sections.kpis.lastRun) is left alone. */
 export const SKIP_RECENT_HOURS = 24;
 /** A tracker with a contradicted KPI is retried after this many days at most. */
 export const CONTRADICTED_COOLDOWN_DAYS = 2;
@@ -156,8 +161,11 @@ export interface TrackerInput {
   config: { status?: string; temporal?: string; frozen?: unknown };
   /** Parsed kpis.json (anything: validated here). */
   kpis: unknown;
-  /** update-log.json `lastRun`. */
-  lastRun: string | null;
+  /**
+   * When a run last changed kpis.json: update-log.json `sections.kpis.lastRun`
+   * (null when no run has recorded one).
+   */
+  kpisLastRun: string | null;
 }
 
 export interface PlannedKpi {
@@ -315,8 +323,8 @@ export function planRefresh(inputs: TrackerInput[], state: KpiRefreshState, now:
   const candidates: PlannedTracker[] = [];
   for (const { t, stale, kpis, attempt } of eligible) {
     if (!opts.only) {
-      const lastRun = t.lastRun ? Date.parse(t.lastRun) : NaN;
-      if (!Number.isNaN(lastRun) && now.getTime() - lastRun < skipMs) {
+      const kpisRun = t.kpisLastRun ? Date.parse(t.kpisLastRun) : NaN;
+      if (!Number.isNaN(kpisRun) && now.getTime() - kpisRun < skipMs) {
         plan.skipped.recentlyUpdated.push(t.slug);
         continue;
       }
@@ -446,6 +454,17 @@ export function trimPlan(plan: Plan, verdict: { allowed: boolean; detail: string
   };
 }
 
+/**
+ * When a run last changed kpis.json, from an update-log: `sections.kpis.lastRun`
+ * (nightly-run-report.ts and the heavy scan's act job write it only for the
+ * sections a run really changed). Null when absent or not a date.
+ */
+export function kpisLastRunOf(log: unknown): string | null {
+  const v = (log as { sections?: { kpis?: { lastRun?: unknown } | string } } | null)?.sections?.kpis;
+  const at = v && typeof v === 'object' ? v.lastRun : undefined;
+  return typeof at === 'string' && !Number.isNaN(Date.parse(at)) ? at : null;
+}
+
 // ── I/O ──
 
 export function loadInputs(root: string = ROOT): TrackerInput[] {
@@ -460,12 +479,12 @@ export function loadInputs(root: string = ROOT): TrackerInput[] {
     }
     let kpis: unknown = [];
     try { kpis = JSON.parse(readFileSync(join(dir, slug, 'data', 'kpis.json'), 'utf8')); } catch { /* no KPIs */ }
-    let lastRun: string | null = null;
+    let kpisLastRun: string | null = null;
     try {
       const log = JSON.parse(readFileSync(join(dir, slug, 'data', 'update-log.json'), 'utf8'));
-      lastRun = typeof log.lastRun === 'string' && log.lastRun ? log.lastRun : null;
+      kpisLastRun = kpisLastRunOf(log);
     } catch { /* never run */ }
-    out.push({ slug, config, kpis, lastRun });
+    out.push({ slug, config, kpis, kpisLastRun });
   }
   return out;
 }

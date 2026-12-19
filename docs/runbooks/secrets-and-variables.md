@@ -334,6 +334,7 @@ features look broken when they are simply switched off.
 | `DECIDER_PREFILTER` | the heavy scan's decision-model prefilter runs whenever there are ≥ 3 candidates; its own gate (`src/lib/decider-gate.ts`) decides whether it may drop anything (closed = it only lists what it would drop) | `off` skips the prefilter steps entirely (kill switch; any other value = on). Read in `hourly-scan.yml` ("Count candidates for the decision model") | hourly-scan |
 | `CLAUDE_MODEL` | `claude-sonnet-5-5` | nothing, normally. Set it to roll the hourly scan back to an older model without a commit | hourly-scan |
 | `PULSE_MAX_PER_NIGHT` | **8**: the activity pulse pulls at most 8 trackers a night forward of their cadence (`scripts/self-heal/pulse.ts`; the quota guard still applies to them) | an integer 0–50. `0` turns the pulls off (cadences still adapt and prompts still get the headlines); anything else that is not an integer falls back to 8 with a `::warning::` | update-data |
+| `NIGHTLY_MAX_TRACKERS` | **40**: the nightly takes at most 40 trackers by cadence (the most overdue first, by `lastNightlyRun`; the rest stay due for the next night). The pulse's pulls come on top | a positive integer; anything else falls back to 40 | update-data |
 | `META_IG_USER_ID` | Instagram adapter disabled | your Instagram professional account id | daily-video |
 | `META_FB_PAGE_ID` | Facebook adapter disabled | your Facebook Page id | daily-video |
 | `ELEVENLABS_VOICE_EN` / `ELEVENLABS_VOICE_ES` | ElevenLabs default voices | a voice id, only if you dislike the defaults | daily-video |

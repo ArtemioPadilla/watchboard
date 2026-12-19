@@ -31,8 +31,12 @@ for (const slug of slugs) {
   if (fs.existsSync(logPath)) {
     try {
       const log = JSON.parse(fs.readFileSync(logPath, 'utf8'));
-      if (log.lastRun) {
-        const lastRun = new Date(log.lastRun);
+      // The last nightly, not the last heavy-scan update: the window is what
+      // the nightly has not reviewed yet (lastRun moves with every breaking
+      // update; a log from before lastNightlyRun existed falls back to it).
+      const anchor = log.lastNightlyRun || log.lastRun;
+      if (anchor) {
+        const lastRun = new Date(anchor);
         daysSinceLastRun = Math.floor((today.getTime() - lastRun.getTime()) / 86400000);
       }
     } catch {
