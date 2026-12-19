@@ -1,0 +1,759 @@
+{
+  "entries": [
+    {
+      "key": "hourly::ice-history::2026-12-15T06:56:24.683Z",
+      "status": "capped",
+      "sentAt": "2026-12-15T06:57:54.013Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::spacex-history::2026-12-15T06:56:27.207Z",
+      "status": "capped",
+      "sentAt": "2026-12-15T06:57:54.013Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::taiwan-conflict::2026-12-15T06:56:35.961Z",
+      "status": "capped",
+      "sentAt": "2026-12-15T06:57:54.070Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ukraine-war::2026-12-15T06:56:21.357Z",
+      "status": "sent",
+      "telegramMessageId": 2,
+      "sentAt": "2026-12-15T06:57:54.454Z"
+    },
+    {
+      "key": "hourly::cuba-crises::2026-12-15T06:56:27.433Z",
+      "status": "sent",
+      "telegramMessageId": 3,
+      "sentAt": "2026-12-15T06:57:56.405Z"
+    },
+    {
+      "key": "hourly::france::2026-12-15T06:56:15.996Z",
+      "status": "sent",
+      "telegramMessageId": 4,
+      "sentAt": "2026-12-15T06:57:58.341Z"
+    },
+    {
+      "key": "hourly::ukraine-war::2026-12-15T10:17:27.880Z",
+      "status": "capped",
+      "sentAt": "2026-12-15T12:39:08.640Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::mencho-cjng::2026-12-15T11:57:18.775Z",
+      "status": "capped",
+      "sentAt": "2026-12-15T12:39:08.641Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::hormuz-food-security-crisis::2026-12-15T10:17:21.571Z",
+      "status": "capped",
+      "sentAt": "2026-12-15T12:39:08.641Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::trump-presidencies::2026-12-15T10:17:28.996Z",
+      "status": "capped",
+      "sentAt": "2026-12-15T12:39:08.641Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::israel-palestine::2026-12-15T11:57:21.565Z",
+      "status": "sent",
+      "telegramMessageId": 6,
+      "sentAt": "2026-12-15T12:39:09.346Z"
+    },
+    {
+      "key": "hourly::gaza-war::2026-12-15T11:57:29.087Z",
+      "status": "sent",
+      "telegramMessageId": 7,
+      "sentAt": "2026-12-15T12:39:11.761Z"
+    },
+    {
+      "key": "hourly::sudan-conflict::2026-12-15T10:17:40.653Z",
+      "status": "sent",
+      "telegramMessageId": 8,
+      "sentAt": "2026-12-15T12:39:13.668Z"
+    },
+    {
+      "key": "hourly::sudan-conflict::2026-12-15T14:46:56.102Z",
+      "status": "sent",
+      "telegramMessageId": 9,
+      "sentAt": "2026-12-15T16:38:21.106Z"
+    },
+    {
+      "key": "hourly::israel-palestine::2026-12-15T14:46:54.939Z",
+      "status": "sent",
+      "telegramMessageId": 10,
+      "sentAt": "2026-12-15T16:38:23.014Z"
+    },
+    {
+      "key": "hourly::nato-airspace-incursions::2026-12-18T02:46:10.681Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T02:46:49.424Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ukraine::2026-12-18T02:46:02.977Z",
+      "status": "sent",
+      "telegramMessageId": 15,
+      "sentAt": "2026-12-18T02:46:49.749Z",
+      "linkEditedAt": "2026-12-18T04:06:57.293Z"
+    },
+    {
+      "key": "hourly::saudi-arabia::2026-12-18T02:46:05.931Z",
+      "status": "sent",
+      "telegramMessageId": 16,
+      "sentAt": "2026-12-18T02:46:51.686Z",
+      "linkEditedAt": "2026-12-18T04:06:57.783Z"
+    },
+    {
+      "key": "hourly::argentina::2026-12-18T02:46:13.238Z",
+      "status": "sent",
+      "telegramMessageId": 17,
+      "sentAt": "2026-12-18T02:46:53.522Z",
+      "linkEditedAt": "2026-12-18T04:06:58.273Z"
+    },
+    {
+      "key": "hourly::ukraine-war::2026-12-18T02:46:15.642Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T02:48:34.263Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::north-korea::2026-12-18T02:46:23.172Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T02:48:34.263Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::afghanistan-pakistan-war::2026-12-18T02:46:16.309Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T02:48:34.263Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::haiti-collapse::2026-12-18T02:46:12.101Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T02:48:34.263Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ice-history::2026-12-18T02:46:19.761Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T02:48:34.264Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::china-tech-revolution::2026-12-18T02:46:17.855Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T02:48:34.264Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::sheinbaum-presidency::2026-12-18T02:46:12.198Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T02:48:34.264Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::israel-palestine::2026-12-18T02:46:30.292Z",
+      "status": "sent",
+      "telegramMessageId": 18,
+      "sentAt": "2026-12-18T02:48:34.992Z",
+      "linkEditedAt": "2026-12-18T04:06:58.793Z"
+    },
+    {
+      "key": "hourly::trump-presidencies::2026-12-18T02:46:20.195Z",
+      "status": "sent",
+      "telegramMessageId": 19,
+      "sentAt": "2026-12-18T02:48:36.854Z",
+      "linkEditedAt": "2026-12-18T04:06:59.255Z"
+    },
+    {
+      "key": "hourly::yemen-conflict::2026-12-18T02:46:09.027Z",
+      "status": "sent",
+      "telegramMessageId": 20,
+      "sentAt": "2026-12-18T02:48:38.742Z",
+      "linkEditedAt": "2026-12-18T04:07:02.840Z"
+    },
+    {
+      "key": "hourly::nigeria::2026-12-18T04:31:24.416Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T06:33:16.844Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::iran-conflict::2026-12-18T04:31:47.348Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T06:33:16.854Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::hormuz-food-security-crisis::2026-12-18T04:31:45.536Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T06:33:16.903Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::haiti-collapse::2026-12-18T04:31:35.365Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T06:33:16.998Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::indonesia::2026-12-18T04:31:22.525Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T06:33:17.074Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::taiwan-conflict::2026-12-18T04:31:50.828Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T06:33:17.116Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::usmca-trade-rupture::2026-12-18T04:31:23.860Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T06:33:17.159Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ai-crypto-encryption-shock::2026-12-18T04:31:49.179Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T06:33:17.247Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::yemen-conflict::2026-12-18T04:31:23.671Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T06:33:17.257Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::trump-presidencies::2026-12-18T04:31:31.649Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T06:33:17.270Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::saudi-arabia::2026-12-18T04:31:17.360Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T06:33:17.279Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::argentina::2026-12-18T04:31:36.391Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T06:33:17.292Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ukraine-war::2026-12-18T04:31:39.257Z",
+      "status": "sent",
+      "telegramMessageId": 21,
+      "sentAt": "2026-12-18T06:33:17.679Z"
+    },
+    {
+      "key": "hourly::israel-palestine::2026-12-18T04:31:40.204Z",
+      "status": "sent",
+      "telegramMessageId": 22,
+      "sentAt": "2026-12-18T06:33:19.626Z"
+    },
+    {
+      "key": "hourly::ukraine::2026-12-18T04:31:30.963Z",
+      "status": "sent",
+      "telegramMessageId": 23,
+      "sentAt": "2026-12-18T06:33:21.497Z"
+    },
+    {
+      "key": "hourly::spain-snap-election-puigdemont-return::2026-12-18T12:20:17.492Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T12:29:53.444Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ukraine-war::2026-12-18T12:20:03.995Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T12:29:53.554Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ukraine::2026-12-18T12:20:37.052Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T12:29:53.674Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::sara-duterte-impeachment::2026-12-18T12:20:04.590Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T12:29:53.785Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::nigeria::2026-12-18T10:30:21.823Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T12:29:53.786Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::iran-conflict::2026-12-18T12:20:07.981Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T12:29:53.866Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::cuba-crises::2026-12-18T12:20:18.450Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T12:29:53.867Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::russian-fuel-crisis::2026-12-18T12:20:29.301Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T12:29:53.875Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::taiwan-conflict::2026-12-18T12:20:27.726Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T12:29:53.877Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::mrna-revolution::2026-12-18T10:30:11.101Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T12:29:53.884Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::venezuela::2026-12-18T10:30:10.696Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T12:29:53.885Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::battery-revolution::2026-12-18T12:20:27.393Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T12:29:53.886Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ai-crypto-encryption-shock::2026-12-18T12:20:07.409Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T12:29:53.886Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::israel-palestine::2026-12-18T12:20:24.701Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T12:29:53.914Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::yemen-conflict::2026-12-18T10:30:09.824Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T12:29:53.954Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::trump-presidencies::2026-12-18T10:30:09.638Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T12:29:53.955Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::saudi-arabia::2026-12-18T10:29:57.898Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T12:29:54.057Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::gaza-war::2026-12-18T12:20:09.161Z",
+      "status": "sent",
+      "telegramMessageId": 24,
+      "sentAt": "2026-12-18T12:29:54.413Z",
+      "linkEditedAt": "2026-12-18T14:42:14.472Z"
+    },
+    {
+      "key": "hourly::haiti-collapse::2026-12-18T15:29:09.404Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T16:50:50.647Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::gaza-war::2026-12-18T15:29:05.752Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T16:50:50.647Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::yemen-conflict::2026-12-18T15:29:20.336Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T16:50:50.648Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ukraine-war::2026-12-18T15:29:21.414Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T16:50:50.648Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::israel-palestine::2026-12-18T18:37:54.616Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T18:40:06.052Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::yemen-conflict::2026-12-18T18:38:28.892Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T18:40:06.052Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ukraine-war::2026-12-18T18:37:59.470Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T18:40:06.053Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::saudi-arabia::2026-12-18T18:38:01.278Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T18:40:06.053Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ebola-outbreak::2026-12-18T18:37:53.533Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T18:40:06.053Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::lebanon-war-2026::2026-12-18T18:38:01.385Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T18:40:06.054Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::usmca-trade-rupture::2026-12-18T18:37:55.550Z",
+      "status": "capped",
+      "sentAt": "2026-12-18T18:40:06.054Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::china-tech-revolution::2026-12-18T21:47:45.243Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T00:40:09.199Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::lebanon-war-2026::2026-12-18T21:47:32.691Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T00:40:09.199Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::super-el-nino-2026::2026-12-18T21:47:38.601Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T00:40:09.200Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::iraq::2026-12-18T21:47:34.126Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T00:40:09.200Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::north-korea::2026-12-18T22:56:23.831Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T00:40:09.200Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::south-korea::2026-12-18T22:56:27.374Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T00:40:09.200Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ukraine-war::2026-12-19T00:10:37.663Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T00:40:09.201Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::iran-conflict::2026-12-18T22:56:31.744Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T00:40:09.201Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::israel-palestine::2026-12-18T21:47:35.527Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T00:40:09.201Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::serbia-explosives-factory-blast::2026-12-18T22:56:31.647Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T00:40:09.201Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::trump-presidencies::2026-12-18T22:56:52.232Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T00:40:09.202Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ice-history::2026-12-18T21:47:44.703Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T00:40:09.202Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::sudan-conflict::2026-12-18T21:47:52.528Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T00:40:09.202Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::us-measles-resurgence::2026-12-18T21:47:34.368Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T00:40:09.202Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ai-crypto-encryption-shock::2026-12-18T21:47:40.340Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T00:40:09.203Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::turkey::2026-12-18T21:47:49.631Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T00:40:09.203Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::yemen-conflict::2026-12-18T22:56:30.670Z",
+      "status": "sent",
+      "telegramMessageId": 26,
+      "sentAt": "2026-12-19T00:40:09.479Z"
+    },
+    {
+      "key": "hourly::ukraine-war::2026-12-18T21:47:38.960Z",
+      "status": "sent",
+      "telegramMessageId": 27,
+      "sentAt": "2026-12-19T00:40:11.239Z"
+    },
+    {
+      "key": "hourly::taiwan-conflict::2026-12-19T00:10:21.637Z",
+      "status": "sent",
+      "telegramMessageId": 28,
+      "sentAt": "2026-12-19T00:40:13.000Z"
+    },
+    {
+      "key": "hourly::france::2026-12-19T04:26:54.386Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T06:31:33.733Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::iran-conflict::2026-12-19T02:45:32.454Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T06:31:33.734Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::united-states::2026-12-19T02:45:42.349Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T06:31:33.734Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::trump-presidencies::2026-12-19T02:45:30.624Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T06:31:33.735Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ebola-outbreak::2026-12-19T04:27:03.265Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T06:31:33.735Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::us-measles-resurgence::2026-12-19T02:45:31.824Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T06:31:33.735Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ukraine-war::2026-12-19T04:26:56.719Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T06:31:33.736Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::gaza-war::2026-12-19T02:45:28.743Z",
+      "status": "sent",
+      "telegramMessageId": 29,
+      "sentAt": "2026-12-19T06:31:34.021Z"
+    },
+    {
+      "key": "hourly::ice-history::2026-12-19T04:26:50.991Z",
+      "status": "sent",
+      "telegramMessageId": 30,
+      "sentAt": "2026-12-19T06:31:35.807Z"
+    },
+    {
+      "key": "hourly::super-el-nino-2026::2026-12-19T05:45:48.219Z",
+      "status": "sent",
+      "telegramMessageId": 31,
+      "sentAt": "2026-12-19T06:31:37.583Z"
+    },
+    {
+      "key": "hourly::ebola-outbreak::2026-12-19T12:28:16.397Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T12:30:34.424Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::trump-presidencies::2026-12-19T10:32:00.692Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T12:30:34.428Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::ukraine-war::2026-12-19T12:28:23.027Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T12:30:34.428Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::israel-palestine::2026-12-19T12:28:24.324Z",
+      "status": "sent",
+      "telegramMessageId": 32,
+      "sentAt": "2026-12-19T12:30:34.850Z",
+      "linkEditedAt": "2026-12-19T14:37:19.700Z"
+    },
+    {
+      "key": "hourly::gaza-war::2026-12-19T12:28:23.451Z",
+      "status": "sent",
+      "telegramMessageId": 33,
+      "sentAt": "2026-12-19T12:30:36.770Z",
+      "linkEditedAt": "2026-12-19T14:37:20.193Z"
+    },
+    {
+      "key": "hourly::iran-conflict::2026-12-19T12:28:23.030Z",
+      "status": "sent",
+      "telegramMessageId": 34,
+      "sentAt": "2026-12-19T12:30:38.682Z",
+      "linkEditedAt": "2026-12-19T14:37:20.670Z"
+    },
+    {
+      "key": "hourly::saudi-arabia::2026-12-19T18:38:08.049Z",
+      "status": "duplicate",
+      "sentAt": "2026-12-19T18:39:52.236Z",
+      "reason": "same story as hourly::yemen-conflict::2026-12-19T18:38:05.750Z",
+      "story": {
+        "urls": [
+          "bsky.app/profile/reuters.com/post/3n4zlg2lf2p2s"
+        ],
+        "words": [
+          "yemen",
+          "houthi",
+          "power",
+          "station",
+          "saudi",
+          "arabia",
+          "jazan",
+          "confirm",
+          "reuter"
+        ]
+      }
+    },
+    {
+      "key": "hourly::nato-airspace-incursions::2026-12-19T18:38:10.988Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T18:39:52.259Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::france::2026-12-19T18:38:07.884Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T18:39:52.260Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::serbia-explosives-factory-blast::2026-12-19T18:38:20.713Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T18:39:52.265Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::taiwan-conflict::2026-12-19T18:38:24.907Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T18:39:52.271Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::yemen-conflict::2026-12-19T18:38:05.750Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T18:39:52.280Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::lebanon-war-2026::2026-12-19T18:38:13.492Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T18:39:52.285Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::yemen-conflict::2026-12-19T18:38:12.059Z",
+      "status": "sent",
+      "telegramMessageId": 35,
+      "sentAt": "2026-12-19T18:39:52.645Z",
+      "story": {
+        "urls": [],
+        "words": [
+          "yemen",
+          "houthi",
+          "saudi",
+          "strike",
+          "killed",
+          "seven",
+          "sanaa",
+          "middle",
+          "east"
+        ]
+      },
+      "linkEditedAt": "2026-12-19T19:01:34.773Z"
+    },
+    {
+      "key": "hourly::france::2026-12-19T22:15:27.576Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T22:17:12.663Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::cuba-crises::2026-12-19T22:15:32.995Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T22:17:12.663Z",
+      "reason": "per-run or daily cap"
+    },
+    {
+      "key": "hourly::israel-palestine::2026-12-19T22:15:40.266Z",
+      "status": "capped",
+      "sentAt": "2026-12-19T22:17:12.667Z",
+      "reason": "per-run or daily cap"
+    }
+  ]
+}
