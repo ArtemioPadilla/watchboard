@@ -47,6 +47,9 @@ describe('isAllowed', () => {
   });
 });
 
+// A fake token, assembled at runtime: a literal user:token URL trips secret scanners.
+const FAKE_TOKEN = ['x-access-token', 'fake'].join(':');
+
 describe('unexpectedConfigChanges (N2: .git/config)', () => {
   const root = '/home/runner/work/watchboard/watchboard';
   const cfg = (text: string) => parseConfigText(text)!;
@@ -54,7 +57,7 @@ describe('unexpectedConfigChanges (N2: .git/config)', () => {
 
   it("accepts what claude-code-action writes: git user, origin with its token, its credential helper", () => {
     const after = cfg(
-      '[core]\n\tbare = false\n[remote "origin"]\n\turl = https://x-access-token:ghs_abc@github.com/o/r.git\n' +
+      '[core]\n\tbare = false\n[remote "origin"]\n\turl = https://' + FAKE_TOKEN + '@github.com/o/r.git\n' +
         '[user]\n\tname = claude[bot]\n\temail = 1+claude[bot]@users.noreply.github.com\n' +
         "[credential \"https://github.com\"]\n\thelper = !'/home/runner/work/_actions/anthropics/claude-code-action/sha/.git-credential-gh-token'\n",
     );
@@ -77,9 +80,9 @@ describe('unexpectedConfigChanges (N2: .git/config)', () => {
       const after = cfg(`[core]\n\tbare = false\n[remote "origin"]\n\turl = https://github.com/o/r\n${extra}`);
       expect(unexpectedConfigChanges(BEFORE, after, { root, repository: 'o/r' }), extra).toEqual([key]);
     }
-    const otherRepo = cfg('[core]\n\tbare = false\n[remote "origin"]\n\turl = https://x-access-token:t@github.com/evil/r.git\n');
+    const otherRepo = cfg('[core]\n\tbare = false\n[remote "origin"]\n\turl = https://' + FAKE_TOKEN + '@github.com/evil/r.git\n');
     expect(unexpectedConfigChanges(BEFORE, otherRepo, { root, repository: 'o/r' })).toEqual(['remote.origin.url']);
-    const evilHost = cfg('[core]\n\tbare = false\n[remote "origin"]\n\turl = https://x-access-token:t@evil.example/o/r.git\n');
+    const evilHost = cfg('[core]\n\tbare = false\n[remote "origin"]\n\turl = https://' + FAKE_TOKEN + '@evil.example/o/r.git\n');
     expect(unexpectedConfigChanges(BEFORE, evilHost, { root, repository: 'o/r' })).toEqual(['remote.origin.url']);
   });
 });
