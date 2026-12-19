@@ -208,7 +208,11 @@ export function useConflictData(
         if (pt) {
           onSelectRef.current(pt);
         } else if (entity.name && onEntitySelectRef.current) {
-          const desc = entity.description?.getValue(viewer.clock.currentTime);
+          // Cesium 1.148 types `description` as `string | Property`.
+          const rawDesc: unknown = entity.description;
+          const desc = typeof rawDesc === 'string'
+            ? rawDesc
+            : (rawDesc as { getValue?: (t: unknown) => unknown } | undefined)?.getValue?.(viewer.clock.currentTime);
           let position: { lat: number; lon: number } | undefined;
           try {
             const pos = entity.position?.getValue(viewer.clock.currentTime);
