@@ -8,6 +8,8 @@
  *   TRACKER_SLUG       the tracker
  *   ENTRY_DATA         the triage entry ({events: [{summary, sources: [url]}]})
  *   STRUCTURED_OUTPUT  the act agent's validated reply ({eventIds, sections, summaryEs?}); may be empty
+ *   EXECUTION_FILE     optional: the action's execution file, read for the reply when
+ *                      STRUCTURED_OUTPUT is empty (a session over --max-turns, #642)
  *
  * `summaryEs` is asked for only when the Spanish Telegram channel exists
  * (hourly-scan.yml); it is kept only if checkSpanishSummary accepts it
@@ -24,6 +26,7 @@ import { join } from 'node:path';
 import { buildBreakingDigest, pickEventIds, upsertBreakingDigest } from '../lib/breaking-digest.js';
 import { changedEventFiles, eventsOfFile, loadTrackerCorpus, newEventIds, readAtRef } from '../lib/new-events.js';
 import { checkSpanishSummary } from '../lib/spanish-channels.js';
+import { resolveStructuredOutput } from './structured-output.js';
 
 const ROOT = process.cwd();
 
@@ -39,7 +42,10 @@ if (!/^[a-z0-9][a-z0-9-]*$/.test(tracker)) {
 }
 
 const data = parse<{ events?: Array<{ summary?: string; sources?: unknown }> }>(process.env.ENTRY_DATA, {});
-const structured = parse<{ eventIds?: unknown; summaryEs?: unknown }>(process.env.STRUCTURED_OUTPUT, {});
+const execRaw = process.env.EXECUTION_FILE && existsSync(process.env.EXECUTION_FILE) ? readFileSync(process.env.EXECUTION_FILE, 'utf8') : null;
+const report = resolveStructuredOutput(process.env.STRUCTURED_OUTPUT, execRaw);
+if (report.source === 'execution') console.log('::notice::write-breaking-digest: agent reply recovered from the execution file (turn limit overrun)');
+const structured = parse<{ eventIds?: unknown; summaryEs?: unknown }>(report.json, {});
 const first = (data.events ?? [])[0] ?? {};
 const sourceUrls = Array.isArray(first.sources) ? first.sources.filter((u): u is string => typeof u === 'string') : [];
 
