@@ -115,6 +115,30 @@ describe('worthinessSignals', () => {
       .toEqual(['tells', 'urges']);
   });
 
+  it('reads "fire" and "launch" as events only where they report one (2026-12-16/17 withholds)', () => {
+    const x = { slug: 'x' };
+    // Withheld live, became tracker events.
+    expect(worthinessSignals('North Korea fires short-range ballistic missiles off its west coast, Seoul says reut.rs/4jEBIe6', { slug: 'south-korea', name: 'Korea History Tracker', shortName: 'Korea' }).eventWords).toEqual(['fires']);
+    expect(worthinessSignals("Iran says oil tankers on fire in Hormuz, announces new 'phase of management' - Reuters", { slug: 'iran-conflict', name: 'Iran Conflict Tracker' }).eventWords).toEqual(['fire']);
+    expect(worthinessSignals('Gunmen opened fire on a bus in Kandahar', x).eventWords).toEqual(['fire']);
+    expect(worthinessSignals('Russia launches drones and missiles at Kyiv overnight', x).eventWords).toEqual(['launches']);
+    expect(worthinessSignals('Corea del Norte lanza misiles balísticos al mar', x).eventWords).toEqual(['lanza']);
+    // Not events.
+    for (const title of [
+      'Gaza cease-fire holds for a third day',
+      'Ceasefire talks resume in Cairo',
+      'Prime minister under fire over budget leak',
+      'Trump fires back at critics of Iran policy',
+      'Army told to hold fire near the border',
+      'Fire chief warns of a dry season',
+      'EU launches probe into Chinese electric cars',
+      'Lula said Brazil, Canada and Mexico launched a new framework for cooperation',
+      'La inflación se dispara en Argentina',
+    ]) expect(worthinessSignals(title, x).eventWords, title).toEqual([]);
+    // A tracker named after fires does not count its own subject.
+    expect(worthinessSignals('Fires spread north of Athens', { slug: 'greece-fires', name: 'Greece Fires Tracker' }).eventWords).toEqual([]);
+  });
+
   it('flags retrospectives, quote-led reactions and colour pieces as features', () => {
     for (const title of [
       'Homes surrounded a Serbian explosives plant for decades. Then disaster struck',
@@ -160,6 +184,12 @@ describe('publicAlertGate (the light scan\'s order: C-05, then worthiness)', () 
     expect(gate(byTitle('Sudan’s army bombs RSF')).withheld).toBeUndefined();
     expect(gate(byTitle('A military drone strike hit a paramilitary camp')).withheld).toBeUndefined();
     expect(gate(byTitle('LNG tanker hit in Strait of Hormuz')).withheld).toBeUndefined();
+  });
+
+  it('posts the Kerch bridge strike reported by the Kyiv Post through Google News (withheld as tier 4 on 2026-12-18)', () => {
+    const r = gate(byTitle('Russia’s Kerch Bridge Reportedly Struck'));
+    expect(r.publisher).toMatchObject({ name: 'Kyiv Post', via: 'Google News', tier: 2 });
+    expect(r.withheld).toBeUndefined();
   });
 
   it('applies C-05 first: a tier-4 lone publisher is withheld for its tier, whatever the headline', () => {

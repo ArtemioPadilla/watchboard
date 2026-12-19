@@ -12,6 +12,12 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Bot pushes (GITHUB_TOKEN) start no workflow, so a bot commit that turns
+  # main red stayed unseen until the next PR (2026-12-14, -16 and -19: new
+  # trackers, a new event type, a stale audit count). The daily run on main
+  # alerts the private ops chat instead.
+  schedule:
+    - cron: '29 6 * * *'
   # A PR opened with GITHUB_TOKEN (the self-heal repair PRs) starts no
   # workflow; self-heal.yml dispatches this one on the fix branch instead.
   #

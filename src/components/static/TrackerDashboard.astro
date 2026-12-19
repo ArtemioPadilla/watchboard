@@ -195,7 +195,7 @@ const faqSchema = isEnglish ? {
         />
       )}
 
-      <HeroKpiCombo meta={meta} kpis={kpis} locale={locale} temporal={config.temporal} />
+      <HeroKpiCombo meta={meta} kpis={kpis} locale={locale} temporal={config.temporal} trackerName={config.shortName} />
 
       <DegradedSources client:idle trackerSlug={config.slug} />
 

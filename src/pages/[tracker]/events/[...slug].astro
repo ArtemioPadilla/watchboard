@@ -6,6 +6,13 @@
  * Includes: NewsArticle + BreadcrumbList JSON-LD, OG meta, media gallery,
  * adjacent events sidebar, breadcrumb nav, share button, and CTA.
  *
+ * Next steps (audit 2026-12-19, step 8a): half the sessions start here and
+ * most left after it. The page carries a compact header (home, search, the
+ * tracker), the AI label with the methodology link, the tracker's five newest
+ * events, "More about" links to entity pages, a follow block (Telegram, the
+ * tracker's RSS), the site footer and, on phones, a sticky dashboard bar.
+ * Every event URL ends in `/` (eventPermalink), the canonical form.
+ *
  * Ontology (ON-09): "Also in" (the same happening as other trackers tell it),
  * "Key actors" (the catalog entities the event names) and, in the
  * NewsArticle, `about`/`mentions` with each entity's Wikidata item as
@@ -30,6 +37,10 @@ import AlsoIn from '../../../components/static/AlsoIn.astro';
 import KeyActors from '../../../components/static/KeyActors.astro';
 import { entityPath, hasEntityPage } from '../../../lib/ontology/entity-path';
 import { t } from '../../../i18n/translations';
+import Footer from '../../../components/static/Footer.astro';
+import ProvenanceBadge from '../../../components/static/ProvenanceBadge.astro';
+import type { Meta } from '../../../lib/schemas';
+import { eventArticleDates, eventMetaDescription, eventPageTitle, latestInTracker } from '../../../lib/event-page';
 
 export function getStaticPaths() {
   const trackers = loadAllTrackers().filter(t => t.status !== 'draft');
@@ -42,12 +53,13 @@ export function getStaticPaths() {
       allEvents: FlatEvent[];
       ogCutoff: string | null;
       alsoIn: AlsoInEntry[];
+      meta: Meta;
     };
   }[] = [];
 
   // First pass: every tracker's events, so "Also in" links only to event
   // pages this build creates.
-  const loaded: { config: TrackerConfig; allEvents: FlatEvent[] }[] = [];
+  const loaded: { config: TrackerConfig; allEvents: FlatEvent[]; meta: Meta }[] = [];
   const pages = new Set<string>();
   for (const config of trackers) {
     let data;
@@ -60,12 +72,12 @@ export function getStaticPaths() {
     const allEvents = flattenTimelineEvents(data.timeline)
       .sort((a, b) => a.resolvedDate.localeCompare(b.resolvedDate));
     for (const ev of allEvents) pages.add(`${config.slug}/${ev.id}`);
-    loaded.push({ config, allEvents });
+    loaded.push({ config, allEvents, meta: data.meta });
   }
   const graph = pageGraph();
   const hasPage = (tracker: string, id: string) => pages.has(`${tracker}/${id}`);
 
-  for (const { config, allEvents } of loaded) {
+  for (const { config, allEvents, meta } of loaded) {
     // Same input as the OG route's getStaticPaths, so both agree on which
     // events have their own card (src/lib/og-event-policy.ts).
     const ogCutoff = ogEventCutoff(allEvents);
@@ -85,6 +97,7 @@ export function getStaticPaths() {
           allEvents,
           ogCutoff,
           alsoIn: alsoIn(graph, config.slug, ev.id, hasPage)?.entries ?? [],
+          meta,
         },
       });
     }
@@ -101,20 +114,38 @@ interface Props {
   ogCutoff: string | null;
   /** Other trackers' events of the same happening (ON-09); [] when none. */
   alsoIn?: AlsoInEntry[];
+  /** The tracker's meta, for the site footer. */
+  meta?: Meta;
 }
 
-const { config, event, adjacentEvents, ogCutoff, alsoIn: alsoInEntries = [] } = Astro.props;
+const { config, event, adjacentEvents, allEvents = [], ogCutoff, alsoIn: alsoInEntries = [], meta } = Astro.props;
 const graph = pageGraph();
 const keyActors = eventActors(graph, config.slug, event.id, 'en');
 const entitiesLD = eventEntitiesJsonLd(graph, config.slug, event.id);
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : `${base}/`;
 const siteUrl = import.meta.env.SITE || 'https://watchboard.dev';
-const slug = eventToSlug(event.resolvedDate, event.id);
-const pageUrl = `${siteUrl}${basePath}${config.slug}/events/${slug}`;
+// The canonical URL, trailing slash included (BaseLayout's canonical is the
+// page's own URL): JSON-LD, breadcrumb and Share all use this one.
+const pagePath = eventPermalink(config.slug, event.resolvedDate, event.id, basePath);
+const pageUrl = `${siteUrl}${pagePath}`;
 // Older events have no card of their own; they share the tracker card.
 const ogImageUrl = eventOgImageUrl({ siteUrl, basePath, trackerSlug: config.slug, event, cutoff: ogCutoff });
 const dashboardUrl = `${basePath}${config.slug}/`;
+const searchUrl = `${basePath}search/`;
+const rssUrl = `${basePath}${config.slug}/rss.xml`;
+const TELEGRAM_URL = 'https://t.me/watchboard_dev';
+const latestEvents = latestInTracker(allEvents, event.id);
+// "More about": the event's actors that have an entity page (ON-10).
+const moreAbout = keyActors.filter((a) => hasEntityPage(a.id)).slice(0, 3);
+const articleDates = eventArticleDates(event);
+// Everything on a tracker page is written by the pipelines unless marked
+// Editorial (/methodology/): the event text is AI-written from its sources.
+const eventProvenance = { method: 'llm' as const, model: 'claude', ...(articleDates.dateModified ? { generatedAt: articleDates.dateModified } : {}) };
+const shortDate = (d: string) => {
+  const [y, m, day] = d.split('-');
+  return new Date(`${y}-${m}-${day}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+};
 
 // Format display date from resolvedDate (YYYY-MM-DD -> readable)
 const dateParts = event.resolvedDate.split('-');
@@ -153,9 +184,10 @@ const newsArticleLD = {
   "@context": "https://schema.org",
   "@type": "NewsArticle",
   "headline": event.title,
-  "description": event.detail,
-  "datePublished": event.resolvedDate,
-  "dateModified": event.lastUpdated || event.resolvedDate,
+  "description": eventMetaDescription(event.detail),
+  // When the pipeline wrote the event, never the day it happened (a 1940
+  // event is not a 1940 article); omitted when the data has no such date.
+  ...articleDates,
   "url": pageUrl,
   "image": event.media?.[0]?.thumbnail || event.media?.[0]?.url || ogImageUrl,
   "author": {
@@ -167,9 +199,12 @@ const newsArticleLD = {
     "@type": "Organization",
     "name": "Watchboard",
     "url": siteUrl,
+    // Google wants a raster logo for publishers (#648 added the PNG icons).
     "logo": {
       "@type": "ImageObject",
-      "url": `${siteUrl}${basePath}favicon.svg`,
+      "url": `${siteUrl}${basePath}icons/icon-512.png`,
+      "width": 512,
+      "height": 512,
     },
   },
   "mainEntityOfPage": {
@@ -181,8 +216,13 @@ const newsArticleLD = {
     "@id": `${siteUrl}${dashboardUrl}`,
     "name": config.name,
   },
-  // The catalog entities the event names (ON-05), Wikidata items as sameAs.
+  // The catalog entities the event names (ON-05), Wikidata items as sameAs,
+  // and the event itself, which carries the day it happened.
   ...entitiesLD,
+  "about": [
+    ...((entitiesLD as { about?: unknown[] }).about ?? []),
+    { "@type": "Event", "name": event.title, "startDate": event.resolvedDate },
+  ],
 };
 
 // JSON-LD: BreadcrumbList
@@ -211,17 +251,18 @@ const breadcrumbLD = {
   ],
 };
 
-// Page title
-const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
+// Page title and description, cut at a word (~70 / ~160 characters).
+const pageTitle = eventPageTitle(event.title, config.shortName);
+const pageDescription = eventMetaDescription(event.detail);
 ---
 
-<BaseLayout title={pageTitle} description={event.detail} trackerSlug={config.slug} githubRepo={config.githubRepo} ogImage={ogImageUrl} ogType="article">
+<BaseLayout title={pageTitle} description={pageDescription} trackerSlug={config.slug} githubRepo={config.githubRepo} ogImage={ogImageUrl} ogType="article">
   <Fragment slot="head">
     {/* og:type, og:image and twitter:image come from BaseLayout (ogType,
         ogImage): a second og:image here came AFTER the layout's tracker card,
         and crawlers take the first, so X showed the generic card. */}
-    <meta property="article:published_time" content={event.resolvedDate} />
-    {event.lastUpdated && <meta property="article:modified_time" content={event.lastUpdated} />}
+    {articleDates.datePublished && <meta property="article:published_time" content={articleDates.datePublished} />}
+    {articleDates.dateModified && <meta property="article:modified_time" content={articleDates.dateModified} />}
     <meta property="article:section" content={event.type} />
     <meta property="article:tag" content={config.shortName} />
 
@@ -235,6 +276,18 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
     {/* BreadcrumbList JSON-LD */}
     <script is:inline type="application/ld+json" set:html={jsonLd(breadcrumbLD)} />
   </Fragment>
+
+  {/* Compact site header: the page had no way home or to search. */}
+  <header class="event-topbar">
+    <a class="event-topbar-brand" href={basePath}>Watchboard</a>
+    <nav class="event-topbar-nav" aria-label="Site">
+      <a href={dashboardUrl} data-event-nav="tracker">{config.shortName}</a>
+      <a href={searchUrl} data-event-nav="search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Search
+      </a>
+    </nav>
+  </header>
 
   <main id="main-content" class="event-page">
     {/* Breadcrumb navigation */}
@@ -279,9 +332,15 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
               {displayDate}
             </time>
             <span class="meta-separator">|</span>
-            <span class="event-tracker">{config.shortName}</span>
+            <a class="event-tracker" href={dashboardUrl}>{config.shortName}</a>
             <ShareButton url={pageUrl} title={event.title} />
           </div>
+          <p class="event-provenance">
+            <ProvenanceBadge provenance={eventProvenance} locale="en" />
+          </p>
+          <a href={dashboardUrl} class="event-cta-inline" data-event-cta="inline">
+            Open the {config.shortName} dashboard &rarr;
+          </a>
         </header>
 
         {/* Detail */}
@@ -345,7 +404,7 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
           <h2 class="section-label">Sources</h2>
           <ul class="source-list">
             {event.sources.map((src) => (
-              <li class="source-item">
+              <li class={src.url ? 'source-item' : 'source-item source-item-plain'} data-source-linked={src.url ? 'true' : 'false'}>
                 <span class={`tier-badge ${tierClass(src.tier)}`}>
                   T{src.tier}
                 </span>
@@ -354,13 +413,53 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
                     {src.name}
                   </a>
                 ) : (
-                  <span>{src.name}</span>
+                  <span class="source-name" title="No link recorded for this source">{src.name}</span>
                 )}
                 <span class="tier-label">{tierLabel(src.tier)}</span>
                 {src.pole && <span class="pole-label">{src.pole}</span>}
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* "More about": the event's actors that have an entity page (ON-10). */}
+        {moreAbout.length > 0 && (
+          <section class="event-more-about" aria-labelledby="more-about-heading">
+            <h2 class="section-label" id="more-about-heading">More about</h2>
+            <ul class="more-about-list">
+              {moreAbout.map((a) => (
+                <li><a href={entityPath(a.id, 'en', basePath)} data-entity-id={a.id}>More about {a.label} &rarr;</a></li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {/* The tracker's newest events: the next thing to read, not the same day's neighbours. */}
+        {latestEvents.length > 0 && (
+          <section class="event-latest" aria-labelledby="latest-heading" data-testid="latest-in-tracker">
+            <h2 class="section-label" id="latest-heading">Latest in {config.shortName}</h2>
+            <ol class="latest-list">
+              {latestEvents.map((ev) => (
+                <li>
+                  <a href={eventPermalink(config.slug, ev.resolvedDate, ev.id, basePath)} class="latest-link">
+                    <time datetime={ev.resolvedDate}>{shortDate(ev.resolvedDate)}</time>
+                    <span class="latest-title">{ev.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <a href={dashboardUrl + '#timeline'} class="latest-all">All {config.shortName} events &rarr;</a>
+          </section>
+        )}
+
+        {/* Follow: where the next update arrives. */}
+        <section class="event-follow" aria-labelledby="follow-heading">
+          <h2 class="section-label" id="follow-heading">Follow {config.shortName}</h2>
+          <p class="follow-links">
+            <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" data-follow="telegram">Telegram channel</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href={rssUrl} data-follow="rss">RSS feed of this tracker</a>
+          </p>
         </section>
 
         {/* CTA */}
@@ -382,8 +481,7 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
           <div class="adjacent-group">
             <span class="adjacent-label">Earlier</span>
             {adjacentEvents.prev.map((adj) => {
-              const adjSlug = eventToSlug(adj.resolvedDate, adj.id);
-              const adjUrl = `${basePath}${config.slug}/events/${adjSlug}`;
+              const adjUrl = eventPermalink(config.slug, adj.resolvedDate, adj.id, basePath);
               const adjDateParts = adj.resolvedDate.split('-');
               const adjDisplay = new Date(`${adjDateParts[0]}-${adjDateParts[1]}-${adjDateParts[2]}T12:00:00Z`)
                 .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -410,8 +508,7 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
           <div class="adjacent-group">
             <span class="adjacent-label">Later</span>
             {adjacentEvents.next.map((adj) => {
-              const adjSlug = eventToSlug(adj.resolvedDate, adj.id);
-              const adjUrl = `${basePath}${config.slug}/events/${adjSlug}`;
+              const adjUrl = eventPermalink(config.slug, adj.resolvedDate, adj.id, basePath);
               const adjDateParts = adj.resolvedDate.split('-');
               const adjDisplay = new Date(`${adjDateParts[0]}-${adjDateParts[1]}-${adjDateParts[2]}T12:00:00Z`)
                 .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -434,7 +531,16 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
       </aside>
     </div>
     <SearchFacets kind="event" config={config} event={event} />
+
+    {/* Phones: the dashboard link stays in reach (the CTA sat ~150 px below
+        the fold). Fixed to the bottom; inside <main> so it is in a landmark. */}
+    <a href={dashboardUrl} class="event-sticky-cta" data-event-cta="sticky">
+      <span class="event-sticky-name">{config.shortName}</span>
+      <span class="event-sticky-go">Open dashboard &rarr;</span>
+    </a>
   </main>
+
+  {meta && <Footer meta={meta} trackerSlug={config.slug} githubRepo={config.githubRepo} />}
 </BaseLayout>
 
 <style>
@@ -866,10 +972,171 @@ const pageTitle = `${event.title} — ${config.shortName} — Watchboard`;
     color: var(--accent-blue);
   }
 
+  /* ── Compact site header ── */
+  .event-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0.75rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+  }
+  .event-topbar-brand {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  .event-topbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .event-topbar-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 24px;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  .event-topbar a:hover { color: var(--accent-blue); }
+
+  /* ── Provenance line and inline CTA ── */
+  .event-provenance {
+    margin: 0.6rem 0 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .event-tracker {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .event-cta-inline {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+    text-decoration: none;
+  }
+  .event-cta-inline:hover { text-decoration: underline; }
+
+  /* A source without a URL is a name, not a card that looks clickable. */
+  .source-item-plain {
+    background: none;
+    border-color: transparent;
+  }
+
+  /* ── More about / latest / follow ── */
+  .event-more-about,
+  .event-latest,
+  .event-follow {
+    margin-bottom: 2rem;
+  }
+  .more-about-list,
+  .latest-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .more-about-list a,
+  .follow-links a,
+  .latest-all {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: var(--accent-blue);
+    text-decoration: none;
+  }
+  .more-about-list a:hover,
+  .follow-links a:hover,
+  .latest-all:hover { text-decoration: underline; }
+  .latest-link {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.35rem 0;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .latest-link time {
+    flex: 0 0 6.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+  .latest-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+  .latest-link:hover .latest-title { color: var(--accent-blue); }
+  .latest-all {
+    display: inline-block;
+    margin-top: 0.6rem;
+  }
+  .follow-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  /* ── Sticky dashboard bar (phones only) ── */
+  .event-sticky-cta { display: none; }
+
   /* ── Responsive: single column on mobile ── */
   @media (max-width: 768px) {
     .event-page {
-      padding: 1rem 1rem 3rem;
+      /* Room for the sticky bar so it never covers the last lines. */
+      padding: 1rem 1rem 4.5rem;
+    }
+    .event-topbar {
+      padding: 0.6rem 1rem;
+    }
+    .event-sticky-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 48px;
+      padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+    .event-sticky-name {
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .event-sticky-go {
+      flex-shrink: 0;
+      color: var(--accent-blue);
+      font-weight: 600;
     }
     .event-layout {
       grid-template-columns: 1fr;

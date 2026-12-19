@@ -1,8 +1,13 @@
-import { useState, useMemo, useCallback, useEffect, useRef, memo } from 'react';
+import { useState, useMemo, useCallback, useEffect, useRef, memo, createContext, useContext } from 'react';
 import type { CSSProperties } from 'react';
 import { buildGeoTree, type GeoNode, type GeoTree } from '../../../lib/geo-utils';
 import { computeFreshness } from '../../../lib/tracker-directory-utils';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
+import { trackerHref, type Locale } from '../../../i18n/translations';
+import { isNewTabClick } from '../../../lib/link-click';
+
+/** The page locale, for the leaves' dashboard links (no prop drilling through the tree). */
+const LocaleContext = createContext<Locale>('en');
 
 // ── Props ──
 
@@ -22,6 +27,8 @@ interface Props {
   onClickGeoNode?: (nodeId: string, level: GeoNode['level']) => void;
   // Highlight path from globe click
   activeGeoPath?: string[] | null;
+  /** Page locale: tracker links keep its prefix (/es/x/). */
+  locale?: Locale;
 }
 
 // ── TrackerLeaf ──
@@ -49,18 +56,28 @@ const TrackerLeaf = memo(function TrackerLeaf({
         ? 'var(--accent-amber)'
         : 'var(--text-muted)';
 
+  // A real link to the dashboard (audit 2026-12-19): a plain click selects
+  // the tracker on the globe, a new-tab click or a crawler follows the link.
+  const href = trackerHref(basePath, tracker.slug, useContext(LocaleContext));
   return (
-    <div
+    <a
+      href={href}
       style={{
         ...S.leaf,
         borderLeftColor: isActive ? color : `${color}55`,
         background: isActive ? `${color}12` : 'transparent',
       }}
-      onClick={() => onSelect(isActive ? null : tracker.slug)}
-      onDoubleClick={() => { window.location.href = `${basePath}${tracker.slug}/`; }}
+      onClick={(e) => {
+        if (isNewTabClick(e)) return;
+        e.preventDefault();
+        onSelect(isActive ? null : tracker.slug);
+      }}
+      onDoubleClick={() => { window.location.href = href; }}
       onMouseEnter={() => onHover(tracker.slug)}
       onMouseLeave={() => onHover(null)}
       title={tracker.name}
+      data-tracker-slug={tracker.slug}
+      className="cc-geo-leaf"
     >
       <div style={S.leafLeft}>
         {tracker.icon && <span style={S.leafIcon}>{tracker.icon}</span>}
@@ -71,7 +88,7 @@ const TrackerLeaf = memo(function TrackerLeaf({
       <span style={{ ...S.leafAge, color: freshnessColor }}>
         {freshness.ageText}
       </span>
-    </div>
+    </a>
   );
 });
 
@@ -333,6 +350,7 @@ const GeoAccordion = memo(function GeoAccordion(props: Props) {
   }, [activeGeoPath]);
 
   return (
+    <LocaleContext.Provider value={props.locale ?? 'en'}>
     <div style={S.container}>
       {/* Global trackers */}
       {tree.global.length > 0 && (
@@ -395,6 +413,7 @@ const GeoAccordion = memo(function GeoAccordion(props: Props) {
         </div>
       )}
     </div>
+    </LocaleContext.Provider>
   );
 });
 
@@ -482,6 +501,8 @@ const S = {
     cursor: 'pointer',
     transition: 'background 0.12s, border-color 0.12s',
     userSelect: 'none' as const,
+    textDecoration: 'none',
+    color: 'inherit',
   } as CSSProperties,
 
   leafLeft: {

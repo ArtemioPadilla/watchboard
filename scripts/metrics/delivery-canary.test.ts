@@ -41,6 +41,9 @@ describe('evaluateDelivery', () => {
 
   it('artifact: 1 GB is the Pages limit; unreadable is unknown, not ok', () => {
     expect(status({ ...healthy, artifactBytes: 1_000_000_000 }).artifact).toBe('fail');
+    expect(status({ ...healthy, artifactBytes: 849_000_000 }).artifact).toBe('ok');
+    expect(status({ ...healthy, artifactBytes: 850_000_000 }).artifact).toBe('warn');
+    expect(status({ ...healthy, artifactBytes: 999_999_999 }).artifact).toBe('warn');
     expect(status({ ...healthy, artifactBytes: null }).artifact).toBe('unknown');
   });
 

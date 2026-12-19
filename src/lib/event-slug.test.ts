@@ -31,11 +31,11 @@ describe('eventToSlug', () => {
 describe('eventPermalink', () => {
   it('builds full permalink path', () => {
     expect(eventPermalink('iran-conflict', '2026-03-31', 'idf_day32'))
-      .toBe('/iran-conflict/events/2026-03-31-idf-day32');
+      .toBe('/iran-conflict/events/2026-03-31-idf-day32/');
   });
 
   it('accepts custom basePath', () => {
     expect(eventPermalink('iran-conflict', '2026-03-31', 'idf_day32', '/watchboard/'))
-      .toBe('/watchboard/iran-conflict/events/2026-03-31-idf-day32');
+      .toBe('/watchboard/iran-conflict/events/2026-03-31-idf-day32/');
   });
 });

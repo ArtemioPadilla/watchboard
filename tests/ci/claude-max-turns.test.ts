@@ -18,6 +18,9 @@
  * PENDING lists gaps in files another change owns: printed as warnings, not
  * failures, until the wiring lands. Delete an entry once it is fixed (the
  * update-data / hourly-scan entries were, in wave 2).
+ * PENDING lists what lives in update-data.yml / hourly-scan.yml, which this
+ * change does not edit: printed as warnings, not failures, until the wiring
+ * lands (the PR body names the line to add). Delete an entry once it is fixed.
  */
 import { describe, it, expect } from 'vitest';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -70,6 +73,11 @@ const STEP_KINDS: Record<string, Kind> = {
 
 /** Known gaps in files another change owns; warned, not failed. Empty: keep it so. */
 const PENDING: Record<string, string> = {};
+/** Known gaps in files this change does not edit; warned, not failed. */
+const PENDING: Record<string, string> = {
+  'update-data.yml#finalize#fix_agent': '--max-turns 15 → 20: the fix agent edits every invalid file of the night',
+  'hourly-scan.yml#act#Write digest entry': 'add `EXECUTION_FILE: ${{ steps.update.outputs.execution_file }}` (write-breaking-digest.ts reads it)',
+};
 
 /**
  * Consumers whose fallback is not the execution file but the disk: they

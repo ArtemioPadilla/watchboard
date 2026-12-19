@@ -36,6 +36,7 @@
  */
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -321,6 +322,7 @@ function main(argv: string[]): number {
   const r = checkAll({ now, maxLag, politicalDays });
   // resolve, not join: an absolute --out ($RUNNER_TEMP/…) stays absolute.
   const out = resolve(ROOT, arg('--out') ?? OUT_PATH);
+  const out = join(ROOT, arg('--out') ?? OUT_PATH);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, JSON.stringify(r, null, 2) + '\n');
   const list = arg('--list');

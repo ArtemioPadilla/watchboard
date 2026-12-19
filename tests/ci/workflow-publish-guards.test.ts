@@ -454,7 +454,11 @@ describe('translate-data.yml schedule', () => {
     const y = src();
     expect(y).toContain("- cron: '0 22 * * 3'");
     const resolve = y.split(/\n\s+- name: /).find((s) => s.startsWith('Resolve target trackers'))!;
-    expect(resolve).toContain("'0 22 * * 3') LOCALE=es; OPTIONAL=true ;;");
+    expect(resolve).toContain("'0 22 * * 3') LOCALE=es; OPTIONAL=true; MODE=extra ;;");
+    // The small daily Spanish runs (wave 2) are optional too, tiers 1-3 only.
+    expect(y).toContain("- cron: '0 22 * * 1,5,6'");
+    expect(resolve).toContain("'0 22 * * 1,5,6') LOCALE=es; OPTIONAL=true; MODE=small ;;");
+    expect(y).toMatch(/--max-chars 36000 --batches 1 --per-batch 5 --max-tier 3/);
     // The weekly runs are not optional.
     for (const c of ['0 22 * * 0', '0 22 * * 2', '0 22 * * 4']) {
       expect(resolve).toMatch(new RegExp(`'${c.replace(/\*/g, '\\*')}'\\) LOCALE=[a-z]{2} ;;`));

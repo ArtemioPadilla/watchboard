@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { firstThumbnail, usableMedia, thumbnailProblem, sizedThumbnail, hasUsableThumbnail, SMALL_THUMB_WIDTH } from './media-utils';
+import { firstThumbnail, usableMedia, thumbnailProblem, sizedThumbnail, hasUsableThumbnail, SMALL_THUMB_WIDTH, videoArchiveThumbnail, VIDEO_ARCHIVE_THUMB_WIDTH } from './media-utils';
 import { MediaItemSchema } from './schemas';
 
 describe('usableMedia', () => {
@@ -57,6 +57,9 @@ describe('thumbnailProblem', () => {
     expect(thumbnailProblem('https://en.wikipedia.org/wiki/2026_Afghanistan%E2%80%93Pakistan_war')).toBe('page-host');
     expect(thumbnailProblem('https://news.google.com/rss/articles/CBMiabc')).toBe('page-host');
     expect(thumbnailProblem('https://www.youtube.com/watch?v=abc')).toBe('page-host');
+    expect(thumbnailProblem('https://www.aljazeera.com/video/newsfeed/2026/12/1/clip')).toBe('page-host');
+    expect(thumbnailProblem('https://www.aljazeera.com/news/2026/4/7/story')).toBe('page-host');
+    expect(thumbnailProblem('https://www.aljazeera.com/wp-content/uploads/2026/12/x.jpg?resize=1920%2C1080')).toBeUndefined();
     expect(thumbnailProblem('not a url')).toBe('invalid-url');
     expect(thumbnailProblem('javascript:alert(1)')).toBe('invalid-url');
   });
@@ -112,10 +115,56 @@ describe('sizedThumbnail', () => {
     const ajPage = 'https://www.aljazeera.com/news/2026/4/7/story';
     expect(sizedThumbnail(ajPage, 160)).toBe(ajPage);
   });
+  it('maps Middle East Eye originals and other styles to the 448px landing_tile WebP', () => {
+    expect(sizedThumbnail('https://www.middleeasteye.net/sites/default/files/2026-12/yemen-houthi-saudi-attack.jpg', 160))
+      .toBe('https://www.middleeasteye.net/sites/default/files/styles/landing_tile/public/2026-12/yemen-houthi-saudi-attack.jpg.webp');
+    expect(sizedThumbnail('https://www.middleeasteye.net/sites/default/files/styles/max_2600x2600/public/2026-08/Untitled_0.jpg.jpg?itok=Pbfq5V9A', 160))
+      .toBe('https://www.middleeasteye.net/sites/default/files/styles/landing_tile/public/2026-08/Untitled_0.jpg.webp');
+    // Wider than the tile, or a file with no folder (no derivative): unchanged.
+    const wide = 'https://www.middleeasteye.net/sites/default/files/2026-12/a.jpg';
+    expect(sizedThumbnail(wide, 600)).toBe(wide);
+    const top = 'https://www.middleeasteye.net/sites/default/files/000_C6GC4P6.jpg';
+    expect(sizedThumbnail(top, 160)).toBe(top);
+  });
+  it('resizes NPR Brightspot dims3 and rebuilds signed dims4 from the S3 original', () => {
+    expect(sizedThumbnail('https://npr.brightspotcdn.com/dims3/default/strip/false/crop/6000x3375+0+0/resize/1400/quality/85/format/jpeg/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2F61%2F1f%2Fap.jpg', 160))
+      .toBe('https://npr.brightspotcdn.com/dims3/default/strip/false/crop/6000x3375+0+0/resize/160/quality/85/format/jpeg/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2F61%2F1f%2Fap.jpg');
+    expect(sizedThumbnail('https://npr.brightspotcdn.com/dims4/default/d077f73/2147483647/strip/true/crop/5492x3661+0+0/resize/880x587!/quality/90/?url=https%3A%2F%2Fnpr.brightspotcdn.com%2Fdims3%2Fdefault%2Fstrip%2Ffalse%2Fcrop%2F5492x3661%200%200%2Fresize%2F5492x3661%21%2F%3Furl%3Dhttp%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2F88%2Fbd%2Fg.jpg', 160))
+      .toBe('https://npr.brightspotcdn.com/dims3/default/strip/false/resize/160/quality/85/format/jpeg/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2F88%2Fbd%2Fg.jpg');
+  });
+  it('steps BBC ichef widths and drops the branded variant', () => {
+    expect(sizedThumbnail('https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/c2b8/live/3ce5.jpg', 160))
+      .toBe('https://ichef.bbci.co.uk/ace/standard/160/cpsprodpb/c2b8/live/3ce5.jpg');
+    expect(sizedThumbnail('https://ichef.bbci.co.uk/news/1024/branded_mundo/c98b/live/3652.jpg', 200))
+      .toBe('https://ichef.bbci.co.uk/news/240/cpsprodpb/c98b/live/3652.jpg');
+  });
+  it('rewrites ?w= hosts, checked cdn-cgi zones and Wikimedia down to 330px', () => {
+    expect(sizedThumbnail('https://i.abcnewsfe.com/a/62e5/wirestory_16x9.jpg?w=992', 160)).toBe('https://i.abcnewsfe.com/a/62e5/wirestory_16x9.jpg?w=160');
+    expect(sizedThumbnail('https://www.billboard.com/wp-content/uploads/2025/12/x-1800.jpg', 160)).toBe('https://www.billboard.com/wp-content/uploads/2025/12/x-1800.jpg?w=160');
+    expect(sizedThumbnail('https://image.starnewskorea.com/cdn-cgi/image/f=auto,w=1200,h=1931,fit=cover,q=high,sharpen=2/21/2026/09/a.jpg', 160))
+      .toBe('https://image.starnewskorea.com/cdn-cgi/image/f=auto,fit=cover,q=high,w=160/21/2026/09/a.jpg');
+    const otherZone = 'https://thegrio.com/cdn-cgi/image/w=1200/wp-content/uploads/a.jpg';
+    expect(sizedThumbnail(otherZone, 160)).toBe(otherZone);
+    expect(sizedThumbnail('https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Map.svg/1280px-Map.svg.png', 160))
+      .toBe('https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Map.svg/330px-Map.svg.png');
+    const w330 = 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/F-35.jpg/330px-F-35.jpg';
+    expect(sizedThumbnail(w330, 160)).toBe(w330);
+  });
   it('firstThumbnail({width}) returns a resized copy without mutating', () => {
     const media = [{ type: 'image' as const, url: 'https://aljazeera.com/news/x', thumbnail: 'https://www.aljazeera.com/wp-content/uploads/a.jpg?resize=1920%2C1440' }];
     const hit = firstThumbnail(media, { width: SMALL_THUMB_WIDTH });
     expect(hit?.thumbnail).toBe('https://www.aljazeera.com/wp-content/uploads/a.jpg?w=160');
     expect(media[0].thumbnail).toContain('resize=1920');
+  });
+});
+
+describe('videoArchiveThumbnail', () => {
+  it('drops article pages, upgrades http and sizes known CDNs', () => {
+    expect(videoArchiveThumbnail('https://www.thehindu.com/news/international/story/article70412345.ece')).toBeUndefined();
+    expect(videoArchiveThumbnail('https://www.youtube.com/watch?v=abc')).toBeUndefined();
+    expect(videoArchiveThumbnail(undefined)).toBeUndefined();
+    expect(videoArchiveThumbnail('http://www.naharnet.com/images/a.jpg')).toBe('https://www.naharnet.com/images/a.jpg');
+    expect(videoArchiveThumbnail('https://www.aljazeera.com/wp-content/uploads/2026/12/x.jpg?resize=1920%2C1080'))
+      .toBe(`https://www.aljazeera.com/wp-content/uploads/2026/12/x.jpg?w=${VIDEO_ARCHIVE_THUMB_WIDTH}`);
   });
 });

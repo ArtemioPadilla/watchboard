@@ -40,6 +40,7 @@
  * Pure: no I/O. The posting lives in scripts/hourly-light-scan.ts.
  */
 import {
+  blueskyDomainHandle,
   classifySource,
   hostOf,
   majorOutletForHost,
@@ -112,6 +113,12 @@ function aggregatorName(host: string | null): string {
  *     *.bsky.social handle is an ordinary account: social, tier 4.
  *   - t.me/<channel>/…  A channel name proves nothing on its own. A channel
  *     named after a listed major outlet keeps tier 2; any other is tier 4.
+ *   - news.google.com: Google News names the publisher in the item (the
+ *     " - Outlet" title tail it appends from its <source> element). When
+ *     that is a listed major outlet, the alert is that outlet's at tier 2,
+ *     "via Google News" (2026-12-19: the Kerch bridge strike reported by the
+ *     Kyiv Post was withheld as tier 4). Any other aggregator, and a Google
+ *     News item naming an unlisted outlet, stays tier 4.
  *   - anything else goes through classifySource(); aggregators stay tier 4.
  *
  * The feed registry's hint (`sourceTier`) can only make the tier worse: the
@@ -123,9 +130,10 @@ export function publisherOf(c: AlertSource): AlertPublisher {
   try { path = new URL(c.url).pathname.split('/').filter(Boolean); } catch { /* not a URL */ }
 
   if (host === 'bsky.app' && path[0] === 'profile' && path[1]) {
-    const handle = path[1].toLowerCase();
-    if (handle.endsWith('.bsky.social') || !handle.includes('.') || handle.startsWith('did:')) {
-      return { name: `@${handle} (Bluesky)`, tier: 4, outletTier: 4, key: handle };
+    const handle = blueskyDomainHandle(c.url);
+    if (!handle) {
+      const raw = path[1].toLowerCase();
+      return { name: `@${raw} (Bluesky)`, tier: 4, outletTier: 4, key: raw };
     }
     const cls = classifySource({ url: `https://${handle}/` });
     const outlet = majorOutletForHost(handle);
@@ -150,7 +158,8 @@ export function publisherOf(c: AlertSource): AlertPublisher {
     const named = outlet ? majorOutletForName(outlet) : null;
     const outletTier: Tier = named ? 2 : 4;
     const name = named?.name ?? outlet ?? via;
-    return { name, via, tier: 4, outletTier, key: name.toLowerCase() };
+    const tier: Tier = named && via === 'Google News' && host !== 'google.com' ? worse(outletTier, c.sourceTier) : 4;
+    return { name, via, tier, outletTier, key: name.toLowerCase() };
   }
   if (cls.kind === 'social' || cls.kind === 'reference') {
     const name = host ?? c.source ?? 'unknown';

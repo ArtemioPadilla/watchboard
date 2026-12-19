@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { FlatEvent } from '../../lib/timeline-utils';
-import { usableMedia } from '../../lib/media-utils';
+import { usableMedia, sizedThumbnail, SMALL_THUMB_WIDTH } from '../../lib/media-utils';
 import { t } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
 
@@ -188,7 +188,7 @@ export default function MapEventsPanel({ events, currentDate, isOpen, onToggle }
                           >
                             {m.thumbnail ? (
                               <span style={{ position: 'relative', display: 'inline-block', lineHeight: 0 }}>
-                                <img src={m.thumbnail} alt={m.caption || ''} className="map-event-thumb" loading="lazy" referrerPolicy="no-referrer" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+                                <img src={sizedThumbnail(m.thumbnail, SMALL_THUMB_WIDTH)} alt={m.caption || ''} className="map-event-thumb" width={60} height={40} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
                                 {m.type === 'video' && (
                                   <span style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '1.6rem', textShadow: '0 1px 4px rgba(0,0,0,0.8)', background: 'rgba(0,0,0,0.18)', pointerEvents: 'none' }} aria-hidden="true">&#9654;</span>
                                 )}

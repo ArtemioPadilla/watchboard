@@ -251,7 +251,9 @@ export interface TableStats {
  *
  * `trackerRank` maps slug → position (0 = most visible). `priority` is the
  * order of a string (default `priorityOf`); the simulation passes the old one
- * to compare.
+ * to compare. `maxTier` stops the run at that priority tier: the daily small
+ * run (translate-data.yml) sends tiers 1–3 only, so it never spends quota on
+ * the backlog; the stats still count every tier.
  */
 export function buildStringTable(opts: {
   files: PendingFile[];
@@ -261,8 +263,10 @@ export function buildStringTable(opts: {
   maxChars: number;
   maxChunks: number;
   priority?: (file: PendingFile, rootIndex: number, now: number) => Priority;
+  maxTier?: number;
 }): StringTable {
   const { files, trackerRank, memory, now, maxChars, maxChunks } = opts;
+  const maxTier = opts.maxTier ?? Infinity;
   const priority = opts.priority ?? priorityOf;
   type Occ = { s: FoundString; file: PendingFile; tier: number; group: number; sub: number; rank: number; fileOrder: number; order: number };
   const occs: Occ[] = [];
@@ -299,6 +303,8 @@ export function buildStringTable(opts: {
   let chars = 0;
   let n = 0;
   for (const item of ordered) {
+    // `ordered` is tier-major, so the first string past maxTier ends the run.
+    if (item.tier > maxTier) break;
     if (current.length && chars + item.text.length > maxChars) {
       chunks.push(current);
       current = [];

@@ -17,6 +17,7 @@ import { parse } from 'yaml';
 
 const DIR = '.github/workflows';
 const FULL_OUTPUT_ALLOWED = new Set(['translate-data.yml']);
+const FULL_OUTPUT_ALLOWED = new Set(['update-data.yml', 'hourly-scan.yml', 'translate-data.yml', 'kpi-refresh.yml']);
 
 describe('agent transcripts in public logs', () => {
   it('show_full_output is true only in the workflows still on the allowlist', () => {

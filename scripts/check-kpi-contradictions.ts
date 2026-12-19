@@ -31,6 +31,7 @@
  */
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -484,6 +485,7 @@ function main(argv: string[]): number {
   const report = checkAll({ now, days, tracker: arg('--tracker') });
   // resolve, not join: an absolute --out ($RUNNER_TEMP/…) stays absolute.
   const out = resolve(ROOT, arg('--out') ?? OUT_PATH);
+  const out = join(ROOT, arg('--out') ?? OUT_PATH);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, JSON.stringify(report, null, 2) + '\n');
   console.log(`[kpi-contradictions] ${report.count} of ${report.kpisChecked} KPIs on ${report.trackersChecked} live trackers contradicted by a newer event (window ${days} d) → ${arg('--out') ?? OUT_PATH}`);

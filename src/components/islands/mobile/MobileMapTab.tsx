@@ -187,7 +187,10 @@ function MapEventCard({ event, onDismiss }: { event: FlatEvent; onDismiss: () =>
           className="mtab-map-event-thumb"
           src={thumb}
           alt=""
+          width={48}
+          height={48}
           loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
         />

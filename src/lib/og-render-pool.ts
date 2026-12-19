@@ -23,7 +23,9 @@
  *
  * The child (src/lib/og-render-worker.mjs) makes exactly the call the pages
  * made in-process, `new Resvg(svg, { fitTo: { mode: 'width', value } })
- * .render().asPng()`, so a successful render is byte-identical.
+ * .render().asPng()`, then re-encodes it as a palette PNG with sharp
+ * (0.86 MB → 0.19 MB for a tracker card; same size and route). Set
+ * OG_PNG_TRUECOLOR=1 to get resvg's truecolour bytes unchanged.
  *
  * The child entry is plain .mjs resolved from process.cwd() at runtime, so
  * Vite/Astro never bundle or transform it (same as the Worker it replaces).

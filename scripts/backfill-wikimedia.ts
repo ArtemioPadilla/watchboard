@@ -9,9 +9,16 @@
  *   npx tsx scripts/backfill-wikimedia.ts --tracker mexico
  *   npx tsx scripts/backfill-wikimedia.ts --tracker mexico --dry-run
  *   npx tsx scripts/backfill-wikimedia.ts --max 50          (cap per-tracker)
+ *
+ * A search can return the wrong article (the Napoleonic Wars for Italy's
+ * 1940 declaration of war). Every hit goes through matchWikimedia()
+ * (scripts/lib/wikimedia-match.ts, the rule check-wikimedia-media.ts applies
+ * to the corpus) before it is written; a mismatch is logged and skipped.
  */
 import fs from 'fs';
 import path from 'path';
+import { matchWikimedia, type DocFreq } from './lib/wikimedia-match';
+import { corpusDocFreq, trackerWords } from './lib/wikimedia-match-node';
 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
@@ -49,6 +56,18 @@ interface TimelineEvent {
   detail?: string;
   sources?: EventSource[];
   media?: MediaItem[];
+}
+
+let docFreq: DocFreq | undefined;
+function corpusFreq(): DocFreq {
+  docFreq ??= corpusDocFreq(trackersDir);
+  return docFreq;
+}
+
+/** Why `entry` does not illustrate `ev`, or null when it plausibly does. */
+function mismatch(entry: MediaItem, ev: TimelineEvent, slug: string): string | null {
+  const v = matchWikimedia(entry, { title: ev.title, detail: ev.detail, year: ev.year, tracker: trackerWords(slug, trackersDir) }, corpusFreq());
+  return v.suspect ? v.reason ?? 'wikimedia-mismatch' : null;
 }
 
 function sleep(ms: number) { return new Promise<void>(r => setTimeout(r, ms)); }
@@ -183,6 +202,12 @@ async function processEvents(events: TimelineEvent[], slug: string, fileLabel: s
         source: `Wikimedia Commons / ${v.title.replace(/^File:/, '')}`,
         thumbnail: v.thumbnail,
       };
+      const whyNotVideo = mismatch(entry, ev, slug);
+      if (whyNotVideo) {
+        console.log(`  [${slug}/${fileLabel}] rejected "${ev.id}": ${whyNotVideo}`);
+        failed++;
+        continue;
+      }
       if (dryRun) {
         console.log(`  [${slug}/${fileLabel}] WOULD add commons-video "${ev.id}" -> ${v.title}`);
       } else {
@@ -205,6 +230,12 @@ async function processEvents(events: TimelineEvent[], slug: string, fileLabel: s
       source: `Wikipedia / ${hit.pageUrl.split('/wiki/')[1]?.replace(/_/g, ' ') || 'unknown'}`,
       thumbnail: hit.thumbnail,
     };
+    const whyNot = mismatch(entry, ev, slug);
+    if (whyNot) {
+      console.log(`  [${slug}/${fileLabel}] rejected (${hit.via}) "${ev.id}": ${whyNot}`);
+      failed++;
+      continue;
+    }
     if (dryRun) {
       console.log(`  [${slug}/${fileLabel}] WOULD add (${hit.via}) "${ev.id}" -> ${hit.thumbnail.slice(0, 80)}`);
     } else {

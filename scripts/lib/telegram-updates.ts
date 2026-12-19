@@ -59,6 +59,7 @@ import {
 } from './spanish-channels.js';
 import { topicKeyOf } from './topic-key.js';
 import { normalizeUrl, isStandingPage } from './event-lint.js';
+import { trackerNameEs } from '../../src/lib/tracker-names-es.js';
 
 export const BASE_URL = 'https://watchboard.dev';
 /** Pipelines whose breaking digests are hourly tracker updates. */
@@ -82,6 +83,8 @@ export const SUMMARY_LIMIT = 400;
 export const MAX_KPIS = 2;
 /** A KPI "moved recently" when updated with a non-zero structured delta within this many days. */
 export const KPI_RECENT_DAYS = 7;
+/** A KPI last verified longer ago than this is not shown under today's news (2026-12 audit). */
+export const KPI_MAX_AGE_DAYS = 30;
 /** An event belongs to an update when filed within this many days before the digest date. */
 export const EVENT_MATCH_DAYS = 2;
 
@@ -155,8 +158,10 @@ export interface SentEntry {
    * retried. rejected: Telegram refused it (4xx), nothing went public, not
    * retried because the same message would be refused again. capped: over the
    * per-run or daily cap — recorded so it is not posted hours late.
+   * duplicate: the same story as an update posted this run or within
+   * DUPLICATE_WINDOW_HOURS (often from a sibling tracker) — never posted.
    */
-  status: 'sent' | 'unknown' | 'rejected' | 'capped';
+  status: 'sent' | 'unknown' | 'rejected' | 'capped' | 'duplicate';
   telegramMessageId?: number | null;
   sentAt: string;
   reason?: string;
@@ -168,6 +173,8 @@ export interface SentEntry {
   linkEditedAt?: string;
   /** Why the event link was not edited in (expired, rejected). */
   linkEditSkipped?: string;
+  /** What the post was about, to recognise the same story later (see storyPrint). */
+  story?: StoryPrint;
 }
 
 export interface SentLog { entries: SentEntry[] }
@@ -341,7 +348,8 @@ export interface UpdateEvent {
 /**
  * The event an update is about. The digest's own `eventIds` first (only an
  * event filed near the digest date, so a dedupe rename or an old event the
- * agent touched never wins); for older digests, the event of that date (or
+ * agent touched never wins; with several, the one the summary is about, see
+ * bestRecordedEvent); for older digests, the event of that date (or
  * the day before) whose title shares the most words with the summary — at
  * least three words and half the title, and clearly ahead of the runner-up.
  * Anything less certain is no event: the post then links the tracker.
@@ -352,9 +360,15 @@ export function eventForUpdate(u: HourlyUpdate, t: Pick<TrackerLike, 'slug' | 'n
     const d = dayDiff(date, e.partitionDate);
     return typeof e.id === 'string' && e.id && d >= 0 && d <= EVENT_MATCH_DAYS;
   });
-  for (const id of u.eventIds ?? []) {
-    const hit = near.find((e) => e.id === id);
-    if (hit) return { event: hit, how: 'recorded' };
+  const recorded = (u.eventIds ?? []).map((id) => near.find((e) => e.id === id)).filter((e): e is EventLike => !!e)
+    .filter((e, i, all) => all.indexOf(e) === i);
+  if (recorded.length === 1) return { event: recorded[0], how: 'recorded' };
+  if (recorded.length > 1) {
+    // One update can write several events (the Yemen note on the Bedouin
+    // tents also filed a Saudi interception, listed first): the post links
+    // the one its text is about, or none — never simply the first.
+    const best = bestRecordedEvent(u.summary, recorded, topicWords(t));
+    return best ? { event: best, how: 'recorded' } : null;
   }
   const exclude = nameWords(t);
   const summary = contentWords(u.summary, exclude);
@@ -368,6 +382,27 @@ export function eventForUpdate(u: HourlyUpdate, t: Pick<TrackerLike, 'slug' | 'n
   if (!best || best.shared < 3 || best.share < 0.5) return null;
   if (second && second.shared >= 3 && best.share - second.share < 0.15) return null;
   return { event: best.e, how: 'matched' };
+}
+
+/**
+ * Among the events a digest recorded, the one whose title shares the most
+ * content words with the summary (the tracker's topic words left out, so
+ * "Houthi" on the Yemen tracker decides nothing): at least two shared words
+ * and clearly ahead of the runner-up. Otherwise null — the tracker link is
+ * better than another story's page.
+ */
+export function bestRecordedEvent(summary: string, events: EventLike[], exclude: ReadonlySet<string>): EventLike | null {
+  const words = contentWords(summary, exclude);
+  const scored = events.map((e) => {
+    const title = contentWords(e.title ?? '', exclude);
+    let shared = 0;
+    for (const w of title) if (words.has(w)) shared++;
+    return { e, shared, share: title.size ? shared / title.size : 0 };
+  }).sort((a, b) => b.shared - a.shared || b.share - a.share);
+  const [best, second] = scored;
+  if (!best || best.shared < 2) return null;
+  if (second && (second.shared >= best.shared || best.share - second.share < 0.15)) return null;
+  return best.e;
 }
 
 /** The date the event page is built under (src/lib/data.ts completes partial years from the partition). */
@@ -522,7 +557,9 @@ const kpiLabel = (label: string) => label.replace(/\s*\(as of [^)]*\)/gi, '').tr
  * At most MAX_KPIS KPIs: first those the update is about (kpiMatch, the
  * strongest first), then those updated within
  * KPI_RECENT_DAYS with a non-zero structured delta (newest first). Nothing
- * else: a population KPI under a story about an attack is noise. KPIs with a
+ * else: a population KPI under a story about an attack is noise. A KPI not
+ * re-verified within KPI_MAX_AGE_DAYS (or never dated) is left out: a figure
+ * from August under today's news reads as today's. KPIs with a
  * `dayCounter`, or labelled as a day counter, are skipped (their stored value
  * is recomputed at build time).
  */
@@ -532,13 +569,14 @@ export function relevantKpis(
   const exclude = topicWords(t);
   const words = contentWords(text, exclude);
   const recentCutoff = now.getTime() - KPI_RECENT_DAYS * DAY_MS;
+  const staleCutoff = now.getTime() - KPI_MAX_AGE_DAYS * DAY_MS;
   const rows = (t.kpis || []).filter((k) => k?.label && k?.value && !k.dayCounter && !COUNTER_LABEL.test(k.label)).map((k, i) => {
     const shared = kpiMatch(k, words, exclude);
     const updated = k.lastUpdated ? Date.parse(k.lastUpdated.length === 10 ? `${k.lastUpdated}T00:00:00Z` : k.lastUpdated) : NaN;
     const moved = Number.isFinite(updated) && updated >= recentCutoff && updated <= now.getTime() + DAY_MS
       && typeof k.deltaDetail?.value === 'number' && k.deltaDetail.value !== 0;
     return { k, i, shared, moved, updated: Number.isFinite(updated) ? updated : 0 };
-  });
+  }).filter((r) => r.updated >= staleCutoff);
   const matched = rows.filter((r) => r.shared > 0).sort((a, b) => b.shared - a.shared || b.updated - a.updated || a.i - b.i);
   const moved = rows.filter((r) => r.shared === 0 && r.moved).sort((a, b) => b.updated - a.updated || a.i - b.i);
   return [...matched, ...moved].slice(0, MAX_KPIS).map((r) => r.k);
@@ -660,6 +698,11 @@ export function displayName(t: Pick<TrackerLike, 'slug' | 'name' | 'shortName'>)
   return name || t.slug;
 }
 
+/** The Spanish short name (src/lib/tracker-names-es.ts), else the English one. */
+export function displayNameEs(t: Pick<TrackerLike, 'slug' | 'name' | 'shortName'>): string {
+  return trackerNameEs(t.slug) ?? displayName(t);
+}
+
 /** The tier scale in two words (src/lib/source-tiers.ts TIER_SCALE). */
 const TIER_WORD: Record<number, string> = { 1: 'official', 2: 'major outlet', 3: 'institutional', 4: 'unvetted' };
 
@@ -676,26 +719,64 @@ function sourceLine(e: EventLike, lang: ChannelLang = 'en'): string | null {
   return `${many}: ${rows.slice(0, 2).map(fmt).join('; ')}${extra > 0 ? `; ${extra} ${more}` : ''}`;
 }
 
+/**
+ * `text` cut to at most `max` characters at a space, with "…": never inside
+ * a word, and never at the period of an abbreviation such as "EE. UU."
+ * (clipAtWord reads ". " as a sentence end). A first word longer than `max`
+ * is kept whole.
+ */
+export function clipAtSpace(text: string, max: number): string {
+  const s = text.replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const words = s.split(' ');
+  const kept = [words[0]];
+  let len = words[0].length;
+  for (const w of words.slice(1)) {
+    if (len + 1 + w.length > max - 1) break;
+    kept.push(w);
+    len += 1 + w.length;
+  }
+  // "…territorio de…" reads as a cut: end on a content word.
+  while (kept.length > 1 && DANGLING.has(kept[kept.length - 1].toLowerCase())) kept.pop();
+  return kept.join(' ').replace(/[\s,;:–—-]+$/, '') + '…';
+}
+
+/** Function words a cut label should not end on (English and Spanish). */
+const DANGLING = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'en', 'y', 'e', 'o', 'u', 'a', 'al', 'por', 'para', 'con', 'sin', 'su', 'sus',
+  'the', 'of', 'and', 'or', 'in', 'on', 'to', 'for', 'an', 'at', 'by', 'with', 'from']);
+
+/**
+ * A KPI value a Spanish post can show: figures, symbols and short units
+ * ("1,200", "$5.1B", "3M", "23.5%"), not English words ("18.3 million",
+ * "Ongoing"). Values are never translated (they stay byte-identical to the
+ * English), so a value with a word in it would put English in a Spanish post.
+ */
+export function valueIsLanguageNeutral(value: string): boolean {
+  return !/[A-Za-z]{4,}/.test(stripNote(value));
+}
+
 function kpiLine(k: KpiLike, now: Date, lang: ChannelLang = 'en'): string {
   // Values and deltas are free text ("23 (Pentagon tally, per Oct 3…)"):
   // keep the figure, drop the parenthetical, and show a delta only if short.
-  const value = clipAtWord(stripNote(k.value!), 40);
+  const value = clipAtSpace(stripNote(k.value!), 40);
   const delta = k.delta ? stripNote(k.delta) : '';
   const asOf = lang === 'es' ? esShortDate(k.lastUpdated, now) : asOfLabel(k.lastUpdated, now);
   const label = lang === 'es' ? k.label!.replace(/\s*\((?:al|a partir del?|as of) [^)]*\)/gi, '').trim() || k.label!.trim() : kpiLabel(k.label!);
-  return `${clipAtWord(label, 48)}: ${value}${delta && delta.length <= 14 ? ` (${delta})` : ''}${asOf ? `, ${lang === 'es' ? 'al' : 'as of'} ${asOf}` : ''}`;
+  const shownDelta = delta && delta.length <= 14 && (lang === 'en' || valueIsLanguageNeutral(delta)) ? delta : '';
+  return `${clipAtSpace(label, 48)}: ${value}${shownDelta ? ` (${shownDelta})` : ''}${asOf ? `, ${lang === 'es' ? 'al' : 'as of'} ${asOf}` : ''}`;
 }
 
 /**
  * The Spanish versions of the KPIs the English post would show, by id, from
  * the served Spanish translation only. A KPI with no served Spanish text is
- * left out: a Spanish post never carries an English line.
+ * left out: a Spanish post never carries an English line. So is one whose
+ * value carries English words (values are not translated).
  */
 export function spanishKpis(english: KpiLike[], served: KpiLike[] | null | undefined): KpiLike[] {
   if (!served?.length) return [];
   const byId = new Map(served.filter((k) => k?.id).map((k) => [k.id!, k]));
   return english.map((k) => (k.id ? byId.get(k.id) : undefined))
-    .filter((k): k is KpiLike => !!k?.label && !!k?.value);
+    .filter((k): k is KpiLike => !!k?.label && !!k?.value && valueIsLanguageNeutral(k.value));
 }
 
 /**
@@ -764,7 +845,7 @@ export function formatUpdateMessageEs(
   const kpis = spanishKpis(relevantKpis(`${update.summary} ${event?.title ?? ''}`, tracker, now), tracker.kpisEs);
   for (const k of kpis) context.push(kpiLine(k, now, 'es'));
   const lines = [
-    `${emoji} <b>${escapeHtml(clipAtWord(displayName(tracker), 60))}</b> · actualización del tracker`,
+    `${emoji} <b>${escapeHtml(clipAtSpace(displayNameEs(tracker), 60))}</b> · actualización del tracker`,
     '',
     escapeHtml(clipAtWord(update.summaryEs ?? '', SUMMARY_LIMIT)),
     '',
@@ -775,6 +856,64 @@ export function formatUpdateMessageEs(
     disclosureLine({ format: 'html', locale: 'es' }),
   ];
   return lines.join('\n');
+}
+
+// ── The same story twice ───────────────────────────────────────────────────
+
+/** A story posted this long ago or less is not posted again, from any tracker. */
+export const DUPLICATE_WINDOW_HOURS = 24;
+/** Share of content words two summaries must have in common to be the same story. */
+export const DUPLICATE_WORD_OVERLAP = 0.6;
+
+/** What identifies a story across trackers: its event's source URLs and the summary's words. */
+export interface StoryPrint { urls: string[]; words: string[] }
+
+export function storyPrint(u: HourlyUpdate, t: Pick<TrackerLike, 'slug' | 'name' | 'shortName' | 'events'> | undefined): StoryPrint {
+  const event = t ? eventForUpdate(u, t)?.event ?? null : null;
+  const urls = [...new Set((event?.sources ?? [])
+    .map((s) => normalizeUrl(s?.url))
+    .filter((n): n is string => !!n && !isStandingPage(n)))];
+  return { urls, words: [...contentWords(u.summary)] };
+}
+
+/**
+ * Whether two prints are the same story: a shared source URL (live blogs and
+ * standing pages excluded), or summaries sharing at least
+ * DUPLICATE_WORD_OVERLAP of their words (Jaccard, five words or more). The
+ * week of 2026-12-12 posted the prisoner exchange on both ukraine-war and
+ * ukraine, and Zelensky's "nonsense" reply twice, with word-for-word the
+ * same summary.
+ */
+export function sameStory(a: StoryPrint, b: StoryPrint): boolean {
+  if (a.urls.some((u) => b.urls.includes(u))) return true;
+  if (a.words.length < 5 || b.words.length < 5) return false;
+  const bw = new Set(b.words);
+  const shared = a.words.filter((w) => bw.has(w)).length;
+  return shared / (a.words.length + b.words.length - shared) >= DUPLICATE_WORD_OVERLAP;
+}
+
+/**
+ * Splits `ordered` (best first) into updates to consider and duplicates: an
+ * update is a duplicate when it is the same story as one already posted
+ * (`posted`, from the sent log) or as a better-ranked update in this batch.
+ */
+export function splitDuplicates(
+  ordered: HourlyUpdate[], prints: Map<string, StoryPrint>, posted: ReadonlyArray<{ key: string; story: StoryPrint }>,
+): { unique: HourlyUpdate[]; duplicates: Array<{ update: HourlyUpdate; of: string }> } {
+  const unique: HourlyUpdate[] = [];
+  const duplicates: Array<{ update: HourlyUpdate; of: string }> = [];
+  const kept: Array<{ key: string; story: StoryPrint }> = [...posted];
+  for (const u of ordered) {
+    const print = prints.get(u.key);
+    const hit = print ? kept.find((k) => sameStory(print, k.story)) : undefined;
+    if (hit) {
+      duplicates.push({ update: u, of: hit.key });
+      continue;
+    }
+    unique.push(u);
+    if (print) kept.push({ key: u.key, story: print });
+  }
+  return { unique, duplicates };
 }
 
 /** Whether a page answers 200 (HEAD, redirects followed); any error is "no". */
@@ -973,9 +1112,23 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
     if (t && !activity.has(t.slug)) activity.set(t.slug, trackerActivity(t, started));
     return updatePriority(u, t, started, { postedRecently, activity: activity.get(u.tracker) });
   };
-  const { toSend, capped, alreadySent } = selectUpdates(updates, sentLog, started, undefined, priority);
+  // The same story from two trackers (ukraine and ukraine-war), or again
+  // within DUPLICATE_WINDOW_HOURS, is posted once: the best-ranked copy.
+  const known = new Set(sentLog.entries.map((e) => e.key));
+  const prints = new Map(updates.map((u) => [u.key, storyPrint(u, bySlug.get(u.tracker))]));
+  const windowStart = new Date(started.getTime() - DUPLICATE_WINDOW_HOURS * 3_600_000).toISOString();
+  const posted = sentLog.entries
+    .filter((e) => (e.status === 'sent' || e.status === 'unknown') && e.sentAt >= windowStart && e.story)
+    .map((e) => ({ key: e.key, story: e.story! }));
+  const ranked = updates.filter((u) => !known.has(u.key))
+    .map((u) => ({ u, p: priority(u) }))
+    .sort((a, b) => b.p - a.p || b.u.generatedAt.localeCompare(a.u.generatedAt))
+    .map((x) => x.u);
+  const { duplicates } = splitDuplicates(ranked, prints, posted);
+  const dupKeys = new Set(duplicates.map((d) => d.update.key));
+  const { toSend, capped, alreadySent } = selectUpdates(updates.filter((u) => !dupKeys.has(u.key)), sentLog, started, undefined, priority);
   log(`${tag} ${updates.length} hourly update(s)${lang === 'es' ? ' with a Spanish summary' : ''} in the last ${UPDATE_WINDOW_HOURS} h across ${trackers.length} trackers: ` +
-    `${alreadySent} already handled, ${toSend.length} to post, ${capped.length} over the cap`);
+    `${alreadySent} already handled, ${duplicates.length} duplicate(s), ${toSend.length} to post, ${capped.length} over the cap`);
 
   const record = (entry: SentEntry) => {
     sentLog = { entries: [...sentLog.entries, entry] };
@@ -987,6 +1140,11 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
     alerts = deps.loadAlerts?.() ?? [];
   } catch (err) {
     log(`::warning::${tag} could not read the light scan's alerts (${String(err)}) — updates are posted without replying to them`);
+  }
+
+  for (const d of duplicates) {
+    record({ key: d.update.key, status: 'duplicate', sentAt: now().toISOString(), reason: `same story as ${d.of}`, story: prints.get(d.update.key) });
+    log(`${tag} same story as ${d.of}, not posted: ${d.update.tracker} (${d.update.generatedAt})`);
   }
 
   for (const u of capped) {
@@ -1020,7 +1178,7 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
         until: new Date(Date.parse(sentAt) + LINK_EDIT_WINDOW_MINUTES * 60_000).toISOString(),
       } : null;
       record({
-        key: u.key, status: 'sent', telegramMessageId: outcome.messageId, sentAt,
+        key: u.key, status: 'sent', telegramMessageId: outcome.messageId, sentAt, story: prints.get(u.key),
         ...(reply ? { replyTo: reply.messageId } : {}),
         ...(linkEdit ? { linkEdit } : {}),
       });
@@ -1029,7 +1187,7 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
         `${reply ? `, reply to alert ${reply.messageId} by ${reply.how}` : ''}, priority ${priority(u)})`);
     } else if (outcome.status === 'unknown') {
       failures++;
-      record({ key: u.key, status: 'unknown', telegramMessageId: null, sentAt, reason: outcome.reason });
+      record({ key: u.key, status: 'unknown', telegramMessageId: null, sentAt, reason: outcome.reason, story: prints.get(u.key) });
       log(`::warning::Telegram outcome unknown for ${u.tracker}${lang === 'es' ? ' (Spanish channel)' : ''} (${outcome.reason}) — recorded as posted, never retried`);
       alert(`⚠️ Tracker update post for ${u.tracker}${lang === 'es' ? ' (Spanish channel)' : ''}: outcome unknown (${outcome.reason}). Recorded and NOT retried — check the channel.`);
     } else {

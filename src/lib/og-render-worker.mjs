@@ -10,8 +10,14 @@
  * has its own heap: if it dies, the pool retries that image once on a fresh
  * child and then emits a fallback PNG, and the build goes on.
  *
- * The render call is exactly the one the OG pages used to make in-process, so
- * a successful render is byte-identical.
+ * The render call is exactly the one the OG pages used to make in-process;
+ * its PNG is then re-encoded as a palette PNG with sharp (already a direct
+ * dependency), same 1200×630, same .png route and content type. resvg's
+ * truecolour PNG of a tracker card (satellite photo behind the text) is
+ * 0.8–1.0 MB; the 256-colour version is ~190 KB and an event card goes from
+ * ~44 to ~13 KB. In December 2026 those cards were a sixth of the Pages
+ * artifact that is capped at 1 GB. If sharp cannot load or fails on an
+ * image, the resvg PNG is sent unchanged: a heavier card, never a missing one.
  *
  * Protocol (IPC, serialization: 'advanced'):
  *   ← { id: number; svg: string; width: number }
@@ -25,20 +31,53 @@ if (typeof process.send !== 'function') {
   process.exit(2);
 }
 
-process.on('message', (msg) => {
+/** Palette PNG settings: quality 80 keeps text and gradients clean at 1200×630 (checked by eye). */
+const PALETTE_PNG = { palette: true, quality: 80, effort: 7, compressionLevel: 9 };
+
+let sharpPromise;
+function loadSharp() {
+  sharpPromise ??= import('sharp')
+    .then((m) => {
+      const sharp = m.default ?? m;
+      // One libvips thread per child: the pool already runs several children.
+      sharp.concurrency(1);
+      sharp.cache(false);
+      return sharp;
+    })
+    .catch((err) => {
+      console.warn(`og-render-worker: sharp unavailable, OG PNGs stay truecolour (${String(err)})`);
+      return null;
+    });
+  return sharpPromise;
+}
+
+async function quantise(png) {
+  if (process.env.OG_PNG_TRUECOLOR === '1') return png;
+  const sharp = await loadSharp();
+  if (!sharp) return png;
+  try {
+    const out = await sharp(png).png(PALETTE_PNG).toBuffer();
+    return out.length < png.length ? out : png;
+  } catch (err) {
+    console.warn(`og-render-worker: palette encoding failed, sending truecolour PNG (${String(err)})`);
+    return png;
+  }
+}
+
+process.on('message', async (msg) => {
   const { id, svg, width } = msg;
-  let reply;
+  let png;
   try {
     const resvg = new Resvg(svg, { fitTo: { mode: 'width', value: width } });
-    const pngBuffer = resvg.render().asPng();
-    // A plain copy: resvg's buffer is backed by native memory; copying keeps
-    // the reply an ordinary Uint8Array whatever the buffer's origin.
-    reply = { id, ok: true, png: new Uint8Array(pngBuffer) };
+    png = resvg.render().asPng();
   } catch (err) {
-    reply = { id, ok: false, error: String(err) };
+    process.send({ id, ok: false, error: String(err) });
+    return;
   }
-  process.send(reply);
+  const out = await quantise(png);
+  // A plain copy: resvg's buffer is backed by native memory; copying keeps
+  // the reply an ordinary Uint8Array whatever the buffer's origin.
+  process.send({ id, ok: true, png: new Uint8Array(out) });
 });
 
-// The parent went away (build finished or was killed): do not linger.
 process.on('disconnect', () => process.exit(0));

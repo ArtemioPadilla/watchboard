@@ -6,7 +6,10 @@ import { t } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
 import IslandErrorBoundary from './shared/IslandErrorBoundary';
 import { IslandErrorFallback } from './shared/IslandErrorFallback';
-import { usableMedia } from '../../lib/media-utils';
+import { usableMedia, sizedThumbnail } from '../../lib/media-utils';
+
+/** The expanded-detail strip draws 120×80; 320 covers 2.5× screens. */
+const DETAIL_THUMB_WIDTH = 320;
 
 function poleLabel(pole?: string): string | null {
   if (!pole) return null;
@@ -144,10 +147,13 @@ function TimelineSectionInner({ timeline }: Props) {
               {usableMedia(selected.media).filter(m => m.thumbnail).map((m, i) => (
                 <a key={i} href={m.url} target="_blank" rel="noopener noreferrer" className="tl-detail-media-link">
                   <img
-                    src={m.thumbnail!}
+                    src={sizedThumbnail(m.thumbnail!, DETAIL_THUMB_WIDTH)}
                     alt={m.caption || ''}
                     className="tl-detail-thumb"
+                    width={120}
+                    height={80}
                     loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     onError={(e) => { (e.target as HTMLImageElement).parentElement!.style.display = 'none'; }}
                   />
