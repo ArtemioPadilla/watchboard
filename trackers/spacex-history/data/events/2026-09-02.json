@@ -25,7 +25,9 @@
         "url": "https://spaceflightnow.com/2026/09/01/spacex-to-launch-starlink-mission-from-west-coast/",
         "caption": "Falcon 9 lifts off from Vandenberg Space Force Base carrying the Starlink 15-23 mission, September 2, 2026",
         "source": "Spaceflight Now",
-        "thumbnail": "http://spaceflightnow.com/wp-content/uploads/2026/09/20260902-Starlink-15-23-Feature-Image.jpg"
+        "thumbnail": "http://spaceflightnow.com/wp-content/uploads/2026/09/20260902-Starlink-15-23-Feature-Image.jpg",
+        "suspect": true,
+        "suspectReason": "insecure-http: thumbnail is http:// and https:// did not answer with an image (Dec 2026 probe)"
       }
     ],
     "lastUpdated": "2026-09-02T15:00:00.000Z"

@@ -103,18 +103,45 @@ describe('createRenderPool', () => {
     expect(p.stats).toMatchObject({ spawned: 2, maxActive: 2 });
   }, 20_000);
 
-  it('the real renderer process returns the same bytes as rendering in-process', async () => {
-    const svg =
-      '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">' +
-      '<rect width="1200" height="630" fill="#0d1117"/><rect width="1200" height="4" fill="#f85149"/>' +
-      '<circle cx="600" cy="315" r="120" fill="rgba(88,166,255,0.6)"/></svg>';
-    const expected = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
+  const SVG =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">' +
+    '<defs><linearGradient id="g"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#1f3a5f"/></linearGradient></defs>' +
+    '<rect width="1200" height="630" fill="url(#g)"/><rect width="1200" height="4" fill="#f85149"/>' +
+    '<circle cx="600" cy="315" r="120" fill="rgba(88,166,255,0.6)"/></svg>';
+
+  it('the real renderer returns a smaller palette PNG of the same picture', async () => {
+    const expected = new Resvg(SVG, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
 
     const p = createRenderPool({ workerPath: REAL });
     pools.push(p);
-    const out = await p.render(svg, 1200);
+    const out = await p.render(SVG, 1200);
     expect(out.ok).toBe(true);
-    expect(out.ok && Buffer.compare(out.png, expected)).toBe(0);
+    if (!out.ok) return;
+    expect(out.png.length).toBeLessThan(expected.length);
+    const meta = await sharp(out.png).metadata();
+    expect(meta).toMatchObject({ format: 'png', width: 1200, height: 630, isPalette: true });
+    // Same picture: mean channel error of a few levels (dithering moves single pixels more).
+    const a = await sharp(expected).removeAlpha().raw().toBuffer();
+    const b = await sharp(out.png).removeAlpha().raw().toBuffer();
+    expect(b.length).toBe(a.length);
+    let sum = 0;
+    for (let i = 0; i < a.length; i++) sum += Math.abs(a[i] - b[i]);
+    expect(sum / a.length).toBeLessThan(3);
+  }, 20_000);
+
+  it('OG_PNG_TRUECOLOR=1 returns the in-process resvg bytes unchanged', async () => {
+    const expected = new Resvg(SVG, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
+    const prev = process.env.OG_PNG_TRUECOLOR;
+    process.env.OG_PNG_TRUECOLOR = '1';
+    try {
+      const p = createRenderPool({ workerPath: REAL });
+      pools.push(p);
+      const out = await p.render(SVG, 1200);
+      expect(out.ok && Buffer.compare(out.png, expected)).toBe(0);
+    } finally {
+      if (prev === undefined) delete process.env.OG_PNG_TRUECOLOR;
+      else process.env.OG_PNG_TRUECOLOR = prev;
+    }
   }, 20_000);
 });
 

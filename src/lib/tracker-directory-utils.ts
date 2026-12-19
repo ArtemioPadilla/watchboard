@@ -35,7 +35,8 @@ export interface TrackerCardShell {
   aggregate?: boolean;
   startDate: string;
   endDate?: string;
-  sections: string[];
+  /** Not sent to the homepage (no CommandCenter surface reads it); TrackerDirectory only. */
+  sections?: string[];
   seriesId?: string;
   seriesName?: string;
   seriesOrder?: number;

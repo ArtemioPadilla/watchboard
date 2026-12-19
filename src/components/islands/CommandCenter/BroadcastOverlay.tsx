@@ -9,6 +9,7 @@ import { IslandErrorFallback } from '../shared/IslandErrorFallback';
 import { useTrackerDetail, prefetchTrackerDetail } from './useTrackerDetail';
 import MotionToggle from '../shared/MotionToggle';
 import { useMotionPreference } from '../shared/useMotionPreference';
+import { sizedThumbnail, SMALL_THUMB_WIDTH } from '../../../lib/media-utils';
 
 interface TrackerForOverlay {
   slug: string;
@@ -443,9 +444,12 @@ function BroadcastOverlayInner({
                   <img
                     key={compactThumbUrl}
                     className="broadcast-lt-compact-thumb"
-                    src={compactThumbUrl}
+                    src={sizedThumbnail(compactThumbUrl, SMALL_THUMB_WIDTH)}
                     alt=""
+                    width={64}
+                    height={64}
                     loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     onError={() => markThumbFailed(compactThumbUrl)}
                   />

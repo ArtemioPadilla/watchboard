@@ -19,7 +19,9 @@
         "url": "https://spaceflightnow.com/2026/08/06/blue-origin-identifies-engine-issue-behind-new-glenn-explosion/",
         "caption": "Blue Origin's New Glenn rocket explodes during a static fire test at LC-36, Cape Canaveral (May 28, 2026)",
         "source": "Spaceflight Now",
-        "thumbnail": "http://spaceflightnow.com/wp-content/uploads/2026/05/20260529_NG-4_static_fire_explosion.jpg"
+        "thumbnail": "http://spaceflightnow.com/wp-content/uploads/2026/05/20260529_NG-4_static_fire_explosion.jpg",
+        "suspect": true,
+        "suspectReason": "insecure-http: thumbnail is http:// and https:// did not answer with an image (Dec 2026 probe)"
       }
     ],
     "confidence": "medium",

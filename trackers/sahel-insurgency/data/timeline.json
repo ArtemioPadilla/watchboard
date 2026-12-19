@@ -928,7 +928,9 @@
             "type": "article",
             "url": "https://www.defense.gouv.fr",
             "source": "French MoD announcement",
-            "thumbnail": "http://www.defense.gouv.fr/sites/default/files/styles/16_9_md/public/ministere-armees/Bandeau%20Service%20national%20%2801%202026%29.jpg?itok=mVUA2Bev"
+            "thumbnail": "http://www.defense.gouv.fr/sites/default/files/styles/16_9_md/public/ministere-armees/Bandeau%20Service%20national%20%2801%202026%29.jpg?itok=mVUA2Bev",
+            "suspect": true,
+            "suspectReason": "insecure-http: thumbnail is http:// and https:// did not answer with an image (Dec 2026 probe)"
           }
         ]
       },

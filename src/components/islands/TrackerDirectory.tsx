@@ -668,7 +668,7 @@ const TrackerCard = memo(function TrackerCard({
 
       <div style={S.cardFooter}>
         <div style={S.features}>
-          <span style={S.featureBadge}>{tracker.sections.length} sections</span>
+          <span style={S.featureBadge}>{tracker.sections?.length ?? 0} sections</span>
           {tracker.mapEnabled && <span style={S.featureBadge}>Map</span>}
           {tracker.globeEnabled && <span style={S.featureBadge}>3D Globe</span>}
         </div>

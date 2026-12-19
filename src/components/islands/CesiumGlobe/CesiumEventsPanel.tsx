@@ -1,6 +1,6 @@
 import { useMemo, useState, useRef, useEffect } from 'react';
 import type { FlatEvent } from '../../../lib/timeline-utils';
-import { usableMedia } from '../../../lib/media-utils';
+import { usableMedia, sizedThumbnail, SMALL_THUMB_WIDTH } from '../../../lib/media-utils';
 
 interface Props {
   events: FlatEvent[];
@@ -187,7 +187,7 @@ export default function CesiumEventsPanel({ events, currentDate, isOpen, onToggl
                             className="globe-event-media-link"
                           >
                             {(m.type === 'image' || m.thumbnail) && m.thumbnail ? (
-                              <img src={m.thumbnail} alt={m.caption || ''} className="globe-event-thumb" loading="lazy" referrerPolicy="no-referrer" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+                              <img src={sizedThumbnail(m.thumbnail, SMALL_THUMB_WIDTH)} alt={m.caption || ''} className="globe-event-thumb" width={60} height={60} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
                             ) : m.type === 'video' ? (
                               <span className="globe-event-video-icon">&#9654; Video</span>
                             ) : (

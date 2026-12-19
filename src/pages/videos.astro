@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { loadVideoArchive } from '../lib/static-page-data';
+import { videoArchiveThumbnail } from '../lib/media-utils';
 
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : base + '/';
@@ -8,6 +9,11 @@ const basePath = base.endsWith('/') ? base : base + '/';
 // Resolved from the project root, not import.meta.url: see static-page-data.ts.
 // Throws (failing the build) if daily-log.json exists but does not parse.
 const allEntries = loadVideoArchive();
+
+// The log records whatever the renderer used, article URLs included (a
+// thehindu .ece page, an aljazeera /video/ page: blocked by ORB, a broken
+// frame). videoArchiveThumbnail applies usableMedia()'s rule, then the
+// 96 px row's size.
 ---
 
 <BaseLayout
@@ -52,8 +58,8 @@ const allEntries = loadVideoArchive();
             <ol class="video-day-items">
               {entry.items.map(item => (
                 <li class="video-item">
-                  {item.thumbnailUrl && (
-                    <img class="video-item-thumb" src={item.thumbnailUrl} alt={item.name} loading="lazy" referrerpolicy="no-referrer" />
+                  {videoArchiveThumbnail(item.thumbnailUrl) && (
+                    <img class="video-item-thumb" src={videoArchiveThumbnail(item.thumbnailUrl)} alt={item.name} width="96" height="64" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
                   )}
                   <div class="video-item-body">
                     <div class="video-item-title">

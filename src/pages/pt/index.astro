@@ -1,197 +1,22 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadAllTrackers } from '../../lib/tracker-registry';
-import { loadTrackerData } from '../../lib/data';
-import { computeActivity, countKpiDeltas } from '../../lib/activity-index';
-import { resolveEventDate } from '../../lib/timeline-utils';
 import CommandCenter from '../../components/islands/CommandCenter/CommandCenter';
 import { jsonLd } from '../../lib/json-ld';
 import { homeMeta } from '../../lib/home-meta';
+import { homepagePayload } from '../../lib/homepage-trackers';
 
 const trackers = loadAllTrackers();
 const nonDraft = trackers.filter(t => t.status !== 'draft');
 const home = homeMeta('pt', nonDraft.length);
-const active = trackers.filter(t => t.status === 'active');
-const liveTrackers = active.filter(t => t.temporal !== 'historical');
-const historicalTrackers = active.filter(t => t.temporal === 'historical');
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : `${base}/`;
 
-// Serialize tracker data for the CommandCenter island.
-//
-// PERF: this used to inline the full TrackerCardData (digestSummary,
-// digestSectionsUpdated, full eventImages array with eventDetail strings,
-// Spanish translations) for all ~95 trackers, which dominated the homepage
-// HTML. Detail fields are now served lazily from /api/cards/{slug}.json
-// and merged in by useTrackerDetail when a card is expanded / featured.
-// We still emit the scalars relevance sorting needs (recentEventCount,
-// avgSourceTier, sectionsUpdatedCount, isBreaking) so first-paint sort runs
-// without a fetch waterfall — see src/lib/relevance.ts.
-const serializedTrackers = nonDraft.map(t => {
-  let topKpis: Array<{ value: string; label: string }> = [];
-  let dayCount = 0;
-  let lastUpdated = t.startDate;
-  let headline: string | undefined;
-  let headlineEs: string | undefined;
-  let latestEventMedia: { url: string; source: string; tier: number } | undefined;
-  let isBreaking = false;
-  let recentEventCount = 0;
-  let avgSourceTier = 0;
-  let sectionsUpdatedCount = 0;
-  let activity: ReturnType<typeof computeActivity> | undefined;
-
-  try {
-    const data = loadTrackerData(t.slug, t.eraLabel);
-    topKpis = data.kpis.slice(0, 3);
-    dayCount = data.meta.dayCount;
-    lastUpdated = data.meta.lastUpdated;
-    headline = data.meta.heroHeadline?.replace(/<[^>]+>/g, ' ').replace(/\s{2,}/g, ' ').trim();
-    const latestDigest = data.digests[0];
-    if (latestDigest) {
-      sectionsUpdatedCount = latestDigest.sectionsUpdated?.length ?? 0;
-    }
-
-    // Latest hero thumbnail only — the full eventImages[] gallery lives in
-    // /api/cards/{slug}.json. Walk events newest-first and pick the first
-    // T1/T2 image we find.
-    const allEvents = data.timeline.flatMap(era => era.events).reverse();
-    for (const evt of allEvents) {
-      if (latestEventMedia) break;
-      if (!evt.media?.length) continue;
-      const bestSource = evt.sources
-        .filter(s => s.tier <= 2)
-        .sort((a, b) => a.tier - b.tier)[0];
-      if (!bestSource) continue;
-      const image = evt.media.find(m => m.thumbnail);
-      if (image) {
-        latestEventMedia = {
-          url: image.thumbnail!,
-          source: image.source || bestSource.name,
-          tier: bestSource.tier,
-        };
-      }
-    }
-
-    // Compute relevance scoring inputs
-    const nowMs = Date.now();
-    const sevenDaysAgo = nowMs - 7 * 24 * 3600_000;
-    const oneDayAgo = nowMs - 24 * 3600_000;
-    let recentTierSum = 0;
-    let recentTierCount = 0;
-    let last24hCount = 0;
-    let hasT1InLast24h = false;
-    for (const evt of allEvents) {
-      const evtDate = new Date(evt.date).getTime();
-      if (evtDate >= sevenDaysAgo) {
-        recentEventCount++;
-        for (const s of evt.sources) {
-          recentTierSum += s.tier;
-          recentTierCount++;
-        }
-      }
-      if (evtDate >= oneDayAgo) {
-        last24hCount++;
-        if (evt.sources.some(s => s.tier === 1)) hasT1InLast24h = true;
-      }
-    }
-    avgSourceTier = recentTierCount > 0 ? recentTierSum / recentTierCount : 4;
-    activity = computeActivity({
-      // Timeline events carry a human `year` string, not a date: resolve it
-      // the same way generate-api does or every event falls outside the window.
-      events: allEvents.map(e => ({ date: resolveEventDate(e.year) ?? '', sources: e.sources })),
-      breaking: data.meta.breaking,
-      lastUpdated: data.meta.lastUpdated,
-      sectionsUpdatedCount,
-      kpiDeltaCount: countKpiDeltas(data.kpis),
-      latestDigestDate: latestDigest?.date ?? null,
-      temporal: t.temporal,
-      updateIntervalDays: t.updateIntervalDays,
-    });
-    // Explicit breaking flag from meta takes precedence; fall back to heuristic
-    isBreaking = data.meta.breaking ?? (last24hCount >= 3 && hasT1InLast24h);
-  } catch {
-    // Tracker may not have data yet — use config defaults
-  }
-
-  // Spanish hero headline only — kept in the shell so /es/ collapsed cards
-  // render the translated string on first paint. Long-form ES copy lives in
-  // /api/cards/{slug}.json (descriptionEs, topKpisEs).
-  try {
-    const esData = loadTrackerData(t.slug, t.eraLabel, 'es');
-    headlineEs = esData.meta.heroHeadline?.replace(/<[^>]+>/g, ' ').replace(/\s{2,}/g, ' ').trim();
-  } catch {
-    // No Spanish data — fall back to English headline.
-  }
-
-  return {
-    slug: t.slug,
-    shortName: t.shortName,
-    name: t.name,
-    description: t.description,
-    icon: t.icon,
-    color: t.color,
-    status: t.status,
-    temporal: t.temporal,
-    domain: t.domain,
-    region: t.region,
-    country: t.country,
-    state: t.state,
-    city: t.city,
-    neighborhood: t.neighborhood,
-    geoPath: t.geoPath,
-    geoSecondary: t.geoSecondary,
-    aggregate: t.aggregate,
-    startDate: t.startDate,
-    endDate: t.endDate,
-    sections: t.sections,
-    seriesId: t.series?.id,
-    seriesName: t.series?.name,
-    seriesOrder: t.series?.order,
-    isHub: t.series?.isHub,
-    mapEnabled: t.map?.enabled,
-    globeEnabled: t.globe?.enabled,
-    mapCenter: t.map?.center,
-    dayCount,
-    lastUpdated,
-    headline,
-    headlineEs,
-    topKpis,
-    latestEventMedia,
-    isBreaking,
-    recentEventCount,
-    avgSourceTier,
-    sectionsUpdatedCount,
-    // Score + window only: the factor breakdown rides in /api/cards/{slug}.json
-    // so the homepage HTML does not grow by 125 × factors (BL-026).
-    activity: activity ? { score: activity.score, windowDays: activity.windowDays } : undefined,
-  };
-});
-
-// Computed data for overlay nav and ticker
-const now = Date.now();
-const oneDayMs = 24 * 3600_000;
-const updatedTodayCount = serializedTrackers.filter(t => {
-  const updated = new Date(t.lastUpdated).getTime();
-  return now - updated < oneDayMs;
-}).length;
-
-// Breaking/trending trackers for the bottom ticker
-const breakingTrackers = [...serializedTrackers]
-  .filter(t => t.status === 'active' && (t.isBreaking || (t.recentEventCount || 0) > 0))
-  .sort((a, b) => {
-    if (a.isBreaking && !b.isBreaking) return -1;
-    if (!a.isBreaking && b.isBreaking) return 1;
-    return (b.recentEventCount || 0) - (a.recentEventCount || 0);
-  })
-  .slice(0, 12)
-  .map(t => ({
-    slug: t.slug,
-    shortName: t.shortName,
-    headline: t.headline,
-    icon: t.icon,
-    color: t.color,
-    isBreaking: t.isBreaking,
-  }));
+// Serialize tracker data for the CommandCenter island. One builder for the
+// four homepages; what it keeps (and why so little) is in
+// src/lib/homepage-trackers.ts. Detail fields are served lazily from
+// /api/cards/{slug}.json and merged in by useTrackerDetail.
+const payload = homepagePayload(trackers, 'pt');
 ---
 <BaseLayout title={home.title} description={home.description} locale="pt">
   <Fragment slot="head">
@@ -217,13 +42,13 @@ const breakingTrackers = [...serializedTrackers]
   </Fragment>
   <main id="main-content">
   <CommandCenter
-    trackers={serializedTrackers}
+    trackers={payload.trackers}
     basePath={basePath}
-    liveCount={liveTrackers.length}
-    historicalCount={historicalTrackers.length}
-    trackerCount={nonDraft.length}
-    updatedTodayCount={updatedTodayCount}
-    breakingTrackers={breakingTrackers}
+    liveCount={payload.liveCount}
+    historicalCount={payload.historicalCount}
+    trackerCount={payload.trackerCount}
+    updatedTodayCount={payload.updatedTodayCount}
+    breakingTrackers={payload.breakingTrackers}
     initialLocale="pt"
     client:idle
   />

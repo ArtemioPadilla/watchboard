@@ -660,7 +660,10 @@ function MobileEventCard({ event, isActive }: { event: FlatEvent; isActive: bool
             className="mobile-event-card-thumb"
             src={thumb}
             alt=""
+            width={60}
+            height={60}
             loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
           />
