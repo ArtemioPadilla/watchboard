@@ -445,5 +445,259 @@
     "threadTweets": null,
     "tweetId": null,
     "postedAt": null
+  },
+  {
+    "id": "d2d7b2d2-a26c-4be7-9407-f22923f08b31",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "ebola-outbreak",
+    "lang": "en",
+    "text": "The IMF unlocked $755 million for DR Congo as the Ebola outbreak spreads, Reuters reported on Dec 19.",
+    "hashtags": [
+      "#Ebola",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/ebola-outbreak/events/2026-12-19-imf-unlocks-755m-drc-ebola-dec-19",
+    "image": "https://watchboard.dev/og/ebola-outbreak/2026-12-19-imf-unlocks-755m-drc-ebola-dec-19.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-19T23:03:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.02,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 2 figures found in the ebola-outbreak data.",
+      "factChecks": [
+        {
+          "claim": "755",
+          "status": "verified",
+          "source": "ebola-outbreak data"
+        },
+        {
+          "claim": "19",
+          "status": "verified",
+          "source": "ebola-outbreak data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Single sourced figure from the tracker event title.",
+        "factChecks": [
+          {
+            "claim": "IMF unlocks $755 million",
+            "status": "verified",
+            "source": "Reuters via tracker event 2026-12-19"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "37d79915-54e2-4934-8c3d-149fb3865f1f",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "european-union",
+    "lang": "en",
+    "text": "The ECB raised its three key rates by 25 basis points on Dec 17, taking the deposit rate to 2.75% as the energy shock persists.",
+    "hashtags": [
+      "#ECB",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/european-union/events/2026-12-17-ecb-raises-rates-275-december-2026",
+    "image": "https://watchboard.dev/og/european-union/2026-12-17-ecb-raises-rates-275-december-2026.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-19T17:03:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.02,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 3 figures found in the european-union data.",
+      "factChecks": [
+        {
+          "claim": "25",
+          "status": "verified",
+          "source": "european-union data"
+        },
+        {
+          "claim": "17",
+          "status": "verified",
+          "source": "european-union data"
+        },
+        {
+          "claim": "2.75",
+          "status": "verified",
+          "source": "european-union data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Figures match the tracker digest and event.",
+        "factChecks": [
+          {
+            "claim": "deposit rate 2.75%, 25 bps",
+            "status": "verified",
+            "source": "tracker digest 2026-12-19"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "1f7b8ff6-0a18-491b-a471-a6b073fe3d17",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "france",
+    "lang": "en",
+    "text": "Prime Minister Lecornu survived a censure motion and the 2027 budget texts were adopted with National Rally forbearance, Le Monde reported on Dec 19.",
+    "hashtags": [
+      "#France",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/france/events/2026-12-19-lecornu-survives-censure-2027-budget-adopted",
+    "image": "https://watchboard.dev/og/france/2026-12-19-lecornu-survives-censure-2027-budget-adopted.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-19T18:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.02,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 2 figures found in the france data.",
+      "factChecks": [
+        {
+          "claim": "2027",
+          "status": "verified",
+          "source": "france data"
+        },
+        {
+          "claim": "19",
+          "status": "verified",
+          "source": "france data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Matches the digest; only 2027 appears as a number.",
+        "factChecks": []
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "31ea30b0-d1af-435d-a960-07b4483910f2",
+    "type": "digest",
+    "voice": "analyst",
+    "tracker": "gaza-war",
+    "lang": "en",
+    "text": "Hamas accused new Israeli PM Eisenkot of 'blatant disregard' for the Gaza ceasefire on Dec 19, Middle East Eye reported. The health ministry toll stands at 74,905.",
+    "hashtags": [
+      "#Gaza",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/gaza-war/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-19T22:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 2 figures found in the gaza-war data.",
+      "factChecks": [
+        {
+          "claim": "19",
+          "status": "verified",
+          "source": "gaza-war data"
+        },
+        {
+          "claim": "74,905",
+          "status": "verified",
+          "source": "gaza-war data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Toll matches the KPI; accusation attributed to Hamas.",
+        "factChecks": [
+          {
+            "claim": "toll 74,905",
+            "status": "verified",
+            "source": "Gaza War KPIs"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "6b7abbea-e3b8-4567-9f7c-37db287edeca",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "european-union",
+    "lang": "es",
+    "text": "El BCE subió sus tres tasas clave 25 puntos base el 17 de diciembre y llevó la tasa de depósito a 2.75% mientras persiste el choque energético.",
+    "hashtags": [
+      "#BCE",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/es/european-union/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-19T20:03:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 3 figures found in the european-union data.",
+      "factChecks": [
+        {
+          "claim": "25",
+          "status": "verified",
+          "source": "european-union data"
+        },
+        {
+          "claim": "17",
+          "status": "verified",
+          "source": "european-union data"
+        },
+        {
+          "claim": "2.75",
+          "status": "verified",
+          "source": "european-union data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Same figures as the English entry.",
+        "factChecks": [
+          {
+            "claim": "2.75%, 25 bps",
+            "status": "verified",
+            "source": "tracker digest"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
   }
 ]
