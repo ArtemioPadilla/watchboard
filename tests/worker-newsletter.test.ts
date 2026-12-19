@@ -6,8 +6,11 @@
  */
 import { describe, it, expect, vi } from 'vitest';
 import {
+  ADDRESS_DAILY_CAP,
+  ADDRESS_DAY_PREFIX,
   COOLDOWN_PREFIX,
   DAILY_COUNT_PREFIX,
+  SUBSCRIBE_BODY_MAX_BYTES,
   PENDING_PREFIX,
   addConfirmedContact,
   confirmationEmail,
@@ -15,6 +18,7 @@ import {
   type PendingSubscription,
 } from '../worker/handlers/newsletter';
 import worker, { type Env } from '../worker/index';
+import { NEWSLETTER_IP_LIMIT, memoryCounterStore } from '../worker/lib/rate-limit';
 import {
   DAILY_CONFIRMATION_CAP,
   NEWSLETTER_TOPICS,
@@ -364,6 +368,70 @@ describe('subscribe validation and abuse limits', () => {
     expect(store.get('newsletter:abc')).toBe(legacy['newsletter:abc']);
     // And the old address never received anything.
     expect(resend.calls.some((c) => JSON.stringify(c.body ?? '').includes('old@example.com'))).toBe(false);
+  });
+});
+
+describe('per-client and per-address limits (security audit 2026-12-19)', () => {
+  function req(ip: string, body: unknown = SIGNUP) {
+    return new Request(`${URL_BASE}/newsletter/subscribe`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': ip },
+      body: typeof body === 'string' ? body : JSON.stringify(body),
+    });
+  }
+
+  it(`answers 429 after ${NEWSLETTER_IP_LIMIT.limit} sign-ups an hour from one client, and sends nothing more`, async () => {
+    const k = fakeKv();
+    const resend = fakeResend();
+    const limiter = memoryCounterStore();
+    const env = envWith(k.kv, { RESEND_API_KEY: 're_test' });
+    let n = 0;
+    const deps = { fetch: resend.fetch, now: () => T0, randomToken: () => `tok-${n++}`, limiter };
+    const statuses: number[] = [];
+    for (let i = 0; i <= NEWSLETTER_IP_LIMIT.limit; i++) {
+      const res = await handleNewsletter(
+        req('203.0.113.7', { ...SIGNUP, email: `r${i}@example.com` }), env, '/newsletter/subscribe', deps,
+      );
+      statuses.push(res.status);
+    }
+    expect(statuses.slice(0, -1).every((s) => s === 202)).toBe(true);
+    expect(statuses.at(-1)).toBe(429);
+    expect(resend.calls.filter((c) => c.path === '/emails')).toHaveLength(NEWSLETTER_IP_LIMIT.limit);
+    // Another client is unaffected, and the address is never stored as an IP.
+    const other = await handleNewsletter(req('198.51.100.9', { ...SIGNUP, email: 'x@example.com' }), env, '/newsletter/subscribe', deps);
+    expect(other.status).toBe(202);
+    expect([...limiter.data.keys()].some((key) => key.includes('203.0.113.7'))).toBe(false);
+    // The over-limit request wrote nothing to KV.
+    expect([...k.store.keys()].some((key) => key.startsWith('rl:'))).toBe(false);
+  });
+
+  it(`sends at most ${ADDRESS_DAILY_CAP} confirmations to one address a day, with the same 202`, async () => {
+    const k = fakeKv();
+    const resend = fakeResend();
+    const env = envWith(k.kv, { RESEND_API_KEY: 're_test' });
+    let n = 0;
+    let now = T0;
+    const deps = { fetch: resend.fetch, now: () => now, randomToken: () => `tok-${n++}` };
+    for (let i = 0; i < ADDRESS_DAILY_CAP + 2; i++) {
+      // Two hours apart: the 1 h cooldown alone would allow every one of them.
+      now = T0 + i * 2 * 3600_000 - 10 * 3600_000;
+      k.store.forEach((_v, key) => { if (key.startsWith(COOLDOWN_PREFIX)) k.store.delete(key); });
+      const res = await handleNewsletter(postJson('/newsletter/subscribe', SIGNUP), env, '/newsletter/subscribe', deps);
+      expect(res.status).toBe(202);
+    }
+    expect(resend.calls.filter((c) => c.path === '/emails')).toHaveLength(ADDRESS_DAILY_CAP);
+    expect([...k.store.keys()].some((key) => key.startsWith(ADDRESS_DAY_PREFIX))).toBe(true);
+  });
+
+  it('refuses an oversized body with 413 before parsing it', async () => {
+    const k = fakeKv();
+    const resend = fakeResend();
+    const big = JSON.stringify({ ...SIGNUP, pad: 'x'.repeat(SUBSCRIBE_BODY_MAX_BYTES) });
+    const res = await handleNewsletter(req('203.0.113.8', big), envWith(k.kv, { RESEND_API_KEY: 're_test' }), '/newsletter/subscribe',
+      { fetch: resend.fetch, now: () => T0, randomToken: () => 't' });
+    expect(res.status).toBe(413);
+    expect(k.store.size).toBe(0);
+    expect(resend.fetch).not.toHaveBeenCalled();
   });
 });
 

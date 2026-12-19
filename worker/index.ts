@@ -8,6 +8,9 @@
  *   POST /unsubscribe            → remove push subscription
  *   GET  /preferences            → get subscription preferences
  *   PUT  /preferences            → update subscription preferences
+ *     The three writes accept only a browser push-service endpoint and
+ *     slugs on the site's directory, cap the body, and share a per-client
+ *     limit (429); see lib/push-subs.ts and lib/rate-limit.ts.
  *   POST /cron                   → manual RSS poll; requires
  *                                  `Authorization: Bearer <CRON_SECRET>`
  *                                  (401 otherwise, and always 401 while the
@@ -88,6 +91,8 @@ import { handleNewsletter } from './handlers/newsletter';
 import { dispatchStatus, runScheduledDispatch } from './handlers/dispatch';
 import { handleAlerts, type AlertsCache } from './handlers/alerts';
 import { isBearerAuthorized } from './auth';
+import { cacheCounterStore, kvCounterStore, type CounterStore } from './lib/rate-limit';
+import { DEFAULT_PUSH_DEPS, type PushDeps } from './handlers/push-deps';
 
 /** True only when CRON_SECRET is set and the request carries it as a bearer token. */
 export function isCronAuthorized(request: Request, env: Pick<Env, 'CRON_SECRET'>): boolean {
@@ -125,6 +130,15 @@ function edgeCache(): AlertsCache | undefined {
   return (globalThis as { caches?: { default?: AlertsCache } }).caches?.default;
 }
 
+/**
+ * Counters for the public routes' per-client limits: the edge cache where it
+ * exists (free, no daily quota), KV otherwise (local dev). See lib/rate-limit.ts.
+ */
+function rateLimitStore(env: Env): CounterStore {
+  const cache = edgeCache();
+  return cache ? cacheCounterStore(cache) : kvCounterStore(env.PUSH_SUBSCRIPTIONS);
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     // Handle CORS preflight
@@ -136,13 +150,14 @@ export default {
     const path = url.pathname.replace(/\/+$/, '') || '/';
 
     try {
+      const pushDeps: PushDeps = { ...DEFAULT_PUSH_DEPS, limiter: rateLimitStore(env) };
       switch (path) {
         case '/subscribe':
-          return corsResponse(await handleSubscribe(request, env));
+          return corsResponse(await handleSubscribe(request, env, pushDeps));
         case '/unsubscribe':
-          return corsResponse(await handleUnsubscribe(request, env));
+          return corsResponse(await handleUnsubscribe(request, env, pushDeps));
         case '/preferences':
-          return corsResponse(await handlePreferences(request, env));
+          return corsResponse(await handlePreferences(request, env, pushDeps));
         case '/cron':
           if (request.method !== 'POST') {
             return jsonResponse({ error: 'Method not allowed' }, 405);
@@ -177,7 +192,7 @@ export default {
         default:
           // Newsletter routes (all under /newsletter/*)
           if (path.startsWith('/newsletter')) {
-            return corsResponse(await handleNewsletter(request, env, path));
+            return corsResponse(await handleNewsletter(request, env, path, { limiter: pushDeps.limiter }));
           }
           return jsonResponse({ error: 'Not found' }, 404);
       }
