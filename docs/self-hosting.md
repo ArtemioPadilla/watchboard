@@ -110,7 +110,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `EXECUTION_FILE` | CI scripts | `scripts/kpi-refresh-check.ts` |
 | `FRESHNESS_CADENCE_FACTOR` | CI scripts | `scripts/check-data-freshness.ts` |
 | `FRESHNESS_GLOBAL_STALE_DAYS` | CI scripts | `scripts/check-data-freshness.ts` |
-| `FRESHNESS_KPI_STALE_RATIO` | CI scripts | `scripts/check-data-freshness.ts` |
+| `FRESHNESS_KPI_STALE_RATIO` | CI scripts | `scripts/check-data-freshness.ts`, `scripts/kpi-refresh-pick.ts` |
 | `FRESHNESS_STALE_RATIO` | CI scripts | `scripts/check-data-freshness.ts` |
 | `GH_TOKEN` | CI scripts | `scripts/tally-tracker-votes.ts` |
 | `GITHUB_OUTPUT` | CI scripts, video render | `scripts/check-data-freshness.ts`, `scripts/ci/freezer.ts`, `scripts/ci/parse-triage-plan.ts`, `scripts/ci/prune-candidates.ts`, `scripts/decider/prefilter.ts`, `scripts/kpi-refresh-check.ts`, `scripts/kpi-refresh-pick.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/record-heavy-triage.ts`, `scripts/self-review-pick.ts`, `scripts/story-queue.ts`, `scripts/translate/cli.ts`, `scripts/translation-run.ts`, `video/src/resolve-cut.ts` |
@@ -122,6 +122,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `KOKORO_PYTHON` | video render | `video/src/formats/cli.ts` |
 | `KOKORO_SPEED` | video render | `video/src/formats/cli.ts` |
 | `KOKORO_VOICE` | video render | `video/src/formats/cli.ts` |
+| `KPI_REFRESH_ADAPTIVE` | CI scripts | `scripts/kpi-refresh-pick.ts` |
 | `KPI_REFRESH_TRACKERS` | CI scripts | `scripts/kpi-refresh-pick.ts` |
 | `MAX_BACKFILL_GAPS` | CI scripts | `scripts/backfill-gaps.ts` |
 | `META_FB_PAGE_ID` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/meta-publish.ts` |
