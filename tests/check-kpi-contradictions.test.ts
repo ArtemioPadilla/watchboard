@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { checkAll, checkKpi, figures, kpiFigures, labelNames, loadContradictions, periodTokens } from '../scripts/check-kpi-contradictions';
+import { checkAll, checkHero, checkKpi, figures, heroContradictions, kpiFigures, labelNames, loadContradictions, periodTokens } from '../scripts/check-kpi-contradictions';
 
 const banxico = { id: 'banxico-rate', label: 'Banxico Policy Rate', value: '6.50%', lastUpdated: '2026-08-06T00:00:00Z' };
 const cut = { id: 'banxico-cut', title: 'Banxico unexpectedly cuts policy rate 25bp to 6.25% on a split 3-2 vote', detail: 'The bank raised its Q4 headline inflation forecast to 3.7%.' };
@@ -89,5 +89,43 @@ describe('checkAll + loadContradictions', () => {
     writeFileSync(out, JSON.stringify(r));
     expect(loadContradictions(out)).toEqual(new Map([['sheinbaum-presidency', new Set(['banxico-rate'])]]));
     expect(loadContradictions(join(dir, 'missing.json')).size).toBe(0);
+  });
+});
+
+describe('hero against KPI (round-2 audit: ebola 12,484 vs 13,210)', () => {
+  const cases = { id: 'kpi-total-cases-2026', label: 'Confirmed Cases (2026 DRC + Uganda + France)', value: '13,210 DRC + 20 Uganda + 1 France (Africa CDC, 12 Dec)', lastUpdated: '2026-12-18' };
+  const deaths = { id: 'kpi-deaths-2026', label: 'Deaths (2026 Outbreak)', value: '6,598 deaths in DRC (Africa CDC, 12 Dec) + 2 Uganda', lastUpdated: '2026-12-18' };
+  const cfr = { id: 'cfr', label: 'Case Fatality Rate', value: '~49.9%', lastUpdated: '2026-12-18' };
+  const meta = {
+    heroHeadline: 'Ebola Toll in DRC Reaches 12,484 Confirmed Cases and 6,162 Deaths as Outbreak Remains Uncontained',
+    heroSubtitle: 'ECDC data through 1 December show 12,484 confirmed cases; the fatality rate is 41%.',
+    provenance: { generatedAt: '2026-12-08T03:26:48.000Z' },
+  };
+
+  it('flags the headline counts a later KPI contradicts, and says which side is newer', () => {
+    const hs = heroContradictions('ebola-outbreak', [cases, deaths, cfr], meta, 2026);
+    expect(hs.map((h) => [h.kpiId, h.eventFigures, h.newer])).toEqual([
+      ['kpi-total-cases-2026', ['12,484 Confirmed Cases'], 'kpi'],
+      ['kpi-deaths-2026', ['6,162 Deaths'], 'kpi'],
+    ]);
+    // A hero written after the KPI: the KPI is the one behind.
+    expect(heroContradictions('e', [cases], { ...meta, provenance: { generatedAt: '2026-12-19T00:00:00Z' } }, 2026)[0].newer).toBe('hero');
+  });
+
+  it('agrees when the figures match, and reads neither the subtitle nor percentages', () => {
+    expect(checkHero('e', { ...cases, value: '12,484 DRC' }, meta, { uniqueCount: true, year: 2026 })).toBeNull();
+    expect(checkHero('e', cfr, meta, { uniqueCount: true, year: 2026 })).toBeNull();
+    // A side figure in the subtitle ("1,344 killed since the ceasefire") is not the running total.
+    const gaza = { id: 'gaza-total-deaths', label: 'Gaza Deaths', value: '74,893 killed', lastUpdated: '2026-12-17' };
+    expect(checkHero('israel-palestine', gaza, { heroHeadline: 'Eisenkot Sworn In as Prime Minister', heroSubtitle: 'The toll now exceeds 73,474, with 1,344 killed since the ceasefire.' }, { uniqueCount: true, year: 2026 })).toBeNull();
+  });
+
+  it('a newer hero puts the KPI in the rotation\'s contradicted map; an older one does not', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'kpi-hero-'));
+    const out = join(dir, 'kc.json');
+    const base = { tracker: 'e', kpiId: 'k', label: '', value: '', kpiLastUpdated: null, kind: 'count', kpiFigures: [], eventFigures: [], event: { id: 'meta.hero', date: '', title: '' }, sentence: '', heroGeneratedAt: null };
+    writeFileSync(out, JSON.stringify({ contradictions: [], hero: [{ ...base, kpiId: 'behind', newer: 'hero' }, { ...base, kpiId: 'fresh', newer: 'kpi' }] }));
+    expect(loadContradictions(out)).toEqual(new Map([['e', new Set(['behind'])]]));
+    rmSync(dir, { recursive: true, force: true });
   });
 });

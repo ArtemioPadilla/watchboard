@@ -93,6 +93,16 @@ describe('checkAll', () => {
     expect(r.trackers.map((t) => t.slug)).not.toContain('closed-war');
   });
 
+  it('a headline count that a later KPI contradicts makes the hero stale (ebola 12,484 vs 13,210)', () => {
+    tracker('outbreak', 'live', { heroHeadline: 'Ebola Toll Reaches 12,484 Confirmed Cases', heroSubtitle: 'Dec 18', provenance: { generatedAt: '2026-12-18' } }, { '2026-12-18': [] });
+    writeFileSync(join(dir, 'trackers', 'outbreak', 'data', 'kpis.json'), JSON.stringify([{ id: 'cases', label: 'Confirmed Cases', value: '13,210', lastUpdated: '2026-12-19' }]));
+    const r = checkAll({ root: dir, now: new Date('2026-12-19T12:00:00Z') });
+    const st = r.trackers.find((t) => t.slug === 'outbreak')!;
+    expect(st.stale).toBe(true);
+    expect(st.reasons).toEqual(['headline says 12,484 Confirmed Cases; KPI "Confirmed Cases" (2026-12-19) says 13,210']);
+    expect(r.stale).toContain('outbreak');
+  });
+
   it('skips inactive trackers whatever their events', () => {
     writeFileSync(join(dir, 'trackers', 'country', 'tracker.json'), JSON.stringify({ status: 'archived', temporal: 'historical' }));
     expect(checkAll({ root: dir, now: new Date('2026-12-19T12:00:00Z') }).stale).toEqual(['stale-one', 'less-stale']);

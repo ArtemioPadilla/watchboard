@@ -21,6 +21,14 @@
  * 0.5 % tolerance), the KPI is contradicted and the sentence is the
  * evidence; when one matches, the KPI agrees with the latest word on it.
  *
+ * Hero (round-2 audit: ebola-outbreak's hero said 12,484 confirmed cases,
+ * its KPI 13,210): the same rule reads the heroHeadline (counts only, see
+ * checkHero) as one more source, whatever its date, and records each disagreement under
+ * `hero` with the side that is newer — `meta.provenance.generatedAt`
+ * against the KPI's `lastUpdated`. A newer hero makes the KPI contradicted
+ * (the rotation reads it like an event's); a newer KPI means the hero is
+ * behind (the hero step's business).
+ *
  * Output: `public/_metrics/kpi-contradictions.json` (read by the KPI
  * rotation, `loadContradictions()`), a table in the step summary, and
  * `GITHUB_OUTPUT` `kpi_contradictions` (count) and `kpi_contradiction_trackers`
@@ -72,6 +80,13 @@ export interface Contradiction {
   sentence: string;
 }
 
+/** A KPI and the tracker's own hero stating different figures. */
+export interface HeroContradiction extends Contradiction {
+  /** Which of the two was written later (null: one of them is undated). */
+  newer: 'hero' | 'kpi' | null;
+  heroGeneratedAt: string | null;
+}
+
 export interface ContradictionReport {
   version: 1;
   generatedAt: string;
@@ -80,6 +95,9 @@ export interface ContradictionReport {
   kpisChecked: number;
   count: number;
   contradictions: Contradiction[];
+  /** KPIs the hero (headline + subtitle) states a different figure for. */
+  heroCount?: number;
+  hero?: HeroContradiction[];
 }
 
 const STOP = new Set(
@@ -318,7 +336,7 @@ export function checkKpi(
   tracker: string,
   kpi: KpiLike,
   events: Array<{ date: string; ev: EventLike }>,
-  opts: { uniqueCount?: boolean } = {},
+  opts: { uniqueCount?: boolean; anyDate?: boolean; year?: number } = {},
 ): Contradiction | null {
   if (kpi.dayCounter || typeof kpi.id !== 'string') return null;
   const label = String(kpi.label ?? '');
@@ -326,14 +344,14 @@ export function checkKpi(
   const kf = kpiFigures(label, value);
   if (!kf) return null;
   const subject = subjectWords(label);
-  const periods = periodTokens(label, Number((events[0]?.date ?? '').slice(0, 4)) || new Date().getUTCFullYear());
+  const periods = periodTokens(label, opts.year ?? (Number((events[0]?.date ?? '').slice(0, 4)) || new Date().getUTCFullYear()));
   const names = labelNames(label);
   // The tracker's only running count of this noun needs no subject words: "passes 7,800 confirmed cases" is about it.
   const subjectFree = kf.kind === 'count' && opts.uniqueCount === true && periods.length === 0;
   const since = typeof kpi.lastUpdated === 'string' ? kpi.lastUpdated.slice(0, 10) : '';
   for (const { date, ev } of events) {
     // Only an event dated after the KPI was last verified can show it is out of date.
-    if (since && date <= since) break;
+    if (since && date <= since && !opts.anyDate) break;
     const title = String(ev.title ?? '');
     for (const s of [title, ...sentences(String(ev.detail ?? ''))]) {
       const named = mentionsSubject(s, subject) && hasNames(s, names);
@@ -365,9 +383,41 @@ export function checkKpi(
   return null;
 }
 
+export interface HeroLike {
+  heroHeadline?: unknown;
+  heroSubtitle?: unknown;
+  provenance?: { generatedAt?: unknown } | null;
+}
+
+/**
+ * Does the hero state a different figure than the KPI? The hero is read as
+ * one event (headline as title, subtitle as detail) with the checkKpi rules,
+ * dates aside: both are on the page now, so one of them is wrong.
+ */
+export function checkHero(tracker: string, kpi: KpiLike, meta: HeroLike, opts: { uniqueCount?: boolean; year: number }): HeroContradiction | null {
+  // The headline only, and counts only: a subtitle is a paragraph of
+  // side figures ("1,344 killed since the ceasefire" next to the cumulative
+  // toll), and a percentage or an amount in a headline is as often a change
+  // as a level. Tried on 2026-12-19: with the subtitle and every kind, 8
+  // flags and none real; this way ebola-outbreak's 12,484 vs 13,210.
+  const title = typeof meta.heroHeadline === 'string' ? meta.heroHeadline : '';
+  if (!title) return null;
+  const kf = kpiFigures(String(kpi.label ?? ''), String(kpi.value ?? ''));
+  if (kf?.kind !== 'count') return null;
+  const gen = typeof meta.provenance?.generatedAt === 'string' ? meta.provenance.generatedAt : null;
+  const c = checkKpi(tracker, kpi, [{ date: gen ? gen.slice(0, 10) : '', ev: { id: 'meta.hero', title } }], { ...opts, anyDate: true });
+  if (!c) return null;
+  const kpiAt = typeof kpi.lastUpdated === 'string' ? kpi.lastUpdated : null;
+  const newer = gen && kpiAt && !Number.isNaN(Date.parse(gen)) && !Number.isNaN(Date.parse(kpiAt))
+    ? (Date.parse(gen) > Date.parse(kpiAt) ? 'hero' : 'kpi')
+    : null;
+  return { ...c, event: { id: 'meta.hero', date: gen ? gen.slice(0, 10) : '', title }, newer, heroGeneratedAt: gen };
+}
+
 interface TrackerFiles {
   slug: string;
   config: { status?: string; temporal?: string };
+  meta?: HeroLike;
   kpis: KpiLike[];
   /** Newest first. */
   events: Array<{ date: string; ev: EventLike }>;
@@ -398,7 +448,39 @@ export function loadTracker(root: string, slug: string, fromDate: string, toDate
       } catch { /* invalid partitions are validate-tracker-data's job */ }
     }
   }
-  return { slug, config, kpis, events };
+  let meta: HeroLike = {};
+  try {
+    const m = JSON.parse(readFileSync(join(dir, 'data', 'meta.json'), 'utf8'));
+    if (m && typeof m === 'object') meta = m;
+  } catch { /* no hero */ }
+  return { slug, config, kpis, events, meta };
+}
+
+/** Count KPIs per counted noun (no period in the label): a noun counted once is the tracker's running total of it. */
+function countNouns(kpis: KpiLike[], year: number): Map<string, number> {
+  const nounCount = new Map<string, number>();
+  for (const k of kpis) {
+    if (!k || typeof k !== 'object' || k.dayCounter) continue;
+    const kf = kpiFigures(String(k.label ?? ''), String(k.value ?? ''));
+    if (kf?.kind !== 'count' || periodTokens(String(k.label ?? ''), year).length) continue;
+    const noun = kf.figures[0].noun!;
+    nounCount.set(noun, (nounCount.get(noun) ?? 0) + 1);
+  }
+  return nounCount;
+}
+
+/** Every KPI of a tracker whose hero headline states another figure (checkHero). */
+export function heroContradictions(slug: string, kpis: KpiLike[], meta: HeroLike, year: number): HeroContradiction[] {
+  const nounCount = countNouns(kpis, year);
+  const out: HeroContradiction[] = [];
+  for (const k of kpis) {
+    if (!k || typeof k !== 'object' || k.dayCounter) continue;
+    const kf = kpiFigures(String(k.label ?? ''), String(k.value ?? ''));
+    const uniqueCount = kf?.kind === 'count' && nounCount.get(kf.figures[0].noun!) === 1;
+    const h = checkHero(slug, k, meta, { uniqueCount, year });
+    if (h) out.push(h);
+  }
+  return out;
 }
 
 export function checkAll(opts: { root?: string; now: Date; days?: number; tracker?: string }): ContradictionReport {
@@ -406,21 +488,14 @@ export function checkAll(opts: { root?: string; now: Date; days?: number; tracke
   const days = opts.days ?? DEFAULT_DAYS;
   const to = opts.now.toISOString().slice(0, 10);
   const from = new Date(opts.now.getTime() - days * DAY).toISOString().slice(0, 10);
-  const report: ContradictionReport = { version: 1, generatedAt: opts.now.toISOString(), windowDays: days, trackersChecked: 0, kpisChecked: 0, count: 0, contradictions: [] };
+  const report: ContradictionReport = { version: 1, generatedAt: opts.now.toISOString(), windowDays: days, trackersChecked: 0, kpisChecked: 0, count: 0, contradictions: [], heroCount: 0, hero: [] };
   for (const slug of readdirSync(join(root, 'trackers')).sort()) {
     if (opts.tracker && slug !== opts.tracker) continue;
     const t = loadTracker(root, slug, from, to);
     if (!t || t.config.status !== 'active' || t.config.temporal !== 'live') continue;
     report.trackersChecked++;
     const year = opts.now.getUTCFullYear();
-    const nounCount = new Map<string, number>();
-    for (const k of t.kpis) {
-      if (!k || typeof k !== 'object' || k.dayCounter) continue;
-      const kf = kpiFigures(String(k.label ?? ''), String(k.value ?? ''));
-      if (kf?.kind !== 'count' || periodTokens(String(k.label ?? ''), year).length) continue;
-      const noun = kf.figures[0].noun!;
-      nounCount.set(noun, (nounCount.get(noun) ?? 0) + 1);
-    }
+    const nounCount = countNouns(t.kpis, year);
     for (const k of t.kpis) {
       if (!k || typeof k !== 'object' || k.dayCounter) continue;
       report.kpisChecked++;
@@ -429,8 +504,10 @@ export function checkAll(opts: { root?: string; now: Date; days?: number; tracke
       const c = checkKpi(slug, k, t.events, { uniqueCount });
       if (c) report.contradictions.push(c);
     }
+    if (t.meta) report.hero!.push(...heroContradictions(slug, t.kpis, t.meta, year));
   }
   report.count = report.contradictions.length;
+  report.heroCount = report.hero!.length;
   return report;
 }
 
@@ -439,7 +516,8 @@ export function loadContradictions(path: string = join(ROOT, OUT_PATH)): Map<str
   const out = new Map<string, Set<string>>();
   try {
     const r = JSON.parse(readFileSync(path, 'utf8')) as ContradictionReport;
-    for (const c of r.contradictions ?? []) {
+    // A hero written after the KPI that states another figure contradicts it too.
+    for (const c of [...(r.contradictions ?? []), ...(r.hero ?? []).filter((h) => h.newer === 'hero')]) {
       const s = out.get(c.tracker) ?? new Set<string>();
       s.add(c.kpiId);
       out.set(c.tracker, s);
@@ -461,6 +539,13 @@ export function renderSummary(r: ContradictionReport): string {
     lines.push('| tracker | KPI | KPI says | event says | event |', '|---|---|---|---|---|');
     for (const c of r.contradictions) {
       lines.push(`| ${c.tracker} | ${cell(c.label)} | ${cell(c.kpiFigures.join(', '))} | ${cell(c.eventFigures.join(', '))} | ${c.event.date} ${cell(c.event.title.slice(0, 80))} |`);
+    }
+  }
+  const hero = r.hero ?? [];
+  if (hero.length) {
+    lines.push('', `**Hero against KPI:** ${hero.length} KPI(s) whose tracker's hero states another figure.`, '', '| tracker | KPI | KPI says | hero says | newer |', '|---|---|---|---|---|');
+    for (const h of hero) {
+      lines.push(`| ${h.tracker} | ${cell(h.label)} | ${cell(h.kpiFigures.join(', '))} | ${cell(h.eventFigures.join(', '))} | ${h.newer === 'hero' ? `hero (${h.event.date}): KPI behind` : h.newer === 'kpi' ? `KPI: hero behind (${h.event.date || 'undated'})` : 'unknown'} |`);
     }
   }
   return lines.join('\n') + '\n';
@@ -486,16 +571,16 @@ function main(argv: string[]): number {
   const out = resolve(ROOT, arg('--out') ?? OUT_PATH);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, JSON.stringify(report, null, 2) + '\n');
-  console.log(`[kpi-contradictions] ${report.count} of ${report.kpisChecked} KPIs on ${report.trackersChecked} live trackers contradicted by a newer event (window ${days} d) → ${arg('--out') ?? OUT_PATH}`);
+  console.log(`[kpi-contradictions] ${report.count} of ${report.kpisChecked} KPIs on ${report.trackersChecked} live trackers contradicted by a newer event (window ${days} d), ${report.heroCount} by their hero → ${arg('--out') ?? OUT_PATH}`);
   if (argv.includes('--print')) {
-    for (const c of report.contradictions) {
+    for (const c of [...report.contradictions, ...(report.hero ?? [])]) {
       console.log(`  ${c.tracker}/${c.kpiId}: KPI ${c.kpiFigures.join(', ')} (${c.kpiLastUpdated ?? 'undated'}) vs ${c.eventFigures.join(', ')} — ${c.event.date} ${c.event.id}\n      "${c.sentence}"`);
     }
   }
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, renderSummary(report));
   if (process.env.GITHUB_OUTPUT) {
     const slugs = [...new Set(report.contradictions.map((c) => c.tracker))];
-    appendFileSync(process.env.GITHUB_OUTPUT, `kpi_contradictions=${report.count}\nkpi_contradiction_trackers=${slugs.join(',')}\n`);
+    appendFileSync(process.env.GITHUB_OUTPUT, `kpi_contradictions=${report.count}\nkpi_contradiction_trackers=${slugs.join(',')}\nhero_kpi_contradictions=${report.heroCount ?? 0}\n`);
   }
   return 0;
 }
