@@ -1,4 +1,8 @@
 name: Self Review
+# A run the Worker scheduler dispatched carries the cron it stands in for in
+# its name; the guard job of GitHub's own schedule run looks for that marker
+# (scripts/ci/schedule-guard.ts). Empty for every other run: default name.
+run-name: ${{ inputs.scheduler_slot && format('{0} [scheduler {1}]', github.workflow, inputs.scheduler_slot) || '' }}
 
 # Weekly repo self-analysis. One dimension per run, chosen by rotation from
 # self-review/dimensions.json — six agent runs in one cron would be a lot of
@@ -13,6 +17,8 @@ name: Self Review
 
 on:
   schedule:
+    # The Worker scheduler dispatches it at 08:45 (worker/handlers/dispatch.ts);
+    # this cron is the fallback, skipped by the guard job when covered.
     - cron: '0 9 * * 2'   # Tuesdays 09:00 UTC, clear of the Sunday scout
   workflow_dispatch:
     inputs:
@@ -23,6 +29,10 @@ on:
         description: 'Analyse and print, file nothing'
         required: false
         default: 'false'
+      scheduler_slot:
+        description: 'Set only by the Worker scheduler: the cron of the scheduled run this dispatch stands in for'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -40,7 +50,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # One run per slot (scripts/ci/schedule-guard.ts): GitHub's schedule run
+  # stops here when the Worker scheduler already dispatched the same cron.
+  # Never blocks on its own failure: no output means the run goes ahead.
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        with:
+          sparse-checkout: scripts/ci/schedule-guard.ts
+          sparse-checkout-cone-mode: false
+      - name: Skip a schedule run the Worker scheduler already covered
+        id: check
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          WORKFLOW_FILE: self-review.yml
+        run: npx --yes tsx@4 scripts/ci/schedule-guard.ts
+
   review:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
