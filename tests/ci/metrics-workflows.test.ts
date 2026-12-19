@@ -55,7 +55,8 @@ describe('delivery canary (O-03)', () => {
   it('runs every few hours, the Claude credential check stays daily', () => {
     expect(wf).toMatch(/cron: '0 6 \* \* \*'/);
     expect(wf).toMatch(/cron: '23 \*\/3 \* \* \*'/);
-    expect(wf).toContain("if: github.event_name != 'schedule' || github.event.schedule == '0 6 * * *'");
+    // A Worker dispatch (scheduler_slot) counts as the cron it stands in for.
+    expect(wf).toContain("(github.event.schedule || inputs.scheduler_slot || '0 6 * * *') == '0 6 * * *'");
   });
 
   it('alerts the private ops chat only, and the dry-run input reaches --break', () => {

@@ -17,12 +17,15 @@ import {
   DISPATCH_RULES,
   GITHUB_REPO,
   kvKeyFor,
+  rulesDue,
   runScheduledDispatch,
   workflowsDue,
   type DispatchDeps,
   type DispatchRecord,
 } from '../worker/handlers/dispatch';
 import worker, { isCronAuthorized, type Env } from '../worker/index';
+import { cronMatches, nextFire, parseCron } from '../scripts/ci/schedule-guard';
+import { parse as parseYaml } from 'yaml';
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -66,16 +69,29 @@ const at = (iso: string) => Date.parse(iso);
 describe('workflowsDue', () => {
   it('dispatches the light scan in every quarter-hour slot', () => {
     for (const m of ['00', '15', '30', '45']) {
-      expect(workflowsDue(at(`2026-12-08T03:${m}:00Z`))).toEqual(['light-scan.yml']);
+      expect(workflowsDue(at(`2026-12-08T04:${m}:00Z`))).toEqual(['light-scan.yml']);
+      expect(workflowsDue(at(`2026-12-08T03:${m}:00Z`))).toContain('light-scan.yml');
     }
   });
 
   it('adds the social poster only in its four UTC slots, on the hour', () => {
     for (const h of ['08', '13', '18', '22']) {
       expect(workflowsDue(at(`2026-12-08T${h}:00:00Z`))).toEqual(['light-scan.yml', 'post-social-queue.yml']);
-      expect(workflowsDue(at(`2026-12-08T${h}:15:00Z`))).toEqual(['light-scan.yml']);
+      expect(workflowsDue(at(`2026-12-08T${h}:15:00Z`))).not.toContain('post-social-queue.yml');
     }
     expect(workflowsDue(at('2026-12-08T09:00:00Z'))).toEqual(['light-scan.yml']);
+  });
+
+  it('fires the weekly and per-day rules only on their weekdays', () => {
+    // 2026-12-20 is a Sunday, 12-21 a Monday, 12-22 a Tuesday.
+    const slotsAt = (t: string) => rulesDue(at(t)).filter((r) => r.workflow === 'translate-data.yml').map((r) => r.slot);
+    expect(slotsAt('2026-12-20T21:45:00Z')).toEqual(['0 22 * * 0']);
+    expect(slotsAt('2026-12-21T21:45:00Z')).toEqual(['0 22 * * 1,5,6']);
+    expect(slotsAt('2026-12-22T21:45:00Z')).toEqual(['0 22 * * 2']);
+    expect(slotsAt('2026-12-22T21:30:00Z')).toEqual([]);
+    expect(workflowsDue(at('2026-12-21T13:15:00Z'))).toContain('weekly-retro.yml');
+    expect(workflowsDue(at('2026-12-22T13:15:00Z'))).not.toContain('weekly-retro.yml');
+    expect(workflowsDue(at('2026-12-20T15:45:00Z'))).toContain('weekly-digest.yml');
   });
 
   it('maps a tick reported a few seconds late to its own slot', () => {
@@ -204,6 +220,16 @@ describe('runScheduledDispatch', () => {
     });
     const out = await runScheduledDispatch({ ...tick, scheduledTime: at('2026-12-08T13:15:00Z') }, env, d);
     expect(out.records[0]).toMatchObject({ ok: false, status: 0, error: 'connection reset' });
+  });
+
+  it('sends the slot as the scheduler_slot input for the guarded workflows', async () => {
+    const { env } = makeEnv({ GITHUB_DISPATCH_TOKEN: 'tok' });
+    const { d, fetchMock } = deps(async () => new Response(null, { status: 204 }));
+    // Sunday 21:45: the light scan and the Sunday Spanish translation.
+    const out = await runScheduledDispatch({ cron: DISPATCH_CRON, scheduledTime: at('2026-12-20T21:45:00Z') }, env, d);
+    expect(out.records.map((r) => r.workflow)).toEqual(['light-scan.yml', 'translate-data.yml']);
+    const bodies = fetchMock.mock.calls.map((c) => JSON.parse(String(c[1].body)));
+    expect(bodies).toEqual([{ ref: 'main' }, { ref: 'main', inputs: { scheduler_slot: '0 22 * * 0' } }]);
   });
 
   it('one failing workflow does not stop the other', async () => {
@@ -429,5 +455,85 @@ describe('light-scan.yml fallback guard', () => {
 
   it('runs the fallback when the run lookup fails', () => {
     expect(runGuard('schedule', 'fail').skip).toBe('false');
+  });
+});
+
+/**
+ * The guarded rules (wave 2). A dispatch with `slot` stands in for one cron of
+ * the workflow's own schedule; GitHub's late run of that cron must find it and
+ * stop (scripts/ci/schedule-guard.ts). That only works if the workflow names
+ * dispatched runs after the slot, has the guard job gating every other job,
+ * and the Worker fires before the cron, never after it.
+ */
+describe('guarded scheduler rules', () => {
+  const slotted = DISPATCH_RULES.filter((r) => r.slot);
+  const wf = (file: string) => readFileSync(path.join(ROOT, '.github/workflows', file), 'utf8');
+  const MIN = 60_000;
+
+  it('covers the workflows chosen for wave 2', () => {
+    expect([...new Set(slotted.map((r) => r.workflow))].sort()).toEqual([
+      'credential-canary.yml',
+      'metrics-daily.yml',
+      'translate-data.yml',
+      'weekly-digest.yml',
+      'weekly-retro.yml',
+    ]);
+  });
+
+  it.each([...new Set(slotted.map((r) => r.workflow))])('%s takes the slot, names the run after it and gates every job on the guard', (file) => {
+    const text = wf(file);
+    const y = parseYaml(text) as {
+      'run-name'?: string;
+      on: { schedule?: { cron: string }[]; workflow_dispatch?: { inputs?: Record<string, unknown> } };
+      jobs: Record<string, { needs?: string | string[]; if?: string; steps?: { run?: string; env?: Record<string, string> }[] }>;
+    };
+    expect(y['run-name']).toContain("format('{0} [scheduler {1}]', github.workflow, inputs.scheduler_slot)");
+    expect(y.on.workflow_dispatch?.inputs).toHaveProperty('scheduler_slot');
+    const crons = (y.on.schedule ?? []).map((s) => s.cron);
+    for (const r of slotted.filter((x) => x.workflow === file)) expect(crons, `${file} schedule`).toContain(r.slot);
+
+    const guard = y.jobs.guard;
+    expect(guard, `${file} guard job`).toBeTruthy();
+    expect(guard.if, 'the guard itself must never be skipped').toBeUndefined();
+    const check = guard.steps!.find((s) => s.run?.includes('scripts/ci/schedule-guard.ts'));
+    expect(check?.env?.WORKFLOW_FILE).toBe(file);
+    expect(check?.env?.EVENT_SCHEDULE).toBe('${{ github.event.schedule }}');
+    for (const [name, job] of Object.entries(y.jobs)) {
+      if (name === 'guard') continue;
+      const needs = ([] as string[]).concat(job.needs ?? []);
+      // Directly, or through a job that itself needs the guard.
+      const gated = needs.includes('guard') && (job.if ?? '').includes("needs.guard.outputs.skip != 'true'");
+      const viaOther = needs.some((n) => n !== 'guard' && ([] as string[]).concat(y.jobs[n]?.needs ?? []).includes('guard'));
+      expect(gated || viaOther, `${file}#${name} must wait for the guard`).toBe(true);
+    }
+  });
+
+  it('every guarded rule fires 1-30 min before its cron, and every cron fire has one', () => {
+    const start = at('2026-12-14T00:00:00Z');
+    const end = at('2026-12-28T00:00:00Z');
+    for (const r of slotted) {
+      const cron = parseCron(r.slot!);
+      const fires: number[] = [];
+      for (let t = start; t < end; t += 15 * MIN) if (rulesDue(t, [r]).length) fires.push(t);
+      expect(fires.length, r.slot).toBeGreaterThan(0);
+      for (const w of fires) {
+        const lead = (nextFire(r.slot!, w)! - w) / MIN;
+        expect(lead, `${r.workflow} ${r.slot} at ${new Date(w).toISOString()}`).toBeGreaterThan(0);
+        expect(lead).toBeLessThanOrEqual(30);
+      }
+      for (let t = start + 60 * MIN; t < end; t += MIN) {
+        if (!cronMatches(cron, t)) continue;
+        expect(fires.some((w) => w < t && t - w <= 30 * MIN), `${r.workflow} ${r.slot} fire at ${new Date(t).toISOString()} has no Worker dispatch before it`).toBe(true);
+      }
+    }
+  });
+
+  it("translate-data's crons are all covered, and each maps to a locale", () => {
+    const text = wf('translate-data.yml');
+    const crons = ((parseYaml(text) as { on: { schedule: { cron: string }[] } }).on.schedule).map((s) => s.cron);
+    for (const c of crons) {
+      expect(slotted.some((r) => r.workflow === 'translate-data.yml' && r.slot === c), c).toBe(true);
+      expect(text).toContain(`'${c}')`);
+    }
   });
 });

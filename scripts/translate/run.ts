@@ -63,6 +63,8 @@ export function extractRun(opts: {
   maxChars: number;
   maxChunks: number;
   now: number;
+  /** Send nothing past this priority tier (the daily small run: 3). */
+  maxTier?: number;
 }): { table: StringTable; rank: Map<string, number>; state: RunState } {
   const trackersDir = join(opts.root, 'trackers');
   const files = loadPending(trackersDir, opts.slugs, opts.locale);
@@ -83,6 +85,7 @@ export function extractRun(opts: {
     now: opts.now,
     maxChars: opts.maxChars,
     maxChunks: opts.maxChunks,
+    maxTier: opts.maxTier,
   });
   return { table, rank, state: { locale: opts.locale, slugs: opts.slugs, chunks: table.chunks } };
 }
