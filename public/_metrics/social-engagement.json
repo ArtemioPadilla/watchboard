@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T16:36:53.246Z",
+  "generatedAt": "2026-12-19T05:46:04.078Z",
   "windowStart": "2026-11-16",
   "followers": {
     "bluesky": 18,
@@ -14,7 +14,7 @@
     "posthog": "ok"
   },
   "coverageStart": {
-    "telegram/tracker_update": "2026-12-11"
+    "telegram/tracker_update": "2026-12-12"
   },
   "rows": [
     {
@@ -280,15 +280,15 @@
       "channel": "bluesky",
       "kind": "alert",
       "week": "2026-W51",
-      "posts": 26,
+      "posts": 28,
       "likes": 2,
       "reposts": 0,
       "replies": 0,
       "quotes": 0,
       "interactions": 2,
-      "interactionsPerPost": 0.08,
+      "interactionsPerPost": 0.07,
       "langs": {
-        "en": 26
+        "en": 28
       },
       "utmClicks": 0
     },
@@ -296,17 +296,17 @@
       "channel": "bluesky",
       "kind": "breaking",
       "week": "2026-W51",
-      "posts": 24,
+      "posts": 26,
       "likes": 1,
       "reposts": 1,
       "replies": 1,
       "quotes": 0,
       "interactions": 3,
-      "interactionsPerPost": 0.13,
+      "interactionsPerPost": 0.12,
       "langs": {
-        "en": 24
+        "en": 26
       },
-      "utmClicks": 1
+      "utmClicks": 2
     },
     {
       "channel": "bluesky",
@@ -328,7 +328,7 @@
       "channel": "bluesky",
       "kind": "video_daily",
       "week": "2026-W51",
-      "posts": 5,
+      "posts": 6,
       "likes": 0,
       "reposts": 0,
       "replies": 0,
@@ -336,8 +336,24 @@
       "interactions": 0,
       "interactionsPerPost": 0,
       "langs": {
-        "en": 4,
+        "en": 5,
         "es": 1
+      },
+      "utmClicks": 0
+    },
+    {
+      "channel": "bluesky",
+      "kind": "video_progress",
+      "week": "2026-W51",
+      "posts": 3,
+      "likes": 0,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "interactions": 0,
+      "interactionsPerPost": 0,
+      "langs": {
+        "en": 3
       },
       "utmClicks": 0
     },
@@ -356,22 +372,6 @@
         "en": 2
       },
       "utmClicks": 2
-    },
-    {
-      "channel": "bluesky",
-      "kind": "video_progress",
-      "week": "2026-W51",
-      "posts": 2,
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "quotes": 0,
-      "interactions": 0,
-      "interactionsPerPost": 0,
-      "langs": {
-        "en": 2
-      },
-      "utmClicks": 0
     },
     {
       "channel": "bluesky",
@@ -565,7 +565,7 @@
       "channel": "telegram",
       "kind": "tracker_update",
       "week": "2026-W50",
-      "posts": 26,
+      "posts": 20,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -607,7 +607,7 @@
       "channel": "telegram",
       "kind": "tracker_update",
       "week": "2026-W51",
-      "posts": 30,
+      "posts": 33,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -621,7 +621,7 @@
       "channel": "telegram",
       "kind": "alert",
       "week": "2026-W51",
-      "posts": 26,
+      "posts": 28,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -635,7 +635,7 @@
       "channel": "telegram",
       "kind": "video_daily",
       "week": "2026-W51",
-      "posts": 4,
+      "posts": 5,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -649,7 +649,7 @@
       "channel": "telegram",
       "kind": "video_progress",
       "week": "2026-W51",
-      "posts": 2,
+      "posts": 3,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -754,7 +754,7 @@
         "createdAt": "2026-12-14T00:45:53.638Z",
         "interactions": 0
       },
-      "worstTies": 65
+      "worstTies": 71
     }
   ],
   "notes": [
