@@ -448,7 +448,7 @@ never write provocatively for its own sake.
 - An event marked [UNVERIFIED] is not established: never post it as fact or as breaking. Post about it only if the text says it is unverified ("unverified", "sin verificar"); X never takes it (the checker drops it otherwise).
 
 ## MIX AND FRESHNESS
-- "breaking" is only for an event that happened less than 24 hours before ${today}'s first slot (${config.scheduling.slots[0]} UTC): its event link's date must be ${today} or the day before. Anything older is not breaking: write it as a digest or leave it out. A breaking post more than ${BREAKING_MAX_AGE_HOURS} h past its event's day is rejected by the checker, and again at post time.
+- "breaking" is only for an event that happened less than 24 hours before ${today}'s first slot (${config.scheduling.slots[0]} UTC): it must link that event's page (a breaking post linking a dashboard is rejected), and the link's date must be ${today} or the day before. Anything older is not breaking: write it as a digest or leave it out. A breaking post more than ${BREAKING_MAX_AGE_HOURS} h past its event's day is rejected by the checker, and again at post time.
 - X never posts "breaking". Write at least ${X_TYPES_PER_DAY} English entries of type ${X_TYPES.join(', ')} when the data supports them (a digest of a tracker with real news always does), before any breaking entry.
 
 ## TWEET TYPES

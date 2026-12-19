@@ -194,7 +194,7 @@ describe('dry run', () => {
     store.queues['2026-12-15'] = [
       entry('a', { tracker: 'gaza-war', publishAt: '2026-12-15T09:00:00Z' }),
       entry('b', { tracker: 'sudan-conflict', publishAt: '2026-12-15T15:00:00Z' }),
-      entry('c', { type: 'breaking', tracker: 'ukraine-war' }),
+      entry('c', { type: 'breaking', tracker: 'ukraine-war', link: 'https://watchboard.dev/ukraine-war/events/2026-12-15-strike/' }),
     ];
     const lines: string[] = [];
     const getClient = vi.fn();

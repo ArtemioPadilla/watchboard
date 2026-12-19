@@ -5,7 +5,7 @@ import {
   stripLeadingEmoji, ENGLISH_ONLY_REASON, CONTESTED_CAP_REASON, NO_SPANISH_ACCOUNT_REASON, WRONG_ACCOUNT_REASON,
   capLanguagePerDay, type PriorPost,
   staleBreaking, eventDateOfLink, pipelineSpeak, endsWithAbbreviation, firstSentence, fitWhole,
-  eventPagePath, unverifiedEventProblem,
+  eventPagePath, unverifiedEventProblem, UNDATED_BREAKING_REASON,
 } from './social-judge';
 import type { SocialConfig } from '../social-types';
 
@@ -479,7 +479,10 @@ describe('breaking posts are about the last 36 h', () => {
     expect(staleBreaking(cuba, new Date('2026-12-20T12:00:00Z'))).toBeNull(); // exactly 36 h after the day
     expect(staleBreaking(cuba, new Date('2026-12-20T12:01:00Z'))).not.toBeNull();
     expect(staleBreaking({ ...cuba, type: 'digest' }, new Date('2026-12-25T00:00:00Z'))).toBeNull();
-    expect(staleBreaking({ type: 'breaking', link: 'https://watchboard.dev/cuba-crises/' }, new Date('2026-12-25T00:00:00Z'))).toBeNull();
+    // A dashboard link cannot be dated: the ECB post of Dec 19 (event of Dec 17, /es/european-union/).
+    expect(staleBreaking({ type: 'breaking', link: 'https://watchboard.dev/cuba-crises/' }, new Date('2026-12-25T00:00:00Z'))).toBe(UNDATED_BREAKING_REASON);
+    expect(blueskyPostGate({ type: 'breaking', tracker: 'european-union', lang: 'es', text: 'El BCE mantuvo las tasas.', threadTweets: null, link: 'https://watchboard.dev/es/european-union/' },
+      { priors: [], now: new Date('2026-12-19T20:18:00Z'), platform: 'bluesky_es' })).toBe(UNDATED_BREAKING_REASON);
   });
 
   it('judges against the later of the slot and the judge\'s clock, and checks again at post time', () => {

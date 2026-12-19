@@ -163,17 +163,23 @@ export function eventDateOfLink(link: string | undefined | null): string | null 
   return m && !Number.isNaN(Date.parse(`${m[1]}T00:00:00Z`)) ? m[1] : null;
 }
 
+/** Why a `breaking` entry that links no event page is not posted. */
+export const UNDATED_BREAKING_REASON =
+  'breaking post without an event page link: its event cannot be dated, so it cannot go out as breaking (link the event, or write a digest)';
+
 /**
  * Why a `breaking` entry is too old to post at `at`, or null. Measured from
  * the END of the linked event's day (the event may have happened at 23:59),
  * so an event of Dec 17 may still go out as breaking until Dec 19 12:00 UTC.
- * Entries of other types, and entries without an event link, are not dated
- * here.
+ * A `breaking` entry that links a dashboard cannot be dated, and escaped this
+ * check and the per-event dedupe: the Spanish post about the ECB's decision
+ * of Dec 17 went out at 20:18 on Dec 19 linking /es/european-union/ (2026-12-19
+ * audit, round 2). It is refused. Entries of other types are not dated here.
  */
 export function staleBreaking(entry: { type: string; link?: string | null }, at: Date): string | null {
   if (entry.type !== 'breaking') return null;
   const date = eventDateOfLink(entry.link);
-  if (!date) return null;
+  if (!date) return UNDATED_BREAKING_REASON;
   const hours = (at.getTime() - (Date.parse(`${date}T00:00:00Z`) + 86_400_000)) / 3_600_000;
   if (hours <= BREAKING_MAX_AGE_HOURS) return null;
   const days = Math.round(((at.getTime() - Date.parse(`${date}T00:00:00Z`)) / 86_400_000) * 10) / 10;
@@ -280,7 +286,7 @@ export function judgeEntry(e: DraftForJudge, ctx: JudgeContext): JudgeAssessment
 
   const at = [ctx.now?.getTime(), e.publishAt ? Date.parse(e.publishAt) : NaN].filter((t): t is number => typeof t === 'number' && Number.isFinite(t));
   if (at.length > 0) {
-    const stale = staleBreaking(e, new Date(Math.max(...at)));
+    const stale = staleBreaking({ type: e.type, link: e.eventLink || e.link }, new Date(Math.max(...at)));
     if (stale) raise('KILL', stale);
   }
   const speak = pipelineSpeak([e.text, ...(e.threadTweets ?? [])].join('\n'));
@@ -791,13 +797,13 @@ export function blueskyPostGate(entry: GateEntry, ctx: GateContext): string | nu
   if (entry.lang !== lang) return spanish ? WRONG_ACCOUNT_REASON : ENGLISH_ONLY_REASON;
   // Re-dated at post time: a slot GitHub ran late, a catch-up of yesterday's
   // queue or a reslot can push a fresh breaking post past its window.
-  const stale = staleBreaking(entry, ctx.now);
-  if (stale) return stale;
   // Entries judged before the judge learned pipeline speak (#656) are still
   // queued as approved: the Haiti posts of 2026-12-19/20 said "according to
   // the event logged on Dec 18" / "según un evento registrado".
   const speak = pipelineSpeak([entry.text, ...(entry.threadTweets ?? [])].join('\n'));
   if (speak) return pipelineSpeakReason(speak);
+  const stale = staleBreaking(entry, ctx.now);
+  if (stale) return stale;
   const unverified = unverifiedEventProblem(entry, ctx.unverifiedEvents);
   if (unverified) return unverified;
   const sameAccount = (p: PriorPost) => (spanish ? p.platform === 'bluesky_es' : p.platform !== 'bluesky_es');
