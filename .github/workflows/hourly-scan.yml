@@ -276,7 +276,12 @@ jobs:
         id: triage-agent
         # Skipped only when the prefilter (gate open) dropped every candidate;
         # its output is empty whenever it did not run, which keeps the triage.
-        if: steps.poll.outputs.has_candidates == 'true' && steps.decider-prefilter.outputs.remaining != '0'
+        # format(): when the prefilter step is skipped (gate closed, < 3
+        # candidates, DECIDER_PREFILTER=off) its output is null, and GitHub
+        # compares null != '0' as numbers (0 != 0 → false), which skipped the
+        # triage on every run from #666 (2026-12-19 21:46) while the job stayed
+        # green. format() turns null into '' so only a real '0' skips it.
+        if: steps.poll.outputs.has_candidates == 'true' && format('{0}', steps.decider-prefilter.outputs.remaining) != '0'
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -371,6 +376,18 @@ jobs:
         env:
           TRIAGE_MODEL: ${{ vars.CLAUDE_MODEL }}
         run: npx tsx scripts/record-heavy-triage.ts /tmp/hourly-candidates.json /tmp/hourly-action-plan.json
+
+      # Candidates that should have been triaged and were not must not look
+      # like a quiet run: failing here keeps heavy-state.json from advancing
+      # (Commit state needs success), so the same queue is triaged next time,
+      # and the self-heal watchdog sees a failed run instead of a green one.
+      - name: Fail when candidates went untriaged
+        if: steps.poll.outputs.has_candidates == 'true' && format('{0}', steps.decider-prefilter.outputs.remaining) != '0'
+        run: |
+          if [ ! -f /tmp/hourly-action-plan.json ]; then
+            echo "::error::AI triage produced no action plan for $(jq length /tmp/hourly-candidates.json 2>/dev/null || echo '?') candidate(s); the scan state is not advanced so they are triaged again"
+            exit 1
+          fi
 
       - name: Freshness check — DISABLED (RSS feeds now cover all trackers)
         id: freshness

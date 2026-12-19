@@ -197,7 +197,15 @@ describe('hourly-scan.yml: decision-model prefilter', () => {
   });
 
   it('skips the Claude triage only when the prefilter left nothing (an unset output keeps it on)', () => {
-    expect(steps[at('AI triage')].if).toBe("steps.poll.outputs.has_candidates == 'true' && steps.decider-prefilter.outputs.remaining != '0'");
+    // A bare `outputs.remaining != '0'` is false when the output is null
+    // (GitHub compares null and '0' as numbers): the triage never ran while
+    // the gate was closed. format() makes null ''.
+    const cond = "steps.poll.outputs.has_candidates == 'true' && format('{0}', steps.decider-prefilter.outputs.remaining) != '0'";
+    expect(steps[at('AI triage')].if).toBe(cond);
+    expect(steps[at('Fail when candidates went untriaged')].if).toBe(cond);
+    expect(steps[at('Fail when candidates went untriaged')].run).toMatch(/hourly-action-plan\.json[\s\S]*exit 1/);
+    expect(at('Fail when candidates went untriaged')).toBeLessThan(at('Commit state'));
+    expect(steps[at('Commit state')].if).toBeUndefined();
   });
 
   it('checks that the prefilter\'s discards were staged with the other heavy decisions', () => {
