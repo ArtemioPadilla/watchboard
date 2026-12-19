@@ -26,7 +26,9 @@
         "url": "https://spaceflightnow.com/2026/05/01/live-coverage-spacex-marks-may-day-with-starlink-mission-on-a-falcon-9-rocket-from-cape-canaveral/",
         "caption": "Falcon 9 B1069 launches Starlink Group 10-38 from SLC-40, Cape Canaveral, May 1, 2026 — SpaceX's 54th orbital mission of the year",
         "source": "Spaceflight Now",
-        "thumbnail": "http://spaceflightnow.com/wp-content/uploads/2026/05/20260501_Starlink_10-38_liftoff_JP-1.jpeg"
+        "thumbnail": "http://spaceflightnow.com/wp-content/uploads/2026/05/20260501_Starlink_10-38_liftoff_JP-1.jpeg",
+        "suspect": true,
+        "suspectReason": "insecure-http: thumbnail is http:// and https:// did not answer with an image (Dec 2026 probe)"
       }
     ]
   },

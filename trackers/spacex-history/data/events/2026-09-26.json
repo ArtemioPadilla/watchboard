@@ -25,7 +25,9 @@
         "url": "https://spaceflightnow.com/2026/09/25/spacex-falcon-9-to-launch-classified-mission-for-u-s-space-force-from-west-coast/",
         "caption": "USSF-385 launch from Vandenberg",
         "source": "Spaceflight Now",
-        "thumbnail": "http://spaceflightnow.com/wp-content/uploads/2026/09/20260926_USSF_385_San_Miguelito_Cyn.jpg"
+        "thumbnail": "http://spaceflightnow.com/wp-content/uploads/2026/09/20260926_USSF_385_San_Miguelito_Cyn.jpg",
+        "suspect": true,
+        "suspectReason": "insecure-http: thumbnail is http:// and https:// did not answer with an image (Dec 2026 probe)"
       }
     ]
   }

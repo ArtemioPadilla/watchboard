@@ -25,7 +25,9 @@
         "url": "https://spaceflightnow.com/2026/09/05/live-coverage-spacex-to-launch-80th-starlink-mission-of-2026/",
         "caption": "Falcon 9 lifts off from Vandenberg Space Force Base carrying the Starlink 15-24 mission, September 6, 2026",
         "source": "Spaceflight Now",
-        "thumbnail": "http://spaceflightnow.com/wp-content/uploads/2026/09/20260906_Starlink_15-24_liftoff.jpeg"
+        "thumbnail": "http://spaceflightnow.com/wp-content/uploads/2026/09/20260906_Starlink_15-24_liftoff.jpeg",
+        "suspect": true,
+        "suspectReason": "insecure-http: thumbnail is http:// and https:// did not answer with an image (Dec 2026 probe)"
       }
     ],
     "lastUpdated": "2026-09-06T18:00:00.000Z"

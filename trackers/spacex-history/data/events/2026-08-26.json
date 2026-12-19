@@ -25,7 +25,9 @@
         "url": "https://spaceflightnow.com/2026/08/25/live-coverage-spacex-to-launch-27-starlink-satellites-on-falcon-9-rocket-from-vandenberg-2/",
         "caption": "Starlink satellites stacked prior to deployment ahead of the Starlink 15-22 mission from Vandenberg, August 26, 2026",
         "source": "Spaceflight Now / SpaceX",
-        "thumbnail": "http://spaceflightnow.com/wp-content/uploads/2026/01/20260118-Starlink-pre-deploy-Feature-Image.jpg"
+        "thumbnail": "http://spaceflightnow.com/wp-content/uploads/2026/01/20260118-Starlink-pre-deploy-Feature-Image.jpg",
+        "suspect": true,
+        "suspectReason": "insecure-http: thumbnail is http:// and https:// did not answer with an image (Dec 2026 probe)"
       }
     ],
     "lastUpdated": "2026-08-26T15:10:00.000Z"

@@ -26,7 +26,9 @@
         "url": "https://spaceflightnow.com/2026/04/15/west-coast-spacex-falcon-9-mission-to-launch-25-starlink-satellites/",
         "caption": "Falcon 9 poised on SLC-4E at Vandenberg ahead of Starlink 17-27 night launch",
         "source": "Spaceflight Now",
-        "thumbnail": "http://spaceflightnow.com/wp-content/uploads/2026/04/20260414-Falcon-9-File.jpg"
+        "thumbnail": "http://spaceflightnow.com/wp-content/uploads/2026/04/20260414-Falcon-9-File.jpg",
+        "suspect": true,
+        "suspectReason": "insecure-http: thumbnail is http:// and https:// did not answer with an image (Dec 2026 probe)"
       }
     ]
   },
