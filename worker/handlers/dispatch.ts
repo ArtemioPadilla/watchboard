@@ -81,8 +81,9 @@ export interface DispatchRule {
  *     schedule run that queues behind a dispatched one would update from
  *     pre-run state and spend the Claude quota twice. It needs an early-exit
  *     guard like light-scan.yml's before it can be added.
- *   - tracker-lifecycle.yml and self-review.yml would benefit (weekly, and
- *     GitHub skips some Sundays) but have no guard job yet.
+ *   - tracker-lifecycle.yml: only its Sunday cron (Scout + queue + Prune);
+ *     the daily queue-only cron stays GitHub's. A dispatch with the default
+ *     inputs (mode both) runs the same jobs as that schedule run.
  */
 export const DISPATCH_RULES: readonly DispatchRule[] = [
   { workflow: 'light-scan.yml', hours: '*', minutes: [0, 15, 30, 45] },
@@ -98,6 +99,8 @@ export const DISPATCH_RULES: readonly DispatchRule[] = [
   { workflow: 'credential-canary.yml', hours: [0, 3, 6, 9, 12, 15, 18, 21], minutes: [15], slot: '23 */3 * * *' },
   { workflow: 'weekly-digest.yml', hours: [15], minutes: [45], days: [0], slot: '0 16 * * 0' },
   { workflow: 'weekly-retro.yml', hours: [13], minutes: [15], days: [1], slot: '29 13 * * 1' },
+  { workflow: 'tracker-lifecycle.yml', hours: [9], minutes: [45], days: [0], slot: '0 10 * * 0' },
+  { workflow: 'self-review.yml', hours: [8], minutes: [45], days: [2], slot: '0 9 * * 2' },
 ];
 
 /** Rules due in the quarter-hour slot that contains `scheduledTime`. */

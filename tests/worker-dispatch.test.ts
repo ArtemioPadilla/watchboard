@@ -470,10 +470,12 @@ describe('guarded scheduler rules', () => {
   const wf = (file: string) => readFileSync(path.join(ROOT, '.github/workflows', file), 'utf8');
   const MIN = 60_000;
 
-  it('covers the workflows chosen for wave 2', () => {
+  it('covers the workflows chosen for wave 2 and the weekly Scout and self-review', () => {
     expect([...new Set(slotted.map((r) => r.workflow))].sort()).toEqual([
       'credential-canary.yml',
       'metrics-daily.yml',
+      'self-review.yml',
+      'tracker-lifecycle.yml',
       'translate-data.yml',
       'weekly-digest.yml',
       'weekly-retro.yml',

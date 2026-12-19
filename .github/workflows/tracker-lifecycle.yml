@@ -1,4 +1,8 @@
 name: Tracker Lifecycle (Scout + Queue + Prune)
+# A run the Worker scheduler dispatched carries the cron it stands in for in
+# its name; the guard job of GitHub's own schedule run looks for that marker
+# (scripts/ci/schedule-guard.ts). Empty for every other run: default name.
+run-name: ${{ inputs.scheduler_slot && format('{0} [scheduler {1}]', github.workflow, inputs.scheduler_slot) || '' }}
 
 # Scout proposes, the story queue decides, Prune freezes quiet trackers.
 #
@@ -16,6 +20,9 @@ name: Tracker Lifecycle (Scout + Queue + Prune)
 # (ADR-0004's one-writer rule), whatever triggered it.
 on:
   schedule:
+    # The Worker scheduler dispatches the Sunday run at 09:45 (worker/handlers/
+    # dispatch.ts; GitHub skips some Sundays); this cron is the fallback, skipped
+    # by the guard job when covered. The daily queue cron stays GitHub's.
     - cron: '0 10 * * 0'    # Sundays 10:00 UTC: Scout + queue + Prune
     - cron: '17 10 * * 1-6' # other days: the queue alone
   issues:
@@ -35,6 +42,10 @@ on:
         description: 'Prune: list freeze candidates without freezing them'
         type: boolean
         default: false
+      scheduler_slot:
+        description: 'Set only by the Worker scheduler: the cron of the scheduled run this dispatch stands in for'
+        required: false
+        default: ''
 
 permissions:
   id-token: write
@@ -42,11 +53,42 @@ permissions:
   issues: write
 
 jobs:
+  # One run per slot (scripts/ci/schedule-guard.ts): GitHub's schedule run
+  # stops here when the Worker scheduler already dispatched the same cron.
+  # Never blocks on its own failure: no output means the run goes ahead.
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        with:
+          sparse-checkout: scripts/ci/schedule-guard.ts
+          sparse-checkout-cone-mode: false
+      - name: Skip a schedule run the Worker scheduler already covered
+        id: check
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          WORKFLOW_FILE: tracker-lifecycle.yml
+        run: npx --yes tsx@4 scripts/ci/schedule-guard.ts
+
   # ── Scout: discover new tracker candidates ──
   scout:
+    needs: guard
     if: >-
+      needs.guard.outputs.skip != 'true' && (
       (github.event_name == 'schedule' && github.event.schedule == '0 10 * * 0') ||
-      (github.event_name == 'workflow_dispatch' && (inputs.mode == 'both' || inputs.mode == 'scout'))
+      (github.event_name == 'workflow_dispatch' && (inputs.mode == 'both' || inputs.mode == 'scout')))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # Reads the web and writes nothing: no issues permission here (the queue
@@ -219,12 +261,12 @@ jobs:
 
   # ── Story queue: the only exit for proposed stories ──
   queue:
-    needs: scout
+    needs: [guard, scout]
     # always(): a failed or skipped Scout must not stop the daily pass. On an
     # issue edit, only the board counts, and never an edit by a bot (the
     # job's own rewrite uses GITHUB_TOKEN, which starts no workflow anyway).
     if: >-
-      always() && !cancelled() && (
+      always() && !cancelled() && needs.guard.outputs.skip != 'true' && (
         github.event_name == 'schedule' ||
         (github.event_name == 'workflow_dispatch' && inputs.mode != 'prune') ||
         (github.event_name == 'issues' && github.event.issue.title == 'Cola de trackers (historias ausentes)' && github.event.sender.type != 'Bot')
@@ -343,9 +385,11 @@ jobs:
   # summary lists what was frozen. Already-frozen trackers and those thawed in
   # the last 30 days are left alone. `archived` stays a human decision.
   prune:
+    needs: guard
     if: >-
+      needs.guard.outputs.skip != 'true' && (
       (github.event_name == 'schedule' && github.event.schedule == '0 10 * * 0') ||
-      (github.event_name == 'workflow_dispatch' && (inputs.mode == 'both' || inputs.mode == 'prune'))
+      (github.event_name == 'workflow_dispatch' && (inputs.mode == 'both' || inputs.mode == 'prune')))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
