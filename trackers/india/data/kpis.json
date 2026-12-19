@@ -14,26 +14,36 @@
   {
     "id": "gdp-nominal",
     "label": "GDP (Nominal)",
-    "value": "$3.89 Trillion",
+    "value": "$4.15 Trillion",
     "color": "green",
-    "source": "IMF World Economic Outlook 2025",
+    "source": "IMF World Economic Outlook, Apr 2026 (via Business Today, Apr 17, 2026)",
     "contested": false,
-    "delta": "+$0.2T yr/yr",
-    "deltaNote": "5th largest economy; projected to reach $5T by 2027",
+    "delta": "6th largest economy",
+    "deltaNote": "Slipped from 5th in 2024 on rupee fall and base-year revision; projected 3rd by 2031",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-19",
+    "deltaDetail": {
+      "value": 0.26,
+      "direction": "up",
+      "period": "since 2025 (USD T)"
+    }
   },
   {
     "id": "gdp-growth",
     "label": "GDP Growth Rate",
-    "value": "6.5%",
+    "value": "7.9%",
     "color": "green",
-    "source": "Reserve Bank of India, IMF (FY2025-26)",
+    "source": "MoSPI, Q2 FY2026-27 (via Outlook Business, Nov 30, 2026)",
     "contested": false,
     "delta": "Fastest-growing major economy",
     "deltaNote": "Growth led by services, manufacturing, and digital economy",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-19",
+    "deltaDetail": {
+      "value": 7.9,
+      "direction": "up",
+      "period": "Jul-Sep 2026 y/y (%)"
+    }
   },
   {
     "id": "years-civilization",
@@ -58,14 +68,19 @@
   {
     "id": "nuclear-warheads",
     "label": "Nuclear Warheads",
-    "value": "~172",
+    "value": "~190",
     "color": "red",
-    "source": "SIPRI Yearbook 2024",
+    "source": "SIPRI Yearbook 2026 (via ThePrint, Jun 8, 2026)",
     "contested": true,
-    "contestNote": "Estimates vary 160-172; India does not officially disclose arsenal size",
-    "delta": "+8 since 2020",
+    "contestNote": "Estimates vary; India does not officially disclose arsenal size. SIPRI counts 12 as deployed for the first time",
+    "delta": "+10 since 2025",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-19",
+    "deltaDetail": {
+      "value": 10,
+      "direction": "up",
+      "period": "since 2025"
+    }
   },
   {
     "id": "literacy-rate",

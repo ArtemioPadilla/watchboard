@@ -1,0 +1,102 @@
+[
+  {
+    "id": "f8cfddbf-cf2a-488c-8cc7-64ca0dfa02f2",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "haiti-collapse",
+    "lang": "en",
+    "text": "About 30,000 people fled their homes in two days as violence spread beyond Port-au-Prince, according to an event logged on Dec 18.",
+    "hashtags": [
+      "#Haiti",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/haiti-collapse/events/2026-12-18-30000-flee-homes-violence-spreads-beyond-port-au-prince",
+    "image": "https://watchboard.dev/og/haiti-collapse/2026-12-18-30000-flee-homes-violence-spreads-beyond-port-au-prince.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-20T02:03:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.02,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 2 figures found in the haiti-collapse data.",
+      "factChecks": [
+        {
+          "claim": "30,000",
+          "status": "verified",
+          "source": "haiti-collapse data"
+        },
+        {
+          "claim": "18",
+          "status": "verified",
+          "source": "haiti-collapse data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Figure taken from the event title.",
+        "factChecks": [
+          {
+            "claim": "About 30,000 flee homes in two days",
+            "status": "verified",
+            "source": "tracker event 2026-12-18"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "d8e9a496-e9dc-464b-ab8c-aae6a4a2eef1",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "haiti-collapse",
+    "lang": "es",
+    "text": "Unas 30,000 personas huyeron de sus hogares en dos días mientras la violencia se extiende más allá de Puerto Príncipe, según un evento registrado el 18 de diciembre.",
+    "hashtags": [
+      "#Haití",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/es/haiti-collapse/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-20T05:03:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 2 figures found in the haiti-collapse data.",
+      "factChecks": [
+        {
+          "claim": "30,000",
+          "status": "verified",
+          "source": "haiti-collapse data"
+        },
+        {
+          "claim": "18",
+          "status": "verified",
+          "source": "haiti-collapse data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Same figure as the English entry.",
+        "factChecks": [
+          {
+            "claim": "About 30,000 flee homes",
+            "status": "verified",
+            "source": "tracker event 2026-12-18"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  }
+]

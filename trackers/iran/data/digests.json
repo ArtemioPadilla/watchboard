@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-19",
+    "title": "Iran Update — Dec 19, 2026",
+    "summary": "Added two events: Iran reaffirmed its enrichment red lines on Dec 8 (the atomic chief says Mojtaba Khamenei has not authorised nuclear talks), and on Dec 11 announced a 24-month Hormuz ban on ships calling at Israeli ports from Jan 1, 2027. The inflation KPI now reads 91% point-to-point for November, with food at 114%, per the Statistical Centre via Euronews.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-19T16:44:34Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-13",
     "title": "Iran Update — Dec 13, 2026",
     "summary": "Revised two economic KPIs. The rial passed 3 million per US dollar in late November, and the Statistical Centre of Iran put October year-on-year inflation at 88.7%, with food inflation above 113%. No new tracker-specific events were added; US sanctions and Hormuz developments are covered elsewhere.",
@@ -11,6 +26,34 @@
       "model": "claude",
       "generatedAt": "2026-12-13T14:15:04Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Iran: 2,500-Year History Update — Fri Dec 11, 2026",
+    "summary": "Iran announces 24-month Hormuz ban on ships that call at Israeli ports from Jan 1, 2027.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-19T16:57:21.152Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Iran: 2,500-Year History Update — Tue Dec 8, 2026",
+    "summary": "Iranian officials said Tehran will not dismantle its nuclear programme or give up its right to enrich uranium.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-19T16:57:21.152Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -618,29 +661,5 @@
       "meta"
     ],
     "source": "breaking"
-  },
-  {
-    "date": "2026-08-08",
-    "title": "Iran: 2,500-Year History Update — Sat Aug 8, 2026",
-    "summary": "Iran Releases 'Proof of Life' Video of Supreme Leader Amid Critical-Health Reports. Officials Warn Naval Blockade Is Pushing Iran's Economy Toward Collapse.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-08-07",
-    "title": "Iran: 2,500-Year History Update — Fri Aug 7, 2026",
-    "summary": "Iran Says Agreement With Oman Bars US and Israeli Vessels From Strait of Hormuz.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-08-04",
-    "title": "Iran: 2,500-Year History Update — Tue Aug 4, 2026",
-    "summary": "Opposition-Aligned 'Resistance Units' Stage Nationwide Anti-Execution Campaign.",
-    "sectionsUpdated": [
-      "events"
-    ]
   }
 ]
