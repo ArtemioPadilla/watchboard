@@ -130,7 +130,7 @@ cron trigger calls `workflow_dispatch` instead (`worker/handlers/dispatch.ts`):
 
 | workflow | Worker slot (UTC) | GitHub `schedule:` kept as fallback |
 | --- | --- | --- |
-| `light-scan.yml` | :00 :15 :30 :45 | `7,22,37,52 * * * *`; its `guard` job skips a schedule run when a dispatched run was created in the last 15 min |
+| `light-scan.yml` | :00 :15 :30 :45 | `7 * * * *` (hourly fallback); its `guard` job skips a schedule run when a dispatched run was created in the last 15 min |
 | `post-social-queue.yml` | 08:00 13:00 18:00 22:00 | unchanged; a second run in the slot finds nothing due (per-platform `postedTo`, `ref: main`, `main-commits` concurrency) |
 
 `hourly-scan.yml` and `update-data.yml` are **not** dispatched yet: they check

@@ -433,7 +433,7 @@ describe('light-scan.yml fallback guard', () => {
 
   it('the scan job depends on the guard and the fallback cron is off the quarter-hours', () => {
     expect(yml).toMatch(/\n  scan:\n    needs: guard\n    if: needs\.guard\.outputs\.skip != 'true'\n/);
-    expect(yml).toMatch(/cron: '7,22,37,52 \* \* \* \*'/);
+    expect(yml).toMatch(/cron: '7 \* \* \* \*'/);
     expect(yml).toMatch(/^\s+workflow_dispatch:/m);
   });
 
