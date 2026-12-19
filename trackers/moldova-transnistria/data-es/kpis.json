@@ -45,12 +45,17 @@
   {
     "id": "kpi-romania-drones-downed-2026",
     "label": "Drones derribados sobre Rumania (total de 2026)",
-    "value": "4",
+    "value": "6",
     "color": "amber",
-    "source": "Romanian Ministry of National Defence",
+    "source": "Romanian Ministry of National Defence via Agerpres (Oct 19, 2026); unchanged at Dec 2 per Liga",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "since Aug 16"
+    },
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-ogrf-troop-strength",
@@ -66,13 +71,18 @@
   {
     "id": "kpi-cobasna-depot-tonnage",
     "label": "Reservas del depósito de municiones de Cobasna",
-    "value": "~19,000-22,000 tonnes",
+    "value": "~14,000 tonnes (gross)",
     "color": "amber",
-    "source": "Balkan Insight / regional security analysts",
+    "source": "Moldpres citing AIM director Radu Cîșleanu / SIS-AIM report (Aug 21, 2026)",
     "contested": true,
-    "contestNote": "Sin inspección independiente reciente; las estimaciones varían según la fuente.",
+    "contestNote": "Sin inspección independiente reciente; las estimaciones varían según la fuente. Cifras anteriores eran de ~19,000-22,000 toneladas; SIS/AIM calculan la masa explosiva neta en ~2,800 toneladas.",
     "trend": "stable",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "deltaDetail": {
+      "value": -5000,
+      "direction": "down",
+      "period": "vs prior ~19,000 estimate"
+    },
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-eu-clusters-opened",
@@ -90,11 +100,11 @@
     "label": "Mayoría parlamentaria del PAS (elección de sep. de 2025)",
     "value": "50.2% / 55 seats",
     "color": "green",
-    "source": "OSW Centre for Eastern Studies",
+    "source": "International IDEA Democracy Tracker (Sep 2025 result, confirmed Dec 2026)",
     "contested": true,
     "contestNote": "Resultado certificado por la CEC de Moldavia; el líder del Bloque Patriótico, Igor Dodon, disputa su legitimidad sin respaldo de observadores internacionales.",
     "trend": "stable",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-electricity-cuciurgan-share",
@@ -117,7 +127,7 @@
     "contestNote": "Moldavia ha autorizado solo el centro de votación de la Embajada de Rusia en Chisinau; Rusia y las autoridades de Transnistria abrieron 17 centros adicionales (15 direcciones divulgadas) en 8 ciudades sin el consentimiento de Chisinau para las elecciones a la Duma Estatal del 18 al 20 de sep.",
     "trend": "up",
     "delta": "Voting closed Sep 20 after more than 21,000 people voted by midday; Romania's Foreign Ministry formally condemned the vote on Sep 19 as a violation of Moldovan sovereignty, while Russian MFA spokeswoman Maria Zakharova told Chisinau to stop actions 'against democracy, international law and common sense'. Final official turnout not yet published.",
-    "lastUpdated": "2026-09-20T00:00:00.000Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-citizenship-applications-filed",

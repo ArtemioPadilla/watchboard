@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-18",
+    "title": "Actualización del tracker de la guerra fronteriza Tailandia-Camboya — 18 de dic de 2026",
+    "summary": "El primer ministro Anutin dijo el 12 de dic, tras reunirse con Hun Manet en Hanói, que Tailandia y Camboya avanzan hacia conversaciones bilaterales directas sin solución obligatoria de controversias, mientras que los puestos fronterizos aún no se reabrirán. Es una declaración tailandesa aún no confirmada por Camboya. No se reportaron enfrentamientos armados.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-18T14:15:49Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-16",
     "title": "Actualización del tracker de la guerra fronteriza Tailandia-Camboya — 16 de diciembre de 2026",
     "summary": "Mandos militares tailandeses dijeron el 14 de diciembre que Camboya refuerza posiciones en Preah Vihear, con tropas a unos 500 metros de las líneas tailandesas. Tailandia también reportó 822 minas PMN-2 halladas a septiembre de 2026 e instó a Camboya a reanudar el desminado conjunto. Ambas son declaraciones tailandesas sin respuesta camboyana, y no se reportaron enfrentamientos armados.",
@@ -25,6 +40,20 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-12-16T14:26:58.864Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-12",
+    "title": "Actualización del tracker de la guerra fronteriza Tailandia-Camboya — sáb 12 de dic de 2026",
+    "summary": "Anutin descarta reabrir la frontera mientras Tailandia y Camboya buscan conversaciones bilaterales.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-18T14:27:51.978Z",
       "pipeline": "ensure-digests"
     }
   },

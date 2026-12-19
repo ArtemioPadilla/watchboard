@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-19",
+    "title": "Actualización del juicio político a Sara Duterte — 19 de dic de 2026",
+    "summary": "La condena del 17 de dic está ahora confirmada por tres medios de nivel 2: 15 culpable, 4 no culpable, 1 abstención, con cuatro senadores excluidos y un umbral de 14 votos. El evento pasa de no verificado a verificado. Se actualizó el titular principal; la vicepresidencia está vacante a la espera de un nominado del presidente Marcos.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-19T14:13:47Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Última hora: Sara Duterte dijo que acepta el veredicto del Senado que la destituye como vicepresidenta de Filipinas…",
+    "summary": "Sara Duterte dijo que acepta el veredicto del Senado que la destituye como vicepresidenta de Filipinas y negó haber presionado para obtener votos.",
+    "summaryEs": "Sara Duterte dijo que acepta el veredicto del Senado que la destituyó como vicepresidenta de Filipinas y negó haber presionado para conseguir votos.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "sara-duterte-accepts-senate-verdict"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-18T12:20:04.590Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "title": "Actualización del juicio político a Sara Duterte — 17 de dic de 2026",
+    "summary": "Los fiscales de la Cámara dijeron el 12 de dic que habían cumplido su mandato y dejaron el veredicto a los senadores-jueces, sustentando su caso en los presuntos 817 millones de pesos de riqueza inexplicable, que Duterte disputa. Calendario informado: alegatos finales el 16 de dic y votación del veredicto el 17 de dic; aún no se encontró reporte de ninguno.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-17T14:16:11Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-16",
     "title": "Actualización del juicio político a Sara Duterte — 16 de diciembre de 2026",
     "summary": "La Corte Suprema resolvió por 9 votos a 5 que el Senado decide cómo se calcula el voto de dos tercios para condenar, con lo que se mantiene la exclusión de los senadores-jueces no disponibles. El senador Erwin Tulfo dijo que se necesitarían unos 14 de los 20 senadores-jueces activos para condenar, con la cifra oficial por conocerse el día de la votación. Se reportan alegatos finales para el 16 de diciembre y la votación del veredicto para el 17 de diciembre.",
@@ -24,6 +73,20 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-12-16T04:02:57.147Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-12",
+    "title": "Actualización del tracker del juicio político a Sara Duterte — sáb 12 de dic de 2026",
+    "summary": "El fiscal principal de la Cámara, Terry Ridon, dijo en un foro de prensa que el panel de la acusación había cumplido su mandato y expresó 'gran confianza' en sus pruebas, y dejó la decisión a los senadores-jueces.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-17T14:34:39.897Z",
       "pipeline": "ensure-digests"
     }
   },

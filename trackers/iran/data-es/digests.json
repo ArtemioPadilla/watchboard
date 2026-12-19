@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-19",
+    "title": "Actualización de Irán — 19 de dic de 2026",
+    "summary": "Se añadieron dos eventos: Irán reafirmó sus líneas rojas de enriquecimiento el 8 de dic (el jefe atómico dice que Mojtaba Jamenei no ha autorizado conversaciones nucleares) y el 11 de dic anunció una prohibición de 24 meses en Ormuz a los buques que hagan escala en puertos israelíes a partir del 1 de ene de 2027. El KPI de inflación indica ahora 91% punta a punta en noviembre, con alimentos en 114%, según el Centro de Estadística vía Euronews.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-19T16:44:34Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-13",
     "title": "Actualización de Irán — 13 de diciembre de 2026",
     "summary": "Se revisaron dos KPI económicos. El rial superó los 3 millones por dólar estadounidense a finales de noviembre, y el Centro de Estadística de Irán situó la inflación interanual de octubre en 88.7%, con la inflación de alimentos por encima de 113%. No se agregaron eventos propios de este tracker; las sanciones de EE. UU. y los acontecimientos en Ormuz se cubren en otros.",
@@ -11,6 +26,34 @@
       "model": "claude",
       "generatedAt": "2026-12-13T14:15:04Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Irán: actualización de 2,500 años de historia — vie 11 de dic de 2026",
+    "summary": "Irán anuncia una prohibición de 24 meses en Ormuz a los buques que hagan escala en puertos israelíes a partir del 1 de ene de 2027.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-19T16:57:21.152Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Irán: actualización de 2,500 años de historia — mar 8 de dic de 2026",
+    "summary": "Funcionarios iraníes dijeron que Teherán no desmantelará su programa nuclear ni renunciará a su derecho a enriquecer uranio.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-19T16:57:21.152Z",
+      "pipeline": "ensure-digests"
     }
   },
   {

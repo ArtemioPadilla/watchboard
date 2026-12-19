@@ -14,26 +14,36 @@
   {
     "id": "gdp-nominal",
     "label": "PIB (nominal)",
-    "value": "$3.89 Trillion",
+    "value": "$4.15 Trillion",
     "color": "green",
-    "source": "IMF World Economic Outlook 2025",
+    "source": "IMF World Economic Outlook, Apr 2026 (via Business Today, Apr 17, 2026)",
     "contested": false,
-    "delta": "+$0.2T yr/yr",
-    "deltaNote": "5.ª mayor economía; se proyecta que alcance 5 billones de dólares en 2027",
+    "delta": "6th largest economy",
+    "deltaNote": "Bajó del 5.º lugar en 2024 por la caída de la rupia y la revisión del año base; se proyecta el 3.º para 2031",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-19",
+    "deltaDetail": {
+      "value": 0.26,
+      "direction": "up",
+      "period": "since 2025 (USD T)"
+    }
   },
   {
     "id": "gdp-growth",
     "label": "Tasa de crecimiento del PIB",
-    "value": "6.5%",
+    "value": "7.9%",
     "color": "green",
-    "source": "Reserve Bank of India, IMF (FY2025-26)",
+    "source": "MoSPI, Q2 FY2026-27 (via Outlook Business, Nov 30, 2026)",
     "contested": false,
     "delta": "Fastest-growing major economy",
     "deltaNote": "Crecimiento impulsado por los servicios, la manufactura y la economía digital",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-19",
+    "deltaDetail": {
+      "value": 7.9,
+      "direction": "up",
+      "period": "Jul-Sep 2026 y/y (%)"
+    }
   },
   {
     "id": "years-civilization",
@@ -58,14 +68,19 @@
   {
     "id": "nuclear-warheads",
     "label": "Ojivas nucleares",
-    "value": "~172",
+    "value": "~190",
     "color": "red",
-    "source": "SIPRI Yearbook 2024",
+    "source": "SIPRI Yearbook 2026 (via ThePrint, Jun 8, 2026)",
     "contested": true,
-    "contestNote": "Las estimaciones varían entre 160 y 172; India no divulga oficialmente el tamaño de su arsenal",
-    "delta": "+8 since 2020",
+    "contestNote": "Las estimaciones varían; India no revela oficialmente el tamaño de su arsenal. SIPRI contabiliza 12 como desplegadas por primera vez",
+    "delta": "+10 since 2025",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-19",
+    "deltaDetail": {
+      "value": 10,
+      "direction": "up",
+      "period": "since 2025"
+    }
   },
   {
     "id": "literacy-rate",

@@ -40,15 +40,20 @@
   {
     "id": "food-insecure",
     "label": "Población en inseguridad alimentaria",
-    "value": "5.4 million projected Crisis+ (Oct-Dec 2026)",
+    "value": "5.3 million projected Crisis+ (Oct-Dec 2026)",
     "color": "amber",
-    "source": "IPC Sep 23, 2026 (Reuters) / WFP / OCHA / UN Jul 2026",
+    "source": "FSNAU/IPC update Nov 25, 2026",
     "contested": false,
-    "contestNote": "ACTUALIZADO el 23 de sep. de 2026 (IPC/Reuters): un nuevo informe del IPC proyecta que 5.4 millones de somalíes (~26 % de la población analizada) enfrentarán hambre de nivel Crisis (Fase 3 del IPC) o peor entre octubre y diciembre de 2026, incluidos 1.5 millones en nivel Emergencia, y que unos 26,000 desplazados en Baidoa (región de Bay, ~5 % de la población desplazada de la ciudad) corren un riesgo real de inanición a nivel de hambruna si las inundaciones previstas por El Niño son peores de lo esperado y el financiamiento de ayuda sigue siendo insuficiente: la primera proyección de riesgo de hambruna de fin de año de la crisis para Baidoa en específico. Actualmente la asistencia alimentaria solo llega a ~70,400 personas al mes (~1.3 % de quienes la necesitan); 1.92 M de niños de 6 meses a 5 años requerirán tratamiento por desnutrición aguda hasta junio de 2027 (433,000 graves). Somalia vivió su última hambruna en 2011 (~250,000 muertes) y por poco la evitó en 2017 y 2022. La cifra anterior (6.5 M, 14 de jul.) reflejaba una medida de población en necesidad distinta y más amplia; la conclusión del coordinador humanitario de la ONU George Conway del 14 de julio sobre un «riesgo real y creíble de hambruna» en el distrito de Burhakaba sigue siendo la base a nivel de distrito sobre la que se apoya esta advertencia para Baidoa. El nivel de financiamiento del HRP no se ha vuelto a confirmar desde el 14 de julio (15.2 %).",
-    "delta": "NEW Sep 23, 2026: IPC projects Baidoa famine risk for ~26,000 IDPs by year-end; 5.4M projected Crisis+ Oct-Dec",
-    "deltaNote": "Reuters (23 de sep. de 2026): el IPC advierte de posibles condiciones de hambruna en Baidoa a fin de año si no hay ayuda suficiente y si las inundaciones de El Niño son peores de lo proyectado. Es una proyección a futuro de octubre a diciembre, distinta de la cifra de población actual del 14 de julio, por lo que no se muestra un cambio numérico directo.",
-    "trend": "up",
-    "lastUpdated": "2026-09-23T00:00:00.000Z"
+    "contestNote": "ACTUALIZADO el 25 de nov de 2026 (FSNAU/IPC): se proyecta que 5.3 millones de personas (27% de la población analizada) estén en la Fase 3 o superior del IPC entre octubre y diciembre de 2026, frente a 5.4 millones; cerca de 1.5 millones (7%) en la Fase 4, ninguna en la Fase 5. Los desplazados internos de Baidoa ya no enfrentan riesgo de hambruna porque el peor escenario de las inundaciones por El Niño no se materializó, aunque siguen en la Fase 4.",
+    "delta": "Baidoa famine risk lifted Nov 25; 5.3M projected Crisis+ (from 5.4M)",
+    "deltaNote": "La FSNAU revisó la proyección del 23 de sep: un poco menos de personas en Crisis o peor y se retiró la conclusión de riesgo de hambruna en Baidoa.",
+    "trend": "down",
+    "lastUpdated": "2026-12-19",
+    "deltaDetail": {
+      "value": -0.1,
+      "direction": "down",
+      "period": "since Aug"
+    }
   },
   {
     "id": "shabaab-revenue",
@@ -83,7 +88,11 @@
     "contestNote": "Al menos 83 ataques confirmados en Somalia al 17 de septiembre de 2026, después de que AFRICOM revelara el ataque del 14 de septiembre cerca de Saacow, Juba Medio, y un ataque del 17 de septiembre contra un almacén de armas en la región de Sanaag (130 km al suroeste de Bosaso), lo que mantiene a 2026 en camino de acercarse o superar el total récord de 2025 de unos 124-126 ataques. AFRICOM ya no divulga evaluaciones de daño a civiles ni detalles de unidades o medios por seguridad operativa.",
     "delta": "+2 since Sep 11 (81→83+)",
     "deltaNote": "Dos ataques revelados el 14 y el 18 de sep. de 2026: el del 14 de septiembre cerca de Saacow, Juba Medio, y el del 17 de septiembre contra un almacén de armas de Al-Shabaab en la región de Sanaag, el quinto ataque en Somalia que AFRICOM revela en unas tres semanas y el primero en el norte en este grupo. El ritmo sigue siendo el más alto registrado en Somalia.",
-    "deltaDetail": { "value": 2, "direction": "up", "period": "since Sep 11" },
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "since Sep 11"
+    },
     "trend": "up",
     "lastUpdated": "2026-09-17T00:00:00.000Z"
   },
@@ -109,7 +118,11 @@
     "contestNote": "ACTUALIZADO el 25 de sep. de 2026: la Fuerza de Policía Marítima de Puntlandia y la Armada de Puntlandia liberaron el buque cisterna Sibu 1 (Seamull, 20 tripulantes), sancionado por EE. UU., frente a la costa de Mudug en una operación armada de 48 horas: 1 pirata muerto, varios heridos, entre 15 y más de 41 sospechosos detenidos según la fuente, toda la tripulación a salvo. Es la primera recuperación armada (y no liberación por rescate) de un caso de piratería de 2026. Los reportes sobre el rescate también sacaron a la luz al MT Asana, un buque cisterna con bandera de Tanzania y unos 20 tripulantes capturado frente a Yemen hacia el 17 de julio de 2026 y llevado a la región de Bari, en Puntlandia, que este tracker no había contado por separado; sigue retenido junto con el Honour 25 (17 tripulantes, exigencia de rescate de 3 M de libras) y el MT Eureka (12 tripulantes, exigencia de 10 M de dólares), todos reubicados, según se informa, hacia Hobyo, Galmudug. El Lutuf, con bandera de Camerún, ya no figura como retenido en los resúmenes del 25-26 de septiembre (estado sin confirmar; puede haberse resuelto sin que se informara a este tracker). Neto: 17 (Honour 25) + 12 (Eureka) + 20 (Asana) = ~49 rehenes en 3 buques; no se ha publicado un recuento integral de la OMI ni de EU NAVFOR.",
     "delta": "Sibu 1 (20 crew) rescued by Puntland forces Sep 25; MT Asana (~20 crew) added to count as previously untracked",
     "deltaNote": "La cifra principal de rehenes baja sobre todo porque se liberó a los 20 tripulantes del Sibu 1; el número de buques retenidos también baja de 4 a 3. La incorporación del MT Asana corrige una laguna existente en la cobertura de este tracker, no es un nuevo secuestro.",
-    "deltaDetail": { "value": -20, "direction": "down", "period": "since Sep 13" },
+    "deltaDetail": {
+      "value": -20,
+      "direction": "down",
+      "period": "since Sep 13"
+    },
     "trend": "down",
     "lastUpdated": "2026-09-25T00:00:00.000Z"
   }

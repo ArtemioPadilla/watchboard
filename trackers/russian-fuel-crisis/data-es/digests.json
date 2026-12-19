@@ -1,5 +1,55 @@
 [
   {
+    "date": "2026-12-19",
+    "title": "Actualización de la vigilancia de la crisis de combustible — 19 de dic de 2026",
+    "summary": "Datos de Rosstat muestran que el AI-95 promedió 78.61 RUB/L el 14 de dic, con un aumento de cerca de 1% en la semana. Fuentes de Reuters, retomadas por OilPrice, sitúan el procesamiento de las refinerías de la primera mitad de diciembre en 3.3 millones de barriles diarios, sin cambio frente al mínimo posterior a la era soviética de noviembre, con unas 10 de las 35 grandes refinerías detenidas.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-19T14:12:56Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Última hora: La refinación de petróleo de Rusia sigue en mínimos posteriores a la era soviética, dijeron fuentes a Reuters en una exclusiva…",
+    "summary": "La refinación de petróleo de Rusia sigue en mínimos posteriores a la era soviética, dijeron fuentes a Reuters en un reporte exclusivo.",
+    "summaryEs": "El refinado de petróleo en Rusia sigue en mínimos posteriores a la era soviética, según fuentes citadas por Reuters en una exclusiva.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "russian-refining-post-soviet-lows-reuters-dec17"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-18T12:20:29.301Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "title": "Actualización de la vigilancia de la crisis de combustible — 17 de dic de 2026",
+    "summary": "Rusia prohibió a los no productores exportar GLP para uso vehicular hasta el 30 de abr de 2027, según un comunicado del Gabinete reportado el 15 de dic. Tatneft también limitó las ventas de combustible en todo el país, y Novak calificó de complicada la situación del mercado y prometió suministro interno. Se reconfirmó el procesamiento de las refinerías de noviembre de Kpler, de unos 3.2 millones de barriles diarios.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-17T14:15:15Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-16",
     "title": "Actualización de Fuel Crisis Watch — 16 de diciembre de 2026",
     "summary": "Putin dijo el 10 de diciembre que Rusia tiene un pequeño déficit de combustible que no será crítico, y prometió seguir importando y reparar con rapidez la capacidad de refinación (Interfax). Se reconfirmó el procesamiento de crudo de noviembre de Kpler, de unos 3.2 millones de barriles diarios, con su perspectiva para diciembre revisada a 3.5-3.6 millones de barriles diarios.",
@@ -12,6 +62,20 @@
       "model": "claude",
       "generatedAt": "2026-12-16T14:15:58Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Actualización del tracker de la crisis de combustible de Rusia — mar 15 de dic de 2026",
+    "summary": "Rusia prohíbe a los no productores exportar GLP para uso vehicular hasta el 30 de abr de 2027, informa OilPrice.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-17T14:34:39.894Z",
+      "pipeline": "ensure-digests"
     }
   },
   {

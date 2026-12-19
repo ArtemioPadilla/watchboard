@@ -1,5 +1,59 @@
 [
   {
+    "date": "2026-12-19",
+    "title": "Última hora: El director de la Organización Mundial de la Salud llegó al este del Congo el 19 de diciembre para…",
+    "summary": "El director de la Organización Mundial de la Salud llegó al este del Congo el 19 de diciembre para impulsar una tregua mientras la violencia entorpece los esfuerzos para contener el brote de ébola, informa AP.",
+    "summaryEs": "El director de la Organización Mundial de la Salud llegó el 19 de diciembre al este del Congo para impulsar una tregua, mientras la violencia dificulta los esfuerzos por contener el brote de ébola, según AP.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "who-chief-arrives-eastern-congo-truce-dec-19"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-19T12:28:16.397Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Última hora: Al Jazeera informó el 18 de diciembre de 2026 que los ataques a centros de salud y el desplazamiento…",
+    "summary": "Al Jazeera informó el 18 de diciembre de 2026 que los ataques a centros de salud y el desplazamiento dificultan los esfuerzos para contener el brote de ébola, que ha matado a más de 6,600 personas.",
+    "summaryEs": "Al Jazeera informó el 18 de diciembre de 2026 que los ataques a centros de salud y el desplazamiento de población dificultan la contención del brote de ébola, que ha matado a más de 6,600 personas.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "attacks-on-health-centres-hinder-ebola-response-dec-18"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-18T18:37:53.533Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Actualización del brote de ébola — 18 de dic de 2026",
+    "summary": "Datos de la CDC África hasta el 12 de dic situaron a la RDC en 13,210 casos confirmados y 6,598 muertes, y el total de los cinco países en 13,241 casos y 6,602 muertes (letalidad bruta de cerca de 49.9%). La RDC es el único país con transmisión activa, repartida en 69 zonas de salud en ocho provincias. La CDC África dice que la mayoría de los casos nuevos surgen fuera de las listas de contactos. Nigeria fue declarada libre el 7 de dic.",
+    "sectionsUpdated": [
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-18T14:11:01Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-15",
     "title": "Actualización del brote de ébola — 15 de diciembre de 2026",
     "summary": "Las cifras del Ministerio de Salud de la RDC reportadas por Al Jazeera el 11 de diciembre sitúan el brote en 13,037 casos confirmados y 6,495 muertes, al superar los 13,000. Kivu del Norte concentra ya más de la mitad de los casos nuevos, y los combates dejaron incomunicadas de la ayuda a siete zonas de salud de Ituri durante unas dos semanas. El evento del 11 de diciembre, que solo tenía a AP, se mejoró con una fuente de nivel 2.",
@@ -148,6 +202,34 @@
       "model": "claude",
       "generatedAt": "2026-12-08T03:26:48.000Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "title": "Actualización del tracker del brote de ébola — lun 7 de dic de 2026",
+    "summary": "El brote de Bundibugyo en Nigeria se declaró terminado el 7 de diciembre de 2026 tras 42 días consecutivos sin nuevos casos confirmados, según la actualización del ECDC del 10 de diciembre.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-14T14:28:06.160Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-06",
+    "title": "Actualización del tracker del brote de ébola — dom 6 de dic de 2026",
+    "summary": "Dos trabajadores de un contratista de la OMS mueren en un ataque mientras transportaban suministros contra el ébola.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-11T07:18:10.348Z",
+      "pipeline": "ensure-digests"
     }
   }
 ]

@@ -46,14 +46,19 @@
   },
   {
     "id": "poverty_rate",
-    "label": "Tasa nacional de pobreza (2024)",
-    "value": "29%",
+    "label": "Tasa nacional de pobreza (2025)",
+    "value": "25.7%",
     "color": "amber",
-    "source": "INEI, Encuesta Nacional de Hogares 2024",
+    "source": "INEI via Andina, May 5 2026",
     "contested": false,
-    "delta": "+4pp since 2019 pre-pandemic",
+    "delta": "-1.9pp vs 2024 (27.6%); still above 2019",
     "trend": "down",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-19",
+    "deltaDetail": {
+      "value": -1.9,
+      "direction": "down",
+      "period": "since 2024"
+    }
   },
   {
     "id": "mining_export_share",

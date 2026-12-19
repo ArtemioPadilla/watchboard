@@ -29,13 +29,14 @@
     "label": "Meta anual de deportaciones de ICE (año fiscal 2026)",
     "value": "1 Million",
     "color": "amber",
-    "source": "ICE Congressional Budget Justification / Axios (Apr 15, 2026)",
+    "source": "Al Jazeera / DHS (Nov 13, 2026)",
     "contested": true,
-    "contestNote": "El total de ICE en el año fiscal 2025 fue de 442,637 — la meta equivale a 2.3 veces el ritmo actual; 70.8% de los detenidos no tiene condena penal",
-    "delta": "442,637 in FY2025",
-    "deltaNote": "Datos oficiales del año fiscal 2025 publicados el 15 de abr de 2026; meta de deportación de delincuentes de 500,000 al año",
+    "contestNote": "El total del DHS para el año fiscal 2026, de 483,200, es aproximadamente la mitad de la meta; los analistas dicen que las cifras del DHS son ambiguas (remociones frente a retornos y rechazos en frontera)",
+    "delta": "483,200 in FY2026",
+    "deltaNote": "El DHS reportó un récord de 483,200 deportaciones en el año fiscal 2026 (récord anterior: 442,640 en el año fiscal 2025); la meta de 1 millón de remociones y retornos se fijó en los documentos presupuestales del ICE de abr de 2026",
     "trend": "up",
-    "lastUpdated": "2026-04-18T14:05:00Z"
+    "deltaDetail": { "value": 40560, "direction": "up", "period": "since FY2025" },
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "steel-tariff-rate",
@@ -54,11 +55,11 @@
     "label": "Arancel farmacéutico (importaciones patentadas)",
     "value": "Up to 100%",
     "color": "amber",
-    "source": "White House Executive Order (Apr 2, 2026)",
+    "source": "White House Fact Sheet (Apr 2, 2026)",
     "contested": true,
     "contestNote": "La industria farmacéutica cuestiona el calendario de implementación y el potencial de choques de precios",
     "trend": "up",
-    "lastUpdated": "2026-04-06T14:00:00Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "doge-claimed-savings",
@@ -135,15 +136,15 @@
   {
     "id": "ice-budget-reconciliation",
     "label": "Conciliación presupuestaria de ICE/Patrulla Fronteriza",
-    "value": "$70B Approved (Senate)",
+    "value": "$70B Passed Congress (House 214–212)",
     "color": "red",
-    "source": "NPR / CNBC / Roll Call (Apr 23, 2026)",
+    "source": "OPB / NPR (Jun 9, 2026)",
     "contested": true,
     "contestNote": "El Senado aprobó la resolución de conciliación presupuestaria 50–48 a las 3:30 a. m. del 23 de abr, que instruye a los comités a producir 70 mil millones de dólares en nuevo financiamiento para ICE/Patrulla Fronteriza; debe pasar por la Cámara antes de asignar fondos; evita el filibustero demócrata; Rand Paul fue el único republicano que votó a favor de la resolución de poderes de guerra esa misma noche",
-    "delta": "Senate 50–48 at 3:30 a.m.",
-    "deltaNote": "El Senado aprobó en votación nocturna el 23 de abr la resolución de conciliación del DHS; la Cámara aún debe aprobarla; los 70 mil millones de dólares financiarían la expansión de ICE hacia la meta de 1 M de deportaciones al año",
+    "delta": "House 214–212 on Jun 9",
+    "deltaNote": "La Cámara aprobó el proyecto de ley de ~70 mil millones de dólares para ICE y la Patrulla Fronteriza por 214–212 el 9 de jun de 2026, tras el Senado; los fondos estarán disponibles hasta el año fiscal 2029. La firma presidencial no se confirma en las fuentes consultadas",
     "trend": "up",
-    "lastUpdated": "2026-04-24T13:30:00Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "us-national-debt",
@@ -238,13 +239,14 @@
   {
     "id": "drug-overdose-deaths-2023",
     "label": "Muertes por sobredosis de drogas (2023)",
-    "value": "107,500",
+    "value": "105,007",
     "color": "red",
-    "source": "CDC / NCHS Provisional Data (2024)",
+    "source": "CDC / NCHS Data Brief 522 (final 2023 data)",
     "contested": false,
-    "delta": "−3% from 2022 record 111,000",
+    "delta": "−2,934 from 2022 (107,941)",
     "deltaNote": "Primera disminución anual de muertes por sobredosis desde 2018; el fentanilo estuvo involucrado en ~75% de las muertes; la DEA incautó en 2023 fentanilo suficiente para matar a todos los estadounidenses (376 M de dosis); la ofensiva de la era Biden contra los precursores químicos de China mostró resultados iniciales",
     "trend": "down",
-    "lastUpdated": "2026-04-26T20:00:00Z"
+    "deltaDetail": { "value": -2934, "direction": "down", "period": "since 2022" },
+    "lastUpdated": "2026-12-18"
   }
 ]

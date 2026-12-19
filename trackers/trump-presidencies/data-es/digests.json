@@ -1,5 +1,74 @@
 [
   {
+    "date": "2026-12-19",
+    "title": "Última hora: Un juez ordenó al gobierno de Trump restituir miles de millones de dólares en subvenciones a…",
+    "summary": "Un juez ordenó al gobierno de Trump restituir miles de millones de dólares en subvenciones a estados gobernados por demócratas, informó The New York Times el 19 de diciembre de 2026.",
+    "summaryEs": "Un juez ordenó al gobierno de Trump restituir miles de millones de dólares en subvenciones a estados gobernados por demócratas, informó The New York Times el 19 de diciembre de 2026.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "judge-orders-restoration-grants-democratic-led-states"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-19T10:32:00.692Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Última hora: El gobierno de EE. UU. extenderá los reembolsos de aranceles de Trump a pequeños importadores, Al Jazeera…",
+    "summary": "El gobierno de EE. UU. extenderá a pequeños importadores los reembolsos de los aranceles de Trump, informó Al Jazeera el 18 de diciembre de 2026 (vía un agregador de Google News).",
+    "summaryEs": "El gobierno de EE. UU. extenderá a los pequeños importadores los reembolsos de aranceles de Trump, informó Al Jazeera el 18 de diciembre de 2026.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "us-extends-tariff-refunds-small-importers"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-18T22:56:52.232Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "title": "Actualización de las presidencias de Trump — 17 de dic de 2026",
+    "summary": "Se añadió un evento del 10 de dic: legisladores cerca de un proyecto de ley de política de defensa de aproximadamente 1 billón de dólares que rechaza el cambio de nombre a 'Departamento de Guerra' y exige una contabilidad del costo de la guerra con Irán. La aprobación de Reuters/Ipsos se reconfirmó en 32%.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-17T14:16:46Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Actualización del tracker de las presidencias de Trump — mié 16 de dic de 2026",
+    "summary": "La Corte Suprema de EE. UU. aceptó el 16 de diciembre de 2026 ver la apelación del presidente Trump contra el veredicto por difamación a E. Jean Carroll, informó la BBC.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-18T14:27:51.983Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-15",
     "title": "Última hora: Trump recibió al presidente chino Xi Jinping y a otros líderes del G20 en una cena en su…",
     "summary": "Trump recibió al presidente chino Xi Jinping y a otros líderes del G20 en una cena en su residencia de Mar-a-Lago, en Palm Beach, Florida, informó Reuters el 15 de diciembre.",
@@ -157,6 +226,34 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-12-08T03:30:04.000Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "title": "Actualización del tracker de las presidencias de Trump — lun 7 de dic de 2026",
+    "summary": "Una encuesta de Reuters/Ipsos concluida el 7 de dic, a 4,136 adultos estadounidenses (margen de error de 2 puntos), situó la aprobación general de Trump en 32%, sin cambio en cinco encuestas desde finales de octubre.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-14T14:28:06.254Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-06",
+    "title": "Actualización del tracker de las presidencias de Trump — 6 de dic de 2026",
+    "summary": "La revisión nocturna buscó los días con vacíos del 29 de nov al 6 de dic y no encontró cobertura verificable de nivel 1-2 fechada en esos días más allá de las entradas existentes del 4-5 de dic, por lo que no se añadieron eventos. Los elementos de baja confianza del 4 y 5 de dic del escaneo por hora siguen sin confirmarse y se dejaron como estaban. Las demás secciones no cambiaron.",
+    "sectionsUpdated": [
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-06T21:48:43.913Z",
       "pipeline": "update-data"
     }
   }

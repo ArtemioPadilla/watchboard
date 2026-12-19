@@ -26,7 +26,7 @@
     "delta": "Highest ever offered for a Mexican drug trafficker",
     "deltaNote": "Juan Carlos Valencia González, alias \"El 03\", hijastro de El Mencho y sucesor del CJNG identificado por EE. UU., cumplió 42 años el 12 de sep de 2026 aún prófugo; la recompensa de 25 M de dólares, confirmada en la acción de la OFAC del 23 de jul, sigue siendo la mayor jamás puesta sobre un traficante mexicano.",
     "trend": "stable",
-    "lastUpdated": "2026-09-14T15:00:00.000Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "us-bounty-mencho",
@@ -38,7 +38,7 @@
     "delta": "↑ from $10M in 2018",
     "deltaNote": "La mayor recompensa jamás ofrecida por un narcotraficante en el momento del aumento; contribuyó al operativo del 22 de feb",
     "trend": "stable",
-    "lastUpdated": "2026-03-18T06:00:00.000Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "cjng-states-presence",
@@ -72,7 +72,7 @@
     "contested": true,
     "contestNote": "La orden apunta a Rubén Oseguera González; se espera que la recuperación real sea mucho menor",
     "trend": "stable",
-    "lastUpdated": "2026-03-18T06:00:00.000Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "mexico-national-homicide-rate",
@@ -107,13 +107,18 @@
   {
     "id": "violence-cost-mexico",
     "label": "Costo anual de la violencia para la economía de México",
-    "value": "$245B USD",
+    "value": "$220B USD",
     "color": "amber",
-    "source": "Vision of Humanity Mexico Peace Index — 2024",
+    "source": "Vision of Humanity Mexico Peace Index 2026 (May 19, 2026) — 2025 data",
     "contested": true,
-    "contestNote": "La estimación equivale a ~18% del PIB de México; subió por primera vez desde 2019 pese al descenso de los homicidios a nivel nacional. Se espera que la fragmentación del CJNG aumente el costo en 2026.",
-    "delta": "4.5 trillion pesos",
-    "trend": "up",
-    "lastUpdated": "2026-03-18T06:00:00.000Z"
+    "contestNote": "La estimación equivale a ~11% del PIB de México (edición 2024: ~18%); es la mayor caída anual registrada, pues los homicidios disminuyeron, aunque el temor a la inseguridad aumentó.",
+    "delta": "4 trillion pesos",
+    "trend": "down",
+    "lastUpdated": "2026-12-19",
+    "deltaDetail": {
+      "value": -25,
+      "direction": "down",
+      "period": "since 2024 edition ($245B)"
+    }
   }
 ]

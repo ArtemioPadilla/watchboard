@@ -1,0 +1,33 @@
+[
+  {
+    "id": "deepseek-model-upgrade-nvidia-huawei-chips-dec-14",
+    "year": "Dec 14, 2026",
+    "title": "DeepSeek lanza V4.1-Flash-1214, entrenado conjuntamente con chips de Nvidia y Huawei Ascend 950DT",
+    "type": "breakthrough",
+    "detail": "El registro de cambios de la API de DeepSeek enumera DeepSeek-V4.1-Flash-1214 el 14 de dic de 2026, una actualización de V4.1 Flash disponible en web, app y API con el mismo precio y método de llamada. DeepSeek dice que fue entrenado conjuntamente en GPU de Nvidia y Ascend 950DT, y añade llamadas paralelas a herramientas y mejor uso de computadora a largo plazo. Sus propias cifras: OSWorld V2.1 83.3 (desde 74.9), Terminal-Bench 4.1 61.1 y un benchmark interno de kernels de Ascend de 65.3% (desde 50.0%). TestingCatalog informa pesos abiertos bajo licencia MIT en Hugging Face y ModelScope. Los benchmarks son de DeepSeek y no están verificados de forma independiente.",
+    "sources": [
+      {
+        "name": "DeepSeek API Docs — Change Log",
+        "tier": 2,
+        "url": "https://api-docs.deepseek.com/updates",
+        "pole": "eastern"
+      },
+      {
+        "name": "TestingCatalog",
+        "tier": 3,
+        "url": "https://www.testingcatalog.com/deepseek-releases-v4-1-flash-1214-with-better-computer-use/",
+        "pole": "international"
+      },
+      {
+        "name": "Google News (relaying Bloomberg)",
+        "tier": 4,
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPb0ZYLVhHQ25JSUw2NVA4d2xUcjZUVjJpd05BRWtEbXdrWWpoQnFtM2UyMTJhZHYzaHh2eGZKcW1zdTJXemJsZ2NfRXliZGpyT09QUlJOQnRXSldZQnVPTlptWkI3dHZZeEo0UExrdktURUlLNUxhLU1TMS1BbXhpOEg5QVo3bkxnM1JNc0tRcjdCMWEzVWlWZElBSmtOdUoxdFZYZGJWeWxHaTI0dmg0?oc=5&hl=en-US&gl=US&ceid=US:en",
+        "pole": "international"
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Company's own changelog (tier 2, not an allowlisted official domain) reports the release and chip split; benchmark figures are DeepSeek's claims, not independently verified.",
+    "confidence": "medium",
+    "media": []
+  }
+]

@@ -1,5 +1,48 @@
 [
   {
+    "date": "2026-12-19",
+    "title": "Actualización del tracker de historia del Reino Unido — 19 de dic de 2026",
+    "summary": "El Banco de Inglaterra mantuvo la tasa bancaria en 4% el 17 de diciembre con una votación de 5-4, con cuatro miembros que querían subirla a 4.25%. La ONS informó el 16 de diciembre que la inflación del IPC de noviembre se mantuvo en 3.6%, por debajo del 3.7% esperado, pues el menor precio de los combustibles compensó alimentos y ropa. Se reconfirmó el KPI del IPC.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-19T16:46:02Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "title": "Actualización del tracker de historia del Reino Unido — jue 17 de dic de 2026",
+    "summary": "El Comité de Política Monetaria votó 5-4 el 17 de diciembre de 2026 por mantener la tasa bancaria en 4%, tras el aumento del 5 de noviembre desde 3.75%.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-19T16:57:21.213Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Actualización del tracker de historia del Reino Unido — mié 16 de dic de 2026",
+    "summary": "La ONS informó el 16 de diciembre que la inflación del IPC fue de 3.6% en los 12 meses a noviembre, sin cambio frente a octubre y por debajo del 3.7% que esperaban los economistas.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-19T16:57:21.213Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-02",
     "title": "Actualización del tracker de historia del Reino Unido — 2 de diciembre de 2026",
     "summary": "No se encontraron nuevos avances verificados del 25 de noviembre al 2 de diciembre de 2026. Los últimos elementos confirmados siguen siendo el alza de 0.25 puntos del Banco de Inglaterra a 4 % (4 de noviembre) y el IPC de octubre de 3.6 % (18 de noviembre). No se modificó ninguna sección de datos.",
