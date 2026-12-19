@@ -579,7 +579,7 @@ describe('hourly-scan.yml: on demand, guarded, with a fallback schedule', () => 
     const guard = doc.jobs.guard;
     expect(guard.permissions).toEqual({ contents: 'read' });
     expect(guard.outputs?.skip).toBe('${{ steps.check.outputs.skip }}');
-    expect(guard.steps?.[0]).toMatchObject({ uses: 'actions/checkout@v5', with: { ref: 'main' } });
+    expect(guard.steps?.[0]).toMatchObject({ uses: expect.stringMatching(/^actions\/checkout@/), with: { ref: 'main' } });
     const check = guard.steps?.find((s) => s.id === 'check');
     expect(check?.run).toBe('npx tsx scripts/ci/heavy-dispatch.ts guard');
     expect(check?.env).toEqual({ EVENT_NAME: '${{ github.event_name }}', DISPATCH_REASON: '${{ inputs.reason }}' });
@@ -587,7 +587,7 @@ describe('hourly-scan.yml: on demand, guarded, with a fallback schedule', () => 
     expect(doc.jobs.scan.needs).toBe('guard');
     expect(doc.jobs.scan.if).toBe("needs.guard.outputs.skip != 'true'");
     // A run that queued behind another must read that run's state.
-    expect(doc.jobs.scan.steps?.[0]).toMatchObject({ uses: 'actions/checkout@v5', with: { ref: 'main' } });
+    expect(doc.jobs.scan.steps?.[0]).toMatchObject({ uses: expect.stringMatching(/^actions\/checkout@/), with: { ref: 'main' } });
     expect(doc.jobs['notify-failure'].needs).toContain('guard');
   });
 

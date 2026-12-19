@@ -14,7 +14,9 @@
  * resolved once.
  *
  * Not run by any workflow: rewriting every workflow collides with open PRs,
- * so it is run by hand once the PR queue is empty.
+ * so it is run by hand once the PR queue is empty. Applied 2026-12-19;
+ * tests/ci/actions-pinned.test.ts now fails on any new unpinned reference,
+ * so run it again whenever a workflow adds an action.
  *
  * Usage:
  *   npx tsx scripts/ci/pin-actions.ts --dry-run   # report only (default)

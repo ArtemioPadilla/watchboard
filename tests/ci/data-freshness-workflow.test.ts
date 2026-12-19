@@ -17,7 +17,7 @@ const stepNames = [...src.matchAll(/\n\s+- name: (.*)/g)].map((m) => m[1]);
 describe('data-freshness.yml', () => {
   it('writes the trend and the alert text from the check, on main, one run at a time', () => {
     expect(step('Check data freshness')).toContain('scripts/check-data-freshness.ts --alert-out "$RUNNER_TEMP/freshness-alert.txt"');
-    expect(src).toMatch(/uses: actions\/checkout@v5\n\s+with:\n\s+ref: main/);
+    expect(src).toMatch(/uses: actions\/checkout@(?:v\d+|[0-9a-f]{40} # v\d+)\n\s+with:\n\s+ref: main/);
     expect(src).toMatch(/concurrency:\n\s+group: data-freshness\n\s+cancel-in-progress: false/);
     expect(src).toMatch(/^ {2}contents: write/m);
     expect(src).toMatch(/^ {2}issues: write/m);

@@ -36,7 +36,7 @@ describe('telegram-notify.yml reads what the hourly pipeline actually commits', 
 
 describe('telegram-notify.yml publishes once and fails loudly', () => {
   it('checks out main, never cancels a run that may have posted', () => {
-    const checkouts = wf().match(/uses: actions\/checkout@v\d+(\n\s+with:\n(\s+\w+: [^\n]+\n)+)?/g) ?? [];
+    const checkouts = wf().match(/uses: actions\/checkout@(?:v\d+|[0-9a-f]{40} # v\d+)(\n\s+with:\n(\s+\w+: [^\n]+\n)+)?/g) ?? [];
     expect(checkouts.length).toBeGreaterThan(0);
     for (const c of checkouts) expect(c).toMatch(/ref: main/);
     expect(wf()).toMatch(/concurrency:\s*\n\s*group: [^\n]+\n\s*cancel-in-progress: false/);

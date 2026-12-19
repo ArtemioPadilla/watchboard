@@ -125,7 +125,7 @@ describe('hourly-scan push', () => {
 describe('workflows that publish to public channels', () => {
   for (const name of ['light-scan.yml', 'post-social-queue.yml', 'daily-video.yml']) {
     it(`${name} checks out the live branch tip, not the run's original SHA (a re-run reuses GITHUB_SHA)`, () => {
-      const checkouts = wf(name).match(/uses: actions\/checkout@v\d+(\n\s+with:\n(\s+\w+: [^\n]+\n)+)?/g) ?? [];
+      const checkouts = wf(name).match(/uses: actions\/checkout@(?:v\d+|[0-9a-f]{40} # v\d+)(\n\s+with:\n(\s+\w+: [^\n]+\n)+)?/g) ?? [];
       expect(checkouts.length).toBeGreaterThan(0);
       for (const c of checkouts) expect(c).toMatch(/ref: main/);
     });
