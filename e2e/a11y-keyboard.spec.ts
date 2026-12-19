@@ -88,6 +88,39 @@ test.describe('sidebar feed (A11Y-04)', () => {
   });
 });
 
+test.describe('homepage tracker links and layout (audit 2026-12-19)', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test('every sidebar row is a link to its dashboard in the page locale; a plain click still selects', async ({ page }) => {
+    await page.addInitScript(TOUR_DONE);
+    await page.goto('./es/', { waitUntil: 'load' });
+    await waitForCommandCenter(page);
+    const opens = page.locator('.cc-sidebar .cc-feed-row a.cc-feed-open');
+    await expect(opens.first()).toBeVisible();
+    const hrefs = await opens.evaluateAll((els) => els.map((e) => e.getAttribute('href') ?? ''));
+    expect(hrefs.length).toBeGreaterThan(20);
+    for (const h of hrefs) expect(h).toMatch(/^\/es\/[a-z0-9-]+\/$/);
+    const row = page.locator('.cc-sidebar .cc-feed-row').nth(1);
+    const slug = await row.getAttribute('data-tracker-slug');
+    await row.locator('.cc-feed-open').click();
+    await expect(page.locator(`.cc-sidebar .cc-tracker-expanded[data-tracker-slug="${slug}"]`)).toBeVisible();
+    expect(new URL(page.url()).pathname).toBe('/es/');
+  });
+
+  test('the globe keeps its width when the sidebar opens at hydration (CLS)', async ({ page }) => {
+    await page.addInitScript(TOUR_DONE);
+    await page.goto('./', { waitUntil: 'domcontentloaded' });
+    const globe = page.locator('.cc-globe').first();
+    await expect(globe).toBeAttached();
+    const before = await globe.evaluate((e) => e.getBoundingClientRect().width);
+    await waitForCommandCenter(page);
+    await expect(page.locator('.cc-sidebar[data-sidebar-default]')).toHaveCount(0);
+    await expect(page.locator('.cc-sidebar .cc-feed-row').first()).toBeVisible();
+    const after = await globe.evaluate((e) => e.getBoundingClientRect().width);
+    expect(Math.abs(after - before)).toBeLessThan(1);
+  });
+});
+
 test.describe('tracker map (A11Y-06)', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 

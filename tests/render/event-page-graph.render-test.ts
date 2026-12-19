@@ -68,12 +68,12 @@ describe('event page: also in (ON-09)', () => {
     expect(block).toContain('Also in');
     const graph = pageGraph();
     for (const e of shared.props.alsoIn) {
-      expect(block).toContain(`href="/${e.tracker}/events/${eventToSlug(e.date, e.event)}"`);
+      expect(block).toContain(`href="/${e.tracker}/events/${eventToSlug(e.date, e.event)}/"`);
       expect(block).toContain(graph.trackerNames.get(e.tracker)!);
       expect(block).toContain(`datetime="${e.date}"`);
     }
     // Every link points at a page this build creates.
-    const built = new Set(paths.map((p) => `/${p.params.tracker}/events/${p.params.slug}`));
+    const built = new Set(paths.map((p) => `/${p.params.tracker}/events/${p.params.slug}/`));
     for (const m of block.matchAll(/href="([^"]+)"/g)) expect(built.has(m[1]), m[1]).toBe(true);
   });
 
@@ -102,7 +102,8 @@ describe('event page: key actors and JSON-LD (ON-09)', () => {
     const article = blocks.find((b) => b['@type'] === 'NewsArticle');
     expect(article).toBeDefined();
     expect(article.headline).toBe(shared.props.event.title);
-    const things = [...(article.about ?? []), ...(article.mentions ?? [])];
+    // `about` also carries the event itself (an Event with its startDate).
+    const things = [...(article.about ?? []), ...(article.mentions ?? [])].filter((t: { '@type': string }) => t['@type'] !== 'Event');
     const actors = eventActors(pageGraph(), shared.params.tracker, shared.props.event.id, 'en');
     expect(things.length).toBe(actors.length);
     const qids = actors.map((a) => wikidataUrl(a.id)).filter(Boolean);
@@ -112,5 +113,104 @@ describe('event page: key actors and JSON-LD (ON-09)', () => {
       expect(['Person', 'Organization', 'Country', 'Place', 'Thing']).toContain(thing['@type']);
       expect(typeof thing.name).toBe('string');
     }
+  });
+});
+
+// ── Next steps, honesty and canonical URLs (audit 2026-12-19, step 8a) ──
+
+type FullPath = Path & { props: Path['props'] & { allEvents: Array<{ id: string; resolvedDate: string; title: string }>; event: { sources: Array<{ url?: string }>; lastUpdated?: string } } };
+
+describe('event page: next steps and canonical URLs (step 8a)', () => {
+  let ww2: FullPath;
+  let ww2Html: string;
+  let plain: FullPath;
+  let plainHtml: string;
+
+  beforeAll(async () => {
+    const container = await AstroContainer.create({ renderers: await loadRenderers([getContainerRenderer()]) });
+    const render = (p: Path) => container.renderToString(EventPage, {
+      props: p.props,
+      params: p.params,
+      request: new Request(`${SITE}/${p.params.tracker}/events/${p.params.slug}/`),
+    });
+    ww2 = (paths as FullPath[]).find((p) => p.params.tracker === 'world-war-2' && p.props.event.resolvedDate.startsWith('1940'))!;
+    ww2Html = clean(await render(ww2));
+    plain = (paths as FullPath[]).find((p) => p.props.event.sources.some((s) => !s.url) && p.props.event.sources.some((s) => s.url))!;
+    plainHtml = clean(await render(plain));
+  }, 120_000);
+
+  const jsonLdBlocks = (h: string) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+
+  it('carries the AI label with the methodology link, a site header and the site footer', () => {
+    for (const h of [html, ww2Html]) {
+      expect(h).toContain('AI-generated summary from cited sources');
+      expect(h).toContain('href="/methodology/"');
+      expect(h).toMatch(/<header class="event-topbar">[\s\S]*?href="\/"[\s\S]*?href="\/search\/"/);
+      expect(h).toContain('<footer class="site-footer">');
+    }
+  });
+
+  it('lists the tracker\'s five newest events (not same-day neighbours), each at its slash URL', () => {
+    const block = /<section class="event-latest"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
+    const expected = [...(shared as FullPath).props.allEvents]
+      .filter((e) => e.id !== shared.props.event.id)
+      .sort((a, b) => b.resolvedDate.localeCompare(a.resolvedDate))
+      .slice(0, 5);
+    const hrefs = [...block.matchAll(/class="latest-link" href="([^"]+)"|href="([^"]+)" class="latest-link"/g)].map((m) => m[1] ?? m[2]);
+    expect(hrefs).toHaveLength(5);
+    for (const e of expected) expect(hrefs).toContain(`/${shared.params.tracker}/events/${eventToSlug(e.resolvedDate, e.id)}/`);
+  });
+
+  it('links "More about" to entity pages, and offers the dashboard, Telegram and the tracker RSS', () => {
+    const actors = eventActors(pageGraph(), shared.params.tracker, shared.props.event.id, 'en').filter((a) => hasEntityPage(a.id));
+    const block = /<section class="event-more-about"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
+    expect(block).toContain(`href="${entityPath(actors[0].id, 'en')}"`);
+    expect(html).toContain('data-event-cta="inline"');
+    expect(html).toMatch(/class="event-sticky-cta" data-event-cta="sticky"|href="\/[^"]+\/" class="event-sticky-cta"/);
+    expect(html).toContain('href="https://t.me/watchboard_dev"');
+    expect(html).toContain(`href="/${shared.params.tracker}/rss.xml"`);
+  });
+
+  it('uses the canonical slash URL in JSON-LD, the breadcrumb, Share and every event link', () => {
+    const canonical = `${SITE}/${shared.params.tracker}/events/${shared.params.slug}/`;
+    expect(html).toContain(`<link rel="canonical" href="${canonical}"`);
+    const blocks = jsonLdBlocks(html);
+    const article = blocks.find((b) => b['@type'] === 'NewsArticle');
+    expect(article.url).toBe(canonical);
+    expect(article.mainEntityOfPage['@id']).toBe(canonical);
+    const crumbs = blocks.find((b) => b['@type'] === 'BreadcrumbList');
+    expect(crumbs.itemListElement.at(-1).item).toBe(canonical);
+    expect(html).toContain(`data-share-url="${canonical}"`);
+    // No event link anywhere on the page without its trailing slash.
+    for (const m of html.matchAll(/href="(\/[^"]*\/events\/[^"]+)"/g)) expect(m[1], m[1]).toMatch(/\/$/);
+  });
+
+  it('dates the article by when it was written, never the 1940 event day; PNG publisher logo', () => {
+    const article = jsonLdBlocks(ww2Html).find((b) => b['@type'] === 'NewsArticle');
+    expect(ww2.props.event.resolvedDate.startsWith('1940')).toBe(true);
+    if (article.datePublished !== undefined) expect(article.datePublished.slice(0, 4)).not.toBe('1940');
+    expect(article.about.find((t: { '@type': string }) => t['@type'] === 'Event').startDate).toBe(ww2.props.event.resolvedDate);
+    expect(ww2Html).not.toContain(`property="article:published_time" content="${ww2.props.event.resolvedDate}"`);
+    expect(article.publisher.logo.url).toBe(`${SITE}/icons/icon-512.png`);
+  });
+
+  it('cuts the meta description and title at a word', () => {
+    for (const h of [html, ww2Html, plainHtml]) {
+      const desc = /<meta name="description" content="([^"]*)"/.exec(h)?.[1] ?? '';
+      expect(desc.length).toBeLessThanOrEqual(160);
+      const title = /<title>([^<]*)<\/title>/.exec(h)?.[1] ?? '';
+      expect(title.length).toBeLessThanOrEqual(90);
+    }
+  });
+
+  it('renders a source without a URL as plain text, not a card', () => {
+    expect(plainHtml).toContain('data-source-linked="false"');
+    const unlinked = [...plainHtml.matchAll(/<li class="([^"]*)" data-source-linked="false">/g)].map((m) => m[1]);
+    expect(unlinked.length).toBeGreaterThan(0);
+    for (const cls of unlinked) expect(cls).toContain('source-item-plain');
+  });
+
+  it('stays light: the page is under 120 KB of HTML', () => {
+    for (const h of [html, ww2Html]) expect(h.length).toBeLessThan(120_000);
   });
 });

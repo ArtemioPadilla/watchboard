@@ -7,7 +7,8 @@ import {
   computeFreshness,
   buildDateline,
 } from '../../../lib/tracker-directory-utils';
-import { t, SUPPORTED_LOCALES, type Locale } from '../../../i18n/translations';
+import { t, trackerHref, SUPPORTED_LOCALES, type Locale } from '../../../i18n/translations';
+import { isNewTabClick } from '../../../lib/link-click';
 import ViewModeToggle from './ViewModeToggle';
 import type { ViewMode } from './ViewModeToggle';
 import GeoAccordion from './GeoAccordion';
@@ -100,8 +101,7 @@ const TrackerRow = memo(function TrackerRow({
   const color = tracker.color || '#3498db';
   const dateline = buildDateline(tracker);
   const freshness = computeFreshness(tracker.lastUpdated);
-  const localePrefix = locale !== 'en' ? `${locale}/` : '';
-  const href = `${basePath}${localePrefix}${tracker.slug}/`;
+  const href = trackerHref(basePath, tracker.slug, locale);
   const rowRef = useRef<HTMLDivElement>(null);
 
   // Expanded-row thumbnail fallback: event media → OSM tile → hidden.
@@ -286,8 +286,10 @@ const SeriesStrip = memo(function SeriesStrip({
   hoveredTracker,
   onSelect,
   onHover,
+  locale = 'en',
 }: {
   group: import('../../../lib/tracker-directory-utils').TrackerGroup;
+  locale?: Locale;
   basePath: string;
   activeTracker: string | null;
   hoveredTracker: string | null;
@@ -305,15 +307,22 @@ const SeriesStrip = memo(function SeriesStrip({
         {group.trackers.map((t, i) => (
           <div key={t.slug} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
             {i > 0 && <span style={S.seriesArrow}>→</span>}
-            <div
+            <a
+              href={trackerHref(basePath, t.slug, locale)}
               style={{
                 ...S.seriesCard(t.color || '#3498db', !!t.isHub),
                 background: activeTracker === t.slug ? `${t.color || '#3498db'}15` : hoveredTracker === t.slug ? 'var(--bg-card-hover)' : 'var(--bg-card)',
+                textDecoration: 'none',
+                color: 'inherit',
               }}
-              onClick={() => onSelect(activeTracker === t.slug ? null : t.slug)}
+              onClick={(e) => {
+                if (isNewTabClick(e)) return;
+                e.preventDefault();
+                onSelect(activeTracker === t.slug ? null : t.slug);
+              }}
               onMouseEnter={() => onHover(t.slug)}
               onMouseLeave={() => onHover(null)}
-              onDoubleClick={() => { window.location.href = `${basePath}${t.slug}/`; }}
+              onDoubleClick={() => { window.location.href = trackerHref(basePath, t.slug, locale); }}
             >
               <span style={{ fontSize: '0.8rem' }}>{t.icon || ''}</span>
               <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
@@ -323,7 +332,7 @@ const SeriesStrip = memo(function SeriesStrip({
                 </span>
               </div>
               {t.isHub && <span style={S.hubBadge}>HUB</span>}
-            </div>
+            </a>
           </div>
         ))}
       </div>
@@ -601,10 +610,14 @@ export default function SidebarPanel({
       }
       onSelectTracker(flatSlugs[nextIdx]);
     }
-    if (e.key === 'Enter' && activeTracker) {
-      window.location.href = `${basePath}${activeTracker}/`;
+    // Enter opens the selected tracker, in the page's locale — unless the
+    // focus is on a link or button, which handles its own Enter (a row's link
+    // selects its tracker; navigating to the previous one would be wrong).
+    const target = e.target as HTMLElement | null;
+    if (e.key === 'Enter' && activeTracker && !target?.closest?.('a, button')) {
+      window.location.href = trackerHref(basePath, activeTracker, locale);
     }
-  }, [activeTracker, flatSlugs, onSelectTracker, basePath, viewMode]);
+  }, [activeTracker, flatSlugs, onSelectTracker, basePath, viewMode, locale]);
 
   const isSearching = searchQuery.trim().length > 0;
 
@@ -797,6 +810,7 @@ export default function SidebarPanel({
             onLeaveGeoNode={onLeaveGeoNode}
             onClickGeoNode={onClickGeoNode}
             activeGeoPath={activeGeoPath}
+            locale={locale}
           />
         ) : (
           <FeedList

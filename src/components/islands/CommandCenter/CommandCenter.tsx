@@ -165,6 +165,12 @@ function CommandCenterInner({
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
   const [broadcastOff, setBroadcastOff] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
+  // False until the mount effect has applied the stored/viewport preference.
+  // Until then the sidebar carries data-sidebar-default, and CriticalCSS
+  // reserves the expanded width on wide screens (the default there), so the
+  // globe does not jump when the sidebar opens ~0.8 s in (desktop CLS 0.11-
+  // 0.12, audit 2026-12-19). Both flip in one render: no frame in between.
+  const [sidebarPrefApplied, setSidebarPrefApplied] = useState(false);
   const [viewMode, setViewMode] = useState<ViewMode>(() => {
     if (typeof window !== 'undefined') {
       const hash = window.location.hash.replace('#', '');
@@ -341,6 +347,7 @@ function CommandCenterInner({
     } else if (window.innerWidth >= 1280) {
       setSidebarCollapsed(false);
     }
+    setSidebarPrefApplied(true);
   }, []);
 
   const handleDiscoverFeature = useCallback((feature: string) => {
@@ -917,9 +924,10 @@ function CommandCenterInner({
           interests={interests}
           onTrackerChange={handleStoryTrackerChange}
           enabled={isMobile && mobileTab === 'live'}
+          locale={locale}
         />
       </div>
-      <nav id="tour-sidebar" className="cc-sidebar" style={sidebarStyle} aria-label="Tracker directory">
+      <nav id="tour-sidebar" className="cc-sidebar" style={sidebarStyle} aria-label="Tracker directory" data-sidebar-default={sidebarPrefApplied ? undefined : ''}>
         {!isMobile && sidebarCollapsed ? (
           <div style={styles.collapsedSidebarContent}>
             <button
