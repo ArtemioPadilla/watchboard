@@ -56,6 +56,19 @@ describe('postFromQueue', () => {
     store.budget = { monthlyTarget: 1, currentMonth: '2026-09', spent: 0.5, tweetsPosted: 3, remaining: 0.5, ledger: 2, bluesky: { posts: 0 } };
   });
 
+  it('does not post an event page the account already posted this week, from an older queue file (2026-12 audit)', async () => {
+    const link = 'https://watchboard.dev/venezuela/events/2026-09-21-rodriguez-largest-presidential-pardon';
+    store.queues['2026-09-22'] = [entry('old', 'Venezuela announced its largest pardon.', {
+      tracker: 'venezuela', link, status: 'posted', postedTo: { bluesky: { id: 'at://x/1', at: '2026-09-22T22:22:00Z' } },
+    })];
+    store.queues[TODAY] = [entry('again', 'Acting President Rodriguez announced the largest pardon.', { tracker: 'venezuela', link, type: 'breaking' })];
+    const { agent, posted } = makeAgent();
+    await run(agent);
+    expect(posted).toHaveLength(0);
+    expect(store.queues[TODAY][0].status).toBe('dropped');
+    expect(JSON.stringify(store.queues[TODAY][0])).toMatch(/event page already posted on 2026-09-22T22:22Z/);
+  });
+
   it('persists after each post, so a crash on the 2nd keeps the 1st recorded', async () => {
     store.queues[TODAY] = [entry('a', 'First headline\nbody'), entry('b', 'Second headline\nbody')];
     // What had been persisted when the 2nd post started. postSkeet swallows a thrown

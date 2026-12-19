@@ -53,6 +53,8 @@ const STEP_KINDS: Record<string, Kind> = {
   'kpi-refresh.yml#resolve#quota_probe': 'probe',
   'kpi-refresh.yml#refresh#refresh': 'agent',
   'seed-tracker.yml#seed#Seed tracker with Claude Code': 'tracker',
+  'self-heal.yml#repair#quota_probe': 'probe',
+  'self-heal.yml#repair#session': 'agent',
   'self-review.yml#review#analyse': 'agent',
   'tracker-lifecycle.yml#scout#scout': 'agent',
   'translate-data.yml#translate#quota_probe': 'probe',

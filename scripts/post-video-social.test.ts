@@ -83,6 +83,19 @@ describe('one language per run', () => {
     expect(spanishLines(meta)).toEqual([{ name: 'Ukraine', headline: 'Rusia castiga Kiev' }]);
     expect(buildCaptionEs(meta, 'conflict')).toBe(`Resumen Diario Watchboard — 2026-12-07\n\nRusia castiga Kiev\n\nhttps://watchboard.dev\n\n${disclosureLine({ locale: 'es' })}`);
   });
+
+  it('writes no Spanish caption for a brief with no Spanish headline (brief format since #628; records of 2026-12-17/19 had an empty one)', () => {
+    // The 2026-12-19 brief (video-post-2026-12-19.json): event headlines, none in Spanish.
+    const dec19: VideoMeta = {
+      date: '2026-12-19', duration: 30, videoPath: 'watchboard-brief-2026-12-19.mp4',
+      trackers: [
+        { slug: 'ukraine-war', name: 'Ukraine War', headline: 'Ukraine strikes Kerch rail bridge linking Crimea to Russia' },
+        { slug: 'gaza-war', name: 'Gaza War', headline: 'Board of Peace and Egypt sign deal to train new Gaza police' },
+      ],
+    };
+    expect(buildCaptionEs(dec19, 'conflict')).toBeNull();
+    expect(buildCaptionEs(dec19, 'progress')).toBeNull();
+  });
 });
 
 /**
@@ -142,7 +155,7 @@ describe('the AI label on the video captions', () => {
   it('ends both captions (record, Instagram, Facebook, YouTube) with the label and methodology link', () => {
     for (const type of ['conflict', 'progress'] as const) {
       expect(buildCaptionEn(meta, type).endsWith(disclosureLine({ locale: 'en' }))).toBe(true);
-      expect(buildCaptionEs(meta, type).endsWith(disclosureLine({ locale: 'es' }))).toBe(true);
+      expect(buildCaptionEs({ ...meta, trackers: [{ ...meta.trackers[0], headlineEs: 'La FDA aprueba una vacuna infantil' }] }, type)!.endsWith(disclosureLine({ locale: 'es' }))).toBe(true);
     }
     expect(buildCaptionEn(meta, 'conflict')).toContain('https://watchboard.dev/methodology/');
   });

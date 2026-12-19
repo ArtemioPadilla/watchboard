@@ -159,9 +159,35 @@ test.describe('Alerts on the mobile tracker feed', () => {
     const section = page.locator('.mtab-alerts');
     await expect(section).toBeVisible();
     await expect(section.locator('.mtab-alerts-title')).toContainText('1');
+    // A fixed-height line below the brief (CLS): the list opens on a tap.
+    await expect(section.locator('.alerts-item')).toHaveCount(0);
+    // The first-visit coach mark covers the feed until dismissed.
+    const coach = page.locator('.mtab-coach-overlay');
+    if (await coach.count()) await coach.click();
+    await section.locator('.mtab-alerts-toggle').click();
+    await expect(section.locator('.mtab-alerts-toggle')).toHaveAttribute('aria-expanded', 'true');
     await expect(section.locator('.alerts-item')).toHaveCount(1);
     await expect(section.locator('.alerts-item')).toContainText('Isfahan');
     // Compact mode: no filter row on mobile.
     await expect(section.locator('.alerts-filters')).toHaveCount(0);
+  });
+
+  test('the alerts slot does not move the brief when the alerts arrive (CLS)', async ({ page }) => {
+    await page.addInitScript(TOUR_DONE);
+    let release!: () => void;
+    const gate = new Promise<void>((r) => { release = r; });
+    await page.route('**/_hourly/alerts.json', async (route) => {
+      await gate;
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(FIXTURE) });
+    });
+    await page.goto('./iran-conflict/', { waitUntil: 'load' });
+    const brief = page.locator('.mtab-brief').first();
+    const day = page.locator('.mtab-feed-day').first();
+    await expect(day).toBeVisible({ timeout: 60_000 });
+    const before = { brief: (await brief.boundingBox())!.y, day: (await day.boundingBox())!.y };
+    release();
+    await expect(page.locator('.mtab-alerts-title')).toContainText('1');
+    expect((await brief.boundingBox())!.y).toBe(before.brief);
+    expect((await day.boundingBox())!.y).toBe(before.day);
   });
 });

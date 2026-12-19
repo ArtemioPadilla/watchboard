@@ -78,6 +78,19 @@
     background: var(--bg-primary);
   }
 
+  /* Wide screens open the sidebar by default (CommandCenter, ≥ 1280 px), but
+     the server renders it collapsed. Reserve the open width until the island
+     has applied the preference, so the globe does not shift at hydration
+     (CLS, audit 2026-12-19). At ≥ 1280 px the open sidebar is always its
+     440 px maximum. The island drops data-sidebar-default once it decides. */
+  @media (min-width: 1280px) {
+    .cc-sidebar[data-sidebar-default] {
+      flex: 0 0 440px !important;
+      min-width: 440px !important;
+      max-width: 440px !important;
+    }
+  }
+
   /* Desktop only: offset below the fixed overlay nav. Mobile positions the nav
      absolutely over the globe, so the sidebar must not reserve space for it. */
   @media (min-width: 768px) {

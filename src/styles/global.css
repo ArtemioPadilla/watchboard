@@ -3680,9 +3680,11 @@ body::before {
 .cc-feed-row:hover {
   background: var(--bg-card-hover, #1e2130);
 }
-/* The open control is a real <button> holding icon + name + headline (A4:
-   the row used to be role="button" around the ☆/◇ buttons). Reset to look
-   like the row it replaced; the focus ring is drawn on the whole row. */
+/* The open control is a real link to the dashboard holding icon + name +
+   headline (A4: the row used to be role="button" around the ☆/◇ buttons;
+   audit 2026-12-19: it was a <button>, so the homepage linked to no tracker).
+   Reset to look like the row it replaced; the focus ring is drawn on the
+   whole row. */
 .cc-feed-open {
   display: grid;
   grid-template-columns: 22px 1fr;
@@ -3697,6 +3699,7 @@ body::before {
   color: inherit;
   font: inherit;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
 .cc-feed-open:focus { outline: none; }
@@ -3996,7 +3999,14 @@ body::before {
 .alerts-footer { padding: 6px 10px; border-top: 1px solid var(--border); font-size: 0.55rem; }
 .alerts-footer a { color: var(--accent-blue); text-decoration: none; }
 .mtab-alerts { margin: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-card); }
-.mtab-alerts-title { font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; letter-spacing: 0.1em; color: var(--accent-amber); padding: 6px 8px 0; text-transform: uppercase; }
+/* One line of fixed height from the server render on, whatever the fetch
+   returns: the feed below never moves when the alerts arrive (CLS, audit
+   2026-12-19). The list opens under it on a tap. */
+.mtab-alerts-slot { height: 36px; display: flex; align-items: center; padding: 0 8px; overflow: hidden; }
+.mtab-alerts-toggle { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 100%; padding: 0; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.mtab-alerts-title { font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; letter-spacing: 0.1em; color: var(--accent-amber); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mtab-alerts-action { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--accent-blue); flex-shrink: 0; }
+.mtab-alerts-status { font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; letter-spacing: 0.06em; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 767px) {
   .alerts-panel { top: auto; bottom: 0; right: 0; left: 0; width: 100%; max-height: 70vh; border-radius: 12px 12px 0 0; }
 }

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   AGGREGATOR_HOSTS,
+  blueskyDomainHandle,
   checkSourceTier,
   classifySource,
   hostOf,
@@ -80,6 +81,35 @@ describe('classifySource — the URL decides', () => {
     expect(classifySource({ name: 'DG ISPR', url: 'https://x.com/OfficialDGISPR/status/1' }).bestTier).toBe(4);
     expect(classifySource({ name: 'BNO', url: 'https://t.me/BNONews/4057' }).bestTier).toBe(4);
   });
+
+  it('rates a Bluesky post by a listed outlet\'s domain handle at the outlet\'s tier (2026-12 audit: 100 citations shown as tier 4)', () => {
+    // Real citations of 10-19 December.
+    for (const url of [
+      'https://bsky.app/profile/reuters.com/post/3n4seegyvc52p',
+      'https://bsky.app/profile/apnews.com/post/3n4rxbnq2rs2x',
+      'https://bsky.app/profile/aljazeera.com/post/3n4t7z524gu2s',
+    ]) {
+      const c = classifySource({ name: 'Reuters', url });
+      expect(c, url).toMatchObject({ kind: 'major-outlet', bestTier: 2 });
+      expect(c.rule).toMatch(/domain-verified handle/);
+      expect(checkSourceTier({ url, tier: 2 })).toBeNull();
+    }
+    expect(classifySource({ url: 'https://bsky.app/profile/hrw.org/post/x' })).toMatchObject({ kind: 'institutional', bestTier: 3 });
+    expect(classifySource({ url: 'https://bsky.app/profile/un.org/post/x' })).toMatchObject({ kind: 'official', bestTier: 1 });
+  });
+
+  it('keeps every other Bluesky account at tier 4', () => {
+    for (const url of [
+      'https://bsky.app/profile/someone.bsky.social/post/x',
+      'https://bsky.app/profile/random-blog.net/post/x',
+      'https://bsky.app/profile/did:plc:abc123/post/x',
+      'https://bsky.app/profile/reuters/post/x',
+      'https://bsky.app/search?q=reuters.com',
+    ]) expect(classifySource({ url }), url).toMatchObject({ kind: 'social', bestTier: 4 });
+    expect(checkSourceTier({ url: 'https://bsky.app/profile/someone.bsky.social/post/x', tier: 2 })?.severity).toBe('error');
+    expect(blueskyDomainHandle('https://bsky.app/profile/Reuters.com/post/x')).toBe('reuters.com');
+    expect(blueskyDomainHandle('https://example.com/profile/reuters.com/post/x')).toBeNull();
+  });
 });
 
 describe('classifySource — the name decides only without a URL', () => {
@@ -140,5 +170,9 @@ describe('renderTierTableForPrompt', () => {
     expect(text).toMatch(/Tier 4/);
     expect(text).toContain('news.google.com');
     for (const h of AGGREGATOR_HOSTS.filter((h) => h !== 'google.com')) expect(text).toContain(h);
+  });
+
+  it('states the Bluesky outlet-account rule the checks apply', () => {
+    expect(renderTierTableForPrompt()).toMatch(/bsky\.app\/profile\/reuters\.com.*outlet's tier.*\*\.bsky\.social.*tier 4/);
   });
 });
