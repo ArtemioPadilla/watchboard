@@ -351,7 +351,7 @@ Served as static assets from GitHub Pages:
 - `traffic.json` (`scripts/metrics/traffic.ts`, pure half `traffic-core.ts`) — website sessions of the last 7/30 UTC days from PostHog HogQL: channel (referrer + utm → search/social/own/ai/referral/direct), entry page type, pages per session, new vs returning, locale/device/country, bots excluded, custom events, outbound clicks, plus the GitHub repo's referrers; `status: not-measured` without the PostHog key; Traffic panel on `/metrics/`, 3 lines in the Monday ops-chat summary
 - `metrics-daily.yml` writes `latency.json`, `audience.json`, `github-traffic.json`, `social-engagement.json` and `traffic.json`
 
-Metrics page at `/metrics/` (`src/components/islands/MetricsDashboard.tsx`) fetches these at runtime — no build dependency, so metrics from runs after the last deploy are still visible.
+Metrics page at `/metrics/` (`src/components/islands/MetricsDashboard.tsx`) fetches these at runtime from the deployed site, so a file is visible only after the next deploy: `deploy.yml` ignores bot pushes to `public/_metrics/**`, and `metrics-daily.yml` therefore dispatches `deploy.yml` after its commit.
 
 ### Social Command Center (`/social/`)
 

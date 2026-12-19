@@ -17,7 +17,8 @@ run-name: ${{ inputs.scheduler_slot && format('{0} [scheduler {1}]', github.work
 #                                        summary of last week goes to the PRIVATE
 #                                        ops chat (owner decision 2026-12-15:
 #                                        measure each kind weekly and iterate)
-# /metrics/ fetches the metrics files at runtime, so no deploy is needed.
+# /metrics/ fetches the metrics files at runtime from the deployed site, so the
+# job dispatches deploy.yml after its commit (a GITHUB_TOKEN push starts none).
 #
 # Every source that needs a credential the repo does not have yet is a warning
 # and a null, never a 0 (docs/runbooks/secrets-and-variables.md lists them).
@@ -46,7 +47,7 @@ concurrency:
 
 permissions:
   contents: write   # commit public/_metrics/
-  actions: read     # deploy.yml run history for the liveAt stamp
+  actions: write    # deploy.yml run history for the liveAt stamp, and dispatching deploy.yml
 
 jobs:
   # One run per slot (scripts/ci/schedule-guard.ts): GitHub's schedule run
@@ -178,6 +179,7 @@ jobs:
         run: npx tsx scripts/metrics/latency-ledger.ts
 
       - name: Commit metrics
+        id: commit
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -205,6 +207,18 @@ jobs:
           # copy, history.json keeps main's (the posters' record wins; utmClicks
           # is refilled tomorrow), any other conflict fails loudly.
           bash scripts/ci/push-state.sh metrics-daily 5 --resolve no-tracker-owned
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+      # /metrics/ reads public/_metrics/* from the deployed site, and deploy.yml
+      # ignores bot pushes to public/_metrics/**, so this run's numbers only
+      # went live with the 19:30 UTC safety-net deploy, about 14 h later (the
+      # audience tile showed the day before's "missing secret" all morning on
+      # 2026-12-15). A GITHUB_TOKEN push starts no workflow; dispatch it.
+      - name: Deploy so /metrics/ shows today's numbers
+        if: always() && steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
 
       # Monday's note on last week, per kind of post: posts, interactions/post
       # against the week before, best and worst post. PRIVATE ops chat only:
