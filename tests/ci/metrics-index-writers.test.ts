@@ -67,7 +67,8 @@ describe('public/_metrics/index.json writers', () => {
     expect(job.strategy).toBeUndefined();
     expect(needsOf(job)).toContain('act');
     expect(needsOf(job)).toContain('trigger-deploy');
-    expect(job.if).toMatch(/always\(\)/);
+    // !cancelled(): runs after a failed act leg too, not after a cancel.
+    expect(job.if).toMatch(/always\(\)|!cancelled\(\)/);
     const script = (job.steps ?? []).map((s) => s.run ?? '').join('\n');
     expect(stagedMetricsSpecs(script)).toEqual(['public/_metrics/index.json']);
     expect(script).toMatch(/git ls-files -z --deleted -- 'public\/_metrics\/runs\/\*\.json'/);

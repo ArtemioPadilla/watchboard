@@ -155,18 +155,28 @@ describe('hourly-scan.yml: decision-model prefilter', () => {
   const GATED = "fromJSON(steps.decider-count.outputs.n || '0') >= 3";
 
   it('runs after the triage context is built and before the AI triage', () => {
-    const order = ['Build triage context', 'Count candidates for the decision model', 'Free disk for the decision model', 'Serve the decision model', 'Decision-model prefilter', 'AI triage', 'Record triage decisions', 'Commit state'];
+    const order = ['Build triage context', 'Count candidates for the decision model', 'Read the decision-model gate', 'Free disk for the decision model', 'Serve the decision model', 'Decision-model prefilter', 'AI triage', 'Record triage decisions', 'Commit state'];
     const positions = order.map(at);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
   });
 
   it('starts the model only with 3 or more candidates, and can be switched off by a repo variable', () => {
     expect(steps[at('Count candidates for the decision model')].if).toBe("steps.poll.outputs.has_candidates == 'true' && vars.DECIDER_PREFILTER != 'off'");
-    for (const n of ['Free disk for the decision model', 'Serve the decision model', 'Decision-model prefilter']) expect(steps[at(n)].if, n).toBe(GATED);
+    expect(steps[at('Read the decision-model gate')].if).toBe(GATED);
+    for (const n of ['Free disk for the decision model', 'Serve the decision model', 'Decision-model prefilter']) {
+      expect(steps[at(n)].if, n).toBe(`${GATED} && steps.decider-gate.outputs.open == 'true'`);
+    }
+  });
+
+  it('reads the gate before serving, so a closed gate downloads and serves nothing', () => {
+    const g = steps[at('Read the decision-model gate')];
+    expect(g.run).toBe('npx tsx scripts/decider/prefilter.ts --gate');
+    expect(g['continue-on-error']).toBe(true);
+    expect(g.id).toBe('decider-gate');
   });
 
   it('never stops the heavy scan: every decider step fails open, with a time cap on the slow ones', () => {
-    for (const n of ['Count candidates for the decision model', 'Free disk for the decision model', 'Serve the decision model', 'Decision-model prefilter']) {
+    for (const n of ['Count candidates for the decision model', 'Read the decision-model gate', 'Free disk for the decision model', 'Serve the decision model', 'Decision-model prefilter']) {
       expect(steps[at(n)]['continue-on-error'], n).toBe(true);
     }
     expect(steps[at('Serve the decision model')]['timeout-minutes']).toBeLessThanOrEqual(12);
