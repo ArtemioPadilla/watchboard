@@ -191,7 +191,7 @@ jobs:
         with:
           allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          show_full_output: true
+          show_full_output: false
           # 12, not 6: the action fails a finished session that used more
           # turns than this and drops its work (10 → 11 on the heavy scan's
           # Read,Write triage, #652). A ceiling, not a cost: tests/ci/claude-max-turns.test.ts.

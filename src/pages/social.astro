@@ -12,6 +12,36 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 >
   <!-- An internal tool that takes a GitHub token: keep it out of search results (SC-02). -->
   <meta slot="head" name="robots" content="noindex, nofollow" />
+  <!--
+    Security audit 2026-12-19 (step 12a). This page keeps a repo-write token in
+    sessionStorage, so:
+    1. No analytics here. BaseLayout's PostHog snippet skips loading the
+       library when window.posthog already carries __SV, and calls init on it
+       from an idle callback, so this parse-time stub (every method a no-op)
+       keeps autocapture, pageviews and the CSP reporter's sink off this page
+       (tests/social-page-guards.test.ts runs the real snippet against it).
+    2. Frame-buster: Pages cannot send frame-ancestors / X-Frame-Options and
+       a <meta> CSP ignores frame-ancestors. The page stays hidden unless it
+       is the top window, and tries to break out of a frame; the island also
+       refuses tokens while framed (src/lib/frame-guard.ts).
+  -->
+  <style slot="head" id="social-antiframe" is:inline>html{display:none !important}</style>
+  <script slot="head" is:inline>
+    (function () {
+      var noop = function () {};
+      window.posthog = new Proxy({ __SV: 1, __watchboardDisabled: 'social' }, {
+        get: function (target, key) { return key in target ? target[key] : noop; },
+      });
+      var framed;
+      try { framed = window.self !== window.top; } catch (e) { framed = true; }
+      if (!framed) {
+        var s = document.getElementById('social-antiframe');
+        if (s) s.parentNode.removeChild(s);
+      } else {
+        try { window.top.location = window.self.location.href; } catch (e) { /* sandboxed: stay hidden */ }
+      }
+    })();
+  </script>
   <main id="main-content" class="social-page">
     <header class="social-header">
       <a class="social-home-link" href={basePath} title="Back to Watchboard">

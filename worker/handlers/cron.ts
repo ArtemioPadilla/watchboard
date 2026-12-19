@@ -1,5 +1,6 @@
 import type { Env } from '../index';
 import { sendPushNotification } from '../web-push';
+import { deleteSubscription, isAllowedPushEndpoint } from '../lib/push-subs';
 
 interface RssItem {
   title: string;
@@ -143,7 +144,10 @@ export async function handleCron(env: Env): Promise<Response> {
   }
 
   let totalPushed = 0;
-  const staleEndpoints: string[] = [];
+  // subKey → trackers, for subscriptions to delete with their index entries:
+  // push service said "gone", or the endpoint is not a browser push service
+  // (registered before POST /subscribe checked it — never POSTed to).
+  const toDelete = new Map<string, string[] | undefined>();
 
   for (const item of newItems) {
     const slug = extractTrackerSlug(item.link);
@@ -168,13 +172,24 @@ export async function handleCron(env: Env): Promise<Response> {
     notificationPayload.image = imageUrl;
     const payload = JSON.stringify(notificationPayload);
 
+    const dangling: string[] = [];
     for (const subKey of subKeys) {
+      if (toDelete.has(subKey)) continue;
       const sub = await env.PUSH_SUBSCRIPTIONS.get(subKey, 'json') as {
         endpoint: string;
         keys: { p256dh: string; auth: string };
+        trackers?: string[];
         categories: string[];
       } | null;
-      if (!sub) continue;
+      if (!sub) {
+        // Index entry left behind by an older cleanup.
+        dangling.push(subKey);
+        continue;
+      }
+      if (!isAllowedPushEndpoint(sub.endpoint)) {
+        toDelete.set(subKey, sub.trackers);
+        continue;
+      }
 
       // Check category preference
       if (!sub.categories?.includes(item.category)) continue;
@@ -191,17 +206,23 @@ export async function handleCron(env: Env): Promise<Response> {
         );
 
         if (result.success) totalPushed++;
-        if (result.gone) staleEndpoints.push(subKey);
+        if (result.gone) toDelete.set(subKey, sub.trackers);
       } catch (e) {
         console.error(`Push failed for ${subKey}:`, e);
       }
     }
+    if (dangling.length) {
+      const remaining = subKeys.filter((k) => !dangling.includes(k));
+      if (remaining.length) await env.PUSH_SUBSCRIPTIONS.put(indexKey, JSON.stringify(remaining));
+      else await env.PUSH_SUBSCRIPTIONS.delete(indexKey);
+    }
   }
 
-  // Clean stale subscriptions
-  for (const subKey of staleEndpoints) {
-    await env.PUSH_SUBSCRIPTIONS.delete(subKey);
+  // Clean stale subscriptions, index entries included.
+  for (const [subKey, trackers] of toDelete) {
+    await deleteSubscription(env.PUSH_SUBSCRIPTIONS, subKey, trackers);
   }
+  const staleEndpoints = [...toDelete.keys()];
 
   return Response.json({ ok: true, newItems: newItems.length, pushed: totalPushed, cleaned: staleEndpoints.length });
 }
