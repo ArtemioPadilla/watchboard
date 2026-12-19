@@ -128,7 +128,8 @@ describe('buildBlueskyVideoText', () => {
     const link = blueskyLeadLink(text, brief)!;
     expect(link).toEqual({
       display: 'watchboard.dev/saudi-arabia/events/\u2026',
-      url: 'https://watchboard.dev/saudi-arabia/events/2026-12-14-houthi-riyadh/',
+      // The facet carries the click attribution; the text shows the bare page.
+      url: 'https://watchboard.dev/saudi-arabia/events/2026-12-14-houthi-riyadh/?utm_source=bluesky&utm_medium=video&utm_campaign=daily-brief',
     });
     const facet = blueskyLinkFacet(text, link.display, link.url)!;
     const bytes = new TextEncoder().encode(text);
@@ -279,7 +280,8 @@ describe('Spanish video texts', () => {
     expect(t).toBe(`📊 Resumen de hoy: El Segundo Informe de Sheinbaum afirma una caída de 51% en homicidios. También: Colombia.\n\nwatchboard.dev/es/mexico/\n${shortDisclosureLine({ locale: 'es' })}`);
     expect(t).not.toMatch(/Ukraine|Russia|Today/);
     expect(graphemeLength(t)).toBeLessThanOrEqual(300);
-    expect(blueskyLeadLinkEs(t, brief)).toEqual({ display: 'watchboard.dev/es/mexico/', url: 'https://watchboard.dev/es/mexico/' });
+    expect(blueskyLeadLinkEs(t, brief)).toEqual({ display: 'watchboard.dev/es/mexico/', url: 'https://watchboard.dev/es/mexico/?utm_source=bluesky_es&utm_medium=video&utm_campaign=daily-brief' });
+    expect(blueskyLeadLinkEs(t, brief, 'progress')!.url).toContain('utm_campaign=progress-brief');
   });
 
   it('Bluesky: fits by dropping names and leads, never cutting a headline; null with no Spanish headline', () => {

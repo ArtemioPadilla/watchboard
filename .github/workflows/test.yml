@@ -18,6 +18,8 @@ on:
   # alerts the private ops chat instead.
   schedule:
     - cron: '29 6 * * *'
+  # A PR opened with GITHUB_TOKEN (the self-heal repair PRs) starts no
+  # workflow; self-heal.yml dispatches this one on the fix branch instead.
   workflow_dispatch:
 
 concurrency:

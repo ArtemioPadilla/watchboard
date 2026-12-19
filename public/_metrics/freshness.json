@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-19T18:03:19.173Z",
+  "threshold": 0.5,
+  "points": [
+    {
+      "date": "2026-12-08",
+      "at": "2026-12-08T05:55:00Z",
+      "live": 1062,
+      "stale": 1045,
+      "undated": 0,
+      "share": 0.984,
+      "source": "run-log"
+    },
+    {
+      "date": "2026-12-09",
+      "at": "2026-12-09T03:05:33Z",
+      "live": 1062,
+      "stale": 1052,
+      "undated": 0,
+      "share": 0.9906,
+      "source": "run-log"
+    },
+    {
+      "date": "2026-12-10",
+      "at": "2026-12-10T07:15:05Z",
+      "live": 1069,
+      "stale": 1029,
+      "undated": 0,
+      "share": 0.9626,
+      "source": "run-log"
+    },
+    {
+      "date": "2026-12-11",
+      "at": "2026-12-11T18:04:03Z",
+      "live": 1069,
+      "stale": 1017,
+      "undated": 0,
+      "share": 0.9514,
+      "source": "run-log"
+    },
+    {
+      "date": "2026-12-12",
+      "at": "2026-12-12T18:03:49Z",
+      "live": 1069,
+      "stale": 1012,
+      "undated": 0,
+      "share": 0.9467,
+      "source": "run-log"
+    },
+    {
+      "date": "2026-12-13",
+      "at": "2026-12-13T18:03:57Z",
+      "live": 1069,
+      "stale": 1000,
+      "undated": 0,
+      "share": 0.9355,
+      "source": "run-log"
+    },
+    {
+      "date": "2026-12-14",
+      "at": "2026-12-14T18:04:05Z",
+      "live": 1069,
+      "stale": 994,
+      "undated": 0,
+      "share": 0.9298,
+      "source": "run-log"
+    },
+    {
+      "date": "2026-12-15",
+      "at": "2026-12-15T18:04:30Z",
+      "live": 980,
+      "stale": 894,
+      "undated": 0,
+      "share": 0.9122,
+      "source": "run-log"
+    },
+    {
+      "date": "2026-12-16",
+      "at": "2026-12-16T18:03:24Z",
+      "live": 985,
+      "stale": 887,
+      "undated": 0,
+      "share": 0.9005,
+      "source": "run-log"
+    },
+    {
+      "date": "2026-12-17",
+      "at": "2026-12-17T18:02:48Z",
+      "live": 985,
+      "stale": 872,
+      "undated": 0,
+      "share": 0.8853,
+      "source": "run-log"
+    },
+    {
+      "date": "2026-12-18",
+      "at": "2026-12-18T18:03:04Z",
+      "live": 985,
+      "stale": 847,
+      "undated": 0,
+      "share": 0.8599,
+      "source": "run-log"
+    },
+    {
+      "date": "2026-12-19",
+      "at": "2026-12-19T18:03:19.173Z",
+      "live": 985,
+      "stale": 823,
+      "undated": 0,
+      "share": 0.8355,
+      "reVerified7d": 149,
+      "source": "check"
+    }
+  ],
+  "trend": {
+    "date": "2026-12-19",
+    "live": 985,
+    "stale": 823,
+    "share": 0.8355,
+    "threshold": 0.5,
+    "belowThreshold": false,
+    "change3d": -0.065,
+    "change7d": -0.1112,
+    "slopePerDay": -0.0194,
+    "reVerifiedPerDay": 21.3,
+    "rotationPerDay": 8.1,
+    "projectedDays": 16,
+    "projectedDate": "2027-01-04",
+    "share30": 0.2928,
+    "neededPerDay": 15.9
+  },
+  "alarm": {
+    "state": "healing",
+    "lastAlertDate": null,
+    "recoveredAt": null
+  }
+}

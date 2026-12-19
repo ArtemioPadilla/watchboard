@@ -128,7 +128,9 @@ export async function publishAlerts(opts: PublishOptions, deps: PublishDeps): Pr
   try {
     const get = await deps.fetch(url, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
     const etag = get.headers.get('ETag');
-    readBack = get.status === 200 && etag === stored.etag ? 'matches' : `HTTP ${get.status}, ETag ${etag}`;
+    // Cloudflare weakens the ETag when it compresses (W/"…"): same file.
+    const strong = (e: string | null | undefined) => (e ?? '').replace(/^W\//, '');
+    readBack = get.status === 200 && strong(etag) === strong(stored.etag) ? 'matches' : `HTTP ${get.status}, ETag ${etag}`;
     if (readBack !== 'matches') {
       deps.log(`::warning::GET ${url} does not serve the new file yet (${readBack}); it should within a minute.`);
     }

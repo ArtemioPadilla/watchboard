@@ -28,8 +28,8 @@ import {
   loadConfig, loadBudget, loadHistory, saveQueue, loadQueue,
   todayDateString,
   PATHS,
-  type QueueEntry, type SocialConfig, type BudgetData, type HistoryEntry } from './social-types.js';
-import { isHollowDigest, postprocessEntries, mergeQueue, capContestedPerDay, capLanguagePerDay, SPANISH_LANGUAGE } from './lib/social-judge.js';
+  type QueueEntry, type SocialConfig, type TweetType, type BudgetData, type HistoryEntry } from './social-types.js';
+import { isHollowDigest, postprocessEntries, mergeQueue, capContestedPerDay, capLanguagePerDay, SPANISH_LANGUAGE, BREAKING_MAX_AGE_HOURS } from './lib/social-judge.js';
 import { toSpanishLink } from './lib/social-links.js';
 import { RUNBOOK } from './lib/spanish-channels.js';
 import { eventToSlug } from '../src/lib/event-slug.js';
@@ -423,11 +423,16 @@ never write provocatively for its own sake.
 - No filler about what the data lacks ("Russia's response not yet recorded", "no further details are available", "it remains to be seen"). If something is unconfirmed, say who reported it; otherwise leave it out.
 - Never end with "…" or a cut sentence. Fewer, complete sentences.
 - Give Watchboard's context in one short clause when the data has it (day N, the previous figure with its date, the source).
+- Say who reported it ("AP reported on Dec 18"), never how the data was filed: no "according to an event logged on…", "Watchboard lists…", "the tracker records…" (the checker drops them).
+
+## MIX AND FRESHNESS
+- "breaking" is only for an event that happened less than 24 hours before ${today}'s first slot (${config.scheduling.slots[0]} UTC): its event link's date must be ${today} or the day before. Anything older is not breaking: write it as a digest or leave it out. A breaking post more than ${BREAKING_MAX_AGE_HOURS} h past its event's day is rejected by the checker, and again at post time.
+- X never posts "breaking". Write at least ${X_TYPES_PER_DAY} English entries of type ${X_TYPES.join(', ')} when the data supports them (a digest of a tracker with real news always does), before any breaking entry.
 
 ## TWEET TYPES
 Choose the best type for each piece of content:
 - digest — daily summary, data-first
-- breaking — significant development, impact-focused
+- breaking — significant development of the last 24 hours, impact-focused
 - thread — complex story, 3-7 tweets, narrative arc
 - data_viz — trend spotting, week-over-week, let data tell the story
 
@@ -569,10 +574,12 @@ export function writeQueueFromRaw(raw: unknown[], opts: {
   today: string; config: SocialConfig; contexts: TrackerContext[]; existing?: unknown[];
   /** The Spanish Bluesky account is configured (SOCIAL_ES_ENABLED). */
   spanish?: boolean;
+  /** When the queue is judged (default: now); dates breaking posts. */
+  now?: Date;
 }): { entries: QueueEntry[]; kept: number } {
   const grounding = new Map(opts.contexts.map(c => [c.slug, c.grounding]));
   const spanish = Boolean(opts.spanish && opts.config.spanish);
-  const entries = postprocessEntries(raw, { today: opts.today, config: opts.config, grounding, spanish });
+  const entries = postprocessEntries(raw, { today: opts.today, config: opts.config, grounding, spanish, now: opts.now ?? new Date() });
   const eventLinks = new Map(opts.contexts.map(c => [c.slug, new Set(c.eventLinks ?? [])]));
   for (const e of entries) {
     const fixed = checkEventLink(e.link, e.tracker, eventLinks, opts.config.baseUrl);
@@ -593,7 +600,22 @@ export function writeQueueFromRaw(raw: unknown[], opts: {
     if (over > 0) console.log(`[social-queue] ${over} Spanish entr${over === 1 ? 'y' : 'ies'} dropped: at most ${opts.config.spanish.maxPerDay} a day`);
   }
   saveQueue(opts.today, merged);
+  const forX = countXEligible(merged);
+  if (forX < X_TYPES_PER_DAY) {
+    console.log(`::warning::[social-queue] ${forX} open English ${X_TYPES.join('/')} entr${forX === 1 ? 'y' : 'ies'} in queue-${opts.today}.json, ${X_TYPES_PER_DAY} wanted: X posts nothing else (it never posts breaking)`);
+  }
   return { entries, kept: merged.length - entries.length };
+}
+
+/** The types X posts (scripts/lib/x-rules.ts); breaking never goes to X. */
+export const X_TYPES: readonly TweetType[] = ['digest', 'data_viz', 'contested', 'cross_tracker'];
+/** At least this many open English entries of X_TYPES a day, so X does not starve. */
+export const X_TYPES_PER_DAY = 3;
+
+/** Open (posted or approved) English entries X could take. */
+export function countXEligible(entries: ReadonlyArray<Pick<QueueEntry, 'type' | 'lang' | 'status'>>): number {
+  return entries.filter(e => e && (e.lang ?? 'en') === 'en' && X_TYPES.includes(e.type)
+    && (e.status === 'auto_approved' || e.status === 'approved' || e.status === 'posted')).length;
 }
 
 function summarize(entries: QueueEntry[]): string {

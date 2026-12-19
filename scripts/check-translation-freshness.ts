@@ -1,13 +1,15 @@
 /**
  * How far behind the English each locale's tracker data has fallen.
  *
- * `translate-data.yml` has had its schedule commented out since April 2026.
- * Its last run, on the 14th, died with
- * `Claude Code returned an error result: You've hit your limit`. Nobody was
- * told, and nothing since has mentioned it: the Spanish, French and Portuguese
- * sites simply stopped moving while every page kept rendering, so the only
- * visible symptom was a dateline six months old inside copy nobody on the team
- * reads daily.
+ * Written when `translate-data.yml` had its schedule commented out (April to
+ * October 2026; its last run then died with `You've hit your limit`): the
+ * Spanish, French and Portuguese sites stopped moving while every page kept
+ * rendering, so the only visible symptom was a dateline six months old.
+ *
+ * The schedule is back (weekly per locale, an extra Spanish run, and the
+ * daily memory write-back in `translate-materialise.yml`). A lag now means
+ * the runs cannot keep up with the backlog, or keep rejecting a tracker's
+ * strings (`i18n/state/front-failures-{locale}.json`), not that nothing runs.
  *
  * This is the thing that would have said so. Non-blocking by design — stale
  * translations are not a reason to fail a data run, they are a reason to know.
@@ -92,7 +94,10 @@ export function report(lags: LocaleLag[]): string[] {
     for (const w of worst) lines.push(`  ${w.days}d  ${w.slug} (${w.locale})`);
     lines.push('');
     lines.push('A locale that stops moving is invisible: every page still renders.');
-    lines.push('Check .github/workflows/translate-data.yml — its schedule is off.');
+    lines.push(
+      'translate-data.yml runs (weekly per locale, plus an extra es run) but cannot keep up: see the String table and ' +
+        '"Coverage by priority tier" of its last run, and i18n/state/front-failures-<locale>.json for strings it keeps rejecting.',
+    );
   }
   return lines;
 }

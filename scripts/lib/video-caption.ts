@@ -363,12 +363,17 @@ export function blueskyLinkFacet(text: string, display: string, url: string): {
   };
 }
 
-/** The link a Bluesky video post carries for `brief`: the lead item's page, as `buildBlueskyVideoText` chose it. */
-export function blueskyLeadLink(text: string, brief: VideoBrief): { display: string; url: string } | null {
+/**
+ * The link a Bluesky video post carries for `brief`: the lead item's page, as
+ * `buildBlueskyVideoText` chose it. The facet's URL carries
+ * utm_source=bluesky&utm_medium=video (the text shows the bare page), so
+ * video clicks are told apart from queue posts (2026-12 audit: they had none).
+ */
+export function blueskyLeadLink(text: string, brief: VideoBrief, kind: BriefKind = 'breaking'): { display: string; url: string } | null {
   for (const t of brief.trackers) {
     const url = itemUrl(t);
     const display = blueskyLinkDisplay(url);
-    if (text.includes(`\n${display}\n`)) return { display, url };
+    if (text.includes(`\n${display}\n`)) return { display, url: withUtm(url, kind, 'bluesky') };
   }
   return null;
 }
@@ -586,11 +591,11 @@ export function buildBlueskyVideoTextEs(brief: VideoBrief, kind: BriefKind = 'br
   return compose(`${lead}.`, `${SITE}/es/`);
 }
 
-/** The link the Spanish Bluesky video post shows: the lead item's /es/ page. */
-export function blueskyLeadLinkEs(text: string, brief: VideoBrief): { display: string; url: string } | null {
+/** The link the Spanish Bluesky video post shows: the lead item's /es/ page (utm_source=bluesky_es in the facet). */
+export function blueskyLeadLinkEs(text: string, brief: VideoBrief, kind: BriefKind = 'breaking'): { display: string; url: string } | null {
   for (const t of spanishItems(brief)) {
     const url = itemUrlEs(t);
-    if (text.includes(`\n${bare(url)}\n`)) return { display: bare(url), url };
+    if (text.includes(`\n${bare(url)}\n`)) return { display: bare(url), url: withUtm(url, kind, 'bluesky_es') };
   }
   return null;
 }
