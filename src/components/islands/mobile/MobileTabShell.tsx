@@ -1,5 +1,6 @@
 // src/components/islands/mobile/MobileTabShell.tsx
 import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
+import type { PayloadEnglishFallback } from '../../../lib/tracker-data-payload';
 import MobileHeader from './MobileHeader';
 import MobileTabBar, { type MobileTab } from './MobileTabBar';
 import MobileMapTab from './MobileMapTab';
@@ -53,6 +54,9 @@ interface Props {
   retaliationData: StrikeItem[];
   assetsData: Asset[];
   militaryTabs?: any[];
+  /** Which events are English on a localized page (payload list, or all of them). */
+  englishFallback?: PayloadEnglishFallback;
+  allEnglish?: boolean;
   // Initial state
   initialMapMode?: '2d' | '3d';
 }
@@ -190,6 +194,8 @@ function MobileTabShellInner(props: Props) {
               heroSubtitle={props.heroSubtitle}
               events={props.events}
               trackerSlug={props.trackerSlug}
+              englishFallback={props.englishFallback}
+              allEnglish={props.allEnglish}
             />
           </div>
         )}
