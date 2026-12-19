@@ -81,6 +81,14 @@ describe('planRefresh', () => {
     expect(plan.trackers.map((t) => t.slug)).toEqual(['busy']);
   });
 
+  it('never picks a static KPI (a closed period\'s figure), not even on a manual run', () => {
+    const t = tracker('taiwan-conflict', [kpi('adiz-incursions-2022', 300, { static: true }), kpi('pla-sorties', 40)]);
+    const plan = planRefresh([t], emptyState(), NOW, { count: 1 });
+    expect(plan.trackers[0].kpis.map((k) => k.id)).toEqual(['pla-sorties']);
+    expect(planRefresh([tracker('only-static', [kpi('a', 300, { static: true })])], emptyState(), NOW, { count: 1 }).trackers).toEqual([]);
+    expect(planRefresh([t], emptyState(), NOW, { count: 1, only: 'taiwan-conflict' }).trackers[0].kpis.map((k) => k.id)).toEqual(['pla-sorties']);
+  });
+
   it('excludes drafts, archived, historical and frozen trackers', () => {
     const stale = [kpi('a', 300)];
     const plan = planRefresh([

@@ -60,6 +60,15 @@ export const KpiSchema = z.object({
     from: z.union([z.literal('startDate'), z.string().regex(/^-?\d{4,7}-\d{2}-\d{2}$/)]),
     mode: z.enum(['dayOf', 'daysSince']).optional(),
   }).optional(),
+  /**
+   * A fixed figure of a closed period or a historical fact ("ADIZ Incursions
+   * (2022)", "Displaced During 1947 Partition", "Line of Control Length"):
+   * there is nothing newer to verify, so it never counts as stale
+   * (kpi-freshness.ts), never shows "as of", and the KPI rotation
+   * (kpi-refresh-pick.ts) never picks it. Set by a person; the rotation only
+   * lists candidates (two not-found attempts in a row).
+   */
+  static: z.boolean().optional(),
 });
 
 // ── Provenance ──

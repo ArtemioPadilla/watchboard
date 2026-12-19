@@ -125,6 +125,15 @@ describe('check-data-freshness: live KPIs (E4-02)', () => {
     expect(collectStaleKpis(NOW, root)).toEqual({ liveCount: 0, stale: [], freshAges: [] });
   });
 
+  it('leaves static KPIs (a closed period\'s figure) out of the stale share and the count', () => {
+    const root = fixture({
+      'taiwan-conflict': { kpis: [kpi('adiz-incursions-2022', '2026-03-22', { static: true }), kpi('pla-sorties', '2026-03-22')] },
+    });
+    const r = collectStaleKpis(NOW, root);
+    expect(r.liveCount).toBe(1);
+    expect(r.stale.map((k) => k.id)).toEqual(['pla-sorties']);
+  });
+
   it('ignores frozen trackers: they are paused on purpose, not stalled', () => {
     const root = fixture({
       'fusion-energy': { frozen: { since: '2026-12-01', reason: 'Prune: quiet' }, kpis: [kpi('x', '2025-01-01')] },

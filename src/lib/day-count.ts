@@ -195,10 +195,16 @@ export function deriveKpis(kpis: KpiItem[], config: PeriodConfig, now: Date): Kp
  */
 export function inheritDayCounters(localeKpis: KpiItem[], enKpis: readonly KpiItem[]): KpiItem[] {
   const counters = new Map<string, NonNullable<KpiItem['dayCounter']>>();
-  for (const kpi of enKpis) if (kpi.id && kpi.dayCounter) counters.set(kpi.id, kpi.dayCounter);
-  if (counters.size === 0) return localeKpis;
+  // `static` (a closed period's figure) is a property of the KPI too.
+  const statics = new Set<string>();
+  for (const kpi of enKpis) {
+    if (kpi.id && kpi.dayCounter) counters.set(kpi.id, kpi.dayCounter);
+    if (kpi.id && kpi.static) statics.add(kpi.id);
+  }
+  if (counters.size === 0 && statics.size === 0) return localeKpis;
   return localeKpis.map((kpi) => {
     const counter = !kpi.dayCounter && kpi.id ? counters.get(kpi.id) : undefined;
-    return counter ? { ...kpi, dayCounter: counter } : kpi;
+    const isStatic = !kpi.static && !!kpi.id && statics.has(kpi.id);
+    return counter || isStatic ? { ...kpi, ...(counter ? { dayCounter: counter } : {}), ...(isStatic ? { static: true } : {}) } : kpi;
   });
 }
