@@ -28,7 +28,6 @@ concurrency:
 permissions:
   contents: write
   actions: write
-  id-token: write
   issues: write  # new_tracker approval issue (E7-04)
 
 jobs:
@@ -75,6 +74,11 @@ jobs:
     # (install, download and load ~3-5m, then ~2-4 s per eligible candidate;
     # its own steps are capped at 12 + 8 min and fail open).
     timeout-minutes: 30
+    # The triage agent can write under /tmp (--add-dir /tmp), where tsx keeps
+    # its cache of compiled scripts: a planted entry would be the code the
+    # next `npx tsx` runs. No cache in this job.
+    env:
+      TSX_DISABLE_CACHE: '1'
     outputs:
       has_actions: ${{ steps.freshness.outputs.has_actions || steps.triage.outputs.has_actions || steps.triage-defaults.outputs.has_actions || 'false' }}
       plan_json: ${{ steps.freshness.outputs.plan_json || steps.triage.outputs.plan_json || steps.triage-defaults.outputs.plan_json || '[]' }}
@@ -82,9 +86,13 @@ jobs:
       # ref: main, not the event SHA: a dispatched run that waited in the
       # concurrency queue would otherwise read the queue and heavy-state.json
       # from before the previous run and triage the same candidates twice.
+      # No token in .git/config: the triage agent reads raw headlines, and the
+      # state push sets the remote itself (the repo is public, so the pulls
+      # need none).
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: main
+          persist-credentials: false
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
@@ -272,6 +280,16 @@ jobs:
           DECIDER_SERVE_OUTCOME: ${{ steps.decider.outcome }}
         run: npx tsx scripts/decider/prefilter.ts /tmp/hourly-candidates.json
 
+      # The triage agent reads raw headlines and may write only under /tmp (its
+      # plan); nothing in the working tree. Whatever it writes there is put back
+      # before parse-triage-plan.ts and the state push run repo code with a write
+      # token (security audit round 2, N1).
+      - name: Snapshot before the agent
+        id: confine_triage
+        # Same gate as the triage below (format(): see there).
+        if: steps.poll.outputs.has_candidates == 'true' && format('{0}', steps.decider-prefilter.outputs.remaining) != '0'
+        run: npx --yes tsx@4 scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-triage.json"
+
       - name: AI triage
         id: triage-agent
         # Skipped only when the prefilter (gate open) dropped every candidate;
@@ -284,6 +302,7 @@ jobs:
         if: steps.poll.outputs.has_candidates == 'true' && format('{0}', steps.decider-prefilter.outputs.remaining) != '0'
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
+          github_token: ${{ github.token }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # The light scan dispatches this workflow with GITHUB_TOKEN (#547),
           # so the actor is github-actions[bot]; without this the action
@@ -344,6 +363,15 @@ jobs:
             - An update that is a significant new development for more than one active tracker (check its `alsoTrackers`) goes under each of them in `updates`; its entry in `decisions` names the best one.
             - Every `timestamp` is the item's publication time from the feed, never the scan time.
             - `summary` is one factual sentence: what happened, who, where and when. No speculation, no adjectives the source does not use.
+
+      - name: Confine the agent's writes
+        if: ${{ !cancelled() && steps.confine_triage.outcome == 'success' }}
+        env:
+          CONFINE_SHA: ${{ steps.confine_triage.outputs.sha }}
+          CONFINE_CHECKER: ${{ steps.confine_triage.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-triage.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine-triage.json.mjs" check --state "$RUNNER_TEMP/confine-triage.json" --sha "$CONFINE_SHA"
 
       - name: Parse triage results
         id: triage
@@ -544,6 +572,9 @@ jobs:
     env:
       TRACKER: ${{ matrix.entry.tracker }}
       ENTRY_TYPE: ${{ matrix.entry.type }}
+      # The new-tracker agent can write under /tmp (--add-dir /tmp), where tsx
+      # keeps its cache of compiled scripts (see the scan job).
+      TSX_DISABLE_CACHE: '1'
     steps:
       - name: Check tracker slug
         # parse-triage-plan.ts already filters the plan; this guards the job
@@ -758,6 +789,7 @@ jobs:
         continue-on-error: true
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
+          github_token: ${{ github.token }}
           allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # --json-schema returns the touched sections and new event ids as a
@@ -829,7 +861,10 @@ jobs:
         if: ${{ !cancelled() && steps.confine.outcome == 'success' }}
         env:
           CONFINE_SHA: ${{ steps.confine.outputs.sha }}
-        run: npx tsx scripts/ci/confine-agent-writes.ts check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA" --allow "trackers/$TRACKER/data/"
+          CONFINE_CHECKER: ${{ steps.confine.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine.json.mjs" check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA" --allow "trackers/$TRACKER/data/"
 
       - name: Assess update outcome
         id: update_outcome
@@ -981,6 +1016,7 @@ jobs:
         if: matrix.entry.type == 'new_tracker'
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
+          github_token: ${{ github.token }}
           allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # 35 was not enough: runs finished the work and were then failed for
@@ -1059,7 +1095,10 @@ jobs:
         if: ${{ !cancelled() && steps.confine_new.outcome == 'success' }}
         env:
           CONFINE_SHA: ${{ steps.confine_new.outputs.sha }}
-        run: npx tsx scripts/ci/confine-agent-writes.ts check --state "$RUNNER_TEMP/confine-new.json" --sha "$CONFINE_SHA" --allow "trackers/$TRACKER/"
+          CONFINE_CHECKER: ${{ steps.confine_new.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-new.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine-new.json.mjs" check --state "$RUNNER_TEMP/confine-new.json" --sha "$CONFINE_SHA" --allow "trackers/$TRACKER/"
 
       - name: Mark new tracker as draft
         # D9 / E7-04: an auto-created tracker waits for a human. The prompt

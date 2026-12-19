@@ -12,6 +12,24 @@
  *     `check` step right after (`if: !cancelled()`), both with the same
  *     `--allow` list, so anything written outside it is put back before a
  *     later step runs repo code.
+ *
+ * Security audit round 2 (N1, N2): the list used to be opt-in, so a new agent
+ * that nobody added here passed in green (four families did). Now EVERY
+ * claude-code-action step must be CONFINED, a PROBE, or EXEMPT with a reason.
+ * And every one of them:
+ *   - passes `github_token: ${{ github.token }}`, so the session gets the
+ *     job's token, scoped by the job's `permissions:`, instead of the Claude
+ *     app's installation token; and `allowed_bots`, so the action puts that
+ *     token behind a credential helper rather than in .git/config;
+ *   - the check runs a copy of the checker kept outside the workspace
+ *     (`node "$RUNNER_TEMP/<state>.mjs"`, its sha256 verified first), since
+ *     the agent could rewrite scripts/ci/confine-agent-writes.ts or tsx;
+ *   - an agent whose `if:` runs after a failure (`!cancelled()`, `always()`)
+ *     also requires its snapshot to have succeeded, or it would run unconfined;
+ *   - the job sets up Node 22+ before the snapshot (the copy is made with
+ *     node's own type stripper);
+ *   - an agent that can write under /tmp (`--add-dir /tmp`) runs in a job
+ *     with TSX_DISABLE_CACHE=1: tsx keeps compiled scripts there.
  */
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -20,8 +38,8 @@ import { parse } from 'yaml';
 
 const WF = '.github/workflows';
 
-interface Step { id?: string; name?: string; uses?: string; run?: string; if?: string; with?: Record<string, unknown> }
-interface Job { steps?: Step[] }
+interface Step { id?: string; name?: string; uses?: string; run?: string; if?: string; with?: Record<string, unknown>; env?: Record<string, string> }
+interface Job { steps?: Step[]; env?: Record<string, string> }
 
 const load = (f: string) => (parse(readFileSync(join(WF, f), 'utf8')) as { jobs: Record<string, Job> }).jobs;
 const isClaude = (s: Step) => String(s.uses ?? '').startsWith('anthropics/claude-code-action');
@@ -41,7 +59,19 @@ const CONFINED: Record<string, string[]> = {
   'batch-init-trackers.yml#init-all#Initialize trackers sequentially': ['README.md', 'trackers/$slug/'],
   'tracker-lifecycle.yml#scout#scout': [],
   'self-review.yml#review#analyse': [],
+  // Round 2 (N1): reads raw headlines, writes its plan under /tmp only.
+  'hourly-scan.yml#scan#triage-agent': [],
+  'translate-data.yml#translate#translate1': ['.translate/'],
+  'translate-data.yml#translate#translate2': ['.translate/'],
+  'translate-data.yml#translate#translate3': ['.translate/'],
+  'video-formats.yml#video#script': ['video/output/formats/script.json'],
+  // Its edits are the product; the check still fails on .git/ and
+  // node_modules/, and the publisher runs from a clean checkout.
+  'self-heal.yml#repair#session': ['.'],
 };
+
+/** Agent steps that are neither confined nor probes, each with the reason. Keep it empty if you can. */
+const EXEMPT: Record<string, string> = {};
 
 /** The only agent steps allowed --dangerously-skip-permissions: one-word quota probes. */
 const PROBES = new Set([
@@ -68,6 +98,30 @@ describe('web-reading agents are confined', () => {
   it('finds every listed agent (a renamed step must be renamed here)', () => {
     const live = new Set(all.map((a) => key(a.f, a.job, a.s)));
     expect(Object.keys(CONFINED).filter((k) => !live.has(k))).toEqual([]);
+    expect([...PROBES].filter((k) => !live.has(k))).toEqual([]);
+    expect(Object.keys(EXEMPT).filter((k) => !live.has(k))).toEqual([]);
+  });
+
+  it('every agent step is confined, a probe, or exempt with a reason (a new one fails here)', () => {
+    const unlisted = all.map((a) => key(a.f, a.job, a.s)).filter((k) => !(k in CONFINED) && !PROBES.has(k) && !(k in EXEMPT));
+    expect(unlisted).toEqual([]);
+    for (const [k, why] of Object.entries(EXEMPT)) expect(why.trim().length, k).toBeGreaterThan(20);
+  });
+
+  it("every agent step gets the job's own token and the bot allowance (N2)", () => {
+    for (const a of all) {
+      const k = key(a.f, a.job, a.s);
+      expect(String(a.s.with?.github_token ?? '').replace(/\s+/g, ''), k).toBe('${{github.token}}');
+      expect(String(a.s.with?.allowed_bots ?? ''), k).toBe('github-actions[bot]');
+    }
+  });
+
+  it('an agent that can write under /tmp runs with the tsx cache off', () => {
+    for (const a of all) {
+      if (!/--add-dir\s+\/tmp\b/.test(String(a.s.with?.claude_args ?? ''))) continue;
+      const jobs = load(a.f);
+      expect(jobs[a.job].env?.TSX_DISABLE_CACHE, key(a.f, a.job, a.s)).toBe('1');
+    }
   });
 
   it('only the quota probes skip permissions', () => {
@@ -98,13 +152,38 @@ describe('web-reading agents are confined', () => {
       it('is wrapped by a snapshot right before and a check right after, with the same allowlist', () => {
         const before = a.steps[a.i - 1];
         const after = a.steps[a.i + 1];
-        expect(before.run ?? '').toMatch(/scripts\/ci\/confine-agent-writes\.ts snapshot --state "\$RUNNER_TEMP\/[\w-]+\.json"/);
-        expect(after.run ?? '').toMatch(/scripts\/ci\/confine-agent-writes\.ts check --state "\$RUNNER_TEMP\/[\w-]+\.json" --sha "\$CONFINE_SHA"/);
+        const state = (before.run ?? '').match(/scripts\/ci\/confine-agent-writes\.ts snapshot --state "\$RUNNER_TEMP\/([\w-]+\.json)"/)?.[1];
+        expect(state, 'snapshot step').toBeTruthy();
+        // The check runs the copy the snapshot made, after verifying it.
+        const run = after.run ?? '';
+        const verify = run.indexOf(`echo "$CONFINE_CHECKER  $RUNNER_TEMP/${state}.mjs" | sha256sum --check --status`);
+        const exec = run.indexOf(`node "$RUNNER_TEMP/${state}.mjs" check --state "$RUNNER_TEMP/${state}" --sha "$CONFINE_SHA"`);
+        expect(verify, 'sha256sum of the checker copy').toBeGreaterThan(-1);
+        expect(exec, 'node runs the checker copy').toBeGreaterThan(verify);
+        expect(run).not.toMatch(/npx|tsx|scripts\/ci\/confine-agent-writes/);
         expect(after.if ?? '').toMatch(new RegExp(`!cancelled\\(\\) && steps\\.${before.id}\\.outcome == 'success'`));
-        expect(JSON.stringify((after as { env?: unknown }).env)).toContain(`steps.${before.id}.outputs.sha`);
+        expect(after.env?.CONFINE_SHA).toBe(`\${{ steps.${before.id}.outputs.sha }}`);
+        expect(after.env?.CONFINE_CHECKER).toBe(`\${{ steps.${before.id}.outputs.checker }}`);
         // The batch job builds its list in a loop over the new slugs.
         expect(allows(before.run ?? '').sort()).toEqual([...allow].sort());
         expect(allows(after.run ?? '').sort()).toEqual([...allow].sort());
+      });
+
+      it('never runs unconfined: an agent that runs after a failure needs its snapshot', () => {
+        const before = a.steps[a.i - 1];
+        const cond = String(a.s.if ?? '');
+        if (/!cancelled\(\)|always\(\)/.test(cond)) {
+          expect(cond).toContain(`steps.${before.id}.outcome == 'success'`);
+        }
+        // Same gate otherwise: the snapshot runs whenever the agent would.
+        if (cond && !/!cancelled\(\)|always\(\)/.test(cond)) expect(String(before.if ?? '')).toBe(cond);
+      });
+
+      it('sets up Node 22 or later before the snapshot (the checker copy is type-stripped by node)', () => {
+        const setup = a.steps.findIndex((s) => String(s.uses ?? '').startsWith('actions/setup-node@'));
+        expect(setup).toBeGreaterThan(-1);
+        expect(setup).toBeLessThan(a.i - 1);
+        expect(Number(String(a.steps[setup].with?.['node-version'] ?? '0').replace(/\D.*$/, ''))).toBeGreaterThanOrEqual(22);
       });
     });
   }

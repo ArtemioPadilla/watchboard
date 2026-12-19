@@ -19,8 +19,10 @@ on:
     paths:
       - '.github/workflows/weekly-digest.yml'
 
+# Write permissions are declared by the one job that needs them, not here
+# (security audit round 2, N5); the guard job declares its own.
 permissions:
-  contents: write
+  contents: read
 
 # Shared group serializes the small state-commit workflows against each other
 # so they don't race pushes to main.
@@ -62,6 +64,8 @@ jobs:
     needs: guard
     runs-on: ubuntu-latest
     if: github.event_name != 'push' && needs.guard.outputs.skip != 'true'
+    permissions:
+      contents: write   # append the thread to the day's queue file
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 

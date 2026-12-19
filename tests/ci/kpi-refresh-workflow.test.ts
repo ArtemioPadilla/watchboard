@@ -143,7 +143,8 @@ describe('kpi-refresh.yml', () => {
   });
 
   it('declares the permissions its steps need', () => {
-    expect(src).toMatch(/^ {2}id-token: write$/m);
+    // No id-token: the agent step passes the job token (github_token).
+    expect(src).not.toMatch(/id-token: write/);
     expect(src).toMatch(/^ {2}actions: write$/m);
     expect(src).toMatch(/^ {2}contents: write$/m);
   });

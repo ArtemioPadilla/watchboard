@@ -27,12 +27,18 @@ import {
   subKeyForEndpoint,
 } from '../worker/lib/push-subs';
 import {
+  PUSH_KV_WRITES_PER_CLIENT,
   PUSH_WRITE_LIMIT,
   cacheCounterStore,
   hitRateLimit,
   memoryCounterStore,
   readBodyCapped,
 } from '../worker/lib/rate-limit';
+import {
+  PUSH_DAILY_KEY_PREFIX,
+  PUSH_DAILY_KV_WRITE_CAP,
+  PUSH_DAILY_NEW_SUB_CAP,
+} from '../worker/lib/push-budget';
 import worker, { type Env } from '../worker/index';
 
 const T0 = Date.parse('2026-12-19T12:00:00Z');
@@ -329,5 +335,97 @@ describe('rate-limit helpers', () => {
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+});
+
+/**
+ * Security audit round 2, N3: the limiter used to count requests, not the KV
+ * writes behind them. A POST /subscribe with every tracker writes ~140 keys,
+ * so eight requests from one address spent the namespace's free daily 1,000
+ * and starved POST /alerts and the dispatch log. These pin the per-client
+ * write allowance and the namespace-wide daily caps.
+ */
+describe('push KV write budget', () => {
+  // A directory the size of the real one (139 on 2026-12-19).
+  const BIG = Array.from({ length: 139 }, (_, i) => `tracker-${String(i).padStart(3, '0')}`);
+  const endpoint = (i: number) => `https://fcm.googleapis.com/fcm/send/flood-${i}`;
+  const kvWrites = (s: ReturnType<typeof setup>) => s.kv.put.mock.calls.length + s.kv.delete.mock.calls.length;
+
+  it('charges one client by the writes a request makes, not by the request', async () => {
+    const limiter = memoryCounterStore();
+    const s = setup({}, { fetch: directoryFetch(BIG), limiter });
+    const statuses: number[] = [];
+    for (let i = 0; i < 4; i++) {
+      const body = { subscription: { endpoint: endpoint(i), keys: KEYS }, trackers: BIG };
+      statuses.push((await handleSubscribe(req('POST', '/subscribe', body), s.env, s.deps)).status);
+    }
+    // 140 writes each: two fit in the client's 300, the third is refused whole.
+    expect(statuses).toEqual([200, 200, 429, 429]);
+    expect(PUSH_KV_WRITES_PER_CLIENT.limit).toBeLessThan(3 * 140);
+    expect(s.store.has(await subKeyForEndpoint(endpoint(2)))).toBe(false);
+    // Another address still gets its own allowance.
+    const other = { subscription: { endpoint: endpoint(9), keys: KEYS }, trackers: ['tracker-000'] };
+    expect((await handleSubscribe(req('POST', '/subscribe', other, '198.51.100.7'), s.env, s.deps)).status).toBe(200);
+  });
+
+  it(`caps the push routes at ${PUSH_DAILY_KV_WRITE_CAP} KV writes a day across rotating addresses`, async () => {
+    const s = setup({}, { fetch: directoryFetch(BIG), limiter: memoryCounterStore() });
+    const statuses: number[] = [];
+    for (let i = 0; i < 12; i++) {
+      const body = { subscription: { endpoint: endpoint(i), keys: KEYS }, trackers: BIG };
+      statuses.push((await handleSubscribe(req('POST', '/subscribe', body, `192.0.2.${i + 1}`), s.env, s.deps)).status);
+    }
+    expect(statuses.filter((x) => x === 200).length).toBe(2);
+    expect(statuses.slice(2).every((x) => x === 503)).toBe(true);
+    // Everything the routes wrote, the counter included, stays under the cap
+    // (the directory cache is one more write, made before any charge).
+    expect(kvWrites(s) - 1).toBeLessThanOrEqual(PUSH_DAILY_KV_WRITE_CAP);
+    const day = s.json(`${PUSH_DAILY_KEY_PREFIX}2026-12-19`);
+    expect(day.writes).toBeLessThanOrEqual(PUSH_DAILY_KV_WRITE_CAP);
+
+    // A refused request writes nothing at all.
+    const before = kvWrites(s);
+    const body = { subscription: { endpoint: endpoint(99), keys: KEYS }, trackers: BIG };
+    const res = await handleSubscribe(req('POST', '/subscribe', body, '192.0.2.200'), s.env, s.deps);
+    expect(res.status).toBe(503);
+    expect(res.headers.get('Retry-After')).toBe('3600');
+    expect(kvWrites(s)).toBe(before);
+
+    // The next UTC day starts over.
+    const tomorrow = { ...s.deps, now: () => T0 + 86_400_000 };
+    expect((await handleSubscribe(req('POST', '/subscribe', body, '192.0.2.201'), s.env, tomorrow)).status).toBe(200);
+  });
+
+  it(`caps new subscriptions at ${PUSH_DAILY_NEW_SUB_CAP} a day; an existing one can still change`, async () => {
+    const s = setup({}, { limiter: memoryCounterStore() });
+    let ok = 0;
+    let last = 0;
+    for (let i = 0; i <= PUSH_DAILY_NEW_SUB_CAP; i++) {
+      const body = { subscription: { endpoint: endpoint(i), keys: KEYS }, trackers: ['israel'] };
+      last = (await handleSubscribe(req('POST', '/subscribe', body, `198.51.100.${i + 1}`), s.env, s.deps)).status;
+      if (last === 200) ok++;
+    }
+    expect(ok).toBe(PUSH_DAILY_NEW_SUB_CAP);
+    expect(last).toBe(503);
+    const again = { subscription: { endpoint: endpoint(0), keys: KEYS }, trackers: ['israel', 'gaza-war'] };
+    expect((await handleSubscribe(req('POST', '/subscribe', again, '198.51.100.1'), s.env, s.deps)).status).toBe(200);
+    const prefs = await handlePreferences(req('PUT', '/preferences', { endpoint: endpoint(1), trackers: ['gaza-war'] }, '198.51.100.2'), s.env, s.deps);
+    expect(prefs.status).toBe(200);
+  });
+
+  it('an unsubscribe of nothing stored writes and charges nothing', async () => {
+    const s = setup({}, { limiter: memoryCounterStore() });
+    const res = await handleUnsubscribe(req('POST', '/unsubscribe', { endpoint: endpoint(5) }), s.env, s.deps);
+    expect(res.status).toBe(200);
+    expect(kvWrites(s)).toBe(0);
+  });
+
+  it('hitRateLimit charges a cost in one go and refuses one that would cross the limit', async () => {
+    const store = memoryCounterStore();
+    const rule = { scope: 'w', limit: 10, windowSeconds: 86_400 };
+    expect((await hitRateLimit(store, rule, 'c', T0, 6)).ok).toBe(true);
+    expect((await hitRateLimit(store, rule, 'c', T0, 6)).ok).toBe(false);
+    expect((await hitRateLimit(store, rule, 'c', T0, 4)).ok).toBe(true);
+    expect((await hitRateLimit(store, rule, 'c', T0)).ok).toBe(false);
   });
 });

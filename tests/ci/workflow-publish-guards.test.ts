@@ -220,27 +220,36 @@ describe('update-data.yml finalize pushes', () => {
   });
 });
 
-// A claude-code-action step needs `id-token: write` to exchange the OIDC token
-// for the OAuth credential. Without it the step dies in ~15 s with "Unable to
-// get ACTIONS_ID_TOKEN_REQUEST_URL" — and every one of these steps runs under
-// continue-on-error, so the job goes green having done nothing. That is how
-// self-review.yml shipped: eight workflows declared the permission, the ninth
-// did not, and nothing noticed because the run was a success.
-describe('claude-code-action workflows declare id-token: write', () => {
+// claude-code-action used to exchange an OIDC token for the Claude GitHub
+// app's installation token, which needs `id-token: write` (self-review.yml
+// once shipped without it and went green having done nothing). That token has
+// the app's permissions, not the job's, so `permissions: contents: read` did
+// not limit what the session held (security audit round 2, N2). Every agent
+// step now passes `github_token: ${{ github.token }}`: no exchange, a token
+// scoped by the job, and no reason left for `id-token: write` anywhere but the
+// Pages deploy (tests/ci/agent-confinement.test.ts checks each step).
+describe('claude-code-action workflows use the job token, not an OIDC exchange', () => {
   const dir = '.github/workflows';
-  const agentWorkflows = readdirSync(dir)
-    .filter(f => f.endsWith('.yml'))
-    .filter(f => readFileSync(`${dir}/${f}`, 'utf8').includes('anthropics/claude-code-action'));
+  const all = readdirSync(dir).filter(f => f.endsWith('.yml'));
+  const agentWorkflows = all.filter(f => readFileSync(`${dir}/${f}`, 'utf8').includes('anthropics/claude-code-action'));
 
   it('finds the agent workflows at all (a rename must not empty this suite)', () => {
     expect(agentWorkflows.length).toBeGreaterThanOrEqual(8);
   });
 
   for (const file of agentWorkflows) {
-    it(`${file} declares id-token: write`, () => {
-      expect(readFileSync(`${dir}/${file}`, 'utf8')).toMatch(/^\s+id-token: write$/m);
+    it(`${file} passes github_token to every agent step`, () => {
+      const text = readFileSync(`${dir}/${file}`, 'utf8');
+      const uses = text.match(/uses: anthropics\/claude-code-action@/g)?.length ?? 0;
+      const tokens = text.match(/^\s+github_token: \$\{\{ github\.token \}\}$/gm)?.length ?? 0;
+      expect(tokens).toBe(uses);
     });
   }
+
+  it('only the Pages deploy asks for id-token: write', () => {
+    const askers = all.filter(f => /^\s+id-token: write$/m.test(readFileSync(`${dir}/${f}`, 'utf8')));
+    expect(askers).toEqual(['deploy.yml']);
+  });
 });
 
 // The 60-day scout closure (and its "|| true" on `gh issue close`) is gone:
