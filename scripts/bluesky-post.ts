@@ -51,7 +51,7 @@ import { BskyAgent, RichText } from '@atproto/api';
 import { readFileSync, existsSync, statSync } from 'fs';
 import { join, basename } from 'path';
 import { pathToFileURL } from 'url';
-import { postKey, recentOwnPostIndex, type FeedAgentLike } from './lib/bluesky-feed-dedupe.js';
+import { postKey, recentOwnPostIndex, duplicateOfPosted, postedRefs, type FeedAgentLike } from './lib/bluesky-feed-dedupe.js';
 import { missingSpanishWarning, spanishBlueskyProblem, spanishChannels } from './lib/spanish-channels.js';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
@@ -560,12 +560,19 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
 
   let lastAt = lastPostedAt(files, history, platform);
   const gapMs = deps.minGapMs ?? BLUESKY_MIN_GAP_MS;
+  // The week's queue files: an event page goes out once per account, and a
+  // sibling tracker's copy of a story already posted is not posted again
+  // (scripts/lib/bluesky-feed-dedupe.ts duplicateOfPosted).
+  const olderEntries = Array.from({ length: 6 }, (_, i) => new Date(now.getTime() - (i + 2) * 86_400_000).toISOString().slice(0, 10))
+    .flatMap((date) => loadQueue(date) as TrackedEntry[]);
+  const repeatOf = (entry: QueueEntry) =>
+    duplicateOfPosted(entry, postedRefs([...olderEntries, ...files.flatMap((f) => f.entries)], platform), now);
   const minutesSince = (t: number) => Math.round((now.getTime() - t) / 60_000);
 
   if (dryRun) {
     console.log('\n[DRY RUN] Would post:');
     for (const { entry } of due) {
-      const gate = blueskyPostGate(entry, { priors: history, now, platform });
+      const gate = repeatOf(entry) ?? blueskyPostGate(entry, { priors: history, now, platform });
       if (gate) {
         console.log(`\n  [drop ${entry.type}/${entry.lang}] ${entry.tracker}: ${gate}`);
         continue;
@@ -654,7 +661,7 @@ export async function postFromQueue(dryRun: boolean, deps: PostFromQueueDeps = {
         continue;
       }
 
-      const gate = blueskyPostGate(entry, { priors: history, now, platform });
+      const gate = repeatOf(entry) ?? blueskyPostGate(entry, { priors: history, now, platform });
       if (gate) {
         markDroppedOn(entry, platform, gate);
         console.log(`::notice::${tag} dropped ${entry.tracker}/${entry.type}/${entry.lang}: ${gate}`);

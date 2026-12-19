@@ -27,6 +27,8 @@ import {
   type StringTable,
   type TableItem,
 } from './string-table.js';
+import { audienceRank, readAudienceConfigs, readBehindDays, readTraffic } from './priority.js';
+import { readFrontFailures, recordFrontRun, writeFrontFailures, type FrontFailure } from './front-failures.js';
 
 /** Every pending English file of these trackers, parsed. Unparseable English is skipped (the validator would reject it). */
 export function loadPending(trackersDir: string, slugs: string[], locale: string): PendingFile[] {
@@ -42,7 +44,7 @@ export function loadPending(trackersDir: string, slugs: string[], locale: string
       } catch {
         continue;
       }
-      out.push({ slug, rel, patterns: FIELD_SPECS[spec].map((f) => f.path), data });
+      out.push({ slug, rel, patterns: FIELD_SPECS[spec].map((f) => f.path), data, missing: !existsSync(join(dir, `data-${locale}`, rel)) });
     }
   }
   return out;
@@ -64,7 +66,14 @@ export function extractRun(opts: {
 }): { table: StringTable; rank: Map<string, number>; state: RunState } {
   const trackersDir = join(opts.root, 'trackers');
   const files = loadPending(trackersDir, opts.slugs, opts.locale);
-  const rank = rankTrackers(trackersDir, opts.slugs, opts.now);
+  // Mexico, Latin America, the rest; by traffic, then activity (priority.ts).
+  const rank = audienceRank(
+    opts.slugs,
+    readAudienceConfigs(trackersDir, opts.slugs),
+    readTraffic(opts.root),
+    rankTrackers(trackersDir, opts.slugs, opts.now),
+    readBehindDays(trackersDir, opts.slugs, opts.locale),
+  );
   const memory = readMemory(opts.root, opts.locale);
   harvestCurrent(trackersDir, opts.slugs, memory);
   const table = buildStringTable({
@@ -111,6 +120,12 @@ export interface ApplyReport {
   undone: string[];
   /** Per chunk: why its reply could not be read, if it could not. */
   unreadable: string[];
+  /** Front-tier strings rejected in enough runs to report now (front-failures.ts). */
+  frontAlerts: FrontFailure[];
+  /** Front-tier strings currently on record as rejected (any count). */
+  frontFailing: number;
+  /** Whether `i18n/state/front-failures-{locale}.json` was rewritten. */
+  frontStateChanged: boolean;
 }
 
 /**
@@ -153,9 +168,13 @@ export function applyRun(opts: {
     partialDigests: 0,
     undone,
     unreadable: opts.unreadable ?? [],
+    frontAlerts: [],
+    frontFailing: 0,
+    frontStateChanged: false,
   };
+  const checks = state.chunks.map((chunk, i) => checkResponse(chunk, opts.replies[i], locale));
   state.chunks.forEach((chunk, i) => {
-    const check = checkResponse(chunk, opts.replies[i], locale);
+    const check = checks[i];
     report.accepted += check.accepted.length;
     report.memoryAdded += remember(memory, check.accepted, day);
     report.missing += check.missing.length;
@@ -166,6 +185,16 @@ export function applyRun(opts: {
   if (report.memoryAdded > 0) {
     mkdirSync(dirname(memoryPath(root, locale)), { recursive: true });
     writeFileSync(memoryPath(root, locale), serializeMemory(memory));
+  }
+  // Only a run that sent strings has anything to say about rejections; the
+  // daily write-back from the memory (no chunks) leaves the record alone.
+  if (state.chunks.length > 0) {
+    const failures = readFrontFailures(root, locale);
+    const { changed, alerts } = recordFrontRun(failures, state.chunks, checks, now);
+    if (changed) writeFrontFailures(root, failures);
+    report.frontAlerts = alerts;
+    report.frontStateChanged = changed;
+    report.frontFailing = Object.keys(failures.items).length;
   }
 
   // Every pending file the memory now covers, not only the ones this run's

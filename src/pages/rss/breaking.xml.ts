@@ -4,6 +4,7 @@ import { loadAllTrackers } from '../../lib/tracker-registry';
 import { loadTrackerData } from '../../lib/data';
 import type { FeedMeta } from '../../lib/feed-registry';
 import { disclosureLine, withDisclosure } from '../../lib/ai-disclosure';
+import { digestFeedItems } from '../../lib/rss-digests';
 
 export const feedMeta: FeedMeta = {
   title: 'Breaking news',
@@ -24,17 +25,16 @@ export async function GET(context: APIContext) {
   for (const tracker of trackers) {
     try {
       const data = loadTrackerData(tracker.slug, tracker.eraLabel);
-      for (const digest of data.digests) {
-        if (digest.source === 'breaking') {
-          items.push({
-            title: digest.title,
-            pubDate: new Date(digest.date),
-            // E6-01: every AI-written item carries the label line.
-            description: withDisclosure(digest.summary),
-            link: `${basePath}${tracker.slug}/#digest-${digest.date}`,
-            customData: '<category>breaking</category>',
-          });
-        }
+      const breaking = digestFeedItems(tracker.slug, data.digests, data.timeline ?? [], basePath, context.site!, (d) => d.source === 'breaking');
+      for (const item of breaking) {
+        items.push({
+          title: item.title,
+          pubDate: item.pubDate,
+          // E6-01: every AI-written item carries the label line.
+          description: withDisclosure(item.digest.summary),
+          link: item.link,
+          customData: item.customData.replace(/<category>[^<]*<\/category>/, '<category>breaking</category>'),
+        });
       }
     } catch {
       // Tracker may not have data or digests yet

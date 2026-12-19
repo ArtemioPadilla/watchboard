@@ -64,6 +64,15 @@ describe('publishAlerts', () => {
     expect(summaries[0]).toMatch(/Live alerts published/);
   });
 
+  it('a weak ETag from the edge (W/"…", Cloudflare compression) is the same file', async () => {
+    const { d, lines } = deps(async (_u, init) =>
+      init?.method === 'POST' ? json(200, { ok: true, stored }) : new Response('{}', { status: 200, headers: { ETag: 'W/"e1"' } }),
+    );
+    expect(await publishAlerts({ file: file(), secret: 's' }, d)).toBe(0);
+    expect(lines.join('\n')).not.toContain('::warning::');
+    expect(lines.at(-1)).toMatch(/read back: matches/);
+  });
+
   it('fails when the Worker reports storing a different file than this run wrote', async () => {
     const { d, lines } = deps(async () => json(200, { ok: true, stored: { ...stored, generated: '2026-12-08T09:00:00.000Z' } }));
     expect(await publishAlerts({ file: file(), secret: 's' }, d)).toBe(1);

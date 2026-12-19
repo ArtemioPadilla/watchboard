@@ -16,7 +16,11 @@
  *     intergovernmental bodies). Any other domain can be tier 2 at best.
  *   - Aggregators (Google News, Yahoo, MSN, AllAfrica...) are fixed at tier 4:
  *     they are where a story was found, not who reported it.
- *   - Social platforms and wikis are tier 4.
+ *   - Social platforms and wikis are tier 4. One exception: a Bluesky post
+ *     by an account whose handle is a listed outlet's or official domain
+ *     (`bsky.app/profile/reuters.com/...`) is that outlet speaking — Bluesky
+ *     verifies a domain handle against the domain — so it gets the domain's
+ *     tier. Any other Bluesky account stays tier 4.
  *   - Known major outlets are tier 2 — never tier 1.
  *   - Known institutional sources (think tanks, NGOs, universities) are
  *     tier 3 at best.
@@ -347,6 +351,27 @@ export function majorOutletForName(name: string): MajorOutlet | null {
   return MAJOR_OUTLETS.find((o) => o.aliases.includes(lead)) ?? null;
 }
 
+/**
+ * The handle of a `bsky.app/profile/<handle>/...` URL when it is a domain
+ * handle (`reuters.com`), lowercased; null for any other URL and for
+ * `*.bsky.social`, bare and `did:` handles, which prove nothing about who
+ * posts. The light scan's publisherOf (scripts/lib/alert-format.ts) reads
+ * the same handle.
+ */
+export function blueskyDomainHandle(url: string | undefined | null): string | null {
+  if (hostOf(url) !== 'bsky.app') return null;
+  let path: string[];
+  try {
+    path = new URL(String(url).trim()).pathname.split('/').filter(Boolean);
+  } catch {
+    return null;
+  }
+  if (path[0] !== 'profile' || !path[1]) return null;
+  const handle = decodeURIComponent(path[1]).toLowerCase().replace(/^@/, '');
+  if (handle.startsWith('did:') || !handle.includes('.') || handle.endsWith('.bsky.social')) return null;
+  return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(handle) ? handle : null;
+}
+
 function rule(kind: SourceKind, bestTier: Tier, host: string | null, by: SourceClassification['by'], text: string): SourceClassification {
   return { kind, bestTier, host, by, rule: text };
 }
@@ -363,7 +388,14 @@ export function classifySource(source: { name?: unknown; url?: unknown }): Sourc
   if (host) {
     if (isAggregatorHost(host)) return rule('aggregator', 4, host, 'host', `${host} is an aggregator: tier 4 until the original outlet's URL is cited`);
     if (inList(host, REFERENCE_HOSTS)) return rule('reference', 4, host, 'host', `${host} is a wiki: tier 4`);
-    if (inList(host, SOCIAL_HOSTS)) return rule('social', 4, host, 'host', `${host} is a social/blog platform: tier 4`);
+    if (inList(host, SOCIAL_HOSTS)) {
+      const handle = blueskyDomainHandle(typeof source.url === 'string' ? source.url : null);
+      const own = handle ? classifySource({ url: `https://${handle}/` }) : null;
+      if (own && (own.kind === 'official' || own.kind === 'major-outlet' || own.kind === 'institutional')) {
+        return rule(own.kind, own.bestTier, host, 'host', `Bluesky account ${handle} (domain-verified handle): ${own.rule}`);
+      }
+      return rule('social', 4, host, 'host', `${host} is a social/blog platform: tier 4`);
+    }
     if (isOfficialHost(host)) return rule('official', 1, host, 'host', `${host} is on the official allowlist`);
     const outlet = majorOutletForHost(host);
     if (outlet) return rule('major-outlet', 2, host, 'host', `${outlet.name} is a news outlet: tier 2, never tier 1`);
@@ -426,6 +458,7 @@ export function renderTierTableForPrompt(): string {
     `- Tier 4 — ${TIER_SCALE[4]}`,
     `- Aggregator domains, always tier 4: ${AGGREGATOR_HOSTS.filter((h) => h !== 'google.com').join(', ')}. Open the article and cite the original outlet's own URL instead; if you cannot, the source stays tier 4 and does not support an event on its own.`,
     `- Social and wiki domains, always tier 4: ${[...SOCIAL_HOSTS.slice(0, 10), ...REFERENCE_HOSTS.slice(0, 2)].join(', ')} and similar.`,
+    '- One exception: a Bluesky post by an account whose handle is a listed outlet\'s or official domain (bsky.app/profile/reuters.com/..., bsky.app/profile/apnews.com/...) is that outlet speaking: give it the outlet\'s tier (Reuters, AP, Al Jazeera: tier 2). Any other Bluesky account (*.bsky.social, unlisted domains) is tier 4.',
     '- `tier` is the tier of the page you cite (its URL), not of whoever that page quotes: Reuters quoting the Pentagon is tier 2.',
   ];
   return lines.join('\n');

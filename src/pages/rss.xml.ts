@@ -4,6 +4,7 @@ import { loadAllTrackers } from '../lib/tracker-registry';
 import { loadTrackerData } from '../lib/data';
 import type { FeedMeta } from '../lib/feed-registry';
 import { disclosureLine, withDisclosure } from '../lib/ai-disclosure';
+import { digestFeedItems } from '../lib/rss-digests';
 
 export const feedMeta: FeedMeta = {
   title: 'All trackers — global digest',
@@ -24,19 +25,16 @@ export async function GET(context: APIContext) {
   for (const tracker of trackers) {
     try {
       const data = loadTrackerData(tracker.slug, tracker.eraLabel);
-      // A tracker can have >1 digest on the same date (e.g. daily + breaking),
-      // so suffix repeats to keep item links (and thus GUIDs) unique.
-      const seenDates = new Map<string, number>();
-      for (const digest of data.digests) {
-        const n = (seenDates.get(digest.date) ?? 0) + 1;
-        seenDates.set(digest.date, n);
+      // Links the digest's event page (else the dashboard), dated by
+      // generatedAt, hollow digests left out (src/lib/rss-digests.ts).
+      for (const item of digestFeedItems(tracker.slug, data.digests, data.timeline ?? [], basePath, context.site!)) {
         items.push({
-          title: digest.title,
-          pubDate: new Date(digest.date),
+          title: item.title,
+          pubDate: item.pubDate,
           // E6-01: every AI-written item carries the label line.
-          description: withDisclosure(digest.summary),
-          link: `${basePath}${tracker.slug}/#digest-${digest.date}${n > 1 ? `-${n}` : ''}`,
-          customData: `<category>${digest.source || 'daily'}</category>`,
+          description: withDisclosure(item.digest.summary),
+          link: item.link,
+          customData: item.customData,
         });
       }
     } catch {
