@@ -249,10 +249,10 @@ describe('kpi-refresh.yml manual tracker_slug', () => {
   it('passes a blank input as no --slug, and any other value as one quoted argument', () => {
     const blank = runStep(s.script, { MANUAL_SLUG: '', RUNNER_TEMP: '/tmp/x' });
     expect(blank.status, blank.stderr).toBe(0);
-    expect(blank.stdout).toBe('NPX tsx scripts/kpi-refresh-pick.ts pick --out /tmp/x/kpi-refresh/plan.json\n');
+    expect(blank.stdout).toBe('NPX tsx scripts/kpi-refresh-pick.ts pick --out /tmp/x/kpi-refresh/plan.json --contradictions /tmp/x/kpi-contradictions.json\n');
     for (const slug of HOSTILE.filter((h) => !h.includes('\n'))) {
       const r = runStep(s.script, { MANUAL_SLUG: slug, RUNNER_TEMP: '/tmp/x' });
-      expect(r.stdout).toBe(`NPX tsx scripts/kpi-refresh-pick.ts pick --out /tmp/x/kpi-refresh/plan.json --slug ${slug}\n`);
+      expect(r.stdout).toBe(`NPX tsx scripts/kpi-refresh-pick.ts pick --out /tmp/x/kpi-refresh/plan.json --contradictions /tmp/x/kpi-contradictions.json --slug ${slug}\n`);
       expect(r.stdout + r.stderr).not.toMatch(/uid=\d+/);
     }
   });
