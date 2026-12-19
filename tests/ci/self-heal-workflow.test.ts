@@ -145,6 +145,38 @@ describe('repair job', () => {
     expect(setUrl).toBeLessThan(pub.search(/repair-publish\.ts/));
   });
 
+  it('publishes with code the session could not edit (security audit round 2, N1)', () => {
+    const snap = at('Snapshot before the agent');
+    const check = at("Confine the agent's writes");
+    const clean = at('Clean copy of the publisher');
+    const co = at('Check out the publisher');
+    const pub = at('Publish the fix or the diagnosis');
+    // The session is wrapped: .git/ and node_modules/ are checked even with `--allow .`.
+    expect(snap).toBe(at('Repair session') - 1);
+    expect(check).toBe(at('Repair session') + 1);
+    expect(steps[snap].run).toMatch(/snapshot --state "\$RUNNER_TEMP\/confine-repair\.json" --allow \.$/);
+    // Then a fresh checkout of the commit the session started from, in a
+    // directory emptied first, and the publisher run from there by node.
+    expect(steps[clean].run).toBe('rm -rf .self-heal/publisher');
+    expect(check).toBeLessThan(clean);
+    expect(clean).toBeLessThan(co);
+    expect(co).toBeLessThan(pub);
+    expect(steps[co].with!.ref).toBe('${{ steps.base.outputs.sha }}');
+    expect(steps[co].with!.path).toBe('.self-heal/publisher');
+    expect(String(steps[co].with!['persist-credentials'])).toBe('false');
+    expect(steps[at('Remember the checked-out commit')].run).toMatch(/git rev-parse HEAD/);
+    expect(at('Remember the checked-out commit')).toBeLessThan(snap);
+    const run = steps[pub].run!;
+    expect(run).toMatch(/cd \.self-heal\/publisher\n\s*node --experimental-strip-types scripts\/self-heal\/repair-publish\.ts .*--repo "\$GITHUB_WORKSPACE"/);
+    expect(run).not.toMatch(/^\s*npx |tsx@|npx tsx/m);
+    // The publisher reads ops-alert.sh from its own checkout, and its
+    // directory is noise to the fix.
+    const src = readFileSync(join(ROOT, 'scripts/self-heal/repair-publish.ts'), 'utf8');
+    expect(src).toContain("join(SELF_ROOT, 'scripts/ci/ops-alert.sh')");
+    expect(src).not.toContain("join(ROOT, 'scripts/ci/ops-alert.sh')");
+    expect(src).toMatch(/NOISE = \[\/\^\\\.self-heal\\\//);
+  });
+
   it('never merges: the publisher has no merge call', () => {
     const src = readFileSync(join(ROOT, 'scripts/self-heal/repair-publish.ts'), 'utf8');
     expect(src).not.toMatch(/\/merge|auto_merge|enablePullRequestAutoMerge/);

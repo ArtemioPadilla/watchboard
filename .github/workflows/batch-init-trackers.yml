@@ -12,10 +12,9 @@ on:
         default: 'true'
 
 permissions:
-  # Least privilege (plan step 5): no pull-requests or issues; the agent
-  # step needs only id-token for claude-code-action's OIDC exchange.
+  # Least privilege (plan step 5): no pull-requests or issues, and no
+  # id-token: the agent step passes the job's token (github_token).
   contents: write
-  id-token: write
   actions: write
 
 jobs:
@@ -101,6 +100,8 @@ jobs:
       - name: Initialize trackers sequentially
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
+          github_token: ${{ github.token }}
+          allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           prompt: |
@@ -184,10 +185,12 @@ jobs:
         env:
           SLUGS: ${{ steps.confine.outputs.slugs }}
           CONFINE_SHA: ${{ steps.confine.outputs.sha }}
+          CONFINE_CHECKER: ${{ steps.confine.outputs.checker }}
         run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine.json.mjs" | sha256sum --check --status
           ARGS=(--allow README.md)
           for slug in $SLUGS; do ARGS+=(--allow "trackers/$slug/"); done
-          npx tsx scripts/ci/confine-agent-writes.ts check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA" "${ARGS[@]}"
+          node "$RUNNER_TEMP/confine.json.mjs" check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA" "${ARGS[@]}"
 
       # One commit per new tracker, then README, as the agent used to make
       # them with its shell.

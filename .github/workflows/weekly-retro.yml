@@ -43,8 +43,10 @@ on:
         type: boolean
         default: false
 
+# Write permissions are declared by the one job that needs them, not here
+# (security audit round 2, N5); the guard job declares its own.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: weekly-retro
@@ -85,6 +87,8 @@ jobs:
     if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write   # commit the retro (push-state.sh)
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:

@@ -97,6 +97,17 @@ export interface RateLimitRule {
 
 /** POST /subscribe, PUT /preferences, POST /unsubscribe together. */
 export const PUSH_WRITE_LIMIT: RateLimitRule = { scope: 'push-write', limit: 20, windowSeconds: 3600 };
+/**
+ * KV writes the push routes may spend for one client in a day (security
+ * audit round 2, N3). PUSH_WRITE_LIMIT counts requests, but one POST
+ * /subscribe with "Select all" writes the record plus one `tracker-subs:`
+ * index entry per tracker (~140), so eight requests from one address used
+ * to spend the namespace's whole free-plan day (1,000 writes) and take the
+ * alerts feed and the dispatch log down with it. Charged by cost (the
+ * request's upper bound of KV writes) in the same per-location counter
+ * store; 300 leaves room for two full subscriptions and some changes.
+ */
+export const PUSH_KV_WRITES_PER_CLIENT: RateLimitRule = { scope: 'push-kv-writes', limit: 300, windowSeconds: 86_400 };
 /** POST /newsletter/subscribe. Each accepted one sends an email. */
 export const NEWSLETTER_IP_LIMIT: RateLimitRule = { scope: 'nl-subscribe', limit: 5, windowSeconds: 3600 };
 
@@ -119,8 +130,8 @@ export async function clientId(request: Request): Promise<string> {
 }
 
 /**
- * Counts one request against `rule` for this client. Over the limit nothing
- * is written (a flood costs reads only). A storage failure lets the request
+ * Counts one request (or `cost` units) against `rule` for this client. Over
+ * the limit nothing is written (a flood costs reads only). A storage failure lets the request
  * through: the limiter must never be what takes the routes down.
  */
 export async function hitRateLimit(
@@ -128,15 +139,19 @@ export async function hitRateLimit(
   rule: RateLimitRule,
   client: string,
   nowMs: number,
+  cost = 1,
 ): Promise<RateLimitResult> {
   const windowMs = rule.windowSeconds * 1000;
   const window = Math.floor(nowMs / windowMs);
   const retryAfter = Math.max(1, Math.ceil(((window + 1) * windowMs - nowMs) / 1000));
   const key = `${rule.scope}:${client}:${window}`;
+  const units = Math.max(1, Math.ceil(cost));
   try {
     const n = await store.get(key);
-    if (n >= rule.limit) return { ok: false, retryAfter };
-    await store.set(key, n + 1, retryAfter);
+    // `cost` units at once: a request that would cross the limit is refused
+    // whole, even when the window is not yet full.
+    if (n + units > rule.limit) return { ok: false, retryAfter };
+    await store.set(key, n + units, retryAfter);
   } catch (err) {
     console.warn(`[rate-limit] ${rule.scope}: counter unavailable, allowing:`, err instanceof Error ? err.message : err);
   }

@@ -37,13 +37,9 @@ on:
 permissions:
   contents: write
   issues: write
-  # claude-code-action exchanges an OIDC token for the OAuth credential, so
-  # without this the Analyse step dies in 15 s with "Unable to get
-  # ACTIONS_ID_TOKEN_REQUEST_URL" — and, because it is continue-on-error, the
-  # job still went green having filed nothing. Eight other workflows already
-  # declare it; this one shipped without it. tests/ci/workflow-publish-guards
-  # now fails if any claude-code-action workflow omits it.
-  id-token: write
+  # No id-token: the agent step passes the job's token to claude-code-action
+  # (github_token), so there is no OIDC exchange to fail (security audit
+  # round 2, N2; tests/ci/workflow-publish-guards.test.ts).
 
 concurrency:
   group: self-review
@@ -133,6 +129,8 @@ jobs:
         continue-on-error: true
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
+          github_token: ${{ github.token }}
+          allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # Read, Glob and Grep only (plan step 5): every dimension is answered
           # by reading the code. The variadic --allowedTools goes first.
@@ -174,7 +172,10 @@ jobs:
         if: ${{ !cancelled() && steps.confine.outcome == 'success' }}
         env:
           CONFINE_SHA: ${{ steps.confine.outputs.sha }}
-        run: npx tsx scripts/ci/confine-agent-writes.ts check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA"
+          CONFINE_CHECKER: ${{ steps.confine.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine.json.mjs" check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA"
 
       - name: File findings
         if: steps.pick.outputs.due == 'true'

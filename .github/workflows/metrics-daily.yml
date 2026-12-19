@@ -45,9 +45,10 @@ concurrency:
   group: metrics-daily
   cancel-in-progress: false
 
+# Write permissions are declared by the one job that needs them, not here
+# (security audit round 2, N5); the guard job declares its own.
 permissions:
-  contents: write   # commit public/_metrics/
-  actions: write    # deploy.yml run history for the liveAt stamp, and dispatching deploy.yml
+  contents: read
 
 jobs:
   # One run per slot (scripts/ci/schedule-guard.ts): GitHub's schedule run
@@ -84,6 +85,9 @@ jobs:
     if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write   # commit public/_metrics/
+      actions: write    # deploy.yml run history for the liveAt stamp, and dispatching deploy.yml
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
