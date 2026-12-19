@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-19",
+    "title": "Fuel Crisis Watch Update — Dec 19, 2026",
+    "summary": "Rosstat data show AI-95 averaged 78.61 RUB/L on Dec 14, up about 1% on the week. Reuters sources, relayed by OilPrice, put first-half December refinery runs at 3.3M bbl/day, flat on November's post-Soviet low, with about 10 of 35 major refineries halted.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-19T14:12:56Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-18",
     "title": "Breaking: Russian oil refining remains at post-Soviet lows, sources told Reuters in an exclusive…",
     "summary": "Russian oil refining remains at post-Soviet lows, sources told Reuters in an exclusive report.",
@@ -680,34 +695,6 @@
       "model": "claude",
       "generatedAt": "2026-10-15T18:13:24.000Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-14",
-    "title": "Russian Fuel Crisis Tracker Update — Wed Oct 14, 2026",
-    "summary": "Russian Deputy PM Aleksandr Novak said refineries in the Ryazan and Saratov regions were targeted by drones on Wednesday, after a short Trump-backed energy truce.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-10-15T18:37:15.104Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-10-10",
-    "title": "Russian Fuel Crisis Tracker Update — Sat Oct 10, 2026",
-    "summary": "Russia's government partially lifted its diesel export ban (in force since July 2026) a day after the Trump-Putin deal, allowing 500,000 tons to be sold abroad with immediate effect.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-10-19T20:08:15.086Z",
-      "pipeline": "ensure-digests"
     }
   }
 ]

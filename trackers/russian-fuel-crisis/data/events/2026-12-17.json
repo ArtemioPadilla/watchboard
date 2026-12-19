@@ -25,5 +25,23 @@
     "status": "unverified",
     "eventConfidence": "unverified",
     "confidenceReason": "Only a social-media post (tier 4) was available; the underlying Reuters article was not read. Needs the Reuters article URL or a second independent source."
+  },
+  {
+    "id": "refinery-runs-3-3m-first-half-december-oilprice",
+    "year": "Dec 17, 2026",
+    "title": "Russian refinery runs average 3.3M bbl/day in first half of December; about 10 of 35 major refineries halted",
+    "type": "outage",
+    "detail": "OilPrice, citing two industry sources via Reuters, reports Russian refinery throughput averaged 3.3 million barrels per day in the first half of December, essentially flat from November's post-Soviet low. About 10 of Russia's 35 major refineries have stopped entirely and others run at reduced rates. Rosneft, Gazprom Neft and Tatneft limit purchases at filling stations. The IEA reported Russian crude output fell about 760,000 bpd in November to 8.06 million bpd.",
+    "sources": [
+      {
+        "name": "OilPrice.com (citing Reuters sources)",
+        "tier": 2,
+        "url": "https://oilprice.com/Latest-Energy-News/World-News/Russias-Refineries-Run-at-Half-Capacity-as-Fuel-Shortages-Deepen.html",
+        "pole": "western"
+      }
+    ],
+    "eventConfidence": "unverified",
+    "confidence": "medium",
+    "confidenceReason": "Single tier-2 outlet relaying anonymous industry sources reported by Reuters; the Reuters article itself was not read."
   }
 ]
