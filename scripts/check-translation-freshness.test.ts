@@ -48,6 +48,7 @@ describe('report', () => {
     const text = report(lags([200, 1, 2])).join('\n');
     expect(text).toContain('Furthest behind');
     expect(text).toContain('translate-data.yml');
+    expect(text).not.toContain('schedule is off');
   });
 
   it('says so plainly when there is nothing translated at all', () => {

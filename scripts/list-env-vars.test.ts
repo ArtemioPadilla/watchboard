@@ -31,6 +31,9 @@ describe('list-env-vars', () => {
     // which is what the deploy and the nightly do; the PR build gate sets 2 to
     // exercise the endpoint without paying 25 minutes for the repetition.
     'OG_EVENT_LIMIT',
+    // OG PNGs are palette-encoded with sharp (#660); 1 keeps resvg's truecolor
+    // bytes, for comparing or if sharp fails to load somewhere.
+    'OG_PNG_TRUECOLOR',
   ]);
 
   it('the real repo exposes no required variable to the site build beyond analytics and SITE', () => {

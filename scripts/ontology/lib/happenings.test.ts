@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { candidatePairs, cluster, confirmRule, happeningId, MAX_EVENTS_PER_ARTICLE, type HpEvent } from './happenings';
+import { allPairs, candidatePairs, cluster, confirmRule, happeningId, MAX_EVENTS_PER_ARTICLE, mutualRelatedPairs, titleOnlyPairs, type HpEvent } from './happenings';
 
 const ev = (tracker: string, id: string, date: string, title: string, urls: string[], extra: Partial<HpEvent> = {}): HpEvent => ({
   tracker, id, date, title, sources: urls.map((url) => ({ url, tier: 2 })), ...extra,
@@ -71,5 +71,44 @@ describe('cluster', () => {
     expect(h.title).toBe(t2);
     expect(h.sources[0]).toEqual({ url: B, tier: 1 });
     expect(h.sources).toHaveLength(2);
+  });
+});
+
+describe('title-only pairs of related trackers (2026-12-19 audit, step 6 item 6)', () => {
+  const declared = new Map<string, string[]>([
+    ['saudi-arabia', ['yemen-conflict']],
+    ['yemen-conflict', ['saudi-arabia', 'iran']],
+    ['iran', []],
+  ]);
+  const t = 'Four Injured as Debris From Intercepted Houthi Missile Hits Riyadh Tower';
+  const evs = [
+    ev('saudi-arabia', 'a', '2026-12-03', t, ['https://www.arabnews.com/node/1']),
+    ev('yemen-conflict', 'b', '2026-12-03', 'Debris From Intercepted Houthi Missile Hits Riyadh Tower, Four Injured', ['https://www.aljazeera.com/news/2']),
+    ev('iran', 'c', '2026-12-03', t, ['https://www.bbc.com/news/3']),
+    ev('yemen-conflict', 'd', '2026-12-06', t, ['https://www.reuters.com/4']),
+  ];
+
+  it('only trackers that declare each other related form a pair', () => {
+    expect([...mutualRelatedPairs(declared)]).toEqual(['saudi-arabia|yemen-conflict']);
+  });
+
+  it('pairs agreeing titles within one day without a shared article, and clusters them', () => {
+    const related = mutualRelatedPairs(declared);
+    const pairs = titleOnlyPairs(evs, related);
+    expect(pairs.map((p) => `${p.a}|${p.b}`)).toEqual(['saudi-arabia/a|yemen-conflict/b']);
+    expect(pairs[0]).toMatchObject({ titleOnly: true, articles: [], days: 0 });
+    // Without the declaration there is no candidate at all (no shared article).
+    expect(cluster(evs, allPairs(evs)).happenings).toEqual([]);
+    const r = cluster(evs, allPairs(evs, related));
+    expect(r.happenings).toHaveLength(1);
+    expect(r.happenings[0].members.map((m) => `${m.tracker}/${m.event}`)).toEqual(['saudi-arabia/a', 'yemen-conflict/b']);
+    expect(r.happenings[0].articles).toEqual([]);
+  });
+
+  it('needs rule 1: a title-only pair does not confirm on the weaker bands, and an override still rejects it', () => {
+    const p = { a: 'x/1', b: 'y/2', articles: [], titleOnly: true, days: 0, overlap: 0.55, common: 4, sharedTitleEntities: [] };
+    const xs = [ev('x', '1', '2026-12-03', 'x', []), ev('y', '2', '2026-12-03', 'y', [])];
+    expect(cluster(xs, [p]).decisions[0].decision).toBe('single-signal');
+    expect(cluster(xs, [{ ...p, overlap: 0.8 }], new Set(['x/1|y/2'])).decisions[0].decision).toBe('rejected-override');
   });
 });

@@ -189,6 +189,9 @@ jobs:
             echo "::error::$failed tracker config(s) invalid; nothing was pushed"
             exit 1
           fi
+          # Every active or draft tracker carries tags: the light scan routes
+          # by them, and an untagged one turned main's vitest red (#620).
+          npx tsx scripts/ontology/normalize-new-data.ts --gate
 
       - name: Push all commits
         if: steps.changes.outputs.changed == 'true'

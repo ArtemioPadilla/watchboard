@@ -301,6 +301,7 @@ they are simply switched off.
 | `X_AUTO_MODE` | **X posts only what a human approved in `/social/`** | `rules` once the preview reads well: X posts the rules judge's approvals itself — digest, data_viz, contested, cross_tracker, never breaking; English, text only, no repeats; ≤ 3 a day, 3 h apart; within budget. See "X" below | post-social-queue |
 | `X_ALLOW_AUTO_APPROVED` | — | **retired, delete it.** Ignored (with a warning) since `X_AUTO_MODE` replaced it | — |
 | `CLAUDE_MODEL` | `claude-sonnet-5-5` | nothing, normally. Set it to roll the hourly scan back to an older model without a commit | hourly-scan |
+| `PULSE_MAX_PER_NIGHT` | **8**: the activity pulse pulls at most 8 trackers a night forward of their cadence (`scripts/self-heal/pulse.ts`; the quota guard still applies to them) | an integer 0–50. `0` turns the pulls off (cadences still adapt and prompts still get the headlines); anything else that is not an integer falls back to 8 with a `::warning::` | update-data |
 | `META_IG_USER_ID` | Instagram adapter disabled | your Instagram professional account id | daily-video |
 | `META_FB_PAGE_ID` | Facebook adapter disabled | your Facebook Page id | daily-video |
 | `ELEVENLABS_VOICE_EN` / `ELEVENLABS_VOICE_ES` | ElevenLabs default voices | a voice id, only if you dislike the defaults | daily-video |

@@ -361,13 +361,18 @@ describe('workflows that can stop without anyone noticing', () => {
     const src = wf('translate-data.yml');
     // The invocation, not the prose: the comment above the step names the
     // script too, and that comment belongs to the previous step's chunk.
-    const step = src.split(/\n\s+- name: /).find((s) => s.includes('bash scripts/ci/ops-alert.sh'));
+    const alerts = src.split(/\n\s+- name: /).filter((s) => s.includes('bash scripts/ci/ops-alert.sh'));
+    const step = alerts.find((s) => /if: failure\(\)/.test(s));
     expect(step, 'translate-data.yml has no failure alert').toBeTruthy();
-    expect(step).toMatch(/if: failure\(\)/);
     // The private ops chat, never the public channel — ops-alert.sh refuses
     // when the two ids are equal, and it needs both to make that comparison.
-    expect(step).toContain('TELEGRAM_ALERT_CHAT_ID');
-    expect(step).toContain('TELEGRAM_CHANNEL_ID');
+    for (const a of alerts) {
+      expect(a).toContain('TELEGRAM_ALERT_CHAT_ID');
+      expect(a).toContain('TELEGRAM_CHANNEL_ID');
+    }
+    // Front strings (meta, kpis) rejected run after run are reported too,
+    // not retried in silence (scripts/translate/front-failures.ts).
+    expect(alerts.some((a) => a.includes('steps.apply.outputs.front_alerts'))).toBe(true);
   });
 
   it('kpi-refresh.yml alerts the ops chat when any job fails', () => {
@@ -449,7 +454,11 @@ describe('translate-data.yml schedule', () => {
     const y = src();
     expect(y).toContain("- cron: '0 22 * * 3'");
     const resolve = y.split(/\n\s+- name: /).find((s) => s.startsWith('Resolve target trackers'))!;
-    expect(resolve).toContain("'0 22 * * 3') LOCALE=es; OPTIONAL=true ;;");
+    expect(resolve).toContain("'0 22 * * 3') LOCALE=es; OPTIONAL=true; MODE=extra ;;");
+    // The small daily Spanish runs (wave 2) are optional too, tiers 1-3 only.
+    expect(y).toContain("- cron: '0 22 * * 1,5,6'");
+    expect(resolve).toContain("'0 22 * * 1,5,6') LOCALE=es; OPTIONAL=true; MODE=small ;;");
+    expect(y).toMatch(/--max-chars 36000 --batches 1 --per-batch 5 --max-tier 3/);
     // The weekly runs are not optional.
     for (const c of ['0 22 * * 0', '0 22 * * 2', '0 22 * * 4']) {
       expect(resolve).toMatch(new RegExp(`'${c.replace(/\*/g, '\\*')}'\\) LOCALE=[a-z]{2} ;;`));

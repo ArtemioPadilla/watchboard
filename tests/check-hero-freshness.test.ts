@@ -1,0 +1,90 @@
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { checkAll, currentOffices, heroStatus, latestMentionedDate, politicalFlags, surname } from '../scripts/check-hero-freshness';
+
+const today = '2026-12-19';
+
+describe('latestMentionedDate', () => {
+  it('reads "Sep 7", "7 September 2026" and ISO dates, never after today', () => {
+    expect(latestMentionedDate('Overnight into September 7, 2026, settlers raided Hajja', today)).toBe('2026-09-07');
+    expect(latestMentionedDate('On 2 December the court ruled; by Dec 10 it had', today)).toBe('2026-12-10');
+    expect(latestMentionedDate('Talks resume Dec 28', today)).toBe('2025-12-28');
+    expect(latestMentionedDate('No date here', today)).toBeNull();
+  });
+});
+
+describe('heroStatus', () => {
+  it('flags a subtitle months behind the newest event even when the headline is recent (israel-palestine, 2026-12-19)', () => {
+    const meta = {
+      heroHeadline: "Eisenkot Sworn In as Israel's Prime Minister",
+      heroSubtitle: 'Overnight into September 7, 2026, roughly nine armed settlers raided Hajja village.',
+      provenance: { generatedAt: '2026-12-10T22:35:40Z' },
+    };
+    const s = heroStatus('israel-palestine', meta, '2026-12-19', today);
+    expect(s).toMatchObject({ heroLagDays: 9, subtitleLagDays: 103, stale: true, undated: false });
+    expect(s.reasons).toHaveLength(2);
+  });
+  it('is fresh within the lag, and undated without provenance or a dated subtitle', () => {
+    expect(heroStatus('t', { heroSubtitle: 'As of Dec 15', provenance: { generatedAt: '2026-12-15' } }, '2026-12-19', today).stale).toBe(false);
+    expect(heroStatus('t', { heroSubtitle: 'No dates' }, '2026-12-19', today)).toMatchObject({ stale: false, undated: true });
+  });
+});
+
+describe('political entries', () => {
+  const netanyahu = {
+    id: 'netanyahu',
+    name: 'Benjamin Netanyahu',
+    role: "Sep 24, 2026: addressed the UN. Prime Minister of Israel (2022–present; also 1996–99, 2009–21); ICC arrest warrant active.",
+    lastUpdated: '2026-11-01',
+  };
+  it('reads the offices a role holds now', () => {
+    expect(currentOffices(netanyahu.role)).toEqual([{ office: 'prime minister', country: 'israel' }]);
+    expect(currentOffices('Former Prime Minister of Israel (2009–2021)')).toEqual([]);
+    expect(surname('Benjamin Netanyahu')).toBe('netanyahu');
+  });
+  it('flags an incumbent an event says was replaced or ousted', () => {
+    const successor = [{ date: '2026-12-10', id: 'e1', title: "Eisenkot Sworn In as Israel's Prime Minister After Winning Confidence Vote, Ending Netanyahu's Tenure" }];
+    expect(politicalFlags('israel-palestine', [netanyahu], successor)).toMatchObject([{ entryId: 'netanyahu', rule: 'ousted', office: 'prime minister' }]);
+    const other = [{ date: '2026-12-10', id: 'e2', title: 'Eisenkot sworn in as prime minister of Israel' }];
+    expect(politicalFlags('israel-palestine', [netanyahu], other)).toMatchObject([{ rule: 'successor' }]);
+  });
+  it('ignores another country\'s office, a deputy, the incumbent re-sworn, and events before the entry was updated', () => {
+    const quiet = [
+      { date: '2026-12-10', id: 'a', title: "Takaichi sworn in as Japan's prime minister" },
+      { date: '2026-12-10', id: 'b', title: 'Smotrich named deputy prime minister' },
+      { date: '2026-12-10', id: 'c', title: 'Netanyahu sworn in as prime minister for a seventh term' },
+    ];
+    expect(politicalFlags('israel-palestine', [netanyahu], quiet)).toEqual([]);
+    const old = [{ date: '2026-10-01', id: 'd', title: 'Netanyahu resigns' }];
+    expect(politicalFlags('israel-palestine', [netanyahu], old)).toEqual([]);
+  });
+});
+
+describe('checkAll', () => {
+  let dir: string;
+  const tracker = (slug: string, temporal: string, meta: object, partitions: Record<string, unknown[]>, political: unknown[] = []) => {
+    const d = join(dir, 'trackers', slug, 'data', 'events');
+    mkdirSync(d, { recursive: true });
+    writeFileSync(join(dir, 'trackers', slug, 'tracker.json'), JSON.stringify({ status: 'active', temporal }));
+    writeFileSync(join(dir, 'trackers', slug, 'data', 'meta.json'), JSON.stringify(meta));
+    writeFileSync(join(dir, 'trackers', slug, 'data', 'political.json'), JSON.stringify(political));
+    for (const [date, evs] of Object.entries(partitions)) writeFileSync(join(d, `${date}.json`), JSON.stringify(evs));
+  };
+  beforeEach(() => {
+    dir = mkdtempSync(join(tmpdir(), 'hero-fresh-'));
+    tracker('stale-one', 'live', { heroSubtitle: 'Aug 5', provenance: { generatedAt: '2026-10-13' } }, { '2026-12-17': [{ id: 'x', title: 'news' }] });
+    tracker('less-stale', 'live', { heroSubtitle: 'Dec 1', provenance: { generatedAt: '2026-12-01' } }, { '2026-12-18': [{ id: 'y', title: 'news' }] });
+    tracker('fresh', 'live', { heroSubtitle: 'Dec 18', provenance: { generatedAt: '2026-12-18' } }, { '2026-12-18': [] });
+    tracker('history', 'historical', { heroSubtitle: 'Jan 1' }, { '2026-12-18': [] });
+  });
+  afterEach(() => rmSync(dir, { recursive: true, force: true }));
+
+  it('lists live stale trackers, most behind first', () => {
+    const r = checkAll({ root: dir, now: new Date('2026-12-19T12:00:00Z') });
+    expect(r.trackersChecked).toBe(3);
+    expect(r.stale).toEqual(['stale-one', 'less-stale']);
+    expect(r.staleCount).toBe(2);
+  });
+});

@@ -120,11 +120,15 @@ jobs:
           # can run to kilobytes, and env vars read by scripts end up in the
           # self-hosting env table where internal plumbing does not belong.
           STRUCTURED_OUTPUT: ${{ steps.analyse.outputs.structured_output }}
+          # The action drops structured_output when a finished session used
+          # more turns than --max-turns; the report is still in the execution
+          # file (scripts/ci/structured-output.ts, #642).
+          EXECUTION_FILE: ${{ steps.analyse.outputs.execution_file }}
           DIMENSION: ${{ steps.pick.outputs.id }}
           MAX_FINDINGS: ${{ steps.pick.outputs.max_findings }}
           AGENT_OUTCOME: ${{ steps.analyse.outcome }}
         run: |
-          printf '%s' "$STRUCTURED_OUTPUT" > /tmp/self-review-findings.json
+          npx tsx scripts/ci/structured-output.ts --out /tmp/self-review-findings.json --label "self-review analyse"
           npx tsx scripts/self-review-file.ts \
             --dimension "$DIMENSION" \
             --max "$MAX_FINDINGS" \

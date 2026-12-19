@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-19T18:14:33.893Z",
+  "windowDays": 45,
+  "trackersChecked": 83,
+  "kpisChecked": 1077,
+  "count": 2,
+  "contradictions": [
+    {
+      "tracker": "sheinbaum-presidency",
+      "kpiId": "banxico-rate",
+      "label": "Banxico Policy Rate",
+      "value": "6.50%",
+      "kpiLastUpdated": "2026-08-06",
+      "kind": "percent",
+      "kpiFigures": [
+        "6.50%"
+      ],
+      "eventFigures": [
+        "6.25%"
+      ],
+      "event": {
+        "id": "banxico-surprise-cut-6-25-nov5-2026",
+        "date": "2026-11-05",
+        "title": "Banxico unexpectedly cuts policy rate 25bp to 6.25% on a split 3-2 vote"
+      },
+      "sentence": "Banxico unexpectedly cuts policy rate 25bp to 6.25% on a split 3-2 vote"
+    },
+    {
+      "tracker": "us-measles-resurgence",
+      "kpiId": "kpi-2026-national-cases",
+      "label": "2026 confirmed measles cases (US)",
+      "value": "6,943",
+      "kpiLastUpdated": "2026-12-06",
+      "kind": "count",
+      "kpiFigures": [
+        "6,943"
+      ],
+      "eventFigures": [
+        "7,800 confirmed cases"
+      ],
+      "event": {
+        "id": "cdc-adopts-state-measles-death-definition-dec-2026",
+        "date": "2026-12-11",
+        "title": "CDC adopts state-style definition; measles death count rises to 17, matching states"
+      },
+      "sentence": "The count moved from 13 to 17 deaths on Dec 11, with more than 7,800 confirmed cases in the current epidemic."
+    }
+  ]
+}

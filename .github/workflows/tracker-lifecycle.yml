@@ -83,8 +83,12 @@ jobs:
         # #315 and #316 before anyone checked.
         run: npx tsx scripts/build-scout-coverage.ts
 
+      # continue-on-error: the action fails a session that finished but used
+      # more turns than --max-turns, and drops its structured_output; the
+      # hand-off below recovers the report from the execution file (#642).
       - name: Scout for new tracker candidates
         id: scout
+        continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -165,15 +169,18 @@ jobs:
       - name: Hand the candidates to the story queue
         env:
           # claude-code-action exposes no `outputs.result`; with --json-schema
-          # the validated reply is `outputs.structured_output`.
+          # the validated reply is `outputs.structured_output`, and the
+          # execution file holds it when the action dropped it.
           STRUCTURED_OUTPUT: ${{ steps.scout.outputs.structured_output }}
+          EXECUTION_FILE: ${{ steps.scout.outputs.execution_file }}
         run: |
           mkdir -p /tmp/scout
-          if [ -z "$STRUCTURED_OUTPUT" ]; then
+          npx tsx scripts/ci/structured-output.ts --out /tmp/scout/scout-output.json --label Scout
+          if [ ! -s /tmp/scout/scout-output.json ]; then
+            rm -f /tmp/scout/scout-output.json
             echo "::warning::Scout returned no structured output: nothing reaches the story queue this week"
             exit 0
           fi
-          printf '%s' "$STRUCTURED_OUTPUT" > /tmp/scout/scout-output.json
           COUNT=$(node -e "const o=JSON.parse(require('fs').readFileSync('/tmp/scout/scout-output.json','utf8')); console.log((Array.isArray(o)?o:o.candidates||[]).length)")
           echo "Scout returned ${COUNT} candidate(s) for the story queue" | tee -a "$GITHUB_STEP_SUMMARY"
 

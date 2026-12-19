@@ -1,8 +1,9 @@
 import { memo, useRef, useEffect } from 'react';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { relativeTime } from '../../../lib/event-utils';
-import { t, type Locale } from '../../../i18n/translations';
+import { t, trackerHref, type Locale } from '../../../i18n/translations';
 import { describeFactors } from '../../../lib/activity-index';
+import { isNewTabClick } from '../../../lib/link-click';
 
 interface Props {
   tracker: TrackerCardData;
@@ -26,7 +27,7 @@ export default memo(function FeedRow({
   isCompared,
   isLive,
   isDimmed,
-  basePath: _basePath,
+  basePath,
   locale,
   onSelect,
   onHover,
@@ -47,12 +48,17 @@ export default memo(function FeedRow({
   // The row is not itself a button: it holds the follow/compare buttons, and
   // a role="button" with buttons inside is a nested-interactive violation
   // (134 on the homepage, audit A4) that screen readers flatten into one
-  // control. The open action is a real <button> beside them; mouse clicks
-  // anywhere else on the row still open it, as before.
+  // control. The open control is a real link to the dashboard beside them
+  // (audit 2026-12-19: the homepage linked to no tracker, so Google found no
+  // internal links and readers could not open one in a new tab). A plain
+  // click or Enter still selects the tracker on the globe; a middle click,
+  // Ctrl/Cmd-click or "open in new tab" follows the link. Mouse clicks
+  // anywhere else on the row still select, as before.
   const select = (shiftKey: boolean) => {
     if (shiftKey) onToggleCompare(tracker.slug);
     else onSelect(tracker.slug);
   };
+  const href = trackerHref(basePath, tracker.slug, locale);
 
   return (
     <div
@@ -66,11 +72,16 @@ export default memo(function FeedRow({
       onMouseLeave={() => onHover(null)}
       title={tracker.shortName}
     >
-      <button
-        type="button"
+      <a
+        href={href}
         className="cc-feed-open"
         data-testid="feed-row-open"
-        onClick={(e) => { e.stopPropagation(); select(e.shiftKey); }}
+        onClick={(e) => {
+          e.stopPropagation();
+          if (isNewTabClick(e)) return;
+          e.preventDefault();
+          select(e.shiftKey);
+        }}
       >
         <span className="cc-feed-icon" aria-hidden="true">{tracker.icon ?? ''}</span>
         <span className="cc-feed-body">
@@ -80,7 +91,7 @@ export default memo(function FeedRow({
           </span>
           {headline && <span className="cc-feed-headline">{headline}</span>}
         </span>
-      </button>
+      </a>
       <div className="cc-feed-right">
         <span className="cc-feed-time" suppressHydrationWarning>
           {relativeTime(tracker.lastUpdated, locale)}

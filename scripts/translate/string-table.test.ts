@@ -4,14 +4,13 @@ import {
   checkResponse,
   chunkInputText,
   collectStrings,
-  DIGEST_HEAD,
   emptyMemory,
-  fileTier,
   isIdentityString,
   lookup,
   materialise,
   pairStrings,
   parseMemory,
+  partRejectReason,
   rejectReason,
   remember,
   serializeMemory,
@@ -66,16 +65,18 @@ describe('isIdentityString', () => {
 });
 
 describe('buildStringTable: order', () => {
-  const tracker = (slug: string, newest: string, old: string) => [
+  const tracker = (slug: string, newest: string, month: string, old: string) => [
     file(slug, `events/${old}.json`, [{ id: `${slug}-o`, title: `${slug} old event`, detail: `${slug} old detail` }]),
     file(slug, 'timeline.json', [{ era: `${slug} era`, events: [] }]),
     file(slug, 'kpis.json', [{ id: 'k', label: `${slug} label`, value: '1' }]),
+    file(slug, `events/${month}.json`, [{ id: `${slug}-m`, title: `${slug} month event` }]),
     file(slug, `events/${newest}.json`, [{ id: `${slug}-n`, title: `${slug} new event`, detail: `${slug} new detail` }]),
+    file(slug, 'digests.json', [{ date: newest, title: `${slug} digest`, summary: `${slug} summary` }]),
     file(slug, 'meta.json', { heroHeadline: `${slug} headline`, lastUpdated: '2026-12-14T00:00:00Z' }),
   ];
 
-  it('is tier-major across trackers, most visible tracker first within a tier', () => {
-    const t = table([...tracker('quiet', '2026-12-10', '2024-01-01'), ...tracker('busy', '2026-12-13', '2025-01-01')], ['busy', 'quiet']);
+  it('is tier-major across trackers: front, events of 7 days, digests of 14, then the backlog', () => {
+    const t = table([...tracker('quiet', '2026-12-10', '2026-11-25', '2024-01-01'), ...tracker('busy', '2026-12-13', '2026-11-30', '2025-01-01')], ['busy', 'quiet']);
     expect(texts(t.chunks.flat())).toEqual([
       'busy headline',
       'quiet headline',
@@ -85,14 +86,35 @@ describe('buildStringTable: order', () => {
       'busy new detail',
       'quiet new event',
       'quiet new detail',
+      'busy digest',
+      'busy summary',
+      'quiet digest',
+      'quiet summary',
+      // Backlog: partitions of the last 30 days first, then timeline, then older partitions.
+      'busy month event',
+      'quiet month event',
       'busy era',
       'quiet era',
-      // Partitions older than RECENT_EVENT_DAYS come last.
       'busy old event',
       'busy old detail',
       'quiet old event',
       'quiet old detail',
     ]);
+    expect(t.chunks.flat().slice(0, 4).every((i) => i.tier === TIERS.front)).toBe(true);
+    expect(t.chunks.flat()[0].src).toBe('busy/meta.json');
+  });
+
+  it('puts every missing meta first, then stale metas, then missing kpis, then stale kpis', () => {
+    const t = table(
+      [
+        { ...file('a', 'kpis.json', [{ id: 'k', label: 'A label' }]), missing: false },
+        { ...file('a', 'meta.json', { heroHeadline: 'A headline' }), missing: false },
+        { ...file('z', 'kpis.json', [{ id: 'k', label: 'Z label' }]), missing: true },
+        { ...file('z', 'meta.json', { heroHeadline: 'Z headline' }), missing: true },
+      ],
+      ['a', 'z'],
+    );
+    expect(texts(t.chunks.flat())).toEqual(['Z headline', 'A headline', 'Z label', 'A label']);
   });
 
   it('puts newer partitions first within a tracker', () => {
@@ -107,20 +129,16 @@ describe('buildStringTable: order', () => {
     expect(texts(t.chunks.flat())).toEqual(['Twelfth of December', 'Fifth of December', 'First of December']);
   });
 
-  it('translates the newest digests early and leaves the rest of the log for the tail', () => {
-    const digests = Array.from({ length: DIGEST_HEAD + 2 }, (_, i) => ({ date: `2026-12-${String(14 - i).padStart(2, '0')}`, title: `Digest ${i}`, summary: `Summary ${i}` }));
+  it('translates digests of the last 14 days early and leaves older entries for the backlog', () => {
+    // NOW is 2026-12-14 12:00: entries 0..13 are within 14 days, 14..16 are not.
+    const digests = Array.from({ length: 17 }, (_, i) => ({ date: new Date(NOW - i * 86_400_000).toISOString().slice(0, 10), title: `Digest ${i}`, summary: `Summary ${i}` }));
     const t = table([file('a', 'digests.json', digests), file('a', 'timeline.json', [{ era: 'An era', events: [] }])], ['a']);
     const order = texts(t.chunks.flat());
-    expect(order.indexOf(`Digest ${DIGEST_HEAD - 1}`)).toBeLessThan(order.indexOf('An era'));
-    expect(order.indexOf(`Digest ${DIGEST_HEAD}`)).toBeGreaterThan(order.indexOf('An era'));
-    expect(t.stats.byTier[TIERS.tail].distinct).toBe(4);
-  });
-
-  it('fileTier orders the files the brief names', () => {
-    const tiers = ['meta.json', 'kpis.json', 'digests.json', 'events/2026-12-01.json', 'timeline.json', 'claims.json', 'political.json', 'econ.json', 'events/2025-06-01.json'].map(
-      (f) => fileTier(f, NOW).tier,
-    );
-    expect(tiers).toEqual([0, 1, 2, 3, 4, 5, 5, 6, 7]);
+    expect(order.indexOf('Digest 13')).toBeLessThan(order.indexOf('An era'));
+    expect(order.indexOf('Digest 14')).toBeGreaterThan(order.indexOf('An era'));
+    expect(t.stats.byTier[TIERS.recentDigests].distinct).toBe(28);
+    expect(t.stats.byTier[TIERS.backlog].distinct).toBe(7);
+    expect(t.stats.queuedByTier[TIERS.recentDigests].distinct).toBe(28);
   });
 });
 
@@ -224,6 +242,30 @@ describe('rejectReason / checkResponse', () => {
     expect(checkResponse(chunk, { s3: '1.300 muertos' }, 'es').digitWarnings).toEqual(['s3']);
     // Not an object: everything stays pending.
     expect(checkResponse(chunk, ['Muertes'], 'es').missing).toHaveLength(4);
+  });
+
+  it('accepts a part of a split string that comes back unchanged because it is only names (#footerNote)', () => {
+    const names = 'Informador, López-Dóriga Digital, Nación321, Serpientes y Escaleras, Reforma, PorEsto, UnoTV, Revista Punto de Vista';
+    // The check the whole string gets refuses it on its own …
+    expect(rejectReason(names, names, 'es')).toBe('identical to the English');
+    // … a part may come back unchanged, unless it reads as English.
+    expect(partRejectReason(names, names, 'es')).toBeNull();
+    const prose = 'The army said that it had withdrawn from the city after the talks';
+    expect(partRejectReason(prose, prose, 'es')).toBe('reads as English');
+
+    const head = 'Data sourced from the official gazette of the federation and the national statistics institute, and from these outlets: ';
+    const footer = head.repeat(10) + names.repeat(12);
+    const t = table([file('a', 'meta.json', { footerNote: footer })], ['a']);
+    const item = t.chunks[0][0];
+    expect(item.parts!.length).toBeGreaterThan(1);
+    const reply: Record<string, string> = {};
+    for (const p of item.parts!) reply[p.id] = p.text.startsWith('Data sourced') ? p.text.replaceAll('Data sourced from the official gazette of the federation and the national statistics institute, and from these outlets:', 'Datos del diario oficial de la federación y del instituto nacional de estadística, y de estos medios:') : p.text;
+    const r = checkResponse([item], reply, 'es');
+    expect(r.rejected).toEqual([]);
+    expect(r.accepted).toHaveLength(1);
+    // Every part copied: the whole is identical to the English and refused.
+    const copied = Object.fromEntries(item.parts!.map((p) => [p.id, p.text]));
+    expect(checkResponse([item], copied, 'es').accepted).toEqual([]);
   });
 
   it('remember() counts only new or changed entries', () => {

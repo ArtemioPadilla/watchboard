@@ -7,7 +7,11 @@
  * 1. Data refresh — purge stale JSON caches, refetch current page data
  * 2. App update check — detect new service worker, prompt reload
  * 3. Pull-to-refresh gesture — custom implementation for standalone PWA
- * 4. Refresh button — always-available UI control in the header
+ * 4. Refresh button — in the installed app only (standalone display mode).
+ *    In a browser tab it duplicated the browser's own reload and, as a
+ *    floating button, covered content bottom-right on every static page
+ *    while ignoring clicks for 5 s without a word (rage-click candidate,
+ *    audit 2026-12-19). During the cooldown it now says so.
  *
  * Usage: import and call initPwaRefresh() from BaseLayout.astro
  */
@@ -37,15 +41,44 @@ let pullStartY = 0;
 let pullCurrentY = 0;
 let isPulling = false;
 
+// ─── Pure helpers (tested) ───────────────────────────────────────────────────
+
+/** Running as the installed app: the only place the refresh button shows. */
+export function isStandaloneDisplay(env: { displayModeStandalone: boolean; iosStandalone?: boolean }): boolean {
+  return env.displayModeStandalone || env.iosStandalone === true;
+}
+
+/** Where the refresh button goes: nowhere in a browser tab. */
+export function refreshButtonPlacement(env: { standalone: boolean; hasNav: boolean }): 'nav' | 'floating' | 'none' {
+  if (!env.standalone) return 'none';
+  return env.hasNav ? 'nav' : 'floating';
+}
+
+/** Whole seconds left before another refresh is allowed; 0 when allowed. */
+export function cooldownSecondsLeft(now: number, last: number, cooldownMs = REFRESH_COOLDOWN_MS): number {
+  const left = cooldownMs - (now - last);
+  return left > 0 ? Math.ceil(left / 1000) : 0;
+}
+
+function currentlyStandalone(): boolean {
+  return isStandaloneDisplay({
+    displayModeStandalone: window.matchMedia('(display-mode: standalone)').matches,
+    iosStandalone: (navigator as any).standalone === true,
+  });
+}
+
 // ─── Data Refresh ────────────────────────────────────────────────────────────
+
+type RefreshOutcome = 'started' | 'busy' | 'cooldown';
 
 /**
  * Purge all cached JSON data and reload the current page.
  * This forces fresh data from the server on next navigation.
+ * Returns why nothing happened, so the caller can say so.
  */
-async function refreshData(): Promise<void> {
-  if (isRefreshing) return;
-  if (Date.now() - lastRefreshTime < REFRESH_COOLDOWN_MS) return;
+async function refreshData(): Promise<RefreshOutcome> {
+  if (isRefreshing) return 'busy';
+  if (cooldownSecondsLeft(Date.now(), lastRefreshTime) > 0) return 'cooldown';
 
   isRefreshing = true;
   lastRefreshTime = Date.now();
@@ -74,6 +107,7 @@ async function refreshData(): Promise<void> {
     hideRefreshIndicator();
     isRefreshing = false;
   }
+  return 'started';
 }
 
 // ─── App Update Detection ────────────────────────────────────────────────────
@@ -125,11 +159,7 @@ function setupPullToRefresh(opts: RefreshOptions): void {
   const threshold = opts.pullThreshold || 80;
 
   // Only enable on touch devices in standalone mode
-  const isStandalone =
-    window.matchMedia('(display-mode: standalone)').matches ||
-    (navigator as any).standalone === true;
-
-  if (!isStandalone && opts.pullToRefresh !== true) return;
+  if (!currentlyStandalone() && opts.pullToRefresh !== true) return;
 
   // Create the pull indicator element
   const indicator = document.createElement('div');
@@ -196,8 +226,10 @@ function setupPullToRefresh(opts: RefreshOptions): void {
  * Tapping it clears caches and reloads.
  */
 function injectRefreshButton(): void {
-  // Find the header or create a floating button
+  // Find the header or create a floating button — in the installed app only.
   const existingNav = document.querySelector('.cc-nav-actions, .header-actions, header nav');
+  const placement = refreshButtonPlacement({ standalone: currentlyStandalone(), hasNav: !!existingNav });
+  if (placement === 'none') return;
 
   const btn = document.createElement('button');
   btn.className = 'wb-refresh-btn';
@@ -212,10 +244,30 @@ function injectRefreshButton(): void {
   btn.addEventListener('click', (e) => {
     e.preventDefault();
     btn.classList.add('wb-refresh-spinning');
-    refreshData();
+    void refreshData().then((outcome) => {
+      if (outcome !== 'cooldown') return;
+      // Say why nothing happened instead of ignoring the tap.
+      btn.classList.remove('wb-refresh-spinning');
+      const secs = cooldownSecondsLeft(Date.now(), lastRefreshTime);
+      const msg = `Just refreshed. Try again in ${secs} s.`;
+      btn.setAttribute('title', msg);
+      btn.setAttribute('aria-label', msg);
+      btn.classList.add('wb-refresh-cooling');
+      const toast = document.createElement('div');
+      toast.className = 'wb-refresh-toast';
+      toast.setAttribute('role', 'status');
+      toast.textContent = msg;
+      document.body.appendChild(toast);
+      window.setTimeout(() => toast.remove(), 2500);
+      window.setTimeout(() => {
+        btn.classList.remove('wb-refresh-cooling');
+        btn.setAttribute('title', 'Refresh data');
+        btn.setAttribute('aria-label', 'Refresh data');
+      }, secs * 1000);
+    });
   });
 
-  if (existingNav) {
+  if (placement === 'nav' && existingNav) {
     existingNav.prepend(btn);
   } else {
     // Floating button (bottom-right)
@@ -295,6 +347,22 @@ function injectStyles(): void {
     }
     .wb-refresh-btn:active {
       transform: scale(0.92);
+    }
+    .wb-refresh-cooling {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .wb-refresh-toast {
+      position: fixed;
+      right: 16px;
+      bottom: 132px;
+      z-index: 10001;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--bg-card, #181b23);
+      border: 1px solid var(--border, #2a2d3a);
+      color: var(--text-primary, #e8e9ed);
+      font: 12px/1.3 'DM Sans', system-ui, sans-serif;
     }
     .wb-refresh-spinning svg {
       animation: wb-spin 0.8s linear infinite;
