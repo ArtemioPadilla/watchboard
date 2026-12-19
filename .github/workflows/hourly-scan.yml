@@ -286,7 +286,8 @@ jobs:
       # token (security audit round 2, N1).
       - name: Snapshot before the agent
         id: confine_triage
-        if: steps.poll.outputs.has_candidates == 'true' && steps.decider-prefilter.outputs.remaining != '0'
+        # Same gate as the triage below (format(): see there).
+        if: steps.poll.outputs.has_candidates == 'true' && format('{0}', steps.decider-prefilter.outputs.remaining) != '0'
         run: npx --yes tsx@4 scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-triage.json"
 
       - name: AI triage
