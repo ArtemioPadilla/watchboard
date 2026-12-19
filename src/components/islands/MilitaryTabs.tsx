@@ -71,6 +71,12 @@ interface Props {
   retaliationData: StrikeItem[];
   assetsData: Asset[];
   tabs?: { id: string; label: string }[];
+  /**
+   * `lang` for each list, and for the tab labels (tracker.json text, English):
+   * set by the dashboard on a localized page when the file was served in
+   * English (fallback-lang.ts). Absent = the page language.
+   */
+  langs?: { strikes?: string; retaliation?: string; assets?: string; tabs?: string };
 }
 
 export default function MilitaryTabs(props: Props) {
@@ -81,7 +87,7 @@ export default function MilitaryTabs(props: Props) {
   );
 }
 
-function MilitaryTabsInner({ strikeTargets, retaliationData, assetsData, tabs }: Props) {
+function MilitaryTabsInner({ strikeTargets, retaliationData, assetsData, tabs, langs = {} }: Props) {
   const milTabs = tabs ?? MIL_TABS;
   const locale = useLocale();
   const [activeTab, setActiveTab] = useState('strikes');
@@ -91,8 +97,8 @@ function MilitaryTabsInner({ strikeTargets, retaliationData, assetsData, tabs }:
     [strikeTargets, retaliationData],
   );
 
-  const renderStrikeList = (items: StrikeItem[]) => (
-    <ul className="strike-list">
+  const renderStrikeList = (items: StrikeItem[], lang?: string) => (
+    <ul className="strike-list" lang={lang}>
       {items.map((s, i) => (
         <li key={i} className="strike-item">
           <div className={`strike-icon ${s.icon}`}>{strikeIcon(s.icon)}</div>
@@ -126,6 +132,7 @@ function MilitaryTabsInner({ strikeTargets, retaliationData, assetsData, tabs }:
             aria-selected={activeTab === t.id}
             aria-controls={`tabpanel-${t.id}`}
             id={`tab-${t.id}`}
+            lang={langs.tabs}
             className={`tab-btn ${activeTab === t.id ? 'active' : ''}`}
             onClick={() => {
               trackEvent('military_tab_switched', { tab_id: t.id });
@@ -137,10 +144,10 @@ function MilitaryTabsInner({ strikeTargets, retaliationData, assetsData, tabs }:
         ))}
       </div>
       <div role="tabpanel" id={`tabpanel-${activeTab}`} aria-labelledby={`tab-${activeTab}`}>
-        {activeTab === 'strikes' && renderStrikeList(strikeTargets)}
-        {activeTab === 'retaliation' && renderStrikeList(retaliationData)}
+        {activeTab === 'strikes' && renderStrikeList(strikeTargets, langs.strikes)}
+        {activeTab === 'retaliation' && renderStrikeList(retaliationData, langs.retaliation)}
         {activeTab === 'assets' && (
-          <div className="asset-grid">
+          <div className="asset-grid" lang={langs.assets}>
             {assetsData.map((a, i) => (
               <div key={i} className="asset-card">
                 <div className="asset-type">{a.type}</div>

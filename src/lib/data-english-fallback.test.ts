@@ -24,6 +24,7 @@ describe('englishFallback (real data)', () => {
     let translatedDiffering = 0;
     let unlisted = 0;
     let translatedMeta = 0;
+    let sectionsListed = 0;
     for (const t of loadAllTrackers().filter((c) => c.status !== 'draft' && !c.aggregate)) {
       let en;
       try {
@@ -54,10 +55,19 @@ describe('englishFallback (real data)', () => {
         if (fb.meta && JSON.stringify(loc.meta) !== JSON.stringify(en.meta)) problems.push(`${t.slug} ${locale}: meta listed English but differs`);
         if (!fb.meta && loc.meta.heroHeadline !== en.meta.heroHeadline) translatedMeta++;
         if (fb.kpis && JSON.stringify(loc.kpis) !== JSON.stringify(en.kpis)) problems.push(`${t.slug} ${locale}: kpis listed English but differ`);
+        // Whole-file sections (audit round 2, #3): a section listed English is the English data.
+        const fields = { casualties: 'casualties', econ: 'econ', claims: 'claims', political: 'political', strikeTargets: 'strikeTargets', retaliation: 'retaliationData', assets: 'assetsData' } as const;
+        for (const [section, field] of Object.entries(fields) as [keyof typeof fields, (typeof fields)[keyof typeof fields]][]) {
+          if (fb.sections?.[section]) {
+            sectionsListed++;
+            if (JSON.stringify(loc[field]) !== JSON.stringify(en[field])) problems.push(`${t.slug} ${locale}: ${section} listed English but differs`);
+          }
+        }
       }
     }
     console.log(`listed English: ${listed}; unlisted: ${unlisted}; translated events: ${translatedDiffering}; translated headlines: ${translatedMeta}`);
     expect(problems).toEqual([]);
     expect(listed).toBeGreaterThan(0);
+    expect(sectionsListed).toBeGreaterThan(0);
   }, 300_000);
 });

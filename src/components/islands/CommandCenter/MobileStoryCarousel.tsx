@@ -13,6 +13,7 @@ import type { Interests } from '../../../lib/interests';
 import MotionToggle from '../shared/MotionToggle';
 import { useMotionPreference } from '../shared/useMotionPreference';
 import { isNewTabClick } from '../../../lib/link-click';
+import { fallbackLang, localizedHeadline } from '../../../lib/fallback-lang';
 
 // ── Types ──
 
@@ -333,12 +334,17 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
         {/* Content — expanded when paused; per-slide text for slides 1+ */}
         {(() => {
           const currentSlideImage = tracker.eventImages?.[story.slideIndex];
-          const displayHeadline = (story.slideIndex > 0 && currentSlideImage?.eventTitle) ? currentSlideImage.eventTitle : tracker.headline;
+          // Slides 1+ show an event's English title; slide 0 the hero headline,
+          // Spanish on /es/ when served. English is marked (fallback-lang.ts).
+          const eventSlide = story.slideIndex > 0 && !!currentSlideImage?.eventTitle;
+          const hero = localizedHeadline(locale, tracker.headline, tracker.headlineEs);
+          const displayHeadline = eventSlide ? currentSlideImage!.eventTitle : hero.text;
+          const headlineLang = eventSlide ? fallbackLang(locale, true) : hero.lang;
           const displayBriefing = (story.slideIndex > 0 && currentSlideImage?.eventDetail) ? currentSlideImage.eventDetail : (tracker.digestSummary ?? tracker.description);
           return (
             <>
               <div className="story-content">
-                {displayHeadline && <p className={`story-headline ${story.paused ? 'story-headline-expanded' : ''}`}>{displayHeadline}</p>}
+                {displayHeadline && <p className={`story-headline ${story.paused ? 'story-headline-expanded' : ''}`} lang={headlineLang}>{displayHeadline}</p>}
               </div>
               {displayBriefing && (
                 <div className={`story-briefing ${story.paused ? 'story-briefing-expanded' : ''}`}>
@@ -351,7 +357,8 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
                       </span>
                     )}
                   </div>
-                  <p className="story-briefing-text">
+                  {/* Digest summaries, event details and descriptions are English data. */}
+                  <p className="story-briefing-text" lang={fallbackLang(locale, true)}>
                     {displayBriefing}
                   </p>
                 </div>

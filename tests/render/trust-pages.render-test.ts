@@ -90,6 +90,9 @@ describe('Footer', () => {
     const html = await render(Footer, '/es/iran-conflict/', { meta, trackerSlug: 'iran-conflict' });
     expect(html).toContain('href="/es/methodology/"');
     expect(html).toContain('href="/es/corrections/"');
+    // The update time in the page's format, not the raw ISO string (round 2, #10).
+    expect(html).toContain('<time datetime="2026-12-08T00:00:00Z">8 dic 2026, 00:00 UTC</time>');
+    expect(await render(Footer, '/iran-conflict/', { meta, trackerSlug: 'iran-conflict' })).toContain('>Dec 8, 2026, 00:00 UTC</time>');
   });
 });
 
@@ -107,6 +110,8 @@ describe('ProvenanceBadge', () => {
     const html = await render(ProvenanceBadge, '/es/iran-conflict/', { provenance: ai, locale: 'es' });
     expect(text(html)).toContain('Resumen generado con IA a partir de fuentes citadas · Metodología');
     expect(html).toContain('href="/es/methodology/"');
+    // The month in Spanish, not "6 Sep" (audit round 2, #10).
+    expect(text(html)).toContain('IA · Claude · 6 sept');
   });
 
   it('labels text with no provenance record as AI too, and editorial text not at all', async () => {

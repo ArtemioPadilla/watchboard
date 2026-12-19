@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 import {
   t, tf, format, getPreferredLocale, getSuggestedLocale, getLocaleFromUrl, DEFAULT_LOCALE,
   localeFromPathname, localizedPath, localePrefix, trackerHref, navLabel, domainLabel, formatShortDate,
-  TRANSLATION_KEYS, type Locale, type TranslationKey,
+  TRANSLATION_KEYS, formatDayMonth, formatUtcDateTime, type Locale, type TranslationKey,
 } from './translations';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -324,6 +324,19 @@ describe('Spanish UI strings', () => {
     expect(bad).toEqual([]);
   });
 
+  it('says "tracker" in the data-es swaps of the pages too (audit round 2, #10)', async () => {
+    const { statSync } = await import('node:fs');
+    const walk = (dir: string): string[] => readdirSync(dir).flatMap((f) => {
+      const p = join(dir, f);
+      return statSync(p).isDirectory() ? walk(p) : /\.(astro|tsx)$/.test(f) ? [p] : [];
+    });
+    const bad = walk(join(ROOT, 'src')).flatMap((file) =>
+      [...readFileSync(file, 'utf8').matchAll(/data-es=(\{[^}]*\}|"[^"]*")/g)]
+        .filter((m) => /rastreador/i.test(m[1]))
+        .map((m) => `${file}: ${m[1].slice(0, 80)}`));
+    expect(bad).toEqual([]);
+  });
+
   it('has none of the calques the audit flagged', () => {
     const bad = values().filter(v => /Scroll para zoom|eventos curados|construir el dossier|^Cicla /.test(v));
     expect(bad).toEqual([]);
@@ -414,5 +427,21 @@ describe('getSuggestedLocale', () => {
     vi.stubGlobal('navigator', { language: 'en-US' });
 
     expect(getSuggestedLocale()).toBe('en');
+  });
+});
+
+describe('formatDayMonth / formatUtcDateTime (audit round 2, #10)', () => {
+  it('names the month in the page language, by the UTC day', () => {
+    expect(formatDayMonth('2026-12-07T23:30:00Z', 'en')).toBe('7 Dec');
+    expect(formatDayMonth('2026-12-07T23:30:00Z', 'es')).toBe('7 dic');
+    expect(formatDayMonth('2026-09-06T00:10:00Z', 'pt')).toBe('6 set');
+    expect(formatDayMonth('nope', 'es')).toBeUndefined();
+    expect(formatDayMonth(undefined, 'es')).toBeUndefined();
+  });
+  it('formats the footer timestamp per locale, never the raw ISO string', () => {
+    expect(formatUtcDateTime('2026-12-15T14:19:44.569Z', 'en')).toBe('Dec 15, 2026, 14:19 UTC');
+    expect(formatUtcDateTime('2026-12-15T14:19:44.569Z', 'es')).toBe('15 dic 2026, 14:19 UTC');
+    expect(formatUtcDateTime('2026-12-15', 'es')).toBe('15 dic 2026, 00:00 UTC');
+    expect(formatUtcDateTime('garbage', 'es')).toBe('garbage');
   });
 });

@@ -9,6 +9,8 @@ import {
 } from '../../../lib/tracker-directory-utils';
 import { t, trackerHref, SUPPORTED_LOCALES, type Locale } from '../../../i18n/translations';
 import { isNewTabClick } from '../../../lib/link-click';
+import { localizedHeadline } from '../../../lib/fallback-lang';
+import { takeOpenLinkFocus } from './keyboard-open';
 import ViewModeToggle from './ViewModeToggle';
 import type { ViewMode } from './ViewModeToggle';
 import GeoAccordion from './GeoAccordion';
@@ -103,6 +105,13 @@ const TrackerRow = memo(function TrackerRow({
   const freshness = computeFreshness(tracker.lastUpdated);
   const href = trackerHref(basePath, tracker.slug, locale);
   const rowRef = useRef<HTMLDivElement>(null);
+  const openLinkRef = useRef<HTMLAnchorElement>(null);
+
+  // Selected from the keyboard (Enter on the feed row's link, which this card
+  // replaced): focus "Open dashboard", so the next Enter navigates (round 2, #7).
+  useEffect(() => {
+    if (isActive && takeOpenLinkFocus(tracker.slug)) openLinkRef.current?.focus();
+  }, [isActive, tracker.slug]);
 
   // Expanded-row thumbnail fallback: event media → OSM tile → hidden.
   const [mediaThumbFailed, setMediaThumbFailed] = useState(false);
@@ -129,7 +138,7 @@ const TrackerRow = memo(function TrackerRow({
   // detail is fetched-on-expand; results prime the shared cache so other
   // surfaces (broadcast lower-third, mobile carousel) have it ready.
   void detail;
-  const rawHeadline = locale === 'es' && tracker.headlineEs ? tracker.headlineEs : tracker.headline;
+  const { text: rawHeadline, lang: headlineLang } = localizedHeadline(locale, tracker.headline, tracker.headlineEs);
   const truncatedHeadline = rawHeadline
     ? rawHeadline.length > 120
       ? rawHeadline.slice(0, 120) + '…'
@@ -167,7 +176,7 @@ const TrackerRow = memo(function TrackerRow({
         {truncatedHeadline && (
           <div style={{ ...S.headline, borderLeftColor: `${color}50` }}>
             <span style={{ color, fontWeight: 700, flexShrink: 0 }}>›</span>
-            <span>{truncatedHeadline}</span>
+            <span lang={headlineLang}>{truncatedHeadline}</span>
           </div>
         )}
 
@@ -227,6 +236,7 @@ const TrackerRow = memo(function TrackerRow({
             </span>
           </div>
           <a
+            ref={openLinkRef}
             href={href}
             className="cc-open-link"
             style={S.openLink}

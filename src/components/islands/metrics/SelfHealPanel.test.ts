@@ -144,5 +144,8 @@ describe('SelfHealPanel', () => {
     expect(html).toContain('70 / 83');
     expect(html).toMatch(/<th scope="col"[^>]*>Time to detect<\/th>/);
     expect(html).toContain('<caption class="sr-only">');
+    // The file changes only with the state: its time is the last change, not the last run (round 2, #6).
+    expect(html).toContain('Last state change 2026-12-19 17:47 UTC');
+    expect(html).not.toContain('Updated 2026-12-19');
   });
 });

@@ -127,7 +127,10 @@ export function homepageTracker(t: TrackerConfig, locale: Locale, now = Date.now
   // render the translated string on first paint.
   if (locale === 'es') {
     try {
-      headlineEs = plainHeadline(loadTrackerData(t.slug, t.eraLabel, 'es').meta.heroHeadline);
+      // Only a served translation: a meta that fell back to English is not a
+      // Spanish headline, and marking it so would hide its lang="en".
+      const es = loadTrackerData(t.slug, t.eraLabel, 'es');
+      if (!es.englishFallback?.meta) headlineEs = plainHeadline(es.meta.heroHeadline);
     } catch {
       // No Spanish data — fall back to English headline.
     }
@@ -180,6 +183,8 @@ export interface HomepageTickerItem {
   slug: string;
   shortName: string;
   headline?: string;
+  /** /es/ only, when the Spanish meta is served (see headlineEs above). */
+  headlineEs?: string;
   icon?: string;
   color?: string;
   isBreaking?: boolean;
@@ -205,7 +210,7 @@ export function homepagePayload(trackers: readonly TrackerConfig[], locale: Loca
       return (b.recentEventCount || 0) - (a.recentEventCount || 0);
     })
     .slice(0, 12)
-    .map((t) => ({ slug: t.slug, shortName: t.shortName, headline: t.headline, icon: t.icon, color: t.color, isBreaking: t.isBreaking }));
+    .map((t) => ({ slug: t.slug, shortName: t.shortName, headline: t.headline, ...(t.headlineEs ? { headlineEs: t.headlineEs } : {}), icon: t.icon, color: t.color, isBreaking: t.isBreaking }));
 
   return {
     trackers: serializedTrackers,

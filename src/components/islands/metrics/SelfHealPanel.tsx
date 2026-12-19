@@ -425,7 +425,11 @@ export function SelfHealPanel({
   data, hero, kpi, now = new Date(),
 }: { data: SelfHealFileLite | null; hero: HeroFreshnessLite | null; kpi: KpiContradictionsLite | null; now?: Date }) {
   const subtitle = data
-    ? `Watchdog record (self-heal.yml, hourly). Updated ${utc(data.updatedAt)}${isStale(data.updatedAt, now, STALE_AFTER_H) ? ' — stale: the watchdog has not written for over 6 h' : ''}.`
+    // The file is committed only when the watchdog's state changes
+    // (self-heal.yml, push-state.sh), so `updatedAt` is the last change, not
+    // the last run: "Updated 18:49" read as three hours stale while the
+    // hourly run at 21:48 had passed (audit round 2, #6).
+    ? `Watchdog record (self-heal.yml, hourly). Last state change ${utc(data.updatedAt)}; the file is committed only when the state changes, so quiet hours leave this time as it is.`
     : 'No data yet — public/_metrics/self-heal.json is written by the Self-heal workflow once it has run.';
   return (
     <Panel testId="self-heal-panel" title="Self-heal" subtitle={subtitle}>

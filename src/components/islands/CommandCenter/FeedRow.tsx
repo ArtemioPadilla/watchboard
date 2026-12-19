@@ -4,6 +4,8 @@ import { relativeTime } from '../../../lib/event-utils';
 import { t, trackerHref, type Locale } from '../../../i18n/translations';
 import { describeFactors } from '../../../lib/activity-index';
 import { isNewTabClick } from '../../../lib/link-click';
+import { localizedHeadline } from '../../../lib/fallback-lang';
+import { isKeyboardClick, requestOpenLinkFocus } from './keyboard-open';
 
 interface Props {
   tracker: TrackerCardData;
@@ -43,7 +45,7 @@ export default memo(function FeedRow({
     }
   }, [isHovered]);
 
-  const headline = (locale === 'es' && tracker.headlineEs) ? tracker.headlineEs : tracker.headline;
+  const { text: headline, lang: headlineLang } = localizedHeadline(locale, tracker.headline, tracker.headlineEs);
 
   // The row is not itself a button: it holds the follow/compare buttons, and
   // a role="button" with buttons inside is a nested-interactive violation
@@ -80,6 +82,9 @@ export default memo(function FeedRow({
           e.stopPropagation();
           if (isNewTabClick(e)) return;
           e.preventDefault();
+          // Enter selects too; the expanded card then focuses its "Open
+          // dashboard" link, so a second Enter opens the tracker.
+          if (isKeyboardClick(e) && !e.shiftKey) requestOpenLinkFocus(tracker.slug);
           select(e.shiftKey);
         }}
       >
@@ -89,7 +94,7 @@ export default memo(function FeedRow({
             <span className="cc-feed-name">{tracker.shortName}</span>
             {isLive && <span className="cc-feed-live-dot" role="img" aria-label={t('cc.live', locale)} />}
           </span>
-          {headline && <span className="cc-feed-headline">{headline}</span>}
+          {headline && <span className="cc-feed-headline" lang={headlineLang}>{headline}</span>}
         </span>
       </a>
       <div className="cc-feed-right">

@@ -194,3 +194,25 @@ describe('eventPageMedia', () => {
     expect(eventPageMedia(undefined)).toEqual([]);
   });
 });
+
+describe('sizedThumbnail: audit round 2 (#5), checked against the live hosts 2026-12-19', () => {
+  it('asks Cowra Guardian (ACM) for ?w=N instead of the 3840 px original', () => {
+    expect(sizedThumbnail('https://images.cowraguardian.com.au/view/acePublic/alias/contentid/1t310ie66f1s2tfz06c/0/20260805_085711-jpg.webp?f=3%3A2&q=0.75&w=3840', 160))
+      .toBe('https://images.cowraguardian.com.au/view/acePublic/alias/contentid/1t310ie66f1s2tfz06c/0/20260805_085711-jpg.webp?f=3%3A2&q=0.75&w=160');
+  });
+  it('wraps raw NPR originals (5.75 MB at 3000×2000) in a dims3 resize', () => {
+    expect(sizedThumbnail('https://npr.brightspotcdn.com/ac/18/7b6db00a4ff88ec75308bc0c5961/ap26275704226813.jpg', 240))
+      .toBe('https://npr.brightspotcdn.com/dims3/default/strip/false/resize/240/quality/85/format/jpeg/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Fac%2F18%2F7b6db00a4ff88ec75308bc0c5961%2Fap26275704226813.jpg');
+    expect(sizedThumbnail('https://npr-brightspot.s3.amazonaws.com/96/42/f231853c4e508418a9afac2bdff3/gettyimages-2262286023.jpg', 240))
+      .toBe('https://npr.brightspotcdn.com/dims3/default/strip/false/resize/240/quality/85/format/jpeg/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2F96%2F42%2Ff231853c4e508418a9afac2bdff3%2Fgettyimages-2262286023.jpg');
+  });
+  it('rebuilds a dims4 URL over the npr-production bucket too', () => {
+    const dims4 = 'https://npr.brightspotcdn.com/dims4/default/a182551/2147483647/strip/true/crop/2250x1181+0+0/resize/1200x630!/quality/90/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fa2%2F7f%2F6d192fff444fa1ad57f7971464fe%2Fx.jpg';
+    expect(sizedThumbnail(dims4, 240))
+      .toBe('https://npr.brightspotcdn.com/dims3/default/strip/false/resize/240/quality/85/format/jpeg/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fa2%2F7f%2F6d192fff444fa1ad57f7971464fe%2Fx.jpg');
+  });
+  it('leaves other NPR paths alone', () => {
+    const page = 'https://npr.brightspotcdn.com/legacy/sites/kuow/files/a.jpg';
+    expect(sizedThumbnail(page, 240)).toBe(page);
+  });
+});

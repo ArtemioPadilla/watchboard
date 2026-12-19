@@ -4,6 +4,7 @@ import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { computeFreshness } from '../../../lib/tracker-directory-utils';
 import { computeCountryDensity } from '../../../lib/geo-utils';
 import { type Locale, SUPPORTED_LOCALES, getPreferredLocale, setPreferredLocale, t, tf, localizedPath, trackerHref } from '../../../i18n/translations';
+import { localizedHeadline } from '../../../lib/fallback-lang';
 import LocaleSuggestion from '../shared/LocaleSuggestion';
 import { deferImport } from '../../../lib/defer-load';
 // Defer Cesium parse+execute (~5s of CPU on mid-tier mobile) past LCP so the
@@ -110,6 +111,7 @@ interface BreakingTracker {
   slug: string;
   shortName: string;
   headline?: string;
+  headlineEs?: string;
   icon: string;
   color: string;
   isBreaking: boolean;
@@ -1084,9 +1086,10 @@ function CommandCenterInner({
                 >
                   <span style={{ marginRight: '0.35rem' }}>{bt.icon}</span>
                   <span style={{ color: bt.color, fontWeight: 600, marginRight: '0.35rem' }}>{bt.shortName}</span>
-                  {bt.headline && (
-                    <span style={styles.tickerHeadline}>{bt.headline}</span>
-                  )}
+                  {(() => {
+                    const h = localizedHeadline(locale, bt.headline, bt.headlineEs);
+                    return h.text ? <span style={styles.tickerHeadline} lang={h.lang}>{h.text}</span> : null;
+                  })()}
                   <span style={styles.tickerDivider}>|</span>
                 </a>
               ))}

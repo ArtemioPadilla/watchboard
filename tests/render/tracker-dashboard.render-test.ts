@@ -161,6 +161,8 @@ describe(`/${SLUG}/ in every locale`, () => {
       const hero = h1s.find((h) => h.includes('hero-kpi-tracker')) ?? '';
       expect(hero, locale).toContain(escapeHtml(name));
       expect(hero, locale).not.toContain('provenance-badge');
+      // The screen-reader ": " stays out of Pagefind result titles (round 2, #8).
+      expect(hero, locale).toContain('<span class="sr-only" data-pagefind-ignore>: </span>');
       // The badge is still on the page, next to the heading.
       expect(page, locale).toMatch(/<\/h1>\s*<a[^>]*class="provenance-badge/);
     }
@@ -268,6 +270,88 @@ describe('English fallback text on localized pages carries lang="en"', () => {
       const englishPayload = locale !== 'en' && !url.includes(`/api/data/${locale}/`);
       expect(props, locale).toContain(`"allEnglish":[0,${englishPayload}]`);
     }
+  });
+});
+
+// Audit round 2 (#3): most trackers translate only meta, KPIs, events and
+// digests, so the casualty table, economic grid, claims, political cards and
+// military lists of /es/iran-conflict/ were 134 visible English blocks with
+// no `lang`. Each whole-file section is marked when its file was served in
+// English, never when a translation was served.
+const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+const EN_WORDS = /\b(the|and|was|were|with|from|that|which|has|have|after|into|against|said|killed|announced)\b/gi;
+const ES_WORDS = /\b(el|los|las|del|que|con|una|por|para|fue|tras|según|también)\b/gi;
+
+/** Text nodes of ≥ 40 characters that read as English, with the nearest `lang` above them. */
+function englishBlocks(page: string): { text: string; lang: string | undefined }[] {
+  const out: { text: string; lang: string | undefined }[] = [];
+  const stack: { tag: string; lang: string | undefined }[] = [];
+  const body = page.slice(page.indexOf('<body'));
+  const re = /<!--[\s\S]*?-->|<(script|style|template)\b[\s\S]*?<\/\1>|<\/([a-zA-Z][\w-]*)\s*>|<([a-zA-Z][\w-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>|([^<]+)/g;
+  for (const m of body.matchAll(re)) {
+    if (m[2]) {
+      const i = stack.map((e) => e.tag).lastIndexOf(m[2].toLowerCase());
+      if (i >= 0) stack.length = i;
+    } else if (m[3]) {
+      const tag = m[3].toLowerCase();
+      const lang = /\slang="([^"]*)"/.exec(m[4])?.[1];
+      if (!VOID.has(tag) && !m[4].trimEnd().endsWith('/')) stack.push({ tag, lang });
+    } else if (m[5]) {
+      const text = m[5].replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+      if (text.length < 40) continue;
+      const en = (text.match(EN_WORDS) ?? []).length;
+      const es = (text.match(ES_WORDS) ?? []).length;
+      if (en >= 3 && en > es * 2) out.push({ text, lang: [...stack].reverse().find((e) => e.lang)?.lang });
+    }
+  }
+  return out;
+}
+
+describe('whole-file sections served in English carry lang="en" (audit round 2, #3)', () => {
+  const config = () => loadTrackerConfig(SLUG)!;
+  const SECTIONS = [
+    { key: 'casualties', open: /<tbody\b([^>]*)>/ },
+    { key: 'econ', open: /<div class="econ-grid"([^>]*)>/ },
+    { key: 'claims', open: /<div class="claims-list"([^>]*)>/ },
+    { key: 'political', open: /<div class="pol-grid"([^>]*)>/ },
+    { key: 'strikeTargets', open: /<ul class="strike-list"([^>]*)>/ },
+  ] as const;
+
+  for (const { locale } of ROUTES) {
+    it(`${locale}: each section is marked exactly when its file was English`, () => {
+      const page = clean(html.get(locale)!);
+      const data = loadTrackerData(SLUG, config().eraLabel, locale === 'en' ? undefined : locale);
+      const sections = data.englishFallback?.sections ?? {};
+      for (const { key, open } of SECTIONS) {
+        const attrs = open.exec(page)?.[1];
+        expect(attrs, `${locale} ${key} rendered`).toBeDefined();
+        expect(/lang="en"/.test(attrs!), `${locale} ${key}`).toBe(Boolean(sections[key]));
+      }
+      if (locale !== 'en') expect(Object.values(sections).some(Boolean), `${locale}: today every section file of ${SLUG} is English`).toBe(true);
+    });
+  }
+
+  it('/es/: no English block of text is left without lang (the audit counted 134)', () => {
+    const blocks = englishBlocks(html.get('es')!);
+    const unmarked = blocks.filter((b) => !b.lang?.startsWith('en'));
+    console.log(`/es/${SLUG}/: English blocks ${blocks.length}, unmarked ${unmarked.length}`, unmarked.slice(0, 5).map((b) => b.text.slice(0, 80)));
+    expect(blocks.length).toBeGreaterThan(20);
+    expect(unmarked).toEqual([]);
+  });
+
+  it('the English page marks nothing', () => {
+    expect(englishBlocks(html.get('en')!).filter((b) => b.lang === 'en')).toEqual([]);
+  });
+
+  it('a translated section is not marked; an English one is', async () => {
+    const claims = [{ question: '¿Quién atacó primero?', sideA: { label: 'A', text: 'Uno' }, sideB: { label: 'B', text: 'Dos' }, resolution: 'Sin resolver' }];
+    const ClaimsMatrix = (await import('../../src/components/static/ClaimsMatrix.astro')).default;
+    const translated = clean(await container.renderToString(ClaimsMatrix, { props: { claims, locale: 'es' } }));
+    expect(translated).toMatch(/<div class="claims-list">/);
+    const english = clean(await container.renderToString(ClaimsMatrix, { props: { claims, locale: 'es', english: true } }));
+    expect(english).toMatch(/<div class="claims-list" lang="en">/);
+    const enPage = clean(await container.renderToString(ClaimsMatrix, { props: { claims, locale: 'en', english: true } }));
+    expect(enPage).toMatch(/<div class="claims-list">/);
   });
 });
 

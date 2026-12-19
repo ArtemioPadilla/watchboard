@@ -84,7 +84,14 @@ test.describe('sidebar feed (A11Y-04)', () => {
     // Keyboard users can reach the follow/compare buttons, so they show.
     await expect(row.locator('.cc-feed-actions')).toHaveCSS('opacity', '1');
     await page.keyboard.press('Enter');
-    await expect(page.locator(`.cc-sidebar .cc-tracker-expanded[data-tracker-slug="${slug}"]`)).toBeVisible();
+    const expanded = page.locator(`.cc-sidebar .cc-tracker-expanded[data-tracker-slug="${slug}"]`);
+    await expect(expanded).toBeVisible();
+    // The link the keyboard was on is gone (the card replaced the row); focus
+    // moves to the card's "Open dashboard" link, so a second Enter opens the
+    // tracker instead of doing nothing (audit round 2, #7).
+    await expect(expanded.locator('.cc-open-link')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await page.waitForURL((u) => u.pathname === `/${slug}/`, { timeout: 120_000 });
   });
 });
 

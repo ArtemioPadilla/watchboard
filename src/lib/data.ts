@@ -32,7 +32,7 @@ import type { Locale } from '../i18n/translations';
 import { aggregateTrackerData } from './geo-utils';
 import { loadAllTrackers } from './tracker-registry';
 import { isLocaleFileServable, recordedSourceHash, unwrapModule } from './locale-data';
-import { mergeFallbacks, type EnglishFallback } from './fallback-lang';
+import { mergeFallbacks, type EnglishFallback, type FileSection } from './fallback-lang';
 import { deriveKpis, deriveMeta, inheritDayCounters } from './day-count';
 
 // ── Eagerly load all tracker data at build time ──
@@ -331,13 +331,20 @@ export function loadTrackerData(
     }
   }
 
-  const strikeTargets = z.array(StrikeItemSchema).parse(getTrackerData(slug, 'strike-targets.json', locale) ?? []);
-  const retaliationData = z.array(StrikeItemSchema).parse(getTrackerData(slug, 'retaliation.json', locale) ?? []);
-  const assetsData = z.array(AssetSchema).parse(getTrackerData(slug, 'assets.json', locale) ?? []);
-  const casualties = z.array(CasualtyRowSchema).parse(getTrackerData(slug, 'casualties.json', locale) ?? []);
-  const econ = z.array(EconItemSchema).parse(getTrackerData(slug, 'econ.json', locale) ?? []);
-  const claims = z.array(ClaimSchema).parse(getTrackerData(slug, 'claims.json', locale) ?? []);
-  const political = z.array(PolItemSchema).parse(getTrackerData(slug, 'political.json', locale) ?? []);
+  // Whole-file sections: which ones a localized load served in English.
+  const sectionFallback: Partial<Record<FileSection, boolean>> = {};
+  const servedSection = (section: FileSection, filename: string): unknown => {
+    const served = getServedTrackerData(slug, filename, locale);
+    if (served.english) sectionFallback[section] = true;
+    return served.data;
+  };
+  const strikeTargets = z.array(StrikeItemSchema).parse(servedSection('strikeTargets', 'strike-targets.json') ?? []);
+  const retaliationData = z.array(StrikeItemSchema).parse(servedSection('retaliation', 'retaliation.json') ?? []);
+  const assetsData = z.array(AssetSchema).parse(servedSection('assets', 'assets.json') ?? []);
+  const casualties = z.array(CasualtyRowSchema).parse(servedSection('casualties', 'casualties.json') ?? []);
+  const econ = z.array(EconItemSchema).parse(servedSection('econ', 'econ.json') ?? []);
+  const claims = z.array(ClaimSchema).parse(servedSection('claims', 'claims.json') ?? []);
+  const political = z.array(PolItemSchema).parse(servedSection('political', 'political.json') ?? []);
   const metaServed = getServedTrackerData(slug, 'meta.json', locale);
   const storedMeta = MetaSchema.parse(metaServed.data);
   const meta = ownConfig ? deriveMeta(storedMeta, ownConfig, buildNow) : storedMeta;
@@ -360,6 +367,7 @@ export function loadTrackerData(
   const baseData: TrackerData = { kpis, timeline, mapPoints, mapLines, strikeTargets, retaliationData, assetsData, casualties, econ, claims, political, meta, digests, missionTrajectory };
   if (locale && locale !== 'en') {
     baseData.englishFallback = { meta: metaServed.english, kpis: kpisServed.english, eventIds: englishEventIds, eras: englishEras };
+    if (Object.keys(sectionFallback).length > 0) baseData.englishFallback.sections = sectionFallback;
   }
 
   // Check if this is an aggregate tracker — if so, merge child data

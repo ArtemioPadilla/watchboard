@@ -14,7 +14,7 @@
  */
 import type { Provenance } from '../../lib/schemas';
 import { describeProvenance } from '../../lib/provenance';
-import { t, type Locale } from '../../i18n/translations';
+import { formatDayMonth, t, type Locale } from '../../i18n/translations';
 import { disclosureLabel, methodologyLabel, methodologyPath, shortDisclosureLabel } from '../../lib/ai-disclosure';
 
 interface Props {
@@ -32,7 +32,9 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 const label = describeProvenance(provenance);
 const parts = [t(label.labelKey, locale)];
 if (label.model) parts.push(label.model);
-if (label.date) parts.push(label.date);
+// The month in the page language ("7 dic", not "7 Dec" on /es/).
+const localDate = formatDayMonth(label.generatedAt, locale) ?? label.date;
+if (localDate) parts.push(localDate);
 const provenanceTitle = label.generatedAt
   ? `${t('provenance.title', locale)}: ${parts.join(' · ')} (${label.generatedAt})`
   : `${t('provenance.title', locale)}: ${parts.join(' · ')}`;
