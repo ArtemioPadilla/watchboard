@@ -9,6 +9,8 @@ import { dirname, join } from 'node:path';
 import { applyRun, extractRun, readReplies } from './run';
 import { chunkInputText, memoryPath, readMemory, sha256 as sha256String } from './string-table';
 import { gateVerdict, pendingFiles, processRun, readHashes, sha256 } from '../lib/translation-run';
+import { frontFailuresPath, readFrontFailures } from './front-failures';
+import { coverageFromDisk } from './coverage';
 
 const NOW = Date.parse('2026-12-14T22:00:00Z');
 const ISO = new Date(NOW).toISOString();
@@ -224,5 +226,56 @@ describe('string-table run, end to end', () => {
     const sent = ex.table.chunks.flat().map((i) => i.text);
     expect(sent).not.toContain('Confirmed Deaths');
     expect(sent).toContain('Ceasefire Talks Resume in Doha');
+  });
+
+  it('records a front string rejected twice, reports it once, and clears it once accepted', () => {
+    const copyHeadline = (_id: string, text: string) => (text === META.heroHeadline ? text : undefined);
+    const first = runOnce({ tamper: copyHeadline });
+    expect(first.applied.rejected.map((r) => r.text)).toEqual([META.heroHeadline]);
+    expect(first.applied.frontAlerts).toEqual([]);
+    expect(first.applied.frontStateChanged).toBe(true);
+    const rec = readFrontFailures(root, 'es').items[sha256String(META.heroHeadline)];
+    expect(rec).toMatchObject({ count: 1, reason: 'identical to the English', src: 'war/meta.json', f: 'meta.json heroHeadline' });
+    // The hero stays English (meta.json not written), the rest is published.
+    expect(pendingFiles(join(root, 'trackers/war'), 'es')).toEqual(['meta.json']);
+    git('add', '-A');
+    git('commit', '-qm', 'run 1');
+
+    const second = runOnce({ tamper: copyHeadline });
+    expect(second.applied.frontAlerts.map((a) => [a.count, a.src])).toEqual([[2, 'war/meta.json']]);
+    expect(readFrontFailures(root, 'es').items[sha256String(META.heroHeadline)].alertedAt).toBe('2026-12-14');
+    git('add', '-A');
+    git('commit', '-qm', 'run 2');
+
+    // Third failure in the same week: on record, not reported again.
+    const third = runOnce({ tamper: copyHeadline });
+    expect(third.applied.frontAlerts).toEqual([]);
+    expect(readFrontFailures(root, 'es').items[sha256String(META.heroHeadline)].count).toBe(3);
+    git('add', '-A');
+    git('commit', '-qm', 'run 3');
+
+    // Accepted: the record goes, the hero is written.
+    const fixed = runOnce();
+    expect(fixed.applied.written).toEqual(['trackers/war/data-es/meta.json']);
+    expect(readFrontFailures(root, 'es').items).toEqual({});
+  });
+
+  it('the daily write-back (no chunks) leaves the front record alone', () => {
+    const applied = applyRun({ root, state: { locale: 'es', slugs: ['war'], chunks: [] }, replies: [], now: NOW, undo: false });
+    expect(applied.frontStateChanged).toBe(false);
+    expect(existsSync(frontFailuresPath(root, 'es'))).toBe(false);
+  });
+
+  it('coverage by tier counts meta, kpis and recent partitions, before and after a run', () => {
+    const before = coverageFromDisk(join(root, 'trackers'), ['war'], 'es', NOW);
+    expect(before.meta).toEqual({ done: 0, total: 1 });
+    expect(before.metaMissing).toEqual(['war']);
+    expect(before.recentEvents).toEqual({ done: 0, total: 1 });
+    runOnce();
+    const after = coverageFromDisk(join(root, 'trackers'), ['war'], 'es', NOW);
+    expect(after.meta).toEqual({ done: 1, total: 1 });
+    expect(after.kpis).toEqual({ done: 1, total: 1 });
+    expect(after.recentEvents).toEqual({ done: 1, total: 1 });
+    expect(after.metaMissing).toEqual([]);
   });
 });

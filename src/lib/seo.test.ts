@@ -202,6 +202,15 @@ describe('sitemap (F-09)', () => {
     expect(sitemapIncludes(`${SITE}/about/`, '/', IDX)).toBe(true);
   });
 
+  it('drops pages that are noindex by themselves: embeds, /social/ (audit 2026-12-19)', () => {
+    expect(sitemapIncludes(`${SITE}/embed/iran-conflict/`, '/', IDX)).toBe(false);
+    expect(sitemapIncludes(`${SITE}/embed/old-history/`, '/', IDX)).toBe(false);
+    expect(sitemapIncludes(`${SITE}/social/`, '/', IDX)).toBe(false);
+    // The docs page about embeds is indexable.
+    expect(sitemapIncludes(`${SITE}/embeds/`, '/', IDX)).toBe(true);
+    expect(sitemapIncludes(`${SITE}/es/embeds/`, '/', IDX)).toBe(true);
+  });
+
   it('lastmod follows the latest event the page shows', () => {
     expect(sitemapLastmod(`${SITE}/iran-conflict/`, '/', IDX, NOW)).toBe('2026-12-07');
     expect(sitemapLastmod(`${SITE}/es/iran-conflict/`, '/', IDX, NOW)).toBe('2026-12-07');

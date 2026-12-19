@@ -373,13 +373,25 @@ export function isNoindexPath(pathname: string, basePath: string, index: SeoInde
 }
 
 /**
- * Sitemap filter: drop every page of a thin tracker, in every locale, and any
- * entity page the index does not list (only entities over the guard have one).
+ * First path segments of pages that carry `noindex` on their own (the embed
+ * widgets, the social command centre, the 404): a sitemap listing them asks
+ * Google to crawl pages it is told not to index (audit 2026-12-19: the 139
+ * `/embed/*` pages were all in sitemap-0.xml). A tracker slug never collides:
+ * none of these is a tracker directory.
+ */
+export const NOINDEX_SEGMENTS: ReadonlySet<string> = new Set(['embed', 'social', '404']);
+
+/**
+ * Sitemap filter: drop every page of a thin tracker, in every locale, every
+ * page that is `noindex` by itself (NOINDEX_SEGMENTS), and any entity page
+ * the index does not list (only entities over the guard have one).
  */
 export function sitemapIncludes(url: string, basePath: string, index: SeoIndex): boolean {
   const pathname = pathOfUrl(url);
   if (isNoindexPath(pathname, basePath, index)) return false;
   const { path } = splitLocale(pathname, basePath);
+  const seg = firstSegment(path);
+  if (seg && NOINDEX_SEGMENTS.has(seg) && !index.trackers.has(seg)) return false;
   const entity = trackerForPath(path, index) ? null : entityRoute(path);
   if (entity?.id !== undefined && index.entityPages) return index.entityPages.has(entity.id);
   return true;

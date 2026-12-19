@@ -39,5 +39,9 @@ describe('search pages', () => {
     expect(html).toContain('href="/es/entity/"');
     expect(html).toMatch(/class="search-home-link" href="\/es\/"/);
     expect(html).toContain('pagefind-ui.js');
+    // The meta description was the site's English default (audit 2026-12-19).
+    const desc = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? '';
+    expect(desc).toMatch(/^Busca en los eventos/);
+    expect(desc).not.toContain('Verifiable context');
   });
 });

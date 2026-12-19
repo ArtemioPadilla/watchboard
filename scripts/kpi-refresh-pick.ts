@@ -18,6 +18,23 @@
  *   - trackers this rotation attempted within COOLDOWN_DAYS (from the state
  *     file), so a tracker whose figures cannot be found does not take a slot
  *     every day.
+ * The cooldown shrinks when the rotation runs more trackers than the default
+ * (see "Adaptive size" below), and a tracker whose last session ran fewer
+ * searches than it had KPIs (`underResearched`) is due again after
+ * UNDER_RESEARCHED_RETRY_DAYS with its not-found KPIs not pushed back: on
+ * 2026-12-18 mrna-revolution ran 5 searches for 10 KPIs and found none, while
+ * climate-solutions ran 9 and found 8, so "not found" after a thin session
+ * says more about the session than about the figure. A tracker whose
+ * thorough attempt found nothing keeps the full COOLDOWN_DAYS.
+ *
+ * Adaptive size (self-healing round, 2026-12-19): the number of trackers per
+ * run follows the stale-KPI trend (scripts/kpi-refresh-trend.ts chooseCount):
+ * KPI_REFRESH_TRACKERS (default 8) is the FLOOR, the run grows by 4 (at most
+ * once every 3 days, cap 20) while the share of stale live KPIs is not on
+ * course to drop under the alarm threshold within 21 days, and shrinks back
+ * once it is. `trim` cuts a raised plan back to the floor when the quota
+ * reading leaves no room for it. KPI_REFRESH_ADAPTIVE=off pins the floor.
+ *
  * Order: the number of stale KPIs, capped at what one run checks
  * (MAX_KPIS_PER_TRACKER), then the oldest stale KPI, then the slug. Within a
  * tracker the KPIs go stalest first, except that the ones the previous attempt
@@ -29,6 +46,9 @@
  * Usage:
  *   KPI_REFRESH_TRACKERS=8 npx tsx scripts/kpi-refresh-pick.ts pick --out plan.json [--slug <slug>] [--now ISO]
  *     → GITHUB_OUTPUT: slugs_json, has_trackers, count; a table in the step summary
+ *   npx tsx scripts/kpi-refresh-pick.ts trim --plan plan.json --reading probe.json [--quota-state public/_metrics/quota.json]
+ *     → after the quota probe: a raised plan goes back to the floor unless the quota has room;
+ *       GITHUB_OUTPUT: slugs_json, has_trackers, count
  *   npx tsx scripts/kpi-refresh-pick.ts brief --plan plan.json --slug <slug> --out brief.txt
  *     → the per-tracker KPI list the prompt embeds (through set-output-file.sh)
  */
@@ -37,6 +57,12 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isStaleKpi, kpiAgeDays } from '../src/lib/kpi-freshness';
 import { TRACKER_SLUG_RE } from './lib/triage-plan';
+import { collectStaleKpis } from './check-data-freshness';
+import type { QuotaReading, QuotaStateFile } from './metrics/quota';
+import {
+  SERIES_PATH, chooseCount, computeTrend, cooldownDaysFor, readSeries, trendLine,
+  type AdaptiveRecord, type CountDecision, type KpiTrend,
+} from './kpi-refresh-trend';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -50,6 +76,18 @@ export const MAX_KPIS_PER_TRACKER = 10;
 export const SKIP_RECENT_HOURS = 24;
 /** A tracker this rotation attempted this recently waits its turn. */
 export const COOLDOWN_DAYS = 7;
+/** A tracker whose last session ran fewer searches than it had KPIs is due again after this. */
+export const UNDER_RESEARCHED_RETRY_DAYS = 2;
+/**
+ * A raised plan (more trackers than the floor) runs only if the probe shows
+ * no utilization figure at or above this: the base run needs < 0.70, a raise
+ * spends more of the same window.
+ */
+export const RAISE_MAX_UTILIZATION = 0.5;
+/** The nightly's recorded quota reading counts for a raise while younger than this. */
+export const NIGHTLY_READING_MAX_AGE_HOURS = 48;
+/** The stale share the freshness alarm reports at (FRESHNESS_KPI_STALE_RATIO there). */
+export const KPI_STALE_THRESHOLD = Number(process.env.FRESHNESS_KPI_STALE_RATIO ?? 0.5);
 /** Run history kept in the state file. */
 export const MAX_RUNS = 60;
 export const STATE_PATH = 'public/_metrics/kpi-refresh.json';
@@ -72,11 +110,24 @@ export interface KpiRefreshRun {
   mismatches: number;
 }
 
+export interface TrackerAttempt {
+  lastAttempt: string;
+  notFound: string[];
+  /** KPIs the session reported on, and how many it changed or verified (accepted). */
+  checked?: number;
+  found?: number;
+  /** The session's own WebSearch / WebFetch counts (from its execution file); null when unknown. */
+  searches?: number | null;
+  fetches?: number | null;
+}
+
 export interface KpiRefreshState {
   version: 1;
   updatedAt: string;
-  trackers: Record<string, { lastAttempt: string; notFound: string[] }>;
+  trackers: Record<string, TrackerAttempt>;
   runs: KpiRefreshRun[];
+  /** The adaptive size of the last daily run (absent before 2026-12-19 and after manual runs only). */
+  adaptive?: AdaptiveRecord;
 }
 
 export function emptyState(): KpiRefreshState {
@@ -118,6 +169,18 @@ export interface PlannedTracker {
   staleCount: number;
   oldestAgeDays: number | null;
   kpis: PlannedKpi[];
+  /** The previous attempt ran fewer searches than it had KPIs. */
+  previousEffort?: { searches: number; checked: number; found: number };
+}
+
+/** Why the plan has the size it has (daily runs; absent on a manual one-tracker run). */
+export interface PlanAdaptive extends CountDecision {
+  adaptive: boolean;
+  cooldownDays: number;
+  trend: KpiTrend | null;
+  trendLine: string | null;
+  /** Set by `trim` when the quota left no room for a raised plan. */
+  trimmed?: string;
 }
 
 export interface Plan {
@@ -127,8 +190,11 @@ export interface Plan {
   count: number;
   /** Trackers with at least one stale KPI before the skips. */
   eligible: number;
+  /** Days a tracker waits after an attempt in this run (before per-tracker adjustments). */
+  cooldownDays?: number;
   trackers: PlannedTracker[];
   skipped: { recentlyUpdated: string[]; cooldown: string[] };
+  adaptive?: PlanAdaptive;
 }
 
 export interface PickOptions {
@@ -152,6 +218,21 @@ const ageKey = (a: number | null) => (a === null ? Infinity : a);
 function oldestAge(kpis: PlannedKpi[]): number | null {
   const max = Math.max(...kpis.map((k) => ageKey(k.ageDays)));
   return max === Infinity ? null : max;
+}
+
+/** The last session ran fewer searches than it had KPIs to check (unknown counts are not held against it). */
+export function underResearched(a: TrackerAttempt | undefined): boolean {
+  return !!a && typeof a.searches === 'number' && typeof a.checked === 'number' && a.checked > 0 && a.searches < a.checked;
+}
+
+/** Days this tracker waits after its last attempt, given the run's base cooldown. */
+export function trackerCooldownDays(a: TrackerAttempt | undefined, baseDays: number): number {
+  if (!a) return baseDays;
+  if (underResearched(a)) return Math.min(baseDays, UNDER_RESEARCHED_RETRY_DAYS);
+  // A thorough attempt that found nothing: the figures are hard to find, do
+  // not spend a shortened cooldown on them.
+  if (a.found === 0 && typeof a.searches === 'number') return Math.max(baseDays, COOLDOWN_DAYS);
+  return baseDays;
 }
 
 function plannedKpis(t: TrackerInput, now: Date, notFound: Set<string>, all: boolean): PlannedKpi[] {
@@ -178,7 +259,6 @@ function plannedKpis(t: TrackerInput, now: Date, notFound: Set<string>, all: boo
 export function planRefresh(inputs: TrackerInput[], state: KpiRefreshState, now: Date, opts: PickOptions): Plan {
   const maxKpis = opts.maxKpis ?? MAX_KPIS_PER_TRACKER;
   const skipMs = (opts.skipHours ?? SKIP_RECENT_HOURS) * HOUR;
-  const cooldownMs = (opts.cooldownDays ?? COOLDOWN_DAYS) * DAY;
   const plan: Plan = {
     generatedAt: now.toISOString(),
     date: now.toISOString().slice(0, 10),
@@ -188,24 +268,36 @@ export function planRefresh(inputs: TrackerInput[], state: KpiRefreshState, now:
     skipped: { recentlyUpdated: [], cooldown: [] },
   };
 
-  const candidates: PlannedTracker[] = [];
+  const eligible: { t: TrackerInput; stale: PlannedKpi[]; kpis: PlannedKpi[]; attempt?: TrackerAttempt }[] = [];
   for (const t of inputs) {
     if (opts.only && t.slug !== opts.only) continue;
     if (!isLive(t.config)) continue;
-    const notFound = new Set(state.trackers[t.slug]?.notFound ?? []);
+    const attempt = state.trackers[t.slug];
+    // After a thin session its not-found KPIs were barely tried: they are not pushed back.
+    const notFound = new Set(underResearched(attempt) ? [] : attempt?.notFound ?? []);
     // A manual run on one tracker checks its oldest KPIs even when none is stale yet.
     const stale = plannedKpis(t, now, notFound, false);
     const kpis = stale.length || !opts.only ? stale : plannedKpis(t, now, notFound, true);
     if (!kpis.length) continue;
-    plan.eligible++;
+    eligible.push({ t, stale, kpis, attempt });
+  }
+  plan.eligible = eligible.length;
+  // More trackers per run than the default would empty a 7-day pool in under
+  // a week: the cooldown shrinks with the size (cooldownDaysFor).
+  const baseCooldown = opts.cooldownDays
+    ?? (opts.count > DEFAULT_TRACKERS ? cooldownDaysFor(opts.count, plan.eligible, COOLDOWN_DAYS) : COOLDOWN_DAYS);
+  plan.cooldownDays = baseCooldown;
+
+  const candidates: PlannedTracker[] = [];
+  for (const { t, stale, kpis, attempt } of eligible) {
     if (!opts.only) {
       const lastRun = t.lastRun ? Date.parse(t.lastRun) : NaN;
       if (!Number.isNaN(lastRun) && now.getTime() - lastRun < skipMs) {
         plan.skipped.recentlyUpdated.push(t.slug);
         continue;
       }
-      const attempt = Date.parse(state.trackers[t.slug]?.lastAttempt ?? '');
-      if (!Number.isNaN(attempt) && now.getTime() - attempt < cooldownMs) {
+      const last = Date.parse(attempt?.lastAttempt ?? '');
+      if (!Number.isNaN(last) && now.getTime() - last < trackerCooldownDays(attempt, baseCooldown) * DAY) {
         plan.skipped.cooldown.push(t.slug);
         continue;
       }
@@ -215,6 +307,9 @@ export function planRefresh(inputs: TrackerInput[], state: KpiRefreshState, now:
       staleCount: stale.length,
       oldestAgeDays: oldestAge(kpis),
       kpis: kpis.slice(0, maxKpis),
+      ...(underResearched(attempt)
+        ? { previousEffort: { searches: attempt!.searches as number, checked: attempt!.checked as number, found: attempt!.found ?? 0 } }
+        : {}),
     });
   }
 
@@ -231,6 +326,14 @@ export function planRefresh(inputs: TrackerInput[], state: KpiRefreshState, now:
 /** The KPI list for one tracker's prompt. */
 export function renderBrief(t: PlannedTracker): string {
   const lines = [`KPIS TO CHECK (${t.kpis.length}; the stalest first, check them in this order):`];
+  if (t.previousEffort) {
+    lines.unshift(
+      `THE PREVIOUS ATTEMPT ran ${t.previousEffort.searches} WebSearch queries for ${t.previousEffort.checked} KPIs and ` +
+        `confirmed ${t.previousEffort.found}. Its "not found" KPIs were barely looked for: give every KPI below its own ` +
+        'searches and fetch a page before you call it not found.',
+      '',
+    );
+  }
   for (const k of t.kpis) {
     const when = k.lastUpdated === null ? 'never dated' : `last verified ${k.lastUpdated.slice(0, 10)} (${k.ageDays} days ago)`;
     lines.push(
@@ -249,6 +352,65 @@ export function trackerCount(raw: string | undefined): { count: number; warning?
     return { count: DEFAULT_TRACKERS, warning: `KPI_REFRESH_TRACKERS="${raw}" is not an integer from 1 to ${MAX_TRACKERS}; using ${DEFAULT_TRACKERS}` };
   }
   return { count: n };
+}
+
+/** KPI_REFRESH_ADAPTIVE: anything but off/false/0/no leaves the adaptive size on. */
+export function adaptiveEnabled(raw: string | undefined): boolean {
+  return !/^\s*(off|false|0|no)\s*$/i.test(raw ?? '');
+}
+
+/**
+ * Today's size and why: the floor from KPI_REFRESH_TRACKERS, the trend from
+ * the KPIs as they are now plus the freshness series (for the 3-day change),
+ * and the previous decision from the state file.
+ */
+export function decideSize(args: {
+  floor: number;
+  adaptive: boolean;
+  state: KpiRefreshState;
+  trend: KpiTrend | null;
+  now: Date;
+}): PlanAdaptive {
+  const d = chooseCount({ floor: args.floor, previous: args.state.adaptive ?? null, trend: args.trend, now: args.now, adaptive: args.adaptive });
+  return { ...d, adaptive: args.adaptive, cooldownDays: COOLDOWN_DAYS, trend: args.trend, trendLine: args.trend ? trendLine(args.trend) : null };
+}
+
+/**
+ * May a plan larger than the floor run? Only on a probe that reads `ok` with
+ * no figure at or above RAISE_MAX_UTILIZATION, and while the nightly's last
+ * recorded reading (public/_metrics/quota.json, if younger than
+ * NIGHTLY_READING_MAX_AGE_HOURS) is not in the warning band or worse. The
+ * base run's own gate (quota.ts headroom, < 0.70) has already passed.
+ */
+export function raiseAllowed(
+  probe: Pick<QuotaReading, 'level' | 'utilization'> | null,
+  nightly: Pick<QuotaReading, 'level' | 'utilization' | 'observedAt'> | null,
+  now: Date,
+): { allowed: boolean; detail: string } {
+  if (!probe || probe.level !== 'ok') return { allowed: false, detail: `quota probe reads ${probe?.level ?? 'nothing'}` };
+  if (probe.utilization != null && probe.utilization >= RAISE_MAX_UTILIZATION) {
+    return { allowed: false, detail: `Max window at ${Math.round(probe.utilization * 100)} % (a raised run needs under ${Math.round(RAISE_MAX_UTILIZATION * 100)} %)` };
+  }
+  if (nightly && now.getTime() - Date.parse(nightly.observedAt) < NIGHTLY_READING_MAX_AGE_HOURS * HOUR) {
+    if (nightly.level === 'warn' || nightly.level === 'critical' || nightly.level === 'rejected') {
+      return { allowed: false, detail: `the nightly's last reading was ${nightly.level}${nightly.utilization != null ? ` (${Math.round(nightly.utilization * 100)} %)` : ''}` };
+    }
+    if (nightly.utilization != null && nightly.utilization >= RAISE_MAX_UTILIZATION) {
+      return { allowed: false, detail: `the nightly's last reading was ${Math.round(nightly.utilization * 100)} %` };
+    }
+  }
+  return { allowed: true, detail: 'quota below the warning band' };
+}
+
+/** Cut a raised plan back to the floor when the quota has no room for it. */
+export function trimPlan(plan: Plan, verdict: { allowed: boolean; detail: string }): Plan {
+  const a = plan.adaptive;
+  if (!a || verdict.allowed || plan.trackers.length <= a.floor) return plan;
+  return {
+    ...plan,
+    trackers: plan.trackers.slice(0, a.floor),
+    adaptive: { ...a, trimmed: `${plan.trackers.length} → ${a.floor} trackers: ${verdict.detail}` },
+  };
 }
 
 // ── I/O ──
@@ -293,10 +455,19 @@ export function renderPlanSummary(plan: Plan): string {
     `- Live trackers with stale KPIs: **${plan.eligible}**; picked **${plan.trackers.length}** of ${plan.count}`,
     `- Skipped, updated in the last ${SKIP_RECENT_HOURS} h: ${plan.skipped.recentlyUpdated.length}` +
       (plan.skipped.recentlyUpdated.length ? ` (${plan.skipped.recentlyUpdated.join(', ')})` : ''),
-    `- Skipped, attempted in the last ${COOLDOWN_DAYS} days: ${plan.skipped.cooldown.length}` +
+    `- Skipped, attempted in the last ${plan.cooldownDays ?? COOLDOWN_DAYS} days ` +
+      `(${UNDER_RESEARCHED_RETRY_DAYS} after a session with fewer searches than KPIs): ${plan.skipped.cooldown.length}` +
       (plan.skipped.cooldown.length ? ` (${plan.skipped.cooldown.join(', ')})` : ''),
-    '',
   ];
+  const a = plan.adaptive;
+  if (a) {
+    lines.push(
+      `- Size: **${a.count}** trackers (floor ${a.floor}, cap ${Math.max(a.floor, MAX_TRACKERS)}; ${a.adaptive ? a.direction : 'adaptive off'}) — ${a.reason}`,
+      ...(a.trendLine ? [`- Stale KPIs: ${a.trendLine}`] : []),
+      ...(a.trimmed ? [`- **Trimmed for quota:** ${a.trimmed}`] : []),
+    );
+  }
+  lines.push('');
   if (plan.trackers.length) {
     lines.push('| Tracker | Stale KPIs | Oldest | Checking |', '|---|---|---|---|');
     for (const t of plan.trackers) {
@@ -318,10 +489,25 @@ function main() {
       console.error('::error::tracker_slug must be an existing tracker slug [a-z0-9-]');
       process.exit(1);
     }
-    const { count, warning } = trackerCount(process.env.KPI_REFRESH_TRACKERS);
+    const { count: floor, warning } = trackerCount(process.env.KPI_REFRESH_TRACKERS);
     if (warning) console.log(`::warning::${warning}`);
     const now = arg('--now') ? new Date(arg('--now')!) : new Date();
-    const plan = planRefresh(loadInputs(), readState(join(ROOT, STATE_PATH)), now, { count, only });
+    const state = readState(join(ROOT, STATE_PATH));
+    let size: PlanAdaptive | undefined;
+    if (!only) {
+      let trend: KpiTrend | null = null;
+      try {
+        const k = collectStaleKpis(now, ROOT);
+        const series = readSeries(join(ROOT, SERIES_PATH), KPI_STALE_THRESHOLD);
+        trend = computeTrend(series.points, { live: k.liveCount, stale: k.stale.length, freshAges: k.freshAges ?? [] }, state.runs, now, KPI_STALE_THRESHOLD);
+      } catch (err) {
+        console.log(`::warning::kpi-refresh: no freshness trend (${(err as Error).message}); keeping the current size`);
+      }
+      size = decideSize({ floor, adaptive: adaptiveEnabled(process.env.KPI_REFRESH_ADAPTIVE), state, trend, now });
+      console.log(`[kpi-refresh] size ${size.count} (floor ${floor}, ${size.direction}): ${size.reason}`);
+    }
+    const plan = planRefresh(loadInputs(), state, now, { count: size?.count ?? floor, only });
+    if (size) plan.adaptive = { ...size, cooldownDays: plan.cooldownDays ?? COOLDOWN_DAYS };
     if (only && !plan.trackers.length) {
       console.error(`::error::${only} is not an active live tracker with KPIs to check`);
       process.exit(1);
@@ -331,6 +517,34 @@ function main() {
     const slugs = plan.trackers.map((t) => t.slug);
     console.log(`[kpi-refresh] ${plan.eligible} live trackers with stale KPIs; picked ${slugs.length}: ${slugs.join(' ') || 'none'}`);
     summary(renderPlanSummary(plan));
+    setOutput({ slugs_json: JSON.stringify(slugs), has_trackers: String(slugs.length > 0), count: String(slugs.length) });
+    return;
+  }
+
+  if (cmd === 'trim') {
+    const planPath = arg('--plan');
+    if (!planPath) { console.error('usage: kpi-refresh-pick.ts trim --plan <plan.json> --reading <probe.json> [--quota-state f] [--now ISO]'); process.exit(2); }
+    const readJson = <T>(p: string | undefined): T | null => {
+      if (!p || !existsSync(p)) return null;
+      try { return JSON.parse(readFileSync(p, 'utf8')) as T; } catch { return null; }
+    };
+    const plan = readJson<Plan>(planPath);
+    if (!plan) { console.error(`::error::kpi-refresh: cannot read the plan ${planPath}`); process.exit(1); }
+    const now = arg('--now') ? new Date(arg('--now')!) : new Date();
+    const verdict = raiseAllowed(
+      readJson<QuotaReading>(arg('--reading')),
+      readJson<QuotaStateFile>(arg('--quota-state') ?? join(ROOT, 'public', '_metrics', 'quota.json'))?.latest ?? null,
+      now,
+    );
+    const trimmed = trimPlan(plan, verdict);
+    if (trimmed !== plan) {
+      writeFileSync(planPath, JSON.stringify(trimmed, null, 2) + '\n');
+      console.log(`::notice::KPI refresh trimmed ${trimmed.adaptive!.trimmed}`);
+      summary(`- **KPI refresh trimmed for quota:** ${trimmed.adaptive!.trimmed}\n\n`);
+    } else if (plan.adaptive && plan.trackers.length > plan.adaptive.floor) {
+      console.log(`[kpi-refresh] raised plan of ${plan.trackers.length} runs: ${verdict.detail}`);
+    }
+    const slugs = trimmed.trackers.map((t) => t.slug);
     setOutput({ slugs_json: JSON.stringify(slugs), has_trackers: String(slugs.length > 0), count: String(slugs.length) });
     return;
   }
@@ -347,7 +561,7 @@ function main() {
     return;
   }
 
-  console.error('usage: kpi-refresh-pick.ts pick|brief …');
+  console.error('usage: kpi-refresh-pick.ts pick|trim|brief …');
   process.exit(2);
 }
 

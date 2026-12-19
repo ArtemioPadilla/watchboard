@@ -140,13 +140,26 @@ describe(`/${SLUG}/ in every locale`, () => {
       expect(block, locale).toContain(`${heading[locale][2]}:`);
       for (const h of shared) {
         // This tracker's own event page (English only) and the other trackers' dashboards in the page locale.
-        expect(block, `${locale} ${h.id}`).toContain(`href="/${SLUG}/events/${eventToSlug(h.date, h.event)}"`);
+        expect(block, `${locale} ${h.id}`).toContain(`href="/${SLUG}/events/${eventToSlug(h.date, h.event)}/"`);
         for (const o of h.others) expect(block, `${locale} ${h.id}`).toContain(`href="/${prefix}${o.slug}/"`);
       }
     }
     // Spanish/Portuguese dates in their word order, and the English link marked as such.
     expect(clean(html.get('es')!)).toMatch(/class="shared-date">\d{1,2} [a-z]+ \d{4}</);
     expect(clean(html.get('es')!)).toMatch(/hreflang="en" class="shared-title"/);
+  });
+
+  it('the H1 names the tracker and holds no AI badge (audit 2026-12-19)', () => {
+    const name = loadTrackerConfig(SLUG)!.shortName;
+    for (const { locale } of ROUTES) {
+      const page = clean(html.get(locale)!);
+      const h1s = [...page.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => m[1]);
+      const hero = h1s.find((h) => h.includes('hero-kpi-tracker')) ?? '';
+      expect(hero, locale).toContain(escapeHtml(name));
+      expect(hero, locale).not.toContain('provenance-badge');
+      // The badge is still on the page, next to the heading.
+      expect(page, locale).toMatch(/<\/h1>\s*<a[^>]*class="provenance-badge/);
+    }
   });
 
   it('localized routes render in their language', () => {
