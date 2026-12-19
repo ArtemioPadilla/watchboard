@@ -9,7 +9,8 @@ import { UnverifiedBadge } from '../src/components/islands/TimelineSection';
 
 const deadlyTier4 = { id: 'a', year: 'Dec 1, 2026', title: 'Gunmen kill 20 in Plateau State', type: 'security', detail: 'd', sources: [{ name: 'Vanguard', tier: 4, url: 'https://news.google.com/rss/articles/X' }] };
 const deadlyReuters = { id: 'b', year: 'Dec 1, 2026', title: 'Strike kills 4', type: 'military', detail: 'd', sources: [{ name: 'Reuters', tier: 2, url: 'https://www.reuters.com/x' }] };
-const quiet = { id: 'c', year: 'Dec 1, 2026', title: 'Budget passes', type: 'political', detail: 'd', sources: [{ name: 'Blog', tier: 4 }] };
+const quiet = { id: 'c', year: 'Dec 1, 2026', title: 'Budget passes', type: 'political', detail: 'd', sources: [{ name: 'Blog', tier: 4 }, { name: 'Reuters', tier: 2, url: 'https://www.reuters.com/y' }] };
+const quietTier4 = { id: 'd', year: 'Dec 1, 2026', title: 'Budget passes', type: 'political', detail: 'd', eventConfidence: 'verified', sources: [{ name: 'El País', tier: 2, url: 'https://news.google.com/rss/articles/CBMiX' }, { name: 'Wikipedia', tier: 4, url: 'https://en.wikipedia.org/wiki/X' }] };
 
 describe('planMarks', () => {
   it('adds status to the single-source tier 4 deadly event only, as one added line', () => {
@@ -29,6 +30,25 @@ describe('planMarks', () => {
     const plan = planMarks(text, 'events', { tracker: 't', file: 'f', clear: true })!;
     expect(plan.changes.map((c) => [c.id, c.action])).toEqual([['b', 'cleared']]);
     expect(JSON.parse(plan.text).map((e: { status?: string }) => e.status)).toEqual([undefined, 'unverified']);
+  });
+});
+
+describe('planMarks: every source tier 4 (2026-12-19 audit item 4)', () => {
+  it('marks a quiet event whose sources are all tier 4 by the table and downgrades a "verified" confidence', () => {
+    const text = JSON.stringify([quiet, quietTier4], null, 2) + '\n';
+    const plan = planMarks(text, 'events', { tracker: 't', file: 'events/2026-12-01.json', clear: false })!;
+    expect(plan.spliced).toBe(true);
+    expect(plan.changes.map((c) => [c.id, c.action])).toEqual([['d', 'confidence'], ['d', 'marked']]);
+    const out = JSON.parse(plan.text);
+    expect(out[0].status).toBeUndefined();
+    expect(out[1]).toMatchObject({ status: 'unverified', eventConfidence: 'unverified' });
+  });
+
+  it('never clears an all-tier-4 event, and leaves timeline eras to the high-impact rule', () => {
+    const marked = JSON.stringify([{ ...quietTier4, eventConfidence: 'official_claim', status: 'unverified' }], null, 2);
+    expect(planMarks(marked, 'events', { tracker: 't', file: 'f', clear: true })).toBeNull();
+    const tl = JSON.stringify([{ era: 'e', events: [quietTier4] }], null, 2);
+    expect(planMarks(tl, 'timeline', { tracker: 't', file: 'timeline.json', clear: false })).toBeNull();
   });
 });
 
