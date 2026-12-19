@@ -167,12 +167,19 @@ describe('fold', () => {
     const migration = JSON.parse(readFileSync('docs/proposals/scout-migration.json', 'utf8')) as { issues: Array<MigrationRow & { alsoRelevant: string[] }> };
     // The table is a snapshot of 2026-12-14. A story it queues can become a
     // tracker later (the board created drafts for three of them on
-    // 2026-12-16), and that tracker then rightly takes its own story and
-    // pulls folds toward it. Route against the trackers the table was
-    // written for: everything except those born from its own rows.
-    const born = new Set(migration.issues.map((r) => r.slug));
-    const real = buildRouteContext(loadTrackers().trackers.filter((t) => !born.has(t.slug)));
+    // 2026-12-16, #623), and any tracker created since can rightly take a
+    // queued story or pull folds toward it. Route against the trackers the
+    // table was written for, listed in the fixture, so new trackers never
+    // turn this red; a change to the routing rules still does.
+    const snapshot = new Set((JSON.parse(readFileSync('tests/fixtures/story-queue/trackers-2026-12-14.json', 'utf8')) as { slugs: string[] }).slugs);
+    const real = buildRouteContext(loadTrackers().trackers.filter((t) => snapshot.has(t.slug)));
     const route = (r: MigrationRow) => routeStory({ slug: r.slug, ...r.story }, real, NOW);
+
+    it('routes against the snapshot\'s trackers (all still on disk), so it cannot pass vacuously', () => {
+      const onDisk = new Set(loadTrackers().trackers.map((t) => t.slug));
+      expect(snapshot.size).toBeGreaterThan(100);
+      expect([...snapshot].filter((s) => !onDisk.has(s))).toEqual([]);
+    });
 
     it('folds at least 10 of the 13 fold rows into the table\'s tracker or one it lists', () => {
       const folds = migration.issues.filter((r) => r.action === 'fold');

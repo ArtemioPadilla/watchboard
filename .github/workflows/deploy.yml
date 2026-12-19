@@ -198,6 +198,9 @@ jobs:
 
   deploy:
     needs: build
+    # Same behaviour as the implicit success(), written out: deploy only what
+    # a build produced in this run (tests/ci/needs-gating.test.ts).
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
