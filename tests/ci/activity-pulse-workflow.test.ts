@@ -106,7 +106,8 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(root, { recursive: true, force: true }));
 
-describe('nightly resolve with the activity pulse', () => {
+// Each case spawns the resolve shell and tsx: slow on a busy runner.
+describe('nightly resolve with the activity pulse', { timeout: 120_000 }, () => {
   it('pulls the country tracker in the news forward, not the closed arc nor the quiet tracker', () => {
     const { output, stdout, stderr: resolveStderr, summary } = resolve();
     const slugs = JSON.parse(output.slugs_json) as string[];

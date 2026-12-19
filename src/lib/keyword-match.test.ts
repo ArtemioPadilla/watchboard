@@ -331,3 +331,46 @@ describe('entity anchors (ontology ON-11)', () => {
     expect(routeCandidate(mkCandidate('Houthis'), idx, houthis, ['israel'])).toMatchObject({ decision: 'discard', alsoTrackers: [], countryTrackers: [] });
   });
 });
+
+// 2026-12-19 distribution audit: misroutes of the best tracker.
+describe('routing fixes of 2026-12-19', () => {
+  const mk = (title: string): Candidate => ({ title, url: 'https://example.org/x', source: 'reuters', timestamp: '', matchedTracker: null, feedOrigin: 'rss', sourceTier: 2 });
+  const map = (...idx: ReturnType<typeof buildKeywordIndex>[]) => new Map(idx.map((i) => [i.trackerSlug, i]));
+
+  it("another country's story does not ride on event words (India coal mine ≠ Serbia explosives factory)", () => {
+    const serbia = buildKeywordIndex({ slug: 'serbia-explosives-factory-blast', keywords: ['Serbia', 'explosion'], searchContext: 'Serbia defence factory explosions death toll' });
+    const d = scoreCandidateDetailed(mk('Death toll rises to 33 in India coal mine explosion'), serbia);
+    expect(d.specificHits).toBe(0);
+    expect(d.score).toBeLessThan(MODERATE_THRESHOLD);
+    // In Serbia, the same words still count.
+    expect(scoreCandidateDetailed(mk('Death toll rises to 9 in Serbia factory explosion'), serbia).score).toBeGreaterThanOrEqual(HIGH_THRESHOLD);
+    // A word of the tracker's own subject keeps them ("Houthi" for yemen-conflict).
+    const yemen = buildKeywordIndex({ slug: 'yemen-conflict', keywords: ['Houthi'], searchContext: 'Yemen Houthi strike' });
+    expect(scoreCandidateDetailed(mk('Houthi strike kills Syrian officers in Saudi mission'), yemen).specificHits).toBe(2);
+  });
+
+  it('a historical tracker is not the best tracker when a live one names what it lacks', () => {
+    const israel = buildKeywordIndex({ slug: 'israel', keywords: ['southern'], historical: true });
+    const syria = buildKeywordIndex({ slug: 'syria', keywords: [] });
+    const c = mk('Two UN peacekeepers killed by Israeli artillery fire in southern Syria');
+    const withFlag = routeCandidate(c, map(israel, syria));
+    expect(withFlag.tracker).toBe('syria');
+    // Without the flag the noise token "southern" made israel win.
+    const plain = buildKeywordIndex({ slug: 'israel', keywords: ['southern'] });
+    expect(routeCandidate(c, map(plain, syria)).tracker).toBe('israel');
+    // A live tracker that names nothing more (israel-palestine: "Israeli" only) does not displace it.
+    const ip = buildKeywordIndex({ slug: 'israel-palestine', keywords: [] });
+    expect(routeCandidate(mk('Israeli archaeologists unearth a southern Judean seal'), map(israel, ip)).tracker).toBe('israel');
+  });
+
+  it('exact ties: an unfrozen tracker beats a frozen one, a fully named slug beats a partly named one', () => {
+    const youth = buildKeywordIndex({ slug: 'india-youth-uprising', keywords: [], frozen: true });
+    const indoPak = buildKeywordIndex({ slug: 'india-pakistan-conflict', keywords: [] });
+    const india = buildKeywordIndex({ slug: 'india', keywords: [], historical: true });
+    const c = mk('India coal mine blast death toll rises to 18');
+    expect(routeCandidate(c, map(youth, indoPak, india)).tracker).toBe('india');
+    // Same evidence, no flags: the first in scan order, as before.
+    const youthLive = buildKeywordIndex({ slug: 'india-youth-uprising', keywords: [] });
+    expect(routeCandidate(c, map(youthLive, india)).tracker).toBe('india-youth-uprising');
+  });
+});

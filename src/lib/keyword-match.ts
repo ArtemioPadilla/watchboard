@@ -69,6 +69,21 @@ export interface KeywordIndex {
    * light scan extracts from the headline, never by a word of their own.
    */
   entityAnchors?: Set<string>;
+  /**
+   * The tracker is `temporal: "historical"` (a country's deep history, a
+   * closed story). routeCandidate never makes it the best tracker of a
+   * headline that a live tracker matches on a name it lacks.
+   */
+  historical?: boolean;
+  /**
+   * The tracker is frozen (scripts/lib/freezer.ts): still scored, so new
+   * coverage can thaw it, but it loses an exact tie to one that is not —
+   * the heavy scan drops updates for a frozen tracker, so a story routed
+   * there on a tie was lost.
+   */
+  frozen?: boolean;
+  /** The slug words that are anchors (`anchors` without other-language names). */
+  anchorWords?: string[];
 }
 
 /**
@@ -107,6 +122,8 @@ export interface ScoreDetail {
    * searchContext do not name (weaker evidence; see hasSubstance).
    */
   looseHits?: number;
+  /** Slug anchors the title names (canonical form), for routeCandidate. */
+  named?: string[];
 }
 
 /**
@@ -344,6 +361,16 @@ function isEvent(titleTokens: Set<string>): boolean {
 const NOT_BREAKING_FACTOR = 0.83;
 
 /**
+ * Nouns that report an event's size or kind without naming where or who
+ * (with EVENT_WORDS): in a tracker's tags they are evidence only when the
+ * headline is about the tracker's own place. See `foreignStory`.
+ */
+const EVENT_NOUNS = new Set([
+  'toll', 'casualties', 'victims', 'fatalities', 'survivors', 'rescue', 'rescuers',
+  'trapped', 'missing', 'explosives', 'factory', 'plant', 'mine', 'miners', 'blasts',
+]);
+
+/**
  * Anchor hits that count toward `hits`: slug anchors alone stop at 2 (the
  * two words of "Saudi Arabia" are one name), and an entity anchor can add a
  * third ("Houthis" in a Saudi Arabia headline), which saturates the match
@@ -359,6 +386,10 @@ type TrackerLike = Pick<TrackerConfig, 'slug'> & {
   searchContext?: string;
   /** Entity ids that anchor this tracker (scripts/lib/entity-anchors.ts). */
   focusEntities?: string[];
+  /** See KeywordIndex.historical. */
+  historical?: boolean;
+  /** See KeywordIndex.frozen. Truthy = frozen (tracker.json's marker object works too). */
+  frozen?: unknown;
 };
 
 function rawIndex(tracker: TrackerLike): { tokens: Set<string>; phrases: string[] } {
@@ -415,8 +446,11 @@ export function buildKeywordIndices(trackers: TrackerLike[]): Map<string, Keywor
       tokens: filtered,
       phrases: r.phrases,
       anchors: slugAnchors(t.slug, slugDf),
+      anchorWords: slugWords(t.slug).filter((w) => (slugDf.get(w) ?? 0) <= MAX_ANCHOR_SLUG_DF),
       codes: codesOf(r.tokens),
       ...(t.focusEntities?.length ? { entityAnchors: new Set(t.focusEntities) } : {}),
+      ...(t.historical ? { historical: true } : {}),
+      ...(t.frozen ? { frozen: true } : {}),
     });
   }
   // Stash df on the map itself so scoreCandidate can resolve specific vs common
@@ -436,12 +470,15 @@ export function buildKeywordIndex(tracker: TrackerLike): KeywordIndex {
     tokens: r.tokens,
     phrases: r.phrases,
     anchors: slugAnchors(tracker.slug),
+    anchorWords: slugWords(tracker.slug),
     codes: codesOf(r.tokens),
     ...(tracker.focusEntities?.length ? { entityAnchors: new Set(tracker.focusEntities) } : {}),
+    ...(tracker.historical ? { historical: true } : {}),
+    ...(tracker.frozen ? { frozen: true } : {}),
   };
 }
 
-interface TitleFeatures { distinct: Set<string>; event: boolean; feature: boolean; proper: string[] }
+interface TitleFeatures { distinct: Set<string>; event: boolean; feature: boolean; proper: string[]; countries: Set<string> }
 
 /**
  * Everything about a title that does not depend on the tracker. The light
@@ -452,11 +489,15 @@ let lastTitle: { title: string; features: TitleFeatures } | null = null;
 function titleFeatures(title: string): TitleFeatures {
   if (lastTitle?.title === title) return lastTitle.features;
   const distinct = new Set(tokenize(title));
+  const proper = [...properNouns(title)];
+  const countries = new Set<string>();
+  for (const c of COUNTRY_TOKENS) if (proper.some((w) => namesAnchor(w, c))) countries.add(c);
   const features = {
     distinct,
     event: isEvent(distinct),
     feature: isFeature(title),
-    proper: [...properNouns(title)],
+    proper,
+    countries,
   };
   lastTitle = { title, features };
   return features;
@@ -500,7 +541,7 @@ export function scoreCandidateDetailed(
   const anchors = index.anchors ?? new Set<string>();
   const entityAnchors = index.entityAnchors;
   if (index.tokens.size === 0 && index.phrases.length === 0 && anchors.size === 0 && !entityAnchors?.size) return zero;
-  const { distinct, event, feature, proper } = titleFeatures(candidate.title);
+  const { distinct, event, feature, proper, countries } = titleFeatures(candidate.title);
   if (distinct.size === 0) return zero;
   if (conflictingCode(distinct, index.codes ?? new Set())) return { ...zero, event, feature };
 
@@ -552,6 +593,20 @@ export function scoreCandidateDetailed(
     }
   }
 
+  // Another country's story: the title names a country, the tracker is about
+  // a country (one of its slug anchors), the title names none of the
+  // tracker's anchors or entities, and the tracker matches it only on words
+  // that report what happened ("death", "toll", "explosion"). Those say
+  // nothing about where: they put "Death toll rises to 33 in India coal mine
+  // explosion" on the Serbia explosives-factory tracker as an alert
+  // (2026-12-17). They then count as common. A tracker with one word of its
+  // own subject ("Houthi" for yemen-conflict) keeps them.
+  const ownCountries = [...anchors].filter((a) => COUNTRY_TOKENS.has(a));
+  const isEventTok = (tok: string) => EVENT_WORDS.has(tok) || EVENT_NOUNS.has(tok);
+  const foreignStory =
+    countries.size > 0 && ownCountries.length > 0 && anchorHits === 0 && entityHits === 0 &&
+    ![...distinct].some((tok) => index.tokens.has(tok) && !named.has(tok) && !isEventTok(tok) && isSpecific(tok));
+
   let specificHits = 0;
   let commonHits = 0;
   let geoHits = 0;
@@ -559,6 +614,7 @@ export function scoreCandidateDetailed(
     if (!index.tokens.has(tok)) continue;
     // Already counted as an anchor; a name is one piece of evidence.
     if (named.has(tok)) continue;
+    if (foreignStory && isEventTok(tok)) { commonHits++; continue; }
     const specific = !useDf || (df!.get(tok) ?? 1) <= specificCutoff;
     if (!specific) { commonHits++; continue; }
     specificHits++;
@@ -615,6 +671,7 @@ export function scoreCandidateDetailed(
     event,
     feature,
     ...(entities.length ? { entities, looseHits } : {}),
+    ...(slugHits ? { named: [...anchors].filter((a) => named.has(a)) } : {}),
   };
 }
 
@@ -744,6 +801,31 @@ export function focusTrackersOf(
     .slice(0, MAX_ALSO_TRACKERS);
 }
 
+/** Share of a tracker's slug anchors the title names ("india-pakistan" on an India-only headline: 1/2). */
+function namedShare(index: KeywordIndex, d: ScoreDetail): number {
+  const words = index.anchorWords ?? [];
+  if (!words.length) return 0;
+  const named = new Set(d.named ?? []);
+  return words.filter((w) => named.has(w)).length / words.length;
+}
+
+/**
+ * Exact ties (same evidence, same score: "India coal mine blast" names India
+ * for india, india-youth-uprising and india-pakistan-conflict alike) used to
+ * go to the first tracker in scan order. Now an unfrozen tracker beats a
+ * frozen one, then, between two trackers the title names, the one whose
+ * slug it names in full beats one it names in part; otherwise the first stays.
+ */
+function winsTie(index: KeywordIndex, d: ScoreDetail, bestIndex: KeywordIndex | undefined, best: ScoreDetail): boolean {
+  if (!bestIndex) return true;
+  if (!!index.frozen !== !!bestIndex.frozen) return !index.frozen;
+  // Only between two trackers the title routes to by name: a tracker matched
+  // on its subject words ("El Niño … flood") keeps a tie against one whose
+  // slug a source suffix happens to name ("Fox").
+  if (!d.named?.length || !best.named?.length) return false;
+  return namedShare(index, d) > namedShare(bestIndex, best);
+}
+
 /**
  * The light scan's routing decision as a pure function: pick the
  * best-scoring tracker (the first one wins a tie, so pass the indices in the
@@ -765,12 +847,36 @@ export function routeCandidate(
   let best: ScoreDetail = { score: 0, specificHits: 0, commonHits: 0, phraseHits: 0 };
   let tracker = '';
   const scores = new Map<string, number>();
+  const details = new Map<string, ScoreDetail>();
   for (const [slug, index] of indices) {
     const d = scoreCandidateDetailed(candidate, index, indices, titleEntities);
     scores.set(slug, d.score);
-    if (d.score > best.score) {
+    details.set(slug, d);
+    if (d.score > best.score || (d.score > 0 && d.score === best.score && winsTie(index, d, indices.get(tracker), best))) {
       best = d;
       tracker = slug;
+    }
+  }
+  // A historical tracker (a country's deep history) is not the best tracker
+  // of a headline that a live tracker with substance matches on a name the
+  // historical one does not: "Two UN peacekeepers killed by Israeli artillery
+  // fire in southern Syria" belongs to syria, not to the Land of Israel's
+  // history, which named only "Israeli" (2026-12-16). The live tracker's own
+  // score decides alert or queue. The historical tracker can still get the
+  // story as an extra (the country fan-out).
+  if (tracker && indices.get(tracker)?.historical) {
+    const mine = new Set(best.named ?? []);
+    let live: { slug: string; d: ScoreDetail } | null = null;
+    for (const [slug, index] of indices) {
+      if (slug === tracker || index.historical) continue;
+      const d = details.get(slug)!;
+      if (d.score < MODERATE_THRESHOLD || !hasSubstance(d)) continue;
+      if (!(d.named ?? []).some((a) => !mine.has(a))) continue;
+      if (!live || d.score > live.d.score) live = { slug, d };
+    }
+    if (live) {
+      best = live.d;
+      tracker = live.slug;
     }
   }
   const substance = hasSubstance(best);

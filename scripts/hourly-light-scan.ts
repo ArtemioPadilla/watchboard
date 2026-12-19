@@ -919,6 +919,12 @@ async function main() {
   // Build keyword indices corpus-aware so common tokens (e.g. "history",
   // "war", "2025", "tracker") that appear across many trackers are stripped
   // — they generate false positives on unrelated headlines.
+  // Country fan-out (self-heal): an alert-level headline that names a
+  // country is also queued for that country's tracker (`israel` beside
+  // israel-palestine), at most MAX_COUNTRY_TRACKERS; routeCandidate applies
+  // the rule, this only lists the country trackers a headline names.
+  const states = loadStates();
+  const countryTrackerOf = countryTrackers(allTrackers, states);
   const inputs = trackers.map((t) => ({
     tracker: t,
     config: {
@@ -929,15 +935,13 @@ async function main() {
       ],
       searchContext: t.ai?.searchContext,
       focusEntities: anchors.bySlug.get(t.slug),
+      // A historical tracker never beats a live one that names what it lacks.
+      historical: t.temporal === 'historical',
+      // A frozen tracker loses exact ties (the heavy scan drops its updates).
+      frozen: !!t.frozen,
     },
   }));
   const indexMap = buildKeywordIndices(inputs.map((i) => i.config));
-  // Country fan-out (self-heal): an alert-level headline that names a
-  // country is also queued for that country's tracker (`israel` beside
-  // israel-palestine), at most MAX_COUNTRY_TRACKERS; routeCandidate applies
-  // the rule, this only lists the country trackers a headline names.
-  const states = loadStates();
-  const countryTrackerOf = countryTrackers(allTrackers, states);
   const countriesIn = buildCountryMatcher(states, new Set(countryTrackerOf.keys()));
   const countryTrackersIn = (title: string): string[] =>
     countriesIn(title).map((iso) => countryTrackerOf.get(iso)!).filter(Boolean);
