@@ -1,0 +1,182 @@
+name: Weekly Retro
+# A run the Worker scheduler dispatched carries the cron it stands in for in
+# its name; the guard job of GitHub's own schedule run looks for that marker
+# (scripts/ci/schedule-guard.ts). Empty for every other run: default name.
+run-name: ${{ inputs.scheduler_slot && format('{0} [scheduler {1}]', github.workflow, inputs.scheduler_slot) || '' }}
+
+# Plan step 11: every Monday, the week that just ended against the plan's
+# goals and against the week before, for the owner, in the PRIVATE ops chat:
+# what broke and healed itself, what waits on a decision, goals vs last week.
+# Deterministic (scripts/metrics/retro.ts, no model): the watchdog's state
+# (self-heal.yml's file, every version of the window, read only), the light
+# scan's triage log (state/light-scan), social history and engagement, the
+# data monitors as committed at each week's end, KPI freshness, quota and
+# the Spanish heroes.
+#
+# Writes, and is the only writer of:
+#   public/_metrics/retro/YYYY-Www.json and .md
+#   docs/incidents/YYYY-MM-DD-<problem>.md  — a postmortem stub per incident
+#       the watchdog first recorded that week, never overwritten (a human
+#       fills in the TODOs)
+#
+# The optional AI step that would propose up to three small PRs is not here.
+
+on:
+  # Monday 13:29 UTC, after the Monday metrics summary (05:41) and before the
+  # 14:00 nightly. The Worker scheduler dispatches it at 13:15
+  # (worker/handlers/dispatch.ts); this schedule is the fallback, skipped by
+  # the guard job when the slot is covered.
+  schedule:
+    - cron: '29 13 * * 1'
+  workflow_dispatch:
+    inputs:
+      scheduler_slot:
+        description: 'Set only by the Worker scheduler: the cron of the scheduled run this dispatch stands in for'
+        required: false
+        default: ''
+      week:
+        description: 'ISO week to report, e.g. 2026-W51 (default: the last complete week)'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Compute and print; commit nothing, send nothing'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-retro
+  cancel-in-progress: false
+
+jobs:
+  # One run per slot (scripts/ci/schedule-guard.ts): GitHub's schedule run
+  # stops here when the Worker scheduler already dispatched the same cron.
+  # Never blocks on its own failure: no output means the run goes ahead.
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v5
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        with:
+          sparse-checkout: scripts/ci/schedule-guard.ts
+          sparse-checkout-cone-mode: false
+      - name: Skip a schedule run the Worker scheduler already covered
+        id: check
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          WORKFLOW_FILE: weekly-retro.yml
+        run: npx --yes tsx@4 scripts/ci/schedule-guard.ts
+
+  retro:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      # The watchdog keeps resolved problems for 48 h only, so the retro reads
+      # every version of its state committed in the window, and each monitor
+      # as committed at the end of each week: three weeks of history, not the
+      # whole repository.
+      - name: Fetch recent history
+        run: git fetch -q --shallow-since="22 days ago" origin main || echo "::warning::could not deepen history; incidents and monitors of last week may read n/d"
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # Alerts sent and held come from the light scan's triage log (ADR-0005).
+      # Optional: without it the alert numbers are zero for both weeks and the
+      # summary says the log could not be read.
+      - name: Pull scan state
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull light-scan --optional
+
+      - name: Compute the retrospective
+        id: retro
+        env:
+          WEEK: ${{ inputs.week || '' }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+        run: |
+          if [ -n "$WEEK" ] && [[ ! "$WEEK" =~ ^[0-9]{4}-W[0-9]{2}$ ]]; then
+            echo "::error::week must look like 2026-W51"
+            exit 1
+          fi
+          ARGS=(--message-out "$RUNNER_TEMP/retro-message.txt" --paths-out "$RUNNER_TEMP/retro-paths.txt")
+          [ -n "$WEEK" ] && ARGS+=(--week "$WEEK")
+          [ "$DRY_RUN" = "true" ] && ARGS+=(--dry-run)
+          npx tsx scripts/metrics/weekly-retro.ts "${ARGS[@]}"
+          if [ "$DRY_RUN" != "true" ] && [ ! -s "$RUNNER_TEMP/retro-paths.txt" ]; then
+            echo "::error::the retro wrote no file"
+            exit 1
+          fi
+
+      - name: Commit and push
+        if: ${{ !inputs.dry_run }}
+        env:
+          WEEK: ${{ steps.retro.outputs.week }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PUSH_STATE_HINT: "The weekly retro is not on main. Re-run the workflow with the same week (postmortem stubs already on main are never overwritten)."
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Stage exactly what the script wrote: the retro pair and new stubs.
+          git add --pathspec-from-file="$RUNNER_TEMP/retro-paths.txt"
+          if git diff --cached --quiet; then
+            echo "weekly-retro: ${WEEK} unchanged — nothing to commit"
+            exit 0
+          fi
+          git commit -q -m "chore(metrics): weekly retro ${WEEK}"
+          bash scripts/ci/push-state.sh "weekly retro ${WEEK}"
+          # Verify the artefact, not the exit code.
+          git fetch -q origin main
+          if ! git cat-file -e "origin/main:public/_metrics/retro/${WEEK}.json"; then
+            echo "::error::push reported success but public/_metrics/retro/${WEEK}.json is not on origin/main"
+            exit 1
+          fi
+
+      # PRIVATE ops chat only: ops-alert.sh refuses when the alert chat equals
+      # the public channel (TELEGRAM_CHANNEL_ID is passed only for that guard).
+      - name: Send the retro to the owner (ops chat)
+        if: ${{ !inputs.dry_run }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          MSG="$RUNNER_TEMP/retro-message.txt"
+          if [ ! -s "$MSG" ]; then
+            echo "::error::no retro message was written"
+            exit 1
+          fi
+          bash scripts/ci/ops-alert.sh "$(cat "$MSG")"
+
+      - name: Alert the ops chat if the retro failed
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: bash scripts/ci/ops-alert.sh "⚠️ Weekly retro failed (weekly-retro.yml). No retrospective this Monday until it is re-run; see the run log."
