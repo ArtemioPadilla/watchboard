@@ -38,7 +38,9 @@ import worker, { type Env } from '../worker/index';
 const T0 = Date.parse('2026-12-19T12:00:00Z');
 const URL_BASE = 'https://push.watchboard.dev';
 const FCM = 'https://fcm.googleapis.com/fcm/send/abc123';
-const KEYS = { p256dh: 'BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM', auth: 'tBHItJI5svbpez7KI4CCXg' };
+// Fake, low-entropy keys of the right shape (65-byte point, 16-byte auth): a
+// real-looking sample trips secret scanners, and the Worker only checks shape.
+const KEYS = { p256dh: 'B' + 'A'.repeat(86), auth: 'A'.repeat(22) };
 const DIRECTORY = ['iran-conflict', 'israel', 'gaza-war', 'ukraine-war'];
 
 function fakeKv(seed: Record<string, unknown> = {}) {
