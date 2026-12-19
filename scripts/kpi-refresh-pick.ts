@@ -79,6 +79,8 @@ export const MAX_TRACKERS = 20;
 export const MAX_KPIS_PER_TRACKER = 10;
 /** A tracker whose update-log moved this recently is left to the nightly. */
 export const SKIP_RECENT_HOURS = 24;
+/** A tracker with a contradicted KPI is retried after this many days at most. */
+export const CONTRADICTED_COOLDOWN_DAYS = 2;
 /** A tracker this rotation attempted this recently waits its turn. */
 export const COOLDOWN_DAYS = 7;
 /** A tracker whose last session ran fewer searches than it had KPIs is due again after this. */
@@ -319,7 +321,12 @@ export function planRefresh(inputs: TrackerInput[], state: KpiRefreshState, now:
         continue;
       }
       const last = Date.parse(attempt?.lastAttempt ?? '');
-      if (!Number.isNaN(last) && now.getTime() - last < trackerCooldownDays(attempt, baseCooldown) * DAY) {
+      // A KPI a newer event of the tracker contradicts is wrong now, not merely
+      // old: it waits at most CONTRADICTED_COOLDOWN_DAYS, not the full cooldown.
+      const cooldown = stale.some((k) => k.contradicted)
+        ? Math.min(CONTRADICTED_COOLDOWN_DAYS, trackerCooldownDays(attempt, baseCooldown))
+        : trackerCooldownDays(attempt, baseCooldown);
+      if (!Number.isNaN(last) && now.getTime() - last < cooldown * DAY) {
         plan.skipped.cooldown.push(t.slug);
         continue;
       }

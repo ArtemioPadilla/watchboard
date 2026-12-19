@@ -256,6 +256,14 @@ describe('KPIs contradicted by the tracker\'s own events (check-kpi-contradictio
     expect(planRefresh(inputs, emptyState(), NOW, { count: 2 })).toEqual(planRefresh(inputs, emptyState(), NOW, { count: 2, contradicted: new Map() }));
   });
 
+  it('waits at most 2 days after an attempt instead of the full cooldown', () => {
+    const state = (d: number) => ({ ...emptyState(), trackers: { wrong: { lastAttempt: daysAgo(d), notFound: [] } } });
+    const t = [tracker('wrong', [kpi('rate', 1)])];
+    expect(planRefresh(t, state(1), NOW, { count: 1, contradicted }).skipped.cooldown).toEqual(['wrong']);
+    expect(planRefresh(t, state(3), NOW, { count: 1, contradicted }).trackers.map((x) => x.slug)).toEqual(['wrong']);
+    expect(planRefresh([tracker('wrong', [kpi('rate', 60)])], state(3), NOW, { count: 1 }).skipped.cooldown).toEqual(['wrong']);
+  });
+
   it('still respects the 24 h skip for a recently updated tracker', () => {
     const plan = planRefresh([tracker('wrong', [kpi('rate', 1)], { lastRun: daysAgo(0.5) })], emptyState(), NOW, { count: 1, contradicted });
     expect(plan.trackers).toEqual([]);
