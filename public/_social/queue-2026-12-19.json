@@ -424,7 +424,7 @@
     "image": null,
     "memegenUrl": null,
     "publishAt": "2026-12-19T22:00:00Z",
-    "status": "auto_approved",
+    "status": "posted",
     "estimatedCost": 0.01,
     "judge": {
       "method": "rules",
@@ -471,8 +471,15 @@
       }
     },
     "threadTweets": null,
-    "tweetId": null,
-    "postedAt": null
+    "tweetId": "at://did:plc:nul3cjuuve2xnf7xwzihjpyc/app.bsky.feed.post/3n4zzbnbg4f23",
+    "postedAt": "2026-12-19T22:00:41.766Z",
+    "approval": "auto",
+    "postedTo": {
+      "bluesky": {
+        "id": "at://did:plc:nul3cjuuve2xnf7xwzihjpyc/app.bsky.feed.post/3n4zzbnbg4f23",
+        "at": "2026-12-19T22:00:41.766Z"
+      }
+    }
   },
   {
     "id": "d2d7b2d2-a26c-4be7-9407-f22923f08b31",
@@ -682,7 +689,10 @@
     },
     "threadTweets": null,
     "tweetId": null,
-    "postedAt": null
+    "postedAt": null,
+    "droppedOn": {
+      "x": "permanent X API error (duplicate content or account restricted)"
+    }
   },
   {
     "id": "6b7abbea-e3b8-4567-9f7c-37db287edeca",
