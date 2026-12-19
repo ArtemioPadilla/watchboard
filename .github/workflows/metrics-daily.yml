@@ -17,7 +17,8 @@ run-name: ${{ inputs.scheduler_slot && format('{0} [scheduler {1}]', github.work
 #                                        summary of last week goes to the PRIVATE
 #                                        ops chat (owner decision 2026-12-15:
 #                                        measure each kind weekly and iterate)
-# /metrics/ fetches the metrics files at runtime, so no deploy is needed.
+# /metrics/ fetches the metrics files at runtime from the deployed site, so the
+# job dispatches deploy.yml after its commit (a GITHUB_TOKEN push starts none).
 #
 # Every source that needs a credential the repo does not have yet is a warning
 # and a null, never a 0 (docs/runbooks/secrets-and-variables.md lists them).
