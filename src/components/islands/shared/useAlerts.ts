@@ -31,6 +31,11 @@ export function useAlerts(enabled = true, trackerSlug?: string | null) {
       key: 'alerts:file',
       url: primary,
       fetchImpl: fetchWithFallback(fallback),
+      // Revalidate every poll: the edge answered `max-age=14400` (the zone's
+      // browser cache TTL), so the browser kept a 4-hour-old copy and the
+      // Worker's 60 s freshness (#535) never reached the reader. With the
+      // ETag a revalidation is a cheap 304.
+      init: { cache: 'no-cache' as RequestCache },
       ttlMs: ALERTS_TTL_MS,
       parse: async (res: Response): Promise<AlertsFile> => {
         const j = (await res.json()) as AlertsFile;

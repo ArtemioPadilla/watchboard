@@ -111,9 +111,10 @@ tells you how many entries no longer occur.
 the workflows read, what breaks without each one, and which are configured.
 Read it before concluding a feature is broken: **a missing secret is an empty
 string, not an error**, so the step usually goes green having done nothing,
-and of the repo variables only `X_POSTING_ENABLED` is set — the rest leave
-the Meta adapters, the freshness check and similar features off by default
-rather than failing.
+and the repo variables set as of 2026-12-19 are `X_POSTING_ENABLED` (true),
+`X_AUTO_MODE` (rules), `TRACKER_DRAFTS_PER_WEEK`, `LIGHT_SCAN_MAX_AGE_MIN` and
+`POSTHOG_PROJECT_ID` — the rest leave the Meta adapters and similar features
+off by default rather than failing.
 
 Infra alerts go to `TELEGRAM_ALERT_CHAT_ID` (private ops chat), **never**
 `TELEGRAM_CHANNEL_ID` (public channel with outside subscribers).
@@ -264,7 +265,7 @@ Three-phase matrix pipeline in `.github/workflows/update-data.yml`:
 
 **Phase 1 — Resolve:**
 - Finds eligible trackers (`updateIntervalDays` / `ai.updatePolicy` vs `lastRun`; active only)
-- **Quota guard** (`scripts/metrics/quota.ts`, #534): a 3-turn probe reads `rate_limit_event` from claude-code-action's execution file; ≥ 0.85 of the Max window alerts the ops chat, ≥ 0.95 or a rejected session drops trackers whose cadence is ≥ 7 days
+- **Quota guard** (`scripts/metrics/quota.ts`, #534): a 3-turn probe reads `rate_limit_event` from claude-code-action's execution file; ≥ 0.85 of the Max window alerts the ops chat, ≥ 0.95 or a rejected session (the event has carried no utilization figure so far — every `quota.json` reading is `null` — so in practice only a rejected session acts) drops trackers whose cadence is ≥ 7 days
 - `scripts/generate-sibling-brief.ts` — related trackers for the prompt: typed `related` links first (written by `scripts/ontology/suggest-related.ts` from shared articles, ON-02 #564; audit `ontology/related-audit.json`, rejections `ontology/related-overrides.json`, `--revert`; also shown as "Related trackers" on the dashboard), then graph siblings (shared happenings or ≥ 3 distinctive focus entities, ≤ 4, ON-11), then `ai.relatedTrackers`, then keyword overlap in `searchContext`, each group strongest evidence first; unknown slugs and drafts are dropped. Outputs `/tmp/sibling-brief.json` with each sibling's relation and `evidence`
 - `scripts/generate-review-manifest.ts` — per-tracker event gap detection. Window: `min(max(days_since_last_run, 7), 30)`. Outputs `trackers/{slug}/data/review-manifest.json` (gitignored)
 
@@ -301,7 +302,7 @@ Two workflows, **one writer per file** in `public/_hourly/`. Since ADR-0005 the 
 The branches keep no history; each writer uploads what it pushed as a 14-day Actions artifact (`*-state`). To read the state locally: `npx tsx scripts/ci/state-branch.ts pull light-scan hourly-scan telegram`.
 
 **Light scan** (`light-scan.yml` → `scripts/hourly-light-scan.ts`, every 15 min, no LLM):
-- Triggered by the Worker scheduler (`worker/handlers/dispatch.ts`, #416: a 15-min cron trigger calls `workflow_dispatch` with `GITHUB_DISPATCH_TOKEN`; without it — the case today — it warns and does nothing). GitHub's `schedule:` at `7,22,37,52` is the fallback, behind a `guard` job that skips a schedule run when a dispatch run started in the last 15 min
+- Triggered by the Worker scheduler (`worker/handlers/dispatch.ts`, #416: a 15-min cron trigger calls `workflow_dispatch` with `GITHUB_DISPATCH_TOKEN`, configured and dispatching since 2026-12-15; without it it warns and does nothing). GitHub's `schedule:` at `7,22,37,52` is the fallback, behind a `guard` job that skips a schedule run when a dispatch run started in the last 15 min
 - Polls a curated RSS subset (`tracker-feeds.ts`), Bluesky and Telegram (`realtime-sources.ts`) and GDACS. Every candidate carries the item's own publication date; undated items and items older than `MAX_ITEM_AGE_HOURS` (24) are dropped, pinned and reposted Bluesky posts skipped, and every fetch runs under a 15 s `withTimeout` (#401)
 - Scores with `keyword-match.ts` (`scoreCandidate`, `routeCandidate`, #543): a tracker's own entity names (from its slug, demonyms, other-language names) are anchors; anchor plus an event word or another hit is substance; sibling codes veto (MH370 scores zero for mh17); explainers, videos, live blogs and questions are scaled under the alert threshold; diacritics fold. `tests/scan-scoring.test.ts` replays 318 hand-labelled candidates and fails below the measured precision/recall floors
 - Entity anchors (ON-11, `scripts/lib/entity-anchors{,-node}.ts`, rebuilt each scan, ~0.5 s): a tracker's focus people, groups and places from `ontology/event-entities/` (≤ 3 trackers each, no countries, labels/terms/multi-word aliases only; reviewed exclusions with reasons in `ontology/entity-anchor-overrides.json`) found in the headline by the ON-05 extractor count as anchors; a candidate whose entity several trackers follow is queued once with `alsoTrackers` (pending + triage log; the heavy-scan prompt may update each), while the public alert, cooldown and dedupe stay with the best tracker
