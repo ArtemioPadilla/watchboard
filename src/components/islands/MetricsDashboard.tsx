@@ -11,6 +11,10 @@ import type { LatencyFile } from '../../lib/latency';
 import { DeciderShadowPanel } from './metrics/DeciderShadowPanel';
 import { SocialEngagementPanel } from './metrics/SocialEngagementPanel';
 import { TrafficPanel, isTrafficFile } from './metrics/TrafficPanel';
+import {
+  SelfHealPanel, parseSelfHealFile, parseHeroFreshness, parseKpiContradictions,
+  type SelfHealFileLite, type HeroFreshnessLite, type KpiContradictionsLite,
+} from './metrics/SelfHealPanel';
 import type { TrafficFile } from '../../../scripts/metrics/traffic-core';
 import type { SocialEngagementFile } from '../../lib/schemas';
 import type { ShadowFile } from '../../../scripts/lib/decider-shadow';
@@ -1492,6 +1496,9 @@ function MetricsDashboardInner() {
   const [deciderShadow, setDeciderShadow] = useState<ShadowFile | null>(null);
   const [engagement, setEngagement] = useState<SocialEngagementFile | null>(null);
   const [traffic, setTraffic] = useState<TrafficFile | null>(null);
+  const [selfHeal, setSelfHeal] = useState<SelfHealFileLite | null>(null);
+  const [heroFreshness, setHeroFreshness] = useState<HeroFreshnessLite | null>(null);
+  const [kpiContradictions, setKpiContradictions] = useState<KpiContradictionsLite | null>(null);
   const mountedRef = useRef(true);
 
   useEffect(() => {
@@ -1530,6 +1537,16 @@ function MetricsDashboardInner() {
       isObj(v) && Array.isArray(v.rows) && Array.isArray(v.highlights) && isObj(v.followers) && isObj(v.sources) && isObj(v.coverageStart), setEngagement);
     // Website sessions by channel, entry page and depth (scripts/metrics/traffic.ts).
     load<TrafficFile>('traffic.json', isTrafficFile, setTraffic);
+    // Self-heal watchdog record (#651) and the data monitors (#661); each parser
+    // returns null for anything that is not its file, and the panel says "no data yet".
+    const parsed = <T,>(file: string, parse: (v: unknown) => T | null, set: (v: T) => void) =>
+      fetch(`${BASE}/_metrics/${file}`)
+        .then(r => (r.ok ? r.json() : null))
+        .then((v: unknown) => { const p = parse(v); if (mountedRef.current && p) set(p); })
+        .catch(() => { /* panel shows "no data yet" */ });
+    parsed('self-heal.json', parseSelfHealFile, setSelfHeal);
+    parsed('hero-freshness.json', parseHeroFreshness, setHeroFreshness);
+    parsed('kpi-contradictions.json', parseKpiContradictions, setKpiContradictions);
   }, []);
 
   // Fetch index
@@ -1699,6 +1716,9 @@ function MetricsDashboardInner() {
 
       {/* Section 2: KPI Summary Row */}
       <KpiSummaryRow summary={summary} />
+
+      {/* Self-heal watchdog and data monitors (#651, #661) */}
+      <SelfHealPanel data={selfHeal} hero={heroFreshness} kpi={kpiContradictions} />
 
       {/* Latency SLO per stage (O-01) and audience series (AUD-03) */}
       <LatencyPanel data={latency} />

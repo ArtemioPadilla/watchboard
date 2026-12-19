@@ -32,7 +32,7 @@ import {
 import { isHollowDigest, postprocessEntries, mergeQueue, capContestedPerDay, capLanguagePerDay, SPANISH_LANGUAGE, BREAKING_MAX_AGE_HOURS } from './lib/social-judge.js';
 import { toSpanishLink } from './lib/social-links.js';
 import { RUNBOOK } from './lib/spanish-channels.js';
-import { eventToSlug } from '../src/lib/event-slug.js';
+import { eventPermalink } from '../src/lib/event-slug.js';
 import { resolveEventDate } from '../src/lib/timeline-utils.js';
 import { activeArcsFromDisk } from '../src/lib/ontology/arcs-node.js';
 import { shortDate, type Arc, type ArcLinkKind } from '../src/lib/ontology/arcs.js';
@@ -84,7 +84,7 @@ export interface TrackerContext {
    */
   arcs?: string;
   /**
-   * Event pages (https://watchboard.dev/<slug>/events/<date>-<id>) of the
+   * Event pages (https://watchboard.dev/<slug>/events/<date>-<id>/) of the
    * tracker's last week of events, so a post about one event links to it and
    * a link the model made up is replaced by the dashboard. Not in the prompt.
    */
@@ -102,11 +102,29 @@ const SITE = 'https://watchboard.dev';
 /** Event files whose pages count as known links (one week). */
 const LINKED_EVENT_DAYS = 7;
 
-/** The event page an event gets, as src/pages/[tracker]/events/[...slug].astro builds it; null when it has none. */
+/**
+ * The event page an event gets, as src/pages/[tracker]/events/[...slug].astro
+ * builds it; null when it has none. Built with the site's own
+ * `eventPermalink`, so it is the canonical URL byte for byte — trailing slash
+ * included. A hand-built link without it cost every click a 301 from GitHub
+ * Pages, and a redirect can drop the X card and the UTM parameters.
+ */
 export function eventPageUrl(tracker: string, evt: { id?: unknown; year?: unknown }, fileDate: string): string | null {
   if (typeof evt.id !== 'string' || !evt.id) return null;
   const date = typeof evt.year === 'string' ? resolveEventDate(evt.year) : null;
-  return `${SITE}/${tracker}/events/${eventToSlug(date ?? fileDate, evt.id)}`;
+  return `${SITE}${eventPermalink(tracker, date ?? fileDate, evt.id)}`;
+}
+
+/** An event page's URL in canonical form (origin + path with its trailing slash, no query); null for anything else. */
+function canonicalEventPage(link: string): string | null {
+  let url: URL;
+  try {
+    url = new URL(link);
+  } catch {
+    return null;
+  }
+  if (!/^\/[^/]+\/events\/[^/]+\/?$/.test(url.pathname)) return null;
+  return `${url.origin}${url.pathname.replace(/\/?$/, '/')}`;
 }
 
 function readRaw(p: string): string {
@@ -564,8 +582,11 @@ export function checkEventLink(link: string, tracker: string, known: ReadonlyMap
   }
   const m = /^\/([^/]+)\/events\/([^/]+)\/?$/.exec(url.pathname);
   if (!m) return link;
-  const page = `${url.origin}${url.pathname.replace(/\/$/, '')}`;
-  if (known.get(tracker)?.has(page) && m[1] === tracker) return link;
+  const page = canonicalEventPage(link)!;
+  const knownPages = new Set([...(known.get(tracker) ?? [])].map(k => canonicalEventPage(k) ?? k));
+  // A known page is stored in its canonical form (trailing slash, no query):
+  // the posters add their own UTM, and the slash-less form is a redirect.
+  if (knownPages.has(page) && m[1] === tracker) return page;
   return `${baseUrl.replace(/\/$/, '')}/${tracker}/`;
 }
 
@@ -583,7 +604,9 @@ export function writeQueueFromRaw(raw: unknown[], opts: {
   const eventLinks = new Map(opts.contexts.map(c => [c.slug, new Set(c.eventLinks ?? [])]));
   for (const e of entries) {
     const fixed = checkEventLink(e.link, e.tracker, eventLinks, opts.config.baseUrl);
-    if (fixed !== e.link) {
+    if (fixed !== e.link && canonicalEventPage(fixed) !== null) {
+      e.link = fixed; // the same event page, in canonical form
+    } else if (fixed !== e.link) {
       console.log(`[social-queue] ${e.tracker}: ${e.link} is not an event page of the last week — linking the dashboard`);
       e.link = fixed;
       if (e.image && /\/og\//.test(e.image)) e.image = null;

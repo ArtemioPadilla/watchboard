@@ -3,7 +3,9 @@
  * validates everything through Zod schemas, and returns typed data object.
  * Supports locale parameter for i18n: each data-{locale}/ file is used only
  * while it is a translation of the current English file (see locale-data.ts);
- * otherwise that file comes from data/.
+ * otherwise that file comes from data/. On a non-English locale, what came
+ * from data/ (meta, KPIs, events, era labels) is listed in `englishFallback`
+ * so the page can mark it `lang="en"` (fallback-lang.ts).
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -30,6 +32,7 @@ import type { Locale } from '../i18n/translations';
 import { aggregateTrackerData } from './geo-utils';
 import { loadAllTrackers } from './tracker-registry';
 import { isLocaleFileServable, recordedSourceHash, unwrapModule } from './locale-data';
+import { mergeFallbacks, type EnglishFallback } from './fallback-lang';
 import { deriveKpis, deriveMeta, inheritDayCounters } from './day-count';
 
 // ── Eagerly load all tracker data at build time ──
@@ -122,6 +125,16 @@ function servableLocaleFile(slug: string, locale: Locale, rel: string, enData: u
 
 // ── Helper: get a data file for a specific tracker, with locale fallback ──
 function getTrackerData(slug: string, filename: string, locale?: Locale): unknown {
+  return getServedTrackerData(slug, filename, locale).data;
+}
+
+/**
+ * The file `loadTrackerData` serves, and whether it is the English fallback on
+ * a non-English locale (`english`; false on English pages and when the
+ * translation is served). Callers record it in `englishFallback`
+ * (fallback-lang.ts).
+ */
+function getServedTrackerData(slug: string, filename: string, locale?: Locale): { data: unknown; english: boolean } {
   const key = `../../trackers/${slug}/data/${filename}`;
   const mod = dataModules[key];
   const enData = mod ? unwrapModule(mod) : undefined;
@@ -129,10 +142,11 @@ function getTrackerData(slug: string, filename: string, locale?: Locale): unknow
   // Locale-specific file only while it translates the current English file
   if (locale && locale !== 'en') {
     const localeData = servableLocaleFile(slug, locale, filename, enData);
-    if (localeData !== undefined) return localeData;
+    if (localeData !== undefined) return { data: localeData, english: false };
+    return { data: enData, english: enData !== undefined };
   }
-  // Fall back to English
-  return enData;
+  // English page
+  return { data: enData, english: false };
 }
 
 /** Data files that `/api/data/{slug}.json` serves (see tracker-data-payload.ts). */
@@ -171,9 +185,21 @@ const MONTH_NAMES: Record<string, string> = {
   '07': 'Jul', '08': 'Aug', '09': 'Sep', '10': 'Oct', '11': 'Nov', '12': 'Dec',
 };
 
-function loadTimeline(slug: string, eraLabel?: string, locale?: Locale) {
-  const timelineRaw = getTrackerData(slug, 'timeline.json', locale);
-  const eras = z.array(TimelineEraSchema).parse(timelineRaw ?? []);
+function loadTimeline(slug: string, eraLabel?: string, locale?: Locale): {
+  eras: z.infer<typeof TimelineEraSchema>[];
+  englishEventIds: string[];
+  englishEras: string[];
+} {
+  const englishEventIds: string[] = [];
+  const englishEras: string[] = [];
+  const timelineServed = getServedTrackerData(slug, 'timeline.json', locale);
+  const eras = z.array(TimelineEraSchema).parse(timelineServed.data ?? []);
+  if (timelineServed.english) {
+    for (const era of eras) {
+      englishEras.push(era.era);
+      for (const ev of era.events) englishEventIds.push(ev.id);
+    }
+  }
 
   // Collect partitioned daily events for this tracker. Each English partition
   // is replaced by its translation only while that translates the partition as
@@ -182,7 +208,7 @@ function loadTimeline(slug: string, eraLabel?: string, locale?: Locale) {
   const enPaths = Object.keys(eventModules).filter(p => p.startsWith(enPrefix));
   const useLocale = !!locale && locale !== 'en';
 
-  const dateModuleMap = new Map<string, { path: string; mod: any }>();
+  const dateModuleMap = new Map<string, { path: string; mod: any; english: boolean }>();
   for (const path of enPaths) {
     const dateMatch = path.match(/(\d{4}-\d{2}-\d{2})\.json$/);
     if (!dateMatch) continue;
@@ -190,14 +216,20 @@ function loadTimeline(slug: string, eraLabel?: string, locale?: Locale) {
     const localeData = useLocale
       ? servableLocaleFile(slug, locale!, `events/${path.slice(enPrefix.length)}`, unwrapModule(enMod))
       : undefined;
-    dateModuleMap.set(dateMatch[1], localeData !== undefined ? { path, mod: { default: localeData } } : { path, mod: enMod });
+    dateModuleMap.set(
+      dateMatch[1],
+      localeData !== undefined
+        ? { path, mod: { default: localeData }, english: false }
+        : { path, mod: enMod, english: useLocale },
+    );
   }
 
   const dailyEvents = [...dateModuleMap.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
-    .flatMap(([, { path, mod }]) => {
+    .flatMap(([, { path, mod, english }]) => {
       const raw = 'default' in mod ? mod.default : mod;
       const events = z.array(TimelineEventSchema).parse(raw);
+      if (english) for (const ev of events) englishEventIds.push(ev.id);
 
       const match = path.match(/(\d{4})-(\d{2})-(\d{2})\.json$/);
       if (match) {
@@ -218,10 +250,13 @@ function loadTimeline(slug: string, eraLabel?: string, locale?: Locale) {
     });
 
   if (dailyEvents.length > 0) {
-    eras.push({ era: eraLabel || 'Events', events: dailyEvents });
+    const label = eraLabel || 'Events';
+    eras.push({ era: label, events: dailyEvents });
+    // The partition era's label is tracker.json text, which is English.
+    if (useLocale) englishEras.push(label);
   }
 
-  return eras;
+  return { eras, englishEventIds, englishEras };
 }
 
 // ── Main loader ──
@@ -240,6 +275,11 @@ export interface TrackerData {
   meta: z.infer<typeof MetaSchema>;
   digests: z.infer<typeof DigestEntrySchema>[];
   missionTrajectory: z.infer<typeof MissionTrajectorySchema> | null;
+  /**
+   * On a non-English locale, what was served from the English files (marked
+   * `lang="en"` on the page, fallback-lang.ts); absent on English loads.
+   */
+  englishFallback?: EnglishFallback;
 }
 
 export function loadTrackerData(
@@ -258,13 +298,14 @@ export function loadTrackerData(
   const allTrackers = loadAllTrackers();
   const ownConfig = allTrackers.find(t => t.slug === slug);
   const buildNow = new Date();
-  let storedKpis = z.array(KpiSchema).parse(getTrackerData(slug, 'kpis.json', locale) ?? []);
+  const kpisServed = getServedTrackerData(slug, 'kpis.json', locale);
+  let storedKpis = z.array(KpiSchema).parse(kpisServed.data ?? []);
   if (locale && locale !== 'en') {
     const enKpis = z.array(KpiSchema).safeParse(getTrackerData(slug, 'kpis.json') ?? []);
     if (enKpis.success) storedKpis = inheritDayCounters(storedKpis, enKpis.data);
   }
   const kpis = ownConfig ? deriveKpis(storedKpis, ownConfig, buildNow) : storedKpis;
-  const timeline = loadTimeline(slug, eraLabel, locale);
+  const { eras: timeline, englishEventIds, englishEras } = loadTimeline(slug, eraLabel, locale);
   const mapPoints = z.array(MapPointSchema).parse(getTrackerData(slug, 'map-points.json', locale) ?? []);
   const mapLines = z.array(MapLineSchema).parse(getTrackerData(slug, 'map-lines.json', locale) ?? []);
 
@@ -297,7 +338,8 @@ export function loadTrackerData(
   const econ = z.array(EconItemSchema).parse(getTrackerData(slug, 'econ.json', locale) ?? []);
   const claims = z.array(ClaimSchema).parse(getTrackerData(slug, 'claims.json', locale) ?? []);
   const political = z.array(PolItemSchema).parse(getTrackerData(slug, 'political.json', locale) ?? []);
-  const storedMeta = MetaSchema.parse(getTrackerData(slug, 'meta.json', locale));
+  const metaServed = getServedTrackerData(slug, 'meta.json', locale);
+  const storedMeta = MetaSchema.parse(metaServed.data);
   const meta = ownConfig ? deriveMeta(storedMeta, ownConfig, buildNow) : storedMeta;
 
   const digests = z.array(DigestEntrySchema).parse(getTrackerData(slug, 'digests.json', locale) ?? []);
@@ -316,6 +358,9 @@ export function loadTrackerData(
   }
 
   const baseData: TrackerData = { kpis, timeline, mapPoints, mapLines, strikeTargets, retaliationData, assetsData, casualties, econ, claims, political, meta, digests, missionTrajectory };
+  if (locale && locale !== 'en') {
+    baseData.englishFallback = { meta: metaServed.english, kpis: kpisServed.english, eventIds: englishEventIds, eras: englishEras };
+  }
 
   // Check if this is an aggregate tracker — if so, merge child data
   const allConfigs = allTrackers.filter(t => t.status !== 'draft');
@@ -337,7 +382,20 @@ export function loadTrackerData(
     }).filter((d): d is TrackerData => d !== null);
 
     if (childrenData.length > 0) {
-      return aggregateTrackerData(baseData, childrenData);
+      const merged = aggregateTrackerData(baseData, childrenData);
+      if (baseData.englishFallback) {
+        // Meta is the parent's; KPIs the parent's when it has any, else the
+        // children's (English if any child's are); events and eras of all.
+        const parts = [baseData, ...childrenData].map((d) => d.englishFallback).filter((f): f is EnglishFallback => !!f);
+        merged.englishFallback = mergeFallbacks(
+          [...parts, { meta: false, kpis: false, eventIds: [], eras: ['Aggregated Events'] }],
+          {
+            meta: baseData.englishFallback.meta,
+            kpis: baseData.kpis.length > 0 ? baseData.englishFallback.kpis : childrenData.some((c) => c.englishFallback?.kpis),
+          },
+        );
+      }
+      return merged;
     }
   }
 

@@ -41,6 +41,7 @@ import type { TrackerConfig } from '../../lib/tracker-config';
 import { flattenTimelineEvents } from '../../lib/timeline-utils';
 import { selectLatestEvents } from '../../lib/latest-events';
 import { trackerDataUrl } from '../../lib/tracker-data-payload';
+import { FALLBACK_LANG, NO_FALLBACK } from '../../lib/fallback-lang';
 import { eventPermalink } from '../../lib/event-slug';
 import { countryName } from '../../lib/country-names';
 import { jsonLd } from '../../lib/json-ld';
@@ -59,7 +60,12 @@ const data = loadTrackerData(config.slug, config.eraLabel, isEnglish ? undefined
 // startDate by loadTrackerData (E4-01, day-count.ts).
 const { meta, kpis } = data;
 const flatEvents = flattenTimelineEvents(data.timeline);
-const latestEvents = selectLatestEvents(flatEvents);
+// English text served on a localized page is marked lang="en" (WCAG 3.1.2,
+// fallback-lang.ts). The data stays as loaded; the marks ride beside it.
+const fallback = data.englishFallback ?? NO_FALLBACK;
+const englishEventIds = new Set(fallback.eventIds);
+const latestEvents = selectLatestEvents(flatEvents).map((ev) =>
+  englishEventIds.has(ev.id) ? { ...ev, lang: FALLBACK_LANG } : ev);
 const categories = config.map?.categories ?? [];
 
 // Ontology graph (ON-09): built once per build, looked up by slug.
@@ -70,12 +76,16 @@ const sharedHappenings = trackerSharedHappenings(graph, config.slug);
 // and the title in the page locale (translated data when it is served).
 const sharedIds = new Set(sharedHappenings.map((h) => h.event));
 const ownSharedEvents = new Map(
-  flatEvents.filter((ev) => sharedIds.has(ev.id)).map((ev) => [ev.id, { date: ev.resolvedDate, title: ev.title }]),
+  flatEvents.filter((ev) => sharedIds.has(ev.id)).map((ev) => [ev.id, { date: ev.resolvedDate, title: ev.title, lang: englishEventIds.has(ev.id) ? FALLBACK_LANG : undefined }]),
 );
 
 const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
-const dataUrl = trackerDataUrl(basePath, config.slug, locale, servesLocaleData(config.slug, locale));
+const localizedPayload = servesLocaleData(config.slug, locale);
+const dataUrl = trackerDataUrl(basePath, config.slug, locale, localizedPayload);
+// A localized page reading the English payload shows English text throughout;
+// otherwise the localized payload lists what is English (fallback-lang.ts).
+const payloadAllEnglish = !isEnglish && !localizedPayload;
 
 // Status label from temporal + domain, in the page's language.
 const STATUS_LABELS: Record<Locale, { live: string; historical: string; fallback: string; domains: Record<string, string> }> = {
@@ -182,7 +192,7 @@ const faqSchema = isEnglish ? {
 
   <!-- Desktop layout -->
   <div class="desktop-layout">
-    <Header meta={meta} navSections={config.navSections} trackerSlug={config.slug} globeEnabled={config.globe?.enabled} statusLabel={statusLabel} pausedNote={paused} locale={locale} />
+    <Header meta={meta} navSections={config.navSections} trackerSlug={config.slug} globeEnabled={config.globe?.enabled} statusLabel={statusLabel} pausedNote={paused} locale={locale} englishMeta={fallback.meta} />
     <main id="main-content">
       {isEnglish && (
         <GeoBreadcrumb
@@ -195,7 +205,7 @@ const faqSchema = isEnglish ? {
         />
       )}
 
-      <HeroKpiCombo meta={meta} kpis={kpis} locale={locale} temporal={config.temporal} trackerName={config.shortName} />
+      <HeroKpiCombo meta={meta} kpis={kpis} locale={locale} temporal={config.temporal} trackerName={config.shortName} englishMeta={fallback.meta} englishKpis={fallback.kpis} />
 
       <DegradedSources client:idle trackerSlug={config.slug} />
 
@@ -231,7 +241,7 @@ const faqSchema = isEnglish ? {
           {config.sections.includes('economic') && <><h2 class="sr-only" id="economic">{heading.economic}</h2><EconGrid econ={data.econ} locale={locale} /></>}
           {config.sections.includes('claims') && <><h2 class="sr-only" id="claims">{heading.claims}</h2><ClaimsMatrix claims={data.claims} locale={locale} /></>}
           {config.sections.includes('political') && <><h2 class="sr-only" id="political">{heading.political}</h2><PoliticalGrid political={data.political} avatarLabels={config.politicalAvatars} locale={locale} /></>}
-          {config.sections.includes('timeline') && <><h2 class="sr-only" id="timeline">{heading.timeline}</h2><TimelineSectionLoader client:visible dataUrl={dataUrl} locale={locale} /></>}
+          {config.sections.includes('timeline') && <><h2 class="sr-only" id="timeline">{heading.timeline}</h2><TimelineSectionLoader client:visible dataUrl={dataUrl} locale={locale} allEnglish={payloadAllEnglish} /></>}
         </div>
       </div>
 

@@ -3,6 +3,7 @@ import type { Meta } from '../../lib/schemas';
 import type { NavSection } from '../../lib/tracker-config';
 import FreshnessBadge from '../islands/FreshnessBadge.tsx';
 import { t, navLabel, localePrefix, type Locale } from '../../i18n/translations';
+import { fallbackLang } from '../../lib/fallback-lang';
 
 interface Props {
   meta: Meta;
@@ -17,9 +18,11 @@ interface Props {
    *  swapped client-side from localStorage, so /es/ showed English to anyone
    *  who had never touched the language switcher). */
   locale?: Locale;
+  /** A localized page serves the English meta.json (fallback-lang.ts). */
+  englishMeta?: boolean;
 }
 
-const { meta, navSections, trackerSlug, globeEnabled = true, statusLabel = 'ACTIVE TRACKER', pausedNote, locale = 'en' } = Astro.props;
+const { meta, navSections, trackerSlug, globeEnabled = true, statusLabel = 'ACTIVE TRACKER', pausedNote, locale = 'en', englishMeta = false } = Astro.props;
 
 // Fallback for backward compat
 const sections = navSections ?? (await import('../../lib/constants')).NAV_SECTIONS;
@@ -34,7 +37,7 @@ const aboutHref = trackerSlug ? `${basePath}${trackerSlug}/about/` : `${basePath
       <a class="home-link" href={`${basePath}${localePrefix(locale)}`} title={t('header.home', locale)}><img class="home-mark" src={`${basePath}favicon-small.svg`} alt="Watchboard" width="20" height="20"></a>
       <span class="header-sep">&middot;</span>
       {!pausedNote && <span class="live-dot"></span>}
-      <span class="header-title" title={pausedNote} data-paused={pausedNote ? 'true' : undefined}><strong>{statusLabel}</strong> &mdash; {meta.operationName}</span>
+      <span class="header-title" title={pausedNote} data-paused={pausedNote ? 'true' : undefined}><strong>{statusLabel}</strong> &mdash; <span lang={fallbackLang(locale, englishMeta)}>{meta.operationName}</span></span>
       <FreshnessBadge lastUpdated={meta.lastUpdated} locale={locale} client:load />
     </div>
     <button class="mobile-menu-btn" aria-label={t('header.toggleMenu', locale)} aria-expanded="false">&#9776;</button>

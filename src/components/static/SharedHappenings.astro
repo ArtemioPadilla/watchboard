@@ -14,7 +14,7 @@ interface Props {
   trackerSlug: string;
   items: SharedHappeningView[];
   /** This tracker's events with a page: id → date and title in the page locale. */
-  ownEvents: Map<string, { date: string; title: string }>;
+  ownEvents: Map<string, { date: string; title: string; lang?: 'en' }>;
   locale: Locale;
   basePath: string;
 }
@@ -31,12 +31,15 @@ const hreflang = locale === 'en' ? undefined : 'en';
         const own = ownEvents.get(h.event);
         const date = own?.date ?? h.date;
         const title = own?.title ?? h.title;
+        // The graph's titles are the English data's; an own event is English
+        // when the page serves it from the English file (fallback-lang.ts).
+        const titleLang = locale === 'en' ? undefined : own ? own.lang : 'en';
         return (
           <li class="shared-item" data-happening={h.id}>
             <time datetime={date} class="shared-date">{formatShortDate(date, locale)}</time>
             {own
-              ? <a href={eventPermalink(trackerSlug, own.date, h.event, basePath)} hreflang={hreflang} class="shared-title">{title}</a>
-              : <span class="shared-title">{title}</span>}
+              ? <a href={eventPermalink(trackerSlug, own.date, h.event, basePath)} hreflang={hreflang} class="shared-title" lang={titleLang}>{title}</a>
+              : <span class="shared-title" lang={titleLang}>{title}</span>}
             {h.others.length > 0 && (
               <span class="shared-others">
                 {t('graph.alsoIn', locale)}:{' '}

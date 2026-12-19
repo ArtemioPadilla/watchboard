@@ -20,6 +20,10 @@ import { LATEST_EVENTS_LIMIT } from '../../src/lib/latest-events';
 import { neighbourEvidence, pageGraph, trackerActors, trackerSharedHappenings } from '../../src/lib/ontology/page-graph';
 import { entityPath, hasEntityPage } from '../../src/lib/ontology/entity-path';
 import { eventToSlug } from '../../src/lib/event-slug';
+import { loadTrackerData } from '../../src/lib/data';
+import { flattenTimelineEvents } from '../../src/lib/timeline-utils';
+import { selectLatestEvents } from '../../src/lib/latest-events';
+import HeroKpiCombo from '../../src/components/static/HeroKpiCombo.astro';
 
 const SITE = 'https://watchboard.dev';
 const SLUG = 'iran-conflict';
@@ -179,6 +183,90 @@ describe(`/${SLUG}/ in every locale`, () => {
       for (const id of ['events', 'timeline']) {
         expect(html.get(locale), `${locale} #${id}`).toContain(`id="${id}"`);
       }
+    }
+  });
+});
+
+// WCAG 3.1.2: a localized page serves English data wherever the translation
+// is not current (locale-data.ts), and that text must say it is English, or a
+// screen reader reads it with Spanish phonetics and a page translator skips it.
+// Only the English fallback is marked: translated text, and the English page,
+// carry no `lang="en"`.
+describe('English fallback text on localized pages carries lang="en"', () => {
+  const config = () => loadTrackerConfig(SLUG)!;
+  const heroH1 = (page: string) =>
+    [...clean(page).matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => m[1]).find((h) => h.includes('hero-kpi-tracker')) ?? '';
+  const kpiLabels = (page: string) => [...clean(page).matchAll(/<span class="hero-kpi-label"( lang="en")?>/g)].map((m) => Boolean(m[1]));
+  const latestProps = (page: string) => islands(page).find((i) => i.name === 'LatestEvents')!.props;
+
+  it('lists exactly the events served from the English files, which are the English text', () => {
+    const en = loadTrackerData(SLUG, config().eraLabel);
+    expect(en.englishFallback).toBeUndefined();
+    const enEvents = new Map(flattenTimelineEvents(en.timeline).map((e) => [e.id, JSON.stringify(e)]));
+    let marked = 0;
+    let translated = 0;
+    for (const { locale } of ROUTES.filter((r) => r.locale !== 'en')) {
+      const data = loadTrackerData(SLUG, config().eraLabel, locale);
+      const ids = new Set(data.englishFallback!.eventIds);
+      for (const ev of flattenTimelineEvents(data.timeline)) {
+        if (ids.has(ev.id)) {
+          marked++;
+          expect(JSON.stringify(ev), `${locale} ${ev.id}`).toBe(enEvents.get(ev.id));
+        } else {
+          translated++;
+        }
+      }
+    }
+    console.log(`fallback events marked: ${marked}, served translated: ${translated}`);
+    expect(marked + translated).toBeGreaterThan(0);
+  });
+
+  for (const { locale } of ROUTES) {
+    it(`${locale}: hero headline, operation name, KPI labels and latest events carry lang="en" only when English`, () => {
+      const page = html.get(locale)!;
+      const data = loadTrackerData(SLUG, config().eraLabel, locale === 'en' ? undefined : locale);
+      const fb = data.englishFallback ?? { meta: false, kpis: false, eventIds: [], eras: [] };
+      const h1 = heroH1(page);
+      if (fb.meta) expect(h1, locale).toContain('<span lang="en">');
+      else expect(h1, locale).not.toContain('lang="en"');
+      const header = clean(/<header class="site-header"[\s\S]*?<\/header>/.exec(page)?.[0] ?? '');
+      expect(header.includes(`&mdash; <span lang="en">`), `${locale} header`).toBe(fb.meta);
+
+      const labels = kpiLabels(page);
+      expect(labels.length).toBeGreaterThan(0);
+      expect(labels.every((l) => l === fb.kpis), locale).toBe(true);
+
+      const ids = new Set(fb.eventIds);
+      const latest = selectLatestEvents(flattenTimelineEvents(data.timeline));
+      const expectedMarks = latest.filter((e) => ids.has(e.id)).length;
+      expect((latestProps(page).match(/"lang":\[0,"en"\]/g) ?? []).length, locale).toBe(expectedMarks);
+      if (locale === 'en') expect(page).not.toMatch(/class="(hero-kpi-label|shared-title)"[^>]*lang="en"/);
+    });
+  }
+
+  // The translated path, pinned on the component: today's data may serve
+  // every file of iran-conflict in English.
+  it('a translated headline and KPI labels carry no lang; English ones do', async () => {
+    const meta = { dateline: 'x', heroHeadline: 'Titular traducido', heroSubtitle: '' };
+    const kpis = [{ id: 'a', label: 'Víctimas', value: '10', color: 'red', source: 's', contested: false }];
+    const render = async (props: Record<string, unknown>) =>
+      clean(await container.renderToString(HeroKpiCombo, { props: { meta, kpis, trackerName: 'T', ...props } }));
+    const translated = await render({ locale: 'es' });
+    expect(translated).not.toContain('lang="en"');
+    expect(translated).toContain('<span class="hero-kpi-label">Víctimas</span>');
+    const english = await render({ locale: 'es', englishMeta: true, englishKpis: true });
+    expect(english).toContain('<span lang="en">Titular traducido</span>');
+    expect(english).toContain('<span class="hero-kpi-label" lang="en">Víctimas</span>');
+    // An English page never marks, whatever it is told.
+    expect(await render({ locale: 'en', englishMeta: true, englishKpis: true })).not.toContain('lang="en"');
+  });
+
+  it('the timeline gets the English list, or is told its whole payload is English', () => {
+    for (const { locale } of ROUTES) {
+      const props = islands(html.get(locale)!).find((i) => i.name === 'TimelineSectionLoader')!.props;
+      const url = /"dataUrl":\[0,"([^"]*)"\]/.exec(props)![1];
+      const englishPayload = locale !== 'en' && !url.includes(`/api/data/${locale}/`);
+      expect(props, locale).toContain(`"allEnglish":[0,${englishPayload}]`);
     }
   });
 });

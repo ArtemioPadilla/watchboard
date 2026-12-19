@@ -16,6 +16,8 @@ interface Props {
   dataUrl: string;
   /** Page locale, known at build time, for the placeholder and error text. */
   locale?: Locale;
+  /** `dataUrl` is the English payload on a localized page: all of it is English text. */
+  allEnglish?: boolean;
 }
 
 const noteStyle: CSSProperties = {
@@ -41,14 +43,14 @@ function Placeholder({ locale, error }: { locale: Locale; error: boolean }) {
   );
 }
 
-export default function TimelineSectionLoader({ dataUrl, locale = 'en' }: Props) {
+export default function TimelineSectionLoader({ dataUrl, locale = 'en', allEnglish = false }: Props) {
   const { data, error } = useTrackerData(dataUrl);
 
   if (!data) return <Placeholder locale={locale} error={!!error} />;
 
   return (
     <Suspense fallback={<Placeholder locale={locale} error={false} />}>
-      <TimelineSection timeline={data.timeline} />
+      <TimelineSection timeline={data.timeline} pageLocale={locale} englishFallback={data.englishFallback} allEnglish={allEnglish} />
     </Suspense>
   );
 }

@@ -119,16 +119,18 @@ function LatestEventsInner({ events, maxVisible = DEFAULT_MAX_VISIBLE }: Props) 
                 <span className="latest-event-expand">{isExpanded ? '\u25B2' : '\u25BC'}</span>
               </span>
             </div>
-            <div className="latest-event-title">{ev.title}</div>
+            {/* `lang` is set only on events a localized page serves from
+                the English file (fallback-lang.ts). */}
+            <div className="latest-event-title" lang={ev.lang}>{ev.title}</div>
             {!isExpanded && ev.detail && (
-              <div className="latest-event-summary">
+              <div className="latest-event-summary" lang={ev.lang}>
                 {ev.detail.length > 120 ? ev.detail.slice(0, 120) + '...' : ev.detail}
               </div>
             )}
             {isExpanded && (
               <>
                 {ev.detail && (
-                  <div className="latest-event-body">{ev.detail}</div>
+                  <div className="latest-event-body" lang={ev.lang}>{ev.detail}</div>
                 )}
                 {ev.sources && ev.sources.length > 0 && (
                   <div className="latest-event-sources">

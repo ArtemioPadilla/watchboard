@@ -53,7 +53,7 @@ import { disclosureLine } from '../../src/lib/ai-disclosure.js';
 import { classifySource } from '../../src/lib/source-tiers.js';
 import { computeActivity, countKpiDeltas } from '../../src/lib/activity-index.js';
 import { resolveEventDate } from '../../src/lib/timeline-utils.js';
-import { eventToSlug } from '../../src/lib/event-slug.js';
+import { eventPermalink } from '../../src/lib/event-slug.js';
 import {
   TIER_WORD_ES, esShortDate, spanishChannels, spanishTelegramProblem, missingSpanishWarning, spanishTrackerUrl,
 } from './spanish-channels.js';
@@ -425,7 +425,7 @@ export type ChannelLang = 'en' | 'es';
 export function eventUrl(slug: string, e: EventLike, lang: ChannelLang = 'en'): string | null {
   const date = eventPageDate(e);
   if (!date || !e.id) return null;
-  return `${BASE_URL}/${slug}/events/${eventToSlug(date, e.id)}/?${lang === 'es' ? UTM_ES : UTM}`;
+  return `${BASE_URL}${eventPermalink(slug, date, e.id)}?${lang === 'es' ? UTM_ES : UTM}`;
 }
 
 /** A source's tier: what the data declares, never better than the fixed table allows. */
