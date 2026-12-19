@@ -223,3 +223,42 @@ describe('adaptive size and the quota trim', () => {
     expect(trimPlan(manual, no)).toBe(manual);
   });
 });
+
+describe('KPIs contradicted by the tracker\'s own events (check-kpi-contradictions.ts)', () => {
+  const contradicted = new Map([['wrong', new Set(['rate'])]]);
+
+  it('counts a contradicted KPI as stale whatever its date, and checks it first', () => {
+    const plan = planRefresh(
+      [tracker('wrong', [kpi('old', 90), kpi('rate', 2)])],
+      emptyState(), NOW, { count: 1, contradicted },
+    );
+    expect(plan.trackers[0].kpis.map((k) => k.id)).toEqual(['rate', 'old']);
+    expect(plan.trackers[0].kpis[0].contradicted).toBe(true);
+    expect(plan.trackers[0].staleCount).toBe(2);
+    expect(plan.trackers[0].contradictedCount).toBe(1);
+    expect(renderBrief(plan.trackers[0])).toMatch(/id "rate".*states a different figure/);
+  });
+
+  it('puts a tracker with a contradiction ahead of trackers with more stale KPIs', () => {
+    const plan = planRefresh(
+      [
+        tracker('many', [kpi('a', 300), kpi('b', 200), kpi('c', 100)]),
+        tracker('wrong', [kpi('rate', 1)]),
+      ],
+      emptyState(), NOW, { count: 2, contradicted },
+    );
+    expect(plan.trackers.map((t) => t.slug)).toEqual(['wrong', 'many']);
+  });
+
+  it('a fresh tracker with no contradiction is still not picked, and no map changes nothing', () => {
+    const inputs = [tracker('fresh', [kpi('a', 1)]), tracker('many', [kpi('a', 300)])];
+    expect(planRefresh(inputs, emptyState(), NOW, { count: 2, contradicted }).trackers.map((t) => t.slug)).toEqual(['many']);
+    expect(planRefresh(inputs, emptyState(), NOW, { count: 2 })).toEqual(planRefresh(inputs, emptyState(), NOW, { count: 2, contradicted: new Map() }));
+  });
+
+  it('still respects the 24 h skip for a recently updated tracker', () => {
+    const plan = planRefresh([tracker('wrong', [kpi('rate', 1)], { lastRun: daysAgo(0.5) })], emptyState(), NOW, { count: 1, contradicted });
+    expect(plan.trackers).toEqual([]);
+    expect(plan.skipped.recentlyUpdated).toEqual(['wrong']);
+  });
+});
