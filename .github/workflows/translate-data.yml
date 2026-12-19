@@ -82,7 +82,7 @@ jobs:
     outputs:
       skip: ${{ steps.check.outputs.skip }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         if: github.event_name == 'schedule'
         continue-on-error: true
         with:
@@ -110,10 +110,10 @@ jobs:
     timeout-minutes: 150
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Setup Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '22'
           cache: 'npm'
@@ -224,7 +224,7 @@ jobs:
         id: quota_probe
         if: steps.resolve.outputs.optional == 'true' && steps.resolve.outputs.slugs != ''
         continue-on-error: true
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: "--max-turns 3 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
@@ -305,7 +305,7 @@ jobs:
       - name: Translate strings (session 1)
         id: translate1
         if: steps.plan.outputs.batch1 != ''
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
@@ -346,7 +346,7 @@ jobs:
       - name: Translate strings (session 2)
         id: translate2
         if: ${{ !cancelled() && steps.plan.outputs.batch2 != '' && steps.quota1.outputs.proceed == 'true' }}
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
@@ -379,7 +379,7 @@ jobs:
       - name: Translate strings (session 3)
         id: translate3
         if: ${{ !cancelled() && steps.plan.outputs.batch3 != '' && steps.quota2.outputs.proceed == 'true' }}
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false

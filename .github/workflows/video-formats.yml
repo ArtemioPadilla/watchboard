@@ -113,7 +113,7 @@ jobs:
     steps:
       # `ref: main`, not github.sha: a re-run must see the post record an
       # earlier attempt pushed, or it would post again.
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: main
 
@@ -124,7 +124,7 @@ jobs:
       - name: Install ffmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
           cache: npm
@@ -187,7 +187,7 @@ jobs:
         if: steps.plan.outputs.skip != 'true'
         continue-on-error: true
         timeout-minutes: 12
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
           allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -223,7 +223,7 @@ jobs:
 
       - name: Restore pinned maps and voice model
         if: steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             .cache/natural-earth
@@ -238,7 +238,7 @@ jobs:
         if: steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
         run: cd video && npx tsx src/formats/cli.ts assets --geo-dir "$NE_DIR"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         if: steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
         with:
           python-version: '3.13'
@@ -265,7 +265,7 @@ jobs:
 
       - name: Upload the video and its working files
         if: steps.plan.outputs.skip != 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: video-${{ matrix.format }}-${{ github.run_id }}
           path: |

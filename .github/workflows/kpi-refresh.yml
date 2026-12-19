@@ -50,7 +50,7 @@ jobs:
       sha: ${{ steps.sha.outputs.sha }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: main
 
@@ -59,7 +59,7 @@ jobs:
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Setup Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '22'
           cache: 'npm'
@@ -106,7 +106,7 @@ jobs:
         id: quota_probe
         if: steps.pick.outputs.has_trackers == 'true'
         continue-on-error: true
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
           allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -151,7 +151,7 @@ jobs:
 
       - name: Upload plan
         if: steps.gate.outputs.has_trackers == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: kpi-refresh-plan
           path: ${{ runner.temp }}/kpi-refresh/plan.json
@@ -174,14 +174,14 @@ jobs:
       # Every job starts from the commit the plan was made on, so the finalize
       # check compares each agent's file with the same base.
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: ${{ needs.resolve.outputs.sha }}
           # The agent reads web pages; this job never pushes.
           persist-credentials: false
 
       - name: Setup Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '22'
           cache: 'npm'
@@ -190,7 +190,7 @@ jobs:
         run: npm ci
 
       - name: Download plan
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: kpi-refresh-plan
           path: ${{ runner.temp }}/kpi-refresh
@@ -226,7 +226,7 @@ jobs:
 
       - name: Re-verify KPIs with Claude Code
         id: refresh
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         continue-on-error: true
         with:
           allowed_bots: "github-actions[bot]"
@@ -323,7 +323,7 @@ jobs:
 
       - name: Upload the result
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: kpi-result-${{ matrix.slug }}
           path: ${{ runner.temp }}/kpi-result-${{ matrix.slug }}/
@@ -343,12 +343,12 @@ jobs:
       # into the current file, so the nightly's or a heavy scan's newer edits
       # in between are kept (scripts/kpi-refresh-check.ts mergeOntoMain).
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: main
 
       - name: Setup Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '22'
           cache: 'npm'
@@ -357,13 +357,13 @@ jobs:
         run: npm ci
 
       - name: Download plan
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: kpi-refresh-plan
           path: ${{ runner.temp }}/kpi-refresh
 
       - name: Download results
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         continue-on-error: true
         with:
           pattern: kpi-result-*
@@ -437,7 +437,7 @@ jobs:
     if: failure()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           sparse-checkout: scripts/ci
       # The PRIVATE ops chat, never the public channel: ops-alert.sh refuses
