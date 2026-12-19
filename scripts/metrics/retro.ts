@@ -217,13 +217,16 @@ export type GoalId = 'detect' | 'kpiStale' | 'staleHeroes' | 'duplicates' | 'wro
  * The plan's goals. `kpiStale` defaults to the freshness alarm's own
  * threshold (freshness.json `threshold`) when the file carries one.
  */
+// Goals from the owner-approved self-heal plan (2026-12-19, "Metas"): detection
+// < 3 h, stale KPIs < 50 % by 4 Jan (then < 25 %), stale heroes 0, cross-tracker
+// duplicates < 2 %, wrong-tracker alerts < 1 %, Spanish heroes 100 %.
 export const TARGETS: Record<GoalId, { label: string; unit: 'min' | 'share'; better: 'lower' | 'higher'; target: number }> = {
-  detect: { label: 'Tiempo en detectar una caída (mediana)', unit: 'min', better: 'lower', target: 120 },
+  detect: { label: 'Tiempo en detectar una caída (mediana)', unit: 'min', better: 'lower', target: 180 },
   kpiStale: { label: 'KPIs con más de 30 días', unit: 'share', better: 'lower', target: 0.5 },
-  staleHeroes: { label: 'Heroes viejos', unit: 'share', better: 'lower', target: 0.2 },
-  duplicates: { label: 'Eventos duplicados entre trackers', unit: 'share', better: 'lower', target: 0.05 },
-  wrongTracker: { label: 'Alertas al tracker equivocado', unit: 'share', better: 'lower', target: 0.1 },
-  esHeroes: { label: 'Heroes en español al día', unit: 'share', better: 'higher', target: 0.9 },
+  staleHeroes: { label: 'Heroes viejos', unit: 'share', better: 'lower', target: 0 },
+  duplicates: { label: 'Eventos duplicados entre trackers', unit: 'share', better: 'lower', target: 0.02 },
+  wrongTracker: { label: 'Alertas al tracker equivocado', unit: 'share', better: 'lower', target: 0.01 },
+  esHeroes: { label: 'Heroes en español al día', unit: 'share', better: 'higher', target: 1 },
 };
 
 // ── Computation ─────────────────────────────────────────────────────────

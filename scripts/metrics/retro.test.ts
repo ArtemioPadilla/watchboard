@@ -177,7 +177,7 @@ describe('computeRetro', () => {
 describe('compareGoals', () => {
   const base = { alerts: { wrongTrackerShare: null }, staleHeroes: null, esHeroes: null } as unknown as WeekNumbers;
   it('uses the freshness alarm threshold for KPIs and the direction of each goal', () => {
-    const goals = compareGoals({ ...base, kpiStaleShare: 0.4, detectMedianMin: 200, duplicateShare: 0.05 }, { ...base, kpiStaleShare: 0.4, detectMedianMin: 100, duplicateShare: 0.04 }, 0.3);
+    const goals = compareGoals({ ...base, kpiStaleShare: 0.4, detectMedianMin: 200, duplicateShare: 0.015 }, { ...base, kpiStaleShare: 0.4, detectMedianMin: 100, duplicateShare: 0.01 }, 0.3);
     const g = Object.fromEntries(goals.map((x) => [x.id, x]));
     expect(g.kpiStale).toMatchObject({ target: 0.3, met: false, trend: 'same' });
     expect(g.detect).toMatchObject({ met: false, trend: 'worse' });
