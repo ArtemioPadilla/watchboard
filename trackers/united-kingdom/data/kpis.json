@@ -6,10 +6,13 @@
     "color": "blue",
     "source": "UK Parliament / The National Archives",
     "contested": false,
-    "delta": "~1,099 years",
     "deltaNote": "From Athelstan's unification of England in 927 CE to 18 August 2026",
     "trend": "up",
-    "lastUpdated": "2026-08-18"
+    "lastUpdated": "2026-08-18",
+    "dayCounter": {
+      "from": "startDate",
+      "mode": "daysSince"
+    }
   },
   {
     "id": "uk-population",
