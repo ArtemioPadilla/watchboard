@@ -8,6 +8,7 @@
 import type { TrackerData } from './data';
 import type { Locale } from '../i18n/translations';
 import { flattenTimelineEvents, type FlatEvent } from './timeline-utils';
+import type { EnglishFallback } from './fallback-lang';
 
 export interface TrackerDataPayload {
   mapPoints: TrackerData['mapPoints'];
@@ -23,10 +24,28 @@ export interface TrackerDataPayload {
   econ: TrackerData['econ'];
   claims: TrackerData['claims'];
   political: TrackerData['political'];
+  /**
+   * Localized payloads only: the events and era labels served from the English
+   * files, so the timeline marks them `lang="en"` (fallback-lang.ts).
+   */
+  englishFallback?: PayloadEnglishFallback;
 }
 
-export function buildTrackerDataPayload(data: TrackerData): TrackerDataPayload {
-  return {
+/**
+ * The payload's form of `EnglishFallback`: `allEvents` instead of listing
+ * every id when no event is translated (the common case while only meta and
+ * KPIs are; 3,400 ids on /api/data/es/iran-conflict.json otherwise).
+ */
+export interface PayloadEnglishFallback extends Pick<EnglishFallback, 'eventIds' | 'eras'> {
+  allEvents: boolean;
+}
+
+/**
+ * @param opts.englishFallback include `data.englishFallback` (the localized
+ *   endpoint does; the English payload has nothing to mark).
+ */
+export function buildTrackerDataPayload(data: TrackerData, opts: { englishFallback?: boolean } = {}): TrackerDataPayload {
+  const payload: TrackerDataPayload = {
     mapPoints: data.mapPoints,
     mapLines: data.mapLines,
     events: flattenTimelineEvents(data.timeline),
@@ -41,6 +60,16 @@ export function buildTrackerDataPayload(data: TrackerData): TrackerDataPayload {
     claims: data.claims,
     political: data.political,
   };
+  if (opts.englishFallback && data.englishFallback) {
+    const english = new Set(data.englishFallback.eventIds);
+    const allEvents = payload.timeline.every((era) => era.events.every((ev) => english.has(ev.id)));
+    payload.englishFallback = {
+      allEvents,
+      eventIds: allEvents ? [] : data.englishFallback.eventIds,
+      eras: data.englishFallback.eras,
+    };
+  }
+  return payload;
 }
 
 /**

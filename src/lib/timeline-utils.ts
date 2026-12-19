@@ -2,6 +2,8 @@ import type { TimelineEra, TimelineEvent } from './schemas';
 
 export interface FlatEvent extends TimelineEvent {
   resolvedDate: string; // "YYYY-MM-DD"
+  /** 'en' when a localized page serves this event from the English file (fallback-lang.ts). */
+  lang?: 'en';
 }
 
 /**

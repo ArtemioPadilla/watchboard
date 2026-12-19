@@ -7,6 +7,9 @@ import { useLocale } from '../../i18n/useLocale';
 import IslandErrorBoundary from './shared/IslandErrorBoundary';
 import { IslandErrorFallback } from './shared/IslandErrorFallback';
 import { usableMedia, sizedThumbnail } from '../../lib/media-utils';
+import { englishLookup, fallbackLang } from '../../lib/fallback-lang';
+import type { PayloadEnglishFallback } from '../../lib/tracker-data-payload';
+import type { Locale } from '../../i18n/translations';
 
 /** The expanded-detail strip draws 120×80; 320 covers 2.5× screens. */
 const DETAIL_THUMB_WIDTH = 320;
@@ -24,6 +27,15 @@ function poleLabel(pole?: string): string | null {
 
 interface Props {
   timeline: TimelineEra[];
+  /** Page locale, known at build time; marks English fallback text with `lang="en"`. */
+  pageLocale?: Locale;
+  /** The localized payload's list of events and eras served in English. */
+  englishFallback?: PayloadEnglishFallback;
+  /**
+   * The payload is the English one (a localized page of a tracker with no
+   * translated file), so all of its text is English (fallback-lang.ts).
+   */
+  allEnglish?: boolean;
 }
 
 /** `status: "unverified"` (E4-09): a breaking or deadly event below the sourcing bar. */
@@ -72,8 +84,12 @@ export default function TimelineSection(props: Props) {
   );
 }
 
-function TimelineSectionInner({ timeline }: Props) {
+function TimelineSectionInner({ timeline, pageLocale, englishFallback, allEnglish = false }: Props) {
   const locale = useLocale();
+  // English text on a localized page says so (WCAG 3.1.2): the whole payload
+  // when it is the English one, else the eras and events data.ts listed.
+  const english = useMemo(() => englishLookup(englishFallback, allEnglish), [englishFallback, allEnglish]);
+  const eventLang = (ev: TimelineEvent) => fallbackLang(pageLocale, english.event(ev.id));
   const [selected, setSelected] = useState<TimelineEvent | null>(null);
   const yearRange = useMemo(() => computeYearRange(timeline), [timeline]);
 
@@ -112,7 +128,7 @@ function TimelineSectionInner({ timeline }: Props) {
         <div className="timeline-track">
           {timeline.map(era => (
             <div className="era-group" key={era.era}>
-              <div className="era-label">{era.era}</div>
+              <div className="era-label" lang={fallbackLang(pageLocale, english.era(era.era))}>{era.era}</div>
               <div className="tl-events">
                 {era.events.map((ev, i) => (
                   <div
@@ -123,7 +139,7 @@ function TimelineSectionInner({ timeline }: Props) {
                   >
                     <div className="tl-year">{ev.year}</div>
                     <div className={`tl-dot ${ev.type}${ev.active ? ' active' : ''}`} />
-                    <div className="tl-title">{ev.title}</div>
+                    <div className="tl-title" lang={eventLang(ev)}>{ev.title}</div>
                     {ev.status === 'unverified' && (
                       <UnverifiedBadge locale={locale} />
                     )}
@@ -140,8 +156,8 @@ function TimelineSectionInner({ timeline }: Props) {
             {selected.year}
             {selected.status === 'unverified' && <> <UnverifiedBadge locale={locale} /></>}
           </div>
-          <div className="tl-detail-title">{selected.title}</div>
-          <div className="tl-detail-body">{selected.detail}</div>
+          <div className="tl-detail-title" lang={eventLang(selected)}>{selected.title}</div>
+          <div className="tl-detail-body" lang={eventLang(selected)}>{selected.detail}</div>
           {usableMedia(selected.media).length > 0 && (
             <div className="tl-detail-media">
               {usableMedia(selected.media).filter(m => m.thumbnail).map((m, i) => (

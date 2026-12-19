@@ -28,7 +28,7 @@ export const getStaticPaths: GetStaticPaths = () => {
 
 export const GET: APIRoute = ({ props }) => {
   const { config, locale } = props as { config: { slug: string; eraLabel?: string }; locale: Locale };
-  const payload = buildTrackerDataPayload(loadTrackerData(config.slug, config.eraLabel, locale));
+  const payload = buildTrackerDataPayload(loadTrackerData(config.slug, config.eraLabel, locale), { englishFallback: true });
 
   return new Response(JSON.stringify(payload), {
     headers: { 'Content-Type': 'application/json' },

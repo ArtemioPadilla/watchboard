@@ -3,6 +3,7 @@ import type { KpiItem, Provenance } from '../../lib/schemas';
 import ProvenanceBadge from './ProvenanceBadge.astro';
 import type { Locale } from '../../i18n/translations';
 import { kpiAsOfLabel, type Temporal } from '../../lib/kpi-freshness';
+import { fallbackLang } from '../../lib/fallback-lang';
 
 interface Props {
   meta: {
@@ -16,6 +17,9 @@ interface Props {
   };
   kpis: KpiItem[];
   locale?: Locale;
+  /** A localized page serves the English meta.json / kpis.json (fallback-lang.ts). */
+  englishMeta?: boolean;
+  englishKpis?: boolean;
   /** Historical trackers never show "as of": their figures do not age. */
   temporal?: Temporal;
   /** Build clock; defaults to now. */
@@ -24,13 +28,16 @@ interface Props {
   trackerName?: string;
 }
 
-const { meta, kpis, locale = 'en', temporal = 'live', now = new Date(), trackerName } = Astro.props;
+const { meta, kpis, locale = 'en', temporal = 'live', now = new Date(), trackerName, englishMeta = false, englishKpis = false } = Astro.props;
 
 const cleanText = (s: string) =>
   s.replace(/<[^>]+>/g, ' ')
    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&middot;/g, '\u00B7')
    .replace(/\s{2,}/g, ' ').trim();
+// English text served on a localized page says so (WCAG 3.1.2).
+const headlineLang = fallbackLang(locale, englishMeta);
+const kpiLabelLang = fallbackLang(locale, englishKpis);
 ---
 <div class="hero-kpi-combo hero-kpi-strip">
   {/* The H1 names the tracker, then the headline; the AI badge sits beside
@@ -39,14 +46,14 @@ const cleanText = (s: string) =>
   <div class="hero-kpi-headline-row">
     <h1 class="hero-kpi-headline" title={cleanText(meta.heroHeadline)}>
       {trackerName && <span class="hero-kpi-tracker">{trackerName}<span class="hero-kpi-sep" aria-hidden="true"> · </span><span class="sr-only">: </span></span>}
-      {cleanText(meta.heroHeadline)}
+      {headlineLang ? <span lang={headlineLang}>{cleanText(meta.heroHeadline)}</span> : cleanText(meta.heroHeadline)}
     </h1>
     <ProvenanceBadge provenance={meta.provenance} locale={locale} class="hero-kpi-provenance" compact />
   </div>
   <div class="hero-kpi-right">
     {kpis.slice(0, 7).map(k => (
       <div class="hero-kpi-item">
-        <span class="hero-kpi-label">{k.label}</span>
+        <span class="hero-kpi-label" lang={kpiLabelLang}>{k.label}</span>
         <span class={`hero-kpi-value ${k.color}`}>
           {k.value}
           {k.trend && k.trend !== 'stable' && (
