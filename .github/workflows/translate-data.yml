@@ -234,7 +234,7 @@ jobs:
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          claude_args: "--max-turns 3 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
+          claude_args: "--max-turns 3 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
           prompt: 'Reply with exactly: ok'
 
       # Fails closed: ≥ 70% of the Max window, the warning band without a

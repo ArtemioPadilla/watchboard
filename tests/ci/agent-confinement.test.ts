@@ -3,8 +3,8 @@
  * that read the web, or text a model copied from it, run
  *
  *   - with an explicit `--allowedTools` list first in `claude_args`, without
- *     `Bash` and without `--dangerously-skip-permissions` (that flag is left
- *     only on the one-word quota probes, whose prompt is a constant);
+ *     `Bash` and without `--dangerously-skip-permissions` (no agent step keeps
+ *     that flag; the quota probes call no tool);
  *   - in a job whose checkout keeps no token in .git/config
  *     (`persist-credentials: false`; pushes set the remote themselves,
  *     tests/ci/push-after-claude-action.test.ts);
@@ -43,14 +43,13 @@ const CONFINED: Record<string, string[]> = {
   'self-review.yml#review#analyse': [],
 };
 
-/** The only agent steps allowed --dangerously-skip-permissions: one-word quota probes. */
-const PROBES = new Set([
-  'credential-canary.yml#canary#claude',
-  'kpi-refresh.yml#resolve#quota_probe',
-  'self-heal.yml#repair#quota_probe',
-  'translate-data.yml#translate#quota_probe',
-  'update-data.yml#resolve#quota_probe',
-]);
+/**
+ * Agent steps allowed --dangerously-skip-permissions: none. The one-word quota
+ * probes kept it until the round-2 audit (N7); they call no tool, and in
+ * print mode a tool nobody allowed is refused, not prompted for, so the
+ * probe still makes its one request and reads the rate_limit_event.
+ */
+const PROBES = new Set<string>([]);
 
 const files = readdirSync(WF).filter((f) => /\.ya?ml$/.test(f)).sort();
 const all = files.flatMap((f) =>
@@ -70,7 +69,7 @@ describe('web-reading agents are confined', () => {
     expect(Object.keys(CONFINED).filter((k) => !live.has(k))).toEqual([]);
   });
 
-  it('only the quota probes skip permissions', () => {
+  it('no agent step skips permissions, the quota probes included', () => {
     const bad = all
       .filter((a) => String(a.s.with?.claude_args ?? '').includes('--dangerously-skip-permissions'))
       .map((a) => key(a.f, a.job, a.s))

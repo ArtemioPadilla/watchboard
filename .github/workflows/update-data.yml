@@ -270,7 +270,7 @@ jobs:
           # plans can carry per-model weekly windows (seven_day_opus /
           # seven_day_sonnet), and a cheaper model's session would not report
           # the window the nightly spends.
-          claude_args: "--max-turns 3 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
+          claude_args: "--max-turns 3 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
           prompt: 'Reply with exactly: ok'
 
       - name: Quota guard
@@ -1839,9 +1839,9 @@ jobs:
           # success — no daily queue for five months, ~$0.74 of quota a night.
           # It only needs to read the prompt and write one file; nothing it
           # writes outside public/_social/ is committed (the commit step adds
-          # public/_metrics/ and public/_social/ only). The other claude steps
-          # in this workflow use --dangerously-skip-permissions; this one does
-          # not need to.
+          # public/_metrics/ and public/_social/ only). No claude step in this
+          # workflow uses --dangerously-skip-permissions any more (the quota
+          # probe dropped it too: it calls no tool).
           # timeout_minutes is not a valid input for this action; the
           # job-level timeout-minutes (above) bounds the run instead.
           claude_args: '--allowedTools "Read,Write,Edit" --max-turns 15'
