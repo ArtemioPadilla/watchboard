@@ -51,6 +51,14 @@ describe('isStaleKpi', () => {
     expect(isStaleKpi({ lastUpdated: daysAgo(400) }, NOW, 'historical')).toBe(false);
     expect(isStaleKpi({ dayCounter: { from: 'startDate' } }, NOW)).toBe(false);
   });
+
+  it('exempts a static KPI (a closed period\'s figure): never stale, never "as of"', () => {
+    expect(isStaleKpi({ lastUpdated: daysAgo(400), static: true }, NOW)).toBe(false);
+    expect(isStaleKpi({ static: true }, NOW)).toBe(false);
+    expect(needsAsOf({ lastUpdated: daysAgo(400), static: true }, NOW)).toBe(false);
+    expect(isStaleKpi({ lastUpdated: daysAgo(400), static: false }, NOW)).toBe(true);
+    expect(KpiSchema.safeParse({ id: 'adiz-incursions-2022', label: 'ADIZ Incursions (2022)', value: '1,737', color: 'red', source: 'Taiwan MND', contested: false, static: true }).success).toBe(true);
+  });
 });
 
 describe('kpiAsOfLabel', () => {

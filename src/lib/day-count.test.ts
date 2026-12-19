@@ -182,6 +182,13 @@ describe('inheritDayCounters', () => {
     expect(deriveKpis(out, { startDate: '2022-02-24' }, NOW)[0].value).toBe('1,749');
   });
 
+  it('gives a translated KPI the English `static` flag too', () => {
+    const out = inheritDayCounters([kpi({ id: 'adiz', label: 'Incursiones (2022)' }), kpi({ id: 'x' })], [kpi({ id: 'adiz', static: true }), kpi({ id: 'x' })]);
+    expect(out[0]).toMatchObject({ id: 'adiz', label: 'Incursiones (2022)', static: true });
+    expect(out[0].dayCounter).toBeUndefined();
+    expect(out[1].static).toBeUndefined();
+  });
+
   it('keeps a counter the translation already has', () => {
     const own = { from: '2022-02-24', mode: 'daysSince' as const };
     const out = inheritDayCounters([kpi({ id: 'a', dayCounter: own })], [kpi({ id: 'a', dayCounter: { from: 'startDate' } })]);

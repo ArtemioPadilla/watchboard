@@ -11,7 +11,7 @@
  *
  * Eligible: `status: active`, `temporal: live`, not frozen, with at least one
  * stale KPI (`isStaleKpi`: undated or older than KPI_STALE_DAYS; day counters
- * never). Skipped:
+ * and `static` KPIs never, not even on a manual run). Skipped:
  *   - trackers whose KPIs were updated within SKIP_RECENT_HOURS (update-log
  *     `sections.kpis.lastRun`, written when a nightly or heavy-scan run
  *     really changed kpis.json): that pass has just had its turn at them,
@@ -131,6 +131,12 @@ export interface TrackerAttempt {
   /** The session's own WebSearch / WebFetch counts (from its execution file); null when unknown. */
   searches?: number | null;
   fetches?: number | null;
+  /**
+   * KPI id → attempts in a row that reported it not found (kpi-refresh-check
+   * apply). Two or more make it a candidate for `static: true`, listed in the
+   * run's summary; nothing marks it automatically.
+   */
+  notFoundStreak?: Record<string, number>;
 }
 
 export interface KpiRefreshState {
@@ -227,7 +233,7 @@ export interface PickOptions {
   contradicted?: Map<string, Set<string>>;
 }
 
-type RawKpi = { id?: unknown; label?: unknown; value?: unknown; source?: unknown; lastUpdated?: unknown; dayCounter?: unknown };
+type RawKpi = { id?: unknown; label?: unknown; value?: unknown; source?: unknown; lastUpdated?: unknown; dayCounter?: unknown; static?: unknown };
 
 function isLive(c: TrackerInput['config']): boolean {
   return c.status === 'active' && (c.temporal ?? 'live') === 'live' && !c.frozen;
@@ -260,7 +266,8 @@ function plannedKpis(t: TrackerInput, now: Date, notFound: Set<string>, all: boo
   if (!Array.isArray(t.kpis)) return [];
   const out: PlannedKpi[] = [];
   for (const k of t.kpis as RawKpi[]) {
-    if (!k || typeof k !== 'object' || k.dayCounter || typeof k.id !== 'string') continue;
+    // Day counters count themselves; a static KPI (a closed period's figure) has nothing newer to find.
+    if (!k || typeof k !== 'object' || k.dayCounter || k.static === true || typeof k.id !== 'string') continue;
     const lastUpdated = typeof k.lastUpdated === 'string' ? k.lastUpdated : undefined;
     const wrong = contradicted.has(k.id);
     // A KPI its own tracker's newer events disprove is stale whatever its date.

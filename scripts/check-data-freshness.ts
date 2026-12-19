@@ -145,8 +145,9 @@ export interface FreshnessReport {
 
 /**
  * Every KPI on an active live tracker that is older than KPI_STALE_DAYS or
- * undated, oldest first. Historical trackers and day counters are exempt
- * (see src/lib/kpi-freshness.ts).
+ * undated, oldest first. Historical trackers, day counters and `static`
+ * KPIs (fixed figures of a closed period) are exempt and not counted in
+ * `liveCount` (see src/lib/kpi-freshness.ts).
  */
 export function collectStaleKpis(now: Date, root: string = ROOT): KpiFreshness {
   const trackersDir = join(root, 'trackers');
@@ -174,8 +175,8 @@ export function collectStaleKpis(now: Date, root: string = ROOT): KpiFreshness {
     }
     if (!Array.isArray(kpis)) continue;
 
-    for (const k of kpis as Array<{ id?: string; label?: string; lastUpdated?: string; dayCounter?: unknown }>) {
-      if (!k || typeof k !== 'object' || k.dayCounter) continue;
+    for (const k of kpis as Array<{ id?: string; label?: string; lastUpdated?: string; dayCounter?: unknown; static?: unknown }>) {
+      if (!k || typeof k !== 'object' || k.dayCounter || k.static === true) continue;
       liveCount++;
       const dates = { lastUpdated: typeof k.lastUpdated === 'string' ? k.lastUpdated : undefined };
       if (!isStaleKpi(dates, now)) {

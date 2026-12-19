@@ -6,6 +6,9 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
   structuredOutputFromExecution,
+  nextNotFoundStreak,
+  staticCandidates,
+  renderStaticCandidates,
   checkKpiEdits,
   mergeOntoMain,
   parseReport,
@@ -368,5 +371,38 @@ describe('apply records the adaptive size', () => {
     expect(r.status, r.stderr).toBe(0);
     const state = JSON.parse(readFileSync(join(box, 'state.json'), 'utf8'));
     expect(state.adaptive).toEqual({ count: 12, changedAt: NOW.toISOString(), reason: 'raised 8 → 12; trimmed for quota: 12 → 8 trackers: quota', ran: 0 });
+  });
+});
+
+describe('static candidates (not found twice in a row)', () => {
+  it('nextNotFoundStreak counts attempts in a row, resets a found KPI, keeps unchecked ones', () => {
+    const first = nextNotFoundStreak(undefined, [{ id: 'adiz-2022', outcome: 'not_found' }, { id: 'sorties', outcome: 'changed' }]);
+    expect(first).toEqual({ 'adiz-2022': 1 });
+    const prev = { lastAttempt: '2026-12-12T08:35:00Z', notFound: ['adiz-2022'], notFoundStreak: { ...first, 'old-one': 3 } };
+    expect(nextNotFoundStreak(prev, [{ id: 'adiz-2022', outcome: 'not_found' }, { id: 'old-one', outcome: 'verified' }])).toEqual({ 'adiz-2022': 2 });
+    // A state from before streaks: its last notFound list counts as one attempt.
+    expect(nextNotFoundStreak({ lastAttempt: 'x', notFound: ['a', 'b'] }, [{ id: 'a', outcome: 'not_found' }, { id: 'b', outcome: 'rejected' }])).toEqual({ a: 2 });
+  });
+
+  it('staticCandidates lists streaks of 2+, skipping KPIs already static, day counters and gone ones', () => {
+    const state = {
+      version: 1 as const,
+      updatedAt: '',
+      runs: [],
+      trackers: {
+        'taiwan-conflict': { lastAttempt: 'x', notFound: [], notFoundStreak: { 'adiz-incursions-2022': 3, 'pla-sorties': 1, gone: 4, marked: 2 } },
+        'cuba-crises': { lastAttempt: 'x', notFound: [], notFoundStreak: { 'missile-crisis-days': 2 } },
+      },
+    };
+    const kpis: Record<string, unknown> = {
+      'taiwan-conflict': [{ id: 'adiz-incursions-2022', label: 'ADIZ Incursions (2022)' }, { id: 'pla-sorties', label: 'x' }, { id: 'marked', label: 'm', static: true }],
+      'cuba-crises': [{ id: 'missile-crisis-days', label: 'Cuban Missile Crisis Duration' }],
+    };
+    const c = staticCandidates(state, (s) => kpis[s]);
+    expect(c.map((x) => `${x.slug}/${x.id}/${x.streak}`)).toEqual(['taiwan-conflict/adiz-incursions-2022/3', 'cuba-crises/missile-crisis-days/2']);
+    const md = renderStaticCandidates(c);
+    expect(md).toContain('### Candidates for `static: true` (2)');
+    expect(md).toContain('| taiwan-conflict | adiz-incursions-2022 | ADIZ Incursions (2022) | 3 |');
+    expect(renderStaticCandidates([])).toBe('');
   });
 });
