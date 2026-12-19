@@ -12,6 +12,15 @@
  * pairs are distinct facts that cite one roundup (a UN daily update, an
  * ISW assessment), which is why the title must agree.
  *
+ * Title-only pairs (2026-12-19 audit, step 6 item 6): grouping stopped
+ * almost entirely after September (59, 3, 1, 0 happenings a month) because
+ * overlapping trackers rarely cite the same URL for the same fact. Two
+ * trackers that declare each other related (`related` or
+ * `ai.relatedTrackers`, both directions) are allowed rule 1 alone — titles
+ * agree at overlap >= 0.6 with >= 3 common words, within TITLE_ONLY_MAX_DAYS
+ * — without a shared article (`titleOnlyPairs`). The weaker bands still
+ * need the article.
+ *
  * Clustering is union-find over confirmed pairs, strongest first, refusing
  * a merge that would put two events of one tracker in a happening or
  * stretch it beyond WINDOW_DAYS.
@@ -55,6 +64,8 @@ export interface PairSignals {
   a: string;
   b: string;
   articles: string[];
+  /** No shared article: the pair comes from `titleOnlyPairs` (related trackers, rule 1 only). */
+  titleOnly?: boolean;
   days: number;
   overlap: number;
   common: number;
@@ -143,6 +154,81 @@ export function candidatePairs(events: HpEvent[]): PairSignals[] {
   return [...pairs.values()].sort((p, q) => q.overlap - p.overlap || q.common - p.common || p.a.localeCompare(q.a) || p.b.localeCompare(q.b));
 }
 
+/** Title-only pairs may be at most this many days apart. */
+export const TITLE_ONLY_MAX_DAYS = 1;
+
+export const trackerPairKey = (a: string, b: string): string => [a, b].sort().join('|');
+
+/** Tracker pairs ("a|b", sorted) where each tracker declares the other related. */
+export function mutualRelatedPairs(declared: Map<string, Iterable<string>>): Set<string> {
+  const out = new Set<string>();
+  for (const [a, list] of declared) {
+    for (const b of list) {
+      if (a === b) continue;
+      if ([...(declared.get(b) ?? [])].includes(a)) out.add(trackerPairKey(a, b));
+    }
+  }
+  return out;
+}
+
+/**
+ * Pairs of events of two mutually related trackers whose titles meet rule 1
+ * within TITLE_ONLY_MAX_DAYS, that share no article (an article pair is
+ * already a candidate: `existing`).
+ */
+export function titleOnlyPairs(events: HpEvent[], related: Set<string>, existing: PairSignals[] = []): PairSignals[] {
+  if (related.size === 0) return [];
+  const have = new Set(existing.map((p) => `${p.a}|${p.b}`));
+  const byTracker = new Map<string, HpEvent[]>();
+  for (const e of events) {
+    if (!e.date) continue;
+    const l = byTracker.get(e.tracker) ?? [];
+    l.push(e);
+    byTracker.set(e.tracker, l);
+  }
+  const rule = CONFIRM_RULES[0];
+  const out: PairSignals[] = [];
+  for (const pair of [...related].sort()) {
+    const [ta, tb] = pair.split('|');
+    const A = byTracker.get(ta) ?? [];
+    const byDay = new Map<number, HpEvent[]>();
+    for (const e of byTracker.get(tb) ?? []) {
+      const d = dayNum(e.date!);
+      byDay.set(d, [...(byDay.get(d) ?? []), e]);
+    }
+    for (const a of A) {
+      const da = dayNum(a.date!);
+      for (let off = -TITLE_ONLY_MAX_DAYS; off <= TITLE_ONLY_MAX_DAYS; off++) {
+        for (const b of byDay.get(da + off) ?? []) {
+          const [ka, kb] = [keyOf(a), keyOf(b)].sort();
+          if (have.has(`${ka}|${kb}`)) continue;
+          const overlap = Math.round(titleOverlap(a.title, b.title) * 100) / 100;
+          if (overlap < rule.overlap) continue;
+          const common = commonWords(a.title, b.title);
+          if (common < rule.common) continue;
+          have.add(`${ka}|${kb}`);
+          const ea = new Set(a.titleEntities ?? []);
+          out.push({ a: ka, b: kb, articles: [], titleOnly: true, days: Math.abs(off), overlap, common, sharedTitleEntities: (b.titleEntities ?? []).filter((id) => ea.has(id)).sort() });
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Article candidates first, then title-only pairs, each strongest first (the
+ * order `cluster` merges in). Article pairs go first so a title-only pair
+ * can only add to the groups they form, never take a member from one: the
+ * union-find refuses a second event of one tracker, so whichever pair
+ * merges first wins.
+ */
+export function allPairs(events: HpEvent[], related: Set<string> = new Set()): PairSignals[] {
+  const cand = candidatePairs(events);
+  const byStrength = (p: PairSignals, q: PairSignals) => q.overlap - p.overlap || q.common - p.common || p.a.localeCompare(q.a) || p.b.localeCompare(q.b);
+  return [...cand, ...titleOnlyPairs(events, related, cand).sort(byStrength)];
+}
+
 /** Which confirmation rule a pair meets, or null. */
 export function confirmRule(p: Pick<PairSignals, 'overlap' | 'common' | 'sharedTitleEntities' | 'days'>): number | null {
   const i = CONFIRM_RULES.findIndex(
@@ -192,12 +278,20 @@ export function cluster(events: HpEvent[], pairs: PairSignals[], rejected: Set<s
   const ensure = (k: string) => { if (!parent.has(k)) { parent.set(k, k); members.set(k, new Set([k])); } };
   const decisions: PairDecision[] = [];
   for (const p of pairs) {
-    const titleRule = confirmRule(p);
-    const linked = titleRule === null && accepted.has(`${p.a}|${p.b}`);
+    const anyRule = confirmRule(p);
+    // A title-only pair has no article to back the weaker bands: rule 1 or nothing.
+    const titleRule = p.titleOnly && anyRule !== 0 ? null : anyRule;
+    const linked = titleRule === null && !p.titleOnly && accepted.has(`${p.a}|${p.b}`);
     const rule = linked ? -1 : titleRule;
     if (rejected.has(`${p.a}|${p.b}`)) { decisions.push({ ...p, decision: 'rejected-override', reason: 'pair rejected in ontology/happenings/overrides.json' }); continue; }
     if (rule === null) {
-      decisions.push({ ...p, decision: 'single-signal', reason: `same article within ${p.days} d, titles do not agree (overlap ${p.overlap}, ${p.common} common words, ${p.sharedTitleEntities.length} shared title entities)` });
+      decisions.push({
+        ...p,
+        decision: 'single-signal',
+        reason: p.titleOnly
+          ? `related trackers, no shared article, titles below rule 1 (overlap ${p.overlap}, ${p.common} common words)`
+          : `same article within ${p.days} d, titles do not agree (overlap ${p.overlap}, ${p.common} common words, ${p.sharedTitleEntities.length} shared title entities)`,
+      });
       continue;
     }
     ensure(p.a);
@@ -219,7 +313,8 @@ export function cluster(events: HpEvent[], pairs: PairSignals[], rejected: Set<s
       decision: 'confirmed',
       reason: linked
         ? 'ingest link: the model linked the events and ingest-accept.ts accepted it (same article within the window); titles do not agree'
-        : `rule ${rule + 1}: overlap >= ${CONFIRM_RULES[rule].overlap}, >= ${CONFIRM_RULES[rule].common} common words${CONFIRM_RULES[rule].entity ? ', a shared title actor' : ''}${CONFIRM_RULES[rule].sameDay ? ', same day' : ''}`,
+        : `rule ${rule + 1}: overlap >= ${CONFIRM_RULES[rule].overlap}, >= ${CONFIRM_RULES[rule].common} common words${CONFIRM_RULES[rule].entity ? ', a shared title actor' : ''}${CONFIRM_RULES[rule].sameDay ? ', same day' : ''}` +
+          (p.titleOnly ? '; no shared article, the two trackers declare each other related' : ''),
     });
   }
   const happenings: Happening[] = [];

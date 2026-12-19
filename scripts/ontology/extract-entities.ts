@@ -25,7 +25,7 @@ import { pathToFileURL } from 'node:url';
 import { ENTITY_FILE, EntityFileSchema, EventEntitiesFileSchema, type Entity, type EventEntities } from '../../src/lib/ontology/schemas';
 import { buildGazetteer, geoparse, normalizeName, type Gazetteer } from '../../src/lib/gazetteer';
 import { gazetteerInputsOf, gitRefFromArgv, loadCorpus, type CorpusEvent } from './lib/corpus';
-import { buildMatcher, extractEntities, lowercaseDominant, type Matcher } from './lib/entity-extract';
+import { buildMatcher, extractEntities, fold, lowercaseDominant, tokenize, type Matcher, type Mention } from './lib/entity-extract';
 
 const ROOT = process.cwd();
 const ENTITIES_DIR = path.join(ROOT, 'ontology', 'entities');
@@ -36,6 +36,43 @@ export interface Catalog {
   fetchedAt: string;
   terms: { term: string; id: string }[];
   dropSurfaces: { id: string; surface: string }[];
+  contextRejects?: ContextReject[];
+}
+
+/**
+ * A mention of `id` that is the wrong entity in a given context
+ * (`overrides.json` `contextRejects`, 2026-12-19 audit step 6 item 3):
+ * "Bundibugyo virus" is the Ebola strain, not Bundibugyo District, and
+ * "Republicans" in a French tracker are Les Républicains, not the US party.
+ * A mention is rejected when every condition given holds: `followedBy`
+ * matches the text right after it (case-insensitive, anchored at the start),
+ * the tracker's country is in `countries`. An entity whose every mention is
+ * rejected leaves the event.
+ */
+export interface ContextReject {
+  id: string;
+  followedBy?: string;
+  countries?: string[];
+  reason: string;
+}
+
+/** The text right after a mention, in the field it was found in. */
+export function textAfter(m: Mention, ev: { title: string; detail: string }): string {
+  // Token offsets are in the folded text (diacritics stripped), so slice that.
+  const text = fold(m.field === 'title' ? ev.title : ev.detail);
+  const toks = tokenize(text);
+  const n = tokenize(m.surface).length;
+  const last = toks[m.at + n - 1];
+  return last ? text.slice(last.start + last.raw.length) : '';
+}
+
+export function rejectedByContext(m: Mention, ev: { title: string; detail: string }, rules: ContextReject[], trackerCountry?: string): boolean {
+  return rules.some((r) => {
+    if (r.id !== m.entity) return false;
+    if (r.countries && !(trackerCountry && r.countries.includes(trackerCountry.toUpperCase()))) return false;
+    if (r.followedBy && !new RegExp(`^(?:${r.followedBy})`, 'iu').test(textAfter(m, ev))) return false;
+    return true;
+  });
 }
 
 export function loadCatalog(dir = ENTITIES_DIR): Catalog {
@@ -53,8 +90,11 @@ export function loadCatalog(dir = ENTITIES_DIR): Catalog {
   const terms = audit.decisions
     .filter((d) => (d.outcome === 'accepted' || d.outcome === 'merged') && d.qid && ids.has(d.qid))
     .map((d) => ({ term: d.term, id: d.qid! }));
-  const overrides = JSON.parse(fs.readFileSync(path.join(dir, 'overrides.json'), 'utf8')) as { dropSurfaces?: { id: string; surface: string }[] };
-  return { entities, fetchedAt, terms, dropSurfaces: overrides.dropSurfaces ?? [] };
+  const overrides = JSON.parse(fs.readFileSync(path.join(dir, 'overrides.json'), 'utf8')) as {
+    dropSurfaces?: { id: string; surface: string }[];
+    contextRejects?: ContextReject[];
+  };
+  return { entities, fetchedAt, terms, dropSurfaces: overrides.dropSurfaces ?? [], contextRejects: overrides.contextRejects ?? [] };
 }
 
 /** Normalised label/alias → entity id, for names only one place or state answers to. */
@@ -86,8 +126,18 @@ export function withoutNames(text: string, names: string[]): string {
   return out;
 }
 
-export function extractEvent(m: Matcher, gz: Gazetteer, places: Map<string, string>, ev: CorpusEvent, trackerCountry?: string): EventEntities {
-  const x = extractEntities(m, ev, trackerCountry);
+export function extractEvent(
+  m: Matcher,
+  gz: Gazetteer,
+  places: Map<string, string>,
+  ev: CorpusEvent,
+  trackerCountry?: string,
+  contextRejects: ContextReject[] = [],
+): EventEntities {
+  const raw = extractEntities(m, ev, trackerCountry);
+  const mentions = contextRejects.length ? raw.mentions.filter((mm) => !rejectedByContext(mm, ev, contextRejects, trackerCountry)) : raw.mentions;
+  const keptIds = new Set(mentions.map((mm) => mm.entity));
+  const x = { ...raw, mentions, entities: raw.entities.filter((id) => keptIds.has(id)), agent: raw.agent && keptIds.has(raw.agent) ? raw.agent : undefined };
   const out: EventEntities = { entities: x.entities };
   if (x.agent) out.agent = x.agent;
   // A person's name is not a place: "Santiago Peña" must not put a
@@ -142,7 +192,7 @@ export function run(opts: { root?: string; gitRef?: string; catalog?: Catalog } 
   const byTracker: RunResult['summary']['byTracker'] = {};
   for (const ev of corpus.events) {
     const country = corpus.trackers.get(ev.tracker)?.country;
-    const r = extractEvent(m, gz, places, ev, country);
+    const r = extractEvent(m, gz, places, ev, country, catalog.contextRejects ?? []);
     const map = perTracker.get(ev.tracker) ?? new Map();
     if (map.has(ev.id)) { duplicateIds++; continue; }
     map.set(ev.id, r);

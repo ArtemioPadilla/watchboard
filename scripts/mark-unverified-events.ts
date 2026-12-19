@@ -9,6 +9,14 @@
  * `scripts/fix-aggregator-sources.ts`: until the tiers are corrected, a
  * Google News link labelled tier 2 would count as a tier 2 source.
  *
+ * Second rule (2026-12-19 audit, step 6 item 4): an event in a daily
+ * partition whose sources are all tier 4 by the table (a Google News or
+ * AllAfrica link, a Telegram post, Wikipedia) is marked too, whatever its
+ * impact, and an `eventConfidence: "verified"` on it becomes "unverified":
+ * 972 such events carried no badge and 66 of them claimed "verified".
+ * Timeline eras are left to the first rule only: their tier-4 sources are
+ * mostly encyclopedia background for pre-tracker history.
+ *
  * Re-runnable: an event already marked is left alone. By default it only
  * adds the status, so a status the pipeline set for another reason is never
  * cleared; `--clear` also removes it from events that now meet the bar (a
@@ -24,8 +32,8 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { assessEvent, type VerificationResult } from '../src/lib/event-verification';
-import { appendProp, parseLocated, prop, removeProp, spliceOrStringify, type JsonNode, type TextEdit } from './lib/json-splice';
+import { assessEvent, effectiveTier, type VerificationResult } from '../src/lib/event-verification';
+import { appendProp, parseLocated, prop, removeProp, replaceValue, spliceOrStringify, type JsonNode, type TextEdit } from './lib/json-splice';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -34,7 +42,7 @@ export interface MarkChange {
   file: string;
   id: string;
   title: string;
-  action: 'marked' | 'cleared';
+  action: 'marked' | 'cleared' | 'confidence';
   reason: string;
 }
 
@@ -59,6 +67,12 @@ function eventPairs(text: string, scope: 'events' | 'timeline'): Array<{ ev: Rec
   return out;
 }
 
+/** Every source is tier 4 by the table (at least one source). */
+export function allSourcesTier4(ev: Record<string, unknown>): boolean {
+  const sources = Array.isArray(ev.sources) ? ev.sources.filter((s) => s && typeof s === 'object') : [];
+  return sources.length > 0 && sources.every((s) => effectiveTier(s as Record<string, unknown>) >= 4);
+}
+
 /** Plan one file. `data` is re-parsed from `text` so the in-memory change mirrors the splice. */
 export function planMarks(
   text: string,
@@ -78,8 +92,15 @@ export function planMarks(
   const edits: TextEdit[] = [];
   const changes: MarkChange[] = [];
   pairs.forEach(({ ev, node }, i) => {
-    const r: VerificationResult = assessEvent(ev);
+    const assessed: VerificationResult = assessEvent(ev);
+    const tier4Only = scope === 'events' && allSourcesTier4(ev);
+    const r = tier4Only && assessed.verified ? { ...assessed, verified: false, reason: 'every source is tier 4' } : assessed;
     const base = { tracker: ctx.tracker, file: ctx.file, id: String(ev.id ?? '?'), title: String(ev.title ?? ''), reason: r.reason };
+    if (tier4Only && ev.eventConfidence === 'verified') {
+      edits.push(replaceValue(node, 'eventConfidence', 'unverified')!);
+      objs[i].eventConfidence = 'unverified';
+      changes.push({ ...base, action: 'confidence', reason: 'every source is tier 4: eventConfidence verified → unverified' });
+    }
     if (!r.verified && ev.status !== 'unverified') {
       edits.push(prop(node, 'status') ? replaceStatus(node) : appendProp(text, node, 'status', 'unverified'));
       objs[i].status = 'unverified';
@@ -142,8 +163,13 @@ function main(argv: string[]): number {
   const write = !argv.includes('--dry-run');
   const res = markAll({ trackersDir, tracker: arg('--tracker'), write, clear: argv.includes('--clear') });
   const marked = res.changes.filter((c) => c.action === 'marked').length;
-  const cleared = res.changes.length - marked;
-  console.log(`[mark-unverified] ${write ? 'wrote' : 'dry run:'} ${marked} marked unverified, ${cleared} cleared, in ${res.files} files`);
+  const tier4 = res.changes.filter((c) => c.action === 'marked' && c.reason === 'every source is tier 4').length;
+  const confidence = res.changes.filter((c) => c.action === 'confidence').length;
+  const cleared = res.changes.filter((c) => c.action === 'cleared').length;
+  console.log(
+    `[mark-unverified] ${write ? 'wrote' : 'dry run:'} ${marked} marked unverified (${tier4} because every source is tier 4), ` +
+      `${confidence} eventConfidence verified → unverified, ${cleared} cleared, in ${res.files} files`,
+  );
   if (res.reserialised.length) console.log(`[mark-unverified] WARNING: ${res.reserialised.length} files re-serialised: ${res.reserialised.slice(0, 5).join(', ')}`);
   if (argv.includes('--list')) for (const c of res.changes) console.log(`  ${c.action} ${c.tracker}/${c.file} ${c.id} — ${c.title.slice(0, 90)} (${c.reason})`);
   return 0;
