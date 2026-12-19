@@ -90,7 +90,8 @@ interface VideoPostRecord {
   videoFile: string;
   narrationFile: string;
   caption_en: string;
-  caption_es: string;
+  /** Only when an item has a current Spanish headline (see buildCaptionEs). */
+  caption_es?: string;
   hashtags: string[];
   trackerSlugs: string[];
   trackerHeadlines: Record<string, string>;
@@ -203,9 +204,15 @@ export function buildCaptionEn(meta: VideoMeta, type: VideoType = VIDEO_TYPE, le
  * buildTelegramVideoCaptionEs). It carries every Spanish headline the brief
  * has, and stays empty of English ones.
  */
-export function buildCaptionEs(meta: VideoMeta, type: VideoType = VIDEO_TYPE): string {
+export function buildCaptionEs(meta: VideoMeta, type: VideoType = VIDEO_TYPE): string | null {
   const lines = spanishLines(meta).map((l) => l.headline);
-  const body = lines.length > 0 ? `${lines.join('\n')}\n\n` : '';
+  // The brief format (#628) carries event headlines, which have no Spanish
+  // version: from 2026-12-17 every record held a Spanish caption with a title,
+  // a link and nothing to say. No Spanish headline, no Spanish caption — the
+  // Spanish cut is not posted either (buildBlueskyVideoTextEs and the Spanish
+  // Telegram caption are null on the same condition).
+  if (lines.length === 0) return null;
+  const body = `${lines.join('\n')}\n\n`;
   const label = disclosureLine({ locale: 'es' });
   if (type === 'progress') {
     return `\uD83C\uDF31 Resumen de Progreso Watchboard \u2014 ${meta.date}\n\n${body}https://watchboard.dev\n\n${label}`;
@@ -270,13 +277,14 @@ function buildInitialRecord(meta: VideoMeta, platforms: SocialPlatform[], lexico
   // never existed, written into every post record since the narrated cut
   // became the default. Nothing reads the field yet, which is why it lasted.
   const narrationFile = narratedName(videoFile);
+  const captionEs = buildCaptionEs(meta);
 
   return {
     date: meta.date,
     videoFile,
     narrationFile,
     caption_en: buildCaptionEn(meta, VIDEO_TYPE, lexicon),
-    caption_es: buildCaptionEs(meta),
+    ...(captionEs ? { caption_es: captionEs } : {}),
     hashtags: videoHashtags(),
     trackerSlugs: meta.trackers.map((t) => t.slug),
     trackerHeadlines: Object.fromEntries(meta.trackers.map((t) => [t.slug, t.headline])),
@@ -309,7 +317,7 @@ function createBlueskyAdapter(lexicon?: CaseLexicon): SocialPlatform {
       console.log(`[bluesky] Logged in as ${handle}`);
 
       const postText = buildBlueskyPostText(meta, VIDEO_TYPE, lexicon);
-      const link = blueskyLeadLink(postText, { date: meta.date, trackers: meta.trackers });
+      const link = blueskyLeadLink(postText, { date: meta.date, trackers: meta.trackers }, briefKind(VIDEO_TYPE));
       const altText = VIDEO_TYPE === 'deepdive'
         ? `Watchboard explainer video for ${meta.date}, narrated in English: ${meta.trackers[0]?.headline ?? ''} (${meta.trackers[0]?.name ?? ''}).`
         : `Watchboard ${kindLabel(VIDEO_TYPE)} video for ${meta.date}, narrated in English. Covers: ${meta.trackers.map(t => t.name).join(', ')}.`;
@@ -350,7 +358,7 @@ function createSpanishBlueskyAdapter(): SocialPlatform {
       const agent = new BskyAgent({ service: 'https://bsky.social' });
       await agent.login({ identifier: es.handle, password: es.password });
       console.log(`[bluesky-es] Logged in as ${es.handle}`);
-      const link = blueskyLeadLinkEs(postText, brief);
+      const link = blueskyLeadLinkEs(postText, brief, briefKind(VIDEO_TYPE));
       const altText = `Video del resumen ${VIDEO_TYPE === 'progress' ? 'de avances' : 'diario'} de Watchboard del ${displayDateEs(meta.date)}, narrado en español. Incluye: ${spanishLines(meta).map(t => t.name).join(', ')}.`;
       const videoEmbed = await uploadAndProcessVideo(agent, videoPath, altText);
       if (videoEmbed) return createBlueskyPost(agent, es.handle, postText, videoEmbed, link, 'es');

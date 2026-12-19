@@ -53,6 +53,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # The activity pulse (below, in "Resolve eligible trackers") reads the
+      # light scan's triage log, which is on state/light-scan and not in this
+      # checkout (ADR-0005). Read-only: the nightly never pushes that branch,
+      # and public/_hourly/ is gitignored, so nothing pulled here is committed.
+      # A failed pull leaves the pulse without its light-scan signal (warning).
+      - name: Pull triage log for the activity pulse
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull light-scan --optional
+
       - name: Resolve eligible trackers
         id: resolve
         # The dispatch input reaches the shell through env, never as `${{ }}`
@@ -61,7 +73,12 @@ jobs:
         # matrix.slug, which every later job uses in paths and prompts (S-03).
         env:
           MANUAL_SLUG: ${{ github.event.inputs.tracker_slug || 'all' }}
+          # Activity pulse cap (scripts/self-heal/pulse.ts): trackers pulled
+          # forward a night. Unset = the default (8); 0 = no pulls (cadence
+          # still adapts). docs/runbooks/secrets-and-variables.md.
+          PULSE_MAX_PER_NIGHT: ${{ vars.PULSE_MAX_PER_NIGHT }}
         run: |
+          mkdir -p /tmp/pulse
           if [ "$MANUAL_SLUG" != "all" ]; then
             # Accepts one slug or a comma-separated list, so a catch-up run can
             # target the specific trackers that fell behind without processing
@@ -82,6 +99,12 @@ jobs:
             echo "slugs_json=$SLUGS_JSON" >> $GITHUB_OUTPUT
             echo "has_trackers=true" >> $GITHUB_OUTPUT
             echo "Manual trigger: $SLUGS"
+            # The activity pulse pulls nothing on a manual run, but its
+            # headlines still reach these trackers' prompts (a catch-up of
+            # `israel` must be told what the other trackers recorded).
+            npx tsx scripts/self-heal/pulse-node.ts decide --context-only --scheduled "$SLUGS" \
+                --out /tmp/pulse/decision.json --summary "$GITHUB_STEP_SUMMARY" >/dev/null \
+              || echo "::warning::Activity pulse context failed — the prompts go without it"
             exit 0
           fi
 
@@ -97,17 +120,26 @@ jobs:
             # site but takes no automatic update until the light scan thaws it,
             # which dispatches this workflow for its slug (the manual path above).
             STATUS=$(node -e "const c = JSON.parse(require('fs').readFileSync('$config','utf8')); console.log(c.status === 'active' && c.frozen ? 'frozen' : c.status)")
+            # Interval: escalation[step] (or updateIntervalDays). The step is
+            # the adaptive cadence's (public/_metrics/cadence.json, written by
+            # this workflow's finalize from visits and the activity pulse),
+            # else the update-log's consecutiveQuietRuns, the rule before it.
             INTERVAL=$(node -e "
               const c = JSON.parse(require('fs').readFileSync('$config','utf8'));
               const policy = c.ai?.updatePolicy;
               if (policy) {
-                let quietRuns = 0;
+                let step = 0;
                 try {
                   const log = JSON.parse(require('fs').readFileSync('$LOG','utf8'));
-                  quietRuns = log.consecutiveQuietRuns || 0;
+                  step = log.consecutiveQuietRuns || 0;
+                } catch {}
+                try {
+                  const cad = JSON.parse(require('fs').readFileSync('public/_metrics/cadence.json','utf8'));
+                  const e = cad.trackers && cad.trackers['$SLUG'];
+                  if (e && Number.isInteger(e.step)) step = e.step;
                 } catch {}
                 const esc = policy.escalation;
-                const idx = Math.min(quietRuns, esc.length - 1);
+                const idx = Math.max(0, Math.min(step, esc.length - 1));
                 console.log(esc[idx]);
               } else {
                 console.log(c.ai?.updateIntervalDays ?? 1);
@@ -145,6 +177,27 @@ jobs:
             SLUGS="$SLUGS $SLUG"
             echo "Eligible: $SLUG (interval: ${INTERVAL}d)"
           done
+
+          # ── Activity pulse (scripts/self-heal/pulse.ts) ──
+          # Trackers whose country or focus entities are in the news (other
+          # trackers' events, light-scan headlines, heavy-scan updates of the
+          # last 3 days) are pulled forward even though their interval says
+          # otherwise: at most PULSE_MAX_PER_NIGHT, never a closed arc, never
+          # one visited in the last 7 days. Deterministic, no model call. A
+          # failure leaves tonight's list to the cadence alone (fail open).
+          if PULSED=$(npx tsx scripts/self-heal/pulse-node.ts decide --scheduled "$SLUGS" \
+                --out /tmp/pulse/decision.json --summary "$GITHUB_STEP_SUMMARY"); then
+            for S in $PULSED; do
+              if [[ "$S" =~ ^[a-z0-9][a-z0-9-]{0,79}$ ]] && [ -f "trackers/$S/tracker.json" ]; then
+                SLUGS="$SLUGS $S"
+                echo "Eligible: $S (activity pulse)"
+              fi
+            done
+            echo "pulsed=$(echo "$PULSED" | xargs)" >> $GITHUB_OUTPUT
+          else
+            echo "::warning::Activity pulse failed — tonight's list is the cadence list alone"
+            echo "pulse_failed=true" >> $GITHUB_OUTPUT
+          fi
 
           SLUGS=$(echo "$SLUGS" | xargs)
           echo "slugs=$SLUGS" >> $GITHUB_OUTPUT
@@ -233,6 +286,32 @@ jobs:
             { echo "slugs=$R_SLUGS"; echo "slugs_json=$R_SLUGS_JSON"; echo "has_trackers=$R_HAS"; } >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Tell the ops chat what the activity pulse did
+        if: always() && steps.resolve.outcome == 'success' && (steps.resolve.outputs.pulsed != '' || steps.resolve.outputs.pulse_failed == 'true')
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PULSE_FAILED: ${{ steps.resolve.outputs.pulse_failed }}
+          FINAL_SLUGS: ${{ steps.final.outputs.slugs }}
+        run: |
+          if [ "$PULSE_FAILED" = "true" ]; then
+            bash scripts/ci/ops-alert.sh "⚠️ Activity pulse failed tonight: no tracker was pulled forward and cadences move on visits only. See the resolve log."
+            exit 0
+          fi
+          MSG=$(npx tsx scripts/self-heal/pulse-node.ts alert --decision /tmp/pulse/decision.json --final "$FINAL_SLUGS")
+          [ -n "$MSG" ] && bash scripts/ci/ops-alert.sh "$MSG"
+
+      - name: Upload activity pulse decision
+        if: always() && steps.resolve.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pulse-decision
+          path: /tmp/pulse/decision.json
+          retention-days: 7
+          if-no-files-found: ignore
+
       - name: Generate sibling brief
         if: steps.resolve.outputs.has_trackers == 'true'
         run: npx tsx scripts/generate-sibling-brief.ts
@@ -302,6 +381,26 @@ jobs:
           echo "context<<EOF" >> $GITHUB_OUTPUT
           echo "$CONTEXT" >> $GITHUB_OUTPUT
           echo "EOF" >> $GITHUB_OUTPUT
+
+      - name: Download activity pulse decision
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: pulse-decision
+          path: /tmp/pulse/
+
+      - name: Build pulse context for prompt
+        id: pulse
+        # One line: why this tracker runs tonight (cadence, or the activity
+        # pulse and the headlines that pulled it forward). A step output like
+        # the tier table, never a `$(…)` in the prompt.
+        env:
+          SLUG: ${{ matrix.slug }}
+        run: |
+          if ! npx tsx scripts/self-heal/pulse-node.ts prompt --decision /tmp/pulse/decision.json --slug "$SLUG" --out /tmp/pulse-line.txt; then
+            echo "WHY THIS RUN: the tracker is due on its regular cadence." > /tmp/pulse-line.txt
+          fi
+          bash scripts/ci/set-output-file.sh pulse /tmp/pulse-line.txt
 
       - name: Build run context for prompt
         id: ctx
@@ -379,6 +478,8 @@ jobs:
             anything: when you stop, the run ends and nothing resumes.
 
             ${{ steps.siblings.outputs.context }}
+
+            ${{ steps.pulse.outputs.pulse }}
 
             ${{ steps.onto.outputs.ontology }}
 
@@ -703,46 +804,30 @@ jobs:
           done
           echo "changed=$CHANGED" >> $GITHUB_OUTPUT
 
+      - name: Download activity pulse decision
+        if: ${{ !cancelled() && needs.resolve.result == 'success' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: pulse-decision
+          path: /tmp/pulse/
+
       - name: Update adaptive frequency state
-        if: needs.resolve.outputs.has_trackers == 'true'
+        # consecutiveQuietRuns of each visited tracker (as before), then the
+        # adaptive cadence (scripts/self-heal/pulse.ts): a visit that found
+        # news puts the tracker on its first escalation step, a quiet visit
+        # moves it one step up (from the first when the activity pulse pulled
+        # it), and a busy world moves an unvisited tracker one step down,
+        # between escalation[0] and escalation[last]. Writes
+        # public/_metrics/cadence.json (state + change log, read by resolve)
+        # and public/_metrics/pulse.json (each night's decisions); this step
+        # is their only writer and the metrics commit below carries them.
+        if: ${{ !cancelled() && needs.resolve.result == 'success' }}
         run: |
-          for dir in /tmp/artifacts/tracker-*; do
-            [ ! -d "$dir" ] && continue
-            SLUG=${dir##*/tracker-}
-            LOG="trackers/$SLUG/data/update-log.json"
-            CONFIG="trackers/$SLUG/tracker.json"
-            [ ! -f "$LOG" ] || [ ! -f "$CONFIG" ] && continue
-
-            node -e "
-              const fs = require('fs');
-              const config = JSON.parse(fs.readFileSync('$CONFIG', 'utf8'));
-              const log = JSON.parse(fs.readFileSync('$LOG', 'utf8'));
-              const threshold = config.ai?.updatePolicy?.quietThreshold ?? 0;
-
-              const EXCLUDED = new Set(['meta']);
-              const updatedCount = Object.entries(log.sections || {}).filter(([key, v]) => {
-                if (EXCLUDED.has(key)) return false;
-                const status = typeof v === 'string' ? v : v?.status;
-                return status === 'updated';
-              }).length;
-
-              if (updatedCount > threshold) {
-                log.consecutiveQuietRuns = 0;
-              } else {
-                log.consecutiveQuietRuns = (log.consecutiveQuietRuns || 0) + 1;
-              }
-
-              fs.writeFileSync('$LOG', JSON.stringify(log, null, 2) + '\n');
-              const esc = config.ai?.updatePolicy?.escalation;
-              const idx = esc ? Math.min(log.consecutiveQuietRuns, esc.length - 1) : -1;
-              const nextInterval = esc ? esc[idx] : (config.ai?.updateIntervalDays ?? 1);
-              console.log(
-                '$SLUG: updatedSections=' + updatedCount +
-                ', quietRuns=' + log.consecutiveQuietRuns +
-                ', nextInterval=' + nextInterval + 'd'
-              );
-            "
-          done
+          DECISION_ARG=""
+          [ -f /tmp/pulse/decision.json ] && DECISION_ARG="--decision /tmp/pulse/decision.json"
+          # shellcheck disable=SC2086 # DECISION_ARG is two words or none
+          npx tsx scripts/self-heal/pulse-node.ts cadence $DECISION_ARG --artifacts /tmp/artifacts --summary "$GITHUB_STEP_SUMMARY"
 
       - name: Check media fingerprints
         # Flags thumbnails whose body changed under the same URL (plan E9.H3)

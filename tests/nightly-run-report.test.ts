@@ -62,6 +62,26 @@ describe('parseReported', () => {
   });
 });
 
+describe('buildReport after a turn overrun', () => {
+  // claude-code-action fails a finished session that used more turns than
+  // --max-turns and leaves `structured_output` empty; the execution file's
+  // result message still carries the report (#642).
+  const payload = { searches: 7, fetches: 4, eventIds: ['a'], kpisUpdated: [], kpisUnverified: [], sections: ['events'] };
+  const exec = JSON.stringify([{ type: 'result', subtype: 'error_max_turns', num_turns: 44, structured_output: payload }]);
+  const base = { slug: 'demo', temporal: 'live' as const, outcome: 'failure', files: [] };
+
+  it('reads the report from the execution file when the step output is empty', () => {
+    const r = buildReport({ ...base, structuredOutput: '', executionFile: exec });
+    expect(r.reported?.searches).toBe(7);
+    expect(r.reportedError).toBeUndefined();
+  });
+
+  it('prefers the step output, and still says when neither has one', () => {
+    expect(buildReport({ ...base, structuredOutput: JSON.stringify({ ...payload, searches: 9 }), executionFile: exec }).reported?.searches).toBe(9);
+    expect(buildReport({ ...base, structuredOutput: undefined, executionFile: null }).reportedError).toBe('no structured output');
+  });
+});
+
 describe('describeChanges', () => {
   const ev = (id: string) => ({ id, year: 'Dec 5, 2026', title: id, type: 't', detail: 'd', sources: [] });
 

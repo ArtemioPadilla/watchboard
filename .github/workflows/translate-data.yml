@@ -181,12 +181,16 @@ jobs:
       # What to translate is decided here, not by the model. The pending files
       # are planned per locale by sha256 of the English (hash format and
       # migration: scripts/lib/translation-run.ts). Their translatable strings
-      # go into one table: ordered by what readers see (meta, kpis, the newest
-      # digests and the last 30 days of events across every tracker, most
-      # active tracker first, then timeline, claims, political, the rest, and
-      # older partitions last), deduplicated, minus what the translation
-      # memory (i18n/memory/{locale}.json) already holds, cut into chunks of
+      # go into one table, ordered by what readers see first
+      # (scripts/translate/priority.ts): 1 meta + kpis of every tracker (a
+      # missing locale meta first), 2 events of the last 7 days, 3 digests of
+      # the last 14 days, 4 the backlog; inside each tier Mexico, then Latin
+      # America, then the rest, the furthest behind first, then traffic and
+      # activity. Deduplicated, minus what the translation memory
+      # (i18n/memory/{locale}.json) already holds, cut into chunks of
       # MAX_CHARS English characters (scripts/translate/string-table.ts).
+      # The summary gets coverage per tier; the Job summary shows it again
+      # after the run.
       #
       # The model used to read and rewrite whole JSON files with tools; a run
       # finished about three files while 9,837 were pending per locale. Now it
@@ -208,6 +212,7 @@ jobs:
             --out-dir .translate \
             --state "$RUNNER_TEMP/translate-state.json" \
             --rules-out "$RUNNER_TEMP/translate-rules.txt" \
+            --coverage-out "$RUNNER_TEMP/translate-coverage-before.json" \
             --max-chars 40000 --batches 3 --per-batch 4
           bash scripts/ci/set-output-file.sh rules "$RUNNER_TEMP/translate-rules.txt"
 
@@ -330,7 +335,8 @@ jobs:
             --dir .translate \
             --state "$RUNNER_TEMP/translate-state.json" \
             --report "$RUNNER_TEMP/translate-apply.json" \
-            --written "$RUNNER_TEMP/translate-written.txt"
+            --written "$RUNNER_TEMP/translate-written.txt" \
+            --alert-out "$RUNNER_TEMP/translate-front-alert.txt"
 
       # Judged per tracker, on the files this run changed. This used to be two
       # bash loops over every data-{locale}/ in the repo, all or nothing: April
@@ -366,13 +372,15 @@ jobs:
         if: >-
           ${{ !cancelled() && steps.validate.outcome == 'success' && (
             (steps.validate.outputs.published != '' && steps.validate.outputs.published != '0') ||
-            (steps.apply.outputs.memory_added != '' && steps.apply.outputs.memory_added != '0')) }}
+            (steps.apply.outputs.memory_added != '' && steps.apply.outputs.memory_added != '0') ||
+            steps.apply.outputs.front_state_changed == 'true') }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LOCALE: ${{ steps.resolve.outputs.locale }}
           PUBLISHED: ${{ steps.validate.outputs.published || '0' }}
           REJECTED: ${{ steps.validate.outputs.rejected || '0' }}
           MEMORY_ADDED: ${{ steps.apply.outputs.memory_added || '0' }}
+          FRONT_CHANGED: ${{ steps.apply.outputs.front_state_changed || 'false' }}
         run: |
           # Restore remote URL with GITHUB_TOKEN (claude-code-action may have changed it)
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
@@ -393,6 +401,13 @@ jobs:
               exit 1
             fi
             git add -- "$MEMORY"
+          fi
+          # Front strings (meta, kpis) rejected run after run
+          # (scripts/translate/front-failures.ts): the count that decides
+          # when the ops chat hears about them.
+          FRONT_STATE="i18n/state/front-failures-${LOCALE}.json"
+          if [ "$FRONT_CHANGED" = "true" ] && [ -f "$FRONT_STATE" ]; then
+            git add -- "$FRONT_STATE"
           fi
           STAGED=$(git diff --cached --name-only | wc -l)
           EXPECTED=$(tr -cd '\0' < "$RUNNER_TEMP/translation-stage.txt" | wc -c)
@@ -427,6 +442,26 @@ jobs:
             exit 1
           fi
           echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # A meta or kpis string rejected in two runs keeps that /{locale}/ hero
+      # or KPI strip in English: rejected strings are retried first in every
+      # run, and this is how a retry that never succeeds stops being silent.
+      # At most once a week per string (front-failures.ts). Private ops chat.
+      - name: Report front strings rejected twice (ops chat)
+        if: ${{ !cancelled() && steps.apply.outputs.front_alerts != '' && steps.apply.outputs.front_alerts != '0' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          ALERT_FILE="$RUNNER_TEMP/translate-front-alert.txt"
+          if [ ! -s "$ALERT_FILE" ]; then
+            echo "::error::front_alerts > 0 but $ALERT_FILE is empty"
+            exit 1
+          fi
+          TEXT=$(cat "$ALERT_FILE")
+          echo "::warning title=Front strings rejected twice::${TEXT}"
+          bash scripts/ci/ops-alert.sh "$TEXT"
 
       # The step that makes a bad run red. A rejected tracker fails the job even
       # when others were published; so does a run with pending work that
@@ -476,6 +511,10 @@ jobs:
             echo "**Strings sent**: ${STRINGS} · **Accepted**: ${ACCEPTED} · **Rejected strings**: ${REJECTED_STRINGS}"
             echo "**Published**: ${PUBLISHED} tracker(s) · **Rejected**: ${REJECTED} · **Pushed**: ${PUSHED}"
             echo ""
+            if [ -f "$RUNNER_TEMP/translate-coverage-before.json" ]; then
+              npx tsx scripts/translate/cli.ts coverage --locale "$LOCALE" --before "$RUNNER_TEMP/translate-coverage-before.json"
+              echo ""
+            fi
             echo "### Translation Inventory (${LOCALE})"
             echo ""
             npx tsx scripts/translation-run.ts inventory --locale "$LOCALE"

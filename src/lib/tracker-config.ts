@@ -93,6 +93,13 @@ const AiConfigSchema = z.object({
   rssFeeds: z.array(z.string().url()).optional(),
   /** Manual override for sibling-brief generation (cross-tracker context). */
   relatedTrackers: z.array(z.string()).optional(),
+  /**
+   * `false` marks a closed arc whose tracker.json has no `endDate` (a 1968
+   * massacre, a 2019 battle): the activity pulse never pulls it forward and
+   * the light scan's country fan-out never adds it (scripts/self-heal/).
+   * Omitted = pulsable unless `endDate` is set.
+   */
+  pulse: z.boolean().optional(),
 });
 
 // ── Section IDs ──

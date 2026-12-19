@@ -4,6 +4,7 @@ import {
   decideStatus, contestedProblems, capContestedPerDay, findInconsistency, measuresOf, blueskyPostGate, settlePending,
   stripLeadingEmoji, ENGLISH_ONLY_REASON, CONTESTED_CAP_REASON, NO_SPANISH_ACCOUNT_REASON, WRONG_ACCOUNT_REASON,
   capLanguagePerDay, type PriorPost,
+  staleBreaking, eventDateOfLink, pipelineSpeak, endsWithAbbreviation, firstSentence, fitWhole,
 } from './social-judge';
 import type { SocialConfig } from '../social-types';
 
@@ -401,5 +402,103 @@ describe('Spanish entries: their own account, the same rules', () => {
     const entries = [mk(18), mk(8, 'posted'), mk(13), mk(22), mk(9), { ...mk(10), lang: 'en' }];
     expect(capLanguagePerDay(entries, 'es', 3)).toBe(2);
     expect(entries.map((e) => e.status)).toEqual(['dropped', 'posted', 'auto_approved', 'dropped', 'auto_approved', 'auto_approved']);
+  });
+});
+
+// ── 2026-12 audit: stale "breaking" posts, pipeline wording, Spanish copy ──
+
+describe('breaking posts are about the last 36 h', () => {
+  const korea = draft({
+    type: 'breaking', tracker: 'drc-ebola',
+    // Real entry of queue-2026-12-18.json (posted 02:41 about an event of Dec 14).
+    text: "South Korea's Supreme Court finalized a ruling on Dec 14 that the Dec 3 martial law was an insurrection.",
+    link: 'https://watchboard.dev/south-korea/events/2026-12-14-supreme-court-finalizes-martial-law-insurrection-ruling',
+    publishAt: '2026-12-18T02:41:00Z',
+  });
+
+  it('kills a breaking post whose event day ended more than 36 h before its slot', () => {
+    expect(eventDateOfLink(korea.link)).toBe('2026-12-14');
+    expect(staleBreaking(korea, new Date('2026-12-18T02:41:00Z'))).toMatch(/^breaking post about an event of 2026-12-14, 4\.1 days old/);
+    const j = judgeEntry(korea, ctx);
+    expect(j.verdict).toBe('KILL');
+    expect(j.comment).toMatch(/breaking post about an event of 2026-12-14/);
+  });
+
+  it('keeps a breaking post of yesterday or today, and other types whatever their age', () => {
+    // Real: Cuba air-strike plans, event Dec 18, slot Dec 18 14:35.
+    const cuba = { type: 'breaking', link: 'https://watchboard.dev/cuba-crises/events/2026-12-18-cuba-air-strike-plans-lawmakers-warn-us-intervention-dec-18' };
+    expect(staleBreaking(cuba, new Date('2026-12-18T14:35:00Z'))).toBeNull();
+    expect(staleBreaking(cuba, new Date('2026-12-20T12:00:00Z'))).toBeNull(); // exactly 36 h after the day
+    expect(staleBreaking(cuba, new Date('2026-12-20T12:01:00Z'))).not.toBeNull();
+    expect(staleBreaking({ ...cuba, type: 'digest' }, new Date('2026-12-25T00:00:00Z'))).toBeNull();
+    expect(staleBreaking({ type: 'breaking', link: 'https://watchboard.dev/cuba-crises/' }, new Date('2026-12-25T00:00:00Z'))).toBeNull();
+  });
+
+  it('judges against the later of the slot and the judge\'s clock, and checks again at post time', () => {
+    const fresh = { ...korea, publishAt: '2026-12-15T08:00:00Z' };
+    expect(judgeEntry(fresh, ctx).verdict).not.toBe('KILL');
+    expect(judgeEntry(fresh, { ...ctx, now: new Date('2026-12-18T00:00:00Z') }).verdict).toBe('KILL');
+    expect(blueskyPostGate({ ...fresh, lang: 'en' }, { priors: [], now: new Date('2026-12-15T09:00:00Z') })).toBeNull();
+    expect(blueskyPostGate({ ...fresh, lang: 'en' }, { priors: [], now: new Date('2026-12-17T09:00:00Z') })).toMatch(/^breaking post about an event of 2026-12-14/);
+  });
+
+  it('on the last seven queue files, flags the old breaking posts the audit found', () => {
+    // queue-2026-12-16.json: Spain snap election event of Dec 12 posted as breaking on Dec 16.
+    expect(staleBreaking({ type: 'breaking', link: 'https://watchboard.dev/spain-snap-election-puigdemont-return/events/2026-12-12-x' }, new Date('2026-12-16T11:00:00Z'))).not.toBeNull();
+  });
+});
+
+describe('pipeline wording', () => {
+  it('sends "according to an event logged on…" and "Watchboard lists…" to review (real 2026-12-16/19 posts)', () => {
+    for (const text of [
+      "ICE reportedly offered a $3,000 'Christmas bonus' for self-deportation, according to an event logged on Dec 15. Watchboard lists the deportation figure.",
+      'About 30,000 people fled their homes in two days as violence spread beyond Port-au-Prince, according to the event logged on Dec 18.',
+      'Unas 30,000 personas huyeron de sus hogares en dos días, según el evento registrado el 18 de diciembre.',
+    ]) expect(pipelineSpeak(text), text).not.toBeNull();
+    const j = judgeEntry(draft({ text: 'DRC Ebola: 12,484 confirmed cases, according to an event logged on Dec 2.' }), ctx);
+    expect(j.verdict).toBe('REVIEW');
+    expect(j.comment).toMatch(/pipeline wording/);
+  });
+
+  it('keeps honesty lines and plain attribution', () => {
+    for (const text of [
+      "Researcher Martha Molina's report counts 326 religious forced into exile from Nicaragua, EWTN News reported on Dec 15. Watchboard marks it unverified: single source.",
+      'A senior US lawmaker said the Senate will investigate the war, The Economic Times reported on Dec 19.',
+    ]) expect(pipelineSpeak(text), text).toBeNull();
+  });
+});
+
+describe('Spanish copy', () => {
+  it('does not end a sentence at the "EE." of "EE. UU."', () => {
+    const t = 'Legisladores cubanos advirtieron contra una intervención militar de EE. UU. en la isla. La Habana actualizó sus planes.';
+    expect(endsWithAbbreviation('una intervención de EE.')).toBe(true);
+    expect(endsWithAbbreviation('Fuerzas de las FF.')).toBe(true);
+    expect(endsWithAbbreviation('the U.S.')).toBe(true);
+    expect(endsWithAbbreviation('se fue.')).toBe(false);
+    expect(firstSentence(t)).toBe('Legisladores cubanos advirtieron contra una intervención militar de EE. UU. en la isla.');
+    expect(fitWhole(t, 100)).toBe('Legisladores cubanos advirtieron contra una intervención militar de EE. UU. en la isla.');
+    expect(fitWhole(t, 80)).not.toMatch(/EE\.$/);
+  });
+
+  it('measures a Spanish (Bluesky-only) post against 300, an English one against X\'s 280', () => {
+    // 240 characters: over X's 280 once the link (23) and hashtags are added, under Bluesky's 300.
+    const long = `Una frase corta. ${'Palabra '.repeat(27).trim()} `.padEnd(239, 'x') + '.';
+    expect(long).toHaveLength(240);
+    const es = draft({ lang: 'es', text: long, link: 'https://watchboard.dev/es/drc-ebola/', judge: null });
+    const en = draft({ lang: 'en', text: long, judge: null });
+    expect(judgeEntry(es, { ...ctx, spanish: true }).verdict).toBe('PUBLISH');
+    expect(judgeEntry(en, ctx).comment).toMatch(/post is \d+\/280 characters/);
+  });
+});
+
+describe('findInconsistency: the same lead figures again', () => {
+  it('drops the Dec 14 ECDC post that led with the Dec 13 post\'s figures', () => {
+    const priors: PriorPost[] = [{
+      tracker: 'ebola-outbreak', publishedAt: '2026-12-13T17:36:00Z', lang: 'en',
+      text: "DRC Ebola: ECDC's 10 December update counts 12,956 confirmed cases and 6,445 deaths as of 9 December. That is 472 cases and 283 deaths added since 3 December. Ituri holds 8,491 cases and 4,032 deaths.",
+    }];
+    const dec14 = "ECDC's 10 December figures for the DRC Ebola outbreak: 12,956 cases, 6,445 deaths. Nigeria declared its outbreak over on 7 December after 42 days without a case. A later Africa CDC count of 13,037 is unverified and not recorded.";
+    expect(findInconsistency({ tracker: 'ebola-outbreak', text: dec14 }, priors, new Date('2026-12-14T22:00:00Z'))).toMatch(/^leads with the figures of the 2026-12-13 post/);
+    expect(findInconsistency({ tracker: 'ebola-outbreak', text: 'Africa CDC now counts 13,210 confirmed cases and 6,512 deaths. ECDC had 12,956 cases.' }, priors, new Date('2026-12-19T12:00:00Z'))).toBeNull();
   });
 });

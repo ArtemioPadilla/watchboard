@@ -2,7 +2,7 @@ import { useRef, useCallback, useEffect, useMemo, useState } from 'react';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { haptic } from '../../../lib/haptic';
 import { relativeTime } from '../../../lib/event-utils';
-import { t, trackerHref } from '../../../i18n/translations';
+import { t, trackerHref, type Locale } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 import ImageCarousel from './ImageCarousel';
 import { useStoryState } from './useStoryState';
@@ -12,6 +12,7 @@ import { useTrackerDetail, prefetchTrackerDetail, getCachedDetail } from './useT
 import type { Interests } from '../../../lib/interests';
 import MotionToggle from '../shared/MotionToggle';
 import { useMotionPreference } from '../shared/useMotionPreference';
+import { isNewTabClick } from '../../../lib/link-click';
 
 // ── Types ──
 
@@ -24,6 +25,10 @@ interface Props {
   /** When false, suppresses rAF auto-advance + localStorage writes. Used so
    *  the SSR-rendered carousel doesn't waste CPU on desktop or hidden tabs. */
   enabled?: boolean;
+  /** Page locale when the parent knows it at build time (CommandCenter's
+   *  initialLocale): the circles' links are in the server HTML, and the hook
+   *  alone renders English there, so /es/ linked to the English dashboards. */
+  locale?: Locale;
 }
 
 // ── Constants ──
@@ -70,8 +75,9 @@ function domainGradient(domain?: string): string {
 
 // ── Component ──
 
-export default function MobileStoryCarousel({ trackers, basePath, followedSlugs = [], interests, onTrackerChange, enabled = true }: Props) {
-  const locale = useLocale();
+export default function MobileStoryCarousel({ trackers, basePath, followedSlugs = [], interests, onTrackerChange, enabled = true, locale: localeProp }: Props) {
+  const hookLocale = useLocale();
+  const locale = localeProp ?? hookLocale;
   // Reduced motion / pause button: stories wait for the reader. An infinite
   // interval keeps the timer at 0 % without touching useStoryState; taps and
   // swipes still move between stories.
@@ -113,7 +119,8 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
     if (now - lastTapTime.current < DOUBLE_TAP_MS) {
       // Double tap → open tracker
       haptic();
-      window.location.href = `${basePath}${story.eligible[story.currentIndex]?.slug}/`;
+      const slug = story.eligible[story.currentIndex]?.slug;
+      if (slug) window.location.href = trackerHref(basePath, slug, locale);
       return;
     }
     lastTapTime.current = now;
@@ -124,7 +131,7 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
     } else {
       story.handlePause();
     }
-  }, [story.paused, story.handlePause, story.handleResume, basePath, story.eligible, story.currentIndex]);
+  }, [story.paused, story.handlePause, story.handleResume, basePath, story.eligible, story.currentIndex, locale]);
 
   // Swipe detection: horizontal + vertical
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
@@ -233,17 +240,30 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
           fontSize: '0.85rem',
         }}
       >↻</button>
-      {/* Circle row */}
+      {/* Circle row. Each circle is a real link to its dashboard (audit
+          2026-12-19: the homepage HTML linked to no tracker): a tap shows
+          the story, a new-tab click or a crawler follows the link. */}
       <div className="story-circles" ref={circlesRef}>
         {story.eligible.map((t, i) => (
-          <div key={t.slug} className="story-circle" onClick={() => { story.goTo(i); if (story.paused) story.handleResume(); }}>
-            <div
+          <a
+            key={t.slug}
+            className="story-circle"
+            href={trackerHref(basePath, t.slug, locale)}
+            aria-current={i === story.currentIndex ? 'true' : undefined}
+            onClick={(e) => {
+              if (isNewTabClick(e)) return;
+              e.preventDefault();
+              story.goTo(i);
+              if (story.paused) story.handleResume();
+            }}
+          >
+            <span
               className={`story-circle-ring${i === story.currentIndex ? ' active' : ''}${story.seenSlugs.has(t.slug) && i !== story.currentIndex ? ' seen' : ''}`}
             >
-              <div className="story-circle-inner">{t.icon ?? '?'}</div>
-            </div>
+              <span className="story-circle-inner" aria-hidden="true">{t.icon ?? '?'}</span>
+            </span>
             <span className="story-circle-label">{t.shortName}</span>
-          </div>
+          </a>
         ))}
       </div>
 

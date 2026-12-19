@@ -20,9 +20,11 @@ interface Props {
   temporal?: Temporal;
   /** Build clock; defaults to now. */
   now?: Date;
+  /** Tracker name, first in the H1 (the page's one heading named only the latest headline). */
+  trackerName?: string;
 }
 
-const { meta, kpis, locale = 'en', temporal = 'live', now = new Date() } = Astro.props;
+const { meta, kpis, locale = 'en', temporal = 'live', now = new Date(), trackerName } = Astro.props;
 
 const cleanText = (s: string) =>
   s.replace(/<[^>]+>/g, ' ')
@@ -31,10 +33,16 @@ const cleanText = (s: string) =>
    .replace(/\s{2,}/g, ' ').trim();
 ---
 <div class="hero-kpi-combo hero-kpi-strip">
-  <h1 class="hero-kpi-headline" title={cleanText(meta.heroHeadline)}>
-    {cleanText(meta.heroHeadline)}
+  {/* The H1 names the tracker, then the headline; the AI badge sits beside
+      it, not inside (audit 2026-12-19: "AI · Claude · 7 Dec" was part of the
+      page's heading). */}
+  <div class="hero-kpi-headline-row">
+    <h1 class="hero-kpi-headline" title={cleanText(meta.heroHeadline)}>
+      {trackerName && <span class="hero-kpi-tracker">{trackerName}<span class="hero-kpi-sep" aria-hidden="true"> · </span><span class="sr-only">: </span></span>}
+      {cleanText(meta.heroHeadline)}
+    </h1>
     <ProvenanceBadge provenance={meta.provenance} locale={locale} class="hero-kpi-provenance" compact />
-  </h1>
+  </div>
   <div class="hero-kpi-right">
     {kpis.slice(0, 7).map(k => (
       <div class="hero-kpi-item">
@@ -64,19 +72,32 @@ const cleanText = (s: string) =>
     grid-template-columns: unset !important;
     padding: 0.4rem 1rem !important;
   }
+  .hero-kpi-strip .hero-kpi-headline-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    min-width: 0;
+    margin: 0 0 0.3rem;
+  }
   .hero-kpi-strip .hero-kpi-headline {
+    flex: 0 1 auto;
+    min-width: 0;
     font-family: 'Cormorant Garamond', serif;
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--text-secondary);
-    margin: 0 0 0.3rem;
+    margin: 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .hero-kpi-strip .hero-kpi-tracker {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
   .hero-kpi-strip .hero-kpi-provenance {
-    margin-left: 0.6rem;
-    vertical-align: middle;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
   .hero-kpi-strip .hero-kpi-right {
     display: flex !important;
@@ -103,10 +124,6 @@ const cleanText = (s: string) =>
   @media (max-width: 768px) {
     .hero-kpi-strip { padding: 0.3rem 0.5rem !important; }
     .hero-kpi-strip .hero-kpi-headline { font-size: 0.75rem; }
-    .hero-kpi-strip .hero-kpi-provenance {
-    margin-left: 0.6rem;
-    vertical-align: middle;
-  }
   .hero-kpi-strip .hero-kpi-right { max-height: 50px; gap: 0.75rem !important; }
   }
 </style>

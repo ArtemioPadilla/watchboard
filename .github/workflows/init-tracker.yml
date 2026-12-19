@@ -358,6 +358,9 @@ jobs:
         # otherwise ship as a live dashboard.
         run: |
           npx tsx scripts/ci/tracker-template.ts check "$TRACKER_SLUG"
+          # Tags too: the light scan routes by them, and an untagged tracker
+          # turned main's vitest red (#620). Refused here, before the commit.
+          npx tsx scripts/ontology/normalize-new-data.ts --gate --slug "$TRACKER_SLUG"
           echo "valid=true" >> $GITHUB_OUTPUT
 
       - name: Build test

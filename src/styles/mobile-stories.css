@@ -43,9 +43,17 @@
     flex-shrink: 0;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    /* A link to the dashboard since 2026-12-19; looks as it did as a div. */
+    color: inherit;
+    text-decoration: none;
+  }
+  .story-circle:focus-visible .story-circle-ring {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
   }
 
   .story-circle-ring {
+    display: block;
     width: 56px;
     height: 56px;
     border-radius: 50%;

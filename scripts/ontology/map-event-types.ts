@@ -50,6 +50,7 @@ export const EXAMPLES_PER_TYPE = 3;
 const ROOT = process.cwd();
 const VOCAB_PATH = path.join(ROOT, 'ontology', 'event-types.json');
 const AUDIT_PATH = path.join(ROOT, 'ontology', 'event-types-audit.json');
+const PROVISIONAL_PATH = path.join(ROOT, 'ontology', 'event-types-provisional.json');
 const BACKOFF_MS = [5_000, 10_000, 20_000, 40_000];
 
 export interface RawTypeStats {
@@ -177,17 +178,24 @@ export function pickExamples(byTracker: Map<string, string[]>, n = EXAMPLES_PER_
   return out;
 }
 
-/** Raw types the next run must ask about. */
+/**
+ * Raw types the next run must ask about: no alias yet, low confidence with
+ * --retry-low, or a provisional alias that scripts/ontology/normalize-new-data.ts
+ * gave a new type without the model (ontology/event-types-provisional.json)
+ * and the audit has not decided yet.
+ */
 export function pendingTypes(
   stats: Map<string, RawTypeStats>,
   vocab: EventTypesFile,
   audit: AuditFile | null,
   retryLow = false,
+  provisional: ReadonlySet<string> = new Set(),
 ): RawTypeStats[] {
   const ids = new Set(vocab.types.map((t) => t.id));
   const low = new Set(retryLow && audit ? audit.lowConfidence : []);
+  const decided = new Set((audit?.decisions ?? []).map((d) => d.raw));
   return [...stats.values()]
-    .filter((s) => !ids.has(s.key) && (!Object.hasOwn(vocab.aliases, s.key) || low.has(s.key)))
+    .filter((s) => !ids.has(s.key) && (!Object.hasOwn(vocab.aliases, s.key) || low.has(s.key) || (provisional.has(s.key) && !decided.has(s.key))))
     .sort((a, b) => b.count - a.count || a.key.localeCompare(b.key));
 }
 
@@ -367,7 +375,8 @@ async function main(): Promise<void> {
   let vocab = EventTypesFileSchema.parse(readJson(VOCAB_PATH));
   let audit = readJson<AuditFile>(AUDIT_PATH) ?? emptyAudit();
   const stats = collectRawTypes(path.join(ROOT, 'trackers'));
-  const pending = pendingTypes(stats, vocab, audit, retryLow).slice(0, limit);
+  const provisional = new Set(Object.keys(readJson<{ entries?: Record<string, unknown> }>(PROVISIONAL_PATH)?.entries ?? {}));
+  const pending = pendingTypes(stats, vocab, audit, retryLow, provisional).slice(0, limit);
   const events = [...stats.values()].reduce((n, s) => n + s.count, 0);
   console.log(`Raw types: ${stats.size} over ${events} events; aliases: ${Object.keys(vocab.aliases).length}; to ask: ${pending.length}`);
   if (dryRun) {
