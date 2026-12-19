@@ -13,6 +13,13 @@ gh secret list                 # names only — values are never readable
 gh variable list               # names AND values (variables are not secret)
 ```
 
+**Re-checked 2026-12-19** (security audit, step 12a). `gh secret list` and
+`gh variable list` could not be read from the audit session, so every status
+changed that day was verified from what the secret *does*, live, and the
+evidence is written next to it: a masked `***` for the name in a run log
+(the value is non-empty), a Worker route answering as configured, or a
+metrics file holding data only that credential can fetch.
+
 `docs/self-hosting.md` is the companion table: it is generated from
 `process.env.*` reads in the code and gated in CI by
 `scripts/list-env-vars.ts --check`. **That file is for someone running their
@@ -51,11 +58,11 @@ switch or an id, never for a token.
 | `META_PAGE_ACCESS_TOKEN` | **MISSING** | Instagram Reels and Facebook stay no-op. Needs `META_IG_USER_ID` / `META_FB_PAGE_ID` as variables too | daily-video |
 | `LINKEDIN_ACCESS_TOKEN` / `LINKEDIN_ORG_ID` | **MISSING**, and that is correct | nothing: no code reads them. Their only reader, `scripts/post-social.ts`, ran in no workflow and was deleted (review 2026-12, H-01); `weekly-digest.yml` mentions them only in a commented-out step | none |
 | `NEWSLETTER_SECRET` | **MISSING**, and that is correct | nothing: no workflow reads it (the relaunched newsletter uses `RESEND_API_KEY` instead) (the Worker's unsubscribe link still accepts it as a fallback signing secret) | none |
-| `RESEND_API_KEY` | **MISSING** until the owner signs up (see "Newsletter" below) | `newsletter.yml` warns and sends nothing; the step summary still lists the issues that would go out. Same key as the Worker secret of the same name | newsletter |
+| `RESEND_API_KEY` | **set** (verified 2026-12-19: `newsletter.yml` run 49479871576 of 2026-12-15 logs `RESEND_API_KEY: ***`) | `newsletter.yml` warns and sends nothing; the step summary still lists the issues that would go out. Same key as the Worker secret of the same name | newsletter |
 | `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `AI_PROVIDER` | **MISSING**, and that is correct | only the legacy `backfill` path uses direct API keys. The nightly pipeline runs on OAuth. Setting these would start billing per token for no benefit | backfill |
-| `ALERTS_SECRET` | **MISSING** until the owner creates it | the light scan does not publish `alerts.json` to `push.watchboard.dev/alerts`; its "Publish alerts.json" step warns and the site keeps the static copy, which only changes on a deploy (~200 min late). Must equal the Worker secret of the same name — see "`ALERTS_SECRET`" below | light-scan |
-| `TRAFFIC_TOKEN` | **MISSING** | GitHub's 14-day traffic (views, clones, referrers) is not archived and is lost after two weeks. The workflow `GITHUB_TOKEN` cannot read `/traffic`: it needs a fine-grained PAT on this repo only with **Administration: read** | metrics-daily |
-| `POSTHOG_PERSONAL_API_KEY` | **MISSING** | `audience.json` has no site visitors and `utmClicks` in `public/_social/history.json` stays a constant 0 that is not a measurement. A PostHog personal API key with `query:read`; needs the `POSTHOG_PROJECT_ID` variable too. Not the public `PUBLIC_POSTHOG_KEY` | metrics-daily |
+| `ALERTS_SECRET` | **set** (verified 2026-12-19: light-scan run 50519149113 logs `ALERTS_SECRET: ***` in "Publish alerts.json", and `GET push.watchboard.dev/alerts` answered 200 with `Last-Modified` 17:46:17 UTC, that run's POST) | the light scan does not publish `alerts.json` to `push.watchboard.dev/alerts`; its "Publish alerts.json" step warns and the site keeps the static copy, which only changes on a deploy (~200 min late). Must equal the Worker secret of the same name — see "`ALERTS_SECRET`" below | light-scan |
+| `TRAFFIC_TOKEN` | **set** (verified 2026-12-19: `public/_metrics/github-traffic.json` updated 2026-12-19T05:45Z with daily views from 2026-11-30, which only `/traffic` returns) | GitHub's 14-day traffic (views, clones, referrers) is not archived and is lost after two weeks. The workflow `GITHUB_TOKEN` cannot read `/traffic`: it needs a fine-grained PAT on this repo only with **Administration: read** | metrics-daily |
+| `POSTHOG_PERSONAL_API_KEY` | **set** (verified 2026-12-19: `public/_metrics/audience.json` has `visitors` 71, 88 and 11 for 17–19 Dec, read from PostHog's query API) | `audience.json` has no site visitors and `utmClicks` in `public/_social/history.json` stays a constant 0 that is not a measurement. A PostHog personal API key with `query:read`; needs the `POSTHOG_PROJECT_ID` variable too. Not the public `PUBLIC_POSTHOG_KEY` | metrics-daily |
 | `YOUTUBE_CLIENT_ID` / `YOUTUBE_CLIENT_SECRET` / `YOUTUBE_REFRESH_TOKEN` | **MISSING** | YouTube Shorts stays disabled; the adapter logs why and the video posts normally everywhere else | daily-video (after #325) |
 | `TELEGRAM_CHANNEL_ID_ES` | **MISSING** until the owner creates the channel (see "Canales en español") | nothing in Spanish goes to Telegram: tracker updates, Spanish-headline light-scan alerts and the Spanish video cut stay off with a `::warning::`. Spanish-headline alerts are then not posted anywhere (they never go to the English channel) | telegram-notify, light-scan, daily-video, hourly-scan (asks the act agent for the Spanish sentence only when set), credential-canary |
 | `BLUESKY_HANDLE_ES` / `BLUESKY_PASSWORD_ES` | **MISSING** until the owner creates the account | no Spanish Bluesky posts: the nightly drafts no Spanish queue entries, the Spanish poster step warns and touches nothing, Spanish alerts and the Spanish video skip Bluesky | update-data (only as a yes/no), post-social-queue, light-scan, daily-video, credential-canary |
@@ -66,12 +73,12 @@ switch or an id, never for a token.
 December 2026. Since review 2026-12 (C-03) it is read by
 `.github/workflows/deploy-worker.yml`, which deploys `worker/**` +
 `wrangler.toml` to `push.watchboard.dev` on every push to `main` that touches
-them. It needs a partner that was never set:
+them. It needs a partner, set by December 2026:
 
 | secret | status | without it | workflows |
 | --- | --- | --- | --- |
 | `CLOUDFLARE_API_TOKEN` | **set** (verify it still has the permissions below) | the Worker is not deployed; the job warns and the step summary says "Worker deploy skipped". `kv-newsletter-audit` (manual) warns and reads nothing | deploy-worker, kv-newsletter-audit |
-| `CLOUDFLARE_ACCOUNT_ID` | **MISSING** | same — both are required, a partial pair deploys nothing | deploy-worker, kv-newsletter-audit |
+| `CLOUDFLARE_ACCOUNT_ID` | **set** (verified 2026-12-19: `deploy-worker.yml` run 49476620640 of 2026-12-15 logs `CLOUDFLARE_ACCOUNT_ID: ***` and "Uploaded watchboard-push") | same — both are required, a partial pair deploys nothing | deploy-worker, kv-newsletter-audit |
 
 The token needs the **"Edit Cloudflare Workers"** template permissions
 (Workers Scripts: Edit, Workers KV Storage: Edit, Workers Routes: Edit on the
@@ -111,10 +118,10 @@ with `npx wrangler secret put NAME` (prompts, nothing echoed), list names with
 | secret | status | without it |
 | --- | --- | --- |
 | `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` | set (by hand, before this runbook) | no web push |
-| `GITHUB_DISPATCH_TOKEN` | set 2026-12-15 (no expiration; see below) | the external scheduler logs a warning every 15 min and dispatches nothing: the light scan falls back to GitHub's own schedule, which ran 3–4 of 96 slots a day in December 2026 |
+| `GITHUB_DISPATCH_TOKEN` | set 2026-12-15 (no expiration — **rotate it to one with an expiry**, see below; verified 2026-12-19: `/health` shows `light-scan.yml` dispatched 17:45:14 UTC, `ok: true`, status 204) | the external scheduler logs a warning every 15 min and dispatches nothing: the light scan falls back to GitHub's own schedule, which ran 3–4 of 96 slots a day in December 2026 |
 | `CRON_SECRET` | **MISSING** (optional) | `POST /cron` answers 401 to everyone. The cron trigger still polls RSS every 15 min on its own; the route is only for a manual poll |
-| `ALERTS_SECRET` | **MISSING** until the owner creates it | `POST /alerts` answers 503, nothing new is stored, and `GET /alerts` answers 404 (or 503 once its last copy is 2 h old), so the site falls back to the static `alerts.json` |
-| `RESEND_API_KEY` | **MISSING** until the owner signs up (see "Newsletter" below) | `POST /newsletter/subscribe` answers 503 before reading the body, `GET /newsletter/status` says `configured: false`, and the `/newsletter/` form stays "coming soon" |
+| `ALERTS_SECRET` | **set** (verified 2026-12-19: `GET /alerts` 200, stored 17:46:17 UTC by that light scan) | `POST /alerts` answers 503, nothing new is stored, and `GET /alerts` answers 404 (or 503 once its last copy is 2 h old), so the site falls back to the static `alerts.json` |
+| `RESEND_API_KEY` | **set** (verified 2026-12-19: `GET /newsletter/status` answers `"configured":true`) | `POST /newsletter/subscribe` answers 503 before reading the body, `GET /newsletter/status` says `configured: false`, and the `/newsletter/` form stays "coming soon" |
 
 ### `GITHUB_DISPATCH_TOKEN` — the external scheduler (decision D1)
 
@@ -141,9 +148,14 @@ needs the whole `repo` scope). If a third-party cron is ever added as a second
 trigger, give it its own token so either can be revoked alone.
 
 **Create or recreate it.** The current token (2026-12-15) has **no
-expiration**. Review it once a year: it must still have only *Actions: Read
-and write* on this repository. Revoke it and create a new one as below if it
-may have leaked.
+expiration**. Recommendation of the 2026-12-19 security audit: replace it
+with one that expires (GitHub offers up to a year for fine-grained tokens;
+90 days is what `wrangler.toml` documents) and put the expiry in the table
+below, so a leaked copy stops working on its own. The delivery canary
+already alerts the ops chat within 3 h of the token expiring, so an expiry
+cannot fail silently. Until then, review it once a year: it must still have
+only *Actions: Read and write* on this repository. Revoke it and create a new
+one as below if it may have leaked.
 
 1. GitHub → *Settings → Developer settings → Personal access tokens →
    Fine-grained tokens → Generate new token*.
@@ -281,7 +293,19 @@ says "coming soon", `POST /newsletter/subscribe` answers 503, and
    Resend. Scheduled runs (Sundays 18:17 UTC) keep creating drafts until you
    set `NEWSLETTER_SEND_MODE=send`.
 8. Delete the old `newsletter:` KV keys on the date you choose (proposal,
-   step 5); `kv-newsletter-audit.yml` counts them first.
+   step 5); `kv-newsletter-audit.yml` counts them first. As of 2026-12-19
+   that workflow has **never run** and the keys are still there. In order:
+   1. `gh workflow run kv-newsletter-audit.yml` — read-only, prints only
+      counts (keys, `subscribedAt` range, fields, per month), never an
+      address or a key name; read its step summary.
+   2. Decide the date (privacy notice: those addresses were collected with
+      no notice and never emailed; they are never added to Resend).
+   3. Delete them from a checkout with your own Cloudflare login, not from
+      CI (no workflow has a delete step, on purpose):
+      `npx wrangler kv key list --binding PUSH_SUBSCRIPTIONS --prefix newsletter: --remote`
+      then `npx wrangler kv bulk delete keys.json --binding PUSH_SUBSCRIPTIONS --remote`
+      (`keys.json`: a JSON array of those key names; delete the file afterwards).
+   4. Re-run the audit: it must report 0 keys.
 
 ```bash
 curl -s https://push.watchboard.dev/newsletter/status   # {"configured":true,…} once the Worker has the key
@@ -291,15 +315,23 @@ curl -s https://push.watchboard.dev/newsletter/status   # {"configured":true,…
 
 ## Variables
 
-**One of the variables is set**: `X_POSTING_ENABLED` (see "X" below). The
-rest fall back to their defaults, which is why some features look broken when
-they are simply switched off.
+**Several variables are set.** On 2026-12-19 the security audit's
+`gh variable list` returned these names: `CLAUDE_MODEL`, `DECIDER_PREFILTER`,
+`ELEVENLABS_VOICE_EN`, `ELEVENLABS_VOICE_ES`, `ENABLE_FRESHNESS_CHECK`,
+`KPI_REFRESH_TRACKERS`, `LIGHT_SCAN_MAX_AGE_MIN`, `META_FB_PAGE_ID`,
+`META_IG_USER_ID`, `NEWSLETTER_FROM`, `NEWSLETTER_POSTAL_ADDRESS`,
+`NEWSLETTER_SEND_MODE`, `POSTHOG_API_HOST`, `POSTHOG_PROJECT_ID`,
+`TRACKER_DRAFTS_PER_WEEK`, `VIDEO_CUT`, `VIDEO_FORMAT`, `X_AUTO_MODE`,
+`X_POSTING_ENABLED` (values not recorded here — `gh variable list` shows
+them). The ones not set fall back to their defaults, which is why some
+features look broken when they are simply switched off.
 
 | variable | default when unset | set it to | workflow |
 | --- | --- | --- | --- |
 | `X_POSTING_ENABLED` | X posting off, and nothing announced in the ops chat | `true` turns the X poster on (human approvals only, unless `X_AUTO_MODE=rules`). Read `true` on 15 Dec 2026. See "X" below | post-social-queue, update-data (notifier) |
 | `X_AUTO_MODE` | **X posts only what a human approved in `/social/`** | `rules` once the preview reads well: X posts the rules judge's approvals itself — digest, data_viz, contested, cross_tracker, never breaking; English, text only, no repeats; ≤ 3 a day, 3 h apart; within budget. See "X" below | post-social-queue |
 | `X_ALLOW_AUTO_APPROVED` | — | **retired, delete it.** Ignored (with a warning) since `X_AUTO_MODE` replaced it | — |
+| `DECIDER_PREFILTER` | the heavy scan's decision-model prefilter runs whenever there are ≥ 3 candidates; its own gate (`src/lib/decider-gate.ts`) decides whether it may drop anything (closed = it only lists what it would drop) | `off` skips the prefilter steps entirely (kill switch; any other value = on). Read in `hourly-scan.yml` ("Count candidates for the decision model") | hourly-scan |
 | `CLAUDE_MODEL` | `claude-sonnet-5-5` | nothing, normally. Set it to roll the hourly scan back to an older model without a commit | hourly-scan |
 | `META_IG_USER_ID` | Instagram adapter disabled | your Instagram professional account id | daily-video |
 | `META_FB_PAGE_ID` | Facebook adapter disabled | your Facebook Page id | daily-video |
@@ -508,10 +540,10 @@ announced; approving one only moves it ahead in X's order.
    Optional: the `YOUTUBE_PRIVACY_STATUS` variable defaults to `private`.
    Leave it there until you have watched a few land, then set `public`.
 4. **`GITHUB_DISPATCH_TOKEN`** (Worker secret, see "Worker secrets" above) —
-   done 2026-12-15 (no expiration; the delivery canary watches it). Then **`CLOUDFLARE_ACCOUNT_ID`**
-   (repo secret) so `deploy-worker.yml` can deploy the Worker that carries the
-   scheduler; until then deploy it once by hand with `npx wrangler deploy`.
-   `CLOUDFLARE_API_TOKEN` is now in use — do not revoke it.
+   done 2026-12-15 (no expiration; the delivery canary watches it; rotate it
+   to one with an expiry). **`CLOUDFLARE_ACCOUNT_ID`** is set too:
+   `deploy-worker.yml` deploys the Worker on every push to `main` touching
+   `worker/**`. `CLOUDFLARE_API_TOKEN` is in use — do not revoke it.
 
 ---
 

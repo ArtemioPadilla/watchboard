@@ -1,0 +1,71 @@
+# Dependabot version updates (security audit 2026-12-19, step 12a).
+#
+# Weekly, grouped, few open PRs at a time: main has no branch protection and
+# auto-merge fires the moment it is enabled (CLAUDE.md, "Merging"), so every
+# Dependabot PR is merged by hand after `gh pr checks <n> --watch` is green.
+# Security updates (Dependabot alerts) are a repository setting, separate
+# from this file.
+#
+# Actions stay on tags here; scripts/ci/pin-actions.ts rewrites them to
+# commit SHAs (`@<sha> # <tag>`), and Dependabot keeps such pins current.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:17"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(deps)"
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:23"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 3
+    groups:
+      root-minor-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: "chore(deps)"
+
+  # video/ installs with --legacy-peer-deps (subpackage-types.yml); Remotion
+  # packages must stay on one version, so they move together in their group.
+  - package-ecosystem: npm
+    directory: /video
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:29"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 2
+    groups:
+      remotion:
+        patterns: ["remotion", "@remotion/*"]
+      video-minor-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: "chore(deps)"
+
+  - package-ecosystem: npm
+    directory: /mcp
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:35"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 2
+    groups:
+      mcp-minor-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: "chore(deps)"
