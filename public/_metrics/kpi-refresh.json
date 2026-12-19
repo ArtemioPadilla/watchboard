@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T08:35:11.043Z",
+  "updatedAt": "2026-12-19T08:35:11.585Z",
   "trackers": {
     "ethiopia-conflict": {
       "lastAttempt": "2026-12-16T08:36:51.633Z",
@@ -263,6 +263,102 @@
         "uk-metoffice-el-nino-superlative",
         "wmo-son2026-nino34-forecast"
       ]
+    },
+    "ecuador-narco-conflict": {
+      "lastAttempt": "2026-12-19T08:35:11.585Z",
+      "notFound": [
+        "cocaine-seized-posorja-2024",
+        "emergency-calls-jul-aug-2026",
+        "extrajudicial-killing-complaints",
+        "homicides-2024-rate",
+        "homicides-jan-jul-2026",
+        "journalist-attacks-2024",
+        "litoral-penitentiary-overcrowding",
+        "tourism-decline-2024"
+      ]
+    },
+    "hormuz-food-security-crisis": {
+      "lastAttempt": "2026-12-19T08:35:11.585Z",
+      "notFound": [
+        "acute_hunger_risk",
+        "bab_el_mandeb_transits",
+        "eu_fossil_import_bill",
+        "opec_spare_capacity_locked",
+        "saudi_crude_export_decline",
+        "saudi_pipeline_status",
+        "war_risk_insurance"
+      ]
+    },
+    "libya-conflict": {
+      "lastAttempt": "2026-12-19T08:35:11.585Z",
+      "notFound": [
+        "crete-crossings-2026",
+        "dinar-devaluation",
+        "election-deadline",
+        "informal-import-ban",
+        "italy-arrivals-h1",
+        "oil-production-bpd",
+        "tripoli-depot-strike-sep3",
+        "zawiya-drone-strikes",
+        "zawiya-surman-deaths"
+      ]
+    },
+    "moldova-transnistria": {
+      "lastAttempt": "2026-12-19T08:35:11.585Z",
+      "notFound": [
+        "kpi-border-crossings-struck",
+        "kpi-citizenship-applications-filed",
+        "kpi-electricity-cuciurgan-share",
+        "kpi-eu-clusters-opened",
+        "kpi-ogrf-troop-strength",
+        "kpi-transnistria-russian-citizens"
+      ]
+    },
+    "ceuta-schengen-crisis": {
+      "lastAttempt": "2026-12-19T08:35:11.585Z",
+      "notFound": [
+        "ceti_overcapacity",
+        "ceuta_business_losses",
+        "confirmed_deaths",
+        "el_trampolin_relocation",
+        "emergency_economic_package",
+        "eu_emergency_migration_funds_requested",
+        "eu_states_border_controls",
+        "hate_speech_incidents",
+        "voluntary_returns"
+      ]
+    },
+    "mencho-cjng": {
+      "lastAttempt": "2026-12-19T08:35:11.585Z",
+      "notFound": [
+        "cjng-high-value-extraditions",
+        "cjng-states-presence",
+        "colima-homicide-rate",
+        "days-since-mencho-killed",
+        "mexico-national-homicide-rate"
+      ]
+    },
+    "somalia-conflict": {
+      "lastAttempt": "2026-12-19T08:35:11.585Z",
+      "notFound": [
+        "aussom-troops",
+        "conflict-events-annual",
+        "food-insecure",
+        "idp-population",
+        "piracy-hostages-2026",
+        "shabaab-revenue",
+        "sna-strength",
+        "territorial-control",
+        "us-airstrikes-total"
+      ]
+    },
+    "drc-conflict": {
+      "lastAttempt": "2026-12-19T08:35:11.585Z",
+      "notFound": [
+        "kpi-doha-framework-target",
+        "kpi-rubaya-status",
+        "kpi-total-killed-since-2025"
+      ]
     }
   },
   "runs": [
@@ -292,6 +388,16 @@
       "checked": 80,
       "changed": 10,
       "verified": 14,
+      "notFound": 56,
+      "rejected": 0,
+      "mismatches": 0
+    },
+    {
+      "at": "2026-12-19T08:35:11.585Z",
+      "trackers": 8,
+      "checked": 77,
+      "changed": 10,
+      "verified": 11,
       "notFound": 56,
       "rejected": 0,
       "mismatches": 0

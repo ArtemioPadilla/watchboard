@@ -45,12 +45,17 @@
   {
     "id": "kpi-romania-drones-downed-2026",
     "label": "Drones Shot Down Over Romania (2026 total)",
-    "value": "4",
+    "value": "6",
     "color": "amber",
-    "source": "Romanian Ministry of National Defence",
+    "source": "Romanian Ministry of National Defence via Agerpres (Oct 19, 2026); unchanged at Dec 2 per Liga",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "since Aug 16"
+    },
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-ogrf-troop-strength",
@@ -66,13 +71,18 @@
   {
     "id": "kpi-cobasna-depot-tonnage",
     "label": "Cobasna Ammunition Depot Stockpile",
-    "value": "~19,000-22,000 tonnes",
+    "value": "~14,000 tonnes (gross)",
     "color": "amber",
-    "source": "Balkan Insight / regional security analysts",
+    "source": "Moldpres citing AIM director Radu Cîșleanu / SIS-AIM report (Aug 21, 2026)",
     "contested": true,
-    "contestNote": "No recent independent inspection; estimates vary across sources.",
+    "contestNote": "No recent independent inspection; estimates vary across sources. Older figures were ~19,000-22,000 tonnes; SIS/AIM put net explosive mass at ~2,800 tonnes.",
     "trend": "stable",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "deltaDetail": {
+      "value": -5000,
+      "direction": "down",
+      "period": "vs prior ~19,000 estimate"
+    },
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-eu-clusters-opened",
@@ -90,11 +100,11 @@
     "label": "PAS Parliamentary Majority (Sep 2025 Election)",
     "value": "50.2% / 55 seats",
     "color": "green",
-    "source": "OSW Centre for Eastern Studies",
+    "source": "International IDEA Democracy Tracker (Sep 2025 result, confirmed Dec 2026)",
     "contested": true,
     "contestNote": "Result certified by Moldova's CEC; Patriotic Bloc leader Igor Dodon disputes legitimacy without international-observer backing.",
     "trend": "stable",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-electricity-cuciurgan-share",
@@ -117,7 +127,7 @@
     "contestNote": "Moldova has authorised only the Russian Embassy polling station in Chisinau; Russia and Transnistrian authorities opened 17 additional stations (15 addresses disclosed) across 8 cities without Chisinau's consent for the Sep 18-20 State Duma election.",
     "trend": "up",
     "delta": "Voting closed Sep 20 after more than 21,000 people voted by midday; Romania's Foreign Ministry formally condemned the vote on Sep 19 as a violation of Moldovan sovereignty, while Russian MFA spokeswoman Maria Zakharova told Chisinau to stop actions 'against democracy, international law and common sense'. Final official turnout not yet published.",
-    "lastUpdated": "2026-09-20T00:00:00.000Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-citizenship-applications-filed",

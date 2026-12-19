@@ -26,7 +26,7 @@
     "delta": "Highest ever offered for a Mexican drug trafficker",
     "deltaNote": "Juan Carlos Valencia González, alias 'El 03,' El Mencho's stepson and U.S.-identified CJNG successor, turned 42 on Sep 12, 2026 while still at large; the $25M reward, confirmed in the Jul 23 OFAC action, remains the largest bounty ever placed on a Mexican trafficker.",
     "trend": "stable",
-    "lastUpdated": "2026-09-14T15:00:00.000Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "us-bounty-mencho",
@@ -38,7 +38,7 @@
     "delta": "↑ from $10M in 2018",
     "deltaNote": "Largest bounty ever for a drug trafficker at time of increase; contributed to Feb 22 operation",
     "trend": "stable",
-    "lastUpdated": "2026-03-18T06:00:00.000Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "cjng-states-presence",
@@ -72,7 +72,7 @@
     "contested": true,
     "contestNote": "Order targets Rubén Oseguera González; actual recovery expected to be far lower",
     "trend": "stable",
-    "lastUpdated": "2026-03-18T06:00:00.000Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "mexico-national-homicide-rate",
@@ -107,13 +107,18 @@
   {
     "id": "violence-cost-mexico",
     "label": "Annual Cost of Violence to Mexico Economy",
-    "value": "$245B USD",
+    "value": "$220B USD",
     "color": "amber",
-    "source": "Vision of Humanity Mexico Peace Index — 2024",
+    "source": "Vision of Humanity Mexico Peace Index 2026 (May 19, 2026) — 2025 data",
     "contested": true,
-    "contestNote": "Estimate equals ~18% of Mexican GDP; rose for first time since 2019 despite national homicide decline. CJNG fragmentation expected to increase cost in 2026.",
-    "delta": "4.5 trillion pesos",
-    "trend": "up",
-    "lastUpdated": "2026-03-18T06:00:00.000Z"
+    "contestNote": "Estimate equals ~11% of Mexican GDP (2024 edition: ~18%); largest annual drop on record as homicides fell, though fear of insecurity rose.",
+    "delta": "4 trillion pesos",
+    "trend": "down",
+    "lastUpdated": "2026-12-19",
+    "deltaDetail": {
+      "value": -25,
+      "direction": "down",
+      "period": "since 2024 edition ($245B)"
+    }
   }
 ]

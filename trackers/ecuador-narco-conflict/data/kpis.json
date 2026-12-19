@@ -4,13 +4,13 @@
     "label": "2025 Homicide Rate (Record High)",
     "value": "50.9 per 100,000",
     "color": "red",
-    "source": "Primicias / InSight Crime 2025 Homicide Round-Up",
+    "source": "Primicias / InSight Crime 2025 Homicide Round-Up (confirmed Dec 19, 2026)",
     "contested": true,
     "contestNote": "Independent trackers agree 2025 was the deadliest year on record, up 31% from 2024; government and academic tallies have historically diverged in methodology for classifying conflict-related deaths.",
     "trend": "up",
     "delta": "+31% vs 2024",
     "deltaNote": "Highest homicide rate recorded since at least 2014, making Ecuador the most homicidal country in Latin America for a third consecutive year.",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "homicides-2024-rate",
@@ -26,12 +26,13 @@
   {
     "id": "internally-displaced-total",
     "label": "Internally Displaced Since 2021",
-    "value": "~132,000 people",
+    "value": "~316,000 people",
     "color": "amber",
-    "source": "IOM-linked research / InSight Crime — Violence Transforms Ecuador's Migration Landscape",
+    "source": "IDMC Global Report on Internal Displacement 2026, via Primicias (Jun 1, 2026); end-2025 stock",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "deltaDetail": { "value": 184000, "direction": "up", "period": "since Aug 2026 figure of ~132,000" },
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "cocaine-seized-posorja-2024",
