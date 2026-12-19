@@ -22,18 +22,32 @@
     "year": "Dec 19, 2026",
     "title": "France deploys 70,000 police and imposes restrictions ahead of nationwide cost-of-living protests",
     "type": "social",
-    "detail": "France 24 reported on 19 December 2026 that France deployed 70,000 police nationwide and imposed restrictions ahead of cost-of-living protests, amid fears of violence during the Christmas shopping rush. The article body could not be read when this was written: the specific restrictions and the organisers are not confirmed, and related coverage points to student participation.",
+    "detail": "France 24 reported on 19 December 2026 that France deployed 70,000 police nationwide and imposed restrictions ahead of cost-of-living protests, amid fears of violence during the Christmas shopping rush. The article body could not be read when this was written: the specific restrictions and the organisers are not confirmed, and related coverage points to student participation. Al Jazeera later reported on 19 December that the protests spread across France over the rising cost of living: police fired tear gas and arrested hundreds of people, and an estimated 73,000 people joined despite protest bans.",
     "sources": [
       {
         "name": "France 24",
         "tier": 2,
         "url": "https://www.france24.com/en/france-deploys-70-000-police-and-imposes-restrictions-on-cost-of-living",
         "pole": "western"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/police-fire-tear-gas-as-anti-government-protests-sweep-france",
+        "pole": "middle_eastern"
       }
     ],
     "confidence": "medium",
     "eventConfidence": "verified",
-    "confidenceReason": "Headline and summary from a tier 2 outlet; article body unreadable, so details are unconfirmed.",
-    "media": []
+    "confidenceReason": "Two tier 2 outlets; Al Jazeera adds the protests' scale, but cities are not named.",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/police-fire-tear-gas-as-anti-government-protests-sweep-france",
+        "thumbnail": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1797717216.jpg?resize=1620%2C1080&quality=80",
+        "caption": "Police fire tear gas as anti-government protests sweep France",
+        "source": "Al Jazeera"
+      }
+    ]
   }
 ]
