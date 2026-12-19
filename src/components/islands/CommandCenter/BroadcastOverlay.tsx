@@ -10,12 +10,15 @@ import { useTrackerDetail, prefetchTrackerDetail } from './useTrackerDetail';
 import MotionToggle from '../shared/MotionToggle';
 import { useMotionPreference } from '../shared/useMotionPreference';
 import { sizedThumbnail, SMALL_THUMB_WIDTH } from '../../../lib/media-utils';
+import { fallbackLang, localizedHeadline } from '../../../lib/fallback-lang';
 
 interface TrackerForOverlay {
   slug: string;
   shortName: string;
   icon?: string;
   headline?: string;
+  /** The served Spanish hero headline, /es/ only (homepage-trackers.ts). */
+  headlineEs?: string;
   domain?: string;
   color?: string;
   topKpis: Array<{ value: string; label: string }>;
@@ -30,6 +33,7 @@ interface BreakingTracker {
   slug: string;
   shortName: string;
   headline?: string;
+  headlineEs?: string;
   icon: string;
   color: string;
   isBreaking: boolean;
@@ -131,6 +135,9 @@ function BroadcastOverlayInner({
 
   const featuredEventImages = featuredDetail?.eventImages ?? featuredTracker?.eventImages ?? [];
   const featuredDigest = featuredDetail?.digestSummary ?? featuredTracker?.digestSummary;
+  // The digest summary comes from the English digests (/api/cards/); the
+  // headline is the Spanish one on /es/ when served (fallback-lang.ts).
+  const featuredHeadline = localizedHeadline(locale, featuredTracker?.headline, featuredTracker?.headlineEs);
 
   // Compact thumbnail with onError degradation: event media → OSM tile →
   // nothing (same tiering as MobileStoryCarousel). Failed URLs are remembered
@@ -397,11 +404,11 @@ function BroadcastOverlayInner({
                   <div className="broadcast-lt-name">
                     {featuredTracker.icon} {featuredTracker.shortName}
                   </div>
-                  {featuredTracker.headline && (
-                    <div className="broadcast-lt-headline">{featuredTracker.headline}</div>
+                  {featuredHeadline.text && (
+                    <div className="broadcast-lt-headline" lang={featuredHeadline.lang}>{featuredHeadline.text}</div>
                   )}
                   {featuredDigest ? (
-                    <div className="broadcast-lt-digest">{featuredDigest}</div>
+                    <div className="broadcast-lt-digest" lang={fallbackLang(locale, true)}>{featuredDigest}</div>
                   ) : featuredLoading ? (
                     /* Skeleton — keeps lower-third height stable while detail
                        resolves, so the LIVE pulse doesn't reflow. */
@@ -461,8 +468,8 @@ function BroadcastOverlayInner({
                   <div className="broadcast-lt-name">
                     {featuredTracker.icon} {featuredTracker.shortName}
                   </div>
-                  {featuredTracker.headline && (
-                    <div className="broadcast-lt-headline">{featuredTracker.headline}</div>
+                  {featuredHeadline.text && (
+                    <div className="broadcast-lt-headline" lang={featuredHeadline.lang}>{featuredHeadline.text}</div>
                   )}
                   {featuredTracker.topKpis?.[0] && (
                     <div className="broadcast-lt-kpi">
@@ -511,7 +518,11 @@ function BroadcastOverlayInner({
                 {/* Only trackers flagged breaking get the tag: the list also
                     holds trending ones (recent events, not breaking). */}
                 {bt.isBreaking && <span className="broadcast-ticker-breaking-tag">{t('cc.breaking', locale)}</span>}
-                {bt.icon} {bt.shortName} — {bt.headline || t(bt.isBreaking ? 'cc.breakingNews' : 'broadcast.tracking', locale)}
+                {bt.icon} {bt.shortName} — {(() => {
+                  const h = localizedHeadline(locale, bt.headline, bt.headlineEs);
+                  if (h.text) return h.lang ? <span lang={h.lang}>{h.text}</span> : h.text;
+                  return t(bt.isBreaking ? 'cc.breakingNews' : 'broadcast.tracking', locale);
+                })()}
                 <span className="broadcast-ticker-separator">|</span>
               </span>
             ))}
@@ -522,7 +533,11 @@ function BroadcastOverlayInner({
                 className={`broadcast-ticker-item ${i === currentIndex ? 'active' : ''}`}
                 onClick={(e) => { e.stopPropagation(); handleTickerItemClick(tr.slug); }}
               >
-                {tr.icon} {tr.shortName} — {tr.headline || t('broadcast.tracking', locale)}
+                {tr.icon} {tr.shortName} — {(() => {
+                  const h = localizedHeadline(locale, tr.headline, tr.headlineEs);
+                  if (h.text) return h.lang ? <span lang={h.lang}>{h.text}</span> : h.text;
+                  return t('broadcast.tracking', locale);
+                })()}
                 {i < trackerQueue.length - 1 && <span className="broadcast-ticker-separator">|</span>}
               </span>
             ))}

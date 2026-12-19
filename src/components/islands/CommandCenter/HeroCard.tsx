@@ -2,6 +2,7 @@ import { memo } from 'react';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { relativeTime } from '../../../lib/event-utils';
 import { t, domainLabel, type Locale } from '../../../i18n/translations';
+import { localizedHeadline } from '../../../lib/fallback-lang';
 
 const DOMAIN_GRADIENTS: Record<string, string> = {
   military: 'linear-gradient(135deg, #1a0a0a, #2c1010, #0d1117)',
@@ -30,7 +31,7 @@ export default memo(function HeroCard({
 }: Props) {
   const thumbUrl = tracker.latestEventMedia?.url ?? tracker.eventImages?.[0]?.url ?? null;
   const gradient = DOMAIN_GRADIENTS[tracker.domain ?? 'default'] ?? DOMAIN_GRADIENTS.default;
-  const headline = (locale === 'es' && tracker.headlineEs) ? tracker.headlineEs : tracker.headline;
+  const { text: headline, lang: headlineLang } = localizedHeadline(locale, tracker.headline, tracker.headlineEs);
   const source = tracker.latestEventMedia?.source;
   const tier = tracker.latestEventMedia?.tier;
 
@@ -83,7 +84,7 @@ export default memo(function HeroCard({
             </span>
           )}
         </div>
-        {headline && <div className="cc-hero-headline">{headline}</div>}
+        {headline && <div className="cc-hero-headline" lang={headlineLang}>{headline}</div>}
         <div className="cc-hero-meta">
           {source && tier != null && (
             <span className="cc-hero-source">T{tier} · {source}</span>

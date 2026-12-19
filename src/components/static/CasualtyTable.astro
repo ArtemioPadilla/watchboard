@@ -2,14 +2,17 @@
 import type { CasualtyRow } from '../../lib/schemas';
 import { tierClass, tierLabel, contestedBadge } from '../../lib/tier-utils';
 import { t, type Locale } from '../../i18n/translations';
+import { fallbackLang } from '../../lib/fallback-lang';
 
 interface Props {
   casualties: CasualtyRow[];
   /** Page locale for the section's own labels (data text is already localized). */
   locale?: Locale;
+  /** The rows came from the English file on a localized page: mark them `lang="en"` (fallback-lang.ts). */
+  english?: boolean;
 }
 
-const { casualties, locale = 'en' } = Astro.props;
+const { casualties, locale = 'en', english = false } = Astro.props;
 
 function isHighKilled(killed: string): boolean {
   return parseInt(killed) > 50 || killed.includes('–');
@@ -28,7 +31,7 @@ function isHighKilled(killed: string): boolean {
           <th>{t('casualties.category', locale)}</th><th>{t('casualties.killed', locale)}</th><th>{t('casualties.injured', locale)}</th><th>{t('casualties.source', locale)}</th><th>{t('casualties.tier', locale)}</th><th>{t('casualties.status', locale)}</th><th>{t('casualties.note', locale)}</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody lang={fallbackLang(locale, english)}>
         {casualties.map(c => {
           const badge = contestedBadge(c.contested);
           return (

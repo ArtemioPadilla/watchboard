@@ -214,3 +214,59 @@ describe('event page: next steps and canonical URLs (step 8a)', () => {
     for (const h of [html, ww2Html]) expect(h.length).toBeLessThan(120_000);
   });
 });
+
+// ── Media through usableMedia (audit round 2, #2) ──
+
+type MediaPath = FullPath & { props: FullPath['props'] & { event: FullPath['props']['event'] & { media?: Array<{ type: string; url: string; thumbnail?: string; suspect?: boolean }> } } };
+
+describe('event page: media the other surfaces would not show stay off it', () => {
+  const SUSPECT = 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Suspect_collage.jpg/330px-Suspect_collage.jpg';
+  const ARTICLE = 'https://example.com/news/2026/12/story-123';
+  const GOOD = 'https://cdn.example.com/pictures/good-photo.jpg';
+  let synthetic: string;
+  let real: MediaPath | undefined;
+  let realHtml = '';
+
+  beforeAll(async () => {
+    const container = await AstroContainer.create({ renderers: await loadRenderers([getContainerRenderer()]) });
+    const render = (p: Path) => container.renderToString(EventPage, {
+      props: p.props,
+      params: p.params,
+      request: new Request(`${SITE}/${p.params.tracker}/events/${p.params.slug}/`),
+    });
+    const base = shared as MediaPath;
+    const media = [
+      { type: 'image', url: 'https://en.wikipedia.org/wiki/Napoleonic_Wars', thumbnail: SUSPECT, suspect: true, caption: 'suspect' },
+      { type: 'article', url: ARTICLE, thumbnail: ARTICLE, caption: 'page as thumbnail' },
+      { type: 'image', url: ARTICLE, caption: 'page as image' },
+      { type: 'image', url: ARTICLE, thumbnail: GOOD, caption: 'good' },
+    ];
+    synthetic = clean(await render({ ...base, props: { ...base.props, event: { ...base.props.event, sources: [{ url: ARTICLE }], media } } } as Path));
+    // A real event whose first media item is suspect, when the corpus has one.
+    real = (paths as MediaPath[]).find((p) => p.props.event.media?.[0]?.suspect === true && !!p.props.event.media[0].thumbnail);
+    if (real) realHtml = clean(await render(real));
+  }, 120_000);
+
+  const imgSrcs = (h: string) => {
+    const block = /<section class="event-media"[\s\S]*?<\/section>/.exec(h)?.[0] ?? '';
+    return [...block.matchAll(/<img[^>]*src="([^"]+)"/g)].map((m) => m[1]);
+  };
+  const articleImage = (h: string) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map((m) => JSON.parse(m[1])).find((b) => b['@type'] === 'NewsArticle')?.image;
+
+  it('puts only real pictures in an <img>; suspect items vanish and page URLs become links', () => {
+    expect(imgSrcs(synthetic)).toEqual([GOOD]);
+    expect(synthetic).not.toContain(SUSPECT);
+    expect(synthetic).toContain('Read article');
+    expect(articleImage(synthetic)).toBe(GOOD);
+  });
+
+  it('never names a suspect thumbnail in the NewsArticle image; the OG card stands in', () => {
+    if (!real) return;
+    const suspect = real.props.event.media![0].thumbnail!;
+    expect(realHtml).not.toContain(`src="${suspect}"`);
+    const image = articleImage(realHtml);
+    expect(image).not.toBe(suspect);
+    expect(typeof image).toBe('string');
+  });
+});

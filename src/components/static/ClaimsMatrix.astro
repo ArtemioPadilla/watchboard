@@ -2,14 +2,17 @@
 import type { Claim } from '../../lib/schemas';
 import { claimStatusMeta } from '../../lib/claim-status';
 import { t, type Locale } from '../../i18n/translations';
+import { fallbackLang } from '../../lib/fallback-lang';
 
 interface Props {
   claims: Claim[];
   /** Page locale for the section's own labels (data text is already localized). */
   locale?: Locale;
+  /** The rows came from the English file on a localized page: mark them `lang="en"` (fallback-lang.ts). */
+  english?: boolean;
 }
 
-const { claims, locale = 'en' } = Astro.props;
+const { claims, locale = 'en', english = false } = Astro.props;
 ---
 <section class="section fade-in" id="sec-contested">
   <div class="section-header">
@@ -17,7 +20,7 @@ const { claims, locale = 'en' } = Astro.props;
     <h2 class="section-title">{t('section.claimsMatrix', locale)}</h2>
     <span class="section-count">{claims.length} claims &middot; click to expand</span>
   </div>
-  <div class="claims-list">
+  <div class="claims-list" lang={fallbackLang(locale, english)}>
     {claims.map((c, i) => {
       const st = claimStatusMeta(c);
       return (

@@ -1,15 +1,18 @@
 ---
 import type { PolItem } from '../../lib/schemas';
 import { t, type Locale } from '../../i18n/translations';
+import { fallbackLang } from '../../lib/fallback-lang';
 
 interface Props {
   political: PolItem[];
   avatarLabels?: string[];
   /** Page locale for the section's own labels (data text is already localized). */
   locale?: Locale;
+  /** The rows came from the English file on a localized page: mark them `lang="en"` (fallback-lang.ts). */
+  english?: boolean;
 }
 
-const { political, avatarLabels, locale = 'en' } = Astro.props;
+const { political, avatarLabels, locale = 'en', english = false } = Astro.props;
 
 // Build affiliation label map from config or use defaults
 const defaultLabels: Record<string, string> = {
@@ -26,7 +29,7 @@ const affiliationLabel = defaultLabels;
     <span class="section-num">07</span>
     <h2 class="section-title">{t('section.politicalDiplomatic', locale)}</h2>
   </div>
-  <div class="pol-grid">
+  <div class="pol-grid" lang={fallbackLang(locale, english)}>
     {political.map(p => (
       <div class="pol-card">
         <div class="pol-card-header">

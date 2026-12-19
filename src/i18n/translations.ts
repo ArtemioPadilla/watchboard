@@ -3625,6 +3625,32 @@ export function formatShortDate(iso: string, locale: Locale): string {
   return `${d} ${m.toLowerCase()} ${year}`;
 }
 
+/**
+ * "6 Sep" / "6 sept" / "6 dez" from an ISO timestamp, by its UTC day, for the
+ * provenance badge (audit round 2, #10: /es/ said "IA · Claude · 7 Dec").
+ * Undefined for anything unparseable.
+ */
+export function formatDayMonth(iso: string | undefined, locale: Locale): string | undefined {
+  if (!iso) return undefined;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return undefined;
+  const m = t(MONTH_KEYS[d.getUTCMonth()], locale);
+  return `${d.getUTCDate()} ${locale === 'en' ? m : m.toLowerCase()}`;
+}
+
+/**
+ * A full timestamp as readers of `locale` write it, in UTC: "Dec 15, 2026,
+ * 14:19 UTC" / "15 dic 2026, 14:19 UTC" (audit round 2, #10: the footer
+ * printed the raw ISO string). Returned unchanged when unparseable.
+ */
+export function formatUtcDateTime(iso: string, locale: Locale): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  const day = formatShortDate(d.toISOString().slice(0, 10), locale);
+  const time = `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
+  return `${day}, ${time} UTC`;
+}
+
 export function setPreferredLocale(locale: Locale): void {
   try { localStorage.setItem('watchboard-locale', locale); } catch {}
 }

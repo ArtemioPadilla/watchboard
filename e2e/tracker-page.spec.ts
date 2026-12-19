@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, devices, type Page } from '@playwright/test';
+import { TOUR_DONE } from './helpers/hydration';
 
 test.describe('Tracker Page', () => {
   test('iran-conflict page loads with hero headline', async ({ page }) => {
@@ -74,5 +75,65 @@ test.describe('Tracker Page', () => {
     await expect(page.locator('.about-nav-btn')).toHaveText('Acerca de');
     await expect(page.locator('.header-nav')).toContainText('Cronología');
     await expect(page.locator('.header-nav')).not.toContainText('Timeline');
+  });
+});
+
+// Audit round 2 (#1): the site footer (#658) is ~1,100 px of links, and
+// without wrapping it pushed every event page to 755 px on a 412 px phone,
+// taking the sticky "Open dashboard" bar, the push bell and the feedback
+// button off screen. No page type may be wider than the viewport. Runs in
+// both e2e jobs (dev server and the built site).
+// `defaultBrowserType` cannot be set inside a describe; the rest of the
+// Pixel 7 profile (412×915, touch, DPR 2.625) can.
+const { defaultBrowserType: _browser, ...PIXEL_7 } = devices['Pixel 7'];
+const NARROW_PAGES = [
+  './',
+  './iran-conflict/',
+  './es/iran-conflict/',
+  // A historical event page with media, AI label, footer and sticky CTA.
+  './world-war-2/events/1940-06-10-italy-enters-war/',
+];
+
+async function overflow(page: Page) {
+  const deviceWidth = page.viewportSize()!.width;
+  return page.evaluate((vw) => {
+    const wide = [...document.querySelectorAll<HTMLElement>('body *')]
+      .filter((el) => getComputedStyle(el).position !== 'fixed' && el.getBoundingClientRect().right > vw + 1)
+      .slice(0, 5)
+      .map((el) => `${el.tagName}.${(el.getAttribute('class') ?? '').slice(0, 40)} right=${Math.round(el.getBoundingClientRect().right)}`);
+    return { innerWidth: window.innerWidth, scrollWidth: document.documentElement.scrollWidth, wide };
+  }, deviceWidth);
+}
+
+test.describe('no horizontal overflow at 412 px (Pixel 7)', () => {
+  test.use(PIXEL_7);
+  for (const path of NARROW_PAGES) {
+    test(`${path} fits the viewport`, async ({ page }) => {
+      await page.addInitScript(TOUR_DONE);
+      const res = await page.goto(path);
+      expect(res?.status(), path).toBeLessThan(400);
+      await page.waitForLoadState('load');
+      // Fonts and late islands can widen a line after load.
+      await page.waitForTimeout(1_500);
+      const r = await overflow(page);
+      // Against the device width, not innerWidth: on a mobile viewport Chrome
+      // widens the layout viewport to the content (the audit measured
+      // innerWidth 755 on a 412 px phone), so scrollWidth ≤ innerWidth holds
+      // even while the page overflows.
+      const vw = page.viewportSize()!.width;
+      expect(r.innerWidth, `${path}: ${JSON.stringify(r)}`).toBe(vw);
+      expect(r.scrollWidth, `${path}: ${JSON.stringify(r)}`).toBeLessThanOrEqual(vw);
+    });
+  }
+
+  test('the event page keeps its sticky dashboard bar on screen', async ({ page }) => {
+    await page.goto('./world-war-2/events/1940-06-10-italy-enters-war/');
+    const cta = page.locator('.event-sticky-cta');
+    await expect(cta).toBeVisible();
+    const box = await cta.boundingBox();
+    const vw = page.viewportSize()!.width;
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(vw + 1);
   });
 });

@@ -30,7 +30,18 @@ export interface EnglishFallback {
   eventIds: string[];
   /** Era labels in English: timeline.json's when it fell back, and the partition era (config text). */
   eras: string[];
+  /**
+   * Whole-file sections served from the English file (audit round 2, #3):
+   * most trackers translate only meta, KPIs, events and digests, so the
+   * casualty table, economic grid, claims, political cards and military tabs
+   * of /es/, /fr/ and /pt/ dashboards were English text with no `lang`.
+   * Absent = none (and on English loads).
+   */
+  sections?: Partial<Record<FileSection, boolean>>;
 }
+
+/** Dashboard sections read from one data file each. */
+export type FileSection = 'casualties' | 'econ' | 'claims' | 'political' | 'strikeTargets' | 'retaliation' | 'assets';
 
 export const NO_FALLBACK: EnglishFallback = { meta: false, kpis: false, eventIds: [], eras: [] };
 
@@ -47,12 +58,21 @@ export function fallbackLang(pageLocale: Locale | undefined, english: boolean | 
 
 /** Union of several loads' fallbacks (aggregate trackers merge their children). */
 export function mergeFallbacks(parts: EnglishFallback[], pick: { meta: boolean; kpis: boolean }): EnglishFallback {
-  return {
+  const merged: EnglishFallback = {
     meta: pick.meta,
     kpis: pick.kpis,
     eventIds: [...new Set(parts.flatMap((p) => p.eventIds))],
     eras: [...new Set(parts.flatMap((p) => p.eras))],
   };
+  // A merged section holds every part's rows: English if any part's was.
+  const sections: Partial<Record<FileSection, boolean>> = {};
+  for (const p of parts) {
+    for (const [k, v] of Object.entries(p.sections ?? {}) as [FileSection, boolean][]) {
+      if (v) sections[k] = true;
+    }
+  }
+  if (Object.keys(sections).length > 0) merged.sections = sections;
+  return merged;
 }
 
 /**
@@ -72,4 +92,20 @@ export function englishLookup(
     event: (id: string) => allEvents || ids.has(id),
     era: (name: string) => allEnglish || eras.has(name),
   };
+}
+
+/**
+ * A homepage hero headline in the page locale: the Spanish one on /es/ when
+ * the tracker has a served translation (`headlineEs`), else the English one,
+ * marked `lang="en"` on a localized page (audit round 2, #3: the broadcast
+ * lower-third, ticker, feed rows and hero card read English headlines with
+ * the page's Spanish, French or Portuguese voice).
+ */
+export function localizedHeadline(
+  pageLocale: Locale | undefined,
+  headline: string | undefined,
+  headlineEs: string | undefined,
+): { text: string | undefined; lang: FallbackLang | undefined } {
+  if (pageLocale === 'es' && headlineEs) return { text: headlineEs, lang: undefined };
+  return { text: headline, lang: fallbackLang(pageLocale, !!headline) };
 }

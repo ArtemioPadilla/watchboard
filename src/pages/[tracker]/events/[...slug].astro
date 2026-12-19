@@ -41,6 +41,7 @@ import Footer from '../../../components/static/Footer.astro';
 import ProvenanceBadge from '../../../components/static/ProvenanceBadge.astro';
 import type { Meta } from '../../../lib/schemas';
 import { eventArticleDates, eventMetaDescription, eventPageTitle, latestInTracker } from '../../../lib/event-page';
+import { eventPageMedia } from '../../../lib/media-utils';
 
 export function getStaticPaths() {
   const trackers = loadAllTrackers().filter(t => t.status !== 'draft');
@@ -136,6 +137,13 @@ const searchUrl = `${basePath}search/`;
 const rssUrl = `${basePath}${config.slug}/rss.xml`;
 const TELEGRAM_URL = 'https://t.me/watchboard_dev';
 const latestEvents = latestInTracker(allEvents, event.id);
+// Media as every other surface shows it (usableMedia): `suspect` items gone,
+// a thumbnail that is the article page dropped, and `image` set only when
+// there is a picture to put in an <img> (audit round 2, #2).
+const media = eventPageMedia(event.media, event.sources.map((s) => s.url));
+// JSON-LD gets the picture at its stored size (Google prefers large images).
+const firstPictured = media.find((m) => m.image);
+const firstImage = firstPictured ? firstPictured.thumbnail ?? firstPictured.image : undefined;
 // "More about": the event's actors that have an entity page (ON-10).
 const moreAbout = keyActors.filter((a) => hasEntityPage(a.id)).slice(0, 3);
 const articleDates = eventArticleDates(event);
@@ -189,7 +197,9 @@ const newsArticleLD = {
   // event is not a 1940 article); omitted when the data has no such date.
   ...articleDates,
   "url": pageUrl,
-  "image": event.media?.[0]?.thumbnail || event.media?.[0]?.url || ogImageUrl,
+  // The first picture the page itself shows, else the OG card: never a
+  // suspect thumbnail nor an article URL standing in for an image.
+  "image": firstImage ?? ogImageUrl,
   "author": {
     "@type": "Organization",
     "name": "Watchboard",
@@ -353,16 +363,16 @@ const pageDescription = eventMetaDescription(event.detail);
         <AlsoIn entries={alsoInEntries} locale="en" basePath={basePath} />
 
         {/* Media gallery */}
-        {event.media && event.media.length > 0 && (
+        {media.length > 0 && (
           <section class="event-media" aria-label="Media">
             <h2 class="section-label">Media</h2>
             <div class="media-grid">
-              {event.media.map((item) => (
+              {media.map((item) => (
                 <figure class="media-item">
-                  {item.type === 'image' || item.thumbnail ? (
+                  {item.image && item.type !== 'video' ? (
                     <a href={item.url} target="_blank" rel="noopener noreferrer">
                       <img
-                        src={item.thumbnail || item.url}
+                        src={item.image}
                         alt={item.caption || event.title}
                         loading="lazy"
                         width="600"
@@ -370,9 +380,9 @@ const pageDescription = eventMetaDescription(event.detail);
                       />
                     </a>
                   ) : item.type === 'video' ? (
-                    item.thumbnail ? (
+                    item.image ? (
                       <a href={item.url} target="_blank" rel="noopener noreferrer" class="video-poster">
-                        <img src={item.thumbnail} alt={item.caption || event.title} loading="lazy" referrerpolicy="no-referrer" />
+                        <img src={item.image} alt={item.caption || event.title} loading="lazy" referrerpolicy="no-referrer" />
                         <span class="video-poster-play" aria-hidden="true">&#9654;</span>
                       </a>
                     ) : (

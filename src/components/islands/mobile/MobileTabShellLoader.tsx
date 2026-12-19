@@ -29,6 +29,8 @@ interface Props {
   endDate?: string;
   clocks?: { label: string; offsetHours: number }[];
   militaryTabs?: any[];
+  /** The page reads the English payload on a localized route: every event is English (fallback-lang.ts). */
+  allEnglish?: boolean;
 }
 
 export default function MobileTabShellLoader(props: Props) {
@@ -73,6 +75,8 @@ export default function MobileTabShellLoader(props: Props) {
         retaliationData={data.retaliationData}
         assetsData={data.assetsData}
         militaryTabs={props.militaryTabs}
+        englishFallback={data.englishFallback}
+        allEnglish={props.allEnglish}
       />
     </Suspense>
   );

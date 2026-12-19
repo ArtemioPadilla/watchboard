@@ -140,7 +140,7 @@ export const SMALL_THUMB_WIDTH = 160;
 const PHOTON_HOSTS = /^(?:www\.aljazeera\.com|aje\.news|i[0-3]\.wp\.com)$/i;
 const TOI_HOSTS = /^(?:static\.toiimg\.com|timesofindia\.indiatimes\.com)$/i;
 /** Hosts whose image server reads a plain `?w=N` (keeping the aspect ratio). */
-const W_PARAM_HOSTS = /^(?:www\.billboard\.com|i\.abcnewsfe\.com|newsimg\.koreatimes\.co\.kr)$/i;
+const W_PARAM_HOSTS = /^(?:www\.billboard\.com|i\.abcnewsfe\.com|newsimg\.koreatimes\.co\.kr|images\.cowraguardian\.com\.au)$/i;
 /** Middle East Eye's Drupal style that serves without a token: 448×280 WebP. */
 const MEE_TILE_STYLE = 'landing_tile';
 const MEE_TILE_WIDTH = 448;
@@ -214,9 +214,26 @@ function middleEastEye(u: URL, w: number, thumbnail: string): string {
   return `https://www.middleeasteye.net/sites/default/files/styles/${MEE_TILE_STYLE}/public/${original}.webp`;
 }
 
-/** NPR Brightspot: an unsigned `dims3` URL takes any `/resize/N/`; a signed `dims4` one is rebuilt as dims3 from the S3 original it wraps. */
+/** S3 buckets NPR's Brightspot `dims3` resizer reads originals from (checked December 2026). */
+const NPR_S3_ORIGIN = /^https?:\/\/(?:npr-brightspot\.s3\.amazonaws\.com|npr-production-npr\.s3\.us-east-1\.amazonaws\.com)\//;
+
+/** A raw NPR original as an unsigned dims3 rendition `w` wide. */
+function nprDims3(original: string, w: number): string {
+  return `https://npr.brightspotcdn.com/dims3/default/strip/false/resize/${w}/quality/85/format/jpeg/?url=${encodeURIComponent(original)}`;
+}
+
+/**
+ * NPR Brightspot: an unsigned `dims3` URL takes any `/resize/N/`; a signed
+ * `dims4` one is rebuilt as dims3 from the S3 original it wraps; a raw
+ * original (`npr.brightspotcdn.com/ac/18/<hash>/<file>`, the same key as in
+ * the npr-brightspot bucket) is wrapped in dims3. Audit round 2 (#5): a raw
+ * 3000×2000 original, 5.75 MB, was drawn 96×64 on /videos/.
+ */
 function nprBrightspot(u: URL, w: number, thumbnail: string): string {
   const resize = `/resize/${w}/quality/85/format/jpeg/`;
+  if (/^\/[0-9a-f]{2}\/[0-9a-f]{2}\/[0-9a-f]+\/[^/]+\.(?:jpe?g|png)$/i.test(u.pathname)) {
+    return nprDims3(`http://npr-brightspot.s3.amazonaws.com${u.pathname}`, w);
+  }
   if (u.pathname.startsWith('/dims3/')) {
     const m = u.pathname.match(/\/resize\/(\d+)(?:x\d+)?!?\//);
     if (!m) return thumbnail;
@@ -232,11 +249,11 @@ function nprBrightspot(u: URL, w: number, thumbnail: string): string {
     for (let i = 0; i < 3; i++) {
       const inner = parseHttpUrl(src);
       if (!inner) return thumbnail;
-      if (inner.hostname === 'npr-brightspot.s3.amazonaws.com') break;
+      if (NPR_S3_ORIGIN.test(src)) break;
       src = inner.searchParams.get('url') ?? '';
     }
-    if (!/^https?:\/\/npr-brightspot\.s3\.amazonaws\.com\//.test(src)) return thumbnail;
-    return `https://npr.brightspotcdn.com/dims3/default/strip/false${resize}?url=${encodeURIComponent(src)}`;
+    if (!NPR_S3_ORIGIN.test(src)) return thumbnail;
+    return nprDims3(src, w);
   }
   return thumbnail;
 }
@@ -291,9 +308,9 @@ function wikimedia(u: URL, w: number, thumbnail: string): string {
  *   Photon: `?w=N` scales keeping the aspect ratio; `resize=W,H` is dropped.
  * - Times of India (static.toiimg.com): `width-W,height-H` path segments,
  *   scaled together so the crop keeps its shape.
- * - Billboard (WordPress VIP), ABC News, Korea Times: `?w=N`.
+ * - Billboard (WordPress VIP), ABC News, Korea Times, Cowra Guardian (ACM): `?w=N`.
  * - Middle East Eye: the 448 px `landing_tile` Drupal style (10 MB → 30 KB).
- * - NPR Brightspot: `dims3` `/resize/N/`.
+ * - NPR Brightspot: `dims3` `/resize/N/`, also around raw originals and the S3 bucket.
  * - BBC ichef: width path step.
  * - Cloudflare `/cdn-cgi/image/` URLs on four checked sites (StarNews Korea…): `w=N`.
  *   Not every zone accepts it (403/301 elsewhere), hence the allowlist.
@@ -312,6 +329,7 @@ export function sizedThumbnail(thumbnail: string, width: number): string {
   if (W_PARAM_HOSTS.test(host)) return wParam(u, w, thumbnail);
   if (host === 'www.middleeasteye.net' || host === 'middleeasteye.net') return middleEastEye(u, w, thumbnail);
   if (host === 'npr.brightspotcdn.com') return nprBrightspot(u, w, thumbnail);
+  if (host === 'npr-brightspot.s3.amazonaws.com' && IMAGE_EXTENSION.test(u.pathname)) return nprDims3(`http://${host}${u.pathname}`, w);
   if (host === 'ichef.bbci.co.uk') return bbcIchef(u, w, thumbnail);
   if (host === 'upload.wikimedia.org') return wikimedia(u, w, thumbnail);
   if (CDN_CGI_HOSTS.test(host)) return cdnCgiImage(u, w, thumbnail);
@@ -349,4 +367,29 @@ export function videoArchiveThumbnail(url: string | undefined | null): string | 
   const https = url.trim().replace(/^http:\/\//i, 'https://');
   const [usable] = usableMedia([{ thumbnail: https }]);
   return usable?.thumbnail ? sizedThumbnail(usable.thumbnail, VIDEO_ARCHIVE_THUMB_WIDTH) : undefined;
+}
+
+/** The event page's media grid draws a picture up to ~300 CSS px wide (two columns of a 680 px article). */
+export const EVENT_PAGE_IMAGE_WIDTH = 640;
+
+/**
+ * An event's media as its permalink page may show them: usableMedia() (no
+ * suspect item, no article URL as thumbnail) plus `image`, the URL to put in
+ * an <img> or undefined when there is none. The thumbnail first, sized for
+ * the grid; for an `image` item without one, its own `url` when that is a
+ * picture and not one of the event's source pages. Anything else renders as
+ * a link. Audit round 2 (#2): the page mapped `event.media` unfiltered and
+ * used `thumbnail || url`, so a suspect Wikimedia collage and article pages
+ * reached the <img> and the NewsArticle JSON-LD.
+ */
+export function eventPageMedia<T extends ThumbItem & { type?: string }>(
+  media: readonly T[] | undefined | null,
+  sourceUrls: readonly (string | undefined | null)[] = [],
+): (T & { image?: string })[] {
+  return usableMedia(media).map((m) => {
+    let image: string | undefined;
+    if (m.thumbnail) image = sizedThumbnail(m.thumbnail, EVENT_PAGE_IMAGE_WIDTH);
+    else if (m.type === 'image' && m.url && thumbnailProblem(m.url, sourceUrls) === undefined) image = m.url;
+    return image ? { ...m, image } : { ...m };
+  });
 }

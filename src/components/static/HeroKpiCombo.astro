@@ -42,10 +42,11 @@ const kpiLabelLang = fallbackLang(locale, englishKpis);
 <div class="hero-kpi-combo hero-kpi-strip">
   {/* The H1 names the tracker, then the headline; the AI badge sits beside
       it, not inside (audit 2026-12-19: "AI · Claude · 7 Dec" was part of the
-      page's heading). */}
+      page's heading). The sr-only ": " is for screen readers only: Pagefind
+      took it into result titles ("Hormuz Crisis · : …", audit round 2, #8). */}
   <div class="hero-kpi-headline-row">
     <h1 class="hero-kpi-headline" title={cleanText(meta.heroHeadline)}>
-      {trackerName && <span class="hero-kpi-tracker">{trackerName}<span class="hero-kpi-sep" aria-hidden="true"> · </span><span class="sr-only">: </span></span>}
+      {trackerName && <span class="hero-kpi-tracker">{trackerName}<span class="hero-kpi-sep" aria-hidden="true"> · </span><span class="sr-only" data-pagefind-ignore>: </span></span>}
       {headlineLang ? <span lang={headlineLang}>{cleanText(meta.heroHeadline)}</span> : cleanText(meta.heroHeadline)}
     </h1>
     <ProvenanceBadge provenance={meta.provenance} locale={locale} class="hero-kpi-provenance" compact />

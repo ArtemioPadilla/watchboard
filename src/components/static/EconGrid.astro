@@ -2,21 +2,24 @@
 import type { EconItem } from '../../lib/schemas';
 import { generateSparkline } from '../../lib/map-utils';
 import { t, type Locale } from '../../i18n/translations';
+import { fallbackLang } from '../../lib/fallback-lang';
 
 interface Props {
   econ: EconItem[];
   /** Page locale for the section's own labels (data text is already localized). */
   locale?: Locale;
+  /** The rows came from the English file on a localized page: mark them `lang="en"` (fallback-lang.ts). */
+  english?: boolean;
 }
 
-const { econ, locale = 'en' } = Astro.props;
+const { econ, locale = 'en', english = false } = Astro.props;
 ---
 <section class="section fade-in" id="sec-economic">
   <div class="section-header">
     <span class="section-num">05</span>
     <h2 class="section-title">{t('section.economicImpact', locale)}</h2>
   </div>
-  <div class="econ-grid">
+  <div class="econ-grid" lang={fallbackLang(locale, english)}>
     {econ.map(e => {
       const svgPoints = generateSparkline(e.sparkData, 200, 50);
       const areaPoints = svgPoints + ' 200,50 0,50';

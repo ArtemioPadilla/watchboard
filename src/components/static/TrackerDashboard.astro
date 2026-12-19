@@ -41,7 +41,7 @@ import type { TrackerConfig } from '../../lib/tracker-config';
 import { flattenTimelineEvents } from '../../lib/timeline-utils';
 import { selectLatestEvents } from '../../lib/latest-events';
 import { trackerDataUrl } from '../../lib/tracker-data-payload';
-import { FALLBACK_LANG, NO_FALLBACK } from '../../lib/fallback-lang';
+import { FALLBACK_LANG, NO_FALLBACK, fallbackLang } from '../../lib/fallback-lang';
 import { eventPermalink } from '../../lib/event-slug';
 import { countryName } from '../../lib/country-names';
 import { jsonLd } from '../../lib/json-ld';
@@ -64,6 +64,17 @@ const flatEvents = flattenTimelineEvents(data.timeline);
 // fallback-lang.ts). The data stays as loaded; the marks ride beside it.
 const fallback = data.englishFallback ?? NO_FALLBACK;
 const englishEventIds = new Set(fallback.eventIds);
+// Whole-file sections (casualties, econ, claims, political, military lists)
+// served from the English file: most trackers translate only meta, KPIs,
+// events and digests (audit round 2, #3). A served translation is never marked.
+const englishSection = fallback.sections ?? {};
+const militaryLangs = {
+  strikes: fallbackLang(locale, englishSection.strikeTargets),
+  retaliation: fallbackLang(locale, englishSection.retaliation),
+  assets: fallbackLang(locale, englishSection.assets),
+  // Tab labels are tracker.json text (or the English defaults).
+  tabs: fallbackLang(locale, true),
+};
 const latestEvents = selectLatestEvents(flatEvents).map((ev) =>
   englishEventIds.has(ev.id) ? { ...ev, lang: FALLBACK_LANG } : ev);
 const categories = config.map?.categories ?? [];
@@ -236,11 +247,11 @@ const faqSchema = isEnglish ? {
         <div class={config.sections.includes('map') ? 'theater-scroll' : 'theater-scroll full-width'}>
           <h2 class="sr-only" id="events">{heading.events}</h2>
           <LatestEvents client:visible events={latestEvents} />
-          {config.sections.includes('military') && <><h2 class="sr-only" id="military">{heading.military}</h2><MilitaryTabs client:visible strikeTargets={data.strikeTargets} retaliationData={data.retaliationData} assetsData={data.assetsData} tabs={config.militaryTabs} /></>}
-          {config.sections.includes('casualties') && <><h2 class="sr-only" id="casualties">{heading.casualties}</h2><CasualtyTable casualties={data.casualties} locale={locale} /></>}
-          {config.sections.includes('economic') && <><h2 class="sr-only" id="economic">{heading.economic}</h2><EconGrid econ={data.econ} locale={locale} /></>}
-          {config.sections.includes('claims') && <><h2 class="sr-only" id="claims">{heading.claims}</h2><ClaimsMatrix claims={data.claims} locale={locale} /></>}
-          {config.sections.includes('political') && <><h2 class="sr-only" id="political">{heading.political}</h2><PoliticalGrid political={data.political} avatarLabels={config.politicalAvatars} locale={locale} /></>}
+          {config.sections.includes('military') && <><h2 class="sr-only" id="military">{heading.military}</h2><MilitaryTabs client:visible strikeTargets={data.strikeTargets} retaliationData={data.retaliationData} assetsData={data.assetsData} tabs={config.militaryTabs} langs={militaryLangs} /></>}
+          {config.sections.includes('casualties') && <><h2 class="sr-only" id="casualties">{heading.casualties}</h2><CasualtyTable casualties={data.casualties} locale={locale} english={englishSection.casualties} /></>}
+          {config.sections.includes('economic') && <><h2 class="sr-only" id="economic">{heading.economic}</h2><EconGrid econ={data.econ} locale={locale} english={englishSection.econ} /></>}
+          {config.sections.includes('claims') && <><h2 class="sr-only" id="claims">{heading.claims}</h2><ClaimsMatrix claims={data.claims} locale={locale} english={englishSection.claims} /></>}
+          {config.sections.includes('political') && <><h2 class="sr-only" id="political">{heading.political}</h2><PoliticalGrid political={data.political} avatarLabels={config.politicalAvatars} locale={locale} english={englishSection.political} /></>}
           {config.sections.includes('timeline') && <><h2 class="sr-only" id="timeline">{heading.timeline}</h2><TimelineSectionLoader client:visible dataUrl={dataUrl} locale={locale} allEnglish={payloadAllEnglish} /></>}
         </div>
       </div>
@@ -268,6 +279,7 @@ const faqSchema = isEnglish ? {
     <MobileTabShellLoader
       client:only="react"
       dataUrl={dataUrl}
+      allEnglish={payloadAllEnglish}
       locale={locale}
       operationName={meta.operationName}
       trackerSlug={config.slug}

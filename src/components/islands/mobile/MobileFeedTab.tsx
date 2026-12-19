@@ -10,12 +10,17 @@ import AlertsList from '../shared/AlertsList';
 import { useAlerts } from '../shared/useAlerts';
 import { firstThumbnail, SMALL_THUMB_WIDTH } from '../../../lib/media-utils';
 import { eventTypeBadge } from '../../../lib/ontology/event-types';
+import { englishLookup, fallbackLang } from '../../../lib/fallback-lang';
+import type { PayloadEnglishFallback } from '../../../lib/tracker-data-payload';
 
 interface Props {
   heroSubtitle: string;
   events: FlatEvent[];
   /** Filters the light-scan alert feed to this tracker (E3). */
   trackerSlug?: string;
+  /** English events on a localized page get lang="en" (fallback-lang.ts; audit round 2, #3). */
+  englishFallback?: PayloadEnglishFallback;
+  allEnglish?: boolean;
 }
 
 const PULL_TRIGGER = 80;
@@ -24,8 +29,9 @@ function formatDate(iso: string, locale: Locale = 'en'): string {
   return formatShortDate(iso, locale);
 }
 
-export default function MobileFeedTab({ heroSubtitle, events, trackerSlug }: Props) {
+export default function MobileFeedTab({ heroSubtitle, events, trackerSlug, englishFallback, allEnglish = false }: Props) {
   const locale = useLocale();
+  const english = englishLookup(englishFallback, allEnglish);
   const alerts = useAlerts(!!trackerSlug, trackerSlug ?? null);
   const [selectedEvent, setSelectedEvent] = useState<FlatEvent | null>(null);
   const [alertsOpen, setAlertsOpen] = useState(false);
@@ -189,7 +195,7 @@ export default function MobileFeedTab({ heroSubtitle, events, trackerSlug }: Pro
               </span>
             </div>
             {dayEvents.map(ev => (
-              <FeedEventCard locale={locale} key={ev.id} event={ev} onTap={handleEventTap} />
+              <FeedEventCard locale={locale} key={ev.id} event={ev} onTap={handleEventTap} lang={fallbackLang(locale, english.event(ev.id))} />
             ))}
           </div>
         );
@@ -270,7 +276,7 @@ export default function MobileFeedTab({ heroSubtitle, events, trackerSlug }: Pro
   );
 }
 
-function FeedEventCard({ event: ev, onTap, locale }: { event: FlatEvent; onTap: (ev: FlatEvent) => void; locale: Locale }) {
+function FeedEventCard({ event: ev, onTap, locale, lang }: { event: FlatEvent; onTap: (ev: FlatEvent) => void; locale: Locale; lang?: string }) {
   const thumb = firstThumbnail(ev.media, { width: SMALL_THUMB_WIDTH })?.thumbnail;
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -317,7 +323,7 @@ function FeedEventCard({ event: ev, onTap, locale }: { event: FlatEvent; onTap: 
               {relativeTime(ev.resolvedDate, locale)}
             </span>
           </div>
-          <div className="mtab-event-title">{ev.title}</div>
+          <div className="mtab-event-title" lang={lang}>{ev.title}</div>
         </div>
       </div>
     </button>

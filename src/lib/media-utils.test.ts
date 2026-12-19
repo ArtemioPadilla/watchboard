@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { firstThumbnail, usableMedia, thumbnailProblem, sizedThumbnail, hasUsableThumbnail, SMALL_THUMB_WIDTH, videoArchiveThumbnail, VIDEO_ARCHIVE_THUMB_WIDTH } from './media-utils';
+import { firstThumbnail, usableMedia, thumbnailProblem, sizedThumbnail, hasUsableThumbnail, SMALL_THUMB_WIDTH, videoArchiveThumbnail, VIDEO_ARCHIVE_THUMB_WIDTH, eventPageMedia, EVENT_PAGE_IMAGE_WIDTH } from './media-utils';
 import { MediaItemSchema } from './schemas';
 
 describe('usableMedia', () => {
@@ -166,5 +166,53 @@ describe('videoArchiveThumbnail', () => {
     expect(videoArchiveThumbnail('http://www.naharnet.com/images/a.jpg')).toBe('https://www.naharnet.com/images/a.jpg');
     expect(videoArchiveThumbnail('https://www.aljazeera.com/wp-content/uploads/2026/12/x.jpg?resize=1920%2C1080'))
       .toBe(`https://www.aljazeera.com/wp-content/uploads/2026/12/x.jpg?w=${VIDEO_ARCHIVE_THUMB_WIDTH}`);
+  });
+});
+
+describe('eventPageMedia', () => {
+  const article = 'https://example.com/news/story-123';
+  it('drops suspect items, keeps the link of a page-as-thumbnail item and gives no image to it', () => {
+    const out = eventPageMedia([
+      { type: 'image' as const, url: 'https://en.wikipedia.org/wiki/X', thumbnail: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/N.jpg/330px-N.jpg', suspect: true },
+      { type: 'article' as const, url: article, thumbnail: article },
+      { type: 'image' as const, url: article },
+    ], [article]);
+    expect(out).toHaveLength(2);
+    expect(out.map((m) => m.image)).toEqual([undefined, undefined]);
+    expect(out[0].thumbnail).toBeUndefined();
+  });
+  it('uses the thumbnail sized for the grid, or the url of a direct image item', () => {
+    const [a, b] = eventPageMedia([
+      { type: 'article' as const, url: article, thumbnail: 'https://www.aljazeera.com/wp-content/uploads/a.jpg?resize=1920%2C1440' },
+      { type: 'image' as const, url: 'https://cdn.example.com/photo.jpg' },
+    ], [article]);
+    expect(a.image).toBe(`https://www.aljazeera.com/wp-content/uploads/a.jpg?w=${EVENT_PAGE_IMAGE_WIDTH}`);
+    expect(a.thumbnail).toContain('resize=1920');
+    expect(b.image).toBe('https://cdn.example.com/photo.jpg');
+  });
+  it('is empty for an event without media', () => {
+    expect(eventPageMedia(undefined)).toEqual([]);
+  });
+});
+
+describe('sizedThumbnail: audit round 2 (#5), checked against the live hosts 2026-12-19', () => {
+  it('asks Cowra Guardian (ACM) for ?w=N instead of the 3840 px original', () => {
+    expect(sizedThumbnail('https://images.cowraguardian.com.au/view/acePublic/alias/contentid/1t310ie66f1s2tfz06c/0/20260805_085711-jpg.webp?f=3%3A2&q=0.75&w=3840', 160))
+      .toBe('https://images.cowraguardian.com.au/view/acePublic/alias/contentid/1t310ie66f1s2tfz06c/0/20260805_085711-jpg.webp?f=3%3A2&q=0.75&w=160');
+  });
+  it('wraps raw NPR originals (5.75 MB at 3000×2000) in a dims3 resize', () => {
+    expect(sizedThumbnail('https://npr.brightspotcdn.com/ac/18/7b6db00a4ff88ec75308bc0c5961/ap26275704226813.jpg', 240))
+      .toBe('https://npr.brightspotcdn.com/dims3/default/strip/false/resize/240/quality/85/format/jpeg/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Fac%2F18%2F7b6db00a4ff88ec75308bc0c5961%2Fap26275704226813.jpg');
+    expect(sizedThumbnail('https://npr-brightspot.s3.amazonaws.com/96/42/f231853c4e508418a9afac2bdff3/gettyimages-2262286023.jpg', 240))
+      .toBe('https://npr.brightspotcdn.com/dims3/default/strip/false/resize/240/quality/85/format/jpeg/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2F96%2F42%2Ff231853c4e508418a9afac2bdff3%2Fgettyimages-2262286023.jpg');
+  });
+  it('rebuilds a dims4 URL over the npr-production bucket too', () => {
+    const dims4 = 'https://npr.brightspotcdn.com/dims4/default/a182551/2147483647/strip/true/crop/2250x1181+0+0/resize/1200x630!/quality/90/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fa2%2F7f%2F6d192fff444fa1ad57f7971464fe%2Fx.jpg';
+    expect(sizedThumbnail(dims4, 240))
+      .toBe('https://npr.brightspotcdn.com/dims3/default/strip/false/resize/240/quality/85/format/jpeg/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fa2%2F7f%2F6d192fff444fa1ad57f7971464fe%2Fx.jpg');
+  });
+  it('leaves other NPR paths alone', () => {
+    const page = 'https://npr.brightspotcdn.com/legacy/sites/kuow/files/a.jpg';
+    expect(sizedThumbnail(page, 240)).toBe(page);
   });
 });

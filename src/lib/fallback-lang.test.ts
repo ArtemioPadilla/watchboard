@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { englishLookup, fallbackLang, mergeFallbacks } from './fallback-lang';
+import { englishLookup, fallbackLang, localizedHeadline, mergeFallbacks } from './fallback-lang';
 
 describe('fallbackLang', () => {
   it('marks English text on localized pages only', () => {
@@ -46,5 +46,26 @@ describe('englishLookup with allEvents', () => {
     expect(l.event('any')).toBe(true);
     expect(l.era('Events')).toBe(true);
     expect(l.era('Guerra')).toBe(false);
+  });
+});
+
+describe('mergeFallbacks sections', () => {
+  it('marks a merged section English when any part served it in English, and adds nothing when none did', () => {
+    const m = mergeFallbacks(
+      [{ meta: false, kpis: false, eventIds: [], eras: [], sections: { casualties: true } }, { meta: false, kpis: false, eventIds: [], eras: [], sections: { econ: true, casualties: false } }],
+      { meta: false, kpis: false },
+    );
+    expect(m.sections).toEqual({ casualties: true, econ: true });
+    expect(mergeFallbacks([{ meta: false, kpis: false, eventIds: [], eras: [] }], { meta: false, kpis: false }).sections).toBeUndefined();
+  });
+});
+
+describe('localizedHeadline', () => {
+  it('serves the Spanish headline on /es/ unmarked, and marks the English one elsewhere', () => {
+    expect(localizedHeadline('es', 'Strikes resume', 'Se reanudan los ataques')).toEqual({ text: 'Se reanudan los ataques', lang: undefined });
+    expect(localizedHeadline('es', 'Strikes resume', undefined)).toEqual({ text: 'Strikes resume', lang: 'en' });
+    expect(localizedHeadline('fr', 'Strikes resume', 'Se reanudan los ataques')).toEqual({ text: 'Strikes resume', lang: 'en' });
+    expect(localizedHeadline('en', 'Strikes resume', 'x')).toEqual({ text: 'Strikes resume', lang: undefined });
+    expect(localizedHeadline('es', undefined, undefined)).toEqual({ text: undefined, lang: undefined });
   });
 });
