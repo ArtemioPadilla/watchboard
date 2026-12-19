@@ -9,9 +9,10 @@
 # Secrets — set with `wrangler secret put NAME`, NEVER under [vars]:
 #   VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY  web push signing
 #   GITHUB_DISPATCH_TOKEN  fine-grained PAT, only "Actions: write" on this repo,
-#                          90-day expiry. Unset = no workflow_dispatch, warning
-#                          in the Worker log. Rotation:
-#                          docs/runbooks/secrets-and-variables.md
+#                          created 2026-12-15 with NO expiry (reviewed yearly;
+#                          revoke and recreate if it may have leaked). Unset =
+#                          no workflow_dispatch, warning in the Worker log.
+#                          Rotation and review: docs/runbooks/secrets-and-variables.md
 #   CRON_SECRET            bearer token for POST /cron. Unset = 401 always.
 #   ALERTS_SECRET          bearer token for POST /alerts, same value as the repo
 #                          secret light-scan.yml sends. Unset = 503, GET keeps

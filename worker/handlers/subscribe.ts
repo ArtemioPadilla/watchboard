@@ -13,6 +13,7 @@ import {
   type StoredSub,
 } from '../lib/push-subs';
 import {
+  PUSH_KV_WRITES_PER_CLIENT,
   PUSH_WRITE_LIMIT,
   clientId,
   hitRateLimit,
@@ -20,6 +21,7 @@ import {
   readBodyCapped,
   tooManyRequests,
 } from '../lib/rate-limit';
+import { dailyLimitReached, pushWriteCost, reserveDailyPushWrites } from '../lib/push-budget';
 import { DEFAULT_PUSH_DEPS, type PushDeps } from './push-deps';
 
 /** Rate limit + size cap + JSON parse shared by the push write routes. */
@@ -43,6 +45,27 @@ export async function readPushWrite(
     return { response: Response.json({ error: 'Invalid body' }, { status: 400 }) };
   }
   return { body: body as Record<string, unknown> };
+}
+
+/**
+ * Charges a validated push write to the KV budgets (lib/push-budget.ts): the
+ * client's daily write allowance first (edge cache, no KV cost), then the
+ * namespace's daily cap. Null = go ahead; a Response = refused, nothing written.
+ */
+export async function chargePushWrites(
+  request: Request,
+  env: Env,
+  deps: PushDeps,
+  indexChanges: number,
+  isNew: boolean,
+): Promise<Response | null> {
+  const cost = pushWriteCost(indexChanges);
+  if (deps.limiter) {
+    const rl = await hitRateLimit(deps.limiter, PUSH_KV_WRITES_PER_CLIENT, await clientId(request), deps.now(), cost);
+    if (!rl.ok) return tooManyRequests(rl.retryAfter);
+  }
+  const daily = await reserveDailyPushWrites(env.PUSH_SUBSCRIPTIONS, cost, isNew, deps.now());
+  return daily.ok ? null : dailyLimitReached();
 }
 
 export async function handleSubscribe(
@@ -89,6 +112,14 @@ export async function handleSubscribe(
   const subKey = await subKeyForEndpoint(endpoint);
   const previous = (await kv.get(subKey, 'json')) as StoredSub | null;
 
+  // A re-subscribe with a different set must not leave the old entries behind.
+  const keep = new Set(kept);
+  const dropped = (previous?.trackers ?? []).filter((t) => !keep.has(t));
+  const had = new Set(previous?.trackers ?? []);
+  const added = kept.filter((t) => !had.has(t));
+  const refused = await chargePushWrites(request, env, deps, added.length + dropped.length, !previous);
+  if (refused) return refused;
+
   const record: StoredSub = {
     endpoint,
     keys: { p256dh: subscription.keys.p256dh, auth: subscription.keys.auth },
@@ -99,9 +130,6 @@ export async function handleSubscribe(
   };
   await kv.put(subKey, JSON.stringify(record));
 
-  // A re-subscribe with a different set must not leave the old entries behind.
-  const keep = new Set(kept);
-  const dropped = (previous?.trackers ?? []).filter((t) => !keep.has(t));
   await removeFromIndexes(kv, subKey, dropped);
   await addToIndexes(kv, subKey, kept);
 

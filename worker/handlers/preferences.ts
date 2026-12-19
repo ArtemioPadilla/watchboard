@@ -10,7 +10,7 @@ import {
   type StoredSub,
 } from '../lib/push-subs';
 import { DEFAULT_PUSH_DEPS, type PushDeps } from './push-deps';
-import { readPushWrite } from './subscribe';
+import { chargePushWrites, readPushWrite } from './subscribe';
 
 export async function handlePreferences(
   request: Request,
@@ -53,8 +53,12 @@ export async function handlePreferences(
 
     const oldTrackers = new Set(existing.trackers ?? []);
     const newTrackers = new Set(kept);
-    await removeFromIndexes(kv, subKey, [...oldTrackers].filter((t) => !newTrackers.has(t)));
-    await addToIndexes(kv, subKey, [...newTrackers].filter((t) => !oldTrackers.has(t)));
+    const removed = [...oldTrackers].filter((t) => !newTrackers.has(t));
+    const added = [...newTrackers].filter((t) => !oldTrackers.has(t));
+    const refused = await chargePushWrites(request, env, deps, removed.length + added.length, false);
+    if (refused) return refused;
+    await removeFromIndexes(kv, subKey, removed);
+    await addToIndexes(kv, subKey, added);
 
     existing.trackers = kept;
     if (cats?.ok) existing.categories = cats.value;

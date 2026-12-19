@@ -65,8 +65,11 @@ export interface WatchedWorkflow {
  *   - never dispatch the heavy scan: the light scan is its only automatic
  *     dispatcher (ADR-0004, #547; tests/ci/scan-pipeline.test.ts);
  *   - never dispatch a workflow whose claude-code-action steps lack
- *     `allowed_bots` (translate-data, credential-canary): under a bot actor the
- *     action refuses, and the canary would report its own Claude check broken.
+ *     `allowed_bots`: under a bot actor the action refuses. Every agent step
+ *     has it since security audit round 2 (N2); translate-data and
+ *     credential-canary stay undispatched for their own reasons (a second
+ *     translation run spends quota on the same strings; the canary's
+ *     schedule is its point).
  */
 export const WATCHED: readonly WatchedWorkflow[] = [
   { file: 'light-scan.yml', label: 'light scan', cadenceH: 1, failingAfter: 3, dispatch: true, rerun: true },
@@ -74,14 +77,14 @@ export const WATCHED: readonly WatchedWorkflow[] = [
   { file: 'update-data.yml', label: 'nightly update', cadenceH: 24, failingAfter: 1, dispatch: true, rerun: true },
   { file: 'deploy.yml', label: 'deploy', cadenceH: 24, failingAfter: 1, dispatch: true, rerun: true },
   { file: 'kpi-refresh.yml', label: 'KPI refresh', cadenceH: 24, failingAfter: 1, dispatch: true, rerun: true },
-  { file: 'translate-data.yml', label: 'translations', cadenceH: 72, failingAfter: 1, dispatch: false, rerun: true, note: 'no allowed_bots on its Claude steps' },
+  { file: 'translate-data.yml', label: 'translations', cadenceH: 72, failingAfter: 1, dispatch: false, rerun: true, note: 'a second run spends Claude quota on the same strings' },
   { file: 'video-formats.yml', label: 'video formats', cadenceH: 24, failingAfter: 1, dispatch: false, rerun: false, note: 'posts in public' },
   { file: 'daily-video.yml', label: 'daily video', cadenceH: 24, failingAfter: 1, dispatch: false, rerun: false, note: 'posts in public' },
   { file: 'telegram-notify.yml', label: 'Telegram updates', cadenceH: 12, failingAfter: 1, dispatch: false, rerun: false, note: 'posts in public' },
   // Hourly 07-23 UTC: the night gap is 8 h by design.
   { file: 'post-social-queue.yml', label: 'social posting', cadenceH: 8, failingAfter: 1, dispatch: false, rerun: false, note: 'posts in public' },
   { file: 'metrics-daily.yml', label: 'daily metrics', cadenceH: 24, failingAfter: 1, dispatch: true, rerun: true },
-  { file: 'credential-canary.yml', label: 'credential canary', cadenceH: 3, failingAfter: 1, dispatch: false, rerun: false, note: 'a bot-dispatched run fails its own Claude check' },
+  { file: 'credential-canary.yml', label: 'credential canary', cadenceH: 3, failingAfter: 1, dispatch: false, rerun: false, note: 'its schedule is the check' },
 ];
 
 export const MAX_ACTIONS_PER_DAY = 6;
