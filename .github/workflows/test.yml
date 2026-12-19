@@ -12,6 +12,9 @@ on:
   pull_request:
   push:
     branches: [main]
+  # A PR opened with GITHUB_TOKEN (the self-heal repair PRs) starts no
+  # workflow; self-heal.yml dispatches this one on the fix branch instead.
+  workflow_dispatch:
 
 concurrency:
   group: tests-${{ github.ref }}

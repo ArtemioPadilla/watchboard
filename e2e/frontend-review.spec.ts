@@ -74,9 +74,11 @@ test('/metrics/ run log is paginated (F-10)', async ({ page }) => {
     await pager.getByRole('button', { name: /Older/ }).click();
     await expect(log.locator('[data-run-entry]').first()).not.toHaveAttribute('data-run-entry', first ?? '');
   }
-  // Was 79,400 px with every run listed.
-  const height = await page.evaluate(() => document.documentElement.scrollHeight);
-  expect(height).toBeLessThan(12_000);
+  // The run log was 79,400 px with every run listed. Measure the log itself:
+  // the page also holds other panels (website traffic since #649) whose
+  // height is not what this test is about.
+  const logHeight = await log.evaluate((el) => el.getBoundingClientRect().height);
+  expect(logHeight).toBeLessThan(12_000);
 });
 
 test('tracker globe never calls celestrak.org and loads the borders file (F-06)', async ({ page }) => {

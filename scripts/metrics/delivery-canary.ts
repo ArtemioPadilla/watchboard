@@ -20,7 +20,10 @@
  *               daily video's video-post-*.json `posted.telegram`.
  *   deploy      the last successful Pages deploy started after the last commit
  *               that touched trackers/ (GitHub API), allowing DEPLOY_GRACE_MIN
- *               for the deploy that commit triggers.
+ *               for the deploy that commit triggers. The rule lives in
+ *               scripts/self-heal/watchdog.ts (evaluateDeployLag): the hourly
+ *               self-heal watchdog applies the same one and dispatches the
+ *               deploy, so this canary only reports it.
  *   artifact    the last deploy's `github-pages` artifact < 1 GB (Pages limit).
  *   scheduler   the Worker's external scheduler dispatched light-scan.yml
  *               within SCHEDULER_MAX_AGE_MIN (default 30): GET
@@ -45,6 +48,7 @@ import { existsSync, readFileSync, readdirSync, appendFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { evaluateDeployLag } from '../self-heal/watchdog.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -112,16 +116,11 @@ export function evaluateDelivery(i: DeliveryInputs, now: Date, th: Thresholds = 
     ? { id: 'telegram', status: 'fail', detail: 'no Telegram send recorded anywhere' }
     : { id: 'telegram', status: tg <= th.telegramMaxAgeH * 60 ? 'ok' : 'fail', detail: `last Telegram send ${fmtAge(tg)} ago (limit ${th.telegramMaxAgeH} h)` });
 
-  const commitAge = ageMin(i.lastDataCommitAt, now);
-  if (commitAge == null || i.lastDeployStartedAt == null) {
-    out.push({ id: 'deploy', status: 'unknown', detail: 'last data commit or last successful deploy not readable' });
-  } else if (Date.parse(i.lastDeployStartedAt) >= Date.parse(i.lastDataCommitAt as string)) {
-    out.push({ id: 'deploy', status: 'ok', detail: `last deploy started after the last data commit (${fmtAge(commitAge)} ago)` });
-  } else if (commitAge <= th.deployGraceMin) {
-    out.push({ id: 'deploy', status: 'ok', detail: `data commit ${fmtAge(commitAge)} old, within the ${th.deployGraceMin} min grace for its deploy` });
-  } else {
-    out.push({ id: 'deploy', status: 'fail', detail: `data committed ${fmtAge(commitAge)} ago is not live: last successful deploy started ${i.lastDeployStartedAt}` });
-  }
+  // One rule for "data committed but not live", shared with the self-heal
+  // watchdog, which also dispatches deploy.yml when it fails
+  // (scripts/self-heal/watchdog.ts, evaluateDeployLag). This check keeps
+  // reporting it every 3 h; the watchdog is the one that acts.
+  out.push({ id: 'deploy', ...evaluateDeployLag(i.lastDataCommitAt, i.lastDeployStartedAt, now.toISOString(), th.deployGraceMin) });
 
   if (i.artifactBytes == null) {
     out.push({ id: 'artifact', status: 'unknown', detail: 'Pages artifact size not readable' });

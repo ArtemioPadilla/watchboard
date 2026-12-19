@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -8,8 +9,13 @@ import {
   collectFreshness,
   renderKpiSummary,
   splitStaleKpis,
+  verdict,
+  renderAlert,
+  readRotation,
+  describeRuns,
   type TrackerFreshness,
 } from '../scripts/check-data-freshness.js';
+import type { KpiTrend } from '../scripts/kpi-refresh-trend.js';
 
 const t = (slug: string, daysSince: number | null, cadenceDays = 1): TrackerFreshness => ({
   slug,
@@ -105,6 +111,7 @@ describe('check-data-freshness: live KPIs (E4-02)', () => {
     });
     const r = collectStaleKpis(NOW, root);
     expect(r.liveCount).toBe(4);
+    expect(r.freshAges).toEqual([7]); // the pace and the projection read these
     expect(r.stale.map(k => `${k.slug}/${k.id}`)).toEqual(['ukraine-war/undated', 'gaza-war/older', 'ukraine-war/old']);
     expect(r.stale[1].ageDays).toBe(190);
   });
@@ -115,14 +122,14 @@ describe('check-data-freshness: live KPIs (E4-02)', () => {
       'old-war': { status: 'archived', kpis: [kpi('x', '2025-01-01')] },
       'iran-conflict': { kpis: [kpi('days', '2026-01-01', { dayCounter: { from: 'startDate' } })] },
     });
-    expect(collectStaleKpis(NOW, root)).toEqual({ liveCount: 0, stale: [] });
+    expect(collectStaleKpis(NOW, root)).toEqual({ liveCount: 0, stale: [], freshAges: [] });
   });
 
   it('ignores frozen trackers: they are paused on purpose, not stalled', () => {
     const root = fixture({
       'fusion-energy': { frozen: { since: '2026-12-01', reason: 'Prune: quiet' }, kpis: [kpi('x', '2025-01-01')] },
     });
-    expect(collectStaleKpis(NOW, root)).toEqual({ liveCount: 0, stale: [] });
+    expect(collectStaleKpis(NOW, root)).toEqual({ liveCount: 0, stale: [], freshAges: [] });
     writeFileSync(join(root, 'trackers', 'fusion-energy', 'data', 'update-log.json'), JSON.stringify({ lastRun: '2026-09-01T00:00:00Z' }));
     expect(collectFreshness(NOW, root)).toEqual([]);
   });
@@ -169,5 +176,132 @@ describe('check-data-freshness: live KPIs (E4-02)', () => {
     const r = evaluate(healthyFleet, kpis);
     expect(r.reasons.join(' ')).toMatch(/3\/4 KPIs .*\(1 undated, 2 dated more than 30d ago\)/);
     expect(renderKpiSummary(kpis)).toContain('| s | 3 | 1 | never (undated) |');
+  });
+});
+
+describe('check-data-freshness: the alarm rings only when the KPI self-heal fails (#544)', () => {
+  const kpiStale = (n: number, live: number) => ({
+    liveCount: live,
+    stale: Array.from({ length: n }, (_, i) => ({ slug: 's', id: `k${i}`, label: '', lastUpdated: '2026-09-01', ageDays: 98 })),
+  });
+  const fleet = [t('a', 0), t('b', 1)];
+  const trend: KpiTrend = {
+    date: '2026-12-19', live: 985, stale: 823, share: 0.8355, threshold: 0.5, belowThreshold: false, change3d: -0.065, change7d: -0.111,
+    slopePerDay: -0.019, reVerifiedPerDay: 21.3, rotationPerDay: 8.1, projectedDays: 16, projectedDate: '2027-01-04', share30: 0.29, neededPerDay: 15.9,
+  };
+  const healing = { state: 'healing' as const, reasons: [], notify: false, recovered: false };
+  const failing = { state: 'failing' as const, reasons: ['the share stayed flat over 3 days (84 % → 84 %)'], notify: true, recovered: false };
+
+  it('healing: a stale share over the threshold is green and silent', () => {
+    const v = verdict(evaluate(fleet, kpiStale(8, 10)), healing);
+    expect(v).toMatchObject({ alertDue: false, notify: false, closeIssue: false, kpiFailing: false });
+  });
+
+  it('failing: red and notified once; a second run the same day stays red and quiet', () => {
+    expect(verdict(evaluate(fleet, kpiStale(8, 10)), failing)).toMatchObject({ alertDue: true, notify: true, kpiFailing: true });
+    expect(verdict(evaluate(fleet, kpiStale(8, 10)), { ...failing, notify: false })).toMatchObject({ alertDue: true, notify: false });
+  });
+
+  it('stale trackers alert as before, whatever the KPIs do', () => {
+    const v = verdict(evaluate([t('a', 14), t('b', 20)], kpiStale(8, 10)), healing);
+    expect(v).toMatchObject({ alertDue: true, notify: true, kpiFailing: false });
+    expect(v.otherReasons.join()).toMatch(/Nothing updated in 14d/);
+  });
+
+  it('closes the issue only when the share is under the threshold and nothing else is stale', () => {
+    const recovered = { state: 'ok' as const, reasons: [], notify: false, recovered: true };
+    expect(verdict(evaluate(fleet, kpiStale(4, 10)), recovered).closeIssue).toBe(true);
+    expect(verdict(evaluate([t('a', 14)], kpiStale(4, 10)), recovered).closeIssue).toBe(false);
+  });
+
+  it('the alert says what the self-heal did and what it could not fix', () => {
+    const report = evaluate(fleet, kpiStale(8, 10));
+    const rotation = {
+      runs: [
+        { at: '2026-12-18T08:35:11Z', trackers: 8, checked: 80, changed: 10, verified: 14 },
+        { at: '2026-12-19T08:35:11Z', trackers: 8, checked: 77, changed: 10, verified: 11 },
+      ],
+      adaptive: { count: 12, changedAt: '2026-12-19T08:29:00Z', reason: 'raised 8 → 12' },
+      notFound: { 'cuba-crises': ['a', 'b', 'c'], 'nato-us-tensions': ['x'] },
+    };
+    const text = renderAlert(report, verdict(report, failing), trend, failing, rotation);
+    expect(text).toMatch(/Stale KPIs are not healing/);
+    expect(text).toMatch(/stayed flat over 3 days/);
+    expect(text).toMatch(/runs 12 trackers a day \(raised 8 → 12\)/);
+    expect(text).toMatch(/12-19: 21 of 77 KPIs on 8 trackers \(10 changed, 11 verified\) · 12-18: 24 of 80/);
+    expect(text).toMatch(/4 KPIs the rotation looked for and could not confirm, on 2 trackers \(cuba-crises 3, nato-us-tensions 1\)/);
+    expect(text).toMatch(/needed is 15.9 KPIs\/day against 21.3 now/);
+  });
+
+  it('reads the rotation state, and an absent one as empty', () => {
+    expect(readRotation('/nonexistent/kpi-refresh.json')).toEqual({ runs: [], adaptive: null, notFound: {} });
+    expect(describeRuns([])).toBe('no run recorded');
+  });
+});
+
+describe('check-data-freshness CLI: series, exit code and once-a-day alert', () => {
+  const ROOT = process.cwd();
+  const NOW = '2026-12-19T18:00:00Z';
+  function box(opts: { fresh: number; total: number; runs: object[]; points: object[]; lastAlertDate?: string | null }) {
+    const root = mkdtempSync(join(tmpdir(), 'freshness-cli-'));
+    mkdirSync(join(root, 'trackers', 'live', 'data'), { recursive: true });
+    mkdirSync(join(root, 'public', '_metrics'), { recursive: true });
+    writeFileSync(join(root, 'trackers', 'live', 'tracker.json'), JSON.stringify({ status: 'active', ai: { updateIntervalDays: 1 } }));
+    writeFileSync(join(root, 'trackers', 'live', 'data', 'update-log.json'), JSON.stringify({ lastRun: '2026-12-19T14:00:00Z' }));
+    // `fresh` KPIs re-verified over the last 7 days, the rest 90 days old.
+    const kpis = Array.from({ length: opts.total }, (_, i) => ({
+      id: `k${i}`, label: `K${i}`,
+      lastUpdated: i < opts.fresh ? new Date(Date.parse(NOW) - (i % 7) * 86_400_000).toISOString().slice(0, 10) : '2026-09-20',
+    }));
+    writeFileSync(join(root, 'trackers', 'live', 'data', 'kpis.json'), JSON.stringify(kpis));
+    writeFileSync(join(root, 'public', '_metrics', 'kpi-refresh.json'), JSON.stringify({ version: 1, trackers: {}, runs: opts.runs }));
+    writeFileSync(join(root, 'public', '_metrics', 'freshness.json'), JSON.stringify({
+      version: 1, updatedAt: '', threshold: 0.5, points: opts.points, trend: null,
+      alarm: { state: null, lastAlertDate: opts.lastAlertDate ?? null, recoveredAt: null },
+    }));
+    return root;
+  }
+  const run = (root: string) => {
+    const out = join(root, 'gh-output');
+    const r = spawnSync('npx', ['tsx', join(ROOT, 'scripts/check-data-freshness.ts'), '--root', root, '--now', NOW, '--alert-out', join(root, 'alert.txt')],
+      { encoding: 'utf8', env: { ...process.env, GITHUB_OUTPUT: out, GITHUB_STEP_SUMMARY: '' } });
+    return { status: r.status, out: existsSync(out) ? readFileSync(out, 'utf8') : '', series: JSON.parse(readFileSync(join(root, 'public/_metrics/freshness.json'), 'utf8')), stderr: r.stderr };
+  };
+  const pt = (date: string, stale: number, live = 100) => ({ date, at: `${date}T18:00:00Z`, live, stale, undated: 0, share: stale / live, source: 'check' });
+  const runs = [{ at: '2026-12-18T08:35:00Z', trackers: 8, checked: 80, changed: 10, verified: 14 }, { at: '2026-12-19T08:35:00Z', trackers: 8, checked: 77, changed: 10, verified: 11 }];
+
+  it('healing: exit 0, nothing to notify, and today\'s point and trend in the series', () => {
+    // 28 of 100 KPIs re-verified in the last week (4 a day): 72 % stale, falling from 80 %, under 50 % in 6 days.
+    const root = box({ fresh: 28, total: 100, runs, points: [pt('2026-12-12', 90), pt('2026-12-16', 80)] });
+    const r = run(root);
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.out).toContain('kpi_state=healing');
+    expect(r.out).toContain('notify=false');
+    expect(r.series.points.map((p: { date: string }) => p.date)).toEqual(['2026-12-12', '2026-12-16', '2026-12-19']);
+    expect(r.series.points[2]).toMatchObject({ live: 100, stale: 72, reVerified7d: 28, source: 'check' });
+    expect(r.series.trend.projectedDate).toBeTruthy();
+    expect(r.series.alarm).toMatchObject({ state: 'healing', lastAlertDate: null });
+  });
+
+  it('failing: exit 1 and notify once; the same day again stays red without notifying', () => {
+    const root = box({ fresh: 28, total: 100, runs, points: [pt('2026-12-16', 70)] }); // rose from 70 % to 72 %
+    const first = run(root);
+    expect(first.status).toBe(1);
+    expect(first.out).toContain('kpi_state=failing');
+    expect(first.out).toContain('notify=true');
+    expect(readFileSync(join(root, 'alert.txt'), 'utf8')).toMatch(/rose over 3 days \(70 % → 72 %\)/);
+    expect(first.series.alarm.lastAlertDate).toBe('2026-12-19');
+    const second = run(root);
+    expect(second.status).toBe(1);
+    expect(second.out).toContain('notify=false');
+  });
+
+  it('recovered: under the threshold, exit 0 and close the issue', () => {
+    const root = box({ fresh: 60, total: 100, runs, points: [pt('2026-12-16', 55)] });
+    const r = run(root);
+    expect(r.status).toBe(0);
+    expect(r.out).toContain('close_issue=true');
+    expect(r.series.alarm.state).toBe('ok');
+    expect(r.series.alarm.recoveredAt).toBe('2026-12-19T18:00:00.000Z');
   });
 });

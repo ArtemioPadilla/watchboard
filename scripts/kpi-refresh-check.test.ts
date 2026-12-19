@@ -231,7 +231,7 @@ describe('report schema', () => {
 });
 
 describe('apply (CLI, end to end)', () => {
-  function sandbox() {
+  function sandbox(planExtra: Record<string, unknown> = {}) {
     const box = mkdtempSync(join(tmpdir(), 'kpi-apply-'));
     const before = [kpi('a'), kpi('b'), kpi('c')];
     const main = [kpi('a'), kpi('b'), kpi('c', { value: '30', lastUpdated: '2026-12-16' })];
@@ -251,7 +251,7 @@ describe('apply (CLI, end to end)', () => {
       ])),
     }));
     const plan = { generatedAt: NOW.toISOString(), date: DATE, count: 2, eligible: 2, skipped: { recentlyUpdated: [], cooldown: [] },
-      trackers: [{ slug: 't1', staleCount: 3, oldestAgeDays: 198, kpis: [] }, { slug: 't2', staleCount: 1, oldestAgeDays: 90, kpis: [] }] };
+      trackers: [{ slug: 't1', staleCount: 3, oldestAgeDays: 198, kpis: [] }, { slug: 't2', staleCount: 1, oldestAgeDays: 90, kpis: [] }], ...planExtra };
     writeFileSync(join(box, 'plan.json'), JSON.stringify(plan));
     return box;
   }
@@ -271,6 +271,9 @@ describe('apply (CLI, end to end)', () => {
     ]);
     const state = JSON.parse(readFileSync(join(box, 'public/_metrics/kpi-refresh.json'), 'utf8'));
     expect(state.trackers.t1.lastAttempt).toBe(NOW.toISOString());
+    // The effort decides how soon the tracker comes back (kpi-refresh-pick.ts trackerCooldownDays).
+    expect(state.trackers.t1).toMatchObject({ checked: 3, found: 1, searches: 4, fetches: 2 });
+    expect(state.adaptive).toBeUndefined(); // a plan without a size decision leaves none
     expect(state.trackers.t2).toBeUndefined();
     expect(state.runs).toEqual([expect.objectContaining({ trackers: 1, changed: 1, verified: 0, rejected: 2 })]);
     expect(readFileSync(join(box, 'files.txt'), 'utf8').trim().split('\n')).toEqual(['trackers/t1/data/kpis.json', 'public/_metrics/kpi-refresh.json']);
@@ -349,5 +352,21 @@ describe('structuredOutputFromExecution', () => {
     expect(r.status, r.stderr).toBe(0);
     const res = JSON.parse(readFileSync(join(box, 'out/result.json'), 'utf8'));
     expect(parseReport(res.structuredOutput).report?.searches).toBe(11);
+  });
+});
+
+describe('apply records the adaptive size', () => {
+  it('keeps the size the pick chose (and any quota trim) for tomorrow\'s pick to step from', () => {
+    const box = mkdtempSync(join(tmpdir(), 'kpi-apply-size-'));
+    mkdirSync(join(box, 'artifacts'), { recursive: true });
+    const plan = { generatedAt: NOW.toISOString(), date: DATE, count: 12, eligible: 0, skipped: { recentlyUpdated: [], cooldown: [] }, trackers: [],
+      adaptive: { count: 12, floor: 8, direction: 'up', reason: 'raised 8 → 12', changedAt: NOW.toISOString(), adaptive: true, cooldownDays: 5,
+        trend: null, trendLine: null, trimmed: '12 → 8 trackers: quota' } };
+    writeFileSync(join(box, 'plan.json'), JSON.stringify(plan));
+    const r = spawnSync('npx', ['tsx', join(ROOT, 'scripts/kpi-refresh-check.ts'), 'apply', '--dir', 'artifacts', '--plan', 'plan.json',
+      '--state', 'state.json', '--now', NOW.toISOString()], { cwd: box, encoding: 'utf8', env: { ...process.env, GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '' } });
+    expect(r.status, r.stderr).toBe(0);
+    const state = JSON.parse(readFileSync(join(box, 'state.json'), 'utf8'));
+    expect(state.adaptive).toEqual({ count: 12, changedAt: NOW.toISOString(), reason: 'raised 8 → 12; trimmed for quota: 12 → 8 trackers: quota', ran: 0 });
   });
 });

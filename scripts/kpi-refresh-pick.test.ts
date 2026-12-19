@@ -4,6 +4,14 @@ import {
   renderBrief,
   trackerCount,
   emptyState,
+  adaptiveEnabled,
+  raiseAllowed,
+  trimPlan,
+  decideSize,
+  trackerCooldownDays,
+  underResearched,
+  UNDER_RESEARCHED_RETRY_DAYS,
+  type Plan,
   DEFAULT_TRACKERS,
   MAX_KPIS_PER_TRACKER,
   type TrackerInput,
@@ -136,5 +144,82 @@ describe('trackerCount', () => {
       expect(r.count).toBe(DEFAULT_TRACKERS);
       expect(r.warning).toMatch(/KPI_REFRESH_TRACKERS/);
     }
+  });
+});
+
+describe('effort-aware retry (2026-12-18: 5 searches for 10 KPIs found none)', () => {
+  const thin = { lastAttempt: daysAgo(2), notFound: ['a', 'b'], checked: 10, found: 0, searches: 5, fetches: 3 };
+  const thorough = { lastAttempt: daysAgo(5), notFound: ['a'], checked: 10, found: 0, searches: 12, fetches: 9 };
+
+  it('a session with fewer searches than KPIs is due again after two days, its not-found KPIs not pushed back', () => {
+    expect(underResearched(thin)).toBe(true);
+    expect(underResearched({ lastAttempt: daysAgo(2), notFound: [] })).toBe(false); // unknown effort is not held against it
+    expect(trackerCooldownDays(thin, 7)).toBe(UNDER_RESEARCHED_RETRY_DAYS);
+    const plan = planRefresh([tracker('thin', [kpi('a', 300), kpi('b', 200), kpi('c', 100)])],
+      { ...emptyState(), trackers: { thin } }, NOW, { count: 8 });
+    expect(plan.trackers.map((t) => t.slug)).toEqual(['thin']);
+    expect(plan.trackers[0].kpis.map((k) => [k.id, k.retry])).toEqual([['a', false], ['b', false], ['c', false]]);
+    expect(plan.trackers[0].previousEffort).toEqual({ searches: 5, checked: 10, found: 0 });
+    expect(renderBrief(plan.trackers[0])).toMatch(/THE PREVIOUS ATTEMPT ran 5 WebSearch queries for 10 KPIs/);
+  });
+
+  it('a thorough attempt that found nothing keeps the full 7 days even when the rotation shrinks the cooldown', () => {
+    expect(trackerCooldownDays(thorough, 4)).toBe(7);
+    expect(trackerCooldownDays({ ...thorough, found: 3 }, 4)).toBe(4);
+  });
+
+  it('shrinks the cooldown with a raised size so the pool does not run dry, and keeps 7 at the default', () => {
+    const inputs = Array.from({ length: 40 }, (_, i) => tracker(`t${String(i).padStart(2, '0')}`, [kpi('a', 100)]));
+    const state = { ...emptyState(), trackers: { t00: { lastAttempt: daysAgo(4.5), notFound: [] } } };
+    expect(planRefresh(inputs, state, NOW, { count: 8 }).skipped.cooldown).toEqual(['t00']);
+    const big = planRefresh(inputs, state, NOW, { count: 16 });
+    expect(big.cooldownDays).toBe(3); // 40 eligible / 16
+    expect(big.skipped.cooldown).toEqual([]);
+  });
+});
+
+describe('adaptive size and the quota trim', () => {
+  const trend = { date: '2026-12-19', live: 985, stale: 823, share: 0.84, threshold: 0.5, belowThreshold: false, change3d: -0.06, change7d: -0.11,
+    slopePerDay: -0.02, reVerifiedPerDay: 12, rotationPerDay: 8, projectedDays: null, projectedDate: null, share30: 0.6, neededPerDay: 16 };
+
+  it('reads KPI_REFRESH_ADAPTIVE (unset = on)', () => {
+    expect(adaptiveEnabled(undefined)).toBe(true);
+    expect(adaptiveEnabled('')).toBe(true);
+    for (const off of ['off', 'false', '0', 'no', ' OFF ']) expect(adaptiveEnabled(off)).toBe(false);
+  });
+
+  it('decides the size from the trend, the floor and the last decision in the state file', () => {
+    const size = decideSize({ floor: 8, adaptive: true, state: emptyState(), trend, now: NOW });
+    expect(size).toMatchObject({ count: 12, direction: 'up', floor: 8 });
+    expect(size.trendLine).toMatch(/823\/985/);
+  });
+
+  const nightly = (level: string, hoursAgo: number, utilization: number | null = null) =>
+    ({ level, utilization, observedAt: new Date(NOW.getTime() - hoursAgo * 3_600_000).toISOString() }) as never;
+  const ok = { level: 'ok', utilization: null } as never;
+
+  it('allows a raised plan only with room in the probe and the nightly reading', () => {
+    expect(raiseAllowed(ok, nightly('ok', 18), NOW).allowed).toBe(true);
+    expect(raiseAllowed(ok, null, NOW).allowed).toBe(true);
+    expect(raiseAllowed({ level: 'ok', utilization: 0.55 } as never, null, NOW).allowed).toBe(false);
+    expect(raiseAllowed({ level: 'warn', utilization: 0.86 } as never, null, NOW).allowed).toBe(false);
+    expect(raiseAllowed(null, null, NOW).allowed).toBe(false);
+    expect(raiseAllowed(ok, nightly('warn', 18, 0.88), NOW).detail).toMatch(/nightly's last reading was warn/);
+    expect(raiseAllowed(ok, nightly('warn', 72, 0.88), NOW).allowed).toBe(true); // too old to count
+  });
+
+  it('trims a raised plan to the floor (its first trackers) and leaves a floor-size plan alone', () => {
+    const inputs = Array.from({ length: 14 }, (_, i) => tracker(`t${String(i).padStart(2, '0')}`, [kpi('a', 100 + i)]));
+    const plan: Plan = planRefresh(inputs, emptyState(), NOW, { count: 12 });
+    plan.adaptive = { ...decideSize({ floor: 8, adaptive: true, state: emptyState(), trend, now: NOW }), cooldownDays: 7 };
+    const no = { allowed: false, detail: 'the nightly\'s last reading was warn' };
+    const cut = trimPlan(plan, no);
+    expect(cut.trackers.map((t) => t.slug)).toEqual(plan.trackers.slice(0, 8).map((t) => t.slug));
+    expect(cut.adaptive!.trimmed).toMatch(/12 → 8 trackers: the nightly's last reading was warn/);
+    expect(trimPlan(plan, { allowed: true, detail: '' })).toBe(plan);
+    const small = { ...plan, trackers: plan.trackers.slice(0, 8) };
+    expect(trimPlan(small, no)).toBe(small);
+    const manual = { ...plan, adaptive: undefined };
+    expect(trimPlan(manual, no)).toBe(manual);
   });
 });

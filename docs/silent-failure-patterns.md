@@ -145,6 +145,29 @@ itself.
 **When a fix does not produce the result, suspect the next layer down before
 concluding the fix worked.**
 
+## An alert on every run is not a signal
+
+From 2026-12-15 18:00 to 12-18 02:45 every heavy scan failed at "Commit
+state" with the same line, `could not read Password` (claude-code-action had
+revoked the token git used, #646). `notify-failure` alerted the ops chat on
+each of the 32 runs. Nobody read them as one outage, and no breaking update
+reached a tracker for 2.5 days. Per-run alerts train the reader to skim, the
+same way the false alarms above do.
+
+`self-heal.yml` (`scripts/self-heal/watchdog.ts`) joins them up: it announces
+a failing workflow once, with its error, when it starts failing (two failures
+for the heavy scan, one for a daily workflow), re-runs a failure only when the
+failing step's own last lines look transient (an auth error worded "network
+or auth" is not), dispatches an allow-listed workflow whose schedule stopped
+or whose output stalled, and after three identical failures over at least
+90 minutes starts one Claude session that proposes a fix as a PR or an issue.
+Replayed on the real history of 2026-12-12 → 12-19 it announced the outage at
+18:46 and asked for the repair at 20:02 on the first day. It also watches
+outputs, not just jobs: no breaking-update commit in 24 h while the light
+scan queued candidates, a ≥ 0.85 candidate no heavy triage saw in 6 h, two
+green nightlies that committed nothing, no video post record for 48 h, data
+committed but not deployed.
+
 ## The rule
 
 Verify the artefact, not the exit code. Re-read the file, count the entries,
