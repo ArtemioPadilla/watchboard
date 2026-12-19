@@ -85,7 +85,7 @@ export function digestItemLinks(
   slug: string, d: DigestLike, n: number, basePath: string, events: ReadonlyMap<string, KnownEvent>, site: URL | string,
 ): DigestItemLinks {
   const ev = digestEvent(d, events);
-  const link = ev ? `${eventPermalink(slug, ev.resolvedDate, ev.id, basePath)}/` : `${basePath}${slug}/`;
+  const link = ev ? eventPermalink(slug, ev.resolvedDate, ev.id, basePath) : `${basePath}${slug}/`;
   const guid = new URL(`${basePath}${slug}/#digest-${d.date}${n > 1 ? `-${n}` : ''}`, site).href;
   return { link, guid };
 }
