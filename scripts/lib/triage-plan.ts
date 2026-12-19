@@ -115,7 +115,55 @@ export function parseTriagePlan(
  */
 export function actMatrix(entries: MatrixEntry[]): { matrix: MatrixEntry[]; queued: MatrixEntry[] } {
   return {
-    matrix: entries.filter((e) => e.type !== 'new_tracker'),
+    matrix: mergeUpdatesByTracker(entries.filter((e) => e.type !== 'new_tracker')),
     queued: entries.filter((e) => e.type === 'new_tracker'),
   };
+}
+
+/**
+ * One act job per tracker. The triage model sometimes lists a tracker twice
+ * in `updates` (run 50523467345: two yemen-conflict jobs, two digests, two
+ * possible Telegram posts, and a push race settled by rebase; round-2
+ * pipelines audit, N4). The entries of one tracker become one, in the order
+ * the tracker first appears: the first entry's fields, and the `events` of
+ * all of them, an item repeated with the same summary and sources kept once.
+ */
+export function mergeUpdatesByTracker(entries: MatrixEntry[]): MatrixEntry[] {
+  const out: MatrixEntry[] = [];
+  const byTracker = new Map<string, { entry: MatrixEntry; data: Record<string, unknown>; seen: Set<string> }>();
+  const keyOf = (ev: unknown) => {
+    const e = (ev ?? {}) as { summary?: unknown; sources?: unknown };
+    return JSON.stringify([e.summary ?? null, Array.isArray(e.sources) ? e.sources : null]);
+  };
+  for (const e of entries) {
+    if (e.type !== 'update') {
+      out.push(e);
+      continue;
+    }
+    let data: Record<string, unknown>;
+    try {
+      const parsed = JSON.parse(e.data);
+      data = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch {
+      data = {};
+    }
+    const events = Array.isArray(data.events) ? data.events : [];
+    const prev = byTracker.get(e.tracker);
+    if (!prev) {
+      const seen = new Set(events.map(keyOf));
+      const first = { entry: { ...e }, data: { ...data, events: events.filter((ev, i) => events.findIndex((x) => keyOf(x) === keyOf(ev)) === i) }, seen };
+      byTracker.set(e.tracker, first);
+      out.push(first.entry);
+      continue;
+    }
+    const merged = prev.data.events as unknown[];
+    for (const ev of events) {
+      const k = keyOf(ev);
+      if (prev.seen.has(k)) continue;
+      prev.seen.add(k);
+      merged.push(ev);
+    }
+  }
+  for (const { entry, data } of byTracker.values()) entry.data = JSON.stringify(data);
+  return out;
 }
