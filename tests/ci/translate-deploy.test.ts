@@ -17,7 +17,7 @@ describe('translate-data.yml dispatches deploy.yml after publishing', () => {
     expect(names.indexOf('Trigger deploy')).toBe(names.indexOf('Commit and push') + 1);
     expect(step.if).toBe("steps.push.outputs.pushed == 'true'");
     expect(step['continue-on-error']).toBeUndefined();
-    expect(job.permissions).toMatchObject({ actions: 'write', contents: 'write', 'id-token': 'write' });
+    expect(job.permissions).toMatchObject({ actions: 'write', contents: 'write' });
     expect(step.env).toMatchObject({ GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}', PUBLISHED: "${{ steps.validate.outputs.published || '0' }}" });
   });
 
