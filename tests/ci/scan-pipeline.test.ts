@@ -563,8 +563,9 @@ describe('light-scan.yml dispatches the heavy scan', () => {
     expect(doc.jobs.guard.permissions).toBeUndefined();
   });
 
-  it('keeps its 15-min fallback schedule, workflow_dispatch and its non-cancelling concurrency group', () => {
-    expect((doc.on.schedule as Array<{ cron: string }>).map((s) => s.cron)).toEqual(['7,22,37,52 * * * *']);
+  it('keeps an hourly fallback schedule, workflow_dispatch and its non-cancelling concurrency group', () => {
+    // Hourly since the Worker dispatches every 15 min (27 empty fallback runs a day before).
+    expect((doc.on.schedule as Array<{ cron: string }>).map((s) => s.cron)).toEqual(['7 * * * *']);
     expect(doc.on).toHaveProperty('workflow_dispatch');
     expect(doc.concurrency).toEqual({ group: 'hourly-light-scan', 'cancel-in-progress': false });
   });
