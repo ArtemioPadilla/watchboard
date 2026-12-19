@@ -57,6 +57,10 @@ describe('X eligibility by type and content (xRuleProblem)', () => {
     expect(xRuleProblem(entry('a', { type: 'escalation', approval: 'rules' }), ruleCtx())).toMatch(/not posted on X/);
   });
 
+  it('refuses pipeline wording a judge before #656 approved', () => {
+    expect(xRuleProblem(entry('a', { text: 'About 30,000 people fled, according to the event logged on Dec 18.' }), ruleCtx())).toMatch(/^pipeline wording/);
+  });
+
   it('config cannot let breaking or thread back in', () => {
     const rules = xRulesFrom({ x: { autoTypes: ['digest', 'breaking', 'thread'] } });
     expect(rules.autoTypes).toEqual(['digest']);

@@ -36,7 +36,7 @@ import type { HistoryEntry, QueueEntry, TweetType, BudgetData } from '../social-
 import { approvalOf, lastPostedAt, utcDay, type Approval, type DueItem, type QueueFile, type TrackedEntry } from './social-due.js';
 import { isBlueskyPostId } from './social-budget.js';
 import { xLabelLine, xLength, X_MAX_CHARS } from './social-disclosure.js';
-import { fitWhole, findInconsistency, CONTESTED_PER_DAY, CONTESTED_CAP_REASON, SOCIAL_LANGUAGE } from './social-judge.js';
+import { fitWhole, findInconsistency, pipelineSpeak, pipelineSpeakReason, CONTESTED_PER_DAY, CONTESTED_CAP_REASON, SOCIAL_LANGUAGE } from './social-judge.js';
 import { hasDisclosure } from '../../src/lib/ai-disclosure.js';
 
 // ── Configuration ──
@@ -282,6 +282,9 @@ export function xRuleProblem(entry: TrackedEntry, ctx: RuleContext): string | nu
   if (!(j.score >= ctx.autoApproveThreshold)) return `judge score ${j.score} below ${ctx.autoApproveThreshold}`;
   if (MENTION.test(entry.text)) return 'mentions an account (X by rules never mentions or replies)';
   if (ALERT_OPENER.test(entry.text)) return 'opens like a BREAKING alert';
+  // A PUBLISH from before the judge checked pipeline wording (#656).
+  const speak = pipelineSpeak(entry.text);
+  if (speak) return pipelineSpeakReason(speak);
   if (BODY_HASHTAG.test(entry.text)) return 'the text carries hashtags (X posts carry at most one, added by the poster)';
   if (ctx.today.some((p) => p.tracker === entry.tracker)) return `${entry.tracker} already had an X post today`;
   if (entry.type === 'contested' && ctx.today.filter((p) => p.type === 'contested').length >= CONTESTED_PER_DAY) return CONTESTED_CAP_REASON;

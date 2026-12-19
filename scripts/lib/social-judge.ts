@@ -204,6 +204,11 @@ export function pipelineSpeak(text: string): string | null {
   return null;
 }
 
+/** Why a post with pipeline wording is not posted. */
+export function pipelineSpeakReason(phrase: string): string {
+  return `pipeline wording ("${phrase}"): say who reported it, not what Watchboard logged`;
+}
+
 const RANK: Record<Verdict, number> = { PUBLISH: 0, REVIEW: 1, HOLD: 2, KILL: 3 };
 const stricter = (a: Verdict, b: Verdict): Verdict => (RANK[a] >= RANK[b] ? a : b);
 
@@ -236,7 +241,7 @@ export function judgeEntry(e: DraftForJudge, ctx: JudgeContext): JudgeAssessment
     if (stale) raise('KILL', stale);
   }
   const speak = pipelineSpeak([e.text, ...(e.threadTweets ?? [])].join('\n'));
-  if (speak) raise('REVIEW', `pipeline wording ("${speak}"): say who reported it, not what Watchboard logged`);
+  if (speak) raise('REVIEW', pipelineSpeakReason(speak));
 
   if (!e.threadTweets || e.threadTweets.length === 0) {
     const first = firstSentence(e.text);
@@ -727,7 +732,7 @@ type GateEntry = Pick<QueueEntry, 'type' | 'tracker' | 'lang' | 'text' | 'thread
 /**
  * The last check before an entry goes to Bluesky; returns why not, or null.
  * Language (English on the English account, Spanish on the Spanish one), a
- * `breaking` post past BREAKING_MAX_AGE_HOURS, the
+ * `breaking` post past BREAKING_MAX_AGE_HOURS, pipeline wording, the
  * contested cap across files (an entry rescheduled into another day's file
  * still counts against the day it is posted) per account, and consistency
  * with the tracker's recent posts in the same language.
@@ -740,6 +745,11 @@ export function blueskyPostGate(entry: GateEntry, ctx: GateContext): string | nu
   // queue or a reslot can push a fresh breaking post past its window.
   const stale = staleBreaking(entry, ctx.now);
   if (stale) return stale;
+  // Entries judged before the judge learned pipeline speak (#656) are still
+  // queued as approved: the Haiti posts of 2026-12-19/20 said "according to
+  // the event logged on Dec 18" / "según un evento registrado".
+  const speak = pipelineSpeak([entry.text, ...(entry.threadTweets ?? [])].join('\n'));
+  if (speak) return pipelineSpeakReason(speak);
   const sameAccount = (p: PriorPost) => (spanish ? p.platform === 'bluesky_es' : p.platform !== 'bluesky_es');
   if (entry.type === 'contested' && entry.approval !== 'manual') {
     const today = day(ctx.now.toISOString());

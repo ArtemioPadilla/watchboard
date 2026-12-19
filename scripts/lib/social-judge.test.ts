@@ -295,6 +295,21 @@ describe('blueskyPostGate', () => {
     expect(blueskyPostGate(e({ type: 'contested' }), { priors, now: new Date('2026-12-15T08:00:00Z') })).toBeNull();
     expect(blueskyPostGate(e({ type: 'contested', approval: 'manual' }), { priors, now })).toBeNull();
   });
+
+  it('drops pipeline wording that an older judge approved (queue-2026-12-20 d8e9a496, Haiti)', () => {
+    // Judged PUBLISH by the nightly of 2026-12-19, before #656 taught the judge
+    // pipeline speak; due on the Spanish account at 05:03 UTC on Dec 20.
+    const haitiEs = e({
+      type: 'breaking', tracker: 'haiti-collapse', lang: 'es', link: 'https://watchboard.dev/es/haiti-collapse/',
+      text: 'Unas 30,000 personas huyeron de sus hogares en dos días mientras la violencia se extiende más allá de Puerto Príncipe, según un evento registrado el 18 de diciembre.',
+    });
+    const at = new Date('2026-12-20T05:13:00Z');
+    expect(blueskyPostGate(haitiEs, { priors: [], now: at, platform: 'bluesky_es' })).toMatch(/^pipeline wording \("evento registrado"\)/);
+    const haitiEn = e({ text: 'About 30,000 people fled their homes in two days, according to the event logged on Dec 18.' });
+    expect(blueskyPostGate(haitiEn, { priors: [], now })).toMatch(/^pipeline wording/);
+    expect(blueskyPostGate(e({ type: 'thread', threadTweets: ['Plain.', 'Watchboard logged 3 strikes.'] }), { priors: [], now })).toMatch(/^pipeline wording/);
+    expect(blueskyPostGate(e({ text: 'Reuters reported the strike; Watchboard marks it unverified.' }), { priors: [], now })).toBeNull();
+  });
 });
 
 describe('settlePending', () => {
