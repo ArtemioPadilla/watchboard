@@ -10,8 +10,11 @@
  * and its subtitle Sep 7; its political panel still listed Netanyahu as
  * "Prime Minister (2022–present)" after the Eisenkot government was sworn in.
  *
- * Hero: for each active live tracker, the newest event (daily partitions up
- * to today) against the hero's own dates — `meta.provenance.generatedAt`
+ * Hero: for each active tracker — live ones, and historical or country ones
+ * whose newest event is less than RECENT_EVENT_DAYS (365) old (round-2 audit:
+ * 22 of them had a hero 7+ days behind their 2026 events, european-union 91
+ * days, nigeria and japan over 60, and nobody looked) — the newest event
+ * (daily partitions up to today) against the hero's own dates — `meta.provenance.generatedAt`
  * (when the hero was written) and the latest date the subtitle mentions. A
  * tracker is stale when either is more than `--max-lag` days (7) behind the
  * newest event. A hero with no provenance and no dated subtitle is listed as
@@ -42,6 +45,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT_PATH = 'public/_metrics/hero-freshness.json';
 export const MAX_LAG_DAYS = 7;
 export const POLITICAL_DAYS = 30;
+/** A historical tracker is checked while its newest event is younger than this. */
+export const RECENT_EVENT_DAYS = 365;
 const DAY = 86_400_000;
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
@@ -238,6 +243,7 @@ export function checkAll(opts: { root?: string; now: Date; maxLag?: number; poli
   const root = opts.root ?? ROOT;
   const today = iso(opts.now);
   const polFrom = iso(new Date(opts.now.getTime() - (opts.politicalDays ?? POLITICAL_DAYS) * DAY));
+  const recentFrom = iso(new Date(opts.now.getTime() - RECENT_EVENT_DAYS * DAY));
   const report: HeroReport = {
     version: 1,
     generatedAt: opts.now.toISOString(),
@@ -253,13 +259,16 @@ export function checkAll(opts: { root?: string; now: Date; maxLag?: number; poli
   for (const slug of readdirSync(join(root, 'trackers')).sort()) {
     const dir = join(root, 'trackers', slug);
     const cfg = readJson<{ status?: string; temporal?: string } | null>(join(dir, 'tracker.json'), null);
-    if (!cfg || cfg.status !== 'active' || cfg.temporal !== 'live') continue;
-    report.trackersChecked++;
+    if (!cfg || cfg.status !== 'active') continue;
     const evDir = join(dir, 'data', 'events');
     const parts = existsSync(evDir)
       ? readdirSync(evDir).map((f) => f.match(/^(\d{4}-\d{2}-\d{2})\.json$/)?.[1]).filter((d): d is string => !!d && d <= today).sort()
       : [];
     const newest = parts[parts.length - 1] ?? null;
+    // A historical tracker whose newest event is old (a closed war, a past
+    // era) has no present for its hero to fall behind.
+    if (cfg.temporal === 'historical' && (!newest || newest < recentFrom)) continue;
+    report.trackersChecked++;
     const st = heroStatus(slug, readJson<MetaLike>(join(dir, 'data', 'meta.json'), {}), newest, today, report.maxLagDays);
     report.trackers.push(st);
     if (st.stale) report.stale.push(slug);
@@ -290,7 +299,7 @@ export function renderSummary(r: HeroReport): string {
   const lines = [
     '### Hero freshness',
     '',
-    `${r.staleCount} of ${r.trackersChecked} live trackers have a hero more than ${r.maxLagDays} days behind their newest event; ${r.political.length} political entries contradicted by an event of the last ${r.politicalDays} days.`,
+    `${r.staleCount} of ${r.trackersChecked} trackers (live, and historical ones with an event in the last ${RECENT_EVENT_DAYS} days) have a hero more than ${r.maxLagDays} days behind their newest event; ${r.political.length} political entries contradicted by an event of the last ${r.politicalDays} days.`,
     '',
   ];
   const stale = r.trackers.filter((t) => t.stale).sort((a, b) => Math.max(b.heroLagDays ?? 0, b.subtitleLagDays ?? 0) - Math.max(a.heroLagDays ?? 0, a.subtitleLagDays ?? 0));
@@ -329,7 +338,7 @@ function main(argv: string[]): number {
     writeFileSync(list, r.stale.map((s) => `${s}\n`).join(''));
   }
   console.log(
-    `[hero-freshness] ${r.staleCount} of ${r.trackersChecked} live trackers stale (> ${maxLag} d behind their newest event), ` +
+    `[hero-freshness] ${r.staleCount} of ${r.trackersChecked} trackers stale (> ${maxLag} d behind their newest event), ` +
       `${r.undated.length} undated, ${r.political.length} political entries contradicted → ${arg('--out') ?? OUT_PATH}`,
   );
   if (argv.includes('--print')) {

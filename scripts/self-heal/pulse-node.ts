@@ -50,6 +50,7 @@ import { loadStates } from './states';
 import {
   CADENCE_CHANGES_MAX,
   PULSE_CONTEXT_DAYS,
+  PULSE_COOLDOWN_DAYS,
   PULSE_MAX_PER_NIGHT_DEFAULT,
   PULSE_WINDOW_DAYS,
   computeSignals,
@@ -179,7 +180,16 @@ export function loadWorld(root: string = ROOT, log: (m: string) => void = consol
 
 export function decideFromWorld(
   world: World,
-  opts: { now: Date; scheduled: Set<string>; cap: number; events: PulseEvent[]; triage: PulseTriageEntry[]; digests: PulseDigest[]; trackers?: PulseTracker[] },
+  opts: {
+    now: Date;
+    scheduled: Set<string>;
+    cap: number;
+    events: PulseEvent[];
+    triage: PulseTriageEntry[];
+    digests: PulseDigest[];
+    trackers?: PulseTracker[];
+    recentPulls?: ReadonlyMap<string, number>;
+  },
 ): PulseDecision {
   const trackers = opts.trackers ?? world.trackers;
   const signals = computeSignals({
@@ -194,7 +204,7 @@ export function decideFromWorld(
     entityLabel: (id) => world.anchors.labels.get(id) ?? id,
     now: opts.now,
   });
-  return decidePulse({ trackers, signals, scheduled: opts.scheduled, now: opts.now, cap: opts.cap });
+  return decidePulse({ trackers, signals, scheduled: opts.scheduled, now: opts.now, cap: opts.cap, recentPulls: opts.recentPulls });
 }
 
 const SUMMARY_ROWS_MAX = 40;
@@ -293,6 +303,7 @@ export function cmdDecide(argv: string[], root: string = ROOT): string[] {
     events: loadEvents(world.trackers, from, to, root),
     triage: loadTriage(arg(argv, '--triage-dir') ?? join(root, 'public', '_hourly')),
     digests: loadDigests(world.trackers, root),
+    recentPulls: recentPulls(readJson<PulseAuditFile>(join(root, PULSE_AUDIT_FILE)), now),
   });
   if (contextOnly) decision.contextOnly = true;
   mkdirSync(dirname(out), { recursive: true });
@@ -309,6 +320,18 @@ export function cmdDecide(argv: string[], root: string = ROOT): string[] {
 export interface PulseAuditFile {
   version: 1;
   nights: Array<Omit<PulseDecision, 'version'> & { ran?: string[] }>;
+}
+
+/** Nights in the last PULSE_COOLDOWN_DAYS on which the pulse pulled each tracker and it ran. */
+export function recentPulls(audit: PulseAuditFile | null, now: Date): Map<string, number> {
+  const out = new Map<string, number>();
+  const from = now.getTime() - PULSE_COOLDOWN_DAYS * 86_400_000;
+  for (const n of audit?.version === 1 && Array.isArray(audit.nights) ? audit.nights : []) {
+    const at = Date.parse(n?.at ?? '');
+    if (Number.isNaN(at) || at < from || at > now.getTime() || n.contextOnly) continue;
+    for (const slug of Array.isArray(n.ran) ? n.ran : []) out.set(slug, (out.get(slug) ?? 0) + 1);
+  }
+  return out;
 }
 
 export function emptyCadence(now: Date): CadenceFile {

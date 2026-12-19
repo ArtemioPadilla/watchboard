@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkAll, currentOffices, heroStatus, latestMentionedDate, politicalFlags, surname } from '../scripts/check-hero-freshness';
@@ -77,14 +77,39 @@ describe('checkAll', () => {
     tracker('stale-one', 'live', { heroSubtitle: 'Aug 5', provenance: { generatedAt: '2026-10-13' } }, { '2026-12-17': [{ id: 'x', title: 'news' }] });
     tracker('less-stale', 'live', { heroSubtitle: 'Dec 1', provenance: { generatedAt: '2026-12-01' } }, { '2026-12-18': [{ id: 'y', title: 'news' }] });
     tracker('fresh', 'live', { heroSubtitle: 'Dec 18', provenance: { generatedAt: '2026-12-18' } }, { '2026-12-18': [] });
-    tracker('history', 'historical', { heroSubtitle: 'Jan 1' }, { '2026-12-18': [] });
+    // A country tracker (historical) with 2026 events: japan's hero was 63 days behind (round-2 audit).
+    tracker('country', 'historical', { heroSubtitle: 'Oct 10', provenance: { generatedAt: '2026-10-10' } }, { '1945-08-06': [], '2026-12-12': [{ id: 'z', title: 'news' }] });
+    tracker('country-fresh', 'historical', { heroSubtitle: 'Dec 12', provenance: { generatedAt: '2026-12-13' } }, { '2026-12-12': [] });
+    // A closed arc: newest event long ago, never checked.
+    tracker('closed-war', 'historical', { heroSubtitle: 'May 8, 1945' }, { '1945-05-08': [] });
   });
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
-  it('lists live stale trackers, most behind first', () => {
+  it('lists stale trackers, live and historical ones with recent events, most behind first', () => {
     const r = checkAll({ root: dir, now: new Date('2026-12-19T12:00:00Z') });
-    expect(r.trackersChecked).toBe(3);
-    expect(r.stale).toEqual(['stale-one', 'less-stale']);
-    expect(r.staleCount).toBe(2);
+    expect(r.trackersChecked).toBe(5);
+    expect(r.stale).toEqual(['stale-one', 'country', 'less-stale']);
+    expect(r.staleCount).toBe(3);
+    expect(r.trackers.map((t) => t.slug)).not.toContain('closed-war');
+  });
+
+  it('skips inactive trackers whatever their events', () => {
+    writeFileSync(join(dir, 'trackers', 'country', 'tracker.json'), JSON.stringify({ status: 'archived', temporal: 'historical' }));
+    expect(checkAll({ root: dir, now: new Date('2026-12-19T12:00:00Z') }).stale).toEqual(['stale-one', 'less-stale']);
+  });
+});
+
+describe('update-data.yml hero wiring', () => {
+  const src = readFileSync(join(__dirname, '..', '.github/workflows/update-data.yml'), 'utf8');
+  const step = (name: string) => src.split(/\n\s+- name: /).find((x) => x.startsWith(`${name}\n`)) ?? '';
+
+  it('gives the HERO IS BEHIND line to any tracker on the list, historical ones included', () => {
+    const s = step('Build hero context for prompt');
+    expect(s).toContain('grep -qxF "$SLUG" /tmp/hero/hero-stale.txt');
+    expect(s).not.toMatch(/temporal/);
+  });
+
+  it('the META rule lets the HERO line ask for a rewrite with no new event', () => {
+    expect(src).toMatch(/Rewrite heroHeadline\/heroSubtitle only if a new event this run changes the\s+story or the HERO line above says the hero is behind/);
   });
 });
