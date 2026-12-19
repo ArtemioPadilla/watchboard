@@ -286,7 +286,7 @@ jobs:
           # appends can be swallowed as another tool or directory.
           claude_args: >-
             --allowedTools "Read,Write" --add-dir /tmp
-            --max-turns 10 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
           show_full_output: true
           prompt: |
             You are the news triage agent for Watchboard. Read four files, then write ONE output file. Do all four reads in your first turn, in parallel, then write the output.
