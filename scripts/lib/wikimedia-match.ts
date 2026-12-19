@@ -21,11 +21,19 @@
  * words above COVERAGE_MIN, or when the article names a year far
  * from the event's.
  *
- * It is lexical, so it misses a wrong picture whose article shares a rare
- * word with the event (Great Wall Motor for the Great Green Wall, Battle of
- * the Bulge for Stalingrad: "battle" is common but not worthless). Tuned on
- * one hand-labelled sample and measured on another (December 2026: 27 of 29
- * flagged pictures really were wrong).
+ * That first rule let through pictures sharing only a common word with the
+ * event (round-2 audits, December 2026: Battle of the Bulge for Stalingrad,
+ * Great Wall Motor for the Great Green Wall, Somali Civil War for "Sudan
+ * Splits", Greenland crisis for Turkey's S-400). Two more rules:
+ *  - the candidate's non-generic words (GENERIC_KEYS drops "battle", "war",
+ *    "great", "civil"…) must reach DISTINCT_MIN coverage, unless the article
+ *    or file names the event's year;
+ *  - an article or file naming a country the event does not (while the
+ *    event names another) is a mismatch up to FOREIGN_DISTINCT_MAX.
+ * Measured on the 1,346 pictures the first rule kept: 41 more flagged, 37
+ * of them wrong by hand (90 %); a sample of 20 still kept had 2 wrong.
+ * Lexical still: "USS Panay incident" for the 1941 asset freeze, or Palo
+ * Alto for the siege of Fort Texas, share enough to pass.
  *
  * Pure: no I/O.
  */
@@ -34,6 +42,14 @@
 export const COVERAGE_MIN = 0.3;
 /** An article year this far from the event's year is a different event. */
 export const YEAR_GAP_MAX = 12;
+/**
+ * Below this share of the candidate's non-generic words found in the event,
+ * it is a mismatch unless the article or file names the event's year
+ * ("Battle of the Bulge" on Stalingrad: only "battle" in common).
+ */
+export const DISTINCT_MIN = 0.2;
+/** A candidate naming a country the event does not is a mismatch up to this distinctive coverage. */
+export const FOREIGN_DISTINCT_MAX = 0.5;
 
 const STOPWORDS = new Set(
   (
@@ -161,6 +177,12 @@ export interface EventText {
 
 export interface MatchVerdict {
   suspect: boolean;
+  /**
+   * Best idf-weighted share of the non-generic words (GENERIC_KEYS) of the
+   * article title, the file name, or both, found in the event's own title
+   * and detail; null when neither has a non-generic word.
+   */
+  distinctCoverage?: number | null;
   /** idf-weighted share of the article title's words found in the event. */
   articleCoverage: number;
   /** Same over article title + file name. */
@@ -169,6 +191,63 @@ export interface MatchVerdict {
   fileCoverage: number;
   /** Human-readable reason when suspect. */
   reason?: string;
+}
+
+/**
+ * Keys that name a kind of event or institution, not which one: "Battle of
+ * the Bulge" shares only "battle" with "Battle of Stalingrad", "Somali Civil
+ * War" only "civil war" with a Sudan event (web audit, round 2). They still
+ * count in the coverage above; the distinctive check below ignores them.
+ */
+export const GENERIC_KEYS = new Set(
+  [
+    'battle', 'war', 'wars', 'great', 'civil', 'crisis', 'conflict', 'campaign', 'siege', 'invasion', 'attack', 'attacks',
+    'offensive', 'massacre', 'protest', 'protests', 'revolution', 'uprising', 'movement', 'election', 'elections', 'referendum',
+    'relations', 'history', 'united', 'states', 'state', 'national', 'nation', 'republic', 'government', 'president',
+    'presidency', 'prime', 'minister', 'army', 'military', 'forces', 'north', 'south', 'east', 'west', 'northern', 'southern',
+    'eastern', 'western', 'central', 'empire', 'kingdom', 'treaty', 'agreement', 'operation', 'incident', 'disaster',
+    'program', 'programme', 'party', 'independence', 'occupation', 'coup', 'assassination', 'bombing', 'bombings', 'shooting',
+    'anniversary', 'commemorative', 'international', 'world', 'people', 'city', 'province', 'region', 'district', 'river',
+    'island', 'islands', 'sea', 'ocean', 'county', 'act', 'law', 'policy', 'reform', 'reforms', 'economy', 'economic',
+    'trade', 'deal', 'summit', 'talks', 'peace', 'ceasefire', 'center', 'centre', 'agency', 'ministry', 'council', 'house',
+    'court', 'supreme', 'federal', 'royal', 'imperial', 'infantry', 'division', 'regiment', 'troops', 'soldiers', 'killed',
+    'deaths', 'death', 'crash', 'fire', 'flood', 'storm', 'outbreak', 'epidemic', 'pandemic', 'vaccine', 'mission', 'launch',
+    'space', 'test', 'tests', 'nuclear', 'missile', 'atomic', 'cabinet', 'parliament', 'congress', 'senate', 'front',
+  ]
+    .map((w) => key(w))
+    .filter((k): k is string => !!k),
+);
+
+/**
+ * Countries and demonyms an article title names (Somali, Greenland): an
+ * article about another country than the event's is another story.
+ */
+const COUNTRY_WORDS: Array<{ country: string; names: Set<string> }> = [
+  ['Afghanistan', 'Afghan'], ['Albania', 'Albanian'], ['Algeria', 'Algerian'], ['Angola', 'Angolan'], ['Argentina', 'Argentine', 'Argentinian'],
+  ['Armenia', 'Armenian'], ['Australia', 'Australian'], ['Austria', 'Austrian'], ['Azerbaijan', 'Azerbaijani'], ['Bangladesh', 'Bangladeshi'],
+  ['Belarus', 'Belarusian'], ['Belgium', 'Belgian'], ['Bolivia', 'Bolivian'], ['Bosnia', 'Bosnian'], ['Brazil', 'Brazilian'], ['Bulgaria', 'Bulgarian'],
+  ['Burkina', 'Burkinabe'], ['Cambodia', 'Cambodian'], ['Cameroon', 'Cameroonian'], ['Canada', 'Canadian'], ['Chad', 'Chadian'], ['Chile', 'Chilean'],
+  ['China', 'Chinese'], ['Colombia', 'Colombian'], ['Congo', 'Congolese'], ['Croatia', 'Croatian'], ['Cuba', 'Cuban'], ['Cyprus', 'Cypriot'],
+  ['Denmark', 'Danish'], ['Ecuador', 'Ecuadorian'], ['Egypt', 'Egyptian'], ['Eritrea', 'Eritrean'], ['Ethiopia', 'Ethiopian'], ['Finland', 'Finnish'],
+  ['France', 'French'], ['Georgia', 'Georgian'], ['Germany', 'German'], ['Ghana', 'Ghanaian'], ['Greece', 'Greek'], ['Greenland', 'Greenlandic'],
+  ['Guatemala', 'Guatemalan'], ['Haiti', 'Haitian'], ['Honduras', 'Honduran'], ['Hungary', 'Hungarian'], ['India', 'Indian'], ['Indonesia', 'Indonesian'],
+  ['Iran', 'Iranian'], ['Iraq', 'Iraqi'], ['Ireland', 'Irish'], ['Israel', 'Israeli'], ['Italy', 'Italian'], ['Japan', 'Japanese'], ['Jordan', 'Jordanian'],
+  ['Kazakhstan', 'Kazakh'], ['Kenya', 'Kenyan'], ['Korea', 'Korean'], ['Kosovo', 'Kosovar'], ['Kuwait', 'Kuwaiti'], ['Lebanon', 'Lebanese'], ['Libya', 'Libyan'],
+  ['Mali', 'Malian'], ['Mexico', 'Mexican'], ['Moldova', 'Moldovan'], ['Mongolia', 'Mongolian'], ['Morocco', 'Moroccan'], ['Mozambique', 'Mozambican'],
+  ['Myanmar', 'Burma', 'Burmese'], ['Nepal', 'Nepali', 'Nepalese'], ['Netherlands', 'Dutch'], ['Nicaragua', 'Nicaraguan'], ['Niger', 'Nigerien'],
+  ['Nigeria', 'Nigerian'], ['Norway', 'Norwegian'], ['Pakistan', 'Pakistani'], ['Palestine', 'Palestinian'], ['Panama', 'Panamanian'], ['Peru', 'Peruvian'],
+  ['Philippines', 'Filipino', 'Philippine'], ['Poland', 'Polish'], ['Portugal', 'Portuguese'], ['Qatar', 'Qatari'], ['Romania', 'Romanian'],
+  ['Russia', 'Russian'], ['Rwanda', 'Rwandan'], ['Saudi', 'Saudi'], ['Senegal', 'Senegalese'], ['Serbia', 'Serbian'], ['Somalia', 'Somali'],
+  ['Spain', 'Spanish'], ['Sudan', 'Sudanese'], ['Sweden', 'Swedish'], ['Switzerland', 'Swiss'], ['Syria', 'Syrian'], ['Taiwan', 'Taiwanese'],
+  ['Thailand', 'Thai'], ['Tunisia', 'Tunisian'], ['Turkey', 'Turkish', 'Türkiye'], ['Uganda', 'Ugandan'], ['Ukraine', 'Ukrainian'],
+  ['Venezuela', 'Venezuelan'], ['Vietnam', 'Vietnamese'], ['Yemen', 'Yemeni'], ['Zimbabwe', 'Zimbabwean'],
+].map(([country, ...rest]) => ({ country, names: new Set([country, ...rest].map((w) => words(w).join(' '))) }));
+
+/** Countries a text names, by name or demonym. */
+export function countriesNamed(text: string): string[] {
+  // Whole words, not the six-letter keys: "Francesca" is not France.
+  const ws = new Set(words(text));
+  return COUNTRY_WORDS.filter((c) => [...c.names].some((n) => ws.has(n) || ws.has(`${n}s`))).map((c) => c.country);
 }
 
 /** Same key, or one a prefix of the other ("peru"/"peruvi", "korea"/"korean"). */
@@ -195,6 +274,26 @@ export function eventYear(year: string | undefined): number | undefined {
   if (!year) return undefined;
   const m = year.match(/(?<!\d)(\d{3,4})(?!\d)/);
   return m ? Number(m[1]) : undefined;
+}
+
+const distinct = (ks: Set<string>): Set<string> => new Set([...ks].filter((k) => !GENERIC_KEYS.has(k)));
+
+/** The distinctive-word coverage of a candidate (see MatchVerdict.distinctCoverage). */
+export function distinctCoverage(m: WikimediaCandidate, ev: EventText, df: DocFreq): number | null {
+  const eventKeys = keys(`${ev.title ?? ''} ${ev.detail ?? ''} ${ev.tracker ?? ''}`);
+  const a = distinct(keys(articleTitle(m)));
+  const f = distinct(keys(fileTitle(m.thumbnail)));
+  const sets = [a, f, new Set([...a, ...f])].filter((x) => x.size > 0);
+  return sets.length ? Math.max(...sets.map((x) => coverage(x, eventKeys, df))) : null;
+}
+
+/** Countries the article title or file name names that the event (title, detail, tracker) does not, when the event names others. */
+export function foreignCountries(m: WikimediaCandidate, ev: EventText): string[] {
+  const inArticle = countriesNamed(`${articleTitle(m)} ${fileTitle(m.thumbnail)}`);
+  if (!inArticle.length) return [];
+  const inEvent = new Set(countriesNamed(`${ev.title ?? ''} ${ev.detail ?? ''} ${ev.tracker ?? ''}`));
+  if (!inEvent.size || inArticle.some((c) => inEvent.has(c))) return [];
+  return inArticle;
 }
 
 export function matchWikimedia(m: WikimediaCandidate, ev: EventText, df: DocFreq): MatchVerdict {
@@ -227,5 +326,21 @@ export function matchWikimedia(m: WikimediaCandidate, ev: EventText, df: DocFreq
       reason: `wikimedia-mismatch: article "${article}" shares too little with the event (${Math.round(best * 100)}%)`,
     };
   }
-  return { suspect: false, articleCoverage, combinedCoverage, fileCoverage };
+  // Round 2 (web audit, December 2026): words like "battle", "war", "great"
+  // carried "Battle of the Bulge" onto Stalingrad and "Somali Civil War" onto
+  // a Sudan event. The non-generic words must agree too, unless the article
+  // or the file names the event's own year.
+  const distinctCov = distinctCoverage(m, ev, df);
+  const yearAgrees = ey !== undefined && [...articleYears, ...years(file)].includes(ey);
+  const base = { articleCoverage, combinedCoverage, fileCoverage, distinctCoverage: distinctCov };
+  if (distinctCov !== null && distinctCov < DISTINCT_MIN && !yearAgrees) {
+    return { suspect: true, ...base, reason: `wikimedia-mismatch: article "${article}" shares only generic words with the event (${Math.round(distinctCov * 100)}% of the distinctive ones)` };
+  }
+  // An article or file about another country ("Somali Civil War", "Great Wall
+  // Motor … Hebei, China", "Greenland crisis") than the one the event names.
+  const foreign = foreignCountries(m, ev);
+  if (foreign.length && distinctCov !== null && distinctCov <= FOREIGN_DISTINCT_MAX) {
+    return { suspect: true, ...base, reason: `wikimedia-mismatch: article "${article}" is about ${foreign.join('/')}, which the event does not name` };
+  }
+  return { suspect: false, ...base };
 }
