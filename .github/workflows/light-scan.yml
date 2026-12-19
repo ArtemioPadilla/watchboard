@@ -7,9 +7,12 @@ on:
   # schedule is only the fallback for when the Worker or its token is down.
   # Off the quarter-hours: the top of the hour is GitHub's busiest minute, and
   # the guard job below turns a fallback run into a no-op whenever the Worker
-  # already covered the slot.
+  # already covered the slot. Hourly, not every 15 min: with the Worker
+  # dispatching every slot, `7,22,37,52` made 27 empty guard-only runs a day
+  # (round-2 pipelines audit); one an hour still scans while the Worker is
+  # down, and the delivery canary and the watchdog report that outage.
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '7 * * * *'
   workflow_dispatch: {}
 
 # Never cancel: a cancelled run may already have alerted the public channel

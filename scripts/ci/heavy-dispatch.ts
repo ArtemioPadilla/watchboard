@@ -20,7 +20,8 @@
  *
  * Every heavy run spends the shared Claude Max quota (the weekly window hit
  * 98% on 2026-12-06), so the limits below are the budget, not tuning knobs:
- * at most one run per HIGH_MIN_INTERVAL_MIN, and MAX_DISPATCHES_PER_24H.
+ * at most one run per HIGH_MIN_INTERVAL_MIN, MAX_DISPATCHES_PER_WINDOW per
+ * WINDOW_HOURS, and MAX_DISPATCHES_PER_24H.
  * Owner decision HD (2026-12-09): 60 / 180 min and 10 a day, up from
  * 90 / 300 min and 6 — faster triage, paid for with up to ~4 more heavy runs
  * a day against the same Max window.
@@ -64,6 +65,15 @@ export const GUARD_MIN_INTERVAL_MIN = HIGH_MIN_INTERVAL_MIN;
 export const FALLBACK_MIN_INTERVAL_MIN = PENDING_MIN_INTERVAL_MIN;
 /** workflow_dispatch runs of hourly-scan.yml in the last 24 h above which nothing is dispatched. */
 export const MAX_DISPATCHES_PER_24H = 10;
+/**
+ * …and in any rolling WINDOW_HOURS, so the day's budget is not spent at
+ * night: on 2026-12-18/19 seven of the ten went out between 21:31 and 05:31
+ * UTC, and from 15:31 to 21:46 (the European and American afternoon) only
+ * the 18:26 schedule fallback ran while ≥ 0.85 candidates waited (round-2
+ * pipelines audit, N2). Three per six hours still allows the ten a day.
+ */
+export const MAX_DISPATCHES_PER_WINDOW = 3;
+export const WINDOW_HOURS = 6;
 /** Inputs the light scan passes as `reason`; hourly-scan.yml's guard treats anything else as manual. */
 export const DISPATCH_REASONS = ['high', 'pending'] as const;
 export type DispatchReason = (typeof DISPATCH_REASONS)[number];
@@ -93,7 +103,7 @@ export interface DispatchInput {
 
 export type DispatchDecision =
   | { dispatch: true; reason: DispatchReason; detail: string }
-  | { dispatch: false; reason: 'empty' | 'in-flight' | 'daily-cap' | 'min-interval'; detail: string };
+  | { dispatch: false; reason: 'empty' | 'in-flight' | 'daily-cap' | 'window-cap' | 'min-interval'; detail: string };
 
 const minutes = (ms: number) => Math.floor(ms / 60_000);
 
@@ -126,6 +136,11 @@ export function decideDispatch(input: DispatchInput): DispatchDecision {
   const dispatched = runs.filter((r) => r.event === 'workflow_dispatch' && (pastTime(r.created_at, now) ?? -Infinity) >= dayAgo).length;
   if (dispatched >= MAX_DISPATCHES_PER_24H) {
     return { dispatch: false, reason: 'daily-cap', detail: `${dispatched} dispatched runs in the last 24 h (cap ${MAX_DISPATCHES_PER_24H})` };
+  }
+  const windowAgo = now.getTime() - WINDOW_HOURS * 3600_000;
+  const inWindow = runs.filter((r) => r.event === 'workflow_dispatch' && (pastTime(r.created_at, now) ?? -Infinity) >= windowAgo).length;
+  if (inWindow >= MAX_DISPATCHES_PER_WINDOW) {
+    return { dispatch: false, reason: 'window-cap', detail: `${inWindow} dispatched runs in the last ${WINDOW_HOURS} h (cap ${MAX_DISPATCHES_PER_WINDOW}, ${MAX_DISPATCHES_PER_24H} a day)` };
   }
 
   const attempts = [

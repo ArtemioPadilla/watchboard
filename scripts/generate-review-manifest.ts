@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { hintsFor } from './lib/story-queue.js';
 import { loadQueue } from './story-queue.js';
+import { lastNightlyRun, nightlyRunsBySlug } from './lib/nightly-clock.js';
 
 const trackersDir = 'trackers';
 const slugs = (process.env.ELIGIBLE_SLUGS || '').split(/\s+/).filter(Boolean);
@@ -16,6 +17,7 @@ const todayStr = today.toISOString().slice(0, 10);
 // Stories the missing-story queue folded into a tracker (scripts/lib/story-queue.ts):
 // each reaches the tracker's next FOLD_HINT_RUNS nightly runs as a storyHints entry.
 const storyQueue = loadQueue();
+const nightlyRuns = nightlyRunsBySlug(path.join('public', '_metrics', 'runs'));
 
 for (const slug of slugs) {
   const dataDir = path.join(trackersDir, slug, 'data');
@@ -31,8 +33,12 @@ for (const slug of slugs) {
   if (fs.existsSync(logPath)) {
     try {
       const log = JSON.parse(fs.readFileSync(logPath, 'utf8'));
-      if (log.lastRun) {
-        const lastRun = new Date(log.lastRun);
+      // The last nightly, not the last heavy-scan update: the window is what
+      // the nightly has not reviewed yet (lastRun moves with every breaking
+      // update; scripts/lib/nightly-clock.ts).
+      const anchor = lastNightlyRun(log, nightlyRuns.get(slug));
+      if (anchor) {
+        const lastRun = new Date(anchor);
         daysSinceLastRun = Math.floor((today.getTime() - lastRun.getTime()) / 86400000);
       }
     } catch {

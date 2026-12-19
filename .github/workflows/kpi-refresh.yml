@@ -11,7 +11,7 @@ name: KPI Refresh
 # stalest (scripts/kpi-refresh-pick.ts), and lets nothing reach main that the
 # agent's report and its own tool calls do not back up
 # (scripts/kpi-refresh-check.ts). It never writes update-log.json, meta.json,
-# digests or events: `lastRun` drives the nightly's cadence, and
+# digests or events: `lastRun` and `lastNightlyRun` drive the cadences, and
 # `meta.lastUpdated` says when the tracker's story last moved.
 #
 # 08:29 UTC: its five-hour Claude Max window (08:29-13:29) closes before the
@@ -109,7 +109,7 @@ jobs:
           github_token: ${{ github.token }}
           allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          claude_args: "--max-turns 3 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
+          claude_args: "--max-turns 3 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
           prompt: 'Reply with exactly: ok'
 
       - name: Quota headroom

@@ -10,7 +10,9 @@
  *
  * Historical trackers are exempt: "Deaths at Tlatelolco, 1968" does not age.
  * Day-counter KPIs are exempt too: the page recomputes them at build time
- * (`deriveKpis` in day-count.ts), so their date is always today.
+ * (`deriveKpis` in day-count.ts), so their date is always today. So are
+ * `static` KPIs: the figure of a closed period ("ADIZ Incursions (2022)")
+ * has nothing newer to be checked against.
  *
  * Pure; the clock is passed in.
  */
@@ -23,7 +25,7 @@ export const KPI_STALE_DAYS = 30;
 
 const MS_PER_DAY = 86_400_000;
 
-type KpiDates = Pick<KpiItem, 'lastUpdated' | 'dayCounter'>;
+type KpiDates = Pick<KpiItem, 'lastUpdated' | 'dayCounter' | 'static'>;
 
 /**
  * Whole days between the KPI's `lastUpdated` and `now`, or `null` when the
@@ -40,14 +42,14 @@ export type Temporal = 'live' | 'historical';
 
 /** Is this KPI old enough that a reader must be told its date? */
 export function needsAsOf(kpi: KpiDates, now: Date, temporal: Temporal = 'live'): boolean {
-  if (temporal !== 'live' || kpi.dayCounter) return false;
+  if (temporal !== 'live' || kpi.dayCounter || kpi.static) return false;
   const age = kpiAgeDays(kpi, now);
   return age !== null && age > KPI_AS_OF_DAYS;
 }
 
 /** Is this live KPI past the point where the alarm reports it? */
 export function isStaleKpi(kpi: KpiDates, now: Date, temporal: Temporal = 'live'): boolean {
-  if (temporal !== 'live' || kpi.dayCounter) return false;
+  if (temporal !== 'live' || kpi.dayCounter || kpi.static) return false;
   const age = kpiAgeDays(kpi, now);
   // A live KPI nobody ever dated is not evidence of a current figure.
   return age === null || age > KPI_STALE_DAYS;

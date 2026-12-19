@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { frozenDayCountKpis } from './validate-tracker-data';
 
 const ROOT = resolve(__dirname, '..');
 const SCRIPT = join(ROOT, 'scripts/validate-tracker-data.ts');
@@ -89,8 +90,8 @@ describe('validate-tracker-data: duplicate event IDs', () => {
   }, 30_000);
 });
 
-const kpi = (id: string, value: string) => ({
-  id, label: `KPI ${id}`, value, color: 'red', source: 'Watchboard calculation', contested: false,
+const kpi = (id: string, value: string, extra: Record<string, unknown> = {}) => ({
+  id, label: `KPI ${id}`, value, color: 'red', source: 'Watchboard calculation', contested: false, ...extra,
 });
 
 describe('validate-tracker-data: duplicate KPI IDs', () => {
@@ -141,4 +142,23 @@ describe('validate-tracker-data: thumbnails that are not images', () => {
       expect.objectContaining({ tracker: 'demo', kind: 'thumbnail', count: 1, file: 'trackers/demo/data/timeline.json' }),
     ]);
   }, 30_000);
+});
+
+describe('validate-tracker-data: "Days since" KPIs without dayCounter', () => {
+  it('warns on stdout, exits 0, and is silent once the KPI counts itself', async () => {
+    write('kpis.json', [
+      kpi('mencho', '212', { label: 'Days Since El Mencho Killed' }),
+      kpi('ok', '657', { label: 'Days since Assad regime fell', dayCounter: { from: '2024-12-08', mode: 'daysSince' } }),
+      kpi('other', '5', { label: 'Days of fighting' }),
+    ]);
+    const r = await run(cwd);
+    expect(r.code).toBe(0);
+    const warnings = r.stdout.split('\n').filter((l) => l.startsWith('::warning'));
+    expect(warnings).toEqual([expect.stringContaining('DAY COUNTER: 1 "Days since" KPI(s) without dayCounter (mencho)')]);
+  }, 30_000);
+
+  it('frozenDayCountKpis reads labels only', () => {
+    expect(frozenDayCountKpis([{ id: 'a', label: 'Days Since Debut' }, { id: 'b', label: 'Day since x', dayCounter: { from: 'startDate' } }, { id: 'c', label: 'Since 2020' }, null])).toEqual(['a']);
+    expect(frozenDayCountKpis({})).toEqual([]);
+  });
 });

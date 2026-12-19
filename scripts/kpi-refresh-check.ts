@@ -43,7 +43,7 @@ import { KpiSchema } from '../src/lib/schemas';
 import { classifySource } from '../src/lib/source-tiers';
 import { parseLocated, spliceOrStringify, type JsonNode, type TextEdit } from './lib/json-splice';
 import { countToolCalls } from './nightly-run-report';
-import { MAX_RUNS, STATE_PATH, readState, type KpiRefreshState, type Plan } from './kpi-refresh-pick';
+import { MAX_RUNS, STATE_PATH, readState, type KpiRefreshState, type Plan, type TrackerAttempt } from './kpi-refresh-pick';
 
 // ── The agent's report (--json-schema in kpi-refresh.yml) ──
 
@@ -423,6 +423,68 @@ export interface TrackerOutcome {
 
 const count = (o: TrackerOutcome, what: KpiResult['outcome']) => o.results.filter((r) => r.outcome === what).length;
 
+/** Attempts in a row that found a KPI nowhere, from which it is listed as a candidate for `static: true`. */
+export const STATIC_CANDIDATE_STREAK = 2;
+
+/**
+ * The tracker's not-found streaks after this attempt: +1 for each KPI it
+ * reported not found, reset for each it found (or that was rejected),
+ * unchanged for KPIs it did not check. A state written before streaks
+ * existed counts its last `notFound` list as one attempt.
+ */
+export function nextNotFoundStreak(prev: TrackerAttempt | undefined, results: Pick<KpiResult, 'id' | 'outcome'>[]): Record<string, number> {
+  const out: Record<string, number> = prev?.notFoundStreak
+    ? { ...prev.notFoundStreak }
+    : Object.fromEntries((prev?.notFound ?? []).map((id) => [id, 1]));
+  for (const r of results) {
+    if (r.outcome === 'not_found') out[r.id] = (out[r.id] ?? 0) + 1;
+    else delete out[r.id];
+  }
+  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+export interface StaticCandidate {
+  slug: string;
+  id: string;
+  label: string;
+  streak: number;
+}
+
+/**
+ * KPIs not found STATIC_CANDIDATE_STREAK attempts in a row and not yet
+ * static: perhaps a fixed figure of a closed period that has nothing newer to
+ * verify. A person decides (`"static": true` in kpis.json); the label helps.
+ */
+export function staticCandidates(state: KpiRefreshState, readKpis: (slug: string) => unknown): StaticCandidate[] {
+  const out: StaticCandidate[] = [];
+  for (const [slug, a] of Object.entries(state.trackers)) {
+    const streaks = Object.entries(a.notFoundStreak ?? {}).filter(([, n]) => n >= STATIC_CANDIDATE_STREAK);
+    if (!streaks.length) continue;
+    const kpis = readKpis(slug);
+    const byId = new Map(Array.isArray(kpis) ? (kpis as Array<{ id?: unknown }>).filter((k) => k && typeof k.id === 'string').map((k) => [k.id as string, k as { label?: unknown; static?: unknown; dayCounter?: unknown }]) : []);
+    for (const [id, streak] of streaks) {
+      const k = byId.get(id);
+      if (!k || k.static === true || k.dayCounter) continue;
+      out.push({ slug, id, label: typeof k.label === 'string' ? k.label : '', streak });
+    }
+  }
+  return out.sort((a, b) => b.streak - a.streak || a.slug.localeCompare(b.slug) || a.id.localeCompare(b.id));
+}
+
+export function renderStaticCandidates(c: StaticCandidate[]): string {
+  if (!c.length) return '';
+  return [
+    `### Candidates for \`static: true\` (${c.length})`,
+    '',
+    `Not found ${STATIC_CANDIDATE_STREAK}+ attempts in a row. If the figure belongs to a closed period or is a historical fact, add \`"static": true\` to it in kpis.json: it then leaves the stale share and this rotation. Nothing is marked automatically.`,
+    '',
+    '| Tracker | KPI | Label | Not found in a row |',
+    '|---|---|---|---|',
+    ...c.map((x) => `| ${x.slug} | ${x.id} | ${x.label.replace(/\|/g, '\\|')} | ${x.streak} |`),
+    '',
+  ].join('\n') + '\n';
+}
+
 export function renderApplySummary(outcomes: TrackerOutcome[]): string {
   const lines = [
     '## KPI refresh — results',
@@ -503,6 +565,7 @@ function apply(args: { dir: string; planPath: string; statePath: string; filesOu
     // The agent ran: the tracker waits out the cooldown whatever it found.
     // Its effort decides how long (kpi-refresh-pick.ts trackerCooldownDays): a
     // session with fewer searches than KPIs is retried after two days.
+    const prevAttempt = state.trackers[t.slug];
     state.trackers[t.slug] = {
       lastAttempt: args.now.toISOString(),
       notFound: o.results.filter((x) => x.outcome === 'not_found').map((x) => x.id).sort(),
@@ -510,6 +573,7 @@ function apply(args: { dir: string; planPath: string; statePath: string; filesOu
       found: count(o, 'changed') + count(o, 'verified'),
       searches: o.searches,
       fetches: o.fetches,
+      notFoundStreak: nextNotFoundStreak(prevAttempt, o.results),
     };
   }
 
@@ -552,7 +616,10 @@ function apply(args: { dir: string; planPath: string; statePath: string; filesOu
   if (ran.length && ran.every((o) => o.reportError)) problems.push(`no agent returned a report (${ran[0].reportError})`);
   for (const o of outcomes) if (o.error) problems.push(`${o.slug}: ${o.error}`);
 
-  const text = renderApplySummary(outcomes);
+  const readKpis = (slug: string): unknown => {
+    try { return JSON.parse(readFileSync(kpiPath(slug), 'utf8')); } catch { return null; }
+  };
+  const text = renderApplySummary(outcomes) + renderStaticCandidates(staticCandidates(state, readKpis));
   console.log(text);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, text);
   const changed = sum((o) => count(o, 'changed'));

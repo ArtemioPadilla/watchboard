@@ -110,6 +110,7 @@ jobs:
     timeout-minutes: 150
     permissions:
       contents: write   # the commit and push at the end
+      actions: write    # "Trigger deploy" after a run that published trackers
     steps:
       # No token in .git/config while the agents run: "Commit and push" sets
       # the remote itself.
@@ -235,7 +236,7 @@ jobs:
           github_token: ${{ github.token }}
           allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          claude_args: "--max-turns 3 --dangerously-skip-permissions --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
+          claude_args: "--max-turns 3 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
           prompt: 'Reply with exactly: ok'
 
       # Fails closed: ≥ 70% of the Max window, the warning band without a
@@ -584,6 +585,25 @@ jobs:
             exit 1
           fi
           echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger deploy
+        # A push made with GITHUB_TOKEN starts no workflow and deploy.yml's
+        # push trigger ignores trackers/**, so the translations published at
+        # 21:54 waited for the next nightly or the 19:30 safety net
+        # (round-2 pipelines audit, N6). Only when trackers were published:
+        # a memory-only commit changes nothing on the site.
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PUBLISHED: ${{ steps.validate.outputs.published || '0' }}
+        run: |
+          if [ "$PUBLISHED" = "0" ]; then
+            echo "Nothing published to the site; no deploy"
+            exit 0
+          fi
+          gh workflow run deploy.yml --repo "$REPO" --ref main
+          echo "Dispatched deploy.yml on main for ${PUBLISHED} published tracker(s)"
 
       # A meta or kpis string rejected in two runs keeps that /{locale}/ hero
       # or KPI strip in English: rejected strings are retried first in every

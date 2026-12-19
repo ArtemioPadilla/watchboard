@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { buildCountryMatcher, countryTrackers, isClosedArc, type StateEntity } from './country-trackers';
 import {
   PULSE_COOLDOWN_DAYS,
+  PULSE_MISS_RETRIES,
+  missedTriggers,
+  titleWords,
   PULSE_DUE_SCORE,
   PULSE_SHRINK_SCORE,
   computeSignals,
@@ -150,9 +153,45 @@ describe('activity pulse decision', () => {
 
   it('a tracker visited within the cooldown is held, not pulled (its cadence shrinks instead)', () => {
     const trackers = TRACKERS.map((t) => (t.slug === 'israel' ? { ...t, lastRun: daysAgo(PULSE_COOLDOWN_DAYS - 1) } : t));
-    const { decision } = decide({ trackers });
+    // Its last run recorded the dissolution the others filed: the cooldown holds.
+    const own = ev('israel', '2026-12-16', 'Knesset dissolves itself, Israel heads to early elections');
+    const { signals, decision } = decide({ trackers, events: [...ISRAEL_NEWS, own] });
+    expect(signals.get('israel')!.triggers.recorded).toBeGreaterThan(0);
     expect(decision.due).toEqual([]);
     expect(decision.entries.find((x) => x.slug === 'israel')).toMatchObject({ action: 'held' });
+  });
+
+  it('a run that recorded none of the events pulling it does not hold the tracker (israel, 2026-12-19)', () => {
+    const trackers = TRACKERS.map((t) => (t.slug === 'israel' ? { ...t, lastRun: daysAgo(0.9) } : t));
+    // The manual run added two archaeology finds and nothing about the government.
+    const own = [ev('israel', '2026-12-16', 'Hasmonean coin hoard found near Modiin'), ev('israel', '2026-12-17', 'Byzantine oil lamp unearthed in Galilee')];
+    const { signals, decision } = decide({ trackers, events: [...ISRAEL_NEWS, ...own] });
+    expect(signals.get('israel')!.triggers).toEqual({ recorded: 0, total: 5 });
+    expect(decision.due).toEqual(['israel']);
+    expect(decision.entries.find((x) => x.slug === 'israel')!.reason).toMatch(/recorded none of the 5 event\(s\) naming it \(cooldown waived\)/);
+  });
+
+  it('the waiver is bounded: not for a run hours old, not once spent this cooldown window', () => {
+    const at = (d: number) => TRACKERS.map((t) => (t.slug === 'israel' ? { ...t, lastRun: daysAgo(d) } : t));
+    const w = (d: number, pulls: number) => {
+      const trackers = at(d);
+      const { signals } = decide({ trackers });
+      return decidePulse({ trackers, signals, scheduled: new Set(), now: NOW, recentPulls: new Map([['israel', pulls]]) });
+    };
+    expect(w(0.2, 0).due).toEqual([]);
+    expect(w(1, PULSE_MISS_RETRIES).due).toEqual(['israel']);
+    expect(w(1, PULSE_MISS_RETRIES + 1).due).toEqual([]);
+    expect(w(1, PULSE_MISS_RETRIES + 1).entries.find((x) => x.slug === 'israel')).toMatchObject({ action: 'held' });
+  });
+
+  it('a tracker with no event of another tracker naming it is never waived', () => {
+    expect(missedTriggers({ triggers: { recorded: 0, total: 0 } }, 3, 0)).toBe(false);
+    expect(missedTriggers({ triggers: { recorded: 1, total: 4 } }, 3, 0)).toBe(false);
+    expect(missedTriggers({ triggers: { recorded: 0, total: 4 } }, 3, 0)).toBe(true);
+  });
+
+  it('titleWords folds case, diacritics and plurals and drops short and stop words', () => {
+    expect([...titleWords('Israël’s Knesset votes on the new coalitions after talks')].sort()).toEqual(['coalition', 'israel', 'knesset', 'talk', 'vote']);
   });
 
   it('caps the pulls a night, strongest first; the rest are held', () => {

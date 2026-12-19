@@ -10,6 +10,7 @@ import {
   decideSize,
   trackerCooldownDays,
   underResearched,
+  kpisLastRunOf,
   UNDER_RESEARCHED_RETRY_DAYS,
   type Plan,
   DEFAULT_TRACKERS,
@@ -25,7 +26,7 @@ const kpi = (id: string, age: number | null, extra: Record<string, unknown> = {}
   ...(age === null ? {} : { lastUpdated: daysAgo(age).slice(0, 10) }), ...extra,
 });
 const tracker = (slug: string, kpis: unknown[], over: Partial<TrackerInput> = {}): TrackerInput => ({
-  slug, config: { status: 'active', temporal: 'live' }, kpis, lastRun: daysAgo(3), ...over,
+  slug, config: { status: 'active', temporal: 'live' }, kpis, kpisLastRun: daysAgo(3), ...over,
 });
 
 describe('planRefresh', () => {
@@ -57,14 +58,35 @@ describe('planRefresh', () => {
     expect(plan.trackers[0].oldestAgeDays).toBeNull();
   });
 
-  it('skips trackers the nightly (or a heavy scan) updated in the last 24 h', () => {
+  it('skips trackers whose KPIs a run changed in the last 24 h', () => {
     const plan = planRefresh([
-      tracker('nightly-yesterday', [kpi('a', 300)], { lastRun: new Date(NOW.getTime() - 18 * 3_600_000).toISOString() }),
-      tracker('nightly-two-days', [kpi('a', 100)], { lastRun: new Date(NOW.getTime() - 25 * 3_600_000).toISOString() }),
-      tracker('never-run', [kpi('a', 90)], { lastRun: null }),
+      tracker('nightly-yesterday', [kpi('a', 300)], { kpisLastRun: new Date(NOW.getTime() - 18 * 3_600_000).toISOString() }),
+      tracker('nightly-two-days', [kpi('a', 100)], { kpisLastRun: new Date(NOW.getTime() - 25 * 3_600_000).toISOString() }),
+      tracker('never-run', [kpi('a', 90)], { kpisLastRun: null }),
     ], emptyState(), NOW, { count: 5 });
     expect(plan.trackers.map((t) => t.slug)).toEqual(['nightly-two-days', 'never-run']);
     expect(plan.skipped.recentlyUpdated).toEqual(['nightly-yesterday']);
+  });
+
+  it('reads the KPI recency from sections.kpis.lastRun, not the tracker lastRun the heavy scan stamps', () => {
+    const recent = new Date(NOW.getTime() - 2 * 3_600_000).toISOString();
+    // iran-conflict on 2026-12-19: a heavy-scan update 2 h ago (lastRun), KPIs last changed weeks ago.
+    expect(kpisLastRunOf({ lastRun: recent, sections: { timeline: { lastRun: recent, status: 'updated' }, kpis: { lastRun: daysAgo(40), status: 'updated' } } })).toBe(daysAgo(40));
+    expect(kpisLastRunOf({ lastRun: recent, sections: {} })).toBeNull();
+    expect(kpisLastRunOf({ lastRun: recent })).toBeNull();
+    expect(kpisLastRunOf({ sections: { kpis: 'updated' } })).toBeNull();
+    expect(kpisLastRunOf({ sections: { kpis: { lastRun: 'yesterday' } } })).toBeNull();
+    expect(kpisLastRunOf(null)).toBeNull();
+    const plan = planRefresh([tracker('busy', [kpi('a', 40)], { kpisLastRun: kpisLastRunOf({ lastRun: recent, sections: {} }) })], emptyState(), NOW, { count: 1 });
+    expect(plan.trackers.map((t) => t.slug)).toEqual(['busy']);
+  });
+
+  it('never picks a static KPI (a closed period\'s figure), not even on a manual run', () => {
+    const t = tracker('taiwan-conflict', [kpi('adiz-incursions-2022', 300, { static: true }), kpi('pla-sorties', 40)]);
+    const plan = planRefresh([t], emptyState(), NOW, { count: 1 });
+    expect(plan.trackers[0].kpis.map((k) => k.id)).toEqual(['pla-sorties']);
+    expect(planRefresh([tracker('only-static', [kpi('a', 300, { static: true })])], emptyState(), NOW, { count: 1 }).trackers).toEqual([]);
+    expect(planRefresh([t], emptyState(), NOW, { count: 1, only: 'taiwan-conflict' }).trackers[0].kpis.map((k) => k.id)).toEqual(['pla-sorties']);
   });
 
   it('excludes drafts, archived, historical and frozen trackers', () => {
@@ -114,7 +136,7 @@ describe('planRefresh', () => {
   it('a manual run on one tracker ignores the skips and checks its oldest KPIs even if none is stale', () => {
     const inputs = [
       tracker('other', [kpi('a', 300)]),
-      tracker('wanted', [kpi('a', 3), kpi('b', 10)], { lastRun: new Date(NOW.getTime() - 3_600_000).toISOString() }),
+      tracker('wanted', [kpi('a', 3), kpi('b', 10)], { kpisLastRun: new Date(NOW.getTime() - 3_600_000).toISOString() }),
     ];
     const state = { ...emptyState(), trackers: { wanted: { lastAttempt: daysAgo(1), notFound: [] } } };
     const plan = planRefresh(inputs, state, NOW, { count: 8, only: 'wanted' });
@@ -265,7 +287,7 @@ describe('KPIs contradicted by the tracker\'s own events (check-kpi-contradictio
   });
 
   it('still respects the 24 h skip for a recently updated tracker', () => {
-    const plan = planRefresh([tracker('wrong', [kpi('rate', 1)], { lastRun: daysAgo(0.5) })], emptyState(), NOW, { count: 1, contradicted });
+    const plan = planRefresh([tracker('wrong', [kpi('rate', 1)], { kpisLastRun: daysAgo(0.5) })], emptyState(), NOW, { count: 1, contradicted });
     expect(plan.trackers).toEqual([]);
     expect(plan.skipped.recentlyUpdated).toEqual(['wrong']);
   });

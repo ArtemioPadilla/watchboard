@@ -32,6 +32,7 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { lastNightlyRun, nightlyRunsBySlug } from './lib/nightly-clock.js';
 import {
   BOARD_MARKER, BOARD_TITLE, applyBoardChecks, buildRouteContext, draftBudget, draftCandidates,
   emptyState, importMigration, ingest, isShock, parseBoardChecks, parsePerWeek, proposalsFromScout,
@@ -61,6 +62,7 @@ export function loadTrackers(root = ROOT): { trackers: TrackerInfo[]; lastRuns: 
   const dir = join(root, 'trackers');
   const trackers: TrackerInfo[] = [];
   const lastRuns: Record<string, string | undefined> = {};
+  const nightlyRuns = nightlyRunsBySlug(join(root, 'public', '_metrics', 'runs'));
   for (const slug of readdirSync(dir)) {
     const c = readJson<Record<string, any> | null>(join(dir, slug, 'tracker.json'), null);
     if (!c) continue;
@@ -69,7 +71,10 @@ export function loadTrackers(root = ROOT): { trackers: TrackerInfo[]; lastRuns: 
       temporal: c.temporal, endDate: c.endDate, tags: Array.isArray(c.tags) ? c.tags : [],
       searchContext: c.ai?.searchContext,
     });
-    lastRuns[slug] = readJson<{ lastRun?: string }>(join(dir, slug, 'data', 'update-log.json'), {}).lastRun;
+    // Fold hints reach the nightly's prompt only (generate-review-manifest),
+    // so a run counts when the nightly ran (scripts/lib/nightly-clock.ts).
+    const log = readJson<{ lastRun?: string; lastNightlyRun?: string }>(join(dir, slug, 'data', 'update-log.json'), {});
+    lastRuns[slug] = lastNightlyRun(log, nightlyRuns.get(slug));
   }
   return { trackers, lastRuns };
 }
