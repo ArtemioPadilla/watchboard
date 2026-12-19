@@ -35,10 +35,34 @@
  *   nl-pending:<sha256(token)>         { email, locale, topics, … } ≤ 48 h
  *   nl-cooldown:<sha256(email)>        "1", 1 h — one confirmation per hour
  *   nl-confirmations:<YYYY-MM-DD>      daily count, under Resend's 100/day
+ *   nl-addr-day:<sha256(email)>:<day>  confirmations sent to one address
+ *                                      that day (≤ ADDRESS_DAILY_CAP), 2 days
+ *
+ * Abuse limits on POST /newsletter/subscribe (security audit 2026-12-19,
+ * step 12a), besides the honeypot and the global daily cap:
+ *   - NEWSLETTER_IP_LIMIT requests per client per hour (lib/rate-limit.ts,
+ *     counted in the edge cache, not KV) → 429;
+ *   - one confirmation per address per hour and ADDRESS_DAILY_CAP per day,
+ *     answered with the same 202 so the reply does not reveal whether an
+ *     address is pending;
+ *   - a SUBSCRIBE_BODY_MAX_BYTES body.
+ * No CAPTCHA: Turnstile is free but needs a site key and a secret the owner
+ * has to create, plus a widget and CSP change on the site; with double
+ * opt-in, these caps bound the worst case at ADDRESS_DAILY_CAP unwanted
+ * confirmation emails per victim per day and DAILY_CONFIRMATION_CAP in all.
  */
 
 import type { Env } from '../index';
 import { resendClient, resolveByName, ResendError, type FetchLike } from '../lib/resend';
+import {
+  NEWSLETTER_IP_LIMIT,
+  clientId,
+  hitRateLimit,
+  payloadTooLarge,
+  readBodyCapped,
+  tooManyRequests,
+  type CounterStore,
+} from '../lib/rate-limit';
 import {
   DAILY_CONFIRMATION_CAP,
   DEFAULT_NEWSLETTER_FROM,
@@ -61,6 +85,11 @@ const KV_PREFIX = 'newsletter:';
 export const PENDING_PREFIX = 'nl-pending:';
 export const COOLDOWN_PREFIX = 'nl-cooldown:';
 export const DAILY_COUNT_PREFIX = 'nl-confirmations:';
+export const ADDRESS_DAY_PREFIX = 'nl-addr-day:';
+/** Confirmation emails one address can receive in a UTC day. */
+export const ADDRESS_DAILY_CAP = 3;
+/** The sign-up body is an address, a locale, a few topics and two flags. */
+export const SUBSCRIBE_BODY_MAX_BYTES = 2048;
 const SITE = 'https://watchboard.dev';
 
 /** Where readers can follow Watchboard besides the newsletter. */
@@ -91,6 +120,8 @@ export interface NewsletterDeps {
   now: () => number;
   /** 32 random bytes, base64url. Injectable for tests. */
   randomToken: () => string;
+  /** Per-client counters for NEWSLETTER_IP_LIMIT; absent = no per-client limit. */
+  limiter?: CounterStore;
 }
 
 function defaultRandomToken(): string {
@@ -151,8 +182,19 @@ const ACCEPTED = { ok: true, status: 'confirmation_sent' } as const;
 async function subscribe(request: Request, env: Env, deps: NewsletterDeps): Promise<Response> {
   if (!isNewsletterConfigured(env)) return notConfigured();
 
-  const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
-  if (!body || typeof body !== 'object') {
+  if (deps.limiter) {
+    const rl = await hitRateLimit(deps.limiter, NEWSLETTER_IP_LIMIT, await clientId(request), deps.now());
+    if (!rl.ok) return tooManyRequests(rl.retryAfter);
+  }
+  const text = await readBodyCapped(request, SUBSCRIBE_BODY_MAX_BYTES);
+  if (text === null) return payloadTooLarge(SUBSCRIBE_BODY_MAX_BYTES);
+  let body: Record<string, unknown> | null = null;
+  try {
+    body = JSON.parse(text) as Record<string, unknown> | null;
+  } catch {
+    body = null;
+  }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return Response.json({ error: 'invalid_body' }, { status: 400 });
   }
   // Honeypot: a field people never see. Bots fill it; pretend success.
@@ -174,13 +216,19 @@ async function subscribe(request: Request, env: Env, deps: NewsletterDeps): Prom
   }
 
   const kv = env.PUSH_SUBSCRIPTIONS;
-  const cooldownKey = `${COOLDOWN_PREFIX}${await sha256(email)}`;
+  const emailHash = await sha256(email);
+  const cooldownKey = `${COOLDOWN_PREFIX}${emailHash}`;
   if (await kv.get(cooldownKey)) {
     return Response.json(ACCEPTED, { status: 202 });
   }
 
   const nowMs = deps.now();
   const day = new Date(nowMs).toISOString().slice(0, 10);
+  const addressDayKey = `${ADDRESS_DAY_PREFIX}${emailHash}:${day}`;
+  const sentToAddress = Number((await kv.get(addressDayKey)) ?? 0) || 0;
+  if (sentToAddress >= ADDRESS_DAILY_CAP) {
+    return Response.json(ACCEPTED, { status: 202 });
+  }
   const countKey = `${DAILY_COUNT_PREFIX}${day}`;
   const sentToday = Number((await kv.get(countKey)) ?? 0) || 0;
   if (sentToday >= DAILY_CONFIRMATION_CAP) {
@@ -230,6 +278,7 @@ async function subscribe(request: Request, env: Env, deps: NewsletterDeps): Prom
   }
 
   await kv.put(cooldownKey, '1', { expirationTtl: RESEND_COOLDOWN_SECONDS });
+  await kv.put(addressDayKey, String(sentToAddress + 1), { expirationTtl: 2 * 86400 });
   await kv.put(countKey, String(sentToday + 1), { expirationTtl: 2 * 86400 });
   return Response.json(ACCEPTED, { status: 202 });
 }

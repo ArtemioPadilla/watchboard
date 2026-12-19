@@ -92,7 +92,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          show_full_output: true
+          show_full_output: false
           # 5 turns was not enough to run the web searches and emit the JSON
           # array, so every run died on "Reached maximum number of turns".
           # In line with the other research-style jobs in this repo (triage 20,

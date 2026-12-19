@@ -8,6 +8,7 @@ import type { Locale, TranslationKey } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
 import IslandErrorBoundary from './shared/IslandErrorBoundary';
 import { IslandErrorFallback } from './shared/IslandErrorFallback';
+import { isFramed } from '../../lib/frame-guard';
 import {
   patchQueueFile, validateGithubToken, isEditableQueueDate, type QueueAction,
 } from '../../lib/social-queue-patch';
@@ -354,6 +355,11 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
   // A token is only "AUTHENTICATED" once GitHub confirms it is fine-grained
   // and can write this repository (SC-02); a stored one is re-checked.
   useEffect(() => {
+    // Never hand a stored token to a page someone else framed (clickjacking).
+    if (isFramed()) {
+      setTokenError('This page cannot be used inside a frame. Open it directly.');
+      return;
+    }
     let stored: string | null = null;
     try {
       stored = sessionStorage.getItem('wb_gh_token');
@@ -525,6 +531,10 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
   const handleTokenSubmit = useCallback(async () => {
     const token = tokenDraft.trim();
     if (!token) return;
+    if (isFramed()) {
+      setTokenError('This page cannot be used inside a frame. Open it directly.');
+      return;
+    }
     setTokenChecking(true);
     setTokenError(null);
     try {
