@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { buildPrompt, checkEventLink, eventPageUrl, formatArcs, type TrackerContext } from '../scripts/generate-social-queue';
+import { buildPrompt, checkEventLink, countXEligible, eventPageUrl, formatArcs, X_TYPES, type TrackerContext } from '../scripts/generate-social-queue';
 import type { Arc } from '../src/lib/ontology/arcs';
 import type { BudgetData, SocialConfig } from '../scripts/social-types';
 
@@ -165,5 +165,36 @@ describe('social queue prompt: story arcs (ON-12)', () => {
     expect(prompt).toContain('Active story arcs:\nArc 1, Dec 11 to Dec 12:');
     // A tracker without an arc gets no empty heading.
     expect(prompt.split('Active story arcs:').length).toBe(2);
+  });
+});
+
+// 2026-12-19 audit: "breaking" posts about week-old events, and X starving
+// because the queue became all breaking (X never posts breaking).
+describe('social queue prompt: freshness and the mix X can post', () => {
+  const prompt = buildPrompt([ctx('haiti-crisis', 'Forces retook the base.')], budget, [], config, '2026-12-19');
+
+  it('limits breaking to the last 24 hours, by the event link\'s date', () => {
+    expect(prompt).toMatch(/"breaking" is only for an event that happened less than 24 hours before 2026-12-19's first slot/);
+    expect(prompt).toContain("its event link's date must be 2026-12-19 or the day before");
+  });
+
+  it('asks for at least three English entries of the types X posts', () => {
+    expect(prompt).toMatch(/at least 3 English entries of type digest, data_viz, contested, cross_tracker/);
+    expect(X_TYPES).not.toContain('breaking');
+  });
+
+  it('forbids pipeline wording', () => {
+    expect(prompt).toMatch(/no "according to an event logged on…", "Watchboard lists…"/);
+  });
+
+  it('counts the open English entries X could take (queue-2026-12-18.json had none)', () => {
+    // Types and statuses of queue-2026-12-18.json: five English and two Spanish breaking posts.
+    const q = [...Array(5).fill({ type: 'breaking', lang: 'en', status: 'posted' }), ...Array(2).fill({ type: 'breaking', lang: 'es', status: 'posted' })];
+    expect(countXEligible(q)).toBe(0);
+    expect(countXEligible([
+      { type: 'digest', lang: 'en', status: 'auto_approved' }, { type: 'contested', lang: 'en', status: 'posted' },
+      { type: 'digest', lang: 'es', status: 'auto_approved' }, { type: 'breaking', lang: 'en', status: 'auto_approved' },
+      { type: 'cross_tracker', lang: 'en', status: 'dropped' },
+    ] as never)).toBe(2);
   });
 });

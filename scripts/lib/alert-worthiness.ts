@@ -71,7 +71,39 @@ const EVENT_WORDS = new Set([
   'asesinada', 'asesinados', 'asesinadas', 'asesinan', 'sismo', 'terremoto', 'detienen', 'detenido', 'detenida', 'detenidos', 'detenidas', 'capturan',
   'capturado', 'capturada', 'arrestan', 'arrestado', 'renuncia', 'renuncio', 'destituye', 'destituido',
   'destituida', 'heridos', 'herido', 'heridas', 'balacera', 'derriban', 'derribado', 'bombardea', 'bombardean', 'incendio', 'explosion',
-  'explota',
+  'explota', 'incendiado', 'incendiada', 'incendian',
+]);
+
+/**
+ * "Fire" as a verb of a weapon or a blaze: "North Korea fires ballistic
+ * missiles", "Iran says oil tankers on fire", "gunmen opened fire" — all
+ * withheld by this gate on 2026-12-16/17 for want of an event word. Not when
+ * a neighbour makes it something else: "cease-fire" (tokenised as two
+ * words), "under fire" (criticism), "hold fire", "fires back" (a reaction),
+ * "fire chief", "fire sale". "Ceasefire" and "wildfire" are other tokens.
+ */
+const FIRE_WORDS = new Set(['fire', 'fires', 'fired', 'firing']);
+const FIRE_NOT_AFTER = new Set(['under', 'cease', 'ceased', 'hold', 'holds', 'holding', 'held', 'hostile']);
+const FIRE_NOT_BEFORE = new Set(['back', 'sale', 'sales', 'chief', 'chiefs', 'department', 'brigade', 'station', 'alarm', 'alarms',
+  'safety', 'season', 'crew', 'crews', 'service', 'services', 'drill', 'exit', 'escape', 'insurance', 'risk', 'hazard', 'ban']);
+
+/**
+ * Launch verbs report an event only with a weapon or an assault in the same
+ * headline: "launches ballistic missiles", "launched a drone attack" are
+ * events; "launches probe", "launched a new framework" are not. Spanish
+ * "dispara" / "lanza" are the same ("la inflación se dispara" is not news of
+ * a shot).
+ */
+const LAUNCH_WORDS = new Set([
+  'launch', 'launches', 'launched', 'launching',
+  'dispara', 'disparan', 'disparo', 'dispararon', 'lanza', 'lanzan', 'lanzo', 'lanzaron',
+]);
+const WEAPON_WORDS = new Set([
+  'missile', 'missiles', 'rocket', 'rockets', 'drone', 'drones', 'strike', 'strikes', 'airstrike', 'airstrikes',
+  'attack', 'attacks', 'offensive', 'raid', 'raids', 'assault', 'invasion', 'torpedo', 'torpedoes', 'warhead',
+  'warheads', 'icbm', 'projectile', 'projectiles', 'barrage', 'salvo', 'shells', 'artillery', 'bombs',
+  'misil', 'misiles', 'cohete', 'cohetes', 'dron', 'drones', 'ataque', 'ataques', 'ofensiva', 'bombardeo',
+  'bombardeos', 'proyectil', 'proyectiles', 'balas',
 ]);
 
 /** Meetings, diplomacy, plans and business: words of a story in which nothing has happened yet. */
@@ -189,8 +221,14 @@ export function worthinessSignals(
   const statementWords: string[] = [];
   const reactionLead: string[] = [];
   let firstEvent = -1;
+  const armed = toks.some((w) => WEAPON_WORDS.has(w) && !identity.has(w));
+  const isEventWord = (w: string, i: number): boolean => {
+    if (EVENT_WORDS.has(w)) return true;
+    if (FIRE_WORDS.has(w)) return !FIRE_NOT_AFTER.has(toks[i - 1] ?? '') && !FIRE_NOT_BEFORE.has(toks[i + 1] ?? '');
+    return LAUNCH_WORDS.has(w) && armed;
+  };
   toks.forEach((w, i) => {
-    if (EVENT_WORDS.has(w) && !identity.has(w)) {
+    if (isEventWord(w, i) && !identity.has(w)) {
       if (!eventWords.includes(w)) eventWords.push(w);
       if (firstEvent < 0) firstEvent = i;
     }

@@ -4,7 +4,7 @@ import {
   hourlyUpdatesFor, selectUpdates, visibleLength, formatUpdateMessage, sendUpdate, runChannelUpdates, updateKey,
   tidySummary, eventForUpdate, eventUrl, eventPageDate, sourceTier, bestTier, relevantKpis, topicWords, displayName,
   updatePriority, recentlyPosted, asOfLabel, contentWords, formatUpdateMessageEs, spanishKpis,
-  alertForUpdate, editUpdate, LINK_EDIT_WINDOW_MINUTES, ALERT_REPLY_WINDOW_HOURS, type AlertLike,
+  alertForUpdate, editUpdate, clipAtSpace, valueIsLanguageNeutral, displayNameEs, LINK_EDIT_WINDOW_MINUTES, ALERT_REPLY_WINDOW_HOURS, type AlertLike,
   CAPTION_LIMIT, MAX_PER_RUN, DAILY_CAP, type TrackerLike, type SentLog, type HourlyUpdate, type EventLike, type KpiLike,
 } from './telegram-updates';
 
@@ -169,7 +169,9 @@ describe('post content on real-shape data', () => {
     expect(m.split('\n')[0]).toBe('🏛️ <b>Nigeria</b> · tracker update');
     expect(m).not.toContain('History Tracker');
     expect(m).not.toMatch(/Population|Nominal GDP|Inflation/);
-    expect(m).toContain('Conflict Fatalities (2025 est.): 10,600+, as of Jul 11');
+    // The conflict KPI is about the story but was last verified on Jul 11:
+    // five months old under a Dec 14 story, so it is left out (2026-12 audit).
+    expect(m).not.toContain('Conflict Fatalities');
     expect(m).toContain('Source: South China Morning Post (AFP) · tier 2, major outlet');
     expect(m).toContain("Marked unverified: below Watchboard's sourcing bar so far.");
     expect(m).toContain('href="https://watchboard.dev/nigeria/events/2026-12-14-nigeria-deadliest-conflict-country-after-ukraine-dec-2026/?utm_source=telegram&utm_medium=channel&utm_campaign=tracker_update"');
@@ -216,6 +218,30 @@ describe('eventForUpdate', () => {
     });
   });
 
+  it('with several recorded ids, takes the event the summary is about, not the first (Yemen, 2026-12-18)', () => {
+    // Real digest: the Bedouin tents note recorded the Saudi interception
+    // first, and the Spanish channel (messages 20 and 24) linked that one.
+    const yemen: TrackerLike = {
+      slug: 'yemen-conflict', name: 'Yemen Conflict Tracker', shortName: 'Yemen', digests: [], kpis: [],
+      events: [
+        { id: 'saudi-intercepts-houthi-cruise-missile-riyadh-dec-16', year: 'Dec 16, 2026', partitionDate: '2026-12-16', title: 'Saudi Arabia intercepts Houthi cruise missile fired toward Riyadh' },
+        { id: 'houthi-media-bedouin-tents-attack-13-killed-dec-16', year: 'Dec 16, 2026', partitionDate: '2026-12-16', title: 'Houthi media says 13 killed in attack on Bedouin tents; Reuters notes report unconfirmed' },
+        { id: 'houthi-attack-saudi-power-plant-outage-dec-17', year: 'Dec 17, 2026', partitionDate: '2026-12-17', title: 'Houthi attack on Saudi power plant causes limited outage, Al Jazeera reports' },
+      ],
+    };
+    const upd: HourlyUpdate = {
+      key: 'k', tracker: 'yemen-conflict', generatedAt: '2026-12-18T02:46:09.027Z', date: '2026-12-18',
+      summary: 'Houthi media said 13 people were killed in an attack on Bedouin tents in Yemen on 16 December 2026; Reuters said the report was unconfirmed.',
+      eventIds: ['saudi-intercepts-houthi-cruise-missile-riyadh-dec-16', 'houthi-media-bedouin-tents-attack-13-killed-dec-16'],
+    };
+    expect(eventForUpdate(upd, yemen)).toMatchObject({ how: 'recorded', event: { id: 'houthi-media-bedouin-tents-attack-13-killed-dec-16' } });
+    expect(formatUpdateMessage(upd, yemen, { now: new Date('2026-12-18T03:00:00Z') })).toContain('/yemen-conflict/events/2026-12-16-houthi-media-bedouin-tents-attack-13-killed-dec-16/');
+    // Neither recorded event is what the text says: the tracker, not a guess.
+    expect(eventForUpdate({ ...upd, summary: 'Fighting continued around Marib overnight, local officials said.' }, yemen)).toBeNull();
+    // One recorded id is still taken as recorded, whatever the wording.
+    expect(eventForUpdate({ ...upd, eventIds: [upd.eventIds![0]] }, yemen)).toMatchObject({ event: { id: 'saudi-intercepts-houthi-cruise-missile-riyadh-dec-16' } });
+  });
+
   it('ignores a recorded id that is not filed near the digest date (renamed or old event)', () => {
     const t = { ...ngTracker(), events: [...ngTracker().events!, { id: 'old', partitionDate: '2026-10-01', title: 'x' }] };
     // Falls through to title matching, which finds the real one.
@@ -254,12 +280,21 @@ describe('event pages and tiers', () => {
 });
 
 describe('relevantKpis', () => {
-  const t = ngTracker();
+  // The real Nigeria KPIs, re-verified this month, for the matching rules.
+  const fresh = (d: string) => NG_KPIS.map((k) => ({ ...k, lastUpdated: d }));
+  const t = { ...ngTracker(), kpis: fresh('2026-12-01') };
+
+  it('leaves out KPIs last verified more than 30 days ago, or never dated', () => {
+    expect(relevantKpis(NG_SUMMARY, ngTracker(), NG_NOW)).toEqual([]);
+    expect(relevantKpis(NG_SUMMARY, { ...t, kpis: fresh('2026-11-13') }, NG_NOW)).toEqual([]);
+    expect(relevantKpis(NG_SUMMARY, { ...t, kpis: fresh('2026-11-15') }, NG_NOW).map((k) => k.id)).toEqual(['kpi-conflict']);
+    expect(relevantKpis(NG_SUMMARY, { ...t, kpis: NG_KPIS.map(({ lastUpdated: _drop, ...k }) => k) }, NG_NOW)).toEqual([]);
+  });
 
   it('keeps KPIs the update is about and those that moved this week, at most two', () => {
     expect(relevantKpis(NG_SUMMARY, t, NG_NOW).map((k) => k.id)).toEqual(['kpi-conflict']);
     expect(relevantKpis('Nigeria inflation eased in November, the statistics bureau said.', t, NG_NOW).map((k) => k.id)).toEqual(['kpi-inflation']);
-    const moved = { ...t, kpis: [...NG_KPIS, { id: 'kpi-naira', label: 'Naira/USD', value: '₦1,380', lastUpdated: '2026-12-12', deltaDetail: { value: 12, direction: 'up' } }] };
+    const moved = { ...t, kpis: [...t.kpis, { id: 'kpi-naira', label: 'Naira/USD', value: '₦1,380', lastUpdated: '2026-12-12', deltaDetail: { value: 12, direction: 'up' } }] };
     expect(relevantKpis(NG_SUMMARY, moved, NG_NOW).map((k) => k.id)).toEqual(['kpi-conflict', 'kpi-naira']);
     expect(relevantKpis('Lagos traffic changes announced.', t, NG_NOW)).toEqual([]);
   });
@@ -273,7 +308,7 @@ describe('relevantKpis', () => {
   });
 
   it('a shared figure is enough', () => {
-    const k = { ...t, kpis: [{ id: 'cases', label: 'Confirmed cases', value: '13,000' }] };
+    const k = { ...t, kpis: [{ id: 'cases', label: 'Confirmed cases', value: '13,000', lastUpdated: '2026-12-13' }] };
     expect(relevantKpis('Cases passed 13,000 on Friday.', k, NG_NOW).map((x) => x.id)).toEqual(['cases']);
   });
 
@@ -424,6 +459,33 @@ describe('runChannelUpdates', () => {
     expect(h.f.calls).toHaveLength(2);
   });
 
+  it('posts the same story once across trackers, in one run and in the next (ukraine / ukraine-war, 2026-12-18)', async () => {
+    // Real digests: both trackers wrote the same summary 13 s apart.
+    const ZEL = "Ukrainian President Zelensky called Trump's remark that Ukraine does not want a peace deal 'nonsense', BBC reported on 17 December 2026.";
+    const bbc = 'https://www.bbc.com/news/articles/c0zelensky';
+    const ev = (id: string) => ({ id, year: 'Dec 17, 2026', partitionDate: '2026-12-08', title: 'Zelensky calls Trump claim that Ukraine does not want a peace deal nonsense', sources: [{ name: 'BBC', url: bbc, tier: 2 }] });
+    const ua = tracker('ukraine', [{ ...breaking('2026-12-08T18:00:30Z', ZEL), eventIds: ['zelensky-calls-trump-no-peace-deal-claim-nonsense'] }], { events: [ev('zelensky-calls-trump-no-peace-deal-claim-nonsense')] });
+    const uw = tracker('ukraine-war', [{ ...breaking('2026-12-08T18:00:39Z', ZEL), eventIds: ['zelensky-rejects-trump-no-peace-deal-claim-dec-2026'] }], { events: [ev('zelensky-rejects-trump-no-peace-deal-claim-dec-2026')] });
+    const h = harness([ua, uw], [ok(31), ok(32)]);
+    expect(await h.run()).toBe(0);
+    expect(h.f.calls).toHaveLength(1);
+    expect(h.log.entries.map((e) => e.status).sort()).toEqual(['duplicate', 'sent']);
+    expect(h.log.entries.find((e) => e.status === 'duplicate')!.reason).toMatch(/^same story as hourly::/);
+
+    // Next run: the sibling's later copy (another source URL, same words) is not posted either.
+    const later = tracker('ukraine-war', [{ ...breaking('2026-12-08T18:20:00Z', ZEL) }]);
+    const h2 = harness([later], [ok(33)], h.log);
+    expect(await h2.run()).toBe(0);
+    expect(h2.f.calls).toHaveLength(0);
+    expect(h2.log.entries.at(-1)).toMatchObject({ status: 'duplicate' });
+
+    // A different story of the sibling tracker still goes out.
+    const other = tracker('ukraine-war', [{ ...breaking('2026-12-08T18:20:00Z', 'Ukraine reportedly struck the Ilsky oil refinery in southern Russia overnight, The Kyiv Independent reported.') }]);
+    const h3 = harness([other], [ok(34)], h.log);
+    expect(await h3.run()).toBe(0);
+    expect(h3.f.calls).toHaveLength(1);
+  });
+
   it('a rejected post is recorded, alerted privately, fails the run and is not retried', async () => {
     const h = harness([tracker('a', [breaking('2026-12-08T18:00:00Z')])], [{ status: 400, body: {} }, { status: 400, body: {} }]);
     expect(await h.run()).toBe(1);
@@ -521,7 +583,8 @@ describe('Spanish channel: tracker updates', () => {
     const t = tracker('iran-conflict', [], { shortName: 'Iran', kpis: [] });
     const [u] = hourlyUpdatesFor(tracker('iran-conflict', [withEs('2026-12-08T17:56:39Z', 'Iran fires missiles at a US base in Qatar', ES)]), NOW);
     const html = formatUpdateMessageEs(u, t, { now: NOW });
-    expect(html.split('\n')[0]).toBe('⚔️ <b>Iran</b> · actualización del tracker');
+    // The Spanish name, not the English short name (2026-12 audit: "Yemen Conflict" over Spanish text).
+    expect(html.split('\n')[0]).toBe('⚔️ <b>Conflicto con Irán</b> · actualización del tracker');
     expect(html).toContain(ES);
     expect(html).toContain('href="https://watchboard.dev/es/iran-conflict/?utm_source=telegram_es&utm_medium=channel&utm_campaign=tracker_update"');
     expect(html).toContain(disclosureLine({ format: 'html', locale: 'es' }));
@@ -549,6 +612,40 @@ describe('Spanish channel: tracker updates', () => {
     expect(withServed).toContain('Muertos: 1,200, al 8 dic');
     const without = formatUpdateMessageEs(u, tracker('iran-conflict', [], { kpis: en }), { now: NOW });
     expect(without).not.toMatch(/Killed|Muertos/);
+  });
+
+  it('cuts KPI labels at a space, never mid-word or at the "EE." of "EE. UU." (2026-12 audit)', () => {
+    const label = 'Muertes acumuladas por ataques en territorio de EE. UU. y aliados';
+    expect(clipAtSpace(label, 48)).toBe('Muertes acumuladas por ataques en territorio…');
+    expect(clipAtSpace('Personas desplazadas internamente', 21)).toBe('Personas desplazadas…');
+    expect(clipAtSpace('Ataques en EE. UU. y Canadá', 48)).toBe('Ataques en EE. UU. y Canadá');
+    for (const n of [10, 15, 22, 30]) {
+      const cut = clipAtSpace(label, n).replace(/…$/, '');
+      expect(label.startsWith(cut) && (label.length === cut.length || label[cut.length] === ' '), `${n}: ${cut}`).toBe(true);
+    }
+  });
+
+  it('shows no KPI whose value is English words (values are never translated)', () => {
+    expect(valueIsLanguageNeutral('1,200 (per ministry)')).toBe(true);
+    expect(valueIsLanguageNeutral('$5.1B')).toBe(true);
+    expect(valueIsLanguageNeutral('23.5%')).toBe(true);
+    expect(valueIsLanguageNeutral('18.3 million')).toBe(false);
+    expect(valueIsLanguageNeutral('Ongoing')).toBe(false);
+    const en: KpiLike[] = [
+      { id: 'need', label: 'People in need', value: '18.3 million', lastUpdated: '2026-12-08' },
+      { id: 'killed', label: 'Killed', value: '1,200', lastUpdated: '2026-12-08' },
+    ];
+    const es: KpiLike[] = [
+      { id: 'need', label: 'Personas que necesitan ayuda', value: '18.3 million', lastUpdated: '2026-12-08' },
+      { id: 'killed', label: 'Muertos', value: '1,200', lastUpdated: '2026-12-08' },
+    ];
+    expect(spanishKpis(en, es).map((k) => k.id)).toEqual(['killed']);
+  });
+
+  it('uses the Spanish tracker name, and the English short name for a tracker without one', () => {
+    expect(displayNameEs({ slug: 'yemen-conflict', name: 'Yemen Conflict Tracker', shortName: 'Yemen Conflict' })).toBe('Conflicto en Yemen');
+    expect(displayNameEs({ slug: 'saudi-arabia', shortName: 'Saudi Arabia' })).toBe('Arabia Saudita');
+    expect(displayNameEs({ slug: 'brand-new-tracker', shortName: 'Brand New' })).toBe('Brand New');
   });
 
   const envEs = { TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_CHANNEL_ID: '-100public', TELEGRAM_CHANNEL_ID_ES: '-100publico', TELEGRAM_ALERT_CHAT_ID: '-100ops' };

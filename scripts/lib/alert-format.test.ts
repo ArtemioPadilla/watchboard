@@ -49,7 +49,9 @@ describe('publisherOf: tier from src/lib/source-tiers.ts, never better than the 
     [DISCLOSE_TG, '@disclosetv (Telegram)', 4],
     [{ title: 'x', url: 'https://t.me/insiderpaper/1', sourceTier: 3 as const }, '@insiderpaper (Telegram)', 4],
     [{ title: 'x', url: 'https://t.me/reuters/9', sourceTier: 2 as const }, 'Reuters (Telegram)', 2],
-    [GN_REUTERS, 'Reuters', 4],
+    [GN_REUTERS, 'Reuters', 2],
+    [{ ...GN_REUTERS, title: 'Israel strikes Beirut suburb - Some Local Blog' }, 'Some Local Blog', 4],
+    [{ ...GN_REUTERS, url: 'https://news.yahoo.com/israel-strikes-123.html' }, 'Reuters', 4],
     [BBC, 'BBC', 2],
     [{ title: 'GDACS Red earthquake alert', url: 'https://www.gdacs.org/report.aspx?eventid=1#red', source: 'gdacs', sourceTier: 1 as const }, 'GDACS', 2],
   ])('%#: %o → %s, tier %i', (c, name, tier) => {
@@ -62,9 +64,16 @@ describe('publisherOf: tier from src/lib/source-tiers.ts, never better than the 
     expect(publisherOf({ ...REUTERS_BSKY, sourceTier: 3 }).tier).toBe(3);
   });
 
-  it('an aggregator link is tier 4 but remembers the outlet it names', () => {
-    const p = publisherOf(GN_REUTERS);
-    expect(p).toMatchObject({ name: 'Reuters', via: 'Google News', tier: 4, outletTier: 2, key: 'reuters' });
+  it('a Google News item is the listed outlet Google names, at its tier; other aggregators stay tier 4', () => {
+    expect(publisherOf(GN_REUTERS)).toMatchObject({ name: 'Reuters', via: 'Google News', tier: 2, outletTier: 2, key: 'reuters' });
+    // Real candidate withheld on 2026-12-18 08:31 as "Kyiv Post is tier 4".
+    expect(publisherOf({
+      title: 'Russia’s Kerch Bridge Reportedly Struck by Ukraine’s Neptune Missiles Overnight - Kyiv Post',
+      url: 'https://news.google.com/rss/articles/CBMiqAFBVV95cUxQ?oc=5', source: 'google-news-en', sourceTier: 2,
+    })).toMatchObject({ name: 'Kyiv Post', via: 'Google News', tier: 2 });
+    expect(publisherOf({ ...GN_REUTERS, url: 'https://news.yahoo.com/x.html' })).toMatchObject({ name: 'Reuters', via: 'Yahoo News', tier: 4, outletTier: 2 });
+    // The feed hint still caps it.
+    expect(publisherOf({ ...GN_REUTERS, sourceTier: 3 }).tier).toBe(3);
   });
 });
 
@@ -76,10 +85,10 @@ describe('isPublicAlert (C-05): tier ≤ 2, or two independent publishers', () =
   it('tier 3–4 alone is queue-only', () => {
     expect(isPublicAlert(publisherOf(DISCLOSE_TG), 1)).toBe(false);
     expect(isPublicAlert(publisherOf(OSINT_BSKY), 1)).toBe(false);
-    expect(isPublicAlert(publisherOf(GN_REUTERS), 1)).toBe(false);
+    expect(isPublicAlert(publisherOf({ ...GN_REUTERS, url: 'https://news.yahoo.com/x.html' }), 1)).toBe(false);
   });
   it('tier 4 corroborated by a second independent publisher is public', () => {
-    expect(isPublicAlert(publisherOf(GN_REUTERS), 2)).toBe(true);
+    expect(isPublicAlert(publisherOf({ ...GN_REUTERS, url: 'https://news.yahoo.com/x.html' }), 2)).toBe(true);
   });
 });
 
@@ -274,7 +283,7 @@ describe('formatTelegramAlert: headline first, context, tracker, honesty line la
 
       <a href="https://watchboard.dev/es/sheinbaum-presidency/?utm_source=telegram_es&amp;utm_medium=alert">Tracker de Sheinbaum en Watchboard</a>
 
-      <i>Alerta automática, sin verificar · El Universal vía Google News (tier 4) · 2 fuentes · <a href="https://news.google.com/rss/articles/CBMiabc?oc=5">fuente</a></i>"
+      <i>Alerta automática, sin verificar · El Universal vía Google News (tier 2) · 2 fuentes · <a href="https://news.google.com/rss/articles/CBMiabc?oc=5">fuente</a></i>"
     `);
     expect(m.previewUrl).toBe('https://watchboard.dev/es/sheinbaum-presidency/?utm_source=telegram_es&utm_medium=alert');
   });
@@ -359,7 +368,7 @@ describe('formatBlueskyAlert', () => {
     const head = r.text.split('\n')[0];
     expect(head.endsWith('…')).toBe(true);
     for (const w of head.slice('🇮🇷 '.length, -1).split(' ')) expect(long.title.split(' ')).toContain(w);
-    expect(r.text.split('\n').pop()).toBe('Alerta automática, sin verificar · El Universal vía Google News (tier 4) · 2 fuentes · fuente');
+    expect(r.text.split('\n').pop()).toBe('Alerta automática, sin verificar · El Universal vía Google News (tier 2) · 2 fuentes · fuente');
     expect(decode(r.text, r.facets[0])).toBe('fuente');
   });
 
