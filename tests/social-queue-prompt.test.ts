@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { eventPermalink } from '../src/lib/event-slug';
 import { buildPrompt, checkEventLink, countXEligible, eventPageUrl, formatArcs, X_TYPES, type TrackerContext } from '../scripts/generate-social-queue';
 import type { Arc } from '../src/lib/ontology/arcs';
 import type { BudgetData, SocialConfig } from '../scripts/social-types';
@@ -82,17 +83,32 @@ describe('social queue prompt (communications review 2026-12-14)', () => {
 });
 
 describe('event links', () => {
-  it('builds the page URL the event route builds (resolved date + kebab id)', () => {
+  it('builds the canonical page URL the event route builds (resolved date + kebab id + trailing slash)', () => {
     expect(eventPageUrl('ebola-outbreak', { id: 'ebola_tops 10000', year: 'Oct 31, 2026' }, '2026-11-01'))
-      .toBe('https://watchboard.dev/ebola-outbreak/events/2026-10-31-ebola-tops-10000');
-    expect(eventPageUrl('x', { id: 'e1', year: 'sometime' }, '2026-11-01')).toBe('https://watchboard.dev/x/events/2026-11-01-e1');
+      .toBe('https://watchboard.dev/ebola-outbreak/events/2026-10-31-ebola-tops-10000/');
+    expect(eventPageUrl('x', { id: 'e1', year: 'sometime' }, '2026-11-01')).toBe('https://watchboard.dev/x/events/2026-11-01-e1/');
     expect(eventPageUrl('x', { year: 'Oct 31, 2026' }, '2026-11-01')).toBeNull();
   });
 
-  it('keeps a known event page, replaces an unknown one with the dashboard, leaves other links alone', () => {
-    const known = new Map([['gaza-war', new Set(['https://watchboard.dev/gaza-war/events/2026-12-14-talks'])]]);
+  it('matches the site permalink helper exactly (no hand-built path, no redirect hop)', () => {
+    const url = eventPageUrl('gaza-war', { id: 'Talks_Resume', year: 'Dec 14, 2026' }, '2026-12-15')!;
+    expect(url).toBe(`https://watchboard.dev${eventPermalink('gaza-war', '2026-12-14', 'Talks_Resume')}`);
+    expect(url.endsWith('/')).toBe(true);
+  });
+
+  it('keeps a known event page (in canonical form), replaces an unknown one with the dashboard, leaves other links alone', () => {
+    const known = new Map([['gaza-war', new Set(['https://watchboard.dev/gaza-war/events/2026-12-14-talks/'])]]);
+    expect(checkEventLink('https://watchboard.dev/gaza-war/events/2026-12-14-talks/', 'gaza-war', known, 'https://watchboard.dev'))
+      .toBe('https://watchboard.dev/gaza-war/events/2026-12-14-talks/');
+    // The model dropped the slash: same page, stored canonical (no 301 per click).
     expect(checkEventLink('https://watchboard.dev/gaza-war/events/2026-12-14-talks', 'gaza-war', known, 'https://watchboard.dev'))
-      .toBe('https://watchboard.dev/gaza-war/events/2026-12-14-talks');
+      .toBe('https://watchboard.dev/gaza-war/events/2026-12-14-talks/');
+    expect(checkEventLink('https://watchboard.dev/gaza-war/events/2026-12-14-talks/?utm_source=x', 'gaza-war', known, 'https://watchboard.dev'))
+      .toBe('https://watchboard.dev/gaza-war/events/2026-12-14-talks/');
+    // An older known set without the slash still matches.
+    const legacy = new Map([['gaza-war', new Set(['https://watchboard.dev/gaza-war/events/2026-12-14-talks'])]]);
+    expect(checkEventLink('https://watchboard.dev/gaza-war/events/2026-12-14-talks/', 'gaza-war', legacy, 'https://watchboard.dev'))
+      .toBe('https://watchboard.dev/gaza-war/events/2026-12-14-talks/');
     expect(checkEventLink('https://watchboard.dev/gaza-war/events/2026-12-14-made-up', 'gaza-war', known, 'https://watchboard.dev'))
       .toBe('https://watchboard.dev/gaza-war/');
     expect(checkEventLink('https://watchboard.dev/gaza-war/', 'gaza-war', known, 'https://watchboard.dev')).toBe('https://watchboard.dev/gaza-war/');
