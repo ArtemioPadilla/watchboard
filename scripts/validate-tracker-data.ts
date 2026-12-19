@@ -23,7 +23,8 @@
  *
  * Warnings (stdout, never change the exit code): media thumbnails that are not
  * images (`thumbnailProblem` in src/lib/media-utils.ts) — surfaces already drop
- * them, so they are reported once per tracker for whoever cleans the data.
+ * them, so they are reported once per tracker for whoever cleans the data —
+ * and "Days since" KPIs without a `dayCounter` (`frozenDayCountKpis`).
  *
  * Duplicate event IDs: an event's page and OG image live at
  * /{tracker}/events/{date}-{kebab(id)}, so two events whose IDs kebab to the
@@ -61,7 +62,7 @@ type Issue = {
 type Warning = {
   tracker: string;
   file: string;
-  kind: 'thumbnail';
+  kind: 'thumbnail' | 'day-counter';
   count: number;
   message: string;
 };
@@ -184,6 +185,19 @@ function thumbnailHits(file: string, value: unknown, isTimeline: boolean): Thumb
   return out;
 }
 
+/**
+ * KPIs labelled "Days since …" with no `dayCounter`: their value is a count
+ * an agent wrote once, frozen from then on ("Days Since El Mencho Killed 212 ·
+ * as of Sep 22" on /mexico/ in December). `dayCounter: {from, mode:
+ * 'daysSince'}` makes the site count it.
+ */
+export function frozenDayCountKpis(kpis: unknown): string[] {
+  if (!Array.isArray(kpis)) return [];
+  return kpis
+    .filter((k) => k && typeof k === 'object' && typeof k.label === 'string' && /^\s*days?\s+since\b/i.test(k.label) && !k.dayCounter)
+    .map((k) => String(k.id));
+}
+
 function thumbnailWarning(slug: string, hits: ThumbHit[]): Warning | undefined {
   if (hits.length === 0) return undefined;
   const byProblem = new Map<string, number>();
@@ -257,6 +271,18 @@ async function main() {
 
       const relFile = path.relative(process.cwd(), filePath);
       if (base === 'kpis.json') {
+        const frozen = frozenDayCountKpis(parsed.value);
+        if (frozen.length) {
+          warnings.push({
+            tracker: slug,
+            file: relFile,
+            kind: 'day-counter',
+            count: frozen.length,
+            message:
+              `${frozen.length} "Days since" KPI(s) without dayCounter (${frozen.join(', ')}): the value stays frozen. ` +
+              'Add "dayCounter": {"from": "<YYYY-MM-DD of the event>", "mode": "daysSince"}.',
+          });
+        }
         for (const dup of duplicateKpiIds(parsed.value)) {
           issues.push({
             tracker: slug,
@@ -309,7 +335,7 @@ async function main() {
   } else {
     // Warnings go to stdout and never change the exit code.
     for (const w of warnings) {
-      console.log(`::warning file=${w.file}::THUMBNAIL: ${w.message}`);
+      console.log(`::warning file=${w.file}::${w.kind === 'thumbnail' ? 'THUMBNAIL' : 'DAY COUNTER'}: ${w.message}`);
     }
     if (issues.length === 0) {
       console.log(`✓ ${filesChecked} tracker data file(s) valid${syntaxOnly ? ' (JSON syntax only)' : ''}`);
