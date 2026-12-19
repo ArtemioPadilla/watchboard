@@ -57,29 +57,34 @@
   {
     "id": "us_diesel_price",
     "label": "Prix du diesel aux États-Unis",
-    "value": "$6.00+/gal (first time)",
+    "value": "$5.02/gal (Dec 14)",
     "color": "red",
-    "source": "Rigzone / Washington Times (Sep 10-11, 2026)",
+    "source": "EIA (Dec 14, 2026)",
     "contested": false,
-    "delta": "Crossed $6/gallon for the first time as the Sep 9-10 shipping-attack wave and the new Red Sea front pushed Brent toward its $108 crisis peak",
-    "trend": "up",
-    "lastUpdated": "2026-09-11T18:02:37Z"
+    "delta": "Down 27.1 cents in a week, seventh straight weekly decline, lowest since the week of Jul 20; crossed $6 in September",
+    "deltaDetail": {
+      "value": -0.271,
+      "direction": "down",
+      "period": "since Dec 7"
+    },
+    "trend": "down",
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "fao_food_price_index",
     "label": "Indice FAO des prix alimentaires",
-    "value": "133.3",
+    "value": "132.0",
     "color": "red",
-    "source": "FAO (Aug 2026, released Sep 4 -- highest since late 2022)",
+    "source": "FAO (Nov 2026, released Dec 4)",
     "contested": false,
-    "delta": "Up 1.9% from July's revised level and 2.5% y/y; broad-based across all five commodity groups -- sugar +11.9% m/m, cereals +2.2% m/m (highest since May 2024), dairy +2.3% m/m",
+    "delta": "Down 1.3% from October's revised level, still 5.4% above a year earlier; sugar -9.7% m/m, cereals -2.8% m/m, dairy +1.4% m/m",
     "deltaDetail": {
-      "value": 2.2,
-      "direction": "up",
-      "period": "30d"
+      "value": -1.3,
+      "direction": "down",
+      "period": "since Oct 2026"
     },
-    "trend": "up",
-    "lastUpdated": "2026-09-04T00:00:00Z"
+    "trend": "down",
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "hormuz_daily_transits",
@@ -115,12 +120,12 @@
     "label": "Prévision de croissance mondiale 2026",
     "value": "2.5%",
     "color": "amber",
-    "source": "World Bank (Aug 2026)",
+    "source": "World Bank (Jun 2026 Global Economic Prospects, latest edition)",
     "contested": true,
     "contestNote": "La Banque mondiale avertit que la croissance pourrait tomber à 1,3 % dans un scénario défavorable de choc énergétique ; la prévision de référence du FMI est plus optimiste, à 3,1 %",
     "delta": "-0.1pt vs January",
     "trend": "down",
-    "lastUpdated": "2026-08-20T04:00:00Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "acute_hunger_risk",

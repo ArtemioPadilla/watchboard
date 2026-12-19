@@ -41,17 +41,35 @@ export interface DispatchRule {
   hours: readonly number[] | '*';
   /** UTC minutes (multiples of 15) the rule fires at. */
   minutes: readonly number[];
+  /** UTC weekdays (0 = Sunday) the rule fires on; omitted = every day. */
+  days?: readonly number[];
+  /**
+   * The cron of the workflow's own `schedule:` entry this dispatch stands in
+   * for, sent as the input `scheduler_slot`. The workflow names the run after
+   * it and its guard job skips GitHub's late run of the same cron
+   * (scripts/ci/schedule-guard.ts). Every rule with a slot fires 15 minutes
+   * before that cron, so the dispatched run always exists by the time the
+   * schedule run looks for it (tests/worker-dispatch.test.ts).
+   */
+  slot?: string;
 }
 
 /**
  * The allowlist. Only workflows that tolerate GitHub's leftover `schedule:`
- * firing late in the same slot are here:
+ * firing late in the same slot, or skip it, are here:
  *
  *   - light-scan.yml: its `guard` job skips a schedule run when a
  *     workflow_dispatch run was created in the previous 15 min.
  *   - post-social-queue.yml: checks out `ref: main`, keeps per-platform
  *     `postedTo` state and serialises on the `main-commits` concurrency group,
  *     so a second run in the same slot finds nothing due and posts nothing.
+ *   - The daily and weekly jobs below with a `slot`: each declares the
+ *     `scheduler_slot` input and a `guard` job that skips GitHub's schedule
+ *     run of a cron the Worker already dispatched (scripts/ci/schedule-guard.ts,
+ *     wave 2). Chosen because a late or skipped run there is visible to
+ *     readers or to the owner: translations (a locale serves English while
+ *     it waits), the daily metrics and the canary (both measure lateness
+ *     themselves), the Sunday thread and the Monday retrospective.
  *
  * Deliberately NOT here, although P-02 lists them:
  *   - hourly-scan.yml needs no Worker slot: the light scan dispatches it on
@@ -63,25 +81,47 @@ export interface DispatchRule {
  *     schedule run that queues behind a dispatched one would update from
  *     pre-run state and spend the Claude quota twice. It needs an early-exit
  *     guard like light-scan.yml's before it can be added.
+ *   - tracker-lifecycle.yml and self-review.yml would benefit (weekly, and
+ *     GitHub skips some Sundays) but have no guard job yet.
  */
 export const DISPATCH_RULES: readonly DispatchRule[] = [
   { workflow: 'light-scan.yml', hours: '*', minutes: [0, 15, 30, 45] },
   { workflow: 'post-social-queue.yml', hours: [8, 13, 18, 22], minutes: [0] },
+  // Translations: one rule per cron, since the cron decides locale and size.
+  { workflow: 'translate-data.yml', hours: [21], minutes: [45], days: [0], slot: '0 22 * * 0' },
+  { workflow: 'translate-data.yml', hours: [21], minutes: [45], days: [2], slot: '0 22 * * 2' },
+  { workflow: 'translate-data.yml', hours: [21], minutes: [45], days: [3], slot: '0 22 * * 3' },
+  { workflow: 'translate-data.yml', hours: [21], minutes: [45], days: [4], slot: '0 22 * * 4' },
+  { workflow: 'translate-data.yml', hours: [21], minutes: [45], days: [1, 5, 6], slot: '0 22 * * 1,5,6' },
+  { workflow: 'metrics-daily.yml', hours: [5], minutes: [30], slot: '41 5 * * *' },
+  { workflow: 'credential-canary.yml', hours: [5], minutes: [45], slot: '0 6 * * *' },
+  { workflow: 'credential-canary.yml', hours: [0, 3, 6, 9, 12, 15, 18, 21], minutes: [15], slot: '23 */3 * * *' },
+  { workflow: 'weekly-digest.yml', hours: [15], minutes: [45], days: [0], slot: '0 16 * * 0' },
+  { workflow: 'weekly-retro.yml', hours: [13], minutes: [15], days: [1], slot: '29 13 * * 1' },
 ];
+
+/** Rules due in the quarter-hour slot that contains `scheduledTime`. */
+export function rulesDue(
+  scheduledTime: number,
+  rules: readonly DispatchRule[] = DISPATCH_RULES,
+): DispatchRule[] {
+  const d = new Date(scheduledTime);
+  const hour = d.getUTCHours();
+  const day = d.getUTCDay();
+  // Cron ticks land on the minute, but round down to the slot anyway so a
+  // tick reported a few seconds late still maps to its own slot.
+  const minute = Math.floor(d.getUTCMinutes() / 15) * 15;
+  return rules.filter(
+    (r) => (r.hours === '*' || r.hours.includes(hour)) && r.minutes.includes(minute) && (!r.days || r.days.includes(day)),
+  );
+}
 
 /** Workflows due in the quarter-hour slot that contains `scheduledTime`. */
 export function workflowsDue(
   scheduledTime: number,
   rules: readonly DispatchRule[] = DISPATCH_RULES,
 ): string[] {
-  const d = new Date(scheduledTime);
-  const hour = d.getUTCHours();
-  // Cron ticks land on the minute, but round down to the slot anyway so a
-  // tick reported a few seconds late still maps to its own slot.
-  const minute = Math.floor(d.getUTCMinutes() / 15) * 15;
-  return rules
-    .filter((r) => (r.hours === '*' || r.hours.includes(hour)) && r.minutes.includes(minute))
-    .map((r) => r.workflow);
+  return rulesDue(scheduledTime, rules).map((r) => r.workflow);
 }
 
 export interface DispatchRecord {
@@ -120,11 +160,12 @@ export const kvKeyFor = (workflow: string) => `${KV_LAST_PREFIX}${workflow}`;
 const REQUEST_TIMEOUT_MS = 10_000;
 
 async function dispatchOne(
-  workflow: string,
+  rule: DispatchRule,
   token: string,
   slot: string,
   deps: DispatchDeps,
 ): Promise<DispatchRecord> {
+  const { workflow } = rule;
   const url = `https://api.github.com/repos/${GITHUB_REPO}/actions/workflows/${workflow}/dispatches`;
   const base = { workflow, at: new Date(deps.now()).toISOString(), slot };
   try {
@@ -138,7 +179,9 @@ async function dispatchOne(
         'User-Agent': 'watchboard-scheduler',
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ ref: DISPATCH_REF }),
+      body: JSON.stringify(
+        rule.slot ? { ref: DISPATCH_REF, inputs: { scheduler_slot: rule.slot } } : { ref: DISPATCH_REF },
+      ),
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (res.status === 204 || res.status === 200) {
@@ -171,7 +214,8 @@ export async function runScheduledDispatch(
 ): Promise<DispatchOutcome> {
   if (event.cron !== DISPATCH_CRON) return { skipped: 'other-cron', records: [] };
 
-  const due = workflowsDue(event.scheduledTime);
+  const dueRules = rulesDue(event.scheduledTime);
+  const due = dueRules.map((r) => r.workflow);
   if (due.length === 0) return { skipped: 'nothing-due', records: [] };
 
   const token = env.GITHUB_DISPATCH_TOKEN?.trim();
@@ -184,7 +228,7 @@ export async function runScheduledDispatch(
   }
 
   const slot = new Date(event.scheduledTime).toISOString();
-  const records = await Promise.all(due.map((w) => dispatchOne(w, token, slot, deps)));
+  const records = await Promise.all(dueRules.map((r) => dispatchOne(r, token, slot, deps)));
 
   for (const r of records) {
     if (r.ok) {
@@ -213,6 +257,7 @@ export async function dispatchStatus(env: DispatchEnv): Promise<{
 }> {
   const workflows: Record<string, DispatchRecord | null> = {};
   for (const rule of DISPATCH_RULES) {
+    if (rule.workflow in workflows) continue;
     workflows[rule.workflow] = (await env.PUSH_SUBSCRIPTIONS.get(
       kvKeyFor(rule.workflow),
       'json',

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "actions": [
+    { "at": "2026-12-15T19:47:00Z", "kind": "rerun", "workflow": "hourly-scan.yml", "key": "run:101", "runId": 101, "reason": "transient failure", "outcome": "ok" },
+    { "at": "2026-12-17T20:02:00Z", "kind": "repair", "workflow": "hourly-scan.yml", "key": "sig:abc", "reason": "3 failed runs in a row at \"Commit state\"" },
+    { "at": "2026-12-19T09:47:00Z", "kind": "dispatch", "workflow": "metrics-daily.yml", "key": "stopped:metrics-daily.yml", "reason": "schedule stopped", "outcome": "ok" }
+  ],
+  "problems": {
+    "wf:metrics-daily.yml": { "since": "2026-12-19T09:47:00Z", "detail": "daily metrics (metrics-daily.yml) stopped: no run for 2.1 d" }
+  },
+  "resolved": [
+    { "key": "wf:hourly-scan.yml", "since": "2026-12-15T18:46:00Z", "at": "2026-12-18T02:47:00Z", "detail": "heavy scan (hourly-scan.yml) failing: 32 failed runs in a row" },
+    { "key": "out:videos", "since": "2026-12-16T07:47:00Z", "at": "2026-12-17T01:47:00Z", "detail": "videos: no video post record for 50.0 h" }
+  ],
+  "failures": {
+    "100": { "runId": 100, "at": "2026-12-15T18:05:00Z", "signature": "hourly-scan.yml|scan|Commit state|could not read password", "step": "Commit state", "error": "could not read Password" }
+  },
+  "gaveUp": {}
+}

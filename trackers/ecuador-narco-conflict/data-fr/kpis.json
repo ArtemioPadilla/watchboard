@@ -4,13 +4,13 @@
     "label": "Taux d'homicides 2025 (record)",
     "value": "50.9 per 100,000",
     "color": "red",
-    "source": "Primicias / InSight Crime 2025 Homicide Round-Up",
+    "source": "Primicias / InSight Crime 2025 Homicide Round-Up (confirmed Dec 19, 2026)",
     "contested": true,
     "contestNote": "Des observateurs indépendants s'accordent à dire que 2025 a été l'année la plus meurtrière jamais enregistrée, en hausse de 31 % par rapport à 2024 ; les bilans gouvernementaux et universitaires ont toujours divergé dans leur méthodologie de classification des décès liés au conflit.",
     "trend": "up",
     "delta": "+31% vs 2024",
     "deltaNote": "Taux d'homicides le plus élevé enregistré depuis au moins 2014, faisant de l'Équateur le pays le plus meurtrier d'Amérique latine pour la troisième année consécutive.",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "homicides-2024-rate",
@@ -26,12 +26,13 @@
   {
     "id": "internally-displaced-total",
     "label": "Déplacés internes depuis 2021",
-    "value": "~132,000 people",
+    "value": "~316,000 people",
     "color": "amber",
-    "source": "IOM-linked research / InSight Crime — Violence Transforms Ecuador's Migration Landscape",
+    "source": "IDMC Global Report on Internal Displacement 2026, via Primicias (Jun 1, 2026); end-2025 stock",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "deltaDetail": { "value": 184000, "direction": "up", "period": "since Aug 2026 figure of ~132,000" },
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "cocaine-seized-posorja-2024",

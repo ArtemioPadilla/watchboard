@@ -5,7 +5,7 @@
  * `scripts/lib/translation-run.ts` (`translation-run.ts validate`).
  *
  *   tsx scripts/translate/cli.ts extract --locale es --slugs "a b" --out-dir .translate --state state.json \
- *       --rules-out rules.txt [--max-chars 40000] [--batches 3] [--per-batch 4]
+ *       --rules-out rules.txt [--max-chars 40000] [--batches 3] [--per-batch 4] [--max-tier 3]
  *   tsx scripts/translate/cli.ts apply --locale es --dir .translate --state state.json --report apply.json --written written.txt
  *   tsx scripts/translate/cli.ts materialise --locale es --report m.json --written written.txt   # memory only, no model
  *   tsx scripts/translate/cli.ts measure [--locale es] [--max-chars 40000] [--batches 3] [--per-batch 4]   # dry run, writes nothing
@@ -14,6 +14,9 @@
  *
  * extract also takes --coverage-out (coverage before the run); apply takes
  * --alert-out (the ops-chat line for front strings rejected in 2+ runs).
+ * --max-tier N (extract, measure) sends nothing past priority tier N: the
+ * daily small run passes 3 (front, events of 7 days, digests of 14), so a
+ * day with the top of the queue already done sends nothing and ends there.
  */
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -119,9 +122,10 @@ function main(argv: string[]): number {
       const batches = num(args, 'batches', DEFAULT_BATCHES);
       const perBatch = num(args, 'per-batch', DEFAULT_PER_BATCH);
       const maxChunks = batches * perBatch;
-      const { table, rank, state } = extractRun({ root: ROOT, locale, slugs, maxChars, maxChunks, now });
+      const maxTier = flag(args, 'max-tier') === undefined ? undefined : num(args, 'max-tier', 4);
+      const { table, rank, state } = extractRun({ root: ROOT, locale, slugs, maxChars, maxChunks, now, maxTier });
       const lines = statsLines(locale, table, maxChars * maxChunks);
-      lines.push(`Per run: ${batches} session(s) × ${perBatch} chunk(s) × ${maxChars.toLocaleString('en-US')} characters.`, '');
+      lines.push(`Per run: ${batches} session(s) × ${perBatch} chunk(s) × ${maxChars.toLocaleString('en-US')} characters${maxTier !== undefined ? `, tiers 1–${maxTier} only (${TIER_LABELS[maxTier] ?? `tier ${maxTier}`} is the last one sent)` : ''}.`, '');
       const top = [...rank].sort((a, b) => a[1] - b[1]).slice(0, 12).map(([s]) => s);
       lines.push(`Tracker order inside each tier (Mexico, Latin America, then furthest behind, traffic, activity): ${top.join(', ')}, …`, '');
       const before = coverageFromDisk(TRACKERS, slugs, locale, now);

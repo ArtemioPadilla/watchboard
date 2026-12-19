@@ -12,6 +12,11 @@
  *   1 — at least one file invalid, or two events of one tracker share an ID
  *       (full report on stderr)
  *
+ * A file in `data/events/` that is not `*.json` is an error too (`.gitkeep`
+ * aside): `lebanon-war-2026/data/events/2026-12-14.json.new` reached `main` in
+ * 79476cd52 and nothing noticed, because this script only read `*.json`.
+ * `scripts/fix-event-lint.ts` deletes them.
+ *
  * Duplicate KPI IDs are errors too: the translation pipeline, the locale
  * freshness gate and `dayCounter` inheritance all match KPIs by ID, and
  * yemen-conflict carried the same "days since" KPI twice (39 and 75).
@@ -38,6 +43,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
 import * as S from '../src/lib/schemas.js';
 import { collectEvents, findDuplicateEventIds, lineOfEvent } from './lib/event-ids.js';
@@ -46,7 +52,7 @@ import { thumbnailProblem, type ThumbnailProblem } from '../src/lib/media-utils.
 type Issue = {
   tracker: string;
   file: string;
-  kind: 'json' | 'schema' | 'duplicate';
+  kind: 'json' | 'schema' | 'duplicate' | 'stray';
   line?: number;
   field?: string;
   message: string;
@@ -122,6 +128,22 @@ function duplicateIdIssues(slug: string, dataDir: string): Issue[] {
     }
   }
   return out;
+}
+
+/** One issue per file in `data/events/` that is not `*.json` (`.gitkeep` is allowed). */
+export function strayEventFileIssues(slug: string, dataDir: string): Issue[] {
+  const eventsDir = path.join(dataDir, 'events');
+  if (!fs.existsSync(eventsDir)) return [];
+  return fs
+    .readdirSync(eventsDir)
+    .filter((f) => !f.endsWith('.json') && f !== '.gitkeep' && fs.statSync(path.join(eventsDir, f)).isFile())
+    .sort()
+    .map((f) => ({
+      tracker: slug,
+      file: path.relative(process.cwd(), path.join(eventsDir, f)),
+      kind: 'stray' as const,
+      message: `Not a .json file in data/events/ — the loader ignores it and it should not be committed. Fix: npx tsx scripts/fix-event-lint.ts --tracker ${slug}`,
+    }));
 }
 
 /** One issue per KPI whose ID an earlier KPI of the same file already uses. */
@@ -276,6 +298,7 @@ async function main() {
       }
     }
 
+    issues.push(...strayEventFileIssues(slug, dataDir));
     if (!syntaxOnly) issues.push(...duplicateIdIssues(slug, dataDir));
     const thumbWarning = thumbnailWarning(slug, thumbHits);
     if (thumbWarning) warnings.push(thumbWarning);
@@ -309,7 +332,9 @@ async function main() {
   process.exitCode = issues.length === 0 ? 0 : 1;
 }
 
-main().catch((err) => {
-  console.error('Validator crashed:', err);
-  process.exitCode = 2;
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error('Validator crashed:', err);
+    process.exitCode = 2;
+  });
+}

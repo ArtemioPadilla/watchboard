@@ -13,24 +13,24 @@
   {
     "id": "kpi-displaced-nationwide",
     "label": "Personnes déplacées internes (à l'échelle nationale)",
-    "value": "5.8M",
+    "value": "5.2M",
     "color": "amber",
-    "source": "UNHCR / OCHA 2026 projections",
+    "source": "UNHCR operational data portal (Oct 31, 2026 update)",
     "contested": false,
     "delta": "9.7M displaced in 2025 (record high)",
     "deltaNote": "Le nombre de déplacés internes est retombé d'un pic de 2025 d'environ 9,7 M de personnes déplacées au total, avec environ 1,9 M de retours, dont 90 % dans le Nord-Kivu, le Sud-Kivu et l'Ituri",
     "trend": "down",
-    "lastUpdated": "2026-08-20T05:00:00Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-goma-status",
     "label": "Statut du contrôle de Goma",
     "value": "M23-held since Jan 27, 2025",
     "color": "red",
-    "source": "UN / press reporting",
+    "source": "Critical Threats (Dec 2, 2026) / UN / press reporting",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-08-20T05:00:00Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-rubaya-status",
@@ -47,14 +47,14 @@
   {
     "id": "kpi-icj-case-status",
     "label": "Statut de l'affaire RDC c. Rwanda devant la CIJ",
-    "value": "Admissible — merits phase",
+    "value": "Admissible \u2014 merits phase",
     "color": "blue",
     "source": "International Court of Justice",
     "contested": false,
     "delta": "Aug 6, 2026: DRC memorial due Oct 4, 2027; Rwanda counter-memorial due Dec 4, 2028",
     "deltaNote": "La CIJ a fixé le calendrier de la phase sur le fond le 6 août 2026 ; les audiences orales débuteraient début 2029, avec un arrêt environ six mois plus tard si le calendrier est tenu — un processus de plusieurs années malgré la décision de recevabilité de juin.",
     "trend": "stable",
-    "lastUpdated": "2026-08-29T17:51:19Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-washington-accords-status",
@@ -66,7 +66,7 @@
     "delta": "Seventh JSCM session opened Sept 16, 2026 in Geneva, running through Sept 17, ahead of an October trilateral planning conference",
     "deltaNote": "La RDC et le M23 ont convenu d'une feuille de route séquencée après les pourparlers de Genève du 17 au 21 août ; la première mission de vérification de l'EJVM+ s'est ensuite déployée à Minembwe le 24 août, mais la RDC a accusé le M23 d'avoir tué plus de 300 personnes en juin-juillet et le M23 a accusé les forces gouvernementales une attaque d'artillerie près de Minembwe, signe que le mécanisme n'a pas encore réduit la méfiance mutuelle. Lors d'une session du JSCM des 12 et 13 août, la RDC et le Rwanda sont convenus de faire avancer deux initiatives visant à renforcer le suivi et la vérification sur le terrain, et la RDC a présenté son plan DDR pour les FDLR ; la septième réunion du JSCM s'est ouverte le 16 sept. 2026 à Genève (jusqu'au 17 sept.) avec la médiation des États-Unis, du Qatar, du Togo et de l'UA, en vue d'une conférence trilatérale de planification en octobre. Le Rwanda a rejeté le protocole de désarmement du 28 juillet de la RDC avec une faction des FDLR, insistant sur la neutralisation plutôt que sur un désarmement négocié et conditionnant son propre retrait de sa posture défensive au démantèlement du groupe — les pourparlers se sont ouverts alors que les combats se poursuivaient à Masisi, Walikale et Fizi.",
     "trend": "stable",
-    "lastUpdated": "2026-09-16T18:00:00Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-doha-framework-target",
@@ -82,31 +82,36 @@
   {
     "id": "kpi-humanitarian-need-2026",
     "label": "Personnes ayant besoin d'aide humanitaire, 2026",
-    "value": "14.9M",
+    "value": "18.5M",
     "color": "amber",
-    "source": "UN OCHA",
+    "source": "UN OCHA 2026 HNRP, revised (Humanitarian Action)",
     "contested": false,
     "delta": "28M face food insecurity nationwide",
+    "deltaDetail": {
+      "value": 3.6,
+      "direction": "up",
+      "period": "since Dec 8, 2025 launch (14.9M)"
+    },
     "deltaNote": "L'insécurité, les violences sexistes et les épidémies de choléra aggravent la crise",
     "trend": "up",
-    "lastUpdated": "2026-08-20T05:00:00Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-ebola-outbreak-toll",
     "label": "Décès liés à l'épidémie d'Ebola (virus Bundibugyo)",
-    "value": "4,018",
+    "value": "6,710",
     "color": "red",
-    "source": "Africa CDC / DRC INSP",
+    "source": "DRC INSP via ECDC (Dec 16, 2026; data to Dec 15)",
     "contested": true,
     "contestNote": "Des experts de santé congolais estiment que le bilan réel pourrait être plusieurs fois supérieur aux chiffres confirmés, car l'épidémie — déclarée le 15 mai 2026 en Ituri — s'est propagée sans être détectée pendant plusieurs semaines auparavant.",
-    "delta": "~8,300 confirmed cases per Health Ministry, Oct 1, 2026; 8,224 cases / 3,982 deaths per WHO as of Sept 29",
+    "delta": "13,392 confirmed cases per INSP as of Dec 15; Africa CDC: 13,241 cases / 6,602 deaths across five countries as of Dec 12",
     "deltaDetail": {
-      "value": 94,
+      "value": 2692,
       "direction": "up",
-      "period": "since Sep 28"
+      "period": "since Oct 3"
     },
     "deltaNote": "Le seuil des 3 000 morts a été franchi pour la première fois le 2 sept. (3 007 décès / 6 186 cas) ; selon les données de l'Africa CDC du 25 sept., le bilan s'élevait à 3 779 décès pour 7 820 cas confirmés (létalité d'environ 48 %) dans 63 zones de santé de sept provinces. Les tendances régionales ont fortement divergé : sur les trois dernières semaines, l'Ituri (l'épicentre) a vu les cas reculer de 25 % et les décès de 31 %, tandis que le nombre de cas au Nord-Kivu a augmenté de 56 % et les décès de 19 %, ce qui donne au Nord-Kivu le taux de létalité le plus élevé du pays, à environ 60,5 %. Environ 65 % des cas sont encore identifiés pour la première fois au sein des communautés plutôt que par la surveillance. Un essai clinique du vaccin Ervebo ciblant 20 000 personnes, destiné à tester l'efficacité contre la souche Bundibugyo, a débuté à Bunia le 19 sept. Il s'agit désormais de la plus vaste et de la plus meurtrière épidémie d'Ebola jamais enregistrée en RDC, dépassant les 3 317 cas de l'épidémie de 2018-2020, et de la deuxième au monde.",
     "trend": "up",
-    "lastUpdated": "2026-10-03T17:52:55.000Z"
+    "lastUpdated": "2026-12-19"
   }
 ]

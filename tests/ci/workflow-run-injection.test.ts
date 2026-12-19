@@ -187,11 +187,11 @@ describe('translate-data.yml resolve step', () => {
   it('translates one existing tracker', () => {
     const r = runStep(s.script, { REQ_SLUG: 'iran-conflict', REQ_LOCALE: 'fr', EVENT_NAME: 'workflow_dispatch' });
     expect(r.status, r.stderr).toBe(0);
-    expect(r.output).toBe('optional=false\nslugs=iran-conflict\nlocale=fr\n');
+    expect(r.output).toBe('optional=false\nmode=full\nslugs=iran-conflict\nlocale=fr\n');
   });
 
   it('maps the cron to its locale when no input is given', () => {
-    const r = runStep(s.script, { REQ_SLUG: 'iran-conflict', REQ_LOCALE: '', EVENT_SCHEDULE: '0 22 * * 4' });
+    const r = runStep(s.script, { REQ_SLUG: 'iran-conflict', REQ_LOCALE: '', SCHEDULE: '0 22 * * 4' });
     expect(r.status, r.stderr).toBe(0);
     expect(r.output).toContain('locale=pt\n');
     expect(r.output).toContain('optional=false\n');
@@ -199,11 +199,28 @@ describe('translate-data.yml resolve step', () => {
 
   // Decision TR: the Wednesday cron is an extra Spanish run that must pass the quota gate.
   it('marks the Wednesday cron as an optional Spanish run', () => {
-    const r = runStep(s.script, { REQ_SLUG: 'iran-conflict', REQ_LOCALE: '', EVENT_SCHEDULE: '0 22 * * 3' });
+    const r = runStep(s.script, { REQ_SLUG: 'iran-conflict', REQ_LOCALE: '', SCHEDULE: '0 22 * * 3' });
     expect(r.status, r.stderr).toBe(0);
-    expect(r.output).toBe('optional=true\nslugs=iran-conflict\nlocale=es\n');
-    const sunday = runStep(s.script, { REQ_SLUG: 'iran-conflict', REQ_LOCALE: '', EVENT_SCHEDULE: '0 22 * * 0' });
-    expect(sunday.output).toBe('optional=false\nslugs=iran-conflict\nlocale=es\n');
+    expect(r.output).toBe('optional=true\nmode=extra\nslugs=iran-conflict\nlocale=es\n');
+    const sunday = runStep(s.script, { REQ_SLUG: 'iran-conflict', REQ_LOCALE: '', SCHEDULE: '0 22 * * 0' });
+    expect(sunday.output).toBe('optional=false\nmode=full\nslugs=iran-conflict\nlocale=es\n');
+  });
+
+  // Wave 2: Monday, Friday and Saturday run a small Spanish batch behind the same gate.
+  it('marks the Mon/Fri/Sat cron as a small optional Spanish run', () => {
+    const r = runStep(s.script, { REQ_SLUG: 'iran-conflict', REQ_LOCALE: '', SCHEDULE: '0 22 * * 1,5,6' });
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.output).toBe('optional=true\nmode=small\nslugs=iran-conflict\nlocale=es\n');
+  });
+
+  // The Worker scheduler dispatches with scheduler_slot; the form's locale
+  // default (es) and any slug must not override what the cron decides.
+  it('a Worker dispatch follows its slot, not the dispatch inputs', () => {
+    const r = runStep(s.script, { REQ_SLUG: 'all', REQ_LOCALE: 'es', SCHEDULER_SLOT: '0 22 * * 2', EVENT_NAME: 'workflow_dispatch' });
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.output).toMatch(/^optional=false\nmode=full\nslugs=.+\nlocale=fr\n$/);
+    const bad = runStep(s.script, { REQ_SLUG: 'all', REQ_LOCALE: '', SCHEDULER_SLOT: '1 2 * * *', EVENT_NAME: 'workflow_dispatch' });
+    expect(bad.status).toBe(1);
   });
 
   it.each(HOSTILE)('rejects tracker_slug %j', slug => {

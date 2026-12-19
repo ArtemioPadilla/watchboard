@@ -1,4 +1,8 @@
 name: Daily Metrics (latency, audience, GitHub traffic)
+# A run the Worker scheduler dispatched carries the cron it stands in for in
+# its name; the guard job of GitHub's own schedule run looks for that marker
+# (scripts/ci/schedule-guard.ts). Empty for every other run: default name.
+run-name: ${{ inputs.scheduler_slot && format('{0} [scheduler {1}]', github.workflow, inputs.scheduler_slot) || '' }}
 
 # Review items O-01, AUD-03 (absorbs O-02). Writes, once a day:
 #   public/_metrics/latency.json         per-stage p50/p90 of the last 7 days
@@ -22,9 +26,15 @@ name: Daily Metrics (latency, audience, GitHub traffic)
 
 on:
   schedule:
+    # The Worker scheduler dispatches it at 05:30 (worker/handlers/dispatch.ts);
+    # this schedule is the fallback, skipped by the guard when covered.
     - cron: '41 5 * * *'   # 05:41 UTC: off the minute-0 rush, before the 06:00 canary
   workflow_dispatch:
     inputs:
+      scheduler_slot:
+        description: 'Set only by the Worker scheduler: the cron of the scheduled run this dispatch stands in for'
+        required: false
+        default: ''
       weekly_summary:
         description: 'Send the weekly social summary to the private ops chat even if today is not Monday'
         type: boolean
@@ -39,7 +49,38 @@ permissions:
   actions: read     # deploy.yml run history for the liveAt stamp
 
 jobs:
+  # One run per slot (scripts/ci/schedule-guard.ts): GitHub's schedule run
+  # stops here when the Worker scheduler already dispatched the same cron.
+  # Never blocks on its own failure: no output means the run goes ahead.
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v5
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        with:
+          sparse-checkout: scripts/ci/schedule-guard.ts
+          sparse-checkout-cone-mode: false
+      - name: Skip a schedule run the Worker scheduler already covered
+        id: check
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          WORKFLOW_FILE: metrics-daily.yml
+        run: npx --yes tsx@4 scripts/ci/schedule-guard.ts
+
   collect:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

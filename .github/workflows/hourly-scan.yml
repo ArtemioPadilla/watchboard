@@ -1314,6 +1314,14 @@ jobs:
             console.log('Wrote hourly metrics run file');
           "
 
+      - name: Fix event lint
+        # Deterministic fixes for this tracker's recent partitions: a year
+        # without a day, a thumbnail that is the article page, and stray
+        # non-JSON files (the agent has left *.json.new twice), which
+        # validate-tracker-data now rejects and would fail deploy.yml.
+        continue-on-error: true
+        run: npx tsx scripts/fix-event-lint.ts --tracker "$TRACKER" --since "$(date -u -d '-3 days' +%F)" || echo "::warning::fix-event-lint failed for $TRACKER"
+
       - name: Dedupe event IDs
         # Same-ID events share a permalink (only one gets a page); fix them here
         # rather than leaving deploy.yml's validate gate to find them on main.

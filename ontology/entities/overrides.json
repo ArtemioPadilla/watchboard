@@ -319,5 +319,26 @@
       "surface": "Peña",
       "reason": "Paraguay's President Santiago Peña; Peña Nieto keeps 'Peña Nieto' (ON-11)"
     }
+  ],
+  "contextRejects": [
+    {
+      "id": "Q1362129",
+      "followedBy": "[\\s-]*(?:\\(\\s*)?(?:virus|strain|ebola(?:virus)?|bdbv|vaccines?|outbreaks?|cases?|toll|species|disease|response|deaths?|trials?|challenge|specific)\\b|\\s*$",
+      "reason": "'Bundibugyo virus/strain/outbreak' is the Ebola species, not Bundibugyo District (Uganda): 57 of 78 ebola-outbreak tags (2026-12-19 audit)"
+    },
+    {
+      "id": "Q29468",
+      "countries": [
+        "FR"
+      ],
+      "reason": "in a French tracker 'Républicains' is Les Républicains (LR), not the US Republican Party"
+    },
+    {
+      "id": "Q29468",
+      "countries": [
+        "CL"
+      ],
+      "reason": "in a Chilean tracker 'Partido Republicano'/'Republicans' is Kast's Republican Party of Chile, not the US party"
+    }
   ]
 }

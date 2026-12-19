@@ -15,7 +15,9 @@
  * pair for good, `--revert` undoes everything the script wrote. A link the
  * nightly or hourly agent proposed and scripts/ontology/ingest-accept.ts
  * accepted (ontology/ingest-audit/, ON-07) counts as the second signal of
- * its candidate pair.
+ * its candidate pair. Two trackers that declare each other related may be
+ * grouped on title agreement alone (rule 1, within one day; lib/happenings.ts
+ * `titleOnlyPairs`).
  *
  * Writes:
  *  - ontology/happenings/{YYYY-MM}.json, one file per month;
@@ -33,7 +35,7 @@ import { TimelineEventSchema } from '../../src/lib/schemas';
 import { appendProp, parseLocated, prop, removeProp, replaceValue, spliceOrStringify, type JsonNode, type TextEdit } from '../lib/json-splice';
 import { gitRefFromArgv, loadCorpus, type Corpus } from './lib/corpus';
 import { buildMatcher, extractEntities, lowercaseDominant } from './lib/entity-extract';
-import { CONFIRM_RULES, MAX_EVENTS_PER_ARTICLE, WINDOW_DAYS, candidatePairs, cluster, crossTrackerDuplicates, keyOf, type ClusterResult, type HpEvent } from './lib/happenings';
+import { CONFIRM_RULES, MAX_EVENTS_PER_ARTICLE, TITLE_ONLY_MAX_DAYS, WINDOW_DAYS, allPairs, cluster, crossTrackerDuplicates, keyOf, mutualRelatedPairs, type ClusterResult, type HpEvent } from './lib/happenings';
 import { loadCatalog } from './extract-entities';
 import { acceptedPairKeys } from './ingest-audit';
 
@@ -118,7 +120,18 @@ export interface Plan {
  * (ontology/ingest-audit/, ON-07). Defaults to none so a caller that does
  * not pass them gets ON-06's rules alone.
  */
-export function plan(corpus: Corpus, overrides: Overrides, accepted: Set<string> = new Set()): Plan {
+/** Trackers each tracker declares related (`related[].slug` and `ai.relatedTrackers`), read from tracker.json. */
+export function declaredRelated(root: string, slugs: Iterable<string>): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  for (const slug of slugs) {
+    const cfg = readJson<{ related?: { slug?: string }[]; ai?: { relatedTrackers?: string[] } }>(path.join(root, 'trackers', slug, 'tracker.json'), {});
+    const list = [...(cfg.related ?? []).map((r) => r?.slug), ...(cfg.ai?.relatedTrackers ?? [])].filter((s): s is string => typeof s === 'string');
+    out.set(slug, [...new Set(list)]);
+  }
+  return out;
+}
+
+export function plan(corpus: Corpus, overrides: Overrides, accepted: Set<string> = new Set(), related: Set<string> = new Set()): Plan {
   const catalog = loadCatalog();
   const m = buildMatcher({ entities: catalog.entities, terms: catalog.terms, commonWords: lowercaseDominant(corpus.events.map((e) => e.detail)), dropSurfaces: catalog.dropSurfaces });
   const kind = new Map(catalog.entities.map((e) => [e.id, e.kind]));
@@ -140,7 +153,7 @@ export function plan(corpus: Corpus, overrides: Overrides, accepted: Set<string>
     });
   }
   const rejected = new Set(overrides.reject.map((r) => [r.a, r.b].sort().join('|')));
-  const result = cluster(events, candidatePairs(events), rejected, accepted);
+  const result = cluster(events, allPairs(events, related), rejected, accepted);
   const desired = new Map<string, string>();
   for (const h of result.happenings) for (const mm of h.members) desired.set(`${mm.tracker}/${mm.event}`, h.id);
   return { result, desired, duplicates: crossTrackerDuplicates(events), events };
@@ -229,7 +242,8 @@ function main(): void {
   }
 
   const overrides = readJson<Overrides>(OVERRIDES_PATH, { version: 1, reject: [] });
-  const p = plan(corpus, overrides, acceptedPairKeys(ROOT));
+  const related = mutualRelatedPairs(declaredRelated(ROOT, new Set(corpus.events.map((e) => e.tracker))));
+  const p = plan(corpus, overrides, acceptedPairKeys(ROOT), related);
   const met = metric(p, corpus);
   console.log(
     `Events ${met.events}; sharing an article with another tracker ${met.crossTrackerDuplicateEvents} (${(met.duplicateShare * 100).toFixed(1)} %); ` +
@@ -260,6 +274,7 @@ function main(): void {
     method:
       `Candidates: events of two trackers citing one article (scripts/lib/related-trackers.ts articleKey; articles cited by more than ${MAX_EVENTS_PER_ARTICLE} events are roundups and ignored) within ${WINDOW_DAYS} days. ` +
       `Grouped only when the titles agree as well (titleOverlap of scripts/lib/self-review.ts): ${CONFIRM_RULES.map((r, i) => `rule ${i + 1} overlap >= ${r.overlap} and >= ${r.common} common words${r.entity ? ' and a shared title actor' : ''}${r.sameDay ? ' on the same day' : ''}`).join('; ')}. ` +
+      `Two trackers that declare each other related may be grouped on rule 1 alone, without a shared article, within ${TITLE_ONLY_MAX_DAYS} day. ` +
       'Single-signal pairs are not grouped and are listed here; ontology/happenings/overrides.json rejects a pair for good.',
     metric: met,
     notGrouped: notGrouped.map((d) => ({ a: d.a, b: d.b, decision: d.decision, overlap: d.overlap, common: d.common, days: d.days, article: d.articles[0], reason: d.reason })),

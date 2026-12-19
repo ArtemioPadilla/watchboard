@@ -204,8 +204,12 @@ export const HappeningSchema = z
       .min(2),
     /** Union of the members' sources, best tier first. */
     sources: z.array(z.object({ url: z.string(), name: z.string().optional(), tier: z.number().int().min(1).max(4).optional() })),
-    /** Normalised article keys that paired the members. */
-    articles: z.array(z.string()).min(1),
+    /**
+     * Normalised article keys that paired the members. Empty for a group of
+     * two mutually related trackers whose titles agree without a shared
+     * article (scripts/ontology/lib/happenings.ts `titleOnlyPairs`).
+     */
+    articles: z.array(z.string()),
   })
   .superRefine((h, ctx) => {
     const trackers = h.members.map((m) => m.tracker);
