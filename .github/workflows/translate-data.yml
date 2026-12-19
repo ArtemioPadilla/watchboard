@@ -108,6 +108,13 @@ jobs:
       github.event_name == 'schedule')
     # Three agent sessions of four chunks each, then the deterministic steps.
     timeout-minutes: 150
+    # The workflow's own set, plus actions: write for "Trigger deploy".
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: write
     steps:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -525,6 +532,25 @@ jobs:
             exit 1
           fi
           echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger deploy
+        # A push made with GITHUB_TOKEN starts no workflow and deploy.yml's
+        # push trigger ignores trackers/**, so the translations published at
+        # 21:54 waited for the next nightly or the 19:30 safety net
+        # (round-2 pipelines audit, N6). Only when trackers were published:
+        # a memory-only commit changes nothing on the site.
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PUBLISHED: ${{ steps.validate.outputs.published || '0' }}
+        run: |
+          if [ "$PUBLISHED" = "0" ]; then
+            echo "Nothing published to the site; no deploy"
+            exit 0
+          fi
+          gh workflow run deploy.yml --repo "$REPO" --ref main
+          echo "Dispatched deploy.yml on main for ${PUBLISHED} published tracker(s)"
 
       # A meta or kpis string rejected in two runs keeps that /{locale}/ hero
       # or KPI strip in English: rejected strings are retried first in every
