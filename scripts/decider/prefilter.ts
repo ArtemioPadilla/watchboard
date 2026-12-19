@@ -246,7 +246,33 @@ function setOutputs(r: Pick<PrefilterResult, 'mode' | 'remaining' | 'dropped' | 
   );
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+/**
+ * `--gate`: the gate's verdict from the shadow numbers alone, before anything
+ * is served. Model and revision are not compared here (nothing is served yet);
+ * that only adds reasons to close, so "closed" now means closed after serving
+ * too, and an "open" is checked again by the prefilter against what it serves.
+ * Closed, the heavy scan neither downloads nor serves the model: with the gate
+ * closed the prefilter drops nothing, and the shadow numbers come from
+ * decider-shadow.yml, which serves its own copy. Any error reads as closed
+ * (the triage then gets every candidate, as with every other failure here).
+ */
+export function gateVerdict(shadowFile = join(dirname(PATHS.triageLog), '..', '_metrics', 'decider-shadow.json')): GateResult {
+  return readGate(shadowFile, '', '');
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1] && process.argv[2] === '--gate') {
+  let gate: GateResult;
+  try {
+    gate = gateVerdict(process.argv[3] || undefined);
+  } catch {
+    gate = evaluateGate(null);
+  }
+  const line = `Decision-model gate: ${describeGate(gate)}.` +
+    (gate.open ? ' Serving the model for the prefilter.' : ' The model is not served this run; decider-shadow.yml keeps measuring.');
+  console.log(line);
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `open=${gate.open}\n`);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Decision-model prefilter\n\n${line}\n`);
+} else if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   runPrefilter({ candidatesPath: process.argv[2] ?? '/tmp/hourly-candidates.json' })
     .then((r) => {
       setOutputs(r);

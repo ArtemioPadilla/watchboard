@@ -35,16 +35,20 @@
  * once it is. `trim` cuts a raised plan back to the floor when the quota
  * reading leaves no room for it. KPI_REFRESH_ADAPTIVE=off pins the floor.
  *
- * Order: the number of stale KPIs, capped at what one run checks
- * (MAX_KPIS_PER_TRACKER), then the oldest stale KPI, then the slug. Within a
- * tracker the KPIs go stalest first, except that the ones the previous attempt
- * could not find go last, so a retry starts with figures not yet tried.
+ * Order: trackers with a KPI that their own newer events contradict
+ * (scripts/check-kpi-contradictions.ts, `--contradictions <file>`) first, then
+ * the number of stale KPIs, capped at what one run checks
+ * (MAX_KPIS_PER_TRACKER), then the oldest stale KPI, then the slug. A
+ * contradicted KPI counts as stale whatever its date. Within a tracker the
+ * contradicted KPIs go first, then the stalest, except that the ones the
+ * previous attempt could not find go last, so a retry starts with figures not
+ * yet tried.
  *
  * The rotation never writes update-log.json: its `lastRun` drives the
  * nightly's cadence, and a KPI pass is not a tracker update.
  *
  * Usage:
- *   KPI_REFRESH_TRACKERS=8 npx tsx scripts/kpi-refresh-pick.ts pick --out plan.json [--slug <slug>] [--now ISO]
+ *   KPI_REFRESH_TRACKERS=8 npx tsx scripts/kpi-refresh-pick.ts pick --out plan.json [--slug <slug>] [--now ISO] [--contradictions kpi-contradictions.json]
  *     → GITHUB_OUTPUT: slugs_json, has_trackers, count; a table in the step summary
  *   npx tsx scripts/kpi-refresh-pick.ts trim --plan plan.json --reading probe.json [--quota-state public/_metrics/quota.json]
  *     → after the quota probe: a raised plan goes back to the floor unless the quota has room;
@@ -58,6 +62,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isStaleKpi, kpiAgeDays } from '../src/lib/kpi-freshness';
 import { TRACKER_SLUG_RE } from './lib/triage-plan';
 import { collectStaleKpis } from './check-data-freshness';
+import { loadContradictions } from './check-kpi-contradictions';
 import type { QuotaReading, QuotaStateFile } from './metrics/quota';
 import {
   SERIES_PATH, chooseCount, computeTrend, cooldownDaysFor, readSeries, trendLine,
@@ -74,6 +79,8 @@ export const MAX_TRACKERS = 20;
 export const MAX_KPIS_PER_TRACKER = 10;
 /** A tracker whose update-log moved this recently is left to the nightly. */
 export const SKIP_RECENT_HOURS = 24;
+/** A tracker with a contradicted KPI is retried after this many days at most. */
+export const CONTRADICTED_COOLDOWN_DAYS = 2;
 /** A tracker this rotation attempted this recently waits its turn. */
 export const COOLDOWN_DAYS = 7;
 /** A tracker whose last session ran fewer searches than it had KPIs is due again after this. */
@@ -162,11 +169,15 @@ export interface PlannedKpi {
   ageDays: number | null;
   /** The previous attempt could not find this one. */
   retry: boolean;
+  /** A newer event of the same tracker states a different figure. */
+  contradicted?: true;
 }
 
 export interface PlannedTracker {
   slug: string;
   staleCount: number;
+  /** How many of its KPIs a newer event of the tracker contradicts. */
+  contradictedCount?: number;
   oldestAgeDays: number | null;
   kpis: PlannedKpi[];
   /** The previous attempt ran fewer searches than it had KPIs. */
@@ -204,6 +215,8 @@ export interface PickOptions {
   cooldownDays?: number;
   /** Manual dispatch: this tracker only, skips and cooldown ignored. */
   only?: string;
+  /** slug → ids of KPIs the tracker's own newer events contradict (loadContradictions). */
+  contradicted?: Map<string, Set<string>>;
 }
 
 type RawKpi = { id?: unknown; label?: unknown; value?: unknown; source?: unknown; lastUpdated?: unknown; dayCounter?: unknown };
@@ -235,13 +248,15 @@ export function trackerCooldownDays(a: TrackerAttempt | undefined, baseDays: num
   return baseDays;
 }
 
-function plannedKpis(t: TrackerInput, now: Date, notFound: Set<string>, all: boolean): PlannedKpi[] {
+function plannedKpis(t: TrackerInput, now: Date, notFound: Set<string>, all: boolean, contradicted: Set<string> = new Set()): PlannedKpi[] {
   if (!Array.isArray(t.kpis)) return [];
   const out: PlannedKpi[] = [];
   for (const k of t.kpis as RawKpi[]) {
     if (!k || typeof k !== 'object' || k.dayCounter || typeof k.id !== 'string') continue;
     const lastUpdated = typeof k.lastUpdated === 'string' ? k.lastUpdated : undefined;
-    if (!all && !isStaleKpi({ lastUpdated }, now)) continue;
+    const wrong = contradicted.has(k.id);
+    // A KPI its own tracker's newer events disprove is stale whatever its date.
+    if (!all && !wrong && !isStaleKpi({ lastUpdated }, now)) continue;
     out.push({
       id: k.id,
       label: String(k.label ?? ''),
@@ -250,10 +265,18 @@ function plannedKpis(t: TrackerInput, now: Date, notFound: Set<string>, all: boo
       lastUpdated: lastUpdated ?? null,
       ageDays: kpiAgeDays({ lastUpdated }, now),
       retry: notFound.has(k.id),
+      ...(wrong ? { contradicted: true as const } : {}),
     });
   }
-  // Not tried last time first, then oldest (undated counts as oldest), then id.
-  return out.sort((a, b) => Number(a.retry) - Number(b.retry) || ageKey(b.ageDays) - ageKey(a.ageDays) || a.id.localeCompare(b.id));
+  // Contradicted first, then not tried last time, then oldest (undated
+  // counts as oldest), then id.
+  return out.sort(
+    (a, b) =>
+      Number(!!b.contradicted) - Number(!!a.contradicted) ||
+      Number(a.retry) - Number(b.retry) ||
+      ageKey(b.ageDays) - ageKey(a.ageDays) ||
+      a.id.localeCompare(b.id),
+  );
 }
 
 export function planRefresh(inputs: TrackerInput[], state: KpiRefreshState, now: Date, opts: PickOptions): Plan {
@@ -275,9 +298,10 @@ export function planRefresh(inputs: TrackerInput[], state: KpiRefreshState, now:
     const attempt = state.trackers[t.slug];
     // After a thin session its not-found KPIs were barely tried: they are not pushed back.
     const notFound = new Set(underResearched(attempt) ? [] : attempt?.notFound ?? []);
+    const wrong = opts.contradicted?.get(t.slug);
     // A manual run on one tracker checks its oldest KPIs even when none is stale yet.
-    const stale = plannedKpis(t, now, notFound, false);
-    const kpis = stale.length || !opts.only ? stale : plannedKpis(t, now, notFound, true);
+    const stale = plannedKpis(t, now, notFound, false, wrong);
+    const kpis = stale.length || !opts.only ? stale : plannedKpis(t, now, notFound, true, wrong);
     if (!kpis.length) continue;
     eligible.push({ t, stale, kpis, attempt });
   }
@@ -297,14 +321,21 @@ export function planRefresh(inputs: TrackerInput[], state: KpiRefreshState, now:
         continue;
       }
       const last = Date.parse(attempt?.lastAttempt ?? '');
-      if (!Number.isNaN(last) && now.getTime() - last < trackerCooldownDays(attempt, baseCooldown) * DAY) {
+      // A KPI a newer event of the tracker contradicts is wrong now, not merely
+      // old: it waits at most CONTRADICTED_COOLDOWN_DAYS, not the full cooldown.
+      const cooldown = stale.some((k) => k.contradicted)
+        ? Math.min(CONTRADICTED_COOLDOWN_DAYS, trackerCooldownDays(attempt, baseCooldown))
+        : trackerCooldownDays(attempt, baseCooldown);
+      if (!Number.isNaN(last) && now.getTime() - last < cooldown * DAY) {
         plan.skipped.cooldown.push(t.slug);
         continue;
       }
     }
+    const contradictedCount = stale.filter((k) => k.contradicted).length;
     candidates.push({
       slug: t.slug,
       staleCount: stale.length,
+      ...(contradictedCount ? { contradictedCount } : {}),
       oldestAgeDays: oldestAge(kpis),
       kpis: kpis.slice(0, maxKpis),
       ...(underResearched(attempt)
@@ -315,6 +346,7 @@ export function planRefresh(inputs: TrackerInput[], state: KpiRefreshState, now:
 
   candidates.sort(
     (a, b) =>
+      Number((b.contradictedCount ?? 0) > 0) - Number((a.contradictedCount ?? 0) > 0) ||
       Math.min(b.staleCount, maxKpis) - Math.min(a.staleCount, maxKpis) ||
       ageKey(b.oldestAgeDays) - ageKey(a.oldestAgeDays) ||
       a.slug.localeCompare(b.slug),
@@ -338,6 +370,7 @@ export function renderBrief(t: PlannedTracker): string {
     const when = k.lastUpdated === null ? 'never dated' : `last verified ${k.lastUpdated.slice(0, 10)} (${k.ageDays} days ago)`;
     lines.push(
       `- id "${k.id}" — ${k.label} — value "${k.value}" — source "${k.source}" — ${when}` +
+        (k.contradicted ? ' — a newer event of this tracker states a different figure: check it first' : '') +
         (k.retry ? ' — not found by the previous attempt' : ''),
     );
   }
@@ -471,7 +504,7 @@ export function renderPlanSummary(plan: Plan): string {
   if (plan.trackers.length) {
     lines.push('| Tracker | Stale KPIs | Oldest | Checking |', '|---|---|---|---|');
     for (const t of plan.trackers) {
-      lines.push(`| ${t.slug} | ${t.staleCount} | ${t.oldestAgeDays === null ? 'undated' : `${t.oldestAgeDays}d`} | ${t.kpis.length} |`);
+      lines.push(`| ${t.slug} | ${t.staleCount}${t.contradictedCount ? ` (${t.contradictedCount} contradicted)` : ''} | ${t.oldestAgeDays === null ? 'undated' : `${t.oldestAgeDays}d`} | ${t.kpis.length} |`);
     }
   }
   return lines.join('\n') + '\n\n';
@@ -506,7 +539,11 @@ function main() {
       size = decideSize({ floor, adaptive: adaptiveEnabled(process.env.KPI_REFRESH_ADAPTIVE), state, trend, now });
       console.log(`[kpi-refresh] size ${size.count} (floor ${floor}, ${size.direction}): ${size.reason}`);
     }
-    const plan = planRefresh(loadInputs(), state, now, { count: size?.count ?? floor, only });
+    // Fresh from check-kpi-contradictions.ts in the same job (--contradictions),
+    // or the nightly's committed copy; none = no contradiction ordering.
+    const contradicted = loadContradictions(arg('--contradictions') ?? undefined);
+    if (contradicted.size) console.log(`[kpi-refresh] ${[...contradicted.values()].reduce((n, x) => n + x.size, 0)} contradicted KPI(s) on ${contradicted.size} tracker(s) go first`);
+    const plan = planRefresh(loadInputs(), state, now, { count: size?.count ?? floor, only, contradicted });
     if (size) plan.adaptive = { ...size, cooldownDays: plan.cooldownDays ?? COOLDOWN_DAYS };
     if (only && !plan.trackers.length) {
       console.error(`::error::${only} is not an active live tracker with KPIs to check`);

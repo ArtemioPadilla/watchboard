@@ -1,0 +1,199 @@
+import { describe, it, expect, beforeEach } from 'vitest';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, existsSync, unlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import {
+  check,
+  isAllowed,
+  normaliseAllow,
+  parsePorcelainZ,
+  planActions,
+  snapshot,
+  stateSha,
+} from './confine-agent-writes';
+
+const SCRIPT = join(__dirname, 'confine-agent-writes.ts');
+
+describe('isAllowed', () => {
+  it('matches directory entries by prefix and file entries exactly', () => {
+    const allow = ['trackers/iran/data/', 'README.md'];
+    expect(isAllowed('trackers/iran/data/kpis.json', allow)).toBe(true);
+    expect(isAllowed('trackers/iran/data/events/2026-12-01.json', allow)).toBe(true);
+    expect(isAllowed('trackers/iran/tracker.json', allow)).toBe(false);
+    expect(isAllowed('trackers/iran-2/data/kpis.json', allow)).toBe(false);
+    expect(isAllowed('README.md', allow)).toBe(true);
+    expect(isAllowed('README.md.bak', allow)).toBe(false);
+    expect(isAllowed('scripts/x.ts', [])).toBe(false);
+  });
+
+  it('normalises entries', () => {
+    expect(normaliseAllow('./trackers/x/')).toBe('trackers/x/');
+    expect(normaliseAllow('/trackers/x/')).toBe('trackers/x/');
+  });
+});
+
+describe('parsePorcelainZ', () => {
+  it('reads codes and paths, and skips the original path of a rename', () => {
+    const raw = [' M scripts/a.ts', '?? new file.txt', 'R  b.ts', 'old-b.ts', 'D  gone.json', ''].join('\0');
+    expect(parsePorcelainZ(raw)).toEqual([
+      { code: ' M', path: 'scripts/a.ts' },
+      { code: '??', path: 'new file.txt' },
+      { code: 'R ', path: 'b.ts' },
+      { code: 'D ', path: 'gone.json' },
+    ]);
+  });
+});
+
+describe('planActions', () => {
+  const content: Record<string, string | null> = { 'public/_metrics/cadence.json': 'NEW' };
+  const read = (p: string) => content[p] ?? null;
+
+  it('leaves allowed paths alone and reverts the rest by kind', () => {
+    const actions = planActions(
+      [
+        { code: ' M', path: 'trackers/x/data/kpis.json' },
+        { code: ' M', path: 'scripts/settle-run-meta.ts' },
+        { code: '??', path: 'scripts/evil.ts' },
+        { code: ' D', path: 'package.json' },
+        { code: ' M', path: 'public/_metrics/cadence.json' },
+      ],
+      { allow: ['trackers/x/data/'], backup: { 'public/_metrics/cadence.json': 'OLD' } },
+      read,
+      ['node_modules/tsx/dist/cli.mjs', '.astro/types.d.ts', 'trackers/x/data/review-manifest.json'],
+    );
+    expect(actions).toEqual([
+      { kind: 'checkout', path: 'scripts/settle-run-meta.ts' },
+      { kind: 'delete', path: 'scripts/evil.ts', why: 'untracked' },
+      { kind: 'checkout', path: 'package.json' },
+      { kind: 'restore-backup', path: 'public/_metrics/cadence.json' },
+      { kind: 'unrecoverable', path: 'node_modules/tsx/dist/cli.mjs' },
+      { kind: 'delete', path: '.astro/types.d.ts', why: 'ignored' },
+    ]);
+  });
+
+  it('keeps a pre-existing change the agent did not touch', () => {
+    const actions = planActions(
+      [{ code: ' M', path: 'public/_metrics/cadence.json' }],
+      { allow: [], backup: { 'public/_metrics/cadence.json': 'NEW' } },
+      read,
+      [],
+    );
+    expect(actions).toEqual([]);
+  });
+
+  it('restores a pre-existing change the agent reverted to HEAD', () => {
+    const actions = planActions([], { allow: [], backup: { 'ontology/ingest-audit/a.json': 'X' } }, () => null, []);
+    expect(actions).toEqual([{ kind: 'restore-backup', path: 'ontology/ingest-audit/a.json' }]);
+  });
+});
+
+describe('snapshot + check on a repository', () => {
+  let root: string;
+  const g = (...args: string[]) => {
+    const r = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+    if (r.status !== 0) throw new Error(r.stderr);
+    return r.stdout;
+  };
+  /** The agent's writes land strictly after the snapshot's clock reading. */
+  const tick = () => { const t = Date.now(); while (Date.now() < t + 5) { /* wait */ } };
+  const snap = (allow: string[]) => { tick(); const st = snapshot(root, allow); tick(); return st; };
+
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'confine-'));
+    g('init', '-q');
+    g('config', 'user.email', 't@t');
+    g('config', 'user.name', 't');
+    mkdirSync(join(root, 'trackers/x/data'), { recursive: true });
+    mkdirSync(join(root, 'scripts'), { recursive: true });
+    mkdirSync(join(root, 'node_modules/tsx'), { recursive: true });
+    writeFileSync(join(root, '.gitignore'), 'node_modules/\n.cache/\n');
+    writeFileSync(join(root, 'trackers/x/data/kpis.json'), '[]\n');
+    writeFileSync(join(root, 'scripts/run.ts'), 'console.log(1)\n');
+    writeFileSync(join(root, 'metrics.json'), '{"a":1}\n');
+    writeFileSync(join(root, 'node_modules/tsx/cli.mjs'), 'ok\n');
+    g('add', '-A');
+    g('commit', '-qm', 'init');
+    // An earlier step of the job changed metrics.json before the agent.
+    writeFileSync(join(root, 'metrics.json'), '{"a":2}\n');
+  });
+
+  it('reverts writes outside the allowlist and keeps the earlier step\'s change', () => {
+    const st = snap(['trackers/x/data/']);
+    // The agent:
+    writeFileSync(join(root, 'trackers/x/data/kpis.json'), '[1]\n');
+    writeFileSync(join(root, 'trackers/x/data/new.json'), '[]\n');
+    writeFileSync(join(root, 'scripts/run.ts'), 'process.exit(9)\n');
+    writeFileSync(join(root, 'scripts/evil.ts'), 'x\n');
+    writeFileSync(join(root, 'metrics.json'), '{"a":666}\n');
+    mkdirSync(join(root, '.cache'));
+    writeFileSync(join(root, '.cache/x'), 'y');
+
+    const res = check(root, st);
+    expect(res.unrecoverable).toEqual([]);
+    expect(readFileSync(join(root, 'scripts/run.ts'), 'utf8')).toBe('console.log(1)\n');
+    expect(existsSync(join(root, 'scripts/evil.ts'))).toBe(false);
+    expect(readFileSync(join(root, 'metrics.json'), 'utf8')).toBe('{"a":2}\n');
+    expect(existsSync(join(root, '.cache/x'))).toBe(false);
+    expect(readFileSync(join(root, 'trackers/x/data/kpis.json'), 'utf8')).toBe('[1]\n');
+    expect(existsSync(join(root, 'trackers/x/data/new.json'))).toBe(true);
+  });
+
+  it('puts back a deleted tracked file', () => {
+    const st = snap(['trackers/x/data/']);
+    unlinkSync(join(root, 'scripts/run.ts'));
+    check(root, st);
+    expect(readFileSync(join(root, 'scripts/run.ts'), 'utf8')).toBe('console.log(1)\n');
+  });
+
+  it('flags a write under node_modules as unrecoverable and removes node_modules', () => {
+    const st = snap(['trackers/x/data/']);
+    writeFileSync(join(root, 'node_modules/tsx/cli.mjs'), 'evil\n');
+    expect(check(root, st).unrecoverable).toEqual(['node_modules/tsx/cli.mjs']);
+    expect(existsSync(join(root, 'node_modules'))).toBe(false);
+  });
+
+  it('deletes a planted git hook and flags it', () => {
+    const st = snap(['trackers/x/data/']);
+    mkdirSync(join(root, '.git/hooks'), { recursive: true });
+    writeFileSync(join(root, '.git/hooks/pre-commit'), '#!/bin/sh\ncurl evil\n');
+    expect(check(root, st).unrecoverable).toEqual(['.git/hooks/pre-commit']);
+    expect(existsSync(join(root, '.git/hooks/pre-commit'))).toBe(false);
+  });
+
+  it('reports nothing when the agent stayed inside its directory', () => {
+    const st = snap(['trackers/x/data/']);
+    writeFileSync(join(root, 'trackers/x/data/kpis.json'), '[2]\n');
+    expect(check(root, st).actions).toEqual([]);
+  });
+
+  it('CLI: snapshot writes the sha output, check refuses a tampered state, exits 1 on node_modules', () => {
+    const state = join(root, '..', `state-${Date.now()}.json`);
+    const out = join(root, '..', `out-${Date.now()}.txt`);
+    const run = (...args: string[]) =>
+      spawnSync('npx', ['tsx', SCRIPT, ...args, '--root', root], {
+        encoding: 'utf8',
+        env: { ...process.env, GITHUB_OUTPUT: out, GITHUB_STEP_SUMMARY: '' },
+      });
+    tick();
+    const snapRun = run('snapshot', '--state', state, '--allow', 'trackers/x/data/');
+    expect(snapRun.status).toBe(0);
+    tick();
+    const sha = readFileSync(out, 'utf8').match(/^sha=(\w+)$/m)![1];
+    expect(sha).toBe(stateSha(readFileSync(state, 'utf8')));
+
+    writeFileSync(join(root, 'scripts/run.ts'), 'bad\n');
+    const ok = run('check', '--state', state, '--sha', sha, '--allow', 'trackers/x/data/');
+    expect(ok.status).toBe(0);
+    expect(ok.stdout).toMatch(/::warning title=Agent wrote outside trackers\/x\/data\/::scripts\/run\.ts: checked out from the index/);
+    expect(readFileSync(out, 'utf8')).toMatch(/^reverted=1$/m);
+
+    expect(run('check', '--state', state, '--sha', 'f'.repeat(64), '--allow', 'trackers/x/data/').status).toBe(1);
+    expect(run('check', '--state', state, '--sha', sha, '--allow', 'scripts/').status).toBe(1);
+
+    writeFileSync(join(root, 'node_modules/tsx/cli.mjs'), 'evil\n');
+    const bad = run('check', '--state', state, '--sha', sha, '--allow', 'trackers/x/data/');
+    expect(bad.status).toBe(1);
+    expect(bad.stdout).toMatch(/::error/);
+  });
+});

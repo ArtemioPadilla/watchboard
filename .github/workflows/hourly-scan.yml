@@ -234,9 +234,20 @@ jobs:
           echo "n=$n" >> "$GITHUB_OUTPUT"
           echo "decision-model prefilter: $n candidate(s)"
 
+      # The gate first: closed, the prefilter drops nothing, so the 9.6 GB
+      # model is neither downloaded nor served (3-5 min of every heavy scan).
+      # The shadow numbers that open it come from decider-shadow.yml, which
+      # serves its own copy, so nothing is lost. An open verdict here is
+      # checked again by the prefilter against the model actually served.
+      - name: Read the decision-model gate
+        id: decider-gate
+        if: fromJSON(steps.decider-count.outputs.n || '0') >= 3
+        continue-on-error: true
+        run: npx tsx scripts/decider/prefilter.ts --gate
+
       # The model is 9.6 GB of bf16 weights; the runner starts with ~14 GB free.
       - name: Free disk for the decision model
-        if: fromJSON(steps.decider-count.outputs.n || '0') >= 3
+        if: fromJSON(steps.decider-count.outputs.n || '0') >= 3 && steps.decider-gate.outputs.open == 'true'
         continue-on-error: true
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup || true
@@ -244,14 +255,14 @@ jobs:
 
       - name: Serve the decision model
         id: decider
-        if: fromJSON(steps.decider-count.outputs.n || '0') >= 3
+        if: fromJSON(steps.decider-count.outputs.n || '0') >= 3 && steps.decider-gate.outputs.open == 'true'
         continue-on-error: true
         timeout-minutes: 12
         uses: ./.github/actions/decider-serve
 
       - name: Decision-model prefilter
         id: decider-prefilter
-        if: fromJSON(steps.decider-count.outputs.n || '0') >= 3
+        if: fromJSON(steps.decider-count.outputs.n || '0') >= 3 && steps.decider-gate.outputs.open == 'true'
         continue-on-error: true
         timeout-minutes: 8
         env:
@@ -287,7 +298,7 @@ jobs:
           claude_args: >-
             --allowedTools "Read,Write" --add-dir /tmp
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
-          show_full_output: true
+          show_full_output: false
           prompt: |
             You are the news triage agent for Watchboard. Read four files, then write ONE output file. Do all four reads in your first turn, in parallel, then write the output.
             Now is ${{ steps.triage_ctx.outputs.now }} (UTC).
@@ -504,7 +515,7 @@ jobs:
 
   act:
     needs: scan
-    if: needs.scan.outputs.has_actions == 'true'
+    if: ${{ !cancelled() && needs.scan.result == 'success' && needs.scan.outputs.has_actions == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -529,6 +540,9 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: main
+          # The agents below read web pages: no token in .git/config for them.
+          # "Commit and push" sets the remote with GITHUB_TOKEN itself.
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -708,6 +722,14 @@ jobs:
         run: |
           if [ "$HAS_ES_CHANNEL" = "true" ]; then echo "ask=true" >> "$GITHUB_OUTPUT"; else echo "ask=false" >> "$GITHUB_OUTPUT"; fi
 
+      # Anything the agent writes outside trackers/<slug>/data/ is put back
+      # right after it, before any later step runs repo code
+      # (scripts/ci/confine-agent-writes.ts).
+      - name: Snapshot before the update agent
+        id: confine
+        if: matrix.entry.type == 'update'
+        run: npx tsx scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine.json" --allow "trackers/$TRACKER/data/"
+
       - name: Update tracker data
         id: update
         if: matrix.entry.type == 'update'
@@ -785,6 +807,12 @@ jobs:
 
             FINALLY: return `eventIds` (the ids of events you created or updated), `sections` (only the files you actually wrote — never one you did not touch) and, when you wrote nothing, `skipReason`. Your reply is validated against a JSON schema.
             ${{ steps.es.outputs.ask == 'true' && 'When you wrote or updated an event, also return `summaryEs`: the triage item''s summary as ONE sentence in Spanish (Mexican/neutral register, sentence case, the same facts and the same figures, nothing added; "tracker" stays "tracker"; at most 300 characters). It is published as is in the Spanish channel; a sentence that is not Spanish or adds a figure is discarded.' || '' }}
+
+      - name: Confine the update agent's writes
+        if: ${{ !cancelled() && steps.confine.outcome == 'success' }}
+        env:
+          CONFINE_SHA: ${{ steps.confine.outputs.sha }}
+        run: npx tsx scripts/ci/confine-agent-writes.ts check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA" --allow "trackers/$TRACKER/data/"
 
       - name: Assess update outcome
         id: update_outcome
@@ -907,6 +935,8 @@ jobs:
           ENTRY_DATA: ${{ matrix.entry.data }}
           TRACKER_SLUG: ${{ matrix.entry.tracker }}
           STRUCTURED_OUTPUT: ${{ steps.update.outputs.structured_output }}
+          # The report when the action dropped it after a turn overrun (#642).
+          EXECUTION_FILE: ${{ steps.update.outputs.execution_file }}
         run: npx tsx scripts/ci/write-breaking-digest.ts
 
       - name: Scaffold new tracker from template
@@ -924,6 +954,11 @@ jobs:
         run: |
           npx tsx scripts/ci/draft-tracker.ts scaffold "$TRACKER"
           bash scripts/ci/set-output-file.sh brief "$BRIEF_FILE"
+
+      - name: Snapshot before the new-tracker agent
+        id: confine_new
+        if: matrix.entry.type == 'new_tracker'
+        run: npx tsx scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-new.json" --allow "trackers/$TRACKER/"
 
       - name: Create new tracker
         if: matrix.entry.type == 'new_tracker'
@@ -1002,6 +1037,12 @@ jobs:
             STEP 6: Decide if historical seeding is needed:
             - If this is a sudden event (earthquake, attack, etc.) write "false" to /tmp/should-seed.txt
             - If this is an ongoing situation with history write "true" to /tmp/should-seed.txt
+
+      - name: Confine the new-tracker agent's writes
+        if: ${{ !cancelled() && steps.confine_new.outcome == 'success' }}
+        env:
+          CONFINE_SHA: ${{ steps.confine_new.outputs.sha }}
+        run: npx tsx scripts/ci/confine-agent-writes.ts check --state "$RUNNER_TEMP/confine-new.json" --sha "$CONFINE_SHA" --allow "trackers/$TRACKER/"
 
       - name: Mark new tracker as draft
         # D9 / E7-04: an auto-created tracker waits for a human. The prompt
@@ -1423,7 +1464,8 @@ jobs:
 
   trigger-deploy:
     needs: act
-    if: always() && needs.act.result != 'skipped'
+    # !cancelled(): a cancelled heavy scan does not deploy half its work.
+    if: ${{ !cancelled() && needs.act.result != 'skipped' }}
     runs-on: ubuntu-latest
     steps:
       - name: Trigger deploy if breaking news was published
@@ -1446,7 +1488,10 @@ jobs:
   # five commits for chore(hourly) and must not see this one in their place.
   metrics-index:
     needs: [act, trigger-deploy]
-    if: always() && needs.act.result != 'skipped'
+    # trigger-deploy is needed only for ordering (it reads the last five
+    # commits); its failure must not cost the index, so only "skipped" (no
+    # act matrix) and a cancelled run stop this job.
+    if: ${{ !cancelled() && needs.act.result != 'skipped' && needs.trigger-deploy.result != 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

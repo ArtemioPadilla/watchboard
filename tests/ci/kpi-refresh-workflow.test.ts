@@ -125,7 +125,7 @@ describe('kpi-refresh.yml', () => {
 
   it('finalize commits only the files the check wrote, pushes with push-state.sh, then deploys and gates', () => {
     const f = job('finalize');
-    expect(f).toMatch(/if: always\(\) && needs\.resolve\.outputs\.has_trackers == 'true'/);
+    expect(f).toMatch(/if: \$\{\{ !cancelled\(\) && needs\.resolve\.outputs\.has_trackers == 'true' && needs\.refresh\.result != 'skipped' \}\}/);
     expect(stepNames(f).slice(-4)).toEqual(['Check and apply', 'Commit and push', 'Trigger deploy', 'Gate']);
     const push = step(f, 'Commit and push');
     expect(push).toContain('done < "$RUNNER_TEMP/kpi-files.txt"');

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import type { Candidate } from '../hourly-types';
 import { evaluateGate } from '../../src/lib/decider-gate';
 import { lightAlertedUrls, planPrefilter, PREFILTER_REASON, verdict, type PrefilterRow } from './prefilter-plan';
-import { runPrefilter } from './prefilter';
+import { gateVerdict, runPrefilter } from './prefilter';
 
 const MODEL = 'StrandsAgents/strands-decider-E2B-gemma4-v2-2611';
 const REV = 'eca68159a790d1e7ff93559d166dc3fbe24d5975';
@@ -240,5 +240,33 @@ describe('runPrefilter', () => {
     await expect(run({ heavyTriageFile: dir })).rejects.toThrow();
     expect(readFileSync(paths.candidatesPath, 'utf8')).toBe(before);
     expect(existsSync(`${paths.candidatesPath}.prefilter`)).toBe(false);
+  });
+});
+
+describe('gateVerdict (read before the model is served)', () => {
+  const file = (content: string | null) => {
+    const p = join(mkdtempSync(join(tmpdir(), 'gate-')), 'decider-shadow.json');
+    if (content !== null) writeFileSync(p, content);
+    return p;
+  };
+
+  it('is open on the shadow numbers alone, whatever model the file names (the prefilter checks that after serving)', () => {
+    expect(gateVerdict(file(JSON.stringify(shadow(7)))).open).toBe(true);
+    expect(gateVerdict(file(JSON.stringify({ ...shadow(7), model: 'other/model' }))).open).toBe(true);
+  });
+
+  it('is closed with too few days, no file or an unreadable one, so the model is not served', () => {
+    expect(gateVerdict(file(JSON.stringify(shadow(2)))).open).toBe(false);
+    expect(gateVerdict(file(null)).open).toBe(false);
+    expect(gateVerdict(file('{not json')).open).toBe(false);
+  });
+
+  it('closed before serving means closed after serving too', () => {
+    for (const days of [0, 2, 6, 7]) {
+      const content = JSON.stringify(shadow(days));
+      const before = gateVerdict(file(content)).open;
+      const after = evaluateGate(JSON.parse(content), { model: MODEL, revision: REV }).open;
+      if (!before) expect(after).toBe(false);
+    }
   });
 });
