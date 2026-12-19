@@ -17,7 +17,9 @@
  * (daily partitions up to today) against the hero's own dates — `meta.provenance.generatedAt`
  * (when the hero was written) and the latest date the subtitle mentions. A
  * tracker is stale when either is more than `--max-lag` days (7) behind the
- * newest event. A hero with no provenance and no dated subtitle is listed as
+ * newest event, or when its headline states a count that one of its KPIs,
+ * verified after the hero was written, contradicts
+ * (check-kpi-contradictions.ts heroContradictions). A hero with no provenance and no dated subtitle is listed as
  * undated, not stale.
  *
  * Political: an entry whose role says the person holds an office now
@@ -40,6 +42,7 @@
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { heroContradictions, type KpiLike } from './check-kpi-contradictions';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT_PATH = 'public/_metrics/hero-freshness.json';
@@ -269,7 +272,16 @@ export function checkAll(opts: { root?: string; now: Date; maxLag?: number; poli
     // era) has no present for its hero to fall behind.
     if (cfg.temporal === 'historical' && (!newest || newest < recentFrom)) continue;
     report.trackersChecked++;
-    const st = heroStatus(slug, readJson<MetaLike>(join(dir, 'data', 'meta.json'), {}), newest, today, report.maxLagDays);
+    const meta = readJson<MetaLike>(join(dir, 'data', 'meta.json'), {});
+    const st = heroStatus(slug, meta, newest, today, report.maxLagDays);
+    // A headline count that a KPI verified later contradicts ("12,484 confirmed
+    // cases" under a 13,210 KPI): the hero is behind its own KPIs.
+    const kpis = readJson<KpiLike[]>(join(dir, 'data', 'kpis.json'), []);
+    for (const h of Array.isArray(kpis) ? heroContradictions(slug, kpis, meta, opts.now.getUTCFullYear()) : []) {
+      if (h.newer !== 'kpi') continue;
+      st.reasons.push(`headline says ${h.eventFigures.join(', ')}; KPI "${h.label}" (${h.kpiLastUpdated}) says ${h.kpiFigures.join(', ')}`);
+      st.stale = true;
+    }
     report.trackers.push(st);
     if (st.stale) report.stale.push(slug);
     if (st.undated) report.undated.push(slug);
