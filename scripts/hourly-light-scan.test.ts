@@ -694,4 +694,18 @@ describe('entity routing (ontology ON-11): every focus tracker queued, one publi
     expect(pending.entries[0].candidate.alsoTrackers).toBeUndefined();
     expect(alsoQueuedNote(route)).toBe('');
   });
+
+  it('a country tracker added by the fan-out is queued once, named as such in the log, and gets no alert of its own', () => {
+    const cand = story('Houthis strike Aramco facility in Jeddah, killing two', 'https://www.reuters.com/d');
+    const route = routeCandidate(cand, indices, houthis, ['israel']);
+    expect(route.countryTrackers).toEqual(['israel']);
+    const pending: PendingCandidates = { version: 1, entries: [] };
+    expect(queueRouted(pending, new Set(), cand, route)).toBe(true);
+    expect(pending.entries).toHaveLength(1);
+    expect(pending.entries[0].candidate.alsoTrackers).toContain('israel');
+    expect(pending.entries[0].candidate.matchedTracker).toBe(route.tracker);
+    const note = alsoQueuedNote(route, new Map([['QH', 'Houthis']]));
+    expect(note).toMatch(/israel \(country tracker\)$/);
+    expect(note).not.toMatch(/israel.*Houthis/);
+  });
 });

@@ -26,11 +26,13 @@
  *    per-tracker validation and hash recording (`processRun`) then runs
  *    unchanged on those files.
  *
- * Priority (what a reader sees first): tiers across all trackers, trackers by
- * activity index within a tier (`src/lib/activity-index.ts`, the homepage's
- * relevance signal). Serving is per file since #591, so the meta of the 60th
- * tracker is worth more than the 300th-oldest partition of the first one;
- * that is why the order is tier-major rather than tracker-major.
+ * Priority (what a reader sees first, `priority.ts`): tiers across all
+ * trackers — front (meta + kpis), events of the last 7 days, digests of the
+ * last 14 days, then the backlog — and within a tier Mexico, Latin America,
+ * then the rest by traffic and activity index. Serving is per file since
+ * #591, so the meta of the 60th tracker is worth more than the 300th-oldest
+ * partition of the first one; that is why the order is tier-major rather
+ * than tracker-major.
  *
  * Pure apart from the `*FromDisk` helpers at the bottom.
  */
@@ -41,6 +43,7 @@ import { parseLocated, applyEdits, type JsonNode, type TextEdit } from '../lib/j
 import { findUntranslated, LOCALES, type CheckedLocale } from '../check-translations.js';
 import { computeActivity, countKpiDeltas } from '../../src/lib/activity-index.js';
 import { compareDigests, compareToSource, FIELD_SPECS, readHashes, sha256 as sha256Bytes, specKeyFor } from '../lib/translation-run.js';
+import { priorityOf, type Priority } from './priority.js';
 
 export const sha256 = (s: string): string => createHash('sha256').update(s).digest('hex');
 
@@ -139,50 +142,12 @@ export function lookup(m: Memory, english: string): string | undefined {
 }
 
 // ── Priority ──────────────────────────────────────────────────────────────
-
-/** Events newer than this are "recent" and go right after the digests head. */
-export const RECENT_EVENT_DAYS = 30;
-/** Digest entries translated early; the rest of the log waits for tier 7. */
-export const DIGEST_HEAD = 10;
-
-export const TIERS = {
-  meta: 0,
-  kpis: 1,
-  digestsHead: 2,
-  recentEvents: 3,
-  timeline: 4,
-  claimsPolitical: 5,
-  otherFiles: 6,
-  /** Older partitions and older digest entries. */
-  tail: 7,
-} as const;
+// The order lives in priority.ts: front (meta + kpis), events of the last 7
+// days, digests of the last 14, then the backlog; Mexico and Latin America
+// first inside each tier.
+export { TIERS, RECENT_EVENT_DAYS, RECENT_DIGEST_DAYS } from './priority.js';
 
 const DAY_MS = 86_400_000;
-
-/** Tier of a file (digests: of its head; see `tierOfString`), and a sub-order (newer partitions first). */
-export function fileTier(rel: string, now: number): { tier: number; sub: number } {
-  if (rel === 'meta.json') return { tier: TIERS.meta, sub: 0 };
-  if (rel === 'kpis.json') return { tier: TIERS.kpis, sub: 0 };
-  if (rel === 'digests.json') return { tier: TIERS.digestsHead, sub: 0 };
-  const m = /^events\/(\d{4}-\d{2}-\d{2})\.json$/.exec(rel);
-  if (m) {
-    const t = Date.parse(`${m[1]}T00:00:00Z`);
-    const age = Number.isFinite(t) ? (now - t) / DAY_MS : Infinity;
-    // Newer first: sub is the negated day number.
-    const sub = Number.isFinite(t) ? -Math.floor(t / DAY_MS) : 0;
-    return { tier: age <= RECENT_EVENT_DAYS ? TIERS.recentEvents : TIERS.tail, sub };
-  }
-  if (rel === 'timeline.json') return { tier: TIERS.timeline, sub: 0 };
-  if (rel === 'claims.json' || rel === 'political.json') return { tier: TIERS.claimsPolitical, sub: 0 };
-  return { tier: TIERS.otherFiles, sub: 0 };
-}
-
-/** Digest entries past the head drop to the tail tier. */
-export function tierOfString(rel: string, s: FoundString, now: number): { tier: number; sub: number } {
-  const base = fileTier(rel, now);
-  if (rel === 'digests.json' && s.rootIndex >= DIGEST_HEAD) return { tier: TIERS.tail, sub: 1e9 };
-  return base;
-}
 
 // ── The table ─────────────────────────────────────────────────────────────
 
@@ -194,6 +159,8 @@ export interface PendingFile {
   patterns: string[];
   /** The English file's parsed content. */
   data: unknown;
+  /** No locale file exists yet (never made, or purged): goes before a stale one in the front tier. */
+  missing?: boolean;
 }
 
 export interface TableItem {
@@ -205,6 +172,8 @@ export interface TableItem {
   f: string;
   text: string;
   tier: number;
+  /** `slug/rel` of the first (highest-priority) place the string occurs; reporting only, never sent to the model. */
+  src?: string;
   /**
    * A text longer than `SEGMENT_MAX` goes to the model in parts (`s12.1`,
    * `s12.2`, …), each on its own line, joined back with the English
@@ -272,13 +241,17 @@ export interface TableStats {
   queuedChars: number;
   /** Distinct strings and chars to translate per tier. */
   byTier: Record<number, { distinct: number; chars: number }>;
+  /** Distinct strings and chars this run sends, per tier. */
+  queuedByTier: Record<number, { distinct: number; chars: number }>;
 }
 
 /**
  * Order every pending string, drop memory hits, deduplicate (the first —
  * highest-priority — occurrence wins) and cut into chunks.
  *
- * `trackerRank` maps slug → position (0 = most visible).
+ * `trackerRank` maps slug → position (0 = most visible). `priority` is the
+ * order of a string (default `priorityOf`); the simulation passes the old one
+ * to compare.
  */
 export function buildStringTable(opts: {
   files: PendingFile[];
@@ -287,17 +260,19 @@ export function buildStringTable(opts: {
   now: number;
   maxChars: number;
   maxChunks: number;
+  priority?: (file: PendingFile, rootIndex: number, now: number) => Priority;
 }): StringTable {
   const { files, trackerRank, memory, now, maxChars, maxChunks } = opts;
-  type Occ = { s: FoundString; file: PendingFile; tier: number; sub: number; rank: number; fileOrder: number; order: number };
+  const priority = opts.priority ?? priorityOf;
+  type Occ = { s: FoundString; file: PendingFile; tier: number; group: number; sub: number; rank: number; fileOrder: number; order: number };
   const occs: Occ[] = [];
   files.forEach((file, fileOrder) => {
     collectStrings(file.data, file.patterns).forEach((s, order) => {
-      const { tier, sub } = tierOfString(file.rel, s, now);
-      occs.push({ s, file, tier, sub, rank: trackerRank.get(file.slug) ?? Number.MAX_SAFE_INTEGER, fileOrder, order });
+      const { tier, group, sub } = priority(file, s.rootIndex, now);
+      occs.push({ s, file, tier, group, sub, rank: trackerRank.get(file.slug) ?? Number.MAX_SAFE_INTEGER, fileOrder, order });
     });
   });
-  occs.sort((a, b) => a.tier - b.tier || a.rank - b.rank || a.sub - b.sub || a.fileOrder - b.fileOrder || a.order - b.order);
+  occs.sort((a, b) => a.tier - b.tier || a.group - b.group || a.rank - b.rank || a.sub - b.sub || a.fileOrder - b.fileOrder || a.order - b.order);
 
   const seen = new Set<string>();
   const ordered: TableItem[] = [];
@@ -316,7 +291,7 @@ export function buildStringTable(opts: {
     t.distinct++;
     t.chars += text.length;
     const specFile = o.file.rel.startsWith('events/') ? 'events' : o.file.rel;
-    ordered.push({ id: '', hash, f: `${specFile} ${o.s.pattern}`, text, tier: o.tier });
+    ordered.push({ id: '', hash, f: `${specFile} ${o.s.pattern}`, text, tier: o.tier, src: `${o.file.slug}/${o.file.rel}` });
   }
 
   const chunks: TableItem[][] = [];
@@ -339,6 +314,12 @@ export function buildStringTable(opts: {
   if (current.length && chunks.length < maxChunks) chunks.push(current);
 
   const queued = chunks.reduce((s, c) => s + c.length, 0);
+  const queuedByTier: TableStats['queuedByTier'] = {};
+  for (const item of chunks.flat()) {
+    const t = (queuedByTier[item.tier] ??= { distinct: 0, chars: 0 });
+    t.distinct++;
+    t.chars += item.text.length;
+  }
   return {
     chunks,
     stats: {
@@ -351,6 +332,7 @@ export function buildStringTable(opts: {
       queued,
       queuedChars: chunks.reduce((s, c) => s + c.reduce((x, i) => x + i.text.length, 0), 0),
       byTier,
+      queuedByTier,
     },
   };
 }
@@ -398,6 +380,23 @@ export function rejectReason(english: string, translation: unknown, locale: stri
   return null;
 }
 
+/**
+ * `rejectReason` for one part of a split string. A part may come back
+ * identical to its English when it is only names: the long `footerNote`s are
+ * "Data sourced from …" followed by 1,500 characters of outlet names, and the
+ * second part ("Informador, López-Dóriga Digital, Nación321, …") is the same
+ * in every language. Rejected as "identical to the English", it kept the
+ * whole meta.json of sheinbaum-presidency, trump-presidencies,
+ * world-cup-2026 and sinaloa-fragmentation from ever being written (runs of
+ * 2026-12-14 to 12-17), so their `/es/` heroes stayed English. A copied part
+ * is still rejected when it reads as English, and the joined text goes
+ * through the full check, identical-to-English included, afterwards.
+ */
+export function partRejectReason(english: string, translation: unknown, locale: string, checkEnglish = true): string | null {
+  const reason = rejectReason(english, translation, locale, checkEnglish);
+  return reason === 'identical to the English' ? null : reason;
+}
+
 export interface ResponseCheck {
   accepted: Array<{ item: TableItem; translation: string }>;
   rejected: Array<{ id: string; reason: string; text: string }>;
@@ -428,7 +427,7 @@ export function checkResponse(chunk: TableItem[], reply: unknown, locale: string
         out.missing.push(...absent);
         continue;
       }
-      const bad = item.parts.map((p) => ({ p, reason: rejectReason(p.text, r[p.id], locale, checkEnglish) })).find((x) => x.reason);
+      const bad = item.parts.map((p) => ({ p, reason: partRejectReason(p.text, r[p.id], locale, checkEnglish) })).find((x) => x.reason);
       if (bad) {
         out.rejected.push({ id: bad.p.id, reason: bad.reason!, text: bad.p.text.slice(0, 80) });
         continue;
