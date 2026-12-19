@@ -5,6 +5,7 @@ import {
   stripLeadingEmoji, ENGLISH_ONLY_REASON, CONTESTED_CAP_REASON, NO_SPANISH_ACCOUNT_REASON, WRONG_ACCOUNT_REASON,
   capLanguagePerDay, type PriorPost,
   staleBreaking, eventDateOfLink, pipelineSpeak, endsWithAbbreviation, firstSentence, fitWhole,
+  eventPagePath, unverifiedEventProblem, UNDATED_BREAKING_REASON,
 } from './social-judge';
 import type { SocialConfig } from '../social-types';
 
@@ -295,6 +296,53 @@ describe('blueskyPostGate', () => {
     expect(blueskyPostGate(e({ type: 'contested' }), { priors, now: new Date('2026-12-15T08:00:00Z') })).toBeNull();
     expect(blueskyPostGate(e({ type: 'contested', approval: 'manual' }), { priors, now })).toBeNull();
   });
+
+  it('drops pipeline wording that an older judge approved (queue-2026-12-20 d8e9a496, Haiti)', () => {
+    // Judged PUBLISH by the nightly of 2026-12-19, before #656 taught the judge
+    // pipeline speak; due on the Spanish account at 05:03 UTC on Dec 20.
+    const haitiEs = e({
+      type: 'breaking', tracker: 'haiti-collapse', lang: 'es', link: 'https://watchboard.dev/es/haiti-collapse/',
+      text: 'Unas 30,000 personas huyeron de sus hogares en dos días mientras la violencia se extiende más allá de Puerto Príncipe, según un evento registrado el 18 de diciembre.',
+    });
+    const at = new Date('2026-12-20T05:13:00Z');
+    expect(blueskyPostGate(haitiEs, { priors: [], now: at, platform: 'bluesky_es' })).toMatch(/^pipeline wording \("evento registrado"\)/);
+    const haitiEn = e({ text: 'About 30,000 people fled their homes in two days, according to the event logged on Dec 18.' });
+    expect(blueskyPostGate(haitiEn, { priors: [], now })).toMatch(/^pipeline wording/);
+    expect(blueskyPostGate(e({ type: 'thread', threadTweets: ['Plain.', 'Watchboard logged 3 strikes.'] }), { priors: [], now })).toMatch(/^pipeline wording/);
+    expect(blueskyPostGate(e({ text: 'Reuters reported the strike; Watchboard marks it unverified.' }), { priors: [], now })).toBeNull();
+  });
+});
+
+describe('events marked unverified (2026-12-19 audit, round 2)', () => {
+  // Senate/Iran, posted on Dec 19 at 19:18 as fact, sourced only to an aggregator.
+  const path = '/trump-presidencies/events/2026-12-17-senate-and-house-override-trumps-veto/';
+  const unverified = new Set([path]);
+  const link = `https://watchboard.dev${path}`;
+  const now = new Date('2026-12-19T19:18:00Z');
+  const gate = (over: Record<string, unknown>) => ({ type: 'digest' as const, tracker: 'trump-presidencies', lang: 'en', text: 'Congress overrode the veto.', threadTweets: null, link, ...over });
+
+  it('finds the event page in any form of the link', () => {
+    expect(eventPagePath(`${link}?utm_source=x`)).toBe(path);
+    expect(eventPagePath(link.replace(/\/$/, ''))).toBe(path);
+    expect(eventPagePath('https://watchboard.dev/trump-presidencies/')).toBeNull();
+  });
+
+  it('Bluesky: dropped unless the post says it is unverified; X: never by rules', () => {
+    expect(blueskyPostGate(gate({}), { priors: [], now, unverifiedEvents: unverified })).toMatch(/marked unverified/);
+    expect(blueskyPostGate(gate({ text: 'Congress overrode the veto, per an unverified report.' }), { priors: [], now, unverifiedEvents: unverified })).toBeNull();
+    expect(blueskyPostGate(gate({ lang: 'es', text: 'El Congreso anuló el veto (sin verificar).' }), { priors: [], now, platform: 'bluesky_es', unverifiedEvents: unverified })).toBeNull();
+    expect(blueskyPostGate(gate({}), { priors: [], now, unverifiedEvents: new Set() })).toBeNull();
+    expect(unverifiedEventProblem(gate({ text: 'Unverified: Congress overrode the veto.' }), unverified, { x: true })).toMatch(/X never posts/);
+  });
+
+  it('the judge KILLs it, Spanish posts included', () => {
+    const j = judgeEntry(draft({ type: 'breaking', tracker: 'gaza-war', text: 'Plain news.', link }), { ...ctx, unverifiedEvents: unverified });
+    expect(j.verdict).toBe('KILL');
+    const [es] = postprocessEntries([draft({ type: 'breaking', tracker: 'gaza-war', lang: 'es', text: 'Noticia sencilla.', link })], { today: '2026-12-19', config, grounding, spanish: true, unverifiedEvents: unverified, newId: () => 'x' });
+    expect(es.link).toBe(link);
+    expect(es.judge.verdict).toBe('KILL');
+    expect(es.status).toBe('rejected');
+  });
 });
 
 describe('settlePending', () => {
@@ -431,7 +479,10 @@ describe('breaking posts are about the last 36 h', () => {
     expect(staleBreaking(cuba, new Date('2026-12-20T12:00:00Z'))).toBeNull(); // exactly 36 h after the day
     expect(staleBreaking(cuba, new Date('2026-12-20T12:01:00Z'))).not.toBeNull();
     expect(staleBreaking({ ...cuba, type: 'digest' }, new Date('2026-12-25T00:00:00Z'))).toBeNull();
-    expect(staleBreaking({ type: 'breaking', link: 'https://watchboard.dev/cuba-crises/' }, new Date('2026-12-25T00:00:00Z'))).toBeNull();
+    // A dashboard link cannot be dated: the ECB post of Dec 19 (event of Dec 17, /es/european-union/).
+    expect(staleBreaking({ type: 'breaking', link: 'https://watchboard.dev/cuba-crises/' }, new Date('2026-12-25T00:00:00Z'))).toBe(UNDATED_BREAKING_REASON);
+    expect(blueskyPostGate({ type: 'breaking', tracker: 'european-union', lang: 'es', text: 'El BCE mantuvo las tasas.', threadTweets: null, link: 'https://watchboard.dev/es/european-union/' },
+      { priors: [], now: new Date('2026-12-19T20:18:00Z'), platform: 'bluesky_es' })).toBe(UNDATED_BREAKING_REASON);
   });
 
   it('judges against the later of the slot and the judge\'s clock, and checks again at post time', () => {

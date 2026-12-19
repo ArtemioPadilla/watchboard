@@ -235,6 +235,21 @@ const readJson = <T>(path: string, fallback: T): T => {
 };
 const writeJson = (path: string, v: unknown) => { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, JSON.stringify(v, null, 2) + '\n', 'utf8'); };
 
+/**
+ * Run `fn`, and once more after `delayMs` if it throws. getChatMemberCount
+ * failed with "fetch failed" on 2026-12-19 and left the day's telegramMembers
+ * null; one retry covers a network blip, a second failure is reported.
+ */
+export async function withOneRetry<T>(fn: () => Promise<T>, delayMs = 5_000, sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    console.log(`[audience] retrying once after: ${String(err).slice(0, 120)}`);
+    await sleep(delayMs);
+    return fn();
+  }
+}
+
 async function getJson<T>(url: string, headers: Record<string, string> = {}, init: RequestInit = {}): Promise<T> {
   const r = await fetch(url, { ...init, headers: { Accept: 'application/json', ...headers }, signal: AbortSignal.timeout(20_000) });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -289,9 +304,12 @@ async function audienceCmd() {
     const t = process.env.TELEGRAM_BOT_TOKEN; const chat = process.env.TELEGRAM_CHANNEL_ID;
     if (!t || !chat) { sources.telegram = 'missing secret TELEGRAM_BOT_TOKEN/TELEGRAM_CHANNEL_ID'; return; }
     // Read-only: getChatMemberCount posts nothing to the channel.
-    const r = await getJson<{ ok: boolean; result?: number; description?: string }>(`https://api.telegram.org/bot${t}/getChatMemberCount?chat_id=${encodeURIComponent(chat)}`);
-    if (!r.ok || typeof r.result !== 'number') throw new Error(r.description ?? 'no result');
-    row.telegramMembers = r.result;
+    const count = await withOneRetry(async () => {
+      const r = await getJson<{ ok: boolean; result?: number; description?: string }>(`https://api.telegram.org/bot${t}/getChatMemberCount?chat_id=${encodeURIComponent(chat)}`);
+      if (!r.ok || typeof r.result !== 'number') throw new Error(r.description ?? 'no result');
+      return r.result;
+    });
+    row.telegramMembers = count;
   });
   await attempt('bluesky', async () => {
     const p = await getJson<{ followersCount?: number }>(`https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=${BLUESKY_ACTOR}`);

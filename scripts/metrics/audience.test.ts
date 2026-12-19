@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import {
-  mergeDays, mergeTraffic, upsertRow, applyDaily, emptyRow, computeTotals, attributeClicks, trackerFromPath,
+  mergeDays, mergeTraffic, upsertRow, applyDaily, emptyRow, computeTotals, attributeClicks, trackerFromPath, withOneRetry,
   type TrafficFile,
 } from './audience';
 
@@ -88,4 +88,15 @@ describe('CLI without credentials', () => {
     }
     expect(readFileSync('public/_social/history.json', 'utf8')).toBe(before);
   }, 30_000);
+});
+
+describe('withOneRetry (telegramMembers null after "fetch failed", 2026-12-19)', () => {
+  it('retries once, then reports the second failure', async () => {
+    const sleep = async () => {};
+    let n = 0;
+    expect(await withOneRetry(async () => { if (n++ === 0) throw new TypeError('fetch failed'); return 6; }, 1, sleep)).toBe(6);
+    let m = 0;
+    await expect(withOneRetry(async () => { m++; throw new TypeError('fetch failed'); }, 1, sleep)).rejects.toThrow('fetch failed');
+    expect(m).toBe(2);
+  });
 });

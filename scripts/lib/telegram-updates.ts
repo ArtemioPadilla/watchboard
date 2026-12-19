@@ -252,10 +252,15 @@ export function selectUpdates(
   const fresh = updates.filter((u) => !known.has(u.key));
   if (priority) for (const u of fresh) score.set(u.key, priority(u));
   fresh.sort((a, b) => ((score.get(b.key) ?? 0) - (score.get(a.key) ?? 0)) || b.generatedAt.localeCompare(a.generatedAt));
+  const room = roomThisRun(log, now, caps);
+  return { toSend: fresh.slice(0, room), capped: fresh.slice(room), alreadySent: updates.length - fresh.length };
+}
+
+/** How many updates this run may post: the per-run cap, within what is left of today's. */
+export function roomThisRun(log: SentLog, now: Date, caps: { perRun: number; daily: number } = { perRun: MAX_PER_RUN, daily: DAILY_CAP }): number {
   const today = now.toISOString().slice(0, 10);
   const publicToday = log.entries.filter((e) => e.sentAt.startsWith(today) && (e.status === 'sent' || e.status === 'unknown')).length;
-  const room = Math.max(0, Math.min(caps.perRun, caps.daily - publicToday));
-  return { toSend: fresh.slice(0, room), capped: fresh.slice(room), alreadySent: updates.length - fresh.length };
+  return Math.max(0, Math.min(caps.perRun, caps.daily - publicToday));
 }
 
 // ── Which event an update is about ──────────────────────────────────────────
@@ -895,10 +900,16 @@ export function sameStory(a: StoryPrint, b: StoryPrint): boolean {
 /**
  * Splits `ordered` (best first) into updates to consider and duplicates: an
  * update is a duplicate when it is the same story as one already posted
- * (`posted`, from the sent log) or as a better-ranked update in this batch.
+ * (`posted`, from the sent log) or as a better-ranked update of this batch
+ * that will be posted: only the first `room` unique updates count, because
+ * the rest are capped. Both marks are final, so a duplicate of a capped
+ * original lost the story for good (Saudi/Jazan on 2026-12-19, "same story
+ * as" a yemen-conflict update that was itself capped): an update beyond
+ * the room is capped instead, and a later run, with room, posts one of them.
  */
 export function splitDuplicates(
   ordered: HourlyUpdate[], prints: Map<string, StoryPrint>, posted: ReadonlyArray<{ key: string; story: StoryPrint }>,
+  room = Number.POSITIVE_INFINITY,
 ): { unique: HourlyUpdate[]; duplicates: Array<{ update: HourlyUpdate; of: string }> } {
   const unique: HourlyUpdate[] = [];
   const duplicates: Array<{ update: HourlyUpdate; of: string }> = [];
@@ -911,7 +922,7 @@ export function splitDuplicates(
       continue;
     }
     unique.push(u);
-    if (print) kept.push({ key: u.key, story: print });
+    if (print && unique.length <= room) kept.push({ key: u.key, story: print });
   }
   return { unique, duplicates };
 }
@@ -1124,7 +1135,7 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
     .map((u) => ({ u, p: priority(u) }))
     .sort((a, b) => b.p - a.p || b.u.generatedAt.localeCompare(a.u.generatedAt))
     .map((x) => x.u);
-  const { duplicates } = splitDuplicates(ranked, prints, posted);
+  const { duplicates } = splitDuplicates(ranked, prints, posted, roomThisRun(sentLog, started));
   const dupKeys = new Set(duplicates.map((d) => d.update.key));
   const { toSend, capped, alreadySent } = selectUpdates(updates.filter((u) => !dupKeys.has(u.key)), sentLog, started, undefined, priority);
   log(`${tag} ${updates.length} hourly update(s)${lang === 'es' ? ' with a Spanish summary' : ''} in the last ${UPDATE_WINDOW_HOURS} h across ${trackers.length} trackers: ` +

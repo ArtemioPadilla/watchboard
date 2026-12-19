@@ -942,7 +942,9 @@ async function main() {
     },
   }));
   const indexMap = buildKeywordIndices(inputs.map((i) => i.config));
-  const countriesIn = buildCountryMatcher(states, new Set(countryTrackerOf.keys()));
+  // A country named only as the source of a claim ("U.S. says Russia behind
+  // blasts at a Serbian factory") is not news for its own tracker (2026-12-19).
+  const countriesIn = buildCountryMatcher(states, new Set(countryTrackerOf.keys()), { skipAttributors: true });
   const countryTrackersIn = (title: string): string[] =>
     countriesIn(title).map((iso) => countryTrackerOf.get(iso)!).filter(Boolean);
   console.log(`[light-scan] country fan-out: ${countryTrackerOf.size} country trackers`);

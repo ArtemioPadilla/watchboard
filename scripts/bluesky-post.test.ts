@@ -7,6 +7,8 @@ const store = vi.hoisted(() => ({
   budgetSaves: [] as any[],
   history: [] as any[],
 }));
+// Event marks are read from trackers/; the fixtures link no real event.
+vi.mock('./lib/unverified-events-node.js', () => ({ loadUnverifiedEventPaths: () => new Set<string>() }));
 vi.mock('./social-types.js', () => ({
   todayDateString: () => '2026-09-24',
   loadConfig: () => ({}),

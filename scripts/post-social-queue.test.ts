@@ -10,6 +10,8 @@ const store = vi.hoisted(() => ({
   history: [] as any[],
   budgetAutoSave: [] as boolean[],
 }));
+// Event marks are read from trackers/; the fixtures link no real event.
+vi.mock('./lib/unverified-events-node.js', () => ({ loadUnverifiedEventPaths: () => new Set<string>() }));
 vi.mock('./social-types.js', () => ({
   loadConfig: () => ({
     handle: '@watchboard_dev', languages: ['en'], judge: { autoApproveThreshold: 0.85, reviewThreshold: 0.5 },
@@ -192,7 +194,7 @@ describe('dry run', () => {
     store.queues['2026-12-15'] = [
       entry('a', { tracker: 'gaza-war', publishAt: '2026-12-15T09:00:00Z' }),
       entry('b', { tracker: 'sudan-conflict', publishAt: '2026-12-15T15:00:00Z' }),
-      entry('c', { type: 'breaking', tracker: 'ukraine-war' }),
+      entry('c', { type: 'breaking', tracker: 'ukraine-war', link: 'https://watchboard.dev/ukraine-war/events/2026-12-15-strike/' }),
     ];
     const lines: string[] = [];
     const getClient = vi.fn();

@@ -191,7 +191,7 @@ describe('social queue prompt: freshness and the mix X can post', () => {
 
   it('limits breaking to the last 24 hours, by the event link\'s date', () => {
     expect(prompt).toMatch(/"breaking" is only for an event that happened less than 24 hours before 2026-12-19's first slot/);
-    expect(prompt).toContain("its event link's date must be 2026-12-19 or the day before");
+    expect(prompt).toContain("it must link that event's page (a breaking post linking a dashboard is rejected), and the link's date must be 2026-12-19 or the day before");
   });
 
   it('asks for at least three English entries of the types X posts', () => {

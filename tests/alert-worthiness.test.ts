@@ -164,6 +164,14 @@ describe('alertWorthiness rules', () => {
     expect(alertWorthiness({ title: 'Putin tells G20 the war is not an invasion', tracker: t, sources: 5 }).worthy).toBe(false);
   });
 
+  it('reads "blames X for deadly strikes" as the strikes, not a reaction (Houthi media, 2026-12-19 20:31)', () => {
+    const r = alertWorthiness({ title: 'Houthi-run media blames Saudi Arabia for deadly strikes on Yemen’s capital as fighting intensifies.', tracker: { slug: 'saudi-arabia' }, sources: 1 });
+    expect(r).toMatchObject({ worthy: true, basis: 'event "deadly"' });
+    // A blame about no happening stays a reaction; "deadly" alone is not an event word.
+    expect(alertWorthiness({ title: 'Minister blames opposition for the crisis', tracker: t, sources: 1 }).worthy).toBe(false);
+    expect(worthinessSignals('Factory held explosives above permitted limit before deadly blast', t).eventWords).toEqual(['blast']);
+  });
+
   it('keeps a meeting headline that also reports a killing with a figure', () => {
     expect(alertWorthiness({ title: 'Strike kills 12 as summit opens in Doha', tracker: t, sources: 1 }).worthy).toBe(true);
   });

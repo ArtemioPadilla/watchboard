@@ -57,6 +57,17 @@ describe('X eligibility by type and content (xRuleProblem)', () => {
     expect(xRuleProblem(entry('a', { type: 'escalation', approval: 'rules' }), ruleCtx())).toMatch(/not posted on X/);
   });
 
+  it('refuses pipeline wording a judge before #656 approved', () => {
+    expect(xRuleProblem(entry('a', { text: 'About 30,000 people fled, according to the event logged on Dec 18.' }), ruleCtx())).toMatch(/^pipeline wording/);
+  });
+
+  it('refuses a link to an event marked unverified, even when the text says so', () => {
+    const link = 'https://watchboard.dev/gaza-war/events/2026-12-15-strike/';
+    const unverifiedEvents = new Set(['/gaza-war/events/2026-12-15-strike/']);
+    expect(xRuleProblem(entry('a', { link, text: 'Unverified: a strike.' }), ruleCtx({ unverifiedEvents }))).toMatch(/marked unverified/);
+    expect(xRuleProblem(entry('a', { link }), ruleCtx())).toBeNull();
+  });
+
   it('config cannot let breaking or thread back in', () => {
     const rules = xRulesFrom({ x: { autoTypes: ['digest', 'breaking', 'thread'] } });
     expect(rules.autoTypes).toEqual(['digest']);

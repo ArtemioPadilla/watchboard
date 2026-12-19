@@ -128,6 +128,26 @@ const REACTION_WORDS = new Set([
   'promete', 'amenaza', 'rechaza', 'critica',
 ]);
 
+/** Reactions that name who is responsible for something ("blames X for …"). */
+const BLAME_WORDS = new Set(['blames', 'blamed', 'accuses', 'accused', 'acusa']);
+
+/** Adjectives that report deaths, only where something is blamed for them ("blames X for deadly strikes"). */
+const DEATH_ADJECTIVES = new Set(['deadly', 'fatal', 'mortal', 'mortales', 'letal', 'letales']);
+
+/**
+ * "blames Y for <event>": "for"/"por"/"of" within four words, then within
+ * three words an event word or a death adjective; the word, or null. On its
+ * own "deadly" is not an event word ("…before deadly blast" is a follow-up).
+ */
+function blamedEvent(toks: readonly string[], i: number, isEvent: (w: string, i: number) => boolean): string | null {
+  for (let j = i + 1; j <= i + 4 && j < toks.length; j++) {
+    if (toks[j] !== 'for' && toks[j] !== 'por' && toks[j] !== 'of') continue;
+    for (let k = j + 1; k <= j + 3 && k < toks.length; k++) if (isEvent(toks[k], k) || DEATH_ADJECTIVES.has(toks[k])) return toks[k];
+    return null;
+  }
+  return null;
+}
+
 /** Number words that carry a count. "one" is left out: "one of", "no one". */
 const NUMBER_WORDS = new Set([
   'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
@@ -237,7 +257,16 @@ export function worthinessSignals(
     if (isNumber || NUMBER_WORDS.has(w)) figures.push(w);
   });
   toks.forEach((w, i) => {
-    if (REACTION_WORDS.has(w) && (firstEvent < 0 || i < firstEvent) && !reactionLead.includes(w)) reactionLead.push(w);
+    if (REACTION_WORDS.has(w) && (firstEvent < 0 || i < firstEvent) && !reactionLead.includes(w)) {
+      // "X blames Y for deadly strikes": the blame is about a happening the
+      // headline reports, which is the news (Houthi media, 2026-12-19).
+      const blamed = BLAME_WORDS.has(w) ? blamedEvent(toks, i, isEventWord) : null;
+      if (blamed) {
+        if (!eventWords.includes(blamed)) eventWords.push(blamed);
+        return;
+      }
+      reactionLead.push(w);
+    }
   });
   return { eventWords, figures, statementWords, reactionLead, feature };
 }

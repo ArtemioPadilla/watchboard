@@ -44,6 +44,7 @@ import {
 import { chargeX, xBudgetExhausted } from './lib/social-budget.js';
 import { platformLink } from './lib/social-links.js';
 import { settlePending, blueskyPostGate, SOCIAL_LANGUAGE } from './lib/social-judge.js';
+import { loadUnverifiedEventPaths } from './lib/unverified-events-node.js';
 import {
   planX, xModeFrom, xRulesFrom, xHistory, xPostsOn,
   type XDecision, type XMode, type XRules, type XSignals,
@@ -152,6 +153,8 @@ export interface PostToXDeps {
   signals?: (tracker: string, now: Date) => XSignals;
   /** Where the dry run prints (tests capture it). */
   log?: (line: string) => void;
+  /** Event-page paths of events marked unverified (default: read from trackers/). */
+  unverifiedEvents?: ReadonlySet<string>;
 }
 
 const dueOptsFor = (mode: XMode, languages: readonly string[]): DueOptions => ({
@@ -169,6 +172,8 @@ interface RunState {
   autoApproveThreshold: number;
   languages: string[];
   signals: (tracker: string) => XSignals;
+  /** Event-page paths of events marked unverified. */
+  unverifiedEvents: ReadonlySet<string>;
 }
 
 function plan(state: RunState, mode: XMode, now: Date): XDecision[] {
@@ -182,6 +187,7 @@ function plan(state: RunState, mode: XMode, now: Date): XDecision[] {
     autoApproveThreshold: state.autoApproveThreshold,
     signals: state.signals,
     linkFor: (e) => platformLink(e.link, 'x', e),
+    unverifiedEvents: state.unverifiedEvents,
   });
 }
 
@@ -197,6 +203,7 @@ function loadState(now: Date, deps: PostToXDeps, dryRun: boolean): RunState {
     rules: xRulesFrom(config),
     autoApproveThreshold: config.judge?.autoApproveThreshold ?? 0.85,
     languages: config.languages ?? ['en'],
+    unverifiedEvents: deps.unverifiedEvents ?? loadUnverifiedEventPaths(now),
     signals: (slug) => {
       if (!cache.has(slug)) cache.set(slug, signalsOf(slug, now));
       return cache.get(slug)!;
@@ -380,7 +387,7 @@ export function dryRunReport(now: Date, mode: XMode, deps: PostToXDeps = {}): vo
       for (const e of f.entries) {
         if (e.lang !== SOCIAL_LANGUAGE || e.postedTo?.bluesky || e.droppedOn?.bluesky) continue;
         if ((e.status !== 'auto_approved' && e.status !== 'approved') || Date.parse(e.publishAt) > at.getTime()) continue;
-        const gate = blueskyPostGate(e, { priors: state.history, now: at, platform: 'bluesky' });
+        const gate = blueskyPostGate(e, { priors: state.history, now: at, platform: 'bluesky', unverifiedEvents: state.unverifiedEvents });
         if (gate) markDroppedOn(e, 'bluesky', `Bluesky gate: ${gate}`);
       }
     }

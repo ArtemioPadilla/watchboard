@@ -6,7 +6,7 @@ import { SocialEngagementFileSchema, type SocialEngagementFile } from '../../src
 import {
   classifyFeed, classifyPost, aggregateBluesky, aggregateTelegram, applyUtm, utmTarget, weeklyHighlights,
   mergeWithPrevious, buildWeeklySummary, excerpt, alertSentAt, weeksBetween, windowStartOf, mondayOf,
-  fetchAuthorFeed, collect, rkeyOf, notRecorded,
+  fetchAuthorFeed, collect, rkeyOf, notRecorded, telegramMembersSource,
   type ClassifyContext, type FeedItem, type FeedPost, type ClassifiedPost,
 } from './social-engagement';
 
@@ -284,5 +284,13 @@ describe('the committed file', () => {
     const raw = JSON.parse(readFileSync(join(__dirname, '../../public/_metrics/social-engagement.json'), 'utf8'));
     const parsed = SocialEngagementFileSchema.safeParse(raw);
     expect(parsed.success, parsed.success ? '' : JSON.stringify(parsed.error.issues.slice(0, 3))).toBe(true);
+  });
+});
+
+describe('telegramMembersSource (2026-12-19: "ok" after a failed read)', () => {
+  it('is ok only when today\'s read worked; the carried value says it is the last known one', () => {
+    expect(telegramMembersSource(6, 'ok')).toBe('ok (audience.json)');
+    expect(telegramMembersSource(6, 'error: TypeError: fetch failed')).toBe("last known value; today's read: error: TypeError: fetch failed (audience.json)");
+    expect(telegramMembersSource(null, 'error: TypeError: fetch failed')).toMatch(/^not in audience\.json/);
   });
 });

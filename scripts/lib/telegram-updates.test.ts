@@ -479,6 +479,14 @@ describe('runChannelUpdates', () => {
     expect(h2.f.calls).toHaveLength(0);
     expect(h2.log.entries.at(-1)).toMatchObject({ status: 'duplicate' });
 
+    // Over the cap: the original is capped, so its copy is capped too, not a
+    // duplicate of something nobody saw (Saudi/Jazan, 2026-12-19).
+    const full = { entries: Array.from({ length: 10 }, (_, i) => ({ key: `k${i}`, status: 'sent' as const, sentAt: NOW.toISOString() })) };
+    const h4 = harness([ua, uw], [], full);
+    expect(await h4.run()).toBe(0);
+    expect(h4.f.calls).toHaveLength(0);
+    expect(h4.log.entries.slice(10).map((e) => e.status)).toEqual(['capped', 'capped']);
+
     // A different story of the sibling tracker still goes out.
     const other = tracker('ukraine-war', [{ ...breaking('2026-12-08T18:20:00Z', 'Ukraine reportedly struck the Ilsky oil refinery in southern Russia overnight, The Kyiv Independent reported.') }]);
     const h3 = harness([other], [ok(34)], h.log);
