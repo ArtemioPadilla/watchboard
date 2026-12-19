@@ -112,6 +112,10 @@ jobs:
           SLUGS=""
           DUE_LIST=""
           NOW_EPOCH=$(date +%s)
+          # When the nightly last ran on each tracker (scripts/lib/nightly-clock.ts):
+          # lastNightlyRun, else the newest nightly metrics run that resolved
+          # it, else lastRun. A failure falls back to the inline read below.
+          npx tsx scripts/nightly-clock.ts > /tmp/nightly-clock.json 2>/dev/null || echo '{}' > /tmp/nightly-clock.json
           NIGHTLY_SLACK_HOURS=12
           for config in trackers/*/tracker.json; do
             DIR=$(dirname "$config")
@@ -161,10 +165,13 @@ jobs:
               # nightly (no KPI pass, no hero step) from 2026-11-24 to
               # 2026-12-19. lastNightlyRun is stamped only by this workflow's
               # "Stamp update-log"; a log without it (before the field
-              # existed) falls back to lastRun, as before.
+              # existed) reads the newest nightly metrics run, then lastRun.
               LAST_RUN=$(node -e "
-                const log = JSON.parse(require('fs').readFileSync('$LOG','utf8'));
-                console.log(log.lastNightlyRun || log.lastRun || '');
+                const fs = require('fs');
+                let clock = {};
+                try { clock = JSON.parse(fs.readFileSync('/tmp/nightly-clock.json','utf8')); } catch {}
+                const log = JSON.parse(fs.readFileSync('$LOG','utf8'));
+                console.log(clock['$SLUG'] || log.lastNightlyRun || log.lastRun || '');
               ")
               if [ -n "$LAST_RUN" ]; then
                 # Due once the interval less NIGHTLY_SLACK_HOURS has passed.
