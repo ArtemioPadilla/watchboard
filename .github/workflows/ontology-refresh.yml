@@ -8,6 +8,9 @@ name: Ontology refresh (weekly)
 #   build-happenings.ts  → ontology/happenings/, `happening` fields  (ON-06)
 #   suggest-related.ts   → typed `related` in tracker.json          (ON-02)
 #   build-relations.ts   → ontology/relations/ (causes, respondsTo)  (ON-12)
+#   normalize-new-data.ts → provisional aliases for new raw event types,
+#                          the topics audit's tag count (no model; the
+#                          nightly runs it too once wired)
 #
 # Each script is idempotent (a second run on the same corpus writes nothing)
 # and keeps its own audit and --revert, so this job only decides *when* they
@@ -51,6 +54,7 @@ jobs:
 
       - name: Extract entities, build happenings, suggest related trackers, build relations
         run: |
+          npx tsx scripts/ontology/normalize-new-data.ts --write
           npx tsx scripts/ontology/extract-entities.ts
           npx tsx scripts/ontology/build-happenings.ts
           npx tsx scripts/ontology/suggest-related.ts

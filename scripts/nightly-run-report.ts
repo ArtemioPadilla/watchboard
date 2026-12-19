@@ -44,6 +44,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { z } from 'zod';
 import { realChanges, type ChangedFile } from './lib/run-meta';
+import { structuredOutputFromExecution } from './ci/structured-output';
 
 /** The research floor the prompt asks for (STEP 2), per tracker. */
 export const MIN_SEARCHES = 6;
@@ -242,7 +243,10 @@ export interface BuildInput {
 
 export function buildReport(input: BuildInput): Report {
   const tools = countToolCalls(input.executionFile ?? null);
-  const { reported, error } = parseReported(input.structuredOutput);
+  // claude-code-action drops `structured_output` when a finished session used
+  // more turns than --max-turns; the execution file still has the report
+  // (#642). It is a claim either way: `changes` below is what git says.
+  const { reported, error } = parseReported(input.structuredOutput?.trim() || structuredOutputFromExecution(input.executionFile) || undefined);
   const changes = describeChanges(input.files);
   return {
     slug: input.slug,

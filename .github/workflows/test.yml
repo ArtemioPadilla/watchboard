@@ -12,9 +12,18 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Bot pushes (GITHUB_TOKEN) start no workflow, so a bot commit that turns
+  # main red stayed unseen until the next PR (2026-12-14, -16 and -19: new
+  # trackers, a new event type, a stale audit count). The daily run on main
+  # alerts the private ops chat instead.
+  schedule:
+    - cron: '29 6 * * *'
+  workflow_dispatch:
 
 concurrency:
-  group: tests-${{ github.ref }}
+  # The event is part of the group, so a push to main cannot cancel the
+  # scheduled run (and its alert) halfway.
+  group: tests-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -70,3 +79,14 @@ jobs:
       # first two CI runs of this gate disagreed with a baseline built locally.
       - name: No new type errors (ratchet against types-baseline.json)
         run: npm run check-types
+
+      # A scheduled run has no PR to turn red in front of anyone. cancelled()
+      # too: hitting timeout-minutes cancels the job.
+      - name: Alert the private ops chat on a failed scheduled run
+        if: (failure() || cancelled()) && github.event_name == 'schedule'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          # Passed only so ops-alert.sh can refuse the public channel.
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: bash scripts/ci/ops-alert.sh "⚠️ Daily test run on main failed (vitest, env table, roadmap, translations or types) — the next PR will be red until it is fixed"
