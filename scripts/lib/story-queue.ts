@@ -113,7 +113,7 @@ export interface Fold {
   tracker: string;
   score: number;
   at: string;
-  /** Nightly runs of `tracker` seen since the fold (update-log lastRun). */
+  /** Nightly runs of `tracker` seen since the fold (update-log lastNightlyRun, else lastRun). */
   runsSeen: number;
   lastRunSeen?: string;
 }

@@ -253,6 +253,7 @@ export function approve(slug: string, deps: Deps): number {
     try {
       const log = JSON.parse(readFileSync(logPath, 'utf8')) as Record<string, unknown>;
       delete log.lastRun;
+      delete log.lastNightlyRun;
       log.consecutiveQuietRuns = 0;
       writeFileSync(logPath, JSON.stringify(log, null, 2) + '\n');
     } catch (e) {

@@ -69,7 +69,11 @@ export function loadTrackers(root = ROOT): { trackers: TrackerInfo[]; lastRuns: 
       temporal: c.temporal, endDate: c.endDate, tags: Array.isArray(c.tags) ? c.tags : [],
       searchContext: c.ai?.searchContext,
     });
-    lastRuns[slug] = readJson<{ lastRun?: string }>(join(dir, slug, 'data', 'update-log.json'), {}).lastRun;
+    // Fold hints reach the nightly's prompt only (generate-review-manifest),
+    // so a run counts when the nightly ran: lastNightlyRun, else lastRun for
+    // a log written before that field existed.
+    const log = readJson<{ lastRun?: string; lastNightlyRun?: string }>(join(dir, slug, 'data', 'update-log.json'), {});
+    lastRuns[slug] = log.lastNightlyRun || log.lastRun;
   }
   return { trackers, lastRuns };
 }
