@@ -680,10 +680,47 @@ export interface RouteResult {
    * story, however many trackers follow the entity.
    */
   alsoTrackers: string[];
+  /**
+   * The country trackers among `alsoTrackers` (country fan-out): an
+   * alert-level headline that names a country is also queued for the
+   * tracker of that country (`israel` beside israel-palestine). Already
+   * merged into `alsoTrackers`; listed apart for the audit note.
+   */
+  countryTrackers: string[];
 }
 
 /** At most this many extra trackers per candidate (an anchor entity has at most ANCHOR_MAX_TRACKERS). */
 export const MAX_ALSO_TRACKERS = 3;
+/** At most this many country trackers added by the country fan-out. */
+export const MAX_COUNTRY_TRACKERS = 2;
+
+/**
+ * Country fan-out (self-heal, 2026-12-19): an `alert` decision — score at
+ * least HIGH_THRESHOLD with substance — that names a country is also queued
+ * for that country's tracker, in title order, at most MAX_COUNTRY_TRACKERS,
+ * never the best tracker nor one already in `alsoTrackers`. Countries are
+ * not entity anchors (they are geography and would route everything to the
+ * country trackers); this never chooses the best tracker and never adds an
+ * alert: the heavy scan's triage decides whether the story is news for the
+ * country tracker too. `countryTrackers` is the caller's list of the country
+ * trackers the headline names, in title order (scripts/self-heal/country-trackers.ts),
+ * already limited to open, active, unfrozen trackers.
+ */
+export function countryFanout(
+  decision: RouteDecision,
+  best: string,
+  alsoTrackers: readonly string[],
+  countryTrackers: readonly string[] | undefined,
+): string[] {
+  if (decision !== 'alert' || !countryTrackers?.length) return [];
+  const out: string[] = [];
+  for (const slug of countryTrackers) {
+    if (out.length >= MAX_COUNTRY_TRACKERS) break;
+    if (slug === best || alsoTrackers.includes(slug) || out.includes(slug)) continue;
+    out.push(slug);
+  }
+  return out;
+}
 
 /**
  * Trackers other than `best` whose entity anchors include one of `entities`,
@@ -712,14 +749,18 @@ export function focusTrackersOf(
  * best-scoring tracker (the first one wins a tie, so pass the indices in the
  * scan's order), then alert / queue / discard on the thresholds and the
  * substance gate, and list the other trackers that follow an entity the
- * best tracker matched on (`alsoTrackers`, ON-11). scripts/hourly-light-scan.ts
- * calls it with the headline's entities (scripts/lib/entity-anchors.ts); the
- * labelled fixture in tests/fixtures/scan-scoring measures this function.
+ * best tracker matched on (`alsoTrackers`, ON-11), plus, for an alert, the
+ * country trackers the headline names (`countryFanout`). scripts/hourly-light-scan.ts
+ * calls it with the headline's entities (scripts/lib/entity-anchors.ts) and
+ * country trackers; the labelled fixture in tests/fixtures/scan-scoring
+ * measures this function without the country list, so the best tracker and
+ * the decision are the same either way.
  */
 export function routeCandidate(
   candidate: Candidate,
   indices: Map<string, KeywordIndex>,
   titleEntities?: readonly TitleEntity[],
+  countryTrackers?: readonly string[],
 ): RouteResult {
   let best: ScoreDetail = { score: 0, specificHits: 0, commonHits: 0, phraseHits: 0 };
   let tracker = '';
@@ -737,5 +778,6 @@ export function routeCandidate(
   if (tracker && substance && best.score >= HIGH_THRESHOLD) decision = 'alert';
   else if (tracker && substance && best.score >= MODERATE_THRESHOLD) decision = 'queue';
   const alsoTrackers = decision === 'discard' ? [] : focusTrackersOf(best.entities, tracker, indices, scores);
-  return { decision, tracker, detail: best, alsoTrackers };
+  const countries = countryFanout(decision, tracker, alsoTrackers, countryTrackers);
+  return { decision, tracker, detail: best, alsoTrackers: [...alsoTrackers, ...countries], countryTrackers: countries };
 }

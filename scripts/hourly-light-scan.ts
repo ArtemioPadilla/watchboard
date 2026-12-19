@@ -63,6 +63,8 @@ import { refreshGazetteerFile } from './lib/gazetteer-node.js';
 import { loadEntityAnchors } from './lib/entity-anchors-node.js';
 import { collectRecentEventUrls } from './lib/event-urls-node.js';
 import { geoparse } from '../src/lib/gazetteer.js';
+import { buildCountryMatcher, countryTrackers } from './self-heal/country-trackers.js';
+import { loadStates } from './self-heal/states.js';
 import {
   formatTelegramAlert,
   formatBlueskyAlert,
@@ -823,14 +825,23 @@ export function queueRouted(
   return true;
 }
 
-/** The audit log's note on the extra trackers: "; also queued for saudi-arabia, mecca-defense-pact (Houthis)". */
+/**
+ * The audit log's note on the extra trackers: "; also queued for saudi-arabia,
+ * mecca-defense-pact (Houthis)", and for the country fan-out "; also queued
+ * for israel (country tracker)".
+ */
 export function alsoQueuedNote(
-  route: Pick<RouteResult, 'alsoTrackers' | 'detail'>,
+  route: Pick<RouteResult, 'alsoTrackers' | 'detail'> & { countryTrackers?: string[] },
   labels: ReadonlyMap<string, string> = new Map(),
 ): string {
   if (!route.alsoTrackers.length) return '';
+  const countries = new Set(route.countryTrackers ?? []);
+  const entityTrackers = route.alsoTrackers.filter((s) => !countries.has(s));
   const names = (route.detail.entities ?? []).map((id) => labels.get(id) ?? id);
-  return `; also queued for ${route.alsoTrackers.join(', ')}${names.length ? ` (${names.join(', ')})` : ''}`;
+  const parts: string[] = [];
+  if (entityTrackers.length) parts.push(`${entityTrackers.join(', ')}${names.length ? ` (${names.join(', ')})` : ''}`);
+  if (countries.size) parts.push(`${[...countries].join(', ')} (country tracker${countries.size > 1 ? 's' : ''})`);
+  return `; also queued for ${parts.join('; ')}`;
 }
 
 async function main() {
@@ -921,6 +932,16 @@ async function main() {
     },
   }));
   const indexMap = buildKeywordIndices(inputs.map((i) => i.config));
+  // Country fan-out (self-heal): an alert-level headline that names a
+  // country is also queued for that country's tracker (`israel` beside
+  // israel-palestine), at most MAX_COUNTRY_TRACKERS; routeCandidate applies
+  // the rule, this only lists the country trackers a headline names.
+  const states = loadStates();
+  const countryTrackerOf = countryTrackers(allTrackers, states);
+  const countriesIn = buildCountryMatcher(states, new Set(countryTrackerOf.keys()));
+  const countryTrackersIn = (title: string): string[] =>
+    countriesIn(title).map((iso) => countryTrackerOf.get(iso)!).filter(Boolean);
+  console.log(`[light-scan] country fan-out: ${countryTrackerOf.size} country trackers`);
   // Gazetteer from our own map points (plan E6.H1): rebuilt every scan, it
   // is cheap and tracks whatever the nightly update added.
   const gazetteer = refreshGazetteerFile();
@@ -967,7 +988,7 @@ async function main() {
     // headline names (ON-11): the same routeCandidate the labelled fixture
     // in tests/scan-scoring.test.ts measures.
     // (`routed`, not `route`: the alert branch below has its own channel `route`.)
-    const routed = routeCandidate(cand, indexMap, anchors.mentions(cand.title));
+    const routed = routeCandidate(cand, indexMap, anchors.mentions(cand.title), countryTrackersIn(cand.title));
     const bestScore = routed.detail.score;
     const bestSlug = routed.tracker;
     // Geoparse once per candidate against the best tracker; GDACS georss

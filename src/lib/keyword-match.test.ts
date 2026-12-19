@@ -2,8 +2,10 @@ import { describe, it, expect } from 'vitest';
 import {
   buildKeywordIndex,
   buildKeywordIndices,
+  countryFanout,
   hasSubstance,
   HIGH_THRESHOLD,
+  MAX_COUNTRY_TRACKERS,
   MODERATE_THRESHOLD,
   routeCandidate,
   scoreCandidate,
@@ -299,5 +301,33 @@ describe('entity anchors (ontology ON-11)', () => {
     const r = routeCandidate(mkCandidate('Nasdaq crash wipes out tech stocks'), idx, [{ id: 'QN', surface: 'Nasdaq' }]);
     expect(r.tracker).toBe('global-recession-risk');
     expect(r.alsoTrackers).toEqual([]);
+  });
+
+  // Country fan-out (self-heal): an alert that names a country also reaches
+  // the tracker of that country, without changing the best tracker.
+  it('an alert naming a country is also queued for its country tracker', () => {
+    const c = mkCandidate('Houthis strike Aramco facility in Jeddah, killing two');
+    const plain = routeCandidate(c, idx, houthis);
+    const r = routeCandidate(c, idx, houthis, ['israel', 'yemen']);
+    expect(r.tracker).toBe(plain.tracker);
+    expect(r.decision).toBe(plain.decision);
+    expect(r.detail).toEqual(plain.detail);
+    expect(r.countryTrackers).toEqual(['israel', 'yemen']);
+    expect(r.alsoTrackers).toEqual([...plain.alsoTrackers, 'israel', 'yemen']);
+  });
+
+  it('country fan-out: never the best tracker, never twice, at most two', () => {
+    const c = mkCandidate('Houthis strike Aramco facility in Jeddah, killing two');
+    const r = routeCandidate(c, idx, houthis, ['saudi-arabia', 'yemen-conflict', 'a', 'a', 'b', 'c']);
+    expect(r.countryTrackers).toEqual(['a', 'b']);
+    expect(MAX_COUNTRY_TRACKERS).toBe(2);
+    expect(r.alsoTrackers.filter((s) => s === 'yemen-conflict')).toHaveLength(1);
+  });
+
+  it('country fan-out only for alerts: a queued or discarded headline reaches no country tracker', () => {
+    expect(countryFanout('queue', 'x', [], ['israel'])).toEqual([]);
+    expect(countryFanout('discard', '', [], ['israel'])).toEqual([]);
+    expect(countryFanout('alert', 'x', [], undefined)).toEqual([]);
+    expect(routeCandidate(mkCandidate('Houthis'), idx, houthis, ['israel'])).toMatchObject({ decision: 'discard', alsoTrackers: [], countryTrackers: [] });
   });
 });
