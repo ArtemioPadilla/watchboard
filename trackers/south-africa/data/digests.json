@@ -1,5 +1,34 @@
 [
   {
+    "date": "2026-12-19",
+    "title": "South Africa History Tracker Update — Dec 19, 2026",
+    "summary": "Added Q3 2026 labour data (unemployment 33.7%), the Q3 GDP release showing 0.4% growth that avoided a technical recession, and Ramaphosa's 9 December rejection of resignation calls in the National Assembly. The unemployment KPI was updated to the Q3 figure.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-19T16:45:57Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "title": "South Africa History Tracker Update — Wed Dec 9, 2026",
+    "summary": "Ramaphosa Rejects Resignation Calls, Defends GNU Record in National Assembly.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-19T16:57:21.193Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-04",
     "title": "South Africa History Tracker Update — Dec 04, 2026",
     "summary": "Added events covering the November 2026 local government elections: the ANC fell to about 30.8%, its lowest national share since 1994, with no outright metro majority and coalition talks under way. The IEC declared the vote free and fair at roughly 52% turnout. The ANC denied that Ramaphosa is under pressure to resign.",
@@ -15,6 +44,20 @@
     }
   },
   {
+    "date": "2026-12-01",
+    "title": "South Africa History Tracker Update — Tue Dec 1, 2026",
+    "summary": "Stats SA reported GDP growth of 0.4% in Q3 2026 after a contraction in Q2, averting a technical recession.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-19T16:57:21.193Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-11-12",
     "title": "South Africa History Tracker Update — Thu Nov 12, 2026",
     "summary": "ANC Says Ramaphosa Not Under Pressure to Resign.",
@@ -25,6 +68,20 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-12-04T22:12:33.765Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-11-10",
+    "title": "South Africa History Tracker Update — Tue Nov 10, 2026",
+    "summary": "Stats SA's Q3 2026 Quarterly Labour Force Survey put the official unemployment rate at 33.7%, up 0.1 percentage point from 33.6% in Q2.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-19T16:57:21.193Z",
       "pipeline": "ensure-digests"
     }
   },
