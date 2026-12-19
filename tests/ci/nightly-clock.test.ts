@@ -22,9 +22,10 @@ const step = (src: string, name: string) => {
 describe('lastNightlyRun', () => {
   const nightly = read(join(WF, 'update-data.yml'));
 
-  it('the nightly resolve reads lastNightlyRun, falling back to lastRun', () => {
+  it('the nightly resolve reads the nightly clock, falling back to lastNightlyRun, then lastRun', () => {
     const s = step(nightly, 'Resolve eligible trackers');
-    expect(s).toContain("console.log(log.lastNightlyRun || log.lastRun || '');");
+    expect(s).toContain("npx tsx scripts/nightly-clock.ts > /tmp/nightly-clock.json 2>/dev/null || echo '{}' > /tmp/nightly-clock.json");
+    expect(s).toContain("console.log(clock['$SLUG'] || log.lastNightlyRun || log.lastRun || '');");
     expect(s).not.toMatch(/console\.log\(log\.lastRun \|\| ''\)/);
   });
 
@@ -48,8 +49,8 @@ describe('lastNightlyRun', () => {
   });
 
   it('readers that mean "the last nightly" use it: review window, story-queue hints', () => {
-    expect(read(join(ROOT, 'scripts/generate-review-manifest.ts'))).toContain('log.lastNightlyRun || log.lastRun');
-    expect(read(join(ROOT, 'scripts/story-queue.ts'))).toContain('log.lastNightlyRun || log.lastRun');
+    expect(read(join(ROOT, 'scripts/generate-review-manifest.ts'))).toContain('lastNightlyRun(log, nightlyRuns.get(slug))');
+    expect(read(join(ROOT, 'scripts/story-queue.ts'))).toContain('lastNightlyRun(log, nightlyRuns.get(slug))');
     expect(read(join(ROOT, 'scripts/ci/draft-tracker.ts'))).toContain('delete log.lastNightlyRun;');
   });
 
