@@ -1509,8 +1509,14 @@ body::before {
 
 .footer-links {
   display: flex;
+  /* Wrap: the footer holds ~17 links (1,098 px on one line), and without
+     wrapping it pushed every event page to 755 px on a 412 px phone, taking the
+     sticky "Open dashboard" CTA, the push bell and feedback button off screen. */
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.25rem 0.5rem;
+  max-width: 100%;
   font-size: 0.72rem;
 }
 .footer-links a {

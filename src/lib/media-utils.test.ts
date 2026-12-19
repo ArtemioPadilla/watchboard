@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { firstThumbnail, usableMedia, thumbnailProblem, sizedThumbnail, hasUsableThumbnail, SMALL_THUMB_WIDTH, videoArchiveThumbnail, VIDEO_ARCHIVE_THUMB_WIDTH } from './media-utils';
+import { firstThumbnail, usableMedia, thumbnailProblem, sizedThumbnail, hasUsableThumbnail, SMALL_THUMB_WIDTH, videoArchiveThumbnail, VIDEO_ARCHIVE_THUMB_WIDTH, eventPageMedia, EVENT_PAGE_IMAGE_WIDTH } from './media-utils';
 import { MediaItemSchema } from './schemas';
 
 describe('usableMedia', () => {
@@ -166,5 +166,31 @@ describe('videoArchiveThumbnail', () => {
     expect(videoArchiveThumbnail('http://www.naharnet.com/images/a.jpg')).toBe('https://www.naharnet.com/images/a.jpg');
     expect(videoArchiveThumbnail('https://www.aljazeera.com/wp-content/uploads/2026/12/x.jpg?resize=1920%2C1080'))
       .toBe(`https://www.aljazeera.com/wp-content/uploads/2026/12/x.jpg?w=${VIDEO_ARCHIVE_THUMB_WIDTH}`);
+  });
+});
+
+describe('eventPageMedia', () => {
+  const article = 'https://example.com/news/story-123';
+  it('drops suspect items, keeps the link of a page-as-thumbnail item and gives no image to it', () => {
+    const out = eventPageMedia([
+      { type: 'image' as const, url: 'https://en.wikipedia.org/wiki/X', thumbnail: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/N.jpg/330px-N.jpg', suspect: true },
+      { type: 'article' as const, url: article, thumbnail: article },
+      { type: 'image' as const, url: article },
+    ], [article]);
+    expect(out).toHaveLength(2);
+    expect(out.map((m) => m.image)).toEqual([undefined, undefined]);
+    expect(out[0].thumbnail).toBeUndefined();
+  });
+  it('uses the thumbnail sized for the grid, or the url of a direct image item', () => {
+    const [a, b] = eventPageMedia([
+      { type: 'article' as const, url: article, thumbnail: 'https://www.aljazeera.com/wp-content/uploads/a.jpg?resize=1920%2C1440' },
+      { type: 'image' as const, url: 'https://cdn.example.com/photo.jpg' },
+    ], [article]);
+    expect(a.image).toBe(`https://www.aljazeera.com/wp-content/uploads/a.jpg?w=${EVENT_PAGE_IMAGE_WIDTH}`);
+    expect(a.thumbnail).toContain('resize=1920');
+    expect(b.image).toBe('https://cdn.example.com/photo.jpg');
+  });
+  it('is empty for an event without media', () => {
+    expect(eventPageMedia(undefined)).toEqual([]);
   });
 });

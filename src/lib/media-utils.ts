@@ -350,3 +350,28 @@ export function videoArchiveThumbnail(url: string | undefined | null): string | 
   const [usable] = usableMedia([{ thumbnail: https }]);
   return usable?.thumbnail ? sizedThumbnail(usable.thumbnail, VIDEO_ARCHIVE_THUMB_WIDTH) : undefined;
 }
+
+/** The event page's media grid draws a picture up to ~300 CSS px wide (two columns of a 680 px article). */
+export const EVENT_PAGE_IMAGE_WIDTH = 640;
+
+/**
+ * An event's media as its permalink page may show them: usableMedia() (no
+ * suspect item, no article URL as thumbnail) plus `image`, the URL to put in
+ * an <img> or undefined when there is none. The thumbnail first, sized for
+ * the grid; for an `image` item without one, its own `url` when that is a
+ * picture and not one of the event's source pages. Anything else renders as
+ * a link. Audit round 2 (#2): the page mapped `event.media` unfiltered and
+ * used `thumbnail || url`, so a suspect Wikimedia collage and article pages
+ * reached the <img> and the NewsArticle JSON-LD.
+ */
+export function eventPageMedia<T extends ThumbItem & { type?: string }>(
+  media: readonly T[] | undefined | null,
+  sourceUrls: readonly (string | undefined | null)[] = [],
+): (T & { image?: string })[] {
+  return usableMedia(media).map((m) => {
+    let image: string | undefined;
+    if (m.thumbnail) image = sizedThumbnail(m.thumbnail, EVENT_PAGE_IMAGE_WIDTH);
+    else if (m.type === 'image' && m.url && thumbnailProblem(m.url, sourceUrls) === undefined) image = m.url;
+    return image ? { ...m, image } : { ...m };
+  });
+}
