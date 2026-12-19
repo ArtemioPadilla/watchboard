@@ -70,6 +70,24 @@ describe('kpi-refresh.yml', () => {
     expect(src).toContain('slugs_json: ${{ steps.gate.outputs.slugs_json }}');
   });
 
+  it('sizes the run from the trend and trims a raised plan unless the quota has room (self-healing round)', () => {
+    const r = job('resolve');
+    const pick = step(r, 'Pick the trackers with the stalest KPIs');
+    expect(pick).toContain('KPI_REFRESH_TRACKERS: ${{ vars.KPI_REFRESH_TRACKERS }}');
+    expect(pick).toContain('KPI_REFRESH_ADAPTIVE: ${{ vars.KPI_REFRESH_ADAPTIVE }}');
+    const names = stepNames(r);
+    const order = ['Quota headroom', 'Quota room for a raised plan', 'Final tracker list', 'Upload plan'];
+    expect(order.map((n) => names.indexOf(n))).toEqual([...order.map((n) => names.indexOf(n))].sort((a, b) => a - b));
+    const trim = step(r, 'Quota room for a raised plan');
+    expect(trim).toContain("if: steps.quota_gate.outputs.proceed == 'true'");
+    expect(trim).toMatch(/kpi-refresh-pick\.ts trim --plan "\$RUNNER_TEMP\/kpi-refresh\/plan\.json"/);
+    expect(trim).toContain('--quota-state public/_metrics/quota.json');
+    // The matrix and the uploaded plan are the trimmed ones.
+    const gate = step(r, 'Final tracker list');
+    expect(gate).toContain('SLUGS_JSON: ${{ steps.trim.outputs.slugs_json }}');
+    expect(gate).toContain('HAS: ${{ steps.trim.outputs.has_trackers }}');
+  });
+
   it('runs the agent with an explicit tool list, no shell, 40 turns and a structured report', () => {
     const agent = agentStep();
     expect(agent.claudeArgs).toContain('--allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"');
