@@ -127,12 +127,34 @@ export interface CountryMatcher {
 }
 
 /**
+ * A country named as the one that blames another for what happened in a third:
+ * "U.S. says Russia behind blasts at a Serbian explosives factory", "U.S. Is
+ * Said to Blame Russian Spies for Deadly Serbian Factory Explosions" (the
+ * light scan queued both for united-states, 2026-12-19). The text right after
+ * the name: up to three words (officials, 's foreign ministry) and a verb of
+ * blaming, or "says/said … behind / responsible", no punctuation in between.
+ * Kept narrow on purpose: "Israel says it struck…", "Ukraine says Russia
+ * launched 300 drones", "Russian officials said a drone hit…" are not this.
+ */
+const BLAME_AFTER =
+  /^(?:['’]s)?(?:\s+[\p{L}.-]+){0,3}?\s+(?:(?:is|are|was|were)\s+said\s+to\s+blame|blames?|blamed|accuses?|accused|(?:says?|said|claims?|claimed|alleges?|alleged)\s+(?:[^,;:]{0,60}?\s)?(?:was\s+|were\s+|is\s+|are\s+)?(?:behind|responsible\s+for))(?![\p{L}\p{N}])/iu;
+
+/** Whether the mention ending at `end` of `text` names who blames, not what happened. */
+export function isBlamerMention(text: string, end: number): boolean {
+  return BLAME_AFTER.test(text.slice(end, end + 120));
+}
+
+/**
  * Matcher over the states that have a country tracker (pass `onlyIsos`) or
  * over every state. Case as written (proper nouns; Spanish and Portuguese
  * demonyms are lower case in the catalog and in text alike), diacritics
  * folded on both sides, whole words only, longest name first.
  */
-export function buildCountryMatcher(states: readonly StateEntity[], onlyIsos?: ReadonlySet<string>): CountryMatcher {
+export function buildCountryMatcher(
+  states: readonly StateEntity[],
+  onlyIsos?: ReadonlySet<string>,
+  opts: { skipAttributors?: boolean } = {},
+): CountryMatcher {
   const surfaceIso = new Map<string, string>();
   for (const s of states) {
     if (!s.iso2 || (onlyIsos && !onlyIsos.has(s.iso2))) continue;
@@ -148,11 +170,20 @@ export function buildCountryMatcher(states: readonly StateEntity[], onlyIsos?: R
   if (!alts.length) return () => [];
   const re = new RegExp(`(?<![\\p{L}\\p{N}])(?:${alts.join('|')})(?![\\p{L}\\p{N}])`, 'gu');
   return (text: string): string[] => {
+    const all: string[] = [];
     const out: string[] = [];
-    for (const m of fold(text ?? '').matchAll(re)) {
+    const folded = fold(text ?? '');
+    for (const m of folded.matchAll(re)) {
       const iso = surfaceIso.get(m[0]);
-      if (iso && iso !== '\u0000' && !out.includes(iso)) out.push(iso);
+      if (!iso || iso === '\u0000') continue;
+      if (!all.includes(iso)) all.push(iso);
+      if (out.includes(iso)) continue;
+      if (opts.skipAttributors && isBlamerMention(folded, m.index! + m[0].length)) continue;
+      out.push(iso);
     }
-    return out;
+    // A state named only as the one blaming is left out when two other
+    // states are named (the accused and where it happened); with fewer, it
+    // may be where it happened ("Pakistan blames India for Balochistan attack").
+    return opts.skipAttributors && out.length >= 2 ? out : all;
   };
 }

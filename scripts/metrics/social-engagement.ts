@@ -45,6 +45,18 @@ import {
 } from '../../src/lib/schemas';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+/**
+ * What the Telegram member count is worth today. audience.json's totals carry
+ * the last value that was read; when today's read failed ("fetch failed",
+ * 2026-12-19) that value is not "ok" but the last known one, and says so.
+ */
+export function telegramMembersSource(members: number | null, audienceTelegram: string | undefined): string {
+  if (members == null) return `not in audience.json (${audienceTelegram ?? 'file missing'})`;
+  if (audienceTelegram === 'ok') return 'ok (audience.json)';
+  return `last known value; today's read: ${audienceTelegram ?? 'not recorded'} (audience.json)`;
+}
+
 export const ENGAGEMENT_PATH = join(ROOT, 'public', '_metrics', 'social-engagement.json');
 const SOCIAL_DIR = join(ROOT, 'public', '_social');
 const HOURLY_DIR = join(ROOT, 'public', '_hourly');
@@ -645,7 +657,7 @@ export async function collect(opts: { fetchFeed?: typeof fetchAuthorFeed; outPat
 
   const audience = readJson<{ totals?: { telegramMembers?: number | null }; sources?: Record<string, string> } | null>(AUDIENCE_PATH, null);
   const telegramMembers = typeof audience?.totals?.telegramMembers === 'number' ? audience.totals.telegramMembers : null;
-  sources.telegramMembers = telegramMembers == null ? `not in audience.json (${audience?.sources?.telegram ?? 'file missing'})` : 'ok (audience.json)';
+  sources.telegramMembers = telegramMembersSource(telegramMembers, audience?.sources?.telegram);
   const updates = loadTelegramUpdates();
   const telegramEvents: TelegramEvent[] = [
     ...alerts.map((a) => ({ kind: 'alert', at: a.alertedAt })),
