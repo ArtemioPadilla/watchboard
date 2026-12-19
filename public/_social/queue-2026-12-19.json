@@ -499,7 +499,7 @@
     "image": "https://watchboard.dev/og/ebola-outbreak/2026-12-19-imf-unlocks-755m-drc-ebola-dec-19.png",
     "memegenUrl": null,
     "publishAt": "2026-12-19T23:03:00Z",
-    "status": "auto_approved",
+    "status": "dropped",
     "estimatedCost": 0.02,
     "judge": {
       "method": "rules",
@@ -532,7 +532,11 @@
     },
     "threadTweets": null,
     "tweetId": null,
-    "postedAt": null
+    "postedAt": null,
+    "droppedOn": {
+      "bluesky": "links an event marked unverified (/ebola-outbreak/events/2026-12-19-imf-unlocks-755m-drc-ebola-dec-19/) and the post does not say so"
+    },
+    "dropReason": "links an event marked unverified (/ebola-outbreak/events/2026-12-19-imf-unlocks-755m-drc-ebola-dec-19/) and the post does not say so"
   },
   {
     "id": "37d79915-54e2-4934-8c3d-149fb3865f1f",
@@ -659,7 +663,7 @@
     "image": null,
     "memegenUrl": null,
     "publishAt": "2026-12-19T22:00:00Z",
-    "status": "auto_approved",
+    "status": "posted",
     "estimatedCost": 0.01,
     "judge": {
       "method": "rules",
@@ -691,10 +695,17 @@
       }
     },
     "threadTweets": null,
-    "tweetId": null,
-    "postedAt": null,
+    "tweetId": "at://did:plc:nul3cjuuve2xnf7xwzihjpyc/app.bsky.feed.post/3n52nexxzeh2q",
+    "postedAt": "2026-12-19T23:17:59.486Z",
     "droppedOn": {
       "x": "permanent X API error (duplicate content or account restricted)"
+    },
+    "approval": "auto",
+    "postedTo": {
+      "bluesky": {
+        "id": "at://did:plc:nul3cjuuve2xnf7xwzihjpyc/app.bsky.feed.post/3n52nexxzeh2q",
+        "at": "2026-12-19T23:17:59.486Z"
+      }
     }
   },
   {
