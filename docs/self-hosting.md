@@ -110,18 +110,21 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `EXECUTION_FILE` | CI scripts | `scripts/kpi-refresh-check.ts` |
 | `FRESHNESS_CADENCE_FACTOR` | CI scripts | `scripts/check-data-freshness.ts` |
 | `FRESHNESS_GLOBAL_STALE_DAYS` | CI scripts | `scripts/check-data-freshness.ts` |
-| `FRESHNESS_KPI_STALE_RATIO` | CI scripts | `scripts/check-data-freshness.ts` |
+| `FRESHNESS_KPI_STALE_RATIO` | CI scripts | `scripts/check-data-freshness.ts`, `scripts/kpi-refresh-pick.ts` |
 | `FRESHNESS_STALE_RATIO` | CI scripts | `scripts/check-data-freshness.ts` |
-| `GH_TOKEN` | CI scripts | `scripts/tally-tracker-votes.ts` |
-| `GITHUB_OUTPUT` | CI scripts, video render | `scripts/check-data-freshness.ts`, `scripts/ci/freezer.ts`, `scripts/ci/parse-triage-plan.ts`, `scripts/ci/prune-candidates.ts`, `scripts/decider/prefilter.ts`, `scripts/kpi-refresh-check.ts`, `scripts/kpi-refresh-pick.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/record-heavy-triage.ts`, `scripts/self-review-pick.ts`, `scripts/story-queue.ts`, `scripts/translate/cli.ts`, `scripts/translation-run.ts`, `video/src/resolve-cut.ts` |
-| `GITHUB_REPOSITORY` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts`, `scripts/notify-social-proposals.ts`, `scripts/story-queue.ts`, `scripts/tally-tracker-votes.ts` |
-| `GITHUB_RUN_ID` | CI scripts | `scripts/story-queue.ts` |
-| `GITHUB_STEP_SUMMARY` | CI scripts, video render | `scripts/check-data-freshness.ts`, `scripts/check-media-fingerprints.ts`, `scripts/check-video-destinations.ts`, `scripts/ci/kv-newsletter-audit.ts`, `scripts/ci/prune-candidates.ts`, `scripts/ci/publish-alerts.ts`, `scripts/decider-shadow.ts`, `scripts/decider/prefilter.ts`, `scripts/kpi-refresh-check.ts`, `scripts/kpi-refresh-pick.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/newsletter/send.ts`, `scripts/notify-social-proposals.ts`, `scripts/pin-intro.ts`, `scripts/self-review-file.ts`, `scripts/self-review-notify.ts`, `scripts/story-queue.ts`, `scripts/translate/cli.ts`, `scripts/translation-run.ts`, `video/src/resolve-cut.ts` |
-| `GITHUB_TOKEN` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts`, `scripts/tally-tracker-votes.ts` |
+| `GH_TOKEN` | CI scripts | `scripts/self-heal/repair-publish.ts`, `scripts/tally-tracker-votes.ts` |
+| `GITHUB_API_URL` | CI scripts | `scripts/self-heal/repair-publish.ts` |
+| `GITHUB_OUTPUT` | CI scripts, video render | `scripts/check-data-freshness.ts`, `scripts/ci/freezer.ts`, `scripts/ci/parse-triage-plan.ts`, `scripts/ci/prune-candidates.ts`, `scripts/decider/prefilter.ts`, `scripts/kpi-refresh-check.ts`, `scripts/kpi-refresh-pick.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/record-heavy-triage.ts`, `scripts/self-heal/cli.ts`, `scripts/self-review-pick.ts`, `scripts/story-queue.ts`, `scripts/translate/cli.ts`, `scripts/translation-run.ts`, `video/src/resolve-cut.ts` |
+| `GITHUB_REPOSITORY` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts`, `scripts/notify-social-proposals.ts`, `scripts/self-heal/repair-publish.ts`, `scripts/story-queue.ts`, `scripts/tally-tracker-votes.ts` |
+| `GITHUB_RUN_ID` | CI scripts | `scripts/self-heal/repair-publish.ts`, `scripts/story-queue.ts` |
+| `GITHUB_SERVER_URL` | CI scripts | `scripts/self-heal/cli.ts`, `scripts/self-heal/repair-publish.ts` |
+| `GITHUB_STEP_SUMMARY` | CI scripts, video render | `scripts/check-data-freshness.ts`, `scripts/check-media-fingerprints.ts`, `scripts/check-video-destinations.ts`, `scripts/ci/kv-newsletter-audit.ts`, `scripts/ci/prune-candidates.ts`, `scripts/ci/publish-alerts.ts`, `scripts/decider-shadow.ts`, `scripts/decider/prefilter.ts`, `scripts/kpi-refresh-check.ts`, `scripts/kpi-refresh-pick.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/newsletter/send.ts`, `scripts/notify-social-proposals.ts`, `scripts/pin-intro.ts`, `scripts/self-heal/cli.ts`, `scripts/self-heal/repair-publish.ts`, `scripts/self-review-file.ts`, `scripts/self-review-notify.ts`, `scripts/story-queue.ts`, `scripts/translate/cli.ts`, `scripts/translation-run.ts`, `video/src/resolve-cut.ts` |
+| `GITHUB_TOKEN` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts`, `scripts/self-heal/repair-publish.ts`, `scripts/tally-tracker-votes.ts` |
 | `GRADUATES_OUT` | CI scripts | `scripts/tally-tracker-votes.ts` |
 | `KOKORO_PYTHON` | video render | `video/src/formats/cli.ts` |
 | `KOKORO_SPEED` | video render | `video/src/formats/cli.ts` |
 | `KOKORO_VOICE` | video render | `video/src/formats/cli.ts` |
+| `KPI_REFRESH_ADAPTIVE` | CI scripts | `scripts/kpi-refresh-pick.ts` |
 | `KPI_REFRESH_TRACKERS` | CI scripts | `scripts/kpi-refresh-pick.ts` |
 | `MAX_BACKFILL_GAPS` | CI scripts | `scripts/backfill-gaps.ts` |
 | `META_FB_PAGE_ID` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/meta-publish.ts` |
@@ -147,6 +150,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `RENDER_CONCURRENCY` | video render | `video/src/formats/cli.ts` |
 | `RESEND_API_KEY` | CI scripts | `scripts/newsletter/send.ts` |
 | `REVIEW_WINDOW_MAX_DAYS` | CI scripts | `scripts/generate-review-manifest.ts` |
+| `RUNNER_TEMP` | CI scripts | `scripts/self-heal/cli.ts`, `scripts/self-heal/repair-publish.ts` |
 | `SCHEDULER_HEALTH_URL` | CI scripts | `scripts/metrics/delivery-canary.ts` |
 | `SCOUT_OUTPUT_FILE` | CI scripts | `scripts/story-queue.ts` |
 | `SENDER` | CI scripts | `scripts/story-queue.ts` |
@@ -160,6 +164,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `TELEGRAM_BOT_TOKEN` | CI scripts | `scripts/metrics/audience.ts`, `scripts/notify-social-proposals.ts`, `scripts/pin-intro.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts` |
 | `TELEGRAM_CHANNEL_ID` | CI scripts | `scripts/metrics/audience.ts`, `scripts/notify-social-proposals.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts` |
 | `TELEGRAM_CHANNEL_ID_ES` | CI scripts | `scripts/telegram-channel.ts` |
+| `TMPDIR` | CI scripts | `scripts/self-heal/cli.ts` |
 | `TRACKER_DRAFTS_PER_WEEK` | CI scripts | `scripts/story-queue.ts` |
 | `TRACKER_SLUG` | CI scripts | `scripts/ci/write-breaking-digest.ts`, `scripts/update-data.ts` |
 | `TRAFFIC_TOKEN` | CI scripts | `scripts/metrics/audience.ts` |

@@ -67,13 +67,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # KPI_REFRESH_TRACKERS (repo variable, default 8, 1-20): trackers per
-      # run. The dispatch input reaches the script through env and is
-      # validated there (an existing tracker slug, [a-z0-9-]).
+      # Trackers per run adapt to the stale-KPI trend (self-healing round,
+      # scripts/kpi-refresh-trend.ts chooseCount): KPI_REFRESH_TRACKERS (repo
+      # variable, default 8, 1-20) is the FLOOR; the run grows by 4 (at most
+      # every 3 days, cap 20) while the share of stale live KPIs is not on
+      # course to drop under 50 % within 21 days, and shrinks back once it is.
+      # KPI_REFRESH_ADAPTIVE=off (repo variable, unset = on) pins the floor.
+      # The dispatch input reaches the script through env and is validated
+      # there (an existing tracker slug, [a-z0-9-]).
       - name: Pick the trackers with the stalest KPIs
         id: pick
         env:
           KPI_REFRESH_TRACKERS: ${{ vars.KPI_REFRESH_TRACKERS }}
+          KPI_REFRESH_ADAPTIVE: ${{ vars.KPI_REFRESH_ADAPTIVE }}
           MANUAL_SLUG: ${{ github.event.inputs.tracker_slug }}
         run: |
           npx tsx scripts/kpi-refresh-pick.ts pick --out "$RUNNER_TEMP/kpi-refresh/plan.json" ${MANUAL_SLUG:+--slug "$MANUAL_SLUG"}
@@ -105,11 +111,23 @@ jobs:
           npx tsx scripts/metrics/quota.ts read --file "$EXECUTION_FILE" --source kpi-refresh --out "$RUNNER_TEMP/quota/probe.json"
           npx tsx scripts/metrics/quota.ts headroom --reading "$RUNNER_TEMP/quota/probe.json" --max 0.70 --what "KPI refresh"
 
+      # A plan raised above the floor spends more of the same window, so it
+      # runs only with room to spare: the probe `ok` with no figure ≥ 50 % and
+      # the nightly's last reading (public/_metrics/quota.json) not in the
+      # warning band. Otherwise the plan is cut back to the floor (its
+      # highest-priority trackers) and the summary says why.
+      - name: Quota room for a raised plan
+        id: trim
+        if: steps.quota_gate.outputs.proceed == 'true'
+        run: |
+          npx tsx scripts/kpi-refresh-pick.ts trim --plan "$RUNNER_TEMP/kpi-refresh/plan.json" \
+            --reading "$RUNNER_TEMP/quota/probe.json" --quota-state public/_metrics/quota.json
+
       - name: Final tracker list
         id: gate
         env:
-          HAS: ${{ steps.pick.outputs.has_trackers }}
-          SLUGS_JSON: ${{ steps.pick.outputs.slugs_json }}
+          HAS: ${{ steps.trim.outputs.has_trackers }}
+          SLUGS_JSON: ${{ steps.trim.outputs.slugs_json }}
           PROCEED: ${{ steps.quota_gate.outputs.proceed }}
         run: |
           if [ "$HAS" = "true" ] && [ "$PROCEED" = "true" ]; then

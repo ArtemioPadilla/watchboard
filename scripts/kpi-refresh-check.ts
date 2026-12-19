@@ -501,15 +501,31 @@ function apply(args: { dir: string; planPath: string; statePath: string; filesOu
       }
     }
     // The agent ran: the tracker waits out the cooldown whatever it found.
+    // Its effort decides how long (kpi-refresh-pick.ts trackerCooldownDays): a
+    // session with fewer searches than KPIs is retried after two days.
     state.trackers[t.slug] = {
       lastAttempt: args.now.toISOString(),
       notFound: o.results.filter((x) => x.outcome === 'not_found').map((x) => x.id).sort(),
+      checked: o.results.length,
+      found: count(o, 'changed') + count(o, 'verified'),
+      searches: o.searches,
+      fetches: o.fetches,
     };
   }
 
   const sum = (f: (o: TrackerOutcome) => number) => outcomes.reduce((n, o) => n + f(o), 0);
   const ran = outcomes.filter((o) => !o.missing);
   state.updatedAt = args.now.toISOString();
+  // The size the daily pick chose, so tomorrow's pick steps from it (a manual
+  // one-tracker run carries none and leaves it alone).
+  if (plan.adaptive) {
+    state.adaptive = {
+      count: plan.adaptive.count,
+      changedAt: plan.adaptive.changedAt,
+      reason: plan.adaptive.reason + (plan.adaptive.trimmed ? `; trimmed for quota: ${plan.adaptive.trimmed}` : ''),
+      ran: ran.length,
+    };
+  }
   if (ran.length) {
     state.runs = [
       ...state.runs,

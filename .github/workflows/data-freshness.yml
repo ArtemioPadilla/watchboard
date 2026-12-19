@@ -15,6 +15,17 @@ name: Data Freshness Alarm
 #   - finalize timeout         — data produced but never committed
 #   - hourly GDELT stall       — triage starved, state never committed
 #
+# KPIs (#544, self-healing round 2026-12-19): the share of live KPIs older
+# than 30 days is healed by the daily KPI rotation (kpi-refresh.yml), which
+# grows by itself when the trend lags. So that signal alerts only when the
+# healing fails (scripts/kpi-refresh-trend.ts decideKpiAlarm): the share rose
+# or stayed flat for 3 days, the rotation updated nothing twice or stopped
+# running, or the projection slipped past 45 days. At most one alert a day;
+# while the share falls fast enough the run is green and says so in the
+# summary. Under the threshold, the freshness issue is closed with a comment.
+# Every run adds a point to public/_metrics/freshness.json (committed here),
+# which the rotation and the Monday ops summary read.
+#
 # Runs after the nightly has had time to finish (14:00 UTC + ~4h).
 
 on:
@@ -23,15 +34,21 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # public/_metrics/freshness.json
   issues: write
+
+concurrency:
+  group: data-freshness
+  cancel-in-progress: false
 
 jobs:
   freshness:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main
 
       - uses: actions/setup-node@v5
         with:
@@ -43,69 +60,121 @@ jobs:
       - name: Check data freshness
         id: check
         continue-on-error: true
-        run: npx tsx scripts/check-data-freshness.ts
+        run: npx tsx scripts/check-data-freshness.ts --alert-out "$RUNNER_TEMP/freshness-alert.txt"
 
-      - name: Alert
-        if: steps.check.outcome != 'success'
+      # The series is how tomorrow's run and the KPI rotation tell a trend
+      # from a single reading: committed whatever the check decided.
+      - name: Commit the freshness series
+        if: always()
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PUSH_STATE_HINT: "Today's freshness point is not on main; tomorrow's run adds its own, only the 3-day comparison is one point short."
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          f=public/_metrics/freshness.json
+          if [ ! -f "$f" ]; then
+            echo "::warning::$f was not written (the check failed before the trend)"
+            exit 0
+          fi
+          git add -- "$f"
+          if git diff --cached --quiet; then
+            echo "freshness.json unchanged"
+            exit 0
+          fi
+          git commit -q -m "chore(metrics): freshness point $(date -u +%Y-%m-%d)"
+          bash scripts/ci/push-state.sh data-freshness 5
+
+      - name: Alert
+        if: always() && steps.check.outcome != 'success'
+        env:
           # Infra alerts go to TELEGRAM_ALERT_CHAT_ID (private ops chat), NEVER to
           # TELEGRAM_CHANNEL_ID — that is the public content channel with
-          # outside subscribers. If the alert secret is unset the guard below
-          # exits quietly rather than falling back to the public channel.
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          # outside subscribers. ops-alert.sh refuses when the two are equal and
+          # warns without sending when the alert chat is unset.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NOTIFY: ${{ steps.check.outputs.notify }}
           SUMMARY: ${{ steps.check.outputs.summary }}
           FRESHEST_DAYS: ${{ steps.check.outputs.freshest_days }}
           STALE_COUNT: ${{ steps.check.outputs.stale_count }}
           ACTIVE_COUNT: ${{ steps.check.outputs.active_count }}
           KPI_STALE: ${{ steps.check.outputs.kpi_stale_count }}
           KPI_LIVE: ${{ steps.check.outputs.kpi_live_count }}
+          KPI_STATE: ${{ steps.check.outputs.kpi_state }}
         run: |
           RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          ALERT="$RUNNER_TEMP/freshness-alert.txt"
+          # Exit 2 (the check could not read the trackers) writes no alert text.
+          [ -s "$ALERT" ] || printf 'Data freshness check failed before it could judge the data (see the step log).\n' > "$ALERT"
 
           {
-            echo "## Data Freshness — STALE"
+            echo "## Data Freshness — ALERT"
             echo ""
-            echo "${SUMMARY}"
+            echo '```'
+            cat "$ALERT"
+            echo '```'
             echo ""
             echo "- Freshest tracker: ${FRESHEST_DAYS}d ago"
             echo "- Stale: ${STALE_COUNT}/${ACTIVE_COUNT}"
-            echo "- Live KPIs older than 30d: ${KPI_STALE}/${KPI_LIVE} (listed in the check step's log)"
+            echo "- Live KPIs older than 30d: ${KPI_STALE}/${KPI_LIVE} (listed in the check step's log; self-heal state: ${KPI_STATE:-unknown})"
           } >> "$GITHUB_STEP_SUMMARY"
 
-          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
-            TEXT=$(printf '📉 Watchboard data is stale\n\n%s\n\nFreshest: %sd ago\nStale: %s/%s\nLive KPIs > 30d: %s/%s\n\n%s' \
-                    "$SUMMARY" "$FRESHEST_DAYS" "$STALE_COUNT" "$ACTIVE_COUNT" "$KPI_STALE" "$KPI_LIVE" "$RUN_URL")
-            PAYLOAD=$(jq -n --arg c "$TELEGRAM_CHAT_ID" --arg t "$TEXT" '{chat_id:$c, text:$t}')
-            curl -s --max-time 15 -X POST \
-              "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-              -H 'Content-Type: application/json' -d "$PAYLOAD" > /dev/null || true
+          # At most one alert a day for the KPI share: a second run on the
+          # same day stays red but says nothing new.
+          if [ "${NOTIFY}" = "false" ]; then
+            echo "Already alerted today about the same thing; not repeating it."
+            exit 1
           fi
+
+          bash scripts/ci/ops-alert.sh "$(cat "$ALERT")"
 
           # Durable channel, deduplicated so a sustained outage does not pile up
           # a new issue every day.
           TITLE="[freshness] Tracker data has gone stale"
           EXISTING=$(gh issue list --search "$TITLE in:title" --state open \
                        --json number --jq '.[0].number // empty' 2>/dev/null || echo "")
+          { cat "$ALERT"; echo ""; echo "Run: ${RUN_URL}"; } > /tmp/freshness-comment.md
           if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --body "Still stale: ${SUMMARY} (${RUN_URL})" || true
+            gh issue comment "$EXISTING" --body-file /tmp/freshness-comment.md || true
           else
             {
-              echo "${SUMMARY}"
-              echo ""
-              echo "- Freshest tracker: ${FRESHEST_DAYS}d ago"
-              echo "- Stale: ${STALE_COUNT}/${ACTIVE_COUNT}"
-              echo "- Live KPIs older than 30d: ${KPI_STALE}/${KPI_LIVE}"
-              echo ""
-              echo "Run: ${RUN_URL}"
+              cat /tmp/freshness-comment.md
               echo ""
               echo "This alarm watches the outcome, not a specific job, so the cause"
               echo "could be anywhere in the pipeline. Check the nightly and hourly"
-              echo "runs, then the credential canary."
+              echo "runs, the KPI refresh (kpi-refresh.yml), then the credential canary."
             } > /tmp/freshness-issue.md
             gh issue create --title "$TITLE" --label "automation" \
               --body-file /tmp/freshness-issue.md || true
           fi
 
           exit 1
+
+      # The KPI share is back under the threshold and nothing else is stale:
+      # the issue the alarm kept open (#544) is closed with the figures.
+      - name: Close the freshness issue
+        if: always() && steps.check.outputs.close_issue == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TREND: ${{ steps.check.outputs.trend_line }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          TITLE="[freshness] Tracker data has gone stale"
+          EXISTING=$(gh issue list --search "$TITLE in:title" --state open \
+                       --json number --jq '.[0].number // empty' 2>/dev/null || echo "")
+          if [ -z "$EXISTING" ]; then
+            echo "No open freshness issue; nothing to close."
+            exit 0
+          fi
+          printf 'Back under the threshold: %s.\n\nClosing. The alarm opens a new issue if the stale share climbs back and the KPI rotation cannot bring it down.\n\nRun: %s\n' "$TREND" "$RUN_URL" > /tmp/freshness-close.md
+          gh issue comment "$EXISTING" --body-file /tmp/freshness-close.md
+          gh issue close "$EXISTING" --reason completed
+          bash scripts/ci/ops-alert.sh "$(printf '✅ Stale KPIs back under the threshold; closed #%s\n%s' "$EXISTING" "$TREND")"
