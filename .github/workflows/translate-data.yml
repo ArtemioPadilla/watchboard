@@ -1,4 +1,8 @@
 name: Translate Tracker Data
+# A run the Worker scheduler dispatched carries the cron it stands in for in
+# its name; the guard job of GitHub's own schedule run looks for that marker
+# (scripts/ci/schedule-guard.ts). Empty for every other run: default name.
+run-name: ${{ inputs.scheduler_slot && format('{0} [scheduler {1}]', github.workflow, inputs.scheduler_slot) || '' }}
 
 on:
   # Weekly, one locale per day.
@@ -21,13 +25,29 @@ on:
   # a one-turn probe shows the Max window under 70% (scripts/metrics/quota.ts
   # `headroom`); otherwise it stops with a notice and Sunday's run is the one
   # that counts. Same plan, same validation, same commit path as every run.
+  #
+  # Monday, Friday and Saturday get a SMALL Spanish run (owner-approved,
+  # wave 2): the top of the priority queue only — tiers 1-3 of
+  # scripts/translate/priority.ts (heroes and KPIs, events of the last 7 days,
+  # digests of the last 14), one session of 5 chunks × 36,000 characters
+  # (~180k), behind the same < 70 % quota probe as Wednesday. A day whose top
+  # of the queue is already translated sends nothing and stops after the plan.
+  #
+  # The Worker scheduler (worker/handlers/dispatch.ts) dispatches every one of
+  # these 15 minutes early with `scheduler_slot` set to the cron below; this
+  # schedule is the fallback and its guard job skips a slot already covered.
   schedule:
-    - cron: '0 22 * * 0'  # Sunday    — es
-    - cron: '0 22 * * 2'  # Tuesday   — fr
-    - cron: '0 22 * * 3'  # Wednesday — es, extra, only with quota headroom
-    - cron: '0 22 * * 4'  # Thursday  — pt
+    - cron: '0 22 * * 0'      # Sunday    — es
+    - cron: '0 22 * * 2'      # Tuesday   — fr
+    - cron: '0 22 * * 3'      # Wednesday — es, extra, only with quota headroom
+    - cron: '0 22 * * 4'      # Thursday  — pt
+    - cron: '0 22 * * 1,5,6'  # Mon/Fri/Sat — es, small (tiers 1-3), only with quota headroom
   workflow_dispatch:
     inputs:
+      scheduler_slot:
+        description: 'Set only by the Worker scheduler: the cron of the scheduled run this dispatch stands in for (locale and size follow it; tracker_slug and locale are ignored)'
+        required: false
+        default: ''
       tracker_slug:
         description: 'Tracker slug to translate, or "all" for every tracker'
         required: false
@@ -50,13 +70,42 @@ permissions:
   id-token: write
 
 jobs:
-  translate:
+  # One run per slot (scripts/ci/schedule-guard.ts): GitHub's schedule run
+  # stops here when the Worker scheduler already dispatched the same cron.
+  # Never blocks on its own failure: no output means the run goes ahead.
+  guard:
     runs-on: ubuntu-latest
-    # Only run on workflow_run if the upstream succeeded, always run on manual dispatch
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v5
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        with:
+          sparse-checkout: scripts/ci/schedule-guard.ts
+          sparse-checkout-cone-mode: false
+      - name: Skip a schedule run the Worker scheduler already covered
+        id: check
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          WORKFLOW_FILE: translate-data.yml
+        run: npx --yes tsx@4 scripts/ci/schedule-guard.ts
+
+  translate:
+    needs: guard
+    runs-on: ubuntu-latest
     if: >-
+      needs.guard.outputs.skip != 'true' && (
       github.event_name == 'workflow_dispatch' ||
-      github.event_name == 'schedule' ||
-      github.event.workflow_run.conclusion == 'success'
+      github.event_name == 'schedule')
     # Three agent sessions of four chunks each, then the deterministic steps.
     timeout-minutes: 150
     steps:
@@ -81,11 +130,22 @@ jobs:
         env:
           REQ_SLUG: ${{ github.event.inputs.tracker_slug || 'all' }}
           REQ_LOCALE: ${{ github.event.inputs.locale || '' }}
-          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          SCHEDULE: ${{ github.event.schedule }}
+          SCHEDULER_SLOT: ${{ github.event.inputs.scheduler_slot || '' }}
           EVENT_NAME: ${{ github.event_name }}
         run: |
           SLUG="$REQ_SLUG"
           LOCALE="$REQ_LOCALE"
+          EVENT_SCHEDULE="$SCHEDULE"
+          # A Worker dispatch stands in for a cron: that cron decides the
+          # locale and the size, exactly as GitHub's schedule run would. The
+          # dispatch form fills locale with its default (es), so the inputs
+          # are ignored rather than trusted here.
+          if [ -n "$SCHEDULER_SLOT" ]; then
+            EVENT_SCHEDULE="$SCHEDULER_SLOT"
+            SLUG=all
+            LOCALE=""
+          fi
           if [ "$SLUG" != "all" ] && [[ ! "$SLUG" =~ ^[a-z0-9][a-z0-9-]{0,79}$ ]]; then
             echo "::error::tracker_slug must be 'all' or a lowercase slug [a-z0-9-]"
             exit 1
@@ -100,13 +160,17 @@ jobs:
           # Spanish three times a week and left fr and pt frozen — silently,
           # because every page still renders.
           # `optional=true` marks the run that must find quota headroom first.
+          # `mode`: full (the weekly runs and any manual dispatch), extra
+          # (Wednesday, full size) or small (tiers 1-3, ~180k characters).
           OPTIONAL=false
+          MODE=full
           if [ -z "$LOCALE" ]; then
             case "$EVENT_SCHEDULE" in
               '0 22 * * 0') LOCALE=es ;;
               '0 22 * * 2') LOCALE=fr ;;
-              '0 22 * * 3') LOCALE=es; OPTIONAL=true ;;
+              '0 22 * * 3') LOCALE=es; OPTIONAL=true; MODE=extra ;;
               '0 22 * * 4') LOCALE=pt ;;
+              '0 22 * * 1,5,6') LOCALE=es; OPTIONAL=true; MODE=small ;;
               '') LOCALE=es ;;  # dispatch with the input left blank
               *)
                 echo "::error::cron '$EVENT_SCHEDULE' has no locale mapping — add it beside the schedule block"
@@ -114,8 +178,9 @@ jobs:
                 ;;
             esac
           fi
-          echo "Locale for this run: $LOCALE (event: $EVENT_NAME, optional: $OPTIONAL)"
+          echo "Locale for this run: $LOCALE (event: $EVENT_NAME, mode: $MODE, optional: $OPTIONAL)"
           echo "optional=$OPTIONAL" >> "$GITHUB_OUTPUT"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
 
           if [ "$SLUG" != "all" ]; then
             # Manual trigger for a specific tracker
@@ -153,7 +218,8 @@ jobs:
       # ── Quota headroom for the optional run (decision TR) ──
       # The same one-turn probe as the nightly's quota guard, same model
       # expression (plans can carry per-model weekly windows). Only the
-      # Wednesday run asks; the weekly runs keep their slot whatever the quota.
+      # Wednesday extra run and the small daily runs ask; the weekly runs keep
+      # their slot whatever the quota.
       - name: Quota probe
         id: quota_probe
         if: steps.resolve.outputs.optional == 'true' && steps.resolve.outputs.slugs != ''
@@ -174,9 +240,10 @@ jobs:
         env:
           EXECUTION_FILE: ${{ steps.quota_probe.outputs.execution_file }}
           LOCALE: ${{ steps.resolve.outputs.locale }}
+          MODE: ${{ steps.resolve.outputs.mode }}
         run: |
-          npx tsx scripts/metrics/quota.ts read --file "$EXECUTION_FILE" --source translate-extra --out "$RUNNER_TEMP/quota/probe.json"
-          npx tsx scripts/metrics/quota.ts headroom --reading "$RUNNER_TEMP/quota/probe.json" --max 0.70 --what "extra ${LOCALE} translation run"
+          npx tsx scripts/metrics/quota.ts read --file "$EXECUTION_FILE" --source "translate-${MODE}" --out "$RUNNER_TEMP/quota/probe.json"
+          npx tsx scripts/metrics/quota.ts headroom --reading "$RUNNER_TEMP/quota/probe.json" --max 0.70 --what "${MODE} ${LOCALE} translation run"
 
       # What to translate is decided here, not by the model. The pending files
       # are planned per locale by sha256 of the English (hash format and
@@ -197,15 +264,23 @@ jobs:
       # only sees strings and returns strings.
       - name: Plan pending translations
         id: plan
-        # quota_gate only runs on the optional Wednesday run; elsewhere its
-        # output is empty and the plan goes ahead.
+        # quota_gate only runs on the optional runs (Wednesday extra, small
+        # daily); elsewhere its output is empty and the plan goes ahead.
         if: steps.resolve.outputs.slugs != '' && steps.quota_gate.outputs.proceed != 'false'
         env:
           LOCALE: ${{ steps.resolve.outputs.locale }}
           SLUGS: ${{ steps.resolve.outputs.slugs }}
+          MODE: ${{ steps.resolve.outputs.mode }}
         run: |
-          # Three agent sessions (the three "Translate strings" steps below),
-          # each with a fresh context, of four chunks each.
+          # Full size: three agent sessions (the three "Translate strings"
+          # steps below), each with a fresh context, of four chunks each.
+          # Small: one session of five 36k chunks (~180k characters), tiers
+          # 1-3 only, so the daily run never spends quota on the backlog.
+          if [ "$MODE" = "small" ]; then
+            SIZE=(--max-chars 36000 --batches 1 --per-batch 5 --max-tier 3)
+          else
+            SIZE=(--max-chars 40000 --batches 3 --per-batch 4)
+          fi
           npx tsx scripts/translate/cli.ts extract \
             --locale "$LOCALE" \
             --slugs "$SLUGS" \
@@ -213,8 +288,16 @@ jobs:
             --state "$RUNNER_TEMP/translate-state.json" \
             --rules-out "$RUNNER_TEMP/translate-rules.txt" \
             --coverage-out "$RUNNER_TEMP/translate-coverage-before.json" \
-            --max-chars 40000 --batches 3 --per-batch 4
+            "${SIZE[@]}"
           bash scripts/ci/set-output-file.sh rules "$RUNNER_TEMP/translate-rules.txt"
+          # A small run whose top of the queue is already translated has
+          # nothing to send: it stops here (the backlog is the weekly runs'
+          # job, and translate-materialise.yml writes back from the memory).
+          CHUNKS=$(grep -E '^chunks=' "$GITHUB_OUTPUT" | tail -1 | cut -d= -f2)
+          if [ "$MODE" = "small" ] && [ "${CHUNKS:-0}" = "0" ]; then
+            echo "::notice title=Small translation run::tiers 1-3 of the ${LOCALE} queue are already translated; nothing to send"
+            echo "nothing_to_send=true" >> "$GITHUB_OUTPUT"
+          fi
 
       # 20 turns per session: claude-code-action fails a session that finished
       # normally but used more turns than --max-turns (2026-12-17: 15 of 12,
@@ -225,7 +308,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          show_full_output: true
+          show_full_output: false
           # Read and Write only: no shell, no web, no sub-agents. The agent
           # reads chunk files and writes reply files under .translate/;
           # anything it changes under trackers/ or i18n/ is undone before the
@@ -266,7 +349,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          show_full_output: true
+          show_full_output: false
           claude_args: >-
             --allowedTools "Read,Write"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
@@ -299,7 +382,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          show_full_output: true
+          show_full_output: false
           claude_args: >-
             --allowedTools "Read,Write"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
@@ -326,7 +409,7 @@ jobs:
       # session failed (turn limit, quota): what was finished is kept.
       - name: Apply translations and write locale files
         id: apply
-        if: ${{ !cancelled() && steps.plan.outputs.pending_files != '' && steps.plan.outputs.pending_files != '0' }}
+        if: ${{ !cancelled() && steps.plan.outputs.pending_files != '' && steps.plan.outputs.pending_files != '0' && steps.plan.outputs.nothing_to_send != 'true' }}
         env:
           LOCALE: ${{ steps.resolve.outputs.locale }}
         run: |
@@ -354,7 +437,7 @@ jobs:
       # finished is still published, and the failed step keeps the job red.
       - name: Validate per tracker and record hashes
         id: validate
-        if: ${{ !cancelled() && steps.plan.outputs.pending_files != '' && steps.plan.outputs.pending_files != '0' }}
+        if: ${{ !cancelled() && steps.plan.outputs.pending_files != '' && steps.plan.outputs.pending_files != '0' && steps.plan.outputs.nothing_to_send != 'true' }}
         env:
           LOCALE: ${{ steps.resolve.outputs.locale }}
         run: |
@@ -467,7 +550,7 @@ jobs:
       # when others were published; so does a run with pending work that
       # published nothing. The alert below fires on either.
       - name: Gate
-        if: ${{ !cancelled() && steps.plan.outputs.pending_files != '' && steps.plan.outputs.pending_files != '0' }}
+        if: ${{ !cancelled() && steps.plan.outputs.pending_files != '' && steps.plan.outputs.pending_files != '0' && steps.plan.outputs.nothing_to_send != 'true' }}
         env:
           PENDING_FILES: ${{ steps.plan.outputs.pending_files }}
           PUSHED: ${{ steps.push.outputs.pushed || 'false' }}
@@ -492,6 +575,8 @@ jobs:
           ACCEPTED: ${{ steps.apply.outputs.accepted || '0' }}
           REJECTED_STRINGS: ${{ steps.apply.outputs.rejected_strings || '0' }}
           OPTIONAL: ${{ steps.resolve.outputs.optional || 'false' }}
+          MODE: ${{ steps.resolve.outputs.mode || 'full' }}
+          NOTHING_TO_SEND: ${{ steps.plan.outputs.nothing_to_send || 'false' }}
           QUOTA_PROCEED: ${{ steps.quota_gate.outputs.proceed || '' }}
           QUOTA_DETAIL: ${{ steps.quota_gate.outputs.detail || '' }}
         run: |
@@ -500,12 +585,16 @@ jobs:
             echo ""
             echo "**Date**: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             echo "**Locale**: ${LOCALE}"
+            echo "**Mode**: ${MODE}"
             if [ "$OPTIONAL" = "true" ]; then
               if [ "$QUOTA_PROCEED" = "false" ]; then
-                echo "**Extra run skipped for quota**: ${QUOTA_DETAIL}"
+                echo "**${MODE^} run skipped for quota**: ${QUOTA_DETAIL}"
               else
-                echo "**Extra run**: quota headroom ${QUOTA_DETAIL:-not read}"
+                echo "**${MODE^} run**: quota headroom ${QUOTA_DETAIL:-not read}"
               fi
+            fi
+            if [ "$NOTHING_TO_SEND" = "true" ]; then
+              echo "**Small run**: tiers 1-3 already translated, nothing sent"
             fi
             echo "**Pending before the run**: ${PENDING_FILES} file(s) in ${PENDING_TRACKERS} tracker(s)"
             echo "**Strings sent**: ${STRINGS} · **Accepted**: ${ACCEPTED} · **Rejected strings**: ${REJECTED_STRINGS}"
