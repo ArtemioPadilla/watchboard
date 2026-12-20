@@ -19,6 +19,8 @@ import {
   tierOutline,
   weaponColorHex,
   WEAPON_COLORS,
+  groupByFamily,
+  LEGEND_FAMILY_ORDER,
 } from './map-style';
 import { EVENT_TYPES } from './ontology/event-types';
 
@@ -206,5 +208,30 @@ describe('colours that look alike', () => {
       for (const p of similarCategoryColors(cfg.map?.categories)) found.push(`${slug}: ${p.a.id} ~ ${p.b.id}`);
     }
     expect(found).toEqual([]);
+  });
+});
+
+describe('groupByFamily', () => {
+  it('groups the legend by family in a fixed order, keeping declared order inside a family, Other last', () => {
+    const cats = [
+      { id: 'protest', label: 'Protests', color: '#111111' },
+      { id: OTHER_CATEGORY_ID, label: 'Other', color: OTHER_CATEGORY_COLOR },
+      { id: 'airstrike', label: 'Airstrikes', color: '#222222' },
+      { id: 'hospital', label: 'Hospitals', color: '#333333' },
+      { id: 'missile', label: 'Missiles', color: '#444444' },
+      { id: 'lab', label: 'Labs', color: '#555555' },
+      { id: 'city', label: 'Cities', color: '#666666' },
+    ];
+    const groups = groupByFamily(cats);
+    expect(groups.map(g => g.family)).toEqual(['kinetic', 'civilian', 'infrastructure', 'political', 'place', 'other']);
+    expect(groups[0].cats.map(c => c.id)).toEqual(['airstrike', 'missile']);
+    expect(groups.flatMap(g => g.cats)).toHaveLength(cats.length);
+  });
+
+  it('has an order for every family categoryFamily returns, plus other', () => {
+    for (const f of ['kinetic', 'front', 'military', 'civilian', 'infrastructure', 'political', 'place', 'other']) {
+      expect(LEGEND_FAMILY_ORDER).toContain(f);
+    }
+    expect(groupByFamily([])).toEqual([]);
   });
 });

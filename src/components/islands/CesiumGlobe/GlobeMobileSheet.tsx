@@ -10,8 +10,11 @@
  */
 import ShareViewButton from '../shared/ShareViewButton';
 import SourceStatusSummary from '../shared/SourceStatusChip';
-import { useState, useRef, useCallback, useEffect, useMemo, type MutableRefObject, type ReactNode } from 'react';
-import { t } from '../../../i18n/translations';
+import { useState, useRef, useCallback, useEffect, useMemo, useId, type MutableRefObject, type ReactNode } from 'react';
+import { t, type TranslationKey } from '../../../i18n/translations';
+import { groupLayers, layerOrigin, type LayerOrigin } from '../../../lib/layer-groups';
+import { groupByFamily } from '../../../lib/map-style';
+import { LayerDate, LayerGroupHeading, LayerInfoButton, LayerInfoNote, useLayerInfo } from '../shared/LayerInfo';
 import { useLocale } from '../../../i18n/useLocale';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import type { MapLine, MissionTrajectory } from '../../../lib/schemas';
@@ -82,7 +85,7 @@ interface Props {
   offeredLayers?: ReadonlySet<string>;
   /** FLIR / NVG / CRT looks; off in the neutral and space profiles. */
   sensorLooks?: boolean;
-  extraLayers?: { id: string; label: string; count: number; on: boolean }[];
+  extraLayers?: { id: string; label: string; count: number; on: boolean; snapshotDate?: string }[];
   onToggleExtraLayer?: (id: string) => void;
   persistLines: boolean;
   onTogglePersist: () => void;
@@ -186,6 +189,9 @@ export default function GlobeMobileSheet(props: Props) {
   } = props;
 
   const locale = useLocale();
+  const info = useLayerInfo();
+  const uid = useId();
+  const familyGroups = groupByFamily(categories);
   const [sheetState, setSheetState] = useState<SheetState>('half');
   const [activeTab, setActiveTab] = useState<TabId>('timeline');
   const [translateY, setTranslateY] = useState<number | null>(null); // null = snapped
@@ -343,24 +349,59 @@ export default function GlobeMobileSheet(props: Props) {
     </div>
   );
 
+  type LayerToggleKey = Parameters<typeof onToggleLayer>[0];
+  const MOBILE_LAYERS: { key: LayerToggleKey; label: TranslationKey; color: string; registryId?: string }[] = [
+    { key: 'groundTruth', label: 'globe.factCards', color: '#ffaa00' },
+    { key: 'nfz', label: 'globe.airspace', color: '#e74c3c', registryId: 'nfz' },
+    { key: 'gpsJam', label: 'globe.gpsJam', color: '#ff2244', registryId: 'gps-jamming' },
+    { key: 'internetBlackout', label: 'globe.internet', color: '#ff6644', registryId: 'internet-blackouts' },
+    { key: 'satellites', label: 'globe.satellites', color: '#00ffcc' },
+    { key: 'flights', label: 'globe.flights', color: '#00aaff' },
+    { key: 'ships', label: 'globe.ships', color: '#00ddaa' },
+    { key: 'quakes', label: 'globe.seismic', color: '#ff6644' },
+    { key: 'weather', label: 'globe.weather', color: '#88ccff' },
+  ];
+  const mobileLayerRows: { key: string; name: string; color: string; on: boolean; origin?: LayerOrigin; onToggle: () => void }[] = [
+    ...MOBILE_LAYERS
+      .filter(l => (!offeredLayers || offeredLayers.has(l.key)) && (!l.registryId || !scopedLayerIds || scopedLayerIds.includes(l.registryId)))
+      .map(l => ({ key: l.key, name: t(l.label, locale), color: l.color, on: layers[l.key], origin: layerOrigin(l.key), onToggle: () => onToggleLayer(l.key) })),
+    ...extraLayers.map(l => ({
+      key: l.id,
+      name: l.label.startsWith('layers.') ? t(l.label as TranslationKey, locale) : l.label,
+      color: l.id === 'gdacs-alerts' ? '#ff9100' : l.id === 'deepstate-frontline' ? '#c62828' : '#4fc3f7',
+      on: l.on,
+      origin: layerOrigin(l.id, l.snapshotDate),
+      onToggle: () => onToggleExtraLayer?.(l.id),
+    })),
+  ];
+
   const renderFiltersContent = () => (
     <div className="mobile-sheet-filters">
       <div className="mobile-sheet-section-title">{t('globe.categoryFilters', locale)}</div>
-      <div className="mobile-sheet-filter-grid">
-        {categories.map(c => (
-          <button
-            key={c.id}
-            className={`mobile-sheet-filter-btn${activeFilters.has(c.id) ? ' active' : ''}`}
-            onClick={() => onToggleFilter(c.id)}
-          >
-            <span className="mobile-sheet-fdot" style={{ background: c.color }} />
-            {c.label}
-            {activeFilters.has(c.id) && pointCounts[c.id] > 0 && (
-              <span className="mobile-sheet-filter-count">{pointCounts[c.id]}</span>
-            )}
-          </button>
-        ))}
-      </div>
+      {familyGroups.map(g => (
+        <div key={g.family} className="mobile-sheet-layer-group" role="group" aria-labelledby={familyGroups.length > 1 ? `${uid}-family-${g.family}` : undefined} data-family={g.family}>
+          {familyGroups.length > 1 && (
+            <div className="mobile-sheet-layer-group-title" id={`${uid}-family-${g.family}`}>{t(`family.${g.family}` as TranslationKey, locale)}</div>
+          )}
+          <div className="mobile-sheet-filter-grid">
+            {g.cats.map(c => (
+              <button
+                key={c.id}
+                className={`mobile-sheet-filter-btn${activeFilters.has(c.id) ? ' active' : ''}`}
+                onClick={() => onToggleFilter(c.id)}
+                aria-pressed={activeFilters.has(c.id)}
+                data-cat={c.id}
+              >
+                <span className="mobile-sheet-fdot" style={{ background: c.color }} />
+                {c.label}
+                {activeFilters.has(c.id) && pointCounts[c.id] > 0 && (
+                  <span className="mobile-sheet-filter-count">{pointCounts[c.id]}</span>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
 
       <button
         className={`mobile-sheet-filter-btn${persistLines ? ' active' : ''}`}
@@ -392,42 +433,36 @@ export default function GlobeMobileSheet(props: Props) {
           <SourceStatusSummary items={sources} />
         </div>
       )}
-      <div className="mobile-sheet-filter-grid">
-        {([
-          { key: 'satellites' as const, label: 'globe.satellites' as const, color: '#00ffcc' },
-          { key: 'flights' as const, label: 'globe.flights' as const, color: '#00aaff' },
-          { key: 'ships' as const, label: 'globe.ships' as const, color: '#00ddaa' },
-          { key: 'quakes' as const, label: 'globe.seismic' as const, color: '#ff6644' },
-          { key: 'weather' as const, label: 'globe.weather' as const, color: '#88ccff' },
-          { key: 'nfz' as const, label: 'globe.airspace' as const, color: '#e74c3c' },
-          { key: 'gpsJam' as const, label: 'globe.gpsJam' as const, color: '#ff2244' },
-          { key: 'internetBlackout' as const, label: 'globe.internet' as const, color: '#ff6644' },
-          { key: 'groundTruth' as const, label: 'globe.factCards' as const, color: '#ffaa00' },
-        ]).filter(l => {
-          if (offeredLayers && !offeredLayers.has(l.key)) return false;
-          const rid = ({ nfz: 'nfz', gpsJam: 'gps-jamming', internetBlackout: 'internet-blackouts' } as Record<string, string>)[l.key];
-          return !rid || !scopedLayerIds || scopedLayerIds.includes(rid);
-        }).map(l => (
-          <button
-            key={l.key}
-            className={`mobile-sheet-filter-btn${layers[l.key] ? ' active' : ''}`}
-            onClick={() => onToggleLayer(l.key)}
-          >
-            <span className="mobile-sheet-fdot" style={{ background: l.color }} />
-            {t(l.label as any, locale)}
-          </button>
-        ))}
-        {extraLayers.map(l => (
-          <button
-            key={l.id}
-            className={`mobile-sheet-filter-btn${l.on ? ' active' : ''}`}
-            onClick={() => onToggleExtraLayer?.(l.id)}
-          >
-            <span className="mobile-sheet-fdot" style={{ background: l.id === 'gdacs-alerts' ? '#ff9100' : l.id === 'deepstate-frontline' ? '#c62828' : '#4fc3f7' }} />
-            {t(l.label as any, locale)}
-          </button>
-        ))}
-      </div>
+      {groupLayers(mobileLayerRows, r => r.key).map(g => {
+        const openRow = g.rows.find(r => r.key === info.open);
+        return (
+          <div key={g.group} className="mobile-sheet-layer-group" role="group" aria-labelledby={`${uid}-group-${g.group}`} data-group={g.group}>
+            <LayerGroupHeading group={g.group} id={`${uid}-group-${g.group}`} className="mobile-sheet-layer-group-title" />
+            <div className="mobile-sheet-filter-grid">
+              {g.rows.map(r => (
+                <div key={r.key} className="mobile-sheet-layer-cell">
+                  <button
+                    className={`mobile-sheet-filter-btn${r.on ? ' active' : ''}`}
+                    onClick={r.onToggle}
+                    aria-pressed={r.on}
+                    data-layer={r.key}
+                  >
+                    <span className="mobile-sheet-fdot" style={{ background: r.color }} />
+                    <span className="mobile-sheet-layer-name">
+                      {r.name}
+                      <LayerDate origin={r.origin} className="mobile-sheet-layer-date" />
+                    </span>
+                  </button>
+                  {r.origin && (
+                    <LayerInfoButton name={r.name} open={info.open === r.key} onToggle={() => info.toggle(r.key)} controls={`${uid}-info-${r.key}`} />
+                  )}
+                </div>
+              ))}
+            </div>
+            {openRow?.origin && <LayerInfoNote id={`${uid}-info-${openRow.key}`} origin={openRow.origin} />}
+          </div>
+        );
+      })}
     </div>
   );
 

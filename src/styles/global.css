@@ -2097,6 +2097,14 @@ body::before {
   z-index: 1000;
   display: flex;
   flex-direction: column;
+  gap: 8px;
+}
+
+/* One group per category family (map-style.ts groupByFamily): the gap
+   between groups is the legend's grouping on the 2D map. */
+.map-filter-group {
+  display: flex;
+  flex-direction: column;
   gap: 4px;
 }
 
@@ -3091,12 +3099,18 @@ body::before {
   top: 220px;
   left: 10px;
   z-index: 1001;
-  background: rgba(18, 20, 26, 0.92);
+  background: rgba(18, 20, 26, 0.95);
   backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 0;
-  min-width: 180px;
+  width: 248px;
+  max-width: calc(100% - 20px);
+  display: flex;
+  flex-direction: column;
+  /* Clear of the timeline overlay at the bottom of the map. */
+  max-height: calc(100% - 400px);
+  min-height: 200px;
   animation: mapPanelSlideIn 0.2s ease;
 }
 
@@ -3110,7 +3124,7 @@ body::before {
 
 .map-layers-title {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.5rem;
+  font-size: 0.69rem;
   color: var(--accent-red);
   letter-spacing: 0.1em;
   font-weight: 700;
@@ -3135,8 +3149,123 @@ body::before {
 .map-layers-list {
   display: flex;
   flex-direction: column;
-  padding: 6px 4px 8px;
+  padding: 4px 4px 8px;
   gap: 2px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* Three groups (layer-groups.ts): from this tracker, live, reference. */
+.map-layers-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.map-layers-group + .map-layers-group {
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+  padding-top: 4px;
+}
+
+.map-layers-group-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 4px 8px 2px;
+}
+
+.map-layer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+
+.map-layer-row .map-layer-item {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+
+.map-layer-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.map-layer-date {
+  font-size: 0.69rem;
+  color: var(--accent-amber);
+  white-space: nowrap;
+}
+
+/* "i" button and the note it opens, shared by the 2D panel and the globe. */
+.layer-info-btn {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: none;
+  color: var(--text-muted);
+  font: italic 600 0.75rem Georgia, 'Times New Roman', serif;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.12s, border-color 0.12s;
+}
+
+.layer-info-btn:hover,
+.layer-info-btn:focus-visible,
+.layer-info-btn.open {
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.layer-info {
+  flex-basis: 100%;
+  margin: 2px 2px 6px 26px;
+  padding: 6px 8px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0 4px 4px 0;
+  text-align: left;
+}
+
+.layer-info p {
+  margin: 0 0 4px;
+}
+
+.layer-info dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 8px;
+  margin: 0;
+}
+
+.layer-info dt {
+  color: var(--text-muted);
+}
+
+.layer-info dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.layer-info a {
+  color: var(--accent-blue);
 }
 
 .map-layer-item {
@@ -3144,8 +3273,9 @@ body::before {
   align-items: center;
   gap: 6px;
   padding: 4px 8px;
+  min-height: 24px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.55rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
   background: none;
   border: none;
@@ -3184,19 +3314,14 @@ body::before {
 }
 
 .map-layer-label {
-  flex: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.map-layer-short {
-  display: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
 }
 
 .map-layer-count {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.42rem;
+  font-size: 0.69rem;
   color: #fff;
   padding: 1px 5px;
   border-radius: 8px;
@@ -3261,17 +3386,7 @@ body::before {
 
   .map-layers-panel {
     top: 180px;
-    min-width: 150px;
-  }
-
-  .map-layer-label {
-    display: none;
-  }
-
-  .map-layer-short {
-    display: inline;
-    flex: 1;
-    white-space: nowrap;
+    max-height: calc(100% - 190px);
   }
 }
 

@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { GeoLayerSchema, GeoLayerProvenanceSchema, STATIC_LAYERS, staticLayerMeta } from './geo-layer-schema';
 
@@ -52,5 +54,14 @@ describe('STATIC_LAYERS', () => {
       expect(staticLayerMeta(l.id)).toBe(l);
     }
     expect(staticLayerMeta('nope')).toBeUndefined();
+  });
+
+  it('source and license match the committed file each layer serves', () => {
+    for (const l of STATIC_LAYERS) {
+      const file = join(process.cwd(), 'public', 'geo', 'layers', `${l.id}.geojson`);
+      if (!existsSync(file)) continue;
+      const prov = JSON.parse(readFileSync(file, 'utf8'))._provenance;
+      expect({ id: l.id, source: l.source, license: l.license }).toEqual({ id: l.id, source: prov.source, license: prov.license });
+    }
   });
 });

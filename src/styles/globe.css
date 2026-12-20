@@ -1087,3 +1087,74 @@ body:has(.globe-wrapper) .tooltip {
   border-color: rgba(0, 255, 136, 0.6) !important;
   box-shadow: 0 0 8px rgba(0, 255, 136, 0.3), inset 0 0 4px rgba(0, 255, 136, 0.1);
 }
+
+/* ── Layer panel groups (layer-groups.ts): from this tracker, live, reference ── */
+.globe-layers-flyout {
+  width: 268px;
+}
+
+.globe-layer-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.globe-layer-group + .globe-layer-group {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 6px;
+  padding-top: 6px;
+}
+
+.globe-layer-group-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.69rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(232, 233, 237, 0.6);
+}
+
+.globe-layer-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.globe-layer-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.globe-layer-line .globe-filter {
+  flex: 1;
+  min-width: 0;
+}
+
+.globe-layer-date {
+  font-size: 0.69rem;
+  color: var(--accent-amber, #f0a030);
+  margin-left: auto;
+}
+
+.globe-layer-row .layer-info {
+  margin: 0 0 2px 10px;
+}
+
+/* ── Category filters grouped by family (map-style.ts groupByFamily) ── */
+.globe-family-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.globe-family-group + .globe-family-group {
+  margin-top: 4px;
+}
+
+.globe-family-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.69rem;
+  color: rgba(232, 233, 237, 0.55);
+  margin-top: 2px;
+}

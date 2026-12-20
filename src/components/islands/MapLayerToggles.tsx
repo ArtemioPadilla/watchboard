@@ -1,10 +1,12 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useId } from 'react';
 import type { LayerState } from './useMapOverlays';
 import ShareViewButton from './shared/ShareViewButton';
 import SourceStatusSummary, { SourceStatusChip, type SourceStatusItem } from './shared/SourceStatusChip';
 import type { OverlayStatuses } from './useMapOverlays';
 import type { LiveStatus } from '../../lib/live-source';
 import { getLiveLayer } from '../../lib/live-layers';
+import { groupLayers, layerOrigin, registryIdFor, type LayerOrigin } from '../../lib/layer-groups';
+import { LayerDate, LayerGroupHeading, LayerInfoButton, LayerInfoNote, useLayerInfo } from './shared/LayerInfo';
 import { t, type TranslationKey } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
 
@@ -14,22 +16,36 @@ import { useLocale } from '../../i18n/useLocale';
 
 interface LayerDef {
   key: keyof LayerState;
-  label: string;
-  shortLabel: string;
+  label: TranslationKey;
   color: string;
   icon: string;
 }
 
 const LAYER_DEFS: LayerDef[] = [
-  { key: 'noFlyZones', label: 'No-Fly Zones', shortLabel: 'NFZ', color: '#e74c3c', icon: '\u2718' },
-  { key: 'gpsJamming', label: 'GPS Jamming', shortLabel: 'GPS', color: '#ff4444', icon: '\u25C9' },
-  { key: 'internetBlackout', label: 'Internet Blackout', shortLabel: 'NET', color: '#ff6644', icon: '\u25A0' },
-  { key: 'earthquakes', label: 'Earthquakes', shortLabel: 'EQ', color: '#ff9900', icon: '\u25B2' },
-  { key: 'weather', label: 'Weather', shortLabel: 'WX', color: '#88ccff', icon: '\u2601' },
-  { key: 'flights', label: 'Live Flights', shortLabel: 'FLT', color: '#00aaff', icon: '\u2708' },
-  { key: 'terminator', label: 'Day/Night', shortLabel: 'D/N', color: '#4488aa', icon: '\u25D1' },
-  { key: 'factCards', label: 'Fact Cards', shortLabel: 'FC', color: '#ffaa00', icon: '\u25A3' },
+  { key: 'factCards', label: 'globe.factCards', color: '#ffaa00', icon: '\u25A3' },
+  { key: 'noFlyZones', label: 'layers.nfz', color: '#e74c3c', icon: '\u2718' },
+  { key: 'gpsJamming', label: 'layers.gpsJam', color: '#ff4444', icon: '\u25C9' },
+  { key: 'internetBlackout', label: 'layers.internetBlackout', color: '#ff6644', icon: '\u25A0' },
+  { key: 'flights', label: 'layers.flights', color: '#00aaff', icon: '\u2708' },
+  { key: 'earthquakes', label: 'layers.earthquakes', color: '#ff9900', icon: '\u25B2' },
+  { key: 'weather', label: 'layers.weather', color: '#88ccff', icon: '\u2601' },
+  { key: 'terminator', label: 'layers.dayNight', color: '#4488aa', icon: '\u25D1' },
 ];
+
+const EXTRA_COLOR: Record<string, string> = { 'gdacs-alerts': '#ff9100', 'deepstate-frontline': '#c62828' };
+
+/** One row of the panel, whatever kind of layer it is. */
+interface Row {
+  key: string;
+  label: string;
+  color: string;
+  icon: string;
+  active: boolean;
+  count: number;
+  chip?: SourceStatusItem;
+  origin?: LayerOrigin;
+  onToggle: () => void;
+}
 
 // ────────────────────────────────────────────
 //  Props
@@ -57,45 +73,43 @@ interface Props {
 // ────────────────────────────────────────────
 
 
-/** Map toggle keys to registry ids so scope and snapshot dates come from one place. */
-const REGISTRY_ID: Partial<Record<keyof LayerState, string>> = {
-  noFlyZones: 'nfz', gpsJamming: 'gps-jamming', internetBlackout: 'internet-blackouts',
-  earthquakes: 'earthquakes', weather: 'weather', flights: 'flights',
-};
-
 export default function MapLayerToggles({ layers, onToggle, counts, onShareView, statuses = {}, scopedLayerIds, hiddenLayers, extraLayers = [], onToggleExtraLayer }: Props) {
   const locale = useLocale();
   const visibleDefs = LAYER_DEFS.filter(def => {
     if (hiddenLayers?.has(def.key)) return false;
-    const rid = REGISTRY_ID[def.key];
-    return !rid || !scopedLayerIds || scopedLayerIds.includes(rid);
+    const rid = registryIdFor(def.key);
+    // Scoped registry layers (the dated snapshots) only inside their scope.
+    return !getLiveLayer(rid) || !scopedLayerIds || scopedLayerIds.includes(rid);
   });
   const extraItems: SourceStatusItem[] = extraLayers.filter(l => l.on).map(l => l.snapshotDate ? { id: l.id, label: l.label, status: 'ok' as LiveStatus, snapshotDate: l.snapshotDate } : { id: l.id, label: l.label, status: l.status as LiveStatus, updatedAt: l.updatedAt, error: l.error });
   const items: SourceStatusItem[] = visibleDefs.flatMap((def): SourceStatusItem[] => {
     if (!layers[def.key]) return [];
-    const rid = REGISTRY_ID[def.key];
-    const spec = rid ? getLiveLayer(rid) : undefined;
-    if (spec?.kind === 'snapshot') return [{ id: rid!, label: def.label, status: 'ok', snapshotDate: spec.snapshotDate }];
+    const rid = registryIdFor(def.key);
+    const spec = getLiveLayer(rid);
+    const label = t(def.label, locale);
+    if (spec?.kind === 'snapshot') return [{ id: rid, label, status: 'ok', snapshotDate: spec.snapshotDate }];
     const st = statuses[def.key];
-    return st ? [{ id: rid ?? def.key, label: def.label, status: st.status, updatedAt: st.updatedAt, error: st.error }] : [];
+    return st ? [{ id: rid, label, status: st.status, updatedAt: st.updatedAt, error: st.error }] : [];
   });
   const [expanded, setExpanded] = useState(false);
+  const info = useLayerInfo();
+  const uid = useId();
 
   const toggleExpanded = useCallback(() => {
     setExpanded(prev => !prev);
   }, []);
 
-  const activeCount = Object.values(layers).filter(Boolean).length;
+  const activeCount = visibleDefs.filter(d => layers[d.key]).length + extraLayers.filter(l => l.on).length;
 
   if (!expanded) {
     return (
       <button
         className="map-layers-toggle"
         onClick={toggleExpanded}
-        aria-label="Toggle overlay layers panel"
-        title="Overlay layers"
+        aria-expanded={false}
+        title={t('map.overlayLayers', locale)}
       >
-        <span className="map-layers-toggle-icon">{'\u25A3'}</span>
+        <span className="map-layers-toggle-icon" aria-hidden="true">{'\u25A3'}</span>
         <span className="map-layers-toggle-text">{t('map.layersToggle', locale)}</span>
         {activeCount > 0 && (
           <span className="map-layers-toggle-badge">{activeCount}</span>
@@ -104,8 +118,37 @@ export default function MapLayerToggles({ layers, onToggle, counts, onShareView,
     );
   }
 
+  const rows: Row[] = [
+    ...visibleDefs.map((def): Row => {
+      const rid = registryIdFor(def.key);
+      return {
+        key: def.key,
+        label: t(def.label, locale),
+        color: def.color,
+        icon: def.icon,
+        active: layers[def.key],
+        count: counts[def.key],
+        chip: items.find(i => i.id === rid),
+        origin: layerOrigin(def.key),
+        onToggle: () => onToggle(def.key),
+      };
+    }),
+    ...extraLayers.map((l): Row => ({
+      key: l.id,
+      label: l.label.startsWith('layers.') ? t(l.label as TranslationKey, locale) : l.label,
+      color: EXTRA_COLOR[l.id] ?? '#4fc3f7',
+      icon: '\u25C8',
+      active: l.on,
+      count: l.count,
+      chip: extraItems.find(i => i.id === l.id),
+      origin: layerOrigin(l.id, l.snapshotDate),
+      onToggle: () => onToggleExtraLayer?.(l.id),
+    })),
+  ];
+  const groups = groupLayers(rows, r => r.key);
+
   return (
-    <div className="map-layers-panel">
+    <div className="map-layers-panel" role="region" aria-label={t('map.overlayLayers', locale)}>
       <div className="map-layers-header">
         <span className="map-layers-title">{t('map.overlayLayers', locale)}</span>
         {(items.length + extraItems.length) > 0 && <SourceStatusSummary items={[...items, ...extraItems]} className="map-layers-sources" />}
@@ -113,57 +156,54 @@ export default function MapLayerToggles({ layers, onToggle, counts, onShareView,
         <button
           className="map-layers-close"
           onClick={toggleExpanded}
-          aria-label="Close layers panel"
+          aria-label={t('layers.closePanel', locale)}
+          title={t('layers.closePanel', locale)}
         >
           {'\u00D7'}
         </button>
       </div>
       <div className="map-layers-list">
-        {extraLayers.map(l => {
-          const color = l.id === 'gdacs-alerts' ? '#ff9100' : l.id === 'deepstate-frontline' ? '#c62828' : '#4fc3f7';
-          const chip = extraItems.find(i => i.id === l.id);
-          return (
-            <button key={l.id} className={`map-layer-item${l.on ? ' active' : ''}`} onClick={() => onToggleExtraLayer?.(l.id)} aria-pressed={l.on} data-layer={l.id}>
-              <span className="map-layer-dot" style={{ background: l.on ? color : 'transparent', borderColor: color }} />
-              <span className="map-layer-icon" style={{ color: l.on ? color : 'var(--text-muted)' }}>{'\u25C8'}</span>
-              <span className="map-layer-label">{l.label.startsWith('layers.') ? t(l.label as TranslationKey, locale) : l.label}</span>
-              {chip && <SourceStatusChip item={chip} compact />}
-              {l.on && l.count > 0 && <span className="map-layer-count">{l.count}</span>}
-            </button>
-          );
-        })}
-        {visibleDefs.map(def => {
-          const active = layers[def.key];
-          const count = counts[def.key];
-          const chip = items.find(i => i.id === (REGISTRY_ID[def.key] ?? def.key));
-          return (
-            <button
-              key={def.key}
-              className={`map-layer-item${active ? ' active' : ''}`}
-              onClick={() => onToggle(def.key)}
-              aria-pressed={active}
-            >
-              <span
-                className="map-layer-dot"
-                style={{
-                  background: active ? def.color : 'transparent',
-                  borderColor: def.color,
-                }}
-              />
-              <span className="map-layer-icon" style={{ color: active ? def.color : 'var(--text-muted)' }}>
-                {def.icon}
-              </span>
-              <span className="map-layer-label">{def.label}</span>
-              {chip && <SourceStatusChip item={chip} compact />}
-              <span className="map-layer-short">{def.shortLabel}</span>
-              {active && count > 0 && (
-                <span className="map-layer-count" style={{ background: def.color }}>
-                  {count}
-                </span>
-              )}
-            </button>
-          );
-        })}
+        {groups.map(g => (
+          <div key={g.group} className="map-layers-group" role="group" aria-labelledby={`${uid}-group-${g.group}`} data-group={g.group}>
+            <LayerGroupHeading group={g.group} id={`${uid}-group-${g.group}`} className="map-layers-group-title" />
+            {g.rows.map(r => {
+              const noteId = `${uid}-info-${r.key}`;
+              const open = info.open === r.key;
+              return (
+                <div key={r.key} className="map-layer-row">
+                  <button
+                    className={`map-layer-item${r.active ? ' active' : ''}`}
+                    onClick={r.onToggle}
+                    aria-pressed={r.active}
+                    data-layer={r.key}
+                  >
+                    <span
+                      className="map-layer-dot"
+                      style={{ background: r.active ? r.color : 'transparent', borderColor: r.color }}
+                    />
+                    <span className="map-layer-icon" aria-hidden="true" style={{ color: r.active ? r.color : 'var(--text-muted)' }}>
+                      {r.icon}
+                    </span>
+                    <span className="map-layer-text">
+                      <span className="map-layer-label">{r.label}</span>
+                      <LayerDate origin={r.origin} className="map-layer-date" />
+                    </span>
+                    {r.chip && !r.chip.snapshotDate && <SourceStatusChip item={r.chip} compact />}
+                    {r.active && r.count > 0 && (
+                      <span className="map-layer-count" style={{ background: r.color }}>
+                        {r.count}
+                      </span>
+                    )}
+                  </button>
+                  {r.origin && (
+                    <LayerInfoButton name={r.label} open={open} onToggle={() => info.toggle(r.key)} controls={noteId} />
+                  )}
+                  {open && r.origin && <LayerInfoNote id={noteId} origin={r.origin} />}
+                </div>
+              );
+            })}
+          </div>
+        ))}
       </div>
     </div>
   );

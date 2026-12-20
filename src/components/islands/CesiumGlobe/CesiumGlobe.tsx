@@ -1059,7 +1059,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
           scopedLayerIds={scopedLayers.map(l => l.id)}
           offeredLayers={offeredLayers}
           sensorLooks={features.sensorLooks}
-          extraLayers={extraLayerDefs.map(d => ({ id: d.id, label: d.label, count: d.count, on: !!extraLayers[d.id] }))}
+          extraLayers={extraLayerDefs.map(d => ({ id: d.id, label: d.label, count: d.count, on: !!extraLayers[d.id], snapshotDate: d.snapshotDate }))}
           onToggleExtraLayer={toggleExtraLayer}
           shareTrigger={shareTrigger}
             persistLines={persistLines}
@@ -1128,7 +1128,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
           scopedLayerIds={scopedLayers.map(l => l.id)}
           offeredLayers={offeredLayers}
           sensorLooks={features.sensorLooks}
-          extraLayers={extraLayerDefs.map(d => ({ id: d.id, label: d.label, count: d.count, on: !!extraLayers[d.id] }))}
+          extraLayers={extraLayerDefs.map(d => ({ id: d.id, label: d.label, count: d.count, on: !!extraLayers[d.id], snapshotDate: d.snapshotDate }))}
           onToggleExtraLayer={toggleExtraLayer}
           shareTrigger={shareTrigger}
           persistLines={persistLines}

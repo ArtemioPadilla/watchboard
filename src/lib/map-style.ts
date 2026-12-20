@@ -337,3 +337,26 @@ export function similarCategoryColors(
   }
   return out;
 }
+
+/** Legend order of the families; undeclared categories ("Other") last. */
+export type LegendFamily = CategoryFamily | 'other';
+export const LEGEND_FAMILY_ORDER: readonly LegendFamily[] = [
+  'kinetic', 'front', 'military', 'civilian', 'infrastructure', 'political', 'place', 'other',
+];
+
+/**
+ * The category filters grouped by family (plan F2, after ACLED): the shape
+ * comes from the family and the tracker's colour sits inside it, so the
+ * legend reads by family. Declared order is kept inside a family; empty
+ * families are left out.
+ */
+export function groupByFamily<T extends MapCategoryDef>(cats: readonly T[]): { family: LegendFamily; cats: T[] }[] {
+  const by = new Map<LegendFamily, T[]>();
+  for (const c of cats) {
+    const family: LegendFamily = c.id === OTHER_CATEGORY_ID ? 'other' : categoryFamily(c.id, c.label);
+    const list = by.get(family);
+    if (list) list.push(c);
+    else by.set(family, [c]);
+  }
+  return LEGEND_FAMILY_ORDER.filter(f => by.has(f)).map(f => ({ family: f, cats: by.get(f)! }));
+}
