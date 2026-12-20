@@ -102,10 +102,37 @@ export function makeResolver(idx: OutletIndex): OutletResolver {
     let tier = p.outletTier as Tier;
     // A Google News item naming an outlet the registry knows: that outlet's own tier.
     if (p.via && rec?.domains[0]) tier = classifySource({ url: `https://${rec.domains[0]}/` }).bestTier;
+    // One naming an outlet the registry does not know: the tier its own site
+    // would get, not the aggregator's 4 (Vox, Euronews.com and 120 others
+    // showed T4 beside AP at T2 on 2026-12-20). viaOutletTier() keeps 4 for a
+    // name that is itself an aggregator, a social platform or Google News.
+    else if (p.via) tier = viaOutletTier(p.name, p.via);
     // An outlet the table does not list is tier 3 at best in coverage counts.
     if (tier < 3 && classifySource({ url: rec?.domains[0] ? `https://${rec.domains[0]}/` : i.url }).kind === 'unknown') tier = 3;
     return { key: rec?.id ?? p.key, name: rec?.name ?? p.name, tier, country: rec?.country ?? null, lang: rec?.language ?? null, ...(p.via ? { via: p.via } : {}) };
   };
+}
+
+/**
+ * The coverage tier of an outlet an aggregator names but the registry does
+ * not know: what its own URL would get from the fixed table (a listed outlet
+ * 2, any other news site 3), and 4 when the name is the aggregator itself, a
+ * social platform, a wiki or another aggregator. Alerts stay stricter
+ * (publisherOf keeps such an outlet at 4 for the public-alert bar).
+ */
+export function viaOutletTier(name: string, via: string): Tier {
+  const n = name.trim();
+  if (!n || n.toLowerCase() === via.toLowerCase()) return 4;
+  const looksHost = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(n);
+  const c = looksHost ? classifySource({ url: `https://${n.toLowerCase()}/` }) : classifySource({ name: n });
+  if (c.kind === 'aggregator' || c.kind === 'social' || c.kind === 'reference') return 4;
+  if (c.kind === 'major-outlet') return 2;
+  return 3;
+}
+
+/** Items kept from earlier runs were tiered before viaOutletTier: raise them too. */
+export function retierViaItems(story: StoryCoverage): StoryCoverage {
+  return { ...story, items: story.items.map((i) => (i.via && i.tier === 4 ? { ...i, tier: viaOutletTier(i.name, i.via) } : i)) };
 }
 
 /** Stored when it says more than the event's single cited source. */
@@ -142,7 +169,7 @@ function main(): void {
   for (const s of fresh) {
     const f = fileFor(s.date.slice(0, 7));
     const k = storyKey(s.tracker, s.eventId);
-    const merged = mergeStored(s, f.stories[k], poolUrls);
+    const merged = retierViaItems(mergeStored(s, f.stories[k], poolUrls));
     if (worthStoring(merged)) {
       f.stories[k] = merged;
       stored++;
