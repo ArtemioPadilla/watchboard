@@ -1,0 +1,14 @@
+---
+/** /es/coverage/ — historias según cuántos medios las cubrieron, brechas primero (W10). */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CoverageIndex from '../../components/static/CoverageIndex.astro';
+---
+<BaseLayout
+  title="Cobertura de las historias — qué medios reportaron cada una"
+  description="Qué medios reportaron cada historia de las últimas dos semanas, desde dónde, de quién son y cómo la titularon, con las brechas de cobertura marcadas."
+  locale="es"
+>
+  <main id="main-content">
+    <CoverageIndex locale="es" />
+  </main>
+</BaseLayout>

@@ -1,0 +1,82 @@
+---
+/**
+ * CoverageIndex — /coverage/ and /es/coverage/ (W10): the stories of the
+ * last two weeks covered by the most outlets, and first the ones with a
+ * coverage gap (every outlet with a known value from one region or one kind
+ * of ownership). Rows built in src/lib/coverage/coverage-node.ts.
+ */
+import { loadAllTrackers } from '../../lib/tracker-registry';
+import { coverageIndex } from '../../lib/coverage/coverage-node';
+import { eventPermalink } from '../../lib/event-slug';
+import { methodologyPath } from '../../lib/ai-disclosure';
+
+interface Props { locale: 'en' | 'es' }
+const { locale } = Astro.props;
+const es = locale === 'es';
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const rows = coverageIndex(loadAllTrackers().map((t) => ({ slug: t.slug, shortName: t.shortName, name: t.name, country: t.country, status: t.status })), { locale });
+const gaps = rows.filter((r) => r.gaps.length);
+const top = rows.slice(0, 60);
+const date = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(es ? 'es-MX' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const outlets = (n: number) => (es ? `${n} medios` : `${n} outlets`);
+const regions = (n: number) => (es ? `${n} ${n === 1 ? 'región' : 'regiones'}` : `${n} ${n === 1 ? 'region' : 'regions'}`);
+---
+<div class="cov-page">
+  <h1>{es ? 'Cobertura de las historias' : 'Story coverage'}</h1>
+  <p class="cov-lede">
+    {es
+      ? 'Qué medios reportaron cada historia de los últimos 14 días, desde dónde y cómo la titularon. Las historias aparecen cuando al menos 3 medios las cubrieron.'
+      : 'Which outlets reported each story of the last 14 days, where they are based and how they headlined it. A story appears once at least 3 outlets covered it.'}
+    {' '}<a href={`${methodologyPath(locale, basePath)}#story-coverage`}>{es ? 'Cómo se mide' : 'How this is measured'}</a>
+    {es && <span> · Las páginas de cada historia están en inglés.</span>}
+  </p>
+
+  <section aria-labelledby="cov-gaps-h">
+    <h2 id="cov-gaps-h">{es ? 'Brechas de cobertura' : 'Coverage gaps'} <span class="cov-n">({gaps.length})</span></h2>
+    {gaps.length ? (
+      <ul class="cov-list" data-testid="coverage-gap-list">
+        {gaps.map((r) => (
+          <li>
+            <a href={eventPermalink(r.tracker, r.date, r.eventId, basePath)}>{r.title}</a>
+            <span class="cov-meta">{r.trackerName} · {date(r.date)} · {outlets(r.outlets)}</span>
+            {r.gaps.map((g) => <span class="cov-gap">{g}</span>)}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="cov-empty">{es ? 'Ninguna historia de estas dos semanas tiene una brecha medible.' : 'No story of these two weeks has a measurable gap.'}</p>
+    )}
+  </section>
+
+  <section aria-labelledby="cov-top-h">
+    <h2 id="cov-top-h">{es ? 'Las más cubiertas' : 'Most covered'} <span class="cov-n">({rows.length})</span></h2>
+    {top.length ? (
+      <ol class="cov-list" data-testid="coverage-top-list">
+        {top.map((r) => (
+          <li>
+            <a href={eventPermalink(r.tracker, r.date, r.eventId, basePath)}>{r.title}</a>
+            <span class="cov-meta">{r.trackerName} · {date(r.date)} · {outlets(r.outlets)} · {regions(r.regions)}</span>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p class="cov-empty">{es ? 'Aún no hay historias con tres medios o más.' : 'No story with three or more outlets yet.'}</p>
+    )}
+  </section>
+</div>
+
+<style>
+  .cov-page { max-width: 880px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; color: var(--text-primary); }
+  .cov-page h1 { font-family: 'DM Sans', sans-serif; font-size: 1.6rem; margin: 0 0 0.5rem; }
+  .cov-page h2 { font-family: 'DM Sans', sans-serif; font-size: 1.05rem; margin: 2rem 0 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+  .cov-lede { color: var(--text-secondary); line-height: 1.55; }
+  .cov-lede a { color: var(--accent-blue); }
+  .cov-n { color: var(--text-muted); font-weight: 400; }
+  .cov-list { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.75rem; }
+  .cov-list a { color: var(--text-primary); font-weight: 600; line-height: 1.4; }
+  .cov-list a:hover, .cov-list a:focus-visible { color: var(--accent-blue); }
+  .cov-meta { display: block; font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.15rem; }
+  .cov-gap { display: block; font-size: 0.8rem; margin-top: 0.3rem; padding: 0.3rem 0.5rem; border-left: 3px solid var(--accent-amber); background: var(--accent-amber-dim); }
+  .cov-empty { color: var(--text-secondary); }
+</style>

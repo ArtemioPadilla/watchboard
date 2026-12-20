@@ -722,6 +722,9 @@ jobs:
           npx tsx scripts/prompts/statements.ts --slug "$TRACKER" --out /tmp/statements-context.txt \
             || npx tsx scripts/prompts/statements.ts --slug "$TRACKER" --out /tmp/statements-context.txt --instructions-only
           bash scripts/ci/set-output-file.sh statements /tmp/statements-context.txt
+          # W10 living story summary (scripts/prompts/story-summary.ts): rules and the current bullets.
+          npx tsx scripts/prompts/story-summary.ts --slug "$TRACKER" --out /tmp/story-summary.txt || echo "STORY SUMMARY: not available this run; do not edit coverage/summary.json." > /tmp/story-summary.txt
+          bash scripts/ci/set-output-file.sh storysummary /tmp/story-summary.txt
 
       # Read every source before the agent writes (round-3 audit 2026-12-20:
       # 92 of 120 hourly events were written from the headline because the
@@ -863,6 +866,8 @@ jobs:
 
             ${{ steps.ctx.outputs.statements }}
 
+            ${{ steps.ctx.outputs.storysummary }}
+
             FINALLY: return `eventIds` (the ids of events you created or updated), `sections` (only the files you actually wrote — never one you did not touch) and, when you wrote nothing, `skipReason`. Your reply is validated against a JSON schema.
             ${{ steps.es.outputs.ask == 'true' && 'When you wrote or updated an event, also return `summaryEs`: the triage item''s summary as ONE sentence in Spanish (Mexican/neutral register, sentence case, the same facts and the same figures, nothing added; "tracker" stays "tracker"; at most 300 characters). It is published as is in the Spanish channel; a sentence that is not Spanish or adds a figure is discarded.' || '' }}
 
@@ -945,6 +950,12 @@ jobs:
           STRUCTURED_OUTPUT: ${{ steps.update.outputs.structured_output }}
           EXECUTION_FILE: ${{ steps.update.outputs.execution_file }}
         run: npx tsx scripts/ontology/statements-write.ts ingest --pipeline hourly-scan --tracker "$TRACKER" --inbox "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$TRACKER" --apply-kpis
+
+      - name: Check story summary bullets
+        # W10, after the settle step (a merged event's id is gone): committed bullets restored, new ones checked and stamped (scripts/coverage/check-bullets.ts).
+        if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
+        continue-on-error: true
+        run: npx tsx scripts/coverage/check-bullets.ts --tracker "$TRACKER" --pipeline hourly-scan
 
       # The linter checks title figures against the feed headlines in the
       # triage log, which is on state/light-scan, not in this checkout

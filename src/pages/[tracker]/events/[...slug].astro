@@ -46,6 +46,8 @@ import ProvenanceBadge from '../../../components/static/ProvenanceBadge.astro';
 import type { Meta } from '../../../lib/schemas';
 import { eventArticleDates, eventMetaDescription, eventPageTitle, latestInTracker } from '../../../lib/event-page';
 import { eventPageMedia } from '../../../lib/media-utils';
+import StoryCoverage from '../../../components/static/StoryCoverage.astro';
+import { coverageViewFor } from '../../../lib/coverage/coverage-node';
 
 export function getStaticPaths() {
   const trackers = loadAllTrackers().filter(t => t.status !== 'draft');
@@ -141,6 +143,8 @@ const searchUrl = `${basePath}search/`;
 const rssUrl = `${basePath}${config.slug}/rss.xml`;
 const TELEGRAM_URL = 'https://t.me/watchboard_dev';
 const latestEvents = latestInTracker(allEvents, event.id);
+// W10: outlets that covered this story, its living summary and framing (src/lib/coverage/).
+const coverage = coverageViewFor(config.slug, event.id, config.country ?? null);
 // Media as every other surface shows it (usableMedia): `suspect` items gone,
 // a thumbnail that is the article page dropped, and `image` set only when
 // there is a picture to put in an <img> (audit round 2, #2).
@@ -438,6 +442,8 @@ const pageDescription = eventMetaDescription(event.detail);
           </ul>
           <p class="tier-legend-link"><a href={`${basePath}methodology/#tiers`}>What the source tiers mean</a></p>
         </section>
+
+        {coverage && <StoryCoverage view={coverage} methodologyHref={`${basePath}methodology/#story-coverage`} />}
 
         {/* "More about": the event's actors that have an entity page (ON-10). */}
         {moreAbout.length > 0 && (
