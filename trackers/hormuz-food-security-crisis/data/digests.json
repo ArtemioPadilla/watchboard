@@ -20,6 +20,20 @@
     }
   },
   {
+    "date": "2026-12-19",
+    "title": "Hormuz Food & Energy Security Crisis Tracker Update — Sat Dec 19, 2026",
+    "summary": "IRGC says four tankers on fire in Strait of Hormuz after explosions.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-20T03:27:44.918Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-18",
     "title": "Breaking: Oil prices extended gains on 17 December 2026 as tanker attacks in the Middle East…",
     "summary": "Oil prices extended gains on 17 December 2026 as tanker attacks in the Middle East fanned supply concerns, Reuters reported.",
@@ -769,38 +783,6 @@
       "model": "claude",
       "generatedAt": "2026-10-22T10:54:24.492Z",
       "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-21",
-    "title": "Breaking: More oil is now coming out of the Persian Gulf than before the Iran war",
-    "summary": "More oil is now coming out of the Persian Gulf than before the Iran war",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-21T02:35:59.542Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-19",
-    "title": "Hormuz Food & Energy Security Crisis Tracker Update — Oct 19, 2026",
-    "summary": "The IRGC navy said a non-compliant tanker was hit by a sea mine south of the Strait of Hormuz, unconfirmed independently. UKMTO counted at least 10 vessels attacked in the week to Oct 16, a crisis high. Brent settled at $109.86 on Oct 16 and eased to about $108 on Oct 19 as Iran urged the US to accept its reopening proposal.",
-    "sectionsUpdated": [
-      "events",
-      "kpis",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-19T19:46:48.000Z",
-      "pipeline": "update-data"
     }
   }
 ]

@@ -617,6 +617,20 @@
     }
   },
   {
+    "date": "2026-10-17",
+    "title": "Sudan Civil War Tracker Update — Sat Oct 17, 2026",
+    "summary": "Al Jazeera reported the Sudanese army claimed dozens of RSF fighters were killed in an attack on Nyala, South Darfur.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-20T03:27:45.009Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-10-15",
     "title": "Sudan Civil War Tracker Update — Oct 15, 2026",
     "summary": "The army reportedly advanced in West Darfur and recaptured areas from the RSF, with air strikes on RSF positions in North Kordofan. Weekly briefs also describe fighting in Blue Nile and RSF drone strikes on El Obeid. No ceasefire is in place; a US-proposed 90-day truce has no confirmed acceptance. Other sections were left unchanged because no new verifiable data was found.",
@@ -702,66 +716,6 @@
       "model": "claude",
       "generatedAt": "2026-10-09T19:31:02.695Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-07",
-    "title": "Sudan Civil War Tracker Update — Oct 7, 2026",
-    "summary": "No new independently verified events were found in this run beyond those already recorded. The UN Human Rights Council's Oct 6 call for an immediate truce, the army's al-Mazroub advance in North Kordofan and the Oct 1 drone strike on a university dormitory in El Obeid remain the latest developments. No ceasefire is in place.",
-    "sectionsUpdated": [
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-07T19:57:49.265Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-06",
-    "title": "Breaking: The UN Human Rights Council formally condemned attacks on civilians in Sudan and",
-    "summary": "The UN Human Rights Council formally condemned attacks on civilians in Sudan and called for an immediate truce, increasing international pressure on both the Sudanese Armed Forces and the RSF.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-06T03:58:16.428Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-05",
-    "title": "Sudan Civil War Tracker Update — Oct 5, 2026",
-    "summary": "No new independently verified events were added in this run. Reporting continues on the army's al-Mazroub advance in North Kordofan and analysis of whether the SAF has gained momentum. Sudan Tribune also reports the army repelled a rebel attack near the Ethiopian border in Blue Nile; details remain unconfirmed. No ceasefire is in place.",
-    "sectionsUpdated": [
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-05T21:41:06.845Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-04",
-    "title": "Breaking: Al Jazeera analysis examines whether the Sudanese Armed Forces are gaining strat",
-    "summary": "Al Jazeera analysis examines whether the Sudanese Armed Forces are gaining strategic momentum against RSF in the civil war",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-04T11:37:01.146Z",
-      "pipeline": "hourly-scan"
     }
   }
 ]
