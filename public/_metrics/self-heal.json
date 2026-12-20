@@ -1,11 +1,15 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T20:49:33.877Z",
+  "updatedAt": "2026-12-20T21:49:23.940Z",
   "actions": [],
   "problems": {
     "out:heavy-queue": {
       "since": "2026-12-20T00:51:42.334Z",
-      "detail": "heavy-queue: 7 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 26.1 h ago)"
+      "detail": "heavy-queue: 7 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 27.1 h ago)"
+    },
+    "wf:telegram-notify.yml": {
+      "since": "2026-12-20T21:49:23.940Z",
+      "detail": "Telegram updates (telegram-notify.yml) failing: 1 failed run in a row at \"Fail job if a post failed\": [telegram-es] done: 3/3 posted"
     }
   },
   "resolved": [],
@@ -17,6 +21,16 @@
       "step": "Validate modified JSON",
       "error": "Zod error (after auto-fix attempt): ENOENT: no such file or directory, scandir 'trackers/us-cyclosporiasis-outbreak/data/events'",
       "signature": "hourly-scan.yml|act (update, us-cyclosporiasis-outbreak, {\"tracker\":\"us-cyclosporiasis-outbreak\",\"events\":[{\"summ...|Validate modified JSON|Zod error (after auto-fix attempt): ENOENT: no such file or directory, scandir 'trackers/us-cyclosporiasis-outbreak/data/events'",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "50683663035": {
+      "runId": 50683663035,
+      "at": "2026-12-20T21:42:32Z",
+      "job": "notify",
+      "step": "Fail job if a post failed",
+      "error": "[telegram-es] done: 3/3 posted",
+      "signature": "telegram-notify.yml|notify|Fail job if a post failed|[telegram-es] done: N/N posted",
       "transient": false,
       "doNotRerun": false
     }
