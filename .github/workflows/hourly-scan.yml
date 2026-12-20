@@ -387,6 +387,16 @@ jobs:
           echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-triage.json.mjs" | sha256sum --check --status
           node "$RUNNER_TEMP/confine-triage.json.mjs" check --state "$RUNNER_TEMP/confine-triage.json" --sha "$CONFINE_SHA"
 
+      # The action's log gives only permission_denials_count (1 in 3 of 11
+      # triage runs on 2026-12-20, nothing said which): name each refused tool
+      # call, after the confinement check so the script runs from a clean tree.
+      - name: Report refused tool calls (triage)
+        if: ${{ !cancelled() && steps.triage-agent.outcome != 'skipped' && steps.triage-agent.outputs.execution_file != '' }}
+        continue-on-error: true
+        env:
+          EXECUTION_FILE: ${{ steps.triage-agent.outputs.execution_file }}
+        run: npx tsx scripts/ci/agent-denials.ts --label "heavy-scan triage"
+
       - name: Parse triage results
         id: triage
         if: steps.poll.outputs.has_candidates == 'true'
@@ -883,6 +893,14 @@ jobs:
         run: |
           echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine.json.mjs" | sha256sum --check --status
           node "$RUNNER_TEMP/confine.json.mjs" check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA" --allow "trackers/$TRACKER/data/"
+
+      - name: Report refused tool calls (act)
+        if: ${{ !cancelled() && steps.update.outcome != 'skipped' && steps.update.outputs.execution_file != '' }}
+        continue-on-error: true
+        env:
+          EXECUTION_FILE: ${{ steps.update.outputs.execution_file }}
+          TRACKER: ${{ matrix.entry.tracker }}
+        run: npx tsx scripts/ci/agent-denials.ts --label "act $TRACKER"
 
       - name: Assess update outcome
         id: update_outcome
