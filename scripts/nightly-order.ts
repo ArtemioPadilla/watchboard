@@ -6,7 +6,7 @@
  * the night takes, space-separated, on stdout (everything else on stderr).
  *
  * Usage:
- *   printf '%s' "$DUE_LIST" | npx tsx scripts/nightly-order.ts --cap 60 \
+ *   printf '%s' "$DUE_LIST" | npx tsx scripts/nightly-order.ts --cap 45 \
  *       [--clock /tmp/nightly-clock.json] [--deferred-out <file>] [--root <repo>] [--now ISO]
  *
  * --clock is the output of scripts/nightly-clock.ts (computed here when the

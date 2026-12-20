@@ -76,7 +76,7 @@ jobs:
           # forward a night. Unset = the default (8); 0 = no pulls (cadence
           # still adapts). docs/runbooks/secrets-and-variables.md.
           PULSE_MAX_PER_NIGHT: ${{ vars.PULSE_MAX_PER_NIGHT }}
-          # Trackers a night takes by cadence (default 60; the pulse adds its own).
+          # Trackers a night takes by cadence (default 45; the pulse adds its own).
           NIGHTLY_MAX_TRACKERS: ${{ vars.NIGHTLY_MAX_TRACKERS }}
         run: |
           mkdir -p /tmp/pulse
@@ -211,8 +211,8 @@ jobs:
           # north-korea deferred behind quiet trackers, 2026-12-20). Normal
           # nights take 20-31; the default leaves room for the 61 the switch
           # to lastNightlyRun made due at once.
-          MAX_NIGHTLY="${NIGHTLY_MAX_TRACKERS:-60}"
-          [[ "$MAX_NIGHTLY" =~ ^[0-9]+$ ]] && [ "$MAX_NIGHTLY" -gt 0 ] || MAX_NIGHTLY=60
+          MAX_NIGHTLY="${NIGHTLY_MAX_TRACKERS:-45}"
+          [[ "$MAX_NIGHTLY" =~ ^[0-9]+$ ]] && [ "$MAX_NIGHTLY" -gt 0 ] || MAX_NIGHTLY=45
           DUE_COUNT=$(printf '%s' "$DUE_LIST" | grep -c . || true)
           DEFERRED=""
           if [ "$DUE_COUNT" -le "$MAX_NIGHTLY" ]; then

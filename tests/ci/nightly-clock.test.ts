@@ -59,8 +59,8 @@ describe('lastNightlyRun', () => {
     const s = step(nightly, 'Resolve eligible trackers');
     expect(s).toContain('NIGHTLY_MAX_TRACKERS: ${{ vars.NIGHTLY_MAX_TRACKERS }}');
     // The default leaves room for the 61 due on the first night of lastNightlyRun.
-    expect(s).toContain('MAX_NIGHTLY="${NIGHTLY_MAX_TRACKERS:-60}"');
-    expect(s).toContain('|| MAX_NIGHTLY=60');
+    expect(s).toContain('MAX_NIGHTLY="${NIGHTLY_MAX_TRACKERS:-45}"');
+    expect(s).toContain('|| MAX_NIGHTLY=45');
     // Runs the cap block exactly as the workflow has it, in a repository
     // where `a` is quiet and `b`, `c`, `d` filed events this week.
     const root = mkdtempSync(join(tmpdir(), 'nightly-cap-'));

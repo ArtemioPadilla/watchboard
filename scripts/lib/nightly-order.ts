@@ -26,7 +26,7 @@
  */
 
 /** The cadence cap when the repo variable NIGHTLY_MAX_TRACKERS is unset or invalid. */
-export const NIGHTLY_MAX_TRACKERS_DEFAULT = 60;
+export const NIGHTLY_MAX_TRACKERS_DEFAULT = 45;
 export const ACTIVITY_WINDOW_DAYS = 7;
 /** The resolve step's value for a tracker with no nightly on record. */
 export const NEVER_RAN = 999_999;
