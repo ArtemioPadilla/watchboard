@@ -252,6 +252,51 @@ describe('hourly-scan', () => {
     });
   });
 
+  describe('scoreOwnCandidates (2026-12-20: ~1,000 polled items a window, triage cap 120)', () => {
+    it('drops items under the threshold, lets the router correct the tracker, keeps GDELT picks and sorts by relevance', async () => {
+      const { scoreOwnCandidates } = await import('../scripts/hourly-scan.js');
+      const scores: Record<string, { tracker: string | null; score: number }> = {
+        'https://a.test/low': { tracker: null, score: 0.1 },
+        'https://a.test/mid': { tracker: 'sudan-conflict', score: 0.5 },
+        'https://a.test/high': { tracker: 'iran-conflict', score: 0.9 },
+        'https://a.test/nofix': { tracker: null, score: 0.45 },
+      };
+      const mk = (url: string, matchedTracker: string | null, feedOrigin: Candidate['feedOrigin'] = 'rss'): Candidate =>
+        ({ title: url, url, source: 's', timestamp: '2026-12-20T00:00:00Z', matchedTracker, feedOrigin });
+      const { kept, dropped } = scoreOwnCandidates(
+        [mk('https://a.test/low', 'x'), mk('https://a.test/mid', 'mexico'), mk('https://a.test/high', null), mk('https://a.test/nofix', 'brazil'), mk('https://g.test/row', 'syria', 'gdelt')],
+        (c) => scores[c.url],
+      );
+      expect(dropped).toBe(1);
+      expect(kept.map((c) => [c.url, c.matchedTracker, c.relevance])).toEqual([
+        ['https://a.test/high', 'iran-conflict', 0.9],
+        ['https://a.test/mid', 'sudan-conflict', 0.5],
+        ['https://g.test/row', 'syria', 0.5],
+        ['https://a.test/nofix', 'brazil', 0.45],
+      ]);
+    });
+
+    it('writes the triage file one candidate per line, so the Read tool sees all of it', async () => {
+      const { candidatesFileText, MAX_TRIAGE_CANDIDATES } = await import('../scripts/hourly-scan.js');
+      const many = Array.from({ length: MAX_TRIAGE_CANDIDATES }, (_, i): Candidate => ({
+        title: `t${i}`, url: `https://a/${i}`, source: 's', timestamp: '2026-12-20T00:00:00Z', matchedTracker: 'x', feedOrigin: 'rss',
+        summary: 'x'.repeat(400), alsoTrackers: ['y', 'z'],
+      }));
+      const text = candidatesFileText(many);
+      expect(text.split('\n').length).toBeLessThan(MAX_TRIAGE_CANDIDATES + 5);
+      expect(JSON.parse(text)).toEqual(many);
+      expect(JSON.parse(candidatesFileText([]))).toEqual([]);
+    });
+
+    it('triages the most relevant items of a tracker first', async () => {
+      const { selectForTriage } = await import('../scripts/hourly-scan.js');
+      const c = (url: string, relevance: number, timestamp: string): Candidate =>
+        ({ title: url, url, source: 's', timestamp, matchedTracker: 't', feedOrigin: 'rss', relevance });
+      const out = selectForTriage([], [c('https://a/new-weak', 0.3, '2026-12-20T05:00:00Z'), c('https://a/old-strong', 0.9, '2026-12-20T01:00:00Z')], 1);
+      expect(out.map((x) => x.url)).toEqual(['https://a/old-strong']);
+    });
+  });
+
   describe('selectForTriage (P-04)', () => {
     it('caps at MAX_TRIAGE_CANDIDATES, which is no longer 30', async () => {
       const { selectForTriage, MAX_TRIAGE_CANDIDATES } = await import('../scripts/hourly-scan.js');
@@ -362,12 +407,14 @@ describe('hourly-scan', () => {
       const realFetch = globalThis.fetch;
       const now = new Date();
       const hoursAgo = (h: number) => new Date(now.getTime() - h * 3600_000);
-      const items = Array.from({ length: 100 }, (_, i) => ({
-        title: `Item ${i}`,
+      const items = Array.from({ length: 150 }, (_, i) => ({
+        // A headline the router sends to a tracker: the heavy scan keeps only
+        // its own items scored >= MODERATE_THRESHOLD (scoreOwnCandidates).
+        title: `Iranian missile strike hits Israeli air base, wave ${i}`,
         link: `https://example.test/p01-${i}`,
         pubDate: hoursAgo(1 + (i % 7)).toUTCString(), // 1 h to 7 h old
       }));
-      items.push({ title: 'Too old', link: 'https://example.test/old', pubDate: hoursAgo(10).toUTCString() });
+      items.push({ title: 'Iranian missile strike hits Israeli air base, too old', link: 'https://example.test/old', pubDate: hoursAgo(10).toUTCString() });
       const stub = stubFetch(items);
       globalThis.fetch = stub.fn;
       try {
@@ -407,8 +454,8 @@ describe('hourly-scan', () => {
       const hoursAgo = (h: number) => new Date(now.getTime() - h * 3600_000).toISOString();
       // Both polled URLs are in the LIGHT scan's seen: it looked at them.
       const polled = [
-        { title: 'Queued and polled', link: 'https://example.test/p03-queued', pubDate: new Date(hoursAgo(1)).toUTCString() },
-        { title: 'Seen by light only', link: 'https://example.test/p03-light-seen', pubDate: new Date(hoursAgo(1)).toUTCString() },
+        { title: 'Sudan RSF drone strike kills 12 in El Fasher', link: 'https://example.test/p03-queued', pubDate: new Date(hoursAgo(1)).toUTCString() },
+        { title: 'Iranian missile strike hits Israeli air base at dawn', link: 'https://example.test/p03-light-seen', pubDate: new Date(hoursAgo(1)).toUTCString() },
       ];
       globalThis.fetch = stubFetch(polled).fn;
       const log = vi.spyOn(console, 'log').mockImplementation(() => {});

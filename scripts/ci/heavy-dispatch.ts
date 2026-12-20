@@ -66,15 +66,20 @@ export const GUARD_MIN_INTERVAL_MIN = HIGH_MIN_INTERVAL_MIN;
  */
 export const FALLBACK_MIN_INTERVAL_MIN = PENDING_MIN_INTERVAL_MIN;
 /** Automatic workflow_dispatch runs of hourly-scan.yml (countsAgainstCap) in the last 24 h above which nothing is dispatched. */
-export const MAX_DISPATCHES_PER_24H = 10;
+export const MAX_DISPATCHES_PER_24H = 14;
 /**
  * …and in any rolling WINDOW_HOURS, so the day's budget is not spent at
  * night: on 2026-12-18/19 seven of the ten went out between 21:31 and 05:31
  * UTC, and from 15:31 to 21:46 (the European and American afternoon) only
  * the 18:26 schedule fallback ran while ≥ 0.85 candidates waited (round-2
- * pipelines audit, N2). Three per six hours still allows the ten a day.
+ * pipelines audit, N2). Four per six hours still allows the fourteen a day.
+ *
+ * 14 and 4 since 2026-12-20 (owner decision): replaying 12 days of the real
+ * queue (scripts/metrics/dispatch-replay.ts), 10/3 kept a ≥ 0.85 candidate
+ * waiting 164 min at the 90th percentile and 14/4 73 min, for about 1.6 more
+ * heavy runs a day of the Max quota.
  */
-export const MAX_DISPATCHES_PER_WINDOW = 3;
+export const MAX_DISPATCHES_PER_WINDOW = 4;
 export const WINDOW_HOURS = 6;
 /** Inputs the light scan passes as `reason`; hourly-scan.yml's guard treats anything else as manual. */
 export const DISPATCH_REASONS = ['high', 'pending'] as const;
