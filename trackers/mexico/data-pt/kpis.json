@@ -10,7 +10,8 @@
     "delta": "7,617 victims, Jan–May 2026",
     "deltaNote": "Abaixo de 10.844 em jan–mai de 2025. A violência continua concentrada em poucos estados em meio às disputas de sucessão do CJNG.",
     "trend": "down",
-    "lastUpdated": "2026-08-10T00:00:00.000Z"
+    "lastUpdated": "2026-08-10T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "mexico-missing-persons",
@@ -32,11 +33,13 @@
     "color": "amber",
     "source": "SEDENA / InSight Crime — Feb 22, 2026",
     "contested": false,
-    "delta": "Feb 22, 2026 — Tapalpa, Jalisco",
-    "deltaDetail": { "value": 14, "direction": "up", "period": "since Sep 8" },
     "deltaNote": "A crise de sucessão do CJNG segue sem solução sete meses depois. O gabinete federal de segurança continua relatando apreensões periódicas de armas, desmantelamento de laboratórios e prisões de foragidos ligados aos desdobramentos em Jalisco, Michoacán, Colima, Nayarit e Sinaloa, onde Sheinbaum anunciou em 20 de set que secretários do gabinete federal se revezarão em visitas semanais a Culiacán para tratar dos efeitos sobre segurança, agricultura e turismo, prometendo que o desdobramento do Exército, da Marinha e da Guarda Nacional permanecerá pelo tempo necessário. O Segundo Informe de Governo de Sheinbaum de 1º de setembro alegou queda de 51% nos homicídios dolosos no país desde que ela assumiu (out de 2024), embora analistas independentes e a imprensa local de estados de alto conflito questionem se os números oficiais captam plenamente a violência hoje mais movida por desaparecimentos e extorsão do que por homicídios em massa.",
     "trend": "up",
-    "lastUpdated": "2026-09-22T00:00:00.000Z"
+    "lastUpdated": "2026-09-22T00:00:00.000Z",
+    "dayCounter": {
+      "from": "2026-02-22",
+      "mode": "daysSince"
+    }
   },
   {
     "id": "mexico-world-cup-security",
@@ -60,7 +63,8 @@
     "delta": "+20% vs. 2024",
     "deltaNote": "O superávit comercial recorde EUA-México em 2025 continua alimentando atritos na renegociação do USMCA. Em ago de 2026: tarifa de 25% sobre bens e automóveis não qualificados pelo USMCA, 50% sobre aço/alumínio/cobre, além de nova tarifa de 10% da Seção 301 (em vigor desde 24 de jul) sobre bens fora do USMCA por lacunas na fiscalização do trabalho forçado. Estima-se que 84–89% do comércio México-EUA ainda entre isento de tarifas pela preferência do USMCA. Depois que uma quarta rodada da revisão conjunta do USMCA em Washington, no início de setembro, avançou pouco nas regras de origem de automóveis (Washington quer 50% de conteúdo específico dos EUA) e nas tarifas de metais da Seção 232, Sheinbaum e Trump tiveram em 17 de set uma ligação que ela chamou de 'muito boa', dizendo que foram alcançados alguns acordos rumo a um acordo bilateral de alívio tarifário sobre aço, alumínio e automóveis; uma nova rodada de negociações formais está marcada para 28–29 de set. A revisão segue além do prazo original de 1º de julho de 2026 e corre o risco de se estender até 2027.",
     "trend": "up",
-    "lastUpdated": "2026-09-22T00:00:00.000Z"
+    "lastUpdated": "2026-09-22T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "mexico-violence-cost",
@@ -84,7 +88,8 @@
     "delta": "#10 in world by population",
     "deltaNote": "O México passou de 25 milhões (1950) para 130 milhões (2024) — quintuplicando em 74 anos. População urbana de 81%; idade mediana de 29 anos. Diáspora mexicana nos EUA: 36 milhões de mexicano-americanos, 11 milhões de residentes nos EUA nascidos no México.",
     "trend": "up",
-    "lastUpdated": "2026-04-24T12:00:00.000Z"
+    "lastUpdated": "2026-04-24T12:00:00.000Z",
+    "static": true
   },
   {
     "id": "mexico-impunity-rate",

@@ -2,14 +2,15 @@
   {
     "id": "approval-rating",
     "label": "Índice de aprovação presidencial",
-    "value": "57%",
+    "value": "68%",
     "color": "amber",
-    "source": "Bloomberg LatAm Pulse (AtlasIntel), August 6, 2026",
+    "source": "Bloomberg Línea / LatAm Pulse (AtlasIntel), Dec 16, 2026; fieldwork Dec 10–14, 1,074 respondents",
     "contested": false,
-    "delta": "+8pp vs. July 2026 low; -15pp since Jan 2026",
+    "delta": "+4pp vs. November 2026; highest of her term (28% disapprove)",
+    "deltaDetail": {"value": 4, "direction": "up", "period": "30d"},
     "deltaNote": "Pico de 85% em fev de 2025; caiu para 72% em mar de 2026; 54% em mar de 2026; 51% no fim de abril; ficou abaixo de 50% pela primeira vez no início de julho em meio a preocupações com inflação/poder de compra; recuperou-se para 57% até 6 de ago, quando a inflação geral caiu para 3,12% (a menor desde maio de 2020) e Sheinbaum endureceu as críticas ao ICE após a morte de Lorenzo Salgado Araujo em Houston, em 7 de julho. A divergência entre institutos aumentou no fim de agosto: a medição de ago da SRC a colocou em 55,5% de aprovação / 44,5% de desaprovação — seu menor nível do ano pela metodologia da empresa — enquanto a MetricsMx (26 de ago) mostrou 73,0% e a comparação internacional da CB GlobalData (ago) mostrou 66,5%, a segunda mais alta da América Latina.",
     "trend": "up",
-    "lastUpdated": "2026-08-26T12:00:00Z"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "homicide-rate",
@@ -32,7 +33,8 @@
     "contested": true,
     "contestNote": "Menor desde 2016, mas desaparecimentos 16% acima do último ano de AMLO; seis estados tiveram alta de homicídios",
     "trend": "down",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "gdp-growth-2025",
@@ -69,29 +71,31 @@
     "contestNote": "Recorde de IED no total; críticos observam que o novo investimento greenfield caiu 34%, para US$ 3,17 bi, em 2024; a maior parte é reinvestimento de empresas já existentes",
     "delta": "+11% vs all-2024 ($36.87B)",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "banxico-rate",
     "label": "Taxa básica do Banxico",
-    "value": "6.50%",
+    "value": "6.25%",
     "color": "blue",
-    "source": "Banco de México official press release, August 6, 2026; Bloomberg",
+    "source": "Banco de México target rate (BIS policy-rate series), 2026-12-15",
     "contested": false,
-    "delta": "-475bp from 11.25% peak; held unchanged at both the June 2026 and August 6, 2026 meetings (5-0 vote in August). Board reiterated it is assessing the impact of prior cuts amid inflation now inside the 2.0–4.0% target range; no further cuts signaled.",
-    "trend": "stable",
-    "lastUpdated": "2026-08-06T14:00:00Z"
+    "delta": "−25 bp (Nov 5, 2026)",
+    "trend": "down",
+    "lastUpdated": "2026-12-20",
+    "deltaDetail": {"value":-0.25,"direction":"down","period":"since Aug 6, 2026"}
   },
   {
     "id": "peso-usd-rate",
     "label": "Taxa de câmbio peso/dólar",
-    "value": "~17.00 MXN",
+    "value": "19.99 MXN",
     "color": "amber",
-    "source": "FX markets / Banco de México reference rate, August 31, 2026",
+    "source": "ECB reference rate USD/MXN (Frankfurter), 2026-12-18",
     "contested": false,
-    "delta": "Trading ~17.00–17.02 MXN/USD at the Aug 31 open, edging back to the 17-peso line for the first time since mid-August (peso appreciated 0.18% intraday, 3 centavos firmer than the Aug 28 close) after two weeks holding below 17; still up roughly 5.9% year-to-date from the 2025 close of 18.008. Year-end consensus remains 19.30–20.50 (SHCP 19.70, Banorte 19.30, Banxico survey analysts 20.00–20.50, Citi 19.50–20.20). Banxico rate at 6.50% continues to support carry trade.",
-    "trend": "down",
-    "lastUpdated": "2026-08-31T15:00:00Z"
+    "trend": "up",
+    "lastUpdated": "2026-12-20",
+    "deltaDetail": {"value":2.99,"direction":"up","period":"since 2026-08-31"}
   },
   {
     "id": "budget-deficit-2024",
@@ -107,7 +111,8 @@
       "period": "since 2026"
     },
     "trend": "down",
-    "lastUpdated": "2026-09-09T20:00:00Z"
+    "lastUpdated": "2026-09-09T20:00:00Z",
+    "static": true
   },
   {
     "id": "unemployment-rate",
@@ -165,6 +170,7 @@
     "delta": "+7.7% YoY vs H1 2025",
     "deltaNote": "Recorde para o período jan-jun: 51,1 milhões de visitantes internacionais (viajantes + turistas), incluindo 24,5 milhões de turistas com pernoite (+4,6% a/a) e 6,6 milhões de passageiros de cruzeiros (+15,2% a/a, ~US$ 575 mi em gastos com cruzeiros). Impacto econômico total do turismo estimado em US$ 18,78 bi no período.",
     "trend": "up",
-    "lastUpdated": "2026-08-20T15:30:00Z"
+    "lastUpdated": "2026-08-20T15:30:00Z",
+    "static": true
   }
 ]

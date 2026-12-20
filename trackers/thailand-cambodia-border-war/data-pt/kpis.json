@@ -21,7 +21,8 @@
     "delta": "20,923 still unable to return as of Jul 8, 2026",
     "deltaNote": "Queda gradual desde o cessar-fogo de 27 de dez. de 2025",
     "trend": "down",
-    "lastUpdated": "2026-09-19T00:00:00.000Z"
+    "lastUpdated": "2026-09-19T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "kpi-still-displaced",
@@ -45,13 +46,12 @@
     "color": "blue",
     "source": "Watchboard calculation",
     "contested": false,
-    "deltaDetail": {
-      "value": 88,
-      "direction": "up",
-      "period": "since Sep 21"
-    },
     "trend": "stable",
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-18",
+    "dayCounter": {
+      "from": "2025-12-27",
+      "mode": "daysSince"
+    }
   },
   {
     "id": "kpi-displaced-children",
@@ -89,7 +89,8 @@
     "delta": "Land trade down from $1.9B to $0.9B, Q2 to Q4 2025",
     "deltaNote": "Fechamentos de fronteira durante escaladas",
     "trend": "down",
-    "lastUpdated": "2026-08-20T12:00:00.000Z"
+    "lastUpdated": "2026-08-20T12:00:00.000Z",
+    "static": true
   },
   {
     "id": "kpi-us-tariff-rate",
