@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-20T19:10:39Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "israel-palestine"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-20/ty-article/.premium/150-israelis-have-been-arrested-in-anti-eisenkot-protests-including-63-minors/000001a2-9436-d92c-a9e3-deb7b93d0000",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    }
+  ]
+}
