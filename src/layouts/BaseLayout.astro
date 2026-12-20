@@ -352,7 +352,18 @@ const pushTrackers = loadAllTrackers()
       }),
       { threshold: 0, rootMargin: '0px 0px -40px 0px' }
     );
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    // The hidden state exists only under html.reveal-ready, set here: if this
+    // module never runs (no JavaScript, a blocked or failed script), nothing is
+    // hidden. What is already on screen is marked first, so it does not blink
+    // out and back in when the class lands.
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const viewportBottom = window.innerHeight - 40;
+    fadeEls.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < viewportBottom && r.bottom > 0) el.classList.add('visible');
+      else observer.observe(el);
+    });
+    document.documentElement.classList.add('reveal-ready');
 
     if ('serviceWorker' in navigator) {
       // Unregister any foreign service worker — one left at a scope this
