@@ -186,6 +186,27 @@ Pedido del dueño: que nada vuelva a quedarse viejo o roto sin que alguien lo no
 | Activar "Automatically delete head branches" y las alertas de Dependabot en Settings | Solo el dueño puede cambiar la configuración del repositorio |
 | Decidir las actualizaciones mayores de Dependabot: #668, #670, #672, #673 y #692 a #696 | Cambian versiones mayores (TypeScript 7, React 19, vitest 5, SDK de Anthropic 1.x) o la rama de nginx |
 
+## Implementación del plan del 2026-12-20 (fuentes, calidad, frescura, imágenes, grafo y cobertura)
+
+El dueño pidió implementar todo el [plan](https://claude.ai/artifact/4dBFqzUqppLQQhMHFZcKPZ) con las recomendaciones. Lo hicieron diez frentes en paralelo y se fusionó uno por uno, con las pruebas en verde.
+
+| Frente | PRs | Medido |
+|---|---|---|
+| Leer la fuente y segunda fuente | #705 | Fuente leída en 66 de 112 URLs (antes 28 de 120 eventos); 121 medios regionales a tier 2; un sitio sin listar vale tier 3; texto interno en eventos de diciembre de 178 archivos a unos 8; razones del triage guardadas (236 de 236) |
+| Fuentes | #706, #714 | Feeds directos con ítems recientes de 32/51 a 131/133; ninguna búsqueda de Google News vacía; GDELT de 0 a 60 candidatos por corrida; monitor de salud por fuente con aviso a los 3 días; candidatos propios del escaneo pesado puntuados (≥ 0.4), tope de triage 120 |
+| Frescura | #707, #714 | Candidatos fuertes sin revisar de 13/84 a 0; alertas al tracker equivocado de 9/36 a 0; Telegram sin pérdidas (resumen a las 20:00 UTC); 14 despachos al día y 4 cada 6 h |
+| KPIs y traducciones | #708, #713 | Hashes de traducción v3 (sobreviven a ediciones no traducibles): archivos traducidos servidos de 2,185 a 2,318 de 2,430; 367 KPIs fijos; 22 KPIs desde APIs públicas sin clave |
+| Hechos fechados | #702 | 42 hechos (cargos de gobierno y tasas); Banxico y BoJ corregidos; 15 cargos "presente" contradichos marcados como pasados en el sitio |
+| Sitio | #711 | `datePublished` en 13,900 de 14,031 eventos; briefings indexables de 1,869 a 334; mapa con 7 tabulaciones en vez de 226; mapa móvil completo; selector de idioma en dashboard y evento |
+| Imágenes | #701, #703, #716 | Fotos de portada rotas o logos de 25/136 a 0/136; medidas al escribir; genéricas marcadas cada semana; mapa de respaldo propio por tracker |
+| Grafo al guardar | #709 | Eventos recientes con entidades de 0 a 100 %; tipo "other" de 18 % a 6 %; cola diaria de nombres nuevos contra Wikidata; `happening` fuera de los archivos de eventos; integridad en CI |
+| Explorador del grafo | #710, #715 | `/graph/` y `/es/graph/`, arcos de historia, cargo actual desde los hechos fechados |
+| Cobertura de una historia | #712, #717 | 206 historias, 87 con 3 medios o más, 47 de 50 enlaces correctos a mano; resumen vivo, desglose, encuadre y puntos ciegos; orientación política en "sin datos suficientes" (solo 19 medios con orientación registrada en Wikidata) |
+
+Decisiones tomadas con la recomendación: tope de despachos 14/4, KPIs con fecha exacta de un evento fijos a los 30 días, hechos fechados como fuente de cargos y tasas, `happening` fuera de los eventos (revierte O1 de la especificación de ontología, §6.4), mapa de respaldo propio en vez de copiar fotos a R2.
+
+**Pendiente del dueño, además de lo anterior:** cómo resolver los enlaces de Google News (22 de 112 fuentes siguen sin leerse) y registrar claves gratuitas (ReliefWeb, ACLED, UCDP, EIA) para más KPIs desde datos.
+
 ## Issues que quedan para el dueño
 
 - **#477 D-04** (lanzamiento) y **#478 D-05** (ofrecer los embeds a medios), después del 21 de diciembre. **#527 AUD-01** (revisar PostHog) ya se puede hacer: hay datos desde el 15 de diciembre.
