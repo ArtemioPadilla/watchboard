@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-20T15:25:01Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "gaza-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.abc.com.py/internacionales/2026/12/20/muere-de-hipotermia-otra-bebe-en-gaza-la-cuarta-victima-infantil-del-frio-este-invierno/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
