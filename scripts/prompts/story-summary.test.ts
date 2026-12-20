@@ -23,7 +23,6 @@ describe('story summary prompt', () => {
     expect(out).not.toContain('b-1:');
     expect(out).not.toContain('b-9');
   });
-  });
   it('lists recent events covered by enough outlets, with headline and URL to cite', () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ss-'));
     fs.mkdirSync(path.join(root, 'trackers/peru/data/events'), { recursive: true });
