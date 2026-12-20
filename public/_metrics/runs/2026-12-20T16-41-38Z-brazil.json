@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-20T16:41:38Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "brazil"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/america-latina/2026/12/20/lula-da-silva-nombro-a-audo-faleiro-como-nuevo-canciller-de-brasil/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
