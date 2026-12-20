@@ -246,6 +246,42 @@ scan queued candidates, a ≥ 0.85 candidate no heavy triage saw in 6 h, two
 green nightlies that committed nothing, no video post record for 48 h, data
 committed but not deployed.
 
+## A trigger that never fires (round 3, 2026-12-20)
+
+`telegram-notify.yml` and `self-heal.yml` start on `workflow_run` of the heavy
+scan and the deploy. GitHub emits no `workflow_run` event for a run that was
+started with `GITHUB_TOKEN`, and since the light scan dispatches the heavy
+scan (#547) and the heavy scan dispatches the deploy, that is nearly every
+run: the Telegram channel got its updates only after the six-hourly schedule
+fallback or a person's dispatch, and a failed bot-dispatched heavy scan did
+not wake the watchdog. Nothing was red. Each workflow now dispatches the next
+one explicitly (#689, `tests/ci/bot-dispatch-notify.test.ts`).
+
+**A workflow chained by `workflow_run` runs only after runs a person, a
+schedule or a PAT started. Count the downstream runs, not the upstream ones.**
+
+## A permission wider than its name (round 3)
+
+`--allowedTools "Read,Write,Edit"` reads as "may edit the files of this job".
+It means "may write any path the runner user can", which included
+`$RUNNER_TEMP`, where the confinement checker keeps the copy of itself it
+runs after the agent. The confinement check stayed green because it compares
+the checkout. Agents now get one `Edit(<path>)` rule each (#690).
+
+## A page that renders for the test and not for the reader (round 3)
+
+On desktop, every dashboard section taller than about 9,500 px (humanitarian,
+economic and political on `/iran-conflict/`) stayed at `opacity: 0` for
+everyone: the reveal asked for 8 % of the section inside an 800 px viewport.
+The e2e suite checked that the sections exist, axe does not flag an invisible
+region, and the phone layout does not use the animation. The test added with
+the fix (#691) scrolls to each section and waits for it; its first version
+swept the page in steps and failed on the runner with the fix in place, since
+the observer only samples when the browser paints.
+
+**"The element exists" is not "the reader can see it". Assert visibility at
+the viewport a desktop reader has.**
+
 ## The rule
 
 Verify the artefact, not the exit code. Re-read the file, count the entries,

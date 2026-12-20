@@ -33,7 +33,7 @@ before pushing it.
 | Layer | Content |
 |---|---|
 | Build stage (`node:22-alpine`) | `npm ci`, `npm run build` (generate-api → copy-cesium → astro build → pagefind → csp-hashes), then `scripts/headers-to-nginx.ts` |
-| Runtime (`nginx:1.27-alpine`) | `dist/` at `/usr/share/nginx/html`, `docker/nginx.conf`, generated `headers.conf`, runs as the unprivileged `nginx` user on port 8080, `HEALTHCHECK` on `/healthz` |
+| Runtime (`nginx:1.30.9-alpine`, pinned by digest) | `dist/` at `/usr/share/nginx/html`, `docker/nginx.conf`, generated `headers.conf`, runs as the unprivileged `nginx` user on port 8080, `HEALTHCHECK` on `/healthz` |
 
 The HTTP headers (CSP, cache lifetimes, CORS on `/api/v1/`) are the ones
 declared in `public/_headers`; the generator converts them to nginx
