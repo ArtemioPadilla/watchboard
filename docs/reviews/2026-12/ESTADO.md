@@ -207,6 +207,24 @@ Decisiones tomadas con la recomendación: tope de despachos 14/4, KPIs con fecha
 
 **Pendiente del dueño, además de lo anterior:** cómo resolver los enlaces de Google News (22 de 112 fuentes siguen sin leerse) y registrar claves gratuitas (ReliefWeb, ACLED, UCDP, EIA) para más KPIs desde datos.
 
+## Revisión del primer nightly y pendientes (2026-12-20, tarde y noche)
+
+El nightly de las 14:12 UTC (run 50635820760) fue el primero con todo el plan. Corrió 53 trackers, todos en verde, sin escrituras fuera del confinamiento, con 6 a 10 búsquedas cada uno. Dejó los héroes atrasados en 51 de 126 (venían de 97). Lo que salió de revisarlo, y de lo que quedaba, se fusionó con las pruebas en verde:
+
+| Qué | PR | Resultado |
+|---|---|---|
+| Telegram mostraba una tarjeta de meses atrás (día 1512, logos de Google News, `DAY NaN`) porque guarda cada foto por su URL | #719 | La URL de la tarjeta lleva la hora (`?v=AAAAMMDDHH`) |
+| Modelo de decisión: 111 de 111 consultas fallidas en un runner ~30× más lento | #720 | Una consulta de prueba mide la velocidad; si es lento, la corrida se salta y la siguiente retoma la ventana |
+| Tasas rechazadas por banco desconocido (Bank Indonesia, «Türkiye») | #721 | 11 bancos centrales más y resolución por país; las dos tasas quedan registradas |
+| "Lo último de este tracker" omitía un evento fuera de orden | #721 | Ordena antes de cortar |
+| Toda primera visita cargaba la página dos veces (el service worker se instala y la página recargaba) | #722 | Una sola carga, comprobado en producción; una actualización muestra un aviso en lugar de recargar |
+| El triaje tuvo una llamada de herramienta negada en 3 de 11 corridas sin decir cuál | #723 | Cada negación se nombra (herramienta y ruta) en el log y el resumen |
+| Cobertura: 125 medios vía Google News en T4 (Vox, Euronews…) | #724 | El tier de su propio sitio (2 o 3); los agregadores siguen en 4 |
+| Nadie escribía viñetas del resumen vivo | #725 | El prompt lista los eventos con 3 o más medios y una viñeta puede citar esos medios |
+| El refresh de KPIs se saltaba con el 13 % de la semana por vencer | #732 | Cerca del reinicio semanal, una corrida opcional llega hasta 90 % |
+| 32 % de los eventos recientes sin verificar | #733 | El nightly recibe sus eventos sin verificar y los medios de la cobertura que pueden confirmarlos |
+| Dependabot con versiones mayores | #726, #727, #728, #729, #730, #731 | TypeScript 7 en `mcp/`, React 19 en `video/`, SDK de Anthropic 1.22, vitest 5 y acciones de GitHub. No se adoptan nginx 1.31 (mainline) ni satellite.js 7 (rompe el build); Dependabot los ignora con el motivo escrito |
+
 ## Issues que quedan para el dueño
 
 - **#477 D-04** (lanzamiento) y **#478 D-05** (ofrecer los embeds a medios), después del 21 de diciembre. **#527 AUD-01** (revisar PostHog) ya se puede hacer: hay datos desde el 15 de diciembre.
