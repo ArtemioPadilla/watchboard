@@ -8,6 +8,11 @@ import {
   altitudeBucket,
   clusterByDistance,
   clusterRadiusKm,
+  viewHeightBucket,
+  placeCounters,
+  centralAngleDeg,
+  COUNTER_LIMB_DEG,
+  REFERENCE_VIEW_PX,
   mergePendingPins,
   PENDING_SEVERITY_COLORS,
 } from '../../../lib/home-globe';
@@ -396,9 +401,12 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   // screen, so a group splits as the visitor zooms in. Bucketed so a drag
   // that barely changes the altitude does not rebuild anything.
   const [altBucket, setAltBucket] = useState(() => altitudeBucket(INITIAL_ALTITUDE));
+  // The globe's height on screen: a phone's small globe groups more, so its
+  // counters keep the same pixels apart as on a desktop.
+  const [viewPx, setViewPx] = useState(REFERENCE_VIEW_PX);
   const inputs = useMemo(() => hubInputs(trackers), [trackers]);
   const inputBySlug = useMemo(() => new Map(inputs.map(h => [h.slug, h])), [inputs]);
-  const hubPoints = useMemo(() => buildHubPoints(inputs, clusterRadiusKm(altBucket)), [inputs, altBucket]);
+  const hubPoints = useMemo(() => buildHubPoints(inputs, clusterRadiusKm(altBucket, viewPx)), [inputs, altBucket, viewPx]);
   /** Tracker slug → the marker that stands for it. */
   const hubOf = useMemo(() => {
     const m = new Map<string, GlobePoint>();
@@ -507,11 +515,15 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   // A marker that stands for several trackers carries a counter; the counter
   // opens their list, and each entry selects its tracker (plan F3). Plain
   // DOM, built once per marker, so it follows the globe like the other pins.
-  function buildClusterBadge(d: { id: string; members: { slug: string; name: string; color: string }[] }): HTMLElement {
+  function buildClusterBadge(d: { id: string; lat: number; lon: number; members: { slug: string; name: string; color: string }[] }): HTMLElement {
     const loc = localeRef.current;
     const wrap = document.createElement('div');
     wrap.className = 'cc-cluster';
     wrap.dataset.clusterId = d.id;
+    // Read by declutterCounters() to place the counters in screen space.
+    wrap.dataset.lat = String(d.lat);
+    wrap.dataset.lng = String(d.lon);
+    wrap.dataset.weight = String(d.members.length);
     const listId = `${clusterIdBase}-cluster-${d.id}`;
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -574,6 +586,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
     list.hidden = !open;
     btn.setAttribute('aria-expanded', String(open));
     wrap.classList.toggle('cc-cluster--open', open);
+    scheduleDeclutter();
     if (!open) return;
     for (const item of list.querySelectorAll<HTMLElement>('.cc-cluster-item')) {
       if (item.dataset.slug === activeRef.current) item.setAttribute('aria-current', 'true');
@@ -591,6 +604,39 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
     const wrap = containerRef.current?.querySelector<HTMLElement>(`.cc-cluster[data-cluster-id="${CSS.escape(id)}"]`);
     if (wrap) setClusterListOpen(wrap, true);
   }
+
+  // Counters that would touch one another are hidden, biggest group first
+  // (placeCounters). The cluster radius keeps markers apart at the view
+  // centre only: towards the limb the sphere squeezes them together.
+  const declutterFrameRef = useRef(0);
+  function declutterCounters() {
+    declutterFrameRef.current = 0;
+    const globe = globeRef.current;
+    const root = containerRef.current;
+    if (!globe || !root || typeof globe.getScreenCoords !== 'function') return;
+    const pov = globe.pointOfView() as { lat: number; lng: number };
+    const centre = { lat: pov.lat, lon: pov.lng };
+    const wraps = Array.from(root.querySelectorAll<HTMLElement>('.cc-cluster[data-cluster-id]'));
+    const cands = wraps.map(el => {
+      const lat = Number(el.dataset.lat);
+      const lon = Number(el.dataset.lng);
+      const { x, y } = globe.getScreenCoords(lat, lon, 0.012) as { x: number; y: number };
+      return {
+        id: el.dataset.clusterId ?? '',
+        x, y,
+        weight: Number(el.dataset.weight) || 0,
+        facing: centralAngleDeg(centre, { lat, lon }) < COUNTER_LIMB_DEG,
+        open: el.classList.contains('cc-cluster--open'),
+      };
+    });
+    const shown = placeCounters(cands);
+    wraps.forEach((el, i) => el.classList.toggle('cc-cluster--crowded', !shown.has(cands[i].id)));
+  }
+  function scheduleDeclutter() {
+    if (declutterFrameRef.current) return;
+    declutterFrameRef.current = requestAnimationFrame(declutterCounters);
+  }
+  useEffect(() => () => cancelAnimationFrame(declutterFrameRef.current), []);
 
   // Initialize globe
   useEffect(() => {
@@ -675,6 +721,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         .onZoom((pov: { altitude: number }) => {
           // Same bucket → React bails out, nothing is rebuilt.
           setAltBucket(altitudeBucket(pov.altitude));
+          scheduleDeclutter();
         })
         .onGlobeClick(() => {
           closeClusterLists();
@@ -751,6 +798,8 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
           globeRef.current
             .width(containerRef.current.clientWidth)
             .height(containerRef.current.clientHeight);
+          // Same bucket → React bails out, nothing is rebuilt.
+          if (!destroyed) setViewPx(viewHeightBucket(containerRef.current.clientHeight));
         }
       };
       window.addEventListener('resize', handleResize);
@@ -909,6 +958,9 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       });
     }
     globe.htmlElementsData(htmlPins);
+    // globe.gl builds the new pins on its next update; place them after it.
+    const timer = setTimeout(scheduleDeclutter, 60);
+    return () => clearTimeout(timer);
   }, [htmlPins, loading]);
 
   // The WebGL canvas had no role and no name (A11Y-06); its text

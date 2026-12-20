@@ -5,6 +5,11 @@ import {
   altitudeBucket,
   clusterByDistance,
   clusterRadiusKm,
+  kmPerPixel,
+  viewHeightBucket,
+  CLUSTER_MIN_PX,
+  centralAngleDeg,
+  placeCounters,
   haversineKm,
   mergePendingPins,
   mostRecentPoints,
@@ -70,11 +75,19 @@ describe('clusterByDistance', () => {
 });
 
 describe('clusterRadiusKm / altitudeBucket', () => {
-  it('follows the camera with a 30 km floor', () => {
-    expect(clusterRadiusKm(2.5)).toBe(300);
-    expect(clusterRadiusKm(0.01)).toBe(30);
+  it('covers CLUSTER_MIN_PX of screen at the view centre, with a 30 km floor', () => {
+    // 800 px tall at altitude 2.5: 2 · 2.5 · 6371 · tan 25° / 800 ≈ 18.6 km/px.
+    expect(kmPerPixel(2.5, 800)).toBeCloseTo(18.57, 1);
+    expect(clusterRadiusKm(2.5, 800)).toBeCloseTo(18.57 * CLUSTER_MIN_PX, -1);
+    expect(clusterRadiusKm(0.01, 800)).toBe(30);
     expect(altitudeBucket(2.49)).toBe(2.5);
     expect(altitudeBucket(0)).toBe(0.125);
+  });
+
+  it('groups more on a small globe: a phone keeps the same pixels apart', () => {
+    expect(clusterRadiusKm(2.2, 300)).toBeCloseTo(clusterRadiusKm(2.2, 800) * (800 / 300), 0);
+    expect(viewHeightBucket(301)).toBe(288);
+    expect(viewHeightBucket(0)).toBe(32);
   });
 });
 
@@ -107,5 +120,32 @@ describe('mostRecentPoints', () => {
       { id: 4, lat: 0, lon: 0, date: '2025-12-31' },
     ];
     expect(mostRecentPoints(pts, 3).map(p => p.id)).toEqual([2, 3, 1]);
+  });
+});
+
+describe('placeCounters', () => {
+  const c = (id: string, x: number, y: number, weight: number, extra: Partial<{ facing: boolean; open: boolean }> = {}) =>
+    ({ id, x, y, weight, facing: true, ...extra });
+
+  it('places the biggest group first and drops the counters that would touch it', () => {
+    const shown = placeCounters([c('small', 105, 100, 2), c('big', 100, 100, 25), c('far', 200, 100, 3)]);
+    expect([...shown].sort()).toEqual(['big', 'far']);
+  });
+
+  it('keeps an open list and never shows a counter on the limb', () => {
+    const shown = placeCounters([c('big', 100, 100, 25), c('open', 104, 100, 2, { open: true }), c('limb', 300, 300, 9, { facing: false })]);
+    expect([...shown].sort()).toEqual(['open']);
+  });
+
+  it('keeps every shown counter CLUSTER_MIN_PX from the others', () => {
+    const cands = Array.from({ length: 60 }, (_, i) => c(`k${i}`, (i * 37) % 200, (i * 53) % 120, i % 7));
+    const shown = cands.filter(k => placeCounters(cands).has(k.id));
+    for (const a of shown) for (const b of shown) {
+      if (a !== b) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(CLUSTER_MIN_PX);
+    }
+  });
+
+  it('measures the angle from the view centre', () => {
+    expect(centralAngleDeg({ lat: 0, lon: 0 }, { lat: 0, lon: 90 })).toBeCloseTo(90, 5);
   });
 });

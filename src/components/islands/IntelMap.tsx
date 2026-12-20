@@ -31,6 +31,8 @@ import type { GeoLayer } from '../../lib/geo-layer-schema';
 import { filterByCountry } from '../../lib/radio-icons';
 import { mapDateRange } from '../../lib/map-date-range';
 import { profileFeatures, type MapProfile } from '../../lib/map-profile';
+import { frameForPoints } from '../../lib/map-declutter';
+import { formatSnapshotDate } from './shared/SourceStatusChip';
 
 /** Layer keys accepted in the `layers` URL parameter (ADR-0001). */
 export const MAP_LAYER_KEYS = [
@@ -331,6 +333,14 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     setSelection(selectionForClick(shown.points, pt));
   }, [shown.points]);
   const handleSelectLine = useCallback((line: MapLine) => setSelection({ kind: 'line', id: line.id }), []);
+  // A grouped marker (plan F3) opens as a pile: the card lists its points.
+  const handleSelectStack = useCallback((ids: string[]) => {
+    setSelection(ids.length === 1 ? { kind: 'point', id: ids[0] } : { kind: 'stack', ids });
+  }, []);
+  // First view (plan F3): where most of the points are, not the configured
+  // bounds, which had grown to take in every outlier. The rest are counted
+  // on the "+N off the map" chip.
+  const frame = useMemo(() => frameForPoints(points, mapBounds), [points, mapBounds]);
   const clearSelection = useCallback(() => setSelection(null), []);
   // "Centre": a new key each time, so a second press re-centres.
   const [focus, setFocus] = useState<{ lat: number; lon: number; key: number } | null>(null);
@@ -402,6 +412,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
           categories={mapCategories}
           onSelectPoint={handleSelectPoint}
           onSelectLine={handleSelectLine}
+          onSelectStack={handleSelectStack}
           onBackgroundClick={selection ? clearSelection : undefined}
           selectedPointIds={selectedIds}
           selectedLineId={selection?.kind === 'line' ? selection.id : undefined}
@@ -415,9 +426,17 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
           events={events}
           showFactCards={layers.factCards}
           mapCenter={mapCenter}
-          mapBounds={mapBounds}
+          mapBounds={frame?.bounds ?? mapBounds}
           features={features}
         />
+
+        {shown.points.length === 0 && shown.lines.length === 0 && (
+          <div className="map-empty" role="status" data-testid="map-empty">
+            {points.length === 0 && lines.length === 0
+              ? t('map.emptyTracker', locale)
+              : tf('map.emptyDate', locale, { date: formatSnapshotDate(currentDate, locale) })}
+          </div>
+        )}
 
         {/* Overlay: filter controls (top-left) */}
         <div className="map-controls-overlay">
