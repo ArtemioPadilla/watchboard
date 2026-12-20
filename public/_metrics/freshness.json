@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T18:03:19.173Z",
+  "updatedAt": "2026-12-20T18:03:32.794Z",
   "threshold": 0.5,
   "points": [
     {
@@ -111,24 +111,34 @@
       "share": 0.8355,
       "reVerified7d": 149,
       "source": "check"
+    },
+    {
+      "date": "2026-12-20",
+      "at": "2026-12-20T18:03:32.794Z",
+      "live": 763,
+      "stale": 597,
+      "undated": 0,
+      "share": 0.7824,
+      "reVerified7d": 157,
+      "source": "check"
     }
   ],
   "trend": {
-    "date": "2026-12-19",
-    "live": 985,
-    "stale": 823,
-    "share": 0.8355,
+    "date": "2026-12-20",
+    "live": 763,
+    "stale": 597,
+    "share": 0.7824,
     "threshold": 0.5,
     "belowThreshold": false,
-    "change3d": -0.065,
-    "change7d": -0.1112,
-    "slopePerDay": -0.0194,
-    "reVerifiedPerDay": 21.3,
+    "change3d": -0.1029,
+    "change7d": -0.1531,
+    "slopePerDay": null,
+    "reVerifiedPerDay": 22.4,
     "rotationPerDay": 8.1,
-    "projectedDays": 16,
-    "projectedDate": "2027-01-04",
-    "share30": 0.2928,
-    "neededPerDay": 15.9
+    "projectedDays": 10,
+    "projectedDate": "2026-12-30",
+    "share30": 0.0657,
+    "neededPerDay": 10.5
   },
   "alarm": {
     "state": "healing",
