@@ -771,9 +771,18 @@ export function trackerUrl(slug: string): string {
   return `${BASE_URL}/${slug}/?${UTM}`;
 }
 
-/** The tracker's OG card, the same image link previews use. */
-export function trackerImageUrl(slug: string): string {
-  return `${BASE_URL}/og/${slug}.png`;
+/**
+ * The tracker's OG card, the same image link previews use, with the UTC hour
+ * as a version. Telegram keeps a photo sent by URL under that URL and serves
+ * its copy again however the file changed: every post of December 2026 showed
+ * a card months old (day 1512 instead of 1761, a casualty figure 0.4 M low,
+ * the Google News logos the card drew before it stopped downloading
+ * thumbnails, "DAY NaN"). A new URL each hour makes Telegram fetch the card
+ * the site serves now; within the hour the card hardly changes.
+ */
+export function trackerImageUrl(slug: string, at: Date = new Date()): string {
+  const v = at.toISOString().slice(0, 13).replace(/[-T]/g, '');
+  return `${BASE_URL}/og/${slug}.png?v=${v}`;
 }
 
 /** What Telegram counts against its limits: the text after HTML parsing. */
@@ -1302,7 +1311,7 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
     const format = lang === 'es' ? formatUpdateMessageEs : formatUpdateMessage;
     const text = format(u, tracker, { now: started, eventLive });
     const reply = alertForUpdate(u, tracker, alerts, lang, started);
-    const outcome = await sendUpdate({ token, chatId, text, photoUrl: trackerImageUrl(u.tracker), fetchFn, ...(reply ? { replyTo: reply.messageId } : {}) });
+    const outcome = await sendUpdate({ token, chatId, text, photoUrl: trackerImageUrl(u.tracker, started), fetchFn, ...(reply ? { replyTo: reply.messageId } : {}) });
     const sentAt = now().toISOString();
     if (outcome.status === 'sent') {
       // Linked the tracker because the event page was not deployed yet: keep
