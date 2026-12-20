@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-20T19:10:40Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "sara-duterte-impeachment"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQTFpPVVl4OFpmekV4a2ZhdzFseTNldGtfVExySVQ0aVhQZzlkZ19rUzRDU1plMjR5aUJScG1uc0UxSm8yWTloUWY2ZHJZSFIzYmE3dTdyRFhGMWNpWVlaS0FzMVR1TkFOaDJUX0VsV2hMcjVEVXlUU2xWdW1hMUJseHhkbGd5TVp6b1ZheGx0ZE9DUnJmT0pxR3J2YV9STTBZOWs4ajd6cU95UG5lZmVKdTdn0gG3AUFVX3lxTE5fZkF1TTVPckNmbXpuN3Q0emNBOVdRRjVuUzd4TlVFUWhrZG55Qjg1X2FaazNFdTIwS1pkZ1prU1B6SEpzS24xMXU4MjJXa1QwRmxmNUZoNTkyTEdWTnVwYUlSa2x6MjVEbUxXUkxST0oxcXhISENNaGNHVVktNy03QlhzVk44MWFFZEp6LTlxQkdLX1lqQm5aMEVjTmJBOGktUEZOMUM4MTloVTNRNV9tS1BiT2J0aw?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
