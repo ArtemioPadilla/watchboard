@@ -24,9 +24,10 @@ describe('dispatch replay', () => {
 
   it('decideDispatch reads the policy it is given, the constants by default', () => {
     const now = new Date(min(600));
-    const runs = Array.from({ length: 3 }, (_, i) => ({ status: 'completed', conclusion: 'success', created_at: new Date(min(400 + i * 60)).toISOString(), event: 'workflow_dispatch', actor: { login: 'github-actions[bot]' } }));
+    // MAX_DISPATCHES_PER_WINDOW (4 since 2026-12-20) dispatched runs in the last 6 h.
+    const runs = Array.from({ length: DISPATCH_POLICY.maxPerWindow }, (_, i) => ({ status: 'completed', conclusion: 'success', created_at: new Date(min(380 + i * 45)).toISOString(), event: 'workflow_dispatch', actor: { login: 'github-actions[bot]' } }));
     const input = { waiting: [{ score: 0.9 }], lastHeavyScan: new Date(min(520)).toISOString(), runs, now };
     expect(decideDispatch(input)).toMatchObject({ dispatch: false, reason: 'window-cap' });
-    expect(decideDispatch({ ...input, policy: { ...DISPATCH_POLICY, maxPerWindow: 4 } })).toMatchObject({ dispatch: true, reason: 'high' });
+    expect(decideDispatch({ ...input, policy: { ...DISPATCH_POLICY, maxPerWindow: DISPATCH_POLICY.maxPerWindow + 1 } })).toMatchObject({ dispatch: true, reason: 'high' });
   });
 });
