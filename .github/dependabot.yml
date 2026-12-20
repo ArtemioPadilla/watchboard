@@ -35,6 +35,14 @@ updates:
     groups:
       root-minor-patch:
         update-types: [minor, patch]
+    ignore:
+      # satellite.js 7 re-exports a WASM build from its only entry point, and
+      # that build imports node:module, which the browser bundle cannot
+      # resolve: the site build fails (#672, 2026-12-20). The seven functions
+      # useSatellites.ts calls are the same in 6.x. Revisit if 7.x ships a
+      # browser entry without the WASM re-export.
+      - dependency-name: satellite.js
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "chore(deps)"
 
@@ -87,6 +95,11 @@ updates:
     ignore:
       - dependency-name: node
         update-types: ["version-update:semver-major"]
+      # The runtime image follows nginx's stable branch (even minor versions,
+      # the `stable-alpine` tag); odd minors are the mainline branch (#692
+      # proposed 1.31.0 on 2026-12-20).
+      - dependency-name: nginx
+        versions: ["1.31.x", "1.33.x", "1.35.x", "1.37.x", "1.39.x"]
     commit-message:
       prefix: "chore(deps)"
 
