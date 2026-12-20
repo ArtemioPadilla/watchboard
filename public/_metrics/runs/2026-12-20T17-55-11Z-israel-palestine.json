@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-20T17:55:11Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "israel-palestine"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.arabnews.com/middle-east/israeli-army-arrests-63-palestinians-in-west-bank-raids-3017199",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
