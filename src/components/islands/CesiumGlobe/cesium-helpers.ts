@@ -1,7 +1,13 @@
-import { Cartesian3, Cartographic, Color, PolylineGlowMaterialProperty, PolylineDashMaterialProperty } from 'cesium';
+import { Cartesian3, Cartographic, Color, ColorMaterialProperty, PolylineGlowMaterialProperty, PolylineDashMaterialProperty } from 'cesium';
 import type { MaterialProperty } from 'cesium';
 import type { IconType } from './cesium-icons';
-import { buildCategoryIndex, type MapCategoryDef } from '../../../lib/map-style';
+import {
+  buildCategoryIndex,
+  isKineticFamily,
+  weaponColorHex,
+  type CategoryFamily,
+  type MapCategoryDef,
+} from '../../../lib/map-style';
 
 /**
  * Category colour as a Cesium Color, from the tracker's own categories. An
@@ -60,39 +66,50 @@ export function markerPixelSize(cat: string, tier: number): number {
   return 6;
 }
 
-/** Line width based on category */
-export function lineWidth(cat: string): number {
-  if (cat === 'strike') return 2.0;
-  if (cat === 'retaliation') return 1.5;
-  return 1.0;
-}
-
-/** Line dash pattern (in pixels) */
-export function lineDashPattern(cat: string): number {
-  if (cat === 'strike') return 16;
-  if (cat === 'retaliation') return 8;
-  if (cat === 'front') return 4;
-  return 12;
-}
-
 /** Front zone radius in meters — uses data-driven zoneRadius, defaults to 40km */
 export function frontZoneRadius(zoneRadius?: number): number {
   return zoneRadius ?? 40_000;
 }
 
-/** Arc material — glow for strike/retaliation, dash for front/asset */
-export function arcMaterial(cat: string, color: Color = lineToCesiumColor(cat)): MaterialProperty {
-  if (cat === 'strike' || cat === 'retaliation') {
-    return new PolylineGlowMaterialProperty({
-      glowPower: 0.25,
-      taperPower: 0.5,
-      color,
-    });
+/**
+ * A line's material by its category family and the map profile (audit F2):
+ * the conflict profile glows kinetic lines and dashes the rest; every other
+ * profile draws one solid stroke, so a science tracker's links read as
+ * connections between places, not as fire.
+ */
+export function lineMaterialFor(family: CategoryFamily, color: Color, styled: boolean): MaterialProperty {
+  if (!styled) return new ColorMaterialProperty(color.withAlpha(0.75));
+  if (isKineticFamily(family)) {
+    return new PolylineGlowMaterialProperty({ glowPower: 0.25, taperPower: 0.5, color });
   }
   return new PolylineDashMaterialProperty({
     color: color.withAlpha(0.5),
-    dashLength: lineDashPattern(cat),
+    dashLength: family === 'front' ? 4 : 12,
   });
+}
+
+/**
+ * The straight path between two places, a little above the ground: a
+ * polyline's default geodesic arc type follows the surface between them.
+ */
+export function flatLine(from: [number, number], to: [number, number], height = 2_000): Cartesian3[] {
+  return [Cartesian3.fromDegrees(from[0], from[1], height), Cartesian3.fromDegrees(to[0], to[1], height)];
+}
+
+/** A line's positions: a raised arc in the conflict profile, else the flat path. */
+export function linePositions(
+  line: { from: [number, number]; to: [number, number]; weaponType?: string },
+  styled: boolean,
+  lateralOffset = 0,
+): Cartesian3[] {
+  return styled
+    ? arc3D(line.from, line.to, 60, weaponPeakAlt(line.weaponType), lateralOffset)
+    : flatLine(line.from, line.to);
+}
+
+/** Line width by family: kinetic traces a little heavier. */
+export function lineWidthFor(family: CategoryFamily): number {
+  return isKineticFamily(family) ? 2.0 : 1.4;
 }
 
 /** Haversine distance in meters between two [lon, lat] points */
@@ -179,29 +196,17 @@ export function weaponGlowPower(weaponType?: string): number {
 }
 
 /** Billboard size for icon entities */
-export function billboardSize(cat: string, subType?: string): { width: number; height: number } {
+export function billboardSize(family: CategoryFamily, subType?: string): { width: number; height: number } {
   if (subType === 'naval') return { width: 28, height: 28 };
   if (subType === 'airbase') return { width: 22, height: 18 };
-  if (cat === 'front') return { width: 22, height: 22 };
-  if (cat === 'strike' || cat === 'retaliation') return { width: 24, height: 24 };
+  if (family === 'front') return { width: 22, height: 22 };
+  if (family === 'kinetic') return { width: 24, height: 24 };
   return { width: 18, height: 18 };
 }
 
 /** Weapon-type color */
 export function weaponColor(weaponType?: string): Color {
-  switch (weaponType) {
-    case 'ballistic': return Color.fromCssColorString('#ff4466');
-    case 'cruise': return Color.fromCssColorString('#44bbff');
-    case 'drone':
-    case 'drone_loitering': return Color.fromCssColorString('#88ff44');
-    case 'drone_ucav': return Color.fromCssColorString('#66dd66');
-    case 'drone_recon': return Color.fromCssColorString('#44cc88');
-    case 'drone_fpv': return Color.fromCssColorString('#aaff66');
-    case 'rocket': return Color.fromCssColorString('#ffaa22');
-    case 'mixed': return Color.fromCssColorString('#cc66ff');
-    case 'unknown': return Color.fromCssColorString('#888888');
-    default: return Color.fromCssColorString('#888888');
-  }
+  return Color.fromCssColorString(weaponColorHex(weaponType));
 }
 
 /** Weapon-type trail material (glow or dash) */

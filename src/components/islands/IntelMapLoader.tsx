@@ -3,6 +3,7 @@
  * Reduces HTML size by ~850KB per tracker page.
  */
 import type { MapCategory } from '../../lib/map-utils';
+import type { MapProfile } from '../../lib/map-profile';
 import { useTrackerData } from './shared/useTrackerData';
 import { t, type Locale } from '../../i18n/translations';
 
@@ -23,9 +24,11 @@ interface Props {
   mapCenter?: { lon: number; lat: number };
   mapBounds?: { lonMin: number; lonMax: number; latMin: number; latMax: number };
   radioCountryCodes?: string[];
+  /** resolveMapProfile(config): what the map draws besides the tracker's data. */
+  mapProfile?: MapProfile;
 }
 
-export default function IntelMapLoader({ trackerSlug, dataUrl, locale = 'en', categories, mapCenter, mapBounds, weatherPoints, liveLayers, staticLayers, radioCountryCodes }: Props) {
+export default function IntelMapLoader({ trackerSlug, dataUrl, locale = 'en', categories, mapCenter, mapBounds, weatherPoints, liveLayers, staticLayers, radioCountryCodes, mapProfile }: Props) {
   const { data, error } = useTrackerData(dataUrl ?? `/api/data/${trackerSlug}.json`);
 
   if (!data) {
@@ -50,6 +53,7 @@ export default function IntelMapLoader({ trackerSlug, dataUrl, locale = 'en', ca
         liveLayers={liveLayers}
         staticLayers={staticLayers}
         radioCountryCodes={radioCountryCodes}
+        mapProfile={mapProfile}
       />
     </Suspense>
   );

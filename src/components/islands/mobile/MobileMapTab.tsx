@@ -1,12 +1,15 @@
 // src/components/islands/mobile/MobileMapTab.tsx
 import { useState, useMemo, useCallback, lazy, Suspense } from 'react';
 import IntelMap from '../IntelMap';
-import { eventTypeColor } from '../../../lib/event-utils';
+import { eventGroupColor } from '../../../lib/map-style';
+import { eventTypeBadge, eventTypeGroupId } from '../../../lib/ontology/event-types';
+import { useLocale } from '../../../i18n/useLocale';
 import type { MapPoint, MapLine, KpiItem, Meta } from '../../../lib/schemas';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import type { MapCategory } from '../../../lib/map-utils';
 import IslandErrorBoundary from '../shared/IslandErrorBoundary';
 import { firstThumbnail, SMALL_THUMB_WIDTH } from '../../../lib/media-utils';
+import type { MapProfile } from '../../../lib/map-profile';
 
 // Lazy-load CesiumGlobe — only imported when user confirms
 const CesiumGlobe = lazy(() => import('../CesiumGlobe/CesiumGlobe'));
@@ -24,6 +27,8 @@ interface Props {
   liveLayers?: string[];
   staticLayers?: string[];
   radioCountryCodes?: string[];
+  /** resolveMapProfile(config) (map-profile.ts). */
+  mapProfile?: MapProfile;
   trackerSlug: string;
   // Globe-specific props (optional, only needed when globe is enabled)
   meta?: Meta;
@@ -37,7 +42,7 @@ type GlobeState = 'prompt' | 'loading' | 'loaded' | 'error';
 
 export default function MobileMapTab({
   mode, points, lines, events, categories, kpis,
-  mapCenter, mapBounds, trackerSlug, liveLayers, staticLayers, radioCountryCodes,
+  mapCenter, mapBounds, trackerSlug, liveLayers, staticLayers, radioCountryCodes, mapProfile,
   meta, cameraPresets, isHistorical, endDate, clocks,
 }: Props) {
   const topKpis = kpis.slice(0, 5);
@@ -108,6 +113,7 @@ export default function MobileMapTab({
             liveLayers={liveLayers}
             staticLayers={staticLayers}
             radioCountryCodes={radioCountryCodes}
+            mapProfile={mapProfile}
           />
         </div>
       ) : (
@@ -150,6 +156,8 @@ export default function MobileMapTab({
                     isHistorical={isHistorical}
                     endDate={endDate}
                     clocks={clocks}
+                    trackerSlug={trackerSlug}
+                    mapProfile={mapProfile}
                   />
                 </div>
               </Suspense>
@@ -177,6 +185,8 @@ export default function MobileMapTab({
 }
 
 function MapEventCard({ event, onDismiss }: { event: FlatEvent; onDismiss: () => void }) {
+  const locale = useLocale();
+  const badge = eventTypeBadge(event.type, locale);
   const thumb = firstThumbnail(event.media, { width: SMALL_THUMB_WIDTH })?.thumbnail;
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -195,10 +205,10 @@ function MapEventCard({ event, onDismiss }: { event: FlatEvent; onDismiss: () =>
           onError={() => setImgFailed(true)}
         />
       ) : (
-        <div className="mtab-map-event-dot" style={{ background: eventTypeColor(event.type) }} />
+        <div className="mtab-map-event-dot" style={{ background: eventGroupColor(eventTypeGroupId(event.type)) }} />
       )}
       <div className="mtab-map-event-body">
-        <div className="mtab-map-event-type">{event.type}</div>
+        <div className="mtab-map-event-type" title={badge.title} data-type-id={badge.id}>{badge.text}</div>
         <div className="mtab-map-event-title">{event.title}</div>
       </div>
       <button

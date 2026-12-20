@@ -15,6 +15,7 @@ import type { FlatEvent } from '../../../lib/timeline-utils';
 import type { MapCategory } from '../../../lib/map-utils';
 import IslandErrorBoundary from '../shared/IslandErrorBoundary';
 import { IslandErrorFallback } from '../shared/IslandErrorFallback';
+import type { MapProfile } from '../../../lib/map-profile';
 
 const TAB_ORDER: MobileTab[] = ['map', 'feed', 'data', 'intel'];
 const SWIPE_THRESHOLD = 80;
@@ -37,6 +38,7 @@ interface Props {
   liveLayers?: string[];
   staticLayers?: string[];
   radioCountryCodes?: string[];
+  mapProfile?: MapProfile;
   // KPIs
   kpis: KpiItem[];
   // Globe-specific (optional)
@@ -187,6 +189,7 @@ function MobileTabShellInner(props: Props) {
             liveLayers={props.liveLayers}
             staticLayers={props.staticLayers}
             radioCountryCodes={props.radioCountryCodes}
+            mapProfile={props.mapProfile}
             trackerSlug={props.trackerSlug}
             meta={props.meta}
             cameraPresets={props.cameraPresets}

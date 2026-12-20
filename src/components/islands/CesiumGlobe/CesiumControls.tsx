@@ -28,6 +28,10 @@ interface Props {
   sources?: SourceStatusItem[];
   /** Layer ids offered to this tracker (live-layers.ts scope). */
   scopedLayerIds?: string[];
+  /** Globe toggles this tracker's map profile offers (map-profile.ts offeredGlobeLayers). */
+  offeredLayers?: ReadonlySet<string>;
+  /** FLIR / NVG / CRT looks; off in the neutral and space profiles. */
+  sensorLooks?: boolean;
   /** E5 layers (frontline / GDACS / static GeoJSON) offered on this tracker. */
   extraLayers?: { id: string; label: string; count: number; on: boolean }[];
   onToggleExtraLayer?: (id: string) => void;
@@ -99,10 +103,13 @@ export default function CesiumControls({
   shareTrigger,
   sources = [],
   scopedLayerIds,
+  offeredLayers,
+  sensorLooks = true,
   extraLayers = [],
   onToggleExtraLayer,
 }: Props) {
   const inScope = (id: string) => !scopedLayerIds || scopedLayerIds.includes(id);
+  const offers = (key: string) => !offeredLayers || offeredLayers.has(key);
   const chipFor = (id: string) => { const it = sources.find(x => x.id === id); return it ? <SourceStatusChip item={it} compact /> : null; };
   const [activeSection, setActiveSection] = useState<ToolbarSection | null>(null);
   const [aisKeyDraft, setAisKeyDraft] = useState('');
@@ -219,6 +226,7 @@ export default function CesiumControls({
     <div className="globe-toolbar-flyout">
       <div className="globe-control-label">{t('globe.intelLayers', locale)}</div>
       {sources.length > 0 && <SourceStatusSummary items={sources} className="globe-sources" />}
+      {offers('satellites') && (<>
       <button
         className={`globe-filter${layers.satellites ? ' active' : ''}`}
         onClick={() => onToggleLayer('satellites')}
@@ -255,6 +263,8 @@ export default function CesiumControls({
           )}
         </>
       )}
+      </>)}
+      {offers('flights') && (<>
       <button
         className={`globe-filter${layers.flights ? ' active' : ''}`}
         onClick={() => onToggleLayer('flights')}
@@ -269,6 +279,8 @@ export default function CesiumControls({
           <span style={{ color: '#ffdd00' }}>&#9679; {t('globe.military', locale)}</span>
         </div>
       )}
+      </>)}
+      {offers('ships') && (<>
       <button
         className={`globe-filter${layers.ships ? ' active' : ''}`}
         onClick={() => onToggleLayer('ships')}
@@ -322,10 +334,13 @@ export default function CesiumControls({
           )}
         </>
       )}
+      </>)}
 
-      {/* SIGINT / EW Layers */}
-      <div className="globe-control-label" style={{ marginTop: '6px' }}>{t('globe.sigintEw', locale)}</div>
-      {inScope('gps-jamming') && (
+      {/* SIGINT / EW Layers — dated snapshots, only inside their scope */}
+      {(offers('gpsJam') && inScope('gps-jamming') || offers('internetBlackout') && inScope('internet-blackouts')) && (
+        <div className="globe-control-label" style={{ marginTop: '6px' }}>{t('globe.sigintEw', locale)}</div>
+      )}
+      {offers('gpsJam') && inScope('gps-jamming') && (
       <button
         className={`globe-filter${layers.gpsJam ? ' active' : ''}`}
         onClick={() => onToggleLayer('gpsJam')}
@@ -334,7 +349,7 @@ export default function CesiumControls({
         {t('globe.gpsJamming', locale)}
       </button>
       )}
-      {inScope('internet-blackouts') && (
+      {offers('internetBlackout') && inScope('internet-blackouts') && (
       <button
         className={`globe-filter${layers.internetBlackout ? ' active' : ''}`}
         onClick={() => onToggleLayer('internetBlackout')}
@@ -344,7 +359,8 @@ export default function CesiumControls({
       </button>
       )}
 
-      {/* Fact Cards */}
+      {/* Fact Cards (conflict profile only) */}
+      {offers('groundTruth') && (<>
       <div className="globe-control-label" style={{ marginTop: '6px' }}>{t('globe.intelOverlays', locale)}</div>
       <button
         className={`globe-filter${layers.groundTruth ? ' active' : ''}`}
@@ -353,6 +369,7 @@ export default function CesiumControls({
         <span className="globe-fdot" style={{ background: '#ffaa00' }} />
         {t('globe.factCards', locale)}
       </button>
+      </>)}
 
       {/* Existing environmental layers */}
       <div className="globe-control-label" style={{ marginTop: '6px' }}>{t('globe.environment', locale)}</div>
@@ -393,7 +410,7 @@ export default function CesiumControls({
           {l.on && l.count > 0 && <span className="globe-filter-count">{l.count}</span>}
         </button>
       ))}
-      {inScope('nfz') && (
+      {offers('nfz') && inScope('nfz') && (
         <button
           className={`globe-filter${layers.nfz ? ' active' : ''}`}
           onClick={() => onToggleLayer('nfz')}
@@ -429,6 +446,7 @@ export default function CesiumControls({
         >
           <svg viewBox="0 0 16 16" width="16" height="16"><path d="M2 4h3l1-2h4l1 2h3v9H2zm6 2a3 3 0 100 6 3 3 0 000-6z" fill="currentColor"/></svg>
         </button>
+        {sensorLooks && (
         <button
           className={`globe-toolbar-icon${activeSection === 'visual' ? ' active' : ''}`}
           onClick={() => toggle('visual')}
@@ -436,6 +454,7 @@ export default function CesiumControls({
         >
           <svg viewBox="0 0 16 16" width="16" height="16"><path d="M8 3C4 3 1 8 1 8s3 5 7 5 7-5 7-5-3-5-7-5zm0 8a3 3 0 110-6 3 3 0 010 6z" fill="currentColor"/></svg>
         </button>
+        )}
         <button
           className={`globe-toolbar-icon${activeSection === 'layers' ? ' active' : ''}`}
           onClick={() => toggle('layers')}

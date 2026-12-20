@@ -12,6 +12,13 @@ import {
   OTHER_CATEGORY_COLOR,
   OTHER_CATEGORY_ID,
   undeclaredCategories,
+  colorDistance,
+  lineDashFor,
+  MIN_CATEGORY_COLOR_DISTANCE,
+  similarCategoryColors,
+  tierOutline,
+  weaponColorHex,
+  WEAPON_COLORS,
 } from './map-style';
 import { EVENT_TYPES } from './ontology/event-types';
 
@@ -129,5 +136,75 @@ describe('the trackers', () => {
     // Bots can add one between two PRs: list them rather than hide the rest.
     if (missing.length) console.warn(`Undeclared map categories:\n  ${missing.join('\n  ')}`);
     expect(missing.length).toBeLessThanOrEqual(5);
+  });
+});
+
+describe('tierOutline', () => {
+  it('draws tier as the outline: a light ring for 1, dashed for 4, the category stroke between', () => {
+    expect(tierOutline(1).ring).toBeTruthy();
+    expect(tierOutline(1).weight).toBeGreaterThan(tierOutline(2).weight);
+    expect(tierOutline(2).ring).toBeNull();
+    expect(tierOutline(3).ring).toBeNull();
+    expect(tierOutline(4).dashArray).toBeTruthy();
+    expect(tierOutline(4).fill).toBeLessThan(tierOutline(1).fill);
+  });
+
+  it('treats a missing or unknown tier as tier 3', () => {
+    expect(tierOutline(undefined)).toEqual(tierOutline(3));
+    expect(tierOutline(9)).toEqual(tierOutline(3));
+  });
+});
+
+describe('lineDashFor', () => {
+  it('is solid outside the conflict profile, except an intercepted strike', () => {
+    expect(lineDashFor('kinetic', false)).toBeUndefined();
+    expect(lineDashFor('political', false)).toBeUndefined();
+    expect(lineDashFor('kinetic', false, 'intercepted')).toBe('3,8');
+  });
+
+  it('dashes by family in the conflict profile', () => {
+    expect(lineDashFor('kinetic', true)).toBe('8,4');
+    expect(lineDashFor('front', true)).toBe('2,4');
+    expect(lineDashFor('place', true)).toBe('6,4');
+  });
+});
+
+describe('weapon colours', () => {
+  it('has one colour per weapon and grey for an unknown one', () => {
+    expect(weaponColorHex('ballistic')).toBe(WEAPON_COLORS.ballistic);
+    expect(weaponColorHex('drone_fpv')).toBe(WEAPON_COLORS.drone_fpv);
+    expect(weaponColorHex('laser')).toBe(WEAPON_COLORS.unknown);
+    expect(weaponColorHex(undefined)).toBe(WEAPON_COLORS.unknown);
+  });
+});
+
+describe('colours that look alike', () => {
+  it('measures ΔE: 0 for the same colour, large for red and blue, Infinity for junk', () => {
+    expect(colorDistance('#e74c3c', '#e74c3c')).toBe(0);
+    expect(colorDistance('#e74c3c', '#3498db')).toBeGreaterThan(50);
+    expect(colorDistance('#fff', '#ffffff')).toBe(0);
+    expect(colorDistance('red', '#ff0000')).toBe(Infinity);
+  });
+
+  it('flags the pair the audit found and not a clearly different one', () => {
+    const pair = similarCategoryColors([
+      { id: 'mangrove', label: 'Mangrove', color: '#16a085' },
+      { id: 'recovery', label: 'Recovery', color: '#1abc9c' },
+      { id: 'urban', label: 'Urban', color: '#e67e22' },
+    ]);
+    expect(pair.map(p => [p.a.id, p.b.id])).toEqual([['mangrove', 'recovery']]);
+    expect(pair[0].distance).toBeLessThan(MIN_CATEGORY_COLOR_DISTANCE);
+  });
+
+  it('finds no look-alike categories in any tracker (validate-data rejects them)', () => {
+    const root = path.resolve('trackers');
+    const found: string[] = [];
+    for (const slug of fs.readdirSync(root)) {
+      const cfgPath = path.join(root, slug, 'tracker.json');
+      if (!fs.existsSync(cfgPath)) continue;
+      const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+      for (const p of similarCategoryColors(cfg.map?.categories)) found.push(`${slug}: ${p.a.id} ~ ${p.b.id}`);
+    }
+    expect(found).toEqual([]);
   });
 });

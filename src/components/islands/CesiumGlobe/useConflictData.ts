@@ -23,14 +23,14 @@ import {
   lineToCesiumColor,
   frontZoneRadius,
   billboardSize,
-  arc3D,
-  lineWidth,
-  arcMaterial,
-  weaponPeakAlt,
+  lineMaterialFor,
+  linePositions,
+  lineWidthFor,
 } from './cesium-helpers';
 import { getIconDataUri, iconTypeForCategory } from './cesium-icons';
 import type { IconType } from './cesium-icons';
 import { buildCategoryIndex, type MapCategoryDef } from '../../../lib/map-style';
+import { profileFeatures, type ProfileFeatures } from '../../../lib/map-profile';
 
 // ── Point helpers ──
 
@@ -71,16 +71,25 @@ export interface ConflictSelectionOptions {
   selectedPointIds?: ReadonlySet<string>;
   /** Something is selected (a line selects no point, yet the points step back). */
   active?: boolean;
+  /** Map profile (map-profile.ts): arcs, glyphs, pulses. Neutral when absent. */
+  features?: ProfileFeatures;
 }
 
-/** The entity under the cursor, skipping the selection ring (useSelectionHalo). */
-function pickEntity(viewer: CesiumViewer, at: unknown): Entity | null {
+/**
+ * The entity under the cursor, skipping the selection ring (useSelectionHalo).
+ * The tracker's own data wins: a satellite or a flight drawn over a point
+ * never takes the click from it (audit F1, "a click lands on tracker data").
+ */
+function pickEntity(viewer: CesiumViewer, at: unknown, isTrackerData: (e: Entity) => boolean): Entity | null {
   const t = viewer.clock.currentTime;
+  let other: Entity | null = null;
   for (const hit of viewer.scene.drillPick(at as any, 6)) {
     const e = hit?.id;
-    if (e instanceof Object && !(e as Entity).properties?.halo?.getValue(t)) return e as Entity;
+    if (!(e instanceof Object) || (e as Entity).properties?.halo?.getValue(t)) continue;
+    if (isTrackerData(e as Entity)) return e as Entity;
+    other ??= e as Entity;
   }
-  return null;
+  return other;
 }
 
 /** Opacity of what is not selected while something is. */
@@ -120,6 +129,7 @@ export function useConflictData(
   onLineSelectRef.current = selection.onLineSelect;
   const onBackgroundClickRef = useRef(selection.onBackgroundClick);
   onBackgroundClickRef.current = selection.onBackgroundClick;
+  const features = selection.features ?? profileFeatures('neutral');
 
   // ── Points ──
   useEffect(() => {
@@ -138,8 +148,10 @@ export function useConflictData(
       const resolved = catIndex.resolve(pt.cat);
       const color = catToCesiumColor(pt.cat, categories);
       const isFront = pt.cat === 'front';
-      const isShip = isNavalVessel(pt);
-      const isBase = isAirBase(pt);
+      // Ship and airbase glyphs belong to the conflict profile; elsewhere a
+      // base is a point of its category (map-profile.ts baseGlyph).
+      const isShip = features.baseGlyph && isNavalVessel(pt);
+      const isBase = features.baseGlyph && isAirBase(pt);
       const isAsset = pt.cat === 'asset';
       const showLabel = isAsset || isFront || pt.tier === 1;
 
@@ -155,13 +167,14 @@ export function useConflictData(
         : isBase ? 'airbase'
         : isFront ? 'front'
         : iconTypeForCategory(pt.cat, resolved.family);
-      const iconUri = getIconDataUri(iconType, isShip || isBase ? undefined : resolved.color);
+      // Tier is drawn as the icon's outline (map-style.ts tierOutline).
+      const iconUri = getIconDataUri(iconType, isShip || isBase ? undefined : resolved.color, isShip || isBase ? undefined : pt.tier);
       const size = isShip ? { width: 28, height: 28 }
         : isBase ? { width: 22, height: 18 }
-        : billboardSize(pt.cat);
+        : billboardSize(resolved.family);
 
       // Pulsing ellipse outline for naval vessels
-      const shipEllipseOutline = isShip
+      const shipEllipseOutline = isShip && features.pulses
         ? new CallbackProperty(() => {
             const t = performance.now() / 1000;
             const pulse = 0.4 + 0.4 * Math.sin(t * 2.5);
@@ -203,7 +216,7 @@ export function useConflictData(
             isFront ? 0.08 : isShip ? 0.12 : 0.03,
           ),
           outline: true,
-          outlineColor: isShip ? shipEllipseOutline : (isFront ? color : markerColor).withAlpha(
+          outlineColor: isShip ? (shipEllipseOutline ?? markerColor.withAlpha(0.6)) : (isFront ? color : markerColor).withAlpha(
             isFront ? 0.25 : 0.15,
           ),
           outlineWidth: isShip ? 2.5 : 1,
@@ -223,7 +236,7 @@ export function useConflictData(
       pointEntitiesRef.current = [];
       pointMapRef.current.clear();
     };
-  }, [viewer, points, categories]);
+  }, [viewer, points, categories, features]);
 
   // ── Click handler ──
   useEffect(() => {
@@ -239,7 +252,8 @@ export function useConflictData(
     handlerRef.current = handler;
 
     handler.setInputAction((click: any) => {
-      const entity = pickEntity(viewer, click.position);
+      const entity = pickEntity(viewer, click.position, e =>
+        pointMapRef.current.has(e) || typeof e.properties?.lineId?.getValue(viewer.clock.currentTime) === 'string');
       if (!entity) { onBackgroundClickRef.current?.(); return; }
       {
         const pt = pointMapRef.current.get(entity);
@@ -365,18 +379,21 @@ export function useConflictData(
       }
     }
 
-    // Create new arc entities
+    // Create new arc entities: raised and styled by family in the conflict
+    // profile, flat and solid elsewhere (map-profile.ts styledLines).
+    const lineIndex = buildCategoryIndex(categories);
     for (const line of lines) {
       const offset = offsets.get(line.id) ?? 0;
-      const positions = arc3D(line.from, line.to, 60, weaponPeakAlt(line.weaponType), offset);
+      const family = lineIndex.resolve(line.cat).family;
+      const positions = linePositions(line, features.styledLines, offset);
 
       const entity = viewer.entities.add({
         name: line.label,
         properties: { lineId: line.id },
         polyline: {
           positions,
-          width: lineWidth(line.cat),
-          material: arcMaterial(line.cat, lineToCesiumColor(line.cat, categories)),
+          width: lineWidthFor(family),
+          material: lineMaterialFor(family, lineToCesiumColor(line.cat, categories), features.styledLines),
         },
       });
       arcEntitiesRef.current.push(entity);
@@ -390,7 +407,7 @@ export function useConflictData(
       }
       arcEntitiesRef.current = [];
     };
-  }, [viewer, lines, categories]);
+  }, [viewer, lines, categories, features]);
 
   // ── Selection: dim the other points and hide their labels ──
   // Runs after the points effect (same render), so it restyles the entities

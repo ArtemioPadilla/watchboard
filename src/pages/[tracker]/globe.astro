@@ -4,6 +4,7 @@ import CesiumGlobe from '../../components/islands/CesiumGlobe/CesiumGlobe';
 import { loadTrackerData } from '../../lib/data';
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import type { TrackerConfig } from '../../lib/tracker-config';
+import { resolveMapProfile } from '../../lib/map-profile';
 import { flattenTimelineEvents } from '../../lib/timeline-utils';
 import '../../styles/globe.css';
 
@@ -60,6 +61,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
       liveLayers={config.map?.liveLayers}
       staticLayers={config.map?.staticLayers}
       radioCountryCodes={config.map?.radioCountryCodes}
+      mapProfile={resolveMapProfile(config)}
       isHistorical={config.temporal === 'historical'}
       endDate={config.endDate}
       clocks={config.globe?.clocks}

@@ -202,3 +202,138 @@ export function formatLatLon(lat: number, lon: number, digits = 2): string {
   const ew = `${Math.abs(lon).toFixed(digits)}\u00b0${lon < 0 ? 'W' : 'E'}`;
   return `${ns}, ${ew}`;
 }
+
+// ── Tier as an outline (audit F2) ──
+
+/**
+ * How a point's source tier is drawn: by its outline, the same on the 2D map
+ * and the globe. The 2D map used to pulse tier-1 points, so the best-sourced
+ * points were the ones that moved, and the globe did not show tier at all.
+ * Now: tier 1 a light ring, tiers 2–3 the category's own stroke (thinner for
+ * 3), tier 4 (unverified) a dashed stroke and a paler fill.
+ */
+export interface TierOutline {
+  /** Stroke width in CSS px. */
+  weight: number;
+  /** Stroke colour override; null keeps the category colour. */
+  ring: string | null;
+  /** SVG/Leaflet dash pattern, or undefined for a solid stroke. */
+  dashArray?: string;
+  /** Multiplier on the fill opacity. */
+  fill: number;
+}
+
+const TIER_OUTLINES: Record<number, TierOutline> = {
+  1: { weight: 2.5, ring: '#f4f6fa', fill: 1 },
+  2: { weight: 1.5, ring: null, fill: 0.9 },
+  3: { weight: 1, ring: null, fill: 0.8 },
+  4: { weight: 1.2, ring: '#c9ccd6', dashArray: '2,3', fill: 0.55 },
+};
+
+export function tierOutline(tier: number | undefined): TierOutline {
+  return TIER_OUTLINES[tier ?? 3] ?? TIER_OUTLINES[3];
+}
+
+// ── Weapons ──
+
+/** Colour of a projectile and its trail by weapon type (globe and 2D). */
+export const WEAPON_COLORS: Record<string, string> = {
+  ballistic: '#ff4466',
+  cruise: '#44bbff',
+  drone: '#88ff44',
+  drone_loitering: '#88ff44',
+  drone_ucav: '#66dd66',
+  drone_recon: '#44cc88',
+  drone_fpv: '#aaff66',
+  rocket: '#ffaa22',
+  mixed: '#cc66ff',
+  unknown: '#888888',
+};
+
+export function weaponColorHex(weaponType: string | undefined | null): string {
+  return (weaponType && WEAPON_COLORS[weaponType]) || WEAPON_COLORS.unknown;
+}
+
+// ── Line styles ──
+
+/**
+ * Whether a line's family draws it as a kinetic trace (glow on the globe,
+ * dashes on the 2D map). Decided by the category family, not by the ids
+ * "strike" and "retaliation": gaza-war's "strike-paths" and ukraine's
+ * "ua-strike" are kinetic too.
+ */
+export function isKineticFamily(family: CategoryFamily): boolean {
+  return family === 'kinetic';
+}
+
+/**
+ * The 2D dash pattern of a line, or undefined for a solid stroke. Only the
+ * conflict profile dashes by family; elsewhere every line is one solid
+ * stroke. An intercepted strike is dotted in every profile.
+ */
+export function lineDashFor(
+  family: CategoryFamily,
+  styled: boolean,
+  status?: string | null,
+): string | undefined {
+  if (status === 'intercepted') return '3,8';
+  if (!styled) return undefined;
+  if (family === 'kinetic') return '8,4';
+  if (family === 'front') return '2,4';
+  return '6,4';
+}
+
+// ── Colours that look alike ──
+
+function hexToRgb(hex: string): [number, number, number] | null {
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return null;
+  const h = m[1].length === 3 ? m[1].split('').map(c => c + c).join('') : m[1];
+  return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)) as [number, number, number];
+}
+
+function rgbToLab([r, g, b]: [number, number, number]): [number, number, number] {
+  const lin = (c: number) => {
+    const v = c / 255;
+    return v > 0.04045 ? ((v + 0.055) / 1.055) ** 2.4 : v / 12.92;
+  };
+  const [R, G, B] = [lin(r), lin(g), lin(b)];
+  const f = (t: number) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  const X = f((R * 0.4124 + G * 0.3576 + B * 0.1805) / 0.95047);
+  const Y = f(R * 0.2126 + G * 0.7152 + B * 0.0722);
+  const Z = f((R * 0.0193 + G * 0.1192 + B * 0.9505) / 1.08883);
+  return [116 * Y - 16, 500 * (X - Y), 200 * (Y - Z)];
+}
+
+/** CIE76 ΔE between two hex colours; Infinity when either does not parse. */
+export function colorDistance(a: string, b: string): number {
+  const A = hexToRgb(a);
+  const B = hexToRgb(b);
+  if (!A || !B) return Infinity;
+  const [l1, a1, b1] = rgbToLab(A);
+  const [l2, a2, b2] = rgbToLab(B);
+  return Math.hypot(l1 - l2, a1 - a2, b1 - b2);
+}
+
+/**
+ * Below this ΔE two categories are hard to tell apart as 10 px dots on the
+ * dark basemap. 12 flags one pair in the corpus (reforestation's mangrove
+ * #16a085 and recovery #1abc9c, ΔE 11).
+ */
+export const MIN_CATEGORY_COLOR_DISTANCE = 12;
+
+/** Pairs of a tracker's categories whose colours look alike. */
+export function similarCategoryColors(
+  categories: readonly MapCategoryDef[] | undefined,
+  min = MIN_CATEGORY_COLOR_DISTANCE,
+): { a: MapCategoryDef; b: MapCategoryDef; distance: number }[] {
+  const out: { a: MapCategoryDef; b: MapCategoryDef; distance: number }[] = [];
+  const cats = categories ?? [];
+  for (let i = 0; i < cats.length; i++) {
+    for (let j = i + 1; j < cats.length; j++) {
+      const distance = colorDistance(cats[i].color, cats[j].color);
+      if (distance < min) out.push({ a: cats[i], b: cats[j], distance });
+    }
+  }
+  return out;
+}

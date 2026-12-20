@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { frozenDayCountKpis } from './validate-tracker-data';
+import { frozenDayCountKpis, similarColorIssues } from './validate-tracker-data';
 
 const ROOT = resolve(__dirname, '..');
 const SCRIPT = join(ROOT, 'scripts/validate-tracker-data.ts');
@@ -160,5 +160,26 @@ describe('validate-tracker-data: "Days since" KPIs without dayCounter', () => {
   it('frozenDayCountKpis reads labels only', () => {
     expect(frozenDayCountKpis([{ id: 'a', label: 'Days Since Debut' }, { id: 'b', label: 'Day since x', dayCounter: { from: 'startDate' } }, { id: 'c', label: 'Since 2020' }, null])).toEqual(['a']);
     expect(frozenDayCountKpis({})).toEqual([]);
+  });
+});
+
+describe('similarColorIssues', () => {
+  it('rejects two categories whose colours look alike, naming both', () => {
+    const issues = similarColorIssues('reforestation', 'trackers/reforestation/tracker.json', [
+      { id: 'mangrove', label: 'Mangrove', color: '#16a085' },
+      { id: 'recovery', label: 'Recovery', color: '#1abc9c' },
+    ]);
+    expect(issues).toHaveLength(1);
+    expect(issues[0].kind).toBe('color');
+    expect(issues[0].message).toContain('"mangrove"');
+    expect(issues[0].message).toContain('"recovery"');
+  });
+
+  it('accepts distinct colours and a tracker without categories', () => {
+    expect(similarColorIssues('x', 'f', [
+      { id: 'a', label: 'A', color: '#e74c3c' },
+      { id: 'b', label: 'B', color: '#3498db' },
+    ])).toEqual([]);
+    expect(similarColorIssues('x', 'f', undefined)).toEqual([]);
   });
 });

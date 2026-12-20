@@ -45,6 +45,8 @@ interface Props {
   statuses?: OverlayStatuses & { flights?: { status: LiveStatus; updatedAt: number | null; error?: string } };
   /** Layer ids (live-layers.ts) offered to this tracker; snapshot layers outside it are hidden. */
   scopedLayerIds?: string[];
+  /** Layers the tracker's map profile does not offer (map-profile.ts). */
+  hiddenLayers?: ReadonlySet<string>;
   /** E5 layers (frontline / GDACS / static GeoJSON) offered on this tracker. */
   extraLayers?: { id: string; label: string; count: number; on: boolean; status: string; updatedAt: number | null; error?: string; snapshotDate?: string }[];
   onToggleExtraLayer?: (id: string) => void;
@@ -61,9 +63,10 @@ const REGISTRY_ID: Partial<Record<keyof LayerState, string>> = {
   earthquakes: 'earthquakes', weather: 'weather', flights: 'flights',
 };
 
-export default function MapLayerToggles({ layers, onToggle, counts, onShareView, statuses = {}, scopedLayerIds, extraLayers = [], onToggleExtraLayer }: Props) {
+export default function MapLayerToggles({ layers, onToggle, counts, onShareView, statuses = {}, scopedLayerIds, hiddenLayers, extraLayers = [], onToggleExtraLayer }: Props) {
   const locale = useLocale();
   const visibleDefs = LAYER_DEFS.filter(def => {
+    if (hiddenLayers?.has(def.key)) return false;
     const rid = REGISTRY_ID[def.key];
     return !rid || !scopedLayerIds || scopedLayerIds.includes(rid);
   });

@@ -52,6 +52,7 @@ import SearchFacets from './SearchFacets.astro';
 import { languageLinks, primaryAlternate } from '../../lib/language-links';
 import { getSeoIndex } from '../../lib/seo-index';
 import { dashboardDescription, dashboardFaqAnswers } from '../../lib/dashboard-seo';
+import { resolveMapProfile } from '../../lib/map-profile';
 
 interface Props {
   config: TrackerConfig;
@@ -83,6 +84,7 @@ const militaryLangs = {
 const latestEvents = selectLatestEvents(flatEvents).map((ev) =>
   englishEventIds.has(ev.id) ? { ...ev, lang: FALLBACK_LANG } : ev);
 const categories = config.map?.categories ?? [];
+const mapProfile = resolveMapProfile(config);
 
 // Ontology graph (ON-09): built once per build, looked up by slug.
 const graph = pageGraph();
@@ -243,7 +245,7 @@ const pageDescription = dashboardDescription({ locale, configDescription: config
       <div class="theater-layout">
         {config.sections.includes('map') && (
           <div class="theater-map">
-            <IntelMapLoader client:only="react" trackerSlug={config.slug} dataUrl={dataUrl} locale={locale} categories={categories} mapCenter={config.map?.center} mapBounds={config.map?.bounds} weatherPoints={config.globe?.weatherPoints} liveLayers={config.map?.liveLayers} staticLayers={config.map?.staticLayers} radioCountryCodes={config.map?.radioCountryCodes} />
+            <IntelMapLoader client:only="react" trackerSlug={config.slug} dataUrl={dataUrl} locale={locale} categories={categories} mapCenter={config.map?.center} mapBounds={config.map?.bounds} weatherPoints={config.globe?.weatherPoints} liveLayers={config.map?.liveLayers} staticLayers={config.map?.staticLayers} radioCountryCodes={config.map?.radioCountryCodes} mapProfile={mapProfile} />
           </div>
         )}
         <div class={config.sections.includes('map') ? 'theater-scroll' : 'theater-scroll full-width'}>
@@ -297,6 +299,7 @@ const pageDescription = dashboardDescription({ locale, configDescription: config
       liveLayers={config.map?.liveLayers}
       staticLayers={config.map?.staticLayers}
       radioCountryCodes={config.map?.radioCountryCodes}
+      mapProfile={mapProfile}
       cameraPresets={config.globe?.cameraPresets}
       endDate={config.endDate}
       clocks={config.globe?.clocks}

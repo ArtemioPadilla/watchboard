@@ -1,6 +1,9 @@
 import { useMemo, useState, useRef, useEffect } from 'react';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import { usableMedia, sizedThumbnail, SMALL_THUMB_WIDTH } from '../../../lib/media-utils';
+import { eventGroupColor, weaponColorHex } from '../../../lib/map-style';
+import { eventTypeBadge, eventTypeGroupId } from '../../../lib/ontology/event-types';
+import { useLocale } from '../../../i18n/useLocale';
 
 interface Props {
   events: FlatEvent[];
@@ -13,34 +16,15 @@ interface Props {
   onLocate?: (eventId: string) => void;
 }
 
-const TYPE_COLORS: Record<string, string> = {
-  military: '#e74c3c',
-  diplomatic: '#3498db',
-  humanitarian: '#f39c12',
-  economic: '#2ecc71',
-};
-
-const TYPE_LABELS: Record<string, string> = {
-  military: 'MILITARY',
-  diplomatic: 'DIPLOMATIC',
-  humanitarian: 'HUMANITARIAN',
-  economic: 'ECONOMIC',
-};
+// Type badge and colour come from the event-type ontology (the same 11
+// groups as the timeline bar, map-style.ts EVENT_GROUP_COLORS); the panel
+// used four fixed types and showed every other one grey and upper-cased.
 
 const POLE_LABELS: Record<string, string> = {
   western: 'W',
   middle_eastern: 'ME',
   eastern: 'E',
   international: 'I',
-};
-
-const WEAPON_COLORS: Record<string, string> = {
-  ballistic: '#ff4444',
-  cruise: '#ff8800',
-  drone: '#aa66ff',
-  rocket: '#ffcc00',
-  mixed: '#ff6688',
-  unknown: '#888',
 };
 
 const CONFIDENCE_COLORS: Record<string, string> = {
@@ -50,6 +34,7 @@ const CONFIDENCE_COLORS: Record<string, string> = {
 };
 
 export default function CesiumEventsPanel({ events, currentDate, isOpen, onToggle, activeEventId, locatableIds, onLocate }: Props) {
+  const locale = useLocale();
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const activeRef = useRef<HTMLDivElement>(null);
 
@@ -121,12 +106,19 @@ export default function CesiumEventsPanel({ events, currentDate, isOpen, onToggl
                   }}
                   style={ev.confidence === 'low' ? { opacity: 0.6 } : undefined}
                 >
-                  <span
-                    className="globe-event-type-badge"
-                    style={{ color: TYPE_COLORS[ev.type] || '#888' }}
-                  >
-                    {TYPE_LABELS[ev.type] || ev.type.toUpperCase()}
-                  </span>
+                  {(() => {
+                    const badge = eventTypeBadge(ev.type, locale);
+                    return (
+                      <span
+                        className="globe-event-type-badge"
+                        style={{ color: eventGroupColor(eventTypeGroupId(ev.type)) }}
+                        title={badge.title}
+                        data-type-id={badge.id}
+                      >
+                        {badge.text}
+                      </span>
+                    );
+                  })()}
                   {ev.confidence && (
                     <span
                       className="globe-event-confidence-dot"
@@ -141,7 +133,7 @@ export default function CesiumEventsPanel({ events, currentDate, isOpen, onToggl
                         <span
                           key={wt}
                           className="globe-event-weapon-badge"
-                          style={{ color: WEAPON_COLORS[wt] || '#888', borderColor: WEAPON_COLORS[wt] || '#888' }}
+                          style={{ color: weaponColorHex(wt), borderColor: weaponColorHex(wt) }}
                         >
                           {wt.toUpperCase()}
                         </span>

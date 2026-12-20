@@ -50,12 +50,12 @@ import * as S from '../src/lib/schemas.js';
 import { collectEvents, findDuplicateEventIds, lineOfEvent } from './lib/event-ids.js';
 import { strayDataFiles } from './lib/stray-data-files.js';
 import { thumbnailProblem, type ThumbnailProblem } from '../src/lib/media-utils.js';
-import { undeclaredCategories, type MapCategoryDef } from '../src/lib/map-style.js';
+import { undeclaredCategories, similarCategoryColors, MIN_CATEGORY_COLOR_DISTANCE, type MapCategoryDef } from '../src/lib/map-style.js';
 
 type Issue = {
   tracker: string;
   file: string;
-  kind: 'json' | 'schema' | 'duplicate' | 'stray';
+  kind: 'json' | 'schema' | 'duplicate' | 'stray' | 'color';
   line?: number;
   field?: string;
   message: string;
@@ -265,6 +265,38 @@ function readMapCategoryWarning(slug: string, trackerDir: string): Warning | und
   return undeclaredCategoryWarning(slug, path.relative(process.cwd(), path.join(trackerDir, 'tracker.json')), categories, items);
 }
 
+/**
+ * Two map categories of one tracker whose colours look alike (CIE76 ΔE under
+ * MIN_CATEGORY_COLOR_DISTANCE): an error, because a reader cannot tell them
+ * apart on the map, and only a person edits tracker.json, so it cannot be a
+ * bot's doing (audit F2).
+ */
+export function similarColorIssues(
+  slug: string,
+  file: string,
+  categories: readonly MapCategoryDef[] | undefined,
+): Issue[] {
+  return similarCategoryColors(categories).map(({ a, b, distance }) => ({
+    tracker: slug,
+    file,
+    kind: 'color' as const,
+    field: 'map.categories',
+    message:
+      `Categories "${a.id}" (${a.color}) and "${b.id}" (${b.color}) look alike on the map ` +
+      `(ΔE ${distance.toFixed(1)} < ${MIN_CATEGORY_COLOR_DISTANCE}). Give one of them a clearly different colour.`,
+  }));
+}
+
+function readSimilarColorIssues(slug: string, trackerDir: string): Issue[] {
+  try {
+    const cfg = JSON.parse(fs.readFileSync(path.join(trackerDir, 'tracker.json'), 'utf8'));
+    if (!Array.isArray(cfg?.map?.categories)) return [];
+    return similarColorIssues(slug, path.relative(process.cwd(), path.join(trackerDir, 'tracker.json')), cfg.map.categories);
+  } catch {
+    return [];
+  }
+}
+
 async function main() {
   const args = new Set(process.argv.slice(2));
   const syntaxOnly = args.has('--syntax') || args.has('--syntax-only');
@@ -381,6 +413,7 @@ async function main() {
     if (!syntaxOnly) {
       const catWarning = readMapCategoryWarning(slug, path.dirname(dataDir));
       if (catWarning) warnings.push(catWarning);
+      issues.push(...readSimilarColorIssues(slug, path.dirname(dataDir)));
     }
   }
 

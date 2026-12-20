@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { MapProfileSchema } from './map-profile';
 import { TrackerTopicsSchema } from './ontology/topics';
 
 // ── Camera preset ──
@@ -47,6 +48,12 @@ const MapConfigSchema = z.object({
   staticLayers: z.array(z.string().regex(/^[a-z0-9-]+$/)).optional(),
   /** ISO 3166-1 alpha-2 codes queried against radio-browser.info when this tracker opts into the 'radio-stations' layer. */
   radioCountryCodes: z.array(z.string().regex(/^[A-Z]{2}$/)).optional(),
+  /**
+   * conflict | space | neutral: what the map and globe draw besides the
+   * tracker's data (projectiles, military HUD, traffic layers). Derived from
+   * `domain` when absent (src/lib/map-profile.ts).
+   */
+  profile: MapProfileSchema.optional(),
 });
 
 // ── Clock definition ──

@@ -30,6 +30,7 @@ import { staticLayerMeta } from '../../lib/geo-layer-schema';
 import type { GeoLayer } from '../../lib/geo-layer-schema';
 import { filterByCountry } from '../../lib/radio-icons';
 import { mapDateRange } from '../../lib/map-date-range';
+import { profileFeatures, type MapProfile } from '../../lib/map-profile';
 
 /** Layer keys accepted in the `layers` URL parameter (ADR-0001). */
 export const MAP_LAYER_KEYS = [
@@ -55,6 +56,8 @@ interface Props {
   staticLayers?: string[];
   /** tracker.json map.radioCountryCodes — scopes the radio-towers/radio-stations layers to these ISO codes. */
   radioCountryCodes?: string[];
+  /** resolveMapProfile(config) — neutral when absent. */
+  mapProfile?: MapProfile;
 }
 
 export default function IntelMap(props: Props) {
@@ -67,7 +70,7 @@ export default function IntelMap(props: Props) {
   );
 }
 
-function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds, weatherPoints, trackerSlug, liveLayers = [], staticLayers = [], radioCountryCodes }: Props) {
+function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds, weatherPoints, trackerSlug, liveLayers = [], staticLayers = [], radioCountryCodes, mapProfile }: Props) {
   // The tracker's own categories, passed down to LeafletMap so catColor()
   // resolves colours without a module singleton. An undeclared category is
   // grouped under one "Other" filter instead of vanishing (map-style.ts).
@@ -110,6 +113,15 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   const [eventsOpen, setEventsOpen] = useState(false);
   const [persistLines, setPersistLines] = useState(false);
 
+  // ── Map profile (audit F2): which layers this kind of tracker offers ──
+  const features = useMemo(() => profileFeatures(mapProfile), [mapProfile]);
+  const hiddenLayers = useMemo(() => {
+    const hidden = new Set<keyof LayerState>();
+    if (!features.traffic.has('flights')) hidden.add('flights');
+    if (!features.factCards) hidden.add('factCards');
+    return hidden;
+  }, [features]);
+
   // ── Overlay layers ──
   const [layers, setLayers] = useState<LayerState>(() => {
     const defaults: LayerState = {
@@ -118,7 +130,8 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     };
     if (!urlView.layers) return defaults;
     const chosen = { ...defaults };
-    for (const k of MAP_LAYER_KEYS) chosen[k] = urlView.layers.includes(k);
+    // A layer the profile does not offer stays off even when a link names it.
+    for (const k of MAP_LAYER_KEYS) chosen[k] = urlView.layers.includes(k) && !hiddenLayers.has(k);
     return chosen;
   });
 
@@ -403,6 +416,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
           showFactCards={layers.factCards}
           mapCenter={mapCenter}
           mapBounds={mapBounds}
+          features={features}
         />
 
         {/* Overlay: filter controls (top-left) */}
@@ -432,6 +446,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
           onShareView={buildShareUrl}
           statuses={{ ...overlayStatuses, flights: layers.flights ? { status: flightStatus, updatedAt: flightUpdatedAt, error: flightError } : undefined }}
           scopedLayerIds={scopedLayerIds}
+          hiddenLayers={hiddenLayers}
           extraLayers={extraLayerDefs}
           onToggleExtraLayer={toggleExtraLayer}
         />

@@ -67,6 +67,14 @@ import { staticLayerMeta } from '../../../lib/geo-layer-schema';
 import { IslandErrorFallback } from '../shared/IslandErrorFallback';
 import { t, tf } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
+import {
+  GLOBE_LAYER_KEYS,
+  initialGlobeLayers,
+  offeredGlobeLayers,
+  profileFeatures,
+  type GlobeLayerKey,
+  type MapProfile,
+} from '../../../lib/map-profile';
 
 interface Props {
   points: MapPoint[];
@@ -92,6 +100,8 @@ interface Props {
   missionTrajectory?: MissionTrajectory | null;
   globeLayout?: 'default' | 'mission' | 'disaster';
   layoutOverrides?: Record<string, string[]>;
+  /** resolveMapProfile(config) (map-profile.ts); neutral when absent. */
+  mapProfile?: MapProfile;
 }
 
 
@@ -105,11 +115,8 @@ const KPI_COLORS: Record<string, string> = {
 // Today's date for mode detection
 const TODAY = new Date().toISOString().split('T')[0];
 
-/** Layer keys accepted in the `layers` URL parameter (ADR-0001). */
-export const GLOBE_LAYER_KEYS = [
-  'satellites', 'flights', 'quakes', 'weather', 'nfz', 'ships', 'gpsJam', 'internetBlackout', 'groundTruth',
-] as const;
-type GlobeLayerKey = typeof GLOBE_LAYER_KEYS[number];
+/** Layer keys accepted in the `layers` URL parameter (ADR-0001); defined in map-profile.ts. */
+export { GLOBE_LAYER_KEYS };
 
 // ── Time helpers ──
 
@@ -136,7 +143,7 @@ export default function CesiumGlobe(props: Props) {
   );
 }
 
-function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPresets = {}, categories = [], mapCenter, mapBounds, weatherPoints, trackerSlug, liveLayers = [], staticLayers = [], radioCountryCodes, isHistorical = false, endDate, clocks, missionTrajectory, globeLayout, layoutOverrides }: Props) {
+function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPresets = {}, categories = [], mapCenter, mapBounds, weatherPoints, trackerSlug, liveLayers = [], staticLayers = [], radioCountryCodes, isHistorical = false, endDate, clocks, missionTrajectory, globeLayout, layoutOverrides, mapProfile }: Props) {
   const trackerBboxMemo = useMemo(() => trackerBbox(mapBounds ?? null, mapCenter ?? null), [mapBounds, mapCenter]);
   const flightFallback = useMemo(() => (mapCenter ? { lat: mapCenter.lat, lon: mapCenter.lon } : undefined), [mapCenter]);
   const layout = resolveLayout(globeLayout, layoutOverrides);
@@ -180,20 +187,20 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   // ── Visual mode ──
   const [visualMode, setVisualMode] = useState<VisualMode>('normal');
 
+  // ── Map profile (audit F2): what this kind of tracker draws and offers ──
+  const features = useMemo(() => profileFeatures(mapProfile), [mapProfile]);
+  const scopedLayers = useMemo(() => layersForTracker(trackerSlug ?? ''), [trackerSlug]);
+  const offeredLayers = useMemo(
+    () => offeredGlobeLayers(features, scopedLayers.map(l => l.id)),
+    [features, scopedLayers],
+  );
+
   // ── Live data layer toggles ──
-  const [layers, setLayers] = useState(() => {
-    const mil = categories.some(c => c.id === 'strike' || c.id === 'retaliation');
-    const defaults: Record<GlobeLayerKey, boolean> = {
-      satellites: true, flights: true, quakes: false, weather: false, nfz: mil, ships: mil,
-      gpsJam: mil, internetBlackout: mil, groundTruth: true,
-    };
-    const fromUrl = urlViewRef.current.layers;
-    if (!fromUrl) return defaults;
-    // `layers=` present means the sender chose exactly these (possibly none).
-    const chosen: Record<GlobeLayerKey, boolean> = { ...defaults };
-    for (const k of GLOBE_LAYER_KEYS) chosen[k] = fromUrl.includes(k);
-    return chosen;
-  });
+  // Defaults by profile; `layers=` in a link means the sender chose exactly
+  // these (possibly none), minus any this tracker does not offer.
+  const [layers, setLayers] = useState<Record<GlobeLayerKey, boolean>>(
+    () => initialGlobeLayers(features, offeredLayers, urlViewRef.current.layers),
+  );
 
   // ── E5 layers: frontline (per tracker), GDACS (global), static GeoJSON (per tracker) ──
   const wantFrontline = liveLayers.includes('deepstate-frontline') && DEEPSTATE_ENABLED;
@@ -648,6 +655,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     onBackgroundClick: clearSelection,
     selectedPointIds: selectedIds,
     active: !!selection,
+    features,
   });
 
   // ── The selection drawn on the globe: ring + name, or a glow over the arc ──
@@ -685,14 +693,14 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   }, [points, handleDateChange, flyToPosition]);
 
   // ── Current-date arcs + animated missiles ──
-  useMissiles(cesiumViewer, shownCurrentLines, currentDate, isPlaying, categories);
+  useMissiles(cesiumViewer, shownCurrentLines, currentDate, isPlaying, categories, features);
 
   // ── Satellite targets — strike/retaliation points for targeting lines ──
   const satTargets = useMemo(
     () => filteredPoints
-      .filter(p => p.cat === 'strike' || p.cat === 'retaliation')
+      .filter(p => catIndex.resolve(p.cat).family === 'kinetic')
       .map(p => ({ lon: p.lon, lat: p.lat })),
-    [filteredPoints],
+    [filteredPoints, catIndex],
   );
 
   // ── External data layers (synced to timeline) ──
@@ -835,7 +843,6 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   }), [shownPoints.length, totalLines, layers, satCount, satFovCount, showFov, flightCount, flightStatus, quakeCount, weatherCount, nfzCount, shipCount, aisApiKey, gpsJamCount, internetBlackoutCount, groundTruthCount, mode]);
 
   // Per-source status for the HUD chip and the degraded-sources list.
-  const scopedLayers = useMemo(() => layersForTracker(trackerSlug ?? ''), [trackerSlug]);
   const sourceItems = useMemo<SourceStatusItem[]>(() => {
     const items: SourceStatusItem[] = [];
     const push = (id: string, label: string, on: boolean, st: { status: string; updatedAt: number | null; error?: string }) => {
@@ -906,7 +913,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
         visualMode={visualMode}
         simTimeRef={simTimeRef}
         currentDate={currentDate}
-        hudMode={layout.hudMode}
+        hudMode={features.militaryHud ? layout.hudMode : 'civilian'}
         hideBottomLeftHud={(layout.slots['bottom-left'] ?? []).length > 0}
         hideTopRightHud={(layout.slots['top-right'] ?? []).length > 0}
         sources={sourceItems}
@@ -1050,6 +1057,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
           onShareView={buildShareUrl}
           sources={sourceItems}
           scopedLayerIds={scopedLayers.map(l => l.id)}
+          offeredLayers={offeredLayers}
+          sensorLooks={features.sensorLooks}
           extraLayers={extraLayerDefs.map(d => ({ id: d.id, label: d.label, count: d.count, on: !!extraLayers[d.id] }))}
           onToggleExtraLayer={toggleExtraLayer}
           shareTrigger={shareTrigger}
@@ -1062,7 +1071,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
             aisApiKey={aisApiKey}
             onAisApiKeyChange={handleAisKeyChange}
             showHud={showHud}
-            onToggleHud={() => setShowHud(prev => !prev)}
+            onToggleHud={features.militaryHud ? () => setShowHud(prev => !prev) : undefined}
             orbitMode={orbitMode}
             onOrbitMode={handleOrbitMode}
             cameraPresets={cameraPresets}
@@ -1117,6 +1126,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
           onShareView={buildShareUrl}
           sources={sourceItems}
           scopedLayerIds={scopedLayers.map(l => l.id)}
+          offeredLayers={offeredLayers}
+          sensorLooks={features.sensorLooks}
           extraLayers={extraLayerDefs.map(d => ({ id: d.id, label: d.label, count: d.count, on: !!extraLayers[d.id] }))}
           onToggleExtraLayer={toggleExtraLayer}
           shareTrigger={shareTrigger}
