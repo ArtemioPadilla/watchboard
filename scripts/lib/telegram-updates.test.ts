@@ -1,11 +1,11 @@
 import { disclosureLine } from '../../src/lib/ai-disclosure';
 import { describe, it, expect } from 'vitest';
 import {
-  hourlyUpdatesFor, selectUpdates, visibleLength, formatUpdateMessage, sendUpdate, runChannelUpdates, updateKey,
+  hourlyUpdatesFor, planRun, roundupDue, roundupKey, formatRoundupMessage, settledKeys, visibleLength, formatUpdateMessage, sendUpdate, runChannelUpdates, updateKey,
   tidySummary, eventForUpdate, eventUrl, eventPageDate, sourceTier, bestTier, relevantKpis, topicWords, displayName,
   updatePriority, recentlyPosted, asOfLabel, contentWords, formatUpdateMessageEs, spanishKpis,
   alertForUpdate, editUpdate, clipAtSpace, valueIsLanguageNeutral, displayNameEs, LINK_EDIT_WINDOW_MINUTES, ALERT_REPLY_WINDOW_HOURS, type AlertLike,
-  CAPTION_LIMIT, MAX_PER_RUN, DAILY_CAP, type TrackerLike, type SentLog, type HourlyUpdate, type EventLike, type KpiLike,
+  CAPTION_LIMIT, MAX_PER_RUN, DAILY_CAP, ROUNDUP_HOUR_UTC, MESSAGE_LIMIT, type TrackerLike, type SentLog, type HourlyUpdate, type EventLike, type KpiLike,
 } from './telegram-updates';
 
 const NOW = new Date('2026-12-08T18:30:00Z');
@@ -54,41 +54,114 @@ describe('hourlyUpdatesFor', () => {
   });
 });
 
-describe('selectUpdates', () => {
-  const u = (slug: string, at: string): HourlyUpdate => ({ key: updateKey(slug, at), tracker: slug, generatedAt: at, summary: 's' });
+describe('planRun', () => {
+  const u = (slug: string, at: string, summary = `story about ${slug} number ${slug.charCodeAt(0)}`): HourlyUpdate => ({ key: updateKey(slug, at), tracker: slug, generatedAt: at, summary });
   const six = ['a', 'b', 'c', 'd', 'e', 'f'].map((s, i) => u(s, `2026-12-08T17:5${i}:00Z`));
+  const noPrints = new Map();
+  const sent = (n: number, at = '2026-12-08T01:00:00Z') => Array.from({ length: n }, (_, i) => ({ key: `k${i}`, status: 'sent' as const, sentAt: at }));
+  const plan = (ranked: HourlyUpdate[], log: SentLog, high: string[] = [], opts: { now?: Date; roundupDue?: boolean } = {}) =>
+    planRun({ ranked, prints: noPrints, posted: [], log, now: opts.now ?? NOW, isHigh: (x) => high.includes(x.tracker), roundupDue: opts.roundupDue });
 
-  it('skips what the sent log already has, and caps one run', () => {
-    const log: SentLog = { entries: [{ key: six[5].key, status: 'sent', sentAt: '2026-12-08T18:00:00Z' }] };
-    const r = selectUpdates(six, log, NOW);
-    expect(r.alreadySent).toBe(1);
-    expect(r.toSend.map((x) => x.tracker)).toEqual(['e', 'd', 'c']);
-    expect(r.toSend).toHaveLength(MAX_PER_RUN);
-    expect(r.capped.map((x) => x.tracker)).toEqual(['b', 'a']);
+  it('takes at most MAX_PER_RUN in rank order; the rest wait, unrecorded', () => {
+    const r = plan(six, { entries: [] });
+    expect(r.toSend.map((x) => x.tracker)).toEqual(['a', 'b', 'c']);
+    expect(r.waiting.map((x) => x.tracker)).toEqual(['d', 'e', 'f']);
+    expect(r.roundup).toEqual([]);
   });
 
-  it('with a priority, sends the highest-ranked first and caps the rest, whatever the arrival order', () => {
-    const rank: Record<string, number> = { a: 50, b: 10, c: 40, d: 30, e: 5, f: 20 };
-    const r = selectUpdates(six, { entries: [] }, NOW, undefined, (x) => rank[x.tracker]);
-    expect(r.toSend.map((x) => x.tracker)).toEqual(['a', 'c', 'd']);
-    expect(r.capped.map((x) => x.tracker)).toEqual(['f', 'b', 'e']);
-    // Same caps as without a priority.
-    expect(r.toSend).toHaveLength(MAX_PER_RUN);
-    const full = selectUpdates(six, { entries: Array.from({ length: DAILY_CAP - 1 }, (_, i) => ({ key: `k${i}`, status: 'sent' as const, sentAt: '2026-12-08T01:00:00Z' })) }, NOW, undefined, (x) => rank[x.tracker]);
-    expect(full.toSend.map((x) => x.tracker)).toEqual(['a']);
-  });
-
-  it('counts sent and unknown posts of today against the daily cap, not rejected or capped ones', () => {
+  it('counts sent and unknown posts of today against the daily cap, not rejected, capped or yesterday\'s', () => {
     const entries = [
-      ...Array.from({ length: 8 }, (_, i) => ({ key: `k${i}`, status: 'sent' as const, sentAt: '2026-12-08T01:00:00Z' })),
+      ...sent(8),
       { key: 'u', status: 'unknown' as const, sentAt: '2026-12-08T02:00:00Z' },
       { key: 'r', status: 'rejected' as const, sentAt: '2026-12-08T02:00:00Z' },
       { key: 'c', status: 'capped' as const, sentAt: '2026-12-08T02:00:00Z' },
       { key: 'y', status: 'sent' as const, sentAt: '2026-12-07T23:00:00Z' },
     ];
-    const r = selectUpdates(six, { entries }, NOW);
-    expect(r.toSend).toHaveLength(1);
-    expect(r.capped).toHaveLength(5);
+    expect(plan(six, { entries }).toSend).toHaveLength(1);
+  });
+
+  it('a tier 1–2 update is never held back by the daily cap, only by the per-run cap', () => {
+    const full: SentLog = { entries: sent(DAILY_CAP) };
+    const r = plan(six, full, ['b', 'd', 'e', 'f']);
+    expect(r.toSend.map((x) => x.tracker)).toEqual(['b', 'd', 'e']);
+    // f spills to the next run; a and c wait (the roundup takes them in the evening).
+    expect(r.waiting.map((x) => x.tracker)).toEqual(['a', 'c', 'f']);
+    // A high-tier update stays eligible for 24 h; a lower-tier one only 12 h on its own.
+    const old = [u('h', '2026-12-08T00:00:00Z'), u('l', '2026-12-08T00:00:00Z')];
+    expect(plan(old, { entries: [] }, ['h']).toSend.map((x) => x.tracker)).toEqual(['h']);
+  });
+
+  it('the evening roundup takes the waiting lower-tier updates of 24 h, one per story, never a high-tier one', () => {
+    const evening = new Date('2026-12-08T20:40:00Z');
+    const ranked = [
+      ...six,
+      u('g', '2026-12-08T01:00:00Z'),   // 19.7 h: too old to post alone, still in the roundup
+      u('z', '2026-12-07T19:00:00Z'),   // 25.7 h: out
+      u('a2', '2026-12-08T17:59:00Z', six[0].summary),
+    ];
+    const prints = new Map(ranked.map((x) => [x.key, { urls: [], words: x.summary.split(' ') }]));
+    const r = planRun({ ranked, prints, posted: [], log: { entries: sent(DAILY_CAP, '2026-12-08T09:00:00Z') }, now: evening, isHigh: (x) => x.tracker === 'f', roundupDue: true });
+    expect(r.toSend.map((x) => x.tracker)).toEqual(['f']);
+    expect(r.roundup.map((x) => x.tracker)).toEqual(['a', 'b', 'c', 'd', 'e', 'g']);
+    expect(r.waiting.map((x) => x.tracker)).not.toContain('f');
+  });
+
+  it('a copy of a waiting update waits too instead of becoming a duplicate of a post nobody saw', () => {
+    const same = 'Saudi air defences intercepted a Houthi missile over Jazan province';
+    const ranked = [u('yemen', '2026-12-08T17:00:00Z', same), u('saudi', '2026-12-08T17:01:00Z', same)];
+    const prints = new Map(ranked.map((x) => [x.key, { urls: [], words: x.summary.toLowerCase().split(' ') }]));
+    const full = planRun({ ranked, prints, posted: [], log: { entries: sent(DAILY_CAP) }, now: NOW, isHigh: () => false });
+    expect(full.duplicates).toEqual([]);
+    expect(full.waiting).toHaveLength(2);
+    const room = planRun({ ranked, prints, posted: [], log: { entries: [] }, now: NOW, isHigh: () => false });
+    expect(room.toSend.map((x) => x.tracker)).toEqual(['yemen']);
+    expect(room.duplicates.map((d) => d.update.tracker)).toEqual(['saudi']);
+  });
+
+  it('roundupDue: from ROUNDUP_HOUR_UTC, once a day per channel log', () => {
+    const at = (h: number) => new Date(`2026-12-08T${String(h).padStart(2, '0')}:10:00Z`);
+    expect(roundupDue({ entries: [] }, at(ROUNDUP_HOUR_UTC - 1))).toBe(false);
+    expect(roundupDue({ entries: [] }, at(ROUNDUP_HOUR_UTC))).toBe(true);
+    expect(roundupDue({ entries: [{ key: roundupKey('2026-12-08'), status: 'sent', sentAt: '2026-12-08T20:01:00Z' }] }, at(23))).toBe(false);
+    expect(roundupDue({ entries: [{ key: roundupKey('2026-12-07'), status: 'sent', sentAt: '2026-12-07T20:01:00Z' }] }, at(23))).toBe(true);
+  });
+
+  it('capped is no longer final; sent, unknown, rejected, duplicate and roundup are', () => {
+    const keys = settledKeys({ entries: (['sent', 'unknown', 'rejected', 'duplicate', 'roundup', 'capped'] as const).map((status) => ({ key: status, status, sentAt: NOW.toISOString() })) });
+    expect([...keys].sort()).toEqual(['duplicate', 'rejected', 'roundup', 'sent', 'unknown']);
+  });
+});
+
+describe('formatRoundupMessage', () => {
+  const item = (slug: string, summary: string) => ({
+    update: { key: updateKey(slug, '2026-12-08T10:00:00Z'), tracker: slug, generatedAt: '2026-12-08T10:00:00Z', summary, summaryEs: `Resumen: ${summary}` },
+    tracker: { slug, name: `${slug} Tracker`, domain: 'conflict' },
+    link: `https://watchboard.dev/${slug}/?utm_source=telegram`,
+  });
+
+  it('says what it is, lists each update with its link, states the rule and carries the AI label', () => {
+    const { text, shown } = formatRoundupMessage([item('france', 'Police used <tear gas> & water cannon in Paris'), item('turkey', 'A magnitude 5.8 earthquake struck eastern Turkey')]);
+    expect(shown).toBe(2);
+    expect(text.split('\n')[0]).toBe("🗞️ <b>Evening roundup</b> · tracker updates that did not fit today's 10 posts");
+    expect(text).toContain('• ⚔️ <b>france</b>: Police used &lt;tear gas&gt; &amp; water cannon in Paris <a href="https://watchboard.dev/france/?utm_source=telegram">→</a>');
+    expect(text).toMatch(/tier 1–2\) are always posted on their own/);
+    expect(text).toContain(disclosureLine({ format: 'html' }));
+  });
+
+  it('Spanish: Spanish summaries and labels only', () => {
+    const { text } = formatRoundupMessage([item('france', 'Police used tear gas in Paris')], 'es');
+    expect(text).toMatch(/^🗞️ <b>Resumen de la tarde<\/b>/);
+    expect(text).toContain('Resumen: Police used tear gas');
+    expect(text).toContain(disclosureLine({ format: 'html', locale: 'es' }));
+    expect(text).not.toContain('Evening roundup');
+  });
+
+  it('never exceeds Telegram\'s message limit: what does not fit is counted', () => {
+    const many = Array.from({ length: 40 }, (_, i) => item(`t${i}`, `${'Long update text '.repeat(14)}${i}`));
+    const { text, shown } = formatRoundupMessage(many);
+    expect(visibleLength(text)).toBeLessThanOrEqual(MESSAGE_LIMIT);
+    expect(shown).toBeLessThan(many.length);
+    expect(text).toContain(`And ${many.length - shown} more on Watchboard.`);
   });
 });
 
@@ -430,13 +503,14 @@ describe('runChannelUpdates', () => {
     const f = fakeFetch(replies);
     const probes: string[] = [];
     let live = true;
+    let clock = NOW;
     const run = (e: Record<string, string | undefined> = env) => runChannelUpdates({
       env: e, loadTrackers: () => trackers, loadSentLog: () => log,
       saveSentLog: (l) => { log = l; saves.push(l); }, alert: (m) => alerts.push(m),
-      fetchFn: f.fetchFn, now: () => NOW, log: (m) => lines.push(m), sleep: async () => {},
+      fetchFn: f.fetchFn, now: () => clock, log: (m) => lines.push(m), sleep: async () => {},
       isLive: async (url) => { probes.push(url); return live; },
     });
-    return { run, f, alerts, lines, saves, probes, setLive: (v: boolean) => { live = v; }, get log() { return log; } };
+    return { run, f, alerts, lines, saves, probes, setLive: (v: boolean) => { live = v; }, setNow: (d: Date) => { clock = d; }, get log() { return log; } };
   };
 
   it('posts each new hourly update once and a re-run posts nothing', async () => {
@@ -479,13 +553,18 @@ describe('runChannelUpdates', () => {
     expect(h2.f.calls).toHaveLength(0);
     expect(h2.log.entries.at(-1)).toMatchObject({ status: 'duplicate' });
 
-    // Over the cap: the original is capped, so its copy is capped too, not a
+    // Over the cap: the original waits, so its copy waits too, not a
     // duplicate of something nobody saw (Saudi/Jazan, 2026-12-19).
+    // (A tier-2 original would post anyway: the daily cap does not hold back tier 1–2.)
     const full = { entries: Array.from({ length: 10 }, (_, i) => ({ key: `k${i}`, status: 'sent' as const, sentAt: NOW.toISOString() })) };
-    const h4 = harness([ua, uw], [], full);
+    const low = (t: TrackerLike) => ({ ...t, events: t.events!.map((e) => ({ ...e, sources: [{ name: 'Telegram channel', url: 'https://t.me/x/1', tier: 4 }] })) });
+    const h4 = harness([low(ua), low(uw)], [], full);
     expect(await h4.run()).toBe(0);
     expect(h4.f.calls).toHaveLength(0);
-    expect(h4.log.entries.slice(10).map((e) => e.status)).toEqual(['capped', 'capped']);
+    expect(h4.log.entries).toHaveLength(10);
+    const h5 = harness([ua, uw], [ok(35)], full);
+    expect(await h5.run()).toBe(0);
+    expect(h5.log.entries.slice(10).map((e) => e.status).sort()).toEqual(['duplicate', 'sent']);
 
     // A different story of the sibling tracker still goes out.
     const other = tracker('ukraine-war', [{ ...breaking('2026-12-08T18:20:00Z', 'Ukraine reportedly struck the Ilsky oil refinery in southern Russia overnight, The Kyiv Independent reported.') }]);
@@ -515,14 +594,52 @@ describe('runChannelUpdates', () => {
     expect(h.f.calls).toHaveLength(1);
   });
 
-  it('records updates over the cap so they are never posted hours late', async () => {
-    const trackers = ['a', 'b', 'c', 'd', 'e'].map((s, i) => tracker(s, [breaking(`2026-12-08T17:5${i}:00Z`)]));
+  it('updates over the per-run cap wait for the next run instead of being dropped', async () => {
+    const trackers = ['a', 'b', 'c', 'd', 'e'].map((s, i) => tracker(s, [breaking(`2026-12-08T17:5${i}:00Z`, `Distinct story number ${s} about ${s}${s}${s}`)]));
     const h = harness(trackers, []);
     expect(await h.run()).toBe(0);
     expect(h.f.calls).toHaveLength(MAX_PER_RUN);
-    expect(h.log.entries.filter((e) => e.status === 'capped').map((e) => e.key.split('::')[1]).sort()).toEqual(['a', 'b']);
+    expect(h.log.entries.filter((e) => e.status === 'capped')).toEqual([]);
+    expect(h.lines.filter((l) => /\] waiting for room/.test(l))).toHaveLength(2);
     expect(await h.run()).toBe(0);
-    expect(h.f.calls).toHaveLength(MAX_PER_RUN);
+    expect(h.f.calls).toHaveLength(5);
+    expect(h.log.entries.map((e) => e.status)).toEqual(['sent', 'sent', 'sent', 'sent', 'sent']);
+  });
+
+  // Replay of 19 Dec 2026 (round-3 social audit #3): the cap was reached at
+  // 18:39 and the rest were marked capped for good; with room the next day
+  // the run said "11 already handled, 0 to post". Now: tier 1–2 still posts,
+  // the rest go out in one evening roundup.
+  it('replays 19 Dec: past the daily cap a tier-1/2 update still posts and the rest go to one evening roundup', async () => {
+    const mk = (slug: string, at: string, summary: string, url: string, tier: number) => tracker(slug, [{ ...breaking(at, summary), eventIds: [`${slug}-ev`] }], {
+      events: [{ id: `${slug}-ev`, year: 'Dec 8, 2026', partitionDate: '2026-12-08', title: summary, sources: [{ name: slug, tier, url }] }],
+    });
+    const trackers = [
+      mk('turkey', '2026-12-08T19:10:00Z', 'A magnitude 5.8 earthquake struck eastern Turkey, AFAD said', 'https://www.afad.gov.tr/x', 1),
+      mk('france', '2026-12-08T19:20:00Z', 'French police used tear gas on protesters in Paris', 'https://www.lemonde.fr/x', 3),
+      mk('israel-palestine', '2026-12-08T19:25:00Z', 'Thousands protested in Tel Aviv against the coalition', 'https://x.com/y', 4),
+      mk('cuba-crises', '2026-12-08T19:30:00Z', 'Cuba announced new rolling blackouts across Havana', 'https://www.cubadebate.cu/x', 3),
+    ];
+    const full = { entries: Array.from({ length: DAILY_CAP }, (_, i) => ({ key: `k${i}`, status: 'sent' as const, sentAt: '2026-12-08T18:39:00Z' })) };
+    const h = harness(trackers, [ok(70), ok(71)], full);
+    h.setNow(new Date('2026-12-08T19:45:00Z'));
+    expect(await h.run()).toBe(0);
+    expect(h.f.calls.map((c) => c.method)).toEqual(['sendPhoto']);
+    expect(String(h.f.calls[0].body.caption)).toContain('Turkey'.toUpperCase());
+    // 20:41: the evening run sends one roundup with the three others.
+    h.setNow(new Date('2026-12-08T20:41:00Z'));
+    expect(await h.run()).toBe(0);
+    expect(h.f.calls.map((c) => c.method)).toEqual(['sendPhoto', 'sendMessage']);
+    const roundup = String(h.f.calls[1].body.text);
+    expect(roundup).toMatch(/^🗞️ <b>Evening roundup<\/b>/);
+    for (const name of ['FRANCE', 'ISRAEL-PALESTINE', 'CUBA-CRISES']) expect(roundup).toContain(`<b>${name}</b>`);
+    const rows = h.log.entries.slice(DAILY_CAP).map((e) => [e.key.split('::')[1], e.status, e.telegramMessageId]);
+    expect(rows.slice(0, 2)).toEqual([['turkey', 'sent', 70], ['2026-12-08', 'sent', 71]]);
+    expect(rows.slice(2).sort()).toEqual([['cuba-crises', 'roundup', 71], ['france', 'roundup', 71], ['israel-palestine', 'roundup', 71]]);
+    expect(h.log.entries.some((e) => e.status === 'capped')).toBe(false);
+    // Once a day: a later run sends neither the roundup nor its items again.
+    expect(await h.run()).toBe(0);
+    expect(h.f.calls).toHaveLength(2);
   });
 
   it('links the event page once it is deployed, the tracker page before', async () => {
@@ -557,7 +674,7 @@ describe('runChannelUpdates', () => {
     const h = harness(trackers, []);
     expect(await h.run()).toBe(0);
     expect(h.log.entries.filter((e) => e.status === 'sent').map((e) => e.key.split('::')[1]).sort()).toEqual(['a', 'b', 'e']);
-    expect(h.log.entries.filter((e) => e.status === 'capped').map((e) => e.key.split('::')[1]).sort()).toEqual(['c', 'd']);
+    expect(h.lines.filter((l) => /\] waiting for room/.test(l)).map((l) => l.match(/: (\w) \(/)?.[1]).sort()).toEqual(['c', 'd']);
   });
 
   it('without secrets it warns and posts nothing', async () => {
@@ -714,7 +831,8 @@ describe('Spanish channel: tracker updates', () => {
     const h = runEs(trackers, envEs, [ok(1), ok(2), ok(3)]);
     expect(await h.go()).toBe(0);
     expect(h.f.calls).toHaveLength(MAX_PER_RUN);
-    expect(h.log.entries.filter((e) => e.status === 'capped')).toHaveLength(5 - MAX_PER_RUN);
+    expect(h.log.entries).toHaveLength(MAX_PER_RUN);
+    expect(h.lines.filter((l) => /\] waiting for room/.test(l))).toHaveLength(5 - MAX_PER_RUN);
   });
 });
 

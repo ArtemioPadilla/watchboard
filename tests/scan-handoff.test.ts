@@ -9,7 +9,8 @@
  * scan has its own `seen`, and that each state file has one writer.
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { relative, join } from 'node:path';
 import { STATE_BRANCHES, ownerOf } from '../scripts/ci/state-branch.js';
@@ -17,9 +18,14 @@ import {
   PATHS,
   PRUNE_HOURS,
   PENDING_MAX_AGE_HOURS,
+  STRONG_PENDING_SCORE,
+  STRONG_PENDING_ALERT_HOURS,
   splitPending,
+  loadHeavyDecidedUrls,
   type PendingCandidate,
 } from '../scripts/hourly-types.js';
+import { HIGH_THRESHOLD } from '../src/lib/keyword-match.js';
+import { HEAVY_TRIAGE_RETENTION_DAYS } from '../src/lib/triage-log.js';
 
 const ROOT = join(__dirname, '..');
 const rel = (p: string) => relative(ROOT, p);
@@ -53,27 +59,78 @@ describe('light → heavy queue location', () => {
 
 describe('splitPending', () => {
   const now = new Date('2026-12-08T12:00:00Z');
-  const e = (url: string, recordedAt: string): PendingCandidate => ({
+  const e = (url: string, recordedAt: string, score = 0.5): PendingCandidate => ({
     candidate: { title: url, url, source: 's', timestamp: recordedAt, matchedTracker: 't', feedOrigin: 'rss' },
-    score: 0.5,
+    score,
     recordedAt,
   });
 
-  it('removes what the heavy scan triaged and what waited too long, keeps the rest', () => {
+  it('removes what a heavy triage decided and weak entries that waited too long, keeps the rest', () => {
     const out = splitPending(
-      [e('https://a', '2026-12-08T11:00:00Z'), e('https://b', '2026-12-08T11:00:00Z'), e('https://c', '2026-12-06T11:00:00Z')],
+      [e('https://a', '2026-12-08T11:00:00Z'), e('https://b/', '2026-12-08T11:00:00Z'), e('https://c', '2026-12-06T11:00:00Z')],
       new Set(['https://b']),
       now,
     );
     expect(out.waiting.map((x) => x.candidate.url)).toEqual(['https://a']);
-    expect(out.consumed.map((x) => x.candidate.url)).toEqual(['https://b']);
+    expect(out.consumed.map((x) => x.candidate.url)).toEqual(['https://b/']);
     expect(out.expired.map((x) => x.candidate.url)).toEqual(['https://c']);
   });
 
-  it('never keeps a queue entry longer than the heavy scan remembers triaging it', () => {
-    // A consumed entry is recognised by its URL in the heavy `seen`; if the
-    // queue outlived that memory the entry would be triaged a second time.
+  it('never expires a strong candidate: it waits for a decision and is flagged after 6 h', () => {
+    const out = splitPending(
+      [e('https://strong', '2026-12-01T11:00:00Z', 0.95), e('https://fresh', '2026-12-08T09:00:00Z', 0.85)],
+      new Set(),
+      now,
+    );
+    expect(out.waiting.map((x) => x.candidate.url)).toEqual(['https://strong', 'https://fresh']);
+    expect(out.expired).toEqual([]);
+    expect(out.overdue.map((x) => x.candidate.url)).toEqual(['https://strong']);
+    expect(STRONG_PENDING_ALERT_HOURS).toBe(6);
+  });
+
+  it('uses the light scan\'s alert threshold as the strong score', () => {
+    expect(STRONG_PENDING_SCORE).toBe(HIGH_THRESHOLD);
+  });
+
+  it('weak entries never outlive the heavy scan\'s memory of triaging them', () => {
     expect(PENDING_MAX_AGE_HOURS).toBeLessThanOrEqual(PRUNE_HOURS);
+    expect(PENDING_MAX_AGE_HOURS).toBeLessThanOrEqual(HEAVY_TRIAGE_RETENTION_DAYS * 24);
+  });
+
+  it('reads decisions from heavy-triage.json (light entries and unreadable files count as none)', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'decided-'));
+    const path = join(dir, 'heavy-triage.json');
+    expect(loadHeavyDecidedUrls(path).size).toBe(0);
+    writeFileSync(path, JSON.stringify({ entries: [
+      { scanType: 'heavy', candidate: { url: 'https://x/a/#frag' } },
+      { scanType: 'light', candidate: { url: 'https://x/b' } },
+    ] }));
+    expect([...loadHeavyDecidedUrls(path)]).toEqual(['https://x/a']);
+    writeFileSync(path, '{');
+    expect(loadHeavyDecidedUrls(path).size).toBe(0);
+  });
+
+  // Replay of what the round-3 audit found (N4): on 2026-12-19 21:46 a heavy
+  // run marked 15 queued candidates seen and its triage was skipped (#680), so
+  // no decision was recorded; the next light run removed all 15 because their
+  // URLs were in the heavy `seen`, and 13 of them never got a decision. Three
+  // days of failed heavy runs (15–18 Dec) had already let strong candidates
+  // expire at 48 h.
+  it('replays the 2026-12-19 21:46 run: a seen batch without decisions stays queued', () => {
+    const at = '2026-12-19T21:31:00Z';
+    const queue = Array.from({ length: 15 }, (_, i) => e(`https://news.test/n4-${i}`, at, i < 4 ? 0.95 : 0.5));
+    const heavySeen = new Set(queue.map((x) => x.candidate.url));
+    const decided = new Set<string>(); // heavy-triage.json: nothing recorded by that run
+    const after = new Date('2026-12-19T22:01:00Z');
+    expect(splitPending(queue, decided, after).waiting).toHaveLength(15);
+    // What the old rule (heavy seen = consumed) did:
+    expect(queue.filter((x) => !heavySeen.has(x.candidate.url))).toHaveLength(0);
+    // A heavy outage of three days: weak entries expire at 48 h, strong ones still wait.
+    const later = new Date('2026-12-22T22:01:00Z');
+    const split = splitPending(queue, decided, later);
+    expect(split.waiting.map((x) => x.score)).toEqual([0.95, 0.95, 0.95, 0.95]);
+    expect(split.overdue).toHaveLength(4);
+    expect(split.expired).toHaveLength(11);
   });
 });
 

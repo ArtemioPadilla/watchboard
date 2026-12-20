@@ -16,8 +16,13 @@ import {
   saveHeavyState,
   loadPending,
   splitPending,
+  orderPending,
+  loadHeavyDecidedUrls,
+  heavyDecisionsPath,
   normalizeCandidate,
   feedSummary,
+  STRONG_PENDING_SCORE,
+  STRONG_PENDING_ALERT_HOURS,
   PATHS,
 } from './hourly-types.js';
 import { resolveFeedsForActiveTrackers } from '../src/lib/tracker-feeds.js';
@@ -871,28 +876,30 @@ export async function scan(
 }
 
 /**
- * The candidates the light scan queued that this heavy run should triage.
+ * The candidates the light scan queued that this heavy run should triage, in
+ * triage order: highest score first, then the longest wait (orderPending).
  *
- * Deduplicated against the heavy scan's own `seen` (what an earlier heavy run
- * already triaged), never against the light scan's: the light scan marks
- * every URL it looks at, so checking its `seen` would drop every entry. Also
- * deduplicated within the queue, and entries older than
- * PENDING_MAX_AGE_HOURS are left out.
+ * An entry leaves only when a heavy triage recorded a decision for it
+ * (`decidedUrls`, the URL keys in heavy-triage.json), never because an
+ * earlier run marked it seen: the heavy `seen` is stamped at poll time, before
+ * the triage runs. Deduplicated within the queue; entries under
+ * STRONG_PENDING_SCORE older than PENDING_MAX_AGE_HOURS are left out, strong
+ * ones wait until decided. What does not fit the triage cap stays queued.
  */
 export function selectPending(
   entries: PendingCandidate[],
-  triagedUrls: ReadonlySet<string>,
+  decidedUrls: ReadonlySet<string>,
   now: Date,
-): { candidates: Candidate[]; alreadyTriaged: number; expired: number } {
-  const { waiting, consumed, expired } = splitPending(entries, triagedUrls, now);
+): { candidates: Candidate[]; alreadyTriaged: number; expired: number; overdue: PendingCandidate[] } {
+  const { waiting, consumed, expired, overdue } = splitPending(entries, decidedUrls, now);
   const urls = new Set<string>();
   const candidates: Candidate[] = [];
-  for (const e of waiting) {
+  for (const e of orderPending(waiting)) {
     if (urls.has(e.candidate.url)) continue;
     urls.add(e.candidate.url);
     candidates.push(e.candidate);
   }
-  return { candidates, alreadyTriaged: consumed.length, expired: expired.length };
+  return { candidates, alreadyTriaged: consumed.length, expired: expired.length, overdue };
 }
 
 /**
@@ -907,6 +914,8 @@ export async function runHeavyScan(
     legacyStatePath?: string;
     /** The light scan's queue: read only (see `splitPending`). */
     pendingPath?: string;
+    /** heavy-triage.json: the decisions earlier heavy runs recorded (read only here). */
+    decisionsPath?: string;
     candidatesPath?: string;
     now?: Date;
     pollRealtime?: () => Promise<Candidate[]>;
@@ -921,29 +930,36 @@ export async function runHeavyScan(
   const heavyStatePath = opts.heavyStatePath ?? PATHS.heavyState;
   const legacyStatePath = opts.legacyStatePath ?? PATHS.state;
   const pendingPath = opts.pendingPath ?? PATHS.pendingCandidates;
+  const decisionsPath = opts.decisionsPath ?? heavyDecisionsPath();
   const candidatesPath = opts.candidatesPath ?? '/tmp/hourly-candidates.json';
   const now = opts.now ?? new Date();
 
   const loaded = loadHeavyState(heavyStatePath, legacyStatePath, now);
-  const triagedUrls = new Set(loaded.seen.map((s) => s.url));
+  const seenUrls = new Set(loaded.seen.map((s) => s.url));
 
   // What the light scans queued since the previous heavy run. Read first so a
   // URL that is both queued and in this run's own poll counts as pending and
   // goes to the front of the batch.
   const queue = loadPending(pendingPath);
-  const pending = selectPending(queue.entries, triagedUrls, now);
+  const pending = selectPending(queue.entries, loadHeavyDecidedUrls(decisionsPath), now);
   console.log(
     `[hourly-scan] pending queue (${pendingPath}): ${queue.entries.length} entries -> ` +
       `${pending.candidates.length} waiting, ${pending.alreadyTriaged} already triaged, ` +
       `${pending.expired} expired`,
   );
+  if (pending.overdue.length > 0) {
+    console.log(
+      `::warning::hourly-scan: ${pending.overdue.length} candidate(s) scored >= ${STRONG_PENDING_SCORE} have waited ` +
+        `more than ${STRONG_PENDING_ALERT_HOURS} h for a heavy triage; they go first in this batch`,
+    );
+  }
   const pendingUrls = new Set(pending.candidates.map((c) => c.url));
 
   const { candidates: polled, windowStart, sources } = await scan({ state: loaded, now });
 
   // Realtime candidates are deduped against the same heavy `seen` that scan()
   // used, plus the in-flight batch.
-  const inFlight = new Set([...triagedUrls, ...polled.map((c) => c.url)]);
+  const inFlight = new Set([...seenUrls, ...polled.map((c) => c.url)]);
   const realtime = await (opts.pollRealtime ?? pollRealtimeSources)();
   for (const c of realtime) {
     if (inFlight.has(c.url)) continue;

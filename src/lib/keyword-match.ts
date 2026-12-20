@@ -82,6 +82,16 @@ export interface KeywordIndex {
    * there on a tie was lost.
    */
   frozen?: boolean;
+  /**
+   * The tracker is a country's own tracker (its slug is the country's name:
+   * `ukraine`, `iran`, `india`; scripts/self-heal/country-trackers.ts), as
+   * opposed to a conflict or event tracker of that country (`ukraine-war`,
+   * `iran-conflict`). routeCandidate gives armed-conflict headlines to the
+   * latter and domestic politics to the former when both name the country.
+   */
+  countryTracker?: boolean;
+  /** The tracker covers an armed conflict or security crisis (tracker.json domain `conflict` or `security`). */
+  conflictTracker?: boolean;
   /** The slug words that are anchors (`anchors` without other-language names). */
   anchorWords?: string[];
 }
@@ -351,6 +361,54 @@ function isEvent(titleTokens: Set<string>): boolean {
 }
 
 /**
+ * Words of armed conflict (folded tokens, English and Spanish). Narrower than
+ * EVENT_WORDS on purpose: deaths, explosions and accidents happen in peace
+ * too ("India coal mine explosion" is no news for india-pakistan-conflict),
+ * and so do drones ("Escaped tiger in India captured after a search with
+ * drones and elephants").
+ */
+const CONFLICT_WORDS = new Set([
+  'war', 'wars', 'wartime', 'invasion', 'invade', 'invades', 'invaded', 'attack', 'attacks', 'attacked',
+  'strike', 'strikes', 'struck', 'airstrike', 'airstrikes', 'missile', 'missiles',
+  'bomb', 'bombs', 'bombing', 'bombed', 'shelling', 'shelled', 'artillery', 'troops', 'soldiers',
+  'soldier', 'military', 'army', 'militants', 'militant', 'militia', 'militias', 'frontline', 'front',
+  'ceasefire', 'truce', 'offensive', 'weapons', 'weapon', 'clashes', 'fighting', 'insurgents',
+  'rebels', 'separatists', 'hostage', 'hostages', 'warplanes', 'intercepted', 'downed', 'shootdown',
+  'peacekeepers', 'peacekeeper', 'peacekeeping',
+  'guerra', 'ataque', 'ataques', 'bombardeo', 'bombardeos', 'misil', 'misiles',
+  'tropas', 'soldados', 'militares', 'ejercito', 'enfrentamientos', 'armas', 'combates',
+]);
+
+/**
+ * Words of domestic politics, institutions and the economy (folded tokens,
+ * English and Spanish): the country's own tracker is their home. Not
+ * "president" (every "US President Trump said…" headline has it) nor
+ * "resigns" (executives resign too).
+ */
+const DOMESTIC_WORDS = new Set([
+  'parliament', 'parliamentary', 'election', 'elections', 'electoral', 'vote', 'votes', 'voters',
+  'ballot', 'referendum', 'cabinet', 'coalition', 'opposition',
+  'minister', 'ministers', 'premier', 'budget', 'court', 'judge', 'judges', 'law', 'laws', 'bill',
+  'senate', 'congress', 'lawmakers', 'legislature', 'protest', 'protests', 'protesters', 'reform',
+  'reforms', 'corruption', 'impeachment', 'governor', 'mayor', 'inflation',
+  'economy', 'tax', 'taxes', 'constitution', 'constitutional', 'pardon', 'amnesty', 'party',
+  'congreso', 'senado', 'eleccion', 'elecciones', 'gabinete', 'presupuesto', 'reforma', 'corte',
+  'juez', 'ley', 'diputados', 'gobernador', 'alcalde', 'protestas',
+  'impuestos', 'inflacion', 'economia', 'partido',
+]);
+
+/** What a headline is about, for the country-vs-conflict routing rule. */
+export function headlineKind(title: string): 'conflict' | 'domestic' | 'neutral' {
+  const tokens = titleFeatures(title).distinct;
+  let domestic = false;
+  for (const t of tokens) {
+    if (CONFLICT_WORDS.has(t)) return 'conflict';
+    if (DOMESTIC_WORDS.has(t)) domestic = true;
+  }
+  return domestic ? 'domestic' : 'neutral';
+}
+
+/**
  * Factor applied to a score the title cannot back as breaking news (no event
  * word, or an explainer). It keeps every such score under HIGH_THRESHOLD — the
  * top score is 1.0 at tier 1, 0.83 after the factor and 0.84 with the
@@ -390,6 +448,10 @@ type TrackerLike = Pick<TrackerConfig, 'slug'> & {
   historical?: boolean;
   /** See KeywordIndex.frozen. Truthy = frozen (tracker.json's marker object works too). */
   frozen?: unknown;
+  /** See KeywordIndex.countryTracker. */
+  countryTracker?: boolean;
+  /** See KeywordIndex.conflictTracker. */
+  conflictTracker?: boolean;
 };
 
 function rawIndex(tracker: TrackerLike): { tokens: Set<string>; phrases: string[] } {
@@ -451,6 +513,8 @@ export function buildKeywordIndices(trackers: TrackerLike[]): Map<string, Keywor
       ...(t.focusEntities?.length ? { entityAnchors: new Set(t.focusEntities) } : {}),
       ...(t.historical ? { historical: true } : {}),
       ...(t.frozen ? { frozen: true } : {}),
+      ...(t.countryTracker ? { countryTracker: true } : {}),
+      ...(t.conflictTracker ? { conflictTracker: true } : {}),
     });
   }
   // Stash df on the map itself so scoreCandidate can resolve specific vs common
@@ -475,6 +539,8 @@ export function buildKeywordIndex(tracker: TrackerLike): KeywordIndex {
     ...(tracker.focusEntities?.length ? { entityAnchors: new Set(tracker.focusEntities) } : {}),
     ...(tracker.historical ? { historical: true } : {}),
     ...(tracker.frozen ? { frozen: true } : {}),
+    ...(tracker.countryTracker ? { countryTracker: true } : {}),
+    ...(tracker.conflictTracker ? { conflictTracker: true } : {}),
   };
 }
 
@@ -863,12 +929,22 @@ export function routeCandidate(
   // fire in southern Syria" belongs to syria, not to the Land of Israel's
   // history, which named only "Israeli" (2026-12-16). The live tracker's own
   // score decides alert or queue. The historical tracker can still get the
-  // story as an extra (the country fan-out).
-  if (tracker && indices.get(tracker)?.historical) {
+  // story as an extra (the country fan-out). Not for domestic politics on a
+  // country's own tracker (see below): "Brazilian President Lula said Brazil,
+  // Canada and Mexico…" is Brazil's story, not mexico's: one country's
+  // tracker never hands a headline to another's unless it is armed conflict.
+  const kind = tracker ? headlineKind(candidate.title) : 'neutral';
+  let switched = false;
+  const keepCountry = kind === 'domestic' && !!indices.get(tracker)?.countryTracker;
+  if (tracker && !keepCountry && indices.get(tracker)?.historical) {
     const mine = new Set(best.named ?? []);
     let live: { slug: string; d: ScoreDetail } | null = null;
     for (const [slug, index] of indices) {
       if (slug === tracker || index.historical) continue;
+      // Another country's own tracker only for armed conflict (where it
+      // happened): a country tracker keeps a headline about itself that
+      // names a partner ("Brazil, Canada and Mexico launched…").
+      if (index.countryTracker && indices.get(tracker)?.countryTracker && kind !== 'conflict') continue;
       const d = details.get(slug)!;
       if (d.score < MODERATE_THRESHOLD || !hasSubstance(d)) continue;
       if (!(d.named ?? []).some((a) => !mine.has(a))) continue;
@@ -877,6 +953,35 @@ export function routeCandidate(
     if (live) {
       best = live.d;
       tracker = live.slug;
+      switched = true;
+    }
+  }
+  // Country tracker or conflict tracker (2026-12-20): of the 36 alerts of
+  // 13–20 Dec, `ukraine` (the country) took two war headlines from
+  // ukraine-war on a tie, and `iran` (its deep history) two from
+  // iran-conflict. Between trackers whose slugs name the same country,
+  // an armed-conflict headline goes to the live conflict tracker (domain
+  // conflict or security), and domestic politics to the country's own tracker.
+  // The rule changes where a story goes, not whether it alerts: the score is
+  // the story's best (both trackers name the same country, and the
+  // new one has substance of its own).
+  const bestIdx = tracker ? indices.get(tracker) : undefined;
+  if (!switched && bestIdx && (kind === 'conflict' ? bestIdx.countryTracker : kind === 'domestic' && !bestIdx.countryTracker)) {
+    // The same country in both slugs (ukraine / ukraine-war): a shared
+    // entity is not enough (the Mecca defense pact also follows the Houthis).
+    const mine = new Set(best.named ?? []);
+    const shares = (d: ScoreDetail) => (d.named ?? []).some((x) => mine.has(x));
+    let pick: { slug: string; d: ScoreDetail } | null = null;
+    for (const [slug, index] of indices) {
+      if (slug === tracker || index.frozen) continue;
+      if (kind === 'conflict' ? !index.conflictTracker || index.historical : !index.countryTracker) continue;
+      const d = details.get(slug)!;
+      if (d.score < MODERATE_THRESHOLD || !hasSubstance(d) || !shares(d)) continue;
+      if (!pick || d.score > pick.d.score) pick = { slug, d };
+    }
+    if (pick) {
+      best = { ...pick.d, score: Math.max(pick.d.score, best.score) };
+      tracker = pick.slug;
     }
   }
   const substance = hasSubstance(best);

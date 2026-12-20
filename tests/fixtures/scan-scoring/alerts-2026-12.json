@@ -1,0 +1,654 @@
+{
+ "about": [
+  "Every public alert the light scan sent from 2026-12-13 to 2026-12-20 (36; triage log on state/light-scan, reason \"light-scan posted directly\"), with the tracker(s) a reader would file it under.",
+  "Labelling policy: an armed-conflict headline belongs to the live conflict tracker of that country (ukraine-war, iran-conflict), not to the country tracker; domestic politics to the country tracker; a strike in a third country to the tracker of where it happened (UN peacekeepers in Syria → syria, in Lebanon → lebanon-war-2026); several trackers are listed where two readers could disagree (Houthi missiles over Saudi Arabia: yemen-conflict or saudi-arabia).",
+  "expected.decision is \"queue\" for the two that are statements, not events. The tracker label is what tests/scan-scoring.test.ts measures (wrong-tracker rate); the alert gate (alert-worthiness.ts) is not part of routeCandidate.",
+  "extraCorpus: trackers created after corpus.json was snapshotted that these labels need, in the same format, snapshotted 2026-12-20."
+ ],
+ "extraCorpus": [
+  {
+   "slug": "sara-duterte-impeachment",
+   "keywords": [
+    "sara duterte",
+    "impeachment",
+    "philippines",
+    "senate",
+    "vice president",
+    "SALN",
+    "unexplained wealth",
+    "marcos",
+    "Sara Duterte Impeachment Trial Tracker"
+   ],
+   "searchContext": "Sara Duterte impeachment trial Senate unexplained wealth SALN",
+   "focusEntities": []
+  }
+ ],
+ "alerts": [
+  {
+   "id": "a01",
+   "title": "Haiti evacuated thousands of people from Carrefour, a city where international security forces are battling local gangs just next to the country’s capital, Port-au-Prince.",
+   "source": "bsky:apnews.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-13T04:21:36.860Z",
+    "tracker": "haiti-collapse",
+    "score": 0.954
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "haiti-collapse"
+    ]
+   }
+  },
+  {
+   "id": "a02",
+   "title": "Houthi drone downed near Riyadh as fighting in Yemen’s Taiz intensifies https://aje.news/15f7df",
+   "source": "bsky:aljazeera.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-13T15:42:48.253Z",
+    "tracker": "yemen-conflict",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "yemen-conflict",
+     "saudi-arabia"
+    ]
+   }
+  },
+  {
+   "id": "a03",
+   "title": "Iran claims three oil tankers hit mines and caught fire in the Strait of Hormuz - CNBC",
+   "source": "google-news-en",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-13T15:57:24.481Z",
+    "tracker": "hormuz-food-security-crisis",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "hormuz-food-security-crisis",
+     "iran-conflict"
+    ]
+   }
+  },
+  {
+   "id": "a04",
+   "title": "Three Palestinians killed in a strike on a tent as Israeli attacks continue despite a year-old 'ceasefire' https://aje.news/y2zhb3",
+   "source": "bsky:aljazeera.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-13T18:21:20.413Z",
+    "tracker": "israel-palestine",
+    "score": 0.954
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "gaza-war",
+     "israel-palestine"
+    ]
+   }
+  },
+  {
+   "id": "a05",
+   "title": "Top diplomat says 'there is no military solution' to disputes as fighting rages in Yemen and Israel kills nine in Gaza.",
+   "source": "bsky:aljazeera.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-14T00:45:53.876Z",
+    "tracker": "israel-palestine",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "israel-palestine",
+     "gaza-war",
+     "yemen-conflict"
+    ]
+   }
+  },
+  {
+   "id": "a06",
+   "title": "Israel's new cabinet approves inquiry into 7 October 2023 attack",
+   "source": "bbc",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-14T10:20:37.958Z",
+    "tracker": "october-7-attack",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "october-7-attack",
+     "israel-palestine"
+    ]
+   }
+  },
+  {
+   "id": "a07",
+   "title": "Yemen's Houthis say Saudi strike on Hodeidah hospital kills seven people reut.rs/4fybU0G",
+   "source": "bsky:reuters.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-14T10:45:10.500Z",
+    "tracker": "yemen-conflict",
+    "score": 0.954
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "yemen-conflict",
+     "saudi-arabia"
+    ]
+   }
+  },
+  {
+   "id": "a08",
+   "title": "Colombia starts process to extradite four suspects in attack on president to US reut.rs/4tZXAEn",
+   "source": "bsky:reuters.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-14T17:31:41.922Z",
+    "tracker": "colombia",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "colombia"
+    ]
+   }
+  },
+  {
+   "id": "a09",
+   "title": "Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'",
+   "source": "bbc",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-14T18:50:08.720Z",
+    "tracker": "ukraine",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "ukraine-war"
+    ]
+   }
+  },
+  {
+   "id": "a10",
+   "title": "Mexican influencer shot on livestream in latest attack on content creators reut.rs/3YuJUFp",
+   "source": "bsky:reuters.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-14T20:32:06.788Z",
+    "tracker": "mexico",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "mexico"
+    ]
+   }
+  },
+  {
+   "id": "a11",
+   "title": "Israeli military says it struck Hezbollah infrastructure in eastern Lebanon reut.rs/49Tu6P4",
+   "source": "bsky:reuters.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-15T04:22:17.591Z",
+    "tracker": "lebanon-war-2026",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "lebanon-war-2026"
+    ]
+   }
+  },
+  {
+   "id": "a12",
+   "title": "Sudan’s army bombs RSF military headquarters in Nyala https://aje.news/1cxzsg",
+   "source": "bsky:aljazeera.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-15T08:30:45.032Z",
+    "tracker": "sudan-conflict",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "sudan-conflict"
+    ]
+   }
+  },
+  {
+   "id": "a13",
+   "title": "A military drone strike hit a paramilitary camp in Sudan’s western region of Darfur and killed at least 160 fighters, Sudanese officials said.",
+   "source": "bsky:apnews.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-15T13:15:56.820Z",
+    "tracker": "sudan-conflict",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "sudan-conflict"
+    ]
+   }
+  },
+  {
+   "id": "a14",
+   "title": "LNG tanker hit in Strait of Hormuz, Iran says two tankers struck naval mines reut.rs/49qCPIj",
+   "source": "bsky:reuters.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-15T13:45:48.225Z",
+    "tracker": "hormuz-food-security-crisis",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "hormuz-food-security-crisis",
+     "iran-conflict"
+    ]
+   }
+  },
+  {
+   "id": "a15",
+   "title": "Brazilian President Luiz Inacio Lula da Silva said Brazil, Canada and Mexico launched a 'new framework for cooperation' following a meeting on the G20 summit sidelines reut.rs/4CXMhAF",
+   "source": "bsky:reuters.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-15T16:46:03.899Z",
+    "tracker": "brazil",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "queue",
+    "trackers": [
+     "brazil"
+    ]
+   }
+  },
+  {
+   "id": "a16",
+   "title": "Serbian factory held explosives above permitted limit before deadly blast reut.rs/4AmFoGj",
+   "source": "bsky:reuters.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-15T20:31:01.853Z",
+    "tracker": "serbia-explosives-factory-blast",
+    "score": 0.954
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "serbia-explosives-factory-blast"
+    ]
+   }
+  },
+  {
+   "id": "a17",
+   "title": "Three Salvadoran soldiers killed in Haiti gang raid reut.rs/4jSwHxg",
+   "source": "bsky:reuters.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-16T03:00:53.924Z",
+    "tracker": "haiti-collapse",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "haiti-collapse"
+    ]
+   }
+  },
+  {
+   "id": "a18",
+   "title": "Minnesota prosecutors charged US Border Patrol agent Jesus Ochoa with two counts of murder in the January killing of Alex Pretti as he was participating in protests against the federal immigration enforcement crackdown in Minneapolis reut.rs/3VVy5XU",
+   "source": "bsky:reuters.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-16T04:46:04.921Z",
+    "tracker": "ice-history",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "ice-history"
+    ]
+   }
+  },
+  {
+   "id": "a19",
+   "title": "Saudi Arabia intercepts cruise missile launched by Yemen's Houthis towards Riyadh reut.rs/4tXrSHC",
+   "source": "bsky:reuters.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-16T10:46:00.754Z",
+    "tracker": "saudi-arabia",
+    "score": 0.957
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "saudi-arabia",
+     "yemen-conflict"
+    ]
+   }
+  },
+  {
+   "id": "a20",
+   "title": "Separatists attack highway in Pakistan’s Balochistan, killing 10 civilians - Al Jazeera",
+   "source": "google-news-en",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-16T13:15:58.563Z",
+    "tracker": "afghanistan-pakistan-war",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "pakistan",
+     "afghanistan-pakistan-war"
+    ]
+   }
+  },
+  {
+   "id": "a21",
+   "title": "Yemen's Houthi media say 13 killed in attack on Bedouin tents; report is unconfirmed reut.rs/4D4iRAB",
+   "source": "bsky:reuters.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-16T16:16:05.936Z",
+    "tracker": "yemen-conflict",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "yemen-conflict"
+    ]
+   }
+  },
+  {
+   "id": "a22",
+   "title": "BREAKING - Eisenkot voices  deep regret  over Israeli strike in Syria that killed UN personnel  READ:  https://insiderpaper.com/eisenkot-voices-deep-regret-over-israeli-strike-in-syria-that-killed-un-personnel/   Follow  @InsiderPaper  for more news",
+   "source": "tg:insiderpaper",
+   "sourceTier": 3,
+   "logged": {
+    "at": "2026-12-16T16:46:07.418Z",
+    "tracker": "israel",
+    "score": 0.853
+   },
+   "expected": {
+    "decision": "queue",
+    "trackers": [
+     "israel-palestine",
+     "syria"
+    ]
+   }
+  },
+  {
+   "id": "a23",
+   "title": "Venezuelan shot by ICE sentenced to time served, faces deportation https://aje.news/ahi4tv",
+   "source": "bsky:aljazeera.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-17T03:46:07.620Z",
+    "tracker": "ice-history",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "ice-history"
+    ]
+   }
+  },
+  {
+   "id": "a24",
+   "title": "The Philippine Senate convened for voting in the impeachment trial of Vice President Sara Duterte, the final act of a 23-week spectacle that could kill off her bid to become the country's next leader. Follow our live coverage: reut.rs/4lQOzLA",
+   "source": "bsky:reuters.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-17T05:45:55.438Z",
+    "tracker": "sara-duterte-impeachment",
+    "score": 0.959
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "sara-duterte-impeachment"
+    ]
+   }
+  },
+  {
+   "id": "a25",
+   "title": "At least four Nepalese UN peacekeepers were killed and several were injured when a shell fired by the Israeli military hit a United Nations facility in southern Syria on December 16. reut.rs/4D18spn",
+   "source": "bsky:reuters.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-17T09:01:00.271Z",
+    "tracker": "israel",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "syria"
+    ]
+   }
+  },
+  {
+   "id": "a26",
+   "title": "Death toll rises to 33 in India coal mine explosion https://aje.news/252bat",
+   "source": "bsky:aljazeera.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-17T11:01:10.972Z",
+    "tracker": "serbia-explosives-factory-blast",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "india"
+    ]
+   }
+  },
+  {
+   "id": "a27",
+   "title": "Yemeni forces, Houthis clash in Taiz; missiles downed over Saudi Arabia https://aje.news/fuqp2b",
+   "source": "bsky:aljazeera.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-17T16:01:05.853Z",
+    "tracker": "saudi-arabia",
+    "score": 0.955
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "yemen-conflict",
+     "saudi-arabia"
+    ]
+   }
+  },
+  {
+   "id": "a28",
+   "title": "Sara Duterte convicted in Philippines impeachment trial, will be removed from office - The Washington Post",
+   "source": "google-news-en",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-17T18:16:20.087Z",
+    "tracker": "sara-duterte-impeachment",
+    "score": 0.957
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "sara-duterte-impeachment"
+    ]
+   }
+  },
+  {
+   "id": "a29",
+   "title": "Death toll from India coal mine explosion rises to 42 https://aje.news/v0wc5g",
+   "source": "bsky:aljazeera.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-18T09:01:03.252Z",
+    "tracker": "serbia-explosives-factory-blast",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "india"
+    ]
+   }
+  },
+  {
+   "id": "a30",
+   "title": "Israel is financing and arming Palestinian militias to fight Hamas and help control Gaza. Militia fighters have killed civilians, beaten detainees and displaced residents, raising war-crimes concerns among legal scholars reut.rs/4jMIjTU",
+   "source": "bsky:reuters.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-18T11:46:00.976Z",
+    "tracker": "israel-palestine",
+    "score": 0.956
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "gaza-war",
+     "israel-palestine"
+    ]
+   }
+  },
+  {
+   "id": "a31",
+   "title": "Death toll in Serbia's explosives factory blast rises to 16 reut.rs/4AIXsec",
+   "source": "bsky:reuters.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-18T22:46:10.853Z",
+    "tracker": "serbia-explosives-factory-blast",
+    "score": 0.956
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "serbia-explosives-factory-blast"
+    ]
+   }
+  },
+  {
+   "id": "a32",
+   "title": "Iran claims the US continues to arm dissidents, saying nearly 500 smuggled weapons have been seized in a month.",
+   "source": "bsky:aljazeera.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-19T00:31:20.946Z",
+    "tracker": "iran",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "iran-conflict"
+    ]
+   }
+  },
+  {
+   "id": "a33",
+   "title": "Israeli air attack on central Gaza kills mother and her teenage daughter https://aje.news/grserb",
+   "source": "bsky:aljazeera.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-19T11:01:32.594Z",
+    "tracker": "israel-palestine",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "gaza-war",
+     "israel-palestine"
+    ]
+   }
+  },
+  {
+   "id": "a34",
+   "title": "Two killed by Israeli strike on southern Lebanon as UN peacekeepers to exit https://aje.news/yz12ju",
+   "source": "bsky:aljazeera.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-19T16:01:07.025Z",
+    "tracker": "israel",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "lebanon-war-2026"
+    ]
+   }
+  },
+  {
+   "id": "a35",
+   "title": "Ukraine says it has identified suspect in Kyiv car bomb that killed senior general",
+   "source": "bbc",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-19T16:31:10.953Z",
+    "tracker": "ukraine",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "ukraine-war"
+    ]
+   }
+  },
+  {
+   "id": "a36",
+   "title": "Iran said nearly 500 smuggled weapons have been discovered and seized by the Ministry of Intelligence in the past month.",
+   "source": "bsky:aljazeera.com",
+   "sourceTier": 2,
+   "logged": {
+    "at": "2026-12-20T00:31:12.479Z",
+    "tracker": "iran",
+    "score": 0.953
+   },
+   "expected": {
+    "decision": "alert",
+    "trackers": [
+     "iran-conflict"
+    ]
+   }
+  }
+ ]
+}

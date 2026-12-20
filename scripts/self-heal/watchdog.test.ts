@@ -237,6 +237,11 @@ describe('output checks', () => {
     expect(evaluateOutputs(i).find((o) => o.id === 'heavy-queue')).toMatchObject({ status: 'fail', remedy: 'alert' });
     i.triage.push({ at: ago(6.5), url: 'https://x/2', scan: 'heavy', decision: 'discard', confidence: 0 });
     expect(evaluateOutputs(i).find((o) => o.id === 'heavy-queue')!.status).toBe('ok');
+    // The queue keeps a strong candidate until decided, so a 30 h wait still alerts; 80 h is history.
+    i.triage = [{ at: ago(30), url: 'https://x/3', scan: 'light', decision: 'defer', confidence: 0.9 }];
+    expect(evaluateOutputs(i).find((o) => o.id === 'heavy-queue')!.status).toBe('fail');
+    i.triage = [{ at: ago(80), url: 'https://x/3', scan: 'light', decision: 'defer', confidence: 0.9 }];
+    expect(evaluateOutputs(i).find((o) => o.id === 'heavy-queue')!.status).toBe('ok');
     i.triage = null;
     expect(evaluateOutputs(i).find((o) => o.id === 'heavy-queue')!.status).toBe('unknown');
   });

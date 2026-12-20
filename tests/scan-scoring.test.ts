@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import {
   buildKeywordIndices,
+  headlineKind,
   routeCandidate,
   type KeywordIndex,
   type RouteDecision,
@@ -11,6 +12,8 @@ import { loadAllTrackers } from '../scripts/lib/load-trackers-node.js';
 import { buildTitleMatcher, titleEntities } from '../scripts/lib/entity-anchors';
 import { loadEntityAnchors } from '../scripts/lib/entity-anchors-node';
 import { loadCatalog } from '../scripts/ontology/extract-entities';
+import { countryTrackers } from '../scripts/self-heal/country-trackers';
+import { loadStates } from '../scripts/self-heal/states';
 
 /**
  * Precision and recall of the light scan's keyword routing (P-11 of the
@@ -37,7 +40,7 @@ import { loadCatalog } from '../scripts/ontology/extract-entities';
 
 const DIR = join(__dirname, 'fixtures', 'scan-scoring');
 
-interface CorpusEntry { slug: string; keywords: string[]; searchContext?: string; focusEntities?: string[]; historical?: boolean; frozen?: boolean }
+interface CorpusEntry { slug: string; keywords: string[]; searchContext?: string; focusEntities?: string[]; historical?: boolean; frozen?: boolean; countryTracker?: boolean; conflictTracker?: boolean }
 interface FixtureCandidate {
   id: string;
   title: string;
@@ -51,6 +54,7 @@ interface FixtureCandidate {
 function snapshotCorpus(): CorpusEntry[] {
   const all = loadAllTrackers() as any[];
   const anchors = loadEntityAnchors(all);
+  const countrySlugs = new Set(countryTrackers(all, loadStates()).values());
   return all
     .filter((t) => t.status === 'active')
     .map((t) => ({
@@ -62,6 +66,9 @@ function snapshotCorpus(): CorpusEntry[] {
       // historical-vs-live rule and its tie-break).
       ...(t.temporal === 'historical' ? { historical: true } : {}),
       ...(t.frozen ? { frozen: true } : {}),
+      // The country-vs-conflict rule (2026-12-20).
+      ...(countrySlugs.has(t.slug) ? { countryTracker: true } : {}),
+      ...(t.domain === 'conflict' || t.domain === 'security' ? { conflictTracker: true } : {}),
     }));
 }
 
@@ -90,7 +97,7 @@ const indices = buildKeywordIndices(corpus);
  * The same corpus without entity anchors: routing as it was before ON-11
  * (and before the historical/frozen flags of 2026-12-19, which came later).
  */
-const keywordOnly = buildKeywordIndices(corpus.map(({ focusEntities: _, historical: _h, frozen: _f, ...c }) => c));
+const keywordOnly = buildKeywordIndices(corpus.map(({ focusEntities: _, historical: _h, frozen: _f, countryTracker: _c, conflictTracker: _k, ...c }) => c));
 const matcher = buildTitleMatcher(loadCatalog(join(__dirname, '..', 'ontology', 'entities')));
 
 function route(
@@ -413,5 +420,65 @@ describe('cases named in the 2026-12-19 distribution audit', () => {
     const logged = measure((c) => ({ decision: c.logged.decision, tracker: c.logged.tracker ?? '' }), audit);
     expect(logged.actionable.tp).toBe(0);
     expect(m.actionable.tp).toBe(audit.length);
+  });
+});
+
+/**
+ * Country tracker or conflict tracker (2026-12-20). The 36 public alerts of
+ * 13–20 Dec 2026, labelled in tests/fixtures/scan-scoring/alerts-2026-12.json
+ * (policy in its header): 9 went to the wrong tracker (25 %) — the country
+ * tracker took war headlines (`ukraine` over ukraine-war, `iran`'s deep
+ * history over iran-conflict), and before the 2026-12-19 fixes an Indian mine
+ * blast went to the Serbian factory tracker and UN peacekeepers to the Land of
+ * Israel. Measured on the snapshot corpus plus the trackers created since
+ * that the labels need.
+ */
+describe('public alerts of 13–20 Dec 2026: country tracker vs conflict tracker', () => {
+  interface AlertRow { id: string; title: string; source: string; sourceTier?: 1 | 2 | 3; logged: { tracker: string }; expected: { decision: RouteDecision; trackers: string[] } }
+  const replay = JSON.parse(readFileSync(join(DIR, 'alerts-2026-12.json'), 'utf8')) as { extraCorpus: CorpusEntry[]; alerts: AlertRow[] };
+  const idx = buildKeywordIndices([...corpus, ...replay.extraCorpus]);
+  const routed = (title: string, source = 'bsky:reuters.com', sourceTier: 1 | 2 | 3 | undefined = 2) => route({ title, source, sourceTier }, idx);
+  /** At most this many of the 36 on the wrong tracker (< 5 %): measured 0 on 2026-12-20. */
+  const MAX_WRONG = 1;
+
+  it('has the 36 alerts, every label a known tracker', () => {
+    expect(replay.alerts).toHaveLength(36);
+    const slugs = new Set([...corpus, ...replay.extraCorpus].map((t) => t.slug));
+    for (const a of replay.alerts) for (const s of a.expected.trackers) expect(slugs.has(s), `${a.id}: ${s}`).toBe(true);
+  });
+
+  it('the wrong-tracker rate falls from 9/36 as sent to at most 1/36', () => {
+    const wrongLogged = replay.alerts.filter((a) => !a.expected.trackers.includes(a.logged.tracker));
+    const wrongNow = replay.alerts.filter((a) => !a.expected.trackers.includes(routed(a.title, a.source, a.sourceTier).tracker));
+    console.info(`\nalert replay (36): wrong tracker as sent ${wrongLogged.length}, routeCandidate now ${wrongNow.length}` +
+      (wrongNow.length ? `: ${wrongNow.map((a) => `${a.id} → ${routed(a.title, a.source, a.sourceTier).tracker}`).join(', ')}` : ''));
+    expect(wrongLogged.map((a) => a.id)).toEqual(['a09', 'a22', 'a25', 'a26', 'a29', 'a32', 'a34', 'a35', 'a36']);
+    expect(wrongNow.length).toBeLessThanOrEqual(MAX_WRONG);
+  });
+
+  it('war headlines go to the conflict tracker, and keep their alert', () => {
+    for (const [title, slug] of [
+      ['Ukraine says it has identified suspect in Kyiv car bomb that killed senior general', 'ukraine-war'],
+      ["Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'", 'ukraine-war'],
+      ['Iran said nearly 500 smuggled weapons have been discovered and seized by the Ministry of Intelligence in the past month.', 'iran-conflict'],
+    ] as const) {
+      expect(routed(title)).toMatchObject({ tracker: slug, decision: 'alert' });
+    }
+  });
+
+  it('domestic politics and other news stay with the country tracker', () => {
+    // Brazil's president on a meeting: brazil, not mexico (the historical rule moved it).
+    expect(routed("Brazilian President Luiz Inacio Lula da Silva said Brazil, Canada and Mexico launched a 'new framework for cooperation' following a meeting on the G20 sidelines").tracker).toBe('brazil');
+    // An attack on the president is no war: colombia, not the Colombia earthquake tracker.
+    expect(routed('Colombia starts process to extradite four suspects in attack on president to US reut.rs/4tZXAEn').tracker).toBe('colombia');
+    // A mine blast is no armed conflict: india, not india-pakistan-conflict.
+    expect(routed('Death toll from India coal mine explosion rises to 42 https://aje.news/v0wc5g').tracker).toBe('india');
+  });
+
+  it('headlineKind tells armed conflict from domestic politics', () => {
+    expect(headlineKind('Russian missiles hit Kharkiv overnight')).toBe('conflict');
+    expect(headlineKind('Escaped tiger in India captured after a search with drones and elephants')).toBe('neutral');
+    expect(headlineKind("Ukraine's parliament approves 2027 budget")).toBe('domestic');
+    expect(headlineKind('Death toll from India coal mine explosion rises to 42')).toBe('neutral');
   });
 });

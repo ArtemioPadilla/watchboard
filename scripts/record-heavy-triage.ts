@@ -40,7 +40,7 @@ import { existsSync, readFileSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Candidate, TriageLogEntry } from './hourly-types.js';
-import { PATHS } from './hourly-types.js';
+import { PATHS, urlKey } from './hourly-types.js';
 import { parseTriagePlan, isValidTrackerSlug } from './lib/triage-plan.js';
 import { isFrozen } from './lib/freezer.js';
 import { recordHeavyDecisions, heavyTriagePath } from '../src/lib/triage-log.js';
@@ -61,10 +61,8 @@ function confidenceOf(v: unknown, floor: number): number {
   return typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 1 ? v : floor;
 }
 
-/** URL key for matching plan sources to candidates: no fragment, no trailing slash. */
-export function urlKey(url: string): string {
-  return url.trim().replace(/#.*$/, '').replace(/\/+$/, '');
-}
+/** URL key for matching plan sources to candidates (shared with the queue, hourly-types.ts). */
+export { urlKey };
 
 const clip = (s: unknown, n: number): string => (typeof s === 'string' ? s : '').replace(/\s+/g, ' ').trim().slice(0, n);
 
