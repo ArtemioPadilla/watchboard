@@ -48,6 +48,7 @@ import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
 import * as S from '../src/lib/schemas.js';
 import { collectEvents, findDuplicateEventIds, lineOfEvent } from './lib/event-ids.js';
+import { strayDataFiles } from './lib/stray-data-files.js';
 import { thumbnailProblem, type ThumbnailProblem } from '../src/lib/media-utils.js';
 
 type Issue = {
@@ -131,20 +132,20 @@ function duplicateIdIssues(slug: string, dataDir: string): Issue[] {
   return out;
 }
 
-/** One issue per file in `data/events/` that is not `*.json` (`.gitkeep` is allowed). */
-export function strayEventFileIssues(slug: string, dataDir: string): Issue[] {
-  const eventsDir = path.join(dataDir, 'events');
-  if (!fs.existsSync(eventsDir)) return [];
-  return fs
-    .readdirSync(eventsDir)
-    .filter((f) => !f.endsWith('.json') && f !== '.gitkeep' && fs.statSync(path.join(eventsDir, f)).isFile())
-    .sort()
-    .map((f) => ({
-      tracker: slug,
-      file: path.relative(process.cwd(), path.join(eventsDir, f)),
-      kind: 'stray' as const,
-      message: `Not a .json file in data/events/ — the loader ignores it and it should not be committed. Fix: npx tsx scripts/fix-event-lint.ts --tracker ${slug}`,
-    }));
+/**
+ * One issue per file under the tracker's `data/` and `data-<locale>/`
+ * directories that is not `*.json` (`.gitkeep` is allowed), sub-directories
+ * included, and per symbolic link there. The rule covered `data/events/`
+ * only until three `_update_*.py` an agent left in myanmar-civil-war/data/
+ * stayed committed for three months (security audit round 3, N12).
+ */
+export function strayDataFileIssues(slug: string, trackerDir: string): Issue[] {
+  return strayDataFiles(trackerDir).map((rel) => ({
+    tracker: slug,
+    file: path.relative(process.cwd(), path.join(trackerDir, rel)),
+    kind: 'stray' as const,
+    message: `Not a .json file in the tracker's data — the loader ignores it and it should not be committed. Fix: npx tsx scripts/fix-event-lint.ts --tracker ${slug}`,
+  }));
 }
 
 /** One issue per KPI whose ID an earlier KPI of the same file already uses. */
@@ -324,7 +325,7 @@ async function main() {
       }
     }
 
-    issues.push(...strayEventFileIssues(slug, dataDir));
+    issues.push(...strayDataFileIssues(slug, path.dirname(dataDir)));
     if (!syntaxOnly) issues.push(...duplicateIdIssues(slug, dataDir));
     const thumbWarning = thumbnailWarning(slug, thumbHits);
     if (thumbWarning) warnings.push(thumbWarning);

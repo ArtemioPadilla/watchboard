@@ -25,10 +25,11 @@ concurrency:
   group: hourly-scan
   cancel-in-progress: false
 
+# Read-only by default; each job below asks for what it does (security audit
+# round 3, N5). The scan job, which runs the triage agent on raw headlines,
+# used to inherit actions: write and issues: write from here.
 permissions:
-  contents: write
-  actions: write
-  issues: write  # new_tracker approval issue (E7-04)
+  contents: read
 
 jobs:
   # Minimum interval between heavy scans, whoever triggers them. Reads
@@ -70,6 +71,10 @@ jobs:
     needs: guard
     if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
+    # contents: write for the force-push of state/hourly-scan
+    # (state-branch.ts push). It dispatches nothing and files no issue.
+    permissions:
+      contents: write
     # RSS poll (~10m) + triage (~5m), plus the decision-model prefilter
     # (install, download and load ~3-5m, then ~2-4 s per eligible candidate;
     # its own steps are capped at 12 + 8 min and fail open).
@@ -315,12 +320,17 @@ jobs:
           #
           # No --dangerously-skip-permissions (S-02): this agent reads raw feed
           # content and the job holds a token with contents: write. It needs to
-          # read four files and write one, all under /tmp, so it gets Read and
-          # Write and /tmp as a working directory, and nothing else: no shell,
-          # no web, no sub-agents. Variadic flags go first so nothing the action
-          # appends can be swallowed as another tool or directory.
+          # read four files and write one, all under /tmp, so it gets Read,
+          # /tmp as a working directory and an Edit rule for that one file
+          # ("//" = absolute path; the rule covers the Write tool), and nothing
+          # else: no shell, no web, no sub-agents. A bare Write could write
+          # anywhere on the runner: this step's GITHUB_ENV file, another
+          # action's dist/, ~/.curlrc, the candidates it is about to be judged
+          # on (security audit round 3, N6). --add-dir grants no write. Variadic
+          # flags go first so nothing the action appends can be swallowed as
+          # another tool or directory.
           claude_args: >-
-            --allowedTools "Read,Write" --add-dir /tmp
+            --allowedTools "Read,Edit(//tmp/hourly-action-plan.json)" --add-dir /tmp
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
           show_full_output: false
           prompt: |
@@ -563,6 +573,12 @@ jobs:
     if: ${{ !cancelled() && needs.scan.result == 'success' && needs.scan.outputs.has_actions == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # contents: the data push to main (hourly-push.sh). actions: the seed
+    # dispatch, and issues: the approval issue, both of the new_tracker steps.
+    permissions:
+      contents: write
+      actions: write
+      issues: write
     strategy:
       fail-fast: false
       matrix:
@@ -804,8 +820,15 @@ jobs:
           # fetches the source article, so it gets exactly that: no shell, no
           # web search, no sub-agents. The variadic --allowedTools goes first
           # so nothing the action appends can be read as another tool.
+          #
+          # Edit(<path>), never a bare Write or Edit (security audit round 3,
+          # N6): a bare one may write anywhere on the runner, outside what the
+          # confinement check sees. The rule covers the Write and Edit tools;
+          # "/x" is relative to the checkout. JSON files under this tracker's
+          # data/ only; the slug is the one "Check tracker slug" and the
+          # snapshot above validated.
           claude_args: >-
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch"
+            --allowedTools "Read,Edit(/trackers/${{ matrix.entry.tracker }}/data/**/*.json),Glob,Grep,WebFetch"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
             --json-schema '{"type":"object","properties":{"eventIds":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string","enum":["events","map-points","map-lines","kpis","meta","casualties","econ","claims","political","strike-targets","retaliation","assets","timeline"]}},"skipReason":{"type":"string"},"summaryEs":{"type":"string"}},"required":["eventIds","sections"]}'
           prompt: |
@@ -1036,8 +1059,11 @@ jobs:
           # used to be a Bash step in the prompt, is done deterministically by
           # "Mark new tracker as draft" below. Variadic flags go first so
           # nothing after them is swallowed as another tool or directory.
+          # Edit(<path>) rules instead of a bare Write/Edit (round 3, N6): the
+          # JSON files of this tracker and /tmp/should-seed.txt, nothing else
+          # on the runner.
           claude_args: >-
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch" --add-dir /tmp
+            --allowedTools "Read,Edit(/trackers/${{ matrix.entry.tracker }}/**/*.json),Edit(//tmp/should-seed.txt),Glob,Grep,WebSearch,WebFetch" --add-dir /tmp
             --max-turns 80 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
           prompt: |
             You are creating a new Watchboard tracker based on a breaking news event.
@@ -1523,6 +1549,10 @@ jobs:
     # !cancelled(): a cancelled heavy scan does not deploy half its work.
     if: ${{ !cancelled() && needs.act.result != 'skipped' }}
     runs-on: ubuntu-latest
+    # Reads the last commits and dispatches deploy.yml; pushes nothing.
+    permissions:
+      contents: read
+      actions: write
     steps:
       - name: Trigger deploy if breaking news was published
         env:
@@ -1636,6 +1666,11 @@ jobs:
     if: failure() || cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    # Sends one Telegram message and wakes self-heal.yml (a bot-dispatched run
+    # emits no workflow_run), so it needs actions: write for that dispatch.
+    permissions:
+      contents: read
+      actions: write
     steps:
       - name: Telegram failure alert
         env:

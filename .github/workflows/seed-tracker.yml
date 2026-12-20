@@ -258,8 +258,15 @@ jobs:
           # No --dangerously-skip-permissions and no shell (plan step 5): the
           # agent reads the web while the job holds a write token. The
           # variadic --allowedTools goes first.
+          # Edit(<path>), never a bare Write or Edit (security audit round 3,
+          # N6): a bare one may write anywhere on the runner (the step's
+          # GITHUB_ENV file, another action's dist/, ~/.curlrc), outside what
+          # the confinement check sees. The rule covers the Write and Edit
+          # tools; "/x" is relative to the checkout. JSON files of this
+          # tracker only; the slug is the one "Validate tracker exists" and
+          # the snapshot checked.
           claude_args: >-
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
+            --allowedTools "Read,Edit(/trackers/${{ github.event.inputs.tracker_slug }}/**/*.json),Glob,Grep,WebSearch,WebFetch"
             --max-turns 80 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
 
       - name: Confine the agent's writes

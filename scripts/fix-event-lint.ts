@@ -21,8 +21,11 @@
  *              same when their words overlap by `DIGEST_SIMILARITY`
  *              (figures folded, so an advancing day counter does not make
  *              them different) and they are at most 30 days apart.
- *   stray      a non-JSON file in `data/events/` (an editor's
- *              `2026-12-14.json.new`) → deleted. `.gitkeep` is kept.
+ *   stray      a non-JSON file anywhere under the tracker's `data/` or
+ *              `data-<locale>/` (an editor's `2026-12-14.json.new`, a
+ *              script an agent left next to the data), or a symbolic link
+ *              there → deleted. `.gitkeep` is kept
+ *              (`scripts/lib/stray-data-files.ts`).
  *
  * Edits are spliced (`scripts/lib/json-splice.ts`): the diff shows only the
  * changed tokens whatever the file's layout.
@@ -38,10 +41,11 @@
  *   deleting them changes nothing a reader sees and would only collide with
  *   the media work in flight.
  */
-import { readFileSync, writeFileSync, readdirSync, existsSync, unlinkSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync, unlinkSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { normalizeUrl } from './lib/event-lint';
+import { strayDataFiles } from './lib/stray-data-files';
 import { parseLocated, prop, removeProp, replaceValue, spliceOrStringify, type JsonNode, type TextEdit } from './lib/json-splice';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -224,15 +228,6 @@ export function planDigests(text: string, ctx: { tracker: string; file: string }
   return { text: out.text, fixes, spliced: out.spliced };
 }
 
-/** Files in `data/events/` that are not `*.json` (and not `.gitkeep`). */
-export function strayEventFiles(eventsDir: string): string[] {
-  if (!existsSync(eventsDir)) return [];
-  return readdirSync(eventsDir)
-    .filter((f) => !f.endsWith('.json') && f !== '.gitkeep')
-    .filter((f) => statSync(join(eventsDir, f)).isFile())
-    .sort();
-}
-
 export function fixAll(opts: {
   trackersDir: string;
   trackers?: string[];
@@ -245,13 +240,16 @@ export function fixAll(opts: {
   const only = opts.trackers?.length ? new Set(opts.trackers) : null;
   for (const slug of readdirSync(opts.trackersDir).sort()) {
     if (only && !only.has(slug)) continue;
-    const dataDir = join(opts.trackersDir, slug, 'data');
+    const trackerDir = join(opts.trackersDir, slug);
+    // Paths relative to the tracker here (data/…, data-es/…): the rule covers
+    // every data directory, not only data/events/.
+    for (const rel of strayDataFiles(trackerDir)) {
+      res.fixes.push({ kind: 'stray', tracker: slug, file: rel, id: rel.slice(rel.lastIndexOf('/') + 1), detail: 'not a .json file: deleted' });
+      if (opts.write) unlinkSync(join(trackerDir, rel));
+    }
+    const dataDir = join(trackerDir, 'data');
     if (!existsSync(dataDir)) continue;
     const evDir = join(dataDir, 'events');
-    for (const f of strayEventFiles(evDir)) {
-      res.fixes.push({ kind: 'stray', tracker: slug, file: `events/${f}`, id: f, detail: 'not a .json file: deleted' });
-      if (opts.write) unlinkSync(join(evDir, f));
-    }
     if (existsSync(evDir)) {
       for (const f of readdirSync(evDir).sort()) {
         const m = f.match(/^(\d{4}-\d{2}-\d{2})\.json$/);

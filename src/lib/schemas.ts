@@ -6,10 +6,27 @@ export const TierSchema = z.union([z.literal(1), z.literal(2), z.literal(3), z.l
 
 export const PoleSchema = z.enum(['western', 'middle_eastern', 'eastern', 'international']);
 
+/**
+ * Is `v` a link the site may put in an `href` or an `src`? http(s) only.
+ * The values are written by agents that read the web, and every surface
+ * renders them as links and images: a `javascript:` or `data:` address would
+ * be a script behind a "source" link (security audit round 3, N11). On
+ * 2026-12-20 none of the 62,468 `url`/`thumbnail` values in the corpus had
+ * another scheme; 225 were the empty string (171 of them sources in
+ * gaza-war's timeline), which every surface already treats as "no link", so
+ * it stays valid rather than failing those files.
+ */
+export function isHttpUrlOrEmpty(v: string): boolean {
+  return v === '' || /^https?:\/\//i.test(v);
+}
+
+/** A string that is an http(s) address (or empty: no link). */
+export const HttpUrlSchema = z.string().refine(isHttpUrlOrEmpty, { message: 'must be an http(s) URL' });
+
 export const SourceSchema = z.object({
   name: z.string(),
   tier: TierSchema,
-  url: z.string().optional(), // TODO: make required once existing data is backfilled
+  url: HttpUrlSchema.optional(), // TODO: make required once existing data is backfilled
   pole: PoleSchema.optional(),
 });
 
@@ -91,10 +108,10 @@ export const ProvenanceSchema = z.object({
 // ── Media ──
 export const MediaItemSchema = z.object({
   type: z.enum(['image', 'video', 'article']),
-  url: z.string(),
+  url: HttpUrlSchema,
   caption: z.string().optional(),
   source: z.string().optional(),
-  thumbnail: z.string().optional(),
+  thumbnail: HttpUrlSchema.optional(),
   /** sha1 of the first 64 KB of the thumbnail body when it was fetched. */
   hash: z.string().optional(),
   /** ISO timestamp of the fetch that produced `hash`/`etag`/`contentLength`. */

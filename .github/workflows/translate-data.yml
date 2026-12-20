@@ -328,12 +328,17 @@ jobs:
           allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
-          # Read and Write only: no shell, no web, no sub-agents. The agent
-          # reads chunk files and writes reply files under .translate/;
-          # anything it changes under trackers/ or i18n/ is undone before the
-          # replies are applied.
+          # Read, and writing the reply files only: no shell, no web, no
+          # sub-agents. The agent reads chunk files .translate/in-N.json and
+          # writes .translate/out-N.json. The Edit(<path>) rule covers the
+          # Write tool and nothing but those files: a bare Write could write
+          # anywhere on the runner (the step's GITHUB_ENV file, another
+          # action's dist/), where the confinement check does not look
+          # (security audit round 3, N6). The same rule in sessions 2 and 3.
+          # Anything changed under trackers/ or i18n/ is still undone before
+          # the replies are applied.
           claude_args: >-
-            --allowedTools "Read,Write"
+            --allowedTools "Read,Edit(/.translate/out-*.json)"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
           prompt: |
             You are the data translator for the Watchboard platform. Target locale: ${{ steps.resolve.outputs.locale }}.
@@ -386,7 +391,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           claude_args: >-
-            --allowedTools "Read,Write"
+            --allowedTools "Read,Edit(/.translate/out-*.json)"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
           prompt: |
             You are the data translator for the Watchboard platform. Target locale: ${{ steps.resolve.outputs.locale }}.
@@ -435,7 +440,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           claude_args: >-
-            --allowedTools "Read,Write"
+            --allowedTools "Read,Edit(/.translate/out-*.json)"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
           prompt: |
             You are the data translator for the Watchboard platform. Target locale: ${{ steps.resolve.outputs.locale }}.

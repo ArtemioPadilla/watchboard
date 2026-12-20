@@ -69,3 +69,39 @@ updates:
         update-types: [minor, patch]
     commit-message:
       prefix: "chore(deps)"
+
+  # The self-host image (security audit round 3, N8). Its runtime stage is
+  # nginx pinned by version and digest: without this entry nothing ever moved
+  # it, and `nginx:1.27-alpine` was published daily for twenty months.
+  # docker-publish.yml builds and smoke-tests the image on the PR. The build
+  # stage follows the Node major the workflows use, so majors are left to a
+  # person.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:41"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 2
+    ignore:
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
+    commit-message:
+      prefix: "chore(deps)"
+
+  # Kokoro narration for the video formats (requirements-tts.txt, installed
+  # by video-formats.yml). One group: the set is tested together.
+  - package-ecosystem: pip
+    directory: /video/src/formats
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:47"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 2
+    groups:
+      tts:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(deps)"

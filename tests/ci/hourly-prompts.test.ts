@@ -57,14 +57,16 @@ describe('hourly agent permissions (S-02)', () => {
     expect(actArgs).not.toMatch(/permission-mode/);
   });
 
-  it('triage may only read and write files, under /tmp', () => {
-    expect(allowedTools(triageArgs)).toEqual(['Read', 'Write']);
+  it('triage may only read files and write its plan, under /tmp', () => {
+    // An Edit(path) rule, not a bare Write: that one reaches the whole runner (round 3, N6).
+    expect(allowedTools(triageArgs)).toEqual(['Read', 'Edit(//tmp/hourly-action-plan.json)']);
+    expect(triagePrompt).toContain('write /tmp/hourly-action-plan.json');
     expect(triageArgs).toMatch(/--add-dir \/tmp\b/);
   });
 
   it('act may edit files and fetch the source, but has no shell and no web search', () => {
     const tools = allowedTools(actArgs);
-    expect(tools).toEqual(['Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebFetch']);
+    expect(tools).toEqual(['Read', 'Edit(/trackers/${{ matrix.entry.tracker }}/data/**/*.json)', 'Glob', 'Grep', 'WebFetch']);
     for (const banned of ['Bash', 'WebSearch', 'Task', 'Agent']) expect(tools).not.toContain(banned);
   });
 

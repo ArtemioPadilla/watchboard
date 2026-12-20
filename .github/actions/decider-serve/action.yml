@@ -47,16 +47,27 @@ runs:
 
     # CPU-only torch: the default wheel pulls ~5 GB of CUDA libraries the
     # runner cannot use. Measured: 1.1 GB, ~25 s.
+    #
+    # Pinned (security audit round 3, N10): `pip install torch torchvision`
+    # took whatever the index served that day, in a job that holds a write
+    # token. These are the versions that command resolved to for Python 3.12
+    # on linux x86_64 on 2026-12-20 (`pip install --dry-run --report`), so the
+    # pin changes nothing today. To move them, resolve the pair the same way
+    # (torchvision names the torch it needs) and check decider-shadow.yml
+    # still answers. Versions only: hash-checking mode would need a hash for
+    # every transitive dependency of strands-decider too.
     - name: Install strands-decider (CPU)
       shell: bash
       env:
         STRANDS_DECIDER_VERSION: ${{ inputs.version }}
+        TORCH_VERSION: '2.16.0+cpu'
+        TORCHVISION_VERSION: '0.29.2+cpu'
         # No wheel cache: it would keep a second 1.1 GB copy of torch on a
         # disk that has to hold 9.6 GB of weights.
         PIP_NO_CACHE_DIR: '1'
       run: |
         python -m venv "$HOME/.decider"
-        "$HOME/.decider/bin/pip" install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision
+        "$HOME/.decider/bin/pip" install -q --index-url https://download.pytorch.org/whl/cpu "torch==${TORCH_VERSION}" "torchvision==${TORCHVISION_VERSION}"
         "$HOME/.decider/bin/pip" install -q "strands-decider==${STRANDS_DECIDER_VERSION}"
 
     # bf16 on CPU: in fp32 the E2B model does not fit in the runner's 16 GB.

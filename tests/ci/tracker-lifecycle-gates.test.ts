@@ -291,14 +291,20 @@ describe('hourly-scan.yml new_tracker branch', () => {
     const args = create.match(/claude_args: >-\n([\s\S]*?)\n\s+prompt: \|/)?.[1] ?? '';
     expect(args).not.toContain('--dangerously-skip-permissions');
     // Variadic flags first, so nothing after them is read as another tool.
-    expect(args.trim()).toMatch(/^--allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch" --add-dir \/tmp\n/);
+    expect(args.trim().split('\n')[0]).toBe(
+      '--allowedTools "Read,Edit(/trackers/${{ matrix.entry.tracker }}/**/*.json),Edit(//tmp/should-seed.txt),Glob,Grep,WebSearch,WebFetch" --add-dir /tmp',
+    );
     expect(args).not.toMatch(/Bash/);
     expect(args).toContain("--model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}");
     expect(create).toContain('Do not start sub-agents (Task/Agent) or background tasks');
     expect(create).not.toContain('Run: npx tsx');
   });
 
-  it('grants issues: write to the workflow token', () => {
-    expect(src).toMatch(/^permissions:\n(?: {2}.+\n)*? {2}issues: write/m);
+  // Per job since security audit round 3 (N5): the workflow default is
+  // read-only, and the act job, which files the approval issue, asks for it.
+  it('grants issues: write to the act job, not to the whole workflow', () => {
+    expect(src).toMatch(/^permissions:\n {2}contents: read\n\n/m);
+    const act = src.slice(src.indexOf('\n  act:\n'), src.indexOf('\n  trigger-deploy:\n'));
+    expect(act).toMatch(/\n {4}permissions:\n(?: {6}.+\n)*? {6}issues: write/);
   });
 });

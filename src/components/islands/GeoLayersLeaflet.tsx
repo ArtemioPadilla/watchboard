@@ -6,6 +6,7 @@ import type { GdacsFile } from '../../../scripts/lib/gdacs';
 import type { GeoLayer } from '../../lib/geo-layer-schema';
 import { staticLayerMeta } from '../../lib/geo-layer-schema';
 import { radioIconSvgFor } from '../../lib/radio-icons';
+import { textElement } from '../../lib/text-element';
 
 interface Props {
   frontline?: Frontline | null;
@@ -36,7 +37,7 @@ export default function GeoLayersLeaflet({ frontline, gdacs, statics = [], onSel
             key={`fl-${frontline?.id}`}
             data={frontlineFc as any}
             style={(f: any) => ({ color: f?.properties?.stroke, weight: 1, fillColor: f?.properties?.fill, fillOpacity: Math.min(0.5, (f?.properties?.fillOpacity ?? 0.3) + 0.1) })}
-            onEachFeature={(f: any, layer: any) => layer.bindTooltip(`${f.properties.label} · DeepStateMAP ${frontline?.datetime ?? ''}`, { className: 'dark-tooltip', sticky: true })}
+            onEachFeature={(f: any, layer: any) => layer.bindTooltip(textElement(`${f.properties.label} · DeepStateMAP ${frontline?.datetime ?? ''}`), { className: 'dark-tooltip', sticky: true })}
           />
         </Pane>
       )}
@@ -55,7 +56,9 @@ export default function GeoLayersLeaflet({ frontline, gdacs, statics = [], onSel
                 : L.circleMarker(latlng, { pane: `static-${id}`, radius: 4, color: '#000', weight: 1, fillColor: color, fillOpacity: 0.9 })}
               onEachFeature={(f: any, l: any) => {
                 const n = f?.properties?.name;
-                if (n) l.bindTooltip(String(n), { className: 'dark-tooltip', sticky: true });
+                // As text: Leaflet renders a string as HTML, and these names are
+                // from datasets anyone can edit (src/lib/text-element.ts).
+                if (n) l.bindTooltip(textElement(String(n)), { className: 'dark-tooltip', sticky: true });
                 if ((id === 'radio-stations' || id === 'radio-towers') && onSelectRadioFeature) {
                   l.on('click', () => onSelectRadioFeature(f.properties));
                 }

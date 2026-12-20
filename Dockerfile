@@ -30,7 +30,13 @@ RUN npm run build \
  && test -f dist/api/v1/trackers.json \
  && du -sh dist
 
-FROM nginx:1.27-alpine AS runtime
+# Pinned by digest (security audit round 3, N8): the tag used to be
+# 1.27-alpine, last built in April 2025 and published daily for twenty months
+# with whatever was fixed in nginx and Alpine since. This is nginx's stable
+# branch (the `stable-alpine` tag on 2026-12-20); the digest is the multi-arch
+# index, so amd64 and arm64 both resolve. Dependabot's `docker` ecosystem
+# (.github/dependabot.yml) moves the version and the digest together.
+FROM nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce AS runtime
 LABEL org.opencontainers.image.title="Watchboard" \
       org.opencontainers.image.description="Multi-topic intelligence dashboards: 100+ AI-curated trackers with maps and a 3D globe" \
       org.opencontainers.image.source="https://github.com/ArtemioPadilla/watchboard" \
