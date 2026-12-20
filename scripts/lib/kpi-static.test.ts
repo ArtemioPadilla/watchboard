@@ -71,10 +71,15 @@ describe('classifyKpi', () => {
   });
 
   it('reports dated events, dated snapshots, records and ended statuses without marking them', () => {
-    expect(rule('Killed in Omid Center Airstrike (Mar 16, 2026)')).toBe('borderline:dated-event');
+    expect(rule('Killed in Omid Center Airstrike (Dec 10, 2026)')).toBe('borderline:dated-event');
     expect(rule('Afghan Returnees (UNDP-UNHCR, Jul 2026)')).toBe('borderline:dated-snapshot');
     expect(rule('Human Deep Space Distance Record')).toBe('borderline:record');
     expect(rule('Accords status', 'Signed Jun 27')).toBe('borderline:ended-status');
+  });
+
+  it('marks a KPI dated with one event once that day is 30 days behind', () => {
+    expect(rule('Killed in Omid Center Airstrike (Mar 16, 2026)')).toBe('static:dated-event');
+    expect(rule('Killed in Omid Center Airstrike (Dec 10, 2026)')).toBe('borderline:dated-event');
   });
 
   it('never touches a KPI already marked', () => {
