@@ -345,10 +345,44 @@ export function emptyCadence(now: Date): CadenceFile {
 }
 
 /**
- * Updates `consecutiveQuietRuns` of the visited trackers (the rule the
- * inline step had: sections other than meta with status "updated", more than
- * the policy's quietThreshold, reset it; otherwise +1) and moves every
+ * Events another pipeline filed for a tracker: one ISO time per breaking
+ * digest (the heavy scan's act job, local-hourly) that recorded events.
+ * Pure; reads a parsed digests.json.
+ */
+export function otherPipelineEventTimes(digests: unknown): string[] {
+  if (!Array.isArray(digests)) return [];
+  const out: string[] = [];
+  for (const d of digests as Array<Record<string, unknown>>) {
+    if (!d || typeof d !== 'object') continue;
+    const prov = (d.provenance ?? {}) as { pipeline?: unknown; generatedAt?: unknown };
+    const breaking = d.source === 'breaking' || prov.pipeline === 'hourly-scan' || prov.pipeline === 'local-hourly';
+    if (!breaking) continue;
+    const ids = Array.isArray(d.eventIds) ? d.eventIds.length : 0;
+    const sections = Array.isArray(d.sectionsUpdated) ? (d.sectionsUpdated as unknown[]) : [];
+    if (ids === 0 && !sections.includes('events')) continue;
+    const at = typeof prov.generatedAt === 'string' && !Number.isNaN(Date.parse(prov.generatedAt))
+      ? prov.generatedAt
+      : typeof d.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.date) ? `${d.date}T12:00:00.000Z` : null;
+    if (at) out.push(new Date(at).toISOString());
+  }
+  return out;
+}
+
+/** How far back an unvisited tracker's events from other pipelines count each night (one cadence pass a day). */
+export const OTHER_EVENTS_UNVISITED_HOURS = 24;
+
+/**
+ * Updates `consecutiveQuietRuns` of the visited trackers and moves every
  * tracker's cadence step. Returns the files' new contents; writes nothing.
+ *
+ * A visit is quiet only when the nightly changed no section beyond meta
+ * (more than the policy's quietThreshold) AND no other pipeline filed an
+ * event for the tracker since its previous nightly run (`otherEvents`,
+ * `previousNightly`). Until 2026-12-20 the heavy scan filing the news first
+ * made the nightly's visit look quiet: iran-conflict went to 7 days with 13
+ * breaking updates in 14 days, taiwan-conflict and nato-airspace-incursions
+ * to 30 (round-3 data audit #2). An unvisited tracker that got such events in
+ * the last OTHER_EVENTS_UNVISITED_HOURS moves one step down.
  */
 export function cadencePass(input: {
   trackers: readonly LoadedTracker[];
@@ -358,8 +392,17 @@ export function cadencePass(input: {
   decision: PulseDecision | null;
   cadence: CadenceFile | null;
   now: Date;
+  /** slug → times of events other pipelines filed (otherPipelineEventTimes). */
+  otherEvents?: ReadonlyMap<string, readonly string[]>;
+  /** slug → the tracker's nightly run before tonight's. Unknown: now − its interval. */
+  previousNightly?: ReadonlyMap<string, string>;
 }): { cadence: CadenceFile; logs: Map<string, Record<string, unknown>>; lines: string[] } {
   const { now } = input;
+  const othersSince = (slug: string, since: number): number =>
+    (input.otherEvents?.get(slug) ?? []).filter((t) => {
+      const ms = Date.parse(t);
+      return ms > since && ms <= now.getTime();
+    }).length;
   const cad: CadenceFile = input.cadence?.version === 1 ? structuredClone(input.cadence) : emptyCadence(now);
   // A manual run's decision only feeds prompts: it moves no cadence (a thaw
   // or catch-up dispatched several times a day must not shrink several steps).
@@ -374,8 +417,19 @@ export function cadencePass(input: {
     const esc = escalationOf(t);
     const log = input.logs.get(t.slug);
     const quietBefore = typeof log?.consecutiveQuietRuns === 'number' ? (log.consecutiveQuietRuns as number) : (t.quietRuns ?? 0);
+    const prevStep = esc ? currentStep(esc, cad.trackers[t.slug], quietBefore) : 0;
+    const visited = input.visited.has(t.slug);
+    // Events other pipelines filed: since the previous nightly run for a
+    // visit, in the last day for a tracker not visited tonight.
+    const prevNightly = Date.parse(input.previousNightly?.get(t.slug) ?? '');
+    const intervalDays = esc ? esc[prevStep] : (t.ai?.updateIntervalDays ?? 1);
+    const since = visited
+      ? (Number.isNaN(prevNightly) ? now.getTime() - intervalDays * 86_400_000 : prevNightly)
+      : now.getTime() - OTHER_EVENTS_UNVISITED_HOURS * 3_600_000;
+    const others = othersSince(t.slug, since);
     let productive: boolean | undefined;
-    if (input.visited.has(t.slug) && log) {
+    let ownNews = false;
+    if (visited && log) {
       const threshold = t.ai?.updatePolicy?.quietThreshold ?? 0;
       const sections = (log.sections ?? {}) as Record<string, unknown>;
       const updated = Object.entries(sections).filter(([k, v]) => {
@@ -383,14 +437,21 @@ export function cadencePass(input: {
         const status = typeof v === 'string' ? v : (v as { status?: string } | null)?.status;
         return status === 'updated';
       }).length;
-      productive = updated > threshold;
+      ownNews = updated > threshold;
+      productive = ownNews || others > 0;
       const next = { ...log, consecutiveQuietRuns: productive ? 0 : quietBefore + 1 };
       outLogs.set(t.slug, next);
-      lines.push(`${t.slug}: updatedSections=${updated}, quietRuns=${next.consecutiveQuietRuns}`);
+      lines.push(`${t.slug}: updatedSections=${updated}, eventsFromOtherPipelines=${others}, quietRuns=${next.consecutiveQuietRuns}`);
     }
     if (!esc || t.status !== 'active' || t.frozen) continue;
-    const prev = currentStep(esc, cad.trackers[t.slug], quietBefore);
-    const res = nextStep(prev, esc, { visited: input.visited.has(t.slug), productive, pulse: action.get(t.slug) ?? null });
+    const prev = prevStep;
+    const pulseAction = action.get(t.slug) ?? null;
+    let res = nextStep(prev, esc, { visited, productive, pulse: pulseAction });
+    if (visited && productive && !ownNews) {
+      res = { step: 0, reason: `the nightly found nothing new, but other pipelines filed ${others} event update(s) since its previous run` };
+    } else if (!visited && others > 0 && res.step >= prev) {
+      res = { step: Math.max(prev - 1, 0), reason: `${others} event update(s) filed by other pipelines in the last ${OTHER_EVENTS_UNVISITED_HOURS} h` };
+    }
     const entry = cad.trackers[t.slug];
     const changed = res.step !== prev || !entry;
     const reason = res.reason
@@ -446,7 +507,17 @@ export function cmdCadence(argv: string[], root: string = ROOT): void {
   }
   const statePath = join(root, arg(argv, '--state') ?? CADENCE_FILE);
   const auditPath = join(root, arg(argv, '--audit') ?? PULSE_AUDIT_FILE);
-  const res = cadencePass({ trackers, logs, visited, decision, cadence: readJson<CadenceFile>(statePath), now });
+  // Events the heavy scan (and local-hourly) filed, from each tracker's
+  // breaking digests; the previous nightly from the metrics run files (this
+  // run's own file is written after this step).
+  const otherEvents = new Map<string, string[]>();
+  for (const t of trackers) {
+    if (t.status !== 'active') continue;
+    const times = otherPipelineEventTimes(readJson<unknown>(join(root, 'trackers', t.slug, 'data', 'digests.json')));
+    if (times.length) otherEvents.set(t.slug, times);
+  }
+  const previousNightly = nightlyRunsBySlug(join(root, 'public', '_metrics', 'runs'));
+  const res = cadencePass({ trackers, logs, visited, decision, cadence: readJson<CadenceFile>(statePath), now, otherEvents, previousNightly });
   for (const [slug, l] of res.logs) writeFileSync(join(root, 'trackers', slug, 'data', 'update-log.json'), JSON.stringify(l, null, 2) + '\n');
   mkdirSync(dirname(statePath), { recursive: true });
   writeFileSync(statePath, JSON.stringify(res.cadence, null, 2) + '\n');

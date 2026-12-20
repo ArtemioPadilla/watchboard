@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { alertText, appendAudit, cadencePass, capFrom, cmdCadence, loadTrackers, promptContext, recentPulls, type LoadedTracker } from './pulse-node';
+import { alertText, appendAudit, cadencePass, capFrom, cmdCadence, loadTrackers, otherPipelineEventTimes, promptContext, recentPulls, type LoadedTracker } from './pulse-node';
 import { PULSE_COOLDOWN_DAYS, PULSE_MAX_PER_NIGHT_DEFAULT, daysSince, type CadenceFile, type PulseDecision } from './pulse';
 
 const NOW = new Date('2026-12-18T15:00:00Z');
@@ -82,6 +82,68 @@ describe('cadence pass (nightly finalize)', () => {
     const res = cadencePass({ trackers: TRACKERS, logs: new Map(), visited: new Set(), decision: decision([{ slug: 'israel', action: 'shrink', score: 5 }]), cadence: prev, now: NOW });
     expect(res.cadence.trackers.israel).toMatchObject({ step: 0, intervalDays: 30, since: '2026-12-17T15:00:00Z' });
     expect(res.cadence.changes).toHaveLength(1); // nothing new: already at the floor
+  });
+});
+
+describe('cadence: news filed by other pipelines is not a quiet run (round-3 data audit #2)', () => {
+  const quietLog = (q: number) => ({ lastRun: NOW.toISOString(), consecutiveQuietRuns: q, sections: { meta: { status: 'updated' } } });
+  const iran: LoadedTracker = { slug: 'iran-conflict', status: 'active', ai: policy(1, 1, 3, 7, 14, 30), quietRuns: 3 };
+  const taiwan: LoadedTracker = { slug: 'taiwan-conflict', status: 'active', ai: policy(1, 3, 7, 14, 30, 60), quietRuns: 4 };
+  const quiet: LoadedTracker = { slug: 'peru', status: 'active', ai: policy(7, 14, 30, 60), quietRuns: 1 };
+
+  it('a visit that found nothing while the heavy scan filed events resets the tracker to its floor', () => {
+    const res = cadencePass({
+      trackers: [iran, quiet],
+      logs: new Map([['iran-conflict', quietLog(3)], ['peru', quietLog(1)]]),
+      visited: new Set(['iran-conflict', 'peru']),
+      decision: null,
+      cadence: null,
+      now: NOW,
+      otherEvents: new Map([['iran-conflict', ['2026-12-17T03:07:00Z', '2026-12-18T12:28:00Z', '2026-12-10T00:00:00Z']]]),
+      previousNightly: new Map([['iran-conflict', '2026-12-16T14:10:00Z'], ['peru', '2026-11-18T14:10:00Z']]),
+    });
+    expect(res.logs.get('iran-conflict')!.consecutiveQuietRuns).toBe(0);
+    expect(res.cadence.trackers['iran-conflict']).toMatchObject({ step: 0, intervalDays: 1 });
+    expect(res.cadence.trackers['iran-conflict'].reason).toMatch(/other pipelines filed 2 event update/);
+    // Nightly found nothing and nobody else filed anything: still a quiet run.
+    expect(res.logs.get('peru')!.consecutiveQuietRuns).toBe(2);
+    expect(res.cadence.trackers.peru).toMatchObject({ step: 2, intervalDays: 30 });
+  });
+
+  it('without a known previous nightly, the window is the interval the tracker was on', () => {
+    const res = cadencePass({
+      trackers: [iran], logs: new Map([['iran-conflict', quietLog(3)]]), visited: new Set(['iran-conflict']),
+      decision: null, cadence: null, now: NOW,
+      otherEvents: new Map([['iran-conflict', ['2026-12-05T00:00:00Z']]]), // 13 days ago, interval 7 d
+    });
+    expect(res.logs.get('iran-conflict')!.consecutiveQuietRuns).toBe(4);
+    expect(res.cadence.trackers['iran-conflict']).toMatchObject({ step: 4, intervalDays: 14 });
+  });
+
+  it('an unvisited tracker with events filed in the last day moves one step down, once', () => {
+    const res = cadencePass({
+      trackers: [taiwan], logs: new Map(), visited: new Set(), decision: decision([{ slug: 'taiwan-conflict', action: 'shrink', score: 5 }]),
+      cadence: null, now: NOW,
+      otherEvents: new Map([['taiwan-conflict', ['2026-12-18T05:00:00Z']]]),
+    });
+    expect(res.cadence.trackers['taiwan-conflict']).toMatchObject({ step: 3, intervalDays: 14 });
+    const calm = cadencePass({
+      trackers: [taiwan], logs: new Map(), visited: new Set(), decision: null, cadence: null, now: NOW,
+      otherEvents: new Map([['taiwan-conflict', ['2026-12-18T05:00:00Z']]]),
+    });
+    expect(calm.cadence.trackers['taiwan-conflict']).toMatchObject({ step: 3 });
+    expect(calm.cadence.trackers['taiwan-conflict'].reason).toMatch(/filed by other pipelines in the last 24 h/);
+  });
+
+  it('reads breaking digests that recorded events, not nightly or hollow ones', () => {
+    expect(otherPipelineEventTimes([
+      { date: '2026-12-18', source: 'breaking', eventIds: ['a'], provenance: { pipeline: 'hourly-scan', generatedAt: '2026-12-18T03:07:14.130Z' } },
+      { date: '2026-12-17', source: 'breaking', sectionsUpdated: ['events', 'meta'] },
+      { date: '2026-12-17', source: 'breaking', sectionsUpdated: ['meta'] },
+      { date: '2026-12-16', sectionsUpdated: ['events'], provenance: { pipeline: 'nightly' } },
+      { date: '2026-12-15', eventIds: ['b'], provenance: { pipeline: 'local-hourly', generatedAt: 'nope' } },
+    ])).toEqual(['2026-12-18T03:07:14.130Z', '2026-12-17T12:00:00.000Z', '2026-12-15T12:00:00.000Z']);
+    expect(otherPipelineEventTimes(null)).toEqual([]);
   });
 });
 
