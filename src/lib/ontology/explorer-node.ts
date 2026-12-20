@@ -7,17 +7,15 @@
  * eras first, then the daily partitions, a year-less `year` completed from
  * the file name), so every event link points at a page the build creates.
  *
- * Current roles (dated statements, plan phase 6): when
- * src/lib/ontology/statements.ts exists and exports
- * `currentRoles(entityId: string, asOf: string)` returning
- * `Array<{ role: string; of?: string; since?: string; sourceUrl?: string }>`,
- * each entity node carries them and the explorer shows "Current role".
- * Without that module (or on any error from it) nothing is shown.
+ * Current roles (dated statements, plan phase 6): the offices
+ * statements-node.ts `currentRolesById` finds in force for a person (head of
+ * state or government, with the statement's first source). An entity with
+ * none, or any error reading the statements, shows nothing.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { resolveEventDate } from '../timeline-utils';
+import { currentRolesById } from './statements-node';
 import { TRACKER_NAMES_ES } from '../tracker-names-es';
 import type { ArcEvent } from './arcs';
 import { EVENT_TYPES, resolveTypeId } from './event-types';
@@ -102,24 +100,11 @@ export function readExplorerEvents(trackerDir: string, slug: string): Map<string
   return out;
 }
 
-type RolesFn = (entityId: string, asOf: string) => unknown;
-
-/** The dated-statements provider, when the module exists; never throws. */
-export async function loadRolesProvider(root: string): Promise<((id: string) => CurrentRole[]) | undefined> {
-  const file = join(root, 'src', 'lib', 'ontology', 'statements.ts');
-  if (!existsSync(file)) return undefined;
+/** The dated-statements provider (statements-node.ts); undefined when the statements cannot be read. Never throws. */
+export async function loadRolesProvider(root: string, asOf: string = new Date().toISOString().slice(0, 10)): Promise<((id: string) => CurrentRole[]) | undefined> {
   try {
-    const mod = (await import(pathToFileURL(file).href)) as { currentRoles?: RolesFn };
-    if (typeof mod.currentRoles !== 'function') return undefined;
-    const fn = mod.currentRoles;
-    const asOf = new Date().toISOString().slice(0, 10);
-    return (id) => {
-      try {
-        return sanitizeRoles(fn(id, asOf));
-      } catch {
-        return [];
-      }
-    };
+    const byId = currentRolesById(root, asOf);
+    return (id) => sanitizeRoles(byId.get(id) ?? []);
   } catch {
     return undefined;
   }
@@ -158,7 +143,7 @@ export async function buildExplorerFromDisk(root: string, input: GraphInput, gra
   }));
   const arcs = toExplorerArcs(explorerArcs(arcEvents, graph.relations, asOf), (t, id) => !!events.get(`${t}/${id}`)?.date);
   const entityPages = new Set(getEntityPages(root, now).keys());
-  const roles = await loadRolesProvider(root);
+  const roles = await loadRolesProvider(root, asOf);
   return buildExplorer({
     input,
     graph,

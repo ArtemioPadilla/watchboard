@@ -191,3 +191,36 @@ export function politicalNotes(slug: string, locale: string, root: string = proc
   }
   return out;
 }
+
+/** English labels of the offices the explorer shows as "Current role". */
+const ROLE_LABELS: Partial<Record<StatementProperty, string>> = {
+  headOfState: 'Head of state',
+  headOfGovernment: 'Head of government',
+};
+
+/**
+ * Offices each catalogued person holds on `asOf`, by Wikidata id: the
+ * head-of-state and head-of-government statements whose period is in force
+ * and whose value names the person by QID. For the graph explorer's
+ * "Current role" (src/lib/ontology/explorer-node.ts); a person the
+ * statements do not name has no entry.
+ */
+export function currentRolesById(
+  root: string = process.cwd(),
+  asOf: string = new Date().toISOString().slice(0, 10),
+): Map<string, Array<{ role: string; of: string; since: string; sourceUrl?: string }>> {
+  const idx = loadStatementIndex(root);
+  const out = new Map<string, Array<{ role: string; of: string; since: string; sourceUrl?: string }>>();
+  for (const sp of idx.reduced.values()) {
+    const role = ROLE_LABELS[sp.property];
+    if (!role) continue;
+    const p = currentPeriod(sp, asOf);
+    if (!p || p.value.type !== 'item' || !p.value.id) continue;
+    const list = out.get(p.value.id) ?? [];
+    const url = p.sources.find((s) => typeof s.url === 'string' && s.url)?.url;
+    list.push({ role, of: idx.subjectLabel(sp.subject), since: p.validFrom, ...(url ? { sourceUrl: url } : {}) });
+    out.set(p.value.id, list);
+  }
+  return out;
+}
+
