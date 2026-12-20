@@ -11,13 +11,14 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { FIELD_SPECS, parsePorcelainZ, pendingFiles, readHashes, sha256 as sha256Bytes, specKeyFor } from '../lib/translation-run.js';
+import { currentTranslationHash, FIELD_SPECS, parsePorcelainZ, pendingFiles, readHashes, specKeyFor, translatableSourceFiles } from '../lib/translation-run.js';
 import {
   buildStringTable,
   checkResponse,
   harvestCurrent,
   materialise,
   MEMORY_DIR,
+  resyncedLocaleText,
   memoryPath,
   rankTrackers,
   readMemory,
@@ -119,6 +120,8 @@ export interface ApplyReport {
   trackers: number;
   /** Digests written as a newest-first prefix. */
   partialDigests: number;
+  /** Of `written`: current translations whose non-translatable fields were brought up to today's English. */
+  resynced: number;
   /** Changes the model made under trackers/ or i18n/, undone. */
   undone: string[];
   /** Per chunk: why its reply could not be read, if it could not. */
@@ -169,6 +172,7 @@ export function applyRun(opts: {
     written: [],
     trackers: 0,
     partialDigests: 0,
+    resynced: 0,
     undone,
     unreadable: opts.unreadable ?? [],
     frontAlerts: [],
@@ -221,7 +225,7 @@ export function applyRun(opts: {
       // Already published and recorded for this very English: nothing to do.
       // (A digests prefix stays pending until it is complete; without this
       // every run would re-stamp every tracker's hash file.)
-      if (existsSync(target) && readFileSync(target, 'utf8') === res.text && readHashes(tdir).locales[locale]?.hashes[rel] === sha256Bytes(enBytes)) {
+      if (existsSync(target) && readFileSync(target, 'utf8') === res.text && readHashes(tdir).locales[locale]?.hashes[rel] === currentTranslationHash(tdir, locale, rel)) {
         continue;
       }
       mkdirSync(dirname(target), { recursive: true });
@@ -229,6 +233,32 @@ export function applyRun(opts: {
       report.written.push(`trackers/${slug}/data-${locale}/${rel}`);
       trackers.add(slug);
       if (res.entries !== undefined) report.partialDigests++;
+    }
+  }
+  // Files whose text is still current but whose values, dates or tiers moved
+  // in the English: rewritten from the translation itself, no memory needed.
+  // The site already splices today's values in at build time; this keeps the
+  // files on disk (read by the Telegram, video and newsletter scripts) right.
+  for (const slug of state.slugs) {
+    const tdir = join(root, 'trackers', slug);
+    const pending = new Set(pendingFiles(tdir, locale));
+    for (const rel of translatableSourceFiles(join(tdir, 'data'))) {
+      if (pending.has(rel)) continue;
+      const target = join(tdir, `data-${locale}`, rel);
+      const relPath = `trackers/${slug}/data-${locale}/${rel}`;
+      if (!existsSync(target) || report.written.includes(relPath)) continue;
+      const current = readFileSync(target, 'utf8');
+      let text: string | null;
+      try {
+        text = resyncedLocaleText(rel, readFileSync(join(tdir, 'data', rel), 'utf8'), JSON.parse(current));
+      } catch {
+        continue;
+      }
+      if (text === null || text === current) continue;
+      writeFileSync(target, text);
+      report.written.push(relPath);
+      report.resynced++;
+      trackers.add(slug);
     }
   }
   report.trackers = trackers.size;

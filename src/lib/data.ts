@@ -31,7 +31,7 @@ import {
 import type { Locale } from '../i18n/translations';
 import { aggregateTrackerData } from './geo-utils';
 import { loadAllTrackers } from './tracker-registry';
-import { isLocaleFileServable, recordedSourceHash, unwrapModule } from './locale-data';
+import { recordedTranslationHash, servedLocaleData, unwrapModule } from './locale-data';
 import { mergeFallbacks, type EnglishFallback, type FileSection } from './fallback-lang';
 import { deriveKpis, deriveMeta, inheritDayCounters } from './day-count';
 
@@ -71,12 +71,13 @@ const translationHashModules = import.meta.glob<{ default: unknown }>(
 // es/pt pages (and the homepage's Spanish headline) froze in April 2026 while
 // the English moved on. Then the gate was per tracker, keyed on meta, and the
 // English meta moves daily: es and pt served English everywhere. Now each file
-// is judged on its own — served while the English bytes it was translated from
-// are the English bytes on disk; the rule lives in locale-data.ts.
+// is judged on its own — served while the English text it was translated from
+// is the English text on disk, with today's values spliced in; the rule lives
+// in locale-data.ts.
 const englishHashCache = new Map<string, string>();
 
 /**
- * sha256 of the English file's bytes, the definition translation-run.ts records.
+ * sha256 of the English file's bytes, what a version-2 translation-hashes.json records.
  * Read from disk because the glob yields parsed JSON. Only called for a file
  * the glob loaded, so a miss means the build runs from somewhere other than
  * the repository root, and every translation would silently fall back to
@@ -98,29 +99,32 @@ function englishSourceHash(slug: string, rel: string): string {
   return hash;
 }
 
-const servableCache = new Map<string, boolean>();
+const servedCache = new Map<string, { data: unknown }>();
 
 /**
- * The translated `rel` (relative to data-{locale}/) when it may replace the
- * English file, else undefined. Cached: dashboards, cards, the API and
- * aggregates all load the same tracker × locale.
+ * What replaces the English `rel` (relative to data/) on a locale page — the
+ * English file with the translation's strings spliced in (version-3 hashes)
+ * or the translated file itself (version 2) — else undefined. Cached:
+ * dashboards, cards, the API and aggregates all load the same tracker × locale.
  */
 function servableLocaleFile(slug: string, locale: Locale, rel: string, enData: unknown): unknown {
   const localeMod = rel.startsWith('events/')
     ? localeEventModules[`../../trackers/${slug}/data-${locale}/${rel}`]
     : localeDataModules[`../../trackers/${slug}/data-${locale}/${rel}`];
   if (!localeMod) return undefined;
-  const localeData = unwrapModule(localeMod);
   const cacheKey = `${slug}:${locale}:${rel}`;
-  let servable = servableCache.get(cacheKey);
-  if (servable === undefined) {
+  let served = servedCache.get(cacheKey);
+  if (served === undefined) {
     const hashes = unwrapModule(translationHashModules[`../../trackers/${slug}/translation-hashes.json`]);
-    const recordedHash = recordedSourceHash(hashes, locale, rel);
-    servable = recordedHash !== null && enData !== undefined && enData !== null &&
-      isLocaleFileServable({ rel, recordedHash, englishHash: englishSourceHash(slug, rel), enData, localeData });
-    servableCache.set(cacheKey, servable);
+    const recorded = recordedTranslationHash(hashes, locale, rel);
+    served = {
+      data: recorded === null || enData === undefined || enData === null
+        ? undefined
+        : servedLocaleData({ rel, recorded, englishBytesHash: () => englishSourceHash(slug, rel), enData, localeData: unwrapModule(localeMod) }),
+    };
+    servedCache.set(cacheKey, served);
   }
-  return servable ? localeData : undefined;
+  return served.data;
 }
 
 // ── Helper: get a data file for a specific tracker, with locale fallback ──

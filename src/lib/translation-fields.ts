@@ -84,3 +84,28 @@ export const PHASE1_FILES = ['meta.json', 'kpis.json'];
 
 /** All translatable file patterns */
 export const ALL_FILES = Object.keys(TRANSLATABLE_FIELDS);
+
+/**
+ * Every file a locale directory may hold, with its translatable fields:
+ * TRANSLATABLE_FIELDS plus `digests.json`, which the locale pages read and
+ * only trust while it reaches the newest English digest. A spec in
+ * TRANSLATABLE_FIELDS, if one is added for digests, wins. Shared by the
+ * translation pipeline (scripts/lib/translation-run.ts) and the site's
+ * serving rule (src/lib/locale-data.ts), so both agree on what is text.
+ */
+export const LOCALE_FIELD_SPECS: Record<string, FieldSpec[]> = {
+  'digests.json': [{ path: '[].title' }, { path: '[].summary' }],
+  ...TRANSLATABLE_FIELDS,
+};
+
+/** `meta.json` → `meta.json`, `events/2026-01-01.json` → `events/*.json`, else undefined. */
+export function localeSpecKey(rel: string): string | undefined {
+  if (/^events\/[^/]+\.json$/.test(rel)) return 'events/*.json';
+  return Object.prototype.hasOwnProperty.call(LOCALE_FIELD_SPECS, rel) ? rel : undefined;
+}
+
+/** The translatable field patterns of a file relative to `data/`, or undefined when it has none. */
+export function translatablePatterns(rel: string): string[] | undefined {
+  const key = localeSpecKey(rel);
+  return key ? LOCALE_FIELD_SPECS[key].map((f) => f.path) : undefined;
+}

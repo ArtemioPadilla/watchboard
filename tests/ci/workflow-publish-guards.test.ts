@@ -388,7 +388,7 @@ describe('workflows that can stop without anyone noticing', () => {
     const src = wf('kpi-refresh.yml');
     const job = src.split('\n  notify-failure:\n')[1];
     expect(job, 'kpi-refresh.yml has no notify-failure job').toBeTruthy();
-    expect(job).toMatch(/needs: \[resolve, refresh, finalize\]\n\s+if: failure\(\)/);
+    expect(job).toMatch(/needs: \[data-feeds, resolve, refresh, finalize\]\n\s+if: failure\(\)/);
     expect(job).toContain('bash scripts/ci/ops-alert.sh');
     expect(job).toContain('TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}');
     expect(job).toContain('TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}');

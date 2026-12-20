@@ -42,7 +42,8 @@ import { join } from 'node:path';
 import { parseLocated, applyEdits, type JsonNode, type TextEdit } from '../lib/json-splice.js';
 import { findUntranslated, LOCALES, type CheckedLocale } from '../check-translations.js';
 import { computeActivity, countKpiDeltas } from '../../src/lib/activity-index.js';
-import { compareDigests, compareToSource, FIELD_SPECS, readHashes, sha256 as sha256Bytes, specKeyFor } from '../lib/translation-run.js';
+import { compareDigests, compareToSource, currentTranslationHash, FIELD_SPECS, readHashes, specKeyFor } from '../lib/translation-run.js';
+import { spliceTranslation, translatableStrings } from '../../src/lib/locale-data.js';
 import { priorityOf, type Priority } from './priority.js';
 
 export const sha256 = (s: string): string => createHash('sha256').update(s).digest('hex');
@@ -484,7 +485,11 @@ export interface Materialised {
  * newest-first prefix of fully translated entries (≥ 1), which is what
  * `compareDigests` and the per-file serving of #591 accept.
  */
-export function materialise(rel: string, englishText: string, patterns: string[], memory: Memory): Materialised | null {
+/** Translation of the English string at concrete path `at` (`[3].label`), or undefined. */
+export type Lookup = (english: string, at: string) => string | undefined;
+
+export function materialise(rel: string, englishText: string, patterns: string[], source: Memory | Lookup): Materialised | null {
+  const find: Lookup = typeof source === 'function' ? source : (english) => lookup(source, english);
   const root = parseLocated(englishText);
   const wanted = new Set(patterns);
   const edits: TextEdit[] = [];
@@ -492,10 +497,10 @@ export function materialise(rel: string, englishText: string, patterns: string[]
   let firstMissingRoot = Number.POSITIVE_INFINITY;
   let missingOutsideArray = false;
 
-  const walk = (node: JsonNode, pattern: string, rootIndex: number, depth: number): void => {
+  const walk = (node: JsonNode, pattern: string, rootIndex: number, depth: number, at = ''): void => {
     if (node.kind === 'scalar') {
       if (wanted.has(pattern) && typeof node.value === 'string' && node.value.trim() !== '') {
-        const t = lookup(memory, node.value);
+        const t = find(node.value, at);
         if (t === undefined) {
           if (rootIndex < 0) missingOutsideArray = true;
           else firstMissingRoot = Math.min(firstMissingRoot, rootIndex);
@@ -506,10 +511,10 @@ export function materialise(rel: string, englishText: string, patterns: string[]
       return;
     }
     if (node.kind === 'array') {
-      node.items.forEach((it, i) => walk(it, childPattern(pattern, null), depth === 0 ? i : rootIndex, depth + 1));
+      node.items.forEach((it, i) => walk(it, childPattern(pattern, null), depth === 0 ? i : rootIndex, depth + 1, `${at}[${i}]`));
       return;
     }
-    for (const p of node.props) walk(p.value, childPattern(pattern, p.key), rootIndex, depth + 1);
+    for (const p of node.props) walk(p.value, childPattern(pattern, p.key), rootIndex, depth + 1, at ? `${at}.${p.key}` : p.key);
   };
   walk(root, '', -1, 0);
 
@@ -571,20 +576,23 @@ export function harvestCurrent(trackersDir: string, slugs: string[], m: Memory):
       const enPath = join(dir, 'data', rel);
       const trPath = join(dir, `data-${m.locale}`, rel);
       if (!spec || !existsSync(enPath) || !existsSync(trPath)) continue;
-      const enBytes = readFileSync(enPath);
-      if (sha256Bytes(enBytes) !== hash) continue;
+      if (currentTranslationHash(dir, m.locale, rel) !== hash) continue;
       let en: unknown;
       let tr: unknown;
       try {
-        en = JSON.parse(enBytes.toString('utf8'));
+        en = JSON.parse(readFileSync(enPath, 'utf8'));
         tr = JSON.parse(readFileSync(trPath, 'utf8'));
       } catch {
         continue;
       }
+      // Today's English with the translation's strings: the pairs are the
+      // same, and a value that moved since does not hide them.
+      const spliced = spliceTranslation(rel, en, tr);
+      if (spliced === null) continue;
       const patterns = FIELD_SPECS[spec].map((f) => f.path);
-      const problems = spec === 'digests.json' ? compareDigests(en, tr, patterns) : compareToSource(en, tr, patterns);
+      const problems = spec === 'digests.json' ? compareDigests(en, spliced, patterns) : compareToSource(en, spliced, patterns);
       if (problems.length) continue;
-      for (const p of pairStrings(en, tr, patterns)) {
+      for (const p of pairStrings(en, spliced, patterns)) {
         if (isIdentityString(p.en)) continue;
         const key = sha256(p.en);
         if (m.entries[key]) continue;
@@ -595,6 +603,25 @@ export function harvestCurrent(trackersDir: string, slugs: string[], m: Memory):
     }
   }
   return added;
+}
+
+/**
+ * The locale file brought up to today's English without a model: the English
+ * text with the translation's strings at the same paths, every other byte the
+ * English byte (digests: the same newest-first prefix). Null when the
+ * translation does not cover today's English text (its recorded projection
+ * no longer matches) — that file is pending, not stale. Used by the
+ * write-back for files a value, date or tier edit left behind.
+ */
+export function resyncedLocaleText(rel: string, englishText: string, localeData: unknown): string | null {
+  const spec = specKeyFor(rel);
+  if (!spec) return null;
+  const patterns = FIELD_SPECS[spec].map((f) => f.path);
+  const byPath = new Map(translatableStrings(localeData, patterns));
+  const res = materialise(rel, englishText, patterns, (_en, at) => byPath.get(at));
+  if (!res) return null;
+  if (rel === 'digests.json' && Array.isArray(localeData) && res.entries !== undefined && res.entries !== localeData.length) return null;
+  return res.text;
 }
 
 // ── Disk helpers ──────────────────────────────────────────────────────────

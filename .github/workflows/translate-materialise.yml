@@ -13,6 +13,13 @@ name: Translate Tracker Data (daily write-back)
 # so the memory rewrites them for free: today's values, yesterday's
 # translations.
 #
+# Since version 3 of translation-hashes.json (2026-12-20) the site no longer
+# needs this to keep serving a translation after a value, date or tier edit:
+# the hash covers the translatable text only and the build splices today's
+# values in (src/lib/locale-data.ts). The same step still rewrites those files
+# on disk from the translation itself (`resynced` in the log), for the scripts
+# that read data-{locale}/ directly.
+#
 # 19:05 UTC: after the nightly (cron 14:00, often hours late) has usually
 # committed, and before the daily 19:30 deploy safety net picks the commit up
 # (this push touches trackers/** only, which deploy.yml ignores).

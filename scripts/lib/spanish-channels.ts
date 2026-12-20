@@ -28,7 +28,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { isLocaleFileServable, recordedSourceHash } from '../../src/lib/locale-data.js';
+import { recordedTranslationHash, servedLocaleData } from '../../src/lib/locale-data.js';
 import { extractFigures, figureSet, isGrounded } from './social-judge.js';
 import { toSpanishLink } from './social-links.js';
 
@@ -177,9 +177,10 @@ export function checkSpanishSummary(raw: unknown, english: string): { ok: true; 
 // ── Served translations ──────────────────────────────────────────────────────
 
 /**
- * A tracker's `data-es/<rel>` when the site serves it (the same rule as
- * src/lib/data.ts: a translation of exactly today's English bytes, see
- * src/lib/locale-data.ts), else null. Read errors are null.
+ * What the site serves for a tracker's `data-es/<rel>` (the same rule as
+ * src/lib/data.ts, see src/lib/locale-data.ts: the translation of today's
+ * English text, with today's values spliced in), else null. Read errors are
+ * null.
  */
 export function servedSpanishFile(trackerDir: string, rel: string): unknown {
   try {
@@ -188,11 +189,17 @@ export function servedSpanishFile(trackerDir: string, rel: string): unknown {
     const hashesPath = join(trackerDir, 'translation-hashes.json');
     if (!existsSync(enPath) || !existsSync(esPath) || !existsSync(hashesPath)) return null;
     const enBytes = readFileSync(enPath);
-    const englishHash = createHash('sha256').update(enBytes).digest('hex');
-    const recordedHash = recordedSourceHash(JSON.parse(readFileSync(hashesPath, 'utf8')), 'es', rel);
+    const recorded = recordedTranslationHash(JSON.parse(readFileSync(hashesPath, 'utf8')), 'es', rel);
     const enData = JSON.parse(enBytes.toString('utf8'));
     const localeData = JSON.parse(readFileSync(esPath, 'utf8'));
-    return isLocaleFileServable({ rel, recordedHash, englishHash, enData, localeData }) ? localeData : null;
+    const served = servedLocaleData({
+      rel,
+      recorded,
+      englishBytesHash: () => createHash('sha256').update(enBytes).digest('hex'),
+      enData,
+      localeData,
+    });
+    return served === undefined ? null : served;
   } catch {
     return null;
   }

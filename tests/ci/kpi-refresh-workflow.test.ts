@@ -126,7 +126,7 @@ describe('kpi-refresh.yml', () => {
 
   it('finalize commits only the files the check wrote, pushes with push-state.sh, then deploys and gates', () => {
     const f = job('finalize');
-    expect(f).toMatch(/if: \$\{\{ !cancelled\(\) && needs\.resolve\.outputs\.has_trackers == 'true' && needs\.refresh\.result != 'skipped' \}\}/);
+    expect(f).toMatch(/if: \$\{\{ !cancelled\(\) && needs\.resolve\.result == 'success' && needs\.resolve\.outputs\.has_trackers == 'true' && needs\.refresh\.result != 'skipped' \}\}/);
     expect(stepNames(f).slice(-4)).toEqual(['Check and apply', 'Commit and push', 'Trigger deploy', 'Gate']);
     const push = step(f, 'Commit and push');
     expect(push).toContain('done < "$RUNNER_TEMP/kpi-files.txt"');
@@ -137,6 +137,20 @@ describe('kpi-refresh.yml', () => {
     expect(deploy).toContain("if: steps.push.outputs.data == 'true'");
     expect(deploy).toContain('gh workflow run deploy.yml --repo "$REPO" --ref main');
     expect(step(f, 'Gate')).toContain('PROBLEMS: ${{ steps.apply.outputs.problems }}');
+  });
+
+  it('updates API-fed KPIs first, with no model, committing only the files the feed wrote, and resolve still runs if it fails', () => {
+    const d = job('data-feeds');
+    expect(d).not.toMatch(/claude-code-action|anthropic/);
+    expect(stepNames(d)).toEqual(['Checkout', 'Setup Node', 'Install dependencies', 'Update KPIs from public data APIs', 'Commit and push', 'Trigger deploy']);
+    const push = step(d, 'Commit and push');
+    expect(push).toContain('done < "$RUNNER_TEMP/kpi-feed-files.txt"');
+    expect(push).not.toMatch(/git add (-A|\.|trackers)/);
+    expect(push).toContain('bash scripts/ci/push-state.sh kpi-data-feeds 5');
+    expect(step(d, 'Trigger deploy')).toContain("if: steps.push.outputs.data == 'true'");
+    const r = job('resolve');
+    expect(r).toContain('needs: data-feeds');
+    expect(r).toContain('if: ${{ !cancelled() }}');
   });
 
   it('never writes the files the nightly owns', () => {

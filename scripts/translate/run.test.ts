@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { applyRun, extractRun, readReplies } from './run';
 import { chunkInputText, memoryPath, readMemory, sha256 as sha256String } from './string-table';
-import { gateVerdict, pendingFiles, processRun, readHashes, sha256 } from '../lib/translation-run';
+import { currentTranslationHash, gateVerdict, pendingFiles, processRun, readHashes, sha256 } from '../lib/translation-run';
 import { frontFailuresPath, readFrontFailures } from './front-failures';
 import { coverageFromDisk } from './coverage';
 
@@ -125,7 +125,7 @@ describe('string-table run, end to end', () => {
     expect(report.published).toEqual([{ slug: 'war', files: ['events/2026-12-14.json', 'kpis.json', 'meta.json'] }]);
     const hashes = readHashes(join(root, 'trackers/war')).locales.es.hashes;
     for (const rel of ['meta.json', 'kpis.json', 'events/2026-12-14.json']) {
-      expect(hashes[rel]).toBe(sha256(readFileSync(join(root, 'trackers/war/data', rel))));
+      expect(hashes[rel]).toBe(currentTranslationHash(join(root, 'trackers/war'), 'es', rel));
     }
     expect(pendingFiles(join(root, 'trackers/war'), 'es')).toEqual([]);
 
@@ -145,7 +145,7 @@ describe('string-table run, end to end', () => {
     expect(gateVerdict(report, 3, true, applied.memoryAdded).ok).toBe(true);
   });
 
-  it('a later run rewrites a changed file from the memory alone, without the model', () => {
+  it('a value edit leaves the file current; the write-back brings it up to date without the model', () => {
     runOnce();
     git('add', '-A');
     git('commit', '-qm', 'es run');
@@ -153,11 +153,14 @@ describe('string-table run, end to end', () => {
     put('trackers/war/data/kpis.json', KPIS_TEXT.replace('"1,200"', '"1,350"'));
     git('commit', '-qam', 'nightly');
 
+    // Version-3 hashes cover the text only: nothing to translate.
+    expect(pendingFiles(join(root, 'trackers/war'), 'es')).toEqual([]);
     const ex = extractRun({ root, locale: 'es', slugs: ['war'], maxChars: 80, maxChunks: 50, now: NOW });
-    expect(ex.table.stats.pendingFiles).toBe(1);
+    expect(ex.table.stats.pendingFiles).toBe(0);
     expect(ex.table.chunks).toEqual([]);
     const applied = applyRun({ root, state: ex.state, replies: [], now: NOW });
     expect(applied.written).toEqual(['trackers/war/data-es/kpis.json']);
+    expect(applied.resynced).toBe(1);
     const report = processRun({ root, locale: 'es', now: ISO, also: applied.written });
     expect(report.published).toEqual([{ slug: 'war', files: ['kpis.json'] }]);
     expect(JSON.parse(read('trackers/war/data-es/kpis.json'))[0]).toMatchObject({ label: 'Muertes confirmadas', value: '1,350' });
@@ -219,6 +222,7 @@ describe('string-table run, end to end', () => {
 
   it('seeds the memory from a published translation that is still current', () => {
     put('trackers/war/data-es/kpis.json', KPIS_TEXT.replace('"Confirmed Deaths"', '"Muertes confirmadas"').replace('"People Displaced"', '"Personas desplazadas"'));
+    // A version-2 file (bytes of the English): upgraded on read.
     put('trackers/war/translation-hashes.json', { version: 2, locales: { es: { lastTranslated: '2026-12-10T00:00:00Z', hashes: { 'kpis.json': sha256(KPIS_TEXT) } } } });
     git('add', '-A');
     git('commit', '-qm', 'old es kpis');

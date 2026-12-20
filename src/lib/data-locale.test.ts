@@ -13,7 +13,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadTrackerData, type TrackerData } from './data';
 import { loadAllTrackers } from './tracker-registry';
-import { isLocaleFileServable, newestEntryDate, recordedSourceHash } from './locale-data';
+import { newestEntryDate, recordedTranslationHash, servedLocaleData } from './locale-data';
 import { sha256 } from '../../scripts/lib/translation-run';
 import type { Locale } from '../i18n/translations';
 
@@ -75,7 +75,7 @@ describe('loadTrackerData per-file locale rule (real data)', () => {
   });
   afterAll(() => vi.useRealTimers());
 
-  it('serves a translated file exactly when its recorded hash matches today\'s English, keeping the English ids', () => {
+  it('serves a translated file exactly when its recorded hash matches today\'s English text, keeping the English ids', () => {
     const root = process.cwd();
     const problems: string[] = [];
     let servedFiles = 0;
@@ -89,27 +89,28 @@ describe('loadTrackerData per-file locale rule (real data)', () => {
         continue;
       }
       const hashes = readJson(join(dir, 'translation-hashes.json'));
-      // Computed independently of data.ts, with the hash translation-run.ts records.
-      const expected = (locale: Locale, rel: string): boolean => {
+      // Computed independently of data.ts, from the files and the hash
+      // translation-run.ts records: what should replace the English file.
+      const servedFor = (locale: Locale, rel: string): unknown => {
         const enPath = join(dir, 'data', rel);
         const locPath = join(dir, `data-${locale}`, rel);
-        if (!existsSync(enPath) || !existsSync(locPath)) return false;
-        return isLocaleFileServable({
+        if (!existsSync(enPath) || !existsSync(locPath)) return undefined;
+        return servedLocaleData({
           rel,
-          recordedHash: recordedSourceHash(hashes, locale, rel),
-          englishHash: sha256(readFileSync(enPath)),
+          recorded: recordedTranslationHash(hashes, locale, rel),
+          englishBytesHash: () => sha256(readFileSync(enPath)),
           enData: readJson(enPath),
           localeData: readJson(locPath),
         });
       };
+      const expected = (locale: Locale, rel: string): boolean => servedFor(locale, rel) !== undefined;
       for (const locale of LOCALES) {
         const loc = loadTrackerData(t.slug, t.eraLabel, locale);
         for (const [rel, field] of Object.entries(FIELDS)) {
           const same = JSON.stringify(loc[field]) === JSON.stringify(en[field]);
           if (expected(locale, rel)) {
             servedFiles++;
-            const identical = JSON.stringify(readJson(join(dir, `data-${locale}`, rel))) ===
-              JSON.stringify(readJson(join(dir, 'data', rel)));
+            const identical = JSON.stringify(servedFor(locale, rel)) === JSON.stringify(readJson(join(dir, 'data', rel)));
             if (same && !identical) problems.push(`${t.slug} ${locale} ${rel}: current translation not served`);
           } else if (!same) {
             problems.push(`${t.slug} ${locale} ${rel}: served without a matching hash`);
@@ -130,7 +131,7 @@ describe('loadTrackerData per-file locale rule (real data)', () => {
           for (const f of readdirSync(evDir)) {
             if (!expected(locale, `events/${f}`)) continue;
             servedPartitions++;
-            for (const ev of readJson(join(evDir, f)) as { id: string }[]) translatable.add(ev.id);
+            for (const ev of servedFor(locale, `events/${f}`) as { id: string }[]) translatable.add(ev.id);
           }
         }
         const timelineServed = expected(locale, 'timeline.json');
