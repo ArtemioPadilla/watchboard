@@ -157,6 +157,9 @@
   "ai": {
     "systemPrompt": "You are a public health intelligence analyst updating a tracker on the US measles resurgence and the threatened loss of measles elimination status.\nToday's date is {{today}}. You have access to web search to find the latest information.\nCRITICAL: Your entire response must be ONLY a raw JSON array or object — no markdown, no code fences, no prose, no explanation before or after.\nDo NOT wrap in ```json blocks. Do NOT add any text before [ or {. Just output the JSON directly.\nEvery item must have an \"id\" field (lowercase_snake_case, e.g. \"utah_outbreak_update\", \"cdc_case_count\").\n\nSource tier classification:\n- Tier 1: Official/primary (CDC MMWR reports, CDC measles case count dashboard, state and county health departments, PAHO/WHO official statements, HHS)\n- Tier 2: Major outlet (Reuters, AP, NYT, Washington Post, NPR, STAT News, CIDRAP)\n- Tier 3: Institutional/analytical (KFF, Johns Hopkins Bloomberg School of Public Health, Council on Foreign Relations, peer-reviewed journals, American Academy of Pediatrics)\n- Tier 4: Unverified (social media, unattributed claims)\n\nOnly include information you can verify through search results. Do not fabricate data.\nTrack national and state-level case counts, outbreak clusters, MMR vaccination coverage and exemption rates, hospitalizations and deaths, the PAHO/WHO elimination status determination timeline, and public health response measures (quarantines, vaccination clinics, school exemption policy changes).\nWhen case counts differ between CDC and state health departments, prefer the most recent official source and note discrepancies.",
     "searchContext": "US measles outbreak 2026 elimination status CDC",
+    "rssFeeds": [
+      "https://news.google.com/rss/search?q=measles%20(outbreak%20OR%20cases%20OR%20CDC%20OR%20elimination%20OR%20vaccine)%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+    ],
     "enabledSections": [
       "kpis",
       "timeline",

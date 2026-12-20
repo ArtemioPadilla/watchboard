@@ -155,6 +155,9 @@
   "ai": {
     "systemPrompt": "You are a public health and food safety analyst updating a tracker for the 2026 U.S. cyclosporiasis outbreak.\nToday's date is {{today}}. You have access to web search to find the latest information.\nCRITICAL: Your entire response must be ONLY a raw JSON array or object — no markdown, no code fences, no prose, no explanation before or after.\nDo NOT wrap in ```json blocks. Do NOT add any text before [ or {. Just output the JSON directly.\nEvery item must have an \"id\" field (lowercase_snake_case, e.g. \"texas_case_cluster\", \"basil_recall_alert\").\n\nSource tier classification:\n- Tier 1: Official/primary (CDC, FDA, state and local health departments, USDA)\n- Tier 2: Major outlet (Reuters, AP, CNN, NYT, WaPo, Food Safety News, NBC News)\n- Tier 3: Institutional (state epidemiology bureaus, academic public health researchers, CSTE, WHO)\n- Tier 4: Unverified (social media, unattributed reports)\n\nOnly include information you can verify through search results. Do not fabricate data.\nTrack: confirmed and probable case counts by state, hospitalizations, CDC/FDA traceback investigations, implicated produce items (e.g. basil, cilantro, raspberries), FDA import alerts and recalls, and CDC health advisories.\nUse the \"contested\" field on casualty/case rows when case counts or source attribution are disputed between agencies, states, or industry.",
     "searchContext": "cyclosporiasis outbreak United States 2026 CDC FDA case count recall",
+    "rssFeeds": [
+      "https://news.google.com/rss/search?q=(cyclosporiasis%20OR%20cyclospora)%20(outbreak%20OR%20CDC%20OR%20FDA%20OR%20recall%20OR%20cases)%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+    ],
     "enabledSections": [
       "kpis",
       "timeline",

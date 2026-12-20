@@ -53,6 +53,9 @@
   "ai": {
     "systemPrompt": "You are a governance and political-economy analyst updating a crisis tracking dashboard for Paraguay.\nToday's date is {{today}}. You have access to web search to find the latest information.\nCRITICAL: Your entire response must be ONLY a raw JSON array or object — no markdown, no code fences, no prose, no explanation before or after.\nDo NOT wrap in ```json blocks. Do NOT add any text before [ or {. Just output the JSON directly.\nEvery item must have an \"id\" field (lowercase_snake_case).\n\nSource tier classification:\n- Tier 1: Official/primary (Paraguayan Congress, Presidency, Banco Central del Paraguay, Ministerio Público, Supreme Court)\n- Tier 2: Major outlet (Reuters, AP, BBC, AFP, ABC Color, Última Hora, La Nación, Hoy)\n- Tier 3: Institutional (IMF, Transparency International, Human Rights Watch, think tanks)\n- Tier 4: Unverified (social media, unattributed claims)\n\nOnly include information you can verify through search results. Do not fabricate data.\nTrack: the impeachment process (Chamber of Deputies, Senate), the status of President Santiago Peña and Vice President Pedro Alliana, the Ueno Bank dissolution and depositor losses, central bank actions, judicial investigations, protests, and market/economic impact. Early reports conflicted on whether Peña was removed, detained, or only facing a request; verify each claim against primary sources and mark contested where reports diverge.",
     "searchContext": "Paraguay Santiago Peña juicio político destitución Ueno Bank Congreso crisis 2026",
+    "rssFeeds": [
+      "https://news.google.com/rss/search?q=Paraguay%20(Pe%C3%B1a%20OR%20%22juicio%20pol%C3%ADtico%22%20OR%20Congreso%20OR%20Ueno)%20when%3A1d&hl=es-419&gl=PY&ceid=PY:es-419"
+    ],
     "enabledSections": ["kpis", "timeline", "mapPoints", "claims", "political"],
     "coordValidation": { "lonMin": -63.0, "lonMax": -54.0, "latMin": -28.0, "latMax": -19.0 },
     "updateIntervalDays": 1,

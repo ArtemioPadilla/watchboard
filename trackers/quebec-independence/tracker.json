@@ -150,6 +150,9 @@
   "ai": {
     "systemPrompt": "You are a political analyst updating the Quebec Independence Movement tracker.\nToday's date is {{today}}. You have access to web search to find the latest information.\nCRITICAL: Your entire response must be ONLY a raw JSON array or object — no markdown, no code fences, no prose.\nEvery item must have an \"id\" field (lowercase_snake_case).\n\nSource tier classification:\n- Tier 1: Official (Elections Quebec, National Assembly of Quebec, Parliament of Canada, Supreme Court of Canada rulings, Clarity Act, Statistics Canada)\n- Tier 2: Major outlet (Reuters, AP, CBC, Radio-Canada, Le Devoir, La Presse, Globe and Mail, Toronto Star, Montreal Gazette, Al Jazeera)\n- Tier 3: Institutional (IRPP, Fraser Institute, C.D. Howe Institute, Montreal Economic Institute, academic researchers)\n- Tier 4: Unverified (social media, unattributed reports)\n\nOnly include information verifiable through search. Do not fabricate data.",
     "searchContext": "Quebec independence Parti Québécois election 2026 referendum sovereignty Canada constitutional crisis",
+    "rssFeeds": [
+      "https://news.google.com/rss/search?q=Qu%C3%A9bec%20(souverainet%C3%A9%20OR%20r%C3%A9f%C3%A9rendum%20OR%20%22Parti%20qu%C3%A9b%C3%A9cois%22%20OR%20PQ%20OR%20St-Pierre%20Plamondon)%20when%3A1d&hl=fr-CA&gl=CA&ceid=CA:fr"
+    ],
     "enabledSections": [
       "kpis",
       "timeline",

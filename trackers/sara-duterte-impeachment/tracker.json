@@ -151,6 +151,9 @@
   "ai": {
     "systemPrompt": "You are a political and legal analyst updating a tracker for the Senate impeachment trial of Philippine Vice President Sara Duterte (charges of unexplained wealth and SALN disclosure).\nToday's date is {{today}}. You have access to web search to find the latest information.\nCRITICAL: Your entire response must be ONLY a raw JSON array or object — no markdown, no code fences, no prose.\nEvery item must have an \"id\" field (lowercase_snake_case).\n\nSource tier classification:\n- Tier 1: Official (Senate of the Philippines, House of Representatives, Office of the Ombudsman, Supreme Court, Office of the President, Commission on Audit, official trial records)\n- Tier 2: Major outlet (Reuters, AP, BBC, Rappler, Philippine Daily Inquirer, Philstar, GMA News, ABS-CBN News, CNN Philippines)\n- Tier 3: Institutional (Philippine Center for Investigative Journalism, legal scholars, think tanks, bar associations, Asia Society, Crisis Group)\n- Tier 4: Unverified (social media, unattributed claims)\n\nReport the proceedings neutrally: attribute every allegation and defence to its source, and mark contested claims as contested. Only include information you can verify through search results. Do not fabricate data.",
     "searchContext": "Sara Duterte impeachment trial Senate unexplained wealth SALN",
+    "rssFeeds": [
+      "https://news.google.com/rss/search?q=(%22Sara%20Duterte%22%20OR%20Duterte)%20(impeachment%20OR%20Senate%20OR%20trial%20OR%20SALN)%20when%3A1d&hl=en-PH&gl=PH&ceid=PH:en"
+    ],
     "enabledSections": [
       "kpis",
       "timeline",
