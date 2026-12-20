@@ -1,6 +1,7 @@
 import { disclosureLine } from '../../src/lib/ai-disclosure';
 import { describe, it, expect } from 'vitest';
 import {
+  trackerImageUrl,
   hourlyUpdatesFor, planRun, roundupDue, roundupKey, formatRoundupMessage, settledKeys, visibleLength, formatUpdateMessage, sendUpdate, runChannelUpdates, updateKey,
   tidySummary, eventForUpdate, eventUrl, eventPageDate, sourceTier, bestTier, relevantKpis, topicWords, displayName,
   updatePriority, recentlyPosted, asOfLabel, contentWords, formatUpdateMessageEs, spanishKpis,
@@ -1017,5 +1018,14 @@ describe('runChannelUpdates: event link edited in after the deploy', () => {
     const f = fakeFetch([{ status: 400, body: { ok: false, description: 'Bad Request: message is not modified' } }]);
     expect(await editUpdate({ token: 'T', chatId: 'c', messageId: 5, text: 'x', viaPhoto: false, fetchFn: f.fetchFn })).toEqual({ status: 'edited' });
     expect(f.calls[0]).toMatchObject({ method: 'editMessageText', body: { message_id: 5, text: 'x', parse_mode: 'HTML' } });
+  });
+});
+
+describe('trackerImageUrl', () => {
+  it('versions the card by UTC hour so Telegram never serves its old copy', () => {
+    const a = trackerImageUrl('ukraine-war', new Date('2026-12-20T03:11:00Z'));
+    expect(a).toBe('https://watchboard.dev/og/ukraine-war.png?v=2026122003');
+    expect(trackerImageUrl('ukraine-war', new Date('2026-12-20T03:59:59Z'))).toBe(a);
+    expect(trackerImageUrl('ukraine-war', new Date('2026-12-20T04:00:00Z'))).not.toBe(a);
   });
 });
