@@ -18,13 +18,13 @@
   {
     "id": "gdp-2025",
     "label": "GDP (2026 nominal est.)",
-    "value": "$1.31 trillion",
+    "value": "$1.34 trillion",
     "color": "green",
-    "source": "Saudi Vision 2030 Annual Report / Arabian Business, May 2026",
+    "source": "IMF World Economic Outlook (DataMapper NGDPD), 2026 projection",
     "contested": false,
-    "delta": "Fivefold FDI growth since 2017; Vision 2030 final phase begins",
     "trend": "up",
-    "lastUpdated": "2026-05-08T11:50:00.000Z"
+    "lastUpdated": "2026-12-20",
+    "deltaDetail": {"value":0.03,"direction":"up","period":"since 2026-05-08"}
   },
   {
     "id": "aramco-market-cap",
@@ -40,11 +40,13 @@
   {
     "id": "population-2026",
     "label": "Population",
-    "value": "35.2 million",
+    "value": "37.0 million",
     "color": "blue",
-    "source": "Worldometers, 2026 projection",
+    "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "lastUpdated": "2026-12-20",
+    "deltaDetail": {"value":1.8,"direction":"up","period":"since 2026-04-26"},
+    "trend": "up"
   },
   {
     "id": "yemen-war-deaths",

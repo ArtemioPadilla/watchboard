@@ -73,31 +73,24 @@
   {
     "id": "fed-funds-rate",
     "label": "Fed Funds Rate",
-    "value": "3.75\u20134.00% (first hike since July 2023, Sept 16)",
+    "value": "4.00–4.25%",
     "color": "blue",
-    "source": "Yahoo Finance; CNBC, Oct 28, 2026",
+    "source": "Federal Reserve target range (BIS policy-rate series), 2026-12-15",
     "contested": false,
-    "delta": "+25 bps \u2014 first hike since July 2023",
-    "deltaNote": "SEPT 8-11 ARC: Canada's $27.6B retaliatory tariffs took effect Sept 8, adding a fresh trade-friction input. The Aug PPI (Sept 10) showed wholesale inflation accelerating to 5.4% YoY, over three-quarters of the rise from energy (diesel +24.1%) as the Gulf oil shock fed into producer prices; the 10Y Treasury hit a 4.969% cycle high the same day as Brent topped $105-107, its highest in nearly four months. The Aug CPI (Sept 11) then ran hot on core \u2014 0.3% MoM (0.1pp above forecast), 2.4% YoY in line \u2014 even though headline (3.4% YoY, 0.4% MoM) matched consensus. CME FedWatch hike odds for the Sept 15-16 FOMC jumped to ~87% (from ~70% pre-CPI), with Nationwide's Kathy Bostjancic noting Warsh's condition for a hold \u2014 continued disinflation \u2014 was not met. Equities rallied Sept 11 (Dow +1.03%, S&P +1.07%, Nasdaq +1.23%) as oil pulled back, ending a four-session slide. SEPT 12-13 WEEKEND: With cash markets shut, the story shifted to diplomacy and the Gulf itself \u2014 the UAE's Crown Prince met Iran's Pezeshkian at the BRICS summit Sept 12 (first high-level UAE-Iran contact since Abu Dhabi's August trade suspension), and Iran signaled a shared Hormuz shipping route with Oman was close to signing. That diplomatic thaw was undercut hours later: a still-unclaimed strike killed one crew member on a vessel near Qeshm/Hengam Island on Sept 13, with shipping through the strait now running roughly 90% below its pre-conflict baseline. SEPT 14 (MONDAY REOPEN): The Salalah meeting between Iran, Iraq and GCC states meant to set up a temporary Hormuz shipping corridor was postponed at Saudi Arabia's request after Houthi forces seized Yemen's Red Sea port of Mokha over the weekend and struck Saudi territory again \u2014 Oman's FM Badr Albusaidi said the delay was 'in the interests of consensus.' Oil futures jumped over 3% at the open (Brent to $108.23, WTI to $103.20) and the 10-year Treasury yield touched an intraday high near 5.00% \u2014 its highest since October 2023 \u2014 before easing; the S&P 500 closed down 0.35% at 7,630.34. CME FedWatch odds for the Sept 15-16 hike held at roughly 83-87% heading into Wednesday's decision and Chair Warsh's press conference. Prior: Waller's Sept 3 dovish remarks briefly cut odds to ~48-55%; the Sept 4 jobs blowout (+162K vs +53K expected) reversed that to ~58%. SEPT 15 (TUESDAY \u2014 FOMC EVE): Stocks fell a third straight session (Dow -0.63% to 52,093.11, S&P -0.45% to 7,585.73, Nasdaq -0.78% to 25,981.57) as the 10Y touched an intraday 5.02% \u2014 surpassing its 2023 peak to the highest since July 2007 \u2014 and Brent settled near $109, with CME odds for a hike at ~92%. SEPT 16 (WEDNESDAY \u2014 DECISION DAY): The FOMC voted unanimously to raise the federal funds rate 25bp to 3.75-4.00%, the first hike since July 2023, saying 'inflation remains elevated' and that 'today's policy action will support a timelier return to the Committee's 2 percent goal.' The new SEP showed a median 2026 rate dot of 4.1%, up from June's 3.8% \u2014 four members projected a further 50bp of hikes this year, two saw no more. Chair Warsh's press conference stressed inflation-fighting credibility even though the committee he was appointed to steer toward lower rates delivered a hike instead. Equities gave up initial modest gains into the close as Warsh's remarks on sticky inflation weighed: the Dow fell 631.21 points (-1.21%) to 51,461.90, the S&P 500 fell 0.45% to 7,551.81, and the Nasdaq closed roughly flat (-0.01%) at 25,978.42, while the 10-year Treasury yield eased back below 5% to roughly 4.95% after the announcement. SEPT 17-18 AFTERMATH: Thursday reversed most of Wednesday's selloff as oil and yields retreated \u2014 Dow +316.14pts (+0.61%) to 51,778.04, S&P 500 +~0.6% to ~7,596 (its best day in about six weeks), Nasdaq 100 +1.7%, chipmakers +3.1% (Intel, Micron, AMD) \u2014 with the 10Y easing ~5bp to ~4.94-4.96%, snapping an eight-session rising streak. CNN framed the unanimous hike as Warsh 'defying' President Trump, who has publicly pushed for lower rates; Warsh declined to discuss his conversations with Trump directly ('I've got nothing for you on the discussion with the president'). Sept 18: Iran's Revolutionary Guard struck the Togo-flagged tanker Trend in the Strait of Hormuz and warned unauthorized vessels face 'destruction,' reviving the oil-risk premium (Brent ~$103.65); the 10Y Treasury yield rose ~5bp back toward 5% as traders raised bets on a further October hike, and equities were mixed (S&P +0.11%, Dow -0.13%, Nasdaq +0.39%).",
     "trend": "up",
-    "lastUpdated": "2026-10-28T00:00:00Z",
-    "deltaDetail": {
-      "value": 0.25,
-      "direction": "up",
-      "period": "FOMC"
-    }
+    "lastUpdated": "2026-12-20",
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-10-28"}
   },
   {
     "id": "ecb-deposit-rate",
     "label": "ECB Deposit Facility Rate",
-    "value": "2.25%",
+    "value": "2.50%",
     "color": "blue",
-    "source": "ECB Governing Council, June 11 2026 (25bp hike \u2014 first since July 2023)",
+    "source": "ECB deposit facility rate (ECB Data Portal), 2026-09-16",
     "contested": false,
-    "delta": "+25 bps",
-    "deltaNote": "June 11: ECB raised all three key rates 25bp \u2014 deposit facility to 2.25%, main refi to 2.40%, marginal lending to 2.65% (effective June 17). First hike since July 2023, reversing the final step of the prior 8-cut easing cycle. New staff projections: HICP 3.0% (2026)/2.3% (2027)/2.0% (2028); growth cut to 0.8%/1.2%/1.5%. Lagarde left the door open to further tightening.",
     "trend": "up",
-    "lastUpdated": "2026-06-11T13:00:00Z"
+    "lastUpdated": "2026-12-20",
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-06-11"}
   },
   {
     "id": "us-10y-treasury-yield",
@@ -200,12 +193,12 @@
     "label": "BOJ Policy Rate",
     "value": "1.25%",
     "color": "blue",
-    "source": "Nation Thailand; RTTNews, Sep 18, 2026",
+    "source": "Bank of Japan policy rate (BIS policy-rate series), 2026-12-15",
     "contested": false,
     "delta": "+25 bp (Sep 18, 2026)",
     "deltaNote": "June 16: BOJ hiked 25bp to 1.00%, the highest level since 1995, in a 7-1 vote (Asada dissenting) \u2014 citing Iran-war energy-cost pass-through risk. The hike landed the same day Warsh's first FOMC opened, raising August-2024-style carry-unwind concerns; the immediate market reaction was orderly (Nikkei +0.46%), but the yen still fell to a fresh 40-year low past 162/USD by June 30 despite the hike and an estimated $72.5bn in prior FX intervention.",
     "trend": "up",
-    "lastUpdated": "2026-09-18T00:00:00Z",
+    "lastUpdated": "2026-12-20",
     "deltaDetail": {"value":0.25,"direction":"up","period":"since Jun 16, 2026"}
   }
 ]
