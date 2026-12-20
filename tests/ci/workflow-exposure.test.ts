@@ -3,8 +3,10 @@
  *
  * show_full_output: claude-code-action prints the whole agent transcript
  * (prompts, tool calls, fetched pages) into the Actions log, which is public
- * in this repository. It stays on only in the workflows listed below, which
- * other open PRs owned when this changed; shrink the list as they turn it off.
+ * in this repository. No workflow turns it on: the allowlist below was
+ * `translate-data.yml` while another PR owned that file and has been empty
+ * since 2026-12-20. Keep it empty: a step that needs the session's output
+ * reads the action's execution file on the runner, not the public log.
  *
  * tally-tracker-votes.yml can be started by anyone (an issue or comment with
  * `vote-slug:`), so it must not share a concurrency group with the state
@@ -16,10 +18,11 @@ import path from 'node:path';
 import { parse } from 'yaml';
 
 const DIR = '.github/workflows';
-const FULL_OUTPUT_ALLOWED = new Set(['translate-data.yml']);
+const FULL_OUTPUT_ALLOWED = new Set<string>();
 
 describe('agent transcripts in public logs', () => {
-  it('show_full_output is true only in the workflows still on the allowlist', () => {
+  it('show_full_output is true in no workflow (the allowlist is empty)', () => {
+    expect([...FULL_OUTPUT_ALLOWED]).toEqual([]);
     const offenders: string[] = [];
     for (const f of fs.readdirSync(DIR).filter((n) => /\.ya?ml$/.test(n))) {
       const text = fs.readFileSync(path.join(DIR, f), 'utf8');

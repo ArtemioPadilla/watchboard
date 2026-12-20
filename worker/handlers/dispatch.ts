@@ -69,21 +69,24 @@ export interface DispatchRule {
  *     wave 2). Chosen because a late or skipped run there is visible to
  *     readers or to the owner: translations (a locale serves English while
  *     it waits), the daily metrics and the canary (both measure lateness
- *     themselves), the Sunday thread and the Monday retrospective.
+ *     themselves), the Sunday thread and the Monday retrospective, and
+ *     (#677) Sunday's tracker-lifecycle.yml and Tuesday's self-review.yml.
+ *     Of tracker-lifecycle.yml only the Sunday cron (Scout + queue + Prune)
+ *     is dispatched: a dispatch with the default inputs (mode both) runs the
+ *     same jobs as that schedule run.
  *
  * Deliberately NOT here, although P-02 lists them:
  *   - hourly-scan.yml needs no Worker slot: the light scan dispatches it on
  *     demand (scripts/ci/heavy-dispatch.ts, ADR-0004), and its own `guard`
- *     job, reading lastHeavyScan from main, skips a raced or late schedule
- *     run. Its `schedule:` is only the fallback for when the light scan is
- *     down.
+ *     job, reading lastHeavyScan from the state/hourly-scan branch
+ *     (ADR-0005), skips a raced or late schedule run. Its `schedule:` is
+ *     only the fallback for when the light scan is down.
  *   - update-data.yml checks out the event SHA, not main. A late GitHub
  *     schedule run that queues behind a dispatched one would update from
  *     pre-run state and spend the Claude quota twice. It needs an early-exit
  *     guard like light-scan.yml's before it can be added.
- *   - tracker-lifecycle.yml: only its Sunday cron (Scout + queue + Prune);
- *     the daily queue-only cron stays GitHub's. A dispatch with the default
- *     inputs (mode both) runs the same jobs as that schedule run.
+ *   - tracker-lifecycle.yml's daily queue-only cron stays GitHub's (its
+ *     Sunday cron is dispatched, above).
  */
 export const DISPATCH_RULES: readonly DispatchRule[] = [
   { workflow: 'light-scan.yml', hours: '*', minutes: [0, 15, 30, 45] },

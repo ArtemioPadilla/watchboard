@@ -121,12 +121,90 @@ whether a workflow ran.
   publish times are now set from the moment it is written
   (`scripts/reslot-social-queue.ts`). Count runs per day, not whether a run
   is green.
+  It is not a constant either: from 11 to 19 December 2026 the nightly
+  started at 14:07–14:14 and from 13 December the daily video at 00:14–00:22,
+  after starting 10–17 hours late on 8–10 December. Nothing in the repo
+  changed those crons, so do not write "hours late" or "on time" into a doc
+  as a fact; read the run list (`gh run list --workflow update-data.yml
+  --event schedule`). The light scan no longer depends on it: the Worker
+  dispatches it every 15 minutes and the GitHub schedule is an hourly
+  fallback.
 - **"0/1 platforms posted" on a green step.** The daily video uploaded to
   Bluesky on 2026-09-29, then the post call died with `fetch failed`. No
   retry, `posted: {}` in the record, job green. `post-video-social.ts` now
   retries with an rkey chosen up front (checking whether the earlier attempt
   landed before posting again) and exits 2 when an enabled platform is
   missing; the workflow alerts the private ops chat and the final gate goes red.
+- **`null != '0'` is false in a workflow expression.** A skipped step has no
+  outputs, an absent output is null, and GitHub compares null with a string
+  as numbers: `steps.x.outputs.remaining != '0'` becomes `0 != 0`. #666 made
+  the heavy scan's prefilter step skippable (decision-model gate closed) and
+  left the AI triage on `… && steps.decider-prefilter.outputs.remaining !=
+  '0'`: from 2026-12-19 21:46 until #680 merged that night, every heavy
+  scan skipped the triage, stayed green and advanced its state past 72
+  candidates nobody had triaged. #680 compares `format('{0}', steps.x.outputs.y) != '0'` (null becomes `''`) and
+  added "Fail when candidates went untriaged": candidates with no action
+  plan fail the job, so the state does not move and the watchdog sees red.
+  Any `if:` on the output of a step that can be skipped needs `format()`,
+  and any step that may legitimately do nothing needs a later one that
+  checks the artefact it should have left.
+- **A text-union merge does not conflict, it duplicates.** Resolving a
+  conflict by keeping both sides line by line always "works": git is
+  satisfied and nothing is red. In prose it leaves two versions of the same
+  sentence, and the reader cannot tell which is current: `CLAUDE.md` on
+  `main` carried five bullets twice on 2026-12-20, each pair one merge old —
+  drafts "only the heavy scan creates" beside "come from the story-queue
+  board", "New trackers are drafts" beside "New trackers go to the story
+  queue", two quota-guard bullets, two event-permalink bullets, and two
+  2,300-character alert bullets of which one had the Google News rule. In
+  YAML the same resolution repeats a mapping key (it happened in `test.yml`
+  and `video-formats.yml` on PR branches that week, caught before merging:
+  none of the 44 workflows on `main` had one on 2026-12-20), in code it
+  broke `mcp/lib.test.ts`, and in JSON data it yields a file that parses
+  and is wrong. After merging `main` into a branch, read the diff of
+  every conflicted file; update a PR by rebasing its own commits and stop on
+  a conflict; never union JSON data (take `main`'s file and re-run the
+  deterministic fixers). `sort CLAUDE.md | uniq -d` should print nothing but
+  code fences.
+- **claude-code-action refuses a bot actor, and `continue-on-error` hides
+  it.** A workflow that another workflow dispatches with `GITHUB_TOKEN` runs
+  as `github-actions[bot]`, and the action refuses any non-human actor unless
+  the step sets `allowed_bots`. The heavy scan's triage died that way on
+  every light-scan dispatch (2026-12-08/09, #560). Then `update-data.yml`
+  (dispatched by `approve-tracker.yml` and the freezer thaw) and
+  `init-tracker.yml` (dispatched from the story-queue board) did the same
+  behind `continue-on-error`: the Serbia tracker's first update after its
+  approval and three drafts ticked on the board on 2026-12-16 never ran, on
+  green jobs (#622). Every `claude-code-action` step carries `allowed_bots:
+  "github-actions[bot]"` now, and `tests/ci/bot-dispatch-allowed-bots.test.ts`
+  finds every dispatch target in workflows and scripts and requires it.
+- **One timestamp, two writers: the heavy scan's `lastRun` kept trackers out
+  of the nightly.** The hourly act job stamps `update-log.json` `lastRun` on
+  every breaking update, and the nightly's resolve skipped a tracker whose
+  `lastRun` was under a day old. The busier the tracker, the surer the skip:
+  `iran-conflict` had no nightly — no KPI pass, no hero rewrite — from
+  2026-11-24 until #684 merged on 2026-12-19, and 26 of 69 trackers fell
+  into the KPI rotation's "recently updated" skip the same way. Every run
+  was green and the tracker's `lastUpdated` looked fresh, because the
+  breaking updates were real. #684 gave the nightly its own clock (`lastNightlyRun`, derived
+  by `scripts/lib/nightly-clock.ts` from the nightly metrics runs where the
+  field is missing) and made the KPI rotation read `sections.kpis.lastRun`.
+  A field that says "last run" needs to say *whose*; when two pipelines
+  write one freshness field, the slower one starves.
+- **An error classified by a broad match is filed under the wrong cause.**
+  From 2026-12-18 11:17 UTC X answered every post with `403 Forbidden: Your
+  monthly spend cap has been reached`. `isPermanentXError()` in
+  `scripts/post-social-queue.ts` matches any 403 whose text says
+  "forbidden", so each run recorded its best entry as `droppedOn.x:
+  "permanent X API error (duplicate content or account restricted)"`, never
+  to be retried, and a later run did the same to the next one
+  (`uap-disclosure`, `european-union`, `gaza-war` by 2026-12-19). The job stayed green, nothing
+  reached the ops chat, and `public/_social/budget.json` kept saying $0.90
+  of the month's $1 remained — it counts what the script spent, not what X
+  bills. Found by reading a run log (round-3 audit), with the last X post
+  dated 2026-12-18 07:20. An account-wide refusal must not be recorded
+  against the entry that happened to be first in line: name the error from
+  the provider's problem type, pause the platform, alert once.
 
 ## Fixing one layer can move the failure rather than remove it
 
