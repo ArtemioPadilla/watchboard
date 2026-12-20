@@ -118,20 +118,25 @@ test.describe('fade-in sections are revealed on desktop', () => {
       await page.goto(path);
       const total = await page.locator('.fade-in').count();
       expect(total, 'the page has fade-in sections to check').toBeGreaterThan(0);
-      // Scroll in viewport-sized steps to the end, as a reader would.
-      await page.evaluate(async () => {
-        const step = window.innerHeight;
-        for (let y = 0; y <= document.documentElement.scrollHeight; y += step) {
-          window.scrollTo(0, y);
-          await new Promise((r) => setTimeout(r, 60));
+      // Stop at each section, as a reader does, and wait for it to show. (A
+      // scripted sweep through the page is no test: on a loaded runner the
+      // browser paints few frames during it, and the observer only looks at
+      // paint time.)
+      const hidden: string[] = [];
+      for (let i = 0; i < total; i++) {
+        const el = page.locator('.fade-in').nth(i);
+        // display:none subtrees (the other viewport's layout) are not what a reader sees.
+        if (!(await el.evaluate((n) => (n as HTMLElement).offsetParent !== null))) continue;
+        await el.evaluate((n) => n.scrollIntoView({ block: 'start' }));
+        const shown = await expect.poll(
+          () => el.evaluate((n) => n.classList.contains('visible')),
+          { timeout: 5_000 },
+        ).toBe(true).then(() => true, () => false);
+        if (!shown) {
+          hidden.push(await el.evaluate((n) => `${n.id || n.className} (${Math.round(n.getBoundingClientRect().height)} px tall)`));
         }
-      });
-      await expect.poll(async () => page.evaluate(() =>
-        [...document.querySelectorAll<HTMLElement>('.fade-in')]
-          // display:none subtrees (the layout of the other viewport) are not what a reader sees.
-          .filter((el) => el.offsetParent !== null && !el.classList.contains('visible'))
-          .map((el) => `${el.id || el.className} (${Math.round(el.getBoundingClientRect().height)} px tall)`),
-      ), { timeout: 5_000 }).toEqual([]);
+      }
+      expect(hidden).toEqual([]);
     });
   }
 });
