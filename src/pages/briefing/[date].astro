@@ -16,6 +16,7 @@ import type { FlatEvent } from '../../lib/timeline-utils';
 import { jsonLd } from '../../lib/json-ld';
 import ProvenanceBadge from '../../components/static/ProvenanceBadge.astro';
 import type { Provenance } from '../../lib/schemas';
+import { briefingDescription } from '../../lib/briefing';
 
 interface DayTrackerGroup {
   config: TrackerConfig;
@@ -128,28 +129,42 @@ const breadcrumbSchema = {
   ],
 };
 
-const newsArticleSchema = {
+// A day's collection of event pages, not a news article: most briefing days
+// are historical (1346-08-26 has one), and a NewsArticle dated on the day the
+// events happened claimed a 1918 article (audit round 3, SEO #4). Whether the
+// page is indexed is BaseLayout's call (seo.ts briefingIndexable).
+const pageDescription = briefingDescription(totalEvents, trackerCount, displayDate);
+const collectionSchema = {
   "@context": "https://schema.org",
-  "@type": "NewsArticle",
-  "headline": `Daily Briefing — ${displayDate}`,
-  "description": `${totalEvents} events across ${trackerCount} tracker${trackerCount !== 1 ? 's' : ''} on ${displayDate}.`,
+  "@type": "CollectionPage",
+  "name": `Daily Briefing — ${displayDate}`,
+  "description": pageDescription,
   "url": pageUrl,
-  "datePublished": date,
-  "publisher": {
-    "@type": "Organization",
-    "name": "Watchboard",
-    "url": `${siteUrl}${basePath}`,
+  "about": { "@type": "Thing", "name": displayDate },
+  "isPartOf": { "@type": "WebSite", "name": "Watchboard", "url": `${siteUrl}${basePath}` },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": totalEvents,
+    "itemListElement": sortedGroups
+      .flatMap((g) => g.events.map((ev) => ({ config: g.config, ev })))
+      .slice(0, 50)
+      .map(({ config, ev }, i) => ({
+        "@type": "ListItem",
+        "position": i + 1,
+        "name": ev.title,
+        "url": `${siteUrl}${eventPermalink(config.slug, ev.resolvedDate, ev.id, basePath)}`,
+      })),
   },
 };
 ---
 <BaseLayout
   title={`Daily Briefing — ${displayDate} | Watchboard`}
-  description={`${totalEvents} events across ${trackerCount} tracker${trackerCount !== 1 ? 's' : ''} on ${displayDate}. Cross-tracker intelligence summary.`}
+  description={pageDescription}
 >
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={jsonLd(breadcrumbSchema)} />
-    <script is:inline type="application/ld+json" set:html={jsonLd(newsArticleSchema)} />
-    <link rel="canonical" href={pageUrl} />
+    <script is:inline type="application/ld+json" set:html={jsonLd(collectionSchema)} />
+    {/* No canonical here: BaseLayout emits the page's own URL (two were emitted). */}
     {prevDate && <link rel="prev" href={`${basePath}briefing/${prevDate}/`} />}
     {nextDate && <link rel="next" href={`${basePath}briefing/${nextDate}/`} />}
   </Fragment>

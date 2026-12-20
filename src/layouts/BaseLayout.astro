@@ -278,8 +278,9 @@ const pushTrackers = loadAllTrackers()
   {/* Makes the skip link's target focusable (A11Y-07); src/lib/skip-link.ts.
       Module scripts run once the document is parsed, so <main> exists. */}
   <script>
-    import { prepareSkipTarget } from '../lib/skip-link';
+    import { installSkipLink, prepareSkipTarget } from '../lib/skip-link';
     prepareSkipTarget(document);
+    installSkipLink(document);
   </script>
   <slot name="head" />
 </head>

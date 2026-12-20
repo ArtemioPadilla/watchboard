@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
+  BRIEFING_MIN_EVENTS,
+  briefingDay,
+  briefingIndexable,
   brandTitle,
   entityRoute,
   eventDateUpperBound,
@@ -247,6 +250,41 @@ describe('sitemap (F-09)', () => {
     const broken = { trackers: null, localizedSlugs: null } as unknown as SeoIndex;
     const item = { url: `${SITE}/iran-conflict/` };
     expect(serializeSitemapItem(item, { siteUrl: SITE, basePath: '/', index: broken, now: NOW })).toEqual(item);
+  });
+});
+
+describe('daily briefings (audit round 3, SEO #4)', () => {
+  const withBriefings: SeoIndex = {
+    ...IDX,
+    briefingEvents: new Map([['1918-03-03', 12], ['2026-11-30', 7], ['2026-11-29', 1], ['2026-12-01', BRIEFING_MIN_EVENTS]]),
+  };
+
+  it('indexes a 2026 day with at least three events and nothing else', () => {
+    expect(briefingIndexable('2026-11-30', 7)).toBe(true);
+    expect(briefingIndexable('2026-11-30', 2)).toBe(false);
+    expect(briefingIndexable('1918-03-03', 40)).toBe(false);
+    expect(briefingIndexable('1346-08-26', 1)).toBe(false);
+    expect(briefingIndexable('garbage', 9)).toBe(false);
+  });
+
+  it('reads the day only from /briefing/{day}/', () => {
+    expect(briefingDay('/briefing/2026-11-30/')).toBe('2026-11-30');
+    expect(briefingDay('/briefing/2026-11-30')).toBe('2026-11-30');
+    expect(briefingDay('/briefing/')).toBeNull();
+    expect(briefingDay('/iran-conflict/events/2026-11-30-x/')).toBeNull();
+  });
+
+  it('the page and the sitemap agree: noindex and out of the sitemap together', () => {
+    for (const [day, indexed] of [['1918-03-03', false], ['2026-11-30', true], ['2026-11-29', false], ['2026-12-01', true], ['2026-12-02', false]] as const) {
+      expect(isNoindexPath(`/briefing/${day}/`, '/', withBriefings)).toBe(!indexed);
+      expect(sitemapIncludes(`${SITE}/briefing/${day}/`, '/', withBriefings)).toBe(indexed);
+    }
+    // The briefing index stays indexed.
+    expect(isNoindexPath('/briefing/', '/', withBriefings)).toBe(false);
+  });
+
+  it('an index without counts leaves briefings as they were', () => {
+    expect(isNoindexPath('/briefing/1918-03-03/', '/', IDX)).toBe(false);
   });
 });
 

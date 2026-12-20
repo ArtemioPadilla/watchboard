@@ -57,20 +57,40 @@ function validStamp(value: string | undefined): string | null {
 }
 
 /**
+ * The first day a page of ours can have been published. Watchboard's first
+ * tracker (iran-conflict) starts on 2026-02-28 and its oldest social queue is
+ * 2026-03-30: no article on this site is older than March 2026.
+ */
+export const SITE_LAUNCH_DAY = '2026-03-01';
+
+/**
  * NewsArticle dates. The article is our page about the event, so it was
  * published when the pipeline wrote the event, not on the day the event
- * happened. The only such date the data carries is `lastUpdated`; it counts
- * when it is not before the event day. Without one, both dates are omitted
- * (the event day goes in `about` as an Event's `startDate` instead) rather
- * than claiming a WW2 article was published in 1940.
+ * happened — but the pipelines write an event within a day or two of it, so
+ * for an event dated after the site existed, its own day (day precision) is
+ * the honest publication date. 56 % of event pages (audit round 3, all 2026
+ * events without `lastUpdated`) had no date at all, while the news sitemap
+ * declared one.
+ *
+ *  - `datePublished`: the event day when it is on or after SITE_LAUNCH_DAY
+ *    (and not after `lastUpdated`), else `lastUpdated`, else omitted. A 1940
+ *    event is never a 1940 article: without `lastUpdated` it gets no date and
+ *    the event day stays in `about` as an Event's `startDate`.
+ *  - `dateModified`: `lastUpdated` when it is not before the event day, else
+ *    the publication date.
  */
 export function eventArticleDates(event: Pick<FlatEvent, 'resolvedDate' | 'lastUpdated'>): {
   datePublished?: string;
   dateModified?: string;
 } {
-  const stamp = validStamp(event.lastUpdated);
-  if (!stamp || stamp.slice(0, 10) < event.resolvedDate) return {};
-  return { datePublished: stamp, dateModified: stamp };
+  const raw = validStamp(event.lastUpdated);
+  const stamp = raw && raw.slice(0, 10) >= event.resolvedDate ? raw : null;
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(event.resolvedDate) && event.resolvedDate >= SITE_LAUNCH_DAY
+    ? event.resolvedDate
+    : null;
+  const published = day ?? stamp;
+  if (!published) return {};
+  return { datePublished: published, dateModified: stamp ?? published };
 }
 
 /** The tracker's newest events, newest first, without the current one. */

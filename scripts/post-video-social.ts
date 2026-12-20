@@ -70,6 +70,14 @@ import {
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
+/**
+ * The rendered videos are vertical, 1080×1920 (video/src/formats/theme.ts,
+ * video/src/Root.tsx). The embed declared 1920×1080, so all 49 Bluesky videos
+ * showed as landscape boxes around a portrait stream (audit round 3, social
+ * #7).
+ */
+export const BLUESKY_VIDEO_ASPECT_RATIO = { width: 1080, height: 1920 } as const;
+
 export interface VideoMeta {
   date: string;
   /** brief | deepdive when the data came from the formats' publish-data step. */
@@ -462,7 +470,7 @@ async function uploadAndProcessVideo(
       $type: 'app.bsky.embed.video',
       video: blobRef,
       alt: altText,
-      aspectRatio: { width: 1920, height: 1080 },
+      aspectRatio: BLUESKY_VIDEO_ASPECT_RATIO,
     };
   } catch (err) {
     console.warn('[bluesky] Video upload error:', err);

@@ -312,8 +312,10 @@ describe('whole-file sections served in English carry lang="en" (audit round 2, 
   const SECTIONS = [
     { key: 'casualties', open: /<tbody\b([^>]*)>/ },
     { key: 'econ', open: /<div class="econ-grid"([^>]*)>/ },
-    { key: 'claims', open: /<div class="claims-list"([^>]*)>/ },
-    { key: 'political', open: /<div class="pol-grid"([^>]*)>/ },
+    // claims and political: marked per text since round 3 (text-lang.ts), so
+    // the first quote stands for the section.
+    { key: 'claims', open: /<span class="claim-question-text"([^>]*)>/ },
+    { key: 'political', open: /<div class="pol-quote"([^>]*)>/ },
     { key: 'strikeTargets', open: /<ul class="strike-list"([^>]*)>/ },
   ] as const;
 
@@ -343,15 +345,28 @@ describe('whole-file sections served in English carry lang="en" (audit round 2, 
     expect(englishBlocks(html.get('en')!).filter((b) => b.lang === 'en')).toEqual([]);
   });
 
-  it('a translated section is not marked; an English one is', async () => {
-    const claims = [{ question: '¿Quién atacó primero?', sideA: { label: 'A', text: 'Uno' }, sideB: { label: 'B', text: 'Dos' }, resolution: 'Sin resolver' }];
+  it('a translated section is not marked; an English one is, text by text', async () => {
+    const claims = [{ question: 'Who struck first at the border crossing?', sideA: { label: 'A', text: 'One side says the army fired first.' }, sideB: { label: 'B', text: 'The other side denies it.' }, resolution: 'Unresolved' }];
     const ClaimsMatrix = (await import('../../src/components/static/ClaimsMatrix.astro')).default;
     const translated = clean(await container.renderToString(ClaimsMatrix, { props: { claims, locale: 'es' } }));
-    expect(translated).toMatch(/<div class="claims-list">/);
+    expect(translated).not.toMatch(/lang="en"/);
     const english = clean(await container.renderToString(ClaimsMatrix, { props: { claims, locale: 'es', english: true } }));
-    expect(english).toMatch(/<div class="claims-list" lang="en">/);
+    expect(english).toMatch(/<span class="claim-question-text" lang="en">Who struck first/);
+    expect(english).toMatch(/<div class="claim-side-text" lang="en">One side says/);
+    // The labels around the data are the page's own language.
+    expect(english).toMatch(/Fuente A:/);
     const enPage = clean(await container.renderToString(ClaimsMatrix, { props: { claims, locale: 'en', english: true } }));
-    expect(enPage).toMatch(/<div class="claims-list">/);
+    expect(enPage).not.toMatch(/lang="/);
+  });
+
+  it('a Spanish quote in the English file is not declared English (audit round 3, SEO #11a)', async () => {
+    const political = [{ name: 'Clara Brugada', role: 'Jefa de Gobierno de la Ciudad de México', initial: 'C', avatar: 'other', quote: 'No vamos a permitir que la violencia se imponga sobre la ley en la Ciudad de México.' }];
+    const PoliticalGrid = (await import('../../src/components/static/PoliticalGrid.astro')).default;
+    const es = clean(await container.renderToString(PoliticalGrid, { props: { political, locale: 'es', english: true } }));
+    expect(es).toMatch(/<div class="pol-quote">No vamos/);
+    expect(es).not.toMatch(/lang="en"/);
+    const fr = clean(await container.renderToString(PoliticalGrid, { props: { political, locale: 'fr', english: true } }));
+    expect(fr).toMatch(/<div class="pol-quote" lang="es">No vamos/);
   });
 
   // The footer note comes from meta.json. It went unmarked whenever the Spanish
@@ -406,5 +421,71 @@ describe('a frozen tracker says it is paused', () => {
     const en = pages.get('en')!;
     expect(en).not.toContain('with daily updates adding new developments');
     expect(en).toContain('They resume on their own when new reporting appears.');
+  });
+});
+
+describe('round 3: language switcher, mobile structure, legend, localized description', () => {
+  const header = (p: string) => clean(/<header class="site-header"[\s\S]*?<\/header>/.exec(p)?.[0] ?? '');
+
+  it('the header links the page in every other language, the current one marked (audit round 3, web #6)', () => {
+    for (const { locale, prefix } of ROUTES) {
+      const h = header(html.get(locale)!);
+      const nav = /<nav class="lang-switch[^"]*"[^>]*>[\s\S]*?<\/nav>/.exec(h)?.[0] ?? '';
+      expect(nav, locale).toContain(`aria-current="page" lang="${locale}"`);
+      for (const other of ROUTES.filter((r) => r.locale !== locale)) {
+        expect(nav, `${locale} → ${other.locale}`).toContain(`href="/${other.prefix}${SLUG}/" hreflang="${other.locale}"`);
+      }
+      expect(nav).not.toContain(`href="/${prefix}${SLUG}/" hreflang="${locale}"`);
+    }
+  });
+
+  it('the mobile layout has its own main region for the skip link, and the shell gets a language link (SEO #2)', () => {
+    for (const { locale } of ROUTES) {
+      const page = clean(html.get(locale)!);
+      const mobile = /<div class="mobile-layout">[\s\S]*$/.exec(page)?.[0] ?? '';
+      expect(mobile, locale).toMatch(/<div role="main" id="main-content-mobile" data-skip-target/);
+      const shell = islands(page).find((i) => i.name === 'MobileTabShellLoader')!;
+      expect(shell.props, locale).toMatch(/"languageLink":\[0,\{"href":\[0,"\/(es\/)?iran-conflict\/"\]/);
+    }
+    // One <main> element per page: the mobile region is a div.
+    expect((html.get('en')!.match(/<main\b/g) ?? []).length).toBe(1);
+  });
+
+  it('the tier legend comes from the fixed table, in the page language (SEO #5b, #6)', () => {
+    const legend = (p: string) => clean(/<section class="source-legend[\s\S]*?<\/section>/.exec(p)?.[0] ?? '');
+    const en = legend(html.get('en')!);
+    // IRNA and Xinhua are outlets: never in the tier 1 row.
+    const tier1 = /Tier 1 —[\s\S]*?<\/div>\s*<\/div>/.exec(en)?.[0] ?? '';
+    expect(tier1).toContain('*.gov');
+    expect(tier1).not.toMatch(/IRNA|Xinhua/);
+    expect(en).toContain('/methodology/#tiers');
+    const es = legend(html.get('es')!);
+    expect(es).toContain('Clasificación de fuentes por tier');
+    expect(es).toContain('/es/methodology/#tiers');
+    expect(legend(html.get('fr')!)).toContain('Classification des sources par tier');
+  });
+
+  it('a localized dashboard with a translated meta describes itself in its language (SEO #5a)', () => {
+    const description = (p: string) => /<meta name="description" content="([^"]*)"/.exec(p)?.[1] ?? '';
+    for (const { locale } of ROUTES) {
+      const d = description(html.get(locale)!);
+      expect(d.length, locale).toBeLessThanOrEqual(170);
+      const data = loadTrackerData(SLUG, loadTrackerConfig(SLUG)!.eraLabel, locale === 'en' ? undefined : locale);
+      if (locale !== 'en' && !data.englishFallback?.meta) {
+        expect(d, locale).not.toBe(description(html.get('en')!));
+      }
+    }
+  });
+
+  it('the FAQ promises no "every 1 day(s)" schedule (SEO #12)', () => {
+    expect(html.get('en')).not.toContain('updated every 1 day(s)');
+    expect(html.get('en')).toContain('every 15 minutes');
+  });
+
+  it('the military section heading is server-rendered in the page language (SEO #5c)', () => {
+    const es = clean(html.get('es')!);
+    const island = /<astro-island[^>]*component-url="[^"]*MilitaryTabs[^"]*"[\s\S]*?<\/astro-island>/.exec(es)?.[0] ?? '';
+    expect(island).toContain('Operaciones militares');
+    expect(island).not.toContain('Military Operations');
   });
 });

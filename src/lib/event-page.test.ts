@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { clipAtWord, eventArticleDates, eventMetaDescription, eventPageTitle, latestInTracker } from './event-page';
+import { SITE_LAUNCH_DAY, clipAtWord, eventArticleDates, eventMetaDescription, eventPageTitle, latestInTracker } from './event-page';
 
 describe('clipAtWord', () => {
   it('leaves short text alone', () => {
@@ -42,10 +42,23 @@ describe('eventArticleDates', () => {
     expect(eventArticleDates({ resolvedDate: '1940-06-10', lastUpdated: '2026-07-16T00:00:00Z' }))
       .toEqual({ datePublished: '2026-07-16T00:00:00Z', dateModified: '2026-07-16T00:00:00Z' });
     expect(eventArticleDates({ resolvedDate: '1940-06-10' })).toEqual({});
+    expect(eventArticleDates({ resolvedDate: '2025-12-31' })).toEqual({});
+  });
+  it('dates an event written after the site existed by its own day when there is no lastUpdated', () => {
+    expect(eventArticleDates({ resolvedDate: '2026-12-10' }))
+      .toEqual({ datePublished: '2026-12-10', dateModified: '2026-12-10' });
+    expect(eventArticleDates({ resolvedDate: SITE_LAUNCH_DAY })).toEqual({ datePublished: SITE_LAUNCH_DAY, dateModified: SITE_LAUNCH_DAY });
+  });
+  it('publishes on the event day and modifies on lastUpdated', () => {
+    expect(eventArticleDates({ resolvedDate: '2026-12-10', lastUpdated: '2026-12-12T08:00:00Z' }))
+      .toEqual({ datePublished: '2026-12-10', dateModified: '2026-12-12T08:00:00Z' });
   });
   it('ignores a stamp older than the event or unparseable', () => {
-    expect(eventArticleDates({ resolvedDate: '2026-12-10', lastUpdated: '2026-03-12' })).toEqual({});
-    expect(eventArticleDates({ resolvedDate: '2026-12-10', lastUpdated: 'yesterday' })).toEqual({});
+    expect(eventArticleDates({ resolvedDate: '2026-12-10', lastUpdated: '2026-03-12' }))
+      .toEqual({ datePublished: '2026-12-10', dateModified: '2026-12-10' });
+    expect(eventArticleDates({ resolvedDate: '2026-12-10', lastUpdated: 'yesterday' }))
+      .toEqual({ datePublished: '2026-12-10', dateModified: '2026-12-10' });
+    expect(eventArticleDates({ resolvedDate: '1990-01-01', lastUpdated: 'yesterday' })).toEqual({});
   });
 });
 

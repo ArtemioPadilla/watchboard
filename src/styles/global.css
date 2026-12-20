@@ -121,6 +121,34 @@ body {
   top: 0;
 }
 
+/* "Skip map" (IntelMap): hidden until focused, then shown over the map's top
+   left corner. Its target is an empty span after the map. */
+.map-skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.map-skip-link:focus {
+  position: relative;
+  display: inline-block;
+  width: auto;
+  height: auto;
+  clip: auto;
+  margin: 0 0 0.5rem;
+  padding: 0.4rem 0.8rem;
+  background: #c0392b;
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  border-radius: 4px;
+  text-decoration: none;
+  z-index: 200;
+}
+.map-skip-target:focus { outline: none; }
+
 /* The skip target takes focus (tabindex="-1", src/lib/skip-link.ts) so the
    next Tab starts inside it; a ring around the whole page would be noise. */
 #main-content:focus {
@@ -1523,6 +1551,11 @@ body::before {
   color: var(--text-secondary);
   text-decoration: none;
   transition: color 0.2s;
+  /* 24 px targets (WCAG 2.5.8): the wrapped links were 18.4 px tall on
+     phones, axe target-size ×6 on event pages (audit round 3, SEO #11b). */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 .footer-links a:hover { color: var(--text-primary); }
 .footer-sep { color: var(--text-muted); }

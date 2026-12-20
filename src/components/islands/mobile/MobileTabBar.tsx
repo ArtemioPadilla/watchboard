@@ -17,7 +17,7 @@ const TAB_ICONS: Record<MobileTab, string> = {
   intel: '💬',
 };
 
-const TAB_LABEL_KEYS: Record<MobileTab, string> = {
+export const TAB_LABEL_KEYS: Record<MobileTab, string> = {
   map: 'mobile.map',
   feed: 'mobile.feed',
   data: 'mobile.data',

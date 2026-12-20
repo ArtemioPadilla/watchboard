@@ -11,6 +11,8 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { getSeoIndex } from '../src/lib/seo-index';
+import { briefingIndexable } from '../src/lib/seo';
+import { SITE_LAUNCH_DAY } from '../src/lib/event-page';
 import { canonicals, fullHreflangSet, hreflangs, robots } from './helpers/html-head';
 
 const DIST = path.resolve(process.cwd(), 'dist');
@@ -148,6 +150,39 @@ describe.skipIf(!hasDist)('built site SEO', () => {
         es: `${SITE}/es/entity/${id}/`,
         'x-default': `${SITE}/entity/${id}/`,
       });
+    }
+  });
+
+  // Audit round 3, SEO #4: historical or one-event briefings were indexed as
+  // NewsArticles dated on the historical day.
+  it('briefings: only 2026 days with 3+ events are indexed and in the sitemap; none is a NewsArticle', () => {
+    const entries = sitemapEntries(sitemapXml());
+    const dir = path.join(DIST, 'briefing');
+    const days = fs.readdirSync(dir).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d));
+    expect(days.length).toBeGreaterThan(100);
+    let indexed = 0;
+    for (const day of days) {
+      const html = page(`briefing/${day}/index.html`);
+      const expected = briefingIndexable(day, index!.briefingEvents?.get(day) ?? 0);
+      expect(robots(html) === undefined, day).toBe(expected);
+      expect(entries.has(`${SITE}/briefing/${day}/`), `${day} in sitemap`).toBe(expected);
+      expect(canonicals(html), day).toEqual([`${SITE}/briefing/${day}/`]);
+      expect(html, day).not.toContain('"@type":"NewsArticle"');
+      if (expected) indexed++;
+    }
+    expect(indexed).toBeGreaterThan(0);
+    expect(indexed).toBeLessThan(days.length / 2);
+  });
+
+  // Audit round 3, SEO #3: 56 % of event pages had no datePublished.
+  it('a 2026 event page declares datePublished', () => {
+    const dir = path.join(DIST, healthy, 'events');
+    const recent = fs.readdirSync(dir).filter((d) => d >= SITE_LAUNCH_DAY).slice(-20);
+    expect(recent.length).toBeGreaterThan(0);
+    for (const d of recent) {
+      const html = page(`${healthy}/events/${d}/index.html`);
+      expect(html, d).toMatch(/"datePublished":"\d{4}-\d{2}-\d{2}/);
+      expect(html, d).toMatch(/<meta property="article:published_time" content="\d{4}-\d{2}-\d{2}/);
     }
   });
 });

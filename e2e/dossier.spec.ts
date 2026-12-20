@@ -29,6 +29,16 @@ test.describe('Place dossier (E4)', () => {
     await expect(panel).toContainText(/Trackers|trackers/i);
     await expect(panel.locator('.dossier-list a.dossier-link').first()).toBeVisible();
 
+    // "Nearby events" links: map points are not events, and every link built
+    // as an event URL was a 404 (audit round 3, web #3). Each one now opens a
+    // page that exists.
+    const nearby = await panel.locator('.dossier-section').filter({ hasText: /Nearby|cercanos/i }).locator('a.dossier-link').evaluateAll((els) => els.map((e) => e.getAttribute('href') ?? ''));
+    expect(nearby.length, 'Baghdad has nearby points').toBeGreaterThan(0);
+    for (const href of nearby.slice(0, 5)) {
+      const res = await page.request.get(href);
+      expect(res.status(), href).toBe(200);
+    }
+
     await page.keyboard.press('Escape');
     await expect(panel).toHaveCount(0);
   });

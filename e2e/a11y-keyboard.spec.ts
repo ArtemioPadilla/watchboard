@@ -194,3 +194,88 @@ test.describe('touch targets on an iPhone 13 (A8)', () => {
     expect(await smallTargets(page)).toEqual([]);
   });
 });
+
+/** Tab from the page's top until focus leaves `scope`, counting the stops inside it. */
+async function tabStopsInside(page: Page, scope: string, maxTabs = 400): Promise<{ inside: number; entered: boolean; left: boolean }> {
+  let inside = 0;
+  let entered = false;
+  for (let i = 0; i < maxTabs; i++) {
+    await page.keyboard.press('Tab');
+    const isIn = await page.evaluate((sel) => !!document.activeElement?.closest(sel), scope);
+    if (isIn) { inside++; entered = true; } else if (entered) return { inside, entered, left: true };
+  }
+  return { inside, entered, left: false };
+}
+
+test.describe('tracker map keyboard (audit round 3, SEO #1)', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('the markers are one Tab stop: arrows move, Enter selects, "Skip map" jumps past it', async ({ page }) => {
+    await page.addInitScript(TOUR_DONE);
+    await page.goto('./iran-conflict/', { waitUntil: 'load' });
+    const map = page.locator('.desktop-layout .leaflet-container');
+    await expect(map).toBeVisible({ timeout: 60_000 });
+    const markers = map.locator('.leaflet-interactive[role="button"][aria-label]');
+    await expect.poll(() => markers.count(), { timeout: 30_000 }).toBeGreaterThan(20);
+    // Exactly one marker in the Tab order.
+    await expect(map.locator('.leaflet-interactive[tabindex="0"]')).toHaveCount(1);
+
+    // Real Tab presses: 226 stops before round 3; the container, one marker,
+    // two zoom buttons and the attribution links now.
+    await page.locator('body').focus();
+    const stops = await tabStopsInside(page, '.desktop-layout .leaflet-container');
+    expect(stops.left, 'focus leaves the map').toBe(true);
+    expect(stops.inside).toBeLessThanOrEqual(10);
+
+    const first = map.locator('.leaflet-interactive[tabindex="0"]');
+    await first.focus();
+    const firstName = await first.getAttribute('aria-label');
+    await page.keyboard.press('ArrowRight');
+    const moved = await page.evaluate(() => ({ name: document.activeElement?.getAttribute('aria-label'), tabindex: document.activeElement?.getAttribute('tabindex') }));
+    expect(moved.name).toBeTruthy();
+    expect(moved.name).not.toBe(firstName);
+    expect(moved.tabindex).toBe('0');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.desktop-layout .map-info-panel .map-info-title')).toHaveText(moved.name!);
+
+    const skip = page.locator('.desktop-layout .map-skip-link');
+    await skip.focus();
+    await expect(skip).toBeVisible();
+    await page.keyboard.press('Enter');
+    await expect.poll(() => page.evaluate(() => document.activeElement?.classList.contains('map-skip-target'))).toBe(true);
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => !!document.activeElement?.closest('.leaflet-container, .map-container'))).toBe(false);
+  });
+});
+
+test.describe('mobile dashboard (audit round 3, SEO #2 / web #2)', () => {
+  test.use(IPHONE_13);
+
+  test('has an h1, an h2 per tab, a main region the skip link reaches, and a language link', async ({ page }) => {
+    await page.addInitScript(TOUR_DONE);
+    await page.addInitScript(() => { try { localStorage.setItem('mtab-coach-gaza-war', '1'); } catch {} });
+    await page.goto('./es/gaza-war/', { waitUntil: 'load' });
+    await expect(page.locator('#tab-feed')).toBeVisible({ timeout: 120_000 });
+    const visible = (sel: string) => page.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length > 0).map((e) => e.textContent?.trim() ?? ''), sel);
+    expect(await visible('h1')).toHaveLength(1);
+    expect((await visible('h2')).length).toBeGreaterThan(0);
+    expect(await visible('main, [role="main"]')).toHaveLength(1);
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.skip-link')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe('main-content-mobile');
+    await expect(page.locator('.mtab-lang-link')).toHaveAttribute('href', '/gaza-war/');
+  });
+
+  test('the MAP tab draws the whole map, not one tile', async ({ page }) => {
+    await page.addInitScript(TOUR_DONE);
+    await page.addInitScript(() => { try { localStorage.setItem('mtab-coach-gaza-war', '1'); } catch {} });
+    await page.route('https://server.arcgisonline.com/**', (route) => route.fulfill({ status: 200, contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64') }));
+    await page.goto('./gaza-war/', { waitUntil: 'load' });
+    await page.locator('#tab-map').click({ timeout: 120_000 });
+    const map = page.locator('#tabpanel-map .leaflet-container');
+    await expect(map).toBeVisible({ timeout: 60_000 });
+    // Before round 3: one tile (the map was laid out while display:none).
+    await expect.poll(() => map.locator('img.leaflet-tile').count(), { timeout: 20_000 }).toBeGreaterThan(4);
+  });
+});

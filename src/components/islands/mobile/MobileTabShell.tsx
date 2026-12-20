@@ -2,7 +2,7 @@
 import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import type { PayloadEnglishFallback } from '../../../lib/tracker-data-payload';
 import MobileHeader from './MobileHeader';
-import MobileTabBar, { type MobileTab } from './MobileTabBar';
+import MobileTabBar, { TAB_LABEL_KEYS, type MobileTab } from './MobileTabBar';
 import MobileMapTab from './MobileMapTab';
 import MobileFeedTab from './MobileFeedTab';
 import MobileDataTab from './MobileDataTab';
@@ -22,6 +22,7 @@ const SWIPE_THRESHOLD = 80;
 interface Props {
   // Config
   operationName: string;
+  languageLink?: { href: string; locale: string; name: string };
   trackerSlug: string;
   globeEnabled?: boolean;
   isHistorical?: boolean;
@@ -67,6 +68,11 @@ export default function MobileTabShell(props: Props) {
       <MobileTabShellInner {...props} />
     </IslandErrorBoundary>
   );
+}
+
+/** One h2 per tab panel (sr-only): the mobile dashboard had no headings at all. */
+function TabHeading({ tab, locale }: { tab: MobileTab; locale: ReturnType<typeof useLocale> }) {
+  return <h2 className="sr-only">{t(TAB_LABEL_KEYS[tab] as Parameters<typeof t>[0], locale)}</h2>;
 }
 
 function MobileTabShellInner(props: Props) {
@@ -144,6 +150,7 @@ function MobileTabShellInner(props: Props) {
     <div className="mtab-shell">
       <MobileHeader
         operationName={props.operationName}
+        languageLink={props.languageLink}
         trackerSlug={props.trackerSlug}
         mapMode={mapMode}
         onToggleMapMode={toggleMapMode}
@@ -167,6 +174,7 @@ function MobileTabShellInner(props: Props) {
             height: '100%',
           }}
         >
+          <TabHeading tab="map" locale={locale} />
           <MobileMapTab
             mode={mapMode}
             points={props.mapPoints}
@@ -190,6 +198,7 @@ function MobileTabShellInner(props: Props) {
 
         {activeTab === 'feed' && (
           <div id="tabpanel-feed" role="tabpanel" aria-labelledby="tab-feed">
+            <TabHeading tab="feed" locale={locale} />
             <MobileFeedTab
               heroSubtitle={props.heroSubtitle}
               events={props.events}
@@ -202,6 +211,7 @@ function MobileTabShellInner(props: Props) {
 
         {activeTab === 'data' && (
           <div id="tabpanel-data" role="tabpanel" aria-labelledby="tab-data">
+            <TabHeading tab="data" locale={locale} />
             <MobileDataTab
               kpis={props.kpis}
               casualties={props.casualties}
@@ -215,6 +225,7 @@ function MobileTabShellInner(props: Props) {
 
         {activeTab === 'intel' && (
           <div id="tabpanel-intel" role="tabpanel" aria-labelledby="tab-intel">
+            <TabHeading tab="intel" locale={locale} />
             <MobileIntelTab
               claims={props.claims}
               political={props.political}

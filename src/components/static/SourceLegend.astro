@@ -1,32 +1,78 @@
 ---
----
-<section class="source-legend fade-in">
-  <div class="legend-title">Source Tier Classification</div>
-  <div class="legend-grid">
-    <div class="legend-item"><div class="legend-dot t1"></div><div class="legend-text"><strong>Tier 1 — Primary/Official</strong><br/>CENTCOM, IDF, White House, IAEA, UN, IRNA, Xinhua official statements</div></div>
-    <div class="legend-item"><div class="legend-dot t2"></div><div class="legend-text"><strong>Tier 2 — Major Outlet</strong><br/>Reuters, AP, CNN, BBC, Al Jazeera, Xinhua, CGTN, Bloomberg, WaPo, NYT</div></div>
-    <div class="legend-item"><div class="legend-dot t3"></div><div class="legend-text"><strong>Tier 3 — Institutional</strong><br/>Oxford Economics, CSIS, HRW, HRANA, Hengaw, NetBlocks, ICG, Amnesty</div></div>
-    <div class="legend-item"><div class="legend-dot t4"></div><div class="legend-text"><strong>Tier 4 — Unverified</strong><br/>Social media, unattributed military claims, unattributed video, diaspora accounts</div></div>
-  </div>
+/**
+ * Source tier legend under the dashboard.
+ *
+ * It used to be hand-written English with Iran-war examples on every tracker
+ * (BTS, Mexico…) and put "IRNA, Xinhua official statements" in tier 1, which
+ * the fixed table refuses: a news outlet is tier 2 at best (audit round 3,
+ * SEO #5b/#6). The examples now come from the table itself
+ * (`tierRows`, src/lib/source-tiers.ts, as /methodology/ shows them) and
+ * every label is in the page's language.
+ */
+import { tierRows } from '../../lib/methodology';
+import { methodologyPath } from '../../lib/ai-disclosure';
+import { t, type Locale } from '../../i18n/translations';
 
-  <div class="legend-title" style="margin-top: 2rem;">Multi-Pole Sourcing</div>
-  <div class="legend-subtitle">Events are sourced from four global media perspectives to surface contrasting narratives</div>
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'en' } = Astro.props;
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const rows = tierRows(6);
+// /methodology/ exists in English and Spanish.
+const methodologyHref = `${methodologyPath(locale === 'es' ? 'es' : 'en', basePath)}#tiers`;
+type Key = Parameters<typeof t>[0];
+const tierName = (tier: number) => t(`legend.tier${tier}Name` as Key, locale);
+const tierDesc = (tier: number) => t(`legend.tier${tier}Desc` as Key, locale);
+const POLES = [
+  { cls: 'western', badge: 'W', key: 'legend.poleWestern', examples: 'Reuters, AP, BBC, CNN, The New York Times, Le Monde, El País' },
+  { cls: 'middle_eastern', badge: 'ME', key: 'legend.poleMiddleEastern', examples: 'Al Jazeera, Al Arabiya, Anadolu, The Times of Israel, IRNA' },
+  { cls: 'eastern', badge: 'E', key: 'legend.poleEastern', examples: 'Xinhua, CGTN, TASS, Kyodo News, Yonhap, The Hindu' },
+  { cls: 'intl', badge: 'I', key: 'legend.poleInternational', examples: 'UN, IAEA, ICRC, WHO, HRW, Amnesty, ICG' },
+] as const;
+---
+<section class="source-legend fade-in" id="source-tiers">
+  <div class="legend-title">{t('legend.tierTitle', locale)}</div>
+  <div class="legend-grid">
+    {rows.map((r) => (
+      <div class="legend-item">
+        <div class={`legend-dot t${r.tier}`}></div>
+        <div class="legend-text">
+          <strong>Tier {r.tier} — {tierName(r.tier)}</strong><br/>
+          {tierDesc(r.tier)}
+          <span class="legend-examples"> {t('legend.examples', locale)}: {r.listed.join(', ')}{r.listedCount > r.listed.length ? '…' : ''}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+  <p class="legend-method"><a href={methodologyHref}>{t('legend.methodology', locale)}</a></p>
+
+  <div class="legend-title" style="margin-top: 2rem;">{t('legend.poleTitle', locale)}</div>
+  <div class="legend-subtitle">{t('legend.poleSubtitle', locale)}</div>
   <div class="legend-grid pole-grid">
-    <div class="legend-item">
-      <div class="pole-badge western">W</div>
-      <div class="legend-text"><strong>Western</strong><br/>White House, CENTCOM, IDF, State Dept, Reuters, AP, BBC, CNN, NYT, WaPo</div>
-    </div>
-    <div class="legend-item">
-      <div class="pole-badge middle_eastern">ME</div>
-      <div class="legend-text"><strong>Middle Eastern</strong><br/>Al Jazeera, IRNA, Press TV, Tehran Times, Al Arabiya, Al Mayadeen, Fars News</div>
-    </div>
-    <div class="legend-item">
-      <div class="pole-badge eastern">E</div>
-      <div class="legend-text"><strong>Eastern</strong><br/>Xinhua, CGTN, Global Times, TASS, Kyodo News, Yonhap</div>
-    </div>
-    <div class="legend-item">
-      <div class="pole-badge intl">I</div>
-      <div class="legend-text"><strong>International</strong><br/>UN, IAEA, ICRC, HRW, Amnesty, WHO, OPCW, CSIS, ICG</div>
-    </div>
+    {POLES.map((p) => (
+      <div class="legend-item">
+        <div class={`pole-badge ${p.cls}`}>{p.badge}</div>
+        <div class="legend-text"><strong>{t(p.key as Key, locale)}</strong><br/>{p.examples}</div>
+      </div>
+    ))}
   </div>
 </section>
+
+<style>
+  .legend-examples {
+    color: var(--text-muted);
+  }
+  .legend-method {
+    margin: 0.75rem 0 0;
+    font-size: 0.75rem;
+  }
+  .legend-method a {
+    color: var(--accent-blue);
+    display: inline-block;
+    min-height: 24px;
+    line-height: 24px;
+  }
+</style>

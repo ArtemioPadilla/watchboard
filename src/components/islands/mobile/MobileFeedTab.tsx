@@ -12,6 +12,10 @@ import { firstThumbnail, SMALL_THUMB_WIDTH } from '../../../lib/media-utils';
 import { eventTypeBadge } from '../../../lib/ontology/event-types';
 import { englishLookup, fallbackLang } from '../../../lib/fallback-lang';
 import type { PayloadEnglishFallback } from '../../../lib/tracker-data-payload';
+import { eventPermalink } from '../../../lib/event-slug';
+import { methodologyPath } from '../../../lib/ai-disclosure';
+
+const BASE: string = (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL || '/';
 
 interface Props {
   heroSubtitle: string;
@@ -267,7 +271,17 @@ export default function MobileFeedTab({ heroSubtitle, events, trackerSlug, engli
                     )
                   ))}
                 </div>
+                {/* The chips say T1–T4 and nothing on the phone explained them (audit round 3). */}
+                <p className="mtab-tier-legend">
+                  {t('feed.tierLegend', locale)}{' '}
+                  <a href={methodologyPath(locale === 'es' ? 'es' : 'en', BASE)}>{t('feed.tierLegendLink', locale)}</a>
+                </p>
               </div>
+            )}
+            {trackerSlug && (
+              <a className="mtab-sheet-permalink" href={eventPermalink(trackerSlug, selectedEvent.resolvedDate, selectedEvent.id, BASE)}>
+                {t('feed.eventPage', locale)} →
+              </a>
             )}
           </div>
         </div>
