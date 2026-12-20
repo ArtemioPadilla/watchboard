@@ -20,6 +20,10 @@ evidence is written next to it: a masked `***` for the name in a run log
 (the value is non-empty), a Worker route answering as configured, or a
 metrics file holding data only that credential can fetch.
 
+**Variables re-checked 2026-12-20** from run logs, since that session could
+not read `gh variable list` either: see "Variables" below for what the logs
+show and what only the owner's `gh variable list` can settle.
+
 `docs/self-hosting.md` is the companion table: it is generated from
 `process.env.*` reads in the code and gated in CI by
 `scripts/list-env-vars.ts --check`. **That file is for someone running their
@@ -315,15 +319,48 @@ curl -s https://push.watchboard.dev/newsletter/status   # {"configured":true,…
 
 ## Variables
 
-**Several variables are set.** On 2026-12-19 the security audit's
-`gh variable list` returned these names: `CLAUDE_MODEL`, `DECIDER_PREFILTER`,
-`ELEVENLABS_VOICE_EN`, `ELEVENLABS_VOICE_ES`, `ENABLE_FRESHNESS_CHECK`,
-`KPI_REFRESH_TRACKERS`, `LIGHT_SCAN_MAX_AGE_MIN`, `META_FB_PAGE_ID`,
-`META_IG_USER_ID`, `NEWSLETTER_FROM`, `NEWSLETTER_POSTAL_ADDRESS`,
-`NEWSLETTER_SEND_MODE`, `POSTHOG_API_HOST`, `POSTHOG_PROJECT_ID`,
-`TRACKER_DRAFTS_PER_WEEK`, `VIDEO_CUT`, `VIDEO_FORMAT`, `X_AUTO_MODE`,
-`X_POSTING_ENABLED` (values not recorded here — `gh variable list` shows
-them). The ones not set fall back to their defaults, which is why some
+**Which variables are set has to come from `gh variable list`, run by the
+owner.** The Actions-variables API answers 403 to the cloud sessions that
+maintain this file, and what this paragraph said until 2026-12-20 was wrong:
+it listed nineteen names as "returned by the security audit's `gh variable
+list`" on 2026-12-19, while the top of this file says that audit could not
+read the list. The nineteen were the `vars.*` names in the workflows (the 22
+they read on 2026-12-20 minus the three newest, `KPI_REFRESH_ADAPTIVE`,
+`NIGHTLY_MAX_TRACKERS` and `PULSE_MAX_PER_NIGHT`) — a list of what is *read*,
+not of what is *set*. `CLAUDE.md` named five on the same day, with no source
+either.
+
+```bash
+gh variable list --repo ArtemioPadilla/watchboard   # the only complete answer
+```
+
+What a session can check is a run log. A step that passes a variable through
+`env:` prints the value it received (variables are not masked), and an unset
+one prints empty. Read that way — a snapshot of each run, not of today:
+
+| variable | in the run log | run |
+| --- | --- | --- |
+| `X_POSTING_ENABLED` | `true` | post-social-queue 50546891237, 2026-12-19 |
+| `X_AUTO_MODE` | `rules` | same run |
+| `TRACKER_DRAFTS_PER_WEEK` | `5` | tracker-lifecycle 50475479652, 2026-12-19 |
+| `LIGHT_SCAN_MAX_AGE_MIN` | `30` | credential-canary 50558233335 (delivery job), 2026-12-20 |
+| `POSTHOG_PROJECT_ID` | a numeric id | metrics-daily 50450538005, 2026-12-19 |
+| `NEWSLETTER_POSTAL_ADDRESS` | has a value | newsletter 49479871576, 2026-12-15 |
+| `POSTHOG_API_HOST` | empty | metrics-daily 50450538005, 2026-12-19 |
+| `KPI_REFRESH_TRACKERS` | empty | kpi-refresh 50465491876, 2026-12-19 |
+| `VIDEO_FORMAT` | empty | video-formats 50564148134, 2026-12-20 |
+| `VIDEO_CUT`, `META_IG_USER_ID`, `META_FB_PAGE_ID`, `ELEVENLABS_VOICE_EN`, `ELEVENLABS_VOICE_ES` | empty | daily-video 50558282397, 2026-12-20 |
+| `NEWSLETTER_FROM`, `NEWSLETTER_SEND_MODE` | empty | newsletter 49479871576, 2026-12-15 |
+
+No log shows the other six. `CLAUDE_MODEL` is expanded inside `claude_args`,
+where `--model claude-sonnet-5-5` reads the same whether it is the default or
+the variable; `DECIDER_PREFILTER` and `ENABLE_FRESHNESS_CHECK` are read only
+in `if:` expressions; `KPI_REFRESH_ADAPTIVE`, `NIGHTLY_MAX_TRACKERS` and
+`PULSE_MAX_PER_NIGHT` reached their workflows on 2026-12-19, after the runs
+above. To re-check one: `gh run view <id> --log | grep '<NAME>:'` on a recent
+run of the workflow in the last column of the table below.
+
+A variable that is not set falls back to its default, which is why some
 features look broken when they are simply switched off.
 
 | variable | default when unset | set it to | workflow |
@@ -332,7 +369,7 @@ features look broken when they are simply switched off.
 | `X_AUTO_MODE` | **X posts only what a human approved in `/social/`** | `rules` once the preview reads well: X posts the rules judge's approvals itself — digest, data_viz, contested, cross_tracker, never breaking; English, text only, no repeats; ≤ 3 a day, 3 h apart; within budget. See "X" below | post-social-queue |
 | `X_ALLOW_AUTO_APPROVED` | — | **retired, delete it.** Ignored (with a warning) since `X_AUTO_MODE` replaced it | — |
 | `DECIDER_PREFILTER` | the heavy scan's decision-model prefilter runs whenever there are ≥ 3 candidates; its own gate (`src/lib/decider-gate.ts`) decides whether it may drop anything (closed = it only lists what it would drop) | `off` skips the prefilter steps entirely (kill switch; any other value = on). Read in `hourly-scan.yml` ("Count candidates for the decision model") | hourly-scan |
-| `CLAUDE_MODEL` | `claude-sonnet-5-5` | nothing, normally. Set it to roll the hourly scan back to an older model without a commit | hourly-scan |
+| `CLAUDE_MODEL` | `claude-sonnet-5-5` (`DEFAULT_CLAUDE_MODEL` in `scripts/lib/model.ts`, which a test holds every workflow to) | nothing, normally. Set it to move every agent to another model without a commit: all 12 workflows with a `claude-code-action` step pass `--model ${{ vars.CLAUDE_MODEL \|\| '<default>' }}` (the nightly's "Generate social queue via Claude" step is the one that does not yet, `MODEL_PENDING` in `tests/ci/agent-workflows.test.ts`) | batch-init-trackers, credential-canary, hourly-scan, init-tracker, kpi-refresh, seed-tracker, self-heal, self-review, tracker-lifecycle, translate-data, update-data, video-formats |
 | `PULSE_MAX_PER_NIGHT` | **8**: the activity pulse pulls at most 8 trackers a night forward of their cadence (`scripts/self-heal/pulse.ts`; the quota guard still applies to them) | an integer 0–50. `0` turns the pulls off (cadences still adapt and prompts still get the headlines); anything else that is not an integer falls back to 8 with a `::warning::` | update-data |
 | `NIGHTLY_MAX_TRACKERS` | **40**: the nightly takes at most 40 trackers by cadence (the most overdue first, by `lastNightlyRun`; the rest stay due for the next night). The pulse's pulls come on top | a positive integer; anything else falls back to 40 | update-data |
 | `META_IG_USER_ID` | Instagram adapter disabled | your Instagram professional account id | daily-video |
@@ -342,7 +379,7 @@ features look broken when they are simply switched off.
 | `YOUTUBE_PRIVACY_STATUS` | `private` | `public`, once you have watched a few land as private | daily-video (after #325) |
 | `POSTHOG_PROJECT_ID` | no PostHog numbers in `audience.json` | the numeric project id from PostHog's project settings | metrics-daily |
 | `POSTHOG_API_HOST` | `https://us.posthog.com` | `https://eu.posthog.com` only if the project lives in the EU cloud | metrics-daily |
-| `LIGHT_SCAN_MAX_AGE_MIN` | `60` — the delivery canary alerts when the last light scan is older | `30` once the Worker scheduler (#416) dispatches the light scan; GitHub's own `*/15` cron runs too late and too rarely for 30 | credential-canary (delivery job) |
+| `LIGHT_SCAN_MAX_AGE_MIN` | `60` — the delivery canary alerts when the last light scan is older | `30` while the Worker scheduler (#416) dispatches the light scan every 15 min, as it does since 2026-12-15 (the canary run of 2026-12-20 read `30`). Back to `60` if the Worker is down for long: GitHub's own schedule is only the hourly fallback now (`7 * * * *`, every 15 min until 2026-12-19) and starts late | credential-canary (delivery job) |
 | `VIDEO_CUT` | **alternates a week each** (decision V1, 9 Dec 2026): odd ISO weeks the daily brief — 23s, logo intro, three trackers, outro; even ISO weeks the hook-first cut — 18s, opens on a real headline at ~1s, on-screen CTA. Both carry 15.0s of news; the difference is 8.0s of bookend against 3.0s (#243). Each day's cut is recorded as `cut` in `video/state/daily-log.json` | nothing while comparing. `hook` or `daily` pins one cut and stops the alternation. Legacy breaking brief only (it runs only with `VIDEO_FORMAT=legacy`) — the progress brief has no hook variant | daily-video |
 | `VIDEO_FORMAT` | **the new formats publish** (`video-formats.yml`: the brief daily, the deep dive Mon/Wed/Fri; Kokoro voice, no ElevenLabs) and the legacy breaking brief (`daily-video.yml`, job `video`) does not run. See `docs/proposals/video-formats.md` | `legacy` to roll back: the legacy breaking brief publishes again and `video-formats.yml` only renders artifacts. The progress brief runs either way | video-formats, daily-video |
 | `TRACKER_DRAFTS_PER_WEEK` | **`0`: the story queue proposes no draft tracker** (owner decision "none for now", docs/proposals/trackers-scout-raiz.md) | a small integer such as `1`. The board issue "Cola de trackers (historias ausentes)" then offers that many "crear borrador" boxes a week, and only while `public/_metrics/quota.json` reads under 70 % (a fresh reading, at most 72 h old). Folding stories into existing trackers needs no budget | tracker-lifecycle (queue job) |

@@ -172,7 +172,7 @@ Automated tracker updates from the breaking-news pipeline, labelled as AI-genera
 Automated social posting — breaking news, daily digests, and analysis threads. Follow [@watchboard.bsky.social](https://bsky.app/profile/watchboard.bsky.social).
 
 ### RSS
-Global, breaking-news and per-tracker feeds, indexed at [watchboard.dev/feeds](https://watchboard.dev/feeds/) (HTML, JSON and an OPML bundle). There is no email newsletter: the sign-up form collected addresses that were never written to, so it was retired until a real email provider is in place.
+Global, breaking-news and per-tracker feeds, indexed at [watchboard.dev/feeds](https://watchboard.dev/feeds/) (HTML, JSON and an OPML bundle). A weekly email by topic, with double opt-in, is at [watchboard.dev/newsletter](https://watchboard.dev/newsletter/) ([español](https://watchboard.dev/es/newsletter/)); the form opens only while the email provider is configured and says "coming soon" otherwise. Addresses the earlier sign-up form collected were never emailed and are not used.
 
 ---
 
@@ -258,11 +258,11 @@ Contested figures are explicitly flagged with `'yes'`, `'evolving'`, `'heavily'`
 
 | Layer | Technology | Purpose |
 |-------|-----------|---------|
-| Framework | [Astro 5](https://astro.build) | Static site generation + TypeScript |
+| Framework | [Astro 7](https://astro.build) | Static site generation + TypeScript |
 | UI | [React 19](https://react.dev) | Interactive islands (map, timeline, globe) |
 | 3D Globe | [CesiumJS](https://cesium.com) + [Resium](https://resium.reearth.io) | Missile animations, satellites, cinematic mode |
 | 2D Map | [Leaflet](https://leafletjs.com) | Strike arcs, overlays, live flights, AIS ships |
-| Validation | [Zod 3](https://zod.dev) | Runtime schema validation for all data files |
+| Validation | [Zod 4](https://zod.dev) | Runtime schema validation for all data files |
 | Search | [Pagefind](https://pagefind.app) | Build-time full-text index, zero runtime JS |
 | AI | [Claude Code](https://claude.ai/code) (Max OAuth) | Nightly data updates via web search |
 | CI/CD | GitHub Actions | Build + deploy + nightly data refresh |
@@ -309,11 +309,11 @@ All data workflows use `claude-code-action` with a Claude Max subscription OAuth
 
 ### Breaking News Pipeline (two-tier)
 
-Two scheduled scans cover breaking news end-to-end:
+Two scans cover breaking news end-to-end, the first on a 15-minute clock and the second started by the first:
 
-**Light scan** (every 15 min, no LLM cost): polls a curated set of high-signal wires (Reuters, BBC, AP top-stories, GDELT) plus public real-time sources (Bluesky firehose for select OSINT/news accounts, Telegram public channels). Scores each candidate against active trackers via deterministic keyword matching (`src/lib/keyword-match.ts`). Score ≥ 0.85 → posts to Telegram **and** queues to `public/_hourly/pending-candidates.json` so the next heavy scan promotes it to AI triage and writes the tracker event. Score 0.5–0.85 → queue only. Score < 0.5 → discards to the audit log. Telegram is the realtime alert channel; only the heavy scan writes tracker JSON.
+**Light scan** (every 15 min, no LLM cost): polls a curated set of high-signal wires (Reuters, BBC, AP top-stories, GDELT) plus public real-time sources (Bluesky firehose for select OSINT/news accounts, Telegram public channels). Scores each candidate against active trackers via deterministic keyword matching (`src/lib/keyword-match.ts`). Score ≥ 0.85 → queued in `pending-candidates.json` so the next heavy scan triages it and writes the tracker event, **and** posted as an alert labelled automated and unverified (Telegram and Bluesky) when the publisher is tier 1-2, or two independent tier ≤ 3 publishers carry the story, and the headline reports an event. Score 0.25–0.85 → queue only. Score < 0.25 → discarded to the audit log. Only the heavy scan writes tracker JSON. The scan state lives on the `state/light-scan` branch, not on `main`.
 
-**Heavy scan** (every 6 h, Claude Sonnet triage): polls the wider RSS list (24+ sources) plus per-tracker dynamic feeds (`src/lib/tracker-feeds.ts` — adding a Mexican tracker auto-pulls Animal Político / La Jornada / El Universal / Aristegui; an Indian tracker auto-pulls The Hindu / Indian Express / Times of India; etc.) plus the same realtime sources. Reads `pending-candidates.json` from light scans and merges. Sonnet classifies each: update / new_tracker_suggestion / discard. Every decision is appended to `public/_hourly/triage-log.json`.
+**Heavy scan** (on demand, Claude Sonnet triage): the light scan dispatches it when something waits in the queue — at most every 60 min for a candidate ≥ 0.85, every 180 min otherwise, 3 times per 6 h and 10 per day; its own 6-hourly schedule is only the fallback. It polls the wider RSS list (24+ sources) plus per-tracker dynamic feeds (`src/lib/tracker-feeds.ts` — adding a Mexican tracker auto-pulls Animal Político / La Jornada / El Universal / Aristegui; an Indian tracker auto-pulls The Hindu / Indian Express / Times of India; etc.) plus the same realtime sources. Reads `pending-candidates.json` from light scans and merges. Sonnet classifies each: update / new_tracker / discard. An update becomes one job per tracker; a `new_tracker` goes to the story queue instead of creating one. Every decision is appended to `public/_hourly/triage-log.json`.
 
 **Audit page** (`/breaking-news-audit/`): public dashboard showing every triage decision in the last 14 days with filters by decision / scan type / score. Use this to spot rejected candidates that should have been accepted and tune thresholds.
 
@@ -321,10 +321,10 @@ Two scheduled scans cover breaking news end-to-end:
 |---|---|---|
 | **Poll** | curated wires + Bluesky + Telegram | full RSS (24+) + per-tracker dynamic feeds + Bluesky + Telegram + pending-candidates.json |
 | **Score / triage** | keyword-match (deterministic, no LLM) | Claude Sonnet triage |
-| **Above threshold** | Telegram post + queue to pending (≥ 0.85) | tracker update workflow |
-| **Below threshold** | queue 0.5–0.85, discard < 0.5 | discard |
+| **Above threshold** | queue to pending + gated public alert (≥ 0.85) | one update job per tracker |
+| **Below threshold** | queue 0.25–0.85, discard < 0.25 | discard |
 | **Audit** | append to `triage-log.json` | append to `triage-log.json` (+ 14-day prune) |
-| **Cadence** | 15 min | 6 h |
+| **Cadence** | 15 min (Cloudflare Worker dispatch; hourly GitHub schedule as fallback) | on demand, 60–180 min apart; 6 h schedule as fallback |
 
 ### Setup
 

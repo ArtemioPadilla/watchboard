@@ -103,11 +103,10 @@ const NO_BACKGROUND_EXEMPT = new Set([
   // Runs with --allowedTools "Read,Write,Edit": no Task tool to call.
   'update-data.yml:Generate social queue via Claude',
 ]);
-const NO_BACKGROUND_PENDING = new Set([
-  // Prompts owned by the hourly (AI-01/AI-03) and init/seed (AI-01) reworks.
-  'hourly-scan.yml',
-  'init-tracker.yml:Initialize tracker with Claude Code',
-]);
+// Empty since 2026-12-20: the hourly (AI-01/AI-03) and init/seed (AI-01)
+// prompts it listed forbid sub-agents now. Kept so a prompt another change
+// owns can be listed with a reason instead of being silently skipped.
+const NO_BACKGROUND_PENDING = new Set<string>([]);
 
 const key = (s: AgentStep) => `${s.file}:${s.name}`;
 const inSet = (set: Set<string>, s: AgentStep) => set.has(key(s)) || set.has(s.file);
