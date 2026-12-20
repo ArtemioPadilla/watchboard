@@ -1,0 +1,60 @@
+name: Prune merged branches
+# Deletes remote branches whose pull request was merged (and that did not move
+# afterwards), or that main fully contains (scripts/ci/prune-merged-branches.ts).
+# GitHub keeps refs/pull/<n>/head, so a PR page can restore its branch.
+#
+# Manual: a dry run by default; tick `apply` to delete. Weekly on its own it
+# applies the same rules, which is what the repo setting "Automatically delete
+# head branches" would do at merge time (238 branches had piled up by
+# 2026-12-20). Never touched: main, state/* (ADR-0005), gh-pages, a branch with
+# an open PR, the names in `keep`.
+on:
+  schedule:
+    - cron: '43 4 * * 1'   # Mondays 04:43 UTC
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Delete the listed branches (unticked = dry run, list only)'
+        type: boolean
+        default: false
+      keep:
+        description: 'Comma-separated branch names never to delete'
+        required: false
+        default: ''
+      also_closed:
+        description: 'Comma-separated branches of CLOSED, unmerged PRs that another PR replaced'
+        required: false
+        default: ''
+
+permissions: {}
+
+concurrency:
+  group: prune-branches
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write        # delete branch refs
+      pull-requests: read    # which branches have a merged or open PR
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/ci/prune-merged-branches.ts
+          sparse-checkout-cone-mode: false
+
+      - name: List (and, when asked, delete) merged branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPLY: ${{ github.event_name == 'schedule' || inputs.apply }}
+          KEEP: ${{ inputs.keep }}
+          ALSO_CLOSED: ${{ inputs.also_closed }}
+        run: |
+          set -o pipefail
+          MODE=--dry-run
+          if [ "$APPLY" = "true" ]; then MODE=--apply; fi
+          # No dependencies: the script imports node built-ins only.
+          npx --yes tsx@4 scripts/ci/prune-merged-branches.ts "$MODE" --keep "$KEEP" --also-closed "$ALSO_CLOSED" | tee -a "$GITHUB_STEP_SUMMARY"
