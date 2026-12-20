@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-20T10:24:48Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "lebanon-war-2026"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.arabnews.com/middle-east/hezbollah-gathers-for-show-of-force-in-major-beirut-rally-3017126",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
