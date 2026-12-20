@@ -4498,3 +4498,88 @@ body::before {
   padding: 2px 6px;
 }
 .cc-reticle--featured .cc-reticle-name { display: none; }
+
+/* ── Homepage globe: grouped markers (plan F3) ──
+   Trackers whose centres are close at the current zoom share one marker at
+   the true position of the lead tracker. The anchor is a 0×0 box on that
+   position; the counter sits to its right so the dot stays visible, and
+   opens the list of the trackers it stands for. CSS2DRenderer rewrites each
+   pin's z-index every frame, so an open list wins with !important. */
+.cc-cluster {
+  position: relative;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.cc-cluster--open { z-index: 2147483000 !important; }
+.cc-cluster-count {
+  position: absolute;
+  left: 16px;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.cc-cluster-chip {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  background: rgba(10, 11, 14, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+}
+.cc-cluster-count:hover .cc-cluster-chip,
+.cc-cluster--open .cc-cluster-chip { border-color: #fff; background: rgba(52, 152, 219, 0.9); }
+.cc-cluster-count:focus-visible { outline: 2px solid #fff; outline-offset: 1px; border-radius: 12px; }
+.cc-cluster-list {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  min-width: 180px;
+  max-height: 260px;
+  overflow-y: auto;
+  background: rgba(13, 17, 23, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+}
+.cc-cluster-list[hidden] { display: none; }
+.cc-cluster-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #e6edf3;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cc-cluster-item:hover,
+.cc-cluster-item:focus-visible { background: rgba(52, 152, 219, 0.22); outline: none; }
+.cc-cluster-item[aria-current='true'] { font-weight: 600; box-shadow: inset 2px 0 0 #fff; }
+.cc-cluster-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
