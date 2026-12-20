@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-20T17:55:11Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "lebanon-war-2026"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQOU9TRFNRVXVFMkJXWFhQUkdfSDcwRVJIMnhZT1NBOEdlcXNxQ0ltVE8zT3JaWGk1MUxZVHJhQTdoT0VpVmZDTmVwV1g0bU9STmdMX0Y2SnRXSF9mQ1V2aFp1WGZyVEx1VzNfRUVTVXhsQXhqUTBXYVJCajEtUXFwNlNZMHRZWmtXSml5WDRJbnpfVS10Y2JwUzNLVUhuQXV4WHZxZU5wbFN1dTh5OUZQLTN2SkxMOUhvaVpnYXZXVEo?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "http://www.jpost.com/middle-east/article-918775",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
