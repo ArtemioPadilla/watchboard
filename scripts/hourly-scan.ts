@@ -25,9 +25,30 @@ import {
   STRONG_PENDING_ALERT_HOURS,
   PATHS,
 } from './hourly-types.js';
-import { resolveFeedsForActiveTrackers } from '../src/lib/tracker-feeds.js';
+import { resolveFeedsForActiveTrackers, GENERAL_FEEDS } from '../src/lib/tracker-feeds.js';
 import { pollRealtimeSources } from '../src/lib/realtime-sources.js';
 import { loadAllTrackers } from './lib/load-trackers-node.js';
+import {
+  fetchGkgStream,
+  pickGkgCandidates,
+  GDELT_LASTUPDATE_URL,
+  GDELT_LASTUPDATE_TRANSLATION_URL,
+  MAX_FILES as GDELT_MAX_FILES,
+  TRANSLATION_LAG_MS,
+  type GkgRow,
+} from './lib/gdelt-gkg.js';
+import { buildKeywordIndices, routeCandidate } from '../src/lib/keyword-match.js';
+import { classifySource } from '../src/lib/source-tiers.js';
+import { parsePublishedAt } from './hourly-types.js';
+import {
+  applyObservations,
+  failedObservation,
+  observeDates,
+  summarizeHealth,
+  type SourceKind,
+  type SourceObservation,
+} from './lib/source-health.js';
+import { loadHealthFile, saveHealthFile } from './lib/source-health-node.js';
 
 // --- Constants ---
 
@@ -41,16 +62,12 @@ const STOPWORDS = new Set([
   'under', 'over', 'such', 'each', 'through', 'most', 'same',
 ]);
 
-const GDELT_ENDPOINT = 'https://api.gdeltproject.org/api/v2/doc/doc';
-const GDELT_THEMES =
-  'theme:TERROR OR theme:MILITARY OR theme:NATURAL_DISASTER OR theme:POLITICAL_VIOLENCE';
-
-/** Concurrent per-tracker GDELT queries. Kept modest — GDELT rate-limits. */
-const GDELT_BATCH_SIZE = 6;
-/** Wall-clock cap for the whole per-tracker GDELT phase. */
-const GDELT_PHASE_BUDGET_MS = 90_000;
-/** Consecutive failed queries after which the endpoint is treated as down. */
-const GDELT_FAILURE_STREAK_LIMIT = 8;
+/**
+ * GDELT comes from its 15-minute GKG file exports (scripts/lib/gdelt-gkg.ts).
+ * The DOC API it replaced delivered 0 items in every December 2026 run (429,
+ * text answers, resets). Budget for both streams together.
+ */
+const GDELT_PHASE_BUDGET_MS = 60_000;
 
 /**
  * How far before the previous heavy run the window starts. Covers items that
@@ -71,41 +88,11 @@ export const MAX_WINDOW_MS = 24 * 60 * 60 * 1000;
  */
 export const MAX_TRIAGE_CANDIDATES = 80;
 
-/** High-quality general RSS feeds for broad coverage */
-const GENERAL_RSS_FEEDS = [
-  // ── Tier 1: Major international wire services & broadsheets ──
-  // No Reuters: feeds.reuters.com has served no RSS since 2020 (the light
-  // scan's copy failed 97 of 97 runs, audits/latencia.md) and the failure was
-  // swallowed, so it read as a quiet feed rather than a dead one.
-  'https://rss.nytimes.com/services/xml/rss/nyt/World.xml',
-  'https://www.theguardian.com/world/rss',
-  'https://www.latimes.com/world-nation/rss2.0.xml',
-  // ── Tier 1: Aggregators ──
-  'https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en',
-  'https://news.google.com/rss?hl=es-419&gl=MX&ceid=MX:es-419',
-  // ── Tier 2: Regional powerhouses ──
-  'https://www.aljazeera.com/xml/rss/all.xml',               // Middle East & Global South
-  'https://feeds.bbci.co.uk/news/world/rss.xml',              // UK/Global
-  'https://feeds.bbci.co.uk/news/technology/rss.xml',         // Tech
-  'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml', // Science
-  'https://www.bbc.co.uk/mundo/index.xml',                    // LatAm Spanish
-  'https://www.france24.com/en/rss',                          // Africa & Francophone
-  'https://www.rfi.fr/en/rss',                                // Africa & Francophone
-  'https://rss.dw.com/xml/rss-en-world',                      // German perspective, global
-  'https://www.middleeasteye.net/rss',                        // MENA region
-  'https://www.scmp.com/rss/91/feed',                         // China & East Asia
-  'https://www.japantimes.co.jp/feed/',                       // Japan & East Asia
-  'https://www.thehindu.com/news/international/feeder/default.rss', // India & South Asia
-  // ── Tier 2: Humanitarian & conflict-specific ──
-  'https://reliefweb.int/updates/rss.xml',                    // UN humanitarian (Somalia, Sahel, etc.)
-  'https://news.un.org/feed/subscribe/en/news/all/rss.xml',   // UN official
-  'https://www.thenewhumanitarian.org/rss.xml',               // Crisis journalism
-  // ── Tier 2: LatAm & security ──
-  'https://elpais.com/rss/elpais/portada.xml',                // Spain & LatAm
-  'https://aristeguinoticias.com/feed/',                      // Mexico investigative
-  'https://www.insightcrime.org/feed/',                       // Organized crime LatAm
-  'https://www.borderreport.com/feed/',                       // US-Mexico border
-];
+/**
+ * Broad feeds every heavy run polls. The list lives in src/lib/tracker-feeds.ts
+ * with the country, region and domain feeds; re-exported for the census.
+ */
+export const GENERAL_RSS_FEEDS: string[] = GENERAL_FEEDS.map((f) => f.url);
 
 /** Union the static general feeds with dynamic per-tracker feeds. */
 function buildFeedList(): string[] {
@@ -125,9 +112,12 @@ interface RssItem {
   title: string;
   url: string;
   source: string;
+  /** Publication date, or the parse time when the item carries none (legacy). */
   timestamp: string;
   /** The item's description (scripts/hourly-types.ts feedSummary). */
   summary?: string;
+  /** The item's own publication date; null when absent or unparseable. */
+  publishedAt?: string | null;
 }
 
 /** What one source family did in a run: attempted, worked, failed and why. */
@@ -144,8 +134,7 @@ export interface SourceTally {
 export interface SourceReport {
   rssTracker: SourceTally;
   rssGeneral: SourceTally;
-  gdeltTracker: SourceTally;
-  gdeltGlobal: SourceTally;
+  gdelt: SourceTally;
 }
 
 export const emptyTally = (): SourceTally => ({ attempted: 0, ok: 0, failed: [], skipped: 0, items: 0 });
@@ -153,8 +142,7 @@ export const emptyTally = (): SourceTally => ({ attempted: 0, ok: 0, failed: [],
 const SOURCE_LABELS: Record<keyof SourceReport, string> = {
   rssTracker: 'RSS (tracker feeds)',
   rssGeneral: 'RSS (general feeds)',
-  gdeltTracker: 'GDELT (per tracker)',
-  gdeltGlobal: 'GDELT (global sweep)',
+  gdelt: 'GDELT (GKG files)',
 };
 
 /**
@@ -230,19 +218,25 @@ export function matchTrackerByKeywords(
 }
 
 /**
- * Parses RSS 2.0 or Atom XML and returns normalized items.
+ * Parses RSS 2.0, RSS 1.0 (RDF) or Atom XML and returns normalized items.
+ *
+ * RDF (nature.com, AllAfrica, DW's rdf feeds, Taipei Times) puts its items
+ * beside the channel and dates them with `dc:date`; it used to read as "not
+ * an RSS or Atom document". An unparseable date no longer throws (it failed
+ * the whole feed); `publishedAt` is null for it and for an undated item.
  */
 export function parseRssFeed(xml: string): RssItem[] {
   const parsed = XML_PARSER.parse(xml);
   const items: RssItem[] = [];
 
-  // RSS 2.0 format
-  if (parsed.rss?.channel) {
-    const channel = parsed.rss.channel;
-    const rawItems = Array.isArray(channel.item)
-      ? channel.item
-      : channel.item
-        ? [channel.item]
+  // RSS 2.0 format, or RSS 1.0 (RDF)
+  const rdf = parsed['rdf:RDF'];
+  if (parsed.rss?.channel || rdf) {
+    const holder = parsed.rss?.channel ?? rdf;
+    const rawItems = Array.isArray(holder.item)
+      ? holder.item
+      : holder.item
+        ? [holder.item]
         : [];
 
     for (const item of rawItems) {
@@ -253,10 +247,8 @@ export function parseRssFeed(xml: string): RssItem[] {
           : typeof item.guid === 'string'
             ? item.guid.trim()
             : '';
-      const timestamp =
-        typeof item.pubDate === 'string'
-          ? new Date(item.pubDate).toISOString()
-          : new Date().toISOString();
+      const publishedAt = parsePublishedAt(item.pubDate ?? item['dc:date']);
+      const timestamp = publishedAt ?? new Date().toISOString();
       const source =
         typeof item.source === 'string'
           ? item.source.trim()
@@ -266,7 +258,7 @@ export function parseRssFeed(xml: string): RssItem[] {
 
       if (title && url) {
         const summary = feedSummary(item.description, title);
-        items.push({ title, url, source, timestamp, ...(summary ? { summary } : {}) });
+        items.push({ title, url, source, timestamp, publishedAt, ...(summary ? { summary } : {}) });
       }
     }
     return items;
@@ -303,19 +295,15 @@ export function parseRssFeed(xml: string): RssItem[] {
         url = entry.link.trim();
       }
 
-      const timestamp =
-        typeof entry.updated === 'string'
-          ? new Date(entry.updated).toISOString()
-          : typeof entry.published === 'string'
-            ? new Date(entry.published).toISOString()
-            : new Date().toISOString();
+      const publishedAt = parsePublishedAt(entry.updated ?? entry.published);
+      const timestamp = publishedAt ?? new Date().toISOString();
 
       const source =
         typeof entry.author?.name === 'string' ? entry.author.name.trim() : '';
 
       if (title && url) {
         const summary = feedSummary(entry.summary, title);
-        items.push({ title, url, source, timestamp, ...(summary ? { summary } : {}) });
+        items.push({ title, url, source, timestamp, publishedAt, ...(summary ? { summary } : {}) });
       }
     }
     return items;
@@ -512,86 +500,11 @@ function collectEventUrls(slug: string, daysBack: number): Set<string> {
   return urls;
 }
 
-/**
- * Fetches a GDELT query and returns raw article data.
- *
- * `items` is `null` when the request itself failed (network error, timeout,
- * non-OK status) as opposed to succeeding with no articles, and `error` says
- * why. Callers use that distinction to trip a circuit breaker when the
- * endpoint is unreachable — see the GDELT phase in `scan()` — and to log a
- * failure as a failure rather than as "0 articles".
- */
-async function queryGdelt(
-  query: string,
-  maxRecords: number = 25,
-  timespanMinutes: number = 120,
-): Promise<{ items: RssItem[] | null; error?: string }> {
-  const params = new URLSearchParams({
-    query,
-    mode: 'ArtList',
-    maxrecords: String(maxRecords),
-    timespan: `${Math.max(15, Math.ceil(timespanMinutes))}min`,
-    sort: 'DateDesc',
-    format: 'json',
-  });
-
-  const url = `${GDELT_ENDPOINT}?${params.toString()}`;
-
-  try {
-    const resp = await fetch(url, {
-      signal: AbortSignal.timeout(15_000),
-      headers: { 'User-Agent': 'Watchboard/1.0 hourly-scan' },
-    });
-    if (!resp.ok) return { items: null, error: `HTTP ${resp.status}` };
-    const data = await resp.json();
-    const articles = data?.articles ?? [];
-    const items: RssItem[] = articles.map(
-      (a: { title?: string; url?: string; domain?: string; seendate?: string }) => ({
-        title: a.title ?? '',
-        url: a.url ?? '',
-        source: a.domain ?? '',
-        timestamp: a.seendate
-          ? new Date(
-              a.seendate.replace(
-                /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/,
-                '$1-$2-$3T$4:$5:$6Z',
-              ),
-            ).toISOString()
-          : new Date().toISOString(),
-      }),
-    );
-    return { items };
-  } catch (err) {
-    return { items: null, error: errorReason(err) };
-  }
-}
-
 /** Short reason for a failed fetch: "timeout", or the error's own message. */
 function errorReason(err: unknown): string {
   const e = err as { name?: string; message?: string; cause?: { code?: string } };
   if (e?.name === 'TimeoutError' || e?.name === 'AbortError') return 'timeout';
   return e?.cause?.code ?? e?.message ?? String(err);
-}
-
-/**
- * Resolves a Google News RSS redirect URL to the actual article URL.
- * Returns the original URL if not a Google News URL or on failure.
- */
-async function resolveGoogleNewsUrl(url: string): Promise<string> {
-  if (!url.startsWith('https://news.google.com/rss/articles/')) return url;
-  try {
-    const resp = await fetch(url, {
-      method: 'HEAD',
-      redirect: 'follow',
-      signal: AbortSignal.timeout(5_000),
-      headers: { 'User-Agent': 'Watchboard/1.0 hourly-scan' },
-    });
-    // The final URL after redirects
-    if (resp.url && resp.url !== url) return resp.url;
-    return url;
-  } catch {
-    return url;
-  }
 }
 
 /**
@@ -627,6 +540,8 @@ async function fetchRssFeeds(
   feeds: { slug: string; url: string }[],
   since: Date,
   tally: SourceTally = emptyTally(),
+  /** Receives one health observation per fetch (source-health.ts). */
+  onObservation: (o: SourceObservation) => void = () => {},
 ): Promise<{ item: RssItem; slug: string }[]> {
   const results: { item: RssItem; slug: string }[] = [];
 
@@ -634,22 +549,28 @@ async function fetchRssFeeds(
     // Failures are non-fatal but never silent: each one is counted and named,
     // so a dead feed does not read as a quiet one.
     tally.attempted++;
+    const kind: SourceKind = url.includes('news.google.com') ? 'gnews' : 'rss';
+    const fail = (reason: string) => {
+      tally.failed.push({ url, reason });
+      onObservation(failedObservation(url, kind, reason));
+    };
     try {
       const resp = await fetch(url, {
         signal: AbortSignal.timeout(10_000),
         headers: { 'User-Agent': 'Watchboard/1.0 hourly-scan' },
       });
       if (!resp.ok) {
-        tally.failed.push({ url, reason: `HTTP ${resp.status}` });
+        fail(`HTTP ${resp.status}`);
         return;
       }
       const xml = await resp.text();
       const items = parseRssFeed(xml);
-      if (items.length === 0 && !/<(rss|feed)[\s>]/i.test(xml)) {
-        tally.failed.push({ url, reason: 'not an RSS or Atom document' });
+      if (items.length === 0 && !/<(rss|feed|rdf:RDF)[\s>]/i.test(xml)) {
+        fail('not an RSS, Atom or RDF document');
         return;
       }
       tally.ok++;
+      onObservation({ id: url, kind, ok: true, ...observeDates(items.map((i) => i.publishedAt ?? null)) });
       for (const item of items) {
         // Drop items published before this run's window (scanWindowStart)
         if (item.timestamp) {
@@ -660,41 +581,97 @@ async function fetchRssFeeds(
         tally.items++;
       }
     } catch (err) {
-      tally.failed.push({ url, reason: errorReason(err) });
+      fail(errorReason(err));
     }
   });
 
-  // Resolve Google News redirect URLs in batches
-  const googleNewsIndices: number[] = [];
-  for (let i = 0; i < results.length; i++) {
-    if (results[i].item.url.startsWith('https://news.google.com/rss/articles/')) {
-      googleNewsIndices.push(i);
-    }
-  }
-
-  if (googleNewsIndices.length > 0) {
-    console.log(`[hourly-scan] Resolving ${googleNewsIndices.length} Google News URL(s)...`);
-    const resolved = await processBatched(
-      googleNewsIndices,
-      10,
-      'Resolving Google News URLs',
-      async (idx) => {
-        const resolvedUrl = await resolveGoogleNewsUrl(results[idx].item.url);
-        return { idx, resolvedUrl };
-      },
-    );
-    let changed = 0;
-    for (const { idx, resolvedUrl } of resolved) {
-      if (resolvedUrl !== results[idx].item.url) changed++;
-      results[idx].item.url = resolvedUrl;
-    }
-    console.log(
-      `[hourly-scan] Google News: ${changed} of ${googleNewsIndices.length} URL(s) resolved; ` +
-        `the rest keep the news.google.com URL`,
-    );
-  }
-
+  // Google News items keep their news.google.com/rss/articles/ URL (tier 4
+  // in the fixed table, publisherOf names the outlet from the title). The
+  // HEAD "resolver" that used to run here never resolved one: Google answers
+  // a HEAD with the same URL (plus &hl=), so the log said "100 of 100
+  // resolved" while every candidate kept an aggregator link, and with the
+  // per-tracker searches on `when:1d` it cost ~450 HEAD requests a run.
+  // Real resolution is an owner decision (undocumented batchexecute RPC).
   return results;
+}
+
+/**
+ * GDELT candidates from its 15-minute GKG files: the English stream (2 h)
+ * and the translated one (1 h), newest files first, inside one time budget.
+ * Rows are routed with the light scan's keyword scorer (keyword-match.ts) and
+ * only the best MAX_GDELT_CANDIDATES go on (pickGkgCandidates). One health
+ * observation per stream. Never throws: a dead stream is a failed tally line.
+ */
+async function pollGdelt(
+  since: Date,
+  tally: SourceTally,
+  onObservation: (o: SourceObservation) => void,
+): Promise<Candidate[]> {
+  const started = Date.now();
+  const rows: GkgRow[] = [];
+  const streams = [
+    { id: 'gdelt:gkg', url: GDELT_LASTUPDATE_URL, max: GDELT_MAX_FILES.english, from: since },
+    // Translated files come out ~1 h late: look further back (gdelt-gkg.ts).
+    { id: 'gdelt:gkg-translation', url: GDELT_LASTUPDATE_TRANSLATION_URL, max: GDELT_MAX_FILES.translation, from: new Date(since.getTime() - TRANSLATION_LAG_MS) },
+  ];
+  for (const st of streams) {
+    tally.attempted++;
+    const budgetMs = GDELT_PHASE_BUDGET_MS - (Date.now() - started);
+    if (budgetMs <= 0) { tally.skipped++; tally.attempted--; continue; }
+    try {
+      const r = await fetchGkgStream({ lastUpdateUrl: st.url, since: st.from, maxFiles: st.max, budgetMs });
+      for (const f of r.failed) console.warn(`[hourly-scan] GDELT file skipped: ${f.url} — ${f.reason}`);
+      if (r.files.ok === 0) throw new Error(`0 of ${r.files.attempted} GKG files read`);
+      tally.ok++;
+      rows.push(...r.rows.filter((x) => Date.parse(x.timestamp) >= st.from.getTime()));
+      onObservation({ id: st.id, kind: 'gdelt', ok: true, ...observeDates(r.rows.map((x) => x.timestamp)) });
+      console.log(`[hourly-scan] GDELT ${st.id}: ${r.files.ok}/${r.files.attempted} file(s), ${r.rows.length} titled row(s)`);
+    } catch (err) {
+      const reason = errorReason(err);
+      tally.failed.push({ url: st.id, reason });
+      onObservation(failedObservation(st.id, 'gdelt', reason));
+    }
+  }
+  if (rows.length === 0) return [];
+
+  const trackers = loadAllTrackers().filter((t) => t.status === 'active');
+  const indices = buildKeywordIndices(trackers.map((t) => ({
+    slug: t.slug,
+    keywords: [...(Array.isArray(t.tags) ? t.tags : []), ...(t.name ? [t.name] : [])],
+    searchContext: t.ai?.searchContext,
+    historical: t.temporal === 'historical',
+    frozen: !!t.frozen,
+  })));
+  const known = (url: string) => ['official', 'major-outlet', 'institutional'].includes(classifySource({ url }).kind);
+  const picked = pickGkgCandidates(
+    rows,
+    (row) => {
+      const route = routeCandidate(
+        { title: row.title, url: row.url, source: row.domain, timestamp: row.timestamp, matchedTracker: null, feedOrigin: 'gdelt' },
+        indices,
+      );
+      return { tracker: route.tracker || null, score: route.detail.score, known: known(row.url) };
+    },
+  );
+  tally.items += picked.length;
+  console.log(`[hourly-scan] GDELT: ${rows.length} row(s) -> ${picked.length} routed to a tracker (score >= 0.5, deduped, capped)`);
+  return picked.map(({ row, tracker }) =>
+    normalizeCandidate({ title: row.title, url: row.url, source: row.domain, timestamp: row.timestamp }, tracker, 'gdelt'));
+}
+
+/**
+ * Fold this run's observations into heavy-source-health.json (state/hourly-scan;
+ * this scan is its only writer). The light scan reads it and alerts the ops
+ * chat when a source has been silent for SILENT_DAYS. Never throws.
+ */
+function recordHeavySourceHealth(observations: SourceObservation[], now: Date, path?: string): void {
+  try {
+    const file = applyObservations(loadHealthFile('heavy', path, now), observations, now);
+    saveHealthFile(file, path);
+    for (const line of summarizeHealth(file, now)) console.log(`[hourly-scan] source health: ${line}`);
+  } catch (err) {
+    console.warn('[hourly-scan] source health not recorded:', (err as Error).message);
+  }
 }
 
 // --- Main orchestrator ---
@@ -706,8 +683,9 @@ async function fetchRssFeeds(
  * triage.
  */
 export async function scan(
-  opts: { state?: HeavyScanState; now?: Date } = {},
+  opts: { state?: HeavyScanState; now?: Date; onObservation?: (o: SourceObservation) => void } = {},
 ): Promise<{ candidates: Candidate[]; state: HeavyScanState; windowStart: Date; sources: SourceReport }> {
+  const onObservation = opts.onObservation ?? (() => {});
   const state: HeavyScanState = opts.state ?? loadHeavyState();
   const now = opts.now ?? new Date();
   const windowStart = scanWindowStart(state.lastHeavyScan, now);
@@ -731,8 +709,7 @@ export async function scan(
   const sources: SourceReport = {
     rssTracker: emptyTally(),
     rssGeneral: emptyTally(),
-    gdeltTracker: emptyTally(),
-    gdeltGlobal: emptyTally(),
+    gdelt: emptyTally(),
   };
 
   // 1. RSS feeds (per-tracker rssFeeds arrays)
@@ -744,7 +721,7 @@ export async function scan(
   }
 
   if (rssFeedList.length > 0) {
-    const rssResults = await fetchRssFeeds(rssFeedList, windowStart, sources.rssTracker);
+    const rssResults = await fetchRssFeeds(rssFeedList, windowStart, sources.rssTracker, onObservation);
     for (const { item, slug } of rssResults) {
       if (!item.title || !item.url) continue;
       const c = normalizeCandidate(item, slug, 'rss', item.summary ? { summary: item.summary } : {});
@@ -755,7 +732,7 @@ export async function scan(
   // 1b. General RSS feeds (broad coverage — matched by keywords)
   const generalFeedList = buildFeedList().map((url) => ({ slug: '__general__', url }));
   if (generalFeedList.length > 0) {
-    const generalResults = await fetchRssFeeds(generalFeedList, windowStart, sources.rssGeneral);
+    const generalResults = await fetchRssFeeds(generalFeedList, windowStart, sources.rssGeneral, onObservation);
     for (const { item } of generalResults) {
       if (!item.title || !item.url) continue;
       const matched = matchTrackerByKeywords(item.title, trackerKeywordMap);
@@ -763,92 +740,15 @@ export async function scan(
     }
   }
 
-  // 2. Per-tracker GDELT queries (using searchContext)
-  //
-  // Bounded on purpose. This used to be a serial `for` loop over every tracker,
-  // which is fine while GDELT is healthy but catastrophic when it is not: a
-  // stalled endpoint burns its ~10s connect timeout per call, so ~96 trackers
-  // cost ~18 min and starved the rest of the job until it hit the workflow
-  // timeout. Batch the calls, cap the whole phase on wall-clock, and stop early
-  // once the endpoint looks dead rather than paying the timeout 96 times.
-  const gdeltTrackers = trackers.filter((t) => t.searchContext);
-  const gdeltStart = Date.now();
-  let failStreak = 0;
-  let gdeltDone = 0;
-
-  for (let i = 0; i < gdeltTrackers.length; i += GDELT_BATCH_SIZE) {
-    if (Date.now() - gdeltStart > GDELT_PHASE_BUDGET_MS) {
-      sources.gdeltTracker.skipped = gdeltTrackers.length - gdeltDone;
-      console.warn(
-        `[hourly-scan] GDELT phase budget (${GDELT_PHASE_BUDGET_MS / 1000}s) exhausted — ` +
-          `skipping ${gdeltTrackers.length - gdeltDone} of ${gdeltTrackers.length} tracker queries`,
-      );
-      break;
-    }
-    if (failStreak >= GDELT_FAILURE_STREAK_LIMIT) {
-      sources.gdeltTracker.skipped = gdeltTrackers.length - gdeltDone;
-      console.warn(
-        `[hourly-scan] GDELT endpoint unreachable (${failStreak} consecutive failures) — ` +
-          `skipping ${gdeltTrackers.length - gdeltDone} of ${gdeltTrackers.length} tracker queries`,
-      );
-      break;
-    }
-
-    const batch = gdeltTrackers.slice(i, i + GDELT_BATCH_SIZE);
-    console.log(
-      `[hourly-scan] GDELT per-tracker: batch ${Math.floor(i / GDELT_BATCH_SIZE) + 1}/` +
-        `${Math.ceil(gdeltTrackers.length / GDELT_BATCH_SIZE)} (${batch.length} items)`,
-    );
-
-    const settled = await Promise.all(
-      batch.map(async (t) => ({ slug: t.slug, ...(await queryGdelt(t.searchContext!, 10, windowMinutes)) })),
-    );
-
-    for (const { slug, items, error } of settled) {
-      gdeltDone++;
-      sources.gdeltTracker.attempted++;
-      if (items === null) {
-        sources.gdeltTracker.failed.push({ url: `gdelt:${slug}`, reason: error ?? 'failed' });
-        failStreak++;
-        continue;
-      }
-      sources.gdeltTracker.ok++;
-      failStreak = 0;
-      for (const item of items) {
-        if (!item.title || !item.url) continue;
-        candidates.push(normalizeCandidate(item, slug, 'gdelt'));
-        sources.gdeltTracker.items++;
-      }
-    }
-  }
-
-  // 3. GDELT global sweep (catches out-of-scope events).
-  // Skipped when the per-tracker phase already proved the endpoint is down.
-  if (failStreak < GDELT_FAILURE_STREAK_LIMIT) {
-    const { items: gdeltItems, error } = await queryGdelt(GDELT_THEMES, 50, windowMinutes);
-    sources.gdeltGlobal.attempted++;
-    if (gdeltItems === null) {
-      sources.gdeltGlobal.failed.push({ url: 'gdelt:global', reason: error ?? 'failed' });
-    } else {
-      sources.gdeltGlobal.ok++;
-    }
-    for (const item of gdeltItems ?? []) {
-      if (!item.title || !item.url) continue;
-      const matched = matchTrackerByKeywords(item.title, trackerKeywordMap);
-      candidates.push(normalizeCandidate(item, matched, 'gdelt'));
-      sources.gdeltGlobal.items++;
-    }
-  } else {
-    sources.gdeltGlobal.skipped = 1;
-    console.warn('[hourly-scan] Skipping GDELT global sweep — endpoint unreachable');
-  }
+  // 2. GDELT through its 15-minute GKG files (scripts/lib/gdelt-gkg.ts).
+  for (const c of await pollGdelt(windowStart, sources.gdelt, onObservation)) candidates.push(c);
 
   for (const line of describeSources(sources)) console.log(`[hourly-scan] ${line}`);
   for (const t of [sources.rssTracker, sources.rssGeneral]) {
     for (const f of t.failed) console.warn(`[hourly-scan] RSS failed: ${f.url} — ${f.reason}`);
   }
   const gdeltReasons = new Map<string, number>();
-  for (const f of [...sources.gdeltTracker.failed, ...sources.gdeltGlobal.failed]) {
+  for (const f of sources.gdelt.failed) {
     gdeltReasons.set(f.reason, (gdeltReasons.get(f.reason) ?? 0) + 1);
   }
   if (gdeltReasons.size) {
@@ -918,7 +818,9 @@ export async function runHeavyScan(
     decisionsPath?: string;
     candidatesPath?: string;
     now?: Date;
-    pollRealtime?: () => Promise<Candidate[]>;
+    pollRealtime?: (opts?: { onObservation?: (o: SourceObservation) => void }) => Promise<Candidate[]>;
+    /** The heavy scan's source-health file (read and written; source-health.ts). */
+    sourceHealthPath?: string;
   } = {},
 ): Promise<{
   triage: Candidate[];
@@ -955,12 +857,14 @@ export async function runHeavyScan(
   }
   const pendingUrls = new Set(pending.candidates.map((c) => c.url));
 
-  const { candidates: polled, windowStart, sources } = await scan({ state: loaded, now });
+  const observations: SourceObservation[] = [];
+  const onObservation = (o: SourceObservation) => { observations.push(o); };
+  const { candidates: polled, windowStart, sources } = await scan({ state: loaded, now, onObservation });
 
   // Realtime candidates are deduped against the same heavy `seen` that scan()
   // used, plus the in-flight batch.
   const inFlight = new Set([...seenUrls, ...polled.map((c) => c.url)]);
-  const realtime = await (opts.pollRealtime ?? pollRealtimeSources)();
+  const realtime = await (opts.pollRealtime ?? pollRealtimeSources)({ onObservation });
   for (const c of realtime) {
     if (inFlight.has(c.url)) continue;
     inFlight.add(c.url);
@@ -986,6 +890,7 @@ export async function runHeavyScan(
 
   const state = markTriaged(loaded, triage, now);
   saveHeavyState(state, heavyStatePath);
+  recordHeavySourceHealth(observations, now, opts.sourceHealthPath ?? join(dirname(heavyStatePath), 'heavy-source-health.json'));
 
   // "0 candidates" only means a quiet window when every source answered.
   const health = unhealthySources(sources);

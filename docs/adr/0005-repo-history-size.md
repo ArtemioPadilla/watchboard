@@ -62,12 +62,15 @@ Lo que **no** se puede perder:
 
    | Rama | Escritor | Archivos |
    |---|---|---|
-   | `state/light-scan` | `light-scan.yml` | `state.json`, `pending-candidates.json`, `triage-log.json`, `triage-log-YYYY-Www.json`, `alerts.json`, `gdacs.json`, `freezer-log.json` |
-   | `state/hourly-scan` | `hourly-scan.yml` | `heavy-state.json`, `heavy-triage.json` |
+   | `state/light-scan` | `light-scan.yml` | `state.json`, `pending-candidates.json`, `triage-log.json`, `triage-log-YYYY-Www.json`, `alerts.json`, `gdacs.json`, `freezer-log.json`, `source-health.json` |
+   | `state/hourly-scan` | `hourly-scan.yml` | `heavy-state.json`, `heavy-triage.json`, `heavy-source-health.json` |
    | `state/telegram` | `telegram-notify.yml` | `telegram-sent.json`, `telegram-sent-es.json` |
 
    (`freezer-log.json` y `telegram-sent-es.json` se añadieron el 2026-12-15:
-   llegaron a `main` con #613 y #614 después de aceptar este ADR.)
+   llegaron a `main` con #613 y #614 después de aceptar este ADR.
+   `source-health.json` y `heavy-source-health.json`, la salud por fuente de
+   cada escaneo, se añadieron el 2026-12-20; el ligero lee el del pesado
+   solo para avisar.)
 
    - Una rama por escritor es la tabla de ADR-0004 trasladada a ramas: un
      force-push nunca pisa el trabajo de otro workflow.

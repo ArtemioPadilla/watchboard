@@ -102,7 +102,7 @@ function stateBranchCalls(script: string): Array<{ mode: string; names: string[]
 const SCAN_STATE_FILES = [
   'state.json', 'pending-candidates.json', 'heavy-state.json', 'heavy-triage.json', 'triage-log.json',
   'triage-log-2026-W50.json', 'alerts.json', 'gdacs.json', 'freezer-log.json', 'telegram-sent.json',
-  'telegram-sent-es.json',
+  'telegram-sent-es.json', 'source-health.json', 'heavy-source-health.json',
 ].map((f) => `public/_hourly/${f}`);
 
 const allSteps = () =>
@@ -179,10 +179,10 @@ describe('one workflow writes each scan state file (ADR-0004), on its own state 
   it('each file belongs to the workflow ADR-0004 assigns it to', () => {
     const writers = branchWriters();
     const owner = (f: string) => [...(writers.get(ownerOf(f) ?? '') ?? [])];
-    for (const f of ['state.json', 'pending-candidates.json', 'triage-log.json', 'triage-log-2026-W50.json', 'alerts.json', 'gdacs.json', 'freezer-log.json']) {
+    for (const f of ['state.json', 'pending-candidates.json', 'triage-log.json', 'triage-log-2026-W50.json', 'alerts.json', 'gdacs.json', 'freezer-log.json', 'source-health.json']) {
       expect(owner(f), f).toEqual(['light-scan.yml']);
     }
-    for (const f of ['heavy-state.json', 'heavy-triage.json']) expect(owner(f), f).toEqual(['hourly-scan.yml']);
+    for (const f of ['heavy-state.json', 'heavy-triage.json', 'heavy-source-health.json']) expect(owner(f), f).toEqual(['hourly-scan.yml']);
     expect(owner('telegram-sent.json')).toEqual(['telegram-notify.yml']);
     expect(owner('telegram-sent-es.json')).toEqual(['telegram-notify.yml']);
   });

@@ -92,13 +92,18 @@ export const STATE_BRANCHES = {
       /^gdacs\.json$/,
       // The freezer's audit log (#613): written by light-scan.yml's thaw step.
       /^freezer-log\.json$/,
+      // Per-source health of the light scan's sources, and what was alerted
+      // for both scans (scripts/lib/source-health.ts).
+      /^source-health\.json$/,
     ],
     marker: 'state.json',
   },
   'hourly-scan': {
     branch: 'state/hourly-scan',
     workflow: 'hourly-scan.yml',
-    patterns: [/^heavy-state\.json$/, /^heavy-triage\.json$/],
+    // heavy-source-health.json: per-source health of the heavy scan's feeds
+    // and GDELT; the light scan reads it read-only and alerts from it.
+    patterns: [/^heavy-state\.json$/, /^heavy-triage\.json$/, /^heavy-source-health\.json$/],
     marker: 'heavy-state.json',
   },
   telegram: {

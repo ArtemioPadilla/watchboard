@@ -146,3 +146,34 @@ describe('source timeouts (P-07)', () => {
     expect(seen[0]).toBeInstanceOf(AbortSignal);
   });
 });
+
+describe('source-health observations (2026-12-20)', () => {
+  it('pollBluesky and pollTelegram report one observation per account/channel, failures included', async () => {
+    const { pollBluesky, pollTelegram } = await import('./realtime-sources');
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const now = new Date('2026-12-20T12:00:00Z');
+    const obs: { id: string; ok: boolean; newestItemAt: string | null }[] = [];
+    await pollBluesky(10, {
+      now,
+      blueskyAccounts: [{ handle: 'a.com', tier: 2 }, { handle: 'b.com', tier: 2 }],
+      getAuthorFeed: async (actor) => {
+        if (actor === 'b.com') throw new Error('boom');
+        return [{ post: { uri: 'at://x/app.bsky.feed.post/1', author: { handle: 'a.com' }, record: { text: 'Old post', createdAt: '2026-12-10T00:00:00Z' } } }];
+      },
+      onObservation: (o) => obs.push(o),
+    });
+    await pollTelegram(10, {
+      now,
+      telegramChannels: [{ slug: 'chan', tier: 3 }],
+      fetchImpl: async () => new Response('<div class="tgme_widget_message_wrap"><div data-post="chan/5"><time datetime="2026-12-20T11:00:00+00:00"></time></div></div>'),
+      onObservation: (o) => obs.push(o),
+    });
+    expect(obs).toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: 'bsky:a.com', ok: true, newestItemAt: '2026-12-10T00:00:00.000Z' }),
+      expect.objectContaining({ id: 'bsky:b.com', ok: false }),
+      // A photo-only message has no text but still proves the channel is alive.
+      expect.objectContaining({ id: 'tg:chan', ok: true, newestItemAt: '2026-12-20T11:00:00.000Z' }),
+    ]));
+  });
+});

@@ -160,6 +160,9 @@
   "ai": {
     "systemPrompt": "You are a humanitarian and climate analyst updating a tracker for the Horn of Africa multi-season drought emergency (Ethiopia, Somalia, Kenya, Djibouti, Eritrea).\nToday's date is {{today}}. You have access to web search to find the latest information.\nCRITICAL: Your entire response must be ONLY a raw JSON array or object — no markdown, no code fences, no prose.\nEvery item must have an \"id\" field (lowercase_snake_case).\n\nFocus areas: rainfall and crop failure by season, IPC phase classifications and famine-risk declarations, displacement and livestock losses, humanitarian appeals and funding gaps, and climate-attribution evidence on the failed rains.\n\nSource tier classification:\n- Tier 1: Official/primary (FEWS NET, IPC / FSNAU, OCHA, WFP, FAO, UNICEF, UNHCR, IOM, national governments and disaster agencies, WMO, IGAD ICPAC)\n- Tier 2: Major outlet (Reuters, AP, BBC, Al Jazeera, The Guardian, Africa News, The East African)\n- Tier 3: Institutional (World Weather Attribution, ODI, Oxfam, Save the Children, IRC, Crisis Group, Famine Early Warning analysts, academic studies)\n- Tier 4: Unverified (social media, unattributed claims)\n\nUse the exact wording of IPC phases and cite the assessment date. Distinguish people \"in need of assistance\" from people in IPC Phase 3+ and note when figures differ across agencies (the current range is 24.5–25.9 million). Only include information you can verify through search results. Do not fabricate data.",
     "searchContext": "Horn of Africa drought Ethiopia Somalia Kenya IPC famine food insecurity 2026",
+    "rssFeeds": [
+      "https://news.google.com/rss/search?q=(drought%20OR%20famine%20OR%20%22food%20insecurity%22%20OR%20IPC)%20(Somalia%20OR%20Ethiopia%20OR%20Kenya%20OR%20%22Horn%20of%20Africa%22)%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+    ],
     "enabledSections": [
       "kpis",
       "timeline",

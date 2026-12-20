@@ -59,6 +59,16 @@ import {
 } from './hourly-types.js';
 import { buildKeywordIndices, routeCandidate, hasSubstance as hasSubstanceFor, HIGH_THRESHOLD, MODERATE_THRESHOLD, type RouteResult } from '../src/lib/keyword-match.js';
 import { pollRealtimeSources } from '../src/lib/realtime-sources.js';
+import { LIGHT_FEEDS, type LightFeed } from '../src/lib/tracker-feeds.js';
+import {
+  applyObservations,
+  failedObservation,
+  observeDates,
+  planHealthAlert,
+  summarizeHealth,
+  type SourceObservation,
+} from './lib/source-health.js';
+import { loadHealthFile, saveHealthFile } from './lib/source-health-node.js';
 import { appendTriageEntries, readTriageLog } from '../src/lib/triage-log.js';
 import { buildAlertsFile } from '../src/lib/alerts-file.js';
 import { parseGdacsRss, buildGdacsFile, gdacsToCandidates, GDACS_RSS_URL } from './lib/gdacs.js';
@@ -117,19 +127,10 @@ const TOPIC_COOLDOWN_HOURS = 12;
  *  A flood guard only: what decides whether an alert is worth sending is
  *  alertWorthiness (scripts/lib/alert-worthiness.ts), not this number. */
 const ALERT_DAILY_CAP = 6;
-export interface LightFeed { url: string; tier: 1 | 2 | 3; source: string }
-
-/** Curated high-signal RSS feeds for the light scan only. The heavy scan
- *  uses the wider list.
- *
- *  Reuters is not here: feeds.reuters.com has served no RSS since 2020 and
- *  failed 97 of 97 runs in the 2026-12 audit. Reuters still reaches the scan
- *  through its Bluesky account (realtime-sources.ts). */
-const LIGHT_RSS_FEEDS: LightFeed[] = [
-  { url: 'https://feeds.bbci.co.uk/news/world/rss.xml',                tier: 2, source: 'bbc' },
-  { url: 'https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en',      tier: 2, source: 'google-news-en' },
-  { url: 'https://news.google.com/rss?hl=es-419&gl=MX&ceid=MX:es-419', tier: 2, source: 'google-news-mx' },
-];
+export type { LightFeed };
+/** The light scan's feeds live in src/lib/tracker-feeds.ts with every other
+ *  feed the scans poll; re-exported for callers and tests. */
+export const LIGHT_RSS_FEEDS: LightFeed[] = LIGHT_FEEDS;
 
 const ITEMS_PER_FEED = 25;
 
@@ -147,13 +148,17 @@ export function parseLightFeedItems(
   feed: LightFeed,
   now: Date = new Date(),
   skipped: SkipCounts = {},
+  /** Collects every item's publication date, stale ones included (source health). */
+  dates: (string | null)[] = [],
 ): Candidate[] {
   const parser = new XMLParser({ ignoreAttributes: false });
   const doc = parser.parse(xml);
-  const rawItems: unknown = doc?.rss?.channel?.item ?? doc?.feed?.entry ?? [];
+  // RSS 2.0, Atom, or RSS 1.0 (RDF: items sit beside the channel, dated by dc:date).
+  const rawItems: unknown = doc?.rss?.channel?.item ?? doc?.feed?.entry ?? doc?.['rdf:RDF']?.item ?? [];
   // A feed with a single item parses to an object, not an array.
   const items: any[] = Array.isArray(rawItems) ? rawItems : rawItems ? [rawItems] : [];
   const out: Candidate[] = [];
+  for (const item of items) dates.push(parsePublishedAt(item?.pubDate ?? item?.published ?? item?.updated ?? item?.['dc:date']));
   for (const item of items.slice(0, ITEMS_PER_FEED)) {
     const title = item.title?.['#text'] ?? item.title ?? '';
     const link = item.link?.['#text'] ?? item.link?.['@_href'] ?? item.link ?? item.guid?.['#text'] ?? item.guid ?? '';
@@ -180,6 +185,8 @@ export async function pollLightFeeds(opts: {
   fetchImpl?: FetchLike;
   timeoutMs?: number;
   now?: Date;
+  /** Receives one health observation per feed (source-health.ts). */
+  onObservation?: (o: SourceObservation) => void;
 } = {}): Promise<Candidate[]> {
   const doFetch = opts.fetchImpl ?? ((url: string, init: RequestInit) => fetch(url, init));
   const ms = opts.timeoutMs ?? SOURCE_FETCH_TIMEOUT_MS;
@@ -192,10 +199,14 @@ export async function pollLightFeeds(opts: {
         return res.text();
       });
       const skipped: SkipCounts = {};
-      const cands = parseLightFeedItems(xml, f, now, skipped);
+      const dates: (string | null)[] = [];
+      const cands = parseLightFeedItems(xml, f, now, skipped, dates);
+      if (dates.length === 0 && !/<(rss|feed|rdf:RDF)[\s>]/i.test(xml)) throw new Error('not an RSS, Atom or RDF document');
+      opts.onObservation?.({ id: f.url, kind: f.url.includes('news.google.com') ? 'gnews' : 'rss', ok: true, ...observeDates(dates, now) });
       console.log(`[light-scan] rss ${f.source}: ${cands.length} fresh, skipped ${formatSkips(skipped)}`);
       return cands;
     } catch (err) {
+      opts.onObservation?.(failedObservation(f.url, f.url.includes('news.google.com') ? 'gnews' : 'rss', (err as Error).message));
       console.warn(`[light-scan] rss fetch failed for ${f.url}:`, (err as Error).message);
       return [];
     }
@@ -787,18 +798,20 @@ export function publicAlertGate(
  * candidates. On failure the previous gdacs.json is left untouched and
  * the failure is logged, never swallowed.
  */
-async function pollGdacs(): Promise<Candidate[]> {
+async function pollGdacs(onObservation?: (o: SourceObservation) => void): Promise<Candidate[]> {
   const ac = new AbortController();
   const t = setTimeout(() => ac.abort(), 10_000);
   try {
     const res = await fetch(GDACS_RSS_URL, { headers: { 'User-Agent': 'WatchboardLightScan/1.0' }, signal: ac.signal });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const alerts = parseGdacsRss(await res.text());
+    onObservation?.({ id: 'gdacs', kind: 'gdacs', ok: true, ...observeDates(alerts.map((a) => a.published)) });
     const file = buildGdacsFile(alerts);
     writeFileSync(PATHS.gdacs, JSON.stringify(file, null, 2), 'utf8');
     console.log(`[light-scan] gdacs: ${alerts.length} items, ${file.alerts.length} orange/red in window`);
     return gdacsToCandidates(alerts);
   } catch (err) {
+    onObservation?.(failedObservation('gdacs', 'gdacs', (err as Error).message));
     console.warn('[light-scan] gdacs fetch failed, keeping previous gdacs.json:', (err as Error).message);
     return [];
   } finally {
@@ -847,6 +860,41 @@ export function alsoQueuedNote(
   if (entityTrackers.length) parts.push(`${entityTrackers.join(', ')}${names.length ? ` (${names.join(', ')})` : ''}`);
   if (countries.size) parts.push(`${[...countries].join(', ')} (country tracker${countries.size > 1 ? 's' : ''})`);
   return `; also queued for ${parts.join('; ')}`;
+}
+
+/**
+ * Fold this scan's source observations into source-health.json and announce,
+ * once, to the PRIVATE ops chat any source of either scan (the heavy scan's
+ * heavy-source-health.json is pulled read-only from state/hourly-scan) that
+ * has delivered nothing new for SILENT_DAYS. What was announced is stored in
+ * this scan's own file only after the message went out, so a failed send is
+ * retried by the next scan. Never throws: health is reported, not enforced.
+ */
+export async function recordSourceHealth(
+  observations: SourceObservation[],
+  opts: { now?: Date; lightPath?: string; heavyPath?: string; send?: (text: string) => Promise<boolean> } = {},
+): Promise<void> {
+  try {
+    const now = opts.now ?? new Date();
+    const light = applyObservations(loadHealthFile('light', opts.lightPath, now), observations, now);
+    const heavy = loadHealthFile('heavy', opts.heavyPath, now);
+    for (const line of [...summarizeHealth(light, now), ...summarizeHealth(heavy, now)]) console.log(`[light-scan] source health: ${line}`);
+    const plan = planHealthAlert([light, heavy], light.alerted ?? {}, now);
+    let alerted = plan.alerted;
+    if (plan.text) {
+      const sent = await (opts.send ?? sendOpsAlert)(plan.text);
+      if (!sent) {
+        // Keep the previous record: the next scan tries again.
+        alerted = Object.fromEntries(Object.entries(plan.alerted).filter(([k]) => !plan.newlySilent.some((s) => s.key === k)));
+        console.warn(`[light-scan] source health: ${plan.newlySilent.length} silent source(s) not announced (ops alert not sent)`);
+      } else {
+        console.log(`[light-scan] source health: announced ${plan.newlySilent.length} silent source(s) to the ops chat`);
+      }
+    }
+    saveHealthFile({ ...light, alerted }, opts.lightPath);
+  } catch (err) {
+    console.warn('[light-scan] source health not recorded:', (err as Error).message);
+  }
 }
 
 async function main() {
@@ -963,7 +1011,16 @@ async function main() {
   const gazetteer = refreshGazetteerFile();
   console.log(`[light-scan] gazetteer: ${gazetteer.entries.length} place names`);
 
-  const [rss, realtime, gdacs] = await Promise.all([pollLightFeeds(), pollRealtimeSources(), pollGdacs()]);
+  // Every source reports what it returned (source-health.ts), so a dead one
+  // is noticed after SILENT_DAYS instead of reading as a quiet one.
+  const observations: SourceObservation[] = [];
+  const onObservation = (o: SourceObservation) => { observations.push(o); };
+  const [rss, realtime, gdacs] = await Promise.all([
+    pollLightFeeds({ onObservation }),
+    pollRealtimeSources({ onObservation }),
+    pollGdacs(onObservation),
+  ]);
+  await recordSourceHealth(observations);
   // GDACS: the first run after deployment only seeds `seen` (principle 7 of
   // the plan: a new source's first pass is not an event), so a week of
   // existing alerts does not fire as breaking news at once.

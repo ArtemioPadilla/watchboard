@@ -716,3 +716,79 @@ describe('entity routing (ontology ON-11): every focus tracker queued, one publi
     expect(note).not.toMatch(/israel.*Houthis/);
   });
 });
+
+describe('source health (2026-12-20)', () => {
+  const NOW = new Date('2026-12-20T12:00:00Z');
+  const feed = { url: 'https://example.test/rdf', tier: 3 as const, source: 'rdf' };
+  afterEach(() => { vi.restoreAllMocks(); });
+
+  it('reads RSS 1.0 (RDF) items dated by dc:date', async () => {
+    const { parseLightFeedItems } = await import('./hourly-light-scan');
+    const rdf = `<?xml version="1.0"?><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/">
+      <channel><title>x</title></channel>
+      <item><title>RDF item</title><link>https://example.test/r1</link><dc:date>2026-12-20T10:00:00Z</dc:date></item>
+      <item><title>Old RDF item</title><link>https://example.test/r2</link><dc:date>2026-12-01T10:00:00Z</dc:date></item>
+    </rdf:RDF>`;
+    const dates: (string | null)[] = [];
+    const out = parseLightFeedItems(rdf, feed, NOW, {}, dates);
+    expect(out.map((c) => c.url)).toEqual(['https://example.test/r1']);
+    expect(dates).toEqual(['2026-12-20T10:00:00.000Z', '2026-12-01T10:00:00.000Z']);
+  });
+
+  it('reports one observation per feed: items and newest date on success, the reason on failure, HTML as a failure', async () => {
+    const { pollLightFeeds } = await import('./hourly-light-scan');
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const feeds = [
+      { url: 'https://ok.test/rss', tier: 2 as const, source: 'ok' },
+      { url: 'https://gone.test/rss', tier: 2 as const, source: 'gone' },
+      { url: 'https://html.test/rss', tier: 2 as const, source: 'html' },
+    ];
+    const xml = `<rss><channel><item><title>A</title><link>https://ok.test/a</link><pubDate>Sun, 20 Dec 2026 11:00:00 GMT</pubDate></item>
+      <item><title>B</title><link>https://ok.test/b</link><pubDate>Sun, 13 Dec 2026 11:00:00 GMT</pubDate></item></channel></rss>`;
+    const obs: unknown[] = [];
+    await pollLightFeeds({
+      feeds, now: NOW, onObservation: (o) => obs.push(o),
+      fetchImpl: async (u) => u.startsWith('https://ok') ? new Response(xml) : u.startsWith('https://gone') ? new Response('', { status: 404 }) : new Response('<!doctype html><html></html>'),
+    });
+    expect(obs).toEqual(expect.arrayContaining([
+      { id: 'https://ok.test/rss', kind: 'rss', ok: true, items: 2, items24h: 1, newestItemAt: '2026-12-20T11:00:00.000Z' },
+      { id: 'https://gone.test/rss', kind: 'rss', ok: false, error: 'HTTP 404', items: 0, items24h: 0, newestItemAt: null },
+      expect.objectContaining({ id: 'https://html.test/rss', ok: false, error: 'not an RSS, Atom or RDF document' }),
+    ]));
+  });
+
+  it('recordSourceHealth announces a source silent for 3 days once, and again only after it recovered', async () => {
+    const { recordSourceHealth } = await import('./hourly-light-scan');
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const dir = mkdtempSync(join(tmpdir(), 'source-health-'));
+    const lightPath = join(dir, 'source-health.json');
+    const heavyPath = join(dir, 'heavy-source-health.json');
+    // The heavy scan's file: one feed whose newest item is from 2020 (the old El País feed).
+    writeFileSync(heavyPath, JSON.stringify({
+      version: 1, scan: 'heavy', updatedAt: NOW.toISOString(),
+      sources: { 'https://elpais.test/old': { kind: 'rss', firstSeen: '2026-12-01T00:00:00Z', lastAttempt: NOW.toISOString(), lastSuccess: NOW.toISOString(), lastItemAt: '2020-07-14T00:00:00Z', items24h: 0, consecutiveFailures: 0 } },
+    }));
+    const sent: string[] = [];
+    const send = async (t: string) => { sent.push(t); return true; };
+    const ok = { id: 'bsky:reuters.com', kind: 'bluesky' as const, ok: true, items: 10, items24h: 10, newestItemAt: '2026-12-20T11:50:00Z' };
+
+    await recordSourceHealth([ok], { now: NOW, lightPath, heavyPath, send });
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toContain('[heavy rss] https://elpais.test/old');
+    await recordSourceHealth([ok], { now: new Date(NOW.getTime() + 15 * 60_000), lightPath, heavyPath, send });
+    expect(sent).toHaveLength(1);
+
+    // A failed send is retried by the next scan.
+    const dir2 = mkdtempSync(join(tmpdir(), 'source-health-'));
+    const lightPath2 = join(dir2, 'source-health.json');
+    let attempts = 0;
+    const flaky = async () => (++attempts > 1);
+    await recordSourceHealth([ok], { now: NOW, lightPath: lightPath2, heavyPath, send: flaky });
+    await recordSourceHealth([ok], { now: NOW, lightPath: lightPath2, heavyPath, send: flaky });
+    expect(attempts).toBe(2);
+    await recordSourceHealth([ok], { now: NOW, lightPath: lightPath2, heavyPath, send: flaky });
+    expect(attempts).toBe(2);
+  });
+});
