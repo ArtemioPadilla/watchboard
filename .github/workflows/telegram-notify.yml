@@ -34,6 +34,10 @@ on:
     paths:
       - 'trackers/*/data/digests.json'
   workflow_dispatch: {}
+  # The evening roundup (scripts/lib/telegram-updates.ts ROUNDUP_HOUR_UTC):
+  # one run after 20:00 UTC even on a day with no heavy scan or deploy then.
+  schedule:
+    - cron: '41 20 * * *'
 
 # Never cancel: a cancelled run may already have posted to the public channel
 # but not yet pushed telegram-sent.json; the next run would post again.

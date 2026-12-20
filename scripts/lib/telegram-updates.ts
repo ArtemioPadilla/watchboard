@@ -25,6 +25,13 @@
  * the cap, updates are ranked by source tier, tracker activity and recency
  * instead of arrival order (see updatePriority).
  *
+ * Nothing worth posting is lost to the caps (2026-12-20, planRun): a run
+ * posts at most MAX_PER_RUN; what does not fit waits for the next run instead
+ * of being marked `capped` for good (36 updates of 19 Dec never went out). A
+ * tier 1–2 update ignores the daily cap for HIGH_TIER_WINDOW_HOURS; the
+ * lower-tier updates still waiting at ROUNDUP_HOUR_UTC go out together in one
+ * labelled evening roundup per channel (formatRoundupMessage).
+ *
  * Spanish (2026-12-15): the same updates go to a SEPARATE Spanish channel
  * (TELEGRAM_CHANNEL_ID_ES) when the digest carries `summaryEs`, the act
  * agent's one-sentence Spanish summary written in the same call and checked
@@ -70,6 +77,25 @@ export const UPDATE_WINDOW_HOURS = 12;
 export const MAX_PER_RUN = 3;
 /** Max update posts per UTC day (light-scan alerts have their own cap of 6). */
 export const DAILY_CAP = 10;
+/**
+ * An update whose event has a source of this tier or better (1 official,
+ * 2 major outlet) and is not marked unverified is never held back by the
+ * daily cap: it still waits for room in a run (MAX_PER_RUN) and stays
+ * eligible for HIGH_TIER_WINDOW_HOURS.
+ */
+export const HIGH_TIER_MAX = 2;
+export const HIGH_TIER_WINDOW_HOURS = 24;
+/**
+ * The first run at or after this UTC hour sends one roundup message per
+ * channel with every lower-tier update of the last ROUNDUP_WINDOW_HOURS
+ * still waiting (over the daily cap, or too old to post on its own).
+ */
+export const ROUNDUP_HOUR_UTC = 20;
+export const ROUNDUP_WINDOW_HOURS = 24;
+/** Items in one roundup message; the rest are named as a count. */
+export const ROUNDUP_MAX_ITEMS = 10;
+/** Telegram's limit for a text message (sendMessage). */
+export const MESSAGE_LIMIT = 4096;
 /** Telegram's limit for a photo caption (visible characters); every message fits it. */
 export const CAPTION_LIMIT = 1024;
 /** Sent-log entries older than this are pruned on save. */
@@ -156,12 +182,15 @@ export interface SentEntry {
   /**
    * sent: confirmed public. unknown: may be public (timeout, 5xx) — never
    * retried. rejected: Telegram refused it (4xx), nothing went public, not
-   * retried because the same message would be refused again. capped: over the
-   * per-run or daily cap — recorded so it is not posted hours late.
-   * duplicate: the same story as an update posted this run or within
-   * DUPLICATE_WINDOW_HOURS (often from a sibling tracker) — never posted.
+   * retried because the same message would be refused again. capped: the
+   * pre-2026-12-20 mark for an update over the cap; it is no longer written
+   * and no longer final (such an update is considered again while it is in
+   * its window). roundup: posted as an item of the evening roundup message
+   * (`telegramMessageId` is that message). duplicate: the same story as an
+   * update posted this run or within DUPLICATE_WINDOW_HOURS (often from a
+   * sibling tracker) — never posted.
    */
-  status: 'sent' | 'unknown' | 'rejected' | 'capped' | 'duplicate';
+  status: 'sent' | 'unknown' | 'rejected' | 'capped' | 'duplicate' | 'roundup';
   telegramMessageId?: number | null;
   sentAt: string;
   reason?: string;
@@ -237,30 +266,103 @@ export function tidySummary(raw: string): string {
 }
 
 /**
- * Splits the updates not yet in the sent log into what to post now and what
- * is over the cap. Counted against the daily cap: anything that went (or may
- * have gone) public today. With `priority`, the highest-ranked updates go
- * first (ties: newest first); without it, newest first.
+ * Sent-log statuses that settle an update for good. `capped` is not one of
+ * them: until 2026-12-20 it was, and 36 updates of 19 Dec were never posted
+ * even after the next day's cap reset (round-3 social audit #3).
  */
-export function selectUpdates(
-  updates: HourlyUpdate[], log: SentLog, now: Date,
-  caps: { perRun: number; daily: number } = { perRun: MAX_PER_RUN, daily: DAILY_CAP },
-  priority?: (u: HourlyUpdate) => number,
-): { toSend: HourlyUpdate[]; capped: HourlyUpdate[]; alreadySent: number } {
-  const known = new Set(log.entries.map((e) => e.key));
-  const score = new Map<string, number>();
-  const fresh = updates.filter((u) => !known.has(u.key));
-  if (priority) for (const u of fresh) score.set(u.key, priority(u));
-  fresh.sort((a, b) => ((score.get(b.key) ?? 0) - (score.get(a.key) ?? 0)) || b.generatedAt.localeCompare(a.generatedAt));
-  const room = roomThisRun(log, now, caps);
-  return { toSend: fresh.slice(0, room), capped: fresh.slice(room), alreadySent: updates.length - fresh.length };
+export const FINAL_STATUSES: ReadonlySet<SentEntry['status']> = new Set(['sent', 'unknown', 'rejected', 'duplicate', 'roundup']);
+
+/** Keys the sent log has settled (see FINAL_STATUSES). */
+export function settledKeys(log: SentLog): Set<string> {
+  return new Set(log.entries.filter((e) => FINAL_STATUSES.has(e.status)).map((e) => e.key));
 }
 
-/** How many updates this run may post: the per-run cap, within what is left of today's. */
-export function roomThisRun(log: SentLog, now: Date, caps: { perRun: number; daily: number } = { perRun: MAX_PER_RUN, daily: DAILY_CAP }): number {
+const ageHours = (u: Pick<HourlyUpdate, 'generatedAt'>, now: Date) => (now.getTime() - Date.parse(u.generatedAt)) / 3_600_000;
+
+export interface RunPlan {
+  /** Post now, best first. */
+  toSend: HourlyUpdate[];
+  /** The same story as a post (earlier, or taken this run): recorded, never posted. */
+  duplicates: Array<{ update: HourlyUpdate; of: string }>;
+  /** Not posted this run and not settled: a later run (or the roundup) takes them. */
+  waiting: HourlyUpdate[];
+  /** Waiting lower-tier updates for tonight's roundup (empty unless it is due). */
+  roundup: HourlyUpdate[];
+}
+
+/**
+ * What one run does with the updates it has not settled. Pure.
+ *
+ * `ranked` is best first. An update is a duplicate when it tells the same
+ * story as a post of the last DUPLICATE_WINDOW_HOURS (`posted`) or as an
+ * update this run takes; one waiting for room is not an original, so its
+ * copy waits too instead of being marked a duplicate of a post nobody saw.
+ * A run takes at most `caps.perRun`. A high-tier update (`isHigh`, younger
+ * than HIGH_TIER_WINDOW_HOURS) is taken whatever the daily count; any other
+ * only while today's public posts plus this run's stay under `caps.daily`
+ * and while it is younger than UPDATE_WINDOW_HOURS. Nothing is dropped: what
+ * does not fit waits. When `roundupDue`, the waiting lower-tier updates of
+ * the last ROUNDUP_WINDOW_HOURS (one per story) go to the roundup.
+ */
+export function planRun(input: {
+  ranked: HourlyUpdate[];
+  prints: Map<string, StoryPrint>;
+  posted: ReadonlyArray<{ key: string; story: StoryPrint }>;
+  log: SentLog;
+  now: Date;
+  isHigh: (u: HourlyUpdate) => boolean;
+  roundupDue?: boolean;
+  caps?: { perRun: number; daily: number };
+}): RunPlan {
+  const { ranked, prints, log, now, isHigh } = input;
+  const caps = input.caps ?? { perRun: MAX_PER_RUN, daily: DAILY_CAP };
   const today = now.toISOString().slice(0, 10);
   const publicToday = log.entries.filter((e) => e.sentAt.startsWith(today) && (e.status === 'sent' || e.status === 'unknown')).length;
-  return Math.max(0, Math.min(caps.perRun, caps.daily - publicToday));
+  const kept: Array<{ key: string; story: StoryPrint }> = [...input.posted];
+  const toSend: HourlyUpdate[] = [];
+  const duplicates: RunPlan['duplicates'] = [];
+  const waiting: HourlyUpdate[] = [];
+  for (const u of ranked) {
+    const print = prints.get(u.key);
+    const hit = print ? kept.find((k) => sameStory(print, k.story)) : undefined;
+    if (hit) {
+      duplicates.push({ update: u, of: hit.key });
+      continue;
+    }
+    const age = ageHours(u, now);
+    const high = isHigh(u) && age <= HIGH_TIER_WINDOW_HOURS;
+    const fits = toSend.length < caps.perRun
+      && (high || (age <= UPDATE_WINDOW_HOURS && publicToday + toSend.length < caps.daily));
+    if (fits) {
+      toSend.push(u);
+      if (print) kept.push({ key: u.key, story: print });
+    } else {
+      waiting.push(u);
+    }
+  }
+  const roundup: HourlyUpdate[] = [];
+  if (input.roundupDue) {
+    const inRoundup: StoryPrint[] = [];
+    for (const u of waiting) {
+      if (isHigh(u) && ageHours(u, now) <= HIGH_TIER_WINDOW_HOURS) continue;
+      if (ageHours(u, now) > ROUNDUP_WINDOW_HOURS) continue;
+      const print = prints.get(u.key);
+      if (print && inRoundup.some((p) => sameStory(print, p))) continue;
+      roundup.push(u);
+      if (print) inRoundup.push(print);
+    }
+  }
+  return { toSend, duplicates, waiting, roundup };
+}
+
+/** Key of the roundup message of a UTC day in a channel's sent log. */
+export const roundupKey = (date: string) => `roundup::${date}`;
+
+/** Whether this run should send tonight's roundup: at or after ROUNDUP_HOUR_UTC and none recorded for today. */
+export function roundupDue(log: SentLog, now: Date): boolean {
+  if (now.getUTCHours() < ROUNDUP_HOUR_UTC) return false;
+  const key = roundupKey(now.toISOString().slice(0, 10));
+  return !log.entries.some((e) => e.key === key);
 }
 
 // ── Which event an update is about ──────────────────────────────────────────
@@ -897,34 +999,42 @@ export function sameStory(a: StoryPrint, b: StoryPrint): boolean {
   return shared / (a.words.length + b.words.length - shared) >= DUPLICATE_WORD_OVERLAP;
 }
 
+// ── The evening roundup ────────────────────────────────────────────────────
+
+/** One roundup item as it is shown: tracker, summary, link. */
+export interface RoundupItem { update: HourlyUpdate; tracker: Pick<TrackerLike, 'slug' | 'name' | 'shortName' | 'domain' | 'events'>; link: string }
+
 /**
- * Splits `ordered` (best first) into updates to consider and duplicates: an
- * update is a duplicate when it is the same story as one already posted
- * (`posted`, from the sent log) or as a better-ranked update of this batch
- * that will be posted: only the first `room` unique updates count, because
- * the rest are capped. Both marks are final, so a duplicate of a capped
- * original lost the story for good (Saudi/Jazan on 2026-12-19, "same story
- * as" a yemen-conflict update that was itself capped): an update beyond
- * the room is capped instead, and a later run, with room, posts one of them.
+ * The roundup message (parse_mode HTML, sent as text): a header that says what
+ * it is, one line per update, a footer with the rule and the AI label. Items
+ * that do not fit MESSAGE_LIMIT, or past ROUNDUP_MAX_ITEMS, are counted, never
+ * cut mid-line. Returns the text and how many items it shows.
  */
-export function splitDuplicates(
-  ordered: HourlyUpdate[], prints: Map<string, StoryPrint>, posted: ReadonlyArray<{ key: string; story: StoryPrint }>,
-  room = Number.POSITIVE_INFINITY,
-): { unique: HourlyUpdate[]; duplicates: Array<{ update: HourlyUpdate; of: string }> } {
-  const unique: HourlyUpdate[] = [];
-  const duplicates: Array<{ update: HourlyUpdate; of: string }> = [];
-  const kept: Array<{ key: string; story: StoryPrint }> = [...posted];
-  for (const u of ordered) {
-    const print = prints.get(u.key);
-    const hit = print ? kept.find((k) => sameStory(print, k.story)) : undefined;
-    if (hit) {
-      duplicates.push({ update: u, of: hit.key });
-      continue;
-    }
-    unique.push(u);
-    if (print && unique.length <= room) kept.push({ key: u.key, story: print });
+export function formatRoundupMessage(items: RoundupItem[], lang: ChannelLang = 'en', caps = { daily: DAILY_CAP }): { text: string; shown: number } {
+  const es = lang === 'es';
+  const header = es
+    ? `🗞️ <b>Resumen de la tarde</b> · actualizaciones de trackers que no cupieron en las ${caps.daily} publicaciones de hoy`
+    : `🗞️ <b>Evening roundup</b> · tracker updates that did not fit today's ${caps.daily} posts`;
+  const rule = es
+    ? 'Las actualizaciones con fuente oficial o de un medio mayor (tier 1–2) se publican siempre por separado.'
+    : 'Updates sourced to an official body or a major outlet (tier 1–2) are always posted on their own.';
+  const footer = (more: number) => [
+    ...(more > 0 ? ['', es ? `Y ${more} más en Watchboard.` : `And ${more} more on Watchboard.`] : []),
+    '',
+    escapeHtml(rule),
+    disclosureLine({ format: 'html', ...(es ? { locale: 'es' as const } : {}) }),
+  ].join('\n');
+  const lines: string[] = [];
+  for (const it of items.slice(0, ROUNDUP_MAX_ITEMS)) {
+    const emoji = DOMAIN_EMOJI[it.tracker.domain ?? ''] ?? DEFAULT_EMOJI;
+    const name = es ? displayNameEs(it.tracker) : displayName(it.tracker);
+    const summary = es ? (it.update.summaryEs ?? '') : it.update.summary;
+    const line = `• ${emoji} <b>${escapeHtml(clipAtSpace(name, 40))}</b>: ${escapeHtml(clipAtWord(summary, 220))} <a href="${it.link}">→</a>`;
+    const next = [header, '', ...lines, line].join('\n') + '\n' + footer(items.length - lines.length - 1);
+    if (visibleLength(next) > MESSAGE_LIMIT || next.length > MESSAGE_LIMIT * 2) break;
+    lines.push(line);
   }
-  return { unique, duplicates };
+  return { text: [header, '', ...lines].join('\n') + '\n' + footer(items.length - lines.length), shown: lines.length };
 }
 
 /** Whether a page answers 200 (HEAD, redirects followed); any error is "no". */
@@ -1115,7 +1225,9 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
   const started = now();
   // The Spanish channel posts only what has a Spanish summary: no
   // translation of ours, no English text.
-  const updates = trackers.flatMap((t) => hourlyUpdatesFor(t, started)).filter((u) => lang === 'en' || !!u.summaryEs);
+  const updates = trackers
+    .flatMap((t) => hourlyUpdatesFor(t, started, Math.max(UPDATE_WINDOW_HOURS, HIGH_TIER_WINDOW_HOURS, ROUNDUP_WINDOW_HOURS)))
+    .filter((u) => lang === 'en' || !!u.summaryEs);
   const postedRecently = recentlyPosted(sentLog, started);
   const activity = new Map<string, number>();
   const priority = (u: HourlyUpdate) => {
@@ -1123,23 +1235,36 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
     if (t && !activity.has(t.slug)) activity.set(t.slug, trackerActivity(t, started));
     return updatePriority(u, t, started, { postedRecently, activity: activity.get(u.tracker) });
   };
+  // Tier 1–2 (and not marked unverified): never held back by the daily cap.
+  const highOf = new Map<string, boolean>();
+  const isHigh = (u: HourlyUpdate) => {
+    if (!highOf.has(u.key)) {
+      const t = bySlug.get(u.tracker);
+      const found = t ? eventForUpdate(u, t) : null;
+      const tier = found ? bestTier(found.event) : null;
+      highOf.set(u.key, tier !== null && tier <= HIGH_TIER_MAX && found?.event.status !== 'unverified');
+    }
+    return highOf.get(u.key)!;
+  };
   // The same story from two trackers (ukraine and ukraine-war), or again
   // within DUPLICATE_WINDOW_HOURS, is posted once: the best-ranked copy.
-  const known = new Set(sentLog.entries.map((e) => e.key));
+  const known = settledKeys(sentLog);
   const prints = new Map(updates.map((u) => [u.key, storyPrint(u, bySlug.get(u.tracker))]));
   const windowStart = new Date(started.getTime() - DUPLICATE_WINDOW_HOURS * 3_600_000).toISOString();
   const posted = sentLog.entries
-    .filter((e) => (e.status === 'sent' || e.status === 'unknown') && e.sentAt >= windowStart && e.story)
+    .filter((e) => (e.status === 'sent' || e.status === 'unknown' || e.status === 'roundup') && e.sentAt >= windowStart && e.story)
     .map((e) => ({ key: e.key, story: e.story! }));
+  // High tier first, then the priority (source tier, activity, recency).
   const ranked = updates.filter((u) => !known.has(u.key))
-    .map((u) => ({ u, p: priority(u) }))
-    .sort((a, b) => b.p - a.p || b.u.generatedAt.localeCompare(a.u.generatedAt))
+    .map((u) => ({ u, h: isHigh(u) ? 1 : 0, p: priority(u) }))
+    .sort((a, b) => b.h - a.h || b.p - a.p || b.u.generatedAt.localeCompare(a.u.generatedAt))
     .map((x) => x.u);
-  const { duplicates } = splitDuplicates(ranked, prints, posted, roomThisRun(sentLog, started));
-  const dupKeys = new Set(duplicates.map((d) => d.update.key));
-  const { toSend, capped, alreadySent } = selectUpdates(updates.filter((u) => !dupKeys.has(u.key)), sentLog, started, undefined, priority);
-  log(`${tag} ${updates.length} hourly update(s)${lang === 'es' ? ' with a Spanish summary' : ''} in the last ${UPDATE_WINDOW_HOURS} h across ${trackers.length} trackers: ` +
-    `${alreadySent} already handled, ${duplicates.length} duplicate(s), ${toSend.length} to post, ${capped.length} over the cap`);
+  const plan = planRun({ ranked, prints, posted, log: sentLog, now: started, isHigh, roundupDue: roundupDue(sentLog, started) });
+  const { toSend, duplicates } = plan;
+  const alreadySent = updates.length - ranked.length;
+  log(`${tag} ${updates.length} hourly update(s)${lang === 'es' ? ' with a Spanish summary' : ''} in the last ${ROUNDUP_WINDOW_HOURS} h across ${trackers.length} trackers: ` +
+    `${alreadySent} already handled, ${duplicates.length} duplicate(s), ${toSend.length} to post, ${plan.waiting.length} waiting for room` +
+    `${plan.roundup.length ? ` (${plan.roundup.length} into tonight's roundup)` : ''}`);
 
   const record = (entry: SentEntry) => {
     sentLog = { entries: [...sentLog.entries, entry] };
@@ -1158,9 +1283,9 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
     log(`${tag} same story as ${d.of}, not posted: ${d.update.tracker} (${d.update.generatedAt})`);
   }
 
-  for (const u of capped) {
-    record({ key: u.key, status: 'capped', sentAt: now().toISOString(), reason: 'per-run or daily cap' });
-    log(`${tag} over the cap, not posted: ${u.tracker} (${u.generatedAt})`);
+  for (const u of plan.waiting) {
+    if (plan.roundup.includes(u)) continue;
+    log(`${tag} waiting for room (not recorded, considered again next run): ${u.tracker} (${u.generatedAt})${isHigh(u) ? ', tier 1–2' : ''}`);
   }
 
   let failures = 0;
@@ -1209,5 +1334,43 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
     }
   }
   log(`${tag} done: ${toSend.length - failures}/${toSend.length} posted`);
+
+  // Tonight's roundup: one message with every lower-tier update still
+  // waiting, so nothing over the cap is lost. Sent as text (no card).
+  if (plan.roundup.length) {
+    if (toSend.length) await sleep(1500);
+    const items: RoundupItem[] = [];
+    for (const u of plan.roundup) {
+      const tracker = bySlug.get(u.tracker)!;
+      const found = eventForUpdate(u, tracker);
+      const evUrl = found ? eventUrl(tracker.slug, found.event, lang) : null;
+      const link = evUrl && (await isLive(evUrl)) ? evUrl : lang === 'es' ? spanishTrackerUrl(tracker.slug, UTM_ES) : trackerUrl(tracker.slug);
+      items.push({ update: u, tracker, link });
+    }
+    const { text, shown } = formatRoundupMessage(items, lang);
+    const outcome = await sendUpdate({ token, chatId, text, fetchFn });
+    const sentAt = now().toISOString();
+    const key = roundupKey(started.toISOString().slice(0, 10));
+    if (outcome.status === 'rejected') {
+      failures++;
+      // Recorded so tonight's runs do not send it again; the items stay unsettled.
+      record({ key, status: 'rejected', telegramMessageId: null, sentAt, reason: `HTTP ${outcome.httpStatus}` });
+      log(`::error::Telegram rejected the evening roundup${lang === 'es' ? ' (Spanish channel)' : ''} (HTTP ${outcome.httpStatus})`);
+      alert(`⚠️ Telegram rejected the evening roundup${lang === 'es' ? ' (Spanish channel)' : ''} of ${plan.roundup.length} tracker update(s) (HTTP ${outcome.httpStatus}). Nothing was published.`);
+    } else {
+      const messageId = outcome.status === 'sent' ? outcome.messageId : null;
+      record({ key, status: outcome.status, telegramMessageId: messageId, sentAt, ...(outcome.status === 'unknown' ? { reason: outcome.reason } : {}) });
+      for (const u of plan.roundup) {
+        record({ key: u.key, status: 'roundup', telegramMessageId: messageId, sentAt, story: prints.get(u.key) });
+      }
+      if (outcome.status === 'sent') {
+        log(`${tag} ✓ evening roundup posted (message ${messageId}): ${shown} item(s) shown, ${plan.roundup.length - shown} counted`);
+      } else {
+        failures++;
+        log(`::warning::Telegram outcome unknown for the evening roundup${lang === 'es' ? ' (Spanish channel)' : ''} (${outcome.reason}) — recorded as posted, never retried`);
+        alert(`⚠️ Evening roundup${lang === 'es' ? ' (Spanish channel)' : ''}: outcome unknown (${outcome.reason}). Recorded and NOT retried — check the channel.`);
+      }
+    }
+  }
   return failures > 0 ? 1 : 0;
 }
