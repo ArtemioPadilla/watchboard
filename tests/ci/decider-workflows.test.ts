@@ -38,7 +38,11 @@ describe('decider-serve action', () => {
 
   it('installs CPU-only torch before the package and serves bf16 on the CPU', () => {
     const run = action.runs.steps.map((s) => s.run ?? '').join('\n');
-    expect(run).toMatch(/--index-url https:\/\/download\.pytorch\.org\/whl\/cpu torch torchvision[\s\S]*strands-decider==\$\{STRANDS_DECIDER_VERSION\}/);
+    expect(run).toMatch(/--index-url https:\/\/download\.pytorch\.org\/whl\/cpu "torch==\$\{TORCH_VERSION\}" "torchvision==\$\{TORCHVISION_VERSION\}"[\s\S]*strands-decider==\$\{STRANDS_DECIDER_VERSION\}/);
+    // Pinned (security audit round 3, N10): an exact CPU build of each, never "whatever the index has today".
+    const env = action.runs.steps.find((s) => (s.run ?? '').includes('TORCH_VERSION'))!.env as Record<string, string>;
+    expect(env.TORCH_VERSION).toMatch(/^\d+\.\d+\.\d+\+cpu$/);
+    expect(env.TORCHVISION_VERSION).toMatch(/^\d+\.\d+\.\d+\+cpu$/);
     expect(run).toMatch(/strands-decider" serve "\$DECIDER_MODEL"[\s\S]*--revision "\$DECIDER_REVISION"[\s\S]*--device cpu --dtype bfloat16/);
     expect(run).toContain('wait-ready.sh');
     // Inputs reach the scripts through env only.
