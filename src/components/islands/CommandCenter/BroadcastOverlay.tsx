@@ -28,6 +28,14 @@ interface TrackerForOverlay {
   mapCenter?: { lon: number; lat: number };
   dayCount?: number;
   digestSummary?: string;
+  /** 'live' trackers carry the LIVE tag on their card; the tour itself never claims it. */
+  temporal?: string;
+  status?: string;
+}
+
+/** A live, unarchived tracker: the only kind the LIVE tag may name (audit F1). */
+export function isLiveTracker(t: { temporal?: string; status?: string }): boolean {
+  return t.temporal === 'live' && t.status !== 'archived';
 }
 
 interface BreakingTracker {
@@ -48,10 +56,9 @@ interface BroadcastOverlayProps {
   currentIndex: number;
   onJumpTo: (slug: string) => void;
   isUserPaused: boolean;
-  pauseCountdown: number;
   onUserPause: () => void;
+  /** The ▶ button: the only way a paused tour resumes (audit F1). */
   onUserResume: () => void;
-  onResetPauseTimer: () => void;
   onGoToNext: () => void;
   onGoToPrev: () => void;
   basePath: string;
@@ -78,10 +85,8 @@ function BroadcastOverlayInner({
   currentIndex,
   onJumpTo,
   isUserPaused,
-  pauseCountdown,
   onUserPause,
   onUserResume,
-  onResetPauseTimer,
   onGoToNext,
   onGoToPrev,
   basePath,
@@ -97,6 +102,14 @@ function BroadcastOverlayInner({
   // delay (F-07), and stays put when the first fly-to lands on it.
   const isVisible = phase === 'dwelling' || phase === 'transitioning' || (phase === 'idle' && featuredTracker !== null);
   const graceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // A pause the pointer caused by resting on the card or the ticker lifts
+  // when it leaves; any click, drag or scroll makes the pause the
+  // visitor's, and then only ▶ resumes (audit F1).
+  const pausedByHoverRef = useRef(false);
+  const holdPause = useCallback(() => {
+    pausedByHoverRef.current = false;
+    if (!isUserPaused) onUserPause();
+  }, [isUserPaused, onUserPause]);
 
   // Keep isUserPaused readable from timers without stale closures, and drop
   // any pending grace timer if broadcast resumes by other means (countdown,
@@ -189,16 +202,20 @@ function BroadcastOverlayInner({
       graceTimerRef.current = null;
     }
     if (!isUserPaused) {
+      pausedByHoverRef.current = true;
       onUserPause();
     }
   }, [isUserPaused, onUserPause]);
 
   const handleMouseLeave = useCallback(() => {
-    if (!isUserPaused) return;
+    if (!isUserPaused || !pausedByHoverRef.current) return;
     graceTimerRef.current = setTimeout(() => {
       graceTimerRef.current = null;
       // Read via ref — the closure's isUserPaused may be stale by now.
-      if (isUserPausedRef.current) onUserResume();
+      if (isUserPausedRef.current && pausedByHoverRef.current) {
+        pausedByHoverRef.current = false;
+        onUserResume();
+      }
     }, HOVER_GRACE_MS);
   }, [isUserPaused, onUserResume]);
 
@@ -226,7 +243,7 @@ function BroadcastOverlayInner({
     // Mark as user-initiated scroll
     if (!userScrollingRef.current) {
       userScrollingRef.current = true;
-      if (!isUserPaused) onUserPause();
+      holdPause();
     }
     // Debounce: detect centered item after scroll stops
     if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
@@ -245,12 +262,9 @@ function BroadcastOverlayInner({
           closestIdx = idx;
         }
       });
-      if (closestIdx !== currentIndex) {
-        onJumpTo(trackerQueue[closestIdx]?.slug);
-        onResetPauseTimer();
-      }
+      if (closestIdx !== currentIndex) onJumpTo(trackerQueue[closestIdx]?.slug);
     }, 200);
-  }, [isUserPaused, onUserPause, currentIndex, onJumpTo, trackerQueue, onResetPauseTimer]);
+  }, [holdPause, currentIndex, onJumpTo, trackerQueue]);
 
   // Cleanup scroll timeout
   useEffect(() => {
@@ -323,9 +337,9 @@ function BroadcastOverlayInner({
 
   // Card drag (swipe left/right on the lower-third)
   const cardDrag = useDragScrub({
-    onPrev: () => { onGoToPrev(); onResetPauseTimer(); },
-    onNext: () => { onGoToNext(); onResetPauseTimer(); },
-    onDragStart: () => { if (!isUserPaused) onUserPause(); },
+    onPrev: () => { onGoToPrev(); holdPause(); },
+    onNext: () => { onGoToNext(); holdPause(); },
+    onDragStart: holdPause,
   });
 
   // Double-click card → navigate
@@ -338,12 +352,8 @@ function BroadcastOverlayInner({
   // Click ticker item → jump + pause
   const handleTickerItemClick = useCallback((slug: string) => {
     onJumpTo(slug);
-    if (!isUserPaused) {
-      onUserPause();
-    } else {
-      onResetPauseTimer();
-    }
-  }, [onJumpTo, isUserPaused, onUserPause, onResetPauseTimer]);
+    holdPause();
+  }, [onJumpTo, holdPause]);
 
   return (
     <>
@@ -357,17 +367,19 @@ function BroadcastOverlayInner({
         <div className={`broadcast-live-badge ${isPaused ? 'paused' : ''}`}>
           <div className="broadcast-live-dot" />
           <span className="broadcast-live-text">
-            {isPaused ? t('broadcast.paused', locale) : t('broadcast.live', locale)}
+            {/* "Tour", not "LIVE": the tour cycles archived and historical
+                trackers too (audit F1). Live trackers say so on their card. */}
+            {isPaused ? t('broadcast.paused', locale) : t('broadcast.tour', locale)}
           </span>
         </div>
         <MotionToggle className="broadcast-motion-toggle" />
       </div>
 
-      {/* Auto-resume countdown */}
-      {isUserPaused && pauseCountdown > 0 && (
-        <div className="broadcast-countdown-badge">
-          ▶ {t('broadcast.resumingIn', locale)} {pauseCountdown}s
-        </div>
+      {/* Paused by the visitor: only this resumes the tour. */}
+      {isUserPaused && (
+        <button type="button" className="broadcast-resume-btn" onClick={() => { pausedByHoverRef.current = false; onUserResume(); }}>
+          ▶ {t('broadcast.resumeTour', locale)}
+        </button>
       )}
 
       {/* Lower-Third — compact or expanded */}
@@ -376,7 +388,7 @@ function BroadcastOverlayInner({
           className={`broadcast-lower-third ${isVisible || isUserPaused ? 'visible' : ''} ${isUserPaused ? 'expanded' : ''}`}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
-          onClick={() => { if (!isUserPaused) onUserPause(); else onResetPauseTimer(); }}
+          onClick={holdPause}
           onDoubleClick={handleCardDoubleClick}
           {...cardDrag.handlers}
         >
@@ -395,6 +407,7 @@ function BroadcastOverlayInner({
                   </div>
                   <div className="broadcast-lt-name">
                     {featuredTracker.icon} {featuredTracker.shortName}
+                    {isLiveTracker(featuredTracker) && <span className="broadcast-lt-live">{t('broadcast.live', locale)}</span>}
                   </div>
                   {featuredHeadline.text && (
                     <div className="broadcast-lt-headline" lang={featuredHeadline.lang}>{featuredHeadline.text}</div>
@@ -459,6 +472,7 @@ function BroadcastOverlayInner({
                   )}
                   <div className="broadcast-lt-name">
                     {featuredTracker.icon} {featuredTracker.shortName}
+                    {isLiveTracker(featuredTracker) && <span className="broadcast-lt-live">{t('broadcast.live', locale)}</span>}
                   </div>
                   {featuredHeadline.text && (
                     <div className="broadcast-lt-headline" lang={featuredHeadline.lang}>{featuredHeadline.text}</div>

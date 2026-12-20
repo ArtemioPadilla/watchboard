@@ -19,7 +19,6 @@ import type { VisualMode } from './cesium-shaders';
 import type { TelemetryState } from './mission-helpers';
 import type { VectorToggles } from './useMissionVectors';
 import type { VectorSet } from './mission-vectors';
-import type { CarouselEntity } from './FloatingFactCard';
 import type { TimelineZoomLevel, StatsData } from '../../../lib/timeline-bar-utils';
 import { firstThumbnail, SMALL_THUMB_WIDTH } from '../../../lib/media-utils';
 
@@ -85,9 +84,8 @@ interface Props {
   onTogglePersist: () => void;
 
   /* Detail card (when fact card is tapped on globe) */
-  carouselEntities: CarouselEntity[];
-  activeCardIndex: number;
-  onCloseCard: () => void;
+  /** The selection card (audit F1); the Detail tab exists while it does. */
+  detail?: ReactNode;
 
   /* Children: timeline bar component is passed in to avoid circular imports */
   timelineBar: ReactNode;
@@ -179,7 +177,7 @@ export default function GlobeMobileSheet(props: Props) {
     layers, onToggleLayer, onShareView, shareTrigger, sources, scopedLayerIds, extraLayers = [], onToggleExtraLayer,
     persistLines, onTogglePersist,
     missionTrajectory, telemetryRef, vectorsRef, vectorToggles, onToggleVector, onTrackSpacecraft,
-    carouselEntities, activeCardIndex, onCloseCard,
+    detail,
     timelineBar,
   } = props;
 
@@ -196,19 +194,19 @@ export default function GlobeMobileSheet(props: Props) {
     const tabIds: TabId[] = ['timeline'];
     if (missionTrajectory) tabIds.push('mission');
     tabIds.push('intel', 'filters');
-    if (carouselEntities.length > 0) tabIds.push('detail');
+    if (detail) tabIds.push('detail');
     return tabIds;
-  }, [missionTrajectory, carouselEntities.length]);
+  }, [missionTrajectory, !!detail]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Auto-switch to detail tab when a fact card is tapped
+  // Auto-switch to the detail tab when something is selected
   useEffect(() => {
-    if (carouselEntities.length > 0) {
+    if (detail) {
       setActiveTab('detail');
       if (sheetState === 'peek') setSheetState('half');
     } else if (activeTab === 'detail') {
       setActiveTab('timeline');
     }
-  }, [carouselEntities.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [!!detail]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Listen for viewport changes
   useEffect(() => {
@@ -426,47 +424,7 @@ export default function GlobeMobileSheet(props: Props) {
     </div>
   );
 
-  const renderDetailContent = () => {
-    if (carouselEntities.length === 0) return null;
-    const entity = carouselEntities[activeCardIndex];
-    if (!entity) return null;
-
-    return (
-      <div className="mobile-sheet-detail">
-        <div className="mobile-sheet-detail-header">
-          <div className="mobile-sheet-section-title">
-            {entity.type === 'map-point' && entity.point ? entity.point.label : entity.name || t('globe.entity', locale)}
-          </div>
-          <button className="mobile-sheet-detail-close" onClick={onCloseCard} aria-label={t('globe.closeDetail', locale)}>
-            &times;
-          </button>
-        </div>
-        {entity.type === 'map-point' && entity.point && (
-          <div className="mobile-sheet-detail-body">
-            <div className="mobile-sheet-detail-row">
-              <span className="mobile-sheet-detail-label">{t('globe.category', locale)}</span>
-              <span>{entity.point.cat}</span>
-            </div>
-            <div className="mobile-sheet-detail-row">
-              <span className="mobile-sheet-detail-label">{t('globe.date', locale)}</span>
-              <span>{entity.point.date}</span>
-            </div>
-            <div className="mobile-sheet-detail-row">
-              <span className="mobile-sheet-detail-label">{t('globe.location', locale)}</span>
-              <span>{entity.point.sub}</span>
-            </div>
-            <div className="mobile-sheet-detail-row">
-              <span className="mobile-sheet-detail-label">{t('globe.sourceTier', locale)}</span>
-              <span>T{entity.point.tier}</span>
-            </div>
-          </div>
-        )}
-        {entity.type === 'generic' && entity.description && (
-          <p className="mobile-sheet-detail-text">{entity.description}</p>
-        )}
-      </div>
-    );
-  };
+  const renderDetailContent = () => detail ?? null;
 
   const tabContent: Record<TabId, () => ReactNode> = {
     timeline: renderTimelineContent,

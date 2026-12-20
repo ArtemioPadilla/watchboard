@@ -41,11 +41,10 @@ interface BroadcastState<T = TrackerForBroadcast> {
   jumpTo: (slug: string) => void;
   goToNext: () => void;
   goToPrev: () => void;
+  /** The visitor's pause: holds until userResume (the ▶ button), never on a timer (audit F1). */
   userPause: () => void;
   userResume: () => void;
-  resetPauseTimer: () => void;
   isUserPaused: boolean;
-  pauseCountdown: number;
 }
 
 const DWELL_MS = 8000;
@@ -63,8 +62,6 @@ function altitudeForDistance(dist: number): number {
   if (dist > 20) return 1.8 + Math.random() * 0.2;
   return 1.4 + Math.random() * 0.4;
 }
-
-const USER_PAUSE_DURATION_S = 15;
 
 /**
  * The broadcast queue as the server can compute it: eligible trackers in
@@ -114,7 +111,6 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
   const rafRef = useRef<number>(0);
   const mountedRef = useRef(true);
   const userPausedRef = useRef(false);
-  const pauseTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   // Reduced motion or the pause button: the broadcast shows one tracker and
   // holds it (no auto-cycle, no rotation, camera jumps instead of flying).
   // Next/previous and clicks still work — they are the visitor's own moves.
@@ -129,7 +125,6 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
   const [progress, setProgress] = useState(0);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isUserPaused, setIsUserPaused] = useState(false);
-  const [pauseCountdown, setPauseCountdown] = useState(0);
 
   // Build queue: active trackers with mapCenter, sorted by relevance
   useEffect(() => {
@@ -212,58 +207,24 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
     flyToTracker(q[indexRef.current], q[prevIndex]);
   }, [flyToTracker]);
 
-  const clearPauseTimer = useCallback(() => {
-    if (pauseTimerRef.current) {
-      clearInterval(pauseTimerRef.current);
-      pauseTimerRef.current = null;
-    }
-  }, []);
-
   const userResume = useCallback(() => {
-    clearPauseTimer();
     userPausedRef.current = false;
-    if (mountedRef.current) {
-      setIsUserPaused(false);
-      setPauseCountdown(0);
-    }
+    if (mountedRef.current) setIsUserPaused(false);
     // Resume dwelling on the current tracker (restart dwell timer)
     // instead of advancing to the next one
     setPhaseState('dwelling');
     if (!stillRef.current) globeRef.current?.setAutoRotate?.(true, 0.08);
-  }, [clearPauseTimer, setPhaseState, globeRef, stillRef]);
+  }, [setPhaseState, globeRef, stillRef]);
 
+  // Audit F1: the tour used to resume 15 s after any click, flying the
+  // camera away from what the visitor had just selected. It now stops on
+  // the first interaction and stays stopped until the ▶ button.
   const userPause = useCallback(() => {
     setPhaseState('paused');
     globeRef.current?.setAutoRotate?.(false);
     userPausedRef.current = true;
-    if (mountedRef.current) {
-      setIsUserPaused(true);
-      setPauseCountdown(USER_PAUSE_DURATION_S);
-    }
-    clearPauseTimer();
-    let remaining = USER_PAUSE_DURATION_S;
-    pauseTimerRef.current = setInterval(() => {
-      remaining--;
-      if (mountedRef.current) setPauseCountdown(remaining);
-      if (remaining <= 0) {
-        userResume();
-      }
-    }, 1000);
-  }, [setPhaseState, globeRef, clearPauseTimer, userResume]);
-
-  const resetPauseTimer = useCallback(() => {
-    if (!userPausedRef.current) return;
-    clearPauseTimer();
-    if (mountedRef.current) setPauseCountdown(USER_PAUSE_DURATION_S);
-    let remaining = USER_PAUSE_DURATION_S;
-    pauseTimerRef.current = setInterval(() => {
-      remaining--;
-      if (mountedRef.current) setPauseCountdown(remaining);
-      if (remaining <= 0) {
-        userResume();
-      }
-    }, 1000);
-  }, [clearPauseTimer, userResume]);
+    if (mountedRef.current) setIsUserPaused(true);
+  }, [setPhaseState, globeRef]);
 
   // Main RAF loop
   useEffect(() => {
@@ -280,6 +241,7 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
 
       switch (phaseRef.current) {
         case 'idle':
+          if (userPausedRef.current) break;
           if (elapsed >= INITIAL_DELAY_MS && queue.current.length > 0) {
             indexRef.current = 0;
             flyToTracker(queue.current[0]);
@@ -288,13 +250,16 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
 
         case 'transitioning':
           if (elapsed >= transitionDurationRef.current + 200) {
-            // Transition complete, start dwelling
+            // Transition complete: dwell, or hold when the visitor paused
+            // (a jump while paused flies there and stays, audit F1).
+            if (userPausedRef.current) { setPhaseState('paused'); break; }
             setPhaseState('dwelling');
             if (!stillRef.current) globeRef.current?.setAutoRotate?.(true, 0.08);
           }
           break;
 
         case 'dwelling':
+          if (userPausedRef.current) { setPhaseState('paused'); break; }
           // Held: stay on this tracker until the visitor moves on.
           if (stillRef.current) break;
           if (mountedRef.current) {
@@ -314,8 +279,10 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
       rafRef.current = requestAnimationFrame(loop);
     };
 
-    // Start
-    if (phaseRef.current === 'paused' || phaseRef.current === 'idle') {
+    // Start. A re-run of this effect (a callback's identity changed) used to
+    // reset a visitor's pause to 'idle', and the tour flew off again with
+    // the resume button still on screen (audit F1).
+    if (phaseRef.current === 'idle' || (phaseRef.current === 'paused' && !userPausedRef.current)) {
       setPhaseState('idle');
     }
     rafRef.current = requestAnimationFrame(loop);
@@ -345,11 +312,6 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
     return () => { mountedRef.current = false; };
   }, []);
 
-  // Cleanup pause timer on unmount
-  useEffect(() => {
-    return () => { clearPauseTimer(); };
-  }, [clearPauseTimer]);
-
   return {
     featuredTracker,
     phase,
@@ -363,8 +325,6 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
     goToPrev,
     userPause,
     userResume,
-    resetPauseTimer,
     isUserPaused,
-    pauseCountdown,
   };
 }

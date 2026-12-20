@@ -45,9 +45,10 @@ export const TOUR_DONE = () => {
  * `dossier.spec.ts` right-click flaky — three failures and three passing
  * re-runs of identical code in one day.
  *
- * A user pause is not enough: clicking the UI pauses for USER_PAUSE_DURATION_S
- * (15s) and then resumes on its own, which is the "Resuming in 3s" badge seen
- * in the failure snapshots. The `b` shortcut unmounts the overlay outright.
+ * A user pause used to be 15 s long before the tour resumed on its own (the
+ * "Resuming in 3s" badge in the failure snapshots). Since audit F1 it holds
+ * until the "Resume tour" button, but the `b` shortcut still unmounts the
+ * overlay outright, which no click can undo by accident.
  *
  * Verifies rather than assumes — it waits for the LIVE badge to disappear, so
  * a silently-changed shortcut fails the helper instead of producing a flake

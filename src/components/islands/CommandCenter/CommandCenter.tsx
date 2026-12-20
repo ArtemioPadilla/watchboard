@@ -408,13 +408,19 @@ function CommandCenterInner({
     window.location.assign(`${localizedPath(pathname, next)}${search}${hash}`);
   }, [locale]);
 
+  // Dragging, rotating or zooming the globe is a first interaction too.
+  const handleGlobeInteract = useCallback(() => {
+    if (!broadcastOff && !broadcastRef.current.isUserPaused) broadcastRef.current.userPause();
+  }, [broadcastOff]);
+
   const handleSelect = useCallback((slug: string | null) => {
     setActiveTracker(slug);
     if (slug) {
       setActiveGeoPath(null);
       // Jump broadcast to this tracker and user-pause, so every surface
       // (lower-third, story strip, sidebar) stays in sync without tearing
-      // down the broadcast experience. Esc or pauseCountdown resumes.
+      // down the broadcast experience. Only the ▶ button resumes (audit F1):
+      // the tour no longer flies away from a selection 15 s later.
       if (!broadcastOff) {
         broadcastRef.current.jumpTo(slug);
         broadcastRef.current.userPause();
@@ -593,8 +599,8 @@ function CommandCenterInner({
         if (dossier.target) { dossier.close(); return; }
         if (compareSlugs.length > 0) { setCompareSlugs([]); return; }
         if (isInput) { (target as HTMLInputElement).blur(); return; }
+        // Esc clears the selection; the tour stays paused until ▶ (audit F1).
         setActiveTracker(null);
-        if (broadcastRef.current.isUserPaused) broadcastRef.current.userResume();
         return;
       }
 
@@ -861,6 +867,7 @@ function CommandCenterInner({
             radioLayerStatus={radioLayerStatus}
             onToggleRadioLayer={handleToggleRadioLayer}
             onRetryRadioLayer={handleRetryRadioLayer}
+            onUserInteract={handleGlobeInteract}
           />
         </Suspense>
         {broadcastEnabled && (
@@ -875,13 +882,11 @@ function CommandCenterInner({
               handleDiscoverFeature('ticker-click');
             }}
             isUserPaused={broadcast.isUserPaused}
-            pauseCountdown={broadcast.pauseCountdown}
             onUserPause={() => {
               broadcast.userPause();
               handleDiscoverFeature('broadcast-pause');
             }}
             onUserResume={broadcast.userResume}
-            onResetPauseTimer={broadcast.resetPauseTimer}
             onGoToNext={broadcast.goToNext}
             onGoToPrev={broadcast.goToPrev}
             basePath={basePath}

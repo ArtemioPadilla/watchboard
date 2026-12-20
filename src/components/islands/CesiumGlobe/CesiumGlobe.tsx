@@ -38,7 +38,12 @@ import { useCinematicMode } from './useCinematicMode';
 import { useLunarMission } from './useLunarMission';
 import { useMissionVectors, DEFAULT_VECTOR_TOGGLES, type VectorToggles } from './useMissionVectors';
 import { useEngineExhaust } from './useEngineExhaust';
-import FloatingFactCard, { type CarouselEntity } from './FloatingFactCard';
+import SelectionCard, { type GenericSelection } from '../shared/SelectionCard';
+import { useSelectionHalo } from './useSelectionHalo';
+import {
+  type MapSelection, selectionForClick, selectionToParam, selectionFromParam,
+  reconcileSelection, isolate, selectionAnchor, selectedPointIds,
+} from '../../../lib/map-selection';
 import RadioStationCard from '../shared/RadioStationCard';
 import { isRadioStationProperties, type RadioStationProperties } from '../../../lib/radio-station';
 import MissionIdentity from './MissionIdentity';
@@ -46,6 +51,7 @@ import MissionTelemetry from './MissionTelemetry';
 import CollapsiblePanel from './CollapsiblePanel';
 import GlobeMobileSheet from './GlobeMobileSheet';
 import type { MissionTrajectory } from '../../../lib/schemas';
+import type { Entity } from 'cesium';
 import { resolveLayout, type PanelId } from './layout-presets';
 import IslandErrorBoundary from '../shared/IslandErrorBoundary';
 import { readViewState, createViewStateWriter, type ViewState } from '../../../lib/view-state';
@@ -59,7 +65,7 @@ import { useFrontline, useGdacs, useStaticGeoLayer, DEEPSTATE_ENABLED } from './
 import { useCountryBorders } from './useCountryBorders';
 import { staticLayerMeta } from '../../../lib/geo-layer-schema';
 import { IslandErrorFallback } from '../shared/IslandErrorFallback';
-import { t } from '../../../i18n/translations';
+import { t, tf } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 
 interface Props {
@@ -164,8 +170,11 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   const [activeFilters, setActiveFilters] = useState<Set<string>>(
     () => new Set(filterCategories(categories, usedCatIds, '').map(c => c.id)),
   );
-  const [carouselEntities, setCarouselEntities] = useState<CarouselEntity[]>([]);
-  const [activeCardIndex, setActiveCardIndex] = useState(0);
+  // One selection (audit F1): tracker data (point, line or pile) or one
+  // thing picked on a live layer — never both, never a carousel of five.
+  const [selection, setSelection] = useState<MapSelection | null>(() => selectionFromParam(urlViewRef.current.sel, points, lines));
+  const [genericSel, setGenericSel] = useState<(GenericSelection & { entity?: Entity }) | null>(null);
+  const [isolated, setIsolated] = useState(false);
   const [selectedRadioFeature, setSelectedRadioFeature] = useState<RadioStationProperties | { osmId: string; name: string | null; heightM: number | null; radioBand: string } | null>(null);
 
   // ── Visual mode ──
@@ -266,7 +275,11 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
 
   const defaultDate = isHistorical ? dateRange.min : dateRange.max;
   const urlDate = urlViewRef.current.date;
-  const initialDate = urlDate && urlDate >= dateRange.min && urlDate <= dateRange.max ? urlDate : defaultDate;
+  // A shared line opens on its own day (a line is drawn only on its date).
+  const urlLine = selection?.kind === 'line' ? lines.find(l => l.id === selection.id) : undefined;
+  const initialDate = urlDate && urlDate >= dateRange.min && urlDate <= dateRange.max ? urlDate
+    : urlLine && urlLine.date >= dateRange.min && urlLine.date <= dateRange.max ? urlLine.date
+    : defaultDate;
   const [currentDate, setCurrentDate] = useState(initialDate);
   const currentDateRef = useRef(currentDate);
   currentDateRef.current = currentDate;
@@ -426,6 +439,22 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     [lines, activeFilters, currentDate, catIndex],
   );
 
+  // A selection that left the visible set (filter, date) is dropped; a pile
+  // shrinks. "Only this" ends with the selection.
+  const visibleLines = useMemo(() => [...pastLines, ...currentLines], [pastLines, currentLines]);
+  useEffect(() => {
+    setSelection(prev => reconcileSelection(prev, filteredPoints, visibleLines));
+  }, [filteredPoints, visibleLines]);
+  useEffect(() => { if (!selection) setIsolated(false); }, [selection]);
+  const isolatedView = useMemo(
+    () => (isolated && selection ? isolate(selection, filteredPoints, visibleLines) : null),
+    [isolated, selection, filteredPoints, visibleLines],
+  );
+  const shownPoints = isolatedView ? isolatedView.points : filteredPoints;
+  const shownPastLines = useMemo(() => (isolatedView ? isolatedView.lines.filter(l => l.date < currentDate) : pastLines), [isolatedView, pastLines, currentDate]);
+  const shownCurrentLines = useMemo(() => (isolatedView ? isolatedView.lines.filter(l => l.date === currentDate) : currentLines), [isolatedView, currentLines, currentDate]);
+  const selectedIds = useMemo(() => selectedPointIds(selection), [selection]);
+
   const pointCounts = useMemo(() => {
     const counts: Record<string, number> = {};
     for (const c of filterCats) counts[c.id] = 0;
@@ -533,12 +562,15 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   extraLayersRef.current = extraLayers;
   const urlEventRef = useRef(urlEventSlug);
   urlEventRef.current = urlEventSlug;
+  const selectionRef = useRef(selection);
+  selectionRef.current = selection;
 
   const buildViewState = useCallback((): ViewState => ({
     ...readCamera(),
     layers: [...GLOBE_LAYER_KEYS.filter(k => layersRef.current[k]), ...Object.keys(extraLayersRef.current).filter(k => extraLayersRef.current[k])],
     date: currentDateRef.current,
     ...(urlEventRef.current ? { event: urlEventRef.current } : {}),
+    sel: selectionToParam(selectionRef.current),
   }), [readCamera]);
 
   // Write the URL after the camera settles.
@@ -558,7 +590,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   useEffect(() => {
     if (!cesiumViewer) return;
     viewWriterRef.current.write(buildViewState());
-  }, [cesiumViewer, layers, extraLayers, currentDate, urlEventSlug, buildViewState]);
+  }, [cesiumViewer, layers, extraLayers, currentDate, urlEventSlug, selection, buildViewState]);
 
   // `?event=` opens that event: jump the scrubber to its date, open the
   // intel panel, and fly to its map point when one shares the event id.
@@ -572,6 +604,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     setUrlEventSlug(slug);
     setUrlEventId(ev.id);
     const pt = points.find(p => p.id === ev.id);
+    if (pt) setSelection({ kind: 'point', id: pt.id });
     if (pt && urlViewRef.current.lat === undefined) {
       flyToPosition({ lon: pt.lon, lat: pt.lat, alt: 400_000, duration: 1.5 });
     }
@@ -580,28 +613,17 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   const buildShareUrl = useCallback(() => viewWriterRef.current.flush(buildViewState()), [buildViewState]);
 
   // ── Conflict data (imperative entities) — points + past arcs ──
+  const shownPointsRef = useRef(shownPoints);
+  shownPointsRef.current = shownPoints;
   const handlePointSelect = useCallback((point: MapPoint | null) => {
-    if (!point) {
-      setCarouselEntities([]);
-      return;
-    }
-    const entity: CarouselEntity = {
-      id: `point-${point.id}`,
-      type: 'map-point',
-      position: Cartesian3.fromDegrees(point.lon, point.lat, 0),
-      point,
-    };
-    setCarouselEntities(prev => {
-      if (prev.some(e => e.id === entity.id)) {
-        setActiveCardIndex(prev.findIndex(e => e.id === entity.id));
-        return prev;
-      }
-      const next = [...prev, entity].slice(-5);
-      setActiveCardIndex(next.length - 1);
-      return next;
-    });
-    setEventsOpen(false);
+    setGenericSel(null);
+    setSelection(point ? selectionForClick(shownPointsRef.current, point) : null);
   }, []);
+  const handleLineSelect = useCallback((lineId: string) => {
+    setGenericSel(null);
+    setSelection({ kind: 'line', id: lineId });
+  }, []);
+  const clearSelection = useCallback(() => { setSelection(null); setGenericSel(null); }, []);
 
   const handleEntitySelect = useCallback((info: GenericEntityInfo) => {
     if (info.description) {
@@ -613,35 +635,57 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
         }
       } catch { /* not a static-layer entity description; fall through */ }
     }
-    const entity: CarouselEntity = {
-      id: `entity-${info.name}`,
-      type: 'generic',
-      position: info.position
-        ? Cartesian3.fromDegrees(info.position.lon, info.position.lat, 0)
-        : Cartesian3.fromDegrees(0, 0, 0),
-      name: info.name,
-      description: info.description,
-    };
-    setCarouselEntities(prev => {
-      if (prev.some(e => e.id === entity.id)) {
-        setActiveCardIndex(prev.findIndex(e => e.id === entity.id));
-        return prev;
-      }
-      const next = [...prev, entity].slice(-5);
-      setActiveCardIndex(next.length - 1);
-      return next;
-    });
-    setEventsOpen(false);
+    setSelection(null);
+    setGenericSel({ name: info.name, description: info.description, position: info.position, entity: info.entity });
   }, []);
   // ── Click dossier (E4): right-click / long-press on terrain ──
   const dossier = useDossier();
   const handleGroundClick = useCallback((pos: { lat: number; lon: number }) => {
     dossier.open({ lat: pos.lat, lon: pos.lon });
   }, [dossier.open]);
-  useConflictData(cesiumViewer, filteredPoints, pastLines, handlePointSelect, handleEntitySelect, handleGroundClick, categories);
+  useConflictData(cesiumViewer, shownPoints, shownPastLines, handlePointSelect, handleEntitySelect, handleGroundClick, categories, {
+    onLineSelect: handleLineSelect,
+    onBackgroundClick: clearSelection,
+    selectedPointIds: selectedIds,
+    active: !!selection,
+  });
+
+  // ── The selection drawn on the globe: ring + name, or a glow over the arc ──
+  const haloAnchor = useMemo(() => (selection && selection.kind !== 'line' ? selectionAnchor(selection, points, lines) : null), [selection, points, lines]);
+  const haloLabel = selection?.kind === 'point' ? points.find(p => p.id === selection.id)?.label
+    : selection?.kind === 'stack' ? tf('selection.stackCount', locale, { n: selection.ids.length })
+    : selection?.kind === 'line' ? lines.find(l => l.id === selection.id)?.label
+    : genericSel?.name;
+  useSelectionHalo(cesiumViewer, {
+    at: haloAnchor ?? (genericSel && !genericSel.entity ? genericSel.position : null),
+    follow: genericSel?.entity ?? null,
+    label: haloLabel,
+    lineId: selection?.kind === 'line' ? selection.id : undefined,
+  });
+  const centreSelection = useCallback(() => {
+    const at = selectionAnchor(selection, points, lines) ?? genericSel?.position ?? null;
+    if (at) flyToPosition({ lon: at.lon, lat: at.lat, alt: 600_000, duration: 1.2 });
+  }, [selection, genericSel, points, lines, flyToPosition]);
+  const showSelectionOnTimeline = useCallback((date: string) => {
+    setIsPlaying(false);
+    if (date >= dateRange.min && date <= dateRange.max) handleDateChange(date);
+  }, [dateRange, handleDateChange]);
+  // An event with a map point of its own id: opening it in the Intel panel selects that point.
+  const locatableIds = useMemo(() => {
+    const ids = new Set(points.map(p => p.id));
+    return new Set(events.filter(e => ids.has(e.id)).map(e => e.id));
+  }, [points, events]);
+  const locateEvent = useCallback((eventId: string) => {
+    const pt = points.find(p => p.id === eventId);
+    if (!pt) return;
+    if (pt.date > currentDateRef.current) handleDateChange(pt.date);
+    setGenericSel(null);
+    setSelection({ kind: 'point', id: pt.id });
+    flyToPosition({ lon: pt.lon, lat: pt.lat, alt: 600_000, duration: 1.2 });
+  }, [points, handleDateChange, flyToPosition]);
 
   // ── Current-date arcs + animated missiles ──
-  useMissiles(cesiumViewer, currentLines, currentDate, isPlaying, categories);
+  useMissiles(cesiumViewer, shownCurrentLines, currentDate, isPlaying, categories);
 
   // ── Satellite targets — strike/retaliation points for targeting lines ──
   const satTargets = useMemo(
@@ -737,13 +781,11 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
         return;
       }
       if (e.key === 'Escape' && dossier.target) { dossier.close(); return; }
-      if (e.key === 'Escape' && carouselEntities.length > 0) {
-        setCarouselEntities([]);
-      }
+      if (e.key === 'Escape' && (selection || genericSel)) clearSelection();
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [carouselEntities.length, dossier.target, dossier.close]);
+  }, [selection, genericSel, clearSelection, dossier.target, dossier.close]);
 
   // ── Sync Cesium clock for day/night terminator ──
   useEffect(() => {
@@ -752,11 +794,30 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     cesiumViewer.clock.currentTime = julianDate;
   }, [cesiumViewer, currentDate]);
 
-  const totalLines = pastLines.length + currentLines.length;
+  const selectionCard = (variant: '3d' | 'sheet') => ((selection || genericSel) ? (
+    <SelectionCard
+      variant={variant}
+      selection={selection}
+      generic={genericSel}
+      points={points}
+      lines={lines}
+      categories={categories}
+      events={events}
+      trackerSlug={trackerSlug}
+      isolated={isolated}
+      onClose={clearSelection}
+      onCenter={centreSelection}
+      onShowOnTimeline={showSelectionOnTimeline}
+      onToggleIsolate={() => setIsolated(v => !v)}
+      onPick={setSelection}
+    />
+  ) : null);
+
+  const totalLines = shownPastLines.length + shownCurrentLines.length;
 
   // ── Stats data (for timeline bar + mobile sheet) ──
   const stats = useMemo(() => ({
-    locations: filteredPoints.length,
+    locations: shownPoints.length,
     vectors: totalLines,
     sats: layers.satellites && satCount > 0 ? satCount : undefined,
     fov: layers.satellites && showFov && satFovCount > 0 ? satFovCount : undefined,
@@ -771,7 +832,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     internetBlackout: layers.internetBlackout && internetBlackoutCount > 0 ? internetBlackoutCount : undefined,
     groundTruth: layers.groundTruth && groundTruthCount > 0 ? groundTruthCount : undefined,
     historical: mode === 'historical',
-  }), [filteredPoints.length, totalLines, layers, satCount, satFovCount, showFov, flightCount, flightStatus, quakeCount, weatherCount, nfzCount, shipCount, aisApiKey, gpsJamCount, internetBlackoutCount, groundTruthCount, mode]);
+  }), [shownPoints.length, totalLines, layers, satCount, satFovCount, showFov, flightCount, flightStatus, quakeCount, weatherCount, nfzCount, shipCount, aisApiKey, gpsJamCount, internetBlackoutCount, groundTruthCount, mode]);
 
   // Per-source status for the HUD chip and the degraded-sources list.
   const scopedLayers = useMemo(() => layersForTracker(trackerSlug ?? ''), [trackerSlug]);
@@ -891,13 +952,10 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
               events={events}
               currentDate={currentDate}
               isOpen={eventsOpen}
-              onToggle={() => {
-                setEventsOpen(prev => {
-                  if (!prev) setCarouselEntities([]);
-                  return !prev;
-                });
-              }}
+              onToggle={() => setEventsOpen(prev => !prev)}
               activeEventId={cinematicMode ? cinematicEventId : urlEventId ?? undefined}
+              locatableIds={locatableIds}
+              onLocate={locateEvent}
             />
           </CollapsiblePanel>
         )}
@@ -910,17 +968,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
         )}
       </div>
 
-      {/* Floating fact card — anchored to entity */}
-      {carouselEntities.length > 0 && cesiumViewer && (
-        <FloatingFactCard
-          viewer={cesiumViewer}
-          entities={carouselEntities}
-          activeIndex={activeCardIndex}
-          onClose={() => setCarouselEntities([])}
-          onNavigate={setActiveCardIndex}
-          categories={categories}
-        />
-      )}
+      {/* The selection card (desktop); phones show it in the sheet's Detail tab */}
+      {!isMobile && selectionCard('3d')}
 
       {selectedRadioFeature && (
         <RadioStationCard station={selectedRadioFeature} onClose={() => setSelectedRadioFeature(null)} className="globe-radio-card" />
@@ -958,7 +1007,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
       )}
 
       {/* KPI strip — top-right */}
-      {carouselEntities.length === 0 && hasPanelInSlot('top-right', 'kpi-strip') && (
+      {hasPanelInSlot('top-right', 'kpi-strip') && (
         <div className="globe-slot globe-slot--top-right">
           <div className={`globe-kpi-strip${showAllKpis ? ' expanded' : ''}`}>
             {kpis.slice(0, showAllKpis ? kpis.length : 4).map(k => (
@@ -1073,9 +1122,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
           shareTrigger={shareTrigger}
           persistLines={persistLines}
           onTogglePersist={() => setPersistLines(prev => !prev)}
-          carouselEntities={carouselEntities}
-          activeCardIndex={activeCardIndex}
-          onCloseCard={() => setCarouselEntities([])}
+          detail={selectionCard('sheet')}
           timelineBar={
             <UnifiedTimelineBar
               context="3d"

@@ -7,6 +7,7 @@ import {
 const FULL: ViewState = {
   lat: 33.31234567, lon: 44.36123456, alt: 250000.7, heading: 90.04, pitch: -45.06,
   layers: ['flights', 'quakes'], event: '2026-03-05-strike-on-natanz', date: '2026-03-05', tracker: 'iran-conflict',
+  sel: 'p.compiègne-armistice',
 };
 
 describe('encode/decode round trip', () => {
@@ -15,13 +16,20 @@ describe('encode/decode round trip', () => {
     const back = decodeViewState(qs);
     expect(back).toEqual({
       lat: 33.3123, lon: 44.3612, alt: 250001, heading: 90, pitch: -45.1,
-      layers: ['flights', 'quakes'], event: FULL.event, date: FULL.date, tracker: FULL.tracker,
+      layers: ['flights', 'quakes'], event: FULL.event, date: FULL.date, tracker: FULL.tracker, sel: FULL.sel,
     });
     // Guard against a key being added to the schema but not to encode/decode.
     for (const key of VIEW_STATE_KEYS) {
       if (key === 'zoom') continue; // zoom and alt are alternatives, tested below
       expect(back, `key ${key} lost in round trip`).toHaveProperty(key);
     }
+  });
+
+  it('drops a sel that is not a point or line id', () => {
+    expect(decodeViewState('sel=x.foo')).toEqual({});
+    expect(decodeViewState('sel=p.')).toEqual({});
+    expect(decodeViewState('sel=p.a%20b')).toEqual({});
+    expect(decodeViewState('sel=l.gaza-strike-12')).toEqual({ sel: 'l.gaza-strike-12' });
   });
 
   it('zoom round-trips for the 2D map', () => {

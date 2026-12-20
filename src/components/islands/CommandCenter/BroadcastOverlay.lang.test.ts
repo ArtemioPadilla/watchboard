@@ -19,8 +19,8 @@ const featured = {
   topKpis: [], digestSummary: 'The ceasefire held for a third day.',
 };
 const props = {
-  progress: 0, currentIndex: 0, onJumpTo: noop, isUserPaused: false, pauseCountdown: 0,
-  onUserPause: noop, onUserResume: noop, onResetPauseTimer: noop, onGoToNext: noop, onGoToPrev: noop, basePath: '/',
+  progress: 0, currentIndex: 0, onJumpTo: noop, isUserPaused: false,
+  onUserPause: noop, onUserResume: noop, onGoToNext: noop, onGoToPrev: noop, basePath: '/',
   phase: 'dwelling' as const,
 };
 

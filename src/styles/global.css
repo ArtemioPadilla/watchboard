@@ -4355,3 +4355,40 @@ body::before {
 .globe-toolbar-icon.share-view-btn--copied { color: var(--accent-green, #3fb950); border-color: var(--accent-green, #3fb950); }
 .globe-toolbar-icon.share-view-btn--failed { color: var(--accent-amber, #d29922); border-color: var(--accent-amber, #d29922); }
 .mobile-sheet-share { margin: 0 4px; padding: 4px 6px; align-self: center; }
+
+/* ── Homepage globe reticles (audit F1) ──
+   Selected tracker: solid ring with its name. The tour's current stop:
+   dotted ring, no name of its own (the lower-third names it). Decorative,
+   so clicks reach the hub underneath. */
+.cc-reticle {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+.cc-reticle--selected {
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 3px rgba(10, 11, 14, 0.55), 0 0 12px var(--reticle-color, #fff);
+}
+.cc-reticle--featured {
+  border: 2px dashed rgba(255, 255, 255, 0.75);
+}
+.cc-reticle-name {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(10, 11, 14, 0.85);
+  border: 1px solid var(--reticle-color, rgba(255, 255, 255, 0.4));
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+.cc-reticle--featured .cc-reticle-name { display: none; }

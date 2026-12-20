@@ -1,0 +1,250 @@
+/* SelectionCard — one card for the selected map item (audit F1). */
+.sel-card {
+  position: absolute;
+  z-index: 1001;
+  /* The globe's layout grid sets pointer-events: none; without this every
+     click on the card fell through to the globe. */
+  pointer-events: auto;
+  width: 300px;
+  overflow-y: auto;
+  background: rgba(18, 20, 26, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-light, #363a4a);
+  border-left: 3px solid var(--text-secondary, #9498a8);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem 0.85rem;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  color: var(--text-primary, #e8e9ed);
+  animation: fadeSlideIn 0.2s ease;
+}
+
+/* 2D: bottom-left, above the timeline bar, under the category chips. */
+.sel-card--2d {
+  left: 12px;
+  bottom: 182px;
+  max-height: calc(100% - 300px);
+  min-height: 0;
+}
+
+/* Globe: right of the left tool rail. */
+.sel-card--3d {
+  left: 64px;
+  top: 104px;
+  max-height: calc(100vh - 340px);
+}
+
+/* Globe on phones: inside the bottom sheet's Detail tab, in the flow. */
+.sel-card.sel-card--sheet {
+  position: static;
+  width: auto;
+  max-height: none;
+  box-shadow: none;
+  background: transparent;
+  backdrop-filter: none;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sel-card { animation: none; }
+}
+html[data-motion='still'] .sel-card { animation: none; }
+
+.sel-card-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.sel-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 0.35rem;
+}
+
+.sel-card-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary, #9498a8);
+}
+
+.sel-card-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7);
+}
+
+.sel-card-close {
+  min-width: 28px;
+  min-height: 28px;
+  border: 1px solid var(--border, #2a2d3a);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary, #9498a8);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.sel-card-close:hover,
+.sel-card-close:focus-visible { color: var(--text-primary, #e8e9ed); border-color: var(--border-light, #363a4a); }
+
+.sel-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 0.35rem;
+}
+
+.sel-card-body {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-secondary, #9498a8);
+  margin: 0 0 0.5rem;
+}
+
+.sel-card-hint {
+  font-size: 0.75rem;
+  color: var(--text-secondary, #9498a8);
+  margin: 0 0 0.4rem;
+}
+
+.sel-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  color: var(--text-muted, #8b8fa2);
+  margin-bottom: 0.6rem;
+}
+.sel-card-meta .source-chip { font-size: 0.6rem; }
+
+.sel-card-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 10px;
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+}
+.sel-card-facts dt {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted, #8b8fa2);
+  align-self: center;
+}
+.sel-card-facts dd { margin: 0; }
+
+.sel-card-list {
+  list-style: none;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sel-card-list button {
+  width: 100%;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-primary, #e8e9ed);
+  text-align: left;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.sel-card-list button:hover,
+.sel-card-list button:focus-visible { background: var(--bg-card-hover, #1e2130); border-color: var(--border, #2a2d3a); }
+.sel-card-list-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sel-card-list-date { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--text-muted, #8b8fa2); }
+
+.sel-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sel-card-actions button {
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-light, #363a4a);
+  border-radius: 6px;
+  background: var(--bg-card, #181b23);
+  color: var(--text-primary, #e8e9ed);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+.sel-card-actions button:hover,
+.sel-card-actions button:focus-visible { background: var(--bg-card-hover, #1e2130); }
+.sel-card-actions button[aria-pressed='true'] { border-color: var(--accent-blue, #3498db); color: var(--accent-blue, #3498db); }
+
+.sel-card-link {
+  display: inline-block;
+  margin-top: 0.55rem;
+  font-size: 0.75rem;
+  color: var(--accent-blue, #3498db);
+}
+
+/* Phones: a bottom sheet over the map. */
+@media (max-width: 768px) {
+  .sel-card:not(.sel-card--sheet) {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    top: auto;
+    max-height: 46%;
+    border-radius: 12px 12px 8px 8px;
+  }
+  .sel-card--2d { bottom: 8px; max-height: 60%; }
+  .sel-card--3d { position: fixed; bottom: 8px; max-height: 46vh; }
+  /* The phone map tab is short: keep the description to three lines and the
+     actions in view at the bottom of the scrolling card. */
+  .sel-card:not(.sel-card--sheet) .sel-card-body {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .sel-card:not(.sel-card--sheet) .sel-card-actions {
+    position: sticky;
+    bottom: -0.85rem;
+    margin: 0 -0.9rem -0.85rem;
+    padding: 0.5rem 0.9rem 0.6rem;
+    background: rgba(18, 20, 26, 0.98);
+  }
+}
+
+/* While something is selected, the other permanent labels step back so the
+   selected name reads first (2D map). */
+.map-container.has-selection .leaflet-tooltip.dark-tooltip:not(.sel-tooltip) {
+  opacity: 0.25 !important;
+}
+.leaflet-tooltip.sel-tooltip {
+  font-weight: 600;
+  border-color: rgba(255, 255, 255, 0.7);
+  z-index: 1;
+}

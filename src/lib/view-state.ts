@@ -52,13 +52,19 @@ export const ViewStateSchema = z
     date: z.string().regex(ISO_DATE).refine(isCalendarDate, 'not a calendar date'),
     /** Selected tracker slug (homepage). */
     tracker: z.string().regex(SLUG).max(100),
+    /**
+     * Selected map item on the 2D map or the globe: `p.<point id>` or
+     * `l.<line id>` (map-selection.ts). Ids may carry accented letters
+     * ("compiègne-armistice").
+     */
+    sel: z.string().regex(/^[pl]\.[\p{L}\p{N}_-]{1,200}$/u),
   })
   .partial();
 
 export type ViewState = z.infer<typeof ViewStateSchema>;
 
 export const VIEW_STATE_KEYS = [
-  'lat', 'lon', 'alt', 'zoom', 'heading', 'pitch', 'layers', 'event', 'date', 'tracker',
+  'lat', 'lon', 'alt', 'zoom', 'heading', 'pitch', 'layers', 'event', 'date', 'tracker', 'sel',
 ] as const satisfies readonly (keyof ViewState)[];
 
 const round = (n: number, decimals: number) => {
@@ -90,6 +96,7 @@ export function encodeViewState(state: ViewState): URLSearchParams {
   if (state.event !== undefined) params.set('event', state.event);
   if (state.date !== undefined) params.set('date', state.date);
   if (state.tracker !== undefined) params.set('tracker', state.tracker);
+  if (state.sel !== undefined) params.set('sel', state.sel);
   return params;
 }
 
@@ -133,7 +140,7 @@ export function decodeViewState(
     candidate.layers = [...new Set(ids)];
   }
 
-  for (const key of ['event', 'date', 'tracker'] as const) {
+  for (const key of ['event', 'date', 'tracker', 'sel'] as const) {
     const v = params.get(key);
     if (v !== null && v !== '') candidate[key] = v;
   }

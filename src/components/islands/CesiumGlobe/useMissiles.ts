@@ -194,6 +194,7 @@ export function useMissiles(
       const positions = arc3D(line.from, line.to, 60, weaponPeakAlt(line.weaponType), offset);
       const entity = viewer.entities.add({
         name: line.label,
+        properties: { lineId: line.id },
         polyline: {
           positions,
           width: lineWidth(line.cat),
@@ -210,6 +211,7 @@ export function useMissiles(
       const positions = arc3D(line.from, line.to, 60, weaponPeakAlt(line.weaponType), offset);
       const entity = viewer.entities.add({
         name: line.label,
+        properties: { lineId: line.id },
         polyline: {
           positions,
           width: weaponTrailWidth(line.weaponType),
@@ -274,6 +276,8 @@ export function useMissiles(
         arcPositions: mainArc,
         started: alreadyPast,
         trailEntity: viewer.entities.add({
+          name: line.label,
+          properties: { lineId: line.id },
           polyline: {
             positions: new CallbackProperty((_time?: JulianDate) => {
               if (trailAnim.completed) return mainArc;

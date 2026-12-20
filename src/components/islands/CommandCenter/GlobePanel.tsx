@@ -66,6 +66,8 @@ interface Props {
   radioLayerStatus?: RadioLayerStatus;
   onToggleRadioLayer?: () => void;
   onRetryRadioLayer?: () => void;
+  /** The visitor dragged, rotated or zoomed the globe (stops the tour, audit F1). */
+  onUserInteract?: () => void;
 }
 
 export interface PendingPin {
@@ -252,6 +254,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   radioLayerStatus = 'idle',
   onToggleRadioLayer,
   onRetryRadioLayer,
+  onUserInteract,
 }, ref) {
   const locale = useLocale();
   // Reduced motion / pause button: no auto-rotation, no pulsing rings or
@@ -364,6 +367,8 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
 
   const onSelectRef = useRef(onSelectTracker);
   onSelectRef.current = onSelectTracker;
+  const onUserInteractRef = useRef(onUserInteract);
+  onUserInteractRef.current = onUserInteract;
   const onHoverRef = useRef(onHoverTracker);
   onHoverRef.current = onHoverTracker;
   const onSelectRadioRef = useRef(onSelectRadioStation);
@@ -551,6 +556,9 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         controls.dampingFactor = 0.1;
         controls.minDistance = 120;
         controls.maxDistance = 500;
+        // OrbitControls fires 'start' only for the visitor's own drag, pinch
+        // or wheel — never for auto-rotation or pointOfView() flights.
+        controls.addEventListener?.('start', () => onUserInteractRef.current?.());
       }
 
       globeRef.current = globe;
@@ -617,10 +625,24 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   const radioLabelRef = useRef(t('layers.radioStations', locale));
   radioLabelRef.current = t('layers.radioStations', locale);
   const pendingConfiguredRef = useRef(false);
+  // Audit F1: what is selected wears a solid reticle with its name; the
+  // tour's current stop a dotted one. A bigger dot alone did not say which.
+  const hubBySlug = useMemo(() => new Map(hubPoints.map(h => [h.slug, h])), [trackers]); // eslint-disable-line react-hooks/exhaustive-deps
+  const reticles = useMemo(() => {
+    const out: { kind: 'reticle'; id: string; lat: number; lon: number; title: string; color: string; variant: 'selected' | 'featured' }[] = [];
+    const add = (slug: string | null | undefined, variant: 'selected' | 'featured') => {
+      const hub = slug ? hubBySlug.get(slug) : undefined;
+      if (hub) out.push({ kind: 'reticle', id: `${variant}-${hub.slug}`, lat: hub.lat, lon: hub.lng, title: hub.name, color: hub.color, variant });
+    };
+    add(activeTracker, 'selected');
+    if (featuredSlug && featuredSlug !== activeTracker) add(featuredSlug, 'featured');
+    return out;
+  }, [activeTracker, featuredSlug, hubBySlug]);
   const htmlPins = useMemo(() => [
+    ...reticles,
     ...pendingCandidates.map(p => ({ kind: 'pending' as const, ...p })),
     ...radioStations.map((s, i) => ({ kind: 'radio' as const, id: s.stationUuid, lat: s.lat, lon: s.lon, title: s.name, station: s, pulse: i < RADIO_PULSE_TOP_N })),
-  ], [pendingCandidates, radioStations]);
+  ], [reticles, pendingCandidates, radioStations]);
   useEffect(() => {
     const globe = globeRef.current;
     if (!globe || loading) return;
@@ -634,6 +656,20 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       .htmlLng('lon')
       .htmlAltitude(0.012)
       .htmlElement((d: any) => {
+        if (d.kind === 'reticle') {
+          // Decorative: the selection is announced by the sidebar row and
+          // the card; clicks pass through to the hub underneath.
+          const el = document.createElement('div');
+          el.className = `cc-reticle cc-reticle--${d.variant}`;
+          el.dataset.testid = `globe-reticle-${d.variant}`;
+          el.setAttribute('aria-hidden', 'true');
+          el.style.setProperty('--reticle-color', d.color);
+          const name = document.createElement('span');
+          name.className = 'cc-reticle-name';
+          name.textContent = d.title;
+          el.appendChild(name);
+          return el;
+        }
         if (d.kind === 'radio') {
           const el = document.createElement('div');
           el.className = d.pulse ? 'cc-radio-pin pulse' : 'cc-radio-pin';
