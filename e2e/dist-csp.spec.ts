@@ -142,6 +142,8 @@ test.describe('built site: CSP', () => {
 
 test.describe('built site: service worker', () => {
   test.skip(!ON_DIST, 'needs the built site (E2E_TARGET=dist): the worker registers there');
+  // playwright.config.ts blocks service workers for every other spec.
+  test.use({ serviceWorkers: 'allow' });
 
   // A first visit used to load every page twice: the worker installed, claimed
   // the page, and pwa-refresh.ts reloaded on that controllerchange (2026-12-20).
