@@ -16,7 +16,7 @@ npm run build        # Build static site to dist/ — does NOT type-check (postb
 npm run check-types  # tsc --noEmit, failing only on errors absent from types-baseline.json
 npm test             # vitest (src/, tests/, scripts/), then the Astro container render tests (vitest.render.config.mts)
 npm run test:e2e     # Playwright (e2e/); npm run test:live runs the network tests in tests/live/
-npm run validate-data  # Zod + duplicate event/KPI ids across every tracker
+npm run validate-data  # Zod + duplicate event/KPI ids across every tracker; warns on map categories a tracker does not declare
 npm run lint-events  # lint the events added since HEAD (tier table, thumbnails, duplicates, figures)
 npm run preview      # Preview built site
 npm run update-data  # Run AI data update for all trackers (requires ANTHROPIC_API_KEY or OPENAI_API_KEY)
@@ -430,7 +430,7 @@ AI-drafted social posting with a deterministic judge: Bluesky publishes by rules
 - `ai-disclosure.ts` — the one AI label line ("AI-generated summary from cited sources · Methodology" / Spanish) and its short form (#548), used by `ProvenanceBadge`, every RSS item and channel (`rss/light-scan.xml` says "automated, unverified" for keyword-scored items), the `disclaimer` object first in every `public/api/v1` file, video captions, the Telegram tracker update and the social queue
 - `seo.ts` / `seo-index.ts` — per-locale canonical (the page's own URL with its locale prefix) and the full hreflang set (en, es, fr, pt, x-default) on home and dashboards; English-only pages emit no hreflang pair (#531). A tracker is *thin* with fewer than 10 events, or if live, not archived and without an event in 90 days: its pages get `noindex, follow` and drop out of the sitemap. `/briefing/{day}/` is a CollectionPage, indexed and in the sitemap only for days from 2026 with ≥ 3 events (`briefingIndexable`, counts in `index.briefingEvents`; 334 of 1,869 on 2026-12-20). The sitemap's `lastmod` is the latest day-precise event a page shows, and `serialize` never throws (the integration answers a throw by writing no sitemap)
 - `locale-data.ts` — when a `data-{locale}/` file may be served (see "Translations")
-- `map-utils.ts` — `geoToSVG()`, `MAP_CATEGORIES`, `generateSparkline()`
+- `map-utils.ts` — `geoToSVG()`, `generateSparkline()`; `map-style.ts` — category colour, label, filter id ("Other" for an undeclared id) and icon family, shared by the 2D map and the globe, plus `EVENT_GROUP_COLORS` for the timeline
 - `tier-utils.ts` — `tierClass()`, `tierLabel()`, `contestedBadge()`
 - `constants.ts` — `NAV_SECTIONS`, `MIL_TABS` (loaded from default tracker config)
 - `timeline-utils.ts` — `flattenTimelineEvents()`, `resolveEventDate()` (supports "Mon DD, YYYY" and "Mon DD" formats)

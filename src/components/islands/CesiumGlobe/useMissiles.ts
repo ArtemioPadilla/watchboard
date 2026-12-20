@@ -14,6 +14,7 @@ import {
   arc3D,
   lineWidth,
   arcMaterial,
+  lineToCesiumColor,
   weaponPeakAlt,
   weaponColor,
   weaponTrailMaterial,
@@ -24,6 +25,7 @@ import {
   weaponSvgHeadingOffset,
 } from './cesium-helpers';
 import { getIconDataUri } from './cesium-icons';
+import type { MapCategoryDef } from '../../../lib/map-style';
 
 interface MissileAnimation {
   lineId: string;
@@ -137,6 +139,8 @@ export function useMissiles(
   lines: MapLine[],
   currentDate: string,
   isPlaying: boolean,
+  /** The tracker's map categories: colour of the static (non-weapon) arcs. */
+  categories?: readonly MapCategoryDef[],
 ): void {
   const animationsRef = useRef<MissileAnimation[]>([]);
   const staticEntitiesRef = useRef<Entity[]>([]);
@@ -193,7 +197,7 @@ export function useMissiles(
         polyline: {
           positions,
           width: lineWidth(line.cat),
-          material: arcMaterial(line.cat),
+          material: arcMaterial(line.cat, lineToCesiumColor(line.cat, categories)),
         },
       });
       staticEntitiesRef.current.push(entity);
@@ -383,7 +387,7 @@ export function useMissiles(
     };
     // isPlaying deliberately excluded — handled via ref to avoid entity teardown
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [viewer, currentDate, lines]);
+  }, [viewer, currentDate, lines, categories]);
 }
 
 /**

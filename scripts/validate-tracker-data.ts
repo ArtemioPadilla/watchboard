@@ -50,6 +50,7 @@ import * as S from '../src/lib/schemas.js';
 import { collectEvents, findDuplicateEventIds, lineOfEvent } from './lib/event-ids.js';
 import { strayDataFiles } from './lib/stray-data-files.js';
 import { thumbnailProblem, type ThumbnailProblem } from '../src/lib/media-utils.js';
+import { undeclaredCategories, type MapCategoryDef } from '../src/lib/map-style.js';
 
 type Issue = {
   tracker: string;
@@ -63,7 +64,7 @@ type Issue = {
 type Warning = {
   tracker: string;
   file: string;
-  kind: 'thumbnail' | 'day-counter';
+  kind: 'thumbnail' | 'day-counter' | 'category';
   count: number;
   message: string;
 };
@@ -216,6 +217,54 @@ function thumbnailWarning(slug: string, hits: ThumbHit[]): Warning | undefined {
   };
 }
 
+/**
+ * Map points and lines whose `cat` the tracker does not declare in
+ * `map.categories`. They are drawn grey under one "Other" filter
+ * (src/lib/map-style.ts); before that, both maps dropped them without a
+ * trace: 130 Gaza strike lines, every point of a tracker whose agent
+ * invented its own ids. A warning, not an error: the nightly agents write the
+ * data but cannot edit tracker.json, so the fix is a person's.
+ */
+export function undeclaredCategoryWarning(
+  slug: string,
+  file: string,
+  categories: readonly MapCategoryDef[] | undefined,
+  items: readonly { cat: string }[],
+): Warning | undefined {
+  const missing = undeclaredCategories(categories, items);
+  if (missing.size === 0) return undefined;
+  const count = [...missing.values()].reduce((a, b) => a + b, 0);
+  const list = [...missing].map(([id, n]) => `"${id}" ×${n}`).join(', ');
+  return {
+    tracker: slug,
+    file,
+    kind: 'category',
+    count,
+    message:
+      `${count} map point(s)/line(s) use categories not in map.categories (${list}). ` +
+      'They show as grey "Other": declare each in tracker.json (id, label, color) or move the item to a declared category.',
+  };
+}
+
+function readMapCategoryWarning(slug: string, trackerDir: string): Warning | undefined {
+  let categories: MapCategoryDef[] | undefined;
+  try {
+    const cfg = JSON.parse(fs.readFileSync(path.join(trackerDir, 'tracker.json'), 'utf8'));
+    if (!cfg?.map) return undefined;
+    categories = Array.isArray(cfg.map.categories) ? cfg.map.categories : [];
+  } catch {
+    return undefined; // tracker.json problems are the config schema's to report
+  }
+  const items: { cat: string }[] = [];
+  for (const f of ['map-points.json', 'map-lines.json']) {
+    try {
+      const arr = JSON.parse(fs.readFileSync(path.join(trackerDir, 'data', f), 'utf8'));
+      if (Array.isArray(arr)) for (const it of arr) if (typeof it?.cat === 'string') items.push(it);
+    } catch { /* missing or unparseable: reported by visit() */ }
+  }
+  return undeclaredCategoryWarning(slug, path.relative(process.cwd(), path.join(trackerDir, 'tracker.json')), categories, items);
+}
+
 async function main() {
   const args = new Set(process.argv.slice(2));
   const syntaxOnly = args.has('--syntax') || args.has('--syntax-only');
@@ -329,6 +378,10 @@ async function main() {
     if (!syntaxOnly) issues.push(...duplicateIdIssues(slug, dataDir));
     const thumbWarning = thumbnailWarning(slug, thumbHits);
     if (thumbWarning) warnings.push(thumbWarning);
+    if (!syntaxOnly) {
+      const catWarning = readMapCategoryWarning(slug, path.dirname(dataDir));
+      if (catWarning) warnings.push(catWarning);
+    }
   }
 
   if (jsonOutput) {
@@ -336,7 +389,8 @@ async function main() {
   } else {
     // Warnings go to stdout and never change the exit code.
     for (const w of warnings) {
-      console.log(`::warning file=${w.file}::${w.kind === 'thumbnail' ? 'THUMBNAIL' : 'DAY COUNTER'}: ${w.message}`);
+      const label = w.kind === 'thumbnail' ? 'THUMBNAIL' : w.kind === 'category' ? 'MAP CATEGORY' : 'DAY COUNTER';
+      console.log(`::warning file=${w.file}::${label}: ${w.message}`);
     }
     if (issues.length === 0) {
       console.log(`✓ ${filesChecked} tracker data file(s) valid${syntaxOnly ? ' (JSON syntax only)' : ''}`);

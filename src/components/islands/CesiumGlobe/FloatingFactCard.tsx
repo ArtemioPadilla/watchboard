@@ -1,7 +1,7 @@
 import { useMemo, useCallback, type CSSProperties } from 'react';
 import { Cartesian3, type Viewer as CesiumViewer } from 'cesium';
 import type { MapPoint } from '../../../lib/schemas';
-import { MAP_CATEGORIES } from '../../../lib/map-utils';
+import { buildCategoryIndex, formatLatLon, type MapCategoryDef } from '../../../lib/map-style';
 import { useEntityScreenPosition } from './useEntityScreenPosition';
 import { tierLabelFull, tierClass } from './cesium-helpers';
 
@@ -22,6 +22,8 @@ interface Props {
   activeIndex: number;
   onClose: () => void;
   onNavigate: (index: number) => void;
+  /** The tracker's map categories, for the type label and colour. */
+  categories?: readonly MapCategoryDef[];
 }
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -207,6 +209,7 @@ export default function FloatingFactCard({
   activeIndex,
   onClose,
   onNavigate,
+  categories,
 }: Props) {
   const entity = entities[activeIndex];
   if (!entity) return null;
@@ -223,7 +226,7 @@ export default function FloatingFactCard({
 
   // Resolve display data from entity
   const point = entity.point;
-  const category = point ? MAP_CATEGORIES.find(c => c.id === point.cat) : null;
+  const category = point ? buildCategoryIndex(categories).resolve(point.cat) : null;
   const displayName = point?.label ?? entity.name ?? 'Unknown';
   const displayDesc = point?.sub ?? entity.description ?? '';
   const displayColor = category?.color ?? '#888';
@@ -319,9 +322,7 @@ export default function FloatingFactCard({
         {/* Coordinates */}
         {point && (
           <div style={coordsStyle}>
-            {point.lat >= 0 ? point.lat.toFixed(2) + '\u00b0N' : Math.abs(point.lat).toFixed(2) + '\u00b0S'}
-            {', '}
-            {point.lon >= 0 ? point.lon.toFixed(2) + '\u00b0E' : Math.abs(point.lon).toFixed(2) + '\u00b0W'}
+            {formatLatLon(point.lat, point.lon)}
           </div>
         )}
 

@@ -660,6 +660,7 @@ const en = {
   'map.time': 'Time',
   'map.depth': 'Depth',
   'map.mil': '[MIL]',
+  'map.otherCategory': 'Other',
 
   // Globe orbit modes
   'globe.orbitOff': 'OFF',
@@ -897,6 +898,7 @@ const en = {
   'lang.switcher': 'Language',
   'map.skip': 'Skip map',
   'map.theaterTitle': 'Theater of Operations',
+  'map.sectionTitle': 'Map',
   'map.locationsVectors': '{locations} locations · {vectors} vectors',
   'map.layersToggle': 'LAYERS',
   'map.overlayLayers': 'OVERLAY LAYERS',
@@ -1557,6 +1559,7 @@ const es: TranslationKeys = {
   'map.time': 'Hora',
   'map.depth': 'Profundidad',
   'map.mil': '[MIL]',
+  'map.otherCategory': 'Otros',
 
   // Globe orbit modes
   'globe.orbitOff': 'APAGADO',
@@ -1794,6 +1797,7 @@ const es: TranslationKeys = {
   'lang.switcher': 'Idioma',
   'map.skip': 'Saltar el mapa',
   'map.theaterTitle': 'Teatro de operaciones',
+  'map.sectionTitle': 'Mapa',
   'map.locationsVectors': '{locations} ubicaciones · {vectors} vectores',
   'map.layersToggle': 'CAPAS',
   'map.overlayLayers': 'CAPAS SUPERPUESTAS',
@@ -2454,6 +2458,7 @@ const fr: TranslationKeys = {
   'map.time': 'Heure',
   'map.depth': 'Profondeur',
   'map.mil': '[MIL]',
+  'map.otherCategory': 'Autres',
 
   // Globe orbit modes
   'globe.orbitOff': 'ARR\u00caT',
@@ -2691,6 +2696,7 @@ const fr: TranslationKeys = {
   'lang.switcher': 'Langue',
   'map.skip': 'Passer la carte',
   'map.theaterTitle': 'Théâtre des opérations',
+  'map.sectionTitle': 'Carte',
   'map.locationsVectors': '{locations} lieux · {vectors} vecteurs',
   'map.layersToggle': 'COUCHES',
   'map.overlayLayers': 'COUCHES SUPERPOSÉES',
@@ -3351,6 +3357,7 @@ const pt: TranslationKeys = {
   'map.time': 'Hora',
   'map.depth': 'Profundidade',
   'map.mil': '[MIL]',
+  'map.otherCategory': 'Outros',
 
   // Globe orbit modes
   'globe.orbitOff': 'DESLIGADO',
@@ -3588,6 +3595,7 @@ const pt: TranslationKeys = {
   'lang.switcher': 'Idioma',
   'map.skip': 'Pular o mapa',
   'map.theaterTitle': 'Teatro de operações',
+  'map.sectionTitle': 'Mapa',
   'map.locationsVectors': '{locations} locais · {vectors} vetores',
   'map.layersToggle': 'CAMADAS',
   'map.overlayLayers': 'CAMADAS SOBREPOSTAS',

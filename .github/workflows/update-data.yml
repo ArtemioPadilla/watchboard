@@ -728,6 +728,9 @@ jobs:
             For each new strike or retaliation event: a map-lines entry (from/to coords,
             cat, weaponType, launched, intercepted, confidence, time HH:MM, platform,
             status) and map-points entries for new locations, inside ai.coordValidation.
+            `cat` on every map point and line is the id of one of map.categories in
+            trackers/${{ matrix.slug }}/tracker.json. Never invent one: an undeclared id
+            is drawn grey under "Other".
 
             ${{ steps.ctx.outputs.tiers }}
 

@@ -1,20 +1,20 @@
 import { Cartesian3, Cartographic, Color, PolylineGlowMaterialProperty, PolylineDashMaterialProperty } from 'cesium';
 import type { MaterialProperty } from 'cesium';
 import type { IconType } from './cesium-icons';
-import { MAP_CATEGORIES } from '../../../lib/map-utils';
+import { buildCategoryIndex, type MapCategoryDef } from '../../../lib/map-style';
 
-/** Convert category ID to Cesium Color */
-export function catToCesiumColor(cat: string, alpha = 1.0): Color {
-  const hex = MAP_CATEGORIES.find(c => c.id === cat)?.color || '#888888';
-  return Color.fromCssColorString(hex).withAlpha(alpha);
+/**
+ * Category colour as a Cesium Color, from the tracker's own categories. An
+ * undeclared category gets the neutral "Other" grey (map-style.ts), never the
+ * Iran tracker's defaults.
+ */
+export function catToCesiumColor(cat: string, categories?: readonly MapCategoryDef[], alpha = 1.0): Color {
+  return Color.fromCssColorString(buildCategoryIndex(categories).resolve(cat).color).withAlpha(alpha);
 }
 
-/** Convert category ID to line Cesium Color */
-export function lineToCesiumColor(cat: string): Color {
-  if (cat === 'strike') return Color.fromCssColorString('#e74c3c').withAlpha(0.7);
-  if (cat === 'retaliation') return Color.fromCssColorString('#f39c12').withAlpha(0.7);
-  if (cat === 'front') return Color.fromCssColorString('#9b59b6').withAlpha(0.7);
-  return Color.fromCssColorString('#3498db').withAlpha(0.7);
+/** Line colour as a Cesium Color, from the tracker's categories. */
+export function lineToCesiumColor(cat: string, categories?: readonly MapCategoryDef[]): Color {
+  return catToCesiumColor(cat, categories, 0.7);
 }
 
 /** Generate a 3D arc between two lon/lat points with altitude peak.
@@ -81,8 +81,7 @@ export function frontZoneRadius(zoneRadius?: number): number {
 }
 
 /** Arc material — glow for strike/retaliation, dash for front/asset */
-export function arcMaterial(cat: string): MaterialProperty {
-  const color = lineToCesiumColor(cat);
+export function arcMaterial(cat: string, color: Color = lineToCesiumColor(cat)): MaterialProperty {
   if (cat === 'strike' || cat === 'retaliation') {
     return new PolylineGlowMaterialProperty({
       glowPower: 0.25,

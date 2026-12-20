@@ -14,7 +14,7 @@ import 'cesium/Build/Cesium/Widgets/widgets.css';
 import type { CesiumComponentRef } from 'resium';
 import type { MapPoint, MapLine, KpiItem, Meta } from '../../../lib/schemas';
 import type { FlatEvent } from '../../../lib/timeline-utils';
-import { MAP_CATEGORIES } from '../../../lib/map-utils';
+import { buildCategoryIndex, filterCategories } from '../../../lib/map-style';
 import { createCRTStage, createNVGStage, createThermalStage, createBloomStage, createPanopticStage, type VisualMode } from './cesium-shaders';
 import { useCesiumCamera } from './useCesiumCamera';
 import type { OrbitMode } from './useCesiumCamera';
@@ -154,8 +154,15 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   const [shareTrigger, setShareTrigger] = useState(0);
 
   // ── Filters ──
+  // One index for colour, label and filter id of every category the data uses.
+  // An undeclared id is grouped under "Other" instead of vanishing (map-style.ts).
+  const catIndex = useMemo(() => buildCategoryIndex(categories), [categories]);
+  const usedCatIds = useMemo(
+    () => [...new Set([...points.map(p => p.cat), ...lines.map(l => l.cat)])],
+    [points, lines],
+  );
   const [activeFilters, setActiveFilters] = useState<Set<string>>(
-    () => new Set(categories.map(c => c.id)),
+    () => new Set(filterCategories(categories, usedCatIds, '').map(c => c.id)),
   );
   const [carouselEntities, setCarouselEntities] = useState<CarouselEntity[]>([]);
   const [activeCardIndex, setActiveCardIndex] = useState(0);
@@ -197,6 +204,10 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   // ── KPI strip compact ──
   const [showAllKpis, setShowAllKpis] = useState(false);
   const locale = useLocale();
+  const filterCats = useMemo(
+    () => filterCategories(categories, usedCatIds, t('map.otherCategory', locale)),
+    [categories, usedCatIds, locale],
+  );
 
   // ── Persist lines toggle (day-only by default) ──
   const [persistLines, setPersistLines] = useState(false);
@@ -397,31 +408,33 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   }, [startOrbit, stopOrbit]);
 
   const filteredPoints = useMemo(
-    () => points.filter(p => activeFilters.has(p.cat) && (p.base || p.date <= currentDate)),
-    [points, activeFilters, currentDate],
+    () => points.filter(p => activeFilters.has(catIndex.resolve(p.cat).filterId) && (p.base || p.date <= currentDate)),
+    [points, activeFilters, currentDate, catIndex],
   );
 
   // Past arcs — only shown when persist is on (managed by useConflictData)
   const pastLines = useMemo(
     () => persistLines
-      ? lines.filter(l => activeFilters.has(l.cat) && l.date < currentDate)
+      ? lines.filter(l => activeFilters.has(catIndex.resolve(l.cat).filterId) && l.date < currentDate)
       : [],
-    [lines, activeFilters, currentDate, persistLines],
+    [lines, activeFilters, currentDate, persistLines, catIndex],
   );
 
   // Current date arcs — managed by useMissiles
   const currentLines = useMemo(
-    () => lines.filter(l => activeFilters.has(l.cat) && l.date === currentDate),
-    [lines, activeFilters, currentDate],
+    () => lines.filter(l => activeFilters.has(catIndex.resolve(l.cat).filterId) && l.date === currentDate),
+    [lines, activeFilters, currentDate, catIndex],
   );
 
   const pointCounts = useMemo(() => {
-    const cats = categories.length > 0 ? categories : MAP_CATEGORIES;
     const counts: Record<string, number> = {};
-    for (const c of cats) counts[c.id] = 0;
-    for (const p of filteredPoints) counts[p.cat] = (counts[p.cat] || 0) + 1;
+    for (const c of filterCats) counts[c.id] = 0;
+    for (const p of filteredPoints) {
+      const id = catIndex.resolve(p.cat).filterId;
+      counts[id] = (counts[id] || 0) + 1;
+    }
     return counts;
-  }, [filteredPoints, categories]);
+  }, [filteredPoints, filterCats, catIndex]);
 
   // ── Post-processing shader management ──
   useEffect(() => {
@@ -625,10 +638,10 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   const handleGroundClick = useCallback((pos: { lat: number; lon: number }) => {
     dossier.open({ lat: pos.lat, lon: pos.lon });
   }, [dossier.open]);
-  useConflictData(cesiumViewer, filteredPoints, pastLines, handlePointSelect, handleEntitySelect, handleGroundClick);
+  useConflictData(cesiumViewer, filteredPoints, pastLines, handlePointSelect, handleEntitySelect, handleGroundClick, categories);
 
   // ── Current-date arcs + animated missiles ──
-  useMissiles(cesiumViewer, currentLines, currentDate, isPlaying);
+  useMissiles(cesiumViewer, currentLines, currentDate, isPlaying, categories);
 
   // ── Satellite targets — strike/retaliation points for targeting lines ──
   const satTargets = useMemo(
@@ -905,6 +918,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
           activeIndex={activeCardIndex}
           onClose={() => setCarouselEntities([])}
           onNavigate={setActiveCardIndex}
+          categories={categories}
         />
       )}
 
@@ -917,6 +931,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
         <div className="globe-slot globe-slot--bottom">
           <UnifiedTimelineBar
             context="3d"
+            categories={categories}
             minDate={dateRange.min}
             maxDate={dateRange.max}
             currentDate={currentDate}
@@ -1002,7 +1017,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
             orbitMode={orbitMode}
             onOrbitMode={handleOrbitMode}
             cameraPresets={cameraPresets}
-            categories={categories}
+            categories={filterCats}
             cinematicMode={cinematicMode}
             onToggleCinematic={handleToggleCinematic}
             vectorToggles={missionTrajectory ? vectorToggles : undefined}
@@ -1045,7 +1060,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
           activeFilters={activeFilters}
           onToggleFilter={toggleFilter}
           pointCounts={pointCounts}
-          categories={categories}
+          categories={filterCats}
           visualMode={visualMode}
           onVisualMode={setVisualMode}
           layers={layers}
@@ -1064,6 +1079,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
           timelineBar={
             <UnifiedTimelineBar
               context="3d"
+              categories={categories}
               minDate={dateRange.min}
               maxDate={dateRange.max}
               currentDate={currentDate}
