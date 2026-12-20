@@ -6,13 +6,12 @@
     "color": "red",
     "source": "Watchboard calculation from Jan 29, 2026 Tselemt clashes",
     "contested": false,
-    "deltaDetail": {
-      "value": 1,
-      "direction": "up",
-      "period": "24h"
-    },
     "trend": "up",
-    "lastUpdated": "2026-10-05T21:33:15.000Z"
+    "lastUpdated": "2026-10-05T21:33:15.000Z",
+    "dayCounter": {
+      "from": "startDate",
+      "mode": "daysSince"
+    }
   },
   {
     "id": "shererina-days-since",
@@ -21,13 +20,12 @@
     "color": "amber",
     "source": "Watchboard calculation from Aug 1, 2026 clash",
     "contested": false,
-    "deltaDetail": {
-      "value": 1,
-      "direction": "up",
-      "period": "24h"
-    },
     "trend": "up",
-    "lastUpdated": "2026-10-05T21:33:15.000Z"
+    "lastUpdated": "2026-10-05T21:33:15.000Z",
+    "dayCounter": {
+      "from": "2026-08-01",
+      "mode": "daysSince"
+    }
   },
   {
     "id": "acled-drone-strikes-2026-tigray",

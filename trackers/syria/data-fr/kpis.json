@@ -9,7 +9,8 @@
     "contestNote": "L'Observatoire syrien des droits de l'homme (OSDH) a documenté environ 580 000 morts ; le Réseau syrien des droits de l'homme a compté environ 232 000 civils tués à lui seul ; des sources russes et du régime Assad ont minimisé les chiffres ; le total réel pourrait dépasser 600 000 en incluant les disparus.",
     "delta": "+1,500 in 2024 (pre-Dec)",
     "trend": "down",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "displaced-persons",
@@ -26,14 +27,13 @@
   {
     "id": "refugees-registered",
     "label": "Réfugiés enregistrés à l'étranger",
-    "value": "5.5 million",
+    "value": "5.01 million",
     "color": "amber",
-    "source": "UNHCR — Syria Regional Refugee Response 2025",
+    "source": "UNHCR Refugee Data Finder (refugees under UNHCR mandate), mid-2026",
     "contested": false,
-    "delta": "+50,000 since Dec 2024",
-    "deltaNote": "Chiffre net — certains reviennent, d'autres fuient encore les zones de conflit",
-    "trend": "stable",
-    "lastUpdated": "2026-04-25"
+    "trend": "down",
+    "lastUpdated": "2026-12-20",
+    "deltaDetail": {"value":-0.49,"direction":"down","period":"since 2026-04-25"}
   },
   {
     "id": "days-since-regime-collapse",
@@ -159,6 +159,7 @@
     "delta": "SDF announced its dissolution as an independent military force on Aug 25, 2026, four days after Kurdish civil/administrative institutions completed integration into state ministries (Aug 21)",
     "deltaNote": "Achève l'intégration progressive convenue entre Damas et les FDS en janvier 2026 ; l'accord comprend la reconnaissance des droits culturels, civils et éducatifs des Kurdes, bien que les droits des Kurdes ne soient pas encore reflétés dans le projet de constitution",
     "trend": "up",
-    "lastUpdated": "2026-08-26"
+    "lastUpdated": "2026-08-26",
+    "static": true
   }
 ]

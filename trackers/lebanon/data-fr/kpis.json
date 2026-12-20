@@ -9,7 +9,8 @@
     "contestNote": "Bilans du ministère libanais de la Santé ; les décès de combattants du Hezbollah ne sont souvent pas distingués des chiffres civils",
     "delta": "+4,000 from Sep–Nov 2024",
     "trend": "stable",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "displaced-2024",
@@ -20,7 +21,8 @@
     "contested": false,
     "delta": "Most returned after Nov 27 ceasefire",
     "trend": "down",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "currency-devaluation",
@@ -31,7 +33,8 @@
     "contested": false,
     "delta": "From 1,507 LBP/$ (official 2019) to ~90,000 LBP/$ (2023 Sayrafa)",
     "trend": "stable",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "syrian-refugees",
@@ -64,7 +67,8 @@
     "source": "Lebanese Red Cross / WHO",
     "contested": true,
     "contestNote": "Certaines sources avancent plus de 220, y compris des décès tardifs ; l'enquête est entravée par des ingérences politiques",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "killed-2026-conflict",
@@ -75,11 +79,7 @@
     "contested": true,
     "contestNote": "Chiffres officiels du ministère libanais de la Santé ; les décès de combattants du Hezbollah ne sont pas toujours distingués des décomptes de civils",
     "delta": "Israel demolished the Ali al-Taher tunnel network Sep 10 (~1,100 tons of explosives, 4.1-magnitude tremor); the Sep 4-onward escalation toll reached at least 29 killed; Netanyahu threatened 'heavier blows' Sep 15 if Hezbollah attacks again; strikes and detonations continued nightly through Sep 17 in al-Mansouri, Kfartebnit and other southern towns without further reported deaths",
-    "deltaDetail": {
-      "value": 4,
-      "direction": "up",
-      "period": "since Sep 9"
-    },
+    "deltaDetail": { "value": 4, "direction": "up", "period": "since Sep 9" },
     "trend": "up",
     "lastUpdated": "2026-09-17"
   },

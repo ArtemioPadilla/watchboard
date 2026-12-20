@@ -4,12 +4,12 @@
     "label": "Population",
     "value": "83.5M",
     "color": "blue",
-    "source": "Federal Statistical Office (Destatis), 2024",
+    "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
     "delta": "+200K",
     "deltaNote": "Croissance nette tirée par l'immigration, compensant en partie la faible natalité (1,46 enfant/femme)",
     "trend": "stable",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "gdp-nominal",
@@ -54,11 +54,7 @@
     "source": "GMS Institute, published Sep 15, 2026 (fielded Sep 9–14)",
     "contested": false,
     "delta": "+2pp",
-    "deltaDetail": {
-      "value": 2,
-      "direction": "up",
-      "period": "since Aug 18"
-    },
+    "deltaDetail": { "value": 2, "direction": "up", "period": "since Aug 18" },
     "deltaNote": "L'AfD atteint un record de 30 % au niveau national, 10 points devant la CDU/CSU à 20 % (GMS, enquête du 9 au 14 sept.) — le plus bas résultat jamais enregistré par GMS pour la CDU/CSU, quelques jours avant les élections du 20 sept. à Berlin et dans le Mecklembourg-Poméranie-Occidentale ; le cordon sanitaire contre une coalition avec l'AfD est maintenu par tous les partis",
     "trend": "up",
     "lastUpdated": "2026-09-15"
@@ -86,7 +82,8 @@
     "delta": "+51%",
     "deltaNote": "Niveau le plus élevé depuis la crise de 2016 ; demandeurs venant principalement d'Afghanistan, de Syrie et de Turquie",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "defense-spending-gdp",

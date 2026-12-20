@@ -8,7 +8,8 @@
     "contested": true,
     "contestNote": "Largement considéré comme une sous-estimation importante en raison du dépistage limité et de la certification incohérente des décès dans le monde",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "excess-mortality",
@@ -19,7 +20,8 @@
     "contested": true,
     "contestNote": "The Lancet a estimé 18,2 M ; les estimations de l'IHME vont jusqu'à 36 M à travers 2023",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "total-cases",
@@ -29,7 +31,8 @@
     "source": "WHO COVID-19 Dashboard (at PHEIC end, May 2023)",
     "contested": true,
     "contestNote": "Le nombre réel d'infections est estimé 3 à 5 fois plus élevé en raison des cas asymptomatiques et du dépistage limité",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "vaccines-administered",
@@ -38,7 +41,8 @@
     "color": "green",
     "source": "Our World in Data / WHO",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "pheic-duration",
@@ -47,7 +51,8 @@
     "color": "amber",
     "source": "WHO (Jan 30, 2020 – May 5, 2023)",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "global-gdp-contraction",
@@ -57,7 +62,8 @@
     "source": "IMF World Economic Outlook 2021",
     "contested": false,
     "delta": "Worst since the Great Depression",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "countries-affected",
@@ -66,7 +72,8 @@
     "color": "blue",
     "source": "WHO Situation Reports",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "variants-of-concern",
@@ -76,7 +83,8 @@
     "source": "WHO Variant Tracking System",
     "contested": false,
     "delta": "Alpha, Beta, Gamma, Delta, Omicron",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "days-genome-to-vaccine",
@@ -86,7 +94,8 @@
     "source": "NIH / FDA (Jan 12 → Dec 11, 2020)",
     "contested": false,
     "delta": "Fastest vaccine development in history",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "us-covid-deaths",
@@ -96,7 +105,8 @@
     "source": "CDC / Johns Hopkins CSSE",
     "contested": true,
     "contestNote": "Les modèles de surmortalité suggèrent que le bilan réel pourrait être plus élevé",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "extreme-poor-added",
@@ -105,7 +115,8 @@
     "color": "red",
     "source": "IMF / World Bank estimates",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "job-losses-equivalent",
@@ -114,6 +125,7 @@
     "color": "red",
     "source": "International Labour Organization (ILO), 2021",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   }
 ]

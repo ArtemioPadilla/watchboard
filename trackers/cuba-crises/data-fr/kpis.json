@@ -41,11 +41,7 @@
     "contestNote": "Cuba nie l'existence de prisonniers politiques et les qualifie de criminels. Nouveau total record, dont 155 femmes (un record) et 38 mineurs (14 toujours détenus) ; le chiffre provient désormais de Prisoners Defenders plutôt que de Cubalex.",
     "trend": "up",
     "delta": "Up from 1,306 in June 2026; 19 new cases added in August, 281 over the prior 12 months",
-    "deltaDetail": {
-      "value": 33,
-      "direction": "up",
-      "period": "since Jun 30, 2026"
-    },
+    "deltaDetail": { "value": 33, "direction": "up", "period": "since Jun 30, 2026" },
     "lastUpdated": "2026-09-10T00:00:00Z"
   },
   {
@@ -69,11 +65,7 @@
     "contestNote": "Les décomptes des agences divergent — la plupart des comptes rendus anglophones et officiels font de l'effondrement du 18 septembre le 8e de 2026 ; certains médias hispanophones le comptent comme le 7e",
     "trend": "up",
     "delta": "8th collapse hit Sep 18, 2026; transmission-line failure cut power to 9M+ people nationwide",
-    "deltaDetail": {
-      "value": 2,
-      "direction": "up",
-      "period": "since Aug 3, 2026"
-    },
+    "deltaDetail": { "value": 2, "direction": "up", "period": "since Aug 3, 2026" },
     "lastUpdated": "2026-09-18T18:00:00Z"
   },
   {
@@ -86,7 +78,8 @@
     "contestNote": "Le gouvernement cubain conteste la caractérisation de l'OCDH ; l'OCDH est basé à Madrid et Cuba nie ses conclusions",
     "trend": "up",
     "delta": "Includes 257 arbitrary detentions, 488 unlawful home confinements; 299 actions in June alone",
-    "lastUpdated": "2026-07-15T00:00:00Z"
+    "lastUpdated": "2026-07-15T00:00:00Z",
+    "static": true
   },
   {
     "id": "international-hotel-chains-2026",
@@ -106,7 +99,8 @@
     "color": "red",
     "source": "ECLAC / Cuban ONEI Statistics",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "soviet-subsidies-annual",
@@ -134,7 +128,8 @@
     "source": "Kennedy Library / National Security Archive",
     "contested": false,
     "delta": "Oct 16–28, 1962",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "mariel-boatlift-emigrants",
@@ -143,7 +138,8 @@
     "color": "amber",
     "source": "INS / State Department Records",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "cuban-doctors-abroad",

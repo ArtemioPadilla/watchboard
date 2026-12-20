@@ -6,7 +6,8 @@
     "color": "blue",
     "source": "INSEE 2025",
     "contested": false,
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "lastUpdated": "2026-04-26T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "france-gdp-nominal",
@@ -17,7 +18,8 @@
     "contested": false,
     "delta": "+2.1%",
     "deltaNote": "croissance nominale 2023–2024",
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "lastUpdated": "2026-04-26T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "france-public-debt",
@@ -28,7 +30,8 @@
     "contested": false,
     "trend": "up",
     "deltaNote": "2e plus élevée de l'UE (après l'Italie) ; le plafond de Maastricht est de 60 %",
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "lastUpdated": "2026-04-26T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "france-macron-approval",
@@ -55,13 +58,13 @@
   {
     "id": "france-unemployment",
     "label": "Taux de chômage (projection FMI 2026)",
-    "value": "8.3%",
+    "value": "8.4%",
     "color": "red",
-    "source": "IMF Article IV 2026",
+    "source": "IMF World Economic Outlook (DataMapper LUR), 2026 projection",
     "contested": false,
     "trend": "up",
-    "deltaNote": "Projection du FMI de mai 2026 : en hausse par rapport à 7,3 % (T4 2024) à mesure que la croissance ralentit ; le chômage des jeunes reste d'environ 18 %",
-    "lastUpdated": "2026-06-01T00:00:00.000Z"
+    "lastUpdated": "2026-12-20",
+    "deltaDetail": {"value":0.1,"direction":"up","period":"since 2026-06-01"}
   },
   {
     "id": "france-years-since-revolution",
@@ -81,6 +84,7 @@
     "contested": false,
     "trend": "up",
     "deltaNote": "Plus haut score d'extrême droite depuis la Seconde Guerre mondiale ; le double de celui du parti Renaissance de Macron (14,6 %)",
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "lastUpdated": "2026-04-26T00:00:00.000Z",
+    "static": true
   }
 ]

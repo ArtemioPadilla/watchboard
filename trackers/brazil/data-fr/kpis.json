@@ -2,14 +2,13 @@
   {
     "id": "population-2024",
     "label": "Population",
-    "value": "216.4 million",
+    "value": "212.8 million",
     "color": "blue",
-    "source": "IBGE (2024 estimate)",
+    "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
-    "delta": "+0.7%/yr",
-    "deltaNote": "Taux de croissance annuel en baisse ; urbanisation à 87 %",
-    "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "trend": "down",
+    "lastUpdated": "2026-12-20",
+    "deltaDetail": {"value":-3.6,"direction":"down","period":"since 2026-04-25"}
   },
   {
     "id": "gdp-2024",
@@ -45,11 +44,7 @@
     "contested": false,
     "delta": "-0.1 pts",
     "deltaNote": "En baisse par rapport à 5,4 % ; nouveau plus bas trimestriel historique pour la PNAD Contínua",
-    "deltaDetail": {
-      "value": -0.1,
-      "direction": "down",
-      "period": "since Jun 2026"
-    },
+    "deltaDetail": { "value": -0.1, "direction": "down", "period": "since Jun 2026" },
     "trend": "down",
     "lastUpdated": "2026-08-27"
   },
@@ -62,11 +57,7 @@
     "contested": false,
     "delta": "-0.05 pts",
     "deltaNote": "L'aperçu de l'IPCA-15 se refroidit encore à 4,47 % sur 12 mois (contre 4,52 % en juillet) ; toujours au-dessus du plafond de la cible de la BC. La lecture mensuelle a bondi de 0,70 % à cause d'un ajustement des tarifs d'électricité",
-    "deltaDetail": {
-      "value": -0.05,
-      "direction": "down",
-      "period": "since Jul 2026"
-    },
+    "deltaDetail": { "value": -0.05, "direction": "down", "period": "since Jul 2026" },
     "trend": "down",
     "lastUpdated": "2026-09-25"
   },

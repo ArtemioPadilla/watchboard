@@ -107,13 +107,18 @@
   {
     "id": "war_risk_insurance",
     "label": "Assurance risque de guerre (valeur de la coque)",
-    "value": "7.5-10% (a $100M tanker now faces $3-10M in war-risk premiums)",
+    "value": "~7% (up from ~5%; at times 10%)",
     "color": "amber",
-    "source": "Lloyd's List / Discovery Alert / Aju Press (Sep 15, 2026)",
+    "source": "gCaptain / Bloomberg (Dec 18, 2026)",
     "contested": false,
-    "delta": "vs 0.125-0.25% pre-crisis; container surcharges now running $1,800-3,800 per box plus an extra $1,000/container for Hormuz transits",
+    "delta": "About $7M of cover for a $100M tanker, vs 0.125-0.25% pre-crisis",
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "since recent weeks"
+    },
     "trend": "up",
-    "lastUpdated": "2026-09-15T00:00:00Z"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "global_growth_forecast",

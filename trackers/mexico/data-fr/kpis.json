@@ -10,7 +10,8 @@
     "delta": "7,617 victims, Jan–May 2026",
     "deltaNote": "En baisse par rapport à 10 844 en janv.–mai 2025. La violence reste concentrée dans une poignée d'États au milieu des luttes de succession au sein du CJNG.",
     "trend": "down",
-    "lastUpdated": "2026-08-10T00:00:00.000Z"
+    "lastUpdated": "2026-08-10T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "mexico-missing-persons",
@@ -32,15 +33,13 @@
     "color": "amber",
     "source": "SEDENA / InSight Crime — Feb 22, 2026",
     "contested": false,
-    "delta": "Feb 22, 2026 — Tapalpa, Jalisco",
-    "deltaDetail": {
-      "value": 14,
-      "direction": "up",
-      "period": "since Sep 8"
-    },
     "deltaNote": "La crise de succession du CJNG reste non résolue sept mois plus tard. Le cabinet fédéral de sécurité continue de signaler périodiquement des saisies d'armes, des démantèlements de laboratoires et des arrestations de fugitifs liés aux retombées à Jalisco, Michoacán, Colima, Nayarit et Sinaloa, où Sheinbaum a annoncé le 20 sept. que les secrétaires du cabinet fédéral se relaieraient chaque semaine à Culiacán pour traiter les retombées en matière de sécurité, d'agriculture et de tourisme, tout en promettant que le déploiement de l'armée, de la marine et de la Garde nationale durerait aussi longtemps que nécessaire. Le deuxième rapport de gouvernement de Sheinbaum du 1er septembre a revendiqué une baisse de 51 % des homicides volontaires à l'échelle nationale depuis son arrivée au pouvoir (oct. 2024), bien que des analystes indépendants et des reportages locaux dans les États à fort conflit se demandent si les chiffres officiels rendent pleinement compte d'une violence désormais davantage liée aux disparitions et aux extorsions qu'aux homicides de masse.",
     "trend": "up",
-    "lastUpdated": "2026-09-22T00:00:00.000Z"
+    "lastUpdated": "2026-09-22T00:00:00.000Z",
+    "dayCounter": {
+      "from": "2026-02-22",
+      "mode": "daysSince"
+    }
   },
   {
     "id": "mexico-world-cup-security",
@@ -64,7 +63,8 @@
     "delta": "+20% vs. 2024",
     "deltaNote": "L'excédent commercial record États-Unis–Mexique en 2025 continue d'alimenter les frictions autour de la renégociation de l'ACEUM. En août 2026 : droit de 25 % sur les biens et automobiles non conformes à l'ACEUM, 50 % sur l'acier/l'aluminium/le cuivre, plus un nouveau droit de 10 % au titre de la Section 301 (en vigueur le 24 juil.) sur les biens non conformes à l'ACEUM en raison de lacunes dans l'application des règles sur le travail forcé. On estime que 84 à 89 % des échanges Mexique–États-Unis entrent toujours en franchise de droits grâce à la préférence ACEUM. Après un quatrième cycle d'examen conjoint de l'ACEUM à Washington début septembre, qui a peu avancé sur les règles d'origine automobiles (Washington veut 50 % de contenu spécifiquement américain) et sur les droits de la Section 232 sur les métaux, Sheinbaum et Trump ont eu le 17 sept. un appel téléphonique qu'elle a qualifié de « très bon », affirmant que certains accords avaient été trouvés en vue d'un accord bilatéral d'allègement tarifaire sur l'acier, l'aluminium et l'automobile ; un nouveau cycle de pourparlers formels est prévu les 28-29 sept. L'examen demeure au-delà de son échéance initiale du 1er juillet 2026 et risque de se prolonger jusqu'en 2027.",
     "trend": "up",
-    "lastUpdated": "2026-09-22T00:00:00.000Z"
+    "lastUpdated": "2026-09-22T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "mexico-violence-cost",
@@ -88,7 +88,8 @@
     "delta": "#10 in world by population",
     "deltaNote": "Le Mexique est passé de 25 M (1950) à 130 M (2024) — une multiplication par cinq en 74 ans. Population urbaine : 81 % ; âge médian : 29 ans. Diaspora mexicaine aux États-Unis : 36 millions de Mexicano-Américains, 11 M de résidents américains nés au Mexique.",
     "trend": "up",
-    "lastUpdated": "2026-04-24T12:00:00.000Z"
+    "lastUpdated": "2026-04-24T12:00:00.000Z",
+    "static": true
   },
   {
     "id": "mexico-impunity-rate",
