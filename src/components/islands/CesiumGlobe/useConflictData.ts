@@ -20,6 +20,7 @@ import {
 import type { MapPoint, MapLine } from '../../../lib/schemas';
 import {
   catToCesiumColor,
+  lineToCesiumColor,
   frontZoneRadius,
   billboardSize,
   arc3D,
@@ -27,8 +28,9 @@ import {
   arcMaterial,
   weaponPeakAlt,
 } from './cesium-helpers';
-import { getIconDataUri } from './cesium-icons';
+import { getIconDataUri, iconTypeForCategory } from './cesium-icons';
 import type { IconType } from './cesium-icons';
+import { buildCategoryIndex, type MapCategoryDef } from '../../../lib/map-style';
 
 // ── Point helpers ──
 
@@ -73,6 +75,8 @@ export function useConflictData(
   onEntitySelect?: (info: GenericEntityInfo) => void,
   /** Right-click / long-press on terrain with no entity under the cursor (E4). */
   onGroundClick?: (pos: GroundClick) => void,
+  /** The tracker's map categories: colour, label and icon family of each point. */
+  categories?: readonly MapCategoryDef[],
 ): void {
   const pointEntitiesRef = useRef<Entity[]>([]);
   const arcEntitiesRef = useRef<Entity[]>([]);
@@ -97,8 +101,10 @@ export function useConflictData(
     pointMapRef.current.clear();
 
     // Create new point entities with billboard icons
+    const catIndex = buildCategoryIndex(categories);
     for (const pt of points) {
-      const color = catToCesiumColor(pt.cat);
+      const resolved = catIndex.resolve(pt.cat);
+      const color = catToCesiumColor(pt.cat, categories);
       const isFront = pt.cat === 'front';
       const isShip = isNavalVessel(pt);
       const isBase = isAirBase(pt);
@@ -116,8 +122,8 @@ export function useConflictData(
       const iconType: IconType = isShip ? 'naval'
         : isBase ? 'airbase'
         : isFront ? 'front'
-        : (pt.cat as IconType);
-      const iconUri = getIconDataUri(iconType);
+        : iconTypeForCategory(pt.cat, resolved.family);
+      const iconUri = getIconDataUri(iconType, isShip || isBase ? undefined : resolved.color);
       const size = isShip ? { width: 28, height: 28 }
         : isBase ? { width: 22, height: 18 }
         : billboardSize(pt.cat);
@@ -185,7 +191,7 @@ export function useConflictData(
       pointEntitiesRef.current = [];
       pointMapRef.current.clear();
     };
-  }, [viewer, points]);
+  }, [viewer, points, categories]);
 
   // ── Click handler ──
   useEffect(() => {
@@ -334,7 +340,7 @@ export function useConflictData(
         polyline: {
           positions,
           width: lineWidth(line.cat),
-          material: arcMaterial(line.cat),
+          material: arcMaterial(line.cat, lineToCesiumColor(line.cat, categories)),
         },
       });
       arcEntitiesRef.current.push(entity);
@@ -348,5 +354,5 @@ export function useConflictData(
       }
       arcEntitiesRef.current = [];
     };
-  }, [viewer, lines]);
+  }, [viewer, lines, categories]);
 }

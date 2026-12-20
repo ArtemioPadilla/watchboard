@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect } from 'react';
-import { MAP_CATEGORIES } from '../../../lib/map-utils';
 import { t } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 import type { VisualMode } from './cesium-shaders';
@@ -124,7 +123,9 @@ export default function CesiumControls({
 
   const toggle = (s: ToolbarSection) => setActiveSection(prev => prev === s ? null : s);
 
-  const filterCats = categories.length > 0 ? categories : MAP_CATEGORIES;
+  // CesiumGlobe passes the tracker's categories plus "Other" when the data
+  // uses one it did not declare (map-style.ts filterCategories).
+  const filterCats = categories;
 
   const renderFilters = () => (
     <div className="globe-toolbar-flyout">

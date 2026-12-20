@@ -70,6 +70,20 @@ export function computeTelemetry(
     }
   }
 
+  // After splashdown the mission is over, not about to start: the panel said
+  // "Pre-Launch, 0 m, 0 m/s" next to a "MISSION COMPLETE" KPI (audit F0).
+  if (phases.length > 0 && JulianDate.greaterThanOrEquals(currentJd, splashdownJd)) {
+    return {
+      altitudeKm: 0,
+      velocityKmS: 0,
+      distToMoonKm,
+      metSeconds: totalDuration,
+      currentPhase: currentPhase ?? phases[phases.length - 1],
+      phaseProgress: 1,
+      overallProgress: 1,
+    };
+  }
+
   return { altitudeKm, velocityKmS, distToMoonKm, metSeconds, currentPhase, phaseProgress, overallProgress };
 }
 

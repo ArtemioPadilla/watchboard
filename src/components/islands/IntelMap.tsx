@@ -4,7 +4,9 @@ import { useLocale } from '../../i18n/useLocale';
 import { trackEvent } from '../../lib/analytics';
 import type { MapPoint, MapLine } from '../../lib/schemas';
 import type { FlatEvent } from '../../lib/timeline-utils';
-import { MAP_CATEGORIES, type MapCategory } from '../../lib/map-utils';
+import type { MapCategory } from '../../lib/map-utils';
+import { buildCategoryIndex, filterCategories, formatLatLon } from '../../lib/map-style';
+import { dayToDate } from '../../lib/timeline-bar-utils';
 import { tierLabelFull, tierClass } from './map-helpers';
 import LeafletMap from './LeafletMap';
 import type { ViewBounds } from './LeafletMap';
@@ -62,12 +64,18 @@ export default function IntelMap(props: Props) {
 }
 
 function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds, weatherPoints, trackerSlug, liveLayers = [], staticLayers = [], radioCountryCodes }: Props) {
-  // Use prop categories with fallback to hardcoded defaults. Passed down to
-  // LeafletMap so catColor() resolves dot colors without a module singleton.
-  const mapCategories = categories && categories.length > 0 ? categories : MAP_CATEGORIES;
+  // The tracker's own categories, passed down to LeafletMap so catColor()
+  // resolves colours without a module singleton. An undeclared category is
+  // grouped under one "Other" filter instead of vanishing (map-style.ts).
+  const mapCategories = useMemo(() => categories ?? [], [categories]);
+  const catIndex = useMemo(() => buildCategoryIndex(mapCategories), [mapCategories]);
+  const usedCatIds = useMemo(
+    () => [...new Set([...points.map(p => p.cat), ...lines.map(l => l.cat)])],
+    [points, lines],
+  );
   // ── Filters ──
   const [activeFilters, setActiveFilters] = useState<Set<string>>(
-    new Set(mapCategories.map(c => c.id)),
+    () => new Set(filterCategories(mapCategories, usedCatIds, '').map(c => c.id)),
   );
   const [selectedPoint, setSelectedPoint] = useState<MapPoint | null>(null);
   const [selectedRadioFeature, setSelectedRadioFeature] = useState<any | null>(null);
@@ -213,9 +221,9 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     if (!isPlaying) return;
     const interval = setInterval(() => {
       setCurrentDate(prev => {
-        const d = new Date(prev);
-        d.setDate(d.getDate() + 1);
-        const next = d.toISOString().split('T')[0];
+        // One UTC day: local-time arithmetic added a 23-hour day on the DST
+        // switch and the date never advanced again (audit F0).
+        const next = dayToDate(1, prev);
         if (next > dateRange.max) {
           setIsPlaying(false);
           return dateRange.max;
@@ -263,44 +271,50 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   const filteredPoints = useMemo(
     () =>
       points.filter(
-        p => activeFilters.has(p.cat) && (p.base || p.date <= currentDate),
+        p => activeFilters.has(catIndex.resolve(p.cat).filterId) && (p.base || p.date <= currentDate),
       ),
-    [points, activeFilters, currentDate],
+    [points, activeFilters, currentDate, catIndex],
   );
 
   const filteredLines = useMemo(
     () =>
       lines.filter(l => {
-        if (!activeFilters.has(l.cat)) return false;
+        if (!activeFilters.has(catIndex.resolve(l.cat).filterId)) return false;
         if (persistLines) {
           return l.date <= currentDate;
         }
         return l.date === currentDate;
       }),
-    [lines, activeFilters, currentDate, persistLines],
+    [lines, activeFilters, currentDate, persistLines, catIndex],
   );
 
   // Count points per category (for filter badges)
+  const locale = useLocale();
+  const filterCats = useMemo(
+    () => filterCategories(mapCategories, usedCatIds, t('map.otherCategory', locale)),
+    [mapCategories, usedCatIds, locale],
+  );
   const pointCounts = useMemo(() => {
     const cnts: Record<string, number> = {};
-    for (const c of mapCategories) cnts[c.id] = 0;
-    for (const p of filteredPoints) cnts[p.cat] = (cnts[p.cat] || 0) + 1;
+    for (const c of filterCats) cnts[c.id] = 0;
+    for (const p of filteredPoints) {
+      const id = catIndex.resolve(p.cat).filterId;
+      cnts[id] = (cnts[id] || 0) + 1;
+    }
     return cnts;
-  }, [filteredPoints, mapCategories]);
-
-  const locale = useLocale();
+  }, [filteredPoints, filterCats, catIndex]);
   // The page mounts this island twice (desktop + mobile shell): unique ids.
   const skipTargetId = `map-end-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
-  const selectedCategory = selectedPoint
-    ? mapCategories.find(c => c.id === selectedPoint.cat)
-    : null;
+  const selectedCategory = selectedPoint ? catIndex.resolve(selectedPoint.cat) : null;
 
   return (
     <section className="section" id="sec-map">
       <div className="section-header">
         <span className="section-num">02</span>
-        <h2 className="section-title">{t('map.theaterTitle', locale)}</h2>
+        {/* Neutral for every tracker: "Theater of Operations" sat over vaccine
+            trial sites and K-pop venues (audit F0). */}
+        <h2 className="section-title">{t('map.sectionTitle', locale)}</h2>
         <span className="section-count">{tf('map.locationsVectors', locale, { locations: filteredPoints.length, vectors: filteredLines.length })}</span>
       </div>
 
@@ -337,7 +351,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
 
         {/* Overlay: filter controls (top-left) */}
         <div className="map-controls-overlay">
-          {mapCategories.map(c => (
+          {filterCats.map(c => (
             <button
               key={c.id}
               className={`map-filter${activeFilters.has(c.id) ? ' active' : ''}`}
@@ -401,7 +415,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
               </span>
               <span className="map-info-date">{selectedPoint.date}</span>
               <span className="map-info-coords">
-                {selectedPoint.lat.toFixed(2)}°N, {selectedPoint.lon.toFixed(2)}°E
+                {formatLatLon(selectedPoint.lat, selectedPoint.lon)}
               </span>
             </div>
           </div>
@@ -422,6 +436,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
         {/* Enhanced timeline bar (bottom bar) */}
         <UnifiedTimelineBar
           context="2d"
+          categories={mapCategories}
           minDate={dateRange.min}
           maxDate={dateRange.max}
           currentDate={currentDate}

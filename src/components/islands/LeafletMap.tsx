@@ -547,7 +547,7 @@ export default function LeafletMap({
         const from: [number, number] = [line.from[1], line.from[0]];
         const to: [number, number] = [line.to[1], line.to[0]];
         const positions = computeArcPositions(from, to);
-        const color = lineColor(line.cat);
+        const color = lineColor(line.cat, categories);
         const tooltipContent = buildLineTooltip(line, locale);
 
         return (

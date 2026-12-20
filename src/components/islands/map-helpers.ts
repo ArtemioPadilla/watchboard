@@ -1,26 +1,20 @@
-import { MAP_CATEGORIES, type MapCategory } from '../../lib/map-utils';
+import { buildCategoryIndex, type MapCategoryDef } from '../../lib/map-style';
 
 // Re-export tier helpers for backward compatibility — canonical source is tier-utils
 export { tierClass, tierLabelFull } from '../../lib/tier-utils';
 
-// Look up category color — uses tracker-specific categories if provided,
-// falls back to hardcoded defaults. Categories are threaded as a parameter
-// (no module-level singleton) so two maps on one page can't clobber each
-// other's colors and render stays pure.
-export function catColor(cat: string, categories?: MapCategory[]): string {
-  const cats = categories && categories.length > 0 ? categories : MAP_CATEGORIES;
-  return cats.find(c => c.id === cat)?.color || '#888';
+// Category colour from the tracker's own categories. Categories are threaded
+// as a parameter (no module-level singleton) so two maps on one page can't
+// clobber each other's colors and render stays pure. A category the tracker
+// did not declare is the neutral "Other" grey (map-style.ts), never another
+// tracker's palette: the old fallback painted every tracker in Iran's colours.
+export function catColor(cat: string, categories?: readonly MapCategoryDef[]): string {
+  return buildCategoryIndex(categories).resolve(cat).color;
 }
 
-export function lineColor(cat: string, categories?: MapCategory[]): string {
-  if (categories) {
-    const found = categories.find(c => c.id === cat);
-    if (found) return found.color;
-  }
-  if (cat === 'strike') return '#e74c3c';
-  if (cat === 'retaliation') return '#f39c12';
-  if (cat === 'front') return '#9b59b6';
-  return '#3498db';
+/** Lines take their category's colour too (strikes, fronts, supply routes…). */
+export function lineColor(cat: string, categories?: readonly MapCategoryDef[]): string {
+  return catColor(cat, categories);
 }
 
 // ── OSINT weapon-type helpers ──

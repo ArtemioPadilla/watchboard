@@ -67,6 +67,8 @@ export function useLunarMission(
       });
 
       const velocities: { t: JulianDate; v: number }[] = [];
+      const firstSampleJd = JulianDate.fromIso8601(trajectory.waypoints[0].t);
+      const lastSampleJd = JulianDate.fromIso8601(trajectory.waypoints[trajectory.waypoints.length - 1].t);
 
       for (const wp of trajectory.waypoints) {
         const jd = JulianDate.fromIso8601(wp.t);
@@ -305,7 +307,15 @@ export function useLunarMission(
           const simMs = simTimeRef.current;
           if (!simMs) { rafRef.current = requestAnimationFrame(tick); return; }
           const currentJd = JulianDate.fromDate(new Date(simMs));
-          const pos = positionProperty.getValue(currentJd);
+          // Outside the trajectory (before the first OEM sample, or after
+          // splashdown, which is where "now" sits for a finished mission)
+          // the spacecraft stays at the nearest end and the telemetry still
+          // runs, so it reports the completed phase instead of freezing on
+          // its "Pre-Launch" placeholder.
+          const sampleJd = JulianDate.lessThan(currentJd, firstSampleJd) ? firstSampleJd
+            : JulianDate.greaterThan(currentJd, lastSampleJd) ? lastSampleJd
+            : currentJd;
+          const pos = positionProperty.getValue(sampleJd);
           if (!pos) { rafRef.current = requestAnimationFrame(tick); return; }
           positionRef.current = pos;
 

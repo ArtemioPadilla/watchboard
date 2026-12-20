@@ -100,15 +100,8 @@ export function nextEventDate(current: string, dates: string[]): string {
   return current;
 }
 
-// ── Color constants ──
-
-export const EVENT_TYPE_COLORS: Record<string, string> = {
-  military: '#e74c3c', diplomatic: '#3498db', humanitarian: '#f39c12', economic: '#2ecc71',
-};
-
-export const LINE_CAT_COLORS: Record<string, string> = {
-  strike: '#e74c3c', retaliation: '#f39c12', asset: '#3498db', front: '#ff44ff',
-};
+// Tick and legend colours live in src/lib/map-style.ts (event groups, map
+// categories), shared with the map and the globe.
 
 // ── Stats interface ──
 

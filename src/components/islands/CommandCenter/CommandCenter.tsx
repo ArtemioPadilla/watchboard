@@ -286,7 +286,9 @@ function CommandCenterInner({
   // auto-scroll, story strip) keeps following the broadcast only once it has
   // actually moved there, as before: a sidebar scrollIntoView at hydration
   // is not something the page should do on its own.
-  const featuredOnStage = broadcast.phase === 'idle' ? null : broadcast.featuredTracker;
+  // Off means off: with the broadcast disabled its phase is 'paused', not
+  // 'idle', and the last featured tracker kept its ring on the globe.
+  const featuredOnStage = !broadcastEnabled || broadcast.phase === 'idle' ? null : broadcast.featuredTracker;
 
   const broadcastRef = useRef(broadcast);
   broadcastRef.current = broadcast;

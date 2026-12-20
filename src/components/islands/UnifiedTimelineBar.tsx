@@ -18,11 +18,11 @@ import {
   formatHHMM,
   prevEventDate,
   nextEventDate,
-  EVENT_TYPE_COLORS,
-  LINE_CAT_COLORS,
   SPEEDS_2D,
   SPEEDS_3D,
 } from '../../lib/timeline-bar-utils';
+import { buildCategoryIndex, eventGroupColor, type MapCategoryDef } from '../../lib/map-style';
+import { eventTypeGroupId, eventTypeLabel } from '../../lib/ontology/event-types';
 
 // ── Re-exports for downstream consumers ──
 
@@ -50,7 +50,8 @@ interface BaseProps {
   speeds?: { label: string; value: number }[];
   zoomLevel?: TimelineZoomLevel;
   onZoomChange?: (level: TimelineZoomLevel) => void;
-  legendItems?: { label: string; color: string }[];
+  /** The tracker's map categories: colour of the intra-day line ticks. */
+  categories?: readonly MapCategoryDef[];
   // Was an inline shape with `{ label, startTime, endTime }` phases — the same
   // wrong duplicate MissionTimelineHeader carried. The schema is the contract.
   missionTrajectory?: MissionTrajectory | null;
@@ -69,18 +70,6 @@ interface GlobeContext extends BaseProps {
 }
 
 type Props = MapContext | GlobeContext;
-
-// ── Default legend items (from CesiumTimelineBar) ──
-
-const DEFAULT_LEGEND: { label: string; color: string }[] = [
-  { label: 'timeline.legendKinetic', color: '#e74c3c' },
-  { label: 'timeline.legendRetaliation', color: '#f39c12' },
-  { label: 'timeline.legendCivilianImpact', color: '#ffaa00' },
-  { label: 'timeline.legendMaritime', color: '#00aaff' },
-  { label: 'timeline.legendInfrastructure', color: '#ff6644' },
-  { label: 'timeline.legendEscalation', color: '#ff44ff' },
-  { label: 'timeline.legendAirspaceClosure', color: '#e74c3c' },
-];
 
 // ── Component ──
 
@@ -104,7 +93,7 @@ export default function UnifiedTimelineBar(props: Props) {
     clocks,
     stats,
     speeds,
-    legendItems,
+    categories,
     context,
   } = props;
 
@@ -170,11 +159,11 @@ export default function UnifiedTimelineBar(props: Props) {
         minute: min,
         label: `${line.time} — ${line.label}`,
         cat: line.cat,
-        color: LINE_CAT_COLORS[line.cat] || '#888',
+        color: buildCategoryIndex(categories).resolve(line.cat).color,
       });
     }
     return ticked.sort((a, b) => a.minute - b.minute);
-  }, [lines, currentDate]);
+  }, [lines, currentDate, categories]);
 
   // Sorted unique dates that have events or lines
   const eventDates = useMemo(() => {
@@ -184,23 +173,36 @@ export default function UnifiedTimelineBar(props: Props) {
     return [...dates].filter(d => d >= minDate && d <= maxDate).sort();
   }, [events, lines, minDate, maxDate]);
 
-  // Event ticks positioned by date — scoped to zoom window
+  // Event ticks positioned by date — scoped to zoom window. Coloured by the
+  // event's ontology group (conflict, diplomacy, science…): the old four
+  // raw types (military, diplomatic…) left 55 % of all events grey.
   const ticks = useMemo(() => {
     const seen = new Set<string>();
-    return events
-      .filter(ev => {
-        const key = `${ev.resolvedDate}-${ev.type}`;
-        if (seen.has(key)) return false;
-        seen.add(key);
-        return ev.resolvedDate >= viewMin && ev.resolvedDate <= viewMax;
-      })
-      .map(ev => ({
+    const out: { date: string; group: string; title: string; pct: number }[] = [];
+    for (const ev of events) {
+      if (ev.resolvedDate < viewMin || ev.resolvedDate > viewMax) continue;
+      const group = eventTypeGroupId(ev.type);
+      const key = `${ev.resolvedDate}-${group}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({
         date: ev.resolvedDate,
-        type: ev.type,
+        group,
         title: ev.title,
         pct: viewTotalDays > 0 ? (dateToDay(ev.resolvedDate, viewMin) / viewTotalDays) * 100 : 0,
-      }));
+      });
+    }
+    return out;
   }, [events, viewMin, viewMax, viewTotalDays]);
+
+  // Legend: the groups the ticks in view actually use, most frequent first.
+  const legend = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const tick of ticks) counts.set(tick.group, (counts.get(tick.group) ?? 0) + 1);
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([group]) => ({ group, color: eventGroupColor(group), label: eventTypeLabel(group, locale) }));
+  }, [ticks, locale]);
 
   // Count events for current date (badge)
   const currentEventCount = useMemo(
@@ -265,7 +267,6 @@ export default function UnifiedTimelineBar(props: Props) {
     </div>
   );
 
-  const legend = legendItems ?? DEFAULT_LEGEND;
 
   return (
     <div className="utl-bar" data-context={context}>
@@ -460,7 +461,7 @@ export default function UnifiedTimelineBar(props: Props) {
                   className="utl-tick"
                   style={{
                     left: `${tick.pct}%`,
-                    backgroundColor: EVENT_TYPE_COLORS[tick.type] || '#888',
+                    backgroundColor: eventGroupColor(tick.group),
                   }}
                   title={`${tick.title} (${tick.date})`}
                 />
@@ -577,8 +578,9 @@ export default function UnifiedTimelineBar(props: Props) {
       {/* ── Row 4b: Legend ── */}
       <div className="utl-legend">
         {legend.map(item => (
-          <span key={item.label} className="utl-legend-item" style={{ color: item.color }}>
-            &#9679; {t(item.label as any, locale)}
+          <span key={item.group} className="utl-legend-item" data-group={item.group}>
+            <span className="utl-legend-dot" style={{ background: item.color }} aria-hidden="true" />
+            {item.label}
           </span>
         ))}
       </div>

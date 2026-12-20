@@ -142,6 +142,11 @@ export function eventTypeLabel(id: string, locale?: string, vocabulary: EventTyp
   return t ? t.label[pickLocale(locale)] : id;
 }
 
+/** Group id ("conflict", "science"…) of an event's raw `type`; `other` when unmapped. */
+export function eventTypeGroupId(rawType: unknown, vocabulary: EventTypesFile = EVENT_TYPES): string {
+  return getEventType(resolveTypeId(rawType, vocabulary), vocabulary)?.group ?? OTHER_TYPE_ID;
+}
+
 /** Label of a vocabulary type's group ("Conflict", "Diplomacy"…) in a locale. */
 export function eventTypeGroupLabel(id: string, locale?: string, vocabulary: EventTypesFile = EVENT_TYPES): string {
   const t = getEventType(id, vocabulary);

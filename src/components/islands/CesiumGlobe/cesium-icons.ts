@@ -25,7 +25,30 @@ export type IconType =
   | 'weapon_drone_fpv'
   | 'weapon_rocket'
   | 'weapon_mixed'
-  | 'weapon_unknown';
+  | 'weapon_unknown'
+  | FamilyIconType;
+
+/** A generic marker per category family (src/lib/map-style.ts). */
+export type FamilyIconType = `family_${CategoryFamily}`;
+
+export function familyIconType(family: CategoryFamily): FamilyIconType {
+  return `family_${family}`;
+}
+
+/** Icon types with a drawing of their own; any other category id gets its family's. */
+const NAMED_ICONS = new Set<string>([
+  'strike', 'retaliation', 'naval', 'airbase', 'front', 'satellite', 'aircraft_mil', 'aircraft_civ',
+  'earthquake', 'explosion', 'weapon_ballistic', 'weapon_cruise', 'weapon_drone_loitering',
+  'weapon_drone_ucav', 'weapon_drone_recon', 'weapon_drone_fpv', 'weapon_rocket', 'weapon_mixed',
+  'weapon_unknown',
+]);
+
+/** The icon for a map point's category: its own drawing if it has one, else its family's. */
+export function iconTypeForCategory(cat: string, family: CategoryFamily): IconType {
+  return NAMED_ICONS.has(cat) ? (cat as IconType) : familyIconType(family);
+}
+
+import type { CategoryFamily } from '../../../lib/map-style';
 
 const iconCache = new Map<string, HTMLCanvasElement>();
 
@@ -235,6 +258,31 @@ function generateSvg(type: IconType, color?: string): string {
     case 'weapon_rocket': return svgWeaponRocket(color || '#ffaa22');
     case 'weapon_mixed': return svgWeaponMixed(color || '#cc66ff');
     case 'weapon_unknown': return svgWeaponUnknown(color || '#888888');
+    default: return svgFamily(type.startsWith('family_') ? (type.slice(7) as CategoryFamily) : 'place', color || '#9aa0ad');
+  }
+}
+
+// ── Family markers: one silhouette per category family, filled with the
+// category colour and outlined in white so they read on the dark globe. A
+// category without a drawing of its own used to get an empty canvas (no
+// default branch), so 94 % of points were invisible on the 3D globe. ──
+function svgFamily(family: CategoryFamily, c: string): string {
+  const o = 'stroke="white" stroke-width="2" stroke-linejoin="round"';
+  switch (family) {
+    case 'kinetic':
+      return svgWrap(`<polygon points="16,3 29,16 16,29 3,16" fill="${c}" ${o}/>`);
+    case 'front':
+      return svgWrap(`<polygon points="16,3 27,9.5 27,22.5 16,29 5,22.5 5,9.5" fill="${c}" ${o}/>`);
+    case 'military':
+      return svgWrap(`<rect x="5" y="5" width="22" height="22" rx="2" fill="${c}" ${o}/>`);
+    case 'civilian':
+      return svgWrap(`<polygon points="16,4 29,27 3,27" fill="${c}" ${o}/>`);
+    case 'infrastructure':
+      return svgWrap(`<polygon points="16,3 28.5,12 24,27 8,27 3.5,12" fill="${c}" ${o}/>`);
+    case 'political':
+      return svgWrap(`<circle cx="16" cy="16" r="12" fill="${c}" ${o}/><circle cx="16" cy="16" r="4.5" fill="white"/>`);
+    default:
+      return svgWrap(`<circle cx="16" cy="16" r="11" fill="${c}" ${o}/>`);
   }
 }
 

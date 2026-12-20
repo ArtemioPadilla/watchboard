@@ -484,12 +484,23 @@
 }
 
 .utl-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.45rem;
+  font-size: 0.58rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  opacity: 0.8;
+  color: var(--text-secondary, #b8bcc8);
+}
+
+/* The colour is on the dot, the text stays readable on every theme. */
+.utl-legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
 }
 
 /* ── Persist toggle (from 2D map timeline) ── */
