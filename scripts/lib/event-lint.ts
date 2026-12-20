@@ -20,22 +20,33 @@
  *                      2+ days: the date is the feed's, not the event's
  *   figure-not-in-source a number in the title that no available source text
  *                      contains (only where a source text is available)
- *   unverified-high-impact a breaking or deadly event without a tier ≤ 2
- *                      source or two independent ones, not marked
- *                      `status: "unverified"` (E4-09; the "300% tariffs" and
- *                      "Hamas military wing chief" single-source claims)
+ *   unverified-high-impact an event the one "unverified" rule
+ *                      (`verificationStatus`, src/lib/event-verification.ts)
+ *                      marks — a breaking or deadly event without a tier ≤ 2
+ *                      source or two independent ones, a partition event
+ *                      whose sources are all tier 4, a high-impact event
+ *                      whose source the agent could not read — and that is
+ *                      not marked `status: "unverified"` (E4-09; the "300%
+ *                      tariffs" and "Hamas military wing chief" claims)
  *   duplicate-happening the same fact as an event of ANOTHER tracker — ON-06
  *                      would group the two (same article within two days,
  *                      agreeing titles) — without linking it through
  *                      `happening` (ontology plan ON-07, §6.3 step 5: the
  *                      NPR 14-point proposal written five times)
  *
+ *   internal-text      a pipeline note in the reader's text: "could not be
+ *                      opened (HTTP 403)", "per a feed summary", "by this
+ *                      job", "Watchboard" (2026-12-20 audit: 178 of 435
+ *                      December files). It belongs in `confidenceReason`;
+ *                      scripts/fix-event-lint.ts moves the unambiguous ones
+ *
  * Severity: `error` where the rule is certain, `warning` where it is a
  * heuristic. Thresholds are constants below, each with its reason.
  */
 import { checkSourceTier, hostMatches, hostOf, isAggregatorHost, isOfficialHost, REFERENCE_HOSTS } from '../../src/lib/source-tiers';
-import { assessEvent } from '../../src/lib/event-verification';
+import { verificationStatus } from '../../src/lib/event-verification';
 import { typeIdFor } from '../../src/lib/ontology/event-types';
+import { findInternalTextInEvent } from './internal-text';
 
 export type RuleId =
   | 'source-tier'
@@ -48,6 +59,7 @@ export type RuleId =
   | 'unverified-high-impact'
   | 'unmapped-type'
   | 'duplicate-happening'
+  | 'internal-text'
   | 'duplicate-id'
   | 'invalid-file';
 
@@ -491,9 +503,11 @@ function ruleFigures(ev: Record<string, unknown>, ctx: LintContext): { issues: L
  * tiers are the table's, so an error: the fix is one field, or a better source.
  */
 function ruleVerification(ev: Record<string, unknown>, ctx: LintContext): LintIssue[] {
-  const r = assessEvent(ev, { breaking: ctx.breaking });
-  if (r.verified || ev.status === 'unverified') return [];
-  return [issue(ctx, 'unverified-high-impact', 'error', `${r.reason}; cite a tier ≤ 2 source or a second independent one, or set "status": "unverified"`)];
+  // The one rule (src/lib/event-verification.ts), the same mark-unverified-events.ts applies.
+  const r = verificationStatus(ev, { breaking: ctx.breaking, scope: ctx.partitioned ? 'events' : 'timeline' });
+  if (!r.status || ev.status === 'unverified') return [];
+  const fix = r.rule === 'bar' ? 'cite a tier ≤ 2 source or a second independent one, or set "status": "unverified"' : 'set "status": "unverified"';
+  return [issue(ctx, 'unverified-high-impact', 'error', `${r.reason}; ${fix}`)];
 }
 
 /**
@@ -538,6 +552,14 @@ function ruleDuplicateHappening(ev: Record<string, unknown>, ctx: LintContext): 
   ];
 }
 
+/** Pipeline notes in `title`, `detail` or `summary` (scripts/lib/internal-text.ts). */
+function ruleInternalText(ev: Record<string, unknown>, ctx: LintContext): LintIssue[] {
+  const hits = findInternalTextInEvent(ev);
+  if (!hits.length) return [];
+  const list = hits.map((h) => `${h.field}: "${h.match.slice(0, 60)}"`).join('; ');
+  return [issue(ctx, 'internal-text', 'error', `pipeline note in the reader's text (${list}); put it in confidenceReason, never in title or detail`)];
+}
+
 export interface EventLintResult {
   issues: LintIssue[];
   /** False when the title has figures but no source text was available to check them. */
@@ -557,6 +579,7 @@ export function lintEvent(ev: Record<string, unknown>, ctx: LintContext): EventL
     ...ruleVerification(ev, ctx),
     ...ruleUnmappedType(ev, ctx),
     ...ruleDuplicateHappening(ev, ctx),
+    ...ruleInternalText(ev, ctx),
     ...figures.issues,
   ];
   const dupId = prior.find((r) => r.id === ctx.self.id && r.file !== ctx.self.file);

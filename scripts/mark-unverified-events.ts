@@ -17,6 +17,13 @@
  * Timeline eras are left to the first rule only: their tier-4 sources are
  * mostly encyclopedia background for pre-tracker history.
  *
+ * Third rule (2026-12-20, round-3 audit): a high-impact event whose
+ * `confidenceReason` says the agent could not read what it cites ("could not
+ * be opened / read / resolved", "HTTP 403", "feed summary only") is marked:
+ * whether such an event carried the mark had been the agent's choice (11 of
+ * 27). All three rules are `verificationStatus()` in
+ * src/lib/event-verification.ts, which the linter and the prompts share.
+ *
  * Re-runnable: an event already marked is left alone. By default it only
  * adds the status; `--clear` also removes it from events that now meet the
  * bar (a better source was added since, or the table rates a source better:
@@ -50,7 +57,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { assessEvent, effectiveTier, type VerificationResult } from '../src/lib/event-verification';
+import { allSourcesTier4, clearableMark, verificationStatus } from '../src/lib/event-verification';
 import { appendProp, parseLocated, prop, removeProp, replaceValue, spliceOrStringify, type JsonNode, type TextEdit } from './lib/json-splice';
 import { HASHES_FILE, readHashes, serializeHashes, sha256 } from './lib/translation-run';
 
@@ -86,30 +93,10 @@ function eventPairs(text: string, scope: 'events' | 'timeline'): Array<{ ev: Rec
   return out;
 }
 
-/** Every source is tier 4 by the table (at least one source). */
-export function allSourcesTier4(ev: Record<string, unknown>): boolean {
-  const sources = Array.isArray(ev.sources) ? ev.sources.filter((s) => s && typeof s === 'object') : [];
-  return sources.length > 0 && sources.every((s) => effectiveTier(s as Record<string, unknown>) >= 4);
-}
-
-/** The agent blamed the tier of a source (the table's old rating), not the claim. */
-const TIER_CAUSE = /\btier[- ]?4\b|\bsocial[- ]?(?:media|domain|post)\b|\bbluesky\b|\baggregator\b/i;
-/** The agent doubted the claim or could not read what it cites. */
-const CLAIM_DOUBT =
-  /\b(?:unconfirmed|attributed to|assertion|the claim is|not independently|independent(?:ly)? confirm|anonymous|propaganda|den(?:y|ies|ied)|disputed|contradict\w*|claim\w* (?:comes?|is|are) from|according to (?:\w+ )?(?:state |rebel |houthi |hamas |militant )?media|feed summary|could not be (?:fetched|opened)|page could not|403)\b/i;
-
-/**
- * May `--clear` remove this event's mark? Only when it meets the bar even as
- * a breaking event, has a source better than tier 4, and no agent recorded a
- * reason of its own (see the header).
- */
-export function clearableMark(ev: Record<string, unknown>): boolean {
-  if (ev.status !== 'unverified') return false;
-  if (!assessEvent(ev, { breaking: true }).verified || allSourcesTier4(ev)) return false;
-  const reason = typeof ev.confidenceReason === 'string' ? ev.confidenceReason.trim() : '';
-  if (!reason) return true;
-  return TIER_CAUSE.test(reason) && !CLAIM_DOUBT.test(reason);
-}
+// The rule itself — the bar, every-source-tier-4, the agent's "could not be
+// read", and which marks `--clear` may remove — lives in
+// src/lib/event-verification.ts, shared with the linter and the prompts.
+export { allSourcesTier4, clearableMark } from '../src/lib/event-verification';
 
 /** Plan one file. `data` is re-parsed from `text` so the in-memory change mirrors the splice. */
 export function planMarks(
@@ -130,9 +117,9 @@ export function planMarks(
   const edits: TextEdit[] = [];
   const changes: MarkChange[] = [];
   pairs.forEach(({ ev, node }, i) => {
-    const assessed: VerificationResult = assessEvent(ev);
+    const decision = verificationStatus(ev, { scope });
     const tier4Only = scope === 'events' && allSourcesTier4(ev);
-    const r = tier4Only && assessed.verified ? { ...assessed, verified: false, reason: 'every source is tier 4' } : assessed;
+    const r = { verified: decision.status === undefined, reason: decision.reason };
     const base = { tracker: ctx.tracker, file: ctx.file, id: String(ev.id ?? '?'), title: String(ev.title ?? ''), reason: r.reason };
     if (tier4Only && ev.eventConfidence === 'verified') {
       edits.push(replaceValue(node, 'eventConfidence', 'unverified')!);

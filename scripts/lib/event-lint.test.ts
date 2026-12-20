@@ -67,7 +67,28 @@ describe('a clean event', () => {
 describe('source-tier', () => {
   it('rejects a Google News link labelled tier 2', () => {
     const ev = base({ sources: [{ name: 'Reuters (via Google News)', tier: 2, url: 'https://news.google.com/rss/articles/CBMi1' }] });
-    expect(rules(lint(ev, '2026-12-05'), 'error')).toEqual(['source-tier']);
+    // Its only source is tier 4 by the table, so the one "unverified" rule also wants the mark.
+    expect(rules(lint(ev, '2026-12-05'), 'error')).toEqual(['source-tier', 'unverified-high-impact']);
+    expect(rules(lint({ ...ev, status: 'unverified' }, '2026-12-05'), 'error')).toEqual(['source-tier']);
+  });
+});
+
+describe('internal-text (2026-12-20 audit: 178 of 435 December files)', () => {
+  it('rejects pipeline notes in the reader\'s text, not in confidenceReason', () => {
+    const note = 'The article could not be opened (HTTP 403), so the details are not confirmed.';
+    expect(rules(lint(base({ detail: `Talks resumed in Doha. ${note}` }), '2026-12-05'), 'error')).toEqual(['internal-text']);
+    expect(rules(lint(base({ detail: 'Talks resumed in Doha, per a feed summary.' }), '2026-12-05'), 'error')).toEqual(['internal-text']);
+    expect(rules(lint(base({ detail: 'Details were not confirmed by Watchboard.' }), '2026-12-05'), 'error')).toEqual(['internal-text']);
+    expect(rules(lint(base({ detail: 'Talks resumed in Doha.', confidenceReason: note }), '2026-12-05'))).toEqual([]);
+  });
+
+  it('leaves news text alone', () => {
+    for (const detail of [
+      'The dispute could not be resolved before the deadline.',
+      'Automated search flags 6,200 new asteroid candidates.',
+      'The tracker of shipping data showed 12 tankers.',
+      'The opposition candidate could not be reached for comment.',
+    ]) expect(rules(lint(base({ detail }), '2026-12-05')), detail).toEqual([]);
   });
 });
 
@@ -212,7 +233,7 @@ describe('stale-source', () => {
 
 describe('figure-not-in-source', () => {
   const url = 'https://invezz.com/news/2026/11/06/oil-prices-today-brent-weekly-slump/';
-  const ev = base({ title: 'Brent Back Above $100 After 3 Tanker Incidents', sources: [{ name: 'Invezz', tier: 2, url }] });
+  const ev = base({ title: 'Brent Back Above $100 After 3 Tanker Incidents', sources: [{ name: 'Invezz', tier: 3, url }] });
   it('warns when a title figure is absent from the available source text', () => {
     const texts = new Map<string, SourceText>([[normalizeUrl(url)!, { title: 'Brent nears $99 as weekly slump deepens', origin: 'triage-log' }]]);
     expect(lint(ev, '2026-11-06', [], { texts }).map((i) => [i.rule, i.severity])).toEqual([['figure-not-in-source', 'warning']]);
