@@ -561,6 +561,9 @@ jobs:
             echo "ONTOLOGY CONTEXT: not available this run. Do not set \"happening\" on any event." > /tmp/ingest-context.txt
           fi
           bash scripts/ci/set-output-file.sh ontology /tmp/ingest-context.txt
+          # W10 living story summary (scripts/prompts/story-summary.ts): rules and the current bullets.
+          npx tsx scripts/prompts/story-summary.ts --slug "$SLUG" --out /tmp/story-summary.txt || echo "STORY SUMMARY: not available this run; do not edit coverage/summary.json." > /tmp/story-summary.txt
+          bash scripts/ci/set-output-file.sh storysummary /tmp/story-summary.txt
 
       - name: Build statements context for prompt
         id: stmts
@@ -646,6 +649,8 @@ jobs:
             ${{ steps.onto.outputs.ontology }}
 
             ${{ steps.stmts.outputs.statements }}
+
+            ${{ steps.onto.outputs.storysummary }}
 
             GOAL: leave this tracker's data as current as the public record allows. A run
             that changes nothing is acceptable ONLY after the research minimum below was
@@ -1148,6 +1153,12 @@ jobs:
           done
           npx tsx scripts/ontology/statements-write.ts fold
           npx tsx scripts/ontology/statements-write.ts apply-kpis
+
+      - name: Check story summary bullets
+        # W10: committed bullets restored, new ones checked and stamped (scripts/coverage/check-bullets.ts).
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        run: npx tsx scripts/coverage/check-bullets.ts --changed --pipeline nightly
 
       - name: Validate Zod schemas
         id: validate

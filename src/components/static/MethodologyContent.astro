@@ -9,6 +9,9 @@
  * changes, change this page in the same PR.
  */
 import { PIPELINE_NUMBERS, REPO_URL, correctionIssueUrl, tierRows } from '../../lib/methodology';
+import { coverageMethodNumbers } from '../../lib/coverage/coverage-node';
+import { MATCH_RULES } from '../../lib/coverage/cluster';
+import { MIN_OUTLETS, MIN_RATED_OUTLETS } from '../../lib/coverage/perspectives';
 import { correctionsPath, disclosureLabel, methodologyLabel } from '../../lib/ai-disclosure';
 
 interface Props {
@@ -29,6 +32,7 @@ const TIER_NAME = {
 } as const;
 
 const es = locale === 'es';
+const cov = coverageMethodNumbers();
 ---
 <article class="method-page" lang={locale}>
   <p class="method-label" data-ai-label>{disclosureLabel('ai', locale)} · {methodologyLabel(locale)}</p>
@@ -257,6 +261,67 @@ const es = locale === 'es';
       </p>
     )}
     <p class="method-code-ref"><a href={`${REPO_URL}/blob/main/src/lib/event-verification.ts`}>src/lib/event-verification.ts</a></p>
+  </section>
+
+  <section id="story-coverage">
+    <h2>{es ? 'Cobertura de una historia' : 'How a story was covered'}</h2>
+    {es ? (
+      <>
+        <p>
+          Bajo un evento puede aparecer «Cómo se cubrió esta historia»: los medios que lo reportaron, cómo lo titularon y
+          desde dónde. Las fuentes que cita el evento siempre cuentan. Además, un proceso sin IA compara cada evento con los
+          titulares que vieron nuestros escaneos de noticias entre un día antes y tres después: un titular se suma solo si
+          comparte con el evento o con un titular citado al menos {MATCH_RULES.routed.common} palabras, {MATCH_RULES.routed.distinctive} de
+          ellas poco comunes, con un peso de al menos {MATCH_RULES.routed.score} (o {MATCH_RULES.unrouted.score} si el escaneo no lo asignó a ese
+          tracker). Un medio cuenta una vez por historia; los blogs en vivo y los resúmenes solo cuentan si el evento los cita;
+          varios medios con el mismo texto de agencia se agrupan. En una muestra revisada a mano de 50 vínculos, 47 eran la
+          misma historia.
+        </p>
+        <p>
+          La sede, el idioma y la propiedad de cada medio vienen de Wikidata (CC0), con correcciones manuales documentadas
+          ({cov.matched} de {cov.outlets} medios vistos identificados; {cov.withOwnership} con propiedad conocida). La
+          orientación política solo se muestra cuando Wikidata la registra con una referencia ({cov.withLean} medios hoy), siempre
+          como «según Wikidata» y relativa al país del medio; el resto queda «sin calificar». No asignamos orientaciones propias ni
+          importamos calificaciones de servicios comerciales. Con menos de {MIN_RATED_OUTLETS} medios calificados en una historia, el
+          desglose por orientación no se muestra. El desglose y el encuadre requieren al menos {MIN_OUTLETS} medios. Una «brecha
+          de cobertura» marca historias donde todos los medios con dato son de una sola región o un solo tipo de propiedad.
+        </p>
+        <p>
+          El encuadre compara las palabras de los titulares por grupo (razón de log-odds con un prior de Dirichlet): las palabras
+          resaltadas aparecen más en ese grupo; los titulares se citan textuales. El resumen en viñetas lo escriben los agentes
+          de IA al actualizar el tracker: cada viñeta cita una fuente del evento, sus cifras deben aparecer en el evento o la
+          fuente, y una corrección es una viñeta nueva que reemplaza a la anterior, que sigue visible en «Qué cambió».
+        </p>
+      </>
+    ) : (
+      <>
+        <p>
+          Under an event you may find "How this story was covered": the outlets that reported it, how they headlined it and
+          where they are based. The sources the event cites always count. A process with no AI also compares each event
+          with the headlines our news scans saw from one day before to three days after: a headline joins only when it shares
+          with the event, or with a cited headline, at least {MATCH_RULES.routed.common} words, {MATCH_RULES.routed.distinctive} of them
+          uncommon, with a weight of at least {MATCH_RULES.routed.score} ({MATCH_RULES.unrouted.score} when the scan did not route it to that
+          tracker). An outlet counts once per story; live blogs and roundups count only when the event cites them; outlets
+          running the same wire text are grouped. In a hand-checked sample of 50 links, 47 were the same story.
+        </p>
+        <p>
+          Each outlet's base, language and ownership come from Wikidata (CC0), with documented manual corrections
+          ({cov.matched} of {cov.outlets} outlets seen identified; {cov.withOwnership} with known ownership). Political lean is shown
+          only where Wikidata records it with a reference ({cov.withLean} outlets today), always as "as recorded by Wikidata" and
+          relative to the outlet's own country; every other outlet is "unrated". We assign no lean of our own and import no
+          ratings from commercial services. With fewer than {MIN_RATED_OUTLETS} rated outlets in a story, no lean breakdown is shown.
+          Breakdowns and framing need at least {MIN_OUTLETS} outlets. A "coverage gap" flags a story whose outlets with a known
+          value all come from one region or one kind of ownership.
+        </p>
+        <p>
+          Framing compares headline words per group (log-odds ratio with a Dirichlet prior): highlighted words appear more in
+          that group; headlines are quoted verbatim. The bullet summary is written by the AI agents that update the tracker:
+          each bullet cites one of the event's sources, its figures must appear in the event or that source, and a correction
+          is a new bullet that supersedes the old one, which stays visible under "What changed".
+        </p>
+      </>
+    )}
+    <p class="method-code-ref"><a href={`${REPO_URL}/blob/main/src/lib/coverage/cluster.ts`}>src/lib/coverage/</a></p>
   </section>
 
   <section id="limits">

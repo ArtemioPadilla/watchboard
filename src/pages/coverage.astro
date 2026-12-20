@@ -1,0 +1,13 @@
+---
+/** /coverage/ — stories by how widely they were covered, gaps first (W10). */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CoverageIndex from '../components/static/CoverageIndex.astro';
+---
+<BaseLayout
+  title="Story coverage — which outlets reported each story"
+  description="Which outlets reported each story of the last two weeks, where they are based, who owns them and how they headlined it — with coverage gaps flagged."
+>
+  <main id="main-content">
+    <CoverageIndex locale="en" />
+  </main>
+</BaseLayout>

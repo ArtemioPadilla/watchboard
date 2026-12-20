@@ -1,0 +1,336 @@
+---
+/**
+ * StoryCoverage — "How this story was covered" on an event page (W10).
+ * Server-rendered from buildStoryView() (src/lib/coverage/story-view.ts);
+ * the only script is the outlet filter, a small module that shows and hides
+ * the server-rendered list items (works without it: every outlet is listed).
+ *
+ * Anchored sections rather than tabs: each is reachable by link, by the
+ * heading list of a screen reader and without JavaScript.
+ */
+import type { StoryView } from '../../lib/coverage/story-view';
+import { tierClass, tierLabel } from '../../lib/tier-utils';
+import { DIMENSION_LABEL } from '../../lib/coverage/perspectives';
+import { coverageCopy } from '../../lib/coverage/copy';
+
+interface Props {
+  view: StoryView;
+  locale?: 'en' | 'es';
+  methodologyHref: string;
+}
+const { view, locale = 'en', methodologyHref } = Astro.props;
+const c = coverageCopy(locale);
+const fmt = (iso: string | null) => {
+  if (!iso) return '';
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleString(locale === 'es' ? 'es-MX' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', hour12: false }) + ' UTC';
+};
+const max = (rows: { count: number }[]) => Math.max(1, ...rows.map((r) => r.count));
+const sections = [
+  view.summary.current.length ? { id: 'coverage-summary', label: c.summary } : null,
+  { id: 'coverage-outlets', label: c.coverage },
+  view.breakdowns.length ? { id: 'coverage-breakdown', label: c.breakdown } : null,
+  view.framing.length ? { id: 'coverage-framing', label: c.framing } : null,
+].filter((x): x is { id: string; label: string } => !!x);
+const filterDims = [
+  { key: 'region', label: DIMENSION_LABEL.region[locale], values: [...new Map(view.items.map((i) => [i.region ?? 'unknown', i.regionLabel])).entries()] },
+  { key: 'ownership', label: DIMENSION_LABEL.ownership[locale], values: [...new Map(view.items.map((i) => [i.ownership, i.ownershipLabel])).entries()] },
+  { key: 'lang', label: DIMENSION_LABEL.language[locale], values: [...new Map(view.items.map((i) => [i.lang ?? 'unknown', i.langLabel])).entries()] },
+  { key: 'tier', label: DIMENSION_LABEL.tier[locale], values: [...new Set(view.items.map((i) => i.tier))].sort().map((t) => [String(t), `${locale === 'es' ? 'Nivel' : 'Tier'} ${t}`] as [string, string]) },
+  ...(view.leanShown ? [{ key: 'lean', label: DIMENSION_LABEL.lean[locale], values: [...new Map(view.items.map((i) => [i.lean?.position ?? 'unrated', i.leanLabel])).entries()] }] : []),
+].filter((d) => d.values.length > 1);
+/** Headlines shown per framing card before a "more" disclosure. */
+const FRAME_SHOWN = 3;
+const bylineLang = (l: string | null) => (l && l !== locale ? l : undefined);
+---
+<section class="story-coverage" aria-labelledby="coverage-heading" data-testid="story-coverage">
+  <header class="sc-head">
+    <h2 class="sc-title" id="coverage-heading">{c.title}</h2>
+    <p class="sc-meta">
+      <span>{c.outlets(view.outletCount)}</span>
+      {view.firstSeen && <span>· {c.firstSeen} <time datetime={view.firstSeen}>{fmt(view.firstSeen)}</time></span>}
+      {view.updatedAt && <span>· {c.updated} <time datetime={view.updatedAt} data-reltime>{fmt(view.updatedAt)}</time></span>}
+    </p>
+    {view.gaps.map((g) => (
+      <p class="sc-gap" data-testid="coverage-gap"><span class="sc-gap-icon" aria-hidden="true">◐</span>{g.text}</p>
+    ))}
+    {sections.length > 1 && (
+      <nav class="sc-nav" aria-label={c.sectionsNav}>
+        <ul>{sections.map((s) => <li><a href={`#${s.id}`}>{s.label}</a></li>)}</ul>
+      </nav>
+    )}
+  </header>
+
+  {view.summary.current.length > 0 && (
+    <section id="coverage-summary" class="sc-block" aria-labelledby="coverage-summary-h">
+      <h3 id="coverage-summary-h" class="sc-h3">{c.summary}</h3>
+      <ul class="sc-bullets">
+        {view.summary.current.map((b) => (
+          <li id={b.id}>
+            <span>{b.text}</span>
+            <span class="sc-bullet-src">
+              {b.sources.map((u, n) => <a href={u} target="_blank" rel="noopener noreferrer">{c.sourceN(n + 1)}</a>)}
+              <time datetime={b.addedAt}>{fmt(b.addedAt)}</time>
+            </span>
+          </li>
+        ))}
+      </ul>
+      {view.summary.history.length > view.summary.current.length || view.summary.history.length > 1 ? (
+        <details class="sc-history">
+          <summary>{c.whatChanged(view.summary.history.length)}</summary>
+          <ol>
+            {view.summary.history.map((b) => (
+              <li class={b.supersededBy ? 'sc-superseded' : ''}>
+                <time datetime={b.addedAt}>{fmt(b.addedAt)}</time>
+                {b.supersededBy ? <del>{b.text}</del> : <span>{b.text}</span>}
+                {b.supersededBy && <a class="sc-corrected" href={`#${b.supersededBy}`}>{c.correctedBy}</a>}
+              </li>
+            ))}
+          </ol>
+        </details>
+      ) : null}
+    </section>
+  )}
+
+  <section id="coverage-outlets" class="sc-block" aria-labelledby="coverage-outlets-h">
+    <h3 id="coverage-outlets-h" class="sc-h3">{c.coverage}</h3>
+    {filterDims.length > 0 && (
+      <form class="sc-filters" data-coverage-filters hidden aria-label={c.filtersLabel}>
+        {filterDims.map((d) => (
+          <label>
+            <span>{d.label}</span>
+            <select name={d.key}>
+              <option value="">{c.all}</option>
+              {d.values.map(([v, l]) => <option value={v}>{l}</option>)}
+            </select>
+          </label>
+        ))}
+        <label>
+          <span>{c.sort}</span>
+          <select name="sort">
+            <option value="asc">{c.oldestFirst}</option>
+            <option value="desc">{c.newestFirst}</option>
+          </select>
+        </label>
+        <output class="sc-count" aria-live="polite" data-coverage-count data-template={c.showingTemplate}></output>
+      </form>
+    )}
+    <ul class="sc-list" data-coverage-list>
+      {view.items.map((i, n) => (
+        <li
+          class="sc-item"
+          data-region={i.region ?? 'unknown'}
+          data-ownership={i.ownership}
+          data-lang={i.lang ?? 'unknown'}
+          data-tier={String(i.tier)}
+          data-lean={i.lean?.position ?? 'unrated'}
+          data-order={String(n)}
+        >
+          <div class="sc-item-head">
+            <span class={`tier-badge ${tierClass(i.tier)}`} title={tierLabel(i.tier)}>T{i.tier}</span>
+            {i.url ? <a class="sc-outlet" href={i.url} target="_blank" rel="noopener noreferrer">{i.name}</a> : <span class="sc-outlet">{i.name}</span>}
+            {i.match === 'cited' && <span class="sc-cited">{c.cited}</span>}
+          </div>
+          {i.headline && <p class="sc-headline" lang={bylineLang(i.lang)}>“{i.headline}”</p>}
+          <p class="sc-item-meta">
+            <span>{i.regionLabel}</span>
+            <span>{i.ownershipLabel}</span>
+            {i.lang && <span>{i.langLabel}</span>}
+            {i.lean && <span title={`${i.lean.label} — ${i.lean.source}`}>{c.leanRecorded(i.leanLabel)}</span>}
+            {(i.firstSeen ?? i.publishedAt) && <time datetime={(i.firstSeen ?? i.publishedAt)!}>{fmt(i.firstSeen ?? i.publishedAt)}</time>}
+            {i.via && <span>{c.via(i.via)}</span>}
+          </p>
+        </li>
+      ))}
+    </ul>
+    {view.syndicated.length > 0 && view.syndicated.map((names) => <p class="sc-note">{c.syndicated(names)}</p>)}
+  </section>
+
+  {view.breakdowns.length > 0 && (
+    <section id="coverage-breakdown" class="sc-block" aria-labelledby="coverage-breakdown-h">
+      <h3 id="coverage-breakdown-h" class="sc-h3">{c.breakdown}</h3>
+      <div class="sc-charts">
+        {view.breakdowns.map((b) => (
+          <figure class="sc-chart" data-dim={b.dim}>
+            <figcaption>{b.title}</figcaption>
+            <ul class="sc-bars">
+              {b.rows.map((r) => (
+                <li title={r.outlets.join(', ')}>
+                  <span class="sc-bar-label">{r.label}</span>
+                  <span class="sc-bar-track" aria-hidden="true"><span class={`sc-bar-fill ${b.dim === 'tier' ? `sc-fill-${r.group}` : ''} ${r.group === 'unknown' || r.group === 'unrated' ? 'sc-fill-unknown' : ''}`} style={`width:${Math.round((r.count / max(b.rows)) * 100)}%`}></span></span>
+                  <span class="sc-bar-count">{r.count}<span class="sr-only"> {c.outletsWord(r.count)}</span></span>
+                </li>
+              ))}
+            </ul>
+          </figure>
+        ))}
+        {!view.leanShown && (
+          <figure class="sc-chart sc-chart-empty" data-dim="lean">
+            <figcaption>{DIMENSION_LABEL.lean[locale]}</figcaption>
+            <p>{c.notEnoughRated(view.rated, view.outletCount)} <a href={methodologyHref}>{c.howWeRate}</a></p>
+          </figure>
+        )}
+      </div>
+    </section>
+  )}
+
+  {view.framing.length > 0 && (
+    <section id="coverage-framing" class="sc-block" aria-labelledby="coverage-framing-h">
+      <h3 id="coverage-framing-h" class="sc-h3">{c.framing}</h3>
+      <p class="sc-note">{c.framingIntro}</p>
+      {view.framing.map((f, fi) => (
+        <details class="sc-frame" open={fi === 0}>
+          <summary class="sc-h4">{c.by(f.title)}</summary>
+          <div class="sc-frame-grid">
+            {f.groups.map((g) => (
+              <article class="sc-frame-card" aria-label={`${g.label}: ${c.headlinesN(g.headlines.length)}`}>
+                <h4 class="sc-frame-title">{g.label} <span class="sc-frame-n">({g.headlines.length})</span></h4>
+                {g.words.length > 0 && (
+                  <p class="sc-words"><span>{c.wordsMore}</span> {g.words.map((w) => <span class="sc-word">{w.word} <span class="sc-word-n">{c.wordCounts(w.count, w.groupDocs, w.restCount, w.restDocs)}</span></span>)}</p>
+                )}
+                <ul>
+                  {g.headlines.slice(0, FRAME_SHOWN).map((h) => (
+                    <li>
+                      <q>{h.headline}</q>
+                      <span class="sc-frame-by">— {h.url ? <a href={h.url} target="_blank" rel="noopener noreferrer">{h.outlet}</a> : h.outlet}{h.at && <>, <time datetime={h.at}>{fmt(h.at)}</time></>}</span>
+                    </li>
+                  ))}
+                </ul>
+                {g.headlines.length > FRAME_SHOWN && (
+                  <details class="sc-more">
+                    <summary>{c.moreHeadlines(g.headlines.length - FRAME_SHOWN)}</summary>
+                    <ul>
+                      {g.headlines.slice(FRAME_SHOWN).map((h) => (
+                        <li>
+                          <q>{h.headline}</q>
+                          <span class="sc-frame-by">— {h.url ? <a href={h.url} target="_blank" rel="noopener noreferrer">{h.outlet}</a> : h.outlet}{h.at && <>, <time datetime={h.at}>{fmt(h.at)}</time></>}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+              </article>
+            ))}
+          </div>
+        </details>
+      ))}
+    </section>
+  )}
+  <p class="sc-foot"><a href={methodologyHref}>{c.methodology}</a></p>
+</section>
+
+<script>
+  // Filters for the outlet list: show/hide the server-rendered items. Also
+  // turns the "updated" timestamp into a relative time once on load.
+  const rtf = (lang: string) => new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
+  function rel(iso: string, lang: string): string {
+    const s = (Date.parse(iso) - Date.now()) / 1000;
+    const units: [Intl.RelativeTimeFormatUnit, number][] = [['day', 86400], ['hour', 3600], ['minute', 60]];
+    for (const [u, n] of units) if (Math.abs(s) >= n || u === 'minute') return rtf(lang).format(Math.round(s / n), u);
+    return '';
+  }
+  for (const root of document.querySelectorAll<HTMLElement>('[data-testid="story-coverage"]')) {
+    const lang = document.documentElement.lang || 'en';
+    for (const t of root.querySelectorAll<HTMLTimeElement>('time[data-reltime]')) {
+      const iso = t.dateTime;
+      if (iso && !Number.isNaN(Date.parse(iso))) { t.title = t.textContent ?? ''; t.textContent = rel(iso, lang); }
+    }
+    const form = root.querySelector<HTMLFormElement>('[data-coverage-filters]');
+    const list = root.querySelector<HTMLUListElement>('[data-coverage-list]');
+    const out = root.querySelector<HTMLOutputElement>('[data-coverage-count]');
+    if (!form || !list) continue;
+    form.hidden = false;
+    const items = [...list.querySelectorAll<HTMLLIElement>('li.sc-item')];
+    const apply = () => {
+      const data = new FormData(form);
+      let shown = 0;
+      for (const li of items) {
+        const ok = ['region', 'ownership', 'lang', 'tier', 'lean'].every((k) => {
+          const v = String(data.get(k) ?? '');
+          return !v || li.dataset[k] === v;
+        });
+        li.hidden = !ok;
+        if (ok) shown++;
+      }
+      const desc = data.get('sort') === 'desc';
+      const sorted = [...items].sort((a, b) => (Number(a.dataset.order) - Number(b.dataset.order)) * (desc ? -1 : 1));
+      for (const li of sorted) list.appendChild(li);
+      if (out) out.textContent = (out.dataset.template ?? '{n} / {total}').replace('{n}', String(shown)).replace('{total}', String(items.length));
+    };
+    form.addEventListener('change', apply);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    apply();
+  }
+</script>
+
+<style>
+  .story-coverage { margin: 2rem 0; border-top: 1px solid var(--border); padding-top: 1.25rem; }
+  .sc-title { font-family: 'DM Sans', sans-serif; font-size: 1.1rem; margin: 0 0 0.35rem; color: var(--text-primary); }
+  .sc-meta { display: flex; flex-wrap: wrap; gap: 0.35rem; font-size: 0.8rem; color: var(--text-secondary); margin: 0 0 0.75rem; }
+  .sc-gap { display: flex; gap: 0.5rem; align-items: baseline; margin: 0 0 0.75rem; padding: 0.55rem 0.75rem; border: 1px solid var(--accent-amber); border-radius: 6px; background: var(--accent-amber-dim); color: var(--text-primary); font-size: 0.85rem; }
+  .sc-gap-icon { color: var(--accent-amber); }
+  .sc-nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0 0 1rem; }
+  .sc-nav a { display: inline-block; min-height: 24px; padding: 0.3rem 0.7rem; border: 1px solid var(--border-light); border-radius: 999px; color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; }
+  .sc-nav a:hover, .sc-nav a:focus-visible { color: var(--text-primary); border-color: var(--accent-blue); }
+  .sc-block { margin: 1.25rem 0; scroll-margin-top: 4rem; }
+  .sc-h3 { font-family: 'DM Sans', sans-serif; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin: 0 0 0.6rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+  .sc-h4 { font-size: 0.85rem; color: var(--text-secondary); margin: 1rem 0 0.5rem; cursor: pointer; min-height: 24px; }
+  .sc-frame-title { margin: 0 0 0.4rem; font-size: 0.85rem; color: var(--text-primary); }
+  .sc-more summary { cursor: pointer; font-size: 0.75rem; color: var(--accent-blue); margin-top: 0.4rem; min-height: 24px; }
+  .sc-more ul { margin-top: 0.4rem; }
+  .sc-bullets { margin: 0; padding-left: 1.1rem; color: var(--text-primary); }
+  .sc-bullets li { margin: 0 0 0.5rem; line-height: 1.5; }
+  .sc-bullet-src { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; margin-left: 0.4rem; font-size: 0.75rem; color: var(--text-muted); }
+  .sc-bullet-src a { color: var(--accent-blue); }
+  .sc-history { margin-top: 0.5rem; font-size: 0.82rem; color: var(--text-secondary); }
+  .sc-history summary { cursor: pointer; min-height: 24px; }
+  .sc-history ol { padding-left: 1.1rem; }
+  .sc-history li { margin: 0.3rem 0; }
+  .sc-history time { margin-right: 0.4rem; color: var(--text-muted); }
+  .sc-corrected { margin-left: 0.4rem; color: var(--accent-blue); }
+  .sc-filters { display: flex; flex-wrap: wrap; gap: 0.6rem 0.9rem; align-items: flex-end; margin: 0 0 0.75rem; }
+  .sc-filters[hidden] { display: none; }
+  .sc-filters label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.72rem; color: var(--text-secondary); }
+  .sc-filters select { min-height: 32px; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-light); border-radius: 4px; padding: 0.2rem 0.4rem; font-size: 0.82rem; max-width: 14rem; }
+  .sc-filters select:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
+  .sc-count { font-size: 0.78rem; color: var(--text-secondary); padding-bottom: 0.35rem; }
+  .sc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .sc-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.75rem; }
+  .sc-item[hidden] { display: none; }
+  .sc-item-head { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .sc-outlet { font-weight: 600; color: var(--text-primary); }
+  a.sc-outlet:hover, a.sc-outlet:focus-visible { color: var(--accent-blue); }
+  .sc-cited { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-green); border: 1px solid currentColor; border-radius: 3px; padding: 0 0.3rem; }
+  .sc-headline { margin: 0.35rem 0 0.25rem; color: var(--text-primary); line-height: 1.45; }
+  .sc-item-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin: 0; font-size: 0.75rem; color: var(--text-secondary); }
+  .sc-note { font-size: 0.8rem; color: var(--text-secondary); margin: 0.6rem 0; }
+  .sc-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem 1.5rem; }
+  .sc-chart { margin: 0; }
+  .sc-chart figcaption { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.4rem; }
+  .sc-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+  .sc-bars li { display: grid; grid-template-columns: minmax(6.5rem, 40%) minmax(0, 1fr) auto; gap: 0.5rem; align-items: center; font-size: 0.78rem; color: var(--text-primary); padding-right: 0.25rem; }
+  .sc-bar-track { height: 0.6rem; background: var(--bg-secondary); border-radius: 2px; overflow: hidden; }
+  .sc-bar-fill { display: block; height: 100%; background: var(--accent-blue); border-radius: 2px; }
+  .sc-fill-tier-1 { background: var(--tier-1); }
+  .sc-fill-tier-2 { background: var(--tier-2); }
+  .sc-fill-tier-3 { background: var(--tier-3); }
+  .sc-fill-tier-4, .sc-fill-unknown { background: var(--tier-4); }
+  .sc-bar-count { min-width: 1.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .sc-chart-empty p { font-size: 0.8rem; color: var(--text-secondary); margin: 0; }
+  .sc-chart-empty a, .sc-foot a { color: var(--accent-blue); }
+  .sc-frame-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; }
+  .sc-frame-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 0.7rem 0.8rem; }
+  .sc-frame-n { color: var(--text-muted); font-weight: 400; }
+  .sc-words { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; font-size: 0.75rem; color: var(--text-secondary); margin: 0 0 0.5rem; }
+  .sc-word-n { color: var(--text-secondary); font-size: 0.68rem; }
+  .sc-word { padding: 0.05rem 0.4rem; border-radius: 3px; background: var(--accent-purple-dim); color: var(--text-primary); }
+  .sc-frame-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+  .sc-frame-card li { font-size: 0.82rem; line-height: 1.45; color: var(--text-primary); }
+  .sc-frame-by { display: block; font-size: 0.72rem; color: var(--text-secondary); }
+  .sc-frame-by a { color: var(--text-secondary); text-decoration: underline; }
+  .sc-foot { font-size: 0.75rem; margin: 0.5rem 0 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  @media (max-width: 600px) {
+    .sc-filters select { max-width: 100%; }
+  }
+</style>

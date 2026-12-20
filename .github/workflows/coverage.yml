@@ -1,0 +1,85 @@
+name: Story coverage
+
+# W10: links each tracker event of the last three weeks to the headlines
+# that covered the same story and writes ontology/coverage/YYYY-MM.json
+# (scripts/coverage/build-coverage.ts, rules in src/lib/coverage/cluster.ts).
+# No model, no quota, no network beyond git.
+#
+# Why its own workflow: the headlines live in the triage logs on
+# state/light-scan, which the light scan cannot write to main (ADR-0005);
+# the heavy scan's act jobs push in a matrix that already races; the nightly
+# runs once a day. This job is the files' only writer, reads the state branch
+# read-only and commits with push-state.sh. Every 3 h at :53 — the event
+# pages pick the files up at the next deploy (nightly, heavy-scan deploys and
+# the 19:30 UTC safety net; a GITHUB_TOKEN push starts no workflow).
+on:
+  schedule:
+    - cron: '53 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coverage
+  cancel-in-progress: false
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Read-only: this job never pushes scan state.
+      - name: Pull the triage logs
+        run: npx tsx scripts/ci/state-branch.ts pull light-scan
+
+      - name: Build story coverage
+        run: npx tsx scripts/coverage/build-coverage.ts --require-logs
+
+      - name: Check what changed
+        id: changes
+        run: |
+          git status --porcelain=v1 -uall -- ontology/coverage > "$RUNNER_TEMP/status.txt"
+          stray=$(git status --porcelain=v1 -uall | cut -c4- | grep -vE '^(ontology/coverage/|public/_hourly/)' || true)
+          if [ -n "$stray" ]; then
+            echo "::error::the coverage job changed files outside ontology/coverage/:"
+            echo "$stray"
+            exit 1
+          fi
+          if [ -s "$RUNNER_TEMP/status.txt" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Commit and push
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # push-state.sh alerts the PRIVATE ops chat on a final push failure;
+          # TELEGRAM_CHANNEL_ID is passed only so it can refuse the public one.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PUSH_STATE_HINT: "Story coverage did not reach main; the next run (every 3 h) recomputes it."
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A ontology/coverage
+          if git diff --cached --quiet; then
+            echo "::error::the changed coverage files were not staged"
+            exit 1
+          fi
+          git commit -m "chore(coverage): story coverage $(date -u +%Y-%m-%dT%H:%MZ)"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+          bash scripts/ci/push-state.sh coverage 5
