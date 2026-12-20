@@ -13,7 +13,7 @@
  *
  *   - Tier 1 is reserved for an allowlist of official / primary domains
  *     (governments, militaries, courts, central banks, UN and other
- *     intergovernmental bodies). Any other domain can be tier 2 at best.
+ *     intergovernmental bodies). No other domain can be tier 1.
  *   - Aggregators (Google News, Yahoo, MSN, AllAfrica...) are fixed at tier 4:
  *     they are where a story was found, not who reported it.
  *   - Social platforms and wikis are tier 4. One exception: a Bluesky post
@@ -595,7 +595,7 @@ export function renderTierTableForPrompt(): string {
   const officialExamples = ['*.gov', '*.mil', '*.int', 'gov.uk / gob.mx / gouv.fr / go.jp style domains', 'un.org', 'who.int', 'iaea.org', 'kremlin.ru', 'idf.il'];
   const lines = [
     'SOURCE TIER TABLE (fixed; the checks reject anything else):',
-    `- Tier 1 — ${TIER_SCALE[1]} Only these domains qualify: ${officialExamples.join(', ')} and the other allowlisted official domains. Every other domain is tier 2 at best.`,
+    `- Tier 1 — ${TIER_SCALE[1]} Only these domains qualify: ${officialExamples.join(', ')} and the other allowlisted official domains. No other domain is tier 1.`,
     `- Tier 2 — ${TIER_SCALE[2]} Only the listed outlets are tier 2: ${MAJOR_OUTLETS.map((o) => o.hosts[0]).join(', ')}.`,
     `- Tier 3 — ${TIER_SCALE[3]} Any news site or domain NOT listed above is also tier 3 at best, however well known it seems.`,
     `- Tier 4 — ${TIER_SCALE[4]}`,

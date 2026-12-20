@@ -224,12 +224,12 @@ const es = locale === 'es';
     </div>
     {es ? (
       <p>
-        Los dominios que no están en la tabla son tier 2 como mucho. La tabla completa está en
+        Solo los medios que la tabla lista son tier 2; cualquier otro dominio es tier 3 como mucho. La tabla completa está en
         {' '}<a href={`${REPO_URL}/blob/main/src/lib/source-tiers.ts`}>src/lib/source-tiers.ts</a>.
       </p>
     ) : (
       <p>
-        Domains the table does not list are tier 2 at best. The full table is in
+        Only the outlets the table lists are tier 2; any other domain is tier 3 at best. The full table is in
         {' '}<a href={`${REPO_URL}/blob/main/src/lib/source-tiers.ts`}>src/lib/source-tiers.ts</a>.
       </p>
     )}
@@ -241,7 +241,8 @@ const es = locale === 'es';
       <p>
         Un evento de alto impacto —marcado como de última hora, o cuyo título informa de muertes— necesita una fuente
         de tier 1 o 2, o dos medios independientes de tier 3 o mejor (con tiers de la tabla, no los declarados). Si no
-        los tiene, se publica igual pero con la marca <strong>Sin verificar</strong>. No quiere decir que sea falso:
+        los tiene, o si no se pudo leer la fuente que cita, se publica igual pero con la marca <strong>Sin verificar</strong>,
+        igual que cualquier evento cuyas fuentes son todas de tier 4. No quiere decir que sea falso:
         quiere decir que, cuando se publicó, ninguna fuente sólida lo respaldaba. La marca se quita cuando el evento
         alcanza el umbral. Las alertas del escaneo ligero son siempre sin verificar.
       </p>
@@ -249,7 +250,8 @@ const es = locale === 'es';
       <p>
         A high-impact event — flagged as breaking, or whose title reports deaths — needs one tier 1 or 2 source, or two
         independent outlets of tier 3 or better (using the table's tiers, not the declared ones). Without that it is still
-        published, but marked <strong>Unverified</strong>. That does not mean it is false: it means no strong source backed
+        published, but marked <strong>Unverified</strong>; so is one whose cited source could not be read, and any event whose
+        sources are all tier 4. That does not mean it is false: it means no strong source backed
         it when it was published. The mark is removed once the event meets the bar. Light-scan alerts are always
         unverified.
       </p>
