@@ -52,7 +52,7 @@ describe('hourly-scan.yml token permissions (N5)', () => {
       }
     }
     expect(wf.jobs.guard.permissions).toEqual({ contents: 'read' });
-    expect(wf.jobs['notify-failure'].permissions).toEqual({ contents: 'read' });
+    expect(wf.jobs['notify-failure'].permissions).toEqual({ contents: 'read', actions: 'write' });
     expect(wf.jobs['trigger-deploy'].permissions?.contents).toBe('read');
   });
 

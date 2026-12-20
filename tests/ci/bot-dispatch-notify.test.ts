@@ -32,7 +32,8 @@ describe('telegram-notify is dispatched by its upstreams (N1)', () => {
     expect(step.run).toBe('gh workflow run telegram-notify.yml --repo "$REPO" --ref main');
     expect(step['continue-on-error']).toBeUndefined();
     expect(step.env).toMatchObject({ GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}', REPO: '${{ github.repository }}' });
-    expect(hourly.permissions.actions).toBe('write');
+    // Permissions are per job since the round-3 security fix (N5).
+    expect(job.permissions?.actions).toBe('write');
     // After the deploy decision, so a failed deploy dispatch does not hide it (if: !cancelled()).
     const names = job.steps.map((s: { name?: string }) => s.name);
     expect(names.indexOf('Dispatch the Telegram channel run')).toBeGreaterThan(names.indexOf('Trigger deploy if breaking news was published'));

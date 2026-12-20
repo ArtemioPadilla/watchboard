@@ -1666,9 +1666,11 @@ jobs:
     if: failure() || cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 3
-    # Sends one Telegram message; nothing here calls the GitHub API.
+    # Sends one Telegram message and wakes self-heal.yml (a bot-dispatched run
+    # emits no workflow_run), so it needs actions: write for that dispatch.
     permissions:
       contents: read
+      actions: write
     steps:
       - name: Telegram failure alert
         env:
