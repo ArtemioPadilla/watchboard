@@ -2,6 +2,7 @@
 import type { PolItem } from '../../lib/schemas';
 import { t, type Locale } from '../../i18n/translations';
 import { fallbackLang } from '../../lib/fallback-lang';
+import { politicalNotes } from '../../lib/ontology/statements-node';
 
 interface Props {
   political: PolItem[];
@@ -10,9 +11,11 @@ interface Props {
   locale?: Locale;
   /** The rows came from the English file on a localized page: mark them `lang="en"` (fallback-lang.ts). */
   english?: boolean;
+  /** Tracker slug: offices the dated statements (ontology/statements) decide get a sourced note. */
+  trackerSlug?: string;
 }
 
-const { political, avatarLabels, locale = 'en', english = false } = Astro.props;
+const { political, avatarLabels, locale = 'en', english = false, trackerSlug } = Astro.props;
 
 // Build affiliation label map from config or use defaults
 const defaultLabels: Record<string, string> = {
@@ -23,6 +26,8 @@ const defaultLabels: Record<string, string> = {
   other: 'World Leader',
 };
 const affiliationLabel = defaultLabels;
+// Notes are in the page locale (statements-display.ts): inside a grid marked lang="en" they carry the page's own lang.
+const notes = trackerSlug ? politicalNotes(trackerSlug, locale) : new Map();
 ---
 <section class="section fade-in" id="sec-political">
   <div class="section-header">
@@ -30,18 +35,53 @@ const affiliationLabel = defaultLabels;
     <h2 class="section-title">{t('section.politicalDiplomatic', locale)}</h2>
   </div>
   <div class="pol-grid" lang={fallbackLang(locale, english)}>
-    {political.map(p => (
-      <div class="pol-card">
-        <div class="pol-card-header">
-          <div class={`pol-avatar ${p.avatar}`}>{p.initial}</div>
-          <div>
-            <div class="pol-name">{p.name}</div>
-            <div class="pol-role">{p.role}</div>
+    {political.map(p => {
+      const note = notes.get(p.id);
+      return (
+        <div class="pol-card" data-office-status={note?.kind}>
+          <div class="pol-card-header">
+            <div class={`pol-avatar ${p.avatar}`}>{p.initial}</div>
+            <div>
+              <div class="pol-name">{p.name}</div>
+              <div class="pol-role">{p.role}</div>
+              {note && (
+                <div class={`pol-office pol-office--${note.kind}`} lang={fallbackLang(locale, english) ? locale : undefined}>
+                  {note.badge && <span class="pol-office-badge">{note.badge}</span>}
+                  <span>{note.text}</span>
+                  {note.source && <> · {note.sourceLabel}: <a href={note.source.url} rel="noopener nofollow" target="_blank">{note.source.name}</a></>}
+                </div>
+              )}
+            </div>
+            <span class={`pol-affiliation ${p.avatar}`}>{affiliationLabel[p.avatar] || p.avatar}</span>
           </div>
-          <span class={`pol-affiliation ${p.avatar}`}>{affiliationLabel[p.avatar] || p.avatar}</span>
+          <div class="pol-quote">{p.quote}</div>
         </div>
-        <div class="pol-quote">{p.quote}</div>
-      </div>
-    ))}
+      );
+    })}
   </div>
 </section>
+
+<style>
+  .pol-office {
+    margin-top: 0.3rem;
+    font-size: 0.68rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
+  }
+  .pol-office a {
+    color: inherit;
+    text-decoration: underline;
+  }
+  .pol-office-badge {
+    display: inline-block;
+    margin-right: 0.35rem;
+    padding: 0 0.3rem;
+    border: 1px solid var(--accent-amber);
+    border-radius: 3px;
+    color: var(--accent-amber);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+</style>

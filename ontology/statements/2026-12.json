@@ -1,0 +1,1331 @@
+{
+  "version": 1,
+  "statements": [
+    {
+      "id": "st-0b488f72f6cb",
+      "subject": "Q53536",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 3.5,
+        "upper": 3.75,
+        "unit": "percent"
+      },
+      "validFrom": "2026-07-29",
+      "sources": [
+        {
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
+          "name": "Federal Reserve — FOMC Statement, July 29, 2026",
+          "tier": 1,
+          "tracker": "global-recession-risk",
+          "eventId": "fomc-holds-rates-hawkish-dissent-july29-2026"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/07/29/fed-meeting-today-live-updates.html",
+          "name": "CNBC — Fed Meeting Recap: July 2026",
+          "tier": 2,
+          "tracker": "global-recession-risk",
+          "eventId": "fomc-holds-rates-hawkish-dissent-july29-2026"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/07/28/warsh-fed-rate-decision-trump-powell-analysis.html",
+          "name": "CNBC — Warsh Has Three Reasons to Hold Off on a Hike",
+          "tier": 2,
+          "tracker": "global-recession-risk",
+          "eventId": "fomc-holds-rates-hawkish-dissent-july29-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-0d2fc2625e13",
+      "subject": "local:banxico",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 6.5,
+        "unit": "percent"
+      },
+      "validFrom": "2026-05-07",
+      "sources": [
+        {
+          "url": "https://www.bloomberg.com/news/articles/2026-05-07/banxico-to-cut-interest-rate-to-6-5",
+          "name": "Bloomberg",
+          "tier": 2,
+          "tracker": "mexico",
+          "eventId": "banxico-rate-cut-6p5-may7-2026"
+        },
+        {
+          "url": "https://mexiconewsdaily.com/news/central-bank-cuts-interest-rate-7/",
+          "name": "Mexico News Daily",
+          "tier": 2,
+          "tracker": "mexico",
+          "eventId": "banxico-rate-cut-6p5-may7-2026"
+        },
+        {
+          "url": "https://www.riotimesonline.com/mexico-investment-contraction-banxico-cut-may-2026/",
+          "name": "Rio Times",
+          "tier": 3,
+          "tracker": "mexico",
+          "eventId": "banxico-rate-cut-6p5-may7-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-11ba13001baf",
+      "subject": "local:banxico",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 6.25,
+        "unit": "percent"
+      },
+      "validFrom": "2026-11-05",
+      "sources": [
+        {
+          "url": "https://mexiconewsdaily.com/business/bucking-expectations-banxico-lowers-interest-rate-despite-some-inflation-concerns/",
+          "name": "Mexico News Daily",
+          "tier": 2,
+          "tracker": "sheinbaum-presidency",
+          "eventId": "banxico-surprise-cut-6-25-nov5-2026"
+        },
+        {
+          "url": "https://www.poresto.com/mexico/2026/11/5/banxico-sorprende-baja-tasa-interes-mexico-preve-mantenerla-periodo-prolongado.amp.html",
+          "name": "Por Esto",
+          "tier": 2,
+          "tracker": "sheinbaum-presidency",
+          "eventId": "banxico-surprise-cut-6-25-nov5-2026"
+        },
+        {
+          "url": "https://www.nmas.com.mx/economia/banxico-reduce-tasa-de-interes-la-coloca-en-625/",
+          "name": "N+",
+          "tier": 2,
+          "tracker": "sheinbaum-presidency",
+          "eventId": "banxico-surprise-cut-6-25-nov5-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-1253088b7ca9",
+      "subject": "local:bank-of-israel",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 3.75,
+        "unit": "percent"
+      },
+      "validFrom": "2026-05-25",
+      "sources": [
+        {
+          "url": "https://www.bloomberg.com/news/articles/2026-05-25/israel-set-to-cut-rates-as-efforts-to-end-to-iran-war-advance",
+          "name": "Bloomberg",
+          "tier": 2,
+          "tracker": "iran-conflict",
+          "eventId": "bank-of-israel-rate-cut-shekel-deal-day87"
+        },
+        {
+          "url": "https://www.timesofisrael.com/liveblog-may-25-2026/",
+          "name": "Times of Israel",
+          "tier": 2,
+          "tracker": "iran-conflict",
+          "eventId": "bank-of-israel-rate-cut-shekel-deal-day87"
+        },
+        {
+          "url": "https://www.jpost.com/israel-news/article-897257",
+          "name": "Jerusalem Post",
+          "tier": 2,
+          "tracker": "iran-conflict",
+          "eventId": "bank-of-israel-rate-cut-shekel-deal-day87"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-1977ff3a9dcf",
+      "subject": "Q8901",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 2,
+        "unit": "percent"
+      },
+      "validFrom": "2026-04-30",
+      "sources": [
+        {
+          "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260430~81b7179e6f.en.html",
+          "name": "ECB — Monetary Policy Decision, April 30, 2026",
+          "tier": 1,
+          "tracker": "global-recession-risk",
+          "eventId": "ecb-holds-200pct-apr30-2026-eurozone-cpi-flash-3pct"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/04/30/european-central-bank-april-2026-rate-decision-inflation-stagflation-risk-iran-war.html",
+          "name": "CNBC — European Central Bank holds rates steady as Iran war stokes eurozone inflation above 3%",
+          "tier": 2,
+          "tracker": "global-recession-risk",
+          "eventId": "ecb-holds-200pct-apr30-2026-eurozone-cpi-flash-3pct"
+        },
+        {
+          "url": "https://www.reuters.com/markets/europe/ecb-holds-interest-rates-steady-april-2026-iran-war-inflation/",
+          "name": "Reuters — ECB holds rates, eyes Iran war energy shock as inflation rebounds to 3%",
+          "tier": 2,
+          "tracker": "global-recession-risk",
+          "eventId": "ecb-holds-200pct-apr30-2026-eurozone-cpi-flash-3pct"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-26617dbefbc0",
+      "subject": "Q53536",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 3.75,
+        "upper": 4,
+        "unit": "percent"
+      },
+      "validFrom": "2026-09-16",
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/economy/2026/9/16/us-fed-raises-interest-rates-as-inflation-weighs-on-economy",
+          "name": "Al Jazeera",
+          "tier": 2,
+          "tracker": "trump-presidencies",
+          "eventId": "fed-raises-rates-375-400-first-hike-3yrs-sep16-2026"
+        },
+        {
+          "url": "https://www.npr.org/2026/09/16/nx-s1-5968724/federal-reserve-interest-rates-inflation-economy",
+          "name": "NPR",
+          "tier": 2,
+          "tracker": "trump-presidencies",
+          "eventId": "fed-raises-rates-375-400-first-hike-3yrs-sep16-2026"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/09/16/fed-rate-decision-september-2026.html",
+          "name": "CNBC",
+          "tier": 2,
+          "tracker": "trump-presidencies",
+          "eventId": "fed-raises-rates-375-400-first-hike-3yrs-sep16-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-3f4130931018",
+      "subject": "Q28",
+      "property": "headOfGovernment",
+      "value": {
+        "type": "item",
+        "id": "Q124488292",
+        "label": "Péter Magyar"
+      },
+      "validFrom": "2026-05-09",
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/5/9/peter-magyar-sworn-in-as-hungarys-pm-ending-orbans-16-years-in-power",
+          "name": "Al Jazeera — Peter Magyar sworn in as Hungary's PM",
+          "tier": 2,
+          "tracker": "european-union",
+          "eventId": "hungary-peter-magyar-pm-sworn-in-2026-05-09"
+        },
+        {
+          "url": "https://www.euronews.com/my-europe/2026/05/09/peter-magyar-sworn-in-as-hungarys-new-prime-minister-after-landslide-april-election-victor",
+          "name": "Euronews — Peter Magyar sworn in as Hungary's new Prime Minister",
+          "tier": 2,
+          "tracker": "european-union",
+          "eventId": "hungary-peter-magyar-pm-sworn-in-2026-05-09"
+        },
+        {
+          "url": "https://www.upi.com/Top_News/US/2026/05/09/hungary-peter-magyar-sworn-prime-minister/3241778347969/",
+          "name": "UPI — Hungary Peter Magyar sworn Prime Minister",
+          "tier": 2,
+          "tracker": "european-union",
+          "eventId": "hungary-peter-magyar-pm-sworn-in-2026-05-09"
+        },
+        {
+          "url": "https://www.piie.com/blogs/realtime-economics/2026/what-orbans-ouster-hungary-means-europe",
+          "name": "Peterson Institute (PIIE) — What Orbán's ouster means for Europe",
+          "tier": 3,
+          "tracker": "european-union",
+          "eventId": "hungary-peter-magyar-pm-sworn-in-2026-05-09"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-4a61a347d933",
+      "subject": "Q53536",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 3.75,
+        "upper": 4,
+        "unit": "percent"
+      },
+      "validFrom": "2026-09-16",
+      "sources": [
+        {
+          "url": "https://www.cnn.com/2026/09/16/business/live-news/federal-reserve-interest-rate-september",
+          "name": "CNN Business — Live Updates: Fed Raises Interest Rates for the First Time Since 2023",
+          "tier": 2,
+          "tracker": "global-recession-risk",
+          "eventId": "fed-hikes-25bp-first-since-2023-sept16-2026"
+        },
+        {
+          "url": "https://finance.yahoo.com/economy/policy/live/federal-reserve-meeting-live-updates-chairman-kevin-warsh-143452661.html",
+          "name": "Yahoo Finance — Fed Meeting Live Updates: Fed Hikes Interest Rates by 25 Basis Points for First Time in 3 Years in Unanimous Decision",
+          "tier": 4,
+          "tracker": "global-recession-risk",
+          "eventId": "fed-hikes-25bp-first-since-2023-sept16-2026"
+        },
+        {
+          "url": "https://www.cryptotimes.io/2026/09/16/fomc-live-meeting-rate-decision-time-schedule-kevin-warsh-announcement/",
+          "name": "CryptoTimes — FOMC Live: Federal Reserve Raised Interest Rates by 25 Basis Points",
+          "tier": 3,
+          "tracker": "global-recession-risk",
+          "eventId": "fed-hikes-25bp-first-since-2023-sept16-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-506f0e206044",
+      "subject": "Q739",
+      "property": "headOfState",
+      "value": {
+        "type": "item",
+        "id": "Q137204778",
+        "label": "Abelardo de la Espriella"
+      },
+      "validFrom": "2026-08-07",
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/8/8/de-la-espriella-sworn-in-as-colombia-leader-vows-crackdown-on-armed-groups",
+          "name": "Al Jazeera — De la Espriella sworn in as Colombia leader, vows crackdown on armed groups",
+          "tier": 2,
+          "tracker": "peace-processes",
+          "eventId": "colombia-de-la-espriella-inaugurated-total-peace-ends"
+        },
+        {
+          "url": "https://www.upi.com/Top_News/World-News/2026/08/07/latam-colombia-Abelardo-de-la-Espriella-takes-office/4951786117046/",
+          "name": "UPI — Abelardo de la Espriella takes office",
+          "tier": 2,
+          "tracker": "peace-processes",
+          "eventId": "colombia-de-la-espriella-inaugurated-total-peace-ends"
+        },
+        {
+          "url": "https://www.foxnews.com/world/trump-ally-el-tigre-sworn-colombias-new-president-amid-continents-rightward-shift",
+          "name": "Fox News — Trump ally 'El Tigre' sworn in as Colombia's new president amid continent's rightward shift",
+          "tier": 2,
+          "tracker": "peace-processes",
+          "eventId": "colombia-de-la-espriella-inaugurated-total-peace-ends"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-50b07d92b4e3",
+      "subject": "Q53536",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 3.5,
+        "upper": 3.75,
+        "unit": "percent"
+      },
+      "validFrom": "2026-04-29",
+      "sources": [
+        {
+          "url": "https://www.cnbc.com/2026/04/29/fed-meeting-today-live-updates-warsh-powell.html",
+          "name": "CNBC — Fed meeting today live updates: Warsh/Powell",
+          "tier": 2,
+          "tracker": "global-recession-risk",
+          "eventId": "fomc-holds-powell-final-meeting-apr29-2026"
+        },
+        {
+          "url": "https://www.cbsnews.com/news/fed-rate-decision-april-2026-powell-final-meeting/",
+          "name": "CBS News — Fed rate decision April 2026: Powell's final meeting as chair",
+          "tier": 2,
+          "tracker": "global-recession-risk",
+          "eventId": "fomc-holds-powell-final-meeting-apr29-2026"
+        },
+        {
+          "url": "https://www.nbcnews.com/business/economy/powell-fed-meeting-interest-rates-rcna342520",
+          "name": "NBC News — Interest rates set to hold at Powell's final Fed meeting",
+          "tier": 2,
+          "tracker": "global-recession-risk",
+          "eventId": "fomc-holds-powell-final-meeting-apr29-2026"
+        },
+        {
+          "url": "https://www.cnn.com/2026/04/29/economy/fed-decision-powell-warsh",
+          "name": "CNN — New Fed chair, same reality: Imminent rate cuts are unlikely, even if Warsh takes the helm",
+          "tier": 2,
+          "tracker": "global-recession-risk",
+          "eventId": "fomc-holds-powell-final-meeting-apr29-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-518c546eab9d",
+      "subject": "local:banxico",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 6.5,
+        "unit": "percent"
+      },
+      "validFrom": "2026-05-07",
+      "sources": [
+        {
+          "url": "https://www.banxico.org.mx/publications-and-press/announcements-of-monetary-policy-decisions/%7BCA5BAB07-D1DB-8A20-747A-642EB163A599%7D.pdf",
+          "name": "Banco de México",
+          "tier": 1,
+          "tracker": "sheinbaum-presidency",
+          "eventId": "banxico-rate-cut-6-50pct-end-easing-cycle-may7"
+        },
+        {
+          "url": "https://www.bloomberg.com/news/articles/2026-05-07/banxico-cuts-key-rate-to-6-5-in-possible-end-to-easing-cycle",
+          "name": "Bloomberg",
+          "tier": 2,
+          "tracker": "sheinbaum-presidency",
+          "eventId": "banxico-rate-cut-6-50pct-end-easing-cycle-may7"
+        },
+        {
+          "url": "https://mexicobusiness.news/finance/news/banxico-cuts-rate-650-signals-easing-cycle-end",
+          "name": "Mexico Business News",
+          "tier": 2,
+          "tracker": "sheinbaum-presidency",
+          "eventId": "banxico-rate-cut-6-50pct-end-easing-cycle-may7"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-5a3bfc3429f0",
+      "subject": "Q8901",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 2.25,
+        "unit": "percent"
+      },
+      "validFrom": "2026-06-11",
+      "sources": [
+        {
+          "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260611~4d41bd5e83.en.html",
+          "name": "European Central Bank — Monetary policy decisions, 11 June 2026",
+          "tier": 1,
+          "tracker": "european-union",
+          "eventId": "ecb-june11-rate-hike-2026"
+        },
+        {
+          "url": "https://www.euronews.com/business/2026/06/11/ecb-raises-interest-rates-for-the-first-time-in-three-years-as-iran-war-fuels-inflation",
+          "name": "Euronews — ECB raises interest rates for the first time in three years as Iran war fuels inflation",
+          "tier": 2,
+          "tracker": "european-union",
+          "eventId": "ecb-june11-rate-hike-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-6029f95557d4",
+      "subject": "local:bank-of-japan",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 1.25,
+        "unit": "percent"
+      },
+      "validFrom": "2026-09-18",
+      "sources": [
+        {
+          "url": "https://www.nationthailand.com/news/world/40071184",
+          "name": "Nation Thailand",
+          "tier": 3,
+          "tracker": "japan",
+          "eventId": "boj-raises-rate-to-1-25-percent-2026-09-18"
+        },
+        {
+          "url": "https://www.rttnews.com/story.aspx?Id=3692179",
+          "name": "RTTNews",
+          "tier": 3,
+          "tracker": "japan",
+          "eventId": "boj-raises-rate-to-1-25-percent-2026-09-18"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-6c7530221d0f",
+      "subject": "Q53536",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 3.75,
+        "upper": 4,
+        "unit": "percent"
+      },
+      "validFrom": "2026-10-28",
+      "sources": [
+        {
+          "url": "https://finance.yahoo.com/economy/policy/live/fed-meeting-live-updates-federal-reserve-october-meeting-kevin-warsh-161129201.html",
+          "name": "Yahoo Finance",
+          "tier": 4,
+          "tracker": "global-recession-risk",
+          "eventId": "fed-holds-3-75-4-split-vote-2026-10-28"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/10/28/fed-meeting-today-live-updates.html",
+          "name": "CNBC",
+          "tier": 2,
+          "tracker": "global-recession-risk",
+          "eventId": "fed-holds-3-75-4-split-vote-2026-10-28"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-7108a5a6ae39",
+      "subject": "Q8901",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 2.5,
+        "unit": "percent"
+      },
+      "validFrom": "2026-10-29",
+      "sources": [
+        {
+          "url": "https://www.euronews.com/2026/10/29/ecb-holds-rates-at-25-as-lagarde-announces-early-exit-with-inflation-near-double-the-targe",
+          "name": "Euronews — ECB holds rates at 2.5% as Lagarde announces early exit",
+          "tier": 2,
+          "tracker": "european-union",
+          "eventId": "ecb-holds-rates-lagarde-exit-2026-10-29"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/10/29/european-central-bank-interest-rates.html",
+          "name": "CNBC — European Central Bank keeps key interest rate on hold at 2.5%",
+          "tier": 2,
+          "tracker": "european-union",
+          "eventId": "ecb-holds-rates-lagarde-exit-2026-10-29"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-777e0f94b14d",
+      "subject": "local:central-bank-of-chile",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 4.75,
+        "unit": "percent"
+      },
+      "validFrom": "2026-12-15",
+      "sources": [
+        {
+          "url": "https://www.elmostrador.cl/mercados/2026/12/15/quiroz-aplaude-alza-de-tasa-del-banco-central-y-apuesta-por-dolar-mas-barato/",
+          "name": "El Mostrador",
+          "tier": 2,
+          "tracker": "chile",
+          "eventId": "central-bank-raises-rate-2026-12-15"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-8083f02533e5",
+      "subject": "Q8901",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 2.25,
+        "unit": "percent"
+      },
+      "validFrom": "2026-06-11",
+      "sources": [
+        {
+          "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260611~4d41bd5e83.en.html",
+          "name": "European Central Bank — Monetary Policy Decisions",
+          "tier": 1,
+          "tracker": "global-recession-risk",
+          "eventId": "ecb-hikes-25bp-to-225-june11-2026"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/06/11/ecb-hikes-interest-rates.html",
+          "name": "CNBC — ECB Hikes Interest Rates",
+          "tier": 2,
+          "tracker": "global-recession-risk",
+          "eventId": "ecb-hikes-25bp-to-225-june11-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-877d33587c64",
+      "subject": "local:bank-of-england",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 4,
+        "unit": "percent"
+      },
+      "validFrom": "2026-11-05",
+      "sources": [
+        {
+          "url": "https://www.bankofengland.co.uk/monetary-policy-report/2026/November-2026",
+          "name": "Bank of England",
+          "tier": 1,
+          "tracker": "united-kingdom",
+          "eventId": "boe-raises-bank-rate-4pc-nov-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-906967330776",
+      "subject": "local:bank-of-japan",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 0.75,
+        "unit": "percent"
+      },
+      "validFrom": "2026-04-28",
+      "sources": [
+        {
+          "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260428a.pdf",
+          "name": "Bank of Japan",
+          "tier": 1,
+          "tracker": "japan",
+          "eventId": "boj-holds-rate-0-75-apr-2026"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/04/28/bank-of-japan-keeps-policy-rate-steady-cpi-iran-war-gdp.html",
+          "name": "CNBC",
+          "tier": 2,
+          "tracker": "japan",
+          "eventId": "boj-holds-rate-0-75-apr-2026"
+        },
+        {
+          "url": "https://www.japantimes.co.jp/business/2026/04/28/economy/boj-meeting-april-2026/",
+          "name": "The Japan Times",
+          "tier": 2,
+          "tracker": "japan",
+          "eventId": "boj-holds-rate-0-75-apr-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-91c4d76075d7",
+      "subject": "local:bank-of-england",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 3.75,
+        "unit": "percent"
+      },
+      "validFrom": "2026-06-17",
+      "sources": [
+        {
+          "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/june-2026",
+          "name": "Bank of England",
+          "tier": 1,
+          "tracker": "united-kingdom",
+          "eventId": "boe-holds-rate-3-75-june-2026"
+        },
+        {
+          "url": "https://www.moneysavingexpert.com/news/2026/06/base-rate-held-bank-of-england/",
+          "name": "MoneySavingExpert",
+          "tier": 2,
+          "tracker": "united-kingdom",
+          "eventId": "boe-holds-rate-3-75-june-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-96f1041585b7",
+      "subject": "Q8901",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 2.75,
+        "unit": "percent"
+      },
+      "validFrom": "2026-12-17",
+      "sources": [
+        {
+          "url": "https://aa.com.tr/en/economy/ecb-raises-interest-rates-by-25-basis-points-amid-persistent-energy-shock/4162829",
+          "name": "Anadolu Agency",
+          "tier": 2,
+          "tracker": "european-union",
+          "eventId": "ecb-raises-rates-275-december-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-9e5a756fca81",
+      "subject": "Q53536",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 3.5,
+        "upper": 3.75,
+        "unit": "percent"
+      },
+      "validFrom": "2026-06-17",
+      "sources": [
+        {
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
+          "name": "Federal Reserve — FOMC Statement, June 17 2026",
+          "tier": 1,
+          "tracker": "global-recession-risk",
+          "eventId": "fomc-warsh-first-meeting-hawkish-dot-plot-june17-2026"
+        },
+        {
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260617.htm",
+          "name": "Federal Reserve — Summary of Economic Projections, June 2026",
+          "tier": 1,
+          "tracker": "global-recession-risk",
+          "eventId": "fomc-warsh-first-meeting-hawkish-dot-plot-june17-2026"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/06/17/fed-interest-rate-decision-june-2026.html",
+          "name": "CNBC — Fed Interest Rate Decision June 2026",
+          "tier": 2,
+          "tracker": "global-recession-risk",
+          "eventId": "fomc-warsh-first-meeting-hawkish-dot-plot-june17-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-a443ec438094",
+      "subject": "local:bank-of-russia",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 14.5,
+        "unit": "percent"
+      },
+      "validFrom": "2026-04-24",
+      "sources": [
+        {
+          "url": "https://www.themoscowtimes.com/2026/04/24/russias-central-bank-cuts-key-rate-to-145-a92594",
+          "name": "Moscow Times",
+          "tier": 2,
+          "tracker": "russia",
+          "eventId": "russia-central-bank-rate-cut-apr24-2026"
+        },
+        {
+          "url": "https://www.cbr.ru/eng/press/keypr/",
+          "name": "Bank of Russia",
+          "tier": 1,
+          "tracker": "russia",
+          "eventId": "russia-central-bank-rate-cut-apr24-2026"
+        },
+        {
+          "url": "https://www.bloomberg.com/news/articles/2026-04-24/russia-cuts-key-rate-to-14-5-amid-economic-woes-iran-war-risks",
+          "name": "Bloomberg",
+          "tier": 2,
+          "tracker": "russia",
+          "eventId": "russia-central-bank-rate-cut-apr24-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-a5a2529cefa7",
+      "subject": "local:bank-of-england",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 3.75,
+        "unit": "percent"
+      },
+      "validFrom": "2026-07-30",
+      "sources": [
+        {
+          "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/july-2026",
+          "name": "Bank of England",
+          "tier": 1,
+          "tracker": "united-kingdom",
+          "eventId": "boe-holds-rate-3-75-percent-july-2026"
+        },
+        {
+          "url": "https://fortune.com/2026/07/30/bank-of-england-keeps-interest-rates-at-3-75-for-fifth-time-this-year/",
+          "name": "Fortune",
+          "tier": 2,
+          "tracker": "united-kingdom",
+          "eventId": "boe-holds-rate-3-75-percent-july-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-a9aee3a3128c",
+      "subject": "local:bank-of-japan",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 0.75,
+        "unit": "percent"
+      },
+      "validFrom": "2026-04-28",
+      "sources": [
+        {
+          "url": "https://www.cnbc.com/2026/04/28/bank-of-japan-keeps-policy-rate-steady-cpi-iran-war-gdp.html",
+          "name": "CNBC — Bank of Japan keeps policy rate steady while raising inflation forecast on Iran war worries",
+          "tier": 2,
+          "tracker": "global-recession-risk",
+          "eventId": "boj-holds-075pct-hawkish-split-apr28-2026"
+        },
+        {
+          "url": "https://www.bloomberg.com/news/articles/2026-04-28/bank-of-japan-holds-key-rate-as-middle-east-war-clouds-outlook",
+          "name": "Bloomberg — BOJ's Split Vote on Rates Marks Most Hawkish Divide of Ueda Era",
+          "tier": 2,
+          "tracker": "global-recession-risk",
+          "eventId": "boj-holds-075pct-hawkish-split-apr28-2026"
+        },
+        {
+          "url": "https://www.japantimes.co.jp/business/2026/04/28/economy/boj-meeting-april-2026/",
+          "name": "Japan Times — Three dissents at BOJ policy board suggest hawkishness ahead",
+          "tier": 2,
+          "tracker": "global-recession-risk",
+          "eventId": "boj-holds-075pct-hawkish-split-apr28-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-a9f5b57a164f",
+      "subject": "local:bank-of-england",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 3.75,
+        "unit": "percent"
+      },
+      "validFrom": "2026-04-30",
+      "sources": [
+        {
+          "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/april-2026",
+          "name": "Bank of England — Monetary Policy Summary and Minutes, April 30, 2026",
+          "tier": 1,
+          "tracker": "global-recession-risk",
+          "eventId": "boe-holds-375pct-apr30-2026-hawkish-dissenter"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/04/30/bank-of-england-april-2026-interest-rate-decision-iran-war.html",
+          "name": "CNBC — Bank of England holds rates at 3.75% as Iran war energy shock keeps UK inflation above target",
+          "tier": 2,
+          "tracker": "global-recession-risk",
+          "eventId": "boe-holds-375pct-apr30-2026-hawkish-dissenter"
+        },
+        {
+          "url": "https://www.reuters.com/markets/europe/bank-of-england-holds-rate-april-2026-iran-war-inflation/",
+          "name": "Reuters — Bank of England holds rate at 3.75%, one member calls for 4% amid Iran war inflation",
+          "tier": 2,
+          "tracker": "global-recession-risk",
+          "eventId": "boe-holds-375pct-apr30-2026-hawkish-dissenter"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-afd9621d018b",
+      "subject": "Q8901",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 2,
+        "unit": "percent"
+      },
+      "validFrom": "2026-04-30",
+      "sources": [
+        {
+          "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260430~81b7179e6f.en.html",
+          "name": "ECB — Monetary policy decisions, 30 April 2026",
+          "tier": 1,
+          "tracker": "european-union",
+          "eventId": "ecb-rates-hold-apr-2026"
+        },
+        {
+          "url": "https://www.rte.ie/news/business/2026/0430/1571082-european-central-bank-rates-decision/",
+          "name": "RTE — European Central Bank rates decision",
+          "tier": 2,
+          "tracker": "european-union",
+          "eventId": "ecb-rates-hold-apr-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-c47d57f5be3c",
+      "subject": "Q145",
+      "property": "headOfGovernment",
+      "value": {
+        "type": "item",
+        "label": "Andy Burnham"
+      },
+      "validFrom": "2026-07-20",
+      "sources": [
+        {
+          "url": "https://www.gov.uk/government/speeches/andy-burnhams-first-speech-as-prime-minister-20-july-2026",
+          "name": "GOV.UK",
+          "tier": 1,
+          "tracker": "united-kingdom",
+          "eventId": "burnham-becomes-pm-cabinet-reshuffle-2026"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/7/20/andy-burnham-pledges-end-to-political-instability-as-he-becomes-uk-pm",
+          "name": "Al Jazeera",
+          "tier": 2,
+          "tracker": "united-kingdom",
+          "eventId": "burnham-becomes-pm-cabinet-reshuffle-2026"
+        },
+        {
+          "url": "https://www.npr.org/2026/07/19/nx-s1-5895993/andy-burnham-prime-minister-keir-starmer",
+          "name": "NPR",
+          "tier": 2,
+          "tracker": "united-kingdom",
+          "eventId": "burnham-becomes-pm-cabinet-reshuffle-2026"
+        },
+        {
+          "url": "https://www.itv.com/news/2026-07-20/prime-minister-andy-burnham-cabinet-announcements",
+          "name": "ITV News",
+          "tier": 2,
+          "tracker": "united-kingdom",
+          "eventId": "burnham-becomes-pm-cabinet-reshuffle-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-c6fd438a3852",
+      "subject": "Q8901",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 2.5,
+        "unit": "percent"
+      },
+      "validFrom": "2026-09-10",
+      "sources": [
+        {
+          "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
+          "name": "European Central Bank — Monetary policy decisions, 10 September 2026",
+          "tier": 1,
+          "tracker": "european-union",
+          "eventId": "ecb-raises-rates-250-percent-mideast-inflation-2026-09-10"
+        },
+        {
+          "url": "https://www.wsls.com/business/2026/09/10/european-central-bank-raises-interest-rates-a-quarter-point-to-quell-energy-fueled-inflation/",
+          "name": "Associated Press (via WSLS) — European Central Bank raises interest rates a quarter point to quell energy-fueled inflation",
+          "tier": 2,
+          "tracker": "european-union",
+          "eventId": "ecb-raises-rates-250-percent-mideast-inflation-2026-09-10"
+        },
+        {
+          "url": "https://www.bloomberg.com/news/articles/2026-09-10/ecb-lifts-rates-for-second-time-as-iran-war-drives-inflation",
+          "name": "Bloomberg — Lagarde Calls ECB Hike 'No Brainer' as Markets Bet on More Ahead",
+          "tier": 2,
+          "tracker": "european-union",
+          "eventId": "ecb-raises-rates-250-percent-mideast-inflation-2026-09-10"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-c848a2d819ac",
+      "subject": "Q28",
+      "property": "headOfGovernment",
+      "value": {
+        "type": "item",
+        "id": "Q124488292",
+        "label": "Péter Magyar"
+      },
+      "validFrom": "2026-05-09",
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/5/9/peter-magyar-sworn-in-as-hungarys-pm-ending-orbans-16-years-in-power",
+          "name": "Al Jazeera",
+          "tier": 2,
+          "tracker": "hungary-transition",
+          "eventId": "magyar-sworn-in-prime-minister-may09"
+        },
+        {
+          "url": "https://www.euronews.com/my-europe/2026/05/09/peter-magyar-sworn-in-as-hungarys-new-prime-minister-after-landslide-april-election-victor",
+          "name": "Euronews",
+          "tier": 2,
+          "tracker": "hungary-transition",
+          "eventId": "magyar-sworn-in-prime-minister-may09"
+        },
+        {
+          "url": "https://www.cbsnews.com/news/peter-magyar-sworn-in-hungary-prime-minister-end-viktor-orban-rule/",
+          "name": "CBS News / AP",
+          "tier": 2,
+          "tracker": "hungary-transition",
+          "eventId": "magyar-sworn-in-prime-minister-may09"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-cb0e0371b7e5",
+      "subject": "Q298",
+      "property": "headOfState",
+      "value": {
+        "type": "item",
+        "id": "Q5937916",
+        "label": "José Antonio Kast"
+      },
+      "validFrom": "2026-03-11",
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/3/11/chiles-new-president-has-praised-pinochet-a-dictator-what-does-it-mean",
+          "name": "Al Jazeera",
+          "tier": 2,
+          "tracker": "chile-allende-pinochet",
+          "eventId": "kast-inaugurated-pinochet-legacy-mar2026"
+        },
+        {
+          "url": "https://resumen-english.org/2026/03/chile-will-president-kast-pardon-one-of-pinochets-executioners/",
+          "name": "Resumen English",
+          "tier": 3,
+          "tracker": "chile-allende-pinochet",
+          "eventId": "kast-inaugurated-pinochet-legacy-mar2026"
+        },
+        {
+          "url": "https://www.thenation.com/article/world/human-rights-chile-dictatorship-trump/",
+          "name": "The Nation",
+          "tier": 2,
+          "tracker": "chile-allende-pinochet",
+          "eventId": "kast-inaugurated-pinochet-legacy-mar2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-d20c6b9db797",
+      "subject": "Q801",
+      "property": "headOfGovernment",
+      "value": {
+        "type": "item",
+        "id": "Q796885",
+        "label": "Gadi Eisenkot"
+      },
+      "validFrom": "2026-12-10",
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/10/gadi-eisenkot-sworn-in-as-israels-next-prime-minister",
+          "name": "Al Jazeera",
+          "tier": 2,
+          "tracker": "israel-palestine",
+          "eventId": "eisenkot-wins-confidence-vote-sworn-in-pm-dec-10-2026"
+        },
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o",
+          "name": "BBC News",
+          "tier": 2,
+          "tracker": "israel-palestine",
+          "eventId": "eisenkot-wins-confidence-vote-sworn-in-pm-dec-10-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-d305826a4965",
+      "subject": "local:bank-of-russia",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 14,
+        "unit": "percent"
+      },
+      "validFrom": "2026-07-24",
+      "sources": [
+        {
+          "url": "https://www.themoscowtimes.com/2026/07/24/russian-central-bank-warns-of-higher-inflation-as-it-lowers-key-rate-to-14-a93329",
+          "name": "The Moscow Times",
+          "tier": 2,
+          "tracker": "russia",
+          "eventId": "bank-of-russia-rate-cut-inflation-warning-2026-07-24"
+        },
+        {
+          "url": "https://www.washingtontimes.com/news/2026/jul/24/russias-central-bank-gingerly-cuts-rates-caught-inflation-business/",
+          "name": "The Washington Times",
+          "tier": 2,
+          "tracker": "russia",
+          "eventId": "bank-of-russia-rate-cut-inflation-warning-2026-07-24"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-ddd3dff3a7a8",
+      "subject": "local:banxico",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 6.5,
+        "unit": "percent"
+      },
+      "validFrom": "2026-06-25",
+      "sources": [
+        {
+          "url": "https://mexiconewsdaily.com/news/mexicos-central-bank-holds-interest-rate-a6-50-while-inflation-continues-decline/",
+          "name": "Mexico News Daily",
+          "tier": 2,
+          "tracker": "mexico",
+          "eventId": "banxico-holds-rate-6point5-2026-06-25"
+        },
+        {
+          "url": "https://www.bloomberg.com/news/articles/2026-06-25/mexico-holds-key-interest-rate-at-6-5-after-two-years-of-cuts",
+          "name": "Bloomberg",
+          "tier": 2,
+          "tracker": "mexico",
+          "eventId": "banxico-holds-rate-6point5-2026-06-25"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-e37018d89e8d",
+      "subject": "Q739",
+      "property": "headOfState",
+      "value": {
+        "type": "item",
+        "id": "Q137204778",
+        "label": "Abelardo de la Espriella"
+      },
+      "validFrom": "2026-08-07",
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/8/8/de-la-espriella-sworn-in-as-colombia-leader-vows-crackdown-on-armed-groups",
+          "name": "Al Jazeera",
+          "tier": 2,
+          "tracker": "colombia",
+          "eventId": "de-la-espriella-inauguration-cali-2026"
+        },
+        {
+          "url": "https://colombiaone.com/2026/08/07/abelardo-de-la-espriella-inauguration/",
+          "name": "Colombia One",
+          "tier": 2,
+          "tracker": "colombia",
+          "eventId": "de-la-espriella-inauguration-cali-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-e42576a5b7aa",
+      "subject": "local:bank-of-japan",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 1,
+        "unit": "percent"
+      },
+      "validFrom": "2026-06-16",
+      "sources": [
+        {
+          "url": "https://www.cnbc.com/2026/06/16/boj-rate-hike-historic-inflation.html",
+          "name": "CNBC",
+          "tier": 2,
+          "tracker": "japan",
+          "eventId": "boj-hikes-rate-to-1-percent-highest-since-1995"
+        },
+        {
+          "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616a.pdf",
+          "name": "Bank of Japan",
+          "tier": 1,
+          "tracker": "japan",
+          "eventId": "boj-hikes-rate-to-1-percent-highest-since-1995"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-eafb3d098dc5",
+      "subject": "Q836",
+      "property": "headOfState",
+      "value": {
+        "type": "item",
+        "id": "Q3462649",
+        "label": "Min Aung Hlaing"
+      },
+      "validFrom": "2026-04-10",
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/4/10/myanmars-coup-leader-min-aung-hlaing-sworn-in-as-president?traffic_source=rss",
+          "name": "Al Jazeera",
+          "tier": 2,
+          "tracker": "myanmar-civil-war",
+          "eventId": "mah-sworn-in-president-apr10"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-f02e4bbf8295",
+      "subject": "Q28",
+      "property": "headOfState",
+      "value": {
+        "type": "item",
+        "label": "András Baka"
+      },
+      "validFrom": "2026-08-19",
+      "sources": [
+        {
+          "url": "https://abcnews.com/International/wireStory/hungarys-parliament-taps-andrs-baka-president-part-orbn-135546737",
+          "name": "ABC News (AP)",
+          "tier": 2,
+          "tracker": "hungary-transition",
+          "eventId": "baka-sworn-in-president-aug19"
+        },
+        {
+          "url": "https://kyivindependent.com/hungarian-parliament-elects-new-president-after-dismissal-of-orban-ally/",
+          "name": "Kyiv Independent",
+          "tier": 3,
+          "tracker": "hungary-transition",
+          "eventId": "baka-sworn-in-president-aug19"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-f83629fbbb53",
+      "subject": "Q419",
+      "property": "headOfState",
+      "value": {
+        "type": "item",
+        "id": "Q235137",
+        "label": "Keiko Fujimori"
+      },
+      "validFrom": "2026-07-28",
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/7/28/keiko-fujimori-sworn-in-as-peru-president-after-narrow-election-win",
+          "name": "Al Jazeera",
+          "tier": 2,
+          "tracker": "peru",
+          "eventId": "keiko-fujimori-inaugurated-president-2026-07-28"
+        },
+        {
+          "url": "https://www.france24.com/en/americas/20260728-peru-s-fujimori-vows-military-led-crackdown-on-crime-after-taking-office",
+          "name": "France 24",
+          "tier": 2,
+          "tracker": "peru",
+          "eventId": "keiko-fujimori-inaugurated-president-2026-07-28"
+        },
+        {
+          "url": "https://www.npr.org/2026/07/28/nx-s1-5910830/peru-president-keiko-fujimori-inaugurated",
+          "name": "NPR",
+          "tier": 2,
+          "tracker": "peru",
+          "eventId": "keiko-fujimori-inaugurated-president-2026-07-28"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-f8412e7c0c80",
+      "subject": "local:bank-of-england",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 4,
+        "unit": "percent"
+      },
+      "validFrom": "2026-12-17",
+      "sources": [
+        {
+          "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026?type=content",
+          "name": "Bank of England",
+          "tier": 1,
+          "tracker": "united-kingdom",
+          "eventId": "boe-holds-bank-rate-4pc-dec-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    },
+    {
+      "id": "st-fc5f3dfc1fcf",
+      "subject": "local:bank-of-england",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 3.75,
+        "unit": "percent"
+      },
+      "validFrom": "2026-04-30",
+      "sources": [
+        {
+          "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/april-2026",
+          "name": "Bank of England",
+          "tier": 1,
+          "tracker": "united-kingdom",
+          "eventId": "boe-rate-hold-april-2026"
+        },
+        {
+          "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/march2026",
+          "name": "Office for National Statistics",
+          "tier": 1,
+          "tracker": "united-kingdom",
+          "eventId": "boe-rate-hold-april-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T05:48:21Z",
+      "recordedBy": "seed"
+    }
+  ]
+}

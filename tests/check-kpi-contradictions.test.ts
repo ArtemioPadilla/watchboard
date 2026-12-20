@@ -129,3 +129,27 @@ describe('hero against KPI (round-2 audit: ebola 12,484 vs 13,210)', () => {
     rmSync(dir, { recursive: true, force: true });
   });
 });
+
+describe('KPIs against dated statements', () => {
+  it('lists a mapped KPI that disagrees with its statement, with the newer side', async () => {
+    const { makeRoot } = await import('./fixtures/statements-root');
+    const { appendStatements, trackerEvents, validateProposals } = await import('../scripts/ontology/statements-write');
+    const { loadStatementIndex } = await import('../src/lib/ontology/statements-node');
+    const { statementKpiFlags } = await import('../scripts/check-kpi-contradictions');
+    const r = makeRoot();
+    try {
+      expect(statementKpiFlags(r)).toEqual([]);
+      const res = validateProposals([{ property: 'policyRate', subject: 'Banxico', value: '6.25%', validFrom: '2026-11-05', eventId: 'banxico-cut' }], {
+        idx: loadStatementIndex(r, { fresh: true }),
+        events: trackerEvents(r, 'israel-watch'),
+        tracker: 'israel-watch',
+        pipeline: 'seed',
+        now: new Date('2026-12-20T00:00:00Z'),
+      });
+      appendStatements(r, res.accepted);
+      expect(statementKpiFlags(r)).toMatchObject([{ tracker: 'israel-watch', kpiId: 'banxico-rate', value: '6.50%', newer: 'statement', statement: { value: '6.25%', asOf: '2026-11-05' } }]);
+    } finally {
+      rmSync(r, { recursive: true, force: true });
+    }
+  });
+});

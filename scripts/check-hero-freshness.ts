@@ -43,6 +43,8 @@ import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, write
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { heroContradictions, type KpiLike } from './check-kpi-contradictions';
+import { formatValue } from '../src/lib/ontology/statements';
+import { loadStatementIndex, politicalStatuses } from '../src/lib/ontology/statements-node';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT_PATH = 'public/_metrics/hero-freshness.json';
@@ -74,8 +76,16 @@ export interface PoliticalFlag {
   entryId: string;
   name: string;
   office: string;
-  rule: 'ousted' | 'successor';
+  /**
+   * ousted / successor: an event title of the window (rule-based). statement:
+   * the dated statement for the office (ontology/statements) names someone
+   * else since after the entry was written — PoliticalGrid already shows the
+   * entry as no longer in office. statement-conflict: the entry was written
+   * after the statement, or says the term began later: a person must look.
+   */
+  rule: 'ousted' | 'successor' | 'statement' | 'statement-conflict';
   event: { id: string; date: string; title: string };
+  statement?: { subject: string; property: string; holder: string; validFrom: string; sources: string[]; reason?: string };
 }
 
 export interface HeroReport {
@@ -172,6 +182,8 @@ export function currentOffices(role: string): Array<{ office: string; country: s
 }
 
 const OUSTED = /\b(?:ousted|oust(?:s|ing)?|resign(?:s|ed|ing|ation)?|steps? down|stepped down|toppled|impeached|removed from office|loses? (?:power|office|(?:a |the )?(?:no-)?confidence vote)|lost (?:power|office|(?:a |the )?(?:no-)?confidence vote)|end(?:s|ed|ing)? [^,;]{0,30}\b(?:tenure|rule|premiership|presidency))\b/i;
+/** "Ramaphosa Rejects Resignation Calls": the person refuses to go, which is no ouster. */
+const REFUSED = /\b(?:rejects?|rejected|refuses?|refused|dismiss(?:es|ed)?|defies|defied|denies|denied|rules? out|ruled out|survives?|survived|resists?|resisted)\b[^,;]{0,40}\b(?:resign|calls?|demands?|ouster|impeach|no-confidence|confidence)/i;
 const SUCCESSOR_VERB = '(?:sworn in as|takes? office as|took office as|elected(?: as)?|named(?: as)?|appointed(?: as)?|becomes|became|confirmed as|installed as|new)';
 
 /** Surname of an entry's name ("Benjamin Netanyahu" → "netanyahu"). */
@@ -207,14 +219,16 @@ export function politicalFlags(
       const namesPerson = new RegExp(`\\b${sn}\\b`, 'i').test(t);
       let rule: PoliticalFlag['rule'] | null = null;
       let office = offices[0].office;
-      if (namesPerson && OUSTED.test(t)) {
+      if (namesPerson && OUSTED.test(t) && !REFUSED.test(t)) {
         rule = 'ousted';
       } else {
         for (const o of offices) {
           const m = lower.match(new RegExp(`${SUCCESSOR_VERB}\\s+(?:(?:the|its|their|a)\\s+)?(?:([a-z]+)(?:'s|’s)\\s+)?(?:new\\s+)?(?:[a-z]+\\s+){0,2}?${o.office}\\b(?:\\s+of\\s+([a-z]+))?`));
           if (!m) continue;
-          // The deputy is not the office.
-          if (o.office !== 'deputy prime minister' && /deputy\s+$/.test(lower.slice(0, lower.indexOf(o.office, m.index)))) continue;
+          // The deputy is not the office, nor the vice president the president.
+          const lead = lower.slice(0, lower.indexOf(o.office, m.index));
+          if (o.office !== 'deputy prime minister' && /deputy\s+$/.test(lead)) continue;
+          if (o.office === 'president' && /\bvice[\s-]+$/.test(lead)) continue;
           const named = (m[1] ?? m[2] ?? '').replace(/'s$/, '');
           if (named && o.country && !o.country.startsWith(named.slice(0, 4))) continue;
           // "Netanyahu sworn in as prime minister" is the incumbent, not a successor.
@@ -228,6 +242,59 @@ export function politicalFlags(
       out.push({ slug, entryId: String(e.id ?? '?'), name: e.name, office, rule, event: ev });
       break; // the newest evidence is enough
     }
+  }
+  return out;
+}
+
+// ── Dated statements ──
+
+/**
+ * Political flags from the dated statements (ontology/statements): every
+ * active tracker's entries whose office the statement for that office gives
+ * to someone else. A rule-based flag of the same entry is dropped: the
+ * statement flag says the same with a checked source, or the statement says
+ * the person holds the office — unless the flag's event is newer than the
+ * statement, which may then be behind.
+ */
+export function withStatementFlags(root: string, flags: PoliticalFlag[], today: string): PoliticalFlag[] {
+  const idx = loadStatementIndex(root, { fresh: true });
+  if (!idx.statements.length) return flags;
+  const out: PoliticalFlag[] = [];
+  const decided = new Map<string, { kind: string; asOf: string }>();
+  for (const slug of readdirSync(join(root, 'trackers')).sort()) {
+    const cfg = readJson<{ status?: string } | null>(join(root, 'trackers', slug, 'tracker.json'), null);
+    if (!cfg || cfg.status !== 'active') continue;
+    const entries = readJson<PolEntry[]>(join(root, 'trackers', slug, 'data', 'political.json'), []);
+    const byId = new Map((Array.isArray(entries) ? entries : []).map((e) => [String(e.id ?? '?'), e]));
+    for (const [entryId, st] of politicalStatuses(slug, root, today)) {
+      if (st.kind === 'none') continue;
+      decided.set(`${slug}/${entryId}`, { kind: st.kind, asOf: st.period.confirmedAt });
+      if (st.kind === 'current') continue;
+      const holder = formatValue(st.period.value);
+      const src = st.period.sources[0];
+      out.push({
+        slug,
+        entryId,
+        name: String(byId.get(entryId)?.name ?? entryId),
+        office: st.claim.office,
+        rule: st.kind === 'former' ? 'statement' : 'statement-conflict',
+        event: { id: src?.eventId ?? '?', date: st.period.validFrom, title: `${holder} holds ${st.claim.property} of ${idx.subjectLabel(st.country)} since ${st.period.validFrom}` },
+        statement: {
+          subject: st.country,
+          property: st.claim.property,
+          holder,
+          validFrom: st.period.validFrom,
+          sources: st.period.sources.map((s) => s.url),
+          ...(st.kind === 'conflict' ? { reason: st.reason } : {}),
+        },
+      });
+    }
+  }
+  for (const f of flags) {
+    const d = decided.get(`${f.slug}/${f.entryId}`);
+    // Already flagged from the statement, or the statement (checked, sourced) says the person holds the office.
+    if (d && (d.kind !== 'current' || f.event.date <= d.asOf)) continue;
+    out.push(f);
   }
   return out;
 }
@@ -297,6 +364,7 @@ export function checkAll(opts: { root?: string; now: Date; maxLag?: number; poli
       report.political.push(...politicalFlags(slug, political, events));
     }
   }
+  report.political = withStatementFlags(root, report.political, today);
   // Most behind first: the order the nightly should spend its hero steps in.
   const lag = (t: HeroStatus) => Math.max(t.heroLagDays ?? 0, t.subtitleLagDays ?? 0);
   const bySlug = new Map(report.trackers.map((t) => [t.slug, t]));
@@ -322,7 +390,7 @@ export function renderSummary(r: HeroReport): string {
   }
   if (r.political.length) {
     lines.push('| tracker | entry | office | rule | event |', '|---|---|---|---|---|');
-    for (const p of r.political) lines.push(`| ${p.slug} | ${cell(p.name)} | ${p.office} | ${p.rule} | ${p.event.date} ${cell(p.event.title.slice(0, 90))} |`);
+    for (const p of r.political) lines.push(`| ${p.slug} | ${cell(p.name)} | ${p.office} | ${p.rule} | ${p.event.date} ${cell(p.event.title.slice(0, 90))}${p.statement?.reason ? ` — ${cell(p.statement.reason)}` : ''} |`);
   }
   return lines.join('\n') + '\n';
 }

@@ -562,6 +562,19 @@ jobs:
           fi
           bash scripts/ci/set-output-file.sh ontology /tmp/ingest-context.txt
 
+      - name: Build statements context for prompt
+        id: stmts
+        # Dated statements (plan phase 6, scripts/prompts/statements.ts): the
+        # recorded offices and rates this tracker touches, the political.json
+        # roles they contradict, and how to report a change. On a failure the
+        # instructions still go, without the recorded list.
+        env:
+          SLUG: ${{ matrix.slug }}
+        run: |
+          npx tsx scripts/prompts/statements.ts --slug "$SLUG" --out /tmp/statements-context.txt \
+            || npx tsx scripts/prompts/statements.ts --slug "$SLUG" --out /tmp/statements-context.txt --instructions-only
+          bash scripts/ci/set-output-file.sh statements /tmp/statements-context.txt
+
       # Snapshot right before the agent: "Confine the agent's writes" puts
       # back anything it wrote outside trackers/<slug>/data/ (the only path
       # this job uploads) before any later step runs repo code.
@@ -607,7 +620,7 @@ jobs:
           claude_args: >-
             --allowedTools "Read,Edit(/trackers/${{ matrix.slug }}/data/**/*.json),Glob,Grep,WebSearch,WebFetch"
             --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
-            --json-schema '{"type":"object","properties":{"searches":{"type":"integer","minimum":0},"fetches":{"type":"integer","minimum":0},"eventIds":{"type":"array","items":{"type":"string"}},"kpisUpdated":{"type":"array","items":{"type":"string"}},"kpisVerified":{"type":"array","items":{"type":"string"}},"kpisUnverified":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string"}},"quietReason":{"type":"string"}},"required":["searches","fetches","eventIds","kpisUpdated","kpisUnverified","sections"]}'
+            --json-schema '{"type":"object","properties":{"searches":{"type":"integer","minimum":0},"fetches":{"type":"integer","minimum":0},"eventIds":{"type":"array","items":{"type":"string"}},"kpisUpdated":{"type":"array","items":{"type":"string"}},"kpisVerified":{"type":"array","items":{"type":"string"}},"kpisUnverified":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string"}},"quietReason":{"type":"string"},"statements":{"type":"array","items":{"type":"object","properties":{"property":{"type":"string","enum":["headOfState","headOfGovernment","policyRate"]},"subject":{"type":"string"},"value":{"type":"string"},"validFrom":{"type":"string"},"eventId":{"type":"string"}},"required":["property","subject","value","validFrom","eventId"]}}},"required":["searches","fetches","eventIds","kpisUpdated","kpisUnverified","sections"]}'
           prompt: |
             You are the nightly data updater for the Watchboard platform.
             Update ONLY this tracker: ${{ matrix.slug }} (a ${{ steps.ctx.outputs.temporal }} tracker).
@@ -631,6 +644,8 @@ jobs:
             ${{ steps.hero.outputs.hero }}
 
             ${{ steps.onto.outputs.ontology }}
+
+            ${{ steps.stmts.outputs.statements }}
 
             GOAL: leave this tracker's data as current as the public record allows. A run
             that changes nothing is acceptable ONLY after the research minimum below was
@@ -891,6 +906,19 @@ jobs:
             --execution-file "$EXECUTION_FILE" --outcome "$OUTCOME" --now "${NOW:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}" \
             --write-update-log
 
+      - name: Keep proposed statements
+        # The agent's `statements` (scripts/prompts/statements.ts) ride the
+        # run-report artifact to finalize, which validates and records them.
+        if: always()
+        continue-on-error: true
+        env:
+          STRUCTURED_OUTPUT: ${{ steps.update.outputs.structured_output }}
+          EXECUTION_FILE: ${{ steps.update.outputs.execution_file }}
+          SLUG: ${{ matrix.slug }}
+        run: |
+          mkdir -p /tmp/run-report/statements
+          npx tsx scripts/ci/structured-output.ts --out "/tmp/run-report/statements/$SLUG.json" --label statements
+
       - name: Upload run report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -1094,6 +1122,23 @@ jobs:
         if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
         continue-on-error: true
         run: npx tsx scripts/ontology/ingest-accept.ts --pipeline nightly
+
+      - name: Record dated statements
+        # Plan phase 6 (scripts/ontology/statements-write.ts, the only writer
+        # of ontology/statements/): the matrix jobs' proposed statements are
+        # checked against their events (sources, tier bar, text) and appended;
+        # the heavy scan's inbox files are folded into the month files; KPIs
+        # mapped to a statement (ontology/statements/kpi-map.json) take its
+        # current value. Before Zod and the build gate, which check the KPIs.
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        run: |
+          for f in /tmp/run-reports/statements/*.json; do
+            [ -f "$f" ] || continue
+            npx tsx scripts/ontology/statements-write.ts ingest --pipeline nightly --tracker "$(basename "$f" .json)" --from "$f"
+          done
+          npx tsx scripts/ontology/statements-write.ts fold
+          npx tsx scripts/ontology/statements-write.ts apply-kpis
 
       - name: Validate Zod schemas
         id: validate
@@ -1562,6 +1607,8 @@ jobs:
           # ON-07 audit of the happening links decided above: a new file per
           # run, so it never conflicts with the hourly jobs' rebases.
           if [ -d ontology/ingest-audit ]; then git add ontology/ingest-audit; fi
+          # Dated statements recorded and folded above (one writer: this job and the act jobs' inbox files).
+          if [ -d ontology/statements ]; then git add ontology/statements; fi
           git commit -m "chore(data): nightly AI update $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           # The hourly scan commits to the same trackers' events, digests, meta
           # and update-log while this job runs. The old `pull --rebase` /

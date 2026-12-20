@@ -718,6 +718,10 @@ jobs:
             echo "ONTOLOGY CONTEXT: not available this run. Do not set \"happening\" on any event." > /tmp/ingest-context.txt
           fi
           bash scripts/ci/set-output-file.sh ontology /tmp/ingest-context.txt
+          # Dated statements (scripts/prompts/statements.ts): recorded offices and rates, and how to report a change.
+          npx tsx scripts/prompts/statements.ts --slug "$TRACKER" --out /tmp/statements-context.txt \
+            || npx tsx scripts/prompts/statements.ts --slug "$TRACKER" --out /tmp/statements-context.txt --instructions-only
+          bash scripts/ci/set-output-file.sh statements /tmp/statements-context.txt
 
       # Read every source before the agent writes (round-3 audit 2026-12-20:
       # 92 of 120 hourly events were written from the headline because the
@@ -804,7 +808,7 @@ jobs:
           claude_args: >-
             --allowedTools "Read,Edit(/trackers/${{ matrix.entry.tracker }}/data/**/*.json),Glob,Grep,WebFetch"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
-            --json-schema '{"type":"object","properties":{"eventIds":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string","enum":["events","map-points","map-lines","kpis","meta","casualties","econ","claims","political","strike-targets","retaliation","assets","timeline"]}},"skipReason":{"type":"string"},"summaryEs":{"type":"string"}},"required":["eventIds","sections"]}'
+            --json-schema '{"type":"object","properties":{"eventIds":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string","enum":["events","map-points","map-lines","kpis","meta","casualties","econ","claims","political","strike-targets","retaliation","assets","timeline"]}},"skipReason":{"type":"string"},"summaryEs":{"type":"string"},"statements":{"type":"array","items":{"type":"object","properties":{"property":{"type":"string","enum":["headOfState","headOfGovernment","policyRate"]},"subject":{"type":"string"},"value":{"type":"string"},"validFrom":{"type":"string"},"eventId":{"type":"string"}},"required":["property","subject","value","validFrom","eventId"]}}},"required":["eventIds","sections"]}'
           prompt: |
             You are updating the Watchboard tracker "${{ matrix.entry.tracker }}" from one breaking-news item.
             Today is ${{ steps.run.outputs.today }} (UTC); now is ${{ steps.run.outputs.now }}.
@@ -856,6 +860,8 @@ jobs:
             ${{ steps.media.outputs.rules }}
 
             ${{ steps.ctx.outputs.ontology }}
+
+            ${{ steps.ctx.outputs.statements }}
 
             FINALLY: return `eventIds` (the ids of events you created or updated), `sections` (only the files you actually wrote — never one you did not touch) and, when you wrote nothing, `skipReason`. Your reply is validated against a JSON schema.
             ${{ steps.es.outputs.ask == 'true' && 'When you wrote or updated an event, also return `summaryEs`: the triage item''s summary as ONE sentence in Spanish (Mexican/neutral register, sentence case, the same facts and the same figures, nothing added; "tracker" stays "tracker"; at most 300 characters). It is published as is in the Spanish channel; a sentence that is not Spanish or adds a figure is discarded.' || '' }}
@@ -927,6 +933,18 @@ jobs:
         if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
         continue-on-error: true
         run: npx tsx scripts/ci/settle-new-events.ts --tracker "$TRACKER" --out /tmp/merged-events.json
+
+      - name: Record dated statements
+        # Plan phase 6: the agent's `statements`, checked against its events
+        # and appended to a new inbox file named after the run and tracker
+        # (parallel act jobs never touch the same file; the nightly folds
+        # them). A KPI of this tracker mapped to a statement takes its value.
+        if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
+        continue-on-error: true
+        env:
+          STRUCTURED_OUTPUT: ${{ steps.update.outputs.structured_output }}
+          EXECUTION_FILE: ${{ steps.update.outputs.execution_file }}
+        run: npx tsx scripts/ontology/statements-write.ts ingest --pipeline hourly-scan --tracker "$TRACKER" --inbox "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$TRACKER" --apply-kpis
 
       # The linter checks title figures against the feed headlines in the
       # triage log, which is on state/light-scan, not in this checkout
@@ -1464,6 +1482,8 @@ jobs:
           # ON-07 audit of this job's happening links: a new file named after
           # the run and the tracker, so parallel act jobs never conflict on it.
           if [ -d ontology/ingest-audit ]; then git add ontology/ingest-audit; fi
+          # Dated statements of this job: one inbox file per run and tracker.
+          if [ -d ontology/statements/inbox ]; then git add ontology/statements/inbox; fi
           if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0
