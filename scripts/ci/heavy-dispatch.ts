@@ -115,14 +115,32 @@ export function countsAgainstCap(r: RunSummary): boolean {
   return login === undefined || login === BOT_LOGIN;
 }
 
+/** The limits decideDispatch applies; the constants above by default (replays try others). */
+export interface DispatchPolicy {
+  highMinIntervalMin: number;
+  pendingMinIntervalMin: number;
+  maxPer24h: number;
+  maxPerWindow: number;
+  windowHours: number;
+}
+
+export const DISPATCH_POLICY: DispatchPolicy = {
+  highMinIntervalMin: HIGH_MIN_INTERVAL_MIN,
+  pendingMinIntervalMin: PENDING_MIN_INTERVAL_MIN,
+  maxPer24h: MAX_DISPATCHES_PER_24H,
+  maxPerWindow: MAX_DISPATCHES_PER_WINDOW,
+  windowHours: WINDOW_HOURS,
+};
+
 export interface DispatchInput {
   /** Queue entries the heavy scan has not triaged yet. */
-  waiting: ReadonlyArray<{ score: number }>;
+  waiting: ReadonlyArray<{ score: number; recordedAt?: string }>;
   /** heavy-state.json `lastHeavyScan`: when the previous heavy run polled. */
   lastHeavyScan?: string;
   /** Recent runs of hourly-scan.yml, any event, newest first. */
   runs: readonly RunSummary[];
   now: Date;
+  policy?: DispatchPolicy;
 }
 
 export type DispatchDecision =
@@ -149,6 +167,7 @@ function pastTime(iso: string | undefined, now: Date): number | undefined {
  */
 export function decideDispatch(input: DispatchInput): DispatchDecision {
   const { waiting, runs, now } = input;
+  const p = input.policy ?? DISPATCH_POLICY;
   if (waiting.length === 0) return { dispatch: false, reason: 'empty', detail: 'the pending queue has nothing waiting for triage' };
 
   const inFlight = runs.filter((r) => r.status !== 'completed');
@@ -158,13 +177,13 @@ export function decideDispatch(input: DispatchInput): DispatchDecision {
 
   const dayAgo = now.getTime() - 24 * 3600_000;
   const dispatched = runs.filter((r) => countsAgainstCap(r) && (pastTime(r.created_at, now) ?? -Infinity) >= dayAgo).length;
-  if (dispatched >= MAX_DISPATCHES_PER_24H) {
-    return { dispatch: false, reason: 'daily-cap', detail: `${dispatched} dispatched runs in the last 24 h (cap ${MAX_DISPATCHES_PER_24H})` };
+  if (dispatched >= p.maxPer24h) {
+    return { dispatch: false, reason: 'daily-cap', detail: `${dispatched} dispatched runs in the last 24 h (cap ${p.maxPer24h})` };
   }
-  const windowAgo = now.getTime() - WINDOW_HOURS * 3600_000;
+  const windowAgo = now.getTime() - p.windowHours * 3600_000;
   const inWindow = runs.filter((r) => countsAgainstCap(r) && (pastTime(r.created_at, now) ?? -Infinity) >= windowAgo).length;
-  if (inWindow >= MAX_DISPATCHES_PER_WINDOW) {
-    return { dispatch: false, reason: 'window-cap', detail: `${inWindow} dispatched runs in the last ${WINDOW_HOURS} h (cap ${MAX_DISPATCHES_PER_WINDOW}, ${MAX_DISPATCHES_PER_24H} a day)` };
+  if (inWindow >= p.maxPerWindow) {
+    return { dispatch: false, reason: 'window-cap', detail: `${inWindow} dispatched runs in the last ${p.windowHours} h (cap ${p.maxPerWindow}, ${p.maxPer24h} a day)` };
   }
 
   const attempts = [
@@ -176,7 +195,7 @@ export function decideDispatch(input: DispatchInput): DispatchDecision {
 
   const high = waiting.filter((e) => typeof e.score === 'number' && e.score >= HIGH_THRESHOLD).length;
   const reason: DispatchReason = high > 0 ? 'high' : 'pending';
-  const need = high > 0 ? HIGH_MIN_INTERVAL_MIN : PENDING_MIN_INTERVAL_MIN;
+  const need = high > 0 ? p.highMinIntervalMin : p.pendingMinIntervalMin;
   const what = `${waiting.length} waiting (${high} >= ${HIGH_THRESHOLD})`;
   const ago = since === Infinity ? 'no previous heavy scan recorded' : `last heavy attempt ${since} min ago`;
   if (since < need) {
