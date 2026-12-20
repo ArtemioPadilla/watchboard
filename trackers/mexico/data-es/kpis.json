@@ -10,7 +10,8 @@
     "delta": "7,617 victims, Jan–May 2026",
     "deltaNote": "Baja desde 10,844 en enero–mayo de 2025. La violencia sigue concentrada en unos pocos estados en medio de las pugnas por la sucesión en el CJNG.",
     "trend": "down",
-    "lastUpdated": "2026-08-10T00:00:00.000Z"
+    "lastUpdated": "2026-08-10T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "mexico-missing-persons",
@@ -32,11 +33,13 @@
     "color": "amber",
     "source": "SEDENA / InSight Crime — Feb 22, 2026",
     "contested": false,
-    "delta": "Feb 22, 2026 — Tapalpa, Jalisco",
-    "deltaDetail": { "value": 14, "direction": "up", "period": "since Sep 8" },
     "deltaNote": "La crisis de sucesión del CJNG sigue sin resolverse siete meses después. El gabinete federal de seguridad continúa reportando decomisos periódicos de armas, desmantelamientos de laboratorios y detenciones de prófugos vinculados con las secuelas en Jalisco, Michoacán, Colima, Nayarit y Sinaloa, donde Sheinbaum anunció el 20 de sep. que los secretarios del gabinete federal rotarán visitas semanales a Culiacán para atender las secuelas en seguridad, agricultura y turismo, y se comprometió a que el despliegue del Ejército, la Marina y la Guardia Nacional se mantenga el tiempo necesario. En su Segundo Informe de Gobierno del 1 de septiembre, Sheinbaum afirmó una baja de 51% en los homicidios dolosos a nivel nacional desde que asumió el cargo (oct. de 2024), aunque analistas independientes y la prensa local de estados de alto conflicto dudan de que las cifras oficiales capten por completo una violencia que ahora responde más a desapariciones y extorsión que a homicidios masivos.",
     "trend": "up",
-    "lastUpdated": "2026-09-22T00:00:00.000Z"
+    "lastUpdated": "2026-09-22T00:00:00.000Z",
+    "dayCounter": {
+      "from": "2026-02-22",
+      "mode": "daysSince"
+    }
   },
   {
     "id": "mexico-world-cup-security",
@@ -60,7 +63,8 @@
     "delta": "+20% vs. 2024",
     "deltaNote": "El superávit comercial récord entre EE. UU. y México en 2025 sigue alimentando la fricción por la renegociación del T-MEC. A agosto de 2026: arancel de 25% a bienes y autos que no cumplen con el T-MEC, 50% al acero/aluminio/cobre, y un nuevo arancel de 10% bajo la Sección 301 (en vigor desde el 24 de jul.) a bienes fuera del T-MEC por fallas en la aplicación contra el trabajo forzoso. Se estima que entre 84% y 89% del comercio México-EE. UU. sigue entrando libre de aranceles bajo la preferencia del T-MEC. Tras una cuarta ronda de la revisión conjunta del T-MEC en Washington a principios de septiembre, con avances limitados en las reglas de origen automotrices (Washington quiere 50% de contenido específico de EE. UU.) y en los aranceles a metales de la Sección 232, Sheinbaum y Trump sostuvieron una llamada telefónica el 17 de sep. que ella calificó de «muy buena», y dijo que se alcanzaron algunos acuerdos hacia un pacto bilateral de alivio arancelario para acero, aluminio y autos; otra ronda de conversaciones formales está prevista para el 28–29 de sep. La revisión sigue más allá de su plazo original del 1 de julio de 2026 y corre el riesgo de extenderse hasta 2027.",
     "trend": "up",
-    "lastUpdated": "2026-09-22T00:00:00.000Z"
+    "lastUpdated": "2026-09-22T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "mexico-violence-cost",
@@ -84,7 +88,8 @@
     "delta": "#10 in world by population",
     "deltaNote": "México pasó de 25 millones (1950) a 130 millones (2024): se quintuplicó en 74 años. Población urbana de 81%; edad mediana de 29 años. Diáspora mexicana en EE. UU.: 36 millones de mexicoamericanos, 11 millones de residentes en EE. UU. nacidos en México.",
     "trend": "up",
-    "lastUpdated": "2026-04-24T12:00:00.000Z"
+    "lastUpdated": "2026-04-24T12:00:00.000Z",
+    "static": true
   },
   {
     "id": "mexico-impunity-rate",

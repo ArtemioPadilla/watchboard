@@ -19,7 +19,8 @@
     "contested": false,
     "delta": "+2.1% real growth",
     "trend": "up",
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "lastUpdated": "2026-04-26T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "eurozone-members",
@@ -35,13 +36,13 @@
   {
     "id": "eu-population",
     "label": "Población de la UE",
-    "value": "448 million",
+    "value": "452.0 million",
     "color": "blue",
-    "source": "Eurostat 2024",
+    "source": "World Bank (SP.POP.TOTL, EU-27), 2025",
     "contested": false,
-    "delta": "-0.2% vs 2022",
-    "trend": "down",
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "trend": "up",
+    "lastUpdated": "2026-12-20",
+    "deltaDetail": {"value":4,"direction":"up","period":"since 2026-04-26"}
   },
   {
     "id": "eu-annual-budget",
@@ -52,7 +53,8 @@
     "contested": false,
     "delta": "+4.2% vs 2023",
     "trend": "up",
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "lastUpdated": "2026-04-26T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "eu-trade-share",

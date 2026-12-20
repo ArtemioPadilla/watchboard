@@ -6,7 +6,8 @@
     "color": "blue",
     "source": "INSEE 2025",
     "contested": false,
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "lastUpdated": "2026-04-26T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "france-gdp-nominal",
@@ -17,7 +18,8 @@
     "contested": false,
     "delta": "+2.1%",
     "deltaNote": "crecimiento nominal 2023–2024",
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "lastUpdated": "2026-04-26T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "france-public-debt",
@@ -28,7 +30,8 @@
     "contested": false,
     "trend": "up",
     "deltaNote": "2.ª más alta de la UE (tras Italia); el límite de Maastricht es 60%",
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "lastUpdated": "2026-04-26T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "france-macron-approval",
@@ -55,13 +58,13 @@
   {
     "id": "france-unemployment",
     "label": "Tasa de desempleo (proy. FMI 2026)",
-    "value": "8.3%",
+    "value": "8.4%",
     "color": "red",
-    "source": "IMF Article IV 2026",
+    "source": "IMF World Economic Outlook (DataMapper LUR), 2026 projection",
     "contested": false,
     "trend": "up",
-    "deltaNote": "Proyección del FMI de mayo de 2026: sube desde 7.3% (4T 2024) al desacelerarse el crecimiento; el desempleo juvenil persiste en ~18%",
-    "lastUpdated": "2026-06-01T00:00:00.000Z"
+    "lastUpdated": "2026-12-20",
+    "deltaDetail": {"value":0.1,"direction":"up","period":"since 2026-06-01"}
   },
   {
     "id": "france-years-since-revolution",
@@ -81,6 +84,7 @@
     "contested": false,
     "trend": "up",
     "deltaNote": "Mayor porcentaje de voto de ultraderecha desde la Segunda Guerra Mundial; el doble que el partido Renaissance de Macron (14.6%)",
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "lastUpdated": "2026-04-26T00:00:00.000Z",
+    "static": true
   }
 ]

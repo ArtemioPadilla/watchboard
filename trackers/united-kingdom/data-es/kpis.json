@@ -6,22 +6,24 @@
     "color": "blue",
     "source": "UK Parliament / The National Archives",
     "contested": false,
-    "delta": "~1,099 years",
     "deltaNote": "Desde la unificación de Inglaterra por Athelstan en 927 d. C. hasta el 18 de agosto de 2026",
     "trend": "up",
-    "lastUpdated": "2026-08-18"
+    "lastUpdated": "2026-08-18",
+    "dayCounter": {
+      "from": "startDate",
+      "mode": "daysSince"
+    }
   },
   {
     "id": "uk-population",
     "label": "Población del Reino Unido",
-    "value": "67.6 million",
+    "value": "69.5 million",
     "color": "blue",
-    "source": "Office for National Statistics (ONS), 2024",
+    "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
-    "delta": "+0.7%",
-    "deltaNote": "Crecimiento poblacional interanual 2023–2024",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-20",
+    "deltaDetail": {"value":1.9,"direction":"up","period":"since 2026-04-25"}
   },
   {
     "id": "nhs-waiting-list",
