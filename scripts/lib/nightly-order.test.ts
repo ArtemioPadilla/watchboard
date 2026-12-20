@@ -69,7 +69,7 @@ describe('nightly cap order', () => {
       expect(cut.run).toHaveLength(NIGHTLY_MAX_TRACKERS_DEFAULT);
       expect([...cut.run, ...cut.deferred].sort()).toEqual(due.map((d) => d.slug).sort());
     }
-    expect(NIGHTLY_MAX_TRACKERS_DEFAULT).toBe(60);
+    expect(NIGHTLY_MAX_TRACKERS_DEFAULT).toBe(45);
     expect(capDue(due, {}, 100).deferred).toEqual([]);
   });
 
