@@ -123,3 +123,41 @@ describe('update-data.yml hero wiring', () => {
     expect(src).toMatch(/Rewrite heroHeadline\/heroSubtitle only if a new event this run changes the\s+story or the HERO line above says the hero is behind/);
   });
 });
+
+describe('rule-based political flags: round-3 false positives', () => {
+  it('a new vice president is not a successor to the president (indonesia, 2026-12-11)', () => {
+    const prabowo = { id: 'prabowo_subianto', name: 'Prabowo Subianto', role: '8th President of Indonesia (2024–present)', lastUpdated: '2026-04-25' };
+    const ev = [{ date: '2026-12-11', id: 'v', title: "Indonesia's parliament picks Prabowo ally Amran as new vice president" }];
+    expect(politicalFlags('indonesia', [prabowo], ev)).toEqual([]);
+  });
+  it('rejecting resignation calls is not an ouster (south-africa, 2026-12-09)', () => {
+    const ramaphosa = { id: 'cyril-ramaphosa', name: 'Cyril Ramaphosa', role: 'President of South Africa (2018–present)', lastUpdated: '2026-04-25' };
+    const ev = [{ date: '2026-12-09', id: 'r', title: 'Ramaphosa Rejects Resignation Calls, Defends GNU Record in National Assembly' }];
+    expect(politicalFlags('south-africa', [ramaphosa], ev)).toEqual([]);
+    expect(politicalFlags('south-africa', [ramaphosa], [{ date: '2026-12-09', id: 'x', title: 'Ramaphosa resigns as president' }])).toMatchObject([{ rule: 'ousted' }]);
+  });
+});
+
+describe('political flags from dated statements', () => {
+  it('flags the entries a statement contradicts, keeps the holder, and replaces the rule flag of the same entry', async () => {
+    const { makeRoot } = await import('./fixtures/statements-root');
+    const { appendStatements, trackerEvents, validateProposals } = await import('../scripts/ontology/statements-write');
+    const { loadStatementIndex } = await import('../src/lib/ontology/statements-node');
+    const r = makeRoot();
+    try {
+      const res = validateProposals([{ property: 'headOfGovernment', subject: 'Israel', value: 'Gadi Eisenkot', validFrom: '2026-12-10', eventId: 'eisenkot-sworn-in' }], {
+        idx: loadStatementIndex(r, { fresh: true }),
+        events: trackerEvents(r, 'israel-watch'),
+        tracker: 'israel-watch',
+        pipeline: 'seed',
+        now: new Date('2026-12-20T00:00:00Z'),
+      });
+      appendStatements(r, res.accepted);
+      const report = checkAll({ root: r, now: new Date('2026-12-20T12:00:00Z') });
+      expect(report.political.map((p) => [p.entryId, p.rule])).toEqual([['netanyahu', 'statement']]);
+      expect(report.political[0].statement).toMatchObject({ subject: 'Q801', holder: 'Gadi Eisenkot', validFrom: '2026-12-10' });
+    } finally {
+      rmSync(r, { recursive: true, force: true });
+    }
+  });
+});

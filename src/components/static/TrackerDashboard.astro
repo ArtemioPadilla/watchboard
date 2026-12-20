@@ -251,7 +251,7 @@ const faqSchema = isEnglish ? {
           {config.sections.includes('casualties') && <><h2 class="sr-only" id="casualties">{heading.casualties}</h2><CasualtyTable casualties={data.casualties} locale={locale} english={englishSection.casualties} /></>}
           {config.sections.includes('economic') && <><h2 class="sr-only" id="economic">{heading.economic}</h2><EconGrid econ={data.econ} locale={locale} english={englishSection.econ} /></>}
           {config.sections.includes('claims') && <><h2 class="sr-only" id="claims">{heading.claims}</h2><ClaimsMatrix claims={data.claims} locale={locale} english={englishSection.claims} /></>}
-          {config.sections.includes('political') && <><h2 class="sr-only" id="political">{heading.political}</h2><PoliticalGrid political={data.political} avatarLabels={config.politicalAvatars} locale={locale} english={englishSection.political} /></>}
+          {config.sections.includes('political') && <><h2 class="sr-only" id="political">{heading.political}</h2><PoliticalGrid political={data.political} avatarLabels={config.politicalAvatars} locale={locale} english={englishSection.political} trackerSlug={config.slug} /></>}
           {config.sections.includes('timeline') && <><h2 class="sr-only" id="timeline">{heading.timeline}</h2><TimelineSectionLoader client:visible dataUrl={dataUrl} locale={locale} allEnglish={payloadAllEnglish} /></>}
         </div>
       </div>

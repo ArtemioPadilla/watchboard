@@ -40,6 +40,8 @@
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { formatValue, kpiAgrees } from '../src/lib/ontology/statements';
+import { loadStatementIndex } from '../src/lib/ontology/statements-node';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT_PATH = 'public/_metrics/kpi-contradictions.json';
@@ -98,6 +100,55 @@ export interface ContradictionReport {
   /** KPIs the hero (headline + subtitle) states a different figure for. */
   heroCount?: number;
   hero?: HeroContradiction[];
+  /**
+   * KPIs mapped to a dated statement (ontology/statements/kpi-map.json) whose
+   * value disagrees with the statement's current value. `newer: 'statement'`
+   * is fixed by `statements-write.ts apply-kpis` (nightly finalize); `'kpi'`
+   * (a KPI re-verified after the statement that says otherwise) needs a person.
+   */
+  statementCount?: number;
+  statements?: StatementKpiFlag[];
+}
+
+export interface StatementKpiFlag {
+  tracker: string;
+  kpiId: string;
+  label: string;
+  value: string;
+  kpiLastUpdated: string | null;
+  statement: { subject: string; property: string; value: string; validFrom: string; asOf: string; sources: string[] };
+  newer: 'statement' | 'kpi';
+}
+
+/** Mapped KPIs that disagree with their statement's current value. */
+export function statementKpiFlags(root: string): StatementKpiFlag[] {
+  const out: StatementKpiFlag[] = [];
+  const idx = loadStatementIndex(root, { fresh: true });
+  for (const m of idx.kpiMap) {
+    const period = idx.current(m.subject, m.property);
+    if (!period || period.value.type !== 'quantity') continue;
+    let kpis: KpiLike[];
+    try {
+      kpis = JSON.parse(readFileSync(join(root, 'trackers', m.tracker, 'data', 'kpis.json'), 'utf8')) as KpiLike[];
+    } catch {
+      continue;
+    }
+    const k = Array.isArray(kpis) ? kpis.find((x) => x?.id === m.kpiId) : undefined;
+    if (!k) continue;
+    const value = String(k.value ?? '');
+    if (kpiAgrees(value, period.value)) continue;
+    const kpiDate = typeof k.lastUpdated === 'string' ? k.lastUpdated.slice(0, 10) : null;
+    out.push({
+      tracker: m.tracker,
+      kpiId: m.kpiId,
+      label: String(k.label ?? ''),
+      value,
+      kpiLastUpdated: kpiDate,
+      statement: { subject: m.subject, property: m.property, value: formatValue(period.value), validFrom: period.validFrom, asOf: period.confirmedAt, sources: period.sources.map((s) => s.url) },
+      newer: kpiDate && kpiDate >= period.confirmedAt ? 'kpi' : 'statement',
+    });
+  }
+  return out;
 }
 
 const STOP = new Set(
@@ -508,6 +559,8 @@ export function checkAll(opts: { root?: string; now: Date; days?: number; tracke
   }
   report.count = report.contradictions.length;
   report.heroCount = report.hero!.length;
+  report.statements = statementKpiFlags(root).filter((f) => !opts.tracker || f.tracker === opts.tracker);
+  report.statementCount = report.statements.length;
   return report;
 }
 
@@ -548,6 +601,11 @@ export function renderSummary(r: ContradictionReport): string {
       lines.push(`| ${h.tracker} | ${cell(h.label)} | ${cell(h.kpiFigures.join(', '))} | ${cell(h.eventFigures.join(', '))} | ${h.newer === 'hero' ? `hero (${h.event.date}): KPI behind` : h.newer === 'kpi' ? `KPI: hero behind (${h.event.date || 'undated'})` : 'unknown'} |`);
     }
   }
+  const st = r.statements ?? [];
+  if (st.length) {
+    lines.push('', `**KPI against dated statement:** ${st.length} mapped KPI(s) disagree with ontology/statements.`, '', '| tracker | KPI | KPI says | statement says | newer |', '|---|---|---|---|---|');
+    for (const f of st) lines.push(`| ${f.tracker} | ${cell(f.label)} | ${cell(f.value)} (${f.kpiLastUpdated ?? 'undated'}) | ${cell(f.statement.value)} (as of ${f.statement.asOf}) | ${f.newer === 'statement' ? 'statement: apply-kpis fixes it' : 'KPI: a person must check'} |`);
+  }
   return lines.join('\n') + '\n';
 }
 
@@ -571,7 +629,7 @@ function main(argv: string[]): number {
   const out = resolve(ROOT, arg('--out') ?? OUT_PATH);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, JSON.stringify(report, null, 2) + '\n');
-  console.log(`[kpi-contradictions] ${report.count} of ${report.kpisChecked} KPIs on ${report.trackersChecked} live trackers contradicted by a newer event (window ${days} d), ${report.heroCount} by their hero → ${arg('--out') ?? OUT_PATH}`);
+  console.log(`[kpi-contradictions] ${report.count} of ${report.kpisChecked} KPIs on ${report.trackersChecked} live trackers contradicted by a newer event (window ${days} d), ${report.heroCount} by their hero, ${report.statementCount ?? 0} by a dated statement → ${arg('--out') ?? OUT_PATH}`);
   if (argv.includes('--print')) {
     for (const c of [...report.contradictions, ...(report.hero ?? [])]) {
       console.log(`  ${c.tracker}/${c.kpiId}: KPI ${c.kpiFigures.join(', ')} (${c.kpiLastUpdated ?? 'undated'}) vs ${c.eventFigures.join(', ')} — ${c.event.date} ${c.event.id}\n      "${c.sentence}"`);

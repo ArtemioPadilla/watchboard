@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "kpis": [
+    { "tracker": "sheinbaum-presidency", "kpiId": "banxico-rate", "subject": "local:banxico", "property": "policyRate" },
+    { "tracker": "japan", "kpiId": "boj-policy-rate", "subject": "local:bank-of-japan", "property": "policyRate" },
+    { "tracker": "global-recession-risk", "kpiId": "boj-policy-rate", "subject": "local:bank-of-japan", "property": "policyRate" },
+    { "tracker": "global-recession-risk", "kpiId": "fed-funds-rate", "subject": "Q53536", "property": "policyRate" },
+    { "tracker": "united-states", "kpiId": "federal-funds-rate", "subject": "Q53536", "property": "policyRate" }
+  ]
+}
