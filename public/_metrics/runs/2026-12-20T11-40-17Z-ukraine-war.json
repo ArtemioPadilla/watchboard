@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-20T11:40:17Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.ukrinform.net/rubric-ato/4197225-russian-drone-strike-kills-two-in-zaporizhzhia.html",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.pravda.com.ua/eng/news/2026/12/20/8068587/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/japantimes.co.jp/post/3n53sqzrzmu2m",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
