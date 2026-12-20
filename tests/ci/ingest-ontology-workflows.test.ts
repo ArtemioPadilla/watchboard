@@ -68,3 +68,26 @@ describe('hourly act (hourly-scan.yml)', () => {
     expect(stepOf(hourly, 'Commit and push')).toContain('if [ -d ontology/ingest-audit ]; then git add ontology/ingest-audit; fi');
   });
 });
+
+// Graph feeding at write time (2026-12-20): entities, event types and
+// happenings for the events a run wrote, before its data commit, writing only
+// ontology/ (scripts/ontology/ingest-graph.ts). Never able to cost the commit.
+describe('feed the graph before the data commit', () => {
+  it('nightly: after the links are decided, before "Commit and push data", staged with the data', () => {
+    const s = stepOf(nightly, 'Feed the graph');
+    expect(s).toContain('npx tsx scripts/ontology/ingest-graph.ts');
+    expect(s).toContain('continue-on-error: true');
+    expect(s).toContain('git add -A ontology/event-entities ontology/happenings');
+    expect(indexOf(nightly, 'Accept happening links')).toBeLessThan(indexOf(nightly, 'Feed the graph'));
+    expect(indexOf(nightly, 'Feed the graph')).toBeLessThan(indexOf(nightly, 'Commit and push data'));
+  });
+
+  it('hourly act: for its own tracker, before "Commit and push", which stages it', () => {
+    const s = stepOf(hourly, 'Feed the graph');
+    expect(s).toContain('npx tsx scripts/ontology/ingest-graph.ts --tracker "$TRACKER"');
+    expect(s).toContain('continue-on-error: true');
+    expect(indexOf(hourly, 'Accept happening links')).toBeLessThan(indexOf(hourly, 'Feed the graph'));
+    expect(indexOf(hourly, 'Feed the graph')).toBeLessThan(indexOf(hourly, 'Commit and push'));
+    expect(stepOf(hourly, 'Commit and push')).toContain('git add -A ontology/event-entities ontology/happenings');
+  });
+});

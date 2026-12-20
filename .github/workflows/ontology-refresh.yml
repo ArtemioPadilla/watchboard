@@ -1,11 +1,15 @@
 name: Ontology refresh (weekly)
 
-# Re-runs the deterministic ontology passes over the current corpus so
-# the derived files keep up with the events the nightly and the hourly scan
-# add every day. No model, no network, no quota:
+# The FULL rebuild of the deterministic ontology passes over the current
+# corpus. The nightly and every hourly act job already feed entities, event
+# types and happenings for the events they write (scripts/ontology/ingest-graph.ts,
+# same functions, only the touched events); this run reconsiders everything
+# (a pair an older event forms, a catalog change) and reports the drift it
+# corrects. No model, no network, no quota:
 #
 #   extract-entities.ts  → ontology/event-entities/{tracker}.json   (ON-05)
-#   build-happenings.ts  → ontology/happenings/, `happening` fields  (ON-06)
+#   build-happenings.ts  → ontology/happenings/ (membership lives only there;
+#                          it removes any `happening` field left in an event file)  (ON-06)
 #   suggest-related.ts   → typed `related` in tracker.json          (ON-02)
 #   build-relations.ts   → ontology/relations/ (causes, respondsTo)  (ON-12)
 #   normalize-new-data.ts → provisional aliases for new raw event types,
@@ -16,6 +20,8 @@ name: Ontology refresh (weekly)
 #                          flag/seal/emblem/logo render (event partitions and
 #                          timeline.json; allowlist in
 #                          ontology/generic-media-allowlist.json)
+#   compact-ingest-audit.ts → past months of ontology/ingest-audit/ folded into
+#                          one file each, 90-day retention (accepted links kept)
 #
 # Each script is idempotent (a second run on the same corpus writes nothing)
 # and keeps its own audit and --revert, so this job only decides *when* they
@@ -57,8 +63,22 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # What the write-time path left different from a full rebuild: a
+      # number for the summary, never a failure (the rebuild below fixes it).
+      - name: Drift left by the write-time path
+        continue-on-error: true
+        run: |
+          {
+            echo "### Drift before the rebuild"
+            echo '```'
+            npx tsx scripts/ontology/extract-entities.ts --check 2>&1 | tail -1 || true
+            npx tsx scripts/ontology/build-happenings.ts --check 2>&1 | tail -1 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Extract entities, build happenings, suggest related trackers, build relations
         run: |
+          npx tsx scripts/ontology/compact-ingest-audit.ts
           npx tsx scripts/ontology/normalize-new-data.ts --write
           npx tsx scripts/ontology/extract-entities.ts
           npx tsx scripts/ontology/build-happenings.ts
@@ -72,10 +92,11 @@ jobs:
       - name: Mark generic pictures
         run: npx tsx scripts/mark-generic-media.ts --write
 
-      # The passes write ontology/ files, `happening` and generic-picture
-      # marks on event files (and timeline.json) and `related` in
-      # tracker.json. Anything else changing means a script wandered, and
-      # the commit would carry it to main unseen.
+      # The passes write ontology/ files, generic-picture marks on event
+      # files (and timeline.json) and `related` in tracker.json; an event file
+      # (and its current translations and hashes) also changes when a stray
+      # `happening` field is removed. Anything else changing means a script
+      # wandered, and the commit would carry it to main unseen.
       - name: Check what changed
         id: changes
         run: |
@@ -85,7 +106,7 @@ jobs:
             echo "Nothing to refresh: the corpus produced the same ontology files." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          stray=$(cut -c4- "$RUNNER_TEMP/status.txt" | grep -vE '^(ontology/|public/_metrics/happenings\.json$|trackers/[^/]+/tracker\.json$|trackers/[^/]+/data/events/[^/]+\.json$|trackers/[^/]+/data/timeline\.json$)' || true)
+          stray=$(cut -c4- "$RUNNER_TEMP/status.txt" | grep -vE '^(ontology/|public/_metrics/happenings\.json$|trackers/[^/]+/tracker\.json$|trackers/[^/]+/translation-hashes\.json$|trackers/[^/]+/data(-[a-z]{2})?/(events/[^/]+\.json|timeline\.json)$)' || true)
           if [ -n "$stray" ]; then
             echo "::error::the ontology passes changed files outside their outputs:"
             echo "$stray"
@@ -98,7 +119,7 @@ jobs:
             echo "| Output | Files changed |"
             echo "|---|---|"
             echo "| ontology/ | $(cut -c4- "$RUNNER_TEMP/status.txt" | grep -c '^ontology/' || true) |"
-            echo "| event files (\`happening\`, generic pictures) | $(cut -c4- "$RUNNER_TEMP/status.txt" | grep -cE '/data/(events/|timeline\.json$)' || true) |"
+            echo "| event files (generic pictures, stray \`happening\` removed) | $(cut -c4- "$RUNNER_TEMP/status.txt" | grep -cE '/data(-[a-z]{2})?/(events/|timeline)' || true) |"
             echo "| tracker.json (\`related\`) | $(cut -c4- "$RUNNER_TEMP/status.txt" | grep -c '/tracker\.json$' || true) |"
             echo "| ontology/relations/ | $(cut -c4- "$RUNNER_TEMP/status.txt" | grep -c '^ontology/relations/' || true) |"
           } >> "$GITHUB_STEP_SUMMARY"

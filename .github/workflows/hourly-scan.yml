@@ -725,6 +725,8 @@ jobs:
           # W10 living story summary (scripts/prompts/story-summary.ts): rules and the current bullets.
           npx tsx scripts/prompts/story-summary.ts --slug "$TRACKER" --out /tmp/story-summary.txt || echo "STORY SUMMARY: not available this run; do not edit coverage/summary.json." > /tmp/story-summary.txt
           bash scripts/ci/set-output-file.sh storysummary /tmp/story-summary.txt
+          # The fixed event-type vocabulary (scripts/prompts/event-types.ts).
+          npx tsx scripts/prompts/event-types.ts > /tmp/event-types.txt && bash scripts/ci/set-output-file.sh event_types /tmp/event-types.txt
 
       # Read every source before the agent writes (round-3 audit 2026-12-20:
       # 92 of 120 hourly events were written from the headline because the
@@ -868,6 +870,8 @@ jobs:
 
             ${{ steps.ctx.outputs.storysummary }}
 
+            ${{ steps.ctx.outputs.event_types }}
+
             FINALLY: return `eventIds` (the ids of events you created or updated), `sections` (only the files you actually wrote — never one you did not touch) and, when you wrote nothing, `skipReason`. Your reply is validated against a JSON schema.
             ${{ steps.es.outputs.ask == 'true' && 'When you wrote or updated an event, also return `summaryEs`: the triage item''s summary as ONE sentence in Spanish (Mexican/neutral register, sentence case, the same facts and the same figures, nothing added; "tracker" stays "tracker"; at most 300 characters). It is published as is in the Spanish channel; a sentence that is not Spanish or adds a figure is discarded.' || '' }}
 
@@ -919,9 +923,10 @@ jobs:
 
       - name: Accept happening links
         # ON-07 (owner decision O5: automatic, audited): a `happening` the
-        # agent set stays only when the id is one the ontology context listed
-        # and both events cite the same article within two days; otherwise
-        # the field goes. Before the lint and the JSON validation, so a bad
+        # agent set is accepted only when the id is one the ontology context
+        # listed and both events cite the same article within two days; the
+        # decision goes to the audit and the field leaves the event file
+        # either way ("Feed the graph" groups an accepted pair). Before the lint and the JSON validation, so a bad
         # id never blocks the commit. The decisions go to a new file under
         # ontology/ingest-audit/ (one per run: no rebase conflict).
         if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
@@ -1487,6 +1492,18 @@ jobs:
         continue-on-error: true
         run: npx tsx scripts/dedupe-event-ids.ts --tracker "$TRACKER" || echo "::warning::dedupe-event-ids failed for $TRACKER"
 
+      - name: Feed the graph
+        # Entities, event types and happenings for the events this job wrote,
+        # before the commit instead of at the Monday refresh
+        # (scripts/ontology/ingest-graph.ts: deterministic, no model, a few
+        # seconds, writes only ontology/event-entities/ and ontology/happenings/,
+        # which resolve-rebase-conflicts.sh merges by key). A failure costs
+        # the link, never the commit: the weekly rebuild catches up.
+        if: matrix.entry.type == 'update'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: npx tsx scripts/ontology/ingest-graph.ts --tracker "$TRACKER" || echo "::warning::ingest-graph failed for $TRACKER; its events reach the graph at the weekly ontology refresh"
+
       - name: Commit and push
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -1505,6 +1522,8 @@ jobs:
           if [ -d ontology/ingest-audit ]; then git add ontology/ingest-audit; fi
           # Dated statements of this job: one inbox file per run and tracker.
           if [ -d ontology/statements/inbox ]; then git add ontology/statements/inbox; fi
+          # What "Feed the graph" wrote for this tracker's events.
+          git add -A ontology/event-entities ontology/happenings || true
           if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0

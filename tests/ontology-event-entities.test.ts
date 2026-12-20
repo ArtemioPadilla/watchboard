@@ -7,17 +7,21 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ENTITY_FILE, EntityFileSchema, EventEntitiesFileSchema, type EventEntitiesFile } from '../src/lib/ontology/schemas';
+import { DISCOVERED_ENTITY_FILE, DiscoveredEntityFileSchema, ENTITY_FILE, EntityFileSchema, EventEntitiesFileSchema, type EventEntitiesFile } from '../src/lib/ontology/schemas';
 import { precisionOf, SAMPLE_SIZE, type Sample } from '../scripts/ontology/sample-entities';
 
 const ROOT = process.cwd();
 const DIR = path.join(ROOT, 'ontology', 'event-entities');
-const catalogIds = new Set(
+const curatedIds = new Set(
   Object.values(ENTITY_FILE)
     .map((f) => path.join(ROOT, 'ontology', 'entities', f))
     .filter((p) => fs.existsSync(p))
     .flatMap((p) => EntityFileSchema.parse(JSON.parse(fs.readFileSync(p, 'utf8'))).entities.map((e) => e.id)),
 );
+// The daily candidate queue's additions (scripts/ontology/discover-entities.ts).
+const discoveredPath = path.join(ROOT, 'ontology', 'entities', DISCOVERED_ENTITY_FILE);
+const discoveredIds = new Set(fs.existsSync(discoveredPath) ? DiscoveredEntityFileSchema.parse(JSON.parse(fs.readFileSync(discoveredPath, 'utf8'))).entities.map((e) => e.id) : []);
+const catalogIds = new Set([...curatedIds, ...discoveredIds]);
 const files = new Map<string, EventEntitiesFile>(
   fs
     .readdirSync(DIR)
@@ -38,11 +42,12 @@ describe('ontology/event-entities', () => {
       }
     }
   });
-  it('covers at least 70 % of events with an entity, and the summary agrees with the files', () => {
+  // _summary.json describes the last full rebuild; ingest-graph.ts adds the
+  // lines of new events between rebuilds (2026-12-20).
+  it('covers at least 70 % of events with an entity, close to the last full rebuild', () => {
     const all = [...files.values()].flatMap((f) => Object.values(f.events));
     const withEntity = all.filter((e) => e.entities.length).length;
-    expect(all.length).toBe(summary.events);
-    expect(withEntity).toBe(summary.withEntity);
+    expect(Math.abs(all.length - summary.events) / summary.events).toBeLessThan(0.1);
     expect(withEntity / all.length).toBeGreaterThanOrEqual(0.7);
   });
 });
@@ -58,7 +63,8 @@ describe('labelled sample', () => {
     for (const e of sample.events) {
       const committed = files.get(e.tracker)?.events[e.event];
       expect(committed, `${e.tracker}/${e.event}`).toBeDefined();
-      expect(e.rows.map((r) => r.id)).toEqual(committed!.entities);
+      // Entities the candidate queue added later are not part of the labelled sample.
+      expect(e.rows.map((r) => r.id)).toEqual(committed!.entities.filter((id) => !discoveredIds.has(id)));
     }
   });
 });

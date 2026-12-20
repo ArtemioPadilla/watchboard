@@ -288,12 +288,20 @@ describe('helpers', () => {
 });
 
 describe('unmapped-type (ON-01)', () => {
-  it('warns, never errors, on a raw type the vocabulary has no alias for', () => {
+  it('is an error on a new event whose type is neither a vocabulary id nor an alias (2026-12-20)', () => {
     const issues = lint(base({ type: 'brand-new-kind-of-thing' }), '2026-12-05');
     const hit = issues.filter((i) => i.rule === 'unmapped-type');
     expect(hit).toHaveLength(1);
-    expect(hit[0].severity).toBe('warning');
-    expect(hit[0].message).toContain('map-event-types.ts');
+    expect(hit[0].severity).toBe('error');
+    expect(hit[0].message).toContain('ontology/event-types.json');
+  });
+
+  it('accepts every word the prompt fragment offers', async () => {
+    const { wordsByType, auditCounts } = await import('../prompts/event-types');
+    const { EVENT_TYPES } = await import('../../src/lib/ontology/event-types');
+    const words = [...wordsByType(EVENT_TYPES, auditCounts()).values()].flat();
+    expect(words.length).toBeGreaterThan(40);
+    for (const type of [...words, ...EVENT_TYPES.types.map((t) => t.id)]) expect(rules(lint(base({ type }), '2026-12-05')), type).not.toContain('unmapped-type');
   });
 
   it('is silent for a mapped raw type in any case or spacing, and for a vocabulary id', () => {

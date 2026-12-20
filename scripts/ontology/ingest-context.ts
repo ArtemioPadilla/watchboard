@@ -27,10 +27,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ENTITY_FILE, EntityFileSchema, type Entity, type Happening } from '../../src/lib/ontology/schemas';
+import { DISCOVERED_ENTITY_FILE, DiscoveredEntityFileSchema, ENTITY_FILE, EntityFileSchema, type Entity, type Happening } from '../../src/lib/ontology/schemas';
 import { articleKey } from '../lib/related-trackers';
 import { happeningId } from './lib/happenings';
 import { loadHappenings } from './sample-happenings';
+import { membershipOf } from './lib/happening-store';
 
 export const MAX_BYTES = 6000;
 export const FOCUS_ENTITIES = 12;
@@ -222,6 +223,8 @@ export function loadEntities(root: string): Map<string, Entity> {
     if (!json) continue;
     for (const e of EntityFileSchema.parse(json).entities) out.set(e.id, e);
   }
+  const discovered = readJson<unknown>(path.join(root, 'ontology', 'entities', DISCOVERED_ENTITY_FILE));
+  if (discovered) for (const e of DiscoveredEntityFileSchema.parse(discovered).entities) if (!out.has(e.id)) out.set(e.id, e);
   return out;
 }
 
@@ -232,8 +235,12 @@ export function entityCounts(root: string, slug: string): Map<string, number> {
   return out;
 }
 
-/** Partition events of the given trackers dated within NEIGHBOUR_DAYS of `now`. */
-export function loadRecentEvents(root: string, slugs: string[], now: Date): NeighbourEvent[] {
+/**
+ * Partition events of the given trackers dated within NEIGHBOUR_DAYS of
+ * `now`, each with the happening ontology/happenings/ puts it in
+ * (`membership`; event files carry no happening ids).
+ */
+export function loadRecentEvents(root: string, slugs: string[], now: Date, membership: Map<string, string> = new Map()): NeighbourEvent[] {
   const days = Array.from({ length: NEIGHBOUR_DAYS + 1 }, (_, i) => daysBefore(now, i));
   const out: NeighbourEvent[] = [];
   for (const slug of slugs) {
@@ -244,12 +251,13 @@ export function loadRecentEvents(root: string, slugs: string[], now: Date): Neig
         if (!raw || typeof raw.id !== 'string' || typeof raw.title !== 'string') continue;
         const sources = Array.isArray(raw.sources) ? (raw.sources as { url?: unknown }[]) : [];
         const src = sources.map((s) => s?.url).find((u): u is string => typeof u === 'string' && u.length <= 180 && !!articleKey(u));
+        const hp = membership.get(`${slug}/${raw.id}`);
         out.push({
           tracker: slug,
           id: raw.id,
           date: day,
           title: raw.title,
-          ...(typeof raw.happening === 'string' ? { happening: raw.happening } : {}),
+          ...(hp ? { happening: hp } : {}),
           ...(src ? { source: src } : {}),
         });
       }
@@ -295,7 +303,7 @@ export function contextFor(root: string, slug: string, now: Date): string {
     entityCounts: counts,
     entities,
     happenings,
-    recentEvents: loadRecentEvents(root, neighbours, now),
+    recentEvents: loadRecentEvents(root, neighbours, now, membershipOf(happenings)),
     aliasUse: aliasUse(root, slug, top),
   });
 }

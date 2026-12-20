@@ -21,8 +21,10 @@ tmp="$(mktemp -d)"
 abort() { echo "::error::resolve-rebase-conflicts: $1 — aborting"; git rebase --abort; exit 1; }
 # Stage :2 = ours (origin/main), :3 = theirs (this job's commit).
 union() {
+  # Stage :1 (the common base) feeds the three-way ontology modes; absent when both sides added the file.
+  rm -f "$tmp/base.json"; git show ":1:$2" > "$tmp/base.json" 2>/dev/null || rm -f "$tmp/base.json"
   git show ":2:$2" > "$tmp/ours.json" && git show ":3:$2" > "$tmp/theirs.json" \
-    && node "$here/merge-json.mjs" "$1" "$tmp/ours.json" "$tmp/theirs.json" "$2" \
+    && node "$here/merge-json.mjs" "$1" "$tmp/ours.json" "$tmp/theirs.json" "$2" "$tmp/base.json" \
     || abort "structural merge ($1) failed for $2"
 }
 owned() {
@@ -48,6 +50,11 @@ resolve_one() {
       git checkout --ours -- "$f"
       echo "::warning::resolve-rebase-conflicts: kept main's $f (the poster's record); the job's edits to it are discarded" ;;
     public/_social/prompt-latest.txt) git checkout --theirs -- "$f" ;;
+    # Written at ingestion by scripts/ontology/ingest-graph.ts (nightly finalize
+    # and every hourly act job) and by the weekly rebuild: merged by key.
+    ontology/event-entities/_*.json) git checkout --ours -- "$f" ;;
+    ontology/event-entities/*.json) union event-entities "$f" ;;
+    ontology/happenings/[0-9][0-9][0-9][0-9]-[0-9][0-9].json) union happenings "$f" ;;
     *)
       owned "$f" || abort "no policy for conflicted path $f"
       case "$f" in

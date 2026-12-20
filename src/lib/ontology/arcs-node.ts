@@ -22,8 +22,32 @@ export interface ArcSourceEvent {
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
+/**
+ * `tracker/event` → happening id, from ontology/happenings/{YYYY-MM}.json
+ * next to `trackersDir`. Event files carry no happening ids (derived data
+ * stays in ontology/ since 2026-12-20); a missing or unreadable file means
+ * fewer happening links, not a failure.
+ */
+export function happeningMembership(trackersDir: string): Map<string, string> {
+  const dir = join(trackersDir, '..', 'ontology', 'happenings');
+  const out = new Map<string, string>();
+  if (!existsSync(dir)) return out;
+  for (const f of readdirSync(dir).filter((x) => /^\d{4}-\d{2}\.json$/.test(x)).sort()) {
+    try {
+      const file = JSON.parse(readFileSync(join(dir, f), 'utf-8')) as { happenings?: { id?: unknown; members?: { tracker?: unknown; event?: unknown }[] }[] };
+      for (const h of file.happenings ?? []) {
+        if (typeof h?.id !== 'string') continue;
+        for (const m of h.members ?? []) if (typeof m?.tracker === 'string' && typeof m?.event === 'string') out.set(`${m.tracker}/${m.event}`, h.id);
+      }
+    } catch {
+      continue;
+    }
+  }
+  return out;
+}
+
 /** Every event of a tracker's daily partitions, dated by its own `year` when that resolves to a day. */
-export function loadTrackerEvents(slug: string, trackersDir: string): ArcSourceEvent[] {
+export function loadTrackerEvents(slug: string, trackersDir: string, membership: Map<string, string> = happeningMembership(trackersDir)): ArcSourceEvent[] {
   const dir = join(trackersDir, slug, 'data', 'events');
   if (!existsSync(dir)) return [];
   const out: ArcSourceEvent[] = [];
@@ -38,13 +62,14 @@ export function loadTrackerEvents(slug: string, trackersDir: string): ArcSourceE
     for (const e of events as Array<Record<string, unknown>>) {
       if (typeof e?.id !== 'string' || typeof e?.title !== 'string' || !e.title.trim()) continue;
       const own = typeof e.year === 'string' ? resolveEventDate(e.year) : null;
+      const hp = membership.get(`${slug}/${e.id}`);
       out.push({
         tracker: slug,
         id: e.id,
         date: own && DAY.test(own) ? own : file.slice(0, 10),
         title: e.title.trim(),
         ...(typeof e.detail === 'string' ? { detail: e.detail } : {}),
-        ...(typeof e.happening === 'string' ? { happening: e.happening } : {}),
+        ...(hp ? { happening: hp } : {}),
       });
     }
   }
@@ -53,7 +78,8 @@ export function loadTrackerEvents(slug: string, trackersDir: string): ArcSourceE
 
 /** Active arcs of `slugs` as of `today`, with the relations they were built from. */
 export function activeArcsFromDisk(trackersDir: string, slugs: string[], today: string): { arcs: Arc[]; relations: EventRelation[]; events: ArcSourceEvent[] } {
-  const events = slugs.flatMap((s) => loadTrackerEvents(s, trackersDir));
+  const membership = happeningMembership(trackersDir);
+  const events = slugs.flatMap((s) => loadTrackerEvents(s, trackersDir, membership));
   const relations = proposeRelations(events).relations;
   return { arcs: activeArcs({ events, relations }, today), relations, events };
 }

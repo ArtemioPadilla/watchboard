@@ -23,16 +23,19 @@
  * names nothing, a target that already has an event of this tracker, a span
  * over WINDOW_DAYS, a pair rejected in ontology/happenings/overrides.json.
  *
- * A rejected proposal loses the field (restored to the base value if it had
- * one), spliced in place. Every decision goes to
- * ontology/ingest-audit/{YYYY-MM}/{stamp}-{scope}.json (ingest-audit.ts);
- * build-happenings.ts confirms the accepted pairs at the weekly refresh.
+ * Every proposal then leaves the event file (spliced, lib/strip-happening.ts),
+ * accepted or not: event files carry no derived ids since 2026-12-20. Every
+ * decision goes to ontology/ingest-audit/{YYYY-MM}/{stamp}-{scope}.json
+ * (ingest-audit.ts), the only record an accepted link needs: ingest-graph.ts
+ * groups the pair into ontology/happenings/ before the data commit, and
+ * build-happenings.ts at the weekly refresh.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { HAPPENING_ID_RE, type Happening } from '../../src/lib/ontology/schemas';
 import { parseLocated, prop, removeProp, replaceValue, appendProp, spliceOrStringify, type JsonNode, type TextEdit } from '../lib/json-splice';
+import { stripFiles } from './lib/strip-happening';
 import { changedEventFiles, eventsOfFile, readAtRef, EVENT_FILE, GitError } from '../lib/new-events';
 import { loadCorpus } from './lib/corpus';
 import { candidatePairs, happeningId, keyOf, MAX_EVENTS_PER_ARTICLE, WINDOW_DAYS, type HpEvent, type PairSignals } from './lib/happenings';
@@ -240,24 +243,14 @@ export function runAccept(opts: { root: string; base: string; tracker?: string; 
 
   const decisions = decideLinks(proposals, { events, happenings, rejected, drafts });
 
-  // Undo the rejected proposals in their files.
-  const byFile = new Map<string, Map<string, string | undefined>>();
-  decisions.forEach((d, i) => {
-    if (d.outcome !== 'rejected') return;
-    const p = proposals[i];
-    const m = byFile.get(p.file) ?? new Map<string, string | undefined>();
-    m.set(p.id, p.base);
-    byFile.set(p.file, m);
-  });
-  const filesChanged: string[] = [];
-  for (const [file, changes] of byFile) {
-    const abs = path.join(root, file);
-    const text = fs.readFileSync(abs, 'utf8');
-    const next = setHappeningFields(text, /\/data\/events\//.test(file), changes);
-    if (next === text) continue;
-    filesChanged.push(file);
-    if (!opts.dryRun) fs.writeFileSync(abs, next);
-  }
+  // Every proposal leaves the event file, accepted or not: membership is
+  // derived data and lives in ontology/happenings/ only. An accepted link
+  // is kept by its audit record (below): ingest-graph.ts groups the pair at
+  // write time and build-happenings.ts at the weekly rebuild.
+  const only = new Map<string, Set<string>>();
+  for (const p of proposals) only.set(p.file, new Set([...(only.get(p.file) ?? []), p.id]));
+  const strip = stripFiles(root, [...only.keys()], { dryRun: opts.dryRun, only });
+  const filesChanged = strip.english;
 
   const scope = opts.tracker ?? opts.pipeline;
   const file = auditPath(root, opts.now, scope.replace(/[^a-z0-9-]/g, '-'));
@@ -288,7 +281,7 @@ export function main(argv: string[], log: (s: string) => void = console.log, roo
   const acc = run.decisions.filter((d) => d.outcome === 'accepted').length;
   log(`[ingest-accept] ${run.decisions.length} happening links proposed: ${acc} accepted, ${run.decisions.length - acc} rejected${run.auditFile ? `; audit ${dry ? '(not written) ' : ''}${run.auditFile}` : ''}`);
   for (const d of run.decisions) log(`  ${d.outcome === 'accepted' ? 'accept' : 'reject'}  ${d.event} -> ${d.proposed}  [${d.rule}] ${d.reason}`);
-  if (run.filesChanged.length) log(`[ingest-accept] ${dry ? 'would remove' : 'removed'} rejected links in ${run.filesChanged.length} files: ${run.filesChanged.join(', ')}`);
+  if (run.filesChanged.length) log(`[ingest-accept] ${dry ? 'would remove' : 'removed'} the proposed ids from ${run.filesChanged.length} event files (decisions kept in the audit): ${run.filesChanged.join(', ')}`);
   return 0;
 }
 

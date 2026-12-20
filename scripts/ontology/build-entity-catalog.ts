@@ -53,7 +53,7 @@ export const SEARCH_LIMIT = 3;
 export const MAX_ACTORS = 260;
 export const MAX_PLACES = 120;
 
-interface Cache {
+export interface Cache {
   version: 1;
   fetchedAt: string;
   states?: { rows: { qid: string; iso2: string; sitelinks: number; sovereign: boolean; coords?: { lat: number; lon: number } }[] };
@@ -129,7 +129,7 @@ async function fetchDemonyms(qids: string[], cache: Cache): Promise<void> {
   cache.stateDemonyms = sortObj(out);
 }
 
-async function search(terms: string[], cache: Cache): Promise<void> {
+export async function search(terms: string[], cache: Cache, limit = SEARCH_LIMIT): Promise<void> {
   const todo = terms.filter((t) => !(t in cache.search));
   for (let i = 0; i < todo.length; i += 20) {
     const batch = todo.slice(i, i + 20);
@@ -138,7 +138,7 @@ async function search(terms: string[], cache: Cache): Promise<void> {
         VALUES ?term { ${batch.map(lit).join(' ')} }
         SERVICE wikibase:mwapi {
           bd:serviceParam wikibase:endpoint "www.wikidata.org"; wikibase:api "EntitySearch";
-            mwapi:search ?term; mwapi:language "en"; mwapi:limit "${SEARCH_LIMIT}" .
+            mwapi:search ?term; mwapi:language "en"; mwapi:limit "${limit}" .
           ?item wikibase:apiOutputItem mwapi:item . ?ordinal wikibase:apiOrdinal true .
         }
       }`);
@@ -153,7 +153,7 @@ async function search(terms: string[], cache: Cache): Promise<void> {
   if (todo.length) console.log();
 }
 
-async function fetchItems(qids: string[], cache: Cache): Promise<void> {
+export async function fetchItems(qids: string[], cache: Cache): Promise<void> {
   const todo = qids.filter((q) => !(q in cache.items) || cache.items[q].isClass === undefined);
   for (let i = 0; i < todo.length; i += 100) {
     const batch = todo.slice(i, i + 100);
@@ -183,7 +183,7 @@ async function fetchItems(qids: string[], cache: Cache): Promise<void> {
   }
 }
 
-async function fetchClasses(classQids: string[], cache: Cache): Promise<void> {
+export async function fetchClasses(classQids: string[], cache: Cache): Promise<void> {
   const todo = classQids.filter((c) => !(c in cache.classes));
   const roots = CLASS_ROOTS.map((r) => `wd:${r.qid}`).join(' ');
   for (let i = 0; i < todo.length; i += 40) {
@@ -204,7 +204,7 @@ async function fetchClasses(classQids: string[], cache: Cache): Promise<void> {
   if (todo.length) console.log();
 }
 
-async function fetchItemLabels(qids: string[], cache: Cache): Promise<void> {
+export async function fetchItemLabels(qids: string[], cache: Cache): Promise<void> {
   const todo = qids.filter((q) => cache.items[q] && !Object.keys(cache.items[q].labels ?? {}).length);
   const got = await fetchLabels(todo);
   for (const q of todo) {
@@ -217,7 +217,7 @@ async function fetchItemLabels(qids: string[], cache: Cache): Promise<void> {
 
 // ── catalog assembly (pure over the cache) ──
 
-function dedupeAliases(labels: Partial<Record<string, string>>, aliases: Partial<Record<string, string[]>> | undefined): Entity['aliases'] {
+export function dedupeAliases(labels: Partial<Record<string, string>>, aliases: Partial<Record<string, string[]>> | undefined): Entity['aliases'] {
   const out: Record<string, string[]> = {};
   const seen = new Set(Object.values(labels).filter(Boolean).map((l) => normalizeName(l!)));
   for (const lang of LANGS) {
@@ -232,7 +232,7 @@ function dedupeAliases(labels: Partial<Record<string, string>>, aliases: Partial
   return out;
 }
 
-function labelsOf(raw: Partial<Record<string, string>> | undefined, fallback: string): Entity['labels'] {
+export function labelsOf(raw: Partial<Record<string, string>> | undefined, fallback: string): Entity['labels'] {
   const out: Record<string, string> = { en: raw?.en ?? raw?.es ?? raw?.fr ?? raw?.pt ?? fallback };
   for (const l of ['es', 'fr', 'pt'] as const) if (raw?.[l]) out[l] = raw[l]!;
   return out as Entity['labels'];

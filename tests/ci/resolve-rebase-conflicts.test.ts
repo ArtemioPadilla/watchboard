@@ -76,3 +76,47 @@ describe('resolve-rebase-conflicts.sh', () => {
     expect(git(job, 'log', '-1', '--format=%s').trim()).toBe('job');
   });
 });
+
+describe('resolve-rebase-conflicts.sh: ontology files written at ingestion', () => {
+  /** Like conflicted(), but with a JSON base so the three-way modes see what each side changed. */
+  function conflicted3(base: Record<string, string>, mainFiles: Record<string, string>, jobFiles: Record<string, string>) {
+    const root = mkdtempSync(join(tmpdir(), 'rrc3-'));
+    const origin = join(root, 'o.git'); git(root, 'init', '-q', '--bare', '-b', 'main', origin);
+    const a = join(root, 'a'); git(root, 'clone', '-q', origin, a);
+    git(a, 'config', 'user.email', 'a@b'); git(a, 'config', 'user.name', 't');
+    for (const [f, s] of Object.entries(base)) put(a, f, s);
+    git(a, 'add', '.'); git(a, 'commit', '-qm', 'base'); git(a, 'push', '-q', 'origin', 'main');
+    const job = join(root, 'job'); git(root, 'clone', '-q', origin, job);
+    git(job, 'config', 'user.email', 'a@b'); git(job, 'config', 'user.name', 't');
+    for (const [f, s] of Object.entries(mainFiles)) put(a, f, s);
+    git(a, 'commit', '-qam', 'main'); git(a, 'push', '-q', 'origin', 'main');
+    for (const [f, s] of Object.entries(jobFiles)) put(job, f, s);
+    git(job, 'commit', '-qam', 'job');
+    expect(spawnSync('git', ['pull', '--rebase', 'origin', 'main'], { cwd: job }).status).not.toBe(0);
+    return job;
+  }
+  const ee = (events: Record<string, unknown>) => {
+    const lines = Object.keys(events).sort().map((id) => `    ${JSON.stringify(id)}: ${JSON.stringify(events[id])}`);
+    return `{\n  "version": 1,\n  "tracker": "yemen-conflict",\n  "catalog": "2026-12-14T00:00:00.000Z",\n  "events": {\n${lines.join(',\n')}\n  }\n}\n`;
+  };
+  const hp = (id: string, members: [string, string][]) => ({ id, date: '2026-12-10', title: 't', members: members.map(([tracker, event]) => ({ tracker, event, date: '2026-12-10', title: 't' })), sources: [], articles: [] });
+  const month = (list: unknown[]) => `{\n  "version": 1,\n  "month": "2026-12",\n  "happenings": [\n${list.map((h) => `    ${JSON.stringify(h)}`).join(',\n')}\n  ]\n}\n`;
+
+  it('merges event-entities lines by id, three-way, and happenings by id with main winning a shared member', () => {
+    const EE = 'ontology/event-entities/yemen-conflict.json';
+    const HP = 'ontology/happenings/2026-12.json';
+    const A = { entities: ['Q805'] };
+    const job = conflicted3(
+      { [EE]: ee({ a: A, b: A, c: A }), [HP]: month([hp('hp_20261210_aaaaaa', [['x', '1'], ['y', '1']])]) },
+      // main: the weekly rebuild re-extracted b (and c), and grouped y/2 with z/2
+      { [EE]: ee({ a: A, b: { entities: ['Q805', 'Q1'] }, c: { entities: ['Q2'] } }), [HP]: month([hp('hp_20261210_aaaaaa', [['x', '1'], ['y', '1']]), hp('hp_20261210_bbbbbb', [['y', '2'], ['z', '2']])]) },
+      // job: added d, removed c; grouped y/2 with w/2 (clashes with main) and q/3 with r/3
+      { [EE]: ee({ a: A, b: A, d: { entities: ['Q3'] } }), [HP]: month([hp('hp_20261210_aaaaaa', [['x', '1'], ['y', '1']]), hp('hp_20261210_cccccc', [['y', '2'], ['w', '2']]), hp('hp_20261210_dddddd', [['q', '3'], ['r', '3']])]) },
+    );
+    const r = spawnSync('bash', [SCRIPT, 'yemen-conflict'], { cwd: job, encoding: 'utf8' });
+    expect(r.status, r.stdout + r.stderr).toBe(0);
+    expect(readFileSync(join(job, EE), 'utf8')).toBe(ee({ a: A, b: { entities: ['Q805', 'Q1'] }, d: { entities: ['Q3'] } }));
+    expect(read(job, HP).happenings.map((h: { id: string }) => h.id)).toEqual(['hp_20261210_aaaaaa', 'hp_20261210_bbbbbb', 'hp_20261210_dddddd']);
+    expect(git(job, 'status', '--porcelain')).toBe('');
+  });
+});

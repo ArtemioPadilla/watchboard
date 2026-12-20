@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { resolveEventDate } from '../../../src/lib/timeline-utils';
+import { happeningsOfTexts, membershipOf, MONTH_FILE_RE } from './happening-store';
 
 export interface CorpusSource {
   name?: string;
@@ -35,7 +36,13 @@ export interface CorpusEvent {
   /** Path relative to the repo root, e.g. trackers/x/data/events/2026-05-02.json. */
   file: string;
   origin: 'partition' | 'timeline';
-  /** The event's `happening` id (ON-06), when it has one. */
+  /**
+   * The happening (ON-06) the event belongs to, joined from
+   * ontology/happenings/ (lib/happening-store.ts). Never read from the event
+   * file: event files carry no derived ids since 2026-12-20, and a
+   * `happening` an ingestion agent writes there is only a proposal for
+   * ingest-accept.ts.
+   */
   happening?: string;
 }
 
@@ -66,6 +73,9 @@ export interface LoadOptions {
   keepTexts?: boolean;
 }
 
+/** Where the happening month files live, relative to the repo root. */
+export const HAPPENINGS_DIR = 'ontology/happenings';
+
 type Reader = { list(): string[]; read(rel: string): string | null; readMany(rels: string[]): Map<string, string> };
 
 function fsReader(root: string): Reader {
@@ -83,6 +93,8 @@ function fsReader(root: string): Reader {
         const ev = path.join(dir, 'data', 'events');
         if (fs.existsSync(ev)) for (const f of fs.readdirSync(ev).sort()) if (f.endsWith('.json')) out.push(`trackers/${slug}/data/events/${f}`);
       }
+      const hp = path.join(root, HAPPENINGS_DIR);
+      if (fs.existsSync(hp)) for (const f of fs.readdirSync(hp).sort()) if (MONTH_FILE_RE.test(f)) out.push(`${HAPPENINGS_DIR}/${f}`);
       return out;
     },
     read(rel) {
@@ -97,10 +109,12 @@ function fsReader(root: string): Reader {
 }
 
 function gitReader(root: string, ref: string): Reader {
-  const ls = spawnSync('git', ['-C', root, 'ls-tree', '-r', '--name-only', ref, 'trackers/'], { encoding: 'utf8', maxBuffer: 64 << 20 });
+  const ls = spawnSync('git', ['-C', root, 'ls-tree', '-r', '--name-only', ref, 'trackers/', `${HAPPENINGS_DIR}/`], { encoding: 'utf8', maxBuffer: 64 << 20 });
   if (ls.status !== 0) throw new Error(`git ls-tree ${ref} failed: ${ls.stderr}`);
   const all = ls.stdout.split('\n').filter(Boolean);
-  const wanted = all.filter((p) => /^trackers\/[^/]+\/(tracker\.json|data\/timeline\.json|data\/map-points\.json|data\/events\/[^/]+\.json)$/.test(p)).sort();
+  const wanted = all
+    .filter((p) => /^trackers\/[^/]+\/(tracker\.json|data\/timeline\.json|data\/map-points\.json|data\/events\/[^/]+\.json)$/.test(p) || /^ontology\/happenings\/\d{4}-\d{2}\.json$/.test(p))
+    .sort();
   return {
     list: () => wanted,
     read(rel) { return this.readMany([rel]).get(rel) ?? null; },
@@ -144,7 +158,6 @@ function asEvent(raw: any, tracker: string, file: string, origin: CorpusEvent['o
     sources: Array.isArray(raw.sources) ? raw.sources.filter((s: unknown) => s && typeof s === 'object') : [],
     file,
     origin,
-    ...(typeof raw.happening === 'string' ? { happening: raw.happening } : {}),
   };
 }
 
@@ -192,6 +205,12 @@ export function loadCorpus(opts: LoadOptions = {}): Corpus {
       if (!Array.isArray(eras)) continue;
       for (const era of eras) for (const raw of era?.events ?? []) { const e = asEvent(raw, slug, f, 'timeline', null); if (e) events.push(e); }
     }
+  }
+  // Membership lives in ontology/happenings/ only (lib/happening-store.ts).
+  const membership = membershipOf(happeningsOfTexts([...texts].filter(([f]) => f.startsWith(`${HAPPENINGS_DIR}/`))));
+  for (const e of events) {
+    const hp = membership.get(`${e.tracker}/${e.id}`);
+    if (hp) e.happening = hp;
   }
   if (!opts.keepTexts) for (const f of [...texts.keys()]) if (!f.endsWith('tracker.json')) texts.delete(f);
   return { trackers, events, texts };
