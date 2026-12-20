@@ -10,6 +10,8 @@ import { relatedLinks, type Relation } from '../../lib/related-links';
 import type { TrackerConfig } from '../../lib/tracker-config';
 import { neighbourEvidence, pageGraph } from '../../lib/ontology/page-graph';
 import { t, tf, trackerHref, type Locale } from '../../i18n/translations';
+import { explorerPagePath } from '../../lib/ontology/explorer-view';
+import { exploreLinkLabel } from '../../lib/ontology/explorer-i18n';
 
 interface Props {
   config: TrackerConfig;
@@ -52,10 +54,13 @@ const RELATION_KEY: Record<Relation, Parameters<typeof t>[0]> = {
         </li>
       ))}
     </ul>
+    <p class="related-explore"><a href={explorerPagePath(locale, basePath, { k: 't', id: config.slug })} data-graph-explore>{exploreLinkLabel(locale)} →</a></p>
   </section>
 )}
 
 <style>
+  .related-explore { margin: 0.5rem 0 0; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; }
+  .related-explore a { color: var(--accent-blue); }
   .related-trackers {
     max-width: 900px;
     margin: 0 auto 1.5rem;

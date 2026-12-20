@@ -72,9 +72,12 @@ describe('event page: also in (ON-09)', () => {
       expect(block).toContain(graph.trackerNames.get(e.tracker)!);
       expect(block).toContain(`datetime="${e.date}"`);
     }
-    // Every link points at a page this build creates.
+    // Every event link points at a page this build creates.
     const built = new Set(paths.map((p) => `/${p.params.tracker}/events/${p.params.slug}/`));
-    for (const m of block.matchAll(/href="([^"]+)"/g)) expect(built.has(m[1]), m[1]).toBe(true);
+    for (const m of block.matchAll(/<a href="([^"]+)"(?![^>]*data-graph-explore)/g)) expect(built.has(m[1]), m[1]).toBe(true);
+    // …and "Explore connections" opens the shared happening in the graph explorer.
+    const happening = graph.graph.happeningOfEvent.get(`${shared.params.tracker}/${shared.props.event.id}`);
+    expect(block).toContain(`href="/graph/?node=h:${happening}" data-graph-explore`);
   });
 
   it('renders no "Also in" block for an event no happening groups', () => {

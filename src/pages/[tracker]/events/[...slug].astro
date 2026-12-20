@@ -35,6 +35,9 @@ import { eventTypeBadge as typeBadge } from '../../../lib/ontology/event-types';
 import { alsoIn, eventActors, eventEntitiesJsonLd, pageGraph, type AlsoInEntry } from '../../../lib/ontology/page-graph';
 import AlsoIn from '../../../components/static/AlsoIn.astro';
 import KeyActors from '../../../components/static/KeyActors.astro';
+import { eventExploreNode } from '../../../lib/ontology/explorer';
+import { explorerPagePath } from '../../../lib/ontology/explorer-view';
+import { exploreLinkLabel } from '../../../lib/ontology/explorer-i18n';
 import { entityPath, hasEntityPage } from '../../../lib/ontology/entity-path';
 import { t } from '../../../i18n/translations';
 import Footer from '../../../components/static/Footer.astro';
@@ -358,9 +361,9 @@ const pageDescription = eventMetaDescription(event.detail);
           <p>{event.detail}</p>
         </section>
 
-        <KeyActors actors={keyActors} heading={t('graph.keyActors', 'en')} hrefFor={(id) => (hasEntityPage(id) ? entityPath(id, 'en', basePath) : undefined)} />
+        <KeyActors actors={keyActors} heading={t('graph.keyActors', 'en')} hrefFor={(id) => (hasEntityPage(id) ? entityPath(id, 'en', basePath) : undefined)} explore={{ href: explorerPagePath('en', basePath, keyActors[0] ? { k: 'e', id: keyActors[0].id } : { k: 't', id: config.slug }), label: exploreLinkLabel('en') }} />
 
-        <AlsoIn entries={alsoInEntries} locale="en" basePath={basePath} />
+        <AlsoIn entries={alsoInEntries} locale="en" basePath={basePath} explore={{ href: explorerPagePath('en', basePath, eventExploreNode(graph.graph, config.slug, event.id)), label: exploreLinkLabel('en') }} />
 
         {/* Media gallery */}
         {media.length > 0 && (

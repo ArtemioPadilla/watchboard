@@ -13,9 +13,11 @@ interface Props {
   entries: AlsoInEntry[];
   locale: Locale;
   basePath: string;
+  /** "Explore connections" link to the graph explorer (/graph/), with its label. */
+  explore?: { href: string; label: string };
 }
 
-const { entries, locale, basePath } = Astro.props;
+const { entries, locale, basePath, explore } = Astro.props;
 // Event permalinks exist in English only (src/pages/[tracker]/events/), so the
 // link carries no locale prefix; a localized page marks it as English.
 const hreflang = locale === 'en' ? undefined : 'en';
@@ -35,6 +37,7 @@ const hreflang = locale === 'en' ? undefined : 'en';
         </li>
       ))}
     </ul>
+    {explore && <p class="graph-explore-link"><a href={explore.href} data-graph-explore>{explore.label} →</a></p>}
   </section>
 )}
 
@@ -91,6 +94,8 @@ const hreflang = locale === 'en' ? undefined : 'en';
   a.also-in-link { color: var(--accent-blue); text-decoration: none; }
   a.also-in-link:hover { text-decoration: underline; }
   span.also-in-link { color: var(--text-secondary); }
+  .graph-explore-link { margin: 0.5rem 0 0; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; }
+  .graph-explore-link a { color: var(--accent-blue); }
   @media (max-width: 600px) {
     .also-in-item { grid-template-columns: auto 1fr; }
     .also-in-link { grid-column: 1 / -1; }
