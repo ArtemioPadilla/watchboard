@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { loadStatementIndex } from '../../src/lib/ontology/statements-node';
 import { makeRoot } from '../../tests/fixtures/statements-root';
-import { appendStatements, applyKpis, foldInbox, main, parseRate, proposalsOf, trackerEvents, validateProposals } from './statements-write';
+import { resolveSubject, appendStatements, applyKpis, foldInbox, main, parseRate, proposalsOf, trackerEvents, validateProposals } from './statements-write';
 
 const NOW = new Date('2026-12-20T06:00:00Z');
 let roots: string[] = [];
@@ -132,5 +132,25 @@ describe('CLI', () => {
     expect(log.join('\n')).toMatch(/rejected .*does not name Yair Lapid/);
     expect(JSON.parse(readFileSync(join(r, 'ontology/statements/inbox/run-1-israel-watch.json'), 'utf8')).statements).toHaveLength(1);
     expect(main(['ingest', '--pipeline', 'bogus', '--tracker', 'israel-watch'], r, NOW)).toBe(2);
+  });
+});
+
+describe('resolveSubject on the real subjects registry', () => {
+  const idx = loadStatementIndex(process.cwd(), { fresh: true });
+  it.each([
+    // The three the nightly of 2026-12-20 proposed; two were refused as unknown.
+    ['Central Bank of the Republic of Türkiye', 'local:central-bank-of-turkey'],
+    ['Bank Indonesia', 'local:bank-indonesia'],
+    ['Banco de México', 'local:banxico'],
+    ["Türkiye's central bank", 'local:central-bank-of-turkey'],
+    ['Central Bank of Indonesia', 'local:bank-indonesia'],
+    ['Central Bank of South Korea', 'local:bank-of-korea'],
+    ['PBOC', 'local:peoples-bank-of-china'],
+  ])('%s → %s', (name, id) => {
+    expect(resolveSubject(idx, 'policyRate', name)?.id).toBe(id);
+  });
+  it('names no bank for a country without one in the registry, or for a word that is no country', () => {
+    expect(resolveSubject(idx, 'policyRate', 'Central Bank of Peru Holdings Ltd')).toBeNull();
+    expect(resolveSubject(idx, 'policyRate', 'Central Bank')).toBeNull();
   });
 });

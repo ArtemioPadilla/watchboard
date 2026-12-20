@@ -1371,6 +1371,57 @@
       ],
       "recordedAt": "2026-12-20T14:40:54Z",
       "recordedBy": "nightly"
+    },
+    {
+      "id": "st-cfa975eacb8a",
+      "subject": "local:bank-indonesia",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 6.25,
+        "unit": "percent"
+      },
+      "validFrom": "2026-12-16",
+      "sources": [
+        {
+          "url": "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2827126.aspx",
+          "name": "Bank Indonesia",
+          "tier": 1,
+          "tracker": "indonesia",
+          "eventId": "bank-indonesia-raises-rate-to-6-25-2026-12-16"
+        }
+      ],
+      "recordedAt": "2026-12-20T17:33:44Z",
+      "recordedBy": "nightly"
+    },
+    {
+      "id": "st-2e21cc61ac36",
+      "subject": "local:central-bank-of-turkey",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 36,
+        "unit": "percent"
+      },
+      "validFrom": "2026-12-10",
+      "sources": [
+        {
+          "url": "https://www.hurriyetdailynews.com/central-bank-holds-rate-at-36-percent-230396",
+          "name": "Hürriyet Daily News",
+          "tier": 2,
+          "tracker": "turkey",
+          "eventId": "cbrt-holds-policy-rate-at-36-percent-dec-2026"
+        },
+        {
+          "url": "https://www.turkiyetoday.com/business/turkiyes-central-bank-keeps-policy-rate-unchanged-at-36-3234243",
+          "name": "Türkiye Today",
+          "tier": 3,
+          "tracker": "turkey",
+          "eventId": "cbrt-holds-policy-rate-at-36-percent-dec-2026"
+        }
+      ],
+      "recordedAt": "2026-12-20T17:33:44Z",
+      "recordedBy": "nightly"
     }
   ]
 }
