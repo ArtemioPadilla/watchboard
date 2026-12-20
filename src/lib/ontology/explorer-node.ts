@@ -66,8 +66,15 @@ function bestTier(sources: RawEvent['sources']): number | null {
   return best;
 }
 
-/** One tracker's events, keyed by id; the first occurrence of an id wins. */
-export function readExplorerEvents(trackerDir: string, slug: string): Map<string, ExplorerEventInput> {
+/**
+ * One tracker's events, keyed by id; the first occurrence of an id wins.
+ * `membership` (`tracker/event` → happening id, the graph's
+ * `happeningOfEvent`) says which shared fact an event belongs to: since the
+ * graph is fed at write time, event files carry no `happening` field
+ * (the ontology happenings files are the only record); a field still present in an old
+ * file is used only when the membership has no entry.
+ */
+export function readExplorerEvents(trackerDir: string, slug: string, membership: ReadonlyMap<string, string> = new Map()): Map<string, ExplorerEventInput> {
   const out = new Map<string, ExplorerEventInput>();
   const add = (ev: RawEvent, year: string) => {
     if (typeof ev?.id !== 'string' || out.has(ev.id)) return;
@@ -81,7 +88,10 @@ export function readExplorerEvents(trackerDir: string, slug: string): Map<string
       tier: bestTier(ev.sources),
       typeId: resolveTypeId(ev.type),
       ...(ev.status === 'unverified' ? { unverified: true } : {}),
-      ...(typeof ev.happening === 'string' ? { happening: ev.happening } : {}),
+      ...((): { happening?: string } => {
+        const hp = membership.get(`${slug}/${ev.id}`) ?? (typeof ev.happening === 'string' ? ev.happening : undefined);
+        return hp ? { happening: hp } : {};
+      })(),
     });
   };
   const timeline = readJson(join(trackerDir, 'data', 'timeline.json'));
@@ -132,7 +142,7 @@ export async function buildExplorerFromDisk(root: string, input: GraphInput, gra
   const asOf = now.toISOString().slice(0, 10);
   const events = new Map<string, ExplorerEventInput>();
   for (const slug of [...graph.trackers.keys()].sort()) {
-    for (const [id, ev] of readExplorerEvents(join(root, 'trackers', slug), slug)) events.set(`${slug}/${id}`, ev);
+    for (const [id, ev] of readExplorerEvents(join(root, 'trackers', slug), slug, graph.happeningOfEvent)) events.set(`${slug}/${id}`, ev);
   }
   const arcEvents: ArcEvent[] = [...events.values()].map((e) => ({
     tracker: e.tracker,

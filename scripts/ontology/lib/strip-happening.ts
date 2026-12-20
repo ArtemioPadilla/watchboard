@@ -9,16 +9,16 @@
  * also removes one that slipped through) and by ingest-accept.ts, which
  * reads an ingestion agent's `happening` as a proposal and then removes it.
  *
- * A translated copy (`data-{locale}/`) that was current for the English file
- * (its sha256 recorded in translation-hashes.json) loses the field too and
- * its hash moves to the new English bytes: the strings did not change, so it
- * still translates exactly today's English and stays served
- * (src/lib/locale-data.ts). A copy that was already stale is left alone.
+ * Its translated copies (`data-{locale}/`) lose the field too, so no copy
+ * keeps a membership the English file no longer has. translation-hashes.json
+ * is not touched: since hashes v3 (#708) a hash covers only the translatable
+ * strings (`projectionHash`, src/lib/locale-data.ts), which `happening` is
+ * not, so a translation that was current stays current. (Under v2 the hash
+ * was the English file's sha256 and had to move with every byte.)
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseLocated, prop, removeProp, spliceOrStringify, type JsonNode, type TextEdit } from '../../lib/json-splice';
-import { readHashes, sha256, writeHashes } from '../../lib/translation-run';
 
 function eventNodes(root: JsonNode, parsed: unknown, partition: boolean): { node: JsonNode; obj: Record<string, unknown> }[] {
   const out: { node: JsonNode; obj: Record<string, unknown> }[] = [];
@@ -66,7 +66,7 @@ export interface StripResult {
   english: string[];
   /** Translated copies changed with them. */
   locale: string[];
-  /** translation-hashes.json files rewritten. */
+  /** translation-hashes.json files rewritten: none since hashes v3 (kept for the callers' reports). */
   hashes: string[];
   failures: string[];
 }
@@ -77,7 +77,6 @@ export interface StripResult {
  */
 export function stripFiles(root: string, files: string[], opts: { dryRun?: boolean; only?: Map<string, Set<string>> } = {}): StripResult {
   const res: StripResult = { english: [], locale: [], hashes: [], failures: [] };
-  const hashUpdates = new Map<string, Map<string, { locale: string; next: string }[]>>();
   for (const rel of [...new Set(files)].sort()) {
     const m = rel.match(/^trackers\/([^/]+)\/data\/(events\/[^/]+\.json|timeline\.json)$/);
     if (!m) continue;
@@ -89,12 +88,12 @@ export function stripFiles(root: string, files: string[], opts: { dryRun?: boole
     if (next == null) continue;
     res.english.push(rel);
     if (!opts.dryRun) fs.writeFileSync(abs, next);
-    // Translations that were current for the old bytes follow.
+    // Its translated copies follow (hashes stay: see the header).
     const trackerDir = path.join(root, 'trackers', m[1]);
-    const hashes = readHashes(trackerDir);
-    const old = sha256(text);
-    for (const [locale, entry] of Object.entries(hashes.locales)) {
-      if (entry.hashes[m[2]] !== old) continue;
+    const locales = fs.existsSync(trackerDir)
+      ? fs.readdirSync(trackerDir).map((d) => /^data-([a-z]{2})$/.exec(d)?.[1]).filter((l): l is string => !!l).sort()
+      : [];
+    for (const locale of locales) {
       const lrel = `trackers/${m[1]}/data-${locale}/${m[2]}`;
       const labs = path.join(root, lrel);
       if (!fs.existsSync(labs)) continue;
@@ -105,16 +104,7 @@ export function stripFiles(root: string, files: string[], opts: { dryRun?: boole
         res.locale.push(lrel);
         if (!opts.dryRun) fs.writeFileSync(labs, lnext);
       }
-      const list = hashUpdates.get(trackerDir) ?? new Map();
-      list.set(m[2], [...(list.get(m[2]) ?? []), { locale, next: sha256(next) }]);
-      hashUpdates.set(trackerDir, list);
     }
-  }
-  for (const [trackerDir, byRel] of [...hashUpdates].sort(([a], [b]) => a.localeCompare(b))) {
-    const hashes = readHashes(trackerDir);
-    for (const [rel, ups] of byRel) for (const u of ups) hashes.locales[u.locale].hashes[rel] = u.next;
-    res.hashes.push(path.relative(root, path.join(trackerDir, 'translation-hashes.json')));
-    if (!opts.dryRun) writeHashes(trackerDir, hashes);
   }
   return res;
 }

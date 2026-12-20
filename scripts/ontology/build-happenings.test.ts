@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { stripFiles, stripText } from './lib/strip-happening';
-import { readHashes, sha256, writeHashes } from '../lib/translation-run';
+import { writeHashes } from '../lib/translation-run';
 
 const partition = `[
   {
@@ -39,23 +39,21 @@ describe('stripText: happening ids leave the event files (2026-12-20)', () => {
   });
 });
 
-describe('stripFiles: a current translation follows its English file', () => {
-  it('strips the translated copy and moves its hash only when it was current', () => {
+describe('stripFiles: translated copies follow their English file', () => {
+  it('strips every translated copy and leaves translation-hashes.json alone (v3 hashes cover only translatable strings)', () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'strip-hp-'));
     const put = (rel: string, text: string) => { fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true }); fs.writeFileSync(path.join(root, rel), text); };
     put('trackers/t/data/events/2026-01-01.json', partition);
-    put('trackers/t/data/events/2026-01-02.json', partition);
     const es = partition.replace('"title": "T"', '"title": "T-es"');
     put('trackers/t/data-es/events/2026-01-01.json', es);
-    put('trackers/t/data-es/events/2026-01-02.json', es);
-    writeHashes(path.join(root, 'trackers/t'), { version: 2, locales: { es: { hashes: { 'events/2026-01-01.json': sha256(partition), 'events/2026-01-02.json': 'stale' } } } });
-    const r = stripFiles(root, ['trackers/t/data/events/2026-01-01.json', 'trackers/t/data/events/2026-01-02.json']);
-    expect(r.english).toHaveLength(2);
+    const hashes = { version: 3 as const, locales: { es: { lastTranslated: '2026-01-02T00:00:00Z', hashes: { 'events/2026-01-01.json': 'projection-hash' } } } };
+    writeHashes(path.join(root, 'trackers/t'), hashes);
+    const before = fs.readFileSync(path.join(root, 'trackers/t/translation-hashes.json'), 'utf8');
+    const r = stripFiles(root, ['trackers/t/data/events/2026-01-01.json']);
+    expect(r.english).toEqual(['trackers/t/data/events/2026-01-01.json']);
     expect(r.locale).toEqual(['trackers/t/data-es/events/2026-01-01.json']);
-    const h = readHashes(path.join(root, 'trackers/t')).locales.es.hashes;
-    expect(h['events/2026-01-01.json']).toBe(sha256(clean));
-    expect(h['events/2026-01-02.json']).toBe('stale');
+    expect(r.hashes).toEqual([]);
+    expect(fs.readFileSync(path.join(root, 'trackers/t/translation-hashes.json'), 'utf8')).toBe(before);
     expect(fs.readFileSync(path.join(root, 'trackers/t/data-es/events/2026-01-01.json'), 'utf8')).toBe(clean.replace('"title": "T"', '"title": "T-es"'));
-    expect(fs.readFileSync(path.join(root, 'trackers/t/data-es/events/2026-01-02.json'), 'utf8')).toBe(es);
   });
 });
