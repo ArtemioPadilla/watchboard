@@ -11,6 +11,7 @@ import MotionToggle from '../shared/MotionToggle';
 import { useMotionPreference } from '../shared/useMotionPreference';
 import { sizedThumbnail, SMALL_THUMB_WIDTH } from '../../../lib/media-utils';
 import { fallbackLang, localizedHeadline } from '../../../lib/fallback-lang';
+import { osmTileUrl, thumbReferrerPolicy } from '../../../lib/map-tile';
 
 interface TrackerForOverlay {
   slug: string;
@@ -58,16 +59,6 @@ interface BroadcastOverlayProps {
 }
 
 const HOVER_GRACE_MS = 500;
-
-/** OSM tile fallback for the compact thumbnail — mirrors MobileStoryCarousel's 3-tier approach. */
-function mapTileUrl(lat: number, lon: number, zoom = 5): string {
-  const n = Math.pow(2, zoom);
-  const x = Math.floor(((lon + 180) / 360) * n);
-  const y = Math.floor(
-    ((1 - Math.log(Math.tan((lat * Math.PI) / 180) + 1 / Math.cos((lat * Math.PI) / 180)) / Math.PI) / 2) * n,
-  );
-  return `https://tile.openstreetmap.org/${zoom}/${x}/${y}.png`;
-}
 
 export default function BroadcastOverlay(props: BroadcastOverlayProps) {
   return (
@@ -148,7 +139,7 @@ function BroadcastOverlayInner({
   }, []);
   const mediaThumbUrl = featuredTracker?.latestEventMedia?.url;
   const tileThumbUrl = featuredTracker?.mapCenter
-    ? mapTileUrl(featuredTracker.mapCenter.lat, featuredTracker.mapCenter.lon)
+    ? osmTileUrl(featuredTracker.mapCenter.lat, featuredTracker.mapCenter.lon)
     : undefined;
   const compactThumbUrl =
     mediaThumbUrl && !failedThumbUrls.has(mediaThumbUrl)
@@ -457,7 +448,7 @@ function BroadcastOverlayInner({
                     height={64}
                     loading="lazy"
                     decoding="async"
-                    referrerPolicy="no-referrer"
+                    referrerPolicy={thumbReferrerPolicy(compactThumbUrl)}
                     onError={() => markThumbFailed(compactThumbUrl)}
                   />
                 )}

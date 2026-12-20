@@ -12,6 +12,7 @@ import {
   computeDomainCounts,
   getVisibleDomains,
 } from '../../lib/tracker-directory-utils';
+import { osmTileUrl, thumbReferrerPolicy } from '../../lib/map-tile';
 
 interface Props {
   trackers: TrackerCardData[];
@@ -515,15 +516,6 @@ const S = {
 
 // ── Thumbnail helpers ──
 
-function osmTileUrl(lat: number, lon: number, z = 5): string {
-  const n = Math.pow(2, z);
-  const x = Math.floor(((lon + 180) / 360) * n);
-  const y = Math.floor(
-    ((1 - Math.log(Math.tan((lat * Math.PI) / 180) + 1 / Math.cos((lat * Math.PI) / 180)) / Math.PI) / 2) * n,
-  );
-  return `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
-}
-
 function CardImage({ tracker }: { tracker: TrackerCardData }) {
   const [loaded, setLoaded] = useState(false);
   // onError degrades through tiers: event media → OSM tile → hidden (the
@@ -547,7 +539,7 @@ function CardImage({ tracker }: { tracker: TrackerCardData }) {
         alt=""
         style={{ ...S.cardImageImg, opacity: loaded ? 1 : 0 }}
         loading="lazy"
-        referrerPolicy="no-referrer"
+        referrerPolicy={thumbReferrerPolicy(url)}
         onLoad={() => setLoaded(true)}
         onError={() => {
           setLoaded(false);

@@ -38,6 +38,21 @@ describe('MediaItemSchema fingerprint fields', () => {
 // ── E4-05: a thumbnail must be an image ──
 
 describe('thumbnailProblem', () => {
+  // A Bluesky post page's og:image is its author's avatar: Reuters' and AP's
+  // logos stood in for 20 of the 136 homepage photos on 2026-12-20.
+  it('rejects Bluesky avatars and site logos as event photos', () => {
+    expect(thumbnailProblem('https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:abc/bafkrei@jpeg')).toBe('logo');
+    expect(thumbnailProblem('https://cdn.bsky.app/img/avatar/plain/did:plc:abc/bafkrei@jpeg')).toBe('logo');
+    expect(thumbnailProblem('https://www.nasa.gov/wp-content/uploads/2025/09/cropped-nasa-meatball-1.jpg?w=1080')).toBe('logo');
+    expect(thumbnailProblem('https://cdn.allafrica.com/static/images/structure/aa-logo-rgba-no-text-square.png')).toBe('logo');
+    expect(thumbnailProblem('https://www.justice.gov/themes/custom/usdoj_uswds/images/metatag-image--press-release.png')).toBe('logo');
+    expect(thumbnailProblem('https://example.org/img/og-default-image.png')).toBe('logo');
+    // A post's own picture and ordinary photos pass.
+    expect(thumbnailProblem('https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:abc/bafkrei@jpeg')).toBeUndefined();
+    expect(thumbnailProblem('https://x.com/watermarks-logo-AFP__20260917__C8LH3BE__v3__MidRes__GermanyEconomyAuto.jpg')).toBeUndefined();
+    expect(thumbnailProblem('https://ichef.bbci.co.uk/news/1200/cpsprodpb/b9b6/live/logistics-hub.jpg')).toBeUndefined();
+  });
+
   const article = 'https://tribune.com.pk/story/2601205/796-afghan-taliban-killed';
   it('rejects a thumbnail that is the article URL', () => {
     expect(thumbnailProblem(article, [article])).toBe('same-as-page');
