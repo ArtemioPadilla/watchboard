@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-20T09:10:12Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "france"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.az/news/france-cost-of-living-protests-live-662-arrested-as-73-000-take-to-streets",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    }
+  ]
+}
