@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-20T12:55:19Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "iran-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/20/la-ue-denuncia-los-continuos-ataques-de-iran-contra-buques-mercantes-y-exige-el-cese-inmediato-de-las-agresiones/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
