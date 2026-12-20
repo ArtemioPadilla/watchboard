@@ -32,10 +32,14 @@ describe('Dockerfile', () => {
 });
 
 describe('Dependabot', () => {
-  it('watches the Docker image, leaving Node majors to a person', () => {
+  it('watches the Docker image, leaving Node majors to a person and nginx on its stable branch', () => {
     const docker = entry('docker', '/');
     expect(docker, 'a docker entry for /').toBeDefined();
-    expect(docker!.ignore).toEqual([{ 'dependency-name': 'node', 'update-types': ['version-update:semver-major'] }]);
+    expect(docker!.ignore).toContainEqual({ 'dependency-name': 'node', 'update-types': ['version-update:semver-major'] });
+    // Odd nginx minors are the mainline branch; the image follows stable (#692).
+    const nginx = (docker!.ignore as { 'dependency-name': string; versions?: string[] }[]).find((i) => i['dependency-name'] === 'nginx');
+    expect(nginx?.versions).toContain('1.31.x');
+    expect(nginx?.versions?.every((v) => /^1\.\d*[13579]\.x$/.test(v))).toBe(true);
   });
 
   it('watches the pinned Python requirements, in the directory that holds them', () => {
