@@ -556,5 +556,229 @@
     "tweetId": null,
     "postedAt": null,
     "dropReason": "judge: post is 312/300 characters"
+  },
+  {
+    "id": "3a28a8d8-2361-45f3-9701-ef0a880cd76a",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "brazil",
+    "lang": "en",
+    "text": "A Brazilian court reduced the sentences of dozens of supporters of Jair Bolsonaro, Al Jazeera reported today. #Brazil #Watchboard",
+    "hashtags": [],
+    "link": "https://watchboard.dev/brazil/events/2026-12-20-brazil-court-reduces-sentences-bolsonaro-supporters-2026-12-20/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-20T14:52:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "No figures to check; rules passed.",
+      "factChecks": [],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Single sourced fact from the day's event, no figures.",
+        "factChecks": [
+          {
+            "claim": "Court reduced sentences for dozens of Bolsonaro supporters",
+            "status": "verified"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "3482a5b3-43bb-4ee3-b34d-bbb559b9f48f",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "brazil",
+    "lang": "es",
+    "text": "Un tribunal brasileño redujo las condenas de decenas de seguidores de Jair Bolsonaro, informó Al Jazeera hoy. #Brasil #Watchboard",
+    "hashtags": [],
+    "link": "https://watchboard.dev/es/brazil/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-20T08:00:00Z",
+    "status": "rejected",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "KILL",
+      "comment": "breaking post without an event page link: its event cannot be dated, so it cannot go out as breaking (link the event, or write a digest)",
+      "factChecks": [],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Spanish version of the English entry, same facts.",
+        "factChecks": [
+          {
+            "claim": "Court reduced sentences for dozens of Bolsonaro supporters",
+            "status": "verified"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null,
+    "dropReason": "judge: breaking post without an event page link: its event cannot be dated, so it cannot go out as breaking (link the event, or write a digest)"
+  },
+  {
+    "id": "49d7be55-592e-48e6-9389-31ec47b75068",
+    "type": "digest",
+    "voice": "analyst",
+    "tracker": "cancer-breakthroughs",
+    "lang": "en",
+    "text": "The FDA approved GRAIL's Galleri on Dec 15, the first multi-cancer detection blood test, for adults 50 and older. A 35,000-patient post-approval study is required. #Cancer #Watchboard",
+    "hashtags": [],
+    "link": "https://watchboard.dev/cancer-breakthroughs/events/2026-12-15-fda-approves-galleri-first-multi-cancer-detection-blood-test/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-20T17:52:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 3 figures found in the cancer-breakthroughs data.",
+      "factChecks": [
+        {
+          "claim": "15",
+          "status": "verified",
+          "source": "cancer-breakthroughs data"
+        },
+        {
+          "claim": "50",
+          "status": "verified",
+          "source": "cancer-breakthroughs data"
+        },
+        {
+          "claim": "35,000",
+          "status": "verified",
+          "source": "cancer-breakthroughs data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Figures taken verbatim from the tracker digest.",
+        "factChecks": [
+          {
+            "claim": "35,000-patient post-approval study required",
+            "status": "verified"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "0a005b93-3618-406b-97b0-a6e4422aa40b",
+    "type": "digest",
+    "voice": "analyst",
+    "tracker": "battery-revolution",
+    "lang": "en",
+    "text": "BloombergNEF's 2026 survey shows the average battery pack price rising 5% to $117/kWh, driven by stationary storage. #Batteries #Watchboard",
+    "hashtags": [],
+    "link": "https://watchboard.dev/battery-revolution/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-20T18:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 3 figures found in the battery-revolution data.",
+      "factChecks": [
+        {
+          "claim": "2026",
+          "status": "verified",
+          "source": "battery-revolution data"
+        },
+        {
+          "claim": "5",
+          "status": "verified",
+          "source": "battery-revolution data"
+        },
+        {
+          "claim": "117",
+          "status": "verified",
+          "source": "battery-revolution data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Figures match the digest and KPI.",
+        "factChecks": [
+          {
+            "claim": "Pack price $117/kWh, up 5%",
+            "status": "verified"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "9bb36667-f506-42af-854f-99e2ff866cd5",
+    "type": "digest",
+    "voice": "analyst",
+    "tracker": "ai-crypto-encryption-shock",
+    "lang": "en",
+    "text": "Microsoft moved its post-quantum target for critical products from 2029 to end-2027, per the Dec 18 tracker digest. JPMorgan's Dimon targets July 1, 2027, Reuters reported. #PostQuantum #Watchboard",
+    "hashtags": [],
+    "link": "https://watchboard.dev/ai-crypto-encryption-shock/events/2026-12-18-microsoft-accelerates-pqc-overhaul-nsa-ai-warning/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-20T22:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 3 figures found in the ai-crypto-encryption-shock data.",
+      "factChecks": [
+        {
+          "claim": "2029",
+          "status": "verified",
+          "source": "ai-crypto-encryption-shock data"
+        },
+        {
+          "claim": "2027",
+          "status": "verified",
+          "source": "ai-crypto-encryption-shock data"
+        },
+        {
+          "claim": "18",
+          "status": "verified",
+          "source": "ai-crypto-encryption-shock data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Dates and years come from the digest.",
+        "factChecks": [
+          {
+            "claim": "Microsoft target moved from 2029 to end-2027",
+            "status": "verified"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
   }
 ]

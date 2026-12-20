@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T03:33:27.435Z",
+  "updatedAt": "2026-12-20T14:51:59.161Z",
   "latest": {
-    "source": "nightly (2 sessions)",
-    "observedAt": "2026-12-20T03:16:31.237Z",
+    "source": "nightly (54 sessions)",
+    "observedAt": "2026-12-20T14:33:05.819Z",
     "status": "allowed_warning",
-    "utilization": 0.76,
+    "utilization": 0.9,
     "rateLimitType": "seven_day",
     "resetsAt": "2026-12-21T02:00:00.000Z",
     "overageStatus": "rejected",
-    "level": "ok"
+    "level": "warn"
   },
   "history": [
     {
@@ -211,6 +211,16 @@
       "resetsAt": "2026-12-21T02:00:00.000Z",
       "overageStatus": "rejected",
       "level": "ok"
+    },
+    {
+      "source": "nightly (54 sessions)",
+      "observedAt": "2026-12-20T14:33:05.819Z",
+      "status": "allowed_warning",
+      "utilization": 0.9,
+      "rateLimitType": "seven_day",
+      "resetsAt": "2026-12-21T02:00:00.000Z",
+      "overageStatus": "rejected",
+      "level": "warn"
     }
   ]
 }
