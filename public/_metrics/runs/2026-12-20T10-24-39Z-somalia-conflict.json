@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-20T10:24:39Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "somalia-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.garoweonline.com/en/news/somalia/somalia-troops-seek-refuge-at-ethiopian-base-in-wajid",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
