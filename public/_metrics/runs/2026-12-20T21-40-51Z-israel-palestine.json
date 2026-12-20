@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-20T21:40:51Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "israel-palestine"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNMGlNWDV3cl9McnZZOVdhOFlXR0E1Nl82MjNjZFFTV1hlRlB6UWZNTTFwM2NCSEtqaEx5UnpTbW9oYVFlRnBBZzlmcHV4UWFGUjVqOWFFQzRwNFhIVXBGSzE1U2lWczdPT3hkMF9BVW93d2FSSlliaFZfS0g5UWZSWU5nS2NNT3lLX1pkWll5QlFPaW9XTThxdU94UFozZzNPXzZUejhYMTFZRXZGMWZpNV84ZjhSVERzRjZkUlNFclBrM2VLSGRBQ3B1S0lERmdaOVFENDdlNzdLZ0ZjRUg0OFZCVV9ueUU?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://bsky.app/profile/aljazeera.com/post/3n54ss4vymy22",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
