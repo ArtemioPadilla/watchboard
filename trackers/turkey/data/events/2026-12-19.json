@@ -3,9 +3,15 @@
     "id": "eastern-turkey-m5-8-earthquake-gdacs-orange",
     "year": "Dec 19, 2026",
     "title": "GDACS issues Orange alert for magnitude 5.8 earthquake in eastern Turkey",
-    "type": "social",
-    "detail": "The Global Disaster Alert and Coordination System (GDACS) reported a magnitude 5.8 earthquake at 10 km depth in eastern Turkey at 21:36 UTC on 19 December 2026 (00:36 local time on 20 December), epicentre near 38.91°N, 43.73°E. GDACS rated it Orange, saying about 50,000 people were exposed to shaking of MMI VII or higher and that it could have a medium humanitarian impact. No damage or casualty reports were available at the time of writing.",
+    "type": "disaster.hazard",
+    "detail": "The Global Disaster Alert and Coordination System (GDACS) reported a magnitude 5.8 earthquake at 10 km depth in eastern Turkey at 21:36 UTC on 19 December 2026 (00:36 local time on 20 December), epicentre near 38.91°N, 43.73°E. GDACS rated it Orange, saying about 50,000 people were exposed to shaking of MMI VII or higher and that it could have a medium humanitarian impact. Al Jazeera reported on 20 December a magnitude 5.7 earthquake in Van province, eastern Türkiye, with emergency and rescue teams deployed to assess damage; it reported no casualties or specific damage.",
     "sources": [
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/5-7-magnitude-earthquake-hits-eastern-turkiye",
+        "pole": "international"
+      },
       {
         "name": "GDACS",
         "tier": 3,
@@ -13,10 +19,9 @@
         "pole": "international"
       }
     ],
-    "status": "unverified",
     "eventConfidence": "unverified",
-    "confidenceReason": "Only an automated GDACS alert (gdacs.org is not an allowlisted tier 1 domain); no tier 1-2 outlet or second independent source yet, and no damage reports.",
-    "lastUpdated": "2026-12-19T22:48:05Z",
+    "confidenceReason": "Magnitude differs by agency (GDACS 5.8, Al Jazeera 5.7); no damage or casualty figures published yet.",
+    "lastUpdated": "2026-12-20T14:40:00Z",
     "media": []
   }
 ]

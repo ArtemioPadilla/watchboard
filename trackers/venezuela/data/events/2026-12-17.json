@@ -2,10 +2,16 @@
   {
     "id": "maduro-us-court-immunity-hearing-dec-17-2026",
     "year": "Dec 17, 2026",
-    "title": "Maduro due in US court to argue for immunity from US charges",
-    "type": "political",
-    "detail": "A Reuters post on Bluesky said former Venezuelan president Nicolás Maduro was due in US court on Dec 17, 2026 to argue for immunity from US charges. The post page could not be read by this job, so the hearing's outcome, the judge's ruling and the arguments made are not confirmed.",
+    "title": "Maduro asks New York federal judge to dismiss US charges on sovereign-immunity grounds",
+    "type": "legal.judicial",
+    "detail": "At a Dec 17, 2026 hearing in New York, Nicolás Maduro and his wife Cilia Flores asked US District Judge Analisa Torres to dismiss the criminal case, arguing sovereign immunity protects them. Defence lawyer Barry Pollack argued Venezuela never withdrew the immunity: 'silence is not revocation.' Prosecutors noted Venezuela formally sought immunity for Delcy Rodríguez but not for Maduro, and argued alleged offences such as torture are not protected official acts. Torres will rule; if the claims fail, trial is set for June 14, 2027, and she said appeals could delay proceedings.",
     "sources": [
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://aljazeera.com/news/2026/12/18/venezuelas-maduro-seeks-dismissal-of-us-charges-citing-sovereign-immunity",
+        "pole": "middle_eastern"
+      },
       {
         "name": "Reuters (Bluesky post)",
         "tier": 2,
@@ -13,11 +19,28 @@
         "pole": "western"
       }
     ],
-    "confidence": "low",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only a social-media post (tier 4) was available and its text could not be opened; no tier 1-2 article or second independent source yet.",
-    "status": "unverified",
-    "lastUpdated": "2026-12-18",
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "lastUpdated": "2026-12-20",
+    "media": []
+  },
+  {
+    "id": "us-judge-dismisses-torture-suit-rodriguez-immunity-dec-17-2026",
+    "year": "Dec 17, 2026",
+    "title": "US federal judge dismisses civil torture suit against Delcy Rodríguez, citing head-of-state immunity",
+    "type": "legal.judicial",
+    "detail": "Judge Darrin P. Gayles of the US District Court for the Southern District of Florida signed an order on Dec 17, 2026 dismissing a civil torture lawsuit against Venezuelan acting president Delcy Rodríguez. He held that because the US government recognises her as head of state she has absolute immunity from US courts, unless lifted by law or by her own government.",
+    "sources": [
+      {
+        "name": "Primicias",
+        "tier": 2,
+        "url": "https://www.primicias.ec/internacional/estados-unidos-desestima-demanda-delcy-rodriguez-tortura-inmunidad-139844/",
+        "pole": "western"
+      }
+    ],
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "lastUpdated": "2026-12-20",
     "media": []
   }
 ]

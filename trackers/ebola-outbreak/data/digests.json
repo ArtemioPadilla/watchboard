@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-20",
+    "title": "Ebola Outbreak Update — Dec 20, 2026",
+    "summary": "ECDC's 17 December update puts the DRC at 13,392 confirmed cases and 6,710 deaths, and Africa CDC reported 13,423 cases and 6,714 deaths across the outbreak on 18 December. Contact follow-up fell to 74.4%. WHO chief Tedros met officials in Kinshasa on 18 December and repeated his call for a truce, citing more than 130 attacks on health facilities. Hero and case/death KPIs were refreshed.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-20T14:24:37Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-19",
     "title": "Breaking: The head of the World Health Organization arrived in eastern Congo on 19 December to…",
     "summary": "The head of the World Health Organization arrived in eastern Congo on 19 December to push for a truce as violence hampers efforts to contain the Ebola outbreak, AP reports.",
@@ -51,6 +67,20 @@
       "model": "claude",
       "generatedAt": "2026-12-18T14:11:01Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "title": "Ebola Outbreak Tracker Update — Thu Dec 17, 2026",
+    "summary": "ECDC's 17 December update (DRC data to 15 December) lists 13,392 confirmed cases, 6,710 deaths, 3,782 recoveries and 1,135 people in isolation.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-20T14:46:22.184Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -726,34 +756,6 @@
       "model": "claude",
       "generatedAt": "2026-10-23T18:14:42.000Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-22",
-    "title": "Ebola Outbreak Tracker Update — Thu Oct 22, 2026",
-    "summary": "AllAfrica reports Liberia has tightened Ebola screening measures in response to the regional outbreak. The New York Times reports the Ebola outbreak in Africa has reached its widest geographic expansion on record, with spread across Nigeria, Congo and Kenya.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-12-20T03:27:44.898Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-10-21",
-    "title": "Ebola Outbreak Tracker Update — Wed Oct 21, 2026",
-    "summary": "The New York Times reports Nigeria has announced its first case of Ebola in the current outbreak, extending the regional spread beyond the DRC, Uganda and Kenya.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-12-20T03:27:44.898Z",
-      "pipeline": "ensure-digests"
     }
   }
 ]

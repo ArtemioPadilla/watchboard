@@ -1326,6 +1326,51 @@
       ],
       "recordedAt": "2026-12-20T05:48:21Z",
       "recordedBy": "seed"
+    },
+    {
+      "id": "st-63a9d887f826",
+      "subject": "local:bank-of-japan",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 1.5,
+        "unit": "percent"
+      },
+      "validFrom": "2026-12-18",
+      "sources": [
+        {
+          "url": "https://aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995",
+          "name": "Al Jazeera",
+          "tier": 2,
+          "tracker": "japan",
+          "eventId": "boj-raises-policy-rate-to-1-5-percent-2026-12-18"
+        }
+      ],
+      "recordedAt": "2026-12-20T14:40:42Z",
+      "recordedBy": "nightly"
+    },
+    {
+      "id": "st-c8a2c92dc149",
+      "subject": "Q53536",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 4,
+        "upper": 4.25,
+        "unit": "percent"
+      },
+      "validFrom": "2026-12-09",
+      "sources": [
+        {
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "name": "Federal Reserve Board",
+          "tier": 1,
+          "tracker": "united-states",
+          "eventId": "fed-raises-rates-to-4-4-25-2026-12-09"
+        }
+      ],
+      "recordedAt": "2026-12-20T14:40:54Z",
+      "recordedBy": "nightly"
     }
   ]
 }

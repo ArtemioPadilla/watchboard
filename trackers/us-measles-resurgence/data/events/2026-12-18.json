@@ -2,10 +2,16 @@
   {
     "id": "cdc-reports-22-measles-deaths-2026-dec-18",
     "year": "Dec 18, 2026",
-    "title": "CDC reportedly counts 22 measles-related deaths in 2026",
+    "title": "CDC counts 22 measles deaths and 9,210 confirmed cases in 2026",
     "type": "outbreak",
-    "detail": "Reuters reported on Dec 18, 2026, via a post on Bluesky, that the US CDC has reported 22 measles-related deaths in 2026. The tracker's last confirmed CDC figure was 17 (Dec 11 update, after CDC adopted the state-style death definition). The Reuters article itself could not be opened to confirm the figure or its definition, so this is not yet reflected in the KPIs.",
+    "detail": "CDC's measles page, updated Dec 18, 2026, lists 9,210 confirmed US cases as of Dec 17 (47 jurisdictions, 44 outbreaks reported in 2026, 96% outbreak-associated: 8,868 of 9,210) and 22 deaths. Reuters also reported the 22-death figure. The previous CDC death count in this tracker was 17 (Dec 11 update).",
     "sources": [
+      {
+        "name": "CDC measles data",
+        "tier": 1,
+        "url": "https://www.cdc.gov/measles/data-research/index.html",
+        "pole": "western"
+      },
       {
         "name": "Reuters (Bluesky)",
         "tier": 2,
@@ -22,7 +28,6 @@
         "source": "bsky.app"
       }
     ],
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only a social-media post (tier 4) was available; the Reuters article and the CDC dashboard were not opened to confirm the figure."
+    "eventConfidence": "verified"
   }
 ]

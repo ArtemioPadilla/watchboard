@@ -2,20 +2,20 @@
   {
     "id": "kpi-2026-national-cases",
     "label": "2026 confirmed measles cases (US)",
-    "value": "6,943",
+    "value": "9,210",
     "color": "red",
-    "source": "CDC via Contagion Live, Dec 4, 2026 update (data through Dec 3)",
+    "source": "CDC measles data page, Dec 18, 2026 update (data through Dec 17)",
     "contested": true,
     "contestNote": "CDC publishes only lab-confirmed cases as of a weekly cutoff; state dashboards and independent trackers often run higher.",
-    "delta": "+904",
-    "deltaNote": "vs 6,039 in prior update (nine-day span)",
+    "delta": "+2,267",
+    "deltaNote": "vs 6,943 in the Dec 4 update",
     "deltaDetail": {
-      "value": 904,
+      "value": 2267,
       "direction": "up",
-      "period": "since Nov 24"
+      "period": "since Dec 4"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-06T23:00:00.000Z"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-2025-national-cases",
@@ -33,38 +33,38 @@
     "label": "Jurisdictions with 2026 cases",
     "value": "47",
     "color": "amber",
-    "source": "CDC measles case count dashboard, Nov 6, 2026 update",
+    "source": "CDC measles data page, Dec 18, 2026 update",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-11-07T18:36:52.000Z"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-outbreak-associated-share",
     "label": "Cases outbreak-associated (2026)",
     "value": "96%",
     "color": "red",
-    "source": "CDC via Contagion Live, Nov 13, 2026 (5,216 of 5,412)",
+    "source": "CDC measles data page, Dec 18, 2026 (8,868 of 9,210)",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-11-21T20:30:56.000Z"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-deaths-total",
     "label": "Confirmed measles deaths",
-    "value": "CDC: 17 (now matches state counts)",
+    "value": "CDC: 22",
     "color": "red",
-    "source": "STAT News (AP), Dec 11, 2026: CDC adopts state-style death definition",
+    "source": "CDC measles data page, Dec 18, 2026 update; Reuters Dec 18",
     "contested": true,
-    "contestNote": "Pennsylvania uses a broad 'measles-associated' classification (positive test regardless of immediate cause). Lancaster County Coroner ruled Sept 9 only 1 of the first 2 PA deaths was directly caused by measles. CDC's federal tally excludes the PA infants per HHS Secretary Kennedy's direction.",
-    "delta": "+4 CDC",
-    "deltaNote": "CDC rose from 13 to 17 on Dec 11 after adopting the CSTE definition",
+    "contestNote": "Pennsylvania uses a broad 'measles-associated' classification (positive test regardless of immediate cause). Lancaster County Coroner ruled Sept 9 only 1 of the first 2 PA deaths was directly caused by measles. CDC adopted a state-style death definition on Dec 11.",
+    "delta": "+5 CDC",
+    "deltaNote": "CDC rose from 17 (Dec 11) to 22 (Dec 18)",
     "deltaDetail": {
-      "value": 4,
+      "value": 5,
       "direction": "up",
-      "period": "Dec 11 update"
+      "period": "7d"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-11"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-mmr-kindergarten-coverage",

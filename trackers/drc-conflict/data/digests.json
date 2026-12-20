@@ -1,5 +1,34 @@
 [
   {
+    "date": "2026-12-20",
+    "title": "DRC Conflict Tracker Update — Dec 20, 2026",
+    "summary": "WHO chief Tedros asked the UN Security Council on Dec 10 for a six-month truce in eastern DR Congo and renewed the call in Kinshasa on Dec 18. Xinhua reported at least 18 killed in fighting around the Plaine Savo displacement site in Ituri, adding detail to the MSF health post event. Hero headline rewritten.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-20T14:28:18Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "title": "DRC Conflict Tracker Update — Fri Dec 18, 2026",
+    "summary": "Tedros met officials in Kinshasa and was expected to visit Ebola hotspots Bunia and Beni, writing that a pause in hostilities or a truce is needed in all affected areas.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-20T14:46:22.181Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-14",
     "title": "Breaking: Doctors Without Borders said fighting between armed groups reached its health po",
     "summary": "Doctors Without Borders said fighting between armed groups reached its health post in a displacement camp in Ituri province, DR Congo, AP reported on 13 December 2026.",
@@ -26,6 +55,20 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-12-14T14:28:06.157Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-10",
+    "title": "DRC Conflict Tracker Update — Thu Dec 10, 2026",
+    "summary": "WHO chief asks UN Security Council to demand six-month truce in eastern DR Congo.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-20T14:46:22.181Z",
       "pipeline": "ensure-digests"
     }
   },

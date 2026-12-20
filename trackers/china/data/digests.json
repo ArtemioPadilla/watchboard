@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-20",
+    "title": "China Update — Dec 20, 2026",
+    "summary": "Added the Dec 14 Gansu earthquake (at least 62 dead), the Dec 15 Xi-Trump dinner in Florida and the cancellation of Dune: Part Three previews in China. Hero headline rewritten.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-20T14:33:51Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-19",
     "title": "China Update — Dec 19, 2026",
     "summary": "Added November trade data (surplus $1.16T over 11 months, exports +30.2%) and end-November forex reserves of $3.384T, down 0.62%. Forex reserves KPI revised.",
@@ -12,6 +27,48 @@
       "model": "claude",
       "generatedAt": "2026-12-19T16:44:34Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "title": "China: Full History Tracker Update — Fri Dec 18, 2026",
+    "summary": "Advance screenings of 'Dune: Part Three' in mainland China were cancelled after costume designer Jacqueline West said a costume was inspired by a design she saw the Dalai Lama wear.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-20T14:46:22.174Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-15",
+    "title": "China: Full History Tracker Update — Tue Dec 15, 2026",
+    "summary": "Xi Jinping and Donald Trump met over dinner at Trump National Doral on Dec 15.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-20T14:46:22.174Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-14",
+    "title": "China: Full History Tracker Update — Mon Dec 14, 2026",
+    "summary": "A quake struck Huining county, Baiyin city, Gansu, at 5:13 am local time at a depth of 10 km: magnitude 5.8 per the China Earthquake Networks Center, 5.4 per the USGS.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-20T14:46:22.174Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -594,28 +651,6 @@
     "date": "2026-04-27",
     "title": "China: Full History Tracker Update — Mon Apr 27, 2026",
     "summary": "China Blocks Meta's $2 Billion Acquisition of AI Firm Manus — First Chinese Block of Foreign AI Investment.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-04-25",
-    "title": "Tracker initialized",
-    "summary": "Initial backfill complete. Xi Jinping Secures Unprecedented Third Term as Taiwan Tensions Escalate and Economic Headwinds Mount",
-    "sectionsUpdated": [
-      "kpis",
-      "timeline",
-      "mapPoints",
-      "casualties",
-      "econ",
-      "claims",
-      "political"
-    ]
-  },
-  {
-    "date": "2026-04-24",
-    "title": "China: Full History Tracker Update — Fri Apr 24, 2026",
-    "summary": "DeepSeek Releases V4-Pro (1.6T Parameters) Built on Huawei Ascend 950 Chips, Challenging US AI Dominance. PLA Southern Theater Command Conducts Live Exercises East of Luzon Strait in Response to US-Philippines Balikatan 2026.",
     "sectionsUpdated": [
       "events"
     ]

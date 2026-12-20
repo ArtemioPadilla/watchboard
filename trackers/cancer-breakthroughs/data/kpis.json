@@ -136,15 +136,16 @@
   {
     "id": "galleri-mced-fda-review-status",
     "label": "Galleri Multi-Cancer Early Detection Test — FDA Advisory Panel Review",
-    "value": "Panel voted 7-2 in favor (Sep 23)",
-    "color": "amber",
-    "source": "FDA Molecular and Clinical Genetics Panel meeting, Sept 23, 2026",
+    "value": "FDA approved Dec 15",
+    "color": "green",
+    "source": "STAT News / OncLive, Dec 15, 2026 (FDA premarket approval)",
     "contested": true,
-    "contestNote": "FDA briefing documents showed the NHS-Galleri (140,000+ participants) and PATHFINDER 2 (35,000+ participants) trials missed their primary endpoint of reducing overall mortality and did not reduce combined Stage III/IV cancer diagnoses, though GRAIL notes Stage IV diagnoses alone fell over the 3-year study period. The panel voted 7-2 (one abstention) that benefits outweigh risks, was unanimous on safety, and split 6-4 on effectiveness; the vote is non-binding and a final FDA decision had not been announced as of this update.",
-    "delta": "First-ever favorable FDA advisory vote on a blood-based multi-cancer early detection test",
-    "deltaNote": "Approval would be a prerequisite for Medicare reimbursement of the $949 test, which is already sold as a lab-developed test. FDA final decision on the PMA expected in the coming months.",
+    "contestNote": "NHS-Galleri missed its primary endpoint (stage III-IV incidence rate ratio 1.03); PATHFINDER 2 episode sensitivity was 35.0%. Approved for adults 50+ as a supplement to standard screening, conditional on a 35,000-patient post-approval study. The Sep 23 advisory panel voted 7-2 in favor.",
+    "delta": "First-ever FDA approval of a multi-cancer detection blood test",
+    "deltaDetail": { "value": 1, "direction": "up", "period": "since Sep 23 panel vote" },
+    "deltaNote": "Approval is a prerequisite for Medicare reimbursement of the $949 test, which was already sold as a lab-developed test.",
     "trend": "up",
-    "lastUpdated": "2026-09-26"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "zenbexus-celmod-mrd-response",

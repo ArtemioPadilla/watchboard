@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-12-20",
+    "title": "Sudan Conflict Update — Dec 20, 2026",
+    "summary": "Al Jazeera reported that a drone attack in Nyala killed 13 civilians, including four children, with Emergency Lawyers blaming the army; the event now rests on a tier 2 source. The hero line was rewritten to reflect the Nyala strikes, the Gedaref reinforcements and rising aid needs in Chad.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-20T14:21:56Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-20",
     "title": "Breaking: Sudan Shield Forces military reinforcements arrived in Gedaref on Saturday, days after a…",
     "summary": "Sudan Shield Forces military reinforcements arrived in Gedaref on Saturday, days after a reported RSF drone strike on the city on the border with Ethiopia.",
     "sectionsUpdated": [
@@ -17,6 +32,20 @@
       "model": "claude",
       "generatedAt": "2026-12-20T10:24:55.144Z",
       "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-19",
+    "title": "Sudan Civil War Tracker Update — Sat Dec 19, 2026",
+    "summary": "OCHA Sudan said it was deeply alarmed by reports of drone strikes on 19 December in Nyala, South Darfur State, that reportedly killed dozens of civilians and injured hundreds more. Sudan Shield Forces reinforcements arrive in Gedaref after reported RSF drone strike.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-20T14:46:22.283Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -691,50 +720,6 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-10-12T22:08:19.653Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-11",
-    "title": "Breaking: Deadly air strike kills dozens of people at a gold mine in Sudan near the Egypti",
-    "summary": "Deadly air strike kills dozens of people at a gold mine in Sudan near the Egyptian border.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-11T21:19:37.135Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-11",
-    "title": "Sudan Civil War Tracker Update — Oct 11, 2026",
-    "summary": "No new independently verified events were found for Oct 7-11. Searches returned only August 2026 reporting (RSF drone strikes on El Obeid, Kurmuk retaken by RSF) that is already covered or outside the window. No ceasefire is in place; existing data left unchanged.",
-    "sectionsUpdated": [
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-11T18:50:09.669Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-09",
-    "title": "Sudan Civil War Tracker Update — Oct 9, 2026",
-    "summary": "No new independently verified events were found for Oct 3-9 beyond those already recorded. Searches surfaced only older or undated reporting on RSF drone attacks in El Obeid and army operations in North Kordofan. No ceasefire is in place.",
-    "sectionsUpdated": [
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-09T19:31:02.695Z",
       "pipeline": "update-data"
     }
   }

@@ -88,13 +88,18 @@
   {
     "id": "kpi-eu-clusters-opened",
     "label": "EU Accession Negotiation Clusters Opened",
-    "value": "2 of 6",
+    "value": "All clusters open",
     "color": "green",
-    "source": "Council of the European Union",
+    "source": "Euronews, Dec 18, 2026",
     "contested": false,
-    "trend": "stable",
-    "delta": "Sep 9: Hungary did not extend its Ukraine veto to Moldova's cluster 3, opening a possible procedural path to decouple the two tracks; no formal cluster-opening ceremony confirmed yet, and Ukraine's parallel cluster remains blocked",
-    "lastUpdated": "2026-09-10T00:00:00.000Z"
+    "trend": "up",
+    "delta": "Hungary lifted its veto; the last two clusters were marked open on Dec 18",
+    "deltaDetail": {
+      "value": 0,
+      "direction": "up",
+      "period": "since Sep 10"
+    },
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-pas-election-margin",

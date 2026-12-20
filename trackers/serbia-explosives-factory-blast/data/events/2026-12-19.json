@@ -42,8 +42,14 @@
     "title": "Serbia asks for international help to investigate the explosives factory blasts",
     "type": "political",
     "active": true,
-    "detail": "Serbia asked for international help to investigate the blasts at its explosives factory, AP reported on Dec 19, 2026. The request was seen only through a Google News listing.",
+    "detail": "Serbia asked for international help to investigate the blasts at its explosives factory, AP reported on Dec 19, 2026. France 24 repeated the request on Dec 20, in its report on the US intelligence assessment blaming Russia's military spy agency. The Serbian authorities had earlier handed the case to organised-crime prosecutors and have not ruled out sabotage.",
     "sources": [
+      {
+        "name": "France 24",
+        "tier": 2,
+        "url": "https://www.france24.com/en/us-believes-russia-was-behind-serbia-explosives-factory-blast-nyt",
+        "pole": "western"
+      },
       {
         "name": "Google News (AP report)",
         "tier": 4,
@@ -51,10 +57,9 @@
         "pole": "international"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only an aggregator (tier 4) listing attributing the report to AP; the original AP article URL could not be resolved. The AP article could not be opened, so which countries or bodies were asked and who made the request are not yet recorded.",
-    "lastUpdated": "2026-12-20T03:06:41Z",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Request reported by France 24 (tier 2, read); the AP original was seen only as an aggregator listing, so which bodies were asked is not recorded.",
+    "lastUpdated": "2026-12-20T14:30:00Z",
     "media": []
   }
 ]

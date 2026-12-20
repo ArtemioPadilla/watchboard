@@ -4,7 +4,7 @@
     "year": "Dec 17, 2026",
     "title": "Nigeria hit by nationwide blackout after power grid collapses",
     "type": "economic",
-    "detail": "BBC reported on 17 December 2026 that Nigeria was hit by a nationwide blackout after its power grid collapsed. Cause, duration and restoration details were not confirmed by the page read for this entry. A Reuters post on Bluesky, citing operator data, describes it as the second grid collapse in 24 hours (post text could not be fetched; taken from the triage summary).",
+    "detail": "Nigeria's national grid collapsed on 16 December and again on 17 December 2026, causing a nationwide blackout. Africanews reported on 18 December that the grid operator NISO attributed the second collapse to a sudden loss of generation and said sabotage or external interference could not be entirely ruled out; investigations were ongoing. BBC and Reuters (citing operator data) also reported the second collapse within 24 hours.",
     "sources": [
       {
         "name": "BBC News",
@@ -17,6 +17,12 @@
         "tier": 2,
         "url": "https://bsky.app/profile/reuters.com/post/3n4v4ngcmih2h",
         "pole": "western"
+      },
+      {
+        "name": "Africanews",
+        "tier": 2,
+        "url": "https://www.africanews.com/2026/12/18/nigerias-repeated-power-grid-failures-hit-businesses-and-households",
+        "pole": "international"
       }
     ],
     "media": [
@@ -28,9 +34,8 @@
         "source": "BBC News"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Single tier-2 BBC source; the article could not be fetched to confirm the date and details, so the entry rests on the triage summary only.",
-    "lastUpdated": "2026-12-18"
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Cause attributed by the grid operator; investigation ongoing.",
+    "lastUpdated": "2026-12-20"
   }
 ]

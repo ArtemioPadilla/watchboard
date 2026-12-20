@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-20",
+    "title": "USMCA Trade Rupture Tracker Update — Dec 20, 2026",
+    "summary": "Hoekstra's Dec 17 remarks that the Jan. 1 tariff increase on Canada could be delayed were re-sourced from a read article, with Carney's and LeBlanc's comments on talks. Added India's claim of a $250 billion Canadian investment commitment and Mexico's failure to sign an interim US deal at the G20. Hero rewritten; tariff KPIs re-confirmed.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-20T14:18:26Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-18",
     "title": "Breaking: US ambassador Hoekstra said Trump's new 50% tariffs on Canada could be delayed, CityNews…",
     "summary": "US ambassador Hoekstra said Trump's new 50% tariffs on Canada could be delayed, CityNews reported on 18 December 2026.",
@@ -30,6 +46,20 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-12-18T14:27:51.995Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-16",
+    "title": "USMCA Trade Rupture Tracker Update — Wed Dec 16, 2026",
+    "summary": "Mexico and the US failed to sign an interim trade deal at the G20 summit in Miami; Mexico, Brazil and Canada reached an agreement on trade and organized crime.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-20T14:46:22.303Z",
       "pipeline": "ensure-digests"
     }
   },

@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-20",
+    "title": "Super El Niño 2026 Tracker Update — Dec 20, 2026",
+    "summary": "Ecuador declared a 90-day national emergency on Dec 13 over El Niño floods, with at least 63 deaths since August. The hero now reflects Ecuador, the Peru landslide and Fiji's extended disaster declaration. The CPC and WMO KPIs were re-verified.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-20T14:34:40Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-19",
     "title": "Breaking: Fiji extended its state of disaster as El Niño-driven severe drought continues, BBC…",
     "summary": "Fiji extended its state of disaster as El Niño-driven severe drought continues, BBC reported on 19 December 2026.",
@@ -53,6 +69,20 @@
       "model": "claude",
       "generatedAt": "2026-12-14T18:50:59.894Z",
       "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-13",
+    "title": "Super El Niño 2026 Tracker Update — Sun Dec 13, 2026",
+    "summary": "Ecuador declares 90-day national emergency over El Niño rains and floods.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-20T14:46:22.284Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -712,35 +742,5 @@
       "generatedAt": "2026-09-09T19:38:09.686Z",
       "pipeline": "ensure-digests"
     }
-  },
-  {
-    "date": "2026-09-08",
-    "title": "Breaking: Panama Canal authorities warn they may further reduce ship transit numbers as a ",
-    "summary": "Panama Canal authorities warn they may further reduce ship transit numbers as a strengthening El Niño worsens the country's drought conditions.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-09-08T02:12:39.624Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-09-07",
-    "title": "Super El Niño 2026 Tracker Update — Mon Sep 7, 2026",
-    "summary": "Malaysia's King lifted the Sept 4 state of emergency for Sarawak's Serian district after readings fell to 222, but API rebounded to 245 by afternoon and 11 areas stayed unhealthy, keeping 647 school closures in force through Sept 11. Panama Canal Administrator Ilya Espino de Marotta said the Rio Indio water project — 5-6 years from completion — would end future draft and transit cuts, while cautioning more near-term restrictions remain possible if rainfall stays light. Cocoa held roughly flat at $6,175/tonne as Ivory Coast shipments and ICE stocks rose.",
-    "sectionsUpdated": [
-      "events",
-      "kpis",
-      "timeline",
-      "mapPoints",
-      "econ",
-      "claims",
-      "political"
-    ]
   }
 ]

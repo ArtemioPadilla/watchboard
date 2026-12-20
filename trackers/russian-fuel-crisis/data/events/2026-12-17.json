@@ -4,12 +4,18 @@
     "year": "Dec 17, 2026",
     "title": "Russian oil refining remains at post-Soviet lows, sources tell Reuters",
     "type": "outage",
-    "detail": "Reuters reported in an exclusive, citing sources, that Russian oil refining remains at post-Soviet lows. The only source available is Reuters' Bluesky post; the article itself could not be read, so no figures are added.",
+    "detail": "Reuters reported, citing two industry sources, that Russian crude processing has stayed at post-Soviet lows so far in December, at roughly half of nominal capacity: about 450,000 tonnes a day (around 3.3 million barrels) in the first half of the month. Industry estimates put about 10 of Russia's 35 major refineries at a full stop, mostly in the Central and Northwestern districts and the Volga region, with others cut by unit repairs. Drone attacks renewed disruption at filling stations and retail sales limits; Russia is importing refined products. IEA data show oil output fell almost 9% between October and November.",
     "sources": [
       {
         "name": "Reuters (via Bluesky)",
         "tier": 2,
         "url": "https://bsky.app/profile/reuters.com/post/3n4vkvfva4g24",
+        "pole": "western"
+      },
+      {
+        "name": "Reuters (via Euronext)",
+        "tier": 3,
+        "url": "https://live.euronext.com/en/financial-news/exclusive-russian-oil-refining-remains-post-soviet-lows-sources-say",
         "pole": "western"
       }
     ],
@@ -22,8 +28,9 @@
         "source": "bsky.app"
       }
     ],
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only a social-media post (tier 4) was available; the underlying Reuters article was not read. Needs the Reuters article URL or a second independent source."
+    "eventConfidence": "official_claim",
+    "confidence": "medium",
+    "confidenceReason": "Anonymous industry sources cited by Reuters; read in Reuters' text as redistributed on Euronext."
   },
   {
     "id": "refinery-runs-3-3m-first-half-december-oilprice",

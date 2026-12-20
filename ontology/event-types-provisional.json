@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "description": "Event-type aliases added without the decision model by scripts/ontology/normalize-new-data.ts, so a new raw type a bot wrote resolves at once. rule: variant:<key> (a spelling of an existing alias), token:<word> (its words agree on one type), group (they agree on a group), other (nothing fits). scripts/ontology/map-event-types.ts asks the model about every key here on its next run; an entry leaves once the audit has a decision for it or its alias was changed by hand.",
+  "entries": {
+    "agreement": {
+      "typeId": "other",
+      "rule": "other",
+      "count": 1,
+      "firstSeen": "2026-12-20",
+      "examples": [
+        {
+          "tracker": "moldova-transnistria",
+          "title": "Moldova and Ukraine mark opening of last EU negotiating clusters as Hungary lifts veto"
+        }
+      ]
+    },
+    "mobilize": {
+      "typeId": "other",
+      "rule": "other",
+      "count": 1,
+      "firstSeen": "2026-12-20",
+      "examples": [
+        {
+          "tracker": "nato-airspace-incursions",
+          "title": "Romania scrambles F-16s four times as aerial targets enter its airspace and three ships are hit by drones"
+        }
+      ]
+    }
+  }
+}

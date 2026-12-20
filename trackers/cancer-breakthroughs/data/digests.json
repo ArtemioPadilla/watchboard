@@ -1,5 +1,35 @@
 [
   {
+    "date": "2026-12-20",
+    "title": "Cancer Breakthroughs Tracker Update — Dec 20, 2026",
+    "summary": "The FDA approved GRAIL's Galleri on Dec 15, the first multi-cancer detection blood test, for adults 50 and older with a 35,000-patient post-approval study required. Added the SABCS 2026 OptiTROP-Breast03 result for sacituzumab tirumotecan in triple-negative breast cancer. The Galleri KPI and hero were updated.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-20T14:31:36Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Cancer Breakthroughs Tracker Update — Tue Dec 15, 2026",
+    "summary": "FDA approves GRAIL's Galleri, the first multi-cancer detection blood test, for adults 50 and older.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-20T14:46:22.170Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-14",
     "title": "Breaking: Cabaletta Bio paused its CAR-T trials after a patient died in an autoimmune dise",
     "summary": "Cabaletta Bio paused its CAR-T trials after a patient died in an autoimmune disease study, STAT reported on 14 December.",
@@ -580,33 +610,5 @@
     "sectionsUpdated": [
       "events"
     ]
-  },
-  {
-    "date": "2026-05-31",
-    "title": "Cancer Breakthroughs Tracker Update — Sun May 31, 2026",
-    "summary": "ASCO 2026 & The Lancet: OptiTROP-Lung05 Phase 3 — Sacituzumab Tirumotecan + Pembrolizumab Reduces Lung Cancer Progression by 65% vs. Pembrolizumab Alone. ASCO 2026: lidERA BC Phase 3 — Giredestrant Oral SERD Reduces Breast Cancer Recurrence by 30% in Early ER+/HER2- Disease. The Phase 3 VIKTORIA-1 trial (Abstract LBA1008), presented at ASCO 2026 by Dr.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-05-30",
-    "title": "Cancer Breakthroughs Tracker Update — Sat May 30, 2026",
-    "summary": "ASCO 2026: SARC041 Plenary — Abemaciclib Reduces Liposarcoma Progression Risk by 62%, First Positive Phase 3 Result Ever in Dedifferentiated Liposarcoma. ASCO 2026: OPTIMA Phase 3 — Genomic Testing Allows 68% of Breast Cancer Patients to Safely Skip Chemotherapy Without Worse Outcomes. ASCO 2026: SUCCESSOR-2 Phase 3 — Mezigdomide + Carfilzomib Halves Disease Progression in Heavily Pretreated Multiple Myeloma.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-05-29",
-    "title": "Cancer Breakthroughs Update — May 29, 2026",
-    "summary": "ASCO 2026 opened in Chicago with multiple landmark presentations. The CROWN trial's 7-year lorlatinib update showed approximately 60% of ALK+ NSCLC patients progression-free at 5 years with 92% CNS protection — among the most remarkable outcomes in targeted lung cancer therapy. The HARMONi-6 Phase 3 trial demonstrated ivonescimab, a dual PD-1/VEGF bispecific antibody, achieves 11.1 vs. 6.9 months PFS over anti-PD-1 alone in squamous NSCLC. Dana-Farber reported 100% MRD-negativity in all 20 patients with high-risk smoldering myeloma treated with CAR-T. On May 28, the NEJM published ASCENT-03 confirming sacituzumab govitecan superiority over chemotherapy in PD-1-ineligible TNBC. The FDA approved Decnupaz (pivekimab sunirine) on May 27 for BPDCN, bringing 2026 oncology approvals to 15+. The daraxonrasib Phase 3 pancreatic cancer plenary is scheduled for May 31.",
-    "sectionsUpdated": [
-      "events",
-      "kpis",
-      "mapPoints",
-      "meta"
-    ],
-    "source": "daily"
   }
 ]

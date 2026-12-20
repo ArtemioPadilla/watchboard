@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-20",
+    "title": "Iran Update — Dec 20, 2026",
+    "summary": "Added three events. On Dec 16 President Pezeshkian announced an economic war council and the cabinet approved a 60% pay rise for state employees; on Dec 17 he said Iran is working to end its state of neither war nor peace with the US; on Dec 20 the EU called Iran's attacks on merchant ships unacceptable. The hero line now reflects these developments.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-20T14:32:23Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-19",
     "title": "Iran Update — Dec 19, 2026",
     "summary": "Added two events: Iran reaffirmed its enrichment red lines on Dec 8 (the atomic chief says Mojtaba Khamenei has not authorised nuclear talks), and on Dec 11 announced a 24-month Hormuz ban on ships calling at Israeli ports from Jan 1, 2027. The inflation KPI now reads 91% point-to-point for November, with food at 114%, per the Statistical Centre via Euronews.",
@@ -12,6 +27,34 @@
       "model": "claude",
       "generatedAt": "2026-12-19T16:44:34Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "title": "Iran: 2,500-Year History Update — Thu Dec 17, 2026",
+    "summary": "Pezeshkian says Iran is working to end the state of 'neither war nor peace' with the US.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-20T14:46:22.211Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Iran: 2,500-Year History Update — Wed Dec 16, 2026",
+    "summary": "President Masoud Pezeshkian said the government is stepping up efforts to protect the economy and keep trade flowing amid what he called an economic war waged by the US and its allies.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-20T14:46:22.211Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -626,36 +669,6 @@
     "date": "2026-08-23",
     "title": "Breaking: Iran formally condemns U.S. plans to announce new sweeping sanctions, calling th",
     "summary": "Iran formally condemns U.S. plans to announce new sweeping sanctions, calling them unjust economic pressure",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking"
-  },
-  {
-    "date": "2026-08-21",
-    "title": "Breaking: Top Iranian official (parliament speaker Ghalibaf) says Iran must plan to overco",
-    "summary": "Top Iranian official (parliament speaker Ghalibaf) says Iran must plan to overcome 'unjust' U.S. sanctions, signaling continued resistance to economic pressure.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking"
-  },
-  {
-    "date": "2026-08-14",
-    "title": "Breaking: Israeli PM Netanyahu calls the UK 'the first Islamic republic to get a nuclear w",
-    "summary": "Israeli PM Netanyahu calls the UK 'the first Islamic republic to get a nuclear weapon', a major diplomatic provocation amid tensions over the Iran conflict and UK foreign policy",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking"
-  },
-  {
-    "date": "2026-08-10",
-    "title": "Breaking: Iran's president publicly states that Supreme Leader Khamenei is in 'perfect hea",
-    "summary": "Iran's president publicly states that Supreme Leader Khamenei is in 'perfect health,' directly pushing back against international reports of critical illness.",
     "sectionsUpdated": [
       "events",
       "meta"

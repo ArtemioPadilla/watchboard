@@ -2,16 +2,22 @@
   {
     "id": "jpmorgan-dimon-post-quantum-july-target",
     "year": "Dec 18, 2026",
-    "title": "Reuters: JPMorgan's Dimon tells bank CEOs the bank is targeting July for post-quantum encryption",
+    "title": "JPMorgan's Dimon tells bank CEOs the bank is targeting July 1, 2027 for post-quantum encryption",
     "type": "deployment",
-    "detail": "A Reuters post on Bluesky (published 18 December 2026) says JPMorgan Chief Executive Jamie Dimon told bank CEOs the bank is targeting July for post-quantum encryption, in an exclusive Reuters report. The Reuters article itself could not be read: the Bluesky page returned no post text, so the scope of the migration and the year of the July target are not confirmed here.",
+    "detail": "Reuters reported on 18 December 2026, citing two people familiar with the matter, that Jamie Dimon told other bank CEOs in a private meeting that JPMorgan is aiming to have post-quantum encryption in place by July 1, 2027. The bank does not expect all the work to be finished by then, but some areas will adopt the new encryption by the deadline, and it is working with its vendors. The push follows warnings from the US National Security Agency and a coalition of US tech companies, and concerns that AI advances could speed up the breaking of classical encryption.",
     "eventConfidence": "unverified",
-    "confidenceReason": "Only a tier 4 Bluesky post by Reuters was cited; the Reuters article itself was not seen. Needs the tier 2 Reuters article URL.",
+    "confidenceReason": "Read via Reuters' text republished on Euronext (tier 3); Reuters' own Bluesky post was not readable. Two anonymous sources.",
     "sources": [
       {
         "name": "Reuters (Bluesky)",
         "tier": 2,
         "url": "https://bsky.app/profile/reuters.com/post/3n4wk6nhq3m2q",
+        "pole": "western"
+      },
+      {
+        "name": "Reuters via Euronext",
+        "tier": 3,
+        "url": "https://live.euronext.com/en/financial-news/exclusive-dimon-told-bank-ceos-jpmorgan-targeting-july-post-quantum-encryption",
         "pole": "western"
       }
     ],
@@ -22,15 +28,21 @@
     "year": "Dec 18, 2026",
     "title": "Reuters: Microsoft speeds up post-quantum encryption overhaul after NSA warning on AI threats",
     "type": "deployment",
-    "detail": "A Reuters post on Bluesky (18 December 2026) reports that Microsoft is accelerating its post-quantum encryption overhaul after an NSA warning about AI threats. The Bluesky page returned no post text and the Reuters article itself could not be read, so the timeline, scope of the migration and the content of the NSA warning are not confirmed here.",
+    "detail": "Microsoft moved its target for transitioning critical products and services to post-quantum hybrid cryptography from 2029 to the end of 2027, Anadolu reported on 18 December 2026; Reuters framed it as following an NSA warning on AI threats. Azure CTO Mark Russinovich cited AI-driven risk in a company security blog post, warning AI could uncover a critical weakness in today's classical algorithms. Microsoft joined the Post-Quantum Cryptography Alliance, plans a cryptographic-agility standard, and will share an updated roadmap in late January 2027.",
     "eventConfidence": "unverified",
-    "confidenceReason": "Only a tier 4 Bluesky post by Reuters was cited; the Reuters article itself was not seen. Needs the tier 2 Reuters article URL.",
+    "confidenceReason": "Timeline read in Anadolu (tier 2), which does not mention the NSA; the NSA link comes from Reuters' headline, whose article was not readable.",
     "sources": [
       {
         "name": "Reuters (Bluesky)",
         "tier": 2,
         "url": "https://bsky.app/profile/reuters.com/post/3n4xtax5dua2q",
         "pole": "western"
+      },
+      {
+        "name": "Anadolu Agency",
+        "tier": 2,
+        "url": "https://aa.com.tr/en/economy/microsoft-speeds-up-post-quantum-cryptography-transition-to-2027/4164256",
+        "pole": "international"
       }
     ],
     "media": []

@@ -1,6 +1,22 @@
 [
   {
     "date": "2026-12-20",
+    "title": "United States Update — Dec 20, 2026",
+    "summary": "Filed the Fed's Dec 9 quarter-point hike to 4%–4.25% (12-0), the November jobs report (6,000 jobs lost, unemployment 4.0%) and the failed Senate Democratic bid to limit Iran war funding in the stopgap spending bill. The unemployment KPI was refreshed and the hero line rewritten.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-20T14:20:44Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-20",
     "title": "Breaking: The US Senate approved a short-term renewal of the FISA surveillance authorization…",
     "summary": "The US Senate approved a short-term renewal of the FISA surveillance authorization, sending the bill to President Trump's desk, AP reported on December 20.",
     "summaryEs": "El Senado de EE. UU. aprobó una renovación a corto plazo de la autorización de vigilancia FISA y envió el proyecto al presidente Trump, informó AP el 20 de diciembre.",
@@ -118,6 +134,34 @@
       "model": "claude",
       "generatedAt": "2026-12-11T22:35:46.142Z",
       "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "title": "United States — National Intelligence Dashboard Update — Wed Dec 9, 2026",
+    "summary": "Federal Reserve raises its target rate by a quarter point to 4%–4.25% in a 12-0 vote.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-20T14:46:22.302Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-04",
+    "title": "United States — National Intelligence Dashboard Update — Fri Dec 4, 2026",
+    "summary": "Employers cut 6,000 jobs in November, against about 90,000 expected, while the unemployment rate dipped to 4.0%, below the 4.1% forecast.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-20T14:46:22.302Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -696,91 +740,5 @@
     "sectionsUpdated": [
       "events"
     ]
-  },
-  {
-    "date": "2026-07-10",
-    "title": "United States — National Intelligence Dashboard Update — Fri Jul 10, 2026",
-    "summary": "Trump Threatens Canada with 35% Tariff in Letter to PM Mark Carney.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-07-09",
-    "title": "United States — National Intelligence Dashboard Update — Thu Jul 9, 2026",
-    "summary": "Federal Reserve Under New Chair Kevin Warsh Launches Five Monetary-Policy Task Forces.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-07-07",
-    "title": "United States — National Intelligence Dashboard Update — Tue Jul 7, 2026",
-    "summary": "An ICE officer shot and killed Lorenzo Salgado Araujo, 52, a Mexican national who had lived in the US for roughly 35 years, during a vehicle stop in Houston's Second Ward. NATO's 36th summit was held in Ankara on July 7-8, with leaders from all 32 member states attending.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-07-06",
-    "title": "United States — National Intelligence Dashboard Update — Mon Jul 6, 2026",
-    "summary": "Supreme Court Declines to Block Texas App Store Age-Verification Law. DOJ Reaches Antitrust Settlement Over Algorithmic Rent-Pricing Coordination.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-07-02",
-    "title": "United States — National Intelligence Dashboard Update — Thu Jul 2, 2026",
-    "summary": "The Bureau of Labor Statistics reported nonfarm payrolls rose by just 57,000 in June, roughly half the ~115,000 consensus forecast, with April and May combined revised down by 74,000 jobs.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-07-01",
-    "title": "United States — National Intelligence Dashboard Update — Wed Jul 1, 2026",
-    "summary": "The White House announced new pandemic-response leadership, naming Dr. The Dow Jones Industrial Average touched a record intraday high before closing essentially flat at 52,305.24 (-0.03%); the S&P 500 closed at 7,483.23 (-0.22%) and the Nasdaq at 26,040.03 (-0.66%).",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-06-30",
-    "title": "United States — National Intelligence Dashboard Update — Tue Jun 30, 2026",
-    "summary": "The Supreme Court ruled 6-3 in Trump v. In consolidated cases West Virginia v. In National Republican Senatorial Committee v.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-06-29",
-    "title": "Breaking: Supreme Court expands Trump's power to fire independent agency heads; liberal ju",
-    "summary": "Supreme Court expands Trump's power to fire independent agency heads; liberal justices call ruling 'destabilizing.' Fed chair position remains protected — Trump cannot fire Fed Governor Lisa Cook.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking"
-  },
-  {
-    "date": "2026-06-16",
-    "title": "Breaking: US Department of Education plans to move special education and civil rights func",
-    "summary": "US Department of Education plans to move special education and civil rights functions out of the agency as part of a broader restructuring effort.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking"
-  },
-  {
-    "date": "2026-06-10",
-    "title": "Breaking: Trump says Netanyahu may quit politics; poll shows 61% of Israelis want him remo",
-    "summary": "Trump says Netanyahu may quit politics; poll shows 61% of Israelis want him removed from office",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking"
   }
 ]

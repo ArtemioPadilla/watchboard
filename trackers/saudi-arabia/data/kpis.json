@@ -2,15 +2,16 @@
   {
     "id": "oil-production",
     "label": "Daily Oil Production (actual)",
-    "value": "~9.22M bbl/day (Nov avg)",
+    "value": "9.30M bbl/day (Nov, told to OPEC)",
     "color": "amber",
-    "source": "Bloomberg survey via Energy Connects, Dec 2026",
-    "contested": false,
-    "delta": "Bloomberg survey: Saudi output fell 650,000 bbl/day in November; OPEC's own Oct figure was 10.56M. Houthi attacks continue to target the East-West pipeline route.",
+    "source": "BNN Bloomberg, Dec 14, 2026 (Saudi direct communication to OPEC)",
+    "contested": true,
+    "contestNote": "OPEC's secondary sources put November output at 9.502M bbl/day; Bloomberg's survey estimated about 9.22M.",
+    "delta": "Saudi Arabia told OPEC it pumped 9.30M bbl/day in November, down from 10.56M in October.",
     "trend": "down",
-    "lastUpdated": "2026-12-13",
+    "lastUpdated": "2026-12-20",
     "deltaDetail": {
-      "value": -650,
+      "value": -1260,
       "direction": "down",
       "period": "since Oct (thousand bbl/day)"
     }
