@@ -20,6 +20,14 @@
  * A plan event whose sources match no candidate still gets an entry, built
  * from the plan (the reason says so), so no update is missing from the log.
  *
+ * The model's own reason and confidence per candidate (`decisions[]`, which
+ * the triage prompt has asked for since AI-03) are recorded too (2026-12-20,
+ * round-3 audit agents #5: all 4,508 heavy discards read "not cited by any
+ * update or new tracker in the plan" with confidence 0, and all 443 updates
+ * carried the 0.6 floor, because nothing read `decisions`). The decision
+ * itself still comes from what the plan cites: a `decisions[]` entry can
+ * explain it, never change it.
+ *
  * Written to public/_hourly/heavy-triage.json, never to triage-log.json: see
  * src/lib/triage-log.ts for why the main log keeps a single writer. The light
  * scan folds these entries into triage-log.json on its next run.
@@ -92,9 +100,34 @@ export interface BuildInput {
  * twice: a kept new tracker, then a kept update, then a dropped entry; other
  * citations of the same URL are named in the reason.
  */
+/** The model's word on one candidate, from the plan's `decisions[]`. */
+export interface ModelDecision {
+  decision: string;
+  tracker: string | null;
+  reason: string;
+  confidence: number | null;
+}
+
+/** `decisions[]` by URL key. Entries without a URL, or with nothing to say, are skipped. */
+export function modelDecisions(plan: unknown): Map<string, ModelDecision> {
+  const out = new Map<string, ModelDecision>();
+  const p = (plan && typeof plan === 'object' ? plan : {}) as Obj;
+  for (const d of asArray(p.decisions)) {
+    if (typeof d.url !== 'string' || !d.url.trim()) continue;
+    const reason = clip(d.reason, 200);
+    const decision = typeof d.decision === 'string' ? clip(d.decision, 20) : '';
+    const confidence = typeof d.confidence === 'number' && Number.isFinite(d.confidence) && d.confidence >= 0 && d.confidence <= 1 ? d.confidence : null;
+    if (!reason && !decision && confidence === null) continue;
+    const key = urlKey(d.url);
+    if (!out.has(key)) out.set(key, { decision, tracker: isValidTrackerSlug(d.tracker) ? (d.tracker as string) : null, reason, confidence });
+  }
+  return out;
+}
+
 export function buildHeavyTriageEntries(input: BuildInput): TriageLogEntry[] {
   const { candidates, trackerExists, trackerStatus, trackerFrozen, now, model } = input;
   const plan = (input.plan && typeof input.plan === 'object' ? input.plan : {}) as Obj;
+  const said = modelDecisions(plan);
   const ts = now.toISOString();
   const rank = { new_tracker: 3, update: 2, discard: 1, defer: 0 } as const;
 
@@ -177,18 +210,26 @@ export function buildHeavyTriageEntries(input: BuildInput): TriageLogEntry[] {
     if (used.has(key)) continue;
     used.add(key);
     const d = byUrl.get(key);
+    const m = said.get(key);
     if (!d) {
+      // Not cited: a discard. The model's reason says why; a decision it
+      // named but the plan did not carry out is said too.
+      const why = m?.reason ? ` — ${m.reason}` : '';
+      const unacted = m && m.decision && m.decision !== 'discard' ? ` (decisions[] said ${m.decision}${m.tracker ? ` ${m.tracker}` : ''}, but no plan entry cites this URL)` : '';
       entries.push({
         timestamp: ts, candidate: c, decision: 'discard',
-        reason: 'heavy triage: not cited by any update or new tracker in the plan',
-        confidence: 0, model, scanType: 'heavy',
+        reason: m ? `heavy triage: discard${why}${unacted}` : 'heavy triage: not cited by any update or new tracker in the plan',
+        confidence: m?.confidence ?? 0, model, scanType: 'heavy',
       });
       continue;
     }
+    const withModel = m?.reason && d.decision !== 'discard' ? { ...d, reason: `${d.reason} [model: ${m.reason}]` } : d;
     entries.push({
       timestamp: ts,
       candidate: { ...c, matchedTracker: d.tracker ?? c.matchedTracker },
-      decision: d.decision, reason: reasonOf(d), confidence: d.confidence, model, scanType: 'heavy',
+      decision: d.decision, reason: reasonOf(withModel),
+      confidence: d.decision !== 'discard' && m?.confidence !== null && m?.confidence !== undefined ? m.confidence : d.confidence,
+      model, scanType: 'heavy',
     });
   }
 

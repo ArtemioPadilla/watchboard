@@ -10,6 +10,9 @@
  *   STRUCTURED_OUTPUT  the act agent's validated reply ({eventIds, sections, summaryEs?}); may be empty
  *   EXECUTION_FILE     optional: the action's execution file, read for the reply when
  *                      STRUCTURED_OUTPUT is empty (a session over --max-turns, #642)
+ *   MERGED_EVENTS_FILE optional: {newId: existingId} from scripts/ci/settle-new-events.ts;
+ *                      an id the agent reported that was merged into an existing
+ *                      event is replaced by that event's id
  *
  * `summaryEs` is asked for only when the Spanish Telegram channel exists
  * (hourly-scan.yml); it is kept only if checkSpanishSummary accepts it
@@ -70,7 +73,14 @@ try {
   added = [];
 }
 
-const eventIds = pickEventIds({ claimed: structured.eventIds, existing, added, sourceUrls });
+const merged = parse<Record<string, unknown>>(
+  process.env.MERGED_EVENTS_FILE && existsSync(process.env.MERGED_EVENTS_FILE) ? readFileSync(process.env.MERGED_EVENTS_FILE, 'utf8') : undefined,
+  {},
+);
+const claimed = Array.isArray(structured.eventIds)
+  ? [...new Set(structured.eventIds.map((id) => (typeof id === 'string' && typeof merged[id] === 'string' ? (merged[id] as string) : id)))]
+  : structured.eventIds;
+const eventIds = pickEventIds({ claimed, existing, added, sourceUrls });
 let summaryEs: string | undefined;
 if (structured.summaryEs !== undefined) {
   const es = checkSpanishSummary(structured.summaryEs, first.summary || '');

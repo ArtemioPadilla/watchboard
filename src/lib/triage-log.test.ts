@@ -212,3 +212,22 @@ describe('heavy-scan decisions', () => {
     expect(readTriageLog(path).entries).toHaveLength(0);
   });
 });
+
+describe('feed summaries stay out of the audit log (2026-12-20)', () => {
+  it('drops candidate.summary on write, keeps every other field', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'triage-summary-'));
+    try {
+      const path = join(dir, 'triage-log.json');
+      const candidate: Candidate = {
+        title: 'Landslide in Peru', url: 'https://x.test/a', source: 'bbc', timestamp: new Date().toISOString(),
+        matchedTracker: 'peru', feedOrigin: 'rss', summary: 'Rescuers searched for survivors after the landslide.',
+      };
+      appendTriageEntries([{ timestamp: new Date().toISOString(), candidate, decision: 'defer', reason: 'queued', confidence: 0.4, model: null, scanType: 'light' }], path, { heavyPath: null });
+      const raw = readFileSync(path, 'utf8');
+      expect(raw).not.toContain('Rescuers searched');
+      expect(readTriageLog(path).entries[0].candidate).toMatchObject({ title: 'Landslide in Peru', url: 'https://x.test/a', feedOrigin: 'rss' });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});

@@ -17,6 +17,7 @@ import {
   loadPending,
   splitPending,
   normalizeCandidate,
+  feedSummary,
   PATHS,
 } from './hourly-types.js';
 import { resolveFeedsForActiveTrackers } from '../src/lib/tracker-feeds.js';
@@ -120,6 +121,8 @@ interface RssItem {
   url: string;
   source: string;
   timestamp: string;
+  /** The item's description (scripts/hourly-types.ts feedSummary). */
+  summary?: string;
 }
 
 /** What one source family did in a run: attempted, worked, failed and why. */
@@ -257,7 +260,8 @@ export function parseRssFeed(xml: string): RssItem[] {
             : '';
 
       if (title && url) {
-        items.push({ title, url, source, timestamp });
+        const summary = feedSummary(item.description, title);
+        items.push({ title, url, source, timestamp, ...(summary ? { summary } : {}) });
       }
     }
     return items;
@@ -305,7 +309,8 @@ export function parseRssFeed(xml: string): RssItem[] {
         typeof entry.author?.name === 'string' ? entry.author.name.trim() : '';
 
       if (title && url) {
-        items.push({ title, url, source, timestamp });
+        const summary = feedSummary(entry.summary, title);
+        items.push({ title, url, source, timestamp, ...(summary ? { summary } : {}) });
       }
     }
     return items;
@@ -737,7 +742,7 @@ export async function scan(
     const rssResults = await fetchRssFeeds(rssFeedList, windowStart, sources.rssTracker);
     for (const { item, slug } of rssResults) {
       if (!item.title || !item.url) continue;
-      const c = normalizeCandidate(item, slug, 'rss');
+      const c = normalizeCandidate(item, slug, 'rss', item.summary ? { summary: item.summary } : {});
       candidates.push(c);
     }
   }
@@ -749,7 +754,7 @@ export async function scan(
     for (const { item } of generalResults) {
       if (!item.title || !item.url) continue;
       const matched = matchTrackerByKeywords(item.title, trackerKeywordMap);
-      candidates.push(normalizeCandidate(item, matched, 'rss'));
+      candidates.push(normalizeCandidate(item, matched, 'rss', item.summary ? { summary: item.summary } : {}));
     }
   }
 
