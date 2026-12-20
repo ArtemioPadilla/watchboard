@@ -39,7 +39,71 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # KPIs a keyless public data API publishes (policy rates, exchange rates,
+  # population, IMF projections, UNHCR refugees: scripts/kpi-data/mappings.json)
+  # are rewritten from the API, no model, before the rotation picks the
+  # stalest KPIs: an agent session is never spent on a figure the BIS or the
+  # World Bank already publishes. Only value/source/lastUpdated (+ deltaDetail,
+  # trend) of mapped KPIs change; every file is checked against KpiSchema.
+  data-feeds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Update KPIs from public data APIs
+        id: feeds
+        run: npx tsx scripts/kpi-data/cli.ts update --files-out "$RUNNER_TEMP/kpi-feed-files.txt"
+
+      - name: Commit and push
+        id: push
+        env:
+          CHANGED: ${{ steps.feeds.outputs.changed }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PUSH_STATE_HINT: 'The API-fed KPIs are NOT on main. The next run fetches them again.'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          while IFS= read -r f; do
+            [ -n "$f" ] && git add -- "$f"
+          done < "$RUNNER_TEMP/kpi-feed-files.txt"
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            echo "data=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "chore(kpis): update KPIs from public data APIs $(date -u +%Y-%m-%d) (${CHANGED:-0} changed)"
+          bash scripts/ci/push-state.sh kpi-data-feeds 5
+          echo "data=true" >> "$GITHUB_OUTPUT"
+
+      # A GITHUB_TOKEN push starts no workflow, and deploy.yml ignores
+      # trackers/** pushes: the feeds' figures reach the site with this.
+      - name: Trigger deploy
+        if: steps.push.outputs.data == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run deploy.yml --repo "$REPO" --ref main
+
   resolve:
+    # After the data feeds, so the pick sees the KPIs they refreshed; runs
+    # even when the feeds failed (the rotation does not depend on them).
+    needs: data-feeds
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -343,7 +407,7 @@ jobs:
     # !cancelled(): a cancelled run commits nothing. A refresh matrix with
     # failed legs still reaches here (the good trackers are kept and the gate
     # names the missing ones); a skipped one has nothing to apply.
-    if: ${{ !cancelled() && needs.resolve.outputs.has_trackers == 'true' && needs.refresh.result != 'skipped' }}
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.resolve.outputs.has_trackers == 'true' && needs.refresh.result != 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -441,7 +505,7 @@ jobs:
           echo "KPI refresh OK"
 
   notify-failure:
-    needs: [resolve, refresh, finalize]
+    needs: [data-feeds, resolve, refresh, finalize]
     if: failure()
     runs-on: ubuntu-latest
     steps:
@@ -455,8 +519,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          FEEDS: ${{ needs.data-feeds.result }}
           RESOLVE: ${{ needs.resolve.result }}
           REFRESH: ${{ needs.refresh.result }}
           FINALIZE: ${{ needs.finalize.result }}
         run: |
-          bash scripts/ci/ops-alert.sh "$(printf '⚠️ KPI refresh failed\nresolve: %s · refresh: %s · finalize: %s' "$RESOLVE" "$REFRESH" "$FINALIZE")"
+          bash scripts/ci/ops-alert.sh "$(printf '⚠️ KPI refresh failed\ndata feeds: %s · resolve: %s · refresh: %s · finalize: %s' "$FEEDS" "$RESOLVE" "$REFRESH" "$FINALIZE")"

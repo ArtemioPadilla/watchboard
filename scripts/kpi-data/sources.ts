@@ -1,0 +1,188 @@
+/**
+ * Keyless public data sources for KPIs (scripts/kpi-data/).
+ *
+ * Each source turns a mapping's `source` spec into one URL and parses that
+ * URL's body into an observation: a number and the date it is for. Pure: the
+ * CLI does the fetching, the tests feed fixtures. Every source here answers
+ * without a key or a registration (checked 2026-12-20):
+ *
+ *   bis-policy-rate  BIS central bank policy rates (WS_CBPOL), daily, CSV —
+ *                    Banxico, the Fed (mid-point of the target range), BOJ, …
+ *   ecb              ECB Data Portal, any series key, CSV
+ *   frankfurter      ECB reference exchange rates via api.frankfurter.dev
+ *   worldbank        World Bank indicators API, latest non-empty year
+ *   imf              IMF DataMapper (WEO), a given year (projections included)
+ *   eurostat         Eurostat dissemination API, JSON-stat, latest period
+ *   unhcr            UNHCR Refugee Data Finder population API, latest year
+ *   usgs-count       USGS earthquake catalogue, count over the last N days
+ *
+ * Not here, because they need a key: FRED, EIA, ACLED, Banxico SIE (its API
+ * answers "Token inválido" without one), BLS v2 (v1 is keyless but shares a
+ * 25-request daily quota per IP, and was exhausted when tested).
+ */
+
+export type SourceSpec =
+  | { type: 'bis-policy-rate'; area: string }
+  | { type: 'ecb'; flow: string; key: string }
+  | { type: 'frankfurter'; base: string; quote: string }
+  | { type: 'worldbank'; country: string; indicator: string }
+  | { type: 'imf'; indicator: string; country: string; year: number }
+  | { type: 'eurostat'; dataset: string; filters: Record<string, string> }
+  | { type: 'unhcr'; coo: string; coa?: string; fields: string[] }
+  | { type: 'usgs-count'; days: number; minMagnitude: number };
+
+export interface Observation {
+  value: number;
+  /** ISO date (YYYY-MM-DD) the figure is for; a year-only figure is dated 31 Dec. */
+  date: string;
+  /** Human period for the source line: "2025", "2026-12-15", "2026 (IMF projection)". */
+  period: string;
+}
+
+export class SourceError extends Error {}
+
+/** Minimal RFC 4180 CSV parser: quoted fields with commas, doubled quotes and newlines. */
+export function parseCsv(text: string): Array<Record<string, string>> {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = '';
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else if (c === '"') quoted = false;
+      else field += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ',') {
+      row.push(field);
+      field = '';
+    } else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(field);
+      field = '';
+      if (row.some((f) => f !== '')) rows.push(row);
+      row = [];
+    } else field += c;
+  }
+  if (field !== '' || row.length) {
+    row.push(field);
+    if (row.some((f) => f !== '')) rows.push(row);
+  }
+  const [header, ...body] = rows;
+  if (!header) return [];
+  return body.map((r) => Object.fromEntries(header.map((h, i) => [h.trim(), (r[i] ?? '').trim()])));
+}
+
+const isoDate = (s: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(s);
+
+/** The latest row dated on or before `today` (a central bank publishes a change before it takes effect). */
+function latestObservation(rows: Array<Record<string, string>>, today: string): Observation {
+  const obs = rows
+    .filter((r) => (r.OBS_VALUE ?? '') !== '')
+    .map((r) => ({ date: r.TIME_PERIOD, value: Number(r.OBS_VALUE) }))
+    .filter((o) => isoDate(o.date) && o.date <= today && Number.isFinite(o.value))
+    .sort((a, b) => (a.date < b.date ? 1 : -1));
+  if (!obs.length) throw new SourceError('no observation dated today or earlier');
+  return { value: obs[0].value, date: obs[0].date, period: obs[0].date };
+}
+
+function num(v: unknown): number {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string' && v.trim() !== '' && v.trim() !== '-') return Number(v);
+  return 0;
+}
+
+/** URL for a spec. `today` is YYYY-MM-DD (USGS counts back from it). */
+export function sourceUrl(s: SourceSpec, today: string): string {
+  const enc = encodeURIComponent;
+  switch (s.type) {
+    case 'bis-policy-rate':
+      return `https://stats.bis.org/api/v1/data/WS_CBPOL/D.${enc(s.area)}/all?lastNObservations=3&format=csv`;
+    case 'ecb':
+      return `https://data-api.ecb.europa.eu/service/data/${enc(s.flow)}/${enc(s.key)}?lastNObservations=3&format=csvdata`;
+    case 'frankfurter':
+      return `https://api.frankfurter.dev/v1/latest?base=${enc(s.base)}&symbols=${enc(s.quote)}`;
+    case 'worldbank':
+      return `https://api.worldbank.org/v2/country/${enc(s.country)}/indicator/${enc(s.indicator)}?format=json&mrnev=1`;
+    case 'imf':
+      return `https://www.imf.org/external/datamapper/api/v1/${enc(s.indicator)}/${enc(s.country)}`;
+    case 'eurostat': {
+      const q = Object.entries(s.filters).map(([k, v]) => `${enc(k)}=${enc(v)}`).join('&');
+      return `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/${enc(s.dataset)}?${q}${q ? '&' : ''}lastTimePeriod=1`;
+    }
+    case 'unhcr': {
+      const year = Number(today.slice(0, 4));
+      return `https://api.unhcr.org/population/v1/population/?limit=20&yearFrom=${year - 3}&yearTo=${year}&coo=${enc(s.coo)}${s.coa ? `&coa=${enc(s.coa)}` : ''}&cf_type=ISO`;
+    }
+    case 'usgs-count': {
+      const from = new Date(Date.parse(`${today}T00:00:00Z`) - s.days * 86_400_000).toISOString().slice(0, 10);
+      return `https://earthquake.usgs.gov/fdsnws/event/1/count?starttime=${from}&endtime=${today}&minmagnitude=${s.minMagnitude}`;
+    }
+  }
+}
+
+/** Parse a source's response body into one observation; throws SourceError on anything unexpected. */
+export function parseSource(s: SourceSpec, body: string, today: string): Observation {
+  const json = (): unknown => {
+    try {
+      return JSON.parse(body);
+    } catch {
+      throw new SourceError('not JSON');
+    }
+  };
+  switch (s.type) {
+    case 'bis-policy-rate':
+    case 'ecb':
+      return latestObservation(parseCsv(body), today);
+    case 'frankfurter': {
+      const d = json() as { date?: string; rates?: Record<string, number> };
+      const v = d.rates?.[s.quote];
+      if (typeof v !== 'number' || !d.date || !isoDate(d.date)) throw new SourceError(`no ${s.base}/${s.quote} rate`);
+      return { value: v, date: d.date, period: d.date };
+    }
+    case 'worldbank': {
+      const d = json();
+      const rows = Array.isArray(d) && Array.isArray(d[1]) ? (d[1] as Array<{ date?: string; value?: number | null }>) : [];
+      const r = rows.find((x) => typeof x.value === 'number' && /^\d{4}$/.test(x.date ?? ''));
+      if (!r) throw new SourceError('no value');
+      return { value: r.value as number, date: `${r.date}-12-31`, period: r.date! };
+    }
+    case 'imf': {
+      const d = json() as { values?: Record<string, Record<string, Record<string, number>>> };
+      const v = d.values?.[s.indicator]?.[s.country]?.[String(s.year)];
+      if (typeof v !== 'number') throw new SourceError(`no ${s.indicator} ${s.country} ${s.year}`);
+      const projection = s.year >= Number(today.slice(0, 4));
+      return { value: v, date: `${s.year}-12-31`, period: projection ? `${s.year} projection` : String(s.year) };
+    }
+    case 'eurostat': {
+      const d = json() as { value?: Record<string, number>; dimension?: { time?: { category?: { index?: Record<string, number> } } } };
+      const times = Object.entries(d.dimension?.time?.category?.index ?? {}).sort((a, b) => b[1] - a[1]);
+      const v = d.value?.['0'];
+      if (typeof v !== 'number' || !times.length) throw new SourceError('no value');
+      const period = times[0][0];
+      const m = /^(\d{4})(?:-(\d{2}))?/.exec(period);
+      const date = m ? (m[2] ? `${m[1]}-${m[2]}-28` : `${m[1]}-12-31`) : today;
+      return { value: v, date, period };
+    }
+    case 'unhcr': {
+      const d = json() as { items?: Array<Record<string, unknown>> };
+      const items = (d.items ?? []).filter((i) => typeof i.year === 'number');
+      if (!items.length) throw new SourceError('no rows');
+      const year = Math.max(...items.map((i) => i.year as number));
+      const rows = items.filter((i) => i.year === year);
+      const value = rows.reduce((sum, r) => sum + s.fields.reduce((a, f) => a + num(r[f]), 0), 0);
+      if (!(value > 0)) throw new SourceError('zero total');
+      // The current year's rows are UNHCR's mid-year figures.
+      const mid = year >= Number(today.slice(0, 4));
+      return { value, date: mid ? `${year}-06-30` : `${year}-12-31`, period: mid ? `mid-${year}` : `end-${year}` };
+    }
+    case 'usgs-count': {
+      const n = Number(body.trim());
+      if (!Number.isInteger(n) || n < 0) throw new SourceError('not a count');
+      return { value: n, date: today, period: `${s.days} days to ${today}` };
+    }
+  }
+}
