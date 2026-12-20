@@ -34,7 +34,22 @@ export type ThumbnailProblem =
   /** Ends in a document extension: .html, .htm, .shtml, .ece, .pdf, .amp, or /amp. */
   | 'page-extension'
   /** A host/path that only serves pages: Google News, Wikipedia articles, YouTube watch pages, Al Jazeera articles. */
-  | 'page-host';
+  | 'page-host'
+  /**
+   * A picture of who published, not of what happened: a Bluesky account's
+   * avatar (128 px; the og:image of a Bluesky post page is its author's
+   * avatar, so every event sourced from a Reuters or AP post got the Reuters
+   * or AP logo — 20 of the 136 homepage cards on 2026-12-20) or a site's
+   * logo or default share image.
+   */
+  | 'logo';
+
+/**
+ * File names that are a site's logo or stock share image, never an event
+ * photo: aa-logo-rgba-no-text-square.png (AllAfrica), cropped-nasa-meatball-1.jpg,
+ * metatag-image--press-release.png (justice.gov).
+ */
+const LOGO_FILE = /(?<!watermarks)(?:^|[/_.-])(?:logo|favicon|meatball|placeholder|metatag-image|default-(?:og|share|social)|og-default|share-default)(?:$|[/_.-])/i;
 
 function parseHttpUrl(raw: string): URL | undefined {
   try {
@@ -74,6 +89,8 @@ export function thumbnailProblem(
 ): ThumbnailProblem | undefined {
   const u = parseHttpUrl(thumbnail);
   if (!u) return 'invalid-url';
+  if (u.hostname.toLowerCase() === 'cdn.bsky.app' && /^\/img\/avatar/.test(u.pathname)) return 'logo';
+  if (LOGO_FILE.test(u.pathname.split('/').pop() ?? '')) return 'logo';
   if (IMAGE_EXTENSION.test(u.pathname)) return undefined;
 
   const host = u.hostname.toLowerCase();

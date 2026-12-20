@@ -22,16 +22,7 @@ import { bucketFeed, feedSegments, feedOrder, feedLayout, isOlder } from '../../
 import { EMPTY_INTERESTS, type Interests, type interestOptions as computeInterestOptions } from '../../../lib/interests';
 import InterestChips from '../shared/InterestChips';
 import { useTrackerDetail } from './useTrackerDetail';
-
-/** OSM tile fallback for the expanded-row thumbnail (media → tile → hidden). */
-function mapTileUrl(lat: number, lon: number, zoom = 5): string {
-  const n = Math.pow(2, zoom);
-  const x = Math.floor(((lon + 180) / 360) * n);
-  const y = Math.floor(
-    ((1 - Math.log(Math.tan((lat * Math.PI) / 180) + 1 / Math.cos((lat * Math.PI) / 180)) / Math.PI) / 2) * n,
-  );
-  return `https://tile.openstreetmap.org/${zoom}/${x}/${y}.png`;
-}
+import { osmTileUrl, thumbReferrerPolicy } from '../../../lib/map-tile';
 
 interface Props {
   trackers: TrackerCardData[];
@@ -118,7 +109,7 @@ const TrackerRow = memo(function TrackerRow({
   const [tileThumbFailed, setTileThumbFailed] = useState(false);
   const showMediaThumb = !!tracker.latestEventMedia && !mediaThumbFailed;
   const tileThumbUrl = tracker.mapCenter && !tileThumbFailed
-    ? mapTileUrl(tracker.mapCenter.lat, tracker.mapCenter.lon)
+    ? osmTileUrl(tracker.mapCenter.lat, tracker.mapCenter.lon)
     : undefined;
   const expandedThumbUrl = showMediaThumb ? tracker.latestEventMedia!.url : tileThumbUrl;
 
@@ -190,7 +181,7 @@ const TrackerRow = memo(function TrackerRow({
                 : `Map near ${tracker.shortName}`}
               style={S.mediaThumbnailImg}
               loading="lazy"
-              referrerPolicy="no-referrer"
+              referrerPolicy={thumbReferrerPolicy(expandedThumbUrl)}
               onError={() => (showMediaThumb ? setMediaThumbFailed(true) : setTileThumbFailed(true))}
             />
             {showMediaThumb && (

@@ -14,6 +14,7 @@ import MotionToggle from '../shared/MotionToggle';
 import { useMotionPreference } from '../shared/useMotionPreference';
 import { isNewTabClick } from '../../../lib/link-click';
 import { fallbackLang, localizedHeadline } from '../../../lib/fallback-lang';
+import { osmTileUrl, thumbReferrerPolicy } from '../../../lib/map-tile';
 
 // ── Types ──
 
@@ -55,15 +56,6 @@ const DOMAIN_GRADIENTS: Record<string, string> = {
 const LIVE_THRESHOLD_MS = 6 * 3600_000;
 
 // ── Helpers ──
-
-function mapTileUrl(lat: number, lon: number, zoom = 5): string {
-  const n = Math.pow(2, zoom);
-  const x = Math.floor(((lon + 180) / 360) * n);
-  const y = Math.floor(
-    ((1 - Math.log(Math.tan((lat * Math.PI) / 180) + 1 / Math.cos((lat * Math.PI) / 180)) / Math.PI) / 2) * n,
-  );
-  return `https://tile.openstreetmap.org/${zoom}/${x}/${y}.png`;
-}
 
 function isLive(dateStr: string): boolean {
   return Date.now() - new Date(dateStr).getTime() < LIVE_THRESHOLD_MS;
@@ -461,7 +453,7 @@ function StoryImage({ tracker, slideIndex = 0 }: { tracker: TrackerCardData; sli
   // Tier 2: Map tile from mapCenter
   if (tracker.mapCenter) {
     const { lat, lon } = tracker.mapCenter;
-    const tileUrl = mapTileUrl(lat, lon);
+    const tileUrl = osmTileUrl(lat, lon);
     if (!failedUrls.has(tileUrl)) {
       return (
         <>
@@ -470,6 +462,7 @@ function StoryImage({ tracker, slideIndex = 0 }: { tracker: TrackerCardData; sli
             alt={`Map near ${tracker.shortName}`}
             className="story-image-map"
             loading="lazy"
+            referrerPolicy={thumbReferrerPolicy(tileUrl)}
             onError={() => markFailed(tileUrl)}
           />
           <div className="story-map-markers">
