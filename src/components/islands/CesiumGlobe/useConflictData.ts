@@ -57,7 +57,34 @@ export interface GenericEntityInfo {
   name: string;
   description?: string;
   position?: { lat: number; lon: number };
+  /** The entity itself, so the selection ring can follow one that moves. */
+  entity?: Entity;
 }
+
+/** Selection wiring (audit F1, map-selection.ts). */
+export interface ConflictSelectionOptions {
+  /** A click on an arc: the line id it carries (`properties.lineId`). */
+  onLineSelect?: (lineId: string) => void;
+  /** A left click on nothing: clears the selection. */
+  onBackgroundClick?: () => void;
+  /** Selected point ids: the others are dimmed and lose their label. */
+  selectedPointIds?: ReadonlySet<string>;
+  /** Something is selected (a line selects no point, yet the points step back). */
+  active?: boolean;
+}
+
+/** The entity under the cursor, skipping the selection ring (useSelectionHalo). */
+function pickEntity(viewer: CesiumViewer, at: unknown): Entity | null {
+  const t = viewer.clock.currentTime;
+  for (const hit of viewer.scene.drillPick(at as any, 6)) {
+    const e = hit?.id;
+    if (e instanceof Object && !(e as Entity).properties?.halo?.getValue(t)) return e as Entity;
+  }
+  return null;
+}
+
+/** Opacity of what is not selected while something is. */
+const DIMMED_ALPHA = 0.3;
 
 export interface GroundClick { lat: number; lon: number }
 
@@ -77,6 +104,7 @@ export function useConflictData(
   onGroundClick?: (pos: GroundClick) => void,
   /** The tracker's map categories: colour, label and icon family of each point. */
   categories?: readonly MapCategoryDef[],
+  selection: ConflictSelectionOptions = {},
 ): void {
   const pointEntitiesRef = useRef<Entity[]>([]);
   const arcEntitiesRef = useRef<Entity[]>([]);
@@ -88,6 +116,10 @@ export function useConflictData(
   onGroundClickRef.current = onGroundClick;
   const onEntitySelectRef = useRef(onEntitySelect);
   onEntitySelectRef.current = onEntitySelect;
+  const onLineSelectRef = useRef(selection.onLineSelect);
+  onLineSelectRef.current = selection.onLineSelect;
+  const onBackgroundClickRef = useRef(selection.onBackgroundClick);
+  onBackgroundClickRef.current = selection.onBackgroundClick;
 
   // ── Points ──
   useEffect(() => {
@@ -207,12 +239,15 @@ export function useConflictData(
     handlerRef.current = handler;
 
     handler.setInputAction((click: any) => {
-      const picked = viewer.scene.pick(click.position);
-      if (defined(picked) && picked.id instanceof Object) {
-        const entity = picked.id as Entity;
+      const entity = pickEntity(viewer, click.position);
+      if (!entity) { onBackgroundClickRef.current?.(); return; }
+      {
         const pt = pointMapRef.current.get(entity);
+        const lineId = entity.properties?.lineId?.getValue(viewer.clock.currentTime);
         if (pt) {
           onSelectRef.current(pt);
+        } else if (typeof lineId === 'string' && onLineSelectRef.current) {
+          onLineSelectRef.current(lineId);
         } else if (entity.name && onEntitySelectRef.current) {
           // Cesium 1.148 types `description` as `string | Property`.
           const rawDesc: unknown = entity.description;
@@ -230,7 +265,7 @@ export function useConflictData(
               };
             }
           } catch { /* position unavailable */ }
-          onEntitySelectRef.current({ name: entity.name, description: typeof desc === 'string' ? desc : undefined, position });
+          onEntitySelectRef.current({ name: entity.name, description: typeof desc === 'string' ? desc : undefined, position, entity });
         }
       }
     }, ScreenSpaceEventType.LEFT_CLICK);
@@ -337,6 +372,7 @@ export function useConflictData(
 
       const entity = viewer.entities.add({
         name: line.label,
+        properties: { lineId: line.id },
         polyline: {
           positions,
           width: lineWidth(line.cat),
@@ -355,4 +391,20 @@ export function useConflictData(
       arcEntitiesRef.current = [];
     };
   }, [viewer, lines, categories]);
+
+  // ── Selection: dim the other points and hide their labels ──
+  // Runs after the points effect (same render), so it restyles the entities
+  // that effect just created.
+  const selectedPointIds = selection.selectedPointIds;
+  const active = !!selection.active;
+  useEffect(() => {
+    if (!viewer || viewer.isDestroyed()) return;
+    for (const [entity, pt] of pointMapRef.current) {
+      const on = !active || !!selectedPointIds?.has(pt.id);
+      if (entity.billboard) entity.billboard.color = Color.WHITE.withAlpha(on ? 1 : DIMMED_ALPHA) as any;
+      if (entity.label) entity.label.show = on as any;
+      if (entity.ellipse) entity.ellipse.show = on as any;
+    }
+    viewer.scene.requestRender();
+  }, [viewer, points, categories, selectedPointIds, active]);
 }

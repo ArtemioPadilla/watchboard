@@ -19,6 +19,7 @@ import type { FlatEvent } from '../../lib/timeline-utils';
 import { t } from '../../i18n/translations';
 import type { Locale } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
+import { isMotionStill } from '../../lib/motion';
 
 // ────────────────────────────────────────────
 //  Types
@@ -47,7 +48,19 @@ interface Props {
   onGroundClick?: (lat: number, lon: number) => void;
   /** Extra react-leaflet children (E5 GeoLayersLeaflet). */
   geoLayers?: React.ReactNode;
+  /** A click on the map itself, not on a marker or a line (clears the selection). */
+  onBackgroundClick?: () => void;
+  /** The selection (audit F1): ringed and named, everything else dimmed. */
+  selectedPointIds?: ReadonlySet<string>;
+  selectedLineId?: string;
+  /** Name shown on the ring of a pile ("4 items here"). */
+  selectionLabel?: string;
+  /** Moves the camera there; a new `key` moves it again. */
+  focus?: { lat: number; lon: number; key: number } | null;
 }
+
+/** Opacity factor of what is not selected while something is. */
+const DIMMED = 0.3;
 
 // ────────────────────────────────────────────
 //  Marker helpers
@@ -233,6 +246,31 @@ function GroundClickReporter({ onGroundClick }: { onGroundClick?: (lat: number, 
   return null;
 }
 
+/** Map clicks that reach the map: markers and lines stop theirs (bubblingMouseEvents false). */
+function BackgroundClickReporter({ onBackgroundClick }: { onBackgroundClick?: () => void }) {
+  const map = useMap();
+  useEffect(() => {
+    if (!onBackgroundClick) return;
+    const handler = () => onBackgroundClick();
+    map.on('click', handler);
+    return () => { map.off('click', handler); };
+  }, [map, onBackgroundClick]);
+  return null;
+}
+
+/** "Centre" in the selection card; a jump instead of a flight when motion is still. */
+function FocusOn({ focus }: { focus?: { lat: number; lon: number; key: number } | null }) {
+  const map = useMap();
+  useEffect(() => {
+    if (!focus) return;
+    const zoom = Math.min(Math.max(map.getZoom(), 6), map.getMaxZoom());
+    if (isMotionStill()) map.setView([focus.lat, focus.lon], zoom);
+    else map.flyTo([focus.lat, focus.lon], zoom, { duration: 0.6 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map, focus?.key]);
+  return null;
+}
+
 /**
  * The markers as one roving-tabindex group (map-keyboard.ts): one Tab stop
  * instead of one per marker, arrows/Home/End move, Enter or Space selects.
@@ -367,6 +405,7 @@ export default function LeafletMap({
   points, lines, categories, onSelectPoint, onSelectLine, overlays,
   flights, terminatorPolygon, currentDate, isPlaying,
   events, showFactCards, mapCenter, mapBounds, initialView, onViewChange, onGroundClick, geoLayers,
+  onBackgroundClick, selectedPointIds, selectedLineId, selectionLabel, focus,
 }: Props) {
   const locale = useLocale();
   const center: LatLngExpression = mapCenter ? [mapCenter.lat, mapCenter.lon] : [29, 49];
@@ -374,6 +413,17 @@ export default function LeafletMap({
   const basePoints = points.filter(p => p.base);
   const frontPoints = points.filter(p => p.cat === 'front');
   const regularPoints = points.filter(p => p.cat !== 'front' && !p.base);
+
+  // Selection (audit F1): one ring with the name, the rest at DIMMED.
+  const hasSelection = !!selectedLineId || (selectedPointIds?.size ?? 0) > 0;
+  const dim = (selected: boolean) => (hasSelection && !selected ? DIMMED : 1);
+  const ringPoint = selectedPointIds && selectedPointIds.size > 0 ? points.find(p => selectedPointIds.has(p.id)) : undefined;
+  const selectedLine = selectedLineId ? lines.find(l => l.id === selectedLineId) : undefined;
+  const selectedLineMid = useMemo(() => {
+    if (!selectedLine) return undefined;
+    const arc = computeArcPositions([selectedLine.from[1], selectedLine.from[0]], [selectedLine.to[1], selectedLine.to[0]]);
+    return arc[Math.floor(arc.length / 2)] as [number, number];
+  }, [selectedLine]);
 
   // Memoised: SizeWatcher's effect depends on it.
   const bounds = useMemo(() => (mapBounds
@@ -399,6 +449,8 @@ export default function LeafletMap({
       <MarkerKeyboardNav />
       <ViewReporter onViewChange={onViewChange} />
       <GroundClickReporter onGroundClick={onGroundClick} />
+      <BackgroundClickReporter onBackgroundClick={onBackgroundClick} />
+      <FocusOn focus={focus} />
       {geoLayers}
       <ZoomControl position="topright" />
       <TileLayer
@@ -550,14 +602,16 @@ export default function LeafletMap({
         const color = lineColor(line.cat, categories);
         const tooltipContent = buildLineTooltip(line, locale);
 
+        const isSel = line.id === selectedLineId;
         return (
           <Polyline
             key={`line-${i}`}
             positions={positions}
+            bubblingMouseEvents={false}
             pathOptions={{
               color,
-              weight: resolveLineWeight(line),
-              opacity: resolveLineOpacity(line),
+              weight: resolveLineWeight(line) + (isSel ? 2 : 0),
+              opacity: isSel ? 1 : resolveLineOpacity(line) * (hasSelection ? DIMMED / 2 : 1),
               dashArray: resolveLineDash(line),
             }}
             eventHandlers={onSelectLine ? { click: () => onSelectLine(line), add: nameMarker(line.label) } : undefined}
@@ -580,6 +634,7 @@ export default function LeafletMap({
           position={[pt.lat, pt.lon]}
           icon={baseIcon()}
           title={pt.label}
+          opacity={dim(!!selectedPointIds?.has(pt.id))}
           keyboard={false}
           eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label) }}
         >
@@ -602,10 +657,12 @@ export default function LeafletMap({
             key={pt.id}
             center={[pt.lat, pt.lon]}
             radius={markerRadius(pt.cat, pt.tier)}
+            bubblingMouseEvents={false}
             pathOptions={{
               color,
               fillColor: color,
-              fillOpacity: 0.7,
+              fillOpacity: 0.7 * dim(!!selectedPointIds?.has(pt.id)),
+              opacity: dim(!!selectedPointIds?.has(pt.id)),
               weight: 2,
             }}
             className="marker-pulse"
@@ -636,10 +693,12 @@ export default function LeafletMap({
               key={pt.id}
               center={[pt.lat, pt.lon]}
               radius={radius}
+              bubblingMouseEvents={false}
               pathOptions={{
                 color,
                 fillColor: color,
-                fillOpacity: pt.tier === 1 ? 0.9 : 0.7,
+                fillOpacity: (pt.tier === 1 ? 0.9 : 0.7) * dim(!!selectedPointIds?.has(pt.id)),
+                opacity: dim(!!selectedPointIds?.has(pt.id)),
                 weight: pt.tier === 1 ? 2 : 1,
               }}
               className={pt.tier === 1 ? 'marker-pulse' : undefined}
@@ -656,6 +715,42 @@ export default function LeafletMap({
             </CircleMarker>
           );
         })}
+
+      {/* ── Selection ring + name (above the markers, never clickable). The
+          name goes to the tooltip pane itself, or the Pane context would
+          put it under every other label. ── */}
+      {(ringPoint || selectedLineMid) && (
+        <Pane name="selection-pane" style={{ zIndex: 620, pointerEvents: 'none' }}>
+          {ringPoint && (
+            <CircleMarker
+              key={`sel-${ringPoint.id}-${selectionLabel ?? ''}`}
+              center={[ringPoint.lat, ringPoint.lon]}
+              radius={markerRadius(ringPoint.cat, ringPoint.tier) + 7}
+              interactive={false}
+              pathOptions={{ color: '#ffffff', weight: 2, fill: false, opacity: 0.95 }}
+            >
+              {(selectionLabel || !showPermanentLabel(ringPoint)) && (
+                <Tooltip pane="tooltipPane" permanent direction="top" offset={[0, -14]} className="dark-tooltip sel-tooltip">
+                  {selectionLabel ?? ringPoint.label}
+                </Tooltip>
+              )}
+            </CircleMarker>
+          )}
+          {selectedLine && selectedLineMid && (
+            <CircleMarker
+              key={`sel-line-${selectedLine.id}`}
+              center={selectedLineMid}
+              radius={4}
+              interactive={false}
+              pathOptions={{ color: '#ffffff', weight: 2, fillColor: lineColor(selectedLine.cat, categories), fillOpacity: 1 }}
+            >
+              <Tooltip pane="tooltipPane" permanent direction="top" offset={[0, -8]} className="dark-tooltip sel-tooltip">
+                {selectedLine.label}
+              </Tooltip>
+            </CircleMarker>
+          )}
+        </Pane>
+      )}
 
       {/* ── Live flights ── */}
       {flights?.map(f => (

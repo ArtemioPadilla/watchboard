@@ -5,9 +5,13 @@ import { trackEvent } from '../../lib/analytics';
 import type { MapPoint, MapLine } from '../../lib/schemas';
 import type { FlatEvent } from '../../lib/timeline-utils';
 import type { MapCategory } from '../../lib/map-utils';
-import { buildCategoryIndex, filterCategories, formatLatLon } from '../../lib/map-style';
+import { buildCategoryIndex, filterCategories } from '../../lib/map-style';
+import {
+  type MapSelection, selectionForClick, selectionToParam, selectionFromParam,
+  reconcileSelection, isolate, selectionAnchor, selectedPointIds,
+} from '../../lib/map-selection';
+import SelectionCard from './shared/SelectionCard';
 import { dayToDate } from '../../lib/timeline-bar-utils';
-import { tierLabelFull, tierClass } from './map-helpers';
 import LeafletMap from './LeafletMap';
 import type { ViewBounds } from './LeafletMap';
 import UnifiedTimelineBar from './UnifiedTimelineBar';
@@ -77,7 +81,6 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   const [activeFilters, setActiveFilters] = useState<Set<string>>(
     () => new Set(filterCategories(mapCategories, usedCatIds, '').map(c => c.id)),
   );
-  const [selectedPoint, setSelectedPoint] = useState<MapPoint | null>(null);
   const [selectedRadioFeature, setSelectedRadioFeature] = useState<any | null>(null);
 
   // ── Timeline ──
@@ -91,9 +94,17 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   // Shareable view state: client:only island, so reading window is safe.
   const urlView = useMemo(() => readViewState([...MAP_LAYER_KEYS, 'deepstate-frontline', 'gdacs-alerts', ...staticLayers]), [staticLayers]);
   const viewWriter = useMemo(() => createViewStateWriter(500), []);
-  const [currentDate, setCurrentDate] = useState(
-    urlView.date && urlView.date >= dateRange.min && urlView.date <= dateRange.max ? urlView.date : dateRange.max,
-  );
+  // One selection (audit F1): a point, a line or a pile of points on one
+  // spot, drawn on the map and shown in SelectionCard. A shared link
+  // carries it as `sel` (view-state.ts).
+  const [selection, setSelection] = useState<MapSelection | null>(() => selectionFromParam(urlView.sel, points, lines));
+  const [isolated, setIsolated] = useState(false);
+  const [currentDate, setCurrentDate] = useState(() => {
+    if (urlView.date && urlView.date >= dateRange.min && urlView.date <= dateRange.max) return urlView.date;
+    // A line is drawn on its own day only: a shared line opens on that day.
+    const line = selection?.kind === 'line' ? lines.find(l => l.id === selection.id) : undefined;
+    return line && line.date >= dateRange.min && line.date <= dateRange.max ? line.date : dateRange.max;
+  });
   const [isPlaying, setIsPlaying] = useState(false);
   const [playbackSpeed, setPlaybackSpeed] = useState(200);
   const [eventsOpen, setEventsOpen] = useState(false);
@@ -135,19 +146,22 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   extraLayersRef.current = extraLayers;
   const dateRef = useRef(currentDate);
   dateRef.current = currentDate;
+  const selectionRef = useRef(selection);
+  selectionRef.current = selection;
   const buildViewState = useCallback((): ViewState => ({
     ...cameraRef.current,
     // Built-in layers first, then every E5 layer that is on, so a shared
     // link reproduces the frontline / GDACS / static layers too.
     layers: [...MAP_LAYER_KEYS.filter(k => layersRef.current[k]), ...Object.keys(extraLayersRef.current).filter(id => extraLayersRef.current[id])],
     date: dateRef.current,
+    sel: selectionToParam(selectionRef.current),
   }), []);
   // The tracker page mounts this island twice (desktop layout + mobile tab
   // shell) and CSS hides one; only the visible instance may write the URL,
   // or the hidden one (with different props) overwrites the visible state.
   const rootRef = useRef<HTMLDivElement>(null);
   const isHiddenInstance = () => { const el = rootRef.current; return !!el && (el.offsetParent === null || el.clientWidth === 0); };
-  useEffect(() => { if (!isHiddenInstance()) viewWriter.write(buildViewState()); }, [layers, extraLayers, currentDate, buildViewState, viewWriter]);
+  useEffect(() => { if (!isHiddenInstance()) viewWriter.write(buildViewState()); }, [layers, extraLayers, currentDate, selection, buildViewState, viewWriter]);
   useEffect(() => () => viewWriter.cancel(), [viewWriter]);
   // Live viewport for the flights bbox (E2.H2: "bbox de map.getBounds()").
   // Kept in state, not a ref, because the bbox is a hook input.
@@ -288,6 +302,44 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     [lines, activeFilters, currentDate, persistLines, catIndex],
   );
 
+  // A selection that left the visible set (filter, date) is dropped; a pile
+  // shrinks. "Only this" ends with the selection.
+  useEffect(() => {
+    setSelection(prev => reconcileSelection(prev, filteredPoints, filteredLines));
+  }, [filteredPoints, filteredLines]);
+  useEffect(() => { if (!selection) setIsolated(false); }, [selection]);
+  const shown = useMemo(
+    () => (isolated && selection ? isolate(selection, filteredPoints, filteredLines) : { points: filteredPoints, lines: filteredLines }),
+    [isolated, selection, filteredPoints, filteredLines],
+  );
+  const selectedIds = useMemo(() => selectedPointIds(selection), [selection]);
+  const handleSelectPoint = useCallback((pt: MapPoint) => {
+    trackEvent('map_point_selected', { category: pt.cat });
+    setSelection(selectionForClick(shown.points, pt));
+  }, [shown.points]);
+  const handleSelectLine = useCallback((line: MapLine) => setSelection({ kind: 'line', id: line.id }), []);
+  const clearSelection = useCallback(() => setSelection(null), []);
+  // "Centre": a new key each time, so a second press re-centres.
+  const [focus, setFocus] = useState<{ lat: number; lon: number; key: number } | null>(null);
+  const centreSelection = useCallback(() => {
+    const at = selectionAnchor(selectionRef.current, points, lines);
+    if (at) setFocus({ ...at, key: Date.now() });
+  }, [points, lines]);
+  const showOnTimeline = useCallback((date: string) => {
+    setIsPlaying(false);
+    if (date >= dateRange.min && date <= dateRange.max) setCurrentDate(date);
+  }, [dateRange]);
+  // Esc clears the selection (the dossier and dialogs handle their own Esc first).
+  useEffect(() => {
+    if (!selection) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented || isHiddenInstance()) return;
+      setSelection(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selection]);
+
   // Count points per category (for filter badges)
   const locale = useLocale();
   const filterCats = useMemo(
@@ -305,8 +357,6 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   }, [filteredPoints, filterCats, catIndex]);
   // The page mounts this island twice (desktop + mobile shell): unique ids.
   const skipTargetId = `map-end-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
-
-  const selectedCategory = selectedPoint ? catIndex.resolve(selectedPoint.cat) : null;
 
   return (
     <section className="section" id="sec-map">
@@ -328,16 +378,22 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
       >
         {t('map.skip', locale)}
       </a>
-      <div className="map-container" ref={rootRef}>
+      <div className={`map-container${selection ? ' has-selection' : ''}`} ref={rootRef}>
         <LeafletMap
           initialView={urlView.lat !== undefined && urlView.lon !== undefined ? { lat: urlView.lat, lon: urlView.lon, zoom: urlView.zoom ?? 5 } : undefined}
           onViewChange={handleViewChange}
           onGroundClick={handleGroundClick}
           geoLayers={<GeoLayersLeaflet frontline={extraLayers['deepstate-frontline'] ? frontline.data : null} gdacs={extraLayers['gdacs-alerts'] ? gdacs.data : null} statics={staticData} onSelectRadioFeature={setSelectedRadioFeature} />}
-          points={filteredPoints}
-          lines={filteredLines}
+          points={shown.points}
+          lines={shown.lines}
           categories={mapCategories}
-          onSelectPoint={setSelectedPoint}
+          onSelectPoint={handleSelectPoint}
+          onSelectLine={handleSelectLine}
+          onBackgroundClick={selection ? clearSelection : undefined}
+          selectedPointIds={selectedIds}
+          selectedLineId={selection?.kind === 'line' ? selection.id : undefined}
+          selectionLabel={selection?.kind === 'stack' ? tf('selection.stackCount', locale, { n: selection.ids.length }) : undefined}
+          focus={focus}
           overlays={overlays}
           flights={layers.flights ? flights : undefined}
           terminatorPolygon={layers.terminator ? terminatorPolygon : undefined}
@@ -391,37 +447,25 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
           />
         )}
 
-        {/* Overlay: info panel (right side) */}
-        {selectedPoint && selectedCategory && (
-          <div className="map-info-panel visible">
-            <button
-              className="map-info-close"
-              onClick={() => setSelectedPoint(null)}
-              aria-label="Close info panel"
-            >
-              &times;
-            </button>
-            <div className="map-info-type" style={{ color: selectedCategory.color }}>
-              {selectedCategory.label}
-            </div>
-            <div className="map-info-title">{selectedPoint.label}</div>
-            <div className="map-info-body">{selectedPoint.sub}</div>
-            <div className="map-info-meta">
-              <span
-                className={`source-chip ${tierClass(selectedPoint.tier)}`}
-                style={{ fontSize: '0.6rem' }}
-              >
-                {tierLabelFull(selectedPoint.tier)}
-              </span>
-              <span className="map-info-date">{selectedPoint.date}</span>
-              <span className="map-info-coords">
-                {formatLatLon(selectedPoint.lat, selectedPoint.lon)}
-              </span>
-            </div>
-          </div>
+        {selection && (
+          <SelectionCard
+            variant="2d"
+            selection={selection}
+            points={points}
+            lines={lines}
+            categories={mapCategories}
+            events={events}
+            trackerSlug={trackerSlug}
+            isolated={isolated}
+            onClose={clearSelection}
+            onCenter={centreSelection}
+            onShowOnTimeline={showOnTimeline}
+            onToggleIsolate={() => setIsolated(v => !v)}
+            onPick={setSelection}
+          />
         )}
 
-        {/* Events panel (right side, below info panel) */}
+        {/* Events panel (right side) */}
         <MapEventsPanel
           events={events}
           currentDate={currentDate}

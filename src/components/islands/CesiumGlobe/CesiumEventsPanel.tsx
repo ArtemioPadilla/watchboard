@@ -8,6 +8,9 @@ interface Props {
   isOpen: boolean;
   onToggle: () => void;
   activeEventId?: string | null;
+  /** Events with a map point of the same id: opening one selects it on the globe (audit F1). */
+  locatableIds?: ReadonlySet<string>;
+  onLocate?: (eventId: string) => void;
 }
 
 const TYPE_COLORS: Record<string, string> = {
@@ -46,7 +49,7 @@ const CONFIDENCE_COLORS: Record<string, string> = {
   low: '#e74c3c',
 };
 
-export default function CesiumEventsPanel({ events, currentDate, isOpen, onToggle, activeEventId }: Props) {
+export default function CesiumEventsPanel({ events, currentDate, isOpen, onToggle, activeEventId, locatableIds, onLocate }: Props) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const activeRef = useRef<HTMLDivElement>(null);
 
@@ -112,7 +115,10 @@ export default function CesiumEventsPanel({ events, currentDate, isOpen, onToggl
               >
                 <div
                   className="globe-event-card-header"
-                  onClick={() => setExpandedId(isExpanded ? null : ev.id)}
+                  onClick={() => {
+                    setExpandedId(isExpanded ? null : ev.id);
+                    if (!isExpanded && onLocate && locatableIds?.has(ev.id)) onLocate(ev.id);
+                  }}
                   style={ev.confidence === 'low' ? { opacity: 0.6 } : undefined}
                 >
                   <span

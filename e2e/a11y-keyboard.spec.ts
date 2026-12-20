@@ -236,7 +236,14 @@ test.describe('tracker map keyboard (audit round 3, SEO #1)', () => {
     expect(moved.name).not.toBe(firstName);
     expect(moved.tabindex).toBe('0');
     await page.keyboard.press('Enter');
-    await expect(page.locator('.desktop-layout .map-info-panel .map-info-title')).toHaveText(moved.name!);
+    // One selection card (audit F1): the marker's own title, or — when it
+    // sits in a pile of points on one spot — the pile's list naming it.
+    const card = page.locator('.desktop-layout .sel-card');
+    await expect(card).toBeVisible();
+    await expect(card.getByText(moved.name!, { exact: true }).first()).toBeVisible();
+    await expect(card.locator('[aria-live="polite"]')).toContainText(/\S/);
+    await page.keyboard.press('Escape');
+    await expect(card).toHaveCount(0);
 
     const skip = page.locator('.desktop-layout .map-skip-link');
     await skip.focus();

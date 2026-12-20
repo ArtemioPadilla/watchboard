@@ -3,6 +3,7 @@ import { Cartesian3, Math as CesiumMath } from 'cesium';
 import type { CesiumComponentRef } from 'resium';
 import type { Viewer as CesiumViewer } from 'cesium';
 import type { CameraPresetKey, CameraPresetsMap } from '../../../lib/cesium-config';
+import { isMotionStill } from '../../../lib/motion';
 
 export type OrbitMode = 'off' | 'flat' | 'spiral_in' | 'spiral_out';
 
@@ -27,7 +28,7 @@ export function useCesiumCamera(viewerRef: React.RefObject<CesiumComponentRef<Ce
         pitch: CesiumMath.toRadians(preset.pitch),
         roll: 0,
       },
-      duration: 2.0,
+      duration: isMotionStill() ? 0 : 2.0,
     });
   }, [viewerRef, cameraPresets]);
 
@@ -43,7 +44,7 @@ export function useCesiumCamera(viewerRef: React.RefObject<CesiumComponentRef<Ce
         pitch: CesiumMath.toRadians(params.pitch ?? -90),
         roll: 0,
       },
-      duration: params.duration ?? 2.0,
+      duration: isMotionStill() ? 0 : params.duration ?? 2.0,
     });
   }, [viewerRef]);
 

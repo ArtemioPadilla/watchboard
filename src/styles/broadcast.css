@@ -327,19 +327,27 @@
 }
 
 /* ── Countdown Badge (top-right) ── */
-.broadcast-countdown-badge {
+/* The tour waits for the visitor after any interaction (audit F1): this is
+   the one way back, so it is a real, readable button, not a 7 px badge. */
+.broadcast-resume-btn {
   position: absolute;
   top: calc(var(--cc-nav-h, 46px) + 10px);
   right: 12px;
   z-index: 25;
+  min-height: 28px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.45rem;
-  color: var(--text-muted);
-  background: rgba(10, 11, 14, 0.85);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 4px 8px;
+  font-size: 0.68rem;
   letter-spacing: 0.05em;
+  color: var(--text-primary, #e8e9ed);
+  background: rgba(10, 11, 14, 0.9);
+  border: 1px solid var(--accent-blue, #3498db);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.broadcast-resume-btn:hover,
+.broadcast-resume-btn:focus-visible {
+  background: rgba(52, 152, 219, 0.18);
 }
 
 /* ── Expanded card (paused state) ── */
@@ -483,7 +491,7 @@
   .broadcast-lower-third,
   .broadcast-status-row,
   .broadcast-dim-overlay,
-  .broadcast-countdown-badge {
+  .broadcast-resume-btn {
     display: none;
   }
 }
@@ -499,3 +507,18 @@
   }
 }
 
+
+/* LIVE belongs to a live tracker, not to the tour (audit F1). */
+.broadcast-lt-live {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 5px;
+  vertical-align: middle;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #ff6b6b;
+  border: 1px solid rgba(231, 76, 60, 0.6);
+  border-radius: 3px;
+}

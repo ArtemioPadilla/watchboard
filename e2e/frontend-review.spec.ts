@@ -23,7 +23,8 @@ test.describe('home: server-rendered lower-third and ticker (F-07, F-10)', () =>
   test('hydrating the server-rendered ticker does not pause the broadcast by itself', async ({ page }) => {
     // The ticker centres its active item when it mounts. Its scroll handler
     // treats a scroll as the visitor's and pauses + dims the page, so before
-    // the guard every load showed "Resuming in 15s" over the globe controls.
+    // the guard every load showed "Resuming in 15s" over the globe controls
+    // (since audit F1 a pause shows the "Resume tour" button instead).
     await page.addInitScript(TOUR_DONE);
     await page.goto('./', { waitUntil: 'load' });
     await waitForCommandCenter(page);
@@ -33,7 +34,7 @@ test.describe('home: server-rendered lower-third and ticker (F-07, F-10)', () =>
     expect(await page.evaluate(() => document.activeElement?.className ?? '')).toContain('skip-link');
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     for (let i = 0; i < 5; i++) {
-      await expect(page.locator('.broadcast-countdown-badge')).toHaveCount(0);
+      await expect(page.locator('.broadcast-resume-btn')).toHaveCount(0);
       await expect(page.locator('.broadcast-dim-overlay')).toHaveCount(0);
       await page.waitForTimeout(1_000);
     }
