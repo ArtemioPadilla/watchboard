@@ -37,10 +37,13 @@ describe('homepagePayload', () => {
       const url = en.trackers.find((c) => c.slug === t.slug)?.latestEventMedia?.url;
       if (!url) continue;
       const items = loadTrackerData(t.slug, t.eraLabel).timeline.flatMap((era) => era.events).flatMap((e) => e.media ?? []);
-      const item = items.find((m) => m.thumbnail && sizedThumbnail(m.thumbnail, HOMEPAGE_IMAGE_WIDTH) === url);
-      expect(item, t.slug).toBeDefined();
-      expect(item!.suspect, t.slug).not.toBe(true);
-      expect(largeEnough(item!, LARGE_CARD_MIN_WIDTH), `${t.slug} ${url}`).toBe(true);
+      // The same picture can illustrate two events, measured on one and not on
+      // the other (chile, 2026-09-30 and 10-03): the homepage chose the item
+      // that qualifies, so one of them must.
+      const same = items.filter((m) => m.thumbnail && sizedThumbnail(m.thumbnail, HOMEPAGE_IMAGE_WIDTH) === url);
+      expect(same.length, t.slug).toBeGreaterThan(0);
+      const item = same.find((m) => m.suspect !== true && largeEnough(m, LARGE_CARD_MIN_WIDTH));
+      expect(item, `${t.slug} ${url}`).toBeDefined();
       checked++;
     }
     expect(checked).toBeGreaterThan(50);
