@@ -207,9 +207,9 @@ jobs:
             });
 
             // Backstop only: hourly-scan.ts already picks at most
-            // MAX_TRIAGE_CANDIDATES (80) and marks only those as seen.
-            const capped = filtered.slice(0, 80);
-            fs.writeFileSync('/tmp/hourly-candidates.json', JSON.stringify(capped, null, 2));
+            // MAX_TRIAGE_CANDIDATES (120) and marks only those as seen.
+            const capped = filtered.slice(0, 120);
+            fs.writeFileSync('/tmp/hourly-candidates.json', capped.length ? '[\n' + capped.map((c) => JSON.stringify(c)).join(',\n') + '\n]\n' : '[]\n');
             console.log('Pre-filter: ' + candidates.length + ' -> ' + capped.length + ' candidates (removed ' + (candidates.length - capped.length) + ')');
           "
 

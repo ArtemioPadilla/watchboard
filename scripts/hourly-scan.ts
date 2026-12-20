@@ -37,7 +37,7 @@ import {
   TRANSLATION_LAG_MS,
   type GkgRow,
 } from './lib/gdelt-gkg.js';
-import { buildKeywordIndices, routeCandidate } from '../src/lib/keyword-match.js';
+import { buildKeywordIndices, routeCandidate, MODERATE_THRESHOLD, type KeywordIndex } from '../src/lib/keyword-match.js';
 import { classifySource } from '../src/lib/source-tiers.js';
 import { parsePublishedAt } from './hourly-types.js';
 import {
@@ -85,8 +85,21 @@ export const MAX_WINDOW_MS = 24 * 60 * 60 * 1000;
  * stay eligible for the next run. Was 30, applied in hourly-scan.yml after
  * every candidate had already been marked seen: 77 of 77 runs exceeded it and
  * 13,902 of 16,212 candidates were dropped unread and never looked at again.
+ * 80 → 120 on 2026-12-20: the new source registry (#706) brings ~330 items
+ * scored >= OWN_CANDIDATE_MIN_SCORE per 3 h window; at ~18 heavy runs a day
+ * (14 dispatched, the schedule fallback) 120 gives ~2,160 triage places a
+ * day against ~2,600 such items, and the least relevant are the ones left.
  */
-export const MAX_TRIAGE_CANDIDATES = 80;
+export const MAX_TRIAGE_CANDIDATES = 120;
+/**
+ * The heavy scan's own polled items reach the triage only from this router
+ * score (the light scan queues from MODERATE_THRESHOLD, 0.25). Measured on a
+ * 3 h window of 2026-12-20: 917 unique items, 290 non-GDELT at >= 0.25, 267 at
+ * >= 0.4. The 0.25–0.4 band was misrouted ("CPP-NPA declares ceasefire" →
+ * world-war-2, "Lake Chad fishing community attack" → october-7-attack); the
+ * 0.4–0.5 band was on topic (Strait of Hormuz flows, Russian generals).
+ */
+export const OWN_CANDIDATE_MIN_SCORE = 0.4;
 
 /**
  * Broad feeds every heavy run polls. The list lives in src/lib/tracker-feeds.ts
@@ -346,7 +359,7 @@ export function scanWindowStart(lastHeavyScan: string | undefined, now: Date): D
 /**
  * Picks the candidates for AI triage. `priority` (pending entries the light
  * scan queued) goes first. The rest is taken round-robin across trackers,
- * newest first within each, so one busy tracker cannot fill the batch; items
+ * most relevant then newest first within each, so one busy tracker cannot fill the batch; items
  * no tracker matched come last.
  */
 export function selectForTriage(
@@ -355,7 +368,7 @@ export function selectForTriage(
   cap: number = MAX_TRIAGE_CANDIDATES,
 ): Candidate[] {
   const newestFirst = (a: Candidate, b: Candidate) =>
-    (b.timestamp || '').localeCompare(a.timestamp || '');
+    (b.relevance ?? 0) - (a.relevance ?? 0) || (b.timestamp || '').localeCompare(a.timestamp || '');
   const out = priority.slice(0, cap);
 
   const groups = new Map<string, Candidate[]>();
@@ -634,14 +647,7 @@ async function pollGdelt(
   }
   if (rows.length === 0) return [];
 
-  const trackers = loadAllTrackers().filter((t) => t.status === 'active');
-  const indices = buildKeywordIndices(trackers.map((t) => ({
-    slug: t.slug,
-    keywords: [...(Array.isArray(t.tags) ? t.tags : []), ...(t.name ? [t.name] : [])],
-    searchContext: t.ai?.searchContext,
-    historical: t.temporal === 'historical',
-    frozen: !!t.frozen,
-  })));
+  const indices = activeTrackerIndices();
   const known = (url: string) => ['official', 'major-outlet', 'institutional'].includes(classifySource({ url }).kind);
   const picked = pickGkgCandidates(
     rows,
@@ -657,6 +663,61 @@ async function pollGdelt(
   console.log(`[hourly-scan] GDELT: ${rows.length} row(s) -> ${picked.length} routed to a tracker (score >= 0.5, deduped, capped)`);
   return picked.map(({ row, tracker }) =>
     normalizeCandidate({ title: row.title, url: row.url, source: row.domain, timestamp: row.timestamp }, tracker, 'gdelt'));
+}
+
+/** A JSON array with one candidate per line (see the triage file's writer). */
+export function candidatesFileText(candidates: readonly Candidate[]): string {
+  return candidates.length ? `[\n${candidates.map((c) => JSON.stringify(c)).join(',\n')}\n]\n` : '[]\n';
+}
+
+/** The light scan's keyword indices over the active trackers (keyword-match.ts). */
+function activeTrackerIndices(): Map<string, KeywordIndex> {
+  const trackers = loadAllTrackers().filter((t) => t.status === 'active');
+  return buildKeywordIndices(trackers.map((t) => ({
+    slug: t.slug,
+    keywords: [...(Array.isArray(t.tags) ? t.tags : []), ...(t.name ? [t.name] : [])],
+    searchContext: t.ai?.searchContext,
+    historical: t.temporal === 'historical',
+    frozen: !!t.frozen,
+  })));
+}
+
+/**
+ * Scores the heavy scan's own polled items with the light scan's router and
+ * keeps those at OWN_CANDIDATE_MIN_SCORE or above, best first.
+ *
+ * With the source registry of 2026-12-20 (#706) one 3 h window polls ~1,000
+ * items, against a triage cap of 80. They used to be matched by bare keyword
+ * overlap (matchTrackerByKeywords), with no score: the cap then took them
+ * round-robin by recency and most never reached the triage, while a run
+ * marked only the triaged batch seen. The score is the light scan's own, so a
+ * headline is judged the same way whichever scan saw it; the bar is higher
+ * than the light scan's queueing bar because this is the second net. The router's tracker replaces the feed's own
+ * guess when it has one (a Google News search for one tracker returns
+ * headlines about others too). GDELT rows were already routed and keep their
+ * pick (score >= 0.5).
+ */
+export function scoreOwnCandidates(
+  candidates: readonly Candidate[],
+  route: (c: Candidate) => { tracker: string | null; score: number },
+  threshold: number = OWN_CANDIDATE_MIN_SCORE,
+): { kept: Candidate[]; dropped: number } {
+  const kept: Candidate[] = [];
+  let dropped = 0;
+  for (const c of candidates) {
+    if (c.feedOrigin === 'gdelt') {
+      kept.push({ ...c, relevance: c.relevance ?? 0.5 });
+      continue;
+    }
+    const r = route(c);
+    if (r.score < threshold) {
+      dropped++;
+      continue;
+    }
+    kept.push({ ...c, matchedTracker: r.tracker ?? c.matchedTracker, relevance: r.score });
+  }
+  kept.sort((a, b) => (b.relevance ?? 0) - (a.relevance ?? 0));
+  return { kept, dropped };
 }
 
 /**
@@ -767,12 +828,17 @@ export async function scan(
     if (!uniqueByUrl.has(c.url)) uniqueByUrl.set(c.url, c);
   }
   const dedupedFresh = [...uniqueByUrl.values()];
+  const indices = activeTrackerIndices();
+  const { kept, dropped } = scoreOwnCandidates(dedupedFresh, (c) => {
+    const r = routeCandidate({ ...c, matchedTracker: null }, indices);
+    return { tracker: r.tracker || null, score: r.detail.score };
+  });
   console.log(
     `[hourly-scan] ${candidates.length} item(s) polled -> ${fresh.length} not seen before -> ` +
-      `${dedupedFresh.length} unique URL(s)`,
+      `${dedupedFresh.length} unique URL(s) -> ${kept.length} scored >= ${OWN_CANDIDATE_MIN_SCORE} (${dropped} below, left out)`,
   );
 
-  return { candidates: dedupedFresh, state, windowStart, sources };
+  return { candidates: kept, state, windowStart, sources };
 }
 
 /**
@@ -908,7 +974,10 @@ export async function runHeavyScan(
         : '[hourly-scan] No new candidates. Exiting.',
     );
   } else {
-    writeFileSync(candidatesPath, JSON.stringify(triage, null, 2), 'utf8');
+    // One candidate per line: the triage agent reads this file with the Read
+    // tool, which stops at 2,000 lines, and 120 indented candidates with their
+    // descriptions came close to that.
+    writeFileSync(candidatesPath, candidatesFileText(triage), 'utf8');
     console.log(`[hourly-scan] ${triage.length} candidate(s) written to ${candidatesPath}`);
   }
 

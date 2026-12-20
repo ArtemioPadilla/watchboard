@@ -4,7 +4,7 @@
  *
  * Usage: npx tsx scripts/record-heavy-triage.ts <candidates.json> <action-plan.json> [heavy-triage.json]
  *
- * The heavy scan (hourly-scan.yml) hands up to 80 candidates to an AI triage
+ * The heavy scan (hourly-scan.yml) hands up to 120 candidates to an AI triage
  * step, which writes an action plan: updates per tracker and new trackers,
  * each citing source URLs. None of that reached the triage log: in 30 days
  * all 6,901 entries were `scanType: light`, the one `new_tracker` decision

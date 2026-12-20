@@ -104,6 +104,12 @@ export interface Candidate {
    * pending queue and the candidates file, not in the triage log.
    */
   summary?: string;
+  /**
+   * The heavy scan's relevance score for one of its own polled items: the
+   * light scan's router (keyword-match.ts routeCandidate) run on the title.
+   * Absent on queue entries, which carry the light scan's `score`.
+   */
+  relevance?: number;
 }
 
 /** Longest feed description kept on a candidate. */
