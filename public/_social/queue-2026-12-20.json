@@ -13,7 +13,7 @@
     "link": "https://watchboard.dev/haiti-collapse/events/2026-12-18-30000-flee-homes-violence-spreads-beyond-port-au-prince",
     "image": "https://watchboard.dev/og/haiti-collapse/2026-12-18-30000-flee-homes-violence-spreads-beyond-port-au-prince.png",
     "memegenUrl": null,
-    "publishAt": "2026-12-20T02:03:00Z",
+    "publishAt": "2026-12-20T03:34:00Z",
     "status": "auto_approved",
     "estimatedCost": 0.02,
     "judge": {
@@ -98,5 +98,427 @@
     "threadTweets": null,
     "tweetId": null,
     "postedAt": null
+  },
+  {
+    "id": "634a2d50-fd5d-42b6-9d76-74017110c41b",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "iraq",
+    "lang": "en",
+    "text": "Kataib Hezbollah supporters rallied in Basra on Dec 20 against the government's disarmament order, Al Jazeera reported. The group defied the order on Dec 18 as the deadline expired.",
+    "hashtags": [
+      "#Iraq",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/iraq/events/2026-12-20-kataib-hezbollah-supporters-rally-basra-disarmament-order/",
+    "image": "https://watchboard.dev/og/iraq/2026-12-20-kataib-hezbollah-supporters-rally-basra-disarmament-order.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-20T08:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.02,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 2 figures found in the iraq data.",
+      "factChecks": [
+        {
+          "claim": "20",
+          "status": "verified",
+          "source": "iraq data"
+        },
+        {
+          "claim": "18",
+          "status": "verified",
+          "source": "iraq data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Single sourced event of Dec 20 with a clear attribution.",
+        "factChecks": [
+          {
+            "claim": "Rally in Basra on Dec 20; defiance on Dec 18",
+            "status": "verified",
+            "source": "iraq events 2026-12-18 and 2026-12-20"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "1d9a01dc-28c8-47ce-a15b-9991ef59f4a9",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "yemen-conflict",
+    "lang": "en",
+    "text": "Houthis threatened on Dec 20 to strike Saudi Red Sea ports as the Saudi-led coalition downed a cruise missile, Middle East Eye reported.",
+    "hashtags": [
+      "#Yemen",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/yemen-conflict/events/2026-12-20-houthis-threaten-saudi-red-sea-ports-coalition-downs-cruise-missile-dec-20/",
+    "image": "https://watchboard.dev/og/yemen-conflict/2026-12-20-houthis-threaten-saudi-red-sea-ports-coalition-downs-cruise-missile-dec-20.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-20T08:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.02,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 1 figure found in the yemen-conflict data.",
+      "factChecks": [
+        {
+          "claim": "20",
+          "status": "verified",
+          "source": "yemen-conflict data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Dec 20 event, attributed to Middle East Eye.",
+        "factChecks": [
+          {
+            "claim": "Houthi threat and downed cruise missile on Dec 20",
+            "status": "verified",
+            "source": "yemen-conflict event 2026-12-20"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "a8d3a048-55a2-47be-9f35-08b89bf067d7",
+    "type": "digest",
+    "voice": "analyst",
+    "tracker": "iran-conflict",
+    "lang": "en",
+    "text": "Al Jazeera reported eight oil tankers hit in the Strait of Hormuz on Dec 18, a record single-day toll. The IRGC said on Dec 19 that four were on fire; that claim is unverified. Day 210.",
+    "hashtags": [
+      "#Iran",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/iran-conflict/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-20T13:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 3 figures found in the iran-conflict data.",
+      "factChecks": [
+        {
+          "claim": "18",
+          "status": "verified",
+          "source": "iran-conflict data"
+        },
+        {
+          "claim": "19",
+          "status": "verified",
+          "source": "iran-conflict data"
+        },
+        {
+          "claim": "210",
+          "status": "verified",
+          "source": "iran-conflict data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Verified Al Jazeera report plus a clearly labelled unverified IRGC claim.",
+        "factChecks": [
+          {
+            "claim": "Eight tankers hit Dec 18",
+            "status": "verified",
+            "source": "iran-conflict event 2026-12-18"
+          },
+          {
+            "claim": "IRGC four tankers on fire",
+            "status": "warning",
+            "source": "unverified event 2026-12-19"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "6b8a0edb-8e0c-4d12-b380-4c4f303fd3ee",
+    "type": "digest",
+    "voice": "analyst",
+    "tracker": "ice-history",
+    "lang": "en",
+    "text": "ICE is preparing nationwide arrests of Somali refugees after a directive from Secretary of State Rubio, CBS News reported on Dec 19. Detention population stands at 65,765.",
+    "hashtags": [
+      "#ICE",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/ice-history/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-20T13:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 2 figures found in the ice-history data.",
+      "factChecks": [
+        {
+          "claim": "19",
+          "status": "verified",
+          "source": "ice-history data"
+        },
+        {
+          "claim": "65,765",
+          "status": "verified",
+          "source": "ice-history data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Digest attributed to CBS News with a KPI figure.",
+        "factChecks": [
+          {
+            "claim": "Detention population 65,765",
+            "status": "verified",
+            "source": "ice-history KPIs"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "78dfef4b-346c-40c3-b999-5b2e44290292",
+    "type": "digest",
+    "voice": "analyst",
+    "tracker": "serbia-explosives-factory-blast",
+    "lang": "en",
+    "text": "Serbia asked for international help on Dec 19 to investigate the Baric factory blasts, AP reported; the request is unverified. Deaths: at least 14. Injured: 1,727.",
+    "hashtags": [
+      "#Serbia",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/serbia-explosives-factory-blast/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-20T18:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 3 figures found in the serbia-explosives-factory-blast data.",
+      "factChecks": [
+        {
+          "claim": "19",
+          "status": "verified",
+          "source": "serbia-explosives-factory-blast data"
+        },
+        {
+          "claim": "14",
+          "status": "verified",
+          "source": "serbia-explosives-factory-blast data"
+        },
+        {
+          "claim": "1,727",
+          "status": "verified",
+          "source": "serbia-explosives-factory-blast data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Figures match KPIs and the unverified status is stated.",
+        "factChecks": [
+          {
+            "claim": "At least 14 dead, 1,727 injured",
+            "status": "verified",
+            "source": "serbia KPIs"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "e4bd9872-ff6b-4a08-83a7-c83b8b621388",
+    "type": "digest",
+    "voice": "analyst",
+    "tracker": "israel",
+    "lang": "en",
+    "text": "The Knesset approved Gadi Eisenkot's government 58–50 on Dec 10, ending Netanyahu's tenure as prime minister. Rival Tel Aviv rallies on Dec 12 led to 30 arrests.",
+    "hashtags": [
+      "#Israel",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/israel/",
+    "image": null,
+    "memegenUrl": null,
+    "publishAt": "2026-12-20T22:00:00Z",
+    "status": "auto_approved",
+    "estimatedCost": 0.01,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "PUBLISH",
+      "comment": "All 5 figures found in the israel data.",
+      "factChecks": [
+        {
+          "claim": "58",
+          "status": "verified",
+          "source": "israel data"
+        },
+        {
+          "claim": "50",
+          "status": "verified",
+          "source": "israel data"
+        },
+        {
+          "claim": "10",
+          "status": "verified",
+          "source": "israel data"
+        },
+        {
+          "claim": "12",
+          "status": "verified",
+          "source": "israel data"
+        },
+        {
+          "claim": "30",
+          "status": "verified",
+          "source": "israel data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Figures taken from the digest and events.",
+        "factChecks": [
+          {
+            "claim": "58–50 vote, 30 arrests",
+            "status": "verified",
+            "source": "israel events Dec 10 and Dec 12"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null
+  },
+  {
+    "id": "7325bcb2-b881-4bc4-b5c7-cb04e815e69b",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "iraq",
+    "lang": "es",
+    "text": "Simpatizantes de Kataib Hezbolá se manifestaron en Basora el 20 de diciembre contra la orden de desarme del gobierno, informó Al Jazeera. El grupo la desafió el 18 de diciembre.",
+    "hashtags": [
+      "#Irak",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/iraq/events/2026-12-20-kataib-hezbollah-supporters-rally-basra-disarmament-order/",
+    "image": "https://watchboard.dev/og/iraq/2026-12-20-kataib-hezbollah-supporters-rally-basra-disarmament-order.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-20T08:00:00Z",
+    "status": "rejected",
+    "estimatedCost": 0.02,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "KILL",
+      "comment": "post is 302/300 characters",
+      "factChecks": [
+        {
+          "claim": "20",
+          "status": "verified",
+          "source": "iraq data"
+        },
+        {
+          "claim": "18",
+          "status": "verified",
+          "source": "iraq data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Spanish version of the English entry.",
+        "factChecks": [
+          {
+            "claim": "Rally Dec 20, defiance Dec 18",
+            "status": "verified",
+            "source": "iraq events"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null,
+    "dropReason": "judge: post is 302/300 characters"
+  },
+  {
+    "id": "18d583db-4fd2-4bc3-bcec-d77b314874b5",
+    "type": "breaking",
+    "voice": "analyst",
+    "tracker": "yemen-conflict",
+    "lang": "es",
+    "text": "Los hutíes amenazaron el 20 de diciembre con atacar puertos sauditas del Mar Rojo mientras la coalición derribaba un misil de crucero, informó Middle East Eye.",
+    "hashtags": [
+      "#Yemen",
+      "#Watchboard"
+    ],
+    "link": "https://watchboard.dev/yemen-conflict/events/2026-12-20-houthis-threaten-saudi-red-sea-ports-coalition-downs-cruise-missile-dec-20/",
+    "image": "https://watchboard.dev/og/yemen-conflict/2026-12-20-houthis-threaten-saudi-red-sea-ports-coalition-downs-cruise-missile-dec-20.png",
+    "memegenUrl": null,
+    "publishAt": "2026-12-20T13:00:00Z",
+    "status": "rejected",
+    "estimatedCost": 0.02,
+    "judge": {
+      "method": "rules",
+      "score": 1,
+      "verdict": "KILL",
+      "comment": "post is 312/300 characters",
+      "factChecks": [
+        {
+          "claim": "20",
+          "status": "verified",
+          "source": "yemen-conflict data"
+        }
+      ],
+      "selfAssessment": {
+        "verdict": "PUBLISH",
+        "comment": "Spanish version of the English entry.",
+        "factChecks": [
+          {
+            "claim": "Threat and downed missile Dec 20",
+            "status": "verified",
+            "source": "yemen-conflict event"
+          }
+        ]
+      }
+    },
+    "threadTweets": null,
+    "tweetId": null,
+    "postedAt": null,
+    "dropReason": "judge: post is 312/300 characters"
   }
 ]

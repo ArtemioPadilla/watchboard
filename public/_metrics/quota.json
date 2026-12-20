@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T17:02:46.817Z",
+  "updatedAt": "2026-12-20T03:33:27.435Z",
   "latest": {
-    "source": "nightly (11 sessions)",
-    "observedAt": "2026-12-19T16:46:50.304Z",
-    "status": "allowed",
-    "utilization": null,
+    "source": "nightly (2 sessions)",
+    "observedAt": "2026-12-20T03:16:31.237Z",
+    "status": "allowed_warning",
+    "utilization": 0.76,
     "rateLimitType": "seven_day",
     "resetsAt": "2026-12-21T02:00:00.000Z",
     "overageStatus": "rejected",
@@ -197,6 +197,16 @@
       "observedAt": "2026-12-19T16:46:50.304Z",
       "status": "allowed",
       "utilization": null,
+      "rateLimitType": "seven_day",
+      "resetsAt": "2026-12-21T02:00:00.000Z",
+      "overageStatus": "rejected",
+      "level": "ok"
+    },
+    {
+      "source": "nightly (2 sessions)",
+      "observedAt": "2026-12-20T03:16:31.237Z",
+      "status": "allowed_warning",
+      "utilization": 0.76,
       "rateLimitType": "seven_day",
       "resetsAt": "2026-12-21T02:00:00.000Z",
       "overageStatus": "rejected",

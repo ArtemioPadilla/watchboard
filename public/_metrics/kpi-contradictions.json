@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T18:14:33.893Z",
+  "generatedAt": "2026-12-20T03:33:28.521Z",
   "windowDays": 45,
   "trackersChecked": 83,
-  "kpisChecked": 1077,
+  "kpisChecked": 1070,
   "count": 2,
   "contradictions": [
     {
@@ -45,6 +45,53 @@
         "title": "CDC adopts state-style definition; measles death count rises to 17, matching states"
       },
       "sentence": "The count moved from 13 to 17 deaths on Dec 11, with more than 7,800 confirmed cases in the current epidemic."
+    }
+  ],
+  "heroCount": 2,
+  "hero": [
+    {
+      "tracker": "ebola-outbreak",
+      "kpiId": "kpi-total-cases-2026",
+      "label": "Confirmed Cases (2026 DRC + Uganda + France)",
+      "value": "13,210 DRC + 20 Uganda + 1 France (Africa CDC, 12 Dec)",
+      "kpiLastUpdated": "2026-12-18",
+      "kind": "count",
+      "kpiFigures": [
+        "13,210"
+      ],
+      "eventFigures": [
+        "12,484 Confirmed Cases"
+      ],
+      "event": {
+        "id": "meta.hero",
+        "date": "2026-12-08",
+        "title": "Ebola Toll in DRC Reaches 12,484 Confirmed Cases and 6,162 Deaths as Outbreak Remains Uncontained"
+      },
+      "sentence": "Ebola Toll in DRC Reaches 12,484 Confirmed Cases and 6,162 Deaths as Outbreak Remains Uncontained",
+      "newer": "kpi",
+      "heroGeneratedAt": "2026-12-08T03:26:48.000Z"
+    },
+    {
+      "tracker": "ebola-outbreak",
+      "kpiId": "kpi-deaths-2026",
+      "label": "Deaths (2026 Outbreak)",
+      "value": "6,598 deaths in DRC (Africa CDC, 12 Dec) + 2 Uganda + 2 Kenya",
+      "kpiLastUpdated": "2026-12-18",
+      "kind": "count",
+      "kpiFigures": [
+        "6,598 deaths"
+      ],
+      "eventFigures": [
+        "6,162 Deaths"
+      ],
+      "event": {
+        "id": "meta.hero",
+        "date": "2026-12-08",
+        "title": "Ebola Toll in DRC Reaches 12,484 Confirmed Cases and 6,162 Deaths as Outbreak Remains Uncontained"
+      },
+      "sentence": "Ebola Toll in DRC Reaches 12,484 Confirmed Cases and 6,162 Deaths as Outbreak Remains Uncontained",
+      "newer": "kpi",
+      "heroGeneratedAt": "2026-12-08T03:26:48.000Z"
     }
   ]
 }
