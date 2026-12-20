@@ -63,7 +63,7 @@ export const GUARD_MIN_INTERVAL_MIN = HIGH_MIN_INTERVAL_MIN;
  * queue was empty.
  */
 export const FALLBACK_MIN_INTERVAL_MIN = PENDING_MIN_INTERVAL_MIN;
-/** workflow_dispatch runs of hourly-scan.yml in the last 24 h above which nothing is dispatched. */
+/** Automatic workflow_dispatch runs of hourly-scan.yml (countsAgainstCap) in the last 24 h above which nothing is dispatched. */
 export const MAX_DISPATCHES_PER_24H = 10;
 /**
  * …and in any rolling WINDOW_HOURS, so the day's budget is not spent at
@@ -83,12 +83,34 @@ const FAILED = new Set(['failure', 'timed_out', 'startup_failure']);
 const REQUEST_TIMEOUT_MS = 15_000;
 const API = 'https://api.github.com';
 
+/** Who starts a run dispatched with GITHUB_TOKEN: the light scan (and the watchdog's remedies). */
+export const BOT_LOGIN = 'github-actions[bot]';
+
 /** The fields of a workflow run this module reads. */
 export interface RunSummary {
   status: string | null;
   conclusion: string | null;
   created_at: string;
   event: string;
+  /** Who created the run (kept across re-runs). */
+  actor?: { login?: string } | null;
+  /** Who started this attempt. */
+  triggering_actor?: { login?: string } | null;
+}
+
+/**
+ * A run that counts against the dispatch caps: a workflow_dispatch the
+ * automation started. A person's dispatch does not: the caps budget what the
+ * light scan may spend on its own, and on 2026-12-19 three manual runs
+ * (22:10, 22:43, 23:07) filled them, so from 23:07 to about 04:10 every light
+ * scan answered `daily-cap` with a ≥ 0.85 candidate waiting (round-3
+ * pipelines audit, N3). A run whose actor the API did not report counts, as
+ * before.
+ */
+export function countsAgainstCap(r: RunSummary): boolean {
+  if (r.event !== 'workflow_dispatch') return false;
+  const login = r.actor?.login ?? r.triggering_actor?.login;
+  return login === undefined || login === BOT_LOGIN;
 }
 
 export interface DispatchInput {
@@ -133,12 +155,12 @@ export function decideDispatch(input: DispatchInput): DispatchDecision {
   }
 
   const dayAgo = now.getTime() - 24 * 3600_000;
-  const dispatched = runs.filter((r) => r.event === 'workflow_dispatch' && (pastTime(r.created_at, now) ?? -Infinity) >= dayAgo).length;
+  const dispatched = runs.filter((r) => countsAgainstCap(r) && (pastTime(r.created_at, now) ?? -Infinity) >= dayAgo).length;
   if (dispatched >= MAX_DISPATCHES_PER_24H) {
     return { dispatch: false, reason: 'daily-cap', detail: `${dispatched} dispatched runs in the last 24 h (cap ${MAX_DISPATCHES_PER_24H})` };
   }
   const windowAgo = now.getTime() - WINDOW_HOURS * 3600_000;
-  const inWindow = runs.filter((r) => r.event === 'workflow_dispatch' && (pastTime(r.created_at, now) ?? -Infinity) >= windowAgo).length;
+  const inWindow = runs.filter((r) => countsAgainstCap(r) && (pastTime(r.created_at, now) ?? -Infinity) >= windowAgo).length;
   if (inWindow >= MAX_DISPATCHES_PER_WINDOW) {
     return { dispatch: false, reason: 'window-cap', detail: `${inWindow} dispatched runs in the last ${WINDOW_HOURS} h (cap ${MAX_DISPATCHES_PER_WINDOW}, ${MAX_DISPATCHES_PER_24H} a day)` };
   }

@@ -2,8 +2,8 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { alertText, appendAudit, cadencePass, capFrom, cmdCadence, promptContext, recentPulls, type LoadedTracker } from './pulse-node';
-import { PULSE_MAX_PER_NIGHT_DEFAULT, type CadenceFile, type PulseDecision } from './pulse';
+import { alertText, appendAudit, cadencePass, capFrom, cmdCadence, loadTrackers, promptContext, recentPulls, type LoadedTracker } from './pulse-node';
+import { PULSE_COOLDOWN_DAYS, PULSE_MAX_PER_NIGHT_DEFAULT, daysSince, type CadenceFile, type PulseDecision } from './pulse';
 
 const NOW = new Date('2026-12-18T15:00:00Z');
 const policy = (...escalation: number[]) => ({ updatePolicy: { escalation, quietThreshold: 0 } });
@@ -188,5 +188,36 @@ describe('recentPulls (bounds the cooldown waiver)', () => {
     expect(m.get('mexico')).toBe(1);
     expect(m.has('japan')).toBe(false);
     expect(recentPulls(null, now).size).toBe(0);
+  });
+});
+
+describe('loadTrackers: the cooldown counts from the last nightly, not the heavy scan', () => {
+  it('reads lastNightlyRun, else the newest nightly metrics run capped at lastRun, else lastRun', () => {
+    const root = mkdtempSync(join(tmpdir(), 'pulse-clock-'));
+    const tracker = (slug: string, log: Record<string, unknown> | null) => {
+      mkdirSync(join(root, 'trackers', slug, 'data'), { recursive: true });
+      writeFileSync(join(root, 'trackers', slug, 'tracker.json'), JSON.stringify({ slug, status: 'active' }));
+      if (log) writeFileSync(join(root, 'trackers', slug, 'data', 'update-log.json'), JSON.stringify(log));
+    };
+    // The heavy scan stamped lastRun yesterday; the nightly last came on 24 Nov.
+    tracker('taiwan-conflict', { lastRun: '2026-12-17T18:38:00Z', lastNightlyRun: '2026-11-24T02:06:00Z' });
+    // Written before the field existed: the nightly metrics run stands in.
+    tracker('iran-conflict', { lastRun: '2026-12-18T12:28:00Z' });
+    // Neither: lastRun, as before.
+    tracker('peru', { lastRun: '2026-12-01T00:00:00Z' });
+    tracker('never', null);
+    mkdirSync(join(root, 'public', '_metrics', 'runs'), { recursive: true });
+    writeFileSync(
+      join(root, 'public', '_metrics', 'runs', '2026-11-24T23-54-00Z.json'),
+      JSON.stringify({ pipeline: 'nightly', trackersResolved: ['iran-conflict'] }),
+    );
+    const by = new Map(loadTrackers(root).map((t) => [t.slug, t.lastRun]));
+    expect(by.get('taiwan-conflict')).toBe('2026-11-24T02:06:00Z');
+    expect(by.get('iran-conflict')).toBe('2026-11-24T23:54:00Z');
+    expect(by.get('peru')).toBe('2026-12-01T00:00:00Z');
+    expect(by.get('never')).toBeUndefined();
+    // So a tracker the heavy scan touched yesterday is outside the cooldown.
+    expect(daysSince(by.get('taiwan-conflict'), NOW)!).toBeGreaterThan(PULSE_COOLDOWN_DAYS);
+    expect(daysSince('2026-12-17T18:38:00Z', NOW)!).toBeLessThan(PULSE_COOLDOWN_DAYS);
   });
 });

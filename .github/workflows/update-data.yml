@@ -76,7 +76,7 @@ jobs:
           # forward a night. Unset = the default (8); 0 = no pulls (cadence
           # still adapts). docs/runbooks/secrets-and-variables.md.
           PULSE_MAX_PER_NIGHT: ${{ vars.PULSE_MAX_PER_NIGHT }}
-          # Trackers a night takes by cadence (default 40; the pulse adds its own).
+          # Trackers a night takes by cadence (default 60; the pulse adds its own).
           NIGHTLY_MAX_TRACKERS: ${{ vars.NIGHTLY_MAX_TRACKERS }}
         run: |
           mkdir -p /tmp/pulse
@@ -201,17 +201,37 @@ jobs:
             echo "Eligible: $SLUG (interval: ${INTERVAL}d)"
           done
 
-          # At most NIGHTLY_MAX_TRACKERS by cadence (the most overdue first; the
-          # rest stay due and come first next night). Normal nights take 20-31;
-          # the switch to lastNightlyRun made 28 more due at once on its first
-          # night (trackers the heavy scan had kept out of the nightly).
-          MAX_NIGHTLY="${NIGHTLY_MAX_TRACKERS:-40}"
-          [[ "$MAX_NIGHTLY" =~ ^[0-9]+$ ]] && [ "$MAX_NIGHTLY" -gt 0 ] || MAX_NIGHTLY=40
+          # At most NIGHTLY_MAX_TRACKERS by cadence; the rest stay due and come
+          # first next night. Order (scripts/lib/nightly-order.ts): whole
+          # intervals overdue, then events filed in the last 7 days, then the
+          # longest since its last nightly. The exact ratio with a slug
+          # tie-break deferred the trackers in the news: everything merely
+          # due sits at ratio 1.0, so the cut ran through that group
+          # alphabetically (ukraine, saudi-arabia, yemen-conflict and
+          # north-korea deferred behind quiet trackers, 2026-12-20). Normal
+          # nights take 20-31; the default leaves room for the 61 the switch
+          # to lastNightlyRun made due at once.
+          MAX_NIGHTLY="${NIGHTLY_MAX_TRACKERS:-60}"
+          [[ "$MAX_NIGHTLY" =~ ^[0-9]+$ ]] && [ "$MAX_NIGHTLY" -gt 0 ] || MAX_NIGHTLY=60
           DUE_COUNT=$(printf '%s' "$DUE_LIST" | grep -c . || true)
-          SLUGS=$(printf '%s' "$DUE_LIST" | { grep . || true; } | sort -k1,1nr -k2,2 | head -n "$MAX_NIGHTLY" | awk '{print $2}' | xargs)
-          if [ "$DUE_COUNT" -gt "$MAX_NIGHTLY" ]; then
+          DEFERRED=""
+          if [ "$DUE_COUNT" -le "$MAX_NIGHTLY" ]; then
+            # Everything due runs: the order is not a decision.
+            SLUGS=$(printf '%s' "$DUE_LIST" | { grep . || true; } | sort -k1,1nr -k2,2 | awk '{print $2}' | xargs)
+          elif SLUGS=$(printf '%s' "$DUE_LIST" | npx tsx scripts/nightly-order.ts --cap "$MAX_NIGHTLY" \
+                --clock /tmp/nightly-clock.json --deferred-out /tmp/nightly-deferred.txt) \
+              && [ "$(echo "$SLUGS" | wc -w)" -eq "$MAX_NIGHTLY" ]; then
+            SLUGS=$(echo "$SLUGS" | xargs)
+            DEFERRED=$(xargs < /tmp/nightly-deferred.txt)
+          else
+            # Fail open, also when it exits 0 with anything but MAX_NIGHTLY
+            # slugs: the old order (exact ratio, then slug) still caps the night.
+            echo "::warning::nightly-order.ts failed — capping by overdue ratio alone"
+            SLUGS=$(printf '%s' "$DUE_LIST" | { grep . || true; } | sort -k1,1nr -k2,2 | head -n "$MAX_NIGHTLY" | awk '{print $2}' | xargs)
             DEFERRED=$(printf '%s' "$DUE_LIST" | { grep . || true; } | sort -k1,1nr -k2,2 | tail -n +"$((MAX_NIGHTLY + 1))" | awk '{print $2}' | xargs)
-            echo "::notice::$DUE_COUNT trackers due by cadence; running the $MAX_NIGHTLY most overdue, deferring: $DEFERRED"
+          fi
+          if [ "$DUE_COUNT" -gt "$MAX_NIGHTLY" ]; then
+            echo "::notice::$DUE_COUNT trackers due by cadence; running $MAX_NIGHTLY (most overdue, then most active), deferring: $DEFERRED"
             { echo "### Nightly cap"; echo; echo "$DUE_COUNT trackers due by cadence, cap $MAX_NIGHTLY. Deferred to the next night: $DEFERRED"; echo; } >> "$GITHUB_STEP_SUMMARY"
           fi
 

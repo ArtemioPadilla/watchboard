@@ -107,7 +107,12 @@ export interface PulseTracker {
   country?: string;
   ai?: { pulse?: boolean; updateIntervalDays?: number; updatePolicy?: { escalation: number[]; quietThreshold?: number } };
   related?: Array<{ slug: string; relation?: string }>;
-  /** update-log.json `lastRun` (nightly or heavy scan). */
+  /**
+   * When the nightly last ran on it (scripts/lib/nightly-clock.ts:
+   * `lastNightlyRun`, else the newest nightly metrics run, else `lastRun`).
+   * Never the heavy scan's stamp: the cooldown and the "since its last run"
+   * context are about the nightly's visits.
+   */
   lastRun?: string;
 }
 

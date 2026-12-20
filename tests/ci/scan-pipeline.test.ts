@@ -32,6 +32,8 @@ import {
   MAX_DISPATCHES_PER_24H,
   MAX_DISPATCHES_PER_WINDOW,
   WINDOW_HOURS,
+  BOT_LOGIN,
+  countsAgainstCap,
   type CliDeps,
   type RunSummary,
 } from '../../scripts/ci/heavy-dispatch.js';
@@ -384,6 +386,37 @@ describe('decideDispatch', () => {
     // Schedule and manual runs do not count.
     const mixed = [70, 160, 290].map((m, i) => run({ event: i ? 'schedule' : 'workflow_dispatch', created_at: ago(m) }));
     expect(decideDispatch({ waiting: [HIGH], lastHeavyScan: ago(70), runs: mixed, now: NOW })).toMatchObject({ dispatch: true });
+  });
+
+  it('counts only the runs the automation dispatched: a person\'s manual runs do not eat the caps (N3, round-3 audit)', () => {
+    const bot = { actor: { login: BOT_LOGIN }, triggering_actor: { login: BOT_LOGIN } };
+    const human = { actor: { login: 'ArtemioPadilla' }, triggering_actor: { login: 'ArtemioPadilla' } };
+    expect(countsAgainstCap(run({ event: 'workflow_dispatch', ...bot }))).toBe(true);
+    expect(countsAgainstCap(run({ event: 'workflow_dispatch', ...human }))).toBe(false);
+    expect(countsAgainstCap(run({ event: 'schedule', ...bot }))).toBe(false);
+    // Who created the run decides, not who re-ran it: the watchdog re-running
+    // a manual run does not make it automatic, nor the reverse.
+    expect(countsAgainstCap(run({ event: 'workflow_dispatch', actor: human.actor, triggering_actor: bot.actor }))).toBe(false);
+    expect(countsAgainstCap(run({ event: 'workflow_dispatch', actor: bot.actor, triggering_actor: human.actor }))).toBe(true);
+    // An actor the API did not report counts, as before.
+    expect(countsAgainstCap(run({ event: 'workflow_dispatch' }))).toBe(true);
+    expect(countsAgainstCap(run({ event: 'workflow_dispatch', actor: null }))).toBe(true);
+
+    // 2026-12-19: eight automatic runs through the day, then three manual
+    // ones at 22:10, 22:43 and 23:07. The light scan of 00:30 must dispatch.
+    const auto = [130, 320, 500, 680, 860, 1040, 1220, 1400].map((m) => run({ event: 'workflow_dispatch', created_at: ago(m), ...bot }));
+    const manual = [83, 107, 140].map((m) => run({ event: 'workflow_dispatch', created_at: ago(m), ...human }));
+    const d = decideDispatch({ waiting: [HIGH], lastHeavyScan: ago(83), runs: [...manual, ...auto], now: NOW });
+    expect(d).toMatchObject({ dispatch: true, reason: 'high' });
+    // The same eleven runs, all automatic: the day's cap holds.
+    const allBot = [...manual, ...auto].map((r) => ({ ...r, ...bot }));
+    expect(decideDispatch({ waiting: [HIGH], lastHeavyScan: ago(83), runs: allBot, now: NOW })).toMatchObject({ dispatch: false, reason: 'daily-cap' });
+    // Three manual runs in six hours do not close the window either.
+    expect(decideDispatch({ waiting: [HIGH], lastHeavyScan: ago(83), runs: manual, now: NOW })).toMatchObject({ dispatch: true });
+    expect(decideDispatch({ waiting: [HIGH], lastHeavyScan: ago(83), runs: manual.map((r) => ({ ...r, ...bot })), now: NOW })).toMatchObject({ dispatch: false, reason: 'window-cap' });
+    // A manual run still counts for the interval through lastHeavyScan, and while it is in flight.
+    expect(decideDispatch({ waiting: [HIGH], lastHeavyScan: ago(20), runs: manual, now: NOW })).toMatchObject({ dispatch: false, reason: 'min-interval' });
+    expect(decideDispatch({ waiting: [HIGH], runs: [run({ status: 'in_progress', conclusion: null, event: 'workflow_dispatch', created_at: ago(2), ...human })], now: NOW })).toMatchObject({ dispatch: false, reason: 'in-flight' });
   });
 
   it('treats a lastHeavyScan in the future as unknown instead of blocking forever', () => {

@@ -61,3 +61,58 @@ export function recordBlueskyPost(budget: BudgetData): void {
 export function xBudgetExhausted(budget: BudgetData): boolean {
   return !(budget.remaining > 0);
 }
+
+// ── X's own spend cap ──────────────────────────────────────────────────────
+//
+// The developer portal has a monthly spend cap that budget.json knows nothing
+// about. From 2026-12-18 11:17 UTC X answered every post with 403 "Your
+// monthly spend cap has been reached" while budget.json said $0.90 was left:
+// the poster filed it under "duplicate content or account restricted", closed
+// the best entry of each run for X for good, and the job stayed green with
+// no alert (round-3 audits, social 1 / pipelines N2). A spend-cap answer is
+// about the account's month, not about the entry: nothing is marked, X is
+// paused in budget.json until the cap resets, and the ops chat hears once.
+
+/** X refused the post because the account's monthly spend cap is used up. */
+export function isXSpendCapError(err: unknown): boolean {
+  const e = err as {
+    code?: number;
+    data?: { status?: number; type?: string; detail?: string; title?: string; errors?: Array<{ message?: string }> };
+    errors?: Array<{ message?: string }>;
+  };
+  if (e?.code !== 403 && e?.data?.status !== 403) return false;
+  const text = [
+    e?.data?.type,
+    e?.data?.detail,
+    e?.data?.title,
+    ...[...(e?.errors ?? []), ...(e?.data?.errors ?? [])].map((x) => x?.message),
+  ].filter(Boolean).join(' ').toLowerCase();
+  return text.includes('spend-cap-reached') || /spend(ing)?[ -]cap/.test(text);
+}
+
+/** 00:00 UTC on the first day of the month after `now`: when X's monthly cap resets. */
+export function firstOfNextMonthUtc(now: Date): string {
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toISOString();
+}
+
+/** Record that X refuses posts until its cap resets. */
+export function pauseX(budget: BudgetData, now: Date, reason: string): void {
+  budget.xPausedUntil = firstOfNextMonthUtc(now);
+  budget.xPauseReason = reason;
+  budget.xPausedAt = now.toISOString();
+}
+
+export function clearXPause(budget: BudgetData): boolean {
+  const had = budget.xPausedUntil !== undefined || budget.xPauseReason !== undefined || budget.xPausedAt !== undefined;
+  delete budget.xPausedUntil;
+  delete budget.xPauseReason;
+  delete budget.xPausedAt;
+  return had;
+}
+
+/** The pause in force at `now`, or null (none, unreadable, or already over). */
+export function xPauseAt(budget: BudgetData, now: Date): { until: string; reason: string } | null {
+  const until = typeof budget.xPausedUntil === 'string' ? Date.parse(budget.xPausedUntil) : NaN;
+  if (Number.isNaN(until) || now.getTime() >= until) return null;
+  return { until: budget.xPausedUntil as string, reason: budget.xPauseReason ?? 'no reason recorded' };
+}

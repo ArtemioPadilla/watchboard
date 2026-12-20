@@ -28,6 +28,12 @@
  *     Read-only: what X would post now and at each remaining hourly run
  *     today, and why every other candidate is skipped. `--mode rules`
  *     previews the switch before it is set. Writes nothing.
+ *   npx tsx scripts/post-social-queue.ts --resume
+ *     Clears a recorded X spend-cap pause (budget.json `xPausedUntil`) before
+ *     the run; post-social-queue.yml passes it for the input `x_resume`.
+ *   --spend-cap-out <file>
+ *     Where the one-time "X hit its monthly spend cap" message is written
+ *     (the workflow sends it to the private ops chat).
  */
 import {
   loadConfig, loadBudget, saveBudget, loadHistory, saveHistory,
@@ -35,13 +41,13 @@ import {
 } from './social-types.js';
 import { TwitterApi } from 'twitter-api-v2';
 import { pathToFileURL } from 'url';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   markPostedOn, markDroppedOn, queueDatesToRead, selectDueAcross, selectMissedAcross, utcDay, CATCH_UP_MS,
   type TrackedEntry, type QueueFile, type DueOptions,
 } from './lib/social-due.js';
-import { chargeX, xBudgetExhausted } from './lib/social-budget.js';
+import { chargeX, clearXPause, isXSpendCapError, pauseX, xBudgetExhausted, xPauseAt } from './lib/social-budget.js';
 import { platformLink } from './lib/social-links.js';
 import { settlePending, blueskyPostGate, SOCIAL_LANGUAGE } from './lib/social-judge.js';
 import { loadUnverifiedEventPaths } from './lib/unverified-events-node.js';
@@ -70,9 +76,12 @@ function sleep(ms: number): Promise<void> {
 /**
  * Permanent X API errors that will fail identically on every retry —
  * duplicate content (HTTP 403 / legacy code 187) and suspended/locked
- * accounts. Retrying these just burns budget slots.
+ * accounts. Retrying these just burns budget slots. Never the account's
+ * monthly spend cap (403, title "Forbidden"): that says nothing about the
+ * entry, and is handled as a pause (isXSpendCapError, social-budget.ts).
  */
 export function isPermanentXError(err: unknown): boolean {
+  if (isXSpendCapError(err)) return false;
   const e = err as {
     code?: number;
     data?: { detail?: string; title?: string; errors?: Array<{ code?: number; message?: string }> };
@@ -155,6 +164,14 @@ export interface PostToXDeps {
   log?: (line: string) => void;
   /** Event-page paths of events marked unverified (default: read from trackers/). */
   unverifiedEvents?: ReadonlySet<string>;
+  /**
+   * Called once when X answers with its monthly spend cap. The CLI writes
+   * the message to the file given with `--spend-cap-out`, which the workflow
+   * sends to the private ops chat.
+   */
+  onSpendCap?: (message: string) => void;
+  /** `--resume`: forget a recorded spend-cap pause first (post-social-queue.yml input x_resume). */
+  resume?: boolean;
 }
 
 const dueOptsFor = (mode: XMode, languages: readonly string[]): DueOptions => ({
@@ -251,6 +268,17 @@ export async function postToX(dryRun: boolean, deps: PostToXDeps = {}): Promise<
     console.log(`[x] No queue for ${files.map(f => f.date).join(' or ')}`);
     return;
   }
+  // X's own monthly spend cap (the developer portal's, not budget.json's):
+  // once it answered "spend cap reached", no call is made until it resets.
+  if (deps.resume && clearXPause(budget)) {
+    console.log('[x] --resume: the recorded spend-cap pause is cleared — X is tried again');
+    saveBudget(budget);
+  }
+  const paused = xPauseAt(budget, now);
+  if (paused) {
+    console.log(`[x] X is paused until ${paused.until} (${paused.reason}) — no X API call, nothing posted, no entry marked. After raising the cap in the X developer portal, dispatch post-social-queue.yml with x_resume.`);
+    return;
+  }
   if (xBudgetExhausted(budget)) {
     console.log(`[x] Monthly X budget exhausted ($${budget.spent.toFixed(2)}/$${budget.monthlyTarget.toFixed(2)}) — nothing posted`);
     return;
@@ -314,7 +342,15 @@ export async function postToX(dryRun: boolean, deps: PostToXDeps = {}): Promise<
     console.log(`[x] Posted ${entry.tracker}/${entry.type}/${entry.lang} → ${id} (${chosen.reason}${chosen.score !== null ? `, score ${chosen.score}` : ''})`);
   } catch (err) {
     console.error(`[x] Failed: ${entry.tracker}/${entry.type}:`, err);
-    if (isPermanentXError(err)) {
+    if (isXSpendCapError(err)) {
+      // The account's month, not this entry: nothing is closed for X. The
+      // pause stops every later run before it builds a client, so this
+      // branch (and its alert) happens once per cap.
+      pauseX(budget, deps.now ? now : new Date(), 'X API 403: monthly spend cap reached (developer portal)');
+      const message = `🚫 X posting paused until ${budget.xPausedUntil}: X answered 403 "monthly spend cap reached" on ${entry.tracker}/${entry.type}, while budget.json says $${budget.remaining.toFixed(2)} is left. No entry was dropped. Raise the cap in the X developer portal, then dispatch post-social-queue.yml with x_resume=true; otherwise X resumes on its own when the month turns.`;
+      console.log(`::warning::[x] ${message}`);
+      deps.onSpendCap?.(message);
+    } else if (isPermanentXError(err)) {
       // Recorded for X only: Bluesky may still post the entry.
       entry.droppedOn = { ...(entry.droppedOn ?? {}), x: 'permanent X API error (duplicate content or account restricted)' };
       console.log(`::warning::[x] Permanent X API error — ${entry.tracker}/${entry.type} will not be retried on X`);
@@ -370,6 +406,11 @@ export function dryRunReport(now: Date, mode: XMode, deps: PostToXDeps = {}): vo
   log(`Switch: X_POSTING_ENABLED=${process.env.X_POSTING_ENABLED ?? '(unset)'}, X_AUTO_MODE=${process.env.X_AUTO_MODE ?? '(unset)'}; previewing mode "${mode}"${mode === 'rules' ? ' (judge approvals under the X rules + human approvals)' : ' (human approvals only)'}.`);
   log(`Rules: ≤ ${rules.maxPerDay} X posts per UTC day, ${rules.minGapHours} h apart; types ${rules.autoTypes.join(', ')}; hashtag ${rules.hashtag ?? 'none'}; text only at $${rules.costPerPost.toFixed(2)}.`);
   log(`Budget: $${budget.spent.toFixed(2)} spent of $${budget.monthlyTarget.toFixed(2)} this month, $${budget.remaining.toFixed(2)} left.`);
+  const paused = xPauseAt(budget, now);
+  if (paused) {
+    log(`X is paused until ${paused.until} (${paused.reason}): the poster makes no X API call and posts nothing until then, or until post-social-queue.yml is dispatched with x_resume.`);
+    return;
+  }
   const xHist0 = xHistory(state.history);
   log(`X posts today so far: ${xPostsOn(utcDay(now), state.files, xHist0).length}. Queue files: ${state.files.map(f => `${f.date} (${f.entries.length})`).join(', ')}.`);
   if (mode === 'rules' && process.env.X_POSTING_ENABLED !== 'true') log('Note: X_POSTING_ENABLED is not \'true\', so nothing would actually post.');
@@ -466,7 +507,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.error('[x] --mode only previews (with --dry-run); the real switch is the X_AUTO_MODE variable');
     process.exit(2);
   }
-  postToX(dryRun, { mode }).catch(err => {
+  const capOut = process.argv.indexOf('--spend-cap-out');
+  const capFile = capOut === -1 ? undefined : process.argv[capOut + 1];
+  postToX(dryRun, {
+    mode,
+    resume: process.argv.includes('--resume'),
+    ...(capFile ? { onSpendCap: (message: string) => writeFileSync(capFile, message) } : {}),
+  }).catch(err => {
     console.error('[x] Fatal error:', err);
     process.exit(1);
   });

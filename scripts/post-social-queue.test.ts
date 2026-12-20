@@ -1,5 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 
 const store = vi.hoisted(() => ({
   queues: {} as Record<string, any[]>,
@@ -25,7 +28,8 @@ vi.mock('./social-types.js', () => ({
   saveBudget: () => { store.budgetSaves++; },
   saveHistory: () => { store.historySaves++; },
 }));
-import { postToX, remainingRunsToday } from './post-social-queue';
+import { isPermanentXError, postToX, remainingRunsToday } from './post-social-queue';
+import { clearXPause, firstOfNextMonthUtc, isXSpendCapError, pauseX, xPauseAt } from './lib/social-budget';
 import { shortDisclosureLabel } from '../src/lib/ai-disclosure';
 
 const NOW = new Date('2026-12-15T13:13:00Z');
@@ -174,6 +178,132 @@ describe('postToX', () => {
     const e = store.queues['2026-12-15'][0];
     expect(e.status).toBe('auto_approved');
     expect(e.droppedOn.x).toMatch(/permanent/);
+  });
+});
+
+// X's own monthly spend cap (round-3 audits, 2026-12-20): the exact answer
+// the API gave from 2026-12-18 11:17 UTC, as twitter-api-v2 throws it.
+const spendCapError = () => Object.assign(new Error('Request failed with code 403'), {
+  error: true, type: 'response', code: 403,
+  data: { detail: 'Your monthly spend cap has been reached.', status: 403, title: 'Forbidden', type: 'https://api.x.com/2/problems/spend-cap-reached' },
+});
+
+describe('X spend cap', () => {
+  beforeEach(() => {
+    store.queues = {};
+    store.saves = [];
+    store.history = [];
+    store.budgetSaves = 0;
+    store.historySaves = 0;
+    store.budget = { monthlyTarget: 1, currentMonth: '2026-12', spent: 0.1, tweetsPosted: 10, remaining: 0.9, ledger: 2, bluesky: { posts: 73 } };
+  });
+
+  it('is told apart from a duplicate or a restricted account', () => {
+    expect(isXSpendCapError(spendCapError())).toBe(true);
+    expect(isPermanentXError(spendCapError())).toBe(false);
+    // Only the problem type, or only the sentence: either is enough.
+    expect(isXSpendCapError({ code: 403, data: { type: 'https://api.x.com/2/problems/spend-cap-reached' } })).toBe(true);
+    expect(isXSpendCapError({ code: 403, data: { detail: 'Your monthly spend cap has been reached.' } })).toBe(true);
+    // Not a spend cap: a duplicate, a plain forbidden, a 429 that mentions a cap.
+    const dup = { code: 403, data: { detail: 'You are not allowed to create a Tweet with duplicate content.' } };
+    expect(isXSpendCapError(dup)).toBe(false);
+    expect(isPermanentXError(dup)).toBe(true);
+    expect(isXSpendCapError({ code: 403, data: { title: 'Forbidden' } })).toBe(false);
+    expect(isXSpendCapError({ code: 429, data: { detail: 'Usage cap exceeded: Monthly product cap' } })).toBe(false);
+    expect(firstOfNextMonthUtc(new Date('2026-12-20T07:13:00Z'))).toBe('2027-01-01T00:00:00.000Z');
+    expect(firstOfNextMonthUtc(new Date('2026-01-31T23:59:59Z'))).toBe('2026-02-01T00:00:00.000Z');
+  });
+
+  it('marks no entry, pauses X until the month turns, saves it and reports once', async () => {
+    store.queues['2026-12-15'] = [entry('a'), entry('b', { tracker: 'sudan-conflict' })];
+    let calls = 0;
+    const api = { v2: { tweet: async () => { calls++; throw spendCapError(); } } };
+    const alerts: string[] = [];
+    await rules(client(), { getClient: () => api, onSpendCap: (m: string) => alerts.push(m) });
+    expect(calls).toBe(1);
+    for (const e of store.queues['2026-12-15']) {
+      expect(e.droppedOn).toBeUndefined();
+      expect(e.postedTo).toBeUndefined();
+      expect(e.status).toBe('auto_approved');
+    }
+    expect(store.budget.xPausedUntil).toBe('2027-01-01T00:00:00.000Z');
+    expect(store.budget.xPauseReason).toMatch(/spend cap/);
+    expect(store.budget.xPausedAt).toBe(NOW.toISOString());
+    // Not charged, and the pause reaches budget.json.
+    expect(store.budget.spent).toBe(0.1);
+    expect(store.budgetSaves).toBe(1);
+    expect(alerts).toHaveLength(1);
+    expect(alerts[0]).toMatch(/paused until 2027-01-01/);
+    expect(alerts[0]).toMatch(/x_resume/);
+
+    // Every later run of the month: no client built, no call, no second alert, nothing written.
+    const getClient = vi.fn(() => api);
+    store.budgetSaves = 0;
+    store.saves = [];
+    for (const at of ['2026-12-15T14:13:00Z', '2026-12-31T23:13:00Z']) {
+      await rules(client(), { getClient, now: () => new Date(at), onSpendCap: (m: string) => alerts.push(m) });
+    }
+    expect(getClient).not.toHaveBeenCalled();
+    expect(calls).toBe(1);
+    expect(alerts).toHaveLength(1);
+    expect(store.budgetSaves).toBe(0);
+    expect(store.saves).toHaveLength(0);
+  });
+
+  it('a pause that is over, or cleared with X_RESUME, lets X post again', async () => {
+    store.queues['2026-12-15'] = [entry('a')];
+    store.budget = { ...store.budget, xPausedUntil: '2027-01-01T00:00:00.000Z', xPauseReason: 'X API 403: monthly spend cap reached', xPausedAt: '2026-12-14T07:13:00Z' };
+    const c = client();
+    await rules(c);
+    expect(c.tweets).toHaveLength(0);
+    await rules(c, { resume: true });
+    expect(c.tweets).toHaveLength(1);
+    expect(store.budget.xPausedUntil).toBeUndefined();
+    expect(store.budget.xPauseReason).toBeUndefined();
+
+    // Past its date the pause no longer holds, whatever the file still says.
+    expect(xPauseAt({ ...store.budget, xPausedUntil: '2027-01-01T00:00:00.000Z' }, new Date('2027-01-01T07:13:00Z'))).toBeNull();
+    expect(xPauseAt({ ...store.budget, xPausedUntil: 'junk' }, NOW)).toBeNull();
+    const b = { ...store.budget };
+    pauseX(b, NOW, 'r');
+    expect(xPauseAt(b, NOW)).toEqual({ until: '2027-01-01T00:00:00.000Z', reason: 'r' });
+    expect(clearXPause(b)).toBe(true);
+    expect(clearXPause(b)).toBe(false);
+  });
+
+  it('the dry run says X is paused instead of listing posts that will not go out', async () => {
+    store.queues['2026-12-15'] = [entry('a')];
+    store.budget = { ...store.budget, xPausedUntil: '2027-01-01T00:00:00.000Z', xPauseReason: 'X API 403: monthly spend cap reached' };
+    const lines: string[] = [];
+    await postToX(true, { now: () => NOW, mode: 'rules', signals: MID, log: (l: string) => lines.push(l) });
+    expect(lines.join('\n')).toMatch(/X is paused until 2027-01-01/);
+    expect(lines.join('\n')).not.toMatch(/Would post/);
+  });
+
+  it('the workflow sends the message to the private ops chat, never the public channel, and only when the run met the cap', () => {
+    const wf = readFileSync('.github/workflows/post-social-queue.yml', 'utf8');
+    expect(wf).toMatch(/post-social-queue\.ts --spend-cap-out "\$SPEND_CAP_FILE"\n/);
+    expect(wf).toContain('post-social-queue.ts --spend-cap-out "$SPEND_CAP_FILE" --resume');
+    const step = wf.split(/\n      - name: /).find((x) => x.startsWith('Tell the private ops chat that X hit its spend cap'))!;
+    expect(step).toContain('TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}');
+    const script = step.slice(step.indexOf('run: |') + 6).split('\n\n      #')[0].replace(/^ {10}/gm, '');
+    expect(script).not.toContain('${{');
+    const box = mkdtempSync(join(tmpdir(), 'x-cap-'));
+    try {
+      mkdirSync(join(box, 'scripts/ci'), { recursive: true });
+      writeFileSync(join(box, 'scripts/ci/ops-alert.sh'), 'echo "ALERT: $1"\n');
+      const file = join(box, 'cap.txt');
+      const runStep = () => spawnSync('bash', ['-ec', script], { cwd: box, encoding: 'utf8', env: { PATH: process.env.PATH!, SPEND_CAP_FILE: file } });
+      const quiet = runStep();
+      expect(quiet.status, quiet.stderr).toBe(0);
+      expect(quiet.stdout).not.toContain('ALERT');
+      writeFileSync(file, '🚫 X posting paused until 2027-01-01T00:00:00.000Z: …');
+      const loud = runStep();
+      expect(loud.status, loud.stderr).toBe(0);
+      expect(loud.stdout).toContain('ALERT: 🚫 X posting paused until 2027-01-01');
+    } finally {
+      rmSync(box, { recursive: true, force: true });
+    }
   });
 });
 

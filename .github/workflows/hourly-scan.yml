@@ -1527,15 +1527,60 @@ jobs:
       - name: Trigger deploy if breaking news was published
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
         run: |
-          # Check recent commits from this workflow (last 5 to handle matrix concurrency)
-          COMMITS=$(gh api repos/${{ github.repository }}/commits?per_page=5 --jq '.[].commit.message')
-          if echo "$COMMITS" | grep -qE "^(chore|feat)\(hourly\):"; then
-            echo "Hourly scan pushed changes — triggering deploy"
-            gh workflow run deploy.yml --repo ${{ github.repository }} --ref main
-          else
-            echo "No hourly changes detected — skipping deploy trigger"
+          # Deploy only when an hourly commit of THIS run changed tracker data.
+          # An act job that wrote nothing (skipReason) still commits its
+          # metrics run file as "chore(hourly): update …"; matching on the
+          # message of the last five commits started a full deploy (2.2 GB
+          # build) for a one-file commit under public/_metrics/runs/ and
+          # also fired on the previous scan's commits (round-3 pipelines
+          # audit, N8). Any API failure deploys anyway: a wasted deploy is
+          # cheaper than data that waits for the 19:30 safety net.
+          deploy() {
+            echo "$1 — triggering deploy"
+            gh workflow run deploy.yml --repo "$REPO" --ref main
+          }
+          SINCE=$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq '.run_started_at // .created_at') || SINCE=""
+          if [ -z "$SINCE" ]; then
+            deploy "::warning::Could not read this run's start time"
+            exit 0
           fi
+          if ! SHAS=$(gh api "repos/$REPO/commits?sha=main&since=$SINCE&per_page=100" \
+                --jq '.[] | select(.commit.message | test("^(chore|feat)\\(hourly\\):")) | .sha'); then
+            deploy "::warning::Could not list the commits since $SINCE"
+            exit 0
+          fi
+          CHECKED=0
+          for SHA in $SHAS; do
+            if ! FILES=$(gh api "repos/$REPO/commits/$SHA" --jq '.files[].filename'); then
+              deploy "::warning::Could not read the files of $SHA"
+              exit 0
+            fi
+            CHECKED=$((CHECKED + 1))
+            if printf '%s\n' "$FILES" | grep -q '^trackers/'; then
+              deploy "Hourly commit ${SHA:0:9} changed tracker data"
+              exit 0
+            fi
+          done
+          echo "No hourly commit since $SINCE changed trackers/ ($CHECKED checked) — skipping deploy trigger"
+
+      # GitHub emits no `workflow_run` for a run started with GITHUB_TOKEN, and
+      # the light scan dispatches this workflow with it: from 2026-12-17, 25 of
+      # 26 bot-dispatched heavy scans were followed by no telegram-notify run,
+      # so tracker updates waited for the 6-hourly cron scan, arrived in a
+      # batch and lost all but 3 to the per-run cap (round-3 pipelines audit,
+      # N1). Dispatched whenever the act matrix ran, whatever the step above
+      # did. A cron or human-started scan gets the workflow_run too: the
+      # notify runs queue in the `telegram-notify` concurrency group and each
+      # reads the sent log from state/telegram first, so nothing posts twice.
+      - name: Dispatch the Telegram channel run
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run telegram-notify.yml --repo "$REPO" --ref main
 
   # The one writer of public/_metrics/index.json in this workflow (H-05).
   # Each act job commits only its own public/_metrics/runs/ file; this folds
@@ -1619,3 +1664,16 @@ jobs:
             "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -H 'Content-Type: application/json' \
             -d "$PAYLOAD" > /dev/null || true
+
+      # self-heal.yml starts on `workflow_run` of a failed heavy scan, which
+      # GitHub does not emit for the scans the light scan dispatches with
+      # GITHUB_TOKEN (N1, above): the watchdog then waited for its :47 tick.
+      # Best effort, last step of the run's last job, so the tick sees this
+      # run finished (its own setup takes longer than the seconds left here).
+      - name: Wake the self-heal watchdog
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run self-heal.yml --repo "$REPO" --ref main

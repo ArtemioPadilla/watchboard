@@ -125,6 +125,15 @@ export interface BudgetData {
   /** BUDGET_LEDGER once the X/Bluesky split has been applied to this file. */
   ledger?: number;
   bluesky?: { posts: number };
+  /**
+   * X refuses posts until this time (ISO): its own monthly spend cap was
+   * reached (scripts/lib/social-budget.ts pauseX). The poster calls no X API
+   * while it holds; cleared at the monthly reset or by a dispatch of
+   * post-social-queue.yml with `x_resume`.
+   */
+  xPausedUntil?: string;
+  xPauseReason?: string;
+  xPausedAt?: string;
 }
 
 export interface HistoryEntry {
@@ -218,6 +227,10 @@ export function loadBudget({ autoSave = true } = {}): BudgetData {
       budget.tweetsPosted = 0;
       budget.remaining = budget.monthlyTarget;
       budget.bluesky = { posts: 0 };
+      // X's own spend cap resets with the month too.
+      delete budget.xPausedUntil;
+      delete budget.xPauseReason;
+      delete budget.xPausedAt;
       if (autoSave) saveBudget(budget);
     } else {
       console.warn(
