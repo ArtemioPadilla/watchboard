@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { mkdtempSync, writeFileSync, readFileSync, existsSync } from 'fs';
 import { tmpdir } from 'os';
-import { join } from 'path';
+import { join, dirname } from 'path';
 import type { Candidate } from '../scripts/hourly-types.js';
 
 const mkCandidate = (url: string, matchedTracker: string | null, timestamp: string): Candidate => ({
@@ -169,41 +169,58 @@ describe('hourly-scan', () => {
     });
   });
 
-  describe('GDELT circuit breaker', () => {
-    // Regression: the per-tracker GDELT sweep was a serial loop over every
-    // tracker. When the endpoint stalls, each call burns its ~10s connect
-    // timeout, so ~96 trackers cost ~18 min and starved the rest of the
-    // hourly-scan job until it hit the 20-minute workflow timeout.
-    it('stops querying after consecutive failures instead of calling once per tracker', async () => {
-      const realFetch = globalThis.fetch;
-      let gdeltCalls = 0;
+  describe('parseRssFeed: RDF and bad dates (2026-12-20)', () => {
+    it('reads RSS 1.0 (RDF) items, which used to fail as "not an RSS or Atom document"', async () => {
+      const { parseRssFeed } = await import('../scripts/hourly-scan.js');
+      const xml = `<?xml version="1.0"?><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/">
+        <channel><title>Nature</title></channel>
+        <item><title>Paper</title><link>https://www.nature.com/articles/x</link><dc:date>2026-12-19T00:00:00Z</dc:date></item>
+      </rdf:RDF>`;
+      const items = parseRssFeed(xml);
+      expect(items).toHaveLength(1);
+      expect(items[0]).toMatchObject({ title: 'Paper', url: 'https://www.nature.com/articles/x', publishedAt: '2026-12-19T00:00:00.000Z' });
+    });
 
+    it('an unparseable or missing date no longer fails the whole feed; publishedAt says so', async () => {
+      const { parseRssFeed } = await import('../scripts/hourly-scan.js');
+      const items = parseRssFeed(`<rss><channel>
+        <item><title>A</title><link>https://e.test/a</link><pubDate>not a date</pubDate></item>
+        <item><title>B</title><link>https://e.test/b</link></item>
+      </channel></rss>`);
+      expect(items.map((i) => i.publishedAt)).toEqual([null, null]);
+      expect(items.every((i) => !Number.isNaN(Date.parse(i.timestamp)))).toBe(true);
+    });
+  });
+
+  describe('GDELT through the GKG files', () => {
+    // The DOC API delivered 0 items in every December 2026 run; the scan now
+    // reads the 15-minute GKG exports. A dead stream is one failed line, not
+    // a per-tracker storm of calls.
+    it('asks lastupdate.txt once per stream and never calls the DOC API', async () => {
+      const realFetch = globalThis.fetch;
+      const calls: string[] = [];
       globalThis.fetch = (async (input: RequestInfo | URL) => {
         const url = String(input);
-        if (url.includes('gdeltproject.org')) {
-          gdeltCalls++;
-          throw new TypeError('fetch failed'); // simulates UND_ERR_CONNECT_TIMEOUT
-        }
-        // Everything else (RSS) resolves as an empty feed.
-        return {
-          ok: true,
-          url,
-          status: 200,
-          text: async () => '<?xml version="1.0"?><rss><channel></channel></rss>',
-          json: async () => ({}),
-        } as unknown as Response;
+        calls.push(url);
+        if (url.includes('gdeltproject.org')) throw new TypeError('fetch failed');
+        return { ok: true, url, status: 200, text: async () => '<?xml version="1.0"?><rss><channel></channel></rss>' } as unknown as Response;
       }) as typeof fetch;
-
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const log = vi.spyOn(console, 'log').mockImplementation(() => {});
       try {
         const { scan } = await import('../scripts/hourly-scan.js');
-        await scan();
-
-        // Breaker trips at 8 consecutive failures, checked per batch of 6,
-        // so the sweep must abort within a couple of batches — nowhere near
-        // the ~96 active trackers it would otherwise hit.
-        expect(gdeltCalls).toBeGreaterThan(0);
-        expect(gdeltCalls).toBeLessThanOrEqual(20);
+        const { sources } = await scan();
+        const gdelt = calls.filter((u) => u.includes('gdeltproject.org'));
+        expect(gdelt.filter((u) => u.includes('api.gdeltproject.org'))).toEqual([]);
+        expect(gdelt.sort()).toEqual([
+          'https://data.gdeltproject.org/gdeltv2/lastupdate-translation.txt',
+          'https://data.gdeltproject.org/gdeltv2/lastupdate.txt',
+        ]);
+        expect(sources.gdelt.attempted).toBe(2);
+        expect(sources.gdelt.failed).toHaveLength(2);
       } finally {
+        warn.mockRestore();
+        log.mockRestore();
         globalThis.fetch = realFetch;
       }
     }, 30_000);
@@ -371,9 +388,11 @@ describe('hourly-scan', () => {
         expect(JSON.parse(readFileSync(paths.candidatesPath, 'utf8'))).toHaveLength(MAX_TRIAGE_CANDIDATES);
         expect(existsSync(paths.pendingPath)).toBe(false);
 
-        // GDELT is asked for the same window, not a fixed 120 minutes.
-        const gdelt = stub.calls.find((u) => u.includes('gdeltproject.org'));
-        expect(gdelt && new URL(gdelt).searchParams.get('timespan')).toBe('570min');
+        // Every feed fetched is recorded in the heavy scan's source health,
+        // next to its own state (not in the repo's public/_hourly).
+        const health = JSON.parse(readFileSync(join(dirname(paths.heavyStatePath), 'heavy-source-health.json'), 'utf8'));
+        expect(health.scan).toBe('heavy');
+        expect(Object.values(health.sources).some((r) => (r as { kind: string }).kind === 'rss')).toBe(true);
       } finally {
         globalThis.fetch = realFetch;
       }
@@ -500,16 +519,14 @@ describe('hourly-scan', () => {
       const report = {
         rssTracker: { ...emptyTally(), attempted: 3, ok: 2, items: 5, failed: [{ url: 'u', reason: 'HTTP 404' }] },
         rssGeneral: { ...emptyTally(), attempted: 2, ok: 2, items: 0 },
-        gdeltTracker: { ...emptyTally(), attempted: 8, ok: 0, skipped: 88, failed: Array.from({ length: 8 }, () => ({ url: 'g', reason: 'timeout' })) },
-        gdeltGlobal: { ...emptyTally(), skipped: 1 },
+        gdelt: { ...emptyTally(), attempted: 1, ok: 0, skipped: 1, failed: [{ url: 'gdelt:gkg', reason: 'timeout' }] },
       };
       expect(describeSources(report)).toEqual([
         'RSS (tracker feeds): 2/3 ok, 1 failed; 5 item(s) in window',
         'RSS (general feeds): 2/2 ok; 0 item(s) in window',
-        'GDELT (per tracker): 0/8 ok, 8 failed, 88 skipped; 0 item(s) in window',
-        'GDELT (global sweep): 0/0 ok, 1 skipped; 0 item(s) in window',
+        'GDELT (GKG files): 0/1 ok, 1 failed, 1 skipped; 0 item(s) in window',
       ]);
-      expect(unhealthySources(report)).toEqual({ failed: 9, skipped: 89, total: 102 });
+      expect(unhealthySources(report)).toEqual({ failed: 2, skipped: 1, total: 7 });
     });
 
     it('counts and names failed feeds, and never says a plain "No new candidates" when sources failed', async () => {
@@ -553,9 +570,9 @@ describe('hourly-scan', () => {
         // Only the empty-RSS quarter is ok; 404, ENOTFOUND and HTML all fail.
         expect(ok).toBeLessThanOrEqual(Math.ceil(attempted / 4));
         const reasons = new Set(failed.map((f) => f.reason));
-        expect(reasons).toEqual(new Set(['HTTP 404', 'ENOTFOUND', 'not an RSS or Atom document']));
-        expect(sources.gdeltTracker.ok).toBe(0);
-        expect(sources.gdeltTracker.failed.every((f) => f.reason === 'timeout')).toBe(true);
+        expect(reasons).toEqual(new Set(['HTTP 404', 'ENOTFOUND', 'not an RSS, Atom or RDF document']));
+        expect(sources.gdelt.ok).toBe(0);
+        expect(sources.gdelt.failed.every((f) => f.reason === 'timeout')).toBe(true);
 
         const out = lines.join('\n');
         expect(out).toMatch(/RSS failed: \S+ — HTTP 404/);
