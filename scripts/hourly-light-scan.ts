@@ -930,6 +930,7 @@ async function main() {
   // the rule, this only lists the country trackers a headline names.
   const states = loadStates();
   const countryTrackerOf = countryTrackers(allTrackers, states);
+  const countryTrackerSlugs = new Set(countryTrackerOf.values());
   const inputs = trackers.map((t) => ({
     tracker: t,
     config: {
@@ -944,6 +945,10 @@ async function main() {
       historical: t.temporal === 'historical',
       // A frozen tracker loses exact ties (the heavy scan drops its updates).
       frozen: !!t.frozen,
+      // Country tracker vs conflict tracker of the same country: war
+      // headlines go to the conflict one, domestic politics to the country's.
+      countryTracker: countryTrackerSlugs.has(t.slug),
+      conflictTracker: t.domain === 'conflict' || t.domain === 'security',
     },
   }));
   const indexMap = buildKeywordIndices(inputs.map((i) => i.config));
