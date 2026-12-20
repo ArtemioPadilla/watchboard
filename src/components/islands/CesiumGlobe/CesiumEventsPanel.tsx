@@ -24,13 +24,6 @@ const TYPE_LABELS: Record<string, string> = {
   economic: 'ECONOMIC',
 };
 
-const TIER_LABELS: Record<number, string> = {
-  1: 'Official',
-  2: 'Major',
-  3: 'Institutional',
-  4: 'Unverified',
-};
-
 const POLE_LABELS: Record<string, string> = {
   western: 'W',
   middle_eastern: 'ME',

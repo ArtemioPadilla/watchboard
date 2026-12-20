@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
   Math as CesiumMath,
   type Viewer as CesiumViewer,
@@ -202,9 +202,6 @@ export default function CesiumHud({ viewer, visible, visualMode, simTimeRef, cur
 
   if (!visible) return null;
 
-  const gsdStr = hudData.gsd >= 1000
-    ? `${(hudData.gsd / 1000).toFixed(2)}K`
-    : `${hudData.gsd.toFixed(2)}`;
   const altStr = hudData.altitude >= 1000000
     ? `${Math.round(hudData.altitude)}M`
     : hudData.altitude >= 1000

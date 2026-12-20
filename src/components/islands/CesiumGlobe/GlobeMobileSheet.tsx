@@ -14,7 +14,7 @@ import { useState, useRef, useCallback, useEffect, useMemo, type MutableRefObjec
 import { t } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 import type { FlatEvent } from '../../../lib/timeline-utils';
-import type { MapPoint, MapLine, KpiItem, MissionTrajectory } from '../../../lib/schemas';
+import type { MapLine, MissionTrajectory } from '../../../lib/schemas';
 import type { VisualMode } from './cesium-shaders';
 import type { TelemetryState } from './mission-helpers';
 import type { VectorToggles } from './useMissionVectors';

@@ -15,7 +15,7 @@ import type { CesiumComponentRef } from 'resium';
 import type { MapPoint, MapLine, KpiItem, Meta } from '../../../lib/schemas';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import { MAP_CATEGORIES } from '../../../lib/map-utils';
-import { createCRTStage, createNVGStage, createThermalStage, createBloomStage, createSharpenStage, createPanopticStage, type VisualMode } from './cesium-shaders';
+import { createCRTStage, createNVGStage, createThermalStage, createBloomStage, createPanopticStage, type VisualMode } from './cesium-shaders';
 import { useCesiumCamera } from './useCesiumCamera';
 import type { OrbitMode } from './useCesiumCamera';
 import { useConflictData, type GenericEntityInfo } from './useConflictData';
@@ -43,7 +43,6 @@ import RadioStationCard from '../shared/RadioStationCard';
 import { isRadioStationProperties, type RadioStationProperties } from '../../../lib/radio-station';
 import MissionIdentity from './MissionIdentity';
 import MissionTelemetry from './MissionTelemetry';
-import MissionPhaseBar from './MissionPhaseBar';
 import CollapsiblePanel from './CollapsiblePanel';
 import GlobeMobileSheet from './GlobeMobileSheet';
 import type { MissionTrajectory } from '../../../lib/schemas';
@@ -144,7 +143,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     creditDivRef.current = document.createElement('div');
   }
   const [cesiumViewer, setCesiumViewer] = useState<CesiumViewer | null>(null);
-  const { flyTo, flyToPosition, startOrbit, stopOrbit, orbitModeRef } = useCesiumCamera(viewerRef, cameraPresets);
+  const { flyTo, flyToPosition, startOrbit, stopOrbit } = useCesiumCamera(viewerRef, cameraPresets);
 
   // ── Shareable view state (URL) — read once on mount, written debounced ──
   // client:only island, so reading window here cannot cause a hydration mismatch.

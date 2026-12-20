@@ -265,7 +265,6 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   const globeRef = useRef<any>(null);
   const activeRef = useRef(activeTracker);
   const hoveredRef = useRef(hoveredTracker);
-  const darkTexRef = useRef<any>(null);
 
   const followedRef = useRef(followedSlugs);
   activeRef.current = activeTracker;

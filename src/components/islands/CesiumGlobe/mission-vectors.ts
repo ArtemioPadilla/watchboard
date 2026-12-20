@@ -20,7 +20,6 @@ export interface VectorSet {
 
 // Scratch vectors for GC-free computation
 const scratchGravDir = new Cartesian3();
-const scratchMoonDir = new Cartesian3();
 const scratchAccel = new Cartesian3();
 const scratchGravTotal = new Cartesian3();
 

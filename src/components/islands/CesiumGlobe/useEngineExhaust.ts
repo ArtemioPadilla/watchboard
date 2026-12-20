@@ -4,10 +4,8 @@ import {
   Cartesian2,
   Color,
   ParticleSystem,
-  ParticleBurst,
   CircleEmitter,
   Matrix4,
-  JulianDate,
   type Viewer as CesiumViewer,
 } from 'cesium';
 import type { VectorSet } from './mission-vectors';

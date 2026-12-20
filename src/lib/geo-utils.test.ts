@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import type { TrackerCardData } from './tracker-directory-utils';
 import { buildGeoTree, findChildren, resolveGeoNode } from './geo-utils';
-import type { GeoNode, GeoTree } from './geo-utils';
+import type { GeoTree } from './geo-utils';
 
 // ── Test helpers ──
 
