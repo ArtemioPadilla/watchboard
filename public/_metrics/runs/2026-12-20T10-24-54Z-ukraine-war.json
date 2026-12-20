@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-20T10:24:54Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.ukrinform.net/rubric-ato/4197205-russia-launches-2200-drones-1000-aerial-bombs-and-25-missiles-in-a-week-zelensky.html",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
