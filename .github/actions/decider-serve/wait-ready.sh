@@ -11,9 +11,18 @@
 # every probe was aborted before the first pass finished, the loop timed out,
 # and about half the shadow runs failed with a server that had started fine.
 #
+#   3. One speed probe right after the warm-up. Some runners serve the same
+#      model ~30x slower (two shadow runs of 20 Dec 2026: /health after 191 s
+#      instead of 61, then every request over 60 s while the server stayed up;
+#      the run between them answered 129 requests in 4 minutes). A probe slower
+#      than DECIDER_SLOW_PROBE_S writes slow=true to $GITHUB_OUTPUT, so a caller
+#      can stand down instead of spending ten minutes on timeouts. The CPU
+#      model and its bf16 flags are printed to tell the runners apart.
+#
 # Env: DECIDER_URL (required), DECIDER_PID (the server's pid: stop waiting if it
 # exits), DECIDER_LOG (printed on failure), DECIDER_READY_TIMEOUT_S (600),
-# DECIDER_PROBE_INTERVAL_S (5), DECIDER_WARMUP_TIMEOUT_S (300).
+# DECIDER_PROBE_INTERVAL_S (5), DECIDER_WARMUP_TIMEOUT_S (300),
+# DECIDER_SLOW_PROBE_S (20).
 set -uo pipefail
 
 url="${DECIDER_URL:?DECIDER_URL is required}"
@@ -52,3 +61,26 @@ if ! curl -sf -m "$warmup_timeout" -o /dev/null "$url/v1/systemone" \
   fail "the warm-up request to /v1/systemone failed or took longer than ${warmup_timeout} s"
 fi
 echo "decision model server: warm-up answered in $(( $(date +%s) - warm )) s"
+
+# The speed probe: an ordinary short request, which takes ~2-4 s once warm.
+slow_after="${DECIDER_SLOW_PROBE_S:-20}"
+cpu=$(grep -m1 'model name' /proc/cpuinfo 2>/dev/null | cut -d: -f2- | sed 's/^ *//')
+flags=$(grep -m1 '^flags' /proc/cpuinfo 2>/dev/null | tr ' ' '\n' | grep -E '^(avx512_bf16|amx_bf16|avx512f)$' | tr '\n' ' ')
+echo "decision model server: CPU ${cpu:-unknown}, $(nproc) cores, flags: ${flags:-none of avx512f/avx512_bf16/amx_bf16}"
+probe=$(date +%s)
+slow=false
+if ! curl -sf -m $(( slow_after + 10 )) -o /dev/null "$url/v1/systemone" \
+     -H 'content-type: application/json' \
+     -d '{"state":"speed probe","questions":{"q":{"type":"noul","instructions":"Is this a test?"}}}'; then
+  slow=true
+fi
+took=$(( $(date +%s) - probe ))
+[ "$took" -gt "$slow_after" ] && slow=true
+echo "decision model server: speed probe answered in ${took} s (slow=${slow})"
+if [ "$slow" = true ]; then
+  echo "::warning::the decision model answers slowly on this runner (${took} s for a short request; CPU ${cpu:-unknown}, flags: ${flags:-none})"
+fi
+if [ -n "${GITHUB_OUTPUT:-}" ]; then
+  echo "slow=${slow}" >> "$GITHUB_OUTPUT"
+  echo "probe_seconds=${took}" >> "$GITHUB_OUTPUT"
+fi

@@ -33,7 +33,7 @@ describe('decider-serve action', () => {
     expect(action.inputs.model.default).toBe(env.DECIDER_MODEL);
     expect(action.inputs.revision.default).toBe(env.DECIDER_REVISION);
     expect(action.inputs.version.default).toBe(env.STRANDS_DECIDER_VERSION);
-    expect(Object.keys(action.outputs).sort()).toEqual(['model', 'revision', 'url']);
+    expect(Object.keys(action.outputs).sort()).toEqual(['model', 'revision', 'slow', 'url']);
   });
 
   it('installs CPU-only torch before the package and serves bf16 on the CPU', () => {
@@ -61,9 +61,10 @@ describe('decider-serve action', () => {
 // ── wait-ready.sh against a fake server ─────────────────────────────────
 
 /** /health answers 503 `healthFailures` times, then 200; /v1/systemone answers after `firstPassMs`. */
-async function fakeServer(healthFailures: number, firstPassMs: number): Promise<{ url: string; calls: string[]; close: () => Promise<void> }> {
+async function fakeServer(healthFailures: number, firstPassMs: number, laterMs = 0): Promise<{ url: string; calls: string[]; close: () => Promise<void> }> {
   const calls: string[] = [];
   let health = 0;
+  let posts = 0;
   const server: Server = createServer((req, res) => {
     calls.push(`${req.method} ${req.url}`);
     if (req.url === '/health') {
@@ -72,7 +73,7 @@ async function fakeServer(healthFailures: number, firstPassMs: number): Promise<
       return;
     }
     req.resume();
-    setTimeout(() => res.end('{"answers":{}}'), firstPassMs);
+    setTimeout(() => res.end('{"answers":{}}'), posts++ === 0 ? firstPassMs : laterMs);
   });
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', () => r()));
   const addr = server.address() as { port: number };
@@ -92,7 +93,7 @@ function waitReady(env: Record<string, string>): Promise<{ code: number; out: st
 }
 
 describe('wait-ready.sh', () => {
-  it('waits on /health, then sends one warm-up that may take longer than any probe', async () => {
+  it('waits on /health, then sends one warm-up that may take longer than any probe, then one speed probe', async () => {
     // A first pass of 2.5 s: the old loop's probe timeout scaled down would abort it every time.
     const s = await fakeServer(3, 2500);
     try {
@@ -100,7 +101,37 @@ describe('wait-ready.sh', () => {
       expect(r.out).toMatch(/warm-up answered/);
       expect(r.code).toBe(0);
       expect(s.calls.filter((c) => c === 'GET /health')).toHaveLength(4);
-      expect(s.calls.filter((c) => c === 'POST /v1/systemone')).toHaveLength(1);
+      // The warm-up, then the speed probe.
+      expect(s.calls.filter((c) => c === 'POST /v1/systemone')).toHaveLength(2);
+      expect(r.out).toMatch(/speed probe answered in \d+ s \(slow=false\)/);
+    } finally {
+      await s.close();
+    }
+  }, 30_000);
+
+  it('reports slow=true to the caller when a request after the warm-up is slow', async () => {
+    // Two runs of 20 Dec 2026: the warm-up answered, then every request took over 60 s.
+    const s = await fakeServer(0, 0, 2500);
+    const out = join(mkdtempSync(join(tmpdir(), 'decider-')), 'output');
+    writeFileSync(out, '');
+    try {
+      const r = await waitReady({ DECIDER_URL: s.url, DECIDER_SLOW_PROBE_S: '1', GITHUB_OUTPUT: out });
+      expect(r.code).toBe(0);
+      expect(r.out).toMatch(/::warning::the decision model answers slowly/);
+      expect(readFileSync(out, 'utf8')).toMatch(/^slow=true$/m);
+    } finally {
+      await s.close();
+    }
+  }, 30_000);
+
+  it('reports slow=false on a runner that answers fast', async () => {
+    const s = await fakeServer(0, 0, 0);
+    const out = join(mkdtempSync(join(tmpdir(), 'decider-')), 'output');
+    writeFileSync(out, '');
+    try {
+      const r = await waitReady({ DECIDER_URL: s.url, GITHUB_OUTPUT: out });
+      expect(r.code).toBe(0);
+      expect(readFileSync(out, 'utf8')).toMatch(/^slow=false$/m);
     } finally {
       await s.close();
     }
