@@ -13,6 +13,8 @@
  *   public/api/v1/graph/…                 — ontology graph (ON-08): index, per-tracker
  *                                           neighbours/topics/entities/happenings, per-entity
  *                                           files, happenings by month (src/lib/ontology/graph-api.ts)
+ *   public/api/v1/graph/explorer/…        — what the /graph/ explorer fetches: index, search entries,
+ *                                           one file per node, story arcs (src/lib/ontology/explorer.ts)
  *
  * Every file starts with a `disclaimer` object (review item E6-01): the text
  * in this API is written by AI from cited sources, and an agent that quotes
@@ -34,6 +36,7 @@ import { apiDisclaimer } from '../src/lib/ai-disclosure.js';
 import { resolveTypeId } from '../src/lib/ontology/event-types.js';
 import { loadGraph } from '../src/lib/ontology/graph-node.js';
 import { graphApiFiles } from '../src/lib/ontology/graph-api.js';
+import { writeExplorerFiles } from '../src/lib/ontology/explorer-node.js';
 import { join, basename, dirname } from 'path';
 
 const TRACKERS_DIR = join(process.cwd(), 'trackers');
@@ -241,7 +244,7 @@ function flattenEvents(timeline: TimelineEra[]): Array<{
 
 // ── Main generation ──
 
-function generate(): void {
+async function generate(): Promise<void> {
   console.log('Generating static JSON API...');
 
   // Clean output directory to remove stale files from renamed/removed trackers
@@ -444,15 +447,18 @@ function generate(): void {
 
   // ── graph/… — ontology graph (ON-08). Reads ontology/ and tracker.json only;
   // drafts are dropped inside buildGraph.
-  const { graph } = loadGraph(process.cwd());
+  const { input: graphInput, graph } = loadGraph(process.cwd());
   const graphFiles = graphApiFiles(graph, new Date().toISOString());
   for (const f of graphFiles) writeOut(f.path, f.data);
   console.log(
     `  ✓ graph (${graph.trackers.size} trackers, ${graph.entities.size} entities, ${graph.happenings.size} happenings; ${graphFiles.length} files)`,
   );
+  // graph/explorer/… — what the /graph/ explorer fetches node by node (src/lib/ontology/explorer.ts).
+  const explorer = await writeExplorerFiles(process.cwd(), OUTPUT_DIR, graphInput, graph, DISCLAIMER);
+  console.log(`  ✓ graph explorer (${explorer.files} files, ${(explorer.bytes / 1e6).toFixed(1)} MB, ${explorer.output.arcs.length} arcs)`);
 
   console.log(`\nAPI generated: ${trackerIndex.length} trackers, ${searchIndex.length} events`);
   console.log(`Output: ${OUTPUT_DIR}`);
 }
 
-generate();
+await generate();

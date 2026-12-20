@@ -20,6 +20,8 @@ import {
   type EntityPageLocale,
 } from '../../lib/ontology/entity-pages';
 import { entityPath } from '../../lib/ontology/entity-path';
+import { explorerPagePath } from '../../lib/ontology/explorer-view';
+import { exploreLinkLabel } from '../../lib/ontology/explorer-i18n';
 import { jsonLd } from '../../lib/json-ld';
 import SearchFacets from './SearchFacets.astro';
 
@@ -108,6 +110,7 @@ const breadcrumbLd = {
           </>
         )}
       </p>
+      <p class="entity-explore"><a href={explorerPagePath(locale, basePath, { k: 'e', id: page.id })} data-graph-explore>{exploreLinkLabel(locale)} →</a></p>
     </header>
 
     <section class="entity-section" aria-labelledby="entity-trackers">
@@ -170,6 +173,7 @@ const breadcrumbLd = {
   .entity-desc { margin: 0 0 8px; color: var(--text-secondary); }
   .entity-desc-source { display: block; font-size: 0.75rem; color: var(--text-muted); }
   .entity-summary { margin: 0; }
+  .entity-explore { margin: 6px 0 0; font-size: 0.9rem; }
   .entity-section { margin-top: 28px; }
   .entity-section h2 { font-size: 1.1rem; margin: 0 0 10px; }
   .entity-trackers { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }

@@ -17,9 +17,11 @@ interface Props {
   hrefFor?: (entityId: string) => string | undefined;
   /** `id` of the heading, unique on the page. */
   headingId?: string;
+  /** "Explore connections" link to the graph explorer (/graph/), with its label. */
+  explore?: { href: string; label: string };
 }
 
-const { actors, heading, titleFor, hrefFor = () => undefined, headingId = 'key-actors-heading' } = Astro.props;
+const { actors, heading, titleFor, hrefFor = () => undefined, headingId = 'key-actors-heading', explore } = Astro.props;
 ---
 {actors.length > 0 && (
   <section class="key-actors" aria-labelledby={headingId} data-actor-count={actors.length}>
@@ -37,6 +39,7 @@ const { actors, heading, titleFor, hrefFor = () => undefined, headingId = 'key-a
         );
       })}
     </ul>
+    {explore && <p class="graph-explore-link"><a href={explore.href} data-graph-explore>{explore.label} →</a></p>}
   </section>
 )}
 
@@ -72,4 +75,6 @@ const { actors, heading, titleFor, hrefFor = () => undefined, headingId = 'key-a
     text-decoration: none;
   }
   a.key-actor:hover { background: var(--bg-card); color: var(--accent-blue); }
+  .graph-explore-link { margin: 0.5rem 0 0; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; }
+  .graph-explore-link a { color: var(--accent-blue); }
 </style>
