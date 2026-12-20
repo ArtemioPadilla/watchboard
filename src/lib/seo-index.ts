@@ -44,6 +44,9 @@ export function readTrackerSeoEntry(trackerDir: string, now: Date): TrackerSeoEn
 
   let eventCount = 0;
   const days: string[] = [];
+  // Events per day-precise date: the briefing pages' event counts.
+  const dayCounts = new Map<string, number>();
+  const countDay = (day: string, n: number) => dayCounts.set(day, (dayCounts.get(day) ?? 0) + n);
   const preciseDays: string[] = [];
 
   const timeline = readJson(path.join(trackerDir, 'data', 'timeline.json'));
@@ -56,7 +59,10 @@ export function readTrackerSeoEntry(trackerDir: string, now: Date): TrackerSeoEn
         const parsed = parseEventDay((ev as { year?: string })?.year);
         if (!parsed) continue;
         days.push(parsed.day);
-        if (parsed.precise) preciseDays.push(parsed.day);
+        if (parsed.precise) {
+          preciseDays.push(parsed.day);
+          countDay(parsed.day, 1);
+        }
       }
     }
   }
@@ -73,11 +79,12 @@ export function readTrackerSeoEntry(trackerDir: string, now: Date): TrackerSeoEn
       // events' own `year` strings inside are often "Mar 1" with no year.
       days.push(m[1]);
       preciseDays.push(m[1]);
+      countDay(m[1], events.length);
     }
   }
 
   const input = { slug, status, temporal: config.temporal || 'live', eventCount, latestEventDate: latestDay(days, now) };
-  return { ...input, thin: thinTrackerReason(input, now), lastmod: latestDay(preciseDays, now) };
+  return { ...input, thin: thinTrackerReason(input, now), lastmod: latestDay(preciseDays, now), dayCounts };
 }
 
 /** Build the index for every tracker under `<rootDir>/trackers`. */
@@ -87,12 +94,17 @@ export function buildSeoIndex(rootDir: string, now: Date): SeoIndex {
     throw new Error(`[seo-index] no trackers/ directory under ${rootDir}`);
   }
   const trackers = new Map<string, TrackerSeoEntry>();
+  const briefingEvents = new Map<string, number>();
   for (const name of fs.readdirSync(trackersDir).sort()) {
     const dir = path.join(trackersDir, name);
     if (!fs.statSync(dir).isDirectory()) continue;
     const entry = readTrackerSeoEntry(dir, now);
     // Draft trackers have no pages, so they have nothing to index or exclude.
-    if (entry && entry.status !== 'draft') trackers.set(entry.slug, entry);
+    if (entry && entry.status !== 'draft') {
+      trackers.set(entry.slug, entry);
+      // /briefing/{day}/ lists every non-draft tracker's events of that day.
+      for (const [day, n] of entry.dayCounts ?? []) briefingEvents.set(day, (briefingEvents.get(day) ?? 0) + n);
+    }
   }
   if (trackers.size === 0) {
     throw new Error(`[seo-index] found no trackers under ${trackersDir}`);
@@ -102,7 +114,7 @@ export function buildSeoIndex(rootDir: string, now: Date): SeoIndex {
   // the pages that were built.
   const entityPages = new Map<string, EntitySeoEntry>();
   for (const page of getEntityPages(rootDir, now).values()) entityPages.set(page.id, { lastmod: page.lastmod });
-  return { trackers, localizedSlugs: new Set(trackers.keys()), entityPages };
+  return { trackers, localizedSlugs: new Set(trackers.keys()), entityPages, briefingEvents };
 }
 
 let cached: { key: string; index: SeoIndex } | undefined;

@@ -83,7 +83,6 @@ function buildFibonacciSphere(): SpherePoint[] {
 
   for (let i = 0; i < POINT_COUNT; i++) {
     const y = 1 - (i / (POINT_COUNT - 1)) * 2;
-    const radiusAtY = Math.sqrt(1 - y * y);
     const theta = goldenAngle * i;
 
     const lat = Math.asin(y) / DEG_TO_RAD;

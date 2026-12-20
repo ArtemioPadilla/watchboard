@@ -2,8 +2,9 @@ import { describe, it, expect } from 'vitest';
 import {
   reverseGeocode, countryFacts, trackersForCountry, eventsNear, buildDossier, haversineKm, geocodeKey,
   parseNominatim, parseWikidataFacts, parseWikipediaSummary, wikipediaTitle, wikipediaExtract, countryFactsQuery,
-  _internal, NOMINATIM_URL, WIKIDATA_SPARQL_URL, WIKIPEDIA_SUMMARY_URL,
+  _internal, NOMINATIM_URL, WIKIDATA_SPARQL_URL, WIKIPEDIA_SUMMARY_URL, nearbyHref, NEARBY_ZOOM,
 } from './dossier';
+import { decodeViewState } from './view-state';
 import { createRateLimiter } from './rate-limiter';
 
 // jsonv2 at zoom 10 (city level): address carries city, state and country.
@@ -196,5 +197,31 @@ describe('E4 review fixes', () => {
     expect(d.extract).toBeNull();
     expect(d.degraded).toEqual(['extract']);
     expect(d.facts?.capital).toBe('Baghdad');
+  });
+});
+
+describe('nearbyHref (audit round 3, web #3)', () => {
+  const point = { slug: 'gaza-war', id: 'rafah-crossing', label: 'Rafah crossing', date: '2026-11-18', lat: 31.2468, lon: 34.2517 };
+
+  it('a map point that is no event opens the tracker map on it, never an event URL that does not exist', () => {
+    const href = nearbyHref(point, '/');
+    expect(href).not.toContain('/events/');
+    const url = new URL(href, 'https://watchboard.dev');
+    expect(url.pathname).toBe('/gaza-war/');
+    expect(url.hash).toBe('#sec-map');
+    expect(decodeViewState(url.search)).toMatchObject({ lat: 31.2468, lon: 34.2517, zoom: NEARBY_ZOOM, date: '2026-11-18' });
+  });
+
+  it('keeps the page locale for the tracker map', () => {
+    expect(nearbyHref(point, '/', 'es/')).toMatch(/^\/es\/gaza-war\/\?/);
+  });
+
+  it('a point that is an event links its event page', () => {
+    expect(nearbyHref({ ...point, eventDate: '2026-11-17' }, '/')).toBe('/gaza-war/events/2026-11-17-rafah-crossing/');
+  });
+
+  it('drops a date that is not a day', () => {
+    const url = new URL(nearbyHref({ ...point, date: 'Nov 2026' }, '/'), 'https://watchboard.dev');
+    expect(url.searchParams.has('date')).toBe(false);
   });
 });

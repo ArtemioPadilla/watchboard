@@ -1,8 +1,8 @@
 ---
 import type { Claim } from '../../lib/schemas';
 import { claimStatusMeta } from '../../lib/claim-status';
-import { t, type Locale } from '../../i18n/translations';
-import { fallbackLang } from '../../lib/fallback-lang';
+import { t, tf, type Locale } from '../../i18n/translations';
+import { fallbackTextLang } from '../../lib/text-lang';
 
 interface Props {
   claims: Claim[];
@@ -13,39 +13,43 @@ interface Props {
 }
 
 const { claims, locale = 'en', english = false } = Astro.props;
+// lang per text, not on the list: the English file quotes Spanish speakers
+// in Spanish (text-lang.ts, audit round 3 SEO #11a).
+const lang = (text: string | undefined) => fallbackTextLang(text, locale, english);
+const statusLabel = (status: string) => t(`claims.status.${status}` as Parameters<typeof t>[0], locale);
 ---
 <section class="section fade-in" id="sec-contested">
   <div class="section-header">
     <span class="section-num">06</span>
     <h2 class="section-title">{t('section.claimsMatrix', locale)}</h2>
-    <span class="section-count">{claims.length} claims &middot; click to expand</span>
+    <span class="section-count">{tf('claims.countExpand', locale, { count: claims.length })}</span>
   </div>
-  <div class="claims-list" lang={fallbackLang(locale, english)}>
+  <div class="claims-list">
     {claims.map((c, i) => {
       const st = claimStatusMeta(c);
       return (
       <details class="claim-card-collapsible" open={i === 0} data-claim-status={st.status}>
         <summary class="claim-summary">
           <span class="claim-summary-main">
-            <span class={`claim-status claim-status-${st.tone}`} title={`Status: ${st.label}${c.status ? '' : ' (inferred)'}`} aria-label={`Status: ${st.label}`}>
-              <span aria-hidden="true">{st.icon}</span> {st.label}
+            <span class={`claim-status claim-status-${st.tone}`} title={`${t('claims.status', locale)}: ${statusLabel(st.status)}${c.status ? '' : ` (${t('claims.inferred', locale)})`}`} aria-label={`${t('claims.status', locale)}: ${statusLabel(st.status)}`}>
+              <span aria-hidden="true">{st.icon}</span> {statusLabel(st.status)}
             </span>
-            <span class="claim-question-text">{c.question}</span>
+            <span class="claim-question-text" lang={lang(c.question)}>{c.question}</span>
           </span>
           <span class="claim-expand-icon" aria-hidden="true"></span>
         </summary>
         <div class="claim-body">
           <div class="claim-sides">
             <div class="claim-side">
-              <div class="claim-side-label a">Source A: {c.sideA.label}</div>
-              <div class="claim-side-text">{c.sideA.text}</div>
+              <div class="claim-side-label a">{t('claims.sourceA', locale)}: <span lang={lang(c.sideA.label)}>{c.sideA.label}</span></div>
+              <div class="claim-side-text" lang={lang(c.sideA.text)}>{c.sideA.text}</div>
             </div>
             <div class="claim-side">
-              <div class="claim-side-label b">Source B: {c.sideB.label}</div>
-              <div class="claim-side-text">{c.sideB.text}</div>
+              <div class="claim-side-label b">{t('claims.sourceB', locale)}: <span lang={lang(c.sideB.label)}>{c.sideB.label}</span></div>
+              <div class="claim-side-text" lang={lang(c.sideB.text)}>{c.sideB.text}</div>
             </div>
           </div>
-          <div class="claim-resolution">&#9878; RESOLUTION: {c.resolution}</div>
+          <div class="claim-resolution">&#9878; {t('claims.resolution', locale)}: <span lang={lang(c.resolution)}>{c.resolution}</span></div>
         </div>
       </details>
       );

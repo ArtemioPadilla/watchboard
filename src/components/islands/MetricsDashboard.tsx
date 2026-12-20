@@ -521,7 +521,6 @@ function UptimeCalendar({ entries }: { entries: MetricsIndexEntry[] }) {
    ══════════════════════════════════════════════════ */
 
 function TrackerHealthTable({ latestRun }: { latestRun: MetricsRun | null }) {
-  const locale = useLocale();
   if (!latestRun) return null;
   const inventoryEntries = Object.entries(latestRun.inventory);
   if (inventoryEntries.length === 0) return null;

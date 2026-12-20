@@ -4,6 +4,7 @@ import type { NavSection } from '../../lib/tracker-config';
 import FreshnessBadge from '../islands/FreshnessBadge.tsx';
 import { t, navLabel, localePrefix, type Locale } from '../../i18n/translations';
 import { fallbackLang } from '../../lib/fallback-lang';
+import LanguageSwitcher from './LanguageSwitcher.astro';
 
 interface Props {
   meta: Meta;
@@ -47,6 +48,7 @@ const aboutHref = trackerSlug ? `${basePath}${trackerSlug}/about/` : `${basePath
       ))}
       {globeEnabled && <a class="nav-btn globe-nav-btn" href={globeHref}>{t('header.3dGlobe', locale)}</a>}
       <a class="nav-btn about-nav-btn" href={aboutHref}>{t('header.about', locale)}</a>
+      <LanguageSwitcher locale={locale} class="header-lang" />
     </nav>
   </div>
 </header>

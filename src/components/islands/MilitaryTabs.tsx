@@ -3,7 +3,7 @@ import { trackEvent } from '../../lib/analytics';
 import type { StrikeItem, Asset } from '../../lib/schemas';
 import { tierClass, tierLabelShort } from '../../lib/tier-utils';
 import { MIL_TABS } from '../../lib/constants';
-import { t as translate } from '../../i18n/translations';
+import { t as translate, type Locale } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
 import IslandErrorBoundary from './shared/IslandErrorBoundary';
 import { IslandErrorFallback } from './shared/IslandErrorFallback';
@@ -77,6 +77,12 @@ interface Props {
    * English (fallback-lang.ts). Absent = the page language.
    */
   langs?: { strikes?: string; retaliation?: string; assets?: string; tabs?: string };
+  /**
+   * Page locale, known at build time. Without it the server render (and so
+   * the HTML crawlers and no-JS readers get) said "Military Operations" on
+   * /es/ until hydration (audit round 3, SEO #5c).
+   */
+  locale?: Locale;
 }
 
 export default function MilitaryTabs(props: Props) {
@@ -87,9 +93,10 @@ export default function MilitaryTabs(props: Props) {
   );
 }
 
-function MilitaryTabsInner({ strikeTargets, retaliationData, assetsData, tabs, langs = {} }: Props) {
+function MilitaryTabsInner({ strikeTargets, retaliationData, assetsData, tabs, langs = {}, locale: pageLocale }: Props) {
   const milTabs = tabs ?? MIL_TABS;
-  const locale = useLocale();
+  const hookLocale = useLocale();
+  const locale = pageLocale ?? hookLocale;
   const [activeTab, setActiveTab] = useState('strikes');
 
   const dateRange = useMemo(

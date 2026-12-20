@@ -1,8 +1,7 @@
 import { useEffect, useId, useRef } from 'react';
-import { t } from '../../../i18n/translations';
+import { t, localePrefix } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
-import type { Dossier } from '../../../lib/dossier';
-import { eventPermalink } from '../../../lib/event-slug';
+import { nearbyHref, type Dossier } from '../../../lib/dossier';
 import { usePanelFocus } from './usePanelFocus';
 
 interface Props {
@@ -110,7 +109,7 @@ export default function DossierPanel({ loading, error, dossier, onClose, onSelec
               <ul className="dossier-list">
                 {dossier.nearby.map(ev => (
                   <li key={`${ev.slug}:${ev.id}`}>
-                    <a className="dossier-link" href={eventPermalink(ev.slug, ev.date, ev.id, basePath)}>{ev.label}</a>
+                    <a className="dossier-link" href={nearbyHref(ev, basePath, localePrefix(locale))}>{ev.label}</a>
                     <span className="dossier-meta">{ev.distanceKm} km · {ev.date}</span>
                   </li>
                 ))}

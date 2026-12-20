@@ -1,6 +1,6 @@
 import { useState, useMemo, useCallback, useEffect, useRef, memo, createContext, useContext } from 'react';
 import type { CSSProperties } from 'react';
-import { buildGeoTree, type GeoNode, type GeoTree } from '../../../lib/geo-utils';
+import { buildGeoTree, type GeoNode } from '../../../lib/geo-utils';
 import { computeFreshness } from '../../../lib/tracker-directory-utils';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { trackerHref, type Locale } from '../../../i18n/translations';

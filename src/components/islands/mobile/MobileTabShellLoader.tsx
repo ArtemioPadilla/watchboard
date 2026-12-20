@@ -31,6 +31,8 @@ interface Props {
   militaryTabs?: any[];
   /** The page reads the English payload on a localized route: every event is English (fallback-lang.ts). */
   allEnglish?: boolean;
+  /** The header's language link (language-links.ts `primaryAlternate`). */
+  languageLink?: { href: string; locale: string; name: string };
 }
 
 export default function MobileTabShellLoader(props: Props) {
@@ -48,6 +50,7 @@ export default function MobileTabShellLoader(props: Props) {
     <Suspense fallback={<div style={{ width: '100vw', height: '100vh' }} />}>
       <MobileTabShell
         operationName={props.operationName}
+        languageLink={props.languageLink}
         trackerSlug={props.trackerSlug}
         globeEnabled={props.globeEnabled}
         isHistorical={props.isHistorical}

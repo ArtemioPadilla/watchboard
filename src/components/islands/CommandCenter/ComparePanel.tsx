@@ -2,7 +2,7 @@ import { memo } from 'react';
 import type { CSSProperties } from 'react';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { buildDateline } from '../../../lib/tracker-directory-utils';
-import { t, trackerHref, type Locale } from '../../../i18n/translations';
+import { t, trackerHref } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 
 interface Props {

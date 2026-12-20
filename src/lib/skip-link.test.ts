@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { prepareSkipTarget, SKIP_TARGET_ID } from './skip-link';
+import { installSkipLink, prepareSkipTarget, SKIP_TARGET_ID, visibleSkipTarget } from './skip-link';
 
 function fakeDoc(attrs: Record<string, string> | null) {
   return {
@@ -28,6 +28,53 @@ describe('prepareSkipTarget', () => {
 
   it('reports a page with no target', () => {
     expect(prepareSkipTarget(fakeDoc(null))).toBe(false);
+  });
+});
+
+function target(id: string, rendered: boolean) {
+  const attrs: Record<string, string> = {};
+  let focused = 0;
+  return {
+    id,
+    attrs,
+    focused: () => focused,
+    getClientRects: () => ({ length: rendered ? 1 : 0 }),
+    hasAttribute: (n: string) => n in attrs,
+    setAttribute: (n: string, v: string) => { attrs[n] = v; },
+    focus: () => { focused++; },
+  };
+}
+
+function twoLayoutDoc(desktopRendered: boolean) {
+  const main = target(SKIP_TARGET_ID, desktopRendered);
+  const mobile = target('main-content-mobile', !desktopRendered);
+  let onClick: ((e: { preventDefault(): void }) => void) | undefined;
+  const doc = {
+    getElementById: (id: string) => (id === SKIP_TARGET_ID ? main : null),
+    querySelectorAll: () => [mobile],
+    querySelector: () => ({ addEventListener: (_t: 'click', l: (e: { preventDefault(): void }) => void) => { onClick = l; } }),
+  };
+  return { doc, main, mobile, click: () => { let prevented = false; onClick?.({ preventDefault: () => { prevented = true; } }); return prevented; } };
+}
+
+describe('skip link on a two-layout page (audit round 3, SEO #2)', () => {
+  it('goes to #main-content when it is rendered', () => {
+    const { doc, main } = twoLayoutDoc(true);
+    expect(visibleSkipTarget(doc)).toBe(main);
+  });
+  it('goes to the rendered alternative when the desktop layout is hidden', () => {
+    const t = twoLayoutDoc(false);
+    expect(visibleSkipTarget(t.doc)).toBe(t.mobile);
+    installSkipLink(t.doc);
+    expect(t.mobile.attrs.tabindex).toBe('-1');
+    expect(t.click()).toBe(true);
+    expect(t.mobile.focused()).toBe(1);
+  });
+  it('leaves the default navigation alone on desktop', () => {
+    const t = twoLayoutDoc(true);
+    installSkipLink(t.doc);
+    expect(t.click()).toBe(false);
+    expect(t.mobile.focused()).toBe(0);
   });
 });
 

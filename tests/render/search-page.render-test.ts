@@ -28,6 +28,11 @@ describe('search pages', () => {
     expect(html).toContain('Search All Trackers');
     expect(html).toContain('href="/entity/"');
     expect(html).toContain('pagefind-ui.js');
+    // The SearchAction every page declares (/search/?q=) runs the query and
+    // the URL keeps it for Back (audit round 3, SEO #9).
+    expect(html).toContain("new URLSearchParams(window.location.search).get('q')");
+    expect(html).toContain('ui.triggerSearch(q)');
+    expect(html).toMatch(/url\.searchParams\.set\('q', input\.value\)/);
   });
 
   it('Spanish: lang es (Pagefind loads the Spanish index), Spanish text and links', async () => {

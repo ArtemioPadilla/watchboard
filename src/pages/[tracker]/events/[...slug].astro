@@ -41,6 +41,7 @@ import { exploreLinkLabel } from '../../../lib/ontology/explorer-i18n';
 import { entityPath, hasEntityPage } from '../../../lib/ontology/entity-path';
 import { t } from '../../../i18n/translations';
 import Footer from '../../../components/static/Footer.astro';
+import LanguageSwitcher from '../../../components/static/LanguageSwitcher.astro';
 import ProvenanceBadge from '../../../components/static/ProvenanceBadge.astro';
 import type { Meta } from '../../../lib/schemas';
 import { eventArticleDates, eventMetaDescription, eventPageTitle, latestInTracker } from '../../../lib/event-page';
@@ -196,8 +197,8 @@ const newsArticleLD = {
   "@type": "NewsArticle",
   "headline": event.title,
   "description": eventMetaDescription(event.detail),
-  // When the pipeline wrote the event, never the day it happened (a 1940
-  // event is not a 1940 article); omitted when the data has no such date.
+  // The event day for events after the site launched, else lastUpdated;
+  // a 1940 event is never a 1940 article (eventArticleDates).
   ...articleDates,
   "url": pageUrl,
   // The first picture the page itself shows, else the OG card: never a
@@ -299,6 +300,8 @@ const pageDescription = eventMetaDescription(event.detail);
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         Search
       </a>
+      {/* The event exists in English only: the other languages go to the tracker's dashboard. */}
+      <LanguageSwitcher locale="en" fallbackPath={`/${config.slug}/`} />
     </nav>
   </header>
 
@@ -433,6 +436,7 @@ const pageDescription = eventMetaDescription(event.detail);
               </li>
             ))}
           </ul>
+          <p class="tier-legend-link"><a href={`${basePath}methodology/#tiers`}>What the source tiers mean</a></p>
         </section>
 
         {/* "More about": the event's actors that have an entity page (ON-10). */}
@@ -772,6 +776,16 @@ const pageDescription = eventMetaDescription(event.detail);
   }
 
   /* ── Sources ── */
+  .tier-legend-link {
+    margin: 0.5rem 0 0;
+    font-size: 0.75rem;
+  }
+  .tier-legend-link a {
+    color: var(--accent-blue);
+    display: inline-block;
+    min-height: 24px;
+    line-height: 24px;
+  }
   .event-sources {
     margin-bottom: 2rem;
   }

@@ -1,4 +1,6 @@
-import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { useState, useEffect, useMemo, useCallback, useRef, useId } from 'react';
+import { t, tf } from '../../i18n/translations';
+import { useLocale } from '../../i18n/useLocale';
 import { trackEvent } from '../../lib/analytics';
 import type { MapPoint, MapLine } from '../../lib/schemas';
 import type { FlatEvent } from '../../lib/timeline-utils';
@@ -21,6 +23,7 @@ import { useFrontlineData, useGdacsData, useStaticGeoLayerData, DEEPSTATE_ENABLE
 import { staticLayerMeta } from '../../lib/geo-layer-schema';
 import type { GeoLayer } from '../../lib/geo-layer-schema';
 import { filterByCountry } from '../../lib/radio-icons';
+import { mapDateRange } from '../../lib/map-date-range';
 
 /** Layer keys accepted in the `layers` URL parameter (ADR-0001). */
 export const MAP_LAYER_KEYS = [
@@ -70,16 +73,12 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   const [selectedRadioFeature, setSelectedRadioFeature] = useState<any | null>(null);
 
   // ── Timeline ──
-  const dateRange = useMemo(() => {
-    const allDates = [
-      ...points.map(p => p.date),
-      ...lines.map(l => l.date),
-    ].sort();
-    return {
-      min: allDates[0] || '2025-12-01',
-      max: allDates[allDates.length - 1] || '2026-03-04',
-    };
-  }, [points, lines]);
+  // Newest point, line or event, capped at today (map-date-range.ts): the
+  // "LIVE" date was the newest map point, weeks behind the events.
+  const dateRange = useMemo(
+    () => mapDateRange(points.map(p => p.date), lines.map(l => l.date), events.map(e => e.resolvedDate), new Date().toISOString().slice(0, 10)),
+    [points, lines, events],
+  );
 
   // Shareable view state: client:only island, so reading window is safe.
   const urlView = useMemo(() => readViewState([...MAP_LAYER_KEYS, 'deepstate-frontline', 'gdacs-alerts', ...staticLayers]), [staticLayers]);
@@ -289,6 +288,10 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     return cnts;
   }, [filteredPoints, mapCategories]);
 
+  const locale = useLocale();
+  // The page mounts this island twice (desktop + mobile shell): unique ids.
+  const skipTargetId = `map-end-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+
   const selectedCategory = selectedPoint
     ? mapCategories.find(c => c.id === selectedPoint.cat)
     : null;
@@ -297,10 +300,20 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     <section className="section" id="sec-map">
       <div className="section-header">
         <span className="section-num">02</span>
-        <h2 className="section-title">Theater of Operations</h2>
-        <span className="section-count">{filteredPoints.length} locations &middot; {filteredLines.length} vectors</span>
+        <h2 className="section-title">{t('map.theaterTitle', locale)}</h2>
+        <span className="section-count">{tf('map.locationsVectors', locale, { locations: filteredPoints.length, vectors: filteredLines.length })}</span>
       </div>
 
+      {/* Past the map in one key press: its markers are one Tab stop now
+          (map-keyboard.ts), but the zoom, layer and timeline controls are
+          still a dozen (audit round 3, SEO #1). */}
+      <a
+        className="map-skip-link"
+        href={`#${skipTargetId}`}
+        onClick={(e) => { e.preventDefault(); document.getElementById(skipTargetId)?.focus(); }}
+      >
+        {t('map.skip', locale)}
+      </a>
       <div className="map-container" ref={rootRef}>
         <LeafletMap
           initialView={urlView.lat !== undefined && urlView.lon !== undefined ? { lat: urlView.lat, lon: urlView.lon, zoom: urlView.zoom ?? 5 } : undefined}
@@ -425,6 +438,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
           stats={{ locations: filteredPoints.length, vectors: filteredLines.length }}
         />
       </div>
+      <span id={skipTargetId} tabIndex={-1} className="map-skip-target" />
     </section>
   );
 }

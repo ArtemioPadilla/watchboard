@@ -334,6 +334,8 @@ export interface TrackerSeoEntry extends TrackerSeoInput {
   thin: ThinReason | null;
   /** Latest day-precise event day, clamped to the build date: the lastmod. */
   lastmod: string | null;
+  /** Events per day-precise date (partitions by file name, timeline by `year`). */
+  dayCounts?: ReadonlyMap<string, number>;
 }
 
 export interface EntitySeoEntry {
@@ -350,6 +352,35 @@ export interface SeoIndex {
    * present, an `/entity/{id}/` URL not in it never enters the sitemap.
    */
   entityPages?: ReadonlyMap<string, EntitySeoEntry>;
+  /**
+   * Events per day across every non-draft tracker: the size of
+   * `/briefing/{day}/`. When present, briefings decide `noindex` from it
+   * (`briefingIndexable`).
+   */
+  briefingEvents?: ReadonlyMap<string, number>;
+}
+
+// ── Daily briefings ─────────────────────────────────────────────────────────
+
+/**
+ * `/briefing/{day}/` exists for every day any tracker has an event: 1,868
+ * pages on 2026-12-20, 25 of a sample of 30 before 2026 (one is 1346-08-26),
+ * 19 of 30 a single event copied from its event page. Only a briefing of a
+ * day the site covered as news, with enough events to be a summary rather
+ * than a copy, is indexed; the rest are `noindex, follow` and stay out of the
+ * sitemap (audit round 3, SEO #4).
+ */
+export const BRIEFING_INDEX_FROM = '2026-01-01';
+export const BRIEFING_MIN_EVENTS = 3;
+
+export function briefingIndexable(day: string, eventCount: number): boolean {
+  return /^\d{4}-\d{2}-\d{2}$/.test(day) && day >= BRIEFING_INDEX_FROM && eventCount >= BRIEFING_MIN_EVENTS;
+}
+
+/** The day of a `/briefing/{day}/` path, or null for any other path. */
+export function briefingDay(path: string): string | null {
+  const m = normalizePagePath(path).match(/^\/briefing\/(\d{4}-\d{2}-\d{2})\/$/);
+  return m ? m[1] : null;
 }
 
 function pathOfUrl(url: string): string {
@@ -366,9 +397,14 @@ export function trackerForPath(path: string, index: SeoIndex): TrackerSeoEntry |
   return seg ? index.trackers.get(seg) : undefined;
 }
 
-/** Whether a page belongs to a thin tracker and so carries `noindex`. */
+/**
+ * Whether a page carries `noindex`: every page of a thin tracker, and a
+ * briefing `briefingIndexable` rejects.
+ */
 export function isNoindexPath(pathname: string, basePath: string, index: SeoIndex): boolean {
   const { path } = splitLocale(pathname, basePath);
+  const day = index.briefingEvents ? briefingDay(path) : null;
+  if (day) return !briefingIndexable(day, index.briefingEvents?.get(day) ?? 0);
   return !!trackerForPath(path, index)?.thin;
 }
 

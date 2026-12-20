@@ -1,0 +1,66 @@
+---
+/**
+ * Links to this page in the other languages it exists in (language-links.ts).
+ * Server-rendered, no JS: each link is a plain <a> with `lang` and `hreflang`
+ * in its own language, the current one marked `aria-current`. The name is
+ * the visible code plus the language's name ("ES Español"): axe's
+ * label-content-name-mismatch wants the visible text inside the name. Mounted in the
+ * dashboard header and the event page's top bar; the mobile tab shell shows
+ * one link of its own (MobileHeader).
+ */
+import { languageLinks } from '../../lib/language-links';
+import { getSeoIndex } from '../../lib/seo-index';
+import { t, type Locale } from '../../i18n/translations';
+
+interface Props {
+  locale?: Locale;
+  /** Locale-less path the other languages go to when this page has only one. */
+  fallbackPath?: string;
+  class?: string;
+}
+
+const { locale = 'en', fallbackPath, class: className } = Astro.props;
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const links = languageLinks({ pathname: Astro.url.pathname, basePath, localizedSlugs: getSeoIndex().localizedSlugs, fallbackPath });
+---
+{links.length > 1 && (
+  <nav class:list={['lang-switch', className]} aria-label={t('lang.switcher', locale)}>
+    {links.map((l) => (
+      l.current
+        ? <span class="lang-switch-item current" aria-current="page" lang={l.locale} title={l.name}>{l.locale.toUpperCase()}<span class="sr-only"> {l.name}</span></span>
+        : <a class="lang-switch-item" href={l.href} hreflang={l.locale} lang={l.locale} title={l.name}>{l.locale.toUpperCase()}<span class="sr-only"> {l.name}</span></a>
+    ))}
+  </nav>
+)}
+
+<style>
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+  }
+  .lang-switch-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    min-height: 24px;
+    padding: 0 4px;
+    border-radius: 3px;
+    color: var(--text-secondary, #c9d1d9);
+    text-decoration: none;
+  }
+  a.lang-switch-item:hover,
+  a.lang-switch-item:focus-visible {
+    color: var(--text-primary, #e6edf3);
+    background: rgba(88, 166, 255, 0.12);
+  }
+  .lang-switch-item.current {
+    color: var(--accent-blue, #58a6ff);
+    font-weight: 700;
+  }
+</style>

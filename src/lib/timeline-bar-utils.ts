@@ -1,5 +1,3 @@
-import type { FlatEvent } from './timeline-utils';
-import type { MapLine } from './schemas';
 
 // ── Zoom types & helpers ──
 
@@ -71,9 +69,12 @@ export function dayToDate(day: number, minDate: string): string {
   return d.toISOString().split('T')[0];
 }
 
-export function formatDate(iso: string): string {
+const DATE_LOCALES: Record<string, string> = { en: 'en-US', es: 'es-MX', fr: 'fr-FR', pt: 'pt-BR' };
+
+/** "Nov 26, 2026" / "26 nov 2026": the timeline bar showed US dates on /es/ too (audit round 3, SEO #5f). */
+export function formatDate(iso: string, locale: string = 'en'): string {
   const d = new Date(iso + 'T00:00:00Z');
-  return d.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+  return d.toLocaleDateString(DATE_LOCALES[locale] ?? 'en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
 }
 
 export function formatTZ(ms: number, offsetHours: number): string {

@@ -69,7 +69,16 @@ describe('buildSeoIndex', () => {
     expect(idx.trackers.get('healthy')).toEqual({
       slug: 'healthy', status: 'active', temporal: 'live', eventCount: 11,
       latestEventDate: '2026-12-07', lastmod: '2026-12-07', thin: null,
+      dayCounts: new Map([['2020-01-05', 8], ['2026-12-06', 2], ['2026-12-07', 1]]),
     });
+  });
+
+  it('sums every non-draft tracker\'s events per day for the briefings', () => {
+    const idx = buildSeoIndex(root, NOW);
+    let expected = 0;
+    for (const t of idx.trackers.values()) expected += t.dayCounts?.get('2026-12-07') ?? 0;
+    expect(idx.briefingEvents?.get('2026-12-07')).toBe(expected);
+    expect(expected).toBeGreaterThan(0);
   });
 
   it('applies the thin rule', () => {

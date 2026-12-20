@@ -1,7 +1,7 @@
 ---
 import type { PolItem } from '../../lib/schemas';
 import { t, type Locale } from '../../i18n/translations';
-import { fallbackLang } from '../../lib/fallback-lang';
+import { fallbackTextLang } from '../../lib/text-lang';
 import { politicalNotes } from '../../lib/ontology/statements-node';
 
 interface Props {
@@ -26,7 +26,7 @@ const defaultLabels: Record<string, string> = {
   other: 'World Leader',
 };
 const affiliationLabel = defaultLabels;
-// Notes are in the page locale (statements-display.ts): inside a grid marked lang="en" they carry the page's own lang.
+// Notes are in the page locale (statements-display.ts); the grid carries no lang of its own (text-lang.ts marks each English text).
 const notes = trackerSlug ? politicalNotes(trackerSlug, locale) : new Map();
 ---
 <section class="section fade-in" id="sec-political">
@@ -34,7 +34,8 @@ const notes = trackerSlug ? politicalNotes(trackerSlug, locale) : new Map();
     <span class="section-num">07</span>
     <h2 class="section-title">{t('section.politicalDiplomatic', locale)}</h2>
   </div>
-  <div class="pol-grid" lang={fallbackLang(locale, english)}>
+  {/* lang per text (text-lang.ts): the English file quotes Spanish speakers in Spanish. */}
+  <div class="pol-grid">
     {political.map(p => {
       const note = notes.get(p.id);
       return (
@@ -43,9 +44,9 @@ const notes = trackerSlug ? politicalNotes(trackerSlug, locale) : new Map();
             <div class={`pol-avatar ${p.avatar}`}>{p.initial}</div>
             <div>
               <div class="pol-name">{p.name}</div>
-              <div class="pol-role">{p.role}</div>
+              <div class="pol-role" lang={fallbackTextLang(p.role, locale, english)}>{p.role}</div>
               {note && (
-                <div class={`pol-office pol-office--${note.kind}`} lang={fallbackLang(locale, english) ? locale : undefined}>
+                <div class={`pol-office pol-office--${note.kind}`}>
                   {note.badge && <span class="pol-office-badge">{note.badge}</span>}
                   <span>{note.text}</span>
                   {note.source && <> · {note.sourceLabel}: <a href={note.source.url} rel="noopener nofollow" target="_blank">{note.source.name}</a></>}
@@ -54,7 +55,7 @@ const notes = trackerSlug ? politicalNotes(trackerSlug, locale) : new Map();
             </div>
             <span class={`pol-affiliation ${p.avatar}`}>{affiliationLabel[p.avatar] || p.avatar}</span>
           </div>
-          <div class="pol-quote">{p.quote}</div>
+          <div class="pol-quote" lang={fallbackTextLang(p.quote, locale, english)}>{p.quote}</div>
         </div>
       );
     })}

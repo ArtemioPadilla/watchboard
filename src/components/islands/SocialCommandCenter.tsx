@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 // it, which is why the type gate saw this error in CI and not locally.
 import type { JSX } from 'react';
 import { t } from '../../i18n/translations';
-import type { Locale, TranslationKey } from '../../i18n/translations';
+import type { TranslationKey } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
 import IslandErrorBoundary from './shared/IslandErrorBoundary';
 import { IslandErrorFallback } from './shared/IslandErrorFallback';
@@ -454,10 +454,6 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
       .filter((e) => selected.has(e.id))
       .reduce((sum, e) => sum + e.estimatedCost, 0);
   }, [filteredQueue, selected]);
-
-  const totalQueueCost = useMemo(() => {
-    return queue.reduce((sum, e) => sum + e.estimatedCost, 0);
-  }, [queue]);
 
   /* ── Stats derived from history ── */
 

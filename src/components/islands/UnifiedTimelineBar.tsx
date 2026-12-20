@@ -365,7 +365,7 @@ export default function UnifiedTimelineBar(props: Props) {
 
         {/* Current date + event count badge */}
         <span className="utl-current-date">
-          {formatDate(currentDate)}
+          {formatDate(currentDate, locale)}
           {currentEventCount > 0 && (
             <span className="utl-event-badge">{currentEventCount}</span>
           )}
@@ -452,7 +452,7 @@ export default function UnifiedTimelineBar(props: Props) {
         <>
           {/* Day-level slider with event ticks */}
           <div className="utl-track-container">
-            <span className="utl-date-edge">{formatDate(viewMin)}</span>
+            <span className="utl-date-edge">{formatDate(viewMin, locale)}</span>
             <div className="utl-track">
               {ticks.map((tick, i) => (
                 <div
@@ -472,11 +472,11 @@ export default function UnifiedTimelineBar(props: Props) {
                 max={viewTotalDays}
                 value={clampedViewDay}
                 aria-label={t('timeline.dateSelector', locale)}
-                aria-valuetext={formatDate(currentDate)}
+                aria-valuetext={formatDate(currentDate, locale)}
                 onChange={e => onDateChange(dayToDate(Number(e.target.value), viewMin))}
               />
             </div>
-            <span className="utl-date-edge">{formatDate(viewMax)}</span>
+            <span className="utl-date-edge">{formatDate(viewMax, locale)}</span>
           </div>
 
           {/* Intra-day row — ALWAYS visible regardless of timed events */}

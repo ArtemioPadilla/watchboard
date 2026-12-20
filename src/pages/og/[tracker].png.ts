@@ -32,6 +32,7 @@ import type { TrackerConfig } from '../../lib/tracker-config';
 import { SATORI_LEGACY_DEFAULTS } from '../../lib/satori-defaults';
 import { renderOgPng } from '../../lib/og-render-pool';
 import { fallbackOgPng } from '../../lib/og-fallback-png';
+import { ogCardKpis, ogDayBadge, ogDescription, ogGradientStrips } from '../../lib/og-card';
 
 // ── Dimensions ──
 const WIDTH = 1200;
@@ -156,11 +157,9 @@ function buildCardMarkup(
   const accentColor = config.color || '#58a6ff';
   const isLive = config.temporal === 'live';
   const titleText = config.shortName || config.name;
-  const descText =
-    config.description.length > 70
-      ? config.description.slice(0, 67) + '...'
-      : config.description;
-  const topKpis = kpis.slice(0, 3);
+  // og-card.ts: cut at a word, only KPI values that fit their box.
+  const descText = ogDescription(config.description);
+  const topKpis = ogCardKpis(kpis, 3);
 
   const children: SatoriNode[] = [];
 
@@ -199,17 +198,11 @@ function buildCardMarkup(
     ),
   );
 
-  // Gradient transition zone (504-744px) — simulated with strips, since
-  // satori does not support CSS gradients. 30 strips of 8 px fading from 0.92
-  // to 0: the four 48 px steps used before showed as bands, more so once the
-  // card became a palette PNG (og-render-worker.mjs).
-  const GRADIENT_STRIPS = 30;
-  const gradientStrips = Array.from({ length: GRADIENT_STRIPS }, (_, i) => ({
-    left: 504 + i * 8,
-    width: 8,
-    opacity: Number((0.92 * (1 - i / GRADIENT_STRIPS)).toFixed(3)),
-  }));
-  for (const strip of gradientStrips) {
+  // Gradient transition zone (504-696px) — simulated with strips, since
+  // satori does not support CSS gradients. They fade from the left panel's
+  // 0.92 to the right overlay's 0.35 and stop where it begins: fading to 0
+  // across 504-744 stacked two layers over 696-744 (a seam, audit round 3).
+  for (const strip of ogGradientStrips()) {
     children.push(
       el(
         {
@@ -272,10 +265,10 @@ function buildCardMarkup(
     ),
   );
 
-  // Day badge (live trackers only)
-  if (isLive) {
-    // Same convention as every other surface (start date = day 1, day-count.ts).
-    const dayCount = computeDayCount(config.startDate, new Date(), config.endDate) ?? 1;
+  // Day badge (live trackers whose count is a story's age; og-card.ts).
+  // Same convention as every other surface (start date = day 1, day-count.ts).
+  const dayBadge = ogDayBadge(config.temporal, computeDayCount(config.startDate, new Date(), config.endDate));
+  if (dayBadge) {
     leftContentChildren.push(
       el(
         {
@@ -288,7 +281,7 @@ function buildCardMarkup(
           marginTop: '8px',
           alignSelf: 'flex-start',
         },
-        `DAY ${dayCount}`,
+        dayBadge,
       ),
     );
   }

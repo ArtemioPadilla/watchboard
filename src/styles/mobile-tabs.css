@@ -89,6 +89,10 @@
 }
 
 .mtab-op-name {
+  /* An h1 since round 3 (the page's heading on phones): keep the label look. */
+  margin: 0;
+  font-weight: 400;
+  line-height: inherit;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.65rem;
   color: var(--text-muted);
@@ -97,6 +101,23 @@
   text-overflow: ellipsis;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+
+.mtab-lang-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 24px;
+  margin-left: auto;
+  margin-right: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--accent-blue, #58a6ff);
+  text-decoration: none;
+  border: 1px solid rgba(88, 166, 255, 0.35);
+  border-radius: 3px;
 }
 
 .mtab-toggle {
@@ -1097,6 +1118,27 @@
 .mtab-sheet-sources {
   border-top: 1px solid var(--border);
   padding-top: 10px;
+}
+
+.mtab-tier-legend {
+  margin: 8px 0 0;
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.mtab-tier-legend a,
+.mtab-sheet-permalink {
+  color: var(--accent-blue);
+}
+
+.mtab-sheet-permalink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  margin-top: 10px;
+  font-size: 0.72rem;
+  text-decoration: none;
 }
 
 .mtab-sheet-sources-label {

@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
+import { MAP_MARKER_SELECTOR, applyRovingTabindex, isActivationKey, rovingTarget } from '../../lib/map-keyboard';
 import type React from 'react';
 import { MapContainer, TileLayer, CircleMarker, Polyline, Tooltip, ZoomControl, Circle, Marker, Polygon, Pane, useMap } from 'react-leaflet';
 import type { LatLngExpression } from 'leaflet';
@@ -232,6 +233,111 @@ function GroundClickReporter({ onGroundClick }: { onGroundClick?: (lat: number, 
   return null;
 }
 
+/**
+ * The markers as one roving-tabindex group (map-keyboard.ts): one Tab stop
+ * instead of one per marker, arrows/Home/End move, Enter or Space selects.
+ * Markers come and go with the date slider, so the group is re-applied on
+ * every change to the panes (one pass per animation frame).
+ */
+/** `add` handler naming a marker's element for MarkerKeyboardNav (its tooltip text is not in the DOM until opened). */
+function nameMarker(label: string | undefined) {
+  return (e: L.LeafletEvent) => {
+    const el = (e.target as { getElement?: () => Element | undefined }).getElement?.();
+    if (el && label) el.setAttribute('aria-label', label);
+  };
+}
+
+function MarkerKeyboardNav() {
+  const map = useMap();
+  useEffect(() => {
+    const container = map.getContainer();
+    let active = 0;
+    let frame = 0;
+    // Only named markers are in the group (named by `nameMarker` when added);
+    // an unnamed interactive shape (an overlay polygon) leaves the Tab order.
+    const all = () => Array.from(container.querySelectorAll<HTMLElement | SVGElement>(MAP_MARKER_SELECTOR));
+    const markers = () => all().filter((el) => el.hasAttribute('aria-label'));
+    const apply = () => {
+      frame = 0;
+      for (const el of all()) {
+        if (!el.hasAttribute('aria-label')) {
+          if (el.getAttribute('tabindex') !== '-1') el.setAttribute('tabindex', '-1');
+        } else if (el.getAttribute('role') !== 'button') {
+          el.setAttribute('role', 'button');
+        }
+      }
+      active = applyRovingTabindex(markers(), active);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(apply); };
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as Element | null;
+      if (!target || !target.matches?.(MAP_MARKER_SELECTOR)) return;
+      const els = markers();
+      const current = els.indexOf(target as HTMLElement);
+      if (current < 0) return;
+      if (isActivationKey(e.key)) {
+        e.preventDefault();
+        e.stopPropagation();
+        // Leaflet routes DOM clicks on its shapes to the layer's click handler.
+        target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+        return;
+      }
+      const next = rovingTarget(current, e.key, els.length);
+      if (next === null) return;
+      e.preventDefault();
+      e.stopPropagation();
+      active = applyRovingTabindex(els, next);
+      (els[next] as HTMLElement).focus();
+    };
+    const onFocus = (e: FocusEvent) => {
+      const els = markers();
+      const i = els.indexOf(e.target as HTMLElement);
+      if (i >= 0 && i !== active) active = applyRovingTabindex(els, i);
+    };
+    const observer = new MutationObserver(schedule);
+    for (const pane of container.querySelectorAll('.leaflet-overlay-pane, .leaflet-marker-pane')) {
+      observer.observe(pane, { childList: true, subtree: true });
+    }
+    container.addEventListener('keydown', onKey, true);
+    container.addEventListener('focusin', onFocus);
+    apply();
+    return () => {
+      observer.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+      container.removeEventListener('keydown', onKey, true);
+      container.removeEventListener('focusin', onFocus);
+    };
+  }, [map]);
+  return null;
+}
+
+/**
+ * A map laid out while hidden (the mobile MAP tab is mounted with
+ * `display:none`) has a 0×0 size and draws one tile when shown (audit round 3,
+ * web #2). Leaflet re-reads its size only when told: tell it whenever the
+ * container's size changes, and refit the tracker's bounds the first time it
+ * gets a real size if it was created without one.
+ */
+function SizeWatcher({ bounds, refit }: { bounds?: L.LatLngBounds; refit: boolean }) {
+  const map = useMap();
+  useEffect(() => {
+    const container = map.getContainer();
+    if (typeof ResizeObserver === 'undefined') return;
+    let laidOut = container.clientWidth > 0 && container.clientHeight > 0;
+    const observer = new ResizeObserver(() => {
+      if (container.clientWidth === 0 || container.clientHeight === 0) return;
+      map.invalidateSize({ pan: false });
+      if (!laidOut) {
+        laidOut = true;
+        if (refit && bounds) map.fitBounds(bounds);
+      }
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [map, bounds, refit]);
+  return null;
+}
+
 function ViewReporter({ onViewChange }: { onViewChange?: (lat: number, lon: number, zoom: number, bounds?: ViewBounds) => void }) {
   const map = useMap();
   useEffect(() => {
@@ -269,12 +375,13 @@ export default function LeafletMap({
   const frontPoints = points.filter(p => p.cat === 'front');
   const regularPoints = points.filter(p => p.cat !== 'front' && !p.base);
 
-  const bounds = mapBounds
+  // Memoised: SizeWatcher's effect depends on it.
+  const bounds = useMemo(() => (mapBounds
     ? L.latLngBounds(
         [mapBounds.latMin, mapBounds.lonMin],
         [mapBounds.latMax, mapBounds.lonMax],
       )
-    : undefined;
+    : undefined), [mapBounds?.latMin, mapBounds?.lonMin, mapBounds?.latMax, mapBounds?.lonMax]);
 
   return (
     <MapContainer
@@ -288,6 +395,8 @@ export default function LeafletMap({
       zoomControl={false}
     >
       <ScrollZoomGuard />
+      <SizeWatcher bounds={bounds} refit={!initialView} />
+      <MarkerKeyboardNav />
       <ViewReporter onViewChange={onViewChange} />
       <GroundClickReporter onGroundClick={onGroundClick} />
       {geoLayers}
@@ -451,7 +560,7 @@ export default function LeafletMap({
               opacity: resolveLineOpacity(line),
               dashArray: resolveLineDash(line),
             }}
-            eventHandlers={onSelectLine ? { click: () => onSelectLine(line) } : undefined}
+            eventHandlers={onSelectLine ? { click: () => onSelectLine(line), add: nameMarker(line.label) } : undefined}
           >
             <Tooltip className="dark-tooltip osint-tooltip">
               <span>
@@ -471,7 +580,8 @@ export default function LeafletMap({
           position={[pt.lat, pt.lon]}
           icon={baseIcon()}
           title={pt.label}
-          eventHandlers={{ click: () => onSelectPoint(pt) }}
+          keyboard={false}
+          eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label) }}
         >
           <Tooltip
             permanent
@@ -499,7 +609,7 @@ export default function LeafletMap({
               weight: 2,
             }}
             className="marker-pulse"
-            eventHandlers={{ click: () => onSelectPoint(pt) }}
+            eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label) }}
           >
             <Tooltip
               permanent={showPermanentLabel(pt)}
@@ -533,7 +643,7 @@ export default function LeafletMap({
                 weight: pt.tier === 1 ? 2 : 1,
               }}
               className={pt.tier === 1 ? 'marker-pulse' : undefined}
-              eventHandlers={{ click: () => onSelectPoint(pt) }}
+              eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label) }}
             >
               <Tooltip
                 permanent={isPermanent}

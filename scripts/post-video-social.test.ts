@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { disclosureLine, shortDisclosureLine } from '../src/lib/ai-disclosure';
 import { buildCaseLexicon } from './lib/video-caption';
 
@@ -183,5 +184,20 @@ describe('withLinkFacet', () => {
 
   it('leaves the facets alone when there is no link to place', () => {
     expect(withLinkFacet(text, undefined, null)).toBeUndefined();
+  });
+});
+
+describe('Bluesky video aspect ratio (audit round 3, social #7)', () => {
+  it('declares the vertical size every composition renders at', async () => {
+    const { BLUESKY_VIDEO_ASPECT_RATIO } = await import('./post-video-social');
+    const theme = readFileSync(new URL('../video/src/formats/theme.ts', import.meta.url), 'utf8');
+    const W = Number(/export const W = (\d+)/.exec(theme)?.[1]);
+    const H = Number(/export const H = (\d+)/.exec(theme)?.[1]);
+    expect({ ...BLUESKY_VIDEO_ASPECT_RATIO }).toEqual({ width: W, height: H });
+    expect(BLUESKY_VIDEO_ASPECT_RATIO.height).toBeGreaterThan(BLUESKY_VIDEO_ASPECT_RATIO.width);
+    const root = readFileSync(new URL('../video/src/Root.tsx', import.meta.url), 'utf8');
+    for (const m of root.matchAll(/width=\{(\d+)\}\s*height=\{(\d+)\}/g)) {
+      expect([Number(m[1]), Number(m[2])]).toEqual([W, H]);
+    }
   });
 });

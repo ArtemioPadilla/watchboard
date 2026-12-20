@@ -49,6 +49,9 @@ import { countryName } from '../../lib/country-names';
 import { jsonLd } from '../../lib/json-ld';
 import { t, tf, type Locale } from '../../i18n/translations';
 import SearchFacets from './SearchFacets.astro';
+import { languageLinks, primaryAlternate } from '../../lib/language-links';
+import { getSeoIndex } from '../../lib/seo-index';
+import { dashboardDescription, dashboardFaqAnswers } from '../../lib/dashboard-seo';
 
 interface Props {
   config: TrackerConfig;
@@ -145,6 +148,10 @@ const temporalLabel = config.temporal === 'historical'
   : frozenSince ? PAUSED_STATUS[locale] : statusText.live;
 const statusLabel = `${temporalLabel} ${statusText.domains[config.domain || ''] || statusText.fallback}`;
 
+// The mobile header has room for one language link (the desktop header lists all).
+const alternate = primaryAlternate(languageLinks({ pathname: Astro.url.pathname, basePath, localizedSlugs: getSeoIndex().localizedSlugs }));
+const mobileLanguageLink = alternate ? { href: alternate.href, locale: alternate.locale, name: alternate.name } : undefined;
+
 const TITLE_SUFFIX: Record<Locale, string> = {
   en: 'Intel Dashboard',
   es: 'Panel de Inteligencia',
@@ -170,31 +177,24 @@ const heading = isEnglish
 // permalinks exist in English only), the geo breadcrumb (links to the English
 // /geo/ pages) and the embed modal (English UI). The localized pages never had
 // them; adding them is a separate, translated change.
+const faq = dashboardFaqAnswers({
+  name: config.name, description: config.description, status: config.status, temporal: config.temporal,
+  startDate: config.startDate, eventCount: flatEvents.length, pausedNote: paused,
+});
 const faqSchema = isEnglish ? {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {
-      "@type": "Question",
-      "name": `What is the ${config.name}?`,
-      "acceptedAnswer": { "@type": "Answer", "text": config.description },
-    },
-    {
-      "@type": "Question",
-      "name": "How often is this tracker updated?",
-      "acceptedAnswer": { "@type": "Answer", "text": paused ?? `This tracker is updated every ${config.updateIntervalDays || 1} day(s) via automated AI research across Tier 1-4 sources.` },
-    },
-    {
-      "@type": "Question",
-      "name": "How many events are tracked?",
-      "acceptedAnswer": { "@type": "Answer", "text": `${flatEvents.length} events have been tracked since ${config.startDate}${paused ? '.' : ', with daily updates adding new developments.'}` },
-    },
+    { "@type": "Question", "name": `What is the ${config.name}?`, "acceptedAnswer": { "@type": "Answer", "text": faq.whatIs } },
+    { "@type": "Question", "name": "How often is this tracker updated?", "acceptedAnswer": { "@type": "Answer", "text": faq.howOften } },
+    { "@type": "Question", "name": "How many events are tracked?", "acceptedAnswer": { "@type": "Answer", "text": faq.howMany } },
   ],
 } : null;
+const pageDescription = dashboardDescription({ locale, configDescription: config.description, heroSubtitle: meta.heroSubtitle, metaIsEnglish: Boolean(fallback.meta) });
 ---
 <BaseLayout
   title={`${config.shortName} — ${TITLE_SUFFIX[locale]}`}
-  description={config.description}
+  description={pageDescription}
   trackerSlug={config.slug}
   githubRepo={config.githubRepo}
   locale={locale}
@@ -249,7 +249,7 @@ const faqSchema = isEnglish ? {
         <div class={config.sections.includes('map') ? 'theater-scroll' : 'theater-scroll full-width'}>
           <h2 class="sr-only" id="events">{heading.events}</h2>
           <LatestEvents client:visible events={latestEvents} />
-          {config.sections.includes('military') && <><h2 class="sr-only" id="military">{heading.military}</h2><MilitaryTabs client:visible strikeTargets={data.strikeTargets} retaliationData={data.retaliationData} assetsData={data.assetsData} tabs={config.militaryTabs} langs={militaryLangs} /></>}
+          {config.sections.includes('military') && <><h2 class="sr-only" id="military">{heading.military}</h2><MilitaryTabs client:visible strikeTargets={data.strikeTargets} retaliationData={data.retaliationData} assetsData={data.assetsData} tabs={config.militaryTabs} langs={militaryLangs} locale={locale} /></>}
           {config.sections.includes('casualties') && <><h2 class="sr-only" id="casualties">{heading.casualties}</h2><CasualtyTable casualties={data.casualties} locale={locale} english={englishSection.casualties} /></>}
           {config.sections.includes('economic') && <><h2 class="sr-only" id="economic">{heading.economic}</h2><EconGrid econ={data.econ} locale={locale} english={englishSection.econ} /></>}
           {config.sections.includes('claims') && <><h2 class="sr-only" id="claims">{heading.claims}</h2><ClaimsMatrix claims={data.claims} locale={locale} english={englishSection.claims} /></>}
@@ -271,14 +271,17 @@ const faqSchema = isEnglish ? {
       </div>
       <SharedHappenings trackerSlug={config.slug} items={sharedHappenings} ownEvents={ownSharedEvents} locale={locale} basePath={basePath} />
       {isEnglish && <EmbedModal trackerSlug={config.slug} trackerName={config.shortName} />}
-      <SourceLegend />
+      <SourceLegend locale={locale} />
       <SearchFacets kind="tracker" config={config} locale={locale} />
     </main>
     <Footer meta={meta} trackerSlug={config.slug} githubRepo={config.githubRepo} englishMeta={fallback.meta} />
   </div>
 
-  <!-- Mobile layout -->
+  <!-- Mobile layout. Its own main region (a div: one <main> element per
+       page), found by the skip link when the desktop layout is hidden
+       (skip-link.ts). The tab shell renders the h1 and one h2 per tab. -->
   <div class="mobile-layout">
+    <div role="main" id="main-content-mobile" data-skip-target aria-label={`${config.shortName} — ${TITLE_SUFFIX[locale]}`}>
     <MobileTabShellLoader
       client:only="react"
       dataUrl={dataUrl}
@@ -298,7 +301,9 @@ const faqSchema = isEnglish ? {
       endDate={config.endDate}
       clocks={config.globe?.clocks}
       militaryTabs={config.militaryTabs}
+      languageLink={mobileLanguageLink}
     />
+    </div>
   </div>
 
   <script define:vars={{ trackerSlug: config.slug }}>

@@ -1,10 +1,10 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import {
   t, tf, format, getPreferredLocale, getSuggestedLocale, getLocaleFromUrl, DEFAULT_LOCALE,
   localeFromPathname, localizedPath, localePrefix, trackerHref, navLabel, domainLabel, formatShortDate,
-  TRANSLATION_KEYS, formatDayMonth, formatUtcDateTime, type Locale, type TranslationKey,
+  TRANSLATION_KEYS, formatDayMonth, formatUtcDateTime, type Locale,
 } from './translations';
 
 const ROOT = resolve(import.meta.dirname, '../..');

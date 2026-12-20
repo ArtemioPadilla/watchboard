@@ -93,7 +93,7 @@ export default function MapLayerToggles({ layers, onToggle, counts, onShareView,
         title="Overlay layers"
       >
         <span className="map-layers-toggle-icon">{'\u25A3'}</span>
-        <span className="map-layers-toggle-text">LAYERS</span>
+        <span className="map-layers-toggle-text">{t('map.layersToggle', locale)}</span>
         {activeCount > 0 && (
           <span className="map-layers-toggle-badge">{activeCount}</span>
         )}
@@ -104,7 +104,7 @@ export default function MapLayerToggles({ layers, onToggle, counts, onShareView,
   return (
     <div className="map-layers-panel">
       <div className="map-layers-header">
-        <span className="map-layers-title">OVERLAY LAYERS</span>
+        <span className="map-layers-title">{t('map.overlayLayers', locale)}</span>
         {(items.length + extraItems.length) > 0 && <SourceStatusSummary items={[...items, ...extraItems]} className="map-layers-sources" />}
         {onShareView && <ShareViewButton buildUrl={onShareView} compact className="map-layers-share" />}
         <button

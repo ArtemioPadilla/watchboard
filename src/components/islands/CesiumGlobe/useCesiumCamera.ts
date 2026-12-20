@@ -1,5 +1,5 @@
 import { useCallback, useRef, useEffect } from 'react';
-import { Cartesian3, Math as CesiumMath, HeadingPitchRange } from 'cesium';
+import { Cartesian3, Math as CesiumMath } from 'cesium';
 import type { CesiumComponentRef } from 'resium';
 import type { Viewer as CesiumViewer } from 'cesium';
 import type { CameraPresetKey, CameraPresetsMap } from '../../../lib/cesium-config';

@@ -16,6 +16,8 @@
  */
 import { createRateLimiter, type RateLimiter } from './rate-limiter';
 import { countryName } from './country-names';
+import { eventPermalink } from './event-slug';
+import { encodeViewState } from './view-state';
 
 export interface GeoPlace {
   countryCode: string | null;   // ISO 3166-1 alpha-2, upper case
@@ -53,6 +55,12 @@ export interface GeoIndexPoint {
   date: string;
   lat: number;
   lon: number;
+  /**
+   * Day of the tracker's event with this point's id, when there is one: that
+   * event has a page. Most map points are not events (82 of 2,546 had a
+   * page), so their link is the tracker's map at the point instead.
+   */
+  eventDate?: string;
 }
 
 export interface NearbyEvent extends GeoIndexPoint {
@@ -362,3 +370,21 @@ export async function buildDossier(
 }
 
 export const _internal = { memoryStore };
+
+/** Zoom the tracker map opens at for a nearby point. */
+export const NEARBY_ZOOM = 8;
+
+/**
+ * Where a "Nearby events" row links. It was `eventPermalink` on every map
+ * point, and map points are not events: 25 of 25 sampled links were 404s
+ * (audit round 3, web #3). A point that is an event (`eventDate`) links its
+ * event page; any other opens the tracker's map centred on it, on its day
+ * (shareable view state, ADR-0001), in the page's locale.
+ */
+export function nearbyHref(ev: GeoIndexPoint, basePath = '/', localePrefix = ''): string {
+  if (ev.eventDate && /^\d{4}-\d{2}-\d{2}$/.test(ev.eventDate)) return eventPermalink(ev.slug, ev.eventDate, ev.id, basePath);
+  const base = basePath.endsWith('/') ? basePath : `${basePath}/`;
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(ev.date ?? '') ? ev.date : undefined;
+  const params = encodeViewState({ lat: ev.lat, lon: ev.lon, zoom: NEARBY_ZOOM, ...(date ? { date } : {}) });
+  return `${base}${localePrefix}${ev.slug}/?${params.toString()}#sec-map`;
+}
