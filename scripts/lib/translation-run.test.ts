@@ -16,6 +16,7 @@ import {
   serializeHashes,
   sha256,
   specKeyFor,
+  translationHashOfText,
 } from './translation-run';
 
 const META = {
@@ -37,31 +38,40 @@ const KPIS_ES = [{ ...KPIS[0], label: 'Víctimas' }];
 const json = (v: unknown) => JSON.stringify(v, null, 2) + '\n';
 
 describe('migrateHashes', () => {
+  const upgrade = (locale: string, rel: string, bytes: string) => (bytes === 'gone' ? null : `${locale}:${rel}:${bytes}`);
+
   it('attributes a version-1 file to the one locale it names, and to no other', () => {
     const v1 = { locale: 'fr', lastTranslated: '2026-12-02T17:16:11.478Z', hashes: { 'meta.json': 'aa', 'kpis.json': 'bb' } };
-    const v2 = migrateHashes(v1);
-    expect(v2).toEqual({
-      version: 2,
-      locales: { fr: { lastTranslated: '2026-12-02T17:16:11.478Z', hashes: { 'meta.json': 'aa', 'kpis.json': 'bb' } } },
+    const v3 = migrateHashes(v1, upgrade);
+    expect(v3).toEqual({
+      version: 3,
+      locales: { fr: { lastTranslated: '2026-12-02T17:16:11.478Z', hashes: { 'meta.json': 'fr:meta.json:aa', 'kpis.json': 'fr:kpis.json:bb' } } },
     });
     // The bug: a single shared "locale" meant fr marked es and pt as done.
-    expect(v2.locales.es).toBeUndefined();
-    expect(v2.locales.pt).toBeUndefined();
+    expect(v3.locales.es).toBeUndefined();
+    expect(v3.locales.pt).toBeUndefined();
   });
 
-  it('keeps a version-2 file as it is', () => {
-    const v2 = { version: 2, locales: { es: { lastTranslated: 't', hashes: { 'meta.json': 'x' } }, fr: { hashes: {} } } };
-    expect(migrateHashes(v2)).toEqual(v2);
+  it('upgrades version-2 byte hashes through `upgrade` and drops what it cannot place', () => {
+    const v2 = { version: 2, locales: { es: { lastTranslated: 't', hashes: { 'meta.json': 'x', 'kpis.json': 'gone' } }, fr: { hashes: {} } } };
+    expect(migrateHashes(v2, upgrade)).toEqual({ version: 3, locales: { es: { lastTranslated: 't', hashes: { 'meta.json': 'es:meta.json:x' } }, fr: { hashes: {} } } });
+    // Without an upgrade a byte hash means nothing to version 3: dropped (pending), never misread.
+    expect(migrateHashes(v2)).toEqual({ version: 3, locales: { es: { lastTranslated: 't', hashes: {} }, fr: { hashes: {} } } });
+  });
+
+  it('keeps a version-3 file as it is', () => {
+    const v3 = { version: 3, locales: { es: { lastTranslated: 't', hashes: { 'meta.json': 'x' } }, fr: { hashes: {} } } };
+    expect(migrateHashes(v3, upgrade)).toEqual(v3);
   });
 
   it('drops hashes that name no locale rather than guessing one', () => {
-    expect(migrateHashes({ hashes: { 'meta.json': 'x' } })).toEqual({ version: 2, locales: {} });
-    expect(migrateHashes(null)).toEqual({ version: 2, locales: {} });
-    expect(migrateHashes([1, 2])).toEqual({ version: 2, locales: {} });
+    expect(migrateHashes({ hashes: { 'meta.json': 'x' } }, upgrade)).toEqual({ version: 3, locales: {} });
+    expect(migrateHashes(null)).toEqual({ version: 3, locales: {} });
+    expect(migrateHashes([1, 2])).toEqual({ version: 3, locales: {} });
   });
 
   it('serialises deterministically, so a no-op migration is a no-op diff', () => {
-    const a = serializeHashes(migrateHashes({ version: 2, locales: { pt: { hashes: { b: '2', a: '1' } }, es: { hashes: {} } } }));
+    const a = serializeHashes(migrateHashes({ version: 3, locales: { pt: { hashes: { b: '2', a: '1' } }, es: { hashes: {} } } }));
     const b = serializeHashes(migrateHashes(JSON.parse(a)));
     expect(a).toBe(b);
     expect(Object.keys(JSON.parse(a).locales)).toEqual(['es', 'pt']);
@@ -255,7 +265,7 @@ describe('processRun', () => {
       also: ['trackers/good/data-es/meta.json', 'trackers/good/data-fr/meta.json', 'trackers/good/data/meta.json'],
     });
     expect(report.published).toEqual([{ slug: 'good', files: ['meta.json'] }]);
-    expect(readHashes(join(root, 'trackers/good')).locales.es.hashes['meta.json']).toBe(sha256(read('trackers/good/data/meta.json')));
+    expect(readHashes(join(root, 'trackers/good')).locales.es.hashes['meta.json']).toBe(translationHashOfText('meta.json', read('trackers/good/data/meta.json')));
     expect(pendingFiles(join(root, 'trackers/good'), 'es')).toEqual(['kpis.json']);
   });
 
@@ -301,7 +311,7 @@ describe('processRun', () => {
     // Hashes recorded under es only for good, fr left as it was.
     const good = readHashes(join(root, 'trackers/good'));
     expect(good.locales.es.lastTranslated).toBe(NOW);
-    expect(good.locales.es.hashes['meta.json']).toBe(sha256(read('trackers/good/data/meta.json')));
+    expect(good.locales.es.hashes['meta.json']).toBe(translationHashOfText('meta.json', read('trackers/good/data/meta.json')));
     expect(good.locales.fr.lastTranslated).toBe('2026-12-02T17:16:11.478Z');
     expect(JSON.parse(read('trackers/bad/translation-hashes.json')).locale).toBe('fr'); // untouched
 

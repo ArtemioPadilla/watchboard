@@ -254,7 +254,7 @@ function main(argv: string[]): number {
       const report = applyRun({ root: ROOT, state, replies: [], now, undo: false });
       writeFileSync(required(args, 'written'), report.written.map((p) => p + '\n').join(''));
       writeFileSync(required(args, 'report'), JSON.stringify(report, null, 2) + '\n');
-      const line = `${locale}: ${report.written.length} locale file(s) rewritten from the memory in ${report.trackers} tracker(s); ${report.harvested} string(s) taken into the memory from current translations`;
+      const line = `${locale}: ${report.written.length} locale file(s) rewritten in ${report.trackers} tracker(s) (${report.resynced} of them current translations brought up to today's values, dates and tiers; the rest from the memory); ${report.harvested} string(s) taken into the memory from current translations`;
       console.log(line);
       summary([`- ${line}`]);
       output('written', report.written.length);

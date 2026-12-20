@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+  resyncedLocaleText,
   buildStringTable,
   checkResponse,
   chunkInputText,
@@ -374,5 +375,38 @@ describe('long strings', () => {
     const missing = checkResponse([item], partial, 'es');
     expect(missing.accepted).toEqual([]);
     expect(missing.missing).toEqual([item.parts![1].id]);
+  });
+});
+
+describe('resyncedLocaleText', () => {
+  const en = JSON.stringify([
+    { id: 'k1', label: 'Deaths', value: '1,350', lastUpdated: '2026-12-20' },
+    { id: 'k2', label: 'Displaced', value: '3M', contestNote: 'UN figure' },
+  ], null, 2) + '\n';
+  const es = [
+    { id: 'k1', label: 'Muertes', value: '1,200', lastUpdated: '2026-12-01' },
+    { id: 'k2', label: 'Desplazados', value: '3M', contestNote: 'Cifra de la ONU' },
+  ];
+
+  it('is the English bytes with the translation\'s strings at the same paths', () => {
+    const text = resyncedLocaleText('kpis.json', en, es)!;
+    expect(text).toBe(en.replace('"Deaths"', '"Muertes"').replace('"Displaced"', '"Desplazados"').replace('"UN figure"', '"Cifra de la ONU"'));
+    expect(compareToSource(JSON.parse(en), JSON.parse(text), FIELD_SPECS['kpis.json'].map((f) => f.path))).toEqual([]);
+  });
+
+  it('is null when the translation does not cover the English text', () => {
+    const more = JSON.stringify([...JSON.parse(en), { id: 'k3', label: 'Missing', value: '1' }]);
+    expect(resyncedLocaleText('kpis.json', more, es)).toBeNull();
+    expect(resyncedLocaleText('nothing.json', en, es)).toBeNull();
+  });
+
+  it('keeps a digests prefix at the length the translation has', () => {
+    const enD = JSON.stringify([
+      { date: '2026-12-14', title: 'B', summary: 'b', provenance: { method: 'llm', generatedAt: '2026-12-14T15:00:00Z' } },
+      { date: '2026-12-13', title: 'A', summary: 'a' },
+    ], null, 2);
+    const esD = [{ date: '2026-12-14', title: 'B (es)', summary: 'b (es)', provenance: { method: 'llm' } }];
+    const text = resyncedLocaleText('digests.json', enD, esD)!;
+    expect(JSON.parse(text)).toEqual([{ date: '2026-12-14', title: 'B (es)', summary: 'b (es)', provenance: { method: 'llm', generatedAt: '2026-12-14T15:00:00Z' } }]);
   });
 });

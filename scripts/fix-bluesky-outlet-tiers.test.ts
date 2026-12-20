@@ -3,7 +3,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { blueskyOutletTier, planTierFixes, run } from './fix-bluesky-outlet-tiers';
-import { sha256 } from './lib/translation-run';
+import { sha256, translationHashOfText } from './lib/translation-run';
 
 // Real event of trackers/yemen-conflict/data/events/2026-12-16.json, as the act agent filed it.
 const PARTITION = `[
@@ -60,9 +60,11 @@ describe('fix-bluesky-outlet-tiers', () => {
     expect(r).toEqual({ fixes: 1, files: 1, translations: 1 });
     const en = readFileSync(join(t, 'data/events/2026-12-16.json'), 'utf8');
     const hashes = JSON.parse(readFileSync(join(t, 'translation-hashes.json'), 'utf8'));
-    expect(hashes.locales.es.hashes['events/2026-12-16.json']).toBe(sha256(en));
+    expect(hashes.version).toBe(3);
+    expect(hashes.locales.es.hashes['events/2026-12-16.json']).toBe(translationHashOfText('events/2026-12-16.json', en));
     expect(readFileSync(join(t, 'data-es/events/2026-12-16.json'), 'utf8')).toContain('"tier": 2');
-    expect(hashes.locales.fr.hashes['events/2026-12-16.json']).toBe('stale');
+    // A version-2 entry that matches no English is dropped on upgrade: pending, as it was.
+    expect(hashes.locales.fr.hashes['events/2026-12-16.json']).toBeUndefined();
     expect(readFileSync(join(t, 'data-fr/events/2026-12-16.json'), 'utf8')).not.toContain('"tier": 2');
   });
 });

@@ -59,7 +59,7 @@ import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { allSourcesTier4, clearableMark, verificationStatus } from '../src/lib/event-verification';
 import { appendProp, parseLocated, prop, removeProp, replaceValue, spliceOrStringify, type JsonNode, type TextEdit } from './lib/json-splice';
-import { HASHES_FILE, readHashes, serializeHashes, sha256 } from './lib/translation-run';
+import { HASHES_FILE, readHashes, serializeHashes, translationHashOfText } from './lib/translation-run';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -217,11 +217,12 @@ export function markAll(opts: { trackersDir: string; tracker?: string; write: bo
       if (!opts.write) continue;
       const before = readFileSync(f.path, 'utf8');
       writeFileSync(f.path, plan.text);
-      const [oldSha, newSha] = [sha256(before), sha256(plan.text)];
+      // Version-3 hashes cover the translatable text only (translation-run.ts).
+      const [oldSha, newSha] = [translationHashOfText(f.rel, before), translationHashOfText(f.rel, plan.text)];
       for (const locale of LOCALES) {
         const entry = hashes?.locales[locale]?.hashes;
         const trPath = join(trackerDir, `data-${locale}`, f.rel);
-        if (!entry || entry[f.rel] !== oldSha || !existsSync(trPath)) continue;
+        if (!entry || !oldSha || !newSha || entry[f.rel] !== oldSha || !existsSync(trPath)) continue;
         let copy: string | null = null;
         try {
           copy = applyChangesToCopy(readFileSync(trPath, 'utf8'), f.scope, plan.changes);

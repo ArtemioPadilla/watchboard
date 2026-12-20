@@ -8,8 +8,10 @@
  *   tsx scripts/translation-run.ts validate --locale es --report report.json --stage stage.txt [--also written.txt]
  *   tsx scripts/translation-run.ts gate --report report.json --pending 12 --pushed true [--memory-added 340]
  *   tsx scripts/translation-run.ts inventory --locale es
- *   tsx scripts/translation-run.ts migrate      # rewrite every translation-hashes.json as version 2
+ *   tsx scripts/translation-run.ts migrate [--history 400]   # rewrite every translation-hashes.json as version 3
  */
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import {
@@ -130,18 +132,58 @@ function main(argv: string[]): number {
       return 0;
     }
 
+    // Version 1/2 → 3. An entry whose English bytes are still on disk is
+    // converted directly; with --history N (default 400) the English version
+    // a stale entry was made from is looked up among the last N git versions
+    // of the file, so a translation whose text is still current survives the
+    // upgrade even when a value or date moved since. Entries found nowhere are
+    // dropped (pending, as they already were). Needs a clone with that history.
     case 'migrate': {
+      const depth = Number(flag(args, 'history') ?? '400');
+      const git = (a: string[]) => execFileSync('git', ['--literal-pathspecs', ...a], { cwd: ROOT, maxBuffer: 1 << 30 });
+      const blobCache = new Map<string, Buffer>();
+      const history = (slug: string) => (rel: string, bytesHash: string): Buffer | null => {
+        if (!(depth > 0)) return null;
+        let blobs: string[];
+        try {
+          blobs = git(['log', '--format=', '--raw', '--no-abbrev', '-n', String(depth), '--', `trackers/${slug}/data/${rel}`])
+            .toString('utf8').split('\n').map((l) => l.split(/\s+/)[3]).filter((b): b is string => !!b && !/^0+$/.test(b));
+        } catch {
+          return null;
+        }
+        for (const b of new Set(blobs)) {
+          let buf = blobCache.get(b);
+          if (!buf) {
+            buf = git(['cat-file', 'blob', b]);
+            blobCache.set(b, buf);
+          }
+          if (createHash('sha256').update(buf).digest('hex') === bytesHash) return buf;
+        }
+        return null;
+      };
       let rewritten = 0;
+      let kept = 0;
+      let dropped = 0;
       for (const slug of readdirSync(TRACKERS).sort()) {
         const p = join(TRACKERS, slug, HASHES_FILE);
         if (!existsSync(p)) continue;
-        const next = serializeHashes(readHashes(join(TRACKERS, slug)));
+        const before = JSON.parse(readFileSync(p, 'utf8')) as { version?: number; locales?: Record<string, { hashes?: Record<string, string> }> };
+        const upgraded = readHashes(join(TRACKERS, slug), history(slug));
+        if (before.version !== 3) {
+          for (const [locale, e] of Object.entries(before.locales ?? {})) {
+            const n = Object.keys(e.hashes ?? {}).length;
+            const m = Object.keys(upgraded.locales[locale]?.hashes ?? {}).length;
+            kept += m;
+            dropped += n - m;
+          }
+        }
+        const next = serializeHashes(upgraded);
         if (readFileSync(p, 'utf8') !== next) {
           writeFileSync(p, next);
           rewritten++;
         }
       }
-      console.log(`${rewritten} ${HASHES_FILE} file(s) rewritten as version 2`);
+      console.log(`${rewritten} ${HASHES_FILE} file(s) rewritten as version 3; ${kept} entr(ies) upgraded, ${dropped} dropped (no English version found)`);
       return 0;
     }
 

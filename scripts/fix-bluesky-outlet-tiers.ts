@@ -28,7 +28,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { blueskyDomainHandle, classifySource } from '../src/lib/source-tiers';
 import { parseLocated, prop, replaceValue, spliceOrStringify, type JsonNode, type TextEdit } from './lib/json-splice';
-import { HASHES_FILE, readHashes, serializeHashes, sha256 } from './lib/translation-run';
+import { HASHES_FILE, readHashes, serializeHashes, translationHashOfText } from './lib/translation-run';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const LOCALES = ['es', 'fr', 'pt'] as const;
@@ -123,12 +123,13 @@ export function run(dir: string, opts: { dryRun: boolean; log?: (m: string) => v
       for (const f of plan.fixes) log(`${slug}/${rel}: ${f.eventId} ${f.url} tier ${f.from} → ${f.to}`);
       if (opts.dryRun) continue;
       writeFileSync(path, plan.text);
-      const oldSha = sha256(before);
-      const newSha = sha256(plan.text);
+      // Version-3 hashes cover the translatable text only (translation-run.ts).
+      const oldSha = translationHashOfText(rel, before);
+      const newSha = translationHashOfText(rel, plan.text);
       for (const locale of LOCALES) {
         const entry = hashes?.locales[locale]?.hashes;
         const trPath = join(trackerDir, `data-${locale}`, rel);
-        if (!entry || entry[rel] !== oldSha || !existsSync(trPath)) continue;
+        if (!entry || !oldSha || !newSha || entry[rel] !== oldSha || !existsSync(trPath)) continue;
         const tr = planTierFixes(readFileSync(trPath, 'utf8'), scope);
         if (tr) writeFileSync(trPath, tr.text);
         entry[rel] = newSha;

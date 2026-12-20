@@ -20,32 +20,45 @@
  *    passed — instead of the model, which used to write it before anything had
  *    been checked.
  *
- * `translation-hashes.json`, version 2:
+ * `translation-hashes.json`, version 3 (2026-12-20):
  *
  *   {
- *     "version": 2,
+ *     "version": 3,
  *     "locales": {
  *       "fr": {
  *         "lastTranslated": "2026-12-02T17:16:11.478Z",
  *         "hashes": {
- *           "meta.json": "<sha256 hex of the English trackers/{slug}/data/meta.json>",
- *           "events/2026-12-01.json": "<sha256 hex of the English partition>"
+ *           "meta.json": "<sha256 of the translatable projection of the English meta.json>",
+ *           "events/2026-12-01.json": "<sha256 of the projection of the English partition>"
  *         }
  *       }
  *     }
  *   }
  *
  * Keys of `hashes` are paths relative to `data/` (and to `data-{locale}/`).
- * A hash is the sha256 of the English file's bytes at the time its
- * translation was accepted — the same definition the version-1 file used, so
- * migrated entries stay valid. `lastTranslated` is when that locale last had a
- * file accepted for this tracker.
+ * A hash is `projectionHash` (src/lib/locale-data.ts) of the English file the
+ * translation was accepted against: the sha256 of every string at a
+ * translatable field with its path — for `digests.json`, of the newest
+ * entries the translation covers. A value, a date, a tier or an id changing
+ * in the English leaves it alone, so the translation stays served (the site
+ * splices today's values into it) and stays out of the queue; only new or
+ * changed text makes a file pending. `lastTranslated` is when that locale
+ * last had a file accepted for this tracker.
+ *
+ * Version 2 recorded the sha256 of the whole English file's bytes, so any
+ * non-translatable edit (a KPI value, `meta.lastUpdated`, a source tier)
+ * invalidated the whole translation until the next run. `readHashes`
+ * upgrades a version-1 or -2 file in memory: an entry whose bytes still match
+ * the English becomes that English file's projection; any other is dropped
+ * (the file is pending, as it already was). `translation-run.ts migrate`
+ * also looks the old English up in git history, which recovers the
+ * translations whose text is still current.
  *
  * The site reads these hashes too: `src/lib/data.ts` serves a `data-{locale}/`
- * file only while its recorded hash equals the sha256 of the English file as it
- * is at build time (`src/lib/locale-data.ts`), and only from a file that is
- * itself version 2. So a hash must be recorded only for a translation that
- * passed validation, and only of the English bytes it was translated from.
+ * file only while its recorded hash matches the English at build time
+ * (`src/lib/locale-data.ts`), and honours a version-2 file the old way. So a
+ * hash must be recorded only for a translation that passed validation, and
+ * only of the English it was translated from.
  */
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -53,23 +66,20 @@ import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { z } from 'zod';
 import * as S from '../../src/lib/schemas.js';
-import { TRANSLATABLE_FIELDS, PHASE1_FILES, type FieldSpec } from '../../src/lib/translation-fields.js';
+import { LOCALE_FIELD_SPECS, PHASE1_FILES, localeSpecKey, type FieldSpec } from '../../src/lib/translation-fields.js';
+import { HASHES_VERSION, projectionHash } from '../../src/lib/locale-data.js';
 
 export const HASHES_FILE = 'translation-hashes.json';
 
 /**
- * `digests.json` is not in TRANSLATABLE_FIELDS, but the locale pages read it
- * and only trust a locale whose digests reach the newest English one, so the
- * workflow has to be able to publish it. A spec there, if one is added, wins.
+ * Translatable fields per file: TRANSLATABLE_FIELDS plus `digests.json`
+ * (src/lib/translation-fields.ts `LOCALE_FIELD_SPECS`).
  *
  * Digests are the one file that may be translated partially: the English is a
  * newest-first log of up to ~60 entries, and the translation may stop early —
  * it must be a prefix of the English (see `compareDigests`).
  */
-export const FIELD_SPECS: Record<string, FieldSpec[]> = {
-  'digests.json': [{ path: '[].title' }, { path: '[].summary' }],
-  ...TRANSLATABLE_FIELDS,
-};
+export const FIELD_SPECS: Record<string, FieldSpec[]> = LOCALE_FIELD_SPECS;
 
 export interface LocaleHashes {
   lastTranslated?: string;
@@ -77,11 +87,11 @@ export interface LocaleHashes {
 }
 
 export interface HashesFile {
-  version: 2;
+  version: 3;
   locales: Record<string, LocaleHashes>;
 }
 
-const emptyHashes = (): HashesFile => ({ version: 2, locales: {} });
+const emptyHashes = (): HashesFile => ({ version: HASHES_VERSION, locales: {} });
 
 function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -102,31 +112,108 @@ function localeEntry(v: unknown): LocaleHashes {
 }
 
 /**
- * Any `translation-hashes.json` content → version 2.
- *
- * Version 1 (`{ locale, lastTranslated, hashes }`) is attributed to the one
- * locale it names, which is the only locale it is evidence for. A shape that
- * names no locale is dropped: an unattributed hash cannot say which locale is
- * current, and the cost of dropping it is a retranslation, never lost text.
+ * Turns a version-1/2 entry (sha256 of the English bytes the translation was
+ * made from) into a version-3 one (projection hash), or null to drop it.
  */
-export function migrateHashes(raw: unknown): HashesFile {
+export type UpgradeEntry = (locale: string, rel: string, bytesHash: string) => string | null;
+
+/**
+ * Any `translation-hashes.json` content → version 3.
+ *
+ * Version 3 is kept as it is. Version-1/2 entries are byte hashes, which mean
+ * nothing to version 3: each goes through `upgrade`, and is dropped without
+ * one. Version 1 (`{ locale, lastTranslated, hashes }`) is attributed to the
+ * one locale it names, which is the only locale it is evidence for; a shape
+ * that names no locale is dropped. Dropping costs a retranslation, never lost
+ * text.
+ */
+export function migrateHashes(raw: unknown, upgrade?: UpgradeEntry): HashesFile {
   if (!isRecord(raw)) return emptyHashes();
+  let byteLocales: Record<string, LocaleHashes>;
   if (isRecord(raw.locales)) {
-    const out = emptyHashes();
-    for (const [locale, entry] of Object.entries(raw.locales)) out.locales[locale] = localeEntry(entry);
-    return out;
+    const locales: Record<string, LocaleHashes> = {};
+    for (const [locale, entry] of Object.entries(raw.locales)) locales[locale] = localeEntry(entry);
+    if (raw.version === HASHES_VERSION) return { version: HASHES_VERSION, locales };
+    byteLocales = locales;
+  } else if (typeof raw.locale === 'string' && raw.locale) {
+    byteLocales = { [raw.locale]: localeEntry(raw) };
+  } else {
+    return emptyHashes();
   }
-  if (typeof raw.locale === 'string' && raw.locale) {
-    return { version: 2, locales: { [raw.locale]: localeEntry(raw) } };
+  const out = emptyHashes();
+  for (const [locale, entry] of Object.entries(byteLocales)) {
+    const next: LocaleHashes = { hashes: {} };
+    if (entry.lastTranslated) next.lastTranslated = entry.lastTranslated;
+    for (const [rel, bytes] of Object.entries(entry.hashes)) {
+      const p = upgrade?.(locale, rel, bytes) ?? null;
+      if (p) next.hashes[rel] = p;
+    }
+    out.locales[locale] = next;
   }
-  return emptyHashes();
+  return out;
 }
 
-export function readHashes(trackerDir: string): HashesFile {
+function readJsonFile(p: string): unknown {
+  try {
+    return JSON.parse(readFileSync(p, 'utf8'));
+  } catch {
+    return undefined;
+  }
+}
+
+/** Entries of the locale file, for a `digests.json` prefix; undefined for any other file or when unreadable. */
+function localePrefixLength(trackerDir: string, locale: string, rel: string): number | undefined {
+  if (rel !== 'digests.json') return undefined;
+  const tr = readJsonFile(join(trackerDir, `data-${locale}`, rel));
+  return Array.isArray(tr) ? tr.length : undefined;
+}
+
+/**
+ * The version-3 hash `locale`'s translation of `rel` must carry to count as
+ * current: the projection of the English file on disk (for digests, of the
+ * newest entries the locale file holds). Null without an English file.
+ */
+export function currentTranslationHash(trackerDir: string, locale: string, rel: string): string | null {
+  const en = readJsonFile(join(trackerDir, 'data', rel));
+  if (en === undefined) return null;
+  return projectionHash(rel, en, localePrefixLength(trackerDir, locale, rel));
+}
+
+/** The version-3 hash of English `text` for `rel` (no prefix: not for digests). */
+export function translationHashOfText(rel: string, text: string): string | null {
+  try {
+    return projectionHash(rel, JSON.parse(text));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Upgrades a byte hash that still matches the English on disk; anything else
+ * is dropped. `history` may supply the English bytes a hash was made from
+ * (git, for `translation-run.ts migrate`).
+ */
+export function upgradeFromDisk(trackerDir: string, history?: (rel: string, bytesHash: string) => Buffer | null): UpgradeEntry {
+  return (locale, rel, bytesHash) => {
+    const enPath = join(trackerDir, 'data', rel);
+    if (!existsSync(enPath) || !localeSpecKey(rel)) return null;
+    const now = readFileSync(enPath);
+    let source: Buffer | null = sha256(now) === bytesHash ? now : null;
+    if (!source && history) source = history(rel, bytesHash);
+    if (!source) return null;
+    try {
+      return projectionHash(rel, JSON.parse(source.toString('utf8')), localePrefixLength(trackerDir, locale, rel));
+    } catch {
+      return null;
+    }
+  };
+}
+
+export function readHashes(trackerDir: string, history?: (rel: string, bytesHash: string) => Buffer | null): HashesFile {
   const p = join(trackerDir, HASHES_FILE);
   if (!existsSync(p)) return emptyHashes();
   try {
-    return migrateHashes(JSON.parse(readFileSync(p, 'utf8')));
+    return migrateHashes(JSON.parse(readFileSync(p, 'utf8')), upgradeFromDisk(trackerDir, history));
   } catch {
     return emptyHashes();
   }
@@ -141,7 +228,7 @@ export function serializeHashes(file: HashesFile): string {
     for (const k of Object.keys(e.hashes).sort()) hashes[k] = e.hashes[k];
     locales[locale] = e.lastTranslated ? { lastTranslated: e.lastTranslated, hashes } : { hashes };
   }
-  return JSON.stringify({ version: 2, locales }, null, 2) + '\n';
+  return JSON.stringify({ version: HASHES_VERSION, locales }, null, 2) + '\n';
 }
 
 export function writeHashes(trackerDir: string, file: HashesFile): void {
@@ -153,10 +240,7 @@ export function sha256(content: string | Buffer): string {
 }
 
 /** `meta.json` → `meta.json`, `events/2026-01-01.json` → `events/*.json`, else undefined. */
-export function specKeyFor(rel: string): string | undefined {
-  if (/^events\/[^/]+\.json$/.test(rel)) return 'events/*.json';
-  return Object.prototype.hasOwnProperty.call(FIELD_SPECS, rel) ? rel : undefined;
-}
+export const specKeyFor = localeSpecKey;
 
 /** Every English file under `data/` that has a translation spec, relative to `data/`. */
 export function translatableSourceFiles(dataDir: string): string[] {
@@ -171,15 +255,19 @@ export function translatableSourceFiles(dataDir: string): string[] {
 }
 
 /**
- * Files whose English changed since this locale last accepted them, or whose
- * translation is missing. Other locales' hashes are never consulted.
+ * Files whose English *text* changed since this locale last accepted them, or
+ * whose translation is missing. A non-translatable change (a KPI value, a
+ * date, a tier) does not make a file pending: the recorded projection still
+ * matches, the site splices today's values in, and `resyncedLocaleText`
+ * brings the file on disk up to date. Other locales' hashes are never
+ * consulted.
  */
 export function pendingFiles(trackerDir: string, locale: string, hashes = readHashes(trackerDir)): string[] {
   const known = hashes.locales[locale]?.hashes ?? {};
   return translatableSourceFiles(join(trackerDir, 'data')).filter((rel) => {
     const trPath = join(trackerDir, `data-${locale}`, rel);
     if (!existsSync(trPath)) return true;
-    if (known[rel] !== sha256(readFileSync(join(trackerDir, 'data', rel)))) return true;
+    if (!known[rel] || known[rel] !== currentTranslationHash(trackerDir, locale, rel)) return true;
     return rel === 'digests.json' && isPartialDigests(join(trackerDir, 'data', rel), trPath);
   });
 }
@@ -484,7 +572,10 @@ export function processRun(opts: { root: string; locale: string; now: string; gi
     }
     const hashes = readHashes(trackerDir);
     const entry = (hashes.locales[locale] ??= { hashes: {} });
-    for (const rel of files) entry.hashes[rel] = sha256(readFileSync(join(trackerDir, 'data', rel)));
+    for (const rel of files) {
+      const h = currentTranslationHash(trackerDir, locale, rel);
+      if (h) entry.hashes[rel] = h;
+    }
     entry.lastTranslated = now;
     writeHashes(trackerDir, hashes);
     report.published.push({ slug, files });

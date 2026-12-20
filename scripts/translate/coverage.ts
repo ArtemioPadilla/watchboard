@@ -2,7 +2,7 @@
  * coverage.ts — how much of each priority tier a locale serves now.
  *
  * File level, because the site serves per file (#591, `src/lib/locale-data.ts`):
- * a file counts when its translation is recorded for today's English bytes.
+ * a file counts when its translation is recorded for today's English text.
  *
  *   front   — meta.json and kpis.json, counted separately; "heroes" is the
  *             number of trackers whose meta.json is current
@@ -16,7 +16,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { pendingFiles, readHashes, sha256, translatableSourceFiles } from '../lib/translation-run.js';
+import { currentTranslationHash, pendingFiles, readHashes, translatableSourceFiles } from '../lib/translation-run.js';
 import { isRecentDigest, partitionAgeDays, RECENT_EVENT_DAYS, TIER_LABELS, TIERS } from './priority.js';
 
 export interface Share {
@@ -64,7 +64,7 @@ export function coverageFromDisk(trackersDir: string, slugs: string[], locale: s
         if (recent === 0) continue;
         c.recentDigests.total++;
         const recorded = hashes.locales[locale]?.hashes[rel];
-        if (!recorded || recorded !== sha256(readFileSync(join(dir, 'data', rel)))) continue;
+        if (!recorded || recorded !== currentTranslationHash(dir, locale, rel)) continue;
         const tr = readJson(join(dir, `data-${locale}`, rel));
         if (Array.isArray(tr) && tr.length >= recent) c.recentDigests.done++;
         continue;

@@ -110,21 +110,21 @@ describe('markAll', () => {
   });
 
   it('keeps a current translation current and leaves a stale one alone', async () => {
-    const { sha256, serializeHashes } = await import('../scripts/lib/translation-run');
+    const { translationHashOfText, serializeHashes } = await import('../scripts/lib/translation-run');
     const rel = 'events/2026-12-01.json';
     const en = readFileSync(join(dir, 'demo', 'data', rel), 'utf8');
     for (const l of ['es', 'fr']) mkdirSync(join(dir, 'demo', `data-${l}`, 'events'), { recursive: true });
     writeFileSync(join(dir, 'demo', 'data-es', rel), JSON.stringify([{ ...deadlyTier4, title: 'Matan a 20' }, quiet], null, 2));
     writeFileSync(join(dir, 'demo', 'data-fr', rel), JSON.stringify([{ ...deadlyTier4, title: 'Vingt tués' }, quiet], null, 2));
-    writeFileSync(join(dir, 'demo', 'translation-hashes.json'), serializeHashes({ version: 2, locales: {
-      es: { lastTranslated: '2026-12-01T00:00:00Z', hashes: { [rel]: sha256(en) } },
+    writeFileSync(join(dir, 'demo', 'translation-hashes.json'), serializeHashes({ version: 3, locales: {
+      es: { lastTranslated: '2026-12-01T00:00:00Z', hashes: { [rel]: translationHashOfText(rel, en)! } },
       fr: { lastTranslated: '2026-12-01T00:00:00Z', hashes: { [rel]: 'stale' } },
     } }));
     const res = markAll({ trackersDir: dir, write: true, clear: false });
     expect(res.translations).toBe(1);
     const newEn = readFileSync(join(dir, 'demo', 'data', rel), 'utf8');
     const hashes = JSON.parse(readFileSync(join(dir, 'demo', 'translation-hashes.json'), 'utf8'));
-    expect(hashes.locales.es.hashes[rel]).toBe(sha256(newEn));
+    expect(hashes.locales.es.hashes[rel]).toBe(translationHashOfText(rel, newEn));
     expect(hashes.locales.fr.hashes[rel]).toBe('stale');
     expect(JSON.parse(readFileSync(join(dir, 'demo', 'data-es', rel), 'utf8'))[0]).toMatchObject({ title: 'Matan a 20', status: 'unverified' });
     expect(JSON.parse(readFileSync(join(dir, 'demo', 'data-fr', rel), 'utf8'))[0].status).toBeUndefined();
