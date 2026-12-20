@@ -105,6 +105,42 @@ async function overflow(page: Page) {
   }, deviceWidth);
 }
 
+// Round-3 web audit: `.fade-in` starts at opacity 0 and the observer asked
+// for 8 % of the element, which a section taller than ~9,500 px can never
+// reach: on desktop the humanitarian, economic and political sections of
+// /iran-conflict/ were blank for every reader.
+test.describe('fade-in sections are revealed on desktop', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  for (const path of ['./iran-conflict/', './gaza-war/', './es/iran-conflict/']) {
+    test(`${path}: no section is left invisible after scrolling the page`, async ({ page }) => {
+      await page.addInitScript(TOUR_DONE);
+      await page.goto(path);
+      const total = await page.locator('.fade-in').count();
+      expect(total, 'the page has fade-in sections to check').toBeGreaterThan(0);
+      // Stop at each section, as a reader does, and wait for it to show. (A
+      // scripted sweep through the page is no test: on a loaded runner the
+      // browser paints few frames during it, and the observer only looks at
+      // paint time.)
+      const hidden: string[] = [];
+      for (let i = 0; i < total; i++) {
+        const el = page.locator('.fade-in').nth(i);
+        // display:none subtrees (the other viewport's layout) are not what a reader sees.
+        if (!(await el.evaluate((n) => (n as HTMLElement).offsetParent !== null))) continue;
+        await el.evaluate((n) => n.scrollIntoView({ block: 'start' }));
+        const shown = await expect.poll(
+          () => el.evaluate((n) => n.classList.contains('visible')),
+          { timeout: 5_000 },
+        ).toBe(true).then(() => true, () => false);
+        if (!shown) {
+          hidden.push(await el.evaluate((n) => `${n.id || n.className} (${Math.round(n.getBoundingClientRect().height)} px tall)`));
+        }
+      }
+      expect(hidden).toEqual([]);
+    });
+  }
+});
+
 test.describe('no horizontal overflow at 412 px (Pixel 7)', () => {
   test.use(PIXEL_7);
   for (const path of NARROW_PAGES) {
