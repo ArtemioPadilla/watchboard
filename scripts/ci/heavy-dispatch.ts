@@ -44,6 +44,8 @@ import {
   loadHeavyState,
   loadPending,
   splitPending,
+  loadHeavyDecidedUrls,
+  heavyDecisionsPath,
 } from '../hourly-types.js';
 import { HIGH_THRESHOLD } from '../../src/lib/keyword-match.js';
 
@@ -226,6 +228,7 @@ export interface CliDeps {
   pendingPath?: string;
   heavyStatePath?: string;
   legacyStatePath?: string;
+  decisionsPath?: string;
 }
 
 const readState = (deps: CliDeps, now: Date) =>
@@ -256,7 +259,7 @@ export async function runDispatch(deps: CliDeps): Promise<number> {
 
   const heavy = readState(deps, now);
   const queue = loadPending(deps.pendingPath ?? PATHS.pendingCandidates);
-  const { waiting } = splitPending(queue.entries, new Set(heavy.seen.map((s) => s.url)), now);
+  const { waiting } = splitPending(queue.entries, loadHeavyDecidedUrls(deps.decisionsPath ?? heavyDecisionsPath()), now);
   if (waiting.length === 0) {
     deps.log('[heavy-dispatch] nothing waiting for triage; no dispatch');
     return 0;

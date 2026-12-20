@@ -474,10 +474,12 @@ describe('guardHeavyRun', () => {
 
 // ── The CLI against files and a fake GitHub ─────────────────────────────
 
-function fixture(opts: { pending: Array<{ url: string; score: number }>; heavy?: { lastHeavyScan?: string; seen?: Array<{ url: string; ts: string }> } }) {
+function fixture(opts: { pending: Array<{ url: string; score: number }>; heavy?: { lastHeavyScan?: string; seen?: Array<{ url: string; ts: string }> }; decided?: string[] }) {
   const dir = mkdtempSync(join(tmpdir(), 'heavy-dispatch-'));
   const pendingPath = join(dir, 'pending-candidates.json');
   const heavyStatePath = join(dir, 'heavy-state.json');
+  const decisionsPath = join(dir, 'heavy-triage.json');
+  writeFileSync(decisionsPath, JSON.stringify({ entries: (opts.decided ?? []).map((url) => ({ timestamp: ago(90), candidate: { url }, decision: 'discard', scanType: 'heavy' })) }));
   writeFileSync(pendingPath, JSON.stringify({
     version: 1,
     entries: opts.pending.map((p) => ({
@@ -507,6 +509,7 @@ function fixture(opts: { pending: Array<{ url: string; score: number }>; heavy?:
         append: (file, text) => { outputs[file] = (outputs[file] ?? '') + text; },
         pendingPath,
         heavyStatePath,
+        decisionsPath,
         legacyStatePath: join(dir, 'state.json'),
       };
     },
@@ -527,10 +530,16 @@ describe('runDispatch', () => {
     expect(f.calls[1].body).toEqual({ ref: 'main', inputs: { reason: 'high' } });
   });
 
-  it('ignores queue entries the heavy scan already triaged', async () => {
-    const f = fixture({ pending: [{ url: 'https://a', score: 0.9 }], heavy: { lastHeavyScan: ago(120), seen: [{ url: 'https://a', ts: ago(100) }] } });
+  it('ignores queue entries a heavy triage already decided', async () => {
+    const f = fixture({ pending: [{ url: 'https://a', score: 0.9 }], heavy: { lastHeavyScan: ago(120), seen: [{ url: 'https://a', ts: ago(100) }] }, decided: ['https://a'] });
     expect(await runDispatch(f.deps(() => runsResponse([])))).toBe(0);
     expect(f.calls).toEqual([]);
+  });
+
+  it('still dispatches for an entry the heavy scan marked seen but never decided (round-3 N4)', async () => {
+    const f = fixture({ pending: [{ url: 'https://a', score: 0.9 }], heavy: { lastHeavyScan: ago(120), seen: [{ url: 'https://a', ts: ago(100) }] } });
+    expect(await runDispatch(f.deps(() => runsResponse([])))).toBe(0);
+    expect(f.calls.map((c) => c.method)).toEqual(['GET', 'POST']);
   });
 
   it('does not call the API at all when nothing waits', async () => {

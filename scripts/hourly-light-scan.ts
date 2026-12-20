@@ -20,9 +20,9 @@
  * is queued without alerting. Each recorded alert is copied to Bluesky after
  * Telegram (P-10), under a pre-chosen rkey, with the tracker as a link card.
  *
- * This scan is the only writer of the queue. The heavy scan records the URLs
- * it triaged in public/_hourly/heavy-state.json, and the next light run drops
- * those entries from the queue (`splitPending`).
+ * This scan is the only writer of the queue. The heavy scan records a
+ * decision per triaged URL in public/_hourly/heavy-triage.json, and the next
+ * light run drops those entries from the queue (`splitPending`).
  *
  * No LLM call — by design, this path is keyword-only.
  */
@@ -40,11 +40,14 @@ import {
   PATHS,
   loadState,
   saveState,
-  loadHeavyState,
   loadPending,
   savePending,
   splitPending,
+  loadHeavyDecidedUrls,
+  heavyDecisionsPath,
   PENDING_MAX_AGE_HOURS,
+  STRONG_PENDING_SCORE,
+  STRONG_PENDING_ALERT_HOURS,
   normalizeCandidate,
   feedSummary,
   parsePublishedAt,
@@ -971,15 +974,24 @@ async function main() {
 
   const pending = loadPending(PATHS.pendingCandidates);
 
-  // Drop what the heavy scan has consumed (its URL is in the heavy scan's own
-  // `seen`) and what waited too long for a heavy run.
-  const heavy = loadHeavyState(PATHS.heavyState, PATHS.state);
-  const split = splitPending(pending.entries, new Set(heavy.seen.map((s) => s.url)));
+  // Drop what a heavy triage decided (heavy-triage.json) and what scored under
+  // STRONG_PENDING_SCORE and waited too long. A strong entry stays until a
+  // heavy triage decides it; one waiting more than STRONG_PENDING_ALERT_HOURS
+  // is named here and alerted by the self-heal watchdog (heavy-queue).
+  const split = splitPending(pending.entries, loadHeavyDecidedUrls(heavyDecisionsPath(PATHS.triageLog)));
   pending.entries = split.waiting;
   console.log(
     `[light-scan] pending queue: ${split.waiting.length} waiting, removed ${split.consumed.length} ` +
-      `triaged by the heavy scan and ${split.expired.length} older than ${PENDING_MAX_AGE_HOURS} h`,
+      `triaged by the heavy scan and ${split.expired.length} scored under ${STRONG_PENDING_SCORE} ` +
+      `older than ${PENDING_MAX_AGE_HOURS} h`,
   );
+  if (split.overdue.length > 0) {
+    console.log(
+      `::warning::light-scan: ${split.overdue.length} candidate(s) scored >= ${STRONG_PENDING_SCORE} waiting more than ` +
+        `${STRONG_PENDING_ALERT_HOURS} h for a heavy triage: ` +
+        split.overdue.slice(0, 5).map((e) => `${e.candidate.matchedTracker ?? '?'} (${e.recordedAt})`).join(', '),
+    );
+  }
 
   // Build a Set of URLs already in the queue to prevent duplicate entries.
   const pendingUrls = new Set(pending.entries.map((e) => e.candidate.url));

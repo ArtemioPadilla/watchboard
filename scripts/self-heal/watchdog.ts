@@ -103,6 +103,12 @@ export const RERUN_MAX_AGE_H = 6;
 export const DEPLOY_GRACE_MIN = 180;
 /** A ≥ 0.85 candidate the heavy scan has not triaged after this many hours. */
 export const HEAVY_QUEUE_MAX_AGE_H = 6;
+/**
+ * …and younger than this. The light scan keeps a ≥ 0.85 candidate queued
+ * until a heavy triage decides it (hourly-types.ts splitPending), so one can
+ * wait longer than a day; the triage log the check reads keeps two weeks.
+ */
+export const HEAVY_QUEUE_LOOKBACK_H = 72;
 export const HIGH_SCORE = 0.85;
 /** The daily digest goes out at the first tick of the UTC day at or after this hour. */
 export const DIGEST_HOUR_UTC = 7;
@@ -341,7 +347,7 @@ export function evaluateOutputs(i: WatchInputs): OutputCheck[] {
   const lag = deploys ? evaluateDeployLag(i.lastDataCommitAt, lastDeploy?.createdAt ?? null, now) : { status: 'unknown' as const, detail: 'deploy runs not readable' };
   out.push({ id: 'deploy-lag', ...lag, producer: 'deploy.yml', remedy: 'dispatch' });
 
-  // heavy-queue: a ≥ 0.85 candidate the light scan queued 6-24 h ago that no heavy triage has seen.
+  // heavy-queue: a ≥ 0.85 candidate the light scan queued 6-72 h ago that no heavy triage has decided.
   if (!i.triage) {
     out.push({ id: 'heavy-queue', status: 'unknown', detail: 'triage log not readable', producer: 'hourly-scan.yml', remedy: 'alert' });
   } else {
@@ -350,7 +356,7 @@ export function evaluateOutputs(i: WatchInputs): OutputCheck[] {
     const waiting = i.triage.filter((e) => {
       if (e.scan !== 'light' || e.decision === 'discard' || e.confidence < HIGH_SCORE) return false;
       const age = hoursBetween(e.at, now);
-      if (age < HEAVY_QUEUE_MAX_AGE_H || age > 24) return false;
+      if (age < HEAVY_QUEUE_MAX_AGE_H || age > HEAVY_QUEUE_LOOKBACK_H) return false;
       return !((triaged.get(e.url) ?? 0) >= t(e.at));
     });
     const oldest = waiting.map((e) => hoursBetween(e.at, now)).sort((a, b) => b - a)[0];

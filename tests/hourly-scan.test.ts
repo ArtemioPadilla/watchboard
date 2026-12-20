@@ -103,6 +103,34 @@ describe('hourly-scan', () => {
       expect(out.candidates.map((c) => c.url)).toEqual(['https://x', 'https://y']);
       expect(out.expired).toBe(2);
     });
+
+    it('orders the batch by score, then by the longest wait', async () => {
+      const { selectPending } = await import('../scripts/hourly-scan.js');
+      const e = (url: string, score: number, recordedAt: string) => ({ candidate: mkCandidate(url, 't', recordedAt), score, recordedAt });
+      const out = selectPending(
+        [
+          e('https://low-old', 0.3, '2026-12-08T02:00:00Z'),
+          e('https://strong-new', 0.95, '2026-12-08T11:30:00Z'),
+          e('https://mid', 0.6, '2026-12-08T10:00:00Z'),
+          e('https://strong-old', 0.95, '2026-12-08T09:00:00Z'),
+        ],
+        new Set(),
+        now,
+      );
+      expect(out.candidates.map((c) => c.url)).toEqual(['https://strong-old', 'https://strong-new', 'https://mid', 'https://low-old']);
+    });
+
+    it('keeps a strong candidate past PENDING_MAX_AGE_HOURS until a decision is recorded, and flags it overdue', async () => {
+      const { selectPending } = await import('../scripts/hourly-scan.js');
+      const e = (url: string, score: number, recordedAt: string) => ({ candidate: mkCandidate(url, 't', recordedAt), score, recordedAt });
+      const queue = [e('https://strong-3d', 0.9, '2026-12-05T12:00:00Z'), e('https://weak-3d', 0.5, '2026-12-05T12:00:00Z')];
+      const out = selectPending(queue, new Set(), now);
+      expect(out.candidates.map((c) => c.url)).toEqual(['https://strong-3d']);
+      expect(out.expired).toBe(1);
+      expect(out.overdue.map((x) => x.candidate.url)).toEqual(['https://strong-3d']);
+      // Decided (a trailing slash or fragment does not hide the match).
+      expect(selectPending(queue, new Set(['https://strong-3d']), now).candidates).toEqual([]);
+    });
   });
 
   describe('parseRssFeed', () => {
@@ -260,6 +288,7 @@ describe('hourly-scan', () => {
       const heavyStatePath = join(dir, 'heavy-state.json');
       const legacyStatePath = join(dir, 'state.json');
       const pendingPath = join(dir, 'pending-candidates.json');
+      const decisionsPath = join(dir, 'heavy-triage.json');
       if (heavy) writeFileSync(heavyStatePath, JSON.stringify(heavy));
       writeFileSync(legacyStatePath, JSON.stringify(light));
       if (pending) writeFileSync(pendingPath, JSON.stringify(pending));
@@ -267,9 +296,19 @@ describe('hourly-scan', () => {
         heavyStatePath,
         legacyStatePath,
         pendingPath,
+        decisionsPath,
         candidatesPath: join(dir, 'candidates.json'),
         pollRealtime: async () => [] as Candidate[],
       };
+    }
+
+    /** What record-heavy-triage.ts writes after a triage: one heavy decision per candidate. */
+    function recordDecisions(decisionsPath: string, triaged: Candidate[], at: Date) {
+      const prev = existsSync(decisionsPath) ? JSON.parse(readFileSync(decisionsPath, 'utf8')).entries : [];
+      const entries = triaged.map((candidate) => ({
+        timestamp: at.toISOString(), candidate, decision: 'discard', reason: 'test', confidence: 0, model: null, scanType: 'heavy',
+      }));
+      writeFileSync(decisionsPath, JSON.stringify({ entries: [...prev, ...entries] }));
     }
 
     // P-01 + P-03: the heavy scan rebuilt the shared state.json, erasing the
@@ -370,27 +409,29 @@ describe('hourly-scan', () => {
         const { triage, promoted } = await runHeavyScan({ ...paths, now });
 
         expect(promoted).toBe(2);
+        // Queued first, highest score first (0.9 before 0.4).
         expect(triage.slice(0, 2).map((c) => c.url)).toEqual([
-          'https://example.test/p03-queued',
           'https://example.test/p03-only-queued',
+          'https://example.test/p03-queued',
         ]);
         // The light scan's seen no longer hides anything from the heavy scan.
         expect(triage.map((c) => c.url)).toContain('https://example.test/p03-light-seen');
         expect(triage.filter((c) => c.url === 'https://example.test/p03-queued')).toHaveLength(1);
         expect(log.mock.calls.map((c) => String(c[0]))).toContain('[hourly-scan] promoted 2 pending candidate(s) to triage');
 
-        // The queue file has one writer, the light scan; the heavy scan
-        // records consumption in its own state...
+        // The queue file has one writer, the light scan. Marking the batch
+        // seen is not a decision: until the triage records one, the queue
+        // entries stay (round-3 audit N4: a run marked 15 seen, triaged none).
         expect(readFileSync(paths.pendingPath, 'utf8')).toBe(queueBefore);
-        const heavy = JSON.parse(readFileSync(paths.heavyStatePath, 'utf8'));
-        const triagedUrls = new Set<string>(heavy.seen.map((e: { url: string }) => e.url));
-        // ...which is what the next light run uses to empty the queue.
-        const { splitPending } = await import('../scripts/hourly-types.js');
-        const next = splitPending(queue.entries, triagedUrls, now);
+        const { splitPending, loadHeavyDecidedUrls } = await import('../scripts/hourly-types.js');
+        expect(splitPending(queue.entries, loadHeavyDecidedUrls(paths.decisionsPath), now).waiting).toHaveLength(2);
+        // Once record-heavy-triage.ts wrote the decisions, the next light run empties the queue...
+        recordDecisions(paths.decisionsPath, triage, now);
+        const next = splitPending(queue.entries, loadHeavyDecidedUrls(paths.decisionsPath), now);
         expect(next.waiting).toEqual([]);
         expect(next.consumed).toHaveLength(2);
 
-        // A second heavy run does not triage the queue again.
+        // ...and a second heavy run does not triage the queue again.
         const again = await runHeavyScan({ ...paths, now: new Date(now.getTime() + 60_000) });
         expect(again.promoted).toBe(0);
         expect(again.triage.map((c) => c.url)).not.toContain('https://example.test/p03-only-queued');
@@ -420,6 +461,7 @@ describe('hourly-scan', () => {
 
         const first = await runHeavyScan({ ...paths, now });
         expect(first.promoted).toBe(MAX_TRIAGE_CANDIDATES);
+        recordDecisions(paths.decisionsPath, first.triage, now);
         const second = await runHeavyScan({ ...paths, now: new Date(now.getTime() + 60_000) });
         expect(second.promoted).toBe(5);
         expect(new Set([...first.triage, ...second.triage].map((c) => c.url)).size).toBe(n);

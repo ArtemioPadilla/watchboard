@@ -419,13 +419,56 @@ export function saveHeavyState(state: HeavyState, path: string = PATHS.heavyStat
 // --- Pending candidates (light → heavy hand-off) ---
 
 /**
- * How long a queued candidate waits for a heavy run before it is dropped.
- * Must stay <= PRUNE_HOURS: a candidate the heavy scan has triaged is skipped
- * because its URL is in the heavy `seen`, and that entry (stamped at triage
- * time, after the candidate was queued) has to outlive the queue entry, or
- * the candidate would be triaged twice.
+ * How long a queued candidate scored under STRONG_PENDING_SCORE waits for a
+ * heavy triage before it is dropped. A candidate at or above it never expires:
+ * it leaves the queue only when a heavy triage recorded a decision for it.
  */
 export const PENDING_MAX_AGE_HOURS = PRUNE_HOURS;
+
+/**
+ * Queue entries scored at least this (the light scan's HIGH_THRESHOLD, which
+ * a test keeps equal) wait until a heavy triage decides them, however long
+ * that takes. Until 2026-12-20 every entry expired after PENDING_MAX_AGE_HOURS
+ * and every URL in the heavy `seen` counted as triaged: 13 of the 84 strong
+ * candidates of 13–20 Dec never got a decision (three days of failed heavy
+ * runs, then a run that marked 15 seen and triaged none, #680).
+ */
+export const STRONG_PENDING_SCORE = 0.85;
+
+/** A strong entry waiting longer than this is overdue: the light scan warns, the watchdog alerts. */
+export const STRONG_PENDING_ALERT_HOURS = 6;
+
+/** URL key shared by the queue and heavy-triage.json: no fragment, no trailing slash. */
+export function urlKey(url: string): string {
+  return url.trim().replace(/#.*$/, '').replace(/\/+$/, '');
+}
+
+/** public/_hourly/heavy-triage.json: the heavy scan's recorded decisions (src/lib/triage-log.ts). */
+export function heavyDecisionsPath(triageLogPath: string = PATHS.triageLog): string {
+  return join(dirname(triageLogPath), 'heavy-triage.json');
+}
+
+/**
+ * The URLs (by urlKey) a heavy triage recorded a decision for: what the
+ * Claude triage decided (record-heavy-triage.ts) and what the decision-model
+ * prefilter dropped. A missing or unreadable file is an empty set, so nothing
+ * leaves the queue on a guess.
+ */
+export function loadHeavyDecidedUrls(path: string = heavyDecisionsPath()): Set<string> {
+  const out = new Set<string>();
+  if (!existsSync(path)) return out;
+  try {
+    const raw = JSON.parse(readFileSync(path, 'utf8')) as { entries?: unknown } | unknown[];
+    const entries = Array.isArray(raw) ? raw : Array.isArray((raw as { entries?: unknown }).entries) ? (raw as { entries: unknown[] }).entries : [];
+    for (const e of entries as Array<{ scanType?: string; candidate?: { url?: unknown } }>) {
+      const url = e?.candidate?.url;
+      if (e?.scanType === 'heavy' && typeof url === 'string' && url) out.add(urlKey(url));
+    }
+  } catch {
+    /* unreadable: no decision is known */
+  }
+  return out;
+}
 
 export function loadPending(path: string = PATHS.pendingCandidates): PendingCandidates {
   if (!existsSync(path)) return { version: 1, entries: [] };
@@ -443,34 +486,57 @@ export function savePending(p: PendingCandidates, path: string = PATHS.pendingCa
   writeFileSync(path, JSON.stringify(p, null, 2) + '\n', 'utf8');
 }
 
+const isStrong = (e: PendingCandidate) => typeof e.score === 'number' && e.score >= STRONG_PENDING_SCORE;
+
 /**
- * Split the queue into what still waits for triage, what the heavy scan has
- * already triaged (URL in `triagedUrls`, the heavy `seen`), and what waited
- * longer than PENDING_MAX_AGE_HOURS. Malformed entries count as expired.
+ * Triage order of the queue: highest score first, then the one that waited
+ * longest. Pure; returns a new array.
+ */
+export function orderPending(entries: readonly PendingCandidate[]): PendingCandidate[] {
+  return [...entries].sort(
+    (a, b) => (b.score ?? 0) - (a.score ?? 0) || (a.recordedAt || '').localeCompare(b.recordedAt || ''),
+  );
+}
+
+/**
+ * Split the queue into what still waits for triage, what a heavy triage has
+ * decided (its URL key in `decidedUrls`, from heavy-triage.json), and what
+ * expired: an entry under STRONG_PENDING_SCORE older than
+ * PENDING_MAX_AGE_HOURS, or a malformed one. A strong entry never expires.
+ * `overdue` lists the strong entries still waiting after
+ * STRONG_PENDING_ALERT_HOURS (they are also in `waiting`).
+ *
+ * The heavy `seen` is not a decision: a run marks its batch seen when it
+ * polls, before the triage runs, and on 2026-12-19 21:46 a run marked 15
+ * queued candidates seen, triaged none, and the next light run dropped them
+ * all (round-3 audit N4).
  *
  * Only the light scan rewrites the queue file. The heavy scan consumes it by
- * recording the URLs it triaged in its own state, and the next light run
+ * recording its decisions in heavy-triage.json, and the next light run
  * removes those entries through this function. A heavy run that emptied the
- * file itself would race the light scan's commits of the same file: every
- * light run that landed during the heavy run (~10 min) would turn the heavy
- * scan's push into a rebase conflict.
+ * file itself would race the light scan's commits of the same file.
  */
 export function splitPending(
   entries: PendingCandidate[],
-  triagedUrls: ReadonlySet<string>,
+  decidedUrls: ReadonlySet<string>,
   now: Date = new Date(),
-): { waiting: PendingCandidate[]; consumed: PendingCandidate[]; expired: PendingCandidate[] } {
+): { waiting: PendingCandidate[]; consumed: PendingCandidate[]; expired: PendingCandidate[]; overdue: PendingCandidate[] } {
   const cutoff = new Date(now.getTime() - PENDING_MAX_AGE_HOURS * 3600_000).toISOString();
+  const alertCutoff = new Date(now.getTime() - STRONG_PENDING_ALERT_HOURS * 3600_000).toISOString();
   const waiting: PendingCandidate[] = [];
   const consumed: PendingCandidate[] = [];
   const expired: PendingCandidate[] = [];
+  const overdue: PendingCandidate[] = [];
   for (const e of entries) {
     if (!e?.candidate?.url || typeof e.recordedAt !== 'string') expired.push(e);
-    else if (triagedUrls.has(e.candidate.url)) consumed.push(e);
-    else if (e.recordedAt < cutoff) expired.push(e);
-    else waiting.push(e);
+    else if (decidedUrls.has(urlKey(e.candidate.url))) consumed.push(e);
+    else if (!isStrong(e) && e.recordedAt < cutoff) expired.push(e);
+    else {
+      waiting.push(e);
+      if (isStrong(e) && e.recordedAt < alertCutoff) overdue.push(e);
+    }
   }
-  return { waiting, consumed, expired };
+  return { waiting, consumed, expired, overdue };
 }
 
 // --- Manifest I/O ---
