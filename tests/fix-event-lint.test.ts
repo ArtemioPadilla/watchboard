@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, existsSync, readdirSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, existsSync, readdirSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -9,9 +9,9 @@ import {
   planDigests,
   planEventFile,
   repeatedQuietDigests,
-  strayEventFiles,
 } from '../scripts/fix-event-lint';
-import { strayEventFileIssues } from '../scripts/validate-tracker-data';
+import { strayDataFileIssues } from '../scripts/validate-tracker-data';
+import { strayDataFiles } from '../scripts/lib/stray-data-files';
 
 const ctx = { tracker: 't', file: 'events/2026-12-06.json', partition: '2026-12-06' };
 
@@ -108,7 +108,7 @@ describe('stray files in data/events', () => {
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
   it('the validator reports a non-.json file and allows .gitkeep', () => {
-    const issues = strayEventFileIssues('demo', join(dir, 'demo', 'data'));
+    const issues = strayDataFileIssues('demo', join(dir, 'demo'));
     expect(issues).toHaveLength(1);
     expect(issues[0]).toMatchObject({ kind: 'stray', tracker: 'demo' });
     expect(issues[0].file).toContain('2026-12-14.json.new');
@@ -116,14 +116,53 @@ describe('stray files in data/events', () => {
 
   it('the fixer deletes it (and fixes the year); a dry run writes nothing', () => {
     const evDir = join(dir, 'demo', 'data', 'events');
-    expect(strayEventFiles(evDir)).toEqual(['2026-12-14.json.new']);
+    expect(strayDataFiles(join(dir, 'demo'))).toEqual(['data/events/2026-12-14.json.new']);
     const dry = fixAll({ trackersDir: dir, write: false });
     expect(dry.fixes.map((f) => f.kind).sort()).toEqual(['stray', 'year']);
     expect(existsSync(join(evDir, '2026-12-14.json.new'))).toBe(true);
     fixAll({ trackersDir: dir, write: true });
     expect(readdirSync(evDir).sort()).toEqual(['.gitkeep', '2026-12-14.json']);
     expect(JSON.parse(readFileSync(join(evDir, '2026-12-14.json'), 'utf8'))[0].year).toBe('Dec 14, 2026');
-    expect(strayEventFileIssues('demo', join(dir, 'demo', 'data'))).toEqual([]);
+    expect(strayDataFileIssues('demo', join(dir, 'demo'))).toEqual([]);
     expect(fixAll({ trackersDir: dir, write: true }).fixes).toEqual([]);
+  });
+
+  // Security audit round 3 (N12): three _update_*.py an agent wrote next to
+  // myanmar-civil-war's data stayed committed for three months, because the
+  // rule looked at data/events/ only.
+  it('covers every data directory of the tracker: data/, its sub-directories and the locale copies', () => {
+    const t = join(dir, 'demo');
+    mkdirSync(join(t, 'data-es', 'events'), { recursive: true });
+    mkdirSync(join(t, 'notes'), { recursive: true });
+    writeFileSync(join(t, 'data', '_update_map.py'), 'import json\n');
+    writeFileSync(join(t, 'data', 'kpis.json'), '[]');
+    writeFileSync(join(t, 'data-es', 'run.sh'), '#!/bin/sh\n');
+    writeFileSync(join(t, 'data-es', 'events', 'x.html'), '<p>');
+    writeFileSync(join(t, 'data-es', 'events', '2026-12-14.json'), '[]');
+    writeFileSync(join(t, 'tracker.json'), '{}');
+    writeFileSync(join(t, 'notes', 'readme.md'), 'outside the data directories'); // not this rule's business
+    symlinkSync(join(t, 'tracker.json'), join(t, 'data', 'link.json'));
+    const want = ['data-es/events/x.html', 'data-es/run.sh', 'data/_update_map.py', 'data/events/2026-12-14.json.new', 'data/link.json'];
+    expect(strayDataFiles(t)).toEqual(want);
+    expect(strayDataFileIssues('demo', t).map((i) => i.file.replace(/\\/g, '/').split('/demo/')[1])).toEqual(want);
+
+    const dry = fixAll({ trackersDir: dir, write: false });
+    expect(dry.fixes.filter((f) => f.kind === 'stray').map((f) => f.file)).toEqual(want);
+    expect(strayDataFiles(t)).toEqual(want);
+
+    fixAll({ trackersDir: dir, write: true });
+    expect(strayDataFiles(t)).toEqual([]);
+    // The link went, not the file it pointed at; data and the rest are untouched.
+    expect(existsSync(join(t, 'tracker.json'))).toBe(true);
+    expect(existsSync(join(t, 'data', 'kpis.json'))).toBe(true);
+    expect(existsSync(join(t, 'data-es', 'events', '2026-12-14.json'))).toBe(true);
+    expect(existsSync(join(t, 'notes', 'readme.md'))).toBe(true);
+    expect(existsSync(join(t, 'data', 'events', '.gitkeep'))).toBe(true);
+  });
+
+  it('the corpus has none (the three Python leftovers are gone)', () => {
+    const root = join(__dirname, '..', 'trackers');
+    const found = readdirSync(root).flatMap((slug) => strayDataFiles(join(root, slug)).map((f) => `${slug}/${f}`));
+    expect(found).toEqual([]);
   });
 });
