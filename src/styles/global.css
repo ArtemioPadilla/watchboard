@@ -2673,13 +2673,17 @@ body::before {
 }
 
 /* ─── ANIMATIONS ─── */
-.fade-in {
+/* Hidden only once the script that reveals them is running (it sets
+   html.reveal-ready, BaseLayout.astro). Without JavaScript, or if that module
+   fails to load, the sections simply show: a reveal animation must never be
+   what decides whether a reader gets the content. */
+.reveal-ready .fade-in {
   opacity: 0;
   transform: translateY(16px);
   transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.fade-in.visible {
+.reveal-ready .fade-in.visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -3418,7 +3422,7 @@ body::before {
     scroll-behavior: auto !important;
   }
 
-  .fade-in {
+  .reveal-ready .fade-in {
     opacity: 1;
     transform: none;
   }

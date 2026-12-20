@@ -139,6 +139,22 @@ test.describe('fade-in sections are revealed on desktop', () => {
       expect(hidden).toEqual([]);
     });
   }
+
+  // The animation must not decide whether the content is readable: with no
+  // JavaScript (or a reveal script that failed to load) nothing may stay at
+  // opacity 0.
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+
+    test('every section is visible as rendered', async ({ page }) => {
+      await page.goto('./iran-conflict/');
+      const opacities = await page.locator('.fade-in').evaluateAll((els) => els
+        .filter((n) => (n as HTMLElement).offsetParent !== null)
+        .map((n) => `${n.id || n.className}:${getComputedStyle(n).opacity}`));
+      expect(opacities.length).toBeGreaterThan(0);
+      expect(opacities.filter((o) => !o.endsWith(':1'))).toEqual([]);
+    });
+  });
 });
 
 test.describe('no horizontal overflow at 412 px (Pixel 7)', () => {
