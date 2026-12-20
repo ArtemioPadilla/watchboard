@@ -49,14 +49,15 @@ export function iconTypeForCategory(cat: string, family: CategoryFamily): IconTy
 }
 
 import type { CategoryFamily } from '../../../lib/map-style';
+import { tierOutline } from '../../../lib/map-style';
 
 const iconCache = new Map<string, HTMLCanvasElement>();
 
 /** Get a cached Canvas element for the given icon type and color.
  *  CesiumJS accepts Canvas elements directly as billboard images,
  *  bypassing the Image loading pipeline that causes per-frame errors with data URIs. */
-export function getIconDataUri(type: IconType, color?: string): HTMLCanvasElement | string {
-  const key = `${type}:${color || 'default'}`;
+export function getIconDataUri(type: IconType, color?: string, tier?: number): HTMLCanvasElement | string {
+  const key = `${type}:${color || 'default'}:${tier ?? '-'}`;
   const cached = iconCache.get(key);
   if (cached) return cached;
 
@@ -64,6 +65,7 @@ export function getIconDataUri(type: IconType, color?: string): HTMLCanvasElemen
   if (typeof document !== 'undefined') {
     const canvas = renderSvgToCanvas(generateSvg(type, color), 64);
     if (canvas) {
+      if (tier !== undefined) drawTierOutline(canvas, tier);
       iconCache.set(key, canvas);
       return canvas;
     }
@@ -72,6 +74,28 @@ export function getIconDataUri(type: IconType, color?: string): HTMLCanvasElemen
   // SSR fallback — return data URI (won't be used by CesiumJS in practice)
   const svg = generateSvg(type, color);
   return 'data:image/svg+xml;base64,' + btoa(svg);
+}
+
+/**
+ * The source tier as a ring around the icon, the same rule as the 2D map
+ * (map-style.ts tierOutline): tier 1 a light ring, tier 4 a dashed grey one,
+ * tiers 2–3 nothing beyond the icon's own stroke.
+ */
+function drawTierOutline(canvas: HTMLCanvasElement, tier: number): void {
+  const outline = tierOutline(tier);
+  if (!outline.ring) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const size = canvas.width;
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.strokeStyle = outline.ring;
+  ctx.lineWidth = outline.weight * (size / 32);
+  if (outline.dashArray) ctx.setLineDash(outline.dashArray.split(',').map(n => Number(n) * (size / 32)));
+  ctx.beginPath();
+  ctx.arc(size / 2, size / 2, size / 2 - ctx.lineWidth, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
 }
 
 /** Render SVG string to a Canvas element synchronously.

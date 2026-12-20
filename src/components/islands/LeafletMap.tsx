@@ -14,6 +14,8 @@ import type { FlightData } from './useMapFlights';
 /** Visible extent reported alongside the centre (feeds the flights bbox). */
 export interface ViewBounds { latMin: number; latMax: number; lonMin: number; lonMax: number }
 import MapArcAnimator from './MapArcAnimator';
+import { buildCategoryIndex, lineDashFor, tierOutline, type CategoryFamily } from '../../lib/map-style';
+import { profileFeatures, type ProfileFeatures } from '../../lib/map-profile';
 import MapFactCards from './MapFactCards';
 import type { FlatEvent } from '../../lib/timeline-utils';
 import { t } from '../../i18n/translations';
@@ -57,6 +59,8 @@ interface Props {
   selectionLabel?: string;
   /** Moves the camera there; a new `key` moves it again. */
   focus?: { lat: number; lon: number; key: number } | null;
+  /** Map profile (map-profile.ts): arcs, dashes, pulses, base glyphs, projectiles. Neutral when absent. */
+  features?: ProfileFeatures;
 }
 
 /** Opacity factor of what is not selected while something is. */
@@ -83,14 +87,12 @@ function showPermanentLabel(pt: MapPoint): boolean {
 //  Line rendering helpers (OSINT-aware)
 // ────────────────────────────────────────────
 
-/** Determine line weight -- uses weapon type if available */
-function resolveLineWeight(line: MapLine): number {
+/** Line weight: the weapon's when the data names one, else by category family. */
+function resolveLineWeight(line: MapLine, family: CategoryFamily): number {
   if (line.weaponType) {
     return WEAPON_TYPE_WEIGHTS[line.weaponType] || 1.5;
   }
-  if (line.cat === 'strike') return 1.8;
-  if (line.cat === 'retaliation') return 1.5;
-  return 1.2;
+  return family === 'kinetic' ? 1.8 : 1.2;
 }
 
 /** Determine line opacity -- low confidence reduces opacity */
@@ -99,13 +101,15 @@ function resolveLineOpacity(line: MapLine): number {
   return 0.5;
 }
 
-/** Determine line dash pattern -- intercepted uses distinct pattern */
-function resolveLineDash(line: MapLine): string {
-  if (line.status === 'intercepted') return '3,8';
-  if (line.cat === 'strike') return '8,4';
-  if (line.cat === 'retaliation') return '4,6';
-  if (line.cat === 'front') return '2,4';
-  return '6,4';
+/**
+ * A line's path in [lat, lon]: the conflict profile bends it into an arc
+ * (vectors), every other profile draws the straight segment between its
+ * two places (audit F2: "a science tracker looks like a map of places").
+ */
+function linePath(line: MapLine, curved: boolean): [number, number][] {
+  const from: [number, number] = [line.from[1], line.from[0]];
+  const to: [number, number] = [line.to[1], line.to[0]];
+  return curved ? computeArcPositions(from, to) : [from, to];
 }
 
 /** Build a rich tooltip string for a line with OSINT data */
@@ -406,13 +410,17 @@ export default function LeafletMap({
   flights, terminatorPolygon, currentDate, isPlaying,
   events, showFactCards, mapCenter, mapBounds, initialView, onViewChange, onGroundClick, geoLayers,
   onBackgroundClick, selectedPointIds, selectedLineId, selectionLabel, focus,
+  features = profileFeatures('neutral'),
 }: Props) {
   const locale = useLocale();
   const center: LatLngExpression = mapCenter ? [mapCenter.lat, mapCenter.lon] : [29, 49];
+  const catIndex = buildCategoryIndex(categories);
 
-  const basePoints = points.filter(p => p.base);
+  // Bases get the ⬟ glyph only in the conflict profile; elsewhere a base is
+  // a plain point that keeps its permanent label (showPermanentLabel).
+  const basePoints = features.baseGlyph ? points.filter(p => p.base) : [];
   const frontPoints = points.filter(p => p.cat === 'front');
-  const regularPoints = points.filter(p => p.cat !== 'front' && !p.base);
+  const regularPoints = points.filter(p => p.cat !== 'front' && !(features.baseGlyph && p.base));
 
   // Selection (audit F1): one ring with the name, the rest at DIMMED.
   const hasSelection = !!selectedLineId || (selectedPointIds?.size ?? 0) > 0;
@@ -421,9 +429,10 @@ export default function LeafletMap({
   const selectedLine = selectedLineId ? lines.find(l => l.id === selectedLineId) : undefined;
   const selectedLineMid = useMemo(() => {
     if (!selectedLine) return undefined;
-    const arc = computeArcPositions([selectedLine.from[1], selectedLine.from[0]], [selectedLine.to[1], selectedLine.to[0]]);
-    return arc[Math.floor(arc.length / 2)] as [number, number];
-  }, [selectedLine]);
+    const path = linePath(selectedLine, features.styledLines);
+    if (path.length === 2) return [(path[0][0] + path[1][0]) / 2, (path[0][1] + path[1][1]) / 2] as [number, number];
+    return path[Math.floor(path.length / 2)] as [number, number];
+  }, [selectedLine, features.styledLines]);
 
   // Memoised: SizeWatcher's effect depends on it.
   const bounds = useMemo(() => (mapBounds
@@ -590,16 +599,15 @@ export default function LeafletMap({
             opacity: 0.3,
             dashArray: '4,4',
           }}
-          className="front-zone-pulse"
+          className={features.pulses ? 'front-zone-pulse' : undefined}
         />
       ))}
 
       {/* Connection lines -- arc vectors with OSINT enhancements */}
       {lines.map((line, i) => {
-        const from: [number, number] = [line.from[1], line.from[0]];
-        const to: [number, number] = [line.to[1], line.to[0]];
-        const positions = computeArcPositions(from, to);
+        const positions = linePath(line, features.styledLines);
         const color = lineColor(line.cat, categories);
+        const family = catIndex.resolve(line.cat).family;
         const tooltipContent = buildLineTooltip(line, locale);
 
         const isSel = line.id === selectedLineId;
@@ -610,9 +618,9 @@ export default function LeafletMap({
             bubblingMouseEvents={false}
             pathOptions={{
               color,
-              weight: resolveLineWeight(line) + (isSel ? 2 : 0),
+              weight: resolveLineWeight(line, family) + (isSel ? 2 : 0),
               opacity: isSel ? 1 : resolveLineOpacity(line) * (hasSelection ? DIMMED / 2 : 1),
-              dashArray: resolveLineDash(line),
+              dashArray: lineDashFor(family, features.styledLines, line.status),
             }}
             eventHandlers={onSelectLine ? { click: () => onSelectLine(line), add: nameMarker(line.label) } : undefined}
           >
@@ -665,7 +673,7 @@ export default function LeafletMap({
               opacity: dim(!!selectedPointIds?.has(pt.id)),
               weight: 2,
             }}
-            className="marker-pulse"
+            className={features.pulses ? 'marker-pulse' : undefined}
             eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label) }}
           >
             <Tooltip
@@ -687,6 +695,8 @@ export default function LeafletMap({
           const color = catColor(pt.cat, categories);
           const isPermanent = showPermanentLabel(pt);
           const radius = markerRadius(pt.cat, pt.tier);
+          // Tier is the outline (map-style.ts tierOutline), never a pulse.
+          const outline = tierOutline(pt.tier);
 
           return (
             <CircleMarker
@@ -695,13 +705,13 @@ export default function LeafletMap({
               radius={radius}
               bubblingMouseEvents={false}
               pathOptions={{
-                color,
+                color: outline.ring ?? color,
                 fillColor: color,
-                fillOpacity: (pt.tier === 1 ? 0.9 : 0.7) * dim(!!selectedPointIds?.has(pt.id)),
+                fillOpacity: 0.8 * outline.fill * dim(!!selectedPointIds?.has(pt.id)),
                 opacity: dim(!!selectedPointIds?.has(pt.id)),
-                weight: pt.tier === 1 ? 2 : 1,
+                weight: outline.weight,
+                dashArray: outline.dashArray,
               }}
-              className={pt.tier === 1 ? 'marker-pulse' : undefined}
               eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label) }}
             >
               <Tooltip
@@ -783,6 +793,7 @@ export default function LeafletMap({
           lines={lines}
           currentDate={currentDate}
           isPlaying={isPlaying ?? false}
+          features={features}
         />
       )}
 

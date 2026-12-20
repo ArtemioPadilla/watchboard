@@ -3276,21 +3276,12 @@ body::before {
 }
 
 /* ─── ANIMATED ARC PROJECTILE ─── */
+/* Projectile on a line with a weaponType (conflict profile); its colour is
+   the weapon's (map-style.ts WEAPON_COLORS), set inline. */
 .arc-projectile {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  box-shadow: 0 0 8px currentColor, 0 0 16px currentColor;
-}
-
-.arc-projectile-strike {
-  background: #e74c3c;
-  color: #e74c3c;
-}
-
-.arc-projectile-retaliation {
-  background: #f39c12;
-  color: #f39c12;
 }
 
 /* ─── FLIGHT MARKERS ─── */

@@ -12,8 +12,9 @@ import {
 import type { MapLine } from '../../../lib/schemas';
 import {
   arc3D,
-  lineWidth,
-  arcMaterial,
+  lineMaterialFor,
+  linePositions,
+  lineWidthFor,
   lineToCesiumColor,
   weaponPeakAlt,
   weaponColor,
@@ -25,7 +26,8 @@ import {
   weaponSvgHeadingOffset,
 } from './cesium-helpers';
 import { getIconDataUri } from './cesium-icons';
-import type { MapCategoryDef } from '../../../lib/map-style';
+import { buildCategoryIndex, type MapCategoryDef } from '../../../lib/map-style';
+import { animatesLine, profileFeatures, type ProfileFeatures } from '../../../lib/map-profile';
 
 interface MissileAnimation {
   lineId: string;
@@ -141,6 +143,8 @@ export function useMissiles(
   isPlaying: boolean,
   /** The tracker's map categories: colour of the static (non-weapon) arcs. */
   categories?: readonly MapCategoryDef[],
+  /** Map profile (map-profile.ts): only the conflict profile flies projectiles. */
+  features: ProfileFeatures = profileFeatures('neutral'),
 ): void {
   const animationsRef = useRef<MissileAnimation[]>([]);
   const staticEntitiesRef = useRef<Entity[]>([]);
@@ -180,25 +184,28 @@ export function useMissiles(
     const toAnimate: MapLine[] = [];
     const toStatic: MapLine[] = [];
 
+    // A projectile only where the data says what was fired, and only in the
+    // conflict profile (map-profile.ts animatesLine); every other line is
+    // drawn by its category family.
     for (const line of lines) {
-      if (line.cat === 'strike' || line.cat === 'retaliation') {
+      if (animatesLine(features, line)) {
         toAnimate.push(line);
       } else {
         toStatic.push(line);
       }
     }
 
-    // Render static arcs immediately (non-weapon lines)
+    const lineIndex = buildCategoryIndex(categories);
     for (const line of toStatic) {
       const offset = lateralOffsets.get(line.id) ?? 0;
-      const positions = arc3D(line.from, line.to, 60, weaponPeakAlt(line.weaponType), offset);
+      const family = lineIndex.resolve(line.cat).family;
       const entity = viewer.entities.add({
         name: line.label,
         properties: { lineId: line.id },
         polyline: {
-          positions,
-          width: lineWidth(line.cat),
-          material: arcMaterial(line.cat, lineToCesiumColor(line.cat, categories)),
+          positions: linePositions(line, features.styledLines, offset),
+          width: lineWidthFor(family),
+          material: lineMaterialFor(family, lineToCesiumColor(line.cat, categories), features.styledLines),
         },
       });
       staticEntitiesRef.current.push(entity);
@@ -391,7 +398,7 @@ export function useMissiles(
     };
     // isPlaying deliberately excluded — handled via ref to avoid entity teardown
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [viewer, currentDate, lines, categories]);
+  }, [viewer, currentDate, lines, categories, features]);
 }
 
 /**

@@ -78,6 +78,10 @@ interface Props {
   shareTrigger?: number;
   sources?: import('../shared/SourceStatusChip').SourceStatusItem[];
   scopedLayerIds?: string[];
+  /** Globe toggles the tracker's map profile offers (map-profile.ts). */
+  offeredLayers?: ReadonlySet<string>;
+  /** FLIR / NVG / CRT looks; off in the neutral and space profiles. */
+  sensorLooks?: boolean;
   extraLayers?: { id: string; label: string; count: number; on: boolean }[];
   onToggleExtraLayer?: (id: string) => void;
   persistLines: boolean;
@@ -174,7 +178,7 @@ export default function GlobeMobileSheet(props: Props) {
     events, currentDate, activeEventId,
     activeFilters, onToggleFilter, pointCounts, categories,
     visualMode, onVisualMode,
-    layers, onToggleLayer, onShareView, shareTrigger, sources, scopedLayerIds, extraLayers = [], onToggleExtraLayer,
+    layers, onToggleLayer, onShareView, shareTrigger, sources, scopedLayerIds, offeredLayers, sensorLooks = true, extraLayers = [], onToggleExtraLayer,
     persistLines, onTogglePersist,
     missionTrajectory, telemetryRef, vectorsRef, vectorToggles, onToggleVector, onTrackSpacecraft,
     detail,
@@ -367,6 +371,7 @@ export default function GlobeMobileSheet(props: Props) {
         {persistLines ? t('globe.allDays', locale) : t('globe.dayOnly', locale)}
       </button>
 
+      {sensorLooks && (<>
       <div className="mobile-sheet-section-title" style={{ marginTop: 16 }}>{t('globe.visualMode', locale)}</div>
       <div className="mobile-sheet-mode-row">
         {VISUAL_MODES.map(m => (
@@ -379,6 +384,7 @@ export default function GlobeMobileSheet(props: Props) {
           </button>
         ))}
       </div>
+      </>)}
 
       <div className="mobile-sheet-section-title" style={{ marginTop: 16 }}>{t('globe.intelLayers', locale)}</div>
       {sources && sources.length > 0 && (
@@ -398,6 +404,7 @@ export default function GlobeMobileSheet(props: Props) {
           { key: 'internetBlackout' as const, label: 'globe.internet' as const, color: '#ff6644' },
           { key: 'groundTruth' as const, label: 'globe.factCards' as const, color: '#ffaa00' },
         ]).filter(l => {
+          if (offeredLayers && !offeredLayers.has(l.key)) return false;
           const rid = ({ nfz: 'nfz', gpsJam: 'gps-jamming', internetBlackout: 'internet-blackouts' } as Record<string, string>)[l.key];
           return !rid || !scopedLayerIds || scopedLayerIds.includes(rid);
         }).map(l => (
