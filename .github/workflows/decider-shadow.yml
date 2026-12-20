@@ -78,7 +78,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: npx tsx scripts/ci/state-branch.ts pull light-scan
 
+      # A runner that serves the model ~30x slower turned two runs of 20 Dec
+      # 2026 into ten minutes of timeouts and a red run ("111 of 111 model
+      # calls failed"). On such a runner nothing is asked and nothing is
+      # recorded: lastWindowEnd stays, so the next run re-routes this window.
+      - name: Stand down on a slow runner
+        if: format('{0}', steps.decider.outputs.slow) == 'true'
+        run: |
+          echo "::warning::decision model too slow on this runner; skipping this run, the next one re-routes the same window"
+          echo "Skipped: the decision model answered a short request in more than 20 s on this runner. The window is re-routed by the next run." >> "$GITHUB_STEP_SUMMARY"
+
       - name: Shadow run
+        if: format('{0}', steps.decider.outputs.slow) != 'true'
         env:
           DECIDER_URL: ${{ steps.decider.outputs.url }}
           DECIDER_MAX_CANDIDATES: ${{ inputs.max_candidates }}

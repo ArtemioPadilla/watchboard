@@ -35,6 +35,9 @@ outputs:
   revision:
     description: The revision it serves
     value: ${{ inputs.revision }}
+  slow:
+    description: "'true' when a short request after the warm-up took longer than 20 s (a runner that serves the model far slower than usual)"
+    value: ${{ steps.serve.outputs.slow }}
 
 runs:
   using: composite
