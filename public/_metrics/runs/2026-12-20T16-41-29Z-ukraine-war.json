@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-20T16:41:29Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://www.ndtv.com/world-news/russian-strikes-kill-4-in-ukraine-kyiv-responds-with-200-drones-and-missiles-12491295#publisher=newsstand",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    }
+  ]
+}
