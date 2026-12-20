@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-20T21:40:43Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "super-el-nino-2026"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/america-latina/2026/12/20/noboa-recorrio-las-zonas-mas-golpeadas-por-el-nino-en-ecuador-que-ya-deja-75-muertos-y-mas-de-300000-afectados/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
