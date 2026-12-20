@@ -7,6 +7,7 @@ import {
   hostOf,
   isOfficialHost,
   majorOutletForName,
+  MAJOR_OUTLETS,
   renderTierTableForPrompt,
 } from './source-tiers';
 
@@ -72,8 +73,52 @@ describe('classifySource — the URL decides', () => {
     expect(isOfficialHost('reliefweb.int')).toBe(false); // republishes others' reports
   });
 
-  it('caps an unlisted domain at tier 2', () => {
-    expect(classifySource({ name: 'Premium Times', url: 'https://www.premiumtimesng.com/news/x.html' })).toMatchObject({ kind: 'unknown', bestTier: 2 });
+  it('caps an unlisted domain at tier 3 (2026-12-20 audit: unlisted sites cleared the high-impact bar alone)', () => {
+    for (const url of ['https://riotimesonline.com/x', 'https://oilprice.com/Energy/x.html', 'https://www.lineadirectaportal.com/x']) {
+      expect(classifySource({ name: 'x', url }), url).toMatchObject({ kind: 'unknown', bestTier: 3 });
+      expect(checkSourceTier({ url, tier: 2 }), url).toMatchObject({ severity: 'warning' });
+      expect(checkSourceTier({ url, tier: 3 }), url).toBeNull();
+    }
+  });
+
+  it('lists established national and regional newsrooms at tier 2', () => {
+    for (const url of [
+      'https://www.premiumtimesng.com/news/x.html',
+      'https://www.clarin.com/politica/x.html',
+      'https://www.excelsior.com.mx/nacional/x/1',
+      'https://www.philstar.com/headlines/2026/12/19/x',
+      'https://www.gmanetwork.com/news/topstories/nation/1/x',
+      'https://www.aa.com.tr/en/world/x/1',
+      'https://www.radiookapi.net/2026/12/19/actualite/x',
+      'https://english.aawsat.com/x',
+      'https://english.alarabiya.net/News/x',
+      'https://www.taipeitimes.com/News/x',
+      'https://www.tribune.com.pk/story/1/x',
+      'https://en.sedaily.com/x',
+      'https://www.animalpolitico.com/x',
+      'https://www.news24.com/x',
+    ]) {
+      expect(classifySource({ name: 'x', url }), url).toMatchObject({ kind: 'major-outlet', bestTier: 2 });
+    }
+    // Name only, no URL.
+    expect(classifySource({ name: 'Clarín' })).toMatchObject({ kind: 'major-outlet', bestTier: 2 });
+    expect(classifySource({ name: 'Anadolu Agency' })).toMatchObject({ kind: 'major-outlet', bestTier: 2 });
+  });
+
+  it('keeps advocacy and anonymous sites off the outlet list', () => {
+    for (const url of ['https://www.middleeastmonitor.com/x', 'https://imemc.org/x', 'https://riotimesonline.com/x', 'https://www.telesurtv.net/x']) {
+      expect(classifySource({ url }).kind, url).toBe('unknown');
+    }
+  });
+
+  it('puts ReliefWeb at the institutional tier, never official', () => {
+    expect(classifySource({ url: 'https://reliefweb.int/report/yemen/x' })).toMatchObject({ kind: 'institutional', bestTier: 3 });
+  });
+
+  it('every listed outlet host classifies as that outlet (no host shadowed by another rule)', () => {
+    for (const o of MAJOR_OUTLETS) {
+      for (const h of o.hosts) expect(classifySource({ url: `https://${h}/x/y` }).kind, h).toBe('major-outlet');
+    }
   });
 
   it('puts wikis and social platforms at tier 4', () => {
@@ -170,6 +215,12 @@ describe('renderTierTableForPrompt', () => {
     expect(text).toMatch(/Tier 4/);
     expect(text).toContain('news.google.com');
     for (const h of AGGREGATOR_HOSTS.filter((h) => h !== 'google.com')) expect(text).toContain(h);
+  });
+
+  it('lists the tier-2 outlets and says any other domain is tier 3', () => {
+    const text = renderTierTableForPrompt();
+    for (const o of MAJOR_OUTLETS) expect(text).toContain(o.hosts[0]);
+    expect(text).toMatch(/NOT listed above is also tier 3 at best/);
   });
 
   it('states the Bluesky outlet-account rule the checks apply', () => {

@@ -21,9 +21,14 @@
  *     (`bsky.app/profile/reuters.com/...`) is that outlet speaking — Bluesky
  *     verifies a domain handle against the domain — so it gets the domain's
  *     tier. Any other Bluesky account stays tier 4.
- *   - Known major outlets are tier 2 — never tier 1.
+ *   - Listed news outlets (MAJOR_OUTLETS: wires, international and national
+ *     newsrooms) are tier 2 — never tier 1.
  *   - Known institutional sources (think tanks, NGOs, universities) are
  *     tier 3 at best.
+ *   - Any other domain is tier 3 at best (2026-12-20, round-3 audit #6: an
+ *     unlisted host used to be tier 2, so 119 of 125 citations of unlisted
+ *     sites in 6-19 Dec, oilprice.com and anonymous local portals among
+ *     them, cleared the high-impact bar alone). Tier 2 is earned by listing.
  *
  * Consumers: `scripts/check-source-tiers.ts` (whole corpus),
  * `scripts/lint-new-events.ts` (events a run added) and the AI prompts, which
@@ -43,7 +48,7 @@ export type SourceKind =
   | 'aggregator' // republishes or links other outlets' stories
   | 'social' // user-generated platform
   | 'reference' // wiki / encyclopedia
-  | 'unknown'; // anything else: tier 2 at best
+  | 'unknown'; // anything else: tier 3 at best (tier 2 only for a listed outlet)
 
 export interface SourceClassification {
   kind: SourceKind;
@@ -160,6 +165,7 @@ export const OFFICIAL_HOSTS: readonly string[] = [
   'wmo.int', 'ipcinfo.org', 'iom.int', 'europa.eu', 'nato.int', 'au.int',
   'unmissions.org', 'ochaopt.org', 'unscear.org', 'iea.org', 'irena.org', 'iter.org',
   'eunavfor.eu', 'vatican.va', 'vaticannews.va',
+  'gdacs.org', // Global Disaster Alert and Coordination System: UN OCHA and the European Commission
   // Parliaments, courts, election and investigation bodies on generic domains
   'parliament.uk', 'government.se', 'electoralcommission.org.uk', 'senado.cl',
   'prosecutionservice.nl', 'onderzoeksraad.nl', 'auswaertiges-amt.de', 'pancanal.com',
@@ -207,10 +213,10 @@ export interface MajorOutlet {
 }
 
 /**
- * Major outlets: tier 2, never tier 1. Listed so a tier 1 label on them is a
- * certain error rather than a guess. An outlet missing from this list is
- * still capped at tier 2 by the allowlist rule; listing it only makes the
- * report sharper and lets a name without a URL be checked.
+ * News outlets: tier 2, never tier 1. Since 2026-12-20 the list is also what
+ * makes a news site tier 2 at all: a domain missing from it is tier 3 at best
+ * (`classifySource`), so an established newsroom the trackers cite belongs
+ * here. Aliases let a source name without a URL be checked.
  */
 export const MAJOR_OUTLETS: readonly MajorOutlet[] = [
   { name: 'Reuters', hosts: ['reuters.com'], aliases: ['reuters'] },
@@ -285,6 +291,142 @@ export const MAJOR_OUTLETS: readonly MajorOutlet[] = [
   { name: 'g1 / Globo', hosts: ['globo.com'], aliases: ['g1', 'globo'] },
   { name: 'CBC', hosts: ['cbc.ca'], aliases: ['cbc', 'cbc news'] },
   { name: 'ABC (Australia)', hosts: ['abc.net.au'], aliases: ['abc australia'] },
+
+  // National and regional outlets (2026-12-20 audit, round 3 agents #6). An
+  // unlisted host is tier 3 since then, so the established newsrooms the
+  // trackers cite most are listed here: newspapers of record, public
+  // broadcasters and national news agencies, each cited at least twice in
+  // Sep-Dec 2026 or polled by the light scan. Not listed on purpose: advocacy
+  // and partisan sites (Middle East Monitor, IMEMC, Palinfo, Antiwar.com,
+  // Israel National News, Euromaidan Press), state-run TeleSUR, aggregating
+  // or anonymous local portals (Rio Times, Línea Directa, Los Noticieristas,
+  // Sinaloa Hoy), blogs (Electrek) and US local TV stations.
+  // — Latin America
+  { name: 'Clarín', hosts: ['clarin.com'], aliases: ['clarín', 'clarin'] },
+  { name: 'La Nación (Argentina)', hosts: ['lanacion.com.ar'], aliases: ['la nación argentina', 'la nacion argentina'] },
+  { name: 'Página/12', hosts: ['pagina12.com.ar'], aliases: ['página/12', 'pagina 12', 'página 12'] },
+  { name: 'Buenos Aires Times', hosts: ['batimes.com.ar'], aliases: ['buenos aires times'] },
+  { name: 'Excélsior', hosts: ['excelsior.com.mx'], aliases: ['excélsior', 'excelsior'] },
+  { name: 'Reforma', hosts: ['reforma.com'], aliases: ['reforma'] },
+  { name: 'Animal Político', hosts: ['animalpolitico.com'], aliases: ['animal político', 'animal politico'] },
+  { name: 'Aristegui Noticias', hosts: ['aristeguinoticias.com'], aliases: ['aristegui noticias', 'aristegui'] },
+  { name: 'El Heraldo de México', hosts: ['heraldodemexico.com.mx'], aliases: ['el heraldo de méxico', 'el heraldo de mexico'] },
+  { name: 'La Razón (México)', hosts: ['razon.com.mx'], aliases: ['la razón de méxico', 'la razon de mexico'] },
+  { name: 'Expansión', hosts: ['expansion.mx'], aliases: ['expansión', 'expansion política', 'expansión política'] },
+  { name: 'N+', hosts: ['nmas.com.mx'], aliases: ['n+', 'nmas'] },
+  { name: 'Uno TV', hosts: ['unotv.com'], aliases: ['uno tv', 'unotv'] },
+  { name: 'El Informador', hosts: ['informador.mx'], aliases: ['el informador', 'informador'] },
+  { name: 'Vanguardia', hosts: ['vanguardia.com.mx'], aliases: ['vanguardia mx'] },
+  { name: 'El Imparcial', hosts: ['elimparcial.com'], aliases: ['el imparcial'] },
+  { name: 'Noroeste', hosts: ['noroeste.com.mx'], aliases: ['noroeste'] },
+  { name: 'Mexico News Daily', hosts: ['mexiconewsdaily.com'], aliases: ['mexico news daily'] },
+  { name: 'El Tiempo', hosts: ['eltiempo.com'], aliases: ['el tiempo'] },
+  { name: 'El Espectador', hosts: ['elespectador.com'], aliases: ['el espectador'] },
+  { name: 'El Mercurio / Emol', hosts: ['emol.com'], aliases: ['emol', 'el mercurio'] },
+  { name: 'La Tercera', hosts: ['latercera.com'], aliases: ['la tercera'] },
+  { name: 'BioBioChile', hosts: ['biobiochile.cl'], aliases: ['biobiochile', 'radio bío-bío', 'radio bio-bio'] },
+  { name: 'El Mostrador', hosts: ['elmostrador.cl'], aliases: ['el mostrador'] },
+  { name: 'La República (Perú)', hosts: ['larepublica.pe'], aliases: ['la república perú', 'la republica peru'] },
+  { name: 'El Comercio (Perú)', hosts: ['elcomercio.pe'], aliases: ['el comercio perú', 'el comercio peru'] },
+  { name: 'El Universo', hosts: ['eluniverso.com'], aliases: ['el universo'] },
+  { name: 'Primicias', hosts: ['primicias.ec'], aliases: ['primicias'] },
+  { name: 'Estadão', hosts: ['estadao.com.br'], aliases: ['estadão', 'estadao', 'o estado de s. paulo'] },
+  // — Africa
+  { name: 'Radio Okapi', hosts: ['radiookapi.net'], aliases: ['radio okapi'] },
+  { name: 'Actualite.cd', hosts: ['actualite.cd'], aliases: ['actualite.cd', 'actualité.cd'] },
+  { name: 'Sudan Tribune', hosts: ['sudantribune.com'], aliases: ['sudan tribune'] },
+  { name: 'Radio Dabanga', hosts: ['dabangasudan.org'], aliases: ['radio dabanga', 'dabanga'] },
+  { name: 'Radio Tamazuj', hosts: ['radiotamazuj.org'], aliases: ['radio tamazuj'] },
+  { name: 'Africanews', hosts: ['africanews.com'], aliases: ['africanews'] },
+  { name: 'Premium Times', hosts: ['premiumtimesng.com'], aliases: ['premium times'] },
+  { name: 'Punch', hosts: ['punchng.com'], aliases: ['punch', 'the punch'] },
+  { name: 'Daily Nation', hosts: ['nation.africa'], aliases: ['daily nation', 'nation africa'] },
+  { name: 'News24', hosts: ['news24.com'], aliases: ['news24'] },
+  { name: 'TimesLIVE', hosts: ['timeslive.co.za'], aliases: ['timeslive', 'times live'] },
+  { name: 'Daily Maverick', hosts: ['dailymaverick.co.za'], aliases: ['daily maverick'] },
+  { name: 'Mail & Guardian', hosts: ['mg.co.za'], aliases: ['mail & guardian', 'mail and guardian'] },
+  { name: 'Ahram Online', hosts: ['ahram.org.eg'], aliases: ['ahram online', 'al-ahram', 'al ahram'] },
+  { name: 'Daily News Egypt', hosts: ['dailynewsegypt.com'], aliases: ['daily news egypt'] },
+  { name: 'Libya Herald', hosts: ['libyaherald.com'], aliases: ['libya herald'] },
+  { name: 'Hiiraan Online', hosts: ['hiiraan.com'], aliases: ['hiiraan online', 'hiiraan'] },
+  { name: 'Garowe Online', hosts: ['garoweonline.com'], aliases: ['garowe online'] },
+  // — Middle East, Turkey, Iran
+  { name: 'Anadolu Agency', hosts: ['aa.com.tr'], aliases: ['anadolu', 'anadolu agency', 'anadolu ajansı'] },
+  { name: 'Daily Sabah', hosts: ['dailysabah.com'], aliases: ['daily sabah'] },
+  { name: 'Hürriyet Daily News', hosts: ['hurriyetdailynews.com'], aliases: ['hürriyet daily news', 'hurriyet daily news'] },
+  { name: 'Asharq Al-Awsat', hosts: ['aawsat.com'], aliases: ['asharq al-awsat', 'asharq al awsat'] },
+  { name: 'Al Arabiya', hosts: ['alarabiya.net'], aliases: ['al arabiya', 'al arabiya english'] },
+  { name: 'Gulf News', hosts: ['gulfnews.com'], aliases: ['gulf news'] },
+  { name: 'The New Arab', hosts: ['newarab.com'], aliases: ['the new arab', 'new arab'] },
+  { name: 'Naharnet', hosts: ['naharnet.com'], aliases: ['naharnet'] },
+  { name: "L'Orient Today", hosts: ['lorientlejour.com', 'today.lorientlejour.com'], aliases: ["l'orient today", "l'orient-le jour", "l'orient le jour"] },
+  { name: 'WAFA', hosts: ['wafa.ps'], aliases: ['wafa', 'wafa news agency'] },
+  { name: 'Shafaq News', hosts: ['shafaq.com'], aliases: ['shafaq news', 'shafaq'] },
+  { name: 'Rudaw', hosts: ['rudaw.net'], aliases: ['rudaw'] },
+  { name: 'Iran International', hosts: ['iranintl.com'], aliases: ['iran international'] },
+  // — South and East Asia
+  { name: 'The Express Tribune', hosts: ['tribune.com.pk'], aliases: ['express tribune', 'the express tribune'] },
+  { name: 'Geo News', hosts: ['geo.tv'], aliases: ['geo news', 'geo tv'] },
+  { name: 'The Nation (Pakistan)', hosts: ['nation.com.pk'], aliases: ['the nation pakistan'] },
+  { name: 'Associated Press of Pakistan', hosts: ['app.com.pk'], aliases: ['associated press of pakistan'] },
+  { name: 'The Tribune (India)', hosts: ['tribuneindia.com'], aliases: ['the tribune india', 'tribune india'] },
+  { name: 'The Indian Express', hosts: ['indianexpress.com'], aliases: ['indian express', 'the indian express'] },
+  { name: 'NDTV', hosts: ['ndtv.com'], aliases: ['ndtv'] },
+  { name: 'ThePrint', hosts: ['theprint.in'], aliases: ['theprint', 'the print'] },
+  { name: 'Outlook India', hosts: ['outlookindia.com'], aliases: ['outlook india'] },
+  { name: 'The Week (India)', hosts: ['theweek.in'], aliases: ['the week india'] },
+  { name: 'Business Standard', hosts: ['business-standard.com'], aliases: ['business standard'] },
+  { name: 'ANI', hosts: ['aninews.in'], aliases: ['ani', 'asian news international'] },
+  { name: 'The Daily Star (Bangladesh)', hosts: ['thedailystar.net'], aliases: ['the daily star bangladesh'] },
+  { name: 'The Kathmandu Post', hosts: ['kathmandupost.com'], aliases: ['kathmandu post', 'the kathmandu post'] },
+  { name: 'Taipei Times', hosts: ['taipeitimes.com'], aliases: ['taipei times'] },
+  { name: 'Focus Taiwan (CNA)', hosts: ['focustaiwan.tw'], aliases: ['focus taiwan', 'central news agency'] },
+  { name: 'The Korea Times', hosts: ['koreatimes.co.kr'], aliases: ['korea times', 'the korea times'] },
+  { name: 'Korea JoongAng Daily', hosts: ['koreajoongangdaily.joins.com', 'koreajoongangdaily.com'], aliases: ['korea joongang daily', 'joongang daily'] },
+  { name: 'SBS (Korea)', hosts: ['news.sbs.co.kr'], aliases: ['sbs news korea'] },
+  { name: 'Seoul Economic Daily', hosts: ['sedaily.com'], aliases: ['seoul economic daily'] },
+  { name: 'Kyodo News', hosts: ['kyodonews.net'], aliases: ['kyodo', 'kyodo news'] },
+  { name: 'NHK', hosts: ['nhk.or.jp'], aliases: ['nhk', 'nhk world'] },
+  { name: 'The Asahi Shimbun', hosts: ['asahi.com'], aliases: ['asahi shimbun', 'the asahi shimbun', 'asahi'] },
+  { name: 'The Star (Malaysia)', hosts: ['thestar.com.my'], aliases: ['the star malaysia'] },
+  { name: 'Malay Mail', hosts: ['malaymail.com'], aliases: ['malay mail'] },
+  { name: 'Free Malaysia Today', hosts: ['freemalaysiatoday.com'], aliases: ['free malaysia today'] },
+  { name: 'Bernama', hosts: ['bernama.com'], aliases: ['bernama'] },
+  { name: 'The Philippine Star', hosts: ['philstar.com'], aliases: ['philstar', 'the philippine star', 'philippine star'] },
+  { name: 'GMA News', hosts: ['gmanetwork.com'], aliases: ['gma news', 'gma network'] },
+  { name: 'Philippine Daily Inquirer', hosts: ['inquirer.net'], aliases: ['inquirer', 'philippine daily inquirer'] },
+  { name: 'Rappler', hosts: ['rappler.com'], aliases: ['rappler'] },
+  { name: 'The Manila Times', hosts: ['manilatimes.net'], aliases: ['manila times', 'the manila times'] },
+  { name: 'Bangkok Post', hosts: ['bangkokpost.com'], aliases: ['bangkok post'] },
+  { name: 'The Nation (Thailand)', hosts: ['nationthailand.com'], aliases: ['the nation thailand'] },
+  { name: 'Khmer Times', hosts: ['khmertimeskh.com'], aliases: ['khmer times'] },
+  { name: 'The Irrawaddy', hosts: ['irrawaddy.com'], aliases: ['the irrawaddy', 'irrawaddy'] },
+  { name: 'DVB', hosts: ['dvb.no'], aliases: ['dvb', 'democratic voice of burma'] },
+  { name: 'The Diplomat', hosts: ['thediplomat.com'], aliases: ['the diplomat'] },
+  // — Europe, Russia, Ukraine, North America, Oceania
+  { name: 'The Irish Times', hosts: ['irishtimes.com'], aliases: ['irish times', 'the irish times'] },
+  { name: 'RTÉ', hosts: ['rte.ie'], aliases: ['rté', 'rte', 'rté news'] },
+  { name: 'ITV News', hosts: ['itv.com'], aliases: ['itv', 'itv news'] },
+  { name: 'Meduza', hosts: ['meduza.io'], aliases: ['meduza'] },
+  { name: 'Radio Free Europe/Radio Liberty', hosts: ['rferl.org'], aliases: ['rfe/rl', 'radio free europe', 'radio liberty'] },
+  { name: 'NV (Novoye Vremya)', hosts: ['nv.ua'], aliases: ['nv', 'new voice of ukraine'] },
+  { name: 'Militarnyi', hosts: ['militarnyi.com'], aliases: ['militarnyi'] },
+  { name: 'Telex', hosts: ['telex.hu'], aliases: ['telex'] },
+  { name: 'UPI', hosts: ['upi.com'], aliases: ['upi', 'united press international'] },
+  { name: 'U.S. News & World Report', hosts: ['usnews.com'], aliases: ['us news', 'u.s. news', 'u.s. news & world report'] },
+  { name: 'The Washington Times', hosts: ['washingtontimes.com'], aliases: ['washington times', 'the washington times'] },
+  { name: 'Newsweek', hosts: ['newsweek.com'], aliases: ['newsweek'] },
+  { name: 'Fortune', hosts: ['fortune.com'], aliases: ['fortune'] },
+  { name: 'STAT', hosts: ['statnews.com'], aliases: ['stat', 'stat news'] },
+  { name: 'Stars and Stripes', hosts: ['stripes.com'], aliases: ['stars and stripes'] },
+  { name: 'CTV News', hosts: ['ctvnews.ca'], aliases: ['ctv', 'ctv news'] },
+  { name: 'Global News', hosts: ['globalnews.ca'], aliases: ['global news'] },
+  { name: 'SpaceNews', hosts: ['spacenews.com'], aliases: ['spacenews', 'space news'] },
+  { name: 'BNO News', hosts: ['bnonews.com'], aliases: ['bno news', 'bno'] },
+  { name: 'The Intercept', hosts: ['theintercept.com'], aliases: ['the intercept'] },
+  { name: 'Spaceflight Now', hosts: ['spaceflightnow.com'], aliases: ['spaceflight now'] },
+  { name: 'SBS News (Australia)', hosts: ['sbs.com.au'], aliases: ['sbs news'] },
+  { name: 'The Sydney Morning Herald', hosts: ['smh.com.au'], aliases: ['sydney morning herald', 'the sydney morning herald'] },
 ];
 
 /** Think tanks, NGOs and research bodies: tier 3 at best. */
@@ -294,6 +436,7 @@ export const INSTITUTIONAL_HOSTS: readonly string[] = [
   'chathamhouse.org', 'iiss.org', 'cfr.org', 'atlanticcouncil.org', 'carnegieendowment.org',
   'rusi.org', 'msf.org', 'savethechildren.org', 'oxfam.org', 'icij.org', 'bellingcat.com',
   'airwars.org', 'globalsecurity.org', 'fdd.org', 'washingtoninstitute.org', 'lowyinstitute.org',
+  'reliefweb.int', // OCHA's portal republishing agencies' and NGOs' reports (never official: OFFICIAL_EXCEPTIONS)
 ];
 
 /** Lowercase, strip `www.`, `m.` and a trailing dot. `null` when the URL does not parse. */
@@ -400,7 +543,7 @@ export function classifySource(source: { name?: unknown; url?: unknown }): Sourc
     const outlet = majorOutletForHost(host);
     if (outlet) return rule('major-outlet', 2, host, 'host', `${outlet.name} is a news outlet: tier 2, never tier 1`);
     if (inList(host, INSTITUTIONAL_HOSTS)) return rule('institutional', 3, host, 'host', `${host} is institutional: tier 3`);
-    return rule('unknown', 2, host, 'host', `${host} is not on the official allowlist: tier 2 at best`);
+    return rule('unknown', 3, host, 'host', `${host} is not a listed outlet or official domain: tier 3 at best`);
   }
 
   if (name) {
@@ -453,8 +596,8 @@ export function renderTierTableForPrompt(): string {
   const lines = [
     'SOURCE TIER TABLE (fixed; the checks reject anything else):',
     `- Tier 1 — ${TIER_SCALE[1]} Only these domains qualify: ${officialExamples.join(', ')} and the other allowlisted official domains. Every other domain is tier 2 at best.`,
-    `- Tier 2 — ${TIER_SCALE[2]}`,
-    `- Tier 3 — ${TIER_SCALE[3]}`,
+    `- Tier 2 — ${TIER_SCALE[2]} Only the listed outlets are tier 2: ${MAJOR_OUTLETS.map((o) => o.hosts[0]).join(', ')}.`,
+    `- Tier 3 — ${TIER_SCALE[3]} Any news site or domain NOT listed above is also tier 3 at best, however well known it seems.`,
     `- Tier 4 — ${TIER_SCALE[4]}`,
     `- Aggregator domains, always tier 4: ${AGGREGATOR_HOSTS.filter((h) => h !== 'google.com').join(', ')}. Open the article and cite the original outlet's own URL instead; if you cannot, the source stays tier 4 and does not support an event on its own.`,
     `- Social and wiki domains, always tier 4: ${[...SOCIAL_HOSTS.slice(0, 10), ...REFERENCE_HOSTS.slice(0, 2)].join(', ')} and similar.`,
