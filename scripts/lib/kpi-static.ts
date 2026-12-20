@@ -28,10 +28,15 @@
  *                     and found nothing newer (`notFoundStreak` in
  *                     public/_metrics/kpi-refresh.json)
  *
+ *   dated-event       an exact date of this year at least DATED_EVENT_SETTLE_DAYS
+ *                     old ("Killed in … (Mar 16, 2026)"): one event's toll, which
+ *                     stops being revised once the event is a month behind
+ *                     (owner decision 2026-12-20); a newer date stays borderline
+ *
  * Borderline labels are reported and never applied (a person decides):
  *
- *   dated-event       an exact date of this year ("Killed in … (Mar 16,
- *                     2026)"): one event's toll, still revisable
+ *   dated-event       an exact date of this year less than
+ *                     DATED_EVENT_SETTLE_DAYS old: one event's toll, still revisable
  *   dated-snapshot    a month of this year ("(UNDP-UNHCR, Jul 2026)"): the
  *                     source's date, a newer edition may exist
  *   record            "record", "peak", "all-time high" with no year: fixed
@@ -51,7 +56,10 @@
  * already marked. Pure: the clock and the inputs are passed in.
  */
 
-export type StaticRule = 'closed-arc' | 'past-year' | 'closed-period' | 'final' | 'not-found';
+/** Days after which a KPI labelled with one event's exact date is a closed figure. */
+export const DATED_EVENT_SETTLE_DAYS = 30;
+
+export type StaticRule = 'closed-arc' | 'past-year' | 'closed-period' | 'final' | 'not-found' | 'dated-event';
 export type BorderlineRule = 'dated-event' | 'dated-snapshot' | 'record' | 'ended-status' | 'rolling-indicator';
 
 export interface KpiLike {
@@ -189,7 +197,13 @@ export function classifyKpi(kpi: KpiLike, ctx: StaticContext): StaticDecision {
   }
 
   const exact = EXACT_DATE.exec(label);
-  if (exact && Number(exact[2]) === currentYear) return { kind: 'borderline', rule: 'dated-event', evidence: exact[0] };
+  if (exact && Number(exact[2]) === currentYear) {
+    const day = Date.parse(`${exact[0].replace(/[()]/g, '').trim()} UTC`);
+    const settled = Number.isFinite(day) && ctx.now.getTime() - day >= DATED_EVENT_SETTLE_DAYS * 86_400_000;
+    return settled
+      ? { kind: 'static', rule: 'dated-event', evidence: exact[0] }
+      : { kind: 'borderline', rule: 'dated-event', evidence: exact[0] };
+  }
   const my = MONTH_YEAR.exec(label);
   if (my && Number(my[2]) === currentYear) return { kind: 'borderline', rule: 'dated-snapshot', evidence: my[0] };
   if (RECORD_LABEL.test(label)) return { kind: 'borderline', rule: 'record', evidence: label.match(RECORD_LABEL)![0] };
