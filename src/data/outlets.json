@@ -85,19 +85,20 @@
   },
   {
    "id": "aa.com.tr",
-   "name": "aa.com.tr",
+   "name": "Anadolu Agency",
    "domains": [
     "aa.com.tr"
    ],
    "names": [
-    "aa com tr"
+    "anadolu agency"
    ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
+   "country": "TR",
+   "language": "tr",
+   "ownership": "state",
+   "ownershipBasis": "instance of: state-owned enterprise",
+   "wikidata": "Q477436",
    "lean": null,
-   "origin": "seen"
+   "origin": "wikidata"
   },
   {
    "id": "aawsat.com",
@@ -109,7 +110,6 @@
     "persian.aawsat.com"
    ],
    "names": [
-    "english aawsat com",
     "asharq al awsat"
    ],
    "country": "GB",
@@ -232,6 +232,22 @@
    "origin": "wikidata"
   },
   {
+   "id": "afp.com",
+   "name": "AFP",
+   "domains": [
+    "afp.com"
+   ],
+   "names": [
+    "afp"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "africanews.com",
    "name": "Africanews",
    "domains": [
@@ -239,8 +255,7 @@
     "fr.africanews.com"
    ],
    "names": [
-    "africanews",
-    "africanews com"
+    "africanews"
    ],
    "country": "CG",
    "language": null,
@@ -299,9 +314,11 @@
    "origin": "seen"
   },
   {
-   "id": "ahram-online",
+   "id": "ahram.org.eg",
    "name": "Ahram Online",
-   "domains": [],
+   "domains": [
+    "ahram.org.eg"
+   ],
    "names": [
     "ahram online"
    ],
@@ -371,7 +388,6 @@
     "alarabiya.net"
    ],
    "names": [
-    "english alarabiya net",
     "al arabiya",
     "al arabiya english"
    ],
@@ -497,7 +513,6 @@
    ],
    "names": [
     "ani",
-    "aninews in",
     "ani news",
     "asian news international"
    ],
@@ -602,7 +617,6 @@
     "app.com.pk"
    ],
    "names": [
-    "app com pk",
     "associated press of pakistan"
    ],
    "country": "PK",
@@ -799,8 +813,7 @@
     "bangkokpost.com"
    ],
    "names": [
-    "bangkok post",
-    "bangkokpost com"
+    "bangkok post"
    ],
    "country": "TH",
    "language": "en",
@@ -827,12 +840,12 @@
   },
   {
    "id": "batimes.com.ar",
-   "name": "batimes.com.ar",
+   "name": "Buenos Aires Times",
    "domains": [
     "batimes.com.ar"
    ],
    "names": [
-    "batimes com ar"
+    "buenos aires times"
    ],
    "country": null,
    "language": null,
@@ -904,8 +917,7 @@
     "bernama.com"
    ],
    "names": [
-    "bernama",
-    "bernama com"
+    "bernama"
    ],
    "country": "MY",
    "language": null,
@@ -1006,7 +1018,6 @@
     "bnonews.com"
    ],
    "names": [
-    "bnonews com",
     "bno news"
    ],
    "country": "NL",
@@ -1037,17 +1048,22 @@
   },
   {
    "id": "breaking-news-latest-news-and-videos",
-   "name": "Breaking News, Latest News and Videos",
-   "domains": [],
-   "names": [
-    "breaking news latest news and videos"
+   "name": "ABC News",
+   "domains": [
+    "abcnews.go.com",
+    "abcnews.com"
    ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
+   "names": [
+    "breaking news latest news and videos",
+    "abc news"
+   ],
+   "country": "US",
+   "language": "en",
+   "ownership": "private",
+   "ownershipBasis": "owned by: The Walt Disney Company",
+   "wikidata": "Q287171",
    "lean": null,
-   "origin": "seen"
+   "origin": "override"
   },
   {
    "id": "brecorder.com",
@@ -1115,24 +1131,6 @@
    "ownership": "private",
    "ownershipBasis": "owned by: media company; publishing house; Axel Springer SE",
    "wikidata": "Q286707",
-   "lean": null,
-   "origin": "wikidata"
-  },
-  {
-   "id": "bworldonline.com",
-   "name": "BusinessWorld",
-   "domains": [
-    "bworldonline.com"
-   ],
-   "names": [
-    "bworldonline com",
-    "businessworld"
-   ],
-   "country": "PH",
-   "language": "en",
-   "ownership": "private",
-   "ownershipBasis": "instance of: business newspaper",
-   "wikidata": "Q5001667",
    "lean": null,
    "origin": "wikidata"
   },
@@ -1213,7 +1211,6 @@
     "clarin.com"
    ],
    "names": [
-    "clarin com",
     "clarin"
    ],
    "country": "AR",
@@ -1459,8 +1456,7 @@
     "ctvnews.ca"
    ],
    "names": [
-    "ctv news",
-    "ctvnews ca"
+    "ctv news"
    ],
    "country": "CA",
    "language": null,
@@ -1472,12 +1468,12 @@
   },
   {
    "id": "dabangasudan.org",
-   "name": "dabangasudan.org",
+   "name": "Radio Dabanga",
    "domains": [
     "dabangasudan.org"
    ],
    "names": [
-    "dabangasudan org"
+    "radio dabanga"
    ],
    "country": null,
    "language": null,
@@ -1526,8 +1522,7 @@
     "dailysabah.com"
    ],
    "names": [
-    "daily sabah",
-    "dailysabah com"
+    "daily sabah"
    ],
    "country": "TR",
    "language": "tr",
@@ -1666,7 +1661,6 @@
    ],
    "names": [
     "dvb",
-    "english dvb no",
     "democratic voice of burma foundation"
    ],
    "country": "NO",
@@ -1969,7 +1963,7 @@
    ],
    "names": [
     "emol",
-    "emol com",
+    "el mercurio emol",
     "el mercurio"
    ],
    "country": "CL",
@@ -2208,7 +2202,7 @@
   },
   {
    "id": "focustaiwan.tw",
-   "name": "Central News Agency",
+   "name": "Focus Taiwan (CNA)",
    "domains": [
     "focustaiwan.tw",
     "cna.com.tw",
@@ -2216,7 +2210,7 @@
     "spanish.cna.com.tw"
    ],
    "names": [
-    "focustaiwan tw",
+    "focus taiwan cna",
     "central news agency"
    ],
    "country": "TW",
@@ -2225,6 +2219,22 @@
    "wikidata": "Q697130",
    "lean": null,
    "origin": "wikidata"
+  },
+  {
+   "id": "folha.com",
+   "name": "folha.com",
+   "domains": [
+    "folha.com"
+   ],
+   "names": [
+    "folha com"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
   },
   {
    "id": "fool.com",
@@ -2274,7 +2284,6 @@
     "fortune.com"
    ],
    "names": [
-    "fortune com",
     "fortune"
    ],
    "country": "US",
@@ -2380,8 +2389,7 @@
     "freemalaysiatoday.com"
    ],
    "names": [
-    "free malaysia today",
-    "freemalaysiatoday com"
+    "free malaysia today"
    ],
    "country": "MY",
    "language": "en",
@@ -2440,7 +2448,6 @@
     "garoweonline.com"
    ],
    "names": [
-    "garoweonline com",
     "garowe online"
    ],
    "country": null,
@@ -2513,11 +2520,12 @@
   },
   {
    "id": "geo.tv",
-   "name": "Geo TV",
+   "name": "Geo News",
    "domains": [
     "geo.tv"
    ],
    "names": [
+    "geo news",
     "geo tv"
    ],
    "country": "PK",
@@ -2564,12 +2572,12 @@
   },
   {
    "id": "gmanetwork.com",
-   "name": "GMA Network, Inc.",
+   "name": "GMA News",
    "domains": [
     "gmanetwork.com"
    ],
    "names": [
-    "gmanetwork com",
+    "gma news",
     "gma network inc"
    ],
    "country": "PH",
@@ -2619,8 +2627,7 @@
     "gulfnews.com"
    ],
    "names": [
-    "gulf news",
-    "gulfnews com"
+    "gulf news"
    ],
    "country": "AE",
    "language": "en",
@@ -2707,7 +2714,6 @@
     "heraldodemexico.com.mx"
    ],
    "names": [
-    "heraldodemexico com mx",
     "el heraldo de mexico"
    ],
    "country": "MX",
@@ -2724,7 +2730,6 @@
     "hiiraan.com"
    ],
    "names": [
-    "hiiraan com",
     "hiiraan online"
    ],
    "country": "SO",
@@ -3002,8 +3007,7 @@
     "informador.com.mx"
    ],
    "names": [
-    "el informador",
-    "informador mx"
+    "el informador"
    ],
    "country": "MX",
    "language": "es",
@@ -3122,7 +3126,6 @@
     "irishtimes.com"
    ],
    "names": [
-    "irishtimes com",
     "irish times"
    ],
    "country": "IE",
@@ -3381,8 +3384,7 @@
     "koreatimes.co.kr"
    ],
    "names": [
-    "korea times",
-    "koreatimes co kr"
+    "korea times"
    ],
    "country": "KR",
    "language": "en",
@@ -3501,7 +3503,7 @@
    ],
    "names": [
     "la nacion",
-    "lanacion com ar"
+    "la nacion argentina"
    ],
    "country": "AR",
    "language": "es",
@@ -3782,8 +3784,7 @@
     "mmail.com.my"
    ],
    "names": [
-    "malay mail",
-    "malaymail com"
+    "malay mail"
    ],
    "country": "MY",
    "language": null,
@@ -3799,8 +3800,7 @@
     "manilatimes.net"
    ],
    "names": [
-    "manila times",
-    "manilatimes net"
+    "manila times"
    ],
    "country": "PH",
    "language": "en",
@@ -4008,8 +4008,7 @@
     "mil.in.ua"
    ],
    "names": [
-    "militarnyi",
-    "militarnyi com"
+    "militarnyi"
    ],
    "country": "UA",
    "language": null,
@@ -4138,8 +4137,7 @@
     "naharnet.com"
    ],
    "names": [
-    "naharnet",
-    "naharnet com"
+    "naharnet"
    ],
    "country": null,
    "language": "ar",
@@ -4259,8 +4257,7 @@
     "alaraby.co.uk"
    ],
    "names": [
-    "new arab",
-    "newarab com"
+    "new arab"
    ],
    "country": "GB",
    "language": null,
@@ -4311,12 +4308,12 @@
   },
   {
    "id": "news.sbs.co.kr",
-   "name": "news.sbs.co.kr",
+   "name": "SBS (Korea)",
    "domains": [
     "news.sbs.co.kr"
    ],
    "names": [
-    "news sbs co kr",
+    "sbs korea",
     "sbs"
    ],
    "country": null,
@@ -4401,7 +4398,6 @@
     "search.proquest.com"
    ],
    "names": [
-    "newsweek com",
     "newsweek"
    ],
    "country": "US",
@@ -4527,12 +4523,12 @@
   },
   {
    "id": "nv.ua",
-   "name": "The New Voice of Ukraine",
+   "name": "NV (Novoye Vremya)",
    "domains": [
     "nv.ua"
    ],
    "names": [
-    "english nv ua",
+    "nv novoye vremya",
     "nv ua",
     "new voice of ukraine"
    ],
@@ -4615,12 +4611,11 @@
   },
   {
    "id": "outlookindia.com",
-   "name": "Outlook",
+   "name": "Outlook India",
    "domains": [
     "outlookindia.com"
    ],
    "names": [
-    "outlookindia com",
     "outlook india",
     "outlook"
    ],
@@ -4754,7 +4749,6 @@
    ],
    "names": [
     "philstar",
-    "philstar com",
     "philippine star"
    ],
    "country": "PH",
@@ -4780,12 +4774,11 @@
   },
   {
    "id": "politica.expansion.mx",
-   "name": "politica.expansion.mx",
+   "name": "Expansión",
    "domains": [
     "politica.expansion.mx"
    ],
    "names": [
-    "politica expansion mx",
     "expansion"
    ],
    "country": null,
@@ -4989,8 +4982,7 @@
     "radiookapi.net"
    ],
    "names": [
-    "radio okapi",
-    "radiookapi net"
+    "radio okapi"
    ],
    "country": "CD",
    "language": null,
@@ -5001,12 +4993,11 @@
   },
   {
    "id": "radiotamazuj.org",
-   "name": "radiotamazuj.org",
+   "name": "Radio Tamazuj",
    "domains": [
     "radiotamazuj.org"
    ],
    "names": [
-    "radiotamazuj org",
     "radio tamazuj"
    ],
    "country": null,
@@ -5018,12 +5009,12 @@
   },
   {
    "id": "razon.com.mx",
-   "name": "La Razón",
+   "name": "La Razón (México)",
    "domains": [
     "razon.com.mx"
    ],
    "names": [
-    "razon com mx",
+    "la razon mexico",
     "la razon"
    ],
    "country": "MX",
@@ -5146,7 +5137,6 @@
    ],
    "names": [
     "rfe rl",
-    "rferl org",
     "radio free europe radio liberty"
    ],
    "country": "US",
@@ -5221,7 +5211,6 @@
    ],
    "names": [
     "rte",
-    "rte ie",
     "raidio teilifis eireann"
    ],
    "country": "IE",
@@ -5305,12 +5294,11 @@
   },
   {
    "id": "sedaily.com",
-   "name": "The Seoul Economic Daily",
+   "name": "Seoul Economic Daily",
    "domains": [
     "sedaily.com"
    ],
    "names": [
-    "en sedaily com",
     "seoul economic daily"
    ],
    "country": "KR",
@@ -5408,12 +5396,12 @@
   },
   {
    "id": "shafaq.com",
-   "name": "shafaq.com",
+   "name": "Shafaq News",
    "domains": [
     "shafaq.com"
    ],
    "names": [
-    "shafaq com"
+    "shafaq news"
    ],
    "country": null,
    "language": null,
@@ -5620,14 +5608,13 @@
   },
   {
    "id": "statnews.com",
-   "name": "Stat",
+   "name": "STAT",
    "domains": [
     "statnews.com"
    ],
    "names": [
-    "statnews com",
-    "stat news",
-    "stat"
+    "stat",
+    "stat news"
    ],
    "country": null,
    "language": null,
@@ -5661,7 +5648,6 @@
     "stripes.com"
    ],
    "names": [
-    "stripes com",
     "stars and stripes"
    ],
    "country": "US",
@@ -5674,12 +5660,11 @@
   },
   {
    "id": "sudantribune.com",
-   "name": "sudantribune.com",
+   "name": "Sudan Tribune",
    "domains": [
     "sudantribune.com"
    ],
    "names": [
-    "sudantribune com",
     "sudan tribune"
    ],
    "country": null,
@@ -5710,8 +5695,7 @@
     "taipeitimes.com"
    ],
    "names": [
-    "taipei times",
-    "taipeitimes com"
+    "taipei times"
    ],
    "country": "TW",
    "language": "en",
@@ -5984,7 +5968,6 @@
     "27m3p2uv7igmj6kvd4ql3cct5h3sdwrsajovkkndeufumzyfhlfev4qd.onion"
    ],
    "names": [
-    "theintercept com",
     "intercept"
    ],
    "country": "US",
@@ -6039,7 +6022,7 @@
    ],
    "names": [
     "star",
-    "thestar com my"
+    "star malaysia"
    ],
    "country": "MY",
    "language": null,
@@ -6140,7 +6123,6 @@
    ],
    "names": [
     "times live",
-    "timeslive co za",
     "timeslive"
    ],
    "country": "ZA",
@@ -6233,7 +6215,6 @@
     "tribune.com.pk"
    ],
    "names": [
-    "tribune com pk",
     "express tribune"
    ],
    "country": null,
@@ -6264,12 +6245,12 @@
   },
   {
    "id": "tribuneindia.com",
-   "name": "The Tribune",
+   "name": "The Tribune (India)",
    "domains": [
     "tribuneindia.com"
    ],
    "names": [
-    "tribuneindia com",
+    "tribune india",
     "tribune"
    ],
    "country": "IN",
@@ -6427,12 +6408,11 @@
   },
   {
    "id": "upi.com",
-   "name": "United Press International",
+   "name": "UPI",
    "domains": [
     "upi.com"
    ],
    "names": [
-    "upi com",
     "upi",
     "united press international"
    ],
@@ -6480,10 +6460,9 @@
     "catalog.hathitrust.org"
    ],
    "names": [
-    "usnews com",
+    "u s news world report",
     "u s news",
-    "us news",
-    "u s news world report"
+    "us news"
    ],
    "country": "US",
    "language": "en",
@@ -6612,7 +6591,7 @@
   },
   {
    "id": "washingtonpost.com",
-   "name": "Washington Post",
+   "name": "The Washington Post",
    "domains": [
     "washingtonpost.com",
     "proquest.umi.com"
@@ -6645,7 +6624,6 @@
     "lj3le7zk2e.search.serialssolutions.com"
    ],
    "names": [
-    "washingtontimes com",
     "washington times"
    ],
    "country": "US",
