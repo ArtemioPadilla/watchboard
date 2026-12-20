@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import {
   ALL,
+  allowEntryProblem,
   check,
   isAllowed,
   normaliseAllow,
@@ -35,6 +36,29 @@ describe('isAllowed', () => {
     expect(normaliseAllow('/trackers/x/')).toBe('trackers/x/');
     expect(normaliseAllow('.')).toBe(ALL);
     expect(normaliseAllow('./')).toBe(ALL);
+  });
+
+  // Round 3 (N6): the same slug goes into the agent's `Edit(/trackers/<slug>/…)`
+  // rule, where `)`, `,` or a quote would turn one rule into several.
+  it('refuses an entry that is not a plain path (it is interpolated into the agent\'s tool rule)', () => {
+    for (const ok of ['trackers/iran-conflict/data/', 'trackers/x/data/kpis.json', 'README.md', '.translate/', 'public/_social/raw-queue.json', ALL]) {
+      expect(allowEntryProblem(ok), ok).toBeNull();
+    }
+    const hostile = [
+      'trackers/x/**),Bash,Edit(/y/data/', // closes the rule and adds a shell
+      'trackers/x,Bash/data/',
+      'trackers/x y/data/',
+      'trackers/x"/data/',
+      "trackers/x'/data/",
+      'trackers/*/data/',
+      'trackers/$(id)/data/',
+      'trackers/x\ny/data/',
+      'trackers//data/', // unset slug
+      'trackers/../data/',
+      'trackers/./data/',
+      '',
+    ];
+    for (const bad of hostile) expect(allowEntryProblem(normaliseAllow(bad)), JSON.stringify(bad)).not.toBeNull();
   });
 
   it('ALL allows the working tree but never node_modules/ or .git/', () => {
@@ -295,5 +319,16 @@ describe('snapshot + check on a repository', () => {
     const bad = run('check', '--state', state, '--sha', sha, '--allow', 'trackers/x/data/');
     expect(bad.status).toBe(1);
     expect(bad.stdout).toMatch(/::error/);
+  });
+
+  it('CLI: a slug that would break out of the tool rule stops the snapshot (exit 2, no state file)', () => {
+    const state = join(root, '..', `state-hostile-${Date.now()}.json`);
+    const r = spawnSync('npx', ['tsx', SCRIPT, 'snapshot', '--state', state, '--allow', 'trackers/x/**),Bash,Edit(/y/data/', '--root', root], {
+      encoding: 'utf8',
+      env: { ...process.env, GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '' },
+    });
+    expect(r.status).toBe(2);
+    expect(r.stdout).toMatch(/::error title=Agent confinement::--allow /);
+    expect(existsSync(state)).toBe(false);
   });
 });

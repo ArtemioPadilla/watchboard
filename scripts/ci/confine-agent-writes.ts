@@ -61,6 +61,15 @@
  *   - `--allow .` allows the whole working tree (the self-heal repair session,
  *     whose edits are the product) while still checking .git/ and
  *     node_modules/, which no allowlist entry ever covers.
+ *
+ * Round 3 (N6): this check only sees the working tree, and a bare `Write` or
+ * `Edit` in `--allowedTools` writes anywhere on the runner. The first line of
+ * defence is now the agent's own rule, `Edit(/<same path>/**)`, which the CLI
+ * enforces everywhere; this script stays as the second one for the working
+ * tree. Because the rule interpolates the same slug as `--allow`, an entry
+ * with anything but plain path characters is refused (`allowEntryProblem`),
+ * exit 2, before the agent runs. tests/ci/agent-confinement.test.ts holds
+ * each agent's rules inside its allowlist.
  */
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
@@ -99,6 +108,24 @@ export function normaliseAllow(entry: string): string {
   const e = entry.trim().replace(/\\/g, '/');
   if (e === '.' || e === './') return ALL;
   return e.replace(/^\.\//, '').replace(/^\/+/, '');
+}
+
+/**
+ * Why an allowlist entry is refused, or null. The entries are built from
+ * workflow context (`--allow "trackers/$SLUG/data/"`), and the same slug is
+ * interpolated into the agent's own write rule right after this step
+ * (`--allowedTools "Read,Edit(/trackers/<slug>/data/**),…"`, security audit
+ * round 3, N6). A slug holding `)`, `,`, a quote, a space or `*` would turn
+ * that rule into other rules, a bare `Bash` included, so anything but plain
+ * path characters stops the snapshot, and with it the agent.
+ */
+export function allowEntryProblem(entry: string): string | null {
+  if (entry === ALL) return null;
+  if (!/^[A-Za-z0-9._\/-]+$/.test(entry)) return 'only letters, digits, ".", "_", "-" and "/" are accepted';
+  const segments = entry.replace(/\/$/, '').split('/');
+  if (segments.some((seg) => seg === '')) return 'empty path segment (an unset slug?)';
+  if (segments.some((seg) => seg === '.' || seg === '..')) return '"." and ".." segments are not accepted';
+  return null;
 }
 
 /**
@@ -471,7 +498,13 @@ function parseArgs(argv: string[]) {
   let root = process.cwd();
   for (let i = 0; i < rest.length; i++) {
     const a = rest[i];
-    if (a === '--allow') allow.push(normaliseAllow(rest[++i] ?? ''));
+    if (a === '--allow') {
+      const raw = rest[++i] ?? '';
+      const entry = normaliseAllow(raw);
+      const problem = allowEntryProblem(entry);
+      if (problem) throw new Error(`--allow ${JSON.stringify(raw)}: ${problem}`);
+      allow.push(entry);
+    }
     else if (a === '--state') state = rest[++i] ?? '';
     else if (a === '--sha') sha = rest[++i] ?? '';
     else if (a === '--root') root = rest[++i] ?? root;
@@ -485,7 +518,7 @@ async function main(argv: string[]): Promise<number> {
   try {
     args = parseArgs(argv);
   } catch (e) {
-    console.error(String(e));
+    console.log(`::error title=Agent confinement::${e instanceof Error ? e.message : String(e)}`);
     return 2;
   }
   if (!args.state || (args.cmd !== 'snapshot' && args.cmd !== 'check')) {

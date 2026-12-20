@@ -210,8 +210,11 @@ jobs:
           # turns than this and drops its work (10 → 11 on the heavy scan's
           # Read,Write triage, #652). A ceiling, not a cost: tests/ci/claude-max-turns.test.ts.
           # The tool list first, so nothing after it is read as another tool.
+          # Edit(<path>) covers the Write tool and names the one file the
+          # agent writes: a bare Write could write anywhere on the runner
+          # (security audit round 3, N6).
           claude_args: >-
-            --allowedTools "Read,Write"
+            --allowedTools "Read,Edit(/video/output/formats/script.json)"
             --max-turns 12 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
           prompt: |
             Write today's script for a Watchboard video. Work alone: no sub-agents or background tasks, and read no file other than the context file named below.

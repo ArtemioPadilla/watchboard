@@ -94,7 +94,16 @@ jobs:
           ")
           echo "slugs=$ALLOW" >> "$GITHUB_OUTPUT"
           ARGS=(--allow README.md)
-          for slug in $ALLOW; do ARGS+=(--allow "trackers/$slug/"); done
+          # The same list as the agent's write rules (security audit round 3,
+          # N6): Edit(<path>) covers the Write and Edit tools, "/x" is
+          # relative to the checkout, and a bare Write or Edit would reach
+          # the whole runner. Only slugs that passed the check above get here.
+          RULES="Edit(/README.md)"
+          for slug in $ALLOW; do
+            ARGS+=(--allow "trackers/$slug/")
+            RULES="$RULES,Edit(/trackers/$slug/**/*.json)"
+          done
+          echo "edit_rules=$RULES" >> "$GITHUB_OUTPUT"
           npx tsx scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine.json" "${ARGS[@]}"
 
       - name: Initialize trackers sequentially
@@ -176,8 +185,10 @@ jobs:
             background tasks. When you stop, the run ends and nothing resumes.
           # No --dangerously-skip-permissions and no shell (plan step 5): the
           # commits the prompt used to ask for are made by the next steps.
+          # No bare Write or Edit: the rules built by the snapshot step,
+          # README.md and the JSON files of each new tracker.
           claude_args: >-
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
+            --allowedTools "Read,${{ steps.confine.outputs.edit_rules }},Glob,Grep,WebSearch,WebFetch"
             --max-turns 200 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
 
       - name: Confine the agent's writes

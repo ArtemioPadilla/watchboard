@@ -90,7 +90,8 @@ describe('kpi-refresh.yml', () => {
 
   it('runs the agent with an explicit tool list, no shell, 40 turns and a structured report', () => {
     const agent = agentStep();
-    expect(agent.claudeArgs).toContain('--allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"');
+    // One file, by an Edit(path) rule: a bare Write or Edit reaches the whole runner (round 3, N6).
+    expect(agent.claudeArgs).toContain('--allowedTools "Read,Edit(/trackers/${{ matrix.slug }}/data/kpis.json),Glob,Grep,WebSearch,WebFetch"');
     expect(agent.claudeArgs).not.toMatch(/dangerously-skip-permissions|Bash/);
     expect(agent.claudeArgs).toMatch(/--max-turns 40\b/);
     expect(agent.claudeArgs).toContain("--json-schema '");

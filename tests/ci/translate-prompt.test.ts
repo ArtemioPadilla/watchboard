@@ -67,9 +67,10 @@ describe('translate-data.yml agent sessions', () => {
     });
   });
 
-  it('read and write chunk files only: Read and Write, no shell, no permission bypass', () => {
+  it('read chunk files and write reply files only: no shell, no permission bypass', () => {
     for (const s of sessions) {
-      expect(s).toContain('--allowedTools "Read,Write"');
+      // The reply files by an Edit(path) rule; a bare Write reaches the whole runner (round 3, N6).
+      expect(s).toContain('--allowedTools "Read,Edit(/.translate/out-*.json)"');
       expect(s).not.toContain('--dangerously-skip-permissions');
       expect(s).toMatch(/Read \.translate\/in-N\.json, then write\s+\.translate\/out-N\.json with ONE Write call/);
     }

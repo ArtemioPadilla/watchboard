@@ -125,7 +125,8 @@ describe('repair job', () => {
 
   it('gives the session file tools only, 40 turns and the bot actor', () => {
     const args = session.with!.claude_args;
-    expect(args).toMatch(/--allowedTools "Read,Write,Edit,Glob,Grep"/);
+    // Edit(/**): the checkout, nothing else on the runner (security audit round 3, N6).
+    expect(args).toContain('--allowedTools "Read,Edit(/**),Glob,Grep"');
     expect(args).not.toMatch(/Bash|WebFetch|WebSearch|dangerously-skip-permissions/);
     expect(args).toMatch(/--max-turns 40\b/);
     expect(session.with!.allowed_bots).toBe('github-actions[bot]');

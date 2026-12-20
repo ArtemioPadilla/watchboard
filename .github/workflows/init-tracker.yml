@@ -317,8 +317,15 @@ jobs:
             Do the work yourself in this turn: no sub-agents (Task/Agent) and no background
             tasks. When you stop, the run ends and nothing resumes.
           # No --dangerously-skip-permissions and no shell (plan step 5).
+          # Edit(<path>), never a bare Write or Edit (security audit round 3,
+          # N6): a bare one may write anywhere on the runner (the step's
+          # GITHUB_ENV file, another action's dist/, ~/.curlrc), outside what
+          # the confinement check sees. The rule covers the Write and Edit
+          # tools; "/x" is relative to the checkout. JSON files of the new
+          # tracker only; the slug is the one "Verify tracker does not
+          # already exist" and the snapshot checked.
           claude_args: >-
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
+            --allowedTools "Read,Edit(/trackers/${{ github.event.inputs.slug }}/**/*.json),Glob,Grep,WebSearch,WebFetch"
             --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
 
       - name: Confine the init agent's writes
@@ -640,8 +647,10 @@ jobs:
             They reported success after ~12 turns having written no files. Search
             and write the files yourself, in this turn.
           # No --dangerously-skip-permissions and no shell (plan step 5).
+          # Edit(<path>) instead of a bare Write/Edit (round 3, N6, see the
+          # init job): JSON files of this tracker and nowhere else on the runner.
           claude_args: >-
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
+            --allowedTools "Read,Edit(/trackers/${{ github.event.inputs.slug }}/**/*.json),Glob,Grep,WebSearch,WebFetch"
             --max-turns 80 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
 
       - name: Confine the seed agent's writes

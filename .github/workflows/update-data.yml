@@ -592,8 +592,15 @@ jobs:
           # needed for (it used Bash only to cat and heredoc files). The
           # variadic --allowedTools goes first so nothing the action appends
           # is read as another tool.
+          #
+          # Edit(<path>), never a bare Write or Edit (security audit round 3,
+          # N6): a bare one may write anywhere on the runner (the step's
+          # GITHUB_ENV file, another action's dist/, ~/.curlrc), where the
+          # confinement check below cannot see. The rule covers the Write and
+          # Edit tools; "/x" is relative to the checkout. JSON files under
+          # this tracker's data/ only, the same slug the snapshot validated.
           claude_args: >-
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
+            --allowedTools "Read,Edit(/trackers/${{ matrix.slug }}/data/**/*.json),Glob,Grep,WebSearch,WebFetch"
             --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
             --json-schema '{"type":"object","properties":{"searches":{"type":"integer","minimum":0},"fetches":{"type":"integer","minimum":0},"eventIds":{"type":"array","items":{"type":"string"}},"kpisUpdated":{"type":"array","items":{"type":"string"}},"kpisVerified":{"type":"array","items":{"type":"string"}},"kpisUnverified":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string"}},"quietReason":{"type":"string"}},"required":["searches","fetches","eventIds","kpisUpdated","kpisUnverified","sections"]}'
           prompt: |
@@ -1196,10 +1203,12 @@ jobs:
           if [ "$ERROR_COUNT" -gt 0 ]; then
             echo "valid=false" >> $GITHUB_OUTPUT
             echo "error_count=$ERROR_COUNT" >> $GITHUB_OUTPUT
-            ERRORS=$(cat /tmp/zod-errors.json | head -c 65000)
-            echo "errors<<ERRORS_EOF" >> $GITHUB_OUTPUT
-            echo "$ERRORS" >> $GITHUB_OUTPUT
-            echo "ERRORS_EOF" >> $GITHUB_OUTPUT
+            # The errors quote values that came from web pages. A fixed
+            # heredoc delimiter let a value containing that line end the
+            # output early and define others; set-output-file.sh picks a
+            # random one that is not in the text (round 3, N11).
+            head -c 65000 /tmp/zod-errors.json > /tmp/zod-errors-output.json
+            bash scripts/ci/set-output-file.sh errors /tmp/zod-errors-output.json
           else
             echo "valid=true" >> $GITHUB_OUTPUT
             echo "error_count=0" >> $GITHUB_OUTPUT
@@ -1361,6 +1370,9 @@ jobs:
             KPI VALUE TOO LONG (max 80 characters): keep the figure or short status that is
               already in the value ("12,484", "Signed Sep 21"); move the rest of the sentence
               into `delta` if that is empty, otherwise drop it. Never invent a new figure.
+            URL NOT HTTP(S) ("must be an http(s) URL"): a source `url` or a media `thumbnail`
+              that does not start with http:// or https:// → remove that field; a media item
+              whose own `url` does not → remove the item. Never invent an address.
             STRUCTURAL: object instead of array→wrap, sparkData <2 points→pad
 
             STEP 4 — Write corrected files. Verify valid JSON.
@@ -1371,8 +1383,10 @@ jobs:
           # 20 turns (the agent floor, tests/ci/claude-max-turns.test.ts): it
           # edits every invalid file of the night, and the action fails a
           # finished session that used more turns than this. No shell, no web.
+          # Edit(<path>) instead of a bare Write/Edit (round 3, N6): it may
+          # write JSON under trackers/ and nowhere else on the runner.
           claude_args: >-
-            --allowedTools "Read,Write,Edit,Glob,Grep"
+            --allowedTools "Read,Edit(/trackers/**/*.json),Glob,Grep"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
 
       - name: Confine the fix agent's writes
@@ -1845,11 +1859,14 @@ jobs:
           fi
 
       # The prompt is built from tracker digests (web-derived text): the agent
-      # may write only public/_social/, whatever it is talked into.
+      # may write only public/_social/raw-queue.json, whatever it is talked
+      # into. The directory is published as is, on the origin of /social/, so
+      # an x.html written there would have been a page of the site (security
+      # audit round 3, N7).
       - name: Snapshot before the social agent
         id: social_confine
         if: steps.social_prompt.outputs.has_prompt == 'true'
-        run: npx tsx scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-social.json" --allow public/_social/
+        run: npx tsx scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-social.json" --allow public/_social/raw-queue.json
 
       - name: Generate social queue via Claude
         id: social
@@ -1875,14 +1892,14 @@ jobs:
           # Claude drafted the queue, was refused the write to raw-queue.json,
           # replied "please approve the write" and the action still reported
           # success — no daily queue for five months, ~$0.74 of quota a night.
-          # It only needs to read the prompt and write one file; nothing it
-          # writes outside public/_social/ is committed (the commit step adds
-          # public/_metrics/ and public/_social/ only). No claude step in this
-          # workflow uses --dangerously-skip-permissions any more (the quota
-          # probe dropped it too: it calls no tool).
+          # It only needs to read the prompt and write one file, so the rule
+          # names that file: Edit(<path>) covers the Write and Edit tools, and
+          # a bare Write could write anywhere on the runner (round 3, N6, N7).
+          # No claude step in this workflow uses --dangerously-skip-permissions
+          # any more (the quota probe dropped it too: it calls no tool).
           # timeout_minutes is not a valid input for this action; the
           # job-level timeout-minutes (above) bounds the run instead.
-          claude_args: '--allowedTools "Read,Write,Edit" --max-turns 15'
+          claude_args: '--allowedTools "Read,Edit(/public/_social/raw-queue.json)" --max-turns 15'
           prompt: |
             Read the file public/_social/prompt-latest.txt — it contains a complete prompt for generating a social media queue.
 
@@ -1900,7 +1917,7 @@ jobs:
           CONFINE_CHECKER: ${{ steps.social_confine.outputs.checker }}
         run: |
           echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-social.json.mjs" | sha256sum --check --status
-          node "$RUNNER_TEMP/confine-social.json.mjs" check --state "$RUNNER_TEMP/confine-social.json" --sha "$CONFINE_SHA" --allow public/_social/
+          node "$RUNNER_TEMP/confine-social.json.mjs" check --state "$RUNNER_TEMP/confine-social.json" --sha "$CONFINE_SHA" --allow public/_social/raw-queue.json
 
       - name: Post-process social queue
         # Runs whenever a prompt was built, not only when the Claude step says
@@ -2072,7 +2089,14 @@ jobs:
             git reset -q --soft HEAD~1
           fi
           git reset HEAD -- . >/dev/null
-          git add public/_metrics/ public/_social/
+          git add public/_metrics/
+          # public/_social/ is published as is: only the JSON files and the
+          # prompt the pipeline writes there are committed, never whatever
+          # else turned up in the directory, nor an unjudged raw queue a
+          # failed step left behind (security audit round 3, N7). Both
+          # positive pathspecs always match tracked files, so the add cannot
+          # abort on "did not match any files".
+          git add -- ':(glob)public/_social/*.json' public/_social/prompt-latest.txt ':(exclude)public/_social/raw-queue.json'
           if git diff --cached --quiet; then
             echo "No metrics changes"
             exit 0
