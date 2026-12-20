@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-20T15:24:43Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "france"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.dailysabah.com/world/europe/hundreds-arrested-as-protests-disrupt-frances-holiday-shopping",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
