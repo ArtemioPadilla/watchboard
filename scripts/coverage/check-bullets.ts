@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { checkSummary, emptySummary, SummaryFileSchema, type EventContext, type SummaryFile } from '../../src/lib/coverage/bullets';
-import { summaryPath } from '../../src/lib/coverage/coverage-node';
+import { loadAllCoverage, storyKey, summaryPath } from '../../src/lib/coverage/coverage-node';
 
 const ROOT = process.cwd();
 const args = process.argv.slice(2);
@@ -40,7 +40,10 @@ export function trackerEvents(root: string, slug: string): Map<string, EventCont
     if (!/^\d{4}-\d{2}-\d{2}\.json$/.test(f)) continue;
     try {
       for (const e of JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as { id?: string; title?: string; detail?: string; sources?: { url?: string }[] }[]) {
-        if (e?.id && e.title) out.set(e.id, { title: e.title, detail: e.detail, sources: (e.sources ?? []).map((s) => s.url).filter((u): u is string => !!u) });
+        if (!e?.id || !e.title) continue;
+        const story = loadAllCoverage(root).get(storyKey(slug, e.id));
+        const coverage = (story?.items ?? []).filter((i) => i.url).map((i) => ({ url: i.url as string, headline: i.headline }));
+        out.set(e.id, { title: e.title, detail: e.detail, sources: (e.sources ?? []).map((s) => s.url).filter((u): u is string => !!u), ...(coverage.length ? { coverage } : {}) });
       }
     } catch { /* a broken partition is the validator's to report */ }
   }

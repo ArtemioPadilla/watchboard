@@ -34,10 +34,20 @@ describe('checkSummary', () => {
     expect(r.accepted).toEqual([]);
     expect(r.rejected.map((x) => x.reason)).toEqual([
       'figure 35 is not in the event or its sources',
-      'cites no source URL of the event',
+      'cites no source URL of the event or of its coverage',
       'pipeline wording',
       'text must be 20-280 characters',
     ]);
+  });
+  it('accepts a bullet citing an outlet of the coverage, with figures from its headline', () => {
+    const AP = 'https://apnews.com/article/peru-quake-toll';
+    const c = ctx({ events: new Map([['quake', { title: 'Magnitude 7.1 earthquake strikes southern Peru', detail: 'At least 21 people were killed.', sources: [SRC], coverage: [{ url: AP, headline: 'Peru quake toll climbs to 35 as rescuers dig' }] }]]) });
+    const r = checkSummary(emptySummary(), withBullets([
+      { text: 'The AP reports the death toll climbed to 35 as rescuers kept digging.', sources: [AP] },
+      { text: 'The AP reports 40 people are still missing in the south.', sources: [AP] },
+    ]), c);
+    expect(r.accepted).toHaveLength(1);
+    expect(r.rejected.map((x) => x.reason)).toEqual(['figure 40 is not in the event or its sources']);
   });
   it('accepts a figure found in the text of a cited source page', () => {
     const r = checkSummary(emptySummary(), withBullets([{ text: 'The death toll rose to 35, the civil defence agency said.', sources: [SRC] }]), ctx({ sourceText: new Map([[SRC, 'The toll rose to 35 on Thursday.']]) }));

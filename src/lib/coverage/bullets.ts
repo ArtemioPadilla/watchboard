@@ -47,6 +47,14 @@ export interface EventContext {
   title: string;
   detail?: string;
   sources: string[];
+  /**
+   * The other outlets the coverage clustering linked to this event
+   * (ontology/coverage): a bullet may cite one of them, and its headline counts
+   * as text the bullet's figures may come from. Before 2026-12-20 a bullet
+   * could cite only the event's own sources, so it could never say what the
+   * other outlets reported, and no agent wrote one.
+   */
+  coverage?: { url: string; headline: string | null }[];
 }
 
 export interface CheckContext {
@@ -95,12 +103,13 @@ export function bulletProblem(raw: unknown, eventId: string, ctx: CheckContext):
   if (/https?:\/\//.test(text)) return 'no URL in the text';
   if (PIPELINE_WORDS.test(text)) return 'pipeline wording';
   if (!Array.isArray(b.sources) || !b.sources.length) return 'no source URL';
-  const own = new Set(ev.sources.map((u) => urlKey(u)).filter(Boolean));
+  const headlineOf = new Map((ev.coverage ?? []).map((c) => [urlKey(c.url), c.headline ?? ''] as const));
+  const own = new Set([...ev.sources.map((u) => urlKey(u)), ...headlineOf.keys()].filter(Boolean));
   const cited = b.sources.filter((u): u is string => typeof u === 'string');
-  if (!cited.some((u) => own.has(urlKey(u)))) return "cites no source URL of the event";
+  if (!cited.some((u) => own.has(urlKey(u)))) return 'cites no source URL of the event or of its coverage';
   const notOwn = cited.filter((u) => !own.has(urlKey(u)));
-  if (notOwn.length) return `cites a URL the event does not: ${notOwn[0]}`;
-  const corpus = [ev.title, ev.detail ?? '', ...cited.map((u) => ctx.sourceText?.get(u) ?? '')].join(' ');
+  if (notOwn.length) return `cites a URL neither the event nor its coverage has: ${notOwn[0]}`;
+  const corpus = [ev.title, ev.detail ?? '', ...cited.map((u) => `${ctx.sourceText?.get(u) ?? ''} ${headlineOf.get(urlKey(u)) ?? ''}`)].join(' ');
   const known = new Set(figuresOf(corpus));
   const missing = figuresOf(text).filter((f) => !known.has(f));
   if (missing.length) return `figure ${missing[0]} is not in the event or its sources`;
