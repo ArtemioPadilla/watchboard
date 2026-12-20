@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-20T21:40:31Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "lebanon-war-2026"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/euronews.com/post/3n54umpogvx2e",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.arabnews.com/middle-east/lebanon-pm-warns-of-sedition-after-fatal-shooting-of-hezbollah-supporters-3017205",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
