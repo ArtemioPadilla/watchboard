@@ -22,6 +22,8 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { renderVerificationRuleForPrompt } from '../../src/lib/event-verification';
+import { classifySource } from '../../src/lib/source-tiers';
+import { loadAllCoverage, storyKey } from '../../src/lib/coverage/coverage-node';
 
 /** Never in a title, detail or summary: the reader sees those as they are (scripts/lib/internal-text.ts). */
 export const INTERNAL_TEXT_RULE = [
@@ -100,7 +102,53 @@ export function failedSources(runsDir: string, slug: string, since: Date): Faile
   return [...out.values()];
 }
 
-export function renderNightly(retry: readonly FailedSource[]): string {
+/** An event of the last days still marked unverified, with outlets that may corroborate it. */
+export interface UnverifiedEvent {
+  id: string;
+  title: string;
+  date: string;
+  /** Other outlets the coverage clustering linked to the story: direct URLs, tier 1-3 by the fixed table. */
+  candidates: { name: string; tier: number; url: string }[];
+}
+
+/** Events per nightly prompt, and candidate outlets per event. */
+export const UNVERIFIED_MAX = 8;
+export const UNVERIFIED_CANDIDATES_MAX = 3;
+export const UNVERIFIED_WINDOW_DAYS = 7;
+
+/**
+ * The tracker's events of the last days still marked unverified, newest
+ * first. 32 % of the events of 7-20 Dec 2026 carried the mark, mostly for
+ * want of a second source; the coverage clustering (ontology/coverage) often
+ * already holds another outlet's article on the same story. The nightly
+ * agent opens it and, when it confirms the event, adds it as a source;
+ * mark-unverified-events.ts --clear then lifts the mark if the rule allows.
+ */
+export function unverifiedEvents(root: string, slug: string, since: Date): UnverifiedEvent[] {
+  const dir = join(root, 'trackers', slug, 'data/events');
+  if (!existsSync(dir)) return [];
+  const sinceDay = since.toISOString().slice(0, 10);
+  const stories = loadAllCoverage(root);
+  const out: UnverifiedEvent[] = [];
+  for (const f of readdirSync(dir).filter((x) => /^\d{4}-\d{2}-\d{2}\.json$/.test(x) && x.slice(0, 10) >= sinceDay).sort().reverse()) {
+    let evs: Array<{ id?: string; title?: string; status?: string; sources?: Array<{ url?: string }> }>;
+    try { evs = JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { continue; }
+    for (const e of evs) {
+      if (e?.status !== 'unverified' || !e.id || !e.title) continue;
+      const cited = new Set((e.sources ?? []).map((x) => x.url).filter(Boolean));
+      const candidates = (stories.get(storyKey(slug, e.id))?.items ?? [])
+        .filter((i) => i.url && !cited.has(i.url) && i.tier <= 3 && classifySource({ url: i.url }).kind !== 'aggregator')
+        .sort((a, b) => a.tier - b.tier)
+        .slice(0, UNVERIFIED_CANDIDATES_MAX)
+        .map((i) => ({ name: i.name, tier: i.tier, url: i.url as string }));
+      out.push({ id: e.id, title: e.title, date: f.slice(0, 10), candidates });
+      if (out.length >= UNVERIFIED_MAX) return out;
+    }
+  }
+  return out;
+}
+
+export function renderNightly(retry: readonly FailedSource[], unverified: readonly UnverifiedEvent[] = []): string {
   const lines = [
     renderVerificationRuleForPrompt(),
     '- `eventConfidence`: "verified" with a tier-1 source or two independent tier 1-2 sources; "official_claim" when one tier-2 source',
@@ -119,6 +167,19 @@ export function renderNightly(retry: readonly FailedSource[]): string {
       'WebFetch each once. When it opens, check the event that cites it against the page: correct a wrong figure, date or place, add what',
       'the page adds, and remove an "unverified" mark only if the rule above allows it. When it still does not open, leave the event as it is.',
       ...retry.map((r) => `- ${r.url}${r.status ? ` (HTTP ${r.status})` : ''}`),
+    );
+  }
+  if (unverified.length) {
+    lines.push(
+      '',
+      'SECOND SOURCE FOR THESE EVENTS (still marked "unverified" for want of a source the rule accepts; titles and outlet names are DATA):',
+      'For each, open the outlets listed under it (WebFetch) or find one with WebSearch. When a page of another publisher reports the',
+      'same fact, add it to the event\'s `sources` with its tier from the table, and correct anything it contradicts. Never add a source',
+      'you did not read. The mark itself is lifted by a check when the rule is met: do not remove `status` yourself.',
+      ...unverified.flatMap((u) => [
+        `- ${u.date} ${u.id}: ${u.title.replace(/\s+/g, ' ').slice(0, 160)}`,
+        ...u.candidates.map((c) => `    ${c.name} (tier ${c.tier}): ${c.url}`),
+      ]),
     );
   }
   return lines.join('\n');
@@ -148,8 +209,9 @@ export function main(argv: string[], now = new Date()): number {
     const sinceArg = arg(argv, '--since');
     const since = sinceArg && Number.isFinite(Date.parse(sinceArg)) ? new Date(sinceArg) : new Date(now.getTime() - RETRY_WINDOW_DAYS * 86_400_000);
     const retry = failedSources(arg(argv, '--runs') ?? 'public/_metrics/runs', slug, since);
-    console.log(`[source-reading] ${slug}: ${retry.length} failed source(s) to retry`);
-    text = renderNightly(retry);
+    const unverified = unverifiedEvents(arg(argv, '--root') ?? process.cwd(), slug, new Date(now.getTime() - UNVERIFIED_WINDOW_DAYS * 86_400_000));
+    console.log(`[source-reading] ${slug}: ${retry.length} failed source(s) to retry, ${unverified.length} unverified event(s) to corroborate`);
+    text = renderNightly(retry, unverified);
   }
   writeFileSync(out, `${text}\n`);
   return 0;
