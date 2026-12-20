@@ -183,6 +183,13 @@ describe('light RSS feeds: real publication date (P-06)', () => {
     expect(skipped).toEqual({ 'too-old': 1, undated: 1 });
   });
 
+  it('keeps the item description as the candidate\'s feed summary (2026-12-20)', async () => {
+    const { parseLightFeedItems } = await import('./hourly-light-scan');
+    const xml = rss('<item><title>Landslide in Peru</title><link>https://example.test/p</link><pubDate>Tue, 08 Dec 2026 10:30:00 GMT</pubDate>'
+      + '<description><![CDATA[<p>Rescuers searched for <b>survivors</b> on Tuesday after the landslide.</p>]]></description></item>');
+    expect(parseLightFeedItems(xml, feed, NOW)[0].summary).toBe('Rescuers searched for survivors on Tuesday after the landslide.');
+  });
+
   it('reads Atom published dates and href links, and single-item feeds', async () => {
     const { parseLightFeedItems } = await import('./hourly-light-scan');
     const atom = `<feed><entry><title>Atom item</title><link href="https://example.test/a"/><published>2026-12-08T09:00:00Z</published></entry></feed>`;

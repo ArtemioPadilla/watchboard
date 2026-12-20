@@ -7,6 +7,11 @@
  *                                      status, temporal, domain, region
  *   <out-dir>/hourly-context-urls.json {slug: [source URLs cited by events
  *                                      filed in the last <days> days]}
+ *   <out-dir>/hourly-context-unverified.json {slug: [titles of those events
+ *                                      marked "unverified"]} — a same-story
+ *                                      item from another outlet is their
+ *                                      second source, not a duplicate
+ *                                      (2026-12-20, round-3 audit agents #4)
  *
  * Before this the agent saw only `matchedTracker` (a keyword guess) and the
  * slugs that happened to have recent events, so it could not move an item to
@@ -112,6 +117,33 @@ export function recentSourceUrls(trackersDir: string, now: Date, days = 3): Reco
   return result;
 }
 
+/** Per tracker; the newest files are read first. */
+export const UNVERIFIED_PER_TRACKER = 15;
+
+/** Titles of events marked `status: "unverified"` in the partitions of the last `days` days. */
+export function recentUnverifiedTitles(trackersDir: string, now: Date, days = 3): Record<string, string[]> {
+  const cutoffDay = new Date(now.getTime() - days * 86_400_000).toISOString().slice(0, 10);
+  const result: Record<string, string[]> = {};
+  if (!existsSync(trackersDir)) return result;
+  for (const slug of readdirSync(trackersDir).sort()) {
+    const evDir = join(trackersDir, slug, 'data', 'events');
+    if (!existsSync(evDir)) continue;
+    const titles: string[] = [];
+    for (const f of readdirSync(evDir).filter((f) => (f.match(DAY_FILE)?.[1] ?? '') >= cutoffDay).sort().reverse()) {
+      const events = readJson(join(evDir, f));
+      if (!Array.isArray(events)) continue;
+      for (const e of events) {
+        const o = e && typeof e === 'object' ? (e as Record<string, unknown>) : null;
+        const title = str(o?.title);
+        if (o?.status === 'unverified' && title) titles.push(title);
+      }
+      if (titles.length >= UNVERIFIED_PER_TRACKER) break;
+    }
+    if (titles.length) result[slug] = titles.slice(0, UNVERIFIED_PER_TRACKER);
+  }
+  return result;
+}
+
 function arg(argv: string[], flag: string): string | undefined {
   const i = argv.indexOf(flag);
   return i >= 0 ? argv[i + 1] : undefined;
@@ -132,9 +164,12 @@ export function main(argv: string[], now = new Date(), log: (s: string) => void 
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, 'tracker-catalog.json'), JSON.stringify(catalog, null, 1));
   writeFileSync(join(outDir, 'hourly-context-urls.json'), JSON.stringify(urls, null, 1));
+  const unverified = recentUnverifiedTitles(trackersDir, now, Number.isFinite(days) && days > 0 ? days : 3);
+  writeFileSync(join(outDir, 'hourly-context-unverified.json'), JSON.stringify(unverified, null, 1));
   const active = catalog.filter((c) => c.status === 'active').length;
   const urlCount = Object.values(urls).reduce((n, u) => n + u.length, 0);
-  log(`Tracker catalog: ${catalog.length} trackers (${active} active); recent source URLs: ${urlCount} across ${Object.keys(urls).length} trackers`);
+  const unverifiedCount = Object.values(unverified).reduce((n, t) => n + t.length, 0);
+  log(`Tracker catalog: ${catalog.length} trackers (${active} active); recent source URLs: ${urlCount} across ${Object.keys(urls).length} trackers; unverified events: ${unverifiedCount}`);
   return 0;
 }
 

@@ -105,7 +105,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `ELEVENLABS_VOICE_EN` | CI scripts | `scripts/narrate-elevenlabs.ts` |
 | `ELEVENLABS_VOICE_ES` | CI scripts | `scripts/narrate-elevenlabs.ts` |
 | `ELIGIBLE_SLUGS` | CI scripts | `scripts/generate-review-manifest.ts` |
-| `ENTRY_DATA` | CI scripts | `scripts/ci/write-breaking-digest.ts` |
+| `ENTRY_DATA` | CI scripts | `scripts/ci/prefetch-sources.ts`, `scripts/ci/write-breaking-digest.ts` |
 | `EVENT_ISSUE` | CI scripts | `scripts/story-queue.ts` |
 | `EXECUTION_FILE` | CI scripts | `scripts/ci/structured-output.ts`, `scripts/ci/write-breaking-digest.ts`, `scripts/kpi-refresh-check.ts` |
 | `FRESHNESS_CADENCE_FACTOR` | CI scripts | `scripts/check-data-freshness.ts` |
@@ -128,6 +128,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `KPI_REFRESH_ADAPTIVE` | CI scripts | `scripts/kpi-refresh-pick.ts` |
 | `KPI_REFRESH_TRACKERS` | CI scripts | `scripts/kpi-refresh-pick.ts` |
 | `MAX_BACKFILL_GAPS` | CI scripts | `scripts/backfill-gaps.ts` |
+| `MERGED_EVENTS_FILE` | CI scripts | `scripts/ci/write-breaking-digest.ts` |
 | `META_FB_PAGE_ID` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/meta-publish.ts` |
 | `META_GRAPH_API_VERSION` | CI scripts | `scripts/lib/meta-publish.ts` |
 | `META_IG_USER_ID` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/meta-publish.ts` |

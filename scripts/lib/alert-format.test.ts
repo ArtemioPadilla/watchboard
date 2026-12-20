@@ -44,7 +44,9 @@ const input = (c: { title: string; url: string; source?: string; sourceTier?: 1 
 describe('publisherOf: tier from src/lib/source-tiers.ts, never better than the feed hint', () => {
   it.each([
     [REUTERS_BSKY, 'Reuters', 2],
-    [{ ...REUTERS_BSKY, url: 'https://bsky.app/profile/bnonews.com/post/3y' }, 'bnonews.com', 2],
+    // A listed outlet since 2026-12-20 (an unlisted domain is tier 3 now).
+    [{ ...REUTERS_BSKY, url: 'https://bsky.app/profile/bnonews.com/post/3y' }, 'BNO News', 2],
+    [{ ...REUTERS_BSKY, url: 'https://bsky.app/profile/someblog.net/post/3y' }, 'someblog.net', 3],
     [OSINT_BSKY, '@osinttechnical.bsky.social (Bluesky)', 4],
     [DISCLOSE_TG, '@disclosetv (Telegram)', 4],
     [{ title: 'x', url: 'https://t.me/insiderpaper/1', sourceTier: 3 as const }, '@insiderpaper (Telegram)', 4],
@@ -53,7 +55,7 @@ describe('publisherOf: tier from src/lib/source-tiers.ts, never better than the 
     [{ ...GN_REUTERS, title: 'Israel strikes Beirut suburb - Some Local Blog' }, 'Some Local Blog', 4],
     [{ ...GN_REUTERS, url: 'https://news.yahoo.com/israel-strikes-123.html' }, 'Reuters', 4],
     [BBC, 'BBC', 2],
-    [{ title: 'GDACS Red earthquake alert', url: 'https://www.gdacs.org/report.aspx?eventid=1#red', source: 'gdacs', sourceTier: 1 as const }, 'GDACS', 2],
+    [{ title: 'GDACS Red earthquake alert', url: 'https://www.gdacs.org/report.aspx?eventid=1#red', source: 'gdacs', sourceTier: 1 as const }, 'GDACS', 1],
   ])('%#: %o → %s, tier %i', (c, name, tier) => {
     const p = publisherOf(c);
     expect(p.name).toBe(name);

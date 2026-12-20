@@ -425,6 +425,18 @@ export const MetricsRunSchema = z.object({
     sharedArticleShare: z.number(),
     examples: z.array(z.object({ event: z.string(), other: z.string(), rule: z.string() })).optional(),
   }).optional(),
+  /**
+   * Hourly act runs: which of the item's sources scripts/ci/prefetch-sources.ts
+   * could read (2026-12-20). The nightly retries the failed ones for the
+   * tracker (scripts/prompts/source-reading.ts).
+   */
+  sourceFetch: z.array(z.object({
+    url: z.string(),
+    kind: z.string(),
+    ok: z.boolean(),
+    status: z.number().optional(),
+    error: z.string().optional(),
+  })).optional(),
 });
 
 export const MetricsIndexEntrySchema = z.object({

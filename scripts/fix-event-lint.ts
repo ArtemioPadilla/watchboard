@@ -21,6 +21,13 @@
  *              same when their words overlap by `DIGEST_SIMILARITY`
  *              (figures folded, so an advancing day counter does not make
  *              them different) and they are at most 30 days apart.
+ *   internal-text  a pipeline note in an event's public `detail` or
+ *              `summary` ("The article could not be opened (HTTP 403), so…",
+ *              ", per a feed summary", "by this job", "Watchboard could
+ *              not…") → the sentence or clause moves to `confidenceReason`
+ *              (scripts/lib/internal-text.ts). Only when unambiguous: a
+ *              sentence that also states a figure, or a title, is left to the
+ *              linter (2026-12-20 audit: 178 of 435 December files).
  *   stray      a non-JSON file anywhere under the tracker's `data/` or
  *              `data-<locale>/` (an editor's `2026-12-14.json.new`, a
  *              script an agent left next to the data), or a symbolic link
@@ -45,15 +52,16 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, unlinkSync } from
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { normalizeUrl } from './lib/event-lint';
+import { cleanEventText } from './lib/internal-text';
 import { strayDataFiles } from './lib/stray-data-files';
-import { parseLocated, prop, removeProp, replaceValue, spliceOrStringify, type JsonNode, type TextEdit } from './lib/json-splice';
+import { appendProp, parseLocated, prop, removeProp, replaceValue, spliceOrStringify, type JsonNode, type TextEdit } from './lib/json-splice';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-export type FixKind = 'year' | 'thumbnail' | 'digest' | 'stray';
+export type FixKind = 'year' | 'thumbnail' | 'digest' | 'stray' | 'internal-text';
 
 export interface LintFix {
   kind: FixKind;
@@ -90,7 +98,7 @@ export function fixedYear(year: unknown, partition: string): string | null {
 /** Plan the year and thumbnail fixes of one `events/YYYY-MM-DD.json` file. */
 export function planEventFile(
   text: string,
-  ctx: { tracker: string; file: string; partition: string; fixYear?: boolean; fixThumbnails?: boolean },
+  ctx: { tracker: string; file: string; partition: string; fixYear?: boolean; fixThumbnails?: boolean; fixInternalText?: boolean },
 ): { text: string; fixes: LintFix[]; spliced: boolean } | null {
   const data = JSON.parse(text) as unknown;
   const root = parseLocated(text);
@@ -108,6 +116,21 @@ export function planEventFile(
         edits.push(replaceValue(node, 'year', next)!);
         fixes.push({ kind: 'year', tracker: ctx.tracker, file: ctx.file, id, detail: `"${String(e.year)}" → "${next}"` });
         e.year = next;
+      }
+    }
+    if (ctx.fixInternalText !== false) {
+      const before = { detail: e.detail, summary: e.summary, confidenceReason: e.confidenceReason };
+      const clean = cleanEventText(e);
+      if (clean.changed) {
+        for (const key of ['detail', 'summary'] as const) {
+          if (e[key] !== before[key]) edits.push(replaceValue(node, key, e[key])!);
+        }
+        edits.push(
+          typeof before.confidenceReason === 'string' && prop(node, 'confidenceReason')
+            ? replaceValue(node, 'confidenceReason', e.confidenceReason)!
+            : appendProp(text, node, 'confidenceReason', e.confidenceReason),
+        );
+        fixes.push({ kind: 'internal-text', tracker: ctx.tracker, file: ctx.file, id, detail: `moved to confidenceReason: ${clean.removed.join(' | ').slice(0, 160)}` });
       }
     }
     if (ctx.fixThumbnails !== false && Array.isArray(e.media)) {
@@ -308,12 +331,13 @@ function main(argv: string[]): number {
   const write = !argv.includes('--dry-run');
   const res = fixAll({ trackersDir, trackers, since, thumbnailsSince, write });
   const count = (k: FixKind) => res.fixes.filter((f) => f.kind === k).length;
-  const summary = { year: count('year'), thumbnail: count('thumbnail'), digest: count('digest'), stray: count('stray'), reserialised: res.reserialised };
+  const summary = { year: count('year'), thumbnail: count('thumbnail'), internalText: count('internal-text'), digest: count('digest'), stray: count('stray'), reserialised: res.reserialised };
   if (argv.includes('--json')) {
     console.log(JSON.stringify({ write, ...summary, fixes: res.fixes }, null, 2));
   } else {
     console.log(
       `[fix-event-lint] ${write ? 'fixed' : 'dry run:'} ${summary.year} imprecise years, ${summary.thumbnail} page-URL thumbnails, ` +
+        `${summary.internalText} events with pipeline notes in their text, ` +
         `${summary.digest} repeated quiet digests, ${summary.stray} stray files`,
     );
     if (argv.includes('--list')) for (const f of res.fixes) console.log(`  ${f.kind.padEnd(9)} ${f.tracker}/${f.file} ${f.id} — ${f.detail}`);

@@ -47,10 +47,20 @@ export function readTriageLog(path: string): TriageLog {
 }
 
 /** Atomic write: tmp + rename (rename is atomic on POSIX). */
+/**
+ * A candidate's feed description (`summary`) is source text for the act job,
+ * read from the pending queue; the audit log does not need it, and keeping it
+ * there would grow a file the audit page downloads by ~400 bytes an entry.
+ */
+function withoutFeedSummary(this: unknown, key: string, value: unknown): unknown {
+  if (key === 'summary' && this && typeof this === 'object' && 'feedOrigin' in this && 'url' in this) return undefined;
+  return value;
+}
+
 function writeTriageLog(log: TriageLog, path: string): void {
   mkdirSync(dirname(path), { recursive: true });
   const tmpPath = `${path}.tmp`;
-  writeFileSync(tmpPath, JSON.stringify(log, null, 2), 'utf8');
+  writeFileSync(tmpPath, JSON.stringify(log, withoutFeedSummary, 2), 'utf8');
   renameSync(tmpPath, path);
 }
 

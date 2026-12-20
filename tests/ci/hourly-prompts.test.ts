@@ -126,10 +126,12 @@ describe('hourly act prompt (AI-03)', () => {
     expect(actPrompt).toMatch(/non-null `thumbnail`/);
     expect(actPrompt).toMatch(/Never put the article URL in `thumbnail`/);
     expect(actPrompt).not.toMatch(/populate the `media` array/);
-    const prefetch = step('Pre-fetch media thumbnails');
-    expect(prefetch).not.toMatch(/thumbnail:\s*thumbnail\s*\|\|\s*url/);
-    expect(prefetch).not.toMatch(/thumbnail:\s*url\b/);
-    expect(prefetch).toMatch(/thumbnail: null, source: 'unknown'/);
+    // The reading moved to scripts/ci/prefetch-sources.ts (2026-12-20): a
+    // picture only after imageGate() and a byte probe, never the page.
+    const prefetch = step('Read the sources');
+    expect(prefetch).toMatch(/\n\s+id: media\n/);
+    expect(prefetch).toContain('npx tsx scripts/ci/prefetch-sources.ts');
+    expect(prefetch).toContain('bash scripts/ci/set-output-file.sh prefetch /tmp/media-prefetch.json');
   });
 
   it('files the event under the day it happened, after checking date, source and duplicates', () => {
@@ -204,5 +206,25 @@ describe('hourly triage prompt (AI-03)', () => {
     // The fields parse-triage-plan.ts reads are still there.
     expect(triagePrompt).toMatch(/"updates": \[\{"tracker": "slug", "events": \[\{"summary"/);
     expect(triagePrompt).toMatch(/"newTrackers": \[\{"suggestedSlug"/);
+  });
+});
+
+describe('hourly act reads the sources first (2026-12-20, round-3 audit)', () => {
+  it('hands the source text, the same-story list and the rules to the agent as step outputs', () => {
+    for (const out of ['prefetch', 'sourcetext', 'corroboration', 'rules']) expect(actPrompt).toContain(`\${{ steps.media.outputs.${out} }}`);
+    const read = step('Read the sources');
+    expect(read).toContain('scripts/prompts/source-reading.ts act --out /tmp/source-rules.txt');
+    expect(read).toMatch(/--candidates \/tmp\/hourly-candidates\.json --pending public\/_hourly\/pending-candidates\.json/);
+  });
+  it('settles the new events before the lint, and the digest follows the merge map', () => {
+    const settle = step('Settle the new events');
+    expect(settle).toContain('scripts/ci/settle-new-events.ts --tracker "$TRACKER" --out /tmp/merged-events.json');
+    expect(SRC.indexOf('- name: Settle the new events')).toBeLessThan(SRC.indexOf('- name: Lint new events'));
+    expect(step('Write digest entry')).toContain('MERGED_EVENTS_FILE: /tmp/merged-events.json');
+  });
+  it('records which sources were read in the run file, and gives the triage the unverified titles', () => {
+    expect(step('Collect metrics')).toContain('sourceFetch');
+    expect(SRC).toMatch(/\/tmp\/hourly-candidates\.json\n\s+if-no-files-found: warn/);
+    expect(SRC).toContain('${{ steps.triage_ctx.outputs.rules }}');
   });
 });

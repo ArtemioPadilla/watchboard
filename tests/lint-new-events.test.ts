@@ -69,8 +69,10 @@ describe('the 2026-12 fact-check, replayed', () => {
   });
 
   // What a deterministic offline check cannot see: an exaggerated frame
-  // (general #1), a date error with no date in the URL (general #16, #29;
-  // conflicto #14 cites only a Google News link). Pinned so a future rule
+  // (general #1), a date error with no date in the URL (general #16, #29).
+  // Conflicto #14 cites only a Google News link: its date is still not
+  // checkable, but since 2026-12-20 the one "unverified" rule rejects it for
+  // resting on tier 4 alone. Pinned so a future rule
   // that starts catching them updates the fixture deliberately.
   it.each(undetectable.map((c) => [c.tag, c.verdict, c] as const))('%s (%s) is not detectable offline', (_tag, _verdict, c) => {
     expect(lintCase(c).filter((i) => i.severity === 'error')).toEqual([]);
@@ -131,6 +133,8 @@ describe('lintRepo on a git checkout', () => {
     expect(report.newEvents).toBe(2);
     expect(report.issues.map((i) => [i.file, i.id, i.rule, i.severity])).toEqual([
       ['trackers/demo/data/events/2026-12-02.json', 'gn-tier2', 'source-tier', 'error'],
+      // Its only source is tier 4 by the table: the one "unverified" rule marks it (2026-12-20).
+      ['trackers/demo/data/events/2026-12-02.json', 'gn-tier2', 'unverified-high-impact', 'error'],
     ]);
   });
 
@@ -155,6 +159,7 @@ describe('lintRepo on a git checkout', () => {
     await main(['--github', '--no-triage'], (s) => out.push(s), dir);
     expect(out.filter((l) => l.startsWith('::'))).toEqual([
       expect.stringMatching(/^::error file=trackers\/demo\/data\/events\/2026-12-02\.json,title=source-tier::gn-tier2: /),
+      expect.stringMatching(/^::error file=trackers\/demo\/data\/events\/2026-12-02\.json,title=unverified-high-impact::gn-tier2: /),
     ]);
   });
 });

@@ -175,8 +175,8 @@ describe('nightly update prompt (AI-02)', () => {
     expect(p).toMatch(/WebFetch at least 3 candidate articles/);
   });
 
-  it('uses an evidence ladder instead of an all-or-nothing two-source bar (N1)', () => {
-    expect(p).toMatch(/Evidence ladder/);
+  it('records an event with one source instead of an all-or-nothing two-source bar (N1)', () => {
+    expect(p).toMatch(/Record a real event even with one source/);
     expect(p).not.toMatch(/only if you find real events with 2\+ sources/);
   });
 
@@ -206,9 +206,13 @@ describe('nightly update prompt (AI-02)', () => {
   });
 
   it('states the sourcing bar for high-impact events and marks the rest unverified (E4-09)', () => {
-    expect(p).toMatch(/HIGH-IMPACT events/);
-    expect(p).toMatch(/"status": "unverified"/);
+    // One rule (2026-12-20): the text comes from src/lib/event-verification.ts
+    // through scripts/prompts/source-reading.ts, not from the workflow.
+    expect(p).toMatch(/follow UNVERIFIED below/);
+    expect(p).toContain('${{ steps.ctx.outputs.sources }}');
     const src = readFileSync(join(WF_DIR, 'update-data.yml'), 'utf8');
+    expect(src).toMatch(/scripts\/prompts\/source-reading\.ts nightly --slug "\$SLUG"/);
+    expect(src).toMatch(/set-output-file\.sh sources \/tmp\/source-rules\.txt/);
     const mark = src.indexOf('npx tsx scripts/mark-unverified-events.ts');
     expect(mark).toBeGreaterThan(0);
     // Guarded until the script is on main, and run before Zod and the commit.

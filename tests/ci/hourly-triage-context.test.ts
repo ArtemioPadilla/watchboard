@@ -89,3 +89,19 @@ describe('main', () => {
     expect(logs[0]).toMatch(/::error::/);
   });
 });
+
+describe('recentUnverifiedTitles (2026-12-20, round-3 audit agents #4)', () => {
+  it('lists the titles of recent events marked unverified, per tracker', async () => {
+    const { recentUnverifiedTitles } = await import('../../scripts/ci/hourly-triage-context');
+    const dir = fixture();
+    writeFileSync(join(dir, 'mh370', 'data', 'events', '2026-12-07.json'), JSON.stringify([
+      { id: 'u', title: 'Debris found off Madagascar', status: 'unverified', sources: [] },
+      { id: 'v', title: 'Search resumes', sources: [] },
+    ]));
+    writeFileSync(join(dir, 'mh370', 'data', 'events', '2026-11-20.json'), JSON.stringify([{ id: 'o', title: 'Old', status: 'unverified' }]));
+    expect(recentUnverifiedTitles(dir, NOW, 3)).toEqual({ mh370: ['Debris found off Madagascar'] });
+    const out = mkdtempSync(join(tmpdir(), 'triage-out-'));
+    expect(main(['--trackers', dir, '--out', out], NOW, () => {})).toBe(0);
+    expect(JSON.parse(readFileSync(join(out, 'hourly-context-unverified.json'), 'utf8'))).toEqual({ mh370: ['Debris found off Madagascar'] });
+  });
+});

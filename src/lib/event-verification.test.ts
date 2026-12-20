@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { assessEvent, effectiveTier, isHighImpact, registrableDomain, reportsDeaths, sourceOrigin, statusFor } from './event-verification';
+import { agentReason, clearableMark, renderVerificationRuleForPrompt, verificationStatus } from './event-verification';
 import { TimelineEventSchema } from './schemas';
 
 const ev = (title: string, sources: unknown[], extra: Record<string, unknown> = {}) => ({
@@ -101,5 +102,63 @@ describe('schema', () => {
     expect(TimelineEventSchema.safeParse({ ...base, status: 'unverified' }).success).toBe(true);
     expect(TimelineEventSchema.safeParse(base).success).toBe(true);
     expect(TimelineEventSchema.safeParse({ ...base, status: 'verified' }).success).toBe(false);
+  });
+});
+
+describe('the one "unverified" rule (2026-12-20, round-3 audit)', () => {
+  const reuters = { name: 'Reuters', tier: 2, url: 'https://www.reuters.com/world/x-2026-12-19/' };
+  const gn = { name: 'Google News', tier: 4, url: 'https://news.google.com/rss/articles/CBMi9' };
+  const deadly = (extra: Record<string, unknown> = {}) => ({ title: 'Strike kills 12 in Sanaa', sources: [reuters], ...extra });
+
+  it('marks a high-impact event below the bar, and an all-tier-4 partition event whatever its impact', () => {
+    expect(verificationStatus({ title: 'Strike kills 12', sources: [gn] })).toMatchObject({ status: 'unverified', rule: 'bar' });
+    expect(verificationStatus({ title: 'Talks resume in Doha', sources: [gn] })).toMatchObject({ status: 'unverified', rule: 'tier4-only' });
+    expect(verificationStatus({ title: 'Talks resume in Doha', sources: [gn] }, { scope: 'timeline' }).status).toBeUndefined();
+    expect(verificationStatus(deadly()).status).toBeUndefined();
+  });
+
+  it('treats an unread source the same in any wording (verb-independent)', () => {
+    for (const confidenceReason of [
+      'The Reuters page could not be opened.',
+      'The article could not be read when this was written.',
+      'Google News link could not be resolved to the original.',
+      'Article body could not be retrieved.',
+      'Fetch failed (HTTP 403).',
+      'Paywalled; headline only.',
+      'Details come from the feed summary only.',
+      'We were unable to access the page.',
+    ]) {
+      expect(verificationStatus(deadly({ confidenceReason })), confidenceReason).toMatchObject({ status: 'unverified', rule: 'not-read' });
+      expect(clearableMark(deadly({ confidenceReason, status: 'unverified' })), confidenceReason).toBe(false);
+    }
+  });
+
+  it('a read failure on a quiet event is not high impact, except in a breaking run', () => {
+    const quiet = { title: 'Court blocks Harvard student ban', sources: [reuters], confidenceReason: 'The full article could not be read.' };
+    expect(verificationStatus(quiet).status).toBeUndefined();
+    expect(verificationStatus(quiet, { breaking: true })).toMatchObject({ status: 'unverified', rule: 'not-read' });
+  });
+
+  it('clears only marks whose reason blames a source tier, never a doubt about the claim', () => {
+    const bsky = { name: 'Reuters', tier: 2, url: 'https://bsky.app/profile/reuters.com/post/3n4' };
+    expect(clearableMark(deadly({ sources: [bsky], status: 'unverified', confidenceReason: 'Only source is a Bluesky post (tier 4).' }))).toBe(true);
+    expect(clearableMark(deadly({ status: 'unverified', confidenceReason: 'Houthi claim, not independently confirmed.' }))).toBe(false);
+    expect(clearableMark(deadly({ status: 'unverified' }))).toBe(true);
+    expect(clearableMark(deadly())).toBe(false); // nothing to clear
+  });
+
+  it('agentReason separates the three kinds of reason', () => {
+    expect(agentReason({ confidenceReason: 'Bluesky social post, tier 4' })).toMatchObject({ tierOnly: true, readFailure: false, claimDoubt: false });
+    expect(agentReason({ confidenceReason: 'could not be opened' })).toMatchObject({ readFailure: true, tierOnly: false });
+    expect(agentReason({ confidenceReason: 'Ministry denies the report' })).toMatchObject({ claimDoubt: true });
+    expect(agentReason({})).toMatchObject({ readFailure: false, claimDoubt: false, tierOnly: false, text: '' });
+  });
+
+  it('renders the rule for prompts with all three conditions', () => {
+    const t = renderVerificationRuleForPrompt({ breaking: true });
+    expect(t).toMatch(/every event is HIGH IMPACT/);
+    expect(t).toMatch(/every source is tier 4/);
+    expect(t).toMatch(/could not read/);
+    expect(renderVerificationRuleForPrompt()).toMatch(/title that reports deaths/);
   });
 });

@@ -172,3 +172,26 @@ describe('buildHeavyTriageEntries (P-09)', () => {
     expect(readTriageLog(main).entries).toHaveLength(0);
   });
 });
+
+describe('the model\'s reasons (2026-12-20, round-3 audit agents #5)', () => {
+  it('records decisions[] reason and confidence per candidate; the plan still decides', () => {
+    const candidates = [cand('https://a.test/1', 'iran-conflict'), cand('https://a.test/2'), cand('https://a.test/3/'), cand('https://a.test/4')];
+    const plan = {
+      decisions: [
+        { url: 'https://a.test/1', decision: 'update', tracker: 'iran-conflict', confidence: 0.85, reason: 'New strike, not in recent titles', publishedAt: '2026-12-08T03:00:00Z' },
+        { url: 'https://a.test/2', decision: 'discard', tracker: null, confidence: 0.9, reason: 'Opinion piece' },
+        { url: 'https://a.test/3', decision: 'update', tracker: 'gaza-war', confidence: 0.7, reason: 'Toll rises' },
+        { url: 'not-a-url-but-a-key', decision: 'discard', confidence: 2, reason: '' },
+      ],
+      updates: [{ tracker: 'iran-conflict', events: [{ summary: 'Strike on X', sources: ['https://a.test/1'], timestamp: '2026-12-08T03:00:00Z' }] }],
+    };
+    const byUrl = new Map(buildHeavyTriageEntries({ ...base, candidates, plan }).map((e) => [e.candidate.url, e]));
+    expect(byUrl.get('https://a.test/1')).toMatchObject({ decision: 'update', confidence: 0.85 });
+    expect(byUrl.get('https://a.test/1')!.reason).toMatch(/\[model: New strike, not in recent titles\]/);
+    expect(byUrl.get('https://a.test/2')).toMatchObject({ decision: 'discard', confidence: 0.9, reason: 'heavy triage: discard — Opinion piece' });
+    // Trailing slash and all: matched by URL key. Said update, the plan did not carry it.
+    expect(byUrl.get('https://a.test/3/')!.reason).toMatch(/Toll rises \(decisions\[\] said update gaza-war, but no plan entry cites this URL\)/);
+    // No decision for it: the old wording.
+    expect(byUrl.get('https://a.test/4')).toMatchObject({ decision: 'discard', confidence: 0, reason: 'heavy triage: not cited by any update or new tracker in the plan' });
+  });
+});

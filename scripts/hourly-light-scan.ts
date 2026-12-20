@@ -46,6 +46,7 @@ import {
   splitPending,
   PENDING_MAX_AGE_HOURS,
   normalizeCandidate,
+  feedSummary,
   parsePublishedAt,
   checkFreshness,
   withTimeout,
@@ -157,11 +158,12 @@ export function parseLightFeedItems(
     const ts = parsePublishedAt(item.pubDate ?? item.published ?? item.updated ?? item['dc:date']);
     const stale = checkFreshness(ts, now);
     if (stale || !ts) { bump(skipped, stale ?? 'undated'); continue; }
+    const summary = feedSummary(item.description ?? item.summary ?? item['media:description'], String(title));
     out.push(normalizeCandidate(
       { title: String(title), url: link, source: feed.source, timestamp: ts },
       null,
       'rss',
-      { sourceTier: feed.tier },
+      { sourceTier: feed.tier, ...(summary ? { summary } : {}) },
     ));
   }
   return out;

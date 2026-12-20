@@ -128,3 +128,115 @@ export function assessEvent(ev: EventInput, opts: { breaking?: boolean } = {}): 
 export function statusFor(ev: EventInput, opts: { breaking?: boolean } = {}): EventStatus | undefined {
   return assessEvent(ev, opts).verified ? undefined : 'unverified';
 }
+
+// ── One rule for "unverified" (2026-12-20, round-3 audit, agents #3 and data #4) ──
+//
+// Until now three places decided the mark with three rules: the bar above
+// (lint, prompts), mark-unverified-events.ts's own extra rules (every source
+// tier 4; which marks `--clear` may remove) and the prompts' wording, which
+// left a page the agent could not open to the agent's choice — 11 of 27 such
+// events marked, 16 not — and `--clear` cleared "could not be read" while
+// it kept "could not be opened". Everything that decides the mark now asks
+// `verificationStatus()` and `clearableMark()` here.
+
+/** Every source is tier 4 by the table (at least one source). */
+export function allSourcesTier4(ev: { sources?: unknown }): boolean {
+  const sources: SourceInput[] = Array.isArray(ev.sources) ? ev.sources.filter((s) => s && typeof s === 'object') : [];
+  return sources.length > 0 && sources.every((s) => effectiveTier(s) >= 4);
+}
+
+/** A `confidenceReason` that blames the tier of a source (the table's old rating), not the claim. */
+export const TIER_CAUSE = /\btier[- ]?4\b|\bsocial[- ]?(?:media|domain|post)\b|\bbluesky\b|\baggregator\b/i;
+
+/**
+ * A `confidenceReason` that says the agent could not read what it cites, in
+ * any wording: "could not be opened / fetched / read / retrieved /
+ * resolved", "unable to access", "HTTP 403", "paywalled", "headline only",
+ * "from the feed summary". The verb used to decide whether `--clear` kept
+ * the mark (data audit #4: 29 "could not be read" cleared, 28 "could not be
+ * opened" kept).
+ */
+export const READ_FAILURE =
+  /\b(?:could ?n[o']t|can ?n[o']t|cannot|(?:was|were)? ?unable to|failed to|not able to)\s+(?:be\s+)?(?:open|fetch|read|retriev|resolv|access|load|reach)\w*|\b(?:HTTP|status)\s*[45]\d\d\b|\bpaywall(?:ed)?\b|\b(?:only|just) (?:the|a) (?:headline|title|feed)\b|\bheadline only\b|\b(?:feed|triage)(?:'s)? (?:summary|headline|description|item|data)\b/i;
+
+/**
+ * A `confidenceReason` that doubts the claim itself: unconfirmed, attributed,
+ * denied, disputed, from partisan media. The table cannot overrule that.
+ */
+export const CLAIM_DOUBT =
+  /\b(?:unconfirmed|attributed to|assertion|the claim is|not independently|independent(?:ly)? confirm|anonymous|propaganda|den(?:y|ies|ied)|disputed|contradict\w*|claim\w* (?:comes?|is|are) from|according to (?:\w+ )?(?:state |rebel |houthi |hamas |militant )?media)\b/i;
+
+/** What the agent recorded in `confidenceReason`, as far as the mark is concerned. */
+export function agentReason(ev: { confidenceReason?: unknown }): { readFailure: boolean; claimDoubt: boolean; tierOnly: boolean; text: string } {
+  const text = typeof ev.confidenceReason === 'string' ? ev.confidenceReason.trim() : '';
+  const readFailure = READ_FAILURE.test(text);
+  const claimDoubt = CLAIM_DOUBT.test(text);
+  return { readFailure, claimDoubt, tierOnly: !!text && TIER_CAUSE.test(text) && !readFailure && !claimDoubt, text };
+}
+
+export interface StatusOptions {
+  /** The run that writes the event is a breaking-news run (the hourly act job): every event is high impact. */
+  breaking?: boolean;
+  /** `events` for a daily partition, `timeline` for an era of timeline.json (background history). */
+  scope?: 'events' | 'timeline';
+}
+
+export interface StatusDecision {
+  status: EventStatus | undefined;
+  /** Why, quoted in logs, lint messages and prompts. */
+  reason: string;
+  /** Which rule decided: the sourcing bar, every source tier 4, or the agent's own record that it read nothing. */
+  rule: 'bar' | 'tier4-only' | 'not-read' | 'ok';
+}
+
+/**
+ * The status an event should carry, by the one rule:
+ *
+ *   1. high impact (breaking, or a title that reports deaths) below the bar
+ *      (one tier ≤ 2 source or two independent tier ≤ 3 ones);
+ *   2. an event in a daily partition whose sources are all tier 4 by the
+ *      table (Google News, a Telegram post, a wiki), whatever its impact;
+ *   3. high impact, and the agent recorded in `confidenceReason` that it
+ *      could not read what it cites: the bar counts sources, and a source
+ *      nobody read is a headline, not a report.
+ */
+export function verificationStatus(ev: EventInput & { confidenceReason?: unknown }, opts: StatusOptions = {}): StatusDecision {
+  const assessed = assessEvent(ev, { breaking: opts.breaking });
+  if (!assessed.verified) return { status: 'unverified', reason: assessed.reason, rule: 'bar' };
+  if ((opts.scope ?? 'events') === 'events' && allSourcesTier4(ev)) return { status: 'unverified', reason: 'every source is tier 4', rule: 'tier4-only' };
+  if (assessed.highImpact && agentReason(ev).readFailure) {
+    return { status: 'unverified', reason: `${assessed.reason}, but confidenceReason says the source could not be read`, rule: 'not-read' };
+  }
+  return { status: undefined, reason: assessed.reason, rule: 'ok' };
+}
+
+/**
+ * May an existing mark be removed (`mark-unverified-events.ts --clear`)? Only
+ * when the event passes the rule even as a breaking event (the hourly scan
+ * holds every event it writes to that bar) and the agent recorded no doubt
+ * about the claim and no unread source: only a reason that blames the tier
+ * of a source, which the table now rates differently, is the rule's own.
+ */
+export function clearableMark(ev: EventInput & { confidenceReason?: unknown }): boolean {
+  if (ev.status !== 'unverified') return false;
+  if (verificationStatus(ev, { breaking: true }).status) return false;
+  const r = agentReason(ev);
+  if (!r.text) return true;
+  return r.tierOnly;
+}
+
+/**
+ * The rule as prompt text, so the agents apply what the checks enforce.
+ * Rendered into the act and nightly prompts by scripts/prompts/source-reading.ts.
+ */
+export function renderVerificationRuleForPrompt(opts: { breaking?: boolean } = {}): string {
+  return [
+    'UNVERIFIED — one rule, the same one the checks apply (src/lib/event-verification.ts):',
+    opts.breaking
+      ? '- Everything this job writes is breaking news, so every event is HIGH IMPACT.'
+      : '- HIGH IMPACT = breaking, or a title that reports deaths.',
+    '- A high-impact event needs one source of tier 1-2, or two independent sources (different outlets on different domains) of tier 1-3, tiers from the table above.',
+    '- Set "status": "unverified" (and "eventConfidence": "unverified") when (a) a high-impact event is below that bar, (b) every source is tier 4, whatever the impact, or (c) a high-impact event rests on a source you could not read: say which in confidenceReason ("the Reuters page could not be opened"). A source you could not read does not count as read because its outlet is tier 2.',
+    '- Below the bar, still write the event with the mark: the site labels it instead of presenting it as established. Never write the mark\'s reason into the title or detail.',
+  ].join('\n');
+}

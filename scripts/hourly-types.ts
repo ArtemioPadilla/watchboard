@@ -97,6 +97,36 @@ export interface Candidate {
    * ON-11, scripts/lib/entity-anchors.ts). Absent when there are none.
    */
   alsoTrackers?: string[];
+  /**
+   * The feed item's own description (RSS `description`, Atom `summary`),
+   * tags stripped, at most FEED_SUMMARY_MAX characters. The act job hands it
+   * to the agent as source text (scripts/lib/source-text.ts). Kept on the
+   * pending queue and the candidates file, not in the triage log.
+   */
+  summary?: string;
+}
+
+/** Longest feed description kept on a candidate. */
+export const FEED_SUMMARY_MAX = 400;
+
+/** A feed item's description as plain text, or undefined. */
+export function feedSummary(raw: unknown, title?: string): string | undefined {
+  const v = raw && typeof raw === 'object' ? (raw as Record<string, unknown>)['#text'] : raw;
+  if (typeof v !== 'string') return undefined;
+  const text = v
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+  // Google News descriptions repeat the headline and the outlet: no text of their own.
+  const letters = (x: string) => x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+  if (!text || text.length < 30 || (title && letters(text).startsWith(letters(title).slice(0, 30)))) return undefined;
+  return text.length > FEED_SUMMARY_MAX ? `${text.slice(0, FEED_SUMMARY_MAX - 1)}…` : text;
 }
 
 export interface TriageResult {
@@ -482,7 +512,7 @@ export function normalizeCandidate(
   raw: { title: string; url: string; source: string; timestamp: string },
   matchedTracker: string | null,
   feedOrigin: Candidate['feedOrigin'],
-  extra: Pick<Candidate, 'sourceTier' | 'language'> = {},
+  extra: Pick<Candidate, 'sourceTier' | 'language' | 'summary'> = {},
 ): Candidate {
   return {
     title: raw.title,
