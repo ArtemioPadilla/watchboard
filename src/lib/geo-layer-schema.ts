@@ -79,15 +79,19 @@ export interface StaticLayerMeta {
   kind: 'point' | 'line' | 'polygon';
   /** When true, renderers keep only features whose `properties.countryCode` is in the tracker's `map.radioCountryCodes` (src/lib/radio-icons.ts `filterByCountry`) before drawing — a bbox pad leaks hundreds of foreign stations/towers into a small theater, since every radio feature already carries an exact `countryCode`. Radio layers only — other static layers (nuclear plants, cables, chokepoints) render worldwide, and the homepage's radio-stations-global layer is also unfiltered. */
   filterByCountry?: boolean;
+  /** Source and license as the layer file's `_provenance` states them (a test compares the two), so a panel can name them before the file is loaded. */
+  source: string;
+  license: string;
+  url?: string;
 }
 
 export const STATIC_LAYERS: StaticLayerMeta[] = [
-  { id: 'nuclear-plants', label: 'layers.nuclearPlants', color: '#ffcc00', kind: 'point' },
-  { id: 'submarine-cables', label: 'layers.submarineCables', color: '#4fc3f7', kind: 'line' },
-  { id: 'maritime-chokepoints', label: 'layers.chokepoints', color: '#ff8a65', kind: 'point' },
-  { id: 'radio-towers', label: 'layers.radioTowers', color: '#66ffcc', kind: 'point', filterByCountry: true },
-  { id: 'radio-stations', label: 'layers.radioStations', color: '#ff66cc', kind: 'point', filterByCountry: true },
-  { id: 'radio-stations-global', label: 'layers.radioStationsGlobal', color: '#ff66cc', kind: 'point' },
+  { id: 'nuclear-plants', label: 'layers.nuclearPlants', color: '#ffcc00', kind: 'point', source: 'Wikidata', license: 'CC0 1.0', url: 'https://query.wikidata.org/' },
+  { id: 'submarine-cables', label: 'layers.submarineCables', color: '#4fc3f7', kind: 'line', source: 'TeleGeography Submarine Cable Map', license: 'CC BY-NC-SA 3.0', url: 'https://www.submarinecablemap.com/' },
+  { id: 'maritime-chokepoints', label: 'layers.chokepoints', color: '#ff8a65', kind: 'point', source: 'Watchboard curated (EIA "World Oil Transit Chokepoints", CIA World Factbook)', license: 'MIT (Watchboard curated data)', url: 'https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints' },
+  { id: 'radio-towers', label: 'layers.radioTowers', color: '#66ffcc', kind: 'point', filterByCountry: true, source: 'OpenStreetMap (Overpass API)', license: 'ODbL 1.0', url: 'https://www.openstreetmap.org/' },
+  { id: 'radio-stations', label: 'layers.radioStations', color: '#ff66cc', kind: 'point', filterByCountry: true, source: 'radio-browser.info', license: 'PDDL 1.0 (directory); each stream is subject to its own broadcaster terms', url: 'https://www.radio-browser.info/' },
+  { id: 'radio-stations-global', label: 'layers.radioStationsGlobal', color: '#ff66cc', kind: 'point', source: 'radio-browser.info', license: 'PDDL 1.0 (directory); each stream is subject to its own broadcaster terms', url: 'https://www.radio-browser.info/' },
 ];
 
 export function staticLayerMeta(id: string): StaticLayerMeta | undefined {

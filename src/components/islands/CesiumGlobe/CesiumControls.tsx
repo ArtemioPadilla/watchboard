@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect } from 'react';
-import { t } from '../../../i18n/translations';
+import { useState, useRef, useEffect, useId, type ReactNode } from 'react';
+import { t, type TranslationKey } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 import type { VisualMode } from './cesium-shaders';
 import type { OrbitMode } from './useCesiumCamera';
@@ -7,6 +7,11 @@ import { SAT_GROUPS, type SatGroupCounts } from './useSatellites';
 import type { VectorToggles } from './useMissionVectors';
 import ShareViewButton from '../shared/ShareViewButton';
 import SourceStatusSummary, { SourceStatusChip, type SourceStatusItem } from '../shared/SourceStatusChip';
+import { groupLayers, layerOrigin, type LayerOrigin } from '../../../lib/layer-groups';
+import { groupByFamily } from '../../../lib/map-style';
+import { LayerDate, LayerGroupHeading, LayerInfoButton, LayerInfoNote, useLayerInfo } from '../shared/LayerInfo';
+
+type ToggleKey = keyof Props['layers'];
 
 interface Props {
   activeFilters: Set<string>;
@@ -33,7 +38,7 @@ interface Props {
   /** FLIR / NVG / CRT looks; off in the neutral and space profiles. */
   sensorLooks?: boolean;
   /** E5 layers (frontline / GDACS / static GeoJSON) offered on this tracker. */
-  extraLayers?: { id: string; label: string; count: number; on: boolean }[];
+  extraLayers?: { id: string; label: string; count: number; on: boolean; snapshotDate?: string }[];
   onToggleExtraLayer?: (id: string) => void;
   persistLines: boolean;
   onTogglePersist: () => void;
@@ -116,6 +121,8 @@ export default function CesiumControls({
   const hasAisKey = !!aisApiKey;
   const locale = useLocale();
   const toolbarRef = useRef<HTMLDivElement>(null);
+  const info = useLayerInfo();
+  const uid = useId();
 
   useEffect(() => {
     if (!activeSection) return;
@@ -133,23 +140,32 @@ export default function CesiumControls({
   // CesiumGlobe passes the tracker's categories plus "Other" when the data
   // uses one it did not declare (map-style.ts filterCategories).
   const filterCats = categories;
+  const familyGroups = groupByFamily(filterCats);
 
   const renderFilters = () => (
     <div className="globe-toolbar-flyout">
       <div className="globe-control-label">{t('globe.filters', locale)}</div>
-      {filterCats.map(c => (
-        <button
-          key={c.id}
-          className={`globe-filter${activeFilters.has(c.id) ? ' active' : ''}`}
-          onClick={() => onToggleFilter(c.id)}
-          aria-pressed={activeFilters.has(c.id)}
-        >
-          <span className="globe-fdot" style={{ background: c.color }} />
-          {c.label}
-          {activeFilters.has(c.id) && pointCounts[c.id] > 0 && (
-            <span className="globe-filter-count">{pointCounts[c.id]}</span>
+      {familyGroups.map(g => (
+        <div key={g.family} className="globe-family-group" role="group" aria-labelledby={familyGroups.length > 1 ? `${uid}-family-${g.family}` : undefined} data-family={g.family}>
+          {familyGroups.length > 1 && (
+            <div className="globe-family-title" id={`${uid}-family-${g.family}`}>{t(`family.${g.family}` as TranslationKey, locale)}</div>
           )}
-        </button>
+          {g.cats.map(c => (
+            <button
+              key={c.id}
+              className={`globe-filter${activeFilters.has(c.id) ? ' active' : ''}`}
+              onClick={() => onToggleFilter(c.id)}
+              aria-pressed={activeFilters.has(c.id)}
+              data-cat={c.id}
+            >
+              <span className="globe-fdot" style={{ background: c.color }} />
+              {c.label}
+              {activeFilters.has(c.id) && pointCounts[c.id] > 0 && (
+                <span className="globe-filter-count">{pointCounts[c.id]}</span>
+              )}
+            </button>
+          ))}
+        </div>
       ))}
       <button
         className={`globe-filter globe-persist-toggle${persistLines ? ' active' : ''}`}
@@ -222,19 +238,43 @@ export default function CesiumControls({
     </div>
   );
 
-  const renderLayers = () => (
-    <div className="globe-toolbar-flyout">
-      <div className="globe-control-label">{t('globe.intelLayers', locale)}</div>
-      {sources.length > 0 && <SourceStatusSummary items={sources} className="globe-sources" />}
-      {offers('satellites') && (<>
-      <button
-        className={`globe-filter${layers.satellites ? ' active' : ''}`}
-        onClick={() => onToggleLayer('satellites')}
-      >
-        {chipFor('satellites')}
-        <span className="globe-fdot" style={{ background: '#00ffcc' }} />
-        {t('globe.satellites', locale)}
-      </button>
+  const layerRow = (key: string, name: string, origin: LayerOrigin | undefined, button: ReactNode, more?: ReactNode) => {
+    const noteId = `${uid}-info-${key}`;
+    const open = info.open === key;
+    return (
+      <div key={key} className="globe-layer-row" data-row={key}>
+        <div className="globe-layer-line">
+          {button}
+          {origin && <LayerInfoButton name={name} open={open} onToggle={() => info.toggle(key)} controls={noteId} />}
+        </div>
+        {open && origin && <LayerInfoNote id={noteId} origin={origin} />}
+        {more}
+      </div>
+    );
+  };
+
+  const layerButton = (key: ToggleKey, label: string, color: string, chipId?: string) => (
+    <button
+      className={`globe-filter${layers[key] ? ' active' : ''}`}
+      onClick={() => onToggleLayer(key)}
+      aria-pressed={layers[key]}
+      data-layer={key}
+    >
+      {chipId && chipFor(chipId)}
+      <span className="globe-fdot" style={{ background: color }} />
+      {label}
+      <LayerDate origin={layerOrigin(key)} className="globe-layer-date" />
+    </button>
+  );
+
+  // Every layer the globe offers this tracker, in panel order; groupLayers
+  // then splits them into "from this tracker", "live" and "reference".
+  const layerRows: { key: string; node: ReactNode }[] = [];
+  if (offers('groundTruth')) layerRows.push({ key: 'groundTruth', node: layerRow('groundTruth', t('globe.factCards', locale), layerOrigin('groundTruth'), layerButton('groundTruth', t('globe.factCards', locale), '#ffaa00')) });
+  if (offers('nfz') && inScope('nfz')) layerRows.push({ key: 'nfz', node: layerRow('nfz', t('globe.airspaceClosures', locale), layerOrigin('nfz'), layerButton('nfz', t('globe.airspaceClosures', locale), '#e74c3c')) });
+  if (offers('gpsJam') && inScope('gps-jamming')) layerRows.push({ key: 'gpsJam', node: layerRow('gpsJam', t('globe.gpsJamming', locale), layerOrigin('gpsJam'), layerButton('gpsJam', t('globe.gpsJamming', locale), '#ff2244')) });
+  if (offers('internetBlackout') && inScope('internet-blackouts')) layerRows.push({ key: 'internetBlackout', node: layerRow('internetBlackout', t('globe.internetBlackout', locale), layerOrigin('internetBlackout'), layerButton('internetBlackout', t('globe.internetBlackout', locale), '#ff6644')) });
+  if (offers('satellites')) layerRows.push({ key: 'satellites', node: layerRow('satellites', t('globe.satellites', locale), layerOrigin('satellites'), layerButton('satellites', t('globe.satellites', locale), '#00ffcc', 'satellites'), (<>
       {layers.satellites && (
         <>
           <div className="globe-sublabel globe-sublabel-wrap">
@@ -263,31 +303,16 @@ export default function CesiumControls({
           )}
         </>
       )}
-      </>)}
-      {offers('flights') && (<>
-      <button
-        className={`globe-filter${layers.flights ? ' active' : ''}`}
-        onClick={() => onToggleLayer('flights')}
-      >
-        {chipFor('flights')}
-        <span className="globe-fdot" style={{ background: '#00aaff' }} />
-        {t('globe.flights', locale)}
-      </button>
+    </>)) });
+  if (offers('flights')) layerRows.push({ key: 'flights', node: layerRow('flights', t('globe.flights', locale), layerOrigin('flights'), layerButton('flights', t('globe.flights', locale), '#00aaff', 'flights'), (<>
       {layers.flights && (
         <div className="globe-sublabel">
           <span style={{ color: '#00aaff' }}>&#9679; {t('globe.civilian', locale)}</span>{' '}
           <span style={{ color: '#ffdd00' }}>&#9679; {t('globe.military', locale)}</span>
         </div>
       )}
-      </>)}
-      {offers('ships') && (<>
-      <button
-        className={`globe-filter${layers.ships ? ' active' : ''}`}
-        onClick={() => onToggleLayer('ships')}
-      >
-        <span className="globe-fdot" style={{ background: '#00ddaa' }} />
-        {t('globe.shipsAis', locale)}
-      </button>
+    </>)) });
+  if (offers('ships')) layerRows.push({ key: 'ships', node: layerRow('ships', t('globe.shipsAis', locale), layerOrigin('ships'), layerButton('ships', t('globe.shipsAis', locale), '#00ddaa'), (<>
       {layers.ships && (
         <>
           <div className="globe-sublabel">
@@ -334,91 +359,45 @@ export default function CesiumControls({
           )}
         </>
       )}
-      </>)}
-
-      {/* SIGINT / EW Layers — dated snapshots, only inside their scope */}
-      {(offers('gpsJam') && inScope('gps-jamming') || offers('internetBlackout') && inScope('internet-blackouts')) && (
-        <div className="globe-control-label" style={{ marginTop: '6px' }}>{t('globe.sigintEw', locale)}</div>
-      )}
-      {offers('gpsJam') && inScope('gps-jamming') && (
-      <button
-        className={`globe-filter${layers.gpsJam ? ' active' : ''}`}
-        onClick={() => onToggleLayer('gpsJam')}
-      >
-        <span className="globe-fdot" style={{ background: '#ff2244' }} />
-        {t('globe.gpsJamming', locale)}
-      </button>
-      )}
-      {offers('internetBlackout') && inScope('internet-blackouts') && (
-      <button
-        className={`globe-filter${layers.internetBlackout ? ' active' : ''}`}
-        onClick={() => onToggleLayer('internetBlackout')}
-      >
-        <span className="globe-fdot" style={{ background: '#ff6644' }} />
-        {t('globe.internetBlackout', locale)}
-      </button>
-      )}
-
-      {/* Fact Cards (conflict profile only) */}
-      {offers('groundTruth') && (<>
-      <div className="globe-control-label" style={{ marginTop: '6px' }}>{t('globe.intelOverlays', locale)}</div>
-      <button
-        className={`globe-filter${layers.groundTruth ? ' active' : ''}`}
-        onClick={() => onToggleLayer('groundTruth')}
-      >
-        <span className="globe-fdot" style={{ background: '#ffaa00' }} />
-        {t('globe.factCards', locale)}
-      </button>
-      </>)}
-
-      {/* Existing environmental layers */}
-      <div className="globe-control-label" style={{ marginTop: '6px' }}>{t('globe.environment', locale)}</div>
-      <button
-        className={`globe-filter${layers.quakes ? ' active' : ''}`}
-        onClick={() => onToggleLayer('quakes')}
-      >
-        {chipFor('earthquakes')}
-        <span className="globe-fdot" style={{ background: '#ff6644' }} />
-        {t('globe.seismic', locale)}
-      </button>
-      <button
-        className={`globe-filter${layers.weather ? ' active' : ''}`}
-        onClick={() => onToggleLayer('weather')}
-      >
-        {chipFor('weather')}
-        <span className="globe-fdot" style={{ background: '#88ccff' }} />
-        {t('globe.weather', locale)}
-      </button>
+    </>)) });
+  layerRows.push({ key: 'quakes', node: layerRow('quakes', t('globe.seismic', locale), layerOrigin('quakes'), layerButton('quakes', t('globe.seismic', locale), '#ff6644', 'earthquakes')) });
+  layerRows.push({ key: 'weather', node: layerRow('weather', t('globe.weather', locale), layerOrigin('weather'), layerButton('weather', t('globe.weather', locale), '#88ccff', 'weather'), (<>
       {layers.weather && (
         <div className="globe-sublabel">
           <span style={{ color: '#ffffff' }}>&#9679; {t('globe.cloud', locale)}</span>{' '}
           <span style={{ color: '#88ccff' }}>&#9679; {t('globe.wind', locale)}</span>
         </div>
       )}
-      {/* E5 layers (frontline / GDACS / static GeoJSON) offered on this tracker */}
-      {extraLayers.map(l => (
-        <button
-          key={l.id}
-          className={`globe-filter${l.on ? ' active' : ''}`}
-          onClick={() => onToggleExtraLayer?.(l.id)}
-          aria-pressed={l.on}
-          data-layer={l.id}
-        >
-          {chipFor(l.id)}
-          <span className="globe-fdot" style={{ background: l.id === 'gdacs-alerts' ? '#ff9100' : l.id === 'deepstate-frontline' ? '#c62828' : '#4fc3f7' }} />
-          {t(l.label as any, locale)}
-          {l.on && l.count > 0 && <span className="globe-filter-count">{l.count}</span>}
-        </button>
+    </>)) });
+  for (const l of extraLayers) {
+    const name = l.label.startsWith('layers.') ? t(l.label as TranslationKey, locale) : l.label;
+    const origin = layerOrigin(l.id, l.snapshotDate);
+    layerRows.push({ key: l.id, node: layerRow(l.id, name, origin, (
+      <button
+        className={`globe-filter${l.on ? ' active' : ''}`}
+        onClick={() => onToggleExtraLayer?.(l.id)}
+        aria-pressed={l.on}
+        data-layer={l.id}
+      >
+        {chipFor(l.id)}
+        <span className="globe-fdot" style={{ background: l.id === 'gdacs-alerts' ? '#ff9100' : l.id === 'deepstate-frontline' ? '#c62828' : '#4fc3f7' }} />
+        {name}
+        <LayerDate origin={origin} className="globe-layer-date" />
+        {l.on && l.count > 0 && <span className="globe-filter-count">{l.count}</span>}
+      </button>
+    )) });
+  }
+
+  const renderLayers = () => (
+    <div className="globe-toolbar-flyout globe-layers-flyout">
+      <div className="globe-control-label">{t('globe.intelLayers', locale)}</div>
+      {sources.length > 0 && <SourceStatusSummary items={sources} className="globe-sources" />}
+      {groupLayers(layerRows, r => r.key).map(g => (
+        <div key={g.group} className="globe-layer-group" role="group" aria-labelledby={`${uid}-group-${g.group}`} data-group={g.group}>
+          <LayerGroupHeading group={g.group} id={`${uid}-group-${g.group}`} className="globe-layer-group-title" />
+          {g.rows.map(r => r.node)}
+        </div>
       ))}
-      {offers('nfz') && inScope('nfz') && (
-        <button
-          className={`globe-filter${layers.nfz ? ' active' : ''}`}
-          onClick={() => onToggleLayer('nfz')}
-        >
-          <span className="globe-fdot" style={{ background: '#e74c3c' }} />
-          {t('globe.airspaceClosures', locale)}
-        </button>
-      )}
     </div>
   );
 

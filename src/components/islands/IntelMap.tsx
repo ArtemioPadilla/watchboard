@@ -1,11 +1,11 @@
 import { useState, useEffect, useMemo, useCallback, useRef, useId } from 'react';
-import { t, tf } from '../../i18n/translations';
+import { t, tf, type TranslationKey } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
 import { trackEvent } from '../../lib/analytics';
 import type { MapPoint, MapLine } from '../../lib/schemas';
 import type { FlatEvent } from '../../lib/timeline-utils';
 import type { MapCategory } from '../../lib/map-utils';
-import { buildCategoryIndex, filterCategories } from '../../lib/map-style';
+import { buildCategoryIndex, filterCategories, groupByFamily } from '../../lib/map-style';
 import {
   type MapSelection, selectionForClick, selectionToParam, selectionFromParam,
   reconcileSelection, isolate, selectionAnchor, selectedPointIds,
@@ -214,8 +214,8 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     .map(x => ({ id: x.id, layer: x.layer })), [scopedStatics, extraLayers]);
   const extraLayerDefs = useMemo(() => {
     const defs: { id: string; label: string; count: number; on: boolean; status: string; updatedAt: number | null; error?: string; snapshotDate?: string }[] = [];
-    if (wantFrontline) defs.push({ id: 'deepstate-frontline', label: 'Frontline (DeepStateMAP)', count: frontline.data?.polygons.length ?? 0, on: !!extraLayers['deepstate-frontline'], status: frontline.status, updatedAt: frontline.updatedAt, error: frontline.error });
-    defs.push({ id: 'gdacs-alerts', label: 'Disasters (GDACS)', count: gdacs.data?.alerts.length ?? 0, on: !!extraLayers['gdacs-alerts'], status: gdacs.status, updatedAt: gdacs.updatedAt, error: gdacs.error });
+    if (wantFrontline) defs.push({ id: 'deepstate-frontline', label: 'layers.frontline', count: frontline.data?.polygons.length ?? 0, on: !!extraLayers['deepstate-frontline'], status: frontline.status, updatedAt: frontline.updatedAt, error: frontline.error });
+    defs.push({ id: 'gdacs-alerts', label: 'layers.gdacs', count: gdacs.data?.alerts.length ?? 0, on: !!extraLayers['gdacs-alerts'], status: gdacs.status, updatedAt: gdacs.updatedAt, error: gdacs.error });
     [s0, s1, s2].forEach((r, i) => {
       const { id, meta, layer } = scopedStatics[i];
       if (id && meta) defs.push({ id, label: meta.label, count: layer?.features.length ?? 0, on: !!extraLayers[id], status: r.status, updatedAt: r.updatedAt, error: r.error, snapshotDate: r.data?._provenance.retrievedAt.slice(0, 10) });
@@ -421,20 +421,24 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
 
         {/* Overlay: filter controls (top-left) */}
         <div className="map-controls-overlay">
-          {filterCats.map(c => (
-            <button
-              key={c.id}
-              className={`map-filter${activeFilters.has(c.id) ? ' active' : ''}`}
-              data-cat={c.id}
-              onClick={() => toggleFilter(c.id)}
-              aria-pressed={activeFilters.has(c.id)}
-            >
-              <span className="fdot" style={{ background: c.color }} />
-              {c.label}
-              {activeFilters.has(c.id) && pointCounts[c.id] > 0 && (
-                <span className="filter-count">{pointCounts[c.id]}</span>
-              )}
-            </button>
+          {groupByFamily(filterCats).map(g => (
+            <div key={g.family} className="map-filter-group" role="group" aria-label={t(`family.${g.family}` as TranslationKey, locale)} title={t(`family.${g.family}` as TranslationKey, locale)} data-family={g.family}>
+              {g.cats.map(c => (
+                <button
+                  key={c.id}
+                  className={`map-filter${activeFilters.has(c.id) ? ' active' : ''}`}
+                  data-cat={c.id}
+                  onClick={() => toggleFilter(c.id)}
+                  aria-pressed={activeFilters.has(c.id)}
+                >
+                  <span className="fdot" style={{ background: c.color }} />
+                  {c.label}
+                  {activeFilters.has(c.id) && pointCounts[c.id] > 0 && (
+                    <span className="filter-count">{pointCounts[c.id]}</span>
+                  )}
+                </button>
+              ))}
+            </div>
           ))}
         </div>
 

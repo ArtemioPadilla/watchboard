@@ -1,4 +1,4 @@
-import { useRef, useEffect, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useCollapsible } from './useCollapsible';
 
 interface Props {
@@ -61,26 +61,16 @@ const collapseToggleStyle: React.CSSProperties = {
   transition: 'color 0.15s',
 };
 
-const contentWrapperStyle = (isExpanded: boolean): React.CSSProperties => ({
-  overflow: 'hidden',
-  transition: 'max-height 0.3s ease, opacity 0.25s ease',
-  maxHeight: isExpanded ? 'var(--panel-height, 2000px)' : '0px',
-  opacity: isExpanded ? 1 : 0,
-});
+/**
+ * The expanded content is never clipped. It used to carry a max-height
+ * measured once on expand, so a flyout opened later (the toolbar's layer
+ * and filter panels) was cut at the height of the icon column. Collapsing
+ * renders the pill instead, so there was no animation to keep.
+ */
+const contentWrapperStyle: React.CSSProperties = { overflow: 'visible' };
 
 export default function CollapsiblePanel({ id, icon, label, defaultExpanded, children }: Props) {
   const [isExpanded, toggle] = useCollapsible(id, defaultExpanded);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const measuredRef = useRef<number>(2000);
-
-  // Measure actual content height for smooth max-height animation
-  useEffect(() => {
-    if (isExpanded && contentRef.current) {
-      const h = contentRef.current.scrollHeight;
-      if (h > 0) measuredRef.current = h;
-    }
-  }, [isExpanded, children]);
-
   if (!isExpanded) {
     return (
       <div
@@ -114,13 +104,7 @@ export default function CollapsiblePanel({ id, icon, label, defaultExpanded, chi
       >
         {'\u25BE'}
       </button>
-      <div
-        ref={contentRef}
-        style={{
-          ...contentWrapperStyle(true),
-          maxHeight: measuredRef.current + 'px',
-        }}
-      >
+      <div style={contentWrapperStyle}>
         {children}
       </div>
     </div>
