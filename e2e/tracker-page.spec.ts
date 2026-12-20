@@ -105,6 +105,37 @@ async function overflow(page: Page) {
   }, deviceWidth);
 }
 
+// Round-3 web audit: `.fade-in` starts at opacity 0 and the observer asked
+// for 8 % of the element, which a section taller than ~9,500 px can never
+// reach: on desktop the humanitarian, economic and political sections of
+// /iran-conflict/ were blank for every reader.
+test.describe('fade-in sections are revealed on desktop', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  for (const path of ['./iran-conflict/', './gaza-war/', './es/iran-conflict/']) {
+    test(`${path}: no section is left invisible after scrolling the page`, async ({ page }) => {
+      await page.addInitScript(TOUR_DONE);
+      await page.goto(path);
+      const total = await page.locator('.fade-in').count();
+      expect(total, 'the page has fade-in sections to check').toBeGreaterThan(0);
+      // Scroll in viewport-sized steps to the end, as a reader would.
+      await page.evaluate(async () => {
+        const step = window.innerHeight;
+        for (let y = 0; y <= document.documentElement.scrollHeight; y += step) {
+          window.scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 60));
+        }
+      });
+      await expect.poll(async () => page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>('.fade-in')]
+          // display:none subtrees (the layout of the other viewport) are not what a reader sees.
+          .filter((el) => el.offsetParent !== null && !el.classList.contains('visible'))
+          .map((el) => `${el.id || el.className} (${Math.round(el.getBoundingClientRect().height)} px tall)`),
+      ), { timeout: 5_000 }).toEqual([]);
+    });
+  }
+});
+
 test.describe('no horizontal overflow at 412 px (Pixel 7)', () => {
   test.use(PIXEL_7);
   for (const path of NARROW_PAGES) {

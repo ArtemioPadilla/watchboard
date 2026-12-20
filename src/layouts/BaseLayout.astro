@@ -338,9 +338,19 @@ const pushTrackers = loadAllTrackers()
   <script>
     import { ownServiceWorkerScope, isForeignServiceWorker } from '../lib/sw-scope';
 
+    // threshold 0, not a share of the element: with 0.08 a section taller than
+    // (viewport − 40 px) / 0.08 — 9,500 px at 800 px high — could never be 8 %
+    // visible, so the tall dashboard sections (humanitarian, economic,
+    // political: 73 % of /iran-conflict/) stayed at opacity 0 on desktop for
+    // good (round-3 web audit, 2026-12-20). Any pixel inside the root now
+    // reveals it; e2e/tracker-page.spec.ts scrolls the page and checks.
     const observer = new IntersectionObserver(
-      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+      entries => entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }),
+      { threshold: 0, rootMargin: '0px 0px -40px 0px' }
     );
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
