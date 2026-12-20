@@ -271,7 +271,7 @@ const faqSchema = isEnglish ? {
       <SourceLegend />
       <SearchFacets kind="tracker" config={config} locale={locale} />
     </main>
-    <Footer meta={meta} trackerSlug={config.slug} githubRepo={config.githubRepo} />
+    <Footer meta={meta} trackerSlug={config.slug} githubRepo={config.githubRepo} englishMeta={fallback.meta} />
   </div>
 
   <!-- Mobile layout -->
