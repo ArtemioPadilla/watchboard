@@ -353,6 +353,20 @@ describe('whole-file sections served in English carry lang="en" (audit round 2, 
     const enPage = clean(await container.renderToString(ClaimsMatrix, { props: { claims, locale: 'en', english: true } }));
     expect(enPage).toMatch(/<div class="claims-list">/);
   });
+
+  // The footer note comes from meta.json. It went unmarked whenever the Spanish
+  // meta was a run behind the English one, which this suite only saw on the
+  // days the real data was in that state (2026-12-20: every PR's vitest red).
+  it('the footer note is marked when meta.json was served in English', async () => {
+    const Footer = (await import('../../src/components/static/Footer.astro')).default;
+    const meta = { lastUpdated: '2026-12-20T03:00:00Z', footerNote: 'Sources include the United Nations and Reuters.' };
+    const render = (path: string, englishMeta: boolean) => container
+      .renderToString(Footer, { props: { meta, englishMeta }, request: new Request(`https://watchboard.dev${path}`) })
+      .then(clean);
+    expect(await render('/es/iran-conflict/', true)).toMatch(/<span lang="en">Sources include the United Nations and Reuters\.<\/span>/);
+    expect(await render('/es/iran-conflict/', false)).not.toMatch(/lang="en"/);
+    expect(await render('/iran-conflict/', true)).not.toMatch(/lang="en"/);
+  });
 });
 
 // A frozen tracker (scripts/lib/freezer.ts) is still active and built, but
