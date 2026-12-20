@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-20T17:55:12Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "spain-snap-election-puigdemont-return"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/elpais.com/post/3n54jznkivy2h",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
