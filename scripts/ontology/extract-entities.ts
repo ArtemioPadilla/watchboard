@@ -6,6 +6,7 @@
  *   npx tsx scripts/ontology/extract-entities.ts               write ontology/event-entities/
  *   npx tsx scripts/ontology/extract-entities.ts --dry-run     print coverage, write nothing
  *   npx tsx scripts/ontology/extract-entities.ts --git <ref>   read the corpus from a git ref
+ *   npx tsx scripts/ontology/extract-entities.ts --check       exit 1 when a tracker file differs from a full rebuild
  *
  * Reads the ON-04 catalog (ontology/entities/*.json) and the terms its audit
  * resolved, matches every event's title and detail (lib/entity-extract.ts)
@@ -22,9 +23,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ENTITY_FILE, EntityFileSchema, EventEntitiesFileSchema, type Entity, type EventEntities } from '../../src/lib/ontology/schemas';
+import {
+  DISCOVERED_ENTITY_FILE,
+  DiscoveredEntityFileSchema,
+  ENTITY_FILE,
+  EntityFileSchema,
+  EventEntitiesFileSchema,
+  type DiscoveredEntity,
+  type Entity,
+  type EventEntities,
+} from '../../src/lib/ontology/schemas';
 import { buildGazetteer, geoparse, normalizeName, type Gazetteer } from '../../src/lib/gazetteer';
-import { gazetteerInputsOf, gitRefFromArgv, loadCorpus, type CorpusEvent } from './lib/corpus';
+import { gazetteerInputsOf, gitRefFromArgv, loadCorpus, type Corpus, type CorpusEvent } from './lib/corpus';
 import { buildMatcher, extractEntities, fold, lowercaseDominant, tokenize, type Matcher, type Mention } from './lib/entity-extract';
 
 const ROOT = process.cwd();
@@ -90,11 +100,27 @@ export function loadCatalog(dir = ENTITIES_DIR): Catalog {
   const terms = audit.decisions
     .filter((d) => (d.outcome === 'accepted' || d.outcome === 'merged') && d.qid && ids.has(d.qid))
     .map((d) => ({ term: d.term, id: d.qid! }));
+  // The daily candidate queue's additions (discover-entities.ts). Their date
+  // stays out of `fetchedAt`, which heads every event-entities file: a new
+  // entity must not rewrite 139 file headers.
+  for (const e of loadDiscovered(dir)) {
+    if (ids.has(e.id)) continue;
+    ids.add(e.id);
+    entities.push(e);
+    terms.push({ term: e.corpus.term, id: e.id });
+  }
   const overrides = JSON.parse(fs.readFileSync(path.join(dir, 'overrides.json'), 'utf8')) as {
     dropSurfaces?: { id: string; surface: string }[];
     contextRejects?: ContextReject[];
   };
   return { entities, fetchedAt, terms, dropSurfaces: overrides.dropSurfaces ?? [], contextRejects: overrides.contextRejects ?? [] };
+}
+
+/** ontology/entities/discovered.json, validated; none when absent. */
+export function loadDiscovered(dir = ENTITIES_DIR): DiscoveredEntity[] {
+  const p = path.join(dir, DISCOVERED_ENTITY_FILE);
+  if (!fs.existsSync(p)) return [];
+  return DiscoveredEntityFileSchema.parse(JSON.parse(fs.readFileSync(p, 'utf8'))).entities;
 }
 
 /** Normalised label/alias → entity id, for names only one place or state answers to. */
@@ -175,13 +201,37 @@ export interface RunResult {
   };
 }
 
-export function run(opts: { root?: string; gitRef?: string; catalog?: Catalog } = {}): RunResult {
-  const catalog = opts.catalog ?? loadCatalog();
-  const corpus = loadCorpus({ root: opts.root ?? ROOT, gitRef: opts.gitRef });
+/**
+ * The extraction of one event, set up over a whole corpus: the words the
+ * corpus writes mostly in lower case and the gazetteer are corpus-wide, so
+ * the full rebuild (run) and the write-time path (ingest-graph.ts) build
+ * them the same way and get the same answer for an event.
+ */
+export function prepareExtraction(corpus: Corpus, catalog: Catalog): { extract: (ev: CorpusEvent) => EventEntities; matcher: Matcher } {
   const commonWords = lowercaseDominant(corpus.events.map((e) => e.detail));
   const m = buildMatcher({ entities: catalog.entities, terms: catalog.terms, commonWords, dropSurfaces: catalog.dropSurfaces });
   const gz = buildGazetteer(gazetteerInputsOf(corpus), new Date(0));
   const places = placeIds(catalog.entities);
+  return {
+    matcher: m,
+    extract: (ev) => extractEvent(m, gz, places, ev, corpus.trackers.get(ev.tracker)?.country, catalog.contextRejects ?? []),
+  };
+}
+
+/** The per-tracker file under `dir`, parsed (an empty map when absent or unreadable). */
+export function readEventEntities(dir: string, slug: string): Map<string, EventEntities> {
+  try {
+    const f = EventEntitiesFileSchema.parse(JSON.parse(fs.readFileSync(path.join(dir, `${slug}.json`), 'utf8')));
+    return new Map(Object.entries(f.events));
+  } catch {
+    return new Map();
+  }
+}
+
+export function run(opts: { root?: string; gitRef?: string; catalog?: Catalog; corpus?: Corpus } = {}): RunResult {
+  const catalog = opts.catalog ?? loadCatalog(opts.root ? path.join(opts.root, 'ontology', 'entities') : undefined);
+  const corpus = opts.corpus ?? loadCorpus({ root: opts.root ?? ROOT, gitRef: opts.gitRef });
+  const { extract, matcher: m } = prepareExtraction(corpus, catalog);
   const kindOf = new Map(catalog.entities.map((e) => [e.id, e.kind]));
   const perTracker = new Map<string, Map<string, EventEntities>>();
   let withEntity = 0;
@@ -191,10 +241,9 @@ export function run(opts: { root?: string; gitRef?: string; catalog?: Catalog } 
   const byKind: Record<string, number> = {};
   const byTracker: RunResult['summary']['byTracker'] = {};
   for (const ev of corpus.events) {
-    const country = corpus.trackers.get(ev.tracker)?.country;
-    const r = extractEvent(m, gz, places, ev, country, catalog.contextRejects ?? []);
     const map = perTracker.get(ev.tracker) ?? new Map();
     if (map.has(ev.id)) { duplicateIds++; continue; }
+    const r = extract(ev);
     map.set(ev.id, r);
     perTracker.set(ev.tracker, map);
     const bt = (byTracker[ev.tracker] ??= { events: 0, withEntity: 0 });
@@ -223,28 +272,55 @@ export function run(opts: { root?: string; gitRef?: string; catalog?: Catalog } 
   };
 }
 
-function main(): void {
-  const argv = process.argv.slice(2);
-  const dryRun = argv.includes('--dry-run');
-  const catalog = loadCatalog();
-  const { perTracker, summary } = run({ gitRef: gitRefFromArgv(argv), catalog });
-  console.log(`Events ${summary.events}; with >= 1 entity ${summary.withEntity} (${(summary.coverage * 100).toFixed(1)} %); with a place ${summary.withPlace}; mentions ${summary.mentions}; ambiguous surfaces dropped ${summary.ambiguousSurfaces}; duplicate ids skipped ${summary.duplicateIds}`);
-  if (dryRun) return;
-  fs.mkdirSync(OUT_DIR, { recursive: true });
+/**
+ * Write every tracker's file and the summary (the full rebuild). Files of
+ * trackers that are gone are removed. Returns the number of files written.
+ */
+export function writeAll(outDir: string, perTracker: Map<string, Map<string, EventEntities>>, catalog: Catalog, summary: RunResult['summary']): number {
+  fs.mkdirSync(outDir, { recursive: true });
   let written = 0;
   const keep = new Set<string>(['_summary.json']);
   for (const [slug, events] of [...perTracker].sort(([a], [b]) => a.localeCompare(b))) {
     const text = serialise(slug, catalog.fetchedAt, events);
     EventEntitiesFileSchema.parse(JSON.parse(text));
-    const file = path.join(OUT_DIR, `${slug}.json`);
+    const file = path.join(outDir, `${slug}.json`);
     keep.add(`${slug}.json`);
     if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === text) continue;
     fs.writeFileSync(file, text);
     written++;
   }
   // A tracker that is gone (or now a draft) leaves no stale file behind.
-  for (const f of fs.readdirSync(OUT_DIR)) if (f.endsWith('.json') && !keep.has(f) && !f.startsWith('sample')) fs.rmSync(path.join(OUT_DIR, f));
-  fs.writeFileSync(path.join(OUT_DIR, '_summary.json'), JSON.stringify(summary, null, 2) + '\n');
+  for (const f of fs.readdirSync(outDir)) if (f.endsWith('.json') && !keep.has(f) && !f.startsWith('sample')) fs.rmSync(path.join(outDir, f));
+  fs.writeFileSync(path.join(outDir, '_summary.json'), JSON.stringify(summary, null, 2) + '\n');
+  return written;
+}
+
+/** Tracker files that differ from what a full rebuild would write (the drift the write-time path left). */
+export function driftOf(outDir: string, perTracker: Map<string, Map<string, EventEntities>>, catalog: Catalog): string[] {
+  const out: string[] = [];
+  for (const [slug, events] of perTracker) {
+    const file = path.join(outDir, `${slug}.json`);
+    const have = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+    if (have !== serialise(slug, catalog.fetchedAt, events)) out.push(slug);
+  }
+  return out.sort();
+}
+
+function main(): void {
+  const argv = process.argv.slice(2);
+  const dryRun = argv.includes('--dry-run');
+  const catalog = loadCatalog();
+  const { perTracker, summary } = run({ gitRef: gitRefFromArgv(argv), catalog });
+  console.log(`Events ${summary.events}; with >= 1 entity ${summary.withEntity} (${(summary.coverage * 100).toFixed(1)} %); with a place ${summary.withPlace}; mentions ${summary.mentions}; ambiguous surfaces dropped ${summary.ambiguousSurfaces}; duplicate ids skipped ${summary.duplicateIds}`);
+  if (argv.includes('--check')) {
+    // What the write-time path (ingest-graph.ts) left behind vs this rebuild.
+    const drift = driftOf(OUT_DIR, perTracker, catalog);
+    console.log(drift.length ? `Trackers whose file differs from a full rebuild: ${drift.length} (${drift.slice(0, 20).join(', ')}${drift.length > 20 ? ', …' : ''})` : 'Event-entities files equal a full rebuild.');
+    if (drift.length) process.exitCode = 1;
+    return;
+  }
+  if (dryRun) return;
+  const written = writeAll(OUT_DIR, perTracker, catalog, summary);
   console.log(`Wrote ${written} tracker files to ${path.relative(ROOT, OUT_DIR)}/`);
 }
 

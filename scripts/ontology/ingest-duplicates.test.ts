@@ -86,9 +86,11 @@ describe('duplicate-happening on real duplicates', () => {
     expect(lintAsNew('yemen-conflict', '2026-12-03', { ...debrisYemen, happening: link }, matches)).toEqual([]);
   });
 
-  it('counts them for the run metric', () => {
-    const { stats } = ingestStats(p, newKeys);
-    expect(stats).toMatchObject({ newEvents: 2, duplicates: 2, titleOnly: 1, linked: 0, duplicateShare: 1 });
+  it('counts them for the run metric: a pair ON-06 groups at write time is linked (ingest-graph.ts), the title-only copy is not', () => {
+    const { stats, unlinked } = ingestStats(p, newKeys);
+    expect(stats).toMatchObject({ newEvents: 2, duplicates: 1, titleOnly: 1, linked: 1, duplicateShare: 0.5 });
+    // lint-new-events.ts hands the lint only these: the grouped copy is not reported.
+    expect([...unlinked.keys()]).toEqual([`yemen-conflict/${debrisYemen.id}`]);
   });
 
   it('leaves unrelated events of the same days alone', () => {

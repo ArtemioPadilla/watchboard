@@ -164,7 +164,8 @@ export async function lintRepo(opts: LintOptions): Promise<LintReport> {
     try {
       const newTrackerKeys = new Set(targets.map((t) => `${t.ref.tracker}/${t.ref.id}`));
       const r = ingestStats(ontologyPlan(root), newTrackerKeys);
-      matches = r.matches;
+      // Only duplicates no happening will group (a planned grouping is the link: ingest-graph.ts).
+      matches = r.unlinked;
       ingest = r.stats;
     } catch (e) {
       ingestError = (e as Error).message;

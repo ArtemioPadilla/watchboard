@@ -135,14 +135,25 @@ export function happeningMatches(p: Plan, newKeys: Set<string>): Map<string, Hap
   return out;
 }
 
-/** Does the event carry the id of one of its matches (or of the happening ON-06 puts them in)? */
+/**
+ * Is the event linked to one of its matches: by the id it carries (an
+ * agent's proposal, before ingest-accept.ts takes it out of the file), or by
+ * the happening ON-06's plan — accepted ingest links included — puts it in
+ * together with a match? Membership is derived at write time
+ * (ingest-graph.ts), so a planned grouping is a link.
+ */
 export function isLinked(happening: unknown, matches: HappeningMatch[], ownPlanned?: string): boolean {
-  if (typeof happening !== 'string') return false;
-  return matches.some((m) => m.link === happening || m.otherHappening === happening) || ownPlanned === happening;
+  const ids = [happening, ownPlanned].filter((x): x is string => typeof x === 'string');
+  return ids.some((id) => matches.some((m) => m.link === id || m.otherHappening === id));
 }
 
-export function ingestStats(p: Plan, newKeys: Set<string>, opts: { ignoreLinks?: boolean } = {}): { stats: IngestStats; matches: Map<string, HappeningMatch[]> } {
+export function ingestStats(
+  p: Plan,
+  newKeys: Set<string>,
+  opts: { ignoreLinks?: boolean } = {},
+): { stats: IngestStats; matches: Map<string, HappeningMatch[]>; unlinked: Map<string, HappeningMatch[]> } {
   const matches = happeningMatches(p, newKeys);
+  const unlinked = new Map<string, HappeningMatch[]>();
   const byKey = new Map(p.events.map((e) => [keyOf(e), e]));
   let duplicates = 0;
   let titleOnly = 0;
@@ -151,6 +162,7 @@ export function ingestStats(p: Plan, newKeys: Set<string>, opts: { ignoreLinks?:
   for (const [k, list] of [...matches].sort(([a], [b]) => a.localeCompare(b))) {
     const e = byKey.get(k);
     if (!opts.ignoreLinks && isLinked(e?.happening, list, p.desired.get(k))) { linked++; continue; }
+    unlinked.set(k, list);
     duplicates++;
     if (list.every((m) => m.rule.startsWith('titles agree'))) titleOnly++;
     if (examples.length < 5) examples.push({ event: k, other: list[0].other, rule: list[0].rule });
@@ -159,6 +171,7 @@ export function ingestStats(p: Plan, newKeys: Set<string>, opts: { ignoreLinks?:
   const sharedArticle = [...newKeys].filter((k) => p.duplicates.has(k)).length;
   return {
     matches,
+    unlinked,
     stats: { newEvents: n, duplicates, titleOnly, linked, sharedArticle, duplicateShare: share(duplicates, n), sharedArticleShare: share(sharedArticle, n), examples },
   };
 }

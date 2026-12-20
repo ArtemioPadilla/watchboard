@@ -511,9 +511,13 @@ function ruleVerification(ev: Record<string, unknown>, ctx: LintContext): LintIs
 }
 
 /**
- * A raw `type` the vocabulary has no alias for. Never blocking: the event
- * still resolves (to `other`), and the fix is a mapping run, not an edit of
- * the event.
+ * A raw `type` that is neither a vocabulary id nor one of its aliases
+ * (ontology/event-types.json). An error since 2026-12-20: the agents get the
+ * vocabulary in their prompt (scripts/prompts/event-types.ts) and must
+ * choose from it, and an invented word counts as `other` (18 % of the
+ * corpus). The linter only runs on new events, so the old free-text types
+ * stay as they are; normalize-new-data.ts still gives a slipped-through word
+ * a provisional alias so the site resolves it.
  */
 function ruleUnmappedType(ev: Record<string, unknown>, ctx: LintContext): LintIssue[] {
   if (typeof ev.type !== 'string' || !ev.type.trim()) return [];
@@ -522,8 +526,8 @@ function ruleUnmappedType(ev: Record<string, unknown>, ctx: LintContext): LintIs
     issue(
       ctx,
       'unmapped-type',
-      'warning',
-      `type "${ev.type}" has no alias in ontology/event-types.json; it counts as "other" until npx tsx scripts/ontology/map-event-types.ts maps it`,
+      'error',
+      `type "${ev.type}" is not in the event-type vocabulary (ontology/event-types.json): write one of the ids or words the prompt lists, e.g. "conflict.assault" or "military"`,
     ),
   ];
 }

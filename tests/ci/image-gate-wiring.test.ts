@@ -30,6 +30,14 @@ describe('image gate wiring', () => {
     const s = steps('ontology-refresh.yml', 'refresh');
     expect(s[idx(s, 'Mark generic pictures')].run).toBe('npx tsx scripts/mark-generic-media.ts --write');
     expect(idx(s, 'Mark generic pictures')).toBeLessThan(idx(s, 'Check what changed'));
-    expect(s[idx(s, 'Check what changed')].run).toContain('trackers/[^/]+/data/timeline\\.json$');
+    // The stray check's allow-list must accept a timeline.json the marking pass edits
+    // (tested on the pattern itself: its spelling changed when #709 added locale copies).
+    const run = String(s[idx(s, 'Check what changed')].run);
+    const pattern = run.match(/grep -vE '([^']+)'/)?.[1];
+    expect(pattern, 'the stray check greps with an allow-list').toBeDefined();
+    const allowed = new RegExp(pattern!);
+    expect(allowed.test('trackers/iran-conflict/data/timeline.json')).toBe(true);
+    expect(allowed.test('trackers/iran-conflict/data/events/2026-12-19.json')).toBe(true);
+    expect(allowed.test('scripts/wandered.ts')).toBe(false);
   });
 });

@@ -1,0 +1,391 @@
+{
+  "version": 1,
+  "description": "Raw event types the decision model had mapped to `other` (ontology/event-types-audit.json) and a person reviewed on 2026-12-20 against the corpus (tracker domains and example titles): each one clearly belongs to the type or group given. Applied to `aliases` in ontology/event-types.json; scripts/ontology/map-event-types.ts never re-asks them. Left as `other` on purpose: generic words (milestone, update, development, recovery, impact, analysis, response, incident, setback, crisis, implementation, spoiler) and words whose uses split across types (regulatory: drug approvals and tech regulation; nuclear: plant operations and weapons tests). `milestone` alone is 649 events in culture, space and science trackers: one alias cannot serve the three.",
+  "reviewed": [
+    {
+      "raw": "legal",
+      "typeId": "legal",
+      "reason": "justice and law enforcement in general: arrests, complaints, court and constitutional cases (governance, conflict, security trackers)"
+    },
+    {
+      "raw": "legal-political",
+      "typeId": "legal",
+      "reason": "court cases with a political side; the legal group"
+    },
+    {
+      "raw": "rule-of-law",
+      "typeId": "legal",
+      "reason": "justice in general"
+    },
+    {
+      "raw": "prison",
+      "typeId": "legal",
+      "reason": "detention conditions and prison cases"
+    },
+    {
+      "raw": "justice",
+      "typeId": "legal",
+      "reason": "justice in general"
+    },
+    {
+      "raw": "police-response",
+      "typeId": "legal",
+      "reason": "law enforcement"
+    },
+    {
+      "raw": "investigation",
+      "typeId": "legal.judicial",
+      "reason": "the type's definition lists investigations (official inquiries, OSINT and technical reports)"
+    },
+    {
+      "raw": "enforcement",
+      "typeId": "legal.judicial",
+      "reason": "criminal arrests and law enforcement (ICE, prosecutors)"
+    },
+    {
+      "raw": "social",
+      "typeId": "society.social",
+      "reason": "social issues and historical social developments (strikes as history, welfare state, epidemics as history)"
+    },
+    {
+      "raw": "controversy",
+      "typeId": "society.social",
+      "reason": "public controversies (the type's definition)"
+    },
+    {
+      "raw": "colonization",
+      "typeId": "society.social",
+      "reason": "historical developments"
+    },
+    {
+      "raw": "religious",
+      "typeId": "society.social",
+      "reason": "religion"
+    },
+    {
+      "raw": "ecclesiastical",
+      "typeId": "society.social",
+      "reason": "religion"
+    },
+    {
+      "raw": "immigration",
+      "typeId": "society.social",
+      "reason": "migration"
+    },
+    {
+      "raw": "crime",
+      "typeId": "society.social",
+      "reason": "crime"
+    },
+    {
+      "raw": "cultural",
+      "typeId": "culture",
+      "reason": "culture in general (heritage, arts, historical cultural milestones)"
+    },
+    {
+      "raw": "venue",
+      "typeId": "culture.event",
+      "reason": "tournament venues and preparations (World Cup)"
+    },
+    {
+      "raw": "collab",
+      "typeId": "culture.event",
+      "reason": "music collaborations"
+    },
+    {
+      "raw": "security",
+      "typeId": "conflict",
+      "reason": "the conflict group covers security in general"
+    },
+    {
+      "raw": "operation",
+      "typeId": "conflict",
+      "reason": "security operations: raids, clashes and detentions together"
+    },
+    {
+      "raw": "security-operation",
+      "typeId": "conflict",
+      "reason": "security operations"
+    },
+    {
+      "raw": "maritime",
+      "typeId": "conflict",
+      "reason": "maritime security: piracy, hijackings, naval incidents"
+    },
+    {
+      "raw": "piracy",
+      "typeId": "conflict",
+      "reason": "maritime security"
+    },
+    {
+      "raw": "settlement",
+      "typeId": "conflict",
+      "reason": "settler violence in the occupied West Bank (every use in the corpus)"
+    },
+    {
+      "raw": "conquest",
+      "typeId": "conflict",
+      "reason": "historical conquests: campaigns and battles"
+    },
+    {
+      "raw": "escalation",
+      "typeId": "conflict",
+      "reason": "escalation of armed conflict"
+    },
+    {
+      "raw": "intelligence",
+      "typeId": "conflict",
+      "reason": "security and intelligence activity"
+    },
+    {
+      "raw": "cyber",
+      "typeId": "conflict",
+      "reason": "cyber operations and attacks"
+    },
+    {
+      "raw": "occupation",
+      "typeId": "conflict",
+      "reason": "military occupation"
+    },
+    {
+      "raw": "defense",
+      "typeId": "conflict",
+      "reason": "defence and military affairs"
+    },
+    {
+      "raw": "frontline",
+      "typeId": "conflict",
+      "reason": "front-line changes"
+    },
+    {
+      "raw": "battle",
+      "typeId": "conflict.assault",
+      "reason": "battles"
+    },
+    {
+      "raw": "atrocity",
+      "typeId": "conflict.assault",
+      "reason": "massacres and killings"
+    },
+    {
+      "raw": "assassination",
+      "typeId": "conflict.assault",
+      "reason": "killings"
+    },
+    {
+      "raw": "retaliation",
+      "typeId": "conflict.assault",
+      "reason": "retaliatory strikes"
+    },
+    {
+      "raw": "cartel-violence",
+      "typeId": "conflict.assault",
+      "reason": "armed attacks by cartels"
+    },
+    {
+      "raw": "oil-infrastructure-strike",
+      "typeId": "conflict.assault",
+      "reason": "strikes on infrastructure"
+    },
+    {
+      "raw": "strike-claim",
+      "typeId": "conflict.assault",
+      "reason": "claimed strikes"
+    },
+    {
+      "raw": "threat",
+      "typeId": "conflict.mobilize",
+      "reason": "explicit threats of force (the type's definition)"
+    },
+    {
+      "raw": "seizure",
+      "typeId": "conflict.coerce",
+      "reason": "seizures"
+    },
+    {
+      "raw": "detention",
+      "typeId": "conflict.coerce",
+      "reason": "detentions"
+    },
+    {
+      "raw": "kidnapping",
+      "typeId": "conflict.coerce",
+      "reason": "kidnappings"
+    },
+    {
+      "raw": "human-rights",
+      "typeId": "humanitarian.crisis",
+      "reason": "human-rights abuses (the type's definition)"
+    },
+    {
+      "raw": "human_rights",
+      "typeId": "humanitarian.crisis",
+      "reason": "human-rights abuses"
+    },
+    {
+      "raw": "evacuation",
+      "typeId": "humanitarian.crisis",
+      "reason": "evacuations"
+    },
+    {
+      "raw": "evacuation-emergency",
+      "typeId": "humanitarian.crisis",
+      "reason": "evacuations"
+    },
+    {
+      "raw": "civilian-incident",
+      "typeId": "humanitarian.crisis",
+      "reason": "civilian harm"
+    },
+    {
+      "raw": "rescue",
+      "typeId": "humanitarian.crisis",
+      "reason": "rescue of civilians"
+    },
+    {
+      "raw": "casualty",
+      "typeId": "humanitarian.crisis",
+      "reason": "casualty tolls"
+    },
+    {
+      "raw": "enlargement",
+      "typeId": "diplomacy.agreement",
+      "reason": "accessions (EU and NATO enlargement)"
+    },
+    {
+      "raw": "peace",
+      "typeId": "diplomacy",
+      "reason": "peace diplomacy in general"
+    },
+    {
+      "raw": "nato",
+      "typeId": "diplomacy",
+      "reason": "alliance relations"
+    },
+    {
+      "raw": "foreign-policy",
+      "typeId": "diplomacy",
+      "reason": "relations between states"
+    },
+    {
+      "raw": "revolution",
+      "typeId": "politics",
+      "reason": "revolutions: changes of regime"
+    },
+    {
+      "raw": "resistance",
+      "typeId": "politics.protest",
+      "reason": "resistance movements (the type's definition)"
+    },
+    {
+      "raw": "institutional",
+      "typeId": "politics",
+      "reason": "government bodies set up, reviewed or closed (UAP task forces, panels, offices)"
+    },
+    {
+      "raw": "outage",
+      "typeId": "economy.trade",
+      "reason": "energy supply disruption (refinery outages)"
+    },
+    {
+      "raw": "refinery-outage",
+      "typeId": "economy.trade",
+      "reason": "energy supply disruption"
+    },
+    {
+      "raw": "energy-crisis",
+      "typeId": "economy.trade",
+      "reason": "energy and commodity supply"
+    },
+    {
+      "raw": "energy-agriculture",
+      "typeId": "economy.trade",
+      "reason": "energy and commodity supply"
+    },
+    {
+      "raw": "energy",
+      "typeId": "economy.trade",
+      "reason": "energy supply"
+    },
+    {
+      "raw": "export-policy",
+      "typeId": "economy.trade",
+      "reason": "trade policy"
+    },
+    {
+      "raw": "rationing",
+      "typeId": "economy",
+      "reason": "rationing of goods"
+    },
+    {
+      "raw": "fishery-agriculture",
+      "typeId": "economy",
+      "reason": "primary sector"
+    },
+    {
+      "raw": "spending",
+      "typeId": "economy.finance",
+      "reason": "budgets"
+    },
+    {
+      "raw": "funding",
+      "typeId": "economy.finance",
+      "reason": "budgets and funding"
+    },
+    {
+      "raw": "contract",
+      "typeId": "economy",
+      "reason": "contracts awarded (space programmes)"
+    },
+    {
+      "raw": "forecast-update",
+      "typeId": "disaster",
+      "reason": "hazard forecasts (El Nino)"
+    },
+    {
+      "raw": "vaccine",
+      "typeId": "health.outbreak",
+      "reason": "vaccination campaigns"
+    },
+    {
+      "raw": "medical-update",
+      "typeId": "health",
+      "reason": "public health in general"
+    },
+    {
+      "raw": "publication",
+      "typeId": "science.research",
+      "reason": "publications"
+    },
+    {
+      "raw": "archaeological",
+      "typeId": "science.research",
+      "reason": "discoveries"
+    },
+    {
+      "raw": "renewable",
+      "typeId": "science.technology",
+      "reason": "energy projects"
+    },
+    {
+      "raw": "cleanup",
+      "typeId": "science.technology",
+      "reason": "engineering projects (ocean cleanup systems)"
+    },
+    {
+      "raw": "conservation",
+      "typeId": "science",
+      "reason": "environmental conservation science in general"
+    },
+    {
+      "raw": "science",
+      "typeId": "science",
+      "reason": "a group name written as the type: the group itself, like conflict and legal"
+    },
+    {
+      "raw": "culture",
+      "typeId": "culture",
+      "reason": "a group name written as the type: the group itself"
+    }
+  ]
+}

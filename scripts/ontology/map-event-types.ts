@@ -178,6 +178,15 @@ export function pickExamples(byTracker: Map<string, string[]>, n = EXAMPLES_PER_
   return out;
 }
 
+/** Raw types a person mapped by hand (ontology/event-types-reviewed.json). */
+export function reviewedRawTypes(file = path.join(process.cwd(), 'ontology', 'event-types-reviewed.json')): Set<string> {
+  try {
+    return new Set((JSON.parse(fs.readFileSync(file, 'utf8')) as { reviewed?: { raw: string }[] }).reviewed?.map((r) => r.raw) ?? []);
+  } catch {
+    return new Set();
+  }
+}
+
 /**
  * Raw types the next run must ask about: no alias yet, low confidence with
  * --retry-low, or a provisional alias that scripts/ontology/normalize-new-data.ts
@@ -190,9 +199,11 @@ export function pendingTypes(
   audit: AuditFile | null,
   retryLow = false,
   provisional: ReadonlySet<string> = new Set(),
+  reviewed: ReadonlySet<string> = reviewedRawTypes(),
 ): RawTypeStats[] {
   const ids = new Set(vocab.types.map((t) => t.id));
-  const low = new Set(retryLow && audit ? audit.lowConfidence : []);
+  // A person's review (ontology/event-types-reviewed.json) is never re-asked.
+  const low = new Set((retryLow && audit ? audit.lowConfidence : []).filter((k) => !reviewed.has(k)));
   const decided = new Set((audit?.decisions ?? []).map((d) => d.raw));
   return [...stats.values()]
     .filter((s) => !ids.has(s.key) && (!Object.hasOwn(vocab.aliases, s.key) || low.has(s.key) || (provisional.has(s.key) && !decided.has(s.key))))

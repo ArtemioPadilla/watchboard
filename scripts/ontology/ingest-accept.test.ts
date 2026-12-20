@@ -82,7 +82,7 @@ describe('runAccept', () => {
     fs.writeFileSync(path.join(root, rel), JSON.stringify(data, null, 2) + '\n');
   };
 
-  it('keeps an accepted link, strips a rejected one and records both in a new audit file', () => {
+  it('records both decisions in a new audit file and takes every proposal out of the event file', () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ingest-accept-'));
     git(root, 'init', '-q');
     git(root, 'config', 'user.email', 't@example.org');
@@ -105,7 +105,12 @@ describe('runAccept', () => {
       ['global-recession-risk/made-up', 'rejected', 'unknown-happening'],
     ]);
     const evs = JSON.parse(fs.readFileSync(path.join(root, 'trackers/global-recession-risk/data/events/2026-05-02.json'), 'utf8'));
-    expect(evs.map((e: { happening?: string }) => e.happening)).toEqual([undefined, id, undefined]);
+    // Membership is derived data: it lives in ontology/ (the accepted audit
+    // record now, ontology/happenings/ once ingest-graph.ts runs), never in
+    // the event file. Every other byte of the file is the agent's.
+    expect(evs.map((e: { happening?: string }) => e.happening)).toEqual([undefined, undefined, undefined]);
+    expect(evs.map((e: { id: string }) => e.id)).toEqual(['older', 'oil-dips', 'made-up']);
+    expect(run.filesChanged).toEqual(['trackers/global-recession-risk/data/events/2026-05-02.json']);
     expect(run.auditFile).toBe('ontology/ingest-audit/2026-05/2026-05-03T10-00-00Z-nightly.json');
     expect(loadIngestAudits(root).files).toHaveLength(1);
     expect(acceptedLinks(root).get('global-recession-risk/oil-dips')).toEqual({ happening: id, with: ['iran/proposal'] });

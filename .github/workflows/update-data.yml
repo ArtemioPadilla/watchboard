@@ -564,6 +564,8 @@ jobs:
           # W10 living story summary (scripts/prompts/story-summary.ts): rules and the current bullets.
           npx tsx scripts/prompts/story-summary.ts --slug "$SLUG" --out /tmp/story-summary.txt || echo "STORY SUMMARY: not available this run; do not edit coverage/summary.json." > /tmp/story-summary.txt
           bash scripts/ci/set-output-file.sh storysummary /tmp/story-summary.txt
+          # The fixed event-type vocabulary (scripts/prompts/event-types.ts).
+          npx tsx scripts/prompts/event-types.ts > /tmp/event-types.txt && bash scripts/ci/set-output-file.sh event_types /tmp/event-types.txt
 
       - name: Build statements context for prompt
         id: stmts
@@ -651,6 +653,8 @@ jobs:
             ${{ steps.stmts.outputs.statements }}
 
             ${{ steps.onto.outputs.storysummary }}
+
+            ${{ steps.onto.outputs.event_types }}
 
             GOAL: leave this tracker's data as current as the public record allows. A run
             that changes nothing is acceptable ONLY after the research minimum below was
@@ -1130,7 +1134,8 @@ jobs:
         # `happening` on an event to link a fact another tracker already has.
         # scripts/ontology/ingest-accept.ts keeps the link only when the id is
         # one the ingest context listed and the two events cite the same
-        # article within two days; otherwise it removes the field. Before Zod,
+        # article within two days, records it in the audit (the graph's
+        # input), and takes the field out of the event file. Before Zod,
         # so a malformed id never holds back the night. Every decision goes to
         # a new file under ontology/ingest-audit/, committed with the data.
         if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
@@ -1606,6 +1611,25 @@ jobs:
           fi
           git add ontology/event-types.json ontology/topics-audit.json
           if [ -f ontology/event-types-provisional.json ]; then git add ontology/event-types-provisional.json; fi
+
+      - name: Feed the graph
+        # Entities, event types and happenings for the events this run added
+        # or changed, at write time instead of at the Monday refresh
+        # (scripts/ontology/ingest-graph.ts: deterministic, no model, ~10 s;
+        # writes only ontology/event-entities/ and ontology/happenings/,
+        # merged by key on a rebase by resolve-rebase-conflicts.sh). Staged
+        # here, committed with the data below. A failure costs the links,
+        # never the night: the weekly rebuild catches up.
+        if: |
+          steps.build_check.outputs.build_ok == 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          if ! npx tsx scripts/ontology/ingest-graph.ts; then
+            echo "::warning::ingest-graph failed; tonight's events reach the graph at the weekly ontology refresh"
+            exit 0
+          fi
+          git add -A ontology/event-entities ontology/happenings
 
       - name: Commit and push data
         id: push_data
@@ -2187,6 +2211,10 @@ jobs:
           for f in ontology/event-types.json ontology/topics-audit.json ontology/event-types-provisional.json; do
             if git ls-files --error-unmatch "$f" >/dev/null 2>&1; then git checkout -- "$f"; else rm -f "$f"; fi
           done
+          # And what "Feed the graph" wrote.
+          git reset -q -- ontology/event-entities ontology/happenings 2>/dev/null || true
+          git checkout -- ontology/event-entities ontology/happenings 2>/dev/null || true
+          git clean -fdq -- ontology/event-entities ontology/happenings
           # Same conflict policy as the data push (push-state.sh --resolve):
           # metrics index merged by file, public/_metrics/* job-side, social
           # queue merged by id with the poster's "posted" status winning.

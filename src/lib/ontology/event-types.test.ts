@@ -174,8 +174,12 @@ describe('corpus coverage (ON-01 acceptance)', () => {
     expect(audit.threshold).toBe(0.6);
     expect(audit.model?.model).toBeTruthy();
     expect(audit.model?.baseRevision).toBeTruthy();
+    // A person's review (ontology/event-types-reviewed.json, 2026-12-20) wins over the model's `other`.
+    const reviewed = new Map(
+      (JSON.parse(fs.readFileSync(path.join(process.cwd(), 'ontology', 'event-types-reviewed.json'), 'utf8')) as { reviewed: { raw: string; typeId: string }[] }).reviewed.map((r) => [r.raw, r.typeId]),
+    );
     for (const d of audit.decisions) {
-      expect(EVENT_TYPES.aliases[d.raw], d.raw).toBe(d.typeId);
+      expect(EVENT_TYPES.aliases[d.raw], d.raw).toBe(reviewed.get(d.raw) ?? d.typeId);
       if (d.level === 'type') expect(d.confidence).toBeGreaterThanOrEqual(audit.threshold);
       if (d.level === 'group') {
         expect(d.confidence).toBeLessThan(audit.threshold);

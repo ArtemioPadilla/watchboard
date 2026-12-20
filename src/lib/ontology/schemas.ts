@@ -109,6 +109,43 @@ export const EntityFileSchema = z
 export type EntityFile = z.infer<typeof EntityFileSchema>;
 
 /**
+ * ontology/entities/discovered.json — entities the daily candidate queue
+ * added (scripts/ontology/discover-entities.ts): names the extractor kept
+ * meeting in events that Wikidata matched with confidence. Any kind but
+ * `state`; one writer (that script); every addition is also in
+ * ontology/candidates/audit.json. ontology/entities/overrides.json still
+ * rejects an id or a term for good.
+ */
+export const DISCOVERED_ENTITY_FILE = 'discovered.json';
+
+export const DiscoveredEntitySchema = z.intersection(
+  EntitySchema,
+  z.object({
+    /** Day the entity was added (YYYY-MM-DD). */
+    addedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    /** The candidate term that led to it, with its evidence (also `corpus`). */
+    corpus: CorpusEvidenceSchema,
+  }),
+);
+export type DiscoveredEntity = z.infer<typeof DiscoveredEntitySchema>;
+
+export const DiscoveredEntityFileSchema = z
+  .object({
+    version: z.literal(1),
+    method: nonEmpty,
+    entities: z.array(DiscoveredEntitySchema),
+  })
+  .superRefine((f, ctx) => {
+    const seen = new Set<string>();
+    f.entities.forEach((e, i) => {
+      if (e.kind === 'state') ctx.addIssue({ code: 'custom', path: ['entities', i, 'kind'], message: 'states come from the ISO query, never from discovery' });
+      if (seen.has(e.id)) ctx.addIssue({ code: 'custom', path: ['entities', i, 'id'], message: `duplicate entity ${e.id}` });
+      seen.add(e.id);
+    });
+  });
+export type DiscoveredEntityFile = z.infer<typeof DiscoveredEntityFileSchema>;
+
+/**
  * Validate a whole catalog (every kind file): ids unique across files and
  * every state's ISO code unique. Returns the problems, empty when valid.
  */

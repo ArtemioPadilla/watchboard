@@ -4,7 +4,8 @@ name: Daily Metrics (latency, audience, GitHub traffic)
 # (scripts/ci/schedule-guard.ts). Empty for every other run: default name.
 run-name: ${{ inputs.scheduler_slot && format('{0} [scheduler {1}]', github.workflow, inputs.scheduler_slot) || '' }}
 
-# Review items O-01, AUD-03 (absorbs O-02). Writes, once a day:
+# Review items O-01, AUD-03 (absorbs O-02). Job ontology-candidates (below)
+# feeds the knowledge graph's entity catalog. Job collect writes, once a day:
 #   public/_metrics/latency.json         per-stage p50/p90 of the last 7 days
 #   public/_metrics/github-traffic.json  GitHub's 14-day traffic, archived for good
 #   public/_metrics/audience.json        daily audience series + totals
@@ -83,6 +84,68 @@ jobs:
           EVENT_SCHEDULE: ${{ github.event.schedule }}
           WORKFLOW_FILE: metrics-daily.yml
         run: npx --yes tsx@4 scripts/ci/schedule-guard.ts
+
+  # The daily candidate queue of the knowledge graph
+  # (scripts/ontology/discover-entities.ts): names the extractor meets but
+  # cannot resolve go to ontology/candidates/{YYYY-MM}.json; those seen in
+  # >= 3 events (or in the title of an event citing a tier 1-2 source) are
+  # looked up in Wikidata's public query service (keyless, one request at a
+  # time, cached) and added to ontology/entities/discovered.json when the
+  # match is confident, every addition logged in ontology/candidates/audit.json;
+  # past events are then re-extracted. Its own job: a Wikidata outage never
+  # holds back the metrics, and the metrics never hold back the graph.
+  ontology-candidates:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write   # commit ontology/
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Queue, look up and add entities
+        id: discover
+        run: npx tsx scripts/ontology/discover-entities.ts --json "$RUNNER_TEMP/discover.json"
+      - name: Commit and push
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PUSH_STATE_HINT: "The daily entity candidates are not on main; the next run recomputes them from the cache."
+        run: |
+          # Only the queue's outputs: anything else changing is a bug, not data.
+          stray="$(git status --porcelain=v1 -uall | cut -c4- | grep -vE '^ontology/(candidates/|entities/discovered\.json$|event-entities/)' || true)"
+          if [ -n "$stray" ]; then
+            echo "::error::discover-entities changed files outside ontology/candidates, discovered.json and event-entities:"
+            echo "$stray"
+            exit 1
+          fi
+          git add -A ontology/candidates ontology/event-entities
+          if [ -f ontology/entities/discovered.json ]; then git add ontology/entities/discovered.json; fi
+          git diff --cached --stat
+          if git diff --cached --quiet; then
+            echo "No candidate changes."
+            exit 0
+          fi
+          {
+            echo "### Entity candidates"
+            echo '```'
+            cat "$RUNNER_TEMP/discover.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git commit -q -m "chore(ontology): candidatos de entidades $(date -u +%Y-%m-%d)"
+          # event-entities lines merge by key and _summary.json keeps main's
+          # (resolve-rebase-conflicts.sh); any other conflict fails loudly.
+          bash scripts/ci/push-state.sh ontology-candidates 5 --resolve no-tracker-owned
 
   collect:
     needs: guard
