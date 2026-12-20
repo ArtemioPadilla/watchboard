@@ -1,6 +1,6 @@
 # Estado de la revisión 2026-12 — implementación
 
-Actualizado el 2026-12-16, tras la puesta en marcha de ADR-0005, los tres borradores aprobados y el filtro de calidad de las alertas (§ "Ronda del 2026-12-16"). El backlog de [README.md](README.md) marca cada ítem hecho con ✅ y el PR que lo cerró. Los issues de GitHub (label `review-2026-12`) siguen el mismo estado.
+Actualizado el 2026-12-20, tras la autorreparación, tres rondas de auditoría y sus arreglos (§ "Rondas del 2026-12-17 al 2026-12-20"). El backlog de [README.md](README.md) marca cada ítem hecho con ✅ y el PR que lo cerró. Los issues de GitHub (label `review-2026-12`) siguen el mismo estado.
 
 ## Resumen
 
@@ -151,6 +151,40 @@ Después, el mismo día ("¿puedes implementar absolutamente todo?"):
 | #640 | `/es/search/` |
 
 Pendiente con fecha: primera rotación de KPIs (16 dic 08:29 UTC), video del 17, resumen semanal del 21 (iterar textos, alertas y anclas), KPIs el 23, meta de duplicados de ON-07 hacia el 30. Santiago Peña falta en el catálogo de entidades (un evento de Paraguay queda en "Santiago").
+
+## Rondas del 2026-12-17 al 2026-12-20 (autorreparación y tres auditorías)
+
+Pedido del dueño: que nada vuelva a quedarse viejo o roto sin que alguien lo note, y auditar todo. 43 PRs fusionados entre #642 y #698; lo que sigue es qué quedó funcionando y cómo se comprobó.
+
+| Tema | Qué quedó | PRs | Comprobado |
+|---|---|---|---|
+| Autorreparación | Vigilante cada hora (`self-heal.yml`): avisa una vez por problema, reintenta lo pasajero, despacha lo que se detuvo y, tras tres fallas iguales, propone un arreglo como PR. Rotación de KPIs que crece sola. Trackers que adelantan su visita cuando su tema sale en las noticias | #650, #651, #654, #662 | `israel`, sin una visita del nightly desde el 22-nov, recoge el cambio de gobierno del 10-dic desde la corrida del 20-dic |
+| Heavy scan | Falló 2.5 días (15 al 18-dic) al guardar su estado; arreglado. El triage se saltó 24 min el 19-dic por una comparación con `null`; arreglado, y ahora falla si quedan candidatos sin revisar | #646, #680 | Heavy scans del 19 y 20-dic con triage y actualizaciones |
+| Seguridad de agentes | Todos los agentes sin shell, confinados, con el token del job y permiso de escritura por ruta (`Edit(/trackers/<slug>/data/**/*.json)`); acciones fijadas por SHA; Worker con límites; Dependabot | #665, #666, #675, #683, #690 | Heavy scan 50579901066 y nightly 50574447644: cero permisos denegados en triage y act, datos escritos |
+| Nightly | Reloj propio (`lastNightlyRun`), tope de 45 con orden por atraso y actividad en lugar de alfabético | #684, #689 | Primer nightly completo con el orden nuevo: 20-dic 14:00 UTC, por revisar |
+| Avisos | Telegram y el vigilante se despachan de forma explícita: GitHub no avisa de corridas iniciadas por el bot | #689 | `telegram-notify.yml` corrió por despacho a las 03:17, 03:26 y 03:43 UTC del 20-dic |
+| Redes | Enlaces al evento correcto, tier real de Reuters/AP en Bluesky, sin lenguaje del pipeline; X se pausa solo al llegar al tope de gasto | #645, #656, #682, #689 | X bloqueado por el tope desde el 18-dic: falta subirlo (abajo) |
+| Sitio | Portada con enlaces reales, página de evento completa, imágenes al tamaño dibujado, texto en inglés marcado en `/es/`, secciones altas visibles en escritorio | #658, #660, #664, #679, #685, #691, #698 | En producción el 20-dic: las tres secciones altas de `/iran-conflict/` en opacidad 1 |
+| Datos | Portadas y KPIs que contradicen los eventos se detectan; KPIs "Days since" y estáticos; fotos de Wikimedia equivocadas marcadas | #661, #684 | Monitores en `public/_metrics/hero-freshness.json` y `kpi-contradictions.json` |
+| Traducción | Prioridad a portadas y KPIs de México y Latinoamérica; corrida pequeña diaria | #647, #655, #662 | |
+| Medición | Tráfico por canal en `/metrics/`, retrospectiva semanal, marca nueva | #648, #649, #662 | Primer resumen semanal: 21-dic |
+| Pruebas y documentación | `main` no se pone en rojo por datos nuevos; límite de 20 s; CLAUDE.md sin duplicados; patrones de falla silenciosa de diciembre | #657, #686, #687, #697 | |
+
+**Tercera auditoría (20-dic, ocho áreas).** Sus hallazgos y el plan para atenderlos están en el [Plan de fuentes, calidad y frescura](https://claude.ai/artifact/4dBFqzUqppLQQhMHFZcKPZ). La fase 0 (lo urgente) está hecha; las fases 1 a 5 esperan el visto bueno del dueño. Lo más importante que queda abierto:
+
+- Los agentes escriben la mayoría de los eventos desde el titular porque no logran abrir la fuente (92 de 120 revisados); solo 33 de 51 feeds directos funcionan y GDELT no entrega nada.
+- De la publicación de una noticia a que aparece en el sitio pasan 89 min de mediana y 26 h 39 min en el percentil 90.
+- 9 de 36 alertas revisadas fueron al tracker equivocado.
+- En el teléfono el mapa dibuja una sola tesela y el dashboard no tiene encabezados; el mapa pide 226 tabulaciones con teclado.
+
+**Pendiente del dueño tras estas rondas:**
+
+| Paso | Por qué |
+|---|---|
+| Subir el tope de gasto mensual de X en el portal de desarrolladores y luego correr `post-social-queue.yml` con `x_resume=true` | X responde 403 desde el 18-dic; el publicador está en pausa hasta el 1 de enero si no se sube |
+| Correr "Prune merged branches" con `apply` (Actions → Run workflow) | 220 de 243 ramas son de PRs ya fusionados; el simulacro corrió bien, y el borrado automático queda para los lunes 04:43 UTC |
+| Activar "Automatically delete head branches" y las alertas de Dependabot en Settings | Solo el dueño puede cambiar la configuración del repositorio |
+| Decidir las actualizaciones mayores de Dependabot: #668, #670, #672, #673 y #692 a #696 | Cambian versiones mayores (TypeScript 7, React 19, vitest 5, SDK de Anthropic 1.x) o la rama de nginx |
 
 ## Issues que quedan para el dueño
 
