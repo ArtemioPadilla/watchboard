@@ -9,6 +9,10 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts', 'tests/**/*.test.ts', 'scripts/**/*.test.ts'],
-    testTimeout: live ? 30_000 : 5_000,
+    // 20 s, not vitest's 5: many tests here spawn bash or tsx (workflow steps
+    // run for real, CLIs under test) and take 5–9 s on a loaded runner. A 5 s
+    // limit failed unrelated PRs three times on 2026-12-19; a hung test still
+    // fails, just later.
+    testTimeout: live ? 30_000 : 20_000,
   },
 });
