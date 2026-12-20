@@ -139,3 +139,19 @@ test.describe('built site: CSP', () => {
     });
   }
 });
+
+test.describe('built site: service worker', () => {
+  test.skip(!ON_DIST, 'needs the built site (E2E_TARGET=dist): the worker registers there');
+
+  // A first visit used to load every page twice: the worker installed, claimed
+  // the page, and pwa-refresh.ts reloaded on that controllerchange (2026-12-20).
+  test('a first visit loads the page once, with the worker in control', async ({ page }) => {
+    const docs: string[] = [];
+    page.on('request', (r) => { if (r.resourceType() === 'document' && r.frame() === page.mainFrame()) docs.push(r.url()); });
+    await page.goto('./iran-conflict/', { waitUntil: 'load' });
+    await page.waitForFunction(() => navigator.serviceWorker?.controller !== null, null, { timeout: 15_000 });
+    await page.waitForTimeout(1500);
+    expect(docs).toHaveLength(1);
+    await expect(page.locator('#wb-update-banner')).toHaveCount(0);
+  });
+});
