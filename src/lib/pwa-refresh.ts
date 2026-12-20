@@ -54,6 +54,20 @@ export function refreshButtonPlacement(env: { standalone: boolean; hasNav: boole
   return env.hasNav ? 'nav' : 'floating';
 }
 
+/**
+ * What to do when a service worker takes control of the page.
+ *  - First visit (the page had no controller): the worker installed and
+ *    claimed the page. Nothing changed for the reader; reloading fetched every
+ *    page a second time on first load (2026-12-20).
+ *  - The reader asked for a refresh: that reload is already under way.
+ *  - An update while the page is open: offer it, never reload under the
+ *    reader's eyes.
+ */
+export function controllerChangeAction(env: { hadController: boolean; refreshing: boolean }): 'none' | 'banner' {
+  if (!env.hadController || env.refreshing) return 'none';
+  return 'banner';
+}
+
 /** Whole seconds left before another refresh is allowed; 0 when allowed. */
 export function cooldownSecondsLeft(now: number, last: number, cooldownMs = REFRESH_COOLDOWN_MS): number {
   const left = cooldownMs - (now - last);
@@ -118,6 +132,8 @@ async function refreshData(): Promise<RefreshOutcome> {
  */
 function setupUpdateDetection(opts: RefreshOptions): void {
   if (!('serviceWorker' in navigator)) return;
+  // Read now, before the worker can claim the page: null on a first visit.
+  let hadController = navigator.serviceWorker.controller !== null;
 
   navigator.serviceWorker.ready.then((registration) => {
     // Check for updates immediately
@@ -143,12 +159,11 @@ function setupUpdateDetection(opts: RefreshOptions): void {
       });
     });
 
-    // Handle controller change (new SW took over)
+    // Handle controller change (new SW took over): see controllerChangeAction.
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      // The new SW is active — if we're not already refreshing, reload
-      if (!isRefreshing) {
-        window.location.reload();
-      }
+      const action = controllerChangeAction({ hadController, refreshing: isRefreshing });
+      hadController = true;
+      if (action === 'banner' && opts.showUpdateBanner !== false) showUpdateBanner();
     });
   });
 }
@@ -300,16 +315,27 @@ function hideRefreshIndicator(): void {
   }
 }
 
+/** The update banner's words in the page's language (English otherwise). */
+export function updateBannerWords(lang: string): { text: string; update: string; dismiss: string } {
+  const l = (lang || 'en').slice(0, 2).toLowerCase();
+  if (l === 'es') return { text: 'Hay una versión nueva', update: 'Actualizar', dismiss: 'Cerrar' };
+  if (l === 'fr') return { text: 'Une nouvelle version est disponible', update: 'Mettre à jour', dismiss: 'Fermer' };
+  if (l === 'pt') return { text: 'Há uma nova versão', update: 'Atualizar', dismiss: 'Fechar' };
+  return { text: 'New version available', update: 'Update', dismiss: 'Dismiss' };
+}
+
 function showUpdateBanner(): void {
   // Don't show if already visible
   if (document.getElementById('wb-update-banner')) return;
 
   const banner = document.createElement('div');
   banner.id = 'wb-update-banner';
+  const w = updateBannerWords(document.documentElement.lang);
+  banner.setAttribute('role', 'status');
   banner.innerHTML = `
-    <span>New version available</span>
-    <button id="wb-update-btn">Update</button>
-    <button id="wb-update-dismiss" aria-label="Dismiss">✕</button>
+    <span>${w.text}</span>
+    <button id="wb-update-btn">${w.update}</button>
+    <button id="wb-update-dismiss" aria-label="${w.dismiss}">✕</button>
   `;
   document.body.appendChild(banner);
 
