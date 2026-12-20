@@ -227,3 +227,12 @@ describe('renderTierTableForPrompt', () => {
     expect(renderTierTableForPrompt()).toMatch(/bsky\.app\/profile\/reuters\.com.*outlet's tier.*\*\.bsky\.social.*tier 4/);
   });
 });
+
+// The BBC serves its RSS from feeds.bbci.co.uk and pictures from ichef.bbci.co.uk:
+// since unknown hosts default to tier 3 (2026-12-20), that host must be the BBC's.
+describe('BBC hosts', () => {
+  it('feeds.bbci.co.uk is the BBC (tier 2)', () => {
+    expect(classifySource({ url: 'https://feeds.bbci.co.uk/news/world/rss.xml', name: '' }).bestTier).toBe(2);
+  });
+});
+

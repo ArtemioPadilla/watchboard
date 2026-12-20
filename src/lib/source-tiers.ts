@@ -222,7 +222,7 @@ export const MAJOR_OUTLETS: readonly MajorOutlet[] = [
   { name: 'Reuters', hosts: ['reuters.com'], aliases: ['reuters'] },
   { name: 'Associated Press', hosts: ['apnews.com'], aliases: ['ap', 'associated press', 'ap news'] },
   { name: 'AFP', hosts: ['afp.com'], aliases: ['afp', 'agence france-presse', 'agence france presse'] },
-  { name: 'BBC', hosts: ['bbc.com', 'bbc.co.uk'], aliases: ['bbc', 'bbc news', 'bbc world'] },
+  { name: 'BBC', hosts: ['bbc.com', 'bbc.co.uk', 'bbci.co.uk'], aliases: ['bbc', 'bbc news', 'bbc world'] },
   { name: 'CNN', hosts: ['cnn.com'], aliases: ['cnn'] },
   { name: 'Al Jazeera', hosts: ['aljazeera.com', 'aljazeera.net', 'aje.news'], aliases: ['al jazeera', 'aljazeera', 'al jazeera english'] },
   { name: 'The New York Times', hosts: ['nytimes.com'], aliases: ['new york times', 'the new york times', 'nyt', 'nytimes'] },
