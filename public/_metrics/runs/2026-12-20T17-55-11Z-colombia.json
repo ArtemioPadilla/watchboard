@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-20T17:55:11Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "colombia"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.latercera.com/mundo/noticia/ataque-armado-en-colombia-deja-ocho-muertos-y-siete-heridos-victimas-serian-jovenes-de-entre-18-y-23-anos/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
