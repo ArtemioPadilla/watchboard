@@ -69,4 +69,9 @@ describe('latestInTracker', () => {
     expect(latestInTracker(evs, 'e6').map((e) => e.id)).toEqual(['e5', 'e4', 'e3', 'e2', 'e1']);
     expect(latestInTracker(evs, 'e0').map((e) => e.id)).toEqual(['e6', 'e5', 'e4', 'e3', 'e2']);
   });
+  it('finds the newest even when the list is not in date order', () => {
+    // A newest event sitting early in the list (filed outside its own day's partition).
+    const shuffled = [{ id: 'new', resolvedDate: '2026-12-20' }, ...evs];
+    expect(latestInTracker(shuffled, 'e0').map((e) => e.id)).toEqual(['new', 'e6', 'e5', 'e4', 'e3']);
+  });
 });

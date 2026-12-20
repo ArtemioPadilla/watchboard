@@ -99,9 +99,13 @@ export function latestInTracker<E extends Pick<FlatEvent, 'id' | 'resolvedDate'>
   currentId: string,
   n = LATEST_IN_TRACKER,
 ): E[] {
-  const out: E[] = [];
-  for (let i = allEvents.length - 1; i >= 0 && out.length < n; i--) {
-    if (allEvents[i].id !== currentId) out.push(allEvents[i]);
-  }
-  return out.sort((a, b) => b.resolvedDate.localeCompare(a.resolvedDate));
+  // Sort first: allEvents is not always in date order (an event filed in a
+  // partition other than its own day, or a timeline event), and taking the
+  // last n before sorting showed an older event in place of one of the five
+  // newest (hormuz-food-security-crisis, 2026-12-20). Stable, so events of the
+  // same day keep their order.
+  return allEvents
+    .filter((e) => e.id !== currentId)
+    .sort((a, b) => b.resolvedDate.localeCompare(a.resolvedDate))
+    .slice(0, n);
 }
