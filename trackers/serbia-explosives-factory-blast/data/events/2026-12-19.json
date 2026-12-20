@@ -2,23 +2,39 @@
   {
     "id": "nyt-us-blames-russian-spies-baric-dec19",
     "year": "Dec 19, 2026",
-    "title": "NYT: US is said to blame Russian spies for the Baric defence factory explosions",
+    "title": "NYT: US intelligence believes Russia's military spy agency was behind the Baric explosives factory blast",
     "type": "political",
     "active": true,
-    "detail": "The New York Times reported on Dec 19 that the United States is said to blame Russian spies for the deadly explosions at the Serbian defence factory in Baric. The attribution comes from the Times' report; the article could not be opened in full for this update, so the evidence offered, the officials involved and any Serbian or Russian response are not yet recorded. Serbian prosecutors have not ruled out sabotage.",
+    "detail": "The New York Times reported on Saturday, Dec 19, that US intelligence believes Russia's military spy agency was responsible for the deadly blast at the explosives factory in Serbia. France 24 relayed the report as Belgrade sought international help for an investigation. The attribution is an intelligence assessment as reported by the press; no official confirmation or Russian response is recorded here. Serbian prosecutors have not ruled out sabotage.",
     "sources": [
       {
         "name": "The New York Times",
         "tier": 2,
         "url": "https://www.nytimes.com/2026/12/19/world/europe/serbia-factory-explosion-russia-spies-us.html",
         "pole": "western"
+      },
+      {
+        "name": "France 24",
+        "tier": 2,
+        "url": "https://www.france24.com/en/us-believes-russia-was-behind-serbia-explosives-factory-blast-nyt",
+        "pole": "western"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Single tier-2 outlet reporting an unnamed-source US attribution; the article text could not be retrieved and no official confirmation or second outlet yet.",
-    "lastUpdated": "2026-12-19T18:37:45Z",
-    "media": []
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Attribution rests on US intelligence assessments reported by the NYT and relayed by France 24; no official on-record confirmation.",
+    "lastUpdated": "2026-12-20T10:24:16Z",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.france24.com/en/us-believes-russia-was-behind-serbia-explosives-factory-blast-nyt",
+        "thumbnail": "https://s.france24.com/media/display/6f3dc644-fc5d-11f1-bd0f-216aed18483f/w:1280/p:16x9/capture-c3011a75.jpg",
+        "caption": "US believes Russia was behind Serbia explosives factory blast",
+        "source": "france24.com",
+        "width": 1280,
+        "height": 720,
+        "format": "jpeg"
+      }
+    ]
   },
   {
     "id": "serbia-asks-international-help-blast-probe-dec19",
@@ -26,7 +42,7 @@
     "title": "Serbia asks for international help to investigate the explosives factory blasts",
     "type": "political",
     "active": true,
-    "detail": "Serbia asked for international help to investigate the blasts at its explosives factory, AP reported on Dec 19, 2026. The request was seen only through a Google News listing; the AP article could not be opened, so which countries or bodies were asked and who made the request are not yet recorded.",
+    "detail": "Serbia asked for international help to investigate the blasts at its explosives factory, AP reported on Dec 19, 2026. The request was seen only through a Google News listing.",
     "sources": [
       {
         "name": "Google News (AP report)",
@@ -37,7 +53,7 @@
     ],
     "status": "unverified",
     "eventConfidence": "unverified",
-    "confidenceReason": "Only an aggregator (tier 4) listing attributing the report to AP; the original AP article URL could not be resolved.",
+    "confidenceReason": "Only an aggregator (tier 4) listing attributing the report to AP; the original AP article URL could not be resolved. The AP article could not be opened, so which countries or bodies were asked and who made the request are not yet recorded.",
     "lastUpdated": "2026-12-20T03:06:41Z",
     "media": []
   }
