@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import {
   readingFromMessages, levelOf, normalizeUtilization, effectiveIntervalDays, applyGuard, parseExecutionFile,
-  recordReading, SLOW_INTERVAL_DAYS, optionalRunVerdict, OPTIONAL_RUN_MAX_UTILIZATION,
+  recordReading, SLOW_INTERVAL_DAYS, optionalRunVerdict, OPTIONAL_RUN_MAX_UTILIZATION, OPTIONAL_RUN_NEAR_RESET_MAX,
 } from './quota';
 
 // Shape of the SDK message as written to claude-code-action's execution file
@@ -191,4 +191,19 @@ describe('CLI', () => {
     expect(none.outputs).toContain('proceed=false');
     expect(none.stdout).toContain('::warning::Skipping');
   }, 30_000);
+});
+
+describe('optionalRunVerdict near the end of the seven-day window', () => {
+  const now = new Date('2026-12-20T08:31:00Z');
+  const r = (utilization: number, resetsAt: string, rateLimitType = 'seven_day') =>
+    ({ status: 'allowed_warning', level: 'warn', utilization, resetsAt, rateLimitType }) as never;
+  it('runs at 87 % when the week resets in 17.5 h (the KPI rotation of 2026-12-20 skipped)', () => {
+    expect(optionalRunVerdict(r(0.87, '2026-12-21T02:00:00Z'), 0.7, now)).toMatchObject({ proceed: true, detail: expect.stringContaining('resets in 17 h') });
+  });
+  it('still skips at or above the near-reset limit, far from the reset, or on the five-hour window', () => {
+    expect(optionalRunVerdict(r(OPTIONAL_RUN_NEAR_RESET_MAX, '2026-12-21T02:00:00Z'), 0.7, now).proceed).toBe(false);
+    expect(optionalRunVerdict(r(0.87, '2026-12-23T02:00:00Z'), 0.7, now).proceed).toBe(false);
+    expect(optionalRunVerdict(r(0.87, '2026-12-20T10:00:00Z', 'five_hour'), 0.7, now).proceed).toBe(false);
+    expect(optionalRunVerdict(r(0.87, '2026-12-20T08:00:00Z'), 0.7, now).proceed).toBe(false);
+  });
 });

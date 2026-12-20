@@ -58,6 +58,14 @@ export const CRITICAL_UTILIZATION = 0.95;
  * Spanish translation run, owner decision TR) goes ahead only below this.
  */
 export const OPTIONAL_RUN_MAX_UTILIZATION = 0.7;
+/**
+ * Near the end of the seven-day window, what is left expires unused: an
+ * optional run may then go up to this figure when the window resets within
+ * NEAR_RESET_HOURS. On 2026-12-20 the KPI rotation skipped at 87 % with the
+ * window resetting 17.5 h later, which left 13 % of the week to expire.
+ */
+export const OPTIONAL_RUN_NEAR_RESET_MAX = 0.9;
+export const NEAR_RESET_HOURS = 24;
 /** "Slow" trackers (R9): effective update interval of a week or more. */
 export const SLOW_INTERVAL_DAYS = 7;
 const MAX_HISTORY = 120;
@@ -181,15 +189,20 @@ export function applyGuard(
  * one is taken as below `max`; the 2026-12 audit saw no figure below 0.75.
  */
 export function optionalRunVerdict(
-  r: Pick<QuotaReading, 'status' | 'utilization' | 'level'>, max = OPTIONAL_RUN_MAX_UTILIZATION,
+  r: Pick<QuotaReading, 'status' | 'utilization' | 'level'> & Partial<Pick<QuotaReading, 'rateLimitType' | 'resetsAt'>>,
+  max = OPTIONAL_RUN_MAX_UTILIZATION,
+  now: Date = new Date(),
 ): { proceed: boolean; detail: string } {
   const limit = `${Math.round(max * 100)}%`;
   if (r.level === 'rejected') return { proceed: false, detail: 'the probe session was cut off by the plan limit' };
   if (r.utilization != null) {
     const pct = `${Math.round(r.utilization * 100)}%`;
-    return r.utilization >= max
-      ? { proceed: false, detail: `Max window at ${pct} (limit for optional runs: ${limit})` }
-      : { proceed: true, detail: `Max window at ${pct}, under ${limit}` };
+    if (r.utilization < max) return { proceed: true, detail: `Max window at ${pct}, under ${limit}` };
+    const hoursLeft = r.resetsAt ? (Date.parse(r.resetsAt) - now.getTime()) / 36e5 : NaN;
+    if (r.rateLimitType === 'seven_day' && hoursLeft > 0 && hoursLeft <= NEAR_RESET_HOURS && r.utilization < OPTIONAL_RUN_NEAR_RESET_MAX) {
+      return { proceed: true, detail: `Max window at ${pct}, but the seven-day window resets in ${Math.round(hoursLeft)} h: what is left would expire unused (limit near the reset: ${Math.round(OPTIONAL_RUN_NEAR_RESET_MAX * 100)}%)` };
+    }
+    return { proceed: false, detail: `Max window at ${pct} (limit for optional runs: ${limit})` };
   }
   if (r.status === 'allowed_warning') return { proceed: false, detail: `Max window in the warning band (no figure reported; limit for optional runs: ${limit})` };
   if (r.status === 'allowed') return { proceed: true, detail: 'Max window below the warning band (no figure reported)' };
