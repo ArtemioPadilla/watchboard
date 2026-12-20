@@ -120,8 +120,20 @@ export const MediaItemSchema = z.object({
   etag: z.string().optional(),
   contentLength: z.number().int().nonnegative().optional(),
   /**
+   * Pixel size and format of the picture (`thumbnail`, else an image item's
+   * `url`) read from its first bytes by scripts/check-new-media.ts when it was
+   * written. Absent = never measured. The homepage puts only a picture known
+   * to be ≥ 600 px wide (or from a resizing CDN) on its large cards.
+   */
+  width: z.number().int().positive().optional(),
+  height: z.number().int().positive().optional(),
+  format: z.string().optional(),
+  /**
    * Set by the nightly fingerprint check when the URL now serves a different
-   * body than the one we captioned. Surfaces fall back to a placeholder.
+   * body than the one we captioned, by check-new-media.ts when the picture is
+   * not a photo (a page, a logo, too small, gone), by mark-generic-media.ts
+   * ("generic") and check-wikimedia-media.ts. Surfaces fall back to a
+   * placeholder; nothing is deleted, and a human may drop the flag.
    */
   suspect: z.boolean().optional(),
   suspectReason: z.string().optional(),

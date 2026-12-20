@@ -39,6 +39,7 @@
  *       replays the real history tick by tick, acting on nothing, and prints
  *       what it would have done and when.
  */
+import { evaluateImages, type ImagesFile } from '../metrics/images-health';
 import { createHash } from 'node:crypto';
 
 // ── What is watched ─────────────────────────────────────────────────────
@@ -165,6 +166,8 @@ export interface WatchInputs {
   lastDataCommitAt: string | null;
   /** The light scan's triage log (light and heavy decisions), null = unreadable. */
   triage: TriageItem[] | null;
+  /** public/_metrics/images.json (homepage photo health, metrics-daily.yml); null/absent = unreadable. */
+  images?: ImagesFile | null;
 }
 
 // ── State ───────────────────────────────────────────────────────────────
@@ -310,7 +313,7 @@ export function evaluateWorkflow(w: WatchedWorkflow, runs: RunInfo[] | undefined
 
 // ── 1b. Output checks: green, but nothing came out ───────────────────────
 
-export type OutputId = 'deploy-lag' | 'heavy-queue' | 'hourly-commits' | 'nightly-output' | 'videos';
+export type OutputId = 'deploy-lag' | 'heavy-queue' | 'hourly-commits' | 'nightly-output' | 'videos' | 'images';
 
 export interface OutputCheck {
   id: OutputId;
@@ -402,6 +405,9 @@ export function evaluateOutputs(i: WatchInputs): OutputCheck[] {
       ? { id: 'videos', status: 'fail', detail: last ? `no video post record for ${fmtH(age)}: both video workflows skipped or lost their record two days running` : 'no video post record in 72 h', producer: 'video-formats.yml', remedy: 'alert' }
       : { id: 'videos', status: 'ok', detail: `last video post record ${fmtH(age)} ago`, producer: 'video-formats.yml', remedy: 'alert' });
   }
+
+  // images: more than IMAGES_FAIL_SHARE_MAX of the homepage photos broken or a logo (scripts/metrics/images-core.ts).
+  out.push({ id: 'images', ...evaluateImages(i.images ?? null, now), producer: 'metrics-daily.yml', remedy: 'alert' });
   return out;
 }
 

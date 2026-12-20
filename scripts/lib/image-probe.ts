@@ -20,7 +20,20 @@ export const PROBE_BYTES = 64 * 1024;
 export const MIN_WIDTH = 200;
 export const MIN_HEIGHT = 100;
 
+/**
+ * A square picture this small is a logo, an avatar or an icon (a Bluesky
+ * avatar is 128 px, an outlet's square share logo 200–256 px), never the
+ * photo of an event.
+ */
+export const MAX_LOGO_SIDE = 256;
+
 const UA = 'Mozilla/5.0 (compatible; Watchboard/1.0; +https://github.com/ArtemioPadilla/watchboard)';
+/**
+ * What a browser sends for an <img>. Several image CDNs answer `Accept:
+ * image/*` alone with a 406 or an HTML page; this is the header the reader's
+ * browser sends, so the probe sees what the reader gets.
+ */
+export const BROWSER_IMAGE_ACCEPT = 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8';
 
 export type ImageFormat = 'jpeg' | 'png' | 'gif' | 'webp' | 'avif' | 'bmp';
 
@@ -99,6 +112,8 @@ export interface ProbeInput {
 
 export interface ImageVerdict {
   ok: boolean;
+  /** HTTP status of the probe; 0 when it never completed. */
+  status?: number;
   /** Why it was rejected; undefined when ok. */
   reason?: string;
   contentType?: string;
@@ -130,6 +145,9 @@ export function judgeImage(input: ProbeInput, min = { width: MIN_WIDTH, height: 
   if (typeof width === 'number' && typeof height === 'number' && (width < min.width || height < min.height)) {
     return { ok: false, reason: `too_small:${width}x${height}`, contentType, format: sniffed?.format, width, height };
   }
+  if (typeof width === 'number' && width === height && width <= MAX_LOGO_SIDE) {
+    return { ok: false, reason: `logo:${width}x${height}`, contentType, format: sniffed?.format, width, height };
+  }
   return { ok: true, contentType, format: sniffed?.format, width, height };
 }
 
@@ -143,7 +161,7 @@ export async function probeImage(
     const { response } = await doFetch(url, {
       method: 'GET',
       timeoutMs: opts.timeoutMs ?? 8_000,
-      headers: { 'User-Agent': UA, Accept: 'image/*', Range: `bytes=0-${PROBE_BYTES - 1}` },
+      headers: { 'User-Agent': UA, Accept: BROWSER_IMAGE_ACCEPT, Range: `bytes=0-${PROBE_BYTES - 1}` },
     });
     const chunks: Uint8Array[] = [];
     let total = 0;
@@ -160,8 +178,40 @@ export async function probeImage(
     const bytes = new Uint8Array(total);
     let off = 0;
     for (const c of chunks) { bytes.set(c, off); off += c.byteLength; }
-    return judgeImage({ status: response.status, contentType: response.headers.get('content-type'), bytes });
+    return {
+      ...judgeImage({ status: response.status, contentType: response.headers.get('content-type'), bytes }),
+      status: response.status,
+    };
   } catch (err) {
-    return { ok: false, reason: `unreachable:${(err as Error).message?.slice(0, 60) ?? 'error'}` };
+    return { ok: false, status: 0, reason: `unreachable:${(err as Error).message?.slice(0, 60) ?? 'error'}` };
   }
+}
+
+/**
+ * What a probe means for a media item:
+ * - `ok`: an image of photo size (or of unknown size);
+ * - `bad`: certainly not a photo (a page, markup, SVG, a logo, too small);
+ * - `http-error`: a 4xx/5xx — only a second failure in the same run makes it
+ *   bad (scripts/check-new-media.ts retries it), since a CDN hiccup is not
+ *   a broken picture;
+ * - `unknown`: nothing learnt — no answer, a timeout, a 429, or a 401/403.
+ *
+ * A 401/403 is never taken as a broken picture. Measured 2026-12-20 on the
+ * 136 homepage photos: BBC ichef (10 photos) answers 403 to any client that
+ * is not a browser, and static.dw.com and img.hoodline.com answered 403 to
+ * Node's fetch but 206 with the image to curl, whatever the User-Agent (bot
+ * detection on the client, not a missing file). The reader's browser gets
+ * the picture, so hiding it on a 403 would hide good photos.
+ */
+export type ProbeOutcome = 'ok' | 'bad' | 'http-error' | 'unknown';
+
+export function probeOutcome(v: ImageVerdict): ProbeOutcome {
+  if (v.ok) return 'ok';
+  const status = v.status ?? Number(v.reason?.match(/^http_(\d+)$/)?.[1] ?? NaN);
+  if (!v.reason || v.reason.startsWith('unreachable') || status === 0) return 'unknown';
+  if (Number.isFinite(status) && status >= 400) {
+    if (status === 429 || status === 408 || status === 401 || status === 403) return 'unknown';
+    return 'http-error';
+  }
+  return 'bad';
 }

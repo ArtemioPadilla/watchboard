@@ -22,7 +22,7 @@ import { bucketFeed, feedSegments, feedOrder, feedLayout, isOlder } from '../../
 import { EMPTY_INTERESTS, type Interests, type interestOptions as computeInterestOptions } from '../../../lib/interests';
 import InterestChips from '../shared/InterestChips';
 import { useTrackerDetail } from './useTrackerDetail';
-import { osmTileUrl, thumbReferrerPolicy } from '../../../lib/map-tile';
+import { cardMapUrls, thumbReferrerPolicy } from '../../../lib/map-tile';
 
 interface Props {
   trackers: TrackerCardData[];
@@ -104,13 +104,11 @@ const TrackerRow = memo(function TrackerRow({
     if (isActive && takeOpenLinkFocus(tracker.slug)) openLinkRef.current?.focus();
   }, [isActive, tracker.slug]);
 
-  // Expanded-row thumbnail fallback: event media → OSM tile → hidden.
+  // Expanded-row thumbnail fallback: event media → static map → OSM tile → hidden.
   const [mediaThumbFailed, setMediaThumbFailed] = useState(false);
-  const [tileThumbFailed, setTileThumbFailed] = useState(false);
+  const [tileThumbStep, setTileThumbStep] = useState(0);
   const showMediaThumb = !!tracker.latestEventMedia && !mediaThumbFailed;
-  const tileThumbUrl = tracker.mapCenter && !tileThumbFailed
-    ? osmTileUrl(tracker.mapCenter.lat, tracker.mapCenter.lon)
-    : undefined;
+  const tileThumbUrl: string | undefined = cardMapUrls(tracker)[tileThumbStep];
   const expandedThumbUrl = showMediaThumb ? tracker.latestEventMedia!.url : tileThumbUrl;
 
   // Lazy-fetch detail (es translations, full digest) when this row is the
@@ -182,7 +180,7 @@ const TrackerRow = memo(function TrackerRow({
               style={S.mediaThumbnailImg}
               loading="lazy"
               referrerPolicy={thumbReferrerPolicy(expandedThumbUrl)}
-              onError={() => (showMediaThumb ? setMediaThumbFailed(true) : setTileThumbFailed(true))}
+              onError={() => (showMediaThumb ? setMediaThumbFailed(true) : setTileThumbStep((n) => n + 1))}
             />
             {showMediaThumb && (
               <span style={S.mediaThumbnailAttr}>

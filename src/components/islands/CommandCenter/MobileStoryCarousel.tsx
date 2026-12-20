@@ -14,7 +14,7 @@ import MotionToggle from '../shared/MotionToggle';
 import { useMotionPreference } from '../shared/useMotionPreference';
 import { isNewTabClick } from '../../../lib/link-click';
 import { fallbackLang, localizedHeadline } from '../../../lib/fallback-lang';
-import { osmTileUrl, thumbReferrerPolicy } from '../../../lib/map-tile';
+import { cardMapUrls, isOsmTile, thumbReferrerPolicy } from '../../../lib/map-tile';
 
 // ── Types ──
 
@@ -450,28 +450,27 @@ function StoryImage({ tracker, slideIndex = 0 }: { tracker: TrackerCardData; sli
     );
   }
 
-  // Tier 2: Map tile from mapCenter
-  if (tracker.mapCenter) {
-    const { lat, lon } = tracker.mapCenter;
-    const tileUrl = osmTileUrl(lat, lon);
-    if (!failedUrls.has(tileUrl)) {
-      return (
-        <>
-          <img
-            src={tileUrl}
-            alt={`Map near ${tracker.shortName}`}
-            className="story-image-map"
-            loading="lazy"
-            referrerPolicy={thumbReferrerPolicy(tileUrl)}
-            onError={() => markFailed(tileUrl)}
-          />
+  // Tier 2: the tracker's static map (marker drawn in it), else the OSM tile
+  const tileUrl = cardMapUrls(tracker).find((u) => !failedUrls.has(u));
+  if (tileUrl) {
+    return (
+      <>
+        <img
+          src={tileUrl}
+          alt={`Map near ${tracker.shortName}`}
+          className="story-image-map"
+          loading="lazy"
+          referrerPolicy={thumbReferrerPolicy(tileUrl)}
+          onError={() => markFailed(tileUrl)}
+        />
+        {isOsmTile(tileUrl) && (
           <div className="story-map-markers">
             <div className="story-map-marker" style={{ top: '50%', left: '50%' }} />
           </div>
-          <div className="story-image-gradient" />
-        </>
-      );
-    }
+        )}
+        <div className="story-image-gradient" />
+      </>
+    );
   }
 
   // Tier 3: Domain gradient + emoji

@@ -52,7 +52,15 @@ function healthy(now = NOW): WatchInputs {
     { at: ago(7, now), url: 'https://x/1', scan: 'heavy', decision: 'update', confidence: 0 },
   ];
   const lastDeploy = runs['deploy.yml'][0];
-  return { now, runs, failures: {}, commits, lastDataCommitAt: ago(0.1, lastDeploy.createdAt), triage };
+  // The metrics job measured the homepage photos this morning: 1 broken of 136.
+  const images: WatchInputs['images'] = {
+    version: 1,
+    updatedAt: ago(6, now),
+    site: 'https://watchboard.dev/',
+    latest: { date: ago(6, now).slice(0, 10), total: 136, ok: 135, small: 0, logo: 0, broken: 1, unknown: 0, failingShare: 0.007, failing: [], smallPhotos: [] },
+    series: [],
+  };
+  return { now, runs, failures: {}, commits, lastDataCommitAt: ago(0.1, lastDeploy.createdAt), triage, images };
 }
 
 describe('a healthy day', () => {
@@ -244,6 +252,27 @@ describe('output checks', () => {
     expect(evaluateOutputs(i).find((o) => o.id === 'heavy-queue')!.status).toBe('ok');
     i.triage = null;
     expect(evaluateOutputs(i).find((o) => o.id === 'heavy-queue')!.status).toBe('unknown');
+  });
+
+  it('images: alerts when more than 10 % of the homepage photos are broken or logos', () => {
+    const i = healthy();
+    const file = (broken: number, logo: number, total: number) => ({
+      version: 1 as const,
+      updatedAt: ago(5),
+      site: 'https://watchboard.dev/',
+      latest: { date: ago(5).slice(0, 10), total, ok: total - broken - logo, small: 0, logo, broken, unknown: 0, failingShare: (broken + logo) / total, failing: [], smallPhotos: [] },
+      series: [],
+    });
+    i.images = null;
+    expect(evaluateOutputs(i).find((o) => o.id === 'images')!.status).toBe('unknown');
+    i.images = file(1, 2, 136);
+    expect(evaluateOutputs(i).find((o) => o.id === 'images')).toMatchObject({ status: 'ok', producer: 'metrics-daily.yml', remedy: 'alert' });
+    i.images = file(5, 20, 136);
+    expect(evaluateOutputs(i).find((o) => o.id === 'images')).toMatchObject({ status: 'fail', remedy: 'alert' });
+    const p = decide(i, emptyState());
+    expect(p.newProblems.map((x) => x.key)).toContain('out:images');
+    // An alert, never a dispatch of the metrics job.
+    expect(p.actions.filter((a) => a.key === 'out:images')).toEqual([]);
   });
 
   it('hourly-commits: no chore(hourly) commit in 24 h while candidates were queued', () => {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { judgeImage, probeImage, sniffImage } from './image-probe';
+import { judgeImage, probeImage, probeOutcome, sniffImage, BROWSER_IMAGE_ACCEPT } from './image-probe';
 
 function png(w: number, h: number): Uint8Array {
   const b = new Uint8Array(33);
@@ -65,5 +65,43 @@ describe('probeImage', () => {
   it('never throws', async () => {
     const boom = (async () => { throw new Error('dns'); }) as never;
     expect(await probeImage('https://a/x', { fetchImpl: boom })).toMatchObject({ ok: false, reason: 'unreachable:dns' });
+  });
+});
+
+describe('probeOutcome', () => {
+  it('separates photos, non-photos, HTTP errors and nothing learnt', () => {
+    expect(probeOutcome({ ok: true, status: 200 })).toBe('ok');
+    expect(probeOutcome({ ok: false, status: 200, reason: 'content_type:text/html' })).toBe('bad');
+    expect(probeOutcome({ ok: false, status: 200, reason: 'too_small:128x128' })).toBe('bad');
+    expect(probeOutcome({ ok: false, status: 404, reason: 'http_404' })).toBe('http-error');
+    expect(probeOutcome({ ok: false, status: 502, reason: 'http_502' })).toBe('http-error');
+  });
+  it('never treats bot blocking or a timeout as a broken picture', () => {
+    // BBC ichef answers 403 to every non-browser client; DW and Hoodline did to Node's fetch.
+    expect(probeOutcome({ ok: false, status: 403, reason: 'http_403' })).toBe('unknown');
+    expect(probeOutcome({ ok: false, status: 401, reason: 'http_401' })).toBe('unknown');
+    expect(probeOutcome({ ok: false, status: 429, reason: 'http_429' })).toBe('unknown');
+    expect(probeOutcome({ ok: false, status: 0, reason: 'unreachable:timeout' })).toBe('unknown');
+  });
+});
+
+describe('judgeImage: square logos', () => {
+  it('takes a small square for a logo and keeps a large one', () => {
+    expect(judgeImage({ status: 200, contentType: 'image/png', bytes: png(256, 256) }).reason).toBe('logo:256x256');
+    expect(judgeImage({ status: 200, contentType: 'image/jpeg', bytes: jpeg(1080, 1080) }).ok).toBe(true);
+  });
+});
+
+describe('probeImage request', () => {
+  it('asks like a browser and reports the status', async () => {
+    let headers: Record<string, string> = {};
+    const spy = (async (_u: string, init: { headers?: Record<string, string> }) => {
+      headers = init.headers ?? {};
+      return { response: new Response(new Blob([jpeg(800, 600) as BlobPart]), { status: 206, headers: { 'content-type': 'image/jpeg' } }), finalUrl: 'x' };
+    }) as never;
+    const v = await probeImage('https://a/x.jpg', { fetchImpl: spy });
+    expect(v).toMatchObject({ ok: true, status: 206, width: 800, format: 'jpeg' });
+    expect(headers.Accept).toBe(BROWSER_IMAGE_ACCEPT);
+    expect(headers.Range).toBe('bytes=0-65535');
   });
 });

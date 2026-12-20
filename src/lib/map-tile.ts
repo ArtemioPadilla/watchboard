@@ -1,6 +1,9 @@
 /**
- * map-tile.ts — the OpenStreetMap tile a card shows when its tracker has no
- * usable event photo (event media → this tile → the domain gradient).
+ * map-tile.ts — the map a card shows when its tracker has no usable event
+ * photo: event media → our own static map (/maps/{slug}.svg, drawn at build
+ * by src/lib/tracker-static-map.ts) → an OpenStreetMap tile, only if that
+ * file is missing → the domain gradient. cardMapUrls() gives the two map
+ * steps in order; a card moves to the next one on <img> onError.
  *
  * OpenStreetMap's tile servers answer a request without a Referer with
  * HTTP 200 and a picture reading "Access blocked: App is not following the
@@ -43,4 +46,24 @@ export function isOsmTile(url: string | undefined | null): boolean {
  */
 export function thumbReferrerPolicy(url: string | undefined | null): 'strict-origin-when-cross-origin' | 'no-referrer' {
   return isOsmTile(url) ? 'strict-origin-when-cross-origin' : 'no-referrer';
+}
+
+/** Base path the site is served from ('/' in production and tests). */
+function basePath(): string {
+  const base: string = import.meta.env.BASE_URL ?? '/';
+  return base.endsWith('/') ? base : `${base}/`;
+}
+
+/** The tracker's own static map, built from Natural Earth by /maps/[tracker].svg.ts. */
+export function staticMapUrl(slug: string, base = basePath()): string {
+  return `${base}maps/${encodeURIComponent(slug)}.svg`;
+}
+
+/**
+ * The map fallbacks of a card, in order: the static map, then the OSM tile
+ * (kept only for a build without the static file). Empty without a map centre.
+ */
+export function cardMapUrls(tracker: { slug: string; mapCenter?: { lat: number; lon: number } }, base = basePath()): string[] {
+  if (!tracker.mapCenter) return [];
+  return [staticMapUrl(tracker.slug, base), osmTileUrl(tracker.mapCenter.lat, tracker.mapCenter.lon)];
 }

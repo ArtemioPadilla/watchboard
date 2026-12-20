@@ -11,6 +11,11 @@ name: Ontology refresh (weekly)
 #   normalize-new-data.ts → provisional aliases for new raw event types,
 #                          the topics audit's tag count (no model; the
 #                          nightly runs it too once wired)
+#   mark-generic-media.ts → `suspect` + suspectReason "generic" on media
+#                          whose picture ≥ 3 articles share, or a Wikimedia
+#                          flag/seal/emblem/logo render (event partitions and
+#                          timeline.json; allowlist in
+#                          ontology/generic-media-allowlist.json)
 #
 # Each script is idempotent (a second run on the same corpus writes nothing)
 # and keeps its own audit and --revert, so this job only decides *when* they
@@ -60,9 +65,17 @@ jobs:
           npx tsx scripts/ontology/suggest-related.ts
           npx tsx scripts/ontology/build-relations.ts
 
-      # The passes write ontology/ files, `happening` on event files and
-      # `related` in tracker.json. Anything else changing means a script
-      # wandered, and the commit would carry it to main unseen.
+      # A stock or press photo repeated on many stories (Billboard's BTS press
+      # photo on 86 events, a FIFA emblem on 33) and flags or seals used as
+      # event photos are hidden like any suspect picture; the link stays.
+      # Report in the step summary; the allowlist keeps legitimate reuse.
+      - name: Mark generic pictures
+        run: npx tsx scripts/mark-generic-media.ts --write
+
+      # The passes write ontology/ files, `happening` and generic-picture
+      # marks on event files (and timeline.json) and `related` in
+      # tracker.json. Anything else changing means a script wandered, and
+      # the commit would carry it to main unseen.
       - name: Check what changed
         id: changes
         run: |
@@ -72,7 +85,7 @@ jobs:
             echo "Nothing to refresh: the corpus produced the same ontology files." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          stray=$(cut -c4- "$RUNNER_TEMP/status.txt" | grep -vE '^(ontology/|public/_metrics/happenings\.json$|trackers/[^/]+/tracker\.json$|trackers/[^/]+/data/events/[^/]+\.json$)' || true)
+          stray=$(cut -c4- "$RUNNER_TEMP/status.txt" | grep -vE '^(ontology/|public/_metrics/happenings\.json$|trackers/[^/]+/tracker\.json$|trackers/[^/]+/data/events/[^/]+\.json$|trackers/[^/]+/data/timeline\.json$)' || true)
           if [ -n "$stray" ]; then
             echo "::error::the ontology passes changed files outside their outputs:"
             echo "$stray"
@@ -85,7 +98,7 @@ jobs:
             echo "| Output | Files changed |"
             echo "|---|---|"
             echo "| ontology/ | $(cut -c4- "$RUNNER_TEMP/status.txt" | grep -c '^ontology/' || true) |"
-            echo "| event files (\`happening\`) | $(cut -c4- "$RUNNER_TEMP/status.txt" | grep -c '/data/events/' || true) |"
+            echo "| event files (\`happening\`, generic pictures) | $(cut -c4- "$RUNNER_TEMP/status.txt" | grep -cE '/data/(events/|timeline\.json$)' || true) |"
             echo "| tracker.json (\`related\`) | $(cut -c4- "$RUNNER_TEMP/status.txt" | grep -c '/tracker\.json$' || true) |"
             echo "| ontology/relations/ | $(cut -c4- "$RUNNER_TEMP/status.txt" | grep -c '^ontology/relations/' || true) |"
           } >> "$GITHUB_STEP_SUMMARY"

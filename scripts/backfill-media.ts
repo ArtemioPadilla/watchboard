@@ -247,16 +247,30 @@ interface MediaItem {
   fetchedAt?: string;
   etag?: string;
   contentLength?: number;
+  /** Size and format the probe read (pickThumbnail), as check-new-media.ts records them. */
+  width?: number;
+  height?: number;
+  format?: string;
   suspect?: boolean;
   suspectReason?: string;
 }
 
-/** Record what the thumbnail looked like so the nightly check can spot a recycled URL. */
-async function stampFingerprint(items: MediaItem[], thumbnailUrl: string): Promise<void> {
+/**
+ * Record what the thumbnail looked like so the nightly check can spot a
+ * recycled URL, and the size the probe read, so the homepage can tell a
+ * large photo from a small one (largeEnough() in src/lib/media-utils.ts).
+ */
+async function stampFingerprint(items: MediaItem[], thumbnailUrl: string, verdict?: ImageVerdict): Promise<void> {
   for (const m of items) {
     if (m.thumbnail !== thumbnailUrl) continue;
     // A record of a previous (replaced) thumbnail must not survive.
     delete m.hash; delete m.etag; delete m.contentLength; delete m.fetchedAt;
+    delete m.width; delete m.height; delete m.format;
+    if (verdict?.width && verdict.height) {
+      m.width = verdict.width;
+      m.height = verdict.height;
+    }
+    if (verdict?.format) m.format = verdict.format;
   }
   const fp = await fingerprintUrl(thumbnailUrl);
   if (!fp) return;
@@ -375,7 +389,7 @@ async function main() {
               } else {
                 const replaced = !!m.thumbnail;
                 m.thumbnail = picked.url;
-                await stampFingerprint([m], picked.url);
+                await stampFingerprint([m], picked.url, picked.verdict);
                 console.log(`  [${slug}/${file}] ${replaced ? 'Replaced' : 'Filled'} thumbnail for "${event.id}"`);
                 fileModified = true;
                 totalEnriched++;
@@ -433,7 +447,7 @@ async function main() {
             console.log(`    og:image: ${thumb}${ogVideo ? `\n    og:video: ${ogVideo}` : ''}`);
             totalWouldEnrich++;
           } else {
-            await stampFingerprint(entries, thumb);
+            await stampFingerprint(entries, thumb, picked.verdict);
             event.media = entries;
             console.log(`  [${slug}/${file}] Fetched og:image${ogVideo ? '+og:video' : ''} from ${source.url} for event "${event.id}"`);
             fileModified = true;
@@ -512,7 +526,7 @@ async function main() {
               console.log(`  [${slug}/timeline.json] Would add media${ogVideo ? '+video' : ''} for "${event.id}" from ${source.name}`);
               totalWouldEnrich++;
             } else {
-              await stampFingerprint(entries, validation.url);
+              await stampFingerprint(entries, validation.url, validation.verdict);
               event.media = mergeMedia(entries, event.media);
               timelineModified = true;
               console.log(`  [${slug}/timeline.json] Added media${ogVideo ? '+video' : ''} for "${event.id}" from ${source.name}`);

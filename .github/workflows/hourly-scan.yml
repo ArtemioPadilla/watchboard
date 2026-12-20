@@ -987,6 +987,16 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           exit $STATUS
 
+      - name: Check new media
+        # The image gate (scripts/check-new-media.ts): the pictures this job
+        # added get width/height/format, or suspect + suspectReason when they
+        # are a page, a logo/avatar (a Bluesky post's author avatar), under
+        # 200×100 or gone. Never deletes; non-blocking and time-boxed.
+        if: matrix.entry.type == 'update' && format('{0}', steps.update_outcome.outputs.changed) != '0'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: npx tsx scripts/check-new-media.ts --base HEAD --tracker "$TRACKER" --budget-ms 90000 --summary "$GITHUB_STEP_SUMMARY"
+
       - name: Generate tweet
         if: matrix.entry.type == 'update'
         env:

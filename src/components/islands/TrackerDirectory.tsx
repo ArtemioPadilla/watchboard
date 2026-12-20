@@ -12,7 +12,7 @@ import {
   computeDomainCounts,
   getVisibleDomains,
 } from '../../lib/tracker-directory-utils';
-import { osmTileUrl, thumbReferrerPolicy } from '../../lib/map-tile';
+import { cardMapUrls, thumbReferrerPolicy } from '../../lib/map-tile';
 
 interface Props {
   trackers: TrackerCardData[];
@@ -518,15 +518,13 @@ const S = {
 
 function CardImage({ tracker }: { tracker: TrackerCardData }) {
   const [loaded, setLoaded] = useState(false);
-  // onError degrades through tiers: event media → OSM tile → hidden (the
-  // card's domain gradient backdrop shows through).
+  // onError degrades through tiers: event media → static map → OSM tile →
+  // hidden (the card's domain gradient backdrop shows through).
   const [mediaFailed, setMediaFailed] = useState(false);
-  const [tileFailed, setTileFailed] = useState(false);
+  const [tileStep, setTileStep] = useState(0);
 
   const showEventMedia = !!tracker.latestEventMedia && !mediaFailed;
-  const tileUrl = tracker.mapCenter && !tileFailed
-    ? osmTileUrl(tracker.mapCenter.lat, tracker.mapCenter.lon)
-    : null;
+  const tileUrl = cardMapUrls(tracker)[tileStep] ?? null;
   const url = showEventMedia ? tracker.latestEventMedia!.url : tileUrl;
 
   if (!url) return null;
@@ -544,7 +542,7 @@ function CardImage({ tracker }: { tracker: TrackerCardData }) {
         onError={() => {
           setLoaded(false);
           if (showEventMedia) setMediaFailed(true);
-          else setTileFailed(true);
+          else setTileStep((n) => n + 1);
         }}
       />
       {showEventMedia && tracker.latestEventMedia && (

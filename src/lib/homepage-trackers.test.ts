@@ -5,7 +5,7 @@ import { loadAllTrackers } from './tracker-registry';
 import { homepagePayload, homepageTracker, HOMEPAGE_IMAGE_WIDTH } from './homepage-trackers';
 import { loadTrackerData } from './data';
 import { resolveEventDate } from './timeline-utils';
-import { thumbnailProblem, sizedThumbnail } from './media-utils';
+import { thumbnailProblem, sizedThumbnail, largeEnough, LARGE_CARD_MIN_WIDTH } from './media-utils';
 
 // One payload per locale for the whole file: building it reads every tracker.
 const trackers = loadAllTrackers();
@@ -29,6 +29,21 @@ describe('homepagePayload', () => {
     for (const t of [...en.trackers, ...es.trackers]) {
       if (t.latestEventMedia) expect(thumbnailProblem(t.latestEventMedia.url), t.slug).toBeUndefined();
     }
+  });
+
+  it('puts on the large cards only a picture known to be wide enough (measured, or from a resizing CDN)', () => {
+    let checked = 0;
+    for (const t of trackers.filter((x) => x.status !== 'draft')) {
+      const url = en.trackers.find((c) => c.slug === t.slug)?.latestEventMedia?.url;
+      if (!url) continue;
+      const items = loadTrackerData(t.slug, t.eraLabel).timeline.flatMap((era) => era.events).flatMap((e) => e.media ?? []);
+      const item = items.find((m) => m.thumbnail && sizedThumbnail(m.thumbnail, HOMEPAGE_IMAGE_WIDTH) === url);
+      expect(item, t.slug).toBeDefined();
+      expect(item!.suspect, t.slug).not.toBe(true);
+      expect(largeEnough(item!, LARGE_CARD_MIN_WIDTH), `${t.slug} ${url}`).toBe(true);
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(50);
   });
 
   it('asks the image CDN for the homepage width', () => {
