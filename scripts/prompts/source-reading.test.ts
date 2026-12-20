@@ -61,3 +61,34 @@ describe('failedSources (act run files → nightly retry)', () => {
     expect(main(['nope', '--out', out])).toBe(2);
   });
 });
+
+describe('unverifiedEvents (nightly second-source list)', () => {
+  it('lists recent unverified events with the direct, tier 1-3 outlets of their coverage not already cited', async () => {
+    const { mkdtempSync, mkdirSync, writeFileSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const { join } = await import('node:path');
+    const { unverifiedEvents, renderNightly } = await import('./source-reading');
+    const root = mkdtempSync(join(tmpdir(), 'unv-'));
+    mkdirSync(join(root, 'trackers/peru/data/events'), { recursive: true });
+    mkdirSync(join(root, 'ontology/coverage'), { recursive: true });
+    writeFileSync(join(root, 'trackers/peru/data/events/2026-12-18.json'), JSON.stringify([
+      { id: 'quake', title: 'Quake strikes southern Peru', status: 'unverified', sources: [{ url: 'https://andina.com.pe/a' }] },
+      { id: 'fine', title: 'A verified event', sources: [{ url: 'https://reuters.com/x' }] },
+    ]));
+    writeFileSync(join(root, 'trackers/peru/data/events/2026-12-01.json'), JSON.stringify([{ id: 'old', title: 'Too old', status: 'unverified' }]));
+    const item = (name: string, url: string, tier: number) => ({ outlet: name, name, url, headline: 'h', firstSeen: null, publishedAt: null, tier, lang: 'en', country: null, match: 'headline' });
+    writeFileSync(join(root, 'ontology/coverage/2026-12.json'), JSON.stringify({ version: 1, month: '2026-12', updatedAt: null, stories: {
+      'peru/quake': { tracker: 'peru', eventId: 'quake', date: '2026-12-18', updatedAt: null, items: [
+        item('Andina', 'https://andina.com.pe/a', 3), item('AP', 'https://apnews.com/b', 2),
+        item('Google News', 'https://news.google.com/rss/articles/x', 2), item('Blog', 'https://bsky.app/profile/x/post/y', 4),
+      ] },
+    } }));
+    const list = unverifiedEvents(root, 'peru', new Date('2026-12-13T00:00:00Z'));
+    expect(list.map((u) => u.id)).toEqual(['quake']);
+    expect(list[0].candidates).toEqual([{ name: 'AP', tier: 2, url: 'https://apnews.com/b' }]);
+    const text = renderNightly([], list);
+    expect(text).toContain('SECOND SOURCE FOR THESE EVENTS');
+    expect(text).toContain('AP (tier 2): https://apnews.com/b');
+    expect(renderNightly([], [])).not.toContain('SECOND SOURCE');
+  });
+});
