@@ -29,13 +29,41 @@ export function haversineKm(a: GeoItem, b: GeoItem): number {
   return 2 * EARTH_KM * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
+/** Vertical field of view of globe.gl's camera (three-render-objects' default). */
+export const GLOBE_CAMERA_FOV_DEG = 50;
 /**
- * The cluster radius for a camera altitude (globe radii): about the ground
- * a hub marker covers on screen, never under 30 km, so trackers that share
- * one centre (Mexico City) stay grouped however close the camera gets.
+ * Screen distance two markers need to stay apart: the 24 px counter button
+ * plus a gap, so neither the counters nor the WCAG 2.5.8 24 px target
+ * circles around them overlap.
  */
-export function clusterRadiusKm(altitude: number): number {
-  return Math.max(30, 120 * altitude);
+export const CLUSTER_MIN_PX = 32;
+/** The globe's height the desktop layout gives it; a fallback before layout. */
+export const REFERENCE_VIEW_PX = 800;
+
+/**
+ * Ground kilometres one screen pixel covers at the centre of the view. The
+ * camera stands `altitude` globe radii above the surface, so the visible
+ * height there is 2 · altitude · R · tan(fov / 2).
+ */
+export function kmPerPixel(altitude: number, viewHeightPx: number = REFERENCE_VIEW_PX): number {
+  const visibleKm = 2 * altitude * EARTH_KM * Math.tan(rad(GLOBE_CAMERA_FOV_DEG / 2));
+  return visibleKm / Math.max(1, viewHeightPx);
+}
+
+/**
+ * The cluster radius for a camera altitude (globe radii) and the globe's
+ * height on screen: the ground CLUSTER_MIN_PX covers, never under 30 km, so
+ * trackers that share one centre (Mexico City) stay grouped however close
+ * the camera gets. It was a fixed 120 km per unit of altitude, which on a
+ * phone, where the globe is ~300 px tall, left counters on top of each other.
+ */
+export function clusterRadiusKm(altitude: number, viewHeightPx: number = REFERENCE_VIEW_PX): number {
+  return Math.max(30, kmPerPixel(altitude, viewHeightPx) * CLUSTER_MIN_PX);
+}
+
+/** The view height rounded to 32 px, so a resize by a few pixels rebuilds nothing. */
+export function viewHeightBucket(px: number): number {
+  return Math.max(32, Math.round(px / 32) * 32);
 }
 
 export interface Cluster<T> {
@@ -81,6 +109,48 @@ export function clusterByDistance<T extends GeoItem>(
 /** Bucket an altitude so the clusters are recomputed only when the radius really changes. */
 export function altitudeBucket(altitude: number): number {
   return Math.max(1 / 8, Math.round(altitude * 8) / 8);
+}
+
+/** Past this angle from the view centre a counter is too close to the limb to read. */
+export const COUNTER_LIMB_DEG = 65;
+
+/** Angle in degrees between two points on the globe, seen from its centre. */
+export function centralAngleDeg(a: GeoItem, b: GeoItem): number {
+  return (haversineKm(a, b) / EARTH_KM) * (180 / Math.PI);
+}
+
+export interface CounterCandidate {
+  id: string;
+  /** Screen position of the marker, px. */
+  x: number;
+  y: number;
+  /** Bigger first: the number of trackers the counter stands for. */
+  weight: number;
+  /** Facing the camera, within COUNTER_LIMB_DEG of the view centre. */
+  facing: boolean;
+  /** An open list always keeps its counter. */
+  open?: boolean;
+}
+
+/**
+ * Which cluster counters to show at the current camera, Mapbox-style: the
+ * one standing for the most trackers is placed first and a counter closer
+ * than `minPx` to one already placed is left out (its marker stays on the
+ * globe, and a click on it still opens the list). The cluster radius keeps
+ * markers apart at the view centre; towards the limb the sphere squeezes
+ * them together, so only a screen-space check keeps the counters from
+ * covering each other there (two groups 1,800 km apart were 8 px apart on
+ * a phone).
+ */
+export function placeCounters(cands: readonly CounterCandidate[], minPx: number = CLUSTER_MIN_PX): Set<string> {
+  const order = cands
+    .filter(c => c.facing || c.open)
+    .sort((a, b) => Number(!!b.open) - Number(!!a.open) || b.weight - a.weight);
+  const placed: CounterCandidate[] = [];
+  for (const c of order) {
+    if (c.open || placed.every(p => Math.hypot(p.x - c.x, p.y - c.y) >= minPx)) placed.push(c);
+  }
+  return new Set(placed.map(p => p.id));
 }
 
 export interface PendingInput extends GeoItem {

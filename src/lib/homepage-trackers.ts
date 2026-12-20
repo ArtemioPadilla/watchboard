@@ -31,6 +31,7 @@ import { loadTrackerData } from './data';
 import { computeActivity, countKpiDeltas } from './activity-index';
 import { resolveEventDate } from './timeline-utils';
 import { firstLargeThumbnail, LARGE_CARD_MIN_WIDTH } from './media-utils';
+import { globeOffered } from './globe-offer';
 
 /** Widest the homepage draws `latestEventMedia` (mobile story card at 2×). */
 export const HOMEPAGE_IMAGE_WIDTH = 640;
@@ -50,6 +51,7 @@ export function homepageTracker(t: TrackerConfig, locale: Locale, now = Date.now
   let headlineEs: string | undefined;
   let latestEventMedia: { url: string; source: string; tier: number } | undefined;
   let isBreaking = false;
+  let globeEnabled = false;
   let recentEventCount = 0;
   let avgSourceTier = 0;
   let sectionsUpdatedCount = 0;
@@ -57,6 +59,7 @@ export function homepageTracker(t: TrackerConfig, locale: Locale, now = Date.now
 
   try {
     const data = loadTrackerData(t.slug, t.eraLabel);
+    globeEnabled = globeOffered(t, data);
     topKpis = data.kpis.slice(0, 3).map((k) => ({ value: k.value, label: k.label }));
     dayCount = data.meta.dayCount;
     lastUpdated = data.meta.lastUpdated;
@@ -165,7 +168,7 @@ export function homepageTracker(t: TrackerConfig, locale: Locale, now = Date.now
     seriesOrder: t.series?.order,
     isHub: t.series?.isHub,
     mapEnabled: t.map?.enabled,
-    globeEnabled: t.globe?.enabled,
+    globeEnabled,
     mapCenter: t.map?.center,
     dayCount,
     lastUpdated,

@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MAP_MARKER_SELECTOR, applyRovingTabindex, isActivationKey, rovingTarget } from '../../lib/map-keyboard';
 import type React from 'react';
 import { MapContainer, TileLayer, CircleMarker, Polyline, Tooltip, ZoomControl, Circle, Marker, Polygon, Pane, useMap } from 'react-leaflet';
@@ -18,8 +18,12 @@ import { buildCategoryIndex, lineDashFor, tierOutline, type CategoryFamily } fro
 import { profileFeatures, type ProfileFeatures } from '../../lib/map-profile';
 import MapFactCards from './MapFactCards';
 import type { FlatEvent } from '../../lib/timeline-utils';
-import { t } from '../../i18n/translations';
+import { t, tf } from '../../i18n/translations';
 import type { Locale } from '../../i18n/translations';
+import {
+  boundsOf, clusterByPixels, estimateLabelWidth, labelPriority, placeLabels, shortLabel, worldPx,
+  type LabelCandidate, type PixelCluster,
+} from '../../lib/map-declutter';
 import { useLocale } from '../../i18n/useLocale';
 import { isMotionStill } from '../../lib/motion';
 
@@ -61,10 +65,44 @@ interface Props {
   focus?: { lat: number; lon: number; key: number } | null;
   /** Map profile (map-profile.ts): arcs, dashes, pulses, base glyphs, projectiles. Neutral when absent. */
   features?: ProfileFeatures;
+  /** A click on a grouped marker (plan F3): its points, newest first. */
+  onSelectStack?: (ids: string[]) => void;
 }
 
 /** Opacity factor of what is not selected while something is. */
 const DIMMED = 0.3;
+
+/** Points closer than this on screen are one marker with a count (plan F3). */
+const CLUSTER_RADIUS_PX = 10;
+/** Height of a one-line tooltip label, padding included. */
+const LABEL_HEIGHT_PX = 18;
+
+/**
+ * Names of countries and cities over the dark base, under every marker and
+ * line (plan F3: the base had none, so a point said "Bandar Abbas" over an
+ * unnamed coast). Same Esri service and host as the base tiles.
+ */
+const PLACE_NAMES_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}';
+
+const clusterIcons = new Map<string, L.DivIcon>();
+/** One icon object per count and colour: a new one would make Leaflet rebuild the element, and drop its name. */
+function clusterIcon(count: number, color: string): L.DivIcon {
+  const key = `${count}|${color}`;
+  let icon = clusterIcons.get(key);
+  if (!icon) {
+    const size = count >= 100 ? 30 : count >= 10 ? 26 : 22;
+    icon = L.divIcon({
+      className: 'map-cluster-icon',
+      html: `<span class="map-cluster" style="--cluster-color:${color};width:${size}px;height:${size}px">${count}</span>`,
+      iconSize: [size, size],
+      iconAnchor: [size / 2, size / 2],
+    });
+    clusterIcons.set(key, icon);
+  }
+  return icon;
+}
+
+const byNewest = (a: MapPoint, b: MapPoint) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.label.localeCompare(b.label));
 
 // ────────────────────────────────────────────
 //  Marker helpers
@@ -380,6 +418,64 @@ function SizeWatcher({ bounds, refit }: { bounds?: L.LatLngBounds; refit: boolea
   return null;
 }
 
+/** Reports the zoom once laid out and after every zoom (clusters and labels depend on it). */
+function ZoomTracker({ onZoom }: { onZoom: (zoom: number) => void }) {
+  const map = useMap();
+  useEffect(() => {
+    const report = () => onZoom(map.getZoom());
+    map.on('zoomend', report);
+    report();
+    return () => { map.off('zoomend', report); };
+  }, [map, onZoom]);
+  return null;
+}
+
+/**
+ * "+N off the map" (plan F3): the first view frames where most points are,
+ * so the few outside are counted here, named in the tooltip, and one click
+ * frames them all. Hidden once most of the points are off screen: then the
+ * reader zoomed in on purpose.
+ */
+function OffMapChip({ points }: { points: readonly MapPoint[] }) {
+  const map = useMap();
+  const locale = useLocale();
+  const [outside, setOutside] = useState<MapPoint[]>([]);
+  const ref = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const update = () => {
+      const el = map.getContainer();
+      if (el.clientWidth === 0 || el.clientHeight === 0) { setOutside([]); return; }
+      const b = map.getBounds();
+      setOutside(points.filter(p => !b.contains([p.lat, p.lon])));
+    };
+    map.on('moveend', update);
+    update();
+    return () => { map.off('moveend', update); };
+  }, [map, points]);
+  useEffect(() => {
+    if (!ref.current) return;
+    L.DomEvent.disableClickPropagation(ref.current);
+    L.DomEvent.disableScrollPropagation(ref.current);
+  });
+  if (outside.length === 0 || outside.length > points.length / 2) return null;
+  const names = [...new Set(outside.map(p => p.label))].slice(0, 5).join(', ') + (outside.length > 5 ? '…' : '');
+  return (
+    <button
+      ref={ref}
+      type="button"
+      className="map-offmap-chip"
+      data-testid="map-offmap-chip"
+      title={tf('map.offMapTitle', locale, { names })}
+      onClick={() => {
+        const b = boundsOf(points);
+        if (b) map.fitBounds([[b.latMin, b.lonMin], [b.latMax, b.lonMax]], { padding: [40, 40], animate: !isMotionStill() });
+      }}
+    >
+      {tf('map.offMap', locale, { n: outside.length })}
+    </button>
+  );
+}
+
 function ViewReporter({ onViewChange }: { onViewChange?: (lat: number, lon: number, zoom: number, bounds?: ViewBounds) => void }) {
   const map = useMap();
   useEffect(() => {
@@ -410,7 +506,7 @@ export default function LeafletMap({
   flights, terminatorPolygon, currentDate, isPlaying,
   events, showFactCards, mapCenter, mapBounds, initialView, onViewChange, onGroundClick, geoLayers,
   onBackgroundClick, selectedPointIds, selectedLineId, selectionLabel, focus,
-  features = profileFeatures('neutral'),
+  features = profileFeatures('neutral'), onSelectStack,
 }: Props) {
   const locale = useLocale();
   const center: LatLngExpression = mapCenter ? [mapCenter.lat, mapCenter.lon] : [29, 49];
@@ -418,9 +514,12 @@ export default function LeafletMap({
 
   // Bases get the ⬟ glyph only in the conflict profile; elsewhere a base is
   // a plain point that keeps its permanent label (showPermanentLabel).
-  const basePoints = features.baseGlyph ? points.filter(p => p.base) : [];
-  const frontPoints = points.filter(p => p.cat === 'front');
-  const regularPoints = points.filter(p => p.cat !== 'front' && !(features.baseGlyph && p.base));
+  const basePoints = useMemo(() => (features.baseGlyph ? points.filter(p => p.base) : []), [points, features.baseGlyph]);
+  const frontPoints = useMemo(() => points.filter(p => p.cat === 'front'), [points]);
+  const regularPoints = useMemo(
+    () => points.filter(p => p.cat !== 'front' && !(features.baseGlyph && p.base)),
+    [points, features.baseGlyph],
+  );
 
   // Selection (audit F1): one ring with the name, the rest at DIMMED.
   const hasSelection = !!selectedLineId || (selectedPointIds?.size ?? 0) > 0;
@@ -433,6 +532,52 @@ export default function LeafletMap({
     if (path.length === 2) return [(path[0][0] + path[1][0]) / 2, (path[0][1] + path[1][1]) / 2] as [number, number];
     return path[Math.floor(path.length / 2)] as [number, number];
   }, [selectedLine, features.styledLines]);
+
+  // ── Declutter (plan F3, map-declutter.ts) ──
+  // Both depend on the zoom only: relative screen positions do not change
+  // with a pan.
+  const [zoom, setZoom] = useState<number | null>(null);
+  const onZoom = useCallback((z: number) => setZoom(z), []);
+  const newest = useMemo(() => points.reduce((m, p) => (p.date > m ? p.date : m), ''), [points]);
+  // Points close together on screen are one marker with a count. Selected
+  // points stay out of it, so the ring sits on the point itself.
+  const clusters = useMemo((): PixelCluster<MapPoint>[] => {
+    const single = (p: MapPoint): PixelCluster<MapPoint> => ({ id: p.id, lat: p.lat, lon: p.lon, members: [p] });
+    if (zoom === null) return regularPoints.map(single);
+    const free = regularPoints.filter(p => !selectedPointIds?.has(p.id));
+    const pinned = regularPoints.filter(p => selectedPointIds?.has(p.id));
+    return [
+      ...clusterByPixels(free, zoom, CLUSTER_RADIUS_PX, p => labelPriority(p, newest)),
+      ...pinned.map(single),
+    ];
+  }, [regularPoints, zoom, selectedPointIds, newest]);
+  // Permanent labels never overlap: the highest priority is placed first and
+  // one that would collide stays a hover tooltip. The selection's name is
+  // placed first, whatever its rank.
+  const labelled = useMemo(() => {
+    if (zoom === null) return new Set<string>();
+    const cands: LabelCandidate[] = [];
+    const always = new Set<string>();
+    const add = (pt: MapPoint, offset: number, text = shortLabel(pt.label)) => {
+      const w = worldPx(pt.lat, pt.lon, zoom);
+      cands.push({ id: pt.id, x: w.x, y: w.y, w: estimateLabelWidth(text), h: LABEL_HEIGHT_PX, priority: labelPriority(pt, newest), offset });
+    };
+    if (ringPoint) {
+      add(ringPoint, 14, selectionLabel ?? ringPoint.label);
+      always.add(ringPoint.id);
+    }
+    for (const pt of basePoints) if (!selectedPointIds?.has(pt.id)) add(pt, 14);
+    for (const pt of frontPoints) if (showPermanentLabel(pt) && !selectedPointIds?.has(pt.id)) add(pt, 10);
+    for (const c of clusters) {
+      const lead = c.members[0];
+      if (showPermanentLabel(lead) && !selectedPointIds?.has(lead.id)) add(lead, c.members.length > 1 ? 13 : 8);
+    }
+    return placeLabels(cands, { always });
+  }, [zoom, clusters, basePoints, frontPoints, ringPoint, selectionLabel, selectedPointIds, newest]);
+  // The selection's name is the ring's tooltip; its own label would repeat it.
+  const isLabelled = (id: string) => labelled.has(id) && !selectedPointIds?.has(id);
+  // A permanent label names the place; hovering an unlabelled point shows it all.
+  const tooltipText = (pt: MapPoint) => (isLabelled(pt.id) ? shortLabel(pt.label) : pt.label);
 
   // Memoised: SizeWatcher's effect depends on it.
   const bounds = useMemo(() => (mapBounds
@@ -460,12 +605,18 @@ export default function LeafletMap({
       <GroundClickReporter onGroundClick={onGroundClick} />
       <BackgroundClickReporter onBackgroundClick={onBackgroundClick} />
       <FocusOn focus={focus} />
+      <ZoomTracker onZoom={onZoom} />
+      <OffMapChip points={points} />
       {geoLayers}
       <ZoomControl position="topright" />
       <TileLayer
         url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://www.esri.com">Esri</a>'
       />
+      {/* Country and city names: over the base, under the overlay pane (400) where every marker and line is drawn. */}
+      <Pane name="place-names-pane" style={{ zIndex: 390, pointerEvents: 'none' }}>
+        <TileLayer url={PLACE_NAMES_URL} />
+      </Pane>
 
       {/* ── Day/night terminator (behind everything) ── */}
       {terminatorPolygon && (
@@ -635,7 +786,7 @@ export default function LeafletMap({
         );
       })}
 
-      {/* Military bases -- pentagon icon, always visible */}
+      {/* Military bases -- pentagon icon, always visible; the name when it fits */}
       {basePoints.map(pt => (
         <Marker
           key={pt.id}
@@ -647,12 +798,13 @@ export default function LeafletMap({
           eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label) }}
         >
           <Tooltip
-            permanent
+            key={isLabelled(pt.id) ? 'label' : 'hover'}
+            permanent={isLabelled(pt.id)}
             direction="top"
             offset={[0, -14]}
             className="dark-tooltip base-tooltip"
           >
-            {pt.label}
+            {tooltipText(pt)}
           </Tooltip>
         </Marker>
       ))}
@@ -677,26 +829,57 @@ export default function LeafletMap({
             eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label) }}
           >
             <Tooltip
-              permanent={showPermanentLabel(pt)}
+              key={isLabelled(pt.id) ? 'label' : 'hover'}
+              permanent={isLabelled(pt.id)}
               direction="top"
               offset={[0, -10]}
               className="dark-tooltip"
             >
-              {pt.label}
+              {tooltipText(pt)}
             </Tooltip>
           </CircleMarker>
         );
       })}
 
-      {/* Regular map points -- sorted so tier-1 renders on top */}
-      {[...regularPoints]
-        .sort((a, b) => b.tier - a.tier)
-        .map(pt => {
+      {/* Regular map points -- one marker per screen spot (plan F3), the
+          lead's tier on top */}
+      {[...clusters]
+        .sort((a, b) => b.members[0].tier - a.members[0].tier)
+        .map(c => {
+          const pt = c.members[0];
           const color = catColor(pt.cat, categories);
-          const isPermanent = showPermanentLabel(pt);
+          if (c.members.length > 1) {
+            const ids = [...c.members].sort(byNewest).map(m => m.id);
+            const name = tf('map.clusterLabel', locale, { n: c.members.length, place: pt.label });
+            return (
+              <Marker
+                key={`cl-${c.id}-${c.members.length}`}
+                position={[c.lat, c.lon]}
+                icon={clusterIcon(c.members.length, color)}
+                title={name}
+                opacity={dim(false)}
+                keyboard={false}
+                eventHandlers={{
+                  click: () => (onSelectStack ? onSelectStack(ids) : onSelectPoint(pt)),
+                  add: nameMarker(name),
+                }}
+              >
+                <Tooltip
+                  key={isLabelled(pt.id) ? 'label' : 'hover'}
+                  permanent={isLabelled(pt.id)}
+                  direction="top"
+                  offset={[0, -12]}
+                  className="dark-tooltip"
+                >
+                  {tooltipText(pt)}
+                </Tooltip>
+              </Marker>
+            );
+          }
           const radius = markerRadius(pt.cat, pt.tier);
           // Tier is the outline (map-style.ts tierOutline), never a pulse.
           const outline = tierOutline(pt.tier);
+          const selected = !!selectedPointIds?.has(pt.id);
 
           return (
             <CircleMarker
@@ -707,20 +890,21 @@ export default function LeafletMap({
               pathOptions={{
                 color: outline.ring ?? color,
                 fillColor: color,
-                fillOpacity: 0.8 * outline.fill * dim(!!selectedPointIds?.has(pt.id)),
-                opacity: dim(!!selectedPointIds?.has(pt.id)),
+                fillOpacity: 0.8 * outline.fill * dim(selected),
+                opacity: dim(selected),
                 weight: outline.weight,
                 dashArray: outline.dashArray,
               }}
               eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label) }}
             >
               <Tooltip
-                permanent={isPermanent}
+                key={isLabelled(pt.id) ? 'label' : 'hover'}
+                permanent={isLabelled(pt.id)}
                 direction="top"
                 offset={[0, -8]}
                 className="dark-tooltip"
               >
-                {pt.label}
+                {tooltipText(pt)}
               </Tooltip>
             </CircleMarker>
           );
@@ -739,11 +923,10 @@ export default function LeafletMap({
               interactive={false}
               pathOptions={{ color: '#ffffff', weight: 2, fill: false, opacity: 0.95 }}
             >
-              {(selectionLabel || !showPermanentLabel(ringPoint)) && (
-                <Tooltip pane="tooltipPane" permanent direction="top" offset={[0, -14]} className="dark-tooltip sel-tooltip">
-                  {selectionLabel ?? ringPoint.label}
-                </Tooltip>
-              )}
+              {/* The selected point's own label is not drawn (labelled skips it): this is its name. */}
+              <Tooltip pane="tooltipPane" permanent direction="top" offset={[0, -14]} className="dark-tooltip sel-tooltip">
+                {selectionLabel ?? ringPoint.label}
+              </Tooltip>
             </CircleMarker>
           )}
           {selectedLine && selectedLineMid && (
