@@ -184,8 +184,23 @@ export function resolveSubject(idx: StatementIndex, property: string, subject: s
     const names = [s.labels.en, ...(Object.values(s.labels).filter(Boolean) as string[]), ...s.aliases];
     if (s.id === subject || names.some((n) => foldText(n) === f)) return { id: s.id, names };
   }
+  // A bank named by its country in another wording ("Central Bank of the
+  // Republic of Türkiye" for the CBRT, 2026-12-20): what is left once the bank
+  // words go must name a country, and exactly one bank of that country.
+  const rest = subject.replace(/['’]s\b/g, '').replace(BANK_WORDS, ' ').replace(/\s+/g, ' ').trim();
+  const country = rest ? idx.resolveCountry(rest) : null;
+  if (country) {
+    const banks = idx.subjects.filter((s) => s.kind === 'centralBank' && s.country === country);
+    if (banks.length === 1) {
+      const s = banks[0];
+      return { id: s.id, names: [s.labels.en, ...(Object.values(s.labels).filter(Boolean) as string[]), ...s.aliases] };
+    }
+  }
   return null;
 }
+
+/** Words of a central bank's name that are not its country. */
+const BANK_WORDS = /\b(?:the|of|central|reserve|national|bank|banco|banque|banca|republic|federal|state|monetary|authority|people's)\b/gi;
 
 export function validateProposals(
   raw: unknown[],
