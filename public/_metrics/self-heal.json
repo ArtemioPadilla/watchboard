@@ -1,15 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T09:49:06.157Z",
+  "updatedAt": "2026-12-20T10:26:33.039Z",
   "actions": [],
   "problems": {
     "out:heavy-queue": {
       "since": "2026-12-20T00:51:42.334Z",
-      "detail": "heavy-queue: 5 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 15.0 h ago)"
+      "detail": "heavy-queue: 5 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 15.7 h ago)"
     }
   },
   "resolved": [],
-  "failures": {},
+  "failures": {
+    "50612239534": {
+      "runId": 50612239534,
+      "at": "2026-12-20T10:26:15Z",
+      "job": "act (update, us-cyclosporiasis-outbreak, {\"tracker\":\"us-cyclosporiasis-outbreak\",\"events\":[{\"summ...",
+      "step": "Validate modified JSON",
+      "error": "Zod error (after auto-fix attempt): ENOENT: no such file or directory, scandir 'trackers/us-cyclosporiasis-outbreak/data/events'",
+      "signature": "hourly-scan.yml|act (update, us-cyclosporiasis-outbreak, {\"tracker\":\"us-cyclosporiasis-outbreak\",\"events\":[{\"summ...|Validate modified JSON|Zod error (after auto-fix attempt): ENOENT: no such file or directory, scandir 'trackers/us-cyclosporiasis-outbreak/data/events'",
+      "transient": false,
+      "doNotRerun": false
+    }
+  },
   "gaveUp": {},
   "lastDigestDate": "2026-12-20"
 }
