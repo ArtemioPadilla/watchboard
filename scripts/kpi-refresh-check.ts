@@ -43,7 +43,7 @@ import { KpiSchema } from '../src/lib/schemas';
 import { classifySource } from '../src/lib/source-tiers';
 import { parseLocated, spliceOrStringify, type JsonNode, type TextEdit } from './lib/json-splice';
 import { countToolCalls } from './nightly-run-report';
-import { MAX_RUNS, STATE_PATH, readState, type KpiRefreshState, type Plan, type TrackerAttempt } from './kpi-refresh-pick';
+import { MAX_LOST_SESSIONS, MAX_RUNS, STATE_PATH, readState, type KpiRefreshState, type Plan, type TrackerAttempt } from './kpi-refresh-pick';
 
 // ── The agent's report (--json-schema in kpi-refresh.yml) ──
 
@@ -419,6 +419,8 @@ export interface TrackerOutcome {
   fetches: number | null;
   outOfScope: string[];
   error?: string;
+  /** No structured report and not stamped as an attempt (MAX_LOST_SESSIONS). */
+  lostSession?: boolean;
 }
 
 const count = (o: TrackerOutcome, what: KpiResult['outcome']) => o.results.filter((r) => r.outcome === what).length;
@@ -495,7 +497,7 @@ export function renderApplySummary(outcomes: TrackerOutcome[]): string {
     '|---|---|---|---|---|---|---|---|---|---|',
   ];
   for (const o of outcomes) {
-    const note = o.missing ? 'no result: the refresh job did not finish' : [o.error, o.reportError, o.outOfScope.length ? `${o.outOfScope.length} edit(s) outside kpis.json reverted` : '', o.skipped.length ? `${o.skipped.length} kept main's newer copy` : ''].filter(Boolean).join('; ');
+    const note = o.missing ? 'no result: the refresh job did not finish' : [o.error, o.reportError, o.lostSession ? 'not counted as an attempt: no cooldown' : '', o.outOfScope.length ? `${o.outOfScope.length} edit(s) outside kpis.json reverted` : '', o.skipped.length ? `${o.skipped.length} kept main's newer copy` : ''].filter(Boolean).join('; ');
     lines.push(
       `| ${o.slug} | ${o.results.length} | ${count(o, 'changed')} | ${count(o, 'verified')} | ${count(o, 'not_found')} | ${count(o, 'rejected')} | ${o.mismatches.length} | ${o.searches ?? '—'} | ${o.fetches ?? '—'} | ${note || '—'} |`,
     );
@@ -561,6 +563,24 @@ function apply(args: { dir: string; planPath: string; statePath: string; filesOu
           res.reason = o.error ? `not applied: ${o.error}` : o.skipped.find((s) => s.id === res.id)?.reason ?? 'not applied';
         }
       }
+    }
+    // A session that ended without a structured report told us nothing about
+    // the KPIs: every edit it made was refused above, and stamping
+    // `lastAttempt` put the tracker in the cooldown as if it had been
+    // checked. On 2026-12-16 five trackers lost their report (22 edits
+    // refused) and sat out a week (round-3 data audit, finding 7). The
+    // previous attempt, if any, stays as it was; MAX_LOST_SESSIONS in a row
+    // and the next one counts, so a session that always dies does not hold
+    // a slot of the rotation every day.
+    const lost = state.lostSessions?.[t.slug] ?? 0;
+    if (!report && lost < MAX_LOST_SESSIONS) {
+      state.lostSessions = { ...(state.lostSessions ?? {}), [t.slug]: lost + 1 };
+      o.lostSession = true;
+      continue;
+    }
+    if (state.lostSessions) {
+      delete state.lostSessions[t.slug];
+      if (!Object.keys(state.lostSessions).length) delete state.lostSessions;
     }
     // The agent ran: the tracker waits out the cooldown whatever it found.
     // Its effort decides how long (kpi-refresh-pick.ts trackerCooldownDays): a

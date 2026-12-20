@@ -220,6 +220,30 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
 
+  # ── Let the Telegram channel run edit its links ──
+  # telegram-notify.yml runs "after every deploy" to edit a message sent with
+  # the tracker link into the event page (linkEdit), but GitHub emits no
+  # `workflow_run` for a run started with GITHUB_TOKEN, and the hourly scan,
+  # the seed/init jobs and translate-data dispatch this workflow with it:
+  # 21 of 21 dispatched deploys from 2026-12-17 were followed by no notify
+  # run (round-3 pipelines audit, N1). A push- or nightly-started deploy gets
+  # the workflow_run as well; the notify runs queue in the `telegram-notify`
+  # concurrency group and each reads the sent log from state/telegram first,
+  # so nothing is posted or edited twice.
+  notify-telegram:
+    needs: deploy
+    if: ${{ !cancelled() && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write  # gh workflow run
+    steps:
+      - name: Dispatch the Telegram channel run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run telegram-notify.yml --repo "$REPO" --ref main
+
   # ── Notify Telegram on build/deploy failure ──
   notify-failure:
     needs: [build, deploy]

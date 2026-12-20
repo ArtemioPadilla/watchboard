@@ -13,6 +13,10 @@ on:
         description: 'Only preview X: print what X would post today under X_AUTO_MODE=rules and why the rest is skipped. Posts nothing (Bluesky included), writes nothing.'
         type: boolean
         default: false
+      x_resume:
+        description: 'Clear a recorded X spend-cap pause (budget.json xPausedUntil) and try X again. Use after raising the monthly spend cap in the X developer portal.'
+        type: boolean
+        default: false
   push:
     # main only: a push to another branch (Dependabot bumping this file)
     # joined the main-commits group and could cancel a run pending on main.
@@ -78,16 +82,46 @@ jobs:
       # state so Bluesky posting first does not starve X or vice versa. Both read
       # yesterday's queue as well as today's (26 h catch-up, CATCH_UP_MS).
       # Preview without posting: dispatch this workflow with x_preview.
+      #   - X's own monthly spend cap (developer portal; budget.json cannot see
+      #     it): a 403 "spend cap reached" marks no entry, records
+      #     xPausedUntil (the 1st of next month, UTC) in budget.json and writes
+      #     the message to --spend-cap-out, which the next step sends to the
+      #     private ops chat. Later runs read the pause and call no X API, so
+      #     the alert goes out once. Dispatch with x_resume to clear it.
       - name: Post due items from queue to X
         if: vars.X_POSTING_ENABLED == 'true'
         env:
+          X_RESUME: ${{ inputs.x_resume == true && 'true' || 'false' }}
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
           X_POSTING_ENABLED: ${{ vars.X_POSTING_ENABLED }}
           X_AUTO_MODE: ${{ vars.X_AUTO_MODE }}
-        run: npx tsx scripts/post-social-queue.ts
+          SPEND_CAP_FILE: ${{ runner.temp }}/x-spend-cap.txt
+        run: |
+          if [ "$X_RESUME" = "true" ]; then
+            npx tsx scripts/post-social-queue.ts --spend-cap-out "$SPEND_CAP_FILE" --resume
+          else
+            npx tsx scripts/post-social-queue.ts --spend-cap-out "$SPEND_CAP_FILE"
+          fi
+
+      # The file exists only on the run that met the cap (see above).
+      - name: Tell the private ops chat that X hit its spend cap
+        if: always()
+        continue-on-error: true
+        env:
+          # Private ops chat only; the channel id feeds ops-alert.sh's equality guard.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          SPEND_CAP_FILE: ${{ runner.temp }}/x-spend-cap.txt
+        run: |
+          if [ ! -s "$SPEND_CAP_FILE" ]; then
+            echo "X did not report a spend cap in this run"
+            exit 0
+          fi
+          bash scripts/ci/ops-alert.sh "$(cat "$SPEND_CAP_FILE")"
 
       # After both posters, before the commit that stages public/_social/.
       # Anything still waiting on a human gets announced once: entries the

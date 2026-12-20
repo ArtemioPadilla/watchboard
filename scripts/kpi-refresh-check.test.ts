@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { planRefresh } from './kpi-refresh-pick';
 import {
   structuredOutputFromExecution,
   nextNotFoundStreak,
@@ -286,6 +287,67 @@ describe('apply (CLI, end to end)', () => {
     expect(o).toMatch(/problems=no result from t2/);
     expect(r.stdout).toContain('| t1 | 3 | 1 | 0 | 0 | 2 | 0 | 4 | 2 |');
     expect(r.stdout).toContain('1 edit(s) outside kpis.json reverted');
+  });
+
+  // Round-3 data audit, finding 7: on 2026-12-16 five sessions ended with
+  // "no structured report" (22 edits refused) and were stamped as attempts,
+  // so the trackers sat in the cooldown for a week without having been checked.
+  it('a session without a structured report is not an attempt: no lastAttempt, twice in a row at most', () => {
+    const box = sandbox();
+    const res = join(box, 'artifacts/kpi-result-t1/result.json');
+    const lose = () => {
+      const r = JSON.parse(readFileSync(res, 'utf8'));
+      writeFileSync(res, JSON.stringify({ ...r, structuredOutput: '' }));
+    };
+    const apply = (now: string) => {
+      const r = spawnSync('npx', ['tsx', join(ROOT, 'scripts/kpi-refresh-check.ts'), 'apply', '--dir', 'artifacts', '--plan', 'plan.json',
+        '--state', 'public/_metrics/kpi-refresh.json', '--now', now],
+      { cwd: box, encoding: 'utf8', env: { ...process.env, GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '' } });
+      expect(r.status, r.stderr).toBe(0);
+      return { out: r.stdout, state: JSON.parse(readFileSync(join(box, 'public/_metrics/kpi-refresh.json'), 'utf8')) };
+    };
+    // An earlier, real attempt is on record.
+    const earlier = { lastAttempt: '2026-12-01T08:35:00.000Z', notFound: ['b'], checked: 3, found: 1, searches: 5, fetches: 2, notFoundStreak: { b: 1 } };
+    mkdirSync(join(box, 'public/_metrics'), { recursive: true });
+    writeFileSync(join(box, 'public/_metrics/kpi-refresh.json'), JSON.stringify({ version: 1, updatedAt: '', trackers: { t1: earlier }, runs: [] }));
+    const mainBefore = readFileSync(join(box, 'trackers/t1/data/kpis.json'), 'utf8');
+
+    lose();
+    const first = apply('2026-12-16T09:00:00.000Z');
+    // Nothing the session edited reaches main, and the record of the last real attempt is untouched.
+    expect(readFileSync(join(box, 'trackers/t1/data/kpis.json'), 'utf8')).toBe(mainBefore);
+    expect(first.state.trackers.t1).toEqual(earlier);
+    expect(first.state.lostSessions).toEqual({ t1: 1 });
+    expect(first.out).toContain('no structured report');
+    expect(first.out).toContain('not counted as an attempt: no cooldown');
+    // The pick therefore does not see a fresh attempt: the tracker is not in the cooldown.
+    const inputs = [{ slug: 't1', config: { status: 'active', temporal: 'live' }, kpis: JSON.parse(mainBefore), kpisLastRun: null }];
+    const pick = (state: unknown) => planRefresh(inputs, state as never, new Date('2026-12-17T08:29:00Z'), { count: 8 });
+    expect(pick(first.state).skipped.cooldown).toEqual([]);
+    expect(pick({ ...first.state, trackers: { t1: { ...earlier, lastAttempt: '2026-12-16T09:00:00.000Z' } } }).skipped.cooldown).toEqual(['t1']);
+
+    const second = apply('2026-12-17T09:00:00.000Z');
+    expect(second.state.trackers.t1).toEqual(earlier);
+    expect(second.state.lostSessions).toEqual({ t1: 2 });
+
+    // The third lost session in a row counts, so a session that always dies does not hold a slot every day.
+    const third = apply('2026-12-18T09:00:00.000Z');
+    expect(third.state.trackers.t1.lastAttempt).toBe('2026-12-18T09:00:00.000Z');
+    expect(third.state.lostSessions).toBeUndefined();
+    expect(third.out).not.toContain('not counted as an attempt');
+  });
+
+  it('a session that reports again clears the lost-session count', () => {
+    const box = sandbox();
+    mkdirSync(join(box, 'public/_metrics'), { recursive: true });
+    writeFileSync(join(box, 'public/_metrics/kpi-refresh.json'), JSON.stringify({ version: 1, updatedAt: '', trackers: {}, runs: [], lostSessions: { t1: 2, other: 1 } }));
+    const r = spawnSync('npx', ['tsx', join(ROOT, 'scripts/kpi-refresh-check.ts'), 'apply', '--dir', 'artifacts', '--plan', 'plan.json',
+      '--state', 'public/_metrics/kpi-refresh.json', '--now', NOW.toISOString()],
+    { cwd: box, encoding: 'utf8', env: { ...process.env, GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '' } });
+    expect(r.status, r.stderr).toBe(0);
+    const state = JSON.parse(readFileSync(join(box, 'public/_metrics/kpi-refresh.json'), 'utf8'));
+    expect(state.trackers.t1.lastAttempt).toBe(NOW.toISOString());
+    expect(state.lostSessions).toEqual({ other: 1 });
   });
 });
 

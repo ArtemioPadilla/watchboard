@@ -44,6 +44,7 @@ import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, realp
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadEntityAnchors, type EntityAnchors } from '../lib/entity-anchors-node';
+import { lastNightlyRun, nightlyRunsBySlug } from '../lib/nightly-clock';
 import { countryFanout } from '../../src/lib/keyword-match';
 import { buildCountryMatcher, countryTrackers, type StateEntity } from './country-trackers';
 import { loadStates } from './states';
@@ -90,12 +91,17 @@ export interface LoadedTracker extends PulseTracker {
 
 export function loadTrackers(root: string = ROOT): LoadedTracker[] {
   const dir = join(root, 'trackers');
+  const nightlyRuns = nightlyRunsBySlug(join(root, 'public', '_metrics', 'runs'));
   const out: LoadedTracker[] = [];
   for (const slug of existsSync(dir) ? readdirSync(dir).sort() : []) {
     const cfg = readJson<PulseTracker & { domain?: string }>(join(dir, slug, 'tracker.json'));
     if (!cfg) continue;
-    const log = readJson<{ lastRun?: string; consecutiveQuietRuns?: number }>(join(dir, slug, 'data', 'update-log.json'));
-    out.push({ ...cfg, slug, lastRun: log?.lastRun || undefined, quietRuns: log?.consecutiveQuietRuns });
+    const log = readJson<{ lastRun?: string; lastNightlyRun?: string; consecutiveQuietRuns?: number }>(join(dir, slug, 'data', 'update-log.json'));
+    // The nightly clock, not update-log `lastRun`: the heavy scan stamps
+    // lastRun on every breaking update, so the cooldown held exactly the
+    // trackers in the news (taiwan-conflict: last nightly 2026-11-24, "last
+    // run 0.9 d ago", held; round-3 data audit, finding 1).
+    out.push({ ...cfg, slug, lastRun: lastNightlyRun(log, nightlyRuns.get(slug)), quietRuns: log?.consecutiveQuietRuns });
   }
   return out;
 }

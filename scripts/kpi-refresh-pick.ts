@@ -146,7 +146,20 @@ export interface KpiRefreshState {
   runs: KpiRefreshRun[];
   /** The adaptive size of the last daily run (absent before 2026-12-19 and after manual runs only). */
   adaptive?: AdaptiveRecord;
+  /**
+   * Tracker → sessions in a row that ended without a structured report
+   * (kpi-refresh-check.ts apply). Such a session is not an attempt: it does
+   * not stamp `lastAttempt`, up to MAX_LOST_SESSIONS in a row.
+   */
+  lostSessions?: Record<string, number>;
 }
+
+/**
+ * Sessions in a row without a structured report that leave a tracker out of
+ * the cooldown. The next one is stamped like any attempt, so a tracker whose
+ * sessions always die does not hold a slot of the rotation every day.
+ */
+export const MAX_LOST_SESSIONS = 2;
 
 export function emptyState(): KpiRefreshState {
   return { version: 1, updatedAt: '', trackers: {}, runs: [] };
