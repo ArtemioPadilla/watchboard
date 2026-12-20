@@ -1,8 +1,16 @@
-import { useEffect, useRef, useState, useMemo, forwardRef, useImperativeHandle } from 'react';
+import { useEffect, useRef, useState, useMemo, forwardRef, useImperativeHandle, useId } from 'react';
 import { useMotionPreference } from '../shared/useMotionPreference';
-import { t } from '../../../i18n/translations';
+import { t, tf } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
+import type { AlertSeverity } from '../../../lib/alert-severity';
+import {
+  altitudeBucket,
+  clusterByDistance,
+  clusterRadiusKm,
+  mergePendingPins,
+  PENDING_SEVERITY_COLORS,
+} from '../../../lib/home-globe';
 import type { RadioStationProperties } from '../../../lib/radio-station';
 import { RADIO_STATION_SVG } from '../../../lib/radio-icons';
 import type { GlobeRadioStation } from '../../../lib/radio-global';
@@ -12,7 +20,10 @@ export type RadioLayerStatus = 'idle' | 'loading' | 'ready' | 'error';
 
 interface GlobePoint {
   type: 'hub' | 'event';
+  /** Hub: the marker's lead tracker (its seed). Event: the tracker it belongs to. */
   slug: string;
+  /** Hub only: every tracker this marker stands for, the lead first (plan F3). */
+  members?: string[];
   lat: number;
   lng: number;
   color: string;
@@ -79,6 +90,8 @@ export interface PendingPin {
   tracker: string | null;
   url: string;
   place?: string;
+  /** From the alerts file; colours the pin (plan F3). */
+  severity?: AlertSeverity;
 }
 
 function hexToRgb(hex: string): string {
@@ -102,29 +115,80 @@ function computeFreshnessClass(lastUpdated: string): 'fresh' | 'recent' | 'stale
   return 'stale';
 }
 
-function buildRings(trackers: TrackerCardData[]): GlobeRing[] {
-  const rings: GlobeRing[] = [];
+/** A tracker on the globe: its centre, and how much it should lead a shared marker. */
+interface HubInput {
+  slug: string;
+  lat: number;
+  lon: number;
+  color: string;
+  name: string;
+  priority: number;
+  breaking: boolean;
+  lastUpdated: string;
+}
+
+function hubInputs(trackers: TrackerCardData[]): HubInput[] {
+  const out: HubInput[] = [];
   for (const t of trackers) {
     if (!t.mapCenter) continue;
-    const freshness = computeFreshnessClass(t.lastUpdated);
-    if (freshness === 'stale') continue;
-    rings.push({
+    out.push({
       slug: t.slug,
       lat: t.mapCenter.lat,
-      lng: t.mapCenter.lon,
+      lon: t.mapCenter.lon,
       color: t.color || '#3498db',
-      freshness,
+      name: t.shortName,
+      // A breaking tracker leads its marker, then the most active one.
+      priority: (t.isBreaking ? 1000 : 0) + (t.activity?.score ?? 0),
+      breaking: Boolean(t.isBreaking),
+      lastUpdated: t.lastUpdated,
     });
+  }
+  return out;
+}
+
+/**
+ * One marker per group of trackers whose centres are close at this zoom,
+ * at the true position of its lead tracker (plan F3). The old code nudged
+ * overlapping hubs 1.5° apart, which moved them off their places.
+ */
+function buildHubPoints(inputs: HubInput[], radiusKm: number): GlobePoint[] {
+  return clusterByDistance(inputs, radiusKm, h => h.slug, h => h.priority).map(c => ({
+    type: 'hub' as const,
+    slug: c.members[0].slug,
+    members: c.members.map(m => m.slug),
+    lat: c.lat,
+    lng: c.lon,
+    color: c.members[0].color,
+    name: c.members[0].name,
+  }));
+}
+
+/**
+ * Rings mark breaking news only (plan F3: they used to pulse on every
+ * tracker updated in 48 h, about a hundred at once). One ring per marker,
+ * and a breaking flag older than 48 h does not count.
+ */
+function buildRings(hubs: GlobePoint[], inputs: Map<string, HubInput>): GlobeRing[] {
+  const rings: GlobeRing[] = [];
+  for (const hub of hubs) {
+    for (const slug of hub.members ?? [hub.slug]) {
+      const h = inputs.get(slug);
+      if (!h?.breaking) continue;
+      const freshness = computeFreshnessClass(h.lastUpdated);
+      if (freshness === 'stale') continue;
+      rings.push({ slug, lat: hub.lat, lng: hub.lng, color: h.color, freshness });
+      break;
+    }
   }
   return rings;
 }
 
-function buildArcs(trackers: TrackerCardData[]): GlobeArc[] {
+function buildArcs(trackers: TrackerCardData[], hubOf: Map<string, GlobePoint>): GlobeArc[] {
   const arcs: GlobeArc[] = [];
   const seriesMap = new Map<string, TrackerCardData[]>();
 
   for (const t of trackers) {
-    if (!t.seriesId || !t.mapCenter) continue;
+    if (!t.seriesId || !hubOf.has(t.slug)) continue;
     if (!seriesMap.has(t.seriesId)) seriesMap.set(t.seriesId, []);
     seriesMap.get(t.seriesId)!.push(t);
   }
@@ -133,17 +197,17 @@ function buildArcs(trackers: TrackerCardData[]): GlobeArc[] {
     if (members.length < 2) continue;
     members.sort((a, b) => (a.seriesOrder ?? 0) - (b.seriesOrder ?? 0));
     for (let i = 0; i < members.length - 1; i++) {
-      const a = members[i];
-      const b = members[i + 1];
-      if (!a.mapCenter || !b.mapCenter) continue;
-      // Skip arcs between trackers at the same location
-      if (Math.abs(a.mapCenter.lat - b.mapCenter.lat) < 1 && Math.abs(a.mapCenter.lon - b.mapCenter.lon) < 1) continue;
+      const a = hubOf.get(members[i].slug)!;
+      const b = hubOf.get(members[i + 1].slug)!;
+      // Both ends on one marker: nothing to connect.
+      if (a === b) continue;
+      if (Math.abs(a.lat - b.lat) < 1 && Math.abs(a.lng - b.lng) < 1) continue;
       arcs.push({
-        startLat: a.mapCenter.lat,
-        startLng: a.mapCenter.lon,
-        endLat: b.mapCenter.lat,
-        endLng: b.mapCenter.lon,
-        color: a.color || '#3498db',
+        startLat: a.lat,
+        startLng: a.lng,
+        endLat: b.lat,
+        endLng: b.lng,
+        color: members[i].color || '#3498db',
         seriesId,
       });
     }
@@ -151,68 +215,19 @@ function buildArcs(trackers: TrackerCardData[]): GlobeArc[] {
   return arcs;
 }
 
-// Offset overlapping hub markers so they don't stack
-function offsetOverlappingHubs(points: GlobePoint[]): GlobePoint[] {
-  const hubs = points.filter(p => p.type === 'hub');
-  const THRESHOLD = 3; // degrees
-  for (let i = 0; i < hubs.length; i++) {
-    for (let j = i + 1; j < hubs.length; j++) {
-      const a = hubs[i];
-      const b = hubs[j];
-      const dlat = Math.abs(a.lat - b.lat);
-      const dlng = Math.abs(a.lng - b.lng);
-      if (dlat < THRESHOLD && dlng < THRESHOLD) {
-        // Offset both slightly in opposite directions
-        const angle = Math.atan2(b.lat - a.lat, b.lng - a.lng) || (j * 0.5);
-        const offset = 1.5;
-        a.lat -= Math.sin(angle) * offset;
-        a.lng -= Math.cos(angle) * offset;
-        b.lat += Math.sin(angle) * offset;
-        b.lng += Math.cos(angle) * offset;
-      }
-    }
-  }
-  return points;
-}
+type EventPointData = Record<string, Array<{ lat: number; lon: number; color: string }>>;
 
-function buildHubPoints(trackers: TrackerCardData[]): GlobePoint[] {
-  const points: GlobePoint[] = [];
-  for (const t of trackers) {
-    if (t.mapCenter) {
-      points.push({
-        type: 'hub',
-        slug: t.slug,
-        lat: t.mapCenter.lat,
-        lng: t.mapCenter.lon,
-        color: t.color || '#3498db',
-        name: t.shortName,
-      });
-    }
-  }
-  return offsetOverlappingHubs(points);
-}
-
-function mergeEventPoints(
-  hubs: GlobePoint[],
-  eventData: Record<string, Array<{ lat: number; lon: number; color: string }>>,
-  trackers: TrackerCardData[],
-): GlobePoint[] {
-  const eventPoints: GlobePoint[] = [];
-  for (const t of trackers) {
-    const eps = eventData[t.slug];
-    if (!eps) continue;
-    for (const ep of eps) {
-      eventPoints.push({
-        type: 'event',
-        slug: t.slug,
-        lat: ep.lat,
-        lng: ep.lon,
-        color: ep.color,
-        name: t.shortName,
-      });
-    }
-  }
-  return [...eventPoints, ...hubs];
+/** The selected tracker's recent places (plan F3: never every tracker's at once). */
+function eventPointsFor(slug: string | null, eventData: EventPointData | null, name: string): GlobePoint[] {
+  if (!slug || !eventData?.[slug]) return [];
+  return eventData[slug].map(ep => ({
+    type: 'event' as const,
+    slug,
+    lat: ep.lat,
+    lng: ep.lon,
+    color: ep.color,
+    name,
+  }));
 }
 
 export interface GlobePanelHandle {
@@ -228,6 +243,26 @@ export interface GlobePanelHandle {
 // costly, and the ring is a "look here" affordance the busiest stations
 // don't need duplicated 300 times over.
 const RADIO_PULSE_TOP_N = 20;
+
+/** Where the camera starts, in globe radii above the surface. */
+const INITIAL_ALTITUDE = 2.2;
+/** At most this many names in a grouped marker's tooltip; the rest are counted. */
+const CLUSTER_TOOLTIP_NAMES = 6;
+
+/**
+ * globe.gl turns a press-and-release anywhere in its container into a click
+ * on whatever the pointer is over, a frame later — so a click on a DOM pin
+ * also landed on the globe behind it and cleared the selection the pin had
+ * just made. It only counts presses that reach the container: stop them at
+ * the pin.
+ */
+function shieldFromGlobe(el: HTMLElement): void {
+  el.addEventListener('pointerdown', ev => ev.stopPropagation());
+}
+
+function escapeHtml(s: string): string {
+  return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+}
 
 const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   trackers,
@@ -257,6 +292,9 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   onUserInteract,
 }, ref) {
   const locale = useLocale();
+  const localeRef = useRef(locale);
+  localeRef.current = locale;
+  const clusterIdBase = useId();
   // Reduced motion / pause button: no auto-rotation, no pulsing rings or
   // animated arcs, and every camera move is a jump instead of a fly-to.
   // Enforced here, at the one place that drives the camera, so callers
@@ -354,14 +392,37 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
     return 'rgba(255,255,255,0.06)';
   }
 
-  const hubPoints = buildHubPoints(trackers);
-  const pointsRef = useRef<GlobePoint[]>(hubPoints);
+  // Clusters follow the camera: the radius is about what a marker covers on
+  // screen, so a group splits as the visitor zooms in. Bucketed so a drag
+  // that barely changes the altitude does not rebuild anything.
+  const [altBucket, setAltBucket] = useState(() => altitudeBucket(INITIAL_ALTITUDE));
+  const inputs = useMemo(() => hubInputs(trackers), [trackers]);
+  const inputBySlug = useMemo(() => new Map(inputs.map(h => [h.slug, h])), [inputs]);
+  const hubPoints = useMemo(() => buildHubPoints(inputs, clusterRadiusKm(altBucket)), [inputs, altBucket]);
+  /** Tracker slug → the marker that stands for it. */
+  const hubOf = useMemo(() => {
+    const m = new Map<string, GlobePoint>();
+    for (const hub of hubPoints) for (const slug of hub.members ?? [hub.slug]) m.set(slug, hub);
+    return m;
+  }, [hubPoints]);
+  const hubOfRef = useRef(hubOf);
+  hubOfRef.current = hubOf;
+  const inputBySlugRef = useRef(inputBySlug);
+  inputBySlugRef.current = inputBySlug;
 
-  const rings = buildRings(trackers);
+  const [eventData, setEventData] = useState<EventPointData | null>(null);
+  const points = useMemo(
+    () => [...eventPointsFor(activeTracker, eventData, inputBySlug.get(activeTracker ?? '')?.name ?? ''), ...hubPoints],
+    [activeTracker, eventData, hubPoints, inputBySlug],
+  );
+  const pointsRef = useRef<GlobePoint[]>(points);
+  pointsRef.current = points;
+
+  const rings = useMemo(() => buildRings(hubPoints, inputBySlug), [hubPoints, inputBySlug]);
   const ringsRef = useRef(rings);
   ringsRef.current = rings;
 
-  const arcs = buildArcs(trackers);
+  const arcs = useMemo(() => buildArcs(trackers, hubOf), [trackers, hubOf]);
   const arcsRef = useRef(arcs);
   arcsRef.current = arcs;
 
@@ -398,46 +459,137 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
     },
   }));
 
-  // Point accessors — handle both hub and event types
+  // Point accessors — handle both hub and event types. A marker that groups
+  // several trackers answers for whichever of them is selected or hovered.
+  function shownSlug(d: GlobePoint): string {
+    const members = d.members ?? [d.slug];
+    const active = activeRef.current;
+    const hovered = hoveredRef.current;
+    if (active && members.includes(active)) return active;
+    if (hovered && members.includes(hovered)) return hovered;
+    return d.slug;
+  }
+  const holds = (d: GlobePoint, slug: string | null | undefined) =>
+    Boolean(slug) && (d.members ?? [d.slug]).includes(slug as string);
+
   function getPointColor(d: any): string {
+    if (d.type === 'event') return d.color + 'cc';
     const active = activeRef.current;
     const hovered = hoveredRef.current;
     const followed = followedRef.current;
-    if (d.type === 'event') {
-      if (active && d.slug !== active) return d.color + '20';
-      if (active && d.slug === active) return d.color + 'cc';
-      return d.color + '60';
-    }
+    const color = inputBySlugRef.current.get(shownSlug(d))?.color ?? d.color;
     // Hub markers: followed trackers stay bright even when another is selected
-    if (active && d.slug !== active && d.slug !== hovered) {
-      if (followed.includes(d.slug)) return d.color + '90';
-      return d.color + '40';
+    if (active && !holds(d, active) && !holds(d, hovered)) {
+      if ((d.members ?? [d.slug]).some((s: string) => followed.includes(s))) return color + '90';
+      return color + '40';
     }
-    return d.color;
+    return color;
   }
 
   function getPointRadius(d: any): number {
+    if (d.type === 'event') return 0.12;
     const followed = followedRef.current;
-    if (d.type === 'event') {
-      if (activeRef.current === d.slug) return 0.12;
-      return 0.08;
-    }
-    if (d.slug === activeRef.current) return 0.55;
-    if (d.slug === hoveredRef.current) return 0.4;
-    if (followed.includes(d.slug)) return 0.35;
-    return 0.28;
+    if (holds(d, activeRef.current)) return 0.55;
+    if (holds(d, hoveredRef.current)) return 0.4;
+    if ((d.members ?? [d.slug]).some((s: string) => followed.includes(s))) return 0.35;
+    return (d.members?.length ?? 1) > 1 ? 0.32 : 0.28;
   }
 
   function getPointAltitude(d: any): number {
+    if (d.type === 'event') return 0.02;
     const followed = followedRef.current;
-    if (d.type === 'event') {
-      if (activeRef.current === d.slug) return 0.02;
-      return 0.005;
-    }
-    if (d.slug === activeRef.current) return 0.06;
-    if (d.slug === hoveredRef.current) return 0.03;
-    if (followed.includes(d.slug)) return 0.02;
+    if (holds(d, activeRef.current)) return 0.06;
+    if (holds(d, hoveredRef.current)) return 0.03;
+    if ((d.members ?? [d.slug]).some((s: string) => followed.includes(s))) return 0.02;
     return 0.012;
+  }
+
+  // A marker that stands for several trackers carries a counter; the counter
+  // opens their list, and each entry selects its tracker (plan F3). Plain
+  // DOM, built once per marker, so it follows the globe like the other pins.
+  function buildClusterBadge(d: { id: string; members: { slug: string; name: string; color: string }[] }): HTMLElement {
+    const loc = localeRef.current;
+    const wrap = document.createElement('div');
+    wrap.className = 'cc-cluster';
+    wrap.dataset.clusterId = d.id;
+    const listId = `${clusterIdBase}-cluster-${d.id}`;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cc-cluster-count';
+    btn.dataset.testid = 'globe-cluster';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', listId);
+    btn.setAttribute('aria-label', tf('globe.clusterCount', loc, { n: d.members.length }));
+    btn.title = d.members.map(m => m.name).join(' · ');
+    const chip = document.createElement('span');
+    chip.className = 'cc-cluster-chip';
+    chip.setAttribute('aria-hidden', 'true');
+    chip.textContent = String(d.members.length);
+    btn.appendChild(chip);
+    const list = document.createElement('ul');
+    list.className = 'cc-cluster-list';
+    list.id = listId;
+    list.hidden = true;
+    list.setAttribute('aria-label', t('globe.clusterList', loc));
+    for (const m of d.members) {
+      const li = document.createElement('li');
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'cc-cluster-item';
+      item.dataset.slug = m.slug;
+      const dot = document.createElement('span');
+      dot.className = 'cc-cluster-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      dot.style.background = m.color;
+      item.append(dot, document.createTextNode(m.name));
+      item.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        setClusterListOpen(wrap, false);
+        onSelectRef.current(m.slug);
+      });
+      li.appendChild(item);
+      list.appendChild(li);
+    }
+    btn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      setClusterListOpen(wrap, list.hidden);
+    });
+    wrap.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'Escape' || list.hidden) return;
+      ev.stopPropagation();
+      setClusterListOpen(wrap, false);
+      btn.focus();
+    });
+    wrap.append(btn, list);
+    shieldFromGlobe(btn);
+    shieldFromGlobe(list);
+    return wrap;
+  }
+
+  function setClusterListOpen(wrap: HTMLElement, open: boolean) {
+    const list = wrap.querySelector<HTMLElement>('.cc-cluster-list');
+    const btn = wrap.querySelector<HTMLElement>('.cc-cluster-count');
+    if (!list || !btn) return;
+    if (open) closeClusterLists(wrap);
+    list.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    wrap.classList.toggle('cc-cluster--open', open);
+    if (!open) return;
+    for (const item of list.querySelectorAll<HTMLElement>('.cc-cluster-item')) {
+      if (item.dataset.slug === activeRef.current) item.setAttribute('aria-current', 'true');
+      else item.removeAttribute('aria-current');
+    }
+  }
+
+  function closeClusterLists(except?: HTMLElement) {
+    containerRef.current?.querySelectorAll<HTMLElement>('.cc-cluster--open').forEach(w => {
+      if (w !== except) setClusterListOpen(w, false);
+    });
+  }
+
+  function openClusterList(id: string) {
+    const wrap = containerRef.current?.querySelector<HTMLElement>(`.cc-cluster[data-cluster-id="${CSS.escape(id)}"]`);
+    if (wrap) setClusterListOpen(wrap, true);
   }
 
   // Initialize globe
@@ -474,6 +626,13 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         .pointsMerge(false)
         .pointLabel((d: any) => {
           if (d.type === 'event') return '';
+          const members: string[] = d.members ?? [d.slug];
+          const names = members
+            .slice(0, CLUSTER_TOOLTIP_NAMES)
+            .map(slug => inputBySlugRef.current.get(slug)?.name ?? slug);
+          const more = members.length - names.length;
+          const lines = names.map(n => `<div style="font-weight: 600;">${escapeHtml(n)}</div>`).join('')
+            + (more > 0 ? `<div style="color: #8b949e;">${escapeHtml(tf('globe.clusterMore', localeRef.current, { n: more }))}</div>` : '');
           return `
             <div style="
               background: rgba(13,17,23,0.95);
@@ -485,30 +644,40 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
               color: #e6edf3;
               backdrop-filter: blur(8px);
               pointer-events: none;
-            ">
-              <div style="font-weight: 600;">${d.name}</div>
-            </div>
+            ">${lines}</div>
           `;
         })
         .onPointClick((point: any) => {
           pointClickedRef.current = true;
           setTimeout(() => { pointClickedRef.current = false; }, 50);
-          const slug = point.slug;
-          onSelectRef.current(activeRef.current === slug ? null : slug);
+          // An event dot belongs to the selected tracker: clicking it keeps
+          // the selection (it used to toggle it off).
+          if (point.type === 'event') return;
+          const members: string[] = point.members ?? [point.slug];
+          if (members.length > 1) {
+            // Several trackers here: open the list on the marker's counter.
+            openClusterList(point.slug);
+            return;
+          }
+          onSelectRef.current(activeRef.current === point.slug ? null : point.slug);
         })
         .onPointHover((point: any) => {
           if (point?.type === 'hub') {
             onHoverRef.current(point.slug);
             if (containerRef.current) containerRef.current.style.cursor = 'pointer';
           } else if (point?.type === 'event') {
-            onHoverRef.current(point.slug);
-            if (containerRef.current) containerRef.current.style.cursor = 'pointer';
+            if (containerRef.current) containerRef.current.style.cursor = 'default';
           } else {
             onHoverRef.current(null);
             if (containerRef.current) containerRef.current.style.cursor = 'grab';
           }
         })
+        .onZoom((pov: { altitude: number }) => {
+          // Same bucket → React bails out, nothing is rebuilt.
+          setAltBucket(altitudeBucket(pov.altitude));
+        })
         .onGlobeClick(() => {
+          closeClusterLists();
           onSelectRef.current(null);
         })
         .onGlobeRightClick(({ lat, lng }: { lat: number; lng: number }) => {
@@ -526,7 +695,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         .ringLng('lng')
         .ringColor((d: any) => {
           const active = activeRef.current;
-          if (active && d.slug !== active) return `${d.color}15`;
+          if (active && hubOfRef.current.get(d.slug) !== hubOfRef.current.get(active)) return `${d.color}15`;
           return (t: number) => `rgba(${hexToRgb(d.color)}, ${1 - t})`;
         })
         .ringMaxRadius((d: any) => d.freshness === 'fresh' ? 3 : 2)
@@ -545,7 +714,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         .arcStroke(0.3);
 
       // Initial camera position
-      globe.pointOfView({ lat: 20, lng: 30, altitude: 2.2 });
+      globe.pointOfView({ lat: 20, lng: 30, altitude: INITIAL_ALTITUDE });
 
       // Auto-rotate
       const controls = globe.controls();
@@ -569,15 +738,11 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       if (import.meta.env.DEV) (window as unknown as { __watchboardGlobe?: unknown }).__watchboardGlobe = globe;
       setLoading(false);
 
-      // Lazy-load event points from static endpoint
+      // Lazy-load event points from static endpoint; only the selected
+      // tracker's are drawn (plan F3).
       fetch(`${basePath}api/event-points.json`)
         .then(r => r.ok ? r.json() : {})
-        .then((eventData: Record<string, Array<{ lat: number; lon: number; color: string }>>) => {
-          if (destroyed) return;
-          const allPoints = mergeEventPoints(hubPoints, eventData, trackers);
-          pointsRef.current = allPoints;
-          globe.pointsData(allPoints);
-        })
+        .then((data: EventPointData) => { if (!destroyed) setEventData(data); })
         .catch(() => { /* keep hub-only points */ });
 
       // Responsive sizing
@@ -609,13 +774,18 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
     };
   }, []);
 
-  // Update hub points when trackers change
+  // Markers, regrouped as the camera moves, plus the selected tracker's places.
   useEffect(() => {
-    if (globeRef.current) {
-      pointsRef.current = hubPoints;
-      globeRef.current.pointsData(hubPoints);
-    }
-  }, [trackers]);
+    if (globeRef.current && !loading) globeRef.current.pointsData(points);
+  }, [points, loading]);
+
+  // Breaking rings and series arcs follow the markers they sit on.
+  useEffect(() => {
+    const globe = globeRef.current;
+    if (!globe || loading) return;
+    globe.ringsData(stillRef.current ? [] : rings).arcsData(arcs);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rings, arcs, loading]);
 
   // Pending light-scan candidates (E6.H2): DOM pins so they can be dotted,
   // labelled "unverified" and found by tests; separate from pointsData so a
@@ -627,22 +797,45 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   const pendingConfiguredRef = useRef(false);
   // Audit F1: what is selected wears a solid reticle with its name; the
   // tour's current stop a dotted one. A bigger dot alone did not say which.
-  const hubBySlug = useMemo(() => new Map(hubPoints.map(h => [h.slug, h])), [trackers]); // eslint-disable-line react-hooks/exhaustive-deps
+  // On a grouped marker the reticle sits on the marker, named after the
+  // tracker it is for.
   const reticles = useMemo(() => {
     const out: { kind: 'reticle'; id: string; lat: number; lon: number; title: string; color: string; variant: 'selected' | 'featured' }[] = [];
     const add = (slug: string | null | undefined, variant: 'selected' | 'featured') => {
-      const hub = slug ? hubBySlug.get(slug) : undefined;
-      if (hub) out.push({ kind: 'reticle', id: `${variant}-${hub.slug}`, lat: hub.lat, lon: hub.lng, title: hub.name, color: hub.color, variant });
+      const hub = slug ? hubOf.get(slug) : undefined;
+      const tracker = slug ? inputBySlug.get(slug) : undefined;
+      if (hub && tracker) out.push({ kind: 'reticle', id: `${variant}-${tracker.slug}`, lat: hub.lat, lon: hub.lng, title: tracker.name, color: tracker.color, variant });
     };
     add(activeTracker, 'selected');
     if (featuredSlug && featuredSlug !== activeTracker) add(featuredSlug, 'featured');
     return out;
-  }, [activeTracker, featuredSlug, hubBySlug]);
-  const htmlPins = useMemo(() => [
-    ...reticles,
-    ...pendingCandidates.map(p => ({ kind: 'pending' as const, ...p })),
-    ...radioStations.map((s, i) => ({ kind: 'radio' as const, id: s.stationUuid, lat: s.lat, lon: s.lon, title: s.name, station: s, pulse: i < RADIO_PULSE_TOP_N })),
-  ], [reticles, pendingCandidates, radioStations]);
+  }, [activeTracker, featuredSlug, hubOf, inputBySlug]);
+  // Each list is memoised on its own: globe.gl keeps a DOM pin while its
+  // datum object is the same, so a new selection rebuilds the reticles only.
+  const clusterBadges = useMemo(() => hubPoints
+    .filter(h => (h.members?.length ?? 1) > 1)
+    .map(h => ({
+      kind: 'cluster' as const,
+      id: h.slug,
+      lat: h.lat,
+      lon: h.lng,
+      members: h.members!.map(slug => {
+        const tr = inputBySlug.get(slug);
+        return { slug, name: tr?.name ?? slug, color: tr?.color ?? '#3498db' };
+      }),
+    })), [hubPoints, inputBySlug]);
+  const pendingPins = useMemo(
+    () => mergePendingPins(pendingCandidates).map(p => ({ kind: 'pending' as const, ...p })),
+    [pendingCandidates],
+  );
+  const radioPins = useMemo(
+    () => radioStations.map((s, i) => ({ kind: 'radio' as const, id: s.stationUuid, lat: s.lat, lon: s.lon, title: s.name, station: s, pulse: i < RADIO_PULSE_TOP_N })),
+    [radioStations],
+  );
+  const htmlPins = useMemo(
+    () => [...reticles, ...clusterBadges, ...pendingPins, ...radioPins],
+    [reticles, clusterBadges, pendingPins, radioPins],
+  );
   useEffect(() => {
     const globe = globeRef.current;
     if (!globe || loading) return;
@@ -682,18 +875,36 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
           el.style.cssText = 'width:20px;height:20px;pointer-events:auto;cursor:pointer;transform:translate(-50%,-50%);position:relative;';
           el.innerHTML = RADIO_STATION_SVG;
           el.addEventListener('click', (ev) => { ev.stopPropagation(); onSelectRadioRef.current?.(d.station); });
+          shieldFromGlobe(el);
           return el;
         }
+        if (d.kind === 'cluster') return buildClusterBadge(d);
+        // Unverified candidates that share a place are one pin, in the colour
+        // of the worst severity among them (plan F3).
         const label = pendingLabelRef.current;
+        const items: PendingPin[] = d.items;
+        const first = items[0];
+        const sev = t(`alerts.sev.${d.severity as AlertSeverity}` as const, localeRef.current);
+        const color = PENDING_SEVERITY_COLORS[d.severity as AlertSeverity];
         const el = document.createElement('div');
         el.className = 'cc-pending-pin';
         el.dataset.testid = 'pending-pin';
         el.dataset.alertId = d.id;
-        el.title = `${label} · ${d.source}${d.place ? ` · ${d.place}` : ''}\n${d.title}`;
+        el.dataset.severity = d.severity;
+        el.dataset.count = String(items.length);
+        el.title = items.length === 1
+          ? `${label} · ${sev} · ${first.source}${first.place ? ` · ${first.place}` : ''}\n${first.title}`
+          : `${label} ×${items.length} · ${sev}\n${items.slice(0, 5).map(i => `${i.source}${i.place ? ` · ${i.place}` : ''}: ${i.title}`).join('\n')}`;
         el.setAttribute('role', 'img'); // see the radio pin above (A11Y-06)
-        el.setAttribute('aria-label', `${label}: ${d.title}`);
-        el.style.cssText = 'width:12px;height:12px;border-radius:50%;border:2px dotted var(--tier-4, #8b949e);background:rgba(139,148,158,0.15);box-shadow:0 0 6px rgba(139,148,158,0.5);pointer-events:auto;cursor:help;transform:translate(-50%,-50%);';
-        el.addEventListener('click', (ev) => { ev.stopPropagation(); if (d.tracker) onSelectRef.current(d.tracker); });
+        el.setAttribute('aria-label', `${label}${items.length > 1 ? ` ×${items.length}` : ''}: ${items.map(i => i.title).join('; ')}`);
+        const size = items.length > 1 ? 11 : 9;
+        el.style.cssText = `width:${size}px;height:${size}px;border-radius:50%;border:2px dotted ${color};background:${color}26;box-shadow:0 0 5px ${color}80;pointer-events:auto;cursor:help;transform:translate(-50%,-50%);box-sizing:content-box;`;
+        el.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const tracker = items.find(i => i.tracker)?.tracker;
+          if (tracker) onSelectRef.current(tracker);
+        });
+        shieldFromGlobe(el);
         return el;
       });
     }
@@ -720,7 +931,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       .pointRadius(getPointRadius)
       .pointAltitude(getPointAltitude)
       .ringColor((d: any) => {
-        if (activeTracker && d.slug !== activeTracker) return `${d.color}15`;
+        if (activeTracker && hubOf.get(d.slug) !== hubOf.get(activeTracker)) return `${d.color}15`;
         return (t: number) => `rgba(${hexToRgb(d.color)}, ${1 - t})`;
       })
       .ringMaxRadius((d: any) => {
@@ -731,22 +942,23 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         if (featuredSlug && d.slug === featuredSlug) return 4;
         return d.freshness === 'fresh' ? 2 : 1;
       });
-  }, [activeTracker, hoveredTracker, followedSlugs, featuredSlug]);
+  }, [activeTracker, hoveredTracker, followedSlugs, featuredSlug, hubOf]);
 
   // Fly-to on selection — skipped in broadcast mode because the broadcast
   // hook already flew the camera (with its own distance-aware altitude),
   // and a second pointOfView() call here would re-trigger the fly animation
   // after the first one lands, causing a visible double-spin.
-  // Depends on `trackers` (not the unmemoized `hubPoints`) so a tracker
-  // data refresh moves the camera if the user is still on that tracker,
-  // without re-running every render.
+  // Depends on `trackers` so a tracker data refresh moves the camera if the
+  // user is still on that tracker, and not on the clusters, which change
+  // with the zoom. It flies to the tracker's own centre, where its places
+  // are, not to the marker of the group it may share.
   useEffect(() => {
     const globe = globeRef.current;
     if (!globe || !activeTracker || broadcastMode) return;
 
-    const hub = hubPoints.find(p => p.slug === activeTracker);
-    if (hub) {
-      globe.pointOfView({ lat: hub.lat, lng: hub.lng, altitude: 1.8 }, stillRef.current ? 0 : 1000);
+    const tracker = inputBySlug.get(activeTracker);
+    if (tracker) {
+      globe.pointOfView({ lat: tracker.lat, lng: tracker.lon, altitude: 1.8 }, stillRef.current ? 0 : 1000);
       const controls = globe.controls();
       if (controls) controls.autoRotate = false;
     }

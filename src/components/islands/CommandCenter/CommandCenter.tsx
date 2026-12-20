@@ -192,7 +192,7 @@ function CommandCenterInner({
   // (E6.H2). Resolved ones (a tracker event now cites the URL) drop out.
   const pendingPins = useMemo(() => alertsFeed.entries
     .filter(e => e.geo && !e.resolved)
-    .map(e => ({ id: e.id, lat: e.geo!.lat, lon: e.geo!.lon, title: e.title, source: e.source, tracker: e.tracker, url: e.url, place: e.geo!.place })),
+    .map(e => ({ id: e.id, lat: e.geo!.lat, lon: e.geo!.lon, title: e.title, source: e.source, tracker: e.tracker, url: e.url, place: e.geo!.place, severity: e.severity })),
   [alertsFeed.entries]);
   const knownSlugs = useMemo(() => new Set(trackers.map(t => t.slug)), [trackers]);
   // Capped radio-station pins (Task 9): top 300 by votes, sourced from the
