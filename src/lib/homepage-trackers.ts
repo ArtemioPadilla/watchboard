@@ -18,7 +18,11 @@
  *   no other homepage ever shows it.
  * - `latestEventMedia.url` asks the image CDN for HOMEPAGE_IMAGE_WIDTH when
  *   it can (sizedThumbnail): the largest surface that draws it is the
- *   mobile story card.
+ *   mobile story card. Only a picture known to be at least
+ *   LARGE_CARD_MIN_WIDTH wide qualifies (largeEnough(): measured `width`, or
+ *   a resizing CDN that serves that width); a smaller one stays on the
+ *   event's own surfaces and the card shows the tracker's map instead of a
+ *   blown-up 350 px picture or a 128 px logo.
  */
 import type { TrackerConfig } from './tracker-config';
 import type { Locale } from '../i18n/translations';
@@ -26,7 +30,7 @@ import type { TrackerCardShell } from './tracker-directory-utils';
 import { loadTrackerData } from './data';
 import { computeActivity, countKpiDeltas } from './activity-index';
 import { resolveEventDate } from './timeline-utils';
-import { firstThumbnail } from './media-utils';
+import { firstLargeThumbnail, LARGE_CARD_MIN_WIDTH } from './media-utils';
 
 /** Widest the homepage draws `latestEventMedia` (mobile story card at 2×). */
 export const HOMEPAGE_IMAGE_WIDTH = 640;
@@ -62,14 +66,14 @@ export function homepageTracker(t: TrackerConfig, locale: Locale, now = Date.now
 
     // Latest hero thumbnail only — the full eventImages[] gallery lives in
     // /api/cards/{slug}.json. Walk events newest-first and pick the first
-    // T1/T2 image we find.
+    // T1/T2 image large enough for a large card.
     const allEvents = data.timeline.flatMap((era) => era.events).reverse();
     for (const evt of allEvents) {
       if (latestEventMedia) break;
       if (!evt.media?.length) continue;
       const bestSource = evt.sources.filter((s) => s.tier <= 2).sort((a, b) => a.tier - b.tier)[0];
       if (!bestSource) continue;
-      const image = firstThumbnail(evt.media, { width: HOMEPAGE_IMAGE_WIDTH });
+      const image = firstLargeThumbnail(evt.media, { width: HOMEPAGE_IMAGE_WIDTH, minWidth: LARGE_CARD_MIN_WIDTH });
       if (image?.thumbnail) {
         latestEventMedia = { url: image.thumbnail, source: image.source || bestSource.name, tier: bestSource.tier };
       }

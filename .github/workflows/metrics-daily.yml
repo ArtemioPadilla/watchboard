@@ -12,6 +12,10 @@ run-name: ${{ inputs.scheduler_slot && format('{0} [scheduler {1}]', github.work
 #   public/_metrics/traffic.json         website sessions by channel, entry page,
 #                                        depth, locale, device (7 and 30 days);
 #                                        "not measured" without the PostHog key
+#   public/_metrics/images.json          the deployed homepage's photos probed
+#                                        one by one: ok / narrower than the card /
+#                                        logo / broken; the self-heal watchdog
+#                                        alerts above 10 % broken or logo
 #   public/_metrics/social-engagement.json  posts and interactions per channel ×
 #                                        kind of post × ISO week; on Mondays a
 #                                        summary of last week goes to the PRIVATE
@@ -182,6 +186,15 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: npx tsx scripts/metrics/latency-ledger.ts
 
+      # Reads https://watchboard.dev/ as deployed and GETs the first 64 KB of
+      # every card photo it ships (scripts/metrics/images.ts; no credential).
+      # A page it cannot read fails the step and keeps yesterday's file.
+      - name: Homepage photos
+        id: images
+        continue-on-error: true
+        timeout-minutes: 6
+        run: npx tsx scripts/metrics/images.ts
+
       - name: Commit metrics
         id: commit
         if: always()
@@ -197,7 +210,7 @@ jobs:
           # One path at a time: a single missing pathspec makes `git add a b c`
           # stage nothing at all (silent-failure-patterns.md), and
           # github-traffic.json does not exist until TRAFFIC_TOKEN does.
-          for f in public/_metrics/latency.json public/_metrics/audience.json public/_metrics/github-traffic.json public/_metrics/social-engagement.json public/_metrics/traffic.json public/_social/history.json; do
+          for f in public/_metrics/latency.json public/_metrics/audience.json public/_metrics/github-traffic.json public/_metrics/social-engagement.json public/_metrics/traffic.json public/_metrics/images.json public/_social/history.json; do
             [ -f "$f" ] && git add -- "$f"
           done
           # Verify the artefact, not the exit code: say what is actually staged.
@@ -254,7 +267,7 @@ jobs:
         if: always()
         run: |
           failed=""
-          for s in "traffic:${{ steps.traffic.outcome }}" "audience:${{ steps.audience.outcome }}" "utm:${{ steps.utm.outcome }}" "webtraffic:${{ steps.webtraffic.outcome }}" "engagement:${{ steps.engagement.outcome }}" "latency:${{ steps.latency.outcome }}" "summary:${{ steps.summary.outcome }}"; do
+          for s in "traffic:${{ steps.traffic.outcome }}" "audience:${{ steps.audience.outcome }}" "utm:${{ steps.utm.outcome }}" "webtraffic:${{ steps.webtraffic.outcome }}" "engagement:${{ steps.engagement.outcome }}" "latency:${{ steps.latency.outcome }}" "images:${{ steps.images.outcome }}" "summary:${{ steps.summary.outcome }}"; do
             [ "${s#*:}" = "failure" ] && failed="$failed ${s%%:*}"
           done
           if [ -n "$failed" ]; then

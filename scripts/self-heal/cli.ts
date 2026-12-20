@@ -94,7 +94,15 @@ export async function gatherLive(gh: Gh, prev: SelfHealState, now: Date): Promis
   }
   const triage = readTriage(ROOT, now.getTime() - 48 * HOUR);
   if (!triage) gh.log('::warning::self-heal: public/_hourly/triage-log.json not found (state/light-scan not pulled?) — queue checks are unknown');
-  return { now: now.toISOString(), runs, failures, commits, lastDataCommitAt: lastData, triage };
+  // Homepage photo health from the metrics job (on main, in this checkout).
+  let images: WatchInputs['images'] = null;
+  try {
+    const p = join(ROOT, 'public', '_metrics', 'images.json');
+    if (existsSync(p)) images = JSON.parse(readFileSync(p, 'utf8')) as WatchInputs['images'];
+  } catch (err) {
+    gh.log(`::warning::self-heal: public/_metrics/images.json not readable: ${String(err)}`);
+  }
+  return { now: now.toISOString(), runs, failures, commits, lastDataCommitAt: lastData, triage, images };
 }
 
 /** context.md for the repair session: what failed, where, and the failing step's log. */

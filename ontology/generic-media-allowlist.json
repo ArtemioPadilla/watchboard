@@ -1,0 +1,4 @@
+{
+  "description": "Pictures whose reuse across articles is legitimate, so scripts/mark-generic-media.ts never marks them generic (and clears a generic mark it set). Each entry: the picture URL as written in `thumbnail` (or an image item's `url`), compared without scheme and www, or {\"url\": ..., \"reason\": ...}. Reviewed by a person; empty on 2026-12-20.",
+  "pictures": []
+}

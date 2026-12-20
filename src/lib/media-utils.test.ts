@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { firstThumbnail, usableMedia, thumbnailProblem, sizedThumbnail, hasUsableThumbnail, SMALL_THUMB_WIDTH, videoArchiveThumbnail, VIDEO_ARCHIVE_THUMB_WIDTH, eventPageMedia, EVENT_PAGE_IMAGE_WIDTH } from './media-utils';
+import { firstThumbnail, usableMedia, thumbnailProblem, sizedThumbnail, hasUsableThumbnail, SMALL_THUMB_WIDTH, videoArchiveThumbnail, VIDEO_ARCHIVE_THUMB_WIDTH, eventPageMedia, EVENT_PAGE_IMAGE_WIDTH, largeEnough, namedWidth, firstLargeThumbnail, LARGE_CARD_MIN_WIDTH } from './media-utils';
 import { MediaItemSchema } from './schemas';
 
 describe('usableMedia', () => {
@@ -229,5 +229,56 @@ describe('sizedThumbnail: audit round 2 (#5), checked against the live hosts 202
   it('leaves other NPR paths alone', () => {
     const page = 'https://npr.brightspotcdn.com/legacy/sites/kuow/files/a.jpg';
     expect(sizedThumbnail(page, 240)).toBe(page);
+  });
+});
+
+describe('largeEnough / firstLargeThumbnail (homepage large cards)', () => {
+  it('trusts a measured width', () => {
+    expect(largeEnough({ thumbnail: 'https://x.com/a.jpg', width: 1200 })).toBe(true);
+    expect(largeEnough({ thumbnail: 'https://x.com/a.jpg', width: 480 })).toBe(false);
+    // Measured beats the URL: a named 1280 that really is 350 wide stays out.
+    expect(largeEnough({ thumbnail: 'https://www.billboard.com/a.jpg?w=1280', width: 350 })).toBe(false);
+  });
+
+  it('reads the width a resizing CDN URL names when nothing was measured', () => {
+    expect(namedWidth('https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/X.jpg/330px-X.jpg')).toBe(330);
+    expect(namedWidth('https://ichef.bbci.co.uk/ace/standard/640/cpsprodpb/c2b8/live/x.jpg')).toBe(640);
+    expect(namedWidth('https://ichef.bbci.co.uk/news/976/cpsprodpb/b9b6/live/x.jpg')).toBe(976);
+    expect(namedWidth('https://www.aljazeera.com/wp-content/uploads/2026/04/a.jpg?resize=1920%2C1080')).toBe(1920);
+    expect(namedWidth('https://static.toiimg.com/thumb/msid-1,width-640,height-360,resizemode-6/x.jpg')).toBe(640);
+    expect(namedWidth('https://npr.brightspotcdn.com/dims3/default/strip/false/resize/1400/quality/85/format/jpeg/?url=x')).toBe(1400);
+    expect(namedWidth('https://www.middleeasteye.net/sites/default/files/styles/landing_tile/public/2026-12/a.jpg.webp')).toBe(448);
+    expect(namedWidth('https://example.com/a.jpg')).toBeUndefined();
+    expect(largeEnough({ thumbnail: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/X.jpg/330px-X.jpg' })).toBe(false);
+    expect(largeEnough({ thumbnail: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/X.jpg/1280px-X.jpg' })).toBe(true);
+  });
+
+  it('accepts an unmeasured original only on a CDN that serves it at 640', () => {
+    expect(largeEnough({ thumbnail: 'https://www.aljazeera.com/wp-content/uploads/2026/04/a.jpg' })).toBe(true);
+    expect(largeEnough({ thumbnail: 'https://npr.brightspotcdn.com/ac/18/0123abcd/photo.jpg' })).toBe(true);
+    // Unknown host, unknown size: the homepage does not gamble on it.
+    expect(largeEnough({ thumbnail: 'https://imagenes.primicias.ec/files/image_480_270/a.jpeg' })).toBe(false);
+    expect(largeEnough({})).toBe(false);
+  });
+
+  it('skips small, suspect and logo pictures and sizes the one it picks', () => {
+    const media = [
+      { type: 'image' as const, url: 'https://a.com/1', thumbnail: 'https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:x/y@jpeg', width: 1000 },
+      { type: 'image' as const, url: 'https://a.com/2', thumbnail: 'https://a.com/small.jpg', width: 480 },
+      { type: 'image' as const, url: 'https://a.com/3', thumbnail: 'https://a.com/gone.jpg', width: 1200, suspect: true },
+      { type: 'image' as const, url: 'https://a.com/4', thumbnail: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/X.jpg/1280px-X.jpg' },
+    ];
+    expect(firstLargeThumbnail(media, { width: 640 })?.thumbnail).toBe('https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/X.jpg/960px-X.jpg');
+    expect(firstLargeThumbnail(media.slice(0, 3), { width: 640 })).toBeUndefined();
+    expect(LARGE_CARD_MIN_WIDTH).toBe(600);
+  });
+});
+
+describe('MediaItemSchema size fields', () => {
+  it('accepts width/height/format and rejects nonsense', () => {
+    const base = { type: 'image' as const, url: 'https://a.com/x' };
+    expect(MediaItemSchema.safeParse({ ...base, width: 1200, height: 630, format: 'jpeg' }).success).toBe(true);
+    expect(MediaItemSchema.safeParse({ ...base, width: 0 }).success).toBe(false);
+    expect(MediaItemSchema.safeParse({ ...base, height: 12.5 }).success).toBe(false);
   });
 });

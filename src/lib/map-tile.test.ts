@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { isOsmTile, osmTileUrl, thumbReferrerPolicy } from './map-tile';
+import { cardMapUrls, isOsmTile, osmTileUrl, staticMapUrl, thumbReferrerPolicy } from './map-tile';
 
 describe('map-tile', () => {
   it('builds the tile that contains the point', () => {
@@ -29,5 +29,25 @@ describe('map-tile', () => {
     expect(src).toMatch(/from '[./]+(lib\/)?map-tile'/);
     expect(src).not.toMatch(/tile\.openstreetmap\.org/);
     expect(src).not.toMatch(/function (map|osm)TileUrl/);
+  });
+
+  it('offers our static map first and the OSM tile only after it', () => {
+    expect(staticMapUrl('paraguay', '/')).toBe('/maps/paraguay.svg');
+    expect(staticMapUrl('x', '/watchboard/')).toBe('/watchboard/maps/x.svg');
+    const urls = cardMapUrls({ slug: 'paraguay', mapCenter: { lat: -25.3, lon: -57.6 } }, '/');
+    expect(urls).toEqual(['/maps/paraguay.svg', 'https://tile.openstreetmap.org/5/10/18.png']);
+    expect(thumbReferrerPolicy(urls[0])).toBe('no-referrer');
+    expect(cardMapUrls({ slug: 'x' })).toEqual([]);
+  });
+
+  it.each([
+    'src/components/islands/TrackerDirectory.tsx',
+    'src/components/islands/CommandCenter/SidebarPanel.tsx',
+    'src/components/islands/CommandCenter/BroadcastOverlay.tsx',
+    'src/components/islands/CommandCenter/MobileStoryCarousel.tsx',
+  ])('%s takes its map fallbacks from cardMapUrls()', (file) => {
+    const src = readFileSync(file, 'utf8');
+    expect(src).toMatch(/cardMapUrls\(/);
+    expect(src).not.toMatch(/osmTileUrl\(/);
   });
 });

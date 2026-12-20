@@ -11,7 +11,7 @@ import MotionToggle from '../shared/MotionToggle';
 import { useMotionPreference } from '../shared/useMotionPreference';
 import { sizedThumbnail, SMALL_THUMB_WIDTH } from '../../../lib/media-utils';
 import { fallbackLang, localizedHeadline } from '../../../lib/fallback-lang';
-import { osmTileUrl, thumbReferrerPolicy } from '../../../lib/map-tile';
+import { cardMapUrls, thumbReferrerPolicy } from '../../../lib/map-tile';
 
 interface TrackerForOverlay {
   slug: string;
@@ -138,8 +138,9 @@ function BroadcastOverlayInner({
     setFailedThumbUrls(prev => (prev.has(url) ? prev : new Set(prev).add(url)));
   }, []);
   const mediaThumbUrl = featuredTracker?.latestEventMedia?.url;
-  const tileThumbUrl = featuredTracker?.mapCenter
-    ? osmTileUrl(featuredTracker.mapCenter.lat, featuredTracker.mapCenter.lon)
+  // Our static map, then the OSM tile only if that file is missing.
+  const tileThumbUrl = featuredTracker
+    ? cardMapUrls(featuredTracker).find((u) => !failedThumbUrls.has(u))
     : undefined;
   const compactThumbUrl =
     mediaThumbUrl && !failedThumbUrls.has(mediaThumbUrl)

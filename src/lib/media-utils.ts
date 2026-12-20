@@ -410,3 +410,80 @@ export function eventPageMedia<T extends ThumbItem & { type?: string }>(
     return image ? { ...m, image } : { ...m };
   });
 }
+
+// ── Big enough for a large card? ──
+
+/**
+ * The narrowest picture the homepage puts on a large card (story card, hero,
+ * directory card, broadcast). Measured 2026-12-20: of the 136 homepage
+ * pictures, 6 were 350–480 px wide (Infobae, The National, Primicias) and
+ * were drawn blown up to 640 px; 20 more were 128 px Bluesky avatars.
+ */
+export const LARGE_CARD_MIN_WIDTH = 600;
+
+/** The width a resizing CDN URL names (`?w=`, `/resize/N/`, `NNNpx-`, `width-N`…), or undefined. */
+export function namedWidth(thumbnail: string): number | undefined {
+  const u = parseHttpUrl(thumbnail);
+  if (!u) return undefined;
+  const host = u.hostname.toLowerCase();
+  const num = (s: string | null | undefined) => {
+    const n = Number(s);
+    return Number.isFinite(n) && n > 0 ? n : undefined;
+  };
+  if (PHOTON_HOSTS.test(host)) return num(u.searchParams.get('w')) ?? num((u.searchParams.get('resize') ?? '').split(',')[0]);
+  if (W_PARAM_HOSTS.test(host)) return num(u.searchParams.get('w'));
+  if (TOI_HOSTS.test(host)) return num(u.pathname.match(/width-(\d+)/)?.[1]);
+  if (host === 'npr.brightspotcdn.com') return num(u.pathname.match(/\/resize\/(\d+)/)?.[1]);
+  if (host === 'ichef.bbci.co.uk') return num(u.pathname.match(/^\/ace\/[a-z_]+\/(\d+)\//)?.[1] ?? u.pathname.match(/^\/news\/(\d+)\//)?.[1]);
+  if (host === 'upload.wikimedia.org') return num(u.pathname.match(/\/(\d+)px-[^/]+$/)?.[1]);
+  if (host === 'www.middleeasteye.net' || host === 'middleeasteye.net') {
+    return u.pathname.includes(`/styles/${MEE_TILE_STYLE}/`) ? MEE_TILE_WIDTH : undefined;
+  }
+  if (CDN_CGI_HOSTS.test(host)) return num(u.pathname.match(/^\/cdn-cgi\/image\/(?:[^/]*,)?(?:w|width)=(\d+)/)?.[1]);
+  return undefined;
+}
+
+/**
+ * An original on a host whose resizer sizedThumbnail() uses, served without
+ * a width in the URL: Al Jazeera / Jetpack `wp-content` uploads (1,200–1,920
+ * px originals) and NPR's raw Brightspot originals (3,000 px). Asking them
+ * for 640 px always gets 640 px.
+ */
+function isLargeOriginal(thumbnail: string): boolean {
+  const u = parseHttpUrl(thumbnail);
+  if (!u) return false;
+  const host = u.hostname.toLowerCase();
+  if (PHOTON_HOSTS.test(host)) return (/^i[0-3]\.wp\.com$/i.test(host) || u.pathname.startsWith('/wp-content/uploads/')) && namedWidth(thumbnail) === undefined;
+  if (host === 'npr.brightspotcdn.com') return /^\/[0-9a-f]{2}\/[0-9a-f]{2}\/[0-9a-f]+\/[^/]+\.(?:jpe?g|png)$/i.test(u.pathname);
+  return host === 'npr-brightspot.s3.amazonaws.com' && IMAGE_EXTENSION.test(u.pathname);
+}
+
+/**
+ * True when the item's picture may be drawn `minWidth` px wide without being
+ * blown up: its measured `width` (check-new-media.ts) is at least that, or,
+ * not measured, its URL is a resizing CDN rendition at least that wide or a
+ * large original on such a CDN. A smaller or unmeasured picture from any
+ * other host stays for the small surfaces (map cards, timeline strip, event
+ * page grid).
+ */
+export function largeEnough(m: { thumbnail?: string; width?: number }, minWidth = LARGE_CARD_MIN_WIDTH): boolean {
+  if (!m.thumbnail) return false;
+  if (typeof m.width === 'number') return m.width >= minWidth;
+  const named = namedWidth(m.thumbnail);
+  if (named !== undefined) return named >= minWidth;
+  return isLargeOriginal(m.thumbnail);
+}
+
+/**
+ * First usable thumbnail that is large enough for a large card (largeEnough),
+ * sized for `width` like firstThumbnail(); undefined when the event has none.
+ */
+export function firstLargeThumbnail<T extends ThumbItem & { width?: number }>(
+  media: readonly T[] | undefined | null,
+  opts: { width: number; minWidth?: number },
+): T | undefined {
+  const hit = usableMedia(media).find((m) => !!m.thumbnail && largeEnough(m, opts.minWidth ?? LARGE_CARD_MIN_WIDTH));
+  if (!hit?.thumbnail) return undefined;
+  const sized = sizedThumbnail(hit.thumbnail, opts.width);
+  return sized === hit.thumbnail ? hit : { ...hit, thumbnail: sized };
+}

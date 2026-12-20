@@ -131,6 +131,15 @@ describe('daily metrics (O-01, AUD-03)', () => {
     expect(step(wf, 'Weekly social summary')).toMatch(/traffic\.ts summary\)" \|\| web=/);
   });
 
+  it('measures the homepage photos, commits images.json and gates on it', () => {
+    order(wf, ['Homepage photos', 'Commit metrics', 'Fail if a configured collector failed']);
+    const s = step(wf, 'Homepage photos');
+    expect(s).toContain('scripts/metrics/images.ts');
+    expect(s).toContain('continue-on-error: true');
+    expect(step(wf, 'Commit metrics')).toContain('public/_metrics/images.json');
+    expect(step(wf, 'Fail if a configured collector failed')).toContain('images:${{ steps.images.outcome }}');
+  });
+
   it('sends the weekly summary on Mondays to the private ops chat only', () => {
     const s = step(wf, 'Weekly social summary');
     expect(s).toMatch(/date -u \+%u\)" != "1"/);

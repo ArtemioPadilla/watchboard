@@ -15,7 +15,8 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import { loadAllTrackers } from '../../../lib/tracker-registry';
 import { loadTrackerData } from '../../../lib/data';
 import type { TrackerCardDetail } from '../../../lib/tracker-directory-utils';
-import { firstThumbnail } from '../../../lib/media-utils';
+import { firstLargeThumbnail } from '../../../lib/media-utils';
+import { HOMEPAGE_IMAGE_WIDTH } from '../../../lib/homepage-trackers';
 import { computeActivity, countKpiDeltas } from '../../../lib/activity-index';
 import { resolveEventDate } from '../../../lib/timeline-utils';
 
@@ -67,7 +68,9 @@ export const GET: APIRoute = ({ props }) => {
         .filter(s => s.tier <= 2)
         .sort((a, b) => a.tier - b.tier)[0];
       if (!bestSource) continue;
-      const image = firstThumbnail(evt.media);
+      // Story cards and the hero draw these full width: same size rule as
+      // latestEventMedia (src/lib/homepage-trackers.ts).
+      const image = firstLargeThumbnail(evt.media, { width: HOMEPAGE_IMAGE_WIDTH });
       if (image) {
         eventImages.push({
           url: image.thumbnail!,

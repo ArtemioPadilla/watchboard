@@ -1038,6 +1038,15 @@ jobs:
         continue-on-error: true
         run: npx tsx scripts/check-media-fingerprints.ts --budget-ms 240000
 
+      - name: Check new media
+        # The image gate (scripts/check-new-media.ts): every picture this run
+        # added gets width/height/format, or suspect + suspectReason when it is
+        # a page, a logo/avatar, under 200×100 or gone (HTTP error twice).
+        # Never deletes; non-blocking and time-boxed; edits ride the commit.
+        continue-on-error: true
+        timeout-minutes: 6
+        run: npx tsx scripts/check-new-media.ts --base HEAD --budget-ms 240000 --summary "$GITHUB_STEP_SUMMARY"
+
       - name: Check for changes
         id: changes
         # Runs even on a night with no eligible tracker: the fingerprint
