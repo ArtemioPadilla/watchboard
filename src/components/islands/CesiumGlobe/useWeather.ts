@@ -5,11 +5,11 @@ import {
   VerticalOrigin,
   HorizontalOrigin,
   LabelStyle,
-  NearFarScalar,
-  DistanceDisplayCondition,
   type Viewer as CesiumViewer,
   type Entity,
 } from 'cesium';
+import { readableLabelWithScaling } from './cesium-helpers';
+import { setGlobeLabels, WEATHER_LABEL_PRIORITY, type GlobeLabelSpec } from './globe-labels';
 import { useLiveSource } from '../../../lib/use-live-source';
 import {
   openMeteoUrl, parseOpenMeteo, weatherGridFromBounds, windDirLabel, WIND_ARROWS,
@@ -60,10 +60,13 @@ export function useWeather(
     };
     if (!enabled || !data) {
       clear();
+      setGlobeLabels(viewer, 'weather', null);
       setCount(0);
       return;
     }
     clear();
+    const labels = new Map<Entity, GlobeLabelSpec>();
+    const windLabel = readableLabelWithScaling({ px: 9 }, 5e4, 0.8, 3e6, 0.3, 3e6);
     for (const wp of data) {
       if (wp.cloudCover > 15) {
         const opacity = Math.min(wp.cloudCover / 100, 0.5) * 0.4;
@@ -79,24 +82,27 @@ export function useWeather(
         }));
       }
       const arrow = WIND_ARROWS[windDirLabel(wp.windDir)] || '';
-      entitiesRef.current.push(viewer.entities.add({
+      const text = `${arrow} ${Math.round(wp.windSpeed)} km/h`;
+      const entity = viewer.entities.add({
         position: Cartesian3.fromDegrees(wp.lon, wp.lat, 8000),
         label: {
-          text: `${arrow} ${Math.round(wp.windSpeed)} km/h`,
-          font: "9px 'JetBrains Mono', monospace",
+          text,
+          show: false,
           fillColor: Color.fromCssColorString('#88ccff').withAlpha(0.7),
           outlineColor: Color.BLACK,
           outlineWidth: 2,
           style: LabelStyle.FILL_AND_OUTLINE,
           verticalOrigin: VerticalOrigin.CENTER,
           horizontalOrigin: HorizontalOrigin.CENTER,
-          scaleByDistance: new NearFarScalar(5e4, 0.8, 3e6, 0.3),
-          distanceDisplayCondition: new DistanceDisplayCondition(0, 3e6),
+          ...windLabel.graphics,
         },
-      }));
+      });
+      entitiesRef.current.push(entity);
+      labels.set(entity, { id: `${wp.lat},${wp.lon}`, priority: WEATHER_LABEL_PRIORITY, text, px: windLabel.scaling.fontPx, scaling: windLabel.scaling, centred: true });
     }
+    setGlobeLabels(viewer, 'weather', labels);
     setCount(data.length);
-    return clear;
+    return () => { clear(); if (!viewer.isDestroyed()) setGlobeLabels(viewer, 'weather', null); };
   }, [viewer, enabled, data]);
 
   return { count, status: enabled ? status : 'idle' as const, updatedAt, error };

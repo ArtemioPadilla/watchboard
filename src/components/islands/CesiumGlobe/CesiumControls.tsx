@@ -50,6 +50,9 @@ interface Props {
   onAisApiKeyChange?: (key: string) => void;
   showHud?: boolean;
   onToggleHud?: () => void;
+  /** HUD coordinates (MGRS, lat/lon, altitude, sun), hidden by default (audit F3). */
+  showCoords?: boolean;
+  onToggleCoords?: () => void;
   orbitMode?: OrbitMode;
   onOrbitMode?: (mode: OrbitMode) => void;
   cameraPresets?: Record<string, { lon: number; lat: number; alt: number; pitch: number; heading: number; label?: string }>;
@@ -96,6 +99,8 @@ export default function CesiumControls({
   onAisApiKeyChange,
   showHud,
   onToggleHud,
+  showCoords = false,
+  onToggleCoords,
   orbitMode,
   onOrbitMode,
   cameraPresets = {},
@@ -215,6 +220,20 @@ export default function CesiumControls({
           >
             <span className="globe-fdot" style={{ background: showHud ? '#00ff88' : '#555' }} />
             {showHud ? t('globe.hudVisible', locale) : t('globe.hudHidden', locale)}
+          </button>
+        </>
+      )}
+      {onToggleCoords && (
+        <>
+          <div className="globe-control-label" style={{ marginTop: '8px' }}>{t('globe.coordsLabel', locale)}</div>
+          <button
+            className={`globe-filter${showCoords ? ' active' : ''}`}
+            onClick={onToggleCoords}
+            aria-pressed={showCoords}
+            data-testid="globe-coords-toggle"
+          >
+            <span className="globe-fdot" style={{ background: showCoords ? '#00ff88' : '#555' }} />
+            {showCoords ? t('globe.coordsShown', locale) : t('globe.coordsHidden', locale)}
           </button>
         </>
       )}
@@ -476,7 +495,7 @@ export default function CesiumControls({
           </button>
           {activeSection === 'vectors' && (
             <div className="globe-dropdown" style={{ minWidth: 180 }}>
-              <div style={{ padding: '8px 12px', fontSize: '10px', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
+              <div style={{ padding: '8px 12px', fontSize: '11px', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
                 {t('globe.vectors', locale)}
               </div>
               {([

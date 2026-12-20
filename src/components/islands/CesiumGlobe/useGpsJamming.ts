@@ -5,10 +5,11 @@ import {
   LabelStyle,
   VerticalOrigin,
   HorizontalOrigin,
-  NearFarScalar,
   type Viewer as CesiumViewer,
   type Entity,
 } from 'cesium';
+import { readableLabelWithScaling } from './cesium-helpers';
+import { setGlobeLabels, OVERLAY_LABEL_PRIORITY, type GlobeLabelSpec } from './globe-labels';
 import { GPS_JAMMING_ZONES } from '../../../lib/snapshots';
 
 
@@ -71,6 +72,8 @@ export function useGpsJamming(
 
     const dateStr = currentDate || new Date().toISOString().split('T')[0];
     let active = 0;
+    // Overlay names share the label placement with the points (globe-labels.ts).
+    const labels = new Map<Entity, GlobeLabelSpec>();
 
     for (const zone of GPS_JAMMING_ZONES) {
       if (dateStr < zone.startDate) continue;
@@ -120,23 +123,26 @@ export function useGpsJamming(
       entitiesRef.current.push(borderEntity);
 
       // Label
+      const zoneLabel = readableLabelWithScaling({ px: 10, bold: true }, 1e5, 1.0, 4e6, 0.25);
       const labelEntity = viewer.entities.add({
         position: Cartesian3.fromDegrees(zone.center[0], zone.center[1], 1200),
         label: {
           text: zone.label,
-          font: "bold 10px 'JetBrains Mono', monospace",
+          show: false,
           fillColor: color.withAlpha(0.9),
           outlineColor: Color.BLACK,
           outlineWidth: 3,
           style: LabelStyle.FILL_AND_OUTLINE,
           verticalOrigin: VerticalOrigin.CENTER,
           horizontalOrigin: HorizontalOrigin.CENTER,
-          scaleByDistance: new NearFarScalar(1e5, 1.0, 4e6, 0.25),
+          ...zoneLabel.graphics,
         },
       });
       entitiesRef.current.push(labelEntity);
+      labels.set(labelEntity, { id: zone.id, priority: OVERLAY_LABEL_PRIORITY, text: zone.label, px: zoneLabel.scaling.fontPx, scaling: zoneLabel.scaling, centred: true });
     }
 
+    setGlobeLabels(viewer, 'gps-jamming', labels);
     setCount(active);
 
     return () => {
@@ -146,6 +152,7 @@ export function useGpsJamming(
         });
       }
       entitiesRef.current = [];
+      if (!viewer.isDestroyed()) setGlobeLabels(viewer, 'gps-jamming', null);
     };
   }, [enabled, viewer, currentDate]);
 

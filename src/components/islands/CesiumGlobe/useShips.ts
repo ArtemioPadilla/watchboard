@@ -3,7 +3,6 @@ import {
   Cartesian3,
   Color,
   NearFarScalar,
-  DistanceDisplayCondition,
   VerticalOrigin,
   HorizontalOrigin,
   HeightReference,
@@ -11,6 +10,7 @@ import {
   type Viewer as CesiumViewer,
   type Entity,
 } from 'cesium';
+import { readableLabel } from './cesium-helpers';
 
 /** AIS position report from AISStream.io WebSocket */
 interface AisPositionReport {
@@ -160,14 +160,12 @@ export function useShips(viewer: CesiumViewer | null, enabled: boolean, apiKey: 
               label: !isAnchored && shipName
                 ? {
                     text: shipName,
-                    font: "9px 'JetBrains Mono', monospace",
                     fillColor: Color.fromCssColorString(color).withAlpha(0.9),
                     outlineColor: Color.BLACK.withAlpha(0.6),
                     outlineWidth: 2,
                     style: LabelStyle.FILL_AND_OUTLINE,
                     pixelOffset: new Cartesian3(0, -10, 0) as any,
-                    scaleByDistance: new NearFarScalar(1e4, 1.0, 2e6, 0.3),
-                    distanceDisplayCondition: new DistanceDisplayCondition(0, 2e6),
+                    ...readableLabel({ px: 9 }, 1e4, 1.0, 2e6, 0.3, 2e6),
                     verticalOrigin: VerticalOrigin.BOTTOM,
                     horizontalOrigin: HorizontalOrigin.CENTER,
                     heightReference: HeightReference.CLAMP_TO_GROUND,

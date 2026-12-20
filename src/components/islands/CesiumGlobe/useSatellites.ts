@@ -6,13 +6,13 @@ import {
   CallbackProperty,
   Color,
   NearFarScalar,
-  DistanceDisplayCondition,
   VerticalOrigin,
   HorizontalOrigin,
   LabelStyle,
   type Viewer as CesiumViewer,
   type Entity,
 } from 'cesium';
+import { readableLabel } from './cesium-helpers';
 import { getIconDataUri } from './cesium-icons';
 import * as satellite from 'satellite.js';
 import { TLE_GROUPS, tleSnapshotPath, type SatGroup } from '../../../lib/tle-groups';
@@ -343,15 +343,13 @@ export function useSatellites(
         label: {
           text: showLabel ? formatLabelText(sat) : '',
           show: showLabel,
-          font: "9px 'JetBrains Mono', monospace",
           fillColor: color,
           outlineColor: Color.BLACK,
           outlineWidth: 2,
           style: LabelStyle.FILL_AND_OUTLINE,
           verticalOrigin: VerticalOrigin.BOTTOM,
           pixelOffset: new Cartesian3(0, -(bbSize / 2 + 4), 0) as any,
-          scaleByDistance: new NearFarScalar(1e5, 0.8, 5e7, 0.2),
-          distanceDisplayCondition: new DistanceDisplayCondition(0, 2e7),
+          ...readableLabel({ px: 9 }, 1e5, 0.8, 5e7, 0.2, 2e7),
         },
       });
       entitiesRef.current.push(entity);

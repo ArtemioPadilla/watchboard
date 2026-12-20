@@ -63,7 +63,7 @@ export default function CesiumEventsPanel({ events, currentDate, isOpen, onToggl
 
   if (!isOpen) {
     return (
-      <button className="globe-events-toggle" onClick={onToggle}>
+      <button className="globe-events-toggle" onClick={onToggle} aria-expanded={false} data-testid="globe-intel-toggle">
         <span className="globe-events-toggle-icon">&#9776;</span>
         <span className="globe-events-toggle-label">INTEL</span>
         {dateEvents.length > 0 && (

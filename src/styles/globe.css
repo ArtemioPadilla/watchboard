@@ -141,7 +141,7 @@ body:has(.globe-wrapper) .tooltip {
 
 .globe-control-label {
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.6rem;
+  font-size: 0.69rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -187,7 +187,7 @@ body:has(.globe-wrapper) .tooltip {
   background: rgba(255, 255, 255, 0.1);
   padding: 1px 5px;
   border-radius: 8px;
-  font-size: 0.6rem;
+  font-size: 0.69rem;
   margin-left: auto;
 }
 
@@ -199,13 +199,13 @@ body:has(.globe-wrapper) .tooltip {
 
 .globe-fov-toggle {
   margin-top: 2px;
-  font-size: 0.6rem;
+  font-size: 0.69rem;
 }
 
 /* Sub-label for feed color legends */
 .globe-sublabel {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.5rem;
+  font-size: 0.69rem;
   padding: 1px 8px 2px;
   display: flex;
   gap: 6px;
@@ -233,7 +233,7 @@ body:has(.globe-wrapper) .tooltip {
   border-radius: 3px;
   color: #e8e9ed;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.55rem;
+  font-size: 0.69rem;
   padding: 3px 6px;
   outline: none;
 }
@@ -246,7 +246,7 @@ body:has(.globe-wrapper) .tooltip {
   border-radius: 3px;
   color: #00ddaa;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.55rem;
+  font-size: 0.69rem;
   padding: 3px 8px;
   cursor: pointer;
   white-space: nowrap;
@@ -260,7 +260,7 @@ body:has(.globe-wrapper) .tooltip {
 }
 .globe-ais-key-hint {
   width: 100%;
-  font-size: 0.45rem;
+  font-size: 0.69rem;
   color: #6b7080;
   font-family: 'JetBrains Mono', monospace;
 }
@@ -275,7 +275,7 @@ body:has(.globe-wrapper) .tooltip {
   background: none;
   border: none;
   color: #888;
-  font-size: 0.6rem;
+  font-size: 0.69rem;
   cursor: pointer;
   padding: 0 2px;
   line-height: 1;
@@ -297,7 +297,7 @@ body:has(.globe-wrapper) .tooltip {
   border-radius: 4px;
   color: rgba(232, 233, 237, 0.7);
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.65rem;
+  font-size: 0.69rem;
   padding: 4px 6px;
   cursor: pointer;
   transition: all 0.15s;
@@ -323,7 +323,7 @@ body:has(.globe-wrapper) .tooltip {
   border-radius: 4px;
   color: rgba(232, 233, 237, 0.5);
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.6rem;
+  font-size: 0.69rem;
   padding: 4px 6px;
   cursor: pointer;
   transition: all 0.15s;
@@ -373,7 +373,7 @@ body:has(.globe-wrapper) .tooltip {
 
 .globe-info-type {
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.6rem;
+  font-size: 0.69rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -403,13 +403,13 @@ body:has(.globe-wrapper) .tooltip {
   gap: 8px;
   flex-wrap: wrap;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.69rem;
   color: rgba(232, 233, 237, 0.4);
 }
 
 .globe-info-date,
 .globe-info-coords {
-  font-size: 0.6rem;
+  font-size: 0.69rem;
 }
 
 /* ── Operation header (top-center) ── */
@@ -420,7 +420,7 @@ body:has(.globe-wrapper) .tooltip {
 
 .globe-header-dateline {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.55rem;
+  font-size: 0.69rem;
   text-transform: uppercase;
   letter-spacing: 0.15em;
   color: #e74c3c;
@@ -458,10 +458,20 @@ body:has(.globe-wrapper) .tooltip {
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-left: 2px solid;
   border-radius: 6px;
-  padding: 5px 8px;
+  padding: 4px 8px;
+  /* One line: the figure, then its label (audit F3, kpi-chip.ts). */
   display: flex;
-  flex-direction: column;
-  min-width: 80px;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+  max-width: 240px;
+  /* Chips shrink (the label ellipsises) rather than the strip clipping the
+     first one: with justify-content: flex-end the overflow went off the left
+     edge, value and all (mrna-revolution). */
+  flex: 0 1 auto;
+  min-width: 0;
+  cursor: help;
 }
 
 .globe-kpi-value {
@@ -469,25 +479,20 @@ body:has(.globe-wrapper) .tooltip {
   font-size: 0.8rem;
   font-weight: 700;
   line-height: 1.2;
+  flex: none;
 }
 
 .globe-kpi-label {
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.5rem;
-  color: rgba(232, 233, 237, 0.45);
+  font-size: 0.69rem;
+  color: rgba(232, 233, 237, 0.6);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
-
-.globe-kpi-delta {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.5rem;
-  color: rgba(232, 233, 237, 0.35);
-}
-
-.globe-kpi-delta.up { color: #e74c3c; }
-.globe-kpi-delta.down { color: #2ecc71; }
 
 .globe-kpi-more {
   width: 32px;
@@ -502,7 +507,7 @@ body:has(.globe-wrapper) .tooltip {
   border-radius: 50%;
   color: rgba(232, 233, 237, 0.6);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.69rem;
   cursor: pointer;
   transition: all 0.2s;
   align-self: center;
@@ -557,7 +562,7 @@ body:has(.globe-wrapper) .tooltip {
 
 .globe-events-toggle-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.55rem;
+  font-size: 0.69rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: rgba(232, 233, 237, 0.6);
@@ -569,7 +574,7 @@ body:has(.globe-wrapper) .tooltip {
   border-radius: 8px;
   padding: 1px 5px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.5rem;
+  font-size: 0.69rem;
   font-weight: 700;
 }
 
@@ -601,7 +606,7 @@ body:has(.globe-wrapper) .tooltip {
 
 .globe-events-title {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.69rem;
   font-weight: 700;
   color: #e74c3c;
   letter-spacing: 0.1em;
@@ -609,7 +614,7 @@ body:has(.globe-wrapper) .tooltip {
 
 .globe-events-date {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.55rem;
+  font-size: 0.69rem;
   color: rgba(232, 233, 237, 0.5);
   margin-top: 2px;
 }
@@ -638,7 +643,7 @@ body:has(.globe-wrapper) .tooltip {
   text-align: center;
   color: rgba(232, 233, 237, 0.3);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.69rem;
   padding: 20px 0;
 }
 
@@ -665,7 +670,7 @@ body:has(.globe-wrapper) .tooltip {
 
 .globe-event-type-badge {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.45rem;
+  font-size: 0.69rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   white-space: nowrap;
@@ -705,7 +710,7 @@ body:has(.globe-wrapper) .tooltip {
 
 .globe-event-weapon-badge {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.4rem;
+  font-size: 0.69rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   padding: 1px 4px;
@@ -739,7 +744,7 @@ body:has(.globe-wrapper) .tooltip {
 }
 
 .globe-event-sources .source-chip {
-  font-size: 0.5rem;
+  font-size: 0.69rem;
   gap: 3px;
 }
 
@@ -754,12 +759,12 @@ body:has(.globe-wrapper) .tooltip {
 
 .globe-event-tier {
   opacity: 0.6;
-  font-size: 0.4rem;
+  font-size: 0.69rem;
 }
 
 .globe-event-pole {
   opacity: 0.5;
-  font-size: 0.4rem;
+  font-size: 0.69rem;
   margin-left: 1px;
 }
 
@@ -773,7 +778,7 @@ body:has(.globe-wrapper) .tooltip {
   color: rgba(232, 233, 237, 0.6);
   text-decoration: none;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.55rem;
+  font-size: 0.69rem;
 }
 
 .globe-event-media-link:hover {
@@ -816,7 +821,7 @@ body:has(.globe-wrapper) .tooltip {
   top: 60px;
   left: 60px;
   color: rgba(0, 255, 170, 0.7);
-  font-size: 0.55rem;
+  font-size: 0.69rem;
   line-height: 1.6;
 }
 
@@ -833,7 +838,7 @@ body:has(.globe-wrapper) .tooltip {
   right: 16px;
   text-align: right;
   color: rgba(0, 255, 170, 0.7);
-  font-size: 0.55rem;
+  font-size: 0.69rem;
   line-height: 1.6;
 }
 
@@ -863,7 +868,7 @@ body:has(.globe-wrapper) .tooltip {
   bottom: 220px;
   left: 16px;
   color: rgba(0, 255, 170, 0.7);
-  font-size: 0.55rem;
+  font-size: 0.69rem;
   line-height: 1.6;
 }
 
@@ -873,7 +878,7 @@ body:has(.globe-wrapper) .tooltip {
 }
 
 .hud-coords {
-  font-size: 0.5rem;
+  font-size: 0.69rem;
   color: rgba(0, 255, 170, 0.5);
 }
 
@@ -884,7 +889,7 @@ body:has(.globe-wrapper) .tooltip {
   right: 16px;
   text-align: right;
   color: rgba(0, 255, 170, 0.5);
-  font-size: 0.5rem;
+  font-size: 0.69rem;
   line-height: 1.6;
 }
 
@@ -910,7 +915,7 @@ body:has(.globe-wrapper) .tooltip {
 }
 
 .hud-scale-label {
-  font-size: 0.45rem;
+  font-size: 0.69rem;
   color: rgba(0, 255, 170, 0.5);
   letter-spacing: 0.04em;
 }
@@ -937,7 +942,7 @@ body:has(.globe-wrapper) .tooltip {
   }
 
   .globe-header-dateline {
-    font-size: 0.45rem;
+    font-size: 0.69rem;
   }
 
   /* Info panel — auto width inside hidden right slot */
@@ -990,7 +995,7 @@ body:has(.globe-wrapper) .tooltip {
   }
   .globe-mobile-hud-day {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.55rem;
+    font-size: 0.69rem;
     color: rgba(231, 76, 60, 0.9);
     letter-spacing: 0.08em;
     white-space: nowrap;
@@ -1067,7 +1072,7 @@ body:has(.globe-wrapper) .tooltip {
 
 .cinematic-shot-counter {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  font-size: 10px;
+  font-size: 11px;
   color: rgba(0, 255, 136, 0.6);
   letter-spacing: 2px;
   text-transform: uppercase;
