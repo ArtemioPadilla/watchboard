@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-20T19:10:45Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "serbia-explosives-factory-blast"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNbnZ1azI2ZGV0Zm1xRlpwaks4azZ5RkFpenVpRnQ3QkhxVlhyeF9EM29aOEk4QXQ5S25lczgzbnh2Z01xa1ZWRHA1OUFRMlBQeU1rVjNULWVsazFyR09OUGdrU1RZWFc4NDhReHg5czd3TzN0V2VwWWJtRW1hdFZsZ29lMUVQTnBrUE9BbEZzUXd5WFFwbm1BRUtSc2xfY2dpeVE4QVdIcWxqZnVyNms5c3RMUGxOMElINmZxZVV6NlRWOVBXbTNXSQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
