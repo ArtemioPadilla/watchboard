@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-20T12:55:06Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "spain-snap-election-puigdemont-return"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.antena3.com/noticias/espana/feijoo-negocia-traspaso-poderes-pacto-vox-mientras-psoe-debate-sucesion-sanchez_202612206b27b178a7447d0a78c68e9c.html",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
