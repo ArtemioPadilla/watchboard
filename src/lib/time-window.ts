@@ -128,7 +128,9 @@ export const MIN_ACTIVE_ITEMS = 5;
  * The window a view opens on. A historical tracker shows everything. A live
  * one opens at today on the shortest preset that holds MIN_ACTIVE_ITEMS
  * items, so a busy war opens on its last week and a quiet tracker
- * (mrna-revolution) is not a map of dimmed points.
+ * (mrna-revolution) is not a map of dimmed points. Events count: they are
+ * what the timeline shows. When the window holds nothing the map draws, the
+ * view says so and offers its latest day (`latestDrawn`).
  */
 export function defaultWindow(range: DateRange, live: boolean, dates: Iterable<string | undefined>): TimeWindow {
   if (!live) return presetWindow('all', range);
@@ -151,19 +153,82 @@ export function timeState(date: string, win: TimeWindow): TimeState {
   return 'in';
 }
 
+/**
+ * The newest drawn day when the window holds none of the view's points or
+ * lines, else null. Map data can lag the events: on 2026-12-21 the newest
+ * map point of 40 live trackers was weeks older than their last week of
+ * events, so the week opened on faint points only. The view says so and
+ * offers to move the window there.
+ */
+export function latestBeforeWindow(dates: Iterable<string | undefined>, win: TimeWindow): string | null {
+  let newest = '';
+  for (const raw of dates) {
+    if (!raw) continue;
+    const d = raw.slice(0, 10);
+    const s = timeState(d, win);
+    if (s === 'in') return null;
+    if (s === 'before' && d > newest) newest = d;
+  }
+  return newest || null;
+}
+
 /** Opacity factor of a point before the window: still there, stepped back. */
 export const BEFORE_WINDOW_POINT = 0.3;
 /** Opacity factor of a line before the window: a ghost of its path. */
 export const BEFORE_WINDOW_LINE = 0.15;
 
+// ── Age inside the window (plan F4b) ──
+
+/** Days over which an item inside the window fades from full to its floor. */
+export const AGE_SPAN_DAYS = 14;
+/** Floor of a point's age fade: older points recede, they never vanish. */
+export const AGED_POINT = 0.55;
+/** Floor of a line's age fade. */
+export const AGED_LINE = 0.25;
+
+/**
+ * Opacity factor of an item inside the window by its age, counted from the
+ * window's last day: 1 on that day, down to `floor` after AGE_SPAN_DAYS.
+ * Outside the window it is 1 (the window factors handle those).
+ */
+export function ageFactor(date: string, win: TimeWindow, floor: number): number {
+  if (timeState(date, win) !== 'in') return 1;
+  const age = daysBetween(date.slice(0, 10), win.end);
+  return floor + (1 - floor) * Math.max(0, 1 - age / AGE_SPAN_DAYS);
+}
+
+/**
+ * The newest items inside the window, the ones that get a ring: those of its
+ * newest day, best tier first, at most `max`. Bases are places, not news.
+ */
+export function newestInWindow<T extends { date: string; base?: boolean; tier?: number }>(
+  items: readonly T[],
+  win: TimeWindow,
+  max = 3,
+): T[] {
+  let newest = '';
+  for (const it of items) {
+    if (it.base || timeState(it.date, win) !== 'in') continue;
+    const d = it.date.slice(0, 10);
+    if (d > newest) newest = d;
+  }
+  if (!newest) return [];
+  return items
+    .filter(it => !it.base && it.date.slice(0, 10) === newest)
+    .sort((a, b) => (a.tier ?? 4) - (b.tier ?? 4))
+    .slice(0, max);
+}
+
 /**
  * Opacity factor of a point (0 = not drawn). A base (`base: true`) is a
- * standing place, not an event: always drawn in full.
+ * standing place, not an event: always drawn in full. With `aging` (a live
+ * tracker, or a replay), a point inside the window recedes with its age.
  */
-export function pointTimeFactor(date: string, win: TimeWindow, base = false): number {
+export function pointTimeFactor(date: string, win: TimeWindow, base = false, aging = false): number {
   if (base) return 1;
   const s = timeState(date, win);
-  return s === 'after' ? 0 : s === 'before' ? BEFORE_WINDOW_POINT : 1;
+  if (s === 'in') return aging ? ageFactor(date, win, AGED_POINT) : 1;
+  return s === 'after' ? 0 : BEFORE_WINDOW_POINT;
 }
 
 /** A line's ghost lasts one window length before the window, and at least this. */
@@ -174,9 +239,10 @@ export const GHOST_MIN_DAYS = 7;
  * window leaves a ghost: a year of faint arcs drew 359 lines over the globe
  * and hid the week being looked at.
  */
-export function lineTimeFactor(date: string, win: TimeWindow): number {
+export function lineTimeFactor(date: string, win: TimeWindow, aging = false): number {
   const s = timeState(date, win);
-  if (s !== 'before') return s === 'in' ? 1 : 0;
+  if (s === 'in') return aging ? ageFactor(date, win, AGED_LINE) : 1;
+  if (s === 'after') return 0;
   const span = Math.max(GHOST_MIN_DAYS, daysBetween(win.start, win.end) + 1);
   return daysBetween(date.slice(0, 10), win.start) <= span ? BEFORE_WINDOW_LINE : 0;
 }
