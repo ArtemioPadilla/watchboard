@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-21T10:26:14Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 3,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n567ikhzok2d",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n56brq45sk2f",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.latercera.com/mundo/noticia/ucrania-cifra-en-cerca-de-17-millones-las-bajas-sufridas-por-rusia-desde-el-inicio-de-la-invasion-en-2022/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
