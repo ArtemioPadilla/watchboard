@@ -78,7 +78,7 @@
     "source": "Federal Reserve target range (BIS policy-rate series), 2026-12-15",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-20",
+    "lastUpdated": "2026-12-21",
     "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-10-28"}
   },
   {
@@ -89,7 +89,7 @@
     "source": "ECB deposit facility rate (ECB Data Portal), 2026-09-16",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-20",
+    "lastUpdated": "2026-12-21",
     "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-06-11"}
   },
   {
@@ -191,14 +191,12 @@
   {
     "id": "boj-policy-rate",
     "label": "Taxa de política do BOJ",
-    "value": "1.50%",
+    "value": "1.25%",
     "color": "blue",
-    "source": "Bank of Japan decision Dec 18, 2026 (Al Jazeera)",
+    "source": "Bank of Japan policy rate (BIS policy-rate series), 2026-12-15",
     "contested": false,
-    "delta": "+25 bp (Dec 18, 2026)",
-    "deltaNote": "16 de junho: o BOJ elevou os juros em 25 pb para 1,00%, o maior nível desde 1995, em votação de 7 a 1 (Asada dissidente) — citando o risco de repasse de custos de energia da guerra com o Irã. A alta veio no mesmo dia em que abriu o primeiro FOMC de Warsh, reacendendo temores de desmonte de carry trade no estilo de agosto de 2024; a reação imediata do mercado foi ordenada (Nikkei +0,46%), mas o iene ainda caiu a uma nova mínima em 40 anos, acima de 162/USD até 30 de junho, apesar da alta e de uma intervenção cambial anterior estimada em US$ 72,5 bi.",
-    "trend": "up",
-    "lastUpdated": "2026-12-20",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since Sep 18, 2026"}
+    "trend": "down",
+    "lastUpdated": "2026-12-21",
+    "deltaDetail": {"value":-0.25,"direction":"down","period":"since 2026-12-20"}
   }
 ]

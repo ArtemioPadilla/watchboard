@@ -40,10 +40,10 @@
     "label": "Custo de treinamento do DeepSeek V3",
     "value": "~$5.6M",
     "color": "green",
-    "source": "DeepSeek Technical Report",
+    "source": "DeepSeek Technical Report; SCMP",
     "contested": true,
     "contestNote": "O gasto total em infraestrutura pode superar US$ 500 mi; US$ 5,6 mi cobre apenas a computação em GPU da execução final de treinamento",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "china-ai-private-investment",
@@ -70,13 +70,18 @@
   {
     "id": "china-rd-gdp",
     "label": "Gastos em P&D da China (% do PIB)",
-    "value": "2.68%",
+    "value": "2.80%",
     "color": "blue",
-    "source": "China National Bureau of Statistics 2025",
+    "source": "China National Bureau of Statistics (Oct 19, 2026)",
     "contested": false,
-    "delta": "+0.1pp YoY",
+    "delta": "+0.11pp YoY (2025 vs 2024)",
+    "deltaDetail": {
+      "value": 0.11,
+      "direction": "up",
+      "period": "since 2024 (2.69%)"
+    },
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "smic-revenue-2024",

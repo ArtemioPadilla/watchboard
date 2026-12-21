@@ -2,14 +2,13 @@
   {
     "id": "population",
     "label": "População total",
-    "value": "122.6M",
+    "value": "123.4M",
     "color": "red",
-    "source": "Statistics Bureau of Japan, 2024",
+    "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
-    "delta": "-910,000",
-    "deltaNote": "Perda líquida de população em 2024 — 9º ano consecutivo de queda",
-    "trend": "down",
-    "lastUpdated": "2026-04-26T00:00:00Z"
+    "trend": "up",
+    "lastUpdated": "2026-12-21",
+    "deltaDetail": {"value":0.8,"direction":"up","period":"since 2026-04-26"}
   },
   {
     "id": "nominal-gdp",
@@ -93,31 +92,29 @@
     "delta": "Deficit",
     "deltaNote": "Mudança histórica em relação a nação superavitária; importações de energia e iene fraco são os principais fatores",
     "trend": "down",
-    "lastUpdated": "2026-04-26T00:00:00Z"
+    "lastUpdated": "2026-04-26T00:00:00Z",
+    "static": true
   },
   {
     "id": "boj-policy-rate",
     "label": "Taxa de política do BOJ",
-    "value": "1.00%",
+    "value": "1.25%",
     "color": "amber",
-    "source": "Bank of Japan, July 31, 2026",
+    "source": "Bank of Japan policy rate (BIS policy-rate series), 2026-12-15",
     "contested": false,
-    "delta": "Held at 1.00%; Sept 18 hike widely expected",
-    "deltaNote": "Maior desde setembro de 1995. O BOJ manteve a taxa em sua reunião de 31 de julho; depois que o PIB do 2º tri foi revisado para cima para 1,4% anualizado (de 1,1%) em 7 de set, os mercados de swap precificaram ~98% de probabilidade de alta de 25 pb para 1,25% na reunião de 18 de set de 2026, com nova alta para 1,5% em grande parte precificada até janeiro de 2027",
-    "trend": "up",
-    "lastUpdated": "2026-09-07T00:00:00Z"
+    "trend": "down",
+    "lastUpdated": "2026-12-21",
+    "deltaDetail": {"value":-0.25,"direction":"down","period":"since 2026-12-20"}
   },
   {
     "id": "yen-exchange-rate",
     "label": "Iene / dólar americano",
-    "value": "¥153.6",
+    "value": "¥161.5",
     "color": "amber",
-    "source": "Reuters/Bloomberg, September 7-9, 2026",
+    "source": "ECB reference rate USD/JPY (Frankfurter), 2026-12-18",
     "contested": false,
-    "delta": "Strengthened from ¥157.6 (Aug 3 post-intervention level)",
-    "deltaNote": "O iene se fortaleceu cerca de 3,6% no último mês, ao nível mais firme em cerca de 7 meses, com o mercado precificando uma alta quase certa de juros pelo BOJ em 18 de set após a revisão do PIB do 2º tri. O iene mais forte pesou sobre os exportadores, puxando o Nikkei 225 levemente para baixo, a ~65.143 em 9 de set",
-    "deltaDetail": { "value": -4.0, "direction": "down", "period": "since Aug 3" },
-    "trend": "down",
-    "lastUpdated": "2026-09-09T00:00:00Z"
+    "deltaDetail": {"value":7.9,"direction":"up","period":"since 2026-09-09"},
+    "trend": "up",
+    "lastUpdated": "2026-12-21"
   }
 ]
