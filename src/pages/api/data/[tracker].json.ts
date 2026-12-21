@@ -14,6 +14,7 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import { loadAllTrackers } from '../../../lib/tracker-registry';
 import { loadTrackerData } from '../../../lib/data';
 import { buildTrackerDataPayload } from '../../../lib/tracker-data-payload';
+import { eventPlacesFor } from '../../../lib/event-places-build';
 
 export const getStaticPaths: GetStaticPaths = () => {
   const trackers = loadAllTrackers();
@@ -27,7 +28,8 @@ export const getStaticPaths: GetStaticPaths = () => {
 
 export const GET: APIRoute = ({ props }) => {
   const config = props.config;
-  const payload = buildTrackerDataPayload(loadTrackerData(config.slug, config.eraLabel));
+  const data = loadTrackerData(config.slug, config.eraLabel);
+  const payload = buildTrackerDataPayload(data, { eventPlaces: eventPlacesFor(config, data) });
 
   return new Response(JSON.stringify(payload), {
     headers: { 'Content-Type': 'application/json' },

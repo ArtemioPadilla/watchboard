@@ -509,20 +509,19 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
               ))}
             </div>
           ))}
+          {/* Layer toggles, in the same column: always below the last filter, however many a tracker declares. */}
+          <MapLayerToggles
+            layers={layers}
+            onToggle={toggleLayer}
+            counts={mergedCounts}
+            onShareView={buildShareUrl}
+            statuses={{ ...overlayStatuses, flights: layers.flights ? { status: flightStatus, updatedAt: flightUpdatedAt, error: flightError } : undefined }}
+            scopedLayerIds={scopedLayerIds}
+            hiddenLayers={hiddenLayers}
+            extraLayers={extraLayerDefs}
+            onToggleExtraLayer={toggleExtraLayer}
+          />
         </div>
-
-        {/* Overlay: layer toggles (below filter controls) */}
-        <MapLayerToggles
-          layers={layers}
-          onToggle={toggleLayer}
-          counts={mergedCounts}
-          onShareView={buildShareUrl}
-          statuses={{ ...overlayStatuses, flights: layers.flights ? { status: flightStatus, updatedAt: flightUpdatedAt, error: flightError } : undefined }}
-          scopedLayerIds={scopedLayerIds}
-          hiddenLayers={hiddenLayers}
-          extraLayers={extraLayerDefs}
-          onToggleExtraLayer={toggleExtraLayer}
-        />
 
         {dossier.target && (
           <DossierPanel

@@ -725,9 +725,15 @@ jobs:
             STEP 5 — OTHER SECTIONS: update map-points, map-lines, casualties, econ,
             claims, political, strike-targets, retaliation, assets and timeline only with
             facts STEP 3-4 produced that belong there, and only files the tracker has.
-            For each new strike or retaliation event: a map-lines entry (from/to coords,
-            cat, weaponType, launched, intercepted, confidence, time HH:MM, platform,
-            status) and map-points entries for new locations, inside ai.coordValidation.
+            For each new event that happened at a known place (a city, base, site or
+            district, never a whole country), inside ai.coordValidation: one map-points
+            entry with `id` equal to the event's id (the map links it to the event page),
+            `date` the day it happened, `label` the place, `sub` one line on what
+            happened and `tier` the event's best source tier. The map shows a window of
+            recent days, so a point dated months ago does not stand for today's event.
+            For each new strike or retaliation event, also a map-lines entry (from/to
+            coords, cat, weaponType, launched, intercepted, confidence, time HH:MM,
+            platform, status).
             `cat` on every map point and line is the id of one of map.categories in
             trackers/${{ matrix.slug }}/tracker.json. Never invent one: an undeclared id
             is drawn grey under "Other".

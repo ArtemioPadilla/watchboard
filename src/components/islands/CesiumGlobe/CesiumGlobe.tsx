@@ -73,6 +73,7 @@ import { useFrontline, useGdacs, useStaticGeoLayer, DEEPSTATE_ENABLED } from './
 import { useCountryBorders } from './useCountryBorders';
 import { staticLayerMeta } from '../../../lib/geo-layer-schema';
 import { IslandErrorFallback } from '../shared/IslandErrorFallback';
+import { clipLabel, SELECTED_LABEL_MAX_CHARS } from '../../../lib/map-declutter';
 import { t, tf } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 import {
@@ -735,10 +736,12 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
 
   // ── The selection drawn on the globe: ring + name, or a glow over the arc ──
   const haloAnchor = useMemo(() => (selection && selection.kind !== 'line' ? selectionAnchor(selection, points, lines) : null), [selection, points, lines]);
-  const haloLabel = selection?.kind === 'point' ? points.find(p => p.id === selection.id)?.label
+  const haloName = selection?.kind === 'point' ? points.find(p => p.id === selection.id)?.label
     : selection?.kind === 'stack' ? tf('selection.stackCount', locale, { n: selection.ids.length })
     : selection?.kind === 'line' ? lines.find(l => l.id === selection.id)?.label
     : genericSel?.name;
+  // The card holds the whole name; the tag on the globe stays short.
+  const haloLabel = haloName ? clipLabel(haloName, SELECTED_LABEL_MAX_CHARS) : undefined;
   useSelectionHalo(cesiumViewer, {
     at: haloAnchor ?? (genericSel && !genericSel.entity ? genericSel.position : null),
     follow: genericSel?.entity ?? null,

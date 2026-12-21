@@ -2118,7 +2118,9 @@ body::before {
   top: 10px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 800;
+  /* Above the filter column (z 1000), which reaches the middle of a narrow
+     map: the chip is small and goes once used. */
+  z-index: 1001;
   min-height: 28px;
   padding: 4px 12px;
   border-radius: 14px;
@@ -2151,15 +2153,22 @@ body::before {
   pointer-events: none;
 }
 
+/* Filters, then the layers button or panel, in one column that ends above
+   the time bar: the layers control used to sit at a fixed 220 px and covered
+   the seventh filter of a tracker that declares seven categories. */
 .map-controls-overlay {
   position: absolute;
   top: 12px;
   left: 12px;
+  bottom: calc(var(--map-bar-h, 160px) + 12px);
   z-index: 1000;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  pointer-events: none;
 }
+
+.map-controls-overlay > * { pointer-events: auto; }
 
 /* One group per category family (map-style.ts groupByFamily): the gap
    between groups is the legend's grouping on the 2D map. */
@@ -3156,10 +3165,8 @@ body::before {
 
 /* ─── MAP LAYER TOGGLES ─── */
 .map-layers-toggle {
-  position: absolute;
-  top: 220px;
-  left: 10px;
-  z-index: 1001;
+  flex-shrink: 0;
+  align-self: flex-start;
   background: rgba(18, 20, 26, 0.92);
   backdrop-filter: blur(8px);
   border: 1px solid var(--border);
@@ -3205,10 +3212,7 @@ body::before {
 }
 
 .map-layers-panel {
-  position: absolute;
-  top: 220px;
-  left: 10px;
-  z-index: 1001;
+  align-self: flex-start;
   background: rgba(18, 20, 26, 0.95);
   backdrop-filter: blur(8px);
   border: 1px solid var(--border);
@@ -3218,9 +3222,10 @@ body::before {
   max-width: calc(100% - 20px);
   display: flex;
   flex-direction: column;
-  /* Clear of the timeline overlay at the bottom of the map. */
-  max-height: calc(100% - 400px);
-  min-height: 200px;
+  /* Shrinks to the room left in the column, which ends above the time bar;
+     its list scrolls. */
+  flex: 0 1 auto;
+  min-height: 96px;
   animation: mapPanelSlideIn 0.2s ease;
 }
 
@@ -3486,17 +3491,11 @@ body::before {
 
   /* Layer panel: compact mode on mobile */
   .map-layers-toggle {
-    top: 180px;
     padding: 4px 8px;
   }
 
   .map-layers-toggle-text {
     display: none;
-  }
-
-  .map-layers-panel {
-    top: 180px;
-    max-height: calc(100% - 190px);
   }
 }
 

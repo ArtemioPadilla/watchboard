@@ -10,6 +10,8 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import { loadAllTrackers } from '../../../../lib/tracker-registry';
 import { loadTrackerData, servesLocaleData } from '../../../../lib/data';
 import { buildTrackerDataPayload } from '../../../../lib/tracker-data-payload';
+import { eventPlacesFor } from '../../../../lib/event-places-build';
+import type { TrackerConfig } from '../../../../lib/tracker-config';
 import type { Locale } from '../../../../i18n/translations';
 
 const LOCALES: Locale[] = ['es', 'fr', 'pt'];
@@ -27,8 +29,10 @@ export const getStaticPaths: GetStaticPaths = () => {
 };
 
 export const GET: APIRoute = ({ props }) => {
-  const { config, locale } = props as { config: { slug: string; eraLabel?: string }; locale: Locale };
-  const payload = buildTrackerDataPayload(loadTrackerData(config.slug, config.eraLabel, locale), { englishFallback: true });
+  const { config, locale } = props as { config: TrackerConfig; locale: Locale };
+  // Places come from the English titles in every locale, so the four maps agree.
+  const eventPlaces = eventPlacesFor(config, loadTrackerData(config.slug, config.eraLabel));
+  const payload = buildTrackerDataPayload(loadTrackerData(config.slug, config.eraLabel, locale), { englishFallback: true, eventPlaces });
 
   return new Response(JSON.stringify(payload), {
     headers: { 'Content-Type': 'application/json' },

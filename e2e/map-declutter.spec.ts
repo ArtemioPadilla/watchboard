@@ -55,7 +55,7 @@ test.describe('2D map declutter', () => {
   });
 
   test('the globe of a tracker with nothing mapped says so too', async ({ page }) => {
-    await page.goto('./bts/globe/');
+    await page.goto('./sara-duterte-impeachment/globe/');
     await expect(page.locator('[data-testid="globe-empty"]')).toHaveText('No places are mapped for this tracker yet.', { timeout: 60_000 });
   });
 

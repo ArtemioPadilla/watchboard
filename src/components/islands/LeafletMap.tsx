@@ -21,7 +21,7 @@ import type { FlatEvent } from '../../lib/timeline-utils';
 import { t, tf } from '../../i18n/translations';
 import type { Locale } from '../../i18n/translations';
 import {
-  boundsOf, clusterByPixels, estimateLabelWidth, labelPriority, markerBox, placeLabels, shortLabel, worldPx,
+  boundsOf, clipLabel, clusterByPixels, estimateLabelWidth, labelPriority, markerBox, placeLabels, SELECTED_LABEL_MAX_CHARS, shortLabel, worldPx,
   type LabelCandidate, type Obstacle, type PixelCluster,
 } from '../../lib/map-declutter';
 import { useLocale } from '../../i18n/useLocale';
@@ -588,7 +588,7 @@ export default function LeafletMap({
       cands.push({ id: pt.id, x: w.x, y: w.y, w: estimateLabelWidth(text), h: LABEL_HEIGHT_PX, priority: labelPriority(pt, newest), offset });
     };
     if (ringPoint) {
-      add(ringPoint, 14, selectionLabel ?? ringPoint.label);
+      add(ringPoint, 14, clipLabel(selectionLabel ?? ringPoint.label, SELECTED_LABEL_MAX_CHARS));
       always.add(ringPoint.id);
     }
     // Only what is inside the time window is named.
@@ -979,7 +979,7 @@ export default function LeafletMap({
             >
               {/* The selected point's own label is not drawn (labelled skips it): this is its name. */}
               <Tooltip pane="tooltipPane" permanent direction="top" offset={[0, -14]} className="dark-tooltip sel-tooltip">
-                {selectionLabel ?? ringPoint.label}
+                {clipLabel(selectionLabel ?? ringPoint.label, SELECTED_LABEL_MAX_CHARS)}
               </Tooltip>
             </CircleMarker>
           )}
@@ -992,7 +992,7 @@ export default function LeafletMap({
               pathOptions={{ color: '#ffffff', weight: 2, fillColor: lineColor(selectedLine.cat, categories), fillOpacity: 1 }}
             >
               <Tooltip pane="tooltipPane" permanent direction="top" offset={[0, -8]} className="dark-tooltip sel-tooltip">
-                {selectedLine.label}
+                {clipLabel(selectedLine.label, SELECTED_LABEL_MAX_CHARS)}
               </Tooltip>
             </CircleMarker>
           )}

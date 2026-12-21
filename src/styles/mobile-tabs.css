@@ -343,7 +343,8 @@
 
 .mtab-map-container .section-header { display: none; }
 .mtab-map-container .map-controls-overlay { display: none; }
-.mtab-map-container.mtab-legend-active .map-controls-overlay { display: flex; z-index: 499; }
+/* Opened by the Layers button at the top-left, so it starts below that button. */
+.mtab-map-container.mtab-legend-active .map-controls-overlay { display: flex; z-index: 499; top: 50px; }
 .mtab-map-container .leaflet-control-zoom { display: none; }
 
 /* Default: hide non-essential timeline controls */
