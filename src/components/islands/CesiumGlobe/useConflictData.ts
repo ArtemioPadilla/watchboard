@@ -31,7 +31,7 @@ import { getIconDataUri, iconTypeForCategory } from './cesium-icons';
 import type { IconType } from './cesium-icons';
 import { buildCategoryIndex, type MapCategoryDef } from '../../../lib/map-style';
 import { profileFeatures, type ProfileFeatures } from '../../../lib/map-profile';
-import { lineTimeFactor, pointTimeFactor, type TimeWindow } from '../../../lib/time-window';
+import { lineTimeFactor, newestInWindow, pointTimeFactor, type TimeWindow } from '../../../lib/time-window';
 import { labelPriority, shortLabel } from '../../../lib/map-declutter';
 import { setGlobeLabels, type GlobeLabelSpec } from './globe-labels';
 
@@ -78,6 +78,8 @@ export interface ConflictSelectionOptions {
   features?: ProfileFeatures;
   /** The timeline's window (plan F4): what came before it is faint and unnamed. */
   timeWindow?: TimeWindow;
+  /** Items inside the window recede with age (a live tracker, or a replay; plan F4b). */
+  aging?: boolean;
 }
 
 /**
@@ -139,6 +141,7 @@ export function useConflictData(
   const features = selection.features ?? profileFeatures('neutral');
   const winStart = selection.timeWindow?.start;
   const winEnd = selection.timeWindow?.end;
+  const aging = !!selection.aging;
 
   // ── Points ──
   useEffect(() => {
@@ -417,7 +420,7 @@ export function useConflictData(
       const family = lineIndex.resolve(line.cat).family;
       const positions = linePositions(line, features.styledLines, offset);
       // A line from before the window is a faint ghost (time-window.ts).
-      const age = winStart && winEnd ? lineTimeFactor(line.date, { start: winStart, end: winEnd }) : 1;
+      const age = winStart && winEnd ? lineTimeFactor(line.date, { start: winStart, end: winEnd }, aging) : 1;
       const base = lineToCesiumColor(line.cat, categories);
 
       const entity = viewer.entities.add({
@@ -440,7 +443,7 @@ export function useConflictData(
       }
       arcEntitiesRef.current = [];
     };
-  }, [viewer, lines, categories, features, winStart, winEnd]);
+  }, [viewer, lines, categories, features, winStart, winEnd, aging]);
 
   // ── Selection: dim the other points (the halo names the selection, and
   // useLabelDeclutter hides the labels while it is up) ──
@@ -455,15 +458,39 @@ export function useConflictData(
     const named = new Map<Entity, GlobeLabelSpec>();
     for (const [entity, pt] of pointMapRef.current) {
       const selected = !!selectedPointIds?.has(pt.id);
-      const age = win ? pointTimeFactor(pt.date, win, pt.base) : 1;
+      const inWindow = !win || pointTimeFactor(pt.date, win, pt.base) === 1;
+      const age = win ? pointTimeFactor(pt.date, win, pt.base, aging) : 1;
       const alpha = selected ? 1 : (active ? DIMMED_ALPHA : 1) * age;
       if (entity.billboard) entity.billboard.color = Color.WHITE.withAlpha(alpha) as any;
-      if (entity.ellipse) entity.ellipse.show = ((!active || selected) && age === 1) as any;
+      if (entity.ellipse) entity.ellipse.show = ((!active || selected) && inWindow) as any;
       const label = pointLabelsRef.current.get(entity);
-      if (label && age === 1) named.set(entity, label);
+      if (label && inWindow) named.set(entity, label);
     }
     setGlobeLabels(viewer, 'points', named);
     viewer.scene.requestRender();
-  }, [viewer, points, categories, selectedPointIds, active, winStart, winEnd]);
+  }, [viewer, points, categories, selectedPointIds, active, winStart, winEnd, aging]);
+
+  // ── The newest of the window: a thin static ring while time moves (a live
+  // tracker or a replay; plan F4b), none while something is selected. Tagged
+  // `halo`, so a click passes through it. ──
+  useEffect(() => {
+    if (!viewer || viewer.isDestroyed() || active || !aging || !winStart || !winEnd) return;
+    const rings = newestInWindow(points, { start: winStart, end: winEnd }).map(pt => viewer.entities.add({
+      position: Cartesian3.fromDegrees(pt.lon, pt.lat, 0),
+      properties: { halo: true, newest: pt.id },
+      point: {
+        pixelSize: 26,
+        color: Color.TRANSPARENT,
+        outlineColor: Color.WHITE.withAlpha(0.8),
+        outlineWidth: 1.5,
+      },
+    }));
+    viewer.scene.requestRender();
+    return () => {
+      if (viewer.isDestroyed()) return;
+      for (const e of rings) viewer.entities.remove(e);
+      viewer.scene.requestRender();
+    };
+  }, [viewer, points, active, aging, winStart, winEnd]);
 
 }

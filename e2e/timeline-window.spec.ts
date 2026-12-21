@@ -78,6 +78,9 @@ test.describe('Timeline window (desktop)', () => {
     // From the first item (Calderón took office in Dec 2006; the oldest point is earlier).
     await expect(bar.getByTestId('timeline-window-label')).toContainText('2006');
 
+    // A finished story shown whole has no "newest": no ring (plan F4b).
+    await expect(page.locator('.leaflet-container:visible path.map-newest-ring')).toHaveCount(0);
+
     // Play replays everything from the first bar, building up, and loops.
     const label = bar.getByTestId('timeline-window-label');
     const before = await label.textContent();
@@ -86,6 +89,33 @@ test.describe('Timeline window (desktop)', () => {
     await expect(label).not.toHaveText(before ?? '', { timeout: 5_000 });
     await bar.locator('.utl-play').click();
     await expect(bar.locator('.utl-play')).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('the newest of a live window wears a ring; a window the map has nothing in says so', async ({ page }) => {
+    await page.goto('./iran-conflict/');
+    const bar = await mapBar(page);
+    await expect(bar.locator('.utl-preset')).toHaveCount(3);
+    const map = page.locator('.leaflet-container:visible').first();
+    const rings = map.locator('path.map-newest-ring');
+    // The map's points can lag the events (on 2026-12-21 the newest was from
+    // Nov 26): the bar says so and moves the window to the map's latest day.
+    const stale = bar.getByTestId('timeline-stale');
+    if (await stale.isVisible()) {
+      await expect(rings).toHaveCount(0);
+      await stale.getByRole('button').click();
+      await expect(stale).toHaveCount(0);
+      await page.waitForFunction(() => new URLSearchParams(location.search).has('date'));
+    }
+    await expect.poll(() => rings.count(), { timeout: 30_000 }).toBeGreaterThan(0);
+    expect(await rings.count()).toBeLessThanOrEqual(3);
+
+    const marker = map.locator('.leaflet-interactive[tabindex="0"]');
+    await marker.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.sel-card:visible')).toBeVisible();
+    await expect(rings).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect.poll(() => rings.count()).toBeGreaterThan(0);
   });
 
   test('the globe uses the same window and offers no "day only" toggle', async ({ page }) => {

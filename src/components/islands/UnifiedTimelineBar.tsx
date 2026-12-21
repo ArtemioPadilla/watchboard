@@ -65,6 +65,10 @@ interface BaseProps {
   categories?: readonly MapCategoryDef[];
   /** Date of the selected item, marked on the bars. */
   markDate?: string;
+  /** Set when the window holds nothing the view draws: its newest day (latestBeforeWindow). */
+  latestOnMap?: string | null;
+  /** Moves the window to end on `latestOnMap`. */
+  onShowLatest?: () => void;
   missionTrajectory?: MissionTrajectory | null;
   telemetryRef?: React.MutableRefObject<any>;
   showMissionHeader?: boolean;
@@ -106,6 +110,8 @@ export default function UnifiedTimelineBar(props: Props) {
     speeds,
     categories,
     markDate,
+    latestOnMap,
+    onShowLatest,
     context,
   } = props;
 
@@ -461,6 +467,21 @@ export default function UnifiedTimelineBar(props: Props) {
             />
           </div>
           <span className="utl-intraday-label">24:00</span>
+        </div>
+      )}
+
+      {/* ── The map lags its events: say so, and offer its latest day (plan F4b) ── */}
+      {latestOnMap && onShowLatest && !isPlaying && (
+        <div className="utl-stale" role="status" data-testid="timeline-stale">
+          <span>{tf('timeline.nothingNewOnMap', locale, { date: formatDate(latestOnMap, locale) })}</span>
+          <button
+            type="button"
+            className="utl-stale-show"
+            onClick={onShowLatest}
+            aria-label={tf('timeline.showLatestLabel', locale, { date: formatDate(latestOnMap, locale) })}
+          >
+            {t('timeline.showLatest', locale)}
+          </button>
         </div>
       )}
 

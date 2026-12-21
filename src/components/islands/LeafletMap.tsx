@@ -26,7 +26,7 @@ import {
 } from '../../lib/map-declutter';
 import { useLocale } from '../../i18n/useLocale';
 import { isMotionStill } from '../../lib/motion';
-import { lineTimeFactor, pointTimeFactor, type TimeWindow } from '../../lib/time-window';
+import { lineTimeFactor, newestInWindow, pointTimeFactor, type TimeWindow } from '../../lib/time-window';
 
 // ────────────────────────────────────────────
 //  Types
@@ -44,6 +44,8 @@ interface Props {
   currentDate?: string;
   /** The timeline's window (plan F4): what came before it is drawn faint. */
   timeWindow?: TimeWindow;
+  /** Items inside the window recede with age (a live tracker, or a replay; plan F4b). */
+  aging?: boolean;
   isPlaying?: boolean;
   events?: FlatEvent[];
   showFactCards?: boolean;
@@ -506,7 +508,7 @@ function ViewReporter({ onViewChange }: { onViewChange?: (lat: number, lon: numb
 
 export default function LeafletMap({
   points, lines, categories, onSelectPoint, onSelectLine, overlays,
-  flights, terminatorPolygon, currentDate, timeWindow, isPlaying,
+  flights, terminatorPolygon, currentDate, timeWindow, aging = false, isPlaying,
   events, showFactCards, mapCenter, mapBounds, initialView, onViewChange, onGroundClick, geoLayers,
   onBackgroundClick, selectedPointIds, selectedLineId, selectionLabel, focus,
   features = profileFeatures('neutral'), onSelectStack,
@@ -529,9 +531,18 @@ export default function LeafletMap({
   const dim = (selected: boolean) => (hasSelection && !selected ? DIMMED : 1);
   // Time (plan F4): a point from before the window is faint, not gone; a
   // base never fades. The selection is always drawn in full.
-  const timeOf = (pt: MapPoint) => (timeWindow ? pointTimeFactor(pt.date, timeWindow, pt.base) : 1);
+  const timeOf = (pt: MapPoint) => (timeWindow ? pointTimeFactor(pt.date, timeWindow, pt.base, aging) : 1);
   const fade = (pt: MapPoint, selected: boolean) => (selected ? 1 : dim(false) * timeOf(pt));
-  const inWindow = (pt: MapPoint) => timeOf(pt) === 1;
+  const inWindow = (pt: MapPoint) => !timeWindow || pointTimeFactor(pt.date, timeWindow, pt.base) === 1;
+  // The newest of the window wears a ring while time moves (a live tracker or
+  // a replay; plan F4b), and stays out of groups. A finished story shown
+  // whole has no "newest".
+  const freshest = useMemo(
+    () => (timeWindow && aging ? newestInWindow(points, timeWindow) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [points, timeWindow?.start, timeWindow?.end, aging],
+  );
+  const freshIds = useMemo(() => new Set(freshest.map(p => p.id)), [freshest]);
   const ringPoint = selectedPointIds && selectedPointIds.size > 0 ? points.find(p => selectedPointIds.has(p.id)) : undefined;
   const selectedLine = selectedLineId ? lines.find(l => l.id === selectedLineId) : undefined;
   const selectedLineMid = useMemo(() => {
@@ -552,13 +563,14 @@ export default function LeafletMap({
   const clusters = useMemo((): PixelCluster<MapPoint>[] => {
     const single = (p: MapPoint): PixelCluster<MapPoint> => ({ id: p.id, lat: p.lat, lon: p.lon, members: [p] });
     if (zoom === null) return regularPoints.map(single);
-    const free = regularPoints.filter(p => !selectedPointIds?.has(p.id));
-    const pinned = regularPoints.filter(p => selectedPointIds?.has(p.id));
+    const isPinned = (p: MapPoint) => !!selectedPointIds?.has(p.id) || freshIds.has(p.id);
+    const free = regularPoints.filter(p => !isPinned(p));
+    const pinned = regularPoints.filter(isPinned);
     return [
       ...clusterByPixels(free, zoom, CLUSTER_RADIUS_PX, p => labelPriority(p, newest)),
       ...pinned.map(single),
     ];
-  }, [regularPoints, zoom, selectedPointIds, newest]);
+  }, [regularPoints, zoom, selectedPointIds, freshIds, newest]);
   // Permanent labels never overlap: the highest priority is placed first and
   // one that would collide stays a hover tooltip. The selection's name is
   // placed first, whatever its rank.
@@ -781,7 +793,7 @@ export default function LeafletMap({
             pathOptions={{
               color,
               weight: resolveLineWeight(line, family) + (isSel ? 2 : 0),
-              opacity: isSel ? 1 : resolveLineOpacity(line) * (hasSelection ? DIMMED / 2 : 1) * (timeWindow ? lineTimeFactor(line.date, timeWindow) : 1),
+              opacity: isSel ? 1 : resolveLineOpacity(line) * (hasSelection ? DIMMED / 2 : 1) * (timeWindow ? lineTimeFactor(line.date, timeWindow, aging) : 1),
               dashArray: lineDashFor(family, features.styledLines, line.status),
             }}
             eventHandlers={onSelectLine ? { click: () => onSelectLine(line), add: nameMarker(line.label) } : undefined}
@@ -920,6 +932,19 @@ export default function LeafletMap({
             </CircleMarker>
           );
         })}
+
+      {/* ── The newest of the window: a thin static ring (plan F4b), none
+          while something is selected. ── */}
+      {!hasSelection && freshest.map(pt => (
+        <CircleMarker
+          key={`fresh-${pt.id}`}
+          center={[pt.lat, pt.lon]}
+          radius={markerRadius(pt.cat, pt.tier) + 5}
+          interactive={false}
+          className="map-newest-ring"
+          pathOptions={{ color: '#ffffff', weight: 1.5, fill: false, opacity: 0.8 }}
+        />
+      ))}
 
       {/* ── Selection ring + name (above the markers, never clickable). The
           name goes to the tooltip pane itself, or the Pane context would

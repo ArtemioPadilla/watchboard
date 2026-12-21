@@ -25,7 +25,7 @@ import CesiumControls from './CesiumControls';
 import UnifiedTimelineBar from '../UnifiedTimelineBar';
 import { SPEEDS_3D } from '../../../lib/timeline-bar-utils';
 import {
-  timelineRange, isLiveTracker, defaultWindow, windowFromParams, windowEndingOn, timeViewParams, lineTimeFactor,
+  timelineRange, isLiveTracker, defaultWindow, windowFromParams, windowEndingOn, timeViewParams, lineTimeFactor, latestBeforeWindow,
   WINDOW_SPEEDS, type TimeWindow,
 } from '../../../lib/time-window';
 import { useWindowPlayback } from '../shared/useWindowPlayback';
@@ -446,6 +446,16 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     setTimeWindow(win);
   }, []);
 
+  // The map lags its events (plan F4b): a window with nothing the globe
+  // draws says so in the bar and offers the latest day it has.
+  const latestOnMap = useMemo(
+    () => latestBeforeWindow([...points.filter(p => !p.base).map(p => p.date), ...lines.map(l => l.date)], timeWindow),
+    [points, lines, timeWindow],
+  );
+  const showLatest = useCallback(() => {
+    if (latestOnMap) changeWindow(windowEndingOn(timeWindow, latestOnMap, dateRange));
+  }, [latestOnMap, timeWindow, dateRange, changeWindow]);
+
   /** A date picked elsewhere (an event, a selection): the window ends there. */
   const handleDateChange = useCallback((date: string) => {
     if (date < dateRange.min || date > dateRange.max) return;
@@ -713,6 +723,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     active: !!selection,
     features,
     timeWindow,
+    aging: live || isPlaying,
   });
   // Every label on the globe (points and overlays) placed by priority, never
   // overlapping; none while something is selected, which the halo names.
@@ -1065,6 +1076,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
             simTimeRef={simTimeRef}
             showIntraday={live || isMission}
             markDate={markDate}
+            latestOnMap={isMission ? null : latestOnMap}
+            onShowLatest={showLatest}
             stats={stats}
             clocks={clocks}
             showMissionHeader={layout.missionTimelineHeader}
@@ -1197,6 +1210,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
               simTimeRef={simTimeRef}
               showIntraday={live || isMission}
               markDate={markDate}
+              latestOnMap={isMission ? null : latestOnMap}
+              onShowLatest={showLatest}
               stats={stats}
               clocks={clocks}
               showMissionHeader={layout.missionTimelineHeader}

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   addDays, binDaysFor, clampWindow, daysBetween, defaultWindow, eventHistogram, isLiveTracker,
   lineTimeFactor, matchPreset, pointTimeFactor, presetWindow, stepWindow, timeState, timelineRange, timeViewParams, windowEndingOn, windowFromParams,
-  BEFORE_WINDOW_LINE, BEFORE_WINDOW_POINT,
+  BEFORE_WINDOW_LINE, BEFORE_WINDOW_POINT, AGED_LINE, AGED_POINT, ageFactor, newestInWindow, latestBeforeWindow,
 } from './time-window';
 
 const TODAY = '2026-12-20';
@@ -186,5 +186,45 @@ describe('windowEndingOn', () => {
   it('keeps the length, or the first day of an "all" window', () => {
     expect(windowEndingOn({ start: '2026-06-01', end: '2026-06-07' }, '2026-03-10', range)).toEqual({ start: '2026-03-04', end: '2026-03-10' });
     expect(windowEndingOn({ start: '2026-01-01', end: '2026-06-07' }, '2026-03-10', range)).toEqual({ start: '2026-01-01', end: '2026-03-10' });
+  });
+});
+
+describe('age inside the window (F4b)', () => {
+  const win = { start: '2026-11-01', end: '2026-12-20' };
+  it('fades from the last day to a floor, and only with aging on', () => {
+    expect(ageFactor('2026-12-20', win, AGED_POINT)).toBe(1);
+    expect(ageFactor('2026-12-13', win, AGED_POINT)).toBeCloseTo(AGED_POINT + (1 - AGED_POINT) * 0.5);
+    expect(ageFactor('2026-11-02', win, AGED_LINE)).toBe(AGED_LINE);
+    expect(pointTimeFactor('2026-11-02', win, false, true)).toBe(AGED_POINT);
+    expect(pointTimeFactor('2026-11-02', win)).toBe(1);
+    expect(pointTimeFactor('2026-11-02', win, true, true)).toBe(1); // a base never fades
+    expect(lineTimeFactor('2026-12-20', win, true)).toBe(1);
+    expect(lineTimeFactor('2026-12-06', win, true)).toBe(AGED_LINE); // AGE_SPAN_DAYS before the end
+    // Before the window, the ghost factors are unchanged.
+    expect(pointTimeFactor('2026-10-30', win, false, true)).toBe(BEFORE_WINDOW_POINT);
+  });
+
+  it('rings the newest day, best tier first, at most three, never a base', () => {
+    const items = [
+      { id: 'a', date: '2026-12-18', tier: 2 },
+      { id: 'b', date: '2026-12-19', tier: 3 },
+      { id: 'c', date: '2026-12-19', tier: 1 },
+      { id: 'd', date: '2026-12-19', tier: 2 },
+      { id: 'e', date: '2026-12-19', tier: 4 },
+      { id: 'f', date: '2026-12-20', base: true },
+      { id: 'g', date: '2026-12-21', tier: 1 }, // after the window
+    ];
+    expect(newestInWindow(items, win).map(i => i.id)).toEqual(['c', 'd', 'b']);
+    expect(newestInWindow(items, { start: '2026-01-01', end: '2026-01-02' })).toEqual([]);
+  });
+
+  it('names the map\'s latest day only when the window holds nothing it draws', () => {
+    const week = { start: '2026-12-15', end: '2026-12-21' };
+    // iran-conflict on 2026-12-21: events every day, newest map point Nov 26.
+    expect(latestBeforeWindow(['2026-09-19', '2026-11-26', undefined, '2026-10-11'], week)).toBe('2026-11-26');
+    expect(latestBeforeWindow(['2026-11-26', '2026-12-16T08:00:00Z'], week)).toBeNull();
+    // Only later items (a window moved back in time): nothing to offer.
+    expect(latestBeforeWindow(['2026-12-25'], { start: '2026-12-01', end: '2026-12-07' })).toBeNull();
+    expect(latestBeforeWindow([], week)).toBeNull();
   });
 });

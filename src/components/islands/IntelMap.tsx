@@ -12,7 +12,7 @@ import {
 } from '../../lib/map-selection';
 import SelectionCard from './shared/SelectionCard';
 import {
-  timelineRange, isLiveTracker, defaultWindow, windowFromParams, windowEndingOn, timeViewParams, lineTimeFactor,
+  timelineRange, isLiveTracker, defaultWindow, windowFromParams, windowEndingOn, timeViewParams, lineTimeFactor, latestBeforeWindow,
   WINDOW_SPEEDS, type TimeWindow,
 } from '../../lib/time-window';
 import { useWindowPlayback } from './shared/useWindowPlayback';
@@ -277,6 +277,16 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     setTimeWindow(win);
   }, []);
 
+  // The map lags its events (plan F4b): a window with nothing it draws says
+  // so in the bar and offers the map's latest day.
+  const latestOnMap = useMemo(
+    () => latestBeforeWindow([...points.filter(p => !p.base).map(p => p.date), ...lines.map(l => l.date)], timeWindow),
+    [points, lines, timeWindow],
+  );
+  const showLatest = useCallback(() => {
+    if (latestOnMap) changeWindow(windowEndingOn(timeWindow, latestOnMap, dateRange));
+  }, [latestOnMap, timeWindow, dateRange, changeWindow]);
+
   /** LIVE: the same window, ending today. */
   const goLive = useCallback(() => {
     setIsPlaying(false);
@@ -429,6 +439,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
           terminatorPolygon={layers.terminator ? terminatorPolygon : undefined}
           currentDate={currentDate}
           timeWindow={timeWindow}
+          aging={live || isPlaying}
           isPlaying={isPlaying}
           events={events}
           showFactCards={layers.factCards}
@@ -538,6 +549,8 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
           live={live}
           onGoLive={goLive}
           markDate={markDate}
+          latestOnMap={latestOnMap}
+          onShowLatest={showLatest}
           stats={{ locations: filteredPoints.length, vectors: filteredLines.length }}
         />
       </div>
