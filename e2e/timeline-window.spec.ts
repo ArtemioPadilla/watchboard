@@ -91,6 +91,28 @@ test.describe('Timeline window (desktop)', () => {
     await expect(bar.locator('.utl-play')).toHaveAttribute('aria-pressed', 'false');
   });
 
+  test('a finished story with a long epilogue shows its period, and what came after on its own', async ({ page }) => {
+    // world-war-1 ends on 1918-11-11 but files commemorations up to 2026:
+    // one range drew the war as a sliver at the left of 112 years.
+    await page.goto('./world-war-1/');
+    const bar = await mapBar(page);
+    const spans = bar.getByTestId('timeline-spans');
+    await expect(spans.locator('[data-span="period"]')).toHaveText('1914\u20131918');
+    await expect(spans.locator('[data-span="period"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(bar.getByTestId('timeline-window-label')).toHaveText(/1914 .* 1918/);
+    await expect(bar.locator('.utl-preset')).toHaveCount(3);
+
+    await spans.locator('[data-span="after"]').click();
+    await expect(spans.locator('[data-span="after"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(bar.getByTestId('timeline-window-label')).toContainText('2026');
+    await expect.poll(() => search(page).get('date')?.slice(0, 4)).toBe('2026');
+
+    // A link to a day after the period opens on that span.
+    await page.goto(`./world-war-1/?date=${search(page).get('date')}`);
+    const again = await mapBar(page);
+    await expect(again.getByTestId('timeline-spans').locator('[data-span="after"]')).toHaveAttribute('aria-pressed', 'true');
+  });
+
   test('the newest of a live window wears a ring; a window the map has nothing in says so', async ({ page }) => {
     await page.goto('./iran-conflict/');
     const bar = await mapBar(page);

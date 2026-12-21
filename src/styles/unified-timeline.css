@@ -208,7 +208,8 @@
   margin-bottom: 4px;
 }
 
-.utl-preset {
+.utl-preset,
+.utl-span {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 3px;
@@ -221,20 +222,32 @@
   transition: background 0.15s, color 0.15s;
 }
 
-.utl-preset:hover {
+.utl-preset:hover,
+.utl-span:hover {
   background: rgba(255, 255, 255, 0.1);
   color: #e8e9ed;
 }
 
-.utl-preset.active {
+.utl-preset.active,
+.utl-span.active {
   background: rgba(52, 152, 219, 0.2);
   color: #5dade2;
   border-color: rgba(52, 152, 219, 0.45);
 }
 
-.utl-preset:focus-visible {
+.utl-preset:focus-visible,
+.utl-span:focus-visible {
   outline: 2px solid var(--accent-blue, #3498db);
   outline-offset: 1px;
+}
+
+/* Period | Afterwards (time-window.ts timelineSpans): a group of its own. */
+.utl-spans {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 6px;
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 /* ── Histogram + window handles (audit F4) ── */
@@ -601,6 +614,7 @@
      compact bar: there the spacing exception holds. */
   .utl-btn,
   .utl-preset,
+  .utl-span,
   .utl-live,
   .utl-speed-btn {
     min-height: 24px;

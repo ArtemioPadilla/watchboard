@@ -95,6 +95,66 @@ export function timelineRange({ dates, today, live, endDate }: RangeInput): Date
   return { min: min ? minDay(min, max) : max, max };
 }
 
+/**
+ * A finished story's time bar in two parts. Historical trackers keep filing
+ * what came after (anniversaries, trials, DNA identifications): on
+ * 2026-12-21 world-war-1 had 20 of its 156 dated items after 1918 and
+ * september-11 26 of 43 after 2001, so one range from the first item to the
+ * newest drew the war as a sliver at the left of 112 years of bars. When
+ * that epilogue lasts more than AFTER_SPAN_MIN_DAYS and more than
+ * AFTER_SPAN_MIN_SHARE of the period, the bar shows the period (start to
+ * `endDate`) and offers "Afterwards" as a span of its own; otherwise one
+ * range, as before.
+ */
+export type SpanId = 'period' | 'after';
+export interface TimelineSpans { period: DateRange; after?: DateRange }
+export const AFTER_SPAN_MIN_DAYS = 365;
+export const AFTER_SPAN_MIN_SHARE = 0.5;
+
+export function timelineSpans(input: RangeInput): TimelineSpans {
+  const dates = [...input.dates];
+  const whole = timelineRange({ ...input, dates });
+  const { endDate, live, today } = input;
+  if (live || !endDate || !isIsoDay(endDate) || endDate > today) return { period: whole };
+  let anyBefore = false;
+  let firstAfter: string | undefined;
+  let newestAfter: string | undefined;
+  for (const raw of dates) {
+    const d = raw?.slice(0, 10);
+    if (!d || !isIsoDay(d) || d > today) continue;
+    if (d <= endDate) anyBefore = true;
+    else {
+      if (!firstAfter || d < firstAfter) firstAfter = d;
+      if (!newestAfter || d > newestAfter) newestAfter = d;
+    }
+  }
+  if (!anyBefore || !firstAfter || !newestAfter) return { period: whole };
+  const tail = daysBetween(endDate, newestAfter);
+  if (tail <= AFTER_SPAN_MIN_DAYS || tail <= daysBetween(whole.min, endDate) * AFTER_SPAN_MIN_SHARE) return { period: whole };
+  return { period: { min: whole.min, max: endDate }, after: { min: firstAfter, max: newestAfter } };
+}
+
+/** The span a day belongs to. */
+export function spanOf(spans: TimelineSpans, day: string): SpanId {
+  return spans.after && day.slice(0, 10) > spans.period.max ? 'after' : 'period';
+}
+
+/** A span's range (the period when there is no "after"). */
+export function spanRange(spans: TimelineSpans, id: SpanId): DateRange {
+  return id === 'after' && spans.after ? spans.after : spans.period;
+}
+
+/** The range holding `day`. */
+export function rangeForDay(spans: TimelineSpans, day: string): DateRange {
+  return spanRange(spans, spanOf(spans, day));
+}
+
+/** Is `day` anywhere on the bar (either span)? */
+export function inSpans(spans: TimelineSpans, day: string): boolean {
+  const d = day.slice(0, 10);
+  return d >= spans.period.min && d <= (spans.after ?? spans.period).max;
+}
+
 /** Is the tracker followed day by day (LIVE button, wall clock)? */
 export function isLiveTracker(historical: boolean, endDate: string | undefined, today: string): boolean {
   return !historical && !(endDate && isIsoDay(endDate) && endDate < today);

@@ -25,7 +25,7 @@ import CesiumControls from './CesiumControls';
 import UnifiedTimelineBar from '../UnifiedTimelineBar';
 import { SPEEDS_3D } from '../../../lib/timeline-bar-utils';
 import {
-  timelineRange, isLiveTracker, defaultWindow, windowFromParams, windowEndingOn, timeViewParams, lineTimeFactor, latestBeforeWindow,
+  timelineSpans, rangeForDay, inSpans, isLiveTracker, defaultWindow, windowFromParams, windowEndingOn, timeViewParams, lineTimeFactor, latestBeforeWindow,
   WINDOW_SPEEDS, type TimeWindow,
 } from '../../../lib/time-window';
 import { useWindowPlayback } from '../shared/useWindowPlayback';
@@ -282,19 +282,23 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     () => [...points.filter(p => !p.base).map(p => p.date), ...lines.map(l => l.date), ...events.map(e => e.resolvedDate)],
     [points, lines, events],
   );
-  const dateRange = useMemo(
-    () => timelineRange({ dates: [...points.map(p => p.date), ...lines.map(l => l.date), ...events.map(e => e.resolvedDate)], today: TODAY, live, endDate }),
+  // A finished story with a long epilogue gets two spans (period, afterwards).
+  const spans = useMemo(
+    () => timelineSpans({ dates: [...points.map(p => p.date), ...lines.map(l => l.date), ...events.map(e => e.resolvedDate)], today: TODAY, live, endDate }),
     [points, lines, events, live, endDate],
   );
   // A shared line opens with its day at the end of the window.
   const urlLine = selection?.kind === 'line' ? lines.find(l => l.id === selection.id) : undefined;
   const [timeWindow, setTimeWindow] = useState<TimeWindow>(() => {
-    const opening = defaultWindow(dateRange, live, itemDates);
+    const opening = defaultWindow(spans.period, live, itemDates);
     const { date, from } = urlViewRef.current;
-    if (date || from) return windowFromParams({ date, from }, dateRange, opening);
-    if (urlLine && urlLine.date >= dateRange.min && urlLine.date < opening.end) return windowEndingOn(opening, urlLine.date, dateRange);
+    const linked = date ?? from;
+    if (linked) return windowFromParams({ date, from }, rangeForDay(spans, linked), opening);
+    if (urlLine && inSpans(spans, urlLine.date) && urlLine.date < opening.end) return windowEndingOn(opening, urlLine.date, rangeForDay(spans, urlLine.date));
     return opening;
   });
+  // The range the bar shows: the span the window ends in.
+  const dateRange = useMemo(() => rangeForDay(spans, timeWindow.end), [spans, timeWindow.end]);
   const currentDate = timeWindow.end;
   const currentDateRef = useRef(currentDate);
   currentDateRef.current = currentDate;
@@ -318,8 +322,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
 
   /** The window, moved so it ends on `date` (its length kept). */
   const endWindowOn = useCallback((date: string) => {
-    setTimeWindow(prev => (prev.end === date ? prev : windowEndingOn(prev, date, dateRange)));
-  }, [dateRange]);
+    setTimeWindow(prev => (prev.end === date ? prev : windowEndingOn(prev, date, rangeForDay(spans, date))));
+  }, [spans]);
 
   // Live traffic (flights, ships) only while today is shown and the clock is real.
   const liveNow = live && currentDate >= TODAY && (!isPlaying || (isMission && playbackSpeed <= 1));
@@ -457,17 +461,17 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     [points, lines, timeWindow],
   );
   const showLatest = useCallback(() => {
-    if (latestOnMap) changeWindow(windowEndingOn(timeWindow, latestOnMap, dateRange));
-  }, [latestOnMap, timeWindow, dateRange, changeWindow]);
+    if (latestOnMap) changeWindow(windowEndingOn(timeWindow, latestOnMap, rangeForDay(spans, latestOnMap)));
+  }, [latestOnMap, timeWindow, spans, changeWindow]);
 
   /** A date picked elsewhere (an event, a selection): the window ends there. */
   const handleDateChange = useCallback((date: string) => {
-    if (date < dateRange.min || date > dateRange.max) return;
+    if (!inSpans(spans, date)) return;
     followNowRef.current = true;
     setTimeTouched(true);
     simTimeRef.current = dateToMs(date); // midnight of that day
     endWindowOn(date);
-  }, [dateRange, endWindowOn]);
+  }, [spans, endWindowOn]);
 
   // Intra-day time scrub — sets simTimeRef to exact ms within the day
   const handleTimeChange = useCallback((ms: number) => {
@@ -1077,6 +1081,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
             context="3d"
             categories={categories}
             range={dateRange}
+            spans={spans}
             window={timeWindow}
             onWindowChange={changeWindow}
             isPlaying={isPlaying}
@@ -1211,6 +1216,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
               context="3d"
               categories={categories}
               range={dateRange}
+              spans={spans}
               window={timeWindow}
               onWindowChange={changeWindow}
               isPlaying={isPlaying}
