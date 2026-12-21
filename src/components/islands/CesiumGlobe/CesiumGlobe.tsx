@@ -84,7 +84,7 @@ import {
   type MapProfile,
 } from '../../../lib/map-profile';
 
-interface Props {
+export interface CesiumGlobeProps {
   points: MapPoint[];
   lines: MapLine[];
   kpis: KpiItem[];
@@ -136,7 +136,7 @@ function msToDateStr(ms: number): string {
   return new Date(ms).toISOString().split('T')[0];
 }
 
-export default function CesiumGlobe(props: Props) {
+export default function CesiumGlobe(props: CesiumGlobeProps) {
   return (
     <IslandErrorBoundary
       fallback={
@@ -151,7 +151,7 @@ export default function CesiumGlobe(props: Props) {
   );
 }
 
-function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPresets = {}, categories = [], mapCenter, mapBounds, weatherPoints, trackerSlug, liveLayers = [], staticLayers = [], radioCountryCodes, isHistorical = false, endDate, clocks, missionTrajectory, globeLayout, layoutOverrides, mapProfile }: Props) {
+function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPresets = {}, categories = [], mapCenter, mapBounds, weatherPoints, trackerSlug, liveLayers = [], staticLayers = [], radioCountryCodes, isHistorical = false, endDate, clocks, missionTrajectory, globeLayout, layoutOverrides, mapProfile }: CesiumGlobeProps) {
   const trackerBboxMemo = useMemo(() => trackerBbox(mapBounds ?? null, mapCenter ?? null), [mapBounds, mapCenter]);
   const flightFallback = useMemo(() => (mapCenter ? { lat: mapCenter.lat, lon: mapCenter.lon } : undefined), [mapCenter]);
   const layout = resolveLayout(globeLayout, layoutOverrides);
