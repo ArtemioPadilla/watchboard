@@ -31,6 +31,8 @@ import { getIconDataUri, iconTypeForCategory } from './cesium-icons';
 import type { IconType } from './cesium-icons';
 import { buildCategoryIndex, type MapCategoryDef } from '../../../lib/map-style';
 import { profileFeatures, type ProfileFeatures } from '../../../lib/map-profile';
+import { labelPriority, shortLabel } from '../../../lib/map-declutter';
+import { setGlobeLabels, type GlobeLabelSpec } from './globe-labels';
 
 // ── Point helpers ──
 
@@ -144,6 +146,9 @@ export function useConflictData(
 
     // Create new point entities with billboard icons
     const catIndex = buildCategoryIndex(categories);
+    // Every point gets a label, hidden until useLabelDeclutter places it.
+    const newest = points.reduce((m, p) => (p.date > m ? p.date : m), '');
+    const labels = new Map<Entity, GlobeLabelSpec>();
     for (const pt of points) {
       const resolved = catIndex.resolve(pt.cat);
       const color = catToCesiumColor(pt.cat, categories);
@@ -153,7 +158,8 @@ export function useConflictData(
       const isShip = features.baseGlyph && isNavalVessel(pt);
       const isBase = features.baseGlyph && isAirBase(pt);
       const isAsset = pt.cat === 'asset';
-      const showLabel = isAsset || isFront || pt.tier === 1;
+      const labelText = shortLabel(pt.label);
+      const labelPx = isShip ? 13 : 11;
 
       let markerColor = color;
       if (isShip) markerColor = Color.fromCssColorString('#00ccff');
@@ -195,9 +201,12 @@ export function useConflictData(
           heightReference: isShip ? HeightReference.RELATIVE_TO_GROUND : HeightReference.NONE,
           distanceDisplayCondition: isShip ? new DistanceDisplayCondition(0, 20e6) : undefined,
         },
-        label: showLabel ? {
-          text: pt.label,
-          font: isShip ? "bold 13px 'DM Sans', sans-serif" : "11px 'DM Sans', sans-serif",
+        // 11 px at every distance (the old scaleByDistance took it to 4 px):
+        // which labels show is useLabelDeclutter's job, not the camera's.
+        label: {
+          text: labelText,
+          show: false,
+          font: isShip ? `bold ${labelPx}px 'DM Sans', sans-serif` : `${labelPx}px 'DM Sans', sans-serif`,
           fillColor: isShip ? Color.fromCssColorString('#00eeff') : Color.fromCssColorString('#e8e9ed'),
           outlineColor: Color.fromCssColorString('#0a0b0e'),
           outlineWidth: 2,
@@ -205,10 +214,8 @@ export function useConflictData(
           verticalOrigin: VerticalOrigin.BOTTOM,
           horizontalOrigin: HorizontalOrigin.CENTER,
           pixelOffset: new Cartesian3(0, -(size.height / 2 + 4), 0) as any,
-          scaleByDistance: new NearFarScalar(1e4, 1.0, 5e6, 0.4),
-          distanceDisplayCondition: new DistanceDisplayCondition(0, isShip ? 15e6 : isAsset ? 8e6 : 5e6),
           heightReference: isShip ? HeightReference.RELATIVE_TO_GROUND : HeightReference.NONE,
-        } : undefined,
+        },
         ellipse: (isFront || isShip || isBase) ? {
           semiMajorAxis: isFront ? frontZoneRadius(pt.zoneRadius) : isShip ? navalZoneRadius(pt) : 50_000,
           semiMinorAxis: isFront ? frontZoneRadius(pt.zoneRadius) : isShip ? navalZoneRadius(pt) : 50_000,
@@ -225,7 +232,20 @@ export function useConflictData(
 
       pointEntitiesRef.current.push(entity);
       pointMapRef.current.set(entity, pt);
+      labels.set(entity, {
+        id: pt.id,
+        text: labelText,
+        px: labelPx,
+        priority: labelPriority({
+          tier: pt.tier,
+          date: pt.date,
+          base: pt.base || isAsset || isShip || isBase,
+          showLabel: pt.showLabel || isFront,
+        }, newest),
+        offset: size.height / 2 + 4,
+      });
     }
+    setGlobeLabels(viewer, 'points', labels);
 
     return () => {
       if (!viewer.isDestroyed()) {
@@ -235,6 +255,7 @@ export function useConflictData(
       }
       pointEntitiesRef.current = [];
       pointMapRef.current.clear();
+      if (!viewer.isDestroyed()) setGlobeLabels(viewer, 'points', null);
     };
   }, [viewer, points, categories, features]);
 
@@ -409,7 +430,8 @@ export function useConflictData(
     };
   }, [viewer, lines, categories, features]);
 
-  // ── Selection: dim the other points and hide their labels ──
+  // ── Selection: dim the other points (the halo names the selection, and
+  // useLabelDeclutter hides the labels while it is up) ──
   // Runs after the points effect (same render), so it restyles the entities
   // that effect just created.
   const selectedPointIds = selection.selectedPointIds;
@@ -419,9 +441,9 @@ export function useConflictData(
     for (const [entity, pt] of pointMapRef.current) {
       const on = !active || !!selectedPointIds?.has(pt.id);
       if (entity.billboard) entity.billboard.color = Color.WHITE.withAlpha(on ? 1 : DIMMED_ALPHA) as any;
-      if (entity.label) entity.label.show = on as any;
       if (entity.ellipse) entity.ellipse.show = on as any;
     }
     viewer.scene.requestRender();
   }, [viewer, points, categories, selectedPointIds, active]);
+
 }

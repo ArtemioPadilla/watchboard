@@ -1,4 +1,4 @@
-import { Cartesian3, Cartographic, Color, ColorMaterialProperty, PolylineGlowMaterialProperty, PolylineDashMaterialProperty } from 'cesium';
+import { Cartesian3, Cartographic, Color, ColorMaterialProperty, DistanceDisplayCondition, NearFarScalar, PolylineGlowMaterialProperty, PolylineDashMaterialProperty } from 'cesium';
 import type { MaterialProperty } from 'cesium';
 import type { IconType } from './cesium-icons';
 import {
@@ -8,6 +8,43 @@ import {
   type CategoryFamily,
   type MapCategoryDef,
 } from '../../../lib/map-style';
+import { readableLabelScaling, type LabelScaling } from '../../../lib/globe-label-size';
+
+/**
+ * Font, scaleByDistance and distanceDisplayCondition for a label drawn at
+ * 11 px or not at all (audit F3, globe-label-size.ts): the layer's own
+ * shrinking curve, floored at 11 px and cut where it used to fall under 6.
+ */
+export function readableLabel(
+  font: { px: number; bold?: boolean; family?: string },
+  near: number,
+  nearScale: number,
+  far: number,
+  farScale: number,
+  maxDistance?: number,
+): { font: string; scaleByDistance: NearFarScalar; distanceDisplayCondition?: DistanceDisplayCondition } {
+  return readableLabelWithScaling(font, near, nearScale, far, farScale, maxDistance).graphics;
+}
+
+/** readableLabel plus the numbers, for a label registered in globe-labels.ts. */
+export function readableLabelWithScaling(
+  font: { px: number; bold?: boolean; family?: string },
+  near: number,
+  nearScale: number,
+  far: number,
+  farScale: number,
+  maxDistance?: number,
+): { graphics: { font: string; scaleByDistance: NearFarScalar; distanceDisplayCondition?: DistanceDisplayCondition }; scaling: LabelScaling } {
+  const s = readableLabelScaling(font.px, near, nearScale, far, farScale, maxDistance);
+  return {
+    graphics: {
+      font: `${font.bold ? 'bold ' : ''}${s.fontPx}px ${font.family ?? "'JetBrains Mono', monospace"}`,
+      scaleByDistance: new NearFarScalar(s.near, s.nearScale, s.far, s.farScale),
+      distanceDisplayCondition: Number.isFinite(s.maxDistance) ? new DistanceDisplayCondition(0, s.maxDistance) : undefined,
+    },
+    scaling: s,
+  };
+}
 
 /**
  * Category colour as a Cesium Color, from the tracker's own categories. An

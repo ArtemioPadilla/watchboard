@@ -44,7 +44,7 @@ export default function MissionIdentity({ telemetryRef, vehicle, onTrackSpacecra
         <button
           onClick={onTrackSpacecraft}
           style={{
-            marginTop: 6, padding: '4px 10px', fontSize: 10,
+            marginTop: 6, padding: '4px 10px', fontSize: 11,
             background: 'rgba(74, 222, 128, 0.15)', border: '1px solid #4ade80',
             borderRadius: 4, color: '#4ade80', cursor: 'pointer',
             fontFamily: "'JetBrains Mono', monospace",

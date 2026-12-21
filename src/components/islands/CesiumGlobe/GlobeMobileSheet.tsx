@@ -192,7 +192,9 @@ export default function GlobeMobileSheet(props: Props) {
   const info = useLayerInfo();
   const uid = useId();
   const familyGroups = groupByFamily(categories);
-  const [sheetState, setSheetState] = useState<SheetState>('half');
+  // Opens low, over the timeline controls only: at 'half' it covered half
+  // the globe before the reader had seen it (audit F3). A selection raises it.
+  const [sheetState, setSheetState] = useState<SheetState>('peek');
   const [activeTab, setActiveTab] = useState<TabId>('timeline');
   const [translateY, setTranslateY] = useState<number | null>(null); // null = snapped
   const sheetRef = useRef<HTMLDivElement>(null);
@@ -511,6 +513,7 @@ export default function GlobeMobileSheet(props: Props) {
     <div
       ref={sheetRef}
       className="globe-mobile-sheet"
+      data-sheet-state={sheetState}
       style={sheetStyle}
     >
       {/* Drag handle */}

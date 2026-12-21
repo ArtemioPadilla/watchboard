@@ -74,10 +74,16 @@
     gap: 4px;
   }
 
+  /* The mobile grid has no top-left area, so this slot fell into an implicit
+     row at the bottom of the screen, over the sheet's tabs once the sheet
+     opens low (audit F3). It goes under the mini HUD instead. */
   .globe-slot--top-left {
     display: flex !important;
     gap: 6px;
     z-index: 210;
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 48px);
+    left: 8px;
   }
   .globe-slot--top-right,
   .globe-slot--left,

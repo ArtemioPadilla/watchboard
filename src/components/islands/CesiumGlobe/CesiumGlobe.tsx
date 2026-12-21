@@ -13,6 +13,7 @@ import {
 import 'cesium/Build/Cesium/Widgets/widgets.css';
 import type { CesiumComponentRef } from 'resium';
 import type { MapPoint, MapLine, KpiItem, Meta } from '../../../lib/schemas';
+import { kpiChipDetail, kpiChipValue } from '../../../lib/kpi-chip';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import { buildCategoryIndex, filterCategories } from '../../../lib/map-style';
 import { createCRTStage, createNVGStage, createThermalStage, createBloomStage, createPanopticStage, type VisualMode } from './cesium-shaders';
@@ -49,6 +50,7 @@ import { isRadioStationProperties, type RadioStationProperties } from '../../../
 import MissionIdentity from './MissionIdentity';
 import MissionTelemetry from './MissionTelemetry';
 import CollapsiblePanel from './CollapsiblePanel';
+import { useLabelDeclutter } from './useLabelDeclutter';
 import GlobeMobileSheet from './GlobeMobileSheet';
 import type { MissionTrajectory } from '../../../lib/schemas';
 import type { Entity } from 'cesium';
@@ -233,6 +235,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
 
   // ── HUD visibility ──
   const [showHud, setShowHud] = useState(true);
+  // The HUD's coordinates read as noise to most readers: off by default (audit F3).
+  const [showCoords, setShowCoords] = useState(false);
 
   // ── Vector overlays ──
   const [vectorToggles, setVectorToggles] = useState<VectorToggles>(DEFAULT_VECTOR_TOGGLES);
@@ -657,6 +661,9 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     active: !!selection,
     features,
   });
+  // Every label on the globe (points and overlays) placed by priority, never
+  // overlapping; none while something is selected, which the halo names.
+  useLabelDeclutter(cesiumViewer, !selection && !genericSel);
 
   // ── The selection drawn on the globe: ring + name, or a glow over the arc ──
   const haloAnchor = useMemo(() => (selection && selection.kind !== 'line' ? selectionAnchor(selection, points, lines) : null), [selection, points, lines]);
@@ -916,6 +923,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
         hudMode={features.militaryHud ? layout.hudMode : 'civilian'}
         hideBottomLeftHud={(layout.slots['bottom-left'] ?? []).length > 0}
         hideTopRightHud={(layout.slots['top-right'] ?? []).length > 0}
+        showCoords={showCoords}
         sources={sourceItems}
       />
 
@@ -952,19 +960,19 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
             className="globe-dossier"
           />
         )}
-        {/* Intel feed */}
+        {/* Intel feed: one control. It sat inside a collapsed "Intel" pill
+            that opened a second INTEL button, and an event opened from the URL
+            or the timeline went into a panel nobody could see (audit F3). */}
         {hasPanelInSlot('right', 'intel') && (
-          <CollapsiblePanel id="intel" icon={'\u2630'} label="Intel" defaultExpanded={false}>
-            <CesiumEventsPanel
-              events={events}
-              currentDate={currentDate}
-              isOpen={eventsOpen}
-              onToggle={() => setEventsOpen(prev => !prev)}
-              activeEventId={cinematicMode ? cinematicEventId : urlEventId ?? undefined}
-              locatableIds={locatableIds}
-              onLocate={locateEvent}
-            />
-          </CollapsiblePanel>
+          <CesiumEventsPanel
+            events={events}
+            currentDate={currentDate}
+            isOpen={eventsOpen}
+            onToggle={() => setEventsOpen(prev => !prev)}
+            activeEventId={cinematicMode ? cinematicEventId : urlEventId ?? undefined}
+            locatableIds={locatableIds}
+            onLocate={locateEvent}
+          />
         )}
 
         {/* Telemetry (mission preset only) */}
@@ -1017,17 +1025,18 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
       {hasPanelInSlot('top-right', 'kpi-strip') && (
         <div className="globe-slot globe-slot--top-right">
           <div className={`globe-kpi-strip${showAllKpis ? ' expanded' : ''}`}>
-            {kpis.slice(0, showAllKpis ? kpis.length : 4).map(k => (
-              <div key={k.id} className="globe-kpi" style={{ borderColor: KPI_COLORS[k.color] || '#555' }}>
-                <span className="globe-kpi-value" style={{ color: KPI_COLORS[k.color] }}>{k.value}</span>
-                <span className="globe-kpi-label">{k.label}</span>
-                {k.delta && (
-                  <span className={`globe-kpi-delta ${k.trend === 'up' ? 'up' : k.trend === 'down' ? 'down' : ''}`}>
-                    {k.delta}
-                  </span>
-                )}
-              </div>
-            ))}
+            {/* One line per KPI: the figure and its label; the whole value,
+                the change and the date are in the tooltip (kpi-chip.ts). */}
+            {kpis.slice(0, showAllKpis ? kpis.length : 4).map(k => {
+              const detail = kpiChipDetail(k);
+              return (
+                <div key={k.id} className="globe-kpi" style={{ borderColor: KPI_COLORS[k.color] || '#555' }} title={detail}>
+                  <span className="globe-kpi-value" style={{ color: KPI_COLORS[k.color] }} aria-hidden="true">{kpiChipValue(k.value)}</span>
+                  <span className="globe-kpi-label" aria-hidden="true">{k.label}</span>
+                  <span className="sr-only">{detail}</span>
+                </div>
+              );
+            })}
             {kpis.length > 4 && (
               <button
                 className="globe-kpi-more"
@@ -1042,9 +1051,9 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
         </div>
       )}
 
-      {/* Overlay controls toolbar */}
+      {/* Overlay controls toolbar. It is a column of icons and stays put: its
+          collapse arrow was a stray, unlabelled "▾" beside it (audit F3). */}
       <div className="globe-slot globe-slot--left">
-        <CollapsiblePanel id="controls" icon={'\u2699'} label="Controls" defaultExpanded={true}>
           <CesiumControls
             activeFilters={activeFilters}
             onToggleFilter={toggleFilter}
@@ -1072,6 +1081,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
             onAisApiKeyChange={handleAisKeyChange}
             showHud={showHud}
             onToggleHud={features.militaryHud ? () => setShowHud(prev => !prev) : undefined}
+            showCoords={showCoords}
+            onToggleCoords={showHud ? () => setShowCoords(prev => !prev) : undefined}
             orbitMode={orbitMode}
             onOrbitMode={handleOrbitMode}
             cameraPresets={cameraPresets}
@@ -1081,7 +1092,6 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
             vectorToggles={missionTrajectory ? vectorToggles : undefined}
             onToggleVector={handleToggleVector}
           />
-        </CollapsiblePanel>
       </div>
 
       {/* Mobile bottom sheet — replaces all desktop panels on small screens */}

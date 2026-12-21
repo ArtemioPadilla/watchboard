@@ -12,8 +12,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Cartesian2, Cartesian3, Color, PolygonHierarchy, VerticalOrigin, HorizontalOrigin, LabelStyle, NearFarScalar,
-  DistanceDisplayCondition, type Viewer as CesiumViewer, type Entity,
+  type Viewer as CesiumViewer, type Entity,
 } from 'cesium';
+import { readableLabelWithScaling } from './cesium-helpers';
+import { MIN_LABEL_PX } from '../../../lib/globe-label-size';
+import { setGlobeLabels, OVERLAY_LABEL_PRIORITY, type GlobeLabelSpec } from './globe-labels';
 import { useLiveSource } from '../../../lib/use-live-source';
 import type { LiveStatus } from '../../../lib/live-source';
 import { DEEPSTATE_URL, parseDeepStateResponse, type Frontline } from '../../../lib/deepstate';
@@ -101,26 +104,32 @@ export function useGdacs(viewer: CesiumViewer | null, enabled: boolean): LayerRe
   useEffect(() => {
     if (!viewer || viewer.isDestroyed()) return;
     const clear = () => { entitiesRef.current.forEach(e => { try { viewer.entities.remove(e); } catch { /* ok */ } }); entitiesRef.current = []; };
-    if (!enabled || !data) { clear(); setCount(0); return; }
+    if (!enabled || !data) { clear(); setGlobeLabels(viewer, 'gdacs', null); setCount(0); return; }
     clear();
+    const labels = new Map<Entity, GlobeLabelSpec>();
+    const gdacsLabel = readableLabelWithScaling({ px: 10 }, 1e5, 1.0, 1e7, 0.5, 2.5e7);
     for (const a of data.alerts) {
       const color = Color.fromCssColorString(GDACS_COLORS[a.level] ?? '#ffffff');
-      entitiesRef.current.push(viewer.entities.add({
+      const text = `${GDACS_GLYPH[a.eventType] ?? '●'} ${a.eventType}${a.severityValue != null && a.severityUnit ? ` ${a.severityValue}${a.severityUnit}` : ''}`;
+      const entity = viewer.entities.add({
         name: `GDACS ${a.level} ${a.eventType}: ${a.title}`,
         description: `${a.severity ?? ''}${a.population ? ` · ${a.population}` : ''}\n${a.url}`,
         position: Cartesian3.fromDegrees(a.lon, a.lat, 0),
         point: { pixelSize: a.level === 'Red' ? 12 : 9, color: color.withAlpha(0.9), outlineColor: Color.BLACK, outlineWidth: 1.5 },
         label: {
-          text: `${GDACS_GLYPH[a.eventType] ?? '●'} ${a.eventType}${a.severityValue != null && a.severityUnit ? ` ${a.severityValue}${a.severityUnit}` : ''}`,
-          font: "10px 'JetBrains Mono', monospace",
+          text, show: false,
           fillColor: color, outlineColor: Color.BLACK, outlineWidth: 2, style: LabelStyle.FILL_AND_OUTLINE,
           verticalOrigin: VerticalOrigin.BOTTOM, horizontalOrigin: HorizontalOrigin.CENTER, pixelOffset: new Cartesian2(0, -12),
-          scaleByDistance: new NearFarScalar(1e5, 1.0, 1e7, 0.5), distanceDisplayCondition: new DistanceDisplayCondition(0, 2.5e7),
+          ...gdacsLabel.graphics,
         },
-      }));
+      });
+      entitiesRef.current.push(entity);
+      // A Red alert outranks an Orange one; both come after the tracker's own points.
+      labels.set(entity, { id: a.url || `${a.lat},${a.lon}`, priority: OVERLAY_LABEL_PRIORITY + (a.level === 'Red' ? 2 : 1), text, px: gdacsLabel.scaling.fontPx, scaling: gdacsLabel.scaling, offset: 12 });
     }
+    setGlobeLabels(viewer, 'gdacs', labels);
     setCount(data.alerts.length);
-    return clear;
+    return () => { clear(); if (!viewer.isDestroyed()) setGlobeLabels(viewer, 'gdacs', null); };
   }, [viewer, enabled, data]);
   useEntityCleanup(viewer, entitiesRef);
 
@@ -153,8 +162,11 @@ export function useStaticGeoLayer(viewer: CesiumViewer | null, id: string | null
     // the entity `name` below be a string: it was `string | null`, and Cesium's
     // `name` / `label.text` take `string | undefined` — four of the type
     // baseline's entries, all from this one unnarrowed parameter.
-    if (!enabled || !data || !id) { clear(); setCount(0); return; }
+    const layerKey = `static:${id ?? ''}`;
+    if (!enabled || !data || !id) { clear(); setGlobeLabels(viewer, layerKey, null); setCount(0); return; }
     clear();
+    const labels = new Map<Entity, GlobeLabelSpec>();
+    const nameLabel = readableLabelWithScaling({ px: MIN_LABEL_PX }, 1e5, 1, 3e6, 1, 3e6);
     const color = Color.fromCssColorString(meta?.color ?? '#ffffff');
     // Radio layers (filterByCountry: true) are scoped to the tracker's own
     // countries by exact countryCode match; every other static layer
@@ -174,7 +186,8 @@ export function useStaticGeoLayer(viewer: CesiumViewer | null, id: string | null
       rendered++;
       if (g.type === 'Point') {
         const [lon, lat] = g.coordinates as number[];
-        entitiesRef.current.push(viewer.entities.add({
+        const lift = radioSvg ? 14 : 8;
+        const entity = viewer.entities.add({
           name, description: JSON.stringify(f.properties),
           position: Cartesian3.fromDegrees(lon, lat, 0),
           billboard: radioSvg
@@ -184,8 +197,11 @@ export function useStaticGeoLayer(viewer: CesiumViewer | null, id: string | null
           // pixelOffset lifts the label clear of the marker: -8px cleared the
           // old 6px dot, but the 22px radio billboards need more headroom
           // (~half the icon height) or the label overlaps the icon.
-          label: hasName ? { text: name, font: "9px 'JetBrains Mono', monospace", fillColor: color, outlineColor: Color.BLACK, outlineWidth: 2, style: LabelStyle.FILL_AND_OUTLINE, verticalOrigin: VerticalOrigin.BOTTOM, pixelOffset: new Cartesian2(0, radioSvg ? -14 : -8), distanceDisplayCondition: new DistanceDisplayCondition(0, 3e6) } : undefined,
-        }));
+          label: hasName ? { text: name, show: false, fillColor: color, outlineColor: Color.BLACK, outlineWidth: 2, style: LabelStyle.FILL_AND_OUTLINE, verticalOrigin: VerticalOrigin.BOTTOM, pixelOffset: new Cartesian2(0, -lift), ...nameLabel.graphics } : undefined,
+        });
+        entitiesRef.current.push(entity);
+        // Reference names (plants, chokepoints, towers) come last of the overlays.
+        if (hasName) labels.set(entity, { id: `${rendered}:${name}`, priority: OVERLAY_LABEL_PRIORITY - 100, text: name, px: nameLabel.scaling.fontPx, scaling: nameLabel.scaling, offset: lift });
       } else if (g.type === 'LineString' || g.type === 'MultiLineString') {
         const lines = g.type === 'LineString' ? [g.coordinates as number[][]] : (g.coordinates as number[][][]);
         for (const line of lines) {
@@ -204,8 +220,9 @@ export function useStaticGeoLayer(viewer: CesiumViewer | null, id: string | null
         }
       }
     }
+    setGlobeLabels(viewer, layerKey, labels);
     setCount(rendered);
-    return clear;
+    return () => { clear(); if (!viewer.isDestroyed()) setGlobeLabels(viewer, layerKey, null); };
   }, [viewer, enabled, data, meta?.color, meta?.filterByCountry, id, radioSvg, radioCountryCodes]);
   useEntityCleanup(viewer, entitiesRef);
 

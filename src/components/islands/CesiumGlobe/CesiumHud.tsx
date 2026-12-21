@@ -16,6 +16,8 @@ interface Props {
   hudMode?: 'military' | 'civilian';
   hideBottomLeftHud?: boolean;
   hideTopRightHud?: boolean;
+  /** Coordinates, altitude and sun elevation: off unless the reader turns them on (audit F3). */
+  showCoords?: boolean;
   /** Live-layer statuses for the source chip (E2). */
   sources?: SourceStatusItem[];
 }
@@ -111,7 +113,7 @@ const VISUAL_MODE_LABELS: Record<VisualMode, string> = {
 };
 
 /** Military-grade HUD overlay — MGRS, GSD, NIIRS, sun elevation, classification banner */
-export default function CesiumHud({ viewer, visible, visualMode, simTimeRef, currentDate, hudMode, hideBottomLeftHud, hideTopRightHud, sources = [] }: Props) {
+export default function CesiumHud({ viewer, visible, visualMode, simTimeRef, currentDate, hudMode, hideBottomLeftHud, hideTopRightHud, showCoords = false, sources = [] }: Props) {
   const [hudData, setHudData] = useState({
     mgrs: '',
     latDms: '',
@@ -210,8 +212,9 @@ export default function CesiumHud({ viewer, visible, visualMode, simTimeRef, cur
 
   return (
     <div className="hud-overlay">
-      {/* Top-left — mode (military only) */}
-      {hudMode !== 'civilian' && (
+      {/* Top-left — the sensor look (military only), named only when one is
+          on: "NORMAL" sat over the toolbar and the labels saying nothing. */}
+      {hudMode !== 'civilian' && visualMode !== 'normal' && (
         <div className="hud-top-left">
           <div className="hud-mode-label">{VISUAL_MODE_LABELS[visualMode]}</div>
         </div>
@@ -229,17 +232,19 @@ export default function CesiumHud({ viewer, visible, visualMode, simTimeRef, cur
       )}
 
       {/* Bottom-left — coordinates (hidden in civilian mode or when mission identity occupies that corner) */}
-      {hudMode !== 'civilian' && !hideBottomLeftHud && (
+      {showCoords && hudMode !== 'civilian' && !hideBottomLeftHud && (
         <div className="hud-bottom-left">
           <div className="hud-mgrs">{hudData.mgrs}</div>
           <div className="hud-coords">{hudData.latDms} {hudData.lonDms}</div>
         </div>
       )}
 
-      {/* Bottom-right — altitude + sun */}
-      <div className="hud-bottom-right">
-        <div className="hud-alt">ALT: {altStr} SUN: {hudData.sunElevation.toFixed(1)}°</div>
-      </div>
+      {/* Bottom-right — altitude + sun (with the coordinates, off by default) */}
+      {showCoords && (
+        <div className="hud-bottom-right">
+          <div className="hud-alt">ALT: {altStr} SUN: {hudData.sunElevation.toFixed(1)}°</div>
+        </div>
+      )}
 
       {/* Scale bar — bottom center */}
       {hudData.scaleDistance && (

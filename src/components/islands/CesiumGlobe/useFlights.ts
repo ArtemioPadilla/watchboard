@@ -8,10 +8,10 @@ import {
   VerticalOrigin,
   HorizontalOrigin,
   LabelStyle,
-  DistanceDisplayCondition,
   type Viewer as CesiumViewer,
   type Entity,
 } from 'cesium';
+import { readableLabel } from './cesium-helpers';
 import { useLiveSource } from '../../../lib/use-live-source';
 import type { LiveStatus } from '../../../lib/live-source';
 import {
@@ -157,15 +157,13 @@ export function useFlights(
             },
             label: isMil && cs ? {
               text: cs,
-              font: "10px 'JetBrains Mono', monospace",
               fillColor: Color.fromCssColorString('#ffdd00'),
               outlineColor: Color.BLACK,
               outlineWidth: 2,
               style: LabelStyle.FILL_AND_OUTLINE,
               verticalOrigin: VerticalOrigin.TOP,
               pixelOffset: new Cartesian2(0, 16),
-              scaleByDistance: new NearFarScalar(1e4, 1.0, 3e6, 0.3),
-              distanceDisplayCondition: new DistanceDisplayCondition(0, 1e7),
+              ...readableLabel({ px: 10 }, 1e4, 1.0, 3e6, 0.3, 1e7),
             } : undefined,
           });
           entitiesRef.current.set(f.icao24, entity);
