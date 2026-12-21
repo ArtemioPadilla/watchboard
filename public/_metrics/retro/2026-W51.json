@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "week": {
+    "id": "2026-W51",
+    "start": "2026-12-14T00:00:00.000Z",
+    "end": "2026-12-21T00:00:00.000Z"
+  },
+  "generatedAt": "2026-12-21T13:16:27.598Z",
+  "current": {
+    "week": "2026-W51",
+    "incidents": 3,
+    "detectMedianMin": 3.5,
+    "detectMaxMin": 7,
+    "selfHealed": 0,
+    "recovered": 1,
+    "openAtEnd": 2,
+    "watcherActions": {},
+    "alerts": {
+      "sent": 39,
+      "held": 77,
+      "wrongTracker": 4,
+      "notUsed": 23,
+      "wrongTrackerShare": 0.1026
+    },
+    "social": {
+      "posts": 79,
+      "byPlatform": {
+        "bluesky": 56,
+        "x": 10,
+        "bluesky_es": 13
+      },
+      "utmClicks": 14,
+      "interactions": 11
+    },
+    "kpiStaleShare": 0.7824,
+    "kpiStaleDate": "2026-12-20",
+    "staleHeroes": {
+      "stale": 51,
+      "checked": 126,
+      "share": 0.4048
+    },
+    "duplicateShare": 0.0781,
+    "kpiContradictions": 0,
+    "politicalFlags": 10,
+    "esHeroes": {
+      "done": 89,
+      "total": 139,
+      "share": 0.6403
+    },
+    "quota": {
+      "worstLevel": "warn",
+      "maxUtilization": 0.9,
+      "readings": 15
+    }
+  },
+  "previous": {
+    "week": "2026-W50",
+    "incidents": 0,
+    "detectMedianMin": null,
+    "detectMaxMin": null,
+    "selfHealed": 0,
+    "recovered": 0,
+    "openAtEnd": 0,
+    "watcherActions": {},
+    "alerts": {
+      "sent": 21,
+      "held": 26,
+      "wrongTracker": 4,
+      "notUsed": 15,
+      "wrongTrackerShare": 0.1905
+    },
+    "social": {
+      "posts": 27,
+      "byPlatform": {
+        "bluesky": 27
+      },
+      "utmClicks": 1,
+      "interactions": 2
+    },
+    "kpiStaleShare": 0.9355,
+    "kpiStaleDate": "2026-12-13",
+    "staleHeroes": null,
+    "duplicateShare": null,
+    "kpiContradictions": null,
+    "politicalFlags": null,
+    "esHeroes": null,
+    "quota": {
+      "worstLevel": "ok",
+      "maxUtilization": null,
+      "readings": 6
+    }
+  },
+  "goals": [
+    {
+      "id": "detect",
+      "label": "Tiempo en detectar una caída (mediana)",
+      "unit": "min",
+      "better": "lower",
+      "target": 180,
+      "value": 3.5,
+      "previous": null,
+      "met": true,
+      "trend": null
+    },
+    {
+      "id": "kpiStale",
+      "label": "KPIs con más de 30 días",
+      "unit": "share",
+      "better": "lower",
+      "target": 0.5,
+      "value": 0.7824,
+      "previous": 0.9355,
+      "met": false,
+      "trend": "better"
+    },
+    {
+      "id": "staleHeroes",
+      "label": "Heroes viejos",
+      "unit": "share",
+      "better": "lower",
+      "target": 0,
+      "value": 0.4048,
+      "previous": null,
+      "met": false,
+      "trend": null
+    },
+    {
+      "id": "duplicates",
+      "label": "Eventos duplicados entre trackers",
+      "unit": "share",
+      "better": "lower",
+      "target": 0.02,
+      "value": 0.0781,
+      "previous": null,
+      "met": false,
+      "trend": null
+    },
+    {
+      "id": "wrongTracker",
+      "label": "Alertas al tracker equivocado",
+      "unit": "share",
+      "better": "lower",
+      "target": 0.01,
+      "value": 0.1026,
+      "previous": 0.1905,
+      "met": false,
+      "trend": "better"
+    },
+    {
+      "id": "esHeroes",
+      "label": "Heroes en español al día",
+      "unit": "share",
+      "better": "higher",
+      "target": 1,
+      "value": 0.6403,
+      "previous": null,
+      "met": false,
+      "trend": null
+    }
+  ],
+  "incidents": [
+    {
+      "key": "out:heavy-queue",
+      "detail": "heavy-queue: 8 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 42.1 h ago)",
+      "since": "2026-12-20T00:51:42.334Z",
+      "resolvedAt": null,
+      "durationMin": 1388,
+      "detectMin": null,
+      "firstFailureAt": null,
+      "healing": "open",
+      "actions": []
+    },
+    {
+      "key": "wf:telegram-notify.yml",
+      "detail": "Telegram updates (telegram-notify.yml) failing: 1 failed run in a row at \"Fail job if a post failed\": [telegram-es] done: 3/3 posted",
+      "since": "2026-12-20T21:49:23.940Z",
+      "resolvedAt": "2026-12-20T22:11:38.650Z",
+      "durationMin": 22,
+      "detectMin": 7,
+      "firstFailureAt": "2026-12-20T21:42:32Z",
+      "healing": "recovered",
+      "actions": []
+    },
+    {
+      "key": "wf:translate-data.yml",
+      "detail": "translations (translate-data.yml) failing: 2 failed runs in a row at \"Translate strings (session 1)\": Claude result reported subtype success with is_error:true (run did not complete successfully)",
+      "since": "2026-12-20T22:11:38.650Z",
+      "resolvedAt": null,
+      "durationMin": 108,
+      "detectMin": 0,
+      "firstFailureAt": "2026-12-20T22:11:12Z",
+      "healing": "open",
+      "actions": []
+    }
+  ],
+  "selfHealed": [],
+  "waiting": [
+    {
+      "kind": "incident",
+      "detail": "heavy-queue: 8 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 42.1 h ago) (desde 2026-12-20 00:51 UTC)"
+    },
+    {
+      "kind": "incident",
+      "detail": "translations (translate-data.yml) failing: 2 failed runs in a row at \"Translate strings (session 1)\": Claude result reported subtype success with is_error:true (run did not complete successfully) (desde 2026-12-20 22:11 UTC)"
+    },
+    {
+      "kind": "political-role",
+      "detail": "iran-conflict · Benjamin Netanyahu (prime minister): regla \"statement\""
+    },
+    {
+      "kind": "political-role",
+      "detail": "iran-conflict · Keir Starmer (prime minister): regla \"statement\""
+    },
+    {
+      "kind": "political-role",
+      "detail": "iran-conflict · Benjamin Netanyahu (prime minister): regla \"statement\""
+    },
+    {
+      "kind": "political-role",
+      "detail": "iran-conflict · Benjamin Netanyahu (prime minister): regla \"statement\""
+    },
+    {
+      "kind": "political-role",
+      "detail": "mecca-defense-pact · Benjamin Netanyahu (prime minister): regla \"statement\""
+    },
+    {
+      "kind": "political-role",
+      "detail": "nato-us-tensions · Keir Starmer (prime minister): regla \"statement\""
+    },
+    {
+      "kind": "political-role",
+      "detail": "october-7-attack · Benjamin Netanyahu (prime minister): regla \"statement\""
+    },
+    {
+      "kind": "political-role",
+      "detail": "peru · Dina Boluarte (president): regla \"statement\""
+    },
+    {
+      "kind": "political-role",
+      "detail": "syria · Benjamin Netanyahu (prime minister): regla \"statement\""
+    },
+    {
+      "kind": "political-role",
+      "detail": "vera-rubin-lsst · Gabriel Boric (president): regla \"statement\""
+    }
+  ]
+}
