@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-21T03:10:14Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "trump-presidencies"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://www.military.com/doj-sues-city-of-houston-over-executive-orders-tied-to-illegal-immigration-enforcement-warrants",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
