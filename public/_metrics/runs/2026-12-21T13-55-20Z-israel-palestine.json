@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-21T13:55:20Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "israel-palestine"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n56me3xkai2p",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/thehindu.com/post/3n56m6kujdr2h",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
