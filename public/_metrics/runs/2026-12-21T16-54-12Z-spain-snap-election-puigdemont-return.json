@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-21T16:54:12Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "spain-snap-election-puigdemont-return"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://elcomercio.pe/mundo/espana/el-pp-y-vox-alcanzan-un-primer-acuerdo-para-controlar-el-parlamento-de-espana-ultimas-noticia/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
