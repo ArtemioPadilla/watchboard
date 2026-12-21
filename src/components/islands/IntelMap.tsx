@@ -12,7 +12,7 @@ import {
 } from '../../lib/map-selection';
 import SelectionCard from './shared/SelectionCard';
 import {
-  timelineRange, isLiveTracker, defaultWindow, windowFromParams, windowEndingOn, timeViewParams, lineTimeFactor, latestBeforeWindow,
+  timelineSpans, rangeForDay, inSpans, isLiveTracker, defaultWindow, windowFromParams, windowEndingOn, timeViewParams, lineTimeFactor, latestBeforeWindow,
   WINDOW_SPEEDS, type TimeWindow,
 } from '../../lib/time-window';
 import { useWindowPlayback } from './shared/useWindowPlayback';
@@ -102,8 +102,9 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     () => [...points.filter(p => !p.base).map(p => p.date), ...lines.map(l => l.date), ...events.map(e => e.resolvedDate)],
     [points, lines, events],
   );
-  const dateRange = useMemo(
-    () => timelineRange({ dates: [...points.map(p => p.date), ...lines.map(l => l.date), ...events.map(e => e.resolvedDate)], today, live, endDate }),
+  // A finished story with a long epilogue gets two spans (period, afterwards).
+  const spans = useMemo(
+    () => timelineSpans({ dates: [...points.map(p => p.date), ...lines.map(l => l.date), ...events.map(e => e.resolvedDate)], today, live, endDate }),
     [points, lines, events, today, live, endDate],
   );
 
@@ -116,13 +117,16 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   const [selection, setSelection] = useState<MapSelection | null>(() => selectionFromParam(urlView.sel, points, lines));
   const [isolated, setIsolated] = useState(false);
   const [timeWindow, setTimeWindow] = useState<TimeWindow>(() => {
-    const opening = defaultWindow(dateRange, live, itemDates);
-    if (urlView.date || urlView.from) return windowFromParams({ date: urlView.date, from: urlView.from }, dateRange, opening);
+    const opening = defaultWindow(spans.period, live, itemDates);
+    const linked = urlView.date ?? urlView.from;
+    if (linked) return windowFromParams({ date: urlView.date, from: urlView.from }, rangeForDay(spans, linked), opening);
     // A shared line opens with its day at the end of the window.
     const line = selection?.kind === 'line' ? lines.find(l => l.id === selection.id) : undefined;
-    if (line && line.date >= dateRange.min && line.date < opening.end) return windowEndingOn(opening, line.date, dateRange);
+    if (line && inSpans(spans, line.date) && line.date < opening.end) return windowEndingOn(opening, line.date, rangeForDay(spans, line.date));
     return opening;
   });
+  // The range the bar shows: the span the window ends in.
+  const dateRange = useMemo(() => rangeForDay(spans, timeWindow.end), [spans, timeWindow.end]);
   // The window's last day: what "the date" means everywhere else.
   const currentDate = timeWindow.end;
   // The date goes in the URL only once the reader has moved the time (plan
@@ -284,8 +288,8 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     [points, lines, timeWindow],
   );
   const showLatest = useCallback(() => {
-    if (latestOnMap) changeWindow(windowEndingOn(timeWindow, latestOnMap, dateRange));
-  }, [latestOnMap, timeWindow, dateRange, changeWindow]);
+    if (latestOnMap) changeWindow(windowEndingOn(timeWindow, latestOnMap, rangeForDay(spans, latestOnMap)));
+  }, [latestOnMap, timeWindow, spans, changeWindow]);
 
   /** LIVE: the same window, ending today. */
   const goLive = useCallback(() => {
@@ -385,21 +389,22 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   const locateEvent = useCallback((eventId: string) => {
     const pt = points.find(p => p.id === eventId);
     if (!pt) return;
-    if (pt.date > windowRef.current.win.end && pt.date <= dateRange.max) {
+    const ptRange = rangeForDay(spans, pt.date);
+    if (inSpans(spans, pt.date) && (pt.date > windowRef.current.win.end || ptRange !== dateRange)) {
       setIsPlaying(false);
       setTimeTouched(true);
-      setTimeWindow(prev => windowEndingOn(prev, pt.date, dateRange));
+      setTimeWindow(prev => windowEndingOn(prev, pt.date, ptRange));
     }
     setSelection({ kind: 'point', id: pt.id });
     setFocus({ lat: pt.lat, lon: pt.lon, key: Date.now() });
-  }, [points, dateRange]);
+  }, [points, spans, dateRange]);
   // "Show on timeline": the window ends on the selection's day, same length.
   const showOnTimeline = useCallback((date: string) => {
-    if (date < dateRange.min || date > dateRange.max) return;
+    if (!inSpans(spans, date)) return;
     setIsPlaying(false);
     setTimeTouched(true);
-    setTimeWindow(prev => windowEndingOn(prev, date, dateRange));
-  }, [dateRange]);
+    setTimeWindow(prev => windowEndingOn(prev, date, rangeForDay(spans, date)));
+  }, [spans]);
   // Esc clears the selection (the dossier and dialogs handle their own Esc first).
   useEffect(() => {
     if (!selection) return;
@@ -572,6 +577,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
           context="2d"
           categories={mapCategories}
           range={dateRange}
+          spans={spans}
           window={timeWindow}
           onWindowChange={changeWindow}
           isPlaying={isPlaying}

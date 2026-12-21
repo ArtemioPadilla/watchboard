@@ -16,6 +16,7 @@ import {
 import {
   type DateRange,
   type TimeWindow,
+  type TimelineSpans,
   WINDOW_PRESETS,
   WINDOW_SPEEDS,
   addDays,
@@ -45,6 +46,8 @@ export type { StatsData } from '../../lib/timeline-bar-utils';
  */
 interface BaseProps {
   range: DateRange;
+  /** The tracker's spans (time-window.ts timelineSpans): with an "after", the bar offers both. */
+  spans?: TimelineSpans;
   window: TimeWindow;
   /** The reader moved the window: handles, presets, event steps, a click on the bars. */
   onWindowChange: (win: TimeWindow) => void;
@@ -113,6 +116,7 @@ export default function UnifiedTimelineBar(props: Props) {
     latestOnMap,
     onShowLatest,
     context,
+    spans,
   } = props;
 
   const [showSpeeds, setShowSpeeds] = useState(false);
@@ -350,6 +354,9 @@ export default function UnifiedTimelineBar(props: Props) {
             </button>
           );
         })}
+        {spans?.after && (
+          <SpanSwitch spans={spans} range={range} events={events} locale={locale} onWindowChange={onWindowChange} />
+        )}
       </div>
 
       {/* ── Row 3: the bars and the two handles ── */}
@@ -585,5 +592,55 @@ export default function UnifiedTimelineBar(props: Props) {
         ))}
       </div>
     </div>
+  );
+}
+
+/**
+ * The period and what came after it (time-window.ts timelineSpans), each a
+ * button that shows that span whole. Only for a finished story whose
+ * epilogue would otherwise squash the period into a sliver.
+ */
+function SpanSwitch({ spans, range, events, locale, onWindowChange }: {
+  spans: TimelineSpans;
+  range: DateRange;
+  events: FlatEvent[];
+  locale: ReturnType<typeof useLocale>;
+  onWindowChange: (win: TimeWindow) => void;
+}) {
+  const after = spans.after!;
+  const years = (r: DateRange) => {
+    const a = r.min.slice(0, 4);
+    const b = r.max.slice(0, 4);
+    return a === b ? a : `${a}\u2013${b}`;
+  };
+  const afterCount = events.filter(e => e.resolvedDate > spans.period.max).length;
+  const onAfter = range.min === after.min && range.max === after.max;
+  const group = t('timeline.spanGroup', locale);
+  const periodLabel = years(spans.period);
+  const afterLabel = afterCount > 0
+    ? tf('timeline.spanAfterCount', locale, { n: afterCount })
+    : t('timeline.spanAfter', locale);
+  return (
+    <span className="utl-spans" role="group" aria-label={group} data-testid="timeline-spans">
+      <button
+        className={`utl-span${onAfter ? '' : ' active'}`}
+        aria-pressed={!onAfter}
+        aria-label={`${group}: ${periodLabel}`}
+        data-span="period"
+        onClick={() => onWindowChange({ start: spans.period.min, end: spans.period.max })}
+      >
+        {periodLabel}
+      </button>
+      <button
+        className={`utl-span${onAfter ? ' active' : ''}`}
+        aria-pressed={onAfter}
+        aria-label={`${group}: ${afterLabel} (${years(after)})`}
+        title={years(after)}
+        data-span="after"
+        onClick={() => onWindowChange({ start: after.min, end: after.max })}
+      >
+        {afterLabel}
+      </button>
+    </span>
   );
 }

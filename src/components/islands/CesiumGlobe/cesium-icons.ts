@@ -76,6 +76,45 @@ export function getIconDataUri(type: IconType, color?: string, tier?: number): H
   return 'data:image/svg+xml;base64,' + btoa(svg);
 }
 
+const clusterCache = new Map<string, HTMLCanvasElement>();
+
+/**
+ * The numbered marker of a group of points (map-declutter.ts
+ * clusterOnScreen): the 2D map's `.map-cluster` drawn on a canvas, a dark
+ * disc ringed in the lead point's colour with the count in white. Drawn at
+ * 3× and shown at `clusterMarkerSize(count)`, so it stays crisp.
+ */
+export function clusterIcon(count: number, color: string): HTMLCanvasElement | null {
+  const key = `${count}|${color}`;
+  const cached = clusterCache.get(key);
+  if (cached) return cached;
+  if (typeof document === 'undefined') return null;
+  const k = 3;
+  const size = (count >= 100 ? 30 : count >= 10 ? 26 : 22) * k;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  const r = size / 2;
+  ctx.beginPath();
+  ctx.arc(r, r, r - k, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(13, 17, 23, 0.92)';
+  ctx.fill();
+  ctx.lineWidth = 2 * k;
+  ctx.strokeStyle = color;
+  ctx.beginPath();
+  ctx.arc(r, r, r - 2 * k, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = `600 ${11 * k}px 'JetBrains Mono', monospace`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(String(count), r, r + 0.5 * k);
+  clusterCache.set(key, canvas);
+  return canvas;
+}
+
 /**
  * The source tier as a ring around the icon, the same rule as the 2D map
  * (map-style.ts tierOutline): tier 1 a light ring, tier 4 a dashed grey one,

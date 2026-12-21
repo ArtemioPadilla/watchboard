@@ -156,3 +156,36 @@ describe('clipLabel', () => {
     expect(s).toBe('Russian strike on Chernihiv region energy…');
   });
 });
+
+describe('clusterOnScreen', () => {
+  it('groups projected items within the radius, led by the highest priority', async () => {
+    const { clusterOnScreen } = await import('./map-declutter');
+    const items = [
+      { item: 'a', x: 100, y: 100, priority: 1 },
+      { item: 'b', x: 110, y: 105, priority: 5 },
+      { item: 'c', x: 300, y: 300, priority: 0 },
+      { item: 'd', x: 118, y: 100, priority: 2 },
+    ];
+    // b leads; a (10.4 px away) and d (9.4 px) join it at 24 px, c stays alone.
+    expect(clusterOnScreen(items, 24)).toEqual([['b', 'd', 'a'], ['c']]);
+    // At 10 px, a is just out of b's reach and leads its own group.
+    expect(clusterOnScreen(items, 10)).toEqual([['b', 'd'], ['a'], ['c']]);
+  });
+
+  it('is what clusterByPixels does on the Web Mercator plane', async () => {
+    const { clusterByPixels, clusterOnScreen, worldPx } = await import('./map-declutter');
+    const pts = [
+      { id: 'x', lat: 31.5, lon: 34.45 },
+      { id: 'y', lat: 31.51, lon: 34.46 },
+      { id: 'z', lat: 33.9, lon: 35.5 },
+    ];
+    const byPixels = clusterByPixels(pts, 8, 10).map(c => c.members.map(m => m.id));
+    const onScreen = clusterOnScreen(pts.map(p => ({ item: p.id, ...worldPx(p.lat, p.lon, 8), priority: 0 })), 10);
+    expect(byPixels).toEqual(onScreen);
+  });
+
+  it('sizes a numbered marker by its count', async () => {
+    const { clusterMarkerSize } = await import('./map-declutter');
+    expect([clusterMarkerSize(2), clusterMarkerSize(10), clusterMarkerSize(174)]).toEqual([22, 26, 30]);
+  });
+});

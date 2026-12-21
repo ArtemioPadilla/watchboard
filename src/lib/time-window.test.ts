@@ -254,3 +254,41 @@ describe('eventsInWindow (plan F5)', () => {
     expect(r.shown).toBe(2);
   });
 });
+
+describe('timelineSpans', () => {
+  const today = '2026-12-21';
+  it('splits a finished story whose epilogue is long: the period ends on its end date', async () => {
+    const { timelineSpans } = await import('./time-window');
+    const dates = ['1914-06-28', '1916-07-01', '1918-11-11', '1927-07-24', '2026-04-25', '2026-09-09'];
+    const spans = timelineSpans({ dates, today, live: false, endDate: '1918-11-11' });
+    expect(spans.period).toEqual({ min: '1914-06-28', max: '1918-11-11' });
+    expect(spans.after).toEqual({ min: '1927-07-24', max: '2026-09-09' });
+  });
+
+  it('keeps one range when the epilogue is short, or short beside the period', async () => {
+    const { timelineSpans, timelineRange } = await import('./time-window');
+    // Four months after a 14-year war (mexico-us-conflict).
+    const short = { dates: ['1834-01-01', '1848-02-02', '1848-05-30'], today, live: false, endDate: '1848-02-02' };
+    expect(timelineSpans(short)).toEqual({ period: timelineRange(short) });
+    // A long epilogue, but shorter than half the period (european-conquest-americas).
+    const long = { dates: ['1450-01-01', '1898-01-01', '2026-08-10'], today, live: false, endDate: '1898-01-01' };
+    expect(timelineSpans(long).after).toBeUndefined();
+  });
+
+  it('never splits a live tracker, nor one with nothing in its period', async () => {
+    const { timelineSpans } = await import('./time-window');
+    expect(timelineSpans({ dates: ['2020-01-01', '2026-12-01'], today, live: true, endDate: '2020-06-01' }).after).toBeUndefined();
+    expect(timelineSpans({ dates: ['2024-01-01', '2026-12-01'], today, live: false, endDate: '2020-06-01' }).after).toBeUndefined();
+  });
+
+  it('maps a day to its span', async () => {
+    const { timelineSpans, rangeForDay, spanOf, inSpans } = await import('./time-window');
+    const spans = timelineSpans({ dates: ['2001-09-11', '2001-12-31', '2011-05-02', '2026-09-11'], today, live: false, endDate: '2001-12-31' });
+    expect(spanOf(spans, '2001-10-07')).toBe('period');
+    expect(spanOf(spans, '2011-05-02')).toBe('after');
+    expect(rangeForDay(spans, '2011-05-02')).toBe(spans.after);
+    expect(rangeForDay(spans, '2001-12-31')).toBe(spans.period);
+    expect(inSpans(spans, '2001-09-10')).toBe(false);
+    expect(inSpans(spans, '2026-09-11')).toBe(true);
+  });
+});
