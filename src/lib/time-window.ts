@@ -172,6 +172,41 @@ export function latestBeforeWindow(dates: Iterable<string | undefined>, win: Tim
   return newest || null;
 }
 
+/** Most events an events list draws at once: "All" on a busy war is 1,000+. */
+export const EVENTS_LIST_MAX = 100;
+
+/**
+ * The window's events for a list (plan F5): newest day first, a day keeping
+ * its own order, at most `max`. The panels listed only the window's last
+ * day, so a 7-day window showed one day of events beside a week of map.
+ */
+export function eventsInWindow<T extends { resolvedDate: string }>(
+  events: readonly T[],
+  win: TimeWindow,
+  max = EVENTS_LIST_MAX,
+): { days: { day: string; events: T[] }[]; total: number; shown: number } {
+  const byDay = new Map<string, T[]>();
+  for (const ev of events) {
+    if (!ev.resolvedDate || timeState(ev.resolvedDate, win) !== 'in') continue;
+    const day = ev.resolvedDate.slice(0, 10);
+    const list = byDay.get(day);
+    if (list) list.push(ev); else byDay.set(day, [ev]);
+  }
+  const days: { day: string; events: T[] }[] = [];
+  let total = 0;
+  let shown = 0;
+  for (const day of [...byDay.keys()].sort().reverse()) {
+    const list = byDay.get(day)!;
+    total += list.length;
+    const room = max - shown;
+    if (room <= 0) continue;
+    const take = list.slice(0, room);
+    shown += take.length;
+    days.push({ day, events: take });
+  }
+  return { days, total, shown };
+}
+
 /** Opacity factor of a point before the window: still there, stepped back. */
 export const BEFORE_WINDOW_POINT = 0.3;
 /** Opacity factor of a line before the window: a ghost of its path. */

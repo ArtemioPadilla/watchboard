@@ -80,6 +80,8 @@ export interface ConflictSelectionOptions {
   timeWindow?: TimeWindow;
   /** Items inside the window recede with age (a live tracker, or a replay; plan F4b). */
   aging?: boolean;
+  /** The page must not move on its own (src/lib/motion.ts): ship outlines stop pulsing. */
+  still?: boolean;
 }
 
 /**
@@ -142,6 +144,9 @@ export function useConflictData(
   const winStart = selection.timeWindow?.start;
   const winEnd = selection.timeWindow?.end;
   const aging = !!selection.aging;
+  // Read by the ship pulse every frame; a ref so a change needs no rebuild.
+  const stillRef = useRef(!!selection.still);
+  stillRef.current = !!selection.still;
 
   // ── Points ──
   useEffect(() => {
@@ -192,12 +197,14 @@ export function useConflictData(
       // Pulsing ellipse outline for naval vessels
       const shipEllipseOutline = isShip && features.pulses
         ? new CallbackProperty(() => {
+            if (stillRef.current) return markerColor.withAlpha(0.6);
             const t = performance.now() / 1000;
             const pulse = 0.4 + 0.4 * Math.sin(t * 2.5);
             return markerColor.withAlpha(pulse);
           }, false) as any
         : undefined;
 
+      const markerScale = [1e4, 1.5, 5e6, isShip ? 0.7 : 0.5] as const;
       const entity = viewer.entities.add({
         position: Cartesian3.fromDegrees(pt.lon, pt.lat, altitude),
         name: pt.label,
@@ -205,7 +212,7 @@ export function useConflictData(
           image: iconUri,
           width: size.width,
           height: size.height,
-          scaleByDistance: new NearFarScalar(1e4, 1.5, 5e6, isShip ? 0.7 : 0.5),
+          scaleByDistance: new NearFarScalar(...markerScale),
           verticalOrigin: VerticalOrigin.CENTER,
           horizontalOrigin: HorizontalOrigin.CENTER,
           heightReference: isShip ? HeightReference.RELATIVE_TO_GROUND : HeightReference.NONE,
@@ -253,6 +260,7 @@ export function useConflictData(
           showLabel: pt.showLabel || isFront,
         }, newest),
         offset: size.height / 2 + 4,
+        marker: { r: Math.max(size.width, size.height) / 2, scale: markerScale },
       });
     }
     pointLabelsRef.current = labels;

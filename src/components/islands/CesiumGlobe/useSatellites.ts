@@ -69,6 +69,8 @@ const THEATER_LAT_MAX = 42;
 const THEATER_LON_MIN = 24;
 const THEATER_LON_MAX = 65;
 const STARLINK_CAP = 200;
+/** How often satellite positions are propagated (4 Hz). */
+const SAT_INTERVAL_MS = 250;
 
 // ── FOV Configuration (LEO recon + military only) ──
 const FOV_HALF_ANGLE: Partial<Record<SatGroup, number>> = {
@@ -355,7 +357,17 @@ export function useSatellites(
       entitiesRef.current.push(entity);
     });
 
-    const updatePositions = () => {
+    // SGP4 for every satellite is the costliest thing on the globe; at
+    // globe scale a LEO satellite moves ~2 km in SAT_INTERVAL_MS, far under
+    // a pixel, so 4 Hz looks the same as 60 (audit F5).
+    let last = -Infinity;
+    const updatePositions = (frame: number) => {
+      if (viewer.isDestroyed()) return;
+      if (frame - last < SAT_INTERVAL_MS) {
+        animRef.current = requestAnimationFrame(updatePositions);
+        return;
+      }
+      last = frame;
       const now = simTimeRef ? new Date(simTimeRef.current) : new Date();
       const gmst = satellite.gstime(now);
 
@@ -378,9 +390,8 @@ export function useSatellites(
         }
       });
 
-      if (!viewer.isDestroyed()) {
-        animRef.current = requestAnimationFrame(updatePositions);
-      }
+      viewer.scene.requestRender();
+      animRef.current = requestAnimationFrame(updatePositions);
     };
 
     animRef.current = requestAnimationFrame(updatePositions);

@@ -329,6 +329,8 @@ export default function CesiumControls({
             <div className="globe-ais-key-input">
               <input
                 type="password"
+                autoComplete="off"
+                aria-label="AISStream.io API key"
                 placeholder="AISStream.io API key"
                 value={aisKeyDraft}
                 onChange={e => setAisKeyDraft(e.target.value)}
@@ -339,6 +341,7 @@ export default function CesiumControls({
                 }}
               />
               <button
+                type="button"
                 className="globe-ais-key-save"
                 onClick={() => {
                   if (aisKeyDraft.trim()) onAisApiKeyChange?.(aisKeyDraft.trim());
@@ -355,11 +358,13 @@ export default function CesiumControls({
             <div className="globe-sublabel" style={{ gap: '6px' }}>
               <span style={{ color: '#00ddaa' }}>{t('globe.aisConnected', locale)}</span>
               <button
+                type="button"
                 className="globe-ais-key-clear"
                 onClick={() => onAisApiKeyChange?.('')}
                 title={t('globe.disconnectAis', locale)}
+                aria-label={t('globe.disconnectAis', locale)}
               >
-                &#x2715;
+                <span aria-hidden="true">&#x2715;</span>
               </button>
             </div>
           )}
@@ -407,6 +412,9 @@ export default function CesiumControls({
     </div>
   );
 
+  // "HUD" names the military overlay; a neutral tracker has none (plan F5).
+  const cameraLabel = t(onToggleHud ? 'globe.cameraAndHud' : 'globe.cameraView', locale);
+
   const sections = {
     filters: renderFilters,
     camera: renderCamera,
@@ -418,45 +426,60 @@ export default function CesiumControls({
     <div className="globe-toolbar" ref={toolbarRef}>
       <div className="globe-toolbar-icons">
         <button
+          type="button"
           className={`globe-toolbar-icon${activeSection === 'filters' ? ' active' : ''}`}
           onClick={() => toggle('filters')}
           title={t('globe.filters', locale)}
+          aria-label={t('globe.filters', locale)}
+          aria-expanded={activeSection === 'filters'}
         >
-          <svg viewBox="0 0 16 16" width="16" height="16"><path d="M1 2h14l-5 6v5l-4 2V8z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1 2h14l-5 6v5l-4 2V8z" fill="currentColor"/></svg>
         </button>
         <button
+          type="button"
           className={`globe-toolbar-icon${activeSection === 'camera' ? ' active' : ''}`}
           onClick={() => toggle('camera')}
-          title={t('globe.cameraAndHud', locale)}
+          title={cameraLabel}
+          aria-label={cameraLabel}
+          aria-expanded={activeSection === 'camera'}
         >
-          <svg viewBox="0 0 16 16" width="16" height="16"><path d="M2 4h3l1-2h4l1 2h3v9H2zm6 2a3 3 0 100 6 3 3 0 000-6z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h3l1-2h4l1 2h3v9H2zm6 2a3 3 0 100 6 3 3 0 000-6z" fill="currentColor"/></svg>
         </button>
         {sensorLooks && (
         <button
+          type="button"
           className={`globe-toolbar-icon${activeSection === 'visual' ? ' active' : ''}`}
           onClick={() => toggle('visual')}
           title={t('globe.visualMode', locale)}
+          aria-label={t('globe.visualMode', locale)}
+          aria-expanded={activeSection === 'visual'}
         >
-          <svg viewBox="0 0 16 16" width="16" height="16"><path d="M8 3C4 3 1 8 1 8s3 5 7 5 7-5 7-5-3-5-7-5zm0 8a3 3 0 110-6 3 3 0 010 6z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 3C4 3 1 8 1 8s3 5 7 5 7-5 7-5-3-5-7-5zm0 8a3 3 0 110-6 3 3 0 010 6z" fill="currentColor"/></svg>
         </button>
         )}
         <button
+          type="button"
           className={`globe-toolbar-icon${activeSection === 'layers' ? ' active' : ''}`}
           onClick={() => toggle('layers')}
           title={t('globe.intelLayers', locale)}
+          aria-label={t('globe.intelLayers', locale)}
+          aria-expanded={activeSection === 'layers'}
         >
-          <svg viewBox="0 0 16 16" width="16" height="16"><path d="M8 1L1 5l7 4 7-4zM1 8l7 4 7-4M1 11l7 4 7-4" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1L1 5l7 4 7-4zM1 8l7 4 7-4M1 11l7 4 7-4" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg>
         </button>
         {onShareView && (
           <ShareViewButton buildUrl={onShareView} trigger={shareTrigger} compact className="globe-toolbar-icon" />
         )}
         {onToggleCinematic && (
           <button
+            type="button"
             className={`globe-toolbar-icon${cinematicMode ? ' active cinematic-active' : ''}`}
             onClick={onToggleCinematic}
             title={cinematicMode ? t('globe.exitCinematic', locale) : t('globe.cinematicMode', locale)}
+            aria-label={t('globe.cinematicMode', locale)}
+            aria-pressed={!!cinematicMode}
           >
-            <svg viewBox="0 0 16 16" width="16" height="16">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
               <rect x="1" y="3" width="14" height="10" rx="1" fill="none" stroke="currentColor" strokeWidth="1.3"/>
               <polygon points="6,6 6,10 11,8" fill="currentColor"/>
             </svg>

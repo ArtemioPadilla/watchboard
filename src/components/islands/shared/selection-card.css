@@ -21,8 +21,8 @@
 /* 2D: bottom-left, above the timeline bar, under the category chips. */
 .sel-card--2d {
   left: 12px;
-  bottom: 182px;
-  max-height: calc(100% - 300px);
+  bottom: calc(var(--map-bar-h, 170px) + 12px);
+  max-height: calc(100% - 130px - var(--map-bar-h, 170px));
   min-height: 0;
 }
 

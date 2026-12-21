@@ -54,6 +54,11 @@ test.describe('2D map declutter', () => {
     await expect(page.locator('a.globe-nav-btn')).toHaveCount(0);
   });
 
+  test('the globe of a tracker with nothing mapped says so too', async ({ page }) => {
+    await page.goto('./bts/globe/');
+    await expect(page.locator('[data-testid="globe-empty"]')).toHaveText('No places are mapped for this tracker yet.', { timeout: 60_000 });
+  });
+
   test('a busy tracker keeps its 3D globe button', async ({ page }) => {
     await page.goto('./iran-conflict/');
     await expect(page.locator('a.globe-nav-btn').first()).toHaveAttribute('href', /\/iran-conflict\/globe\/$/);

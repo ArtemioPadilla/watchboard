@@ -21,8 +21,8 @@ import type { FlatEvent } from '../../lib/timeline-utils';
 import { t, tf } from '../../i18n/translations';
 import type { Locale } from '../../i18n/translations';
 import {
-  boundsOf, clusterByPixels, estimateLabelWidth, labelPriority, placeLabels, shortLabel, worldPx,
-  type LabelCandidate, type PixelCluster,
+  boundsOf, clusterByPixels, estimateLabelWidth, labelPriority, markerBox, placeLabels, shortLabel, worldPx,
+  type LabelCandidate, type Obstacle, type PixelCluster,
 } from '../../lib/map-declutter';
 import { useLocale } from '../../i18n/useLocale';
 import { isMotionStill } from '../../lib/motion';
@@ -89,13 +89,18 @@ const LABEL_HEIGHT_PX = 18;
  */
 const PLACE_NAMES_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}';
 
+/** Diameter of a numbered cluster marker. */
+function clusterSize(count: number): number {
+  return count >= 100 ? 30 : count >= 10 ? 26 : 22;
+}
+
 const clusterIcons = new Map<string, L.DivIcon>();
 /** One icon object per count and colour: a new one would make Leaflet rebuild the element, and drop its name. */
 function clusterIcon(count: number, color: string): L.DivIcon {
   const key = `${count}|${color}`;
   let icon = clusterIcons.get(key);
   if (!icon) {
-    const size = count >= 100 ? 30 : count >= 10 ? 26 : 22;
+    const size = clusterSize(count);
     icon = L.divIcon({
       className: 'map-cluster-icon',
       html: `<span class="map-cluster" style="--cluster-color:${color};width:${size}px;height:${size}px">${count}</span>`,
@@ -593,7 +598,20 @@ export default function LeafletMap({
       const lead = c.members[0];
       if (showPermanentLabel(lead) && inWindow(lead) && !selectedPointIds?.has(lead.id)) add(lead, c.members.length > 1 ? 13 : 8);
     }
-    return placeLabels(cands, { always });
+    // A name never covers another marker of the window (audit F5).
+    const obstacles: Obstacle[] = [];
+    const block = (pt: MapPoint, r: number) => {
+      const w = worldPx(pt.lat, pt.lon, zoom);
+      obstacles.push(markerBox(w.x, w.y, r, pt.id));
+    };
+    for (const pt of basePoints) block(pt, 12);
+    for (const pt of frontPoints) if (inWindow(pt)) block(pt, markerRadius(pt.cat, pt.tier));
+    for (const c of clusters) {
+      const lead = c.members[0];
+      if (!c.members.some(inWindow)) continue;
+      block(lead, c.members.length > 1 ? clusterSize(c.members.length) / 2 : markerRadius(lead.cat, lead.tier));
+    }
+    return placeLabels(cands, { always, obstacles });
     // inWindow reads timeWindow.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [zoom, clusters, basePoints, frontPoints, ringPoint, selectionLabel, selectedPointIds, newest, timeWindow?.start, timeWindow?.end]);

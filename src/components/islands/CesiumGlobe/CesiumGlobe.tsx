@@ -29,7 +29,8 @@ import {
   WINDOW_SPEEDS, type TimeWindow,
 } from '../../../lib/time-window';
 import { useWindowPlayback } from '../shared/useWindowPlayback';
-import CesiumEventsPanel from './CesiumEventsPanel';
+import { useMotionPreference } from '../shared/useMotionPreference';
+import EventsPanel from '../shared/EventsPanel';
 import CesiumHud from './CesiumHud';
 import { useSatellites } from './useSatellites';
 import { useFlights } from './useFlights';
@@ -302,6 +303,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   windowRef.current = { win: timeWindow, touched: timeTouched };
 
   const [isPlaying, setIsPlaying] = useState(false);
+  // Reduced motion (src/lib/motion.ts): arcs drawn whole, nothing pulses.
+  const { still } = useMotionPreference();
   const [playbackSpeed, setPlaybackSpeed] = useState<number>(isMission ? 3600 : WINDOW_SPEEDS[0].value);
 
   // Continuous simulation time (ms since epoch): satellites, the terminator,
@@ -724,6 +727,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     features,
     timeWindow,
     aging: live || isPlaying,
+    still,
   });
   // Every label on the globe (points and overlays) placed by priority, never
   // overlapping; none while something is selected, which the halo names.
@@ -764,7 +768,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   }, [points, handleDateChange, flyToPosition]);
 
   // ── Current-date arcs + animated missiles ──
-  useMissiles(cesiumViewer, shownCurrentLines, currentDate, isPlaying, categories, features);
+  useMissiles(cesiumViewer, shownCurrentLines, currentDate, isPlaying, categories, features, still);
 
   // ── Satellite targets — strike/retaliation points for targeting lines ──
   const satTargets = useMemo(
@@ -1028,9 +1032,10 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
             that opened a second INTEL button, and an event opened from the URL
             or the timeline went into a panel nobody could see (audit F3). */}
         {hasPanelInSlot('right', 'intel') && (
-          <CesiumEventsPanel
+          <EventsPanel
+            variant="globe"
             events={events}
-            currentDate={currentDate}
+            window={timeWindow}
             isOpen={eventsOpen}
             onToggle={() => setEventsOpen(prev => !prev)}
             activeEventId={cinematicMode ? cinematicEventId : urlEventId ?? undefined}
@@ -1049,6 +1054,14 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
 
       {/* The selection card (desktop); phones show it in the sheet's Detail tab */}
       {!isMobile && selectionCard('3d')}
+
+      {/* A tracker with nothing mapped says so, as the 2D map does (its
+          globe page is still built, though no button offers it). */}
+      {!isMission && points.length === 0 && lines.length === 0 && (
+        <div className="map-empty globe-empty" role="status" data-testid="globe-empty">
+          {t('map.emptyTracker', locale)}
+        </div>
+      )}
 
       {selectedRadioFeature && (
         <RadioStationCard station={selectedRadioFeature} onClose={() => setSelectedRadioFeature(null)} className="globe-radio-card" />
@@ -1161,7 +1174,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
       {/* Mobile bottom sheet — replaces all desktop panels on small screens */}
       {isMobile && (
         <GlobeMobileSheet
-          currentDate={currentDate}
+          timeWindow={timeWindow}
           events={events}
           missionTrajectory={missionTrajectory}
           telemetryRef={layout.missionTimelineHeader ? telemetryRef : undefined}

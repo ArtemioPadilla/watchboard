@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HIDE_BELOW_PX, MIN_LABEL_PX, readableLabelScaling, renderedLabelPx } from './globe-label-size';
+import { HIDE_BELOW_PX, MIN_LABEL_PX, readableLabelScaling, renderedLabelPx, nearFarScale } from './globe-label-size';
 
 // The globe's label layers as they were before the audit: font px and
 // scaleByDistance (near, nearScale, far, farScale), plus their cutoff.
@@ -42,5 +42,15 @@ describe('readableLabelScaling', () => {
     const big = readableLabelScaling(14, 1e5, 1.2, 6e6, 0.5);
     expect(big.maxDistance).toBe(Infinity);
     expect(big.fontPx).toBe(14);
+  });
+
+  it('scales a marker the way the billboard shader does', () => {
+    expect(nearFarScale(1e4, 1.5, 5e6, 0.5, 1e3)).toBe(1.5);
+    expect(nearFarScale(1e4, 1.5, 5e6, 0.5, 1e7)).toBe(0.5);
+    // Halfway in distance is three quarters of the way in scale: t = 0.25
+    // on the squares, 0.25^0.2 = 0.76, so 1.5 − 0.76 = 0.74 (linear: 1.0).
+    const mid = nearFarScale(1e4, 1.5, 5e6, 0.5, 2.5e6);
+    expect(mid).toBeGreaterThan(0.73);
+    expect(mid).toBeLessThan(0.75);
   });
 });

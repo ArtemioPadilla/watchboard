@@ -1,9 +1,10 @@
 // src/components/islands/mobile/MobileMapTab.tsx
-import { useState, useMemo, useCallback, lazy, Suspense } from 'react';
+import { useState, useMemo, useCallback, useEffect, useRef, lazy, Suspense } from 'react';
 import IntelMap from '../IntelMap';
 import { eventGroupColor } from '../../../lib/map-style';
 import { eventTypeBadge, eventTypeGroupId } from '../../../lib/ontology/event-types';
 import { useLocale } from '../../../i18n/useLocale';
+import { t } from '../../../i18n/translations';
 import type { MapPoint, MapLine, KpiItem, Meta } from '../../../lib/schemas';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import type { MapCategory } from '../../../lib/map-utils';
@@ -45,11 +46,36 @@ export default function MobileMapTab({
   mapCenter, mapBounds, trackerSlug, liveLayers, staticLayers, radioCountryCodes, mapProfile,
   meta, cameraPresets, isHistorical, endDate, clocks,
 }: Props) {
+  const locale = useLocale();
   const topKpis = kpis.slice(0, 5);
   const [globeState, setGlobeState] = useState<GlobeState>('prompt');
   const [cardDismissed, setCardDismissed] = useState(false);
   const [legendOpen, setLegendOpen] = useState(false);
   const [controlsExpanded, setControlsExpanded] = useState(false);
+  // "More" sits on the time bar's top-right corner. It was 90 px from the
+  // map's bottom, which since the histogram bar (F4) put it on the latest
+  // event card, over that card's close button (audit F5).
+  const mapBoxRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = mapBoxRef.current;
+    if (!box || typeof ResizeObserver === 'undefined') return;
+    const watched = new Set<Element>();
+    const set = () => {
+      const bar = box.querySelector<HTMLElement>('.utl-bar');
+      if (!bar) return;
+      if (!watched.has(bar)) { watched.add(bar); ro.observe(bar); }
+      const top = bar.getBoundingClientRect().top - box.getBoundingClientRect().top;
+      box.style.setProperty('--mtab-bar-top', `${Math.round(top)}px`);
+      box.dataset.barTop = '';
+    };
+    const ro = new ResizeObserver(set);
+    ro.observe(box);
+    // IntelMap mounts its bar after the map's first render.
+    const mo = new MutationObserver(set);
+    mo.observe(box, { childList: true, subtree: true });
+    set();
+    return () => { ro.disconnect(); mo.disconnect(); };
+  }, [mode]);
 
   const toggleLegend = useCallback(() => setLegendOpen(prev => !prev), []);
   const toggleControls = useCallback(() => setControlsExpanded(prev => !prev), []);
@@ -71,7 +97,7 @@ export default function MobileMapTab({
   return (
     <div className="mtab-map-tab">
       {topKpis.length > 0 && (
-        <div className="mtab-kpi-row" aria-label="Key indicators">
+        <div className="mtab-kpi-row" role="group" aria-label={t('mobile.keyIndicators', locale)}>
           {topKpis.map(kpi => (
             <span key={kpi.id} className={`mtab-kpi ${kpi.color}`}>
               <span className="mtab-kpi-val">{kpi.value}</span>
@@ -87,20 +113,21 @@ export default function MobileMapTab({
       )}
 
       {mode === '2d' ? (
-        <div className={`mtab-map-container${legendOpen ? ' mtab-legend-active' : ''}${controlsExpanded ? ' mtab-controls-expanded' : ''}`}>
+        <div ref={mapBoxRef} className={`mtab-map-container${legendOpen ? ' mtab-legend-active' : ''}${controlsExpanded ? ' mtab-controls-expanded' : ''}`}>
           <button
             className="mtab-legend-toggle"
             onClick={toggleLegend}
-            aria-label={legendOpen ? 'Hide legend' : 'Show legend'}
+            aria-expanded={legendOpen}
           >
-            {legendOpen ? '\u2715' : '\u2630'} Layers
+            <span aria-hidden="true">{legendOpen ? '\u2715' : '\u2630'}</span> {t('mobile.layers', locale)}
           </button>
           <button
             className="mtab-timeline-expand"
             onClick={toggleControls}
-            aria-label={controlsExpanded ? 'Collapse timeline controls' : 'Expand timeline controls'}
+            aria-expanded={controlsExpanded}
+            aria-label={t(controlsExpanded ? 'mobile.lessLabel' : 'mobile.moreLabel', locale)}
           >
-            {controlsExpanded ? '\u25B2 Less' : '\u25BC More'}
+            <span aria-hidden="true">{controlsExpanded ? '\u25B2' : '\u25BC'}</span> {t(controlsExpanded ? 'mobile.less' : 'mobile.more', locale)}
           </button>
           <IntelMap
             points={points}
@@ -123,13 +150,11 @@ export default function MobileMapTab({
           {globeState === 'prompt' && (
             <div className="mtab-3d-placeholder">
               <div className="mtab-3d-icon">🌍</div>
-              <p className="mtab-3d-title">3D Intelligence Globe</p>
-              <p className="mtab-3d-hint">
-                Load the interactive 3D globe with satellite tracking, missile animations, and real-time data overlays.
-              </p>
-              <p className="mtab-3d-size">~3 MB download</p>
-              <button className="mtab-3d-load-btn" onClick={handleLoadGlobe}>
-                Load 3D Globe
+              <p className="mtab-3d-title">{t('mobile.globeTitle', locale)}</p>
+              <p className="mtab-3d-hint">{t('mobile.globeHint', locale)}</p>
+              <p className="mtab-3d-size">{t('mobile.globeSize', locale)}</p>
+              <button type="button" className="mtab-3d-load-btn" onClick={handleLoadGlobe}>
+                {t('mobile.loadGlobe', locale)}
               </button>
             </div>
           )}
@@ -140,8 +165,8 @@ export default function MobileMapTab({
                 fallback={
                   <div className="mtab-3d-placeholder">
                     <div className="mtab-3d-spinner" />
-                    <p className="mtab-3d-title">Loading 3D Globe...</p>
-                    <p className="mtab-3d-hint">Downloading Cesium engine and map tiles</p>
+                    <p className="mtab-3d-title">{t('mobile.loadingGlobe', locale)}</p>
+                    <p className="mtab-3d-hint">{t('mobile.loadingGlobeHint', locale)}</p>
                   </div>
                 }
               >
@@ -168,10 +193,10 @@ export default function MobileMapTab({
 
           {globeState === 'error' && (
             <div className="mtab-3d-placeholder">
-              <p className="mtab-3d-title">Failed to load 3D Globe</p>
-              <p className="mtab-3d-hint">Check your connection and try again.</p>
-              <button className="mtab-3d-load-btn" onClick={handleLoadGlobe}>
-                Retry
+              <p className="mtab-3d-title">{t('mobile.globeFailed', locale)}</p>
+              <p className="mtab-3d-hint">{t('mobile.globeFailedHint', locale)}</p>
+              <button type="button" className="mtab-3d-load-btn" onClick={handleLoadGlobe}>
+                {t('mobile.retry', locale)}
               </button>
             </div>
           )}
@@ -216,7 +241,7 @@ function MapEventCard({ event, onDismiss }: { event: FlatEvent; onDismiss: () =>
       <button
         className="mtab-map-event-dismiss"
         onClick={onDismiss}
-        aria-label="Dismiss"
+        aria-label={t('mobile.dismiss', locale)}
       >
         ✕
       </button>
