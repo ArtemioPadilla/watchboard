@@ -146,3 +146,13 @@ describe('shortLabel', () => {
     expect(s).toBe('Houthi Strikes Confirmed…');
   });
 });
+
+describe('clipLabel', () => {
+  it('keeps a colon and a dash (a headline, not a place name) and cuts only at a word', async () => {
+    const { clipLabel, SELECTED_LABEL_MAX_CHARS } = await import('./map-declutter');
+    expect(clipLabel('Ukraine: drones hit Kyiv', SELECTED_LABEL_MAX_CHARS)).toBe('Ukraine: drones hit Kyiv');
+    const s = clipLabel('Russian strike on Chernihiv region energy facility leaves about 124,000 consumers without power', SELECTED_LABEL_MAX_CHARS);
+    expect(s.length).toBeLessThanOrEqual(SELECTED_LABEL_MAX_CHARS);
+    expect(s).toBe('Russian strike on Chernihiv region energy…');
+  });
+});

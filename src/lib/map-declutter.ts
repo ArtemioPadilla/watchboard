@@ -73,7 +73,15 @@ export function shortLabel(label: string, max = LABEL_MAX_CHARS): string {
   let s = label.split(/\s+[—–]\s+|:\s+/)[0];
   const bare = s.replace(/\s*\([^)]*\)/g, '').trim();
   if (bare) s = bare;
-  s = s.trim();
+  return clipLabel(s, max);
+}
+
+/** Longest name the selected point's tag on the map shows; the card has the rest. */
+export const SELECTED_LABEL_MAX_CHARS = 48;
+
+/** `label` cut at a word to at most `max` characters, with an ellipsis when cut. */
+export function clipLabel(label: string, max: number): string {
+  const s = label.trim();
   if (s.length <= max) return s;
   const cut = s.slice(0, max - 1);
   const space = cut.lastIndexOf(' ');

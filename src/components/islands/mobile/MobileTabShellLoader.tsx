@@ -2,10 +2,11 @@
  * Thin loader that fetches tracker data on mount instead of receiving it as inline props.
  * Reduces HTML size by ~1.6MB per tracker page.
  */
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useMemo } from 'react';
 import type { MapCategory } from '../../../lib/map-utils';
 import { useTrackerData } from '../shared/useTrackerData';
 import { t, type Locale } from '../../../i18n/translations';
+import { withEventPlaces } from '../../../lib/event-places-view';
 
 const MobileTabShell = lazy(() => import('./MobileTabShell'));
 
@@ -37,8 +38,13 @@ interface Props {
 
 export default function MobileTabShellLoader(props: Props) {
   const { data, error } = useTrackerData(props.dataUrl ?? `/api/data/${props.trackerSlug}.json`);
+  // Recent events placed from their titles (event-places.ts) join the points.
+  const merged = useMemo(
+    () => data ? withEventPlaces(data.mapPoints, props.categories, data.eventPlaces, data.events, props.locale ?? 'en') : null,
+    [data, props.categories, props.locale],
+  );
 
-  if (!data) {
+  if (!data || !merged) {
     return (
       <div role={error ? 'alert' : undefined} style={{ width: '100vw', height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', background: 'var(--bg-primary)', color: 'var(--text-muted)', fontFamily: "'JetBrains Mono', monospace", fontSize: '0.8rem' }}>
         {error ? t('trackerData.loadError', props.locale ?? 'en') : 'Loading…'}
@@ -54,10 +60,10 @@ export default function MobileTabShellLoader(props: Props) {
         trackerSlug={props.trackerSlug}
         globeEnabled={props.globeEnabled}
         isHistorical={props.isHistorical}
-        mapPoints={data.mapPoints}
+        mapPoints={merged.points}
         mapLines={data.mapLines}
         events={data.events}
-        categories={props.categories}
+        categories={merged.categories}
         mapCenter={props.mapCenter}
         mapBounds={props.mapBounds}
         liveLayers={props.liveLayers}

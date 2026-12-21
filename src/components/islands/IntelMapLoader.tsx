@@ -6,9 +6,10 @@ import type { MapCategory } from '../../lib/map-utils';
 import type { MapProfile } from '../../lib/map-profile';
 import { useTrackerData } from './shared/useTrackerData';
 import { t, type Locale } from '../../i18n/translations';
+import { withEventPlaces } from '../../lib/event-places-view';
 
 // Lazy-load the actual IntelMap to keep the loader chunk small
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useMemo } from 'react';
 const IntelMap = lazy(() => import('./IntelMap'));
 
 interface Props {
@@ -33,8 +34,13 @@ interface Props {
 
 export default function IntelMapLoader({ trackerSlug, dataUrl, locale = 'en', categories, mapCenter, mapBounds, weatherPoints, liveLayers, staticLayers, radioCountryCodes, mapProfile, isHistorical, endDate }: Props) {
   const { data, error } = useTrackerData(dataUrl ?? `/api/data/${trackerSlug}.json`);
+  // Recent events placed from their titles (event-places.ts) join the points.
+  const merged = useMemo(
+    () => data ? withEventPlaces(data.mapPoints, categories ?? [], data.eventPlaces, data.events, locale) : null,
+    [data, categories, locale],
+  );
 
-  if (!data) {
+  if (!data || !merged) {
     return (
       <div role={error ? 'alert' : undefined} style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)', fontFamily: "'JetBrains Mono', monospace", fontSize: '0.7rem' }}>
         {error ? t('trackerData.loadError', locale) : 'Loading map data…'}
@@ -45,10 +51,10 @@ export default function IntelMapLoader({ trackerSlug, dataUrl, locale = 'en', ca
   return (
     <Suspense fallback={<div style={{ width: '100%', height: '100%' }} />}>
       <IntelMap
-        points={data.mapPoints}
+        points={merged.points}
         lines={data.mapLines}
         events={data.events}
-        categories={categories}
+        categories={merged.categories}
         mapCenter={mapCenter}
         mapBounds={mapBounds}
         weatherPoints={weatherPoints}

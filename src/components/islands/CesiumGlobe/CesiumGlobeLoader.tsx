@@ -9,12 +9,13 @@
  * arrives, so the two downloads overlap. A failed request shows an error
  * instead of "Loading…" forever (docs/silent-failure-patterns.md).
  */
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { CesiumGlobeProps } from './CesiumGlobe';
 import type { MissionTrajectory } from '../../../lib/schemas';
 import { useTrackerData } from '../shared/useTrackerData';
 import { useLocale } from '../../../i18n/useLocale';
 import { t } from '../../../i18n/translations';
+import { withEventPlaces } from '../../../lib/event-places-view';
 
 const loadGlobe = () => import('./CesiumGlobe');
 const globeChunk = typeof window === 'undefined' ? null : loadGlobe();
@@ -72,18 +73,24 @@ export default function CesiumGlobeLoader({ dataUrl, missionUrl, ...rest }: Prop
   const { data, error } = useTrackerData(dataUrl ?? `/api/data/${rest.trackerSlug}.json`);
   const mission = useMission(missionUrl);
   const failed = error ?? mission.error;
+  // Recent events placed from their titles (event-places.ts) join the points.
+  const merged = useMemo(
+    () => data ? withEventPlaces(data.mapPoints, rest.categories ?? [], data.eventPlaces, data.events, locale) : null,
+    [data, rest.categories, locale],
+  );
 
   if (failed) {
     return <div role="alert" style={STATUS_STYLE} data-testid="globe-load-error">{t('trackerData.loadError', locale)}</div>;
   }
-  if (!data || !mission.done) {
+  if (!data || !merged || !mission.done) {
     return <div role="status" style={STATUS_STYLE} data-testid="globe-loading">{t('mobile.loadingGlobe', locale)}</div>;
   }
   return (
     <Suspense fallback={<div role="status" style={STATUS_STYLE}>{t('mobile.loadingGlobe', locale)}</div>}>
       <CesiumGlobe
         {...rest}
-        points={data.mapPoints}
+        categories={merged.categories}
+        points={merged.points}
         lines={data.mapLines}
         events={data.events}
         kpis={data.kpis}

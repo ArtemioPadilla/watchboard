@@ -9,6 +9,7 @@ import type { TrackerData } from './data';
 import type { Locale } from '../i18n/translations';
 import { flattenTimelineEvents, type FlatEvent } from './timeline-utils';
 import type { EnglishFallback } from './fallback-lang';
+import type { EventPlaceRecord } from './event-places-view';
 
 export interface TrackerDataPayload {
   mapPoints: TrackerData['mapPoints'];
@@ -24,6 +25,11 @@ export interface TrackerDataPayload {
   econ: TrackerData['econ'];
   claims: TrackerData['claims'];
   political: TrackerData['political'];
+  /**
+   * Recent events placed on the map from their titles (event-places.ts):
+   * live trackers only, from the English data in every locale.
+   */
+  eventPlaces?: EventPlaceRecord[];
   /**
    * Localized payloads only: the events and era labels served from the English
    * files, so the timeline marks them `lang="en"` (fallback-lang.ts).
@@ -43,8 +49,9 @@ export interface PayloadEnglishFallback extends Pick<EnglishFallback, 'eventIds'
 /**
  * @param opts.englishFallback include `data.englishFallback` (the localized
  *   endpoint does; the English payload has nothing to mark).
+ * @param opts.eventPlaces the tracker's placed events (eventPlacesFor()).
  */
-export function buildTrackerDataPayload(data: TrackerData, opts: { englishFallback?: boolean } = {}): TrackerDataPayload {
+export function buildTrackerDataPayload(data: TrackerData, opts: { englishFallback?: boolean; eventPlaces?: EventPlaceRecord[] } = {}): TrackerDataPayload {
   const payload: TrackerDataPayload = {
     mapPoints: data.mapPoints,
     mapLines: data.mapLines,
@@ -60,6 +67,7 @@ export function buildTrackerDataPayload(data: TrackerData, opts: { englishFallba
     claims: data.claims,
     political: data.political,
   };
+  if (opts.eventPlaces?.length) payload.eventPlaces = opts.eventPlaces;
   if (opts.englishFallback && data.englishFallback) {
     const english = new Set(data.englishFallback.eventIds);
     const allEvents = payload.timeline.every((era) => era.events.every((ev) => english.has(ev.id)));
