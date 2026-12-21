@@ -48,6 +48,12 @@ interface BaseProps {
   range: DateRange;
   /** The tracker's spans (time-window.ts timelineSpans): with an "after", the bar offers both. */
   spans?: TimelineSpans;
+  /**
+   * "How it unfolded" (story-replay.ts): offered when the window holds at
+   * least two items to replay; `replayCount` is how many.
+   */
+  onReplay?: () => void;
+  replayCount?: number;
   window: TimeWindow;
   /** The reader moved the window: handles, presets, event steps, a click on the bars. */
   onWindowChange: (win: TimeWindow) => void;
@@ -117,6 +123,8 @@ export default function UnifiedTimelineBar(props: Props) {
     onShowLatest,
     context,
     spans,
+      onReplay,
+    replayCount,
   } = props;
 
   const [showSpeeds, setShowSpeeds] = useState(false);
@@ -336,7 +344,8 @@ export default function UnifiedTimelineBar(props: Props) {
         )}
       </div>
 
-      {/* ── Row 2: window presets ── */}
+      {/* ── Row 2: window presets, and the replay ── */}
+      <div className="utl-presets-row">
       <div className="utl-presets" role="group" aria-label={t('timeline.windowGroup', locale)}>
         {WINDOW_PRESETS.map(p => {
           const label = t(p.id === '7d' ? 'timeline.window7d' : p.id === '30d' ? 'timeline.window30d' : 'timeline.windowAll', locale);
@@ -357,6 +366,18 @@ export default function UnifiedTimelineBar(props: Props) {
         {spans?.after && (
           <SpanSwitch spans={spans} range={range} events={events} locale={locale} onWindowChange={onWindowChange} />
         )}
+      </div>
+      {onReplay && (replayCount ?? 0) > 1 && (
+        <button
+          type="button"
+          className="utl-replay"
+          onClick={onReplay}
+          title={tf('replay.startTitle', locale, { n: replayCount ?? 0 })}
+          data-testid="replay-start"
+        >
+          <span aria-hidden="true">&#9654;</span> {t('replay.start', locale)}
+        </button>
+      )}
       </div>
 
       {/* ── Row 3: the bars and the two handles ── */}

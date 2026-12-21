@@ -7,6 +7,7 @@ import type { MapCategory } from '../../../lib/map-utils';
 import { useTrackerData } from '../shared/useTrackerData';
 import { t, type Locale } from '../../../i18n/translations';
 import { withEventPlaces } from '../../../lib/event-places-view';
+import { AlsoInContext } from '../shared/AlsoInContext';
 
 const MobileTabShell = lazy(() => import('./MobileTabShell'));
 
@@ -53,40 +54,42 @@ export default function MobileTabShellLoader(props: Props) {
   }
 
   return (
-    <Suspense fallback={<div style={{ width: '100vw', height: '100vh' }} />}>
-      <MobileTabShell
-        operationName={props.operationName}
-        languageLink={props.languageLink}
-        trackerSlug={props.trackerSlug}
-        globeEnabled={props.globeEnabled}
-        isHistorical={props.isHistorical}
-        mapPoints={merged.points}
-        mapLines={data.mapLines}
-        events={data.events}
-        categories={merged.categories}
-        mapCenter={props.mapCenter}
-        mapBounds={props.mapBounds}
-        liveLayers={props.liveLayers}
-        staticLayers={props.staticLayers}
-        radioCountryCodes={props.radioCountryCodes}
-        kpis={data.kpis}
-        meta={data.meta}
-        cameraPresets={props.cameraPresets}
-        endDate={props.endDate}
-        clocks={props.clocks}
-        heroSubtitle={data.meta.heroSubtitle}
-        casualties={data.casualties}
-        econ={data.econ}
-        claims={data.claims}
-        political={data.political}
-        timeline={data.timeline}
-        strikeTargets={data.strikeTargets}
-        retaliationData={data.retaliationData}
-        assetsData={data.assetsData}
-        militaryTabs={props.militaryTabs}
-        englishFallback={data.englishFallback}
-        allEnglish={props.allEnglish}
-      />
-    </Suspense>
+    <AlsoInContext.Provider value={data.alsoIn}>
+      <Suspense fallback={<div style={{ width: '100vw', height: '100vh' }} />}>
+        <MobileTabShell
+          operationName={props.operationName}
+          languageLink={props.languageLink}
+          trackerSlug={props.trackerSlug}
+          globeEnabled={props.globeEnabled}
+          isHistorical={props.isHistorical}
+          mapPoints={merged.points}
+          mapLines={data.mapLines}
+          events={data.events}
+          categories={merged.categories}
+          mapCenter={props.mapCenter}
+          mapBounds={props.mapBounds}
+          liveLayers={props.liveLayers}
+          staticLayers={props.staticLayers}
+          radioCountryCodes={props.radioCountryCodes}
+          kpis={data.kpis}
+          meta={data.meta}
+          cameraPresets={props.cameraPresets}
+          endDate={props.endDate}
+          clocks={props.clocks}
+          heroSubtitle={data.meta.heroSubtitle}
+          casualties={data.casualties}
+          econ={data.econ}
+          claims={data.claims}
+          political={data.political}
+          timeline={data.timeline}
+          strikeTargets={data.strikeTargets}
+          retaliationData={data.retaliationData}
+          assetsData={data.assetsData}
+          militaryTabs={props.militaryTabs}
+          englishFallback={data.englishFallback}
+          allEnglish={props.allEnglish}
+        />
+      </Suspense>
+    </AlsoInContext.Provider>
   );
 }

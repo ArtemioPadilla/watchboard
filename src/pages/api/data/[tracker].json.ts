@@ -15,6 +15,7 @@ import { loadAllTrackers } from '../../../lib/tracker-registry';
 import { loadTrackerData } from '../../../lib/data';
 import { buildTrackerDataPayload } from '../../../lib/tracker-data-payload';
 import { eventPlacesFor } from '../../../lib/event-places-build';
+import { alsoInForMap, mapItemIds } from '../../../lib/also-in-build';
 
 export const getStaticPaths: GetStaticPaths = () => {
   const trackers = loadAllTrackers();
@@ -29,7 +30,9 @@ export const getStaticPaths: GetStaticPaths = () => {
 export const GET: APIRoute = ({ props }) => {
   const config = props.config;
   const data = loadTrackerData(config.slug, config.eraLabel);
-  const payload = buildTrackerDataPayload(data, { eventPlaces: eventPlacesFor(config, data) });
+  const eventPlaces = eventPlacesFor(config, data);
+  const alsoIn = alsoInForMap(config.slug, mapItemIds(data, eventPlaces));
+  const payload = buildTrackerDataPayload(data, { eventPlaces, alsoIn });
 
   return new Response(JSON.stringify(payload), {
     headers: { 'Content-Type': 'application/json' },

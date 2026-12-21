@@ -11,6 +11,10 @@ import {
   reconcileSelection, isolate, selectionAnchor, selectedPointIds, selectionDate,
 } from '../../lib/map-selection';
 import SelectionCard from './shared/SelectionCard';
+import ReplayBar from './shared/ReplayBar';
+import { useStoryReplay } from './shared/useStoryReplay';
+import { useMotionPreference } from './shared/useMotionPreference';
+import { replaySteps, replayWindow, type ReplayStep } from '../../lib/story-replay';
 import {
   timelineSpans, rangeForDay, inSpans, isLiveTracker, defaultWindow, windowFromParams, windowEndingOn, timeViewParams, lineTimeFactor, latestBeforeWindow,
   WINDOW_SPEEDS, type TimeWindow,
@@ -269,17 +273,31 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   // Playback: the window moves one bar of the histogram per tick and loops.
   useWindowPlayback(isPlaying, playbackSpeed, dateRange, setTimeWindow);
 
+  // A replay in progress (below) ends when the reader takes the time over,
+  // leaving the window where the reader puts it.
+  const replayBase = useRef<TimeWindow | null>(null);
+  const replayOpener = useRef<HTMLElement | null>(null);
+  const replayRef = useRef<{ active: boolean; stop: () => void }>({ active: false, stop: () => {} });
+  const endReplayForReader = useCallback(() => {
+    if (!replayRef.current.active) return;
+    replayBase.current = null;
+    replayOpener.current = null;
+    replayRef.current.stop();
+  }, []);
+
   const togglePlay = useCallback(() => {
+    endReplayForReader();
     setTimeTouched(true);
     setIsPlaying(prev => !prev);
-  }, []);
+  }, [endReplayForReader]);
 
   /** The reader moved the window: playback stops there. */
   const changeWindow = useCallback((win: TimeWindow) => {
+    endReplayForReader();
     setIsPlaying(false);
     setTimeTouched(true);
     setTimeWindow(win);
-  }, []);
+  }, [endReplayForReader]);
 
   // The map lags its events (plan F4b): a window with nothing it draws says
   // so in the bar and offers the map's latest day.
@@ -405,6 +423,54 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     setTimeTouched(true);
     setTimeWindow(prev => windowEndingOn(prev, date, rangeForDay(spans, date)));
   }, [spans]);
+  // "How it unfolded" (audit F6, story-replay.ts): the window's items, or a
+  // pile's, one at a time in the order they happened. Each step selects its
+  // item, flies to it and ends the window on its day; the end puts back the
+  // reader's window.
+  const { still } = useMotionPreference();
+  const replayable = useMemo(() => {
+    const shownCat = (cat: string) => activeFilters.has(catIndex.resolve(cat).filterId);
+    return replaySteps({ points: points.filter(p => shownCat(p.cat)), lines: lines.filter(l => shownCat(l.cat)), events, window: timeWindow });
+  }, [points, lines, events, timeWindow, activeFilters, catIndex]);
+  const replay = useStoryReplay({
+    still,
+    onStep: (step, i, steps) => {
+      setIsPlaying(false);
+      setTimeTouched(true);
+      setTimeWindow(replayWindow(steps, i, replayBase.current ?? windowRef.current.win));
+      setIsolated(false);
+      setSelection({ kind: step.kind, id: step.id });
+      setFocus({ lat: step.lat, lon: step.lon, key: Date.now() });
+    },
+    onEnd: () => {
+      if (replayBase.current) setTimeWindow(replayBase.current);
+      replayBase.current = null;
+      setSelection(null);
+      replayOpener.current?.focus?.({ preventScroll: true });
+      replayOpener.current = null;
+    },
+  });
+  replayRef.current = { active: replay.active, stop: replay.stop };
+  const startReplay = replay.start;
+  const beginReplay = useCallback((steps: ReplayStep[]) => {
+    if (steps.length === 0) return;
+    replayBase.current = windowRef.current.win;
+    replayOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    trackEvent('map_replay_started', { steps: steps.length, context: '2d' });
+    startReplay(steps);
+  }, [startReplay]);
+  const replayPile = useMemo(() => (
+    selection?.kind === 'stack'
+      ? () => beginReplay(replaySteps({ points, lines, events, window: timeWindow, only: selection.ids }))
+      : undefined
+  ), [selection, points, lines, events, timeWindow, beginReplay]);
+  const replayStep = replay.active ? replay.steps[replay.index] : undefined;
+  const replayItemLabel = replayStep
+    ? (replayStep.kind === 'point' ? points.find(p => p.id === replayStep.id)?.label : lines.find(l => l.id === replayStep.id)?.label)
+    : undefined;
+  // Clearing the selection during a replay ends the replay.
+  const dismissSelection = replay.active ? replay.stop : clearSelection;
+
   // Esc clears the selection (the dossier and dialogs handle their own Esc first).
   useEffect(() => {
     if (!selection) return;
@@ -466,7 +532,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
           onSelectPoint={handleSelectPoint}
           onSelectLine={handleSelectLine}
           onSelectStack={handleSelectStack}
-          onBackgroundClick={selection ? clearSelection : undefined}
+          onBackgroundClick={selection ? dismissSelection : undefined}
           selectedPointIds={selectedIds}
           selectedLineId={selection?.kind === 'line' ? selection.id : undefined}
           selectionLabel={selection?.kind === 'stack' ? tf('selection.stackCount', locale, { n: selection.ids.length }) : undefined}
@@ -549,11 +615,26 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
             events={events}
             trackerSlug={trackerSlug}
             isolated={isolated}
-            onClose={clearSelection}
+            onClose={dismissSelection}
             onCenter={centreSelection}
             onShowOnTimeline={showOnTimeline}
             onToggleIsolate={() => setIsolated(v => !v)}
             onPick={setSelection}
+            onReplayPile={replayPile}
+            replay={replay.active && replay.steps[replay.index] ? (
+              <ReplayBar
+                step={replay.steps[replay.index]}
+                index={replay.index}
+                total={replay.steps.length}
+                playing={replay.playing}
+                onPrev={replay.prev}
+                onNext={replay.next}
+                onToggle={replay.toggle}
+                onClose={replay.stop}
+                titleLang={locale !== 'en' && replay.steps[replay.index].eventId ? 'en' : undefined}
+                itemLabel={replayItemLabel}
+              />
+            ) : undefined}
           />
         )}
 
@@ -580,6 +661,8 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
           spans={spans}
           window={timeWindow}
           onWindowChange={changeWindow}
+          onReplay={replay.active ? undefined : () => beginReplay(replayable)}
+          replayCount={replayable.length}
           isPlaying={isPlaying}
           playbackSpeed={playbackSpeed}
           events={events}

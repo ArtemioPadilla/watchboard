@@ -8,8 +8,12 @@
  *
  * Actions, after Palantir Map's selection panel: Center, See on timeline,
  * Only this (hide everything else) / Show all.
+ *
+ * "Also in…" (audit F6): when the selected item's event shares a happening
+ * with other trackers (AlsoInContext, from the dashboard payload), the card
+ * lists their events with a link to each one's page.
  */
-import { useEffect, useRef } from 'react';
+import { useContext, useEffect, useId, useRef, type ReactNode } from 'react';
 import type { MapLine, MapPoint } from '../../../lib/schemas';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import { buildCategoryIndex, formatLatLon, type MapCategoryDef } from '../../../lib/map-style';
@@ -17,6 +21,8 @@ import { eventHrefFor, type MapSelection } from '../../../lib/map-selection';
 import { tierClass, tierLabelFull, WEAPON_TYPE_LABELS, STATUS_LABELS } from '../map-helpers';
 import { t, tf } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
+import { alsoInHref, alsoInTrackerName } from '../../../lib/also-in';
+import { AlsoInContext } from './AlsoInContext';
 import './selection-card.css';
 
 /** Something picked on the globe that is not tracker data (a quake, a satellite…). */
@@ -43,11 +49,15 @@ interface Props {
   onPick: (sel: MapSelection) => void;
   /** Placement: beside the Leaflet map, over the globe, or inside the globe's mobile sheet. */
   variant: '2d' | '3d' | 'sheet';
+  /** "How it unfolded" controls (ReplayBar), shown above the item while a replay runs. */
+  replay?: ReactNode;
+  /** Offered on a pile: replay its items in the order they happened. */
+  onReplayPile?: () => void;
 }
 
 export default function SelectionCard({
   selection, generic, points, lines, categories, events = [], trackerSlug, isolated,
-  onClose, onCenter, onShowOnTimeline, onToggleIsolate, onPick, variant,
+  onClose, onCenter, onShowOnTimeline, onToggleIsolate, onPick, variant, replay, onReplayPile,
 }: Props) {
   const locale = useLocale();
   const index = buildCategoryIndex(categories);
@@ -70,6 +80,11 @@ export default function SelectionCard({
   const date = point?.date ?? line?.date ?? pile[0]?.date;
   const href = point ? eventHrefFor(point.id, events, trackerSlug, base)
     : line ? eventHrefFor(line.id, events, trackerSlug, base) : undefined;
+  const alsoInIndex = useContext(AlsoInContext);
+  const alsoHeadingId = useId();
+  const also = alsoInIndex?.[point?.id ?? line?.id ?? ''];
+  // Other trackers' titles are English: marked so on a localized page.
+  const titleLang = locale === 'en' ? undefined : 'en';
 
   return (
     <aside className={`sel-card sel-card--${variant}`} aria-label={t('selection.region', locale)}>
@@ -83,6 +98,8 @@ export default function SelectionCard({
           &times;
         </button>
       </div>
+
+      {replay}
 
       {point && (
         <>
@@ -145,9 +162,37 @@ export default function SelectionCard({
         </>
       )}
 
+      {also && also.entries.length > 0 && (
+        <section className="sel-card-also" aria-labelledby={alsoHeadingId} data-testid="selection-also-in">
+          <h4 className="sel-card-also-h" id={alsoHeadingId}>{t('graph.alsoIn', locale)}</h4>
+          <ul className="sel-card-also-list">
+            {also.entries.map(e => {
+              const to = alsoInHref(e, base);
+              return (
+                <li key={`${e.tracker}/${e.event}`}>
+                  <span className="sel-card-also-tracker">{alsoInTrackerName(e, locale)}</span>
+                  <span className="sel-card-also-date">{e.date}</span>
+                  {to
+                    ? <a className="sel-card-also-title" href={to} lang={titleLang}>{e.title}</a>
+                    : <span className="sel-card-also-title" lang={titleLang}>{e.title}</span>}
+                </li>
+              );
+            })}
+          </ul>
+          {also.total > also.entries.length && href && (
+            <a className="sel-card-also-more" href={`${href}#also-in-heading`}>
+              {tf('selection.alsoInMore', locale, { n: also.total - also.entries.length })}
+            </a>
+          )}
+        </section>
+      )}
+
       <div className="sel-card-actions">
         {(!other || other.position) && <button type="button" onClick={onCenter}>{t('selection.center', locale)}</button>}
         {date && !other && <button type="button" onClick={() => onShowOnTimeline(date)}>{t('selection.showOnTimeline', locale)}</button>}
+        {pile.length > 1 && onReplayPile && !replay && (
+          <button type="button" onClick={onReplayPile} data-testid="selection-replay-pile">{t('selection.replayPile', locale)}</button>
+        )}
         {!other && (
           <button type="button" onClick={onToggleIsolate} aria-pressed={isolated}>
             {isolated ? t('selection.showAll', locale) : t('selection.isolate', locale)}

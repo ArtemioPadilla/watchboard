@@ -16,6 +16,7 @@ import { useTrackerData } from '../shared/useTrackerData';
 import { useLocale } from '../../../i18n/useLocale';
 import { t } from '../../../i18n/translations';
 import { withEventPlaces } from '../../../lib/event-places-view';
+import { AlsoInContext } from '../shared/AlsoInContext';
 
 const loadGlobe = () => import('./CesiumGlobe');
 const globeChunk = typeof window === 'undefined' ? null : loadGlobe();
@@ -86,17 +87,19 @@ export default function CesiumGlobeLoader({ dataUrl, missionUrl, ...rest }: Prop
     return <div role="status" style={STATUS_STYLE} data-testid="globe-loading">{t('mobile.loadingGlobe', locale)}</div>;
   }
   return (
-    <Suspense fallback={<div role="status" style={STATUS_STYLE}>{t('mobile.loadingGlobe', locale)}</div>}>
-      <CesiumGlobe
-        {...rest}
-        categories={merged.categories}
-        points={merged.points}
-        lines={data.mapLines}
-        events={data.events}
-        kpis={data.kpis}
-        meta={data.meta}
-        missionTrajectory={mission.trajectory}
-      />
-    </Suspense>
+    <AlsoInContext.Provider value={data.alsoIn}>
+      <Suspense fallback={<div role="status" style={STATUS_STYLE}>{t('mobile.loadingGlobe', locale)}</div>}>
+        <CesiumGlobe
+          {...rest}
+          categories={merged.categories}
+          points={merged.points}
+          lines={data.mapLines}
+          events={data.events}
+          kpis={data.kpis}
+          meta={data.meta}
+          missionTrajectory={mission.trajectory}
+        />
+      </Suspense>
+    </AlsoInContext.Provider>
   );
 }

@@ -1,0 +1,76 @@
+/* ReplayBar — "How it unfolded" (audit F6), at the top of the selection card. */
+.replay-bar {
+  margin: 0 0 0.65rem;
+  padding: 0.45rem 0.55rem 0.5rem;
+  border: 1px solid rgba(52, 152, 219, 0.55);
+  border-radius: 6px;
+  background: rgba(52, 152, 219, 0.08);
+  outline: none;
+}
+.replay-bar:focus-visible { box-shadow: 0 0 0 2px var(--accent-blue, #3498db); }
+
+.replay-bar-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted, #8b8fa2);
+}
+.replay-bar-name {
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--accent-blue, #3498db);
+}
+.replay-bar-day { margin-left: auto; color: var(--text-secondary, #9498a8); }
+
+.replay-bar-title {
+  margin: 0.3rem 0 0.4rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--text-primary, #e8e9ed);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Shown by the card already: kept for the announcement only. */
+.replay-bar-title--sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.replay-bar-title--sr + .replay-bar-actions { margin-top: 0.4rem; }
+
+.replay-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.replay-bar-actions button {
+  min-width: 30px;
+  min-height: 28px;
+  padding: 3px 8px;
+  border: 1px solid var(--border-light, #363a4a);
+  border-radius: 6px;
+  background: var(--bg-card, #181b23);
+  color: var(--text-primary, #e8e9ed);
+  font-size: 0.66rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.replay-bar-actions button:hover:not(:disabled),
+.replay-bar-actions button:focus-visible { background: var(--bg-card-hover, #1e2130); }
+.replay-bar-actions button:disabled { opacity: 0.4; cursor: default; }
+.replay-bar-actions .replay-bar-close {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.03em;
+}
