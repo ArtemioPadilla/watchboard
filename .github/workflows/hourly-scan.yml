@@ -397,6 +397,20 @@ jobs:
           EXECUTION_FILE: ${{ steps.triage-agent.outputs.execution_file }}
         run: npx tsx scripts/ci/agent-denials.ts --label "heavy-scan triage"
 
+      # The triage session's quota reading goes into heavy-state.json, where the
+      # light scan's dispatch reads it: at >= 90 % of the seven-day window, when
+      # it resets only after the next nightly, the light scan dispatches the
+      # heavy scan only for a candidate >= 0.85 and at most every 3 h
+      # (heavy-dispatch.ts quotaReserve). 20 Dec 2026 ran out before 23:00.
+      - name: Record the triage's quota reading
+        if: ${{ !cancelled() && steps.triage-agent.outcome != 'skipped' && steps.triage-agent.outputs.execution_file != '' }}
+        continue-on-error: true
+        env:
+          EXECUTION_FILE: ${{ steps.triage-agent.outputs.execution_file }}
+        run: |
+          npx tsx scripts/metrics/quota.ts read --file "$EXECUTION_FILE" --source heavy-triage --out "$RUNNER_TEMP/quota-triage.json"
+          npx tsx scripts/ci/heavy-dispatch.ts record-quota --reading "$RUNNER_TEMP/quota-triage.json" --state public/_hourly/heavy-state.json
+
       - name: Parse triage results
         id: triage
         if: steps.poll.outputs.has_candidates == 'true'
