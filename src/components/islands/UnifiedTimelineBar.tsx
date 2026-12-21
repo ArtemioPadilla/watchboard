@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect, useCallback, useRef } from 'react';
+import { useMemo, useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
 import type { FlatEvent } from '../../lib/timeline-utils';
 import type { MapLine, MissionTrajectory } from '../../lib/schemas';
 import { t, tf } from '../../i18n/translations';
@@ -54,6 +54,8 @@ interface BaseProps {
    */
   onReplay?: () => void;
   replayCount?: number;
+  /** More tools at the right end of the presets row (the 2D map's date comparison). */
+  tools?: ReactNode;
   window: TimeWindow;
   /** The reader moved the window: handles, presets, event steps, a click on the bars. */
   onWindowChange: (win: TimeWindow) => void;
@@ -123,8 +125,9 @@ export default function UnifiedTimelineBar(props: Props) {
     onShowLatest,
     context,
     spans,
-      onReplay,
+    onReplay,
     replayCount,
+    tools,
   } = props;
 
   const [showSpeeds, setShowSpeeds] = useState(false);
@@ -367,16 +370,21 @@ export default function UnifiedTimelineBar(props: Props) {
           <SpanSwitch spans={spans} range={range} events={events} locale={locale} onWindowChange={onWindowChange} />
         )}
       </div>
-      {onReplay && (replayCount ?? 0) > 1 && (
-        <button
-          type="button"
-          className="utl-replay"
-          onClick={onReplay}
-          title={tf('replay.startTitle', locale, { n: replayCount ?? 0 })}
-          data-testid="replay-start"
-        >
-          <span aria-hidden="true">&#9654;</span> {t('replay.start', locale)}
-        </button>
+      {(tools || (onReplay && (replayCount ?? 0) > 1)) && (
+        <div className="utl-tools">
+          {tools}
+          {onReplay && (replayCount ?? 0) > 1 && (
+            <button
+              type="button"
+              className="utl-replay"
+              onClick={onReplay}
+              title={tf('replay.startTitle', locale, { n: replayCount ?? 0 })}
+              data-testid="replay-start"
+            >
+              <span aria-hidden="true">&#9654;</span> {t('replay.start', locale)}
+            </button>
+          )}
+        </div>
       )}
       </div>
 
