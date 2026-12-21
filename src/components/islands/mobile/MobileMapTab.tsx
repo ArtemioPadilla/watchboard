@@ -1,5 +1,5 @@
 // src/components/islands/mobile/MobileMapTab.tsx
-import { useState, useMemo, useCallback, lazy, Suspense } from 'react';
+import { useState, useMemo, useCallback, useEffect, useRef, lazy, Suspense } from 'react';
 import IntelMap from '../IntelMap';
 import { eventGroupColor } from '../../../lib/map-style';
 import { eventTypeBadge, eventTypeGroupId } from '../../../lib/ontology/event-types';
@@ -52,6 +52,30 @@ export default function MobileMapTab({
   const [cardDismissed, setCardDismissed] = useState(false);
   const [legendOpen, setLegendOpen] = useState(false);
   const [controlsExpanded, setControlsExpanded] = useState(false);
+  // "More" sits on the time bar's top-right corner. It was 90 px from the
+  // map's bottom, which since the histogram bar (F4) put it on the latest
+  // event card, over that card's close button (audit F5).
+  const mapBoxRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = mapBoxRef.current;
+    if (!box || typeof ResizeObserver === 'undefined') return;
+    const watched = new Set<Element>();
+    const set = () => {
+      const bar = box.querySelector<HTMLElement>('.utl-bar');
+      if (!bar) return;
+      if (!watched.has(bar)) { watched.add(bar); ro.observe(bar); }
+      const top = bar.getBoundingClientRect().top - box.getBoundingClientRect().top;
+      box.style.setProperty('--mtab-bar-top', `${Math.round(top)}px`);
+      box.dataset.barTop = '';
+    };
+    const ro = new ResizeObserver(set);
+    ro.observe(box);
+    // IntelMap mounts its bar after the map's first render.
+    const mo = new MutationObserver(set);
+    mo.observe(box, { childList: true, subtree: true });
+    set();
+    return () => { ro.disconnect(); mo.disconnect(); };
+  }, [mode]);
 
   const toggleLegend = useCallback(() => setLegendOpen(prev => !prev), []);
   const toggleControls = useCallback(() => setControlsExpanded(prev => !prev), []);
@@ -89,7 +113,7 @@ export default function MobileMapTab({
       )}
 
       {mode === '2d' ? (
-        <div className={`mtab-map-container${legendOpen ? ' mtab-legend-active' : ''}${controlsExpanded ? ' mtab-controls-expanded' : ''}`}>
+        <div ref={mapBoxRef} className={`mtab-map-container${legendOpen ? ' mtab-legend-active' : ''}${controlsExpanded ? ' mtab-controls-expanded' : ''}`}>
           <button
             className="mtab-legend-toggle"
             onClick={toggleLegend}
