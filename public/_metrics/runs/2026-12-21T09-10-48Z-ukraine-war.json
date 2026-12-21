@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-21T09:10:48Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/21/rusia-restablece-el-transito-ferroviario-por-el-puente-de-crimea-tras-ataque-ucraniano/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
