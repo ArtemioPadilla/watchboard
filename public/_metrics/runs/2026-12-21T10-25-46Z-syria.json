@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-21T10:25:46Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "syria"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.arabnews.com/middle-east/syrias-top-court-suspends-assad-era-counterterrorism-law-3017247",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
