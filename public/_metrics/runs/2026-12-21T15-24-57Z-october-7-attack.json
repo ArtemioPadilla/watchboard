@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-21T15:24:57Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "october-7-attack"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/21/israel-construye-un-tribunal-para-juzgar-a-implicados-en-los-ataques-de-octubre-de-2023/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
