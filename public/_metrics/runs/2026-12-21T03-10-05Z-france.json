@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-21T03:10:05Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "france"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://bnonews.com/index.php/2026/12/2-teens-arrested-for-plotting-ricin-attack-on-left-wing-party-headquarters-in-france/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
