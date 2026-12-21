@@ -1,11 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CesiumGlobe from '../../components/islands/CesiumGlobe/CesiumGlobe';
+import CesiumGlobeLoader from '../../components/islands/CesiumGlobe/CesiumGlobeLoader';
 import { loadTrackerData } from '../../lib/data';
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import type { TrackerConfig } from '../../lib/tracker-config';
 import { resolveMapProfile } from '../../lib/map-profile';
-import { flattenTimelineEvents } from '../../lib/timeline-utils';
 import '../../styles/globe.css';
 
 export function getStaticPaths() {
@@ -25,15 +24,15 @@ interface Props {
 const { config } = Astro.props;
 const data = loadTrackerData(config.slug, config.eraLabel);
 // Day count, dateline and day-counter KPIs are already computed from
-// startDate by loadTrackerData (E4-01, day-count.ts).
-const { meta, kpis } = data;
-const events = flattenTimelineEvents(data.timeline);
-
-// Load mission trajectory if present — reuse data.ts loader
-const missionTrajectory = data.missionTrajectory ?? null;
+// startDate by loadTrackerData (E4-01, day-count.ts). The island gets none of
+// the data set: it fetches the dashboard payload and, for a mission, the
+// trajectory (CesiumGlobeLoader.tsx; this page was 2.8 MB of HTML).
+const { meta } = data;
 
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : `${base}/`;
+const dataUrl = `${basePath}api/data/${config.slug}.json`;
+const missionUrl = data.missionTrajectory ? `${basePath}api/mission/${config.slug}.json` : undefined;
 ---
 <BaseLayout title={`3D Intelligence Globe — ${config.shortName}`} trackerSlug={config.slug}>
   <main id="main-content">
@@ -45,13 +44,10 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
       <a href={`${basePath}${config.slug}/`} class="globe-back-link" data-i18n data-es="&larr; Panel" data-fr="&larr; Tableau de bord" data-pt="&larr; Painel">&larr; Dashboard</a>
       <a href={`${basePath}${config.slug}/about/`} class="globe-about-link" data-i18n data-es="Acerca de" data-fr="&Agrave; propos" data-pt="Sobre">About</a>
     </div>
-    <CesiumGlobe
+    <CesiumGlobeLoader
       client:only="react"
-      points={data.mapPoints}
-      lines={data.mapLines}
-      kpis={kpis}
-      meta={meta}
-      events={events}
+      dataUrl={dataUrl}
+      missionUrl={missionUrl}
       cameraPresets={config.globe?.cameraPresets ?? {}}
       categories={config.map?.categories ?? []}
       mapCenter={config.map?.center ?? { lon: 0, lat: 0 }}
@@ -65,7 +61,6 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
       isHistorical={config.temporal === 'historical'}
       endDate={config.endDate}
       clocks={config.globe?.clocks}
-      missionTrajectory={missionTrajectory}
       globeLayout={config.globe?.layout ?? 'default'}
       layoutOverrides={config.globe?.layoutOverrides}
       />
