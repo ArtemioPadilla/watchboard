@@ -10,6 +10,7 @@ import type { Locale } from '../i18n/translations';
 import { flattenTimelineEvents, type FlatEvent } from './timeline-utils';
 import type { EnglishFallback } from './fallback-lang';
 import type { EventPlaceRecord } from './event-places-view';
+import type { MapAlsoIn } from './also-in';
 
 export interface TrackerDataPayload {
   mapPoints: TrackerData['mapPoints'];
@@ -31,6 +32,12 @@ export interface TrackerDataPayload {
    */
   eventPlaces?: EventPlaceRecord[];
   /**
+   * Map items (points, lines, placed events) whose event shares a happening
+   * with other trackers: id → the first entries and how many there are
+   * (also-in-build.ts). The selection card says "Also in…".
+   */
+  alsoIn?: Record<string, MapAlsoIn>;
+  /**
    * Localized payloads only: the events and era labels served from the English
    * files, so the timeline marks them `lang="en"` (fallback-lang.ts).
    */
@@ -50,8 +57,12 @@ export interface PayloadEnglishFallback extends Pick<EnglishFallback, 'eventIds'
  * @param opts.englishFallback include `data.englishFallback` (the localized
  *   endpoint does; the English payload has nothing to mark).
  * @param opts.eventPlaces the tracker's placed events (eventPlacesFor()).
+ * @param opts.alsoIn the map items' "Also in" lists (alsoInForMap()).
  */
-export function buildTrackerDataPayload(data: TrackerData, opts: { englishFallback?: boolean; eventPlaces?: EventPlaceRecord[] } = {}): TrackerDataPayload {
+export function buildTrackerDataPayload(
+  data: TrackerData,
+  opts: { englishFallback?: boolean; eventPlaces?: EventPlaceRecord[]; alsoIn?: TrackerDataPayload['alsoIn'] } = {},
+): TrackerDataPayload {
   const payload: TrackerDataPayload = {
     mapPoints: data.mapPoints,
     mapLines: data.mapLines,
@@ -68,6 +79,7 @@ export function buildTrackerDataPayload(data: TrackerData, opts: { englishFallba
     political: data.political,
   };
   if (opts.eventPlaces?.length) payload.eventPlaces = opts.eventPlaces;
+  if (opts.alsoIn && Object.keys(opts.alsoIn).length) payload.alsoIn = opts.alsoIn;
   if (opts.englishFallback && data.englishFallback) {
     const english = new Set(data.englishFallback.eventIds);
     const allEvents = payload.timeline.every((era) => era.events.every((ev) => english.has(ev.id)));

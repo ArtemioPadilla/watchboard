@@ -6,6 +6,7 @@ import {
   eventActors,
   eventEntitiesJsonLd,
   neighbourEvidence,
+  onEventPages,
   trackerActors,
   trackerSharedHappenings,
   wikidataUrl,
@@ -68,6 +69,15 @@ describe('page graph (ON-09)', () => {
 
   it('marks an entry without a page of its own', () => {
     expect(alsoIn(pg, 'a', 'e1', (t) => t !== 'b')?.entries[0].hasPage).toBe(false);
+  });
+
+  it('points entries at the day of the page the build creates, and drops the link when there is none', () => {
+    const entries = alsoIn(pg, 'a', 'e1')!.entries;
+    const recorded = entries[0].date;
+    const moved = onEventPages(entries, () => '2026-04-29');
+    expect(moved[0]).toMatchObject({ date: '2026-04-29', hasPage: true });
+    const none = onEventPages(entries, () => undefined);
+    expect(none[0]).toMatchObject({ date: recorded, hasPage: false });
   });
 
   it('event actors: agent first, catalog ids only, labels in the locale with English fallback', () => {

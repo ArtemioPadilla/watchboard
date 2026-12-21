@@ -32,7 +32,7 @@ import { jsonLd } from '../../../lib/json-ld';
 import SearchFacets from '../../../components/static/SearchFacets.astro';
 import { ogEventCutoff, eventOgImageUrl } from '../../../lib/og-event-policy';
 import { eventTypeBadge as typeBadge } from '../../../lib/ontology/event-types';
-import { alsoIn, eventActors, eventEntitiesJsonLd, pageGraph, type AlsoInEntry } from '../../../lib/ontology/page-graph';
+import { alsoIn, eventActors, eventEntitiesJsonLd, onEventPages, pageGraph, type AlsoInEntry } from '../../../lib/ontology/page-graph';
 import AlsoIn from '../../../components/static/AlsoIn.astro';
 import KeyActors from '../../../components/static/KeyActors.astro';
 import { eventExploreNode } from '../../../lib/ontology/explorer';
@@ -67,7 +67,7 @@ export function getStaticPaths() {
   // First pass: every tracker's events, so "Also in" links only to event
   // pages this build creates.
   const loaded: { config: TrackerConfig; allEvents: FlatEvent[]; meta: Meta }[] = [];
-  const pages = new Set<string>();
+  const pageDays = new Map<string, string>();
   for (const config of trackers) {
     let data;
     try {
@@ -78,11 +78,11 @@ export function getStaticPaths() {
     }
     const allEvents = flattenTimelineEvents(data.timeline)
       .sort((a, b) => a.resolvedDate.localeCompare(b.resolvedDate));
-    for (const ev of allEvents) pages.add(`${config.slug}/${ev.id}`);
+    for (const ev of allEvents) pageDays.set(`${config.slug}/${ev.id}`, ev.resolvedDate);
     loaded.push({ config, allEvents, meta: data.meta });
   }
   const graph = pageGraph();
-  const hasPage = (tracker: string, id: string) => pages.has(`${tracker}/${id}`);
+  const pageDay = (tracker: string, id: string) => pageDays.get(`${tracker}/${id}`);
 
   for (const { config, allEvents, meta } of loaded) {
     // Same input as the OG route's getStaticPaths, so both agree on which
@@ -103,7 +103,7 @@ export function getStaticPaths() {
           adjacentEvents: { prev, next },
           allEvents,
           ogCutoff,
-          alsoIn: alsoIn(graph, config.slug, ev.id, hasPage)?.entries ?? [],
+          alsoIn: onEventPages(alsoIn(graph, config.slug, ev.id)?.entries ?? [], pageDay),
           meta,
         },
       });

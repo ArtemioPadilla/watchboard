@@ -7,6 +7,7 @@ import type { MapProfile } from '../../lib/map-profile';
 import { useTrackerData } from './shared/useTrackerData';
 import { t, type Locale } from '../../i18n/translations';
 import { withEventPlaces } from '../../lib/event-places-view';
+import { AlsoInContext } from './shared/AlsoInContext';
 
 // Lazy-load the actual IntelMap to keep the loader chunk small
 import { lazy, Suspense, useMemo } from 'react';
@@ -49,23 +50,25 @@ export default function IntelMapLoader({ trackerSlug, dataUrl, locale = 'en', ca
   }
 
   return (
-    <Suspense fallback={<div style={{ width: '100%', height: '100%' }} />}>
-      <IntelMap
-        points={merged.points}
-        lines={data.mapLines}
-        events={data.events}
-        categories={merged.categories}
-        mapCenter={mapCenter}
-        mapBounds={mapBounds}
-        weatherPoints={weatherPoints}
-        trackerSlug={trackerSlug}
-        liveLayers={liveLayers}
-        staticLayers={staticLayers}
-        radioCountryCodes={radioCountryCodes}
-        mapProfile={mapProfile}
-        isHistorical={isHistorical}
-        endDate={endDate}
-      />
-    </Suspense>
+    <AlsoInContext.Provider value={data.alsoIn}>
+      <Suspense fallback={<div style={{ width: '100%', height: '100%' }} />}>
+        <IntelMap
+          points={merged.points}
+          lines={data.mapLines}
+          events={data.events}
+          categories={merged.categories}
+          mapCenter={mapCenter}
+          mapBounds={mapBounds}
+          weatherPoints={weatherPoints}
+          trackerSlug={trackerSlug}
+          liveLayers={liveLayers}
+          staticLayers={staticLayers}
+          radioCountryCodes={radioCountryCodes}
+          mapProfile={mapProfile}
+          isHistorical={isHistorical}
+          endDate={endDate}
+        />
+      </Suspense>
+    </AlsoInContext.Provider>
   );
 }

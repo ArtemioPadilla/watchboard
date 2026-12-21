@@ -46,6 +46,10 @@ import { useLunarMission } from './useLunarMission';
 import { useMissionVectors, DEFAULT_VECTOR_TOGGLES, type VectorToggles } from './useMissionVectors';
 import { useEngineExhaust } from './useEngineExhaust';
 import SelectionCard, { type GenericSelection } from '../shared/SelectionCard';
+import ReplayBar from '../shared/ReplayBar';
+import { trackEvent } from '../../../lib/analytics';
+import { useStoryReplay } from '../shared/useStoryReplay';
+import { replaySteps, replayWindow, type ReplayStep } from '../../../lib/story-replay';
 import { useSelectionHalo } from './useSelectionHalo';
 import {
   type MapSelection, selectionForClick, selectionToParam, selectionFromParam,
@@ -417,7 +421,20 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     }
   }, [isMission, live, currentDate, isPlaying]);
 
+  // A replay in progress ("How it unfolded", below) ends when the reader
+  // takes the time over, leaving the window where the reader puts it.
+  const replayBase = useRef<TimeWindow | null>(null);
+  const replayOpener = useRef<HTMLElement | null>(null);
+  const replayRef = useRef<{ active: boolean; stop: () => void }>({ active: false, stop: () => {} });
+  const endReplayForReader = useCallback(() => {
+    if (!replayRef.current.active) return;
+    replayBase.current = null;
+    replayOpener.current = null;
+    replayRef.current.stop();
+  }, []);
+
   const togglePlay = useCallback(() => {
+    endReplayForReader();
     setTimeTouched(true);
     setIsPlaying(prev => {
       if (!prev && isMission) {
@@ -430,7 +447,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
       }
       return !prev;
     });
-  }, [dateRange, isMission]);
+  }, [dateRange, isMission, endReplayForReader]);
 
   /** LIVE: the same window, ending today, on the wall clock. */
   const goLive = useCallback(() => {
@@ -447,12 +464,13 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
 
   /** The reader moved the window (bar, presets, handles): playback stops there. */
   const changeWindow = useCallback((win: TimeWindow) => {
+    endReplayForReader();
     followNowRef.current = true;
     setIsPlaying(false);
     setTimeTouched(true);
     simTimeRef.current = dateToMs(win.end);
     setTimeWindow(win);
-  }, []);
+  }, [endReplayForReader]);
 
   // The map lags its events (plan F4b): a window with nothing the globe
   // draws says so in the bar and offers the latest day it has.
@@ -733,9 +751,12 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   const handleGroundClick = useCallback((pos: { lat: number; lon: number }) => {
     dossier.open({ lat: pos.lat, lon: pos.lon });
   }, [dossier.open]);
+  // A background click clears the selection, or ends a replay (below).
+  const dismissRef = useRef<() => void>(clearSelection);
+  const handleBackgroundClick = useCallback(() => dismissRef.current(), []);
   useConflictData(cesiumViewer, shownPoints, shownPastLines, handlePointSelect, handleEntitySelect, handleGroundClick, categories, {
     onLineSelect: handleLineSelect,
-    onBackgroundClick: clearSelection,
+    onBackgroundClick: handleBackgroundClick,
     selectedPointIds: selectedIds,
     active: !!selection,
     features,
@@ -784,6 +805,63 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     setSelection({ kind: 'point', id: pt.id });
     flyToPosition({ lon: pt.lon, lat: pt.lat, alt: 600_000, duration: 1.2 });
   }, [points, handleDateChange, flyToPosition]);
+
+  // "How it unfolded" (audit F6, story-replay.ts; the cinematic mode's
+  // flights, over the tracker's own items): the window's items, or a pile's,
+  // one at a time in the order they happened. Each step selects its item,
+  // flies to it and ends the window on its day; the end puts back the
+  // reader's window.
+  const replayable = useMemo(() => {
+    const shownCat = (cat: string) => activeFilters.has(catIndex.resolve(cat).filterId);
+    return replaySteps({ points: points.filter(p => shownCat(p.cat)), lines: lines.filter(l => shownCat(l.cat)), events, window: timeWindow });
+  }, [points, lines, events, timeWindow, activeFilters, catIndex]);
+  const replay = useStoryReplay({
+    still,
+    onStep: (step, i, steps) => {
+      const win = replayWindow(steps, i, replayBase.current ?? windowRef.current.win);
+      followNowRef.current = true;
+      setIsPlaying(false);
+      setTimeTouched(true);
+      simTimeRef.current = dateToMs(win.end);
+      setTimeWindow(win);
+      setIsolated(false);
+      setGenericSel(null);
+      setSelection({ kind: step.kind, id: step.id });
+      flyToPosition({ lon: step.lon, lat: step.lat, alt: 1_000_000, duration: 1.8 });
+    },
+    onEnd: () => {
+      const base = replayBase.current;
+      if (base) {
+        simTimeRef.current = dateToMs(base.end);
+        setTimeWindow(base);
+      }
+      replayBase.current = null;
+      setSelection(null);
+      replayOpener.current?.focus?.({ preventScroll: true });
+      replayOpener.current = null;
+    },
+  });
+  replayRef.current = { active: replay.active, stop: replay.stop };
+  const startReplay = replay.start;
+  const beginReplay = useCallback((steps: ReplayStep[]) => {
+    if (steps.length === 0) return;
+    replayBase.current = windowRef.current.win;
+    replayOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    trackEvent('map_replay_started', { steps: steps.length, context: '3d' });
+    startReplay(steps);
+  }, [startReplay]);
+  const replayPile = useMemo(() => (
+    selection?.kind === 'stack'
+      ? () => beginReplay(replaySteps({ points, lines, events, window: timeWindow, only: selection.ids }))
+      : undefined
+  ), [selection, points, lines, events, timeWindow, beginReplay]);
+  const replayStep = replay.active ? replay.steps[replay.index] : undefined;
+  const replayItemLabel = replayStep
+    ? (replayStep.kind === 'point' ? points.find(p => p.id === replayStep.id)?.label : lines.find(l => l.id === replayStep.id)?.label)
+    : undefined;
+  // Clearing the selection during a replay ends the replay.
+  const dismissSelection = replay.active ? replay.stop : clearSelection;
+  dismissRef.current = dismissSelection;
 
   // ── Current-date arcs + animated missiles ──
   useMissiles(cesiumViewer, shownCurrentLines, currentDate, isPlaying, categories, features, still);
@@ -906,11 +984,26 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
       events={events}
       trackerSlug={trackerSlug}
       isolated={isolated}
-      onClose={clearSelection}
+      onClose={dismissSelection}
       onCenter={centreSelection}
       onShowOnTimeline={showSelectionOnTimeline}
       onToggleIsolate={() => setIsolated(v => !v)}
       onPick={setSelection}
+      onReplayPile={replayPile}
+      replay={replayStep ? (
+        <ReplayBar
+          step={replayStep}
+          index={replay.index}
+          total={replay.steps.length}
+          playing={replay.playing}
+          onPrev={replay.prev}
+          onNext={replay.next}
+          onToggle={replay.toggle}
+          onClose={replay.stop}
+          titleLang={locale !== 'en' && replayStep.eventId ? 'en' : undefined}
+          itemLabel={replayItemLabel}
+        />
+      ) : undefined}
     />
   ) : null);
 
@@ -1095,6 +1188,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
             spans={spans}
             window={timeWindow}
             onWindowChange={changeWindow}
+            onReplay={replay.active ? undefined : () => beginReplay(replayable)}
+            replayCount={replayable.length}
             isPlaying={isPlaying}
             playbackSpeed={playbackSpeed}
             speeds={isMission ? SPEEDS_3D : WINDOW_SPEEDS}
@@ -1230,6 +1325,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
               spans={spans}
               window={timeWindow}
               onWindowChange={changeWindow}
+              onReplay={replay.active ? undefined : () => beginReplay(replayable)}
+              replayCount={replayable.length}
               isPlaying={isPlaying}
               playbackSpeed={playbackSpeed}
               speeds={isMission ? SPEEDS_3D : WINDOW_SPEEDS}

@@ -11,6 +11,7 @@ import { loadAllTrackers } from '../../../../lib/tracker-registry';
 import { loadTrackerData, servesLocaleData } from '../../../../lib/data';
 import { buildTrackerDataPayload } from '../../../../lib/tracker-data-payload';
 import { eventPlacesFor } from '../../../../lib/event-places-build';
+import { alsoInForMap, mapItemIds } from '../../../../lib/also-in-build';
 import type { TrackerConfig } from '../../../../lib/tracker-config';
 import type { Locale } from '../../../../i18n/translations';
 
@@ -31,8 +32,11 @@ export const getStaticPaths: GetStaticPaths = () => {
 export const GET: APIRoute = ({ props }) => {
   const { config, locale } = props as { config: TrackerConfig; locale: Locale };
   // Places come from the English titles in every locale, so the four maps agree.
-  const eventPlaces = eventPlacesFor(config, loadTrackerData(config.slug, config.eraLabel));
-  const payload = buildTrackerDataPayload(loadTrackerData(config.slug, config.eraLabel, locale), { englishFallback: true, eventPlaces });
+  const english = loadTrackerData(config.slug, config.eraLabel);
+  const eventPlaces = eventPlacesFor(config, english);
+  // Other trackers' titles are English: the card marks them lang="en".
+  const alsoIn = alsoInForMap(config.slug, mapItemIds(english, eventPlaces));
+  const payload = buildTrackerDataPayload(loadTrackerData(config.slug, config.eraLabel, locale), { englishFallback: true, eventPlaces, alsoIn });
 
   return new Response(JSON.stringify(payload), {
     headers: { 'Content-Type': 'application/json' },

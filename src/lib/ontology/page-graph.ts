@@ -162,6 +162,25 @@ export function alsoIn(
   return entries.length > 0 ? { happening: hp, entries } : null;
 }
 
+/**
+ * Point "Also in" entries at the event pages the build creates: the date
+ * becomes the page's day (`pageDay`: the event's `year` as the loader
+ * resolves it), and an entry with no page keeps its date and gets
+ * `hasPage: false`. The happening records the day it was grouped on, which
+ * is not always the page's ("Apr 29" filed in 2026-04-30.json), and an event
+ * whose `year` does not resolve has no page; links from the recorded date
+ * were 404s in both cases.
+ */
+export function onEventPages<E extends AlsoInEntry>(
+  entries: readonly E[],
+  pageDay: (tracker: string, event: string) => string | undefined,
+): E[] {
+  return entries.map((e) => {
+    const day = pageDay(e.tracker, e.event);
+    return day ? { ...e, date: day, hasPage: true } : { ...e, hasPage: false };
+  });
+}
+
 export interface SharedHappeningView extends SharedHappening {
   others: Array<{ slug: string; name: string }>;
 }

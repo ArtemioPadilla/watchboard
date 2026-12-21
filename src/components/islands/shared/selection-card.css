@@ -209,6 +209,54 @@ html[data-motion='still'] .sel-card { animation: none; }
   color: var(--accent-blue, #3498db);
 }
 
+/* "Also in…" (F6): the same happening in other trackers. */
+.sel-card-also {
+  margin: 0 0 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border, #2a2d3a);
+}
+.sel-card-also-h {
+  margin: 0 0 0.3rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted, #8b8fa2);
+}
+.sel-card-also-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.sel-card-also-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 8px;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+.sel-card-also-tracker { font-weight: 600; color: var(--text-primary, #e8e9ed); }
+.sel-card-also-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--text-muted, #8b8fa2);
+  align-self: center;
+}
+.sel-card-also-title { grid-column: 1 / -1; color: var(--text-secondary, #9498a8); }
+a.sel-card-also-title { color: var(--accent-blue, #3498db); }
+a.sel-card-also-title:hover,
+a.sel-card-also-title:focus-visible { text-decoration: underline; }
+.sel-card-also-more {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--accent-blue, #3498db);
+}
+
 /* Phones: a bottom sheet over the map. */
 @media (max-width: 768px) {
   .sel-card:not(.sel-card--sheet) {
