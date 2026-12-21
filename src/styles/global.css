@@ -2118,7 +2118,9 @@ body::before {
   top: 10px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 800;
+  /* Above the filter column (z 1000), which reaches the middle of a narrow
+     map: the chip is small and goes once used. */
+  z-index: 1001;
   min-height: 28px;
   padding: 4px 12px;
   border-radius: 14px;
