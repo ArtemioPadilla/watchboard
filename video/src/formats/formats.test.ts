@@ -5,9 +5,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { FeatureCollection } from 'geojson';
 import { camBox, clipRing, DETAIL_SCALE, orient, regionsFor, simplify } from './geo-crop';
-import { BRIEF_TIMING, briefTimeline, DEEP_TIMING, deepTimeline, estimateSegment, framesOf, FPS, SILENT_CPS, spreadWords } from './timing';
-import { dateWords, shortHeadline, styleProblem, toKpi, ungrounded } from './judge';
-import { worldName } from './places';
+import { BRIEF_TIMING, briefTimeline, CAPTION_RULES, captionChunks, captionWindows, DEEP_TIMING, deepTimeline, estimateSegment, framesOf, FPS, SILENT_CPS, spreadWords, VOICE_SPEED } from './timing';
+import { dateWords, dropOutletAttribution, shortHeadline, styleProblem, toKpi, ungrounded } from './judge';
+import { COUNTRY_FRAME_MAX_DEG, featureByName, MIN_SCALE, POINT_CONTEXT_DEG, scaleForRadius, storyCam, worldName } from './places';
+import { labelBox, layoutLabels } from './labels';
+import { photoGate } from './photos';
 import { ensurePinned, type Pinned } from './pinned';
 import { dayNumber, fmtDay, shortDate } from './dates';
 import { pickBrief, shownSets, type BriefCandidate } from './select';
@@ -101,10 +103,125 @@ describe('timing', () => {
     expect(w[1].e - w[1].s).toBeGreaterThan(w[0].e - w[0].s);
   });
 
-  it('estimateSegment times silent text at the measured pace', () => {
+  it('estimateSegment times silent text at the measured pace, scaled by the voice speed', () => {
     const text = 'x'.repeat(140);
-    expect(estimateSegment(text).duration).toBeCloseTo(140 / SILENT_CPS);
+    expect(estimateSegment(text).duration).toBeCloseTo(140 / (SILENT_CPS * VOICE_SPEED), 2);
+    expect(estimateSegment(text, 1).duration).toBeCloseTo(140 / SILENT_CPS);
     expect(estimateSegment('Hi').duration).toBe(1.2);
+  });
+});
+
+describe('captions', () => {
+  // The rules of the captions skill in fahniazz/claude-shorts-skills (MIT),
+  // checked on a sentence like the ones that broke on 2026-12-18.
+  const sentence = 'The ceasefire was brokered by Egypt, Turkey and Qatar in October, and the UN Security Council endorsed it.';
+  const words = spreadWords(sentence, 0, 7);
+  const chunks = captionChunks(words);
+  const text = (c: { w: string }[]) => c.map((w) => w.w).join(' ');
+  const GLUE = /^(a|an|the|of|to|in|on|at|for|by|and|or|its|is|was)$/i;
+
+  it('keeps every word once, in order', () => {
+    expect(chunks.flat().map((w) => w.w)).toEqual(words.map((w) => w.w));
+  });
+
+  it('never ends a chunk on a glue word and never runs past a comma or full stop', () => {
+    for (const c of chunks.slice(0, -1)) {
+      const last = c[c.length - 1].w;
+      expect(GLUE.test(last.replace(/[^\w]/g, '')) && !/[,.]$/.test(last), text(c)).toBe(false);
+    }
+    for (const c of chunks) for (const w of c.slice(0, -1)) expect(/[,.;:]$/.test(w.w), text(c)).toBe(false);
+  });
+
+  it('keeps a name together and otherwise stays within the word and character limits', () => {
+    expect(chunks.some((c) => text(c).includes('UN Security Council'))).toBe(true);
+    for (const c of chunks) {
+      const isName = c.filter((w) => /^[A-Z]/.test(w.w)).length >= 2;
+      if (!isName) {
+        expect(c.length, text(c)).toBeLessThanOrEqual(CAPTION_RULES.maxWords);
+        expect(text(c).length, text(c)).toBeLessThanOrEqual(CAPTION_RULES.maxChars);
+      }
+    }
+  });
+
+  it('cuts at a silence, and the windows never overlap', () => {
+    const w = [
+      { w: 'Talks', s: 0, e: 0.4 },
+      { w: 'resumed', s: 0.4, e: 0.9 },
+      { w: 'today', s: 1.4, e: 1.8 },
+    ];
+    expect(captionChunks(w).map(text)).toEqual(['Talks resumed', 'today']);
+    const win = captionWindows(chunks);
+    for (let i = 1; i < win.length; i++) expect(win[i].from).toBeGreaterThanOrEqual(win[i - 1].to);
+  });
+});
+
+describe('map framing', () => {
+  const world = JSON.parse(readFileSync(join(__dirname, 'geo', 'world-110m.json'), 'utf8')) as FeatureCollection;
+  const country = (n: string) => featureByName(n, world);
+  const closeUp = scaleForRadius(POINT_CONTEXT_DEG);
+
+  it('never frames a city story closer than its region (Tehran, Jeddah filled the frame on 2026-12-21)', () => {
+    for (const [name, lon, lat] of [['Iran', 51.39, 35.69], ['Saudi Arabia', 39.19, 21.49]] as const) {
+      const cam = storyCam({ lon, lat, kind: 'point' }, country(name));
+      expect(cam.scale, name).toBeLessThanOrEqual(closeUp);
+      expect(cam.scale, name).toBeGreaterThanOrEqual(scaleForRadius(COUNTRY_FRAME_MAX_DEG + 2));
+    }
+  });
+
+  it("frames a country or a tracker's centre whole", () => {
+    const drc = storyCam({ lon: 24, lat: 0, kind: 'center' }, country('Dem. Rep. Congo'));
+    expect(drc.scale).toBeLessThan(scaleForRadius(8));
+    const israel = storyCam({ lon: 34.9, lat: 31, kind: 'country' }, country('Israel'));
+    expect(israel.scale).toBeGreaterThan(scaleForRadius(5));
+  });
+
+  it('frames a country across the antimeridian wide, not as a close-up of its centroid', () => {
+    for (const name of ['United States of America', 'Russia']) {
+      const cam = storyCam({ lon: 0, lat: 0, kind: 'center' }, country(name));
+      expect(cam.scale, name).toBeLessThan(scaleForRadius(15));
+      expect(cam.scale, name).toBeGreaterThanOrEqual(MIN_SCALE);
+    }
+  });
+
+  it('with no country, frames the region around the point', () => {
+    expect(storyCam({ lon: 10, lat: 10, kind: 'point' }, null).scale).toBe(closeUp);
+  });
+});
+
+describe('map labels', () => {
+  const boxes = (pins: { x: number; y: number; label: string }[]) => {
+    const spots = layoutLabels(pins);
+    return spots.flatMap((s, i) => (s.show ? [labelBox(pins[i].x, pins[i].y, pins[i].label, s.align, s.dy)] : []));
+  };
+
+  it('moves a label that would cover another (GAZA CITY and RAFAH on 2026-12-18)', () => {
+    const pins = [
+      { x: 420, y: 700, label: 'GAZA CITY' },
+      { x: 405, y: 722, label: 'RAFAH' },
+    ];
+    // Both on the right, as before: the boxes overlap.
+    const naive = pins.map((p) => labelBox(p.x, p.y, p.label, 'right', 0));
+    expect(naive[0].y1 > naive[1].y0 && naive[0].x1 > naive[1].x0).toBe(true);
+    const b = boxes(pins);
+    expect(b).toHaveLength(2);
+    expect(b[0].x0 < b[1].x1 && b[1].x0 < b[0].x1 && b[0].y0 < b[1].y1 && b[1].y0 < b[0].y1).toBe(false);
+  });
+
+  it('puts a label near the right edge on the left, and drops one with no free spot', () => {
+    expect(layoutLabels([{ x: 1000, y: 800, label: 'TEHRAN' }])[0]).toMatchObject({ show: true, align: 'left' });
+    const crowd = Array.from({ length: 12 }, (_, k) => ({ x: 540 + (k % 3), y: 900 + (k % 2), label: `PLACE ${k}` }));
+    const spots = layoutLabels(crowd);
+    expect(spots.filter((s) => s.show).length).toBeLessThan(crowd.length);
+    expect(spots.filter((s) => s.show).length).toBeGreaterThan(0);
+  });
+});
+
+describe('photoGate', () => {
+  it('refuses a live blog picture, a social-network image and a page URL; keeps an article photo', () => {
+    expect(photoGate('https://www.aljazeera.com/wp-content/uploads/2026/12/tanker.jpg', ['https://www.aljazeera.com/news/liveblog/2026/12/15/iran-war-live-rezaei'])).toEqual({ ok: false, reason: 'live-blog' });
+    expect(photoGate('https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:x/bafkre', ['https://bsky.app/profile/reuters.com/post/3n53'])).toEqual({ ok: false, reason: 'social-network image' });
+    expect(photoGate('https://www.reuters.com/world/some-story/', ['https://www.reuters.com/world/some-story/']).ok).toBe(false);
+    expect(photoGate('https://www.aljazeera.com/wp-content/uploads/2026/12/protest.jpg', ['https://www.aljazeera.com/news/2026/12/15/netanyahu-protests'])).toEqual({ ok: true });
   });
 });
 
@@ -123,6 +240,15 @@ describe('judge helpers', () => {
     expect(shortHeadline('Short title stays')).toBe('Short title stays');
     const noBreak = 'A'.repeat(90);
     expect(shortHeadline(noBreak)).toBe(noBreak);
+  });
+
+  it("dropOutletAttribution takes off a closing credit to the event's own outlet, never a claim's attribution", () => {
+    const src = [{ name: 'Infobae' }, { name: 'The Hindu' }, { name: 'Reuters (Bluesky)' }];
+    expect(dropOutletAttribution("EU condemns Iran's attacks on merchant ships, Infobae reports", src)).toBe("EU condemns Iran's attacks on merchant ships");
+    expect(dropOutletAttribution('Israeli forces kill 11 in Gaza, The Hindu reports', src)).toBe('Israeli forces kill 11 in Gaza');
+    expect(dropOutletAttribution('Drone hits gas plant in Jeddah, according to Reuters', src)).toBe('Drone hits gas plant in Jeddah');
+    expect(dropOutletAttribution('Rail traffic over Crimean Bridge suspended, Russia says', src)).toBe('Rail traffic over Crimean Bridge suspended, Russia says');
+    expect(dropOutletAttribution('Strike kills 7 in Gaza, Hamas reports', src)).toBe('Strike kills 7 in Gaza, Hamas reports');
   });
 
   it('ungrounded reports a figure the data does not contain, and accepts one it does', () => {

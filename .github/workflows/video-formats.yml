@@ -23,9 +23,14 @@ name: Video formats (brief + deep dive)
 
 on:
   schedule:
-    # 01:17 UTC: after the nightly data commits of the previous day settle.
-    # GitHub starts scheduled runs late; the plan uses the run's UTC date.
-    - cron: '17 1 * * *'
+    # 02:17 UTC: after the nightly data commits of the previous day settle,
+    # and after the Max plan's weekly window resets (Mondays 02:00 UTC, seen
+    # 2026-12-14 and 12-21). At 01:17 the Monday run met the window at its
+    # lowest: on 2026-12-21 the script session was cut off before its first
+    # request, the brief went out with its fallback text and the deep dive
+    # was not made. GitHub starts scheduled runs late; the plan uses the run's
+    # UTC date.
+    - cron: '17 2 * * *'
   workflow_dispatch:
     inputs:
       format:
@@ -238,16 +243,30 @@ jobs:
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           SCRIPT_OUTCOME: ${{ steps.script.outcome }}
+          EXECUTION_FILE: ${{ steps.script.outputs.execution_file }}
         run: |
+          # Why there is no script, when there is none: a session that never
+          # reached the model (plan limit, auth) is not the judge rejecting
+          # what the model wrote, and the alert said so on 2026-12-21.
+          why=""
+          if [ "$SCRIPT_OUTCOME" != "success" ] && [ ! -s video/output/formats/script.json ]; then
+            quota=$(npx tsx scripts/metrics/quota.ts read --file "${EXECUTION_FILE:-}" --source "video-${FORMAT}" 2>/dev/null | grep -v '^::' | head -1 || true)
+            why="the script session ended without writing (${quota:-quota unknown})"
+            echo "::warning::${why}"
+          fi
           rc=0
           (cd video && npx tsx src/formats/cli.ts judge) || rc=$?
           if [ -f video/output/formats/judge.md ]; then cat video/output/formats/judge.md >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -n "$why" ] && [ "$rc" -eq 0 ]; then
+            bash scripts/ci/ops-alert.sh "🎬 The ${FORMAT} video goes out with its fallback text: ${why}."
+          fi
           if [ "$rc" -ne 0 ]; then
             # Only the deep dive can be rejected. Not a failure of the
             # pipeline, but not silence either: one line to the private chat.
             echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "::warning::The ${FORMAT} script was rejected by the judge (script step: ${SCRIPT_OUTCOME}) — nothing is published"
-            bash scripts/ci/ops-alert.sh "🎬 The ${FORMAT} video was not made: the judge rejected the script (see the run's summary)."
+            reason=${why:-the judge rejected the script}
+            echo "::warning::The ${FORMAT} video is not made: ${reason} — nothing is published"
+            bash scripts/ci/ops-alert.sh "🎬 The ${FORMAT} video was not made: ${reason} (see the run's summary)."
           fi
 
       - name: Restore pinned maps and voice model

@@ -2,6 +2,7 @@ import React from 'react';
 import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {GeoProjection} from 'd3-geo';
 import {C, FONT, MONO, SAFE, TIER, W} from './theme';
+import {captionChunks, captionWindows} from './timing';
 
 export type Word = {w: string; s: number; e: number};
 
@@ -18,34 +19,17 @@ export const reveal = (t: number, t0: number, dur = 0.45) =>
 /** Time of the first word matching re, or fallback. */
 export const wordTime = (words: Word[], re: RegExp, fallback = 0) => words.find((w) => re.test(w.w))?.s ?? fallback;
 
-const chunkWords = (words: Word[]) => {
-  const chunks: Word[][] = [];
-  let cur: Word[] = [];
-  let len = 0;
-  for (const w of words) {
-    if (cur.length && len + w.w.length + 1 > 30) {
-      chunks.push(cur);
-      cur = [];
-      len = 0;
-    }
-    cur.push(w);
-    len += w.w.length + 1;
-    if (/[.;:?!]$/.test(w.w) || (/,$/.test(w.w) && len > 14)) {
-      chunks.push(cur);
-      cur = [];
-      len = 0;
-    }
-  }
-  if (cur.length) chunks.push(cur);
-  return chunks;
-};
-
-/** Word-by-word captions; the spoken word lights up. t is seconds since the narration started. */
-export const Captions: React.FC<{words: Word[]; t: number; top?: number; size?: number}> = ({words, t, top = 1236, size = 56}) => {
-  const chunks = chunkWords(words);
-  const chunk = chunks.find((c) => t >= c[0].s - 0.05 && t < c[c.length - 1].e + 0.25);
-  if (!chunk) return null;
-  const pop = reveal(t, chunk[0].s - 0.05, 0.12);
+/**
+ * Word-by-word captions; the spoken word lights up. t is seconds since the
+ * narration started. Chunking rules: captionChunks (timing.ts).
+ */
+export const Captions: React.FC<{words: Word[]; t: number; top?: number; size?: number}> = ({words, t, top = 1236, size = 60}) => {
+  const chunks = React.useMemo(() => captionChunks(words), [words]);
+  const windows = React.useMemo(() => captionWindows(chunks), [chunks]);
+  const at = windows.findIndex((w) => t >= w.from && t < w.to);
+  if (at < 0) return null;
+  const chunk = chunks[at];
+  const pop = reveal(t, windows[at].from, 0.12);
   return (
     <div style={{position: 'absolute', top, left: SAFE.left, width: SAFE.right - SAFE.left, textAlign: 'center', transform: `scale(${0.96 + 0.04 * pop})`, opacity: pop}}>
       <span style={{fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: 1.18, color: C.ink, textShadow: '0 3px 18px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9)', letterSpacing: -0.5}}>

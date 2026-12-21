@@ -27,11 +27,11 @@ import { briefContext, deepContext, modelView, type BriefContext, type DeepConte
 import { categoryColors, gazetteerInputs, loadEvents, loadKpis, loadMapPoints, loadShownVideos, loadTrackers, type TrackerEvent } from './data.js';
 import { cropForCams, loadGeoSources } from './geo-crop.js';
 import { judgeBrief, judgeDeep } from './judge.js';
-import { fetchPhoto } from './photos.js';
+import { fetchPhoto, photoGate } from './photos.js';
 import { GEO, KOKORO, ensurePinned } from './pinned.js';
 import { buildPrompt } from './prompt.js';
 import { pickBrief, pickDeepDive, BRIEF_MIN } from './select.js';
-import { briefTimeline, deepTimeline, estimateSegment } from './timing.js';
+import { VOICE_SPEED, briefTimeline, deepTimeline, estimateSegment } from './timing.js';
 import { BriefPlanSchema, DeepPlanSchema, type Cam, type Plan, type Segment } from './types.js';
 
 export const SKIP = 78;
@@ -172,6 +172,11 @@ async function cmdAssets(): Promise<number> {
     for (const [i, s] of plan.stories.entries()) {
       const c = ctx.stories.find((x) => x.eventId === s.eventId);
       if (!c?.thumbnail) continue;
+      const gate = photoGate(c.thumbnail, c.sources.map((x) => x.url));
+      if (!gate.ok) {
+        console.log(`[photo] ${s.slug}: not used — ${gate.reason}`);
+        continue;
+      }
       const got = await fetchPhoto(c.thumbnail, runDir, `photo-${i}`);
       if ('problem' in got) {
         console.log(`[photo] ${s.slug}: not used — ${got.problem}`);
@@ -197,7 +202,7 @@ function cmdVoice(): number {
   const plan = loadPlan();
   const texts = narrationOf(plan);
   if (flag('silent')) {
-    plan.segments = texts.map(estimateSegment);
+    plan.segments = texts.map((x) => estimateSegment(x));
     writeJson(file('plan.json'), plan, false);
     console.log(`[voice] silent: ${texts.length} estimated segments`);
     return 0;
@@ -205,7 +210,7 @@ function cmdVoice(): number {
   const runDir = join(VIDEO_DIR, 'public', PUBLIC_RUN);
   mkdirSync(runDir, { recursive: true });
   const voice = process.env.KOKORO_VOICE || (plan.format === 'brief' ? 'af_heart' : 'am_michael');
-  writeJson(file('tts.json'), { voice, speed: Number(process.env.KOKORO_SPEED || 1), segments: texts });
+  writeJson(file('tts.json'), { voice, speed: Number(process.env.KOKORO_SPEED || VOICE_SPEED), segments: texts });
   const py = process.env.KOKORO_PYTHON || 'python3';
   const r = spawnSync(py, ['-I', join(VIDEO_DIR, 'src', 'formats', 'tts_kokoro.py'), file('tts.json'), runDir], { stdio: 'inherit' });
   if (r.status !== 0) {
@@ -225,7 +230,7 @@ function cmdVoice(): number {
 // ── render / finish ──────────────────────────────────────────────────────────
 
 export function durationOf(plan: Plan): number {
-  const segs = plan.segments ?? narrationOf(plan).map(estimateSegment);
+  const segs = plan.segments ?? narrationOf(plan).map((x) => estimateSegment(x));
   return (plan.format === 'brief' ? briefTimeline(segs) : deepTimeline(segs)).total;
 }
 

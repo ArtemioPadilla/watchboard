@@ -10,6 +10,7 @@ import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useVideoCon
 import {MapView, type Region} from './MapView';
 import {camAt, keysThrough, makeProjection} from './camera';
 import {C, FONT, H, MONO, SAFE, W} from './theme';
+import {layoutLabels} from './labels';
 import {AiLabel, Arc, Kicker, Pin, Progress, SourceLine, Wordmark, kpiText, reveal, useT} from './ui';
 import {BRIEF_TIMING, briefTimeline, estimateSegment} from './timing';
 import type {BriefPlan, BriefStory, Word} from './types';
@@ -65,15 +66,16 @@ export const Brief: React.FC<BriefPlan> = (plan) => {
         }
         html={(p) => {
           if (isOutro) return null;
-          const xy = p([st.place.lon, st.place.lat]);
-          const right = !!xy && xy[0] > W * 0.58;
+          const all = [st.place, ...st.arcs.map((a) => a.to)].map((pl) => ({pl, xy: p([pl.lon, pl.lat])}));
+          const laid = layoutLabels(all.flatMap(({pl, xy}) => (xy ? [{x: xy[0], y: xy[1], label: pl.name.toUpperCase()}] : [])));
+          let n = 0;
+          const spots = all.map(({xy}) => (xy ? laid[n++] : {show: false, align: 'right' as const, dy: 0}));
           return (
             <>
-              <Pin p={p} lon={st.place.lon} lat={st.place.lat} label={st.place.name.toUpperCase()} t={t} t0={starts[i] + landed} color={C.red} align={right ? 'left' : 'right'} />
-              {st.arcs.map((a, k) => {
-                const to = p([a.to.lon, a.to.lat]);
-                return <Pin key={k} p={p} lon={a.to.lon} lat={a.to.lat} label={a.to.name.toUpperCase()} t={t} t0={starts[i] + BRIEF_TIMING.hop + 0.6 + k * 0.3} kind="dot" color={C.ink} align={to && to[0] > W * 0.58 ? 'left' : 'right'} />;
-              })}
+              <Pin p={p} lon={st.place.lon} lat={st.place.lat} label={spots[0].show ? st.place.name.toUpperCase() : undefined} t={t} t0={starts[i] + landed} color={C.red} align={spots[0].align} dy={spots[0].dy} />
+              {st.arcs.map((a, k) => (
+                <Pin key={k} p={p} lon={a.to.lon} lat={a.to.lat} label={spots[k + 1].show ? a.to.name.toUpperCase() : undefined} t={t} t0={starts[i] + BRIEF_TIMING.hop + 0.6 + k * 0.3} kind="dot" color={C.ink} align={spots[k + 1].align} dy={spots[k + 1].dy} />
+              ))}
             </>
           );
         }}

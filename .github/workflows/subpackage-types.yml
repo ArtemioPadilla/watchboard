@@ -22,6 +22,7 @@ on:
       - 'src/lib/**'
       - 'scripts/lib/social-judge.ts'
       - 'scripts/lib/image-probe.ts'
+      - 'scripts/lib/source-text.ts'
       - '.github/workflows/subpackage-types.yml'
   push:
     branches: [main]
@@ -31,6 +32,7 @@ on:
       - 'src/lib/**'
       - 'scripts/lib/social-judge.ts'
       - 'scripts/lib/image-probe.ts'
+      - 'scripts/lib/source-text.ts'
       - '.github/workflows/subpackage-types.yml'
   workflow_dispatch:
 

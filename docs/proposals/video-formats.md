@@ -11,7 +11,7 @@ situación y explicándola a fondo**.
 
 | | Resumen (`Brief`) | A fondo (`DeepDive`) |
 |---|---|---|
-| Cuándo | diario, 01:17 UTC | lunes, miércoles y viernes, después del resumen |
+| Cuándo | diario, 02:17 UTC | lunes, miércoles y viernes, después del resumen |
 | Duración | 35–45 s (2–3 noticias) | 60–90 s (6–8 escenas) |
 | Voz | Kokoro `af_heart` | Kokoro `am_michael` |
 | Registro de publicación | `public/_social/video-post-<fecha>.json` (el mismo que el resumen anterior) | `public/_social/video-post-deepdive-<fecha>.json` |
@@ -102,6 +102,49 @@ trackers, etiqueta de IA.
 8. Cierre con `watchboard.dev/<slug>` y etiqueta de IA.
 
 Subtítulos palabra por palabra en todo menos el gancho y el cierre.
+
+**Mapa**: una historia de un país o del centro de un tracker muestra el país
+entero; una de una ciudad, la ciudad dentro de su país si el país cabe en
+12°, si no la región de 4.5° alrededor (`storyCam` en `places.ts`). Un país
+que no cabe en 24° (EE. UU. con Alaska y Hawái, Rusia) se encuadra por su
+parte más grande. Las etiquetas de los pines no se tapan (`labels.ts`:
+derecha, izquierda, abajo, arriba; si no cabe, el pin va sin etiqueta).
+
+**Fotos**: solo la foto del artículo, filtrada como en el nightly
+(`imageGate` de `scripts/lib/source-text.ts`: nada de blogs en vivo, cuya
+`og:image` es la cabecera del blog y no la noticia; nada de avatares ni
+placeholders) y nunca una imagen de red social (`cdn.bsky.app`, `pbs.twimg.com`…):
+el 2026-12-21 una tarjeta genérica "BREAKING NEWS" de Reuters llenó la noticia
+de Arabia Saudita.
+
+## Lo que tomamos de claude-shorts-skills (2026-12-21)
+
+[fahniazz/claude-shorts-skills](https://github.com/fahniazz/claude-shorts-skills)
+(MIT) son skills para shorts de historias en 3D y de Minecraft, no de
+noticias; tres de sus reglas sí aplican:
+
+| Regla del repo | Aquí |
+|---|---|
+| Zona segura de Shorts: arriba 8 %, derecha 16 %, abajo 25 %, izquierda 4 % | Ya la cumplíamos con margen: `SAFE` en `theme.ts` es la unión más estricta de TikTok, Reels y Shorts (abajo 29 %). Sin cambio. |
+| Subtítulos de 2-3 palabras, nunca a través de una pausa, nunca terminando en palabra de enlace, nunca partiendo un nombre; se quedan 0.25 s tras la última palabra | Adoptada (`captionChunks` en `timing.ts`). Antes uno de cada cinco trozos terminaba en "the/its/to" ("…Qatar its", "…Security Council the"). Ahora ≤ 3 palabras y ≤ 24 caracteres; un nombre o una fecha ("October 7") puede pasarse en vez de partirse. |
+| Ritmo de 3.2-4.1 palabras por segundo (entretenimiento) | Medimos 2.2 p/s a velocidad 1.0, lento hasta para noticias (2.5-2.8). Kokoro pasa a 1.1 (`VOICE_SPEED`, `KOKORO_SPEED` lo cambia): el resumen del 12-21 pasa de 36.2 s a 30.4 s y el a fondo del 12-18 de 80.5 s a 76.3 s. |
+
+No adoptadas: alineación con faster-whisper (otro modelo que fijar y
+descargar; nuestro tiempo por palabra ya se mide por oración y el error queda
+dentro de ella), el bucle de "videos de oro" por rendimiento (con 17
+seguidores en Bluesky no hay señal todavía) y la mezcla de música
++3 dB / efectos −6 dB (no usamos efectos).
+
+## Horario y cuota
+
+El workflow corre a las **02:17 UTC**, después de que la ventana semanal del
+plan Max se reinicia (lunes 02:00 UTC, visto el 2026-12-14 y el 12-21). A las
+01:17 la corrida del lunes encontraba la ventana en su punto más bajo: el
+2026-12-21 la sesión del guion se cortó antes de su primera petición, el
+resumen salió con su texto determinista y el a fondo no se hizo. La alerta al
+chat de operaciones ahora dice la causa real (sesión sin guion y la lectura de
+`scripts/metrics/quota.ts`) en vez de "el juez rechazó el guion", y avisa
+también cuando el resumen sale con texto determinista.
 
 ## Costo y licencias
 
