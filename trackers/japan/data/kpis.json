@@ -7,7 +7,7 @@
     "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-20",
+    "lastUpdated": "2026-12-21",
     "deltaDetail": {"value":0.8,"direction":"up","period":"since 2026-04-26"}
   },
   {
@@ -98,15 +98,13 @@
   {
     "id": "boj-policy-rate",
     "label": "BOJ Policy Rate",
-    "value": "1.5%",
+    "value": "1.25%",
     "color": "amber",
-    "source": "Al Jazeera, 2026-12-18",
+    "source": "Bank of Japan policy rate (BIS policy-rate series), 2026-12-15",
     "contested": false,
-    "delta": "+25 bp (Dec 18, 2026)",
-    "deltaNote": "Highest since April 1995; third hike of 2026 (June, September, December) on a 7-2 vote",
-    "trend": "up",
-    "lastUpdated": "2026-12-20",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since Sep 18, 2026"}
+    "trend": "down",
+    "lastUpdated": "2026-12-21",
+    "deltaDetail": {"value":-0.25,"direction":"down","period":"since 2026-12-20"}
   },
   {
     "id": "yen-exchange-rate",
@@ -117,6 +115,6 @@
     "contested": false,
     "deltaDetail": {"value":7.9,"direction":"up","period":"since 2026-09-09"},
     "trend": "up",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-21"
   }
 ]
