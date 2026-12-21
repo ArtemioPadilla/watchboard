@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-12-21T23:26:11Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n57msggxfs25",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9sbUpUeDE1cC0tWjdfRExndjB1Sk01U29Bd19GcEJBaWRWSmxtcFRJMzFwN2h3aW9qdXVmZmhpcnh2Z25DMk1CQXlmUQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169043",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
