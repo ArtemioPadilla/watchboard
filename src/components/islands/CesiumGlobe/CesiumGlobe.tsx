@@ -1055,6 +1055,14 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
       {/* The selection card (desktop); phones show it in the sheet's Detail tab */}
       {!isMobile && selectionCard('3d')}
 
+      {/* A tracker with nothing mapped says so, as the 2D map does (its
+          globe page is still built, though no button offers it). */}
+      {!isMission && points.length === 0 && lines.length === 0 && (
+        <div className="map-empty globe-empty" role="status" data-testid="globe-empty">
+          {t('map.emptyTracker', locale)}
+        </div>
+      )}
+
       {selectedRadioFeature && (
         <RadioStationCard station={selectedRadioFeature} onClose={() => setSelectedRadioFeature(null)} className="globe-radio-card" />
       )}

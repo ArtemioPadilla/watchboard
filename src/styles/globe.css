@@ -1182,3 +1182,9 @@ body:has(.globe-wrapper) .tooltip {
   color: rgba(232, 233, 237, 0.55);
   margin-top: 2px;
 }
+
+/* A tracker with nothing mapped: the 2D map's notice, fixed over the globe. */
+.map-empty.globe-empty {
+  position: fixed;
+  z-index: 95;
+}
