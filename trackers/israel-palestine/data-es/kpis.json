@@ -43,14 +43,15 @@
   {
     "id": "displaced-gazans",
     "label": "Desplazados en Gaza",
-    "value": "~1.9 million",
+    "value": "~1.4 million in tents/shelters (65%)",
     "color": "amber",
-    "source": "UN OCHA / UNRWA",
+    "source": "UN OCHA humanitarian situation report, Dec 17, 2026 (Shelter Cluster data) / UNRWA",
     "contested": false,
     "contestNote": "~90% de la población de Gaza desplazada en el punto máximo. El cese al fuego de octubre de 2025 ha permitido cierta circulación interna, pero la reconstrucción está a años de distancia; el desplazamiento sigue siendo crítico.",
     "delta": "Most displaced since 1948; 81% of all structures damaged",
-    "trend": "stable",
-    "lastUpdated": "2026-03-27T06:00:00.000Z"
+    "trend": "down",
+    "deltaDetail": { "value": -0.5, "direction": "down", "period": "since Mar 2026 (million, different measure)" },
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "west-bank-settlers",

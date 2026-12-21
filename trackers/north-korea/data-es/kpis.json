@@ -2,14 +2,19 @@
   {
     "id": "nuclear-warheads-estimated",
     "label": "Ojivas nucleares estimadas",
-    "value": "~50",
+    "value": "~60",
     "color": "red",
-    "source": "SIPRI Yearbook 2025",
+    "source": "SIPRI Yearbook 2026 (Jun 2026), via Korea Herald Jun 29, 2026",
     "contested": true,
     "contestNote": "Las estimaciones van de 40 a 120; la RPDC no revela su inventario. Kim Jong-un inspeccionó personalmente el 3 de junio de 2026 una tercera fábrica de enriquecimiento de uranio y afirmó que la capacidad de producción de material nuclear se ha \"más que duplicado en comparación con hace cinco años\" — lo que sugiere una aceleración en la producción de material para ojivas. El presidente Trump citó el 19 de agosto de 2026 una cifra concreta por primera vez, al decir que la RPDC tiene \"57 armas nucleares muy poderosas\" — por encima de la estimación de ~50 del SIPRI y de origen incierto. El ministro de Defensa surcoreano, Ahn Gyu-back, estimó por separado entre 80 y 120 ojivas, un rango considerablemente mayor. Estimaciones anteriores de la DIA de EE. UU. iban de 20 a 60 ojivas.",
-    "delta": "+10 since 2020; production rate accelerating (Kim June 2026); Trump cites '57' (Aug 19, 2026), ROK Defense Minister cites 80–120",
+    "delta": "SIPRI 2026 raises estimate from ~50 to ~60 assembled warheads, fissile material for at least 30 more; Trump cites '57' (Aug 19, 2026), ROK Defense Minister cites 80–120",
+    "deltaDetail": {
+      "value": 10,
+      "direction": "up",
+      "period": "since SIPRI Yearbook 2025"
+    },
     "trend": "up",
-    "lastUpdated": "2026-08-19"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "total-nuclear-tests",
@@ -18,7 +23,7 @@
     "color": "red",
     "source": "CTBTO / US National Intelligence",
     "contested": false,
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "ballistic-missile-launches-2022",
