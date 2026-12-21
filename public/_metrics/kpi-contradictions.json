@@ -1,13 +1,73 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20T14:52:00.342Z",
+  "generatedAt": "2026-12-21T14:37:50.563Z",
   "windowDays": 45,
   "trackersChecked": 83,
   "kpisChecked": 1070,
-  "count": 0,
-  "contradictions": [],
+  "count": 2,
+  "contradictions": [
+    {
+      "tracker": "ukraine",
+      "kpiId": "western-aid-total",
+      "label": "Total Western Military Aid to Ukraine",
+      "value": "$250B+",
+      "kpiLastUpdated": "2026-04-25",
+      "kind": "money",
+      "kpiFigures": [
+        "$250B"
+      ],
+      "eventFigures": [
+        "$750 million"
+      ],
+      "event": {
+        "id": "us-senate-fails-ndaa-stalling-ukraine-funding-dec-20-2026",
+        "date": "2026-12-20",
+        "title": "U.S. Senate fails to pass national defense bill, stalling Ukraine funding"
+      },
+      "sentence": "The latest Senate draft extended and boosted the Ukraine Security Initiative and authorized up to $750 million for U.S. defense contractors to procure weapons, equipment, training and military aid for Kyiv."
+    },
+    {
+      "tracker": "ukraine-war",
+      "kpiId": "frozen-russian-assets",
+      "label": "Frozen Russian State Assets",
+      "value": "~$300B",
+      "kpiLastUpdated": "2026-03-22",
+      "kind": "money",
+      "kpiFigures": [
+        "$300B"
+      ],
+      "eventFigures": [
+        "$3.5 billion"
+      ],
+      "event": {
+        "id": "canada-3-15-billion-ukraine-2027-budget-eu-9-85-billion-dec-20-2026",
+        "date": "2026-12-20",
+        "title": "Canada to give Ukraine $3.15 billion for its 2027 budget; EU to disburse 9.85 billion euros by year-end, Zelensky says"
+      },
+      "sentence": "Zelensky said Canada has provided 5.62 billion euros ($6 billion) in budget support since the 2022 invasion, plus 3.28 billion euros ($3.5 billion) from proceeds of Russian assets frozen in Canada."
+    }
+  ],
   "heroCount": 0,
   "hero": [],
-  "statements": [],
-  "statementCount": 0
+  "statements": [
+    {
+      "tracker": "japan",
+      "kpiId": "boj-policy-rate",
+      "label": "BOJ Policy Rate",
+      "value": "1.25%",
+      "kpiLastUpdated": "2026-12-21",
+      "statement": {
+        "subject": "local:bank-of-japan",
+        "property": "policyRate",
+        "value": "1.50%",
+        "validFrom": "2026-12-18",
+        "asOf": "2026-12-18",
+        "sources": [
+          "https://aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995"
+        ]
+      },
+      "newer": "kpi"
+    }
+  ],
+  "statementCount": 1
 }
