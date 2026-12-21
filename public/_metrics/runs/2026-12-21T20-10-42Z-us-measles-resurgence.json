@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-21T20:10:42Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "us-measles-resurgence"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://www.neurologyadvisor.com/news/new-cdc-standard-for-counting-measles-deaths-pushes-2026-toll-to-17/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
