@@ -66,6 +66,8 @@ const EVENT_WORDS = new Set([
   'convicted', 'charged', 'indicted', 'toll', 'flood', 'floods', 'flooding', 'landslide', 'wildfire',
   'wildfires', 'burned', 'destroyed', 'damaged', 'attacked', 'targeted', 'stormed', 'torched',
   'ambushed', 'declared',
+  // 2026-12-21: "Ship ablaze at Yemeni port after reported Saudi-led strike"
+  'ablaze',
   // Spanish
   'muertos', 'muerto', 'muerta', 'muertas', 'muere', 'mueren', 'mata', 'matan', 'asesinado',
   'asesinada', 'asesinados', 'asesinadas', 'asesinan', 'sismo', 'terremoto', 'detienen', 'detenido', 'detenida', 'detenidos', 'detenidas', 'capturan',
@@ -154,6 +156,12 @@ const NUMBER_WORDS = new Set([
   'twenty', 'thirty', 'forty', 'fifty', 'dozen', 'dozens', 'scores', 'hundreds', 'thousands', 'millions',
   'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'veinte',
   'docena', 'docenas', 'decenas', 'cientos', 'centenares', 'miles', 'millones',
+]);
+
+/** Words after "one" that make it a casualty count. */
+const ONE_CASUALTY_NEXT = new Set([
+  'killed', 'dead', 'died', 'dies', 'injured', 'wounded', 'hurt', 'missing',
+  'muerto', 'muerta', 'herido', 'herida', 'desaparecido', 'desaparecida',
 ]);
 
 const MONTHS =
@@ -254,7 +262,11 @@ export function worthinessSignals(
     }
     if (STATEMENT_WORDS.has(w) && !statementWords.includes(w)) statementWords.push(w);
     const isNumber = /^\d[\d.,]*$/.test(w) && !/^(?:19|20)\d\d$/.test(w) && !identity.has(w);
-    if (isNumber || NUMBER_WORDS.has(w)) figures.push(w);
+    // "one killed", "one dead": a count, unlike "one of" or "no one", which is
+    // why "one" is not in NUMBER_WORDS ("Hezbollah chief vows 'no limits' as
+    // one killed at huge protest" was withheld as a bare reaction, 2026-12-21).
+    const oneCasualty = (w === 'one' || w === 'uno' || w === 'una') && ONE_CASUALTY_NEXT.has(toks[i + 1] ?? '');
+    if (isNumber || NUMBER_WORDS.has(w) || oneCasualty) figures.push(w);
   });
   toks.forEach((w, i) => {
     if (REACTION_WORDS.has(w) && (firstEvent < 0 || i < firstEvent) && !reactionLead.includes(w)) {

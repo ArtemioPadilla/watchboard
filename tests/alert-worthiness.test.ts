@@ -209,3 +209,19 @@ describe('publicAlertGate (the light scan\'s order: C-05, then worthiness)', () 
     expect(r.withheld).toMatch(/^alert withheld: @someosint \(Telegram\) is tier 4 with 0 independent source\(s\)$/);
   });
 });
+
+describe('alertWorthiness, week of 2026-12-14 – 21', () => {
+  const lebanon = { slug: 'lebanon', name: 'Lebanon', shortName: 'Lebanon' };
+  const yemen = { slug: 'yemen-conflict', name: 'Yemen Conflict', shortName: 'Yemen' };
+  it('counts "one killed" as a figure, so a reaction-led headline with a death is not withheld (it became an event)', () => {
+    const v = alertWorthiness({ title: 'Hezbollah chief vows ‘no limits’ as one killed at huge anti-government protest in Beirut', tracker: lebanon, sources: 1 });
+    expect(v.worthy).toBe(true);
+  });
+  it('keeps "one of" and "no one" out of the figures', () => {
+    expect(worthinessSignals('One of the parties vows to block the budget', lebanon).figures).toEqual([]);
+    expect(worthinessSignals('Minister says no one will be spared, vows inquiry', lebanon).figures).toEqual([]);
+  });
+  it('reads "ablaze" as a happening', () => {
+    expect(alertWorthiness({ title: 'Ship ablaze at Yemeni port after reported Saudi-led strike', tracker: yemen, sources: 1 }).worthy).toBe(true);
+  });
+});
