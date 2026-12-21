@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-21T23:25:55Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "hungary-transition"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQeHY2elJnb19sOE1VWlFNUE83Nng1bmx2UjdWNkoxM0RyVG1LTWprUGJCbmd4WHl5X3duT1loQUFQbXpiNThaQTFobTdDYzBJZjJlc0dCTlRWZUF6YWlxZXB2cm5oTWkyR3k5TXRLX3pRNVRSeEV3aWpReUh3ZE1rSG1mQURIZ0UtRko0N19ObjNKc1dZODdwQXBJM0k?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
