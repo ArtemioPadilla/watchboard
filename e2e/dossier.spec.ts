@@ -82,6 +82,15 @@ test.describe('Place dossier (E4)', () => {
     const target = await aimGlobeAt(page, POINT_NEMO);
     // Fail with what is in the way rather than a 15 s timeout on the panel.
     expect(target.hit, `the right-click would land on ${target.hit}, not the globe`).toBe('canvas');
+    // globe.gl (three-render-objects) does not raycast at click time: a click
+    // goes to the object its render loop last hovered, a raycast it runs at
+    // most every 50 ms, read one frame after pointerup. A pointer that jumps
+    // from the alerts toggle onto the globe and clicks at once can be judged
+    // by the hover of where it was, a background right-click that opens
+    // nothing (1 run in ~40, PR #750). Hover the spot first, long enough for
+    // a fresh raycast there.
+    await page.mouse.move(target.x, target.y);
+    await page.evaluate(() => new Promise(r => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 120)));
     await page.mouse.click(target.x, target.y, { button: 'right' });
 
     const panel = page.getByTestId('dossier-panel');
