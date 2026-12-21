@@ -40,8 +40,6 @@ interface Props {
   /** E5 layers (frontline / GDACS / static GeoJSON) offered on this tracker. */
   extraLayers?: { id: string; label: string; count: number; on: boolean; snapshotDate?: string }[];
   onToggleExtraLayer?: (id: string) => void;
-  persistLines: boolean;
-  onTogglePersist: () => void;
   satGroupCounts?: SatGroupCounts;
   showFov?: boolean;
   onToggleFov?: () => void;
@@ -89,8 +87,6 @@ export default function CesiumControls({
   onVisualMode,
   layers,
   onToggleLayer,
-  persistLines,
-  onTogglePersist,
   satGroupCounts,
   showFov,
   onToggleFov,
@@ -172,15 +168,6 @@ export default function CesiumControls({
           ))}
         </div>
       ))}
-      <button
-        className={`globe-filter globe-persist-toggle${persistLines ? ' active' : ''}`}
-        onClick={onTogglePersist}
-        aria-pressed={persistLines}
-        title={persistLines ? t('globe.showAllArcs', locale) : t('globe.showDayArcs', locale)}
-      >
-        <span className="globe-fdot" style={{ background: persistLines ? '#00ff88' : '#555' }} />
-        {persistLines ? t('globe.allDays', locale) : t('globe.dayOnly', locale)}
-      </button>
     </div>
   );
 

@@ -114,6 +114,8 @@ export default function MobileMapTab({
             staticLayers={staticLayers}
             radioCountryCodes={radioCountryCodes}
             mapProfile={mapProfile}
+            isHistorical={isHistorical}
+            endDate={endDate}
           />
         </div>
       ) : (

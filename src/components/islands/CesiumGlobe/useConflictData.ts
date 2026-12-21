@@ -31,6 +31,7 @@ import { getIconDataUri, iconTypeForCategory } from './cesium-icons';
 import type { IconType } from './cesium-icons';
 import { buildCategoryIndex, type MapCategoryDef } from '../../../lib/map-style';
 import { profileFeatures, type ProfileFeatures } from '../../../lib/map-profile';
+import { lineTimeFactor, pointTimeFactor, type TimeWindow } from '../../../lib/time-window';
 import { labelPriority, shortLabel } from '../../../lib/map-declutter';
 import { setGlobeLabels, type GlobeLabelSpec } from './globe-labels';
 
@@ -75,6 +76,8 @@ export interface ConflictSelectionOptions {
   active?: boolean;
   /** Map profile (map-profile.ts): arcs, glyphs, pulses. Neutral when absent. */
   features?: ProfileFeatures;
+  /** The timeline's window (plan F4): what came before it is faint and unnamed. */
+  timeWindow?: TimeWindow;
 }
 
 /**
@@ -121,6 +124,8 @@ export function useConflictData(
   const arcEntitiesRef = useRef<Entity[]>([]);
   const handlerRef = useRef<ScreenSpaceEventHandler | null>(null);
   const pointMapRef = useRef<Map<Entity, MapPoint>>(new Map());
+  /** Every point's label, before the time window decides which are named. */
+  const pointLabelsRef = useRef<Map<Entity, GlobeLabelSpec>>(new Map());
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
   const onGroundClickRef = useRef(onGroundClick);
@@ -132,6 +137,8 @@ export function useConflictData(
   const onBackgroundClickRef = useRef(selection.onBackgroundClick);
   onBackgroundClickRef.current = selection.onBackgroundClick;
   const features = selection.features ?? profileFeatures('neutral');
+  const winStart = selection.timeWindow?.start;
+  const winEnd = selection.timeWindow?.end;
 
   // ── Points ──
   useEffect(() => {
@@ -245,6 +252,7 @@ export function useConflictData(
         offset: size.height / 2 + 4,
       });
     }
+    pointLabelsRef.current = labels;
     setGlobeLabels(viewer, 'points', labels);
 
     return () => {
@@ -255,6 +263,7 @@ export function useConflictData(
       }
       pointEntitiesRef.current = [];
       pointMapRef.current.clear();
+      pointLabelsRef.current = new Map();
       if (!viewer.isDestroyed()) setGlobeLabels(viewer, 'points', null);
     };
   }, [viewer, points, categories, features]);
@@ -407,6 +416,9 @@ export function useConflictData(
       const offset = offsets.get(line.id) ?? 0;
       const family = lineIndex.resolve(line.cat).family;
       const positions = linePositions(line, features.styledLines, offset);
+      // A line from before the window is a faint ghost (time-window.ts).
+      const age = winStart && winEnd ? lineTimeFactor(line.date, { start: winStart, end: winEnd }) : 1;
+      const base = lineToCesiumColor(line.cat, categories);
 
       const entity = viewer.entities.add({
         name: line.label,
@@ -414,7 +426,7 @@ export function useConflictData(
         polyline: {
           positions,
           width: lineWidthFor(family),
-          material: lineMaterialFor(family, lineToCesiumColor(line.cat, categories), features.styledLines),
+          material: lineMaterialFor(family, base, features.styledLines, age),
         },
       });
       arcEntitiesRef.current.push(entity);
@@ -428,7 +440,7 @@ export function useConflictData(
       }
       arcEntitiesRef.current = [];
     };
-  }, [viewer, lines, categories, features]);
+  }, [viewer, lines, categories, features, winStart, winEnd]);
 
   // ── Selection: dim the other points (the halo names the selection, and
   // useLabelDeclutter hides the labels while it is up) ──
@@ -436,14 +448,22 @@ export function useConflictData(
   // that effect just created.
   const selectedPointIds = selection.selectedPointIds;
   const active = !!selection.active;
+  // ── and the time window: a point from before it is faint and unnamed ──
   useEffect(() => {
     if (!viewer || viewer.isDestroyed()) return;
+    const win = winStart && winEnd ? { start: winStart, end: winEnd } : null;
+    const named = new Map<Entity, GlobeLabelSpec>();
     for (const [entity, pt] of pointMapRef.current) {
-      const on = !active || !!selectedPointIds?.has(pt.id);
-      if (entity.billboard) entity.billboard.color = Color.WHITE.withAlpha(on ? 1 : DIMMED_ALPHA) as any;
-      if (entity.ellipse) entity.ellipse.show = on as any;
+      const selected = !!selectedPointIds?.has(pt.id);
+      const age = win ? pointTimeFactor(pt.date, win, pt.base) : 1;
+      const alpha = selected ? 1 : (active ? DIMMED_ALPHA : 1) * age;
+      if (entity.billboard) entity.billboard.color = Color.WHITE.withAlpha(alpha) as any;
+      if (entity.ellipse) entity.ellipse.show = ((!active || selected) && age === 1) as any;
+      const label = pointLabelsRef.current.get(entity);
+      if (label && age === 1) named.set(entity, label);
     }
+    setGlobeLabels(viewer, 'points', named);
     viewer.scene.requestRender();
-  }, [viewer, points, categories, selectedPointIds, active]);
+  }, [viewer, points, categories, selectedPointIds, active, winStart, winEnd]);
 
 }

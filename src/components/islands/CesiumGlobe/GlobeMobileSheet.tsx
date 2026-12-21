@@ -17,12 +17,11 @@ import { groupByFamily } from '../../../lib/map-style';
 import { LayerDate, LayerGroupHeading, LayerInfoButton, LayerInfoNote, useLayerInfo } from '../shared/LayerInfo';
 import { useLocale } from '../../../i18n/useLocale';
 import type { FlatEvent } from '../../../lib/timeline-utils';
-import type { MapLine, MissionTrajectory } from '../../../lib/schemas';
+import type { MissionTrajectory } from '../../../lib/schemas';
 import type { VisualMode } from './cesium-shaders';
 import type { TelemetryState } from './mission-helpers';
 import type { VectorToggles } from './useMissionVectors';
 import type { VectorSet } from './mission-vectors';
-import type { TimelineZoomLevel, StatsData } from '../../../lib/timeline-bar-utils';
 import { firstThumbnail, SMALL_THUMB_WIDTH } from '../../../lib/media-utils';
 
 /* ── Types ─────────────────────────────────────────── */
@@ -31,25 +30,9 @@ type SheetState = 'peek' | 'half' | 'full';
 type TabId = 'timeline' | 'mission' | 'intel' | 'filters' | 'detail';
 
 interface Props {
-  /* Timeline props */
-  minDate: string;
-  maxDate: string;
+  /* Timeline: the bar itself comes in `timelineBar`; the Intel tab lists the window's last day. */
   currentDate: string;
-  isPlaying: boolean;
-  playbackSpeed: number;
   events: FlatEvent[];
-  lines: MapLine[];
-  onDateChange: (date: string) => void;
-  onTogglePlay: () => void;
-  onSpeedChange: (speed: number) => void;
-  onGoLive: () => void;
-  onTimeChange?: (ms: number) => void;
-  simTimeRef: MutableRefObject<number>;
-  stats?: StatsData;
-  zoomLevel: TimelineZoomLevel;
-  onZoomChange: (level: TimelineZoomLevel) => void;
-  isHistorical: boolean;
-  clocks?: { label: string; offsetHours: number }[];
 
   /* Mission props (optional) */
   missionTrajectory?: MissionTrajectory | null;
@@ -87,8 +70,6 @@ interface Props {
   sensorLooks?: boolean;
   extraLayers?: { id: string; label: string; count: number; on: boolean; snapshotDate?: string }[];
   onToggleExtraLayer?: (id: string) => void;
-  persistLines: boolean;
-  onTogglePersist: () => void;
 
   /* Detail card (when fact card is tapped on globe) */
   /** The selection card (audit F1); the Detail tab exists while it does. */
@@ -182,7 +163,6 @@ export default function GlobeMobileSheet(props: Props) {
     activeFilters, onToggleFilter, pointCounts, categories,
     visualMode, onVisualMode,
     layers, onToggleLayer, onShareView, shareTrigger, sources, scopedLayerIds, offeredLayers, sensorLooks = true, extraLayers = [], onToggleExtraLayer,
-    persistLines, onTogglePersist,
     missionTrajectory, telemetryRef, vectorsRef, vectorToggles, onToggleVector, onTrackSpacecraft,
     detail,
     timelineBar,
@@ -404,15 +384,6 @@ export default function GlobeMobileSheet(props: Props) {
           </div>
         </div>
       ))}
-
-      <button
-        className={`mobile-sheet-filter-btn${persistLines ? ' active' : ''}`}
-        onClick={onTogglePersist}
-        style={{ marginTop: 8 }}
-      >
-        <span className="mobile-sheet-fdot" style={{ background: persistLines ? '#00ff88' : '#555' }} />
-        {persistLines ? t('globe.allDays', locale) : t('globe.dayOnly', locale)}
-      </button>
 
       {sensorLooks && (<>
       <div className="mobile-sheet-section-title" style={{ marginTop: 16 }}>{t('globe.visualMode', locale)}</div>

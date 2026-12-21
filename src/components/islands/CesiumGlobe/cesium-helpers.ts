@@ -114,13 +114,15 @@ export function frontZoneRadius(zoneRadius?: number): number {
  * profile draws one solid stroke, so a science tracker's links read as
  * connections between places, not as fire.
  */
-export function lineMaterialFor(family: CategoryFamily, color: Color, styled: boolean): MaterialProperty {
-  if (!styled) return new ColorMaterialProperty(color.withAlpha(0.75));
+export function lineMaterialFor(family: CategoryFamily, color: Color, styled: boolean, alpha = 1): MaterialProperty {
+  // `alpha` scales the family's own opacity (a ghost line from before the
+  // timeline's window, time-window.ts); it used to be overwritten here.
+  if (!styled) return new ColorMaterialProperty(color.withAlpha(0.75 * alpha));
   if (isKineticFamily(family)) {
-    return new PolylineGlowMaterialProperty({ glowPower: 0.25, taperPower: 0.5, color });
+    return new PolylineGlowMaterialProperty({ glowPower: 0.25, taperPower: 0.5, color: color.withAlpha(color.alpha * alpha) });
   }
   return new PolylineDashMaterialProperty({
-    color: color.withAlpha(0.5),
+    color: color.withAlpha(0.5 * alpha),
     dashLength: family === 'front' ? 4 : 12,
   });
 }
