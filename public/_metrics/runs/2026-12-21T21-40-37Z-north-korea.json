@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-21T21:40:37Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "north-korea"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNLTFvZFdybjZhbGVKVUhPZDRGOTFuTldzM3gyWE5LSmJzUHFXdkZLVnVfSGpjRC1KdVRIa3JOUmZSZmVKdnZ1R2J5NDRjVUU1XzRGa2VTbzVqWnRSUkNGR3FfNzl5dWZQQ0ZidVZaSFB2RFNtUF8zMTA4SzRVRDNtenpkdTVPd1pCMG9kNHVYa01PcWlCSUlNSGJwVnEwR1kwX3VhMVZhSDlTNjBjdThURlBicUU3cFFmS1FRdUZ2OE44ejB6YzFNR1JsdmpGZTM5cVMzWEtXcWo5Z3JQQlZRMEtfN2d5OHc?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
