@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-21T15:24:32Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "poland-political-crisis"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.ukrinform.net/rubric-crime/4197523-poland-detains-17yearold-ukrainian-suspected-of-plotting-sabotage-and-terrorist-attacks.html",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
