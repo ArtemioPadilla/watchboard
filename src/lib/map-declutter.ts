@@ -184,26 +184,48 @@ export function clusterByPixels<T extends LatLon & { id: string }>(
   radiusPx: number,
   priority: (item: T) => number = () => 0,
 ): PixelCluster<T>[] {
-  const order = items
-    .map((item, i) => ({ item, i, p: priority(item), px: worldPx(item.lat, item.lon, zoom) }))
-    .sort((a, b) => b.p - a.p || a.i - b.i);
+  const groups = clusterOnScreen(
+    items.map(item => ({ item, ...worldPx(item.lat, item.lon, zoom), priority: priority(item) })),
+    radiusPx,
+  );
+  return groups.map(members => ({ id: members[0].id, lat: members[0].lat, lon: members[0].lon, members }));
+}
+
+/** Points closer than this on screen share one numbered marker, on the 2D map and the globe. */
+export const CLUSTER_RADIUS_PX = 10;
+
+/** Diameter of a numbered marker, in px. */
+export function clusterMarkerSize(count: number): number {
+  return count >= 100 ? 30 : count >= 10 ? 26 : 22;
+}
+
+/** An item already projected to the screen (the globe projects its own). */
+export interface ScreenItem<T> { item: T; x: number; y: number; priority: number }
+
+/**
+ * The same greedy rule over projected positions: groups in order, each led
+ * by its highest-priority item (ties keep the input order), a single item a
+ * group of one. Used by the 2D map (clusterByPixels) and the 3D globe.
+ */
+export function clusterOnScreen<T>(items: readonly ScreenItem<T>[], radiusPx: number): T[][] {
+  const order = items.map((it, i) => ({ ...it, i })).sort((a, b) => b.priority - a.priority || a.i - b.i);
   const taken = new Set<number>();
   const r2 = radiusPx * radiusPx;
-  const out: PixelCluster<T>[] = [];
+  const out: T[][] = [];
   for (const seed of order) {
     if (taken.has(seed.i)) continue;
     taken.add(seed.i);
     const members = [seed.item];
     for (const other of order) {
       if (taken.has(other.i)) continue;
-      const dx = other.px.x - seed.px.x;
-      const dy = other.px.y - seed.px.y;
+      const dx = other.x - seed.x;
+      const dy = other.y - seed.y;
       if (dx * dx + dy * dy <= r2) {
         taken.add(other.i);
         members.push(other.item);
       }
     }
-    out.push({ id: seed.item.id, lat: seed.item.lat, lon: seed.item.lon, members });
+    out.push(members);
   }
   return out;
 }

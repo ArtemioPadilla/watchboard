@@ -21,7 +21,7 @@ import type { FlatEvent } from '../../lib/timeline-utils';
 import { t, tf } from '../../i18n/translations';
 import type { Locale } from '../../i18n/translations';
 import {
-  boundsOf, clipLabel, clusterByPixels, estimateLabelWidth, labelPriority, markerBox, placeLabels, SELECTED_LABEL_MAX_CHARS, shortLabel, worldPx,
+  boundsOf, clipLabel, clusterByPixels, clusterMarkerSize, CLUSTER_RADIUS_PX, estimateLabelWidth, labelPriority, markerBox, placeLabels, SELECTED_LABEL_MAX_CHARS, shortLabel, worldPx,
   type LabelCandidate, type Obstacle, type PixelCluster,
 } from '../../lib/map-declutter';
 import { useLocale } from '../../i18n/useLocale';
@@ -78,7 +78,6 @@ interface Props {
 const DIMMED = 0.3;
 
 /** Points closer than this on screen are one marker with a count (plan F3). */
-const CLUSTER_RADIUS_PX = 10;
 /** Height of a one-line tooltip label, padding included. */
 const LABEL_HEIGHT_PX = 18;
 
@@ -90,9 +89,7 @@ const LABEL_HEIGHT_PX = 18;
 const PLACE_NAMES_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}';
 
 /** Diameter of a numbered cluster marker. */
-function clusterSize(count: number): number {
-  return count >= 100 ? 30 : count >= 10 ? 26 : 22;
-}
+const clusterSize = clusterMarkerSize;
 
 const clusterIcons = new Map<string, L.DivIcon>();
 /** One icon object per count and colour: a new one would make Leaflet rebuild the element, and drop its name. */

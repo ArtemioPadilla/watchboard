@@ -705,6 +705,15 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     setSelection({ kind: 'line', id: lineId });
   }, []);
   const clearSelection = useCallback(() => { setSelection(null); setGenericSel(null); }, []);
+  // A numbered marker (useGlobeClusters): the group opens as a stack in the card.
+  const handleStackSelect = useCallback((ids: string[]) => {
+    setGenericSel(null);
+    setSelection(ids.length === 1 ? { kind: 'point', id: ids[0] } : { kind: 'stack', ids });
+  }, []);
+  const clusterName = useCallback(
+    (lead: MapPoint, n: number) => tf('map.clusterLabel', locale, { n, place: lead.label }),
+    [locale],
+  );
 
   const handleEntitySelect = useCallback((info: GenericEntityInfo) => {
     if (info.description) {
@@ -733,6 +742,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     timeWindow,
     aging: live || isPlaying,
     still,
+    onStackSelect: handleStackSelect,
+    clusterName,
   });
   // Every label on the globe (points and overlays) placed by priority, never
   // overlapping; none while something is selected, which the halo names.

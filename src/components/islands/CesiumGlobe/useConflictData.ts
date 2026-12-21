@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import {
   Cartesian3,
   Cartographic,
@@ -34,6 +34,7 @@ import { profileFeatures, type ProfileFeatures } from '../../../lib/map-profile'
 import { lineTimeFactor, newestInWindow, pointTimeFactor, type TimeWindow } from '../../../lib/time-window';
 import { labelPriority, shortLabel } from '../../../lib/map-declutter';
 import { setGlobeLabels, type GlobeLabelSpec } from './globe-labels';
+import { clusterIdsOf, useGlobeClusters } from './useGlobeClusters';
 
 // ── Point helpers ──
 
@@ -82,6 +83,10 @@ export interface ConflictSelectionOptions {
   aging?: boolean;
   /** The page must not move on its own (src/lib/motion.ts): ship outlines stop pulsing. */
   still?: boolean;
+  /** A click on a numbered marker (useGlobeClusters): the ids it groups, newest first. */
+  onStackSelect?: (ids: string[]) => void;
+  /** Accessible name of a numbered marker. */
+  clusterName?: (lead: MapPoint, count: number) => string;
 }
 
 /**
@@ -103,6 +108,10 @@ function pickEntity(viewer: CesiumViewer, at: unknown, isTrackerData: (e: Entity
 
 /** Opacity of what is not selected while something is. */
 const DIMMED_ALPHA = 0.3;
+
+/** How a point's billboard shrinks with distance (NearFarScalar), and a ship's. */
+const POINT_SCALE = [1e4, 1.5, 5e6, 0.5] as const;
+const SHIP_SCALE = [1e4, 1.5, 5e6, 0.7] as const;
 
 export interface GroundClick { lat: number; lon: number }
 
@@ -140,6 +149,10 @@ export function useConflictData(
   onLineSelectRef.current = selection.onLineSelect;
   const onBackgroundClickRef = useRef(selection.onBackgroundClick);
   onBackgroundClickRef.current = selection.onBackgroundClick;
+  const onStackSelectRef = useRef(selection.onStackSelect);
+  onStackSelectRef.current = selection.onStackSelect;
+  /** Each point's label priority, which also decides which point leads a group. */
+  const priorityRef = useRef<Map<string, number>>(new Map());
   const features = selection.features ?? profileFeatures('neutral');
   const winStart = selection.timeWindow?.start;
   const winEnd = selection.timeWindow?.end;
@@ -204,7 +217,7 @@ export function useConflictData(
           }, false) as any
         : undefined;
 
-      const markerScale = [1e4, 1.5, 5e6, isShip ? 0.7 : 0.5] as const;
+      const markerScale = isShip ? SHIP_SCALE : POINT_SCALE;
       const entity = viewer.entities.add({
         position: Cartesian3.fromDegrees(pt.lon, pt.lat, altitude),
         name: pt.label,
@@ -264,6 +277,7 @@ export function useConflictData(
       });
     }
     pointLabelsRef.current = labels;
+    priorityRef.current = new Map([...labels.values()].map(l => [l.id, l.priority]));
     setGlobeLabels(viewer, 'points', labels);
 
     return () => {
@@ -294,8 +308,19 @@ export function useConflictData(
 
     handler.setInputAction((click: any) => {
       const entity = pickEntity(viewer, click.position, e =>
-        pointMapRef.current.has(e) || typeof e.properties?.lineId?.getValue(viewer.clock.currentTime) === 'string');
+        pointMapRef.current.has(e)
+        || typeof e.properties?.lineId?.getValue(viewer.clock.currentTime) === 'string'
+        || !!clusterIdsOf(e, viewer.clock.currentTime));
       if (!entity) { onBackgroundClickRef.current?.(); return; }
+      const groupIds = clusterIdsOf(entity, viewer.clock.currentTime);
+      if (groupIds) {
+        if (onStackSelectRef.current) onStackSelectRef.current(groupIds);
+        else {
+          const lead = [...pointMapRef.current.values()].find(p => p.id === groupIds[0]);
+          if (lead) onSelectRef.current(lead);
+        }
+        return;
+      }
       {
         const pt = pointMapRef.current.get(entity);
         const lineId = entity.properties?.lineId?.getValue(viewer.clock.currentTime);
@@ -500,5 +525,34 @@ export function useConflictData(
       viewer.scene.requestRender();
     };
   }, [viewer, points, active, aging, winStart, winEnd]);
+
+  // ── Points close together on screen: one numbered marker (audit F3, as on
+  // the 2D map). The selection and the newest of a live window stay out of
+  // groups, and so do fronts, bases and ships, which have shapes of their own. ──
+  const freshIds = useMemo(
+    () => new Set(aging && winStart && winEnd ? newestInWindow(points, { start: winStart, end: winEnd }).map(p => p.id) : []),
+    [points, aging, winStart, winEnd],
+  );
+  const clusterVersion = useMemo(
+    () => ({}),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [points, categories, features, selectedPointIds, active, winStart, winEnd, aging, freshIds],
+  );
+  const clusterCats = useMemo(() => buildCategoryIndex(categories), [categories]);
+  const clusterName = selection.clusterName;
+  useGlobeClusters(viewer, pointMapRef, clusterVersion, {
+    eligible: pt => pt.cat !== 'front'
+      && !(features.baseGlyph && (pt.base || isNavalVessel(pt)))
+      && !selectedPointIds?.has(pt.id)
+      && !freshIds.has(pt.id),
+    priority: pt => priorityRef.current.get(pt.id) ?? 0,
+    colorOf: pt => clusterCats.resolve(pt.cat).color,
+    alphaOf: members => {
+      if (active) return DIMMED_ALPHA;
+      const win = winStart && winEnd ? { start: winStart, end: winEnd } : null;
+      return win ? Math.max(...members.map(m => pointTimeFactor(m.date, win, m.base, aging))) : 1;
+    },
+    nameOf: (lead, n) => clusterName?.(lead, n) ?? `${n} points: ${lead.label}`,
+  });
 
 }
