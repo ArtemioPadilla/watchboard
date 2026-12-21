@@ -10,11 +10,20 @@
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "outDir": "./dist",
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
-    }
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    "rootDir": ".."
   },
-  "include": ["src/**/*", "render.ts"],
-  "exclude": ["node_modules", "dist", "output"]
+  "include": [
+    "src/**/*",
+    "render.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "output"
+  ]
 }
