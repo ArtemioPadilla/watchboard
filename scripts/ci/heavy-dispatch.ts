@@ -37,7 +37,7 @@
  *        EVENT_NAME, DISPATCH_REASON, GITHUB_OUTPUT (guard);
  *        GITHUB_STEP_SUMMARY (optional, both)
  */
-import { appendFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import {
   PATHS,
@@ -80,6 +80,56 @@ export const MAX_DISPATCHES_PER_24H = 14;
  * heavy runs a day of the Max quota.
  */
 export const MAX_DISPATCHES_PER_WINDOW = 4;
+
+/**
+ * Quota reserve for the nightly (2026-12-21). The heavy scan, the nightly and
+ * the interactive sessions share one Claude Max seven-day window. On 20 Dec
+ * it was at 90 % after the nightly and ran out before 23:00, and every heavy
+ * scan until the 02:00 reset was cut off. That night was harmless (the reset
+ * came before the next nightly); a week that runs out on a Friday would leave
+ * the Saturday and Sunday nightlies without quota. From this share of the
+ * seven-day window, when the window resets only after the next nightly, the
+ * light scan dispatches the heavy scan only for a candidate >= HIGH_THRESHOLD
+ * and at most every PENDING_MIN_INTERVAL_MIN.
+ */
+export const QUOTA_RESERVE_UTILIZATION = 0.9;
+/** A reading older than this says nothing about now. */
+export const QUOTA_READING_MAX_AGE_H = 12;
+/** update-data.yml's cron hour (UTC). */
+export const NIGHTLY_HOUR_UTC = 14;
+
+/** The fields of a quota reading (scripts/metrics/quota.ts) the dispatch reads. */
+export interface QuotaHint {
+  observedAt: string;
+  utilization: number | null;
+  rateLimitType: string | null;
+  resetsAt: string | null;
+  level?: string;
+}
+
+/** The next start of the nightly after `now`. */
+export function nextNightly(now: Date): Date {
+  const d = new Date(now.getTime());
+  d.setUTCHours(NIGHTLY_HOUR_UTC, 0, 0, 0);
+  if (d.getTime() <= now.getTime()) d.setUTCDate(d.getUTCDate() + 1);
+  return d;
+}
+
+/** Whether the heavy scan should hold back for the nightly. Pure. */
+export function quotaReserve(q: QuotaHint | undefined, now: Date): { reserve: boolean; exhausted: boolean; detail: string } {
+  const none = (detail: string) => ({ reserve: false, exhausted: false, detail });
+  if (!q) return none('no quota reading');
+  const age = (now.getTime() - Date.parse(q.observedAt)) / 3_600_000;
+  if (!(age >= 0 && age <= QUOTA_READING_MAX_AGE_H)) return none(`quota reading ${Number.isFinite(age) ? `${Math.round(age)} h old` : 'undated'}`);
+  const reset = Date.parse(q.resetsAt ?? '');
+  if (!Number.isFinite(reset) || reset <= now.getTime()) return none('the window has reset since the reading');
+  const at = q.resetsAt!.replace('T', ' ').slice(0, 16);
+  if (q.level === 'rejected') return { reserve: true, exhausted: true, detail: `the plan limit cut a session off; the window resets ${at} UTC` };
+  if (q.rateLimitType !== 'seven_day' || q.utilization == null || q.utilization < QUOTA_RESERVE_UTILIZATION) return none('quota below the reserve');
+  const pct = `${Math.round(q.utilization * 100)}%`;
+  if (reset <= nextNightly(now).getTime()) return none(`seven-day window at ${pct}, but it resets (${at} UTC) before the next nightly`);
+  return { reserve: true, exhausted: false, detail: `seven-day window at ${pct}, resetting ${at} UTC, after the next nightly: keeping the rest for it` };
+}
 export const WINDOW_HOURS = 6;
 /** Inputs the light scan passes as `reason`; hourly-scan.yml's guard treats anything else as manual. */
 export const DISPATCH_REASONS = ['high', 'pending'] as const;
@@ -146,11 +196,13 @@ export interface DispatchInput {
   runs: readonly RunSummary[];
   now: Date;
   policy?: DispatchPolicy;
+  /** The newest quota reading (heavy-state.json `quota`, or the nightly's). */
+  quota?: QuotaHint;
 }
 
 export type DispatchDecision =
   | { dispatch: true; reason: DispatchReason; detail: string }
-  | { dispatch: false; reason: 'empty' | 'in-flight' | 'daily-cap' | 'window-cap' | 'min-interval'; detail: string };
+  | { dispatch: false; reason: 'empty' | 'in-flight' | 'daily-cap' | 'window-cap' | 'min-interval' | 'quota-reserve'; detail: string };
 
 const minutes = (ms: number) => Math.floor(ms / 60_000);
 
@@ -199,8 +251,12 @@ export function decideDispatch(input: DispatchInput): DispatchDecision {
   const since = last === undefined ? Infinity : minutes(now.getTime() - last);
 
   const high = waiting.filter((e) => typeof e.score === 'number' && e.score >= HIGH_THRESHOLD).length;
+  const reserve = quotaReserve(input.quota, now);
+  if (reserve.exhausted || (reserve.reserve && high === 0)) {
+    return { dispatch: false, reason: 'quota-reserve', detail: `${reserve.detail}${reserve.exhausted ? '' : `; ${waiting.length} waiting, none >= ${HIGH_THRESHOLD}`}` };
+  }
   const reason: DispatchReason = high > 0 ? 'high' : 'pending';
-  const need = high > 0 ? p.highMinIntervalMin : p.pendingMinIntervalMin;
+  const need = reserve.reserve ? Math.max(p.highMinIntervalMin, p.pendingMinIntervalMin) : high > 0 ? p.highMinIntervalMin : p.pendingMinIntervalMin;
   const what = `${waiting.length} waiting (${high} >= ${HIGH_THRESHOLD})`;
   const ago = since === Infinity ? 'no previous heavy scan recorded' : `last heavy attempt ${since} min ago`;
   if (since < need) {
@@ -253,6 +309,37 @@ export interface CliDeps {
   heavyStatePath?: string;
   legacyStatePath?: string;
   decisionsPath?: string;
+  quotaPath?: string;
+}
+
+function readJsonSafe<T>(file: string): T | undefined {
+  try { return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as T) : undefined; } catch { return undefined; }
+}
+
+/** The newest of several readings, by observedAt. */
+export function newestQuota(readings: ReadonlyArray<QuotaHint | undefined | null>): QuotaHint | undefined {
+  let best: QuotaHint | undefined;
+  for (const r of readings) {
+    if (!r || typeof r.observedAt !== 'string') continue;
+    if (!best || Date.parse(r.observedAt) > Date.parse(best.observedAt)) best = r;
+  }
+  return best;
+}
+
+/**
+ * `record-quota` mode: puts the triage session's reading (quota.ts read --out)
+ * into heavy-state.json as `quota`, where the next light scan reads it. Never
+ * fails the job: a missing or unknown reading leaves the state as it is.
+ */
+export function recordQuota(statePath: string, readingPath: string): string {
+  const reading = readJsonSafe<QuotaHint & { level?: string }>(readingPath);
+  if (!reading || !reading.level || reading.level === 'unknown') return 'no quota reading to record';
+  const state = readJsonSafe<Record<string, unknown>>(statePath);
+  if (!state) return `no ${statePath} to record the reading in`;
+  const { observedAt, utilization, rateLimitType, resetsAt, level } = reading;
+  state.quota = { observedAt, utilization, rateLimitType, resetsAt, level };
+  writeFileSync(statePath, JSON.stringify(state, null, 2) + '\n');
+  return `recorded ${level}${utilization == null ? '' : ` ${Math.round(utilization * 100)}%`} (${rateLimitType ?? 'window unknown'})`;
 }
 
 const readState = (deps: CliDeps, now: Date) =>
@@ -305,7 +392,11 @@ export async function runDispatch(deps: CliDeps): Promise<number> {
     return 0;
   }
 
-  const decision = decideDispatch({ waiting, lastHeavyScan: heavy.lastHeavyScan, runs, now });
+  const quota = newestQuota([
+    readJsonSafe<{ quota?: QuotaHint }>(deps.heavyStatePath ?? PATHS.heavyState)?.quota,
+    readJsonSafe<{ latest?: QuotaHint }>(deps.quotaPath ?? 'public/_metrics/quota.json')?.latest,
+  ]);
+  const decision = decideDispatch({ waiting, lastHeavyScan: heavy.lastHeavyScan, runs, now, quota });
   if (!decision.dispatch) {
     deps.log(`[heavy-dispatch] no dispatch (${decision.reason}): ${decision.detail}`);
     summary(`### Heavy scan not dispatched\n\n\`${decision.reason}\`: ${decision.detail}\n`);
@@ -360,8 +451,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     runDispatch(deps).then((code) => process.exit(code));
   } else if (mode === 'guard') {
     process.exit(runGuard(deps));
+  } else if (mode === 'record-quota') {
+    const a = process.argv.slice(3);
+    const opt = (f: string) => (a.includes(f) ? a[a.indexOf(f) + 1] : undefined);
+    console.log(`[heavy-dispatch] ${recordQuota(opt('--state') ?? PATHS.heavyState, opt('--reading') ?? '')}`);
   } else {
-    console.error('usage: heavy-dispatch.ts dispatch|guard');
+    console.error('usage: heavy-dispatch.ts dispatch|guard|record-quota --reading <file> [--state <file>]');
     process.exit(2);
   }
 }
