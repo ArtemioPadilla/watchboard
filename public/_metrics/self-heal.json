@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T01:02:38.133Z",
+  "updatedAt": "2026-12-21T01:52:44.073Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -9,12 +9,20 @@
       "key": "sig:82643f4c88",
       "signature": "hourly-scan.yml|scan|AI triage|Claude result reported subtype success with is_error:true (run did not complete successfully)",
       "reason": "3 failed runs in a row at \"AI triage\": Claude result reported subtype success with is_error:true (run did not complete successfully)"
+    },
+    {
+      "kind": "dispatch",
+      "workflow": "deploy.yml",
+      "key": "out:deploy-lag",
+      "reason": "data committed 3.7 h ago is not live: the last successful deploy started 2026-12-20T21:43:10Z",
+      "at": "2026-12-21T01:52:44.073Z",
+      "outcome": "ok"
     }
   ],
   "problems": {
     "out:heavy-queue": {
       "since": "2026-12-20T00:51:42.334Z",
-      "detail": "heavy-queue: 8 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 30.3 h ago)"
+      "detail": "heavy-queue: 8 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 31.1 h ago)"
     },
     "wf:translate-data.yml": {
       "since": "2026-12-20T22:11:38.650Z",
@@ -23,6 +31,10 @@
     "wf:hourly-scan.yml": {
       "since": "2026-12-21T00:19:29.052Z",
       "detail": "heavy scan (hourly-scan.yml) failing: 3 failed runs in a row at \"AI triage\": Claude result reported subtype success with is_error:true (run did not complete successfully)"
+    },
+    "out:deploy-lag": {
+      "since": "2026-12-21T01:52:44.073Z",
+      "detail": "deploy-lag: data committed 3.7 h ago is not live: the last successful deploy started 2026-12-20T21:43:10Z"
     }
   },
   "resolved": [
