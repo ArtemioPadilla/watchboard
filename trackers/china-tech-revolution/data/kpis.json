@@ -40,10 +40,10 @@
     "label": "DeepSeek V3 Training Cost",
     "value": "~$5.6M",
     "color": "green",
-    "source": "DeepSeek Technical Report",
+    "source": "DeepSeek Technical Report; SCMP",
     "contested": true,
     "contestNote": "Total infra spend may exceed $500M; $5.6M covers only GPU compute for final training run",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "china-ai-private-investment",
@@ -70,13 +70,18 @@
   {
     "id": "china-rd-gdp",
     "label": "China R&D Spending (% of GDP)",
-    "value": "2.68%",
+    "value": "2.80%",
     "color": "blue",
-    "source": "China National Bureau of Statistics 2025",
+    "source": "China National Bureau of Statistics (Oct 19, 2026)",
     "contested": false,
-    "delta": "+0.1pp YoY",
+    "delta": "+0.11pp YoY (2025 vs 2024)",
+    "deltaDetail": {
+      "value": 0.11,
+      "direction": "up",
+      "period": "since 2024 (2.69%)"
+    },
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "smic-revenue-2024",

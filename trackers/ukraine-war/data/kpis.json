@@ -20,26 +20,31 @@
   {
     "id": "ukrainian-casualties",
     "label": "Ukrainian Military Casualties",
-    "value": "~500–600K",
+    "value": "~525–625K",
     "color": "amber",
-    "source": "CSIS estimate (Jan 2026)",
+    "source": "CSIS estimate (Jul 1, 2026)",
     "contested": true,
     "contestNote": "Zelenskyy stated 55,000 killed (2026); UALosses project documented 86,142 by name + 89,000+ MIA. CSIS estimates 100K–140K killed. Western officials (Feb 2026): 250K–300K total KIA+WIA.",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "civilian-casualties-un",
     "label": "Verified Civilian Deaths (UN)",
-    "value": "15,172+",
+    "value": "17,994+",
     "color": "red",
-    "source": "UN OHCHR (through Jan 2026)",
+    "source": "UN HRMMU via Ukrainska Pravda (Nov 17, 2026; through Oct 2026)",
     "contested": true,
-    "contestNote": "UN emphasizes real figures are considerably higher due to underreporting. 2025 was deadliest year for civilians since 2022; 31% rise over 2024.",
-    "delta": "+2,514 in 2025",
+    "contestNote": "UN emphasizes real figures are considerably higher due to underreporting. 2025 was deadliest year for civilians since 2022; 31% rise over 2024. Jan–Oct 2026: 2,957 killed.",
+    "delta": "+2,822 since Jan 2026",
     "deltaNote": "31% rise over 2024",
+    "deltaDetail": {
+      "value": 2822,
+      "direction": "up",
+      "period": "since Jan 2026"
+    },
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "territory-occupied",

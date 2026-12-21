@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T08:35:11.585Z",
+  "updatedAt": "2026-12-21T08:38:49.774Z",
   "trackers": {
     "ethiopia-conflict": {
       "lastAttempt": "2026-12-16T08:36:51.633Z",
@@ -359,6 +359,182 @@
         "kpi-rubaya-status",
         "kpi-total-killed-since-2025"
       ]
+    },
+    "ukraine-war": {
+      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "notFound": [
+        "displaced-persons",
+        "frozen-russian-assets",
+        "territory-occupied",
+        "western-aid-total"
+      ],
+      "checked": 6,
+      "found": 2,
+      "searches": 6,
+      "fetches": 7,
+      "notFoundStreak": {
+        "displaced-persons": 1,
+        "frozen-russian-assets": 1,
+        "territory-occupied": 1,
+        "western-aid-total": 1
+      }
+    },
+    "ukraine": {
+      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "notFound": [
+        "ukrainian-territory-occupied",
+        "western-aid-total"
+      ],
+      "checked": 4,
+      "found": 2,
+      "searches": 5,
+      "fetches": 6,
+      "notFoundStreak": {
+        "ukrainian-territory-occupied": 1,
+        "western-aid-total": 1
+      }
+    },
+    "bts": {
+      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "notFound": [
+        "global-album-sales",
+        "guinness-records",
+        "love-yourself-tour-gross",
+        "un-speeches"
+      ],
+      "checked": 10,
+      "found": 6,
+      "searches": 9,
+      "fetches": 8,
+      "notFoundStreak": {
+        "global-album-sales": 1,
+        "guinness-records": 1,
+        "love-yourself-tour-gross": 1,
+        "un-speeches": 1
+      }
+    },
+    "china-tech-revolution": {
+      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "notFound": [
+        "china-ai-patents-share",
+        "china-big-fund-total",
+        "china-daily-ai-token-consumption",
+        "china-domestic-ai-accelerators-2026",
+        "china-us-ai-arena-gap-2026",
+        "huawei-ai-chip-revenue-2026",
+        "huawei-ascend-950pr-shipments",
+        "us-chips-act-allocated"
+      ],
+      "checked": 10,
+      "found": 2,
+      "searches": 6,
+      "fetches": 1,
+      "notFoundStreak": {
+        "china-ai-patents-share": 1,
+        "china-big-fund-total": 1,
+        "china-daily-ai-token-consumption": 1,
+        "china-domestic-ai-accelerators-2026": 1,
+        "china-us-ai-arena-gap-2026": 1,
+        "huawei-ai-chip-revenue-2026": 1,
+        "huawei-ascend-950pr-shipments": 1,
+        "us-chips-act-allocated": 1
+      }
+    },
+    "israel-palestine": {
+      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "notFound": [
+        "hostages-remaining",
+        "icc-warrants-active",
+        "idf-soldiers-killed-gaza",
+        "israeli-oct7-killed",
+        "un-resolutions",
+        "unrwa-refugees",
+        "west-bank-palestinians-killed",
+        "west-bank-settlers",
+        "years-of-conflict"
+      ],
+      "checked": 10,
+      "found": 1,
+      "searches": 4,
+      "fetches": 2,
+      "notFoundStreak": {
+        "hostages-remaining": 1,
+        "icc-warrants-active": 1,
+        "idf-soldiers-killed-gaza": 1,
+        "israeli-oct7-killed": 1,
+        "un-resolutions": 1,
+        "unrwa-refugees": 1,
+        "west-bank-palestinians-killed": 1,
+        "west-bank-settlers": 1,
+        "years-of-conflict": 1
+      }
+    },
+    "north-korea": {
+      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "notFound": [
+        "dprk-troops-russia",
+        "military-personnel",
+        "russia-artillery-shells-supplied",
+        "russia-earnings-cumulative",
+        "un-sc-resolutions",
+        "uranium-enrichment-sites-disclosed",
+        "weapons-tests-2026",
+        "years-kim-dynasty"
+      ],
+      "checked": 10,
+      "found": 2,
+      "searches": 8,
+      "fetches": 8,
+      "notFoundStreak": {
+        "dprk-troops-russia": 1,
+        "military-personnel": 1,
+        "russia-artillery-shells-supplied": 1,
+        "russia-earnings-cumulative": 1,
+        "un-sc-resolutions": 1,
+        "uranium-enrichment-sites-disclosed": 1,
+        "weapons-tests-2026": 1,
+        "years-kim-dynasty": 1
+      }
+    },
+    "iran-conflict": {
+      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "notFound": [
+        "countries_affected",
+        "flights_cancelled",
+        "gulf_killed",
+        "iran_killed",
+        "israel_killed",
+        "lebanon_killed",
+        "us_killed"
+      ],
+      "checked": 9,
+      "found": 2,
+      "searches": 9,
+      "fetches": 3,
+      "notFoundStreak": {
+        "countries_affected": 1,
+        "flights_cancelled": 1,
+        "gulf_killed": 1,
+        "iran_killed": 1,
+        "israel_killed": 1,
+        "lebanon_killed": 1,
+        "us_killed": 1
+      }
+    },
+    "mecca-defense-pact": {
+      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "notFound": [
+        "accession_candidates",
+        "pakistani_troops_deployed"
+      ],
+      "checked": 9,
+      "found": 7,
+      "searches": 6,
+      "fetches": 2,
+      "notFoundStreak": {
+        "accession_candidates": 1,
+        "pakistani_troops_deployed": 1
+      }
     }
   },
   "runs": [
@@ -401,6 +577,22 @@
       "notFound": 56,
       "rejected": 0,
       "mismatches": 0
+    },
+    {
+      "at": "2026-12-21T08:38:49.774Z",
+      "trackers": 8,
+      "checked": 68,
+      "changed": 9,
+      "verified": 15,
+      "notFound": 44,
+      "rejected": 0,
+      "mismatches": 0
     }
-  ]
+  ],
+  "adaptive": {
+    "count": 8,
+    "changedAt": "2026-12-21T08:34:28.890Z",
+    "reason": "under 50 % in 10 days at 21.6 KPIs/day",
+    "ran": 8
+  }
 }

@@ -68,13 +68,13 @@
   {
     "id": "ukrainians-displaced",
     "label": "Ukrainians Displaced by War",
-    "value": "~10 million",
+    "value": "~9.4 million",
     "color": "amber",
-    "source": "UNHCR / IOM",
+    "source": "IOM Director General Amy Pope via Interfax-Ukraine (Dec 18, 2026)",
     "contested": false,
-    "deltaNote": "6M+ as refugees abroad; 4M+ internally displaced",
+    "deltaNote": "5.7M abroad (latest estimate); 3.7M internally displaced",
     "trend": "down",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "western-aid-total",
@@ -103,13 +103,18 @@
   {
     "id": "reconstruction-cost",
     "label": "Estimated Ukraine Reconstruction Cost",
-    "value": "$524B",
+    "value": "$588B",
     "color": "amber",
-    "source": "World Bank – Ukraine Rapid Damage Assessment 2024",
+    "source": "World Bank / UN / EU / Ukraine govt – RDNA5 (Feb 23, 2026; needs 2026–2035, as of Dec 31, 2025)",
     "contested": true,
     "contestNote": "Ukrainian government estimates exceed $750B including future security costs; grows with each year of war",
-    "delta": "+$100B from 2023 estimate",
+    "delta": "+$64B from RDNA4",
+    "deltaDetail": {
+      "value": 64,
+      "direction": "up",
+      "period": "since RDNA4 (Feb 2025)"
+    },
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-21"
   }
 ]
