@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-21T06:28:35Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "usmca-trade-rupture"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://www.theepochtimes.com/world/us-ambassador-says-trump-could-delay-jan-1-tariffs-if-theres-progress-in-trade-talks-with-canada-6138328",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
