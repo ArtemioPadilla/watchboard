@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20T05:31:33.768Z",
-  "windowStart": "2026-11-16",
+  "generatedAt": "2026-12-21T05:31:25.709Z",
+  "windowStart": "2026-11-23",
   "followers": {
-    "bluesky": 18,
+    "bluesky": 21,
     "telegram": 6
   },
   "sources": {
@@ -14,7 +14,7 @@
     "posthog": "ok"
   },
   "coverageStart": {
-    "telegram/tracker_update": "2026-12-13"
+    "telegram/tracker_update": "2026-12-14"
   },
   "rows": [
     {
@@ -280,15 +280,15 @@
       "channel": "bluesky",
       "kind": "alert",
       "week": "2026-W51",
-      "posts": 32,
+      "posts": 37,
       "likes": 3,
       "reposts": 2,
       "replies": 0,
       "quotes": 0,
       "interactions": 5,
-      "interactionsPerPost": 0.16,
+      "interactionsPerPost": 0.14,
       "langs": {
-        "en": 32
+        "en": 37
       },
       "utmClicks": 0
     },
@@ -296,15 +296,15 @@
       "channel": "bluesky",
       "kind": "breaking",
       "week": "2026-W51",
-      "posts": 31,
+      "posts": 35,
       "likes": 1,
       "reposts": 1,
       "replies": 1,
       "quotes": 0,
       "interactions": 3,
-      "interactionsPerPost": 0.1,
+      "interactionsPerPost": 0.09,
       "langs": {
-        "en": 31
+        "en": 35
       },
       "utmClicks": 2
     },
@@ -312,15 +312,15 @@
       "channel": "bluesky",
       "kind": "digest",
       "week": "2026-W51",
-      "posts": 10,
+      "posts": 17,
       "likes": 1,
       "reposts": 0,
       "replies": 1,
       "quotes": 0,
       "interactions": 2,
-      "interactionsPerPost": 0.2,
+      "interactionsPerPost": 0.12,
       "langs": {
-        "en": 10
+        "en": 17
       },
       "utmClicks": 1
     },
@@ -375,6 +375,22 @@
     },
     {
       "channel": "bluesky",
+      "kind": "thread",
+      "week": "2026-W51",
+      "posts": 2,
+      "likes": 1,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "interactions": 1,
+      "interactionsPerPost": 0.5,
+      "langs": {
+        "en": 2
+      },
+      "utmClicks": 0
+    },
+    {
+      "channel": "bluesky",
       "kind": "other",
       "week": "2026-W51",
       "posts": 1,
@@ -391,8 +407,40 @@
     },
     {
       "channel": "bluesky",
-      "kind": "thread",
+      "kind": "video",
       "week": "2026-W51",
+      "posts": 1,
+      "likes": 0,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "interactions": 0,
+      "interactionsPerPost": 0,
+      "langs": {
+        "en": 1
+      },
+      "utmClicks": 0
+    },
+    {
+      "channel": "bluesky",
+      "kind": "alert",
+      "week": "2026-W52",
+      "posts": 3,
+      "likes": 0,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "interactions": 0,
+      "interactionsPerPost": 0,
+      "langs": {
+        "en": 3
+      },
+      "utmClicks": 0
+    },
+    {
+      "channel": "bluesky",
+      "kind": "video_daily",
+      "week": "2026-W52",
       "posts": 1,
       "likes": 1,
       "reposts": 0,
@@ -407,8 +455,8 @@
     },
     {
       "channel": "bluesky",
-      "kind": "video",
-      "week": "2026-W51",
+      "kind": "video_progress",
+      "week": "2026-W52",
       "posts": 1,
       "likes": 0,
       "reposts": 0,
@@ -563,20 +611,6 @@
     },
     {
       "channel": "telegram",
-      "kind": "tracker_update",
-      "week": "2026-W50",
-      "posts": 7,
-      "likes": null,
-      "reposts": null,
-      "replies": null,
-      "quotes": null,
-      "interactions": null,
-      "interactionsPerPost": null,
-      "langs": {},
-      "utmClicks": 0
-    },
-    {
-      "channel": "telegram",
       "kind": "video_daily",
       "week": "2026-W50",
       "posts": 7,
@@ -607,7 +641,7 @@
       "channel": "telegram",
       "kind": "tracker_update",
       "week": "2026-W51",
-      "posts": 46,
+      "posts": 85,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -621,7 +655,7 @@
       "channel": "telegram",
       "kind": "alert",
       "week": "2026-W51",
-      "posts": 32,
+      "posts": 39,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -650,6 +684,62 @@
       "kind": "video_progress",
       "week": "2026-W51",
       "posts": 4,
+      "likes": null,
+      "reposts": null,
+      "replies": null,
+      "quotes": null,
+      "interactions": null,
+      "interactionsPerPost": null,
+      "langs": {},
+      "utmClicks": 0
+    },
+    {
+      "channel": "telegram",
+      "kind": "tracker_update",
+      "week": "2026-W52",
+      "posts": 10,
+      "likes": null,
+      "reposts": null,
+      "replies": null,
+      "quotes": null,
+      "interactions": null,
+      "interactionsPerPost": null,
+      "langs": {},
+      "utmClicks": 0
+    },
+    {
+      "channel": "telegram",
+      "kind": "alert",
+      "week": "2026-W52",
+      "posts": 4,
+      "likes": null,
+      "reposts": null,
+      "replies": null,
+      "quotes": null,
+      "interactions": null,
+      "interactionsPerPost": null,
+      "langs": {},
+      "utmClicks": 0
+    },
+    {
+      "channel": "telegram",
+      "kind": "video_daily",
+      "week": "2026-W52",
+      "posts": 1,
+      "likes": null,
+      "reposts": null,
+      "replies": null,
+      "quotes": null,
+      "interactions": null,
+      "interactionsPerPost": null,
+      "langs": {},
+      "utmClicks": 0
+    },
+    {
+      "channel": "telegram",
+      "kind": "video_progress",
+      "week": "2026-W52",
+      "posts": 1,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -748,13 +838,32 @@
         "interactions": 2
       },
       "worst": {
-        "kind": "breaking",
-        "url": "https://bsky.app/profile/watchboard.bsky.social/post/3n4ozsgk4ul2c",
-        "text": "🛢️ Iran's armed forces claim eight tankers hit naval mines in the Strait of Hormuz over…",
-        "createdAt": "2026-12-15T08:28:18.820Z",
+        "kind": "alert",
+        "url": "https://bsky.app/profile/watchboard.bsky.social/post/3n4lpin36mswr",
+        "text": "Top diplomat says 'there is no military solution' to disputes as fighting rages in Yemen…",
+        "createdAt": "2026-12-14T00:45:53.638Z",
         "interactions": 0
       },
-      "worstTies": 81
+      "worstTies": 98
+    },
+    {
+      "channel": "bluesky",
+      "week": "2026-W52",
+      "best": {
+        "kind": "video_daily",
+        "url": "https://bsky.app/profile/watchboard.bsky.social/post/3n55f4jwmns4d",
+        "text": "📊 Today's brief: Saudi-led coalition says Houthi drone struck Khazeen Gas Co in Jeddah…",
+        "createdAt": "2026-12-21T01:28:05.563Z",
+        "interactions": 1
+      },
+      "worst": {
+        "kind": "alert",
+        "url": "https://bsky.app/profile/watchboard.bsky.social/post/3n55ab2hnqs56",
+        "text": "🌲 Lebanon’s PM reacts after shooting death at Hezbollah protest",
+        "createdAt": "2026-12-21T00:01:08.407Z",
+        "interactions": 0
+      },
+      "worstTies": 4
     }
   ],
   "notes": [
