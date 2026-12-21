@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-21T07:40:14Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "yemen-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/21/al-menos-19-civiles-muertos-en-bombardeos-y-enfrentamientos-en-yemen-en-ultimas-24-horas/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/21/la-coalicion-para-yemen-liderada-por-arabia-saudi-denuncia-un-ataque-huti-en-el-puerto-de-yizan-suroeste/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
