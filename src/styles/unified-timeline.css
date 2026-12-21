@@ -215,9 +215,38 @@
   gap: 4px;
 }
 
-/* "How it unfolded" (story-replay.ts): the row's right end. */
-.utl-replay {
+/* The row's right end: compare dates (2D) and "How it unfolded" (story-replay.ts). */
+.utl-tools {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.utl-compare {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
+  color: var(--text-secondary, #b0b4c0);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.utl-compare:hover { background: rgba(255, 255, 255, 0.1); }
+.utl-compare[aria-pressed='true'] {
+  background: rgba(241, 196, 15, 0.14);
+  border-color: rgba(241, 196, 15, 0.55);
+  color: #f4d03f;
+}
+.utl-compare:focus-visible {
+  outline: 2px solid var(--accent-blue, #3498db);
+  outline-offset: 1px;
+}
+
+.utl-replay {
   background: rgba(52, 152, 219, 0.1);
   border: 1px solid rgba(52, 152, 219, 0.45);
   border-radius: 3px;
@@ -643,6 +672,7 @@
   .utl-preset,
   .utl-span,
   .utl-replay,
+  .utl-compare,
   .utl-live,
   .utl-speed-btn {
     min-height: 24px;

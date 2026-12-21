@@ -15,6 +15,8 @@ import ReplayBar from './shared/ReplayBar';
 import { useStoryReplay } from './shared/useStoryReplay';
 import { useMotionPreference } from './shared/useMotionPreference';
 import { replaySteps, replayWindow, type ReplayStep } from '../../lib/story-replay';
+import { COMPARE_START_PCT, defaultCompareDays, earlierWindow, itemsInWindow, linesFor, pointsUpTo, type CompareOffset } from '../../lib/map-compare';
+import type { Map as LeafletMapInstance } from 'leaflet';
 import {
   timelineSpans, rangeForDay, inSpans, isLiveTracker, defaultWindow, windowFromParams, windowEndingOn, timeViewParams, lineTimeFactor, latestBeforeWindow,
   WINDOW_SPEEDS, type TimeWindow,
@@ -22,6 +24,7 @@ import {
 import { useWindowPlayback } from './shared/useWindowPlayback';
 import LeafletMap from './LeafletMap';
 import type { ViewBounds } from './LeafletMap';
+import MapCompare from './MapCompare';
 import UnifiedTimelineBar from './UnifiedTimelineBar';
 import EventsPanel from './shared/EventsPanel';
 import MapLayerToggles from './MapLayerToggles';
@@ -471,6 +474,40 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   // Clearing the selection during a replay ends the replay.
   const dismissSelection = replay.active ? replay.stop : clearSelection;
 
+  // Compare two dates (audit F6, MapCompare.tsx): the same map `compare` days
+  // earlier, left of a divider. A replay and a comparison do not run together.
+  const [baseMap, setBaseMap] = useState<LeafletMapInstance | null>(null);
+  const [compare, setCompare] = useState<CompareOffset | null>(null);
+  const [swipe, setSwipe] = useState(COMPARE_START_PCT);
+  const replayActive = replay.active;
+  useEffect(() => { if (replayActive) setCompare(null); }, [replayActive]);
+  const toggleCompare = useCallback(() => {
+    if (compare) { setCompare(null); return; }
+    endReplayForReader();
+    const days = defaultCompareDays(windowRef.current.win);
+    setSwipe(COMPARE_START_PCT);
+    setCompare(days);
+    trackEvent('map_compare_started', { days });
+  }, [compare, endReplayForReader]);
+  const beforeWindow = useMemo(() => (compare ? earlierWindow(timeWindow, compare) : null), [compare, timeWindow]);
+  const beforeItems = useMemo(() => {
+    if (!beforeWindow) return null;
+    const shownCat = (cat: string) => activeFilters.has(catIndex.resolve(cat).filterId);
+    const pts = pointsUpTo(points.filter(p => shownCat(p.cat)), beforeWindow);
+    const lns = linesFor(lines.filter(l => shownCat(l.cat)), beforeWindow);
+    return { points: pts, lines: lns, count: itemsInWindow(pts, lns, beforeWindow) };
+  }, [beforeWindow, points, lines, activeFilters, catIndex]);
+  const afterCount = useMemo(
+    () => (compare ? itemsInWindow(filteredPoints, filteredLines, timeWindow) : 0),
+    [compare, filteredPoints, filteredLines, timeWindow],
+  );
+  // Offered once something is dated before the window: else the left half
+  // would be the bare basemap.
+  const hasEarlier = useMemo(
+    () => points.some(p => !p.base && p.date < timeWindow.start) || lines.some(l => l.date < timeWindow.start),
+    [points, lines, timeWindow.start],
+  );
+
   // Esc clears the selection (the dossier and dialogs handle their own Esc first).
   useEffect(() => {
     if (!selection) return;
@@ -520,8 +557,9 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
       >
         {t('map.skip', locale)}
       </a>
-      <div className={`map-container${selection ? ' has-selection' : ''}`} ref={rootRef}>
+      <div className={`map-container${selection ? ' has-selection' : ''}${compare ? ' compare-active' : ''}`} ref={rootRef}>
         <LeafletMap
+          onMap={setBaseMap}
           initialView={urlView.lat !== undefined && urlView.lon !== undefined ? { lat: urlView.lat, lon: urlView.lon, zoom: urlView.zoom ?? 5 } : undefined}
           onViewChange={handleViewChange}
           onGroundClick={handleGroundClick}
@@ -550,6 +588,33 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
           mapBounds={frame?.bounds ?? mapBounds}
           features={features}
         />
+
+        {compare && beforeWindow && beforeItems && baseMap && (
+          <MapCompare
+            baseMap={baseMap}
+            days={compare}
+            onDays={setCompare}
+            onEnd={() => setCompare(null)}
+            swipe={swipe}
+            onSwipe={setSwipe}
+            window={timeWindow}
+            before={beforeWindow}
+            points={beforeItems.points}
+            lines={beforeItems.lines}
+            counts={{ before: beforeItems.count, after: afterCount }}
+            categories={mapCategories}
+            events={events}
+            features={features}
+            aging={live || isPlaying}
+            mapCenter={mapCenter}
+            mapBounds={frame?.bounds ?? mapBounds}
+            selectedPointIds={selectedIds}
+            selectedLineId={selection?.kind === 'line' ? selection.id : undefined}
+            onSelectPoint={handleSelectPoint}
+            onSelectLine={handleSelectLine}
+            onSelectStack={handleSelectStack}
+          />
+        )}
 
         {shown.points.length === 0 && shown.lines.length === 0 && (
           <div className="map-empty" role="status" data-testid="map-empty">
@@ -663,6 +728,18 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
           onWindowChange={changeWindow}
           onReplay={replay.active ? undefined : () => beginReplay(replayable)}
           replayCount={replayable.length}
+          tools={hasEarlier || compare ? (
+            <button
+              type="button"
+              className="utl-compare"
+              aria-pressed={!!compare}
+              onClick={toggleCompare}
+              title={t('compare.startTitle', locale)}
+              data-testid="compare-start"
+            >
+              <span aria-hidden="true">&#8646;</span> {t('compare.start', locale)}
+            </button>
+          ) : undefined}
           isPlaying={isPlaying}
           playbackSpeed={playbackSpeed}
           events={events}

@@ -72,6 +72,14 @@ interface Props {
   features?: ProfileFeatures;
   /** A click on a grouped marker (plan F3): its points, newest first. */
   onSelectStack?: (ids: string[]) => void;
+  /**
+   * The earlier half of a date comparison (MapCompare.tsx): no controls and
+   * no camera input of its own (its owner moves it with the main map, at any
+   * zoom the main map passes through); its markers still answer clicks.
+   */
+  passive?: boolean;
+  /** The Leaflet map, once it exists. */
+  onMap?: (map: L.Map) => void;
 }
 
 /** Opacity factor of what is not selected while something is. */
@@ -398,6 +406,13 @@ function MarkerKeyboardNav() {
   return null;
 }
 
+/** Hands the Leaflet map to the owner once (the compare view syncs two maps). */
+function MapReady({ onMap }: { onMap: (map: L.Map) => void }) {
+  const map = useMap();
+  useEffect(() => { onMap(map); }, [map, onMap]);
+  return null;
+}
+
 /**
  * A map laid out while hidden (the mobile MAP tab is mounted with
  * `display:none`) has a 0×0 size and draws one tile when shown (audit round 3,
@@ -513,7 +528,7 @@ export default function LeafletMap({
   flights, terminatorPolygon, currentDate, timeWindow, aging = false, isPlaying,
   events, showFactCards, mapCenter, mapBounds, initialView, onViewChange, onGroundClick, geoLayers,
   onBackgroundClick, selectedPointIds, selectedLineId, selectionLabel, focus,
-  features = profileFeatures('neutral'), onSelectStack,
+  features = profileFeatures('neutral'), onSelectStack, passive = false, onMap,
 }: Props) {
   const locale = useLocale();
   const center: LatLngExpression = mapCenter ? [mapCenter.lat, mapCenter.lon] : [29, 49];
@@ -635,18 +650,27 @@ export default function LeafletMap({
       style={{ width: '100%', height: '100%', background: '#0d0f14' }}
       scrollWheelZoom={false}
       zoomControl={false}
+      {...(passive ? {
+        dragging: false, touchZoom: false, doubleClickZoom: false, boxZoom: false,
+        keyboard: false, attributionControl: false, zoomSnap: 0,
+      } : {})}
     >
-      <ScrollZoomGuard />
-      <SizeWatcher bounds={bounds} refit={!initialView} />
-      <MarkerKeyboardNav />
-      <ViewReporter onViewChange={onViewChange} />
-      <GroundClickReporter onGroundClick={onGroundClick} />
-      <BackgroundClickReporter onBackgroundClick={onBackgroundClick} />
-      <FocusOn focus={focus} />
+      {onMap && <MapReady onMap={onMap} />}
+      <SizeWatcher bounds={bounds} refit={!initialView && !passive} />
       <ZoomTracker onZoom={onZoom} />
-      <OffMapChip points={points} />
+      {!passive && (
+        <>
+          <ScrollZoomGuard />
+          <MarkerKeyboardNav />
+          <ViewReporter onViewChange={onViewChange} />
+          <GroundClickReporter onGroundClick={onGroundClick} />
+          <BackgroundClickReporter onBackgroundClick={onBackgroundClick} />
+          <FocusOn focus={focus} />
+          <OffMapChip points={points} />
+          <ZoomControl position="topright" />
+        </>
+      )}
       {geoLayers}
-      <ZoomControl position="topright" />
       <TileLayer
         url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://www.esri.com">Esri</a>'

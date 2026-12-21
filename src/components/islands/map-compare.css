@@ -1,0 +1,148 @@
+/* Compare two dates on the 2D map (audit F6, MapCompare.tsx). The earlier map
+   lies over the main one, clipped at the divider; only the divider, its
+   labels and the earlier map's own markers take the pointer, so a drag
+   anywhere else still pans the main map (which the earlier one follows). */
+.map-compare {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.map-compare-before {
+  position: absolute;
+  inset: 0;
+}
+/* Leaflet's own rule gives its container the pointer back; here only the
+   markers should have it. */
+.map-compare-before .leaflet-container {
+  pointer-events: none;
+}
+
+.map-compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: var(--map-bar-h, 160px);
+  left: var(--cmp-x, 50%);
+  width: 24px;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+  pointer-events: auto;
+  touch-action: none;
+  z-index: 2;
+}
+.map-compare-divider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: #f4d03f;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
+}
+
+.map-compare-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #1a1d26;
+  border: 2px solid #f4d03f;
+  color: #f4d03f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 0.95rem/1 'JetBrains Mono', monospace;
+  letter-spacing: -1px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+.map-compare-handle:focus-visible {
+  outline: 2px solid var(--accent-blue, #3498db);
+  outline-offset: 2px;
+}
+
+/* The two dates sit just above the time bar, either side of the divider:
+   the filter column and the off-map chip hold the top of the map. */
+.map-compare-label {
+  position: absolute;
+  bottom: calc(var(--map-bar-h, 160px) + 10px);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: calc(50% - 30px);
+  padding: 4px 8px 5px;
+  border-radius: 4px;
+  background: rgba(13, 15, 20, 0.9);
+  border: 1px solid rgba(244, 208, 63, 0.45);
+  color: var(--text-primary, #e8e9ed);
+  font: 600 0.7rem/1.3 'JetBrains Mono', monospace;
+  pointer-events: auto;
+  z-index: 3;
+}
+.map-compare-label--before {
+  right: calc(100% - var(--cmp-x, 50%) + 16px);
+  align-items: flex-end;
+  text-align: right;
+}
+.map-compare-label--after {
+  left: calc(var(--cmp-x, 50%) + 16px);
+  align-items: flex-start;
+}
+.map-compare-label-head,
+.map-compare-label-body {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.map-compare-label--before .map-compare-label-body { justify-content: flex-end; }
+.map-compare-current {
+  color: var(--text-secondary, #b0b4c0);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.64rem;
+}
+
+.map-compare-range { color: #f4d03f; }
+.map-compare-count { color: var(--text-secondary, #b0b4c0); }
+
+.map-compare-offset {
+  background: #1a1d26;
+  color: var(--text-primary, #e8e9ed);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  font: inherit;
+  padding: 1px 2px;
+  min-height: 24px;
+}
+.map-compare-offset:focus-visible,
+.map-compare-end:focus-visible {
+  outline: 2px solid var(--accent-blue, #3498db);
+  outline-offset: 1px;
+}
+
+.map-compare-end {
+  background: none;
+  border: 0;
+  color: var(--text-secondary, #b0b4c0);
+  font-size: 1rem;
+  line-height: 1;
+  min-width: 24px;
+  min-height: 24px;
+  cursor: pointer;
+}
+.map-compare-end:hover { color: #fff; }
+
+/* Narrow maps: the counts go first. */
+@media (max-width: 768px) {
+  .map-compare-count { display: none; }
+}
+
+/* The main map's off-map chip is under the earlier map's half: the chip
+   frames the main map, which the comparison follows, so it waits. */
+.map-container.compare-active .map-offmap-chip { display: none; }
