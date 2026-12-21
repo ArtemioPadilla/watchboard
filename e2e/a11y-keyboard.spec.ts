@@ -160,8 +160,9 @@ test.describe('globe page (A11Y-06)', () => {
     // and the astro dev toolbar carries headings of its own.
     expect(await page.evaluate(() => document.querySelectorAll('h1').length)).toBe(1);
     await expect(page.locator('canvas[role="img"][aria-label]').first()).toBeAttached({ timeout: 60_000 });
-    const zoom = page.locator('.utl-zoom-btn');
-    if (await zoom.count()) await expect(page.locator('.utl-zoom-btn[aria-pressed="true"]')).toHaveCount(1);
+    // The window presets say which one is on (plan F4).
+    await expect(page.locator('.utl-bar .utl-preset')).toHaveCount(3);
+    expect(await page.locator('.utl-bar .utl-preset[aria-pressed="true"]').count()).toBeLessThanOrEqual(1);
     expect(await thinNames(page, '.utl-bar')).toEqual([]);
     expect(await thinNames(page, '.globe-kpi-strip')).toEqual([]);
   });

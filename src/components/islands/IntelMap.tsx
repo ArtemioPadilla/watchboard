@@ -8,10 +8,14 @@ import type { MapCategory } from '../../lib/map-utils';
 import { buildCategoryIndex, filterCategories, groupByFamily } from '../../lib/map-style';
 import {
   type MapSelection, selectionForClick, selectionToParam, selectionFromParam,
-  reconcileSelection, isolate, selectionAnchor, selectedPointIds,
+  reconcileSelection, isolate, selectionAnchor, selectedPointIds, selectionDate,
 } from '../../lib/map-selection';
 import SelectionCard from './shared/SelectionCard';
-import { dayToDate } from '../../lib/timeline-bar-utils';
+import {
+  timelineRange, isLiveTracker, defaultWindow, windowFromParams, windowEndingOn, timeViewParams, lineTimeFactor,
+  WINDOW_SPEEDS, type TimeWindow,
+} from '../../lib/time-window';
+import { useWindowPlayback } from './shared/useWindowPlayback';
 import LeafletMap from './LeafletMap';
 import type { ViewBounds } from './LeafletMap';
 import UnifiedTimelineBar from './UnifiedTimelineBar';
@@ -29,7 +33,6 @@ import { useFrontlineData, useGdacsData, useStaticGeoLayerData, DEEPSTATE_ENABLE
 import { staticLayerMeta } from '../../lib/geo-layer-schema';
 import type { GeoLayer } from '../../lib/geo-layer-schema';
 import { filterByCountry } from '../../lib/radio-icons';
-import { mapDateRange } from '../../lib/map-date-range';
 import { profileFeatures, type MapProfile } from '../../lib/map-profile';
 import { frameForPoints } from '../../lib/map-declutter';
 import { formatSnapshotDate } from './shared/SourceStatusChip';
@@ -60,6 +63,9 @@ interface Props {
   radioCountryCodes?: string[];
   /** resolveMapProfile(config) — neutral when absent. */
   mapProfile?: MapProfile;
+  /** `temporal: historical` (time-window.ts): no LIVE, opens on everything. */
+  isHistorical?: boolean;
+  endDate?: string;
 }
 
 export default function IntelMap(props: Props) {
@@ -72,7 +78,7 @@ export default function IntelMap(props: Props) {
   );
 }
 
-function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds, weatherPoints, trackerSlug, liveLayers = [], staticLayers = [], radioCountryCodes, mapProfile }: Props) {
+function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds, weatherPoints, trackerSlug, liveLayers = [], staticLayers = [], radioCountryCodes, mapProfile, isHistorical = false, endDate }: Props) {
   // The tracker's own categories, passed down to LeafletMap so catColor()
   // resolves colours without a module singleton. An undeclared category is
   // grouped under one "Other" filter instead of vanishing (map-style.ts).
@@ -88,12 +94,17 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   );
   const [selectedRadioFeature, setSelectedRadioFeature] = useState<any | null>(null);
 
-  // ── Timeline ──
-  // Newest point, line or event, capped at today (map-date-range.ts): the
-  // "LIVE" date was the newest map point, weeks behind the events.
-  const dateRange = useMemo(
-    () => mapDateRange(points.map(p => p.date), lines.map(l => l.date), events.map(e => e.resolvedDate), new Date().toISOString().slice(0, 10)),
+  // ── Time (audit F4, time-window.ts): one window [start, end], read the
+  // same way as on the globe. A live tracker's range reaches today.
+  const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
+  const live = isLiveTracker(isHistorical, endDate, today);
+  const itemDates = useMemo(
+    () => [...points.filter(p => !p.base).map(p => p.date), ...lines.map(l => l.date), ...events.map(e => e.resolvedDate)],
     [points, lines, events],
+  );
+  const dateRange = useMemo(
+    () => timelineRange({ dates: [...points.map(p => p.date), ...lines.map(l => l.date), ...events.map(e => e.resolvedDate)], today, live, endDate }),
+    [points, lines, events, today, live, endDate],
   );
 
   // Shareable view state: client:only island, so reading window is safe.
@@ -104,16 +115,22 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   // carries it as `sel` (view-state.ts).
   const [selection, setSelection] = useState<MapSelection | null>(() => selectionFromParam(urlView.sel, points, lines));
   const [isolated, setIsolated] = useState(false);
-  const [currentDate, setCurrentDate] = useState(() => {
-    if (urlView.date && urlView.date >= dateRange.min && urlView.date <= dateRange.max) return urlView.date;
-    // A line is drawn on its own day only: a shared line opens on that day.
+  const [timeWindow, setTimeWindow] = useState<TimeWindow>(() => {
+    const opening = defaultWindow(dateRange, live, itemDates);
+    if (urlView.date || urlView.from) return windowFromParams({ date: urlView.date, from: urlView.from }, dateRange, opening);
+    // A shared line opens with its day at the end of the window.
     const line = selection?.kind === 'line' ? lines.find(l => l.id === selection.id) : undefined;
-    return line && line.date >= dateRange.min && line.date <= dateRange.max ? line.date : dateRange.max;
+    if (line && line.date >= dateRange.min && line.date < opening.end) return windowEndingOn(opening, line.date, dateRange);
+    return opening;
   });
+  // The window's last day: what "the date" means everywhere else.
+  const currentDate = timeWindow.end;
+  // The date goes in the URL only once the reader has moved the time (plan
+  // F4): a live tracker's link then opens on the day it is read.
+  const [timeTouched, setTimeTouched] = useState(() => !!(urlView.date || urlView.from));
   const [isPlaying, setIsPlaying] = useState(false);
-  const [playbackSpeed, setPlaybackSpeed] = useState(200);
+  const [playbackSpeed, setPlaybackSpeed] = useState<number>(WINDOW_SPEEDS[0].value);
   const [eventsOpen, setEventsOpen] = useState(false);
-  const [persistLines, setPersistLines] = useState(false);
 
   // ── Map profile (audit F2): which layers this kind of tracker offers ──
   const features = useMemo(() => profileFeatures(mapProfile), [mapProfile]);
@@ -159,8 +176,8 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   layersRef.current = layers;
   const extraLayersRef = useRef(extraLayers);
   extraLayersRef.current = extraLayers;
-  const dateRef = useRef(currentDate);
-  dateRef.current = currentDate;
+  const windowRef = useRef({ win: timeWindow, touched: timeTouched });
+  windowRef.current = { win: timeWindow, touched: timeTouched };
   const selectionRef = useRef(selection);
   selectionRef.current = selection;
   const buildViewState = useCallback((): ViewState => ({
@@ -168,15 +185,15 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     // Built-in layers first, then every E5 layer that is on, so a shared
     // link reproduces the frontline / GDACS / static layers too.
     layers: [...MAP_LAYER_KEYS.filter(k => layersRef.current[k]), ...Object.keys(extraLayersRef.current).filter(id => extraLayersRef.current[id])],
-    date: dateRef.current,
+    ...timeViewParams(windowRef.current.win, windowRef.current.touched, live, dateRange.max),
     sel: selectionToParam(selectionRef.current),
-  }), []);
+  }), [live, dateRange.max]);
   // The tracker page mounts this island twice (desktop layout + mobile tab
   // shell) and CSS hides one; only the visible instance may write the URL,
   // or the hidden one (with different props) overwrites the visible state.
   const rootRef = useRef<HTMLDivElement>(null);
   const isHiddenInstance = () => { const el = rootRef.current; return !!el && (el.offsetParent === null || el.clientWidth === 0); };
-  useEffect(() => { if (!isHiddenInstance()) viewWriter.write(buildViewState()); }, [layers, extraLayers, currentDate, selection, buildViewState, viewWriter]);
+  useEffect(() => { if (!isHiddenInstance()) viewWriter.write(buildViewState()); }, [layers, extraLayers, timeWindow, timeTouched, selection, buildViewState, viewWriter]);
   useEffect(() => () => viewWriter.cancel(), [viewWriter]);
   // Live viewport for the flights bbox (E2.H2: "bbox de map.getBounds()").
   // Kept in state, not a ref, because the bbox is a hook input.
@@ -232,7 +249,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   const { overlays, counts, statuses: overlayStatuses } = useMapOverlays(layers, currentDate, overlayGeo);
 
   // ── Live flights ──
-  const isLatestDate = currentDate === dateRange.max;
+  const isLatestDate = live && currentDate === dateRange.max;
   const { flights, flightCount, status: flightStatus, updatedAt: flightUpdatedAt, error: flightError } = useMapFlights(layers.flights, isLatestDate, viewBounds ?? mapBounds ?? null, mapCenter ?? null);
 
   // ── Day/night terminator ──
@@ -245,33 +262,25 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     terminator: terminatorPolygon ? 1 : 0,
   }), [counts, flightCount, terminatorPolygon]);
 
-  // Play/pause auto-advance using playbackSpeed
-  useEffect(() => {
-    if (!isPlaying) return;
-    const interval = setInterval(() => {
-      setCurrentDate(prev => {
-        // One UTC day: local-time arithmetic added a 23-hour day on the DST
-        // switch and the date never advanced again (audit F0).
-        const next = dayToDate(1, prev);
-        if (next > dateRange.max) {
-          setIsPlaying(false);
-          return dateRange.max;
-        }
-        return next;
-      });
-    }, playbackSpeed);
-    return () => clearInterval(interval);
-  }, [isPlaying, dateRange.max, playbackSpeed]);
+  // Playback: the window moves one bar of the histogram per tick and loops.
+  useWindowPlayback(isPlaying, playbackSpeed, dateRange, setTimeWindow);
 
   const togglePlay = useCallback(() => {
-    setIsPlaying(prev => {
-      if (!prev) {
-        setCurrentDate(cur =>
-          cur >= dateRange.max ? dateRange.min : cur,
-        );
-      }
-      return !prev;
-    });
+    setTimeTouched(true);
+    setIsPlaying(prev => !prev);
+  }, []);
+
+  /** The reader moved the window: playback stops there. */
+  const changeWindow = useCallback((win: TimeWindow) => {
+    setIsPlaying(false);
+    setTimeTouched(true);
+    setTimeWindow(win);
+  }, []);
+
+  /** LIVE: the same window, ending today. */
+  const goLive = useCallback(() => {
+    setIsPlaying(false);
+    setTimeWindow(prev => windowEndingOn(prev, dateRange.max, dateRange));
   }, [dateRange]);
 
   const handleSpeedChange = useCallback((speed: number) => {
@@ -282,9 +291,6 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     setEventsOpen(prev => !prev);
   }, []);
 
-  const togglePersist = useCallback(() => {
-    setPersistLines(prev => !prev);
-  }, []);
 
   // ── Filtering ──
   const toggleFilter = (cat: string) => {
@@ -305,16 +311,11 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     [points, activeFilters, currentDate, catIndex],
   );
 
+  // The window's lines, and the ones just before it as faint ghosts
+  // (LeafletMap, time-window.ts lineTimeFactor).
   const filteredLines = useMemo(
-    () =>
-      lines.filter(l => {
-        if (!activeFilters.has(catIndex.resolve(l.cat).filterId)) return false;
-        if (persistLines) {
-          return l.date <= currentDate;
-        }
-        return l.date === currentDate;
-      }),
-    [lines, activeFilters, currentDate, persistLines, catIndex],
+    () => lines.filter(l => activeFilters.has(catIndex.resolve(l.cat).filterId) && lineTimeFactor(l.date, timeWindow) > 0),
+    [lines, activeFilters, timeWindow, catIndex],
   );
 
   // A selection that left the visible set (filter, date) is dropped; a pile
@@ -328,6 +329,8 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     [isolated, selection, filteredPoints, filteredLines],
   );
   const selectedIds = useMemo(() => selectedPointIds(selection), [selection]);
+  // The selection's day, marked on the timeline.
+  const markDate = useMemo(() => selectionDate(selection, points, lines) ?? undefined, [selection, points, lines]);
   const handleSelectPoint = useCallback((pt: MapPoint) => {
     trackEvent('map_point_selected', { category: pt.cat });
     setSelection(selectionForClick(shown.points, pt));
@@ -348,9 +351,12 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     const at = selectionAnchor(selectionRef.current, points, lines);
     if (at) setFocus({ ...at, key: Date.now() });
   }, [points, lines]);
+  // "Show on timeline": the window ends on the selection's day, same length.
   const showOnTimeline = useCallback((date: string) => {
+    if (date < dateRange.min || date > dateRange.max) return;
     setIsPlaying(false);
-    if (date >= dateRange.min && date <= dateRange.max) setCurrentDate(date);
+    setTimeTouched(true);
+    setTimeWindow(prev => windowEndingOn(prev, date, dateRange));
   }, [dateRange]);
   // Esc clears the selection (the dossier and dialogs handle their own Esc first).
   useEffect(() => {
@@ -422,6 +428,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
           flights={layers.flights ? flights : undefined}
           terminatorPolygon={layers.terminator ? terminatorPolygon : undefined}
           currentDate={currentDate}
+          timeWindow={timeWindow}
           isPlaying={isPlaying}
           events={events}
           showFactCards={layers.factCards}
@@ -519,19 +526,18 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
         <UnifiedTimelineBar
           context="2d"
           categories={mapCategories}
-          minDate={dateRange.min}
-          maxDate={dateRange.max}
-          currentDate={currentDate}
+          range={dateRange}
+          window={timeWindow}
+          onWindowChange={changeWindow}
           isPlaying={isPlaying}
           playbackSpeed={playbackSpeed}
           events={events}
           lines={lines}
-          persistLines={persistLines}
-          onDateChange={setCurrentDate}
           onTogglePlay={togglePlay}
           onSpeedChange={handleSpeedChange}
-          onTogglePersist={togglePersist}
-          onGoLive={() => setCurrentDate(dateRange.max)}
+          live={live}
+          onGoLive={goLive}
+          markDate={markDate}
           stats={{ locations: filteredPoints.length, vectors: filteredLines.length }}
         />
       </div>

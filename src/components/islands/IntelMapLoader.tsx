@@ -26,9 +26,12 @@ interface Props {
   radioCountryCodes?: string[];
   /** resolveMapProfile(config): what the map draws besides the tracker's data. */
   mapProfile?: MapProfile;
+  /** `temporal: historical`: no LIVE, no wall clock, opens on everything (time-window.ts). */
+  isHistorical?: boolean;
+  endDate?: string;
 }
 
-export default function IntelMapLoader({ trackerSlug, dataUrl, locale = 'en', categories, mapCenter, mapBounds, weatherPoints, liveLayers, staticLayers, radioCountryCodes, mapProfile }: Props) {
+export default function IntelMapLoader({ trackerSlug, dataUrl, locale = 'en', categories, mapCenter, mapBounds, weatherPoints, liveLayers, staticLayers, radioCountryCodes, mapProfile, isHistorical, endDate }: Props) {
   const { data, error } = useTrackerData(dataUrl ?? `/api/data/${trackerSlug}.json`);
 
   if (!data) {
@@ -54,6 +57,8 @@ export default function IntelMapLoader({ trackerSlug, dataUrl, locale = 'en', ca
         staticLayers={staticLayers}
         radioCountryCodes={radioCountryCodes}
         mapProfile={mapProfile}
+        isHistorical={isHistorical}
+        endDate={endDate}
       />
     </Suspense>
   );

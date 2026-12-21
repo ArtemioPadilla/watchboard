@@ -349,16 +349,12 @@
 /* Default: hide non-essential timeline controls */
 .mtab-map-container .utl-controls .utl-btn:not(.utl-play) { display: none; }
 .mtab-map-container .utl-controls .utl-settings { display: none; }
-.mtab-map-container .utl-controls .utl-persist { display: none; }
 .mtab-map-container .utl-clocks { display: none; }
-.mtab-map-container .utl-zoom-controls { display: none; }
 
 /* When expanded, show them */
 .mtab-map-container.mtab-controls-expanded .utl-controls .utl-btn:not(.utl-play) { display: inline-flex; }
 .mtab-map-container.mtab-controls-expanded .utl-controls .utl-settings { display: flex; }
-.mtab-map-container.mtab-controls-expanded .utl-controls .utl-persist { display: inline-flex; }
 .mtab-map-container.mtab-controls-expanded .utl-clocks { display: flex; }
-.mtab-map-container.mtab-controls-expanded .utl-zoom-controls { display: flex; }
 
 .mtab-legend-toggle {
   position: absolute;

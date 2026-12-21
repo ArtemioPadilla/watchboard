@@ -23,7 +23,12 @@ import { useConflictData, type GenericEntityInfo } from './useConflictData';
 import { useMissiles } from './useMissiles';
 import CesiumControls from './CesiumControls';
 import UnifiedTimelineBar from '../UnifiedTimelineBar';
-import type { TimelineZoomLevel } from '../../../lib/timeline-bar-utils';
+import { SPEEDS_3D } from '../../../lib/timeline-bar-utils';
+import {
+  timelineRange, isLiveTracker, defaultWindow, windowFromParams, windowEndingOn, timeViewParams, lineTimeFactor,
+  WINDOW_SPEEDS, type TimeWindow,
+} from '../../../lib/time-window';
+import { useWindowPlayback } from '../shared/useWindowPlayback';
 import CesiumEventsPanel from './CesiumEventsPanel';
 import CesiumHud from './CesiumHud';
 import { useSatellites } from './useSatellites';
@@ -43,7 +48,7 @@ import SelectionCard, { type GenericSelection } from '../shared/SelectionCard';
 import { useSelectionHalo } from './useSelectionHalo';
 import {
   type MapSelection, selectionForClick, selectionToParam, selectionFromParam,
-  reconcileSelection, isolate, selectionAnchor, selectedPointIds,
+  reconcileSelection, isolate, selectionAnchor, selectedPointIds, selectionDate,
 } from '../../../lib/map-selection';
 import RadioStationCard from '../shared/RadioStationCard';
 import { isRadioStationProperties, type RadioStationProperties } from '../../../lib/radio-station';
@@ -227,9 +232,6 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     [categories, usedCatIds, locale],
   );
 
-  // ── Persist lines toggle (day-only by default) ──
-  const [persistLines, setPersistLines] = useState(false);
-
   // ── Satellite FOV footprints ──
   const [showFov, setShowFov] = useState(false);
 
@@ -244,9 +246,6 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   const handleToggleVector = (key: keyof VectorToggles) => {
     setVectorToggles(prev => ({ ...prev, [key]: !prev[key] }));
   };
-
-  // ── Timeline zoom ──
-  const [zoomLevel, setZoomLevel] = useState<TimelineZoomLevel>('all');
 
   // ── Cinematic mode ──
   const [cinematicMode, setCinematicMode] = useState(false);
@@ -270,46 +269,64 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     setAisApiKey(key);
   }, []);
 
-  // ── Timeline ──
-  const dateRange = useMemo(() => {
-    const allDates = [
-      ...points.map(p => p.date),
-      ...lines.map(l => l.date),
-      ...(!isHistorical ? [TODAY] : []), // Only include today for live trackers
-    ].sort();
-    const maxFromData = allDates[allDates.length - 1] || TODAY;
-    return {
-      min: allDates[0] || '2025-12-01',
-      max: isHistorical && endDate ? endDate : maxFromData,
-    };
-  }, [points, lines, isHistorical, endDate]);
-
-  const defaultDate = isHistorical ? dateRange.min : dateRange.max;
-  const urlDate = urlViewRef.current.date;
-  // A shared line opens on its own day (a line is drawn only on its date).
+  // ── Timeline (plan F4, time-window.ts): the same window as the 2D map ──
+  // A live tracker's range reaches today and opens there; a historical one
+  // opens on everything, with no LIVE and no wall clock. A mission keeps
+  // its continuous simulated clock (SPEEDS_3D); every other tracker plays
+  // the window one histogram bar at a time.
+  const live = isLiveTracker(isHistorical, endDate, TODAY);
+  const isMission = !!missionTrajectory;
+  const itemDates = useMemo(
+    () => [...points.filter(p => !p.base).map(p => p.date), ...lines.map(l => l.date), ...events.map(e => e.resolvedDate)],
+    [points, lines, events],
+  );
+  const dateRange = useMemo(
+    () => timelineRange({ dates: [...points.map(p => p.date), ...lines.map(l => l.date), ...events.map(e => e.resolvedDate)], today: TODAY, live, endDate }),
+    [points, lines, events, live, endDate],
+  );
+  // A shared line opens with its day at the end of the window.
   const urlLine = selection?.kind === 'line' ? lines.find(l => l.id === selection.id) : undefined;
-  const initialDate = urlDate && urlDate >= dateRange.min && urlDate <= dateRange.max ? urlDate
-    : urlLine && urlLine.date >= dateRange.min && urlLine.date <= dateRange.max ? urlLine.date
-    : defaultDate;
-  const [currentDate, setCurrentDate] = useState(initialDate);
+  const [timeWindow, setTimeWindow] = useState<TimeWindow>(() => {
+    const opening = defaultWindow(dateRange, live, itemDates);
+    const { date, from } = urlViewRef.current;
+    if (date || from) return windowFromParams({ date, from }, dateRange, opening);
+    if (urlLine && urlLine.date >= dateRange.min && urlLine.date < opening.end) return windowEndingOn(opening, urlLine.date, dateRange);
+    return opening;
+  });
+  const currentDate = timeWindow.end;
   const currentDateRef = useRef(currentDate);
   currentDateRef.current = currentDate;
+  // The date goes in the URL only once the reader has moved the time.
+  const [timeTouched, setTimeTouched] = useState(() => !!(urlViewRef.current.date || urlViewRef.current.from));
+  const windowRef = useRef({ win: timeWindow, touched: timeTouched });
+  windowRef.current = { win: timeWindow, touched: timeTouched };
 
   const [isPlaying, setIsPlaying] = useState(false);
-  const [playbackSpeed, setPlaybackSpeed] = useState(3600); // default: 1hr per real second
+  const [playbackSpeed, setPlaybackSpeed] = useState<number>(isMission ? 3600 : WINDOW_SPEEDS[0].value);
 
-  // Continuous simulation time (ms since epoch)
-  const simTimeRef = useRef<number>(dateToMs(initialDate));
+  // Continuous simulation time (ms since epoch): satellites, the terminator,
+  // the mission. It follows the wall clock while a live tracker shows today.
+  const followNowRef = useRef(live && currentDate >= TODAY);
+  const simTimeRef = useRef<number>(followNowRef.current ? Date.now() : dateToMs(currentDate));
   const rafIdRef = useRef<number>(0);
   const lastFrameRef = useRef<number>(0);
-  const lastDateUpdateRef = useRef<number>(0); // throttle setCurrentDate at high speeds
+  const lastDateUpdateRef = useRef<number>(0); // throttle the window at high speeds
 
-  // Derive mode from currentDate
-  const mode: 'historical' | 'live' = currentDate >= TODAY ? 'live' : 'historical';
+  /** The window, moved so it ends on `date` (its length kept). */
+  const endWindowOn = useCallback((date: string) => {
+    setTimeWindow(prev => (prev.end === date ? prev : windowEndingOn(prev, date, dateRange)));
+  }, [dateRange]);
 
-  // ── RAF-based continuous playback ──
+  // Live traffic (flights, ships) only while today is shown and the clock is real.
+  const liveNow = live && currentDate >= TODAY && (!isPlaying || (isMission && playbackSpeed <= 1));
+  const mode: 'historical' | 'live' = liveNow ? 'live' : 'historical';
+
+  // Every tracker but a mission: the window moves one bar per tick and loops.
+  useWindowPlayback(isPlaying && !isMission, playbackSpeed, dateRange, setTimeWindow);
+
+  // ── A mission: RAF-based continuous playback ──
   useEffect(() => {
-    if (!isPlaying) {
+    if (!isPlaying || !isMission) {
       lastFrameRef.current = 0;
       cancelAnimationFrame(rafIdRef.current);
       rafIdRef.current = 0;
@@ -342,11 +359,9 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
 
       if (simTimeRef.current >= clampMs) {
         simTimeRef.current = clampMs;
-        if (playbackSpeed <= 1) {
-          // Live mode — stay at current time, keep ticking
-        } else {
+        if (playbackSpeed > 1) {
           setIsPlaying(false);
-          setCurrentDate(dateRange.max);
+          endWindowOn(dateRange.max);
           return;
         }
       }
@@ -354,12 +369,9 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
       const newDate = msToDateStr(simTimeRef.current);
 
       // Throttle state updates to max 5Hz to avoid entity churn at high speeds
-      if (newDate !== currentDateRef.current) {
-        const realNow = timestamp;
-        if (realNow - lastDateUpdateRef.current >= 200) {
-          lastDateUpdateRef.current = realNow;
-          setCurrentDate(newDate);
-        }
+      if (newDate !== currentDateRef.current && timestamp - lastDateUpdateRef.current >= 200) {
+        lastDateUpdateRef.current = timestamp;
+        endWindowOn(newDate > dateRange.max ? dateRange.max : newDate);
       }
 
       rafIdRef.current = requestAnimationFrame(tick);
@@ -371,42 +383,85 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
       cancelAnimationFrame(rafIdRef.current);
       rafIdRef.current = 0;
     };
-  }, [isPlaying, playbackSpeed, dateRange.max]);
+  }, [isPlaying, isMission, playbackSpeed, dateRange.max, endWindowOn]);
+
+  // Every tracker but a mission: the simulated clock sits on the window's
+  // last day, or follows the wall clock while a live tracker shows today.
+  useEffect(() => {
+    if (isMission) return;
+    const sync = () => {
+      const viewer = viewerRef.current?.cesiumElement;
+      if (!viewer || viewer.isDestroyed()) return;
+      viewer.clock.currentTime = JulianDate.fromDate(new Date(simTimeRef.current));
+      viewer.clock.multiplier = 1;
+      viewer.scene.requestRender();
+    };
+    if (live && currentDate >= TODAY && followNowRef.current && !isPlaying) {
+      simTimeRef.current = Date.now();
+      sync();
+      const id = setInterval(() => { simTimeRef.current = Date.now(); sync(); }, 1000);
+      return () => clearInterval(id);
+    }
+    // A time picked inside the day (intraday row) is kept.
+    if (msToDateStr(simTimeRef.current) !== currentDate) {
+      simTimeRef.current = dateToMs(currentDate);
+      sync();
+    }
+  }, [isMission, live, currentDate, isPlaying]);
 
   const togglePlay = useCallback(() => {
+    setTimeTouched(true);
     setIsPlaying(prev => {
-      if (!prev) {
-        // Restart from beginning only if sim time is past end of timeline
+      if (!prev && isMission) {
+        // A mission restarts from the beginning once past the end.
         const maxMs = dateToMs(dateRange.max) + 86400000;
         if (simTimeRef.current >= maxMs) {
-          const startMs = dateToMs(dateRange.min);
-          simTimeRef.current = startMs;
-          setCurrentDate(dateRange.min);
+          simTimeRef.current = dateToMs(dateRange.min);
+          setTimeWindow({ start: dateRange.min, end: dateRange.min });
         }
-        // Otherwise resume from current position (preserve scrub position)
       }
       return !prev;
     });
-  }, [dateRange]);
+  }, [dateRange, isMission]);
 
+  /** LIVE: the same window, ending today, on the wall clock. */
   const goLive = useCallback(() => {
-    simTimeRef.current = Date.now(); // Real current time
-    setCurrentDate(TODAY);
-    setPlaybackSpeed(1); // Real-time 1x speed
-    setIsPlaying(true);  // Start playing in real-time
+    followNowRef.current = true;
+    simTimeRef.current = Date.now();
+    endWindowOn(dateRange.max);
+    if (isMission) {
+      setPlaybackSpeed(1); // a mission plays in real time
+      setIsPlaying(true);
+    } else {
+      setIsPlaying(false);
+    }
+  }, [dateRange.max, endWindowOn, isMission]);
+
+  /** The reader moved the window (bar, presets, handles): playback stops there. */
+  const changeWindow = useCallback((win: TimeWindow) => {
+    followNowRef.current = true;
+    setIsPlaying(false);
+    setTimeTouched(true);
+    simTimeRef.current = dateToMs(win.end);
+    setTimeWindow(win);
   }, []);
 
-  // When user manually changes date (scrub, step), sync simTimeRef
+  /** A date picked elsewhere (an event, a selection): the window ends there. */
   const handleDateChange = useCallback((date: string) => {
+    if (date < dateRange.min || date > dateRange.max) return;
+    followNowRef.current = true;
+    setTimeTouched(true);
     simTimeRef.current = dateToMs(date); // midnight of that day
-    setCurrentDate(date);
-  }, []);
+    endWindowOn(date);
+  }, [dateRange, endWindowOn]);
 
   // Intra-day time scrub — sets simTimeRef to exact ms within the day
   const handleTimeChange = useCallback((ms: number) => {
+    followNowRef.current = false;
+    setTimeTouched(true);
     simTimeRef.current = ms;
-    setCurrentDate(msToDateStr(ms));
-  }, []);
+    endWindowOn(msToDateStr(ms));
+  }, [endWindowOn]);
 
   // ── Filtering ──
   const toggleFilter = (cat: string) => {
@@ -436,23 +491,18 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     [points, activeFilters, currentDate, catIndex],
   );
 
-  // Past arcs — only shown when persist is on (managed by useConflictData)
-  const pastLines = useMemo(
-    () => persistLines
-      ? lines.filter(l => activeFilters.has(catIndex.resolve(l.cat).filterId) && l.date < currentDate)
-      : [],
-    [lines, activeFilters, currentDate, persistLines, catIndex],
+  // The window's lines and the ghosts just before it (time-window.ts
+  // lineTimeFactor). Its last day goes to useMissiles (drawn, and flown in
+  // the conflict profile); the days before are static arcs (useConflictData).
+  const visibleLines = useMemo(
+    () => lines.filter(l => activeFilters.has(catIndex.resolve(l.cat).filterId) && lineTimeFactor(l.date, timeWindow) > 0),
+    [lines, activeFilters, timeWindow, catIndex],
   );
-
-  // Current date arcs — managed by useMissiles
-  const currentLines = useMemo(
-    () => lines.filter(l => activeFilters.has(catIndex.resolve(l.cat).filterId) && l.date === currentDate),
-    [lines, activeFilters, currentDate, catIndex],
-  );
+  const pastLines = useMemo(() => visibleLines.filter(l => l.date < currentDate), [visibleLines, currentDate]);
+  const currentLines = useMemo(() => visibleLines.filter(l => l.date === currentDate), [visibleLines, currentDate]);
 
   // A selection that left the visible set (filter, date) is dropped; a pile
   // shrinks. "Only this" ends with the selection.
-  const visibleLines = useMemo(() => [...pastLines, ...currentLines], [pastLines, currentLines]);
   useEffect(() => {
     setSelection(prev => reconcileSelection(prev, filteredPoints, visibleLines));
   }, [filteredPoints, visibleLines]);
@@ -465,6 +515,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   const shownPastLines = useMemo(() => (isolatedView ? isolatedView.lines.filter(l => l.date < currentDate) : pastLines), [isolatedView, pastLines, currentDate]);
   const shownCurrentLines = useMemo(() => (isolatedView ? isolatedView.lines.filter(l => l.date === currentDate) : currentLines), [isolatedView, currentLines, currentDate]);
   const selectedIds = useMemo(() => selectedPointIds(selection), [selection]);
+  // The selection's day, marked on the timeline.
+  const markDate = useMemo(() => selectionDate(selection, points, lines) ?? undefined, [selection, points, lines]);
 
   const pointCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -579,10 +631,10 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   const buildViewState = useCallback((): ViewState => ({
     ...readCamera(),
     layers: [...GLOBE_LAYER_KEYS.filter(k => layersRef.current[k]), ...Object.keys(extraLayersRef.current).filter(k => extraLayersRef.current[k])],
-    date: currentDateRef.current,
+    ...timeViewParams(windowRef.current.win, windowRef.current.touched, live, dateRange.max),
     ...(urlEventRef.current ? { event: urlEventRef.current } : {}),
     sel: selectionToParam(selectionRef.current),
-  }), [readCamera]);
+  }), [readCamera, live, dateRange.max]);
 
   // Write the URL after the camera settles.
   useEffect(() => {
@@ -601,7 +653,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   useEffect(() => {
     if (!cesiumViewer) return;
     viewWriterRef.current.write(buildViewState());
-  }, [cesiumViewer, layers, extraLayers, currentDate, urlEventSlug, selection, buildViewState]);
+  }, [cesiumViewer, layers, extraLayers, timeWindow, timeTouched, urlEventSlug, selection, buildViewState]);
 
   // `?event=` opens that event: jump the scrubber to its date, open the
   // intel panel, and fly to its map point when one shares the event id.
@@ -610,7 +662,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     const slug = urlViewRef.current.event;
     const ev = events.find(e => eventToSlug(e.resolvedDate, e.id) === slug);
     if (!ev) { setUrlEventSlug(undefined); return; }
-    setCurrentDate(ev.resolvedDate);
+    handleDateChange(ev.resolvedDate);
     setEventsOpen(true);
     setUrlEventSlug(slug);
     setUrlEventId(ev.id);
@@ -660,6 +712,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     selectedPointIds: selectedIds,
     active: !!selection,
     features,
+    timeWindow,
   });
   // Every label on the globe (points and overlays) placed by priority, never
   // overlapping; none while something is selected, which the halo names.
@@ -683,8 +736,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   }, [selection, genericSel, points, lines, flyToPosition]);
   const showSelectionOnTimeline = useCallback((date: string) => {
     setIsPlaying(false);
-    if (date >= dateRange.min && date <= dateRange.max) handleDateChange(date);
-  }, [dateRange, handleDateChange]);
+    handleDateChange(date);
+  }, [handleDateChange]);
   // An event with a map point of its own id: opening it in the Intel panel selects that point.
   const locatableIds = useMemo(() => {
     const ids = new Set(points.map(p => p.id));
@@ -996,23 +1049,23 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
           <UnifiedTimelineBar
             context="3d"
             categories={categories}
-            minDate={dateRange.min}
-            maxDate={dateRange.max}
-            currentDate={currentDate}
+            range={dateRange}
+            window={timeWindow}
+            onWindowChange={changeWindow}
             isPlaying={isPlaying}
             playbackSpeed={playbackSpeed}
+            speeds={isMission ? SPEEDS_3D : WINDOW_SPEEDS}
             events={events}
             lines={lines}
-            onDateChange={handleDateChange}
             onTogglePlay={togglePlay}
             onSpeedChange={setPlaybackSpeed}
+            live={live}
             onGoLive={goLive}
             onTimeChange={handleTimeChange}
             simTimeRef={simTimeRef}
+            showIntraday={live || isMission}
+            markDate={markDate}
             stats={stats}
-            zoomLevel={zoomLevel}
-            onZoomChange={setZoomLevel}
-            isHistorical={isHistorical}
             clocks={clocks}
             showMissionHeader={layout.missionTimelineHeader}
             missionTrajectory={missionTrajectory}
@@ -1071,8 +1124,6 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
           extraLayers={extraLayerDefs.map(d => ({ id: d.id, label: d.label, count: d.count, on: !!extraLayers[d.id], snapshotDate: d.snapshotDate }))}
           onToggleExtraLayer={toggleExtraLayer}
           shareTrigger={shareTrigger}
-            persistLines={persistLines}
-            onTogglePersist={() => setPersistLines(prev => !prev)}
             satGroupCounts={satGroupCounts}
             showFov={showFov}
             onToggleFov={() => setShowFov(prev => !prev)}
@@ -1097,24 +1148,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
       {/* Mobile bottom sheet — replaces all desktop panels on small screens */}
       {isMobile && (
         <GlobeMobileSheet
-          minDate={dateRange.min}
-          maxDate={dateRange.max}
           currentDate={currentDate}
-          isPlaying={isPlaying}
-          playbackSpeed={playbackSpeed}
           events={events}
-          lines={lines}
-          onDateChange={handleDateChange}
-          onTogglePlay={togglePlay}
-          onSpeedChange={setPlaybackSpeed}
-          onGoLive={goLive}
-          onTimeChange={handleTimeChange}
-          simTimeRef={simTimeRef}
-          stats={stats}
-          zoomLevel={zoomLevel}
-          onZoomChange={setZoomLevel}
-          isHistorical={isHistorical}
-          clocks={clocks}
           missionTrajectory={missionTrajectory}
           telemetryRef={layout.missionTimelineHeader ? telemetryRef : undefined}
           showMissionHeader={layout.missionTimelineHeader}
@@ -1141,30 +1176,28 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
           extraLayers={extraLayerDefs.map(d => ({ id: d.id, label: d.label, count: d.count, on: !!extraLayers[d.id], snapshotDate: d.snapshotDate }))}
           onToggleExtraLayer={toggleExtraLayer}
           shareTrigger={shareTrigger}
-          persistLines={persistLines}
-          onTogglePersist={() => setPersistLines(prev => !prev)}
           detail={selectionCard('sheet')}
           timelineBar={
             <UnifiedTimelineBar
               context="3d"
               categories={categories}
-              minDate={dateRange.min}
-              maxDate={dateRange.max}
-              currentDate={currentDate}
+              range={dateRange}
+              window={timeWindow}
+              onWindowChange={changeWindow}
               isPlaying={isPlaying}
               playbackSpeed={playbackSpeed}
+              speeds={isMission ? SPEEDS_3D : WINDOW_SPEEDS}
               events={events}
               lines={lines}
-              onDateChange={handleDateChange}
               onTogglePlay={togglePlay}
               onSpeedChange={setPlaybackSpeed}
+              live={live}
               onGoLive={goLive}
               onTimeChange={handleTimeChange}
               simTimeRef={simTimeRef}
+              showIntraday={live || isMission}
+              markDate={markDate}
               stats={stats}
-              zoomLevel={zoomLevel}
-              onZoomChange={setZoomLevel}
-              isHistorical={isHistorical}
               clocks={clocks}
               showMissionHeader={layout.missionTimelineHeader}
               missionTrajectory={missionTrajectory}

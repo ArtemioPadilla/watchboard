@@ -26,6 +26,7 @@ import {
 } from '../../lib/map-declutter';
 import { useLocale } from '../../i18n/useLocale';
 import { isMotionStill } from '../../lib/motion';
+import { lineTimeFactor, pointTimeFactor, type TimeWindow } from '../../lib/time-window';
 
 // ────────────────────────────────────────────
 //  Types
@@ -41,6 +42,8 @@ interface Props {
   flights?: FlightData[];
   terminatorPolygon?: [number, number][] | null;
   currentDate?: string;
+  /** The timeline's window (plan F4): what came before it is drawn faint. */
+  timeWindow?: TimeWindow;
   isPlaying?: boolean;
   events?: FlatEvent[];
   showFactCards?: boolean;
@@ -503,7 +506,7 @@ function ViewReporter({ onViewChange }: { onViewChange?: (lat: number, lon: numb
 
 export default function LeafletMap({
   points, lines, categories, onSelectPoint, onSelectLine, overlays,
-  flights, terminatorPolygon, currentDate, isPlaying,
+  flights, terminatorPolygon, currentDate, timeWindow, isPlaying,
   events, showFactCards, mapCenter, mapBounds, initialView, onViewChange, onGroundClick, geoLayers,
   onBackgroundClick, selectedPointIds, selectedLineId, selectionLabel, focus,
   features = profileFeatures('neutral'), onSelectStack,
@@ -524,6 +527,11 @@ export default function LeafletMap({
   // Selection (audit F1): one ring with the name, the rest at DIMMED.
   const hasSelection = !!selectedLineId || (selectedPointIds?.size ?? 0) > 0;
   const dim = (selected: boolean) => (hasSelection && !selected ? DIMMED : 1);
+  // Time (plan F4): a point from before the window is faint, not gone; a
+  // base never fades. The selection is always drawn in full.
+  const timeOf = (pt: MapPoint) => (timeWindow ? pointTimeFactor(pt.date, timeWindow, pt.base) : 1);
+  const fade = (pt: MapPoint, selected: boolean) => (selected ? 1 : dim(false) * timeOf(pt));
+  const inWindow = (pt: MapPoint) => timeOf(pt) === 1;
   const ringPoint = selectedPointIds && selectedPointIds.size > 0 ? points.find(p => selectedPointIds.has(p.id)) : undefined;
   const selectedLine = selectedLineId ? lines.find(l => l.id === selectedLineId) : undefined;
   const selectedLineMid = useMemo(() => {
@@ -566,14 +574,17 @@ export default function LeafletMap({
       add(ringPoint, 14, selectionLabel ?? ringPoint.label);
       always.add(ringPoint.id);
     }
+    // Only what is inside the time window is named.
     for (const pt of basePoints) if (!selectedPointIds?.has(pt.id)) add(pt, 14);
-    for (const pt of frontPoints) if (showPermanentLabel(pt) && !selectedPointIds?.has(pt.id)) add(pt, 10);
+    for (const pt of frontPoints) if (showPermanentLabel(pt) && inWindow(pt) && !selectedPointIds?.has(pt.id)) add(pt, 10);
     for (const c of clusters) {
       const lead = c.members[0];
-      if (showPermanentLabel(lead) && !selectedPointIds?.has(lead.id)) add(lead, c.members.length > 1 ? 13 : 8);
+      if (showPermanentLabel(lead) && inWindow(lead) && !selectedPointIds?.has(lead.id)) add(lead, c.members.length > 1 ? 13 : 8);
     }
     return placeLabels(cands, { always });
-  }, [zoom, clusters, basePoints, frontPoints, ringPoint, selectionLabel, selectedPointIds, newest]);
+    // inWindow reads timeWindow.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [zoom, clusters, basePoints, frontPoints, ringPoint, selectionLabel, selectedPointIds, newest, timeWindow?.start, timeWindow?.end]);
   // The selection's name is the ring's tooltip; its own label would repeat it.
   const isLabelled = (id: string) => labelled.has(id) && !selectedPointIds?.has(id);
   // A permanent label names the place; hovering an unlabelled point shows it all.
@@ -770,7 +781,7 @@ export default function LeafletMap({
             pathOptions={{
               color,
               weight: resolveLineWeight(line, family) + (isSel ? 2 : 0),
-              opacity: isSel ? 1 : resolveLineOpacity(line) * (hasSelection ? DIMMED / 2 : 1),
+              opacity: isSel ? 1 : resolveLineOpacity(line) * (hasSelection ? DIMMED / 2 : 1) * (timeWindow ? lineTimeFactor(line.date, timeWindow) : 1),
               dashArray: lineDashFor(family, features.styledLines, line.status),
             }}
             eventHandlers={onSelectLine ? { click: () => onSelectLine(line), add: nameMarker(line.label) } : undefined}
@@ -793,7 +804,7 @@ export default function LeafletMap({
           position={[pt.lat, pt.lon]}
           icon={baseIcon()}
           title={pt.label}
-          opacity={dim(!!selectedPointIds?.has(pt.id))}
+          opacity={fade(pt, !!selectedPointIds?.has(pt.id))}
           keyboard={false}
           eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label) }}
         >
@@ -821,8 +832,8 @@ export default function LeafletMap({
             pathOptions={{
               color,
               fillColor: color,
-              fillOpacity: 0.7 * dim(!!selectedPointIds?.has(pt.id)),
-              opacity: dim(!!selectedPointIds?.has(pt.id)),
+              fillOpacity: 0.7 * fade(pt, !!selectedPointIds?.has(pt.id)),
+              opacity: fade(pt, !!selectedPointIds?.has(pt.id)),
               weight: 2,
             }}
             className={features.pulses ? 'marker-pulse' : undefined}
@@ -857,7 +868,7 @@ export default function LeafletMap({
                 position={[c.lat, c.lon]}
                 icon={clusterIcon(c.members.length, color)}
                 title={name}
-                opacity={dim(false)}
+                opacity={dim(false) * Math.max(...c.members.map(timeOf))}
                 keyboard={false}
                 eventHandlers={{
                   click: () => (onSelectStack ? onSelectStack(ids) : onSelectPoint(pt)),
@@ -890,8 +901,8 @@ export default function LeafletMap({
               pathOptions={{
                 color: outline.ring ?? color,
                 fillColor: color,
-                fillOpacity: 0.8 * outline.fill * dim(selected),
-                opacity: dim(selected),
+                fillOpacity: 0.8 * outline.fill * fade(pt, selected),
+                opacity: fade(pt, selected),
                 weight: outline.weight,
                 dashArray: outline.dashArray,
               }}

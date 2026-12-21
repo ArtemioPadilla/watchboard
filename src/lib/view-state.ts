@@ -48,8 +48,10 @@ export const ViewStateSchema = z
     layers: z.array(z.string().regex(/^[A-Za-z0-9_-]+$/)),
     /** Event slug from event-slug.ts ({YYYY-MM-DD}-{kebab-id}). */
     event: z.string().regex(SLUG).max(200),
-    /** Scrubber date. */
+    /** Scrubber date: the last day of the time window (time-window.ts). */
     date: z.string().regex(ISO_DATE).refine(isCalendarDate, 'not a calendar date'),
+    /** First day of the time window; absent, the window keeps its opening length. */
+    from: z.string().regex(ISO_DATE).refine(isCalendarDate, 'not a calendar date'),
     /** Selected tracker slug (homepage). */
     tracker: z.string().regex(SLUG).max(100),
     /**
@@ -64,7 +66,7 @@ export const ViewStateSchema = z
 export type ViewState = z.infer<typeof ViewStateSchema>;
 
 export const VIEW_STATE_KEYS = [
-  'lat', 'lon', 'alt', 'zoom', 'heading', 'pitch', 'layers', 'event', 'date', 'tracker', 'sel',
+  'lat', 'lon', 'alt', 'zoom', 'heading', 'pitch', 'layers', 'event', 'from', 'date', 'tracker', 'sel',
 ] as const satisfies readonly (keyof ViewState)[];
 
 const round = (n: number, decimals: number) => {
@@ -94,6 +96,7 @@ export function encodeViewState(state: ViewState): URLSearchParams {
   if (state.pitch !== undefined) params.set('pitch', String(round(state.pitch, 1)));
   if (state.layers !== undefined) params.set('layers', state.layers.join(','));
   if (state.event !== undefined) params.set('event', state.event);
+  if (state.from !== undefined) params.set('from', state.from);
   if (state.date !== undefined) params.set('date', state.date);
   if (state.tracker !== undefined) params.set('tracker', state.tracker);
   if (state.sel !== undefined) params.set('sel', state.sel);
@@ -140,7 +143,7 @@ export function decodeViewState(
     candidate.layers = [...new Set(ids)];
   }
 
-  for (const key of ['event', 'date', 'tracker', 'sel'] as const) {
+  for (const key of ['event', 'from', 'date', 'tracker', 'sel'] as const) {
     const v = params.get(key);
     if (v !== null && v !== '') candidate[key] = v;
   }

@@ -1,0 +1,299 @@
+/**
+ * time-window.ts — one model of time for the 2D map and the 3D globe
+ * (audit F4).
+ *
+ * Both used to keep a single "current date" and meant different things by
+ * it: the 2D map's range stopped at the newest map item while the globe's
+ * reached today; "ALL" was a zoom level in one bar and a "keep old lines"
+ * toggle in the other; "LIVE" jumped to the newest point in 2D and started
+ * a wall clock in 3D, historical trackers included.
+ *
+ * Now a view shows a window [start, end] of whole UTC days inside the
+ * tracker's range:
+ *  - an item dated after `end` has not happened yet and is not drawn;
+ *  - an item inside the window is drawn in full (fading with age, F4b);
+ *  - an item before `start` is dimmed, not removed (Palantir's time filter),
+ *    so the shape of what came before stays on the map.
+ *
+ * Pure: dates are ISO days, "today" is passed in.
+ */
+
+export interface DateRange {
+  min: string;
+  max: string;
+}
+
+export interface TimeWindow {
+  start: string;
+  end: string;
+}
+
+export type WindowPreset = '7d' | '30d' | 'all';
+
+/** Presets offered under the bar, shortest first. */
+export const WINDOW_PRESETS: readonly { id: WindowPreset; days: number }[] = [
+  { id: '7d', days: 7 },
+  { id: '30d', days: 30 },
+  { id: 'all', days: Infinity },
+];
+
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+const DAY_MS = 86_400_000;
+
+export function isIsoDay(s: unknown): s is string {
+  if (typeof s !== 'string' || !ISO_DAY.test(s)) return false;
+  const d = new Date(`${s}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+}
+
+/** `day` moved by `n` whole UTC days. */
+export function addDays(day: string, n: number): string {
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Whole days from `a` to `b` (negative when b is earlier). */
+export function daysBetween(a: string, b: string): number {
+  return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / DAY_MS);
+}
+
+const minDay = (a: string, b: string) => (a < b ? a : b);
+const maxDay = (a: string, b: string) => (a > b ? a : b);
+
+export interface RangeInput {
+  /** Every dated item the view can show: points, lines, events. */
+  dates: Iterable<string | undefined>;
+  /** Today, UTC. Nothing after it counts (a mis-dated item must not push the range into the future). */
+  today: string;
+  /** The tracker is followed day by day (`temporal: live` and not ended). */
+  live: boolean;
+  /** `tracker.json` endDate, if any. */
+  endDate?: string;
+}
+
+/**
+ * The range the timeline covers, the same in 2D and 3D: from the oldest
+ * item to today on a live tracker, to the later of its end date and its
+ * newest item on any other.
+ */
+export function timelineRange({ dates, today, live, endDate }: RangeInput): DateRange {
+  let min: string | undefined;
+  let newest: string | undefined;
+  for (const raw of dates) {
+    const d = raw?.slice(0, 10);
+    if (!d || !isIsoDay(d) || d > today) continue;
+    if (!min || d < min) min = d;
+    if (!newest || d > newest) newest = d;
+  }
+  let max: string;
+  if (live) max = today;
+  else {
+    const end = endDate && isIsoDay(endDate) && endDate <= today ? endDate : undefined;
+    max = end && newest ? maxDay(end, newest) : end ?? newest ?? today;
+  }
+  return { min: min ? minDay(min, max) : max, max };
+}
+
+/** Is the tracker followed day by day (LIVE button, wall clock)? */
+export function isLiveTracker(historical: boolean, endDate: string | undefined, today: string): boolean {
+  return !historical && !(endDate && isIsoDay(endDate) && endDate < today);
+}
+
+/** A window kept inside the range, start ≤ end. */
+export function clampWindow(win: TimeWindow, range: DateRange): TimeWindow {
+  const end = maxDay(range.min, minDay(range.max, win.end));
+  const start = maxDay(range.min, minDay(end, win.start));
+  return { start, end };
+}
+
+/** The preset's window ending on `end` (the range's last day by default). */
+export function presetWindow(preset: WindowPreset, range: DateRange, end: string = range.max): TimeWindow {
+  const days = WINDOW_PRESETS.find(p => p.id === preset)?.days ?? Infinity;
+  if (!Number.isFinite(days)) return clampWindow({ start: range.min, end }, range);
+  return clampWindow({ start: addDays(end, -(days - 1)), end }, range);
+}
+
+/** The preset a window is, if any (its length; "all" when it starts at the range's first day). */
+export function matchPreset(win: TimeWindow, range: DateRange): WindowPreset | null {
+  if (win.start <= range.min) return 'all';
+  const len = daysBetween(win.start, win.end) + 1;
+  return WINDOW_PRESETS.find(p => p.days === len)?.id ?? null;
+}
+
+/** Items a preset must hold for a live tracker to open on it. */
+export const MIN_ACTIVE_ITEMS = 5;
+
+/**
+ * The window a view opens on. A historical tracker shows everything. A live
+ * one opens at today on the shortest preset that holds MIN_ACTIVE_ITEMS
+ * items, so a busy war opens on its last week and a quiet tracker
+ * (mrna-revolution) is not a map of dimmed points.
+ */
+export function defaultWindow(range: DateRange, live: boolean, dates: Iterable<string | undefined>): TimeWindow {
+  if (!live) return presetWindow('all', range);
+  const all = [...dates].filter((d): d is string => !!d).map(d => d.slice(0, 10));
+  for (const p of WINDOW_PRESETS) {
+    if (!Number.isFinite(p.days)) break;
+    const win = presetWindow(p.id, range);
+    if (all.filter(d => d >= win.start && d <= win.end).length >= MIN_ACTIVE_ITEMS) return win;
+  }
+  return presetWindow('all', range);
+}
+
+export type TimeState = 'before' | 'in' | 'after';
+
+/** Where a dated item falls against the window. */
+export function timeState(date: string, win: TimeWindow): TimeState {
+  const d = date.slice(0, 10);
+  if (d > win.end) return 'after';
+  if (d < win.start) return 'before';
+  return 'in';
+}
+
+/** Opacity factor of a point before the window: still there, stepped back. */
+export const BEFORE_WINDOW_POINT = 0.3;
+/** Opacity factor of a line before the window: a ghost of its path. */
+export const BEFORE_WINDOW_LINE = 0.15;
+
+/**
+ * Opacity factor of a point (0 = not drawn). A base (`base: true`) is a
+ * standing place, not an event: always drawn in full.
+ */
+export function pointTimeFactor(date: string, win: TimeWindow, base = false): number {
+  if (base) return 1;
+  const s = timeState(date, win);
+  return s === 'after' ? 0 : s === 'before' ? BEFORE_WINDOW_POINT : 1;
+}
+
+/** A line's ghost lasts one window length before the window, and at least this. */
+export const GHOST_MIN_DAYS = 7;
+
+/**
+ * Opacity factor of a line (0 = not drawn). Only the period just before the
+ * window leaves a ghost: a year of faint arcs drew 359 lines over the globe
+ * and hid the week being looked at.
+ */
+export function lineTimeFactor(date: string, win: TimeWindow): number {
+  const s = timeState(date, win);
+  if (s !== 'before') return s === 'in' ? 1 : 0;
+  const span = Math.max(GHOST_MIN_DAYS, daysBetween(win.start, win.end) + 1);
+  return daysBetween(date.slice(0, 10), win.start) <= span ? BEFORE_WINDOW_LINE : 0;
+}
+
+// ── URL ──
+
+/**
+ * The window a shared link names: `date` is its last day, `from` its first.
+ * A link with only `date` (older links) keeps the opening preset's length.
+ */
+export function windowFromParams(
+  params: { date?: string; from?: string },
+  range: DateRange,
+  fallback: TimeWindow,
+): TimeWindow {
+  const end = params.date && isIsoDay(params.date) && params.date >= range.min && params.date <= range.max ? params.date : undefined;
+  const from = params.from && isIsoDay(params.from) ? params.from : undefined;
+  if (!end && !from) return fallback;
+  const e = end ?? fallback.end;
+  if (from) return clampWindow({ start: from, end: e }, range);
+  const len = daysBetween(fallback.start, fallback.end);
+  const preset = matchPreset(fallback, range);
+  return preset === 'all' ? clampWindow({ start: range.min, end: e }, range) : clampWindow({ start: addDays(e, -len), end: e }, range);
+}
+
+// ── Histogram ──
+
+/** Bin width in days for a range of `totalDays`: at most ~150 bars. */
+export function binDaysFor(totalDays: number): number {
+  for (const d of [1, 7, 30, 91, 365]) if (totalDays / d <= 150) return d;
+  return 365 * Math.ceil(totalDays / (365 * 150));
+}
+
+export interface HistogramBin {
+  /** First day of the bin. */
+  start: string;
+  /** Last day of the bin (inclusive, ≤ the range's last day). */
+  end: string;
+  /** Events per group id. */
+  counts: Record<string, number>;
+  total: number;
+}
+
+/**
+ * Events per bin across the range, stacked by group (the ontology's event
+ * groups, the same colours as the timeline). Bins are counted from the
+ * range's last day backwards, so the newest bin is always whole-width and
+ * ends today.
+ */
+export function eventHistogram(
+  events: Iterable<{ date: string; group: string }>,
+  range: DateRange,
+  binDays = binDaysFor(daysBetween(range.min, range.max) + 1),
+): HistogramBin[] {
+  const total = daysBetween(range.min, range.max) + 1;
+  const n = Math.max(1, Math.ceil(total / binDays));
+  const bins: HistogramBin[] = [];
+  for (let i = n - 1; i >= 0; i--) {
+    const end = addDays(range.max, -i * binDays);
+    const start = maxDay(range.min, addDays(end, -(binDays - 1)));
+    bins.push({ start, end, counts: {}, total: 0 });
+  }
+  for (const ev of events) {
+    const d = ev.date.slice(0, 10);
+    if (d < range.min || d > range.max) continue;
+    const idx = n - 1 - Math.floor(daysBetween(d, range.max) / binDays);
+    const bin = bins[idx];
+    if (!bin) continue;
+    bin.counts[ev.group] = (bin.counts[ev.group] ?? 0) + 1;
+    bin.total++;
+  }
+  return bins;
+}
+
+// ── Playback ──
+
+/** Playback speeds: bars of the histogram per second. */
+export const WINDOW_SPEEDS: readonly { label: string; value: number }[] = [
+  { label: '1×', value: 1 },
+  { label: '2×', value: 2 },
+  { label: '4×', value: 4 },
+];
+
+/**
+ * The window one playback step later: it moves `stepDays` forward and, once
+ * its end has reached the range's last day, starts over (a loop, as in
+ * kepler.gl). A window that starts on the range's first day ("all") grows
+ * from that day instead of sliding, so a replay of everything builds up.
+ */
+export function stepWindow(win: TimeWindow, range: DateRange, stepDays: number): TimeWindow {
+  const step = Math.max(1, Math.round(stepDays));
+  const cumulative = win.start <= range.min;
+  if (win.end >= range.max) {
+    // Start over: the first frame of the loop.
+    if (cumulative) return { start: range.min, end: minDay(range.max, addDays(range.min, step - 1)) };
+    const len = daysBetween(win.start, win.end);
+    return clampWindow({ start: range.min, end: addDays(range.min, len) }, range);
+  }
+  const end = minDay(range.max, addDays(win.end, step));
+  if (cumulative) return { start: range.min, end };
+  const moved = daysBetween(win.end, end);
+  return clampWindow({ start: addDays(win.start, moved), end }, range);
+}
+
+/**
+ * The URL's time parameters (view-state.ts `from`, `date`). Nothing until
+ * the reader has moved the time, so a link opens on the day it is read; and
+ * no `date` while a live tracker's window ends today, for the same reason.
+ */
+export function timeViewParams(win: TimeWindow, touched: boolean, live: boolean, max: string): { from?: string; date?: string } {
+  if (!touched) return {};
+  if (live && win.end >= max) return { from: win.start };
+  return { from: win.start, date: win.end };
+}
+
+/** The window moved so it ends on `day`, keeping its length (or its first day, for "all"). */
+export function windowEndingOn(win: TimeWindow, day: string, range: DateRange): TimeWindow {
+  if (win.start <= range.min) return clampWindow({ start: range.min, end: day }, range);
+  return clampWindow({ start: addDays(day, -daysBetween(win.start, win.end)), end: day }, range);
+}

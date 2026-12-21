@@ -1,73 +1,5 @@
 
-// ── Zoom types & helpers ──
-
-export type TimelineZoomLevel = 'all' | 'year' | 'quarter' | 'month' | 'week' | 'day';
-
-export const ZOOM_DAYS: Record<TimelineZoomLevel, number> = {
-  all: Infinity, year: 365, quarter: 90, month: 30, week: 7, day: 1,
-};
-
-export const ZOOM_LABELS: Record<TimelineZoomLevel, string> = {
-  all: 'ALL', year: 'YR', quarter: 'QTR', month: 'MO', week: 'WK', day: 'DAY',
-};
-
-export function computeZoomWindow(
-  currentDate: string, minDate: string, maxDate: string, zoomLevel: TimelineZoomLevel,
-): { viewMin: string; viewMax: string } {
-  if (zoomLevel === 'all') return { viewMin: minDate, viewMax: maxDate };
-  const windowDays = ZOOM_DAYS[zoomLevel];
-  const halfWindow = Math.floor(windowDays / 2);
-  const currentMs = new Date(currentDate + 'T00:00:00Z').getTime();
-  const minMs = new Date(minDate + 'T00:00:00Z').getTime();
-  const maxMs = new Date(maxDate + 'T00:00:00Z').getTime();
-  const dayMs = 86400000;
-  let viewMinMs = currentMs - halfWindow * dayMs;
-  let viewMaxMs = viewMinMs + windowDays * dayMs;
-  if (viewMinMs < minMs) { viewMinMs = minMs; viewMaxMs = Math.min(minMs + windowDays * dayMs, maxMs); }
-  if (viewMaxMs > maxMs) { viewMaxMs = maxMs; viewMinMs = Math.max(maxMs - windowDays * dayMs, minMs); }
-  return {
-    viewMin: new Date(viewMinMs).toISOString().split('T')[0],
-    viewMax: new Date(viewMaxMs).toISOString().split('T')[0],
-  };
-}
-
-export function availableZoomLevels(totalDays: number): TimelineZoomLevel[] {
-  if (totalDays <= 1) return [];
-  const levels: TimelineZoomLevel[] = ['all'];
-  if (totalDays > 365) levels.push('year');
-  if (totalDays > 90) levels.push('quarter');
-  if (totalDays > 30) levels.push('month');
-  if (totalDays > 7) levels.push('week');
-  if (totalDays > 1) levels.push('day');
-  return levels;
-}
-
-export function shiftPeriod(
-  currentDate: string, minDate: string, maxDate: string,
-  zoomLevel: TimelineZoomLevel, direction: 1 | -1,
-): string {
-  if (zoomLevel === 'all') return currentDate;
-  const shiftDays = ZOOM_DAYS[zoomLevel];
-  const currentMs = new Date(currentDate + 'T00:00:00Z').getTime();
-  const minMs = new Date(minDate + 'T00:00:00Z').getTime();
-  const maxMs = new Date(maxDate + 'T00:00:00Z').getTime();
-  const newMs = Math.max(minMs, Math.min(maxMs, currentMs + direction * shiftDays * 86400000));
-  return new Date(newMs).toISOString().split('T')[0];
-}
-
 // ── Date/time helpers ──
-
-export function dateToDay(date: string, minDate: string): number {
-  return Math.round(
-    (new Date(date + 'T00:00:00Z').getTime() - new Date(minDate + 'T00:00:00Z').getTime()) / 86400000,
-  );
-}
-
-export function dayToDate(day: number, minDate: string): string {
-  const d = new Date(minDate + 'T00:00:00Z');
-  d.setUTCDate(d.getUTCDate() + day);
-  return d.toISOString().split('T')[0];
-}
 
 const DATE_LOCALES: Record<string, string> = { en: 'en-US', es: 'es-MX', fr: 'fr-FR', pt: 'pt-BR' };
 
@@ -75,6 +7,16 @@ const DATE_LOCALES: Record<string, string> = { en: 'en-US', es: 'es-MX', fr: 'fr
 export function formatDate(iso: string, locale: string = 'en'): string {
   const d = new Date(iso + 'T00:00:00Z');
   return d.toLocaleDateString(DATE_LOCALES[locale] ?? 'en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+/** "Dec 14 – 20, 2026": a window in one label (formatDate's style). */
+export function formatDateRange(start: string, end: string, locale: string = 'en'): string {
+  if (start === end) return formatDate(end, locale);
+  const fmt = new Intl.DateTimeFormat(DATE_LOCALES[locale] ?? 'en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+  const a = new Date(start + 'T00:00:00Z');
+  const b = new Date(end + 'T00:00:00Z');
+  const range = (fmt as Intl.DateTimeFormat & { formatRange?: (x: Date, y: Date) => string }).formatRange;
+  return range ? range.call(fmt, a, b) : `${fmt.format(a)} – ${fmt.format(b)}`;
 }
 
 export function formatTZ(ms: number, offsetHours: number): string {
@@ -116,14 +58,7 @@ export interface StatsData {
 
 // ── Speed presets ──
 
-export const SPEEDS_2D = [
-  { label: '1x', value: 200 },
-  { label: '2x', value: 100 },
-  { label: '5x', value: 50 },
-  { label: '10x', value: 25 },
-  { label: 'Auto', value: 10 },
-];
-
+/** A mission's continuous clock (seconds of mission per second); every other tracker uses time-window.ts WINDOW_SPEEDS. */
 export const SPEEDS_3D = [
   { label: '1x', value: 1 }, { label: '2x', value: 2 },
   { label: '5x', value: 5 }, { label: '10x', value: 10 },

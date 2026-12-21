@@ -1,59 +1,70 @@
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState, useEffect, useCallback, useRef } from 'react';
 import type { FlatEvent } from '../../lib/timeline-utils';
 import type { MapLine, MissionTrajectory } from '../../lib/schemas';
-import { t } from '../../i18n/translations';
+import { t, tf } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
 import MissionTimelineHeader from './CesiumGlobe/MissionTimelineHeader';
 import {
-  type TimelineZoomLevel,
   type StatsData,
-  ZOOM_LABELS,
-  computeZoomWindow,
-  availableZoomLevels,
-  shiftPeriod,
-  dateToDay,
-  dayToDate,
   formatDate,
+  formatDateRange,
   formatTZ,
   formatHHMM,
   prevEventDate,
   nextEventDate,
-  SPEEDS_2D,
-  SPEEDS_3D,
 } from '../../lib/timeline-bar-utils';
+import {
+  type DateRange,
+  type TimeWindow,
+  WINDOW_PRESETS,
+  WINDOW_SPEEDS,
+  addDays,
+  clampWindow,
+  daysBetween,
+  eventHistogram,
+  matchPreset,
+  presetWindow,
+} from '../../lib/time-window';
 import { buildCategoryIndex, eventGroupColor, type MapCategoryDef } from '../../lib/map-style';
 import { eventTypeGroupId, eventTypeLabel } from '../../lib/ontology/event-types';
 
 // ── Re-exports for downstream consumers ──
 
-export type { TimelineZoomLevel, StatsData } from '../../lib/timeline-bar-utils';
+export type { StatsData } from '../../lib/timeline-bar-utils';
 
-// ── Props (discriminated union on context) ──
-
+/**
+ * The time bar of the 2D map and the 3D globe (audit F4): one window
+ * [start, end] over the tracker's range, read the same way in both.
+ *
+ *  - The bars are the events per day (or week, month, year on a long range),
+ *    stacked by group, in the timeline's colours.
+ *  - Two handles choose the window; "7 days", "30 days" and "All" set it;
+ *    a click on the bars moves it there, keeping its length.
+ *  - Play moves the window forward and loops (the parent's playback).
+ *  - LIVE and the wall clocks are for trackers followed day by day only.
+ */
 interface BaseProps {
-  minDate: string;
-  maxDate: string;
-  currentDate: string;
+  range: DateRange;
+  window: TimeWindow;
+  /** The reader moved the window: handles, presets, event steps, a click on the bars. */
+  onWindowChange: (win: TimeWindow) => void;
   isPlaying: boolean;
   playbackSpeed: number;
   events: FlatEvent[];
   lines?: MapLine[];
-  onDateChange: (date: string) => void;
   onTogglePlay: () => void;
   onSpeedChange: (speed: number) => void;
+  /** Followed day by day: LIVE button and wall clocks. */
+  live: boolean;
   onGoLive: () => void;
-  persistLines?: boolean;
-  onTogglePersist?: () => void;
-  isHistorical?: boolean;
   clocks?: { label: string; offsetHours: number }[];
   stats?: StatsData;
-  speeds?: { label: string; value: number }[];
-  zoomLevel?: TimelineZoomLevel;
-  onZoomChange?: (level: TimelineZoomLevel) => void;
+  /** Playback speeds; the window's 1×/2×/4× when absent. */
+  speeds?: readonly { label: string; value: number }[];
   /** The tracker's map categories: colour of the intra-day line ticks. */
   categories?: readonly MapCategoryDef[];
-  // Was an inline shape with `{ label, startTime, endTime }` phases — the same
-  // wrong duplicate MissionTimelineHeader carried. The schema is the contract.
+  /** Date of the selected item, marked on the bars. */
+  markDate?: string;
   missionTrajectory?: MissionTrajectory | null;
   telemetryRef?: React.MutableRefObject<any>;
   showMissionHeader?: boolean;
@@ -67,206 +78,158 @@ interface GlobeContext extends BaseProps {
   context: '3d';
   simTimeRef: React.RefObject<number>;
   onTimeChange?: (ms: number) => void;
+  /** The hour-of-day row (the globe's sun and missiles): live trackers and missions. */
+  showIntraday?: boolean;
 }
 
 type Props = MapContext | GlobeContext;
 
-// ── Component ──
+/** Height of the bars, in the SVG's units. */
+const HIST_H = 24;
 
 export default function UnifiedTimelineBar(props: Props) {
   const locale = useLocale();
   const {
-    minDate,
-    maxDate,
-    currentDate,
+    range,
+    window: win,
+    onWindowChange,
     isPlaying,
     playbackSpeed,
     events,
     lines = [],
-    onDateChange,
     onTogglePlay,
     onSpeedChange,
+    live,
     onGoLive,
-    persistLines,
-    onTogglePersist,
-    isHistorical = false,
     clocks,
     stats,
     speeds,
     categories,
+    markDate,
     context,
   } = props;
 
   const [showSpeeds, setShowSpeeds] = useState(false);
+  const showIntraday = context === '3d' && !!(props as GlobeContext).showIntraday;
   const [clockTick, setClockTick] = useState(0);
 
-  // Internal zoom state — used only when parent does not control zoom
-  const [internalZoom, setInternalZoom] = useState<TimelineZoomLevel>('all');
-  const zoomLevel = props.zoomLevel ?? internalZoom;
-  const onZoomChange = props.onZoomChange ?? setInternalZoom;
-
-  // Tick clocks every second for live time displays
+  // The clocks and the hour row tick every second; nothing else does.
+  const ticking = live || showIntraday;
   useEffect(() => {
-    const id = setInterval(() => setClockTick(t => t + 1), 1000);
+    if (!ticking) return;
+    const id = setInterval(() => setClockTick(n => n + 1), 1000);
     return () => clearInterval(id);
-  }, []);
+  }, [ticking]);
 
-  // Compute simulation time in milliseconds
   const simMs = useMemo(() => {
-    // clockTick forces re-evaluation each second
     void clockTick;
-    if (context === '3d') {
-      return (props as GlobeContext).simTimeRef.current ?? Date.now();
-    }
-    if (isHistorical) {
-      return new Date(currentDate + 'T00:00:00Z').getTime();
-    }
+    if (context === '3d') return (props as GlobeContext).simTimeRef.current ?? Date.now();
     return Date.now();
-  }, [context, isHistorical, currentDate, clockTick, props]);
+  }, [context, clockTick, props]);
 
   const onTimeChange = context === '3d' ? (props as GlobeContext).onTimeChange : undefined;
 
-  // Speed options: prop override, else context-appropriate defaults
-  const speedOptions = speeds ?? (context === '2d' ? SPEEDS_2D : SPEEDS_3D);
+  const speedOptions = speeds ?? WINDOW_SPEEDS;
   const currentSpeedLabel = speedOptions.find(s => s.value === playbackSpeed)?.label ?? speedOptions[0].label;
 
-  const totalDays = dateToDay(maxDate, minDate);
+  // ── Days as indices on the bar ──
+  const span = daysBetween(range.min, range.max) + 1;
+  const lastIdx = Math.max(1, span - 1);
+  const idx = useCallback((day: string) => Math.max(0, Math.min(span - 1, daysBetween(range.min, day))), [range.min, span]);
+  const pct = (i: number) => (i / lastIdx) * 100;
+  const startIdx = idx(win.start);
+  const endIdx = idx(win.end);
 
-  // Zoom window computation
-  const zoomLevels = useMemo(() => availableZoomLevels(totalDays), [totalDays]);
-  const showZoom = zoomLevels.length > 1;
-  const { viewMin, viewMax } = useMemo(
-    () => computeZoomWindow(currentDate, minDate, maxDate, zoomLevel),
-    [currentDate, minDate, maxDate, zoomLevel],
+  // ── Histogram ──
+  const groupedEvents = useMemo(
+    () => events.map(ev => ({ date: ev.resolvedDate, group: eventTypeGroupId(ev.type) })),
+    [events],
   );
-  const viewTotalDays = dateToDay(viewMax, viewMin);
-  const viewCurrentDay = dateToDay(currentDate, viewMin);
-  const clampedViewDay = Math.max(0, Math.min(viewTotalDays, viewCurrentDay));
+  const bins = useMemo(() => eventHistogram(groupedEvents, range), [groupedEvents, range]);
+  // Stack order: the most frequent group at the bottom, the same in every bar.
+  const groupOrder = useMemo(() => {
+    const totals = new Map<string, number>();
+    for (const e of groupedEvents) totals.set(e.group, (totals.get(e.group) ?? 0) + 1);
+    return [...totals.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([g]) => g);
+  }, [groupedEvents]);
+  const maxBin = useMemo(() => bins.reduce((m, b) => Math.max(m, b.total), 0), [bins]);
 
-  // Current time within the day (minutes since midnight UTC)
-  const simDate = new Date(simMs);
-  const currentMinute = simDate.getUTCHours() * 60 + simDate.getUTCMinutes();
+  const inWindow = useMemo(
+    () => groupedEvents.filter(e => e.date >= win.start && e.date <= win.end),
+    [groupedEvents, win.start, win.end],
+  );
 
-  // Intra-day timed events for the current date
-  const intradayTicks = useMemo(() => {
-    const ticked: { minute: number; label: string; cat: string; color: string }[] = [];
-    for (const line of lines) {
-      if (line.date !== currentDate || !line.time) continue;
-      const match = line.time.match(/^(\d{1,2}):(\d{2})$/);
-      if (!match) continue;
-      const min = parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
-      ticked.push({
-        minute: min,
-        label: `${line.time} — ${line.label}`,
-        cat: line.cat,
-        color: buildCategoryIndex(categories).resolve(line.cat).color,
-      });
-    }
-    return ticked.sort((a, b) => a.minute - b.minute);
-  }, [lines, currentDate, categories]);
+  // Legend: the groups of the events in the window, most frequent first.
+  const legend = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const e of inWindow) counts.set(e.group, (counts.get(e.group) ?? 0) + 1);
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([group]) => ({ group, color: eventGroupColor(group), label: eventTypeLabel(group, locale) }));
+  }, [inWindow, locale]);
 
-  // Sorted unique dates that have events or lines
+  // Days with events or lines, for the step buttons.
   const eventDates = useMemo(() => {
     const dates = new Set<string>();
     events.forEach(ev => dates.add(ev.resolvedDate));
     lines.forEach(l => dates.add(l.date));
-    return [...dates].filter(d => d >= minDate && d <= maxDate).sort();
-  }, [events, lines, minDate, maxDate]);
+    return [...dates].filter(d => d >= range.min && d <= range.max).sort();
+  }, [events, lines, range.min, range.max]);
 
-  // Event ticks positioned by date — scoped to zoom window. Coloured by the
-  // event's ontology group (conflict, diplomacy, science…): the old four
-  // raw types (military, diplomatic…) left 55 % of all events grey.
-  const ticks = useMemo(() => {
-    const seen = new Set<string>();
-    const out: { date: string; group: string; title: string; pct: number }[] = [];
-    for (const ev of events) {
-      if (ev.resolvedDate < viewMin || ev.resolvedDate > viewMax) continue;
-      const group = eventTypeGroupId(ev.type);
-      const key = `${ev.resolvedDate}-${group}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      out.push({
-        date: ev.resolvedDate,
-        group,
-        title: ev.title,
-        pct: viewTotalDays > 0 ? (dateToDay(ev.resolvedDate, viewMin) / viewTotalDays) * 100 : 0,
+  /** The window moved so it ends on `day`, keeping its length (or its start, for "all"). */
+  const endOn = useCallback((day: string) => {
+    if (win.start <= range.min) return clampWindow({ start: range.min, end: day }, range);
+    const len = daysBetween(win.start, win.end);
+    return clampWindow({ start: addDays(day, -len), end: day }, range);
+  }, [win.start, win.end, range]);
+
+  const preset = matchPreset(win, range);
+  const isLive = live && win.end === range.max;
+
+  // ── Intra-day row (3D) ──
+  const simDate = new Date(simMs);
+  const currentMinute = simDate.getUTCHours() * 60 + simDate.getUTCMinutes();
+  const intradayTicks = useMemo(() => {
+    if (!showIntraday) return [];
+    const catIndex = buildCategoryIndex(categories);
+    const ticked: { minute: number; label: string; color: string }[] = [];
+    for (const line of lines) {
+      if (line.date !== win.end || !line.time) continue;
+      const match = line.time.match(/^(\d{1,2}):(\d{2})$/);
+      if (!match) continue;
+      ticked.push({
+        minute: parseInt(match[1], 10) * 60 + parseInt(match[2], 10),
+        label: `${line.time} — ${line.label}`,
+        color: catIndex.resolve(line.cat).color,
       });
     }
-    return out;
-  }, [events, viewMin, viewMax, viewTotalDays]);
+    return ticked.sort((a, b) => a.minute - b.minute);
+  }, [showIntraday, lines, win.end, categories]);
 
-  // Legend: the groups the ticks in view actually use, most frequent first.
-  const legend = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const tick of ticks) counts.set(tick.group, (counts.get(tick.group) ?? 0) + 1);
-    return [...counts.entries()]
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .map(([group]) => ({ group, color: eventGroupColor(group), label: eventTypeLabel(group, locale) }));
-  }, [ticks, locale]);
-
-  // Count events for current date (badge)
-  const currentEventCount = useMemo(
-    () => events.filter(ev => ev.resolvedDate === currentDate).length,
-    [events, currentDate],
-  );
-
-  const isLive = currentDate === maxDate;
-
-  // Hour markers for intra-day — more granular at DAY zoom
-  const intradayHours = zoomLevel === 'day'
-    ? [0, 3, 6, 9, 12, 15, 18, 21]
-    : [0, 6, 12, 18];
-
-  // Intra-day time change handler
   const handleIntradayChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!onTimeChange) return;
-    const min = Number(e.target.value);
-    const dayStart = new Date(currentDate + 'T00:00:00Z').getTime();
-    onTimeChange(dayStart + min * 60000);
+    const dayStart = new Date(win.end + 'T00:00:00Z').getTime();
+    onTimeChange(dayStart + Number(e.target.value) * 60000);
   };
 
-  // Shared intra-day row renderer
-  const renderIntradayRow = () => (
-    <div className="utl-intraday">
-      <span className="utl-intraday-label">
-        {formatHHMM(currentMinute)} UTC
-      </span>
-      <div className="utl-intraday-track">
-        {intradayHours.map(h => (
-          <span
-            key={h}
-            className="utl-intraday-hour"
-            style={{ left: `${(h / 24) * 100}%` }}
-          >
-            {h.toString().padStart(2, '0')}
-          </span>
-        ))}
-        {intradayTicks.map((t, i) => (
-          <div
-            key={i}
-            className="utl-intraday-tick"
-            style={{
-              left: `${(t.minute / 1440) * 100}%`,
-              backgroundColor: t.color,
-            }}
-            title={t.label}
-          />
-        ))}
-        <input
-          type="range"
-          className="utl-slider utl-intraday-slider"
-          min={0}
-          max={1440}
-          value={currentMinute}
-          aria-label={t('timeline.intradaySelector', locale)}
-          aria-valuetext={formatHHMM(currentMinute)}
-          onChange={handleIntradayChange}
-        />
-      </div>
-      <span className="utl-intraday-label">24:00</span>
-    </div>
-  );
+  // ── A click on the bars moves the window there ──
+  const histRef = useRef<HTMLDivElement>(null);
+  const onBarsPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    // The handles take their own drags.
+    if ((e.target as HTMLElement).tagName === 'INPUT') return;
+    const el = histRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const frac = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+    onWindowChange(endOn(addDays(range.min, Math.round(frac * lastIdx))));
+  };
 
+  const histogramSummary = tf('timeline.histogram', locale, {
+    n: groupedEvents.filter(e => e.date >= range.min && e.date <= range.max).length,
+    from: formatDate(range.min, locale),
+    to: formatDate(range.max, locale),
+    inWindow: inWindow.length,
+  });
 
   return (
     <div className="utl-bar" data-context={context}>
@@ -277,40 +240,35 @@ export default function UnifiedTimelineBar(props: Props) {
           phases={props.missionTrajectory.phases}
         />
       )}
-      {/* ── Row 1: Controls ── */}
+      {/* ── Row 1: controls ── */}
       <div className="utl-controls">
-        {/* Prev event */}
         <button
           className="utl-btn"
-          onClick={() => onDateChange(prevEventDate(currentDate, eventDates))}
-          disabled={prevEventDate(currentDate, eventDates) === currentDate}
+          onClick={() => onWindowChange(endOn(prevEventDate(win.end, eventDates)))}
+          disabled={prevEventDate(win.end, eventDates) === win.end}
           aria-label={t('timeline.prevEvent', locale)}
           title={t('timeline.prevEventDate', locale)}
         >
           &#9664;
         </button>
-
-        {/* Play/Pause */}
         <button
           className="utl-btn utl-play"
           onClick={onTogglePlay}
           aria-label={isPlaying ? t('timeline.pause', locale) : t('timeline.play', locale)}
+          aria-pressed={isPlaying}
         >
           {isPlaying ? '\u275A\u275A' : '\u25B6'}
         </button>
-
-        {/* Next event */}
         <button
           className="utl-btn"
-          onClick={() => onDateChange(nextEventDate(currentDate, eventDates))}
-          disabled={nextEventDate(currentDate, eventDates) === currentDate}
+          onClick={() => onWindowChange(endOn(nextEventDate(win.end, eventDates)))}
+          disabled={nextEventDate(win.end, eventDates) === win.end}
           aria-label={t('timeline.nextEvent', locale)}
           title={t('timeline.nextEventDate', locale)}
         >
           &#9654;
         </button>
 
-        {/* Speed selector — gear popup */}
         <div className="utl-settings">
           <button
             className="utl-btn utl-gear"
@@ -329,7 +287,6 @@ export default function UnifiedTimelineBar(props: Props) {
                   className={`utl-speed-btn${playbackSpeed === s.value ? ' active' : ''}`}
                   aria-pressed={playbackSpeed === s.value}
                   onClick={() => { onSpeedChange(s.value); setShowSpeeds(false); }}
-                  title={`${s.label} ${t('timeline.perSecond', locale)}`}
                 >
                   {s.label}
                 </button>
@@ -338,22 +295,7 @@ export default function UnifiedTimelineBar(props: Props) {
           )}
         </div>
 
-        {/* Persist toggle (from 2D TimelineSlider) */}
-        {onTogglePersist != null && (
-          <button
-            className={`utl-persist${persistLines ? ' active' : ''}`}
-            onClick={onTogglePersist}
-            title={persistLines ? t('timeline.showAllLines', locale) : t('timeline.showDayOnly', locale)}
-            // "ALL"/"DAY" alone said nothing; the name keeps the visible word first.
-            aria-label={`${persistLines ? t('timeline.all', locale) : t('timeline.dayLabel', locale)}: ${persistLines ? t('timeline.showAllLines', locale) : t('timeline.showDayOnly', locale)}`}
-            aria-pressed={persistLines}
-          >
-            {persistLines ? t('timeline.all', locale) : t('timeline.dayLabel', locale)}
-          </button>
-        )}
-
-        {/* LIVE button — only for non-historical trackers */}
-        {!isHistorical && (
+        {live && (
           <button
             className={`utl-live${isLive ? ' active' : ''}`}
             onClick={onGoLive}
@@ -364,128 +306,165 @@ export default function UnifiedTimelineBar(props: Props) {
           </button>
         )}
 
-        {/* Current date + event count badge */}
-        <span className="utl-current-date">
-          {formatDate(currentDate, locale)}
-          {currentEventCount > 0 && (
-            <span className="utl-event-badge">{currentEventCount}</span>
+        <span className="utl-current-date" data-testid="timeline-window-label">
+          {formatDateRange(win.start, win.end, locale)}
+          {inWindow.length > 0 && (
+            <span className="utl-event-badge" title={tf('timeline.eventsInWindow', locale, { n: inWindow.length })}>
+              {inWindow.length}
+            </span>
           )}
         </span>
 
-        {/* Clocks */}
-        <div className="utl-clocks">
-          {isHistorical ? (
-            <span className="utl-clock">
-              <span className="utl-clock-label">{t('timeline.sim', locale)}</span> {formatTZ(simMs, 0)}
-            </span>
-          ) : (
-            (clocks ?? [{ label: 'UTC', offsetHours: 0 }]).map(c => (
+        {live && (
+          <div className="utl-clocks">
+            {(clocks ?? [{ label: 'UTC', offsetHours: 0 }]).map(c => (
               <span key={c.label} className="utl-clock">
                 <span className="utl-clock-label">{c.label}</span> {formatTZ(simMs, c.offsetHours)}
               </span>
-            ))
-          )}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* ── Row 2: Zoom controls + Day slider (when not at DAY zoom) ── */}
-      {showZoom && (
-        <div className="utl-zoom-controls">
-          <button
-            className="utl-btn utl-zoom-shift"
-            disabled={zoomLevel === 'all'}
-            onClick={() => onDateChange(shiftPeriod(currentDate, minDate, maxDate, zoomLevel, -1))}
-            title={t('timeline.prevPeriod', locale)}
-            aria-label={t('timeline.prevPeriod', locale)}
-          >
-            &laquo;
-          </button>
-          {zoomLevels.map(level => (
+      {/* ── Row 2: window presets ── */}
+      <div className="utl-presets" role="group" aria-label={t('timeline.windowGroup', locale)}>
+        {WINDOW_PRESETS.map(p => {
+          const label = t(p.id === '7d' ? 'timeline.window7d' : p.id === '30d' ? 'timeline.window30d' : 'timeline.windowAll', locale);
+          return (
             <button
-              key={level}
-              className={`utl-zoom-btn${zoomLevel === level ? ' active' : ''}`}
-              onClick={() => onZoomChange(level)}
-              // The selected level was only a colour; "QTR" alone is no name.
-              aria-label={`${t('a11y.timelineZoom', locale)}: ${ZOOM_LABELS[level]}`}
-              aria-pressed={zoomLevel === level}
+              key={p.id}
+              className={`utl-preset${preset === p.id ? ' active' : ''}`}
+              aria-pressed={preset === p.id}
+              // "All" alone says nothing out of context; the name keeps the visible word (WCAG 2.5.3).
+              aria-label={`${t('timeline.windowGroup', locale)}: ${label}`}
+              data-preset={p.id}
+              onClick={() => onWindowChange(presetWindow(p.id, range, win.end))}
             >
-              {ZOOM_LABELS[level]}
+              {label}
             </button>
-          ))}
-          <button
-            className="utl-btn utl-zoom-shift"
-            disabled={zoomLevel === 'all'}
-            onClick={() => onDateChange(shiftPeriod(currentDate, minDate, maxDate, zoomLevel, 1))}
-            title={t('timeline.nextPeriod', locale)}
-            aria-label={t('timeline.nextPeriod', locale)}
-          >
-            &raquo;
-          </button>
+          );
+        })}
+      </div>
 
-          {/* Minimap — only when zoomed in */}
-          {zoomLevel !== 'all' && totalDays > 0 && (
-            <div className="utl-minimap">
-              <div
-                className="utl-minimap-viewport"
-                style={{
-                  left: `${(dateToDay(viewMin, minDate) / totalDays) * 100}%`,
-                  width: `${Math.max(2, (viewTotalDays / totalDays) * 100)}%`,
-                }}
-              />
-              <div
-                className="utl-minimap-cursor"
-                style={{
-                  left: `${(dateToDay(currentDate, minDate) / totalDays) * 100}%`,
-                }}
-              />
-            </div>
+      {/* ── Row 3: the bars and the two handles ── */}
+      <div className="utl-track-container">
+        <span className="utl-date-edge">{formatDate(range.min, locale)}</span>
+        <div
+          className="utl-hist"
+          ref={histRef}
+          onPointerDown={onBarsPointerDown}
+          data-testid="timeline-histogram"
+        >
+          <span className="sr-only">{histogramSummary}</span>
+          <svg
+            className="utl-hist-bars"
+            viewBox={`0 0 ${span} ${HIST_H}`}
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            {bins.map(bin => {
+              if (!bin.total) return null;
+              const x = daysBetween(range.min, bin.start);
+              const w = daysBetween(bin.start, bin.end) + 1;
+              const gap = w > 2 ? w * 0.15 : 0;
+              let y = HIST_H;
+              // Square-root height: one war week of 300 events must not flatten
+              // every quiet week to nothing. The groups share the bar by count.
+              const barH = Math.sqrt(bin.total / Math.max(1, maxBin)) * (HIST_H - 2);
+              const h = (n: number) => (n / bin.total) * barH;
+              return (
+                <g key={bin.start}>
+                  <title>{tf('timeline.barTitle', locale, { range: formatDateRange(bin.start, bin.end, locale), n: bin.total })}</title>
+                  {groupOrder.map(g => {
+                    const n = bin.counts[g];
+                    if (!n) return null;
+                    const hh = Math.max(0.6, h(n));
+                    y -= hh;
+                    return <rect key={g} x={x + gap / 2} y={y} width={w - gap} height={hh} fill={eventGroupColor(g)} />;
+                  })}
+                </g>
+              );
+            })}
+          </svg>
+          {/* What is outside the window steps back, as on the map. */}
+          <div className="utl-hist-out" style={{ left: 0, width: `${pct(startIdx)}%` }} aria-hidden="true" />
+          <div className="utl-hist-out" style={{ left: `${pct(endIdx)}%`, right: 0 }} aria-hidden="true" />
+          <div
+            className="utl-hist-window"
+            style={{ left: `${pct(startIdx)}%`, width: `${Math.max(0, pct(endIdx) - pct(startIdx))}%` }}
+            aria-hidden="true"
+          />
+          {markDate && markDate >= range.min && markDate <= range.max && (
+            <div className="utl-hist-mark" style={{ left: `${pct(idx(markDate))}%` }} title={formatDate(markDate, locale)} aria-hidden="true" />
           )}
+          <input
+            type="range"
+            className="utl-slider utl-window-input utl-window-start"
+            min={0}
+            max={lastIdx}
+            value={startIdx}
+            // The start handle goes on top once it is in the right half, or
+            // a window pushed to the end could not be widened again.
+            style={{ zIndex: startIdx > lastIdx / 2 ? 4 : 3 }}
+            aria-label={t('timeline.windowStart', locale)}
+            aria-valuetext={formatDate(win.start, locale)}
+            onChange={e => {
+              const d = addDays(range.min, Math.min(Number(e.target.value), endIdx));
+              onWindowChange(clampWindow({ start: d, end: win.end }, range));
+            }}
+          />
+          <input
+            type="range"
+            className="utl-slider utl-window-input utl-window-end"
+            min={0}
+            max={lastIdx}
+            value={endIdx}
+            aria-label={t('timeline.windowEnd', locale)}
+            aria-valuetext={formatDate(win.end, locale)}
+            onChange={e => {
+              const d = addDays(range.min, Math.max(Number(e.target.value), startIdx));
+              onWindowChange(clampWindow({ start: win.start, end: d }, range));
+            }}
+          />
+        </div>
+        <span className="utl-date-edge">{formatDate(range.max, locale)}</span>
+      </div>
+
+      {/* ── Row 4: hour of the day (globe) ── */}
+      {showIntraday && (
+        <div className="utl-intraday">
+          <span className="utl-intraday-label">{formatHHMM(currentMinute)} UTC</span>
+          <div className="utl-intraday-track">
+            {/* No "00": it sat under the current-time label at the left edge. */}
+            {[6, 12, 18].map(h => (
+              <span key={h} className="utl-intraday-hour" style={{ left: `${(h / 24) * 100}%` }}>
+                {h.toString().padStart(2, '0')}
+              </span>
+            ))}
+            {intradayTicks.map((tick, i) => (
+              <div
+                key={i}
+                className="utl-intraday-tick"
+                style={{ left: `${(tick.minute / 1440) * 100}%`, backgroundColor: tick.color }}
+                title={tick.label}
+              />
+            ))}
+            <input
+              type="range"
+              className="utl-slider utl-intraday-slider"
+              min={0}
+              max={1440}
+              value={currentMinute}
+              aria-label={t('timeline.intradaySelector', locale)}
+              aria-valuetext={formatHHMM(currentMinute)}
+              onChange={handleIntradayChange}
+            />
+          </div>
+          <span className="utl-intraday-label">24:00</span>
         </div>
       )}
 
-      {/* ── Row 2b/3: Day slider track + Intra-day row ──
-          At DAY zoom: only the intra-day row replaces the day slider.
-          At other zooms: day slider is shown, THEN intra-day row is ALWAYS shown below it.
-      */}
-      {zoomLevel === 'day' ? (
-        renderIntradayRow()
-      ) : (
-        <>
-          {/* Day-level slider with event ticks */}
-          <div className="utl-track-container">
-            <span className="utl-date-edge">{formatDate(viewMin, locale)}</span>
-            <div className="utl-track">
-              {ticks.map((tick, i) => (
-                <div
-                  key={i}
-                  className="utl-tick"
-                  style={{
-                    left: `${tick.pct}%`,
-                    backgroundColor: eventGroupColor(tick.group),
-                  }}
-                  title={`${tick.title} (${tick.date})`}
-                />
-              ))}
-              <input
-                type="range"
-                className="utl-slider"
-                min={0}
-                max={viewTotalDays}
-                value={clampedViewDay}
-                aria-label={t('timeline.dateSelector', locale)}
-                aria-valuetext={formatDate(currentDate, locale)}
-                onChange={e => onDateChange(dayToDate(Number(e.target.value), viewMin))}
-              />
-            </div>
-            <span className="utl-date-edge">{formatDate(viewMax, locale)}</span>
-          </div>
-
-          {/* Intra-day row — ALWAYS visible regardless of timed events */}
-          {renderIntradayRow()}
-        </>
-      )}
-
-      {/* ── Row 4: Stats ── */}
+      {/* ── Row 5: stats ── */}
       {stats && (
         <div className="utl-stats">
           <span>{stats.locations} {t('timeline.locations', locale)}</span>
@@ -511,12 +490,12 @@ export default function UnifiedTimelineBar(props: Props) {
           ) : stats.flightStatus === 'rate-limited' ? (
             <>
               <span className="utl-stats-sep">&middot;</span>
-              <span style={{ color: '#666', fontSize: '0.45rem' }}>{t('timeline.flightsRetrying', locale)}</span>
+              <span className="utl-stats-muted">{t('timeline.flightsRetrying', locale)}</span>
             </>
           ) : stats.flightStatus === 'loading' ? (
             <>
               <span className="utl-stats-sep">&middot;</span>
-              <span style={{ color: '#666', fontSize: '0.45rem' }}>{t('timeline.flightsLoading', locale)}</span>
+              <span className="utl-stats-muted">{t('timeline.flightsLoading', locale)}</span>
             </>
           ) : null}
           {stats.quakes != null && (
@@ -545,7 +524,7 @@ export default function UnifiedTimelineBar(props: Props) {
           ) : stats.shipNoKey ? (
             <>
               <span className="utl-stats-sep">&middot;</span>
-              <span style={{ color: '#666', fontSize: '0.45rem' }}>{t('timeline.shipsNeedKey', locale)}</span>
+              <span className="utl-stats-muted">{t('timeline.shipsNeedKey', locale)}</span>
             </>
           ) : null}
           {stats.gpsJam != null && (
@@ -575,7 +554,7 @@ export default function UnifiedTimelineBar(props: Props) {
         </div>
       )}
 
-      {/* ── Row 4b: Legend ── */}
+      {/* ── Row 6: legend ── */}
       <div className="utl-legend">
         {legend.map(item => (
           <span key={item.group} className="utl-legend-item" data-group={item.group}>

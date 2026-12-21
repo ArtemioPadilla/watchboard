@@ -45,7 +45,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 4px;
   color: #e8e9ed;
-  font-size: 0.65rem;
+  font-size: 0.69rem;
   padding: 3px 8px;
   cursor: pointer;
   transition: background 0.2s;
@@ -79,7 +79,7 @@
 
 .utl-speed-badge {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.5rem;
+  font-size: 0.69rem;
   color: #e74c3c;
   font-weight: 700;
 }
@@ -108,7 +108,7 @@
   border-radius: 3px;
   color: rgba(232, 233, 237, 0.4);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.5rem;
+  font-size: 0.69rem;
   padding: 4px 8px;
   cursor: pointer;
   transition: all 0.2s;
@@ -135,7 +135,7 @@
   border-radius: 4px;
   color: rgba(232, 233, 237, 0.7); /* 0.4 failed contrast (A11Y-05) */
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.55rem;
+  font-size: 0.69rem;
   font-weight: 700;
   padding: 3px 8px;
   margin-left: 4px;
@@ -170,7 +170,7 @@
 .utl-current-date {
   margin-left: auto;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.69rem;
   color: #e8e9ed;
   display: flex;
   align-items: center;
@@ -182,7 +182,7 @@
   color: #ff7b6b; /* #e74c3c on its own tint is 3.5:1 (A11Y-05) */
   border-radius: 8px;
   padding: 1px 5px;
-  font-size: 0.5rem;
+  font-size: 0.69rem;
   font-weight: 700;
 }
 
@@ -195,34 +195,141 @@
 
 .utl-date-edge {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.5rem;
+  font-size: 0.69rem;
   color: rgba(232, 233, 237, 0.3);
   white-space: nowrap;
 }
 
-.utl-track {
+/* ── Window presets (audit F4) ── */
+.utl-presets {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.utl-preset {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  color: rgba(232, 233, 237, 0.75);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.utl-preset:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e8e9ed;
+}
+
+.utl-preset.active {
+  background: rgba(52, 152, 219, 0.2);
+  color: #5dade2;
+  border-color: rgba(52, 152, 219, 0.45);
+}
+
+.utl-preset:focus-visible {
+  outline: 2px solid var(--accent-blue, #3498db);
+  outline-offset: 1px;
+}
+
+/* ── Histogram + window handles (audit F4) ── */
+.utl-hist {
   flex: 1;
   position: relative;
-  height: 24px; /* holds the 24px slider target without overlapping the next row */
+  height: 36px;
+  cursor: pointer;
+  touch-action: pan-y;
 }
 
-.utl-tick {
+.utl-hist-bars {
   position: absolute;
-  top: 4px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  transform: translateX(-50%);
-  opacity: 0.7;
-  z-index: 1;
-  pointer-events: auto;
-  cursor: help;
+  left: 0;
+  right: 0;
+  top: 0;
+  width: 100%;
+  height: 24px;
+  /* A baseline under the bars: a quiet stretch still reads as time. */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.utl-tick:hover {
-  opacity: 1;
-  transform: translateX(-50%) scale(1.5);
+.utl-hist-out {
+  position: absolute;
+  top: 0;
+  height: 25px;
+  background: rgba(10, 11, 14, 0.62);
+  pointer-events: none;
 }
+
+.utl-hist-window {
+  position: absolute;
+  top: 0;
+  height: 25px;
+  box-sizing: border-box;
+  border-left: 1px solid rgba(93, 173, 226, 0.8);
+  border-right: 1px solid rgba(93, 173, 226, 0.8);
+  background: rgba(52, 152, 219, 0.08);
+  pointer-events: none;
+}
+
+.utl-hist-mark {
+  position: absolute;
+  top: -2px;
+  height: 29px;
+  width: 2px;
+  margin-left: -1px;
+  background: #ffffff;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+}
+
+/* Two range inputs over the bars: only their thumbs take the pointer, so
+   a click between them reaches the bars (which move the window). */
+.utl-window-input {
+  top: 12px !important;
+  pointer-events: none;
+}
+
+.utl-slider.utl-window-input::-webkit-slider-runnable-track {
+  background: transparent !important;
+}
+
+.utl-slider.utl-window-input::-moz-range-track {
+  background: transparent !important;
+}
+
+.utl-slider.utl-window-input::-webkit-slider-thumb {
+  pointer-events: auto;
+  width: 12px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 3px;
+  background: #5dade2;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 6px rgba(52, 152, 219, 0.6);
+  cursor: ew-resize;
+}
+
+.utl-slider.utl-window-input::-moz-range-thumb {
+  pointer-events: auto;
+  width: 12px;
+  height: 18px;
+  border-radius: 3px;
+  background: #5dade2;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 6px rgba(52, 152, 219, 0.6);
+  cursor: ew-resize;
+}
+
+.utl-stats-muted {
+  color: #8b8fa2;
+}
+
+
 
 .utl-slider {
   -webkit-appearance: none;
@@ -291,7 +398,7 @@
   gap: 6px;
   margin-top: 4px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.5rem;
+  font-size: 0.69rem;
   color: rgba(232, 233, 237, 0.4);
 }
 
@@ -309,89 +416,27 @@
 
 .utl-clock {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.55rem;
+  font-size: 0.69rem;
   color: rgba(232, 233, 237, 0.7);
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
 .utl-clock-label {
-  font-size: 0.45rem;
+  font-size: 0.69rem;
   color: rgba(232, 233, 237, 0.7); /* 0.35 measured 3.5:1 (A11Y-05) */
   margin-right: 2px;
   font-weight: 600;
   letter-spacing: 0.05em;
 }
 
-/* ── Zoom controls ── */
-.utl-zoom-controls {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-bottom: 4px;
-}
 
-.utl-zoom-btn {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 3px;
-  color: rgba(232, 233, 237, 0.5);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.5rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  padding: 3px 7px;
-  cursor: pointer;
-  transition: all 0.15s;
-}
 
-.utl-zoom-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #e8e9ed;
-}
 
-.utl-zoom-btn.active {
-  background: rgba(52, 152, 219, 0.2);
-  color: #3498db;
-  border-color: rgba(52, 152, 219, 0.3);
-}
 
-.utl-zoom-shift {
-  font-size: 0.7rem;
-  padding: 2px 6px;
-  line-height: 1;
-}
 
-/* ── Minimap ── */
-.utl-minimap {
-  flex: 1;
-  min-width: 60px;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 3px;
-  position: relative;
-  margin-left: 4px;
-}
 
-.utl-minimap-viewport {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  background: rgba(52, 152, 219, 0.25);
-  border: 1px solid rgba(52, 152, 219, 0.4);
-  border-radius: 2px;
-  box-sizing: border-box;
-}
 
-.utl-minimap-cursor {
-  position: absolute;
-  top: -1px;
-  width: 2px;
-  height: 8px;
-  background: #e74c3c;
-  border-radius: 1px;
-  transform: translateX(-50%);
-}
 
 /* ── Intra-day timeline ── */
 .utl-intraday {
@@ -405,7 +450,7 @@
 
 .utl-intraday-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.45rem;
+  font-size: 0.69rem;
   color: rgba(232, 233, 237, 0.35);
   white-space: nowrap;
   min-width: 42px;
@@ -423,7 +468,7 @@
   top: 0;
   transform: translateX(-50%);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.4rem;
+  font-size: 0.69rem;
   color: rgba(232, 233, 237, 0.2);
   pointer-events: none;
 }
@@ -488,7 +533,7 @@
   align-items: center;
   gap: 4px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.58rem;
+  font-size: 0.69rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -503,34 +548,8 @@
   flex: none;
 }
 
-/* ── Persist toggle (from 2D map timeline) ── */
-.utl-persist {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.48rem;
-  letter-spacing: 0.06em;
-  padding: 3px 8px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  border-radius: 4px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.12s;
-  flex-shrink: 0;
-  font-weight: 600;
-}
 
-.utl-persist:hover {
-  color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.05);
-  border-color: var(--border-light);
-}
 
-.utl-persist.active {
-  background: var(--accent-blue-dim);
-  border-color: var(--accent-blue);
-  color: var(--accent-blue);
-}
 
 /* ══════════════════════════════════════════════
    Mobile Responsive
@@ -547,30 +566,17 @@
     display: none;
   }
 
-  /* Zoom controls — wrap on mobile */
-  .utl-zoom-controls {
-    flex-wrap: wrap;
-  }
-
   /* Touch targets of at least 24×24 (WCAG 2.5.8; the audit measured 14
      controls under that on the iPhone 13 globe, A8). Desktop keeps its
      compact bar: there the spacing exception holds. */
   .utl-btn,
-  .utl-zoom-btn,
+  .utl-preset,
   .utl-live,
-  .utl-persist,
   .utl-speed-btn {
     min-height: 24px;
     min-width: 24px;
     /* An explicit min-width replaces flex's min-width: auto, which is what
        kept these from shrinking under their label in a crowded row. */
     flex-shrink: 0;
-  }
-
-  .utl-minimap {
-    width: 100%;
-    flex: none;
-    margin-left: 0;
-    margin-top: 2px;
   }
 }
