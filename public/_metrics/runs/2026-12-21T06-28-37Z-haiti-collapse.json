@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-21T06:28:37Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "haiti-collapse"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://reliefweb.int/report/haiti/haiti-msf-calls-protection-civilians-rapidly-evolving-crisis-carrefour-port-au-prince",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
