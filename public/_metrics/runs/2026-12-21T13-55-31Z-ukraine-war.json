@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-21T13:55:31Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 3,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/lemonde.fr/post/3n56kvkr7lr2b",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.pravda.com.ua/eng/news/2026/12/21/8068741/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n56jtjitnc2s",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
