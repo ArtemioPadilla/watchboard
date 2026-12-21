@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   addDays, binDaysFor, clampWindow, daysBetween, defaultWindow, eventHistogram, isLiveTracker,
   lineTimeFactor, matchPreset, pointTimeFactor, presetWindow, stepWindow, timeState, timelineRange, timeViewParams, windowEndingOn, windowFromParams,
-  BEFORE_WINDOW_LINE, BEFORE_WINDOW_POINT, AGED_LINE, AGED_POINT, ageFactor, newestInWindow, latestBeforeWindow,
+  BEFORE_WINDOW_LINE, BEFORE_WINDOW_POINT, AGED_LINE, AGED_POINT, ageFactor, newestInWindow, latestBeforeWindow, eventsInWindow,
 } from './time-window';
 
 const TODAY = '2026-12-20';
@@ -226,5 +226,31 @@ describe('age inside the window (F4b)', () => {
     // Only later items (a window moved back in time): nothing to offer.
     expect(latestBeforeWindow(['2026-12-25'], { start: '2026-12-01', end: '2026-12-07' })).toBeNull();
     expect(latestBeforeWindow([], week)).toBeNull();
+  });
+});
+
+describe('eventsInWindow (plan F5)', () => {
+  const ev = (id: string, resolvedDate: string) => ({ id, resolvedDate });
+  const events = [
+    ev('a', '2026-12-14'), ev('b', '2026-12-15'), ev('c', '2026-12-20'),
+    ev('d', '2026-12-15'), ev('e', '2026-12-21'), ev('f', ''),
+  ];
+  const week = { start: '2026-12-15', end: '2026-12-20' };
+
+  it('lists the whole window, newest day first, each day in its own order', () => {
+    const r = eventsInWindow(events, week);
+    expect(r.days.map(d => [d.day, d.events.map(e => e.id)])).toEqual([
+      ['2026-12-20', ['c']],
+      ['2026-12-15', ['b', 'd']],
+    ]);
+    expect(r.total).toBe(3);
+    expect(r.shown).toBe(3);
+  });
+
+  it('stops at max and still counts the rest', () => {
+    const r = eventsInWindow(events, week, 2);
+    expect(r.days.flatMap(d => d.events.map(e => e.id))).toEqual(['c', 'b']);
+    expect(r.total).toBe(3);
+    expect(r.shown).toBe(2);
   });
 });

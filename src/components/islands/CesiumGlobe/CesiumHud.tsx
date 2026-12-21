@@ -97,6 +97,9 @@ function distanceBetween(a: Cartesian3, b: Cartesian3): number {
   return Math.sqrt(dx * dx + dy * dy + dz * dz);
 }
 
+/** How often the HUD readout is recomputed (4 Hz). */
+const HUD_INTERVAL_MS = 250;
+
 /** Format distance for scale bar */
 function formatDistance(meters: number): string {
   if (meters >= 1000000) return `${(meters / 1000000).toFixed(0)}K km`;
@@ -134,8 +137,18 @@ export default function CesiumHud({ viewer, visible, visualMode, simTimeRef, cur
       return;
     }
 
-    const update = () => {
+    // The readout changes slower than the frame rate: recompute at
+    // HUD_INTERVAL_MS and re-render only when a shown value changed
+    // (audit F5: it used to set React state on every frame).
+    let last = -Infinity;
+    let lastKey = '';
+    const update = (now: number) => {
       if (viewer.isDestroyed()) return;
+      if (now - last < HUD_INTERVAL_MS) {
+        rafRef.current = requestAnimationFrame(update);
+        return;
+      }
+      last = now;
 
       const camera = viewer.camera;
       const carto = camera.positionCartographic;
@@ -149,7 +162,7 @@ export default function CesiumHud({ viewer, visible, visualMode, simTimeRef, cur
       const niirs = computeNIIRS(gsd);
 
       // REC timestamp
-      const recTime = simDate.toISOString().replace('T', ' ').substring(0, 23) + 'Z';
+      const recTime = simDate.toISOString().replace('T', ' ').substring(0, 19) + 'Z';
 
       // Scale bar calculation — compute ground distance for ~150px on screen
       const canvas = viewer.scene.canvas;
@@ -181,7 +194,7 @@ export default function CesiumHud({ viewer, visible, visualMode, simTimeRef, cur
         // Globe pick may fail at extreme angles
       }
 
-      setHudData({
+      const next = {
         mgrs: toMGRS(lat, lon),
         latDms: toDMS(lat, true),
         lonDms: toDMS(lon, false),
@@ -192,7 +205,12 @@ export default function CesiumHud({ viewer, visible, visualMode, simTimeRef, cur
         recTime,
         scaleDistance,
         scaleWidth,
-      });
+      };
+      const key = JSON.stringify(next);
+      if (key !== lastKey) {
+        lastKey = key;
+        setHudData(next);
+      }
 
       rafRef.current = requestAnimationFrame(update);
     };

@@ -33,8 +33,20 @@
 .globe-slot--top-left     { grid-area: top-left;     display: flex; gap: 8px; align-items: center; }
 .globe-slot--top-center   { grid-area: top-center;   justify-self: center; text-align: center; pointer-events: none; }
 .globe-slot--top-right    { grid-area: top-right;    justify-self: end; }
-.globe-slot--left         { grid-area: left;         align-self: start; }
-.globe-slot--right        { grid-area: right;        align-self: start; justify-self: end; display: flex; flex-direction: column; gap: 8px; }
+.globe-slot--left         { grid-area: left;         align-self: stretch; }
+.globe-slot--right        { grid-area: right;        align-self: stretch; justify-self: end; display: flex; flex-direction: column; gap: 8px; }
+/* The side slots fill their row, which ends above the time bar, so a long
+   layer list or events panel scrolls instead of covering the bar (audit F5).
+   The empty part of the column lets clicks through to the globe. */
+.globe-slot--left,
+.globe-slot--right { pointer-events: none; }
+.globe-slot--right > * { pointer-events: auto; flex-shrink: 0; }
+.globe-slot--right > .globe-events-panel { flex-shrink: 1; min-height: 0; }
+.globe-slot--right > .globe-dossier { flex-shrink: 1; min-height: 0; overflow-y: auto; }
+.globe-slot--left > .globe-toolbar { height: 100%; }
+.globe-slot--left .globe-toolbar-icons,
+.globe-slot--left .globe-toolbar-flyout { pointer-events: auto; }
+.globe-slot--left .globe-toolbar-flyout { max-height: 100%; }
 .globe-slot--bottom-left  { grid-area: bottom-left;  align-self: end; }
 .globe-slot--bottom       { grid-area: bottom;       justify-self: center; align-self: end; width: 90%; max-width: 900px; }
 .globe-slot--bottom-right { grid-area: bottom-right; align-self: end; justify-self: end; }
@@ -243,6 +255,22 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.mobile-sheet-event-day {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-sheet-day-title {
+  margin: 6px 2px 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(232, 233, 237, 0.65);
 }
 
 /* ── Event cards ── */

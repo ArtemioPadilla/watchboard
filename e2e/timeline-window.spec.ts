@@ -118,6 +118,38 @@ test.describe('Timeline window (desktop)', () => {
     await expect.poll(() => rings.count()).toBeGreaterThan(0);
   });
 
+  test('the events panel lists the whole window and works from the keyboard', async ({ page }) => {
+    await page.goto('./iran-conflict/');
+    const bar = await mapBar(page);
+    await bar.locator('[data-preset="30d"]').click();
+    const map = page.locator('.map-container:visible').first();
+    const toggle = map.getByTestId('map-events-toggle');
+    const count = Number((await toggle.locator('.map-events-toggle-badge').textContent()) ?? '0');
+    expect(count).toBeGreaterThan(0);
+
+    await toggle.click();
+    const panel = map.getByTestId('events-panel');
+    await expect(panel).toBeVisible();
+    // Focus moves to the panel's heading; the list holds the window, not one day.
+    await expect(panel.getByRole('heading', { level: 2 })).toBeFocused();
+    const cards = panel.locator('.map-event-toggle');
+    await expect(cards).toHaveCount(Math.min(count, 100));
+    if (count > 1) expect(await panel.locator('.map-events-day').count()).toBeGreaterThan(0);
+
+    // A card opens from the keyboard.
+    const first = cards.first();
+    await first.focus();
+    await expect(first).toHaveAttribute('aria-expanded', 'false');
+    await page.keyboard.press('Enter');
+    await expect(first).toHaveAttribute('aria-expanded', 'true');
+    await expect(panel.locator('.map-event-detail')).toHaveCount(1);
+
+    // Escape closes the panel and puts focus back on its toggle.
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+    await expect(map.getByTestId('map-events-toggle')).toBeFocused();
+  });
+
   test('the globe uses the same window and offers no "day only" toggle', async ({ page }) => {
     await page.goto('./iran-conflict/globe/');
     await expect(page.locator('.globe-toolbar')).toBeVisible({ timeout: 45_000 });

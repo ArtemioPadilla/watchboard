@@ -55,6 +55,9 @@ const PAGES: PageSpec[] = [
   { id: 'tracker-mobile', path: './iran-conflict/', mobile: true },
   { id: 'globe', path: './iran-conflict/globe/' },
   { id: 'globe-mobile', path: './iran-conflict/globe/', mobile: true },
+  // A neutral map profile (plan F2/F5): no weapons, no military HUD.
+  { id: 'tracker-neutral', path: './mrna-revolution/' },
+  { id: 'globe-neutral', path: './mrna-revolution/globe/' },
   { id: 'event', path: firstEventPath },
   { id: 'vote', path: './vote/' },
   { id: 'metrics', path: './metrics/', ready: 'main button' },

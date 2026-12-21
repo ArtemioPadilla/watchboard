@@ -19,7 +19,7 @@ import { useWindowPlayback } from './shared/useWindowPlayback';
 import LeafletMap from './LeafletMap';
 import type { ViewBounds } from './LeafletMap';
 import UnifiedTimelineBar from './UnifiedTimelineBar';
-import MapEventsPanel from './MapEventsPanel';
+import EventsPanel from './shared/EventsPanel';
 import MapLayerToggles from './MapLayerToggles';
 import { useMapOverlays } from './useMapOverlays';
 import type { LayerState } from './useMapOverlays';
@@ -297,6 +297,21 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     setPlaybackSpeed(speed);
   }, []);
 
+  // The timeline bar sits over the map's bottom edge and its height changes
+  // (the stale-map line, the hour row, wrapping on narrow screens): the
+  // panels above it read it as --map-bar-h instead of a guessed offset, so
+  // a long events list no longer runs under the bar (plan F5).
+  useEffect(() => {
+    const root = rootRef.current;
+    const bar = root?.querySelector<HTMLElement>('.utl-bar');
+    if (!root || !bar || typeof ResizeObserver === 'undefined') return;
+    const set = () => root.style.setProperty('--map-bar-h', `${Math.round(bar.offsetHeight)}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(bar);
+    return () => ro.disconnect();
+  }, []);
+
   const toggleEventsPanel = useCallback(() => {
     setEventsOpen(prev => !prev);
   }, []);
@@ -361,6 +376,23 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     const at = selectionAnchor(selectionRef.current, points, lines);
     if (at) setFocus({ ...at, key: Date.now() });
   }, [points, lines]);
+  // An event card opened in the panel selects the event's own map point,
+  // when it has one (plan F5, as on the globe).
+  const locatableIds = useMemo(() => {
+    const ids = new Set(points.map(p => p.id));
+    return new Set(events.filter(e => ids.has(e.id)).map(e => e.id));
+  }, [points, events]);
+  const locateEvent = useCallback((eventId: string) => {
+    const pt = points.find(p => p.id === eventId);
+    if (!pt) return;
+    if (pt.date > windowRef.current.win.end && pt.date <= dateRange.max) {
+      setIsPlaying(false);
+      setTimeTouched(true);
+      setTimeWindow(prev => windowEndingOn(prev, pt.date, dateRange));
+    }
+    setSelection({ kind: 'point', id: pt.id });
+    setFocus({ lat: pt.lat, lon: pt.lon, key: Date.now() });
+  }, [points, dateRange]);
   // "Show on timeline": the window ends on the selection's day, same length.
   const showOnTimeline = useCallback((date: string) => {
     if (date < dateRange.min || date > dateRange.max) return;
@@ -522,11 +554,14 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
         )}
 
         {/* Events panel (right side) */}
-        <MapEventsPanel
+        <EventsPanel
+          variant="map"
           events={events}
-          currentDate={currentDate}
+          window={timeWindow}
           isOpen={eventsOpen}
           onToggle={toggleEventsPanel}
+          locatableIds={locatableIds}
+          onLocate={locateEvent}
         />
 
         {selectedRadioFeature && (

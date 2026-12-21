@@ -8,8 +8,9 @@
  * instead. Now every label is registered in globe-labels.ts and the same
  * rule as the 2D map (map-declutter.ts placeLabels, Mapbox's
  * symbol-sort-key) decides which show: projected to the screen, highest
- * priority first, one that would overlap a placed label is left out, and so
- * is one behind the globe, off the canvas or past its layer's distance.
+ * priority first, one that would overlap a placed label or cover another
+ * point's marker is left out (audit F5), and so is one behind the globe,
+ * off the canvas or past its layer's distance.
  *
  * Runs after a render in which the camera moved, at most every
  * PLACE_INTERVAL_MS, plus once when the camera settles, so a drag costs a
@@ -26,8 +27,8 @@ import {
   SceneTransforms,
   type Viewer as CesiumViewer,
 } from 'cesium';
-import { estimateLabelWidth, placeLabels, type LabelCandidate } from '../../../lib/map-declutter';
-import { renderedLabelPx } from '../../../lib/globe-label-size';
+import { estimateLabelWidth, markerBox, placeLabels, type LabelCandidate, type Obstacle } from '../../../lib/map-declutter';
+import { nearFarScale, renderedLabelPx } from '../../../lib/globe-label-size';
 import { globeLabels, onGlobeLabelsChange } from './globe-labels';
 
 const PLACE_INTERVAL_MS = 120;
@@ -67,19 +68,27 @@ export function useLabelDeclutter(
         const occluder = new EllipsoidalOccluder(Ellipsoid.WGS84, eye);
         const time = viewer.clock.currentTime ?? JulianDate.now();
         const cands: LabelCandidate[] = [];
+        const obstacles: Obstacle[] = [];
         for (const [entity, spec, layer] of all) {
           if (!entity.isShowing) continue;
           const pos: Cartesian3 | undefined = entity.position?.getValue(time);
           if (!pos || !occluder.isPointVisible(pos)) continue;
-          const px = spec.scaling ? renderedLabelPx(spec.scaling, Cartesian3.distance(eye, pos)) : spec.px;
-          if (!px) continue;
+          const dist = Cartesian3.distance(eye, pos);
           const win = SceneTransforms.worldToWindowCoordinates(scene, pos, scratch);
           if (!win || win.x < 0 || win.y < 0 || win.x > w || win.y > h) continue;
+          const id = `${layer}:${spec.id}`;
+          // Its marker: no other label may cover it, named or not.
+          if (spec.marker) {
+            const k = spec.marker.scale ? nearFarScale(...spec.marker.scale, dist) : 1;
+            obstacles.push(markerBox(win.x, win.y, spec.marker.r * k, id));
+          }
+          const px = spec.scaling ? renderedLabelPx(spec.scaling, dist) : spec.px;
+          if (!px) continue;
           const lines = spec.text.split('\n');
           const boxW = Math.max(...lines.map(l => estimateLabelWidth(l, px)));
           const boxH = Math.ceil(lines.length * px * LINE_HEIGHT) + 4;
           cands.push({
-            id: `${layer}:${spec.id}`,
+            id,
             x: win.x,
             y: win.y,
             w: boxW,
@@ -88,7 +97,7 @@ export function useLabelDeclutter(
             offset: spec.centred ? -boxH / 2 : (spec.offset ?? 8),
           });
         }
-        shown = placeLabels(cands, { pad: LABEL_PAD_PX });
+        shown = placeLabels(cands, { pad: LABEL_PAD_PX, obstacles });
       }
       let changed = false;
       const now = JulianDate.now();

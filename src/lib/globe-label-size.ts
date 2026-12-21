@@ -67,3 +67,14 @@ export function renderedLabelPx(s: LabelScaling, d: number): number {
   const t = Math.min(1, Math.max(0, (d - s.near) / (s.far - s.near)));
   return s.fontPx * (s.nearScale + (s.farScale - s.nearScale) * t);
 }
+
+/**
+ * The factor a Cesium `NearFarScalar` gives at camera distance `d`, as the
+ * billboard shader computes it (`czm_nearFarScalar`: squared distances, the
+ * ratio clamped and raised to 0.2). Used to size a marker on screen for the
+ * label placement (audit F5).
+ */
+export function nearFarScale(near: number, nearScale: number, far: number, farScale: number, d: number): number {
+  const t = Math.min(1, Math.max(0, (d * d - near * near) / (far * far - near * near)));
+  return nearScale + (farScale - nearScale) * t ** 0.2;
+}

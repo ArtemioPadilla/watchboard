@@ -25,6 +25,12 @@ export interface GlobeLabelSpec {
   offset?: number;
   /** Centred on the anchor (overlay names) instead of above it. */
   centred?: boolean;
+  /**
+   * The marker drawn at the anchor, which no other label may cover (audit
+   * F5): its radius in px at scale 1 and its billboard's `scaleByDistance`
+   * as [near, nearScale, far, farScale].
+   */
+  marker?: { r: number; scale?: readonly [number, number, number, number] };
 }
 
 /**

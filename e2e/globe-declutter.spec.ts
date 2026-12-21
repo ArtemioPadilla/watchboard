@@ -67,6 +67,12 @@ test.describe('Tracker globe chrome (desktop)', () => {
     }
     // The toolbar no longer sits in a collapsible panel with an unlabelled arrow.
     await expect(page.getByRole('button', { name: /Collapse Controls panel/ })).toHaveCount(0);
+    // No military HUD and no sensor looks on a neutral tracker, and the
+    // toolbar does not promise one (plan F5).
+    const toolbar = page.locator('.globe-toolbar-icons');
+    await expect(toolbar.getByRole('button', { name: 'Camera', exact: true })).toHaveAttribute('aria-expanded', 'false');
+    await expect(toolbar.getByRole('button', { name: /HUD/ })).toHaveCount(0);
+    await expect(toolbar.getByRole('button', { name: /Visual/i })).toHaveCount(0);
   });
 });
 

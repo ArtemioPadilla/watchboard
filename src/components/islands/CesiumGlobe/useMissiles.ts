@@ -145,6 +145,11 @@ export function useMissiles(
   categories?: readonly MapCategoryDef[],
   /** Map profile (map-profile.ts): only the conflict profile flies projectiles. */
   features: ProfileFeatures = profileFeatures('neutral'),
+  /**
+   * The page must not move on its own (src/lib/motion.ts): every arc is
+   * drawn whole at once and no projectile flies.
+   */
+  still = false,
 ): void {
   const animationsRef = useRef<MissileAnimation[]>([]);
   const staticEntitiesRef = useRef<Entity[]>([]);
@@ -159,14 +164,14 @@ export function useMissiles(
 
   // Restart the tick loop when unpausing (in case it stopped)
   useEffect(() => {
-    if (isPlaying && rafRef.current === 0 && animationsRef.current.some(a => !a.completed)) {
+    if (!still && isPlaying && rafRef.current === 0 && animationsRef.current.some(a => !a.completed)) {
       const viewer_ = viewer;
       if (!viewer_ || viewer_.isDestroyed()) return;
       lastTickRef.current = Date.now();
       const tick = makeTick(viewer_, animationsRef, rafRef, isPlayingRef, lastTickRef);
       rafRef.current = requestAnimationFrame(tick);
     }
-  }, [isPlaying, viewer]);
+  }, [isPlaying, viewer, still]);
 
   useEffect(() => {
     if (!viewer || viewer.isDestroyed()) return;
@@ -382,10 +387,17 @@ export function useMissiles(
       }
     }
 
-    // Start the animation tick loop
-    lastTickRef.current = Date.now();
-    const tick = makeTick(viewer, animationsRef, rafRef, isPlayingRef, lastTickRef);
-    rafRef.current = requestAnimationFrame(tick);
+    if (still) {
+      // Reduced motion: the end state of every animation, with no flight.
+      for (const anim of animationsRef.current) finishAnimation(viewer, anim);
+      rafRef.current = 0;
+      viewer.scene.requestRender();
+    } else {
+      // Start the animation tick loop
+      lastTickRef.current = Date.now();
+      const tick = makeTick(viewer, animationsRef, rafRef, isPlayingRef, lastTickRef);
+      rafRef.current = requestAnimationFrame(tick);
+    }
 
     return () => {
       cancelAnimationFrame(rafRef.current);
@@ -398,7 +410,20 @@ export function useMissiles(
     };
     // isPlaying deliberately excluded — handled via ref to avoid entity teardown
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [viewer, currentDate, lines, categories, features]);
+  }, [viewer, currentDate, lines, categories, features, still]);
+}
+
+/** Put an animation in its end state: the whole trail, no projectile. */
+function finishAnimation(viewer: CesiumViewer, anim: MissileAnimation): void {
+  if (anim.projectileEntity) {
+    try { viewer.entities.remove(anim.projectileEntity); } catch { /* ok */ }
+    anim.projectileEntity = null;
+  }
+  if (anim.trailEntity?.polyline) {
+    anim.trailEntity.polyline.positions = anim.arcPositions as any;
+  }
+  anim.started = true;
+  anim.completed = true;
 }
 
 /**
@@ -456,14 +481,7 @@ function makeTick(
       const myDelay = anim.launchFraction * dur;
       const elapsed = now - anim.wallStartMs - myDelay;
       if (elapsed >= dur) {
-        if (anim.projectileEntity) {
-          try { viewer.entities.remove(anim.projectileEntity); } catch { /* ok */ }
-          anim.projectileEntity = null;
-        }
-        if (anim.trailEntity?.polyline) {
-          anim.trailEntity.polyline.positions = anim.arcPositions as any;
-        }
-        anim.completed = true;
+        finishAnimation(viewer, anim);
       } else {
         anyActive = true;
       }

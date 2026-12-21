@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   boundsOf, clusterByPixels, contains, estimateLabelWidth, frameForPoints, FRAME_MAX_OUTSIDE,
-  labelBox, labelPriority, placeLabels, worldPx, type LabelCandidate,
+  labelBox, labelPriority, markerBox, placeLabels, worldPx, type LabelCandidate,
 } from './map-declutter';
 
 describe('worldPx', () => {
@@ -49,6 +49,18 @@ describe('labels', () => {
   it('always places a pinned label, even over a higher one', () => {
     const out = placeLabels([cand('top', 0, 0, 9), cand('sel', 5, 0, 1)], { always: new Set(['sel']) });
     expect([...out]).toEqual(['sel']);
+  });
+
+  it('never covers another marker, only its own', () => {
+    // Label of 'a' spans x -30..30, y -24..-8 above its anchor at (0, 0).
+    const own = markerBox(0, 0, 6, 'a');
+    const under = markerBox(10, -15, 6, 'b');
+    expect(placeLabels([cand('a', 0, 0, 1)], { obstacles: [own] }).size).toBe(1);
+    expect(placeLabels([cand('a', 0, 0, 1)], { obstacles: [own, under] }).size).toBe(0);
+    // A marker just clear of the box does not count.
+    expect(placeLabels([cand('a', 0, 0, 1)], { obstacles: [markerBox(40, -15, 6, 'c')] }).size).toBe(1);
+    // The selection is named over anything.
+    expect(placeLabels([cand('a', 0, 0, 1)], { obstacles: [under], always: new Set(['a']) }).size).toBe(1);
   });
 
   it('puts the label above its anchor', () => {

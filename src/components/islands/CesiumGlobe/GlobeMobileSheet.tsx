@@ -11,12 +11,15 @@
 import ShareViewButton from '../shared/ShareViewButton';
 import SourceStatusSummary from '../shared/SourceStatusChip';
 import { useState, useRef, useCallback, useEffect, useMemo, useId, type MutableRefObject, type ReactNode } from 'react';
-import { t, type TranslationKey } from '../../../i18n/translations';
+import { t, tf, type TranslationKey } from '../../../i18n/translations';
 import { groupLayers, layerOrigin, type LayerOrigin } from '../../../lib/layer-groups';
-import { groupByFamily } from '../../../lib/map-style';
+import { eventGroupColor, groupByFamily } from '../../../lib/map-style';
+import { eventTypeGroupId } from '../../../lib/ontology/event-types';
+import { formatDate } from '../../../lib/timeline-bar-utils';
 import { LayerDate, LayerGroupHeading, LayerInfoButton, LayerInfoNote, useLayerInfo } from '../shared/LayerInfo';
 import { useLocale } from '../../../i18n/useLocale';
 import type { FlatEvent } from '../../../lib/timeline-utils';
+import { eventsInWindow, type TimeWindow } from '../../../lib/time-window';
 import type { MissionTrajectory } from '../../../lib/schemas';
 import type { VisualMode } from './cesium-shaders';
 import type { TelemetryState } from './mission-helpers';
@@ -30,8 +33,8 @@ type SheetState = 'peek' | 'half' | 'full';
 type TabId = 'timeline' | 'mission' | 'intel' | 'filters' | 'detail';
 
 interface Props {
-  /* Timeline: the bar itself comes in `timelineBar`; the Intel tab lists the window's last day. */
-  currentDate: string;
+  /* Timeline: the bar itself comes in `timelineBar`; the Intel tab lists the window's events (plan F5). */
+  timeWindow: TimeWindow;
   events: FlatEvent[];
 
   /* Mission props (optional) */
@@ -105,13 +108,6 @@ const VISUAL_MODES: { id: VisualMode; label: string }[] = [
 
 /* ── Event type colors ────────────────────────────── */
 
-const TYPE_COLORS: Record<string, string> = {
-  military: '#e74c3c',
-  diplomatic: '#3498db',
-  humanitarian: '#f39c12',
-  economic: '#2ecc71',
-};
-
 /* ── Tab icons (SVG inline) ───────────────────────── */
 
 function TabIcon({ tab }: { tab: TabId }) {
@@ -159,7 +155,7 @@ function TabIcon({ tab }: { tab: TabId }) {
 
 export default function GlobeMobileSheet(props: Props) {
   const {
-    events, currentDate, activeEventId,
+    events, timeWindow, activeEventId,
     activeFilters, onToggleFilter, pointCounts, categories,
     visualMode, onVisualMode,
     layers, onToggleLayer, onShareView, shareTrigger, sources, scopedLayerIds, offeredLayers, sensorLooks = true, extraLayers = [], onToggleExtraLayer,
@@ -284,10 +280,7 @@ export default function GlobeMobileSheet(props: Props) {
 
   /* ── Date events for intel tab ──────────────────── */
 
-  const dateEvents = useMemo(
-    () => events.filter(ev => ev.resolvedDate === currentDate),
-    [events, currentDate],
-  );
+  const windowEvents = useMemo(() => eventsInWindow(events, timeWindow), [events, timeWindow]);
 
   /* ── Render tab content ─────────────────────────── */
 
@@ -317,15 +310,25 @@ export default function GlobeMobileSheet(props: Props) {
     <div className="mobile-sheet-intel">
       <div className="mobile-sheet-section-title">
         {t('globe.intelFeed', locale)}
-        <span className="mobile-sheet-badge">{dateEvents.length}</span>
+        <span className="mobile-sheet-badge">{windowEvents.total}</span>
       </div>
-      {dateEvents.length === 0 ? (
+      {windowEvents.total === 0 ? (
         <div className="mobile-sheet-empty">{t('globe.noEvents', locale)}</div>
       ) : (
         <div className="mobile-sheet-event-list">
-          {dateEvents.map(ev => (
-            <MobileEventCard key={ev.id} event={ev} isActive={activeEventId === ev.id} />
+          {windowEvents.days.map(day => (
+            <div key={day.day} className="mobile-sheet-event-day">
+              {windowEvents.days.length > 1 && (
+                <h3 className="mobile-sheet-day-title">{formatDate(day.day, locale)}</h3>
+              )}
+              {day.events.map(ev => (
+                <MobileEventCard key={ev.id} event={ev} isActive={activeEventId === ev.id} />
+              ))}
+            </div>
           ))}
+          {windowEvents.total > windowEvents.shown && (
+            <div className="mobile-sheet-empty">{tf('globe.eventsShown', locale, { n: windowEvents.shown, total: windowEvents.total })}</div>
+          )}
         </div>
       )}
     </div>
@@ -510,8 +513,8 @@ export default function GlobeMobileSheet(props: Props) {
           >
             <TabIcon tab={tab} />
             <span className="mobile-sheet-tab-label">{tabLabels[tab]}</span>
-            {tab === 'intel' && dateEvents.length > 0 && (
-              <span className="mobile-sheet-tab-badge">{dateEvents.length}</span>
+            {tab === 'intel' && windowEvents.total > 0 && (
+              <span className="mobile-sheet-tab-badge">{windowEvents.total}</span>
             )}
           </button>
         ))}
@@ -626,7 +629,9 @@ function MobileEventCard({ event, isActive }: { event: FlatEvent; isActive: bool
   return (
     <div className={`mobile-event-card${isActive ? ' active' : ''}`}>
       <button
+        type="button"
         className="mobile-event-card-header"
+        aria-expanded={expanded}
         onClick={() => setExpanded(prev => !prev)}
       >
         {thumb && !imgFailed ? (
@@ -644,11 +649,11 @@ function MobileEventCard({ event, isActive }: { event: FlatEvent; isActive: bool
         ) : (
           <span
             className="mobile-event-type-dot"
-            style={{ background: TYPE_COLORS[event.type] || '#888' }}
+            style={{ background: eventGroupColor(eventTypeGroupId(event.type)) }}
           />
         )}
         <span className="mobile-event-title">{event.title}</span>
-        <span className="mobile-event-expand">{expanded ? '\u2212' : '+'}</span>
+        <span className="mobile-event-expand" aria-hidden="true">{expanded ? '\u2212' : '+'}</span>
       </button>
       {expanded && (
         <div className="mobile-event-detail">

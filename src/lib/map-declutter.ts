@@ -113,14 +113,30 @@ function overlaps(a: Box, b: Box, pad: number): boolean {
   return a.x0 - pad < b.x1 && b.x0 - pad < a.x1 && a.y0 - pad < b.y1 && b.y0 - pad < a.y1;
 }
 
+/** A drawn marker a label must not cover; `id` is the point it draws. */
+export interface Obstacle extends Box {
+  id?: string;
+}
+
+/** The square a marker of radius `r` covers around (x, y). */
+export function markerBox(x: number, y: number, r: number, id?: string): Obstacle {
+  return { x0: x - r, y0: y - r, x1: x + r, y1: y + r, ...(id !== undefined ? { id } : {}) };
+}
+
 /**
  * The labels to show: highest priority first, each placed only if its box
- * clears every box already placed by `pad` pixels. Ties keep input order.
- * `always` ids (the selection) are placed first whatever their priority.
+ * clears every box already placed by `pad` pixels and covers no marker in
+ * `obstacles` but its own (audit F5: a name drawn over another point hid
+ * it). Ties keep input order. `always` ids (the selection) are placed first
+ * whatever their priority, and over anything.
  */
-export function placeLabels(cands: readonly LabelCandidate[], opts: { pad?: number; always?: ReadonlySet<string> } = {}): Set<string> {
+export function placeLabels(
+  cands: readonly LabelCandidate[],
+  opts: { pad?: number; always?: ReadonlySet<string>; obstacles?: readonly Obstacle[] } = {},
+): Set<string> {
   const pad = opts.pad ?? 3;
   const always = opts.always ?? new Set<string>();
+  const obstacles = opts.obstacles ?? [];
   const order = cands
     .map((c, i) => ({ c, i }))
     .sort((a, b) => Number(always.has(b.c.id)) - Number(always.has(a.c.id)) || b.c.priority - a.c.priority || a.i - b.i);
@@ -128,7 +144,10 @@ export function placeLabels(cands: readonly LabelCandidate[], opts: { pad?: numb
   const out = new Set<string>();
   for (const { c } of order) {
     const box = labelBox(c);
-    if (!always.has(c.id) && placed.some(p => overlaps(box, p, pad))) continue;
+    if (!always.has(c.id)) {
+      if (placed.some(p => overlaps(box, p, pad))) continue;
+      if (obstacles.some(o => o.id !== c.id && overlaps(box, o, 0))) continue;
+    }
     placed.push(box);
     out.add(c.id);
   }
