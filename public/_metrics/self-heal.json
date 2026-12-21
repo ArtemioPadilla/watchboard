@@ -1,11 +1,20 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T00:19:29.052Z",
-  "actions": [],
+  "updatedAt": "2026-12-21T00:50:21.352Z",
+  "actions": [
+    {
+      "at": "2026-12-21T00:50:21.352Z",
+      "kind": "repair",
+      "workflow": "hourly-scan.yml",
+      "key": "sig:82643f4c88",
+      "signature": "hourly-scan.yml|scan|AI triage|Claude result reported subtype success with is_error:true (run did not complete successfully)",
+      "reason": "3 failed runs in a row at \"AI triage\": Claude result reported subtype success with is_error:true (run did not complete successfully)"
+    }
+  ],
   "problems": {
     "out:heavy-queue": {
       "since": "2026-12-20T00:51:42.334Z",
-      "detail": "heavy-queue: 7 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 29.6 h ago)"
+      "detail": "heavy-queue: 8 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 30.1 h ago)"
     },
     "wf:translate-data.yml": {
       "since": "2026-12-20T22:11:38.650Z",
@@ -13,7 +22,7 @@
     },
     "wf:hourly-scan.yml": {
       "since": "2026-12-21T00:19:29.052Z",
-      "detail": "heavy scan (hourly-scan.yml) failing: 2 failed runs in a row at \"AI triage\": Claude result reported subtype success with is_error:true (run did not complete successfully)"
+      "detail": "heavy scan (hourly-scan.yml) failing: 3 failed runs in a row at \"AI triage\": Claude result reported subtype success with is_error:true (run did not complete successfully)"
     }
   },
   "resolved": [
@@ -78,6 +87,16 @@
     "50699737636": {
       "runId": 50699737636,
       "at": "2026-12-21T00:19:08Z",
+      "job": "scan",
+      "step": "AI triage",
+      "error": "Claude result reported subtype success with is_error:true (run did not complete successfully)",
+      "signature": "hourly-scan.yml|scan|AI triage|Claude result reported subtype success with is_error:true (run did not complete successfully)",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "50703200174": {
+      "runId": 50703200174,
+      "at": "2026-12-21T00:50:02Z",
       "job": "scan",
       "step": "AI triage",
       "error": "Claude result reported subtype success with is_error:true (run did not complete successfully)",
