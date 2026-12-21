@@ -2,22 +2,64 @@
   {
     "id": "nyt-us-blames-russian-spies-baric-dec19",
     "year": "Dec 19, 2026",
-    "title": "NYT: se dice que EE. UU. culpa a espías rusos de las explosiones en la fábrica de defensa de Baric",
+    "title": "NYT: la inteligencia de EE. UU. cree que la agencia de espionaje militar de Rusia estuvo detrás de la explosión en la fábrica de explosivos de Baric",
     "type": "political",
     "active": true,
-    "detail": "The New York Times informó el 19 de dic que se dice que Estados Unidos culpa a espías rusos de las mortales explosiones en la fábrica de defensa serbia de Baric. La atribución proviene del reporte del Times; no fue posible abrir el artículo completo para esta actualización, por lo que aún no se registran las pruebas ofrecidas, los funcionarios involucrados ni ninguna respuesta serbia o rusa. Los fiscales serbios no han descartado el sabotaje.",
+    "detail": "The New York Times informó el sábado 19 de dic. que la inteligencia de EE. UU. cree que la agencia de espionaje militar de Rusia fue responsable de la mortal explosión en la fábrica de explosivos de Serbia. France 24 retransmitió el reporte mientras Belgrado buscaba ayuda internacional para una investigación. La atribución es una evaluación de inteligencia según la prensa; aquí no se registra confirmación oficial ni respuesta rusa. Los fiscales serbios no han descartado el sabotaje.",
     "sources": [
       {
         "name": "The New York Times",
         "tier": 2,
         "url": "https://www.nytimes.com/2026/12/19/world/europe/serbia-factory-explosion-russia-spies-us.html",
         "pole": "western"
+      },
+      {
+        "name": "France 24",
+        "tier": 2,
+        "url": "https://www.france24.com/en/us-believes-russia-was-behind-serbia-explosives-factory-blast-nyt",
+        "pole": "western"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Single tier-2 outlet reporting an unnamed-source US attribution; the article text could not be retrieved and no official confirmation or second outlet yet.",
-    "lastUpdated": "2026-12-19T18:37:45Z",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Attribution rests on US intelligence assessments reported by the NYT and relayed by France 24; no official on-record confirmation.",
+    "lastUpdated": "2026-12-20T10:24:16Z",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.france24.com/en/us-believes-russia-was-behind-serbia-explosives-factory-blast-nyt",
+        "thumbnail": "https://s.france24.com/media/display/6f3dc644-fc5d-11f1-bd0f-216aed18483f/w:1280/p:16x9/capture-c3011a75.jpg",
+        "caption": "US believes Russia was behind Serbia explosives factory blast",
+        "source": "france24.com",
+        "width": 1280,
+        "height": 720,
+        "format": "jpeg"
+      }
+    ]
+  },
+  {
+    "id": "serbia-asks-international-help-blast-probe-dec19",
+    "year": "Dec 19, 2026",
+    "title": "Serbia pide ayuda internacional para investigar las explosiones en la fábrica de explosivos",
+    "type": "political",
+    "active": true,
+    "detail": "Serbia pidió ayuda internacional para investigar las explosiones en su fábrica de explosivos, informó AP el 19 de dic. de 2026. France 24 repitió la solicitud el 20 de dic., en su reporte sobre la evaluación de inteligencia de EE. UU. que culpa a la agencia de espionaje militar de Rusia. Las autoridades serbias habían entregado antes el caso a fiscales de crimen organizado y no han descartado el sabotaje.",
+    "sources": [
+      {
+        "name": "France 24",
+        "tier": 2,
+        "url": "https://www.france24.com/en/us-believes-russia-was-behind-serbia-explosives-factory-blast-nyt",
+        "pole": "western"
+      },
+      {
+        "name": "Google News (AP report)",
+        "tier": 4,
+        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPdGgxVjJWOVBISEdPNVhJeDFVcE1XRVVMMkgzb1JfX19iamFQajhHS1hhTmVnTVZLbUljUFdoMWNBME5YS1hwV0QwUnNLaVBjWnR2cXFaZUZSa1dvbE92RUpyM1Y3Q05wUW5jQjFBbS0tX3F1LWsxaFd5TDFFSEJNVTdxSEZ4bkdwMnVaQTFFVTY4dGwyT2xQNTVPdWZxNEN3am1kQzVCVERyVWZjbkR3Zjd1bF8zdzVG?oc=5",
+        "pole": "international"
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Request reported by France 24 (tier 2, read); the AP original was seen only as an aggregator listing, so which bodies were asked is not recorded.",
+    "lastUpdated": "2026-12-20T14:30:00Z",
     "media": []
   }
 ]

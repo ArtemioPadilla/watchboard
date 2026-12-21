@@ -2,15 +2,16 @@
   {
     "id": "oil-production",
     "label": "Producción diaria de petróleo (real)",
-    "value": "~9.22M bbl/day (Nov avg)",
+    "value": "9.30M bbl/day (Nov, told to OPEC)",
     "color": "amber",
-    "source": "Bloomberg survey via Energy Connects, Dec 2026",
-    "contested": false,
-    "delta": "Bloomberg survey: Saudi output fell 650,000 bbl/day in November; OPEC's own Oct figure was 10.56M. Houthi attacks continue to target the East-West pipeline route.",
+    "source": "BNN Bloomberg, Dec 14, 2026 (Saudi direct communication to OPEC)",
+    "contested": true,
+    "contestNote": "Las fuentes secundarias de la OPEP sitúan la producción de noviembre en 9.502 millones de barriles diarios; la encuesta de Bloomberg estimó unos 9.22 millones.",
+    "delta": "Saudi Arabia told OPEC it pumped 9.30M bbl/day in November, down from 10.56M in October.",
     "trend": "down",
-    "lastUpdated": "2026-12-13",
+    "lastUpdated": "2026-12-20",
     "deltaDetail": {
-      "value": -650,
+      "value": -1260,
       "direction": "down",
       "period": "since Oct (thousand bbl/day)"
     }
@@ -18,13 +19,13 @@
   {
     "id": "gdp-2025",
     "label": "PIB (est. nominal 2026)",
-    "value": "$1.31 trillion",
+    "value": "$1.34 trillion",
     "color": "green",
-    "source": "Saudi Vision 2030 Annual Report / Arabian Business, May 2026",
+    "source": "IMF World Economic Outlook (DataMapper NGDPD), 2026 projection",
     "contested": false,
-    "delta": "Fivefold FDI growth since 2017; Vision 2030 final phase begins",
     "trend": "up",
-    "lastUpdated": "2026-05-08T11:50:00.000Z"
+    "lastUpdated": "2026-12-21",
+    "deltaDetail": {"value":0.03,"direction":"up","period":"since 2026-05-08"}
   },
   {
     "id": "aramco-market-cap",
@@ -40,11 +41,13 @@
   {
     "id": "population-2026",
     "label": "Población",
-    "value": "35.2 million",
+    "value": "37.0 million",
     "color": "blue",
-    "source": "Worldometers, 2026 projection",
+    "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "lastUpdated": "2026-12-21",
+    "deltaDetail": {"value":1.8,"direction":"up","period":"since 2026-04-26"},
+    "trend": "up"
   },
   {
     "id": "yemen-war-deaths",
@@ -86,7 +89,8 @@
     "source": "SIPRI Yearbook 2025",
     "contested": false,
     "delta": "Largest in Middle East; 7th globally",
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "lastUpdated": "2026-04-26T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "q1-2026-budget-deficit",

@@ -4,12 +4,18 @@
     "year": "Dec 17, 2026",
     "title": "La refinación de petróleo de Rusia sigue en mínimos posteriores a la era soviética, dicen fuentes a Reuters",
     "type": "outage",
-    "detail": "Reuters informó en exclusiva, citando fuentes, que la refinación de petróleo de Rusia sigue en mínimos posteriores a la era soviética. La única fuente disponible es la publicación de Reuters en Bluesky; no fue posible leer el artículo, por lo que no se añaden cifras.",
+    "detail": "Reuters informó, citando a dos fuentes de la industria, que el procesamiento de crudo ruso se ha mantenido en mínimos postsoviéticos en lo que va de diciembre, en aproximadamente la mitad de la capacidad nominal: unas 450,000 toneladas diarias (alrededor de 3.3 millones de barriles) en la primera mitad del mes. Estimaciones de la industria sitúan a unas 10 de las 35 refinerías principales de Rusia en paro total, sobre todo en los distritos Central y Noroeste y en la región del Volga, y otras con recortes por reparaciones de unidades. Los ataques con drones renovaron las interrupciones en las gasolineras y los límites a las ventas minoristas; Rusia importa productos refinados. Los datos de la AIE muestran que la producción de petróleo cayó casi 9% entre octubre y noviembre.",
     "sources": [
       {
         "name": "Reuters (via Bluesky)",
         "tier": 2,
         "url": "https://bsky.app/profile/reuters.com/post/3n4vkvfva4g24",
+        "pole": "western"
+      },
+      {
+        "name": "Reuters (via Euronext)",
+        "tier": 3,
+        "url": "https://live.euronext.com/en/financial-news/exclusive-russian-oil-refining-remains-post-soviet-lows-sources-say",
         "pole": "western"
       }
     ],
@@ -22,8 +28,9 @@
         "source": "bsky.app"
       }
     ],
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only a social-media post (tier 4) was available; the underlying Reuters article was not read. Needs the Reuters article URL or a second independent source."
+    "eventConfidence": "official_claim",
+    "confidence": "medium",
+    "confidenceReason": "Anonymous industry sources cited by Reuters; read in Reuters' text as redistributed on Euronext."
   },
   {
     "id": "refinery-runs-3-3m-first-half-december-oilprice",

@@ -5,8 +5,20 @@
     "title": "Un juez frena la política de mantener a detenidos del ICE en Guantánamo",
     "type": "legal",
     "active": true,
-    "detail": "Un juez frenó la política del gobierno de Trump de mantener a detenidos del ICE en Guantánamo, según un reporte de Politico del 18 de diciembre de 2026. No fue posible resolver el enlace de Google News al artículo original de Politico, por lo que aquí no se confirman el tribunal, el juez ni el alcance de la orden.",
+    "detail": "La jueza federal de EE. UU. Sparkle Sooknanan dictaminó el 18 de diciembre de 2026 en Luna Gutierrez v. Mullin que la política del gobierno de mantener a detenidos migratorios en la bahía de Guantánamo es ilegal, y la anuló en una opinión de 80 páginas. Sostuvo que la ley de inmigración no autoriza un centro de detención fuera de Estados Unidos y que el DHS no dio una explicación razonada para elegir la base. El gobierno envió a 227 extranjeros a Guantánamo entre el 4 de junio de 2025 y el 2 de febrero de 2026. El asesor jurídico general del DHS, James Percival, criticó el fallo como \"activismo imprudente\"; la decisión no afecta a las instalaciones separadas donde se mantiene a sospechosos de terrorismo.",
     "sources": [
+      {
+        "name": "ACLU",
+        "tier": 3,
+        "url": "https://www.aclu.org/press-releases/federal-judge-rules-trump-administration-must-stop-detaining-immigrants-at-guantanamo-bay",
+        "pole": "western"
+      },
+      {
+        "name": "The Star (Malaysia)",
+        "tier": 3,
+        "url": "https://www.thestar.com.my/news/world/2026/12/19/us-judge-strikes-down-trump-policy-of-holding-migrants-at-guantanamo-bay",
+        "pole": "western"
+      },
       {
         "name": "Politico (via Google News)",
         "tier": 4,
@@ -14,9 +26,35 @@
         "pole": "western"
       }
     ],
-    "status": "unverified",
     "eventConfidence": "unverified",
-    "confidenceReason": "Only a Google News aggregator link (tier 4) was available; the original Politico article could not be resolved and no second independent source was found.",
+    "confidenceReason": "Two independent tier 3 sources read (ACLU press release, The Star); no tier 1-2 page was read.",
     "media": []
+  },
+  {
+    "id": "ricardo-rojas-morales-dies-in-ice-custody-tennessee",
+    "year": "Dec 18, 2026",
+    "title": "El migrante mexicano Ricardo Rojas-Morales muere bajo custodia de ICE en Tennessee",
+    "type": "humanitarian",
+    "active": true,
+    "detail": "Ricardo Rojas-Morales, ciudadano mexicano de 37 años, murió el 18 de diciembre de 2026 en un hospital de Tennessee bajo custodia de ICE, informó El País el 21 de diciembre. ICE dio como causa preliminar de muerte una hemorragia intracerebral hipertensiva. Fue detenido el 14 de diciembre y llevado al Centro de Detención del Condado de Knox en espera de deportación, donde sufrió lo que parecía una convulsión y fue trasladado en ambulancia al Centro Médico de la Universidad de Tennessee. Su médico de cabecera y sus familiares más cercanos decidieron retirar el soporte vital el 18 de diciembre, según un comunicado de ICE. El National Immigration Project había documentado 32 muertes de personas bajo custodia de ICE o recién liberadas en 2026 al 1 de diciembre.",
+    "sources": [
+      {
+        "name": "El País",
+        "tier": 2,
+        "url": "https://elpais.com/us/migracion/2026-12-21/muere-otro-migrante-mexicano-en-custodia-del-ice.html",
+        "pole": "western"
+      }
+    ],
+    "eventConfidence": "verified",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://elpais.com/us/migracion/2026-12-21/muere-otro-migrante-mexicano-en-custodia-del-ice.html",
+        "thumbnail": "https://imagenes.elpais.com/resizer/v2/567DIDCUEVEZPEUDHU4ZU2F56Y.jpg?auth=5c6556881518ddcdf06a338866fb5235311efde878ea101dff6db6ecfe30bbc7&width=1200",
+        "caption": "Migrant dies in ICE custody",
+        "source": "El País",
+        "format": "avif"
+      }
+    ]
   }
 ]

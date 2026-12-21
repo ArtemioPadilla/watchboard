@@ -48,15 +48,15 @@
   {
     "id": "political-prisoners",
     "label": "Presos políticos",
-    "value": "344 (Foro Penal, Sep 14 2026)",
+    "value": "<100 (Foro Penal, Dec 16 2026)",
     "color": "amber",
-    "source": "Foro Penal / El Diario (September 2026)",
+    "source": "Foro Penal / El Diario (Dec 16, 2026)",
     "contested": true,
-    "contestNote": "Foro Penal contó 344 presos políticos al 14 de septiembre (330 hombres, 14 mujeres; 200 civiles, 144 militares; 153 condenados, 191 sin condena; 32 extranjeros), frente a 391 a fines de agosto, con 7 liberaciones y 23 nuevos agregados a la lista en ese periodo. Con ello, el total de liberaciones desde la detención de Maduro el 3 de enero llega a unas 1,046 o más según los conteos del gobierno y la oposición. El secretario de Estado de EE. UU., Rubio, ha calificado las liberaciones de presos de «un paso crucial» para la reconciliación; figuras de la oposición siguen exigiendo que todos los presos restantes sean liberados «sin excepción, sin demora».",
+    "contestNote": "El director de Foro Penal, Alfredo Romero, dijo que un conteo preliminar muestra que quedan poco menos de 100 presos políticos, después de que el grupo verificara 225 liberaciones desde el decreto de indulto del 14 de dic.; había contado 319 al 8 de dic. El gobierno no publica una lista oficial de beneficiarios.",
     "trend": "down",
-    "delta": "−47 vs Aug 26 (391); 344 still detained per Foro Penal",
-    "deltaDetail": { "value": -47, "direction": "down", "period": "since Aug 26" },
-    "lastUpdated": "2026-09-18T00:00:00.000Z"
+    "delta": "−219 vs Dec 8 (319)",
+    "deltaDetail": { "value": -219, "direction": "down", "period": "since Dec 8" },
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "gdp-decline",
@@ -66,7 +66,8 @@
     "source": "IMF / World Bank (2022)",
     "contested": false,
     "deltaNote": "La mayor contracción económica en tiempos de paz de la historia moderna; el primer trimestre de 2026 muestra un repunte interanual de ~23 %",
-    "lastUpdated": "2026-05-04T00:00:00Z"
+    "lastUpdated": "2026-05-04T00:00:00Z",
+    "static": true
   },
   {
     "id": "remittances",

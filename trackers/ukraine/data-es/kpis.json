@@ -68,13 +68,13 @@
   {
     "id": "ukrainians-displaced",
     "label": "Ucranianos desplazados por la guerra",
-    "value": "~10 million",
+    "value": "~9.4 million",
     "color": "amber",
-    "source": "UNHCR / IOM",
+    "source": "IOM Director General Amy Pope via Interfax-Ukraine (Dec 18, 2026)",
     "contested": false,
-    "deltaNote": "Más de 6 M como refugiados en el extranjero; más de 4 M desplazados internos",
+    "deltaNote": "5.7 millones en el extranjero (última estimación); 3.7 millones de desplazados internos",
     "trend": "down",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "western-aid-total",
@@ -103,13 +103,18 @@
   {
     "id": "reconstruction-cost",
     "label": "Costo estimado de reconstrucción de Ucrania",
-    "value": "$524B",
+    "value": "$588B",
     "color": "amber",
-    "source": "World Bank – Ukraine Rapid Damage Assessment 2024",
+    "source": "World Bank / UN / EU / Ukraine govt – RDNA5 (Feb 23, 2026; needs 2026–2035, as of Dec 31, 2025)",
     "contested": true,
     "contestNote": "Las estimaciones del gobierno ucraniano superan los 750 mil millones de dólares, incluidos los costos de seguridad futuros; crece con cada año de guerra",
-    "delta": "+$100B from 2023 estimate",
+    "delta": "+$64B from RDNA4",
+    "deltaDetail": {
+      "value": 64,
+      "direction": "up",
+      "period": "since RDNA4 (Feb 2025)"
+    },
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-21"
   }
 ]

@@ -118,7 +118,8 @@
     "delta": "Bullseye splashdown 5:07 p.m. PDT",
     "deltaNote": "Los cuatro tripulantes a salvo — Wiseman, Glover, Koch y Hansen fueron recuperados por el USS John P. Murtha frente a San Diego; el vuelo espacial tripulado más lejano, a 252,756 millas",
     "trend": "up",
-    "lastUpdated": "2026-04-12T12:00:00Z"
+    "lastUpdated": "2026-04-12T12:00:00Z",
+    "static": true
   },
   {
     "id": "iran-ceasefire-us-diplomatic",
@@ -162,28 +163,26 @@
   {
     "id": "federal-funds-rate",
     "label": "Tasa de fondos federales (objetivo)",
-    "value": "3.75–4.00%",
+    "value": "4.00–4.25%",
     "color": "amber",
-    "source": "Federal Reserve FOMC (Sep 16, 2026)",
+    "source": "Federal Reserve target range (BIS policy-rate series), 2026-12-15",
     "contested": false,
-    "delta": "+25bps from 3.50–3.75%",
-    "deltaNote": "El FOMC votó 12-0 por subir las tasas un cuarto de punto — la primera alza de la Fed en más de tres años — y el presidente Kevin Warsh citó una inflación \"demasiado alta ... durante demasiado tiempo\" en medio de la espiral de los precios del petróleo; el diagrama de puntos mostró que 16 de 18 funcionarios esperan al menos un alza más y cuatro esperan dos",
     "trend": "up",
-    "deltaDetail": { "value": 0.25, "direction": "up", "period": "since Jun 17, 2026" },
-    "lastUpdated": "2026-09-16T18:00:00Z"
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-10-28"},
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "us-unemployment-rate",
-    "label": "Tasa de desempleo de EE. UU. (ago 2026)",
-    "value": "4.1%",
+    "label": "Tasa de desempleo de EE. UU. (nov. de 2026)",
+    "value": "4.0%",
     "color": "amber",
-    "source": "Bureau of Labor Statistics (Sep 4, 2026)",
+    "source": "Fox Business reporting BLS jobs report (Dec 4, 2026)",
     "contested": false,
-    "delta": "+162,000 payrolls in August",
-    "deltaNote": "Las nóminas no agrícolas de agosto subieron 162,000, muy por encima del pronóstico de consenso de 53,000 y la mayor ganancia mensual desde marzo; junio se revisó al alza a +31,000 y julio a +21,000 (antes reportado como pérdida), lo que suma 55,000 empleos en conjunto; la participación laboral subió a 61.6%, aún 0.5 pp por debajo de enero",
+    "delta": "-6,000 payrolls in November",
+    "deltaNote": "Las nóminas de noviembre cayeron 6,000 frente a unos 90,000 esperados; septiembre y octubre se revisaron a la baja en 78,000 combinados; el salario promedio por hora subió 3% interanual",
     "trend": "down",
-    "deltaDetail": { "value": -0.1, "direction": "down", "period": "since Jun 2026" },
-    "lastUpdated": "2026-09-04T14:00:00Z"
+    "deltaDetail": { "value": -0.1, "direction": "down", "period": "since Aug 2026" },
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "us-gdp-growth-q4-2025",
@@ -247,6 +246,7 @@
     "deltaNote": "Primera disminución anual de muertes por sobredosis desde 2018; el fentanilo estuvo involucrado en ~75% de las muertes; la DEA incautó en 2023 fentanilo suficiente para matar a todos los estadounidenses (376 M de dosis); la ofensiva de la era Biden contra los precursores químicos de China mostró resultados iniciales",
     "trend": "down",
     "deltaDetail": { "value": -2934, "direction": "down", "period": "since 2022" },
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-18",
+    "static": true
   }
 ]

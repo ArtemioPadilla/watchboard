@@ -105,7 +105,8 @@
     "delta": "Includes relacorilant+nab-paclitaxel (ovarian), nivolumab+chemo (Hodgkin lymphoma), Optune Pax (pancreatic)",
     "deltaNote": "Nueve aprobaciones entre enero y marzo de 2026, lo que refleja el ritmo rápido y sostenido de la actividad regulatoria oncológica",
     "trend": "up",
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-18",
+    "static": true
   },
   {
     "id": "protac-first-fda-approval",
@@ -135,15 +136,16 @@
   {
     "id": "galleri-mced-fda-review-status",
     "label": "Prueba de detección temprana multicáncer Galleri: revisión del panel asesor de la FDA",
-    "value": "Panel voted 7-2 in favor (Sep 23)",
-    "color": "amber",
-    "source": "FDA Molecular and Clinical Genetics Panel meeting, Sept 23, 2026",
+    "value": "FDA approved Dec 15",
+    "color": "green",
+    "source": "STAT News / OncLive, Dec 15, 2026 (FDA premarket approval)",
     "contested": true,
-    "contestNote": "Los documentos informativos de la FDA mostraron que los ensayos NHS-Galleri (más de 140,000 participantes) y PATHFINDER 2 (más de 35,000 participantes) no cumplieron su criterio principal de reducir la mortalidad general y no redujeron los diagnósticos combinados de cáncer en estadio III/IV, aunque GRAIL señala que los diagnósticos en estadio IV por sí solos disminuyeron durante los 3 años del estudio. El panel votó 7-2 (una abstención) que los beneficios superan los riesgos, fue unánime en seguridad y se dividió 6-4 en eficacia; el voto no es vinculante y al momento de esta actualización no se había anunciado una decisión final de la FDA.",
-    "delta": "First-ever favorable FDA advisory vote on a blood-based multi-cancer early detection test",
-    "deltaNote": "La aprobación sería requisito para el reembolso de Medicare de la prueba de 949 $, que ya se vende como prueba desarrollada en laboratorio. Se espera la decisión final de la FDA sobre la PMA en los próximos meses.",
+    "contestNote": "NHS-Galleri no alcanzó su criterio de valoración principal (razón de tasas de incidencia de etapas III-IV de 1.03); la sensibilidad por episodio de PATHFINDER 2 fue de 35.0%. Aprobado para adultos de 50 años o más como complemento de la detección estándar, condicionado a un estudio posterior a la aprobación de 35,000 pacientes. El panel asesor del 23 de sept. votó 7 a 2 a favor.",
+    "delta": "First-ever FDA approval of a multi-cancer detection blood test",
+    "deltaDetail": { "value": 1, "direction": "up", "period": "since Sep 23 panel vote" },
+    "deltaNote": "La aprobación es un requisito para el reembolso de Medicare de la prueba de 949 dólares, que ya se vendía como prueba desarrollada en laboratorio.",
     "trend": "up",
-    "lastUpdated": "2026-09-26"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "zenbexus-celmod-mrd-response",

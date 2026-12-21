@@ -9,19 +9,21 @@
     "delta": "+20% YoY",
     "deltaNote": "Las instalaciones mundiales de baterías para VE alcanzaron 608.5 GWh en el primer semestre de 2026, +20 % interanual. CATL lideró con 242.7 GWh (39.9 % de participación) y amplió su ventaja aun cuando los fabricantes chinos en conjunto enfrentan una competencia creciente fuera de China; la participación mundial de CATL en ESS (almacenamiento en red) se mantuvo en 27.1 % en el primer semestre de 2026, cuando los mercados de almacenamiento fuera de China superaron por primera vez a China en volumen instalado.",
     "trend": "up",
-    "lastUpdated": "2026-08-26"
+    "lastUpdated": "2026-08-26",
+    "static": true
   },
   {
     "id": "battery-pack-price-2025",
     "label": "Precio promedio de paquete de baterías",
-    "value": "$108/kWh",
-    "color": "green",
-    "source": "BloombergNEF Battery Price Survey 2025 (Dec 2025)",
+    "value": "$117/kWh",
+    "color": "amber",
+    "source": "BloombergNEF Battery Price Survey 2026 (via electrive, Dec 7, 2026)",
     "contested": false,
-    "delta": "-8% from $118/kWh (2024)",
-    "deltaNote": "Promedio mundial de BNEF de fines de 2025 para todos los tipos de paquetes; paquetes específicos para BEV a ~99 $/kWh; paquetes de almacenamiento en red desde 70 $/kWh. El alza de los precios de metales en el segundo semestre de 2025 moderó la caída frente a proyecciones anteriores.",
-    "trend": "down",
-    "lastUpdated": "2026-05-14"
+    "delta": "+5% real vs 2025",
+    "deltaDetail": { "value": 5, "direction": "up", "period": "since 2025" },
+    "deltaNote": "Encuesta de 2026 de BNEF: el precio promedio global ponderado por volumen de los paquetes subió 5% en términos reales, solo el segundo aumento anual desde 2010. Los racks de almacenamiento estacionario suben 23% a 89 dólares/kWh; los paquetes para VE suben 2% a 104 dólares/kWh; los paquetes LFP, 88 dólares/kWh; China 88, Norteamérica 145 (+16%), Europa 130 (-4%). BNEF espera una baja en 2027.",
+    "trend": "up",
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "china-battery-market-share",
@@ -33,7 +35,8 @@
     "delta": "Broadly steady vs. 40.2% (Jan–May 2026)",
     "deltaNote": "CATL tuvo 39.9 % del mercado mundial de baterías para VE en el primer semestre de 2026, con 242.7 GWh instalados, de 608.5 GWh instalados en el mundo (+20 % interanual). CATL informó por separado que envió 125.0 GWh al mercado de almacenamiento en red (ESS) en el primer semestre de 2026 (+81 % interanual), lo que elevó su participación en ESS a 27.1 %, aun cuando los mercados de ESS fuera de China superaron por primera vez a China en volumen instalado.",
     "trend": "stable",
-    "lastUpdated": "2026-08-26"
+    "lastUpdated": "2026-08-26",
+    "static": true
   },
   {
     "id": "lithium-carbonate-price",

@@ -2,20 +2,20 @@
   {
     "id": "kpi-2026-national-cases",
     "label": "Casos confirmados de sarampión en 2026 (EE. UU.)",
-    "value": "6,943",
+    "value": "9,210",
     "color": "red",
-    "source": "CDC via Contagion Live, Dec 4, 2026 update (data through Dec 3)",
+    "source": "CDC measles data page, Dec 18, 2026 update (data through Dec 17)",
     "contested": true,
     "contestNote": "Los CDC publican solo casos confirmados por laboratorio a una fecha de corte semanal; los tableros estatales y los rastreadores independientes suelen mostrar cifras más altas.",
-    "delta": "+904",
-    "deltaNote": "frente a 6,039 en la actualización anterior (lapso de nueve días)",
+    "delta": "+2,267",
+    "deltaNote": "frente a 6,943 en la actualización del 4 de dic.",
     "deltaDetail": {
-      "value": 904,
+      "value": 2267,
       "direction": "up",
-      "period": "since Nov 24"
+      "period": "since Dec 4"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-06T23:00:00.000Z"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-2025-national-cases",
@@ -25,45 +25,46 @@
     "source": "CDC year-end 2025 measles data",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-08-20T04:28:03Z"
+    "lastUpdated": "2026-08-20T04:28:03Z",
+    "static": true
   },
   {
     "id": "kpi-states-affected",
     "label": "Jurisdicciones con casos en 2026",
     "value": "47",
     "color": "amber",
-    "source": "CDC measles case count dashboard, Nov 6, 2026 update",
+    "source": "CDC measles data page, Dec 18, 2026 update",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-11-07T18:36:52.000Z"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-outbreak-associated-share",
     "label": "Casos asociados a brotes (2026)",
     "value": "96%",
     "color": "red",
-    "source": "CDC via Contagion Live, Nov 13, 2026 (5,216 of 5,412)",
+    "source": "CDC measles data page, Dec 18, 2026 (8,868 of 9,210)",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-11-21T20:30:56.000Z"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-deaths-total",
     "label": "Muertes confirmadas por sarampión",
-    "value": "CDC: 17 (now matches state counts)",
+    "value": "CDC: 22",
     "color": "red",
-    "source": "STAT News (AP), Dec 11, 2026: CDC adopts state-style death definition",
+    "source": "CDC measles data page, Dec 18, 2026 update; Reuters Dec 18",
     "contested": true,
-    "contestNote": "Pensilvania usa una clasificación amplia de \"asociada al sarampión\" (prueba positiva sin importar la causa inmediata). El forense del condado de Lancaster dictaminó el 9 de sep que solo 1 de las primeras 2 muertes de PA fue causada directamente por sarampión. El conteo federal de los CDC excluye a los bebés de PA por indicación del secretario de HHS, Kennedy.",
-    "delta": "+4 CDC",
-    "deltaNote": "Los CDC pasaron de 13 a 17 el 11 de dic tras adoptar la definición del CSTE",
+    "contestNote": "Pensilvania usa una clasificación amplia de 'asociada al sarampión' (prueba positiva sin importar la causa inmediata). El forense del condado de Lancaster dictaminó el 9 de sept. que solo 1 de las 2 primeras muertes en PA fue causada directamente por sarampión. Los CDC adoptaron una definición de muerte al estilo estatal el 11 de dic.",
+    "delta": "+5 CDC",
+    "deltaNote": "Los CDC pasaron de 17 (11 de dic.) a 22 (18 de dic.)",
     "deltaDetail": {
-      "value": 4,
+      "value": 5,
       "direction": "up",
-      "period": "Dec 11 update"
+      "period": "7d"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-11"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-mmr-kindergarten-coverage",

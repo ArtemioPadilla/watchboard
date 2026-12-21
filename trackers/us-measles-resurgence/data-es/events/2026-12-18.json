@@ -2,10 +2,16 @@
   {
     "id": "cdc-reports-22-measles-deaths-2026-dec-18",
     "year": "Dec 18, 2026",
-    "title": "Los CDC contabilizarían 22 muertes relacionadas con sarampión en 2026",
+    "title": "Los CDC contabilizan 22 muertes por sarampión y 9,210 casos confirmados en 2026",
     "type": "outbreak",
-    "detail": "Reuters informó el 18 de dic de 2026, mediante una publicación de Bluesky, que los CDC de EE. UU. han reportado 22 muertes relacionadas con sarampión en 2026. La última cifra confirmada de los CDC en el tracker era de 17 (actualización del 11 de dic, tras adoptar los CDC la definición de muerte al estilo estatal). No fue posible abrir el artículo de Reuters para confirmar la cifra ni su definición, por lo que aún no se refleja en los KPI.",
+    "detail": "La página de sarampión de los CDC, actualizada el 18 de dic. de 2026, registra 9,210 casos confirmados en EE. UU. al 17 de dic. (47 jurisdicciones, 44 brotes reportados en 2026, 96% asociados a brotes: 8,868 de 9,210) y 22 muertes. Reuters también informó la cifra de 22 muertes. El conteo previo de muertes de los CDC en este tracker era de 17 (actualización del 11 de dic.).",
     "sources": [
+      {
+        "name": "CDC measles data",
+        "tier": 1,
+        "url": "https://www.cdc.gov/measles/data-research/index.html",
+        "pole": "western"
+      },
       {
         "name": "Reuters (Bluesky)",
         "tier": 2,
@@ -22,7 +28,6 @@
         "source": "bsky.app"
       }
     ],
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only a social-media post (tier 4) was available; the Reuters article and the CDC dashboard were not opened to confirm the figure."
+    "eventConfidence": "verified"
   }
 ]
