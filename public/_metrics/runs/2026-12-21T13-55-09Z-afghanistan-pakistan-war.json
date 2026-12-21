@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-21T13:55:09Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "afghanistan-pakistan-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.dawn.com/news/2052793/concrete-evidence-of-indian-involvement-use-of-afghan-soil-in-reko-diq-attack-foreign-secretary",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    },
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n56nzpozch2o",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
