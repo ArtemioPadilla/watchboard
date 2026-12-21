@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T09:47:21.351Z",
+  "updatedAt": "2026-12-21T10:20:32.858Z",
   "drafts": [
     {
       "slug": "spain-snap-election-puigdemont-return",
@@ -187,10 +187,12 @@
           "tier12": 0
         }
       ],
-      "status": "queued",
-      "statusAt": "2026-12-14T04:42:27.063Z",
-      "reason": "No coverage (no event names Tunisia or Saied); proposed three times (#256, #283, #393): repeated sightings are the signal the queue adds up.",
-      "issue": 393
+      "status": "expired",
+      "statusAt": "2026-12-21T10:20:32.858Z",
+      "reason": "no sighting in 21 days",
+      "issue": 393,
+      "tombstoneUntil": "2027-03-21T10:20:32.858Z",
+      "sightingsSinceTombstone": 0
     },
     {
       "id": "albania-anti-government-protests-2026",
@@ -213,10 +215,12 @@
           "tier12": 0
         }
       ],
-      "status": "queued",
-      "statusAt": "2026-12-14T04:42:27.063Z",
-      "reason": "No coverage: Albania appears only in passing in nato-us-tensions and france; the 28-29 Nov violence has no event.",
-      "issue": 392
+      "status": "expired",
+      "statusAt": "2026-12-21T10:20:32.858Z",
+      "reason": "no sighting in 21 days",
+      "issue": 392,
+      "tombstoneUntil": "2027-03-21T10:20:32.858Z",
+      "sightingsSinceTombstone": 0
     },
     {
       "id": "trump-xi-putin-trilateral-2026",
@@ -376,7 +380,8 @@
         "tracker": "russia",
         "score": 1,
         "at": "2026-12-14T04:42:27.063Z",
-        "runsSeen": 0
+        "runsSeen": 1,
+        "lastRunSeen": "2026-12-20T14:16:01.852Z"
       }
     },
     {
@@ -408,7 +413,8 @@
         "tracker": "drc-conflict",
         "score": 1,
         "at": "2026-12-14T04:42:27.063Z",
-        "runsSeen": 0
+        "runsSeen": 1,
+        "lastRunSeen": "2026-12-20T14:29:49.685Z"
       }
     },
     {
@@ -501,7 +507,8 @@
         "tracker": "germany",
         "score": 1,
         "at": "2026-12-14T04:42:27.063Z",
-        "runsSeen": 0
+        "runsSeen": 1,
+        "lastRunSeen": "2026-12-20T14:19:37.554Z"
       }
     },
     {
@@ -792,8 +799,8 @@
         "tracker": "china",
         "score": 0.67,
         "at": "2026-12-14T05:48:38.921Z",
-        "runsSeen": 1,
-        "lastRunSeen": "2026-12-19T16:45:17.562Z"
+        "runsSeen": 2,
+        "lastRunSeen": "2026-12-20T14:35:38.715Z"
       }
     },
     {
