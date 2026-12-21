@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-21T18:38:41Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "iran-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.haaretz.com/middle-east-news/2026-12-21/ty-article/.premium/reports-two-iranians-among-four-killed-in-iraq-car-explosion/000001a2-9977-d8db-a7f3-99f79b8a0000",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    },
+    {
+      "url": "https://www.al-monitor.com/originals/2026/12/us-strike-southern-iraq-reportedly-kills-iran-backed-militia-figures",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.foxnews.com/world/netanyahu-tells-knesset-new-regime-spiked-massive-strike-iran-eisenkot-trump-meeting",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
