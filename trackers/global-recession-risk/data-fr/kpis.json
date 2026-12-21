@@ -78,7 +78,7 @@
     "source": "Federal Reserve target range (BIS policy-rate series), 2026-12-15",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-20",
+    "lastUpdated": "2026-12-21",
     "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-10-28"}
   },
   {
@@ -89,7 +89,7 @@
     "source": "ECB deposit facility rate (ECB Data Portal), 2026-09-16",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-20",
+    "lastUpdated": "2026-12-21",
     "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-06-11"}
   },
   {
@@ -191,14 +191,12 @@
   {
     "id": "boj-policy-rate",
     "label": "Taux directeur de la BOJ",
-    "value": "1.50%",
+    "value": "1.25%",
     "color": "blue",
-    "source": "Bank of Japan decision Dec 18, 2026 (Al Jazeera)",
+    "source": "Bank of Japan policy rate (BIS policy-rate series), 2026-12-15",
     "contested": false,
-    "delta": "+25 bp (Dec 18, 2026)",
-    "deltaNote": "16 juin : la BOJ a relevé ses taux de 25 points de base à 1,00 %, le niveau le plus élevé depuis 1995, par un vote de 7 voix contre 1 (Asada en désaccord) — invoquant le risque de répercussion des coûts énergétiques de la guerre d'Iran. La hausse est tombée le jour même de l'ouverture du premier FOMC de Warsh, ravivant les craintes d'un débouclage du carry trade comme en août 2024 ; la réaction immédiate du marché a été ordonnée (Nikkei +0,46 %), mais le yen est tout de même tombé à un nouveau plus bas en 40 ans, au-delà de 162/USD le 30 juin, malgré la hausse et environ 72,5 Md$ d'interventions de change antérieures estimées.",
-    "trend": "up",
-    "lastUpdated": "2026-12-20",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since Sep 18, 2026"}
+    "trend": "down",
+    "lastUpdated": "2026-12-21",
+    "deltaDetail": {"value":-0.25,"direction":"down","period":"since 2026-12-20"}
   }
 ]
