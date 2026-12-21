@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-21T16:54:35Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "super-el-nino-2026"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/america-latina/2026/12/21/casi-20000-afectados-en-manta-y-una-ciudad-sepultada-por-el-lodo-el-nino-profundiza-la-emergencia-en-ecuador/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
