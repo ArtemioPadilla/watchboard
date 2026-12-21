@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-21T03:10:23Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ethiopia-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQVV9ncXdfaHI2UkNocHpNQ05obGhkY2M0enk3QjVIYUNNZk9uemZKd3JCaWFBY05HR0ZvSjRqa3ZKNUFDOXRiRmF3NzRwQU9tdTlmSk1DWWVHdm5Eei1PeE9LMkU1cXpjOTRTMEF4cXdsUWkwejZ1UG53RVZyYmJxZkJaeHJBVU5pcy1FSHZZMGpBNF84ekR6VjhMaGxxUGQ5NC1qcGVNS2xDV1BmOEd1UEYxNHk?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
