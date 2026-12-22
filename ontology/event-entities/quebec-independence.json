@@ -3,18 +3,18 @@
   "tracker": "quebec-independence",
   "catalog": "2026-12-14T05:05:54.319Z",
   "events": {
-    "carney-calls-plamondon-oct-2026": {"entities":["Q192533","Q16"],"agent":"Q192533","place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center"}},
-    "federal-byelections-bloc-loses-saint-hyacinthe-2026-12-07": {"entities":[],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center"}},
-    "legislature-opening-postponed-dec-1-2026": {"entities":[],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center"}},
-    "nyt-analysis-pq-separatism-unlikely-oct-2026": {"entities":[],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center"}},
-    "plamondon-sworn-in-34th-premier-cabinet-oct-2026": {"entities":[],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center"}},
-    "pq-mnas-sworn-in-no-king-oath-oct-2026": {"entities":[],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center"}},
+    "carney-calls-plamondon-oct-2026": {"entities":["Q192533","Q176","Q16"],"agent":"Q192533","place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center","id":"Q176"}},
+    "federal-byelections-bloc-loses-saint-hyacinthe-2026-12-07": {"entities":["Q176"],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center","id":"Q176"}},
+    "legislature-opening-postponed-dec-1-2026": {"entities":["Q176"],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center","id":"Q176"}},
+    "nyt-analysis-pq-separatism-unlikely-oct-2026": {"entities":["Q176"],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center","id":"Q176"}},
+    "plamondon-sworn-in-34th-premier-cabinet-oct-2026": {"entities":["Q176"],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center","id":"Q176"}},
+    "pq-mnas-sworn-in-no-king-oath-oct-2026": {"entities":["Q176"],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center","id":"Q176"}},
     "pq-oath-to-king-dispute-oct-2026": {"entities":[]},
     "pq-transition-meeting-frechette-oct-13": {"entities":["Q30"],"place":{"name":"Quebec City","lat":46.81,"lon":-71.21,"kind":"point"}},
-    "pq_wins_quebec_election_2026": {"entities":["Q22686"],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center"}},
-    "quebec-fall-update-balanced-budget-delayed-2026-12-10": {"entities":[],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center"}},
-    "st-pierre-plamondon-inaugural-address-2026-12-02": {"entities":["Q22686","Q142","Q16"],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center"}},
-    "supreme-court-upholds-bill-21-2026-11-27": {"entities":["Q16"],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center"}},
-    "vachon-court-ruling-liberals-2026-12-03": {"entities":[],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center"}}
+    "pq_wins_quebec_election_2026": {"entities":["Q176","Q22686"],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center","id":"Q176"}},
+    "quebec-fall-update-balanced-budget-delayed-2026-12-10": {"entities":["Q176"],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center","id":"Q176"}},
+    "st-pierre-plamondon-inaugural-address-2026-12-02": {"entities":["Q22686","Q142","Q176","Q16"],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center","id":"Q176"}},
+    "supreme-court-upholds-bill-21-2026-11-27": {"entities":["Q16","Q176"],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center","id":"Q176"}},
+    "vachon-court-ruling-liberals-2026-12-03": {"entities":["Q176"],"place":{"name":"Quebec","lat":52,"lon":-71,"kind":"center","id":"Q176"}}
   }
 }
