@@ -410,6 +410,17 @@ function latestSources(idx: StatementIndex, statementIds: string[], confirmedAt:
   return out;
 }
 
+/**
+ * The day a KPI's figure is for. `lastUpdated` is the day it was checked, and
+ * a data feed stamps today on a series that ends days earlier; its source line
+ * ends with the series' own date ("…(BIS policy-rate series), 2026-12-15").
+ */
+export function kpiFigureDate(k: Record<string, unknown>): string {
+  const checked = typeof k.lastUpdated === 'string' ? k.lastUpdated.slice(0, 10) : '';
+  const series = / series\), (\d{4}-\d{2}-\d{2})$/.exec(typeof k.source === 'string' ? k.source : '')?.[1];
+  return series && series < checked ? series : checked;
+}
+
 export function applyKpis(root: string, opts: { tracker?: string; dryRun?: boolean; idx?: StatementIndex } = {}): KpiChange[] {
   const idx = opts.idx ?? loadStatementIndex(root, { fresh: true });
   const changes: KpiChange[] = [];
@@ -440,7 +451,7 @@ export function applyKpis(root: string, opts: { tracker?: string; dryRun?: boole
       const k = kpis[i];
       const node = tree.items[i];
       const value = typeof k.value === 'string' ? k.value : '';
-      const kpiDate = typeof k.lastUpdated === 'string' ? k.lastUpdated.slice(0, 10) : '';
+      const kpiDate = kpiFigureDate(k);
       const agrees = kpiAgrees(value, period.value);
       const asOf = period.confirmedAt;
       if (asOf <= kpiDate) {

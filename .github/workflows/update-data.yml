@@ -725,6 +725,8 @@ jobs:
             STEP 5 — OTHER SECTIONS: update map-points, map-lines, casualties, econ,
             claims, political, strike-targets, retaliation, assets and timeline only with
             facts STEP 3-4 produced that belong there, and only files the tracker has.
+            In a casualties row `killed` is deaths only: "casualties" in a source means
+            killed AND injured, so never copy that figure there. Update `lastUpdated`.
             For each new event that happened at a known place (a city, base, site or
             district, never a whole country), inside ai.coordValidation: one map-points
             entry with `id` equal to the event's id (the map links it to the event page),
@@ -1179,6 +1181,26 @@ jobs:
         if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
         continue-on-error: true
         run: npx tsx scripts/coverage/check-bullets.ts --changed --pipeline nightly
+
+      - name: Set aside casualty rows that contradict their tracker
+        id: casualty_rows
+        # ukraine-war showed the UN's killed AND injured (58,930) as killed for
+        # seven months. A row this run added or changed goes back to what it
+        # was when its own note, or a KPI about the same people, denies it
+        # (scripts/lib/death-rows.ts). Rows already published are reported.
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        run: npx tsx scripts/settle-casualty-rows.ts --base HEAD
+
+      - name: Alert about casualty rows set aside
+        if: ${{ !cancelled() && steps.casualty_rows.outputs.set_aside != '' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          SET_ASIDE: ${{ steps.casualty_rows.outputs.set_aside }}
+        run: |
+          bash scripts/ci/ops-alert.sh "⚠️ Nightly: casualty rows not published because their own tracker denies them: ${SET_ASIDE}. The previous rows stay; details in the run summary."
 
       - name: Validate Zod schemas
         id: validate
