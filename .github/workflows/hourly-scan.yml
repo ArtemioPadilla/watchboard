@@ -1229,6 +1229,15 @@ jobs:
         # failed run.
         run: npx tsx scripts/repair-tracker-data.ts "$TRACKER"
 
+      - name: Set aside casualty rows that contradict their tracker
+        id: casualty_rows
+        # ukraine-war showed the UN's killed AND injured (58,930) as killed for
+        # seven months. A row this run added or changed goes back to what it
+        # was when its own note, or a KPI about the same people, denies it
+        # (scripts/lib/death-rows.ts). Rows already published are reported.
+        continue-on-error: true
+        run: npx tsx scripts/settle-casualty-rows.ts --base HEAD --tracker "$TRACKER"
+
       - name: Validate modified JSON
         id: validate-json
         run: |

@@ -207,7 +207,8 @@ jobs:
 
             **casualties.json** (array of CasualtyRow objects — see CasualtyRowSchema):
             - Only populate if relevant to the tracker topic
-            - Each row: { id, category, killed, injured, source, tier, contested, note }
+            - Each row: { id, category, killed, injured, source, tier, contested, note, lastUpdated }
+            - `killed` is deaths only. "Casualties" in a source means killed AND injured: never copy that figure there
 
             **econ.json** (array of EconItem objects — see EconItemSchema):
             - Only populate if relevant to the tracker topic

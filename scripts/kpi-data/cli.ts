@@ -17,14 +17,22 @@
  * Exit 1 when every fetch failed (an outage, or the runner's network), so the
  * job goes red instead of green with nothing done; single failures are
  * `::warning::` lines and the KPI is left as it was.
+ *
+ * A feed can lag the decision it reports: on 2026-12-21 BIS still ended on
+ * the 15th and put Japan's rate back to 1.25 % ("down"), three days after the
+ * Bank of Japan raised it to 1.50 %. When a dated statement
+ * (ontology/statements/) is newer than the observation and disagrees with it,
+ * the feed is `behind` and writes nothing.
  */
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
 import { KpiSchema, type KpiItem } from '../../src/lib/schemas';
-import { applyObservation, spliceKpi, type Mapping } from './apply';
+import { applyObservation, formatValue, spliceKpi, type Mapping } from './apply';
 import { parseSource, sourceUrl, type Observation } from './sources';
+import { kpiAgrees } from '../../src/lib/ontology/statements';
+import { loadStatementIndex } from '../../src/lib/ontology/statements-node';
 
 const ROOT = resolve(import.meta.dirname ?? '.', '..', '..');
 
@@ -58,7 +66,7 @@ export async function fetchText(url: string): Promise<string> {
 
 export interface ResultRow {
   key: string;
-  outcome: 'changed' | 'verified' | 'failed' | 'skipped';
+  outcome: 'changed' | 'verified' | 'failed' | 'skipped' | 'behind';
   before?: string;
   after?: string;
   period?: string;
@@ -80,6 +88,7 @@ export async function runUpdate(opts: {
   const bodies = new Map<string, Promise<string>>();
   const rows: ResultRow[] = [];
   const files = new Set<string>();
+  const statements = loadStatementIndex(opts.root, { fresh: true });
   for (const m of opts.mappings) {
     const key = `${m.tracker}/${m.kpi}`;
     const rel = `trackers/${m.tracker}/data/kpis.json`;
@@ -108,6 +117,12 @@ export async function runUpdate(opts: {
       rows.push({ key, outcome: 'failed', before: kpi.value, reason: err instanceof Error ? err.message : String(err) });
       continue;
     }
+    const dated = statements.kpiMap.find((k) => k.tracker === m.tracker && k.kpiId === m.kpi);
+    const decision = dated && statements.current(dated.subject, dated.property);
+    if (decision?.value.type === 'quantity' && decision.confirmedAt > obs.date && !kpiAgrees(formatValue(obs.value, m.format), decision.value)) {
+      rows.push({ key, outcome: 'behind', before: kpi.value, period: obs.period, reason: `the series ends before the decision of ${decision.confirmedAt}` });
+      continue;
+    }
     let update;
     try {
       update = applyObservation(kpi, obs, m, opts.today);
@@ -132,7 +147,7 @@ export function summaryMarkdown(rows: ResultRow[], dryRun: boolean): string[] {
   const lines = [
     `### KPIs from public data APIs${dryRun ? ' (dry run)' : ''}`,
     '',
-    `- Mapped: **${rows.length}** · changed ${count('changed')} · re-verified unchanged ${count('verified')} · failed ${count('failed')} · skipped ${count('skipped')}`,
+    `- Mapped: **${rows.length}** · changed ${count('changed')} · re-verified unchanged ${count('verified')} · behind a newer decision ${count('behind')} · failed ${count('failed')} · skipped ${count('skipped')}`,
     '',
     '| KPI | Outcome | Before | After | Period |',
     '|---|---|---|---|---|',

@@ -42,6 +42,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { formatValue, kpiAgrees } from '../src/lib/ontology/statements';
 import { loadStatementIndex } from '../src/lib/ontology/statements-node';
+import { rowProblem, type DeathRow, type RowProblem } from './lib/death-rows';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT_PATH = 'public/_metrics/kpi-contradictions.json';
@@ -108,6 +109,14 @@ export interface ContradictionReport {
    */
   statementCount?: number;
   statements?: StatementKpiFlag[];
+  /**
+   * Casualty rows whose deaths their own tracker denies (scripts/lib/death-rows.ts):
+   * killed and injured together shown as killed, or another order of magnitude
+   * than the KPI about the same people. New ones never get here:
+   * scripts/settle-casualty-rows.ts sets them aside before the commit.
+   */
+  casualtyCount?: number;
+  casualties?: RowProblem[];
 }
 
 export interface StatementKpiFlag {
@@ -472,6 +481,7 @@ interface TrackerFiles {
   kpis: KpiLike[];
   /** Newest first. */
   events: Array<{ date: string; ev: EventLike }>;
+  casualties?: DeathRow[];
 }
 
 export function loadTracker(root: string, slug: string, fromDate: string, toDate: string): TrackerFiles | null {
@@ -504,7 +514,12 @@ export function loadTracker(root: string, slug: string, fromDate: string, toDate
     const m = JSON.parse(readFileSync(join(dir, 'data', 'meta.json'), 'utf8'));
     if (m && typeof m === 'object') meta = m;
   } catch { /* no hero */ }
-  return { slug, config, kpis, events, meta };
+  let casualties: DeathRow[] = [];
+  try {
+    const c = JSON.parse(readFileSync(join(dir, 'data', 'casualties.json'), 'utf8'));
+    if (Array.isArray(c)) casualties = c;
+  } catch { /* none */ }
+  return { slug, config, kpis, events, meta, casualties };
 }
 
 /** Count KPIs per counted noun (no period in the label): a noun counted once is the tracker's running total of it. */
@@ -539,7 +554,7 @@ export function checkAll(opts: { root?: string; now: Date; days?: number; tracke
   const days = opts.days ?? DEFAULT_DAYS;
   const to = opts.now.toISOString().slice(0, 10);
   const from = new Date(opts.now.getTime() - days * DAY).toISOString().slice(0, 10);
-  const report: ContradictionReport = { version: 1, generatedAt: opts.now.toISOString(), windowDays: days, trackersChecked: 0, kpisChecked: 0, count: 0, contradictions: [], heroCount: 0, hero: [] };
+  const report: ContradictionReport = { version: 1, generatedAt: opts.now.toISOString(), windowDays: days, trackersChecked: 0, kpisChecked: 0, count: 0, contradictions: [], heroCount: 0, hero: [], casualtyCount: 0, casualties: [] };
   for (const slug of readdirSync(join(root, 'trackers')).sort()) {
     if (opts.tracker && slug !== opts.tracker) continue;
     const t = loadTracker(root, slug, from, to);
@@ -555,10 +570,12 @@ export function checkAll(opts: { root?: string; now: Date; days?: number; tracke
       const c = checkKpi(slug, k, t.events, { uniqueCount });
       if (c) report.contradictions.push(c);
     }
+    report.casualties!.push(...(t.casualties ?? []).flatMap((r) => rowProblem(slug, r, t.kpis, year) ?? []));
     if (t.meta) report.hero!.push(...heroContradictions(slug, t.kpis, t.meta, year));
   }
   report.count = report.contradictions.length;
   report.heroCount = report.hero!.length;
+  report.casualtyCount = report.casualties!.length;
   report.statements = statementKpiFlags(root).filter((f) => !opts.tracker || f.tracker === opts.tracker);
   report.statementCount = report.statements.length;
   return report;
@@ -605,6 +622,11 @@ export function renderSummary(r: ContradictionReport): string {
   if (st.length) {
     lines.push('', `**KPI against dated statement:** ${st.length} mapped KPI(s) disagree with ontology/statements.`, '', '| tracker | KPI | KPI says | statement says | newer |', '|---|---|---|---|---|');
     for (const f of st) lines.push(`| ${f.tracker} | ${cell(f.label)} | ${cell(f.value)} (${f.kpiLastUpdated ?? 'undated'}) | ${cell(f.statement.value)} (as of ${f.statement.asOf}) | ${f.newer === 'statement' ? 'statement: apply-kpis fixes it' : 'KPI: a person must check'} |`);
+  }
+  const rows = r.casualties ?? [];
+  if (rows.length) {
+    lines.push('', `**Casualty rows their own tracker denies:** ${rows.length}. A person must check.`, '', '| tracker | row | says | but |', '|---|---|---|---|');
+    for (const c of rows) lines.push(`| ${c.tracker} | ${cell(c.category)} | ${cell(c.killed)} | ${cell(c.evidence)} |`);
   }
   return lines.join('\n') + '\n';
 }

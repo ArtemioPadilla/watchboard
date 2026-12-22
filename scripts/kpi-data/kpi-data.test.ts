@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { applyObservation, formatValue, leadingNumber, spliceKpi, type Mapping } from './apply';
 import { parseCsv, parseSource, sourceUrl, SourceError, type SourceSpec } from './sources';
 import { readMappings, runUpdate } from './cli';
@@ -127,6 +127,26 @@ describe('runUpdate', () => {
     expect(files).toEqual(['trackers/t/data/kpis.json']);
     expect(urls).toHaveLength(1);
     expect(JSON.parse(readFileSync(join(root, 'trackers/t/data/kpis.json'), 'utf8'))[0]).toMatchObject({ value: '6.25%', lastUpdated: TODAY });
+  });
+
+  // japan/boj-policy-rate, 2026-12-21: BIS ended on the 15th, the decision was on the 18th.
+  it('a series that ends before a recorded decision does not overwrite it', async () => {
+    const root = setup();
+    mkdirSync(join(root, 'ontology/statements'), { recursive: true });
+    const real = resolve(__dirname, '../../ontology/statements');
+    const st = { id: 'st-000000000001', subject: 'local:banxico', property: 'policyRate', value: { type: 'quantity', amount: 6, unit: 'percent' }, validFrom: '2026-12-18', sources: [{ url: 'https://www.banxico.org.mx/x', name: 'Banxico', tier: 1, tracker: 't', eventId: 'e' }], recordedAt: '2026-12-18T20:00:00Z', recordedBy: 'nightly' };
+    writeFileSync(join(root, 'ontology/statements/2026-12.json'), JSON.stringify({ version: 1, statements: [st] }));
+    writeFileSync(join(root, 'ontology/statements/subjects.json'), readFileSync(join(real, 'subjects.json')));
+    writeFileSync(join(root, 'ontology/statements/kpi-map.json'), JSON.stringify({ version: 1, kpis: [{ tracker: 't', kpiId: 'rate', subject: 'local:banxico', property: 'policyRate' }] }));
+    const path = join(root, 'trackers/t/data/kpis.json');
+    const before = readFileSync(path, 'utf8');
+    const { rows, files } = await runUpdate({ root, mappings: [m('rate')], today: TODAY, fetcher: async () => csv });
+    expect(rows[0]).toMatchObject({ outcome: 'behind', period: '2026-12-15' });
+    expect(files).toEqual([]);
+    expect(readFileSync(path, 'utf8')).toBe(before);
+    // Once the series reaches the decision it writes again.
+    const caughtUp = await runUpdate({ root, mappings: [m('rate')], today: '2026-12-22', fetcher: async () => csv.replace('2026-12-15,6.25', '2026-12-18,6') });
+    expect(caughtUp.rows[0]).toMatchObject({ outcome: 'changed', after: '6.00%' });
   });
 
   it('a failed fetch leaves the KPI as it was; dry run writes nothing', async () => {

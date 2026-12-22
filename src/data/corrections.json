@@ -43,5 +43,43 @@
       "es": "Cada duplicado se fusionó en un solo evento, con el texto más completo y la unión de fuentes y medios. La validación ahora falla ante un ID de evento repetido."
     },
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/406"
+  },
+  {
+    "id": "2026-12-22-ukraine-civilian-deaths",
+    "date": "2026-12-22",
+    "trackers": [
+      "ukraine-war"
+    ],
+    "sections": [
+      "casualties"
+    ],
+    "wrong": {
+      "en": "The table row \"Civilians — Killed (UN verified)\" read 58,930+. That is the UN's count of civilians killed and injured together through March 2026, not of deaths.",
+      "es": "La fila \"Civilians — Killed (UN verified)\" de la tabla decía 58,930+. Es la cuenta de la ONU de civiles muertos y heridos juntos hasta marzo de 2026, no la de muertos."
+    },
+    "fixed": {
+      "en": "The row now shows the UN's count of verified deaths, 17,994+ through October 2026, with almost 58,000 injured, its source and its date. New rows that state killed and injured as killed, or that disagree with the tracker's own figures, are no longer published.",
+      "es": "La fila muestra ahora los muertos verificados por la ONU, 17,994+ hasta octubre de 2026, con casi 58,000 heridos, su fuente y su fecha. Ya no se publican filas nuevas que den por muertos a muertos y heridos juntos ni que contradigan las cifras del propio tema."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/770"
+  },
+  {
+    "id": "2026-12-22-boj-rate",
+    "date": "2026-12-22",
+    "trackers": [
+      "japan"
+    ],
+    "sections": [
+      "kpis"
+    ],
+    "wrong": {
+      "en": "On December 21 Japan's policy rate went back to 1.25% and showed as falling. The public data series it is read from ended on December 15, before the Bank of Japan's decision of December 18.",
+      "es": "El 21 de diciembre la tasa de política monetaria de Japón volvió a 1.25 % y aparecía a la baja. La serie pública de la que se lee terminaba el 15 de diciembre, antes de la decisión del Banco de Japón del día 18."
+    },
+    "fixed": {
+      "en": "It shows 1.50%, up from 1.25%, as of December 18. A data series that ends before a recorded decision no longer overwrites it.",
+      "es": "Muestra 1.50 %, desde 1.25 %, al 18 de diciembre. Una serie que termina antes de una decisión registrada ya no la sobrescribe."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/770"
   }
 ]
