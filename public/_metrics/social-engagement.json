@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T05:31:25.709Z",
+  "generatedAt": "2026-12-22T05:31:19.513Z",
   "windowStart": "2026-11-23",
   "followers": {
-    "bluesky": 21,
+    "bluesky": 22,
     "telegram": 6
   },
   "sources": {
@@ -14,7 +14,7 @@
     "posthog": "ok"
   },
   "coverageStart": {
-    "telegram/tracker_update": "2026-12-14"
+    "telegram/tracker_update": "2026-12-15"
   },
   "rows": [
     {
@@ -281,12 +281,12 @@
       "kind": "alert",
       "week": "2026-W51",
       "posts": 37,
-      "likes": 3,
+      "likes": 4,
       "reposts": 2,
       "replies": 0,
       "quotes": 0,
-      "interactions": 5,
-      "interactionsPerPost": 0.14,
+      "interactions": 6,
+      "interactionsPerPost": 0.16,
       "langs": {
         "en": 37
       },
@@ -297,12 +297,12 @@
       "kind": "breaking",
       "week": "2026-W51",
       "posts": 35,
-      "likes": 1,
+      "likes": 2,
       "reposts": 1,
-      "replies": 1,
+      "replies": 2,
       "quotes": 0,
-      "interactions": 3,
-      "interactionsPerPost": 0.09,
+      "interactions": 5,
+      "interactionsPerPost": 0.14,
       "langs": {
         "en": 35
       },
@@ -425,15 +425,15 @@
       "channel": "bluesky",
       "kind": "alert",
       "week": "2026-W52",
-      "posts": 3,
-      "likes": 0,
-      "reposts": 0,
+      "posts": 8,
+      "likes": 1,
+      "reposts": 1,
       "replies": 0,
       "quotes": 0,
-      "interactions": 0,
-      "interactionsPerPost": 0,
+      "interactions": 2,
+      "interactionsPerPost": 0.25,
       "langs": {
-        "en": 3
+        "en": 8
       },
       "utmClicks": 0
     },
@@ -441,15 +441,15 @@
       "channel": "bluesky",
       "kind": "video_daily",
       "week": "2026-W52",
-      "posts": 1,
+      "posts": 2,
       "likes": 1,
       "reposts": 0,
       "replies": 0,
       "quotes": 0,
       "interactions": 1,
-      "interactionsPerPost": 1,
+      "interactionsPerPost": 0.5,
       "langs": {
-        "en": 1
+        "en": 2
       },
       "utmClicks": 0
     },
@@ -457,7 +457,7 @@
       "channel": "bluesky",
       "kind": "video_progress",
       "week": "2026-W52",
-      "posts": 1,
+      "posts": 2,
       "likes": 0,
       "reposts": 0,
       "replies": 0,
@@ -465,9 +465,37 @@
       "interactions": 0,
       "interactionsPerPost": 0,
       "langs": {
-        "en": 1
+        "en": 2
       },
       "utmClicks": 0
+    },
+    {
+      "channel": "bluesky",
+      "kind": "breaking",
+      "week": "2026-W52",
+      "posts": 0,
+      "likes": 0,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "interactions": 0,
+      "interactionsPerPost": null,
+      "langs": {},
+      "utmClicks": 6
+    },
+    {
+      "channel": "bluesky",
+      "kind": "digest",
+      "week": "2026-W52",
+      "posts": 0,
+      "likes": 0,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "interactions": 0,
+      "interactionsPerPost": null,
+      "langs": {},
+      "utmClicks": 1
     },
     {
       "channel": "telegram",
@@ -641,7 +669,7 @@
       "channel": "telegram",
       "kind": "tracker_update",
       "week": "2026-W51",
-      "posts": 85,
+      "posts": 75,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -697,7 +725,7 @@
       "channel": "telegram",
       "kind": "tracker_update",
       "week": "2026-W52",
-      "posts": 10,
+      "posts": 78,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -711,7 +739,7 @@
       "channel": "telegram",
       "kind": "alert",
       "week": "2026-W52",
-      "posts": 4,
+      "posts": 11,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -725,7 +753,7 @@
       "channel": "telegram",
       "kind": "video_daily",
       "week": "2026-W52",
-      "posts": 1,
+      "posts": 2,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -739,7 +767,7 @@
       "channel": "telegram",
       "kind": "video_progress",
       "week": "2026-W52",
-      "posts": 1,
+      "posts": 2,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -831,10 +859,10 @@
       "channel": "bluesky",
       "week": "2026-W51",
       "best": {
-        "kind": "digest",
-        "url": "https://bsky.app/profile/watchboard.bsky.social/post/3n4v72xk5ks2g",
-        "text": "🛸 The Pentagon released a ninth PURSUE tranche on Dec 11: 81 files, 58 of them on the…",
-        "createdAt": "2026-12-17T19:18:32.223Z",
+        "kind": "breaking",
+        "url": "https://bsky.app/profile/watchboard.bsky.social/post/3n4twus7ls32b",
+        "text": "🛕 Thailand's military said on Dec 14 that 822 PMN-2 mines were found as of September…",
+        "createdAt": "2026-12-17T07:19:15.652Z",
         "interactions": 2
       },
       "worst": {
@@ -844,17 +872,17 @@
         "createdAt": "2026-12-14T00:45:53.638Z",
         "interactions": 0
       },
-      "worstTies": 98
+      "worstTies": 96
     },
     {
       "channel": "bluesky",
       "week": "2026-W52",
       "best": {
-        "kind": "video_daily",
-        "url": "https://bsky.app/profile/watchboard.bsky.social/post/3n55f4jwmns4d",
-        "text": "📊 Today's brief: Saudi-led coalition says Houthi drone struck Khazeen Gas Co in Jeddah…",
-        "createdAt": "2026-12-21T01:28:05.563Z",
-        "interactions": 1
+        "kind": "alert",
+        "url": "https://bsky.app/profile/watchboard.bsky.social/post/3n566hadn32ze",
+        "text": "🇱🇧 Lebanon judge issues arrest warrant for ex-army chief over Beirut blast",
+        "createdAt": "2026-12-21T09:01:28.148Z",
+        "interactions": 2
       },
       "worst": {
         "kind": "alert",
@@ -863,7 +891,7 @@
         "createdAt": "2026-12-21T00:01:08.407Z",
         "interactions": 0
       },
-      "worstTies": 4
+      "worstTies": 10
     }
   ],
   "notes": [
