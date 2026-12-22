@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { movedByLayout, sectionInView, topicTarget } from './topic-client';
+import { arrivalStep, sectionInView, topicTarget } from './topic-client';
 
 describe('topicTarget', () => {
   it('follows the section addresses of the old page', () => {
@@ -24,13 +24,18 @@ describe('sectionInView', () => {
   it('is none above the first one', () => expect(sectionInView([{ id: 'a', top: 400 }], 200)).toBeNull());
 });
 
-describe('movedByLayout', () => {
-  it('is what pushes a section down, not a scroll', () => {
-    expect(movedByLayout({ top: 900, short: false }, { top: 1400, short: false })).toBe(true);
-    expect(movedByLayout({ top: 900, short: false }, { top: 904, short: false })).toBe(false);
+describe('arrivalStep', () => {
+  const at = (goal: number, scrollY: number, was: number, arrived: boolean) => arrivalStep({ goal, at: scrollY, was, arrived });
+  it('stays where the section is', () => {
+    expect(at(5900, 5903, 5900, false)).toBe('stay');
+    expect(at(5960, 5960, 5900, true)).toBe('stay');
   });
-  it('is also a page that has grown enough to bring its last section to the top', () => {
-    expect(movedByLayout({ top: 5000, short: true }, { top: 5000, short: false })).toBe(true);
-    expect(movedByLayout({ top: 5000, short: true }, { top: 5000, short: true })).toBe(false);
+  it('corrects the scroll that never got there, short or long, moved page or not', () => {
+    expect(at(5966, 6463, 5966, false)).toBe('correct');
+    expect(at(5966, 5898, 5898, false)).toBe('correct');
+  });
+  it('follows a section the page pushed away, and lets go of a reader who went on', () => {
+    expect(at(5966, 5898, 5898, true)).toBe('correct');
+    expect(at(5966, 7200, 5966, true)).toBe('leave');
   });
 });

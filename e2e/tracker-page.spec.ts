@@ -32,7 +32,12 @@ test.describe("A topic's page", () => {
     const bar = page.locator('.topic-bar');
     const link = bar.locator('a[href="#sec-contested"]');
     await link.click();
-    await expect.poll(() => page.evaluate(() => Math.round(document.getElementById('sec-contested')!.getBoundingClientRect().top))).toBeLessThan(200);
+    // At its top, not past it: the page grows on the way there, and the animated scroll used to end 500 px further down.
+    await expect(link).toHaveAttribute('aria-current', 'true');
+    await expect.poll(() => page.evaluate(() => {
+      const top = Math.round(document.getElementById('sec-contested')!.getBoundingClientRect().top);
+      return top >= 0 && top < 200;
+    })).toBe(true);
     // Stuck to the top, still there to go somewhere else.
     await expect(bar).toBeInViewport();
     await expect(link).toHaveAttribute('aria-current', 'true');
