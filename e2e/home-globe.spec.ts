@@ -66,6 +66,35 @@ test.describe('Homepage globe markers', () => {
     expect(new Set(after.events)).toEqual(new Set(['sheinbaum-presidency']));
   });
 
+  test('no counter covers another, however late the machine draws them', async ({ page }) => {
+    // On a phone the globe is small and its groups close. The counters used to
+    // be placed 60 ms after asking for them; a slow machine had not drawn them
+    // yet, and with a still camera nothing placed them again.
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./#map', { waitUntil: 'load' });
+    await aim(page, 31, 35, 1.95);
+    await expect.poll(() => page.locator('.cc-cluster').count(), { timeout: 30_000 }).toBeGreaterThan(4);
+    // Nothing else left to place them: the last regrouping of the page load is over.
+    await page.waitForTimeout(2_000);
+    // The late machine, without waiting for one: the camera is still, and the
+    // globe puts its counters in the page after everything else has finished.
+    await page.evaluate(() => {
+      const wraps = [...document.querySelectorAll<HTMLElement>('.cc-cluster')];
+      for (const el of wraps) el.classList.remove('cc-cluster--crowded');
+      const last = wraps.at(-1)!;
+      last.parentElement!.append(last);
+    });
+    const nearest = () => page.evaluate(() => {
+      const at = [...document.querySelectorAll<HTMLElement>('.cc-cluster-count')]
+        .filter((el) => getComputedStyle(el).visibility === 'visible' && getComputedStyle(el.parentElement!).display !== 'none')
+        .map((el) => { const r = el.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+      const gaps = at.flatMap((a, i) => at.slice(i + 1).map((b) => Math.hypot(a.x - b.x, a.y - b.y)));
+      return at.length > 1 ? Math.min(...gaps) : -1;
+    });
+    await expect.poll(nearest, { timeout: 15_000 }).toBeGreaterThanOrEqual(24);
+  });
+
   test('unverified candidates at one place merge into one pin of the worst severity', async ({ page }) => {
     const now = Date.now();
     const entry = (id: string, severity: string, minutes: number) => ({

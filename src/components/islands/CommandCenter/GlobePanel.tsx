@@ -637,7 +637,18 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
     if (declutterFrameRef.current) return;
     declutterFrameRef.current = requestAnimationFrame(declutterCounters);
   }
-  useEffect(() => () => cancelAnimationFrame(declutterFrameRef.current), []);
+  // globe.gl puts a new badge in the page whenever it next draws, and the
+  // camera may never move again: place the counters when they come and go, not
+  // some milliseconds after asking for them (on a slow machine 60 ms was too
+  // soon, and they stayed on top of one another).
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const seen = new MutationObserver((changes) => {
+      if (changes.some((c) => [...c.addedNodes, ...c.removedNodes].some((n) => n instanceof HTMLElement && n.classList.contains('cc-cluster')))) scheduleDeclutter();
+    });
+    seen.observe(containerRef.current, { childList: true, subtree: true });
+    return () => { seen.disconnect(); cancelAnimationFrame(declutterFrameRef.current); };
+  }, []);
 
   // Initialize globe
   useEffect(() => {
@@ -999,9 +1010,6 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       });
     }
     globe.htmlElementsData(htmlPins);
-    // globe.gl builds the new pins on its next update; place them after it.
-    const timer = setTimeout(scheduleDeclutter, 60);
-    return () => clearTimeout(timer);
   }, [htmlPins, loading]);
 
   // The WebGL canvas had no role and no name (A11Y-06); its text
