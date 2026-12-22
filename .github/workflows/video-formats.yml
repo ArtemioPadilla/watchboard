@@ -137,7 +137,8 @@ jobs:
       # remote itself.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
+          # A dry run posts and commits nothing: it tries the branch it was started from.
+          ref: ${{ env.PUBLISH == 'true' && 'main' || github.sha }}
           persist-credentials: false
 
       - name: Run date
@@ -286,6 +287,8 @@ jobs:
       # spent on a cut nobody receives. A dry run can ask for it as an artifact.
       - name: Is there a Spanish cut to make
         id: es
+        # Nothing about the Spanish cut may stop the English one.
+        continue-on-error: true
         if: steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
         env:
           HAS_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES != '' || (secrets.BLUESKY_HANDLE_ES != '' && secrets.BLUESKY_PASSWORD_ES != '') }}
@@ -302,6 +305,7 @@ jobs:
 
       - name: Snapshot before the translator
         id: confine_es
+        continue-on-error: true
         if: steps.es.outputs.on == 'true'
         run: npx --yes tsx@4 scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-es.json" --allow video/output/formats/es-strings.json
 
@@ -493,7 +497,7 @@ jobs:
       # Time-boxed: the commit must still happen.
       - name: Make the Spanish cut
         id: es_cut
-        if: steps.es.outputs.on == 'true' && steps.translate.outcome == 'success' && steps.qa.outputs.ok == 'true'
+        if: steps.es.outputs.on == 'true' && steps.confine_es.outcome == 'success' && steps.translate.outcome == 'success' && steps.qa.outputs.ok == 'true'
         continue-on-error: true
         timeout-minutes: 15
         env:
@@ -516,6 +520,20 @@ jobs:
           cli check --dir output/formats-es --in "$OUT" --name "${FORMAT} (es) check"
           cli publish-data --dir output/formats-es --out output/formats-es/post-data.json
           echo "file=video/${OUT}" >> "$GITHUB_OUTPUT"
+
+      # A missing cut is said, not left to be noticed: the English video went out either way.
+      - name: Say when the Spanish cut is missing
+        if: ${{ !cancelled() && steps.qa.outputs.ok == 'true' && (steps.es.outcome == 'failure' || (steps.es.outputs.on == 'true' && steps.es_cut.outputs.file == '')) }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          WHY: "request ${{ steps.es.outcome }}, translation ${{ steps.translate.outcome }}, cut ${{ steps.es_cut.outcome }}"
+        run: |
+          echo "::warning::No Spanish cut of the ${FORMAT}: ${WHY}"
+          if [ "$PUBLISH" = "true" ]; then
+            bash scripts/ci/ops-alert.sh "🎬 No Spanish cut of the ${FORMAT} video today (${WHY}). The English one is not affected."
+          fi
 
       - name: Upload the Spanish cut
         if: ${{ !cancelled() && steps.es.outputs.on == 'true' }}
