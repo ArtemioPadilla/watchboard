@@ -15,7 +15,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 3 | 0.1 · Cifra de la ONU y comparador de muertes | — | ☑ |
 | 4 | 0.2 · Citas, curvas y posturas: solo con respaldo | — | ☑ |
 | 5 | 0.3 · Fechas visibles y textos internos | 0.2 | ☑ |
-| 6 | 1.1 · Medir lo que hace el lector | — | ☐ |
+| 6 | 1.1 · Medir lo que hace el lector | — | ☑ |
 | 7 | T1 · Cola de noticias, triage e incidentes | U1 | ☐ |
 | 8 | 1.2 · Selección diaria de cinco historias | 1.1 | ☐ |
 | 9 | 1.3 · Páginas `/today/` y `/es/hoy/` | 1.2 | ☐ |
@@ -102,6 +102,7 @@ La noche retenida trae **45 eventos nuevos en 28 trackers, 36 cambios de KPI y 1
 - En 30 días, 410 sesiones entraron por una página de tema y `tracker_viewed` solo se registró 36 veces. PostHog carga cuando la página queda libre y el evento se dispara antes, así que se pierde en silencio. `trackEvent()` en `src/lib/analytics.ts` tiene el mismo defecto.
 - Cola en memoria hasta que PostHog exista, como ya hace `csp-report.ts`. Eventos nuevos: edición abierta y terminada, seguir, copiar cita, capítulo avanzado, clic en fuente, suscripción.
 - Respeta Do Not Track y no identifica a nadie. Va antes de lo demás para tener una línea base de comparación.
+- **Cómo quedó.** Un evento espera hasta 60 segundos a PostHog y conserva la página y la hora en que ocurrió. Nuevos: evento abierto, clic en fuente (solo el medio), seguir un tema, enlace copiado, boletín y avisos. Los de la edición, la cita y los capítulos se añaden con sus páginas (1.3, 3.2 y 2.3).
 
 **1.2 · Selección diaria de cinco historias.**
 - `src/lib/edition.ts` (puro) elige y `edition.yml` (nuevo, 11:43 UTC, 5:43 en Ciudad de México) escribe `public/_edition/AAAA-MM-DD.json`. Es el único que escribe ahí, y no depende del nightly.

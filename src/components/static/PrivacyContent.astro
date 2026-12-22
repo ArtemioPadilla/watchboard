@@ -43,13 +43,13 @@ const REPO = 'https://github.com/ArtemioPadilla/watchboard';
   <h2 id="analytics">{es ? 'Analítica' : 'Analytics'}</h2>
   {es ? (
     <ul>
-      <li><strong>PostHog</strong> (servidores en EE. UU.): páginas vistas, salidas de página, clics en enlaces y botones, métricas de rendimiento (Web Vitals) y avisos de errores de la política de seguridad del navegador. <strong>No grabamos sesiones</strong> ni mostramos encuestas, y no creamos perfiles con nombre: no sabemos quién eres. Si tu navegador envía <strong>Do Not Track</strong>, PostHog no recoge nada.</li>
+      <li><strong>PostHog</strong> (servidores en EE. UU.): páginas vistas, salidas de página, clics en enlaces y botones, lo que haces con el contenido (el tema o evento que abres, seguir un tema, abrir una fuente, copiar un enlace, cuántas letras tiene una búsqueda pero no cuáles), métricas de rendimiento (Web Vitals) y avisos de errores de la política de seguridad del navegador. <strong>No grabamos sesiones</strong> ni mostramos encuestas, y no creamos perfiles con nombre: no sabemos quién eres. Si tu navegador envía <strong>Do Not Track</strong>, PostHog no recoge nada.</li>
       <li><strong>Cloudflare Web Analytics</strong>: conteos agregados de visitas, sin cookies.</li>
       <li>Para qué: saber qué se lee y qué falla, para mejorar el sitio.</li>
     </ul>
   ) : (
     <ul>
-      <li><strong>PostHog</strong> (US servers): page views, page leaves, clicks on links and buttons, performance metrics (Web Vitals) and reports of browser security-policy errors. <strong>No session recording</strong> and no surveys, and no named profiles: we do not know who you are. If your browser sends <strong>Do Not Track</strong>, PostHog collects nothing.</li>
+      <li><strong>PostHog</strong> (US servers): page views, page leaves, clicks on links and buttons, what you do with the content (the topic or event you open, following a topic, opening a source, copying a link, how many letters a search has but not which ones), performance metrics (Web Vitals) and reports of browser security-policy errors. <strong>No session recording</strong> and no surveys, and no named profiles: we do not know who you are. If your browser sends <strong>Do Not Track</strong>, PostHog collects nothing.</li>
       <li><strong>Cloudflare Web Analytics</strong>: aggregate visit counts, no cookies.</li>
       <li>Why: to learn what is read and what breaks, to improve the site.</li>
     </ul>

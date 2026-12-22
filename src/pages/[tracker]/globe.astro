@@ -81,12 +81,9 @@ const missionUrl = data.missionTrajectory ? `${basePath}api/mission/${config.slu
     </div>
   </div>
 
-  <script define:vars={{ trackerSlug: config.slug, startDate: config.startDate ?? null, serverDayCount: meta.dayCount ?? null }}>
-    if (window.posthog) {
-      window.posthog.register({ tracker_slug: trackerSlug });
-      window.posthog.capture('globe_opened', { tracker_slug: trackerSlug });
-    }
-
+  {/* Read by installPageAnalytics() (src/lib/analytics.ts). */}
+  <div hidden data-view="globe_opened" data-tracker-slug={config.slug}></div>
+  <script define:vars={{ startDate: config.startDate ?? null, serverDayCount: meta.dayCount ?? null }}>
     // Day count for mini-HUD
     if (startDate) {
       const el = document.getElementById('globe-day-count');
