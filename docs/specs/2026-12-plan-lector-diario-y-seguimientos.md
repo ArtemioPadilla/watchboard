@@ -12,7 +12,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 |---|---|---|---|
 | 1 | U1 · Un archivo roto no detiene la noche | — | ☑ |
 | 2 | U2 · Recuperar la noche del 21 | — | ☑ #765 |
-| 3 | 0.1 · Cifra de la ONU y comparador de muertes | — | ☐ |
+| 3 | 0.1 · Cifra de la ONU y comparador de muertes | — | ☑ |
 | 4 | 0.2 · Citas, curvas y posturas: solo con respaldo | — | ☐ |
 | 5 | 0.3 · Fechas visibles y textos internos | 0.2 | ☐ |
 | 6 | 1.1 · Medir lo que hace el lector | — | ☐ |
