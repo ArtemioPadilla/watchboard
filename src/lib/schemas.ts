@@ -192,6 +192,8 @@ export const TimelineEventSchema = z.object({
 export const TimelineEraSchema = z.object({
   era: z.string(),
   events: z.array(TimelineEventSchema),
+  /** Set by the loader on the era the daily files make (data.ts), never in a file. */
+  daily: z.literal(true).optional(),
 });
 
 // ── Shared field schemas ──

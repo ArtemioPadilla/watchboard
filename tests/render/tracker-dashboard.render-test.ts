@@ -92,8 +92,7 @@ describe(`/${SLUG}/ in every locale`, () => {
       const byName = new Map(islands(page).map(i => [i.name, i.props]));
       // The pre-F-01 localized fork inlined these two (5.1 MB and 2.6 MB).
       expect(byName.has('IntelMap')).toBe(false);
-      expect(byName.has('TimelineSection')).toBe(false);
-      for (const loader of ['TopicMap', 'TimelineSectionLoader']) {
+      for (const loader of ['TopicMap', 'TopicChapters']) {
         expect(byName.get(loader), loader).toMatch(/"dataUrl":\[0,"\/api\/data\/[^"]*iran-conflict\.json"\]/);
       }
     });
@@ -302,9 +301,21 @@ describe('English fallback text on localized pages carries lang="en"', () => {
     expect(await figures({ locale: 'en', english: true })).not.toContain('lang="en"');
   });
 
-  it('the timeline gets the English list, or is told its whole payload is English', () => {
+  it('the names and dates of the chapters are in the page, in its language where there is one', () => {
     for (const { locale } of ROUTES) {
-      const props = islands(html.get(locale)!).find((i) => i.name === 'TimelineSectionLoader')!.props;
+      const page = clean(html.get(locale)!);
+      const nav = /<nav class="chap-nav[\s\S]*?<\/nav>/.exec(page)![0];
+      const items = nav.match(/<li>[\s\S]*?<\/li>/g)!;
+      expect(items.length, locale).toBeGreaterThan(2);
+      expect(nav.match(/aria-current="step"/g)).toHaveLength(1);
+      expect(items.at(-1)).toContain({ en: 'The latest', es: 'Lo más reciente', fr: 'Le plus récent', pt: 'O mais recente' }[locale]);
+      expect(items[0]).toMatch(/class="chap-when">[^<]*\d{4}/);
+    }
+  });
+
+  it('the chapters get the English list, or is told its whole payload is English', () => {
+    for (const { locale } of ROUTES) {
+      const props = islands(html.get(locale)!).find((i) => i.name === 'TopicChapters')!.props;
       const url = /"dataUrl":\[0,"([^"]*)"\]/.exec(props)![1];
       const englishPayload = locale !== 'en' && !url.includes(`/api/data/${locale}/`);
       expect(props, locale).toContain(`"allEnglish":[0,${englishPayload}]`);

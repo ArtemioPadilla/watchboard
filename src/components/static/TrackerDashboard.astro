@@ -5,7 +5,7 @@
  * `src/pages/[tracker]/index.astro` and its `es/`, `fr/`, `pt/` copies are
  * one-line wrappers around it.
  *
- * All of it is in the HTML but the map and the timeline, which fetch the
+ * All of it is in the HTML but the map and the events of each chapter, which fetch the
  * dashboard payload (`/api/data/{slug}.json`, or the localized sibling when
  * the tracker has a current translation) once, when they come into view.
  */
@@ -27,7 +27,7 @@ import RelatedTrackers from './RelatedTrackers.astro';
 import KeyActors from './KeyActors.astro';
 import SharedHappenings from './SharedHappenings.astro';
 import SearchFacets from './SearchFacets.astro';
-import TimelineSectionLoader from '../islands/TimelineSectionLoader';
+import TopicChapters from '../islands/TopicChapters';
 import TopicMap from '../islands/TopicMap';
 import DegradedSources from '../islands/shared/DegradedSources';
 
@@ -43,6 +43,7 @@ import { flattenTimelineEvents } from '../../lib/timeline-utils';
 import { trackerDataUrl } from '../../lib/tracker-data-payload';
 import { FALLBACK_LANG, NO_FALLBACK } from '../../lib/fallback-lang';
 import { isLiveTracker } from '../../lib/time-window';
+import { chapters } from '../../lib/chapters';
 import { countryName } from '../../lib/country-names';
 import { jsonLd } from '../../lib/json-ld';
 import { t, tf, type Locale } from '../../i18n/translations';
@@ -197,7 +198,7 @@ const pageDescription = dashboardDescription({ locale, configDescription: config
     {has('timeline') && (
       <section class="topic-section" id={SECTION_ANCHOR.timeline}>
         <h2 lang={title('timeline').lang}>{title('timeline').label}</h2>
-        <TimelineSectionLoader client:visible={{ rootMargin: '300px' }} dataUrl={dataUrl} locale={locale} allEnglish={payloadAllEnglish} />
+        <TopicChapters client:visible={{ rootMargin: '300px' }} trackerSlug={slug} basePath={basePath} chapters={chapters(data.timeline, { today, locale, englishEras: fallback.eras })} dataUrl={dataUrl} locale={locale} allEnglish={payloadAllEnglish} categories={config.map?.categories} mapBounds={config.map?.bounds} mapProfile={resolveMapProfile(config)} />
       </section>
     )}
     {has('casualties') && <CasualtyTable casualties={data.casualties} title={title('casualties')} live={live} locale={locale} english={english.casualties} />}

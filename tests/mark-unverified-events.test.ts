@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { markAll, planMarks, clearableMark, applyChangesToCopy } from '../scripts/mark-unverified-events';
-import { UnverifiedBadge } from '../src/components/islands/TimelineSection';
+import { UnverifiedBadge } from '../src/components/islands/TopicChapters';
 
 const deadlyTier4 = { id: 'a', year: 'Dec 1, 2026', title: 'Gunmen kill 20 in Plateau State', type: 'security', detail: 'd', sources: [{ name: 'Vanguard', tier: 4, url: 'https://news.google.com/rss/articles/X' }] };
 const deadlyReuters = { id: 'b', year: 'Dec 1, 2026', title: 'Strike kills 4', type: 'military', detail: 'd', sources: [{ name: 'Reuters', tier: 2, url: 'https://www.reuters.com/x' }] };

@@ -24,7 +24,7 @@ export const WORDS_PER_TYPE = 4;
  * Raw words per type id, most used first: the aliases of the vocabulary
  * ranked by their event count in ontology/event-types-audit.json. The words
  * matter because the site still colours and labels events by the raw word
- * ("military", "diplomatic"…: TimelineSection, MapEventsPanel), so the agent
+ * ("military", "diplomatic"…: the maps' time bar), so the agent
  * keeps writing the familiar words and each one resolves to the fixed type.
  */
 export function wordsByType(vocab: EventTypesFile, counts: Map<string, number>): Map<string, string[]> {
