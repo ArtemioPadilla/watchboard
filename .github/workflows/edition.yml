@@ -1,0 +1,164 @@
+name: Daily edition
+
+# The day's edition (plan 1.2): at most five stories chosen by rules
+# (src/lib/edition.ts) from what the trackers already filed and verified. One
+# short session translates them and says in one sentence why each matters;
+# scripts/edition/judge.ts decides what of that is kept. If the session fails
+# the edition goes out with the events' own text.
+#
+# Only writer of public/_edition/ (tests/ci/edition-workflow.test.ts).
+# It does not wait for the nightly (14:00 UTC): the heavy scan files events
+# around the clock, and a morning edition has to be there in the morning.
+on:
+  schedule:
+    # 5:43 in Mexico City; the deploy it starts takes about 20 minutes.
+    - cron: '43 11 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Write the edition again although today already has one'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  # `gh workflow run deploy.yml` after the commit (a GITHUB_TOKEN push starts no workflow).
+  actions: write
+
+concurrency:
+  group: edition
+  cancel-in-progress: false
+
+jobs:
+  edition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Choose the stories
+        id: plan
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          date=$(date -u +%Y-%m-%d)
+          echo "date=$date" >> "$GITHUB_OUTPUT"
+          args=(plan --date "$date")
+          if [ "$FORCE" = "true" ]; then args+=(--force); fi
+          rc=0
+          npx tsx scripts/edition/cli.ts "${args[@]}" || rc=$?
+          if [ -f .edition/selection.md ]; then cat .edition/selection.md >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ "$rc" -eq 78 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            if [ ! -f "public/_edition/$date.json" ]; then echo "thin=true" >> "$GITHUB_OUTPUT"; fi
+            exit 0
+          fi
+          [ "$rc" -eq 0 ] || exit "$rc"
+          bash scripts/ci/set-output-file.sh rules .edition/prompt.txt
+
+      - name: Alert when there are not enough stories
+        if: steps.plan.outputs.thin == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          echo "::warning::No edition today: fewer than three stories qualify"
+          bash scripts/ci/ops-alert.sh "🗞️ No edition today: fewer than three stories qualify, so the site keeps yesterday's (see the run's summary)."
+
+      - name: Snapshot before the agent
+        id: confine
+        if: steps.plan.outputs.skip != 'true'
+        run: npx --yes tsx@4 scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-edition.json" --allow .edition/raw.json
+
+      - name: Translate and explain (Claude)
+        id: texts
+        if: steps.plan.outputs.skip != 'true'
+        continue-on-error: true
+        timeout-minutes: 10
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
+        with:
+          github_token: ${{ github.token }}
+          allowed_bots: "github-actions[bot]"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: false
+          claude_args: >-
+            --allowedTools "Read,Edit(/.edition/raw.json)"
+            --max-turns 12 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+          prompt: |
+            Write the texts of today's Watchboard edition. Work alone: no sub-agents or background tasks, and read no file other than the context file named below.
+
+            ${{ steps.plan.outputs.rules }}
+
+      - name: Confine the agent's writes
+        if: ${{ !cancelled() && steps.confine.outcome == 'success' }}
+        env:
+          CONFINE_SHA: ${{ steps.confine.outputs.sha }}
+          CONFINE_CHECKER: ${{ steps.confine.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-edition.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine-edition.json.mjs" check --state "$RUNNER_TEMP/confine-edition.json" --sha "$CONFINE_SHA" --allow .edition/raw.json
+
+      - name: Judge the texts and write the edition
+        id: finish
+        if: steps.plan.outputs.skip != 'true'
+        env:
+          DATE: ${{ steps.plan.outputs.date }}
+          EXECUTION_FILE: ${{ steps.texts.outputs.execution_file }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          npx tsx scripts/edition/cli.ts finish --date "$DATE"
+          cat .edition/judge.md >> "$GITHUB_STEP_SUMMARY"
+          if [ ! -s .edition/raw.json ]; then
+            quota=$(npx tsx scripts/metrics/quota.ts read --file "${EXECUTION_FILE:-}" --source edition 2>/dev/null | grep -v '^::' | head -1 || true)
+            echo "::warning::The session wrote nothing (${quota:-quota unknown}); the edition goes out with the events' own text"
+            bash scripts/ci/ops-alert.sh "🗞️ Today's edition goes out without its Spanish and its 'why it matters': the session wrote nothing (${quota:-quota unknown})."
+          fi
+
+      - name: Commit the edition
+        id: push
+        if: steps.plan.outputs.skip != 'true'
+        env:
+          DATE: ${{ steps.plan.outputs.date }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PUSH_STATE_HINT: 'The edition did not reach main; dispatch edition.yml again.'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # claude-code-action points git at its own token and revokes it when it ends.
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add "public/_edition/$DATE.json"
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -m "chore(edition): $DATE"
+          bash scripts/ci/push-state.sh "edition-$DATE" 5
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger deploy
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run deploy.yml --repo "$REPO" --ref main
+
+      - name: Alert on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: bash scripts/ci/ops-alert.sh "🗞️ The daily edition failed; the site keeps the last one."

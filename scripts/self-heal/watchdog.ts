@@ -85,6 +85,8 @@ export const WATCHED: readonly WatchedWorkflow[] = [
   { file: 'telegram-notify.yml', label: 'Telegram updates', cadenceH: 12, failingAfter: 1, dispatch: false, rerun: false, note: 'posts in public' },
   // Hourly 07-23 UTC: the night gap is 8 h by design.
   { file: 'post-social-queue.yml', label: 'social posting', cadenceH: 8, failingAfter: 1, dispatch: false, rerun: false, note: 'posts in public' },
+  // Dispatching it again is safe: a day that already has its edition is skipped.
+  { file: 'edition.yml', label: 'daily edition', cadenceH: 24, failingAfter: 1, dispatch: true, rerun: true },
   { file: 'metrics-daily.yml', label: 'daily metrics', cadenceH: 24, failingAfter: 1, dispatch: true, rerun: true },
   { file: 'credential-canary.yml', label: 'credential canary', cadenceH: 3, failingAfter: 1, dispatch: false, rerun: false, note: 'its schedule is the check' },
 ];

@@ -42,6 +42,7 @@ on:
       - Post Social Queue
       - Daily Metrics (latency, audience, GitHub traffic)
       - Credential Canary
+      - Daily edition
     types: [completed]
   workflow_dispatch:
     inputs:

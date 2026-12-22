@@ -17,7 +17,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 5 | 0.3 · Fechas visibles y textos internos | 0.2 | ☑ |
 | 6 | 1.1 · Medir lo que hace el lector | — | ☑ |
 | 7 | T1 · Cola de noticias, triage e incidentes | U1 | ☐ |
-| 8 | 1.2 · Selección diaria de cinco historias | 1.1 | ☐ |
+| 8 | 1.2 · Selección diaria de cinco historias | 1.1 | ☑ |
 | 9 | 1.3 · Páginas `/today/` y `/es/hoy/` | 1.2 | ☐ |
 | 10 | 1.4 · Menú común | 1.3 | ☐ |
 | 11 | 1.5 · Portada con la edición primero | 1.3, 1.4 | ☐ |
@@ -109,6 +109,7 @@ La noche retenida trae **45 eventos nuevos en 28 trackers, 36 cambios de KPI y 1
 - Reglas: eventos de las últimas 48 horas, no incluidos en las 7 ediciones previas. Puntúan los medios independientes (`ontology/coverage/`), el tier de la fuente, los temas que toca y la cercanía con México y América Latina. Máximo dos de conflicto y uno por tema; al menos una historia que no sea de conflicto. Si solo hay tres que cumplan, salen tres y se dice.
 - Texto: título y dos frases tomadas del evento. Una sesión corta escribe "por qué importa" en inglés y español y traduce lo que falte; las reglas de `social-judge.ts` rechazan cualquier cifra que no esté en los datos. Si la sesión falla, la edición sale sin esa línea.
 - Pruebas: 14 días reales repetidos, con la mezcla y la ausencia de repetidos comprobadas.
+- **Cómo quedó.** Además pide dos medios distintos y no más de dos historias por país, y reserva un lugar para México o América Latina cuando hay algo que lo merezca. El filtro también rechaza nombres, conteos con letra y "el primero" o "el peor" que nadie dijo. La sesión elige hasta tres fechas próximas entre las que los eventos mencionan.
 
 **1.3 · Páginas `/today/` y `/es/hoy/`.**
 - Una página que se lee de arriba abajo y **termina**: cinco historias, qué viene, y "eso es todo por hoy" con la edición de ayer a un toque. Archivo por fecha, tarjeta para compartir y RSS.
