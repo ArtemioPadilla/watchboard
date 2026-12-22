@@ -16,6 +16,7 @@
 import { readFileSync } from 'node:fs';
 import type { Feature, FeatureCollection, Geometry, Position } from 'geojson';
 import type { Cam } from './types.js';
+import { viewBox } from './camera.js';
 
 export const NATURAL_EARTH = {
   release: 'v5.1.2',
@@ -39,10 +40,7 @@ export const DETAIL_SCALE = 1400;
 /** The lon/lat box a camera shows on a 1080×1920 frame (with a margin), or null at globe zoom. */
 export function camBox(cam: Cam, margin = 1.25): BBox | null {
   if (cam.scale < DETAIL_SCALE) return null;
-  const halfW = Math.asin(Math.min(1, (540 * margin) / cam.scale)) * (180 / Math.PI);
-  const halfH = Math.asin(Math.min(1, (960 * margin) / cam.scale)) * (180 / Math.PI);
-  const cos = Math.max(0.2, Math.cos((cam.lat * Math.PI) / 180));
-  return [cam.lon - halfW / cos, Math.max(-89, cam.lat - halfH), cam.lon + halfW / cos, Math.min(89, cam.lat + halfH)];
+  return viewBox(cam, margin);
 }
 
 export const unionBox = (a: BBox, b: BBox): BBox => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])];

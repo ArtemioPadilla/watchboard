@@ -8,8 +8,34 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { sniffImage } from '../../../scripts/lib/image-probe.js';
+import { imageGate } from '../../../scripts/lib/source-text.js';
 
 export const PHOTO_MIN = { width: 640, height: 320 };
+
+/**
+ * Hosts that serve what a social post attached, not an article's photo: a
+ * Reuters breaking post's generic "BREAKING NEWS" card filled the Saudi story
+ * of the 2026-12-21 brief. The map tells the story better than that.
+ */
+const SOCIAL_IMAGE_HOST = /(^|\.)(cdn\.bsky\.app|video\.bsky\.app|pbs\.twimg\.com|cdninstagram\.com|fbcdn\.net|telesco\.pe|cdn-telegram\.org)$/i;
+
+/**
+ * Whether a story may show its event's picture, from URLs alone (the bytes
+ * are checked by fetchPhoto): the nightly's own gate (scripts/lib/source-text.ts
+ * imageGate: no page URL, avatar, logo or placeholder, no live blog, whose
+ * og:image is the blog's header and not this event — a burning tanker under
+ * a threat by Iran's Rezaei on 2026-12-16), and no social-network image.
+ */
+export function photoGate(image: string | undefined, sourceUrls: readonly (string | undefined)[]): { ok: true } | { ok: false; reason: string } {
+  const gate = imageGate(image, sourceUrls);
+  if (!gate.ok) return { ok: false, reason: gate.reason ?? 'refused' };
+  try {
+    if (SOCIAL_IMAGE_HOST.test(new URL(image!).hostname)) return { ok: false, reason: 'social-network image' };
+  } catch {
+    return { ok: false, reason: 'not a URL' };
+  }
+  return { ok: true };
+}
 const MAX_BYTES = 8 * 1024 * 1024;
 
 export interface FetchedPhoto {

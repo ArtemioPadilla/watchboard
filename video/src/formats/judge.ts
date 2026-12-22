@@ -23,7 +23,7 @@ import { extractFigures, figureSet, isGrounded } from '../../../scripts/lib/soci
 import type { KpiRecord, SourceRef } from './data.js';
 import type { BriefContext, DeepContext, StoryContext } from './context.js';
 import { MONTHS, shortDate } from './dates.js';
-import { featureByName, fitCam, fitFeature, offsetCam, toPlace } from './places.js';
+import { featureByName, fitCam, fitFeature, offsetCam, storyCam, toPlace } from './places.js';
 import {
   AI_LABEL,
   BriefScriptSchema,
@@ -123,9 +123,32 @@ export function shortHeadline(title: string, max = 72): string {
   return cut > 0 ? title.slice(0, cut) : title;
 }
 
+const outletKey = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/\s*\([^)]*\)\s*/g, ' ')
+    .replace(/^the\s+/, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+
+/**
+ * A title's closing attribution to one of the event's own outlets
+ * (", Infobae reports", "…, according to Reuters") taken off: the source line
+ * under the headline already names it. A claim attributed to anyone else
+ * (", Russia says", ", Hamas reports") stays, or the claim would read as fact.
+ */
+export function dropOutletAttribution(title: string, sources: { name: string }[]): string {
+  const keys = sources.map((x) => outletKey(x.name)).filter(Boolean);
+  for (const re of [/,\s+([^,]{2,48}?)\s+(?:reports|reported)$/i, /,?\s+according to\s+([^,]{2,48})$/i]) {
+    const m = title.match(re);
+    if (m && keys.includes(outletKey(m[1]))) return title.slice(0, m.index).trim();
+  }
+  return title;
+}
+
 export function fallbackText(s: StoryContext): { headline: string; say: string; caveat?: string } {
   const src = bestSource(s.sources);
-  const title = s.title.replace(/\s*[.;:]+$/, '');
+  const title = dropOutletAttribution(s.title.replace(/\s*[.;:]+$/, ''), s.sources);
   return {
     headline: shortHeadline(title),
     say: `${title}. Reported by ${src.name}.`,
@@ -165,8 +188,8 @@ export function briefStory(s: StoryContext, e: BriefEntry | null, world: Feature
   const place = toPlace(s.place);
   const arcs: Arc[] = link ? [{ from: place, to: toPlace(link), kind: e!.link!.kind }] : [];
   const pts: [number, number][] = [[place.lon, place.lat], ...arcs.map((a) => [a.to.lon, a.to.lat] as [number, number])];
-  const feature = s.place.kind === 'country' && s.focus ? featureByName(s.focus, world) : null;
-  const cam = offsetCam(feature && !arcs.length ? fitFeature(feature) : fitCam(pts, arcs.length ? 1.5 : 1.1), 0, 70);
+  const feature = s.focus ? featureByName(s.focus, world) : null;
+  const cam = offsetCam(arcs.length ? fitCam(pts, 1.5) : storyCam(s.place, feature), 0, 70);
   const highlight = e?.highlight && e.headline.includes(e.highlight) ? e.highlight : undefined;
   return {
     slug: s.slug,
@@ -342,7 +365,8 @@ export function buildDeepScene(ctx: DeepContext, s: DeepScriptScene, home: Cam, 
   switch (s.kind) {
     case 'hook': {
       const e = ev(s.eventId);
-      const place = placeOfEvent(ctx, s.eventId) ?? { name: ctx.focus[0] ?? ctx.tracker, ...ctx.center };
+      const at = placeOfEvent(ctx, s.eventId);
+      const place = at ?? { name: ctx.focus[0] ?? ctx.tracker, ...ctx.center };
       const src = bestSource(e.sources);
       return {
         kind: 'hook',
@@ -351,7 +375,7 @@ export function buildDeepScene(ctx: DeepContext, s: DeepScriptScene, home: Cam, 
         ...(s.highlight && s.headline.includes(s.highlight) ? { highlight: s.highlight } : {}),
         sub: `Reported ${shortDate(e.date).replace(/^(\w)(\w+)/, (_, a: string, b: string) => a + b.toLowerCase())} · ${src.name}`,
         place,
-        cam: offsetCam(fitCam([[place.lon, place.lat]], 1.0), 0, 40),
+        cam: offsetCam(storyCam({ ...place, kind: at ? 'point' : 'center' }, ctx.focus[0] ? featureByName(ctx.focus[0], world) : null), 0, 40),
       };
     }
     case 'where': {
@@ -409,7 +433,7 @@ export function buildDeepScene(ctx: DeepContext, s: DeepScriptScene, home: Cam, 
         label: s.label,
         ...(date ? { date, days } : {}),
         ...(place ? { place } : {}),
-        cam: place ? offsetCam(fitCam([[place.lon, place.lat]], 1.2), 0, 60) : home,
+        cam: place ? offsetCam(storyCam({ ...place, kind: 'point' }, ctx.focus[0] ? featureByName(ctx.focus[0], world) : null), 0, 60) : home,
       };
     }
   }

@@ -5,9 +5,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { FeatureCollection } from 'geojson';
 import { camBox, clipRing, DETAIL_SCALE, orient, regionsFor, simplify } from './geo-crop';
-import { BRIEF_TIMING, briefTimeline, DEEP_TIMING, deepTimeline, estimateSegment, framesOf, FPS, SILENT_CPS, spreadWords } from './timing';
-import { dateWords, shortHeadline, styleProblem, toKpi, ungrounded } from './judge';
-import { worldName } from './places';
+import { BRIEF_TIMING, briefTimeline, CAPTION_RULES, captionChunks, captionWindows, DEEP_TIMING, deepTimeline, estimateSegment, framesOf, FPS, SILENT_CPS, spreadWords, VOICE_SPEED } from './timing';
+import { dateWords, dropOutletAttribution, shortHeadline, styleProblem, toKpi, ungrounded } from './judge';
+import { COUNTRY_FRAME_MAX_DEG, featureByName, MIN_SCALE, POINT_CONTEXT_DEG, scaleForRadius, storyCam, worldName } from './places';
+import { labelBox, layoutLabels } from './labels';
+import { BEAT, beatTime, camAt, contextCam, detailCover, keysThrough } from './camera';
+import { colorProblems, DELIVERY_COLOR } from './delivery';
+import { changedShare, paceReport, paceSamples } from './pace';
+import { photoGate } from './photos';
 import { ensurePinned, type Pinned } from './pinned';
 import { dayNumber, fmtDay, shortDate } from './dates';
 import { pickBrief, shownSets, type BriefCandidate } from './select';
@@ -101,10 +106,207 @@ describe('timing', () => {
     expect(w[1].e - w[1].s).toBeGreaterThan(w[0].e - w[0].s);
   });
 
-  it('estimateSegment times silent text at the measured pace', () => {
+  it('estimateSegment times silent text at the measured pace, scaled by the voice speed', () => {
     const text = 'x'.repeat(140);
-    expect(estimateSegment(text).duration).toBeCloseTo(140 / SILENT_CPS);
+    expect(estimateSegment(text).duration).toBeCloseTo(140 / (SILENT_CPS * VOICE_SPEED), 2);
+    expect(estimateSegment(text, 1).duration).toBeCloseTo(140 / SILENT_CPS);
     expect(estimateSegment('Hi').duration).toBe(1.2);
+  });
+});
+
+describe('captions', () => {
+  // The rules of the captions skill in fahniazz/claude-shorts-skills (MIT),
+  // checked on a sentence like the ones that broke on 2026-12-18.
+  const sentence = 'The ceasefire was brokered by Egypt, Turkey and Qatar in October, and the UN Security Council endorsed it.';
+  const words = spreadWords(sentence, 0, 7);
+  const chunks = captionChunks(words);
+  const text = (c: { w: string }[]) => c.map((w) => w.w).join(' ');
+  const GLUE = /^(a|an|the|of|to|in|on|at|for|by|and|or|its|is|was)$/i;
+
+  it('keeps every word once, in order', () => {
+    expect(chunks.flat().map((w) => w.w)).toEqual(words.map((w) => w.w));
+  });
+
+  it('never ends a chunk on a glue word and never runs past a comma or full stop', () => {
+    for (const c of chunks.slice(0, -1)) {
+      const last = c[c.length - 1].w;
+      expect(GLUE.test(last.replace(/[^\w]/g, '')) && !/[,.]$/.test(last), text(c)).toBe(false);
+    }
+    for (const c of chunks) for (const w of c.slice(0, -1)) expect(/[,.;:]$/.test(w.w), text(c)).toBe(false);
+  });
+
+  it('keeps a name together and otherwise stays within the word and character limits', () => {
+    expect(chunks.some((c) => text(c).includes('UN Security Council'))).toBe(true);
+    for (const c of chunks) {
+      const isName = c.filter((w) => /^[A-Z]/.test(w.w)).length >= 2;
+      if (!isName) {
+        expect(c.length, text(c)).toBeLessThanOrEqual(CAPTION_RULES.maxWords);
+        expect(text(c).length, text(c)).toBeLessThanOrEqual(CAPTION_RULES.maxChars);
+      }
+    }
+  });
+
+  it('cuts at a silence, and the windows never overlap', () => {
+    const w = [
+      { w: 'Talks', s: 0, e: 0.4 },
+      { w: 'resumed', s: 0.4, e: 0.9 },
+      { w: 'today', s: 1.4, e: 1.8 },
+    ];
+    expect(captionChunks(w).map(text)).toEqual(['Talks resumed', 'today']);
+    const win = captionWindows(chunks);
+    for (let i = 1; i < win.length; i++) expect(win[i].from).toBeGreaterThanOrEqual(win[i - 1].to);
+  });
+});
+
+describe('map framing', () => {
+  const world = JSON.parse(readFileSync(join(__dirname, 'geo', 'world-110m.json'), 'utf8')) as FeatureCollection;
+  const country = (n: string) => featureByName(n, world);
+  const closeUp = scaleForRadius(POINT_CONTEXT_DEG);
+
+  it('never frames a city story closer than its region (Tehran, Jeddah filled the frame on 2026-12-21)', () => {
+    for (const [name, lon, lat] of [['Iran', 51.39, 35.69], ['Saudi Arabia', 39.19, 21.49]] as const) {
+      const cam = storyCam({ lon, lat, kind: 'point' }, country(name));
+      expect(cam.scale, name).toBeLessThanOrEqual(closeUp);
+      expect(cam.scale, name).toBeGreaterThanOrEqual(scaleForRadius(COUNTRY_FRAME_MAX_DEG + 2));
+    }
+  });
+
+  it("frames a country or a tracker's centre whole", () => {
+    const drc = storyCam({ lon: 24, lat: 0, kind: 'center' }, country('Dem. Rep. Congo'));
+    expect(drc.scale).toBeLessThan(scaleForRadius(8));
+    const israel = storyCam({ lon: 34.9, lat: 31, kind: 'country' }, country('Israel'));
+    expect(israel.scale).toBeGreaterThan(scaleForRadius(5));
+  });
+
+  it('frames a country across the antimeridian wide, not as a close-up of its centroid', () => {
+    for (const name of ['United States of America', 'Russia']) {
+      const cam = storyCam({ lon: 0, lat: 0, kind: 'center' }, country(name));
+      expect(cam.scale, name).toBeLessThan(scaleForRadius(15));
+      expect(cam.scale, name).toBeGreaterThanOrEqual(MIN_SCALE);
+    }
+  });
+
+  it('with no country, frames the region around the point', () => {
+    expect(storyCam({ lon: 10, lat: 10, kind: 'point' }, null).scale).toBe(closeUp);
+  });
+});
+
+describe('map labels', () => {
+  const boxes = (pins: { x: number; y: number; label: string }[]) => {
+    const spots = layoutLabels(pins);
+    return spots.flatMap((s, i) => (s.show ? [labelBox(pins[i].x, pins[i].y, pins[i].label, s.align, s.dy)] : []));
+  };
+
+  it('moves a label that would cover another (GAZA CITY and RAFAH on 2026-12-18)', () => {
+    const pins = [
+      { x: 420, y: 700, label: 'GAZA CITY' },
+      { x: 405, y: 722, label: 'RAFAH' },
+    ];
+    // Both on the right, as before: the boxes overlap.
+    const naive = pins.map((p) => labelBox(p.x, p.y, p.label, 'right', 0));
+    expect(naive[0].y1 > naive[1].y0 && naive[0].x1 > naive[1].x0).toBe(true);
+    const b = boxes(pins);
+    expect(b).toHaveLength(2);
+    expect(b[0].x0 < b[1].x1 && b[1].x0 < b[0].x1 && b[0].y0 < b[1].y1 && b[1].y0 < b[0].y1).toBe(false);
+  });
+
+  it('puts a label near the right edge on the left, and drops one with no free spot', () => {
+    expect(layoutLabels([{ x: 1000, y: 800, label: 'TEHRAN' }])[0]).toMatchObject({ show: true, align: 'left' });
+    const crowd = Array.from({ length: 12 }, (_, k) => ({ x: 540 + (k % 3), y: 900 + (k % 2), label: `PLACE ${k}` }));
+    const spots = layoutLabels(crowd);
+    expect(spots.filter((s) => s.show).length).toBeLessThan(crowd.length);
+    expect(spots.filter((s) => s.show).length).toBeGreaterThan(0);
+  });
+});
+
+describe('camera beats', () => {
+  const tehran = { lon: 51.4, lat: 35.7, scale: 1456 };
+  const congo = { lon: 23.6, lat: -2.9, scale: 1297 };
+  const outro = { lon: 23.6, lat: -9, scale: 470 };
+  const starts = [0, 9, 18, 22];
+
+  it('opens a slot wide and pushes into its own framing at the beat', () => {
+    const keys = keysThrough([tehran, congo, outro], starts, { hopDur: 1.3, beats: [3.5, 13, null] });
+    expect(keys.every((k, i) => i === 0 || k.t >= keys[i - 1].t)).toBe(true);
+    // Before the beat: the place among its neighbours, half the scale.
+    expect(camAt(keys, 3).scale).toBeGreaterThanOrEqual(tehran.scale * BEAT.wide);
+    expect(camAt(keys, 3).scale).toBeLessThan(tehran.scale * BEAT.wide * 1.05);
+    expect(camAt(keys, 12.5).scale).toBeLessThan(congo.scale * 0.6);
+    // After the push: its own framing (with the slow hold push on top).
+    expect(camAt(keys, 3.5 + BEAT.dur + 0.05).scale).toBeGreaterThanOrEqual(tehran.scale);
+    expect(camAt(keys, 13 + BEAT.dur + 0.05).scale).toBeGreaterThanOrEqual(congo.scale);
+  });
+
+  it('shows a detailed crop only while the view stays inside it (no crop edge in the wide frame)', () => {
+    const israel = { lon: 35, lat: 31.4, scale: 8535 };
+    const box = camBox(israel)!;
+    expect(detailCover(israel, box)).toBe(1);
+    expect(detailCover(contextCam(israel), box)).toBe(0);
+    // Just past the box's margin: fading, not gone.
+    const mid = detailCover({ ...israel, scale: israel.scale * 0.79 }, box);
+    expect(mid).toBeGreaterThan(0);
+    expect(mid).toBeLessThan(1);
+  });
+
+  it('moves a beat into the window where it fits, skips it in a short slot, and changes nothing without beats', () => {
+    // Asked too early (the arrival not yet seen) or too late (no hold after the push): moved to the nearest fitting time.
+    expect(beatTime(9.5, 9, 18, 1.3)).toBeCloseTo(9 + 1.3 + BEAT.before, 5);
+    expect(beatTime(17, 9, 18, 1.3)).toBeCloseTo(18 - BEAT.dur - BEAT.after, 5);
+    expect(beatTime(12, 9, 18, 1.3)).toBe(12);
+    expect(beatTime(null, 9, 18, 1.3)).toBeNull();
+    expect(beatTime(10, 9, 13, 1.3)).toBeNull();
+    const plain = keysThrough([tehran, congo, outro], starts, { hopDur: 1.3 });
+    expect(keysThrough([tehran, congo, outro], [0, 9, 13, 22], { hopDur: 1.3, beats: [null, 10, null] })).toEqual(keysThrough([tehran, congo, outro], [0, 9, 13, 22], { hopDur: 1.3 }));
+    expect(camAt(plain, 3).scale).toBeGreaterThanOrEqual(tehran.scale);
+  });
+});
+
+describe('delivery colour', () => {
+  it("flags Remotion's old default (full-range BT.601, no transfer or primaries) and passes BT.709", () => {
+    const old = { pix_fmt: 'yuvj420p', color_range: 'pc', color_space: 'bt470bg', color_transfer: 'unknown' };
+    expect(colorProblems(old)).toHaveLength(5);
+    expect(colorProblems(old).join(' ')).toContain('color_primaries=unset');
+    expect(colorProblems({ ...DELIVERY_COLOR })).toEqual([]);
+  });
+});
+
+describe('pace report', () => {
+  const frame = (v: number, n = 100) => new Uint8Array(n * 3).fill(v);
+  const lit = (k: number, n = 100) => {
+    const f = frame(10, n);
+    for (let i = 0; i < k * 3; i++) f[i] = 200;
+    return f;
+  };
+
+  it('counts a pixel as changed only past the grain threshold', () => {
+    expect(changedShare(frame(10), frame(20))).toBe(0);
+    expect(changedShare(frame(10), lit(25))).toBe(0.25);
+  });
+
+  it('finds a long still passage and leaves the closing card out', () => {
+    // 10 samples a second: 2 s of movement, 4 s still, 2 s of movement, then a 2 s still card.
+    const frames: Uint8Array[] = [];
+    for (let i = 0; i < 100; i++) {
+      const moving = i < 20 || (i >= 60 && i < 80);
+      // Alternates every 200 ms, so each sample (against 200 ms before) sees a change.
+      frames.push(moving ? lit(i % 4 < 2 ? 30 : 60) : frame(10));
+    }
+    const r = paceReport(paceSamples(frames), 10);
+    expect(r.runs).toHaveLength(1);
+    expect(r.runs[0].from).toBeCloseTo(2, 0);
+    expect(r.runs[0].to).toBeCloseTo(6.1, 0);
+    expect(r.seconds).toBeLessThanOrEqual(8.5);
+    expect(r.quietShare).toBeGreaterThan(0.4);
+    expect(r.quietShare).toBeLessThan(0.6);
+  });
+});
+
+describe('photoGate', () => {
+  it('refuses a live blog picture, a social-network image and a page URL; keeps an article photo', () => {
+    expect(photoGate('https://www.aljazeera.com/wp-content/uploads/2026/12/tanker.jpg', ['https://www.aljazeera.com/news/liveblog/2026/12/15/iran-war-live-rezaei'])).toEqual({ ok: false, reason: 'live-blog' });
+    expect(photoGate('https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:x/bafkre', ['https://bsky.app/profile/reuters.com/post/3n53'])).toEqual({ ok: false, reason: 'social-network image' });
+    expect(photoGate('https://www.reuters.com/world/some-story/', ['https://www.reuters.com/world/some-story/']).ok).toBe(false);
+    expect(photoGate('https://www.aljazeera.com/wp-content/uploads/2026/12/protest.jpg', ['https://www.aljazeera.com/news/2026/12/15/netanyahu-protests'])).toEqual({ ok: true });
   });
 });
 
@@ -123,6 +325,15 @@ describe('judge helpers', () => {
     expect(shortHeadline('Short title stays')).toBe('Short title stays');
     const noBreak = 'A'.repeat(90);
     expect(shortHeadline(noBreak)).toBe(noBreak);
+  });
+
+  it("dropOutletAttribution takes off a closing credit to the event's own outlet, never a claim's attribution", () => {
+    const src = [{ name: 'Infobae' }, { name: 'The Hindu' }, { name: 'Reuters (Bluesky)' }];
+    expect(dropOutletAttribution("EU condemns Iran's attacks on merchant ships, Infobae reports", src)).toBe("EU condemns Iran's attacks on merchant ships");
+    expect(dropOutletAttribution('Israeli forces kill 11 in Gaza, The Hindu reports', src)).toBe('Israeli forces kill 11 in Gaza');
+    expect(dropOutletAttribution('Drone hits gas plant in Jeddah, according to Reuters', src)).toBe('Drone hits gas plant in Jeddah');
+    expect(dropOutletAttribution('Rail traffic over Crimean Bridge suspended, Russia says', src)).toBe('Rail traffic over Crimean Bridge suspended, Russia says');
+    expect(dropOutletAttribution('Strike kills 7 in Gaza, Hamas reports', src)).toBe('Strike kills 7 in Gaza, Hamas reports');
   });
 
   it('ungrounded reports a figure the data does not contain, and accepts one it does', () => {

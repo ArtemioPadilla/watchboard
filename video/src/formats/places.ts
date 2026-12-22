@@ -9,7 +9,7 @@
  *     own country shapes, so the name is the one the map draws);
  *   - fitCam: centre and zoom that keep a set of points inside the frame.
  */
-import { geoBounds, geoCentroid, geoContains, geoDistance, geoInterpolate } from 'd3-geo';
+import { geoArea, geoBounds, geoCentroid, geoContains, geoDistance, geoInterpolate } from 'd3-geo';
 import type { Feature, FeatureCollection } from 'geojson';
 import { normalizeName, type Gazetteer, type GazetteerEntry } from '../../../src/lib/gazetteer.js';
 import type { Cam, Place } from './types.js';
@@ -145,12 +145,55 @@ export function fitCam(points: [number, number][], minRadiusDeg = 0.9): Cam {
   return { lon: round(center[0], 3), lat: round(center[1], 3), scale: Math.round(Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale))) };
 }
 
+/**
+ * The widest a country is framed. One that spans more (the US with Alaska
+ * and Hawaii, Russia across the antimeridian) is framed by its largest part,
+ * the mainland: its full bounding box used to give the whole globe, and the
+ * centroid alone a 1.2° close-up of the Pacific or Siberia.
+ */
+export const WIDE_COUNTRY_DEG = 24;
+
+const cornersOf = (f: Feature): [number, number][] | null => {
+  const [[w, s], [e, n]] = geoBounds(f);
+  return w <= e ? [[w, s], [e, n], [w, n], [e, s]] : null;
+};
+
 /** A country's frame: its bounding box (a country centroid alone says nothing about size). */
 export function fitFeature(f: Feature, extra: [number, number][] = []): Cam {
-  const [[w, s], [e, n]] = geoBounds(f);
-  // Countries spanning the antimeridian (Russia, Fiji, the US) come back with w > e: use the centroid instead.
-  const corners: [number, number][] = w <= e ? [[w, s], [e, n], [w, n], [e, s]] : [geoCentroid(f) as [number, number]];
+  const all = cornersOf(f);
+  const tooWide = !all || fitCam(all, 1.2).scale < scaleForRadius(WIDE_COUNTRY_DEG);
+  let core = f;
+  if (tooWide && f.geometry?.type === 'MultiPolygon') {
+    const parts = f.geometry.coordinates.map((coordinates) => ({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates } }) as Feature);
+    core = parts.reduce((a, b) => (geoArea(b) > geoArea(a) ? b : a));
+  }
+  const corners = core === f ? all : cornersOf(core);
+  if (!corners) return fitCam([geoCentroid(core) as [number, number], ...extra], WIDE_COUNTRY_DEG);
   return fitCam([...corners, ...extra], 1.2);
+}
+
+/** A story about a city still shows where the city is: at least this much around it. */
+export const POINT_CONTEXT_DEG = 4.5;
+/** A country frames whole up to this radius; past it (Saudi Arabia, Russia) a city story frames its region instead. */
+export const COUNTRY_FRAME_MAX_DEG = 12;
+
+/** The zoom at which `fitCam` frames a radius of `deg` degrees. */
+export const scaleForRadius = (deg: number) => Math.round(Math.min(MAX_SCALE, Math.max(MIN_SCALE, FRAME_HALF_PX / Math.sin(Math.min(deg / RAD, Math.PI / 2 - 0.05)))));
+
+/**
+ * The brief's frame for one story with no arcs. A country or a tracker's
+ * centre: the whole country. A city: its country with the city in it when the
+ * country is small enough, else the region around the city; with no country,
+ * the region. Never the 120 km close-up a single point used to get (Tehran,
+ * Jeddah and the DR Congo filled the frame with one red colour on 2026-12-21).
+ */
+export function storyCam(place: { lon: number; lat: number; kind?: string }, country: Feature | null): Cam {
+  const pt: [number, number] = [place.lon, place.lat];
+  const region = fitCam([pt], POINT_CONTEXT_DEG);
+  if (!country) return region;
+  if (place.kind === 'country' || place.kind === 'center') return fitFeature(country);
+  const whole = fitFeature(country, [pt]);
+  return whole.scale >= scaleForRadius(COUNTRY_FRAME_MAX_DEG) ? whole : region;
 }
 
 /** Shift a camera so the framed point sits `dy` px below the frame centre (positive = lower). */

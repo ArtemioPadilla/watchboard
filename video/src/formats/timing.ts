@@ -75,13 +75,92 @@ export function spreadWords(text: string, start: number, duration: number): Word
   });
 }
 
+/**
+ * Kokoro's speed. At 1.0 both voices read news copy at ~2.2 words a second
+ * (measured on the 2026-12-18 deep dive and the 2026-12-21 brief), slower than
+ * broadcast news (~2.5-2.8); 1.1 brings it to ~2.4 without sounding hurried.
+ * KOKORO_SPEED overrides it.
+ */
+export const VOICE_SPEED = 1.1;
+
 /** Measured Kokoro pace on news copy (am_michael, speed 1.0): ~14 characters a second. */
 export const SILENT_CPS = 14;
 
 /** A segment with no audio: timed by an estimate, so a plan renders (Studio, dry runs) before the voice exists. */
-export function estimateSegment(text: string): Segment {
-  const duration = Math.max(1.2, text.length / SILENT_CPS);
+export function estimateSegment(text: string, speed = VOICE_SPEED): Segment {
+  const duration = Math.max(1.2, text.length / (SILENT_CPS * speed));
   return { duration: round(duration), words: spreadWords(text, 0, duration) };
+}
+
+// ── Captions ─────────────────────────────────────────────────────────────────
+
+/**
+ * Caption rules, after the captions skill of fahniazz/claude-shorts-skills
+ * (MIT): a few words at a time, a cut at every pause, never a line that ends
+ * on a glue word ("…Qatar its", "…the UN Security Council the" in the
+ * 2026-12-18 deep dive, one chunk in five), never a name split in two.
+ */
+export const CAPTION_RULES = { maxWords: 3, maxChars: 24, pause: 0.3, hold: 0.25 };
+
+/** Words that cannot end a caption: the reader is left waiting for what they lead into. */
+const GLUE = new Set(
+  'a an the of to in on at for from by with into onto over under about as and or but nor so than that which who whose whom it he she they we its his her their our your my is are was were be been being has have had will would can could may might must shall should do does did not no this these those very more most such per via'.split(' '),
+);
+
+const bare = (w: string) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+const endsPhrase = (w: string) => /[.,;:?!…)"”]$/.test(w);
+const isGlue = (w: string) => !endsPhrase(w) && GLUE.has(bare(w).toLowerCase());
+const MONTH = /^(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?$/i;
+/** A capitalised word inside a sentence (not after a full stop), or a day after its month ("October 7"): part of a name. */
+const isNamePart = (w: string, prev?: string) =>
+  !!prev && !/[.?!]$/.test(prev) && (/^\p{Lu}/u.test(bare(w)) || (/^\d{1,2}\b/.test(bare(w)) && MONTH.test(bare(prev))));
+
+/**
+ * Captions as chunks of words. Each chunk is at most maxWords words and
+ * maxChars characters, except that a name (consecutive capitalised words)
+ * may run two words over rather than be split; it never continues past a
+ * pause (punctuation or a silence of `pause` seconds) and never ends on a
+ * glue word, which moves to the next chunk instead.
+ */
+export function captionChunks(words: Word[], rules = CAPTION_RULES): Word[][] {
+  const chunks: Word[][] = [];
+  let cur: Word[] = [];
+  const chars = (c: Word[]) => c.reduce((n, w) => n + w.w.length, 0) + Math.max(0, c.length - 1);
+  const close = () => {
+    if (!cur.length) return;
+    // Hand trailing glue words to the next chunk, keeping at least one word.
+    const carry: Word[] = [];
+    while (cur.length > 1 && isGlue(cur[cur.length - 1].w)) carry.unshift(cur.pop()!);
+    chunks.push(cur);
+    cur = carry;
+  };
+  words.forEach((w, i) => {
+    const prev = words[i - 1];
+    if (cur.length && prev && w.s - prev.e >= rules.pause) close();
+    if (cur.length) {
+      const over = cur.length + 1 > rules.maxWords || chars([...cur, w]) > rules.maxChars;
+      const name = !!prev && /^\p{Lu}/u.test(bare(prev.w)) && !endsPhrase(prev.w) && isNamePart(w.w, prev.w);
+      const tooFar = cur.length + 1 > rules.maxWords + 2 || chars([...cur, w]) > rules.maxChars + 14;
+      if (over && (!name || tooFar)) close();
+    }
+    cur.push(w);
+    if (endsPhrase(w.w)) close();
+  });
+  if (cur.length) chunks.push(cur);
+  return chunks;
+}
+
+/**
+ * When each chunk is on screen: from just before its first word until
+ * `hold` seconds after its last, but never into the next chunk's time.
+ */
+export function captionWindows(chunks: Word[][], hold = CAPTION_RULES.hold): { from: number; to: number }[] {
+  return chunks.map((c, i) => {
+    const from = c[0].s - 0.05;
+    const next = chunks[i + 1]?.[0].s;
+    const to = c[c.length - 1].e + hold;
+    return { from, to: next === undefined ? to : Math.min(to, next - 0.05) };
+  });
 }
 
 const round = (x: number) => Math.round(x * 1000) / 1000;

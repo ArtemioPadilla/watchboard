@@ -12,14 +12,15 @@
  *   assets   [--geo-dir DIR] → detailed coastlines + article photos into the plan
  *   voice    [--silent] → Kokoro narration into public/formats/run/, word times into the plan
  *   render   --out FILE → Remotion render of the plan (Brief | DeepDive)
- *   finish   --in FILE --out FILE → loudness to -14 LUFS, faststart, checked
+ *   finish   --in FILE --out FILE [--name N] → loudness to -14 LUFS, BT.709 tags,
+ *            faststart, checked; a pace report (where the picture stands still)
  *   publish-data --out FILE → the post scripts' input (breaking.json shape)
  *   log      --video FILE [--run-id ID] → append to video/state/daily-log.json
  *   fetch-assets [--geo-dir DIR] [--kokoro-dir DIR] → the pinned Natural Earth
  *            and Kokoro files (pinned.ts), checked by sha256
  */
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import type { FeatureCollection } from 'geojson';
 import { buildGazetteer } from '../../../src/lib/gazetteer.js';
@@ -27,11 +28,13 @@ import { briefContext, deepContext, modelView, type BriefContext, type DeepConte
 import { categoryColors, gazetteerInputs, loadEvents, loadKpis, loadMapPoints, loadShownVideos, loadTrackers, type TrackerEvent } from './data.js';
 import { cropForCams, loadGeoSources } from './geo-crop.js';
 import { judgeBrief, judgeDeep } from './judge.js';
-import { fetchPhoto } from './photos.js';
+import { fetchPhoto, photoGate } from './photos.js';
 import { GEO, KOKORO, ensurePinned } from './pinned.js';
 import { buildPrompt } from './prompt.js';
+import { BT709_TAGS, colorProblems } from './delivery.js';
+import { PACE, paceLines, paceReport, paceSamples } from './pace.js';
 import { pickBrief, pickDeepDive, BRIEF_MIN } from './select.js';
-import { briefTimeline, deepTimeline, estimateSegment } from './timing.js';
+import { VOICE_SPEED, briefTimeline, deepTimeline, estimateSegment } from './timing.js';
 import { BriefPlanSchema, DeepPlanSchema, type Cam, type Plan, type Segment } from './types.js';
 
 export const SKIP = 78;
@@ -156,6 +159,7 @@ function cmdJudge(): number {
 
 // ── assets ───────────────────────────────────────────────────────────────────
 
+// Every framing the camera holds. A slot's context frame (camera.ts contextCam) is always below DETAIL_SCALE: no crop needed.
 const camsOf = (plan: Plan): Cam[] =>
   plan.format === 'brief' ? plan.stories.map((s) => s.cam) : [plan.home, ...plan.scenes.flatMap((s) => (s.cam ? [s.cam] : []))];
 
@@ -172,6 +176,11 @@ async function cmdAssets(): Promise<number> {
     for (const [i, s] of plan.stories.entries()) {
       const c = ctx.stories.find((x) => x.eventId === s.eventId);
       if (!c?.thumbnail) continue;
+      const gate = photoGate(c.thumbnail, c.sources.map((x) => x.url));
+      if (!gate.ok) {
+        console.log(`[photo] ${s.slug}: not used — ${gate.reason}`);
+        continue;
+      }
       const got = await fetchPhoto(c.thumbnail, runDir, `photo-${i}`);
       if ('problem' in got) {
         console.log(`[photo] ${s.slug}: not used — ${got.problem}`);
@@ -197,7 +206,7 @@ function cmdVoice(): number {
   const plan = loadPlan();
   const texts = narrationOf(plan);
   if (flag('silent')) {
-    plan.segments = texts.map(estimateSegment);
+    plan.segments = texts.map((x) => estimateSegment(x));
     writeJson(file('plan.json'), plan, false);
     console.log(`[voice] silent: ${texts.length} estimated segments`);
     return 0;
@@ -205,7 +214,7 @@ function cmdVoice(): number {
   const runDir = join(VIDEO_DIR, 'public', PUBLIC_RUN);
   mkdirSync(runDir, { recursive: true });
   const voice = process.env.KOKORO_VOICE || (plan.format === 'brief' ? 'af_heart' : 'am_michael');
-  writeJson(file('tts.json'), { voice, speed: Number(process.env.KOKORO_SPEED || 1), segments: texts });
+  writeJson(file('tts.json'), { voice, speed: Number(process.env.KOKORO_SPEED || VOICE_SPEED), segments: texts });
   const py = process.env.KOKORO_PYTHON || 'python3';
   const r = spawnSync(py, ['-I', join(VIDEO_DIR, 'src', 'formats', 'tts_kokoro.py'), file('tts.json'), runDir], { stdio: 'inherit' });
   if (r.status !== 0) {
@@ -225,7 +234,7 @@ function cmdVoice(): number {
 // ── render / finish ──────────────────────────────────────────────────────────
 
 export function durationOf(plan: Plan): number {
-  const segs = plan.segments ?? narrationOf(plan).map(estimateSegment);
+  const segs = plan.segments ?? narrationOf(plan).map((x) => estimateSegment(x));
   return (plan.format === 'brief' ? briefTimeline(segs) : deepTimeline(segs)).total;
 }
 
@@ -242,6 +251,10 @@ function cmdRender(): number {
     `--props=${file('plan.json')}`,
     `--concurrency=${process.env.RENDER_CONCURRENCY || '50%'}`,
     '--crf=18', '--log=error',
+    // Limited-range BT.709, converted from PNG frames (delivery.ts): Remotion's
+    // default was full-range BT.601 (yuvj420p) with no transfer or primaries.
+    // `finish` adds the transfer and primaries tags and checks all of them.
+    '--color-space=bt709', '--image-format=png',
   ];
   if (process.env.REMOTION_BROWSER_EXECUTABLE) cli.push(`--browser-executable=${process.env.REMOTION_BROWSER_EXECUTABLE}`);
   console.log(`[render] ${comp}: ${durationOf(plan).toFixed(1)} s → ${out}`);
@@ -250,10 +263,19 @@ function cmdRender(): number {
 }
 
 const probe = (f: string) =>
-  JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration:stream=codec_type', '-of', 'json', f], { encoding: 'utf8' })) as {
+  JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration:stream=codec_type,pix_fmt,color_range,color_space,color_transfer,color_primaries', '-of', 'json', f], { encoding: 'utf8' })) as {
     format: { duration: string };
-    streams: { codec_type: string }[];
+    streams: { codec_type: string; pix_fmt?: string; color_range?: string; color_space?: string; color_transfer?: string; color_primaries?: string }[];
   };
+
+/** Small RGB frames, 10 a second, for the pace report. */
+function previewFrames(f: string): Uint8Array[] {
+  const raw = execFileSync('ffmpeg', ['-nostdin', '-v', 'error', '-i', f, '-vf', `fps=${PACE.fps},scale=${PACE.width}:${PACE.height}`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { maxBuffer: 1 << 30 });
+  const size = PACE.width * PACE.height * 3;
+  const frames: Uint8Array[] = [];
+  for (let o = 0; o + size <= raw.length; o += size) frames.push(new Uint8Array(raw.buffer, raw.byteOffset + o, size));
+  return frames;
+}
 
 function cmdFinish(): number {
   const input = resolve(opt('in')!);
@@ -261,7 +283,9 @@ function cmdFinish(): number {
   execFileSync('ffmpeg', [
     '-y', '-v', 'error', '-i', input,
     '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
-    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000',
+    // The picture is copied, only its VUI is rewritten: BT.709 primaries, transfer and matrix, limited range.
+    '-c:v', 'copy', '-bsf:v', BT709_TAGS,
+    '-c:a', 'aac', '-b:a', '160k', '-ar', '48000',
     '-movflags', '+faststart', out,
   ], { stdio: 'inherit' });
   const a = probe(input);
@@ -277,7 +301,21 @@ function cmdFinish(): number {
     console.error(`::error::${out} lasts ${db}s, the render ${da}s`);
     return 1;
   }
-  console.log(`[finish] ${out}: ${db.toFixed(1)} s, ${(statSync(out).size / 1e6).toFixed(1)} MB`);
+  const colour = colorProblems(b.streams.find((s) => s.codec_type === 'video') ?? {});
+  if (colour.length) {
+    console.error(`::error::${out} is not tagged as limited-range BT.709: ${colour.join(', ')}`);
+    return 1;
+  }
+  console.log(`[finish] ${out}: ${db.toFixed(1)} s, ${(statSync(out).size / 1e6).toFixed(1)} MB, BT.709 limited range`);
+  // Where the picture stands still — for whoever edits the formats next; never fails the step.
+  try {
+    const report = paceReport(paceSamples(previewFrames(out)), db);
+    const lines = paceLines(opt('name', 'video')!, report);
+    console.log(lines.join('\n'));
+    if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n\n');
+  } catch (e) {
+    console.log(`[finish] pace report skipped: ${(e as Error).message}`);
+  }
   return 0;
 }
 

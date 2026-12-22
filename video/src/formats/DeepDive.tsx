@@ -15,6 +15,7 @@ import {C, FONT, MONO, SAFE, W} from './theme';
 import {AiLabel, Arc, Captions, Kicker, Pin, Progress, SourceLine, TierBadge, Wordmark, fitSize, kpiText, reveal, saidAt, sentenceStarts, useT, wordTime} from './ui';
 import {deepTimeline, estimateSegment} from './timing';
 import {dayNumber, fmtDay, shortDate} from './dates';
+import {layoutLabels, type LabelSpot} from './labels';
 import type {DeepPlan, DeepScene, Segment} from './types';
 
 type SceneOf<K extends DeepScene['kind']> = Extract<DeepScene, {kind: K}>;
@@ -51,11 +52,18 @@ export const DeepDive: React.FC<DeepPlan> = (plan) => {
   const segs = useMemo(() => plan.segments ?? plan.scenes.map((s) => estimateSegment(s.say)), [plan]);
   const {starts, voice, total} = useMemo(() => deepTimeline(segs), [segs]);
   const keys = useMemo<Key[]>(() => {
-    const k = keysThrough(plan.scenes.map((s) => s.cam ?? plan.home), starts);
+    // The scenes that are only the map and a line (hook, what's next) get a second movement half-way
+    // through their first sentence: the place among its neighbours first, then its own framing.
+    const beats = plan.scenes.map((s, k) => {
+      if (s.kind !== 'hook' && s.kind !== 'next') return null;
+      const firstEnd = sentenceStarts(segs[k].words)[1] ?? segs[k].duration;
+      return voice[k] + Math.max(k === 0 ? 3 : 2.4, firstEnd * 0.5);
+    });
+    const k = keysThrough(plan.scenes.map((s) => s.cam ?? plan.home), starts, {beats});
     // Open wide and fall onto the place in the first second.
     if (starts[1] > 1.8) k.splice(0, 1, {...k[0], scale: k[0].scale * 0.45, t: 0}, {...k[0], t: 1.2, ease: 'out'});
     return k;
-  }, [plan, starts]);
+  }, [plan, starts, segs, voice]);
   const i = Math.max(0, starts.findIndex((s, k) => t >= s && t < starts[k + 1]));
   const scene = plan.scenes[Math.min(i, plan.scenes.length - 1)];
   const clock = (k: number): Clock => ({t, start: starts[k], end: starts[k + 1], voice: voice[k], seg: segs[k]});
@@ -131,6 +139,16 @@ const TopShade: React.FC<{a: number}> = ({a}) => (
 );
 const BottomShade: React.FC = () => <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(6,8,12,0) 58%, rgba(6,8,12,.8) 68%, rgba(6,8,12,.8) 76%, rgba(6,8,12,0) 84%)'}} />;
 
+type Projector = Parameters<NonNullable<React.ComponentProps<typeof MapView>['html']>>[0];
+
+/** Label spots for places on this frame's projection (labels.ts); a place off the globe keeps no label. */
+const spotsFor = (p: Projector, places: {name: string; lon: number; lat: number}[]): LabelSpot[] => {
+  const on = places.map((pl) => ({pl, xy: p([pl.lon, pl.lat])}));
+  const laid = layoutLabels(on.flatMap(({pl, xy}) => (xy ? [{x: xy[0], y: xy[1], label: pl.name.toUpperCase()}] : [])));
+  let k = 0;
+  return on.map(({xy}) => (xy ? laid[k++] : {show: false, align: 'right', dy: 0}));
+};
+
 /** Pins drawn on the map for the scenes that point at places. */
 const MapLayer: React.FC<{p: Parameters<NonNullable<React.ComponentProps<typeof MapView>['html']>>[0]; scene: DeepScene; c: Clock}> = ({p, scene, c}) => {
   const side = (lon: number, lat: number) => {
@@ -143,10 +161,11 @@ const MapLayer: React.FC<{p: Parameters<NonNullable<React.ComponentProps<typeof 
     case 'where': {
       const ends = scene.arcs.flatMap((a) => [a.from, a.to]).filter((x) => !scene.places.some((q) => q.name === x.name));
       const all = [...scene.places, ...ends.filter((x, k) => ends.findIndex((y) => y.name === x.name) === k)];
+      const spots = spotsFor(p, all);
       return (
         <>
           {all.map((pl, k) => (
-            <Pin key={pl.name} p={p} lon={pl.lon} lat={pl.lat} label={pl.name.toUpperCase()} t={c.t} t0={when(c, pl.name, 0.9 + k * 0.4) - 0.15} kind={k === 0 ? 'ring' : 'dot'} color={k === 0 ? C.red : C.ink} align={side(pl.lon, pl.lat)} />
+            <Pin key={pl.name} p={p} lon={pl.lon} lat={pl.lat} label={spots[k].show ? pl.name.toUpperCase() : undefined} t={c.t} t0={when(c, pl.name, 0.9 + k * 0.4) - 0.15} kind={k === 0 ? 'ring' : 'dot'} color={k === 0 ? C.red : C.ink} align={spots[k].align} dy={spots[k].dy} />
           ))}
         </>
       );
@@ -154,6 +173,9 @@ const MapLayer: React.FC<{p: Parameters<NonNullable<React.ComponentProps<typeof 
     case 'timeline': {
       const play = timelinePlay(scene, c);
       const seen = new Set<string>();
+      // Every place of the scene laid out at once, so a label does not jump when the next one appears.
+      const places = scene.items.flatMap((x) => (x.place ? [x.place] : [])).filter((x, k, a) => a.findIndex((y) => y.name === x.name) === k);
+      const spots = spotsFor(p, places);
       return (
         <>
           {scene.points.map((pt, k) => {
@@ -168,7 +190,8 @@ const MapLayer: React.FC<{p: Parameters<NonNullable<React.ComponentProps<typeof 
             if (!it.place || seen.has(it.place.name)) return null;
             seen.add(it.place.name);
             const first = scene.items.findIndex((x) => x.place?.name === it.place!.name);
-            return <Pin key={it.place.name} p={p} lon={it.place.lon} lat={it.place.lat} label={it.place.name.toUpperCase()} t={c.t} t0={play.times[first] - 0.1} kind={k === play.index ? 'ring' : 'dot'} color={C.amber} align={side(it.place.lon, it.place.lat)} />;
+            const spot = spots[places.findIndex((x) => x.name === it.place!.name)];
+            return <Pin key={it.place.name} p={p} lon={it.place.lon} lat={it.place.lat} label={spot.show ? it.place.name.toUpperCase() : undefined} t={c.t} t0={play.times[first] - 0.1} kind={k === play.index ? 'ring' : 'dot'} color={C.amber} align={spot.align} dy={spot.dy} />;
           })}
         </>
       );
