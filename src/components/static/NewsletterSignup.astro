@@ -68,6 +68,7 @@ const privacyHref = `${basePath}${privacyPath(locale).replace(/^\//, '')}`;
 <script>
   import { FORM_TEXT, isOpen, signupPayload, submitOutcome } from '../../lib/newsletter-form';
   import type { NewsletterLocale } from '../../lib/newsletter';
+  import { trackEvent } from '../../lib/analytics';
 
   for (const root of document.querySelectorAll<HTMLElement>('[data-newsletter]')) {
     const locale = (root.dataset.locale === 'es' ? 'es' : 'en') as NewsletterLocale;
@@ -112,6 +113,7 @@ const privacyHref = `${basePath}${privacyPath(locale).replace(/^\//, '')}`;
         });
         const outcome = submitOutcome(res.status, await res.json().catch(() => null));
         say(text[outcome]);
+        if (outcome === 'sent') trackEvent('newsletter_subscribed', { topics: payload.topics.length });
         set(outcome === 'sent' ? 'sent' : outcome === 'soon' ? 'soon' : 'error');
         if (outcome !== 'sent' && outcome !== 'soon') fields.disabled = false;
       } catch {

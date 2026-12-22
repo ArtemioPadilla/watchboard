@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { t } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
+import { trackEvent } from '../../../lib/analytics';
 
 interface Props {
   /** Returns the URL to copy. Callers flush their view-state writer here so
@@ -51,6 +52,7 @@ export default function ShareViewButton({ buildUrl, trigger, className = '', com
   const copy = useCallback(async () => {
     const ok = await copyText(buildUrl());
     setStatus(ok ? 'copied' : 'failed');
+    if (ok) trackEvent('view_shared', { path: window.location.pathname });
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => setStatus('idle'), 2000);
   }, [buildUrl]);

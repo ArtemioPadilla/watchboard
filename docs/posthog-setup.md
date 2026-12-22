@@ -6,7 +6,7 @@
 - [ ] Open PostHog dashboard → Activity → confirm events appear (may take 1-2 min)
 - [ ] Verify `$pageview`, `$pageleave`, and `$autocapture` events are coming in
 - [ ] Verify custom events: `tracker_viewed`, `globe_opened`, `map_filter_toggled`, `timeline_event_expanded`, `military_tab_switched`, `broadcast_mode_toggled`, `search_performed`
-- [ ] Check that `tracker_slug` appears as a property on custom events (set via `posthog.register()`)
+- [ ] Check that `tracker_slug` appears on `tracker_viewed`, `event_viewed` and `globe_opened`; the other events carry the page (`$current_url`). The full list, with properties, is `ReaderEvents` in `src/lib/analytics.ts`
 
 ## 2. Enable Session Recordings
 
@@ -40,7 +40,7 @@
 - [ ] Create dashboard: "Watchboard — Engagement"
 - [ ] Add insight: **Globe usage** — count of `globe_opened` events by tracker
 - [ ] Add insight: **Map filter activity** — count of `map_filter_toggled` by category
-- [ ] Add insight: **Timeline engagement** — count of `timeline_event_expanded` by tracker
+- [ ] Add insight: **Timeline engagement** — count of `timeline_event_expanded` by page (`$pathname`)
 - [ ] Add insight: **Search activity** — count of `search_performed` per day
 - [ ] Add insight: **Broadcast mode usage** — count of `broadcast_mode_toggled`
 - [ ] Add insight: **Session duration** distribution

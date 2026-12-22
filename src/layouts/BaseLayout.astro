@@ -275,6 +275,11 @@ const pushTrackers = loadAllTrackers()
     import { installCspReporter } from '../lib/csp-report';
     installCspReporter();
   </script>
+  {/* The page's own view and clicks on sources, kept until PostHog exists (src/lib/analytics.ts). */}
+  <script>
+    import { installPageAnalytics } from '../lib/analytics';
+    installPageAnalytics();
+  </script>
   {/* Makes the skip link's target focusable (A11Y-07); src/lib/skip-link.ts.
       Module scripts run once the document is parsed, so <main> exists. */}
   <script>

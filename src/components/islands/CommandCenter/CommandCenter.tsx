@@ -532,6 +532,8 @@ function CommandCenterInner({
 
   const handleToggleFollow = useCallback((slug: string) => {
     handleDiscoverFeature('follow');
+    // Read from storage, not from the updater: React may run an updater twice.
+    trackEvent('tracker_followed', { tracker_slug: slug, following: !loadFollows().includes(slug) });
     setFollowedSlugs(prev => {
       const next = prev.includes(slug)
         ? prev.filter(s => s !== slug)

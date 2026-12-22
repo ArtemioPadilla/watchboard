@@ -572,7 +572,7 @@ export function summarizeGithubTraffic(file: { views?: { date: string; count: nu
 /** Things this project does not capture, so the file cannot say them. */
 export const BASE_NOT_MEASURED = [
   'tour/onboarding progress — no custom event is captured for it',
-  'share / copy-link clicks — no custom event is captured for them (autocapture sees the button click without its meaning)',
+  'tracker views before 2026-12-22 — `tracker_viewed` fired before PostHog loaded and most were lost (src/lib/analytics.ts)',
   'visitors with Do Not Track on — PostHog is initialised with respect_dnt, so they send nothing',
   'session recordings — disabled (decision D8)',
 ];

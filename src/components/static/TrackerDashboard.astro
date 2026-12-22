@@ -315,12 +315,8 @@ const pageDescription = dashboardDescription({ locale, configDescription: config
     </div>
   </div>
 
-  <script define:vars={{ trackerSlug: config.slug }}>
-    if (window.posthog) {
-      window.posthog.register({ tracker_slug: trackerSlug });
-      window.posthog.capture('tracker_viewed', { tracker_slug: trackerSlug });
-    }
-  </script>
+  {/* Read by installPageAnalytics() (src/lib/analytics.ts). */}
+  <div hidden data-view="tracker_viewed" data-tracker-slug={config.slug}></div>
 </BaseLayout>
 
 <style>

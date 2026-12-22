@@ -3,6 +3,8 @@
  * Handles subscription lifecycle with the service worker and backend API.
  */
 
+import { trackEvent } from './analytics';
+
 const API_BASE = 'https://push.watchboard.dev';
 const PUSH_PREFS_KEY = 'watchboard-push-prefs';
 
@@ -82,6 +84,7 @@ export async function subscribeToPush(
   // Save prefs locally for offline viewing
   const prefs: PushPrefs = { endpoint: subscription.endpoint, trackers, categories };
   localStorage.setItem(PUSH_PREFS_KEY, JSON.stringify(prefs));
+  trackEvent('push_subscribed', { trackers: trackers.length });
 
   return subscription;
 }

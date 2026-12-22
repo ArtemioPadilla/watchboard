@@ -564,6 +564,7 @@ const pageDescription = eventMetaDescription(event.detail);
   </main>
 
   {meta && <Footer meta={meta} trackerSlug={config.slug} githubRepo={config.githubRepo} />}
+  <div hidden data-view="event_viewed" data-tracker-slug={config.slug}></div>
 </BaseLayout>
 
 <style>

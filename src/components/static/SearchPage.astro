@@ -183,8 +183,8 @@ const fallbackTrackers = loadAllTrackers()
         input.addEventListener('input', function() {
           clearTimeout(searchTimeout);
           searchTimeout = setTimeout(function() {
-            if (window.posthog && input.value.length > 0) {
-              window.posthog.capture('search_performed', { query_length: input.value.length });
+            if (input.value.length > 0) {
+              document.dispatchEvent(new CustomEvent('wb:search', { detail: input.value.length }));
             }
           }, 1000);
         });
