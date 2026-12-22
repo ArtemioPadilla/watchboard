@@ -39,7 +39,7 @@
     "korea-joins-un-1991": {"entities":["Q1065","Q884","Q423"],"place":{"name":"South Korea","lat":36.5,"lon":127.9,"kind":"country","id":"Q884"}},
     "korean-war-armistice": {"entities":["Q1065","Q30","Q884"]},
     "korean-war-outbreak": {"entities":["Q423","Q8684","Q37470","Q865","Q1065","Q30","Q884"]},
-    "lee-approval-64-percent-may1": {"entities":["Q29552"]},
+    "lee-approval-64-percent-may1": {"entities":["Q29552","Q16090635"]},
     "lee-takaichi-andong-summit-may19-2026": {"entities":["Q17","Q884","Q79883","Q30","Q794","Q7204"],"place":{"name":"Andong","lat":36.568,"lon":128.729,"kind":"point"}},
     "liberation-and-division": {"entities":["Q17","Q30"],"place":{"name":"Japan","lat":36.2,"lon":138.3,"kind":"country","id":"Q17"}},
     "manchu-invasions-joseon": {"entities":["Q8684"],"place":{"name":"Seoul","lat":37.566,"lon":126.978,"kind":"point","id":"Q8684"}},
@@ -87,7 +87,7 @@
     "sk-military-self-reliance-trump-2026-08-19": {"entities":["Q884","Q22686"],"agent":"Q884","place":{"name":"South Korea","lat":36.5,"lon":127.9,"kind":"country","id":"Q884"}},
     "sk-nepal-army-bars-foot-search-2026-09-05": {"entities":["Q837"],"agent":"Q837"},
     "sk-nepal-first-foot-search-no-breakthrough-2026-09-08": {"entities":["Q837","Q148"]},
-    "sk-peoples-sovereignty-day-2026-12-03": {"entities":[]},
+    "sk-peoples-sovereignty-day-2026-12-03": {"entities":["Q16090635"]},
     "sk-post-ai-lunar-quantum-2026-08-14": {"entities":["Q884"],"agent":"Q884","place":{"name":"South Korea","lat":36.5,"lon":127.9,"kind":"country","id":"Q884"}},
     "sk-relief-team-arrives-nepal-2026-09-02": {"entities":["Q837","Q884"],"place":{"name":"Kathmandu","lat":27.72,"lon":85.32,"kind":"point"}},
     "sk-samsung-chip-profit-370tn-2026-09-16": {"entities":[]},
@@ -106,7 +106,7 @@
     "south-korea-ex-minister-25-years-martial-law-2026-06-22": {"entities":["Q884"]},
     "south-korea-hormuz-phased-support-may13": {"entities":["Q884","Q30","Q79883","Q8684","Q794"],"agent":"Q884","place":{"name":"South Korea","lat":36.5,"lon":127.9,"kind":"country","id":"Q884"}},
     "south-korea-japan-apology-demand-military-cooperation-2026-06-09": {"entities":["Q884","Q17","Q8684","Q423"],"agent":"Q884","place":{"name":"South Korea","lat":36.5,"lon":127.9,"kind":"country","id":"Q884"}},
-    "south-korea-june3-election-campaign-opens-may21-2026": {"entities":["Q884","Q29552"],"agent":"Q884","place":{"name":"South Korea","lat":36.5,"lon":127.9,"kind":"country","id":"Q884"}},
+    "south-korea-june3-election-campaign-opens-may21-2026": {"entities":["Q884","Q16090635","Q29552"],"agent":"Q884","place":{"name":"South Korea","lat":36.5,"lon":127.9,"kind":"country","id":"Q884"}},
     "south-korea-parliament-probe-ballot-shortages-2026-06-18": {"entities":["Q884"],"agent":"Q884","place":{"name":"South Korea","lat":36.5,"lon":127.9,"kind":"country","id":"Q884"}},
     "south-korea-president-probe-ballot-shortage-2026-06-07": {"entities":["Q884"],"place":{"name":"South Korea","lat":36.5,"lon":127.9,"kind":"country","id":"Q884"}},
     "south-korea-samsung-lee-apology-labour-may16": {"entities":["Q9630","Q884"]},
@@ -114,12 +114,12 @@
     "south-korea-stock-stabilisation-fund-activated": {"entities":["Q884"],"agent":"Q884","place":{"name":"South Korea","lat":36.5,"lon":127.9,"kind":"country","id":"Q884"}},
     "south-korea-us-joint-military-drills-north-korea-2026-08-10": {"entities":["Q884","Q30","Q423"],"agent":"Q884","place":{"name":"South Korea","lat":36.5,"lon":127.9,"kind":"country","id":"Q884"}},
     "south-korea-us-resume-nuclear-submarine-talks": {"entities":["Q884","Q30","Q8684"],"agent":"Q884","place":{"name":"Seoul","lat":37.566,"lon":126.978,"kind":"point","id":"Q8684"}},
-    "supreme-court-finalizes-martial-law-insurrection-ruling": {"entities":["Q884"],"place":{"name":"South Korea","lat":36.5,"lon":127.9,"kind":"country","id":"Q884"}},
+    "supreme-court-finalizes-martial-law-insurrection-ruling": {"entities":["Q884","Q16090635"],"place":{"name":"South Korea","lat":36.5,"lon":127.9,"kind":"country","id":"Q884"}},
     "trump-lee-call-beijing-summit-briefing-may18-2026": {"entities":["Q22686","Q956","Q423","Q30","Q884","Q148","Q15031","Q142","Q8684"],"agent":"Q22686","place":{"name":"North Korea","lat":40.3,"lon":127.5,"kind":"country","id":"Q423"}},
     "trump-threatens-us-troop-pullout-south-korea-trade-deal": {"entities":["Q22686","Q30","Q884"],"agent":"Q22686","place":{"name":"South Korea","lat":36.5,"lon":127.9,"kind":"country","id":"Q884"}},
     "us-requests-additional-7-6-billion-encinal-investment": {"entities":["Q30","Q8684","Q884","Q1439"],"agent":"Q30","place":{"name":"Seoul","lat":37.566,"lon":126.978,"kind":"point","id":"Q8684"}},
     "us-restricts-nk-intel-sharing-apr28": {"entities":["Q30","Q423","Q8684","Q884"],"agent":"Q30","place":{"name":"Seoul","lat":37.566,"lon":126.978,"kind":"point","id":"Q8684"}},
-    "yoon-high-court-seven-years-apr29": {"entities":["Q8684","Q884"],"place":{"name":"Seoul","lat":37.566,"lon":126.978,"kind":"point","id":"Q8684"}},
-    "yoon-martial-law-impeachment": {"entities":[]}
+    "yoon-high-court-seven-years-apr29": {"entities":["Q8684","Q16090635","Q884"],"place":{"name":"Seoul","lat":37.566,"lon":126.978,"kind":"point","id":"Q8684"}},
+    "yoon-martial-law-impeachment": {"entities":["Q16090635"]}
   }
 }
