@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { type Locale, t, tf } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
+import { dataDate } from '../../lib/kpi-freshness';
 
 /**
  * "Updated X ago" pill with tier-colored staleness states. Used in the page
@@ -34,6 +35,9 @@ interface Props {
    *  page's URL locale). Pass it from server-rendered pages so the first
    *  paint is already in the page's language. */
   locale?: Locale;
+  /** The topic is closed (historical, or past its end date): say when it was
+   *  last reviewed, with the year, and never warn that it may be outdated. */
+  closed?: boolean;
   /** Extra class names appended to the root `.freshness-indicator`. */
   className?: string;
 }
@@ -74,12 +78,18 @@ export function staticUpdatedText(lastUpdated: string, locale: Locale = 'en'): s
   return tf('freshness.date', locale, { date });
 }
 
+/** "Reviewed Oct 15, 2026": the same on the server and in the browser. */
+export function closedText(lastUpdated: string, locale: Locale = 'en'): string {
+  return tf('freshness.closed', locale, { date: dataDate(lastUpdated, locale) ?? '' });
+}
+
 export default function FreshnessBadge({
   lastUpdated,
   freshHours = 12,
   staleHours = 30,
   label,
   locale,
+  closed = false,
   className,
 }: Props) {
   const [now, setNow] = useState<number | null>(null);
@@ -96,6 +106,14 @@ export default function FreshnessBadge({
 
   const ts = lastUpdated ? Date.parse(lastUpdated) : NaN;
   const validTs = Number.isFinite(ts);
+
+  if (closed && validTs) {
+    return (
+      <span className={joinClasses('freshness-indicator', className)} title={lastUpdated}>
+        <span className="freshness-text">{closedText(lastUpdated!, effectiveLocale)}</span>
+      </span>
+    );
+  }
 
   // First render (server + first client paint): emit a stable static string so
   // SSR HTML matches the first client render byte-for-byte (avoids React #418).

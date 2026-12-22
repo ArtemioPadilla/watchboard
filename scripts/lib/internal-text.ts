@@ -24,6 +24,10 @@
  * "the dispute could not be resolved" is not touched.
  */
 
+import { splitSentences, statesFigure } from '../../src/lib/digest-text';
+
+export { splitSentences, statesFigure };
+
 export interface InternalPattern {
   id: string;
   re: RegExp;
@@ -73,47 +77,6 @@ export function findInternalTextInEvent(ev: Record<string, unknown>): InternalHi
   const out: InternalHit[] = [];
   for (const field of PUBLIC_EVENT_FIELDS) for (const h of findInternalText(ev[field])) out.push({ field, ...h });
   return out;
-}
-
-/** Abbreviations a sentence does not end at ("U.S. Army", "Gen. Smith", "Dec. 5"). */
-const ABBREV = /(?:\b[A-Z]\.){2,}$|\b(?:Mr|Mrs|Ms|Dr|Gen|Lt|Col|Sgt|Capt|Gov|Sen|Rep|Rev|St|No|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|vs|approx|est|Inc|Ltd|Co|Jr|Sr)\.$/;
-
-/** Split prose into sentences, keeping each sentence's own text. */
-export function splitSentences(text: string): string[] {
-  const out: string[] = [];
-  const re = /[.!?](?=["'”’)]?\s+(?=["'“(]?[A-Z0-9]))/g;
-  let start = 0;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(text))) {
-    const end = m.index + 1;
-    const piece = text.slice(start, end);
-    if (ABBREV.test(piece)) continue;
-    // Closing quote or bracket belongs to the sentence.
-    let close = end;
-    while (close < text.length && /["'”’)]/.test(text[close])) close++;
-    out.push(text.slice(start, close).trim());
-    start = close;
-  }
-  const rest = text.slice(start).trim();
-  if (rest) out.push(rest);
-  return out.filter(Boolean);
-}
-
-/** Numbers a process note may carry without stating a fact: HTTP codes, years, calendar days. */
-const ALLOWED_NUMBERS = [
-  /\bHTTP\s*[45]\d\d\b/gi,
-  /\b(?:on\s+)?\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?(?:\s+(?:19|20)\d{2})?\b/gi,
-  /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+(?:19|20)\d{2})?\b/gi,
-  /\b(?:19|20)\d{2}\b/g,
-  /\b\d{1,2}:\d{2}\s*(?:UTC|GMT)?\b/gi,
-  /\b[45]\d\d\b/g,
-];
-
-/** Does the sentence state a figure of its own (anything numeric beyond dates and HTTP codes)? */
-export function statesFigure(sentence: string): boolean {
-  let s = sentence;
-  for (const re of ALLOWED_NUMBERS) s = s.replace(re, ' ');
-  return /\d/.test(s);
 }
 
 /**

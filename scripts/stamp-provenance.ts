@@ -12,6 +12,9 @@
  *   - digests with source `freshness` → heuristic (written by ensure-digests)
  *   - meta.json whose lastUpdated is today AND whose heroHeadline differs
  *     from HEAD → llm / claude (a lastUpdated-only touch keeps its provenance)
+ *   - any other meta.json with a headline and no record → llm / claude without
+ *     a date: the pipelines wrote it, nobody knows on which run (plan 0.3; 21
+ *     trackers said "No provenance recorded" because their headline never changed)
  *
  * Usage:
  *   npx tsx scripts/stamp-provenance.ts --trackers a,b,c [--pipeline update-data] [--dry-run]
@@ -84,6 +87,11 @@ for (const slug of slugs) {
   // a meta.json touched for lastUpdated alone keeps whatever provenance it had.
   if (meta && !meta.provenance && meta.heroHeadline && typeof meta.lastUpdated === 'string' && meta.lastUpdated.slice(0, 10) === today && headlineChanged(metaPath, meta.heroHeadline)) {
     meta.provenance = makeProvenance('llm', { pipeline });
+    stampedMeta++;
+    if (!dryRun) fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n');
+  } else if (meta && !meta.provenance && meta.heroHeadline) {
+    const { generatedAt: _unknown, ...undated } = makeProvenance('llm', { pipeline });
+    meta.provenance = undated;
     stampedMeta++;
     if (!dryRun) fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n');
   }

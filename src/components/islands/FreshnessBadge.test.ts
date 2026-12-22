@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { classifyFreshness, formatAgo, freshnessText, staticUpdatedText } from './FreshnessBadge';
+import { classifyFreshness, closedText, formatAgo, freshnessText, staticUpdatedText } from './FreshnessBadge';
 
 const HOUR = 3_600_000;
 const MIN  = 60_000;
@@ -82,5 +82,11 @@ describe('formatAgo / freshnessText / staticUpdatedText by locale', () => {
     expect(staticUpdatedText('2026-12-07T12:00:00Z')).toBe('Updated Dec 7');
     expect(staticUpdatedText('2026-12-07T12:00:00Z', 'es')).toMatch(/^Actualizado el 7 dic/);
     expect(staticUpdatedText('not a date', 'es')).toBe('');
+  });
+
+  // Plan 0.3: 28 of 45 historical trackers warned that their data "may be outdated".
+  it('a closed topic says when it was reviewed, with the year, and warns of nothing', () => {
+    expect(closedText('2026-10-15T18:00:00Z')).toBe('Reviewed Oct 15, 2026');
+    expect(closedText('2026-10-15T18:00:00Z', 'es')).toBe('Revisado el 15 oct 2026');
   });
 });

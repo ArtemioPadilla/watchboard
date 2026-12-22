@@ -374,6 +374,26 @@ describe('whole-file sections served in English carry lang="en" (audit round 2, 
     expect(bare).not.toMatch(/No vamos/);
   });
 
+  it('every casualty and economy row carries its date, highlighted once old on an open topic (plan 0.3)', async () => {
+    const old = { id: 'civilians', category: 'Civilians', killed: '10', injured: '5', source: 'OHCHR', tier: 1, contested: 'no', note: '', lastUpdated: '2026-03-04' };
+    const CasualtyTable = (await import('../../src/components/static/CasualtyTable.astro')).default;
+    const open = clean(await container.renderToString(CasualtyTable, { props: { casualties: [old], locale: 'es', english: true, live: true } }));
+    expect(open).toMatch(/<td class="row-date old" lang="es">4 mar 2026<\/td>/);
+    expect(open).toMatch(/<th>Fecha<\/th>/);
+    expect(clean(await container.renderToString(CasualtyTable, { props: { casualties: [old] } }))).toMatch(/<td class="row-date">Mar 4, 2026<\/td>/);
+    const EconGrid = (await import('../../src/components/static/EconGrid.astro')).default;
+    const econ = [{ id: 'oil', label: 'Brent', value: '$80', change: '+1', direction: 'up', color: 'red', source: 'EIA', lastUpdated: '2026-03-04' }];
+    expect(clean(await container.renderToString(EconGrid, { props: { econ, locale: 'es', live: true } }))).toMatch(/<span class="row-date old">al 4 mar 2026<\/span>/);
+  });
+
+  it('a closed topic is not called outdated (plan 0.3)', async () => {
+    const Header = (await import('../../src/components/static/Header.astro')).default;
+    const meta = { operationName: 'Test', lastUpdated: '2026-03-04T10:00:00Z' };
+    const render = (closed: boolean) => container.renderToString(Header, { props: { meta, navSections: [], trackerSlug: SLUG, locale: 'es', closed } });
+    expect(clean(await render(true))).toMatch(/Revisado el 4 mar 2026/);
+    expect(clean(await render(false))).not.toMatch(/Revisado el/);
+  });
+
   it('an econ card draws a curve only from dated, sourced values, and says the dates (plan 0.2)', async () => {
     const card = { id: 'oil', label: 'Brent', value: '$80', change: '+1', direction: 'up', color: 'red', source: 'EIA', sparkData: [1, 2, 3] };
     const EconGrid = (await import('../../src/components/static/EconGrid.astro')).default;

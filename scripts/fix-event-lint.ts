@@ -52,6 +52,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, unlinkSync } from
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { normalizeUrl } from './lib/event-lint';
+import { readerDigestText } from '../src/lib/digest-text';
 import { cleanEventText } from './lib/internal-text';
 import { strayDataFiles } from './lib/stray-data-files';
 import { appendProp, parseLocated, prop, removeProp, replaceValue, spliceOrStringify, type JsonNode, type TextEdit } from './lib/json-splice';
@@ -236,18 +237,36 @@ function removeItems(text: string, root: JsonNode, indices: number[]): TextEdit[
   return merged;
 }
 
-export function planDigests(text: string, ctx: { tracker: string; file: string }): { text: string; fixes: LintFix[]; spliced: boolean } | null {
+export function planDigests(text: string, ctx: { tracker: string; file: string; since?: string }): { text: string; fixes: LintFix[]; spliced: boolean } | null {
   const data = JSON.parse(text) as unknown;
   if (!Array.isArray(data)) return null;
   const drop = repeatedQuietDigests(data as DigestLike[]);
-  if (drop.length === 0) return null;
   const root = parseLocated(text);
-  const fixes = drop.map((i) => {
+  // Sentences about the run ("The hero headline was updated") leave the digests
+  // written since `since`, before they are translated. Older ones keep their
+  // text and their translation: the site leaves those sentences out itself.
+  const edits: TextEdit[] = [];
+  const cleaned: LintFix[] = [];
+  if (ctx.since && root.kind === 'array') {
+    data.forEach((d, i) => {
+      const e = d as DigestLike | null;
+      const node = root.items[i];
+      if (drop.includes(i) || typeof e?.summary !== 'string' || typeof e.date !== 'string' || e.date < ctx.since! || node?.kind !== 'object') return;
+      const { text: next, removed } = readerDigestText(e.summary);
+      if (!removed.length || !next) return;
+      edits.push(replaceValue(node, 'summary', next)!);
+      e.summary = next;
+      cleaned.push({ kind: 'internal-text', tracker: ctx.tracker, file: ctx.file, id: e.date, detail: `left out of the digest: ${removed.join(' | ').slice(0, 160)}` });
+    });
+  }
+  if (drop.length === 0 && edits.length === 0) return null;
+  const fixes: LintFix[] = drop.map((i) => {
     const d = data[i] as DigestLike;
     return { kind: 'digest' as const, tracker: ctx.tracker, file: ctx.file, id: String(d.date), detail: `repeat of a newer quiet digest: ${String(d.summary).slice(0, 90)}` };
   });
   const kept = data.filter((_, i) => !drop.includes(i));
-  const out = spliceOrStringify(text, removeItems(text, root, drop), kept);
+  fixes.push(...cleaned);
+  const out = spliceOrStringify(text, [...edits, ...(drop.length ? removeItems(text, root, drop) : [])], kept);
   return { text: out.text, fixes, spliced: out.spliced };
 }
 
@@ -295,7 +314,7 @@ export function fixAll(opts: {
     const digestsPath = join(dataDir, 'digests.json');
     if (existsSync(digestsPath)) {
       try {
-        const plan = planDigests(readFileSync(digestsPath, 'utf8'), { tracker: slug, file: 'digests.json' });
+        const plan = planDigests(readFileSync(digestsPath, 'utf8'), { tracker: slug, file: 'digests.json', since: opts.since });
         if (plan) {
           res.fixes.push(...plan.fixes);
           if (!plan.spliced) res.reserialised.push(`${slug}/digests.json`);

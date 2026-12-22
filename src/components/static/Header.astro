@@ -21,9 +21,11 @@ interface Props {
   locale?: Locale;
   /** A localized page serves the English meta.json (fallback-lang.ts). */
   englishMeta?: boolean;
+  /** A closed topic (historical, or past its end date): its age is not a warning. */
+  closed?: boolean;
 }
 
-const { meta, navSections, trackerSlug, globeEnabled = true, statusLabel = 'ACTIVE TRACKER', pausedNote, locale = 'en', englishMeta = false } = Astro.props;
+const { meta, navSections, trackerSlug, globeEnabled = true, statusLabel = 'ACTIVE TRACKER', pausedNote, locale = 'en', englishMeta = false, closed = false } = Astro.props;
 
 // Fallback for backward compat
 const sections = navSections ?? (await import('../../lib/constants')).NAV_SECTIONS;
@@ -39,7 +41,7 @@ const aboutHref = trackerSlug ? `${basePath}${trackerSlug}/about/` : `${basePath
       <span class="header-sep">&middot;</span>
       {!pausedNote && <span class="live-dot"></span>}
       <span class="header-title" title={pausedNote} data-paused={pausedNote ? 'true' : undefined}><strong>{statusLabel}</strong> &mdash; <span lang={fallbackLang(locale, englishMeta)}>{meta.operationName}</span></span>
-      <FreshnessBadge lastUpdated={meta.lastUpdated} locale={locale} client:load />
+      <FreshnessBadge lastUpdated={meta.lastUpdated} locale={locale} closed={closed} client:load />
     </div>
     <button class="mobile-menu-btn" aria-label={t('header.toggleMenu', locale)} aria-expanded="false">&#9776;</button>
     <nav class="header-nav">

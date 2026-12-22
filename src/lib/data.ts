@@ -7,6 +7,7 @@
  * from data/ (meta, KPIs, events, era labels) is listed in `englishFallback`
  * so the page can mark it `lang="en"` (fallback-lang.ts).
  */
+import { readerDigests } from './digest-text';
 import { publishedEcon, publishedPolitical } from './evidence';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -354,7 +355,7 @@ export function loadTrackerData(
   const storedMeta = MetaSchema.parse(metaServed.data);
   const meta = ownConfig ? deriveMeta(storedMeta, ownConfig, buildNow) : storedMeta;
 
-  const digests = z.array(DigestEntrySchema).parse(getTrackerData(slug, 'digests.json', locale) ?? []);
+  const digests = readerDigests(z.array(DigestEntrySchema).parse(getTrackerData(slug, 'digests.json', locale) ?? []));
 
   // Optional mission trajectory (only for space trackers)
   let missionTrajectory: z.infer<typeof MissionTrajectorySchema> | null = null;

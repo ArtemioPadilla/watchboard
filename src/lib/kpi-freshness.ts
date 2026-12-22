@@ -80,12 +80,32 @@ export function kpiAsOfLabel(
   locale: string = 'en',
 ): string | null {
   if (!needsAsOf(kpi, now, temporal)) return null;
-  const date = new Date(Date.parse(kpi.lastUpdated as string));
-  const formatted = date.toLocaleDateString(DATE_LOCALE[locale] ?? 'en-US', {
+  return `${AS_OF_PREFIX[locale] ?? AS_OF_PREFIX.en} ${dataDate(kpi.lastUpdated, locale)}`;
+}
+
+/** "Sep 26, 2026" / "26 sept 2026" in UTC, or `null` for a missing or bad date. */
+export function dataDate(iso: string | undefined, locale: string = 'en'): string | null {
+  const ms = iso ? Date.parse(iso) : NaN;
+  if (Number.isNaN(ms)) return null;
+  return new Date(ms).toLocaleDateString(DATE_LOCALE[locale] ?? 'en-US', {
     timeZone: 'UTC',
     day: 'numeric',
     month: 'short',
     year: 'numeric',
   });
-  return `${AS_OF_PREFIX[locale] ?? AS_OF_PREFIX.en} ${formatted}`;
+}
+
+/** Older than this, a casualty or economy row of a live tracker has its date highlighted. */
+export const ROW_OLD_DAYS = 90;
+
+/**
+ * Is this casualty or economy row old enough to point at (plan 0.3)? On
+ * 2026-12-22, 1,324 of the 1,385 rows on active trackers were past 90 days and
+ * nothing said so. Every row now carries its date; on a live tracker an old one
+ * is highlighted. The figures of a closed topic do not age.
+ */
+export function isOldRow(lastUpdated: string | undefined, now: Date, live: boolean): boolean {
+  if (!live) return false;
+  const age = kpiAgeDays({ lastUpdated }, now);
+  return age !== null && age > ROW_OLD_DAYS;
 }
