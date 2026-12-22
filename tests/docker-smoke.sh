@@ -67,7 +67,7 @@ check() {
 # The checks, run once per mode by run_mode below.
 suite() {
 check "/" 200 "<title" "homepage"
-check "/iran-conflict/" 200 "hero" "tracker page"
+check "/iran-conflict/" 200 'class="topic-page"' "tracker page"
 check "/api/v1/trackers.json" 200 '"trackers"' "JSON API"
 check "/rss.xml" 200 "<rss" "RSS"
 # /_hourly/ static passthrough: the alerts feed the homepage fetches.

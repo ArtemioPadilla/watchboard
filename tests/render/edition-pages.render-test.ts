@@ -81,6 +81,13 @@ describe('the latest edition', () => {
     expect(es).toContain('href="/es/hoy/2026-12-21/"');
   });
 
+  it('the follow button of each story carries its topic', () => {
+    // It shipped without one on 2026-12-22: the button was there and did nothing.
+    for (const page of [en, es]) {
+      expect([...page.matchAll(/<button[^>]*class="follow-btn"[^>]*>/g)].map((m) => /data-follow-topic="([^"]*)"/.exec(m[0])?.[1])).toEqual(['mexico', 'ukraine-war', 'japan']);
+    }
+  });
+
   it('ends with the offers, hidden until the browser can take them', () => {
     for (const html of [en, es]) {
       const end = /<section[^>]*data-edition-end[\s\S]*?<\/main>/.exec(html)![0];

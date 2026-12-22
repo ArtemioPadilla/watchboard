@@ -20,6 +20,7 @@ import ProvenanceBadge from '../../components/static/ProvenanceBadge.astro';
 import type { Provenance } from '../../lib/schemas';
 import { briefingDescription } from '../../lib/briefing';
 import { splitSentences } from '../../lib/digest-text';
+import { bestTier } from '../../lib/edition';
 
 interface DayTrackerGroup {
   config: TrackerConfig;
@@ -259,9 +260,9 @@ const collectionSchema = {
                     class="event-link"
                   >
                     <span class="event-title">{ev.title}</span>
-                    {ev.tier && (
-                      <span class={`event-tier tier-${ev.tier}`} title={`Tier ${ev.tier} source`}>
-                        T{ev.tier}
+                    {ev.sources.length > 0 && (
+                      <span class={`event-tier tier-${bestTier(ev)}`} title={`Best source: tier ${bestTier(ev)}`}>
+                        T{bestTier(ev)}
                       </span>
                     )}
                   </a>

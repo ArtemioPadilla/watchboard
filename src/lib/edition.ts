@@ -164,7 +164,7 @@ const urlKey = (u: string): string | null => {
 };
 const outletKey = (name: string): string => name.toLowerCase().replace(/^the\s+/, '').replace(/\s*\(.*\)$/, '').trim();
 
-export const bestTier = (e: Pick<EditionEvent, 'sources'>): number => Math.min(9, ...e.sources.map((s) => s.tier));
+export const bestTier = (e: { sources: readonly { tier: number }[] }): number => Math.min(9, ...e.sources.map((s) => s.tier));
 const outletsOf = (e: Pick<EditionEvent, 'sources' | 'outlets'>): Set<string> => new Set([...e.sources.map((s) => outletKey(s.name)), ...e.outlets.map(outletKey)]);
 
 /** Why an event cannot be a story, or null. */

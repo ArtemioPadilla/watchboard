@@ -32,6 +32,11 @@ export default defineConfig({
   output: 'static',
   site: SITE,
   base: BASE,
+  // Lossless: a line break or a space between two inline elements stays a
+  // space, as in HTML. Astro 7's default ('jsx') drops them, and the pages
+  // were written before it: "a tier ≤ 2source published it" on /methodology/,
+  // "(tier2)" beside a source (2026-12-22).
+  compressHTML: true,
   // Note: /rss is a real page (src/pages/rss/index.astro), not a redirect.
   // Astro's generated redirect stub is bare HTML with no <head> from
   // BaseLayout, so an RSS reader pointed at /rss would get a page containing

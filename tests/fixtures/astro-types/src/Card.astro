@@ -1,0 +1,5 @@
+---
+interface Props { title: string; tier: 1 | 2 | 3 | 4 }
+const { title, tier } = Astro.props;
+---
+<article>{title} ({tier})</article>
