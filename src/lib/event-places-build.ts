@@ -11,6 +11,7 @@ import { readRepoJson } from './static-page-data';
 import { flattenTimelineEvents } from './timeline-utils';
 import type { TrackerConfig } from './tracker-config';
 import type { TrackerData } from './data';
+import { topicOpen } from './page-frame';
 
 let shared: GazetteerEntry[] | null = null;
 
@@ -31,15 +32,15 @@ function sharedForBuild(): GazetteerEntry[] {
 }
 
 /**
- * The placed events of a live tracker (not historical, no endDate), from its
+ * The placed events of a live tracker (topicOpen, no endDate), from its
  * English data; none for any other. `now` is the build time.
  */
 export function eventPlacesFor(
-  config: Pick<TrackerConfig, 'slug' | 'temporal' | 'endDate' | 'city' | 'state' | 'map'>,
+  config: Pick<TrackerConfig, 'slug' | 'status' | 'domain' | 'country' | 'frame' | 'temporal' | 'endDate' | 'city' | 'state' | 'map'>,
   data: Pick<TrackerData, 'mapPoints' | 'mapLines' | 'timeline'>,
   now: Date = new Date(),
 ): EventPlace[] {
-  if (config.temporal === 'historical' || config.endDate) return [];
+  if (config.endDate || !topicOpen(config, now.toISOString().slice(0, 10))) return [];
   const gazetteer = trackerGazetteer(config, data.mapPoints, sharedForBuild());
   return placeEvents({ events: flattenTimelineEvents(data.timeline), points: data.mapPoints, lines: data.mapLines, gazetteer, now });
 }

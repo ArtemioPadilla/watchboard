@@ -1,7 +1,8 @@
 ---
 /**
  * The first screen of a topic (plan 2.1): its name, what is happening in plain
- * sentences and, beside it, what changed. The summary (`heroSubtitle`) existed
+ * sentences and, beside it, what changed; or, for a story that ended, its
+ * chapters (the slot; plan 2.4). The summary (`heroSubtitle`) existed
  * in all 139 topics and no computer ever showed it.
  */
 import type { Meta } from '../../lib/schemas';
@@ -11,10 +12,10 @@ import ProvenanceBadge from './ProvenanceBadge.astro';
 import FreshnessBadge from '../islands/FreshnessBadge.tsx';
 import TopicAlerts from '../islands/TopicAlerts';
 import FollowButton from './FollowButton.astro';
-import TopicLatest from './TopicLatest.astro';
 import { eventPermalink } from '../../lib/event-slug';
 import { fallbackLang } from '../../lib/fallback-lang';
-import { headlineEvent, latestRows, plain, splitLead, SUMMARY_LEAD, TOPIC_TEXT } from '../../lib/topic-view';
+import { STORY_PROVENANCE } from '../../lib/topic-stories';
+import { plain, splitLead, SUMMARY_LEAD, TOPIC_TEXT } from '../../lib/topic-view';
 
 interface Props {
   slug: string;
@@ -22,49 +23,52 @@ interface Props {
   /** The name has no version in the page's language. */
   nameLang?: string;
   meta: Meta;
-  events: FlatEvent[];
   locale: Locale;
   basePath: string;
   /** "Conflict", in the page's language. */
   domain: string;
-  state: 'open' | 'paused' | 'closed';
-  pausedNote?: string;
+  state: 'open' | 'paused' | 'closed' | 'archived';
+  /** Why it is paused or archived. */
+  stateNote?: string;
+  /** What a story that ended was (topic-stories.ts): it takes the place of the headline, which tells the last thing filed. */
+  story?: string;
+  /** The event the headline tells, if it is one of the topic's newest. */
+  told?: FlatEvent;
   englishMeta?: boolean;
-  englishEvents: ReadonlySet<string>;
 }
 
-const { slug, name, nameLang, meta, events, locale, basePath, domain, state, pausedNote, englishMeta = false, englishEvents } = Astro.props;
+const { slug, name, nameLang, meta, story, told, locale, basePath, domain, state, stateNote, englishMeta = false } = Astro.props;
 const w = TOPIC_TEXT[locale];
 const headline = plain(meta.heroHeadline);
 const { lead, rest } = splitLead(meta.heroSubtitle ?? '', SUMMARY_LEAD);
-const told = headlineEvent(headline, events);
-const rows = latestRows(events, { slug, locale, basePath, except: told?.id, english: englishEvents });
 const lang = fallbackLang(locale, englishMeta);
 ---
 <div class="topic-opening" id="top">
   <div class="topic-now">
     <p class="topic-state" data-state={state}>
       <span class="topic-domain">{domain}</span>
-      <span class="topic-status" title={pausedNote}>{w.state[state]}</span>
-      <FreshnessBadge lastUpdated={meta.lastUpdated} locale={locale} closed={state === 'closed'} client:load />
+      <span class="topic-status" title={stateNote}>{w.state[state]}</span>
+      <FreshnessBadge lastUpdated={meta.lastUpdated} locale={locale} closed={state === 'closed' || state === 'archived'} client:load />
     </p>
     <h1 class="topic-name" lang={nameLang}>{name}</h1>
-    <p class="topic-headline" lang={lang} data-event-id={told?.id}>
-      {told && locale === 'en' ? <a href={eventPermalink(slug, told.resolvedDate, told.id, basePath)}>{headline}</a> : headline}
-    </p>
-    {lead && (
+    {story ? <p class="topic-story">{story}</p> : (
+      <p class="topic-headline" lang={lang} data-event-id={told?.id}>
+        {told && locale === 'en' ? <a href={eventPermalink(slug, told.resolvedDate, told.id, basePath)}>{headline}</a> : headline}
+      </p>
+    )}
+    {!story && lead && (
       <div class="topic-summary" lang={lang}>
         <p>{lead}</p>
         {rest && <details class="topic-more"><summary lang={lang ? locale : undefined}>{w.readMore}</summary><p>{rest}</p></details>}
       </div>
     )}
     <p class="topic-follow"><FollowButton slug={slug} name={name} nameLang={nameLang} locale={locale} from="topic" hint /></p>
-    <p class="topic-provenance"><ProvenanceBadge provenance={meta.provenance} locale={locale} /></p>
+    <p class="topic-provenance"><ProvenanceBadge provenance={story ? STORY_PROVENANCE : meta.provenance} locale={locale} /></p>
     <p class="topic-about"><a href={`${basePath}${slug}/about/`} hreflang={locale === 'en' ? undefined : 'en'}>{w.about}</a></p>
   </div>
   <div class="topic-changed">
-    <TopicLatest slug={slug} rows={rows} locale={locale} />
-    <TopicAlerts trackerSlug={slug} locale={locale} client:idle />
+    <slot />
+    <TopicAlerts trackerSlug={slug} locale={locale} closed={state === 'closed' || state === 'archived'} client:idle />
   </div>
 </div>
 
@@ -115,6 +119,7 @@ const lang = fallbackLang(locale, englishMeta);
   }
   .topic-headline a { color: inherit; text-decoration: underline; text-decoration-color: var(--border-light); text-underline-offset: 4px; }
   .topic-headline a:hover { text-decoration-color: currentColor; }
+  .topic-story { max-width: 60ch; margin: 0; font-size: 1.1875rem; line-height: 1.6; color: var(--text-primary); text-wrap: pretty; }
   .topic-summary { max-width: 65ch; font-size: 1.0625rem; line-height: 1.65; color: var(--text-secondary); }
   .topic-summary p { margin: 0; }
   .topic-summary details p { margin-top: 0.6rem; }

@@ -32,6 +32,7 @@ import { computeActivity, countKpiDeltas } from './activity-index';
 import { resolveEventDate } from './timeline-utils';
 import { firstLargeThumbnail, LARGE_CARD_MIN_WIDTH } from './media-utils';
 import { globeOffered } from './globe-offer';
+import { topicOpen } from './page-frame';
 
 /** Widest the homepage draws `latestEventMedia` (mobile story card at 2×). */
 export const HOMEPAGE_IMAGE_WIDTH = 640;
@@ -151,7 +152,8 @@ export function homepageTracker(t: TrackerConfig, locale: Locale, now = Date.now
     icon: t.icon,
     color: t.color,
     status: t.status,
-    temporal: t.temporal,
+    // As the topic's own page says it: a country is followed whatever its file covers.
+    temporal: topicOpen(t, isoDay(now)) ? 'live' : 'historical',
     domain: t.domain,
     region: t.region,
     country: t.country,
@@ -197,12 +199,14 @@ export interface HomepageTickerItem {
   isBreaking?: boolean;
 }
 
+const isoDay = (ms: number): string => new Date(ms).toISOString().slice(0, 10);
+
 /** Everything a homepage passes to CommandCenter besides basePath/locale. */
 export function homepagePayload(trackers: readonly TrackerConfig[], locale: Locale, now = Date.now()) {
   const nonDraft = trackers.filter((t) => t.status !== 'draft');
   const active = trackers.filter((t) => t.status === 'active');
-  const liveCount = active.filter((t) => t.temporal !== 'historical').length;
-  const historicalCount = active.filter((t) => t.temporal === 'historical').length;
+  const liveCount = active.filter((t) => topicOpen(t, isoDay(now))).length;
+  const historicalCount = active.length - liveCount;
   const serializedTrackers = nonDraft.map((t) => homepageTracker(t, locale, now));
 
   const oneDayMs = 24 * 3600_000;

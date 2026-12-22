@@ -85,3 +85,12 @@ describe('chapters', () => {
     expect(dated / all).toBeGreaterThan(0.9);
   });
 });
+
+describe('a chapter with an English name on another language\'s page', () => {
+  const era = (label: string) => [{ era: label, events: [{ id: 'a', year: 'Mar 3, 1936', title: 'x', type: 'y', detail: 'z', sources: [] }] }] as never;
+  it('keeps years as the topic gives them, and says months in the page\'s language', () => {
+    const when = (label: string) => chapters(era(label), { today: '2026-12-22', locale: 'es', englishEras: [label] })[0].when;
+    expect(when('Rise of Fascism (1933–1938)')).toBe('1933–1938');
+    expect(when('The March (Mar 1936)')).toBe('3 mar 1936');
+  });
+});

@@ -23,7 +23,7 @@
 .chap-n { text-align: center; font-variant-numeric: tabular-nums; }
 .chap-name { font-size: 0.9375rem; line-height: 1.35; }
 .chap-when { grid-column: 2; font-size: 0.8125rem; }
-.chap-nav li button[aria-current] { border-left-color: var(--accent-amber); color: var(--text-primary); }
+.chap-nav li button[aria-current] { border-left-color: var(--topic-accent, var(--accent-amber)); color: var(--text-primary); }
 .chap-nav li button[aria-current] .chap-name { font-weight: 600; }
 
 .chap-count { margin: 0 0 0.25rem; font-size: 0.875rem; color: var(--text-secondary); }

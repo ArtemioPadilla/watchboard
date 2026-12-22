@@ -19,6 +19,12 @@ body:has(> .topic-page) { height: auto; min-height: 100dvh; }
   color: var(--text-primary);
 }
 .topic-section { padding: 2.25rem 0 0.5rem; }
+/* One colour per kind of page (page-frame.ts): the kind itself, and where the reader is. */
+[data-frame='conflict'] { --topic-accent: var(--accent-amber); }
+[data-frame='country'] { --topic-accent: #6aa9e0; }
+[data-frame='history'] { --topic-accent: #cdb58a; }
+[data-frame='culture'] { --topic-accent: #b7a0e6; }
+.topic-page .topic-domain { color: var(--topic-accent); }
 /* Under the bar, which is stuck to the top. */
 .topic-page [id^='sec-'] { scroll-margin-top: 60px; }
 #top { scroll-margin-top: 60px; }

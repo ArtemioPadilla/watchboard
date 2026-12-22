@@ -17,7 +17,10 @@ export function dashboardDescription(opts: {
   heroSubtitle?: string;
   /** meta.json was served from the English file (fallback-lang.ts). */
   metaIsEnglish: boolean;
+  /** What a story that ended was, in the page's language (topic-stories.ts). */
+  story?: string;
 }): string {
+  if (opts.story) return clipAtWord(opts.story, META_DESCRIPTION_MAX);
   const localized = opts.locale !== 'en' && !opts.metaIsEnglish && opts.heroSubtitle?.trim();
   return clipAtWord(localized ? opts.heroSubtitle! : opts.configDescription, META_DESCRIPTION_MAX);
 }

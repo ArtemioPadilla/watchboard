@@ -55,6 +55,8 @@ const PAGES: PageSpec[] = [
   { id: 'es-home', path: './es/#map', visit: ['#map'] },
   { id: 'tracker', path: './iran-conflict/#map', ready: '.topic-map .leaflet-interactive', visit: ['#sec-timeline', '#sec-map'] },
   { id: 'tracker-mobile', path: './iran-conflict/#map', mobile: true, ready: '.topic-map .leaflet-interactive', visit: ['#sec-timeline', '#sec-map'] },
+  // A story that ended opens with its chapters (plan 2.4).
+  { id: 'story-mobile', path: './es/world-war-2/', mobile: true, visit: ['#sec-timeline'] },
   { id: 'globe', path: './iran-conflict/globe/' },
   { id: 'globe-mobile', path: './iran-conflict/globe/', mobile: true },
   // A neutral map profile (plan F2/F5): no weapons, no military HUD.

@@ -1,7 +1,8 @@
 ---
 /**
  * The page of a topic, in every locale and on every screen (plan 2.1): what is
- * happening, what changed, the map, the figures, then the detail.
+ * happening, what changed, the map, the figures, then the detail, in the order
+ * and with the names of its frame (page-frame.ts, plan 2.4).
  * `src/pages/[tracker]/index.astro` and its `es/`, `fr/`, `pt/` copies are
  * one-line wrappers around it.
  *
@@ -13,6 +14,8 @@ import '../../styles/topic.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TopicBar from './TopicBar.astro';
 import TopicOpening from './TopicOpening.astro';
+import TopicLatest from './TopicLatest.astro';
+import TopicContents from './TopicContents.astro';
 import TopicFigures from './TopicFigures.astro';
 import CasualtyTable from './CasualtyTable.astro';
 import EconGrid from './EconGrid.astro';
@@ -41,9 +44,10 @@ import { pausedSince, pausedNote } from '../../lib/paused-tracker';
 import { globeOffered } from '../../lib/globe-offer';
 import { flattenTimelineEvents } from '../../lib/timeline-utils';
 import { trackerDataUrl } from '../../lib/tracker-data-payload';
-import { FALLBACK_LANG, NO_FALLBACK } from '../../lib/fallback-lang';
-import { isLiveTracker } from '../../lib/time-window';
-import { chapters } from '../../lib/chapters';
+import { FALLBACK_LANG, fallbackLang, NO_FALLBACK } from '../../lib/fallback-lang';
+import { FRAME_NAMES, FRAME_ORDER, pageFrame, topicOpen, topicTitle } from '../../lib/page-frame';
+import { topicStory } from '../../lib/topic-stories';
+import { chapters, MIN_CHAPTERS } from '../../lib/chapters';
 import { countryName } from '../../lib/country-names';
 import { jsonLd } from '../../lib/json-ld';
 import { t, tf, type Locale } from '../../i18n/translations';
@@ -54,7 +58,7 @@ import { dateRow, datesAhead, TOPIC_DATES_SHOWN } from '../../lib/upcoming';
 import { loadUpcoming } from '../../lib/upcoming-node';
 import { eventPermalink } from '../../lib/event-slug';
 import DateList from './DateList.astro';
-import { domainName, SECTION_ANCHOR, sectionName, topicSections, TOPIC_TEXT } from '../../lib/topic-view';
+import { domainName, headlineEvent, latestRows, plain, SECTION_ANCHOR, sectionName, topicSections, TOPIC_TEXT } from '../../lib/topic-view';
 
 interface Props {
   config: TrackerConfig;
@@ -107,7 +111,9 @@ const frozenSince = pausedSince(config);
 const paused = frozenSince ? pausedNote(frozenSince, locale) : undefined;
 const today = new Date().toISOString().slice(0, 10);
 /** Open topic: its figures can go out of date. A closed one's do not (plan 0.3). */
-const live = isLiveTracker(config.temporal === 'historical', config.endDate, today);
+const live = topicOpen(config, today);
+/** Which of the four pages this topic gets. */
+const frame = pageFrame(config, today);
 
 /** Dates ahead (plan 4.2); the page of the event that announced each exists in English only. */
 const eventDays = new Map(flatEvents.map((ev) => [ev.id, ev.resolvedDate]));
@@ -117,6 +123,10 @@ const dates = datesAhead(loadUpcoming(slug), today).map((r) => {
 });
 
 const uses = (id: string) => (config.sections as string[]).includes(id);
+const parts = chapters(data.timeline, { today, locale, englishEras: fallback.eras });
+/** A story that ended opens with its chapters where the others say what changed; with none to list, it says that too. */
+const contents = frame === 'history' && uses('timeline') && parts.length >= MIN_CHAPTERS;
+const order = contents ? FRAME_ORDER[frame] : ['latest' as const, ...FRAME_ORDER[frame].filter((x) => x !== 'latest')];
 const sections = topicSections({
   latest: flatEvents.length > 0,
   upcoming: dates.length > 0,
@@ -128,22 +138,21 @@ const sections = topicSections({
   claims: uses('claims') && data.claims.length > 0,
   political: uses('political') && data.political.length > 0,
   military: uses('military') && data.strikeTargets.length + data.retaliationData.length + data.assetsData.length > 0,
-}).map((id) => ({ id, name: sectionName(id, config.navSections, locale) }));
+}, order).map((id) => ({ id, name: sectionName(id, config.navSections, locale, FRAME_NAMES[frame][locale]) }));
 const has = (id: string) => sections.some((s) => s.id === id);
-const title = (id: string) => sections.find((s) => s.id === id)!.name;
 const w = TOPIC_TEXT[locale];
 
-const TITLE_SUFFIX: Record<Locale, string> = {
-  en: 'Intel Dashboard',
-  es: 'Panel de Inteligencia',
-  fr: 'Tableau de Renseignement',
-  pt: 'Painel de Inteligência',
-};
+/** What a story that ended was; its newest rows then keep the event the headline tells. */
+const story = contents ? topicStory(slug, locale) : undefined;
+const told = story ? undefined : headlineEvent(plain(meta.heroHeadline), flatEvents);
+const latest = latestRows(flatEvents, { slug, locale, basePath, except: told?.id, english: englishEventIds });
+const latestTitle = sectionName('latest', [], locale, FRAME_NAMES[frame][locale]).label;
+const profile = resolveMapProfile(config);
 
 // English-only blocks: the FAQ schema, the geo breadcrumb (links to the
 // English /geo/ pages) and the embed modal (English UI).
 const faq = dashboardFaqAnswers({
-  name: config.name, description: config.description, status: config.status, temporal: config.temporal,
+  name: config.name, description: topicStory(slug, 'en') ?? config.description, status: config.status, temporal: live ? 'live' : 'historical',
   startDate: config.startDate, eventCount: flatEvents.length, pausedNote: paused,
 });
 const faqSchema = isEnglish ? {
@@ -155,10 +164,10 @@ const faqSchema = isEnglish ? {
     { "@type": "Question", "name": "How many events are tracked?", "acceptedAnswer": { "@type": "Answer", "text": faq.howMany } },
   ],
 } : null;
-const pageDescription = dashboardDescription({ locale, configDescription: config.description, heroSubtitle: meta.heroSubtitle, metaIsEnglish: Boolean(fallback.meta) });
+const pageDescription = dashboardDescription({ locale, story, configDescription: config.description, heroSubtitle: meta.heroSubtitle, metaIsEnglish: Boolean(fallback.meta) });
 ---
 <BaseLayout
-  title={`${config.shortName} — ${TITLE_SUFFIX[locale]}`}
+  title={topicTitle(name, frame, live, sections.map((x) => x.id), locale)}
   description={pageDescription}
   trackerSlug={slug}
   githubRepo={config.githubRepo}
@@ -168,44 +177,52 @@ const pageDescription = dashboardDescription({ locale, configDescription: config
     {faqSchema && <script is:inline type="application/ld+json" set:html={jsonLd(faqSchema)} />}
   </Fragment>
 
-  <TopicBar name={name} nameLang={nameLang} sections={sections} locale={locale} />
-  <main id="main-content" class="topic-page">
+  <TopicBar name={name} nameLang={nameLang} sections={sections} locale={locale} frame={frame} />
+  <main id="main-content" class="topic-page" data-frame={frame}>
     <TopicOpening
-      slug={slug} name={name} nameLang={nameLang} meta={meta} events={flatEvents} locale={locale} basePath={basePath}
-      domain={domainName(config.domain, locale)} state={frozenSince ? 'paused' : live ? 'open' : 'closed'} pausedNote={paused}
-      englishMeta={fallback.meta} englishEvents={englishEventIds}
-    />
+      slug={slug} name={name} nameLang={nameLang} meta={meta} story={story} told={told} locale={locale} basePath={basePath}
+      domain={domainName(config.domain, locale)} state={frozenSince ? 'paused' : live ? 'open' : config.status === 'archived' ? 'archived' : 'closed'}
+      stateNote={paused ?? (config.status === 'archived' ? w.archivedNote : undefined)} englishMeta={fallback.meta}
+    >
+      {contents ? <TopicContents chapters={parts} locale={locale} /> : <TopicLatest slug={slug} rows={latest} locale={locale} title={latestTitle} />}
+    </TopicOpening>
 
-    {has('upcoming') && (
-      <section class="topic-section" id={SECTION_ANCHOR.upcoming} data-testid="topic-upcoming">
-        <h2>{title('upcoming').label}</h2>
-        <DateList rows={dates} shown={TOPIC_DATES_SHOWN} locale={locale} />
-      </section>
-    )}
-    {has('map') && (
-      <section class="topic-section" id={SECTION_ANCHOR.map}>
-        <div class="topic-map-head">
-          <h2 lang={title('map').lang}>{title('map').label}</h2>
-          {/* The 3D page only where the globe has places to show (globe-offer.ts). */}
-          {globeOffered(config, data) && <a href={`${basePath}${slug}/globe/`} class="topic-globe-link">{w.globe}</a>}
-        </div>
-        <TopicMap client:visible={{ rootMargin: '300px' }} trackerSlug={slug} dataUrl={dataUrl} locale={locale} categories={config.map?.categories ?? []} mapCenter={config.map?.center} mapBounds={config.map?.bounds} weatherPoints={config.globe?.weatherPoints} liveLayers={config.map?.liveLayers} staticLayers={config.map?.staticLayers} radioCountryCodes={config.map?.radioCountryCodes} mapProfile={resolveMapProfile(config)} isHistorical={config.temporal === 'historical'} endDate={config.endDate} />
-      </section>
-    )}
-    <DegradedSources client:idle trackerSlug={slug} />
-
-    {has('figures') && <TopicFigures kpis={kpis} title={title('figures')} locale={locale} temporal={config.temporal} english={fallback.kpis} />}
-    {has('timeline') && (
-      <section class="topic-section" id={SECTION_ANCHOR.timeline}>
-        <h2 lang={title('timeline').lang}>{title('timeline').label}</h2>
-        <TopicChapters client:visible={{ rootMargin: '300px' }} trackerSlug={slug} basePath={basePath} chapters={chapters(data.timeline, { today, locale, englishEras: fallback.eras })} dataUrl={dataUrl} locale={locale} allEnglish={payloadAllEnglish} categories={config.map?.categories} mapBounds={config.map?.bounds} mapProfile={resolveMapProfile(config)} />
-      </section>
-    )}
-    {has('casualties') && <CasualtyTable casualties={data.casualties} title={title('casualties')} live={live} locale={locale} english={english.casualties} />}
-    {has('economic') && <EconGrid econ={data.econ} title={title('economic')} live={live} locale={locale} english={english.econ} />}
-    {has('claims') && <ClaimsMatrix claims={data.claims} title={title('claims')} locale={locale} english={english.claims} />}
-    {has('political') && <PoliticalGrid political={data.political} title={title('political')} locale={locale} english={english.political} trackerSlug={slug} />}
-    {has('military') && <MilitaryLists strikeTargets={data.strikeTargets} retaliationData={data.retaliationData} assetsData={data.assetsData} tabs={config.militaryTabs} title={title('military')} locale={locale} english={{ strikes: english.strikeTargets, retaliation: english.retaliation, assets: english.assets }} />}
+    {sections.map(({ id, name: title }) => {
+      switch (id) {
+        case 'latest': return contents && (
+          <div class="topic-section"><TopicLatest slug={slug} rows={latest} locale={locale} title={latestTitle} summary={story && meta.heroSubtitle} summaryLang={fallbackLang(locale, Boolean(fallback.meta))} /></div>
+        );
+        case 'upcoming': return (
+          <section class="topic-section" id={SECTION_ANCHOR.upcoming} data-testid="topic-upcoming">
+            <h2>{title.label}</h2>
+            <DateList rows={dates} shown={TOPIC_DATES_SHOWN} locale={locale} />
+          </section>
+        );
+        case 'map': return (
+          <section class="topic-section" id={SECTION_ANCHOR.map}>
+            <div class="topic-map-head">
+              <h2 lang={title.lang}>{title.label}</h2>
+              {/* The 3D page only where the globe has places to show (globe-offer.ts). */}
+              {globeOffered(config, data) && <a href={`${basePath}${slug}/globe/`} class="topic-globe-link">{w.globe}</a>}
+            </div>
+            <TopicMap client:visible={{ rootMargin: '300px' }} trackerSlug={slug} dataUrl={dataUrl} locale={locale} categories={config.map?.categories ?? []} mapCenter={config.map?.center} mapBounds={config.map?.bounds} weatherPoints={config.globe?.weatherPoints} liveLayers={config.map?.liveLayers} staticLayers={config.map?.staticLayers} radioCountryCodes={config.map?.radioCountryCodes} mapProfile={profile} isHistorical={!live} endDate={config.endDate} />
+            <DegradedSources client:idle trackerSlug={slug} />
+          </section>
+        );
+        case 'figures': return <TopicFigures kpis={kpis} title={title} locale={locale} temporal={live ? 'live' : 'historical'} english={fallback.kpis} />;
+        case 'timeline': return (
+          <section class="topic-section" id={SECTION_ANCHOR.timeline}>
+            <h2 lang={title.lang}>{title.label}</h2>
+            <TopicChapters client:visible={{ rootMargin: '300px' }} trackerSlug={slug} basePath={basePath} chapters={parts} dataUrl={dataUrl} locale={locale} allEnglish={payloadAllEnglish} categories={config.map?.categories} mapBounds={config.map?.bounds} mapProfile={profile} />
+          </section>
+        );
+        case 'casualties': return <CasualtyTable casualties={data.casualties} title={title} live={live} locale={locale} english={english.casualties} />;
+        case 'economic': return <EconGrid econ={data.econ} title={title} live={live} locale={locale} english={english.econ} />;
+        case 'claims': return <ClaimsMatrix claims={data.claims} title={title} locale={locale} english={english.claims} />;
+        case 'political': return <PoliticalGrid political={data.political} title={title} locale={locale} english={english.political} trackerSlug={slug} />;
+        case 'military': return <MilitaryLists strikeTargets={data.strikeTargets} retaliationData={data.retaliationData} assetsData={data.assetsData} tabs={config.militaryTabs} title={title} locale={locale} english={{ strikes: english.strikeTargets, retaliation: english.retaliation, assets: english.assets }} />;
+      }
+    })}
 
     <RelatedTrackers config={config} locale={locale} basePath={basePath} explore={actors.length === 0} />
     <KeyActors

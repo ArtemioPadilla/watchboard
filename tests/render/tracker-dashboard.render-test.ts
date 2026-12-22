@@ -22,6 +22,8 @@ import { eventToSlug } from '../../src/lib/event-slug';
 import { loadTrackerData } from '../../src/lib/data';
 import { flattenTimelineEvents } from '../../src/lib/timeline-utils';
 import { headlineEvent, latestRows, SECTION_ANCHOR, TOPIC_SECTIONS } from '../../src/lib/topic-view';
+import { FRAME_ORDER } from '../../src/lib/page-frame';
+import { topicStory } from '../../src/lib/topic-stories';
 import { decodeEntities } from '../../src/lib/html-entities';
 import TopicOpening from '../../src/components/static/TopicOpening.astro';
 import TopicFigures from '../../src/components/static/TopicFigures.astro';
@@ -105,7 +107,7 @@ describe(`/${SLUG}/ in every locale`, () => {
       expect((page.match(/<main\b/g) ?? []).length).toBe(1);
       const main = page.slice(page.indexOf('<main'));
       const at = (id: string) => main.indexOf(`id="${id}"`);
-      const present = TOPIC_SECTIONS.map((s) => SECTION_ANCHOR[s]).filter((id) => at(id) >= 0);
+      const present = FRAME_ORDER.conflict.map((s) => SECTION_ANCHOR[s]).filter((id) => at(id) >= 0);
       expect(present, 'iran-conflict has every section').toHaveLength(TOPIC_SECTIONS.length);
       expect(present.map(at)).toEqual([...present.map(at)].sort((a, b) => a - b));
       expect(at('top')).toBeLessThan(at(SECTION_ANCHOR.latest));
@@ -211,7 +213,7 @@ describe(`/${SLUG}/ in every locale`, () => {
 
   it('localized routes render in their language', () => {
     expect(html.get('es')).toMatch(/<html lang="es"/);
-    expect(html.get('es')).toContain('Panel de Inteligencia');
+    expect(html.get('es')).toMatch(/<title>[^<]*: qué está pasando, mapa y cronología \| Watchboard<\/title>/);
     expect(html.get('fr')).toMatch(/<html lang="fr"/);
     expect(html.get('pt')).toMatch(/<html lang="pt"/);
     // #548's trust links survive the move into TrackerDashboard.astro.
@@ -221,6 +223,59 @@ describe(`/${SLUG}/ in every locale`, () => {
       expect(page, `${locale} footer`).toContain('data-footer-link="methodology"');
       expect(page, `${locale} footer`).toContain('data-footer-link="corrections"');
     }
+  });
+});
+
+// Plan 2.4: every topic had the war's page. Three real ones, one per other frame.
+describe('the page follows the kind of topic', () => {
+  const page = async (slug: string, route: (typeof ROUTES)[number]) => {
+    const out = clean(await container.renderToString(route.Page, {
+      props: { config: loadTrackerConfig(slug)! }, params: { tracker: slug }, request: new Request(`${SITE}/${route.prefix}${slug}/`),
+    }));
+    const main = out.slice(out.indexOf('<main'), out.indexOf('</main>'));
+    return { out, main, sections: [...main.matchAll(/id="(sec-[a-z]+)"/g)].map((m) => m[1]), text: decodeEntities(main) };
+  };
+  const [en, es] = ROUTES;
+
+  it('a story that ended opens with what it was and its chapters, and ends with what was filed since', async () => {
+    const { out, main, sections, text } = await page('world-war-2', es);
+    expect(main).toMatch(/^<main[^>]*data-frame="history"/);
+    expect(main).toContain('data-state="closed"');
+    expect(text).toContain(topicStory('world-war-2', 'es'));
+    // Its chapters, each a link to its place in the story.
+    const contents = /<nav class="topic-contents"[\s\S]*?<\/nav>/.exec(main)![0];
+    expect(contents).toMatch(/La historia en \d+ capítulos/);
+    expect(contents.match(/href="#chapter-\d+"/g)!.length).toBeGreaterThan(2);
+    expect(sections[0]).toBe(SECTION_ANCHOR.timeline);
+    expect(sections.at(-1)).toBe(SECTION_ANCHOR.latest);
+    // The headline and summary tell the last thing filed: they go there, not to the opening.
+    const opening = main.slice(0, main.indexOf(`id="${SECTION_ANCHOR.timeline}"`));
+    expect(opening).not.toContain('topic-headline');
+    expect(main.indexOf('class="tl-summary"')).toBeGreaterThan(main.indexOf(`id="${SECTION_ANCHOR.latest}"`));
+    expect(main).toMatch(/Qué pasó<\/h2>/);
+    expect(out).toMatch(/<title>[^<]*: cronología, mapa y cifras \| Watchboard<\/title>/);
+    expect(out).toContain(`<meta name="description" content="Alemania invadió Polonia`);
+  });
+
+  it('a country is followed, whatever its file covers, and its figures and people come before its map', async () => {
+    const { out, main, sections } = await page('france', en);
+    expect(main).toMatch(/^<main[^>]*data-frame="country"/);
+    expect(main).toContain('data-state="open"');
+    expect(main).not.toContain('topic-contents');
+    const at = (s: keyof typeof SECTION_ANCHOR) => sections.indexOf(SECTION_ANCHOR[s]);
+    expect(at('latest')).toBe(0);
+    expect(at('figures')).toBeLessThan(at('political'));
+    expect(at('political')).toBeLessThan(at('map'));
+    expect(out).toMatch(/<title>France: latest news, key figures and history \| Watchboard<\/title>/);
+    expect(out).not.toContain('about a closed period');
+  });
+
+  it("a band's page speaks of a band", async () => {
+    const { main } = await page('bts', es);
+    expect(main).toMatch(/^<main[^>]*data-frame="culture"/);
+    expect(main).toMatch(/Novedades<\/h2>/);
+    expect(main).toMatch(/La historia hasta hoy<\/h2>/);
+    expect(main).not.toMatch(/Qué cambió|Cómo se llegó aquí/);
   });
 });
 
@@ -283,7 +338,7 @@ describe('English fallback text on localized pages carries lang="en"', () => {
   it('a translated headline, summary and figures carry no lang; English ones do', async () => {
     const meta = { dateline: 'x', heroHeadline: 'Titular traducido', heroSubtitle: 'El resumen, en español.', lastUpdated: '2026-12-20T00:00:00Z' };
     const opening = async (props: Record<string, unknown>) =>
-      clean(await container.renderToString(TopicOpening, { props: { slug: 't', name: 'T', meta, events: [], basePath: '/', domain: 'Conflicto', state: 'open', englishEvents: new Set(), ...props } }));
+      clean(await container.renderToString(TopicOpening, { props: { slug: 't', name: 'T', meta, basePath: '/', domain: 'Conflicto', state: 'open', ...props } }));
     const kpis = [{ id: 'a', label: 'Víctimas', value: '10', color: 'red', source: 's', contested: false }];
     const figures = async (props: Record<string, unknown>) =>
       clean(await container.renderToString(TopicFigures, { props: { kpis, title: { label: 'Las cifras' }, temporal: 'live', ...props } }));

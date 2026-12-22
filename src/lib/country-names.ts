@@ -63,12 +63,14 @@ export const COUNTRY_NAMES: Record<string, string> = {
 };
 
 /**
- * Return the display name for a country code.
- * Falls back to the code itself if unknown (e.g. "XK" -> "XK").
- * Never throws.
+ * The display name of a country code. The table above is what the scans match
+ * headlines against, so it stays as it is; a code it lacks (PE, TR, EU: 15
+ * topics showed "PE" in their breadcrumb) takes the name the platform has, and
+ * one nobody has comes back as written. Never throws.
  */
 export function countryName(code: string): string {
-  return COUNTRY_NAMES[code] ?? code;
+  if (COUNTRY_NAMES[code]) return COUNTRY_NAMES[code];
+  try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) ?? code; } catch { return code; }
 }
 
 /**

@@ -33,6 +33,7 @@ import { SATORI_LEGACY_DEFAULTS } from '../../lib/satori-defaults';
 import { renderOgPng } from '../../lib/og-render-pool';
 import { fallbackOgPng } from '../../lib/og-fallback-png';
 import { ogCardKpis, ogDayBadge, ogDescription, ogGradientStrips } from '../../lib/og-card';
+import { topicOpen } from '../../lib/page-frame';
 
 // ── Dimensions ──
 const WIDTH = 1200;
@@ -155,7 +156,7 @@ function buildCardMarkup(
   bgDataUri: string | null,
 ): SatoriNode {
   const accentColor = config.color || '#58a6ff';
-  const isLive = config.temporal === 'live';
+  const isLive = topicOpen(config, new Date().toISOString().slice(0, 10));
   const titleText = config.shortName || config.name;
   // og-card.ts: cut at a word, only KPI values that fit their box.
   const descText = ogDescription(config.description);
