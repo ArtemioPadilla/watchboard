@@ -114,7 +114,11 @@ export function buildSeoIndex(rootDir: string, now: Date): SeoIndex {
   // the pages that were built.
   const entityPages = new Map<string, EntitySeoEntry>();
   for (const page of getEntityPages(rootDir, now).values()) entityPages.set(page.id, { lastmod: page.lastmod });
-  return { trackers, localizedSlugs: new Set(trackers.keys()), entityPages, briefingEvents };
+  const editions = path.join(rootDir, 'public/_edition');
+  const latestEdition = fs.existsSync(editions)
+    ? fs.readdirSync(editions).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().at(-1)?.slice(0, 10)
+    : undefined;
+  return { trackers, localizedSlugs: new Set(trackers.keys()), entityPages, briefingEvents, ...(latestEdition ? { latestEdition } : {}) };
 }
 
 let cached: { key: string; index: SeoIndex } | undefined;

@@ -12,6 +12,7 @@ import { PIPELINE_NUMBERS, REPO_URL, correctionIssueUrl, tierRows } from '../../
 import { coverageMethodNumbers } from '../../lib/coverage/coverage-node';
 import { MATCH_RULES } from '../../lib/coverage/cluster';
 import { MIN_OUTLETS, MIN_RATED_OUTLETS } from '../../lib/coverage/perspectives';
+import * as EDITION from '../../lib/edition';
 import { correctionsPath, disclosureLabel, methodologyLabel } from '../../lib/ai-disclosure';
 
 interface Props {
@@ -58,6 +59,7 @@ const cov = coverageMethodNumbers();
     <a href="#ai">{es ? 'Qué es IA y qué no' : 'What is AI and what is not'}</a>
     <a href="#tiers">{es ? 'Tiers de fuentes' : 'Source tiers'}</a>
     <a href="#unverified">{es ? '"Sin verificar"' : '"Unverified"'}</a>
+    <a href="#daily-edition">{es ? 'La edición del día' : 'The daily edition'}</a>
     <a href="#limits">{es ? 'Límites conocidos' : 'Known limits'}</a>
     <a href="#report">{es ? 'Reportar un error' : 'Report an error'}</a>
   </nav>
@@ -322,6 +324,47 @@ const cov = coverageMethodNumbers();
       </>
     )}
     <p class="method-code-ref"><a href={`${REPO_URL}/blob/main/src/lib/coverage/cluster.ts`}>src/lib/coverage/</a></p>
+  </section>
+
+  <section id="daily-edition">
+    <h2>{es ? 'Cómo se elige la edición del día' : 'How the daily edition is chosen'}</h2>
+    {es ? (
+      <>
+        <p>
+          <a href={`${basePath}es/hoy/`}>Hoy</a> cuenta entre {EDITION.EDITION_MIN} y {EDITION.EDITION_MAX} historias. Las eligen reglas, no un
+          modelo ni los clics: hechos de los últimos {EDITION.WINDOW_DAYS + 1} días, con al menos una fuente de tier 1 o 2, publicados
+          por dos medios o más y sin la marca "sin verificar". Pesan más los que cubren más medios y los que tocan varios temas; pesan menos
+          las declaraciones y los temas que ya salieron en días recientes. No se repite nada de las ediciones de los últimos {EDITION.MEMORY_DAYS} días.
+        </p>
+        <p>
+          Hay topes: {EDITION.MAX_CONFLICT} historias de conflicto, {EDITION.MAX_PER_COUNTRY} por país y una por tema. Se guarda un lugar para México o
+          América Latina cuando hay ahí un hecho con cobertura suficiente. Es una decisión editorial y por eso la decimos. Con menos de {EDITION.EDITION_MIN} historias
+          que cumplan, no hay edición ese día.
+        </p>
+        <p>
+          El titular y el texto son los del evento. La IA escribe la versión en español, "Por qué importa" y las fechas que vienen. Un
+          control automático quita cada línea con una cifra, un nombre propio o un "primero" que no esté en el material que se le dio.
+        </p>
+      </>
+    ) : (
+      <>
+        <p>
+          <a href={`${basePath}today/`}>Today</a> tells {EDITION.EDITION_MIN} to {EDITION.EDITION_MAX} stories. Rules choose them, not a model and not
+          clicks: events of the last {EDITION.WINDOW_DAYS + 1} days, with at least one tier 1 or 2 source, carried by two outlets or more and not
+          marked "unverified". Events that more outlets carry and that touch several topics weigh more; statements and topics told in recent
+          days weigh less. Nothing from the editions of the last {EDITION.MEMORY_DAYS} days is repeated.
+        </p>
+        <p>
+          There are caps: {EDITION.MAX_CONFLICT} conflict stories, {EDITION.MAX_PER_COUNTRY} per country and one per topic. A seat is kept for Mexico or Latin America
+          when an event there has enough coverage. That is an editorial choice, so we say it. With fewer than {EDITION.EDITION_MIN} stories that qualify,
+          there is no edition that day.
+        </p>
+        <p>
+          Headline and text are the event's own. AI writes the Spanish version, "Why it matters" and the dates ahead. An automatic check
+          removes every line with a figure, a proper name or a "first" that is not in the material it was given.
+        </p>
+      </>
+    )}
   </section>
 
   <section id="limits">

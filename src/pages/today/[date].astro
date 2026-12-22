@@ -1,0 +1,22 @@
+---
+/** /today/2026-12-22/ — one edition, at its permanent address. */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EditionPage from '../../components/static/EditionPage.astro';
+import { buildEditionView, loadEditions } from '../../lib/edition-page';
+import { editionJsonLd, editionMeta, editionCardPath } from '../../lib/edition-view';
+import type { Edition } from '../../lib/edition';
+import { jsonLd } from '../../lib/json-ld';
+
+export const getStaticPaths = (() => loadEditions().map((edition) => ({ params: { date: edition.date }, props: { edition } }))) satisfies GetStaticPaths;
+
+const { edition } = Astro.props as { edition: Edition };
+const base = import.meta.env.BASE_URL || '/';
+const siteUrl = import.meta.env.SITE || 'https://watchboard.dev';
+const view = buildEditionView(edition, 'en', base);
+const meta = editionMeta(edition, 'en');
+---
+<BaseLayout title={meta.title} description={meta.description} locale="en" ogImage={`${siteUrl}${editionCardPath('en', base, edition.date)}`}>
+  <script slot="head" is:inline type="application/ld+json" set:html={jsonLd(editionJsonLd(view, 'en', siteUrl, base))} />
+  <EditionPage view={view} locale="en" />
+</BaseLayout>

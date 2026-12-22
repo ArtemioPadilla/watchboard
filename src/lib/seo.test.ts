@@ -9,10 +9,12 @@ import {
   hreflangAlternates,
   isNoindexPath,
   latestDay,
+  editionDay,
   localizedPath,
   normalizePagePath,
   pageSeoLinks,
   parseEventDay,
+  routeLocales,
   serializeSitemapItem,
   sitemapIncludes,
   sitemapLastmod,
@@ -343,5 +345,21 @@ describe('entity pages (ontology ON-10)', () => {
     const broken = { ...IDX, entityPages: { get: () => { throw new Error('x'); } } } as unknown as SeoIndex;
     const item = { url: `${SITE}/entity/Q30/` };
     expect(serializeSitemapItem(item, { siteUrl: SITE, basePath: '/', index: broken, now: NOW })).toEqual(item);
+  });
+});
+
+describe('the daily edition (plan 1.3)', () => {
+  it('is one page in two languages with an address in each', () => {
+    expect(splitLocale('/es/hoy/2026-12-22/')).toEqual({ locale: 'es', path: '/today/2026-12-22/' });
+    expect(localizedPath('/today/archive/', 'es')).toBe('/es/hoy/archivo/');
+    expect(routeLocales('/today/2026-12-22/', new Set(['iran-conflict']))).toEqual(['en', 'es']);
+  });
+  it('is dated by its day in the sitemap', () => {
+    expect(editionDay('/today/2026-12-22/')).toBe('2026-12-22');
+    expect(editionDay('/today/archive/')).toBeNull();
+    const idx = { ...IDX, latestEdition: '2026-12-07' };
+    expect(sitemapLastmod(`${SITE}/es/hoy/2026-12-05/`, '/', idx, NOW)).toBe('2026-12-05');
+    expect(sitemapLastmod(`${SITE}/today/`, '/', idx, NOW)).toBe('2026-12-07');
+    expect(sitemapLastmod(`${SITE}/today/`, '/', IDX, NOW)).toBeUndefined();
   });
 });

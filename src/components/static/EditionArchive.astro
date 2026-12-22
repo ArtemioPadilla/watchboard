@@ -1,0 +1,47 @@
+---
+/** Every edition, newest first, by month: /today/archive/ and /es/hoy/archivo/. */
+import SiteHeader from './SiteHeader.astro';
+import { archiveMonths, editionHeading, editionPath, type EditionLocale } from '../../lib/edition-view';
+import { loadEditions } from '../../lib/edition-node';
+
+interface Props { locale: EditionLocale }
+const { locale } = Astro.props;
+const es = locale === 'es';
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const months = archiveMonths(loadEditions(), locale);
+---
+<SiteHeader locale={locale} current="today" />
+<main id="main-content" class="ea">
+  <h1>{es ? 'Todas las ediciones' : 'Every edition'}</h1>
+  <p class="ea-lede">
+    {es ? 'Hasta cinco historias al día, elegidas por reglas entre los hechos de los últimos tres días.' : 'Up to five stories a day, chosen by rules from the events of the last three days.'}
+    {' '}<a href={`${basePath}briefing/`} hreflang="en">{es ? 'Todos los hechos, día por día (en inglés)' : 'Every event, day by day'}</a>
+  </p>
+  {months.length === 0 && <p>{es ? 'La primera edición sale mañana.' : 'The first edition is out tomorrow.'}</p>}
+  {months.map((m) => (
+    <section>
+      <h2>{m.label}</h2>
+      <ol>
+        {m.editions.map((e) => (
+          <li>
+            <a href={editionPath(locale, base, e.date)}>{editionHeading(e.date, locale)}</a>
+            <span lang={e.lead.lang}>{e.lead.text}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</main>
+
+<style>
+  .ea { max-width: 700px; margin: 0 auto; padding: 40px 20px 72px; font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+  .ea h1 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 7vw, 3rem); line-height: 1.05; }
+  .ea-lede { margin: 12px 0 0; line-height: 1.6; color: var(--text-secondary); }
+  .ea a { color: var(--accent-blue); text-underline-offset: 3px; }
+  .ea h2 { margin: 34px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; }
+  .ea ol { list-style: none; margin: 8px 0 0; padding: 0; }
+  .ea li { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--border); line-height: 1.5; }
+  .ea li a { justify-self: start; min-height: 26px; font-weight: 600; }
+  .ea li span { color: var(--text-secondary); }
+</style>

@@ -1,0 +1,217 @@
+/**
+ * edition-view.ts — what `/today/` and `/es/hoy/` show (plan 1.3), as data.
+ *
+ * Pure: the page passes in the edition, the editions around it and how to look
+ * up a tracker and an event. Every address, date and label of the page comes
+ * from here, so the .astro file only lays it out.
+ */
+import type { Edition } from './edition';
+import { splitSentences } from './digest-text';
+import { eventPermalink } from './event-slug';
+import { toLocalePath } from './localized-paths';
+
+export type EditionLocale = 'en' | 'es';
+
+export interface TrackerInfo { name: string; icon?: string }
+/** An event as the site has it now: the day of its page and, when it has one large enough, its picture. */
+export interface EventInfo { day: string; image?: { src: string; credit?: string } }
+
+export interface EditionDeps {
+  basePath: string;
+  /** Every edition, newest first (the one shown included). */
+  editions: readonly Pick<Edition, 'date'>[];
+  tracker: (slug: string) => TrackerInfo | null;
+  event: (tracker: string, id: string) => EventInfo | null;
+}
+
+export interface Piece { text: string; lang?: 'en' }
+
+export interface StoryView {
+  n: number;
+  /** Where the headline goes: the event page in English, the tracker's dashboard in Spanish. */
+  href: string;
+  title: Piece;
+  text: Piece;
+  why?: Piece;
+  tracker: { name: string; icon?: string; href: string };
+  day: string;
+  image?: { src: string; credit?: string };
+  sources: { name: string; url: string; tier: number }[];
+  outlets: string;
+  /** The event page, when the headline does not already go there. */
+  eventHref?: string;
+  alsoIn: { name: string; href: string }[];
+}
+
+export interface EditionView {
+  date: string;
+  /** "Tuesday, December 22" / "Martes 22 de diciembre". */
+  heading: string;
+  year: string;
+  lede: string;
+  stories: StoryView[];
+  next: { day: string; label: string; text: Piece; href: string }[];
+  previous?: { date: string; label: string; href: string };
+  newer?: { date: string; label: string; href: string };
+  archiveHref: string;
+  latestHref: string;
+}
+
+const DAY_MS = 86_400_000;
+const WORDS_PER_MINUTE = 220;
+const COUNT = { en: ['zero', 'one', 'two', 'three', 'four', 'five'], es: ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco'] } as const;
+const word = (n: number, locale: EditionLocale): string => COUNT[locale][n] ?? String(n);
+const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** `/today/2026-12-22/` or `/es/hoy/2026-12-22/`; without a date, the page of the latest edition. */
+export function editionPath(locale: EditionLocale, basePath: string, date?: string): string {
+  const base = basePath.endsWith('/') ? basePath : `${basePath}/`;
+  const path = toLocalePath(date ? `/today/${date}/` : '/today/', locale);
+  return `${base}${locale === 'es' ? 'es/' : ''}${path.slice(1)}`;
+}
+
+export function editionArchivePath(locale: EditionLocale, basePath: string): string {
+  const base = basePath.endsWith('/') ? basePath : `${basePath}/`;
+  return `${base}${locale === 'es' ? 'es/' : ''}${toLocalePath('/today/archive/', locale).slice(1)}`;
+}
+
+/** The share card, one per edition and language. */
+export function editionCardPath(locale: EditionLocale, basePath: string, date: string): string {
+  const base = basePath.endsWith('/') ? basePath : `${basePath}/`;
+  return `${base}og/${locale === 'es' ? 'hoy' : 'today'}/${date}.png`;
+}
+
+function parts(day: string, locale: EditionLocale, opts: Intl.DateTimeFormatOptions): string {
+  return new Date(`${day}T12:00:00Z`).toLocaleDateString(locale === 'es' ? 'es-MX' : 'en-US', { ...opts, timeZone: 'UTC' });
+}
+
+/** "Tuesday, December 22" / "Martes 22 de diciembre". */
+export function editionHeading(day: string, locale: EditionLocale): string {
+  const s = parts(day, locale, { weekday: 'long', day: 'numeric', month: 'long' });
+  return capital(locale === 'es' ? s.replace(',', '') : s);
+}
+
+/** "Thu, Dec 24" / "jue 24 dic", for the dates ahead. */
+export function shortDay(day: string, locale: EditionLocale): string {
+  const s = parts(day, locale, { weekday: 'short', day: 'numeric', month: 'short' });
+  return locale === 'es' ? s.replace(/[.,]/g, '').replace(' de ', ' ') : s;
+}
+
+/** Whole minutes of reading, at least one. */
+export function readingMinutes(texts: readonly string[]): number {
+  return Math.max(1, Math.round(texts.join(' ').split(/\s+/).filter(Boolean).length / WORDS_PER_MINUTE));
+}
+
+function piece(b: { en: string; es?: string }, locale: EditionLocale): Piece {
+  if (locale === 'en') return { text: b.en };
+  return b.es ? { text: b.es } : { text: b.en, lang: 'en' };
+}
+
+export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps): EditionView {
+  const es = locale === 'es';
+  const base = deps.basePath.endsWith('/') ? deps.basePath : `${deps.basePath}/`;
+  const dashboard = (slug: string): string => `${base}${es ? 'es/' : ''}${slug}/`;
+  const name = (slug: string): string => deps.tracker(slug)?.name ?? slug;
+  // An event merged or withdrawn since then has no page: the link goes to its tracker.
+  const eventHref = (tracker: string, id: string): string | null => {
+    const day = deps.event(tracker, id)?.day;
+    return day ? eventPermalink(tracker, day, id, base) : null;
+  };
+
+  const stories = e.stories.map((s, i): StoryView => {
+    const info = deps.tracker(s.tracker);
+    const page = eventHref(s.tracker, s.eventId);
+    const image = [s, ...(s.alsoIn ?? [])].map((x) => deps.event(x.tracker, x.eventId)?.image).find(Boolean);
+    // Half a story in Spanish is not a Spanish story: title and text change language together.
+    const own = es && !(s.title.es && s.text.es) ? 'en' : locale;
+    const lang = es && own === 'en' ? { lang: 'en' as const } : {};
+    return {
+      n: i + 1,
+      href: es ? dashboard(s.tracker) : page ?? dashboard(s.tracker),
+      title: { text: own === 'es' ? s.title.es! : s.title.en, ...lang },
+      text: { text: own === 'es' ? s.text.es! : s.text.en, ...lang },
+      ...(s.why ? { why: piece(s.why, locale) } : {}),
+      tracker: { name: info?.name ?? s.tracker, ...(info?.icon ? { icon: info.icon } : {}), href: dashboard(s.tracker) },
+      day: s.day,
+      ...(image ? { image } : {}),
+      sources: s.sources,
+      outlets: es ? `${s.outlets} medios la publicaron` : `${s.outlets} outlets carried it`,
+      ...(es && page ? { eventHref: page } : {}),
+      alsoIn: (s.alsoIn ?? []).slice(0, 2).map((a) => ({ name: name(a.tracker), href: es ? dashboard(a.tracker) : eventHref(a.tracker, a.eventId) ?? dashboard(a.tracker) })),
+    };
+  });
+
+  const minutes = readingMinutes([...stories.flatMap((s) => [s.title.text, s.text.text, s.why?.text ?? '']), ...e.next.map((n) => piece(n.text, locale).text)]);
+  const count = capital(word(stories.length, locale));
+  const lede = es
+    ? `${count} historias, ${minutes === 1 ? 'un minuto' : `${word(minutes, 'es')} minutos`}. Elegidas entre ${e.considered} hechos de los últimos tres días.`
+    : `${count} stories, ${minutes === 1 ? 'one minute' : `${word(minutes, 'en')} minutes`}. Chosen from ${e.considered} events of the last three days.`;
+
+  const dates = deps.editions.map((x) => x.date);
+  const at = dates.indexOf(e.date);
+  const link = (date: string | undefined): EditionView['previous'] =>
+    date ? { date, label: labelOf(date, e.date, locale), href: editionPath(locale, base, date) } : undefined;
+  const previous = link(at >= 0 ? dates[at + 1] : dates.find((d) => d < e.date));
+  const newer = link(at > 0 ? dates[at - 1] : undefined);
+
+  return {
+    date: e.date,
+    heading: editionHeading(e.date, locale),
+    year: e.date.slice(0, 4),
+    lede,
+    stories,
+    next: e.next.map((n) => ({ day: n.day, label: shortDay(n.day, locale), text: piece(n.text, locale), href: es ? dashboard(n.tracker) : eventHref(n.tracker, n.eventId) ?? dashboard(n.tracker) })),
+    ...(previous ? { previous } : {}),
+    ...(newer ? { newer } : {}),
+    archiveHref: editionArchivePath(locale, base),
+    latestHref: editionPath(locale, base),
+  };
+}
+
+/** "Yesterday's edition" only when it is the day before this one. */
+function labelOf(date: string, of: string, locale: EditionLocale): string {
+  const gap = Math.round((Date.parse(of) - Date.parse(date)) / DAY_MS);
+  const day = parts(date, locale, { day: 'numeric', month: 'long' });
+  if (locale === 'es') return gap === 1 ? `La edición de ayer, ${day}` : `La edición del ${day}`;
+  return gap === 1 ? `Yesterday's edition, ${day}` : `The edition of ${day}`;
+}
+
+/** The page as a list of its stories. No NewsArticle: the reporting is of the outlets it cites. */
+export function editionJsonLd(v: EditionView, locale: EditionLocale, siteUrl: string, basePath: string): Record<string, unknown> {
+  const site = siteUrl.replace(/\/+$/, '');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${locale === 'es' ? 'Hoy' : 'Today'}: ${v.heading}`,
+    url: `${site}${editionPath(locale, basePath, v.date)}`,
+    inLanguage: locale,
+    datePublished: v.date,
+    isPartOf: { '@type': 'WebSite', name: 'Watchboard', url: `${site}/` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: v.stories.length,
+      itemListElement: v.stories.map((s) => ({ '@type': 'ListItem', position: s.n, name: s.title.text, url: `${site}${s.href}` })),
+    },
+  };
+}
+
+/** The archive: editions by month, newest first, each with its first headline. */
+export function archiveMonths(editions: readonly Edition[], locale: EditionLocale): { label: string; editions: { date: string; lead: Piece }[] }[] {
+  const out = new Map<string, { label: string; editions: { date: string; lead: Piece }[] }>();
+  for (const e of [...editions].sort((a, b) => b.date.localeCompare(a.date))) {
+    const month = e.date.slice(0, 7);
+    if (!out.has(month)) out.set(month, { label: capital(parts(e.date, locale, { month: 'long', year: 'numeric' })), editions: [] });
+    out.get(month)!.editions.push({ date: e.date, lead: piece(e.stories[0].title, locale) });
+  }
+  return [...out.values()];
+}
+
+/** Title and description of the page, for search and for a shared link. */
+export function editionMeta(e: Edition, locale: EditionLocale): { title: string; description: string } {
+  const lead = e.stories.map((s) => piece(s.title, locale).text);
+  const heading = editionHeading(e.date, locale);
+  const [first] = splitSentences(lead[0]);
+  return locale === 'es'
+    ? { title: `Hoy: ${heading} de ${e.date.slice(0, 4)}`, description: `${first.replace(/\.$/, '')}, y ${COUNT.es[lead.length - 1]} historias más, con sus fuentes.` }
+    : { title: `Today: ${heading}, ${e.date.slice(0, 4)}`, description: `${first.replace(/\.$/, '')}, and ${COUNT.en[lead.length - 1]} more stories, with their sources.` };
+}

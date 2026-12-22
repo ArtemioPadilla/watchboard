@@ -29,21 +29,25 @@ interface TrackerInfo {
   domain?: string;
 }
 
-interface Props {
-  trackers: TrackerInfo[];
-}
-
+type ListState = 'idle' | 'loading' | 'ready' | 'failed';
 type SubscriptionState = 'loading' | 'unsupported' | 'denied' | 'unsubscribed' | 'subscribed';
 
-export default function PushSubscriptionManager(props: Props) {
+/**
+ * The list of topics is fetched when the panel opens. It used to travel in
+ * every page of the site as this island's prop: 24 KB in each of 21,000 pages,
+ * for a panel most readers never open.
+ */
+export default function PushSubscriptionManager() {
   return (
     <IslandErrorBoundary fallback={<IslandErrorFallback feature="push notification settings" />}>
-      <PushSubscriptionManagerInner {...props} />
+      <PushSubscriptionManagerInner />
     </IslandErrorBoundary>
   );
 }
 
-function PushSubscriptionManagerInner({ trackers }: Props) {
+function PushSubscriptionManagerInner() {
+  const [trackers, setTrackers] = useState<TrackerInfo[]>([]);
+  const [list, setList] = useState<ListState>('idle');
   const [state, setState] = useState<SubscriptionState>('loading');
   const [selectedTrackers, setSelectedTrackers] = useState<Set<string>>(new Set());
   const [categories, setCategories] = useState<Set<string>>(new Set(['breaking', 'daily']));
@@ -87,6 +91,24 @@ function PushSubscriptionManagerInner({ trackers }: Props) {
       }
     }).catch(() => setState('unsubscribed'));
   }, []);
+
+  const loadList = useCallback(async () => {
+    setList('loading');
+    try {
+      const base = import.meta.env.BASE_URL || '/';
+      const res = await fetch(`${base.endsWith('/') ? base : `${base}/`}api/push-trackers.json`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setTrackers(await res.json() as TrackerInfo[]);
+      setList('ready');
+    } catch {
+      setList('failed');
+    }
+  }, []);
+
+  const open = useCallback(() => {
+    setIsOpen(true);
+    if (state !== 'denied' && (list === 'idle' || list === 'failed')) void loadList();
+  }, [state, list, loadList]);
 
   const toggleTracker = useCallback((slug: string) => {
     setSelectedTrackers(prev => {
@@ -174,7 +196,7 @@ function PushSubscriptionManagerInner({ trackers }: Props) {
     <>
       {/* Bell button */}
       <button
-        onClick={() => setIsOpen(true)}
+        onClick={open}
         className="push-bell-btn"
         title={state === 'subscribed' ? 'Notification preferences' : 'Enable notifications'}
         aria-label="Push notifications"
@@ -228,7 +250,7 @@ function PushSubscriptionManagerInner({ trackers }: Props) {
                 <div className="push-tracker-picker">
                   <div className="push-picker-header">
                     <span className="push-label">
-                      Trackers ({selectedTrackers.size}/{trackers.length})
+                      Trackers ({selectedTrackers.size}{list === 'ready' ? `/${trackers.length}` : ''})
                     </span>
                     <div className="push-select-btns">
                       <button onClick={selectAll} className="push-link-btn">All</button>
@@ -236,7 +258,14 @@ function PushSubscriptionManagerInner({ trackers }: Props) {
                     </div>
                   </div>
 
-                  <div className="push-tracker-groups">
+                  <div className="push-tracker-groups" aria-busy={list === 'loading'}>
+                    {list === 'loading' && <p className="push-denied-msg">Loading trackers…</p>}
+                    {list === 'failed' && (
+                      <p className="push-denied-msg">
+                        The list of trackers could not be loaded.{' '}
+                        <button type="button" className="push-link-btn" onClick={() => void loadList()}>Try again</button>
+                      </p>
+                    )}
                     {Object.entries(grouped).map(([domain, items]) => (
                       <div key={domain} className="push-group">
                         <div className="push-group-label">{DOMAIN_LABELS[domain] || domain}</div>

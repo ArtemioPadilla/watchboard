@@ -1,0 +1,88 @@
+---
+/**
+ * The site's menu, the same on every page that has it: Today, search and the
+ * page's other language. 1.4 of the plan adds Topics and Map and mounts it
+ * everywhere.
+ */
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { siteMenu, type MenuItem } from '../../lib/site-menu';
+import { t, type Locale } from '../../i18n/translations';
+
+interface Props {
+  locale?: Locale;
+  /** The menu entry this page is. */
+  current?: MenuItem['id'];
+  /** Locale-less path the language links go to when this page has only one language. */
+  fallbackPath?: string;
+}
+
+const { locale = 'en', current, fallbackPath } = Astro.props;
+const base = import.meta.env.BASE_URL || '/';
+const menu = siteMenu(locale, base);
+---
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-brand" href={menu.home}>
+      <img src={`${base.endsWith('/') ? base : `${base}/`}favicon-small.svg`} alt="" width="22" height="22" />
+      <span>Watchboard</span>
+    </a>
+    <nav class="sh-nav" aria-label={t('menu.label', locale)}>
+      {menu.items.map((m) => (
+        <a href={m.href} aria-current={m.id === current ? 'page' : undefined}>{m.label}</a>
+      ))}
+    </nav>
+    <LanguageSwitcher locale={locale} fallbackPath={fallbackPath} class="sh-lang" />
+  </div>
+</header>
+
+<style>
+  .sh {
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-primary);
+  }
+  .sh-in {
+    display: flex;
+    align-items: center;
+    gap: 4px 20px;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 8px 20px;
+    min-height: 52px;
+  }
+  .sh-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  .sh-nav {
+    display: flex;
+    gap: 2px;
+    margin-right: auto;
+  }
+  .sh-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  .sh-nav a:hover { color: var(--text-primary); background: var(--bg-card); }
+  .sh-nav a[aria-current] { color: var(--text-primary); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent-amber); border-radius: 0; }
+  /* The notifications bell is fixed at the top right corner of every page. */
+  @media (max-width: 1200px) { .sh-in { padding-right: 64px; } }
+  @media (max-width: 480px) {
+    .sh-in { padding: 6px 60px 6px 14px; gap: 4px 8px; }
+    .sh-brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .sh-nav a { padding: 0 9px; }
+  }
+</style>
