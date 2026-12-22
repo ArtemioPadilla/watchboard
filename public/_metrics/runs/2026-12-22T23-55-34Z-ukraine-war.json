@@ -1,0 +1,57 @@
+{
+  "timestamp": "2026-12-22T23:55:34Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5c6sbtd7s2e",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/france24.com/post/3n5c77xmy2s2g",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/thehindu.com/post/3n5c7sxwbor2h",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.infobae.com/america/mundo/2026/12/22/rusia-bombardea-una-ciudad-del-sureste-de-ucrania-y-mata-a-seis-personas-a-un-dia-de-la-tregua-navidena/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/washingtonpost.com/post/3n5c444reyd2m",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

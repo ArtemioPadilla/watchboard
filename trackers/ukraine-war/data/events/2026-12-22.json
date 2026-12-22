@@ -414,6 +414,12 @@
         "tier": 2,
         "url": "https://bsky.app/profile/theguardian.com/post/3n5bzhc4nei24",
         "pole": "western"
+      },
+      {
+        "name": "Infobae",
+        "tier": 2,
+        "url": "https://www.infobae.com/america/mundo/2026/12/22/rusia-bombardea-una-ciudad-del-sureste-de-ucrania-y-mata-a-seis-personas-a-un-dia-de-la-tregua-navidena/",
+        "pole": "western"
       }
     ],
     "media": [
@@ -463,5 +469,51 @@
     "eventConfidence": "official_claim",
     "confidenceReason": "One tier 2 source (Kyiv Independent) relaying Zelensky's and the governor's remarks.",
     "lastUpdated": "2026-12-22T20:54:45Z"
+  },
+  {
+    "id": "russian-ballistic-missile-attack-kyiv-ahead-christmas-truce-dec-22-2026",
+    "year": "Dec 22, 2026",
+    "title": "Russia hits Kyiv with ballistic missiles ahead of the first holiday truce, causing fires and power, heating and water outages",
+    "type": "military",
+    "detail": "Russia launched a ballistic missile attack on Kyiv on the evening of Dec. 22, damaging residential buildings and infrastructure and disrupting electricity, heating and water supplies, the Kyiv Independent reported. A nine-story residential building caught fire in the Solomianskyi district, with people believed trapped in an apartment, and Mayor Vitali Klitschko urged residents to stay in shelters. Casualty figures differed between reports and were still changing: the Kyiv Independent's headline said five people were injured, Klitschko was quoted as saying at least 14 were injured and eight hospitalized, and The Hindu, citing officials, reported one person killed and six injured, with a school also hit. Separately, Russian strikes on Zaporizhzhia killed six people. The attacks came two days before the first of three agreed holiday ceasefires, Dec. 24-25, followed by Dec. 31-Jan. 1 and Jan. 5-7.",
+    "sources": [
+      {
+        "name": "Kyiv Independent (Bluesky)",
+        "tier": 2,
+        "url": "https://bsky.app/profile/kyivindependent.com/post/3n5c6sbtd7s2e",
+        "pole": "western"
+      },
+      {
+        "name": "The Hindu (Bluesky)",
+        "tier": 2,
+        "url": "https://bsky.app/profile/thehindu.com/post/3n5c7sxwbor2h",
+        "pole": "international"
+      },
+      {
+        "name": "France 24 (Bluesky)",
+        "tier": 2,
+        "url": "https://bsky.app/profile/france24.com/post/3n5c77xmy2s2g",
+        "pole": "western"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://bsky.app/profile/kyivindependent.com/post/3n5c6sbtd7s2e",
+        "thumbnail": "https://assets.kyivindependent.com/content/images/2026/12/photo_2026-12-22-17_31_27_20261222-233158_20261222-233537-16x9.jpeg",
+        "caption": "Russian missile attack on Kyiv",
+        "source": "kyivindependent.com",
+        "width": 1200,
+        "height": 675,
+        "format": "jpeg",
+        "bytes": 69741
+      }
+    ],
+    "weaponTypes": [
+      "ballistic"
+    ],
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Three tier 2 outlets relaying the Kyiv mayor and city officials; the story was still developing and casualty figures differ between reports.",
+    "lastUpdated": "2026-12-22T23:54:23Z"
   }
 ]
