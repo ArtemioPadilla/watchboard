@@ -22,15 +22,21 @@
   {
     "id": "houthis-say-saudi-strike-kills-13-ahfad-bilal-camp-sanaa-dec-22",
     "year": "Dec 22, 2026",
-    "title": "Houthis say Saudi strike killed 13 at a camp outside Sanaa, Middle East Eye reports",
+    "title": "Strike on Ahfad Bilal camp near Sanaa kills at least 17; Houthis blame Saudi aircraft, government blames Houthi missile, BBC reports",
     "type": "humanitarian",
-    "detail": "Middle East Eye reported on 22 December 2026 that the Houthis said a strike killed at least 13 people at an impoverished minority group's encampment outside Sanaa, blaming Saudi Arabia. Houthi health ministry spokesman Anees Alasbahi gave an initial toll of 13 killed and 18 wounded, including women and children, in an airstrike he said was carried out by Saudi aircraft targeting the Ahfad Bilal camp. A later Firstpost headline on 22 December reported the Houthis putting the toll at 17 killed and 30 injured in a Saudi strike on a camp housing a black minority group.",
+    "detail": "Middle East Eye reported on 22 December 2026 an initial toll of 13 killed and 18 wounded from a strike on the Ahfad Bilal camp outside Sanaa. The BBC later reported that at least 17 people, including children, were killed and 30 wounded in the strike in the Bani al-Harith district, according to the Houthi-run health ministry. Its spokesman Anees Alasbahi blamed a Saudi air strike on the camp in al-Khamis area, which hosts members of the Muhamasheen, an impoverished black minority, and warned the toll was likely to rise. The Saudi military did not comment immediately, while the Yemeni government's military spokesman said a Houthi ballistic missile had hit Bani al-Harith. The Houthis said they responded with three attacks on targets in Saudi Arabia, including the Red Sea port of Jizan and the Uthmaniyah gas plant in Eastern Province.",
     "sources": [
       {
         "name": "Middle East Eye",
         "tier": 2,
         "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemens-houthis-say-13-killed-saudi-strike-sanaa-outskirts",
         "pole": "middle_eastern"
+      },
+      {
+        "name": "BBC",
+        "tier": 2,
+        "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o",
+        "pole": "western"
       },
       {
         "name": "Google News (Firstpost listing)",
@@ -40,9 +46,20 @@
       }
     ],
     "confidence": "medium",
-    "eventConfidence": "official_claim",
-    "confidenceReason": "One tier 2 outlet relaying the Houthi health ministry's initial toll and attribution; the higher toll (17 killed, 30 injured) rests on a Firstpost headline seen only through an aggregator. No Saudi or independent confirmation in the text read.",
-    "media": []
+    "eventConfidence": "disputed",
+    "confidenceReason": "Two tier 2 outlets (BBC, Middle East Eye); the toll comes from the Houthi-run health ministry, and responsibility is disputed between the Houthis and the Yemeni government. No independent confirmation.",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o",
+        "thumbnail": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/b897/live/9c697230-fe24-11f1-857b-116d6e26972c.jpg",
+        "caption": "Houthis and Yemen government trade blame after strike kills 17",
+        "source": "BBC",
+        "width": 1200,
+        "height": 675,
+        "format": "jpeg"
+      }
+    ]
   },
   {
     "id": "coalition-strikes-taiz-wfp-famine-warning-dec-22",
