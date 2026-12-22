@@ -11,6 +11,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { computeActivity, countKpiDeltas } from '../../../src/lib/activity-index.js';
 import { thumbnailProblem } from '../../../src/lib/media-utils.js';
+import { classifySource } from '../../../src/lib/source-tiers.js';
 import { resolveEventDate } from '../../../src/lib/timeline-utils.js';
 import type { GazetteerTrackerInput } from '../../../src/lib/gazetteer.js';
 
@@ -127,7 +128,9 @@ export function toEvent(slug: string, raw: RawEvent, partitionDate: string): Tra
   const ownOk = !!own && /^\d{4}-\d{2}-\d{2}$/.test(own);
   const sources: SourceRef[] = [];
   for (const s of raw.sources ?? []) {
-    const tier = Number(s?.tier);
+    // An outlet the fixed table lists shows the table's tier: BBC filed at 3 read "Institutional" on screen.
+    const listed = typeof s?.url === 'string' ? classifySource(s) : null;
+    const tier = listed?.kind === 'major-outlet' ? listed.bestTier : Number(s?.tier);
     if (typeof s?.name !== 'string' || !s.name.trim() || !(tier >= 1 && tier <= 4)) continue;
     sources.push({ name: s.name.trim(), tier, ...(typeof s.url === 'string' ? { url: s.url } : {}) });
   }

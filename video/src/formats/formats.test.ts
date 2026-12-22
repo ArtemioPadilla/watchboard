@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import type { FeatureCollection } from 'geojson';
 import { camBox, clipRing, DETAIL_SCALE, orient, regionsFor, simplify } from './geo-crop';
 import { BRIEF_TIMING, briefTimeline, CAPTION_RULES, captionChunks, captionWindows, DEEP_TIMING, deepTimeline, estimateSegment, framesOf, FPS, SILENT_CPS, spreadWords, VOICE_SPEED } from './timing';
-import { dateWords, dropOutletAttribution, shortHeadline, styleProblem, toKpi, ungrounded } from './judge';
+import { dateWords, dropOutletAttribution, placeOfEvent, shortHeadline, styleProblem, toKpi, ungrounded } from './judge';
 import { COUNTRY_FRAME_MAX_DEG, featureByName, MIN_SCALE, POINT_CONTEXT_DEG, scaleForRadius, storyCam, worldName } from './places';
 import { labelBox, layoutLabels } from './labels';
 import { BEAT, beatTime, camAt, contextCam, detailCover, keysThrough } from './camera';
@@ -16,7 +16,8 @@ import { photoGate } from './photos';
 import { ensurePinned, type Pinned } from './pinned';
 import { dayNumber, fmtDay, shortDate } from './dates';
 import { pickBrief, shownSets, type BriefCandidate } from './select';
-import type { TrackerEvent, TrackerInfo } from './data';
+import { toEvent, type TrackerEvent, type TrackerInfo } from './data';
+import type { DeepContext } from './context';
 import { BriefPlanSchema, DeepPlanSchema } from './types';
 
 const fixture = (name: string) => JSON.parse(readFileSync(join(__dirname, 'fixtures', name), 'utf8'));
@@ -362,6 +363,40 @@ describe('judge helpers', () => {
     const status = toKpi({ id: 'e', label: 'Status', value: '3 of 5' });
     expect(status.value).toBe('3 of 5');
     expect(status.num).toBeUndefined();
+  });
+});
+
+describe('placeOfEvent', () => {
+  const world = JSON.parse(readFileSync(join(__dirname, 'geo', 'world-110m.json'), 'utf8')) as FeatureCollection;
+  const at = (title: string, detail = '') => {
+    const places = [
+      { id: 'p1', name: 'Gaza City', lon: 34.47, lat: 31.5, kind: 'point', own: true },
+      { id: 'p2', name: 'Jerusalem', lon: 35.23, lat: 31.77, kind: 'point', own: false },
+      { id: 'p3', name: 'Israel', lon: 34.78, lat: 32.07, kind: 'point', own: false },
+      { id: 'p4', name: 'Iraq', lon: 44, lat: 33, kind: 'country', own: false },
+    ];
+    const ctx = { events: [{ id: 'e', date: '2026-12-21', title, detail, sources: [] }], places } as unknown as DeepContext;
+    return placeOfEvent(ctx, 'e', world)?.name;
+  };
+  it('pins the place, not the country that acted (the Gaza deep dive of 2026-12-22)', () => {
+    const filler = 'The out-of-service building was sheltering displaced Palestinians when it was hit. '.repeat(4);
+    expect(at('Israeli shells hit UN warehouse in Gaza', `${filler}The dead were in a closed office in Gaza City.`)).toBe('Gaza City');
+    expect(at('Israeli troops will stay for a very long time', "Israel's deployment would last.")).toBeUndefined();
+    expect(at('Israel strikes a warehouse')).toBeUndefined();
+  });
+  it('takes a country only after a locative, and the title before the detail', () => {
+    expect(at('US drone strike on a car in southern Iraq')).toBe('Iraq');
+    expect(at('Talks held in Jerusalem', 'Shelling in Gaza City continued.')).toBe('Jerusalem');
+  });
+});
+
+describe('source tiers on screen', () => {
+  it("shows a listed outlet at the table's tier, and leaves other sources as filed", () => {
+    const e = toEvent('x', { id: 'a', title: 'T', sources: [
+      { name: 'BBC News', tier: 3, url: 'https://www.bbc.co.uk/news/articles/x' },
+      { name: 'Some site', tier: 4, url: 'https://example.com/x' },
+    ] }, '2026-12-21')!;
+    expect(e.sources.map((s) => s.tier)).toEqual([2, 4]);
   });
 });
 

@@ -18,12 +18,14 @@
  * the caveat or both the "where" and the timeline fail, the script is
  * rejected and nothing is published.
  */
+import { geoCentroid, geoContains } from 'd3-geo';
 import type { FeatureCollection } from 'geojson';
+import { normalizeName } from '../../../src/lib/gazetteer.js';
 import { extractFigures, figureSet, isGrounded } from '../../../scripts/lib/social-judge.js';
 import type { KpiRecord, SourceRef } from './data.js';
 import type { BriefContext, DeepContext, StoryContext } from './context.js';
 import { MONTHS, shortDate } from './dates.js';
-import { featureByName, fitCam, fitFeature, offsetCam, storyCam, toPlace } from './places.js';
+import { featureByName, fitCam, fitFeature, offsetCam, storyCam, toPlace, worldName, type PlaceHit } from './places.js';
 import {
   AI_LABEL,
   BriefScriptSchema,
@@ -341,13 +343,49 @@ const sourcesOf = (ctx: DeepContext, ids: string[]): Source[] => {
   return [...seen.values()].sort((a, b) => a.tier - b.tier).slice(0, 4);
 };
 
-const placeOfEvent = (ctx: DeepContext, id: string): Place | undefined => {
+/** "in Iraq", "into southern Lebanon": the text says it happened in that country, not that the country acted. */
+const LOCATIVE = String.raw`(?:in|into|inside|across|near)(?: (?:the|north|south|east|west|northern|southern|eastern|western|central))*`;
+
+/**
+ * Where an event happened, by whole words only ("Israeli shells" does not name
+ * Israel): a place named in the title, then in the opening of the detail, then
+ * one of the tracker's own places further down; the first named wins. A
+ * country is only a place after a locative, since "Israel strikes" says who
+ * acted and its pin would sit in the wrong country. Undefined rather than a
+ * guess: on 2026-12-22 a shelling in Gaza City was pinned on Tel Aviv.
+ */
+export function placeOfEvent(ctx: DeepContext, id: string, world: FeatureCollection): PlaceHit | undefined {
   const e = ctx.events.find((x) => x.id === id);
   if (!e) return undefined;
-  const hay = `${e.title} ${e.detail.slice(0, 300)}`.toLowerCase();
-  const hit = ctx.places.find((p) => p.own && hay.includes(p.name.toLowerCase())) ?? ctx.places.find((p) => hay.includes(p.name.toLowerCase()));
-  return hit ? toPlace(hit) : undefined;
-};
+  const isCountry = (p: PlaceHit) => p.kind === 'country' || worldName(p.name, world) !== null;
+  const firstIn = (text: string, pool: PlaceHit[]): PlaceHit | undefined => {
+    const hay = ` ${normalizeName(text)} `;
+    return pool
+      .map((p) => {
+        const name = normalizeName(p.name);
+        const at = isCountry(p) ? hay.search(new RegExp(` ${LOCATIVE} ${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} `)) : hay.indexOf(` ${name} `);
+        return { p, at: name ? at : -1 };
+      })
+      .filter((x) => x.at >= 0)
+      .sort((a, b) => a.at - b.at)[0]?.p;
+  };
+  const cities = ctx.places.filter((p) => !isCountry(p));
+  const countries = ctx.places.filter(isCountry);
+  const own = cities.filter((p) => p.own);
+  const opening = e.detail.slice(0, 300);
+  const hit =
+    firstIn(e.title, own) ?? firstIn(e.title, cities) ?? firstIn(opening, own) ?? firstIn(opening, cities) ??
+    firstIn(e.title, countries) ?? firstIn(e.detail, own) ?? firstIn(opening, countries);
+  return hit && isCountry(hit) ? { ...hit, kind: 'country' } : hit;
+}
+
+/** The tracker's country as a place: its centre when that falls inside the country, else the country's own centroid. */
+function homePlace(ctx: DeepContext, world: FeatureCollection): Place {
+  const f = ctx.focus[0] ? featureByName(ctx.focus[0], world) : null;
+  if (!f || geoContains(f, [ctx.center.lon, ctx.center.lat])) return { name: ctx.focus[0] ?? ctx.tracker, ...ctx.center };
+  const [lon, lat] = geoCentroid(f);
+  return { name: ctx.focus[0], lon, lat };
+}
 
 /** A stated date the event's own text carries ("December 31" for 2026-12-31). */
 function dateStatedIn(iso: string, text: string): boolean {
@@ -365,8 +403,9 @@ export function buildDeepScene(ctx: DeepContext, s: DeepScriptScene, home: Cam, 
   switch (s.kind) {
     case 'hook': {
       const e = ev(s.eventId);
-      const at = placeOfEvent(ctx, s.eventId);
-      const place = at ?? { name: ctx.focus[0] ?? ctx.tracker, ...ctx.center };
+      const at = placeOfEvent(ctx, s.eventId, world);
+      const place = at ? toPlace(at) : homePlace(ctx, world);
+      const country = at?.kind === 'country' ? worldName(at.name, world) : ctx.focus[0];
       const src = bestSource(e.sources);
       return {
         kind: 'hook',
@@ -375,7 +414,7 @@ export function buildDeepScene(ctx: DeepContext, s: DeepScriptScene, home: Cam, 
         ...(s.highlight && s.headline.includes(s.highlight) ? { highlight: s.highlight } : {}),
         sub: `Reported ${shortDate(e.date).replace(/^(\w)(\w+)/, (_, a: string, b: string) => a + b.toLowerCase())} · ${src.name}`,
         place,
-        cam: offsetCam(storyCam({ ...place, kind: at ? 'point' : 'center' }, ctx.focus[0] ? featureByName(ctx.focus[0], world) : null), 0, 40),
+        cam: offsetCam(storyCam({ ...place, kind: at?.kind ?? 'center' }, country ? featureByName(country, world) : null), 0, 40),
       };
     }
     case 'where': {
@@ -399,7 +438,10 @@ export function buildDeepScene(ctx: DeepContext, s: DeepScriptScene, home: Cam, 
     }
     case 'timeline': {
       const items = s.items
-        .map((i) => ({ date: ev(i.eventId).date, label: i.label, ...(placeOfEvent(ctx, i.eventId) ? { place: placeOfEvent(ctx, i.eventId)! } : {}) }))
+        .map((i) => {
+          const at = placeOfEvent(ctx, i.eventId, world);
+          return { date: ev(i.eventId).date, label: i.label, ...(at ? { place: toPlace(at) } : {}) };
+        })
         .sort((a, b) => a.date.localeCompare(b.date));
       const from = items[0].date;
       const to = items[items.length - 1].date;
@@ -408,7 +450,9 @@ export function buildDeepScene(ctx: DeepContext, s: DeepScriptScene, home: Cam, 
         .slice(-80)
         .map((p) => ({ lon: p.lon, lat: p.lat, date: p.date!.slice(0, 10), color: p.color ?? '#8D97A8' }));
       const pts: [number, number][] = [...items.flatMap((i) => (i.place ? [[i.place.lon, i.place.lat] as [number, number]] : [])), ...points.map((p) => [p.lon, p.lat] as [number, number])];
-      return { kind: 'timeline', say: s.say, items, points, cam: pts.length >= 2 ? fitCam(pts, 1.0) : home };
+      // Fewer than two places: the tracker's country, not the whole globe.
+      const country = ctx.focus[0] ? featureByName(ctx.focus[0], world) : null;
+      return { kind: 'timeline', say: s.say, items, points, cam: pts.length >= 2 ? fitCam(pts, 1.0) : country ? fitFeature(country, pts) : home };
     }
     case 'numbers':
       return { kind: 'numbers', say: s.say, kpis: s.kpiIds.map((id) => toKpi(ctx.kpis.find((k) => k.id === id)!)), cam: home };
