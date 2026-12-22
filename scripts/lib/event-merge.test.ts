@@ -56,6 +56,16 @@ describe('mergeInto', () => {
     mergeInto(old, ev('b', 'x', [guardian]), NOW);
     expect(old.status).toBe('unverified');
   });
+
+  it('clears a mark whose note spoke of the first source only, unless the new report was not read either', () => {
+    const marked = () => ev('a', 'Two killed in Tel Aviv protests', [blog], { status: 'unverified', confidenceReason: 'Single source; the page could not be opened.' });
+    const old = marked();
+    mergeInto(old, ev('b', 'x', [guardian]), NOW);
+    expect([old.status, old.confidenceReason]).toEqual([undefined, undefined]);
+    const still = marked();
+    mergeInto(still, ev('b', 'x', [guardian], { confidenceReason: 'The Guardian page could not be opened.' }), NOW);
+    expect(still.status).toBe('unverified');
+  });
 });
 
 describe('settleNewEvents', () => {

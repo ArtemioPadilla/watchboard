@@ -17,7 +17,7 @@
  * titleSimilarity, normalizeUrl, isStandingPage), so what the linter would
  * call a duplicate is exactly what gets merged. Pure.
  */
-import { clearableMark, verificationStatus } from '../../src/lib/event-verification';
+import { agentReason, clearableMark, corroboratedMark, verificationStatus } from '../../src/lib/event-verification';
 import { daysBetween, isNearDuplicateTitle, isStandingPage, normalizeUrl, titleSimilarity } from './event-lint';
 import { cleanEventText } from './internal-text';
 
@@ -63,6 +63,7 @@ export function sameIncident(fresh: DatedEvent, old: DatedEvent): boolean {
  * none, a clearable "unverified" mark removed. Returns the source URLs added.
  */
 export function mergeInto(old: Ev, fresh: Ev, now: string): string[] {
+  const before = { ...old };
   const have = new Set(urls(old));
   const added: string[] = [];
   const merged = [...sources(old)];
@@ -81,6 +82,11 @@ export function mergeInto(old: Ev, fresh: Ev, now: string): string[] {
     if (old.status === 'unverified' && clearableMark(old)) {
       delete old.status;
       if (old.eventConfidence === 'unverified') old.eventConfidence = 'official_claim';
+    } else if (fresh.status !== 'unverified' && !agentReason(fresh).readFailure && !agentReason(fresh).claimDoubt && corroboratedMark(old, before)) {
+      // The note spoke of the sources the event had before this one.
+      delete old.status;
+      delete old.confidenceReason;
+      if (old.eventConfidence === 'unverified') delete old.eventConfidence;
     }
   }
   return added;

@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -137,5 +138,34 @@ describe('UnverifiedBadge', () => {
     const es = renderToStaticMarkup(createElement(UnverifiedBadge, { locale: 'es' }));
     expect(es).toContain('No verificado');
     expect(es).toContain('data-status="unverified"');
+  });
+});
+
+describe('--clear --base: a source added in the run answers the mark', () => {
+  it('lifts the mark with its old note in the English file and its translation, and does not mark it again', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'corr-'));
+    try {
+      const git = (...a: string[]) => execFileSync('git', ['-C', dir, '-c', 'user.name=t', '-c', 'user.email=t@example.com', ...a]);
+      const file = join(dir, 'x/data/events/2026-12-20.json');
+      const other = join(dir, 'x/data/events/2026-12-19.json');
+      mkdirSync(join(dir, 'x/data/events'), { recursive: true });
+      const old = { id: 'e', year: 'Dec 20, 2026', title: 'Baby dies of cold', type: 'humanitarian', detail: 'd', status: 'unverified', eventConfidence: 'unverified', confidenceReason: 'The page could not be opened.', sources: [{ name: 'ABC Color', tier: 3, url: 'https://www.abc.com.py/a' }] };
+      writeFileSync(file, JSON.stringify([old], null, 2) + '\n');
+      writeFileSync(other, JSON.stringify([{ ...old, id: 'f' }], null, 2) + '\n');
+      git('init', '-q'); git('add', '-A'); git('commit', '-qm', 'base');
+      const now = { ...old, sources: [...old.sources, { name: 'Al Jazeera', tier: 2, url: 'https://www.aljazeera.com/b' }] };
+      const text = JSON.stringify([now], null, 2) + '\n';
+      writeFileSync(file, text);
+      expect(markAll({ trackersDir: dir, write: false, clear: true }).changes).toEqual([]); // without a base, as before
+      const res = markAll({ trackersDir: dir, write: true, clear: true, base: 'HEAD' });
+      expect(res.changes.map((c) => [c.id, c.action])).toEqual([['e', 'corroborated']]);
+      const out = JSON.parse(readFileSync(file, 'utf8'))[0];
+      const { status: _s, eventConfidence: _c, confidenceReason: _r, ...clean } = now;
+      expect(out).toEqual(clean);
+      expect(JSON.parse(applyChangesToCopy(text, 'events', res.changes)!)[0]).toEqual(clean);
+      expect(markAll({ trackersDir: dir, write: false, clear: true, base: 'HEAD' }).changes).toEqual([]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
