@@ -78,14 +78,15 @@ export function addDays(date: string, days: number): string {
   return new Date((dayNum(date) + days) * 864e5).toISOString().slice(0, 10);
 }
 
-interface Edge {
+export interface Edge {
+  /** The earlier event's key. */
   a: string;
   b: string;
   kind: ArcLinkKind;
 }
 
-/** Thread links of one tracker's dated events (sorted by date). */
-function threadEdges(events: Array<ArcEvent & { date: string }>, all: ArcEvent[], from: string): Edge[] {
+/** Thread links of one tracker's dated events (sorted by date): at most one to an earlier event each. */
+export function threadEdges(events: Array<ArcEvent & { date: string }>, all: ArcEvent[], from: string): Edge[] {
   const df = new Map<string, number>();
   for (const e of all) for (const w of relationTokens(e.title)) df.set(w, (df.get(w) ?? 0) + 1);
   const rareMax = Math.max(THREAD_RARE_DF, Math.floor(all.length * THREAD_RARE_SHARE));

@@ -7,6 +7,8 @@
  * different stories, and a figure is the most distinctive word a headline has.
  */
 
+import { decodeEntities } from '../html-entities';
+
 export const fold = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 const STOP_EN = 'a an the and or but of to in on at by for from with without into onto over under after before about as is are was were be been being has have had do does did will would can could may might must should this that these those it its his her their our your my he she they we you i not no yes than then there here who whom whose which what when where why how all any each more most other some such own same so very just also says say said new news live update updates latest video watch photos report reports via amid after over against up down out off again further once only'.split(' ');
@@ -43,7 +45,7 @@ export function guessLang(text: string): HeadlineLang | null {
  * hashtags. What is left is the outlet's own words, quoted as-is on the page.
  */
 export function cleanHeadline(title: string): string {
-  let t = title.replace(/\s+/g, ' ').trim();
+  let t = decodeEntities(title).replace(/\s+/g, ' ').trim();
   t = t.replace(/\s+(?:https?:\/\/)?[a-z0-9-]+(?:\.[a-z0-9-]+)+\/\S*$/i, '');
   t = t.replace(/^(?:breaking|just in|urgent|update|live)\s*[:\-–—|]\s*/i, '');
   t = t.replace(/(?:\s+#[\p{L}\p{N}_]+)+$/u, '');

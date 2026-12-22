@@ -6,15 +6,20 @@
 interface Props {
   url: string;
   title: string;
+  locale?: 'en' | 'es';
 }
-const { url, title } = Astro.props;
+const { url, title, locale = 'en' } = Astro.props;
+const text = locale === 'es'
+  ? { label: 'Compartir este evento', share: 'Compartir', copied: 'Enlace copiado' }
+  : { label: 'Share this event', share: 'Share', copied: 'Link copied!' };
 ---
 
 <button
   class="share-btn"
   data-share-url={url}
   data-share-title={title}
-  aria-label="Share this event"
+  data-share-copied={text.copied}
+  aria-label={text.label}
   type="button"
 >
   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -22,7 +27,7 @@ const { url, title } = Astro.props;
     <polyline points="16 6 12 2 8 6"/>
     <line x1="12" y1="2" x2="12" y2="15"/>
   </svg>
-  <span class="share-label">Share</span>
+  <span class="share-label">{text.share}</span>
   <span class="share-toast" aria-live="polite"></span>
 </button>
 
@@ -42,7 +47,7 @@ const { url, title } = Astro.props;
 
       try {
         await navigator.clipboard.writeText(url);
-        toast.textContent = 'Link copied!';
+        toast.textContent = btn.dataset.shareCopied!;
         btn.classList.add('copied');
         setTimeout(() => {
           toast.textContent = '';
@@ -67,7 +72,7 @@ const { url, title } = Astro.props;
     padding: 0.35rem 0.7rem;
     color: var(--text-muted);
     font-family: 'DM Sans', sans-serif;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     cursor: pointer;
     transition: all 0.2s;
     position: relative;
@@ -82,7 +87,7 @@ const { url, title } = Astro.props;
   }
   .share-toast {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     color: var(--accent-green);
     margin-left: 0.3rem;
   }

@@ -728,6 +728,7 @@ jobs:
           #   confidence?: \"high\"|\"medium\"|\"low\"
           #   eventConfidence?: \"verified\"|\"official_claim\"|\"disputed\"|\"unverified\"
           #   confidenceReason?: string
+          #   whyItMatters?: string (see WHY IT MATTERS in the prompt)
           #   status?: \"unverified\" (a breaking event below the sourcing bar; see the prompt)
           #   lastUpdated?: string
 
@@ -794,6 +795,7 @@ jobs:
           bash scripts/ci/set-output-file.sh storysummary /tmp/story-summary.txt
           # The fixed event-type vocabulary (scripts/prompts/event-types.ts).
           npx tsx scripts/prompts/event-types.ts > /tmp/event-types.txt && bash scripts/ci/set-output-file.sh event_types /tmp/event-types.txt
+          npx tsx scripts/prompts/why-it-matters.ts > /tmp/why.txt && bash scripts/ci/set-output-file.sh why /tmp/why.txt
 
       # Read every source before the agent writes (round-3 audit 2026-12-20:
       # 92 of 120 hourly events were written from the headline because the
@@ -938,6 +940,8 @@ jobs:
             ${{ steps.ctx.outputs.storysummary }}
 
             ${{ steps.ctx.outputs.event_types }}
+
+            ${{ steps.ctx.outputs.why }}
 
             FINALLY: return `eventIds` (the ids of events you created or updated), `sections` (only the files you actually wrote — never one you did not touch) and, when you wrote nothing, `skipReason`. Your reply is validated against a JSON schema.
             ${{ steps.es.outputs.ask == 'true' && 'When you wrote or updated an event, also return `summaryEs`: the triage item''s summary as ONE sentence in Spanish (Mexican/neutral register, sentence case, the same facts and the same figures, nothing added; "tracker" stays "tracker"; at most 300 characters). It is published as is in the Spanish channel; a sentence that is not Spanish or adds a figure is discarded.' || '' }}
@@ -1280,6 +1284,13 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: npx tsx scripts/settle-evidence.ts --base HEAD --tracker "$TRACKER" --budget-seconds 60
+
+      - name: Check each new event's "why it matters"
+        # Kept only when every figure and name in it is in the event or in
+        # what its tracker already says (scripts/settle-why.ts, no model).
+        continue-on-error: true
+        timeout-minutes: 2
+        run: npx tsx scripts/settle-why.ts --base HEAD --tracker "$TRACKER"
 
       - name: Set aside casualty rows that contradict their tracker
         id: casualty_rows

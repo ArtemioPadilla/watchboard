@@ -28,11 +28,13 @@ export const TRANSLATABLE_FIELDS: Record<string, FieldSpec[]> = {
     { path: '[].era' },
     { path: '[].events[].title' },
     { path: '[].events[].detail' },
+    { path: '[].events[].whyItMatters' },
   ],
 
   'events/*.json': [
     { path: '[].title' },
     { path: '[].detail' },
+    { path: '[].whyItMatters' },
   ],
 
   'map-points.json': [

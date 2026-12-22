@@ -1,0 +1,706 @@
+---
+/**
+ * One event (plan 3.1): what happened, why it matters, how we know, what came
+ * before and what happened next; beside it, where it happened, the topic's
+ * newest events and how to follow and cite. Six of ten sessions start here
+ * and most used to end here.
+ *
+ * One component for `/{tracker}/events/{day}-{id}/` and its Spanish copy. The
+ * data comes from event-page-node.ts and the wording from event-view.ts; the
+ * order of the blocks in the document is the order on a phone.
+ *
+ * Ontology (ON-09): "Also in" (the same happening as other trackers tell it),
+ * "Key actors" and, in the NewsArticle, `about`/`mentions` with each entity's
+ * Wikidata item as `sameAs`.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AlsoIn from './AlsoIn.astro';
+import Footer from './Footer.astro';
+import KeyActors from './KeyActors.astro';
+import ProvenanceBadge from './ProvenanceBadge.astro';
+import SearchFacets from './SearchFacets.astro';
+import ShareButton from './ShareButton.astro';
+import StoryCoverage from './StoryCoverage.astro';
+import { t } from '../../i18n/translations';
+import { coverageViewFor } from '../../lib/coverage/coverage-node';
+import { eventArticleDates, eventMetaDescription, eventPageTitle, latestInTracker } from '../../lib/event-page';
+import type { EventPageProps } from '../../lib/event-page-node';
+import { eventPermalink } from '../../lib/event-slug';
+import { citation, claimKind, EVENT_TEXT, longDay, placeView, shortDay, sourceNote, sourcing, topicPath, type EventLocale } from '../../lib/event-view';
+import { jsonLd } from '../../lib/json-ld';
+import { eventPageMedia } from '../../lib/media-utils';
+import { eventOgImageUrl } from '../../lib/og-event-policy';
+import { entityPath, hasEntityPage } from '../../lib/ontology/entity-path';
+import { eventTypeBadge as typeBadge } from '../../lib/ontology/event-types';
+import { eventExploreNode } from '../../lib/ontology/explorer';
+import { exploreLinkLabel } from '../../lib/ontology/explorer-i18n';
+import { explorerPagePath } from '../../lib/ontology/explorer-view';
+import { eventActors, eventEntitiesJsonLd, pageGraph } from '../../lib/ontology/page-graph';
+import { tierClass } from '../../lib/tier-utils';
+import { TRACKER_NAMES_ES } from '../../lib/tracker-names-es';
+
+interface Props extends EventPageProps { locale?: EventLocale }
+
+const { config, event, adjacentEvents, allEvents = [], ogCutoff, alsoIn: alsoInEntries = [], story = { before: [], after: [] }, place, why, meta, locale = 'en' } = Astro.props;
+const w = EVENT_TEXT[locale];
+const graph = pageGraph();
+const keyActors = eventActors(graph, config.slug, event.id, locale);
+const entitiesLD = eventEntitiesJsonLd(graph, config.slug, event.id);
+const base = import.meta.env.BASE_URL;
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const siteUrl = import.meta.env.SITE || 'https://watchboard.dev';
+// The canonical URL, trailing slash included (BaseLayout's canonical is the
+// page's own URL): JSON-LD, breadcrumb and Share all use this one.
+const localeBase = locale === 'en' ? basePath : `${basePath}${locale}/`;
+const pageUrl = `${siteUrl}${eventPermalink(config.slug, event.resolvedDate, event.id, localeBase)}`;
+const topic = (locale === 'es' ? TRACKER_NAMES_ES[config.slug] : undefined) ?? config.shortName;
+// Older events have no card of their own; they share the tracker card.
+const ogImageUrl = eventOgImageUrl({ siteUrl, basePath, trackerSlug: config.slug, event, cutoff: ogCutoff });
+const dashboardUrl = topicPath(config.slug, locale, basePath);
+const methodology = `${localeBase}methodology/`;
+const latestEvents = latestInTracker(allEvents, event.id);
+// W10: outlets that covered this story, its living summary and framing (src/lib/coverage/).
+const coverage = coverageViewFor(config.slug, event.id, config.country ?? null, locale);
+const sources = sourcing(event.sources, locale);
+const claim = claimKind(event, locale);
+const note = sourceNote(event.confidenceReason, locale);
+const otherOutlets = coverage ? Math.max(0, coverage.outletCount - sources.publishers.length) : 0;
+const where = placeView(place, config.map ? { center: config.map.center, bounds: config.map.bounds, country: config.country } : undefined, { slug: config.slug, day: event.resolvedDate, locale, basePath });
+// Its own story when a link says so; else what is next to it by date, under
+// a heading that claims no more than that.
+const hasStory = story.before.length + story.after.length > 0;
+const near = (list: typeof adjacentEvents.prev) => list.map((e) => ({ tracker: config.slug, event: e.id, date: e.resolvedDate, title: e.title }));
+const before = hasStory ? story.before : near(adjacentEvents.prev);
+const after = hasStory ? story.after : near(adjacentEvents.next);
+// Media as every other surface shows it (usableMedia): `suspect` items gone,
+// a thumbnail that is the article page dropped, and `image` set only when
+// there is a picture to put in an <img> (audit round 2, #2).
+const media = eventPageMedia(event.media, event.sources.map((s) => s.url));
+// JSON-LD gets the picture at its stored size (Google prefers large images).
+const firstPictured = media.find((m) => m.image);
+const firstImage = firstPictured ? firstPictured.thumbnail ?? firstPictured.image : undefined;
+// "More about": the event's actors that have an entity page (ON-10).
+const moreAbout = keyActors.filter((a) => hasEntityPage(a.id)).slice(0, 3);
+const articleDates = eventArticleDates(event);
+const cite = citation({ title: event.title, day: event.resolvedDate, url: pageUrl, updated: articleDates.dateModified, sources, locale });
+// Everything on a tracker page is written by the pipelines unless marked
+// Editorial (/methodology/): the event text is AI-written from its sources.
+const eventProvenance = { method: 'llm' as const, model: 'claude', ...(articleDates.dateModified ? { generatedAt: articleDates.dateModified } : {}) };
+
+// Type badge color mapping
+const typeColors: Record<string, string> = {
+  military: 'var(--accent-red)',
+  diplomatic: 'var(--accent-blue)',
+  humanitarian: 'var(--accent-amber)',
+  political: 'var(--accent-purple, #a78bfa)',
+  economic: 'var(--accent-green)',
+  cyber: 'var(--accent-purple, #a78bfa)',
+  nuclear: 'var(--accent-red)',
+  infrastructure: 'var(--accent-amber)',
+  disaster: 'var(--accent-red)',
+  investigation: 'var(--accent-blue)',
+};
+const typeBadgeColor = typeColors[event.type] || 'var(--text-muted)';
+// ON-01: the badge shows the normalised vocabulary group; the raw `type`
+// text stays in the tooltip (see eventTypeBadge).
+const eventTypeBadge = typeBadge(event.type, locale);
+const confidenceColors: Record<string, string> = { high: 'var(--accent-green)', medium: 'var(--accent-amber)', low: 'var(--accent-red)' };
+
+// JSON-LD: NewsArticle
+const newsArticleLD = {
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": event.title,
+  "inLanguage": locale,
+  "description": eventMetaDescription(event.detail),
+  // The event day for events after the site launched, else lastUpdated;
+  // a 1940 event is never a 1940 article (eventArticleDates).
+  ...articleDates,
+  "url": pageUrl,
+  // The first picture the page itself shows, else the OG card: never a
+  // suspect thumbnail nor an article URL standing in for an image.
+  "image": firstImage ?? ogImageUrl,
+  "author": {
+    "@type": "Organization",
+    "name": "Watchboard",
+    "url": siteUrl,
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Watchboard",
+    "url": siteUrl,
+    // Google wants a raster logo for publishers (#648 added the PNG icons).
+    "logo": {
+      "@type": "ImageObject",
+      "url": `${siteUrl}${basePath}icons/icon-512.png`,
+      "width": 512,
+      "height": 512,
+    },
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": pageUrl,
+  },
+  "isPartOf": {
+    "@type": "WebPage",
+    "@id": `${siteUrl}${dashboardUrl}`,
+    "name": config.name,
+  },
+  // The catalog entities the event names (ON-05), Wikidata items as sameAs,
+  // and the event itself, which carries the day it happened.
+  ...entitiesLD,
+  "about": [
+    ...((entitiesLD as { about?: unknown[] }).about ?? []),
+    { "@type": "Event", "name": event.title, "startDate": event.resolvedDate },
+  ],
+};
+
+// JSON-LD: BreadcrumbList
+const breadcrumbLD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Watchboard",
+      "item": `${siteUrl}${localeBase}`,
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": topic,
+      "item": `${siteUrl}${dashboardUrl}`,
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": event.title,
+      "item": pageUrl,
+    },
+  ],
+};
+
+// Page title and description, cut at a word (~70 / ~160 characters).
+const pageTitle = eventPageTitle(event.title, topic);
+const pageDescription = eventMetaDescription(event.detail);
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} locale={locale} trackerSlug={config.slug} githubRepo={config.githubRepo} ogImage={ogImageUrl} ogType="article">
+  <Fragment slot="head">
+    {/* og:type, og:image, twitter:image and the canonical come from
+        BaseLayout: a second one here came after it and crawlers took the
+        first. */}
+    {articleDates.datePublished && <meta property="article:published_time" content={articleDates.datePublished} />}
+    {articleDates.dateModified && <meta property="article:modified_time" content={articleDates.dateModified} />}
+    <meta property="article:section" content={event.type} />
+    <meta property="article:tag" content={config.shortName} />
+    <script is:inline type="application/ld+json" set:html={jsonLd(newsArticleLD)} />
+    <script is:inline type="application/ld+json" set:html={jsonLd(breadcrumbLD)} />
+  </Fragment>
+
+  <main id="main-content" class="event-page">
+    <nav class="breadcrumbs" aria-label={w.breadcrumb}>
+      <ol>
+        <li><a href={localeBase}>Watchboard</a></li>
+        <li><a href={dashboardUrl}>{topic}</a></li>
+        <li aria-current="page">{event.title}</li>
+      </ol>
+    </nav>
+
+    <article class="event-layout">
+      <div class="event-main">
+        <header class="event-header">
+          <div class="event-badges">
+            <span class="type-badge" style={`--badge-color: ${typeBadgeColor}`} title={eventTypeBadge.title} data-type-id={eventTypeBadge.id}>
+              {eventTypeBadge.text}
+            </span>
+            {event.confidence && (
+              <span class="confidence-badge" style={`--badge-color: ${confidenceColors[event.confidence] ?? 'var(--text-muted)'}`}>{w.confidence[event.confidence] ?? event.confidence}</span>
+            )}
+            {event.status === 'unverified' && (
+              <span class="confidence-badge" data-status="unverified" style="--badge-color: var(--accent-amber)" title={w.unverifiedTitle}>{w.unverified}</span>
+            )}
+          </div>
+
+          <h1 class="event-title">{event.title}</h1>
+
+          <div class="event-meta">
+            <time datetime={event.resolvedDate} class="event-date">{longDay(event.resolvedDate, locale)}</time>
+            <span class="meta-separator" aria-hidden="true">|</span>
+            <a class="event-tracker" href={dashboardUrl}>{topic}</a>
+            <ShareButton url={pageUrl} title={event.title} locale={locale} />
+          </div>
+          <p class="event-provenance">
+            <ProvenanceBadge provenance={eventProvenance} locale={locale} />
+          </p>
+        </header>
+
+        <section class="event-detail">
+          <p>{event.detail}</p>
+        </section>
+
+        {media.length > 0 && (
+          <section class="event-media" aria-label={w.media}>
+            <div class="media-grid">
+              {media.map((item) => (
+                <figure class="media-item">
+                  {item.image && item.type !== 'video' ? (
+                    <a href={item.url} target="_blank" rel="noopener noreferrer">
+                      <img src={item.image} alt={item.caption || event.title} loading="lazy" width="600" height="338" />
+                    </a>
+                  ) : item.type === 'video' ? (
+                    item.image ? (
+                      <a href={item.url} target="_blank" rel="noopener noreferrer" class="video-poster">
+                        <img src={item.image} alt={item.caption || event.title} loading="lazy" referrerpolicy="no-referrer" />
+                        <span class="video-poster-play" aria-hidden="true">&#9654;</span>
+                      </a>
+                    ) : (
+                      <a href={item.url} target="_blank" rel="noopener noreferrer" class="video-link">
+                        <span class="video-icon" aria-hidden="true">&#9654;</span><span>{w.watch}</span>
+                      </a>
+                    )
+                  ) : (
+                    <a href={item.url} target="_blank" rel="noopener noreferrer" class="article-link">
+                      <span class="article-icon" aria-hidden="true">&#128196;</span><span>{w.read}</span>
+                    </a>
+                  )}
+                  {item.caption && (
+                    <figcaption>{item.caption}{item.source && <cite> — {item.source}</cite>}</figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {why && (
+          <section class="event-why" aria-labelledby="why-heading" data-testid="event-why">
+            <h2 id="why-heading">{w.why}</h2>
+            <p>{why}</p>
+          </section>
+        )}
+
+        <section class="event-how" aria-labelledby="how-heading" data-sourcing={sources.kind}>
+          <h2 class="block-heading" id="how-heading">{w.how}</h2>
+          <p class="how-line">
+            {sources.sentence}{claim && ` ${claim}`}
+            {otherOutlets > 0 && <Fragment>{` ${w.covered(otherOutlets)}: `}<a href="#coverage">{w.coveredLink}</a>.</Fragment>}
+          </p>
+          {(note.text || note.unread) && (
+            <p class="how-note"><strong>{w.note}.</strong>{' '}{note.text && <span lang={locale === 'en' ? undefined : 'en'}>{note.text}</span>}{note.text && note.unread ? ' ' : ''}{note.unread}</p>
+          )}
+          <h3 class="sr-only">{w.sources}</h3>
+          <ul class="source-list">
+            {event.sources.map((src) => (
+              <li class={src.url ? 'source-item' : 'source-item source-item-plain'} data-source-linked={src.url ? 'true' : 'false'}>
+                <span class={`tier-badge ${tierClass(src.tier)}`}>T{src.tier}</span>
+                {src.url ? (
+                  <a href={src.url} target="_blank" rel="noopener noreferrer">{src.name}</a>
+                ) : (
+                  <span class="source-name" title={w.noLink}>{src.name}</span>
+                )}
+                <span class="tier-label">{w.tierName[src.tier]}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="tier-legend-link"><a href={`${methodology}#tiers`}>{w.tiers}</a></p>
+        </section>
+
+        {before.length + after.length > 0 && (
+          <section class="event-story" aria-label={hasStory ? `${w.before} · ${w.next}` : topic} data-story={hasStory ? 'linked' : 'by-date'} data-testid="event-story">
+            {before.length > 0 && <Fragment>
+              <h2 class="block-heading">{hasStory ? w.before : w.earlier(topic)}</h2>
+              <ol class="story-list">
+                {before.map((s) => (
+                  <li><a href={eventPermalink(s.tracker, s.date, s.event, basePath)} class="story-step" hreflang={locale === 'en' ? undefined : 'en'}>
+                    <time datetime={s.date}>{shortDay(s.date, locale)}</time><span class="story-title" lang={locale === 'en' ? undefined : 'en'}>{s.title}</span>
+                  </a></li>
+                ))}
+              </ol>
+            </Fragment>}
+            <p class="story-now"><time datetime={event.resolvedDate}>{shortDay(event.resolvedDate, locale)}</time><span>{w.now}</span></p>
+            {after.length > 0 && <Fragment>
+              <h2 class="block-heading">{hasStory ? w.next : w.later(topic)}</h2>
+              <ol class="story-list">
+                {after.map((s) => (
+                  <li><a href={eventPermalink(s.tracker, s.date, s.event, basePath)} class="story-step" hreflang={locale === 'en' ? undefined : 'en'}>
+                    <time datetime={s.date}>{shortDay(s.date, locale)}</time><span class="story-title" lang={locale === 'en' ? undefined : 'en'}>{s.title}</span>
+                  </a></li>
+                ))}
+              </ol>
+            </Fragment>}
+          </section>
+        )}
+        <a href={dashboardUrl} class="event-cta-inline" data-event-cta="inline">{w.openTopic(topic)} &rarr;</a>
+      </div>
+
+      <aside class="event-aside" aria-label={topic}>
+        {where && (
+          <section class="event-place" aria-labelledby="place-heading" data-testid="event-place">
+            <h2 class="block-heading" id="place-heading">{w.where}</h2>
+            {where.picture && (
+              <a href={where.href} class="place-map" aria-label={`${where.label}: ${w.mapLink}`}>
+                <img src={where.picture.src} alt={w.mapAlt(where.label)} width="512" height="512" loading="lazy" decoding="async" />
+                <span class="place-dot" style={`left:${where.picture.left}%;top:${where.picture.top}%`} aria-hidden="true"></span>
+              </a>
+            )}
+            <p class="place-name">{where.label}{!where.picture && <Fragment>{' · '}<a href={where.href}>{w.mapLink}</a></Fragment>}</p>
+          </section>
+        )}
+
+        {/* The tracker's newest events: the next thing to read, not the same day's neighbours. */}
+        {latestEvents.length > 0 && (
+          <section class="event-latest" aria-labelledby="latest-heading" data-testid="latest-in-tracker">
+            <h2 class="block-heading" id="latest-heading">{w.latest(topic)}</h2>
+            <ol class="latest-list">
+              {latestEvents.map((ev) => (
+                <li>
+                  <a href={eventPermalink(config.slug, ev.resolvedDate, ev.id, basePath)} class="latest-link" hreflang={locale === 'en' ? undefined : 'en'}>
+                    <time datetime={ev.resolvedDate}>{shortDay(ev.resolvedDate, locale)}</time>
+                    <span class="latest-title" lang={locale === 'en' ? undefined : 'en'}>{ev.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <a href={dashboardUrl + '#timeline'} class="latest-all">{w.all(topic)} &rarr;</a>
+          </section>
+        )}
+
+        {/* Follow: where the next update arrives. */}
+        <section class="event-follow" aria-labelledby="follow-heading">
+          <h2 class="block-heading" id="follow-heading">{w.follow(topic)}</h2>
+          <p class="follow-links">
+            <a href="https://t.me/watchboard_dev" target="_blank" rel="noopener noreferrer" data-follow="telegram">{w.telegram}</a>
+            <a href={`${basePath}${config.slug}/rss.xml`} data-follow="rss">{w.rss}</a>
+          </p>
+        </section>
+
+        <details class="event-cite">
+          <summary>{w.cite}</summary>
+          <p data-citation>{cite}</p>
+          <button type="button" data-copy-citation data-copied={w.copied}>{w.copy}</button>
+        </details>
+      </aside>
+
+      <div class="event-more">
+        <KeyActors actors={keyActors} heading={t('graph.keyActors', locale)} hrefFor={(id) => (hasEntityPage(id) ? entityPath(id, locale, basePath) : undefined)} explore={{ href: explorerPagePath(locale, basePath, keyActors[0] ? { k: 'e', id: keyActors[0].id } : { k: 't', id: config.slug }), label: exploreLinkLabel(locale) }} />
+
+        <AlsoIn entries={alsoInEntries} locale={locale} basePath={basePath} explore={{ href: explorerPagePath(locale, basePath, eventExploreNode(graph.graph, config.slug, event.id)), label: exploreLinkLabel(locale) }} />
+
+        {coverage && <div id="coverage"><StoryCoverage view={coverage} locale={locale} methodologyHref={`${methodology}#story-coverage`} /></div>}
+
+        {/* "More about": the event's actors that have an entity page (ON-10). */}
+        {moreAbout.length > 0 && (
+          <section class="event-more-about" aria-labelledby="more-about-heading">
+            <h2 class="block-heading" id="more-about-heading">{w.more}</h2>
+            <ul class="more-about-list">
+              {moreAbout.map((a) => (
+                <li><a href={entityPath(a.id, locale, basePath)} data-entity-id={a.id}>{w.moreAbout(a.label)} &rarr;</a></li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <p class="event-cta"><a href={dashboardUrl} class="cta-button">&larr; {w.viewTopic(topic)}</a></p>
+      </div>
+    </article>
+    <SearchFacets kind="event" config={config} event={event} locale={locale} />
+
+    {/* Phones: the dashboard link stays in reach. Fixed to the bottom; inside
+        <main> so it is in a landmark. */}
+    <a href={dashboardUrl} class="event-sticky-cta" data-event-cta="sticky">
+      <span class="event-sticky-name">{topic}</span>
+      <span class="event-sticky-go">{w.openTopic('').trim()} &rarr;</span>
+    </a>
+  </main>
+
+  {meta && <Footer meta={meta} trackerSlug={config.slug} githubRepo={config.githubRepo} />}
+  <div hidden data-view="event_viewed" data-tracker-slug={config.slug}></div>
+</BaseLayout>
+
+<script>
+  import { installCitationCopy } from '../../lib/event-client';
+  installCitationCopy();
+</script>
+
+<style>
+  .event-page { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; font-family: 'DM Sans', sans-serif; }
+
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .breadcrumbs li:not(:last-child)::after {
+    content: '/';
+    margin-left: 0.4rem;
+    color: var(--border-light);
+  }
+  .breadcrumbs a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .breadcrumbs a:hover {
+    color: var(--accent-blue);
+  }
+  .breadcrumbs [aria-current="page"] {
+    color: var(--text-secondary);
+  }
+
+  /* The document order is the phone's: the story, what is beside it, the rest.
+     On a wide screen the aside takes the second column. */
+  .event-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: auto 1fr; gap: 0 3rem; align-items: start; }
+  .event-main, .event-more { grid-column: 1; min-width: 0; max-width: 44rem; }
+  .event-aside { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
+
+  .event-header { margin-bottom: 1.25rem; }
+  .event-badges { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+  .type-badge, .confidence-badge {
+    display: inline-flex; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.04em; padding: 0.2rem 0.55rem; border-radius: 3px;
+    border: 1px solid var(--badge-color); color: var(--badge-color); background: color-mix(in srgb, var(--badge-color) 8%, transparent);
+  }
+  .event-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.75rem, 4vw, 2.4rem); font-weight: 700; color: var(--text-primary); line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 0.75rem; text-wrap: balance; }
+  .event-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.875rem; color: var(--text-muted); }
+  .event-date { color: var(--text-secondary); font-weight: 500; }
+  .meta-separator { color: var(--border-light); }
+  .event-tracker { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .event-provenance { margin: 0.6rem 0 0; font-size: 0.8rem; color: var(--text-muted); }
+
+  .event-detail { margin-bottom: 1.75rem; }
+  .event-detail p { margin: 0; font-size: 1.0625rem; line-height: 1.7; color: var(--text-primary); }
+
+  .block-heading { font-size: 1.0625rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.6rem; }
+
+  .event-why { margin: 0 0 1.75rem; padding: 0.9rem 1.1rem; background: var(--bg-card); border-radius: 8px; }
+  .event-why h2 { margin: 0 0 0.35rem; font-size: 0.9375rem; font-weight: 600; color: var(--accent-amber); }
+  .event-why p { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--text-primary); }
+
+  .event-how { margin-bottom: 2rem; }
+  .how-line, .how-note { margin: 0 0 0.75rem; font-size: 0.9375rem; line-height: 1.6; color: var(--text-secondary); }
+  .how-note { font-size: 0.875rem; color: var(--text-muted); }
+  .how-note strong { font-weight: 600; color: var(--text-secondary); }
+  .how-line a { color: var(--accent-blue); }
+  .event-how[data-sourcing='weak'] .how-line { color: var(--accent-amber); }
+
+  .source-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .source-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.65rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+  }
+  .source-item a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .source-item a:hover {
+    border-bottom-color: var(--accent-blue);
+  }
+  .source-item span {
+    color: var(--text-secondary);
+  }
+  .tier-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.12rem 0.35rem;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .tier-badge.t1 {
+    background: color-mix(in srgb, var(--accent-red) 15%, transparent);
+    color: var(--accent-red);
+    border: 1px solid color-mix(in srgb, var(--accent-red) 30%, transparent);
+  }
+  .tier-badge.t2 {
+    background: color-mix(in srgb, var(--accent-blue) 15%, transparent);
+    color: var(--accent-blue);
+    border: 1px solid color-mix(in srgb, var(--accent-blue) 30%, transparent);
+  }
+  .tier-badge.t3 {
+    background: color-mix(in srgb, var(--accent-amber) 15%, transparent);
+    color: var(--accent-amber);
+    border: 1px solid color-mix(in srgb, var(--accent-amber) 30%, transparent);
+  }
+  .tier-badge.t4 {
+    background: color-mix(in srgb, var(--text-muted) 10%, transparent);
+    color: var(--text-muted);
+    border: 1px solid color-mix(in srgb, var(--text-muted) 20%, transparent);
+  }
+  .tier-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+  .pole-label {
+    font-size: 0.65rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-muted); /* no opacity: at 0.7 it was 3.6:1 (A11Y-05) */
+    text-transform: capitalize;
+  }
+  /* A source without a URL is a name, not a card that looks clickable. */
+  .source-item-plain { background: none; border-color: transparent; }
+  .tier-legend-link { margin: 0.4rem 0 0; font-size: 0.8rem; }
+  .tier-legend-link a { color: var(--accent-blue); display: inline-block; min-height: 24px; line-height: 24px; }
+
+  /* The story as one line in time: what came before, this event, what followed. */
+  .event-story { position: relative; margin-bottom: 1.5rem; padding-left: 1.25rem; }
+  .event-story::before { content: ''; position: absolute; left: 4px; top: 0.6rem; bottom: 0.6rem; width: 2px; background: var(--border-light); }
+  .event-story .block-heading { margin-top: 0; }
+  .story-list { list-style: none; margin: 0 0 0.5rem; padding: 0; }
+  .story-step { position: relative; display: block; padding: 0.4rem 0; text-decoration: none; }
+  .story-step::before, .story-now::before { content: ''; position: absolute; left: -1.25rem; top: 0.85rem; width: 6px; height: 6px; margin-left: 2px; border-radius: 50%; background: var(--text-muted); }
+  .story-step time, .story-now time, .latest-link time { display: block; font-size: 0.8rem; color: var(--text-muted); }
+  .story-title { font-size: 0.9375rem; line-height: 1.45; color: var(--text-secondary); }
+  .story-step:hover .story-title, .latest-link:hover .latest-title { color: var(--accent-blue); }
+  .story-now { position: relative; margin: 0 0 1rem; padding: 0.4rem 0; font-size: 0.9375rem; font-weight: 600; color: var(--text-primary); }
+  .story-now::before { width: 10px; height: 10px; margin-left: 0; top: 0.8rem; background: var(--accent-amber); }
+  .event-cta-inline { display: inline-block; margin: 0 0 2rem; min-height: 24px; font-size: 0.9375rem; font-weight: 600; color: var(--accent-blue); text-decoration: none; }
+  .event-cta-inline:hover { text-decoration: underline; }
+
+  .event-aside > * { margin-bottom: 2rem; }
+  .place-map { position: relative; display: block; overflow: hidden; border-radius: 8px; line-height: 0; }
+  .place-map img { display: block; width: 100%; height: auto; }
+  .place-dot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--accent-amber); border: 2px solid var(--bg-primary); box-shadow: 0 0 0 2px var(--accent-amber); }
+  .place-map + .place-name { margin-top: 0.5rem; }
+  .place-name { margin: 0; font-size: 0.875rem; color: var(--text-secondary); }
+  .place-name a { color: var(--accent-blue); }
+
+  .latest-list, .more-about-list { list-style: none; padding: 0; margin: 0; }
+  .latest-link { display: block; padding: 0.45rem 0; text-decoration: none; border-bottom: 1px solid var(--border); }
+  .latest-title { font-size: 0.875rem; line-height: 1.4; color: var(--text-secondary); }
+  .latest-all, .more-about-list a, .follow-links a { display: inline-block; min-height: 24px; line-height: 24px; font-size: 0.875rem; color: var(--accent-blue); text-decoration: none; }
+  .latest-all { margin-top: 0.5rem; }
+  .latest-all:hover, .more-about-list a:hover, .follow-links a:hover { text-decoration: underline; }
+  .follow-links { display: flex; flex-direction: column; gap: 0.2rem; margin: 0; }
+
+  .event-cite summary { cursor: pointer; font-size: 0.875rem; min-height: 24px; line-height: 24px; color: var(--text-secondary); }
+  .event-cite p { margin: 0.5rem 0; font-size: 0.8125rem; line-height: 1.5; color: var(--text-secondary); overflow-wrap: anywhere; }
+  .event-cite button { min-height: 32px; padding: 0 0.9rem; border-radius: 6px; border: 1px solid var(--border-light); background: var(--bg-card); color: var(--text-primary); font: inherit; font-size: 0.8125rem; cursor: pointer; }
+
+  .event-media, .event-more-about { margin-bottom: 2rem; }
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .media-item {
+    margin: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .media-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .media-item figcaption {
+    padding: 0.5rem 0.75rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .media-item figcaption cite {
+    font-style: normal;
+    color: var(--text-muted); /* no opacity: at 0.7 it was 3.3:1 (A11Y-05) */
+  }
+  .video-link,
+  .article-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .video-link:hover,
+  .article-link:hover {
+    color: var(--accent-blue);
+  }
+  .video-icon,
+  .article-icon {
+    font-size: 1.4rem;
+  }
+  .video-poster {
+    position: relative;
+    display: block;
+    line-height: 0;
+    text-decoration: none;
+  }
+  .video-poster img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+  }
+  .video-poster-play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 3rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    background: rgba(0,0,0,0.18);
+    border-radius: 4px;
+    transition: background 0.15s;
+  }
+  .video-poster:hover .video-poster-play {
+    background: rgba(0,0,0,0.4);
+  }
+
+  #coverage { scroll-margin-top: 5rem; }
+  .event-cta { margin: 1.5rem 0 0; }
+  .cta-button { display: inline-flex; align-items: center; padding: 0.6rem 1.1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; }
+  .cta-button:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+
+  /* Sticky dashboard bar (phones only) */
+  .event-sticky-cta { display: none; }
+
+  @media (max-width: 860px) {
+    /* Room for the sticky bar so it never covers the last lines. */
+    .event-page { padding: 1rem 1rem 4.5rem; }
+    .event-layout { display: block; }
+    .event-main, .event-more { max-width: none; }
+    .media-grid { grid-template-columns: 1fr; }
+    .event-sticky-cta {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      min-height: 48px; padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom, 0px)); background: var(--bg-secondary);
+      border-top: 1px solid var(--border); font-size: 0.875rem; text-decoration: none;
+    }
+    .event-sticky-name { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .event-sticky-go { flex-shrink: 0; color: var(--accent-blue); font-weight: 600; }
+  }
+</style>

@@ -218,6 +218,72 @@ describe('event page: next steps and canonical URLs (step 8a)', () => {
   });
 });
 
+// ── The order of the page: what happened, why, how we know, before and next (plan 3.1) ──
+
+type StoryPath = FullPath & { props: FullPath['props'] & {
+  story: { before: { tracker: string; event: string; date: string }[]; after: { tracker: string; event: string; date: string }[] };
+  place?: { label: string }; config: { slug: string };
+} };
+
+describe('event page: the story around the event (plan 3.1)', () => {
+  let container: AstroContainer;
+  let linked: StoryPath;
+  let placed: StoryPath;
+  const render = async (p: StoryPath, props: Record<string, unknown> = {}) => clean(await container.renderToString(EventPage, {
+    props: { ...p.props, ...props }, params: p.params, request: new Request(`${SITE}/${p.params.tracker}/events/${p.params.slug}/`),
+  }));
+  beforeAll(async () => {
+    container = await AstroContainer.create({ renderers: await loadRenderers([getContainerRenderer()]) });
+    const all = [...paths as StoryPath[]].sort((a, b) => b.props.event.resolvedDate.localeCompare(a.props.event.resolvedDate));
+    linked = all.find((p) => p.props.story.before.length > 0 && p.props.story.after.length > 0)!;
+    placed = all.find((p) => p.props.place && p.props.story.before.length + p.props.story.after.length === 0)!;
+  }, 120_000);
+
+  it('tells it in the order a reader asks', async () => {
+    const h = await render(linked, { why: 'It is the only rail link left between the two shores.' });
+    const at = (needle: string) => { const i = h.indexOf(needle); expect(i, needle).toBeGreaterThan(0); return i; };
+    const order = [at('class="event-title"'), at('class="event-detail"'), at('data-testid="event-why"'), at('data-sourcing="'), at('data-testid="event-story"'), at('data-event-cta="inline"'), at('data-testid="latest-in-tracker"')];
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(h.match(/<h1[ >]/g)).toHaveLength(1);
+  });
+
+  it('links each step to its own page, and says "before" only of the same story', async () => {
+    const built = new Set(paths.map((p) => `/${p.params.tracker}/events/${p.params.slug}/`));
+    const h = await render(linked);
+    const block = /<section class="event-story"[\s\S]*?<\/section>/.exec(h)![0];
+    expect(block).toContain('What came before');
+    expect(block).toContain('What happened next');
+    const hrefs = [...block.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    expect(hrefs).toHaveLength(linked.props.story.before.length + linked.props.story.after.length);
+    for (const x of hrefs) expect(built.has(x), x).toBe(true);
+
+    const near = /<section class="event-story"[\s\S]*?<\/section>/.exec(await render(placed))?.[0] ?? '';
+    expect(near).toContain('data-story="by-date"');
+    expect(near).not.toContain('What came before');
+  });
+
+  it('says when an event rests on one source, and leaves out what it does not know', async () => {
+    const h = await render(linked, { event: { ...linked.props.event, sources: [{ name: 'Reuters', tier: 2, url: 'https://www.reuters.com/x' }] }, place: undefined, why: undefined });
+    expect(h).toContain('This rests on a single source: Reuters');
+    expect(h).toContain('data-sourcing="one"');
+    expect(h).not.toContain('data-testid="event-why"');
+    expect(h).not.toContain('data-testid="event-place"');
+  });
+
+  it('marks where it happened on the topic\'s map, and can be cited', async () => {
+    const h = await render(placed);
+    const block = /<section class="event-place"[\s\S]*?<\/section>/.exec(h)![0];
+    expect(block).toContain('#sec-map"');
+    // With a picture, the mark is on it; a place off the picture keeps its link.
+    if (block.includes('<img')) {
+      expect(block).toContain(`/maps/${placed.params.tracker}.svg`);
+      expect(block).toMatch(/class="place-dot" style="left:[\d.]+%;top:[\d.]+%"/);
+    }
+    expect(h).toContain(`${SITE}/${placed.params.tracker}/events/${placed.params.slug}/</p>`);
+    expect(h).toContain('data-copy-citation');
+  });
+});
+
 // ── Media through usableMedia (audit round 2, #2) ──
 
 type MediaPath = FullPath & { props: FullPath['props'] & { event: FullPath['props']['event'] & { media?: Array<{ type: string; url: string; thumbnail?: string; suspect?: boolean }> } } };
@@ -244,7 +310,7 @@ describe('event page: media the other surfaces would not show stay off it', () =
       { type: 'image', url: ARTICLE, caption: 'page as image' },
       { type: 'image', url: ARTICLE, thumbnail: GOOD, caption: 'good' },
     ];
-    synthetic = clean(await render({ ...base, props: { ...base.props, event: { ...base.props.event, sources: [{ url: ARTICLE }], media } } } as Path));
+    synthetic = clean(await render({ ...base, props: { ...base.props, event: { ...base.props.event, sources: [{ name: 'Example', tier: 3, url: ARTICLE }], media } } } as Path));
     // A real event whose first media item is suspect, when the corpus has one.
     real = (paths as MediaPath[]).find((p) => p.props.event.media?.[0]?.suspect === true && !!p.props.event.media[0].thumbnail);
     if (real) realHtml = clean(await render(real));

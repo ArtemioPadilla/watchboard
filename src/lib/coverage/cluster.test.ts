@@ -20,6 +20,7 @@ describe('text helpers', () => {
     expect(cleanHeadline('Trump signs stopgap bill to avert shutdown - Associated Press')).toBe('Trump signs stopgap bill to avert shutdown');
     expect(cleanHeadline('SpaceX reports small fire at Starbase reut.rs/4APoelW')).toBe('SpaceX reports small fire at Starbase');
     expect(cleanHeadline('BREAKING: Quake hits Taiwan #news')).toBe('Quake hits Taiwan');
+    expect(cleanHeadline('Kyiv attacks Crimea&apos;s Kerch Bridge')).toBe("Kyiv attacks Crimea's Kerch Bridge");
   });
   it('folds diacritics, drops stopwords and years, keeps figures', () => {
     expect(tokens('Colombia rompe relaciones diplomáticas con Cuba en 2026: 21 muertos')).toEqual(['colombia', 'rompe', 'relacion', 'diplomatic', 'cuba', '21', 'muert']);

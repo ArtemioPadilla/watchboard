@@ -28,7 +28,7 @@ describe('site icons', () => {
     const manifest = JSON.parse(readFileSync('public/manifest.json', 'utf8')) as { icons: { src: string }[] };
     for (const i of manifest.icons) expect(existsSync(`public${i.src}`), i.src).toBe(true);
     // The NewsArticle publisher logo is a PNG (Google does not take an SVG there).
-    expect(readFileSync('src/pages/[tracker]/events/[...slug].astro', 'utf8')).toContain('icons/icon-512.png');
+    expect(readFileSync('src/components/static/EventPage.astro', 'utf8')).toContain('icons/icon-512.png');
     expect(existsSync('public/icons/icon-512.png')).toBe(true);
     expect(existsSync('public/favicon.svg')).toBe(true);
   });

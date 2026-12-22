@@ -29,6 +29,7 @@
  *
  * Pure: parsing and rendering only. Network lives in the CLI.
  */
+import { decodeEntities } from '../../src/lib/html-entities.js';
 import { thumbnailProblem } from '../../src/lib/media-utils';
 import { hostOf, isAggregatorHost } from '../../src/lib/source-tiers';
 
@@ -68,26 +69,7 @@ export interface SourceRead {
 
 // ── Text helpers ──
 
-const NAMED: Record<string, string> = {
-  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', hellip: '…',
-  lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', laquo: '«', raquo: '»', eacute: 'é', aacute: 'á',
-  iacute: 'í', oacute: 'ó', uacute: 'ú', ntilde: 'ñ', ccedil: 'ç', agrave: 'à', egrave: 'è', uuml: 'ü',
-};
-
-export function decodeEntities(s: string): string {
-  return s
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => safeChar(parseInt(h, 16)))
-    .replace(/&#(\d+);/g, (_, d) => safeChar(parseInt(d, 10)))
-    .replace(/&([a-z]+);/gi, (m, n) => NAMED[n.toLowerCase()] ?? m);
-}
-
-function safeChar(code: number): string {
-  try {
-    return code > 0 && code < 0x110000 ? String.fromCodePoint(code) : '';
-  } catch {
-    return '';
-  }
-}
+export { decodeEntities };
 
 /** Collapse whitespace, drop zero-width and control characters (Reuters cards carry U+200B/U+2060). */
 export function cleanText(s: string | undefined | null): string {

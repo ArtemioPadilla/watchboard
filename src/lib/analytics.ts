@@ -37,6 +37,7 @@ export interface ReaderEvents {
   source_clicked: { host: string };
   tracker_followed: { tracker_slug: string; following: boolean };
   view_shared: { path: string };
+  citation_copied: { path: string };
   search_performed: { query_length: number };
   newsletter_subscribed: { topics: number };
   push_subscribed: { trackers: number };
