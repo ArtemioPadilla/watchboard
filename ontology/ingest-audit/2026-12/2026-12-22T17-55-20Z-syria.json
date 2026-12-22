@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "pipeline": "hourly-scan",
+  "at": "2026-12-22T17:55:20.241Z",
+  "scope": "syria",
+  "method": "A proposed happening id is accepted when it names a happening of ontology/happenings/, an id other events already carry, or the id the ingest context gave one event (happeningId of ON-06), and the event shares an article (articleKey; articles cited by more than 6 events are roundups) with one of those events within 2 days: the model is one signal, the shared article the other (plan §6.3). Without a shared article, each title must be told by the other event's text (textAgreement >= 0.4). Rejected otherwise, and when the target already has an event of the same tracker, the span exceeds the window or ontology/happenings/overrides.json rejects the pair. A rejected proposal loses the field. build-happenings.ts confirms the accepted pairs at the weekly refresh.",
+  "decisions": [
+    {"event":"syria/israel-tells-nepal-it-will-change-rules-of-engagement-syria","date":"2026-12-22","title":"Israel tells Nepal it will change how its troops engage in Syria after killing four Nepalese peacekeepers","proposed":"hp_20261216_51ccb8","outcome":"rejected","rule":"tracker-already-member","target":"happening","with":["israel-palestine/un-peacekeepers-killed-israeli-artillery-syria-dec-16","syria/israeli-shell-kills-four-nepali-undof-peacekeepers-syria"],"articles":[],"reason":"syria/israeli-shell-kills-four-nepali-undof-peacekeepers-syria already holds this happening for the tracker"}
+  ]
+}
