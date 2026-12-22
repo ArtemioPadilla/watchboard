@@ -23,6 +23,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import {
+  TRIAGE_READ_H,
   WATCHED,
   composeAlert,
   decide,
@@ -92,7 +93,7 @@ export async function gatherLive(gh: Gh, prev: SelfHealState, now: Date): Promis
   } catch (err) {
     gh.log(`::warning::self-heal: commits not readable: ${String(err)}`);
   }
-  const triage = readTriage(ROOT, now.getTime() - 48 * HOUR);
+  const triage = readTriage(ROOT, now.getTime() - TRIAGE_READ_H * HOUR);
   if (!triage) gh.log('::warning::self-heal: public/_hourly/triage-log.json not found (state/light-scan not pulled?) — queue checks are unknown');
   // Homepage photo health from the metrics job (on main, in this checkout).
   let images: WatchInputs['images'] = null;
