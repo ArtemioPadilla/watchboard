@@ -33,6 +33,17 @@ export const INTERNAL_TEXT_RULE = [
   'unverified rule reads. Leave out a detail you do not have instead of explaining why you do not have it. A check moves any such note.',
 ].join('\n');
 
+/** What the site shows of a quotation, a curve or a claim (src/lib/evidence.ts), and what scripts/settle-evidence.ts checks. */
+export const EVIDENCE_RULE = [
+  'QUOTES, CURVES AND CLAIMS (a script opens each page you name and drops what it does not say; the site never shows them without a source):',
+  '- political.json `quote`: only words you read on a page, copied exactly in the page\'s own language (no translation, no paraphrase; mark a',
+  '  cut with […]), with `quoteSource`: { "name": "<outlet>", "url": "<that page>", "date": "<YYYY-MM-DD they were said>", "tier": <table> }.',
+  '  Without such a page leave `quote` and `quoteSource` out: name and role are enough. Never edit the words of a quote you did not read.',
+  '- econ.json: never write `sparkData`. Give a curve only from a page with the figures: `series`: [{ "date": "YYYY-MM-DD", "value": <number> }],',
+  '  oldest first, ending in the card\'s own `value`, plus `seriesSource`: { "name", "url", "tier" }. No page with the figures, no `series`.',
+  '- claims.json `sources`: [{ "name", "url", "tier" }], the pages where each position is stated. Add them to every claim you write or touch.',
+].join('\n');
+
 export function renderAct(): string {
   return [
     renderVerificationRuleForPrompt({ breaking: true }),
@@ -47,6 +58,8 @@ export function renderAct(): string {
     'second event. When the incident is already filed in the last three day files, add the new source to that event and return its id.',
     '',
     INTERNAL_TEXT_RULE,
+    '',
+    EVIDENCE_RULE,
   ].join('\n');
 }
 
@@ -159,6 +172,8 @@ export function renderNightly(retry: readonly FailedSource[], unverified: readon
     'headline. A page that does not open is not a source you read.',
     '',
     INTERNAL_TEXT_RULE,
+    '',
+    EVIDENCE_RULE,
   ];
   if (retry.length) {
     lines.push(

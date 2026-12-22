@@ -1182,6 +1182,16 @@ jobs:
         continue-on-error: true
         run: npx tsx scripts/coverage/check-bullets.ts --changed --pipeline nightly
 
+      - name: Check quotations, curves and claim sources against their page
+        # The site shows a quotation or a curve only with a source, so a source
+        # nobody opened would dress up an invented one. Each new one is kept
+        # only if the page it links says it; the rest of the row stays
+        # (scripts/settle-evidence.ts). Before Zod: a malformed one is dropped.
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        timeout-minutes: 6
+        run: npx tsx scripts/settle-evidence.ts --base HEAD --budget-seconds 240
+
       - name: Set aside casualty rows that contradict their tracker
         id: casualty_rows
         # ukraine-war showed the UN's killed AND injured (58,930) as killed for

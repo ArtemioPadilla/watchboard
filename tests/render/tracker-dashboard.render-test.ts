@@ -313,9 +313,9 @@ describe('whole-file sections served in English carry lang="en" (audit round 2, 
     { key: 'casualties', open: /<tbody\b([^>]*)>/ },
     { key: 'econ', open: /<div class="econ-grid"([^>]*)>/ },
     // claims and political: marked per text since round 3 (text-lang.ts), so
-    // the first quote stands for the section.
+    // the first role stands for the section (a quote shows only with a source).
     { key: 'claims', open: /<span class="claim-question-text"([^>]*)>/ },
-    { key: 'political', open: /<div class="pol-quote"([^>]*)>/ },
+    { key: 'political', open: /<div class="pol-role"([^>]*)>/ },
     { key: 'strikeTargets', open: /<ul class="strike-list"([^>]*)>/ },
   ] as const;
 
@@ -354,19 +354,35 @@ describe('whole-file sections served in English carry lang="en" (audit round 2, 
     expect(english).toMatch(/<span class="claim-question-text" lang="en">Who struck first/);
     expect(english).toMatch(/<div class="claim-side-text" lang="en">One side says/);
     // The labels around the data are the page's own language.
-    expect(english).toMatch(/Fuente A:/);
+    expect(english).toMatch(/Postura A:/);
+    expect(english).toMatch(/Sin fuente enlazada/);
     const enPage = clean(await container.renderToString(ClaimsMatrix, { props: { claims, locale: 'en', english: true } }));
     expect(enPage).not.toMatch(/lang="/);
   });
 
   it('a Spanish quote in the English file is not declared English (audit round 3, SEO #11a)', async () => {
-    const political = [{ name: 'Clara Brugada', role: 'Jefa de Gobierno de la Ciudad de México', initial: 'C', avatar: 'other', quote: 'No vamos a permitir que la violencia se imponga sobre la ley en la Ciudad de México.' }];
+    const political = [{ name: 'Clara Brugada', role: 'Jefa de Gobierno de la Ciudad de México', initial: 'C', avatar: 'other', quote: 'No vamos a permitir que la violencia se imponga sobre la ley en la Ciudad de México.', quoteSource: { name: 'La Jornada', url: 'https://www.jornada.com.mx/x', date: '2026-12-01', tier: 2 } }];
     const PoliticalGrid = (await import('../../src/components/static/PoliticalGrid.astro')).default;
     const es = clean(await container.renderToString(PoliticalGrid, { props: { political, locale: 'es', english: true } }));
-    expect(es).toMatch(/<div class="pol-quote">No vamos/);
+    expect(es).toMatch(/<blockquote class="pol-quote" cite="https:\/\/www\.jornada\.com\.mx\/x">No vamos/);
     expect(es).not.toMatch(/lang="en"/);
     const fr = clean(await container.renderToString(PoliticalGrid, { props: { political, locale: 'fr', english: true } }));
-    expect(fr).toMatch(/<div class="pol-quote" lang="es">No vamos/);
+    expect(fr).toMatch(/<blockquote class="pol-quote" cite="[^"]*" lang="es">No vamos/);
+    // Without its source the words are not on the page at all (plan 0.2).
+    const bare = clean(await container.renderToString(PoliticalGrid, { props: { political: [{ ...political[0], quoteSource: undefined }], locale: 'es' } }));
+    expect(bare).toMatch(/Clara Brugada/);
+    expect(bare).not.toMatch(/No vamos/);
+  });
+
+  it('an econ card draws a curve only from dated, sourced values, and says the dates (plan 0.2)', async () => {
+    const card = { id: 'oil', label: 'Brent', value: '$80', change: '+1', direction: 'up', color: 'red', source: 'EIA', sparkData: [1, 2, 3] };
+    const EconGrid = (await import('../../src/components/static/EconGrid.astro')).default;
+    expect(clean(await container.renderToString(EconGrid, { props: { econ: [card] } }))).not.toMatch(/<svg/);
+    const drawn = clean(await container.renderToString(EconGrid, { props: { econ: [{ ...card, series: [{ date: '2026-11', value: 70 }, { date: '2026-12-18', value: 80 }], seriesSource: { name: 'EIA Brent', url: 'https://www.eia.gov/x', tier: 1 } }] } }));
+    expect(drawn).toMatch(/<svg class="sparkline"/);
+    expect(drawn).toMatch(/70 · Nov 2026/);
+    expect(drawn).toMatch(/80 · Dec 18, 2026/);
+    expect(drawn).toMatch(/href="https:\/\/www\.eia\.gov\/x"[^>]*>EIA Brent/);
   });
 
   // The footer note comes from meta.json. It went unmarked whenever the Spanish

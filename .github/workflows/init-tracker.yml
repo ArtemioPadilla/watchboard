@@ -620,10 +620,13 @@ jobs:
             - timeline.json: Array of TimelineEra objects with events. Cover FULL timeline. Aim for backfillTargets.timeline events.
               SOURCE URL POLICY (powers thumbnail enrichment): every event dated 1900 or later MUST have at least one source with a `url` field pointing to a public web article. Pre-1900 events: URLs encouraged, academic citations without URL allowed. Without URLs the og:image enrichment pipeline cannot generate thumbnails.
             - map-points.json: Real coordinates within bounds. Use tracker's map.categories for cat field.
-            - claims.json: Both sides substantive. Cover all major contested narratives.
-            - political.json: Key actors across all sides. Use tracker's politicalAvatars. Real quotes.
+            - claims.json: Both sides substantive. Cover all major contested narratives. `sources` [{name, url, tier}]: the pages where each position is stated.
+            - political.json: Key actors across all sides. Use tracker's politicalAvatars. `quote` only with words you
+              read on a page, copied exactly in the page's own language, with quoteSource { name, url, date "YYYY-MM-DD", tier };
+              a script opens the page and drops a quote it does not print. No such page: leave both out.
             - kpis.json: Most important quantitative metrics.
-            - casualties.json, econ.json: Only if relevant to topic.
+            - casualties.json, econ.json: Only if relevant to topic. `killed` is deaths only ("casualties" means killed and
+              injured). econ `series` [{date, value}] only from a page that prints the figures, with seriesSource; never sparkData.
             - meta.json: Update dayCount, dateline, heroHeadline, lastUpdated.
             - update-log.json: Write with current timestamp and section item counts.
 
@@ -704,6 +707,13 @@ jobs:
           else
             echo "valid=true" >> $GITHUB_OUTPUT
           fi
+
+      - name: Check quotations, curves and claim sources against their page
+        # Kept only if the page each one links says it (scripts/settle-evidence.ts).
+        if: steps.seed_changes.outputs.changed == 'true' && steps.seed_json.outputs.valid == 'true'
+        continue-on-error: true
+        timeout-minutes: 6
+        run: npx tsx scripts/settle-evidence.ts --base HEAD --tracker "$TRACKER_SLUG" --budget-seconds 240
 
       - name: Commit and push
         id: seed_push

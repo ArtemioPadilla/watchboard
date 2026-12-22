@@ -189,15 +189,17 @@ jobs:
             - For military trackers: missile trajectories, troop movements, etc.
 
             **claims.json** (array of Claim objects — see ClaimSchema):
-            - Each claim: { id, question, sideA: {label, text}, sideB: {label, text}, resolution, sources: [{name, url, tier}] }
+            - Each claim: { id, question, sideA: {label, text}, sideB: {label, text}, resolution, sources: [{name, url, tier}] } (sources: the pages where each position is stated)
             - Cover ALL major contested narratives — every claim where two sides disagree
             - Both sides must be substantive with specific claims, evidence, and sources
             - resolution: current status (e.g., "Under investigation", "Debunked by GIEI", "Pending trial")
 
             **political.json** (array of PolItem objects — see PolItemSchema):
-            - Each item: { id, name, role, avatar (from tracker's politicalAvatars), initial, quote, source, tier }
+            - Each item: { id, name, role, avatar (from tracker's politicalAvatars), initial, quote?, quoteSource? }
             - Cover key political actors across ALL sides and factions
-            - Use real, verified quotes with attribution
+            - `quote` only with words you read on a page, copied exactly in the page's own language, with
+              quoteSource: { name: outlet, url: that page, date: "YYYY-MM-DD" they were said, tier }. A script
+              opens the page and drops a quote it does not print. No such page: leave both out
             - initial: first letter of the person's name
 
             **kpis.json** (array of Kpi objects — see KpiSchema):
@@ -212,7 +214,9 @@ jobs:
 
             **econ.json** (array of EconItem objects — see EconItemSchema):
             - Only populate if relevant to the tracker topic
-            - Each item: { id, label, value, change, direction, sparkData, color, source }
+            - Each item: { id, label, value, change, direction, color, source, series?, seriesSource? }
+            - `series` [{date, value}] (oldest first, ending in `value`) only from a page that prints the figures, with
+              seriesSource { name, url, tier }; a script checks them. Never write sparkData
 
             **events/*.json** (daily event partition files):
             - For trackers with distinct daily events, create YYYY-MM-DD.json files in trackers/{slug}/data/events/
@@ -327,6 +331,13 @@ jobs:
             echo "valid=true" >> $GITHUB_OUTPUT
             echo "All JSON files have valid syntax"
           fi
+
+      - name: Check quotations, curves and claim sources against their page
+        # Kept only if the page each one links says it (scripts/settle-evidence.ts).
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        timeout-minutes: 6
+        run: npx tsx scripts/settle-evidence.ts --base HEAD --tracker "$TRACKER_SLUG" --budget-seconds 240
 
       - name: Validate Zod schemas
         id: validate_schemas

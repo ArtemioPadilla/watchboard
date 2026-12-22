@@ -677,7 +677,7 @@ ${fields}
 Current data:
 ${JSON.stringify(current, null, 2)}
 
-Update with the latest available market data. Return complete updated array.`, 'econ');
+Never write sparkData; series and seriesSource only from a page that prints the figures. Update with the latest available market data. Return complete updated array.`, 'econ');
 
     const parsed = JSON.parse(extractJSON(text));
     const result = z.array(EconItemSchema.omit({ lastUpdated: true }).extend({ lastUpdated: z.string().optional() })).safeParse(parsed);
@@ -750,7 +750,7 @@ ${fields}
 Current data:
 ${JSON.stringify(current, null, 2)}
 
-Update existing quotes if newer statements exist. Add new notable statements. Return complete updated array.`, 'political');
+Give quote only with words copied exactly from a page, with its quoteSource; otherwise leave both out. Return complete updated array.`, 'political');
 
     const parsed = JSON.parse(extractJSON(text));
     const PolLoose = PolItemSchema.omit({ lastUpdated: true }).extend({ lastUpdated: z.string().optional() });

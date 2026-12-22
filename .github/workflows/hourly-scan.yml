@@ -1229,6 +1229,15 @@ jobs:
         # failed run.
         run: npx tsx scripts/repair-tracker-data.ts "$TRACKER"
 
+      - name: Check quotations, curves and claim sources against their page
+        # The site shows a quotation or a curve only with a source, so a source
+        # nobody opened would dress up an invented one. Each new one is kept
+        # only if the page it links says it; the rest of the row stays
+        # (scripts/settle-evidence.ts). Before Zod: a malformed one is dropped.
+        continue-on-error: true
+        timeout-minutes: 3
+        run: npx tsx scripts/settle-evidence.ts --base HEAD --tracker "$TRACKER" --budget-seconds 60
+
       - name: Set aside casualty rows that contradict their tracker
         id: casualty_rows
         # ukraine-war showed the UN's killed AND injured (58,930) as killed for

@@ -1,6 +1,9 @@
 // src/components/islands/mobile/MobileIntelTab.tsx
 import { useState } from 'react';
 import type { Claim, PolItem, TimelineEra } from '../../../lib/schemas';
+import { claimHasSource, seriesDateLabel } from '../../../lib/evidence';
+import { t } from '../../../i18n/translations';
+import { useLocale } from '../../../i18n/useLocale';
 
 type IntelSubTab = 'claims' | 'political' | 'timeline';
 
@@ -12,6 +15,7 @@ interface Props {
 
 export default function MobileIntelTab({ claims, political, timeline }: Props) {
   const [activeSubTab, setActiveSubTab] = useState<IntelSubTab>('claims');
+  const locale = useLocale();
 
   return (
     <div className="mtab-intel">
@@ -48,6 +52,13 @@ export default function MobileIntelTab({ claims, political, timeline }: Props) {
                 {claim.resolution && (
                   <p className="mtab-claim-resolution">{claim.resolution}</p>
                 )}
+                <p className="mtab-evidence">
+                  {claimHasSource(claim)
+                    ? claim.sources!.map((s, i) => (
+                      <span key={s.url}>{i > 0 && ' · '}<a href={s.url} target="_blank" rel="noopener nofollow">{s.name}</a> (tier {s.tier})</span>
+                    ))
+                    : t('claims.noSource', locale)}
+                </p>
               </div>
             ))
           ) : (
@@ -75,10 +86,15 @@ export default function MobileIntelTab({ claims, political, timeline }: Props) {
                     </div>
                     <span className="mtab-political-badge">{avatarLabel}</span>
                   </div>
-                  {pol.quote && (
-                    <blockquote className="mtab-political-quote">
-                      &ldquo;{pol.quote}&rdquo;
-                    </blockquote>
+                  {pol.quote && pol.quoteSource && (
+                    <>
+                      <blockquote className="mtab-political-quote" cite={pol.quoteSource.url}>
+                        &ldquo;{pol.quote}&rdquo;
+                      </blockquote>
+                      <p className="mtab-evidence">
+                        <a href={pol.quoteSource.url} target="_blank" rel="noopener nofollow">{pol.quoteSource.name}</a> · {seriesDateLabel(pol.quoteSource.date, locale)} · tier {pol.quoteSource.tier}
+                      </p>
+                    </>
                   )}
                 </div>
               );

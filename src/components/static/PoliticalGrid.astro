@@ -2,6 +2,7 @@
 import type { PolItem } from '../../lib/schemas';
 import { t, type Locale } from '../../i18n/translations';
 import { fallbackTextLang } from '../../lib/text-lang';
+import { seriesDateLabel } from '../../lib/evidence';
 import { politicalNotes } from '../../lib/ontology/statements-node';
 
 interface Props {
@@ -55,7 +56,12 @@ const notes = trackerSlug ? politicalNotes(trackerSlug, locale) : new Map();
             </div>
             <span class={`pol-affiliation ${p.avatar}`}>{affiliationLabel[p.avatar] || p.avatar}</span>
           </div>
-          <div class="pol-quote" lang={fallbackTextLang(p.quote, locale, english)}>{p.quote}</div>
+          {p.quote && p.quoteSource && (
+            <figure class="pol-quoted">
+              <blockquote class="pol-quote" cite={p.quoteSource.url} lang={fallbackTextLang(p.quote, locale, english)}>{p.quote}</blockquote>
+              <figcaption class="pol-quote-source"><a href={p.quoteSource.url} rel="noopener nofollow" target="_blank">{p.quoteSource.name}</a> · {seriesDateLabel(p.quoteSource.date, locale)} · tier {p.quoteSource.tier}</figcaption>
+            </figure>
+          )}
         </div>
       );
     })}
@@ -63,6 +69,14 @@ const notes = trackerSlug ? politicalNotes(trackerSlug, locale) : new Map();
 </section>
 
 <style>
+  .pol-quoted { margin: 0; }
+  .pol-quote-source {
+    margin-top: 0.35rem;
+    padding-left: 0.75rem;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+  }
+  .pol-quote-source a { color: inherit; text-decoration: underline; }
   .pol-office {
     margin-top: 0.3rem;
     font-size: 0.68rem;

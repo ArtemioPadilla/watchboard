@@ -7,6 +7,7 @@
  * from data/ (meta, KPIs, events, era labels) is listed in `englishFallback`
  * so the page can mark it `lang="en"` (fallback-lang.ts).
  */
+import { publishedEcon, publishedPolitical } from './evidence';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -346,9 +347,9 @@ export function loadTrackerData(
   const retaliationData = z.array(StrikeItemSchema).parse(servedSection('retaliation', 'retaliation.json') ?? []);
   const assetsData = z.array(AssetSchema).parse(servedSection('assets', 'assets.json') ?? []);
   const casualties = z.array(CasualtyRowSchema).parse(servedSection('casualties', 'casualties.json') ?? []);
-  const econ = z.array(EconItemSchema).parse(servedSection('econ', 'econ.json') ?? []);
+  const econ = publishedEcon(z.array(EconItemSchema).parse(servedSection('econ', 'econ.json') ?? []));
   const claims = z.array(ClaimSchema).parse(servedSection('claims', 'claims.json') ?? []);
-  const political = z.array(PolItemSchema).parse(servedSection('political', 'political.json') ?? []);
+  const political = publishedPolitical(z.array(PolItemSchema).parse(servedSection('political', 'political.json') ?? []));
   const metaServed = getServedTrackerData(slug, 'meta.json', locale);
   const storedMeta = MetaSchema.parse(metaServed.data);
   const meta = ownConfig ? deriveMeta(storedMeta, ownConfig, buildNow) : storedMeta;

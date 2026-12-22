@@ -1340,6 +1340,18 @@ body::before {
   line-height: 1.5;
 }
 
+.claim-sources {
+  grid-column: 1 / -1;
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.claim-sources a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 /* ─── POLITICAL GRID ─── */
 .pol-grid {
   display: grid;
@@ -1365,7 +1377,10 @@ body::before {
   margin-bottom: 0.75rem;
 }
 
+.pol-card-header:last-child { margin-bottom: 0; }
+
 .pol-avatar {
+  flex-shrink: 0;
   width: 36px; height: 36px;
   border-radius: 50%;
   display: flex;
