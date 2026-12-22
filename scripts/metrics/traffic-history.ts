@@ -5,11 +5,10 @@
  * /metrics/). Only closed UTC days are written, and a closed day never goes
  * down (rules in traffic-history-core.ts).
  *
- *   collect [--rebuild] [--profile]
+ *   collect
  *
- * The first run reads everything PostHog holds; later runs re-read the last
- * two weeks. `--profile` (always on for a rebuild) prints aggregate behaviour
- * per channel to the log. Without the PostHog credentials it warns, writes
+ * Every run reads everything PostHog holds (a query a month, seconds): which
+ * visits look automated depends on all of them, not on the last days. Without the PostHog credentials it warns, writes
  * nothing and exits 0; a failed query keeps the file and exits 1.
  */
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -17,8 +16,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { posthogFromEnv, type QueryFn } from './traffic';
 import {
-  MAX_ROWS, chunks, firstDayQuery, mergeDays, parseVisits, profile, rangeToRead, sessionsQuery, toDays,
-  type HistoryDay, type TrafficHistoryFile, type Visit,
+  AUTOMATED_RULE, MAX_ROWS, automatedCheck, chunks, firstDayQuery, isoDay, likelyAutomated, mergeDays, parseVisits, sessionsQuery, startOfDay, toDays,
+  type TrafficHistoryFile, type Visit,
 } from './traffic-history-core';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -31,24 +30,22 @@ const NOTES = [
   'Visitors with Do Not Track on or an ad blocker send nothing, so every number is a lower bound.',
 ];
 
-export async function buildHistory(opts: { query: QueryFn; prev: TrafficHistoryFile | null; now: Date; rebuild?: boolean }): Promise<{ file: TrafficHistoryFile; visits: Visit[]; kept: string[]; read: string }> {
+export async function buildHistory(opts: { query: QueryFn; prev: TrafficHistoryFile | null; now: Date }): Promise<{ file: TrafficHistoryFile; visits: Visit[]; automated: Set<Visit>; kept: string[]; read: string }> {
   const { query, prev, now } = opts;
   const first = (await query(firstDayQuery))[0];
   const oldest = String(first?.[0] ?? '');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(oldest) || !(Number(first?.[1]) > 0)) throw new Error('PostHog returned no pageviews at all');
-  const range = rangeToRead(prev, oldest, now, opts.rebuild ?? false);
+  const range = { from: oldest, to: isoDay(startOfDay(now)) };
   const visits: Visit[] = [];
-  const fresh: HistoryDay[] = [];
   for (const c of chunks(range.from, range.to)) {
     const rows = await query(sessionsQuery(c));
     if (rows.length >= MAX_ROWS) throw new Error(`${c.from}..${c.to}: ${rows.length} sessions hit the row cap; the days would be cut short`);
-    const v = parseVisits(rows, c);
-    visits.push(...v);
-    fresh.push(...toDays(v, c));
+    for (const v of parseVisits(rows, c)) visits.push(v);
   }
-  const { days, kept } = mergeDays(prev?.days ?? [], fresh);
+  const automated = likelyAutomated(visits);
+  const { days, kept } = mergeDays(prev?.days ?? [], toDays(visits, range, automated));
   const firstDay = prev && prev.firstDay < oldest ? prev.firstDay : oldest;
-  return { file: { version: 1, updatedAt: now.toISOString(), firstDay, days, notes: NOTES }, visits, kept, read: `${range.from}..${range.to}` };
+  return { file: { version: 1, updatedAt: now.toISOString(), firstDay, automatedRule: AUTOMATED_RULE, days, notes: NOTES }, visits, automated, kept, read: `${range.from}..${range.to}` };
 }
 
 function readPrev(): TrafficHistoryFile | null {
@@ -67,19 +64,19 @@ export function serialize(f: TrafficHistoryFile): string {
 }
 
 async function main() {
-  const [cmd, ...args] = process.argv.slice(2);
-  if (cmd !== 'collect') { console.error('usage: traffic-history.ts collect [--rebuild] [--profile]'); process.exit(2); }
+  if (process.argv[2] !== 'collect') { console.error('usage: traffic-history.ts collect'); process.exit(2); }
   const query = posthogFromEnv();
   if (!query) { console.log('::warning::traffic-history: missing secret POSTHOG_PERSONAL_API_KEY / variable POSTHOG_PROJECT_ID — nothing written'); return; }
   const prev = readPrev();
-  const rebuild = args.includes('--rebuild') || !prev;
-  const { file, visits, kept, read } = await buildHistory({ query, prev, now: new Date(), rebuild });
+  const { file, visits, automated, kept, read } = await buildHistory({ query, prev, now: new Date() });
   mkdirSync(dirname(HISTORY_JSON), { recursive: true });
   writeFileSync(HISTORY_JSON, serialize(file), 'utf8');
   const last = file.days[file.days.length - 1];
   console.log(`[traffic-history] read ${read}: ${visits.length} visits; file ${file.days.length} days from ${file.firstDay}; last ${JSON.stringify(last)}`);
   if (kept.length) console.log(`::warning::traffic-history: PostHog now returns fewer visits for ${kept.length} closed day(s), archive kept: ${kept.slice(0, 10).join(', ')}`);
-  if (rebuild || args.includes('--profile')) console.log(profile(visits).join('\n'));
+  const check = automatedCheck(visits, automated);
+  console.log(`[traffic-history] ${check.line}`);
+  if (!check.ok) console.log('::warning::traffic-history: the automated-visits rule marks more than 5 % of the channels where people come from; review likelyAutomated()');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
