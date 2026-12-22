@@ -12,9 +12,7 @@ import { ENTRY_FIELDS, classifyChannel, isBotSession, type ChannelGroup } from '
 
 const DAY = 86_400_000;
 export const MAX_ROWS = 50_000;
-/** Closed days re-read on a normal run; a rebuild re-reads everything. */
-export const REFRESH_DAYS = 14;
-/** Days per query on a rebuild, so no query comes near MAX_ROWS. */
+/** Days per query, so no query comes near MAX_ROWS. */
 export const CHUNK_DAYS = 31;
 
 export const isoDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
@@ -61,11 +59,14 @@ export function sessionsQuery(r: Range): string {
     `  countIf(${pv}) AS pageviews,`,
     "  countIf(event IN ('$autocapture', '$rageclick')) AS clicks,",
     `  max(ifNull(toFloat(${str('properties.$prev_pageview_max_scroll_percentage')}), 0)) AS scroll,`,
-    "  dateDiff('second', min(timestamp), max(timestamp)) AS seconds,",
     `  ${first('$device_type')} AS device,`,
-    `  ${first('$geoip_country_code')} AS country,`,
     `  ${first('$browser')} AS browser,`,
-    `  ${first('$raw_user_agent')} AS ua`,
+    `  ${first('$raw_user_agent')} AS ua,`,
+    `  ${first('$browser_version')} AS browser_version,`,
+    `  ${first('$os')} AS os,`,
+    `  ${first('$screen_width')} AS screen_width,`,
+    `  ${first('$screen_height')} AS screen_height,`,
+    `  ${first('$timezone')} AS timezone`,
     'FROM events',
     `WHERE event IN ('$pageview', '$pageleave', '$autocapture', '$rageclick') AND timestamp >= ${t(isoDay(dayMs(r.from) - DAY))} AND timestamp < ${t(r.to)} AND ${str('$session_id')} != ''`,
     'GROUP BY $session_id',
@@ -81,9 +82,9 @@ export interface Visit {
   clicks: number;
   /** Deepest scroll, 0–1; 0 when the page was never left through a tracked event. */
   scroll: number;
-  seconds: number;
   device: string;
-  country: string;
+  /** Browser with its major version, system, screen and time zone: what a fleet of identical machines shares. */
+  setup: string;
 }
 
 /** Rows → visits: declared bots out, sessions that began before the range out. */
@@ -91,16 +92,15 @@ export function parseVisits(rows: readonly unknown[][], r: Range): Visit[] {
   const s = (v: unknown) => (v == null ? '' : String(v));
   return rows
     .filter((x) => s(x[0]) >= r.from && s(x[0]) < r.to)
-    .filter((x) => !isBotSession({ browser: s(x[10]), userAgent: s(x[11]), pageviews: Number(x[4]) || 0 }))
+    .filter((x) => !isBotSession({ browser: s(x[8]), userAgent: s(x[9]), pageviews: Number(x[4]) || 0 }))
     .map((x) => ({
       day: s(x[0]),
       channel: classifyChannel(s(x[1]), s(x[2]), s(x[3])).group,
       pageviews: Number(x[4]) || 0,
       clicks: Number(x[5]) || 0,
       scroll: Number(x[6]) || 0,
-      seconds: Number(x[7]) || 0,
-      device: s(x[8]),
-      country: s(x[9]),
+      device: s(x[7]),
+      setup: [s(x[8]), s(x[10]).split('.')[0], s(x[11]), `${s(x[12])}x${s(x[13])}`, s(x[14])].join('|'),
     }));
 }
 
@@ -110,6 +110,8 @@ export interface HistoryDay {
   pageviews: number;
   /** Visits by channel group; they add up to `visits`. */
   channels: Partial<Record<ChannelGroup, number>>;
+  /** Of those, the ones that behaved like a program (AUTOMATED_RULE). */
+  automated?: Partial<Record<ChannelGroup, number>>;
 }
 
 export interface TrafficHistoryFile {
@@ -117,12 +119,63 @@ export interface TrafficHistoryFile {
   updatedAt: string;
   /** First day PostHog had data for when the file was built; days before it are not measured. */
   firstDay: string;
+  /** What `automated` means, in words, for the chart. */
+  automatedRule?: string;
   days: HistoryDay[];
   notes: string[];
 }
 
+// ── Visits that look automated ───────────────────────────────────────────
+
+/**
+ * Doing nothing on one page is not proof: 13 % of the visits from LinkedIn and
+ * X do the same. Doing nothing on a machine identical to ten or more others,
+ * most of which did nothing either, is what a crawler fleet looks like.
+ * Measured on 2026-12-22 over 6,067 visits since April: it marks 36 % of all,
+ * 76 % of "Google" visits from desktops (one Linux setup sends most of them
+ * with a Google referrer) and none of CONTROL. Crawlers that scroll or click
+ * are not caught, so the count is a lower bound.
+ */
+export const FLEET_MIN = 10;
+export const FLEET_IDLE_SHARE = 0.65;
+export const AUTOMATED_RULE = `one page, no clicks and no scrolling, from a group of ${FLEET_MIN} or more identical setups (browser version, system, screen and time zone) of which at least ${Math.round(FLEET_IDLE_SHARE * 100)} % did the same. Country is not used. Crawlers that scroll or click are not caught.`;
+
+const idle = (v: Visit) => v.pageviews === 1 && v.clicks === 0 && v.scroll === 0;
+
+/** The visits that behaved like a program. Give it every visit there is: a fleet only shows in the crowd. */
+export function likelyAutomated(visits: readonly Visit[]): Set<Visit> {
+  const setups = new Map<string, { n: number; idle: number }>();
+  for (const v of visits) {
+    const c = setups.get(v.setup) ?? { n: 0, idle: 0 };
+    c.n++;
+    if (idle(v)) c.idle++;
+    setups.set(v.setup, c);
+  }
+  return new Set(visits.filter((v) => {
+    const c = setups.get(v.setup)!;
+    return idle(v) && c.n >= FLEET_MIN && c.idle / c.n >= FLEET_IDLE_SHARE;
+  }));
+}
+
+/** Channels whose visits behave like people's: the rule must leave them alone. Desktop search is not one of them (see above). */
+const isControl = (v: Visit) => ['social', 'ai', 'referral'].includes(v.channel) || (v.channel === 'search' && v.device === 'Mobile');
+/** Above this share of CONTROL marked, the rule is catching people and has to be looked at. */
+export const CONTROL_MAX_SHARE = 0.05;
+
+/** Self-check for the log: how much of each channel the rule marked, and of the control group. */
+export function automatedCheck(visits: readonly Visit[], automated: ReadonlySet<Visit>): { ok: boolean; line: string } {
+  const share = (g: readonly Visit[]) => (g.length ? g.filter((v) => automated.has(v)).length / g.length : 0);
+  const control = visits.filter(isControl);
+  const channels = [...new Set(visits.map((v) => v.channel))].sort();
+  const pct = (n: number) => `${(100 * n).toFixed(1)}%`;
+  return {
+    ok: share(control) <= CONTROL_MAX_SHARE,
+    line: `likely automated: ${automated.size} of ${visits.length} (${pct(share(visits))}); control group ${pct(share(control))} of ${control.length}; ${channels.map((c) => `${c} ${pct(share(visits.filter((v) => v.channel === c)))}`).join(', ')}`,
+  };
+}
+
 /** One row per day of the range, a real 0 included: inside the measured range, no visits is a measurement. */
-export function toDays(visits: readonly Visit[], r: Range): HistoryDay[] {
+export function toDays(visits: readonly Visit[], r: Range, automated: ReadonlySet<Visit> = new Set()): HistoryDay[] {
   const by = new Map<string, HistoryDay>();
   for (let a = dayMs(r.from); a < dayMs(r.to); a += DAY) by.set(isoDay(a), { date: isoDay(a), visits: 0, pageviews: 0, channels: {} });
   for (const v of visits) {
@@ -131,6 +184,7 @@ export function toDays(visits: readonly Visit[], r: Range): HistoryDay[] {
     d.visits++;
     d.pageviews += v.pageviews;
     d.channels[v.channel] = (d.channels[v.channel] ?? 0) + 1;
+    if (automated.has(v)) (d.automated ??= {})[v.channel] = (d.automated[v.channel] ?? 0) + 1;
   }
   return [...by.values()];
 }
@@ -149,38 +203,4 @@ export function mergeDays(prev: readonly HistoryDay[], fresh: readonly HistoryDa
     by.set(d.date, d);
   }
   return { days: [...by.values()].sort((a, b) => (a.date < b.date ? -1 : 1)), kept };
-}
-
-/** What to read: everything on a rebuild, else the last REFRESH_DAYS closed days plus any gap since the file's last day. */
-export function rangeToRead(prev: TrafficHistoryFile | null, firstDay: string, now: Date, rebuild: boolean): Range {
-  const to = isoDay(startOfDay(now));
-  if (!prev || rebuild || prev.days.length === 0) return { from: firstDay, to };
-  const recent = isoDay(startOfDay(now) - REFRESH_DAYS * DAY);
-  const last = prev.days[prev.days.length - 1].date;
-  const from = last < recent ? last : recent;
-  return { from: from < firstDay ? firstDay : from, to };
-}
-
-// ── Behaviour profile (log only) ─────────────────────────────────────────
-
-const pct = (n: number, total: number) => (total ? `${Math.round((100 * n) / total)}%` : '—');
-
-/** Aggregate behaviour per group, to judge a rule for automated visits against real numbers. No per-visit data. */
-export function profile(visits: readonly Visit[]): string[] {
-  const groups = new Map<string, Visit[]>();
-  const add = (k: string, v: Visit) => groups.set(k, [...(groups.get(k) ?? []), v]);
-  for (const v of visits) {
-    add(`channel ${v.channel}`, v);
-    if (v.channel === 'direct') { add(`direct ${v.country || '??'}`, v); add(`direct ${v.device || '??'}`, v); }
-    if (v.channel === 'search') add(`search ${v.device || '??'}`, v);
-  }
-  const line = ([k, g]: [string, Visit[]]) => {
-    const n = g.length;
-    const c = (f: (v: Visit) => boolean) => pct(g.filter(f).length, n).padStart(5);
-    return `${k.padEnd(20)} ${String(n).padStart(6)} ${c((v) => v.pageviews === 1)} ${c((v) => v.clicks === 0)} ${c((v) => v.scroll === 0)} ${c((v) => v.seconds < 2)} ${c((v) => v.seconds < 10)} ${c((v) => v.seconds >= 30)} ${c((v) => v.pageviews === 1 && v.clicks === 0 && v.scroll === 0)} ${c((v) => v.pageviews === 1 && v.clicks === 0 && v.scroll === 0 && v.seconds < 10)}`;
-  };
-  return [
-    `${'group'.padEnd(20)} visits  1page noclk noscr   <2s  <10s >=30s  inert inert<10s`,
-    ...[...groups].filter(([, g]) => g.length >= 20).sort((a, b) => a[0].split(' ')[0].localeCompare(b[0].split(' ')[0]) || b[1].length - a[1].length).map(line),
-  ];
 }

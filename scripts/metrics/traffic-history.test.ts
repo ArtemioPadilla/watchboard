@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { chunks, mergeDays, parseVisits, rangeToRead, sessionsQuery, toDays, REFRESH_DAYS, type HistoryDay, type TrafficHistoryFile } from './traffic-history-core';
+import { chunks, mergeDays, parseVisits, sessionsQuery, toDays, automatedCheck, likelyAutomated, type HistoryDay, type TrafficHistoryFile, type Visit } from './traffic-history-core';
 import { buildHistory, serialize } from './traffic-history';
 
 const row = (day: string, over: Partial<Record<'ref' | 'src' | 'pv' | 'ua', string | number>> = {}) =>
-  [day, over.ref ?? '', over.src ?? '', '', over.pv ?? 1, 0, 0, 3, 'Desktop', 'MX', 'Chrome', over.ua ?? 'Mozilla/5.0'];
+  [day, over.ref ?? '', over.src ?? '', '', over.pv ?? 1, 0, 0, 'Desktop', 'Chrome', over.ua ?? 'Mozilla/5.0', '147.0.1', 'Linux', '1920', '1080', 'America/New_York'];
 const day = (date: string, visits: number): HistoryDay => ({ date, visits, pageviews: visits, channels: visits ? { direct: visits } : {} });
 const file = (days: HistoryDay[], firstDay = days[0].date): TrafficHistoryFile => ({ version: 1, updatedAt: '', firstDay, days, notes: [] });
 const now = new Date('2026-12-22T05:41:00Z');
@@ -25,13 +25,6 @@ describe('what is read', () => {
 
   it('rejects anything that is not a day', () => {
     expect(() => sessionsQuery({ from: "2026-12-08' OR 1=1", to: '2026-12-22' })).toThrow();
-  });
-
-  it('a normal run re-reads two weeks; after an outage it goes back to the last day it has', () => {
-    expect(rangeToRead(file([day('2026-12-21', 3)], '2026-04-01'), '2026-04-01', now, false)).toEqual({ from: '2026-12-08', to: '2026-12-22' });
-    expect(rangeToRead(file([day('2026-11-20', 3)], '2026-04-01'), '2026-04-01', now, false).from).toBe('2026-11-20');
-    expect(rangeToRead(null, '2026-04-01', now, false).from).toBe('2026-04-01');
-    expect(REFRESH_DAYS).toBe(14);
   });
 });
 
@@ -58,6 +51,34 @@ describe('days', () => {
     const { days, kept } = mergeDays([day('2026-12-04', 43), day('2026-12-05', 10)], [day('2026-12-04', 13), day('2026-12-05', 12)]);
     expect(days.map((d) => d.visits)).toEqual([43, 12]);
     expect(kept).toEqual(['2026-12-04']);
+  });
+});
+
+describe('visits that look automated', () => {
+  const v = (over: Partial<Visit> = {}): Visit => ({ day: '2026-12-10', channel: 'direct', pageviews: 1, clicks: 0, scroll: 0, device: 'Desktop', setup: 'fleet', ...over });
+  const many = (n: number, over: Partial<Visit> = {}) => Array.from({ length: n }, () => v(over));
+
+  it('marks the idle visits of a crowd of identical setups, not the ones that did something', () => {
+    const all = [...many(9), v({ clicks: 2 })];
+    expect(likelyAutomated(all).size).toBe(9);
+  });
+  it('leaves alone a small group, and a popular setup most people use normally', () => {
+    expect(likelyAutomated(many(9)).size).toBe(0);
+    expect(likelyAutomated([...many(20, { setup: 'phone' }), ...many(30, { setup: 'phone', scroll: 0.4 })]).size).toBe(0);
+  });
+  it('the self-check fails when the rule reaches the channels people come from', () => {
+    const people = many(40, { channel: 'social', setup: 'p', clicks: 1 });
+    const crawl = many(20);
+    const good = [...people, ...crawl];
+    expect(automatedCheck(good, likelyAutomated(good))).toMatchObject({ ok: true, line: expect.stringContaining('control group 0.0% of 40') });
+    const bad = many(20, { channel: 'social' });
+    expect(automatedCheck(bad, likelyAutomated(bad)).ok).toBe(false);
+  });
+  it('a day keeps its total and says how many of each channel were automated', () => {
+    const all = [...many(10), v({ clicks: 1, setup: 'x' })];
+    expect(toDays(all, { from: '2026-12-10', to: '2026-12-11' }, likelyAutomated(all))).toEqual([
+      { date: '2026-12-10', visits: 11, pageviews: 11, channels: { direct: 11 }, automated: { direct: 10 } },
+    ]);
   });
 });
 

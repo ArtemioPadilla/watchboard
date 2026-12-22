@@ -129,6 +129,8 @@ export interface AudienceFile {
   /** Per source: "ok" or why it is null today. */
   sources: Record<string, string>;
   notMeasured: string[];
+  /** Cumulative GitHub stars by the day each was given, from today's stargazers (someone who left is not in it). */
+  starHistory?: { date: string; total: number }[];
   series: AudienceRow[];
 }
 
@@ -147,6 +149,14 @@ export function upsertRow(series: readonly AudienceRow[], row: AudienceRow): Aud
   return [...series.filter((r) => r.date !== row.date), merged]
     .sort((a, b) => (a.date < b.date ? -1 : 1))
     .slice(-MAX_AUDIENCE_ROWS);
+}
+
+/** Star dates → running total per day that gained one. */
+export function starTotals(starredAt: readonly string[]): { date: string; total: number }[] {
+  const byDay = new Map<string, number>();
+  for (const d of starredAt.map((x) => x.slice(0, 10)).sort()) byDay.set(d, (byDay.get(d) ?? 0) + 1);
+  let total = 0;
+  return [...byDay].map(([date, n]) => ({ date, total: (total += n) }));
 }
 
 /** Days of PostHog history re-read each run: whole days only, so any of them can be re-read safely. */
@@ -348,11 +358,24 @@ async function audienceCmd() {
       `https://api.github.com/repos/${repo()}`, token ? ghHeaders(token) : { Accept: 'application/vnd.github+json' });
     row.githubStars = r.stargazers_count; row.githubForks = r.forks_count; row.githubWatchers = r.subscribers_count ?? null;
   });
+  let starHistory: AudienceFile['starHistory'];
+  await attempt('githubStarHistory', async () => {
+    const token = process.env.GITHUB_TOKEN;
+    const dates: string[] = [];
+    for (let page = 1; page <= 20; page++) {
+      const batch = await getJson<{ starred_at?: string }[]>(`https://api.github.com/repos/${repo()}/stargazers?per_page=100&page=${page}`,
+        { ...(token ? ghHeaders(token) : {}), Accept: 'application/vnd.github.star+json' });
+      dates.push(...batch.map((b) => b.starred_at).filter((x): x is string => typeof x === 'string'));
+      if (batch.length < 100) break;
+    }
+    starHistory = starTotals(dates);
+  });
   const tally = readJson<{ totalVotes?: number } | null>(join(ROOT, 'public', '_tracker-votes', 'tally.json'), null);
   row.trackerVotes = typeof tally?.totalVotes === 'number' ? tally.totalVotes : null;
   sources.votes = row.trackerVotes == null ? 'public/_tracker-votes/tally.json missing' : 'ok';
 
   const prev = readJson<AudienceFile | null>(AUDIENCE_PATH, null);
+  starHistory ??= prev?.starHistory;
   let series = upsertRow(prev?.series ?? [], row);
 
   const traffic = readJson<TrafficFile | null>(TRAFFIC_PATH, null);
@@ -371,7 +394,7 @@ async function audienceCmd() {
     series = applyClosedDays(series, 'pageviews', new Map(rows.map((r) => [String(r[0]), Number(r[2])])), today);
   });
 
-  const file: AudienceFile = { version: 1, updatedAt: now.toISOString(), totals: computeTotals(series, now), sources, notMeasured: NOT_MEASURED, series };
+  const file: AudienceFile = { version: 1, updatedAt: now.toISOString(), totals: computeTotals(series, now), sources, notMeasured: NOT_MEASURED, starHistory, series };
   writeJson(AUDIENCE_PATH, file);
   console.log(`[audience] audience.json: ${series.length} day(s); today ${JSON.stringify(series.find((r) => r.date === today))}`);
   for (const [k, v] of Object.entries(sources)) if (v !== 'ok') console.log(`::warning::audience ${k}: ${v}`);
@@ -393,10 +416,10 @@ async function utmCmd() {
   }));
   const clicks = attributeClicks(history, utm);
   let changed = 0;
-  // PostHog only has 90 days here: older entries keep what they had.
+  // The query covers 90 days: entries as old as its first, partial day keep what they had.
   const cutoff = new Date(Date.now() - 90 * 86_400_000).toISOString().slice(0, 10);
   const next = history.map((h, i) => {
-    if (h.date < cutoff || h.utmClicks === clicks[i]) return h;
+    if (h.date <= cutoff || h.utmClicks === clicks[i]) return h;
     changed++;
     return { ...h, utmClicks: clicks[i] };
   });

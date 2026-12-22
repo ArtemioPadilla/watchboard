@@ -7,7 +7,7 @@ import { loadVideoRecords, newBriefDays } from './social-engagement';
 import {
   classifyFeed, classifyPost, aggregateBluesky, aggregateTelegram, applyUtm, utmTarget, weeklyHighlights,
   mergeWithPrevious, buildWeeklySummary, excerpt, alertSentAt, weeksBetween, windowStartOf, mondayOf,
-  fetchAuthorFeed, collect, rkeyOf, notRecorded, telegramMembersSource,
+  fetchAuthorFeed, collect, rkeyOf, notRecorded, telegramMembersSource, weekTotals, mergeHistory,
   type ClassifyContext, type FeedItem, type FeedPost, type ClassifiedPost,
 } from './social-engagement';
 
@@ -305,5 +305,28 @@ describe('video records', () => {
     writeFileSync(log, JSON.stringify([{ date: '2026-12-16', cut: 'daily' }, { date: '2026-12-17', format: 'brief' }, { date: '2026-12-18', format: 'deepdive' }]));
     expect(loadVideoRecords(dir, newBriefDays(log)).bluesky.map((b) => b.kind).sort()).toEqual(['video_brief', 'video_daily', 'video_deepdive', 'video_progress']);
     expect(newBriefDays(join(dir, 'none.json')).size).toBe(0);
+  });
+});
+
+describe('weekly history (charts on /metrics/)', () => {
+  const now = new Date('2026-12-22T06:00:00Z');
+  const base = { likes: 0, reposts: 0, replies: 0, quotes: 0, interactionsPerPost: 0, langs: {} };
+  const rows = [
+    { ...base, channel: 'bluesky' as const, kind: 'digest', week: '2026-W50', posts: 5, interactions: 2, utmClicks: 1 },
+    { ...base, channel: 'bluesky' as const, kind: 'alert', week: '2026-W50', posts: 3, interactions: 1, utmClicks: 0 },
+    { ...base, channel: 'telegram' as const, kind: 'alert', week: '2026-W51', posts: 9, interactions: null, utmClicks: 4 },
+  ];
+  const known = { blueskyFrom: '2026-W50', telegramFrom: '2026-W51', clicksFrom: '2026-W51' };
+
+  it('sums kinds; an unmeasured week is null, a quiet measured one is 0', () => {
+    expect(weekTotals(rows, ['2026-W49', '2026-W50', '2026-W51'], known, now)).toEqual([
+      { week: '2026-W50', start: '2026-12-07', bluesky: { posts: 8, interactions: 3, clicks: null }, telegram: null },
+      { week: '2026-W51', start: '2026-12-14', bluesky: { posts: 0, interactions: 0, clicks: 0 }, telegram: { posts: 9, clicks: 4 } },
+    ]);
+  });
+
+  it('keeps archived weeks and archived clicks when PostHog could not be read today', () => {
+    const w = (week: string, posts: number, clicks: number | null) => ({ week, start: '2026-12-07', bluesky: { posts, interactions: 0, clicks }, telegram: null });
+    expect(mergeHistory([w('2026-W14', 38, null), w('2026-W51', 90, 5)], [w('2026-W51', 100, null)])).toEqual([w('2026-W14', 38, null), w('2026-W51', 100, 5)]);
   });
 });
