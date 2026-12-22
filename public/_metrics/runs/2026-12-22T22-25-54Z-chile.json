@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-22T22:25:54Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "chile"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://reliefweb.int/report/chile/chile-environmental-emergency-los-bronces-mine-chile",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
