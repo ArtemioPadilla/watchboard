@@ -207,7 +207,7 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
           justifyContent: 'center',
           color: 'rgba(255,255,255,0.7)',
           cursor: 'pointer',
-          fontSize: '0.6rem',
+          fontSize: '0.75rem',
         }}
       />
       <button

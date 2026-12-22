@@ -61,11 +61,11 @@ export default function MissionTelemetry({ telemetryRef, vectorsRef, vectorToggl
 
   return (
     <div style={panelStyle}>
-      <div style={{ fontSize: 11, color: '#60a5fa', textTransform: 'uppercase' }}>Altitude</div>
+      <div style={{ fontSize: 12, color: '#60a5fa', textTransform: 'uppercase' }}>Altitude</div>
       <div ref={altRef} style={{ fontSize: 16, color: '#fff', marginBottom: 4 }}>0 km</div>
-      <div style={{ fontSize: 11, color: '#00ffaa', textTransform: 'uppercase' }}>Velocity</div>
+      <div style={{ fontSize: 12, color: '#00ffaa', textTransform: 'uppercase' }}>Velocity</div>
       <div ref={velRef} style={{ fontSize: 16, color: '#fff', marginBottom: 4 }}>0 m/s</div>
-      <div style={{ fontSize: 11, color: '#a78bfa', textTransform: 'uppercase' }}>Distance to Moon</div>
+      <div style={{ fontSize: 12, color: '#a78bfa', textTransform: 'uppercase' }}>Distance to Moon</div>
       <div ref={moonDistRef} style={{ fontSize: 16, color: '#fff' }}>0 km</div>
 
       {anyVectors && (
@@ -73,19 +73,19 @@ export default function MissionTelemetry({ telemetryRef, vectorsRef, vectorToggl
           <div style={{ borderTop: '1px solid #333', margin: '6px 0' }} />
           {vectorToggles.gravityEarth && (
             <>
-              <div style={{ fontSize: 11, color: '#ff9500', textTransform: 'uppercase' }}>Earth Gravity</div>
+              <div style={{ fontSize: 12, color: '#ff9500', textTransform: 'uppercase' }}>Earth Gravity</div>
               <div ref={gEarthRef} style={{ fontSize: 14, color: '#fff', marginBottom: 2 }}>0 m/s²</div>
             </>
           )}
           {vectorToggles.gravityMoon && (
             <>
-              <div style={{ fontSize: 11, color: '#bf7fff', textTransform: 'uppercase' }}>Moon Gravity</div>
+              <div style={{ fontSize: 12, color: '#bf7fff', textTransform: 'uppercase' }}>Moon Gravity</div>
               <div ref={gMoonRef} style={{ fontSize: 14, color: '#fff', marginBottom: 2 }}>0 m/s²</div>
             </>
           )}
           {vectorToggles.thrust && (
             <>
-              <div style={{ fontSize: 11, color: '#ff3333', textTransform: 'uppercase' }}>Thrust</div>
+              <div style={{ fontSize: 12, color: '#ff3333', textTransform: 'uppercase' }}>Thrust</div>
               <div ref={thrustRef} style={{ fontSize: 14, color: '#fff' }}>0 m/s²</div>
             </>
           )}

@@ -77,7 +77,7 @@ const styles = {
     border: '1px solid rgba(88, 166, 255, 0.45)',
     borderRadius: 999,
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.72rem',
+    fontSize: '0.75rem',
   },
   link: {
     color: '#58a6ff',

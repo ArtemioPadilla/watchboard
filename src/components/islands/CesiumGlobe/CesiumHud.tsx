@@ -243,7 +243,6 @@ export default function CesiumHud({ viewer, visible, visualMode, simTimeRef, cur
         <div className="hud-top-right">
           {sources.length > 0 && <SourceStatusSummary items={sources} className="hud-sources" />}
           <div className="hud-rec">
-            <span className="hud-rec-dot" />
             {hudData.recTime}
           </div>
         </div>

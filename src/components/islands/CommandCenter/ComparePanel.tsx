@@ -191,7 +191,7 @@ const S: Record<string, CSSProperties> = {
 
   title: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.62rem',
+    fontSize: '0.75rem',
     fontWeight: 700,
     letterSpacing: '0.12em',
     color: 'var(--accent-blue, #58a6ff)',
@@ -199,7 +199,7 @@ const S: Record<string, CSSProperties> = {
 
   closeBtn: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.55rem',
+    fontSize: '0.75rem',
     fontWeight: 600,
     letterSpacing: '0.08em',
     color: 'var(--text-muted, #484f58)',
@@ -250,7 +250,7 @@ const S: Record<string, CSSProperties> = {
 
   removeBtn: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.52rem',
+    fontSize: '0.75rem',
     color: 'var(--text-muted, #484f58)',
     background: 'transparent',
     border: 'none',
@@ -262,7 +262,7 @@ const S: Record<string, CSSProperties> = {
 
   dashLink: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.45rem',
+    fontSize: '0.75rem',
     color: 'var(--accent-blue, #58a6ff)',
     textDecoration: 'none',
     letterSpacing: '0.06em',
@@ -271,7 +271,7 @@ const S: Record<string, CSSProperties> = {
 
   labelCell: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.56rem',
+    fontSize: '0.75rem',
     fontWeight: 600,
     color: 'var(--text-muted, #484f58)',
     textTransform: 'uppercase',
@@ -285,7 +285,7 @@ const S: Record<string, CSSProperties> = {
 
   valueCell: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.68rem',
+    fontSize: '0.75rem',
     fontWeight: 600,
     color: 'var(--text-primary, #e6edf3)',
     textAlign: 'center',

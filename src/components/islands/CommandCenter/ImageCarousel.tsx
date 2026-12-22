@@ -202,7 +202,7 @@ const styles = {
   } as React.CSSProperties,
   fallbackSource: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.5rem',
+    fontSize: '0.75rem',
     color: 'var(--text-muted, #484f58)',
     textAlign: 'center' as const,
   } as React.CSSProperties,
@@ -211,7 +211,7 @@ const styles = {
   } as React.CSSProperties,
   attribution: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.4rem',
+    fontSize: '0.75rem',
     color: 'var(--text-muted, #484f58)',
     textAlign: 'center' as const,
   } as React.CSSProperties,

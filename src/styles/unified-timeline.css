@@ -45,7 +45,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 4px;
   color: #e8e9ed;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   padding: 3px 8px;
   cursor: pointer;
   transition: background 0.2s;
@@ -79,7 +79,7 @@
 
 .utl-speed-badge {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: #e74c3c;
   font-weight: 700;
 }
@@ -108,7 +108,7 @@
   border-radius: 3px;
   color: rgba(232, 233, 237, 0.4);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   padding: 4px 8px;
   cursor: pointer;
   transition: all 0.2s;
@@ -135,7 +135,7 @@
   border-radius: 4px;
   color: rgba(232, 233, 237, 0.7); /* 0.4 failed contrast (A11Y-05) */
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 700;
   padding: 3px 8px;
   margin-left: 4px;
@@ -158,19 +158,13 @@
 
 .utl-live.active .utl-live-dot {
   background: #e74c3c;
-  animation: livePulse 1.5s ease-in-out infinite;
-}
-
-@keyframes livePulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 4px #e74c3c; }
-  50% { opacity: 0.5; box-shadow: 0 0 8px #e74c3c; }
 }
 
 /* ── Current date + event badge ── */
 .utl-current-date {
   margin-left: auto;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: #e8e9ed;
   display: flex;
   align-items: center;
@@ -182,7 +176,7 @@
   color: #ff7b6b; /* #e74c3c on its own tint is 3.5:1 (A11Y-05) */
   border-radius: 8px;
   padding: 1px 5px;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -195,7 +189,7 @@
 
 .utl-date-edge {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: rgba(232, 233, 237, 0.3);
   white-space: nowrap;
 }
@@ -229,7 +223,7 @@
   border-radius: 3px;
   color: var(--text-secondary, #b0b4c0);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 700;
   padding: 2px 8px;
   cursor: pointer;
@@ -252,7 +246,7 @@
   border-radius: 3px;
   color: #5dade2;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 700;
   padding: 2px 8px;
   cursor: pointer;
@@ -271,7 +265,7 @@
   border-radius: 3px;
   color: rgba(232, 233, 237, 0.75);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 700;
   padding: 2px 8px;
   cursor: pointer;
@@ -398,8 +392,6 @@
   color: #8b8fa2;
 }
 
-
-
 .utl-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -468,7 +460,7 @@
   gap: 4px 8px;
   margin-top: 4px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: var(--accent-amber, #f39c12);
 }
 
@@ -497,7 +489,7 @@
   gap: 6px;
   margin-top: 4px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: rgba(232, 233, 237, 0.4);
 }
 
@@ -515,27 +507,19 @@
 
 .utl-clock {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: rgba(232, 233, 237, 0.7);
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
 .utl-clock-label {
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: rgba(232, 233, 237, 0.7); /* 0.35 measured 3.5:1 (A11Y-05) */
   margin-right: 2px;
   font-weight: 600;
   letter-spacing: 0.05em;
 }
-
-
-
-
-
-
-
-
 
 /* ── Intra-day timeline ── */
 .utl-intraday {
@@ -549,7 +533,7 @@
 
 .utl-intraday-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: rgba(232, 233, 237, 0.35);
   white-space: nowrap;
   min-width: 42px;
@@ -567,7 +551,7 @@
   top: 0;
   transform: translateX(-50%);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: rgba(232, 233, 237, 0.2);
   pointer-events: none;
 }
@@ -632,7 +616,7 @@
   align-items: center;
   gap: 4px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -646,9 +630,6 @@
   border-radius: 50%;
   flex: none;
 }
-
-
-
 
 /* ══════════════════════════════════════════════
    Mobile Responsive

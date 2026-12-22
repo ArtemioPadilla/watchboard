@@ -680,10 +680,10 @@ function CommandCenterInner({
           )}
           {isMobile ? (
             <>
-              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.5rem', color: 'var(--accent-green)' }}>
+              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.75rem', color: 'var(--accent-green)' }}>
                 ● {liveCount} {t('cc.live', locale)}
               </span>
-              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.5rem', color: 'var(--text-muted, #8b949e)' }}>
+              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.75rem', color: 'var(--text-muted, #8b949e)' }}>
                 {historicalCount} {t('cc.hist', locale)}
               </span>
             </>
@@ -708,29 +708,7 @@ function CommandCenterInner({
           <div style={styles.globeLoading}>
             <style>{`
               @keyframes globeScan { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-              @keyframes globePulseRing { 0%,100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.08); } }
-              @keyframes skeletonPulse { 0%,100% { opacity: 0.15; } 50% { opacity: 0.35; } }
-              @keyframes starTwinkle { 0%,100% { opacity: 0.2; } 50% { opacity: 0.8; } }
             `}</style>
-            {/* Starfield dots */}
-            {[...Array(40)].map((_, i) => (
-              <div key={i} style={{
-                position: 'absolute',
-                width: i % 3 === 0 ? 2 : 1,
-                height: i % 3 === 0 ? 2 : 1,
-                borderRadius: '50%',
-                background: '#fff',
-                top: `${(i * 17 + 7) % 100}%`,
-                left: `${(i * 31 + 13) % 100}%`,
-                animation: `starTwinkle ${2 + (i % 3)}s ease-in-out ${(i * 0.3) % 2}s infinite`,
-              }} />
-            ))}
-            {/* Title */}
-            <div style={{
-              position: 'absolute', top: '12%',
-              fontFamily: "'JetBrains Mono', monospace", fontSize: '0.75rem',
-              fontWeight: 700, letterSpacing: '0.25em', color: '#e74c3c',
-            }}>WATCHBOARD</div>
             {/* Globe */}
             <div style={styles.globePlaceholder}>
               {/* Scanning line */}
@@ -739,26 +717,9 @@ function CommandCenterInner({
                 background: 'conic-gradient(from 0deg, transparent 0%, transparent 70%, rgba(52,152,219,0.4) 85%, transparent 100%)',
                 animation: 'globeScan 3s linear infinite',
               }} />
-              {/* Pulse ring */}
-              <div style={{
-                position: 'absolute', inset: -16, borderRadius: '50%',
-                border: '1px solid rgba(52,152,219,0.3)',
-                animation: 'globePulseRing 2.5s ease-in-out infinite',
-              }} />
             </div>
             {/* Status text */}
             <div style={styles.globeLoadingText}>{t('cc.initGlobe', locale)}</div>
-            {/* Skeleton KPI cards */}
-            <div style={{ display: 'flex', gap: 10, marginTop: 20 }}>
-              {[72, 56, 64].map((w, i) => (
-                <div key={i} style={{
-                  width: w, height: 28, borderRadius: 6,
-                  background: 'rgba(255,255,255,0.06)',
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  animation: `skeletonPulse 1.8s ease-in-out ${i * 0.3}s infinite`,
-                }} />
-              ))}
-            </div>
           </div>
         }>
           <GlobePanel
@@ -991,15 +952,15 @@ function CommandCenterInner({
         <div style={{
           ...styles.ticker,
           ...(isMobile ? { position: 'relative' as const, bottom: 'auto', flexShrink: 0 } : {})
-        }} role="marquee" aria-label={t('cc.tickerLabel', locale)}>
+        }} role="group" aria-label={t('cc.tickerLabel', locale)}>
           <div style={styles.tickerLabel}>
             {breakingTrackers.some(bt => bt.isBreaking) ? t('cc.breaking', locale) : t('cc.latest', locale)}
           </div>
           <div style={styles.tickerTrack}>
             <div style={styles.tickerContent}>
-              {[...breakingTrackers, ...breakingTrackers].map((bt, i) => (
+              {breakingTrackers.map((bt) => (
                 <a
-                  key={`${bt.slug}-${i}`}
+                  key={bt.slug}
                   href={trackerHref(basePath, bt.slug, locale)}
                   style={styles.tickerItem}
                   title={tf('cc.goTo', locale, { name: bt.shortName })}
@@ -1161,7 +1122,7 @@ const styles = {
   globeLoadingText: {
     marginTop: 16,
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.5rem',
+    fontSize: '0.75rem',
     // Full-opacity muted grey (~6:1 on the dark background). At 60 % it failed
     // WCAG AA contrast and made the axe gate flaky whenever it scanned before
     // the globe finished loading.
@@ -1271,7 +1232,7 @@ const styles = {
 
   overlayNavLogo: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.7rem',
+    fontSize: '0.75rem',
     fontWeight: 700,
     letterSpacing: '0.2em',
     color: '#e6edf3',
@@ -1288,7 +1249,7 @@ const styles = {
 
   overlayNavBadge: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.55rem',
+    fontSize: '0.75rem',
     color: 'var(--text-secondary, #8b949e)',
     background: 'rgba(88,166,255,0.12)',
     border: '1px solid rgba(88,166,255,0.25)',
@@ -1320,7 +1281,7 @@ const styles = {
 
   tickerLabel: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.55rem',
+    fontSize: '0.75rem',
     fontWeight: 700,
     letterSpacing: '0.1em',
     color: '#f85149',
@@ -1335,7 +1296,9 @@ const styles = {
 
   tickerTrack: {
     flex: 1,
-    overflow: 'hidden',
+    minWidth: 0,
+    overflowX: 'auto' as const,
+    scrollbarWidth: 'none' as const,
     position: 'relative' as const,
   } as React.CSSProperties,
 
@@ -1343,7 +1306,6 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     whiteSpace: 'nowrap' as const,
-    animation: 'tickerScroll 60s linear infinite',
     width: 'max-content',
   } as React.CSSProperties,
 
@@ -1351,7 +1313,7 @@ const styles = {
     display: 'inline-flex',
     alignItems: 'center',
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.6rem',
+    fontSize: '0.75rem',
     color: 'var(--text-secondary, #8b949e)',
     textDecoration: 'none',
     padding: '0 0.75rem',
@@ -1397,7 +1359,7 @@ const styles = {
 
   helpTitle: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.65rem',
+    fontSize: '0.75rem',
     fontWeight: 700,
     letterSpacing: '0.12em',
     color: 'var(--accent-blue, #58a6ff)',
@@ -1422,7 +1384,7 @@ const styles = {
 
   helpKey: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.65rem',
+    fontSize: '0.75rem',
     fontWeight: 600,
     background: 'var(--bg-secondary, #0d1117)',
     border: '1px solid var(--border, #30363d)',
@@ -1435,7 +1397,7 @@ const styles = {
 
   helpKeyInline: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.6rem',
+    fontSize: '0.75rem',
     background: 'var(--bg-secondary, #0d1117)',
     border: '1px solid var(--border, #30363d)',
     borderRadius: 3,
@@ -1454,7 +1416,7 @@ const styles = {
     paddingTop: '0.75rem',
     borderTop: '1px solid var(--border, #30363d)',
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.55rem',
+    fontSize: '0.75rem',
     color: 'var(--text-muted, #484f58)',
     textAlign: 'center' as const,
   } as React.CSSProperties,
@@ -1471,12 +1433,12 @@ const styles = {
   } as React.CSSProperties,
   replayLabel: {
     fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.7rem',
+    fontSize: '0.75rem',
     color: 'var(--text-secondary, #8b949e)',
   } as React.CSSProperties,
   replayMeta: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.5rem',
+    fontSize: '0.75rem',
     color: 'var(--text-muted, #484f58)',
     marginTop: 2,
   } as React.CSSProperties,
@@ -1484,7 +1446,7 @@ const styles = {
     background: '#1f6feb',
     color: '#fff',
     fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.7rem',
+    fontSize: '0.75rem',
     fontWeight: 600,
     padding: '4px 10px',
     borderRadius: 4,

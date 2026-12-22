@@ -18,7 +18,7 @@ import { INTERNET_BLACKOUTS } from '../../../lib/snapshots';
 const SEVERITY_STYLES: Record<string, { color: string; fillAlpha: number; outlineAlpha: number; fontSize: string }> = {
   total: { color: '#ff2244', fillAlpha: 0.15, outlineAlpha: 0.6, fontSize: '14px' },
   major: { color: '#ff6644', fillAlpha: 0.10, outlineAlpha: 0.5, fontSize: '12px' },
-  partial: { color: '#ff9944', fillAlpha: 0.07, outlineAlpha: 0.4, fontSize: '11px' },
+  partial: { color: '#ff9944', fillAlpha: 0.07, outlineAlpha: 0.4, fontSize: '12px' },
 };
 
 /** Internet blackout overlays synced to timeline */

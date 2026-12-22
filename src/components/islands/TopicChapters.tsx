@@ -136,7 +136,7 @@ export default function TopicChapters({ trackerSlug, basePath, chapters, dataUrl
 
   // One chapter is the list alone: its map would be the topic's own, above.
   const mapped = total > 1 && !!drawn && (drawn.points.length > 0 || drawn.lines.length > 0);
-  const features = useMemo(() => ({ ...profileFeatures(mapProfile), pulses: false }), [mapProfile]);
+  const features = useMemo(() => profileFeatures(mapProfile), [mapProfile]);
 
   return (
     <div ref={root} className="chap" data-testid="topic-chapters">

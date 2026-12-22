@@ -80,7 +80,7 @@ html[data-motion='still'] .sel-card { animation: none; }
   align-items: center;
   gap: 6px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-secondary, #9498a8);
@@ -135,11 +135,11 @@ html[data-motion='still'] .sel-card { animation: none; }
   align-items: center;
   gap: 6px 10px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   color: var(--text-muted, #8b8fa2);
   margin-bottom: 0.6rem;
 }
-.sel-card-meta .source-chip { font-size: 0.6rem; }
+.sel-card-meta .source-chip { font-size: 0.75rem; }
 
 .sel-card-facts {
   display: grid;
@@ -150,7 +150,7 @@ html[data-motion='still'] .sel-card { animation: none; }
 }
 .sel-card-facts dt {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-muted, #8b8fa2);
@@ -184,7 +184,7 @@ html[data-motion='still'] .sel-card { animation: none; }
 .sel-card-list button:hover,
 .sel-card-list button:focus-visible { background: var(--bg-card-hover, #1e2130); border-color: var(--border, #2a2d3a); }
 .sel-card-list-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sel-card-list-date { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--text-muted, #8b8fa2); }
+.sel-card-list-date { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted, #8b8fa2); }
 
 .sel-card-actions {
   display: flex;
@@ -199,7 +199,7 @@ html[data-motion='still'] .sel-card { animation: none; }
   background: var(--bg-card, #181b23);
   color: var(--text-primary, #e8e9ed);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   letter-spacing: 0.03em;
   cursor: pointer;
 }
@@ -223,7 +223,7 @@ html[data-motion='still'] .sel-card { animation: none; }
 .sel-card-also-h {
   margin: 0 0 0.3rem;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -247,7 +247,7 @@ html[data-motion='still'] .sel-card { animation: none; }
 .sel-card-also-tracker { font-weight: 600; color: var(--text-primary, #e8e9ed); }
 .sel-card-also-date {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: var(--text-muted, #8b8fa2);
   align-self: center;
 }
@@ -258,7 +258,7 @@ a.sel-card-also-title:focus-visible { text-decoration: underline; }
 .sel-card-also-more {
   display: inline-block;
   margin-top: 0.35rem;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--accent-blue, #3498db);
 }
 

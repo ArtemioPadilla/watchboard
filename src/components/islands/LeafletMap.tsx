@@ -817,7 +817,6 @@ export default function LeafletMap({
             fillOpacity: 0.6,
             weight: 1.5,
           }}
-          className={quake.mag >= 4.5 ? 'earthquake-marker' : undefined}
         >
           <Tooltip className="dark-tooltip" sticky>
             <span>{quake.label}<br />{t('map.depth', locale)}: {quake.depth.toFixed(1)} km</span>
@@ -861,7 +860,6 @@ export default function LeafletMap({
             opacity: 0.3,
             dashArray: '4,4',
           }}
-          className={features.pulses ? 'front-zone-pulse' : undefined}
         />
       ))}
 
@@ -937,7 +935,6 @@ export default function LeafletMap({
               opacity: fade(pt, !!selectedPointIds?.has(pt.id)),
               weight: 2,
             }}
-            className={features.pulses ? 'marker-pulse' : undefined}
             eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label) }}
           >
             <Tooltip
@@ -1082,7 +1079,6 @@ export default function LeafletMap({
             fillOpacity: 0.8,
             weight: f.isMilitary ? 2 : 1,
           }}
-          className={f.isMilitary ? 'flight-marker-military' : undefined}
         >
           <Tooltip className="dark-tooltip flight-tooltip" sticky>
             <span>

@@ -49,7 +49,7 @@ export function isTrafficFile(v: unknown): v is TrafficFile {
 
 /* ── Component ── */
 
-const caption: CSSProperties = { textAlign: 'left', fontSize: '0.72rem', color: 'var(--text-muted)', paddingBottom: '0.4rem' };
+const caption: CSSProperties = { textAlign: 'left', fontSize: '0.75rem', color: 'var(--text-muted)', paddingBottom: '0.4rem' };
 const rowHead: CSSProperties = { ...cell, fontWeight: 400 };
 const subhead: CSSProperties = { fontSize: '0.85rem', color: 'var(--text-primary)', margin: '1.25rem 0 0.5rem' };
 
@@ -133,9 +133,9 @@ function WindowView({ w, file, win }: { w: WindowStats; file: TrafficFile; win: 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '1px', background: 'var(--border)', marginBottom: '1rem' }}>
         {tiles.map(([label, value, sub]) => (
           <div key={label} style={{ background: 'var(--bg-card)', padding: '0.75rem' }}>
-            <div style={{ fontFamily: FONT_MONO, fontSize: '0.6rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>{label}</div>
+            <div style={{ fontFamily: FONT_MONO, fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>{label}</div>
             <div style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-primary)' }}>{value}</div>
-            {sub && <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{sub}</div>}
+            {sub && <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{sub}</div>}
           </div>
         ))}
       </div>
@@ -251,7 +251,7 @@ export function TrafficPanel({ data, now = new Date() }: { data: TrafficFile | n
         </details>
       )}
 
-      <details style={{ marginTop: '0.75rem', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+      <details style={{ marginTop: '0.75rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
         <summary style={{ cursor: 'pointer', minHeight: '24px' }}>How this is measured</summary>
         <p>{data.timezoneNote}</p>
         {data.entryMode && <p>Entry read from {data.entryMode === 'session' ? "PostHog's session entry fields (session.$entry_*)" : "the session's first $pageview in the window"}. Properties: {data.propertiesUsed.join(', ')}.</p>}

@@ -20,7 +20,7 @@
   flex-shrink: 0;
   padding: 0 12px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.5rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.15em;
   color: var(--accent-red);
@@ -55,7 +55,7 @@
   gap: 6px;
   padding: 0 20px;
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   cursor: pointer;
   transition: color 0.2s;
@@ -76,7 +76,7 @@
 .broadcast-ticker-separator {
   color: var(--border-light);
   margin: 0 4px;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
 }
 
 /* Breaking ticker items */
@@ -95,7 +95,7 @@
   padding: 1px 5px;
   margin-right: 6px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.45rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: #fff;
@@ -165,7 +165,7 @@
 
 .broadcast-lt-category {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.45rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.15em;
   color: var(--text-muted);
@@ -205,7 +205,7 @@
 
 .broadcast-lt-kpi-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: var(--text-secondary);
   text-transform: uppercase;
@@ -251,7 +251,7 @@
   border-radius: 4px;
   color: var(--text-secondary);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -286,17 +286,15 @@
   height: 8px;
   background: var(--accent-red);
   border-radius: 50%;
-  animation: live-pulse 2s ease-in-out infinite;
 }
 
 .broadcast-live-badge.paused .broadcast-live-dot {
-  animation: none;
   background: var(--text-muted);
 }
 
 .broadcast-live-text {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--accent-red);
@@ -304,11 +302,6 @@
 
 .broadcast-live-badge.paused .broadcast-live-text {
   color: var(--text-muted);
-}
-
-@keyframes live-pulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4); }
-  50% { opacity: 0.6; box-shadow: 0 0 0 6px rgba(231, 76, 60, 0); }
 }
 
 /* ── Dim Overlay (user-paused state) ── */
@@ -336,7 +329,7 @@
   z-index: 25;
   min-height: 28px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
   color: var(--text-primary, #e8e9ed);
   background: rgba(10, 11, 14, 0.9);
@@ -383,7 +376,7 @@
 
 .broadcast-lt-digest {
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   line-height: 1.5;
   margin-bottom: 12px;
@@ -447,7 +440,7 @@
 
 .broadcast-lt-kpi-item .broadcast-lt-kpi-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.48rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -467,7 +460,7 @@
   align-items: center;
   gap: 6px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: #fff;
   text-decoration: none;
@@ -507,7 +500,6 @@
   }
 }
 
-
 /* LIVE belongs to a live tracker, not to the tour (audit F1). */
 .broadcast-lt-live {
   display: inline-block;
@@ -515,7 +507,7 @@
   padding: 1px 5px;
   vertical-align: middle;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: #ff6b6b;

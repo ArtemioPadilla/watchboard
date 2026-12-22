@@ -91,29 +91,6 @@ const lead = loadHomeLead(locale, basePath);
     to { transform: rotate(360deg); }
   }
 
-  @keyframes tickerScroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  /* Show follow star on tracker row hover */
-  .cc-tracker-row:hover .cc-follow-toggle {
-    opacity: 0.6 !important;
-  }
-  .cc-tracker-row .cc-follow-toggle:hover {
-    opacity: 1 !important;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  @keyframes scaleIn {
-    from { opacity: 0; transform: scale(0.95); }
-    to { opacity: 1; transform: scale(1); }
-  }
-
   /* Desktop: offset sidebar content below the fixed overlay navbar. The actual
      nav height is published to --cc-nav-h by CommandCenter via ResizeObserver,
      so this stays correct if the nav grows or shrinks. Fallback matches the
@@ -182,7 +159,7 @@ const lead = loadHomeLead(locale, basePath);
       max-height: 35vh !important;
     }
     .cc-sidebar .cc-search-input {
-      font-size: 0.7rem !important;
+      font-size: 0.75rem !important;
       padding: 5px 8px 5px 28px !important;
     }
   }

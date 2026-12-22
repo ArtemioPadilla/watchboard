@@ -33,7 +33,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 21 | 3.2 · Páginas de evento en español | 3.1 | ☑ |
 | 22 | 5.1 · Siglas y quién es quién | 3.1 | ☑ |
 | 23 | 5.2 · Hilos: una historia contada una vez | 2.3, T3 | ☑ |
-| 24 | 6.1 · Texto legible y movimiento con sentido | 2.1, 3.1 | ☐ |
+| 24 | 6.1 · Texto legible y movimiento con sentido | 2.1, 3.1 | ☑ |
 | 25 | 6.2 · Velocidad | 2.1, 1.5 | ☐ |
 | 26 | 6.3 · Español completo | 2.4 | ☐ |
 | 27 | 6.4 · Retirar lo que sobra | 1.5, 2.1 | ☑ |
@@ -181,6 +181,8 @@ Es la entrada de 59 % de las sesiones de la última semana, y 84 % de esas se va
 ### Fase 6 · Forma
 
 **6.1 · Texto y movimiento.** Lectura a 16 px y nada por debajo de 12 (hoy 98 % del texto de portada está por debajo). De 35 animaciones sin fin quedan solo las que indican un cambio real. Una prueba e2e mide ambos.
+
+*Cómo quedó (22 dic).* 487 tamaños por debajo de 12 px subieron a 12, y el texto corrido de las páginas de lectura quedó en 16. En la lista del mapa los titulares ocupan hasta dos líneas en vez de cortarse, y su cabecera ya no repite la marca ni los enlaces del pie. De las animaciones sin fin quedan seis, todas de «cargando»; en el globo siguen los anillos de los temas con noticias de última hora en 48 h. La prueba `e2e/readable.spec.ts` mide 28 direcciones en teléfono y computadora: tamaño, texto de lectura, movimiento y desborde horizontal.
 
 **6.2 · Velocidad.** Contenido principal en teléfono por debajo de 2.5 s: hoy el tema tarda 5.2 y la portada 4.3. Primero se mide qué elemento manda y qué lo retrasa; después se toca.
 

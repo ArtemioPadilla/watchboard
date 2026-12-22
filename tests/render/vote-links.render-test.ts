@@ -1,20 +1,17 @@
 /**
  * Owner decision VT-01 (audit subsistemas.md §3, T-b/T-c/T-e): /vote is linked
- * from the footer and the homepage, and the page sends a voter to the
+ * from the footer, and the page sends a voter to the
  * candidate's existing issue once there is one.
  */
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { createElement } from 'react';
-import { renderToString as renderReact } from 'react-dom/server';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { loadRenderers } from 'astro:container';
 import { getContainerRenderer } from '@astrojs/react';
 import Footer from '../../src/components/static/Footer.astro';
 import Vote from '../../src/pages/vote.astro';
-import SidebarPanel from '../../src/components/islands/CommandCenter/SidebarPanel';
 import { VOTE_CANDIDATES } from '../../src/lib/vote';
 
 const SITE = 'https://watchboard.dev';
@@ -41,18 +38,6 @@ describe('footer link to /vote/ (T-e)', () => {
       expect(m?.[1]).toMatch(/trackers/);
     });
   }
-});
-
-describe('homepage sidebar footer link to /vote/ (T-e)', () => {
-  const props = {
-    trackers: [], basePath: '/', activeTracker: null, hoveredTracker: null, followedSlugs: [], compareSlugs: [],
-    liveCount: 0, historicalCount: 0, onSelectTracker: () => {}, onHoverTracker: () => {}, onToggleFollow: () => {}, onToggleCompare: () => {},
-  };
-
-  it('is in the server-rendered HTML, in English and Spanish', () => {
-    expect(renderReact(createElement(SidebarPanel, props))).toMatch(/<a href="\/vote\/"[^>]*data-footer-link="vote"[^>]*>Vote<\/a>/);
-    expect(renderReact(createElement(SidebarPanel, { ...props, locale: 'es' }))).toMatch(/<a href="\/vote\/"[^>]*>Votar<\/a>/);
-  });
 });
 
 describe('/vote/ (T-b, T-c)', () => {

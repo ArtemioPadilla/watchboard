@@ -436,7 +436,7 @@ const S = {
     justifyContent: 'space-between',
     padding: '5px 12px 5px 8px',
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.6rem',
+    fontSize: '0.75rem',
     fontWeight: 600,
     letterSpacing: '0.1em',
     userSelect: 'none' as const,
@@ -451,7 +451,7 @@ const S = {
   } as CSSProperties,
 
   chevron: {
-    fontSize: '0.6rem',
+    fontSize: '0.75rem',
     lineHeight: 1,
     flexShrink: 0,
     width: 12,
@@ -472,7 +472,7 @@ const S = {
 
   nodeCount: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.52rem',
+    fontSize: '0.75rem',
     color: 'var(--text-muted)',
     opacity: 0.7,
     flexShrink: 0,
@@ -481,7 +481,7 @@ const S = {
 
   hubBadge: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.45rem',
+    fontSize: '0.75rem',
     fontWeight: 700,
     letterSpacing: '0.08em',
     color: 'var(--accent-blue)',
@@ -521,7 +521,7 @@ const S = {
 
   leafName: {
     fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.72rem',
+    fontSize: '0.75rem',
     whiteSpace: 'nowrap' as const,
     overflow: 'hidden',
     textOverflow: 'ellipsis',
@@ -529,7 +529,7 @@ const S = {
 
   leafAge: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.55rem',
+    fontSize: '0.75rem',
     flexShrink: 0,
     marginLeft: 6,
   } as CSSProperties,
@@ -547,14 +547,14 @@ const S = {
     gap: '6px',
     padding: '6px 12px 4px 8px',
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.6rem',
+    fontSize: '0.75rem',
     fontWeight: 600,
     letterSpacing: '0.1em',
     color: 'var(--accent-blue)',
   } as CSSProperties,
 
   globalDot: {
-    fontSize: '0.65rem',
+    fontSize: '0.75rem',
     lineHeight: 1,
   } as CSSProperties,
 
@@ -576,7 +576,7 @@ const S = {
 
   secondaryLabel: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.5rem',
+    fontSize: '0.75rem',
     color: 'var(--text-muted)',
     letterSpacing: '0.06em',
     padding: '0 8px 3px',

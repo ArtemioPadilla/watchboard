@@ -135,7 +135,7 @@ const toastStyles: React.CSSProperties = {
   borderRadius: 8,
   padding: '10px 14px',
   fontFamily: "'JetBrains Mono', monospace",
-  fontSize: '0.7rem',
+  fontSize: '0.75rem',
   color: 'var(--text-secondary, #8b949e)',
   zIndex: 9999,
   boxShadow: '0 4px 16px rgba(0,0,0,0.35)',

@@ -144,7 +144,7 @@ body {
   background: #c0392b;
   color: #fff;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   border-radius: 4px;
   text-decoration: none;
   z-index: 200;
@@ -185,15 +185,11 @@ body::before {
 ::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
 
 /* ─── PULSE, FRESHNESS ─── */
-@keyframes pulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(231,76,60,0.4); }
-  50% { opacity: 0.7; box-shadow: 0 0 0 8px rgba(231,76,60,0); }
-}
 
 /* ── Freshness indicator ── */
 .freshness-indicator {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
   padding: 2px 8px;
   border-radius: 3px;
@@ -204,6 +200,7 @@ body::before {
   transition: all 0.3s;
 }
 
+@media (max-width: 767px) { .freshness-indicator { white-space: normal; } }
 .freshness-indicator.fresh {
   color: var(--accent-green);
   border-color: rgba(46, 204, 113, 0.25);
@@ -214,61 +211,6 @@ body::before {
   color: var(--accent-amber);
   border-color: rgba(243, 156, 18, 0.3);
   background: rgba(243, 156, 18, 0.08);
-}
-
-
-/* ─── HERO ─── */
-.hero {
-  padding: 4rem 2rem 3rem;
-  max-width: 1600px;
-  margin: 0 auto;
-  position: relative;
-}
-
-.hero::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 3rem;
-  bottom: 2rem;
-  width: 3px;
-  background: linear-gradient(180deg, var(--accent-red), transparent);
-  opacity: 0.4;
-  border-radius: 2px;
-}
-
-.hero::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 50%;
-  transform: translateX(-50%);
-  width: 60%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent-red), transparent);
-  opacity: 0.3;
-}
-
-.hero h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-  max-width: 900px;
-  margin-bottom: 1.25rem;
-}
-
-.hero h1 em {
-  font-style: italic;
-  color: var(--accent-red);
-}
-
-/* ─── KPI STRIP ─── */
-.kpi-strip {
-  padding: 0 2rem;
-  max-width: 1600px;
-  margin: 0 auto 3rem;
 }
 
 /* ─── SECTIONS ─── */
@@ -291,14 +233,14 @@ body::before {
 
 .section-num {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--accent-red);
   letter-spacing: 0.15em;
 }
 
 .source-chip {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   padding: 0.2rem 0.5rem;
   border-radius: 3px;
   text-decoration: none;
@@ -332,7 +274,7 @@ body::before {
 }
 
 .footer-note {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   max-width: 900px;
   line-height: 1.5;
@@ -348,7 +290,7 @@ body::before {
   align-items: center;
   gap: 0.25rem 0.5rem;
   max-width: 100%;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 .footer-links a {
   color: var(--text-secondary);
@@ -365,7 +307,7 @@ body::before {
 
 .footer-updated {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   letter-spacing: 0.08em;
 }
@@ -404,18 +346,6 @@ body::before {
   /* On a phone it sat on top of the text; the footer has the same link. */
   .feedback-fab { display: none !important; }
 
-  .hero {
-    padding: 2rem 1rem 1.5rem;
-  }
-
-  .hero h1 {
-    font-size: clamp(1.8rem, 7vw, 2.5rem);
-  }
-
-  .kpi-strip {
-    padding: 0 0.75rem;
-  }
-
   /* Sections: tighter padding on mobile */
   .section {
     padding: 1.5rem 1rem;
@@ -423,7 +353,7 @@ body::before {
 
   /* Source chips: easier to tap */
   .source-chip {
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     padding: 0.25rem 0.6rem;
     min-height: 28px;
     display: inline-flex;
@@ -472,7 +402,7 @@ body::before {
   box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35);
   color: #fff;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
   cursor: pointer;
@@ -546,7 +476,7 @@ body::before {
 
 .map-filter {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   background: rgba(18, 20, 26, 0.88);
@@ -607,7 +537,7 @@ body::before {
 
 .map-info-type {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 0.5rem;
@@ -629,14 +559,14 @@ body::before {
 
 .map-info-date {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   letter-spacing: 0.04em;
 }
 
 .map-info-coords {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   opacity: 0.6;
 }
@@ -670,7 +600,7 @@ body::before {
   border: 1px solid var(--border-light);
   color: var(--text-primary);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   padding: 0.25rem 0.5rem;
   box-shadow: 0 4px 16px rgba(0,0,0,0.5);
@@ -710,7 +640,7 @@ body::before {
 .leaflet-control-attribution {
   background: rgba(10, 11, 14, 0.7) !important;
   color: var(--text-muted) !important;
-  font-size: 0.69rem !important;
+  font-size: 0.75rem !important;
 }
 
 .leaflet-control-attribution a {
@@ -747,34 +677,14 @@ body::before {
 .base-tooltip.leaflet-tooltip {
   background: rgba(20, 30, 50, 0.95);
   border-color: rgba(52, 152, 219, 0.4);
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
-}
-
-/* ── Marker pulse animation (opacity only — no transform to avoid SVG drift) ── */
-@keyframes markerPulse {
-  0%, 100% { opacity: 0.9; stroke-width: 2; }
-  50% { opacity: 0.55; stroke-width: 4; }
-}
-
-.marker-pulse {
-  animation: markerPulse 2.5s ease-in-out infinite;
-}
-
-/* ── Front zone breathing ── */
-@keyframes frontZonePulse {
-  0%, 100% { fill-opacity: 0.08; stroke-opacity: 0.3; }
-  50% { fill-opacity: 0.15; stroke-opacity: 0.5; }
-}
-
-.front-zone-pulse {
-  animation: frontZonePulse 3s ease-in-out infinite;
 }
 
 /* ─── MAP FILTER COUNT BADGE ─── */
 .filter-count {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   background: rgba(255, 255, 255, 0.15);
   padding: 0.1rem 0.3rem;
   border-radius: 3px;
@@ -816,7 +726,7 @@ body::before {
 
 .map-events-toggle-badge {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.45rem;
+  font-size: 0.75rem;
   background: var(--accent-red);
   color: #fff;
   padding: 1px 5px;
@@ -868,7 +778,7 @@ body::before {
 .map-events-title {
   margin: 0;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   line-height: 1.3;
   letter-spacing: 0.1em;
   color: var(--accent-red);
@@ -881,7 +791,7 @@ body::before {
 
 .map-events-date {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   margin-top: 2px;
 }
@@ -890,7 +800,7 @@ body::before {
 .map-events-day {
   margin: 10px 2px 6px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -900,7 +810,7 @@ body::before {
 
 .map-events-more {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   text-align: center;
   padding: 8px 4px 2px;
@@ -966,7 +876,7 @@ body::before {
 
 .map-events-empty {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   text-align: center;
   padding: 24px 12px;
@@ -996,7 +906,7 @@ body::before {
 
 .map-event-type-badge {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.45rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 600;
@@ -1012,7 +922,7 @@ body::before {
 
 .map-event-title {
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--text-primary);
   margin: 0;
@@ -1031,7 +941,7 @@ body::before {
 
 .map-event-weapon-badge {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.4rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   padding: 1px 4px;
   border: 1px solid;
@@ -1041,7 +951,7 @@ body::before {
 
 .map-event-expand {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   flex-shrink: 0;
   width: 16px;
@@ -1056,7 +966,7 @@ body::before {
 }
 
 .map-event-body {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   line-height: 1.6;
   margin: 8px 0;
@@ -1070,7 +980,7 @@ body::before {
 }
 
 .map-event-sources .source-chip {
-  font-size: 0.48rem;
+  font-size: 0.75rem;
   padding: 2px 6px;
   display: flex;
   align-items: center;
@@ -1088,14 +998,14 @@ body::before {
 
 .map-event-tier {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.4rem;
+  font-size: 0.75rem;
   opacity: 0.7;
   letter-spacing: 0.04em;
 }
 
 .map-event-pole {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.38rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   background: rgba(255, 255, 255, 0.08);
   padding: 0 3px;
@@ -1113,7 +1023,7 @@ body::before {
 .map-event-media-link {
   color: var(--accent-blue);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.5rem;
+  font-size: 0.75rem;
   text-decoration: none;
 }
 
@@ -1134,7 +1044,7 @@ body::before {
   max-width: 280px;
   white-space: normal;
   line-height: 1.5;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
 }
 
 /* ─── MAP LAYER TOGGLES ─── */
@@ -1166,7 +1076,7 @@ body::before {
 
 .map-layers-toggle-text {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   font-weight: 700;
   text-transform: uppercase;
@@ -1174,7 +1084,7 @@ body::before {
 
 .map-layers-toggle-badge {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   background: var(--accent-red);
   color: #fff;
   padding: 1px 5px;
@@ -1213,7 +1123,7 @@ body::before {
 
 .map-layers-title {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: var(--accent-red);
   letter-spacing: 0.1em;
   font-weight: 700;
@@ -1259,7 +1169,7 @@ body::before {
 
 .map-layers-group-title {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1289,7 +1199,7 @@ body::before {
 }
 
 .map-layer-date {
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: var(--accent-amber);
   white-space: nowrap;
 }
@@ -1324,7 +1234,7 @@ body::before {
   margin: 2px 2px 6px 26px;
   padding: 6px 8px;
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1.45;
   color: var(--text-secondary);
   background: rgba(255, 255, 255, 0.04);
@@ -1364,7 +1274,7 @@ body::before {
   padding: 4px 8px;
   min-height: 24px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   background: none;
   border: none;
@@ -1395,7 +1305,7 @@ body::before {
 }
 
 .map-layer-icon {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   flex-shrink: 0;
   width: 14px;
   text-align: center;
@@ -1410,7 +1320,7 @@ body::before {
 
 .map-layer-count {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: #fff;
   padding: 1px 5px;
   border-radius: 8px;
@@ -1427,27 +1337,12 @@ body::before {
 .blackout-tooltip.leaflet-tooltip,
 .weather-tooltip.leaflet-tooltip {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   white-space: nowrap;
   max-width: 300px;
 }
 
-/* ─── EARTHQUAKE MARKER PULSE ─── */
-.earthquake-marker {
-  animation: earthquakePulse 2s ease-in-out infinite;
-}
-
-@keyframes earthquakePulse {
-  0%, 100% {
-    opacity: 1;
-    filter: drop-shadow(0 0 3px rgba(255, 153, 0, 0.6));
-  }
-  50% {
-    opacity: 0.7;
-    filter: drop-shadow(0 0 8px rgba(255, 153, 0, 0.9));
-  }
-}
 
 /* ─── Map panel responsive ─── */
 @media (max-width: 768px) {
@@ -1482,25 +1377,11 @@ body::before {
   border-radius: 50%;
 }
 
-/* ─── FLIGHT MARKERS ─── */
-.flight-marker-military {
-  animation: flightMilPulse 2s ease-in-out infinite;
-}
-
-@keyframes flightMilPulse {
-  0%, 100% {
-    opacity: 1;
-    filter: drop-shadow(0 0 3px rgba(255, 221, 0, 0.6));
-  }
-  50% {
-    opacity: 0.8;
-    filter: drop-shadow(0 0 8px rgba(255, 221, 0, 0.9));
-  }
-}
+/* ─── FLIGHT TOOLTIPS ─── */
 
 .flight-tooltip.leaflet-tooltip {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.52rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   white-space: nowrap;
   max-width: 300px;
@@ -1536,20 +1417,20 @@ body::before {
 }
 
 .fact-card-category {
-  font-size: 0.5rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .fact-card-time {
-  font-size: 0.45rem;
+  font-size: 0.75rem;
   color: rgba(232, 233, 237, 0.5);
   letter-spacing: 0.06em;
 }
 
 .fact-card-title {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #e8e9ed;
   letter-spacing: 0.04em;
@@ -1588,10 +1469,10 @@ body::before {
     padding: 6px 8px;
   }
   .fact-card-title {
-    font-size: 0.55rem;
+    font-size: 0.75rem;
   }
   .fact-card-category {
-    font-size: 0.45rem;
+    font-size: 0.75rem;
   }
   .fact-card-thumb {
     height: 40px;
@@ -1604,9 +1485,6 @@ body::before {
   }
 
   /* ─── Compact hero on small phones ─── */
-  .hero {
-    padding: 2rem 1rem 1.5rem;
-  }
 
   /* ─── Footer spacing ─── */
   .site-footer {
@@ -1614,7 +1492,7 @@ body::before {
   }
 
   .footer-note {
-    font-size: 0.6rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -1641,49 +1519,17 @@ body::before {
 }
 
 /* ── CommandCenter: broadcast-featured row LIVE pulse ── */
-@keyframes ccLivePulse {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.5);
-  }
-  50% {
-    box-shadow: 0 0 0 4px rgba(46, 204, 113, 0);
-  }
-}
-.cc-feed-row.cc-tracker-live,
-.cc-tracker-expanded.cc-tracker-live {
-  animation: none; /* the inline live-dot pulses on its own; avoid pulsing the whole row */
-}
 
 /* ── CommandCenter: homepage radio-station pin (E5 icons, 2026-09-22 plan) ──
-   Sizing applies to every radio pin (the SVG itself now carries width/height=32
-   attributes for Cesium's data-URI rasterization, so the DOM use must override
-   them back down to the wrapper's size); only the top-N-by-votes pins get
-   `.pulse` for the ring animation. */
+   The SVG itself carries width/height=32 attributes for Cesium's data-URI
+   rasterization, so the DOM use must override them back down to the
+   wrapper's size. */
 .cc-radio-pin svg {
   position: relative;
   z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
-}
-.cc-radio-pin.pulse::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1.5px solid #ff66cc;
-  animation: radioPulseRing 2.2s ease-out infinite;
-  pointer-events: none;
-}
-@keyframes radioPulseRing {
-  0% { transform: scale(1); opacity: 0.8; }
-  100% { transform: scale(2.3); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cc-radio-pin.pulse::after {
-    animation: none;
-    opacity: 0;
-  }
 }
 /* Radio layer status line (GlobePanel), left of the toggle button: loading,
    attribution once loaded, or the error with a retry. */
@@ -1703,7 +1549,7 @@ body::before {
   border-radius: 6px;
   backdrop-filter: blur(4px);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
@@ -1779,7 +1625,7 @@ body::before {
 }
 .cc-hero-context {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.5rem;
+  font-size: 0.75rem;
   letter-spacing: 0.15em;
   color: var(--text-muted, #8b8fa2);
   text-transform: uppercase;
@@ -1792,7 +1638,7 @@ body::before {
 }
 .cc-hero-name {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--text-primary, #e8e9ed);
@@ -1807,7 +1653,7 @@ body::before {
   border: 1px solid rgba(46, 204, 113, 0.4);
   border-radius: 3px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.45rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: #3fb950;
@@ -1817,11 +1663,10 @@ body::before {
   height: 5px;
   border-radius: 50%;
   background: #3fb950;
-  animation: ccLivePulse 1.6s ease-in-out infinite;
 }
 .cc-hero-headline {
-  font-family: 'Inter', 'DM Sans', sans-serif;
-  font-size: 0.82rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.35;
   color: var(--text-primary, #e8e9ed);
@@ -1838,7 +1683,7 @@ body::before {
   gap: 8px;
   margin-top: 4px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.5rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--text-muted, #8b8fa2);
   text-transform: uppercase;
@@ -1848,7 +1693,7 @@ body::before {
 @media (min-width: 768px) and (max-width: 1279px) {
   .cc-hero-thumb { width: 64px; height: 64px; }
   .cc-hero-thumb-icon { font-size: 30px; }
-  .cc-hero-headline { font-size: 0.74rem; -webkit-line-clamp: 2; }
+  .cc-hero-headline { font-size: 0.875rem; -webkit-line-clamp: 2; }
 }
 
 /* ─── Sidebar Feed Row ─── */
@@ -1923,7 +1768,7 @@ body::before {
 }
 .cc-feed-name {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--text-primary, #e8e9ed);
@@ -1938,18 +1783,18 @@ body::before {
   border-radius: 50%;
   background: #3fb950;
   box-shadow: 0 0 6px rgba(46, 204, 113, 0.6);
-  animation: ccLivePulse 1.6s ease-in-out infinite;
   flex-shrink: 0;
 }
 .cc-feed-headline {
-  display: block;
-  font-family: 'Inter', 'DM Sans', sans-serif;
-  font-size: 0.66rem;
-  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.35;
   color: var(--text-secondary, #9498a8);
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .cc-feed-right {
@@ -1963,7 +1808,7 @@ body::before {
 }
 .cc-feed-time {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.5rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--text-muted, #8b8fa2);
   white-space: nowrap;
@@ -1983,7 +1828,7 @@ body::before {
   border: none;
   cursor: pointer;
   padding: 0 3px;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: var(--text-muted, #8b8fa2);
   line-height: 1;
 }
@@ -2020,7 +1865,7 @@ body::before {
   border: none;
   padding: 8px 10px 6px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--text-muted, #8b8fa2);
@@ -2049,7 +1894,7 @@ body::before {
 }
 .cc-feed-group-divider {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.5rem;
+  font-size: 0.75rem;
   letter-spacing: 0.22em;
   color: var(--text-muted, #8b8fa2);
   padding: 14px 12px 4px;
@@ -2073,7 +1918,7 @@ body::before {
   color: var(--text-muted, #8b949e);
   cursor: pointer;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   padding: 4px 8px;
   transition: color 0.15s, border-color 0.15s;
@@ -2090,12 +1935,12 @@ body::before {
   border: 1px solid currentColor;
   border-radius: 4px;
   padding: 3px 8px;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   z-index: 50;
   pointer-events: none;
 }
 .map-layers-share { margin-left: auto; margin-right: 8px; padding: 2px 6px; border-color: transparent; }
-.cc-share-btn { padding: 2px 6px; font-size: 0.5rem; }
+.cc-share-btn { padding: 2px 6px; font-size: 0.75rem; }
 /* Home header on phones: every control at least 24×24 (WCAG 2.5.8; the
    audit measured the alerts button at 33×16 on an iPhone 13, A8). */
 @media (max-width: 767px) {
@@ -2113,7 +1958,7 @@ body::before {
 .source-chip { display: inline-flex; align-items: center; gap: 5px; }
 .source-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
 .freshness-indicator.down { color: var(--accent-red); border-color: rgba(231, 76, 60, 0.35); background: rgba(231, 76, 60, 0.08); }
-.source-chip--snapshot { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; letter-spacing: 0.05em; }
+.source-chip--snapshot { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; }
 .source-chip--snapshot .source-dot { background: transparent; border: 1px solid currentColor; }
 .source-summary { position: relative; font-family: 'JetBrains Mono', monospace; }
 .source-summary-btn { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
@@ -2122,7 +1967,7 @@ body::before {
   background: rgba(10, 11, 14, 0.92); border: 1px solid var(--border); border-radius: 6px;
   display: grid; gap: 4px; min-width: 200px; z-index: 40; position: absolute; right: 0;
 }
-.source-summary-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.55rem; }
+.source-summary-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.75rem; }
 .source-summary-label { color: var(--text-secondary, #c9d1d9); }
 @media (max-width: 900px) { .source-summary .freshness-indicator { display: inline-flex; } }
 
@@ -2131,13 +1976,13 @@ body::before {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 2px 6px; border: 1px solid rgba(255,255,255,0.15); border-radius: 3px;
   background: transparent; color: rgba(255,255,255,0.7); cursor: pointer;
-  font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; letter-spacing: 0.04em;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.04em;
 }
-.cc-help-btn { width: 24px; height: 24px; border: 1px solid rgba(255,255,255,0.15); border-radius: 50%; background: transparent; color: #e6edf3; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; }
+.cc-help-btn { width: 24px; height: 24px; border: 1px solid rgba(255,255,255,0.15); border-radius: 50%; background: transparent; color: #e6edf3; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; }
 .cc-help-btn[aria-pressed="true"] { border-color: var(--accent-amber); color: var(--accent-amber); }
 .cc-alerts-btn.active { border-color: var(--accent-amber); color: var(--accent-amber); }
 .cc-alerts-btn.has-critical { border-color: var(--accent-red); color: var(--accent-red); }
-.cc-alerts-btn.has-critical span[aria-hidden] { animation: alerts-pulse 1.6s ease-in-out infinite; }
+.cc-alerts-btn.has-critical span[aria-hidden] { animation: alerts-pulse 1.6s ease-in-out 3; }
 @keyframes alerts-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 .cc-alerts-count { font-weight: 700; }
 .alerts-panel {
@@ -2148,7 +1993,7 @@ body::before {
   font-family: 'JetBrains Mono', monospace;
 }
 .alerts-header { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--border); }
-.alerts-heading { margin: 0; font-family: inherit; line-height: inherit; font-size: 0.6rem; letter-spacing: 0.12em; font-weight: 700; color: var(--accent-amber); text-transform: uppercase; }
+.alerts-heading { margin: 0; font-family: inherit; line-height: inherit; font-size: 0.75rem; letter-spacing: 0.12em; font-weight: 700; color: var(--accent-amber); text-transform: uppercase; }
 /* Focused programmatically on open (A11Y-02); visible ring only for keyboard users. */
 .alerts-heading:focus, .dossier-title:focus { outline: none; }
 .alerts-heading:focus-visible, .dossier-title:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
@@ -2159,7 +2004,7 @@ body::before {
 .alerts-filters { display: flex; gap: 4px; padding: 6px 10px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
 .alerts-filter {
   background: transparent; border: 1px solid var(--border); border-radius: 3px; color: var(--text-muted);
-  font-family: inherit; font-size: 0.5rem; letter-spacing: 0.06em; padding: 2px 6px; cursor: pointer; display: inline-flex; gap: 4px;
+  font-family: inherit; font-size: 0.75rem; letter-spacing: 0.06em; padding: 2px 6px; cursor: pointer; display: inline-flex; gap: 4px;
 }
 .alerts-filter.active { color: var(--text-primary); border-color: var(--accent-amber); }
 .alerts-filter-count { color: var(--text-muted); }
@@ -2172,17 +2017,17 @@ body::before {
 }
 .alerts-item-main { display: grid; gap: 2px; width: 100%; text-align: left; background: none; border: none; color: var(--text-primary); padding: 6px 60px 6px 8px; cursor: pointer; font-family: inherit; }
 .alerts-item-main:hover { background: var(--bg-card-hover, rgba(255,255,255,0.03)); }
-.alerts-sev { font-size: 0.5rem; letter-spacing: 0.1em; font-weight: 700; }
+.alerts-sev { font-size: 0.75rem; letter-spacing: 0.1em; font-weight: 700; }
 .alerts-title { font-family: 'DM Sans', sans-serif; font-size: 0.75rem; line-height: 1.3; }
-.alerts-meta { font-size: 0.5rem; color: var(--text-muted); letter-spacing: 0.03em; }
+.alerts-meta { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.03em; }
 .alerts-item-actions { position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; }
 /* 24 px minimum (WCAG 2.2 target-size): smaller passed axe only while the row's
    spacing happened to leave room, so the gate failed on some days' alerts. */
-.alerts-action { color: var(--text-muted); text-decoration: none; background: none; border: 1px solid var(--border); border-radius: 3px; font-size: 0.65rem; padding: 0 5px; cursor: pointer; line-height: 1.4; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; }
+.alerts-action { color: var(--text-muted); text-decoration: none; background: none; border: 1px solid var(--border); border-radius: 3px; font-size: 0.75rem; padding: 0 5px; cursor: pointer; line-height: 1.4; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; }
 .alerts-action:hover { color: var(--text-primary); border-color: var(--text-muted); }
-.alerts-item-detail { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 8px 6px; font-size: 0.5rem; color: var(--text-muted); }
-.alerts-empty { padding: 14px 10px; font-size: 0.6rem; color: var(--text-muted); text-align: center; }
-.alerts-footer { padding: 6px 10px; border-top: 1px solid var(--border); font-size: 0.55rem; }
+.alerts-item-detail { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 8px 6px; font-size: 0.75rem; color: var(--text-muted); }
+.alerts-empty { padding: 14px 10px; font-size: 0.75rem; color: var(--text-muted); text-align: center; }
+.alerts-footer { padding: 6px 10px; border-top: 1px solid var(--border); font-size: 0.75rem; }
 .alerts-footer a { color: var(--accent-blue); text-decoration: none; }
 @media (max-width: 767px) {
   .alerts-panel { top: auto; bottom: 0; right: 0; left: 0; width: 100%; max-height: 70vh; border-radius: 12px 12px 0 0; }
@@ -2204,18 +2049,18 @@ body::before {
 .dossier-close { background: none; border: none; color: var(--text-muted); font-size: 1rem; cursor: pointer; padding: 0 4px; }
 .dossier-close:hover { color: var(--text-primary); }
 .dossier-body { padding: 8px 10px; display: grid; gap: 8px; }
-.dossier-coords { font-size: 0.55rem; color: var(--text-muted); letter-spacing: 0.05em; }
-.dossier-facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0; font-size: 0.65rem; }
+.dossier-coords { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; }
+.dossier-facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0; font-size: 0.75rem; }
 .dossier-facts dt { color: var(--text-muted); }
 .dossier-facts dd { margin: 0; font-family: 'DM Sans', sans-serif; }
-.dossier-section h4 { margin: 0 0 4px; font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-amber); }
+.dossier-section h4 { margin: 0 0 4px; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-amber); }
 .dossier-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
 .dossier-list li { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 .dossier-link { background: none; border: none; padding: 0; cursor: pointer; color: var(--accent-blue); text-decoration: none; font-family: 'DM Sans', sans-serif; font-size: 0.75rem; text-align: left; }
 .dossier-link:hover { text-decoration: underline; }
-.dossier-meta { font-size: 0.5rem; color: var(--text-muted); white-space: nowrap; }
-.dossier-note { font-size: 0.55rem; color: var(--text-muted); padding: 2px 0; }
-.dossier-footer { display: flex; justify-content: space-between; gap: 8px; font-size: 0.5rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 6px; }
+.dossier-meta { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; }
+.dossier-note { font-size: 0.75rem; color: var(--text-muted); padding: 2px 0; }
+.dossier-footer { display: flex; justify-content: space-between; gap: 8px; font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 6px; }
 .dossier-footer a { color: var(--accent-blue); text-decoration: none; }
 @media (max-width: 767px) {
   .cc-dossier, .map-dossier { top: auto; bottom: 0; left: 0; right: 0; width: 100%; max-height: 60vh; border-radius: 12px 12px 0 0; }
@@ -2260,7 +2105,7 @@ body::before {
 }
 
 .radio-card-meta {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   letter-spacing: 0.04em;
   margin-bottom: 0.6rem;
@@ -2274,16 +2119,16 @@ body::before {
   margin-bottom: 0.6rem;
 }
 .radio-card-consent-title {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent-amber);
   margin-bottom: 0.3rem;
 }
-.radio-card-consent p { font-size: 0.7rem; color: var(--text-secondary); line-height: 1.5; margin: 0 0 0.6rem; }
+.radio-card-consent p { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.5; margin: 0 0 0.6rem; }
 .radio-card-consent button {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   background: var(--accent-amber);
   color: #14151c;
@@ -2296,7 +2141,7 @@ body::before {
 .radio-card-play {
   width: 100%;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
   background: var(--accent-blue);
   color: #fff;
@@ -2315,7 +2160,7 @@ body::before {
 }
 
 .radio-card-error {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--accent-red);
   line-height: 1.5;
 }
@@ -2352,7 +2197,7 @@ body::before {
   margin: 0 auto 1rem;
   padding: 0 1rem;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
 }
 .degraded-summary {
   display: inline-flex;
@@ -2372,7 +2217,6 @@ body::before {
 .degraded-dot {
   width: 6px; height: 6px; border-radius: 50%;
   background: var(--accent-amber);
-  animation: pulse 2s ease-in-out infinite;
 }
 .degraded-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.3rem; }
 .degraded-item {
@@ -2400,7 +2244,7 @@ body::before {
   align-items: center;
   gap: 0.3rem;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 0.15rem 0.45rem;
@@ -2415,7 +2259,7 @@ body::before {
 .claim-status-muted { color: var(--text-muted); border-style: dashed; }
 
 /* ─── ACTIVITY INDEX (E7) ─── */
-.cc-sort-toggle { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding: 4px 12px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.cc-sort-toggle { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding: 4px 12px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
 .cc-sort-label { margin-right: 4px; }
 .cc-sort-option { background: none; border: 1px solid var(--border); border-radius: 3px; color: var(--text-muted); padding: 2px 7px; cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; }
 .cc-sort-option.active { color: var(--accent-blue); border-color: var(--accent-blue); }
@@ -2424,15 +2268,15 @@ body::before {
 /* Declared interest chips (sidebar block + ? overlay + tour) */
 .interest-chips { padding: 6px 12px; font-family: 'JetBrains Mono', monospace; }
 .interest-chips-group { margin-top: 6px; }
-.interest-chips-label { font-size: 0.55rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.interest-chips-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
 .interest-chips-row { display: flex; flex-wrap: wrap; gap: 4px; }
-.interest-chip { background: none; border: 1px solid var(--border); border-radius: 3px; color: var(--text-muted); padding: 2px 7px; cursor: pointer; font: inherit; font-size: 0.6rem; }
+.interest-chip { background: none; border: 1px solid var(--border); border-radius: 3px; color: var(--text-muted); padding: 2px 7px; cursor: pointer; font: inherit; font-size: 0.75rem; }
 .interest-chip.active { color: var(--accent-blue); border-color: var(--accent-blue); }
 .interest-chip-count { opacity: 0.6; margin-left: 4px; }
-.interest-chips-hint { font-size: 0.6rem; color: var(--text-muted); margin: 0 0 4px; line-height: 1.4; }
+.interest-chips-hint { font-size: 0.75rem; color: var(--text-muted); margin: 0 0 4px; line-height: 1.4; }
 .interest-chips-clear { margin-top: 8px; }
 /* Interests nudge (spec 2026-09-23 §2): one line under the sort bar, shown once. */
-.cc-interests-nudge { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 6px 12px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--text-secondary); }
+.cc-interests-nudge { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 6px 12px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-secondary); }
 .cc-interests-nudge-text { flex: 1 1 12rem; min-width: 0; line-height: 1.4; }
 /* Tap targets (spec 2026-09-23 §3.1, WCAG 2.5.8): 24 px everywhere, 32 px on
    phones. 32 not 44: up to 23 chips must leave the feed on the first 740 px
@@ -2473,11 +2317,11 @@ body::before {
   }
 }
 .cc-feed-events { font-size: 0.75rem; color: var(--text-secondary); white-space: nowrap; }
-.source-summary-more { justify-content: flex-end !important; } .source-summary-more a { color: var(--accent-blue); text-decoration: none; font-size: 0.55rem; }
+.source-summary-more { justify-content: flex-end !important; } .source-summary-more a { color: var(--accent-blue); text-decoration: none; font-size: 0.75rem; }
 
 /* Dossier extract (E4 review) */
-.dossier-extract { font-family: 'DM Sans', sans-serif; font-size: 0.72rem; line-height: 1.45; color: var(--text-secondary); margin: 6px 0 8px; }
-.dossier-extract-src { font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; color: var(--text-muted); margin-left: 4px; }
+.dossier-extract { font-family: 'DM Sans', sans-serif; font-size: 0.75rem; line-height: 1.45; color: var(--text-secondary); margin: 6px 0 8px; }
+.dossier-extract-src { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted); margin-left: 4px; }
 .dossier-panel { z-index: 61; }
 .globe-toolbar-icon.share-view-btn--copied { color: var(--accent-green, #3fb950); border-color: var(--accent-green, #3fb950); }
 .globe-toolbar-icon.share-view-btn--failed { color: var(--accent-amber, #d29922); border-color: var(--accent-amber, #d29922); }
@@ -2510,7 +2354,7 @@ body::before {
   transform: translateX(-50%);
   white-space: nowrap;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: #fff;
   background: rgba(10, 11, 14, 0.85);
@@ -2558,7 +2402,7 @@ body::before {
   border: 1px solid rgba(255, 255, 255, 0.55);
   color: #fff;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 16px;
   text-align: center;

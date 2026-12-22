@@ -107,7 +107,7 @@ export function clusterIcon(count: number, color: string): HTMLCanvasElement | n
   ctx.arc(r, r, r - 2 * k, 0, Math.PI * 2);
   ctx.stroke();
   ctx.fillStyle = '#ffffff';
-  ctx.font = `600 ${11 * k}px 'JetBrains Mono', monospace`;
+  ctx.font = `600 ${12 * k}px 'JetBrains Mono', monospace`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(String(count), r, r + 0.5 * k);

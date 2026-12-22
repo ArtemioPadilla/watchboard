@@ -243,12 +243,6 @@ export interface GlobePanelHandle {
   toggleCityLights?: () => void;
 }
 
-// Only the top N stations (by votes — radioStations arrives pre-sorted
-// descending from CommandCenter) get the pulse ring: 300 infinite CSS
-// animations stacked on top of globe.gl's own render loop is measurably
-// costly, and the ring is a "look here" affordance the busiest stations
-// don't need duplicated 300 times over.
-const RADIO_PULSE_TOP_N = 20;
 
 /** Where the camera starts, in globe radii above the surface. */
 const INITIAL_ALTITUDE = 2.2;
@@ -705,7 +699,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
               border-radius: 6px;
               padding: 6px 10px;
               font-family: 'JetBrains Mono', monospace;
-              font-size: 11px;
+              font-size: 12px;
               color: #e6edf3;
               backdrop-filter: blur(8px);
               pointer-events: none;
@@ -776,7 +770,8 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         .arcColor((d: any) => `${d.color}30`)
         .arcDashLength(0.4)
         .arcDashGap(0.2)
-        .arcDashAnimateTime(stillRef.current ? 0 : 2000)
+        // Two chapters of one story, not a flow: nothing travels along it.
+        .arcDashAnimateTime(0)
         .arcStroke(0.3);
 
       // Initial camera position
@@ -939,7 +934,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
     [pendingCandidates],
   );
   const radioPins = useMemo(
-    () => radioStations.map((s, i) => ({ kind: 'radio' as const, id: s.stationUuid, lat: s.lat, lon: s.lon, title: s.name, station: s, pulse: i < RADIO_PULSE_TOP_N })),
+    () => radioStations.map((s) => ({ kind: 'radio' as const, id: s.stationUuid, lat: s.lat, lon: s.lon, title: s.name, station: s })),
     [radioStations],
   );
   const htmlPins = useMemo(
@@ -975,7 +970,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         }
         if (d.kind === 'radio') {
           const el = document.createElement('div');
-          el.className = d.pulse ? 'cc-radio-pin pulse' : 'cc-radio-pin';
+          el.className = 'cc-radio-pin';
           el.dataset.testid = 'radio-pin';
           el.title = d.title;
           // aria-label on a <div> with no role is ignored by assistive tech
@@ -1090,7 +1085,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   useEffect(() => {
     const globe = globeRef.current;
     if (!globe) return;
-    globe.ringsData(still ? [] : ringsRef.current).arcDashAnimateTime(still ? 0 : 2000);
+    globe.ringsData(still ? [] : ringsRef.current);
     const controls = globe.controls();
     if (!controls) return;
     controls.enableDamping = !still;
@@ -1261,7 +1256,7 @@ const styles = {
   loadingText: {
     marginTop: 20,
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.6rem',
+    fontSize: '0.75rem',
     color: 'var(--text-muted)',
     letterSpacing: '0.15em',
   },
@@ -1278,7 +1273,7 @@ const styles = {
     background: 'rgba(13,17,23,0.7)',
     borderTop: '1px solid var(--border)',
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.56rem',
+    fontSize: '0.75rem',
     color: 'var(--text-secondary)',
     opacity: 0.85,
     backdropFilter: 'blur(4px)',

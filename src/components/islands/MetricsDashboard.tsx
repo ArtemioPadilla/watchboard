@@ -258,7 +258,6 @@ function SystemStatusBanner({ summary }: { summary: SummaryStats }) {
           boxShadow: `0 0 8px ${dotColor}`,
           display: 'inline-block',
           flexShrink: 0,
-          animation: isHealthy ? 'none' : 'md-pulse 1.5s ease-in-out infinite',
         }} />
         <span style={{
           fontFamily: FONT_SANS,
@@ -272,7 +271,7 @@ function SystemStatusBanner({ summary }: { summary: SummaryStats }) {
       {summary.lastRunIso && (
         <span style={{
           fontFamily: FONT_MONO,
-          fontSize: '0.7rem',
+          fontSize: '0.75rem',
           color: 'var(--text-muted)',
           letterSpacing: '0.03em',
         }}>
@@ -303,7 +302,7 @@ function KpiCard({ label, value, color, subtext }: {
     }}>
       <div style={{
         fontFamily: FONT_MONO,
-        fontSize: '0.6rem',
+        fontSize: '0.75rem',
         letterSpacing: '0.12em',
         textTransform: 'uppercase' as const,
         color: 'var(--text-muted)',
@@ -324,7 +323,7 @@ function KpiCard({ label, value, color, subtext }: {
       {subtext && (
         <div style={{
           fontFamily: FONT_SANS,
-          fontSize: '0.68rem',
+          fontSize: '0.75rem',
           color: 'var(--text-muted)',
           overflow: 'hidden',
           textOverflow: 'ellipsis',
@@ -402,7 +401,7 @@ function UptimeCalendar({ entries }: { entries: MetricsIndexEntry[] }) {
     }}>
       <div style={{
         fontFamily: FONT_MONO,
-        fontSize: '0.6rem',
+        fontSize: '0.75rem',
         letterSpacing: '0.12em',
         textTransform: 'uppercase' as const,
         color: 'var(--text-muted)',
@@ -471,7 +470,7 @@ function UptimeCalendar({ entries }: { entries: MetricsIndexEntry[] }) {
                 }}>
                   <div style={{
                     fontFamily: FONT_MONO,
-                    fontSize: '0.7rem',
+                    fontSize: '0.75rem',
                     color: 'var(--text-primary)',
                     marginBottom: '2px',
                   }}>
@@ -481,7 +480,7 @@ function UptimeCalendar({ entries }: { entries: MetricsIndexEntry[] }) {
                   </div>
                   <div style={{
                     fontFamily: FONT_MONO,
-                    fontSize: '0.65rem',
+                    fontSize: '0.75rem',
                     color: day.runs === 0
                       ? 'var(--text-muted)'
                       : day.hasFailure
@@ -507,10 +506,10 @@ function UptimeCalendar({ entries }: { entries: MetricsIndexEntry[] }) {
         justifyContent: 'space-between',
         marginTop: '6px',
       }}>
-        <span style={{ fontFamily: FONT_MONO, fontSize: '0.55rem', color: 'var(--text-muted)' }}>
+        <span style={{ fontFamily: FONT_MONO, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
           {new Date(days[0].date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
         </span>
-        <span style={{ fontFamily: FONT_MONO, fontSize: '0.55rem', color: 'var(--text-muted)' }}>
+        <span style={{ fontFamily: FONT_MONO, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
           {t('metrics.today', locale)}
         </span>
       </div>
@@ -543,7 +542,7 @@ function TrackerHealthTable({ latestRun }: { latestRun: MetricsRun | null }) {
     textAlign: 'left',
     padding: '0.65rem 1rem',
     fontFamily: FONT_MONO,
-    fontSize: '0.6rem',
+    fontSize: '0.75rem',
     letterSpacing: '0.08em',
     textTransform: 'uppercase',
     color: 'var(--text-muted)',
@@ -571,7 +570,7 @@ function TrackerHealthTable({ latestRun }: { latestRun: MetricsRun | null }) {
       <div style={{
         padding: '1rem 1.25rem 0.75rem',
         fontFamily: FONT_MONO,
-        fontSize: '0.6rem',
+        fontSize: '0.75rem',
         letterSpacing: '0.12em',
         textTransform: 'uppercase' as const,
         color: 'var(--text-muted)',
@@ -650,7 +649,7 @@ function TrackerHealthTable({ latestRun }: { latestRun: MetricsRun | null }) {
                   <td style={{ ...tdBase, textAlign: 'center' }}>
                     <span style={{
                       fontFamily: FONT_MONO,
-                      fontSize: '0.6rem',
+                      fontSize: '0.75rem',
                       fontWeight: 600,
                       letterSpacing: '0.06em',
                       padding: '2px 8px',
@@ -691,7 +690,7 @@ function TrackerHealthTable({ latestRun }: { latestRun: MetricsRun | null }) {
             }} />
             <span style={{
               fontFamily: FONT_MONO,
-              fontSize: '0.55rem',
+              fontSize: '0.75rem',
               color: 'var(--text-muted)',
               textTransform: 'capitalize' as const,
             }}>
@@ -759,7 +758,7 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
         {/* Expand indicator */}
         <span style={{
           fontFamily: FONT_MONO,
-          fontSize: '0.65rem',
+          fontSize: '0.75rem',
           color: 'var(--text-muted)',
           width: '12px',
           textAlign: 'center',
@@ -782,7 +781,7 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
           </div>
           <div style={{
             fontFamily: FONT_MONO,
-            fontSize: '0.65rem',
+            fontSize: '0.75rem',
             color: 'var(--text-muted)',
             lineHeight: 1.3,
           }}>
@@ -793,7 +792,7 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
         {/* Status badge */}
         <span style={{
           fontFamily: FONT_MONO,
-          fontSize: '0.6rem',
+          fontSize: '0.75rem',
           fontWeight: 600,
           letterSpacing: '0.06em',
           padding: '3px 10px',
@@ -817,7 +816,7 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
           return (
             <span style={{
               fontFamily: FONT_MONO,
-              fontSize: '0.55rem',
+              fontSize: '0.75rem',
               fontWeight: 600,
               letterSpacing: '0.06em',
               textTransform: 'uppercase' as const,
@@ -834,7 +833,7 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
         {/* Trigger badge */}
         <span style={{
           fontFamily: FONT_MONO,
-          fontSize: '0.55rem',
+          fontSize: '0.75rem',
           letterSpacing: '0.06em',
           textTransform: 'uppercase' as const,
           padding: '2px 8px',
@@ -853,7 +852,7 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
         {/* Tracker count */}
         <span style={{
           fontFamily: FONT_MONO,
-          fontSize: '0.65rem',
+          fontSize: '0.75rem',
           color: 'var(--text-secondary)',
           padding: '2px 8px',
           background: 'var(--bg-secondary)',
@@ -866,7 +865,7 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
         {entry.errorCount > 0 && (
           <span style={{
             fontFamily: FONT_MONO,
-            fontSize: '0.65rem',
+            fontSize: '0.75rem',
             fontWeight: 600,
             color: RED_ON_DIM,
             padding: '2px 8px',
@@ -922,7 +921,7 @@ function RunExpandedDetail({ run }: { run: MetricsRun }) {
     textAlign: 'left',
     padding: '0.65rem 1rem',
     fontFamily: FONT_MONO,
-    fontSize: '0.6rem',
+    fontSize: '0.75rem',
     letterSpacing: '0.08em',
     textTransform: 'uppercase',
     color: 'var(--text-muted)',
@@ -950,7 +949,7 @@ function RunExpandedDetail({ run }: { run: MetricsRun }) {
       }}>
         <span style={{
           fontFamily: FONT_MONO,
-          fontSize: '0.6rem',
+          fontSize: '0.75rem',
           letterSpacing: '0.1em',
           textTransform: 'uppercase' as const,
           color: 'var(--text-muted)',
@@ -960,7 +959,7 @@ function RunExpandedDetail({ run }: { run: MetricsRun }) {
         {run.trackersResolved.map(t => (
           <span key={t} style={{
             fontFamily: FONT_MONO,
-            fontSize: '0.65rem',
+            fontSize: '0.75rem',
             padding: '2px 8px',
             borderRadius: '3px',
             background: 'var(--bg-card)',
@@ -975,7 +974,7 @@ function RunExpandedDetail({ run }: { run: MetricsRun }) {
         {run.validation.fixAgentInvoked && (
           <span style={{
             fontFamily: FONT_MONO,
-            fontSize: '0.6rem',
+            fontSize: '0.75rem',
             fontWeight: 600,
             letterSpacing: '0.05em',
             textTransform: 'uppercase' as const,
@@ -1003,7 +1002,7 @@ function RunExpandedDetail({ run }: { run: MetricsRun }) {
           }}>
             <span style={{
               fontFamily: FONT_MONO,
-              fontSize: '0.6rem',
+              fontSize: '0.75rem',
               letterSpacing: '0.12em',
               textTransform: 'uppercase' as const,
               color: 'var(--accent-red)',
@@ -1012,7 +1011,7 @@ function RunExpandedDetail({ run }: { run: MetricsRun }) {
             </span>
             <span style={{
               fontFamily: FONT_MONO,
-              fontSize: '0.6rem',
+              fontSize: '0.75rem',
               fontWeight: 600,
               padding: '1px 6px',
               borderRadius: '3px',
@@ -1068,7 +1067,7 @@ function RunExpandedDetail({ run }: { run: MetricsRun }) {
         <div>
           <div style={{
             fontFamily: FONT_MONO,
-            fontSize: '0.6rem',
+            fontSize: '0.75rem',
             letterSpacing: '0.12em',
             textTransform: 'uppercase' as const,
             color: 'var(--text-muted)',
@@ -1149,7 +1148,7 @@ export function runLogPage(total: number, page: number, size: number = RUN_LOG_P
 
 const pagerButtonStyle = (disabled: boolean): React.CSSProperties => ({
   fontFamily: FONT_MONO,
-  fontSize: '0.6rem',
+  fontSize: '0.75rem',
   fontWeight: 600,
   letterSpacing: '0.08em',
   padding: '6px 12px',
@@ -1190,7 +1189,7 @@ export function RunLog({ entries, expandedTimestamp, loadedRuns, loadingTimestam
       <div style={{
         padding: '1rem 1.25rem 0',
         fontFamily: FONT_MONO,
-        fontSize: '0.6rem',
+        fontSize: '0.75rem',
         letterSpacing: '0.12em',
         textTransform: 'uppercase' as const,
         color: 'var(--text-muted)',
@@ -1220,7 +1219,7 @@ export function RunLog({ entries, expandedTimestamp, loadedRuns, loadingTimestam
             padding: '0.75rem 1.25rem',
             borderTop: '1px solid var(--border)',
             fontFamily: FONT_MONO,
-            fontSize: '0.6rem',
+            fontSize: '0.75rem',
             color: 'var(--text-muted)',
           }}
         >
@@ -1298,7 +1297,7 @@ function ErrorTrendChart({ entries }: { entries: MetricsIndexEntry[] }) {
       }}>
         <span style={{
           fontFamily: FONT_MONO,
-          fontSize: '0.6rem',
+          fontSize: '0.75rem',
           letterSpacing: '0.12em',
           textTransform: 'uppercase' as const,
           color: 'var(--text-muted)',
@@ -1307,7 +1306,7 @@ function ErrorTrendChart({ entries }: { entries: MetricsIndexEntry[] }) {
         </span>
         <span style={{
           fontFamily: FONT_MONO,
-          fontSize: '0.55rem',
+          fontSize: '0.75rem',
           // No extra opacity: --text-muted is already the lightest colour that
           // passes WCAG AA contrast, and axe failed /metrics/ on this label once
           // the error-trend panel had runs to show.
@@ -1387,7 +1386,7 @@ function ErrorTrendChart({ entries }: { entries: MetricsIndexEntry[] }) {
           y={padY + 4}
           textAnchor="end"
           fill="var(--text-muted)"
-          fontSize="7"
+          fontSize="12"
           fontFamily={FONT_MONO}
         >
           {maxErrors}
@@ -1397,7 +1396,7 @@ function ErrorTrendChart({ entries }: { entries: MetricsIndexEntry[] }) {
           y={h - padY + 3}
           textAnchor="end"
           fill="var(--text-muted)"
-          fontSize="7"
+          fontSize="12"
           fontFamily={FONT_MONO}
         >
           0
@@ -1409,7 +1408,7 @@ function ErrorTrendChart({ entries }: { entries: MetricsIndexEntry[] }) {
           y={h - 2}
           textAnchor="start"
           fill="var(--text-muted)"
-          fontSize="7"
+          fontSize="12"
           fontFamily={FONT_MONO}
         >
           {formatShortDate(recent[0].timestamp)}
@@ -1419,7 +1418,7 @@ function ErrorTrendChart({ entries }: { entries: MetricsIndexEntry[] }) {
           y={h - 2}
           textAnchor="end"
           fill="var(--text-muted)"
-          fontSize="7"
+          fontSize="12"
           fontFamily={FONT_MONO}
         >
           {formatShortDate(recent[recent.length - 1].timestamp)}
@@ -1458,7 +1457,7 @@ function HealthStrip({ health }: { health: HealthStatus }) {
         display: 'flex', flexWrap: 'wrap', gap: '1.25rem', alignItems: 'center',
         padding: '0.6rem 1.25rem', marginBottom: '1rem',
         background: 'var(--bg-card)', border: '1px solid var(--border)', borderLeft: `3px solid ${color}`,
-        fontFamily: "'JetBrains Mono', monospace", fontSize: '0.65rem', color: 'var(--text-secondary)',
+        fontFamily: "'JetBrains Mono', monospace", fontSize: '0.75rem', color: 'var(--text-secondary)',
       }}
     >
       <span style={{ color, fontWeight: 700, letterSpacing: '0.08em' }}>
@@ -1702,7 +1701,7 @@ function MetricsDashboardInner() {
               onClick={() => setPipelineFilter(key)}
               style={{
                 fontFamily: FONT_MONO,
-                fontSize: '0.6rem',
+                fontSize: '0.75rem',
                 fontWeight: 600,
                 letterSpacing: '0.08em',
                 padding: '6px 14px',

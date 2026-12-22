@@ -473,7 +473,7 @@ export default function CesiumControls({
         {onToggleCinematic && (
           <button
             type="button"
-            className={`globe-toolbar-icon${cinematicMode ? ' active cinematic-active' : ''}`}
+            className={`globe-toolbar-icon${cinematicMode ? ' active' : ''}`}
             onClick={onToggleCinematic}
             title={cinematicMode ? t('globe.exitCinematic', locale) : t('globe.cinematicMode', locale)}
             aria-label={t('globe.cinematicMode', locale)}
@@ -505,7 +505,7 @@ export default function CesiumControls({
           </button>
           {activeSection === 'vectors' && (
             <div className="globe-dropdown" style={{ minWidth: 180 }}>
-              <div style={{ padding: '8px 12px', fontSize: '11px', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
+              <div style={{ padding: '8px 12px', fontSize: '12px', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
                 {t('globe.vectors', locale)}
               </div>
               {([

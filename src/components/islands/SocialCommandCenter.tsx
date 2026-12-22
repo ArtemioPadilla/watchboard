@@ -738,7 +738,7 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
                   border: '1px solid var(--border, #30363d)',
                   borderRadius: 6,
                   color: 'var(--text-primary, #e6edf3)',
-                  fontSize: '0.7rem',
+                  fontSize: '0.75rem',
                   padding: '4px 8px',
                   width: 220,
                 }}
@@ -760,7 +760,7 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
         </div>
       </div>
       {(showTokenInput || tokenError) && !ghToken && (
-        <div className="scc-token-help" role={tokenError ? 'alert' : undefined} style={{ fontSize: '0.7rem', color: 'var(--text-secondary, #8b949e)', margin: '4px 0 8px' }}>
+        <div className="scc-token-help" role={tokenError ? 'alert' : undefined} style={{ fontSize: '0.75rem', color: 'var(--text-secondary, #8b949e)', margin: '4px 0 8px' }}>
           {tokenError && <div style={{ color: '#f85149' }}>{t('social.patInvalid', locale)} {tokenError}</div>}
           <div>{t('social.patHelp', locale)}</div>
         </div>
@@ -794,7 +794,7 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
             </div>
             <div className="scc-stat-card">
               <div className="scc-stat-label">{t('social.dailyCapToday', locale)}</div>
-              <div className="scc-stat-value">{stats.todayBreaking}<span style={{ color: '#484f58', fontSize: '0.6em' }}>/4</span></div>
+              <div className="scc-stat-value">{stats.todayBreaking}<span style={{ color: '#484f58', fontSize: '0.75rem' }}>/4</span></div>
               <div className="scc-stat-sub">{t('social.breakingTweets', locale)}</div>
             </div>
             <div className="scc-stat-card">
@@ -944,7 +944,7 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
           {/* Bottom bar */}
           <div className="scc-bottom">
             <div className="scc-bottom-left">
-              <button className="scc-fbtn" onClick={selectAll} style={{ fontSize: '10px' }}>
+              <button className="scc-fbtn" onClick={selectAll} style={{ fontSize: '12px' }}>
                 {filteredQueue.length > 0 && filteredQueue.every((e) => selected.has(e.id)) ? t('social.deselectAll', locale) : t('social.selectAll', locale)}
               </button>
               <span><b>{selected.size}</b> {t('social.selected', locale)}</span>
@@ -1068,7 +1068,7 @@ function QueueCard({
 
         {/* Publishing is by rules: say why one did not go out. */}
         {(entry.dropReason || entry.droppedOn?.bluesky) && (
-          <div className="scc-drop-reason" data-status={entry.status} style={{ fontSize: '0.7rem', color: '#8b949e' }}>
+          <div className="scc-drop-reason" data-status={entry.status} style={{ fontSize: '0.75rem', color: '#8b949e' }}>
             {entry.status} — {entry.dropReason ?? entry.droppedOn?.bluesky}
           </div>
         )}
@@ -1077,7 +1077,7 @@ function QueueCard({
             is shown as a measure; a model grading its own post is not one. */}
         <div className="scc-score-row">
           {judgeMethod === 'rules' && figureTotal > 0 ? (
-            <span className="scc-figures" style={{ fontSize: '0.7rem' }}>
+            <span className="scc-figures" style={{ fontSize: '0.75rem' }}>
               {figuresFound}/{figureTotal} {t('social.figuresFound', locale)}
             </span>
           ) : <span />}

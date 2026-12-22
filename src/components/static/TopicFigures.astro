@@ -61,7 +61,7 @@ const { first, rest } = fold(figureViews(kpis, { now, temporal, locale }), VISIB
   .fig-l { font-size: 2.1rem; }
   .fig-m { font-size: 1.5rem; }
   .fig-s { font-family: 'DM Sans', sans-serif; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
-  .fig-trend { font-size: 0.55em; color: var(--text-secondary); }
+  .fig-trend { font-size: max(0.75rem, 0.55em); color: var(--text-secondary); }
   .fig-change { font-size: 0.875rem; line-height: 1.35; color: var(--text-primary); }
   .fig-date { font-size: 0.8125rem; color: var(--text-secondary); }
   .fig-date.old { color: var(--accent-amber); }

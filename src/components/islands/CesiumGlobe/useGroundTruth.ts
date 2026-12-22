@@ -74,14 +74,14 @@ function renderFactCardCanvas(card: FactCard): HTMLCanvasElement {
   ctx.fillRect(CARD_PADDING, CARD_PADDING, 3, HEADER_HEIGHT);
 
   // Category label
-  ctx.font = "bold 10px 'JetBrains Mono', monospace";
+  ctx.font = "bold 12px 'JetBrains Mono', monospace";
   ctx.fillStyle = catColor;
   ctx.textBaseline = 'middle';
   ctx.fillText(card.category, CARD_PADDING + 8, CARD_PADDING + HEADER_HEIGHT / 2);
 
   // UTC time (right-aligned)
   if (card.utcTime) {
-    ctx.font = "9px 'JetBrains Mono', monospace";
+    ctx.font = "12px 'JetBrains Mono', monospace";
     ctx.fillStyle = 'rgba(232, 233, 237, 0.5)';
     ctx.textAlign = 'right';
     ctx.fillText(card.utcTime, CARD_WIDTH - CARD_PADDING, CARD_PADDING + HEADER_HEIGHT / 2);
@@ -89,7 +89,7 @@ function renderFactCardCanvas(card: FactCard): HTMLCanvasElement {
   }
 
   // Title
-  ctx.font = "bold 11px 'JetBrains Mono', monospace";
+  ctx.font = "bold 12px 'JetBrains Mono', monospace";
   ctx.fillStyle = '#e8e9ed';
   // Truncate title to fit
   let title = card.title;

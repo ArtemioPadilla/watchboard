@@ -86,16 +86,14 @@
   }
 
   .story-circle-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
     color: var(--text-muted);
     text-align: center;
     max-width: 60px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
   }
 
   /* ── Story card ── */
@@ -169,7 +167,7 @@
   }
   .story-name {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
     color: var(--text-primary);
     text-transform: uppercase;
@@ -180,13 +178,13 @@
   }
   .story-date {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
+    font-size: 12px;
     color: var(--text-muted);
     letter-spacing: 0.02em;
   }
   .story-live-badge {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 500;
     /* Lighter than --accent-red, which is 3.9:1 on its own dim background */
     color: #ff7b6b;
@@ -227,7 +225,7 @@
     bottom: 6px;
     right: 8px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 8px;
+    font-size: 12px;
     color: rgba(255, 255, 255, 0.5);
     letter-spacing: 0.02em;
     z-index: 2;
@@ -239,7 +237,7 @@
     top: 8px;
     right: 8px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 600;
     color: rgba(255, 255, 255, 0.8);
     background: rgba(0, 0, 0, 0.5);
@@ -297,7 +295,7 @@
     align-items: center;
     gap: 6px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--accent-amber);
     letter-spacing: 0.1em;
@@ -318,7 +316,7 @@
   }
   .story-briefing-text {
     font-family: 'DM Sans', sans-serif;
-    font-size: 12.5px;
+    font-size: 16px;
     color: var(--text-secondary);
     line-height: 1.5;
     margin: 0;
@@ -354,11 +352,10 @@
     line-height: 1.1;
   }
   .story-kpi-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    line-height: 1.25;
     color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
     margin-top: 2px;
   }
 
@@ -367,7 +364,7 @@
     text-align: center;
     padding: 6px 0 10px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
+    font-size: 12px;
     color: var(--text-muted);
     opacity: 0.5;
     letter-spacing: 0.04em;
@@ -401,7 +398,7 @@
     text-align: center;
     padding: 4px 0;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--text-muted);
     letter-spacing: 0.08em;
@@ -418,7 +415,7 @@
     display: block;
     text-align: center;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--accent-blue);
     text-decoration: none;
     padding: 8px 16px;

@@ -91,7 +91,7 @@ export function safeHref(url: string): string | null {
 /* ── Component ── */
 
 const link: CSSProperties = { color: 'var(--accent-blue)', textDecoration: 'underline' };
-const caption: CSSProperties = { textAlign: 'left', fontSize: '0.72rem', color: 'var(--text-muted)', paddingBottom: '0.4rem' };
+const caption: CSSProperties = { textAlign: 'left', fontSize: '0.75rem', color: 'var(--text-muted)', paddingBottom: '0.4rem' };
 const rowHead: CSSProperties = { ...cell, fontFamily: FONT_MONO, fontWeight: 400 };
 
 function PostLine({ label, post, ties }: { label: string; post: SocialPostRef | null; ties?: number }) {
@@ -192,7 +192,7 @@ export function SocialEngagementPanel({ data, now = new Date() }: { data: Social
         </ul>
       )}
 
-      <details style={{ marginTop: '1rem', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+      <details style={{ marginTop: '1rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
         <summary style={{ cursor: 'pointer' }}>How this is measured</summary>
         <ul>{data.notes.map((n) => <li key={n}>{n}</li>)}</ul>
         {problems.length > 0 && <ul>{problems.map(([k, v]) => <li key={k}>{k}: {v}</li>)}</ul>}

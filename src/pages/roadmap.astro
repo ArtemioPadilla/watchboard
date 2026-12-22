@@ -146,7 +146,7 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
     align-items: center;
     gap: 8px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.55rem;
+    font-size: 0.75rem;
     letter-spacing: 0.18em;
     color: var(--accent-red, #e74c3c);
     background: rgba(231, 76, 60, 0.1);
@@ -161,13 +161,6 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
     height: 8px;
     border-radius: 50%;
     background: var(--accent-red, #e74c3c);
-    box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    0%   { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); }
-    70%  { box-shadow: 0 0 0 8px rgba(231, 76, 60, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
   }
   .roadmap-hero h1 {
     font-family: 'Cormorant Garamond', serif;
@@ -178,7 +171,7 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
   }
   .roadmap-lede {
     font-family: 'DM Sans', sans-serif;
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: var(--text-secondary, #8b949e);
     line-height: 1.6;
     max-width: 640px;
@@ -194,7 +187,7 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
 
   .roadmap-summary {
     margin-bottom: 1.5rem;
-    font-size: 0.85rem;
+    font-size: 1rem;
     color: var(--text-secondary, #8b949e);
     font-family: 'DM Sans', sans-serif;
   }
@@ -205,7 +198,7 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
 
   .ms-note {
     margin: 0.75rem 0 0;
-    font-size: 0.82rem;
+    font-size: 1rem;
     color: var(--text-muted, #8b949e);
     max-width: 62ch;
   }
@@ -242,13 +235,13 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
   }
   .ms-card p {
     margin: 0;
-    font-size: 0.78rem;
+    font-size: 0.9375rem;
     color: var(--text-secondary, #8b949e);
     line-height: 1.4;
   }
   .ms-tag {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.55rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -273,7 +266,7 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
     gap: 10px;
   }
   .roadmap-how li {
-    font-size: 0.85rem;
+    font-size: 1rem;
     color: var(--text-secondary, #8b949e);
     line-height: 1.6;
     padding-left: 1rem;
@@ -300,7 +293,7 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
   }
   .roadmap-suggest p {
     color: var(--text-secondary, #8b949e);
-    font-size: 0.85rem;
+    font-size: 1rem;
     line-height: 1.6;
     margin: 0 0 1rem;
   }

@@ -146,7 +146,7 @@ export function LatencyPanel({ data, now = new Date() }: { data: LatencyFile | n
         </table>
       </div>
       {data.notes.length > 0 && (
-        <ul style={{ margin: '0.75rem 0 0', paddingLeft: '1.1rem', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+        <ul style={{ margin: '0.75rem 0 0', paddingLeft: '1.1rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
           {data.notes.map((n) => <li key={n}>{n}</li>)}
         </ul>
       )}
@@ -170,7 +170,7 @@ function MiniLine({ rows, k, label }: { rows: AudienceRowLite[]; k: SeriesKey; l
   const pts = rows.map((r, i) => ({ i, date: r.date, v: r[k] })).filter((p): p is { i: number; date: string; v: number } => typeof p.v === 'number');
   const W = 260, H = 64, PAD = 6;
   if (pts.length === 0) {
-    return <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', height: H, display: 'flex', alignItems: 'center' }}>not measured</div>;
+    return <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', height: H, display: 'flex', alignItems: 'center' }}>not measured</div>;
   }
   const max = Math.max(...pts.map((p) => p.v), 1);
   const span = Math.max(rows.length - 1, 1);
@@ -190,12 +190,12 @@ function MiniLine({ rows, k, label }: { rows: AudienceRowLite[]; k: SeriesKey; l
             onMouseEnter={() => setHover(j)} onMouseLeave={() => setHover(null)} />
         ))}
       </svg>
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: FONT_MONO, fontSize: '0.65rem', color: 'var(--text-muted)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: FONT_MONO, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
         <span>{pts[0].date.slice(5)}: {pts[0].v.toLocaleString('en-US')}</span>
         <span>{pts[pts.length - 1].date.slice(5)}: {pts[pts.length - 1].v.toLocaleString('en-US')}</span>
       </div>
       {h && (
-        <div style={{ position: 'absolute', top: -4, right: 0, fontFamily: FONT_MONO, fontSize: '0.62rem', color: 'var(--text-secondary)', background: 'var(--bg-card)', padding: '0 4px' }}>
+        <div style={{ position: 'absolute', top: -4, right: 0, fontFamily: FONT_MONO, fontSize: '0.75rem', color: 'var(--text-secondary)', background: 'var(--bg-card)', padding: '0 4px' }}>
           {h.date}: {h.v}
         </div>
       )}
@@ -228,26 +228,26 @@ export function AudiencePanel({ data, visits7d = null }: { data: AudienceFileLit
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '1px', background: 'var(--border)', marginBottom: '1rem' }}>
         {tiles.map(([label, value, sub]) => (
           <div key={label} style={{ background: 'var(--bg-card)', padding: '0.75rem' }}>
-            <div style={{ fontFamily: FONT_MONO, fontSize: '0.58rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>{label}</div>
+            <div style={{ fontFamily: FONT_MONO, fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>{label}</div>
             <div style={{ fontFamily: FONT_SERIF, fontSize: '1.6rem', fontWeight: 700, color: 'var(--text-primary)' }}>{value}</div>
-            {sub && <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{sub}</div>}
+            {sub && <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{sub}</div>}
           </div>
         ))}
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
         {SERIES.map(({ key, label }) => (
           <div key={key}>
-            <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', marginBottom: '0.25rem' }}>{label}</div>
+            <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: '0.25rem' }}>{label}</div>
             <MiniLine rows={rows} k={key} label={label} />
           </div>
         ))}
       </div>
       {data.starHistory && data.starHistory.length > 1 && (
-        <p style={{ margin: '0.75rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+        <p style={{ margin: '0.75rem 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
           GitHub stars since the first, {data.starHistory[0].date}: {starMilestones(data.starHistory).map((s) => `${s.date.slice(0, 7)} ${s.total}`).join(' · ')}.
         </p>
       )}
-      <details style={{ marginTop: '1rem', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+      <details style={{ marginTop: '1rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
         <summary style={{ cursor: 'pointer' }}>Table view and sources</summary>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '0.5rem' }}>
@@ -285,7 +285,7 @@ export function QuotaStrip({ data }: { data: QuotaFileLite | null }) {
     <div data-testid="quota-strip" style={{
       display: 'flex', flexWrap: 'wrap', gap: '1.25rem', alignItems: 'center', padding: '0.6rem 1.25rem', marginBottom: '1rem',
       background: 'var(--bg-card)', border: '1px solid var(--border)', borderLeft: `3px solid ${st.color}`,
-      fontFamily: FONT_MONO, fontSize: '0.65rem', color: 'var(--text-secondary)',
+      fontFamily: FONT_MONO, fontSize: '0.75rem', color: 'var(--text-secondary)',
     }}>
       <span style={{ color: st.color, fontWeight: 700, letterSpacing: '0.08em' }}>{st.icon} CLAUDE QUOTA {st.label}</span>
       <span>{pct}{r.rateLimitType ? ` of ${r.rateLimitType}` : ''}</span>

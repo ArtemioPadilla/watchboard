@@ -29,7 +29,7 @@
   margin: 0;
 }
 .scc-badge {
-  font-size: 10px;
+  font-size: 12px;
   padding: 3px 8px;
   border-radius: 3px;
   background: rgba(88, 166, 255, 0.15);
@@ -48,7 +48,7 @@
   padding: 8px 32px;
   background: rgba(22, 27, 34, 0.6);
   border-bottom: 1px solid rgba(88, 166, 255, 0.08);
-  font-size: 10px;
+  font-size: 12px;
   font-family: 'JetBrains Mono', monospace;
   color: #8b949e;
 }
@@ -77,7 +77,7 @@
   margin-left: auto;
 }
 .scc-auth-badge {
-  font-size: 9px;
+  font-size: 12px;
   padding: 2px 8px;
   border-radius: 3px;
   font-weight: 600;
@@ -88,7 +88,7 @@
   color: #3fb950;
 }
 .scc-auth-btn {
-  font-size: 10px;
+  font-size: 12px;
   padding: 3px 10px;
   border-radius: 4px;
   border: 1px solid rgba(139, 148, 158, 0.25);
@@ -127,7 +127,7 @@
   font-family: 'JetBrains Mono', monospace;
 }
 .scc-fbtn {
-  font-size: 11px;
+  font-size: 12px;
   padding: 5px 12px;
   border-radius: 14px;
   border: 1px solid rgba(139, 148, 158, 0.25);
@@ -190,7 +190,7 @@
   flex-direction: column;
   gap: 7px;
   border-right: 1px solid rgba(88, 166, 255, 0.08);
-  font-size: 10px;
+  font-size: 12px;
   font-family: 'JetBrains Mono', monospace;
   color: #8b949e;
 }
@@ -208,7 +208,7 @@
   cursor: pointer;
 }
 .scc-type-badge {
-  font-size: 9px;
+  font-size: 12px;
   padding: 2px 7px;
   border-radius: 3px;
   letter-spacing: 0.08em;
@@ -220,7 +220,7 @@
   font-weight: 500;
 }
 .scc-voice-tag {
-  font-size: 9px;
+  font-size: 12px;
   padding: 2px 6px;
   border-radius: 3px;
   background: rgba(139, 148, 158, 0.1);
@@ -228,7 +228,7 @@
   letter-spacing: 0.06em;
 }
 .scc-lang-tag {
-  font-size: 9px;
+  font-size: 12px;
   padding: 2px 6px;
   border-radius: 3px;
   background: rgba(163, 113, 247, 0.1);
@@ -255,7 +255,7 @@
   transition: width 0.3s;
 }
 .scc-verdict-badge {
-  font-size: 9px;
+  font-size: 12px;
   padding: 2px 8px;
   border-radius: 3px;
   font-weight: 700;
@@ -268,12 +268,12 @@
   border: 1px solid rgba(88, 166, 255, 0.1);
   border-radius: 8px;
   padding: 12px 14px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
   flex: 1;
 }
 .scc-judge-label {
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   color: #58a6ff;
   font-weight: 600;
@@ -287,7 +287,7 @@
   display: flex;
   align-items: flex-start;
   gap: 6px;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
   margin-bottom: 5px;
   color: #8b949e;
@@ -299,7 +299,7 @@
 
 /* Cost + actions row */
 .scc-cost-tag {
-  font-size: 10px;
+  font-size: 12px;
   color: #8b949e;
 }
 .scc-cost-tag b {
@@ -311,7 +311,7 @@
   margin-top: 4px;
 }
 .scc-action-btn {
-  font-size: 10px;
+  font-size: 12px;
   padding: 4px 10px;
   border-radius: 4px;
   border: 1px solid rgba(139, 148, 158, 0.25);
@@ -439,7 +439,7 @@
   word-wrap: break-word;
 }
 .scc-thread-toggle {
-  font-size: 11px;
+  font-size: 12px;
   color: #1d9bf0;
   background: none;
   border: none;
@@ -486,7 +486,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  font-size: 11px;
+  font-size: 12px;
   color: #8b949e;
 }
 .scc-bottom-left b {
@@ -498,7 +498,7 @@
   gap: 12px;
 }
 .scc-batch-btn {
-  font-size: 11px;
+  font-size: 12px;
   padding: 6px 16px;
   border-radius: 6px;
   border: 1px solid rgba(63, 185, 80, 0.3);
@@ -557,7 +557,7 @@
   gap: 8px;
 }
 .scc-empty-sub {
-  font-size: 11px;
+  font-size: 12px;
   color: #30363d;
 }
 
@@ -577,7 +577,7 @@
 }
 .scc-tab {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: #484f58;
@@ -597,7 +597,7 @@
   border-bottom-color: #58a6ff;
 }
 .scc-tab-count {
-  font-size: 9px;
+  font-size: 12px;
   padding: 1px 6px;
   border-radius: 8px;
   background: rgba(139, 148, 158, 0.12);
@@ -627,7 +627,7 @@
 }
 .scc-stat-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   color: #484f58;
   margin-bottom: 6px;
@@ -641,7 +641,7 @@
 }
 .scc-stat-sub {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 12px;
   color: #484f58;
   margin-top: 4px;
 }
@@ -660,7 +660,7 @@
 }
 .scc-chart-title {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   color: #484f58;
   margin-bottom: 12px;
@@ -670,7 +670,7 @@
   justify-content: space-between;
   margin-top: 4px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 8px;
+  font-size: 12px;
   color: #30363d;
 }
 
@@ -685,7 +685,7 @@
   align-items: center;
   gap: 8px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 12px;
 }
 .scc-breakdown-dot {
   width: 6px;
@@ -728,7 +728,7 @@
   justify-content: space-between;
   margin-bottom: 12px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   color: #484f58;
 }
@@ -738,7 +738,7 @@
   color: #58a6ff;
   cursor: pointer;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 12px;
   padding: 4px 8px;
 }
 .scc-link-btn:hover { text-decoration: underline; }
@@ -773,7 +773,7 @@
 }
 .scc-tracker-badge {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-size: 12px;
   padding: 2px 7px;
   border-radius: 3px;
   letter-spacing: 0.06em;
@@ -781,13 +781,13 @@
 }
 .scc-activity-time {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 12px;
   color: #484f58;
   margin-left: auto;
 }
 .scc-activity-cost {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 12px;
   color: #30363d;
 }
 .scc-activity-link {
@@ -828,7 +828,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
+  font-size: 12px;
   color: #8b949e;
 }
 .scc-date-picker input {
@@ -837,7 +837,7 @@
   border-radius: 4px;
   color: #e6edf3;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   padding: 4px 8px;
 }
 .scc-date-picker input::-webkit-calendar-picker-indicator {
@@ -851,7 +851,7 @@
   gap: 12px;
 }
 .scc-stat-pill {
-  font-size: 10px;
+  font-size: 12px;
   padding: 3px 10px;
   border-radius: 10px;
   background: rgba(139, 148, 158, 0.08);

@@ -261,16 +261,16 @@ const KIND_LABEL: Record<SelfHealActionKind, string> = {
 function Tile({ label, value, sub }: { label: string; value: ReactNode; sub?: ReactNode }) {
   return (
     <div style={{ background: 'var(--bg-card)', padding: '0.75rem' }}>
-      <div style={{ fontFamily: FONT_MONO, fontSize: '0.58rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>{label}</div>
+      <div style={{ fontFamily: FONT_MONO, fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>{label}</div>
       <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.6rem', fontWeight: 700, color: 'var(--text-primary)' }}>{value}</div>
-      {sub && <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{sub}</div>}
+      {sub && <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{sub}</div>}
     </div>
   );
 }
 
 const tilesGrid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '1px', background: 'var(--border)', marginBottom: '1rem' } as const;
-const h3Style = { fontFamily: FONT_MONO, fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-secondary)', margin: '1rem 0 0.4rem' } as const;
-const noteStyle = { fontSize: '0.72rem', color: 'var(--text-muted)', margin: '0.25rem 0' } as const;
+const h3Style = { fontFamily: FONT_MONO, fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-secondary)', margin: '1rem 0 0.4rem' } as const;
+const noteStyle = { fontSize: '0.75rem', color: 'var(--text-muted)', margin: '0.25rem 0' } as const;
 
 function IncidentTable({ rows, open, caption }: { rows: IncidentRow[]; open: boolean; caption: string }) {
   return (
@@ -296,7 +296,7 @@ function IncidentTable({ rows, open, caption }: { rows: IncidentRow[]; open: boo
               <td style={cell}>{utc(r.since)}</td>
               <td style={num}>{formatMinutes(open ? r.ageMin : r.repairMin)}</td>
               <td style={num}>{formatMinutes(r.detectMin)}</td>
-              <td style={{ ...cell, fontSize: '0.7rem' }}>{r.detail}</td>
+              <td style={{ ...cell, fontSize: '0.75rem' }}>{r.detail}</td>
             </tr>
           ))}
         </tbody>
@@ -364,7 +364,7 @@ function SelfHealBody({ data, now }: { data: SelfHealFileLite; now: Date }) {
                     <td style={{ ...cell, fontFamily: FONT_MONO, color: failed ? 'var(--accent-red)' : 'var(--text-secondary)' }}>
                       {a.outcome === undefined ? 'pending' : failed ? `failed: ${a.outcome}` : a.outcome}
                     </td>
-                    <td style={{ ...cell, fontSize: '0.7rem' }}>{a.reason}</td>
+                    <td style={{ ...cell, fontSize: '0.75rem' }}>{a.reason}</td>
                   </tr>
                 );
               })}
@@ -406,7 +406,7 @@ function MonitorsBody({ hero, kpi, now }: { hero: HeroFreshnessLite | null; kpi:
         )}
       </div>
       {kpi && kpi.contradictions.length > 0 && (
-        <details style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+        <details style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
           <summary style={{ cursor: 'pointer' }}>Contradicted KPIs ({kpi.contradictions.length})</summary>
           <ul style={{ margin: '0.5rem 0 0', paddingLeft: '1.1rem' }}>
             {kpi.contradictions.slice(0, 20).map((c) => (
