@@ -182,9 +182,7 @@ export function homepageTracker(t: TrackerConfig, locale: Locale, now = Date.now
     recentEventCount,
     avgSourceTier,
     sectionsUpdatedCount,
-    // Score + window only: the factor breakdown rides in /api/cards/{slug}.json
-    // so the homepage HTML does not grow by 125 × factors (BL-026).
-    activity: activity ? { score: activity.score, windowDays: activity.windowDays } : undefined,
+    activity: activity ? { score: activity.score } : undefined,
   };
 }
 

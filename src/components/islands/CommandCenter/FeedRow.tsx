@@ -1,8 +1,7 @@
 import { memo, useRef, useEffect } from 'react';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { relativeTime } from '../../../lib/event-utils';
-import { t, trackerHref, type Locale } from '../../../i18n/translations';
-import { describeFactors } from '../../../lib/activity-index';
+import { eventCount, t, trackerHref, type Locale } from '../../../i18n/translations';
 import { isNewTabClick } from '../../../lib/link-click';
 import { localizedHeadline } from '../../../lib/fallback-lang';
 import { isKeyboardClick, requestOpenLinkFocus } from './keyboard-open';
@@ -15,6 +14,8 @@ interface Props {
   isCompared: boolean;
   isLive: boolean;
   isDimmed: boolean;
+  /** The list is ordered by activity: say how many events put the topic there. */
+  showEvents?: boolean;
   basePath: string;
   locale: Locale;
   onSelect: (slug: string | null) => void;
@@ -30,6 +31,7 @@ export default memo(function FeedRow({
   isCompared,
   isLive,
   isDimmed,
+  showEvents = false,
   basePath,
   locale,
   onSelect,
@@ -102,14 +104,9 @@ export default memo(function FeedRow({
         <span className="cc-feed-time" suppressHydrationWarning>
           {relativeTime(tracker.lastUpdated, locale)}
         </span>
-        {tracker.activity && (
-          <span
-            className={`cc-feed-activity${tracker.activity.score >= 60 ? ' hot' : tracker.activity.score >= 30 ? ' warm' : ''}`}
-            title={`${t('sidebar.activity', locale)} ${tracker.activity.score}/100${tracker.activityFactors ? ` · ${describeFactors({ factors: tracker.activityFactors as never, windowDays: tracker.activity.windowDays }) || '—'}` : ''}`}
-            aria-label={`${t('sidebar.activity', locale)} ${tracker.activity.score}`}
-            data-testid="activity-badge"
-          >
-            {tracker.activity.score}
+        {showEvents && (
+          <span className="cc-feed-events" title={t('sidebar.eventsHint', locale)} data-testid="feed-events" data-activity={tracker.activity?.score}>
+            {eventCount(tracker.recentEventCount ?? 0, locale)}
           </span>
         )}
         <div className="cc-feed-actions">

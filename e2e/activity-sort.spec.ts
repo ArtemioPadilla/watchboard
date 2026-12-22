@@ -1,20 +1,15 @@
 import { test, expect } from '@playwright/test';
 import { TOUR_DONE, waitForCommandCenter } from './helpers/hydration';
 
-// E7.H2: the sidebar exposes the activity index and can order by it.
+// E7.H2: the sidebar can order by the activity index, in words (plan 6.4).
 
 test.describe('Activity index in the sidebar', () => {
   test.beforeEach(async ({ page }) => { await page.addInitScript(TOUR_DONE); });
-  test('rows carry an activity badge with the factors in the tooltip', async ({ page }) => {
+  test('by relevance, a row carries no number to explain', async ({ page }) => {
     await page.goto('./#map', { waitUntil: 'load' });
     await waitForCommandCenter(page);
-    const badges = page.locator('.cc-sidebar [data-testid="activity-badge"]');
-    expect(await badges.count()).toBeGreaterThan(5);
-    const first = badges.first();
-    const text = (await first.textContent())?.trim() ?? '';
-    expect(Number(text)).toBeGreaterThanOrEqual(0);
-    expect(Number(text)).toBeLessThanOrEqual(100);
-    await expect(first).toHaveAttribute('title', /\/100/);
+    expect(await page.locator('.cc-sidebar .cc-feed-row').count()).toBeGreaterThan(5);
+    await expect(page.getByTestId('feed-events')).toHaveCount(0);
   });
 
   test('switching to Activity orders rows by descending score and persists', async ({ page }) => {
@@ -26,8 +21,10 @@ test.describe('Activity index in the sidebar', () => {
     await expect(toggle.locator('[data-sort="activity"]')).toHaveAttribute('aria-checked', 'true');
     // Activity sort renders a flat list (no recency buckets), so DOM order is the score order.
     await expect(page.locator('.cc-sidebar .cc-feed-divider')).toHaveCount(0);
-    const scores = await page.locator('.cc-sidebar .cc-feed-row [data-testid="activity-badge"]').allTextContents();
-    const nums = scores.map(Number);
+    // Each row says why it is there: how many events it had this week.
+    const rows = page.locator('.cc-sidebar .cc-feed-row').getByTestId('feed-events');
+    for (const said of await rows.allTextContents()) expect(said.trim()).toMatch(/^\d+ events?$/);
+    const nums = await rows.evaluateAll((l) => l.map((e) => Number(e.getAttribute('data-activity'))));
     expect(nums.length).toBeGreaterThan(20);
     for (let i = 1; i < nums.length; i++) expect(nums[i]).toBeLessThanOrEqual(nums[i - 1]);
     expect(nums[0]).toBeGreaterThan(nums[nums.length - 1]);

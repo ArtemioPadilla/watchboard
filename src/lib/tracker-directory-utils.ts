@@ -1,5 +1,5 @@
 /**
- * Pure business logic for the TrackerDirectory component.
+ * What the homepage map knows of each topic, and how it filters them.
  * Extracted for testability and reuse.
  */
 
@@ -35,8 +35,6 @@ export interface TrackerCardShell {
   aggregate?: boolean;
   startDate: string;
   endDate?: string;
-  /** Not sent to the homepage (no CommandCenter surface reads it); TrackerDirectory only. */
-  sections?: string[];
   seriesId?: string;
   seriesName?: string;
   seriesOrder?: number;
@@ -65,8 +63,8 @@ export interface TrackerCardShell {
   recentEventCount?: number;
   avgSourceTier?: number;
   sectionsUpdatedCount?: number;
-  /** Activity index (E7): score and window; the factor breakdown lives in the detail payload. */
-  activity?: { score: number; windowDays: number };
+  /** Activity index (E7); the public API carries its factors. */
+  activity?: { score: number };
 }
 
 /**
@@ -84,8 +82,6 @@ export interface TrackerCardDetail {
   eventImages?: Array<{ url: string; source: string; tier: number; eventTitle?: string; eventDetail?: string }>;
   descriptionEs?: string;
   topKpisEs?: Array<{ value: string; label: string }>;
-  /** Activity factors (E7) for the badge tooltip; fetched with the rest of the detail. */
-  activityFactors?: { name: string; value: number; contribution: number; weight: number }[];
 }
 
 /**
@@ -95,14 +91,6 @@ export interface TrackerCardDetail {
  * fetch resolves.
  */
 export type TrackerCardData = TrackerCardShell & Partial<Omit<TrackerCardDetail, 'slug'>>;
-
-export interface TrackerGroup {
-  type: 'live' | 'series' | 'historical' | 'archived';
-  label: string;
-  labelIcon?: string;
-  trackers: TrackerCardData[];
-  seriesName?: string;
-}
 
 export interface Freshness {
   label: string;
@@ -124,11 +112,6 @@ export const DOMAIN_COLORS: Record<string, string> = {
   culture: '#e91e63',
   history: '#795548',
 };
-
-export const DOMAIN_ORDER = [
-  'conflict', 'security', 'governance', 'disaster',
-  'human-rights', 'science', 'space', 'economy', 'culture', 'history',
-] as const;
 
 // ── Filtering ──
 
@@ -164,59 +147,6 @@ export function filterTrackers(
   return result;
 }
 
-// ── Grouping ──
-
-export function groupTrackers(trackers: TrackerCardData[]): TrackerGroup[] {
-  const groups: TrackerGroup[] = [];
-
-  // 1. Live operations (non-historical, non-archived, no series)
-  const live = trackers.filter(
-    t => t.status !== 'archived' && t.temporal !== 'historical' && !t.seriesId,
-  );
-  if (live.length > 0) {
-    groups.push({ type: 'live', label: 'Live Operations', labelIcon: '◉', trackers: live });
-  }
-
-  // 2. Series groups
-  const seriesMap = new Map<string, { name: string; trackers: TrackerCardData[] }>();
-  for (const t of trackers) {
-    if (!t.seriesId || t.status === 'archived') continue;
-    if (!seriesMap.has(t.seriesId)) {
-      seriesMap.set(t.seriesId, { name: t.seriesName || t.seriesId, trackers: [] });
-    }
-    seriesMap.get(t.seriesId)!.trackers.push(t);
-  }
-  for (const [, data] of seriesMap) {
-    data.trackers.sort((a, b) => {
-      if (a.isHub && !b.isHub) return -1;
-      if (!a.isHub && b.isHub) return 1;
-      return (a.seriesOrder ?? 0) - (b.seriesOrder ?? 0);
-    });
-    groups.push({
-      type: 'series',
-      label: data.name,
-      seriesName: data.name,
-      trackers: data.trackers,
-    });
-  }
-
-  // 3. Historical (non-archived, historical, no series)
-  const historical = trackers.filter(
-    t => t.status !== 'archived' && t.temporal === 'historical' && !t.seriesId,
-  );
-  if (historical.length > 0) {
-    groups.push({ type: 'historical', label: 'Historical Analysis', labelIcon: '⏰', trackers: historical });
-  }
-
-  // 4. Archived
-  const archived = trackers.filter(t => t.status === 'archived');
-  if (archived.length > 0) {
-    groups.push({ type: 'archived', label: 'Archived', labelIcon: '◻', trackers: archived });
-  }
-
-  return groups;
-}
-
 // ── Freshness ──
 
 export function computeFreshness(lastUpdated: string): Freshness {
@@ -243,20 +173,4 @@ export function buildDateline(tracker: TrackerCardData): string {
   const startYear = tracker.startDate.slice(0, 4);
   const endYear = tracker.endDate ? tracker.endDate.slice(0, 4) : 'Present';
   return startYear === endYear ? startYear : `${startYear}–${endYear}`;
-}
-
-// ── Domain counts ──
-
-export function computeDomainCounts(trackers: TrackerCardData[]): Record<string, number> {
-  const counts: Record<string, number> = {};
-  for (const t of trackers) {
-    if (t.domain) {
-      counts[t.domain] = (counts[t.domain] || 0) + 1;
-    }
-  }
-  return counts;
-}
-
-export function getVisibleDomains(counts: Record<string, number>): string[] {
-  return DOMAIN_ORDER.filter(d => (counts[d] || 0) > 0);
 }

@@ -131,23 +131,6 @@ function round2(x: number): number {
   return Math.round(x * 100) / 100;
 }
 
-/** Compact "why" text for tooltips: "events 7d: 12 (+35) · breaking (+20) · …". */
-export function describeFactors(a: Pick<ActivityIndex, 'factors' | 'windowDays'>): string {
-  return a.factors
-    .filter((x) => x.contribution > 0)
-    .map((x) => {
-      switch (x.name) {
-        case 'recentEvents': return `events ${a.windowDays}d: ${x.value} (+${Math.round(x.contribution)})`;
-        case 'breaking': return `breaking (+${Math.round(x.contribution)})`;
-        case 'digestFreshness': return `digest ${x.value}d ago (+${Math.round(x.contribution)})`;
-        case 'sectionsUpdated': return `sections: ${x.value} (+${Math.round(x.contribution)})`;
-        case 'kpiDeltas': return `kpi deltas: ${x.value} (+${Math.round(x.contribution)})`;
-        case 'sourceQuality': return `mean tier ${x.value} (+${Math.round(x.contribution)})`;
-      }
-    })
-    .join(' · ');
-}
-
 /** Count KPI rows whose structured delta is non-zero. */
 export function countKpiDeltas(kpis: { deltaDetail?: { value: number } | null }[] | undefined | null): number {
   if (!kpis) return 0;

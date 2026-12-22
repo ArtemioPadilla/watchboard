@@ -354,7 +354,7 @@ watchboard/
 │   ├── iran-conflict/
 │   │   ├── tracker.json               # Config: sections, map, AI prompts
 │   │   └── data/                      # JSON data + events/ partitions
-│   └── ...                            # 60+ more trackers
+│   └── ...                            # about 140 in all
 ├── src/
 │   ├── pages/
 │   │   ├── index.astro                # Home: tracker card index
@@ -369,16 +369,16 @@ watchboard/
 │   ├── layouts/BaseLayout.astro       # HTML shell, SEO, fonts
 │   ├── components/
 │   │   ├── static/                    # Server-rendered (zero client JS)
-│   │   │   ├── Header.astro
-│   │   │   ├── Hero.astro
-│   │   │   ├── KpiStrip.astro
+│   │   │   ├── SiteHeader.astro
+│   │   │   ├── EditionPage.astro     # /today/: the day's stories
+│   │   │   ├── TrackerDashboard.astro # A topic's page
+│   │   │   ├── EventPage.astro
 │   │   │   ├── CasualtyTable.astro
 │   │   │   ├── PoliticalGrid.astro
 │   │   │   └── ...
 │   │   └── islands/                   # Client-hydrated React components
 │   │       ├── IntelMap.tsx           # Leaflet 2D map
 │   │       ├── TopicChapters.tsx      # The history in chapters, each with its map
-│   │       ├── MilitaryTabs.tsx       # Tabbed military view
 │   │       └── CesiumGlobe/           # 3D globe + hooks
 │   ├── lib/
 │   │   ├── tracker-config.ts          # TrackerConfigSchema (Zod) + types
@@ -389,8 +389,7 @@ watchboard/
 │   └── styles/global.css              # Dark theme, CSS custom properties
 ├── scripts/
 │   ├── update-data.ts                 # AI nightly updater (multi-tracker)
-│   ├── hourly-scan.ts                 # RSS polling + candidate extraction
-│   └── hourly-triage.ts               # AI classification of news candidates
+│   └── hourly-scan.ts                 # RSS polling + candidate extraction
 ├── .github/workflows/
 │   ├── deploy.yml                     # Build + deploy to GitHub Pages
 │   ├── update-data.yml                # Nightly AI data refresh

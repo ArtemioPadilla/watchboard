@@ -17,7 +17,6 @@ function makeTracker(overrides: Partial<TrackerCardData> = {}): TrackerCardData 
     region: 'middle-east',
     country: 'IR',
     startDate: '2026-01-01',
-    sections: ['timeline', 'map'],
     dayCount: 80,
     lastUpdated: '2026-03-20T12:00:00Z',
     topKpis: [],

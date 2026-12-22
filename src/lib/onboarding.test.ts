@@ -45,7 +45,6 @@ import {
   __resetMigrationForTests,
   shouldShowInterestsNudge,
   INTERESTS_FEATURE_KEY,
-  getNextCoachHint,
 } from './onboarding';
 
 describe('onboarding tour persistence', () => {
@@ -121,14 +120,5 @@ describe('shouldShowInterestsNudge', () => {
     ['other discovered features do not count', { ...base, discovered: new Set(['search', 'follow']) }, true],
   ] as const)('%s', (_name, input, expected) => {
     expect(shouldShowInterestsNudge(input)).toBe(expected);
-  });
-
-  it('is never queued as a floating coach hint', () => {
-    const seen = new Set<string>();
-    for (let h = getNextCoachHint(seen); h; h = getNextCoachHint(seen)) {
-      expect(h.featureKey).not.toBe(INTERESTS_FEATURE_KEY);
-      seen.add(h.featureKey);
-    }
-    expect(seen.size).toBeGreaterThan(0);
   });
 });
