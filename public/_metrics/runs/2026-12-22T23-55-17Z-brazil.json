@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-22T23:55:17Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "brazil"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/22/brasil-aprueba-al-embajador-de-trump-y-eeuu-devolvera-el-visado-a-la-embajadora-de-lula/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
