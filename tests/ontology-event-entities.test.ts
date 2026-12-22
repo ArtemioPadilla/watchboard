@@ -8,7 +8,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { DISCOVERED_ENTITY_FILE, DiscoveredEntityFileSchema, ENTITY_FILE, EntityFileSchema, EventEntitiesFileSchema, type EventEntitiesFile } from '../src/lib/ontology/schemas';
-import { precisionOf, SAMPLE_SIZE, type Sample } from '../scripts/ontology/sample-entities';
+import { fold } from '../scripts/ontology/lib/entity-extract';
+import { precisionOf, SAMPLE_SIZE, type Sample, type SampleRow } from '../scripts/ontology/sample-entities';
 
 const ROOT = process.cwd();
 const DIR = path.join(ROOT, 'ontology', 'event-entities');
@@ -20,7 +21,21 @@ const curatedIds = new Set(
 );
 // The daily candidate queue's additions (scripts/ontology/discover-entities.ts).
 const discoveredPath = path.join(ROOT, 'ontology', 'entities', DISCOVERED_ENTITY_FILE);
-const discoveredIds = new Set(fs.existsSync(discoveredPath) ? DiscoveredEntityFileSchema.parse(JSON.parse(fs.readFileSync(discoveredPath, 'utf8'))).entities.map((e) => e.id) : []);
+const discovered = fs.existsSync(discoveredPath) ? DiscoveredEntityFileSchema.parse(JSON.parse(fs.readFileSync(discoveredPath, 'utf8'))).entities : [];
+const discoveredIds = new Set(discovered.map((e) => e.id));
+const plain = (s: string): string => fold(s).toLowerCase();
+const namesOf = new Map(discovered.map((e) => [e.id, [e.corpus.term, ...Object.values(e.labels), ...Object.values(e.aliases).flat()].map(plain)]));
+/**
+ * The longest name wins, so a name the candidate queue adds can take the words
+ * of a labelled one: once "Senate Democrats" is an entity, that title no longer
+ * gives "Democrats" (2026-12-22). True only when the event carries the longer
+ * name's entity and the labelled mention stands inside that name.
+ */
+const takenByLongerName = (row: SampleRow, entities: string[]): boolean => {
+  const surface = plain(row.surface);
+  const context = plain(row.context);
+  return entities.some((id) => (namesOf.get(id) ?? []).some((n) => n !== surface && n.includes(surface) && context.includes(n)));
+};
 const catalogIds = new Set([...curatedIds, ...discoveredIds]);
 const files = new Map<string, EventEntitiesFile>(
   fs
@@ -63,8 +78,10 @@ describe('labelled sample', () => {
     for (const e of sample.events) {
       const committed = files.get(e.tracker)?.events[e.event];
       expect(committed, `${e.tracker}/${e.event}`).toBeDefined();
-      // Entities the candidate queue added later are not part of the labelled sample.
-      expect(e.rows.map((r) => r.id)).toEqual(committed!.entities.filter((id) => !discoveredIds.has(id)));
+      // Entities the candidate queue added later are not part of the labelled
+      // sample, and a labelled one may have given its words to one of them.
+      const rows = e.rows.filter((r) => committed!.entities.includes(r.id) || !takenByLongerName(r, committed!.entities));
+      expect(rows.map((r) => r.id), `${e.tracker}/${e.event}`).toEqual(committed!.entities.filter((id) => !discoveredIds.has(id)));
     }
   });
 });
