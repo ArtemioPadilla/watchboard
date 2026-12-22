@@ -1,6 +1,6 @@
 import type { Env } from '../index';
 import { sendPushNotification } from '../web-push';
-import { deleteSubscription, isAllowedPushEndpoint } from '../lib/push-subs';
+import { deleteSubscription, indexNames, isAllowedPushEndpoint } from '../lib/push-subs';
 
 interface RssItem {
   title: string;
@@ -144,7 +144,7 @@ export async function handleCron(env: Env): Promise<Response> {
   }
 
   let totalPushed = 0;
-  // subKey → trackers, for subscriptions to delete with their index entries:
+  // subKey → index names, for subscriptions to delete with their index entries:
   // push service said "gone", or the endpoint is not a browser push service
   // (registered before POST /subscribe checked it — never POSTed to).
   const toDelete = new Map<string, string[] | undefined>();
@@ -187,7 +187,7 @@ export async function handleCron(env: Env): Promise<Response> {
         continue;
       }
       if (!isAllowedPushEndpoint(sub.endpoint)) {
-        toDelete.set(subKey, sub.trackers);
+        toDelete.set(subKey, indexNames(sub));
         continue;
       }
 
@@ -206,7 +206,7 @@ export async function handleCron(env: Env): Promise<Response> {
         );
 
         if (result.success) totalPushed++;
-        if (result.gone) toDelete.set(subKey, sub.trackers);
+        if (result.gone) toDelete.set(subKey, indexNames(sub));
       } catch (e) {
         console.error(`Push failed for ${subKey}:`, e);
       }
@@ -219,8 +219,8 @@ export async function handleCron(env: Env): Promise<Response> {
   }
 
   // Clean stale subscriptions, index entries included.
-  for (const [subKey, trackers] of toDelete) {
-    await deleteSubscription(env.PUSH_SUBSCRIPTIONS, subKey, trackers);
+  for (const [subKey, names] of toDelete) {
+    await deleteSubscription(env.PUSH_SUBSCRIPTIONS, subKey, names);
   }
   const staleEndpoints = [...toDelete.keys()];
 

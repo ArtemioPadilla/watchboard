@@ -87,6 +87,7 @@ import { handleSubscribe } from './handlers/subscribe';
 import { handleUnsubscribe } from './handlers/unsubscribe';
 import { handlePreferences } from './handlers/preferences';
 import { handleCron } from './handlers/cron';
+import { editionStatus, sendEdition } from './handlers/edition';
 import { handleNewsletter } from './handlers/newsletter';
 import { dispatchStatus, runScheduledDispatch } from './handlers/dispatch';
 import { handleAlerts, type AlertsCache } from './handlers/alerts';
@@ -172,7 +173,7 @@ export default {
             return jsonResponse({ error: 'Method not allowed' }, 405);
           }
           // Read-only: reports the scheduler, never triggers it.
-          return jsonResponse({ ok: true, dispatch: await dispatchStatus(env) });
+          return jsonResponse({ ok: true, dispatch: await dispatchStatus(env), edition: await editionStatus(env) });
         case '/alerts':
           return corsResponse(await handleAlerts(request, env, {
             now: Date.now,
@@ -202,14 +203,17 @@ export default {
     }
   },
 
-  // Cron handler — runs every 15 minutes. The two jobs are independent: a
-  // failing RSS poll must not stop the workflow dispatch, nor the reverse.
+  // Cron handler — runs every 15 minutes. The jobs are independent: a
+  // failing RSS poll must not stop the workflow dispatch or the edition's
+  // notice, nor the reverse.
   async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
     ctx.waitUntil(
       runScheduledDispatch(event, env).catch((err) => {
         console.error('[dispatch] unexpected error:', err);
       }),
     );
+    // First: its requests are bounded, the topics' alerts take what is left.
+    await sendEdition(env).catch((err) => { console.error('[edition] unexpected error:', err); });
     await handleCron(env);
   },
 };

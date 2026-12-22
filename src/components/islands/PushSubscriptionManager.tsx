@@ -13,6 +13,7 @@ import { IslandErrorFallback } from './shared/IslandErrorFallback';
 import { useFocusTrap } from './Onboarding/useFocusTrap';
 import { ALERTS_TEXT } from '../../lib/alerts-text';
 import { OPEN_ALERTS_EVENT, takePendingAlerts } from '../../lib/open-alerts';
+import { EDITION_ALERT, editionCategoriesOf, editionCategory } from '../../lib/edition-alerts';
 import { loadFollows } from '../../lib/follows';
 import { scrollWithin } from '../../lib/scroll-within';
 import type { Locale } from '../../i18n/translations';
@@ -51,7 +52,7 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
   const [isOpen, setIsOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  /** The topic the panel was opened for: kept when the saved choice arrives after it. */
+  /** The topic (or the edition) the panel was opened for: kept when the saved choice arrives after it. */
   const askedFor = useRef<string | undefined>(undefined);
 
   // Group trackers by domain
@@ -82,8 +83,9 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
         setState('subscribed');
         const prefs = getLocalPrefs();
         if (prefs) {
-          setSelectedTrackers(new Set(askedFor.current ? [...prefs.trackers, askedFor.current] : prefs.trackers));
-          setCategories(new Set(prefs.categories));
+          const asked = askedFor.current;
+          setSelectedTrackers(new Set(asked && asked !== EDITION_ALERT ? [...prefs.trackers, asked] : prefs.trackers));
+          setCategories(new Set(asked === EDITION_ALERT && !editionCategoriesOf(prefs.categories).length ? [...prefs.categories, editionCategory(locale)] : prefs.categories));
         }
       } else {
         setState('unsubscribed');
@@ -104,25 +106,26 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
     }
   }, []);
 
-  /** From the bell, or from a topic's "alert me if something urgent happens". */
+  /** From the bell, from a topic's "alert me if something urgent happens" or from the end of the edition. */
   const open = useCallback((topic?: string) => {
     setIsOpen(true);
     setError(null);
     askedFor.current = topic;
-    if (topic) setSelectedTrackers((prev) => new Set(prev).add(topic));
+    if (topic === EDITION_ALERT) setCategories((prev) => (editionCategoriesOf([...prev]).length ? prev : new Set(prev).add(editionCategory(locale))));
+    else if (topic) setSelectedTrackers((prev) => new Set(prev).add(topic));
     // 'loading' may last: it waits for the service worker, and a slow one must
     // not leave the press without an answer.
     if (state !== 'subscribed') {
-      if (topic) setCategories(new Set(['breaking']));
+      if (topic) setCategories(new Set(topic === EDITION_ALERT ? ['breaking', editionCategory(locale)] : ['breaking']));
       // Who follows topics most likely wants alerts of those; nothing is sent until they press the button.
       else setSelectedTrackers((prev) => (prev.size ? prev : new Set(loadFollows())));
     }
     if (state !== 'denied' && (list === 'idle' || list === 'failed')) void loadList();
-  }, [state, list, loadList]);
+  }, [state, list, loadList, locale]);
 
   // The topic it was opened for, in sight among a hundred others.
   useEffect(() => {
-    if (!isOpen || list !== 'ready' || !askedFor.current) return;
+    if (!isOpen || list !== 'ready' || !askedFor.current || askedFor.current === EDITION_ALERT) return;
     const chip = document.querySelector<HTMLElement>(`.push-tracker-chip[data-slug="${CSS.escape(askedFor.current)}"]`);
     if (chip) scrollWithin(chip, { behavior: 'instant' });
   }, [isOpen, list]);
@@ -154,6 +157,14 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
     });
   }, []);
 
+  /** Asked for in the page's language; whoever has it in the other one turns that off. */
+  const toggleEdition = useCallback(() => {
+    setCategories((prev) => {
+      const had = editionCategoriesOf([...prev]);
+      return new Set(had.length ? [...prev].filter((c) => !had.includes(c)) : [...prev, editionCategory(locale)]);
+    });
+  }, [locale]);
+
   const selectAll = useCallback(() => {
     setSelectedTrackers(new Set(trackers.map(t => t.slug)));
   }, [trackers]);
@@ -163,7 +174,7 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
   }, []);
 
   const handleSubscribe = useCallback(async () => {
-    if (selectedTrackers.size === 0) {
+    if (selectedTrackers.size === 0 && editionCategoriesOf([...categories]).length === 0) {
       setError(w.pickOne);
       return;
     }
@@ -182,7 +193,7 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
   }, [selectedTrackers, categories, w]);
 
   const handleUpdate = useCallback(async () => {
-    if (selectedTrackers.size === 0) {
+    if (selectedTrackers.size === 0 && editionCategoriesOf([...categories]).length === 0) {
       setError(w.pickOne);
       return;
     }
@@ -217,6 +228,7 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
   if (state === 'unsupported') return null;
 
   const chosen = selectedTrackers.size;
+  const edition = editionCategoriesOf([...categories]).length > 0;
   return (
     <>
       <button
@@ -237,6 +249,12 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
         <Panel title={w.title} close={w.close} onClose={() => setIsOpen(false)}>
           {state === 'denied' ? <p className="push-denied-msg">{w.blocked}</p> : (
             <>
+              <button type="button" aria-pressed={edition} className={`push-edition ${edition ? 'active' : ''}`} onClick={toggleEdition}>
+                <span className="push-edition-mark" aria-hidden="true">{edition ? '✓' : ''}</span>
+                <span className="push-edition-name">{w.edition}</span>{' '}
+                <span className="push-edition-note">{w.editionNote}</span>
+              </button>
+
               <div className="push-categories" role="group" aria-labelledby="push-about">
                 <span className="push-label" id="push-about">{w.about}</span>
                 <div className="push-cat-toggles">
@@ -285,7 +303,7 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
                     <button type="button" className="push-action-btn danger" onClick={handleUnsubscribe} disabled={saving}>{w.stop}</button>
                   </>
                 ) : (
-                  <button type="button" className="push-action-btn primary" onClick={handleSubscribe} disabled={saving || chosen === 0}>{saving ? w.enabling : w.enable}</button>
+                  <button type="button" className="push-action-btn primary" onClick={handleSubscribe} disabled={saving || (chosen === 0 && !edition)}>{saving ? w.enabling : w.enable}</button>
                 )}
               </div>
             </>

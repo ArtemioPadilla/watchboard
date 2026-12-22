@@ -4,6 +4,10 @@
  * reader reached the end. The page reads whole without it.
  */
 import { trackEvent } from './analytics';
+import { EDITION_ALERT, editionCategoriesOf } from './edition-alerts';
+import { canAlert } from './follow-client';
+import { openAlerts } from './open-alerts';
+import { getLocalPrefs, PUSH_CHANGED_EVENT } from './push-client';
 
 /** Minutes between the workflow's start and the page being up. */
 const PUBLISH_DELAY_MIN = 27;
@@ -39,6 +43,22 @@ export function dropBrokenImages(doc: Document, images: string, holder: string, 
   }
 }
 
+/** "Tell me when the next one is out": opens the alerts panel, or says it is already on. */
+function installAlertOffer(doc: Document, win: Window): void {
+  const box = doc.querySelector<HTMLElement>('[data-edition-alert]');
+  const button = box?.querySelector('button');
+  if (!box || !button || !canAlert(win)) return;
+  const draw = () => {
+    const on = editionCategoriesOf(getLocalPrefs()?.categories ?? []).length > 0;
+    button.textContent = (on ? button.dataset.on : button.dataset.off) ?? '';
+    box.toggleAttribute('data-alerting', on);
+  };
+  draw();
+  box.hidden = false;
+  button.addEventListener('click', () => openAlerts(EDITION_ALERT));
+  win.addEventListener(PUSH_CHANGED_EVENT, draw);
+}
+
 export function installEditionPage(doc: Document, now: Date = new Date()): void {
   const note = doc.querySelector<HTMLElement>('[data-edition-stale]');
   if (note && isStale(note.dataset.editionStale ?? '', now)) {
@@ -54,6 +74,7 @@ export function installEditionPage(doc: Document, now: Date = new Date()): void 
     note.hidden = false;
   }
   dropBrokenImages(doc, '.ed-image img', 'figure');
+  if (doc.defaultView) installAlertOffer(doc, doc.defaultView);
   const end = doc.querySelector('[data-edition-end]');
   const date = doc.querySelector<HTMLElement>('[data-edition-date]')?.dataset.editionDate;
   if (!end || !date || typeof IntersectionObserver === 'undefined') return;

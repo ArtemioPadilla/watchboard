@@ -9,12 +9,15 @@
  * KV layout (PUSH_SUBSCRIPTIONS):
  *   sub:<sha256(endpoint)>     { endpoint, keys, trackers, categories, … }
  *   tracker-subs:<slug>        [subKey, …]  — reverse index read by the cron
+ *   edition-subs:<category>    [subKey, …]  — the same for the daily edition's notice
+ *                              (`edition-en`, `edition-es`), which belongs to no tracker
  *   push:known-slugs           { fetchedAt, slugs } — 1 h cache of the site's
  *                              tracker directory
  */
 
 import type { KVNamespace } from '@cloudflare/workers-types';
 import { sha256Hex } from './rate-limit';
+import { editionCategoriesOf } from '../../src/lib/edition-alerts';
 
 /**
  * Hosts of the browsers' push services. A subscription endpoint must be an
@@ -85,9 +88,9 @@ export function isValidKeys(keys: unknown): keys is { p256dh: string; auth: stri
 
 export type ListCheck = { ok: true; value: string[] } | { ok: false; error: string };
 
-/** Unique, well-formed slugs, at most MAX_TRACKERS_PER_SUB. */
-export function checkTrackerList(raw: unknown): ListCheck {
-  if (!Array.isArray(raw) || raw.length === 0) return { ok: false, error: 'At least one tracker required' };
+/** Unique, well-formed slugs, at most MAX_TRACKERS_PER_SUB. Who asks for the daily edition may follow none. */
+export function checkTrackerList(raw: unknown, categories: readonly string[] = []): ListCheck {
+  if (!Array.isArray(raw) || (raw.length === 0 && editionCategoriesOf(categories).length === 0)) return { ok: false, error: 'At least one tracker required' };
   if (raw.length > MAX_TRACKERS_PER_SUB) return { ok: false, error: `At most ${MAX_TRACKERS_PER_SUB} trackers` };
   const out = new Set<string>();
   for (const s of raw) {
@@ -158,18 +161,31 @@ export function filterKnown(slugs: string[], known: Set<string> | null): { kept:
 
 // ── Reverse index ──
 
-export async function addToIndexes(kv: KVNamespace, subKey: string, trackers: Iterable<string>): Promise<void> {
-  for (const tracker of trackers) {
-    const indexKey = `tracker-subs:${tracker}`;
+/** Every index a subscription stands in: its trackers and, if it asked for it, the daily edition. */
+export function indexNames(sub: { trackers?: unknown; categories?: unknown }): string[] {
+  const list = (x: unknown): string[] => (Array.isArray(x) ? x.filter((s): s is string => typeof s === 'string') : []);
+  return [...list(sub.trackers), ...editionCategoriesOf(list(sub.categories)).map(editionIndex)];
+}
+
+/** Name of an edition's index. No tracker slug holds "@", so the two families never meet. */
+export const editionIndex = (category: string): string => `@${category}`;
+
+export function indexKeyFor(name: string): string {
+  return name.startsWith('@') ? `edition-subs:${name.slice(1)}` : `tracker-subs:${name}`;
+}
+
+export async function addToIndexes(kv: KVNamespace, subKey: string, names: Iterable<string>): Promise<void> {
+  for (const name of names) {
+    const indexKey = indexKeyFor(name);
     const existing = (await kv.get(indexKey, 'json')) as string[] | null;
     if (existing?.includes(subKey)) continue;
     await kv.put(indexKey, JSON.stringify([...(existing ?? []), subKey]));
   }
 }
 
-export async function removeFromIndexes(kv: KVNamespace, subKey: string, trackers: Iterable<string>): Promise<void> {
-  for (const tracker of trackers) {
-    const indexKey = `tracker-subs:${tracker}`;
+export async function removeFromIndexes(kv: KVNamespace, subKey: string, names: Iterable<string>): Promise<void> {
+  for (const name of names) {
+    const indexKey = indexKeyFor(name);
     const existing = (await kv.get(indexKey, 'json')) as string[] | null;
     if (!existing?.includes(subKey)) continue;
     const updated = existing.filter((s) => s !== subKey);
@@ -179,12 +195,7 @@ export async function removeFromIndexes(kv: KVNamespace, subKey: string, tracker
 }
 
 /** Deletes a subscription and every index entry that points at it. */
-export async function deleteSubscription(kv: KVNamespace, subKey: string, trackers?: string[]): Promise<void> {
-  let list = trackers;
-  if (!list) {
-    const sub = (await kv.get(subKey, 'json')) as Partial<StoredSub> | null;
-    list = Array.isArray(sub?.trackers) ? sub!.trackers : [];
-  }
-  await removeFromIndexes(kv, subKey, list);
+export async function deleteSubscription(kv: KVNamespace, subKey: string, names?: string[]): Promise<void> {
+  await removeFromIndexes(kv, subKey, names ?? indexNames((await kv.get(subKey, 'json') as Partial<StoredSub> | null) ?? {}));
   await kv.delete(subKey);
 }

@@ -81,6 +81,15 @@ describe('the latest edition', () => {
     expect(es).toContain('href="/es/hoy/2026-12-21/"');
   });
 
+  it('ends with the offers, hidden until the browser can take them', () => {
+    for (const html of [en, es]) {
+      const end = /<section[^>]*data-edition-end[\s\S]*?<\/main>/.exec(html)![0];
+      expect(/<p[^>]*data-edition-alert[^>]*>/.exec(end)![0]).toMatch(/\bhidden\b/);
+      expect(/<section[^>]*data-newsletter[^>]*>/.exec(end)![0]).toMatch(/\bhidden\b/);
+      expect(end.match(/name="topics"[^>]*checked/g)).toHaveLength(1);
+    }
+  });
+
   it('lists the dates of every topic in the next two weeks, each once, with a file for the calendar', () => {
     const block = (html: string) => /<ul class="dates"[\s\S]*?<\/section>/.exec(html)![0];
     const t = text(block(en));

@@ -262,3 +262,35 @@
 .push-action-btn.danger:hover:not(:disabled) {
   background: var(--accent-red-dim);
 }
+
+/* The daily edition, which belongs to no topic */
+.push-edition {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 2px 12px;
+  align-items: center;
+  width: 100%;
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.push-edition-mark {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--text-muted);
+  font-weight: 700;
+}
+.push-edition-name { font-weight: 600; }
+.push-edition-note { grid-column: 2; font-size: 0.88rem; color: var(--text-secondary); }
+.push-edition.active { border-color: var(--accent-amber); background: var(--accent-amber-dim); }
+.push-edition.active .push-edition-mark { border-color: var(--accent-amber); background: var(--accent-amber); color: #14100a; }

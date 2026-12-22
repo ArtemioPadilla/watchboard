@@ -77,3 +77,28 @@ test('no page asks for permission by itself, even with topics followed and news 
     expect(await asked(page), path).toBe(0);
   }
 });
+
+test('the edition ends by offering one alert a day, which needs no topic, and the weekly email', async ({ page }) => {
+  await page.route('https://push.watchboard.dev/newsletter/status', (route) => route.fulfill({ json: { configured: true } }));
+  await page.goto('./es/hoy/');
+  const mail = page.getByRole('region', { name: 'Boletín semanal' });
+  await expect(mail.getByLabel('Correo electrónico')).toBeEnabled();
+  await expect(mail.locator('input[name="topics"]:checked')).toHaveCount(1);
+
+  await page.getByRole('button', { name: 'Avísame cuando salga la próxima' }).click();
+  const panel = page.getByRole('dialog', { name: 'Avisos en este navegador' });
+  await expect(panel.getByRole('button', { name: /La edición del día/ })).toHaveAttribute('aria-pressed', 'true', { timeout: 15_000 });
+  await expect(panel.locator('.push-tracker-chip.selected')).toHaveCount(0);
+  await expect(panel.getByRole('button', { name: 'Activar avisos' })).toBeEnabled();
+  await panel.getByRole('button', { name: /La edición del día/ }).click();
+  await expect(panel.getByRole('button', { name: 'Activar avisos' })).toBeDisabled();
+  expect(await asked(page)).toBe(0);
+
+  // Who already has it reads so.
+  await page.keyboard.press('Escape');
+  await page.evaluate(() => {
+    localStorage.setItem('watchboard-push-prefs', JSON.stringify({ endpoint: 'x', trackers: [], categories: ['edition-es'] }));
+    window.dispatchEvent(new Event('watchboard:push-changed'));
+  });
+  await expect(page.getByRole('button', { name: /^Recibes el aviso de cada edición/ })).toBeVisible();
+});

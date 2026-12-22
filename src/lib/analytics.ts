@@ -41,7 +41,7 @@ export interface ReaderEvents {
   date_saved: { tracker_slug: string };
   search_performed: { query_length: number };
   newsletter_subscribed: { topics: number };
-  push_subscribed: { trackers: number };
+  push_subscribed: { trackers: number; edition: boolean };
   // Maps, timelines, home.
   home_map_reached: Record<string, never>;
   timeline_event_expanded: { event_title: string; year: string };
