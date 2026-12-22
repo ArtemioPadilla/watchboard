@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-22T17:55:20Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "paraguay-pena-impeachment"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNaDBaTFFuX0JMc1I2NmQ4T21xRDgtYmVvM3VfNFI4cGdWUEtqaTR1dm5qSkstazdBQUFhUkpQb1g1b3EydGRSQmNFMlU1LTNKeGJVazUzQjlSZEh3VWE3WTZWWFhVdV9faE5jbXo0STZYZFotUUtsd29SLXp1R1pSUFJ6a0QyV2FCNVhHZ0dvUFNnb1FPVm9QLW8yclBoaWtHSGJCT09weXlPcm9xOGxWV0s0ZDEwdXItQ01Md01yQ0ZJRVhLU2lqNGFQbWhiM2Yt?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
