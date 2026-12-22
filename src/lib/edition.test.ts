@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  chooseStories, EDITION_MAX, EditionSchema, exclusion, groupEvents, isConflict, MAX_CONFLICT, nearness, storySources, storyText, storyTitle, toStory, upcomingDates,
+  chooseStories, EDITION_MAX, EditionSchema, exclusion, groupEvents, isConflict, MAX_CONFLICT, nearness, offeredDates, storySources, storyText, storyTitle, toStory, upcomingDates,
   type Edition, type EditionEvent,
 } from './edition';
 
@@ -169,5 +169,15 @@ describe('EditionSchema', () => {
     expect(EditionSchema.safeParse({ ...ok, stories: ok.stories.slice(1) }).success).toBe(false);
     expect(EditionSchema.safeParse({ ...ok, stories: [...ok.stories, ok.stories[0]] }).success).toBe(false);
     expect(EditionSchema.safeParse({ ...ok, stories: ok.stories.map((s) => ({ ...s, conflict: true })) }).success).toBe(false);
+  });
+});
+
+describe('offeredDates', () => {
+  const u = (day: string, tracker: string, sentence: string) => ({ day, tracker, eventId: 'e', eventDay: '2026-12-01', sentence });
+  it('a kept row wins its topic and day, and only near ones are offered', () => {
+    const kept = [u('2026-12-31', 'lebanon', 'kept'), u('2027-04-18', 'france', 'far'), u('2026-12-21', 'russia', 'past')];
+    const named = [u('2026-12-31', 'lebanon', 'named'), u('2026-12-24', 'russia', 'named')];
+    expect(offeredDates(kept, named, '2026-12-22', 12).map((x) => [x.day, x.sentence])).toEqual([['2026-12-24', 'named'], ['2026-12-31', 'kept']]);
+    expect(offeredDates(kept, named, '2026-12-22', 1).map((x) => x.sentence)).toEqual(['kept']);
   });
 });

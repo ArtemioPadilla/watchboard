@@ -332,6 +332,32 @@ export const EvidenceSourceSchema = z.object({
 });
 /** The page a quotation is printed on, and the day the words were said or published. */
 export const QuoteSourceSchema = EvidenceSourceSchema.extend({ date: PastDaySchema });
+// ── Dates ahead (plan 4.2) ──
+/**
+ * `data/upcoming.json`: what is due, with the page that says so. Events cannot
+ * carry a future date, so what comes next had no place in the data.
+ * `date` is a day, or a month when nobody has said the day. A row leaves the
+ * file when its day passes (scripts/settle-upcoming.ts): what happened is then
+ * an event.
+ */
+const FutureDaySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'must be YYYY-MM-DD')
+  .refine((d) => { const t = Date.parse(`${d}T00:00:00Z`); return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === d; }, { message: 'must be a real day' });
+export const UPCOMING_TITLE_MAX = 140;
+export const UpcomingSchema = z.object({
+  id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'must be kebab-case').max(90),
+  date: z.union([FutureDaySchema, z.string().regex(/^\d{4}-(?:0[1-9]|1[0-2])$/, 'must be YYYY-MM-DD or YYYY-MM')]),
+  /** Last day of something that lasts. */
+  until: FutureDaySchema.optional(),
+  /** One line saying what is due, without the date. */
+  title: z.string().min(12).max(UPCOMING_TITLE_MAX),
+  titleEs: z.string().min(12).max(UPCOMING_TITLE_MAX + 30).optional(),
+  /** Announced, but it can still move or fall through. */
+  tentative: z.boolean().optional(),
+  /** The tracker's event that announced it. */
+  eventId: z.string().optional(),
+  sources: z.array(EvidenceSourceSchema).min(1),
+}).refine((r) => !r.until || (r.date.length === 10 && r.until > r.date), { message: 'until must be a later day than date', path: ['until'] });
+
 /** Dated values, oldest first: "2026", "2026-12" or "2026-12-22". */
 export const SeriesSchema = z.array(z.object({
   date: z.string().regex(/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/, 'must be YYYY, YYYY-MM or YYYY-MM-DD'),
@@ -587,6 +613,7 @@ export type Provenance = z.infer<typeof ProvenanceSchema>;
 export type ProvenanceMethod = z.infer<typeof ProvenanceMethodSchema>;
 export type ClaimStatus = z.infer<typeof ClaimStatusSchema>;
 export type Source = z.infer<typeof SourceSchema>;
+export type UpcomingItem = z.infer<typeof UpcomingSchema>;
 export type KpiItem = z.infer<typeof KpiSchema>;
 export type TimelineEvent = z.infer<typeof TimelineEventSchema>;
 export type TimelineEra = z.infer<typeof TimelineEraSchema>;

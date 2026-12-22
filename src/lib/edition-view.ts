@@ -50,7 +50,7 @@ export interface EditionView {
   year: string;
   lede: string;
   stories: StoryView[];
-  next: { day: string; label: string; text: Piece; href: string }[];
+  next: { day: string; label: string; text: Piece; href: string; topic: { slug: string; name: string; href: string } }[];
   previous?: { date: string; label: string; href: string };
   newer?: { date: string; label: string; href: string };
   archiveHref: string;
@@ -160,7 +160,7 @@ export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps
     year: e.date.slice(0, 4),
     lede,
     stories,
-    next: e.next.map((n) => ({ day: n.day, label: shortDay(n.day, locale), text: piece(n.text, locale), href: es ? dashboard(n.tracker) : eventHref(n.tracker, n.eventId) ?? dashboard(n.tracker) })),
+    next: e.next.map((n) => ({ day: n.day, label: shortDay(n.day, locale), text: piece(n.text, locale), href: es ? dashboard(n.tracker) : eventHref(n.tracker, n.eventId) ?? dashboard(n.tracker), topic: { slug: n.tracker, name: name(n.tracker), href: dashboard(n.tracker) } })),
     ...(previous ? { previous } : {}),
     ...(newer ? { newer } : {}),
     archiveHref: editionArchivePath(locale, base),

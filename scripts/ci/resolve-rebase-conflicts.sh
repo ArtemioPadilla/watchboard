@@ -58,7 +58,7 @@ resolve_one() {
     *)
       owned "$f" || abort "no policy for conflicted path $f"
       case "$f" in
-        trackers/*/data/events/*.json) union by-id "$f" ;;
+        trackers/*/data/events/*.json|trackers/*/data/upcoming.json) union by-id "$f" ;;
         trackers/*/data/digests.json) union digests "$f" ;;
         trackers/*/translation-hashes.json) union translation-hashes "$f" ;;
         *)

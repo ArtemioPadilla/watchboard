@@ -12,6 +12,8 @@ const config = {
     environment: 'node',
     include: ['tests/render/**/*.render-test.ts'],
     testTimeout: 60_000,
+    // The pages are imported and rendered in `beforeAll`: the same work, the same limit.
+    hookTimeout: 60_000,
   },
 } as Parameters<typeof getViteConfig>[0];
 

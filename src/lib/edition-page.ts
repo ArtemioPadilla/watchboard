@@ -7,10 +7,13 @@ import { loadTrackerData } from './data';
 import type { Edition } from './edition';
 import { loadEditions } from './edition-node';
 import { editionView, type EditionLocale, type EditionView, type EventInfo, type TrackerInfo } from './edition-view';
+import { eventPermalink } from './event-slug';
 import { firstLargeThumbnail } from './media-utils';
 import { flattenTimelineEvents } from './timeline-utils';
 import { trackerNameEs } from './tracker-names-es';
 import { loadAllTrackers } from './tracker-registry';
+import { dateRow, datesAhead, EDITION_DATES_DAYS, editionDates, type DateRow } from './upcoming';
+import { loadUpcoming } from './upcoming-node';
 
 export { loadEditions };
 
@@ -37,6 +40,22 @@ export function editionEvent(tracker: string, id: string): EventInfo | null {
 export function editionTracker(slug: string, locale: EditionLocale): TrackerInfo | null {
   const t = loadAllTrackers().find((x) => x.slug === slug);
   return t ? { name: (locale === 'es' ? trackerNameEs(slug) : null) ?? t.shortName, ...(t.icon ? { icon: t.icon } : {}) } : null;
+}
+
+/**
+ * "What comes next": the dates the edition chose and, on the latest one, those
+ * of every topic in the two weeks ahead (plan 4.2). An older edition keeps its
+ * own, as they were that day.
+ */
+export function editionDatesOf(view: EditionView, locale: EditionLocale, basePath: string, latest: boolean): { rows: DateRow[]; shown: number } {
+  const today = latest ? new Date().toISOString().slice(0, 10) : view.date;
+  const ahead = !latest ? [] : loadAllTrackers().filter((t) => t.status === 'active').flatMap((t) =>
+    datesAhead(loadUpcoming(t.slug), today, EDITION_DATES_DAYS).map((r) => {
+      const home = `${basePath}${locale === 'es' ? 'es/' : ''}${t.slug}/`;
+      const day = locale === 'en' && r.eventId ? editionEvent(t.slug, r.eventId)?.day : undefined;
+      return { slug: t.slug, row: dateRow(t.slug, r, { locale, basePath, today, href: day ? eventPermalink(t.slug, day, r.eventId!, basePath) : undefined, topic: { name: editionTracker(t.slug, locale)?.name ?? t.shortName, href: home } }) };
+    }));
+  return editionDates(view.next, ahead, { locale, today });
 }
 
 /** The page's data for one edition. */

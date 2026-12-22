@@ -38,6 +38,7 @@ export interface ReaderEvents {
   tracker_followed: { tracker_slug: string; following: boolean; /** The map, or the page its button is on. */ from: string };
   view_shared: { path: string };
   citation_copied: { path: string };
+  date_saved: { tracker_slug: string };
   search_performed: { query_length: number };
   newsletter_subscribed: { topics: number };
   push_subscribed: { trackers: number };
@@ -138,6 +139,8 @@ export function installPageAnalytics(doc: Document = document): void {
     if ((e as MouseEvent).button > 1) return; // left and middle open it
     const link = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]');
     if (!link || link.closest('footer, .leaflet-control-attribution')) return; // credits, not sources
+    const date = /\/dates\/([a-z0-9-]+)\/[a-z0-9.-]+\.ics$/.exec(link.pathname);
+    if (date) { trackEvent('date_saved', { tracker_slug: date[1] }); return; }
     const host = sourceHost(link.href, window.location.hostname);
     if (host) trackEvent('source_clicked', { host });
   };

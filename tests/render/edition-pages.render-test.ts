@@ -12,6 +12,15 @@ import { canonicals } from '../helpers/html-head';
 
 const mocked = vi.hoisted(() => ({ editions: [] as unknown[] }));
 vi.mock('../../src/lib/edition-node', () => ({ EDITION_DIR: 'public/_edition', loadEditions: () => mocked.editions }));
+const days = vi.hoisted(() => (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10));
+// Two topics hold the same date, one holds a date that is over and one far away.
+vi.mock('../../src/lib/upcoming-node', () => {
+  const dated = (id: string, date: string, title: string, titleEs?: string) => ({ id, date, title, ...(titleEs ? { titleEs } : {}), sources: [{ name: 'Reuters', url: 'https://www.reuters.com/x', tier: 2 }] });
+  return {
+    loadUpcoming: (slug: string) => slug === 'mexico' ? [dated('vote', days(3), 'Congress votes', 'Vota el Congreso'), dated('old', days(-2), 'It is over'), dated('far', days(60), 'Far away')]
+      : slug === 'nigeria' ? [dated('vote-too', days(3), 'Congress votes', 'Vota el Congreso'), dated('talks', days(5), 'Talks open')] : [],
+  };
+});
 // One event that still exists, of the first story. The real loader reads every file of every tracker.
 vi.mock('../../src/lib/data', () => ({
   loadTrackerData: (slug: string) => ({
@@ -29,7 +38,7 @@ const story = (tracker: string, n: number) => ({
 const edition = (date: string): Edition => ({
   version: 1, date, generatedAt: `${date}T12:01:00Z`, considered: 181,
   stories: [story('mexico', 1), story('ukraine-war', 2), story('japan', 3)],
-  next: [{ day: '2026-12-24', tracker: 'ukraine-war', eventId: 'x', eventDay: '2026-12-21', text: { en: 'A truce starts.', es: 'Empieza una tregua.' } }],
+  next: [{ day: days(1), tracker: 'ukraine-war', eventId: 'x', eventDay: '2026-12-21', text: { en: 'A truce starts.', es: 'Empieza una tregua.' } }],
   provenance: { method: 'llm', generatedAt: `${date}T12:01:00Z`, pipeline: 'edition' },
 }) as Edition;
 
@@ -70,6 +79,18 @@ describe('the latest edition', () => {
     expect(es).not.toMatch(/<h2[^>]*lang="en"[^>]*>\s*<a[^>]*>Titular/);
     expect(es).toContain('href="/es/mexico/"');
     expect(es).toContain('href="/es/hoy/2026-12-21/"');
+  });
+
+  it('lists the dates of every topic in the next two weeks, each once, with a file for the calendar', () => {
+    const block = (html: string) => /<ul class="dates"[\s\S]*?<\/section>/.exec(html)![0];
+    const t = text(block(en));
+    expect(t.match(/Congress votes/g)).toHaveLength(2); // the line, and the name of its calendar link
+    expect(t).toContain('Talks open');
+    expect(t).not.toMatch(/It is over|Far away/);
+    expect(block(en)).toContain('href="/dates/mexico/vote.ics"');
+    expect(block(es)).toContain('href="/dates/mexico/vote.es.ics"');
+    expect(text(block(es))).toContain('Vota el Congreso');
+    expect(block(es)).toMatch(/lang="en"[^>]*>Talks open/);
   });
 
   it('is one page in two languages, each with its own address', () => {

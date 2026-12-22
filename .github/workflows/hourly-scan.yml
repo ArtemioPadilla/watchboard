@@ -795,6 +795,8 @@ jobs:
           # The fixed event-type vocabulary (scripts/prompts/event-types.ts).
           npx tsx scripts/prompts/event-types.ts > /tmp/event-types.txt && bash scripts/ci/set-output-file.sh event_types /tmp/event-types.txt
           npx tsx scripts/prompts/why-it-matters.ts > /tmp/why.txt && bash scripts/ci/set-output-file.sh why /tmp/why.txt
+          # Dates ahead: the rows there are and the rules (scripts/prompts/upcoming.ts).
+          npx tsx scripts/prompts/upcoming.ts --slug "$TRACKER" > /tmp/upcoming.txt && bash scripts/ci/set-output-file.sh upcoming /tmp/upcoming.txt
 
       # Read every source before the agent writes (round-3 audit 2026-12-20:
       # 92 of 120 hourly events were written from the headline because the
@@ -941,6 +943,8 @@ jobs:
             ${{ steps.ctx.outputs.event_types }}
 
             ${{ steps.ctx.outputs.why }}
+
+            ${{ steps.ctx.outputs.upcoming }}
 
             FINALLY: return `eventIds` (the ids of events you created or updated), `sections` (only the files you actually wrote — never one you did not touch) and, when you wrote nothing, `skipReason`. Your reply is validated against a JSON schema.
             ${{ steps.es.outputs.ask == 'true' && 'When you wrote or updated an event, also return `summaryEs`: the triage item''s summary as ONE sentence in Spanish (Mexican/neutral register, sentence case, the same facts and the same figures, nothing added; "tracker" stays "tracker"; at most 300 characters). It is published as is in the Spanish channel; a sentence that is not Spanish or adds a figure is discarded.' || '' }}
@@ -1168,6 +1172,14 @@ jobs:
         timeout-minutes: 2
         run: npx tsx scripts/settle-why.ts --base HEAD --tracker "$TRACKER"
 
+      - name: Check that a source names each date ahead
+        # A new or changed row of upcoming.json stays only if its page, or an
+        # event that cites that page, states the day; days that are over leave
+        # (scripts/settle-upcoming.ts, no model). Before Zod.
+        continue-on-error: true
+        timeout-minutes: 3
+        run: npx tsx scripts/settle-upcoming.ts --base HEAD --tracker "$TRACKER" --budget-seconds 60
+
       - name: Set aside casualty rows that contradict their tracker
         id: casualty_rows
         # ukraine-war showed the UN's killed AND injured (58,930) as killed for
@@ -1349,6 +1361,7 @@ jobs:
               'econ.json': z.array(S.EconItemSchema),
               'claims.json': z.array(S.ClaimSchema),
               'political.json': z.array(S.PolItemSchema),
+              'upcoming.json': z.array(S.UpcomingSchema),
               'meta.json': S.MetaSchema,
               'digests.json': z.array(S.DigestEntrySchema),
             };

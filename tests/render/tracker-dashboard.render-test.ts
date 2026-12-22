@@ -6,7 +6,7 @@
  * as inline props. The full build is 25 minutes; this is the same page HTML
  * (BaseLayout included), minus the postbuild CSP/pagefind passes.
  */
-import { describe, it, expect, beforeAll } from 'vitest';
+import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { gzipSync } from 'node:zlib';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { loadRenderers } from 'astro:container';
@@ -25,6 +25,16 @@ import { headlineEvent, latestRows, SECTION_ANCHOR, TOPIC_SECTIONS } from '../..
 import { decodeEntities } from '../../src/lib/html-entities';
 import TopicOpening from '../../src/components/static/TopicOpening.astro';
 import TopicFigures from '../../src/components/static/TopicFigures.astro';
+
+// Dates ahead come and go with the calendar: a fixed pair, one of them over.
+vi.mock('../../src/lib/upcoming-node', () => {
+  const day = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+  const sources = [{ name: 'Reuters', url: 'https://www.reuters.com/x', tier: 2 }];
+  return { loadUpcoming: () => [
+    { id: 'talks', date: day(4), title: 'Talks resume in Geneva', titleEs: 'Se reanudan las pláticas en Ginebra', tentative: true, sources },
+    { id: 'gone', date: day(-1), title: 'A day that is over', sources },
+  ] };
+});
 
 const SITE = 'https://watchboard.dev';
 const SLUG = 'iran-conflict';
@@ -103,6 +113,16 @@ describe(`/${SLUG}/ in every locale`, () => {
       // The bar links exactly the sections the page has, in the same order.
       const bar = /<nav class="topic-bar"[\s\S]*?<\/nav>/.exec(page)?.[0] ?? '';
       expect([...bar.matchAll(/href="#(sec-[a-z]+)"/g)].map((m) => m[1])).toEqual(present);
+    });
+
+    it(`${locale}: what comes next, with its source and a file for the calendar`, () => {
+      const page = clean(html.get(locale)!);
+      const block = /id="sec-upcoming"[\s\S]*?<\/section>/.exec(page)![0];
+      expect(block).toContain(locale === 'es' ? 'Se reanudan las pláticas en Ginebra' : 'Talks resume in Geneva');
+      expect(block).toContain(`href="/dates/${SLUG}/talks${locale === 'es' ? '.es' : ''}.ics"`);
+      expect(block).toContain('href="https://www.reuters.com/x"');
+      expect(/lang="en"[^>]*>Talks resume/.test(block)).toBe(locale === 'fr' || locale === 'pt');
+      expect(page).not.toContain('A day that is over');
     });
 
     it(`${locale}: the summary is on the page and the headline once`, () => {
