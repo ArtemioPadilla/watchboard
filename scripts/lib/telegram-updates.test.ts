@@ -2,11 +2,11 @@ import { disclosureLine } from '../../src/lib/ai-disclosure';
 import { describe, it, expect } from 'vitest';
 import {
   trackerImageUrl,
-  hourlyUpdatesFor, planRun, roundupDue, roundupKey, formatRoundupMessage, settledKeys, visibleLength, formatUpdateMessage, sendUpdate, runChannelUpdates, updateKey,
+  hourlyUpdatesFor, planRun, supersededToll, roundupDue, roundupKey, formatRoundupMessage, settledKeys, visibleLength, formatUpdateMessage, sendUpdate, runChannelUpdates, updateKey,
   tidySummary, eventForUpdate, eventUrl, eventPageDate, sourceTier, bestTier, relevantKpis, topicWords, displayName,
   updatePriority, recentlyPosted, asOfLabel, contentWords, formatUpdateMessageEs, spanishKpis,
   alertForUpdate, editUpdate, clipAtSpace, valueIsLanguageNeutral, displayNameEs, LINK_EDIT_WINDOW_MINUTES, ALERT_REPLY_WINDOW_HOURS, type AlertLike,
-  CAPTION_LIMIT, MAX_PER_RUN, DAILY_CAP, ROUNDUP_HOUR_UTC, MESSAGE_LIMIT, type TrackerLike, type SentLog, type HourlyUpdate, type EventLike, type KpiLike,
+  CAPTION_LIMIT, MAX_PER_RUN, ROUNDUP_MAX_ITEMS, ROUNDUP_HOUR_UTC, MESSAGE_LIMIT, type TrackerLike, type SentLog, type HourlyUpdate, type EventLike, type KpiLike,
 } from './telegram-updates';
 
 const NOW = new Date('2026-12-08T18:30:00Z');
@@ -59,64 +59,75 @@ describe('planRun', () => {
   const u = (slug: string, at: string, summary = `story about ${slug} number ${slug.charCodeAt(0)}`): HourlyUpdate => ({ key: updateKey(slug, at), tracker: slug, generatedAt: at, summary });
   const six = ['a', 'b', 'c', 'd', 'e', 'f'].map((s, i) => u(s, `2026-12-08T17:5${i}:00Z`));
   const noPrints = new Map();
-  const sent = (n: number, at = '2026-12-08T01:00:00Z') => Array.from({ length: n }, (_, i) => ({ key: `k${i}`, status: 'sent' as const, sentAt: at }));
-  const plan = (ranked: HourlyUpdate[], log: SentLog, high: string[] = [], opts: { now?: Date; roundupDue?: boolean } = {}) =>
-    planRun({ ranked, prints: noPrints, posted: [], log, now: opts.now ?? NOW, isHigh: (x) => high.includes(x.tracker), roundupDue: opts.roundupDue });
+  const plan = (ranked: HourlyUpdate[], relevant: string[], opts: { now?: Date; roundupDue?: boolean } = {}) =>
+    planRun({ ranked, prints: noPrints, posted: [], now: opts.now ?? NOW, isRelevant: (x) => relevant.includes(x.tracker), roundupDue: opts.roundupDue });
 
   it('takes at most MAX_PER_RUN in rank order; the rest wait, unrecorded', () => {
-    const r = plan(six, { entries: [] });
+    const r = plan(six, ['a', 'b', 'c', 'd', 'e', 'f']);
     expect(r.toSend.map((x) => x.tracker)).toEqual(['a', 'b', 'c']);
     expect(r.waiting.map((x) => x.tracker)).toEqual(['d', 'e', 'f']);
     expect(r.roundup).toEqual([]);
   });
 
-  it('counts sent and unknown posts of today against the daily cap, not rejected, capped or yesterday\'s', () => {
-    const entries = [
-      ...sent(8),
-      { key: 'u', status: 'unknown' as const, sentAt: '2026-12-08T02:00:00Z' },
-      { key: 'r', status: 'rejected' as const, sentAt: '2026-12-08T02:00:00Z' },
-      { key: 'c', status: 'capped' as const, sentAt: '2026-12-08T02:00:00Z' },
-      { key: 'y', status: 'sent' as const, sentAt: '2026-12-07T23:00:00Z' },
-    ];
-    expect(plan(six, { entries }).toSend).toHaveLength(1);
+  it('an update under the bar waits, however much room there is; one over it goes until UPDATE_WINDOW_HOURS', () => {
+    const r = plan(six, ['b', 'd']);
+    expect(r.toSend.map((x) => x.tracker)).toEqual(['b', 'd']);
+    expect(r.waiting.map((x) => x.tracker)).toEqual(['a', 'c', 'e', 'f']);
+    expect(plan([u('h', '2026-12-08T00:00:00Z')], ['h']).toSend).toEqual([]);
   });
 
-  it('a tier 1–2 update is never held back by the daily cap, only by the per-run cap', () => {
-    const full: SentLog = { entries: sent(DAILY_CAP) };
-    const r = plan(six, full, ['b', 'd', 'e', 'f']);
-    expect(r.toSend.map((x) => x.tracker)).toEqual(['b', 'd', 'e']);
-    // f spills to the next run; a and c wait (the roundup takes them in the evening).
-    expect(r.waiting.map((x) => x.tracker)).toEqual(['a', 'c', 'f']);
-    // A high-tier update stays eligible for 24 h; a lower-tier one only 12 h on its own.
-    const old = [u('h', '2026-12-08T00:00:00Z'), u('l', '2026-12-08T00:00:00Z')];
-    expect(plan(old, { entries: [] }, ['h']).toSend.map((x) => x.tracker)).toEqual(['h']);
+  it('has no daily maximum: a heavy day posts every relevant update, three per run', () => {
+    let left = Array.from({ length: 40 }, (_, i) => u(`t${i}`, '2026-12-08T17:00:00Z'));
+    const relevant = left.map((x) => x.tracker);
+    let runs = 0;
+    while (left.length && runs < 50) { left = plan(left, relevant).waiting; runs++; }
+    expect(left).toEqual([]);
+    expect(runs).toBe(Math.ceil(40 / MAX_PER_RUN));
   });
 
-  it('the evening roundup takes the waiting lower-tier updates of 24 h, one per story, never a high-tier one', () => {
+  it('the evening roundup takes the waiting updates, one per story, except a relevant one that only waits for room', () => {
     const evening = new Date('2026-12-08T20:40:00Z');
     const ranked = [
       ...six,
-      u('g', '2026-12-08T01:00:00Z'),   // 19.7 h: too old to post alone, still in the roundup
-      u('z', '2026-12-07T19:00:00Z'),   // 25.7 h: out
+      u('g', '2026-12-08T01:00:00Z'),   // 19.7 h
+      u('r', '2026-12-08T02:00:00Z'),   // relevant, 18.7 h: too old for its own post
+      u('z', '2026-12-07T17:00:00Z'),   // 27.7 h: out
       u('a2', '2026-12-08T17:59:00Z', six[0].summary),
     ];
     const prints = new Map(ranked.map((x) => [x.key, { urls: [], words: x.summary.split(' ') }]));
-    const r = planRun({ ranked, prints, posted: [], log: { entries: sent(DAILY_CAP, '2026-12-08T09:00:00Z') }, now: evening, isHigh: (x) => x.tracker === 'f', roundupDue: true });
-    expect(r.toSend.map((x) => x.tracker)).toEqual(['f']);
-    expect(r.roundup.map((x) => x.tracker)).toEqual(['a', 'b', 'c', 'd', 'e', 'g']);
-    expect(r.waiting.map((x) => x.tracker)).not.toContain('f');
+    const r = planRun({ ranked, prints, posted: [], now: evening, isRelevant: (x) => ['c', 'd', 'e', 'f', 'r'].includes(x.tracker), roundupDue: true });
+    expect(r.toSend.map((x) => x.tracker)).toEqual(['c', 'd', 'e']);
+    expect(r.roundup.map((x) => x.tracker)).toEqual(['a', 'b', 'g', 'r']);
+    expect(r.waiting.map((x) => x.tracker)).toContain('f');
   });
 
   it('a copy of a waiting update waits too instead of becoming a duplicate of a post nobody saw', () => {
     const same = 'Saudi air defences intercepted a Houthi missile over Jazan province';
     const ranked = [u('yemen', '2026-12-08T17:00:00Z', same), u('saudi', '2026-12-08T17:01:00Z', same)];
     const prints = new Map(ranked.map((x) => [x.key, { urls: [], words: x.summary.toLowerCase().split(' ') }]));
-    const full = planRun({ ranked, prints, posted: [], log: { entries: sent(DAILY_CAP) }, now: NOW, isHigh: () => false });
+    const full = planRun({ ranked, prints, posted: [], now: NOW, isRelevant: () => false });
     expect(full.duplicates).toEqual([]);
     expect(full.waiting).toHaveLength(2);
-    const room = planRun({ ranked, prints, posted: [], log: { entries: [] }, now: NOW, isHigh: () => false });
+    const room = planRun({ ranked, prints, posted: [], now: NOW, isRelevant: () => true });
     expect(room.toSend.map((x) => x.tracker)).toEqual(['yemen']);
     expect(room.duplicates.map((d) => d.update.tracker)).toEqual(['saudi']);
+  });
+
+  it('the roundup shows the best update of each tracker', () => {
+    const ranked = [u('iran', '2026-12-08T17:00:00Z', 'first story'), u('iran', '2026-12-08T16:00:00Z', 'second one'), u('peru', '2026-12-08T16:00:00Z')];
+    const r = planRun({ ranked, prints: noPrints, posted: [], now: new Date('2026-12-08T20:40:00Z'), isRelevant: () => false, roundupDue: true });
+    expect(r.roundup.map((x) => x.summary)).toEqual(['first story', ranked[2].summary]);
+  });
+
+  it('a death toll a newer update replaced is not posted; another disaster of the tracker is', () => {
+    const old = { title: 'Turkish agency reports Serbian factory blast death toll has risen to 17', at: '2026-12-21T19:00:00Z' };
+    const now20 = { title: 'Serbian factory blast death toll rises to 20, interior minister says', at: '2026-12-22T11:00:00Z' };
+    expect(supersededToll(old, now20)).toBe(true);
+    expect(supersededToll(now20, old)).toBe(false);
+    expect(supersededToll({ title: 'Paraguay floods death toll reaches 25', at: old.at }, { title: 'Ecuador floods death toll reaches 85', at: now20.at })).toBe(false);
+    const ranked = [u('serbia', '2026-12-08T17:00:00Z')];
+    expect(planRun({ ranked, prints: noPrints, posted: [], now: NOW, isRelevant: () => true, supersededBy: () => 'newer' }))
+      .toMatchObject({ toSend: [], waiting: [], duplicates: [{ of: 'newer' }] });
   });
 
   it('roundupDue: from ROUNDUP_HOUR_UTC, once a day per channel log', () => {
@@ -143,9 +154,9 @@ describe('formatRoundupMessage', () => {
   it('says what it is, lists each update with its link, states the rule and carries the AI label', () => {
     const { text, shown } = formatRoundupMessage([item('france', 'Police used <tear gas> & water cannon in Paris'), item('turkey', 'A magnitude 5.8 earthquake struck eastern Turkey')]);
     expect(shown).toBe(2);
-    expect(text.split('\n')[0]).toBe("🗞️ <b>Evening roundup</b> · tracker updates that did not fit today's 10 posts");
+    expect(text.split('\n')[0]).toBe('🗞️ <b>Evening roundup</b> · other tracker updates, most relevant first');
     expect(text).toContain('• ⚔️ <b>france</b>: Police used &lt;tear gas&gt; &amp; water cannon in Paris <a href="https://watchboard.dev/france/?utm_source=telegram">→</a>');
-    expect(text).toMatch(/tier 1–2\) are always posted on their own/);
+    expect(text).toMatch(/The biggest stories get their own post/);
     expect(text).toContain(disclosureLine({ format: 'html' }));
   });
 
@@ -157,12 +168,19 @@ describe('formatRoundupMessage', () => {
     expect(text).not.toContain('Evening roundup');
   });
 
+  it('lists ROUNDUP_MAX_ITEMS at most, in the order given', () => {
+    const { text, shown } = formatRoundupMessage(Array.from({ length: ROUNDUP_MAX_ITEMS + 5 }, (_, i) => item(`t${i}`, `Short update ${i}`)));
+    expect(shown).toBe(ROUNDUP_MAX_ITEMS);
+    expect(text.indexOf('Short update 0')).toBeLessThan(text.indexOf('Short update 1'));
+    expect(text).toContain('And 5 more on ');
+  });
+
   it('never exceeds Telegram\'s message limit: what does not fit is counted', () => {
     const many = Array.from({ length: 40 }, (_, i) => item(`t${i}`, `${'Long update text '.repeat(14)}${i}`));
     const { text, shown } = formatRoundupMessage(many);
     expect(visibleLength(text)).toBeLessThanOrEqual(MESSAGE_LIMIT);
     expect(shown).toBeLessThan(many.length);
-    expect(text).toContain(`And ${many.length - shown} more on Watchboard.`);
+    expect(text).toContain(`And ${many.length - shown} more on <a href="https://watchboard.dev/today/?utm_source=telegram`);
   });
 });
 
@@ -496,7 +514,7 @@ describe('sendUpdate', () => {
 
 describe('runChannelUpdates', () => {
   const env = { TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_CHANNEL_ID: '-100public', TELEGRAM_ALERT_CHAT_ID: '-100ops' };
-  const harness = (trackers: TrackerLike[], replies: Parameters<typeof fakeFetch>[0], initial: SentLog = { entries: [] }) => {
+  const harness = (trackers: TrackerLike[], replies: Parameters<typeof fakeFetch>[0], initial: SentLog = { entries: [] }, deps: Partial<Parameters<typeof runChannelUpdates>[0]> = {}) => {
     let log = initial;
     const saves: SentLog[] = [];
     const alerts: string[] = [];
@@ -510,6 +528,7 @@ describe('runChannelUpdates', () => {
       saveSentLog: (l) => { log = l; saves.push(l); }, alert: (m) => alerts.push(m),
       fetchFn: f.fetchFn, now: () => clock, log: (m) => lines.push(m), sleep: async () => {},
       isLive: async (url) => { probes.push(url); return live; },
+      relevanceMin: 0, ...deps,
     });
     return { run, f, alerts, lines, saves, probes, setLive: (v: boolean) => { live = v; }, setNow: (d: Date) => { clock = d; }, get log() { return log; } };
   };
@@ -554,12 +573,11 @@ describe('runChannelUpdates', () => {
     expect(h2.f.calls).toHaveLength(0);
     expect(h2.log.entries.at(-1)).toMatchObject({ status: 'duplicate' });
 
-    // Over the cap: the original waits, so its copy waits too, not a
+    // Under the bar: the original waits, so its copy waits too, not a
     // duplicate of something nobody saw (Saudi/Jazan, 2026-12-19).
-    // (A tier-2 original would post anyway: the daily cap does not hold back tier 1–2.)
     const full = { entries: Array.from({ length: 10 }, (_, i) => ({ key: `k${i}`, status: 'sent' as const, sentAt: NOW.toISOString() })) };
     const low = (t: TrackerLike) => ({ ...t, events: t.events!.map((e) => ({ ...e, sources: [{ name: 'Telegram channel', url: 'https://t.me/x/1', tier: 4 }] })) });
-    const h4 = harness([low(ua), low(uw)], [], full);
+    const h4 = harness([low(ua), low(uw)], [], full, { relevanceMin: undefined });
     expect(await h4.run()).toBe(0);
     expect(h4.f.calls).toHaveLength(0);
     expect(h4.log.entries).toHaveLength(10);
@@ -601,46 +619,72 @@ describe('runChannelUpdates', () => {
     expect(await h.run()).toBe(0);
     expect(h.f.calls).toHaveLength(MAX_PER_RUN);
     expect(h.log.entries.filter((e) => e.status === 'capped')).toEqual([]);
-    expect(h.lines.filter((l) => /\] waiting for room/.test(l))).toHaveLength(2);
+    expect(h.lines.filter((l) => /\] waiting \(for room/.test(l))).toHaveLength(2);
     expect(await h.run()).toBe(0);
     expect(h.f.calls).toHaveLength(5);
     expect(h.log.entries.map((e) => e.status)).toEqual(['sent', 'sent', 'sent', 'sent', 'sent']);
   });
 
-  // Replay of 19 Dec 2026 (round-3 social audit #3): the cap was reached at
-  // 18:39 and the rest were marked capped for good; with room the next day
-  // the run said "11 already handled, 0 to post". Now: tier 1–2 still posts,
-  // the rest go out in one evening roundup.
-  it('replays 19 Dec: past the daily cap a tier-1/2 update still posts and the rest go to one evening roundup', async () => {
-    const mk = (slug: string, at: string, summary: string, url: string, tier: number) => tracker(slug, [{ ...breaking(at, summary), eventIds: [`${slug}-ev`] }], {
-      events: [{ id: `${slug}-ev`, year: 'Dec 8, 2026', partitionDate: '2026-12-08', title: summary, sources: [{ name: slug, tier, url }] }],
+  // Owner decision 2026-12-22: a relevance bar, no daily maximum. A tier 1-2
+  // source alone no longer earns a post; what stays under the bar is in the
+  // evening roundup, and a story other outlets pick up goes out on its own.
+  it('posts what reaches the bar whatever the day already posted; the rest go to one evening roundup, best first', async () => {
+    const mk = (slug: string, at: string, title: string, url: string, tier: number) => tracker(slug, [{ ...breaking(at, title), eventIds: [`${slug}-ev`] }], {
+      events: [{ id: `${slug}-ev`, year: 'Dec 8, 2026', partitionDate: '2026-12-08', title, sources: [{ name: slug, tier, url }] }],
     });
     const trackers = [
-      mk('turkey', '2026-12-08T19:10:00Z', 'A magnitude 5.8 earthquake struck eastern Turkey, AFAD said', 'https://www.afad.gov.tr/x', 1),
-      mk('france', '2026-12-08T19:20:00Z', 'French police used tear gas on protesters in Paris', 'https://www.lemonde.fr/x', 3),
-      mk('israel-palestine', '2026-12-08T19:25:00Z', 'Thousands protested in Tel Aviv against the coalition', 'https://x.com/y', 4),
-      mk('cuba-crises', '2026-12-08T19:30:00Z', 'Cuba announced new rolling blackouts across Havana', 'https://www.cubadebate.cu/x', 3),
+      mk('yemen-conflict', '2026-12-08T17:10:00Z', 'Strike on a camp near Sanaa kills at least 30', 'https://apnews.com/y', 2),
+      mk('spain', '2026-12-08T17:20:00Z', 'Vox confirms it will vote to make Feijoo prime minister', 'https://www.reuters.com/s', 2),
+      mk('brazil', '2026-12-08T17:25:00Z', 'Lula names diplomat Audo Faleiro as foreign minister', 'https://www.reuters.com/b', 2),
+      mk('germany', '2026-12-08T17:30:00Z', 'Germany arrests two men over planned arson attack', 'https://www.dw.com/g', 2),
     ];
-    const full = { entries: Array.from({ length: DAILY_CAP }, (_, i) => ({ key: `k${i}`, status: 'sent' as const, sentAt: '2026-12-08T18:39:00Z' })) };
-    const h = harness(trackers, [ok(70), ok(71)], full);
-    h.setNow(new Date('2026-12-08T19:45:00Z'));
+    const busy = { entries: Array.from({ length: 60 }, (_, i) => ({ key: `k${i}`, status: 'sent' as const, sentAt: '2026-12-08T17:39:00Z' })) };
+    const outlets = new Map([['brazil/brazil-ev', 1]]);
+    const h = harness(trackers, [ok(70), ok(71), ok(72)], busy, { relevanceMin: undefined, countOutlets: () => outlets });
     expect(await h.run()).toBe(0);
-    expect(h.f.calls.map((c) => c.method)).toEqual(['sendPhoto']);
-    expect(String(h.f.calls[0].body.caption)).toContain('Turkey'.toUpperCase());
-    // 20:41: the evening run sends one roundup with the three others.
-    h.setNow(new Date('2026-12-08T20:41:00Z'));
-    expect(await h.run()).toBe(0);
-    expect(h.f.calls.map((c) => c.method)).toEqual(['sendPhoto', 'sendMessage']);
-    const roundup = String(h.f.calls[1].body.text);
-    expect(roundup).toMatch(/^🗞️ <b>Evening roundup<\/b>/);
-    for (const name of ['FRANCE', 'ISRAEL-PALESTINE', 'CUBA-CRISES']) expect(roundup).toContain(`<b>${name}</b>`);
-    const rows = h.log.entries.slice(DAILY_CAP).map((e) => [e.key.split('::')[1], e.status, e.telegramMessageId]);
-    expect(rows.slice(0, 2)).toEqual([['turkey', 'sent', 70], ['2026-12-08', 'sent', 71]]);
-    expect(rows.slice(2).sort()).toEqual([['cuba-crises', 'roundup', 71], ['france', 'roundup', 71], ['israel-palestine', 'roundup', 71]]);
-    expect(h.log.entries.some((e) => e.status === 'capped')).toBe(false);
-    // Once a day: a later run sends neither the roundup nor its items again.
+    expect(h.f.calls).toHaveLength(1);
+    expect(String(h.f.calls[0].body.caption)).toContain('kills at least 30');
+    expect(h.lines.some((l) => /waiting \(under the bar.*: spain .*relevance 0/.test(l))).toBe(true);
+    // Five outlets now carry the nomination: it gets its own post.
+    outlets.set('brazil/brazil-ev', 5);
     expect(await h.run()).toBe(0);
     expect(h.f.calls).toHaveLength(2);
+    expect(String(h.f.calls[1].body.caption)).toContain('Lula names');
+    h.setNow(new Date('2026-12-08T20:41:00Z'));
+    expect(await h.run()).toBe(0);
+    expect(h.f.calls.map((c) => c.method)).toEqual(['sendPhoto', 'sendPhoto', 'sendMessage']);
+    const roundup = String(h.f.calls[2].body.text);
+    expect(roundup.indexOf('Germany arrests')).toBeGreaterThan(0);
+    expect(roundup.indexOf('Vox confirms')).toBeGreaterThan(roundup.indexOf('Germany arrests'));
+    expect(h.log.entries.slice(60).map((e) => [e.key.split('::')[1], e.status])).toEqual([
+      ['yemen-conflict', 'sent'], ['brazil', 'sent'], ['2026-12-08', 'sent'], ['germany', 'roundup'], ['spain', 'roundup'],
+    ]);
+    // Once a day: a later run sends neither the roundup nor its items again.
+    expect(await h.run()).toBe(0);
+    expect(h.f.calls).toHaveLength(3);
+  });
+
+  it('a failure to count outlets warns and falls back to the cited sources', async () => {
+    const h = harness([tracker('a', [breaking('2026-12-08T17:00:00Z', 'Strike kills 40 people in the town')])], [ok(1)], { entries: [] },
+      { relevanceMin: undefined, countOutlets: () => { throw new Error('no log'); } });
+    expect(await h.run()).toBe(0);
+    expect(h.f.calls).toHaveLength(1);
+    expect(h.lines.some((l) => l.startsWith('::warning::') && /count the outlets/.test(l))).toBe(true);
+  });
+
+  it('the same article is not posted again two days later; a similar summary may be', async () => {
+    const mk = (url: string) => tracker('lebanon', [{ ...breaking('2026-12-08T17:00:00Z', 'Macron arrives in Lebanon to spend Christmas with French peacekeepers'), eventIds: ['m'] }], {
+      events: [{ id: 'm', year: 'Dec 8, 2026', partitionDate: '2026-12-08', title: 'Macron arrives in Lebanon', sources: [{ name: 'AFP', tier: 2, url }] }],
+    });
+    const first = harness([mk('https://www.france24.com/en/middle-east/20261206-macron-arrives-in-lebanon')], [ok(1)]);
+    await first.run();
+    const old = { entries: [{ ...first.log.entries[0], key: 'hourly::lebanon::2026-12-06T17:00:00Z', sentAt: '2026-12-06T17:05:00Z' }] };
+    const again = harness([mk('https://www.france24.com/en/middle-east/20261206-macron-arrives-in-lebanon')], [ok(2)], old);
+    await again.run();
+    expect(again.f.calls).toHaveLength(0);
+    const other = harness([mk('https://www.lemonde.fr/en/international/article/2026/12/08/macron-meets-peacekeepers.html')], [ok(3)], old);
+    await other.run();
+    expect(other.f.calls).toHaveLength(1);
   });
 
   it('links the event page once it is deployed, the tracker page before', async () => {
@@ -675,7 +719,7 @@ describe('runChannelUpdates', () => {
     const h = harness(trackers, []);
     expect(await h.run()).toBe(0);
     expect(h.log.entries.filter((e) => e.status === 'sent').map((e) => e.key.split('::')[1]).sort()).toEqual(['a', 'b', 'e']);
-    expect(h.lines.filter((l) => /\] waiting for room/.test(l)).map((l) => l.match(/: (\w) \(/)?.[1]).sort()).toEqual(['c', 'd']);
+    expect(h.lines.filter((l) => /\] waiting \(for room/.test(l)).map((l) => l.match(/: (\w) \(/)?.[1]).sort()).toEqual(['c', 'd']);
   });
 
   it('without secrets it warns and posts nothing', async () => {
@@ -781,7 +825,7 @@ describe('Spanish channel: tracker updates', () => {
     const f = fakeFetch(replies);
     const go = () => runChannelUpdates({
       env, lang: 'es', loadTrackers: () => trackers, loadSentLog: () => log, saveSentLog: (l) => { log = l; },
-      alert: () => {}, fetchFn: f.fetchFn, now: () => NOW, log: (m) => lines.push(m), sleep: async () => {}, isLive: async () => true,
+      alert: () => {}, fetchFn: f.fetchFn, now: () => NOW, log: (m) => lines.push(m), sleep: async () => {}, isLive: async () => true, relevanceMin: 0,
     });
     return { go, f, lines, get log() { return log; } };
   };
@@ -821,19 +865,19 @@ describe('Spanish channel: tracker updates', () => {
     await runChannelUpdates({
       env: envEs, loadTrackers: () => [tracker('a', [withEs('2026-12-08T18:00:00Z', 'Iran fires missiles at a US base in Qatar', ES)])],
       loadSentLog: () => log, saveSentLog: (l) => { log = l; }, alert: () => {}, fetchFn: f.fetchFn, now: () => NOW,
-      log: () => {}, sleep: async () => {}, isLive: async () => true,
+      log: () => {}, sleep: async () => {}, isLive: async () => true, relevanceMin: 0,
     });
     expect(f.calls[0].body.chat_id).toBe('-100public');
     expect(JSON.stringify(f.calls[0].body)).not.toContain('Irán');
   });
 
-  it('keeps the same caps as the English channel, counted on its own log', async () => {
+  it('keeps the same per-run limit as the English channel, on its own log', async () => {
     const trackers = ['a', 'b', 'c', 'd', 'e'].map((s, i) => tracker(s, [withEs(`2026-12-08T17:5${i}:00Z`, 'x', ES)]));
     const h = runEs(trackers, envEs, [ok(1), ok(2), ok(3)]);
     expect(await h.go()).toBe(0);
     expect(h.f.calls).toHaveLength(MAX_PER_RUN);
     expect(h.log.entries).toHaveLength(MAX_PER_RUN);
-    expect(h.lines.filter((l) => /\] waiting for room/.test(l))).toHaveLength(5 - MAX_PER_RUN);
+    expect(h.lines.filter((l) => /\] waiting \(for room/.test(l))).toHaveLength(5 - MAX_PER_RUN);
   });
 });
 
@@ -903,7 +947,7 @@ describe('runChannelUpdates: replies to the alert of the same story', () => {
     const f = fakeFetch([ok(40)]);
     const p = runChannelUpdates({
       env: { ...env, TELEGRAM_CHANNEL_ID_ES: '-100publico' }, lang, loadTrackers: () => [tr], loadSentLog: () => log, saveSentLog: (l) => { log = l; },
-      alert: () => {}, fetchFn: f.fetchFn, now: () => NOW, log: () => {}, sleep: async () => {}, isLive: async () => true,
+      alert: () => {}, fetchFn: f.fetchFn, now: () => NOW, log: () => {}, sleep: async () => {}, isLive: async () => true, relevanceMin: 0,
       loadAlerts: typeof alerts === 'function' ? alerts : () => alerts,
     });
     return { p, f, get log() { return log; } };
@@ -950,7 +994,7 @@ describe('runChannelUpdates: event link edited in after the deploy', () => {
     const lines: string[] = [];
     const run = () => runChannelUpdates({
       env, loadTrackers: () => [tr], loadSentLog: () => log, saveSentLog: (l) => { log = l; }, alert: () => {},
-      fetchFn: f.fetchFn, now: () => clock, log: (m) => lines.push(m), sleep: async () => {}, isLive: async () => live,
+      fetchFn: f.fetchFn, now: () => clock, log: (m) => lines.push(m), sleep: async () => {}, isLive: async () => live, relevanceMin: 0,
     });
     return {
       run, f, lines, setLive: (v: boolean) => { live = v; }, setClock: (d: Date) => { clock = d; }, get log() { return log; },
