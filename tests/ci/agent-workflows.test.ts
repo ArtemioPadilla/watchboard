@@ -101,6 +101,7 @@ const NO_BACKGROUND_EXEMPT = new Set([
   'update-data.yml:Quota probe',
   'translate-data.yml:Quota probe',
   'kpi-refresh.yml:Quota probe',
+  'sections-refresh.yml:Quota probe',
   // Runs with --allowedTools "Read,Write,Edit": no Task tool to call.
   'update-data.yml:Generate social queue via Claude',
 ]);

@@ -91,6 +91,8 @@ const CONFINED: Record<string, string[]> = {
   'video-formats.yml#video#script': ['video/output/formats/script.json'],
   'video-formats.yml#video#translate': ['video/output/formats/es-strings.json'],
   'edition.yml#edition#texts': ['.edition/raw.json'],
+  'sections-refresh.yml#heroes#texts': ['.sections/heroes.json'],
+  'sections-refresh.yml#sources#find': ['.sections/sources.json'],
   // Its edits are the product; the check still fails on .git/ and
   // node_modules/, and the publisher runs from a clean checkout.
   'self-heal.yml#repair#session': ['.'],
@@ -122,6 +124,8 @@ const EDIT_RULES: Record<string, string[]> = {
   'video-formats.yml#video#script': ['Edit(/video/output/formats/script.json)'],
   'video-formats.yml#video#translate': ['Edit(/video/output/formats/es-strings.json)'],
   'edition.yml#edition#texts': ['Edit(/.edition/raw.json)'],
+  'sections-refresh.yml#heroes#texts': ['Edit(/.sections/heroes.json)'],
+  'sections-refresh.yml#sources#find': ['Edit(/.sections/sources.json)'],
   'self-heal.yml#repair#session': ['Edit(/**)'],
 };
 
@@ -182,6 +186,7 @@ const EXEMPT: Record<string, string> = {};
 const PROBES = new Set([
   'credential-canary.yml#canary#claude',
   'kpi-refresh.yml#resolve#quota_probe',
+  'sections-refresh.yml#resolve#quota_probe',
   'self-heal.yml#repair#quota_probe',
   'translate-data.yml#translate#quota_probe',
   'update-data.yml#resolve#quota_probe',

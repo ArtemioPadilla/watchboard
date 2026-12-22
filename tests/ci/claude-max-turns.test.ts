@@ -69,6 +69,9 @@ const STEP_KINDS: Record<string, Kind> = {
   'video-formats.yml#video#script': 'writer',
   'video-formats.yml#video#translate': 'writer',
   'edition.yml#edition#texts': 'writer',
+  'sections-refresh.yml#resolve#quota_probe': 'probe',
+  'sections-refresh.yml#heroes#texts': 'writer',
+  'sections-refresh.yml#sources#find': 'tracker',
 };
 
 /** Known gaps in files another change owns; warned, not failed. Empty: keep it so. */

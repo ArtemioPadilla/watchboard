@@ -767,6 +767,9 @@ jobs:
               story or the HERO line above says the hero is behind (live and historical
               trackers alike), and then set "provenance": { "method": "llm", "model": "claude",
               "generatedAt": "${{ steps.ctx.outputs.now }}", "pipeline": "update-data" } on meta.json.
+            - heroSubtitle opens the page: at most 420 characters and 3 sentences for a reader
+              who has not followed the story (what is happening, with its date, and what led to
+              it or is pending). Not a list of everything this run found.
             - Do NOT touch lastUpdated, dayCount or dateline: the workflow sets lastUpdated
               when data changed, and the site computes dayCount and dateline.
 
