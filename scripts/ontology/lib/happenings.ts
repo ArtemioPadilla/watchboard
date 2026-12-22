@@ -21,6 +21,13 @@
  * — without a shared article (`titleOnlyPairs`). The weaker bands still
  * need the article.
  *
+ * Pairs a person read (ontology/happenings/pairs-read.json, 2026-12-22):
+ * no threshold on titles and details separates the pairs that tell one fact
+ * from the ones that share an article and tell two (240 read: at any cut
+ * that adds 40 pairs, one in twenty is wrong), so the read ones are decided
+ * by what was read and the rest stay ungrouped. `estimatedCoverage` says
+ * what share of the same-fact pairs is grouped.
+ *
  * Clustering is union-find over confirmed pairs, strongest first, refusing
  * a merge that would put two events of one tracker in a happening or
  * stretch it beyond WINDOW_DAYS.
@@ -50,6 +57,8 @@ export interface HpEvent {
   id: string;
   date: string | null;
   title: string;
+  /** Read only by `textAgreement`. */
+  detail?: string;
   sources: { url?: string; name?: string; tier?: number }[];
   /** Actors named in the title (persons, organisations, armed groups): the tie-breaker of the weakest band. */
   titleEntities?: string[];
@@ -73,7 +82,7 @@ export interface PairSignals {
 }
 
 export interface PairDecision extends PairSignals {
-  decision: 'confirmed' | 'single-signal' | 'rejected-override' | 'conflict';
+  decision: 'confirmed' | 'single-signal' | 'rejected-override' | 'read-different' | 'conflict';
   reason: string;
 }
 
@@ -159,6 +168,26 @@ export const TITLE_ONLY_MAX_DAYS = 1;
 
 export const trackerPairKey = (a: string, b: string): string => [a, b].sort().join('|');
 
+/** An ingest link with no article in common needs this much of each title in the other event's text. */
+export const LINK_MIN_TEXT = 0.4;
+
+/**
+ * How much of what the two titles say is told by the other event: the share
+ * of each title's words found in the other's title and detail, averaged. On
+ * the pairs read by hand, 98 in 100 that tell one fact reach LINK_MIN_TEXT;
+ * of two events of the same days drawn at random, 3 in 1,000 do. Too many
+ * different facts reach it as well (half of those that cite one article),
+ * so it never groups a pair on its own: it backs a link the model proposed.
+ */
+export function textAgreement(a: { title: string; detail?: string }, b: { title: string; detail?: string }): number {
+  const told = (x: { title: string }, y: { title: string; detail?: string }) => {
+    const words = titleTokens(x.title);
+    const text = titleTokens(`${y.title} ${y.detail ?? ''}`);
+    return words.size ? [...words].filter((w) => text.has(w)).length / words.size : 0;
+  };
+  return Math.round(((told(a, b) + told(b, a)) / 2) * 100) / 100;
+}
+
 /** Tracker pairs ("a|b", sorted) where each tracker declares the other related. */
 export function mutualRelatedPairs(declared: Map<string, Iterable<string>>): Set<string> {
   const out = new Set<string>();
@@ -229,6 +258,28 @@ export function allPairs(events: HpEvent[], related: Set<string> = new Set()): P
   return [...cand, ...titleOnlyPairs(events, related, cand).sort(byStrength)];
 }
 
+/**
+ * The decided pairs (an accepted ingest link, a pair read by hand) that no
+ * article makes a candidate, as pairs `cluster` can take.
+ */
+export function decidedPairs(events: HpEvent[], keys: Iterable<string>, existing: PairSignals[]): PairSignals[] {
+  const byKey = new Map(events.map((e) => [keyOf(e), e]));
+  const have = new Set(existing.map((p) => `${p.a}|${p.b}`));
+  const out: PairSignals[] = [];
+  for (const key of [...keys].sort()) {
+    if (have.has(key)) continue;
+    const [ka, kb] = key.split('|');
+    const a = byKey.get(ka);
+    const b = byKey.get(kb);
+    if (!a?.date || !b?.date || a.tracker === b.tracker) continue;
+    const days = Math.abs(dayNum(a.date) - dayNum(b.date));
+    if (days > WINDOW_DAYS) continue;
+    have.add(key);
+    out.push({ a: ka, b: kb, articles: [], titleOnly: true, days, overlap: Math.round(titleOverlap(a.title, b.title) * 100) / 100, common: commonWords(a.title, b.title), sharedTitleEntities: [] });
+  }
+  return out;
+}
+
 /** Which confirmation rule a pair meets, or null. */
 export function confirmRule(p: Pick<PairSignals, 'overlap' | 'common' | 'sharedTitleEntities' | 'days'>): number | null {
   const i = CONFIRM_RULES.findIndex(
@@ -250,6 +301,61 @@ export function happeningId(date: string, firstMemberKey: string): string {
   return `hp_${date.replace(/-/g, '')}_${crypto.createHash('sha1').update(firstMemberKey).digest('hex').slice(0, 6)}`;
 }
 
+/** ontology/happenings/pairs-read.json: what a person decided after reading both events. */
+export interface ReadPairs {
+  /** Sorted "a|b" → true when both events tell one fact. */
+  verdicts: Map<string, boolean>;
+  /** Share of same-fact pairs in the random draw: what the pairs nobody read are assumed to hold. */
+  unreadSameShare: number;
+}
+
+export function parseReadPairs(raw: unknown): ReadPairs {
+  const file = (raw ?? {}) as { unreadSameShare?: unknown; pairs?: { a?: unknown; b?: unknown; same?: unknown }[] };
+  const verdicts = new Map<string, boolean>();
+  for (const p of file.pairs ?? []) {
+    if (typeof p.a !== 'string' || typeof p.b !== 'string' || typeof p.same !== 'boolean') throw new Error(`pairs-read.json: a pair needs a, b and same: ${JSON.stringify(p)}`);
+    const key = [p.a, p.b].sort().join('|');
+    if (verdicts.has(key) && verdicts.get(key) !== p.same) throw new Error(`pairs-read.json: two verdicts for ${key}`);
+    verdicts.set(key, p.same);
+  }
+  return { verdicts, unreadSameShare: typeof file.unreadSameShare === 'number' ? file.unreadSameShare : 0 };
+}
+
+export interface CoverageEstimate {
+  /** Pairs that cite one article and, as far as was read, tell one fact. */
+  sameFactPairs: number;
+  /** Share of them that is grouped. */
+  coverage: number;
+  /** Events telling a fact another tracker tells, with no link between them. */
+  unlinkedEvents: number;
+}
+
+/**
+ * How many of the pairs that tell one fact are grouped. The first measure of
+ * ON-06 divided by every event that cites an article another tracker cites
+ * (30.6 % grouped, against a target of 90 %), but most of the ungrouped ones
+ * tell different facts: 21 of 90 drawn at random were the same one. So the
+ * denominator here is what was confirmed, plus the pairs whose merge was
+ * refused, plus the share of the unread ones the random draw says are the
+ * same fact. `include` limits `unlinkedEvents` to some events (the last month).
+ */
+export function estimatedCoverage(r: ClusterResult, read: ReadPairs, include: (eventKey: string) => boolean = () => true): CoverageEstimate {
+  const grouped = new Set(r.happenings.flatMap((h) => h.members.map((m) => `${m.tracker}/${m.event}`)));
+  const alone = (list: PairDecision[]) => new Set(list.flatMap((d) => [d.a, d.b]).filter((k) => !grouped.has(k) && include(k)));
+  const of = (kind: PairDecision['decision']) => r.decisions.filter((d) => d.decision === kind);
+  const confirmed = of('confirmed').length;
+  const refused = of('conflict');
+  const unread = of('single-signal').filter((d) => !d.titleOnly);
+  const sameFactPairs = Math.round(confirmed + refused.length + unread.length * read.unreadSameShare);
+  const refusedAlone = alone(refused);
+  const unreadAlone = [...alone(unread)].filter((k) => !refusedAlone.has(k)).length;
+  return {
+    sameFactPairs,
+    coverage: sameFactPairs === 0 ? 1 : Math.round((confirmed / sameFactPairs) * 1000) / 1000,
+    unlinkedEvents: Math.round(refusedAlone.size + unreadAlone * read.unreadSameShare),
+  };
+}
+
 export interface ClusterResult {
   happenings: Happening[];
   decisions: PairDecision[];
@@ -263,9 +369,16 @@ export interface ClusterResult {
  * titles do not agree is still confirmed, because the model that wrote one
  * event said it is the same fact — the second signal. A rejection wins over
  * it, and the cluster's own refusals (two events of one tracker, a span over
- * WINDOW_DAYS) still apply.
+ * WINDOW_DAYS) still apply. `read` holds what a person decided about a pair
+ * after reading both events: it wins over the rules and over an ingest link.
  */
-export function cluster(events: HpEvent[], pairs: PairSignals[], rejected: Set<string> = new Set(), accepted: Set<string> = new Set()): ClusterResult {
+export function cluster(
+  events: HpEvent[],
+  pairs: PairSignals[],
+  rejected: Set<string> = new Set(),
+  accepted: Set<string> = new Set(),
+  read: ReadPairs['verdicts'] = new Map(),
+): ClusterResult {
   const byKey = new Map(events.map((e) => [keyOf(e), e]));
   const parent = new Map<string, string>();
   const members = new Map<string, Set<string>>();
@@ -281,8 +394,10 @@ export function cluster(events: HpEvent[], pairs: PairSignals[], rejected: Set<s
     const anyRule = confirmRule(p);
     // A title-only pair has no article to back the weaker bands: rule 1 or nothing.
     const titleRule = p.titleOnly && anyRule !== 0 ? null : anyRule;
-    const linked = titleRule === null && !p.titleOnly && accepted.has(`${p.a}|${p.b}`);
+    const verdict = read.get(`${p.a}|${p.b}`);
+    const linked = titleRule === null && (verdict === true || accepted.has(`${p.a}|${p.b}`));
     const rule = linked ? -1 : titleRule;
+    if (verdict === false && !rejected.has(`${p.a}|${p.b}`)) { decisions.push({ ...p, decision: 'read-different', reason: 'read by hand: two facts (ontology/happenings/pairs-read.json)' }); continue; }
     if (rejected.has(`${p.a}|${p.b}`)) { decisions.push({ ...p, decision: 'rejected-override', reason: 'pair rejected in ontology/happenings/overrides.json' }); continue; }
     if (rule === null) {
       decisions.push({
@@ -298,7 +413,7 @@ export function cluster(events: HpEvent[], pairs: PairSignals[], rejected: Set<s
     ensure(p.b);
     const ra = find(p.a);
     const rb = find(p.b);
-    const ruleName = linked ? 'ingest link' : `rule ${rule + 1}`;
+    const ruleName = linked ? (verdict ? 'read by hand' : 'ingest link') : `rule ${rule + 1}`;
     if (ra === rb) { decisions.push({ ...p, decision: 'confirmed', reason: `${ruleName}; already in the same happening` }); continue; }
     const merged = [...members.get(ra)!, ...members.get(rb)!].map((k) => byKey.get(k)!);
     const trackers = merged.map((e) => e.tracker);
@@ -312,7 +427,8 @@ export function cluster(events: HpEvent[], pairs: PairSignals[], rejected: Set<s
       ...p,
       decision: 'confirmed',
       reason: linked
-        ? 'ingest link: the model linked the events and ingest-accept.ts accepted it (same article within the window); titles do not agree'
+        ? verdict ? 'read by hand: one fact (ontology/happenings/pairs-read.json); titles do not agree'
+        : `ingest link: the model linked the events and ingest-accept.ts accepted it (${p.titleOnly ? 'each tells what the other says' : 'same article within the window'}); titles do not agree`
         : `rule ${rule + 1}: overlap >= ${CONFIRM_RULES[rule].overlap}, >= ${CONFIRM_RULES[rule].common} common words${CONFIRM_RULES[rule].entity ? ', a shared title actor' : ''}${CONFIRM_RULES[rule].sameDay ? ', same day' : ''}` +
           (p.titleOnly ? '; no shared article, the two trackers declare each other related' : ''),
     });

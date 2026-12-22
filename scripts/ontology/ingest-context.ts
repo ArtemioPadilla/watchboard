@@ -174,9 +174,9 @@ export function buildIngestContext(input: ContextInput): string {
     '- Write the focus entities by the first name given, not by another spelling.',
     '- Before adding an event, look for the same fact (same actors, place and action, within 2 days) in the two lists below.',
     '  If it is there, do not write a second full account. Add what is new to your own existing event, or write a short event',
-    '  with only what is specific to this tracker and set "happening": "<the id listed for that fact>" on it, citing at least',
-    '  one of the same source articles. Use only ids listed here; never make one up. A check after you finish keeps a link',
-    '  only when both events cite the same article within 2 days, and removes it otherwise.',
+    '  with only what is specific to this tracker and set "happening": "<the id listed for that fact>" on it. Another outlet as',
+    '  source is fine: it is still the same fact. Use only ids listed here; never make one up. A check after you finish keeps a',
+    '  link when both events cite one article, or tell the same thing in title and detail, within 2 days, and removes it otherwise.',
   ];
   const sections: { title: string; lines: string[]; empty: string }[] = [
     { title: `FOCUS ENTITIES (most frequent in this tracker's events):`, lines: focus, empty: '- (none yet)' },

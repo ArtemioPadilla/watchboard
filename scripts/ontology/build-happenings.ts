@@ -38,7 +38,7 @@ import { gitRefFromArgv, loadCorpus, type Corpus } from './lib/corpus';
 import { readHappenings, serialiseMonth, writeMonthFiles } from './lib/happening-store';
 import { filesWithField, stripFiles } from './lib/strip-happening';
 import { buildMatcher, extractEntities, lowercaseDominant } from './lib/entity-extract';
-import { CONFIRM_RULES, MAX_EVENTS_PER_ARTICLE, TITLE_ONLY_MAX_DAYS, WINDOW_DAYS, allPairs, cluster, crossTrackerDuplicates, keyOf, mutualRelatedPairs, type ClusterResult, type HpEvent } from './lib/happenings';
+import { CONFIRM_RULES, MAX_EVENTS_PER_ARTICLE, TITLE_ONLY_MAX_DAYS, WINDOW_DAYS, allPairs, cluster, crossTrackerDuplicates, decidedPairs, estimatedCoverage, keyOf, mutualRelatedPairs, parseReadPairs, type ClusterResult, type HpEvent, type ReadPairs } from './lib/happenings';
 import { loadCatalog } from './extract-entities';
 import { acceptedPairKeys } from './ingest-audit';
 
@@ -48,6 +48,8 @@ const AUDIT_PATH = path.join(HP_DIR, 'audit.json');
 const OVERRIDES_PATH = path.join(HP_DIR, 'overrides.json');
 /** The hand-checked sample (scripts/ontology/sample-happenings.ts): not generated, never removed. */
 export const SAMPLE_FILE = 'sample-checked.json';
+/** What a person decided about a pair after reading both events: not generated, never removed. */
+export const READ_FILE = 'pairs-read.json';
 export const METRIC_PATH = path.join(ROOT, 'public', '_metrics', 'happenings.json');
 
 interface Overrides {
@@ -64,6 +66,15 @@ export interface Plan {
   desired: Map<string, string>;
   duplicates: Set<string>;
   events: HpEvent[];
+  read: ReadPairs;
+}
+
+const NONE_READ: ReadPairs = { verdicts: new Map(), unreadSameShare: 0 };
+
+export function loadReadPairs(root: string): ReadPairs {
+  const file = path.join(root, 'ontology', 'happenings', READ_FILE);
+  // A broken file must fail the build, not quietly ungroup what was read.
+  return fs.existsSync(file) ? parseReadPairs(JSON.parse(fs.readFileSync(file, 'utf8'))) : NONE_READ;
 }
 
 /**
@@ -82,7 +93,7 @@ export function declaredRelated(root: string, slugs: Iterable<string>): Map<stri
   return out;
 }
 
-export function plan(corpus: Corpus, overrides: Overrides, accepted: Set<string> = new Set(), related: Set<string> = new Set(), root?: string): Plan {
+export function plan(corpus: Corpus, overrides: Overrides, accepted: Set<string> = new Set(), related: Set<string> = new Set(), root?: string, read: ReadPairs = NONE_READ): Plan {
   const catalog = root ? loadCatalog(path.join(root, 'ontology', 'entities')) : loadCatalog();
   const m = buildMatcher({ entities: catalog.entities, terms: catalog.terms, commonWords: lowercaseDominant(corpus.events.map((e) => e.detail)), dropSurfaces: catalog.dropSurfaces });
   const kind = new Map(catalog.entities.map((e) => [e.id, e.kind]));
@@ -104,17 +115,27 @@ export function plan(corpus: Corpus, overrides: Overrides, accepted: Set<string>
     });
   }
   const rejected = new Set(overrides.reject.map((r) => [r.a, r.b].sort().join('|')));
-  const result = cluster(events, allPairs(events, related), rejected, accepted);
+  const pairs = allPairs(events, related);
+  const same = [...read.verdicts].filter(([, v]) => v).map(([k]) => k);
+  const result = cluster(events, [...pairs, ...decidedPairs(events, [...accepted, ...same], pairs)], rejected, accepted, read.verdicts);
   const desired = new Map<string, string>();
   for (const h of result.happenings) for (const mm of h.members) desired.set(`${mm.tracker}/${mm.event}`, h.id);
-  return { result, desired, duplicates: crossTrackerDuplicates(events), events };
+  return { result, desired, duplicates: crossTrackerDuplicates(events), events, read };
 }
 
-function metric(p: Plan, corpus: Corpus) {
+/** Days of `recent`: a fact told twice last month is a defect of today's pipeline; one of April is history. */
+export const RECENT_DAYS = 30;
+
+export function metric(p: Plan, corpus: Pick<Corpus, 'events'>) {
   const grouped = p.desired.size;
   const groupedDuplicates = [...p.desired.keys()].filter((k) => p.duplicates.has(k)).length;
   const count = (d: string) => p.result.decisions.filter((x) => x.decision === d).length;
+  const est = estimatedCoverage(p.result, p.read);
   const dates = corpus.events.map((e) => e.date).filter((d): d is string => !!d).sort();
+  const newest = dates[dates.length - 1];
+  const since = newest ? new Date(Date.parse(`${newest}T00:00:00Z`) - (RECENT_DAYS - 1) * 864e5).toISOString().slice(0, 10) : '9999';
+  const recent = new Set(p.events.filter((e) => e.date && e.date >= since).map(keyOf));
+  const recentUnlinked = estimatedCoverage(p.result, p.read, (k) => recent.has(k)).unlinkedEvents;
   return {
     version: 1,
     dataAsOf: dates[dates.length - 1] ?? null,
@@ -129,6 +150,11 @@ function metric(p: Plan, corpus: Corpus) {
     singleSignalPairs: count('single-signal'),
     conflictPairs: count('conflict'),
     rejectedPairs: count('rejected-override'),
+    readDifferentPairs: count('read-different'),
+    estimatedSameFactPairs: est.sameFactPairs,
+    estimatedCoverage: est.coverage,
+    unlinkedSameFactEvents: est.unlinkedEvents,
+    recent: { days: RECENT_DAYS, events: recent.size, unlinkedSameFactEvents: recentUnlinked, unlinkedSameFactShare: Math.round((recentUnlinked / Math.max(recent.size, 1)) * 10000) / 10000 },
   };
 }
 
@@ -145,7 +171,7 @@ function writeIfChanged(file: string, text: string, dryRun: boolean): boolean {
 export function fullPlan(root: string, corpus: Corpus): Plan {
   const overrides = readJson<Overrides>(path.join(root, 'ontology', 'happenings', 'overrides.json'), { version: 1, reject: [] });
   const related = mutualRelatedPairs(declaredRelated(root, new Set(corpus.events.map((e) => e.tracker))));
-  return plan(corpus, overrides, acceptedPairKeys(root), related, root);
+  return plan(corpus, overrides, acceptedPairKeys(root), related, root, loadReadPairs(root));
 }
 
 /** Stored happenings vs a full rebuild: the month texts that would differ. */
@@ -172,7 +198,7 @@ function main(): void {
     let removed = 0;
     if (fs.existsSync(HP_DIR)) {
       for (const f of fs.readdirSync(HP_DIR)) {
-        if (f === 'overrides.json' || f === SAMPLE_FILE || !f.endsWith('.json')) continue;
+        if (f === 'overrides.json' || f === SAMPLE_FILE || f === READ_FILE || !f.endsWith('.json')) continue;
         removed++;
         if (!dryRun) fs.rmSync(path.join(HP_DIR, f));
       }
@@ -187,7 +213,8 @@ function main(): void {
   console.log(
     `Events ${met.events}; sharing an article with another tracker ${met.crossTrackerDuplicateEvents} (${(met.duplicateShare * 100).toFixed(1)} %); ` +
       `candidate pairs ${met.candidatePairs}: confirmed ${met.confirmedPairs}, single-signal ${met.singleSignalPairs}, conflicts ${met.conflictPairs}, rejected ${met.rejectedPairs}; ` +
-      `happenings ${met.happenings} with ${met.groupedEvents} events (${(met.groupedDuplicateShare * 100).toFixed(1)} % of the duplicates)`,
+      `happenings ${met.happenings} with ${met.groupedEvents} events (${(met.groupedDuplicateShare * 100).toFixed(1)} % of the events sharing an article); ` +
+      `estimated ${met.estimatedSameFactPairs} same-fact pairs, ${(met.estimatedCoverage * 100).toFixed(1)} % grouped; ${met.unlinkedSameFactEvents} events tell a fact of another tracker unlinked (${(met.recent.unlinkedSameFactShare * 100).toFixed(1)} % of the last ${RECENT_DAYS} days)`,
   );
 
   if (argv.includes('--check')) {
@@ -209,7 +236,7 @@ function main(): void {
       `Candidates: events of two trackers citing one article (scripts/lib/related-trackers.ts articleKey; articles cited by more than ${MAX_EVENTS_PER_ARTICLE} events are roundups and ignored) within ${WINDOW_DAYS} days. ` +
       `Grouped only when the titles agree as well (titleOverlap of scripts/lib/self-review.ts): ${CONFIRM_RULES.map((r, i) => `rule ${i + 1} overlap >= ${r.overlap} and >= ${r.common} common words${r.entity ? ' and a shared title actor' : ''}${r.sameDay ? ' on the same day' : ''}`).join('; ')}. ` +
       `Two trackers that declare each other related may be grouped on rule 1 alone, without a shared article, within ${TITLE_ONLY_MAX_DAYS} day. ` +
-      'Single-signal pairs are not grouped and are listed here; ontology/happenings/overrides.json rejects a pair for good.',
+      'ontology/happenings/pairs-read.json holds the pairs a person read: it wins over the rules. Single-signal pairs are not grouped and are listed here; ontology/happenings/overrides.json rejects a pair for good.',
     metric: met,
     notGrouped: notGrouped.map((d) => ({ a: d.a, b: d.b, decision: d.decision, overlap: d.overlap, common: d.common, days: d.days, article: d.articles[0], reason: d.reason })),
   };

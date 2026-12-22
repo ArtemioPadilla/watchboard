@@ -36,7 +36,7 @@ export const IngestDecisionSchema = z.object({
   proposed: z.string(),
   outcome: z.enum(['accepted', 'rejected']),
   /** Which fixed rule decided. */
-  rule: z.enum(['candidate-pair', 'malformed-id', 'no-date', 'unknown-happening', 'tracker-already-member', 'outside-window', 'no-shared-article', 'rejected-override']),
+  rule: z.enum(['candidate-pair', 'texts-agree', 'malformed-id', 'no-date', 'unknown-happening', 'tracker-already-member', 'outside-window', 'no-shared-article', 'rejected-override']),
   /** What the id named: a happening file entry, events already carrying it, or the id given in the context for one event. */
   target: z.enum(['happening', 'carried', 'context-id']).nullable(),
   /** tracker/event ids of the other members it was checked against. */

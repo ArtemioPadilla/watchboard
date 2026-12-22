@@ -27,7 +27,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { HappeningMatch } from '../lib/event-lint';
-import { plan, type Plan } from './build-happenings';
+import { loadReadPairs, plan, type Plan } from './build-happenings';
 import { acceptedPairKeys } from './ingest-audit';
 import { loadCorpus, type Corpus } from './lib/corpus';
 import { commonWords, confirmRule, happeningId, keyOf, type HpEvent } from './lib/happenings';
@@ -63,7 +63,7 @@ function loadOverrides(root: string): { version: 1; reject: { a: string; b: stri
 
 /** ON-06's plan over the corpus at `root`, with the accepted ingest links. */
 export function ontologyPlan(root: string, corpus: Corpus = loadCorpus({ root })): Plan {
-  return plan(corpus, loadOverrides(root), acceptedPairKeys(root));
+  return plan(corpus, loadOverrides(root), acceptedPairKeys(root), new Set(), undefined, loadReadPairs(root));
 }
 
 /** The id an event links to: its own happening, the one ON-06 gives it, or the id the ingest context offers for it. */

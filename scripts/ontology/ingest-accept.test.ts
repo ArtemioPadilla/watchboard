@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import type { Happening } from '../../src/lib/ontology/schemas';
 import { decideLinks, runAccept, setHappeningFields, type Proposal } from './ingest-accept';
 import { acceptedLinks, acceptedPairKeys, loadIngestAudits } from './ingest-audit';
-import { candidatePairs, cluster, happeningId, type HpEvent } from './lib/happenings';
+import { candidatePairs, cluster, decidedPairs, happeningId, type HpEvent } from './lib/happenings';
 
 // The NPR article of plan §2, behind events of two trackers whose titles do
 // not agree enough for ON-06 on their own (a single-signal pair).
@@ -37,6 +37,26 @@ describe('decideLinks', () => {
     expect(decideLinks([proposal(recession, 'happening-1')], { events: [iran, recession], happenings: [] })[0]).toMatchObject({ rule: 'malformed-id' });
     const sameTracker = ev('iran', 'again', '2026-05-02', 'Iran sends proposal', [NPR], { happening: id });
     expect(decideLinks([proposal(sameTracker, id)], { events: [iran, sameTracker], happenings: [] })[0]).toMatchObject({ rule: 'tracker-already-member' });
+  });
+
+  it('accepts a link without a shared article when each event tells what the other title says, and only then', () => {
+    // The two links rejected for lacking an article until 2026-12-22 (audit of 21 December): both were right.
+    const gaza = ev('gaza-war', 'barrot-enters', '2026-12-21', 'French foreign minister Barrot enters Gaza, first such visit since 2023, The National reports', ['https://www.thenationalnews.com/barrot'], {
+      detail: 'French Foreign Minister Jean-Noël Barrot briefly entered Gaza to oversee an aid convoy and called on Israel to lift its blockade.',
+    });
+    const id = happeningId('2026-12-21', 'gaza-war/barrot-enters');
+    const other = ev('israel-palestine', 'barrot-gaza', '2026-12-21', 'French foreign minister Barrot briefly enters Gaza and calls on Israel to lift its blockade', ['https://www.aljazeera.com/barrot'], { happening: id, detail: 'Barrot crossed into Gaza on Monday.' });
+    const [d] = decideLinks([proposal(other, id)], { events: [gaza, other], happenings: [] });
+    expect(d).toMatchObject({ outcome: 'accepted', rule: 'texts-agree', with: ['gaza-war/barrot-enters'], articles: [] });
+    // The accepted pair is grouped although no article makes it a candidate.
+    const events = [gaza, { ...other, happening: undefined }];
+    const key = 'gaza-war/barrot-enters|israel-palestine/barrot-gaza';
+    expect(cluster(events, decidedPairs(events, [key], []), new Set(), new Set([key])).happenings).toHaveLength(1);
+    expect(cluster(events, decidedPairs(events, [key], [])).happenings).toEqual([]);
+
+    const elsewhere = ev('israel-palestine', 'raid', '2026-12-21', 'Settlers torch three cars in a village near Nablus', ['https://www.aljazeera.com/raid'], { happening: id, detail: 'No one was hurt.' });
+    expect(decideLinks([proposal(elsewhere, id)], { events: [gaza, elsewhere], happenings: [] })[0]).toMatchObject({ outcome: 'rejected', rule: 'no-shared-article' });
+    expect(decideLinks([proposal(other, id)], { events: [gaza, other], happenings: [], rejected: new Set([key]) })[0]).toMatchObject({ outcome: 'rejected', rule: 'rejected-override' });
   });
 
   it('checks a happening of the files against all its members and the window', () => {

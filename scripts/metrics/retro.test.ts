@@ -42,12 +42,12 @@ function inputs(over: Partial<RetroInputs> = {}): RetroInputs {
       current: {
         heroFreshness: { trackersChecked: 80, staleCount: 60, political: [{ slug: 'israel-palestine', name: 'Benjamin Netanyahu', office: 'prime minister', rule: 'ousted' }] },
         kpiContradictions: { count: 1, contradictions: [{ tracker: 'sheinbaum-presidency', kpiId: 'banxico-rate', label: 'Banxico Policy Rate', value: '6.50%' }] },
-        happenings: { duplicateShare: 0.0781 },
+        happenings: { duplicateShare: 0.0781, recent: { unlinkedSameFactShare: 0.0381 } },
       },
       previous: {
         heroFreshness: { trackersChecked: 80, staleCount: 70, political: [] },
         kpiContradictions: { count: 0, contradictions: [] },
-        happenings: { duplicateShare: 0.09 },
+        happenings: { duplicateShare: 0.09, recent: { unlinkedSameFactShare: 0.05 } },
       },
     },
     freshness: fx('freshness.json'),
@@ -133,7 +133,7 @@ describe('computeRetro', () => {
     expect(r.current.kpiStaleDate).toBe('2026-12-20');
     expect(r.previous.kpiStaleShare).toBe(0.935);
     expect(r.current.staleHeroes).toEqual({ stale: 60, checked: 80, share: 0.75 });
-    expect(r.current.duplicateShare).toBe(0.0781);
+    expect(r.current.duplicateShare).toBe(0.0381);
     expect(r.current.kpiContradictions).toBe(1);
     expect(r.current.politicalFlags).toBe(1);
     expect(r.current.quota).toEqual({ worstLevel: 'warn', maxUtilization: 0.86, readings: 2 });
@@ -151,7 +151,7 @@ describe('computeRetro', () => {
     expect(g.detect).toMatchObject({ value: 41, previous: null, met: true, trend: null });
     expect(g.kpiStale).toMatchObject({ value: 0.82, previous: 0.935, target: 0.5, met: false, trend: 'better' });
     expect(g.staleHeroes).toMatchObject({ value: 0.75, previous: 0.875, met: false, trend: 'better' });
-    expect(g.duplicates).toMatchObject({ value: 0.0781, previous: 0.09, met: false, trend: 'better' });
+    expect(g.duplicates).toMatchObject({ value: 0.0381, previous: 0.05, met: false, trend: 'better' });
     expect(g.wrongTracker).toMatchObject({ value: 0.3333, previous: 1, met: false, trend: 'better' });
     expect(g.esHeroes).toMatchObject({ value: 0.7, previous: 0.6, met: false, trend: 'better' });
     expect(r.goals.map((x) => x.id)).toEqual(Object.keys(TARGETS));
