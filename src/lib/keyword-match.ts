@@ -103,6 +103,8 @@ export interface KeywordIndex {
 export interface TitleEntity {
   id: string;
   surface: string;
+  /** A place: evidence for a tracker, but not somebody two trackers share a story through. */
+  place?: true;
 }
 
 export interface ScoreDetail {
@@ -249,6 +251,20 @@ function properNouns(title: string): Set<string> {
   return out;
 }
 
+/**
+ * For a tracker named after one half of a divided name (south-korea): which
+ * half a title writes. "North Korea fires ballistic missiles, Seoul says" is
+ * not South Korea's story, though both slugs share the word. Both named count
+ * as its own.
+ */
+function halfNamed(slug: string, anchor: string, title: string): 'own' | 'other' | null {
+  const m = /^(north|south)-([a-z]+)$/.exec(slug);
+  if (!m || m[2] !== anchor) return null;
+  const has = (side: string) => new RegExp(`\\b${side}[ -]${anchor}`, 'i').test(title);
+  if (has(m[1])) return 'own';
+  return has(m[1] === 'north' ? 'south' : 'north') ? 'other' : null;
+}
+
 const DEMONYM_SUFFIXES = new Set(['', 'n', 'an', 'ian', 'ean', 'i', 'ese', 'ns', 'ans', 'ians', 'eans', 'is']);
 
 /**
@@ -361,7 +377,7 @@ function isEvent(titleTokens: Set<string>): boolean {
 }
 
 /**
- * Words of armed conflict (folded tokens, English and Spanish). Narrower than
+ * What happens in an armed conflict (folded tokens, English and Spanish). Narrower than
  * EVENT_WORDS on purpose: deaths, explosions and accidents happen in peace
  * too ("India coal mine explosion" is no news for india-pakistan-conflict),
  * and so do drones ("Escaped tiger in India captured after a search with
@@ -370,14 +386,34 @@ function isEvent(titleTokens: Set<string>): boolean {
 const CONFLICT_WORDS = new Set([
   'war', 'wars', 'wartime', 'invasion', 'invade', 'invades', 'invaded', 'attack', 'attacks', 'attacked',
   'strike', 'strikes', 'struck', 'airstrike', 'airstrikes', 'missile', 'missiles',
-  'bomb', 'bombs', 'bombing', 'bombed', 'shelling', 'shelled', 'artillery', 'troops', 'soldiers',
-  'soldier', 'military', 'army', 'militants', 'militant', 'militia', 'militias', 'frontline', 'front',
-  'ceasefire', 'truce', 'offensive', 'weapons', 'weapon', 'clashes', 'fighting', 'insurgents',
-  'rebels', 'separatists', 'hostage', 'hostages', 'warplanes', 'intercepted', 'downed', 'shootdown',
-  'peacekeepers', 'peacekeeper', 'peacekeeping',
-  'guerra', 'ataque', 'ataques', 'bombardeo', 'bombardeos', 'misil', 'misiles',
-  'tropas', 'soldados', 'militares', 'ejercito', 'enfrentamientos', 'armas', 'combates',
+  'bomb', 'bombs', 'bombing', 'bombed', 'shelling', 'shelled', 'artillery', 'frontline', 'front',
+  'ceasefire', 'truce', 'offensive', 'fighting',
+  'hostage', 'hostages', 'warplanes', 'intercepted', 'downed', 'shootdown',
+  'peacekeepers', 'peacekeeper', 'peacekeeping', 'raid', 'raids', 'besiege', 'besieged', 'occupied',
+  'guerra', 'ataque', 'ataques', 'bombardeo', 'bombardeos', 'misil', 'misiles', 'combates',
 ]);
+
+/**
+ * Those who fight and what they fight with. They make a headline one of armed
+ * conflict only when nothing in it says court or protest (CIVIL_WORDS): "Lebanon
+ * judge issues arrest warrant for ex-army chief over Beirut blast" is a
+ * matter of justice, and went out as an alert of the 2026 war (2026-12-21).
+ */
+const FORCE_WORDS = new Set([
+  'troops', 'soldiers', 'soldier', 'military', 'army', 'militants', 'militant', 'militia', 'militias',
+  'weapons', 'weapon', 'insurgents', 'rebels', 'separatists', 'clashes',
+  'commander', 'commanders', 'brigadier',
+  'tropas', 'soldados', 'militares', 'ejercito', 'enfrentamientos', 'armas',
+]);
+
+/** "Kyiv car bomb kills general", never "general election" or "attorney general". */
+const GENERAL_KILLED = /\b(?:kill\w*|dead|dies|died|assassinat\w*)\b.*\bgeneral\b|\bgeneral\b.*\b(?:kill\w*|dead|dies|died|assassinat\w*)\b/;
+
+/** A death told with the person's age, the form of an obituary. */
+const OBITUARY = /\b(?:dies|died|dead) (?:at|aged) \d{2,3}\b|\b(?:muere|fallece|murio|fallecio)\b.*\ba los \d{2,3} anos\b/;
+
+/** "13 year old Iranian girl invades pitch to hug favourite player" is no invasion. */
+const PITCH_INVASION = /\binva\w+ (?:the |la )?(?:pitch|field|court|stage|cancha|escenario)\b|\bpitch inva\w+/;
 
 /**
  * Words of domestic politics, institutions and the economy (folded tokens,
@@ -397,15 +433,28 @@ const DOMESTIC_WORDS = new Set([
   'impuestos', 'inflacion', 'economia', 'partido',
 ]);
 
+/**
+ * Courts, police and protest: a country's own business even when soldiers are
+ * in the story. French too: France 24 and RFI are among the scan's accounts.
+ */
+const CIVIL_WORDS = new Set([
+  'court', 'judge', 'judges', 'warrant', 'warrants', 'prosecutor', 'prosecutors', 'trial',
+  'indicted', 'convicted', 'sentenced', 'arrests', 'arrested', 'inquiry',
+  'protest', 'protests', 'protesters', 'demonstrate', 'demonstrators',
+  'corte', 'juez', 'justicia', 'fiscalia', 'protestas',
+  'justice', 'judiciaire', 'juge', 'manifestation',
+]);
+
 /** What a headline is about, for the country-vs-conflict routing rule. */
 export function headlineKind(title: string): 'conflict' | 'domestic' | 'neutral' {
-  const tokens = titleFeatures(title).distinct;
-  let domestic = false;
-  for (const t of tokens) {
-    if (CONFLICT_WORDS.has(t)) return 'conflict';
-    if (DOMESTIC_WORDS.has(t)) domestic = true;
-  }
-  return domestic ? 'domestic' : 'neutral';
+  const text = fold(title).toLowerCase();
+  if (PITCH_INVASION.test(text)) return 'neutral';
+  const tokens = [...titleFeatures(title).distinct];
+  if (tokens.some((t) => CONFLICT_WORDS.has(t))) return 'conflict';
+  if (GENERAL_KILLED.test(text) && !/\b(?:general election|(?:attorney|secretary|solicitor|director)[- ]general)\b/.test(text)) return 'conflict';
+  if (tokens.some((t) => CIVIL_WORDS.has(t))) return 'domestic';
+  if (tokens.some((t) => FORCE_WORDS.has(t))) return 'conflict';
+  return tokens.some((t) => DOMESTIC_WORDS.has(t)) ? 'domestic' : 'neutral';
 }
 
 /**
@@ -551,13 +600,34 @@ interface TitleFeatures { distinct: Set<string>; event: boolean; feature: boolea
  * scan scores each candidate against every tracker in a row, so one cached
  * entry saves recomputing it ~120 times.
  */
+function countriesNamed(text: string): Set<string> {
+  const proper = [...properNouns(text)];
+  return new Set([...COUNTRY_TOKENS].filter((c) => proper.some((w) => namesAnchor(w, c))));
+}
+
+/**
+ * The words a headline is routed by. Google News ends every title with the
+ * outlet's name; a country in it says where the paper is, not where the story
+ * is, once the headline names another: "Three Russian workers die at
+ * Bangladesh nuclear plant… - The Times of India" was an alert of india. With
+ * no country in the headline the outlet's stays: "…protest blocks Tel Aviv
+ * highway - The Times of Israel" is a story of Israel.
+ */
+export function routingTitle(c: Pick<Candidate, 'title' | 'source'>): string {
+  if (!/^google-news/.test(c.source ?? '')) return c.title;
+  const m = /^(.+?)\s+[-–—]\s+([^-–—]{2,60})$/.exec(c.title);
+  if (!m) return c.title;
+  const own = countriesNamed(m[1]);
+  const outlet = countriesNamed(m[2]);
+  return own.size > 0 && [...outlet].some((x) => !own.has(x)) ? m[1] : c.title;
+}
+
 let lastTitle: { title: string; features: TitleFeatures } | null = null;
 function titleFeatures(title: string): TitleFeatures {
   if (lastTitle?.title === title) return lastTitle.features;
   const distinct = new Set(tokenize(title));
   const proper = [...properNouns(title)];
-  const countries = new Set<string>();
-  for (const c of COUNTRY_TOKENS) if (proper.some((w) => namesAnchor(w, c))) countries.add(c);
+  const countries = countriesNamed(title);
   const features = {
     distinct,
     event: isEvent(distinct),
@@ -607,7 +677,8 @@ export function scoreCandidateDetailed(
   const anchors = index.anchors ?? new Set<string>();
   const entityAnchors = index.entityAnchors;
   if (index.tokens.size === 0 && index.phrases.length === 0 && anchors.size === 0 && !entityAnchors?.size) return zero;
-  const { distinct, event, feature, proper, countries } = titleFeatures(candidate.title);
+  const title = routingTitle(candidate);
+  const { distinct, event, feature, proper, countries } = titleFeatures(title);
   if (distinct.size === 0) return zero;
   if (conflictingCode(distinct, index.codes ?? new Set())) return { ...zero, event, feature };
 
@@ -628,7 +699,10 @@ export function scoreCandidateDetailed(
     for (const a of anchors) {
       if (named.has(a)) continue;
       if (!proper.some((w) => namesAnchor(w, a))) continue;
-      anchorHits++;
+      const half = halfNamed(index.trackerSlug, a, title);
+      if (half === 'other') continue;
+      // "North Korea" is two words of one name, like "Saudi Arabia": two hits.
+      anchorHits += half === 'own' ? 2 : 1;
       named.add(a);
       for (const alias of COUNTRY_ALIAS_TOKENS.get(a) ?? []) named.add(alias);
     }
@@ -687,7 +761,7 @@ export function scoreCandidateDetailed(
     if (COUNTRY_TOKENS.has(tok)) geoHits++;
   }
 
-  const titleLower = fold(candidate.title.toLowerCase());
+  const titleLower = fold(title.toLowerCase());
   const phraseHits = index.phrases.reduce(
     (acc, p) => (titleLower.includes(p) ? acc + 1 : acc),
     0,
@@ -933,7 +1007,7 @@ export function routeCandidate(
   // country's own tracker (see below): "Brazilian President Lula said Brazil,
   // Canada and Mexico…" is Brazil's story, not mexico's: one country's
   // tracker never hands a headline to another's unless it is armed conflict.
-  const kind = tracker ? headlineKind(candidate.title) : 'neutral';
+  const kind = tracker ? headlineKind(routingTitle(candidate)) : 'neutral';
   let switched = false;
   const keepCountry = kind === 'domestic' && !!indices.get(tracker)?.countryTracker;
   if (tracker && !keepCountry && indices.get(tracker)?.historical) {
@@ -965,19 +1039,45 @@ export function routeCandidate(
   // The rule changes where a story goes, not whether it alerts: the score is
   // the story's best (both trackers name the same country, and the
   // new one has substance of its own).
+  //
+  // Since 2026-12-22 (T2) a war headline also leaves the country tracker for a
+  // conflict tracker that follows somebody the headline names ("Trump says
+  // Russia's Putin has agreed to a holiday ceasefire" → ukraine-war), or that
+  // it would alert on its own evidence ("Houthi-run media blames Saudi Arabia
+  // for deadly strikes on Yemen's capital" → yemen-conflict). Between several,
+  // the one that person or group is most central to: the Houthis come first in
+  // yemen-conflict and further down in the Mecca defense pact. Politics goes
+  // home the same way ("Eisenkot's cabinet approves…" → israel).
   const bestIdx = tracker ? indices.get(tracker) : undefined;
-  if (!switched && bestIdx && (kind === 'conflict' ? bestIdx.countryTracker : kind === 'domestic' && !bestIdx.countryTracker)) {
-    // The same country in both slugs (ukraine / ukraine-war): a shared
-    // entity is not enough (the Mecca defense pact also follows the Houthis).
+  if (bestIdx && (kind === 'conflict' ? bestIdx.countryTracker : !switched && kind === 'domestic' && !bestIdx.countryTracker)) {
+    // The same country in both slugs (ukraine / ukraine-war).
     const mine = new Set(best.named ?? []);
-    const shares = (d: ScoreDetail) => (d.named ?? []).some((x) => mine.has(x));
+    const places = new Set(titleEntities?.filter((e) => e.place).map((e) => e.id));
+    const who = new Set((best.entities ?? []).filter((id) => !places.has(id)));
+    const sharesName = (d: ScoreDetail) => (d.named ?? []).some((x) => mine.has(x));
+    const sharesWho = (d: ScoreDetail) => (d.entities ?? []).some((x) => who.has(x));
+    const shares = (d: ScoreDetail) => sharesName(d) || sharesWho(d) || (kind === 'conflict' && d.score >= HIGH_THRESHOLD && d.specificHits >= 2);
+    /** Smaller is closer: same country, then how high the tracker's focus list has who the headline names. */
+    const distance = (slug: string, d: ScoreDetail): number => {
+      if (sharesName(d)) return -1;
+      const list = [...(indices.get(slug)!.entityAnchors ?? [])];
+      return Math.min(Infinity, ...(d.entities ?? []).filter((x) => who.has(x)).map((x) => list.indexOf(x)));
+    };
+    const closer = (slug: string, d: ScoreDetail, than: { slug: string; d: ScoreDetail }): boolean => {
+      const [a, b] = [distance(slug, d), distance(than.slug, than.d)];
+      if (a !== b) return a < b;
+      // Nobody in common: the words of its own subject decide, not the
+      // capital it also follows ("Riyadh" for the Mecca defense pact).
+      if (a === Infinity && d.specificHits !== than.d.specificHits) return d.specificHits > than.d.specificHits;
+      return d.score > than.d.score;
+    };
     let pick: { slug: string; d: ScoreDetail } | null = null;
     for (const [slug, index] of indices) {
       if (slug === tracker || index.frozen) continue;
       if (kind === 'conflict' ? !index.conflictTracker || index.historical : !index.countryTracker) continue;
       const d = details.get(slug)!;
       if (d.score < MODERATE_THRESHOLD || !hasSubstance(d) || !shares(d)) continue;
-      if (!pick || d.score > pick.d.score) pick = { slug, d };
+      if (!pick || closer(slug, d, pick)) pick = { slug, d };
     }
     if (pick) {
       best = { ...pick.d, score: Math.max(pick.d.score, best.score) };
@@ -986,7 +1086,11 @@ export function routeCandidate(
   }
   const substance = hasSubstance(best);
   let decision: RouteDecision = 'discard';
-  if (tracker && substance && best.score >= HIGH_THRESHOLD) decision = 'alert';
+  // "Muere Daniel Betancourth, de 'MasterChef' y 'La Voz Ecuador', a los 46
+  // años" is not news of the country's narco conflict: a death with an age on
+  // it waits for the heavy scan when all there is for it is a conflict tracker.
+  const obituary = indices.get(tracker)?.conflictTracker === true && OBITUARY.test(fold(candidate.title).toLowerCase());
+  if (tracker && substance && best.score >= HIGH_THRESHOLD && !obituary) decision = 'alert';
   else if (tracker && substance && best.score >= MODERATE_THRESHOLD) decision = 'queue';
   const alsoTrackers = decision === 'discard' ? [] : focusTrackersOf(best.entities, tracker, indices, scores);
   const countries = countryFanout(decision, tracker, alsoTrackers, countryTrackers);

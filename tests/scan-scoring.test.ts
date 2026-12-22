@@ -482,3 +482,58 @@ describe('public alerts of 13–20 Dec 2026: country tracker vs conflict tracker
     expect(headlineKind('Death toll from India coal mine explosion rises to 42')).toBe('neutral');
   });
 });
+
+/**
+ * T2 (2026-12-22): 121 more alert-level headlines, labelled before the rules
+ * they led to were written. In the week of 14 December 10.3 % of the alerts
+ * sent went to the wrong tracker; on this set the rules of 2026-12-20 sent 17
+ * (14 %). Replayed over the 20,241 headlines the light scan saw since
+ * October, the new rules move 228; of the 18 the heavy scan had its own
+ * verdict on, it agrees with 17 of the new trackers and with none of the old.
+ */
+describe('public alerts of 8–22 Dec 2026: the wrong-tracker rate (T2)', () => {
+  const MAX_WRONG = 2; // measured 1 of 119
+
+  interface Row { id: string; title: string; source: string; sourceTier?: 1 | 2 | 3; expected: { decision: RouteDecision; trackers: string[] } }
+  const { extraCorpus } = JSON.parse(readFileSync(join(DIR, 'alerts-2026-12.json'), 'utf8')) as { extraCorpus: CorpusEntry[] };
+  const { alerts } = JSON.parse(readFileSync(join(DIR, 'alerts-2026-12b.json'), 'utf8')) as { alerts: Row[] };
+  const idx = buildKeywordIndices([...corpus, ...extraCorpus]);
+  const routed = alerts.map((a) => ({ a, r: route(a, idx) }));
+  const of = (words: string) => {
+    const hit = routed.find(({ a }) => a.title.includes(words));
+    if (!hit) throw new Error(`no headline with "${words}"`);
+    return hit.r;
+  };
+
+  it('labels name trackers of the corpus', () => {
+    const slugs = new Set([...corpus, ...extraCorpus].map((c) => c.slug));
+    expect(alerts.flatMap((a) => a.expected.trackers).filter((s) => !slugs.has(s))).toEqual([]);
+  });
+
+  it('at most two alerts go to a tracker the label does not accept', () => {
+    const wrong = routed.filter(({ a, r }) => r.decision === 'alert' && !a.expected.trackers.includes(r.tracker));
+    expect(wrong.length, wrong.map(({ a, r }) => `${r.tracker} (${a.expected.trackers}): ${a.title.slice(0, 80)}`).join('\n')).toBeLessThanOrEqual(MAX_WRONG);
+  });
+
+  it('no headline worth an alert stops being one', () => {
+    const lost = routed.filter(({ a, r }) => a.expected.decision === 'alert' && r.decision !== 'alert');
+    expect(lost.map(({ a, r }) => `${r.decision} ${r.tracker}: ${a.title.slice(0, 80)}`)).toEqual([]);
+  });
+
+  it.each([
+    ['Putin has agreed to a holiday ceasefire', 'ukraine-war', 'a war headline follows the person it names out of the country tracker'],
+    ['Houthi-run media blames Saudi Arabia', 'yemen-conflict', 'and goes where its own words are'],
+    ['two other Ukrainian officers killed', 'ukraine-war', 'a general killed is the war'],
+    ['arrest warrant for ex-army chief', 'lebanon', 'a judge is not, whoever the warrant is for'],
+    ['heeded a call from Benjamin Netanyahu', 'israel', 'nor is a demonstration'],
+    ['invades pitch', 'iran', 'nor a pitch invasion'],
+    ['short-range ballistic missiles off its west coast', 'north-korea', 'Seoul only says so'],
+    ['Bangladesh nuclear plant', 'russia', 'the Times of India is where the paper is'],
+  ])('%s → %s (%s)', (words, tracker) => {
+    expect(of(words).tracker).toBe(tracker);
+  });
+
+  it('a singer’s obituary is no alert of a conflict tracker', () => {
+    expect(of('MasterChef').decision).toBe('queue');
+  });
+});
