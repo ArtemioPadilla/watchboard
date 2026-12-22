@@ -126,13 +126,29 @@ test.describe("A topic's page", () => {
     await page.goto('./es/iran-conflict/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
     await expect(page.locator('.topic-headline')).toHaveText(/\S/);
-    await expect(page.locator('.topic-bar')).toContainText('Cronología');
-    await expect(page.locator('.topic-bar')).not.toContainText('Timeline');
+    await expect(page.locator('.topic-bar')).toContainText('Cómo se llegó aquí');
+    await expect(page.locator('.topic-bar')).not.toContainText('How it got here');
     await expect(page.locator('#sec-latest h2')).toHaveText('Qué cambió');
     // There are no Spanish event pages: a row opens in place, with its sources.
     const row = page.locator('#sec-latest [data-event-id] details').first();
     await row.locator('summary').click();
     await expect(row.locator('.tl-sources')).toContainText(/nivel [1-4]/);
+  });
+
+  // Plan 2.4: a story that ended opens with its chapters, not with the last thing filed.
+  test("a closed story's contents open the chapter they name", async ({ page }) => {
+    await page.goto('./world-war-2/');
+    const third = page.locator('.topic-contents a').nth(2);
+    const name = await third.locator('.tc-name').innerText();
+    await third.click();
+    await expect(page).toHaveURL(/#chapter-3$/);
+    const current = page.locator('.chap-nav [aria-current="step"]');
+    await expect(current).toContainText(name);
+    await expect(current).toBeInViewport();
+    // Pressed again from the top, another chapter.
+    await page.locator('.topic-contents a').nth(4).click();
+    await expect(current).toContainText(await page.locator('.topic-contents a').nth(4).locator('.tc-name').innerText());
+    await expect(current).toBeInViewport();
   });
 
   // Sections used to start at opacity 0 until a script saw them; the tall ones
@@ -163,6 +179,10 @@ const NARROW_PAGES = [
   './',
   './iran-conflict/',
   './es/iran-conflict/',
+  // One of each other kind of page (plan 2.4).
+  './es/world-war-2/',
+  './france/',
+  './bts/',
   // A historical event page with media, AI label, footer and sticky CTA.
   './world-war-2/events/1940-06-10-italy-enters-war/',
 ];

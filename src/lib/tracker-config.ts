@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { MapProfileSchema } from './map-profile';
+import { PAGE_FRAMES } from './page-frame';
 import { TrackerTopicsSchema } from './ontology/topics';
 
 // ── Camera preset ──
@@ -191,6 +192,8 @@ export const TrackerConfigSchema = z.object({
   frozen: FrozenSchema.optional(),
   thawed: ThawedSchema.optional(),
   temporal: z.enum(['live', 'historical']).default('live'),
+  /** Which of the four pages the topic gets, when the rule of src/lib/page-frame.ts picks the wrong one. */
+  frame: z.enum(PAGE_FRAMES).optional(),
 
   // Tracker type classification
   trackerType: z.enum(['factual', 'institutional', 'historical']).optional(),

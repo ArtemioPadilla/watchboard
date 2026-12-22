@@ -2,15 +2,16 @@
 /**
  * What changed in the topic: its newest events with the day and who published
  * each. In English a row opens the event's page; in the other languages, which
- * have no event pages, it opens in place with its text and sources.
+ * have no event pages, it opens in place with its text and sources. In a story
+ * that ended it goes last, under the summary of what was filed since.
  */
 import type { Locale } from '../../i18n/translations';
 import { tierClass } from '../../lib/tier-utils';
-import { fold, rowDay, SECTION_ANCHOR, sectionName, TOPIC_TEXT, VISIBLE_ROWS, type LatestRow } from '../../lib/topic-view';
+import { fold, rowDay, SECTION_ANCHOR, TOPIC_TEXT, VISIBLE_ROWS, type LatestRow } from '../../lib/topic-view';
 
-interface Props { slug: string; rows: LatestRow[]; locale: Locale }
+interface Props { slug: string; rows: LatestRow[]; locale: Locale; title: string; summary?: string; summaryLang?: string }
 
-const { slug, rows, locale } = Astro.props;
+const { slug, rows, locale, title, summary, summaryLang } = Astro.props;
 const w = TOPIC_TEXT[locale];
 const { first, rest } = fold(rows, VISIBLE_ROWS.latest);
 const now = new Date();
@@ -19,10 +20,11 @@ const groups = [first, rest].filter((g) => g.length > 0);
 ---
 <section class="topic-latest" id={SECTION_ANCHOR.latest} aria-labelledby="topic-latest-heading" data-testid="topic-latest">
   <div class="topic-latest-head">
-    <h2 id="topic-latest-heading">{sectionName('latest', [], locale).label}</h2>
+    <h2 id="topic-latest-heading">{title}</h2>
     {/* Filled in the browser for a reader who has been here before (last-visit.ts). */}
     <p class="topic-fresh" data-topic-fresh={slug} data-one={w.fresh.one} data-many={w.fresh.many} data-since={w.fresh.since} data-mark={w.fresh.mark}></p>
   </div>
+  {summary && <p class="tl-summary" lang={summaryLang}>{summary}</p>}
   {rows.length === 0 && <p>{w.latestNone}</p>}
   {groups.map((group, i) => {
     const list = (
@@ -57,6 +59,7 @@ const groups = [first, rest].filter((g) => g.length > 0);
 </section>
 
 <style>
+  .tl-summary { max-width: 65ch; margin: 0 0 1rem; line-height: 1.6; color: var(--text-secondary); }
   .topic-latest-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.35rem; }
   .topic-latest h2 { margin: 0; }
   .topic-fresh { margin: 0; font-size: 0.875rem; color: var(--text-primary); white-space: nowrap; overflow: hidden; }

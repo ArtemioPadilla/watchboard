@@ -9,11 +9,15 @@ import { t, type Locale } from '../../i18n/translations';
  * They arrive at runtime. The slot is one line of fixed height, there from the
  * server render on, whose text changes in place; the list opens only on a
  * press (inserting it moved the whole phone feed: CLS 0.29, audit 2026-12-19).
+ *
+ * A story that ended (`closed`) rarely has any, so there the line appears only
+ * when there is one; it is the last thing beside the opening.
  */
-export default function TopicAlerts({ trackerSlug, locale = 'en' }: { trackerSlug: string; locale?: Locale }) {
+export default function TopicAlerts({ trackerSlug, locale = 'en', closed = false }: { trackerSlug: string; locale?: Locale; closed?: boolean }) {
   const alerts = useAlerts(true, trackerSlug);
   const [open, setOpen] = useState(false);
   const n = alerts.entries.length;
+  if (closed && n === 0) return null;
   return (
     <section className="topic-alerts" aria-label={t('alerts.forTracker', locale)} data-testid="topic-alerts">
       {n > 0 ? (

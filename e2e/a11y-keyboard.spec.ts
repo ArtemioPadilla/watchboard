@@ -133,7 +133,8 @@ test.describe('tracker map (A11Y-06)', () => {
 
   test('base markers are named by their label, not by the ⬟ glyph', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
-    await page.goto('./iran-conflict/', { waitUntil: 'load' });
+    // `#map`: the map loads as the reader comes near it, and how far down it is depends on the blocks above.
+    await page.goto('./iran-conflict/#map', { waitUntil: 'load' });
     const markers = page.locator('.map-container .leaflet-marker-icon.base-marker');
     await expect(markers.first()).toBeAttached({ timeout: 60_000 });
     const names = await markers.evaluateAll((els) =>

@@ -100,12 +100,16 @@ export function chapters(timeline: readonly TimelineEra[], o: { today: string; l
     const events = era.events.length;
     if (era.daily) return { window: win, when: win ? windowWords(win, o.locale) : undefined, events, daily: true };
     const { name, when } = splitEra(era.era);
-    // On another language's page the dates in an English name are said again in the page's.
+    // On another language's page the dates in an English name are said again in the page's,
+    // unless they are only years ("1933–1938"), which read the same.
     const lang = o.locale !== 'en' && english.has(era.era) ? { lang: 'en' as const } : {};
     const told = win ? windowWords(win, o.locale) : undefined;
-    return { name, when: lang.lang ? told ?? when : when ?? told, window: win, events, ...lang };
+    return { name, when: lang.lang && !/^[^a-z]+$/i.test(when ?? 'a') ? told ?? when : when ?? told, window: win, events, ...lang };
   });
 }
+
+/** Fewer than this is a list, not a story in parts: it gets no table of contents. */
+export const MIN_CHAPTERS = 3;
 
 const CHAPTER_HASH = /^#?chapter-(\d{1,3})$/;
 

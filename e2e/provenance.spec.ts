@@ -66,7 +66,10 @@ test.describe('Provenance and honesty UI', () => {
   test('a healthy tracker with no failing layer shows no degraded-sources block', async ({ page }) => {
     const health = { lastBuild: new Date().toISOString(), healthy: true, digestGaps: [], trackers: { 'iran-conflict': { lastEvent: '2026-09-07', lastDigest: '2026-09-07', digestGap: 0, lastUpdated: '2026-09-07T00:00:00Z' } } };
     await page.route('**/_health/status.json', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(health) }));
-    // Live layers are off by default on the tracker page; nothing can be degraded.
+    // The map's live layers are off by default, but the page reads the alerts:
+    // a build without `_hourly/alerts.json` (CI's has none) answers 404, which is a degraded source.
+    const alerts = { version: 1, generated: new Date().toISOString(), windowHours: 72, entries: [] };
+    await page.route('**/_hourly/alerts.json', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(alerts) }));
     await page.goto('./iran-conflict/');
     await page.waitForTimeout(2000);
     await expect(page.getByTestId('degraded-sources')).toHaveCount(0);

@@ -6,19 +6,21 @@
  * list of seven words in capitals. topic-client.ts marks the section in view.
  */
 import type { Locale } from '../../i18n/translations';
+import type { PageFrame } from '../../lib/page-frame';
 import { SECTION_ANCHOR, TOPIC_TEXT, type SectionName, type TopicSection } from '../../lib/topic-view';
 
 interface Props {
   name: string;
   nameLang?: string;
   sections: { id: TopicSection; name: SectionName }[];
+  frame: PageFrame;
   locale: Locale;
 }
 
-const { name, nameLang, sections, locale } = Astro.props;
+const { name, nameLang, sections, frame, locale } = Astro.props;
 const w = TOPIC_TEXT[locale];
 ---
-<nav class="topic-bar" aria-label={w.sections} data-topic-bar>
+<nav class="topic-bar" aria-label={w.sections} data-topic-bar data-frame={frame}>
   <div class="tb-in">
     <a class="tb-name" href="#top" lang={nameLang}>{name}</a>
     <ul>
@@ -78,7 +80,7 @@ const w = TOPIC_TEXT[locale];
     white-space: nowrap;
   }
   li a:hover { color: var(--text-primary); }
-  li a[aria-current] { color: var(--text-primary); box-shadow: inset 0 -2px 0 var(--accent-amber); }
+  li a[aria-current] { color: var(--text-primary); box-shadow: inset 0 -2px 0 var(--topic-accent, var(--accent-amber)); }
   /* Stuck to the top it meets the notifications bell in the corner. */
   @media (max-width: 1310px) { .tb-in { padding-right: 64px; } }
   @media (max-width: 860px) {

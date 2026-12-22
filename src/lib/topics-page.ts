@@ -3,6 +3,7 @@
  * follows, as a list. Until then the only way to see them was the panel beside
  * the globe on the home page. Pure: the page passes the rows in.
  */
+import { topicOpen, type FrameConfig } from './page-frame';
 import type { Locale } from '../i18n/translations';
 
 export interface TopicRow {
@@ -25,9 +26,9 @@ export interface TopicGroup { id: string; rows: TopicRow[] }
 /** The order of the live groups. A domain not listed here goes after them, by name. */
 const DOMAIN_ORDER = ['conflict', 'governance', 'disaster', 'security', 'human-rights', 'economy', 'science', 'space', 'culture', 'history'];
 
-export function topicState(t: { status: string; temporal?: string; frozen?: unknown; endDate?: string }, today: string): TopicRow['state'] {
+export function topicState(t: FrameConfig & { frozen?: unknown }, today: string): TopicRow['state'] {
   if (t.status === 'archived') return 'archived';
-  if (t.temporal === 'historical' || (t.endDate && t.endDate < today)) return 'closed';
+  if (!topicOpen(t, today)) return 'closed';
   return t.frozen ? 'paused' : 'live';
 }
 

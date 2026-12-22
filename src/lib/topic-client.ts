@@ -8,7 +8,7 @@ import { chapterFromHash } from './chapters';
 import { isMapAddress } from './home-client';
 import { parseSeen, SEEN_KEY, visitTopic, type Visit } from './last-visit';
 import { scrollWithin } from './scroll-within';
-import { SECTION_ANCHOR, TOPIC_SECTIONS } from './topic-view';
+import { SECTION_ANCHOR } from './topic-view';
 
 /** Section addresses of the page before plan 2.1, still in links people saved. */
 const OLD: Record<string, string> = {
@@ -111,7 +111,7 @@ function markFresh(doc: Document, win: Window): void {
   const line = doc.querySelector<HTMLElement>('[data-topic-fresh]');
   const slug = line?.dataset.topicFresh;
   if (!line || !slug) return;
-  const marked = [...doc.querySelectorAll<HTMLElement>('.topic-opening [data-event-id]')];
+  const marked = [...doc.querySelectorAll<HTMLElement>('.topic-opening [data-event-id], #sec-latest [data-event-id]')];
   const now = Date.now();
   let visit: Visit | null;
   try {
@@ -163,7 +163,8 @@ export function installTopicPage(doc: Document, win: Window): void {
   const bar = doc.querySelector<HTMLElement>('[data-topic-bar]');
   if (!bar) return;
   const links = new Map([...bar.querySelectorAll<HTMLAnchorElement>('a[href^="#sec-"]')].map((a) => [a.hash.slice(1), a]));
-  const sections = TOPIC_SECTIONS.map((s) => doc.getElementById(SECTION_ANCHOR[s])).filter((e): e is HTMLElement => !!e && links.has(e.id));
+  // The bar has them in the order of the page.
+  const sections = [...links.keys()].map((id) => doc.getElementById(id)).filter((e): e is HTMLElement => !!e);
   let shown: string | null = null;
   let queued = false;
   const mark = () => {

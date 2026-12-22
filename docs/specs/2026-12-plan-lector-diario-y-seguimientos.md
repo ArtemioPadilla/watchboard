@@ -29,7 +29,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 17 | 4.2 · Próximas fechas | 1.3 | ☑ |
 | 18 | 4.3 · Un aviso al día y newsletter visible | 1.3, 4.1 | ☑ |
 | 19 | 2.3 · Capítulos con mapa | 2.1 | ☑ |
-| 20 | 2.4 · Cuatro marcos de página | 2.1 | ☐ |
+| 20 | 2.4 · Cuatro marcos de página | 2.1 | ☑ |
 | 21 | 3.2 · Páginas de evento en español | 3.1 | ☐ |
 | 22 | 5.1 · Siglas y quién es quién | 3.1 | ☐ |
 | 23 | 5.2 · Hilos: una historia contada una vez | 2.3, T3 | ☐ |
@@ -139,6 +139,8 @@ La noche retenida trae **45 eventos nuevos en 28 trackers, 36 cambios de KPI y 1
 - **Cómo quedó.** Un capítulo a la vez: su nombre, sus fechas, un mapa de lo que pasó ahí y sus eventos en orden. De los 908 capítulos de esos 122 temas, 771 tienen algo en el mapa; los demás lo dicen. Lo anterior queda tenue y lo posterior no se dibuja. El último capítulo, «Lo más reciente», va de hoy hacia atrás y su mapa muestra los días que la lista tiene a la vista. El mapa no toma gestos, así que nunca detiene el desplazamiento de la página; el mapa para explorar sigue siendo el del tema. Cada capítulo tiene su dirección (`#chapter-3`). Los nombres de los capítulos siguen en inglés donde el archivo no está traducido (6.3).
 
 **2.4 · Cuatro marcos de página.** `src/lib/page-frame.ts`, igual que el perfil del mapa: conflicto, país, historia, cultura y ciencia. Cambian el orden, los nombres de sección y el tono. BTS deja de verse como un parte de guerra.
+
+- **Cómo quedó.** La regla sale del dominio, las fechas y el país del tema, y `frame` en `tracker.json` la corrige. Conflicto y emergencia: mapa y víctimas pronto, «Cómo se llegó aquí». País: cifras y personas antes que el mapa. Historia: abre con qué fue (`src/data/topic-stories.json`, dos o tres frases en cuatro idiomas, 20 temas) y sus capítulos; lo registrado después va al final. Antes la Segunda Guerra Mundial abría con la avioneta de un piloto hallada en 2026. Cultura y ciencia: «Novedades», «La historia hasta hoy», «Las personas». El título de la página dice lo que tiene («Francia: qué está pasando, cifras e historia») en vez de «Panel de Inteligencia». De paso, 23 países con noticias de esta semana salían como «Histórico» en su página, en la lista de temas y en la portada, porque su archivo cubre siglos: `topicOpen()` decide ahora en todas esas superficies.
 
 ### Fase 3 · Página de evento
 

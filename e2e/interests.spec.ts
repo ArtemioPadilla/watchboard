@@ -56,6 +56,9 @@ test.describe('Declared interests in the sidebar feed', () => {
   test.beforeEach(async ({ page }) => { await page.addInitScript(TOUR_DONE); });
 
   test('a region chip lifts a bounded band, persists across reload, and Clear restores the order', async ({ page }) => {
+    // Relevance loses points by the minute, and two topics a hair apart swapped
+    // places between the first read and the last. The order is what is tested here, not the clock.
+    await page.clock.setFixedTime(new Date());
     await page.goto('./#map', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     await expect.poll(async () => (await readRows(page)).length).toBeGreaterThan(20);

@@ -1,0 +1,43 @@
+---
+/**
+ * The contents of a story that ended (plan 2.4), where an open topic says what
+ * changed: its chapters, each opening further down with its map.
+ */
+import type { Locale } from '../../i18n/translations';
+import { t, tf } from '../../i18n/translations';
+import { chapterHash, type Chapter } from '../../lib/chapters';
+
+interface Props { chapters: Chapter[]; locale: Locale }
+
+const { chapters, locale } = Astro.props;
+---
+<nav class="topic-contents" aria-labelledby="topic-contents-heading" data-testid="topic-contents">
+  <h2 id="topic-contents-heading">{tf('chapters.contents', locale, { n: chapters.length })}</h2>
+  <ol>
+    {chapters.map((c, i) => (
+      <li>
+        <a href={chapterHash(i)}>
+          <span class="tc-name" lang={c.lang}>{c.name ?? t('chapters.daily', locale)}</span>
+          {c.when && <span class="tc-when">{c.when}</span>}
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .topic-contents ol { margin: 0; padding: 0; list-style: none; counter-reset: chapter; }
+  .topic-contents li { border-top: 1px solid var(--border); counter-increment: chapter; }
+  .topic-contents a {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0 0.5rem;
+    padding: 0.6rem 0;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  .topic-contents a::before { content: counter(chapter); font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+  .tc-name { font-size: 1rem; line-height: 1.4; }
+  a:hover .tc-name { text-decoration: underline; text-underline-offset: 3px; }
+  .tc-when { grid-column: 2; font-size: 0.8125rem; color: var(--text-secondary); }
+</style>

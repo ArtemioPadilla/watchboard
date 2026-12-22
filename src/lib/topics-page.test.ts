@@ -8,12 +8,14 @@ const row = (slug: string, over: Partial<TopicRow> = {}): TopicRow => ({
 describe('the list of topics', () => {
   it('a historical topic, or one past its end date, is closed; a frozen one is paused, not closed', () => {
     const day = '2026-12-22';
-    expect(topicState({ status: 'active', temporal: 'live' }, day)).toBe('live');
-    expect(topicState({ status: 'active', temporal: 'historical' }, day)).toBe('closed');
-    expect(topicState({ status: 'active', temporal: 'live', endDate: '2026-12-01' }, day)).toBe('closed');
-    expect(topicState({ status: 'active', temporal: 'live', endDate: '2027-01-01' }, day)).toBe('live');
-    expect(topicState({ status: 'active', temporal: 'live', frozen: { since: '2026-11-01' } }, day)).toBe('paused');
-    expect(topicState({ status: 'archived', temporal: 'live' }, day)).toBe('archived');
+    expect(topicState({ slug: 'x', status: 'active', temporal: 'live' }, day)).toBe('live');
+    expect(topicState({ slug: 'x', status: 'active', temporal: 'historical' }, day)).toBe('closed');
+    // A country's file covers its history and the news of today.
+    expect(topicState({ slug: 'france', country: 'FR', status: 'active', temporal: 'historical' }, day)).toBe('live');
+    expect(topicState({ slug: 'x', status: 'active', temporal: 'live', endDate: '2026-12-01' }, day)).toBe('closed');
+    expect(topicState({ slug: 'x', status: 'active', temporal: 'live', endDate: '2027-01-01' }, day)).toBe('live');
+    expect(topicState({ slug: 'x', status: 'active', temporal: 'live', frozen: { since: '2026-11-01' } }, day)).toBe('paused');
+    expect(topicState({ slug: 'x', status: 'archived', temporal: 'live' }, day)).toBe('archived');
   });
 
   it('groups open topics by field, the busiest first, and leaves out empty groups', () => {
