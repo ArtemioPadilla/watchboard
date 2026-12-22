@@ -18,6 +18,14 @@ function scroller(el: HTMLElement): HTMLElement | null {
   return null;
 }
 
+/** Whether `el`, or a box around it inside `within`, scrolls up and down by itself. */
+export function scrollsItself(el: Element, within: Element): boolean {
+  for (let box: Element | null = el; box && box !== within; box = box.parentElement) {
+    if (scrolls(getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight) return true;
+  }
+  return false;
+}
+
 /** How far to scroll so that [from, to] fits in [0, size]: 0 when it already does, or centred. */
 export function scrollDelta(from: number, to: number, size: number, center = false): number {
   if (center) return (from + to) / 2 - size / 2;
