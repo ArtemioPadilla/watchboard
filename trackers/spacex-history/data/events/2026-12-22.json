@@ -2,10 +2,34 @@
   {
     "id": "starship-flight-16-ship-return-catch-attempt",
     "year": "Dec 22, 2026",
-    "title": "Starship returns to Earth as SpaceX attempts to catch the ship with the tower's arms",
+    "title": "SpaceX catches the Starship upper stage with the tower's arms, completing the first double catch",
     "type": "launch",
-    "detail": "SpaceX was bringing the Starship spacecraft back to Earth on Dec 22 to try to catch it with the same robotic arm that retrieved the Super Heavy booster on Monday, El País reported in a live blog. The company was attempting a maneuver never tried before, which would complete the double catch of the rocket.",
+    "detail": "SpaceX caught the Starship upper stage at its launch site in Texas on Dec 22, according to a live video broadcast cited by AFP, completing a historic double recovery after the booster's successful return the day before. AP reported that SpaceX recovered its entire Starship rocket for the first time, with the spacecraft returning from orbit into the arms of its launch tower. CNN described it as an unprecedented success: both the Super Heavy booster and the Starship spacecraft recovered from the same flight for the first time.",
     "sources": [
+      {
+        "name": "AP",
+        "tier": 2,
+        "url": "https://bsky.app/profile/apnews.com/post/3n5bttjtpzr2r",
+        "pole": "western"
+      },
+      {
+        "name": "AFP",
+        "tier": 2,
+        "url": "https://bsky.app/profile/afp.com/post/3n5buba3lyt2q",
+        "pole": "western"
+      },
+      {
+        "name": "CNN",
+        "tier": 2,
+        "url": "https://bsky.app/profile/cnn.com/post/3n5btn6fsrr2z",
+        "pole": "western"
+      },
+      {
+        "name": "France 24",
+        "tier": 2,
+        "url": "https://bsky.app/profile/france24.com/post/3n5buqfdyvz2s",
+        "pole": "western"
+      },
       {
         "name": "El País",
         "tier": 2,
@@ -13,11 +37,21 @@
         "pole": "western"
       }
     ],
-    "confidence": "medium",
-    "eventConfidence": "unverified",
-    "confidenceReason": "The El País page could not be opened; only its headline and summary were available, and the outcome of the catch attempt is not reported there.",
-    "status": "unverified",
+    "confidence": "high",
+    "eventConfidence": "verified",
     "lastUpdated": "2026-12-22",
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "https://bsky.app/profile/apnews.com/post/3n5bttjtpzr2r",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreih37m33eficzrnrctvcy5uw3wehlalf5om2nmycdt4tcvkc5a6oci",
+        "caption": "Starship recovered in a double catch",
+        "source": "apnews.com",
+        "width": 1000,
+        "height": 563,
+        "format": "webp",
+        "bytes": 18872
+      }
+    ]
   }
 ]
