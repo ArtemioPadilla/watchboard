@@ -308,6 +308,30 @@ export const CasualtyRowSchema = z.object({
   lastUpdated: z.string().optional(),
 });
 
+// ── Evidence ──
+/**
+ * Where a quotation or a series was read (plan 0.2, 2026-12-22). Until then
+ * the schema had no place for it: 3,177 quotations, none with a source. Agents
+ * propose one; `scripts/settle-evidence.ts` opens the page and keeps it only
+ * when the page says it. `src/lib/evidence.ts` shows nothing without it.
+ */
+const RequiredUrlSchema = z.string().regex(/^https?:\/\/\S+$/i, 'must be an http(s) URL');
+const PastDaySchema = z.string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'must be YYYY-MM-DD')
+  .refine((d) => !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && Date.parse(`${d}T00:00:00Z`) <= Date.now() + 86_400_000, { message: 'must be a real day, not in the future' });
+export const EvidenceSourceSchema = z.object({
+  name: z.string().min(1),
+  url: RequiredUrlSchema,
+  tier: TierSchema,
+});
+/** The page a quotation is printed on, and the day the words were said or published. */
+export const QuoteSourceSchema = EvidenceSourceSchema.extend({ date: PastDaySchema });
+/** Dated values, oldest first: "2026", "2026-12" or "2026-12-22". */
+export const SeriesSchema = z.array(z.object({
+  date: z.string().regex(/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/, 'must be YYYY, YYYY-MM or YYYY-MM-DD'),
+  value: z.number(),
+})).min(2).refine((s) => s.every((p, i) => i === 0 || s[i - 1].date < p.date), { message: 'dates must be distinct and oldest first' });
+
 // ── Economic ──
 export const EconItemSchema = z.object({
   id: z.string(),
@@ -315,7 +339,11 @@ export const EconItemSchema = z.object({
   value: z.string(),
   change: z.string(),
   direction: z.enum(['up', 'down']),
-  sparkData: z.array(z.number()).min(2),
+  /** Undated points from before 2026-12-22, never drawn: 193 of 1,172 did not hold their own card's figure. */
+  sparkData: z.array(z.number()).min(2).optional(),
+  /** The curve the card draws, with `seriesSource`. */
+  series: SeriesSchema.optional(),
+  seriesSource: EvidenceSourceSchema.optional(),
   color: z.string(),
   source: z.string(),
   lastUpdated: z.string().optional(),
@@ -333,6 +361,8 @@ export const ClaimSchema = z.object({
   sideA: z.object({ label: z.string(), text: z.string() }),
   sideB: z.object({ label: z.string(), text: z.string() }),
   resolution: z.string(),
+  /** Pages that state the positions. Without any, the site says so. */
+  sources: z.array(EvidenceSourceSchema).optional(),
   status: ClaimStatusSchema.optional(),
   lastUpdated: z.string().optional(),
 });
@@ -344,7 +374,9 @@ export const PolItemSchema = z.object({
   role: z.string(),
   avatar: z.string(),
   initial: z.string(),
-  quote: z.string(),
+  /** Literal words, in the language of the page. Shown only with `quoteSource`. */
+  quote: z.string().optional(),
+  quoteSource: QuoteSourceSchema.optional(),
   lastUpdated: z.string().optional(),
 });
 
@@ -544,6 +576,8 @@ export type CasualtyRow = z.infer<typeof CasualtyRowSchema>;
 export type EconItem = z.infer<typeof EconItemSchema>;
 export type Claim = z.infer<typeof ClaimSchema>;
 export type PolItem = z.infer<typeof PolItemSchema>;
+export type EvidenceSource = z.infer<typeof EvidenceSourceSchema>;
+export type QuoteSource = z.infer<typeof QuoteSourceSchema>;
 export type Meta = z.infer<typeof MetaSchema>;
 export type WeaponType = z.infer<typeof WeaponTypeSchema>;
 export type Confidence = z.infer<typeof ConfidenceSchema>;

@@ -66,6 +66,8 @@ export interface ClaimItem {
   question: string;
   sideA: { label: string; text: string };
   sideB: { label: string; text: string };
+  /** Pages that state the positions; absent = nobody has linked one yet. */
+  sources?: { name: string; url: string; date?: string; tier: number }[];
   resolution?: string;
   lastUpdated?: string;
 }

@@ -819,6 +819,17 @@
   font-style: italic;
 }
 
+.mtab-evidence {
+  margin: 8px 0 0;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.mtab-evidence a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .mtab-political-card {
   background: var(--bg-card);
   border-radius: 6px;

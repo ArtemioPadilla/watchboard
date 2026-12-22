@@ -13,7 +13,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 1 | U1 · Un archivo roto no detiene la noche | — | ☑ |
 | 2 | U2 · Recuperar la noche del 21 | — | ☑ #765 |
 | 3 | 0.1 · Cifra de la ONU y comparador de muertes | — | ☑ |
-| 4 | 0.2 · Citas, curvas y posturas: solo con respaldo | — | ☐ |
+| 4 | 0.2 · Citas, curvas y posturas: solo con respaldo | — | ☑ |
 | 5 | 0.3 · Fechas visibles y textos internos | 0.2 | ☐ |
 | 6 | 1.1 · Medir lo que hace el lector | — | ☐ |
 | 7 | T1 · Cola de noticias, triage e incidentes | U1 | ☐ |
@@ -82,6 +82,7 @@ La noche retenida trae **45 eventos nuevos en 28 trackers, 36 cambios de KPI y 1
 - Sitio: una cita aparece solo con `quoteSource`, y una curva solo con `series`. Las posturas enfrentadas (2,803) se conservan con la etiqueta "sin fuente enlazada" hasta tenerla. Afecta a `PoliticalGrid`, `EconGrid`, `ClaimsMatrix` y `MobileIntelTab`, y al payload `/api/data`.
 - **Efecto visible:** la sección política queda con nombre, cargo y nota de cargo, y las tarjetas de economía sin curva, hasta que 0.4 las llene. No se borra ningún dato del repo.
 - Los prompts de nightly, seed, init y act piden los campos nuevos, y el validador rechaza una cita nueva sin fuente.
+- **Cómo quedó.** Una fuente que nadie abrió no es respaldo, así que `scripts/settle-evidence.ts` abre la página de cada cita, curva o postura nueva y solo la acepta si la página la dice (eso estaba previsto para 0.4). La curva también necesita su fuente (`seriesSource`). Lo que falla vuelve a como estaba; no detiene la noche.
 - Meta: 100 % de las citas visibles con fuente.
 
 **0.3 · Fechas visibles y textos internos.**

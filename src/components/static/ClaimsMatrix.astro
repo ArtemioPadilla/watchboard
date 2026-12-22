@@ -3,6 +3,7 @@ import type { Claim } from '../../lib/schemas';
 import { claimStatusMeta } from '../../lib/claim-status';
 import { t, tf, type Locale } from '../../i18n/translations';
 import { fallbackTextLang } from '../../lib/text-lang';
+import { claimHasSource } from '../../lib/evidence';
 
 interface Props {
   claims: Claim[];
@@ -50,6 +51,11 @@ const statusLabel = (status: string) => t(`claims.status.${status}` as Parameter
             </div>
           </div>
           <div class="claim-resolution">&#9878; {t('claims.resolution', locale)}: <span lang={lang(c.resolution)}>{c.resolution}</span></div>
+          <div class="claim-sources" data-claim-sourced={claimHasSource(c) ? 'yes' : 'no'}>
+            {claimHasSource(c)
+              ? <>{t('claims.sources', locale)}: {c.sources!.map((s, j) => <>{j > 0 && ' · '}<a href={s.url} rel="noopener nofollow" target="_blank">{s.name}</a> (tier {s.tier})</>)}</>
+              : t('claims.noSource', locale)}
+          </div>
         </div>
       </details>
       );

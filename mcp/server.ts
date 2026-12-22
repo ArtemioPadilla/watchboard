@@ -400,7 +400,8 @@ Args:
 
 Returns:
   { tracker, total, returned, truncated,
-    claims: [{ id, question, sideA: { label, text }, sideB: { label, text }, resolution?, lastUpdated? }] }
+    claims: [{ id, question, sideA: { label, text }, sideB: { label, text }, sources?: [{ name, url, date?, tier }], resolution?, lastUpdated? }] }
+  A claim without \`sources\` has no page linked to its positions: say so when quoting it.
 
 Examples:
   - "What are the disputed claims in Gaza?" → slug="gaza-war"
