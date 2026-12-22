@@ -6,7 +6,7 @@
  * Server-rendered, no client JS.
  */
 import type { AlsoInEntry } from '../../lib/ontology/page-graph';
-import { eventPermalink } from '../../lib/event-slug';
+import { eventLink, eventTitle } from '../../lib/event-link';
 import { formatShortDate, t, type Locale } from '../../i18n/translations';
 
 interface Props {
@@ -18,22 +18,21 @@ interface Props {
 }
 
 const { entries, locale, basePath, explore } = Astro.props;
-// Event permalinks exist in English only (src/pages/[tracker]/events/), so the
-// link carries no locale prefix; a localized page marks it as English.
-const hreflang = locale === 'en' ? undefined : 'en';
+// Its page in the page's language where it has one, else the English one, marked.
+const rows = entries.map((e) => ({ ...e, link: eventLink({ tracker: e.tracker, id: e.event, day: e.date }, locale, basePath), title: eventTitle(e.title, locale) }));
 ---
 {entries.length > 0 && (
   <section class="also-in" aria-labelledby="also-in-heading" data-also-in-count={entries.length}>
     <h2 class="also-in-heading" id="also-in-heading">{t('graph.alsoIn', locale)}</h2>
     <p class="also-in-note">{t('graph.alsoInNote', locale)}</p>
     <ul class="also-in-list">
-      {entries.map((e) => (
+      {rows.map((e) => (
         <li class="also-in-item" data-tracker={e.tracker}>
           <span class="also-in-tracker">{e.trackerName}</span>
           <time datetime={e.date} class="also-in-date">{formatShortDate(e.date, locale)}</time>
           {e.hasPage
-            ? <a href={eventPermalink(e.tracker, e.date, e.event, basePath)} hreflang={hreflang} class="also-in-link">{e.title}</a>
-            : <span class="also-in-link">{e.title}</span>}
+            ? <a {...e.link} class="also-in-link" lang={e.title.lang}>{e.title.text}</a>
+            : <span class="also-in-link" lang={e.title.lang}>{e.title.text}</span>}
         </li>
       ))}
     </ul>

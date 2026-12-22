@@ -18,7 +18,7 @@ import PtPage from '../../src/pages/pt/[tracker]/index.astro';
 import { loadTrackerConfig } from '../../src/lib/tracker-registry';
 import { neighbourEvidence, pageGraph, trackerActors, trackerSharedHappenings } from '../../src/lib/ontology/page-graph';
 import { entityPath, hasEntityPage } from '../../src/lib/ontology/entity-path';
-import { eventToSlug } from '../../src/lib/event-slug';
+import { eventLink, spanishPagesOf } from '../../src/lib/event-link';
 import { loadTrackerData } from '../../src/lib/data';
 import { flattenTimelineEvents } from '../../src/lib/timeline-utils';
 import { headlineEvent, latestRows, SECTION_ANCHOR, TOPIC_SECTIONS } from '../../src/lib/topic-view';
@@ -187,14 +187,14 @@ describe(`/${SLUG}/ in every locale`, () => {
       expect(block, locale).toContain(heading[locale][1]);
       expect(block, locale).toContain(`${heading[locale][2]}:`);
       for (const h of shared) {
-        // This tracker's own event page (English only) and the other trackers' dashboards in the page locale.
-        expect(block, `${locale} ${h.id}`).toContain(`href="/${SLUG}/events/${eventToSlug(h.date, h.event)}/"`);
+        // This tracker's own event page, in the page locale when it has one there, and the other trackers' dashboards.
+        expect(block, `${locale} ${h.id}`).toContain(`href="${eventLink({ tracker: SLUG, id: h.event, day: h.date }, locale, '/').href}"`);
         for (const o of h.others) expect(block, `${locale} ${h.id}`).toContain(`href="/${prefix}${o.slug}/"`);
       }
     }
-    // Spanish/Portuguese dates in their word order, and the English link marked as such.
+    // Spanish/Portuguese dates in their word order, and a link to an English page marked as such (French has no event pages).
     expect(clean(html.get('es')!)).toMatch(/class="shared-date">\d{1,2} [a-z]+ \d{4}</);
-    expect(clean(html.get('es')!)).toMatch(/hreflang="en" class="shared-title"/);
+    expect(clean(html.get('fr')!)).toMatch(/hreflang="en" class="shared-title"/);
   });
 
   it('the H1 is the name of the topic and nothing else (audit 2026-12-19)', () => {
@@ -326,7 +326,7 @@ describe('English fallback text on localized pages carries lang="en"', () => {
 
       const ids = new Set(fb.eventIds);
       const events = flattenTimelineEvents(data.timeline);
-      const rows = latestRows(events, { slug: SLUG, locale, basePath: '/', except: headlineEvent(data.meta.heroHeadline, events)?.id, english: ids });
+      const rows = latestRows(events, { slug: SLUG, locale, basePath: '/', except: headlineEvent(data.meta.heroHeadline, events)?.id, english: ids, spanish: spanishPagesOf(SLUG, events) });
       const list = block(page, /<section class="topic-latest"[\s\S]*?<\/section>/);
       expect([...list.matchAll(/data-event-id="([^"]+)"/g)].map((m) => m[1]), locale).toEqual(rows.map((r) => r.id));
       expect((list.match(/<span class="tl-row-title" lang="en">/g) ?? []).length, locale).toBe(rows.filter((r) => r.lang).length);
@@ -404,7 +404,8 @@ function englishBlocks(page: string): { text: string; lang: string | undefined }
     } else if (m[5]) {
       const text = m[5].replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
       if (text.length < 40) continue;
-      const en = (text.match(EN_WORDS) ?? []).length;
+      // "The Hill, The War Zone" in a list of outlets are names, not English prose.
+      const en = (text.replace(/, The (?=[A-Z])/g, ', ').match(EN_WORDS) ?? []).length;
       const es = (text.match(ES_WORDS) ?? []).length;
       if (en >= 3 && en > es * 2) out.push({ text, lang: [...stack].reverse().find((e) => e.lang)?.lang });
     }

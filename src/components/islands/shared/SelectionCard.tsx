@@ -21,7 +21,8 @@ import { eventHrefFor, type MapSelection } from '../../../lib/map-selection';
 import { tierClass, tierLabelFull, WEAPON_TYPE_LABELS, STATUS_LABELS } from '../map-helpers';
 import { t, tf } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
-import { alsoInHref, alsoInTrackerName } from '../../../lib/also-in';
+import { alsoInHref, alsoInTitle, alsoInTrackerName } from '../../../lib/also-in';
+import { spanishBase } from '../../../lib/event-slug';
 import { AlsoInContext } from './AlsoInContext';
 import './selection-card.css';
 
@@ -83,8 +84,8 @@ export default function SelectionCard({
   const alsoInIndex = useContext(AlsoInContext);
   const alsoHeadingId = useId();
   const also = alsoInIndex?.[point?.id ?? line?.id ?? ''];
-  // Other trackers' titles are English: marked so on a localized page.
-  const titleLang = locale === 'en' ? undefined : 'en';
+  // A page in English opened from one that is not: say so in the link.
+  const langOf = (to: string | undefined) => (locale === 'en' || !to || to.startsWith(spanishBase(base)) ? undefined : 'en');
 
   return (
     <aside className={`sel-card sel-card--${variant}`} aria-label={t('selection.region', locale)}>
@@ -167,20 +168,21 @@ export default function SelectionCard({
           <h4 className="sel-card-also-h" id={alsoHeadingId}>{t('graph.alsoIn', locale)}</h4>
           <ul className="sel-card-also-list">
             {also.entries.map(e => {
-              const to = alsoInHref(e, base);
+              const to = alsoInHref(e, base, locale);
+              const title = alsoInTitle(e, locale);
               return (
                 <li key={`${e.tracker}/${e.event}`}>
                   <span className="sel-card-also-tracker">{alsoInTrackerName(e, locale)}</span>
                   <span className="sel-card-also-date">{e.date}</span>
                   {to
-                    ? <a className="sel-card-also-title" href={to} lang={titleLang}>{e.title}</a>
-                    : <span className="sel-card-also-title" lang={titleLang}>{e.title}</span>}
+                    ? <a className="sel-card-also-title" href={to} hrefLang={langOf(to)} lang={title.lang}>{title.text}</a>
+                    : <span className="sel-card-also-title" lang={title.lang}>{title.text}</span>}
                 </li>
               );
             })}
           </ul>
           {also.total > also.entries.length && href && (
-            <a className="sel-card-also-more" href={`${href}#also-in-heading`}>
+            <a className="sel-card-also-more" href={`${href}#also-in-heading`} hrefLang={langOf(href)}>
               {tf('selection.alsoInMore', locale, { n: also.total - also.entries.length })}
             </a>
           )}

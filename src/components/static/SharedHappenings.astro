@@ -7,7 +7,7 @@
  * client JS.
  */
 import type { SharedHappeningView } from '../../lib/ontology/page-graph';
-import { eventPermalink } from '../../lib/event-slug';
+import { eventLink, eventTitle } from '../../lib/event-link';
 import { formatShortDate, t, trackerHref, type Locale } from '../../i18n/translations';
 
 interface Props {
@@ -20,8 +20,6 @@ interface Props {
 }
 
 const { trackerSlug, items, ownEvents, locale, basePath } = Astro.props;
-// Event permalinks exist in English only; a localized page marks the link.
-const hreflang = locale === 'en' ? undefined : 'en';
 ---
 {items.length > 0 && (
   <section class="topic-section shared-happenings" aria-labelledby="shared-happenings-heading" data-shared-count={items.length}>
@@ -30,15 +28,14 @@ const hreflang = locale === 'en' ? undefined : 'en';
       {items.map((h) => {
         const own = ownEvents.get(h.event);
         const date = own?.date ?? h.date;
-        const title = own?.title ?? h.title;
-        // The graph's titles are the English data's; an own event is English
-        // when the page serves it from the English file (fallback-lang.ts).
-        const titleLang = locale === 'en' ? undefined : own ? own.lang : 'en';
+        // An own event comes in the page's language where it is served so
+        // (fallback-lang.ts); the graph's titles are the English data's.
+        const { text: title, lang: titleLang } = own ? { text: own.title, lang: own.lang } : eventTitle(h.title, locale);
         return (
           <li class="shared-item" data-happening={h.id}>
             <time datetime={date} class="shared-date">{formatShortDate(date, locale)}</time>
             {own
-              ? <a href={eventPermalink(trackerSlug, own.date, h.event, basePath)} hreflang={hreflang} class="shared-title" lang={titleLang}>{title}</a>
+              ? <a {...eventLink({ tracker: trackerSlug, id: h.event, day: own.date }, locale, basePath)} class="shared-title" lang={titleLang}>{title}</a>
               : <span class="shared-title" lang={titleLang}>{title}</span>}
             {h.others.length > 0 && (
               <span class="shared-others">

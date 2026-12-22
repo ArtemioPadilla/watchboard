@@ -26,6 +26,7 @@ import { t } from '../../i18n/translations';
 import { coverageViewFor } from '../../lib/coverage/coverage-node';
 import { eventArticleDates, eventMetaDescription, eventPageTitle, latestInTracker } from '../../lib/event-page';
 import type { EventPageProps } from '../../lib/event-page-node';
+import { eventRow, stepRow } from '../../lib/event-link';
 import { eventPermalink } from '../../lib/event-slug';
 import { citation, claimKind, EVENT_TEXT, longDay, placeView, shortDay, sourceNote, sourcing, topicPath, type EventLocale } from '../../lib/event-view';
 import { jsonLd } from '../../lib/json-ld';
@@ -44,6 +45,8 @@ interface Props extends EventPageProps { locale?: EventLocale }
 
 const { config, event, adjacentEvents, allEvents = [], ogCutoff, alsoIn: alsoInEntries = [], story = { before: [], after: [] }, place, why, meta, locale = 'en' } = Astro.props;
 const w = EVENT_TEXT[locale];
+// What the files keep in English only: captions and the note on the sources.
+const english = locale === 'en' ? undefined : 'en';
 const graph = pageGraph();
 const keyActors = eventActors(graph, config.slug, event.id, locale);
 const entitiesLD = eventEntitiesJsonLd(graph, config.slug, event.id);
@@ -56,10 +59,10 @@ const localeBase = locale === 'en' ? basePath : `${basePath}${locale}/`;
 const pageUrl = `${siteUrl}${eventPermalink(config.slug, event.resolvedDate, event.id, localeBase)}`;
 const topic = (locale === 'es' ? TRACKER_NAMES_ES[config.slug] : undefined) ?? config.shortName;
 // Older events have no card of their own; they share the tracker card.
-const ogImageUrl = eventOgImageUrl({ siteUrl, basePath, trackerSlug: config.slug, event, cutoff: ogCutoff });
+const ogImageUrl = eventOgImageUrl({ siteUrl, basePath, trackerSlug: config.slug, event, cutoff: ogCutoff, locale });
 const dashboardUrl = topicPath(config.slug, locale, basePath);
 const methodology = `${localeBase}methodology/`;
-const latestEvents = latestInTracker(allEvents, event.id);
+const latestEvents = latestInTracker(allEvents, event.id).map((e) => eventRow(config.slug, e, locale, basePath));
 // W10: outlets that covered this story, its living summary and framing (src/lib/coverage/).
 const coverage = coverageViewFor(config.slug, event.id, config.country ?? null, locale);
 const sources = sourcing(event.sources, locale);
@@ -70,9 +73,10 @@ const where = placeView(place, config.map ? { center: config.map.center, bounds:
 // Its own story when a link says so; else what is next to it by date, under
 // a heading that claims no more than that.
 const hasStory = story.before.length + story.after.length > 0;
-const near = (list: typeof adjacentEvents.prev) => list.map((e) => ({ tracker: config.slug, event: e.id, date: e.resolvedDate, title: e.title }));
-const before = hasStory ? story.before : near(adjacentEvents.prev);
-const after = hasStory ? story.after : near(adjacentEvents.next);
+const steps = (own: typeof story.before, byDate: typeof adjacentEvents.prev) =>
+  hasStory ? own.map((s) => stepRow(s, locale, basePath)) : byDate.map((e) => eventRow(config.slug, e, locale, basePath));
+const before = steps(story.before, adjacentEvents.prev);
+const after = steps(story.after, adjacentEvents.next);
 // Media as every other surface shows it (usableMedia): `suspect` items gone,
 // a thumbnail that is the article page dropped, and `image` set only when
 // there is a picture to put in an <img> (audit round 2, #2).
@@ -267,7 +271,7 @@ const pageDescription = eventMetaDescription(event.detail);
                     </a>
                   )}
                   {item.caption && (
-                    <figcaption>{item.caption}{item.source && <cite> — {item.source}</cite>}</figcaption>
+                    <figcaption lang={english}>{item.caption}{item.source && <cite> — {item.source}</cite>}</figcaption>
                   )}
                 </figure>
               ))}
@@ -289,7 +293,7 @@ const pageDescription = eventMetaDescription(event.detail);
             {otherOutlets > 0 && <Fragment>{` ${w.covered(otherOutlets)}: `}<a href="#coverage">{w.coveredLink}</a>.</Fragment>}
           </p>
           {(note.text || note.unread) && (
-            <p class="how-note"><strong>{w.note}.</strong>{' '}{note.text && <span lang={locale === 'en' ? undefined : 'en'}>{note.text}</span>}{note.text && note.unread ? ' ' : ''}{note.unread}</p>
+            <p class="how-note"><strong>{w.note}.</strong>{' '}{note.text && <span lang={english}>{note.text}</span>}{note.text && note.unread ? ' ' : ''}{note.unread}</p>
           )}
           <h3 class="sr-only">{w.sources}</h3>
           <ul class="source-list">
@@ -314,8 +318,8 @@ const pageDescription = eventMetaDescription(event.detail);
               <h2 class="block-heading">{hasStory ? w.before : w.earlier(topic)}</h2>
               <ol class="story-list">
                 {before.map((s) => (
-                  <li><a href={eventPermalink(s.tracker, s.date, s.event, basePath)} class="story-step" hreflang={locale === 'en' ? undefined : 'en'}>
-                    <time datetime={s.date}>{shortDay(s.date, locale)}</time><span class="story-title" lang={locale === 'en' ? undefined : 'en'}>{s.title}</span>
+                  <li><a href={s.href} class="story-step" hreflang={s.hreflang}>
+                    <time datetime={s.day}>{shortDay(s.day, locale)}</time><span class="story-title" lang={s.lang}>{s.title}</span>
                   </a></li>
                 ))}
               </ol>
@@ -325,8 +329,8 @@ const pageDescription = eventMetaDescription(event.detail);
               <h2 class="block-heading">{hasStory ? w.next : w.later(topic)}</h2>
               <ol class="story-list">
                 {after.map((s) => (
-                  <li><a href={eventPermalink(s.tracker, s.date, s.event, basePath)} class="story-step" hreflang={locale === 'en' ? undefined : 'en'}>
-                    <time datetime={s.date}>{shortDay(s.date, locale)}</time><span class="story-title" lang={locale === 'en' ? undefined : 'en'}>{s.title}</span>
+                  <li><a href={s.href} class="story-step" hreflang={s.hreflang}>
+                    <time datetime={s.day}>{shortDay(s.day, locale)}</time><span class="story-title" lang={s.lang}>{s.title}</span>
                   </a></li>
                 ))}
               </ol>
@@ -346,7 +350,7 @@ const pageDescription = eventMetaDescription(event.detail);
                 <span class="place-dot" style={`left:${where.picture.left}%;top:${where.picture.top}%`} aria-hidden="true"></span>
               </a>
             )}
-            <p class="place-name">{where.label}{!where.picture && <Fragment>{' · '}<a href={where.href}>{w.mapLink}</a></Fragment>}</p>
+            <p class="place-name"><span lang={where.lang}>{where.label}</span>{!where.picture && <Fragment>{' · '}<a href={where.href}>{w.mapLink}</a></Fragment>}</p>
           </section>
         )}
 
@@ -357,9 +361,9 @@ const pageDescription = eventMetaDescription(event.detail);
             <ol class="latest-list">
               {latestEvents.map((ev) => (
                 <li>
-                  <a href={eventPermalink(config.slug, ev.resolvedDate, ev.id, basePath)} class="latest-link" hreflang={locale === 'en' ? undefined : 'en'}>
-                    <time datetime={ev.resolvedDate}>{shortDay(ev.resolvedDate, locale)}</time>
-                    <span class="latest-title" lang={locale === 'en' ? undefined : 'en'}>{ev.title}</span>
+                  <a href={ev.href} class="latest-link" hreflang={ev.hreflang}>
+                    <time datetime={ev.day}>{shortDay(ev.day, locale)}</time>
+                    <span class="latest-title" lang={ev.lang}>{ev.title}</span>
                   </a>
                 </li>
               ))}

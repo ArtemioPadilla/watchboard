@@ -80,6 +80,9 @@ describe('loadTrackerData per-file locale rule (real data)', () => {
     const problems: string[] = [];
     let servedFiles = 0;
     let servedPartitions = 0;
+    // Beside a file that is not current, an event is served translated when
+    // the memory holds each of its strings as they are in English now.
+    const memories = Object.fromEntries(LOCALES.map((l) => [l, (readJson(join(root, 'i18n/memory', `${l}.json`)) as { entries: Record<string, { t: string }> } | undefined)?.entries ?? {}]));
     for (const t of loadAllTrackers().filter(c => c.status !== 'draft' && !c.aggregate)) {
       const dir = join(root, 'trackers', t.slug);
       let en: TrackerData;
@@ -135,8 +138,11 @@ describe('loadTrackerData per-file locale rule (real data)', () => {
           }
         }
         const timelineServed = expected(locale, 'timeline.json');
+        const memory = memories[locale];
+        const fromMemory = (en: { title: string; detail: string; whyItMatters?: string }, loc: typeof en) =>
+          ([[en.title, loc.title], [en.detail, loc.detail], [en.whyItMatters, loc.whyItMatters]] as const).every(([a, b]) => a === b || (a && memory[sha256(a)]?.t === b));
         enEvents.forEach((ev, i) => {
-          if (JSON.stringify(ev) !== JSON.stringify(locEvents[i]) && !translatable.has(ev.id) && !timelineServed) {
+          if (JSON.stringify(ev) !== JSON.stringify(locEvents[i]) && !translatable.has(ev.id) && !timelineServed && !fromMemory(ev, locEvents[i])) {
             problems.push(`${t.slug} ${locale}: event ${ev.id} served translated without a matching hash`);
           }
         });

@@ -56,7 +56,7 @@ import { resolveMapProfile } from '../../lib/map-profile';
 import { trackerNameEs } from '../../lib/tracker-names-es';
 import { dateRow, datesAhead, TOPIC_DATES_SHOWN } from '../../lib/upcoming';
 import { loadUpcoming } from '../../lib/upcoming-node';
-import { eventPermalink } from '../../lib/event-slug';
+import { eventLink, spanishPagesOf } from '../../lib/event-link';
 import DateList from './DateList.astro';
 import { domainName, headlineEvent, latestRows, plain, SECTION_ANCHOR, sectionName, topicSections, TOPIC_TEXT } from '../../lib/topic-view';
 
@@ -115,11 +115,12 @@ const live = topicOpen(config, today);
 /** Which of the four pages this topic gets. */
 const frame = pageFrame(config, today);
 
-/** Dates ahead (plan 4.2); the page of the event that announced each exists in English only. */
+/** Dates ahead (plan 4.2), each with the page of the event that announced it, where it exists in the page's language. */
 const eventDays = new Map(flatEvents.map((ev) => [ev.id, ev.resolvedDate]));
+const spanishPages = locale === 'es' ? spanishPagesOf(slug, flatEvents) : undefined;
 const dates = datesAhead(loadUpcoming(slug), today).map((r) => {
-  const day = isEnglish && r.eventId ? eventDays.get(r.eventId) : undefined;
-  return dateRow(slug, r, { locale, basePath, today, href: day && eventPermalink(slug, day, r.eventId!, basePath) });
+  const day = r.eventId && (isEnglish || spanishPages?.has(r.eventId)) ? eventDays.get(r.eventId) : undefined;
+  return dateRow(slug, r, { locale, basePath, today, href: day && eventLink({ tracker: slug, id: r.eventId!, day }, locale, basePath).href });
 });
 
 const uses = (id: string) => (config.sections as string[]).includes(id);
@@ -145,7 +146,7 @@ const w = TOPIC_TEXT[locale];
 /** What a story that ended was; its newest rows then keep the event the headline tells. */
 const story = contents ? topicStory(slug, locale) : undefined;
 const told = story ? undefined : headlineEvent(plain(meta.heroHeadline), flatEvents);
-const latest = latestRows(flatEvents, { slug, locale, basePath, except: told?.id, english: englishEventIds });
+const latest = latestRows(flatEvents, { slug, locale, basePath, except: told?.id, english: englishEventIds, spanish: spanishPages });
 const latestTitle = sectionName('latest', [], locale, FRAME_NAMES[frame][locale]).label;
 const profile = resolveMapProfile(config);
 
@@ -180,7 +181,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
   <TopicBar name={name} nameLang={nameLang} sections={sections} locale={locale} frame={frame} />
   <main id="main-content" class="topic-page" data-frame={frame}>
     <TopicOpening
-      slug={slug} name={name} nameLang={nameLang} meta={meta} story={story} told={told} locale={locale} basePath={basePath}
+      slug={slug} name={name} nameLang={nameLang} meta={meta} story={story} told={told} toldHref={told && (isEnglish || spanishPages?.has(told.id)) ? eventLink({ tracker: slug, id: told.id, day: told.resolvedDate }, locale, basePath).href : undefined} locale={locale} basePath={basePath}
       domain={domainName(config.domain, locale)} state={frozenSince ? 'paused' : live ? 'open' : config.status === 'archived' ? 'archived' : 'closed'}
       stateNote={paused ?? (config.status === 'archived' ? w.archivedNote : undefined)} englishMeta={fallback.meta}
     >

@@ -5,7 +5,7 @@
  * language: from /es/gaza-war/ there was no way back to English (audit round
  * 3, web #6 / SEO #13). Same rules as hreflang (`routeLocales` in seo.ts).
  */
-import { localizedPath, routeLocales, splitLocale, type SeoLocale } from './seo';
+import { localizedPath, routeLocales, SEO_LOCALES, splitLocale, type SeoLocale } from './seo';
 
 /** Each language named in itself: the reader looking for it reads that one. */
 export const LANGUAGE_NAMES: Record<SeoLocale, string> = {
@@ -32,27 +32,27 @@ function withBase(basePath: string, path: string): string {
 
 /**
  * Links for the page at `pathname` (locale prefix included). `fallbackPath`
- * (locale-less, e.g. `/iran-conflict/`) is where the other languages go when
- * the page itself exists in one language only. Empty when there is nothing
- * to switch to.
+ * (locale-less, e.g. `/iran-conflict/`) is where the languages the page does
+ * not have go: all the others from an event in English only, French and
+ * Portuguese from one that is in Spanish too. Empty when there is nothing to
+ * switch to.
  */
 export function languageLinks(opts: {
   pathname: string;
   basePath: string;
   localizedSlugs: ReadonlySet<string>;
+  /** Event pages that exist in Spanish (SeoIndex.spanishEvents). */
+  spanishEvents?: ReadonlySet<string>;
   fallbackPath?: string;
 }): LanguageLink[] {
   const { locale, path } = splitLocale(opts.pathname, opts.basePath);
-  let target = path;
-  let locales = routeLocales(path, opts.localizedSlugs);
-  if (locales.length < 2 && opts.fallbackPath) {
-    target = opts.fallbackPath;
-    locales = routeLocales(opts.fallbackPath, opts.localizedSlugs);
-  }
+  const own = routeLocales(path, opts.localizedSlugs, opts.spanishEvents);
+  const { fallbackPath } = opts;
+  const locales = fallbackPath && own.length < SEO_LOCALES.length ? routeLocales(fallbackPath, opts.localizedSlugs) : own;
   if (locales.length < 2) return [];
   return locales.map((l) => {
     const current = l === locale;
-    const href = current ? localizedPath(path, l) : localizedPath(target, l);
+    const href = localizedPath(current || own.includes(l) || !fallbackPath ? path : fallbackPath, l);
     return { locale: l, href: withBase(opts.basePath, href), current, name: LANGUAGE_NAMES[l] };
   });
 }

@@ -36,7 +36,6 @@
  *
  * Pure apart from the `*FromDisk` helpers at the bottom.
  */
-import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseLocated, applyEdits, type JsonNode, type TextEdit } from '../lib/json-splice.js';
@@ -44,9 +43,11 @@ import { findUntranslated, LOCALES, type CheckedLocale } from '../check-translat
 import { computeActivity, countKpiDeltas } from '../../src/lib/activity-index.js';
 import { compareDigests, compareToSource, currentTranslationHash, FIELD_SPECS, readHashes, specKeyFor } from '../lib/translation-run.js';
 import { spliceTranslation, translatableStrings } from '../../src/lib/locale-data.js';
+import { isIdentityString, lookup, sha256, type Memory } from '../../src/lib/translation-memory.js';
 import { priorityOf, type Priority } from './priority.js';
 
-export const sha256 = (s: string): string => createHash('sha256').update(s).digest('hex');
+// The memory itself is in src/: the build reads it too.
+export { emptyMemory, isIdentityString, lookup, MEMORY_DIR, memoryPath, parseMemory, readMemory, sha256, type Memory, type MemoryEntry } from '../../src/lib/translation-memory.js';
 
 // ── Strings in a file ─────────────────────────────────────────────────────
 
@@ -87,44 +88,7 @@ export function collectStrings(data: unknown, patterns: string[]): FoundString[]
   return out;
 }
 
-/**
- * Strings that need no translation and never go to the model: no letter at
- * all ("—", "1,200", "2026-12-01") or a bare URL. They map to themselves.
- */
-export function isIdentityString(s: string): boolean {
-  const t = s.trim();
-  return !/\p{L}/u.test(t) || /^https?:\/\/\S+$/.test(t);
-}
-
 // ── Translation memory ────────────────────────────────────────────────────
-
-export interface MemoryEntry {
-  /** The translation. */
-  t: string;
-  /** Day it was accepted (YYYY-MM-DD). */
-  d: string;
-}
-
-export interface Memory {
-  version: 1;
-  locale: string;
-  /** sha256 hex of the English string → its accepted translation. */
-  entries: Record<string, MemoryEntry>;
-}
-
-export const emptyMemory = (locale: string): Memory => ({ version: 1, locale, entries: {} });
-
-export function parseMemory(text: string, locale: string): Memory {
-  const raw = JSON.parse(text) as Partial<Memory>;
-  if (raw.version !== 1 || raw.locale !== locale || !raw.entries || typeof raw.entries !== 'object') {
-    throw new Error(`translation memory: expected version 1 for locale ${locale}`);
-  }
-  const entries: Record<string, MemoryEntry> = {};
-  for (const [k, v] of Object.entries(raw.entries)) {
-    if (/^[0-9a-f]{64}$/.test(k) && v && typeof v.t === 'string' && typeof v.d === 'string') entries[k] = { t: v.t, d: v.d };
-  }
-  return { version: 1, locale, entries };
-}
 
 /**
  * One entry per line, keys sorted: a run that adds 2,000 strings is a
@@ -134,12 +98,6 @@ export function serializeMemory(m: Memory): string {
   const keys = Object.keys(m.entries).sort();
   const lines = keys.map((k, i) => `    ${JSON.stringify(k)}: ${JSON.stringify({ t: m.entries[k].t, d: m.entries[k].d })}${i < keys.length - 1 ? ',' : ''}`);
   return `{\n  "version": 1,\n  "locale": ${JSON.stringify(m.locale)},\n  "entries": {\n${lines.join('\n')}${lines.length ? '\n' : ''}  }\n}\n`;
-}
-
-/** The translation of `english`, from the memory or because it needs none. */
-export function lookup(m: Memory, english: string): string | undefined {
-  if (isIdentityString(english)) return english;
-  return m.entries[sha256(english)]?.t;
 }
 
 // ── Priority ──────────────────────────────────────────────────────────────
@@ -671,20 +629,4 @@ export function rankTrackers(trackersDir: string, slugs: string[], now: number):
   });
   scored.sort((a, b) => Number(a.archived) - Number(b.archived) || b.score - a.score || a.slug.localeCompare(b.slug));
   return new Map(scored.map((s, i) => [s.slug, i]));
-}
-
-/**
- * Where the memory lives: `i18n/memory/{locale}.json` at the repo root.
- *
- * Not under `trackers/`: several scripts treat every directory there as a
- * tracker (validate-tracker-data, ensure-digests, generate-health,
- * dedupe-event-ids), and tests/ci/shock-templates.test.ts fails on any
- * `trackers/_*` directory.
- */
-export const MEMORY_DIR = 'i18n/memory';
-export const memoryPath = (root: string, locale: string): string => join(root, MEMORY_DIR, `${locale}.json`);
-
-export function readMemory(root: string, locale: string): Memory {
-  const p = memoryPath(root, locale);
-  return existsSync(p) ? parseMemory(readFileSync(p, 'utf8'), locale) : emptyMemory(locale);
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isRunSentence, readerDigests, readerDigestText } from './digest-text';
+import { isRunSentence, readerDigests, readerDigestText, footerNoteText } from './digest-text';
 
 // Sentences written by the nightly between August and December 2026.
 const ABOUT_THE_RUN = [
@@ -65,5 +65,14 @@ describe('readerDigests', () => {
   it('returns untouched entries as they are', () => {
     const one = d('Al Jazeera reported 13 dead in Nyala.');
     expect(readerDigests([one])[0]).toBe(one);
+  });
+});
+
+describe('footerNoteText', () => {
+  it('drops the dates that past runs left, in every language, and keeps the rest', () => {
+    expect(footerNoteText('Data updated 2026-08-31. Data updated 2026-08-29. Sources include CENTCOM and IDF. Data updated 2026-09-02.')).toBe('Sources include CENTCOM and IDF.');
+    expect(footerNoteText('Datos actualizados el 2026-08-31. Las fuentes incluyen CENTCOM.')).toBe('Las fuentes incluyen CENTCOM.');
+    expect(footerNoteText('Dados atualizados em 31/08/2026. As fontes incluem CENTCOM.')).toBe('As fontes incluem CENTCOM.');
+    expect(footerNoteText('Sources: AP, BBC.')).toBe('Sources: AP, BBC.');
   });
 });

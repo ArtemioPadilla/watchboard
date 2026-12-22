@@ -16,7 +16,7 @@
  */
 import { createRateLimiter, type RateLimiter } from './rate-limiter';
 import { countryName } from './country-names';
-import { eventPermalink } from './event-slug';
+import { eventPermalink, spanishBase } from './event-slug';
 import { encodeViewState } from './view-state';
 
 export interface GeoPlace {
@@ -61,6 +61,8 @@ export interface GeoIndexPoint {
    * page), so their link is the tracker's map at the point instead.
    */
   eventDate?: string;
+  /** That page exists in Spanish too. */
+  es?: true;
 }
 
 export interface NearbyEvent extends GeoIndexPoint {
@@ -387,11 +389,11 @@ export const NEARBY_ZOOM = 8;
  * Where a "Nearby events" row links. It was `eventPermalink` on every map
  * point, and map points are not events: 25 of 25 sampled links were 404s
  * (audit round 3, web #3). A point that is an event (`eventDate`) links its
- * event page; any other opens the tracker's map centred on it, on its day
+ * event page, in Spanish on a Spanish page when there is one; any other opens the tracker's map centred on it, on its day
  * (shareable view state, ADR-0001), in the page's locale.
  */
 export function nearbyHref(ev: GeoIndexPoint, basePath = '/', localePrefix = ''): string {
-  if (ev.eventDate && /^\d{4}-\d{2}-\d{2}$/.test(ev.eventDate)) return eventPermalink(ev.slug, ev.eventDate, ev.id, basePath);
+  if (ev.eventDate && /^\d{4}-\d{2}-\d{2}$/.test(ev.eventDate)) return eventPermalink(ev.slug, ev.eventDate, ev.id, ev.es && localePrefix === 'es/' ? spanishBase(basePath) : basePath);
   const base = basePath.endsWith('/') ? basePath : `${basePath}/`;
   const date = /^\d{4}-\d{2}-\d{2}$/.test(ev.date ?? '') ? ev.date : undefined;
   const params = encodeViewState({ lat: ev.lat, lon: ev.lon, zoom: NEARBY_ZOOM, ...(date ? { date } : {}) });

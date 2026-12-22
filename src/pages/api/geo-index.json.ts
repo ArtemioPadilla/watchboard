@@ -8,6 +8,7 @@
 import type { APIRoute } from 'astro';
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { loadTrackerData } from '../../lib/data';
+import { hasSpanishPage } from '../../lib/event-link';
 import { flattenTimelineEvents } from '../../lib/timeline-utils';
 
 const MAX_POINTS_PER_TRACKER = 20;
@@ -17,7 +18,7 @@ export const GET: APIRoute = async () => {
   const out = {
     generated: new Date().toISOString(),
     trackers: [] as Array<{ slug: string; name: string; country?: string; geoPath?: string[]; region?: string; lastUpdated?: string; mapCenter?: { lon: number; lat: number } }>,
-    points: [] as Array<{ slug: string; id: string; label: string; date: string; lat: number; lon: number; eventDate?: string }>,
+    points: [] as Array<{ slug: string; id: string; label: string; date: string; lat: number; lon: number; eventDate?: string; es?: true }>,
   };
   for (const t of trackers) {
     const data = loadTrackerData(t.slug);
@@ -38,7 +39,7 @@ export const GET: APIRoute = async () => {
     for (const p of pts) {
       if (typeof p.lat !== 'number' || typeof p.lon !== 'number') continue;
       const eventDate = eventDays.get(p.id);
-      out.points.push({ slug: t.slug, id: p.id, label: p.label, date: p.date, lat: p.lat, lon: p.lon, ...(eventDate ? { eventDate } : {}) });
+      out.points.push({ slug: t.slug, id: p.id, label: p.label, date: p.date, lat: p.lat, lon: p.lon, ...(eventDate ? { eventDate } : {}), ...(eventDate && hasSpanishPage({ tracker: t.slug, id: p.id, day: eventDate }) ? { es: true } : {}) });
     }
   }
   return new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json' } });

@@ -7,7 +7,7 @@ import { loadTrackerData } from './data';
 import type { Edition } from './edition';
 import { loadEditions } from './edition-node';
 import { editionView, type EditionLocale, type EditionView, type EventInfo, type TrackerInfo } from './edition-view';
-import { eventPermalink } from './event-slug';
+import { eventLink, hasSpanishPage } from './event-link';
 import { firstLargeThumbnail } from './media-utils';
 import { flattenTimelineEvents } from './timeline-utils';
 import { trackerNameEs } from './tracker-names-es';
@@ -29,7 +29,7 @@ export function editionEvent(tracker: string, id: string): EventInfo | null {
     if (config) {
       for (const ev of flattenTimelineEvents(loadTrackerData(tracker, config.eraLabel).timeline)) {
         const picture = firstLargeThumbnail(ev.media, { width: 960 });
-        own.set(ev.id, { day: ev.resolvedDate, ...(picture?.thumbnail ? { image: { src: picture.thumbnail, ...(picture.source ? { credit: picture.source } : {}) } } : {}) });
+        own.set(ev.id, { day: ev.resolvedDate, ...(hasSpanishPage({ tracker, id: ev.id, day: ev.resolvedDate }) ? { es: true as const } : {}), ...(picture?.thumbnail ? { image: { src: picture.thumbnail, ...(picture.source ? { credit: picture.source } : {}) } } : {}) });
       }
     }
     events.set(tracker, own);
@@ -52,8 +52,9 @@ export function editionDatesOf(view: EditionView, locale: EditionLocale, basePat
   const ahead = !latest ? [] : loadAllTrackers().filter((t) => t.status === 'active').flatMap((t) =>
     datesAhead(loadUpcoming(t.slug), today, EDITION_DATES_DAYS).map((r) => {
       const home = `${basePath}${locale === 'es' ? 'es/' : ''}${t.slug}/`;
-      const day = locale === 'en' && r.eventId ? editionEvent(t.slug, r.eventId)?.day : undefined;
-      return { slug: t.slug, row: dateRow(t.slug, r, { locale, basePath, today, href: day ? eventPermalink(t.slug, day, r.eventId!, basePath) : undefined, topic: { name: editionTracker(t.slug, locale)?.name ?? t.shortName, href: home } }) };
+      const ev = r.eventId ? editionEvent(t.slug, r.eventId) : null;
+      const page = ev && (locale === 'en' || ev.es) ? eventLink({ tracker: t.slug, id: r.eventId!, day: ev.day }, locale, basePath).href : undefined;
+      return { slug: t.slug, row: dateRow(t.slug, r, { locale, basePath, today, href: page, topic: { name: editionTracker(t.slug, locale)?.name ?? t.shortName, href: home } }) };
     }));
   return editionDates(view.next, ahead, { locale, today });
 }

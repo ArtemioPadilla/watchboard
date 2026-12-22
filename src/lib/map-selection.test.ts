@@ -126,5 +126,7 @@ describe('eventHrefFor', () => {
     expect(eventHrefFor('c', events, 'gaza-war')).toMatch(/^\/gaza-war\/events\/.+\/$/);
     expect(eventHrefFor('a', events, 'gaza-war')).toBeUndefined();
     expect(eventHrefFor('c', events, undefined)).toBeUndefined();
+    // Marked in the Spanish payload only (tracker-data-payload.ts).
+    expect(eventHrefFor('c', [{ ...events[0], esPage: true }], 'gaza-war', '/wb/')).toBe('/wb/es/gaza-war/events/2026-12-01-c/');
   });
 });

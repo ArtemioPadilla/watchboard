@@ -3,6 +3,33 @@ import { TOUR_DONE } from './helpers/hydration';
 
 // Plan 2.1: one page for every screen. What is happening and what changed come
 // first, in plain sentences; the map, the figures and the detail follow.
+test.describe('An event in Spanish (plan 3.2)', () => {
+  test('opens from its topic in Spanish and pairs with its English page', async ({ page }) => {
+    await page.goto('./es/iran-conflict/');
+    // The newest events are translated within days; the topic's page lists up to twenty.
+    const row = page.locator('main a[href*="/es/iran-conflict/events/"]').first();
+    const href = (await row.getAttribute('href'))!;
+    await page.goto(href);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page.locator('main h1')).not.toHaveAttribute('lang', 'en');
+    await expect(page.getByRole('heading', { name: 'Cómo lo sabemos' })).toBeVisible();
+    await page.locator('.lang-switch a[hreflang="en"]').click();
+    await expect(page).toHaveURL(new RegExp(`${href.replace('/es/', '/').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));
+    await expect(page.getByRole('heading', { name: 'How we know' })).toBeVisible();
+  });
+
+  test('an address without a page in Spanish leads to the English one, if that exists', async ({ page }) => {
+    const english = '/world-war-2/events/1940-06-10-made-up/';
+    await page.route((url) => url.pathname === english, (r) => r.fulfill({ status: 200, body: '' }));
+    expect((await page.goto(`./es${english}`))?.status()).toBe(404);
+    await expect(page.getByRole('link', { name: 'Leerlo en inglés' })).toHaveAttribute('href', english);
+    await expect(page.getByRole('link', { name: 'Ir al tema en español' })).toHaveAttribute('href', '/es/world-war-2/');
+    await page.goto('./es/world-war-2/events/1940-06-10-in-neither/');
+    await expect(page.getByRole('heading', { name: 'Página no encontrada' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Leerlo en inglés' })).toBeHidden();
+  });
+});
+
 test.describe("A topic's page", () => {
   test('opens with its name, the headline, the summary and what changed', async ({ page }) => {
     await page.goto('./iran-conflict/');

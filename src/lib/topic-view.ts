@@ -13,7 +13,7 @@ import type { KpiItem, Source } from './schemas';
 import type { NavSection } from './tracker-config';
 import type { FlatEvent } from './timeline-utils';
 import { formatDayMonth, navLabel, type Locale } from '../i18n/translations';
-import { eventPermalink } from './event-slug';
+import { eventPermalink, spanishBase } from './event-slug';
 import { sourceOrigin } from './event-verification';
 import { splitSentences } from './digest-text';
 import { dataDate, isStaleKpi, type Temporal } from './kpi-freshness';
@@ -162,7 +162,11 @@ function publisherOf(sources: LatestRow['sources']): string | undefined {
  * What changed: the newest events, without the one the headline above already
  * tells. Dates, not "3 hours ago": the page is built once and read for hours.
  */
-export function latestRows(events: readonly FlatEvent[], o: { slug: string; locale: Locale; basePath: string; except?: string; english?: ReadonlySet<string> }): LatestRow[] {
+export function latestRows(events: readonly FlatEvent[], o: { slug: string; locale: Locale; basePath: string; except?: string; english?: ReadonlySet<string>; spanish?: ReadonlySet<string> }): LatestRow[] {
+  /** The event's page in the page's language, where there is one. */
+  const page = (e: FlatEvent): string | undefined =>
+    o.locale === 'en' ? eventPermalink(o.slug, e.resolvedDate, e.id, o.basePath)
+      : o.locale === 'es' && o.spanish?.has(e.id) ? eventPermalink(o.slug, e.resolvedDate, e.id, spanishBase(o.basePath)) : undefined;
   const newest = selectLatestEvents([...events]);
   const list = newest.length > 3 ? newest.filter((e) => e.id !== o.except) : newest;
   return list.map((e) => ({
@@ -170,7 +174,7 @@ export function latestRows(events: readonly FlatEvent[], o: { slug: string; loca
     day: e.resolvedDate,
     title: e.title,
     ...(o.locale !== 'en' && o.english?.has(e.id) ? { lang: 'en' } : {}),
-    ...(o.locale === 'en' ? { href: eventPermalink(o.slug, e.resolvedDate, e.id, o.basePath) } : { detail: e.detail }),
+    ...(page(e) ? { href: page(e) } : { detail: e.detail }),
     publisher: publisherOf(e.sources),
     sources: e.sources,
     unverified: e.status === 'unverified',

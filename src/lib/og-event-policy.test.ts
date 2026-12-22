@@ -75,6 +75,11 @@ describe('eventOgImageUrl', () => {
     );
   });
 
+  it('points the Spanish page of a recent event at the card in Spanish', () => {
+    expect(eventOgImageUrl({ ...base, event: all[0], cutoff, locale: 'es' })).toBe('https://watchboard.dev/og/es/iran-conflict/2026-12-07-us-strike-tehran.png');
+    expect(eventOgImageUrl({ ...base, event: all[1], cutoff, locale: 'es' })).toBe('https://watchboard.dev/og/iran-conflict.png');
+  });
+
   it('points an older event at the tracker card, which always exists', () => {
     expect(eventOgImageUrl({ ...base, event: all[1], cutoff })).toBe(
       'https://watchboard.dev/og/iran-conflict.png',

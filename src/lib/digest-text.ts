@@ -42,6 +42,14 @@ export function splitSentences(text: string): string[] {
   return out.filter(Boolean);
 }
 
+/** "Data updated 2026-08-31." in the languages a footer note is written in. Runs add one and never take the last away. */
+const DATE_STAMP = /(?:Data updated|Datos actualizados el|Données mises à jour le|Dados atualizados em)\s+[\d/-]{8,10}\.\s*/gi;
+
+/** A footer note without the dates of past runs: the line above it says when the topic was last updated. */
+export function footerNoteText(note: string): string {
+  return note.replace(DATE_STAMP, '').trim();
+}
+
 /** Numbers a process note may carry without stating a fact: HTTP codes, years, calendar days. */
 const ALLOWED_NUMBERS = [
   /\bHTTP\s*[45]\d\d\b/gi,

@@ -26,7 +26,7 @@
  * 42 more cards (1.6 MB).
  *
  * Both `src/pages/og/[tracker]/[eventSlug].png.ts` and
- * `src/pages/[tracker]/events/[...slug].astro` must go through this module.
+ * `src/pages/[tracker]/events/[...slug].astro` (and their `es/` pairs) must go through this module.
  * If they disagree, an event page advertises a PNG that 404s.
  */
 import { eventToSlug } from './event-slug';
@@ -95,11 +95,13 @@ export function eventOgImageUrl(opts: {
   trackerSlug: string;
   event: DatedEvent & { id: string };
   cutoff: string | null;
+  /** The page's language: an event page in Spanish has its card in Spanish. */
+  locale?: 'en' | 'es';
 }): string {
   const base = opts.basePath.endsWith('/') ? opts.basePath : `${opts.basePath}/`;
-  const prefix = `${opts.siteUrl}${base}og/${opts.trackerSlug}`;
+  const og = `${opts.siteUrl}${base}og/`;
   if (hasEventOgImage(opts.event.resolvedDate, opts.cutoff)) {
-    return `${prefix}/${eventToSlug(opts.event.resolvedDate, opts.event.id)}.png`;
+    return `${og}${opts.locale === 'es' ? 'es/' : ''}${opts.trackerSlug}/${eventToSlug(opts.event.resolvedDate, opts.event.id)}.png`;
   }
-  return `${prefix}.png`;
+  return `${og}${opts.trackerSlug}.png`;
 }

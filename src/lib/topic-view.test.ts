@@ -82,6 +82,14 @@ describe('latestRows', () => {
     expect(es[1].lang).toBeUndefined();
   });
 
+  it('in Spanish opens the event whose page exists in Spanish', () => {
+    const es = latestRows(events, { ...o, locale: 'es', basePath: '/wb/', spanish: new Set(['b']) });
+    expect(es[1]).toMatchObject({ href: '/wb/es/x/events/2026-12-19-b/' });
+    expect(es[1].detail).toBeUndefined();
+    expect(es[0].href).toBeUndefined();
+    expect(latestRows(events, { ...o, locale: 'fr', spanish: new Set(['b']) })[1].href).toBeUndefined();
+  });
+
   it('counts publishers, not links: one outlet twice is one', () => {
     const sources = [src('BBC (Bluesky)', 'https://bsky.app/profile/bbc.com/post/1', 4), src('BBC', 'https://www.bbc.com/news/1'), src('AP', 'https://apnews.com/1', 1)];
     expect(latestRows([ev('a', '2026-12-20', 'a', { sources })], o)[0].publisher).toBe('AP +1');

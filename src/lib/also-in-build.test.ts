@@ -5,7 +5,7 @@
  * to the tracker itself, and stays within ALSO_IN_MAX.
  */
 import { describe, expect, it } from 'vitest';
-import { alsoInHref, alsoInTrackerName, type MapAlsoInEntry } from './also-in';
+import { alsoInHref, alsoInTitle, alsoInTrackerName, type MapAlsoInEntry } from './also-in';
 import { ALSO_IN_MAX, alsoInForMap, mapItemIds } from './also-in-build';
 import { loadTrackerData } from './data';
 import { pageGraph } from './ontology/page-graph';
@@ -28,6 +28,16 @@ describe('also-in helpers', () => {
     expect(alsoInHref(entry())).toBe('/ukraine/events/2026-08-22-kyiv-strike/');
     expect(alsoInHref(entry(), '/base')).toBe('/base/ukraine/events/2026-08-22-kyiv-strike/');
     expect(alsoInHref(entry({ hasPage: false }))).toBeUndefined();
+  });
+
+  it('in Spanish gives the Spanish title and page when they exist, else the English ones, marked', () => {
+    const es = entry({ titleEs: 'Ataque a Kiev', esPage: true });
+    expect(alsoInHref(es, '/', 'es')).toBe('/es/ukraine/events/2026-08-22-kyiv-strike/');
+    expect(alsoInHref(es, '/', 'fr')).toBe('/ukraine/events/2026-08-22-kyiv-strike/');
+    expect(alsoInHref(entry(), '/', 'es')).toBe('/ukraine/events/2026-08-22-kyiv-strike/');
+    expect(alsoInTitle(es, 'es')).toEqual({ text: 'Ataque a Kiev' });
+    expect(alsoInTitle(es, 'pt')).toEqual({ text: 'Strike on Kyiv', lang: 'en' });
+    expect(alsoInTitle(entry(), 'en')).toEqual({ text: 'Strike on Kyiv' });
   });
 
   it('collects the ids the map can select', () => {

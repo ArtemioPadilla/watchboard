@@ -44,6 +44,9 @@ export interface TrackerDataPayload {
   englishFallback?: PayloadEnglishFallback;
 }
 
+/** An event of the Spanish payload whose page exists in Spanish too (plan 3.2). */
+export interface PageMark { esPage?: true }
+
 /**
  * The payload's form of `EnglishFallback`: `allEvents` instead of listing
  * every id when no event is translated (the common case while only meta and
@@ -58,16 +61,22 @@ export interface PayloadEnglishFallback extends Pick<EnglishFallback, 'eventIds'
  *   endpoint does; the English payload has nothing to mark).
  * @param opts.eventPlaces the tracker's placed events (eventPlacesFor()).
  * @param opts.alsoIn the map items' "Also in" lists (alsoInForMap()).
+ * @param opts.spanishPages ids of the events whose page exists in Spanish: the
+ *   Spanish endpoint marks them (`esPage`), so the islands link that page.
  */
 export function buildTrackerDataPayload(
   data: TrackerData,
-  opts: { englishFallback?: boolean; eventPlaces?: EventPlaceRecord[]; alsoIn?: TrackerDataPayload['alsoIn'] } = {},
+  opts: { englishFallback?: boolean; eventPlaces?: EventPlaceRecord[]; alsoIn?: TrackerDataPayload['alsoIn']; spanishPages?: ReadonlySet<string> } = {},
 ): TrackerDataPayload {
+  const { spanishPages } = opts;
+  const timeline = spanishPages?.size
+    ? data.timeline.map((era) => ({ ...era, events: era.events.map((ev) => (spanishPages.has(ev.id) ? { ...ev, esPage: true as const } : ev)) }))
+    : data.timeline;
   const payload: TrackerDataPayload = {
     mapPoints: data.mapPoints,
     mapLines: data.mapLines,
-    events: flattenTimelineEvents(data.timeline),
-    timeline: data.timeline,
+    events: flattenTimelineEvents(timeline),
+    timeline,
     kpis: data.kpis,
     meta: data.meta,
     strikeTargets: data.strikeTargets,

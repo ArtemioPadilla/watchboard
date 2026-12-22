@@ -20,6 +20,18 @@ describe('languageLinks', () => {
     expect(links.find((l) => l.locale === 'es')?.href).toBe('/es/gaza-war/');
   });
 
+  it('an event with a page in Spanish links it, and the topic in the languages it is not in', () => {
+    const spanishEvents = new Set(['/gaza-war/events/2026-12-19-x/']);
+    const opts = { basePath: '/', localizedSlugs: SLUGS, spanishEvents, fallbackPath: '/gaza-war/' };
+    const from = (pathname: string) => languageLinks({ ...opts, pathname }).map((l) => [l.locale, l.href, l.current]);
+    expect(from('/gaza-war/events/2026-12-19-x/')).toEqual([
+      ['en', '/gaza-war/events/2026-12-19-x/', true], ['es', '/es/gaza-war/events/2026-12-19-x/', false], ['fr', '/fr/gaza-war/', false], ['pt', '/pt/gaza-war/', false],
+    ]);
+    expect(from('/es/gaza-war/events/2026-12-19-x/')).toEqual([
+      ['en', '/gaza-war/events/2026-12-19-x/', false], ['es', '/es/gaza-war/events/2026-12-19-x/', true], ['fr', '/fr/gaza-war/', false], ['pt', '/pt/gaza-war/', false],
+    ]);
+  });
+
   it('an entity page has English and Spanish', () => {
     const links = languageLinks({ pathname: '/es/entity/Q794/', basePath: '/', localizedSlugs: SLUGS });
     expect(links.map((l) => l.href)).toEqual(['/entity/Q794/', '/es/entity/Q794/']);

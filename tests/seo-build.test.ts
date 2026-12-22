@@ -140,6 +140,21 @@ describe.skipIf(!hasDist)('built site SEO', () => {
     expect(first).not.toMatch(/hreflang="fr"/);
   });
 
+  // Plan 3.2: an event has a page in Spanish only while its text is translated.
+  it('every event in Spanish was built, and is in the sitemap beside its English page', () => {
+    const events = [...index!.spanishEvents!];
+    expect(events.length).toBeGreaterThan(0);
+    const missing = events.filter((at) => !fs.existsSync(path.join(DIST, 'es', at, 'index.html')));
+    expect(missing).toEqual([]);
+    const thin = new Set([...index!.trackers.values()].filter((t) => t.thin).map((t) => t.slug));
+    const at = events.find((e) => !thin.has(e.split('/')[1]))!;
+    const pair = { en: SITE + at, es: `${SITE}/es${at}`, 'x-default': SITE + at };
+    expect(hreflangs(page(`es${at}index.html`))).toEqual(pair);
+    expect(hreflangs(page(`${at.slice(1)}index.html`))).toEqual(pair);
+    const entry = sitemapEntries(sitemapXml()).get(pair.es);
+    expect(entry, pair.es).toMatch(/hreflang="en"/);
+  });
+
   it('an entity page has its own canonical and the en/es/x-default set', () => {
     const id = [...index!.entityPages!.keys()][0];
     for (const loc of ['', 'es/']) {

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { resolveEventDate, flattenTimelineEvents } from './timeline-utils';
+import { resolveEventDate, flattenTimelineEvents, partitionYear } from './timeline-utils';
 import type { TimelineEra } from './schemas';
 
 // ── resolveEventDate ──
@@ -187,5 +187,17 @@ describe('flattenTimelineEvents', () => {
     ];
     const flat = flattenTimelineEvents(timeline);
     expect(flat).toHaveLength(1);
+  });
+});
+
+describe('partitionYear', () => {
+  it('completes a bare year and a day without one from the partition', () => {
+    expect(partitionYear('2026', '2026-12-05')).toBe('Dec 5, 2026');
+    expect(partitionYear('Dec 4', '2026-12-05')).toBe('Dec 4, 2026');
+  });
+  it('leaves what already says it, and a file that is not a day', () => {
+    expect(partitionYear('Dec 4, 2025', '2026-12-05')).toBe('Dec 4, 2025');
+    expect(partitionYear('1520 BCE', '2026-12-05')).toBe('1520 BCE');
+    expect(partitionYear('2026', 'notes')).toBe('2026');
   });
 });

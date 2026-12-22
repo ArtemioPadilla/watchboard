@@ -40,7 +40,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 // built from trackerSlug alone, so /es/x/ (and /x/about/, /x/events/…) all
 // declared /x/ canonical and asked Google to drop themselves (F-03).
 const seoIndex = getSeoIndex();
-const seo = pageSeoLinks({ siteUrl, basePath, pathname: Astro.url.pathname, localizedSlugs: seoIndex.localizedSlugs });
+const seo = pageSeoLinks({ siteUrl, basePath, pathname: Astro.url.pathname, localizedSlugs: seoIndex.localizedSlugs, spanishEvents: seoIndex.spanishEvents });
 const pageUrl = seo.canonical;
 const alternates = canonical ? seo.alternates : [];
 // Thin trackers (< 10 events, or live and silent for 90 days) are noindex on
