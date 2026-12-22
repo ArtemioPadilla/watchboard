@@ -8,6 +8,7 @@ import type { Locale } from '../../i18n/translations';
 import { t, tf } from '../../i18n/translations';
 import type { HomeLead } from '../../lib/home-edition';
 import { homeDay } from '../../lib/home-edition';
+import FollowedTopics from './FollowedTopics.astro';
 import { disclosureLabel, methodologyLabel, methodologyPath } from '../../lib/ai-disclosure';
 
 interface Props {
@@ -56,6 +57,8 @@ const edition = data?.kind === 'edition';
       </ol>
     </>
   )}
+
+  <FollowedTopics locale={locale} />
 
   <p class="he-go">
     {data && <a class="he-button" href={data.allHref} data-testid="home-all">{t(edition ? 'homeEd.all' : 'homeEd.allTopics', locale)}</a>}

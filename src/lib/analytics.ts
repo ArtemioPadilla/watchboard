@@ -35,7 +35,7 @@ export interface ReaderEvents {
   edition_finished: { edition: string };
   // What the reader does with the content.
   source_clicked: { host: string };
-  tracker_followed: { tracker_slug: string; following: boolean };
+  tracker_followed: { tracker_slug: string; following: boolean; /** The map, or the page its button is on. */ from: string };
   view_shared: { path: string };
   citation_copied: { path: string };
   search_performed: { query_length: number };

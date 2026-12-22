@@ -25,7 +25,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 13 | 3.1 · Página de evento | 1.2, 1.4 | ☑ |
 | 14 | 2.1 · Página de tema: resumen y orden | 1.4 | ☑ |
 | 15 | 2.2 · Desde tu última visita | 2.1 | ☑ |
-| 16 | 4.1 · Seguir desde cualquier página | 1.4 | ☐ |
+| 16 | 4.1 · Seguir desde cualquier página | 1.4 | ☑ |
 | 17 | 4.2 · Próximas fechas | 1.3 | ☐ |
 | 18 | 4.3 · Un aviso al día y newsletter visible | 1.3, 4.1 | ☐ |
 | 19 | 2.3 · Capítulos con mapa | 2.1 | ☐ |
@@ -151,6 +151,8 @@ Es la entrada de 59 % de las sesiones de la última semana, y 84 % de esas se va
 ### Fase 4 · Volver
 
 **4.1 · Seguir desde cualquier página.** El botón existe solo en la portada. Pasa a tema, evento y edición con un almacén común (`src/lib/follows.ts`, misma clave). Se corrige que el permiso de notificaciones se pida sin que la persona toque nada.
+
+*Cómo quedó (22 dic).* El botón está en el tema, en el evento y en cada historia de la edición. La portada y la edición muestran «Lo que sigues»: cada tema con su titular y cuántas historias no ha visto esa persona; quien no sigue nada no descarga nada. Seguir no pide ningún permiso: ofrece avisos, y el navegador pregunta solo cuando la persona pulsa «Activar avisos». El panel de avisos, que estaba entero en inglés, habla los cuatro idiomas, abre en el tema que se pidió y ya se puede usar con teclado.
 
 **4.2 · Próximas fechas.** Archivo nuevo `data/upcoming.json` con fecha, precisión y fuente obligatoria (los eventos no admiten fechas futuras). Se muestra en Hoy y en cada tema, y se puede guardar en el calendario. Una fecha pasada se convierte en evento o se retira.
 

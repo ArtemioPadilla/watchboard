@@ -1,0 +1,52 @@
+---
+/** "Follow" a topic, the same button on its page, its events and the edition (plan 4.1; follow-client.ts). */
+import type { Locale } from '../../i18n/translations';
+import { FOLLOW_TEXT } from '../../lib/follow-text';
+
+interface Props {
+  slug: string;
+  /** What is followed, for a screen reader. */
+  name: string;
+  nameLang?: string;
+  locale: Locale;
+  from: 'topic' | 'event' | 'edition';
+  /** Say, once pressed, what following does and offer alerts. */
+  hint?: boolean;
+}
+
+const { slug, name, nameLang, locale, from, hint = false } = Astro.props;
+const w = FOLLOW_TEXT[locale];
+---
+<span class="follow">
+  <button type="button" class="follow-btn" data-follow-topic={slug} data-from={from} data-off={w.follow} data-on={w.following} data-stop={w.stop}><span data-follow-label>{w.follow}</span><span class="sr-only" lang={nameLang}> {name}</span></button>
+  {hint && (
+    <span class="follow-hint" role="status"><span data-follow-hint hidden>{w.hint} <button type="button" class="follow-alerts" data-follow-alerts hidden>{w.alerts}</button></span></span>
+  )}
+</span>
+
+<script>
+  import { installFollows } from '../../lib/follow-client';
+  installFollows(document, window);
+</script>
+
+<style>
+  .follow { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; font-family: 'DM Sans', sans-serif; }
+  .follow-btn {
+    min-height: 32px;
+    padding: 0.25rem 0.9rem;
+    border: 1px solid var(--border-light);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .follow-btn:hover { border-color: currentColor; }
+  .follow-btn[data-following] { border-color: var(--accent-amber); color: var(--accent-amber); }
+  .follow-hint { font-size: 0.875rem; line-height: 1.5; color: var(--text-secondary); }
+  .follow-alerts { padding: 0; border: 0; background: none; color: var(--text-primary); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  /* A button that needs a script says nothing without one. */
+  @media (scripting: none) { .follow { display: none; } }
+</style>
