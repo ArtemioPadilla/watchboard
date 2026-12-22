@@ -8,7 +8,7 @@
  *
  *   npx tsx scripts/ontology/discover-entities.ts                 queue, look up, add, re-extract
  *   npx tsx scripts/ontology/discover-entities.ts --dry-run       print what it would add; write nothing
- *   options: --offline (cache only), --max-lookups <n> (default 40), --months <n> (default 2), --now <ISO>
+ *   options: --offline (cache only), --max-lookups <n> (default 100), --months <n> (default 2), --now <ISO>
  *
  * Steps:
  *  1. Candidates (lib/candidates.ts) from the events of the last `--months`
@@ -49,11 +49,12 @@ import { gazetteerInputsOf, loadCorpus } from './lib/corpus';
 import { MAJOR_OUTLETS } from '../../src/lib/source-tiers';
 import { lowercaseDominant } from './lib/entity-extract';
 import { kindOf, MIN_SITELINKS, type CachedItem, type ClassDepths } from './lib/actor-resolve';
-import { collectCandidates, eligible, resolveForDiscovery, knownSurfaces, serialiseCandidates, surfaceIndex, windowTotals, withoutAmbiguousNames, type Candidate } from './lib/candidates';
+import { loadStatementIndex } from '../../src/lib/ontology/statements-node';
+import { collectCandidates, eligible, resolveForDiscovery, knownSurfaces, containsTerm, serialiseCandidates, surfaceIndex, windowTotals, withoutAmbiguousNames, type Candidate } from './lib/candidates';
 import { corpusChecks, dedupeAliases, fetchClasses, fetchItemLabels, fetchItems, labelsOf, search, type Cache } from './build-entity-catalog';
 import { loadCatalog, placeIds, run as extractRun, writeAll } from './extract-entities';
 
-export const DEFAULT_MAX_LOOKUPS = 40;
+export const DEFAULT_MAX_LOOKUPS = 100;
 export const METHOD =
   'Names in event details (lib/actor-candidates.ts namesIn) and gazetteer places in titles that no catalog entity answers to, per month of the event. ' +
   'Looked up when seen in >= 3 events over the window or in the title of an event citing a tier 1-2 source; resolved with Wikidata EntitySearch and lib/actor-resolve.ts resolveTerm ' +
@@ -134,6 +135,21 @@ export function entityFrom(qid: string, kind: Entity['kind'], item: CachedItem, 
   };
 }
 
+/**
+ * People a dated statement puts in an office by name only, because the catalog
+ * did not hold them when it was written (Andy Burnham, Pedro Alliana). They
+ * are looked up first and whatever their event count: a prime minister named
+ * in one event matters more than a commentator quoted in three.
+ */
+export function unidentifiedHolders(root: string): string[] {
+  const idx = loadStatementIndex(root, { fresh: true });
+  const out = new Set<string>();
+  for (const sp of idx.reduced.values()) {
+    for (const p of sp.periods) if (p.value.type === 'item' && !p.value.id && !idx.person(p.value.label)) out.add(p.value.label);
+  }
+  return [...out].sort();
+}
+
 export interface DiscoverResult {
   candidates: (Candidate & Decision)[];
   added: DiscoveredEntity[];
@@ -177,12 +193,16 @@ export async function discover(opts: { root: string; now: Date; months?: number;
     },
   });
   const totals = windowTotals(cands);
+  const holders = new Map(unidentifiedHolders(opts.root).map((name) => [name, corpus.events.filter((e) => containsTerm(`${e.title}\n${e.detail}`, name))]));
+  for (const [name, events] of holders) {
+    if (!totals.has(name)) totals.set(name, { events: events.length, trackers: new Set(events.map((e) => e.tracker)), tier12Title: false });
+  }
 
-  // 2. Lookups for the eligible terms, most seen first, within the budget.
+  // 2. Lookups for the eligible terms, office holders and then most seen first, within the budget.
   const own = readJson<Cache>(P.cache, emptyCache());
   const catalogCache = readJson<Cache>(P.catalogCache, emptyCache());
   let view = cacheView(catalogCache, own);
-  const wanted = [...totals].filter(([t, v]) => eligible(v) && !rejectTerms.has(t)).sort((a, b) => b[1].events - a[1].events || a[0].localeCompare(b[0])).map(([t]) => t);
+  const wanted = [...totals].filter(([t, v]) => (eligible(v) || holders.has(t)) && !rejectTerms.has(t)).sort((a, b) => Number(holders.has(b[0])) - Number(holders.has(a[0])) || b[1].events - a[1].events || a[0].localeCompare(b[0])).map(([t]) => t);
   const toFetch = wanted.filter((t) => !(t in view.search)).slice(0, opts.offline ? 0 : opts.maxLookups ?? DEFAULT_MAX_LOOKUPS);
   if (toFetch.length) {
     log(`Wikidata: searching ${toFetch.length} new terms`);
@@ -217,9 +237,10 @@ export async function discover(opts: { root: string; now: Date; months?: number;
   for (const term of [...totals.keys()]) {
     const tot = totals.get(term)!;
     if (discoveredByTerm.has(term)) { decisions.set(term, { term, status: 'added', qid: discoveredByTerm.get(term)!.id, kind: discoveredByTerm.get(term)!.kind }); continue; }
-    if (!eligible(tot)) { decisions.set(term, { term, status: 'below-threshold' }); continue; }
+    if (!eligible(tot) && !holders.has(term)) { decisions.set(term, { term, status: 'below-threshold' }); continue; }
     if (!(term in view.search)) { decisions.set(term, { term, status: 'pending', reason: opts.offline ? 'offline: not in the cache' : 'lookup budget of this run used up' }); continue; }
     const r = resolveForDiscovery(term, view.search[term] ?? [], view.items as Record<string, CachedItem>, view.classes as ClassDepths, checks, (names) => names.some((n) => outlets.has(normalizeName(n))));
+    if (holders.has(term) && r.kind && r.kind !== 'person') { decisions.set(term, { term, status: 'rejected', qid: r.qid ?? undefined, kind: r.kind, reason: 'the name of an office holder matched something that is not a person' }); continue; }
     if (!r.qid || !r.kind) { decisions.set(term, { term, status: 'rejected', reason: r.reason }); continue; }
     if (rejectIds.has(r.qid)) { decisions.set(term, { term, status: 'override-rejected', qid: r.qid, reason: `${r.qid} rejected in overrides.json` }); continue; }
     if (catalogIds.has(r.qid)) { decisions.set(term, { term, status: 'known-entity', qid: r.qid, kind: r.kind, reason: 'the match is already in the catalog; the term is a name it does not list' }); continue; }
@@ -246,7 +267,7 @@ export async function discover(opts: { root: string; now: Date; months?: number;
     DiscoveredEntityFileSchema.parse(next);
     fs.writeFileSync(P.discovered, `{\n  "version": 1,\n  "method": ${JSON.stringify(METHOD)},\n  "entities": [\n${next.entities.map((e) => `    ${JSON.stringify(e)}`).join(',\n')}\n  ]\n}\n`);
     const audit = readJson<AuditFile>(P.audit, { version: 1, method: METHOD, additions: [] });
-    const evidence = (term: string) => rows.filter((r) => r.term === term).flatMap((r) => r.eventIds).slice(0, 10);
+    const evidence = (term: string) => (rows.some((r) => r.term === term) ? rows.filter((r) => r.term === term).flatMap((r) => r.eventIds) : (holders.get(term) ?? []).map((e) => `${e.tracker}/${e.id}`)).slice(0, 10);
     for (const e of added) {
       audit.additions.push({ addedOn: today, term: e.corpus.term, qid: e.id, kind: e.kind, label: e.labels.en, events: e.corpus.events, trackers: e.corpus.trackers, reason: decisions.get(e.corpus.term)?.reason ?? '', eventIds: evidence(e.corpus.term) });
     }

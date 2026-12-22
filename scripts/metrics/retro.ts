@@ -118,7 +118,8 @@ export interface EngagementRow {
 export interface MonitorSnapshot {
   heroFreshness?: { trackersChecked?: number; staleCount?: number; political?: { slug: string; name?: string; office?: string; rule?: string }[] } | null;
   kpiContradictions?: { count?: number; contradictions?: { tracker: string; kpiId: string; label?: string; value?: string }[] } | null;
-  happenings?: { events?: number; crossTrackerDuplicateEvents?: number; duplicateShare?: number; dataAsOf?: string } | null;
+  /** `recent` since 2026-12-22: before it, every event citing another tracker's article counted as a duplicate, linked or not, same fact or not. */
+  happenings?: { events?: number; crossTrackerDuplicateEvents?: number; duplicateShare?: number; dataAsOf?: string; recent?: { unlinkedSameFactShare?: number } } | null;
 }
 
 export interface FreshnessFile {
@@ -218,13 +219,13 @@ export type GoalId = 'detect' | 'kpiStale' | 'staleHeroes' | 'duplicates' | 'wro
  * threshold (freshness.json `threshold`) when the file carries one.
  */
 // Goals from the owner-approved self-heal plan (2026-12-19, "Metas"): detection
-// < 3 h, stale KPIs < 50 % by 4 Jan (then < 25 %), stale heroes 0, cross-tracker
-// duplicates < 2 %, wrong-tracker alerts < 1 %, Spanish heroes 100 %.
+// < 3 h, stale KPIs < 50 % by 4 Jan (then < 25 %), stale heroes 0, facts told
+// twice without a link < 2 %, wrong-tracker alerts < 1 %, Spanish heroes 100 %.
 export const TARGETS: Record<GoalId, { label: string; unit: 'min' | 'share'; better: 'lower' | 'higher'; target: number }> = {
   detect: { label: 'Tiempo en detectar una caída (mediana)', unit: 'min', better: 'lower', target: 180 },
   kpiStale: { label: 'KPIs con más de 30 días', unit: 'share', better: 'lower', target: 0.5 },
   staleHeroes: { label: 'Heroes viejos', unit: 'share', better: 'lower', target: 0 },
-  duplicates: { label: 'Eventos duplicados entre trackers', unit: 'share', better: 'lower', target: 0.02 },
+  duplicates: { label: 'Hechos repetidos entre trackers sin enlazar (30 días)', unit: 'share', better: 'lower', target: 0.02 },
   wrongTracker: { label: 'Alertas al tracker equivocado', unit: 'share', better: 'lower', target: 0.01 },
   esHeroes: { label: 'Heroes en español al día', unit: 'share', better: 'higher', target: 1 },
 };
@@ -359,7 +360,8 @@ function monitorNumbers(m: MonitorSnapshot): Pick<WeekNumbers, 'staleHeroes' | '
   const checked = h?.trackersChecked ?? 0;
   return {
     staleHeroes: h && checked > 0 ? { stale: h.staleCount ?? 0, checked, share: round((h.staleCount ?? 0) / checked) } : null,
-    duplicateShare: typeof m.happenings?.duplicateShare === 'number' ? round(m.happenings.duplicateShare) : null,
+    // A snapshot from before `recent` measured something else: no figure rather than a false comparison.
+    duplicateShare: typeof m.happenings?.recent?.unlinkedSameFactShare === 'number' ? round(m.happenings.recent.unlinkedSameFactShare) : null,
     kpiContradictions: m.kpiContradictions ? (m.kpiContradictions.count ?? m.kpiContradictions.contradictions?.length ?? 0) : null,
     politicalFlags: h ? (h.political?.length ?? 0) : null,
   };
@@ -537,7 +539,7 @@ export function retroMarkdown(r: RetroFile): string {
     `| Heroes viejos | ${c.staleHeroes ? `${c.staleHeroes.stale}/${c.staleHeroes.checked}` : 'n/d'} | ${p.staleHeroes ? `${p.staleHeroes.stale}/${p.staleHeroes.checked}` : 'n/d'} |`,
     `| KPIs contradichos por eventos | ${c.kpiContradictions ?? 'n/d'} | ${p.kpiContradictions ?? 'n/d'} |`,
     `| Cargos políticos por revisar | ${c.politicalFlags ?? 'n/d'} | ${p.politicalFlags ?? 'n/d'} |`,
-    `| Duplicados entre trackers | ${pct(c.duplicateShare)} | ${pct(p.duplicateShare)} |`,
+    `| Hechos repetidos sin enlazar (30 días) | ${pct(c.duplicateShare)} | ${pct(p.duplicateShare)} |`,
     `| Heroes en español al día | ${c.esHeroes ? `${c.esHeroes.done}/${c.esHeroes.total}` : 'n/d'} | ${p.esHeroes ? `${p.esHeroes.done}/${p.esHeroes.total}` : 'n/d'} |`,
     `| Cuota Claude (peor) | ${c.quota?.worstLevel ?? 'n/d'} | ${p.quota?.worstLevel ?? 'n/d'} |`,
     '',

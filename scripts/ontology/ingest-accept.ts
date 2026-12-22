@@ -19,7 +19,10 @@
  * one; the other is ON-06's candidate signal — the event and a member of the
  * target cite the same article (articleKey, roundups excluded) within
  * WINDOW_DAYS. Titles need not agree: that is the gap ON-06 could not close
- * on its own (single-signal pairs, plan §6.3). Rejected as well: an id that
+ * on its own (single-signal pairs, plan §6.3). Without an article in common
+ * the texts have to agree (`textAgreement` >= LINK_MIN_TEXT, 2026-12-22):
+ * two newsrooms cover one fact, and the two links rejected for lacking an
+ * article until then were right. Rejected as well: an id that
  * names nothing, a target that already has an event of this tracker, a span
  * over WINDOW_DAYS, a pair rejected in ontology/happenings/overrides.json.
  *
@@ -38,7 +41,7 @@ import { parseLocated, prop, removeProp, replaceValue, appendProp, spliceOrStrin
 import { stripFiles } from './lib/strip-happening';
 import { changedEventFiles, eventsOfFile, readAtRef, EVENT_FILE, GitError } from '../lib/new-events';
 import { loadCorpus } from './lib/corpus';
-import { candidatePairs, happeningId, keyOf, MAX_EVENTS_PER_ARTICLE, WINDOW_DAYS, type HpEvent, type PairSignals } from './lib/happenings';
+import { candidatePairs, happeningId, keyOf, LINK_MIN_TEXT, MAX_EVENTS_PER_ARTICLE, textAgreement, WINDOW_DAYS, type HpEvent, type PairSignals } from './lib/happenings';
 import { auditPath, formatAudit, type IngestDecision } from './ingest-audit';
 import { loadHappenings } from './sample-happenings';
 
@@ -67,7 +70,8 @@ export interface DecideInput {
 export const METHOD =
   `A proposed happening id is accepted when it names a happening of ontology/happenings/, an id other events already carry, or the id the ingest context gave one event (happeningId of ON-06), ` +
   `and the event shares an article (articleKey; articles cited by more than ${MAX_EVENTS_PER_ARTICLE} events are roundups) with one of those events within ${WINDOW_DAYS} days: ` +
-  'the model is one signal, the shared article the other (plan §6.3). Rejected otherwise, and when the target already has an event of the same tracker, the span exceeds the window or ontology/happenings/overrides.json rejects the pair. ' +
+  `the model is one signal, the shared article the other (plan §6.3). Without a shared article, each title must be told by the other event's text (textAgreement >= ${LINK_MIN_TEXT}). ` +
+  'Rejected otherwise, and when the target already has an event of the same tracker, the span exceeds the window or ontology/happenings/overrides.json rejects the pair. ' +
   'A rejected proposal loses the field. build-happenings.ts confirms the accepted pairs at the weekly refresh.';
 
 const dayNum = (d: string): number => Math.round(Date.parse(`${d}T00:00:00Z`) / 864e5);
@@ -117,9 +121,15 @@ export function decideLinks(proposals: Proposal[], input: DecideInput): IngestDe
       signals.push(pair);
     }
     if (!signals.length) {
-      return overridden
-        ? reject('rejected-override', 'ontology/happenings/overrides.json rejects this pair', target, members)
-        : reject('no-shared-article', `cites no article any member cites within ${WINDOW_DAYS} days (roundups excluded)`, target, members);
+      if (overridden || members.some((m) => rejected.has([p.key, m].sort().join('|')))) return reject('rejected-override', 'ontology/happenings/overrides.json rejects this pair', target, members);
+      const self = byKey.get(p.key);
+      const best = members
+        .flatMap((m) => { const e = byKey.get(m); return self && e ? [{ key: m, text: textAgreement(self, e) }] : []; })
+        .sort((x, y) => y.text - x.text || x.key.localeCompare(y.key))[0];
+      if (best && best.text >= LINK_MIN_TEXT) {
+        return { ...base, outcome: 'accepted', rule: 'texts-agree', target, with: [best.key], articles: [], reason: `no article in common; ${Math.round(best.text * 100)} % of the two titles is told by the other event (${best.key})` };
+      }
+      return reject('no-shared-article', `cites no article any member cites within ${WINDOW_DAYS} days (roundups excluded), and the texts do not agree${best ? ` (${Math.round(best.text * 100)} %)` : ''}`, target, members);
     }
     const articles = [...new Set(signals.flatMap((s) => s.articles))].sort();
     return {
@@ -228,7 +238,7 @@ export function runAccept(opts: { root: string; base: string; tracker?: string; 
     const k = keyOf(e);
     if (seen.has(k)) continue;
     seen.add(k);
-    events.push({ tracker: e.tracker, id: e.id, date: e.date, title: e.title, sources: e.sources as HpEvent['sources'], ...(e.happening ? { happening: e.happening } : {}) });
+    events.push({ tracker: e.tracker, id: e.id, date: e.date, title: e.title, detail: e.detail, sources: e.sources as HpEvent['sources'], ...(e.happening ? { happening: e.happening } : {}) });
   }
   const dates = new Map(events.map((e) => [keyOf(e), e.date]));
   for (const p of proposals) p.date = dates.get(p.key) ?? null;

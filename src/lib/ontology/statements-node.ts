@@ -99,7 +99,8 @@ export function loadStatementIndex(root: string = process.cwd(), opts: { fresh?:
   const mapPath = join(root, STATEMENTS_DIR, 'kpi-map.json');
   const kpiMap = existsSync(mapPath) ? KpiMapFileSchema.parse(readJson(mapPath)).kpis : [];
   const states = catalog(root, 'states.json');
-  const persons = catalog(root, 'persons.json');
+  // The daily discovery adds people the hand-built catalog lacks.
+  const persons = [...catalog(root, 'persons.json'), ...catalog(root, 'discovered.json').filter((e) => e.kind === 'person')];
   const byName = new Map<string, CatalogEntity[]>();
   for (const p of persons) {
     const names = new Set<string>();
@@ -193,6 +194,15 @@ export function politicalNotes(slug: string, locale: string, root: string = proc
   return out;
 }
 
+/**
+ * Who an office's value names: its Wikidata id, or, for a statement written
+ * before the catalog held the person, the one person who answers to the label.
+ */
+function holderId(idx: StatementIndex, value: Period['value']): string | null {
+  if (value.type !== 'item') return null;
+  return value.id ?? idx.person(value.label)?.id ?? null;
+}
+
 /** An office with its date and source, for a person named on a page. */
 export interface OfficeHeld {
   text: string;
@@ -209,7 +219,7 @@ export function officesHeld(personId: string, day: string, locale: 'en' | 'es' =
   for (const sp of idx.reduced.values()) {
     if (sp.property !== 'headOfState' && sp.property !== 'headOfGovernment') continue;
     const p = currentPeriod(sp, day);
-    if (!p || p.value.type !== 'item' || p.value.id !== personId) continue;
+    if (!p || holderId(idx, p.value) !== personId) continue;
     const source = [...p.sources].filter((s) => /^https?:/.test(s.url)).sort((a, b) => a.tier - b.tier)[0];
     out.push({
       text: officeLine({ property: sp.property, country: idx.subjectLabel(sp.subject, locale), since: p.validFrom }, locale),
@@ -242,11 +252,12 @@ export function currentRolesById(
     const role = ROLE_LABELS[sp.property];
     if (!role) continue;
     const p = currentPeriod(sp, asOf);
-    if (!p || p.value.type !== 'item' || !p.value.id) continue;
-    const list = out.get(p.value.id) ?? [];
+    const holder = p && holderId(idx, p.value);
+    if (!p || !holder) continue;
+    const list = out.get(holder) ?? [];
     const url = p.sources.find((s) => typeof s.url === 'string' && s.url)?.url;
     list.push({ role, of: idx.subjectLabel(sp.subject), since: p.validFrom, ...(url ? { sourceUrl: url } : {}) });
-    out.set(p.value.id, list);
+    out.set(holder, list);
   }
   return out;
 }

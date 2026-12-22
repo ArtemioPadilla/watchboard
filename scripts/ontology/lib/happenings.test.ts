@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { allPairs, candidatePairs, cluster, confirmRule, happeningId, MAX_EVENTS_PER_ARTICLE, mutualRelatedPairs, titleOnlyPairs, type HpEvent } from './happenings';
+import { allPairs, candidatePairs, cluster, confirmRule, estimatedCoverage, happeningId, MAX_EVENTS_PER_ARTICLE, mutualRelatedPairs, parseReadPairs, titleOnlyPairs, type HpEvent } from './happenings';
+import { loadReadPairs } from '../build-happenings';
 
 const ev = (tracker: string, id: string, date: string, title: string, urls: string[], extra: Partial<HpEvent> = {}): HpEvent => ({
   tracker, id, date, title, sources: urls.map((url) => ({ url, tier: 2 })), ...extra,
@@ -110,5 +111,43 @@ describe('title-only pairs of related trackers (2026-12-19 audit, step 6 item 6)
     const xs = [ev('x', '1', '2026-12-03', 'x', []), ev('y', '2', '2026-12-03', 'y', [])];
     expect(cluster(xs, [p]).decisions[0].decision).toBe('single-signal');
     expect(cluster(xs, [{ ...p, overlap: 0.8 }], new Set(['x/1|y/2'])).decisions[0].decision).toBe('rejected-override');
+  });
+});
+
+describe('pairs a person read (2026-12-22)', () => {
+  const evs = [ev('ukraine', 'a', '2026-09-16', 'Night strike leaves Kyiv dark', [B]), ev('ukraine-war', 'b', '2026-09-16', 'Drones hit two substations', [B]), ev('russia', 'c', '2026-09-16', 'Kremlin Comments on Talks', [B])];
+  const pairs = candidatePairs(evs);
+
+  it('a pair read as one fact is grouped, one read as two never is, whatever the rules or a link say', () => {
+    const same = new Map([['ukraine-war/b|ukraine/a', true]]);
+    expect(cluster(evs, pairs, new Set(), new Set(), same).happenings.map((h) => h.members.map((m) => m.event).sort())).toEqual([['a', 'b']]);
+    const different = new Map([['ukraine-war/b|ukraine/a', false]]);
+    const r = cluster(evs, pairs, new Set(), new Set(['ukraine-war/b|ukraine/a']), different);
+    expect(r.happenings).toEqual([]);
+    expect(r.decisions.find((d) => d.a === 'ukraine-war/b' && d.b === 'ukraine/a')).toMatchObject({ decision: 'read-different' });
+  });
+
+  it('estimates how much of what is one fact is grouped, from the share the random draw found', () => {
+    const read = { verdicts: new Map([['ukraine-war/b|ukraine/a', true]]), unreadSameShare: 0.5 };
+    const est = estimatedCoverage(cluster(evs, pairs, new Set(), new Set(), read.verdicts), read);
+    // One confirmed, two nobody read at a half each.
+    expect(est).toEqual({ sameFactPairs: 2, coverage: 0.5, unlinkedEvents: 1 });
+    expect(estimatedCoverage(cluster([], []), read)).toEqual({ sameFactPairs: 0, coverage: 1, unlinkedEvents: 0 });
+  });
+
+  it('refuses a file with a pair it cannot read or with two verdicts for one pair', () => {
+    expect(() => parseReadPairs({ pairs: [{ a: 'x/1', b: 'y/1' }] })).toThrow(/needs a, b and same/);
+    expect(() => parseReadPairs({ pairs: [{ a: 'x/1', b: 'y/1', same: true }, { a: 'y/1', b: 'x/1', same: false }] })).toThrow(/two verdicts/);
+    expect(parseReadPairs(undefined)).toEqual({ verdicts: new Map(), unreadSameShare: 0 });
+  });
+
+  it('the committed file is valid, and its pairs are events of two trackers', () => {
+    const read = loadReadPairs(process.cwd());
+    expect(read.verdicts.size).toBeGreaterThanOrEqual(250);
+    expect(read.unreadSameShare).toBeGreaterThan(0);
+    for (const key of read.verdicts.keys()) {
+      const [a, b] = key.split('|').map((k) => k.split('/')[0]);
+      expect(a, key).not.toBe(b);
+    }
   });
 });
