@@ -35,6 +35,8 @@ interface PageSpec {
   mobile?: boolean;
   /** Content fetched at runtime: audit only once it is on the page. */
   ready?: string;
+  /** Sections whose islands load only when they come into view: go there first. */
+  visit?: string[];
 }
 
 /** Any event permalink: their markup is one template, the data under it changes daily. */
@@ -116,6 +118,10 @@ for (const spec of PAGES) {
       const path = typeof spec.path === 'string' ? spec.path : await spec.path(page);
       await page.goto(path, { waitUntil: 'load' });
       await settle(page);
+      for (const section of spec.visit ?? []) {
+        await page.locator(section).evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+        await expect(page.locator(`${section} astro-island[ssr]`)).toHaveCount(0, { timeout: 60_000 });
+      }
       if (spec.ready) await expect(page.locator(spec.ready).first()).toBeVisible({ timeout: 60_000 });
       await atRest(page);
 
