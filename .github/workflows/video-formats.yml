@@ -307,7 +307,7 @@ jobs:
           cd video
           npx remotion browser ensure
           RENDER_CONCURRENCY=100% npx tsx src/formats/cli.ts render --out "output/formats/${FORMAT}.mp4"
-          npx tsx src/formats/cli.ts finish --in "output/formats/${FORMAT}.mp4" --out "output/watchboard-${FORMAT}-${DATE}.mp4"
+          npx tsx src/formats/cli.ts finish --in "output/formats/${FORMAT}.mp4" --out "output/watchboard-${FORMAT}-${DATE}.mp4" --name "${FORMAT}"
           npx tsx src/formats/cli.ts publish-data --out output/formats/post-data.json
           echo "VIDEO_FILE=video/output/watchboard-${FORMAT}-${DATE}.mp4" >> "$GITHUB_ENV"
 

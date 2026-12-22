@@ -52,11 +52,18 @@ export const DeepDive: React.FC<DeepPlan> = (plan) => {
   const segs = useMemo(() => plan.segments ?? plan.scenes.map((s) => estimateSegment(s.say)), [plan]);
   const {starts, voice, total} = useMemo(() => deepTimeline(segs), [segs]);
   const keys = useMemo<Key[]>(() => {
-    const k = keysThrough(plan.scenes.map((s) => s.cam ?? plan.home), starts);
+    // The scenes that are only the map and a line (hook, what's next) get a second movement half-way
+    // through their first sentence: the place among its neighbours first, then its own framing.
+    const beats = plan.scenes.map((s, k) => {
+      if (s.kind !== 'hook' && s.kind !== 'next') return null;
+      const firstEnd = sentenceStarts(segs[k].words)[1] ?? segs[k].duration;
+      return voice[k] + Math.max(k === 0 ? 3 : 2.4, firstEnd * 0.5);
+    });
+    const k = keysThrough(plan.scenes.map((s) => s.cam ?? plan.home), starts, {beats});
     // Open wide and fall onto the place in the first second.
     if (starts[1] > 1.8) k.splice(0, 1, {...k[0], scale: k[0].scale * 0.45, t: 0}, {...k[0], t: 1.2, ease: 'out'});
     return k;
-  }, [plan, starts]);
+  }, [plan, starts, segs, voice]);
   const i = Math.max(0, starts.findIndex((s, k) => t >= s && t < starts[k + 1]));
   const scene = plan.scenes[Math.min(i, plan.scenes.length - 1)];
   const clock = (k: number): Clock => ({t, start: starts[k], end: starts[k + 1], voice: voice[k], seg: segs[k]});

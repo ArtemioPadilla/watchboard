@@ -135,6 +135,30 @@ dentro de ella), el bucle de "videos de oro" por rendimiento (con 17
 seguidores en Bluesky no hay señal todavía) y la mezcla de música
 +3 dB / efectos −6 dB (no usamos efectos).
 
+## Lo que tomamos de cinetic (2026-12-22)
+
+[Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) (MIT) es un skill de
+motion design para agentes: películas de lanzamiento, un kit de Remotion y
+herramientas en Python para revisar el archivo exportado. No hace noticias,
+pero tres de sus revisiones encontraron fallas reales en los nuestros:
+
+| Revisión del repo | Qué encontró aquí | Cambio |
+|---|---|---|
+| Etiquetas de color del archivo entregado: primarios, transferencia y matriz en 1 (BT.709) y rango limitado | Salíamos como `yuvj420p` de rango completo, matriz BT.601 y sin transferencia ni primarios (el valor por defecto de Remotion 4), que cada reproductor puede leer a su manera. Convertir a BT.709 desde cuadros JPEG subía 16 puntos el verde de nuestro rojo `#FF4D52`; desde PNG queda a 1-9 puntos de cada canal | `render` usa `--color-space=bt709 --image-format=png` (en la prueba, PNG tardó ~20 % más que JPEG); `finish` escribe transferencia y primarios en el VUI sin recodificar (`h264_metadata`) y falla si el archivo no dice BT.709 de rango limitado (`delivery.ts`) |
+| Ritmo: muestras cada 100 ms comparadas con las de 200 ms antes, un píxel cuenta si cambia más de 16 valores; lista los tramos más quietos (`tempo.py`) | Con nuestra propia implementación (`pace.ts`): el resumen del 12-21 estaba quieto el 82 % del tiempo, una noticia sin foto sostenía un solo encuadre ~11 s, y el gancho del a fondo del 12-18 tenía 6.7 s quietos | `finish` escribe el reporte en el resumen del paso (ayuda para editar, nunca un umbral: una lectura sostenida debe estar quieta) |
+| "Cada zoom empieza en un encuadre de contexto que ambos comparten" (formato explainer) y una acción nueva cada pocos segundos | — | Una noticia sin foto, el gancho y "qué sigue" llegan al doble de ancho (el lugar entre sus vecinos) y a media voz la cámara entra a su encuadre: en el resumen con la segunda frase, donde una noticia con foto muestra la foto (`keysThrough` con `beats`, `beatTime`). Mismo plan del 12-21: 82 % → 77 % quieto, el tramo más largo 11.3 s → 7.2 s; gancho del 12-18: 6.7 s → dos tramos de ~3 s |
+
+El encuadre ancho mostraba el borde rectangular del recorte de costas
+detalladas (cortado solo para el encuadre final). Ahora el mapa desvanece el
+detalle cuando la vista se sale de su recorte (`detailCover`), lo que también
+quita el destello que ya tenía el zoom de apertura.
+
+No adoptadas: su biblioteca de efectos de composición en Python/Skia (otra
+pila de render), la música de Mixkit/Incompetech (ya tenemos una pista) y los
+efectos de sonido (Kenney CC0 sería gratis; queda pendiente, abajo).
+Pendiente por lo que mostró el ritmo: una noticia larga sin foto (Ucrania,
+12.8 s de voz) sigue con ~7 s en un encuadre; le falta contenido, no cámara.
+
 ## Horario y cuota
 
 El workflow corre a las **02:17 UTC**, después de que la ventana semanal del
@@ -181,3 +205,9 @@ un `script.json`: sin él, el juez lo rechaza.
    workflow anterior) cuando exista `META_PAGE_ACCESS_TOKEN`.
 3. Comparar retención entre el video anterior y los nuevos con
    `social-engagement.json` antes de retirar `daily-video.yml`.
+4. Una noticia larga sin foto necesita un segundo hecho en pantalla: por
+   ejemplo los puntos del mapa del tracker de esa semana apareciendo en orden
+   ("dónde más"), con su fuente. El reporte de ritmo de `finish` dice cuáles.
+5. Efectos de sonido secos en los momentos que ya existen (el pin que cae, el
+   corte entre noticias), de Kenney (CC0), fijados por sha256 como Natural
+   Earth; ninguno en el cierre.

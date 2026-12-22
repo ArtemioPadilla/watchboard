@@ -29,16 +29,19 @@ export const Brief: React.FC<BriefPlan> = (plan) => {
   const tl = useMemo(() => briefTimeline(segs), [segs]);
   const {starts, voice} = tl;
   const n = plan.stories.length;
+  // The photo and the context line arrive with the second sentence, or ~40% in when the first one runs long.
+  const secondAt = (k: number) => voice[k] + Math.max(2.5, Math.min(firstSentenceEnd(segs[k].words), segs[k].duration * 0.42));
   const keys = useMemo(() => {
     const last = plan.stories[n - 1].cam;
-    return keysThrough([...plan.stories.map((s) => s.cam), {lon: last.lon, lat: Math.max(-40, Math.min(40, last.lat - 6)), scale: 470}], starts, {hopDur: BRIEF_TIMING.hop});
-  }, [plan, starts, n]);
+    // A story without a photo gets its second movement from the camera instead: wide, then into its framing.
+    const beats = plan.stories.map((s, k) => (s.photo ? null : secondAt(k)));
+    return keysThrough([...plan.stories.map((s) => s.cam), {lon: last.lon, lat: Math.max(-40, Math.min(40, last.lat - 6)), scale: 470}], starts, {hopDur: BRIEF_TIMING.hop, beats});
+  }, [plan, starts, n, voice, segs]);
   const i = Math.max(0, starts.findIndex((s, k) => t >= s && t < starts[k + 1]));
   const isOutro = i >= n;
   const st = plan.stories[Math.min(i, n - 1)];
-  // The photo and the context line arrive with the second sentence, or ~40% in when the first one runs long.
   const si = Math.min(i, n - 1);
-  const firstEnd = voice[si] + Math.max(2.5, Math.min(firstSentenceEnd(segs[si].words), segs[si].duration * 0.42));
+  const firstEnd = secondAt(si);
   const cam = camAt(keys, t);
   // While a photo shows, the map slides up so the story's pin stays above it.
   const photoIn = !isOutro && st.photo ? reveal(t, firstEnd - 0.1, 0.5) * (1 - reveal(t, starts[i + 1] - 0.55, 0.45)) : 0;

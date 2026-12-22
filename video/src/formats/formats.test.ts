@@ -9,6 +9,9 @@ import { BRIEF_TIMING, briefTimeline, CAPTION_RULES, captionChunks, captionWindo
 import { dateWords, dropOutletAttribution, shortHeadline, styleProblem, toKpi, ungrounded } from './judge';
 import { COUNTRY_FRAME_MAX_DEG, featureByName, MIN_SCALE, POINT_CONTEXT_DEG, scaleForRadius, storyCam, worldName } from './places';
 import { labelBox, layoutLabels } from './labels';
+import { BEAT, beatTime, camAt, contextCam, detailCover, keysThrough } from './camera';
+import { colorProblems, DELIVERY_COLOR } from './delivery';
+import { changedShare, paceReport, paceSamples } from './pace';
 import { photoGate } from './photos';
 import { ensurePinned, type Pinned } from './pinned';
 import { dayNumber, fmtDay, shortDate } from './dates';
@@ -213,6 +216,88 @@ describe('map labels', () => {
     const spots = layoutLabels(crowd);
     expect(spots.filter((s) => s.show).length).toBeLessThan(crowd.length);
     expect(spots.filter((s) => s.show).length).toBeGreaterThan(0);
+  });
+});
+
+describe('camera beats', () => {
+  const tehran = { lon: 51.4, lat: 35.7, scale: 1456 };
+  const congo = { lon: 23.6, lat: -2.9, scale: 1297 };
+  const outro = { lon: 23.6, lat: -9, scale: 470 };
+  const starts = [0, 9, 18, 22];
+
+  it('opens a slot wide and pushes into its own framing at the beat', () => {
+    const keys = keysThrough([tehran, congo, outro], starts, { hopDur: 1.3, beats: [3.5, 13, null] });
+    expect(keys.every((k, i) => i === 0 || k.t >= keys[i - 1].t)).toBe(true);
+    // Before the beat: the place among its neighbours, half the scale.
+    expect(camAt(keys, 3).scale).toBeGreaterThanOrEqual(tehran.scale * BEAT.wide);
+    expect(camAt(keys, 3).scale).toBeLessThan(tehran.scale * BEAT.wide * 1.05);
+    expect(camAt(keys, 12.5).scale).toBeLessThan(congo.scale * 0.6);
+    // After the push: its own framing (with the slow hold push on top).
+    expect(camAt(keys, 3.5 + BEAT.dur + 0.05).scale).toBeGreaterThanOrEqual(tehran.scale);
+    expect(camAt(keys, 13 + BEAT.dur + 0.05).scale).toBeGreaterThanOrEqual(congo.scale);
+  });
+
+  it('shows a detailed crop only while the view stays inside it (no crop edge in the wide frame)', () => {
+    const israel = { lon: 35, lat: 31.4, scale: 8535 };
+    const box = camBox(israel)!;
+    expect(detailCover(israel, box)).toBe(1);
+    expect(detailCover(contextCam(israel), box)).toBe(0);
+    // Just past the box's margin: fading, not gone.
+    const mid = detailCover({ ...israel, scale: israel.scale * 0.79 }, box);
+    expect(mid).toBeGreaterThan(0);
+    expect(mid).toBeLessThan(1);
+  });
+
+  it('moves a beat into the window where it fits, skips it in a short slot, and changes nothing without beats', () => {
+    // Asked too early (the arrival not yet seen) or too late (no hold after the push): moved to the nearest fitting time.
+    expect(beatTime(9.5, 9, 18, 1.3)).toBeCloseTo(9 + 1.3 + BEAT.before, 5);
+    expect(beatTime(17, 9, 18, 1.3)).toBeCloseTo(18 - BEAT.dur - BEAT.after, 5);
+    expect(beatTime(12, 9, 18, 1.3)).toBe(12);
+    expect(beatTime(null, 9, 18, 1.3)).toBeNull();
+    expect(beatTime(10, 9, 13, 1.3)).toBeNull();
+    const plain = keysThrough([tehran, congo, outro], starts, { hopDur: 1.3 });
+    expect(keysThrough([tehran, congo, outro], [0, 9, 13, 22], { hopDur: 1.3, beats: [null, 10, null] })).toEqual(keysThrough([tehran, congo, outro], [0, 9, 13, 22], { hopDur: 1.3 }));
+    expect(camAt(plain, 3).scale).toBeGreaterThanOrEqual(tehran.scale);
+  });
+});
+
+describe('delivery colour', () => {
+  it("flags Remotion's old default (full-range BT.601, no transfer or primaries) and passes BT.709", () => {
+    const old = { pix_fmt: 'yuvj420p', color_range: 'pc', color_space: 'bt470bg', color_transfer: 'unknown' };
+    expect(colorProblems(old)).toHaveLength(5);
+    expect(colorProblems(old).join(' ')).toContain('color_primaries=unset');
+    expect(colorProblems({ ...DELIVERY_COLOR })).toEqual([]);
+  });
+});
+
+describe('pace report', () => {
+  const frame = (v: number, n = 100) => new Uint8Array(n * 3).fill(v);
+  const lit = (k: number, n = 100) => {
+    const f = frame(10, n);
+    for (let i = 0; i < k * 3; i++) f[i] = 200;
+    return f;
+  };
+
+  it('counts a pixel as changed only past the grain threshold', () => {
+    expect(changedShare(frame(10), frame(20))).toBe(0);
+    expect(changedShare(frame(10), lit(25))).toBe(0.25);
+  });
+
+  it('finds a long still passage and leaves the closing card out', () => {
+    // 10 samples a second: 2 s of movement, 4 s still, 2 s of movement, then a 2 s still card.
+    const frames: Uint8Array[] = [];
+    for (let i = 0; i < 100; i++) {
+      const moving = i < 20 || (i >= 60 && i < 80);
+      // Alternates every 200 ms, so each sample (against 200 ms before) sees a change.
+      frames.push(moving ? lit(i % 4 < 2 ? 30 : 60) : frame(10));
+    }
+    const r = paceReport(paceSamples(frames), 10);
+    expect(r.runs).toHaveLength(1);
+    expect(r.runs[0].from).toBeCloseTo(2, 0);
+    expect(r.runs[0].to).toBeCloseTo(6.1, 0);
+    expect(r.seconds).toBeLessThanOrEqual(8.5);
+    expect(r.quietShare).toBeGreaterThan(0.4);
+    expect(r.quietShare).toBeLessThan(0.6);
   });
 });
 
