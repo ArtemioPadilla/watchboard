@@ -1,6 +1,6 @@
 # Plan de ejecución: lector diario y seguimientos
 
-**Fecha:** 2026-12-22 · **Estado:** propuesto, sin empezar · **Origen:** [auditoría del 21 de diciembre](https://claude.ai/artifact/3WMquGgUaZGtvkLAeVABuK), más los pendientes de rondas anteriores, los issues abiertos y la retro de la semana 51.
+**Fecha:** 2026-12-22 · **Estado:** autorizado el 2026-12-22, en curso · **Origen:** [auditoría del 21 de diciembre](https://claude.ai/artifact/3WMquGgUaZGtvkLAeVABuK), más los pendientes de rondas anteriores, los issues abiertos y la retro de la semana 51.
 
 Objetivo: que una persona pueda abrir Watchboard cada día, entender en pocos minutos qué cambió y por qué importa, comprobar de dónde sale cada dato y tener una razón para volver mañana.
 
@@ -10,8 +10,8 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 
 | Orden | Entrega | Depende de | Estado |
 |---|---|---|---|
-| 1 | U1 · Un archivo roto no detiene la noche | — | ☐ |
-| 2 | U2 · Recuperar la noche del 21 | — | ☐ |
+| 1 | U1 · Un archivo roto no detiene la noche | — | ☑ |
+| 2 | U2 · Recuperar la noche del 21 | — | ☑ #765 |
 | 3 | 0.1 · Cifra de la ONU y comparador de muertes | — | ☐ |
 | 4 | 0.2 · Citas, curvas y posturas: solo con respaldo | — | ☐ |
 | 5 | 0.3 · Fechas visibles y textos internos | 0.2 | ☐ |
@@ -53,12 +53,16 @@ Todo lo que toca los prompts de `update-data.yml` (U1, 0.2, 0.3, 0.4, 3.1, 4.2) 
 - `hourly-scan.yml`, paso "Validate modified JSON": mismo script y mismo reintento.
 - Si se apartó algún tracker, la corrida avisa al chat privado de operaciones y nombra la causa real. `self-heal` deja de tomar el primer `::error` que aparece.
 
+**Cómo quedó.** El script se llama `scripts/ci/hold-broken-trackers.ts` y trabaja en `finalize` y en cada job. En vez de un segundo intento del agente, que gasta cuota, `scripts/lib/json-repair.ts` corrige los descuidos que tienen una sola lectura (la comilla de aquella noche es uno). Lo que no se puede reparar se aparta con su tracker, y los errores de esquema pasan antes por el agente de arreglo que ya existía.
+
 **Pruebas.** Fixture con el `meta.json` real del 21 de diciembre: se publican 52 trackers y se aparta 1. Prueba de que ningún paso posterior ve el archivo roto.
 **Meta.** Cero noches perdidas por un solo archivo.
 
 ### U2 · Recuperar la noche del 21
 
 La noche retenida trae **45 eventos nuevos en 28 trackers, 36 cambios de KPI y 19 titulares**. Ninguno de los 45 ids está hoy en `main`. Los artefactos de GitHub vencen el **22 de diciembre a las 14:32 UTC**. Ya hay una copia, pero en el disco temporal de esta sesión.
+
+**Cómo quedó.** 44 eventos en 27 trackers: el que falta era el mismo ataque de Sistán que iran-conflict ya tenía, y sus fuentes se sumaron a ese evento.
 
 **Cambio.** Fusión por id sobre `main` actual (28 trackers cambiaron después, así que copiar encima borraría datos), reparación de la comilla y las mismas compuertas del nightly: verificación, duplicados, Zod y build.
 **Si no se hace.** `main` sigue marcando esos trackers como no visitados, así que las próximas noches deberían volver a buscarlos. Se perdería trabajo y algún evento, no la serie.
