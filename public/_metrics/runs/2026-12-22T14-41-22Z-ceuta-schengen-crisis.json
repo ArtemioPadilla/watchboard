@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-22T14:41:22Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ceuta-schengen-crisis"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPNnhLby1VVWhRX2V1MWd5SGE1TURBY19Zd08xdW9kWW9heXlvdmZmOC10YjM1cWVUMlhhUFJOYjZ4cVdqcDU5dGt0NDZnOE1fRnJPZE1yeVdrOTE3ZzNfMmNFeEhWOFdfdWVTSWR4b0NTbXJqTVprMkc4aTFFdmhtcnZVRUJxNGphNWdvaGtaVXdKcjl4RXJmNmt6Nm9XWFFsLXMxRk9ISU0yNnhFYmRnUVo4OU8xZXBwWWhMZUFMUGYxQmlLVW9OeldGUnZtSUp3VXpGeDJKUlnSAd4BQVVfeXFMTzM3TUprZmotZmh5QmQyOXpRWVJ2MFJOd3dyV2taRVN1RnVFckFNdHdjUzRJdUswR2ZWcXlSTTJJWTREYnEzUHBLVHh1V1JOdWdfS2pPTGJTRVBhV3J2S3JKWURydmN2WHlnMksxdEluUG4wZ0RoYXdtUlJKel9uNHYwdlRtdzJ3U00xbUpmcW5oWVJjM1pmZVBYMnRWYWdDU0o3cHVYOVo0dmZ6WXgtNEVfV2RxdXFPbDlCSjFHYk1KejlxZy1UMXV6QXo3MFpTU294ejNUbWlEcWF5ek5R?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
